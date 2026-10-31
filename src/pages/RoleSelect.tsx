@@ -72,7 +72,7 @@ export default function RoleSelect() {
             whileTap={{ scale: 0.98 }}
             disabled={!!saving}
             onClick={() => choose('therapist')}
-            className="w-full text-left rounded-3xl p-6 bg-card border-[1.5px] border-card-border hover:border-primary/40 transition-colors disabled:opacity-60"
+            className="w-full text-left rounded-3xl p-6 bg-card border border-card-border hover:border-primary/40 transition-colors disabled:opacity-60"
           >
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
@@ -94,7 +94,7 @@ export default function RoleSelect() {
             whileTap={{ scale: 0.98 }}
             disabled={!!saving}
             onClick={() => choose('client')}
-            className="w-full text-left rounded-3xl p-6 border-[1.5px] border-card-border hover:border-primary/40 transition-colors disabled:opacity-60"
+            className="w-full text-left rounded-3xl p-6 border border-card-border hover:border-primary/40 transition-colors disabled:opacity-60"
             style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
           >
             <div className="flex items-start gap-4">

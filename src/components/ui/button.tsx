@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-forest text-cream hover:bg-forest-soft",
         destructive: "bg-rust text-cream hover:bg-rust/90",
-        outline: "border-[1.5px] border-card-border bg-transparent text-foreground hover:border-sage/40 hover:text-sage",
+        outline: "border border-card-border bg-transparent text-foreground hover:border-sage/40 hover:text-sage",
         secondary: "bg-sage text-cream hover:bg-sage/90",
         ghost: "bg-transparent text-ink-soft hover:text-foreground hover:bg-accent",
         link: "text-sage underline-offset-4 hover:underline",

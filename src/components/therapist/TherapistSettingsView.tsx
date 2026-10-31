@@ -27,7 +27,7 @@ import type { TherapistView } from './TherapistSidebar';
 
 function SettingsSection({ value, icon: Icon, title, children }: { value: string; icon: any; title: string; children: React.ReactNode }) {
   return (
-    <AccordionItem value={value} className="rounded-[18px] border-[1.5px] border-card-border bg-card px-4">
+    <AccordionItem value={value} className="rounded-[18px] border border-card-border bg-card px-4">
       <AccordionTrigger className="py-4 hover:no-underline">
         <span className="text-sm font-medium text-foreground flex items-center gap-3">
           <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
@@ -125,7 +125,7 @@ export function TherapistSettingsView({
 
         <SettingsSection value="messaging" icon={MessageCircle} title={t('therapistSettingsView.sections.messaging')}>
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-4 rounded-xl border-[1.5px] border-card-border p-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-card-border p-3">
               <div>
                 <Label className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
                 <p className="text-xs text-muted-foreground">

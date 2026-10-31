@@ -738,7 +738,7 @@ export default function TherapistOnboarding() {
         </div>
 
         {/* Card */}
-        <div className="rounded-3xl bg-card border-[1.5px] border-card-border p-6 md:p-7">
+        <div className="rounded-3xl bg-card border border-card-border p-6 md:p-7">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <MilestoneIcon className="h-5 w-5 text-primary" />
@@ -804,7 +804,7 @@ export default function TherapistOnboarding() {
                             type="button"
                             onClick={() => setChallenges((p) => toggleIn(p, c))}
                             className={cn(
-                              'inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] text-sm font-medium transition-colors',
+                              'inline-flex items-center gap-1.5 h-10 px-4 rounded-full border text-sm font-medium transition-colors',
                               active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                             )}
                           >
@@ -965,7 +965,7 @@ export default function TherapistOnboarding() {
                           type="button"
                           onClick={() => setSessionFormat(v)}
                           className={cn(
-                            'text-xs px-3 py-1.5 rounded-full border-[1.5px]',
+                            'text-xs px-3 py-1.5 rounded-full border',
                             sessionFormat === v ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
                           )}
                         >{l}</button>
@@ -982,7 +982,7 @@ export default function TherapistOnboarding() {
                             type="button"
                             onClick={() => setLanguages((p) => toggleIn(p, lang))}
                             className={cn(
-                              'text-xs px-3 py-1.5 rounded-full border-[1.5px]',
+                              'text-xs px-3 py-1.5 rounded-full border',
                               on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
                             )}
                           >{lang}</button>
@@ -1013,7 +1013,7 @@ export default function TherapistOnboarding() {
                             type="button"
                             onClick={() => setFocusAreas((p) => toggleIn(p, fa))}
                             className={cn(
-                              'text-xs px-3 py-1.5 rounded-full border-[1.5px]',
+                              'text-xs px-3 py-1.5 rounded-full border',
                               on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
                             )}
                           >{fa}</button>
@@ -1058,7 +1058,7 @@ export default function TherapistOnboarding() {
                             type="button"
                             onClick={() => setAvailability((p) => toggleIn(p, slot))}
                             className={cn(
-                              'text-xs px-3 py-1.5 rounded-full border-[1.5px]',
+                              'text-xs px-3 py-1.5 rounded-full border',
                               on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
                             )}
                           >{slot}</button>
@@ -1393,7 +1393,7 @@ function ChoiceButton({ active, onClick, children }: { active: boolean; onClick:
       type="button"
       onClick={onClick}
       className={cn(
-        'h-12 rounded-2xl border-[1.5px] text-sm font-medium text-left px-4 transition-colors',
+        'h-12 rounded-2xl border text-sm font-medium text-left px-4 transition-colors',
         active ? 'border-primary bg-primary/5 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
       )}
     >

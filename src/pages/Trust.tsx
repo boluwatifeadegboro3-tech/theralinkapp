@@ -100,7 +100,7 @@ export default function Trust() {
           {CARDS.map((c) => (
             <Card
               key={c.title}
-              className="transition-shadow hover:shadow-md focus-within:shadow-md"
+              className="transition-shadow hover:shadow-lift focus-within:shadow-md"
             >
               <CardContent className="p-6 flex flex-col h-full gap-3">
                 <div className="flex items-center gap-2">

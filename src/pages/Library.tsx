@@ -93,7 +93,7 @@ export default function Library() {
         <button
           type="button"
           onClick={() => navigate('/tracks')}
-          className="w-full text-left rounded-[18px] bg-card border-[1.5px] border-card-border p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+          className="w-full text-left rounded-[18px] bg-card border border-card-border p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
         >
           <div className="flex items-start gap-4">
             <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
