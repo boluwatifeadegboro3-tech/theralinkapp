@@ -141,6 +141,19 @@ export default function TherapistProfilePage() {
   const [loading, setLoading] = useState(true);
   const [onWaitlist, setOnWaitlist] = useState(false);
   const [waitlistBusy, setWaitlistBusy] = useState(false);
+  const [messaging, setMessaging] = useState<{ allowed: boolean; reason?: string; quiet_hours?: { enabled: boolean; start_time: string; end_time: string; timezone: string } } | null>(null);
+
+  // Connected clients see the live messaging rules the therapist has set.
+  useEffect(() => {
+    if (!user || !id || connectionStatus !== 'active') { setMessaging(null); return; }
+    (async () => {
+      const { data: tc } = await supabase.from('therapist_clients').select('id')
+        .eq('therapist_user_id', id).eq('client_user_id', user.id).eq('status', 'active').maybeSingle();
+      if (!tc) return;
+      const { data } = await (supabase as any).rpc('client_messaging_status', { p_therapist_client_id: (tc as any).id });
+      if (data) setMessaging(data);
+    })();
+  }, [user, id, connectionStatus]);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
