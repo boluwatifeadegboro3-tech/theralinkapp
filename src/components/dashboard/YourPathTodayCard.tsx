@@ -88,15 +88,7 @@ export function YourPathTodayCard() {
     <motion.section
       layout
       aria-label={t('todaysFocus.path.eyebrow')}
-      className="rounded-2xl p-5 text-foreground"
-      style={{
-        background: 'hsl(var(--card))',
-        borderLeft: `3px solid ${SAGE}`,
-        border: '1px solid hsl(var(--sage) / 0.14)',
-        borderLeftWidth: 3,
-        borderLeftColor: SAGE,
-        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px hsl(var(--sage) / 0.20)',
-      }}
+      className="rounded-[20px] border border-card-border bg-card p-6 text-foreground shadow-soft"
     >
       {/* `layout` on this section animates its height smoothly when the
           stage below switches between the short CarryingStage and the
@@ -699,7 +691,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       })()}
 
       {/* Action slots */}
-      <ul className="space-y-2">
+      <ul className="space-y-3">
         <AnimatePresence initial={false}>
           {actions.map((r, idx) => {
             const done = r.status === 'completed';
@@ -739,15 +731,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
                 onClick={(e) => { if (done) e.stopPropagation(); }}
-                className="rounded-xl px-3 py-2.5"
+                className="rounded-2xl px-4 py-4"
                 style={{
-                  background: done ? 'hsl(var(--sage) / 0.05)' : 'hsl(var(--sage) / 0.08)',
-                  border: `1px solid ${done ? 'hsl(var(--sage) / 0.35)' : 'hsl(var(--sage) / 0.16)'}`,
+                  background: done ? 'hsl(var(--sage) / 0.04)' : 'hsl(var(--surface-warm))',
+                  border: '1px solid hsl(var(--card-border))',
                 }}
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                     style={{
                       background: done ? SAGE : 'hsl(var(--sage) / 0.14)',
                       color: done ? 'hsl(var(--cream))' : SAGE,
@@ -788,12 +780,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       {r.title}
                     </p>
                     {r.body && !done && (
-                      <p className="text-body-xs mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
+                      <p className="text-body-xs mt-1 text-foreground/75 leading-relaxed">{r.body}</p>
                     )}
 
 
                     {r.reason && !done && (
-                      <p className="text-caption mt-1 italic leading-snug text-muted-foreground">{r.reason}</p>
+                      <p className="text-caption mt-2 leading-relaxed text-muted-foreground">{r.reason}</p>
                     )}
                   </div>
                 </div>

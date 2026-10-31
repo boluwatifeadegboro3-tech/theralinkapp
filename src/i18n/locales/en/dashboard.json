@@ -2123,7 +2123,7 @@
       "specific_event_unhealed": "You're allowed to take this gently."
     },
     "noCheckInsYet": "We'll meet you wherever today is.",
-    "fewDaysSince": "It's been a few days. No pressure. just glad you're here.",
+    "fewDaysSince": "It's been a few days. No pressure. Just glad you're here.",
     "moodLow": "Today sounds heavy. Go gently with yourself.",
     "moodMidLow": "A wobblier day. We'll keep things small.",
     "moodMid": "A steady kind of day.",
@@ -3134,7 +3134,7 @@
       "elevatedTitle": "Thera noticed a pattern",
       "elevatedBody": "{{reasons}}. A short reset now tends to keep the rest of the day softer.",
       "watchTitle": "Checking in gently",
-      "watchBodyWithReason": "Thera noticed {{reason}}. No pressure. just here.",
+      "watchBodyWithReason": "Thera noticed {{reason}}. No pressure. Just here.",
       "watchBodyDefault": "Thera is here if you want to land for a minute.",
       "ctaBreathing": "Two minutes of breathing",
       "ctaCalm": "Open a moment of calm",
