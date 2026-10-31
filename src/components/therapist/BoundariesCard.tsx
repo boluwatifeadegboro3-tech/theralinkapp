@@ -50,11 +50,19 @@ export function BoundariesCard() {
   useEffect(() => {
     if (!user) return;
     (async () => {
-      const { data } = await supabase
+      let { data, error: loadError } = await supabase
         .from('profiles')
         .select('between_session_model, review_cadence, boundaries_public_note, messaging_quiet_hours')
         .eq('id', user.id)
         .maybeSingle();
+      // Quiet hours may not exist in the database yet; still load the rest.
+      if (loadError && /messaging_quiet_hours/.test(loadError.message)) {
+        ({ data } = await supabase
+          .from('profiles')
+          .select('between_session_model, review_cadence, boundaries_public_note')
+          .eq('id', user.id)
+          .maybeSingle());
+      }
       if (data) {
         setModel(((data as any).between_session_model ?? '') as BetweenSessionModel | '');
         setCadence(((data as any).review_cadence ?? '') as ReviewCadence | '');
@@ -83,16 +91,19 @@ export function BoundariesCard() {
       return;
     }
     setSaving(true);
-    const { error } = await supabase
+    const base = {
+      between_session_model: model,
+      review_cadence: cadence,
+      boundaries_public_note: note.trim().slice(0, 500) || null,
+      boundaries_configured_at: new Date().toISOString(),
+    };
+    let { error } = await supabase
       .from('profiles')
-      .update({
-        between_session_model: model,
-        review_cadence: cadence,
-        boundaries_public_note: note.trim().slice(0, 500) || null,
-        boundaries_configured_at: new Date().toISOString(),
-        messaging_quiet_hours: quietHours as any,
-      } as any)
+      .update({ ...base, messaging_quiet_hours: quietHours as any } as any)
       .eq('id', user.id);
+    if (error && /messaging_quiet_hours/.test(error.message)) {
+      ({ error } = await supabase.from('profiles').update(base as any).eq('id', user.id));
+    }
     setSaving(false);
     if (error) {
       toast({ title: t('boundariesCard.saveError'), description: error.message, variant: 'destructive' });

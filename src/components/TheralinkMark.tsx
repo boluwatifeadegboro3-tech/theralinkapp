@@ -7,8 +7,7 @@ import type { LucideIcon } from "lucide-react";
  * Typed as a LucideIcon so it can be passed anywhere an icon is expected.
  */
 function TheralinkMarkImpl({ className = "h-4 w-4" }: { className?: string }) {
-  // Never render the mark smaller than 20px: below that it reads as a smudge.
-  className = className.replace(/(^|\s)(h|w)-(2|2\.5|3|3\.5|4)(?=\s|$)/g, '$1$2-5');
+  // Render at exactly the requested icon size so it matches neighbouring icons.
   const hasSize = /(^|\s)(h|w|size)-/.test(className);
   return (
     <img

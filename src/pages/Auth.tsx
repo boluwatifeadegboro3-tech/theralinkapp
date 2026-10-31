@@ -382,8 +382,8 @@ export default function Auth() {
           setMfaFactorId(factorId);
           setMfaCode('');
         } else {
-          if (!rememberMe) sessionStorage.setItem('theralink_session_only', 'true');
-          else sessionStorage.removeItem('theralink_session_only');
+          if (!rememberMe) localStorage.setItem('theralink_session_only', 'true');
+          else localStorage.removeItem('theralink_session_only');
         }
         setCheckingMfa(false);
       }
