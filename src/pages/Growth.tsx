@@ -236,7 +236,18 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 text-[11px] text-muted-foreground">{bandLegend100(t)}</p>
+              <div className="mt-3 max-w-xs" aria-label={bandLegend100(t)}>
+                <div className="relative grid grid-cols-[39fr_30fr_31fr] gap-1">
+                  <span className={`h-1.5 rounded-full ${band === 'struggling' ? 'bg-destructive' : 'bg-muted'}`} />
+                  <span className={`h-1.5 rounded-full ${band === 'gettingBy' ? 'bg-sage' : 'bg-muted'}`} />
+                  <span className={`h-1.5 rounded-full ${band === 'doingWell' ? 'bg-primary' : 'bg-muted'}`} />
+                </div>
+                <div className="mt-1.5 grid grid-cols-[39fr_30fr_31fr] gap-1 text-[10px] leading-tight text-muted-foreground">
+                  <span>{bandLabel(t, 'struggling')}<br /><span className="tabular-nums">0 to 39</span></span>
+                  <span>{bandLabel(t, 'gettingBy')}<br /><span className="tabular-nums">40 to 69</span></span>
+                  <span>{bandLabel(t, 'doingWell')}<br /><span className="tabular-nums">70 to 100</span></span>
+                </div>
+              </div>
             </>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
@@ -325,19 +336,19 @@ export default function Growth() {
         </section>
 
         <section id="progress-life" className="scroll-mt-20 space-y-3">
-          <SectionLabel title="Your life" hint="What keeps showing up, what's going well, what's changing and what helps — from what you've written." />
+          <SectionLabel title="Your life" hint="Drawn from what you've written and said." />
           <ProgressInsights data={data} />
         </section>
 
         <section id="progress-checks" className="scroll-mt-20 space-y-4">
-          <SectionLabel title="Check-ups & focus" hint="Your questionnaire scores over time and the areas you're working on." />
+          <SectionLabel title="Check-ups & focus" hint="Your questionnaire results and what you're working on." />
           <AssessmentProgressCard />
           <GoalProgressSection />
         </section>
 
         <section id="progress-steady" className="scroll-mt-20 space-y-3">
-          <SectionLabel title="Steadiness" hint="How sleep, recovery and practice link to how you feel." />
-          <HowYouCopeCard />
+          <SectionLabel title="Steadiness" hint="How sleep and hard days affect how you feel." />
+          <HowYouCopeCard daily={data.daily} />
         </section>
 
         <div id="progress-more" className="scroll-mt-20 space-y-4 pt-2">
