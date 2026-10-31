@@ -204,7 +204,7 @@ function GoalProgressSection() {
  * card so the page opens on one strong "how am I doing" read rather than a
  * stack of small facts.
  */
-function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDates, summary, checkInCount, previousCheckInCount }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; sessionDates: string[]; summary: string; checkInCount: number; previousCheckInCount: number }) {
+function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDates, summary, checkInCount, previousCheckInCount, measures = [] }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; sessionDates: string[]; summary: string; checkInCount: number; previousCheckInCount: number; measures?: ChangeItem[] }) {
   const { t } = useTranslation('dashboard');
   const band = score != null ? bandFor100(score) : null;
   // Same 3-check-in floor as everywhere else on this page that compares a
@@ -252,11 +252,48 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
       </div>
 
       {summary && <p className="mt-5 border-t border-border pt-5 text-sm leading-6">{summary}</p>}
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {(() => {
+          const counted = daily.filter((d) => d.entries > 0);
+          const steady = counted.filter((d) => d.state === 'steady').length;
+          const hard = counted.filter((d) => d.state === 'hard').length;
+          return [
+            ['Days with an entry', `${counted.length} of ${daily.length}`],
+            ['Steadier days', String(steady)],
+            ['Harder days', String(hard)],
+            ['Sessions', String(sessionDates.length)],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-lg bg-muted/40 px-3 py-2.5">
+              <div className="text-[11px] text-muted-foreground">{label}</div>
+              <div className="mt-0.5 text-base font-semibold tabular-nums text-foreground">{value}</div>
+            </div>
+          ));
+        })()}
+      </div>
+      {measures.length > 0 && (
+        <ul className="mt-4 space-y-1.5 text-sm">
+          {measures.map((m) => (
+            <li key={m.key} className="flex items-start gap-2">
+              <span aria-hidden className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${m.direction === 'flat' ? 'bg-muted-foreground/50' : m.good ? 'bg-primary' : 'bg-destructive'}`} />
+              <span className="text-muted-foreground">{m.sentence}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {checkInCount > 0 && (
         <p className="mt-3 text-xs text-muted-foreground">
           {checkInCount === 1 ? t('growthPage.savedEntry', { count: checkInCount }) : t('growthPage.savedEntries', { count: checkInCount })}
         </p>
       )}
+    </div>
+  );
+}
+
+function SectionLabel({ title, hint }: { title: string; hint: string }) {
+  return (
+    <div>
+      <h2 className="font-display text-xl text-foreground">{title}</h2>
+      <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>
     </div>
   );
 }
