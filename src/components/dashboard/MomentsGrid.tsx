@@ -105,7 +105,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
           <button
             type="button"
             onClick={() => setCrisisOpen(true)}
-            className="tap group relative col-span-2 flex min-h-[116px] flex-col rounded-[20px] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-md overflow-hidden touch-manipulation"
+            className="tap group relative col-span-2 flex min-h-[116px] flex-col rounded-[20px] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift overflow-hidden touch-manipulation"
             style={{ background: 'var(--negative-bg)', border: '1.5px solid hsl(var(--destructive) / 0.35)' }}
           >
             <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: 'hsl(var(--destructive) / 0.14)', color: 'hsl(var(--destructive))' }}>

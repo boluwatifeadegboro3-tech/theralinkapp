@@ -19,7 +19,7 @@ export function TherapistEmptyState({
   return (
     <div className="px-5 md:px-8 py-10 max-w-2xl mx-auto md:mx-0">
       <div
-        className="rounded-[24px] border-[1.5px] border-card-border bg-card p-8 sm:p-10 text-center"
+        className="rounded-[24px] border border-card-border bg-card p-8 sm:p-10 text-center"
         style={{
           background:
             'linear-gradient(135deg, hsl(var(--surface-warm)) 0%, hsl(var(--background)) 100%)',

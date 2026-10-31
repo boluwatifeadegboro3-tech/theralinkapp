@@ -420,7 +420,7 @@ export default function Onboarding() {
           <p className="text-[11px] text-muted-foreground text-center">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
         </div>
 
-        <div className="rounded-3xl bg-card border-[1.5px] border-card-border p-6 md:p-7">
+        <div className="rounded-3xl bg-card border border-card-border p-6 md:p-7">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <Heart className="h-5 w-5 text-primary" />
@@ -440,7 +440,7 @@ export default function Onboarding() {
                   <p className="text-xs text-muted-foreground">{t('onboarding.step1.firstNameHelper')}</p>
                 </div>
                 {cameFromInvite && (
-                  <div className="rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 p-4">
+                  <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4">
                     <p className="text-sm text-foreground">
                       <Trans i18nKey="onboarding.step1.connectedAfterSignup" t={t} values={{ name: invitedTherapistName }} components={{ 1: <strong /> }} />
                     </p>
@@ -465,7 +465,7 @@ export default function Onboarding() {
                       type="button"
                       onClick={() => setHasTherapist(opt.id as 'yes' | 'no')}
                       className={cn(
-                        'h-14 rounded-2xl border-[1.5px] text-sm font-medium font-sans text-left px-4 transition-colors',
+                        'h-14 rounded-2xl border text-sm font-medium font-sans text-left px-4 transition-colors',
                         hasTherapist === opt.id ? 'border-primary bg-primary/5 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
@@ -482,7 +482,7 @@ export default function Onboarding() {
                   <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
 
-                <div className="inline-flex items-center p-1 rounded-full border-[1.5px] border-card-border bg-muted/40" role="tablist">
+                <div className="inline-flex items-center p-1 rounded-full border border-card-border bg-muted/40" role="tablist">
                   <button
                     type="button"
                     onClick={() => setInviteMode('have')}
@@ -520,7 +520,7 @@ export default function Onboarding() {
                     }}
                   />
                 ) : invSent ? (
-                  <div className="p-4 rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 space-y-1">
+                  <div className="p-4 rounded-2xl border border-primary/30 bg-primary/5 space-y-1">
                     <p className="text-sm font-medium text-foreground">{t('onboarding.step3.invitationSent')}</p>
                     <p className="text-xs text-muted-foreground">
                       {t('onboarding.step3.emailedTherapist', { name: invTherapistName || t('onboarding.defaultTherapistName') })}
@@ -607,7 +607,7 @@ export default function Onboarding() {
                         type="button"
                         onClick={() => toggleGoal(g.id)}
                         className={cn(
-                          'w-full flex items-center gap-2 text-left px-4 py-3 rounded-2xl border-[1.5px] text-sm font-medium font-sans transition-colors',
+                          'w-full flex items-center gap-2 text-left px-4 py-3 rounded-2xl border text-sm font-medium font-sans transition-colors',
                           active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                         )}
                       >
@@ -622,7 +622,7 @@ export default function Onboarding() {
                     {customGoals.map((v) => (
                       <span
                         key={v}
-                        className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border-[1.5px] border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
+                        className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
                       >
                         <Check className="h-3.5 w-3.5 text-primary" />
                         {v}
@@ -675,7 +675,7 @@ export default function Onboarding() {
                   <select
                     value={demoAge}
                     onChange={(e) => setDemoAge(e.target.value)}
-                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                    className="w-full h-11 rounded-2xl border border-card-border bg-card px-4 text-sm"
                   >
                     <option value="" disabled>{t('onboarding.step6.ageRangePlaceholder')}</option>
                     <option value="under_18">{t('onboarding.step6.ageUnder18')}</option>
@@ -691,7 +691,7 @@ export default function Onboarding() {
                   <select
                     value={demoTherapyType}
                     onChange={(e) => setDemoTherapyType(e.target.value)}
-                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                    className="w-full h-11 rounded-2xl border border-card-border bg-card px-4 text-sm"
                   >
                     <option value="">{t('onboarding.step6.preferNotToSay')}</option>
                     <option value="self_guided">{t('onboarding.step6.selfGuided')}</option>
@@ -704,7 +704,7 @@ export default function Onboarding() {
                   <select
                     value={demoRegion}
                     onChange={(e) => setDemoRegion(e.target.value)}
-                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                    className="w-full h-11 rounded-2xl border border-card-border bg-card px-4 text-sm"
                   >
                     <option value="" disabled>{t('onboarding.step6.regionPlaceholder')}</option>
                     {countries.map((c) => (
@@ -739,7 +739,7 @@ export default function Onboarding() {
                 </div>
 
                 <div
-                  className="flex items-start gap-3 p-4 rounded-2xl border-[1.5px] border-card-border bg-card cursor-pointer"
+                  className="flex items-start gap-3 p-4 rounded-2xl border border-card-border bg-card cursor-pointer"
                   onClick={() => setEligibility(!eligibility)}
                 >
                   <Checkbox

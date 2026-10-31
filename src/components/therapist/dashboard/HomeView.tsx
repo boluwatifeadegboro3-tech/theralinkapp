@@ -275,7 +275,7 @@ export function HomeView({
       <CredentialReverificationBanner />
 
       {hasDemoClients && onRemoveDemoClients && (
-        <div className="flex items-center justify-between gap-3 rounded-[18px] border-[1.5px] border-border bg-muted/40 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 rounded-[18px] border border-border bg-muted/40 px-4 py-3">
           <span className="text-sm text-muted-foreground">
             {t('homeView.demoBanner')}
           </span>
@@ -300,7 +300,7 @@ export function HomeView({
       {pendingRequests > 0 && (
         <Link
           to="/therapist?tab=requests"
-          className="flex items-center justify-between gap-3 rounded-[18px] border-[1.5px] border-primary/35 bg-primary/5 px-4 py-3.5 hover:bg-primary/10 transition-colors"
+          className="flex items-center justify-between gap-3 rounded-[18px] border border-primary/35 bg-primary/5 px-4 py-3.5 hover:bg-primary/10 transition-colors"
         >
           <span className="flex items-center gap-3 min-w-0">
             <span className="w-9 h-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
@@ -333,7 +333,7 @@ export function HomeView({
       </section>
 
       {/* Stats: one compact row, number over a short label */}
-      <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border-[1.5px] border-card-border">
+      <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border border-card-border">
         {stats.map((s) => (
           <div key={s.label} className="px-2 py-3 text-center min-w-0" title={s.sub}>
             <p className="font-display text-[22px] font-light leading-none text-foreground tabular-nums">
@@ -349,7 +349,7 @@ export function HomeView({
       {/* Imminent session prep. auto-surfaces within 15 min of next session */}
       {imminent && (
         <section
-          className="rounded-[20px] p-5 border-[1.5px] flex items-center gap-4"
+          className="rounded-[20px] p-5 border flex items-center gap-4"
           style={{ background: 'linear-gradient(135deg, #fff8e6 0%, #f0ece0 100%)', borderColor: 'hsl(var(--gold) / 0.35)' }}
         >
           <div className="w-11 h-11 rounded-2xl bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))] flex items-center justify-center shrink-0">
@@ -386,9 +386,9 @@ export function HomeView({
       <section>
         <p className="eyebrow mb-3">{t('homeView.todaysSessions')}</p>
         {loadingSessions ? (
-          <div className="rounded-[18px] bg-card border-[1.5px] border-card-border h-20 animate-pulse" />
+          <div className="rounded-[18px] bg-card border border-card-border h-20 animate-pulse" />
         ) : todaySessions.length === 0 ? (
-          <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-5 text-center">
+          <div className="rounded-[18px] bg-card border border-card-border p-5 text-center">
             <p className="text-sm text-muted-foreground">{t('homeView.noSessionsToday')}</p>
           </div>
         ) : (
@@ -402,7 +402,7 @@ export function HomeView({
               return (
                 <div
                   key={s.id}
-                  className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4 space-y-3"
+                  className="rounded-[18px] bg-card border border-card-border p-4 space-y-3"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -457,7 +457,7 @@ export function HomeView({
                     <button
                       onClick={() => c && onSelectClient(c)}
                       disabled={!c}
-                      className="flex-1 h-8 rounded-full bg-card border-[1.5px] border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-1"
+                      className="flex-1 h-8 rounded-full bg-card border border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-1"
                     >
                       <FileText className="h-3 w-3" />
                       {t('homeView.notes')}
@@ -481,7 +481,7 @@ export function HomeView({
             {awaitingResponse.slice(0, 5).map((c) => (
               <div
                 key={c.id}
-                className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4 flex items-center gap-3"
+                className="rounded-[18px] bg-card border border-card-border p-4 flex items-center gap-3"
               >
                 <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
                   <MessageCircle className="h-4 w-4" />
@@ -517,7 +517,7 @@ export function HomeView({
             {alerts.slice(0, 5).map((c) => (
               <div
                 key={c.id}
-                className="rounded-[18px] p-4 flex items-center gap-3 border-[1.5px] bg-destructive/5 border-destructive/20"
+                className="rounded-[18px] p-4 flex items-center gap-3 border bg-destructive/5 border-destructive/20"
               >
                 <div className="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
                   <AlertTriangle className="h-4 w-4" />
@@ -560,7 +560,7 @@ export function HomeView({
             <select
               value={noteClientId}
               onChange={(e) => setNoteClientId(e.target.value)}
-              className="w-full text-sm rounded-xl border-[1.5px] border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
+              className="w-full text-sm rounded-xl border border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
             >
               <option value="">{t('homeView.selectClientPlaceholder')}</option>
               {internalClients.map((c) => (
@@ -576,7 +576,7 @@ export function HomeView({
               placeholder={t('homeView.notePlaceholder')}
               rows={3}
               maxLength={500}
-              className="text-sm resize-none bg-[hsl(var(--surface-warm))] border-[1.5px]"
+              className="text-sm resize-none bg-[hsl(var(--surface-warm))] border"
             />
 
             <div className="flex justify-end">

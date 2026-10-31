@@ -120,7 +120,7 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
               type="button"
               onClick={() => toggle(group.id, item.id)}
               className={cn(
-                'w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border-[1.5px] text-xs font-medium font-sans transition-colors',
+                'w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border text-xs font-medium font-sans transition-colors',
                 active
                   ? 'border-primary bg-primary/10 text-foreground'
                   : 'border-card-border bg-card text-foreground hover:border-primary/40',
@@ -136,7 +136,7 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
             key={id}
             type="button"
             onClick={() => toggle(group.id, id)}
-            className="w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border-[1.5px] border-primary bg-primary/10 text-xs font-medium text-foreground"
+            className="w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border border-primary bg-primary/10 text-xs font-medium text-foreground"
           >
             <Check className="h-3 w-3 shrink-0 text-primary" />
             {id.replace(/^custom:/, '')}
@@ -158,7 +158,7 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
                   onChange={(e) => onDetailsChange({ ...details, [key]: e.target.value.slice(0, 300) })}
                   rows={2}
                   placeholder={t('onboarding.lifeExperience.detailPlaceholder', 'What is happening, and when it tends to show up')}
-                  className="w-full rounded-xl border-[1.5px] border-card-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
+                  className="w-full rounded-xl border border-card-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
                 />
               </label>
             );
@@ -171,13 +171,13 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
           onChange={(e) => setCustom(e.target.value.slice(0, 200))}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
           placeholder={t('onboarding.lifeExperience.customPlaceholder')}
-          className="flex-1 min-w-0 h-9 px-3 rounded-full border-[1.5px] border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
+          className="flex-1 min-w-0 h-9 px-3 rounded-full border border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
         />
         <button
           type="button"
           onClick={addCustom}
           disabled={!custom.trim()}
-          className="shrink-0 whitespace-nowrap h-9 px-3 rounded-full border-[1.5px] border-primary/40 bg-primary/10 text-xs text-foreground inline-flex items-center gap-1 disabled:opacity-40"
+          className="shrink-0 whitespace-nowrap h-9 px-3 rounded-full border border-primary/40 bg-primary/10 text-xs text-foreground inline-flex items-center gap-1 disabled:opacity-40"
         >
           <Plus className="h-3 w-3" /> {t('onboarding.lifeExperience.addButton')}
         </button>
