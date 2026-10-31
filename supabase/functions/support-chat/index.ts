@@ -265,6 +265,28 @@ serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
+    // Crisis language here must reach a human, not just change Thera's own
+    // reply — every other crisis-detection surface (therapist_client_messages,
+    // check-ins) writes to risk_flags, and notify_therapist_of_risk_flag
+    // already fires on any insert into that table regardless of source,
+    // alerting the client's connected therapist or escalating to admin if
+    // they have none. This was the one surface that scanned for crisis
+    // language but never told anyone. Awaited (not fire-and-forget): edge
+    // function isolates can be torn down right after the response is sent,
+    // so an un-awaited write here could silently never land. A write
+    // failure is logged, not thrown — it must never block the crisis-
+    // resource reply itself.
+    if (isCrisis) {
+      const { error: riskFlagError } = await supabase.from("risk_flags").insert({
+        user_id: authenticatedUserId,
+        reason: `Crisis language in Thera chat: ${crisisScan.terms.join(", ")}`,
+        resolved: false,
+      });
+      if (riskFlagError) {
+        console.error("Failed to write risk_flags row for Thera chat crisis language:", riskFlagError);
+      }
+    }
+
     const chatDenied = await requireAiConsent(supabase, authenticatedUserId, "ai", corsHeaders);
     if (chatDenied) return chatDenied;
 
