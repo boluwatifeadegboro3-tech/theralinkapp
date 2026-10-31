@@ -48,19 +48,20 @@ function useExtras() {
 function AssessmentRowView({ t }: { t: AssessmentTrend }) {
   const label = NAMES[t.type];
   return (
-    <li className="flex items-center justify-between gap-3 py-3">
-      <div className="min-w-0">
-        <p className="text-sm font-medium text-foreground">{label.what} <span className="font-normal text-muted-foreground">· {label.name}</span></p>
-        <p className="mt-0.5 text-xs capitalize text-muted-foreground">
-          {t.count > 1 ? `${sev(t.firstSeverity)} → ${sev(t.latestSeverity)}` : sev(t.latestSeverity)} · {format(new Date(t.latestDate), 'd MMM')}
+    <li className="py-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-sm font-medium text-foreground">{label.what}</p>
+        <p className="font-display text-xl leading-none tabular-nums text-foreground">
+          {t.count > 1 && <span className="text-muted-foreground">{t.first} → </span>}{t.latest}
         </p>
       </div>
-      <div className="shrink-0 text-right">
-        <p className="font-display text-lg leading-none text-foreground">{t.count > 1 ? <><span className="text-muted-foreground">{t.first} → </span>{t.latest}</> : t.latest}</p>
-        {t.improved !== null && (
-          <p className={`mt-1 text-[11px] font-medium ${t.improved ? 'text-primary' : 'text-destructive'}`}>{t.improved ? 'Improved' : 'Harder'} ({t.change > 0 ? '+' : ''}{t.change})</p>
-        )}
+      <div className="mt-1 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+        <span className="capitalize">{t.count > 1 ? `${sev(t.firstSeverity)} → ${sev(t.latestSeverity)}` : sev(t.latestSeverity)}</span>
+        <span>{label.name}, {format(new Date(t.latestDate), 'd MMM')}</span>
       </div>
+      {t.improved !== null && (
+        <p className={`mt-1.5 text-xs font-medium ${t.improved ? 'text-primary' : 'text-destructive'}`}>{t.improved ? 'Improved since your first' : 'Harder than your first'}</p>
+      )}
     </li>
   );
 }
@@ -70,26 +71,42 @@ export function AssessmentProgressCard() {
   if (!data) return null;
   return (
     <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader icon={ClipboardCheck} title="Your questionnaires" subtitle="Standard questionnaires therapists use, comparing your first and latest answers." />
+      <CardHeader icon={ClipboardCheck} title="Your questionnaires" />
       {data.assessments.length ? (
-        <ul className="mt-3 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
+        <ul className="mt-2 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
       ) : (
         <p className="mt-3 text-sm text-muted-foreground">You haven't taken one yet. Taking one now gives you a starting point to compare against later.</p>
       )}
-      <Link to="/assessment" className="mt-3 inline-block text-xs font-medium text-primary">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
+      <Link to="/assessment" className="mt-3 inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-medium text-primary hover:border-primary/40">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
     </section>
   );
 }
 
-/** Mind-body link, bounce-back speed, what worked and homework — each line only when the data backs it. */
-export function HowYouCopeCard() {
+/** Mind-body link, bounce-back speed, steady/hard day split and homework — each only when the data backs it. */
+export function HowYouCopeCard({ daily = [] }: { daily?: { entries: number; state?: string | null }[] }) {
   const { data } = useExtras();
   if (!data) return null;
   const { sleep, bounce, homework } = data;
-  if (!sleep && !bounce && !homework) return null;
+  const counted = daily.filter((d) => d.entries > 0);
+  const steady = counted.filter((d) => d.state === 'steady').length;
+  const hard = counted.filter((d) => d.state === 'hard').length;
+  const hasDays = counted.length >= 3;
+  if (!sleep && !bounce && !homework && !hasDays) {
+    return (
+      <section className="rounded-2xl border border-dashed border-border bg-card p-5 sm:p-6">
+        <p className="text-sm leading-6 text-muted-foreground">This fills in after a few more check-ins that include your sleep and mood. Nothing is guessed.</p>
+      </section>
+    );
+  }
   return (
     <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader icon={Activity} title="Recovery and steadiness" subtitle="How sleep, hard days and practice show up in your check-ins." />
+      <CardHeader icon={Activity} title="Recovery and steadiness" />
+      {hasDays && (
+        <div className="mt-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your days</p>
+          <p className="mt-1.5 text-sm text-foreground">Of <b>{counted.length}</b> days with an entry, <b>{steady}</b> felt steadier and <b>{hard}</b> felt harder.</p>
+        </div>
+      )}
       <div className="mt-4 space-y-5">
         {sleep && (
           <div>
