@@ -506,11 +506,9 @@ export function useProgressStory(range: StoryRange) {
         (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
         (row.data?.words ?? []).forEach((item: unknown) => bump(item, row.created_at));
       }
-      for (const row of tools) {
-        bump(row.entry_data?.theme, row.created_at);
-        bump(row.entry_data?.focus_area, row.created_at);
-        bump(row.entry_data?.emotion, row.created_at);
-      }
+      // Tool entries' theme/focus fields are app tool names (e.g. "worry
+      // scheduler"), not real-life themes, so they never feed patterns.
+      void tools;
 
       // Memory facts' subjects are the AI's own short phrase (2-5 words per
       // its extraction prompt) rather than a tag — isValidPatternLabel's

@@ -37,7 +37,7 @@ const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
  */
 const RING_STROKE: Record<WellbeingBand, string> = {
   doingWell: 'hsl(var(--primary))',
-  gettingBy: '#d97706',
+  gettingBy: 'hsl(var(--sage))',
   struggling: 'hsl(var(--destructive))',
 };
 
