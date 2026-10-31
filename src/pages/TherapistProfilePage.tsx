@@ -613,34 +613,49 @@ export default function TherapistProfilePage() {
               </SectionCard>
             )}
 
-            {/* 4b. GETTING STARTED */}
-            {(t.welcome_message || t.treatment_philosophy || t.first_session_expectations) && (
-              <SectionCard title={tr('profilePage.gettingStarted')} icon={BookOpen}>
-                {t.welcome_message && (
-                  <div className="rounded-lg border-l-2 border-primary bg-muted/40 px-4 py-3">
-                    <p className="text-sm text-foreground whitespace-pre-line leading-relaxed italic">
-                      "{t.welcome_message}"
+            {/* 4b. GETTING STARTED — always shown so clients know what to look for */}
+            <SectionCard title={tr('profilePage.gettingStarted')} icon={BookOpen}>
+              {[
+                { label: 'A welcome from me', value: t.welcome_message, quote: true },
+                { label: tr('profilePage.firstSessionExpectationsLabel'), value: t.first_session_expectations || t.public_what_to_expect },
+                { label: tr('profilePage.treatmentPhilosophyLabel'), value: t.treatment_philosophy || t.therapist_how_i_work },
+              ].map(({ label, value, quote }) => (
+                <div key={label} className="rounded-lg border border-border bg-muted/30 px-4 py-3">
+                  <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-1.5">{label}</div>
+                  {value ? (
+                    <p className={`text-sm text-foreground whitespace-pre-line leading-relaxed max-w-[65ch] ${quote ? 'italic' : ''}`}>
+                      {quote ? `"${value}"` : value}
                     </p>
-                  </div>
-                )}
-                {t.treatment_philosophy && (
-                  <div>
-                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.treatmentPhilosophyLabel')}</div>
-                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
-                      {t.treatment_philosophy}
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Not added yet — you can ask about this when you send a request.</p>
+                  )}
+                </div>
+              ))}
+            </SectionCard>
+
+            {/* 4c. MESSAGING & BOUNDARIES */}
+            <SectionCard title="Messaging between sessions" icon={MessageSquare}>
+              {messaging ? (
+                <div className="space-y-2 text-sm">
+                  <p className="text-foreground">
+                    {messaging.allowed
+                      ? 'You can message this therapist right now.'
+                      : messaging.reason === 'quiet_hours'
+                        ? 'It is currently their quiet hours, so messages are paused.'
+                        : 'Messaging is currently switched off for your connection.'}
+                  </p>
+                  {messaging.quiet_hours?.enabled && (
+                    <p className="text-muted-foreground">
+                      Quiet hours: {messaging.quiet_hours.start_time}–{messaging.quiet_hours.end_time} ({messaging.quiet_hours.timezone}). Messages can't be sent during this time.
                     </p>
-                  </div>
-                )}
-                {t.first_session_expectations && (
-                  <div>
-                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.firstSessionExpectationsLabel')}</div>
-                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
-                      {t.first_session_expectations}
-                    </p>
-                  </div>
-                )}
-              </SectionCard>
-            )}
+                  )}
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Once you're connected, you can message this therapist between sessions. They set their own quiet hours and how often they read messages, and you'll see those here. Messages aren't for emergencies — use Get help if you need support now.
+                </p>
+              )}
+            </SectionCard>
 
             {/* 5. PRACTICAL INFORMATION (moved up: fee/format/availability matter more for a client deciding than credentials/awards, below) */}
             <SectionCard title={tr('profilePage.practicalInformation')} icon={CalendarDays}>
