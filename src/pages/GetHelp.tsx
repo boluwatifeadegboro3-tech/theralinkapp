@@ -91,9 +91,7 @@ export default function GetHelp() {
 
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
-          <CrisisSupport className="mb-6" />
-
-          {/* Emergency Notice */}
+          {/* Emergency Notice — always first on this page */}
           <section
             aria-labelledby="crisis-heading"
             role="region"
@@ -142,6 +140,8 @@ export default function GetHelp() {
               </p>
             </CardContent>
           </Card>
+
+          <CrisisSupport className="mb-8" />
 
           {/* Grounding Tips */}
           <Card className="mb-8 border-primary/20">
