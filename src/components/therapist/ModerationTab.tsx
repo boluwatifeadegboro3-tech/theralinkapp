@@ -15,6 +15,8 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { isToday, isTomorrow, addDays } from 'date-fns';
 import { format } from '@/lib/dateFormat';
+import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
+import { isPaidModeratorEligible } from '@/lib/therapistSubscription';
 interface Assignment {
   id: string;
   circle_id: string;
@@ -84,6 +86,8 @@ interface Payout {
 export function ModerationTab() {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
+  const { status: subStatus, loading: subLoading, createCheckout, checkoutLoading } = useTherapistSubscription();
+  const qualifiesForPaidModeration = isPaidModeratorEligible(subStatus?.tier);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [sessions, setSessions] = useState<ModeratorSession[]>([]);
   const [earnings, setEarnings] = useState<Earnings | null>(null);
