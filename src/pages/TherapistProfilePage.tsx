@@ -155,6 +155,14 @@ export default function TherapistProfilePage() {
     })();
   }, [user, id, connectionStatus]);
 
+  // Everyone sees the therapist's published messaging rules before connecting.
+  const [boundaries, setBoundaries] = useState<{ between_session_model?: string | null; review_cadence?: string | null; public_note?: string | null; quiet_hours?: { start_time: string; end_time: string; timezone: string } | null } | null>(null);
+  useEffect(() => {
+    if (!id) return;
+    (supabase as any).rpc('get_therapist_public_boundaries', { p_therapist_id: id })
+      .then(({ data }: any) => setBoundaries(data ?? null));
+  }, [id]);
+
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
@@ -663,11 +671,36 @@ export default function TherapistProfilePage() {
                     </p>
                   )}
                 </div>
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Once you're connected, you can message this therapist between sessions. They set their own quiet hours and how often they read messages, and you'll see those here. Messages aren't for emergencies — use Get help if you need support now.
-                </p>
-              )}
+              ) : null}
+              {(() => {
+                const model: Record<string, string> = {
+                  pre_session_only: 'Messages are read before your next session.',
+                  reviews_summaries: 'They review summaries of your activity between sessions.',
+                  occasional: 'They reply to messages occasionally between sessions.',
+                  per_client: 'They agree how messaging works with each client.',
+                };
+                const cadence: Record<string, string> = {
+                  before_appointments: 'Messages are checked before appointments.',
+                  weekly: 'Messages are checked once a week.',
+                  on_demand: 'Messages are checked as they arrive, within working hours.',
+                  never: 'Messages are not reviewed between sessions.',
+                };
+                const lines = [
+                  boundaries?.between_session_model && model[boundaries.between_session_model],
+                  boundaries?.review_cadence && cadence[boundaries.review_cadence],
+                  !messaging && boundaries?.quiet_hours && `Quiet hours: ${boundaries.quiet_hours.start_time}–${boundaries.quiet_hours.end_time} (${boundaries.quiet_hours.timezone}).`,
+                ].filter(Boolean) as string[];
+                return (
+                  <div className={`space-y-2 text-sm ${messaging ? 'mt-3' : ''}`}>
+                    {lines.map((l) => <p key={l} className="text-foreground">{l}</p>)}
+                    {boundaries?.public_note && <p className="text-muted-foreground">{boundaries.public_note}</p>}
+                    {!messaging && lines.length === 0 && (
+                      <p className="text-muted-foreground">Once you're connected, you can message this therapist between sessions.</p>
+                    )}
+                    <p className="text-xs text-muted-foreground">Messages aren't for emergencies. Use Get help if you need support now.</p>
+                  </div>
+                );
+              })()}
             </SectionCard>
 
             {/* 5. PRACTICAL INFORMATION (moved up: fee/format/availability matter more for a client deciding than credentials/awards, below) */}
