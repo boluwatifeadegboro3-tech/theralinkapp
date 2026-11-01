@@ -7513,6 +7513,10 @@ export type Database = {
           pending_sessions: number
         }[]
       }
+      get_therapist_public_boundaries: {
+        Args: { p_therapist_id: string }
+        Returns: Json
+      }
       get_therapist_ratings_aggregate: {
         Args: { p_therapist_ids: string[] }
         Returns: {
