@@ -15,6 +15,20 @@ import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 
 const SESSION_FORMAT_VALUES: Array<'in_person' | 'online' | 'both'> = ['in_person', 'online', 'both'];
 
+const DISCOVERABILITY_COLUMNS = 'discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, public_focus_areas, public_session_format, public_accepting_clients, nickname';
+const prefetchCache = new Map<string, Promise<any>>();
+
+/** Start loading the public-profile settings early (e.g. when Settings opens) so the section shows instantly. */
+export function prefetchDiscoverability(userId: string) {
+  if (!prefetchCache.has(userId)) {
+    const p = Promise.resolve(
+      supabase.from('profiles').select(DISCOVERABILITY_COLUMNS).eq('id', userId).single(),
+    ).then((r) => r.data, () => null);
+    prefetchCache.set(userId, p);
+  }
+  return prefetchCache.get(userId)!;
+}
+
 export function DiscoverabilitySection() {
   const { t } = useTranslation('settings');
   const { user } = useAuth();
