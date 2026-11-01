@@ -2982,6 +2982,7 @@ export type Database = {
           location: string | null
           max_client_age: number | null
           memberships: string | null
+          messaging_quiet_hours: Json | null
           min_client_age: number | null
           moderation_reason: string | null
           moderation_updated_at: string | null
@@ -3186,6 +3187,7 @@ export type Database = {
           location?: string | null
           max_client_age?: number | null
           memberships?: string | null
+          messaging_quiet_hours?: Json | null
           min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
@@ -3390,6 +3392,7 @@ export type Database = {
           location?: string | null
           max_client_age?: number | null
           memberships?: string | null
+          messaging_quiet_hours?: Json | null
           min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
@@ -7510,6 +7513,10 @@ export type Database = {
           pending_sessions: number
         }[]
       }
+      get_therapist_public_boundaries: {
+        Args: { p_therapist_id: string }
+        Returns: Json
+      }
       get_therapist_ratings_aggregate: {
         Args: { p_therapist_ids: string[] }
         Returns: {
@@ -7571,6 +7578,7 @@ export type Database = {
         Returns: boolean
       }
       is_verified_therapist: { Args: { _uid: string }; Returns: boolean }
+      is_within_quiet_hours: { Args: { p_quiet_hours: Json }; Returns: boolean }
       join_organization_via_invite: { Args: { p_code: string }; Returns: Json }
       lookup_client_therapist_invite: {
         Args: { _token: string }
