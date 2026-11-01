@@ -92,6 +92,13 @@
       "when": 1793043064350,
       "tag": "0012_intake_gated_connection_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793498004075,
+      "tag": "0013_messaging_quiet_hours",
+      "breakpoints": true
     }
   ]
 }
