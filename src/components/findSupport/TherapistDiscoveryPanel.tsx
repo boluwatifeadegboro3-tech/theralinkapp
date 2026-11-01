@@ -409,6 +409,11 @@ export function TherapistDiscoveryPanel({
       )}
 
       {/* Results */}
+      {!loading && therapists.length > 0 && (
+        <p className="text-[13px] mb-3" style={{ color: inkSoft }}>
+          {filtered.length === 1 ? '1 therapist' : `${filtered.length} therapists`}
+        </p>
+      )}
       {loading ? (
         <div className="text-center py-12 text-[14px]" style={{ color: inkSoft, fontStyle: 'italic' }}>
           {t('therapistDiscoveryPanel.loading')}
