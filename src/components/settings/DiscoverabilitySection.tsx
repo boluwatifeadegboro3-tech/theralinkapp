@@ -12,8 +12,23 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
+import { BrandLoader } from '@/components/BrandLoader';
 
 const SESSION_FORMAT_VALUES: Array<'in_person' | 'online' | 'both'> = ['in_person', 'online', 'both'];
+
+const DISCOVERABILITY_COLUMNS = 'discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, public_focus_areas, public_session_format, public_accepting_clients, nickname';
+const prefetchCache = new Map<string, Promise<any>>();
+
+/** Start loading the public-profile settings early (e.g. when Settings opens) so the section shows instantly. */
+export function prefetchDiscoverability(userId: string) {
+  if (!prefetchCache.has(userId)) {
+    const p = Promise.resolve(
+      supabase.from('profiles').select(DISCOVERABILITY_COLUMNS).eq('id', userId).single(),
+    ).then((r) => r.data, () => null);
+    prefetchCache.set(userId, p);
+  }
+  return prefetchCache.get(userId)!;
+}
 
 export function DiscoverabilitySection() {
   const { t } = useTranslation('settings');
@@ -44,9 +59,9 @@ export function DiscoverabilitySection() {
   useEffect(() => {
     if (!user) return;
     (async () => {
-      const { data } = await supabase.from('profiles')
-        .select('discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, public_focus_areas, public_session_format, public_accepting_clients, nickname')
-        .eq('id', user.id).single();
+      const data = await prefetchDiscoverability(user.id);
+      // Later visits re-read fresh values instead of a stale cached copy.
+      prefetchCache.delete(user.id);
       if (data) {
         const d = data as any;
         setDiscoverable(!!d.discoverable);
@@ -200,7 +215,7 @@ export function DiscoverabilitySection() {
     );
   };
 
-  if (!loaded) return null;
+  if (!loaded) return <div className="flex justify-center py-6"><BrandLoader /></div>;
 
   return (
     <Card>
