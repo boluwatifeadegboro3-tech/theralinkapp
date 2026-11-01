@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
+import { BrandLoader } from '@/components/BrandLoader';
 
 const SESSION_FORMAT_VALUES: Array<'in_person' | 'online' | 'both'> = ['in_person', 'online', 'both'];
 
@@ -214,7 +215,7 @@ export function DiscoverabilitySection() {
     );
   };
 
-  if (!loaded) return null;
+  if (!loaded) return <div className="flex justify-center py-6"><BrandLoader /></div>;
 
   return (
     <Card>

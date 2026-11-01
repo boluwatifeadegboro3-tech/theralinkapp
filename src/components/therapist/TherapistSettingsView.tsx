@@ -11,7 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { QuietModeCard } from './QuietModeCard';
 import { BoundariesCard } from './BoundariesCard';
-import { DiscoverabilitySection } from '@/components/settings/DiscoverabilitySection';
+import { DiscoverabilitySection, prefetchDiscoverability } from '@/components/settings/DiscoverabilitySection';
 import { SecuritySettings } from '@/components/settings/SecuritySettings';
 import { TherapistNotificationPreferencesCard } from './settings/TherapistNotificationPreferencesCard';
 import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
@@ -63,6 +63,7 @@ export function TherapistSettingsView({
 
   useEffect(() => {
     if (!user) return;
+    prefetchDiscoverability(user.id);
     supabase.from('profiles').select('allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
       if (data) {
         setAllowMessaging((data as any).allow_client_messaging ?? false);
