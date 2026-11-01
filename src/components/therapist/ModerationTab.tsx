@@ -397,6 +397,24 @@ export function ModerationTab() {
     );
   }
 
+  if (assignments.length === 0 && !subLoading && !qualifiesForPaidModeration) {
+    return (
+      <Card>
+        <CardContent className="py-12 text-center space-y-4">
+          <Users className="h-12 w-12 text-muted-foreground mx-auto" />
+          <Badge variant="outline">{t('moderation.proOnlyBadge', 'Pro plan')}</Badge>
+          <h3 className="text-lg font-semibold">{t('moderation.proOnlyTitle', 'The paid moderator programme is for Pro therapists')}</h3>
+          <p className="text-muted-foreground max-w-md mx-auto">
+            {t('moderation.proOnlyDesc', 'Paid moderators lead structured peer support circles and are paid for each approved session. To qualify, you need an active Pro plan.')}
+          </p>
+          <Button onClick={() => createCheckout('pro', 'monthly')} disabled={checkoutLoading}>
+            {t('moderation.upgradeToPro', 'Upgrade to Pro')}
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
   if (assignments.length === 0) {
     return (
       <Card>
