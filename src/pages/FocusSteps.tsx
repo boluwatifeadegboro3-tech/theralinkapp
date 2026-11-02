@@ -53,7 +53,7 @@ export default function FocusSteps() {
   }, [data, t]);
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="tl-step-enter min-h-screen bg-background pb-24">
       <div className="mx-auto w-full max-w-2xl px-4 pt-4">
         <SmartBackButton fallback="/dashboard" label={t('focusStepsPage.back')} className="-ml-2 mb-2" />
         <h1 className="font-serif text-2xl text-foreground">{t('focusStepsPage.title')}</h1>

@@ -115,7 +115,7 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border bg-sidebar">
+    <Sidebar collapsible="none" className="h-screen border-r border-border bg-sidebar">
       <SidebarContent className="pt-4 flex flex-col justify-between h-full">
         <SidebarGroup>
           {!collapsed && <SidebarGroupLabel className="text-[10px] uppercase tracking-wider text-muted-foreground/70 px-3 mb-1">{t('therapistSidebar.groups.main')}</SidebarGroupLabel>}
