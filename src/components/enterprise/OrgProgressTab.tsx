@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Lock, TrendingUp } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { BrandLoader } from '@/components/ui/brand-loader';
+import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from '@/lib/dateFormat';
 
