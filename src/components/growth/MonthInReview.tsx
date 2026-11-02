@@ -417,78 +417,87 @@ function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
  * week by week, notable days and what was actually used. Anything without
  * data is simply left out — nothing is estimated. */
 function MonthDetails({ stats: s }: { stats: MonthStats }) {
-  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <section className="rounded-xl border border-border bg-card p-4">
-      <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{title}</h4>
-      <div className="mt-3">{children}</div>
+  const Section = ({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) => (
+    <section className="rounded-2xl border border-border bg-card p-5">
+      <header className="flex items-baseline gap-3">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">{n}</span>
+        <div className="min-w-0">
+          <h4 className="text-sm font-semibold text-foreground">{title}</h4>
+          {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
+        </div>
+      </header>
+      <div className="mt-4">{children}</div>
     </section>
   );
   const maxWeek = Math.max(1, ...s.weeks.map((w) => w.checkIns));
+  let n = 0;
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="space-y-3">
+      <p className="pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">The month in numbers</p>
+
       {s.averages.length > 0 && (
-        <Section title="How you felt on average">
-          <ul className="space-y-2.5">
+        <Section n={++n} title="How you felt on average" hint="Compared with the month before. For stress, lower is easier.">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {s.averages.map((a) => {
               const diff = a.prev !== null && a.value !== null ? Math.round((a.value - a.prev) * 10) / 10 : null;
               const better = diff !== null && diff !== 0 && (diff > 0) === a.higherIsBetter;
               return (
-                <li key={a.key} className="text-sm">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-foreground">{a.label}</span>
-                    <span className="font-medium text-foreground">{a.value}<span className="text-muted-foreground">/10</span></span>
+                <div key={a.key} className="rounded-xl bg-muted/50 p-3">
+                  <p className="text-xs text-muted-foreground">{a.label}</p>
+                  <p className="mt-1 text-xl font-semibold text-foreground">{a.value}<span className="text-xs font-normal text-muted-foreground"> /10</span></p>
+                  <div className="mt-2 h-1 rounded-full bg-background">
+                    <div className="h-1 rounded-full bg-primary" style={{ width: `${(a.value ?? 0) * 10}%` }} />
                   </div>
-                  <div className="mt-1 h-1.5 rounded-full bg-muted">
-                    <div className="h-1.5 rounded-full bg-primary" style={{ width: `${(a.value ?? 0) * 10}%` }} />
-                  </div>
-                  {diff !== null && diff !== 0 && (
-                    <p className={`mt-1 text-xs ${better ? 'text-primary' : 'text-muted-foreground'}`}>
-                      {diff > 0 ? 'Up' : 'Down'} {Math.abs(diff)} from last month{better ? ', a positive shift' : ''}
-                    </p>
-                  )}
-                </li>
+                  <p className={`mt-2 text-[11px] ${better ? 'text-primary' : 'text-muted-foreground'}`}>
+                    {diff === null ? 'No earlier month' : diff === 0 ? 'Same as last month' : `${diff > 0 ? 'Up' : 'Down'} ${Math.abs(diff)} on last month`}
+                  </p>
+                </div>
               );
             })}
-          </ul>
-          <p className="mt-3 text-xs text-muted-foreground">For stress, lower is easier.</p>
+          </div>
         </Section>
       )}
 
-      <Section title="Week by week">
-        <ul className="space-y-2">
+      <Section n={++n} title="Week by week" hint={`You checked in on ${s.activeDays} of ${s.daysInMonth} days.`}>
+        <ul className="space-y-2.5">
           {s.weeks.map((w) => (
-            <li key={w.label} className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 text-sm">
+            <li key={w.label} className="grid grid-cols-[5rem_1fr_7.5rem] items-center gap-3 text-sm">
               <span className="text-muted-foreground">Days {w.label}</span>
-              <div className="h-1.5 rounded-full bg-muted">
-                <div className="h-1.5 rounded-full bg-primary/70" style={{ width: `${(w.checkIns / maxWeek) * 100}%` }} />
+              <div className="h-2 rounded-full bg-muted">
+                <div className="h-2 rounded-full bg-primary/70" style={{ width: `${(w.checkIns / maxWeek) * 100}%` }} />
               </div>
-              <span className="text-xs text-muted-foreground">
-                {w.checkIns} check-in{w.checkIns === 1 ? '' : 's'}{w.avgMood !== null ? `, mood ${w.avgMood}` : ''}
+              <span className="text-right text-xs text-muted-foreground">
+                {w.checkIns} check-in{w.checkIns === 1 ? '' : 's'}{w.avgMood !== null ? ` · mood ${w.avgMood}` : ''}
               </span>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-muted-foreground">You checked in on {s.activeDays} of {s.daysInMonth} days.</p>
       </Section>
 
-      {(s.bestDay || s.hardestDay) && (
-        <Section title="Days that stood out">
-          <dl className="space-y-2 text-sm">
-            {s.bestDay && (<div className="flex justify-between gap-2"><dt className="text-muted-foreground">Lightest day</dt><dd className="text-foreground">{s.bestDay.date}, mood {s.bestDay.mood}/10</dd></div>)}
-            {s.hardestDay && (<div className="flex justify-between gap-2"><dt className="text-muted-foreground">Heaviest day</dt><dd className="text-foreground">{s.hardestDay.date}, mood {s.hardestDay.mood}/10</dd></div>)}
-          </dl>
-        </Section>
-      )}
+      <div className="grid gap-3 sm:grid-cols-2">
+        {(s.bestDay || s.hardestDay) && (
+          <Section n={++n} title="Days that stood out">
+            <dl className="space-y-3 text-sm">
+              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">Lightest day</dt><dd className="mt-0.5 font-medium text-foreground">{s.bestDay.date} · mood {s.bestDay.mood}/10</dd></div>)}
+              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">Heaviest day</dt><dd className="mt-0.5 font-medium text-foreground">{s.hardestDay.date} · mood {s.hardestDay.mood}/10</dd></div>)}
+            </dl>
+          </Section>
+        )}
 
-      {(s.toolsUsed > 0 || s.actionsDone > 0) && (
-        <Section title="What you did for yourself">
-          <dl className="space-y-2 text-sm">
-            {s.toolsUsed > 0 && (<div className="flex justify-between gap-2"><dt className="text-muted-foreground">Tools completed</dt><dd className="text-foreground">{s.toolsUsed}</dd></div>)}
-            {s.actionsDone > 0 && (<div className="flex justify-between gap-2"><dt className="text-muted-foreground">Steps taken</dt><dd className="text-foreground">{s.actionsDone}{s.actionsHelpful > 0 ? `, ${s.actionsHelpful} felt helpful` : ''}</dd></div>)}
-          </dl>
-          {s.topTools.length > 0 && <p className="mt-3 text-xs text-muted-foreground">Most used: {s.topTools.join(', ')}</p>}
-        </Section>
-      )}
+        {(s.toolsUsed > 0 || s.actionsDone > 0) && (
+          <Section n={++n} title="What you did for yourself">
+            <dl className="grid grid-cols-2 gap-3 text-sm">
+              {s.toolsUsed > 0 && (<div><dt className="text-xs text-muted-foreground">Tools completed</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.toolsUsed}</dd></div>)}
+              {s.actionsDone > 0 && (<div><dt className="text-xs text-muted-foreground">Steps taken</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.actionsDone}</dd>{s.actionsHelpful > 0 && <p className="text-[11px] text-primary">{s.actionsHelpful} felt helpful</p>}</div>)}
+            </dl>
+            {s.topTools.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {s.topTools.map((tool) => <span key={tool} className="rounded-full bg-muted px-2.5 py-1 text-xs text-foreground">{tool}</span>)}
+              </div>
+            )}
+          </Section>
+        )}
+      </div>
     </div>
   );
 }
