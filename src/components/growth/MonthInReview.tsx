@@ -152,7 +152,10 @@ export function MonthInReview() {
       const toolCounts = new Map<string, number>();
       (tools ?? []).forEach((x) => toolCounts.set(x.tool_type, (toolCounts.get(x.tool_type) || 0) + 1));
       const topTools = [...toolCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3)
-        .map(([k]) => k.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase()));
+        .map(([k]) => {
+          const name = k.replace(/^moment[_-]?/i, '').replace(/cant/i, "can't").replace(/[_-]+/g, ' ').trim();
+          return (name || k).replace(/^\w/, (c) => c.toUpperCase());
+        });
 
       setStats({
         averages, weeks,
