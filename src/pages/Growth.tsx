@@ -204,6 +204,45 @@ function GoalProgressSection() {
  * card so the page opens on one strong "how am I doing" read rather than a
  * stack of small facts.
  */
+const fmtDay = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+
+/** Plain-sentence detail for the chosen period, built only from days that
+ * actually have a mood value. Each line is hidden when the data can't back it. */
+function PeriodDetail({ daily, rangeLabel }: { daily: DayPoint[]; rangeLabel: string }) {
+  const rated = daily.filter((d) => d.value != null) as (DayPoint & { value: number })[];
+  if (rated.length < 2) {
+    return <p className="mt-4 text-sm text-muted-foreground">A fuller summary appears after a few more days with a mood rating. Nothing is guessed.</p>;
+  }
+  const avg = rated.reduce((a, d) => a + d.value, 0) / rated.length;
+  const best = rated.reduce((a, d) => (d.value > a.value ? d : a));
+  const hardest = rated.reduce((a, d) => (d.value < a.value ? d : a));
+  const lines: string[] = [
+    `Across ${rangeLabel.toLowerCase()}, you rated your mood on ${rated.length} ${rated.length === 1 ? 'day' : 'days'}, averaging ${avg.toFixed(1)} out of 10.`,
+  ];
+  if (best.value !== hardest.value) {
+    lines.push(`Your brightest day was ${fmtDay(best.date)} (${best.value}/10) and your hardest was ${fmtDay(hardest.date)} (${hardest.value}/10).`);
+  } else {
+    lines.push(`Your mood held at ${best.value}/10 on every day you rated it.`);
+  }
+  if (rated.length >= 6) {
+    const half = Math.floor(rated.length / 2);
+    const a = rated.slice(0, half).reduce((x, d) => x + d.value, 0) / half;
+    const b = rated.slice(half).reduce((x, d) => x + d.value, 0) / (rated.length - half);
+    const diff = b - a;
+    lines.push(Math.abs(diff) < 0.5
+      ? 'Your mood was about the same in the second half of this period as the first.'
+      : `In the second half of this period your mood was ${Math.abs(diff).toFixed(1)} points ${diff > 0 ? 'higher' : 'lower'} on average than in the first half.`);
+  }
+  return (
+    <div className="mt-4 rounded-lg border border-border/70 px-4 py-3">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">This period in detail</p>
+      <ul className="mt-2 space-y-1.5 text-sm leading-6 text-foreground">
+        {lines.map((l) => <li key={l}>{l}</li>)}
+      </ul>
+    </div>
+  );
+}
+
 function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDates, summary, checkInCount, previousCheckInCount, measures = [] }: { score: number | null; previousScore: number | null; rangeLabel: string; daily: DayPoint[]; sessionDates: string[]; summary: string; checkInCount: number; previousCheckInCount: number; measures?: ChangeItem[] }) {
   const { t } = useTranslation('dashboard');
   const band = score != null ? bandFor100(score) : null;
@@ -281,6 +320,7 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
           ));
         })()}
       </div>
+      <PeriodDetail daily={daily} rangeLabel={rangeLabel} />
       {measures.length > 0 && (
         <ul className="mt-4 space-y-1.5 text-sm">
           {measures.map((m) => (
