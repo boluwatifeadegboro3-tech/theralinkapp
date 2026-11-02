@@ -7686,6 +7686,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      org_wellbeing_trend: {
+        Args: { p_org_id: string; p_weeks?: number }
+        Returns: {
+          active_members: number
+          avg_mood: number
+          avg_sleep: number
+          avg_stress: number
+          check_ins: number
+          tools_completed: number
+          week_start: string
+        }[]
+      }
       promote_circle_waitlist_member: {
         Args: { p_circle_id: string; p_user_id: string }
         Returns: undefined
