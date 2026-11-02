@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { LayoutDashboard } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { TherapistBottomNav } from './TherapistBottomNav';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
@@ -37,16 +37,13 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
     <SidebarProvider defaultOpen>
       <div className="theme-clinical min-h-screen flex w-full bg-background">
         {/* Sidebar is rendered but visually hidden below lg via its own responsive class */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:block sticky top-0 h-screen shrink-0">
           <TherapistSidebar activeView={activeView} onViewChange={onViewChange} />
         </div>
 
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-14 flex items-center justify-between border-b border-border px-5 bg-card/90 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-2">
-              <div className="hidden lg:block">
-                <SidebarTrigger className="-ml-1" />
-              </div>
               <span className="text-sm font-semibold text-foreground">{t(`therapistSidebar.items.${activeView}`)}</span>
             </div>
             <Link
