@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Shield, Mail } from 'lucide-react';
+import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Shield, Mail, KeyRound, ChevronRight } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
