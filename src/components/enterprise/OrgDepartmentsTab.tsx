@@ -135,37 +135,19 @@ export function OrgDepartmentsTab({
 
   const calculateDepartmentAnalytics = async (depts: Department[]) => {
     const analytics: Record<string, DepartmentAnalytics> = {};
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-
-    for (const dept of depts) {
-      if (dept.memberCount < PRIVACY_THRESHOLD) continue;
-
-      const deptMemberIds = members
-        .filter(m => m.department_id === dept.id)
-        .map(m => m.user_id);
-
-      const { data: checkIns } = await supabase
-        .from('check_ins')
-        .select('user_id, mood_int, stress_int')
-        .in('user_id', deptMemberIds)
-        .gte('created_at', sevenDaysAgo.toISOString());
-
-      if (checkIns && checkIns.length > 0) {
-        const avgMood = checkIns.reduce((sum, c) => sum + c.mood_int, 0) / checkIns.length;
-        const avgStress = checkIns.reduce((sum, c) => sum + c.stress_int, 0) / checkIns.length;
-        const activeUsers = new Set(checkIns.map(c => c.user_id));
-        const engagementRate = (activeUsers.size / deptMemberIds.length) * 100;
-
-        analytics[dept.id] = {
-          departmentId: dept.id,
-          averageMoodScore: avgMood,
-          averageStressScore: avgStress,
-          engagementRate,
-        };
-      }
+    // Members' check-ins are private; the server returns only privacy-safe department totals.
+    const { data } = await supabase.rpc('org_department_wellbeing', { p_org_id: organizationId });
+    for (const row of data ?? []) {
+      const dept = depts.find(d => d.id === row.department_id);
+      if (!dept || dept.memberCount < PRIVACY_THRESHOLD) continue;
+      if (row.avg_mood == null || row.avg_stress == null) continue;
+      analytics[row.department_id] = {
+        departmentId: row.department_id,
+        averageMoodScore: Number(row.avg_mood),
+        averageStressScore: Number(row.avg_stress),
+        engagementRate: row.members ? (row.active_members / row.members) * 100 : 0,
+      };
     }
-
     setDepartmentAnalytics(analytics);
   };
 
