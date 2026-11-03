@@ -20,6 +20,7 @@ export function useTherapistUnreadMessageCount(): number {
   // pick up a newly added or removed client.
   useEffect(() => {
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- guard clause before kicking off the async fetch below, not derivable from render
       setActiveClientIds([]);
       return;
     }
@@ -54,6 +55,7 @@ export function useTherapistUnreadMessageCount(): number {
 
   useEffect(() => {
     if (!user || activeClientIds.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- guard clause before kicking off the async fetch below, not derivable from render
       setCount(0);
       return;
     }

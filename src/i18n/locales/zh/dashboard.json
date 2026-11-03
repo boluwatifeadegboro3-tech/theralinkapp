@@ -113,7 +113,7 @@
     "support": "会间支持",
     "supportBody": "日记、与Thera聊天、评估和治疗工具。",
     "insights": "进展洞察",
-    "insightsBody": "跟踪你的情绪趋势和模式。",
+    "insightsBody": "看看什么有帮助、什么在变化、生活中什么反复出现。适合在下次会谈时谈起。",
     "thera": "与Thera聊天",
     "theraBody": "你的AI伴侣，全天候可用。",
     "allSet": "一切就绪！",
@@ -1776,7 +1776,23 @@
     "recurringThemes": "反复出现的主题",
     "themesEmpty": "再多几次签到后，规律就会开始在这里显现。",
     "thingsWritten": "你写下的内容",
-    "writtenEmpty": "这里暂时还没有内容。随着你不断签到，你写下的反思会逐渐汇集在这里。"
+    "writtenEmpty": "这里暂时还没有内容。随着你不断签到，你写下的反思会逐渐汇集在这里。",
+    "situations": {
+      "heading": "事情是如何发展的",
+      "notRelated": "不是同一种情况"
+    },
+    "facts": {
+      "heading": "Theralink 记住的内容",
+      "empty": "目前还没有记住任何内容——随着你写下和分享的内容增多，这里会逐渐积累。",
+      "pinAriaLabel": "标记为重要",
+      "unpinAriaLabel": "取消标记",
+      "forgetAriaLabel": "忘记这条",
+      "editAriaLabel": "编辑文字",
+      "saveEdit": "保存",
+      "cancelEdit": "取消",
+      "forgetConfirmTitle": "要忘记这条吗？",
+      "forgetConfirmBody": "除非你自己再次提起，否则 Theralink 不会再提到这件事。"
+    }
   },
   "insightsPage": {
     "pageTitle": "你的洞察 | Theralink",
@@ -2444,7 +2460,8 @@
     "tabs": {
       "patterns": "模式",
       "goingWell": "进展顺利的事",
-      "changing": "正在发生的变化"
+      "changing": "变化",
+      "helps": "有帮助"
     },
     "changeStatus": {
       "flat": "保持稳定",
@@ -2512,7 +2529,12 @@
     },
     "habitImpact": {
       "title": "自从你开始追踪这件事以来"
-    }
+    },
+    "dismissAriaLabel": "不相关——不再显示此项",
+    "dismissConfirmTitle": "不相关吗？",
+    "dismissConfirmBody": "除非你自己再次提起，否则 Theralink 不会再提到这件事。",
+    "dismissCancel": "取消",
+    "dismissConfirmAction": "不相关"
   },
   "historyPage": {
     "eyebrow": "历史记录",
@@ -2657,7 +2679,8 @@
     "saveSuccessDesc": "Theralink 会用这些内容来定制你看到的内容。",
     "myDayTitle": "您的日常",
     "myDayHint": "您起床、工作或学习的时间，与您在一起的人，您的夜晚以及您的睡眠时间。今天的步骤会围绕这些安排。",
-    "myDayPlaceholder": "例如：早上7点起床，8点到9点通勤，工作到5点，周二健身，晚上8点前孩子入睡，晚上11点左右睡觉"
+    "myDayPlaceholder": "例如：早上7点起床，8点到9点通勤，工作到5点，周二健身，晚上8点前孩子入睡，晚上11点左右睡觉",
+    "notRightNow": "我现在不想说"
   },
   "dashboardPage": {
     "spiraling": "情绪失控了吗？",
@@ -3492,5 +3515,16 @@
         "cta": "写反思"
       }
     }
+  },
+  "launch": {
+    "paused": "已暂停",
+    "pausedBody": "你正在休息。天数不计算，也没有任何结束。",
+    "resume": "继续专注",
+    "writing": "写作",
+    "exercises": "练习",
+    "skills": "技能",
+    "tracks": "引导课程",
+    "pickUp": "从上次停下的地方继续",
+    "resumeBtn": "继续"
   }
 }

@@ -27,6 +27,7 @@ export function useAppScrollEl(): El {
   const [el, setEl] = useState<El>(currentEl);
   useEffect(() => {
     listeners.add(setEl);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing React state with the module-level registry (an external system); currentEl can change outside any render via registerAppScrollEl()
     setEl(currentEl);
     return () => {
       listeners.delete(setEl);

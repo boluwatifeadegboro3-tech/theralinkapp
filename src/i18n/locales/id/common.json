@@ -204,11 +204,11 @@
     },
     "dashboard": {
       "title": "Dasbor Anda",
-      "description": "Pantau kemajuan Anda, akses jalur terpandu, dan kelola perjalanan kesehatan emosional Anda dengan rekomendasi yang dipersonalisasi."
+      "description": "Tempatmu untuk alat terapeutik, program terpandu, dukungan profesional, dan langkah berikutnya yang dipersonalisasi."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "Luangkan 60 detik untuk merenungkan bagaimana perasaan Anda. Pantau suasana hati, tingkat stres, dan bangun kesadaran diri seiring waktu."
+      "description": "Jeda singkat untuk menyadari keadaanmu, agar Theralink bisa menyarankan alat, program, atau dukungan yang tepat."
     },
     "tracks": {
       "title": "Jalur Terpandu",
@@ -248,7 +248,7 @@
     },
     "journal": {
       "title": "Jurnal Anda",
-      "description": "Renungkan perjalanan Anda dengan catatan pribadi, riwayat pemantauan suasana hati, dan wawasan seiring waktu."
+      "description": "Ruang pribadi untuk catatan dan refleksi yang mendukung kesejahteraanmu."
     },
     "reflections": {
       "title": "Refleksi Saya",
@@ -404,7 +404,7 @@
     },
     "meta": {
       "title": "Panduan Aplikasi",
-      "description": "Panduan lengkap tentang semua yang ditawarkan Theralink — check-in harian, obrolan AI Thera, latihan Toolkit, pelacakan kemajuan, dan lainnya."
+      "description": "Panduan lengkap semua yang ditawarkan Theralink: alat terapeutik, program terpandu, Thera AI, dukungan profesional, kemajuan, dan lainnya."
     }
   },
   "becomeTherapistPage": {

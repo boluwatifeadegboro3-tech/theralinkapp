@@ -109,7 +109,7 @@
     "support": "セッション間サポート",
     "supportBody": "日記、Theraとチャット、評価ツール。",
     "insights": "進捗インサイト",
-    "insightsBody": "気分の傾向と感情パターンを追跡。",
+    "insightsBody": "何が役立ち、何が変わり、生活の中で何が繰り返されているかを確認できます。次のセッションに役立ちます。",
     "thera": "Theraとチャット",
     "theraBody": "24時間利用可能なAIパートナー。",
     "allSet": "準備完了！",
@@ -1776,7 +1776,23 @@
     "recurringThemes": "繰り返し現れるテーマ",
     "themesEmpty": "もう少しチェックインを重ねると、パターンが見え始めます。",
     "thingsWritten": "書いてきたこと",
-    "writtenEmpty": "まだ何もありません。チェックインを重ねるにつれ、書いた振り返りがここに集まります。"
+    "writtenEmpty": "まだ何もありません。チェックインを重ねるにつれ、書いた振り返りがここに集まります。",
+    "situations": {
+      "heading": "物事がどう進んだか",
+      "notRelated": "同じ状況ではありません"
+    },
+    "facts": {
+      "heading": "Theralinkが覚えていること",
+      "empty": "まだ何も記憶されていません — 書いたり話したりするうちに増えていきます。",
+      "pinAriaLabel": "重要としてピン留め",
+      "unpinAriaLabel": "ピン留めを解除",
+      "forgetAriaLabel": "これを忘れる",
+      "editAriaLabel": "表現を編集",
+      "saveEdit": "保存",
+      "cancelEdit": "キャンセル",
+      "forgetConfirmTitle": "これを忘れますか？",
+      "forgetConfirmBody": "あなた自身が再び口にしない限り、Theralinkはこれを二度と話題にしません。"
+    }
   },
   "insightsPage": {
     "pageTitle": "あなたの気づき | Theralink",
@@ -2444,7 +2460,8 @@
     "tabs": {
       "patterns": "パターン",
       "goingWell": "うまくいっていること",
-      "changing": "変化していること"
+      "changing": "変化",
+      "helps": "役立つこと"
     },
     "changeStatus": {
       "flat": "安定しています",
@@ -2512,7 +2529,12 @@
     },
     "habitImpact": {
       "title": "記録を始めてから"
-    }
+    },
+    "dismissAriaLabel": "関係ない — これを表示しない",
+    "dismissConfirmTitle": "関係ないですか？",
+    "dismissConfirmBody": "あなた自身が再び口にしない限り、Theralinkはこれを二度と話題にしません。",
+    "dismissCancel": "キャンセル",
+    "dismissConfirmAction": "関係ない"
   },
   "historyPage": {
     "eyebrow": "履歴",
@@ -2657,7 +2679,8 @@
     "saveSuccessDesc": "Theralinkはこれを使って、表示内容を調整します。",
     "myDayTitle": "あなたのいつもの一日",
     "myDayHint": "起床時間、仕事や勉強の時間、誰と過ごすか、夜の過ごし方、睡眠時間など。今日のステップはこれに合わせて調整されます。",
-    "myDayPlaceholder": "例：7時起床、8時から9時通勤、5時まで仕事、火曜日はジム、8時までに子供を寝かしつけ、11時頃就寝"
+    "myDayPlaceholder": "例：7時起床、8時から9時通勤、5時まで仕事、火曜日はジム、8時までに子供を寝かしつけ、11時頃就寝",
+    "notRightNow": "今は答えたくありません"
   },
   "dashboardPage": {
     "spiraling": "感情の渦にのまれていますか？",
@@ -3532,5 +3555,16 @@
         }
       }
     }
+  },
+  "launch": {
+    "paused": "一時停止中",
+    "pausedBody": "休憩中です。日数はカウントされず、何も終わっていません。",
+    "resume": "フォーカスを再開",
+    "writing": "書いたもの",
+    "exercises": "エクササイズ",
+    "skills": "スキル",
+    "tracks": "ガイド付きトラック",
+    "pickUp": "中断したところから再開",
+    "resumeBtn": "再開"
   }
 }

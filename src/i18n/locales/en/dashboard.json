@@ -184,7 +184,23 @@
     "recurringThemes": "Recurring themes",
     "themesEmpty": "A few more check ins and patterns will start to appear here.",
     "thingsWritten": "Things you've written",
-    "writtenEmpty": "Nothing here yet. Your written reflections will gather here as you check in."
+    "writtenEmpty": "Nothing here yet. Your written reflections will gather here as you check in.",
+    "situations": {
+      "heading": "How things played out",
+      "notRelated": "Not the same situation"
+    },
+    "facts": {
+      "heading": "What Theralink remembers",
+      "empty": "Nothing remembered yet — it gathers as you write and talk.",
+      "pinAriaLabel": "Pin as important",
+      "unpinAriaLabel": "Unpin",
+      "forgetAriaLabel": "Forget this",
+      "editAriaLabel": "Edit wording",
+      "saveEdit": "Save",
+      "cancelEdit": "Cancel",
+      "forgetConfirmTitle": "Forget this?",
+      "forgetConfirmBody": "Theralink won't bring this up again unless you mention it yourself."
+    }
   },
   "insightsPage": {
     "pageTitle": "Your Insights | Theralink",
@@ -565,7 +581,7 @@
     "support": "Between-session Support",
     "supportBody": "Journal, chat with Thera, run clinical assessments, and use evidence-based therapeutic tools. all between your therapy sessions.",
     "insights": "Progress Insights",
-    "insightsBody": "Track your mood trends, emotional patterns, and consistency over time. A great thing to bring up in your next session.",
+    "insightsBody": "See what's helping, what's changing and what keeps coming up in your life. A great thing to bring up in your next session.",
     "thera": "Chat with Thera",
     "theraBody": "Your AI companion, available 24/7. Ask anything, explore your feelings, vent freely. Thera is here whenever you need it.",
     "allSet": "You're all set!",
@@ -2107,7 +2123,7 @@
       "specific_event_unhealed": "You're allowed to take this gently."
     },
     "noCheckInsYet": "We'll meet you wherever today is.",
-    "fewDaysSince": "It's been a few days. No pressure. just glad you're here.",
+    "fewDaysSince": "It's been a few days. No pressure. Just glad you're here.",
     "moodLow": "Today sounds heavy. Go gently with yourself.",
     "moodMidLow": "A wobblier day. We'll keep things small.",
     "moodMid": "A steady kind of day.",
@@ -2482,13 +2498,13 @@
     "seeMorePatterns_other": "{{count}} more things came up at least twice: {{labels}}",
     "sections": {
       "changesTitle": "What's changing",
-      "changesSubtitle": "This period compared only with your own previous period.",
+      "changesSubtitle": "What is different now compared with before: real situations, relationships, concerns, decisions and how you respond.",
       "patternsTitle": "Patterns",
-      "patternsSubtitle": "What keeps coming up when you check in — including what tends to come right before a harder day.",
+      "patternsSubtitle": "What keeps happening? The people, situations, events, concerns and habits that keep coming up in what you write.",
       "goingWellTitle": "What's going well",
-      "goingWellSubtitle": "The calmer, steadier things that keep showing up too.",
+      "goingWellSubtitle": "What has gone well in your actual life: tasks you finished, hard conversations, achievements and good developments.",
       "helpsTitle": "What helps",
-      "helpsSubtitle": "Only what your own feedback backs up — never a generic suggestion.",
+      "helpsSubtitle": "What you have found helpful: real actions, conversations, decisions and experiences, plus Theralink tools you said helped.",
       "combinedPatternsTitle": "What keeps showing up",
       "comparedTitle": "Compared to last period",
       "focusTitle": "Your focus"
@@ -2496,7 +2512,8 @@
     "tabs": {
       "patterns": "Patterns",
       "goingWell": "Going well",
-      "changing": "What's changing"
+      "changing": "Changing",
+      "helps": "Helps"
     },
     "changeStatus": {
       "flat": "Holding steady",
@@ -2563,7 +2580,12 @@
     },
     "showMoreExploring_one": "Show {{count}} more",
     "showMoreExploring_other": "Show {{count}} more",
-    "oftenComesUpWith": "Often comes up with: {{labels}}"
+    "oftenComesUpWith": "Often comes up with: {{labels}}",
+    "dismissAriaLabel": "Not relevant — stop showing this",
+    "dismissConfirmTitle": "Not relevant?",
+    "dismissConfirmBody": "Theralink won't bring this up again unless you mention it yourself.",
+    "dismissCancel": "Cancel",
+    "dismissConfirmAction": "Not relevant"
   },
   "historyPage": {
     "eyebrow": "History",
@@ -2748,7 +2770,8 @@
     "saveSuccessDesc": "Theralink will use this to shape what you see.",
     "myDayTitle": "Your usual day",
     "myDayHint": "When you wake, work or study, who you are with, your evenings and when you sleep. Today's steps are fitted around this.",
-    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11"
+    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11",
+    "notRightNow": "I'd rather not say right now"
   },
   "dashboardPage": {
     "spiraling": "Spiraling?",
@@ -3037,7 +3060,11 @@
       "triedOnceHelped": "Helped the one time you tried it.",
       "triedMultipleHelped": "Helped {{helpful}} of the {{total}} times you tried it.",
       "triedOnceNotEnough": "Tried once so far — Theralink is still learning how this fits for you.",
-      "triedMultipleNotEnough": "Tried {{total}} times so far — Theralink is still learning how this fits for you."
+      "triedMultipleNotEnough": "Tried {{total}} times so far — Theralink is still learning how this fits for you.",
+      "worthTrying": "{{label}} helped at least once.",
+      "notEnoughEvidence": "You tried {{label}}; Theralink is still learning how it fits.",
+      "momentWorthTrying": "Working through \"{{label}}\" helped at least once.",
+      "momentNotEnoughEvidence": "You worked through \"{{label}}\"; Theralink is still learning how it fits."
     },
     "action": {
       "markedHelpful": "Marked helpful",
@@ -3107,7 +3134,7 @@
       "elevatedTitle": "Thera noticed a pattern",
       "elevatedBody": "{{reasons}}. A short reset now tends to keep the rest of the day softer.",
       "watchTitle": "Checking in gently",
-      "watchBodyWithReason": "Thera noticed {{reason}}. No pressure. just here.",
+      "watchBodyWithReason": "Thera noticed {{reason}}. No pressure. Just here.",
       "watchBodyDefault": "Thera is here if you want to land for a minute.",
       "ctaBreathing": "Two minutes of breathing",
       "ctaCalm": "Open a moment of calm",
@@ -3487,5 +3514,16 @@
         "cta": "Write a reflection"
       }
     }
+  },
+  "launch": {
+    "paused": "Paused",
+    "pausedBody": "You are on a break. Days are not counting, and nothing has ended.",
+    "resume": "Resume focus",
+    "writing": "Writing",
+    "exercises": "Exercises",
+    "skills": "Skills",
+    "tracks": "Guided tracks",
+    "pickUp": "Pick up where you left off",
+    "resumeBtn": "Resume"
   }
 }

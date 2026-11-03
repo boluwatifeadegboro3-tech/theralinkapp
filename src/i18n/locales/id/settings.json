@@ -202,6 +202,13 @@
       "sent": "Terima kasih — laporan Anda telah dikirim ke tim."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "Bantuan & dukungan",
+    "emailSupport": "Dukungan email",
+    "emailSupportDesc": "info@theralinkapp.me. kami membalas dalam satu hari kerja",
+    "contactForm": "Formulir kontak",
+    "contactFormDesc": "Kirimkan pesan kepada kami beserta lampiran."
+  },
   "circleMemberships": {
     "title": "Lingkaran Saya",
     "description": "Lingkaran dukungan sebaya yang telah Anda ikuti.",

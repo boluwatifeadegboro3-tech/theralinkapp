@@ -254,7 +254,7 @@
     "support": "Seans arası destek",
     "supportBody": "Günlük, Thera ile sohbet, değerlendirmeler.",
     "insights": "İlerleme görüşleri",
-    "insightsBody": "Ruh hali trendlerini takip et.",
+    "insightsBody": "Neyin yardımcı olduğunu, neyin değiştiğini ve hayatında neyin tekrar ettiğini gör. Bir sonraki seans için faydalı.",
     "thera": "Thera ile sohbet",
     "theraBody": "7/24 mevcut AI arkadaşın.",
     "allSet": "Her şey hazır!",
@@ -1775,7 +1775,23 @@
     "backAriaLabel": "Geri",
     "couldNotDelete": "Silinemedi",
     "whatYoureHereFor": "Burada olma nedenin",
-    "recurringThemes": "Tekrarlayan temalar"
+    "recurringThemes": "Tekrarlayan temalar",
+    "situations": {
+      "heading": "İşlerin nasıl geliştiği",
+      "notRelated": "Aynı durum değil"
+    },
+    "facts": {
+      "heading": "Theralink'in hatırladıkları",
+      "empty": "Henüz hatırlanan bir şey yok — yazdıkça ve konuştukça birikecek.",
+      "pinAriaLabel": "Önemli olarak sabitle",
+      "unpinAriaLabel": "Sabitlemeyi kaldır",
+      "forgetAriaLabel": "Bunu unut",
+      "editAriaLabel": "Metni düzenle",
+      "saveEdit": "Kaydet",
+      "cancelEdit": "İptal",
+      "forgetConfirmTitle": "Bu unutulsun mu?",
+      "forgetConfirmBody": "Sen kendin yeniden bahsetmedikçe Theralink bunu bir daha gündeme getirmeyecek."
+    }
   },
   "insightsPage": {
     "pageTitle": "İçgörülerin | Theralink",
@@ -2439,7 +2455,8 @@
     "tabs": {
       "patterns": "Kalıplar",
       "goingWell": "İyi gidenler",
-      "changing": "Neler değişiyor"
+      "changing": "Değişenler",
+      "helps": "Yardımcı"
     },
     "changeStatus": {
       "flat": "Sabit kalıyor",
@@ -2511,7 +2528,12 @@
     },
     "habitImpact": {
       "title": "Bunu takip etmeye başladığından beri"
-    }
+    },
+    "dismissAriaLabel": "İlgili değil — bunu göstermeyi durdur",
+    "dismissConfirmTitle": "İlgili değil mi?",
+    "dismissConfirmBody": "Sen kendin yeniden bahsetmedikçe Theralink bunu bir daha gündeme getirmeyecek.",
+    "dismissCancel": "İptal",
+    "dismissConfirmAction": "İlgili değil"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",
@@ -2656,7 +2678,8 @@
     "saveSuccessTitle": "Kaydedildi",
     "myDayTitle": "Olağan gününüz",
     "myDayHint": "Ne zaman uyandığınız, çalıştığınız veya ders çalıştığınız, kiminle olduğunuz, akşamlarınız ve ne zaman uyuduğunuz. Bugünkü adımlarınız buna göre düzenlenir.",
-    "myDayPlaceholder": "örn. 7'de kalkış, 8-9 arası işe gidiş, 5'e kadar çalışma, Salı günleri spor, 8'e kadar çocukları yatırma, 11 civarı uyuma"
+    "myDayPlaceholder": "örn. 7'de kalkış, 8-9 arası işe gidiş, 5'e kadar çalışma, Salı günleri spor, 8'e kadar çocukları yatırma, 11 civarı uyuma",
+    "notRightNow": "Şu an söylemek istemiyorum"
   },
   "dashboardPage": {
     "spiraling": "Sarmal mı yaşıyorsun?",
@@ -3493,5 +3516,16 @@
         "cta": "Yansıma yaz"
       }
     }
+  },
+  "launch": {
+    "paused": "Duraklatıldı",
+    "pausedBody": "Mola veriyorsun. Günler sayılmıyor ve hiçbir şey bitmedi.",
+    "resume": "Odağa devam et",
+    "writing": "Yazılar",
+    "exercises": "Egzersizler",
+    "skills": "Beceriler",
+    "tracks": "Rehberli yollar",
+    "pickUp": "Kaldığın yerden devam et",
+    "resumeBtn": "Devam et"
   }
 }

@@ -149,8 +149,12 @@ export function usePersonalizedGreeting() {
       )
     );
     
-    // Days since last chat
+    // Days since last chat. Reads wall-clock time to pick a greeting tier
+    // ("been a while" at >=3 days); a millisecond of drift across a
+    // concurrent double-render never changes which day-boundary bucket this
+    // falls in.
     const daysSinceChat = lastConversation
+      // eslint-disable-next-line react-hooks/purity -- see comment above
       ? Math.floor((Date.now() - new Date(lastConversation.updated_at).getTime()) / (1000 * 60 * 60 * 24))
       : null;
 
@@ -249,8 +253,13 @@ export function usePersonalizedGreeting() {
       result = getTimeBasedGreeting();
     }
 
-    // Cache the greeting for this session
+    // Cache the greeting for this session. Deliberately module-level, not a
+    // ref: this must survive the component unmounting and remounting (e.g.
+    // the user navigating away from and back to support chat), which a
+    // per-instance useRef would not.
+    // eslint-disable-next-line react-hooks/globals -- see comment above; idempotent given the same inputs, so a concurrent double-render writing this twice is harmless
     cachedGreeting = result;
+    // eslint-disable-next-line react-hooks/globals -- see comment above
     cacheUserId = user?.id || null;
 
     return result;

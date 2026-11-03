@@ -25,7 +25,13 @@ export default tseslint.config(
   // so CI's fresh clone never has them) — ESLint doesn't consult that file,
   // so without this they get linted as if they were thousands of extra,
   // duplicate source files.
-  { ignores: ["dist", ".claude/worktrees"] },
+  //
+  // supabase/functions/mcp/index.ts is bundler output: @lovable.dev/mcp-js's
+  // Vite plugin regenerates it from src/lib/mcp/** on every build, using
+  // `var` for its module-scope bindings. Hand-fixing lint issues in it
+  // doesn't stick (the next build overwrites them), so it's excluded like
+  // any other generated file.
+  { ignores: ["dist", ".claude/worktrees", "supabase/functions/mcp/index.ts"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

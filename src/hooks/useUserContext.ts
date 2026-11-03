@@ -79,6 +79,7 @@ export function useUserContext(): UserContext {
 
   useEffect(() => {
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- guard-clause branch of an async fetch-on-mount effect; the rest of this effect awaits Supabase before setting state
       setIsLoading(false);
       return;
     }

@@ -17,6 +17,7 @@ export function useClientUnreadMessageCount(therapistClientId: string | undefine
 
   useEffect(() => {
     if (!user || !therapistClientId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- guard clause before kicking off the async fetch below, not derivable from render
       setCount(0);
       return;
     }

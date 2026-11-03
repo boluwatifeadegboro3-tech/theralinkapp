@@ -15,7 +15,7 @@ export default function FocusAction() {
   const action = data.find((item) => item.id === id);
 
   return (
-    <main className="min-h-screen bg-background px-4 py-5 pb-28">
+    <main className="tl-step-enter min-h-screen bg-background px-4 py-5 pb-28">
       <div className="mx-auto max-w-2xl">
         <SmartBackButton fallback="/focus/steps" label={t('focusStepsPage.back')} />
         {loading && !action ? <p className="mt-8 text-muted-foreground">{t('focusStepsPage.loading')}</p> : !action ? (

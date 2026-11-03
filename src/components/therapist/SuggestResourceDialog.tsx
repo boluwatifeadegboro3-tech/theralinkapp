@@ -79,7 +79,7 @@ export function SuggestResourceDialog({
     }
 
     setSubmitting(true);
-    let error: { message: string } | null = null;
+    let error: { message: string } | null;
     try {
       const result = await supabase.from('therapist_assignments').insert({
         therapist_id: user.id,

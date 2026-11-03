@@ -239,7 +239,7 @@ export default function AppGuide() {
             {allFeatures.map((feature) => (
               <Card
                 key={feature.title}
-                className="cursor-pointer hover:bg-accent/50 hover:shadow-md transition-all border border-border group"
+                className="cursor-pointer hover:bg-accent/50 hover:shadow-lift transition-all border border-border group"
                 onClick={() => navigate(feature.link)}
               >
                 <CardContent className="py-4 px-4">

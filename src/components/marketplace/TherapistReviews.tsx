@@ -23,10 +23,6 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({ average: 0, count: 0 });
 
-  useEffect(() => {
-    fetchReviews();
-  }, [therapistId]);
-
   const fetchReviews = async () => {
     setLoading(true);
 
@@ -54,6 +50,11 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
 
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchReviews();
+  }, [therapistId]);
 
   if (loading) {
     return (

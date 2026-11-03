@@ -56,6 +56,7 @@ export default function Overthinking() {
         entry_data: { thought: text },
       });
     } catch { /* best-effort — never block the exercise on this */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
   };
 
   useEffect(() => {

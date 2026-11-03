@@ -80,6 +80,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchCharges run after its awaited Supabase call resolves, not synchronously in this effect
     fetchCharges();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [therapistId, clientId]);

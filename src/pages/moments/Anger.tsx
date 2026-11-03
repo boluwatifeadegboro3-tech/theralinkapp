@@ -47,6 +47,7 @@ export default function Anger() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort — never block the exercise on this */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
 
   const MOVE_PROMPTS = [
@@ -60,6 +61,7 @@ export default function Anger() {
 
   useEffect(() => {
     if (nextStep !== 'move') return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets timer state paired with starting a real external side effect (setInterval) below, not derivable during render
     setSeconds(90);
     setMoveDone(false);
     setMoveStopped(false);
@@ -239,6 +241,7 @@ export default function Anger() {
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center pt-4">
           <MomentReflection
             momentId="anger"
+            engaged={seconds < 90 || !!vent.trim()}
             textColor="rgba(247,244,239,0.9)"
             pillBg="rgba(247,244,239,0.15)"
             pillBorder="rgba(247,244,239,0.35)"

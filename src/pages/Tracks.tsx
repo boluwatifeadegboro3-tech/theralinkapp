@@ -73,52 +73,6 @@ export default function Tracks() {
   const deepLinkedRef = useRef(false);
   const deepLinkedModuleRef = useRef(false);
 
-  useEffect(() => {
-    if (!authLoading && !user) {
-      navigate('/auth');
-    }
-  }, [user, authLoading, navigate]);
-
-  useEffect(() => {
-    if (user) {
-      fetchData();
-    }
-  }, [user]);
-
-  // Handle deep linking: ?trackId=... opens the track, +&moduleId=... opens a lesson.
-  useEffect(() => {
-    const moduleId = searchParams.get('moduleId');
-    const requestedModule = moduleId ? modules.find((m) => m.id === moduleId) : undefined;
-    const trackId = searchParams.get('trackId') ?? requestedModule?.track_id;
-
-    if (!trackId || tracks.length === 0) return;
-    const track = tracks.find(t => t.id === trackId);
-    if (!track) return;
-
-    if (moduleId) {
-      if (modules.length === 0) return;
-      const module = modules.find(m => m.id === moduleId);
-      if (!module) return;
-      setSearchParams({}, { replace: true });
-      deepLinkedRef.current = true;
-      deepLinkedModuleRef.current = true;
-      setSelectedTrack(track);
-      fetchTrackProgress(track.id);
-      fetchHelpfulActions(track.id);
-      setSelectedModule(module);
-      setViewState('module-view');
-      return;
-    }
-
-    setSearchParams({}, { replace: true });
-    deepLinkedRef.current = true;
-    deepLinkedModuleRef.current = false;
-    setSelectedTrack(track);
-    fetchTrackProgress(track.id);
-    fetchHelpfulActions(track.id);
-    setViewState('track-detail');
-  }, [tracks, modules, searchParams]);
-
   const fetchData = async () => {
     // Five independent queries — run them together instead of one after
     // another.
@@ -190,6 +144,54 @@ export default function Tracks() {
       setHelpfulActions(data.map(d => d.action_text));
     }
   };
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      navigate('/auth');
+    }
+  }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchData run after its awaited Supabase calls resolve, not synchronously in this effect
+      fetchData();
+    }
+  }, [user]);
+
+  // Handle deep linking: ?trackId=... opens the track, +&moduleId=... opens a lesson.
+  useEffect(() => {
+    const moduleId = searchParams.get('moduleId');
+    const requestedModule = moduleId ? modules.find((m) => m.id === moduleId) : undefined;
+    const trackId = searchParams.get('trackId') ?? requestedModule?.track_id;
+
+    if (!trackId || tracks.length === 0) return;
+    const track = tracks.find(t => t.id === trackId);
+    if (!track) return;
+
+    if (moduleId) {
+      if (modules.length === 0) return;
+      const module = modules.find(m => m.id === moduleId);
+      if (!module) return;
+      setSearchParams({}, { replace: true });
+      deepLinkedRef.current = true;
+      deepLinkedModuleRef.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing selection + clearing the deep-link URL param together; a genuine external-sync effect, not state derivable during render
+      setSelectedTrack(track);
+      fetchTrackProgress(track.id);
+      fetchHelpfulActions(track.id);
+      setSelectedModule(module);
+      setViewState('module-view');
+      return;
+    }
+
+    setSearchParams({}, { replace: true });
+    deepLinkedRef.current = true;
+    deepLinkedModuleRef.current = false;
+    setSelectedTrack(track);
+    fetchTrackProgress(track.id);
+    fetchHelpfulActions(track.id);
+    setViewState('track-detail');
+  }, [tracks, modules, searchParams]);
 
   const getTrackModules = useCallback((trackId: string) => {
     return modules.filter((m) => m.track_id === trackId);
@@ -379,7 +381,9 @@ export default function Tracks() {
 
     if (currentIndex < trackModules.length - 1) {
       if (trackProgress?.pacing_mode === 'stabilize' && currentIndex > 0) {
+        // eslint-disable-next-line react-hooks/purity -- only ever invoked from event handlers (handleModuleFeedback, handleSkipFeedback), never during render
         if (Math.random() < 0.5) {
+          // eslint-disable-next-line react-hooks/purity -- only ever invoked from event handlers (handleModuleFeedback, handleSkipFeedback), never during render
           const earlierIndex = Math.floor(Math.random() * currentIndex);
           setSelectedModule(trackModules[earlierIndex]);
           setViewState('module-view');

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Trophy, Star, PartyPopper } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -63,13 +63,14 @@ export function MilestoneModal({
   const config = milestoneConfig[milestone];
   const Icon = config.icon;
 
-  const confetti = useMemo(
-    () =>
-      Array.from({ length: 16 }, (_, i) => ({
-        id: i,
-        color: ['hsl(var(--primary))', 'hsl(var(--success))', '#f59e0b', '#ec4899'][i % 4],
-      })),
-    []
+  const [confetti] = useState(() =>
+    Array.from({ length: 16 }, (_, i) => ({
+      id: i,
+      color: ['hsl(var(--primary))', 'hsl(var(--success))', '#f59e0b', '#ec4899'][i % 4],
+      x: `${(Math.random() - 0.5) * 240}%`,
+      y: `${Math.random() * 220}%`,
+      rotate: Math.random() * 360,
+    }))
   );
 
   // Auto-close after 4 seconds.
@@ -96,11 +97,11 @@ export function MilestoneModal({
                   style={{ left: '50%', top: '10%', backgroundColor: particle.color }}
                   initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
                   animate={{
-                    x: `${(Math.random() - 0.5) * 240}%`,
-                    y: `${Math.random() * 220}%`,
+                    x: particle.x,
+                    y: particle.y,
                     scale: [0, 1, 0.6],
                     opacity: [0, 1, 0],
-                    rotate: Math.random() * 360,
+                    rotate: particle.rotate,
                   }}
                   transition={{ duration: 1.8, delay: i * 0.03, ease: 'easeOut' }}
                 />

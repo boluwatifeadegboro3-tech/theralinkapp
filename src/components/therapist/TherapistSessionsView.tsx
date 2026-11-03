@@ -17,6 +17,8 @@ interface TherapistSessionsViewProps {
   activeClients: Client[];
   /** Lets this view link out to Requests / Availability instead of duplicating them. */
   onNavigate?: (view: TherapistView) => void;
+  /** Jumps straight to the Availability section of Profile, open and scrolled into view. */
+  onManageAvailability?: () => void;
   /** Jump to Workspace's Notes tab for this client, after marking a session complete. */
   onOpenSessionNotes?: (clientId: string) => void;
 }
@@ -29,7 +31,7 @@ const TABS: Bucket[] = ['today', 'upcoming', 'past'];
  * Every session across the whole caseload — today, upcoming and past —
  * with the join link opening 10 minutes before the start time.
  */
-export function TherapistSessionsView({ activeClients, onNavigate, onOpenSessionNotes }: TherapistSessionsViewProps) {
+export function TherapistSessionsView({ activeClients, onNavigate, onManageAvailability, onOpenSessionNotes }: TherapistSessionsViewProps) {
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
@@ -71,6 +73,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onOpenSession
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     load();
     const channel = supabase
       .channel(`therapist-sessions-${user.id}-${channelId()}`)
@@ -112,6 +115,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onOpenSession
   // Land on a tab that actually has something in it.
   useEffect(() => {
     if (loading || touched) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time tab auto-selection once data has loaded, gated by `touched` (user interaction state, not computable during render)
     if (buckets.today.length === 0 && buckets.upcoming.length > 0) setTab('upcoming');
     else if (buckets.today.length === 0 && buckets.upcoming.length === 0 && buckets.past.length > 0)
       setTab('past');
@@ -185,7 +189,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onOpenSession
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('profile')}
+              onClick={() => (onManageAvailability ? onManageAvailability() : onNavigate('profile'))}
               className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
             >
               <Clock3 className="h-3.5 w-3.5" /> {t('therapistSessionsView.manageAvailability')}

@@ -306,11 +306,11 @@
       "quickCheckInEyebrow": "CHECK-IN CEPAT",
       "quickCheckInQuestion": "Bagaimana keadaan Anda sekarang?",
       "privacyNote": "Disimpan secara privat. Milik Anda untuk disimpan, milik Anda untuk dibagikan hanya jika Anda memilih.",
-      "faceRough": "Berat",
-      "faceLow": "Buruk",
-      "faceOkay": "Cukup Baik",
-      "faceGood": "Baik",
-      "faceGreat": "Luar Biasa"
+      "faceRough": "Sangat berjuang",
+      "faceLow": "Berjuang",
+      "faceOkay": "Baik-baik saja",
+      "faceGood": "Cukup baik",
+      "faceGreat": "Baik"
     }
   },
   "existingClientsSection": {

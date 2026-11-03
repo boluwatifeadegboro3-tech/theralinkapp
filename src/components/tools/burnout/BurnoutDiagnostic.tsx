@@ -70,23 +70,6 @@ export function BurnoutDiagnostic() {
   const [loading, setLoading] = useState(false);
   const { entryId, register, tryHighlight } = useEntryIdHighlight();
 
-  useEffect(() => {
-    if (user) {
-      fetchHistory();
-    }
-  }, [user]);
-
-  useEffect(() => {
-    if (entryId && history.some((h) => h.id === entryId)) {
-      setShowHistory(true);
-    }
-  }, [entryId, history]);
-
-  useEffect(() => {
-    if (showHistory) tryHighlight();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showHistory, history]);
-
   const fetchHistory = async () => {
     if (!user) return;
 
@@ -101,6 +84,25 @@ export function BurnoutDiagnostic() {
       setHistory(data);
     }
   };
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState inside fetchHistory runs after its awaited Supabase call resolves, not synchronously in this effect
+      fetchHistory();
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (entryId && history.some((h) => h.id === entryId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- responds to entryId deep-link matching a fetched history item; a separate effect (below) reacts to this transition to call tryHighlight, so this can't be collapsed into render-derived state without restructuring both together
+      setShowHistory(true);
+    }
+  }, [entryId, history]);
+
+  useEffect(() => {
+    if (showHistory) tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showHistory, history]);
 
   const calculateScores = () => {
     const overloadSum = ['q1', 'q2', 'q3'].reduce((sum, q) => sum + (answers[q] || 0), 0);

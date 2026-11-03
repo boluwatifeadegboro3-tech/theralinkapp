@@ -47,14 +47,6 @@ export default function GetHelp() {
     { region: t('help:emergency.australia', 'Australia'), number: '000', description: t('help:emergency.emergencyServices', 'Emergency services') },
   ];
 
-  useEffect(() => {
-    fetchResources();
-    if (profile?.country) {
-      setUserCountry(profile.country);
-    }
-    void fireMilestone('crisis_access');
-  }, [profile]);
-
   const fetchResources = async () => {
     const { data } = await supabase
       .from('resources')
@@ -64,6 +56,16 @@ export default function GetHelp() {
     if (data) setResources(data);
     setResourcesLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchResources();
+    if (profile?.country) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to profile arriving asynchronously from auth context, not a simple render-derivable value
+      setUserCountry(profile.country);
+    }
+    void fireMilestone('crisis_access');
+  }, [profile]);
 
   const localResources = resources.filter(
     (r) => r.country === userCountry && !r.is_global
@@ -91,9 +93,7 @@ export default function GetHelp() {
 
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
-          <CrisisSupport className="mb-6" />
-
-          {/* Emergency Notice */}
+          {/* Emergency Notice — always first on this page */}
           <section
             aria-labelledby="crisis-heading"
             role="region"
@@ -142,6 +142,8 @@ export default function GetHelp() {
               </p>
             </CardContent>
           </Card>
+
+          <CrisisSupport className="mb-8" />
 
           {/* Grounding Tips */}
           <Card className="mb-8 border-primary/20">

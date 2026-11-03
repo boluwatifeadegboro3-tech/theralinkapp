@@ -41,7 +41,10 @@ export function WeeklyReflection() {
     }
   }, [user]);
 
-  useEffect(() => { loadLatest(); }, [loadLatest]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside loadLatest run after its awaited Supabase call resolves, not synchronously in this effect
+    loadLatest();
+  }, [loadLatest]);
 
   const handleSave = async () => {
     if (!user) return;
@@ -56,6 +59,14 @@ export function WeeklyReflection() {
           do_over: doOver,
         },
       });
+      const parts = [
+        wentWell.trim() && `Went well: ${wentWell.trim()}`,
+        challenged.trim() && `Was challenged by: ${challenged.trim()}`,
+        doOver.trim() && `Would do differently: ${doOver.trim()}`,
+      ].filter(Boolean);
+      if (parts.length) {
+        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: parts.join(' '), source_type: 'reflection' }));
+      }
       notifySaved(t('weeklyReflection.toastSavedTitle'));
       loadLatest();
     } finally {

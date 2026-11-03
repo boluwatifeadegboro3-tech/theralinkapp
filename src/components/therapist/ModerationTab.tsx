@@ -15,6 +15,8 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { isToday, isTomorrow, addDays } from 'date-fns';
 import { format } from '@/lib/dateFormat';
+import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
+import { isPaidModeratorEligible } from '@/lib/therapistSubscription';
 interface Assignment {
   id: string;
   circle_id: string;
@@ -84,6 +86,8 @@ interface Payout {
 export function ModerationTab() {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
+  const { status: subStatus, loading: subLoading, createCheckout, checkoutLoading } = useTherapistSubscription();
+  const qualifiesForPaidModeration = isPaidModeratorEligible(subStatus?.tier);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [sessions, setSessions] = useState<ModeratorSession[]>([]);
   const [earnings, setEarnings] = useState<Earnings | null>(null);
@@ -104,12 +108,6 @@ export function ModerationTab() {
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [submittingNote, setSubmittingNote] = useState(false);
   const [payouts, setPayouts] = useState<Payout[]>([]);
-
-  useEffect(() => {
-    if (user) {
-      fetchData();
-    }
-  }, [user]);
 
   const fetchData = async () => {
     if (!user) return;
@@ -181,6 +179,13 @@ export function ModerationTab() {
 
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchData run after its awaited Supabase calls resolve, not synchronously in this effect
+      fetchData();
+    }
+  }, [user]);
 
   const fetchMembers = async (circleId: string) => {
     setPanelLoading(true);
@@ -348,7 +353,7 @@ export function ModerationTab() {
     const nextDate = getNextSessionDate(dayOfWeek, startTime);
     if (!nextDate) return t('moderation.scheduleNotSet');
     
-    let result = '';
+    let result: string;
     if (isToday(nextDate)) {
       result = t('moderation.today');
     } else if (isTomorrow(nextDate)) {
@@ -388,6 +393,24 @@ export function ModerationTab() {
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
           {t('moderation.loading')}
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (assignments.length === 0 && !subLoading && !qualifiesForPaidModeration) {
+    return (
+      <Card>
+        <CardContent className="py-12 text-center space-y-4">
+          <Users className="h-12 w-12 text-muted-foreground mx-auto" />
+          <Badge variant="outline">{t('moderation.proOnlyBadge', 'Pro plan')}</Badge>
+          <h3 className="text-lg font-semibold">{t('moderation.proOnlyTitle', 'The paid moderator programme is for Pro therapists')}</h3>
+          <p className="text-muted-foreground max-w-md mx-auto">
+            {t('moderation.proOnlyDesc', 'Paid moderators lead structured peer support circles and are paid for each approved session. To qualify, you need an active Pro plan.')}
+          </p>
+          <Button onClick={() => createCheckout('pro', 'monthly')} disabled={checkoutLoading}>
+            {t('moderation.upgradeToPro', 'Upgrade to Pro')}
+          </Button>
         </CardContent>
       </Card>
     );

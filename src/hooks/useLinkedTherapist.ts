@@ -21,6 +21,7 @@ export function useLinkedTherapist() {
   useEffect(() => {
     let cancelled = false;
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- guard clause before kicking off the async fetch below, not derivable from render
       setTherapists([]);
       setLoading(false);
       return;

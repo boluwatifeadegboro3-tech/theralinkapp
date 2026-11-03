@@ -147,6 +147,12 @@ export function ChangeReadinessWorksheet() {
         })
         .select()
         .single();
+      const answered = responses.filter((r) => r.trim());
+      if (answered.length) {
+        import('@/lib/memory').then(({ rememberFromText }) =>
+          rememberFromText({ text: `${transition.trim()} (${STAGES[stage].label}): ${answered.join(' ')}`, source_type: 'tool_entry' })
+        );
+      }
       if (data) {
         const d = data.entry_data as EntryData;
         setPastEntries(prev => [{

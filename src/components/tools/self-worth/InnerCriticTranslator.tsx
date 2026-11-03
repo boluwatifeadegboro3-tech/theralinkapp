@@ -59,6 +59,7 @@ export function InnerCriticTranslator() {
 
   useEffect(() => {
     if (entryId && savedTranslations.some((item) => item.id === entryId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to savedTranslations arriving asynchronously from react-query, not a simple render-derivable value
       setShowLibrary(true);
     }
   }, [entryId, savedTranslations]);
@@ -82,8 +83,11 @@ export function InnerCriticTranslator() {
             compassionate_translation: translation,
           },
         });
-      
+
       if (error) throw error;
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: `Inner critic said "${criticStatement.trim()}" — reframed as "${translation.trim()}"`, source_type: 'tool_entry' })
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });

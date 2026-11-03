@@ -63,6 +63,7 @@ export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
     features: [
       'Unlimited clients',
       ...SHARED_FEATURES,
+      'Eligible for the paid moderator programme',
     ],
   },
   enterprise: {
@@ -125,4 +126,9 @@ export function getTierFromProductId(productId: string): TherapistTier {
 
 export function getClientLimitForTier(tier: TherapistTier): number {
   return THERAPIST_TIERS[tier].clientLimit;
+}
+
+/** Only Pro (or Enterprise) therapists qualify for the paid moderator programme. */
+export function isPaidModeratorEligible(tier: TherapistTier | null | undefined): boolean {
+  return tier === 'pro' || tier === 'enterprise';
 }

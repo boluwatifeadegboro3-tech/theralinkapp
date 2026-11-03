@@ -117,7 +117,7 @@
     "support": "Unterstützung zwischen Sitzungen",
     "supportBody": "Tagebuch, Chat mit Thera, Bewertungen und therapeutische Tools.",
     "insights": "Fortschritts-Einblicke",
-    "insightsBody": "Verfolge deine Stimmungstrends und emotionalen Muster.",
+    "insightsBody": "Sieh, was dir hilft, was sich verändert und was in deinem Leben immer wieder auftaucht. Gut für deine nächste Sitzung.",
     "thera": "Chat mit Thera",
     "theraBody": "Dein KI-Begleiter, rund um die Uhr verfügbar.",
     "allSet": "Alles bereit!",
@@ -1776,7 +1776,23 @@
     "recurringThemes": "Wiederkehrende Themen",
     "themesEmpty": "Nach ein paar weiteren Check-ins beginnen hier Muster zu erscheinen.",
     "thingsWritten": "Was Sie geschrieben haben",
-    "writtenEmpty": "Hier ist noch nichts. Ihre schriftlichen Reflexionen sammeln sich hier, während Sie einchecken."
+    "writtenEmpty": "Hier ist noch nichts. Ihre schriftlichen Reflexionen sammeln sich hier, während Sie einchecken.",
+    "situations": {
+      "heading": "Wie sich die Dinge entwickelt haben",
+      "notRelated": "Nicht dieselbe Situation"
+    },
+    "facts": {
+      "heading": "Was sich Theralink merkt",
+      "empty": "Noch nichts gemerkt — das sammelt sich, während du schreibst und sprichst.",
+      "pinAriaLabel": "Als wichtig anheften",
+      "unpinAriaLabel": "Lösen",
+      "forgetAriaLabel": "Das vergessen",
+      "editAriaLabel": "Wortlaut bearbeiten",
+      "saveEdit": "Speichern",
+      "cancelEdit": "Abbrechen",
+      "forgetConfirmTitle": "Das vergessen?",
+      "forgetConfirmBody": "Theralink bringt das nicht wieder zur Sprache, es sei denn, du erwähnst es selbst erneut."
+    }
   },
   "insightsPage": {
     "pageTitle": "Ihre Einblicke | Theralink",
@@ -2444,7 +2460,8 @@
     "tabs": {
       "patterns": "Muster",
       "goingWell": "Was gut läuft",
-      "changing": "Was sich verändert"
+      "changing": "Veränderungen",
+      "helps": "Hilft"
     },
     "changeStatus": {
       "flat": "Bleibt stabil",
@@ -2512,7 +2529,12 @@
     },
     "habitImpact": {
       "title": "Seit Sie begonnen haben, dies zu verfolgen"
-    }
+    },
+    "dismissAriaLabel": "Nicht relevant — nicht mehr anzeigen",
+    "dismissConfirmTitle": "Nicht relevant?",
+    "dismissConfirmBody": "Theralink bringt das nicht wieder zur Sprache, es sei denn, du erwähnst es selbst erneut.",
+    "dismissCancel": "Abbrechen",
+    "dismissConfirmAction": "Nicht relevant"
   },
   "historyPage": {
     "eyebrow": "Verlauf",
@@ -2657,7 +2679,8 @@
     "saveSuccessDesc": "Theralink nutzt dies, um zu gestalten, was Sie sehen.",
     "myDayTitle": "Dein gewöhnlicher Tag",
     "myDayHint": "Wann du aufwachst, arbeitest oder lernst, mit wem du zusammen bist, deine Abende und wann du schläfst. Die heutigen Schritte werden darauf abgestimmt.",
-    "myDayPlaceholder": "z.B. Um 7 Uhr aufstehen, 8 bis 9 Uhr pendeln, bis 17 Uhr arbeiten, dienstags Sport, Kinder um 20 Uhr im Bett, gegen 23 Uhr schlafen"
+    "myDayPlaceholder": "z.B. Um 7 Uhr aufstehen, 8 bis 9 Uhr pendeln, bis 17 Uhr arbeiten, dienstags Sport, Kinder um 20 Uhr im Bett, gegen 23 Uhr schlafen",
+    "notRightNow": "Möchte ich gerade nicht sagen"
   },
   "dashboardPage": {
     "spiraling": "In einer Abwärtsspirale?",
@@ -3494,5 +3517,16 @@
         "cta": "Reflexion schreiben"
       }
     }
+  },
+  "launch": {
+    "paused": "Pausiert",
+    "pausedBody": "Du machst eine Pause. Die Tage zählen nicht, und nichts ist beendet.",
+    "resume": "Fokus fortsetzen",
+    "writing": "Schreiben",
+    "exercises": "Übungen",
+    "skills": "Fähigkeiten",
+    "tracks": "Geführte Pfade",
+    "pickUp": "Dort weitermachen, wo du aufgehört hast",
+    "resumeBtn": "Fortsetzen"
   }
 }

@@ -202,6 +202,13 @@
       "sent": "ขอบคุณ — รายงานของคุณถูกส่งถึงทีมงานแล้ว"
     }
   },
+  "clientHelpSupportCard": {
+    "title": "ช่วยเหลือและสนับสนุน",
+    "emailSupport": "สนับสนุนทางอีเมล",
+    "emailSupportDesc": "info@theralinkapp.me เราจะตอบกลับภายในหนึ่งวันทำการ",
+    "contactForm": "แบบฟอร์มติดต่อ",
+    "contactFormDesc": "ส่งข้อความถึงเราพร้อมไฟล์แนบ"
+  },
   "circleMemberships": {
     "title": "Circles ของฉัน",
     "description": "กลุ่มเพื่อนช่วยเพื่อนที่คุณเข้าร่วมแล้ว",

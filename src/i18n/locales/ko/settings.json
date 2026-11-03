@@ -202,6 +202,13 @@
       "sent": "감사합니다 — 신고가 팀에 전달되었습니다."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "도움말 및 지원",
+    "emailSupport": "이메일 지원",
+    "emailSupportDesc": "info@theralinkapp.me. 영업일 기준 하루 이내에 답변드립니다",
+    "contactForm": "문의 양식",
+    "contactFormDesc": "첨부 파일과 함께 메시지를 보내주세요."
+  },
   "circleMemberships": {
     "title": "내 서클",
     "description": "참여 중인 동료 지원 서클입니다.",

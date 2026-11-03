@@ -44,10 +44,6 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  useEffect(() => {
-    fetchNotes();
-  }, [therapistId, clientId, refreshTrigger]);
-
   const fetchNotes = async () => {
     try {
       const { data, error } = await supabase
@@ -78,6 +74,11 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchNotes();
+  }, [therapistId, clientId, refreshTrigger]);
 
   const handleDelete = async () => {
     if (!deleteTarget) return;

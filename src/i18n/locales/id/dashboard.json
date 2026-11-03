@@ -130,7 +130,23 @@
     "recurringThemes": "Tema berulang",
     "themesEmpty": "Beberapa check-in lagi dan pola akan mulai muncul di sini.",
     "thingsWritten": "Hal-hal yang telah Anda tulis",
-    "writtenEmpty": "Belum ada apa pun di sini. Refleksi tertulis Anda akan terkumpul di sini seiring Anda check-in."
+    "writtenEmpty": "Belum ada apa pun di sini. Refleksi tertulis Anda akan terkumpul di sini seiring Anda check-in.",
+    "situations": {
+      "heading": "Bagaimana hal-hal berkembang",
+      "notRelated": "Bukan situasi yang sama"
+    },
+    "facts": {
+      "heading": "Yang Theralink ingat",
+      "empty": "Belum ada yang diingat — ini akan terkumpul saat kamu menulis dan bercerita.",
+      "pinAriaLabel": "Sematkan sebagai penting",
+      "unpinAriaLabel": "Lepas sematan",
+      "forgetAriaLabel": "Lupakan ini",
+      "editAriaLabel": "Ubah kata-kata",
+      "saveEdit": "Simpan",
+      "cancelEdit": "Batal",
+      "forgetConfirmTitle": "Lupakan ini?",
+      "forgetConfirmBody": "Theralink tidak akan membahas ini lagi kecuali kamu menyebutkannya sendiri."
+    }
   },
   "insightsPage": {
     "pageTitle": "Wawasan Anda | Theralink",
@@ -511,7 +527,7 @@
     "support": "Dukungan antar sesi",
     "supportBody": "Jurnal, chat dengan Thera, penilaian dan alat.",
     "insights": "Wawasan Kemajuan",
-    "insightsBody": "Lacak tren mood dan pola emosi.",
+    "insightsBody": "Lihat apa yang membantu, apa yang berubah, dan apa yang terus muncul dalam hidupmu. Berguna untuk sesi berikutnya.",
     "thera": "Chat dengan Thera",
     "theraBody": "Pendamping AI-mu, tersedia 24/7.",
     "allSet": "Semua siap!",
@@ -2441,7 +2457,8 @@
     "tabs": {
       "patterns": "Pola",
       "goingWell": "Yang berjalan baik",
-      "changing": "Apa yang berubah"
+      "changing": "Perubahan",
+      "helps": "Membantu"
     },
     "changeStatus": {
       "flat": "Tetap stabil",
@@ -2509,7 +2526,12 @@
     },
     "habitImpact": {
       "title": "Sejak kamu mulai melacak ini"
-    }
+    },
+    "dismissAriaLabel": "Tidak relevan — berhenti menampilkan ini",
+    "dismissConfirmTitle": "Tidak relevan?",
+    "dismissConfirmBody": "Theralink tidak akan membahas ini lagi kecuali kamu menyebutkannya sendiri.",
+    "dismissCancel": "Batal",
+    "dismissConfirmAction": "Tidak relevan"
   },
   "historyPage": {
     "eyebrow": "Riwayat",
@@ -2654,7 +2676,8 @@
     "saveSuccessDesc": "Theralink akan menggunakan ini untuk membentuk apa yang Anda lihat.",
     "myDayTitle": "Hari-hari biasa Anda",
     "myDayHint": "Kapan Anda bangun, bekerja atau belajar, dengan siapa Anda, malam Anda dan kapan Anda tidur. Langkah-langkah hari ini disesuaikan dengan ini.",
-    "myDayPlaceholder": "contoh: Bangun jam 7, perjalanan jam 8 sampai 9, kerja sampai jam 5, nge-gym setiap Selasa, anak-anak tidur jam 8, tidur sekitar jam 11"
+    "myDayPlaceholder": "contoh: Bangun jam 7, perjalanan jam 8 sampai 9, kerja sampai jam 5, nge-gym setiap Selasa, anak-anak tidur jam 8, tidur sekitar jam 11",
+    "notRightNow": "Saya lebih memilih untuk tidak menjawab saat ini"
   },
   "dashboardPage": {
     "spiraling": "Sedang kalut?",
@@ -3489,5 +3512,16 @@
         "cta": "Tulis refleksi"
       }
     }
+  },
+  "launch": {
+    "paused": "Dijeda",
+    "pausedBody": "Kamu sedang istirahat. Hari tidak dihitung, dan tidak ada yang berakhir.",
+    "resume": "Lanjutkan fokus",
+    "writing": "Tulisan",
+    "exercises": "Latihan",
+    "skills": "Keterampilan",
+    "tracks": "Jalur terpandu",
+    "pickUp": "Lanjutkan dari terakhir kali",
+    "resumeBtn": "Lanjutkan"
   }
 }

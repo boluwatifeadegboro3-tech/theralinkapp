@@ -87,7 +87,7 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
                   ? 'nav-thera'
                   : undefined
               }
-              className="group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
+              className="group relative rounded-[18px] bg-card border border-card-border p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift overflow-hidden"
             >
               {/* Top edge accent on hover */}
               <span className="absolute inset-x-0 top-0 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />

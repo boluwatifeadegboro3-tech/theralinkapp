@@ -52,7 +52,7 @@ export default function AITransparency() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-6 max-w-2xl space-y-6">
-        <div className="flex items-start gap-3 p-4 rounded-2xl bg-primary/5 border-[1.5px] border-primary/20">
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-primary/5 border border-primary/20">
           <ShieldCheck className="h-5 w-5 text-primary mt-0.5 shrink-0" />
           <p className="text-sm text-foreground/90 leading-relaxed">
             {t('aiTransparency.introBanner')}

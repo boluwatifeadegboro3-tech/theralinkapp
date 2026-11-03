@@ -896,5 +896,187 @@
       "in_progress": "处理中",
       "resolved": "已解决"
     }
+  },
+  "adminSectionGuide": {
+    "aboutThisSection": "关于此部分",
+    "whatThisShows": "这显示了什么",
+    "whyItMatters": "为什么重要",
+    "whatToDo": "该做什么",
+    "guides": {
+      "analytics": {
+        "what": "所选时间段内的注册量、每日活动、签到、学习路径和圈子。",
+        "why": "显示人们是否在注册并回归。",
+        "todo": "与上一时间段比较。签到量下降通常意味着提醒或第一周需要关注。"
+      },
+      "funnel": {
+        "what": "从落地页到注册再到完成引导流程的每一步，以及每一步有多少人流失。",
+        "why": "最大的下降点显示新用户卡在哪里。",
+        "todo": "先修复下降幅度最大的那一步。"
+      },
+      "insights": {
+        "what": "匿名分组：国家、年龄段、人们前来的原因。",
+        "why": "显示 Theralink 实际在服务谁。",
+        "todo": "用它来决定哪些内容、语言和危机热线号码最重要。"
+      },
+      "users": {
+        "what": "每个账户及其角色、注册日期和操作（更改角色、添加警告、删除）。",
+        "why": "你在这里管理个人用户。",
+        "todo": "按姓名或电子邮件搜索。删除会不可逆转地清除所有数据。"
+      },
+      "flags": {
+        "what": "由签到或 Thera 提出的安全信号（例如危机词语或情绪急剧下降）。",
+        "why": "这些是平台上最紧急的事项。",
+        "todo": "每天审查每个未解决的标记。只有在该用户已获得危机资源或其治疗师已被告知后才能解决。"
+      },
+      "moderators": {
+        "what": "谁在管理哪些互助圈子和学习路径。",
+        "why": "每个圈子都需要一位负责的管理员。",
+        "todo": "确保没有活跃的圈子缺少管理员。"
+      },
+      "agendas": {
+        "what": "圈子遵循的会议计划。",
+        "why": "使圈子会议保持结构化和安全。",
+        "todo": "仅在圈子主题发生变化时才编辑。"
+      },
+      "circles": {
+        "what": "所有互助圈子及其议程和管理员。",
+        "why": "显示哪些小组在正常运作。",
+        "todo": "为每个新圈子分配议程和管理员。"
+      },
+      "tracks": {
+        "what": "有人指导的项目及负责人。",
+        "why": "学习路径是 Theralink 的主要结构化学习方式。",
+        "todo": "指派一名管理员审核内容和问题。"
+      },
+      "applications": {
+        "what": "每份治疗师申请，包含里程碑 1 到 9 的所有回答以及\"批准前\"核对清单。",
+        "why": "只有经过验证的治疗师才能查看客户。",
+        "todo": "在官方登记处核实执照，核对身份证件，然后批准。在必填字段填写完整之前，批准功能保持锁定。"
+      },
+      "marketplace": {
+        "what": "在\"寻找治疗师\"中展示的治疗师。",
+        "why": "客户搜索时看到的内容。",
+        "todo": "如果违反规定，移除列表（并附上治疗师可见的原因）；修正后重新上架。"
+      },
+      "verification": {
+        "what": "获批后请求验证其资质的治疗师。",
+        "why": "已验证徽章能建立客户信任。",
+        "todo": "打开每份文件并确认与档案相符。"
+      },
+      "profilechanges": {
+        "what": "治疗师对其公开档案所做的、需要审核的修改。",
+        "why": "防止误导性声明发布上线。",
+        "todo": "批准或拒绝每项更改。"
+      },
+      "waitlist": {
+        "what": "等待已满圈子空位的人。",
+        "why": "显示对新圈子的需求。",
+        "todo": "当等候名单增长时开设新实例（A、B、C）。"
+      },
+      "earlyaccess": {
+        "what": "尚未发布功能的注册。",
+        "why": "在开发前衡量兴趣程度。",
+        "todo": "功能上线时优先邀请这些人。"
+      },
+      "feedback": {
+        "what": "通过反馈卡发送的消息，以及发送时所在的页面。",
+        "why": "用户关于哪些地方令人困惑或出现故障的直接反馈。",
+        "todo": "每周阅读并优先修复重复出现的投诉。"
+      },
+      "errors": {
+        "what": "用户在应用中遇到的崩溃和错误，包含页面和时间。",
+        "why": "每一条都代表一个看到错误界面的用户。",
+        "todo": "修复重复出现或影响许多人的错误。"
+      },
+      "featureFlags": {
+        "what": "无需发布新版本即可开启或关闭功能的开关。",
+        "why": "可以让你快速隐藏出现故障的功能。",
+        "todo": "如果某功能导致错误，先关闭它，然后再修复。"
+      },
+      "supportTickets": {
+        "what": "来自用户和治疗师的支持请求。",
+        "why": "未回复的工单会失去信任。",
+        "todo": "在一个工作日内回复每个未结工单。"
+      }
+    },
+    "founderGuides": {
+      "overview": {
+        "what": "健康指标、AI 简报、本周与上周的注册量对比、已激活的账户、活跃的治疗师-客户配对，以及注册来源。",
+        "why": "一眼回答\"Theralink 是否在增长并被使用？\"。",
+        "todo": "首先关注活跃配对和活跃用户：它们展示的是真实使用情况，而不仅仅是注册量。"
+      },
+      "people": {
+        "what": "每位治疗师和客户的注册日期、最近活动、使用 Theralink 的频率以及他们已完成的操作。",
+        "why": "让你能找到需要感谢、帮助或跟进的人。",
+        "todo": "点击某一行查看详情。联系标记为\"尚未\"激活的治疗师。如有需要，导出为 CSV。"
+      },
+      "engagement": {
+        "what": "签到、Moments、Thera 对话、打开的摘要、治疗师-客户配对、第 7 天和第 30 天的回访率、有流失风险的人员，以及主要关注领域。",
+        "why": "显示人们在各个环节之间是否持续回归。",
+        "todo": "联系有风险的用户和停滞的配对。第 7 天回访率低意味着第一周需要改进。"
+      },
+      "live": {
+        "what": "当前在线的人员、完整的平台分析（增长、健康福祉、AI、治疗师、收入、通知、功能使用情况），以及每个人的注册历程。",
+        "why": "Theralink 中正在发生的一切的完整概览。",
+        "todo": "使用注册历程准确查看每个人停留在哪一步。"
+      }
+    }
+  },
+  "applicationReviewPanel": {
+    "beforeYouApprove": "批准之前",
+    "allRequiredPresent": "所有必填项均已齐备。但仍应在官方登记处核实执照。",
+    "missingRequired_one": "缺少 {{count}} 项必填内容。在添加之前，批准功能将保持关闭。",
+    "missingRequired_other": "缺少 {{count}} 项必填内容。在添加之前，批准功能将保持关闭。",
+    "milestoneLabel": "里程碑 {{number}} · {{title}}",
+    "required": "必填",
+    "advised": "建议",
+    "reviewAssistant": "审核助手",
+    "checkAgain": "再次检查",
+    "checkThisApplication": "检查此申请",
+    "couldNotReview": "助手无法审核此申请。",
+    "recommendation": {
+      "approve": "建议批准",
+      "request_changes": "建议要求修改",
+      "decline": "建议拒绝"
+    },
+    "concerns": "疑虑",
+    "looksGood": "看起来不错",
+    "askTheApplicant": "询问申请人",
+    "suggestionOnly": "这仅是一项建议。最终决定由你做出。",
+    "stillMissing_one": "仍缺少 {{count}} 项必填内容，因此助手将建议修改而非批准。",
+    "stillMissing_other": "仍缺少 {{count}} 项必填内容，因此助手将建议修改而非批准。"
+  },
+  "intakePipelineCard": {
+    "title": "客户接入流程",
+    "subtitle": "从治疗师邀请，经接入表单，到治疗师审核的请求。",
+    "loadError": "无法加载这些数据。请刷新重试。",
+    "clientsInvited": "已邀请的客户",
+    "clientsInvitedNote": "{{pending}} 人等待中 · {{accepted}} 人已加入",
+    "intakeStarted": "已开始接入",
+    "intakeStartedNote": "已提交 {{count}} 份",
+    "requestsPending": "待处理请求",
+    "oldestWaiting_one": "最早的已等待 {{count}} 天",
+    "oldestWaiting_other": "最早的已等待 {{count}} 天",
+    "acceptedSoFar": "目前已接受 {{count}} 份"
+  },
+  "marketplaceTab": {
+    "title": "\"寻找治疗师\"中的列表",
+    "subtitle": "将治疗师从公开目录中移除。其账户、客户和数据保持不变；只是不再向新客户显示。",
+    "searchPlaceholder": "按姓名或电子邮件搜索",
+    "loadErrorTitle": "无法加载治疗师",
+    "updateErrorTitle": "无法更新列表",
+    "backOnListing": "已重新列入\"寻找治疗师\"",
+    "removedFromListing": "已从\"寻找治疗师\"中移除",
+    "noListedTherapists": "没有已列出的治疗师。",
+    "unnamedTherapist": "未命名的治疗师",
+    "listed": "已列出",
+    "removed": "已移除",
+    "removeButton": "移除",
+    "relistButton": "重新列出",
+    "removeDialogTitle": "从\"寻找治疗师\"中移除？",
+    "removeDialogDescription": "将不再向新客户显示。现有联系将继续正常运作。原因将在治疗师的设置中显示给其本人。",
+    "reasonPlaceholder": "原因（可选）",
+    "cancel": "取消",
+    "removeConfirm": "移除"
   }
 }

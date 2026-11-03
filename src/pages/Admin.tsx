@@ -4,13 +4,13 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BarChart3, UserCheck, MessageSquare, Shield, AlertTriangle, Flag, LifeBuoy } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { Select, SelectContent, SelectGroup, SelectLabel, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MarketplaceTab } from '@/components/admin/MarketplaceTab';
-import { AdminSectionGuide, ADMIN_GUIDES } from '@/components/admin/AdminSectionGuide';
+import { AdminSectionGuide } from '@/components/admin/AdminSectionGuide';
+import { IntakePipelineCard } from '@/components/admin/IntakePipelineCard';
 import { 
   AnalyticsDashboard, 
   FunnelAnalyticsDashboard, 
@@ -87,12 +87,6 @@ export default function Admin() {
     }
   }, [user, userRole, authLoading, navigate]);
 
-  useEffect(() => {
-    if (user && userRole === 'admin') {
-      fetchData();
-    }
-  }, [user, userRole]);
-
   const fetchData = async () => {
     setLoading(true);
 
@@ -149,6 +143,13 @@ export default function Admin() {
 
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (user && userRole === 'admin') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+      fetchData();
+    }
+  }, [user, userRole]);
 
   const getUserRole = (userId: string) => userRoles.find((r) => r.user_id === userId)?.role || 'user';
 
@@ -353,6 +354,7 @@ export default function Admin() {
           </div>
 
           <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
+          <IntakePipelineCard />
 
           <Tabs
             value={activeTab}
@@ -364,45 +366,78 @@ export default function Admin() {
             })}
             className="space-y-4"
           >
-            <Select value={activeTab} onValueChange={(value) => setSearchParams((prev) => {
-              const next = new URLSearchParams(prev);
-              next.set('tab', value);
-              if (value !== 'supportTickets') next.delete('ticket');
-              return next;
-            })}>
-              <SelectTrigger className="w-full sm:w-80" aria-label="Admin section"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectGroup><SelectLabel>Overview</SelectLabel>
-                  <SelectItem value="analytics">{t("analytics.title")}</SelectItem>
-                  <SelectItem value="funnel">{t("adminPage.tabsShort.funnel")}</SelectItem>
-                  <SelectItem value="insights">{t("adminPage.tabsShort.insights")}</SelectItem>
-                </SelectGroup>
-                <SelectGroup><SelectLabel>People and approvals</SelectLabel>
-                  <SelectItem value="users">{t("tabs.users")}</SelectItem>
-                  <SelectItem value="applications">{t("adminPage.tabsShort.applications")}</SelectItem>
-                  <SelectItem value="marketplace">Listings</SelectItem>
-                  <SelectItem value="verification">{t("tabs.verifications")}</SelectItem>
-                  <SelectItem value="profilechanges">{t("adminPage.tabsShort.profileChanges")}</SelectItem>
-                </SelectGroup>
-                <SelectGroup><SelectLabel>Safety and support</SelectLabel>
-                  <SelectItem value="flags">{t("tabs.riskFlags")}</SelectItem>
-                  <SelectItem value="supportTickets">{t("adminPage.tabsShort.supportTickets")}</SelectItem>
-                  <SelectItem value="feedback">{t("adminPage.tabsShort.feedback")}</SelectItem>
-                  <SelectItem value="errors">{t("adminPage.tabsShort.errors")}</SelectItem>
-                </SelectGroup>
-                <SelectGroup><SelectLabel>Programmes and access</SelectLabel>
-                  <SelectItem value="circles">{t("tabs.circles")}</SelectItem>
-                  <SelectItem value="moderators">{t("tabs.moderators")}</SelectItem>
-                  <SelectItem value="agendas">{t("tabs.agendas")}</SelectItem>
-                  <SelectItem value="tracks">{t("tabs.tracks")}</SelectItem>
-                  <SelectItem value="waitlist">{t("adminPage.tabsShort.waitlist")}</SelectItem>
-                  <SelectItem value="earlyaccess">{t("adminPage.tabsShort.earlyAccess")}</SelectItem>
-                  <SelectItem value="featureFlags">{t("adminPage.tabsShort.featureFlags")}</SelectItem>
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+            <div className="overflow-x-auto -mx-3 sm:-mx-4 px-3 sm:px-4 pb-2">
+              <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5 sm:gap-1">
+                <TabsTrigger value="analytics" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('analytics.title', 'Analytics')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.stats')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="funnel" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('adminPage.tabsShort.funnel')}</TabsTrigger>
+                <TabsTrigger value="insights" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <Shield className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  {t('adminPage.tabsShort.insights')}
+                </TabsTrigger>
+                <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.users')}</TabsTrigger>
+                <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">{t('tabs.riskFlags')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.flags')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="moderators" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">{t('tabs.moderators')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.mods')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="agendas" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.agendas')}</TabsTrigger>
+                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.circles')}</TabsTrigger>
+                <TabsTrigger value="tracks" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.tracks')}</TabsTrigger>
+                <TabsTrigger value="applications" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <UserCheck className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.applications')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.apps')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="marketplace" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  Listings
+                </TabsTrigger>
+                <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">{t('tabs.verifications')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.verify')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="profilechanges" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.profileChanges')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.profile')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="waitlist" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.waitlist')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.list')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="earlyaccess" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.earlyAccess')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.early')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="feedback" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <MessageSquare className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.feedback')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.fb')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="errors" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <AlertTriangle className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.errors')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.err')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="featureFlags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <Flag className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.featureFlags')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.ff')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="supportTickets" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <LifeBuoy className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.supportTickets')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.tickets')}</span>
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
-            <AdminSectionGuide guide={ADMIN_GUIDES[activeTab]} />
+            <AdminSectionGuide guideKey={activeTab} />
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>

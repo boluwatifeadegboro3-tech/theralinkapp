@@ -55,6 +55,20 @@ const CHIPS: Chip[] = [
 
 const SAGE = 'hsl(var(--sage))';
 const FOREST = 'hsl(var(--forest))';
+/**
+ * Carrying chips and step "concern" eyebrows are meant to read as short
+ * tags, but their text can be a custom carrying entry — free text up to 80
+ * characters a person typed themselves — or an AI-generated concern label
+ * that didn't come out as the intended 1-4 words. Truncating at render time
+ * (rather than trusting the source to stay short) is what actually keeps
+ * every chip/eyebrow in this card uniform no matter how long that text is;
+ * the full text is still what's saved, edited, and shown in longer-form
+ * copy (plan summary, reason) elsewhere in the card.
+ */
+function truncateLabel(text: string, max: number): string {
+  const trimmed = text.trim();
+  return trimmed.length > max ? `${trimmed.slice(0, max).trimEnd()}…` : trimmed;
+}
 // Mirrors generate-focus-plan's MAX_CONCERNS — a technical ceiling, not a
 // product-facing limit, so the warning only ever appears in the rare case
 // someone selects an extreme number of focus areas.
@@ -74,15 +88,7 @@ export function YourPathTodayCard() {
     <motion.section
       layout
       aria-label={t('todaysFocus.path.eyebrow')}
-      className="rounded-2xl p-5 text-foreground"
-      style={{
-        background: 'hsl(var(--card))',
-        borderLeft: `3px solid ${SAGE}`,
-        border: '1px solid hsl(var(--sage) / 0.14)',
-        borderLeftWidth: 3,
-        borderLeftColor: SAGE,
-        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px hsl(var(--sage) / 0.20)',
-      }}
+      className="rounded-[20px] border border-card-border bg-card p-6 text-foreground shadow-soft"
     >
       {/* `layout` on this section animates its height smoothly when the
           stage below switches between the short CarryingStage and the
@@ -505,6 +511,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
   // A fresh plan resets the "come back tomorrow" gate so it can be shown again.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restingUntilTomorrow is independently settable elsewhere (the "come back tomorrow" gate); this resets it when a fresh plan appears, not derivable purely from allDone during render
     if (!allDone) setRestingUntilTomorrow(false);
   }, [allDone]);
 
@@ -520,18 +527,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     <div>
       {/* Header: theme + compassionate opener */}
       <div data-tour="focus-today-head" className="flex items-start gap-3 mb-2.5">
-        <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'hsl(var(--sage) / 0.10)' }}
-        >
-          <TheralinkLogo size="sm" />
-        </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <p className="eyebrow" style={{ color: SAGE }}>{t('todaysFocus.path.eyebrow')}</p>
-            <span className="text-[11px] text-muted-foreground">
-              · {(() => { const h = new Date().getHours(); return h < 12 ? t('todaysFocus.path.forMorning', 'For this morning') : h < 17 ? t('todaysFocus.path.forAfternoon', 'For this afternoon') : t('todaysFocus.path.forEvening', 'For this evening'); })()}
-            </span>
             <FeatureExplainer
               title={t('todaysFocus.path.explainerTitle')}
               what={t('todaysFocus.path.explainerWhat')}
@@ -575,7 +573,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               className="inline-flex items-center gap-1 rounded-full pl-2.5 pr-1 py-0.5 text-caption"
               style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)', color: 'hsl(var(--forest))' }}
             >
-              <button type="button" onClick={onEditLifeContext}>{item.label}</button>
+              <button type="button" onClick={onEditLifeContext} title={item.label.length > 28 ? item.label : undefined}>
+                {truncateLabel(item.label, 28)}
+              </button>
               <button
                 type="button"
                 onClick={() => void removeCarrying(item)}
@@ -686,7 +686,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       })()}
 
       {/* Action slots */}
-      <ul className="space-y-2">
+      <ul className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/70 bg-card">
         <AnimatePresence initial={false}>
           {actions.map((r, idx) => {
             const done = r.status === 'completed';
@@ -695,20 +695,25 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             return (
               <Fragment key={r.id}>
               {groupLabel && (
-                <li className="pt-2 first:pt-0">
+                <li className="px-4 pt-3 pb-1">
                   {r.is_goal ? (
                     <button
                       type="button"
                       onClick={() => navigate('/focus/goal')}
                       className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
                       style={{ color: FOREST }}
+                      title={groupLabel.length > 40 ? groupLabel : undefined}
                     >
                       <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      {groupLabel}
+                      {truncateLabel(groupLabel, 40)}
                     </button>
                   ) : (
-                    <p className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
-                      {groupLabel}
+                    <p
+                      className="flex items-center gap-1 text-overline uppercase tracking-wider font-semibold"
+                      style={{ color: SAGE }}
+                      title={groupLabel.length > 40 ? groupLabel : undefined}
+                    >
+                      {truncateLabel(groupLabel, 40)}
                     </p>
                   )}
                 </li>
@@ -721,15 +726,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
                 onClick={(e) => { if (done) e.stopPropagation(); }}
-                className="rounded-xl px-3 py-2.5"
-                style={{
-                  background: done ? 'hsl(var(--sage) / 0.05)' : 'hsl(var(--sage) / 0.08)',
-                  border: `1px solid ${done ? 'hsl(var(--sage) / 0.35)' : 'hsl(var(--sage) / 0.16)'}`,
-                }}
+                className="px-4 py-4"
+                style={{ background: done ? 'hsl(var(--sage) / 0.04)' : undefined }}
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                     style={{
                       background: done ? SAGE : 'hsl(var(--sage) / 0.14)',
                       color: done ? 'hsl(var(--cream))' : SAGE,
@@ -738,23 +740,30 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {done ? <Check className="h-4 w-4" /> : <span className="text-label font-semibold">{idx + 1}</span>}
                   </span>
                   <div className="flex-1 min-w-0">
-                    {(r.concern || r.duration_min) && (
-                      r.is_goal ? (
+                    {(r.concern || r.duration_min) && (() => {
+                      const full = [r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ');
+                      const short = [r.concern ? truncateLabel(r.concern, 40) : null, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ');
+                      return r.is_goal ? (
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); navigate('/focus/goal'); }}
                           className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold underline-offset-2 hover:underline"
                           style={{ color: FOREST }}
+                          title={short !== full ? full : undefined}
                         >
                           <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                          {short}
                         </button>
                       ) : (
-                        <p className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
-                          {[r.concern, r.duration_min ? `${r.duration_min} min` : null].filter(Boolean).join(' · ')}
+                        <p
+                          className="mb-1 flex items-center gap-1 text-overline uppercase tracking-wider font-semibold"
+                          style={{ color: SAGE }}
+                          title={short !== full ? full : undefined}
+                        >
+                          {short}
                         </p>
-                      )
-                    )}
+                      );
+                    })()}
                     <p
                       className={`text-sm font-medium leading-snug text-foreground ${
                         done ? 'opacity-60 line-through' : ''
@@ -763,12 +772,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       {r.title}
                     </p>
                     {r.body && !done && (
-                      <p className="text-body-xs mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
+                      <p className="text-body-xs mt-1 text-foreground/75 leading-relaxed line-clamp-2">{r.body}</p>
                     )}
 
 
                     {r.reason && !done && (
-                      <p className="text-caption mt-1 italic leading-snug text-muted-foreground">{r.reason}</p>
+                      <p className="text-caption mt-1.5 leading-relaxed text-muted-foreground line-clamp-1">{r.reason}</p>
                     )}
                   </div>
                 </div>

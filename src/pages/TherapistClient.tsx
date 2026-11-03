@@ -336,21 +336,6 @@ export default function TherapistClient() {
     }
   }, [user, userRole, authLoading, navigate]);
 
-  useEffect(() => {
-    const invalidId = !clientId || clientId === 'undefined' || clientId === 'null';
-    if (user && !invalidId && (userRole === 'therapist' || userRole === 'admin')) {
-      fetchClientData().catch((err) => {
-        console.error('TherapistClient fetch failed', err);
-        setLoadError(err?.message || t('clientDetail.loadFailedFallback'));
-        setLoading(false);
-      });
-    } else if (invalidId) {
-      setLoadError(t('clientDetail.missingIdError'));
-      setLoading(false);
-    }
-  }, [user, clientId, userRole, t]);
-
-
   const fetchClientData = async () => {
     if (!clientId) return;
     
@@ -527,6 +512,21 @@ export default function TherapistClient() {
     setHasRiskFlag(flagData && flagData.length > 0);
     setLoading(false);
   };
+
+  useEffect(() => {
+    const invalidId = !clientId || clientId === 'undefined' || clientId === 'null';
+    if (user && !invalidId && (userRole === 'therapist' || userRole === 'admin')) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchClientData (and its .catch handler) run after awaited Supabase calls resolve, not synchronously in this effect
+      fetchClientData().catch((err) => {
+        console.error('TherapistClient fetch failed', err);
+        setLoadError(err?.message || t('clientDetail.loadFailedFallback'));
+        setLoading(false);
+      });
+    } else if (invalidId) {
+      setLoadError(t('clientDetail.missingIdError'));
+      setLoading(false);
+    }
+  }, [user, clientId, userRole, t]);
 
   const handleGenerateSessionPrep = async () => {
     if (!clientId) return;
@@ -728,7 +728,7 @@ export default function TherapistClient() {
         {/* Quick Stats. only for internal clients */}
         {!client.is_external && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+            <div className="rounded-[18px] bg-card border border-card-border p-4">
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                   moodTrend === 'up' ? 'bg-success/10' :
@@ -747,7 +747,7 @@ export default function TherapistClient() {
               </div>
             </div>
 
-            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+            <div className="rounded-[18px] bg-card border border-card-border p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                   <Calendar className="h-5 w-5 text-primary" />
@@ -759,7 +759,7 @@ export default function TherapistClient() {
               </div>
             </div>
 
-            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+            <div className="rounded-[18px] bg-card border border-card-border p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
                   <BookOpen className="h-5 w-5 text-accent-foreground" />
@@ -771,7 +771,7 @@ export default function TherapistClient() {
               </div>
             </div>
 
-            <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+            <div className="rounded-[18px] bg-card border border-card-border p-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
                   <FileText className="h-5 w-5 text-warning" />

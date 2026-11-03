@@ -202,6 +202,13 @@
       "sent": "شكراً — تم إرسال بلاغك إلى الفريق."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "المساعدة والدعم",
+    "emailSupport": "الدعم عبر البريد الإلكتروني",
+    "emailSupportDesc": "info@theralinkapp.me. نرد خلال يوم عمل واحد",
+    "contactForm": "نموذج التواصل",
+    "contactFormDesc": "أرسل لنا رسالة مع مرفقات."
+  },
   "circleMemberships": {
     "title": "دوائري",
     "description": "دوائر دعم الأقران التي انضممت إليها.",

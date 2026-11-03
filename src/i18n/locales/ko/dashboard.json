@@ -254,7 +254,7 @@
     "support": "세션 간 지원",
     "supportBody": "일기, Thera와 채팅, 평가 도구.",
     "insights": "진행 상황 인사이트",
-    "insightsBody": "기분 추세와 감정 패턴 추적.",
+    "insightsBody": "무엇이 도움이 되는지, 무엇이 변하고 있는지, 삶에서 무엇이 반복되는지 확인하세요. 다음 세션에 유용합니다.",
     "thera": "Thera와 채팅",
     "theraBody": "24/7 이용 가능한 AI 파트너.",
     "allSet": "준비 완료!",
@@ -1775,7 +1775,23 @@
     "recurringThemes": "반복되는 주제",
     "themesEmpty": "체크인을 몇 번 더 하면 패턴이 나타나기 시작할 거예요.",
     "thingsWritten": "작성한 글들",
-    "writtenEmpty": "아직 아무것도 없어요. 체크인을 할수록 작성한 성찰들이 여기에 모일 거예요."
+    "writtenEmpty": "아직 아무것도 없어요. 체크인을 할수록 작성한 성찰들이 여기에 모일 거예요.",
+    "situations": {
+      "heading": "일이 어떻게 흘러갔는지",
+      "notRelated": "같은 상황이 아니에요"
+    },
+    "facts": {
+      "heading": "Theralink이 기억하는 것",
+      "empty": "아직 기억된 내용이 없어요 — 글을 쓰고 이야기할수록 쌓여갈 거예요.",
+      "pinAriaLabel": "중요한 것으로 고정",
+      "unpinAriaLabel": "고정 해제",
+      "forgetAriaLabel": "이것 잊기",
+      "editAriaLabel": "문구 수정",
+      "saveEdit": "저장",
+      "cancelEdit": "취소",
+      "forgetConfirmTitle": "이것을 잊을까요?",
+      "forgetConfirmBody": "직접 다시 언급하지 않는 한 Theralink는 이 내용을 다시 꺼내지 않아요."
+    }
   },
   "insightsPage": {
     "pageTitle": "나의 인사이트 | Theralink",
@@ -2443,7 +2459,8 @@
     "tabs": {
       "patterns": "패턴",
       "goingWell": "잘 되고 있는 것",
-      "changing": "달라지고 있는 것"
+      "changing": "변화",
+      "helps": "도움"
     },
     "changeStatus": {
       "flat": "안정적으로 유지됨",
@@ -2511,7 +2528,12 @@
     },
     "habitImpact": {
       "title": "기록을 시작한 이후"
-    }
+    },
+    "dismissAriaLabel": "관련 없음 — 이 항목 표시 안 함",
+    "dismissConfirmTitle": "관련이 없나요?",
+    "dismissConfirmBody": "직접 다시 언급하지 않는 한 Theralink는 이 내용을 다시 꺼내지 않아요.",
+    "dismissCancel": "취소",
+    "dismissConfirmAction": "관련 없음"
   },
   "historyPage": {
     "eyebrow": "기록",
@@ -2656,7 +2678,8 @@
     "saveSuccessDesc": "Theralink가 이를 바탕으로 당신에게 보여드릴 내용을 구성할 거예요.",
     "myDayTitle": "당신의 평범한 하루",
     "myDayHint": "언제 일어나고, 일하거나 공부하는지, 누구와 함께 있는지, 저녁 시간과 잠자리에 드는 시간을 적어보세요. 오늘의 단계는 여기에 맞춰 조정됩니다.",
-    "myDayPlaceholder": "예: 7시 기상, 8시부터 9시까지 통근, 5시까지 근무, 화요일에 헬스장, 8시까지 아이들 취침, 11시쯤 잠듦"
+    "myDayPlaceholder": "예: 7시 기상, 8시부터 9시까지 통근, 5시까지 근무, 화요일에 헬스장, 8시까지 아이들 취침, 11시쯤 잠듦",
+    "notRightNow": "지금은 말하고 싶지 않아요"
   },
   "dashboardPage": {
     "spiraling": "소용돌이치고 있나요?",
@@ -3531,5 +3554,16 @@
         }
       }
     }
+  },
+  "launch": {
+    "paused": "일시정지됨",
+    "pausedBody": "휴식 중이에요. 날짜는 세지 않으며 끝난 것은 없어요.",
+    "resume": "목표 재개",
+    "writing": "글쓰기",
+    "exercises": "연습",
+    "skills": "기술",
+    "tracks": "가이드 트랙",
+    "pickUp": "멈춘 곳에서 이어하기",
+    "resumeBtn": "이어하기"
   }
 }

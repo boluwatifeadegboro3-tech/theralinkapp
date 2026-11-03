@@ -6,3 +6,4 @@ export { OrgWellnessDashboard } from './OrgWellnessDashboard';
 export { OrgSettingsTab } from './OrgSettingsTab';
 export { OrgBillingTab } from './OrgBillingTab';
 export { OrgDepartmentsTab } from './OrgDepartmentsTab';
+export { OrgProgressTab } from './OrgProgressTab';

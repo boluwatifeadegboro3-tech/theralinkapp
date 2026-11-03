@@ -50,6 +50,7 @@ export default function CantSleep() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
 
   const TOOLS: { id: ToolId; label: string }[] = [
@@ -203,13 +204,20 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
   const [idx, setIdx] = useState(0);
   const [count, setCount] = useState(BREATH_PHASES[0].secs);
   const [round, setRound] = useState(1);
-  const startRef = useRef(performance.now());
+  // Initialized to 0, not performance.now() (impure during render) — set to
+  // the real mount time by the effect below, which always runs (and the
+  // tick effect's first requestAnimationFrame always fires) after it.
+  const startRef = useRef(0);
   const total = BREATH_PHASES.reduce((s, p) => s + p.secs, 0);
   // The circle must be visibly animating the instant this screen opens — no
   // dead first frame. It mounts at a neutral scale, then on the very next
   // paint we flip to the phase's target scale so the CSS transition kicks
   // off immediately instead of the browser just painting the end state.
   const [animateIn, setAnimateIn] = useState(false);
+
+  useEffect(() => {
+    startRef.current = performance.now();
+  }, []);
 
   useEffect(() => {
     const raf1 = requestAnimationFrame(() => setAnimateIn(true));

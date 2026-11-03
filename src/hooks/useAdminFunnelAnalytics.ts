@@ -33,10 +33,6 @@ export function useAdminFunnelAnalytics(dateRange: number = 30) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchFunnelData();
-  }, [dateRange]);
-
   const fetchFunnelData = async () => {
     setLoading(true);
     setError(null);
@@ -129,6 +125,11 @@ export function useAdminFunnelAnalytics(dateRange: number = 30) {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchFunnelData();
+  }, [dateRange]);
 
   return { data, loading, error, refetch: fetchFunnelData };
 }

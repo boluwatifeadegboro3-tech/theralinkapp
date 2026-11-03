@@ -40,6 +40,7 @@ export default function JoinTherapistInvite() {
 
   useEffect(() => {
     if (!token) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- bails out of the fetch lifecycle when there's no token; loading tracks that lifecycle, not a value derivable from props during render
       setLoading(false);
       return;
     }

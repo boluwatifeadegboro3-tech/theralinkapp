@@ -202,6 +202,13 @@
       "sent": "Grazie — la tua segnalazione è stata inviata al team."
     }
   },
+  "clientHelpSupportCard": {
+    "title": "Aiuto e assistenza",
+    "emailSupport": "Assistenza via email",
+    "emailSupportDesc": "info@theralinkapp.me. rispondiamo entro un giorno lavorativo",
+    "contactForm": "Modulo di contatto",
+    "contactFormDesc": "Inviaci un messaggio con allegati."
+  },
   "circleMemberships": {
     "title": "I Miei Cerchi",
     "description": "Cerchi di supporto tra pari a cui ti sei unito.",

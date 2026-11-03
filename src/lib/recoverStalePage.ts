@@ -1,14 +1,18 @@
 const RECOVERY_KEY = 'theralink:chunk-recovery-at';
 
-/** Fetch fresh HTML once, without losing the route, query, or fragment. */
-export function recoverStalePage(): boolean {
+/** Fetch fresh HTML once per failed asset, without losing the destination. */
+export function recoverStalePage(failedMessage?: string): boolean {
   if (navigator.onLine === false) return false;
   try {
-    // A session guard prevents a broken release from repeatedly reloading.
-    if (sessionStorage.getItem(RECOVERY_KEY)) return false;
+    // A previous deployment's recovery must not disable recovery for every
+    // later deployment in this tab. Each removed asset gets one attempt;
+    // failures without an asset URL retain the original session-wide guard.
+    const asset = failedMessage?.match(/https?:\/\/[^\s"'<>]+\/assets\/[^\s"'<>]+\.js(?:\?[^\s"'<>]*)?/i)?.[0];
+    const key = asset ? `${RECOVERY_KEY}:${new URL(asset).pathname}` : RECOVERY_KEY;
+    if (sessionStorage.getItem(key)) return false;
     const url = new URL(window.location.href);
     url.searchParams.set('__tl_reload', String(Date.now()));
-    sessionStorage.setItem(RECOVERY_KEY, String(Date.now()));
+    sessionStorage.setItem(key, String(Date.now()));
     // A new document URL bypasses cached HTML referencing removed page files.
     window.location.replace(url.href);
     return true;

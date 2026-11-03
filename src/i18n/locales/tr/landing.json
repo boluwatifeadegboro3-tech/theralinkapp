@@ -307,11 +307,11 @@
       "quickCheckInEyebrow": "HIZLI CHECK-IN",
       "quickCheckInQuestion": "Şu anda nasılsınız?",
       "privacyNote": "Özel olarak kaydedildi. Sizin kalması için, yalnızca isterseniz paylaşmanız için.",
-      "faceLow": "Düşük",
-      "faceOkay": "İdare eder",
-      "faceGood": "İyi",
-      "faceRough": "Zorlu",
-      "faceGreat": "Harika"
+      "faceLow": "Zorlanıyorum",
+      "faceOkay": "İyiyim",
+      "faceGood": "Oldukça iyi",
+      "faceRough": "Gerçekten zorlanıyorum",
+      "faceGreat": "İyi"
     }
   },
   "existingClientsSection": {

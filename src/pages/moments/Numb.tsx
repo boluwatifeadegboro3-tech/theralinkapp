@@ -37,6 +37,7 @@ export default function Numb() {
         entry_data: { thought: trimmed },
       });
     } catch { /* best-effort */ }
+    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
   };
 
   useEffect(() => {

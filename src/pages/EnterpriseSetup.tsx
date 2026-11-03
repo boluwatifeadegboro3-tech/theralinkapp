@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Shield, Mail } from 'lucide-react';
+import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Shield, Mail, KeyRound, ChevronRight } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -121,35 +121,6 @@ export default function EnterpriseSetup() {
     checkAdminStatus();
   }, [user]);
 
-  // Handle payment verification on return from Stripe
-  useEffect(() => {
-    // NOTE: Avoid depending on the `searchParams` object identity here.
-    // In some react-router versions it can change between renders, causing this effect
-    // (and any history.replaceState calls) to run repeatedly.
-    const success = searchParams.get('success');
-    const sessionId = searchParams.get('session_id');
-    const canceled = searchParams.get('canceled');
-
-    if (handledPaymentCallbackRef.current) return;
-
-    if (canceled === 'true') {
-      handledPaymentCallbackRef.current = true;
-      toast({
-        title: t('setupPage.paymentCancelledTitle'),
-        description: t('setupPage.paymentCancelledDesc'),
-        variant: 'destructive',
-      });
-      // Clear URL params safely
-      navigate('/enterprise/setup', { replace: true });
-      return;
-    }
-
-    if (success === 'true' && sessionId) {
-      handledPaymentCallbackRef.current = true;
-      verifyPaymentAndCreateOrg(sessionId);
-    }
-  }, [searchParams, toast, navigate, t]);
-
   const verifyPaymentAndCreateOrg = async (sessionId: string) => {
     if (!user) return;
 
@@ -187,6 +158,36 @@ export default function EnterpriseSetup() {
       setVerifyingPayment(false);
     }
   };
+
+  // Handle payment verification on return from Stripe
+  useEffect(() => {
+    // NOTE: Avoid depending on the `searchParams` object identity here.
+    // In some react-router versions it can change between renders, causing this effect
+    // (and any history.replaceState calls) to run repeatedly.
+    const success = searchParams.get('success');
+    const sessionId = searchParams.get('session_id');
+    const canceled = searchParams.get('canceled');
+
+    if (handledPaymentCallbackRef.current) return;
+
+    if (canceled === 'true') {
+      handledPaymentCallbackRef.current = true;
+      toast({
+        title: t('setupPage.paymentCancelledTitle'),
+        description: t('setupPage.paymentCancelledDesc'),
+        variant: 'destructive',
+      });
+      // Clear URL params safely
+      navigate('/enterprise/setup', { replace: true });
+      return;
+    }
+
+    if (success === 'true' && sessionId) {
+      handledPaymentCallbackRef.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch; setState calls inside verifyPaymentAndCreateOrg run after its awaited calls resolve, not synchronously in this effect
+      verifyPaymentAndCreateOrg(sessionId);
+    }
+  }, [searchParams, toast, navigate, t]);
 
   // Handle free organization creation for admins
   const handleCreateFreeOrg = async () => {
@@ -324,38 +325,36 @@ export default function EnterpriseSetup() {
       <div className="max-w-lg w-full">
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
-          <span className="text-2xl font-bold text-foreground">Theralink</span>
+          <span className="text-2xl font-semibold text-foreground">Theralink</span>
         </div>
 
         {step === 1 && (
           <Card className="animate-scale-in">
             <CardHeader>
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                <Building2 className="h-6 w-6 text-primary" />
-              </div>
               <CardTitle>{t('setupPage.enterpriseSetupTitle')}</CardTitle>
               <CardDescription>
                 {t('setupPage.setUpOrgDesc')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                <Button
-                  variant="outline"
-                  className="h-24 flex-col gap-2"
-                  onClick={() => setStep(2)}
-                >
-                  <Building2 className="h-6 w-6" />
-                  <span>{t('setupPage.createNewOrg')}</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="h-24 flex-col gap-2"
-                  onClick={() => setStep(4)}
-                >
-                  <Check className="h-6 w-6" />
-                  <span>{t('setupPage.joinWithInviteCode')}</span>
-                </Button>
+              <div className="space-y-3">
+                {[
+                  { icon: Building2, label: t('setupPage.createNewOrg'), to: 2 },
+                  { icon: KeyRound, label: t('setupPage.joinWithInviteCode'), to: 4 },
+                ].map(({ icon: Icon, label, to }) => (
+                  <button
+                    key={to}
+                    type="button"
+                    onClick={() => setStep(to)}
+                    className="group w-full flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-4 text-left transition-all hover:border-primary/40 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="h-10 w-10 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="flex-1 min-w-0 text-sm font-medium text-foreground">{label}</span>
+                    <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                ))}
               </div>
 
               <Link to="/dashboard">

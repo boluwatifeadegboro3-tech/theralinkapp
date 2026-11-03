@@ -100,18 +100,18 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
           <p className="text-xs text-muted-foreground">{t('grid.subtitle')}</p>
         </div>
       )}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 items-stretch">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 items-stretch">
         {showCrisisTile && (
           <button
             type="button"
             onClick={() => setCrisisOpen(true)}
-            className="tap group relative col-span-2 flex min-h-[116px] flex-col rounded-[18px] p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md overflow-hidden touch-manipulation"
+            className="tap group relative col-span-2 flex min-h-[116px] flex-col rounded-[20px] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift overflow-hidden touch-manipulation"
             style={{ background: 'var(--negative-bg)', border: '1.5px solid hsl(var(--destructive) / 0.35)' }}
           >
             <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: 'hsl(var(--destructive) / 0.14)', color: 'hsl(var(--destructive))' }}>
               <LifeBuoy className="h-4 w-4" />
             </div>
-            <p className="mt-auto font-display text-base font-semibold leading-tight" style={{ color: 'hsl(var(--destructive))' }}>
+            <p className="mt-auto font-display text-lg font-medium leading-tight" style={{ color: 'hsl(var(--destructive))' }}>
               {tEmergency('spiraling.button')}
             </p>
             <p className="text-xs mt-0.5 text-muted-foreground">{tDashboard('dashboardPage.crisisTileDesc')}</p>
@@ -130,13 +130,13 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
                 recordUse(m.id);
                 void fireMilestone('first_moment');
               }}
-              className="tap group relative flex min-h-[116px] flex-col rounded-[18px] bg-card border-[1.5px] border-card-border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden touch-manipulation"
+              className="tap group relative flex min-h-[116px] flex-col rounded-[20px] bg-card border border-card-border p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lift overflow-hidden touch-manipulation"
             >
               <span className="absolute inset-x-0 top-0 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
                 <Icon className="h-4 w-4" />
               </div>
-              <p className="mt-auto font-display text-base font-normal text-foreground leading-tight break-words">
+              <p className="mt-auto font-display text-lg font-normal text-foreground leading-tight break-words">
                 {t(`grid.${m.labelKey}`)}
               </p>
               <p className="text-xs text-muted-foreground mt-1 leading-snug break-words">

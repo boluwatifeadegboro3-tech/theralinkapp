@@ -4,9 +4,9 @@
     "audienceAriaLabel": "Choose audience. tap a tab to switch",
     "audienceTherapist": "I'm a therapist",
     "audienceClient": "I want to improve my wellbeing",
-    "headlineClient": "Understand your mental <1>wellbeing</1>.",
+    "headlineClient": "Mental wellbeing support, <1>always within reach</1>.",
     "headlineTherapist": "<1>Support</1> your clients. <2>Simplify</2> your practice. <3>Grow</3> your reach.",
-    "sublineClient": "Track how you're feeling, understand what affects your wellbeing, and take meaningful steps towards feeling better.",
+    "sublineClient": "Practical therapeutic tools, guided programmes, self-help resources and access to professional support, connected in one private place.",
     "sublineTherapist": "Stay connected with your clients between sessions, reduce admin, and make it easier for new clients to find you.",
     "ctaTherapist": "Create your therapist account →",
     "ctaClient": "Start my wellbeing journey →",
@@ -323,11 +323,11 @@
       "quickCheckInEyebrow": "QUICK CHECK-IN",
       "quickCheckInQuestion": "How are you right now?",
       "privacyNote": "Saved privately. Yours to keep, yours to share only if you choose.",
-      "faceRough": "Rough",
-      "faceLow": "Low",
+      "faceRough": "Really struggling",
+      "faceLow": "Struggling",
       "faceOkay": "Okay",
-      "faceGood": "Good",
-      "faceGreat": "Great"
+      "faceGood": "Pretty good",
+      "faceGreat": "Good"
     }
   },
   "existingClientsSection": {
@@ -412,20 +412,20 @@
     "quote": "“If you have a therapist, you can connect them. If you don't, that's okay too.”",
     "bullets": {
       "daysStopBlurring": {
-        "title": "Days stop blurring into each other",
-        "body": "a private check-in the moment something rises, so you can see what's actually going on."
+        "title": "Practical tools for real moments",
+        "body": "guided exercises drawn from CBT, ACT and DBT for anxiety, overwhelm, low mood and stress."
       },
       "noticePatterns": {
-        "title": "You start to notice your own patterns",
-        "body": "what makes the hard days harder, and what actually, quietly helps."
+        "title": "Guided programmes and resources",
+        "body": "structured tracks and readings that build skills step by step, at your own pace."
       },
       "hardMomentsSomewhere": {
         "title": "Hard moments have somewhere to go",
         "body": "small guided resets for spiralling, overwhelm, anger, grief, numbness, or needing to ground."
       },
       "notAlone": {
-        "title": "You're not doing this alone",
-        "body": "Thera remembers what you've told it, so you're never re-explaining or starting from zero."
+        "title": "Professional support when you want it",
+        "body": "find a therapist, or connect the one you already see, so care continues between sessions."
       },
       "startToFeelBetter": {
         "title": "You start to feel better",

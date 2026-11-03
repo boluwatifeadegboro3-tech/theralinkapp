@@ -52,7 +52,7 @@ type ProfileRow = Record<string, any>;
 
 function Section({ value, icon: Icon, title, subtitle, children }: any) {
   return (
-    <AccordionItem value={value} className="rounded-xl border border-border bg-card px-4">
+    <AccordionItem value={value} id={`profile-section-${value}`} className="rounded-xl border border-border bg-card px-4 scroll-mt-20">
       <AccordionTrigger className="py-4 hover:no-underline">
         <div className="flex items-start gap-3 text-left">
           <Icon className="h-4 w-4 text-primary mt-0.5 shrink-0" />
@@ -76,13 +76,27 @@ function Section({ value, icon: Icon, title, subtitle, children }: any) {
 export function TherapistProfileView({
   activeClients = [],
   onNavigate,
-}: { activeClients?: Client[]; onNavigate?: (view: TherapistView) => void } = {}) {
+  initialSection,
+}: { activeClients?: Client[]; onNavigate?: (view: TherapistView) => void; initialSection?: string } = {}) {
   const { t } = useTranslation('therapist');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [profile, setProfile] = useState<ProfileRow>({});
+  const [openSection, setOpenSection] = useState<string | undefined>(initialSection);
+
+  // A caller elsewhere in the console (e.g. "Manage availability" on the
+  // Sessions or Settings view) wants this page to open directly on a given
+  // section instead of landing at the top and leaving the therapist to
+  // hunt for it. Re-fires on every change, not just mount, since this
+  // component stays mounted across repeat navigations to the same view.
+  useEffect(() => {
+    if (!initialSection) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- opening a deep-linked section, paired with the imperative scrollIntoView() below; not computable during render
+    setOpenSection(initialSection);
+    document.getElementById(`profile-section-${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [initialSection]);
 
   useEffect(() => {
     if (!user) return;
@@ -251,7 +265,7 @@ export function TherapistProfileView({
       {/* Directory listing is controlled in Settings → Public profile. */}
 
 
-      <Accordion type="single" collapsible className="space-y-3">
+      <Accordion type="single" collapsible value={openSection} onValueChange={setOpenSection} className="space-y-3">
         <Section value="identity" icon={UserCircle} title={t('therapistProfileView.sections.identity.title')} subtitle={t('therapistProfileView.sections.identity.subtitle')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">

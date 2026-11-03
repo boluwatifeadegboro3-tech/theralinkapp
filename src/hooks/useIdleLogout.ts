@@ -36,7 +36,10 @@ interface UseIdleLogoutResult {
  */
 export function useIdleLogout(): UseIdleLogoutResult {
   const { user, signOut } = useAuth();
-  const lastActivityRef = useRef(Date.now());
+  // Initialized to 0, not Date.now() (impure during render) — the effect
+  // below always overwrites this with the real timestamp before anything
+  // reads it (onActivity/the interval only fire after the effect has run).
+  const lastActivityRef = useRef(0);
   const [warningOpen, setWarningOpen] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(0);
 
@@ -52,6 +55,7 @@ export function useIdleLogout(): UseIdleLogoutResult {
 
   useEffect(() => {
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the warning dialog on sign-out; warningOpen is otherwise driven imperatively by the activity listener/interval below, not derivable from `user` alone
       setWarningOpen(false);
       return;
     }

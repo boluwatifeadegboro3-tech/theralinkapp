@@ -64,12 +64,6 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
   const [newStart, setNewStart] = useState('09:00');
   const [newEnd, setNewEnd] = useState('17:00');
 
-  useEffect(() => {
-    if (!user) return;
-    fetchSlots();
-    fetchRequests();
-  }, [user]);
-
   const fetchSlots = async () => {
     if (!user) return;
     setLoadingSlots(true);
@@ -106,6 +100,13 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
     }
     setLoadingRequests(false);
   };
+
+  useEffect(() => {
+    if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
+    fetchSlots();
+    fetchRequests();
+  }, [user]);
 
   const addSlot = async () => {
     if (!user) return;

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@/test/test-utils";
 import { mockSupabaseClient } from "@/test/mocks/supabase";
@@ -79,6 +80,7 @@ vi.mock("react-i18next", () => ({
     },
     i18n: { changeLanguage: vi.fn() },
   }),
+  Trans: ({ children }: { children: ReactNode }) => children,
 }));
 
 import Dashboard from "@/pages/Dashboard";

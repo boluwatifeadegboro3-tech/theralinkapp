@@ -79,7 +79,7 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string; terms?: string }>({});
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
-  const [referralCode, setReferralCode] = useState('');
+  const [referralCode] = useState(() => localStorage.getItem(REFERRAL_CODE_KEY) || '');
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaCode, setMfaCode] = useState('');
   const [checkingMfa, setCheckingMfa] = useState(false);
@@ -118,8 +118,6 @@ export default function Auth() {
     if (stored) {
       try { JSON.parse(stored); } catch { localStorage.removeItem(QUESTIONNAIRE_KEY); }
     }
-    const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
-    if (storedRef) setReferralCode(storedRef);
   }, []);
 
   // (signup guardrails removed — normal signup flow)
@@ -149,6 +147,21 @@ export default function Auth() {
     }, 12000);
     return () => window.clearTimeout(t);
   }, [authLoading, user, profile, checkingMfa, mfaFactorId, mode, navigate, searchParams]);
+
+  const processReferralCode = async (userId: string) => {
+    const code = referralCode || localStorage.getItem(REFERRAL_CODE_KEY);
+    if (!code) return;
+    try {
+      const { error } = await supabase.functions.invoke('track-referral', {
+        body: { referralCode: code, referredUserId: userId }
+      });
+      if (!error) toast({ title: t('referral.welcomeBonusTitle'), description: t('referral.welcomeBonusDescription') });
+      localStorage.removeItem(REFERRAL_CODE_KEY);
+    } catch (error) {
+      console.error('Failed to process referral:', error);
+      localStorage.removeItem(REFERRAL_CODE_KEY);
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -222,7 +235,14 @@ export default function Auth() {
       else if (mode === 'update-password') passwordSchema.parse({ password, confirmPassword });
       else authSchema.parse({ email, password });
       if (mode === 'signup' && !agreedToTerms) {
+        // Every other submission failure in this form (invalid MFA code, a
+        // failed sign-up call) surfaces a toast — this was the one silent
+        // path: the button just does nothing but add a small line of text
+        // under the checkbox, easy to miss, which reads as "signup is
+        // broken" rather than "you forgot to check a box."
         setErrors({ terms: t('authPage.mustAgreeToTerms') });
+        toast({ title: t('authPage.mustAgreeToTerms'), variant: 'destructive' });
+        document.getElementById('agree-to-terms')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return false;
       }
       setErrors({});
@@ -230,7 +250,7 @@ export default function Auth() {
     } catch (error) {
       if (error instanceof z.ZodError) {
         const fieldErrors: { email?: string; password?: string; confirmPassword?: string } = {};
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           if (err.path[0] === 'email') fieldErrors.email = t('errors.invalidEmail');
           if (err.path[0] === 'password') fieldErrors.password = t('errors.passwordTooShort');
           if (err.path[0] === 'confirmPassword') fieldErrors.confirmPassword = t('errors.passwordsMismatch');
@@ -266,21 +286,6 @@ export default function Auth() {
       }
     } catch (error) {
       console.error('Failed to sync questionnaire responses:', error);
-    }
-  };
-
-  const processReferralCode = async (userId: string) => {
-    const code = referralCode || localStorage.getItem(REFERRAL_CODE_KEY);
-    if (!code) return;
-    try {
-      const { error } = await supabase.functions.invoke('track-referral', {
-        body: { referralCode: code, referredUserId: userId }
-      });
-      if (!error) toast({ title: t('referral.welcomeBonusTitle'), description: t('referral.welcomeBonusDescription') });
-      localStorage.removeItem(REFERRAL_CODE_KEY);
-    } catch (error) {
-      console.error('Failed to process referral:', error);
-      localStorage.removeItem(REFERRAL_CODE_KEY);
     }
   };
 
@@ -345,8 +350,8 @@ export default function Auth() {
               // Best-effort compliance record — never block a successful signup on this.
             }
           }
-          const redirectParam = searchParams.get('redirect');
-          if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
+          const redirectParam = safeAuthDestination(searchParams.get('redirect'));
+          if (redirectParam) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
           toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to Theralink.' }) });
@@ -375,8 +380,8 @@ export default function Auth() {
           setMfaFactorId(factorId);
           setMfaCode('');
         } else {
-          if (!rememberMe) sessionStorage.setItem('theralink_session_only', 'true');
-          else sessionStorage.removeItem('theralink_session_only');
+          if (!rememberMe) localStorage.setItem('theralink_session_only', 'true');
+          else localStorage.removeItem('theralink_session_only');
         }
         setCheckingMfa(false);
       }
@@ -677,7 +682,8 @@ export default function Auth() {
                       setAgreedToTerms(checked === true);
                       if (checked === true) setErrors((prev) => ({ ...prev, terms: undefined }));
                     }}
-                    className="mt-0.5"
+                    aria-invalid={!!errors.terms}
+                    className={`mt-0.5 ${errors.terms ? 'border-destructive ring-2 ring-destructive/30' : ''}`}
                   />
                   <Label htmlFor="agree-to-terms" className="text-xs font-normal leading-5 cursor-pointer text-muted-foreground">
                     <Trans

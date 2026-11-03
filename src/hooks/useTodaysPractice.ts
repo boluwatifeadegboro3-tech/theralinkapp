@@ -205,12 +205,6 @@ export function useTodaysPractice() {
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
 
-  useEffect(() => {
-    if (user) {
-      fetchMoodAwarePractice();
-    }
-  }, [user]);
-
   const fetchMoodAwarePractice = async () => {
     if (!user) return;
 
@@ -295,6 +289,13 @@ export function useTodaysPractice() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchMoodAwarePractice run after its awaited calls resolve, not synchronously in this effect
+      fetchMoodAwarePractice();
+    }
+  }, [user]);
 
   return { practice, loading, refetch: fetchMoodAwarePractice };
 }

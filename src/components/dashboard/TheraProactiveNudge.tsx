@@ -30,6 +30,7 @@ export function TheraProactiveNudge() {
       const raw = localStorage.getItem('thera_proactive_used');
       if (raw) {
         const { sig, at } = JSON.parse(raw) as { sig: string; at: number };
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing with localStorage, an external store, not derivable from render
         if (sig === signature && Date.now() - at < 3 * 24 * 60 * 60 * 1000) setDismissed(true);
       }
     } catch { /* ignore */ }

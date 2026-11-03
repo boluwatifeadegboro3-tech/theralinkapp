@@ -38,6 +38,7 @@ const ROUTE_PATTERNS: string[] = [
   '/toolkit', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps', '/focus/action/:id',
   '/support', '/journal/entry/:id', '/tools/name-it', '/subscription',
   '/official-theralink', '/security/responsible-disclosure',
+  '/.lovable/oauth/consent',
 ];
 
 /**

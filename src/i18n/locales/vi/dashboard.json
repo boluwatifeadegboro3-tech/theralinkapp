@@ -254,7 +254,7 @@
     "support": "Hỗ trợ giữa các buổi trị liệu",
     "supportBody": "Viết nhật ký, trò chuyện với Thera, thực hiện các đánh giá lâm sàng và sử dụng các công cụ trị liệu dựa trên bằng chứng — tất cả giữa các buổi trị liệu của bạn.",
     "insights": "Thông tin chi tiết về tiến trình",
-    "insightsBody": "Theo dõi xu hướng tâm trạng, mẫu hình cảm xúc và sự đều đặn theo thời gian. Một điều tuyệt vời để mang đến buổi trị liệu tiếp theo của bạn.",
+    "insightsBody": "Xem điều gì giúp ích, điều gì đang thay đổi và điều gì lặp lại trong cuộc sống của bạn. Hữu ích cho buổi tiếp theo.",
     "thera": "Trò chuyện với Thera",
     "theraBody": "Người bạn đồng hành AI của bạn, sẵn sàng 24/7. Hỏi bất cứ điều gì, khám phá cảm xúc của bạn, giải tỏa tự do. Thera luôn ở đây khi bạn cần.",
     "allSet": "Bạn đã sẵn sàng!",
@@ -1773,7 +1773,23 @@
     "recurringThemes": "Chủ đề lặp lại",
     "themesEmpty": "Thêm vài lượt điểm danh nữa và các khuôn mẫu sẽ bắt đầu xuất hiện ở đây.",
     "thingsWritten": "Những điều bạn đã viết",
-    "writtenEmpty": "Chưa có gì ở đây. Những suy ngẫm bạn viết sẽ tập hợp tại đây khi bạn điểm danh."
+    "writtenEmpty": "Chưa có gì ở đây. Những suy ngẫm bạn viết sẽ tập hợp tại đây khi bạn điểm danh.",
+    "situations": {
+      "heading": "Mọi chuyện đã diễn ra như thế nào",
+      "notRelated": "Không phải tình huống giống nhau"
+    },
+    "facts": {
+      "heading": "Những gì Theralink ghi nhớ",
+      "empty": "Chưa có gì được ghi nhớ — điều này sẽ tích lũy dần khi bạn viết và trò chuyện.",
+      "pinAriaLabel": "Ghim là quan trọng",
+      "unpinAriaLabel": "Bỏ ghim",
+      "forgetAriaLabel": "Quên điều này",
+      "editAriaLabel": "Chỉnh sửa nội dung",
+      "saveEdit": "Lưu",
+      "cancelEdit": "Hủy",
+      "forgetConfirmTitle": "Quên điều này?",
+      "forgetConfirmBody": "Theralink sẽ không nhắc lại điều này nữa trừ khi bạn tự nhắc đến nó."
+    }
   },
   "insightsPage": {
     "pageTitle": "Thông tin chi tiết của bạn | Theralink",
@@ -2441,7 +2457,8 @@
     "tabs": {
       "patterns": "Khuôn mẫu",
       "goingWell": "Những điều đang tốt",
-      "changing": "Điều đang thay đổi"
+      "changing": "Thay đổi",
+      "helps": "Giúp ích"
     },
     "changeStatus": {
       "flat": "Đang giữ ổn định",
@@ -2509,7 +2526,12 @@
     },
     "habitImpact": {
       "title": "Kể từ khi bạn bắt đầu theo dõi điều này"
-    }
+    },
+    "dismissAriaLabel": "Không liên quan — ngừng hiển thị điều này",
+    "dismissConfirmTitle": "Không liên quan?",
+    "dismissConfirmBody": "Theralink sẽ không nhắc lại điều này nữa trừ khi bạn tự nhắc đến nó.",
+    "dismissCancel": "Hủy",
+    "dismissConfirmAction": "Không liên quan"
   },
   "historyPage": {
     "eyebrow": "Lịch sử",
@@ -2654,7 +2676,8 @@
     "saveSuccessDesc": "Theralink sẽ dùng điều này để định hình những gì bạn thấy.",
     "myDayTitle": "Ngày thường của bạn",
     "myDayHint": "Khi bạn thức dậy, làm việc hoặc học tập, bạn ở cùng ai, các buổi tối của bạn và khi bạn ngủ. Các bước hôm nay được điều chỉnh theo lịch trình này.",
-    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ"
+    "myDayPlaceholder": "ví dụ: Dậy lúc 7 giờ, đi làm từ 8 đến 9 giờ, làm việc đến 5 giờ, tập gym vào thứ Ba, cho trẻ đi ngủ trước 8 giờ, ngủ khoảng 11 giờ",
+    "notRightNow": "Tôi thà không nói lúc này"
   },
   "dashboardPage": {
     "spiraling": "Đang trong vòng xoáy?",
@@ -3489,5 +3512,16 @@
         "cta": "Viết suy ngẫm"
       }
     }
+  },
+  "launch": {
+    "paused": "Đã tạm dừng",
+    "pausedBody": "Bạn đang nghỉ. Ngày không được tính và chưa có gì kết thúc.",
+    "resume": "Tiếp tục mục tiêu",
+    "writing": "Bài viết",
+    "exercises": "Bài tập",
+    "skills": "Kỹ năng",
+    "tracks": "Lộ trình hướng dẫn",
+    "pickUp": "Tiếp tục từ chỗ bạn dừng lại",
+    "resumeBtn": "Tiếp tục"
   }
 }

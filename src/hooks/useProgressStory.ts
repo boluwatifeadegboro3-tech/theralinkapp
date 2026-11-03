@@ -6,15 +6,19 @@ import { useAuth } from '@/lib/auth';
 import { flattenItemIds, focusAreaLabel } from '@/lib/lifeExperiences';
 import { historyEntryKind, historyKindLabel, type HistoryEntryKind } from '@/lib/historyEntry';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
-import { format } from '@/lib/dateFormat';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
-export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
+/** True when the item traces back to something the person actually named —
+ * a concern, their own carrying tag, an AI-extracted memory fact from a Thera
+ * chat/journal entry — as opposed to a generic single-tap mood/feeling tag or
+ * a bare numeric measure. Used to keep Patterns/Going well/What's changing
+ * focused on real, named content instead of generic tag noise. */
+export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean; specific: boolean }
 export interface PatternOccurrence { date: string; href: string | null; note?: string }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[]; relatedTo: string[] }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[]; relatedTo: string[]; specific: boolean }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface CarryingTrendItem {
@@ -280,7 +284,9 @@ export function useProgressStory(range: StoryRange) {
         const phrase = direction === 'flat' ? t('progressStory.change.phraseFlat') : good ? t('progressStory.change.phraseEasing') : t('progressStory.change.phraseHarder');
         const label = measureLabel(measure.key);
         const sentence = t('progressStory.change.sentence', { measure: label, phrase, period: periodWord });
-        return [{ key: measure.key, label, direction, good, sentence }];
+        // A 1-10 measure trend (mood/stress/sleep/energy) is a number, not a
+        // named thing the person said — kept out of specific-only displays.
+        return [{ key: measure.key, label, direction, good, sentence, specific: false }];
       });
 
       // What's changing shouldn't stop at the four numeric measures — the
@@ -319,15 +325,15 @@ export function useProgressStory(range: StoryRange) {
           if (prevCount < 2) continue; // must have been a real theme before, not a one-off
           const curCount = currentTopics.get(topic) ?? 0;
           if (curCount === 0) {
-            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicGone', { topic, count: prevCount }) });
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicGone', { topic, count: prevCount }), specific: specificTopics.has(topic) });
           } else if (prevCount - curCount >= 2 && curCount / prevCount <= 0.5) {
-            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicLess', { topic, prevCount, curCount }) });
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: t('progressStory.change.topicLess', { topic, prevCount, curCount }), specific: specificTopics.has(topic) });
           }
         }
         for (const [topic, curCount] of currentTopics.entries()) {
           const prevCount = previousTopics.get(topic) ?? 0;
           if (curCount >= 3 && curCount - prevCount >= 2) {
-            topicChanges.push({ key: `topic-${topic}-up`, label: topic, direction: 'up', good: false, sentence: t('progressStory.change.topicMore', { topic, count: curCount }) });
+            topicChanges.push({ key: `topic-${topic}-up`, label: topic, direction: 'up', good: false, sentence: t('progressStory.change.topicMore', { topic, count: curCount }), specific: specificTopics.has(topic) });
           }
         }
       }
@@ -500,11 +506,9 @@ export function useProgressStory(range: StoryRange) {
         (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
         (row.data?.words ?? []).forEach((item: unknown) => bump(item, row.created_at));
       }
-      for (const row of tools) {
-        bump(row.entry_data?.theme, row.created_at);
-        bump(row.entry_data?.focus_area, row.created_at);
-        bump(row.entry_data?.emotion, row.created_at);
-      }
+      // Tool entries' theme/focus fields are app tool names (e.g. "worry
+      // scheduler"), not real-life themes, so they never feed patterns.
+      void tools;
 
       // Memory facts' subjects are the AI's own short phrase (2-5 words per
       // its extraction prompt) rather than a tag — isValidPatternLabel's
@@ -594,16 +598,18 @@ export function useProgressStory(range: StoryRange) {
           : t(when ? (plural ? 'progressStory.pattern.whySteadyWhenPlural' : 'progressStory.pattern.whySteadyWhen') : (plural ? 'progressStory.pattern.whySteadyPlural' : 'progressStory.pattern.whySteady'), { count, when });
 
         // Dedupe by calendar day, not exact timestamp — the display only
-        // shows day granularity ("Sep 23"), so two different-time mentions
-        // on the same day previously rendered as the same date listed
-        // twice. Sorting first means the day's most recent mention (with
-        // its own note/link) is the one kept.
+        // shows day granularity, so two different-time mentions on the same
+        // day previously rendered as the same date listed twice. Sorting
+        // first means the day's most recent mention (with its own
+        // note/link) is the one kept. date is kept as a real ISO string
+        // (not pre-formatted) so a shared timeline component can format it
+        // once at render time, consistently with AI-sourced occurrences.
         const seenDay = new Set<string>();
         const occurredOn: PatternOccurrence[] = (occurrences.get(label) ?? [])
           .sort((a, b) => b.iso.localeCompare(a.iso))
           .filter((o) => (seenDay.has(dayKey(new Date(o.iso))) ? false : (seenDay.add(dayKey(new Date(o.iso))), true)))
           .slice(0, 10)
-          .map((o) => ({ date: format(new Date(o.iso), 'MMM d'), href: o.entryId ? `/journal/entry/${o.entryId}` : null, note: o.note ?? undefined }));
+          .map((o) => ({ date: o.iso.slice(0, 10), href: o.entryId ? `/journal/entry/${o.entryId}` : null, note: o.note ?? undefined }));
 
         // Top 1-2 other things that show up alongside this one on the same
         // check-ins, strong enough to not just be one coincidental overlap.
@@ -626,7 +632,7 @@ export function useProgressStory(range: StoryRange) {
         }
         const whyWithContext = contextBits.length ? `${why} ${contextBits.join(' ')}` : why;
 
-        return { label, count, confidence, when, signal, why: whyWithContext, occurredOn, relatedTo };
+        return { label, count, confidence, when, signal, why: whyWithContext, occurredOn, relatedTo, specific: specificLabels.has(label) };
       };
       const patterns: PatternItem[] = allPatternEntries.filter(([label]) => !valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, false));
       const goingWell: PatternItem[] = allPatternEntries.filter(([label]) => valence.get(label)).slice(0, 8).map((entry) => buildPatternItem(entry, true));
@@ -677,7 +683,7 @@ export function useProgressStory(range: StoryRange) {
           ? mean(previousRows.map((row) => row.mood_int).filter((value: unknown): value is number => typeof value === 'number'))
           : null;
         const label = focusAreaLabel(t, id);
-        let trend: CarryingTrendItem['trend'] = null;
+        let trend: CarryingTrendItem['trend'];
         let sentence: string;
         if (previousAvgMood == null || avgMood == null) {
           trend = 'new';
@@ -730,8 +736,9 @@ export function useProgressStory(range: StoryRange) {
             label, count: rows.length, confidence: 'pattern', when: null,
             signal: trend === 'harder' ? 'notice' : 'steady',
             why: t(trend === 'harder' ? 'progressStory.dayPart.patternWhy' : 'progressStory.dayPart.goingWellWhy', { label, count: rows.length, defaultValue: trend === 'harder' ? 'Part of your usual day. Check-ins that mention it tend to be heavier.' : 'Part of your usual day. Check-ins that mention it tend to be steadier.' }),
-            occurredOn: rows.slice(-5).reverse().map((row) => ({ date: format(new Date(row.created_at), 'd MMM'), href: `/journal/entry/${row.id}`, note: cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || undefined })),
+            occurredOn: rows.slice(-5).reverse().map((row) => ({ date: String(row.created_at).slice(0, 10), href: `/journal/entry/${row.id}`, note: cleanDetail(row.opening_answer || row.one_sentence || row.reflection_text) || undefined })),
             relatedTo: [],
+            specific: true,
           };
           const target = trend === 'harder' ? patterns : goingWell;
           if (!target.some((p) => p.label.toLowerCase() === label.toLowerCase())) target.unshift(item);

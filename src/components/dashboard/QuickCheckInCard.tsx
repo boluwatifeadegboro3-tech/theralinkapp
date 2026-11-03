@@ -108,7 +108,15 @@ export function QuickCheckInCard() {
   const [sleep, setSleep] = useState<number | null>(null);
   const [energy, setEnergy] = useState<number | null>(null);
   const [tags, setTags] = useState<string[]>([]);
-  const [custom, setCustom] = useState<string[]>([]);
+  // The user's own topics are remembered and shown first next time.
+  const [custom, setCustom] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(CUSTOM_KEY);
+      return raw ? JSON.parse(raw).slice(0, 12) : [];
+    } catch {
+      return [];
+    }
+  });
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
@@ -123,14 +131,6 @@ export function QuickCheckInCard() {
   // they tap its own collapse button or the selected mood again.
 
 
-  // The user's own topics are remembered and shown first next time.
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(CUSTOM_KEY);
-      if (raw) setCustom(JSON.parse(raw).slice(0, 12));
-    } catch { /* ignore */ }
-  }, []);
-
   // In-progress answers survive leaving for the full check-in and coming back
   // without saving — the card must reappear exactly as it was left, not reset.
   const DRAFT_KEY = user ? `theralink:quick-checkin-draft:${user.id}` : null;
@@ -142,6 +142,7 @@ export function QuickCheckInCard() {
       const raw = sessionStorage.getItem(DRAFT_KEY);
       if (!raw) return;
       const d = JSON.parse(raw);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- DRAFT_KEY depends on `user`, which isn't available synchronously on first render (resolves from auth context); restoring the draft can't happen until it does, and `restored` gates this to run once
       if (typeof d.mood === 'number') setMood(d.mood);
       if (typeof d.sleep === 'number') setSleep(d.sleep);
       if (typeof d.energy === 'number') setEnergy(d.energy);
@@ -167,6 +168,7 @@ export function QuickCheckInCard() {
   // cached per user/day and the lookup always settles, so coming back to the
   // dashboard never leaves an empty loading block behind.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- bails out of the fetch lifecycle when there's nothing to check; `checking` tracks that lifecycle, not a value derivable from props during render
     if (!user || !cacheKey) { setChecking(false); return; }
     let cancelled = false;
     (async () => {

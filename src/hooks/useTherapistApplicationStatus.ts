@@ -59,6 +59,7 @@ export function useTherapistApplicationStatus(userId: string | null | undefined)
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- must show the loading state the instant userId changes, before the async fetch below starts
     setLoading(true);
     fetchStatus();
     // eslint-disable-next-line react-hooks/exhaustive-deps

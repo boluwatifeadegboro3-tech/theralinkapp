@@ -89,12 +89,14 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
   const moodTrendData = useMemo(() => {
     if (!analytics) return [];
     const base = analytics.averageMoodScore;
+    /* eslint-disable react-hooks/purity -- intentionally fresh jitter per analytics change for a decorative "simulated" sparkline, not real user data; a deterministic seed would change the visible trend shape from what's shipped today */
     return [
       { week: 'W-3', mood: Math.max(1, base - 0.8 + Math.random() * 0.4) },
       { week: 'W-2', mood: Math.max(1, base - 0.4 + Math.random() * 0.4) },
       { week: 'W-1', mood: Math.max(1, base - 0.2 + Math.random() * 0.3) },
       { week: 'Now', mood: base },
     ];
+    /* eslint-enable react-hooks/purity */
   }, [analytics]);
 
   const wellbeingBarData = useMemo(() => {

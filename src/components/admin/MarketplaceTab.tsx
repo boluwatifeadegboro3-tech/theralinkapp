@@ -1,5 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { EyeOff, Eye } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,7 @@ interface Row {
 
 /** Admin list of therapist profiles with a way to take them off (or put them back on) Find a Therapist. */
 export function MarketplaceTab() {
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,12 +41,15 @@ export function MarketplaceTab() {
       .select('id, nickname, public_display_name, email, discoverable, discoverable_status, therapist_specialties')
       .or('discoverable.eq.true,discoverable_status.in.(approved,rejected)')
       .order('discoverable', { ascending: false });
-    if (error) toast({ title: 'Could not load therapists', description: error.message, variant: 'destructive' });
+    if (error) toast({ title: t('marketplaceTab.loadErrorTitle'), description: error.message, variant: 'destructive' });
     setRows((data as Row[]) || []);
     setLoading(false);
   };
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    void load();
+  }, []);
 
   const setListed = async (row: Row, listed: boolean, why?: string) => {
     setBusyId(row.id);
@@ -58,10 +63,10 @@ export function MarketplaceTab() {
       .eq('id', row.id);
     setBusyId(null);
     if (error) {
-      toast({ title: 'Could not update listing', description: error.message, variant: 'destructive' });
+      toast({ title: t('marketplaceTab.updateErrorTitle'), description: error.message, variant: 'destructive' });
       return;
     }
-    toast({ title: listed ? 'Back on Find a Therapist' : 'Removed from Find a Therapist' });
+    toast({ title: listed ? t('marketplaceTab.backOnListing') : t('marketplaceTab.removedFromListing') });
     void load();
   };
 
@@ -73,37 +78,35 @@ export function MarketplaceTab() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Find a Therapist listings</CardTitle>
-        <p className="text-sm text-muted-foreground">
-          Remove a therapist from the public directory. Their account, clients and data are untouched; they just stop appearing to new clients.
-        </p>
+        <CardTitle>{t('marketplaceTab.title')}</CardTitle>
+        <p className="text-sm text-muted-foreground">{t('marketplaceTab.subtitle')}</p>
       </CardHeader>
       <CardContent className="space-y-3">
-        <Input placeholder="Search by name or email" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Input placeholder={t('marketplaceTab.searchPlaceholder')} value={search} onChange={(e) => setSearch(e.target.value)} />
         {loading ? (
           <div className="flex justify-center py-8"><BrandLoader className="h-5 w-5 animate-spin" /></div>
         ) : shown.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-6 text-center">No listed therapists.</p>
+          <p className="text-sm text-muted-foreground py-6 text-center">{t('marketplaceTab.noListedTherapists')}</p>
         ) : (
           shown.map((r) => {
             const listed = r.discoverable && r.discoverable_status === 'approved';
             return (
               <div key={r.id} className="flex items-center justify-between gap-3 rounded-lg border p-3">
                 <div className="min-w-0">
-                  <p className="font-medium truncate">{r.public_display_name || r.nickname || 'Unnamed therapist'}</p>
+                  <p className="font-medium truncate">{r.public_display_name || r.nickname || t('marketplaceTab.unnamedTherapist')}</p>
                   <p className="text-xs text-muted-foreground truncate">{r.email}</p>
                   <Badge variant={listed ? 'default' : 'secondary'} className="mt-1">
-                    {listed ? 'Listed' : 'Removed'}
+                    {listed ? t('marketplaceTab.listed') : t('marketplaceTab.removed')}
                   </Badge>
                 </div>
                 {listed ? (
                   <Button size="sm" variant="destructive" disabled={busyId === r.id}
                     onClick={() => { setReason(''); setPending(r); }}>
-                    <EyeOff className="h-4 w-4 mr-1" /> Remove
+                    <EyeOff className="h-4 w-4 mr-1" /> {t('marketplaceTab.removeButton')}
                   </Button>
                 ) : (
                   <Button size="sm" variant="outline" disabled={busyId === r.id} onClick={() => setListed(r, true)}>
-                    <Eye className="h-4 w-4 mr-1" /> Relist
+                    <Eye className="h-4 w-4 mr-1" /> {t('marketplaceTab.relistButton')}
                   </Button>
                 )}
               </div>
@@ -115,16 +118,14 @@ export function MarketplaceTab() {
       <AlertDialog open={!!pending} onOpenChange={(o) => !o && setPending(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove from Find a Therapist?</AlertDialogTitle>
-            <AlertDialogDescription>
-              They will no longer appear to new clients. Existing connections keep working. The reason is shown to the therapist in their settings.
-            </AlertDialogDescription>
+            <AlertDialogTitle>{t('marketplaceTab.removeDialogTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('marketplaceTab.removeDialogDescription')}</AlertDialogDescription>
           </AlertDialogHeader>
-          <Input placeholder="Reason (optional)" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} />
+          <Input placeholder={t('marketplaceTab.reasonPlaceholder')} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t('marketplaceTab.cancel')}</AlertDialogCancel>
             <AlertDialogAction onClick={() => { if (pending) void setListed(pending, false, reason); setPending(null); }}>
-              Remove
+              {t('marketplaceTab.removeConfirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -74,6 +74,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- marking the fetch-on-mount below as in-flight before it starts
     setLoading(true);
     (async () => {
       const { data } = await supabase

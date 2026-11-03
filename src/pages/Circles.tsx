@@ -48,7 +48,6 @@ export default function Circles() {
   const [reportingCircle, setReportingCircle] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
-  const [userTimezone, setUserTimezone] = useState<string>('UTC');
 
   const { user, profile, userRole, loading: authLoading } = useAuth();
   const { isPremium, loading: subscriptionLoading } = useSubscription();
@@ -64,17 +63,10 @@ export default function Circles() {
 
   useEffect(() => {
     if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/immutability -- async fetch-on-mount (setState runs after the awaited calls resolve); fetchData is a ~90-line function declared below, only ever invoked after mount, by which point it's assigned
       fetchData();
     }
   }, [user]);
-
-  useEffect(() => {
-    if (profile?.timezone) {
-      setUserTimezone(profile.timezone);
-    } else {
-      setUserTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
-    }
-  }, [profile]);
 
   const fetchData = async () => {
     setLoadError(false);

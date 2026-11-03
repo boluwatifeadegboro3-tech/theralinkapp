@@ -24,6 +24,13 @@ interface MomentReflectionProps {
   pillBorder?: string;
   pillText?: string;
   accentColor?: string;
+  /**
+   * False when the person skipped this step's activity (e.g. pressed
+   * "Stop" before moving, "That's enough" before a single breath). A
+   * skipped step must not be marked done in the person's focus plan and
+   * must not advance the Right Now sequence — that would invent progress.
+   */
+  engaged?: boolean;
 }
 
 type Answer = 'better' | 'same' | 'worse';
@@ -163,6 +170,7 @@ export function MomentReflection({
   pillBorder = 'hsl(var(--sage) / 0.25)',
   pillText = 'hsl(var(--forest))',
   accentColor = 'hsl(var(--sage))',
+  engaged = true,
 }: MomentReflectionProps) {
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
@@ -186,7 +194,16 @@ export function MomentReflection({
   const sequenceHandled = useRef(false);
 
   useEffect(() => {
-    if (!sequenceStepId || sequenceHandled.current) return;
+    if (!sequenceStepId) return;
+    if (!engaged) {
+      // Nothing was done here, so nothing gets marked complete and the
+      // sequence stays put — the step can still be finished later. Just
+      // ask how they feel right here instead of jumping ahead.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- early-exit guard alongside the async branch below, not derivable from render
+      setSequenceAdvancing(false);
+      return;
+    }
+    if (sequenceHandled.current) return;
     sequenceHandled.current = true;
     void (async () => {
       await completeFocusRecommendation(sequenceStepId, user?.id);
@@ -198,7 +215,7 @@ export function MomentReflection({
         setSequenceAdvancing(false);
       }
     })();
-  }, [sequenceStepId, user?.id, navigate]);
+  }, [sequenceStepId, user?.id, navigate, engaged]);
 
   const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
@@ -206,6 +223,7 @@ export function MomentReflection({
   const pickNextAction = (exclude: string[]): NextAction => {
     const remaining = pool.filter((a) => !exclude.includes(a.key));
     const candidates = remaining.length ? remaining : pool; // pool exhausted — start a fresh lap
+    // eslint-disable-next-line react-hooks/purity -- only invoked from an event handler (picking the next action on user interaction), never during render itself
     return candidates[Math.floor(Math.random() * candidates.length)];
   };
 

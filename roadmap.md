@@ -36,11 +36,12 @@
 - [x] Security surface review: public lookups and therapist client views confirmed safe
 - [x] Confirm tools, moments and focus actions all feed Progress
 - [x] Live test: evening ritual saves to history; check-in follows up and summarises accurately
-- [ ] Translate new focus/break/saved-work wording (waiting: user's priority languages)
+- [x] Translate new focus/break/saved-work wording into all 19 languages
 - [x] Review all 13 Right Now screens, fold explanations, preserve moment writing/steps on Thera detours, and add continuity regression tests
 - [ ] Verify signed-in moment-to-Thera return end to end (blocked: account requires authenticator verification)
 - [ ] Verify exact-time nudges and notification preferences end to end (blocked: signed-in delivery check requires authenticator verification)
-- [ ] Publish preview changes (waiting: user presses Publish)
+- [x] Publish preview changes
+- [x] Resume for Anxious and Panicky moments
 
 ## 2026-10-17 (cont.)
 - [x] Saved Work redesigned: per-item icons, separate cards, preview + source + time on own lines
@@ -60,5 +61,6 @@
 - [x] Private Workspace page regrouping and More menu regrouping (separated client tabs, session actions and practice/account groups)
 
 ## Current continuation
+- [x] Fix removed onboarding page-file recovery; six tests and browser navigation/storage checks pass; seven matching reports cleared (signed-in applicant journey not checked)
 - [ ] Review remaining crowded page layouts and apply focused cleanup
 - [ ] Verify Workspace/More, invitations and intake journeys where account access allows

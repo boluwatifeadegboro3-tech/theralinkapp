@@ -43,21 +43,9 @@ export function TwoStepVerificationCard() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     loadFactors();
   }, []);
-
-  useEffect(() => {
-    const onEnroll = () => {
-      if (!factors.some((f) => f.status === 'verified')) {
-        startEnroll();
-      }
-    };
-    window.addEventListener('security:enroll-2fa', onEnroll);
-    return () => window.removeEventListener('security:enroll-2fa', onEnroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [factors]);
-
-  const verified = factors.some((f) => f.status === 'verified');
 
   const startEnroll = async () => {
     setEnrolling(true);
@@ -90,6 +78,19 @@ export function TwoStepVerificationCard() {
       setEnrolling(false);
     }
   };
+
+  useEffect(() => {
+    const onEnroll = () => {
+      if (!factors.some((f) => f.status === 'verified')) {
+        startEnroll();
+      }
+    };
+    window.addEventListener('security:enroll-2fa', onEnroll);
+    return () => window.removeEventListener('security:enroll-2fa', onEnroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [factors]);
+
+  const verified = factors.some((f) => f.status === 'verified');
 
   const verifyEnrol = async () => {
     if (!factorId || code.length < 6) return;

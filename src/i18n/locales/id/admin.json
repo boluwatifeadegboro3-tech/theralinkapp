@@ -896,5 +896,187 @@
       "in_progress": "Sedang diproses",
       "resolved": "Terselesaikan"
     }
+  },
+  "adminSectionGuide": {
+    "aboutThisSection": "Tentang bagian ini",
+    "whatThisShows": "Apa yang ditampilkan",
+    "whyItMatters": "Mengapa ini penting",
+    "whatToDo": "Apa yang harus dilakukan",
+    "guides": {
+      "analytics": {
+        "what": "Pendaftaran, aktivitas harian, check-in, jalur, dan lingkaran selama periode yang dipilih.",
+        "why": "Menunjukkan apakah orang mendaftar dan kembali.",
+        "todo": "Bandingkan dengan periode sebelumnya. Penurunan check-in biasanya berarti pengingat atau minggu pertama perlu perhatian."
+      },
+      "funnel": {
+        "what": "Setiap langkah dari halaman landing hingga pendaftaran sampai menyelesaikan onboarding, dan berapa banyak orang yang keluar di setiap langkah.",
+        "why": "Penurunan terbesar menunjukkan di mana orang baru terhenti.",
+        "todo": "Perbaiki dulu langkah dengan penurunan terbesar."
+      },
+      "insights": {
+        "what": "Pengelompokan anonim: negara, kelompok usia, alasan orang datang.",
+        "why": "Menunjukkan siapa yang sebenarnya dilayani Theralink.",
+        "todo": "Gunakan ini untuk menentukan konten, bahasa, dan nomor krisis mana yang paling penting."
+      },
+      "users": {
+        "what": "Setiap akun dengan peran, tanggal pendaftaran, dan tindakan (ubah peran, tambahkan peringatan, hapus).",
+        "why": "Di sinilah Anda mengelola individu.",
+        "todo": "Cari berdasarkan nama atau email. Menghapus menghilangkan semua data secara permanen."
+      },
+      "flags": {
+        "what": "Sinyal keamanan yang diangkat oleh check-in atau Thera (misalnya kata-kata krisis atau penurunan mood yang tajam).",
+        "why": "Ini adalah hal paling mendesak di platform.",
+        "todo": "Tinjau setiap tanda yang belum terselesaikan setiap hari. Selesaikan hanya setelah orang tersebut diberi sumber daya krisis atau terapisnya diberitahu."
+      },
+      "moderators": {
+        "what": "Siapa yang memoderasi lingkaran rekan dan jalur mana.",
+        "why": "Setiap lingkaran membutuhkan moderator yang bertanggung jawab.",
+        "todo": "Pastikan tidak ada lingkaran aktif yang tanpa moderator."
+      },
+      "agendas": {
+        "what": "Rencana sesi yang diikuti oleh lingkaran.",
+        "why": "Menjaga sesi lingkaran tetap terstruktur dan aman.",
+        "todo": "Edit hanya jika topik lingkaran berubah."
+      },
+      "circles": {
+        "what": "Semua lingkaran rekan dengan agenda dan moderatornya.",
+        "why": "Menunjukkan kelompok mana yang berjalan.",
+        "todo": "Tetapkan agenda dan moderator untuk setiap lingkaran baru."
+      },
+      "tracks": {
+        "what": "Program berpendamping dan siapa yang mengurusnya.",
+        "why": "Jalur adalah pembelajaran terstruktur utama di Theralink.",
+        "todo": "Tetapkan moderator untuk meninjau konten dan pertanyaan."
+      },
+      "applications": {
+        "what": "Setiap aplikasi terapis, dengan semua jawaban dari milestone 1 hingga 9 dan daftar periksa \"Sebelum menyetujui\".",
+        "why": "Hanya terapis terverifikasi yang dapat melihat klien.",
+        "todo": "Periksa lisensi di registri resmi, cocokkan dokumen identitas, lalu setujui. Persetujuan tetap terkunci sampai kolom wajib terisi."
+      },
+      "marketplace": {
+        "what": "Terapis yang ditampilkan di \"Temukan terapis\".",
+        "why": "Apa yang dilihat klien saat mencari.",
+        "todo": "Hapus listing (dengan alasan yang terlihat oleh terapis) jika melanggar aturan; daftarkan kembali setelah diperbaiki."
+      },
+      "verification": {
+        "what": "Terapis yang meminta verifikasi kredensial mereka setelah disetujui.",
+        "why": "Lencana terverifikasi membangun kepercayaan klien.",
+        "todo": "Buka setiap dokumen dan konfirmasi bahwa sesuai dengan profil."
+      },
+      "profilechanges": {
+        "what": "Perubahan yang dibuat terapis pada profil publik mereka yang memerlukan pemeriksaan.",
+        "why": "Mencegah klaim menyesatkan menjadi aktif.",
+        "todo": "Setujui atau tolak setiap perubahan."
+      },
+      "waitlist": {
+        "what": "Orang yang menunggu tempat di lingkaran yang penuh.",
+        "why": "Menunjukkan permintaan untuk lingkaran baru.",
+        "todo": "Buka instance baru (A, B, C) ketika daftar tunggu bertambah."
+      },
+      "earlyaccess": {
+        "what": "Pendaftaran untuk fitur yang belum dirilis.",
+        "why": "Mengukur minat sebelum membangun.",
+        "todo": "Undang orang-orang ini terlebih dahulu saat fitur diluncurkan."
+      },
+      "feedback": {
+        "what": "Pesan yang dikirim dari kartu Feedback, dengan halaman tempat mereka berada.",
+        "why": "Kata-kata langsung dari pengguna tentang apa yang membingungkan atau rusak.",
+        "todo": "Baca setiap minggu dan perbaiki dulu keluhan yang berulang."
+      },
+      "errors": {
+        "what": "Kerusakan dan kesalahan yang dialami orang di aplikasi, dengan halaman dan waktu.",
+        "why": "Setiap kejadian mewakili seseorang yang melihat layar error.",
+        "todo": "Perbaiki kesalahan yang berulang atau memengaruhi banyak orang."
+      },
+      "featureFlags": {
+        "what": "Saklar untuk mengaktifkan atau menonaktifkan fitur tanpa rilis baru.",
+        "why": "Memungkinkan Anda menyembunyikan sesuatu yang rusak dengan cepat.",
+        "todo": "Nonaktifkan fitur jika menyebabkan kesalahan, lalu perbaiki."
+      },
+      "supportTickets": {
+        "what": "Permintaan dukungan dari pengguna dan terapis.",
+        "why": "Tiket yang tidak terjawab kehilangan kepercayaan.",
+        "todo": "Jawab setiap tiket terbuka dalam satu hari kerja."
+      }
+    },
+    "founderGuides": {
+      "overview": {
+        "what": "Garis kesehatan, ringkasan AI, pendaftaran minggu ini vs minggu lalu, akun yang diaktifkan, pasangan terapis-klien aktif, dan asal pendaftaran.",
+        "why": "Menjawab sekilas \"apakah Theralink tumbuh dan digunakan?\".",
+        "todo": "Perhatikan terutama pasangan aktif dan pengguna aktif: mereka menunjukkan penggunaan nyata, bukan hanya pendaftaran."
+      },
+      "people": {
+        "what": "Setiap terapis dan klien dengan tanggal pendaftaran, aktivitas terakhir, seberapa sering mereka menggunakan Theralink, dan apa yang telah mereka lakukan.",
+        "why": "Memungkinkan Anda menemukan orang untuk berterima kasih, membantu, atau menindaklanjuti.",
+        "todo": "Klik baris untuk detail. Hubungi terapis yang ditandai \"Belum\" diaktifkan. Ekspor ke CSV jika perlu."
+      },
+      "engagement": {
+        "what": "Check-in, Moments, obrolan Thera, digest yang dibuka, pasangan terapis-klien, tingkat kembali pada hari ke-7 dan ke-30, orang yang berisiko churn, dan area fokus teratas.",
+        "why": "Menunjukkan apakah orang terus kembali di antara sesi.",
+        "todo": "Hubungi pengguna yang berisiko dan pasangan yang stagnan. Tingkat kembali hari ke-7 yang rendah berarti minggu pertama perlu perhatian."
+      },
+      "live": {
+        "what": "Siapa yang online sekarang, analitik platform lengkap (pertumbuhan, kesejahteraan, AI, terapis, pendapatan, notifikasi, penggunaan fitur), dan perjalanan pendaftaran setiap orang.",
+        "why": "Gambaran lengkap dari semua yang terjadi di Theralink.",
+        "todo": "Gunakan perjalanan pendaftaran untuk melihat tepatnya di mana individu berhenti."
+      }
+    }
+  },
+  "applicationReviewPanel": {
+    "beforeYouApprove": "Sebelum Anda menyetujui",
+    "allRequiredPresent": "Semua item wajib sudah ada. Tetap periksa lisensi di registri resmi.",
+    "missingRequired_one": "{{count}} item wajib hilang. Persetujuan tetap nonaktif sampai ditambahkan.",
+    "missingRequired_other": "{{count}} item wajib hilang. Persetujuan tetap nonaktif sampai ditambahkan.",
+    "milestoneLabel": "Milestone {{number}} · {{title}}",
+    "required": "Wajib",
+    "advised": "Disarankan",
+    "reviewAssistant": "Asisten peninjauan",
+    "checkAgain": "Periksa lagi",
+    "checkThisApplication": "Periksa aplikasi ini",
+    "couldNotReview": "Asisten tidak dapat meninjau aplikasi ini.",
+    "recommendation": {
+      "approve": "Menyarankan untuk menyetujui",
+      "request_changes": "Menyarankan untuk meminta perubahan",
+      "decline": "Menyarankan untuk menolak"
+    },
+    "concerns": "Kekhawatiran",
+    "looksGood": "Terlihat baik",
+    "askTheApplicant": "Tanyakan pada pelamar",
+    "suggestionOnly": "Ini hanya saran. Keputusan akhir ada pada Anda.",
+    "stillMissing_one": "Masih ada {{count}} item wajib yang hilang, jadi asisten akan menyarankan perubahan bukan persetujuan.",
+    "stillMissing_other": "Masih ada {{count}} item wajib yang hilang, jadi asisten akan menyarankan perubahan bukan persetujuan."
+  },
+  "intakePipelineCard": {
+    "title": "Alur penerimaan klien",
+    "subtitle": "Dari undangan terapis, melalui formulir penerimaan, hingga permintaan yang ditinjau terapis.",
+    "loadError": "Angka-angka ini tidak dapat dimuat. Segarkan untuk mencoba lagi.",
+    "clientsInvited": "Klien yang diundang",
+    "clientsInvitedNote": "{{pending}} menunggu · {{accepted}} bergabung",
+    "intakeStarted": "Penerimaan dimulai",
+    "intakeStartedNote": "{{count}} dikirim",
+    "requestsPending": "Permintaan tertunda",
+    "oldestWaiting_one": "Yang tertua menunggu {{count}} hari",
+    "oldestWaiting_other": "Yang tertua menunggu {{count}} hari",
+    "acceptedSoFar": "{{count}} diterima sejauh ini"
+  },
+  "marketplaceTab": {
+    "title": "Listing \"Temukan terapis\"",
+    "subtitle": "Hapus terapis dari direktori publik. Akun, klien, dan data mereka tetap utuh; mereka hanya berhenti muncul untuk klien baru.",
+    "searchPlaceholder": "Cari berdasarkan nama atau email",
+    "loadErrorTitle": "Terapis tidak dapat dimuat",
+    "updateErrorTitle": "Listing tidak dapat diperbarui",
+    "backOnListing": "Terdaftar lagi di \"Temukan terapis\"",
+    "removedFromListing": "Dihapus dari \"Temukan terapis\"",
+    "noListedTherapists": "Tidak ada terapis yang terdaftar.",
+    "unnamedTherapist": "Terapis tanpa nama",
+    "listed": "Terdaftar",
+    "removed": "Dihapus",
+    "removeButton": "Hapus",
+    "relistButton": "Daftarkan lagi",
+    "removeDialogTitle": "Hapus dari \"Temukan terapis\"?",
+    "removeDialogDescription": "Mereka tidak akan muncul lagi untuk klien baru. Koneksi yang sudah ada akan tetap berfungsi. Alasannya ditampilkan kepada terapis di pengaturan mereka.",
+    "reasonPlaceholder": "Alasan (opsional)",
+    "cancel": "Batal",
+    "removeConfirm": "Hapus"
   }
 }

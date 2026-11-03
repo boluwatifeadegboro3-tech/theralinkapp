@@ -105,7 +105,7 @@ export default function Therapist() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
-  const hasLoadedRef = useRef(false);
+  const [hasLoaded, setHasLoaded] = useState(false);
   const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
   const [noShowRate, setNoShowRate] = useState<number | null>(null);
 
@@ -147,6 +147,7 @@ export default function Therapist() {
     if (chatId && clients.length > 0) {
       const client = clients.find(c => c.therapistClientId === chatId);
       if (client) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing state from the URL's `chat` param, paired with the navigate() below that strips it; not computable during render
         setChatClient({ therapistClientId: chatId, name: client.profile.nickname || t('console.defaultClientFallback') });
         setChatOpen(true);
       }
@@ -160,10 +161,12 @@ export default function Therapist() {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
     if (tabParam === 'sessionPrep') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing state from the URL's `tab`/`client` params, paired with the navigate() below that strips them; not computable during render
       setActiveView('workspace');
       setWorkspaceInitialTab('prep');
       if (clientParam) {
         setWorkspaceClientId(clientParam);
+        // eslint-disable-next-line react-hooks/immutability -- handleSessionPrepClientSelect is declared later in this file (useCallback at the bottom of a ~900-line component); moving a 250-line, deeply cross-referenced function block is riskier than this call, which only ever runs after mount in the effect body, by which point it's assigned
         handleSessionPrepClientSelect(clientParam);
       }
       const newParams = new URLSearchParams(searchParams);
@@ -192,6 +195,7 @@ export default function Therapist() {
   useEffect(() => {
     const viewParam = searchParams.get('view');
     if (viewParam && CONSOLE_VIEWS.includes(viewParam as TherapistView)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing active section from the URL's `view` param / browser navigation type, not computable during render
       setActiveView(viewParam as TherapistView);
     } else if (navigationType === 'POP') {
       // Landed back on a bare /therapist entry via back/forward - that's
@@ -208,6 +212,17 @@ export default function Therapist() {
       }
       return view;
     });
+  }, [navigate]);
+
+  // Jumps straight to a named section inside the Profile view (e.g.
+  // "Manage availability" from Sessions or Settings) instead of landing at
+  // the top of Profile and leaving the therapist to hunt for it. Always
+  // navigates, even when already on 'profile', so the URL's `section` param
+  // changes and TherapistProfileView's effect re-fires to open and scroll
+  // to it again.
+  const goToProfileSection = useCallback((section: string) => {
+    setActiveView('profile');
+    navigate(`/therapist?view=profile&section=${section}`);
   }, [navigate]);
 
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
@@ -237,14 +252,16 @@ export default function Therapist() {
     if (!user || !profile || (profile as any).has_demo_client) return;
     (supabase as any).rpc('seed_demo_client', { p_therapist_id: user.id }).then(() => {
       // Refresh visible client list once seeded.
+      // eslint-disable-next-line react-hooks/immutability -- fetchData is declared below (a ~250-line useCallback); only ever invoked after mount, inside an RPC .then(), by which point it's assigned. Moving it is riskier than this reference.
       fetchData?.();
     }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, profile]);
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- same root cause as the fetchData reference above: referenced before its declaration elsewhere in this file, which the compiler can't trace through
   const fetchData = useCallback(async () => {
     if (!user) return;
-    if (!hasLoadedRef.current) setLoading(true);
+    if (!hasLoaded) setLoading(true);
 
     try {
     const weekStart = startOfWeek(new Date());
@@ -491,10 +508,10 @@ export default function Therapist() {
       console.error('Therapist dashboard fetchData failed', err);
       toast({ title: t('console.loadErrorTitle'), description: t('console.loadErrorDesc'), variant: 'destructive' });
     } finally {
-      hasLoadedRef.current = true;
+      setHasLoaded(true);
       setLoading(false);
     }
-  }, [user, t, toast]);
+  }, [user, t, toast, hasLoaded]);
 
   useEffect(() => {
     if (user && (userRole === 'therapist' || userRole === 'admin')) fetchData();
@@ -740,6 +757,8 @@ export default function Therapist() {
       setSessionPrep(data.summary);
       const now = new Date();
       setPrepGeneratedAt(now);
+      let updatedSettings: Record<string, unknown> | null = null;
+      let updatedRowId: string | undefined;
       setClients(prev => {
         const client = prev.find(c => c.client_user_id === clientId);
         if (!client) return prev;
@@ -750,14 +769,18 @@ export default function Therapist() {
           ...existingSettings,
           lastPrepSummary: { content: data.summary, generatedAt: now.toISOString() },
         };
-        supabase
-          .from('therapist_clients')
-          .update({ settings: newSettings as any })
-          .eq('id', client.therapistClientId || client.id);
+        updatedSettings = newSettings;
+        updatedRowId = client.therapistClientId || client.id;
         return prev.map(c =>
           c.client_user_id === clientId ? { ...c, settings: newSettings } : c
         );
       });
+      if (updatedSettings && updatedRowId) {
+        supabase
+          .from('therapist_clients')
+          .update({ settings: updatedSettings as any })
+          .eq('id', updatedRowId);
+      }
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({ title: t('console.sessionPrepGen.errorTitle'), description: t('console.sessionPrepGen.errorDesc'), variant: "destructive" });
@@ -766,22 +789,20 @@ export default function Therapist() {
     }
   }, [toast, t]);
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- same root cause as the suppressed call site above (line ~170): this callback is invoked from an effect declared earlier in the file, so it can't be added to that effect's own deps array without a forward-reference ReferenceError at runtime (deps arrays are evaluated eagerly, unlike effect bodies). Verified: adding it there throws immediately on render.
   const handleSessionPrepClientSelect = useCallback((clientId: string) => {
     setPrepClientId(clientId);
-    setClients(prev => {
-      const client = prev.find(c => c.client_user_id === clientId);
-      const cached = (client as any)?.settings?.lastPrepSummary as { content: string; generatedAt: string } | undefined;
-      if (cached?.content) {
-        setSessionPrep(cached.content);
-        setPrepGeneratedAt(new Date(cached.generatedAt));
-      } else {
-        setSessionPrep(null);
-        setPrepGeneratedAt(null);
-        handleGenerateSessionPrep(clientId);
-      }
-      return prev;
-    });
-  }, [handleGenerateSessionPrep]);
+    const client = clients.find(c => c.client_user_id === clientId);
+    const cached = (client as any)?.settings?.lastPrepSummary as { content: string; generatedAt: string } | undefined;
+    if (cached?.content) {
+      setSessionPrep(cached.content);
+      setPrepGeneratedAt(new Date(cached.generatedAt));
+    } else {
+      setSessionPrep(null);
+      setPrepGeneratedAt(null);
+      handleGenerateSessionPrep(clientId);
+    }
+  }, [clients, handleGenerateSessionPrep]);
 
   const activeClients = clients.filter(c => c.status === 'active');
   const pendingClients = clients.filter(c => c.status === 'pending');
@@ -801,7 +822,7 @@ export default function Therapist() {
   // whatever's still on screen. Fires once per mount, the first time the
   // gate below clears. Computed and run before any early return so this
   // hook call stays unconditional across renders.
-  const therapistSplashGateStuck = authLoading || (loading && !hasLoadedRef.current);
+  const therapistSplashGateStuck = authLoading || (loading && !hasLoaded);
   useEffect(() => {
     if (therapistSplashGateStuck) return;
     markDashboardPainted('/therapist');
@@ -812,7 +833,7 @@ export default function Therapist() {
     return <Navigate to={`/auth?redirect=${encodeURIComponent(returnPath)}`} replace />;
   }
 
-  if (authLoading || (loading && !hasLoadedRef.current)) {
+  if (authLoading || (loading && !hasLoaded)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <SplashScreen />
@@ -929,6 +950,7 @@ export default function Therapist() {
           <TherapistSessionsView
             activeClients={activeClients}
             onNavigate={goToView}
+            onManageAvailability={() => goToProfileSection('availability')}
             onOpenSessionNotes={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
           />
         );
@@ -975,7 +997,13 @@ export default function Therapist() {
         return <TherapistAdminView />;
 
       case 'settings':
-        return <TherapistSettingsView activeClients={activeClients} onNavigate={goToView} />;
+        return (
+          <TherapistSettingsView
+            activeClients={activeClients}
+            onNavigate={goToView}
+            onManageAvailability={() => goToProfileSection('availability')}
+          />
+        );
 
       case 'profile':
         return (
@@ -995,7 +1023,7 @@ export default function Therapist() {
                 <span className="text-xs text-primary font-medium shrink-0">{t('console.billingBanner.cta')}</span>
               </button>
             </div>
-            <TherapistProfileView activeClients={activeClients} onNavigate={goToView} />
+            <TherapistProfileView activeClients={activeClients} onNavigate={goToView} initialSection={searchParams.get('section') ?? undefined} />
           </div>
         );
 

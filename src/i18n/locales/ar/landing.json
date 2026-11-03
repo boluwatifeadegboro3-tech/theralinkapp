@@ -393,11 +393,11 @@
       "quickCheckInEyebrow": "تسجيل سريع",
       "quickCheckInQuestion": "كيف تشعر الآن؟",
       "privacyNote": "محفوظ بخصوصية. ملكك لتحتفظ به، ولتشاركه فقط إن اخترت ذلك.",
-      "faceRough": "صعب",
-      "faceLow": "منخفض",
-      "faceOkay": "لا بأس",
-      "faceGood": "جيد",
-      "faceGreat": "رائع"
+      "faceRough": "أعاني كثيرًا",
+      "faceLow": "أعاني",
+      "faceOkay": "بخير",
+      "faceGood": "جيد جدًا",
+      "faceGreat": "جيد"
     }
   },
   "existingClientsSection": {

@@ -105,7 +105,9 @@ export function AppTour() {
   const awaitingResumeAtRef = useRef<number | null>(null);
 
   const pathRef = useRef(location.pathname);
-  pathRef.current = location.pathname;
+  useEffect(() => {
+    pathRef.current = location.pathname;
+  }, [location.pathname]);
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
 
@@ -368,6 +370,7 @@ export function AppTour() {
       const isStale = !saved.savedAt || Date.now() - saved.savedAt > RESUME_WINDOW_MS;
       sessionStorage.removeItem(TOUR_RESUME_KEY);
       if (isStale) return;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resumes the tour from sessionStorage; profile/location are async-resolved and this effect's own deps array gates when it re-runs, so it can't be a lazy state initializer
       if (typeof saved.step === 'number') setStep(Math.max(0, Math.min(saved.step, steps.length - 1)));
       setVisible(true);
     } catch { /* storage unavailable */ }
@@ -512,6 +515,7 @@ export function AppTour() {
     if (userRole == null) return;
     const params = new URLSearchParams(location.search);
     if (params.get('tour') !== '1') return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- responds to a `?tour=1` URL param (an external signal, not a prop) and also strips it from the URL via navigate() below; can't be computed during render
     setStep(0);
     setVisible(true);
     params.delete('tour');
@@ -775,11 +779,11 @@ function SpotlightStep({
           <span
             aria-hidden="true"
             className={cn(
-              'absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-background/95',
+              'absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-card',
               placeBelow ? '-top-[5px]' : 'top-[calc(100%-5px)]',
             )}
           />
-          <div className="relative bg-background/95 rounded-lg overflow-hidden shadow-md">
+          <div className="relative bg-card rounded-xl border border-border/70 overflow-hidden shadow-lift">
             {children}
           </div>
         </div>
@@ -816,7 +820,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
   const nextIsIconOnly = !isCentered && !current.action;
 
   return (
-    <div className={cn('space-y-2', isCentered ? 'p-5' : 'p-3')}>
+    <div className={cn('space-y-2.5', isCentered ? 'p-6' : 'p-4')}>
       {!isCentered && (
         <div className="flex items-center justify-center gap-1" aria-hidden="true">
           {Array.from({ length: totalSteps }).map((_, i) => (
@@ -857,7 +861,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
             <div className="text-center space-y-1">
               <h2 className="text-[15px] font-semibold text-foreground leading-snug">{current.title}</h2>
               {typeof current.body === 'string' ? (
-                <p className="text-xs text-muted-foreground leading-relaxed">{current.body}</p>
+                <p className="text-[13px] text-muted-foreground leading-relaxed">{current.body}</p>
               ) : (
                 current.body
               )}
@@ -875,57 +879,52 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
       )}
       {isCentered ? (
         <div className="pt-1.5 space-y-1.5">
-          <Button type="button" size="sm" className="w-full h-9 text-xs" onClick={onNext}>
+          <Button type="button" className="w-full h-10 text-sm" onClick={onNext}>
             {current.cta}
             {isLast && <CheckCircle2 className="w-3.5 h-3.5" />}
           </Button>
           {!isLast && (
             <button
               onClick={onDismiss}
-              className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+              className="w-full h-9 text-center text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               {t('appTour.chrome.skipTour')}
             </button>
           )}
         </div>
       ) : (
-        <div className="flex items-center justify-between gap-2 pt-1">
+        <div className="flex items-center justify-between gap-2 border-t border-border/70 -mx-4 px-4 pt-3 mt-2">
+          <button
+            type="button"
+            onClick={onDismiss}
+            className="h-8 px-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {t('appTour.chrome.skipTour')}
+          </button>
           <div className="flex items-center gap-2">
             {step > 0 && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={onBack}
                 aria-label={t('appTour.chrome.previousStep')}
-                className="text-muted-foreground hover:text-foreground transition-colors -ml-1 p-1"
+                className="h-8 w-8 p-0"
               >
                 <ChevronLeft className="w-4 h-4" />
-              </button>
+              </Button>
             )}
-            <button
-              type="button"
-              onClick={onDismiss}
-              className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {t('appTour.chrome.skipTour')}
-            </button>
-          </div>
-          {nextIsIconOnly ? (
             <Button
               type="button"
-              variant="default"
-              size="icon"
-              className="h-7 w-7 rounded-full"
+              size="sm"
+              className="h-8 gap-1 px-3.5 text-xs"
               onClick={onNext}
-              aria-label={current.cta}
+              aria-label={nextIsIconOnly ? current.cta : undefined}
             >
+              {current.action ? t('appTour.chrome.continueTour') : current.cta}
               <ChevronRight className="w-3.5 h-3.5" />
             </Button>
-          ) : (
-            <Button type="button" variant="ghost" size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onNext}>
-              {t('appTour.chrome.continueTour')}
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Button>
-          )}
+          </div>
         </div>
       )}
     </div>

@@ -14,7 +14,7 @@ import { FounderLiveUsers } from "@/components/founder/FounderLiveUsers";
 import { FounderPlatformAnalytics } from "@/components/founder/FounderPlatformAnalytics";
 import { FounderSignupJourneys } from "@/components/founder/FounderSignupJourneys";
 import { FOUNDER_EMAIL } from "@/config/founder";
-import { AdminSectionGuide, FOUNDER_GUIDES } from "@/components/admin/AdminSectionGuide";
+import { AdminSectionGuide } from "@/components/admin/AdminSectionGuide";
 
 // ============== Palette ==============
 const cream = "#FAF6EF";
@@ -295,6 +295,7 @@ export default function Founder() {
       document.head.appendChild(meta);
     }
     meta.setAttribute("content", "noindex,nofollow");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
     fetchData();
     const t = setTimeout(() => setMounted(true), 50);
     return () => clearTimeout(t);
@@ -372,7 +373,7 @@ export default function Founder() {
             </button>
           ))}
         </nav>
-        <AdminSectionGuide guide={FOUNDER_GUIDES[tab]} />
+        <AdminSectionGuide guideKey={tab} founder />
 
         {/* ============ Signup journeys (per-person drop-off) ============ */}
 

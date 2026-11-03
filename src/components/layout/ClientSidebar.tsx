@@ -13,11 +13,12 @@ const primary = [
 ];
 
 const quickAccess = [
-  { to: '/journal/new', icon: NotebookPen, label: 'New journal entry', tourId: 'nav-journal' },
+  { to: '/toolkit', icon: TheralinkMark, label: 'Therapeutic tools', tourId: 'toolkit' },
+  { to: '/library', icon: BookOpen, label: 'Programmes & resources' },
+  { to: '/find-support', icon: Heart, label: 'Professional support', tourId: 'nav-find-support' },
   { to: '/thera', icon: TheralinkMark, label: 'Thera AI', tourId: 'nav-thera' },
-  { to: '/find-support', icon: Heart, label: 'Find support', tourId: 'nav-find-support' },
   { to: '/profile/focus-areas', icon: Compass, label: 'Focus areas' },
-  { to: '/toolkit', icon: TheralinkMark, label: 'Toolkit', tourId: 'toolkit' },
+  { to: '/journal/new', icon: NotebookPen, label: 'Journal', tourId: 'nav-journal' },
 ];
 
 /**

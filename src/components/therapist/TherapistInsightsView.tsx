@@ -71,6 +71,7 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
   }, [user, activeClients]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside load run after its awaited Supabase call resolves, not synchronously in this effect
     load();
   }, [load]);
 

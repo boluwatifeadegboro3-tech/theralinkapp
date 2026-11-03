@@ -111,6 +111,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
   useEffect(() => {
     if (!open || !user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- must show the loading state the instant the sheet opens, before the async fetch below starts
     setLoading(true);
 
     const fetchAll = async () => {
@@ -266,7 +267,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
             <div className="flex items-center gap-3 mt-3 pt-3 border-t border-border overflow-x-auto pb-1 -mx-1 px-1">
               <Button
                 variant="outline"
-                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
+                className="h-11 px-5 rounded-pill bg-card border border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => {
                   if (onChat) {
                     onChat({ therapistClientId: client.therapistClientId || client.id, name: clientName });
@@ -281,7 +282,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               </Button>
               <Button
                 variant="outline"
-                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
+                className="h-11 px-5 rounded-pill bg-card border border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => {
                   onOpenChange(false);
                   navigate(`/therapist?tab=sessionPrep&client=${client.client_user_id}`);
@@ -292,7 +293,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               </Button>
               <Button
                 variant="outline"
-                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
+                className="h-11 px-5 rounded-pill bg-card border border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => setProposeOpen(true)}
               >
                 <Calendar className="h-4 w-4 stroke-[2.25]" />
@@ -300,7 +301,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               </Button>
               <Button
                 variant="outline"
-                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
+                className="h-11 px-5 rounded-pill bg-card border border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => setSuggestOpen(true)}
               >
                 <TheralinkMark className="h-4 w-4 stroke-[2.25]" />
@@ -308,7 +309,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               </Button>
               <Button
                 variant="outline"
-                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
+                className="h-11 px-5 rounded-pill bg-card border border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => {
                   onOpenChange(false);
                   navigate(`/therapist?tab=workspace&client=${client.client_user_id}`);

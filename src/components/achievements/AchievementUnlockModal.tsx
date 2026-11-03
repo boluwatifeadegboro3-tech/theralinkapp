@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -28,6 +28,14 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
       return () => clearTimeout(timer);
     }
   }, [achievement, onClose]);
+
+  // Picked once per unlocked achievement (not on every re-render, which
+  // would otherwise make the confetti jump to new target positions mid-animation).
+  const confettiPositions = useMemo(
+    // eslint-disable-next-line react-hooks/purity -- intentionally impure: useMemo here is exactly the fix for "impure during render" (computed once per achievement, not on every render), the rule just doesn't special-case Math.random() inside useMemo
+    () => Array.from({ length: 12 }, () => ({ x: Math.random() * 100, y: Math.random() * 100 })),
+    [achievement?.id],
+  );
 
   return (
     <Dialog open={!!achievement} onOpenChange={() => onClose()}>
@@ -69,7 +77,7 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
 
               {/* Confetti-like decorations */}
               <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                {[...Array(12)].map((_, i) => (
+                {confettiPositions.map((pos, i) => (
                   <motion.div
                     key={i}
                     className="absolute w-2 h-2 rounded-full bg-primary/60"
@@ -79,8 +87,8 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
                       scale: 0,
                     }}
                     animate={{
-                      x: `${Math.random() * 100}%`,
-                      y: `${Math.random() * 100}%`,
+                      x: `${pos.x}%`,
+                      y: `${pos.y}%`,
                       scale: [0, 1, 0],
                       opacity: [0, 1, 0],
                     }}

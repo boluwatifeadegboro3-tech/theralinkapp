@@ -52,8 +52,12 @@ export function WorryTree() {
             completed_at: new Date().toISOString(),
           },
         });
-      
+
       if (error) throw error;
+      const resolution = data.isActionable ? data.actionPlan : data.letGoStrategy && `letting go by: ${data.letGoStrategy}`;
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: `${data.worry}${resolution ? ` — ${resolution}` : ''}`, source_type: 'tool_entry' })
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-tool-entries'] });

@@ -54,7 +54,11 @@ export default function FocusAreas() {
   const [saving, setSaving] = useState(false);
   const [saveVisible, setSaveVisible] = useState(false);
   useEffect(() => {
-    if (saving) { setSaveVisible(true); return; }
+    if (saving) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- genuine timing sync, not derivable during render: visibility must stay true immediately but turn off only after a 600ms debounce below
+      setSaveVisible(true);
+      return;
+    }
     const id = window.setTimeout(() => setSaveVisible(false), 600);
     return () => window.clearTimeout(id);
   }, [saving]);
@@ -85,6 +89,7 @@ export default function FocusAreas() {
   }, [user?.id]);
 
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deliberately depends on user?.id, not the whole user object, to avoid recreating persist when the user reference churns without id changing; the body only ever reads user.id
   const persist = useCallback(async (next: Set<string>, customs: string[], context: Record<string, string>) => {
     if (!user?.id) return;
     // Re-group into UserLifeExperience[] shape
@@ -131,7 +136,7 @@ export default function FocusAreas() {
   // A pending debounce must never be lost by leaving the screen.
   const pendingRef = useRef<{ next: Set<string>; customs: string[]; context: Record<string, string> } | null>(null);
   const persistRef = useRef(persist);
-  persistRef.current = persist;
+  useEffect(() => { persistRef.current = persist; }, [persist]);
   const flushSave = useCallback(() => {
     if (saveTimer.current !== null) window.clearTimeout(saveTimer.current);
     saveTimer.current = null;
@@ -333,6 +338,7 @@ export default function FocusAreas() {
                         <Textarea
                           ref={(el) => { contextRefs.current[key] = el; }}
                           value={areaContext[key] ?? ''}
+                          // eslint-disable-next-line react-hooks/refs -- updateContext never reads contextRefs; the ref callback above runs at commit time (not render), and this onChange handler only runs on user input
                           onChange={(e) => updateContext(key, e.target.value)}
                           placeholder={t('focusAreasPage.contextPlaceholder', "What's happening right now with this?")}
                           maxLength={300}

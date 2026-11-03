@@ -44,10 +44,6 @@ export function TrackCompletionScreen({
   const [relatedCircle, setRelatedCircle] = useState<Circle | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchRelatedCircle();
-  }, [completedTrack.name]);
-
   const fetchRelatedCircle = async () => {
     try {
       const relatedTopics = getRelatedCircleTopics(completedTrack.name);
@@ -83,6 +79,11 @@ export function TrackCompletionScreen({
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
+    fetchRelatedCircle();
+  }, [completedTrack.name]);
 
   const dayKeys = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
 

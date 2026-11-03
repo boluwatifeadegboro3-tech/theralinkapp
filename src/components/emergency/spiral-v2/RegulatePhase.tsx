@@ -17,9 +17,9 @@ type BreathState = 'inhale' | 'hold' | 'exhale';
 
 export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
   const { t } = useTranslation('emergency');
-  const [cycle, setCycle] = useState(0);
   const [breathState, setBreathState] = useState<BreathState>('inhale');
   const [elapsed, setElapsed] = useState(0);
+  const cycle = Math.floor(elapsed / CYCLE_DURATION);
   const intervalRef = useRef<ReturnType<typeof setInterval>>();
 
   useEffect(() => {
@@ -35,7 +35,6 @@ export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
 
     if (cycleElapsed === 0 && elapsed > 0) {
       const newCycle = Math.floor(elapsed / CYCLE_DURATION);
-      setCycle(newCycle);
       if (newCycle >= TOTAL_CYCLES) {
         clearInterval(intervalRef.current);
         haptics.complete();
@@ -46,6 +45,7 @@ export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
 
     if (cycleElapsed < INHALE_DURATION) {
       if (breathState !== 'inhale') {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- paired with a real external side effect (haptic feedback) that must only fire on the breath-phase transition, not every render
         setBreathState('inhale');
         haptics.breatheIn();
       }

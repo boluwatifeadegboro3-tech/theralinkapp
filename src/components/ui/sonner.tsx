@@ -16,7 +16,7 @@ const Toaster = React.forwardRef<HTMLElement, ToasterProps>(({ ...props }, _ref)
       toastOptions={{
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-card group-[.toaster]:text-foreground group-[.toaster]:border-[1.5px] group-[.toaster]:border-card-border group-[.toaster]:rounded-[20px] group-[.toaster]:shadow-soft group-[.toaster]:font-sans",
+            "group toast group-[.toaster]:bg-card group-[.toaster]:text-foreground group-[.toaster]:border group-[.toaster]:border-card-border group-[.toaster]:rounded-[20px] group-[.toaster]:shadow-soft group-[.toaster]:font-sans",
           title: "group-[.toast]:font-display group-[.toast]:font-light group-[.toast]:text-base",
           description: "group-[.toast]:text-muted-foreground group-[.toast]:font-sans",
           actionButton: "group-[.toast]:bg-ink group-[.toast]:text-cream group-[.toast]:rounded-pill",

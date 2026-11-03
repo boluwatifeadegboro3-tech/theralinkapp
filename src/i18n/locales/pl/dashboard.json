@@ -254,7 +254,7 @@
     "support": "Wsparcie między sesjami",
     "supportBody": "Prowadź dziennik, rozmawiaj z Therą, wykonuj oceny kliniczne i korzystaj z narzędzi terapeutycznych opartych na dowodach. wszystko między Twoimi sesjami terapii.",
     "insights": "Spostrzeżenia o postępach",
-    "insightsBody": "Śledź trendy nastroju, wzorce emocjonalne i regularność w czasie. Świetny temat, by poruszyć go na następnej sesji.",
+    "insightsBody": "Zobacz, co pomaga, co się zmienia i co powraca w Twoim życiu. Warto poruszyć to na następnej sesji.",
     "thera": "Porozmawiaj z Therą",
     "theraBody": "Twój towarzysz AI, dostępny 24/7. Pytaj o cokolwiek, odkrywaj swoje uczucia, wyładuj się swobodnie. Thera jest tu, kiedykolwiek jej potrzebujesz.",
     "allSet": "Wszystko gotowe!",
@@ -1785,7 +1785,23 @@
     "recurringThemes": "Powtarzające się motywy",
     "themesEmpty": "Po kilku kolejnych check-inach zaczną się tu pojawiać wzorce.",
     "thingsWritten": "Rzeczy, które napisałeś/aś",
-    "writtenEmpty": "Nic tu jeszcze nie ma. Twoje pisemne refleksje będą się tu gromadzić w miarę robienia check-inów."
+    "writtenEmpty": "Nic tu jeszcze nie ma. Twoje pisemne refleksje będą się tu gromadzić w miarę robienia check-inów.",
+    "situations": {
+      "heading": "Jak potoczyły się sprawy",
+      "notRelated": "To nie ta sama sytuacja"
+    },
+    "facts": {
+      "heading": "Co Theralink pamięta",
+      "empty": "Nic jeszcze nie zapamiętano — to się gromadzi, gdy piszesz i rozmawiasz.",
+      "pinAriaLabel": "Przypnij jako ważne",
+      "unpinAriaLabel": "Odepnij",
+      "forgetAriaLabel": "Zapomnij to",
+      "editAriaLabel": "Edytuj treść",
+      "saveEdit": "Zapisz",
+      "cancelEdit": "Anuluj",
+      "forgetConfirmTitle": "Zapomnieć to?",
+      "forgetConfirmBody": "Theralink nie wspomni o tym ponownie, chyba że sam/sama o tym wspomnisz."
+    }
   },
   "insightsPage": {
     "pageTitle": "Twoje analizy | Theralink",
@@ -2453,7 +2469,8 @@
     "tabs": {
       "patterns": "Wzorce",
       "goingWell": "Co idzie dobrze",
-      "changing": "Co się zmienia"
+      "changing": "Zmiany",
+      "helps": "Pomaga"
     },
     "changeStatus": {
       "flat": "Utrzymuje się stabilnie",
@@ -2523,7 +2540,12 @@
     },
     "habitImpact": {
       "title": "Odkąd zacząłeś/aś to śledzić"
-    }
+    },
+    "dismissAriaLabel": "Nieistotne — przestań to pokazywać",
+    "dismissConfirmTitle": "Nieistotne?",
+    "dismissConfirmBody": "Theralink nie wspomni o tym ponownie, chyba że sam/sama o tym wspomnisz.",
+    "dismissCancel": "Anuluj",
+    "dismissConfirmAction": "Nieistotne"
   },
   "historyPage": {
     "eyebrow": "Historia",
@@ -2668,7 +2690,8 @@
     "saveSuccessDesc": "Theralink wykorzysta to, by dostosować to, co widzisz.",
     "myDayTitle": "Twój typowy dzień",
     "myDayHint": "Kiedy się budzisz, pracujesz lub uczysz, z kim przebywasz, Twoje wieczory i kiedy śpisz. Dzisiejsze kroki są dopasowane do tego planu.",
-    "myDayPlaceholder": "np. Wstaję o 7, dojazdy 8-9, praca do 17, siłownia we wtorki, dzieci śpią o 20, ja zasypiam około 23"
+    "myDayPlaceholder": "np. Wstaję o 7, dojazdy 8-9, praca do 17, siłownia we wtorki, dzieci śpią o 20, ja zasypiam około 23",
+    "notRightNow": "Wolę teraz nie mówić"
   },
   "dashboardPage": {
     "spiraling": "Wpadasz w spiralę?",
@@ -3505,5 +3528,16 @@
         "cta": "Napisz refleksję"
       }
     }
+  },
+  "launch": {
+    "paused": "Wstrzymano",
+    "pausedBody": "Masz przerwę. Dni się nie liczą i nic się nie skończyło.",
+    "resume": "Wznów cel",
+    "writing": "Pisanie",
+    "exercises": "Ćwiczenia",
+    "skills": "Umiejętności",
+    "tracks": "Ścieżki z przewodnikiem",
+    "pickUp": "Wróć tam, gdzie skończyłeś",
+    "resumeBtn": "Wznów"
   }
 }

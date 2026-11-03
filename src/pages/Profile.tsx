@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -38,6 +38,7 @@ import { FOUNDER_EMAIL } from '@/config/founder';
 
 import { FeedbackCard } from '@/components/FeedbackButton';
 import { BugReportCard } from '@/components/settings/BugReportCard';
+import { ClientHelpSupportCard } from '@/components/settings/ClientHelpSupportCard';
 import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { cn } from '@/lib/utils';
 import { useTextSize, type TextSize } from '@/hooks/useTextSize';
@@ -180,6 +181,7 @@ export default function Profile() {
 
   useEffect(() => {
     if (profile) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- initializes editable form fields once the async-fetched profile arrives; not available at first render to use as a lazy initializer
       setNickname(profile.nickname || '');
       setCountry(profile.country || '');
       setTimezone(profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -650,6 +652,16 @@ export default function Profile() {
             </CollapsibleSection>
           )}
 
+          {/* Help & Support Section. folded like the rest */}
+          {isSettingsPage && (
+            <CollapsibleSection
+              title={t('settings:clientHelpSupportCard.title')}
+              icon={<LifeBuoy className="h-5 w-5 text-primary" />}
+            >
+              <ClientHelpSupportCard />
+            </CollapsibleSection>
+          )}
+
           {/* Feedback Section. folded like the rest */}
           {isSettingsPage && (
             <CollapsibleSection
@@ -664,32 +676,6 @@ export default function Profile() {
               <BugReportCard />
             </CollapsibleSection>
           )}
-
-          {/* Account Actions - Sign Out */}
-          {isSettingsPage && <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <LogOut className="h-5 w-5 text-destructive" />
-                {t('settings:account.title', 'Account')}
-              </CardTitle>
-              <CardDescription>
-                {t('settings:account.description', 'Sign out of your account')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
-                onClick={async () => {
-                  await signOut();
-                  navigate('/auth');
-                }}
-              >
-                <LogOut className="h-4 w-4 mr-2" />
-                {t('common:nav.logout')}
-              </Button>
-            </CardContent>
-          </Card>}
 
           {/* Save button removed — client settings autosave on change. */}
 

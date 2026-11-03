@@ -66,6 +66,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- marks loading before fetchAll's awaited calls below resolve and call the matching setLoading(false)
     setLoading(true);
 
     const fetchAll = async () => {
@@ -245,7 +246,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Activity className="h-4 w-4" />
-              <p className="text-sm">This client is not on Theralink. check in data and mood tracking are not available.</p>
+              <p className="text-sm">This client is not on Theralink. check-in data and wellbeing activity are not available.</p>
             </div>
           </CardContent>
         </Card>

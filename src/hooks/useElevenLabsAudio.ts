@@ -528,6 +528,7 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
     isPlaying: state.isPlaying,
     isLoading: state.isLoading,
     error: state.error,
+    // eslint-disable-next-line react-hooks/refs -- best-effort UI hint (show/hide a replay affordance) read from an imperative cache; self-corrects on the next natural re-render if briefly stale
     hasCache: lastCacheKeyRef.current ? globalAudioCache.has(lastCacheKeyRef.current) : false,
   };
 }

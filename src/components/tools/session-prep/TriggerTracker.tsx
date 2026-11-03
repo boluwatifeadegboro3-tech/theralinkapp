@@ -54,7 +54,10 @@ export function TriggerTracker() {
     }
   }, [user]);
 
-  useEffect(() => { fetchEntries(); }, [fetchEntries]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchEntries();
+  }, [fetchEntries]);
 
   const handleSave = async () => {
     if (!user || !situation.trim() || !emotion.trim()) return;
@@ -65,6 +68,8 @@ export function TriggerTracker() {
         tool_type: 'trigger_tracker',
         entry_data: { situation, emotion, intensity, response },
       });
+      const text = `${situation} (felt ${emotion}, intensity ${intensity}/10)${response.trim() ? ` — ${response.trim()}` : ''}`;
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
       notifySaved();
       setSituation('');
       setEmotion('');

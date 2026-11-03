@@ -73,6 +73,7 @@ export function useTheralinkNotices(): {
 
   // Load cooldown bookkeeping + memory facts.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- guard clause before kicking off the async fetch below, not derivable from render
     if (!user) { setLoading(false); return; }
     let cancelled = false;
     (async () => {
@@ -139,6 +140,7 @@ export function useTheralinkNotices(): {
     // Helpers for per-key cooldowns.
     const surfacedKeyHoursAgo = (key: string): number | null => {
       const hits = surfaced.filter((s) => s.notice_key === key).map((s) => new Date(s.surfaced_at).getTime());
+      // eslint-disable-next-line react-hooks/purity -- cooldown check reads wall-clock time by design; this memo only needs to be approximately current and isn't keyed on time (deps are dash/dismissed/surfaced/memoryFacts/user/t)
       return hits.length ? (Date.now() - Math.max(...hits)) / HOUR : null;
     };
     // (6) Dismissal is permanent for this exact pattern signature. The key
@@ -330,6 +332,7 @@ export function useTheralinkNotices(): {
     // ── MEMORY-DRIVEN observations ───────────────────────────────────
     // Recurring person/trigger that Thera has heard about ≥3 times and has
     // come up in the last 10 days. Tone is curious, not diagnostic.
+    // eslint-disable-next-line react-hooks/purity -- cooldown check reads wall-clock time by design; this memo only needs to be approximately current and isn't keyed on time (deps are dash/dismissed/surfaced/memoryFacts/user/t)
     const tenDaysAgo = Date.now() - 10 * DAY;
     const recurringFacts = memoryFacts.filter((f) => {
       if (!f?.subject) return false;

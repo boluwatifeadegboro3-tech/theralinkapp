@@ -14,6 +14,8 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { markDashboardPainted } from '@/lib/tourEvents';
+import { useWebMCP } from 'use-webmcp-tool';
+import { runWebMCPTool } from '@/lib/webmcp-telemetry';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
@@ -171,6 +173,35 @@ export default function Dashboard() {
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 
+  // Browser-local agent tools: read-only status plus a navigation into the
+  // check-in. They only expose what this screen already shows the signed-in
+  // person, and the normal UI works unchanged without WebMCP support.
+  useWebMCP({
+    name: 'read_today_status',
+    description: 'Read the dashboard status for today: whether a check-in was done, the current streak, and days since the last check-in.',
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool('read_today_status', () => {
+      if (dashboardLoading) return 'Dashboard is still loading; try again in a moment.';
+      const lines = [
+        todayCheckedIn ? 'Checked in today: yes' : 'Checked in today: not yet',
+        `Current streak: ${currentStreak} day${currentStreak === 1 ? '' : 's'}`,
+      ];
+      if (!todayCheckedIn && lastCheckInDaysAgo !== null) {
+        lines.push(`Days since last check-in: ${lastCheckInDaysAgo}`);
+      }
+      return lines.join('\n');
+    }),
+  });
+
+  useWebMCP({
+    name: 'open_check_in',
+    description: 'Open the check-in screen so the user can start their check-in.',
+    execute: () => runWebMCPTool('open_check_in', () => {
+      navigate('/check-in');
+      return 'Opened the check-in screen.';
+    }),
+  });
+
   // Daily reflection — personalised to what the user is facing right now
   const { reflection: dailyReflection, loading: reflectionLoading } = useDailyReflection();
 
@@ -281,23 +312,23 @@ export default function Dashboard() {
                         <YourPathTodayCard />
                       </div>
                     </PageErrorBoundary>
-                    <PageErrorBoundary>
-                      <div data-tour="checkin-quick">
-                        <QuickCheckInCard />
-                      </div>
-                    </PageErrorBoundary>
                   </div>
                 </div>
               </FadeInSection>
 
-              {/* RIGHT NOW — one unified "what's going on right now" picker.
-                  The crisis entry used to be a separate button floating
-                  above this whole page; it's now the first, larger tile
-                  inside this same grid instead of a fourth competing system. */}
+              {/* RIGHT NOW — practical therapeutic support leads; the quick
+                  check-in follows as a supporting signal, not the centrepiece. */}
               <FadeInSection index={1}>
-                <PageErrorBoundary>
-                  <RightNowSection />
-                </PageErrorBoundary>
+                <div className="space-y-3">
+                  <PageErrorBoundary>
+                    <RightNowSection />
+                  </PageErrorBoundary>
+                  <PageErrorBoundary>
+                    <div data-tour="checkin-quick">
+                      <QuickCheckInCard />
+                    </div>
+                  </PageErrorBoundary>
+                </div>
               </FadeInSection>
 
               {/* YOUR SUPPORT — everything about the therapist relationship
@@ -433,25 +464,40 @@ function YourSupportSection({ user }: { user: { id: string } | null | undefined 
 
   if (!user || (allReported && !anyVisible)) return null;
 
+  // Hoisted out of JSX so the lazy-ref-cache read/write in reporterFor (a
+  // React-documented pattern: https://react.dev/reference/react/useRef#avoiding-recreating-the-ref-contents)
+  // has a single-line call site the lint rule's suppression can target,
+  // instead of being buried inside 5 JSX attribute expressions.
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const sessionReporter = reporterFor('session');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const invitesReporter = reporterFor('invites');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const connectionsReporter = reporterFor('connections');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const nudgeReporter = reporterFor('nudge');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const therapistReporter = reporterFor('therapist');
+
   return (
     <div>
       <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
       <div className="space-y-3">
         <PageErrorBoundary>
-          <NextSessionPill className="w-full" onVisibilityChange={reporterFor('session')} />
+          <NextSessionPill className="w-full" onVisibilityChange={sessionReporter} />
         </PageErrorBoundary>
         {user && (
           <PageErrorBoundary>
-            <PendingInvitationsCard onVisibilityChange={reporterFor('invites')} />
-            <ConnectionsCard onVisibilityChange={reporterFor('connections')} />
+            <PendingInvitationsCard onVisibilityChange={invitesReporter} />
+            <ConnectionsCard onVisibilityChange={connectionsReporter} />
           </PageErrorBoundary>
         )}
         <PageErrorBoundary>
-          <TherapistNudgeCard onVisibilityChange={reporterFor('nudge')} />
+          <TherapistNudgeCard onVisibilityChange={nudgeReporter} />
         </PageErrorBoundary>
         <PageErrorBoundary>
           <div data-tour="my-therapist">
-            <MyTherapistCard onVisibilityChange={reporterFor('therapist')} />
+            <MyTherapistCard onVisibilityChange={therapistReporter} />
           </div>
         </PageErrorBoundary>
       </div>

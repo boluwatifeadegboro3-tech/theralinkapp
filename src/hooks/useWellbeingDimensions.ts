@@ -29,26 +29,30 @@ interface State {
 
 export function useWellbeingDimensions() {
   const { user } = useAuth();
+  const userId = user?.id;
   const [state, setState] = useState<State>({ data: [], loading: true, error: null });
 
   const load = useCallback(async () => {
-    if (!user?.id) {
+    if (!userId) {
       setState({ data: [], loading: false, error: null });
       return;
     }
     const { data, error } = await supabase
       .from("wellbeing_dimensions" as any)
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("last_updated_at", { ascending: false });
     if (error) {
       setState({ data: [], loading: false, error: error.message });
       return;
     }
     setState({ data: (data as any) ?? [], loading: false, error: null });
-  }, [user?.id]);
+  }, [userId]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside load run after its awaited Supabase call resolves, not synchronously in this effect
+    void load();
+  }, [load]);
 
   return { ...state, reload: load };
 }

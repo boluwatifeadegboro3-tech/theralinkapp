@@ -84,6 +84,7 @@ export default function SupportTickets() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     loadTickets();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
@@ -101,6 +102,7 @@ export default function SupportTickets() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     if (ticketId) loadThread();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ticketId, user]);

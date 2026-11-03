@@ -28,8 +28,10 @@ export function useDraftAutosave(
     try {
       const saved = window.localStorage.getItem(storageKey);
       if (saved && saved.length >= minLength && !value) {
+        /* eslint-disable react-hooks/set-state-in-effect -- one-time restore of caller-owned state from localStorage; value/setValue live outside this hook, so this can't become a lazy useState initializer here */
         setValue(saved);
         setRestored(true);
+        /* eslint-enable react-hooks/set-state-in-effect */
       }
     } catch {
       /* localStorage unavailable — silently ignore */

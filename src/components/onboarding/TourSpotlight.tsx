@@ -32,6 +32,7 @@ export function useSpotlightTarget(selector: string | undefined, active: boolean
 
   useEffect(() => {
     if (!active || !selector) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- this effect tracks live DOM layout (an external system) via rAF/scroll/resize; this is its early-exit guard, not render-derivable
       setRect(null);
       return;
     }

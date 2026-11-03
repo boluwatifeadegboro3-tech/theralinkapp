@@ -393,11 +393,11 @@
       "quickCheckInEyebrow": "BILAN RAPIDE",
       "quickCheckInQuestion": "Comment allez-vous en ce moment ?",
       "privacyNote": "Enregistré en privé. À vous de le garder, à vous de le partager si vous le choisissez.",
-      "faceRough": "Difficile",
-      "faceLow": "Bas",
-      "faceOkay": "Correct",
-      "faceGood": "Bien",
-      "faceGreat": "Très bien"
+      "faceRough": "Ça va vraiment mal",
+      "faceLow": "Difficile",
+      "faceOkay": "Ça va",
+      "faceGood": "Plutôt bien",
+      "faceGreat": "Bien"
     }
   },
   "existingClientsSection": {

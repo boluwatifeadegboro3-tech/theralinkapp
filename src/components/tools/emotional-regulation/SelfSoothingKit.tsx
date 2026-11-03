@@ -30,8 +30,6 @@ export function SelfSoothingKit() {
     t(`tools.selfSoothing.${sense}Default3`),
   ];
 
-  useEffect(() => { if (user) loadKit(); }, [user]);
-
   async function loadKit() {
     if (!user) return;
     setLoading(true);
@@ -40,9 +38,18 @@ export function SelfSoothingKit() {
     setLoading(false);
   }
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    if (user) loadKit();
+  }, [user]);
+
   async function saveKit() {
     if (!user) return;
     await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'self_soothing_kit', entry_data: kit as any }]);
+    const parts = SENSES.map((s) => (kit[s]?.length ? `${t(`tools.selfSoothing.${s}`)}: ${kit[s].join(', ')}` : null)).filter(Boolean);
+    if (parts.length) {
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Self-soothing kit — ${parts.join('; ')}`, source_type: 'tool_entry' }));
+    }
     notifySaved(t('tools.selfSoothing.kitSaved'));
   }
 

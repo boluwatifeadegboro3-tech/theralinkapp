@@ -127,6 +127,7 @@ export function SecurityHealthCard() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount + subscribing to the security:rechecked window event; setState calls inside runChecks run after its awaited calls resolve, not synchronously in this effect
     runChecks();
     const onChanged = () => runChecks();
     window.addEventListener('security:rechecked', onChanged);

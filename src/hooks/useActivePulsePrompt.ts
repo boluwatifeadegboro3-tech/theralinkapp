@@ -26,6 +26,7 @@ export function useActivePulsePrompt(): { prompt: PulsePrompt | null; refresh: (
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the prompt when the user signs out (external auth-state signal), not render-computable
     if (!user) { setPrompt(null); return; }
     let cancelled = false;
     (async () => {

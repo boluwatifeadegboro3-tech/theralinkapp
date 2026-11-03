@@ -57,7 +57,7 @@ export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
     }
     const message = lastError instanceof Error ? lastError.message : String(lastError);
     const isPageFetchFailure = /dynamically imported module|loading chunk|chunk load timed out|module script|importing a module script/i.test(message);
-    if (isPageFetchFailure && recoverStalePage()) {
+    if (isPageFetchFailure && recoverStalePage(message)) {
       // Keep the loading UI during navigation instead of flashing a crash.
       return new Promise<{ default: T }>(() => {});
     }

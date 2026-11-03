@@ -896,5 +896,187 @@
       "in_progress": "In corso",
       "resolved": "Risolto"
     }
+  },
+  "adminSectionGuide": {
+    "aboutThisSection": "Informazioni su questa sezione",
+    "whatThisShows": "Cosa mostra",
+    "whyItMatters": "Perché è importante",
+    "whatToDo": "Cosa fare",
+    "guides": {
+      "analytics": {
+        "what": "Iscrizioni, attività giornaliera, check-in, percorsi e cerchi nel periodo scelto.",
+        "why": "Mostra se le persone si iscrivono e tornano.",
+        "todo": "Confronta con il periodo precedente. Un calo dei check-in di solito significa che i promemoria o la prima settimana richiedono attenzione."
+      },
+      "funnel": {
+        "what": "Ogni passaggio dalla landing page all'iscrizione fino al completamento dell'onboarding, e quante persone abbandonano a ogni passaggio.",
+        "why": "Il calo maggiore indica dove i nuovi utenti si bloccano.",
+        "todo": "Correggi prima il passaggio con il calo maggiore."
+      },
+      "insights": {
+        "what": "Raggruppamenti anonimi: paesi, fasce d'età, motivi per cui le persone arrivano.",
+        "why": "Indica chi Theralink sta effettivamente servendo.",
+        "todo": "Usalo per decidere quali contenuti, lingue e numeri di crisi contano di più."
+      },
+      "users": {
+        "what": "Ogni account con ruolo, data di iscrizione e azioni (cambia ruolo, aggiungi un richiamo, elimina).",
+        "why": "È qui che gestisci le singole persone.",
+        "todo": "Cerca per nome o email. L'eliminazione rimuove tutti i dati in modo irreversibile."
+      },
+      "flags": {
+        "what": "Segnali di sicurezza sollevati dai check-in o da Thera (ad esempio parole di crisi o forti cali dell'umore).",
+        "why": "Sono gli elementi più urgenti della piattaforma.",
+        "todo": "Esamina ogni segnalazione irrisolta ogni giorno. Risolvila solo dopo aver mostrato risorse di crisi alla persona o dopo che il suo terapeuta ne è al corrente."
+      },
+      "moderators": {
+        "what": "Chi modera quali cerchi tra pari e percorsi.",
+        "why": "Ogni cerchio ha bisogno di un moderatore responsabile.",
+        "todo": "Assicurati che nessun cerchio attivo sia senza moderatore."
+      },
+      "agendas": {
+        "what": "I piani di sessione seguiti dai cerchi.",
+        "why": "Mantiene le sessioni dei cerchi strutturate e sicure.",
+        "todo": "Modifica solo se cambia l'argomento di un cerchio."
+      },
+      "circles": {
+        "what": "Tutti i cerchi tra pari con la loro agenda e il moderatore.",
+        "why": "Mostra quali gruppi sono attivi.",
+        "todo": "Assegna un'agenda e un moderatore a ogni nuovo cerchio."
+      },
+      "tracks": {
+        "what": "Programmi guidati e chi se ne occupa.",
+        "why": "I percorsi sono il principale apprendimento strutturato di Theralink.",
+        "todo": "Assegna un moderatore per rivedere contenuti e domande."
+      },
+      "applications": {
+        "what": "Ogni candidatura di terapeuta, con tutte le risposte dalle tappe 1 a 9 e la checklist \"Prima di approvare\".",
+        "why": "Solo i terapeuti verificati possono vedere i clienti.",
+        "todo": "Verifica la licenza nel registro ufficiale, controlla il documento d'identità, poi approva. L'approvazione resta bloccata finché i campi obbligatori non sono completati."
+      },
+      "marketplace": {
+        "what": "Terapeuti mostrati in \"Trova un terapeuta\".",
+        "why": "Ciò che i clienti vedono quando cercano.",
+        "todo": "Rimuovi un'inserzione (con un motivo visibile al terapeuta) se viola le regole; ripubblicala una volta corretta."
+      },
+      "verification": {
+        "what": "Terapeuti che chiedono la verifica delle proprie credenziali dopo l'approvazione.",
+        "why": "I badge verificati creano fiducia nei clienti.",
+        "todo": "Apri ogni documento e conferma che corrisponda al profilo."
+      },
+      "profilechanges": {
+        "what": "Modifiche che i terapeuti hanno apportato al proprio profilo pubblico e che richiedono un controllo.",
+        "why": "Impedisce la pubblicazione di affermazioni fuorvianti.",
+        "todo": "Approva o rifiuta ogni modifica."
+      },
+      "waitlist": {
+        "what": "Persone in attesa di un posto in un cerchio pieno.",
+        "why": "Mostra la domanda per nuovi cerchi.",
+        "todo": "Apri una nuova istanza (A, B, C) quando una lista d'attesa cresce."
+      },
+      "earlyaccess": {
+        "what": "Iscrizioni per funzionalità non ancora rilasciate.",
+        "why": "Misura l'interesse prima dello sviluppo.",
+        "todo": "Invita prima queste persone quando una funzionalità viene lanciata."
+      },
+      "feedback": {
+        "what": "Messaggi inviati dalla scheda Feedback, con la pagina in cui si trovavano.",
+        "why": "Parole dirette degli utenti su cosa è confuso o non funziona.",
+        "todo": "Leggi settimanalmente e correggi prima i reclami ripetuti."
+      },
+      "errors": {
+        "what": "Crash ed errori riscontrati dalle persone nell'app, con pagina e orario.",
+        "why": "Ognuno rappresenta qualcuno che ha visto una schermata di errore.",
+        "todo": "Correggi gli errori che si ripetono o che colpiscono molte persone."
+      },
+      "featureFlags": {
+        "what": "Interruttori per attivare o disattivare funzionalità senza una release.",
+        "why": "Permette di nascondere rapidamente qualcosa che non funziona.",
+        "todo": "Disattiva una funzionalità se causa errori, poi correggila."
+      },
+      "supportTickets": {
+        "what": "Richieste di assistenza da utenti e terapeuti.",
+        "why": "I ticket senza risposta fanno perdere fiducia.",
+        "todo": "Rispondi a ogni ticket aperto entro un giorno lavorativo."
+      }
+    },
+    "founderGuides": {
+      "overview": {
+        "what": "La linea di salute, un briefing IA, le iscrizioni di questa settimana rispetto alla precedente, gli account attivati, le coppie terapeuta-cliente attive e la provenienza delle iscrizioni.",
+        "why": "Risponde a colpo d'occhio a \"Theralink sta crescendo ed è utilizzato?\".",
+        "todo": "Osserva soprattutto le coppie attive e gli utenti attivi: mostrano un uso reale, non solo iscrizioni."
+      },
+      "people": {
+        "what": "Ogni terapeuta e cliente con data di iscrizione, ultima attività, frequenza d'uso di Theralink e cosa hanno fatto.",
+        "why": "Permette di individuare persone da ringraziare, aiutare o ricontattare.",
+        "todo": "Clicca su una riga per i dettagli. Contatta i terapeuti contrassegnati come \"Non ancora\" attivati. Esporta in CSV se necessario."
+      },
+      "engagement": {
+        "what": "Check-in, Moments, chat con Thera, digest aperti, coppie terapeuta-cliente, tassi di ritorno al giorno 7 e 30, persone a rischio di abbandono e principali aree di interesse.",
+        "why": "Mostra se le persone continuano a tornare tra una sessione e l'altra.",
+        "todo": "Contatta gli utenti a rischio e le coppie bloccate. Un basso ritorno al giorno 7 significa che la prima settimana necessita di lavoro."
+      },
+      "live": {
+        "what": "Chi è online in questo momento, analisi complete della piattaforma (crescita, benessere, IA, terapeuti, entrate, notifiche, utilizzo delle funzionalità) e il percorso di iscrizione di ogni persona.",
+        "why": "Il quadro completo di tutto ciò che accade su Theralink.",
+        "todo": "Usa i percorsi di iscrizione per vedere esattamente dove le singole persone si sono fermate."
+      }
+    }
+  },
+  "applicationReviewPanel": {
+    "beforeYouApprove": "Prima di approvare",
+    "allRequiredPresent": "Tutti gli elementi obbligatori sono presenti. Verifica comunque la licenza nel registro ufficiale.",
+    "missingRequired_one": "Manca {{count}} elemento obbligatorio. L'approvazione resta disattivata finché non viene aggiunto.",
+    "missingRequired_other": "Mancano {{count}} elementi obbligatori. L'approvazione resta disattivata finché non vengono aggiunti.",
+    "milestoneLabel": "Tappa {{number}} · {{title}}",
+    "required": "Obbligatorio",
+    "advised": "Consigliato",
+    "reviewAssistant": "Assistente di revisione",
+    "checkAgain": "Controlla di nuovo",
+    "checkThisApplication": "Controlla questa candidatura",
+    "couldNotReview": "L'assistente non è riuscito a esaminare questa candidatura.",
+    "recommendation": {
+      "approve": "Suggerisce di approvare",
+      "request_changes": "Suggerisce di chiedere modifiche",
+      "decline": "Suggerisce di rifiutare"
+    },
+    "concerns": "Dubbi",
+    "looksGood": "Sembra a posto",
+    "askTheApplicant": "Chiedi al candidato",
+    "suggestionOnly": "Questo è solo un suggerimento. La decisione finale spetta a te.",
+    "stillMissing_one": "Manca ancora {{count}} elemento obbligatorio, quindi l'assistente suggerirà modifiche invece dell'approvazione.",
+    "stillMissing_other": "Mancano ancora {{count}} elementi obbligatori, quindi l'assistente suggerirà modifiche invece dell'approvazione."
+  },
+  "intakePipelineCard": {
+    "title": "Pipeline di accettazione clienti",
+    "subtitle": "Dall'invito del terapeuta, al modulo di accettazione, fino a una richiesta che il terapeuta esamina.",
+    "loadError": "Impossibile caricare questi numeri. Aggiorna per riprovare.",
+    "clientsInvited": "Clienti invitati",
+    "clientsInvitedNote": "{{pending}} in attesa · {{accepted}} entrati",
+    "intakeStarted": "Accettazione iniziata",
+    "intakeStartedNote": "{{count}} inviate",
+    "requestsPending": "Richieste in attesa",
+    "oldestWaiting_one": "La più vecchia attende da {{count}} giorno",
+    "oldestWaiting_other": "La più vecchia attende da {{count}} giorni",
+    "acceptedSoFar": "{{count}} accettate finora"
+  },
+  "marketplaceTab": {
+    "title": "Inserzioni in \"Trova un terapeuta\"",
+    "subtitle": "Rimuovi un terapeuta dall'elenco pubblico. Il suo account, i clienti e i dati restano intatti; smette solo di apparire ai nuovi clienti.",
+    "searchPlaceholder": "Cerca per nome o email",
+    "loadErrorTitle": "Impossibile caricare i terapeuti",
+    "updateErrorTitle": "Impossibile aggiornare l'inserzione",
+    "backOnListing": "Di nuovo su \"Trova un terapeuta\"",
+    "removedFromListing": "Rimosso da \"Trova un terapeuta\"",
+    "noListedTherapists": "Nessun terapeuta elencato.",
+    "unnamedTherapist": "Terapeuta senza nome",
+    "listed": "Elencato",
+    "removed": "Rimosso",
+    "removeButton": "Rimuovi",
+    "relistButton": "Ripubblica",
+    "removeDialogTitle": "Rimuovere da \"Trova un terapeuta\"?",
+    "removeDialogDescription": "Non apparirà più ai nuovi clienti. Le connessioni esistenti continueranno a funzionare. Il motivo viene mostrato al terapeuta nelle sue impostazioni.",
+    "reasonPlaceholder": "Motivo (facoltativo)",
+    "cancel": "Annulla",
+    "removeConfirm": "Rimuovi"
   }
 }

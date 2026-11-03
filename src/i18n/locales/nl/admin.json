@@ -896,5 +896,187 @@
       "in_progress": "In behandeling",
       "resolved": "Opgelost"
     }
+  },
+  "adminSectionGuide": {
+    "aboutThisSection": "Over dit onderdeel",
+    "whatThisShows": "Wat dit laat zien",
+    "whyItMatters": "Waarom dit belangrijk is",
+    "whatToDo": "Wat te doen",
+    "guides": {
+      "analytics": {
+        "what": "Aanmeldingen, dagelijkse activiteit, check-ins, trajecten en kringen over de gekozen periode.",
+        "why": "Laat zien of mensen zich aanmelden en terugkomen.",
+        "todo": "Vergelijk met de vorige periode. Een daling in check-ins betekent meestal dat herinneringen of de eerste week aandacht nodig hebben."
+      },
+      "funnel": {
+        "what": "Elke stap van landingspagina naar aanmelding tot het afronden van onboarding, en hoeveel mensen bij elke stap afhaken.",
+        "why": "De grootste uitval laat zien waar nieuwe mensen vastlopen.",
+        "todo": "Los eerst de stap met de grootste uitval op."
+      },
+      "insights": {
+        "what": "Anonieme groeperingen: landen, leeftijdsgroepen, waarom mensen komen.",
+        "why": "Laat zien wie Theralink daadwerkelijk bedient.",
+        "todo": "Gebruik dit om te bepalen welke content, talen en crisisnummers het belangrijkst zijn."
+      },
+      "users": {
+        "what": "Elk account met rol, aanmelddatum en acties (rol wijzigen, waarschuwing toevoegen, verwijderen).",
+        "why": "Hier beheer je individuele mensen.",
+        "todo": "Zoek op naam of e-mail. Verwijderen wist alle gegevens onomkeerbaar."
+      },
+      "flags": {
+        "what": "Veiligheidssignalen vanuit check-ins of Thera (bijvoorbeeld crisiswoorden of scherpe stemmingsdalingen).",
+        "why": "Dit zijn de meest urgente items op het platform.",
+        "todo": "Bekijk dagelijks elke onopgeloste melding. Los pas op nadat de persoon crisisbronnen is getoond of de therapeut op de hoogte is."
+      },
+      "moderators": {
+        "what": "Wie welke peer-kringen en trajecten modereert.",
+        "why": "Elke kring heeft een verantwoordelijke moderator nodig.",
+        "todo": "Zorg dat geen enkele actieve kring zonder moderator zit."
+      },
+      "agendas": {
+        "what": "De sessieplannen die kringen volgen.",
+        "why": "Houdt kringsessies gestructureerd en veilig.",
+        "todo": "Alleen bewerken als een kringonderwerp verandert."
+      },
+      "circles": {
+        "what": "Alle peer-kringen met hun agenda en moderator.",
+        "why": "Laat zien welke groepen actief zijn.",
+        "todo": "Wijs elke nieuwe kring een agenda en moderator toe."
+      },
+      "tracks": {
+        "what": "Begeleide programma's en wie ervoor zorgt.",
+        "why": "Trajecten zijn het belangrijkste gestructureerde leren in Theralink.",
+        "todo": "Wijs een moderator toe om inhoud en vragen te beoordelen."
+      },
+      "applications": {
+        "what": "Elke therapeutaanvraag, met alle antwoorden van mijlpalen 1 t/m 9 en de checklist \"Voor je goedkeurt\".",
+        "why": "Alleen geverifieerde therapeuten mogen cliënten zien.",
+        "todo": "Controleer de licentie in het officiële register, vergelijk de ID, keur dan goed. Goedkeuring blijft vergrendeld totdat verplichte velden zijn ingevuld."
+      },
+      "marketplace": {
+        "what": "Therapeuten die worden getoond bij \"Vind een therapeut\".",
+        "why": "Wat cliënten zien als ze zoeken.",
+        "todo": "Verwijder een vermelding (met een reden die de therapeut ziet) als deze de regels overtreedt; herplaats zodra het is opgelost."
+      },
+      "verification": {
+        "what": "Therapeuten die om verificatie van hun kwalificaties vragen na goedkeuring.",
+        "why": "Geverifieerde badges bouwen vertrouwen op bij cliënten.",
+        "todo": "Open elk document en bevestig dat het overeenkomt met het profiel."
+      },
+      "profilechanges": {
+        "what": "Wijzigingen die therapeuten aan hun openbare profiel hebben aangebracht en die een controle nodig hebben.",
+        "why": "Voorkomt dat misleidende claims live gaan.",
+        "todo": "Keur elke wijziging goed of af."
+      },
+      "waitlist": {
+        "what": "Mensen die wachten op een plek in een volle kring.",
+        "why": "Laat de vraag naar nieuwe kringen zien.",
+        "todo": "Open een nieuwe instantie (A, B, C) wanneer een wachtlijst groeit."
+      },
+      "earlyaccess": {
+        "what": "Aanmeldingen voor nog niet uitgebrachte functies.",
+        "why": "Meet interesse voordat er wordt gebouwd.",
+        "todo": "Nodig deze mensen als eerste uit wanneer een functie lanceert."
+      },
+      "feedback": {
+        "what": "Berichten die mensen via de feedbackkaart stuurden, met de pagina waarop ze waren.",
+        "why": "Directe woorden van gebruikers over wat verwarrend is of niet werkt.",
+        "todo": "Lees wekelijks en los eerst terugkerende klachten op."
+      },
+      "errors": {
+        "what": "Crashes en fouten die mensen in de app tegenkomen, met pagina en tijd.",
+        "why": "Elke fout is iemand die een foutscherm zag.",
+        "todo": "Los fouten op die zich herhalen of veel mensen treffen."
+      },
+      "featureFlags": {
+        "what": "Schakelaars om functies aan of uit te zetten zonder release.",
+        "why": "Hiermee kun je iets kapots snel verbergen.",
+        "todo": "Zet een functie uit als deze fouten veroorzaakt en los het daarna op."
+      },
+      "supportTickets": {
+        "what": "Ondersteuningsverzoeken van gebruikers en therapeuten.",
+        "why": "Onbeantwoorde tickets verliezen vertrouwen.",
+        "todo": "Beantwoord elk open ticket binnen één werkdag."
+      }
+    },
+    "founderGuides": {
+      "overview": {
+        "what": "De gezondheidslijn, een AI-briefing, aanmeldingen deze week versus vorige week, geactiveerde accounts, actieve therapeut-cliëntparen en waar aanmeldingen vandaan kwamen.",
+        "why": "Beantwoordt in één oogopslag \"groeit Theralink en wordt het gebruikt?\".",
+        "todo": "Let vooral op actieve paren en actieve gebruikers: die laten echt gebruik zien, niet alleen aanmeldingen."
+      },
+      "people": {
+        "what": "Elke therapeut en cliënt met aanmelddatum, laatste activiteit, hoe vaak ze Theralink gebruiken en wat ze hebben gedaan.",
+        "why": "Hiermee kun je individuen vinden om te bedanken, helpen of op te volgen.",
+        "todo": "Klik op een rij voor details. Neem contact op met therapeuten die \"Nog niet\" geactiveerd zijn. Exporteer naar CSV indien nodig."
+      },
+      "engagement": {
+        "what": "Check-ins, Moments, Thera-chats, geopende digests, therapeut-cliëntparen, terugkeerpercentages op dag 7 en 30, mensen die risico lopen te vertrekken en belangrijkste focusgebieden.",
+        "why": "Laat zien of mensen tussen sessies blijven terugkomen.",
+        "todo": "Benader risicovolle gebruikers en vastgelopen paren. Een laag terugkeerpercentage op dag 7 betekent dat de eerste week werk nodig heeft."
+      },
+      "live": {
+        "what": "Wie er nu online is, volledige platformanalyses (groei, welzijn, AI, therapeuten, omzet, meldingen, functiegebruik) en de aanmeldreis van elke persoon.",
+        "why": "Het complete beeld van alles wat er in Theralink gebeurt.",
+        "todo": "Gebruik aanmeldreizen om precies te zien waar individuen zijn gestopt."
+      }
+    }
+  },
+  "applicationReviewPanel": {
+    "beforeYouApprove": "Voordat je goedkeurt",
+    "allRequiredPresent": "Alle verplichte items zijn aanwezig. Controleer toch de licentie in het officiële register.",
+    "missingRequired_one": "{{count}} verplicht item ontbreekt. Goedkeuren blijft uit totdat het is toegevoegd.",
+    "missingRequired_other": "{{count}} verplichte items ontbreken. Goedkeuren blijft uit totdat ze zijn toegevoegd.",
+    "milestoneLabel": "Mijlpaal {{number}} · {{title}}",
+    "required": "Verplicht",
+    "advised": "Aanbevolen",
+    "reviewAssistant": "Beoordelingsassistent",
+    "checkAgain": "Opnieuw controleren",
+    "checkThisApplication": "Deze aanvraag controleren",
+    "couldNotReview": "De assistent kon deze aanvraag niet beoordelen.",
+    "recommendation": {
+      "approve": "Adviseert goedkeuring",
+      "request_changes": "Adviseert wijzigingen aan te vragen",
+      "decline": "Adviseert afwijzing"
+    },
+    "concerns": "Zorgen",
+    "looksGood": "Ziet er goed uit",
+    "askTheApplicant": "Vraag het de aanvrager",
+    "suggestionOnly": "Dit is slechts een suggestie. Jij neemt de uiteindelijke beslissing.",
+    "stillMissing_one": "{{count}} verplicht item ontbreekt nog, dus de assistent zal wijzigingen voorstellen in plaats van goedkeuring.",
+    "stillMissing_other": "{{count}} verplichte items ontbreken nog, dus de assistent zal wijzigingen voorstellen in plaats van goedkeuring."
+  },
+  "intakePipelineCard": {
+    "title": "Intakepijplijn cliënten",
+    "subtitle": "Van therapeutuitnodiging, via het intakeformulier, tot een aanvraag die de therapeut beoordeelt.",
+    "loadError": "Deze cijfers konden niet worden geladen. Vernieuw om het opnieuw te proberen.",
+    "clientsInvited": "Uitgenodigde cliënten",
+    "clientsInvitedNote": "{{pending}} wachtend · {{accepted}} aangesloten",
+    "intakeStarted": "Intake gestart",
+    "intakeStartedNote": "{{count}} ingediend",
+    "requestsPending": "Aanvragen in behandeling",
+    "oldestWaiting_one": "Oudste wacht al {{count}} dag",
+    "oldestWaiting_other": "Oudste wacht al {{count}} dagen",
+    "acceptedSoFar": "{{count}} tot nu toe geaccepteerd"
+  },
+  "marketplaceTab": {
+    "title": "Vermeldingen bij \"Vind een therapeut\"",
+    "subtitle": "Verwijder een therapeut uit de openbare gids. Account, cliënten en gegevens blijven ongemoeid; de therapeut verschijnt alleen niet meer voor nieuwe cliënten.",
+    "searchPlaceholder": "Zoek op naam of e-mail",
+    "loadErrorTitle": "Therapeuten konden niet worden geladen",
+    "updateErrorTitle": "Vermelding kon niet worden bijgewerkt",
+    "backOnListing": "Weer zichtbaar bij \"Vind een therapeut\"",
+    "removedFromListing": "Verwijderd van \"Vind een therapeut\"",
+    "noListedTherapists": "Geen vermelde therapeuten.",
+    "unnamedTherapist": "Naamloze therapeut",
+    "listed": "Vermeld",
+    "removed": "Verwijderd",
+    "removeButton": "Verwijderen",
+    "relistButton": "Opnieuw vermelden",
+    "removeDialogTitle": "Verwijderen uit \"Vind een therapeut\"?",
+    "removeDialogDescription": "De therapeut verschijnt niet meer voor nieuwe cliënten. Bestaande verbindingen blijven werken. De reden wordt aan de therapeut getoond in diens instellingen.",
+    "reasonPlaceholder": "Reden (optioneel)",
+    "cancel": "Annuleren",
+    "removeConfirm": "Verwijderen"
   }
 }

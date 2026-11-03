@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
-export interface RealLifeItem { label: string; sentence: string; quote?: string; noticed?: string; mentions: number; dates: string[]; kind: 'life' | 'theralink' }
+export interface RealLifeSource { date: string; type: string; id: string }
+export interface RealLifeItem { label: string; sentence: string; quote?: string; noticed?: string; mentions: number; dates: string[]; kind: 'life' | 'theralink'; sources?: RealLifeSource[] }
 export interface RealLifeMonth { story: string; themes: string[]; steadierDays: string; harderDays: string; helpedMost: string[]; toCarryForward: string }
 export interface RealLifeInsights { patterns: RealLifeItem[]; goingWell: RealLifeItem[]; changing: RealLifeItem[]; helps: RealLifeItem[]; month?: RealLifeMonth }
 

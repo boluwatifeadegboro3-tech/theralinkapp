@@ -15,6 +15,7 @@ export function useCrisisCountry() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reading localStorage, an external system, not derivable during render
       if (stored) setCountryState(stored.toUpperCase());
     } catch {
       /* storage unavailable — fall back to asking every time */

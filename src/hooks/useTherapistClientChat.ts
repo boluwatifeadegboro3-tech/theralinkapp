@@ -162,6 +162,7 @@ export function useTherapistClientChat({ therapistClientId, viewerRole = 'client
   useEffect(() => {
     if (!therapistClientId) return;
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     fetchMessages();
 
     const channel = supabase
