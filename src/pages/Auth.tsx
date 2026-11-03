@@ -237,7 +237,7 @@ export default function Auth() {
     } catch (error) {
       if (error instanceof z.ZodError) {
         const fieldErrors: { email?: string; password?: string; confirmPassword?: string } = {};
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           if (err.path[0] === 'email') fieldErrors.email = t('errors.invalidEmail');
           if (err.path[0] === 'password') fieldErrors.password = t('errors.passwordTooShort');
           if (err.path[0] === 'confirmPassword') fieldErrors.confirmPassword = t('errors.passwordsMismatch');
