@@ -120,6 +120,13 @@
       "when": 1793644518990,
       "tag": "0016_org_wellbeing_trend",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793706372552,
+      "tag": "0017_org_department_wellbeing",
+      "breakpoints": true
     }
   ]
 }

@@ -7686,6 +7686,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      org_department_wellbeing: {
+        Args: { p_org_id: string }
+        Returns: {
+          active_members: number
+          avg_mood: number
+          avg_stress: number
+          department_id: string
+          members: number
+        }[]
+      }
       org_wellbeing_trend: {
         Args: { p_org_id: string; p_weeks?: number }
         Returns: {
