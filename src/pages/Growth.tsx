@@ -313,9 +313,9 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
             ['Harder days', String(hard)],
             ['Sessions', String(sessionDates.length)],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-lg bg-muted/40 px-3 py-2.5">
+            <div key={label} className="rounded-xl bg-muted/40 px-3 py-3">
               <div className="text-[11px] text-muted-foreground">{label}</div>
-              <div className="mt-0.5 text-base font-semibold tabular-nums text-foreground">{value}</div>
+              <div className="mt-0.5 font-display text-xl tabular-nums text-foreground">{value}</div>
             </div>
           ));
         })()}
