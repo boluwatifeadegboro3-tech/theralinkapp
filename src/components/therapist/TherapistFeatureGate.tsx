@@ -55,6 +55,7 @@ export function TherapistFeatureGate({
   const [grantChecked, setGrantChecked] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- bails out of the grant-check lifecycle when there's no user; grantChecked tracks that lifecycle, not a value derivable from props during render
     if (!user) { setGrantChecked(true); return; }
     supabase
       .from('user_feature_grants')

@@ -77,6 +77,7 @@ export default function EmergencyCalm() {
   const startParam = searchParams.get('start');
   useEffect(() => {
     if (startParam === 'breathing' || startParam === 'grounding' || startParam === 'body-scan') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs component state to the URL query param (an external system), not render-computable
       setSelectedSequence(startParam);
       setCurrentStep(0);
       setIsPlaying(true);
@@ -95,6 +96,7 @@ export default function EmergencyCalm() {
   const sequenceLength = sequence?.length ?? 0;
   useEffect(() => {
     if (!isPlaying || !stepDuration) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronizes the countdown with a new setInterval (an external timer system), not render-computable
     setTimeRemaining(stepDuration);
     let remaining = stepDuration;
     const stepTimer = setInterval(() => {

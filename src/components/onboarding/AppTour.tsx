@@ -105,7 +105,9 @@ export function AppTour() {
   const awaitingResumeAtRef = useRef<number | null>(null);
 
   const pathRef = useRef(location.pathname);
-  pathRef.current = location.pathname;
+  useEffect(() => {
+    pathRef.current = location.pathname;
+  }, [location.pathname]);
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
 
@@ -368,6 +370,7 @@ export function AppTour() {
       const isStale = !saved.savedAt || Date.now() - saved.savedAt > RESUME_WINDOW_MS;
       sessionStorage.removeItem(TOUR_RESUME_KEY);
       if (isStale) return;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resumes the tour from sessionStorage; profile/location are async-resolved and this effect's own deps array gates when it re-runs, so it can't be a lazy state initializer
       if (typeof saved.step === 'number') setStep(Math.max(0, Math.min(saved.step, steps.length - 1)));
       setVisible(true);
     } catch { /* storage unavailable */ }
@@ -512,6 +515,7 @@ export function AppTour() {
     if (userRole == null) return;
     const params = new URLSearchParams(location.search);
     if (params.get('tour') !== '1') return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- responds to a `?tour=1` URL param (an external signal, not a prop) and also strips it from the URL via navigate() below; can't be computed during render
     setStep(0);
     setVisible(true);
     params.delete('tour');

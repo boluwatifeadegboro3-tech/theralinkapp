@@ -52,6 +52,7 @@ export function SubscriptionSuccessModal() {
   useEffect(() => {
     const subscriptionStatus = searchParams.get('subscription');
     if (subscriptionStatus === 'success') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing with the URL's query params, an external store, not derivable from render
       setIsOpen(true);
       triggerConfetti();
       // Clean up URL

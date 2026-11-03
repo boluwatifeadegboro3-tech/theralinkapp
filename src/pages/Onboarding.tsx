@@ -146,6 +146,7 @@ export default function Onboarding() {
     draftRestoredRef.current = true;
     const draft = readOnboardingDraft(user.id);
     if (!draft) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from an external store (localStorage draft) on mount, not derivable from render
     if (typeof draft.step === 'number' && draft.step >= 1 && draft.step <= TOTAL) setStep(draft.step);
     if (typeof draft.firstName === 'string') setFirstName(draft.firstName);
     if (draft.hasTherapist === 'yes' || draft.hasTherapist === 'no') setHasTherapist(draft.hasTherapist);

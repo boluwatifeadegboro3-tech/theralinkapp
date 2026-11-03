@@ -44,6 +44,7 @@ export default function JournalNewEntry() {
   useEffect(() => {
     const promptParam = searchParams.get('prompt');
     const titleParam = searchParams.get('title');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing title/body from the ?title=/?prompt= URL params; external-source sync, not derivable during render
     if (titleParam && !title.trim()) setTitle(titleParam);
     if (promptParam && !body.trim()) {
       setBody(`${promptParam}\n\n`);

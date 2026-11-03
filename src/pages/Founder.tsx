@@ -295,6 +295,7 @@ export default function Founder() {
       document.head.appendChild(meta);
     }
     meta.setAttribute("content", "noindex,nofollow");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
     fetchData();
     const t = setTimeout(() => setMounted(true), 50);
     return () => clearTimeout(t);

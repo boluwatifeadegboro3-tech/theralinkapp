@@ -68,7 +68,7 @@ export function FocusBlockScheduler() {
   const [completed, setCompleted] = useState('');
   const [saving, setSaving] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const startTimeRef = useRef<number>(selectedDuration);
+  const [startTime, setStartTime] = useState<number>(selectedDuration);
 
   useEffect(() => {
     if (running && timeLeft > 0) {
@@ -85,7 +85,7 @@ export function FocusBlockScheduler() {
 
   const startBlock = () => {
     setTimeLeft(selectedDuration);
-    startTimeRef.current = selectedDuration;
+    setStartTime(selectedDuration);
     setElapsed(0);
     setDistractions([]);
     setRunning(true);
@@ -143,7 +143,7 @@ export function FocusBlockScheduler() {
     }
   };
 
-  const pct = phase === 'running' ? (startTimeRef.current - timeLeft) / startTimeRef.current : 0;
+  const pct = phase === 'running' ? (startTime - timeLeft) / startTime : 0;
 
   if (phase === 'done') {
     return (

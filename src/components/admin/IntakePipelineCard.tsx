@@ -27,6 +27,7 @@ export function IntakePipelineCard() {
   }, []);
 
   const oldestDays = stats?.requests_oldest_pending
+    // eslint-disable-next-line react-hooks/purity -- display-only "days ago" calc; correctly varies with wall-clock time across renders, never used as a memoization/dependency key
     ? Math.floor((Date.now() - new Date(stats.requests_oldest_pending).getTime()) / 86_400_000)
     : null;
 

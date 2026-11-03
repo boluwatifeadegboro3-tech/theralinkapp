@@ -68,11 +68,6 @@ export function useOfflineSync() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
 
-  // Check for pending items
-  useEffect(() => {
-    checkPendingItems();
-  }, []);
-
   const checkPendingItems = async () => {
     try {
       const pending = await getPendingCheckIns();
@@ -81,6 +76,12 @@ export function useOfflineSync() {
       console.error('Failed to check pending items:', err);
     }
   };
+
+  // Check for pending items
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside checkPendingItems run after its awaited call resolves, not synchronously in this effect
+    checkPendingItems();
+  }, []);
 
   // Sync pending data when online
   const syncPendingData = useCallback(async () => {

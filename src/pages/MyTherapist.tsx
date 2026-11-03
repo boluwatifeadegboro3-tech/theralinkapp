@@ -137,6 +137,7 @@ export default function MyTherapist() {
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/immutability -- async fetch-on-mount (setState runs after the awaited calls resolve); fetchConnection is a ~140-line function declared below, only ever invoked after mount, by which point it's assigned
     fetchConnection();
 
     const channel = supabase

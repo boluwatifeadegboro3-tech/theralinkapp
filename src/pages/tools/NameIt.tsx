@@ -57,6 +57,7 @@ export default function NameIt() {
 
   useEffect(() => {
     if (!word || done) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the countdown before starting the setInterval subscription managed by this same effect
     setRemaining(PAUSE_SECONDS);
     tickRef.current = window.setInterval(() => {
       setRemaining((s) => {

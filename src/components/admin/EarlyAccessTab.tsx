@@ -47,7 +47,10 @@ export function EarlyAccessTab() {
     setLoading(false);
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside load run after its awaited Supabase call resolves, not synchronously in this effect
+    load();
+  }, []);
 
   const markNotified = async (id: string, value: boolean) => {
     const { error } = await supabase

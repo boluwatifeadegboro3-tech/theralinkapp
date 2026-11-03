@@ -30,6 +30,7 @@ export function EmergencyRegulationButton({ variant = 'floating' }: EmergencyReg
       resetIdleTimer();
     };
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- priming the idle-pulse timer before attaching the scroll listener below; part of subscribing to the window scroll external system
     resetIdleTimer();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {

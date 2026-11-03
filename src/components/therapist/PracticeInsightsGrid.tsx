@@ -15,6 +15,7 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
   const insights = useMemo(() => {
     const missedCheckIns = clients.filter(c => {
       if (!c.lastCheckIn) return true;
+      // eslint-disable-next-line react-hooks/purity -- reads wall-clock time to bucket "missed check-in" at >=3 days; a millisecond of drift across a concurrent double-render never changes the bucket
       const days = Math.floor((Date.now() - new Date(c.lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24));
       return days >= 3;
     }).length;
@@ -25,6 +26,7 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
       ...clients.filter(c => c.moodTrend === 'down').map(c => c.id),
       ...clients.filter(c => {
         if (!c.lastCheckIn) return true;
+        // eslint-disable-next-line react-hooks/purity -- same wall-clock bucketing as missedCheckIns above
         return Math.floor((Date.now() - new Date(c.lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24)) >= 3;
       }).map(c => c.id),
     ]).size;

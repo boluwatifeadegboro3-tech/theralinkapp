@@ -38,7 +38,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   const [phase, setPhase] = useState<SpiralV2Phase | 'limit' | 'followup'>('interrupt');
   const [canClose, setCanClose] = useState(false);
   const sessionRef = useRef<SpiralSessionData>({
-    startedAt: Date.now(),
+    startedAt: 0,
     situationType: null,
     customSituation: null,
     thoughtDump: null,
@@ -59,6 +59,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     if (open) {
       const canUse = checkCanUse('spiral');
       if (!canUse) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- opening the modal also has to call incrementUsage, a one-time side effect; this can't be derived during render
         setPhase('limit');
         setCanClose(true);
         return;
@@ -298,6 +299,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
           )}
 
           <div className={`flex-1 min-h-0 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8 overscroll-contain'}`} style={phase !== 'ai-analysis' ? { WebkitOverflowScrolling: 'touch' } : undefined}>
+            {/* eslint-disable-next-line react-hooks/refs -- sessionRef is a deliberate non-reactive accumulator, written in handlers alongside setPhase (which is what triggers this render) and read here right after; never stale */}
             {renderPhase()}
           </div>
         </div>

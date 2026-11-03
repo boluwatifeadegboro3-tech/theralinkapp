@@ -73,6 +73,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     load();
     const channel = supabase
       .channel(`therapist-sessions-${user.id}-${channelId()}`)
@@ -114,6 +115,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
   // Land on a tab that actually has something in it.
   useEffect(() => {
     if (loading || touched) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time tab auto-selection once data has loaded, gated by `touched` (user interaction state, not computable during render)
     if (buckets.today.length === 0 && buckets.upcoming.length > 0) setTab('upcoming');
     else if (buckets.today.length === 0 && buckets.upcoming.length === 0 && buckets.past.length > 0)
       setTab('past');

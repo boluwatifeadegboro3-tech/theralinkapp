@@ -53,6 +53,7 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
 
   useEffect(() => {
     if (!open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets independent form state when the dialog closes; not derivable from `open` during render since the fields must stay editable while open
       setName('');
       setEmail('');
       setNote('');

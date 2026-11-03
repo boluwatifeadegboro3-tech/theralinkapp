@@ -87,6 +87,7 @@ export function PendingInvitationsCard({
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside load run after its awaited calls resolve, not synchronously in this effect
     load();
     let t: any;
     const debounced = () => { clearTimeout(t); t = setTimeout(load, 250); };

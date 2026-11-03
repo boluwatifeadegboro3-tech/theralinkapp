@@ -65,6 +65,7 @@ export function useFocusAreas(): FocusAreasState {
   const [updatedAt, setUpdatedAt] = useState<string | null>(cached?.updatedAt ?? null);
   const [loading, setLoading] = useState(!cached);
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deliberately depends on user?.id, not the whole user object, to avoid recreating load when the user reference churns without id changing; the body only ever reads user.id
   const load = useCallback(async () => {
     if (!user?.id) {
       setIds([]);
@@ -112,6 +113,7 @@ export function useFocusAreas(): FocusAreasState {
   }, [user?.id]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     load();
   }, [load]);
 

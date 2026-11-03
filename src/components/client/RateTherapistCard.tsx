@@ -42,7 +42,10 @@ export function RateTherapistCard({ therapistUserId, therapistName }: RateTherap
     }
   }, [user, therapistUserId]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    void load();
+  }, [load]);
 
   const save = async () => {
     if (!user || rating < 1) return;

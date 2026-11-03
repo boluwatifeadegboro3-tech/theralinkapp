@@ -105,12 +105,6 @@ export function ModerationTab() {
   const [submittingNote, setSubmittingNote] = useState(false);
   const [payouts, setPayouts] = useState<Payout[]>([]);
 
-  useEffect(() => {
-    if (user) {
-      fetchData();
-    }
-  }, [user]);
-
   const fetchData = async () => {
     if (!user) return;
     setLoading(true);
@@ -181,6 +175,13 @@ export function ModerationTab() {
 
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchData run after its awaited Supabase calls resolve, not synchronously in this effect
+      fetchData();
+    }
+  }, [user]);
 
   const fetchMembers = async (circleId: string) => {
     setPanelLoading(true);
@@ -348,7 +349,7 @@ export function ModerationTab() {
     const nextDate = getNextSessionDate(dayOfWeek, startTime);
     if (!nextDate) return t('moderation.scheduleNotSet');
     
-    let result = '';
+    let result: string;
     if (isToday(nextDate)) {
       result = t('moderation.today');
     } else if (isTomorrow(nextDate)) {

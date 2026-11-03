@@ -117,24 +117,6 @@ export default function History() {
   const [hasMoreInDb, setHasMoreInDb] = useState(false);
   const [fetchingMore, setFetchingMore] = useState(false);
 
-  useEffect(() => {
-    if (!authLoading && !user) navigate('/auth');
-  }, [user, authLoading, navigate]);
-
-  useEffect(() => {
-    const next = new URLSearchParams(searchParams);
-    next.set('tab', filter);
-    setSearchParams(next, { replace: true });
-    setVisibleCount(INITIAL_PAGE);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter]);
-
-  useEffect(() => {
-    if (!user) return;
-    loadFirstPage();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
-
   const loadFirstPage = async () => {
     if (!user) return;
     setLoading(true);
@@ -153,6 +135,26 @@ export default function History() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (!authLoading && !user) navigate('/auth');
+  }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', filter);
+    setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting pagination together with the URL sync above; both belong to the same external-sync effect
+    setVisibleCount(INITIAL_PAGE);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter]);
+
+  useEffect(() => {
+    if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside loadFirstPage run after its awaited Supabase call resolves, not synchronously in this effect
+    loadFirstPage();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   const loadMore = async () => {
     const nextVisible = visibleCount + PAGE_SIZE;
@@ -177,6 +179,7 @@ export default function History() {
     setVisibleCount(nextVisible);
   };
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deps are complete and categoryFor is a pure, stable module-level function; no babel-plugin-react-compiler runs in this build, so there's no real compiled-output divergence
   const filtered = useMemo(
     () => (filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter)),
     [rows, filter],

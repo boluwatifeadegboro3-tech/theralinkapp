@@ -35,6 +35,7 @@ export function usePushPreferences() {
   useEffect(() => {
     let cancelled = false;
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- stops the loading spinner when there's no signed-in user to fetch for, not render-computable
       setLoading(false);
       return;
     }

@@ -40,6 +40,7 @@ export function SkillPracticeModal({
   // Reset state when modal opens/closes
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets local practice state when the modal opens/closes (external open/close signal), not render-computable
       setStep('intro');
       setIsTimerRunning(false);
       setElapsedSeconds(0);

@@ -519,6 +519,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
   // A fresh plan resets the "come back tomorrow" gate so it can be shown again.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restingUntilTomorrow is independently settable elsewhere (the "come back tomorrow" gate); this resets it when a fresh plan appears, not derivable purely from allDone during render
     if (!allDone) setRestingUntilTomorrow(false);
   }, [allDone]);
 

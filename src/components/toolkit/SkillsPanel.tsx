@@ -37,6 +37,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const [search, setSearch] = useState(initialSearch);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- seeds editable search state from a prop whenever it changes; search is otherwise freely user-edited, not purely derivable
     if (initialSearch) setSearch(initialSearch);
   }, [initialSearch]);
   const [category, setCategory] = useState<string>('all');
@@ -49,6 +50,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
     if (!openSkillId) return;
     const match = skills.find((skill) => skill.id === openSkillId);
     if (!match) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to skills arriving asynchronously elsewhere, not a simple render-derivable value
     setSelectedSkill(match);
     setIsModalOpen(true);
     onOpened?.();

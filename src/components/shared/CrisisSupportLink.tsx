@@ -31,6 +31,7 @@ export function CrisisSupportLink({ label, className = '', openSignal }: Props) 
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- opening this dialog in response to an external openSignal trigger; open is also user-toggled via the Dialog's own onOpenChange, so it can't be purely derived during render
     if (openSignal) setOpen(true);
   }, [openSignal]);
 

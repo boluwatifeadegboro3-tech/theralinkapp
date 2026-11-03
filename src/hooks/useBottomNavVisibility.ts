@@ -19,6 +19,7 @@ export function useBottomNavVisibility(): boolean {
   const [visible, setVisible] = useState(currentVisible);
   useEffect(() => {
     listeners.add(setVisible);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- re-syncs with the shared module-level store (external system) in case it changed between the initial render and this effect committing
     setVisible(currentVisible);
     return () => {
       listeners.delete(setVisible);

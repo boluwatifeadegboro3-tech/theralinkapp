@@ -336,21 +336,6 @@ export default function TherapistClient() {
     }
   }, [user, userRole, authLoading, navigate]);
 
-  useEffect(() => {
-    const invalidId = !clientId || clientId === 'undefined' || clientId === 'null';
-    if (user && !invalidId && (userRole === 'therapist' || userRole === 'admin')) {
-      fetchClientData().catch((err) => {
-        console.error('TherapistClient fetch failed', err);
-        setLoadError(err?.message || t('clientDetail.loadFailedFallback'));
-        setLoading(false);
-      });
-    } else if (invalidId) {
-      setLoadError(t('clientDetail.missingIdError'));
-      setLoading(false);
-    }
-  }, [user, clientId, userRole, t]);
-
-
   const fetchClientData = async () => {
     if (!clientId) return;
     
@@ -527,6 +512,21 @@ export default function TherapistClient() {
     setHasRiskFlag(flagData && flagData.length > 0);
     setLoading(false);
   };
+
+  useEffect(() => {
+    const invalidId = !clientId || clientId === 'undefined' || clientId === 'null';
+    if (user && !invalidId && (userRole === 'therapist' || userRole === 'admin')) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchClientData (and its .catch handler) run after awaited Supabase calls resolve, not synchronously in this effect
+      fetchClientData().catch((err) => {
+        console.error('TherapistClient fetch failed', err);
+        setLoadError(err?.message || t('clientDetail.loadFailedFallback'));
+        setLoading(false);
+      });
+    } else if (invalidId) {
+      setLoadError(t('clientDetail.missingIdError'));
+      setLoading(false);
+    }
+  }, [user, clientId, userRole, t]);
 
   const handleGenerateSessionPrep = async () => {
     if (!clientId) return;

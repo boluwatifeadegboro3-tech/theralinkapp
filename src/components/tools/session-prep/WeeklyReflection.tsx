@@ -41,7 +41,10 @@ export function WeeklyReflection() {
     }
   }, [user]);
 
-  useEffect(() => { loadLatest(); }, [loadLatest]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside loadLatest run after its awaited Supabase call resolves, not synchronously in this effect
+    loadLatest();
+  }, [loadLatest]);
 
   const handleSave = async () => {
     if (!user) return;

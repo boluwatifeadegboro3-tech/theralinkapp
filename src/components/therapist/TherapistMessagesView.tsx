@@ -70,6 +70,7 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     load();
     // therapist_client_messages has no therapist_id column directly — scope by
     // the set of this therapist's own relationship ids instead of subscribing

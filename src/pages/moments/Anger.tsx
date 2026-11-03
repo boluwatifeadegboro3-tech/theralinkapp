@@ -61,6 +61,7 @@ export default function Anger() {
 
   useEffect(() => {
     if (nextStep !== 'move') return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets timer state paired with starting a real external side effect (setInterval) below, not derivable during render
     setSeconds(90);
     setMoveDone(false);
     setMoveStopped(false);

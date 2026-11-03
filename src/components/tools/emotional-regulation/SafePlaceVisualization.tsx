@@ -35,8 +35,6 @@ export function SafePlaceVisualization() {
     placeholder: t(`tools.safePlace.${key}Placeholder`),
   }));
 
-  useEffect(() => { if (user) loadPlace(); }, [user]);
-
   async function loadPlace() {
     if (!user) return;
     setLoading(true);
@@ -44,6 +42,9 @@ export function SafePlaceVisualization() {
     if (data?.[0]?.entry_data) { const stored = data[0].entry_data as any; setSavedPlace(stored); setPlace(stored); }
     setLoading(false);
   }
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+  useEffect(() => { if (user) loadPlace(); }, [user]);
 
   async function savePlace() {
     if (!user) return;

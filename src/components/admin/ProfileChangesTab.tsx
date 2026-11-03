@@ -59,7 +59,10 @@ export function ProfileChangesTab() {
     setLoading(false);
   }, [toast, t]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    load();
+  }, [load]);
 
   const decide = async (userId: string, decision: 'approve' | 'reject') => {
     setBusy(userId);

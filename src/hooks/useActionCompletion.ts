@@ -103,7 +103,7 @@ export function useActionCompletion() {
       }
       return (data as any)?.id ?? null;
     },
-    [user?.id, t],
+    [user, t],
   );
 
   const logOutcome = useCallback(async (completionId: string, outcome: LogOutcomeInput) => {

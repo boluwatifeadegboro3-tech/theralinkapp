@@ -28,7 +28,6 @@ export function GuidedPracticeTimer({
   const { t } = useTranslation(['tracks', 'common']);
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(true);
-  const [currentMessageTime, setCurrentMessageTime] = useState<typeof GUIDANCE_TIMES[number]>(GUIDANCE_TIMES[0]);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const [showCompletionPrompt, setShowCompletionPrompt] = useState(false);
 
@@ -64,14 +63,9 @@ export function GuidedPracticeTimer({
     return () => clearInterval(timer);
   }, [isRunning, timeLeft]);
 
-  // Update guidance message based on elapsed time
-  useEffect(() => {
-    const applicableTimes = GUIDANCE_TIMES.filter(time => time <= elapsed);
-    if (applicableTimes.length > 0) {
-      const latestTime = applicableTimes[applicableTimes.length - 1];
-      setCurrentMessageTime(latestTime);
-    }
-  }, [elapsed]);
+  // Guidance message based on elapsed time
+  const applicableTimes = GUIDANCE_TIMES.filter(time => time <= elapsed);
+  const currentMessageTime = applicableTimes.length > 0 ? applicableTimes[applicableTimes.length - 1] : GUIDANCE_TIMES[0];
 
   const currentMessage = steps.length ? steps[stepIndex] : t(`guidedPracticeTimer.guidance.t${currentMessageTime}`);
 

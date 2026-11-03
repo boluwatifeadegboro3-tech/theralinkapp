@@ -60,6 +60,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
 
   useEffect(() => {
     if (!requestId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clears stale preview data when requestId becomes null (external prop signal), not render-computable
       setData(null);
       return;
     }

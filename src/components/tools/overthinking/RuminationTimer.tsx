@@ -34,6 +34,7 @@ export function RuminationTimer() {
         setTimeRemaining(prev => prev - 1);
       }, 1000);
     } else if (timeRemaining === 0 && isRunning) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- fires once when the countdown hits zero, paired with a real side effect (toast notification) below
       setIsRunning(false);
       setShowReflection(true);
       // Play a gentle sound or notification

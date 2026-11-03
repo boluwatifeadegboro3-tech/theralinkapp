@@ -35,20 +35,9 @@ export function ExposureLadder() {
   const [isAdding, setIsAdding] = useState(false);
   const { register, tryHighlight } = useEntryIdHighlight();
 
-  useEffect(() => {
-    if (user) {
-      fetchItems();
-    }
-  }, [user]);
-
-  useEffect(() => {
-    tryHighlight();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items]);
-
   const fetchItems = async () => {
     if (!user) return;
-    
+
     const { data, error } = await supabase
       .from('exposure_ladder_items')
       .select('*')
@@ -62,6 +51,18 @@ export function ExposureLadder() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+      fetchItems();
+    }
+  }, [user]);
+
+  useEffect(() => {
+    tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items]);
 
   const addItem = async () => {
     if (!user || !newFear.trim()) return;

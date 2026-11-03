@@ -199,6 +199,7 @@ export function MomentReflection({
       // Nothing was done here, so nothing gets marked complete and the
       // sequence stays put — the step can still be finished later. Just
       // ask how they feel right here instead of jumping ahead.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- early-exit guard alongside the async branch below, not derivable from render
       setSequenceAdvancing(false);
       return;
     }
@@ -222,6 +223,7 @@ export function MomentReflection({
   const pickNextAction = (exclude: string[]): NextAction => {
     const remaining = pool.filter((a) => !exclude.includes(a.key));
     const candidates = remaining.length ? remaining : pool; // pool exhausted — start a fresh lap
+    // eslint-disable-next-line react-hooks/purity -- only invoked from an event handler (picking the next action on user interaction), never during render itself
     return candidates[Math.floor(Math.random() * candidates.length)];
   };
 

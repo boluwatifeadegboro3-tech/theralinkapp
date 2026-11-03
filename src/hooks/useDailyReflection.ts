@@ -21,6 +21,7 @@ export function useDailyReflection() {
   const [loading, setLoading] = useState<boolean>(true);
 
   const fetchReflection = useCallback(
+    // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (user?.id, i18n.language)
     async () => {
       if (!user?.id) return;
       const key = todayKey(user.id, i18n.language);
@@ -63,6 +64,7 @@ export function useDailyReflection() {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     fetchReflection();
   }, [fetchReflection]);
 

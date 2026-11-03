@@ -79,7 +79,7 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string; terms?: string }>({});
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
-  const [referralCode, setReferralCode] = useState('');
+  const [referralCode] = useState(() => localStorage.getItem(REFERRAL_CODE_KEY) || '');
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaCode, setMfaCode] = useState('');
   const [checkingMfa, setCheckingMfa] = useState(false);
@@ -118,8 +118,6 @@ export default function Auth() {
     if (stored) {
       try { JSON.parse(stored); } catch { localStorage.removeItem(QUESTIONNAIRE_KEY); }
     }
-    const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
-    if (storedRef) setReferralCode(storedRef);
   }, []);
 
   // (signup guardrails removed — normal signup flow)
@@ -149,6 +147,21 @@ export default function Auth() {
     }, 12000);
     return () => window.clearTimeout(t);
   }, [authLoading, user, profile, checkingMfa, mfaFactorId, mode, navigate, searchParams]);
+
+  const processReferralCode = async (userId: string) => {
+    const code = referralCode || localStorage.getItem(REFERRAL_CODE_KEY);
+    if (!code) return;
+    try {
+      const { error } = await supabase.functions.invoke('track-referral', {
+        body: { referralCode: code, referredUserId: userId }
+      });
+      if (!error) toast({ title: t('referral.welcomeBonusTitle'), description: t('referral.welcomeBonusDescription') });
+      localStorage.removeItem(REFERRAL_CODE_KEY);
+    } catch (error) {
+      console.error('Failed to process referral:', error);
+      localStorage.removeItem(REFERRAL_CODE_KEY);
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -273,21 +286,6 @@ export default function Auth() {
       }
     } catch (error) {
       console.error('Failed to sync questionnaire responses:', error);
-    }
-  };
-
-  const processReferralCode = async (userId: string) => {
-    const code = referralCode || localStorage.getItem(REFERRAL_CODE_KEY);
-    if (!code) return;
-    try {
-      const { error } = await supabase.functions.invoke('track-referral', {
-        body: { referralCode: code, referredUserId: userId }
-      });
-      if (!error) toast({ title: t('referral.welcomeBonusTitle'), description: t('referral.welcomeBonusDescription') });
-      localStorage.removeItem(REFERRAL_CODE_KEY);
-    } catch (error) {
-      console.error('Failed to process referral:', error);
-      localStorage.removeItem(REFERRAL_CODE_KEY);
     }
   };
 

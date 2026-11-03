@@ -60,7 +60,7 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
     const out: { label: string; full: string }[] = [];
     const seen = new Set<string>();
     for (const f of top) {
-      let line = '';
+      let line: string;
       switch (f.kind) {
         case 'person':  line = t('memoryJournalPrompts.factPrompts.person', { subject: f.subject }); break;
         case 'event':   line = t('memoryJournalPrompts.factPrompts.event', { subject: f.subject }); break;

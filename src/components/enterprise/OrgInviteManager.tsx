@@ -49,10 +49,6 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
   const [usesLimit, setUsesLimit] = useState<number | ''>('');
   const [expiryDays, setExpiryDays] = useState<number>(7);
 
-  useEffect(() => {
-    fetchInviteCodes();
-  }, [organizationId]);
-
   const fetchInviteCodes = async () => {
     setLoading(true);
     try {
@@ -71,6 +67,11 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchInviteCodes();
+  }, [organizationId]);
 
   const handleCreateCode = async () => {
     setCreating(true);

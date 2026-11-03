@@ -14,13 +14,13 @@ type Step = { id: string; title: string; detail?: string; durationMin?: number |
 export function LatestCheckInStepsCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const since = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
 
   const { data } = useQuery({
     queryKey: ['latest-checkin-steps', user?.id],
     enabled: !!user,
     staleTime: 30_000,
     queryFn: async () => {
+      const since = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
       const { data } = await supabase
         .from('check_ins')
         .select('id, created_at, next_steps')

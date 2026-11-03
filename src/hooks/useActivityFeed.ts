@@ -20,6 +20,7 @@ export function useActivityFeed(dateRange: DateRange = 30, filter: ActivityType 
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- guard clause before kicking off the async fetch below, not derivable from render
     if (!user) { setLoading(false); return; }
 
     let cancelled = false;

@@ -271,6 +271,7 @@ export function SessionRequestsCard() {
   };
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
     load();
     // Realtime: reload when any request-related row for this therapist changes.
     let t: any;

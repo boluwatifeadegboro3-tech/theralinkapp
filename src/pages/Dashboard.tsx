@@ -464,25 +464,40 @@ function YourSupportSection({ user }: { user: { id: string } | null | undefined 
 
   if (!user || (allReported && !anyVisible)) return null;
 
+  // Hoisted out of JSX so the lazy-ref-cache read/write in reporterFor (a
+  // React-documented pattern: https://react.dev/reference/react/useRef#avoiding-recreating-the-ref-contents)
+  // has a single-line call site the lint rule's suppression can target,
+  // instead of being buried inside 5 JSX attribute expressions.
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const sessionReporter = reporterFor('session');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const invitesReporter = reporterFor('invites');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const connectionsReporter = reporterFor('connections');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const nudgeReporter = reporterFor('nudge');
+  // eslint-disable-next-line react-hooks/refs -- lazy ref-cache initialization; the created closure is referentially pure (always closes over the same stable setVisible), matching React's documented exception for this pattern
+  const therapistReporter = reporterFor('therapist');
+
   return (
     <div>
       <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
       <div className="space-y-3">
         <PageErrorBoundary>
-          <NextSessionPill className="w-full" onVisibilityChange={reporterFor('session')} />
+          <NextSessionPill className="w-full" onVisibilityChange={sessionReporter} />
         </PageErrorBoundary>
         {user && (
           <PageErrorBoundary>
-            <PendingInvitationsCard onVisibilityChange={reporterFor('invites')} />
-            <ConnectionsCard onVisibilityChange={reporterFor('connections')} />
+            <PendingInvitationsCard onVisibilityChange={invitesReporter} />
+            <ConnectionsCard onVisibilityChange={connectionsReporter} />
           </PageErrorBoundary>
         )}
         <PageErrorBoundary>
-          <TherapistNudgeCard onVisibilityChange={reporterFor('nudge')} />
+          <TherapistNudgeCard onVisibilityChange={nudgeReporter} />
         </PageErrorBoundary>
         <PageErrorBoundary>
           <div data-tour="my-therapist">
-            <MyTherapistCard onVisibilityChange={reporterFor('therapist')} />
+            <MyTherapistCard onVisibilityChange={therapistReporter} />
           </div>
         </PageErrorBoundary>
       </div>

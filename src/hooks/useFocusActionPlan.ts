@@ -123,6 +123,7 @@ export function useFocusActionPlan() {
     cached ? { data: cached, loading: false, generating: false } : { data: [], loading: true, generating: false },
   );
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (user?.id, i18n.language); everything else is a module-level import
   const load = useCallback(async () => {
     if (!user?.id) {
       setState({ data: [], loading: false, generating: false });
@@ -189,6 +190,7 @@ export function useFocusActionPlan() {
   }, [user?.id, i18n.language]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     void load();
   }, [load]);
 
@@ -246,6 +248,7 @@ export function useFocusActionPlan() {
 
 
   const regeneratePlan = useCallback(
+    // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (user?.id, i18n.language); everything else is a module-level import
     async (opts?: { customText?: string; lifeExperienceIds?: string[]; customEntries?: string[] }) => {
       setState((s) => ({ ...s, generating: true }));
       try {

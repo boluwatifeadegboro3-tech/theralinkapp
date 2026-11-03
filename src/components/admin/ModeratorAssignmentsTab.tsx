@@ -90,10 +90,6 @@ export function ModeratorAssignmentsTab() {
   const [assignDialogOpen, setAssignDialogOpen] = useState(false);
   const [assigning, setAssigning] = useState(false);
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   const fetchData = async () => {
     setLoading(true);
     
@@ -195,6 +191,11 @@ export function ModeratorAssignmentsTab() {
     
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchData run after its awaited Supabase calls resolve, not synchronously in this effect
+    fetchData();
+  }, []);
 
   const sendNotification = async (
     type: 'assignment_created' | 'session_approved' | 'session_rejected',

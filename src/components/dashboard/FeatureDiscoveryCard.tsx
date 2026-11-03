@@ -52,8 +52,10 @@ export function FeatureDiscoveryCard() {
 
   const pick = useMemo(() => {
     if (!undiscovered || undiscovered.length === 0) return null;
+    /* eslint-disable react-hooks/purity -- reads wall-clock time for a cooldown gate and a "feature of the day" index; a millisecond of drift across a concurrent double-render never changes the cooldown outcome or the day bucket */
     if (Date.now() - readLastShown() < COOLDOWN_MS) return null;
     const dayIndex = Math.floor(Date.now() / (24 * 60 * 60 * 1000));
+    /* eslint-enable react-hooks/purity */
     return undiscovered[dayIndex % undiscovered.length];
   }, [undiscovered]);
 

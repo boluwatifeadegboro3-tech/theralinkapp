@@ -50,7 +50,10 @@ export function useMemoryFacts(opts: { includeForgotten?: boolean } = {}) {
     }
   }, [user, opts.includeForgotten]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    void load();
+  }, [load]);
 
   const forget = useCallback(async (id: string) => {
     setFacts(prev => prev.filter(f => f.id !== id));

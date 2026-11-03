@@ -33,6 +33,7 @@ export function TherapistIntegrationsCard() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     fetchConnections()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user])

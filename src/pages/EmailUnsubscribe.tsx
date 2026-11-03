@@ -27,6 +27,7 @@ const EmailUnsubscribe = () => {
 
   useEffect(() => {
     if (!token) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- bails out of the validation lifecycle when there's no token; state tracks that lifecycle, not a value derivable from props during render
       setState({ kind: "invalid", message: t('unsubscribePage.noToken') });
       return;
     }

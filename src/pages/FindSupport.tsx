@@ -109,6 +109,7 @@ function RequestDialog({
 
   useEffect(() => {
     if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the dialog's form fields each time it reopens; the Dialog stays mounted while closed (visibility only, not unmount), so this can't be a lazy initializer or a key-based remount without restructuring how this dialog is invoked
       setForm({ requester_name: '', requester_email: '', context: '', preferred_times: '' });
     }
   }, [open]);

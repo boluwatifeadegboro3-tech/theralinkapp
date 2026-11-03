@@ -19,6 +19,7 @@ export function RequireTherapist({ children }: { children: ReactNode }) {
     if (loading || !user || hasRole) return;
     let cancelled = false;
     const userId = user.id;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- shows a loading state before kicking off the async approval check below, not derivable from render
     setResult({ userId, approved: null, failed: false });
     const timer = window.setTimeout(() => {
       if (!cancelled) setResult({ userId, approved: null, failed: true });

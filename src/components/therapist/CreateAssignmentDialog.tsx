@@ -65,6 +65,7 @@ export function CreateAssignmentDialog({
   // Sync default selection when dialog opens
   useEffect(() => {
     if (open && defaultClientIds && defaultClientIds.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets local selection from a prop default whenever the dialog opens; a key-based remount would need changing where this dialog is rendered, out of scope here
       setSelectedClientIds(new Set(defaultClientIds));
     }
   }, [open, defaultClientIds]);

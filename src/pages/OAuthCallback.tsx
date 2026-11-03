@@ -15,6 +15,7 @@ export default function OAuthCallback() {
 
   useEffect(() => {
     if (provider !== 'google' && provider !== 'zoom') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- validates the route param and syncs error state; not render-computable since it also drives the async OAuth exchange below
       setStatus('error')
       setMessage(t('oauthCallback.unknownProvider'))
       return

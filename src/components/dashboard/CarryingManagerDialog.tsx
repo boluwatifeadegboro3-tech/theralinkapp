@@ -33,6 +33,7 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
 
   useEffect(() => {
     if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the dialog's editable draft fields when it opens; these are also user-edited afterward (onChange handlers), so not purely derivable during render
       setWorkingIds(ids.filter(isKnownExperienceId));
       setWorkingCustom(customEntries.filter(Boolean));
       setDraft('');

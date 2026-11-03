@@ -66,6 +66,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
 
   useEffect(() => {
     if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- marks loading before fetchAll's awaited calls below resolve and call the matching setLoading(false)
     setLoading(true);
 
     const fetchAll = async () => {

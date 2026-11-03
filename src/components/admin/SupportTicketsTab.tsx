@@ -73,24 +73,6 @@ export function SupportTicketsTab({ profiles, focusTicketId }: SupportTicketsTab
     setLoading(false);
   };
 
-  useEffect(() => {
-    loadTickets();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (focusTicketId && tickets.some((tk) => tk.id === focusTicketId)) {
-      setExpandedId(focusTicketId);
-      loadThread(focusTicketId);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusTicketId, tickets]);
-
-  const userLabel = (userId: string) => {
-    const p = profiles.find((pr) => pr.id === userId);
-    return p?.nickname || p?.email || t('supportTicketsTab.unknownUser');
-  };
-
   const loadThread = async (ticketId: string) => {
     setThreadLoading(true);
     const { data, error } = await (supabase as any)
@@ -103,6 +85,26 @@ export function SupportTicketsTab({ profiles, focusTicketId }: SupportTicketsTab
     }
     setMessages((data as MessageRow[]) || []);
     setThreadLoading(false);
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    loadTickets();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (focusTicketId && tickets.some((tk) => tk.id === focusTicketId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to tickets arriving asynchronously from loadTickets, not a simple render-derivable value
+      setExpandedId(focusTicketId);
+      loadThread(focusTicketId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusTicketId, tickets]);
+
+  const userLabel = (userId: string) => {
+    const p = profiles.find((pr) => pr.id === userId);
+    return p?.nickname || p?.email || t('supportTicketsTab.unknownUser');
   };
 
   const handleExpand = (ticketId: string) => {

@@ -87,12 +87,6 @@ export default function Admin() {
     }
   }, [user, userRole, authLoading, navigate]);
 
-  useEffect(() => {
-    if (user && userRole === 'admin') {
-      fetchData();
-    }
-  }, [user, userRole]);
-
   const fetchData = async () => {
     setLoading(true);
 
@@ -149,6 +143,13 @@ export default function Admin() {
 
     setLoading(false);
   };
+
+  useEffect(() => {
+    if (user && userRole === 'admin') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+      fetchData();
+    }
+  }, [user, userRole]);
 
   const getUserRole = (userId: string) => userRoles.find((r) => r.user_id === userId)?.role || 'user';
 

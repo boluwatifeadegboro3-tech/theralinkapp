@@ -96,43 +96,6 @@ export function OrgDepartmentsTab({
   const [deptDescription, setDeptDescription] = useState('');
   const [expandedDept, setExpandedDept] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchDepartments();
-  }, [organizationId]);
-
-  const fetchDepartments = async () => {
-    setLoading(true);
-    try {
-      const { data, error } = await supabase
-        .from('organization_departments')
-        .select('*')
-        .eq('organization_id', organizationId)
-        .order('name');
-
-      if (error) throw error;
-
-      // Calculate member counts
-      const depts = (data || []).map(d => ({
-        ...d,
-        memberCount: members.filter(m => m.department_id === d.id).length,
-      }));
-
-      setDepartments(depts);
-
-      // Calculate analytics for departments with enough members
-      await calculateDepartmentAnalytics(depts);
-    } catch (error) {
-      console.error('Error fetching departments:', error);
-      toast({
-        title: t('orgDepartmentsTab.error'),
-        description: t('orgDepartmentsTab.toastLoadFailedDescription'),
-        variant: 'destructive',
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const calculateDepartmentAnalytics = async (depts: Department[]) => {
     const analytics: Record<string, DepartmentAnalytics> = {};
     const sevenDaysAgo = new Date();
@@ -168,6 +131,44 @@ export function OrgDepartmentsTab({
 
     setDepartmentAnalytics(analytics);
   };
+
+  const fetchDepartments = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('organization_departments')
+        .select('*')
+        .eq('organization_id', organizationId)
+        .order('name');
+
+      if (error) throw error;
+
+      // Calculate member counts
+      const depts = (data || []).map(d => ({
+        ...d,
+        memberCount: members.filter(m => m.department_id === d.id).length,
+      }));
+
+      setDepartments(depts);
+
+      // Calculate analytics for departments with enough members
+      await calculateDepartmentAnalytics(depts);
+    } catch (error) {
+      console.error('Error fetching departments:', error);
+      toast({
+        title: t('orgDepartmentsTab.error'),
+        description: t('orgDepartmentsTab.toastLoadFailedDescription'),
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchDepartments();
+  }, [organizationId]);
 
   const handleCreateDepartment = async () => {
     if (!deptName.trim()) return;

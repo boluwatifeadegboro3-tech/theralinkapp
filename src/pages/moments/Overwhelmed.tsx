@@ -30,7 +30,9 @@ export default function Overwhelmed() {
   const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
   const [animateIn, setAnimateIn] = useState(false);
-  const startedAt = useRef<number>(Date.now());
+  // Real value is always set by the effect below before it's read; this
+  // placeholder only satisfies the ref's type.
+  const startedAt = useRef<number>(0);
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setStep('parked');

@@ -20,6 +20,7 @@ export function RequireOnboarding({ children }: { children: ReactNode }) {
   const [timedOut, setTimedOut] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets timeout-tracking state alongside (re)starting a window.setTimeout (an external timer system), not render-computable
     setTimedOut(false);
     if (loading || !user || profile) return;
     const timer = window.setTimeout(() => setTimedOut(true), 8000);
