@@ -313,9 +313,9 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
             ['Harder days', String(hard)],
             ['Sessions', String(sessionDates.length)],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-lg bg-muted/40 px-3 py-2.5">
+            <div key={label} className="rounded-xl bg-muted/40 px-3 py-3">
               <div className="text-[11px] text-muted-foreground">{label}</div>
-              <div className="mt-0.5 text-base font-semibold tabular-nums text-foreground">{value}</div>
+              <div className="mt-0.5 font-display text-xl tabular-nums text-foreground">{value}</div>
             </div>
           ));
         })()}
@@ -391,12 +391,10 @@ export default function Growth() {
           <HowYouCopeCard daily={data.daily} />
         </section>
 
-        <div id="progress-more" className="scroll-mt-20 space-y-4 pt-2">
-          {/* Collapsed by default — its full shareable-image card and download/
-              share mechanics are unchanged underneath, just not competing with
-              the rest of the page on first load. */}
-          <details className="group border-t border-border pt-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-2xl text-foreground">
+        <section id="progress-more" className="scroll-mt-20 space-y-4">
+          <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
+          <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
               {t('progress.monthInReview.seeSection')}
               <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
@@ -404,10 +402,13 @@ export default function Growth() {
               <MonthInReview />
             </div>
           </details>
-          <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
           <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4">
+            <p className="text-sm text-muted-foreground">A one-page summary for your GP or another professional.</p>
+            <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
+          </div>
           <PrivacyNote />
-        </div>
+        </section>
       </>}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
