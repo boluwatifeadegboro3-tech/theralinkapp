@@ -145,6 +145,7 @@ export default function TherapistProfilePage() {
 
   // Connected clients see the live messaging rules the therapist has set.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets stale messaging state when the precondition no longer holds (disconnect/sign-out); the other branch does the async fetch
     if (!user || !id || connectionStatus !== 'active') { setMessaging(null); return; }
     (async () => {
       const { data: tc } = await supabase.from('therapist_clients').select('id')

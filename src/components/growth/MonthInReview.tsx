@@ -419,8 +419,8 @@ function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
 /** Organised, evidence-only breakdown of the month: averages vs last month,
  * week by week, notable days and what was actually used. Anything without
  * data is simply left out — nothing is estimated. */
-function MonthDetails({ stats: s }: { stats: MonthStats }) {
-  const Section = ({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) => (
+function Section({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
+  return (
     <section className="rounded-2xl border border-border bg-card p-5">
       <header className="flex items-baseline gap-3">
         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">{n}</span>
@@ -432,6 +432,9 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
       <div className="mt-4">{children}</div>
     </section>
   );
+}
+
+function MonthDetails({ stats: s }: { stats: MonthStats }) {
   const maxWeek = Math.max(1, ...s.weeks.map((w) => w.checkIns));
   let n = 0;
   return (
@@ -488,6 +491,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
         )}
 
         {(s.toolsUsed > 0 || s.actionsDone > 0) && (
+          // eslint-disable-next-line no-useless-assignment -- last numbering increment in this list; the incremented value is read immediately as the n prop below
           <Section n={++n} title="What you did for yourself">
             <dl className="grid grid-cols-2 gap-3 text-sm">
               {s.toolsUsed > 0 && (<div><dt className="text-xs text-muted-foreground">Tools completed</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.toolsUsed}</dd></div>)}
