@@ -49,6 +49,7 @@ export function ToneSettings() {
 
   useEffect(() => {
     if (!profile || hydrated) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of editable local form state from async-loaded profile data; the fields must stay independently editable afterward, so this can't be derived purely during render
     setPronouns(((profile as any).pronouns as string) || '');
     setNameToUse(((profile as any).nickname as string) || '');
     const raw = (profile as any).tone_preferences;

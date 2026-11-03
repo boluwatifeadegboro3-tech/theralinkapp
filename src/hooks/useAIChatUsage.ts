@@ -61,6 +61,7 @@ export function useAIChatUsage() {
   }, [user, tier, usage, isPremium]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchUsage run after its awaited call resolves, not synchronously in this effect
     fetchUsage();
   }, [fetchUsage]);
 

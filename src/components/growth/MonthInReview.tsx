@@ -381,33 +381,36 @@ function StatRow({ label, value }: { label: string; value: string }) {
  * named things, not a generic recap. Rendered both in-app and inside the
  * off-screen share twin, so it's part of the shared/downloaded image too.
  */
-function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
-  const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
+function MonthNarrativeBlock({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
     <div className="border-t pt-3 first:border-0 first:pt-0" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
       <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: '#a7bcae' }}>{title}</p>
       <div className="mt-1.5 text-[13px] leading-6" style={{ color: '#dfe9e2' }}>{children}</div>
     </div>
   );
+}
+
+function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
   return (
     <div className="space-y-3 rounded-b-2xl px-6 pb-6 pt-1" style={{ background: '#16281f' }}>
-      {m.story && <Block title="How your month went">{m.story}</Block>}
+      {m.story && <MonthNarrativeBlock title="How your month went">{m.story}</MonthNarrativeBlock>}
       {m.themes.length > 0 && (
-        <Block title="What your month was about">
+        <MonthNarrativeBlock title="What your month was about">
           <ul className="flex flex-wrap gap-2">
             {m.themes.map((x) => (
               <li key={x} className="rounded-full px-3 py-1 text-xs" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>{x}</li>
             ))}
           </ul>
-        </Block>
+        </MonthNarrativeBlock>
       )}
-      {m.steadierDays && <Block title="On your steadier days">{m.steadierDays}</Block>}
-      {m.harderDays && <Block title="On your heavier days">{m.harderDays}</Block>}
+      {m.steadierDays && <MonthNarrativeBlock title="On your steadier days">{m.steadierDays}</MonthNarrativeBlock>}
+      {m.harderDays && <MonthNarrativeBlock title="On your heavier days">{m.harderDays}</MonthNarrativeBlock>}
       {m.helpedMost.length > 0 && (
-        <Block title="What helped most">
+        <MonthNarrativeBlock title="What helped most">
           <ul className="list-disc space-y-1 pl-5">{m.helpedMost.map((x) => <li key={x}>{x}</li>)}</ul>
-        </Block>
+        </MonthNarrativeBlock>
       )}
-      {m.toCarryForward && <Block title="Worth carrying into next month">{m.toCarryForward}</Block>}
+      {m.toCarryForward && <MonthNarrativeBlock title="Worth carrying into next month">{m.toCarryForward}</MonthNarrativeBlock>}
       <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>Built only from what you wrote in Theralink.</p>
     </div>
   );
@@ -416,8 +419,8 @@ function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
 /** Organised, evidence-only breakdown of the month: averages vs last month,
  * week by week, notable days and what was actually used. Anything without
  * data is simply left out — nothing is estimated. */
-function MonthDetails({ stats: s }: { stats: MonthStats }) {
-  const Section = ({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) => (
+function Section({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
+  return (
     <section className="rounded-2xl border border-border bg-card p-5">
       <header className="flex items-baseline gap-3">
         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">{n}</span>
@@ -429,6 +432,9 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
       <div className="mt-4">{children}</div>
     </section>
   );
+}
+
+function MonthDetails({ stats: s }: { stats: MonthStats }) {
   const maxWeek = Math.max(1, ...s.weeks.map((w) => w.checkIns));
   let n = 0;
   return (
@@ -485,6 +491,7 @@ function MonthDetails({ stats: s }: { stats: MonthStats }) {
         )}
 
         {(s.toolsUsed > 0 || s.actionsDone > 0) && (
+          // eslint-disable-next-line no-useless-assignment -- last numbering increment in this list; the incremented value is read immediately as the n prop below
           <Section n={++n} title="What you did for yourself">
             <dl className="grid grid-cols-2 gap-3 text-sm">
               {s.toolsUsed > 0 && (<div><dt className="text-xs text-muted-foreground">Tools completed</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.toolsUsed}</dd></div>)}

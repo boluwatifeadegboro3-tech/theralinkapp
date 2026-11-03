@@ -93,6 +93,7 @@ const Carousel = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
         return;
       }
 
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs initial scroll state from the embla carousel instance (an external library) before subscribing to its events, not render-computable
       onSelect(api);
       api.on("reInit", onSelect);
       api.on("select", onSelect);

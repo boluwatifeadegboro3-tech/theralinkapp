@@ -26,6 +26,7 @@ export function useAdaptiveOrder(scope: string) {
   const [counts, setCounts] = useState<Counts>(() => readCounts(scope));
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- re-syncs counts when `scope` changes after mount (the hook can be reused with a different scope); the initial value is already a lazy useState initializer above
     setCounts(readCounts(scope));
   }, [scope]);
 

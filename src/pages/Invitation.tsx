@@ -72,6 +72,20 @@ export default function Invitation() {
   }, [token]);
 
 
+  function buildLegacyInvite(row: { therapist_user_id: string; expires_at: string }): Partial<VerifyRow> {
+    return {
+      invitation_id: 'legacy',
+      therapist_user_id: row.therapist_user_id,
+      therapist_display_name: t('invitationPage.yourTherapistLower'),
+      therapist_photo_url: null,
+      therapist_modality: null,
+      invited_email: user?.email || '',
+      message: null,
+      status: 'pending',
+      expires_at: row.expires_at,
+    };
+  }
+
   useEffect(() => {
     if (authLoading || !token || didVerify.current) return;
     didVerify.current = true;
@@ -162,20 +176,6 @@ export default function Invitation() {
       setUi({ kind: 'ready', invite });
     })();
   }, [token, user, authLoading, navigate, toast]);
-
-  function buildLegacyInvite(row: { therapist_user_id: string; expires_at: string }): Partial<VerifyRow> {
-    return {
-      invitation_id: 'legacy',
-      therapist_user_id: row.therapist_user_id,
-      therapist_display_name: t('invitationPage.yourTherapistLower'),
-      therapist_photo_url: null,
-      therapist_modality: null,
-      invited_email: user?.email || '',
-      message: null,
-      status: 'pending',
-      expires_at: row.expires_at,
-    };
-  }
 
   const handleAccept = async () => {
     if (ui.kind !== 'ready') return;

@@ -42,6 +42,7 @@ export default function ColdReset() {
 
   useEffect(() => {
     if (!selected || done) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the countdown and starts the interval below; not derivable during render since it's paired with the timer setup
     setRemaining(selected.seconds);
     tickRef.current = window.setInterval(() => {
       setRemaining((s) => {

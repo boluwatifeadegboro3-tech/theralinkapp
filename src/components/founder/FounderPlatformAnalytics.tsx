@@ -144,6 +144,7 @@ export function FounderPlatformAnalytics() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount + polling; setState calls inside load run after its awaited call resolves, not synchronously in this effect
     void load();
     const poll = setInterval(() => void load(), 60_000);
     return () => clearInterval(poll);

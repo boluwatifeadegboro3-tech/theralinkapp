@@ -683,7 +683,7 @@ export function useProgressStory(range: StoryRange) {
           ? mean(previousRows.map((row) => row.mood_int).filter((value: unknown): value is number => typeof value === 'number'))
           : null;
         const label = focusAreaLabel(t, id);
-        let trend: CarryingTrendItem['trend'] = null;
+        let trend: CarryingTrendItem['trend'];
         let sentence: string;
         if (previousAvgMood == null || avgMood == null) {
           trend = 'new';

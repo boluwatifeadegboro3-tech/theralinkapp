@@ -46,7 +46,10 @@ export function MarketplaceTab() {
     setLoading(false);
   };
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    void load();
+  }, []);
 
   const setListed = async (row: Row, listed: boolean, why?: string) => {
     setBusyId(row.id);

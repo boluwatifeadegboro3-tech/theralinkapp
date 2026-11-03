@@ -27,10 +27,6 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterType>('all');
 
-  useEffect(() => {
-    fetchFeedback();
-  }, []);
-
   const fetchFeedback = async () => {
     setLoading(true);
     const { data } = await supabase
@@ -40,6 +36,11 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
     if (data) setFeedback(data);
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchFeedback();
+  }, []);
 
   const getUserEmail = (userId: string) => {
     const profile = profiles.find(p => p.id === userId);

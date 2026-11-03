@@ -34,7 +34,7 @@ export default function Spiralling() {
   // Drive everything from a single animation frame loop anchored to performance.now().
   // setInterval/setTimeout drift on iOS Safari (especially when backgrounded). rAF
   // recovers because we recompute phase from elapsed time on every tick.
-  const startRef = useRef<number>(performance.now());
+  const startRef = useRef<number | null>(null);
   const targetRef = useRef(target);
   const doneRef = useRef(false);
 
@@ -59,10 +59,11 @@ export default function Spiralling() {
   }, []);
 
   useEffect(() => {
+    startRef.current = performance.now();
     let raf = 0;
     const tick = () => {
       if (doneRef.current) return;
-      const elapsed = (performance.now() - startRef.current) / 1000;
+      const elapsed = (performance.now() - (startRef.current ?? performance.now())) / 1000;
       const totalCycles = Math.floor(elapsed / CYCLE_SECS);
       const inCycle = elapsed - totalCycles * CYCLE_SECS;
 

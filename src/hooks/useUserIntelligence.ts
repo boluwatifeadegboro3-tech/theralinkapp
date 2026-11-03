@@ -142,7 +142,7 @@ export function useUserIntelligence() {
       );
     }
     setState({ data: row, loading: false, error: null });
-  }, [user?.id]);
+  }, [user]);
 
 
 
@@ -207,6 +207,7 @@ export function useUserIntelligence() {
 
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     void load();
   }, [load]);
 

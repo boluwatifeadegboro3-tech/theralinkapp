@@ -49,13 +49,6 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
   const [loadingInsight, setLoadingInsight] = useState(false);
   const [topSkill, setTopSkill] = useState<SkillEffectiveness | null>(null);
 
-  useEffect(() => {
-    if (user) {
-      fetchWeeklyStats();
-      fetchSkillEffectiveness();
-    }
-  }, [user]);
-
   const fetchWeeklyStats = async () => {
     if (!user) return;
 
@@ -192,6 +185,14 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
       console.error('Error fetching skill effectiveness:', error);
     }
   };
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+      fetchWeeklyStats();
+      fetchSkillEffectiveness();
+    }
+  }, [user]);
 
   const generateAIInsight = async () => {
     if (!user || loadingInsight) return;

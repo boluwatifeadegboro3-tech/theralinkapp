@@ -68,6 +68,7 @@ export default function CheckInFlow() {
 
   useEffect(() => {
     clearCheckInReturn();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- re-syncs completedStepIds when resumeId changes after mount (e.g. navigating between resume links without unmounting); the initial value is already a lazy useState initializer above
     if (resumeId) setCompletedStepIds(getCompletedCheckInSteps(resumeId));
     if (typeof refreshProfile === 'function') void refreshProfile();
   }, [resumeId, refreshProfile]);
@@ -157,6 +158,7 @@ export default function CheckInFlow() {
   // Decided once, when the quick questions first appear.
   useEffect(() => {
     if (phase !== 'scale') return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- decided once when the 'scale' phase first appears, then preserved via the prev-guard; not derivable fresh from props on every render
     setAskSleep((prev) => prev || (sleep === null && !sleepLoggedToday));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
@@ -656,6 +658,12 @@ export default function CheckInFlow() {
     }
   };
 
+  const fallbackReflection = () => {
+    if (allMoods.includes('heavy') || allMoods.includes('raw')) return t('checkInFlow.fallbackReflection.heavy');
+    if (allMoods.includes('lighter') || allMoods.includes('grateful')) return t('checkInFlow.fallbackReflection.lighter');
+    return t('checkInFlow.fallbackReflection.small');
+  };
+
   // Resume: hydrate the result screen from the saved row.
   useEffect(() => {
     if (!resumeId || !user) return;
@@ -689,12 +697,6 @@ export default function CheckInFlow() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeId, user?.id]);
-
-  const fallbackReflection = () => {
-    if (allMoods.includes('heavy') || allMoods.includes('raw')) return t('checkInFlow.fallbackReflection.heavy');
-    if (allMoods.includes('lighter') || allMoods.includes('grateful')) return t('checkInFlow.fallbackReflection.lighter');
-    return t('checkInFlow.fallbackReflection.small');
-  };
 
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);

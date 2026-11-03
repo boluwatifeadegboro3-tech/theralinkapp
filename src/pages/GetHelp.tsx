@@ -47,14 +47,6 @@ export default function GetHelp() {
     { region: t('help:emergency.australia', 'Australia'), number: '000', description: t('help:emergency.emergencyServices', 'Emergency services') },
   ];
 
-  useEffect(() => {
-    fetchResources();
-    if (profile?.country) {
-      setUserCountry(profile.country);
-    }
-    void fireMilestone('crisis_access');
-  }, [profile]);
-
   const fetchResources = async () => {
     const { data } = await supabase
       .from('resources')
@@ -64,6 +56,16 @@ export default function GetHelp() {
     if (data) setResources(data);
     setResourcesLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchResources();
+    if (profile?.country) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to profile arriving asynchronously from auth context, not a simple render-derivable value
+      setUserCountry(profile.country);
+    }
+    void fireMilestone('crisis_access');
+  }, [profile]);
 
   const localResources = resources.filter(
     (r) => r.country === userCountry && !r.is_global

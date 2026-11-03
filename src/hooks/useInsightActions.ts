@@ -27,6 +27,7 @@ export function useInsightActions(
 
   useEffect(() => {
     if (!dimension || !direction) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clears results when the dimension/direction props become empty, not render-computable
       setActions([]);
       setLoading(false);
       return;

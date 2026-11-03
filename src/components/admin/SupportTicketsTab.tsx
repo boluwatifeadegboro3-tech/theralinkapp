@@ -74,10 +74,15 @@ export function SupportTicketsTab({ profiles, focusTicketId }: SupportTicketsTab
     setLoading(false);
   };
 
-  useEffect(() => { loadTickets(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    loadTickets();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (focusTicketId && tickets.some((tk) => tk.id === focusTicketId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to tickets arriving asynchronously from loadTickets, not a simple render-derivable value
       setFilter('all');
       setSelectedId(focusTicketId);
     }
@@ -85,6 +90,7 @@ export function SupportTicketsTab({ profiles, focusTicketId }: SupportTicketsTab
 
   useEffect(() => {
     if (!selectedId) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch keyed by selectedId; setState runs after the awaited call resolves, not synchronously in the effect
     setThreadLoading(true);
     setReply('');
     (supabase as any)

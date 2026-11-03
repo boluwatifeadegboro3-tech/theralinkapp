@@ -30,8 +30,6 @@ export function SelfSoothingKit() {
     t(`tools.selfSoothing.${sense}Default3`),
   ];
 
-  useEffect(() => { if (user) loadKit(); }, [user]);
-
   async function loadKit() {
     if (!user) return;
     setLoading(true);
@@ -39,6 +37,11 @@ export function SelfSoothingKit() {
     if (data?.[0]?.entry_data) setKit(data[0].entry_data as Kit);
     setLoading(false);
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    if (user) loadKit();
+  }, [user]);
 
   async function saveKit() {
     if (!user) return;

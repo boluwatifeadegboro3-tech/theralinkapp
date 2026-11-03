@@ -193,6 +193,7 @@ export function HomeView({
   }, []);
 
   // Imminent session: next scheduled session within the next 15 minutes (and not already past)
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deps array is accurate (todaySessions, activeClients, now all used below); the compiler's static verifier just can't prove the for-loop-with-early-return is safe to compile, not a real dependency bug
   const imminent = useMemo(() => {
     for (const s of todaySessions) {
       const diff = differenceInMinutes(parseISO(s.scheduled_for), now);

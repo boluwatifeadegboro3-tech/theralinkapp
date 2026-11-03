@@ -68,6 +68,7 @@ export function useStabilitySprint() {
     if (completedDayNumbers.size === 0) return true; // No days done yet, can do day 1
     if (!lastCompletedDay) return true;
     const hoursSinceLastCompletion =
+      // eslint-disable-next-line react-hooks/purity -- deliberately reads live wall-clock time on every render to check a 24h cooldown window; freezing it via useState/useMemo would make this check stale
       (Date.now() - new Date(lastCompletedDay.completed_at).getTime()) / (1000 * 60 * 60);
     return hoursSinceLastCompletion >= COOLDOWN_HOURS;
   })();

@@ -121,35 +121,6 @@ export default function EnterpriseSetup() {
     checkAdminStatus();
   }, [user]);
 
-  // Handle payment verification on return from Stripe
-  useEffect(() => {
-    // NOTE: Avoid depending on the `searchParams` object identity here.
-    // In some react-router versions it can change between renders, causing this effect
-    // (and any history.replaceState calls) to run repeatedly.
-    const success = searchParams.get('success');
-    const sessionId = searchParams.get('session_id');
-    const canceled = searchParams.get('canceled');
-
-    if (handledPaymentCallbackRef.current) return;
-
-    if (canceled === 'true') {
-      handledPaymentCallbackRef.current = true;
-      toast({
-        title: t('setupPage.paymentCancelledTitle'),
-        description: t('setupPage.paymentCancelledDesc'),
-        variant: 'destructive',
-      });
-      // Clear URL params safely
-      navigate('/enterprise/setup', { replace: true });
-      return;
-    }
-
-    if (success === 'true' && sessionId) {
-      handledPaymentCallbackRef.current = true;
-      verifyPaymentAndCreateOrg(sessionId);
-    }
-  }, [searchParams, toast, navigate, t]);
-
   const verifyPaymentAndCreateOrg = async (sessionId: string) => {
     if (!user) return;
 
@@ -187,6 +158,36 @@ export default function EnterpriseSetup() {
       setVerifyingPayment(false);
     }
   };
+
+  // Handle payment verification on return from Stripe
+  useEffect(() => {
+    // NOTE: Avoid depending on the `searchParams` object identity here.
+    // In some react-router versions it can change between renders, causing this effect
+    // (and any history.replaceState calls) to run repeatedly.
+    const success = searchParams.get('success');
+    const sessionId = searchParams.get('session_id');
+    const canceled = searchParams.get('canceled');
+
+    if (handledPaymentCallbackRef.current) return;
+
+    if (canceled === 'true') {
+      handledPaymentCallbackRef.current = true;
+      toast({
+        title: t('setupPage.paymentCancelledTitle'),
+        description: t('setupPage.paymentCancelledDesc'),
+        variant: 'destructive',
+      });
+      // Clear URL params safely
+      navigate('/enterprise/setup', { replace: true });
+      return;
+    }
+
+    if (success === 'true' && sessionId) {
+      handledPaymentCallbackRef.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch; setState calls inside verifyPaymentAndCreateOrg run after its awaited calls resolve, not synchronously in this effect
+      verifyPaymentAndCreateOrg(sessionId);
+    }
+  }, [searchParams, toast, navigate, t]);
 
   // Handle free organization creation for admins
   const handleCreateFreeOrg = async () => {

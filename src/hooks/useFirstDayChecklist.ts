@@ -39,6 +39,7 @@ export function useFirstDayChecklist() {
     try {
       // Local value is only a fast first paint; the server record below is
       // the source of truth and never comes back once set.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reading localStorage, an external system, not derivable during render
       setDismissedState(localStorage.getItem(dismissedKey(user.id)) === 'true');
     } catch {}
   }, [user?.id]);
@@ -73,7 +74,10 @@ export function useFirstDayChecklist() {
     setLoading(false);
   }, [user?.id, idsKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside refresh run after its awaited Supabase calls resolve, not synchronously in this effect
+    refresh();
+  }, [refresh]);
 
   // Re-check completion when the tab/window regains focus so steps mark off
   // after the user returns from completing an action.

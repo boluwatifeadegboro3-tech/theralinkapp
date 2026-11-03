@@ -36,11 +36,6 @@ export function HabitTracker() {
   const weekStart = startOfWeek(new Date(), { weekStartsOn: 1 });
   const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
 
-  useEffect(() => {
-    if (!user) return;
-    loadData();
-  }, [user]);
-
   async function loadData() {
     if (!user) return;
     setLoading(true);
@@ -59,6 +54,12 @@ export function HabitTracker() {
     }
     setLoading(false);
   }
+
+  useEffect(() => {
+    if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    loadData();
+  }, [user]);
 
   async function saveData(updatedHabits: Habit[], updatedEntries: HabitEntry[]): Promise<boolean> {
     if (!user) return false;

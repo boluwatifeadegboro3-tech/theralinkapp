@@ -58,12 +58,14 @@ export function SessionPrep() {
     }
   }, [user]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
   useEffect(() => { loadDraft(); }, [loadDraft]);
 
   // Open the right section of history (or none, if it's the one already
   // shown at the top) once the saved-work deep link's entry id is known.
   useEffect(() => {
     if (entryId && history.some((h, i) => i > 0 && h.id === entryId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- auto-expanding history for a deep-linked entry; showHistory is also user-toggleable (see the button below), so it can't be purely derived during render
       setShowHistory(true);
     }
     tryHighlight();

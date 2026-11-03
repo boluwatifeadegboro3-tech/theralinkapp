@@ -123,6 +123,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     if (!requestedTool) return;
     const section = SECTIONS.find((s) => s.tools.some((tl) => tl.id === requestedTool));
     if (section) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- deep-link sync from the ?tool= URL param; genuinely external-state-driven, not render-derivable
       setActiveSectionId(section.id);
       setActiveToolId(requestedTool);
       setOpenedDirectly(true);

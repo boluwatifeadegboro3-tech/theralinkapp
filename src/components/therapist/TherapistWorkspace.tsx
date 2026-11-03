@@ -70,6 +70,7 @@ export function TherapistWorkspace({
     if (!initialClientId) return;
     const match = activeClients.find((c) => c.client_user_id === initialClientId);
     if (match) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- selectedClientId/selectedTCId are independently settable via handleClientChange, so this is a real state-correction sync, not derivable purely from props during render
       setSelectedClientId(match.client_user_id);
       setSelectedTCId(match.therapistClientId || '');
     }
@@ -81,6 +82,7 @@ export function TherapistWorkspace({
   const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity'>(initialTab || 'clinical');
   useEffect(() => {
     if (initialTab) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- activeTab is independently settable by the tab UI, so this is a real state-correction sync (apply a caller-requested initial tab once), not derivable purely from props during render
       setActiveTab(initialTab);
       onInitialTabConsumed?.();
     }
@@ -93,6 +95,13 @@ export function TherapistWorkspace({
   const railRef = useRef<HTMLDivElement | null>(null);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
+  // 60s ticker so the join-link window (computed from "now") stays live.
+  const [now, setNow] = useState<Date>(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
   const { sessions, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
   });
@@ -100,6 +109,7 @@ export function TherapistWorkspace({
   useEffect(() => {
     const validIds = activeClients.map(c => c.client_user_id);
     if (activeClients.length > 0 && !validIds.includes(selectedClientId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- selectedClientId/selectedTCId are independently settable via handleClientChange, so this is a real state-correction sync (fall back to the first active client when the current selection becomes invalid), not derivable purely from props during render
       setSelectedClientId(activeClients[0].client_user_id);
       setSelectedTCId(activeClients[0].therapistClientId || '');
     }
@@ -162,6 +172,7 @@ export function TherapistWorkspace({
     if (!newGoal.trim()) return;
     const updated: WorkspaceData = {
       ...workspace,
+      // eslint-disable-next-line react-hooks/purity -- addGoal is only ever invoked from onClick/onKeyDown handlers (never during render)
       goals: [...workspace.goals, { id: Date.now().toString(), text: newGoal.trim(), done: false, addedAt: new Date().toISOString() }],
     };
     setWorkspace(updated);
@@ -252,7 +263,7 @@ export function TherapistWorkspace({
   const joinableSession = sessions.find((s) => {
     if (s.status === 'cancelled') return false;
     const start = new Date(s.scheduled_for).getTime();
-    return Date.now() >= start - 10 * 60 * 1000 && Date.now() <= start + 2 * 60 * 60 * 1000;
+    return now.getTime() >= start - 10 * 60 * 1000 && now.getTime() <= start + 2 * 60 * 60 * 1000;
   }) || null;
 
 

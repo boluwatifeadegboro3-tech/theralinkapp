@@ -25,6 +25,7 @@ export function SituationProtocol({ situationType, onComplete }: SituationProtoc
   const stage = protocol.stages[stageIndex];
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the countdown and firing haptics when the active stage changes; paired with the interval set up below, not derivable during render
     setTimeLeft(stage.durationSeconds);
     haptics.tap();
 

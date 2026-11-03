@@ -111,6 +111,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
   useEffect(() => {
     if (!open || !user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- must show the loading state the instant the sheet opens, before the async fetch below starts
     setLoading(true);
 
     const fetchAll = async () => {

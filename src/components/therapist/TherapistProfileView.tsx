@@ -93,6 +93,7 @@ export function TherapistProfileView({
   // component stays mounted across repeat navigations to the same view.
   useEffect(() => {
     if (!initialSection) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- opening a deep-linked section, paired with the imperative scrollIntoView() below; not computable during render
     setOpenSection(initialSection);
     document.getElementById(`profile-section-${initialSection}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [initialSection]);

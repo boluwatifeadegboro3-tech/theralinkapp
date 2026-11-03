@@ -59,6 +59,7 @@ export function InnerCriticTranslator() {
 
   useEffect(() => {
     if (entryId && savedTranslations.some((item) => item.id === entryId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to savedTranslations arriving asynchronously from react-query, not a simple render-derivable value
       setShowLibrary(true);
     }
   }, [entryId, savedTranslations]);

@@ -72,7 +72,9 @@ export function FounderLiveUsers() {
   const [error, setError] = useState<string | null>(null);
   const [, forceTick] = useState(0);
   const searchRef = useRef(search);
-  searchRef.current = search;
+  useEffect(() => {
+    searchRef.current = search;
+  }, [search]);
 
   const load = useCallback(async () => {
     const { data, error: rpcError } = await supabase.rpc('founder_live_users' as any, {
@@ -90,6 +92,7 @@ export function FounderLiveUsers() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     void load();
     const poll = setInterval(() => void load(), 20_000);
     const tick = setInterval(() => forceTick((n) => n + 1), 1000);
@@ -179,6 +182,7 @@ export function FounderLiveUsers() {
             </thead>
             <tbody>
               {users.map((u) => {
+                // eslint-disable-next-line react-hooks/purity -- "online now" display intentionally varies with wall-clock time; this component re-renders every second by design (see doc comment above) specifically so this stays live
                 const online = u.last_active_at && Date.now() - new Date(u.last_active_at).getTime() < 120_000;
                 return (
                   <tr key={u.id} style={{ borderTop: `1px solid ${taupeBorder}`, color: forest }}>

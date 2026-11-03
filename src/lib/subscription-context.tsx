@@ -35,85 +35,6 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
   const [isModerator, setIsModerator] = useState(false);
   const [isOrgMember, setIsOrgMember] = useState(false);
 
-  // Check if user has admin or moderator role
-  useEffect(() => {
-    if (!user) {
-      setIsAdmin(false);
-      setIsModerator(false);
-      return;
-    }
-
-    if (userRole === 'admin') {
-      setIsAdmin(true);
-      setIsModerator(false);
-      return;
-    }
-
-    if (userRole === 'moderator') {
-      setIsAdmin(false);
-      setIsModerator(true);
-      return;
-    }
-
-    if (userRole === null || userRole === undefined) {
-      const checkRoles = async () => {
-        const { data } = await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', user.id)
-          .in('role', ['admin', 'moderator']);
-
-        setIsAdmin(data?.some(r => r.role === 'admin') || false);
-        setIsModerator(data?.some(r => r.role === 'moderator') || false);
-      };
-      checkRoles();
-    } else {
-      setIsAdmin(false);
-      setIsModerator(false);
-    }
-  }, [user, userRole]);
-
-  // Check if user is part of an organization with a valid license
-  useEffect(() => {
-    if (!user || !profile?.organization_id) {
-      setIsOrgMember(false);
-      return;
-    }
-
-    const checkOrgLicense = async () => {
-      const { data: membership } = await supabase
-        .from('organization_members')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('organization_id', profile.organization_id)
-        .maybeSingle();
-
-      if (!membership) {
-        setIsOrgMember(false);
-        return;
-      }
-
-      const { data } = await supabase
-        .rpc('get_org_license_safe', { p_org_id: profile.organization_id })
-        .maybeSingle();
-
-      // Check if license is still valid
-      const validLicense = data && data.expires_at && new Date(data.expires_at) > new Date()
-        ? data
-        : null;
-
-      const orgMember = !!validLicense;
-      setIsOrgMember(orgMember);
-
-      // If org membership is confirmed, force a subscription re-check so isPremium is updated immediately
-      if (orgMember) {
-        checkSubscription();
-      }
-    };
-
-    checkOrgLicense();
-  }, [user, profile?.organization_id]);
-
   const checkSubscription = useCallback(async () => {
     if (!user || !session) {
       setStatus({
@@ -192,6 +113,87 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     }
   }, [user, session]);
 
+  // Check if user has admin or moderator role
+  useEffect(() => {
+    if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronous early-return branch of an effect that also does async role-fetching below; not safe to split into pure derived render state without restructuring the whole effect
+      setIsAdmin(false);
+      setIsModerator(false);
+      return;
+    }
+
+    if (userRole === 'admin') {
+      setIsAdmin(true);
+      setIsModerator(false);
+      return;
+    }
+
+    if (userRole === 'moderator') {
+      setIsAdmin(false);
+      setIsModerator(true);
+      return;
+    }
+
+    if (userRole === null || userRole === undefined) {
+      const checkRoles = async () => {
+        const { data } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', user.id)
+          .in('role', ['admin', 'moderator']);
+
+        setIsAdmin(data?.some(r => r.role === 'admin') || false);
+        setIsModerator(data?.some(r => r.role === 'moderator') || false);
+      };
+      checkRoles();
+    } else {
+      setIsAdmin(false);
+      setIsModerator(false);
+    }
+  }, [user, userRole]);
+
+  // Check if user is part of an organization with a valid license
+  useEffect(() => {
+    if (!user || !profile?.organization_id) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronous early-return branch of an effect that also does async license-checking below; not safe to split into pure derived render state without restructuring the whole effect
+      setIsOrgMember(false);
+      return;
+    }
+
+    const checkOrgLicense = async () => {
+      const { data: membership } = await supabase
+        .from('organization_members')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('organization_id', profile.organization_id)
+        .maybeSingle();
+
+      if (!membership) {
+        setIsOrgMember(false);
+        return;
+      }
+
+      const { data } = await supabase
+        .rpc('get_org_license_safe', { p_org_id: profile.organization_id })
+        .maybeSingle();
+
+      // Check if license is still valid
+      const validLicense = data && data.expires_at && new Date(data.expires_at) > new Date()
+        ? data
+        : null;
+
+      const orgMember = !!validLicense;
+      setIsOrgMember(orgMember);
+
+      // If org membership is confirmed, force a subscription re-check so isPremium is updated immediately
+      if (orgMember) {
+        checkSubscription();
+      }
+    };
+
+    checkOrgLicense();
+  }, [user, profile?.organization_id]);
+
   const openCustomerPortal = useCallback(async () => {
     if (!session) throw new Error('Not authenticated');
 
@@ -224,6 +226,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
 
   // Check subscription on mount and when user changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     checkSubscription();
   }, [checkSubscription]);
 

@@ -64,23 +64,6 @@ export function ThoughtChallenger() {
   const [balancedThought, setBalancedThought] = useState('');
   const [newEmotionIntensity, setNewEmotionIntensity] = useState([5]);
 
-  useEffect(() => {
-    if (user) {
-      fetchHistory();
-    }
-  }, [user]);
-
-  useEffect(() => {
-    if (entryId && history.some((h) => h.id === entryId)) {
-      setShowHistory(true);
-    }
-  }, [entryId, history]);
-
-  useEffect(() => {
-    if (showHistory) tryHighlight();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showHistory, history]);
-
   const fetchHistory = async () => {
     if (!user) return;
 
@@ -95,6 +78,25 @@ export function ThoughtChallenger() {
       setHistory(data);
     }
   };
+
+  useEffect(() => {
+    if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+      fetchHistory();
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (entryId && history.some((h) => h.id === entryId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- responds to a deep-link entryId once matching history has loaded; not derivable during render since history is async-fetched state
+      setShowHistory(true);
+    }
+  }, [entryId, history]);
+
+  useEffect(() => {
+    if (showHistory) tryHighlight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showHistory, history]);
 
   const saveChallenge = async () => {
     if (!user) return;

@@ -211,6 +211,7 @@ export default function TherapistOnboarding() {
   useEffect(() => {
     if (hydrated || !profile) return;
     const p: any = profile;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of editable local form state from async-loaded profile data; the fields must stay independently editable afterward, so this can't be derived purely during render
     if (p.professional_title) setTitle(p.professional_title);
     if (p.nickname) setName(p.nickname);
     if (p.practice_modality) {
@@ -276,6 +277,7 @@ export default function TherapistOnboarding() {
   // Prefill practice profile from step 1 answers when reaching step 3.
   useEffect(() => {
     if (step !== 3) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- prefills editable fields from earlier step answers only if not already set (functional updater preserves user edits); can't be derived purely during render since these stay independently editable afterward
     setDisplayName((v) => v || [title, name].filter(Boolean).join(' ').trim() || name.trim());
     setPublicModality((v) => v || (modality === 'Other' ? modalityOther.trim() : modality));
   }, [step, title, name, modality, modalityOther]);

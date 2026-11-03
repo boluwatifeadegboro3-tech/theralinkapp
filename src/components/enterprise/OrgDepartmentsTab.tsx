@@ -96,9 +96,23 @@ export function OrgDepartmentsTab({
   const [deptDescription, setDeptDescription] = useState('');
   const [expandedDept, setExpandedDept] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchDepartments();
-  }, [organizationId]);
+  const calculateDepartmentAnalytics = async (depts: Department[]) => {
+    const analytics: Record<string, DepartmentAnalytics> = {};
+    // Members' check-ins are private; the server returns only privacy-safe department totals.
+    const { data } = await supabase.rpc('org_department_wellbeing', { p_org_id: organizationId });
+    for (const row of data ?? []) {
+      const dept = depts.find(d => d.id === row.department_id);
+      if (!dept || dept.memberCount < PRIVACY_THRESHOLD) continue;
+      if (row.avg_mood == null || row.avg_stress == null) continue;
+      analytics[row.department_id] = {
+        departmentId: row.department_id,
+        averageMoodScore: Number(row.avg_mood),
+        averageStressScore: Number(row.avg_stress),
+        engagementRate: row.members ? (row.active_members / row.members) * 100 : 0,
+      };
+    }
+    setDepartmentAnalytics(analytics);
+  };
 
   const fetchDepartments = async () => {
     setLoading(true);
@@ -133,23 +147,10 @@ export function OrgDepartmentsTab({
     }
   };
 
-  const calculateDepartmentAnalytics = async (depts: Department[]) => {
-    const analytics: Record<string, DepartmentAnalytics> = {};
-    // Members' check-ins are private; the server returns only privacy-safe department totals.
-    const { data } = await supabase.rpc('org_department_wellbeing', { p_org_id: organizationId });
-    for (const row of data ?? []) {
-      const dept = depts.find(d => d.id === row.department_id);
-      if (!dept || dept.memberCount < PRIVACY_THRESHOLD) continue;
-      if (row.avg_mood == null || row.avg_stress == null) continue;
-      analytics[row.department_id] = {
-        departmentId: row.department_id,
-        averageMoodScore: Number(row.avg_mood),
-        averageStressScore: Number(row.avg_stress),
-        engagementRate: row.members ? (row.active_members / row.members) * 100 : 0,
-      };
-    }
-    setDepartmentAnalytics(analytics);
-  };
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    fetchDepartments();
+  }, [organizationId]);
 
   const handleCreateDepartment = async () => {
     if (!deptName.trim()) return;

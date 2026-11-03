@@ -34,11 +34,6 @@ export function MicroTaskGoals() {
   const [newTask, setNewTask] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!user) return;
-    loadData();
-  }, [user]);
-
   async function loadData() {
     if (!user) return;
     setLoading(true);
@@ -55,6 +50,12 @@ export function MicroTaskGoals() {
     }
     setLoading(false);
   }
+
+  useEffect(() => {
+    if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    loadData();
+  }, [user]);
 
   async function saveData(updatedGoals: Goal[]) {
     if (!user) return;

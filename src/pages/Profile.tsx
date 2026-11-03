@@ -181,6 +181,7 @@ export default function Profile() {
 
   useEffect(() => {
     if (profile) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- initializes editable form fields once the async-fetched profile arrives; not available at first render to use as a lazy initializer
       setNickname(profile.nickname || '');
       setCountry(profile.country || '');
       setTimezone(profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);

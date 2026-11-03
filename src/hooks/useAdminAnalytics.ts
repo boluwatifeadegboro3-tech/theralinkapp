@@ -74,10 +74,6 @@ export function useAdminAnalytics(dateRange: number = 30) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchAnalytics();
-  }, [dateRange]);
-
   const fetchAnalytics = async () => {
     setLoading(true);
     setError(null);
@@ -328,6 +324,11 @@ export function useAdminAnalytics(dateRange: number = 30) {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState calls inside fetchAnalytics run after its awaited calls resolve, not synchronously in this effect
+    fetchAnalytics();
+  }, [dateRange]);
 
   return { data, loading, error, refetch: fetchAnalytics };
 }

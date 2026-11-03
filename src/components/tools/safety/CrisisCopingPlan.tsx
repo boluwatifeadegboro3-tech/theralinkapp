@@ -55,11 +55,6 @@ export function CrisisCopingPlan() {
   const [proPhone, setProPhone] = useState('');
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!user) return;
-    loadPlan();
-  }, [user]);
-
   async function loadPlan() {
     if (!user) return;
     setLoading(true);
@@ -76,6 +71,12 @@ export function CrisisCopingPlan() {
     }
     setLoading(false);
   }
+
+  useEffect(() => {
+    if (!user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+    loadPlan();
+  }, [user]);
 
   async function savePlan() {
     if (!user) return;

@@ -96,6 +96,112 @@ export function useEnterprise() {
     fetchUserOrg();
   }, [user, forceRefresh]);
 
+  const calculateAnalytics = async (memberIds: string[]) => {
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+
+    const fourteenDaysAgo = new Date();
+    fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
+
+    // Fetch current week check ins for all members
+    const { data: checkIns } = await supabase
+      .from('check_ins')
+      .select('user_id, mood_int, stress_int, created_at')
+      .in('user_id', memberIds)
+      .gte('created_at', sevenDaysAgo.toISOString());
+
+    // Fetch previous week check ins for trend calculation
+    const { data: previousWeekCheckIns } = await supabase
+      .from('check_ins')
+      .select('mood_int')
+      .in('user_id', memberIds)
+      .gte('created_at', fourteenDaysAgo.toISOString())
+      .lt('created_at', sevenDaysAgo.toISOString());
+
+    // Fetch assessments
+    const { data: assessments } = await supabase
+      .from('clinical_assessments')
+      .select('user_id, assessment_type, total_score, severity')
+      .in('user_id', memberIds)
+      .eq('assessment_type', 'who5');
+
+    // Fetch module completions
+    const { data: completions } = await supabase
+      .from('module_completions')
+      .select('user_id, completed_at')
+      .in('user_id', memberIds)
+      .gte('completed_at', sevenDaysAgo.toISOString());
+
+    // Calculate metrics
+    const activeUsers = new Set(checkIns?.map(c => c.user_id) || []);
+    const engagementRate = (activeUsers.size / memberIds.length) * 100;
+
+    const usersWithAssessments = new Set(assessments?.map(a => a.user_id) || []);
+    const assessmentCompletionRate = (usersWithAssessments.size / memberIds.length) * 100;
+
+    // Average mood and stress for current week
+    const avgMood = checkIns && checkIns.length > 0
+      ? checkIns.reduce((sum, c) => sum + c.mood_int, 0) / checkIns.length
+      : 0;
+    const avgStress = checkIns && checkIns.length > 0
+      ? checkIns.reduce((sum, c) => sum + c.stress_int, 0) / checkIns.length
+      : 0;
+
+    // Calculate mood trend by comparing current week to previous week
+    const previousAvgMood = previousWeekCheckIns && previousWeekCheckIns.length > 0
+      ? previousWeekCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / previousWeekCheckIns.length
+      : 0;
+
+    let moodTrend: 'up' | 'down' | 'stable' = 'stable';
+    if (previousAvgMood > 0 && avgMood > 0) {
+      const difference = avgMood - previousAvgMood;
+      // Use 0.5 point threshold for meaningful change
+      if (difference >= 0.5) moodTrend = 'up';
+      else if (difference <= -0.5) moodTrend = 'down';
+    }
+
+    // Wellbeing distribution based on WHO-5
+    const latestWho5ByUser = new Map<string, number>();
+    assessments?.forEach((a: { user_id: string; assessment_type: string; total_score: number; severity: string }) => {
+      if (a.assessment_type === 'who5') {
+        // WHO-5 score is 0-25, convert to percentage
+        const percentage = (a.total_score / 25) * 100;
+        const existing = latestWho5ByUser.get(a.user_id);
+        if (!existing) {
+          latestWho5ByUser.set(a.user_id, percentage);
+        }
+      }
+    });
+
+    let goodCount = 0;
+    let moderateCount = 0;
+    let lowCount = 0;
+    latestWho5ByUser.forEach(score => {
+      if (score >= 50) goodCount++;
+      else if (score >= 29) moderateCount++;
+      else lowCount++;
+    });
+
+    const totalWithAssessment = latestWho5ByUser.size || 1;
+    const wellBeingDistribution = {
+      good: (goodCount / totalWithAssessment) * 100,
+      moderate: (moderateCount / totalWithAssessment) * 100,
+      low: (lowCount / totalWithAssessment) * 100,
+    };
+
+    setAnalytics({
+      totalMembers: memberIds.length,
+      averageMoodScore: avgMood,
+      averageStressScore: avgStress,
+      wellBeingDistribution,
+      engagementRate,
+      assessmentCompletionRate,
+      moodTrend,
+      checkInsThisWeek: checkIns?.length || 0,
+      modulesCompletedThisWeek: completions?.length || 0,
+    });
+  };
+
   const fetchData = useCallback(async () => {
     // IMPORTANT: Don't mark the enterprise portal as "not loading" until we've
     // actually finished checking whether the user has an organization.
@@ -212,113 +318,8 @@ export function useEnterprise() {
     }
   }, [user, userOrgId, userOrgLoading]);
 
-  const calculateAnalytics = async (memberIds: string[]) => {
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-
-    const fourteenDaysAgo = new Date();
-    fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
-
-    // Fetch current week check ins for all members
-    const { data: checkIns } = await supabase
-      .from('check_ins')
-      .select('user_id, mood_int, stress_int, created_at')
-      .in('user_id', memberIds)
-      .gte('created_at', sevenDaysAgo.toISOString());
-
-    // Fetch previous week check ins for trend calculation
-    const { data: previousWeekCheckIns } = await supabase
-      .from('check_ins')
-      .select('mood_int')
-      .in('user_id', memberIds)
-      .gte('created_at', fourteenDaysAgo.toISOString())
-      .lt('created_at', sevenDaysAgo.toISOString());
-
-    // Fetch assessments
-    const { data: assessments } = await supabase
-      .from('clinical_assessments')
-      .select('user_id, assessment_type, total_score, severity')
-      .in('user_id', memberIds)
-      .eq('assessment_type', 'who5');
-
-    // Fetch module completions
-    const { data: completions } = await supabase
-      .from('module_completions')
-      .select('user_id, completed_at')
-      .in('user_id', memberIds)
-      .gte('completed_at', sevenDaysAgo.toISOString());
-
-    // Calculate metrics
-    const activeUsers = new Set(checkIns?.map(c => c.user_id) || []);
-    const engagementRate = (activeUsers.size / memberIds.length) * 100;
-
-    const usersWithAssessments = new Set(assessments?.map(a => a.user_id) || []);
-    const assessmentCompletionRate = (usersWithAssessments.size / memberIds.length) * 100;
-
-    // Average mood and stress for current week
-    const avgMood = checkIns && checkIns.length > 0
-      ? checkIns.reduce((sum, c) => sum + c.mood_int, 0) / checkIns.length
-      : 0;
-    const avgStress = checkIns && checkIns.length > 0
-      ? checkIns.reduce((sum, c) => sum + c.stress_int, 0) / checkIns.length
-      : 0;
-
-    // Calculate mood trend by comparing current week to previous week
-    const previousAvgMood = previousWeekCheckIns && previousWeekCheckIns.length > 0
-      ? previousWeekCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / previousWeekCheckIns.length
-      : 0;
-
-    let moodTrend: 'up' | 'down' | 'stable' = 'stable';
-    if (previousAvgMood > 0 && avgMood > 0) {
-      const difference = avgMood - previousAvgMood;
-      // Use 0.5 point threshold for meaningful change
-      if (difference >= 0.5) moodTrend = 'up';
-      else if (difference <= -0.5) moodTrend = 'down';
-    }
-
-    // Wellbeing distribution based on WHO-5
-    const latestWho5ByUser = new Map<string, number>();
-    assessments?.forEach((a: { user_id: string; assessment_type: string; total_score: number; severity: string }) => {
-      if (a.assessment_type === 'who5') {
-        // WHO-5 score is 0-25, convert to percentage
-        const percentage = (a.total_score / 25) * 100;
-        const existing = latestWho5ByUser.get(a.user_id);
-        if (!existing) {
-          latestWho5ByUser.set(a.user_id, percentage);
-        }
-      }
-    });
-
-    let goodCount = 0;
-    let moderateCount = 0;
-    let lowCount = 0;
-    latestWho5ByUser.forEach(score => {
-      if (score >= 50) goodCount++;
-      else if (score >= 29) moderateCount++;
-      else lowCount++;
-    });
-
-    const totalWithAssessment = latestWho5ByUser.size || 1;
-    const wellBeingDistribution = {
-      good: (goodCount / totalWithAssessment) * 100,
-      moderate: (moderateCount / totalWithAssessment) * 100,
-      low: (lowCount / totalWithAssessment) * 100,
-    };
-
-    setAnalytics({
-      totalMembers: memberIds.length,
-      averageMoodScore: avgMood,
-      averageStressScore: avgStress,
-      wellBeingDistribution,
-      engagementRate,
-      assessmentCompletionRate,
-      moodTrend,
-      checkInsThisWeek: checkIns?.length || 0,
-      modulesCompletedThisWeek: completions?.length || 0,
-    });
-  };
-
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     fetchData();
   }, [fetchData]);
 

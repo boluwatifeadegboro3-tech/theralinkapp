@@ -38,6 +38,7 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
   const [newTask, setNewTask] = useState('');
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronizes state with localStorage (an external store) when the signed-in user changes, not render-computable
     if (user) setTasks(loadTasks(user.id));
   }, [user]);
 

@@ -16,6 +16,7 @@ export function useTherapistRequestCount(): number {
 
   useEffect(() => {
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- guard clause before kicking off the async fetch below, not derivable from render
       setCount(0);
       return;
     }

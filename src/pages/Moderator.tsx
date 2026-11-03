@@ -58,12 +58,6 @@ export default function Moderator() {
     }
   }, [user, userRole, authLoading, navigate]);
 
-  useEffect(() => {
-    if (user && (userRole === 'moderator' || userRole === 'admin')) {
-      fetchData();
-    }
-  }, [user, userRole]);
-
   const reportError = (what: string, error: unknown) => {
     if (!error) return;
     console.error(`[moderator] ${what}`, error);
@@ -142,6 +136,13 @@ export default function Moderator() {
 
     if (strikeData) setUsersWithStrikes(strikeData);
   };
+
+  useEffect(() => {
+    if (user && (userRole === 'moderator' || userRole === 'admin')) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
+      fetchData();
+    }
+  }, [user, userRole]);
 
   const handleResolveFlag = async (flagId: string) => {
     setLoading(true);

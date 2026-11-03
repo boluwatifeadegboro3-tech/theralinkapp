@@ -121,6 +121,7 @@ export function TIPPSkillTool() {
     if (timerRunning && timeLeft > 0) {
       timerRef.current = setInterval(() => setTimeLeft(t => t - 1), 1000);
     } else if (timeLeft === 0 && timerRunning) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- countdown reaching zero stops the setInterval subscription managed by this same effect
       setTimerRunning(false);
     }
     return () => { if (timerRef.current) clearInterval(timerRef.current); };

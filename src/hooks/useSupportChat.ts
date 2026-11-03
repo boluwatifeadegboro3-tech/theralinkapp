@@ -530,7 +530,9 @@ export function useSupportChat() {
       setIsPriming(false);
     }
   }, [user, checkInContext]);
-  primeRef.current = primeWithAiOpening;
+  useEffect(() => {
+    primeRef.current = primeWithAiOpening;
+  }, [primeWithAiOpening]);
 
   const sendMessage = useCallback(async (input: string) => {
     if (!input.trim()) return;
@@ -855,6 +857,7 @@ export function useSupportChat() {
   // Load conversations on mount
   useEffect(() => {
     if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
       fetchConversations();
     }
   }, [user, fetchConversations]);

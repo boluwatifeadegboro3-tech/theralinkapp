@@ -145,6 +145,7 @@ export default function TherapistProfilePage() {
 
   // Connected clients see the live messaging rules the therapist has set.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets stale messaging state when the precondition no longer holds (disconnect/sign-out); the other branch does the async fetch
     if (!user || !id || connectionStatus !== 'active') { setMessaging(null); return; }
     (async () => {
       const { data: tc } = await supabase.from('therapist_clients').select('id')
@@ -202,6 +203,7 @@ export default function TherapistProfilePage() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited calls resolve, not synchronously in the effect
     refreshConnection();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, user]);
@@ -211,6 +213,7 @@ export default function TherapistProfilePage() {
   // atomic request-with-intake flow rather than duplicating it.
   useEffect(() => {
     if (!loading && searchParams.get('request') === '1' && connectionStatus === null) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing dialog state from the `?request=1` URL param once loading/connectionStatus are known; requestDialogOpen is also user-toggleable (closed via the dialog's own controls), so it can't be purely derived during render
       setRequestDialogOpen(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
