@@ -1,3 +1,4 @@
+import type React from "react";
 import { BrandLoader } from '@/components/BrandLoader';
 import { fitsNow } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
@@ -290,7 +291,7 @@ function CarryingStage({
 
 /* -------------------------- Stage B: Path (unified) -------------------------- */
 
-const SLOT_META: Partial<Record<FocusSlot, { label: string; icon: JSX.Element }>> = {
+const SLOT_META: Partial<Record<FocusSlot, { label: string; icon: React.JSX.Element }>> = {
   right_now: { label: 'Right now', icon: <Sunrise className="h-4 w-4" /> },
   later_today: { label: 'Later today', icon: <Sun className="h-4 w-4" /> },
   this_afternoon: { label: 'This afternoon', icon: <CloudSun className="h-4 w-4" /> },

@@ -20,7 +20,7 @@ export function SituationProtocol({ situationType, onComplete }: SituationProtoc
   };
   const [stageIndex, setStageIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(protocol.stages[0].durationSeconds);
-  const intervalRef = useRef<ReturnType<typeof setInterval>>();
+  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
   const stage = protocol.stages[stageIndex];
 

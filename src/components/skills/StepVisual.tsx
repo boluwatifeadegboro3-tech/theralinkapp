@@ -1,3 +1,4 @@
+import type React from "react";
 import { motion, useReducedMotion } from 'framer-motion';
 
 type Kind =
@@ -58,7 +59,7 @@ export function StepVisual({ text, category }: { text: string; category?: string
   const reduce = useReducedMotion();
   const loop = { repeat: Infinity, ease: 'easeInOut' as const };
 
-  let art: JSX.Element;
+  let art: React.JSX.Element;
   if (kind === 'breathe-in' || kind === 'breathe-out' || kind === 'hold') {
     const scale = kind === 'breathe-in' ? [0.6, 1] : kind === 'breathe-out' ? [1, 0.6] : [0.85, 0.85];
     art = (

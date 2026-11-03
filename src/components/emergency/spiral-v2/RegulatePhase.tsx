@@ -20,7 +20,7 @@ export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
   const [breathState, setBreathState] = useState<BreathState>('inhale');
   const [elapsed, setElapsed] = useState(0);
   const cycle = Math.floor(elapsed / CYCLE_DURATION);
-  const intervalRef = useRef<ReturnType<typeof setInterval>>();
+  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
   useEffect(() => {
     intervalRef.current = setInterval(() => {

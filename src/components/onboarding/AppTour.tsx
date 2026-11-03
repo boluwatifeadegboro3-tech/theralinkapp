@@ -1,3 +1,4 @@
+import type React from "react";
 import { useState, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion, type Transition } from 'framer-motion';
@@ -61,7 +62,7 @@ function waitForDashboardPaint(path: string, fallbackMs: number, onReady: () => 
 
 interface Step {
   title: string;
-  body: string | JSX.Element;
+  body: string | React.JSX.Element;
   cta: string;
   onCta?: () => void;
   showLogo?: boolean;
