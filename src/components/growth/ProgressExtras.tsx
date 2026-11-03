@@ -48,20 +48,25 @@ function useExtras() {
 function AssessmentRowView({ t }: { t: AssessmentTrend }) {
   const label = NAMES[t.type];
   return (
-    <li className="py-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-sm font-medium text-foreground">{label.what}</p>
-        <p className="font-display text-xl leading-none tabular-nums text-foreground">
-          {t.count > 1 && <span className="text-muted-foreground">{t.first} → </span>}{t.latest}
+    <li className="py-4 first:pt-2 last:pb-2">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-foreground">{label.what}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{label.name} · last taken {format(new Date(t.latestDate), 'd MMM')}{t.count > 1 ? ` · ${t.count} times` : ''}</p>
+        </div>
+        <p className="shrink-0 font-display text-2xl leading-none tabular-nums text-foreground">
+          {t.count > 1 && <span className="text-base text-muted-foreground">{t.first} → </span>}{t.latest}
         </p>
       </div>
-      <div className="mt-1 flex items-center justify-between gap-3 text-xs text-muted-foreground">
-        <span className="capitalize">{t.count > 1 ? `${sev(t.firstSeverity)} → ${sev(t.latestSeverity)}` : sev(t.latestSeverity)}</span>
-        <span>{label.name}, {format(new Date(t.latestDate), 'd MMM')}</span>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium capitalize text-foreground">{sev(t.latestSeverity)}</span>
+        {t.count > 1 && t.firstSeverity !== t.latestSeverity && (
+          <span className="text-[11px] capitalize text-muted-foreground">was {sev(t.firstSeverity)}</span>
+        )}
+        {t.improved !== null && (
+          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${t.improved ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}>{t.improved ? 'Improved since your first' : 'Harder than your first'}</span>
+        )}
       </div>
-      {t.improved !== null && (
-        <p className={`mt-1.5 text-xs font-medium ${t.improved ? 'text-primary' : 'text-destructive'}`}>{t.improved ? 'Improved since your first' : 'Harder than your first'}</p>
-      )}
     </li>
   );
 }
