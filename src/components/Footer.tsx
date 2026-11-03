@@ -134,10 +134,10 @@ export function Footer() {
         <div className="flex flex-col items-center gap-4 text-center">
           <p className="font-sans text-[13px] text-muted-foreground">© {year} Theralink</p>
           <div className="flex items-center justify-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border-[1.5px] border-card-border text-muted-foreground text-[13px] font-sans">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border border-card-border text-muted-foreground text-[13px] font-sans">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" /> {t('footer.badgeGdpr', 'GDPR')}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border-[1.5px] border-card-border text-muted-foreground text-[13px] font-sans">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill border border-card-border text-muted-foreground text-[13px] font-sans">
               <Globe className="h-3.5 w-3.5" aria-hidden="true" /> {t('footer.badgeUk', 'UK')}
             </span>
           </div>

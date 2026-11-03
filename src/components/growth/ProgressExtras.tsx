@@ -48,17 +48,23 @@ function useExtras() {
 function AssessmentRowView({ t }: { t: AssessmentTrend }) {
   const label = NAMES[t.type];
   return (
-    <li className="flex items-center justify-between gap-3 py-3">
-      <div className="min-w-0">
-        <p className="text-sm font-medium text-foreground">{label.what} <span className="font-normal text-muted-foreground">· {label.name}</span></p>
-        <p className="mt-0.5 text-xs capitalize text-muted-foreground">
-          {t.count > 1 ? `${sev(t.firstSeverity)} → ${sev(t.latestSeverity)}` : sev(t.latestSeverity)} · {format(new Date(t.latestDate), 'd MMM')}
+    <li className="py-4 first:pt-2 last:pb-2">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-foreground">{label.what}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{label.name} · last taken {format(new Date(t.latestDate), 'd MMM')}{t.count > 1 ? ` · ${t.count} times` : ''}</p>
+        </div>
+        <p className="shrink-0 font-display text-2xl leading-none tabular-nums text-foreground">
+          {t.count > 1 && <span className="text-base text-muted-foreground">{t.first} → </span>}{t.latest}
         </p>
       </div>
-      <div className="shrink-0 text-right">
-        <p className="font-display text-lg leading-none text-foreground">{t.count > 1 ? <><span className="text-muted-foreground">{t.first} → </span>{t.latest}</> : t.latest}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-medium capitalize text-foreground">{sev(t.latestSeverity)}</span>
+        {t.count > 1 && t.firstSeverity !== t.latestSeverity && (
+          <span className="text-[11px] capitalize text-muted-foreground">was {sev(t.firstSeverity)}</span>
+        )}
         {t.improved !== null && (
-          <p className={`mt-1 text-[11px] font-medium ${t.improved ? 'text-primary' : 'text-destructive'}`}>{t.improved ? 'Improved' : 'Harder'} ({t.change > 0 ? '+' : ''}{t.change})</p>
+          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${t.improved ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}>{t.improved ? 'Improved since your first' : 'Harder than your first'}</span>
         )}
       </div>
     </li>
@@ -70,46 +76,86 @@ export function AssessmentProgressCard() {
   if (!data) return null;
   return (
     <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader icon={ClipboardCheck} title="Your questionnaires" subtitle="Standard questionnaires therapists use, comparing your first and latest answers." />
+      <CardHeader icon={ClipboardCheck} title="Your questionnaires" />
       {data.assessments.length ? (
-        <ul className="mt-3 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
+        <ul className="mt-2 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
       ) : (
         <p className="mt-3 text-sm text-muted-foreground">You haven't taken one yet. Taking one now gives you a starting point to compare against later.</p>
       )}
-      <Link to="/assessment" className="mt-3 inline-block text-xs font-medium text-primary">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
+      <Link to="/assessment" className="mt-3 inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-medium text-primary hover:border-primary/40">{data.assessments.length ? 'Take one again' : 'Take a questionnaire'}</Link>
     </section>
   );
 }
 
-/** Mind-body link, bounce-back speed, what worked and homework — each line only when the data backs it. */
-export function HowYouCopeCard() {
+/** Mind-body link, bounce-back speed, steady/hard day split and homework — each only when the data backs it. */
+export function HowYouCopeCard({ daily = [] }: { daily?: { entries: number; state?: string | null }[] }) {
   const { data } = useExtras();
   if (!data) return null;
   const { sleep, bounce, homework } = data;
-  if (!sleep && !bounce && !homework) return null;
+  const counted = daily.filter((d) => d.entries > 0);
+  const steady = counted.filter((d) => d.state === 'steady').length;
+  const hard = counted.filter((d) => d.state === 'hard').length;
+  const hasDays = counted.length >= 3;
+  if (!sleep && !bounce && !homework && !hasDays) {
+    return (
+      <section className="rounded-2xl border border-dashed border-border bg-card p-5 sm:p-6">
+        <p className="text-sm leading-6 text-muted-foreground">This fills in after a few more check-ins that include your sleep and mood. Nothing is guessed.</p>
+      </section>
+    );
+  }
   return (
     <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <CardHeader icon={Activity} title="Recovery and steadiness" subtitle="How sleep, hard days and practice show up in your check-ins." />
-      <div className="mt-4 space-y-5">
+      <CardHeader icon={Activity} title="Recovery and steadiness" />
+      {hasDays && (
+        <div className="mt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Your days</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {[['With an entry', counted.length], ['Steadier', steady], ['Harder', hard]].map(([l, v]) => (
+              <div key={l} className="rounded-xl bg-muted/40 px-3 py-2.5">
+                <div className="text-[11px] text-muted-foreground">{l}</div>
+                <div className="mt-0.5 font-display text-xl tabular-nums text-foreground">{v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="mt-5 divide-y divide-border">
         {sleep && (
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Sleep and mood</p>
-            <p className="mt-1.5 text-sm text-foreground">After poor sleep your mood averaged <b>{sleep.lowSleepMood}/10</b>; after good sleep, <b>{sleep.goodSleepMood}/10</b>.</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">{sleep.lowCount} poor-sleep and {sleep.goodCount} good-sleep check-ins</p>
+          <div className="py-4 first:pt-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Sleep and mood</p>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <div className="rounded-xl border border-border px-3 py-2.5">
+                <div className="text-[11px] text-muted-foreground">Mood after poor sleep</div>
+                <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.lowSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
+                <div className="text-[11px] text-muted-foreground">{sleep.lowCount} check-ins</div>
+              </div>
+              <div className="rounded-xl border border-border px-3 py-2.5">
+                <div className="text-[11px] text-muted-foreground">Mood after good sleep</div>
+                <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.goodSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
+                <div className="text-[11px] text-muted-foreground">{sleep.goodCount} check-ins</div>
+              </div>
+            </div>
           </div>
         )}
         {bounce && (
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Bouncing back</p>
-            <p className="mt-1.5 text-sm text-foreground">
-              After a hard day, getting back to a steadier day took about <b>{bounce.earlierDays} days</b> earlier on and <b>{bounce.recentDays} days</b> recently.
-            </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">Based on {bounce.episodes} hard days</p>
+          <div className="py-4 first:pt-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Bouncing back after a hard day</p>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <div className="rounded-xl border border-border px-3 py-2.5">
+                <div className="text-[11px] text-muted-foreground">Earlier on</div>
+                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.earlierDays} <span className="text-xs text-muted-foreground">days</span></div>
+              </div>
+              <div className="rounded-xl border border-border px-3 py-2.5">
+                <div className="text-[11px] text-muted-foreground">Recently</div>
+                <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.recentDays} <span className="text-xs text-muted-foreground">days</span></div>
+              </div>
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">Based on {bounce.episodes} hard days</p>
           </div>
         )}
         {homework && (
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">From your therapist</p>
+          <div className="py-4 first:pt-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">From your therapist</p>
             <div className="mt-2 flex items-center gap-3">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${(homework.done / homework.total) * 100}%` }} /></div>
               <span className="shrink-0 text-xs text-muted-foreground">{homework.done} of {homework.total} done</span>

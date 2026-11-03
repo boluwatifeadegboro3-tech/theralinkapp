@@ -46,7 +46,7 @@ export function NextStepFooter({ currentPage, prefer, prompt }: NextStepFooterPr
   const items = ordered.slice(0, 4);
 
   return (
-    <section className="mt-10 mb-6 rounded-2xl border-[1.5px] border-card-border bg-card/60 p-5">
+    <section className="mt-10 mb-6 rounded-2xl border border-card-border bg-card/60 p-5">
       <p className="eyebrow mb-3" style={{ color: 'hsl(var(--sage))' }}>{t('nextStep.eyebrow')}</p>
       <p className="text-sm text-foreground/85 mb-4">{prompt ?? t('nextStep.defaultPrompt')}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -55,7 +55,7 @@ export function NextStepFooter({ currentPage, prefer, prompt }: NextStepFooterPr
             key={key}
             type="button"
             onClick={() => navigate(to)}
-            className="group flex items-center justify-between gap-3 rounded-xl border-[1.5px] border-card-border bg-card px-4 py-3 text-left text-sm font-medium text-foreground hover:border-primary/50 hover:bg-primary/5 transition-colors"
+            className="group flex items-center justify-between gap-3 rounded-xl border border-card-border bg-card px-4 py-3 text-left text-sm font-medium text-foreground hover:border-primary/50 hover:bg-primary/5 transition-colors"
           >
             <span className="inline-flex items-center gap-2.5">
               <Icon className="h-4 w-4 text-primary" />

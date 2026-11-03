@@ -178,11 +178,11 @@
     },
     "dashboard": {
       "title": "당신의 대시보드",
-      "description": "진행 상황을 추적하고, 가이드 트랙에 접근하며, 맞춤형 추천으로 감정적 웰빙 여정을 관리하세요."
+      "description": "치료 도구, 가이드 프로그램, 전문가 지원, 맞춤형 다음 단계를 위한 공간."
     },
     "checkIn": {
       "title": "Daily Check-In",
-      "description": "지금 기분이 어떤지 돌아보는 데 60초만 투자하세요. 기분과 스트레스 수준을 추적하고 시간이 지나면서 자기 인식을 키워보세요."
+      "description": "지금 어떤지 알아차리는 짧은 멈춤. Theralink가 알맞은 도구, 프로그램 또는 지원을 제안합니다."
     },
     "tracks": {
       "title": "가이드 트랙",
@@ -222,7 +222,7 @@
     },
     "journal": {
       "title": "당신의 저널",
-      "description": "개인 메모, 기분 추적 기록, 시간에 따른 인사이트로 당신의 여정을 되돌아보세요."
+      "description": "웰빙을 돕는 개인 메모와 성찰을 위한 비공개 공간."
     },
     "reflections": {
       "title": "내 성찰",
@@ -455,7 +455,7 @@
     },
     "meta": {
       "title": "앱 가이드",
-      "description": "Theralink가 제공하는 모든 기능에 대한 전체 안내 — 매일 체크인, Thera AI 채팅, 툴킷 연습, 진행 상황 추적 등."
+      "description": "Theralink의 모든 것을 담은 완전 가이드: 치료 도구, 가이드 프로그램, Thera AI, 전문가 지원, 진행 상황 등."
     }
   },
   "becomeTherapistPage": {

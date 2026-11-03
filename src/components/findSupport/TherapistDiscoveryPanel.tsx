@@ -220,81 +220,96 @@ export function TherapistDiscoveryPanel({
     return Array.from(countries).sort((a, b) => a.localeCompare(b)).slice(0, 40);
   }, [therapists]);
 
+  const activeFilterCount =
+    focusAreas.length + modalities.length + languages.length + (sessionFormat ? 1 : 0) + (acceptingOnly ? 1 : 0) + (location ? 1 : 0);
+  const clearAll = () => {
+    setQuery(''); setLocation(''); setFocusAreas([]); setModalities([]); setLanguages([]); setSessionFormat(''); setAcceptingOnly(false);
+  };
+
   return (
     <div>
-      {/* Lead row: search + location */}
-      <div className="grid sm:grid-cols-[1fr_220px] gap-3 mb-3">
-        <div
-          className="flex items-center gap-2 rounded-xl px-3 py-2"
-          style={{ background: cream, border: `1px solid ${sage}66` }}
-        >
-          <Search className="h-4 w-4" style={{ color: forestDeep }} />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t('therapistDiscoveryPanel.searchPlaceholder')}
-            className="flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-60"
-            style={{ color: ink }}
-            aria-label={t('therapistDiscoveryPanel.searchAriaLabel')}
-          />
-        </div>
-        <select
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          className="rounded-xl px-3 py-2 text-[14px] outline-none"
-          style={{ background: cream, border: `1px solid ${sage}66`, color: ink }}
-          aria-label={t('therapistDiscoveryPanel.locationAriaLabel')}
-        >
-          <option value="">{t('therapistDiscoveryPanel.anywhereWorldwide')}</option>
-          <option value="__online">{t('therapistDiscoveryPanel.onlineRemote')}</option>
-          {countryOptions.map((c) => <option key={c} value={c}>{c}</option>)}
-          {UK_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
-        </select>
-      </div>
-
-      {/* Quick picks */}
-      <div className="flex flex-wrap items-center gap-1.5 mb-3">
-        <span className="text-[12px] mr-1" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.quickPicks')}</span>
-        {QUICK_PICKS.map((q) => {
-          const on = q.values.some(v => focusAreas.includes(v));
-          return (
-            <button
-              key={q.label}
-              type="button"
-              onClick={() => setFocusAreas(on
-                ? focusAreas.filter(x => !q.values.includes(x))
-                : [...focusAreas, ...q.values.filter(v => !focusAreas.includes(v))])}
-              className="text-xs px-2.5 py-1 rounded-full border transition-colors"
-              style={on
-                ? { background: forestDeep, color: cream, borderColor: forestDeep }
-                : { background: cream, color: ink, borderColor: `${sage}88` }}
-            >{q.label}</button>
-          );
-        })}
-        <button
-          type="button"
-          onClick={() => setAcceptingOnly(v => !v)}
-          className="text-xs px-2.5 py-1 rounded-full border transition-colors"
-          style={acceptingOnly
-            ? { background: forestDeep, color: cream, borderColor: forestDeep }
-            : { background: cream, color: ink, borderColor: `${sage}88` }}
-        >{t('therapistDiscoveryPanel.acceptingClients')}</button>
-      </div>
-
-      {/* More filters expander */}
-      <button
-        type="button"
-        onClick={() => setShowMore(s => !s)}
-        className="inline-flex items-center gap-1 text-[13px] mb-3"
-        style={{ color: forestDeep }}
-        aria-expanded={showMore}
+      <div
+        className="rounded-2xl p-4 sm:p-5 mb-6 space-y-4"
+        style={{ background: cream, border: `1px solid ${sage}55` }}
       >
-        {t('therapistDiscoveryPanel.moreFilters')}
-        <ChevronDown
-          className="h-4 w-4 transition-transform"
-          style={{ transform: showMore ? 'rotate(180deg)' : 'none' }}
-        />
-      </button>
+        {/* Search + location */}
+        <div className="grid sm:grid-cols-[1fr_220px] gap-3">
+          <div
+            className="flex items-center gap-2 rounded-xl px-3 py-2.5"
+            style={{ background: 'hsl(var(--card))', border: `1px solid ${sage}66` }}
+          >
+            <Search className="h-4 w-4 shrink-0" style={{ color: forestDeep }} />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('therapistDiscoveryPanel.searchPlaceholder')}
+              className="flex-1 min-w-0 bg-transparent outline-none text-[14px] placeholder:opacity-60"
+              style={{ color: ink }}
+              aria-label={t('therapistDiscoveryPanel.searchAriaLabel')}
+            />
+          </div>
+          <select
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            className="rounded-xl px-3 py-2.5 text-[14px] outline-none"
+            style={{ background: 'hsl(var(--card))', border: `1px solid ${sage}66`, color: ink }}
+            aria-label={t('therapistDiscoveryPanel.locationAriaLabel')}
+          >
+            <option value="">{t('therapistDiscoveryPanel.anywhereWorldwide')}</option>
+            <option value="__online">{t('therapistDiscoveryPanel.onlineRemote')}</option>
+            {countryOptions.map((c) => <option key={c} value={c}>{c}</option>)}
+            {UK_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+          </select>
+        </div>
+
+        {/* Quick picks: one tidy row that scrolls sideways on phones */}
+        <div>
+          <div className="text-[12px] mb-2" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.quickPicks')}</div>
+          <div className="flex gap-1.5 overflow-x-auto sm:flex-wrap -mx-1 px-1 pb-1">
+            {QUICK_PICKS.map((q) => {
+              const on = q.values.some(v => focusAreas.includes(v));
+              return (
+                <button
+                  key={q.label}
+                  type="button"
+                  onClick={() => setFocusAreas(on
+                    ? focusAreas.filter(x => !q.values.includes(x))
+                    : [...focusAreas, ...q.values.filter(v => !focusAreas.includes(v))])}
+                  className={`${chipBase} whitespace-nowrap shrink-0`}
+                  style={on ? chipOn : chipOff}
+                >{q.label}</button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setAcceptingOnly(v => !v)}
+              className={`${chipBase} whitespace-nowrap shrink-0`}
+              style={acceptingOnly ? chipOn : chipOff}
+            >{t('therapistDiscoveryPanel.acceptingClients')}</button>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 pt-1 border-t" style={{ borderColor: `${sage}44` }}>
+          <button
+            type="button"
+            onClick={() => setShowMore(s => !s)}
+            className="inline-flex items-center gap-1 text-[13px] pt-3"
+            style={{ color: forestDeep }}
+            aria-expanded={showMore}
+          >
+            {t('therapistDiscoveryPanel.moreFilters')}
+            <ChevronDown
+              className="h-4 w-4 transition-transform"
+              style={{ transform: showMore ? 'rotate(180deg)' : 'none' }}
+            />
+          </button>
+          {activeFilterCount > 0 && (
+            <button type="button" onClick={clearAll} className="text-[13px] pt-3 underline-offset-4 hover:underline" style={{ color: inkSoft }}>
+              Clear filters
+            </button>
+          )}
+        </div>
+      </div>
 
       {showMore && (
         <div
@@ -394,6 +409,11 @@ export function TherapistDiscoveryPanel({
       )}
 
       {/* Results */}
+      {!loading && therapists.length > 0 && (
+        <p className="text-[13px] mb-3" style={{ color: inkSoft }}>
+          {filtered.length === 1 ? '1 therapist' : `${filtered.length} therapists`}
+        </p>
+      )}
       {loading ? (
         <div className="text-center py-12 text-[14px]" style={{ color: inkSoft, fontStyle: 'italic' }}>
           {t('therapistDiscoveryPanel.loading')}

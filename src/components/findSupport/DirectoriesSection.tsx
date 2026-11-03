@@ -168,7 +168,7 @@ export function DirectoriesSection({
                       href={d.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group rounded-xl p-4 transition-all hover:shadow-md"
+                      className="group rounded-xl p-4 transition-all hover:shadow-lift"
                       style={{ background: '#ffffff', border: `1px solid ${sage}44` }}
                     >
                       <div className="flex items-start justify-between gap-3 mb-1">

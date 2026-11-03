@@ -2982,6 +2982,7 @@ export type Database = {
           location: string | null
           max_client_age: number | null
           memberships: string | null
+          messaging_quiet_hours: Json | null
           min_client_age: number | null
           moderation_reason: string | null
           moderation_updated_at: string | null
@@ -3186,6 +3187,7 @@ export type Database = {
           location?: string | null
           max_client_age?: number | null
           memberships?: string | null
+          messaging_quiet_hours?: Json | null
           min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
@@ -3390,6 +3392,7 @@ export type Database = {
           location?: string | null
           max_client_age?: number | null
           memberships?: string | null
+          messaging_quiet_hours?: Json | null
           min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
@@ -4681,6 +4684,71 @@ export type Database = {
           stripe_customer_id?: string | null
           subscription_end?: string | null
           updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      support_ticket_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          sender_id: string
+          sender_role: string
+          ticket_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          sender_id: string
+          sender_role: string
+          ticket_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+          sender_role?: string
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_ticket_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_tickets: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          status?: string
+          subject?: string
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -7510,6 +7578,10 @@ export type Database = {
           pending_sessions: number
         }[]
       }
+      get_therapist_public_boundaries: {
+        Args: { p_therapist_id: string }
+        Returns: Json
+      }
       get_therapist_ratings_aggregate: {
         Args: { p_therapist_ids: string[] }
         Returns: {
@@ -7571,6 +7643,7 @@ export type Database = {
         Returns: boolean
       }
       is_verified_therapist: { Args: { _uid: string }; Returns: boolean }
+      is_within_quiet_hours: { Args: { p_quiet_hours: Json }; Returns: boolean }
       join_organization_via_invite: { Args: { p_code: string }; Returns: Json }
       lookup_client_therapist_invite: {
         Args: { _token: string }
@@ -7612,6 +7685,28 @@ export type Database = {
           p_title: string
         }
         Returns: undefined
+      }
+      org_department_wellbeing: {
+        Args: { p_org_id: string }
+        Returns: {
+          active_members: number
+          avg_mood: number
+          avg_stress: number
+          department_id: string
+          members: number
+        }[]
+      }
+      org_wellbeing_trend: {
+        Args: { p_org_id: string; p_weeks?: number }
+        Returns: {
+          active_members: number
+          avg_mood: number
+          avg_sleep: number
+          avg_stress: number
+          check_ins: number
+          tools_completed: number
+          week_start: string
+        }[]
       }
       promote_circle_waitlist_member: {
         Args: { p_circle_id: string; p_user_id: string }

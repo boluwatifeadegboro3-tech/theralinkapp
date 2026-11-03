@@ -101,27 +101,28 @@ function dedupe(rows: Row[]): Row[] {
 // Every time it came up, with a direct link to the entry where they said it.
 function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; count?: number }) {
   const shown = occurrences.slice(0, 6);
+  const notes = shown.filter((o) => o.note).slice(0, 2);
   return (
-    <div className="mt-2">
-      <p className="text-xs font-medium text-foreground/80">
-        {count && count > 1 ? `You mentioned this ${count} times:` : 'Where you mentioned this:'}
+    <div className="mt-3">
+      <p className="text-xs text-muted-foreground">
+        {count && count > 1 ? `Mentioned ${count} times` : 'Mentioned on'}
       </p>
-      <ul className="mt-1 space-y-1">
+      <div className="mt-1.5 flex flex-wrap gap-1.5">
         {shown.map((o, i) => {
           const day = format(new Date(`${o.date}T00:00:00`), 'd MMM');
-          const note = o.note ? (o.note.length > 90 ? `${o.note.slice(0, 87).trimEnd()}…` : o.note) : '';
-          return (
-            <li key={`${o.date}-${i}`} className="text-xs leading-5 text-muted-foreground">
-              {o.href ? (
-                <Link to={o.href} className="font-medium text-primary hover:underline">{day} · see what you wrote</Link>
-              ) : (
-                <span className="font-medium">{day} · in a moment or chat with Thera</span>
-              )}
-              {note && <span className="block italic">&ldquo;{note}&rdquo;</span>}
-            </li>
+          return o.href ? (
+            <Link key={`${o.date}-${i}`} to={o.href} title="See what you wrote" className="rounded-full border border-primary/30 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/5">{day}</Link>
+          ) : (
+            <span key={`${o.date}-${i}`} title="In a moment or chat with Thera" className="rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">{day}</span>
           );
         })}
-      </ul>
+      </div>
+      {notes.map((o, i) => (
+        <p key={`n-${i}`} className="mt-2 border-l-2 border-primary/25 pl-2.5 text-xs italic leading-5 text-muted-foreground">
+          &ldquo;{o.note!.length > 90 ? `${o.note!.slice(0, 87).trimEnd()}…` : o.note}&rdquo;
+        </p>
+      ))}
+      {shown.some((o) => o.href) && <p className="mt-1.5 text-[11px] text-muted-foreground">Tap a green date to see what you wrote.</p>}
     </div>
   );
 }

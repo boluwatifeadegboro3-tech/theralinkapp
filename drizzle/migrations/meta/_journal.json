@@ -92,6 +92,41 @@
       "when": 1793043064350,
       "tag": "0012_intake_gated_connection_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793498004075,
+      "tag": "0013_messaging_quiet_hours",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793498019005,
+      "tag": "0014_public_therapist_boundaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1793633463444,
+      "tag": "0015_support_tickets",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1793644518990,
+      "tag": "0016_org_wellbeing_trend",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793706372552,
+      "tag": "0017_org_department_wellbeing",
+      "breakpoints": true
     }
   ]
 }

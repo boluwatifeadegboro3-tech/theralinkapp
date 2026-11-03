@@ -17,6 +17,7 @@ import {
 import { TrustGovernanceSection } from '@/components/landing/editorial/TrustGovernanceSection';
 
 import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
+import { OrganisationsBand } from '@/components/landing/editorial/OrganisationsBand';
 import { WhatItIs } from '@/components/landing/editorial/client/WhatItIs';
 import { HowItWorksClient } from '@/components/landing/editorial/client/HowItWorksClient';
 import { PrivacySection } from '@/components/landing/editorial/client/PrivacySection';
@@ -190,6 +191,7 @@ export default function Landing() {
             <ScrollFade><TherapistHowItWorks /></ScrollFade>
             <ScrollFade><InternationalBand /></ScrollFade>
             <ScrollFade><TrustGovernanceSection /></ScrollFade>
+            <ScrollFade><OrganisationsBand /></ScrollFade>
 
             <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
               <LazySection minHeight={400}>
@@ -203,7 +205,10 @@ export default function Landing() {
           </>
 
         ) : (
-          <ClientView />
+          <>
+            <ClientView />
+            <ScrollFade><OrganisationsBand /></ScrollFade>
+          </>
         )}
       </main>
 

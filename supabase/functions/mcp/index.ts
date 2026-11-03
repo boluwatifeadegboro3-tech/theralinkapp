@@ -88,7 +88,7 @@ var get_profile_default = defineTool({
 
 // src/lib/mcp/tools/list-check-ins.ts
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.4.0";
-import { z } from "npm:zod@^3.25.0";
+import { z } from "npm:zod@^4.6.7";
 var list_check_ins_default = defineTool2({
   name: "list_check_ins",
   title: "List check-ins",
@@ -127,7 +127,7 @@ var list_check_ins_default = defineTool2({
 
 // src/lib/mcp/tools/list-reflections.ts
 import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.4.0";
-import { z as z2 } from "npm:zod@^3.25.0";
+import { z as z2 } from "npm:zod@^4.6.7";
 var list_reflections_default = defineTool3({
   name: "list_reflections",
   title: "List reflections",

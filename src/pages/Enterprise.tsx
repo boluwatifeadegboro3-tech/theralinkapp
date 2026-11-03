@@ -19,7 +19,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { 
   OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics,
-  OrgWellnessDashboard, OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
+  OrgWellnessDashboard, OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab, OrgProgressTab 
 } from '@/components/enterprise';
 import { useEnterprise } from '@/hooks/useEnterprise';
 import { PageLoader } from '@/components/ui/page-loader';
@@ -182,6 +182,10 @@ export default function Enterprise() {
                   <TrendingUp className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.analytics')}</span>
                 </TabsTrigger>
+                <TabsTrigger value="progress" className="whitespace-nowrap gap-2">
+                  <BarChart3 className="h-4 w-4" />
+                  <span className="hidden sm:inline">Progress</span>
+                </TabsTrigger>
                 <TabsTrigger value="billing" className="whitespace-nowrap gap-2">
                   <CreditCard className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.billing')}</span>
@@ -236,6 +240,10 @@ export default function Enterprise() {
               memberCount={members.length}
               organizationName={organization.name}
             />
+          </TabsContent>
+
+          <TabsContent value="progress">
+            <OrgProgressTab organizationId={organization.id} isAdmin={isOrgAdmin} />
           </TabsContent>
 
           <TabsContent value="billing">

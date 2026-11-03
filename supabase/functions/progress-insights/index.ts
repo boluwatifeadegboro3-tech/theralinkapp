@@ -53,7 +53,7 @@ const schema = {
     month,
   },
 };
-const PROMPT_VERSION = "v8";
+const PROMPT_VERSION = "v9";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -222,7 +222,7 @@ Rules:
 - Use ONLY what is in the notes. Name the real people, places, situations, times and activities they mentioned, using their words (e.g. "Late nights before exams", "Calls with your sister", "Walking to work"). Never invent causes, scores, diagnoses or streaks. Never say something "causes" something; say it "came up together" or "showed up on".
 - NEVER use abstract category labels such as "Current Emotional State", "Current Mood", "Emotional Support", "Physical Exhaustion", "Energy Levels", "Gratitude", "Stress". If the only evidence is a bare feeling with no real-life context, leave it out.
 - Every item needs at least 2 separate dated mentions in the notes. Put the ISO dates (YYYY-MM-DD) in "dates". Drop anything with fewer.
-- patterns — answers "What keeps happening?": recurring PEOPLE, SITUATIONS, EVENTS, CONCERNS and BEHAVIOURS they wrote about (e.g. "Arguments with your manager", "Sunday night worry about work", "Skipping lunch on busy days"), plus links they may not have noticed (things on the same days, a time of day or day of week, what came before harder days). Max 5.
+- patterns — answers "What keeps happening?": recurring PEOPLE, SITUATIONS, EVENTS, CONCERNS and BEHAVIOURS they wrote about (e.g. "Arguments with your manager", "Sunday night worry about work", "Skipping lunch on busy days"), plus links they may not have noticed (things on the same days, a time of day or day of week, what came before harder days). Never name a Theralink tool, exercise or feature as a pattern. Max 5.
 - goingWell — answers "What has gone well in my actual life?": COMPLETED TASKS, DIFFICULT CONVERSATIONS they had, ACHIEVEMENTS and POSITIVE DEVELOPMENTS they described (e.g. "Finished the job application", "Talked to Mum about money"). Not moods, not app usage. Max 5.
 - changing — answers "What is different now compared with before?": changes in real SITUATIONS, RELATIONSHIPS, CONCERNS, DECISIONS and RESPONSES, comparing earlier mentions with recent ones in their words. A line with "how this changed over time" or "this situation so far" gives you their own earlier and current words for the same situation, possibly across several different mentions spanning weeks — prefer these for a genuine arc ("scared to tell Dad" -> "tried to bring it up but chickened out" -> "finally told Dad"), never invent a stage neither of those lines shows. Max 4.
 - helps — answers "What have I found helpful?": actual ACTIONS, CONVERSATIONS, DECISIONS and EXPERIENCES they reported as helpful (kind "life": "Calling your sister", "Deciding to say no to overtime"), mixed with Theralink tools they marked helpful or described as helping (kind "theralink"). Prefer real-life items. Max 6.

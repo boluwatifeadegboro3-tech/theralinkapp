@@ -21,6 +21,16 @@ interface MonthStats {
   steadierDays: number;
   harderDays: number;
   direction: string;
+  averages: { key: string; label: string; value: number | null; prev: number | null; higherIsBetter: boolean }[];
+  weeks: { label: string; checkIns: number; avgMood: number | null }[];
+  bestDay: { date: string; mood: number } | null;
+  hardestDay: { date: string; mood: number } | null;
+  toolsUsed: number;
+  topTools: string[];
+  actionsDone: number;
+  actionsHelpful: number;
+  activeDays: number;
+  daysInMonth: number;
 }
 
 const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at';
@@ -56,7 +66,7 @@ export function MonthInReview() {
       // Same two activity/content signals useProgressStory.ts folds into its
       // score, fetched for the same windows, so this shareable card's number
       // matches Growth.tsx's hero card for the same period.
-      const [{ data }, { data: prevData }, { data: actionData }, { data: prevActionData }, { data: memoryData }, { data: prevMemoryData }] = await Promise.all([
+      const [{ data }, { data: prevData }, { data: actionData }, { data: prevActionData }, { data: memoryData }, { data: prevMemoryData }, { data: toolData }] = await Promise.all([
         supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
           .gte('created_at', start.toISOString()).lte('created_at', end.toISOString())
           .order('created_at', { ascending: true }),
@@ -70,6 +80,9 @@ export function MonthInReview() {
           .gte('last_seen_at', start.toISOString()).lte('last_seen_at', end.toISOString()),
         supabase.from('user_memory_facts' as any).select('kind').eq('user_id', user.id).eq('user_forgotten', false)
           .gte('last_seen_at', prevStart.toISOString()).lt('last_seen_at', start.toISOString()),
+        supabase.from('user_tool_entries').select('tool_type').eq('user_id', user.id)
+          .not('completed_at', 'is', null)
+          .gte('completed_at', start.toISOString()).lte('completed_at', end.toISOString()),
       ]);
       return {
         data, prevData,
@@ -77,16 +90,17 @@ export function MonthInReview() {
         prevActions: (prevActionData?? []) as unknown as { found_helpful: boolean | null }[],
         memoryFacts: (memoryData?? []) as unknown as { kind: string }[],
         prevMemoryFacts: (prevMemoryData?? []) as unknown as { kind: string }[],
+        tools: (toolData ?? []) as { tool_type: string }[],
       };
     };
     const load = async () => {
       // Last full month first; if it's too sparse, show this month so far
       // instead of an empty panel.
       let lastMonth = subMonths(new Date(), 1);
-      let { data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts } = await fetchMonth(lastMonth);
+      let { data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts, tools } = await fetchMonth(lastMonth);
       if (!data || data.length < 3) {
         lastMonth = new Date();
-        ({ data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts } = await fetchMonth(lastMonth));
+        ({ data, prevData, actions, prevActions, memoryFacts, prevMemoryFacts, tools } = await fetchMonth(lastMonth));
       }
 
       if (!data || data.length < 1) { setLoaded(true); return; }
@@ -109,7 +123,50 @@ export function MonthInReview() {
       data.forEach((c) => (c.feeling_tags || []).forEach((tag: string) => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)));
       const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tag]) => tag);
 
+      const avg = (rows: any[] | null | undefined, f: string) => {
+        const v = (rows ?? []).map((r) => r[f]).filter((n): n is number => typeof n === 'number');
+        return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null;
+      };
+      const averages = [
+        { key: 'mood_int', label: 'Mood', higherIsBetter: true },
+        { key: 'sleep_quality_int', label: 'Sleep', higherIsBetter: true },
+        { key: 'energy_level_int', label: 'Energy', higherIsBetter: true },
+        { key: 'stress_int', label: 'Stress', higherIsBetter: false },
+      ].map((a) => ({ ...a, value: avg(data, a.key), prev: avg(prevData, a.key) }))
+        .filter((a) => a.value !== null);
+
+      const monthStart = startOfMonth(lastMonth);
+      const weeks = [0, 1, 2, 3, 4].map((i) => {
+        const rows = data!.filter((c) => {
+          const d = new Date(c.created_at).getDate();
+          return Math.min(4, Math.floor((d - 1) / 7)) === i;
+        });
+        const from = i * 7 + 1;
+        return { label: i === 4 ? `${from}+` : `${from}–${from + 6}`, checkIns: rows.length, avgMood: avg(rows, 'mood_int') };
+      }).filter((w, i) => i < 4 || w.checkIns > 0 || endOfMonth(monthStart).getDate() > 28);
+
+      const withMood = data.filter((c) => typeof c.mood_int === 'number');
+      const best = withMood.reduce<any>((b, c) => (!b || c.mood_int! > b.mood_int ? c : b), null);
+      const worst = withMood.reduce<any>((b, c) => (!b || c.mood_int! < b.mood_int ? c : b), null);
+
+      const toolCounts = new Map<string, number>();
+      (tools ?? []).forEach((x) => toolCounts.set(x.tool_type, (toolCounts.get(x.tool_type) || 0) + 1));
+      const topTools = [...toolCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3)
+        .map(([k]) => {
+          const name = k.replace(/^moment[_-]?/i, '').replace(/cant/i, "can't").replace(/[_-]+/g, ' ').trim();
+          return (name || k).replace(/^\w/, (c) => c.toUpperCase());
+        });
+
       setStats({
+        averages, weeks,
+        bestDay: best && worst && best.mood_int !== worst.mood_int ? { date: format(new Date(best.created_at), 'EEE d MMM'), mood: best.mood_int } : null,
+        hardestDay: best && worst && best.mood_int !== worst.mood_int ? { date: format(new Date(worst.created_at), 'EEE d MMM'), mood: worst.mood_int } : null,
+        toolsUsed: (tools ?? []).length,
+        topTools,
+        actionsDone: actions.length,
+        actionsHelpful: actions.filter((a) => a.found_helpful === true).length,
+        activeDays: days.size,
+        daysInMonth: endOfMonth(lastMonth).getDate(),
         label: format(lastMonth, 'MMMM yyyy'),
         checkIns: data.length,
         wellbeingScore: applyActivityAndContentSignal(wellbeingScoreFor(data), {
@@ -205,6 +262,8 @@ export function MonthInReview() {
         <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} rounded={hasNarrative ? 'top' : 'all'} />
         {hasNarrative && <MonthNarrative month={month!} />}
       </div>
+
+      <MonthDetails stats={stats} />
 
       {/* Off-screen twin used only for the exported image — stripped of feeling
           tags, with a search prompt in place of the "most present" line.
@@ -353,6 +412,95 @@ function MonthNarrative({ month: m }: { month: RealLifeMonth }) {
       )}
       {m.toCarryForward && <MonthNarrativeBlock title="Worth carrying into next month">{m.toCarryForward}</MonthNarrativeBlock>}
       <p className="border-t pt-3 text-[11px]" style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#8ba598' }}>Built only from what you wrote in Theralink.</p>
+    </div>
+  );
+}
+
+/** Organised, evidence-only breakdown of the month: averages vs last month,
+ * week by week, notable days and what was actually used. Anything without
+ * data is simply left out — nothing is estimated. */
+function MonthDetails({ stats: s }: { stats: MonthStats }) {
+  const Section = ({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) => (
+    <section className="rounded-2xl border border-border bg-card p-5">
+      <header className="flex items-baseline gap-3">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">{n}</span>
+        <div className="min-w-0">
+          <h4 className="text-sm font-semibold text-foreground">{title}</h4>
+          {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
+        </div>
+      </header>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+  const maxWeek = Math.max(1, ...s.weeks.map((w) => w.checkIns));
+  let n = 0;
+  return (
+    <div className="space-y-3">
+      <p className="pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">The month in numbers</p>
+
+      {s.averages.length > 0 && (
+        <Section n={++n} title="How you felt on average" hint="Compared with the month before. For stress, lower is easier.">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {s.averages.map((a) => {
+              const diff = a.prev !== null && a.value !== null ? Math.round((a.value - a.prev) * 10) / 10 : null;
+              const better = diff !== null && diff !== 0 && (diff > 0) === a.higherIsBetter;
+              return (
+                <div key={a.key} className="rounded-xl bg-muted/50 p-3">
+                  <p className="text-xs text-muted-foreground">{a.label}</p>
+                  <p className="mt-1 text-xl font-semibold text-foreground">{a.value}<span className="text-xs font-normal text-muted-foreground"> /10</span></p>
+                  <div className="mt-2 h-1 rounded-full bg-background">
+                    <div className="h-1 rounded-full bg-primary" style={{ width: `${(a.value ?? 0) * 10}%` }} />
+                  </div>
+                  <p className={`mt-2 text-[11px] ${better ? 'text-primary' : 'text-muted-foreground'}`}>
+                    {diff === null ? 'No earlier month' : diff === 0 ? 'Same as last month' : `${diff > 0 ? 'Up' : 'Down'} ${Math.abs(diff)} on last month`}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </Section>
+      )}
+
+      <Section n={++n} title="Week by week" hint={`You checked in on ${s.activeDays} of ${s.daysInMonth} days.`}>
+        <ul className="space-y-2.5">
+          {s.weeks.map((w) => (
+            <li key={w.label} className="grid grid-cols-[5rem_1fr_7.5rem] items-center gap-3 text-sm">
+              <span className="text-muted-foreground">Days {w.label}</span>
+              <div className="h-2 rounded-full bg-muted">
+                <div className="h-2 rounded-full bg-primary/70" style={{ width: `${(w.checkIns / maxWeek) * 100}%` }} />
+              </div>
+              <span className="text-right text-xs text-muted-foreground">
+                {w.checkIns} check-in{w.checkIns === 1 ? '' : 's'}{w.avgMood !== null ? ` · mood ${w.avgMood}` : ''}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {(s.bestDay || s.hardestDay) && (
+          <Section n={++n} title="Days that stood out">
+            <dl className="space-y-3 text-sm">
+              {s.bestDay && (<div><dt className="text-xs text-muted-foreground">Lightest day</dt><dd className="mt-0.5 font-medium text-foreground">{s.bestDay.date} · mood {s.bestDay.mood}/10</dd></div>)}
+              {s.hardestDay && (<div><dt className="text-xs text-muted-foreground">Heaviest day</dt><dd className="mt-0.5 font-medium text-foreground">{s.hardestDay.date} · mood {s.hardestDay.mood}/10</dd></div>)}
+            </dl>
+          </Section>
+        )}
+
+        {(s.toolsUsed > 0 || s.actionsDone > 0) && (
+          <Section n={++n} title="What you did for yourself">
+            <dl className="grid grid-cols-2 gap-3 text-sm">
+              {s.toolsUsed > 0 && (<div><dt className="text-xs text-muted-foreground">Tools completed</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.toolsUsed}</dd></div>)}
+              {s.actionsDone > 0 && (<div><dt className="text-xs text-muted-foreground">Steps taken</dt><dd className="mt-0.5 text-xl font-semibold text-foreground">{s.actionsDone}</dd>{s.actionsHelpful > 0 && <p className="text-[11px] text-primary">{s.actionsHelpful} felt helpful</p>}</div>)}
+            </dl>
+            {s.topTools.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {s.topTools.map((tool) => <span key={tool} className="rounded-full bg-muted px-2.5 py-1 text-xs text-foreground">{tool}</span>)}
+              </div>
+            )}
+          </Section>
+        )}
+      </div>
     </div>
   );
 }

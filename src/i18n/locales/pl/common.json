@@ -204,11 +204,11 @@
     },
     "dashboard": {
       "title": "Twój panel",
-      "description": "Śledź swoje postępy, korzystaj ze ścieżek prowadzonych i zarządzaj swoją drogą do dobrostanu emocjonalnego dzięki spersonalizowanym rekomendacjom."
+      "description": "Twoje miejsce na narzędzia terapeutyczne, programy prowadzone, wsparcie specjalistów i spersonalizowane kolejne kroki."
     },
     "checkIn": {
       "title": "Codzienny check-in",
-      "description": "Poświęć 60 sekund, by zastanowić się, jak się czujesz. Śledź swój nastrój, poziom stresu i buduj samoświadomość w czasie."
+      "description": "Krótka chwila, by zauważyć, jak się czujesz, aby Theralink mógł zaproponować odpowiednie narzędzie, program lub wsparcie."
     },
     "tracks": {
       "title": "Ścieżki prowadzone",
@@ -248,7 +248,7 @@
     },
     "journal": {
       "title": "Twój dziennik",
-      "description": "Zastanów się nad swoją drogą dzięki osobistym notatkom, historii śledzenia nastroju i spostrzeżeniom w czasie."
+      "description": "Prywatna przestrzeń na osobiste notatki i refleksje wspierające Twoje samopoczucie."
     },
     "reflections": {
       "title": "Moje refleksje",
@@ -455,7 +455,7 @@
     },
     "meta": {
       "title": "Przewodnik po aplikacji",
-      "description": "Pełny przegląd wszystkiego, co oferuje Theralink — codzienne odprawy, czat z AI Thera, ćwiczenia z zestawu narzędzi, śledzenie postępów i więcej."
+      "description": "Pełny przewodnik po wszystkim, co oferuje Theralink: narzędzia terapeutyczne, programy prowadzone, Thera AI, wsparcie specjalistów, postępy i więcej."
     }
   },
   "becomeTherapistPage": {

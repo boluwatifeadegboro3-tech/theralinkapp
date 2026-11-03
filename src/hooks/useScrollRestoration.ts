@@ -122,7 +122,11 @@ export function useScrollRestoration() {
     window.addEventListener('pagehide', save);
     return () => {
       cancelled = true;
-      save();
+      // No save() here: by the time this cleanup runs the next screen has
+      // already rendered, the page is shorter and scrollY has been clamped
+      // (often to 0). Saving then overwrote the real offset, so cancelling a
+      // feature dropped people at the top of the dashboard. The scroll
+      // listener above already holds the last real position.
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pagehide', save);
       window.removeEventListener('touchstart', stopRestoring);

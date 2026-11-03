@@ -140,7 +140,7 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
                     d.checked
                       ? 'bg-primary text-primary-foreground'
                       : d.isToday
-                        ? 'bg-card border-[1.5px] border-primary/40 text-primary'
+                        ? 'bg-card border border-primary/40 text-primary'
                         : 'bg-card/60 border border-card-border text-muted-foreground'
                   }`}
                 >

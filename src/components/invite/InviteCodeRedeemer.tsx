@@ -96,7 +96,7 @@ export function InviteCodeRedeemer({
     return (
       <div
         className={cn(
-          'flex items-start gap-2 rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 p-4',
+          'flex items-start gap-2 rounded-2xl border border-primary/30 bg-primary/5 p-4',
           className,
         )}
       >
