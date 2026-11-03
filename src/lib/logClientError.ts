@@ -15,7 +15,9 @@ export function logClientError(boundary: 'route' | 'page' | 'root' | 'unhandled'
     // Not real faults: a visitor closing a share sheet, or an old open tab
     // fetching files from a previous release (auto-recovered by reload).
     if (error instanceof DOMException && error.name === 'AbortError') return;
-    if (/cancellation of share|Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(message)) return;
+    // Slow/stalled connections timing out on a page file are network
+    // conditions, not code faults; the screen offers a retry.
+    if (/cancellation of share|Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module|Chunk load timed out/i.test(message)) return;
     void supabase
       .from('client_errors' as never)
       .insert({
