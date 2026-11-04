@@ -42,6 +42,11 @@
             "title": "Bladeren op een beek",
             "description": "Kijk hoe gedachten voorbijdrijven in plaats van ertegen te vechten",
             "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Afwijzing herkaderen",
+            "description": "Scheid wat er gebeurd is van het verhaal dat je jezelf vertelt",
+            "time": "5 min"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Vreugdemenu",
             "description": "Een kort lijstje met dingen die je opvrolijken, klaar voor mindere dagen",
             "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Slaap-afbouwroutine",
+            "description": "Een korte avondchecklist om je lichaam te helpen tot rust komen voor het slapen",
+            "time": "3 min"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Bij jezelf checken",
         "subtitle": "Korte, gevalideerde beoordelingen",
         "info": "Snelle klinische beoordelingen zoals PHQ-9 en GAD-7 om je verloop in de tijd te volgen."
+      },
+      "sleep-difficulties": {
+        "label": "Moeite met slapen",
+        "subtitle": "Kalmeer je lichaam en geest voor de nacht",
+        "info": "Een korte avondchecklist, gebaseerd op de gewoonten achter de meest effectieve niet-medicamenteuze aanpak van slaapproblemen."
+      },
+      "rejection": {
+        "label": "Omgaan met afwijzing",
+        "subtitle": "De pijn is echt, het verhaal niet altijd waar",
+        "info": "Scheid wat er echt gebeurd is van het verhaal dat je geest je vertelt over wat het betekent."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Omzetten naar een Moment-reflectie",
     "saved": "Opgeslagen als Moment"
+  },
+  "rejectionReframe": {
+    "title": "Afwijzing Herkaderen",
+    "description": "Scheid wat er gebeurd is van het verhaal dat je jezelf vertelt, en test dat verhaal dan.",
+    "whatHappenedHeading": "Wat is er gebeurd?",
+    "whatHappenedSubheading": "Alleen de feiten, zonder de betekenis die je er nu al aan geeft.",
+    "whatHappenedPlaceholder": "bijv. Ze reageerden niet op mijn bericht / Ik kreeg de baan niet / Ze zeiden nee toen ik het vroeg",
+    "howToSummary": "Afwijzing komt vaak met een verhaal dat verder gaat dan de feiten — \"niemand wil mij\", \"ik zal altijd alleen zijn\". Dit scheidt wat er gebeurd is van dat verhaal, en test het dan.",
+    "howToSteps": [
+      "Beschrijf wat er echt gebeurd is, zonder het nog te interpreteren.",
+      "Merk het verhaal op dat je geest je vertelt over wat dit betekent.",
+      "Test dat verhaal: wat zou je een vriend in deze situatie zeggen? Was er een moment waarop het niet uitkwam?"
+    ],
+    "continueBtn": "Doorgaan",
+    "back": "Terug",
+    "theStoryHeading": "Welk verhaal vertel je jezelf?",
+    "theStorySubheading": "Wat betekent dit, in je hoofd, over jou of je toekomst?",
+    "theStoryPlaceholder": "bijv. Dit betekent dat ik niet goed genoeg ben / Niemand zal mij ooit willen / Ik doe dit altijd fout",
+    "whatsTrueHeading": "Wat is er echt waar?",
+    "whatsTrueSubheading": "Wat zou je een vriend zeggen in precies deze situatie? Was er een moment waarop dit verhaal niet klopte?",
+    "whatsTruePlaceholder": "bijv. Eén afwijzing voorspelt niet elke toekomstige. Dit doet pijn, en dat maakt het verhaal niet waar.",
+    "complete": "Klaar",
+    "wellDone": "Daar was moed voor nodig.",
+    "completeMessage": "Afwijzing doet pijn omdat het je iets kan schelen, niet omdat het verhaal waar is. Wees nu net zo vriendelijk voor jezelf als je zou zijn voor iemand die je liefhebt.",
+    "workThroughAnother": "Nog een doorwerken",
+    "toastSavedTitle": "Herkadering opgeslagen"
+  },
+  "sleepWindDown": {
+    "title": "Slaap-afbouwroutine",
+    "description": "Een korte avondchecklist, gebaseerd op de gewoonten achter de meest effectieve niet-medicamenteuze aanpak van slaapproblemen.",
+    "howToSummary": "Deze stappen lossen een slechte nacht niet vanzelf op, maar ze consequent uitvoeren, de meeste avonden, is wat je lichaam echt helpt leren wanneer het moet afbouwen.",
+    "howToSteps": [
+      "Doorloop de checklist van vanavond voordat je proberen te slapen.",
+      "Vink af wat je echt hebt gedaan — gedeeltelijk telt ook.",
+      "Sla het op en kom morgenavond terug. Consistentie is belangrijker dan één enkele nacht."
+    ],
+    "lastNightLabel": "Afgelopen nacht",
+    "stepsFollowed": "stappen gevolgd",
+    "stillAwakeTip": "Nog wakker na wat 20 minuten aanvoelt? Sta op, doe iets rustigs bij gedimd licht, en kom terug als je slaperig wordt. Blijven liggen en slaap willen afdwingen werkt vaak averechts.",
+    "doneRatio": "{{done}}/{{total}} vanavond",
+    "saveBtn": "Vanavond opslaan",
+    "toastSavedTitle": "Opgeslagen",
+    "items": {
+      "wakeTime": {
+        "label": "Dezelfde wektijd morgen",
+        "detail": "Ook na een zware nacht — dit is een van de krachtigste hefbomen voor je lichaamsklok."
+      },
+      "screensAway": {
+        "label": "Schermen weg voor de laatste 30 minuten",
+        "detail": "Minder licht en minder schermen helpt je lichaam richting slaap te bewegen."
+      },
+      "dimLights": {
+        "label": "Lichten gedimd voor het laatste uur",
+        "detail": "Fel licht in de avond verschuift je lichaamsklok later."
+      },
+      "worriesWritten": {
+        "label": "Zorgen van morgen opgeschreven",
+        "detail": "Ze eerder op de avond uit je hoofd halen, kalmeert de geest 's nachts."
+      },
+      "onlyWhenSleepy": {
+        "label": "Alleen naar bed als je slaperig bent",
+        "detail": "Niet alleen moe — dit houdt bed verbonden met slaap, niet met frustratie."
+      }
+    }
   }
 }

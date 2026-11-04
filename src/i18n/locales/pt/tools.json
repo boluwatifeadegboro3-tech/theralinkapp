@@ -42,6 +42,11 @@
             "title": "Folhas no riacho",
             "description": "Observe os pensamentos passarem, em vez de discutir com eles",
             "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Reformular a rejeição",
+            "description": "Separe o que aconteceu da história que você está contando a si mesmo",
+            "time": "5 min"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Menu da alegria",
             "description": "Uma lista curta de coisas que te animam, pronta para os dias difíceis",
             "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Rotina para dormir",
+            "description": "Uma breve lista noturna para ajudar seu corpo a se preparar para dormir",
+            "time": "3 min"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Verificando como você está",
         "subtitle": "Avaliações curtas e validadas",
         "info": "Avaliações clínicas rápidas como PHQ-9 e GAD-7 para acompanhar sua evolução ao longo do tempo."
+      },
+      "sleep-difficulties": {
+        "label": "Dificuldade para dormir",
+        "subtitle": "Acalme seu corpo e mente para a noite",
+        "info": "Uma breve lista noturna baseada nos hábitos por trás da abordagem não medicamentosa mais eficaz para problemas de sono."
+      },
+      "rejection": {
+        "label": "Lidando com a rejeição",
+        "subtitle": "A dor é real, a história nem sempre é verdadeira",
+        "info": "Separe o que realmente aconteceu da história que sua mente conta sobre o que isso significa."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Transformar em uma reflexão de Momento",
     "saved": "Salvo como Momento"
+  },
+  "rejectionReframe": {
+    "title": "Reformular a Rejeição",
+    "description": "Separe o que aconteceu da história que você está contando a si mesmo, depois teste essa história.",
+    "whatHappenedHeading": "O que aconteceu?",
+    "whatHappenedSubheading": "Só os fatos, sem o significado que você ainda está dando a eles.",
+    "whatHappenedPlaceholder": "ex. Não responderam à minha mensagem / Não consegui o emprego / Disseram não quando eu perguntei",
+    "howToSummary": "A rejeição costuma vir com uma história que vai além dos fatos — \"ninguém me quer\", \"estarei sempre sozinho\". Isso separa o que aconteceu dessa história, depois a testa.",
+    "howToSteps": [
+      "Descreva o que realmente aconteceu, sem interpretar ainda.",
+      "Observe a história que sua mente está contando sobre o que isso significa.",
+      "Teste essa história: o que você diria a um amigo nessa posição? Houve algum momento em que não se confirmou?"
+    ],
+    "continueBtn": "Continuar",
+    "back": "Voltar",
+    "theStoryHeading": "Que história você está contando a si mesmo?",
+    "theStorySubheading": "O que isso significa, na sua mente, sobre você ou seu futuro?",
+    "theStoryPlaceholder": "ex. Isso significa que não sou bom o suficiente / Ninguém vai me querer nunca / Sempre faço isso errado",
+    "whatsTrueHeading": "O que é realmente verdade?",
+    "whatsTrueSubheading": "O que você diria a um amigo nessa mesma situação? Houve um momento em que essa história não se sustentou?",
+    "whatsTruePlaceholder": "ex. Uma rejeição não prevê todas as futuras. Isso dói, e isso não torna a história verdadeira.",
+    "complete": "Concluído",
+    "wellDone": "Isso exigiu coragem.",
+    "completeMessage": "A rejeição dói porque importa para você, não porque a história é verdadeira. Seja tão gentil consigo agora quanto seria com alguém que você ama.",
+    "workThroughAnother": "Trabalhar em outra",
+    "toastSavedTitle": "Reformulação salva"
+  },
+  "sleepWindDown": {
+    "title": "Rotina para Dormir",
+    "description": "Uma breve lista noturna baseada nos hábitos por trás da abordagem não medicamentosa mais eficaz para problemas de sono.",
+    "howToSummary": "Esses passos não vão resolver uma noite ruim por si só, mas fazê-los de forma consistente, na maioria das noites, é o que realmente ajuda seu corpo a aprender quando relaxar.",
+    "howToSteps": [
+      "Siga a lista de hoje à noite antes de tentar dormir.",
+      "Marque o que você realmente conseguiu fazer — parcial também conta.",
+      "Salve e volte amanhã à noite. Consistência importa mais do que uma única noite."
+    ],
+    "lastNightLabel": "Ontem à noite",
+    "stepsFollowed": "passos seguidos",
+    "stillAwakeTip": "Ainda acordado depois do que parecem 20 minutos? Levante, faça algo tranquilo com luz baixa, e volte quando sentir sono. Ficar ali tentando forçar o sono costuma ter o efeito contrário.",
+    "doneRatio": "{{done}}/{{total}} hoje à noite",
+    "saveBtn": "Salvar hoje à noite",
+    "toastSavedTitle": "Salvo",
+    "items": {
+      "wakeTime": {
+        "label": "Mesmo horário de despertar amanhã",
+        "detail": "Mesmo depois de uma noite difícil — essa é uma das alavancas mais fortes sobre seu relógio biológico."
+      },
+      "screensAway": {
+        "label": "Telas longe nos últimos 30 minutos",
+        "detail": "Menos luz e menos telas ajuda seu corpo a se voltar para o sono."
+      },
+      "dimLights": {
+        "label": "Luzes baixas na última hora",
+        "detail": "Luz forte à noite atrasa seu relógio biológico."
+      },
+      "worriesWritten": {
+        "label": "Preocupações de amanhã anotadas",
+        "detail": "Tirá-las da cabeça mais cedo na noite acalma a mente durante a noite."
+      },
+      "onlyWhenSleepy": {
+        "label": "Ir para a cama só quando estiver com sono",
+        "detail": "Não apenas cansado — isso mantém a cama ligada ao sono, não à frustração."
+      }
+    }
   }
 }

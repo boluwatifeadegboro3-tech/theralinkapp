@@ -42,6 +42,11 @@
             "title": "Leaves on a stream",
             "description": "Watch thoughts float past instead of arguing with them",
             "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Rejection reframe",
+            "description": "Separate what happened from the story you're telling yourself",
+            "time": "5 min"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Joy menu",
             "description": "A short list of things that lift you, ready for low days",
             "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Sleep wind-down",
+            "description": "A short evening checklist to help your body settle for sleep",
+            "time": "3 min"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Checking in with yourself",
         "subtitle": "Short question sets used across mental healthcare. Each one puts a number on one part of how you are doing, so you can compare over time. Results stay private to you, and your therapist if you are connected.",
         "info": "These are standard questionnaires, not a diagnosis. Pick the one that matches what you want to keep an eye on, and repeat it every couple of weeks to see change."
+      },
+      "sleep-difficulties": {
+        "label": "Trouble sleeping",
+        "subtitle": "Settle your body and mind for the night",
+        "info": "A short wind-down checklist based on the habits behind the most effective non-medication approach to poor sleep."
+      },
+      "rejection": {
+        "label": "Dealing with rejection",
+        "subtitle": "The hurt is real, the story isn't always true",
+        "info": "Separate what actually happened from the story your mind is telling you about what it means."
       }
     }
   },
@@ -694,6 +714,70 @@
       "Notice how it feels to have sorted it either way."
     ],
     "scheduleThisWorry": "Schedule this worry"
+  },
+  "rejectionReframe": {
+    "title": "Rejection Reframe",
+    "description": "Separate what happened from the story you're telling yourself, then test that story.",
+    "whatHappenedHeading": "What happened?",
+    "whatHappenedSubheading": "Just the facts, without the meaning you're giving it yet.",
+    "whatHappenedPlaceholder": "e.g. They didn't reply to my message / I didn't get the job / They said no when I asked",
+    "howToSummary": "Rejection often comes with a story that goes further than the facts — \"no one wants me,\" \"I'll always be alone.\" This separates what happened from that story, then tests it.",
+    "howToSteps": [
+      "Describe what actually happened, without interpreting it yet.",
+      "Notice the story your mind is telling you about what this means.",
+      "Test that story: what would you tell a friend in this position? Is there a time it didn't turn out to be true?"
+    ],
+    "continueBtn": "Continue",
+    "back": "Back",
+    "theStoryHeading": "What story are you telling yourself?",
+    "theStorySubheading": "What does this mean, in your mind, about you or your future?",
+    "theStoryPlaceholder": "e.g. This means I'm not good enough / No one will ever want me / I always do this wrong",
+    "whatsTrueHeading": "What's actually true?",
+    "whatsTrueSubheading": "What would you say to a friend in this exact situation? Is there a time this story didn't hold up?",
+    "whatsTruePlaceholder": "e.g. One rejection doesn't predict every future one. This hurts, and that doesn't make the story true.",
+    "complete": "Done",
+    "wellDone": "That took courage.",
+    "completeMessage": "Rejection hurts because it matters to you, not because the story is true. Be as kind to yourself right now as you'd be to someone you love.",
+    "workThroughAnother": "Work through another",
+    "toastSavedTitle": "Reframe saved"
+  },
+  "sleepWindDown": {
+    "title": "Sleep Wind-Down",
+    "description": "A short evening checklist based on the habits behind the most effective non-medication approach to poor sleep.",
+    "howToSummary": "These steps won't fix a bad night on their own, but doing them consistently, most nights, is what actually helps your body learn when to wind down.",
+    "howToSteps": [
+      "Work through tonight's checklist before you try to sleep.",
+      "Check off whatever you actually managed — partial counts.",
+      "Save it, and come back tomorrow night. Consistency matters more than any single night."
+    ],
+    "lastNightLabel": "Last night",
+    "stepsFollowed": "steps followed",
+    "stillAwakeTip": "Still awake after what feels like 20 minutes? Get up, do something calm in dim light, and come back when you feel sleepy. Lying there willing sleep to come tends to backfire.",
+    "doneRatio": "{{done}}/{{total}} tonight",
+    "saveBtn": "Save tonight",
+    "toastSavedTitle": "Saved",
+    "items": {
+      "wakeTime": {
+        "label": "Same wake time tomorrow",
+        "detail": "Even after a rough night — this is one of the strongest levers on your body clock."
+      },
+      "screensAway": {
+        "label": "Screens away for the last 30 minutes",
+        "detail": "Lower light and fewer screens helps your body shift toward sleep."
+      },
+      "dimLights": {
+        "label": "Lights dimmed for the last hour",
+        "detail": "Bright light in the evening pushes your body clock later."
+      },
+      "worriesWritten": {
+        "label": "Tomorrow's worries written down",
+        "detail": "Getting them out of your head earlier in the evening quiets the mind at night."
+      },
+      "onlyWhenSleepy": {
+        "label": "Only getting into bed when sleepy",
+        "detail": "Not just tired — this keeps bed linked with sleep, not frustration."
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",

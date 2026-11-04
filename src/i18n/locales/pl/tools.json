@@ -42,6 +42,11 @@
             "title": "Liście na strumieniu",
             "description": "Obserwuj, jak myśli odpływają, zamiast się z nimi spierać",
             "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Przeformułowanie odrzucenia",
+            "description": "Oddziel to, co się stało, od historii, którą sobie opowiadasz",
+            "time": "5 min"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Menu radości",
             "description": "Krótka lista rzeczy, które Cię podnoszą na duchu, gotowa na gorsze dni",
             "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Rytuał wyciszenia przed snem",
+            "description": "Krótka wieczorna lista kontrolna pomagająca ciału przygotować się do snu",
+            "time": "3 min"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Sprawdzenie siebie",
         "subtitle": "Krótkie, zwalidowane oceny",
         "info": "Szybkie oceny kliniczne, takie jak PHQ-9 i GAD-7, do śledzenia swojego stanu w czasie."
+      },
+      "sleep-difficulties": {
+        "label": "Problemy ze snem",
+        "subtitle": "Wycisz ciało i umysł na noc",
+        "info": "Krótka wieczorna lista kontrolna oparta na zwyczajach stojących za najskuteczniejszym niefarmakologicznym podejściem do problemów ze snem."
+      },
+      "rejection": {
+        "label": "Radzenie sobie z odrzuceniem",
+        "subtitle": "Ból jest prawdziwy, historia nie zawsze",
+        "info": "Oddziel to, co naprawdę się stało, od historii, którą twój umysł opowiada o jej znaczeniu."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Zmień w refleksję Momentu",
     "saved": "Zapisano jako Moment"
+  },
+  "rejectionReframe": {
+    "title": "Przeformułowanie Odrzucenia",
+    "description": "Oddziel to, co się stało, od historii, którą sobie opowiadasz, a potem przetestuj tę historię.",
+    "whatHappenedHeading": "Co się stało?",
+    "whatHappenedSubheading": "Tylko fakty, bez znaczenia, które im jeszcze przypisujesz.",
+    "whatHappenedPlaceholder": "np. Nie odpowiedzieli na moją wiadomość / Nie dostałem/am tej pracy / Powiedzieli nie, gdy zapytałem/am",
+    "howToSummary": "Odrzuceniu często towarzyszy historia, która wykracza poza fakty — \"nikt mnie nie chce\", \"zawsze będę sam/sama\". To ćwiczenie oddziela to, co się stało, od tej historii, a potem ją testuje.",
+    "howToSteps": [
+      "Opisz to, co naprawdę się stało, bez interpretowania tego jeszcze.",
+      "Zauważ historię, którą twój umysł opowiada o tym, co to znaczy.",
+      "Przetestuj tę historię: co powiedziałbyś/powiedziałabyś przyjacielowi w tej sytuacji? Czy był moment, gdy się nie potwierdziła?"
+    ],
+    "continueBtn": "Dalej",
+    "back": "Wstecz",
+    "theStoryHeading": "Jaką historię sobie opowiadasz?",
+    "theStorySubheading": "Co to znaczy, w twojej głowie, o tobie lub twojej przyszłości?",
+    "theStoryPlaceholder": "np. To znaczy, że nie jestem wystarczająco dobry/dobra / Nikt mnie nigdy nie zechce / Zawsze robię to źle",
+    "whatsTrueHeading": "Co naprawdę jest prawdą?",
+    "whatsTrueSubheading": "Co powiedziałbyś/powiedziałabyś przyjacielowi w tej samej sytuacji? Czy był moment, gdy ta historia się nie potwierdziła?",
+    "whatsTruePlaceholder": "np. Jedno odrzucenie nie przewiduje każdego następnego. To boli, a to nie czyni historii prawdziwą.",
+    "complete": "Zrobione",
+    "wellDone": "To wymagało odwagi.",
+    "completeMessage": "Odrzucenie boli, bo to dla ciebie ważne, a nie dlatego, że historia jest prawdziwa. Bądź teraz dla siebie tak łagodny/łagodna, jak byłbyś/byłabyś dla kogoś, kogo kochasz.",
+    "workThroughAnother": "Przepracuj kolejne",
+    "toastSavedTitle": "Przeformułowanie zapisane"
+  },
+  "sleepWindDown": {
+    "title": "Rytuał Wyciszenia Przed Snem",
+    "description": "Krótka wieczorna lista kontrolna oparta na zwyczajach stojących za najskuteczniejszym niefarmakologicznym podejściem do problemów ze snem.",
+    "howToSummary": "Te kroki nie naprawią jednej złej noc same w sobie, ale robienie ich konsekwentnie, w większości wieczorów, naprawdę pomaga twojemu ciału nauczyć się, kiedy się wyciszyć.",
+    "howToSteps": [
+      "Przejdź przez dzisiejszą listę kontrolną, zanim spróbujesz spać.",
+      "Zaznacz to, co faktycznie udało ci się zrobić — częściowe też się liczy.",
+      "Zapisz i wróć jutro wieczorem. Konsekwencja znaczy więcej niż jedna noc."
+    ],
+    "lastNightLabel": "Zeszłej noc",
+    "stepsFollowed": "kroków wykonanych",
+    "stillAwakeTip": "Wciąż nie śpisz po tym, co wydaje się 20 minutami? Wstań, zrób coś spokojnego w przyciemnionym świetle i wróć, gdy poczujesz się śpiący/śpiąca. Leżenie i zmuszanie się do snu zwykle działa odwrotnie.",
+    "doneRatio": "{{done}}/{{total}} dzisiaj wieczorem",
+    "saveBtn": "Zapisz dzisiejszy wieczór",
+    "toastSavedTitle": "Zapisano",
+    "items": {
+      "wakeTime": {
+        "label": "Ta sama godzina wstawania jutro",
+        "detail": "Nawet po ciężkiej nocy — to jeden z najsilniejszych wpływów na twój zegar biologiczny."
+      },
+      "screensAway": {
+        "label": "Ekrany odłożone na ostatnie 30 minut",
+        "detail": "Mniej światła i mniej ekranów pomaga ciału przejść w stronę snu."
+      },
+      "dimLights": {
+        "label": "Przyciemnione światła na ostatnią godzinę",
+        "detail": "Jasne światło wieczorem przesuwa twój zegar biologiczny później."
+      },
+      "worriesWritten": {
+        "label": "Zapisane zmartwienia na jutro",
+        "detail": "Wyjęcie ich z głowy wcześniej wieczorem wycisza umysł w nocy."
+      },
+      "onlyWhenSleepy": {
+        "label": "Do łóżka tylko, gdy jesteś śpiący/śpiąca",
+        "detail": "Nie tylko zmęczony/zmęczona — to utrzymuje łóżko związane ze snem, a nie z frustracją."
+      }
+    }
   }
 }
