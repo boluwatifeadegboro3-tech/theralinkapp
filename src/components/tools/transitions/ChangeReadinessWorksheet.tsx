@@ -299,6 +299,7 @@ export function ChangeReadinessWorksheet() {
             variant="outline"
             onClick={() => { setTransition(''); setStage(null); setResponses(['', '', '']); }}
             className="gap-2"
+            aria-label="Reset worksheet"
           >
             <RotateCcw className="h-4 w-4" />
           </Button>
