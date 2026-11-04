@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -72,17 +73,16 @@ export function InnerCriticTranslator() {
   const saveTranslation = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error('Not authenticated');
-      
-      const { error } = await supabase
-        .from('user_tool_entries')
-        .insert({
-          user_id: user.id,
-          tool_type: 'inner_critic_translator',
-          entry_data: {
-            critic_statement: criticStatement,
-            compassionate_translation: translation,
-          },
-        });
+
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'inner_critic_translator',
+        entryData: {
+          critic_statement: criticStatement,
+          compassionate_translation: translation,
+        },
+        completedAt: new Date().toISOString(),
+      });
 
       if (error) throw error;
       import('@/lib/memory').then(({ rememberFromText }) =>

@@ -68,6 +68,7 @@ export function TriggerTracker() {
         userId: user.id,
         toolType: 'trigger_tracker',
         entryData: { situation, emotion, intensity, response },
+        completedAt: new Date().toISOString(),
       });
       const text = `${situation} (felt ${emotion}, intensity ${intensity}/10)${response.trim() ? ` — ${response.trim()}` : ''}`;
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));

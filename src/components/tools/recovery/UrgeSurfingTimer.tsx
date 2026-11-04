@@ -128,6 +128,7 @@ export function UrgeSurfingTimer() {
           duration_s: elapsed,
           reduction: preIntensity - postIntensity,
         },
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       import('@/lib/memory').then(({ rememberFromText }) =>

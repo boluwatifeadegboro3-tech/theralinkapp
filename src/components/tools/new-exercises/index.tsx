@@ -105,6 +105,7 @@ export function LeavesOnAStream() {
       userId: user.id,
       toolType: 'leaves_on_stream',
       entryData: { title: 'Leaves on a stream', thoughts: released },
+      completedAt: new Date().toISOString(),
     });
     import('@/lib/memory').then(({ rememberFromText }) =>
       rememberFromText({ text: `Noticed and let pass: ${released.join('; ')}`, source_type: 'tool_entry' })

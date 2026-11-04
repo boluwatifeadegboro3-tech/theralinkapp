@@ -49,7 +49,7 @@ export function SafePlaceVisualization() {
 
   async function savePlace() {
     if (!user) return;
-    await saveToolEntry({ userId: user.id, toolType: 'safe_place', entryData: place });
+    await saveToolEntry({ userId: user.id, toolType: 'safe_place', entryData: place, completedAt: new Date().toISOString() });
     setSavedPlace(place);
     const parts = SENSE_KEYS.map((k) => (place.senses[k]?.trim() ? `${t(`tools.safePlace.${k}`)}: ${place.senses[k].trim()}` : null)).filter(Boolean);
     if (parts.length) {

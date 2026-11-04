@@ -84,6 +84,7 @@ export default function NameIt() {
         userId: user.id,
         toolType: 'affect_labelling',
         entryData: { feeling: word },
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       triggerIntelligenceUpdate();

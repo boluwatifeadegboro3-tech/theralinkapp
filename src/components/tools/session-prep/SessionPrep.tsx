@@ -86,6 +86,7 @@ export function SessionPrep() {
           bring_to_session: bringToSession,
           questions_for_therapist: questionsForTherapist,
         },
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       const parts = [

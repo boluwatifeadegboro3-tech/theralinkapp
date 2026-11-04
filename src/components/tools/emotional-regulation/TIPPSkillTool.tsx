@@ -151,6 +151,7 @@ export function TIPPSkillTool() {
           post_distress: postRating,
           reduction: preRating - postRating,
         },
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       notifySaved(t('tippSkillTool.toastSaved', 'TIPP session saved'));

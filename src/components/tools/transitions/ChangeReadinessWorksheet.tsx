@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { format } from '@/lib/dateFormat';
@@ -106,29 +107,31 @@ export function ChangeReadinessWorksheet() {
   const [showHistory, setShowHistory] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const fetchPastEntries = async (userId: string) => {
+    const { data } = await supabase
+      .from('user_tool_entries')
+      .select('id, entry_data, created_at')
+      .eq('user_id', userId)
+      .eq('tool_type', 'change_readiness')
+      .order('created_at', { ascending: false })
+      .limit(10);
+    return (data || []).map(row => {
+      const d = row.entry_data as EntryData;
+      return {
+        id: row.id,
+        transition: (d?.transition as string) || '',
+        stage: (d?.stage as Stage) || 'contemplation',
+        responses: (d?.responses as string[]) || [],
+        created_at: row.created_at,
+      };
+    });
+  };
+
   useEffect(() => {
     if (!user) return;
     const load = async () => {
       setLoading(true);
-      const { data } = await supabase
-        .from('user_tool_entries')
-        .select('id, entry_data, created_at')
-        .eq('user_id', user.id)
-        .eq('tool_type', 'change_readiness')
-        .order('created_at', { ascending: false })
-        .limit(10);
-      if (data) {
-        setPastEntries(data.map(row => {
-          const d = row.entry_data as EntryData;
-          return {
-            id: row.id,
-            transition: (d?.transition as string) || '',
-            stage: (d?.stage as Stage) || 'contemplation',
-            responses: (d?.responses as string[]) || [],
-            created_at: row.created_at,
-          };
-        }));
-      }
+      setPastEntries(await fetchPastEntries(user.id));
       setLoading(false);
     };
     load();
@@ -138,31 +141,20 @@ export function ChangeReadinessWorksheet() {
     if (!user || !transition.trim() || !stage) return;
     setSaving(true);
     try {
-      const { data } = await supabase
-        .from('user_tool_entries')
-        .insert({
-          user_id: user.id,
-          tool_type: 'change_readiness',
-          entry_data: { transition: transition.trim(), stage, responses },
-        })
-        .select()
-        .single();
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'change_readiness',
+        entryData: { transition: transition.trim(), stage, responses },
+        completedAt: new Date().toISOString(),
+      });
+      if (error) throw error;
       const answered = responses.filter((r) => r.trim());
       if (answered.length) {
         import('@/lib/memory').then(({ rememberFromText }) =>
           rememberFromText({ text: `${transition.trim()} (${STAGES[stage].label}): ${answered.join(' ')}`, source_type: 'tool_entry' })
         );
       }
-      if (data) {
-        const d = data.entry_data as EntryData;
-        setPastEntries(prev => [{
-          id: data.id,
-          transition: (d?.transition as string) || '',
-          stage: (d?.stage as Stage) || 'contemplation',
-          responses: (d?.responses as string[]) || [],
-          created_at: data.created_at,
-        }, ...prev]);
-      }
+      setPastEntries(await fetchPastEntries(user.id));
       triggerIntelligenceUpdate();
       notifySaved(t('changeReadiness.toastSavedTitle'));
       setTransition('');

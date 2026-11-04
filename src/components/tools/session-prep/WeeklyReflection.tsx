@@ -59,6 +59,7 @@ export function WeeklyReflection() {
           challenged,
           do_over: doOver,
         },
+        completedAt: new Date().toISOString(),
       });
       const parts = [
         wentWell.trim() && `Went well: ${wentWell.trim()}`,

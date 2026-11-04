@@ -122,6 +122,7 @@ export function FocusBlockScheduler() {
         userId: user.id,
         toolType: 'focus_block',
         entryData,
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       if (completed.trim()) {

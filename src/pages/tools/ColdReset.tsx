@@ -74,6 +74,7 @@ export default function ColdReset() {
         userId: user.id,
         toolType: 'cold_reset',
         entryData: { steps: OPTIONS.map((o) => o.id), seconds: OPTIONS.reduce((n, o) => n + o.seconds, 0) },
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       triggerIntelligenceUpdate();

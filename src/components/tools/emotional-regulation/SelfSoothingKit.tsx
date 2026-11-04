@@ -46,7 +46,7 @@ export function SelfSoothingKit() {
 
   async function saveKit() {
     if (!user) return;
-    await saveToolEntry({ userId: user.id, toolType: 'self_soothing_kit', entryData: kit });
+    await saveToolEntry({ userId: user.id, toolType: 'self_soothing_kit', entryData: kit, completedAt: new Date().toISOString() });
     const parts = SENSES.map((s) => (kit[s]?.length ? `${t(`tools.selfSoothing.${s}`)}: ${kit[s].join(', ')}` : null)).filter(Boolean);
     if (parts.length) {
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Self-soothing kit — ${parts.join('; ')}`, source_type: 'tool_entry' }));

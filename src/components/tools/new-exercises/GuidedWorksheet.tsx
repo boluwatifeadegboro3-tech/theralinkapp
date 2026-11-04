@@ -48,6 +48,7 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
       userId: user.id,
       toolType: config.toolType,
       entryData: { title: config.title, answers },
+      completedAt: new Date().toISOString(),
     });
     const text = config.fields
       .map((f) => answers[f.id]?.trim())
