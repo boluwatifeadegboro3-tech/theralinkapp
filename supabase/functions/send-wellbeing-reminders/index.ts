@@ -10,8 +10,24 @@ import {
   inReminderWindow,
   localWeekday,
   type PushMessage,
+  type PushSender,
   type PushSubscriptionRow,
 } from "../_shared/push.ts";
+
+// Push delivery is one of several things this run does (alongside the
+// check-in/weekly-progress/milestone *email* paths below, which don't touch
+// VAPID at all). A missing or malformed VAPID key must not take those down
+// too -- so a failure here falls back to a sender that just skips push
+// (never marks a subscription stale) instead of throwing out of the whole
+// handler.
+async function createPushSenderOrNoop(): Promise<PushSender> {
+  try {
+    return await createWebPushSender();
+  } catch (err) {
+    console.error("push sender unavailable, continuing without push delivery:", err);
+    return { deliver: () => Promise.resolve({ success: false, stale: false, status: 0 }) };
+  }
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -37,7 +53,7 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
-    const sender = await createWebPushSender();
+    const sender = await createPushSenderOrNoop();
 
     // Settings > Notifications has its own "Daily Check-in Reminder" toggle
     // (checkin_reminder_enabled) that is entirely separate from the browser
