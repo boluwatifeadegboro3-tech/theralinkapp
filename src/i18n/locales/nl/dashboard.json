@@ -2273,7 +2273,14 @@
     "nothingWrittenDown": "Er is bij deze niets opgeschreven.",
     "moreAnswers_one": "{{count}} antwoord meer",
     "moreAnswers_other": "{{count}} antwoorden meer",
-    "stepsGiven": "STAPPEN GEGEVEN"
+    "stepsGiven": "STAPPEN GEGEVEN",
+    "moment": "Moment",
+    "momentTrigger": "Wat dit zou kunnen hebben getriggerd",
+    "momentHelped": {
+      "better": "Voelde zich daarna beter",
+      "same": "Voelde zich ongeveer hetzelfde",
+      "worse": "Voelde zich slechter"
+    }
   },
   "journalCard": {
     "guidedJournal": "BEGELEID DAGBOEK",
@@ -2545,7 +2552,8 @@
       "checkins": "Check-ins",
       "journal": "Dagboek",
       "ritual": "Avondritueel",
-      "toolkit": "Opgeslagen"
+      "toolkit": "Opgeslagen",
+      "moments": "Momenten"
     },
     "gathering": "Je check-ins worden verzameld…",
     "emptyState": "Jouw verhaal begint met één check-in. Neem een moment wanneer je er klaar voor bent.",
@@ -2983,7 +2991,8 @@
       "checkIn": "Check-in",
       "journal": "Dagboek",
       "reflection": "Reflectie",
-      "eveningRitual": "Avondritueel"
+      "eveningRitual": "Avondritueel",
+      "moment": "Moment"
     },
     "dayPart": {
       "work": "werk",

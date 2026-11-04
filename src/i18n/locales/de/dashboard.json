@@ -2274,7 +2274,14 @@
     "nothingWrittenDown": "In diesem Eintrag wurde nichts geschrieben.",
     "moreAnswers_one": "{{count}} weitere Antwort",
     "moreAnswers_other": "{{count}} weitere Antworten",
-    "stepsGiven": "VORGESCHLAGENE SCHRITTE"
+    "stepsGiven": "VORGESCHLAGENE SCHRITTE",
+    "moment": "Moment",
+    "momentTrigger": "Was das ausgelöst haben könnte",
+    "momentHelped": {
+      "better": "Danach besser gefühlt",
+      "same": "Ungefähr gleich gefühlt",
+      "worse": "Schlechter gefühlt"
+    }
   },
   "journalCard": {
     "guidedJournal": "GEFÜHRTES TAGEBUCH",
@@ -2546,7 +2553,8 @@
       "checkins": "Check-ins",
       "journal": "Tagebuch",
       "ritual": "Abendritual",
-      "toolkit": "Gespeichert"
+      "toolkit": "Gespeichert",
+      "moments": "Momente"
     },
     "gathering": "Ihre Check-ins werden zusammengestellt…",
     "emptyState": "Ihre Geschichte beginnt mit einem einzigen Check-in. Nehmen Sie sich einen Moment, wenn Sie bereit sind.",
@@ -2984,7 +2992,8 @@
       "checkIn": "Check-in",
       "journal": "Journal",
       "reflection": "Reflexion",
-      "eveningRitual": "Abendritual"
+      "eveningRitual": "Abendritual",
+      "moment": "Moment"
     },
     "dayPart": {
       "work": "Arbeit",

@@ -2273,7 +2273,14 @@
     "nothingWrittenDown": "В этой записи ничего не написано.",
     "moreAnswers_one": "Ещё {{count}} ответ",
     "moreAnswers_other": "Ещё {{count}} ответов",
-    "stepsGiven": "ПРЕДЛОЖЕННЫЕ ШАГИ"
+    "stepsGiven": "ПРЕДЛОЖЕННЫЕ ШАГИ",
+    "moment": "Момент",
+    "momentTrigger": "Что могло это вызвать",
+    "momentHelped": {
+      "better": "Стало лучше после этого",
+      "same": "Осталось примерно так же",
+      "worse": "Стало хуже"
+    }
   },
   "journalCard": {
     "guidedJournal": "НАПРАВЛЯЕМЫЙ ДНЕВНИК",
@@ -2545,7 +2552,8 @@
       "checkins": "Отметки",
       "journal": "Дневник",
       "ritual": "Вечерний ритуал",
-      "toolkit": "Сохранённое"
+      "toolkit": "Сохранённое",
+      "moments": "Моменты"
     },
     "gathering": "Собираем ваши отметки…",
     "emptyState": "Ваша история начинается с одной отметки. Уделите этому момент, когда будете готовы.",
@@ -2983,7 +2991,8 @@
       "checkIn": "Чек-ин",
       "journal": "Дневник",
       "reflection": "Рефлексия",
-      "eveningRitual": "Вечерний ритуал"
+      "eveningRitual": "Вечерний ритуал",
+      "moment": "Момент"
     },
     "dayPart": {
       "work": "работа",

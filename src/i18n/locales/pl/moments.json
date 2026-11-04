@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "Jak się teraz czujesz?",
+    "triggerLabel": "Co mogło to wywołać? (opcjonalnie)",
+    "triggerPlaceholder": "Żadnej presji — pomiń, jeśli nie chcesz tego mówić",
     "better": "lepiej",
     "same": "tak samo",
     "worse": "gorzej",

@@ -2273,7 +2273,14 @@
     "nothingWrittenDown": "Rien n'a été écrit dans celui-ci.",
     "moreAnswers_one": "{{count}} réponse de plus",
     "moreAnswers_other": "{{count}} réponses de plus",
-    "stepsGiven": "ÉTAPES DONNÉES"
+    "stepsGiven": "ÉTAPES DONNÉES",
+    "moment": "Moment",
+    "momentTrigger": "Ce qui aurait pu déclencher cela",
+    "momentHelped": {
+      "better": "S'est senti mieux après",
+      "same": "S'est senti à peu près pareil",
+      "worse": "S'est senti moins bien"
+    }
   },
   "journalCard": {
     "guidedJournal": "JOURNAL GUIDÉ",
@@ -2545,7 +2552,8 @@
       "checkins": "Bilans",
       "journal": "Journal",
       "ritual": "Rituel du soir",
-      "toolkit": "Enregistré"
+      "toolkit": "Enregistré",
+      "moments": "Moments"
     },
     "gathering": "Rassemblement de vos bilans…",
     "emptyState": "Votre histoire commence par un simple bilan. Prenez un moment quand vous serez prêt.",
@@ -2983,7 +2991,8 @@
       "checkIn": "Check-in",
       "journal": "Journal",
       "reflection": "Réflexion",
-      "eveningRitual": "Rituel du soir"
+      "eveningRitual": "Rituel du soir",
+      "moment": "Moment"
     },
     "dayPart": {
       "work": "travail",

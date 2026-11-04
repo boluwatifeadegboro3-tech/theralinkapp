@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "今はどんな気持ちですか?",
+    "triggerLabel": "何がきっかけだったかもしれませんか?(任意)",
+    "triggerPlaceholder": "言いたくなければスキップしても大丈夫です",
     "better": "良くなった",
     "same": "変わらない",
     "worse": "悪くなった",

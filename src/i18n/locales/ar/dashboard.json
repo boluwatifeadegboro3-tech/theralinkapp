@@ -2273,7 +2273,14 @@
     "nothingWrittenDown": "لم يُكتب شيء في هذا المدخل.",
     "moreAnswers_one": "إجابة واحدة أخرى",
     "moreAnswers_other": "{{count}} إجابات أخرى",
-    "stepsGiven": "الخطوات المقترحة"
+    "stepsGiven": "الخطوات المقترحة",
+    "moment": "لحظة",
+    "momentTrigger": "ما الذي قد يكون سبب هذا",
+    "momentHelped": {
+      "better": "تحسنت الحال بعد ذلك",
+      "same": "ظل الحال على ما هو",
+      "worse": "ازداد الحال سوءًا"
+    }
   },
   "journalCard": {
     "guidedJournal": "يوميات موجهة",
@@ -2545,7 +2552,8 @@
       "checkins": "التسجيلات",
       "journal": "اليوميات",
       "ritual": "الطقس المسائي",
-      "toolkit": "المحفوظات"
+      "toolkit": "المحفوظات",
+      "moments": "اللحظات"
     },
     "gathering": "جارٍ جمع تسجيلاتك…",
     "emptyState": "تبدأ قصتك بتسجيل واحد. خذ لحظة عندما تكون مستعداً.",
@@ -2983,7 +2991,8 @@
       "checkIn": "تسجيل وارد",
       "journal": "يوميات",
       "reflection": "تأمل",
-      "eveningRitual": "طقس مسائي"
+      "eveningRitual": "طقس مسائي",
+      "moment": "لحظة"
     },
     "dayPart": {
       "work": "العمل",

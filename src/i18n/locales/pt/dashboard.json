@@ -2274,7 +2274,14 @@
     "nothingWrittenDown": "Nada foi escrito neste registro.",
     "moreAnswers_one": "{{count}} resposta a mais",
     "moreAnswers_other": "{{count}} respostas a mais",
-    "stepsGiven": "PASSOS DADOS"
+    "stepsGiven": "PASSOS DADOS",
+    "moment": "Momento",
+    "momentTrigger": "O que pode ter desencadeado isso",
+    "momentHelped": {
+      "better": "Sentiu-se melhor depois",
+      "same": "Sentiu-se mais ou menos igual",
+      "worse": "Sentiu-se pior"
+    }
   },
   "journalCard": {
     "guidedJournal": "DIÁRIO GUIADO",
@@ -2546,7 +2553,8 @@
       "checkins": "Check-ins",
       "journal": "Diário",
       "ritual": "Ritual noturno",
-      "toolkit": "Salvos"
+      "toolkit": "Salvos",
+      "moments": "Momentos"
     },
     "gathering": "Reunindo seus check-ins…",
     "emptyState": "Sua história começa com um único check-in. Reserve um momento quando estiver pronto(a).",
@@ -2984,7 +2992,8 @@
       "checkIn": "Check-in",
       "journal": "Diário",
       "reflection": "Reflexão",
-      "eveningRitual": "Ritual noturno"
+      "eveningRitual": "Ritual noturno",
+      "moment": "Momento"
     },
     "dayPart": {
       "work": "trabalho",

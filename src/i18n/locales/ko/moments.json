@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "지금은 어떠세요?",
+    "triggerLabel": "무엇이 이것을 유발했을 수 있나요? (선택)",
+    "triggerPlaceholder": "말하고 싶지 않으면 건너뛰어도 괜찮아요",
     "better": "나아졌어요",
     "same": "그대로예요",
     "worse": "더 나빠졌어요",

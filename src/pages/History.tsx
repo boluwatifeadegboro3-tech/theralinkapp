@@ -16,10 +16,11 @@ import { JournalCard } from '@/components/history/JournalCard';
 import { CheckinCard } from '@/components/history/CheckinCard';
 import { RitualCard } from '@/components/history/RitualCard';
 import { ReflectionCard } from '@/components/history/ReflectionCard';
+import { MomentCard } from '@/components/history/MomentCard';
 import { historyEntryKind } from '@/lib/historyEntry';
 
 interface Row extends JournalEntryRow {
-  entry_type: 'journal' | 'check_in';
+  entry_type: 'journal' | 'check_in' | 'moment';
   title?: string | null;
   mode?: string | null;
   stress_int?: number | null;
@@ -34,15 +35,20 @@ interface Row extends JournalEntryRow {
   additional_notes?: any;
   next_steps?: any;
   helped_response?: string | null;
+  moment_type?: string | null;
+  trigger_text?: string | null;
 }
 
-type Filter = 'all' | 'checkins' | 'journal' | 'ritual' | 'toolkit';
+type Filter = 'all' | 'checkins' | 'journal' | 'ritual' | 'toolkit' | 'moments';
 
 /** Which group of the history an entry belongs to. Reflections saved from a
  * Toolkit tool or a chosen Moment get their own "Toolkit" group instead of
- * being folded into the generic check-ins bucket. */
+ * being folded into the generic check-ins bucket; a Moment flow's own
+ * check_ins row (THERALINK_MOMENTS_IMPLEMENTATION_PLAN.md) gets its own
+ * "Moments" group rather than reading as an ordinary check-in. */
 function categoryFor(r: Row): Exclude<Filter, 'all'> {
   const kind = historyEntryKind(r);
+  if (kind === 'moment') return 'moments';
   if (kind === 'journal') return 'journal';
   if (kind === 'evening_ritual') return 'ritual';
   if (kind === 'reflection') return 'toolkit';
@@ -54,7 +60,7 @@ const PAGE_SIZE = 20;
 const DB_FETCH_BATCH = 500;
 
 const HISTORY_COLUMNS =
-  'id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, next_steps, helped_response, created_at, mode';
+  'id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, next_steps, helped_response, created_at, mode, moment_type, trigger_text';
 
 function dayKey(d: Date): string {
   return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
@@ -101,7 +107,7 @@ export default function History() {
 
   const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
-    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit'
+    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments'
       ? tabParam
       : 'all';
 
@@ -194,6 +200,7 @@ export default function History() {
   const FILTERS: { id: Filter; label: string }[] = [
     { id: 'all', label: t('historyPage.filters.all') },
     { id: 'checkins', label: t('historyPage.filters.checkins') },
+    { id: 'moments', label: t('historyPage.filters.moments') },
     { id: 'journal', label: t('historyPage.filters.journal') },
     { id: 'ritual', label: t('historyPage.filters.ritual') },
     { id: 'toolkit', label: t('historyPage.filters.toolkit') },
@@ -302,6 +309,7 @@ export default function History() {
                             case 'journal': return <JournalCard entry={r} onOpen={open} />;
                             case 'ritual': return <RitualCard entry={r} onOpen={open} />;
                             case 'toolkit': return <ReflectionCard entry={r} onOpen={open} />;
+                            case 'moments': return <MomentCard entry={r} onOpen={open} />;
                             default: return <CheckinCard entry={r} onOpen={open} />;
                           }
                         })()}

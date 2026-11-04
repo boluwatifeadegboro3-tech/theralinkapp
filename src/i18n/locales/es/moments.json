@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "¿Cómo estás ahora?",
+    "triggerLabel": "¿Qué pudo haberlo desencadenado? (opcional)",
+    "triggerPlaceholder": "Sin presión: omítelo si prefieres no decirlo",
     "better": "mejor",
     "same": "igual",
     "worse": "peor",

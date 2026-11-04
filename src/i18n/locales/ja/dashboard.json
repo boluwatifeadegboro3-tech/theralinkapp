@@ -2274,7 +2274,14 @@
     "nothingWrittenDown": "この回には何も書かれていません。",
     "moreAnswers_one": "他{{count}}件の回答",
     "moreAnswers_other": "他{{count}}件の回答",
-    "stepsGiven": "提案されたステップ"
+    "stepsGiven": "提案されたステップ",
+    "moment": "モーメント",
+    "momentTrigger": "何がきっかけだったか",
+    "momentHelped": {
+      "better": "その後、気分が良くなった",
+      "same": "ほぼ同じだった",
+      "worse": "気分が悪くなった"
+    }
   },
   "journalCard": {
     "guidedJournal": "ガイド付きジャーナル",
@@ -2546,7 +2553,8 @@
       "checkins": "チェックイン",
       "journal": "ジャーナル",
       "ritual": "夜の習慣",
-      "toolkit": "保存済み"
+      "toolkit": "保存済み",
+      "moments": "モーメント"
     },
     "gathering": "チェックインを集めています…",
     "emptyState": "あなたの物語は、たった1回のチェックインから始まります。準備ができたら、少し時間をとってみてください。",
@@ -2984,7 +2992,8 @@
       "checkIn": "チェックイン",
       "journal": "ジャーナル",
       "reflection": "振り返り",
-      "eveningRitual": "夜のルーティン"
+      "eveningRitual": "夜のルーティン",
+      "moment": "モーメント"
     },
     "dayPart": {
       "work": "仕事",

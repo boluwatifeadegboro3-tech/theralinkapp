@@ -2273,7 +2273,14 @@
     "moreAnswers_one": "{{count}} cevap daha",
     "moreAnswers_other": "{{count}} cevap daha",
     "stepsGiven": "VERİLEN ADIMLAR",
-    "checkIn": "CHECK-IN"
+    "checkIn": "CHECK-IN",
+    "moment": "An",
+    "momentTrigger": "Bunu ne tetiklemiş olabilir",
+    "momentHelped": {
+      "better": "Sonrasında kendini daha iyi hissetti",
+      "same": "Kendini aşağı yukarı aynı hissetti",
+      "worse": "Kendini daha kötü hissetti"
+    }
   },
   "journalCard": {
     "guidedJournal": "REHBERLİ GÜNLÜK",
@@ -2543,7 +2550,8 @@
       "journal": "Günlük",
       "ritual": "Akşam ritüeli",
       "checkins": "Check-in'ler",
-      "toolkit": "Kaydedilenler"
+      "toolkit": "Kaydedilenler",
+      "moments": "Anlar"
     },
     "gathering": "Check-in'lerin toplanıyor…",
     "emptyState": "Hikayen tek bir check-in ile başlar. Hazır olduğunda bir an ayır.",
@@ -2983,7 +2991,8 @@
       "checkIn": "Check-in",
       "journal": "Günlük",
       "reflection": "Düşünme",
-      "eveningRitual": "Akşam ritüeli"
+      "eveningRitual": "Akşam ritüeli",
+      "moment": "An"
     },
     "dayPart": {
       "work": "iş",
