@@ -108,8 +108,11 @@ async function vapidAuthHeader(
 }
 
 export async function createWebPushSender(): Promise<PushSender> {
-  const publicKey = Deno.env.get("VAPID_PUBLIC_KEY")!;
-  const privateKey = Deno.env.get("VAPID_PRIVATE_KEY")!;
+  const publicKey = Deno.env.get("VAPID_PUBLIC_KEY");
+  const privateKey = Deno.env.get("VAPID_PRIVATE_KEY");
+  if (!publicKey || !privateKey) {
+    throw new Error("VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY not configured");
+  }
   const subject = Deno.env.get("VAPID_SUBJECT") || "mailto:info@theralinkapp.me";
   const keys = await importVapidKeys(publicKey, privateKey);
 
