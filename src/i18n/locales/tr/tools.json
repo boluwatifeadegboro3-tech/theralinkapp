@@ -1799,5 +1799,9 @@
       "Kısa duraklamanın bitmesini bekle, ya da daha erken hazırsan \"Skip the pause\"a dokun.",
       "Bitirmek için \"I'm done\"a, başka bir kelime denemek için \"Name something else\"e dokun."
     ]
+  },
+  "saveAsMoment": {
+    "button": "Bir An yansımasına dönüştür",
+    "saved": "An olarak kaydedildi"
   }
 }

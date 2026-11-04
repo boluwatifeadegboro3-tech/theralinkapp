@@ -1799,5 +1799,9 @@
     "skillsIntro": "Things you practise more than once. They take repetition rather than a single go, and they get easier each time you come back.",
     "mainAriaLabel": "Toolkit",
     "skillMeta": "{{duration}} min · practise again"
+  },
+  "saveAsMoment": {
+    "button": "Turn into a Moment reflection",
+    "saved": "Saved as a Moment"
   }
 }

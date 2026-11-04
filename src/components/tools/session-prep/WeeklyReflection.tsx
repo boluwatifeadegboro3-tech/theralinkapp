@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 export function WeeklyReflection() {
   const { t } = useTranslation('tools');
@@ -47,6 +48,12 @@ export function WeeklyReflection() {
     loadLatest();
   }, [loadLatest]);
 
+  const composedText = [
+    wentWell.trim() && `Went well: ${wentWell.trim()}`,
+    challenged.trim() && `Was challenged by: ${challenged.trim()}`,
+    doOver.trim() && `Would do differently: ${doOver.trim()}`,
+  ].filter(Boolean).join(' ');
+
   const handleSave = async () => {
     if (!user) return;
     setSaving(true);
@@ -61,13 +68,8 @@ export function WeeklyReflection() {
         },
         completedAt: new Date().toISOString(),
       });
-      const parts = [
-        wentWell.trim() && `Went well: ${wentWell.trim()}`,
-        challenged.trim() && `Was challenged by: ${challenged.trim()}`,
-        doOver.trim() && `Would do differently: ${doOver.trim()}`,
-      ].filter(Boolean);
-      if (parts.length) {
-        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: parts.join(' '), source_type: 'reflection' }));
+      if (composedText) {
+        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: composedText, source_type: 'reflection' }));
       }
       notifySaved(t('weeklyReflection.toastSavedTitle'));
       loadLatest();
@@ -142,6 +144,12 @@ export function WeeklyReflection() {
         <Save className="h-4 w-4 mr-2" />
         {saving ? t('weeklyReflection.savingBtn') : t('weeklyReflection.saveReflectionBtn')}
       </Button>
+
+      {hasContent && (
+        <div className="flex justify-center">
+          <SaveAsMomentButton text={composedText} />
+        </div>
+      )}
 
       {!hasContent && !lastSaved && (
         <div className="text-center py-6 text-muted-foreground">

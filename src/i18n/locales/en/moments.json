@@ -62,6 +62,8 @@
     "justClose": "just close this",
     "tryAgainPrompt": "I tried it. how do I feel now?",
     "notSomethingToClick": "something to do, not somewhere to click",
+    "toolkitRecommendationBody": "A tool that matches what you wrote.",
+    "libraryGuideBody": "A short read that matches what you wrote.",
     "betterTitle": "Good. That shift is worth noticing.",
     "betterBody": "Your body settled a little. Carry that into the rest of your day, and come back any time you need it.",
     "saveAsReflection": "Save as a reflection",

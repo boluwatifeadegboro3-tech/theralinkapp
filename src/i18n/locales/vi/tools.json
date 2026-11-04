@@ -1799,5 +1799,9 @@
       "Chờ hết khoảng dừng ngắn, hoặc chạm \"Skip the pause\" nếu bạn sẵn sàng sớm hơn.",
       "Chạm \"I'm done\" để hoàn tất, hoặc \"Name something else\" để thử một từ khác."
     ]
+  },
+  "saveAsMoment": {
+    "button": "Biến thành một chiêm nghiệm Khoảnh khắc",
+    "saved": "Đã lưu thành Khoảnh khắc"
   }
 }

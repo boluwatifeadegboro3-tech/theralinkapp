@@ -11,6 +11,7 @@ import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 interface TriggerEntry {
   id: string;
@@ -215,12 +216,19 @@ export function TriggerTracker() {
                   <p className="text-xs text-muted-foreground mt-1 italic line-clamp-2">{entry.response}</p>
                 )}
               </div>
-              <button
-                onClick={() => handleDelete(entry.id)}
-                className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <SaveAsMomentButton
+                  text={`${entry.situation} (felt ${entry.emotion}, intensity ${entry.intensity}/10)${entry.response?.trim() ? ` — ${entry.response.trim()}` : ''}`}
+                  iconOnly
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                />
+                <button
+                  onClick={() => handleDelete(entry.id)}
+                  className="text-muted-foreground hover:text-destructive transition-colors"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           ))}
         </div>

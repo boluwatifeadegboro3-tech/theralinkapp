@@ -1799,5 +1799,9 @@
       "Warte die kurze Pause ab, oder tippe auf „Skip the pause“, wenn du früher bereit bist.",
       "Tippe auf „I'm done“, um fertig zu sein, oder auf „Name something else“, um ein anderes Wort zu versuchen."
     ]
+  },
+  "saveAsMoment": {
+    "button": "In eine Moment-Reflexion verwandeln",
+    "saved": "Als Moment gespeichert"
   }
 }

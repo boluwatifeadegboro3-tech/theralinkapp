@@ -1799,5 +1799,9 @@
       "짧은 멈춤이 끝나길 기다리거나, 더 빨리 준비됐으면 \"Skip the pause\"를 누르세요.",
       "끝내려면 \"I'm done\"을, 다른 단어를 시도하려면 \"Name something else\"를 누르세요."
     ]
+  },
+  "saveAsMoment": {
+    "button": "모먼트 회고로 전환",
+    "saved": "모먼트로 저장됨"
   }
 }

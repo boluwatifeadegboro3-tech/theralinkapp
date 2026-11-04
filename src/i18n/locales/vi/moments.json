@@ -62,6 +62,8 @@
     "justClose": "chỉ đóng lại",
     "tryAgainPrompt": "Tôi đã thử. bây giờ tôi cảm thấy thế nào?",
     "notSomethingToClick": "một việc để làm, không phải để nhấp vào",
+    "toolkitRecommendationBody": "Một công cụ phù hợp với điều bạn đã viết.",
+    "libraryGuideBody": "Một bài đọc ngắn phù hợp với điều bạn đã viết.",
     "betterTitle": "Tốt. điều đó đáng để ghi nhận.",
     "betterBody": "Những chiến thắng nhỏ tác động đến hệ thần kinh. Bạn có muốn lưu lại không?",
     "saveAsReflection": "Lưu như một suy ngẫm",

@@ -1799,5 +1799,9 @@
       "Espera la breve pausa, o toca \"Skip the pause\" si estás listo antes.",
       "Toca \"I'm done\" para terminar, o \"Name something else\" para probar otra palabra."
     ]
+  },
+  "saveAsMoment": {
+    "button": "Convertir en una reflexión de Momento",
+    "saved": "Guardado como Momento"
   }
 }

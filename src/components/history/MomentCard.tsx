@@ -28,13 +28,20 @@ function fmtTime(iso: string): string {
  */
 export function MomentCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
   const { t } = useTranslation(['dashboard', 'moments']);
-  const momentId = entry.moment_type ?? '';
-  const label = t(`moments:labels.${momentId}`, { defaultValue: momentId.replace(/_/g, ' ') });
+  // moment_type is null for a reflection started from a Toolkit exercise
+  // rather than one of the 13 Moment flows (Phase 3, Priority 5) -- it still
+  // reads as a Moment entry, just without a specific flow label.
+  const label = entry.moment_type
+    ? t(`moments:labels.${entry.moment_type}`, { defaultValue: entry.moment_type.replace(/_/g, ' ') })
+    : null;
 
   return (
     <button type="button" onClick={onOpen} style={cardStyle}>
       <div style={eyebrowRow}>
-        <span style={eyebrowStyle}>{t('dashboard:checkinCard.moment', { defaultValue: 'Moment' })} · {label}</span>
+        <span style={eyebrowStyle}>
+          {t('dashboard:checkinCard.moment', { defaultValue: 'Moment' })}
+          {label ? ` · ${label}` : ''}
+        </span>
         <span style={dateStyle}>{fmtTime(entry.created_at)}</span>
       </div>
 

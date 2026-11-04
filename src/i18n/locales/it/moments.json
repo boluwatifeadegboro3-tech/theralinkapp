@@ -62,6 +62,8 @@
     "justClose": "chiudi e basta",
     "tryAgainPrompt": "Ho provato. come mi sento adesso?",
     "notSomethingToClick": "qualcosa da fare, non da cliccare",
+    "toolkitRecommendationBody": "Uno strumento adatto a quello che hai scritto.",
+    "libraryGuideBody": "Una breve lettura adatta a quello che hai scritto.",
     "betterTitle": "Bene. vale la pena notarlo.",
     "betterBody": "Le piccole vittorie arrivano al sistema nervoso. Vuoi salvarla?",
     "saveAsReflection": "Salva come riflessione",

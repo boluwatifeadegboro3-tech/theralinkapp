@@ -7,6 +7,7 @@ import { TheralinkMark } from '@/components/TheralinkMark';
 import { supabase } from '@/integrations/supabase/client';
 import { saveMomentCheckIn } from '@/lib/momentCheckIn';
 import { saveToolEntry } from '@/lib/toolEntry';
+import { getRecommendedActions } from '@/lib/momentRecommendations';
 import { useAuth } from '@/lib/auth';
 import { useMomentClose } from '@/hooks/useMomentClose';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
@@ -38,10 +39,17 @@ interface MomentReflectionProps {
 type Answer = 'better' | 'same' | 'worse';
 
 interface NextAction {
-  /** Stable id, translated at render time via moments:actions.<momentId>.<key>.{label,body} */
+  /** Stable id, translated at render time via moments:actions.<momentId>.<key>.{label,body},
+   * unless rawLabel is set (see below). */
   key: string;
   /** In-app destination. Omitted for off-app, real-life actions. */
   to?: string;
+  /** Set only on a rules-based recommendation (momentRecommendations.ts) --
+   * Library guide content is English-only today, so its own label is used
+   * directly instead of the per-moment i18n lookup every static pool entry
+   * uses. */
+  rawLabel?: string;
+  isLibraryGuide?: boolean;
 }
 
 /**
@@ -224,6 +232,12 @@ export function MomentReflection({
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
 
   const pickNextAction = (exclude: string[]): NextAction => {
+    // A concrete trigger gets a content-driven suggestion first, ahead of
+    // the random static pool (Phase 3, Priority 4) -- deterministic, not
+    // randomised away, since it was matched for a reason. Falls through to
+    // the pool untouched when nothing matched or no trigger was given.
+    const recommended = getRecommendedActions(triggerText).filter((a) => !exclude.includes(a.key));
+    if (recommended.length) return recommended[0];
     const remaining = pool.filter((a) => !exclude.includes(a.key));
     const candidates = remaining.length ? remaining : pool; // pool exhausted — start a fresh lap
     // eslint-disable-next-line react-hooks/purity -- only invoked from an event handler (picking the next action on user interaction), never during render itself
@@ -371,8 +385,12 @@ export function MomentReflection({
 
   if ((answered === 'same' || answered === 'worse') && currentAction) {
     const title = answered === 'worse' ? t('reflection.worseTitle') : t('reflection.sameTitle');
-    const actionLabel = t(`actions.${momentId}.${currentAction.key}.label`);
-    const actionBody = t(`actions.${momentId}.${currentAction.key}.body`);
+    const actionLabel = currentAction.rawLabel ?? t(`actions.${momentId}.${currentAction.key}.label`);
+    const actionBody = currentAction.isLibraryGuide
+      ? t('reflection.libraryGuideBody')
+      : currentAction.rawLabel
+        ? t('reflection.toolkitRecommendationBody')
+        : t(`actions.${momentId}.${currentAction.key}.body`);
     return (
       <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
         <div

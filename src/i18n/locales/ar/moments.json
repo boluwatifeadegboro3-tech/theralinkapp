@@ -62,6 +62,8 @@
     "justClose": "أغلق هذا فقط",
     "tryAgainPrompt": "جربتها. كيف أشعر الآن؟",
     "notSomethingToClick": "شيء تفعله، لا مكان تنقر عليه",
+    "toolkitRecommendationBody": "أداة تتناسب مع ما كتبته.",
+    "libraryGuideBody": "قراءة قصيرة تتناسب مع ما كتبته.",
     "betterTitle": "جيد. هذا يستحق الانتباه.",
     "betterBody": "الانتصارات الصغيرة تترك أثرها في الجهاز العصبي. تريد توثيقها؟",
     "saveAsReflection": "احفظها كتأمل",

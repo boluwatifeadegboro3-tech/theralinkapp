@@ -62,6 +62,8 @@
     "justClose": "그냥 닫기",
     "tryAgainPrompt": "해봤어요. 지금 기분이 어떤가요?",
     "notSomethingToClick": "클릭할 것이 아니라 해볼 일",
+    "toolkitRecommendationBody": "작성한 내용에 맞는 도구예요.",
+    "libraryGuideBody": "작성한 내용에 맞는 짧은 글이에요.",
     "betterTitle": "좋아요. 알아차릴 가치가 있어요.",
     "betterBody": "작은 성공들이 신경계에 쌓입니다. 기록해두시겠어요?",
     "saveAsReflection": "성찰로 저장",

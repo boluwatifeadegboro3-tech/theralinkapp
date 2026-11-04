@@ -1799,5 +1799,9 @@
       "Tunggu hingga jeda singkat berakhir, atau sentuh \"Skip the pause\" jika kamu siap lebih awal.",
       "Sentuh \"I'm done\" untuk selesai, atau \"Name something else\" untuk mencoba kata lain."
     ]
+  },
+  "saveAsMoment": {
+    "button": "Ubah menjadi refleksi Momen",
+    "saved": "Disimpan sebagai Momen"
   }
 }

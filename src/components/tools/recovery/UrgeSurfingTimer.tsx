@@ -10,6 +10,7 @@ import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 type Phase = 'setup' | 'surfing' | 'post-rate' | 'saved';
 
@@ -172,6 +173,11 @@ export function UrgeSurfingTimer() {
           <Button variant="outline" onClick={reset} className="gap-2">
             <RotateCcw className="h-4 w-4" /> {t('urgeSurfingTimer.startNewSession', 'Start a new session')}
           </Button>
+          <div className="flex justify-center">
+            <SaveAsMomentButton
+              text={`Urge: ${urgeDescription.trim()} — intensity ${preIntensity}/10 before, ${postIntensity}/10 after surfing it`}
+            />
+          </div>
         </CardContent>
       </Card>
     );

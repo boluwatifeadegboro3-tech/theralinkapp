@@ -1799,5 +1799,9 @@
       "Attends la fin de la courte pause, ou appuie sur « Skip the pause » si tu es prêt plus tôt.",
       "Appuie sur « I'm done » pour terminer, ou « Name something else » pour essayer un autre mot."
     ]
+  },
+  "saveAsMoment": {
+    "button": "Transformer en réflexion de Moment",
+    "saved": "Enregistré comme Moment"
   }
 }

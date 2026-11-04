@@ -1799,5 +1799,9 @@
       "Zaczekaj na koniec krótkiej pauzy albo dotknij \"Skip the pause\", jeśli jesteś gotowy wcześniej.",
       "Dotknij \"I'm done\", aby zakończyć, albo \"Name something else\", aby spróbować innego słowa."
     ]
+  },
+  "saveAsMoment": {
+    "button": "Zmień w refleksję Momentu",
+    "saved": "Zapisano jako Moment"
   }
 }
