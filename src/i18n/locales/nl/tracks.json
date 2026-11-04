@@ -73,7 +73,21 @@
     "description": "Een plek om naar terug te keren, geen lesprogramma. Niets hier hoeft afgemaakt te worden. Tik op wat nu helpt.",
     "programsTitle": "Programma's",
     "programsDescription": "Langere trajecten rond angst, sombere stemming, emotieregulatie en meer. Lees in elke volgorde. Geen reeks om te verliezen.",
-    "footer": "Je mag vandaag overslaan."
+    "footer": "Je mag vandaag overslaan.",
+    "recentlyViewed": "Recent bekeken",
+    "allCategories": "Alle",
+    "bookmarkAdd": "Opslaan",
+    "bookmarkRemove": "Opgeslagen",
+    "categories": {
+      "anxiety": "Angst",
+      "thinking": "Denken",
+      "acceptance": "Acceptatie",
+      "emotions": "Emoties",
+      "mood": "Stemming",
+      "burnout": "Burn-out",
+      "sleep": "Slaap",
+      "self-compassion": "Zelfcompassie"
+    }
   },
   "bookmarkButton": {
     "removedToast": "Verwijderd uit favorieten",

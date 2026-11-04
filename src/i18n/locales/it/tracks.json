@@ -72,7 +72,21 @@
     "description": "Un posto a cui tornare, non un programma di studio. Niente qui deve essere finito. Tocca ciò che aiuta ora.",
     "programsTitle": "Programmi",
     "programsDescription": "Percorsi più lunghi attraverso ansia, umore basso, regolazione emotiva e altro. Leggi in qualsiasi ordine. Nessuna serie da perdere.",
-    "footer": "Puoi saltare oggi, va bene così."
+    "footer": "Puoi saltare oggi, va bene così.",
+    "recentlyViewed": "Visti di recente",
+    "allCategories": "Tutti",
+    "bookmarkAdd": "Salva",
+    "bookmarkRemove": "Salvato",
+    "categories": {
+      "anxiety": "Ansia",
+      "thinking": "Pensieri",
+      "acceptance": "Accettazione",
+      "emotions": "Emozioni",
+      "mood": "Umore",
+      "burnout": "Burnout",
+      "sleep": "Sonno",
+      "self-compassion": "Autocompassione"
+    }
   },
   "bookmarkButton": {
     "removedToast": "Rimosso dai preferiti",

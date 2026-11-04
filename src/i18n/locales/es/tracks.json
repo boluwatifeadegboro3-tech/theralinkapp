@@ -72,7 +72,21 @@
     "description": "Un lugar al que volver, no un temario. Nada aquí necesita terminarse. Toca lo que te ayude ahora mismo.",
     "programsTitle": "Programas",
     "programsDescription": "Recorridos más largos por la ansiedad, el ánimo bajo, la regulación emocional y más. Léelos en cualquier orden. Sin racha que perder.",
-    "footer": "Puedes saltarte hoy."
+    "footer": "Puedes saltarte hoy.",
+    "recentlyViewed": "Vistos recientemente",
+    "allCategories": "Todos",
+    "bookmarkAdd": "Guardar",
+    "bookmarkRemove": "Guardado",
+    "categories": {
+      "anxiety": "Ansiedad",
+      "thinking": "Pensamiento",
+      "acceptance": "Aceptación",
+      "emotions": "Emociones",
+      "mood": "Ánimo",
+      "burnout": "Agotamiento",
+      "sleep": "Sueño",
+      "self-compassion": "Autocompasión"
+    }
   },
   "bookmarkButton": {
     "removedToast": "Quitado de favoritos",

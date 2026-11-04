@@ -72,7 +72,21 @@
     "description": "終わらせるためのカリキュラムではなく、戻ってこられる場所です。ここには終える必要のあるものは何もありません。今役立つものをタップしてください。",
     "programsTitle": "プログラム",
     "programsDescription": "不安、気分の落ち込み、感情の調整などについての、より長い一連の流れです。どの順番で読んでも構いません。連続記録が途切れる心配もありません。",
-    "footer": "今日はスキップしても大丈夫です。"
+    "footer": "今日はスキップしても大丈夫です。",
+    "recentlyViewed": "最近見たもの",
+    "allCategories": "すべて",
+    "bookmarkAdd": "保存",
+    "bookmarkRemove": "保存済み",
+    "categories": {
+      "anxiety": "不安",
+      "thinking": "思考",
+      "acceptance": "受容",
+      "emotions": "感情",
+      "mood": "気分",
+      "burnout": "バーンアウト",
+      "sleep": "睡眠",
+      "self-compassion": "セルフコンパッション"
+    }
   },
   "bookmarkButton": {
     "removedToast": "お気に入りから削除しました",

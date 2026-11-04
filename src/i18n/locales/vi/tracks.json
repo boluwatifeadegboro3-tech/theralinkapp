@@ -72,7 +72,21 @@
     "description": "Một nơi để quay lại, không phải giáo trình. Không có gì ở đây cần phải hoàn thành. Chạm vào điều giúp ích ngay lúc này.",
     "programsTitle": "Chương trình",
     "programsDescription": "Các hành trình dài hơn về lo âu, tâm trạng thấp, điều hòa cảm xúc và nhiều hơn nữa. Đọc theo bất kỳ thứ tự nào. Không có chuỗi ngày liên tiếp để mất.",
-    "footer": "Bạn được phép bỏ qua hôm nay."
+    "footer": "Bạn được phép bỏ qua hôm nay.",
+    "recentlyViewed": "Đã xem gần đây",
+    "allCategories": "Tất cả",
+    "bookmarkAdd": "Lưu",
+    "bookmarkRemove": "Đã lưu",
+    "categories": {
+      "anxiety": "Lo âu",
+      "thinking": "Suy nghĩ",
+      "acceptance": "Chấp nhận",
+      "emotions": "Cảm xúc",
+      "mood": "Tâm trạng",
+      "burnout": "Kiệt sức",
+      "sleep": "Giấc ngủ",
+      "self-compassion": "Tự trắc ẩn"
+    }
   },
   "bookmarkButton": {
     "removedToast": "Đã xóa khỏi mục yêu thích",

@@ -71,6 +71,20 @@
     "description": "Geri dönülecek bir yer, bir müfredat değil. Buradaki hiçbir şeyin bitirilmesi gerekmez. Şu anda size yardımcı olana dokunun.",
     "programsDescription": "Kaygı, düşük ruh hali, duygusal düzenleme ve daha fazlası hakkında daha uzun yolculuklar. İstediğiniz sırada okuyun. Kaybedilecek bir seri yok.",
     "footer": "Bugün atlamanıza izin var.",
+    "recentlyViewed": "Son görüntülenenler",
+    "allCategories": "Tümü",
+    "bookmarkAdd": "Kaydet",
+    "bookmarkRemove": "Kaydedildi",
+    "categories": {
+      "anxiety": "Kaygı",
+      "thinking": "Düşünce",
+      "acceptance": "Kabullenme",
+      "emotions": "Duygular",
+      "mood": "Ruh hali",
+      "burnout": "Tükenmişlik",
+      "sleep": "Uyku",
+      "self-compassion": "Kendine şefkat"
+    },
     "backAriaLabel": "Geri",
     "programsTitle": "Programlar"
   },

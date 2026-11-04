@@ -3,8 +3,19 @@
  * psychological ideas, each with the published sources they draw on and a
  * link to the matching exercise. Educational only, not a diagnosis.
  */
+export type LibraryGuideCategory =
+  | 'anxiety'
+  | 'thinking'
+  | 'acceptance'
+  | 'emotions'
+  | 'mood'
+  | 'burnout'
+  | 'sleep'
+  | 'self-compassion';
+
 export interface LibraryGuide {
   id: string;
+  category: LibraryGuideCategory;
   title: string;
   summary: string;
   minutes: number;
@@ -13,9 +24,14 @@ export interface LibraryGuide {
   references: string[];
 }
 
+export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
+  'anxiety', 'thinking', 'acceptance', 'emotions', 'mood', 'burnout', 'sleep', 'self-compassion',
+];
+
 export const LIBRARY_GUIDES: LibraryGuide[] = [
   {
     id: 'anxiety-body',
+    category: 'anxiety',
     title: 'Why anxiety lives in the body',
     summary: 'What the stress response is doing, and why slow breathing out calms it.',
     minutes: 5,
@@ -34,6 +50,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'thinking-traps',
+    category: 'thinking',
     title: 'Thinking traps and how to step out of them',
     summary: 'Common patterns like catastrophising and mind reading, and a simple way to test them.',
     minutes: 6,
@@ -52,6 +69,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'defusion-values',
+    category: 'acceptance',
     title: 'Making room for hard thoughts',
     summary: 'Acceptance and values: moving towards what matters even when feelings are loud.',
     minutes: 5,
@@ -70,6 +88,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'big-emotions',
+    category: 'emotions',
     title: 'Riding out big emotions',
     summary: 'DBT skills for moments when feelings are at their peak.',
     minutes: 6,
@@ -88,6 +107,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'low-mood-action',
+    category: 'mood',
     title: 'Low mood and the action trap',
     summary: 'Why waiting to feel motivated keeps mood low, and how small actions help.',
     minutes: 5,
@@ -105,6 +125,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'burnout-rest',
+    category: 'burnout',
     title: 'Burnout and real rest',
     summary: 'What burnout is, and the different kinds of rest that refill you.',
     minutes: 5,
@@ -123,6 +144,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'sleep',
+    category: 'sleep',
     title: 'Sleep that comes more easily',
     summary: 'The core habits behind the most effective non-medication approach to poor sleep.',
     minutes: 5,
@@ -140,6 +162,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'self-compassion',
+    category: 'self-compassion',
     title: 'Self-compassion, not self-criticism',
     summary: 'Why being kind to yourself supports change rather than letting you off the hook.',
     minutes: 4,

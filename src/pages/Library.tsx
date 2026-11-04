@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, BookOpen, Clock, Layers } from 'lucide-react';
-import { LIBRARY_GUIDES } from '@/config/libraryGuides';
+import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Layers } from 'lucide-react';
+import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -10,10 +10,17 @@ import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { TrackFinder } from '@/components/tracks/TrackFinder';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { cn } from '@/lib/utils';
 
 /**
  * /library — On-demand reading. Describe what you are looking for and the
  * right reads are offered; otherwise browse the programmes.
+ *
+ * Guide content itself stays in the static LIBRARY_GUIDES config (read
+ * synchronously by the Moment recommendation engine, with no per-user
+ * mutation of its own). Per-user interaction with a guide -- bookmarked,
+ * last viewed -- is real user data, so it lives in user_library_guide_state.
  */
 export default function Library() {
   const { t } = useTranslation('tracks');
@@ -22,10 +29,13 @@ export default function Library() {
     description: t('libraryPage.pageDescription'),
   });
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const guide = LIBRARY_GUIDES.find((g) => g.id === params.get('guide')) ?? null;
   useEffect(() => { window.scrollTo({ top: 0 }); }, [guide?.id]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
+  const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
+  const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
   useEffect(() => {
     supabase
@@ -34,6 +44,73 @@ export default function Library() {
       .order('name')
       .then(({ data }) => setTracks(data ?? []));
   }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase
+      .from('user_library_guide_state')
+      .select('guide_id, bookmarked, last_viewed_at')
+      .eq('user_id', user.id)
+      .then(({ data }) => {
+        if (!data) return;
+        setGuideState(new Map(data.map((row) => [row.guide_id, { bookmarked: row.bookmarked, last_viewed_at: row.last_viewed_at }])));
+      });
+  }, [user]);
+
+  // Record that this guide was opened, for the recently-viewed list.
+  useEffect(() => {
+    if (!user || !guide) return;
+    const now = new Date().toISOString();
+    supabase
+      .from('user_library_guide_state')
+      .upsert({ user_id: user.id, guide_id: guide.id, last_viewed_at: now }, { onConflict: 'user_id,guide_id' })
+      .then(() => {
+        setGuideState((prev) => {
+          const next = new Map(prev);
+          next.set(guide.id, { bookmarked: next.get(guide.id)?.bookmarked ?? false, last_viewed_at: now });
+          return next;
+        });
+      });
+    // guide is re-derived from LIBRARY_GUIDES.find() every render, so depending
+    // on the object itself (rather than its stable id) would re-run this on
+    // every render instead of only when the viewed guide actually changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, guide?.id]);
+
+  const toggleBookmark = (guideId: string) => {
+    if (!user) return;
+    const current = guideState.get(guideId)?.bookmarked ?? false;
+    const next = !current;
+    setGuideState((prev) => {
+      const updated = new Map(prev);
+      updated.set(guideId, { bookmarked: next, last_viewed_at: updated.get(guideId)?.last_viewed_at ?? null });
+      return updated;
+    });
+    supabase
+      .from('user_library_guide_state')
+      .upsert({ user_id: user.id, guide_id: guideId, bookmarked: next }, { onConflict: 'user_id,guide_id' })
+      .then((result) => {
+        if (result.error) {
+          // Roll back optimistic update on failure.
+          setGuideState((prev) => {
+            const updated = new Map(prev);
+            updated.set(guideId, { bookmarked: current, last_viewed_at: updated.get(guideId)?.last_viewed_at ?? null });
+            return updated;
+          });
+        }
+      });
+  };
+
+  const recentlyViewed = useMemo(() => {
+    return Array.from(guideState.entries())
+      .filter(([, state]) => state.last_viewed_at)
+      .sort((a, b) => new Date(b[1].last_viewed_at!).getTime() - new Date(a[1].last_viewed_at!).getTime())
+      .slice(0, 5)
+      .map(([guideId]) => LIBRARY_GUIDES.find((g) => g.id === guideId))
+      .filter((g): g is typeof LIBRARY_GUIDES[number] => Boolean(g));
+  }, [guideState]);
+
+  const visibleGuides = activeCategory ? LIBRARY_GUIDES.filter((g) => g.category === activeCategory) : LIBRARY_GUIDES;
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -51,9 +128,30 @@ export default function Library() {
 
       {guide ? (
       <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-8">
-        <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
-          <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
-        </p>
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
+            <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
+          </p>
+          {user && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-1.5 h-7 px-2 -mt-1"
+              onClick={() => toggleBookmark(guide.id)}
+              aria-pressed={guideState.get(guide.id)?.bookmarked ?? false}
+            >
+              {guideState.get(guide.id)?.bookmarked ? (
+                <>
+                  <BookmarkCheck className="h-4 w-4 text-primary" /> {t('libraryPage.bookmarkRemove')}
+                </>
+              ) : (
+                <>
+                  <Bookmark className="h-4 w-4" /> {t('libraryPage.bookmarkAdd')}
+                </>
+              )}
+            </Button>
+          )}
+        </div>
         <h2 className="font-display text-3xl text-foreground mt-2 leading-tight">{guide.title}</h2>
         <p className="text-base text-muted-foreground mt-3 leading-relaxed">{guide.summary}</p>
         <div className="mt-8 space-y-7">
@@ -109,21 +207,72 @@ export default function Library() {
           </div>
         </button>
 
+        {recentlyViewed.length > 0 && (
+          <section>
+            <div className="flex items-center gap-2 mb-3">
+              <History className="h-4 w-4 text-primary" />
+              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{t('libraryPage.recentlyViewed')}</h2>
+            </div>
+            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+              {recentlyViewed.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setParams({ guide: g.id })}
+                  className="shrink-0 text-left rounded-xl bg-card border border-card-border px-3.5 py-2.5 max-w-[220px] hover:border-primary/40"
+                >
+                  <p className="text-sm font-medium text-foreground leading-snug line-clamp-2">{g.title}</p>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section>
           <h2 className="font-display text-xl text-foreground mb-1">Program readings</h2>
           <p className="text-sm text-muted-foreground mb-4">Part of Programs: sourced guides on how the mind and body work, each linked to an exercise.</p>
+
+          <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 mb-4">
+            <button
+              type="button"
+              onClick={() => setActiveCategory(null)}
+              className={cn(
+                'shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+                activeCategory === null ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-muted-foreground hover:border-primary/40',
+              )}
+            >
+              {t('libraryPage.allCategories')}
+            </button>
+            {LIBRARY_GUIDE_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={cn(
+                  'shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+                  activeCategory === category ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-muted-foreground hover:border-primary/40',
+                )}
+              >
+                {t(`libraryPage.categories.${category}`)}
+              </button>
+            ))}
+          </div>
+
           <div className="grid gap-3 sm:grid-cols-2">
-            {LIBRARY_GUIDES.map((g) => (
+            {visibleGuides.map((g) => (
               <button
                 key={g.id}
                 type="button"
                 onClick={() => setParams({ guide: g.id })}
-                className="text-left rounded-2xl bg-card border border-card-border p-4 transition-all hover:border-primary/40 hover:shadow-sm"
+                className="text-left rounded-2xl bg-card border border-card-border p-4 transition-all hover:border-primary/40 hover:shadow-sm relative"
               >
+                {guideState.get(g.id)?.bookmarked && (
+                  <BookmarkCheck className="absolute top-3 right-3 h-4 w-4 text-primary" aria-hidden />
+                )}
                 <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
                   <BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources
                 </div>
-                <p className="font-medium text-foreground leading-snug">{g.title}</p>
+                <p className="font-medium text-foreground leading-snug pr-5">{g.title}</p>
                 <p className="text-sm text-muted-foreground mt-1 leading-snug">{g.summary}</p>
               </button>
             ))}

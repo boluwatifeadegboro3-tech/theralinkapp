@@ -72,7 +72,21 @@
     "description": "Un endroit où revenir, pas un programme scolaire. Rien ici n'a besoin d'être terminé. Choisissez ce qui aide maintenant.",
     "programsTitle": "Programmes",
     "programsDescription": "Des parcours plus longs sur l'anxiété, la baisse de moral, la régulation émotionnelle et plus encore. À lire dans n'importe quel ordre. Aucune série à perdre.",
-    "footer": "Vous avez le droit de passer aujourd'hui."
+    "footer": "Vous avez le droit de passer aujourd'hui.",
+    "recentlyViewed": "Consultés récemment",
+    "allCategories": "Tous",
+    "bookmarkAdd": "Enregistrer",
+    "bookmarkRemove": "Enregistré",
+    "categories": {
+      "anxiety": "Anxiété",
+      "thinking": "Pensées",
+      "acceptance": "Acceptation",
+      "emotions": "Émotions",
+      "mood": "Humeur",
+      "burnout": "Épuisement",
+      "sleep": "Sommeil",
+      "self-compassion": "Autocompassion"
+    }
   },
   "bookmarkButton": {
     "removedToast": "Retiré des favoris",

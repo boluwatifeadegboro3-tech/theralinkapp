@@ -72,7 +72,21 @@
     "description": "مكان تعود إليه، لا منهج دراسي. لا شيء هنا يجب إتمامه. اضغط على ما يساعدك الآن.",
     "programsTitle": "البرامج",
     "programsDescription": "مسارات أطول عبر القلق والمزاج المنخفض والتنظيم العاطفي والمزيد. اقرأ بأي ترتيب. لا سلسلة متتابعة لتخسرها.",
-    "footer": "يُسمح لك أن تتخطى اليوم."
+    "footer": "يُسمح لك أن تتخطى اليوم.",
+    "recentlyViewed": "شوهد مؤخرًا",
+    "allCategories": "الكل",
+    "bookmarkAdd": "حفظ",
+    "bookmarkRemove": "محفوظ",
+    "categories": {
+      "anxiety": "القلق",
+      "thinking": "التفكير",
+      "acceptance": "التقبل",
+      "emotions": "المشاعر",
+      "mood": "المزاج",
+      "burnout": "الاحتراق النفسي",
+      "sleep": "النوم",
+      "self-compassion": "الرأفة بالنفس"
+    }
   },
   "bookmarkButton": {
     "removedToast": "أُزيل من المفضلة",

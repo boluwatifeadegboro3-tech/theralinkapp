@@ -6219,6 +6219,33 @@ export type Database = {
         }
         Relationships: []
       }
+      user_library_guide_state: {
+        Row: {
+          bookmarked: boolean
+          created_at: string | null
+          guide_id: string
+          id: string
+          last_viewed_at: string | null
+          user_id: string
+        }
+        Insert: {
+          bookmarked?: boolean
+          created_at?: string | null
+          guide_id: string
+          id?: string
+          last_viewed_at?: string | null
+          user_id: string
+        }
+        Update: {
+          bookmarked?: boolean
+          created_at?: string | null
+          guide_id?: string
+          id?: string
+          last_viewed_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_memory_facts: {
         Row: {
           certainty: string

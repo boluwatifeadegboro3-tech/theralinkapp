@@ -72,7 +72,21 @@
     "description": "Ein Ort zum Zurückkehren, kein Lehrplan. Hier muss nichts abgeschlossen werden. Tippen Sie an, was jetzt hilft.",
     "programsTitle": "Programme",
     "programsDescription": "Längere Reihen zu Angst, gedrückter Stimmung, emotionaler Regulierung und mehr. In beliebiger Reihenfolge lesen. Keine Serie, die Sie verlieren könnten.",
-    "footer": "Sie dürfen heute aussetzen."
+    "footer": "Sie dürfen heute aussetzen.",
+    "recentlyViewed": "Zuletzt angesehen",
+    "allCategories": "Alle",
+    "bookmarkAdd": "Speichern",
+    "bookmarkRemove": "Gespeichert",
+    "categories": {
+      "anxiety": "Angst",
+      "thinking": "Denken",
+      "acceptance": "Akzeptanz",
+      "emotions": "Emotionen",
+      "mood": "Stimmung",
+      "burnout": "Burnout",
+      "sleep": "Schlaf",
+      "self-compassion": "Selbstmitgefühl"
+    }
   },
   "bookmarkButton": {
     "removedToast": "Aus Favoriten entfernt",
