@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Compartir resúmenes con mi terapeuta",
         "description": "Solo aplica si estás conectado/a con un terapeuta. Controla los resúmenes automáticos de sesión y los boletines."
+      },
+      "toolkitSharing": {
+        "title": "Compartir mi actividad de Herramientas y Momentos con mi terapeuta",
+        "description": "Solo se aplica si estás conectado con un terapeuta y tienes la opción de compartir activada arriba. Desactivado de forma predeterminada: los nuevos ejercicios de Herramientas y Momentos no se incluirán en la preparación de la sesión hasta que actives esto."
       }
     }
   },

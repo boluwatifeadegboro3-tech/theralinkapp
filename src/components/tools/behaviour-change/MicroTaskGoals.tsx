@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Plus, Check, Target, Trash2 } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
@@ -59,11 +60,11 @@ export function MicroTaskGoals() {
 
   async function saveData(updatedGoals: Goal[]) {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert([{
-      user_id: user.id,
-      tool_type: 'micro_goals',
-      entry_data: { goals: updatedGoals } as any,
-    }]);
+    await saveToolEntry({
+      userId: user.id,
+      toolType: 'micro_goals',
+      entryData: { goals: updatedGoals },
+    });
   }
 
   function addGoal() {

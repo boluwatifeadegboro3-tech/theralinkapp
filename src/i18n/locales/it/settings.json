@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Condividi i riepiloghi con il mio terapeuta",
         "description": "Si applica solo se sei connesso con un terapeuta. Controlla i riepiloghi automatici delle sessioni e i digest."
+      },
+      "toolkitSharing": {
+        "title": "Condividi la mia attività Toolkit e Moments con il mio terapeuta",
+        "description": "Si applica solo se sei connesso a un terapeuta e hai attivato la condivisione sopra. Disattivato per impostazione predefinita: i nuovi esercizi Toolkit e i Moments non saranno inclusi nella preparazione della sessione finché non lo attivi."
       }
     }
   },

@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Chia sẻ tóm tắt với chuyên gia trị liệu của tôi",
         "description": "Chỉ áp dụng nếu bạn đã kết nối với chuyên gia trị liệu. Kiểm soát các bản tóm tắt và tổng hợp buổi trị liệu tự động."
+      },
+      "toolkitSharing": {
+        "title": "Chia sẻ hoạt động Toolkit & Moments của tôi với nhà trị liệu",
+        "description": "Chỉ áp dụng nếu bạn đã kết nối với nhà trị liệu và đã bật chia sẻ ở trên. Mặc định tắt — các bài tập Toolkit và Moments mới sẽ không được đưa vào phần chuẩn bị buổi trị liệu cho đến khi bạn bật tùy chọn này."
       }
     }
   },

@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
@@ -83,18 +84,17 @@ export function BoundaryBuilder() {
     mutationFn: async () => {
       if (!user) throw new Error('Must be logged in');
       
-      const { error } = await supabase
-        .from('user_tool_entries')
-        .insert({
-          user_id: user.id,
-          tool_type: 'boundary_builder',
-          entry_data: {
-            area: selectedArea,
-            boundary,
-            response_script: responseScript,
-            times_used: 0
-          }
-        });
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'boundary_builder',
+        entryData: {
+          area: selectedArea,
+          boundary,
+          response_script: responseScript,
+          times_used: 0
+        },
+        completedAt: new Date().toISOString(),
+      });
 
       if (error) throw error;
       const text = `In ${selectedArea}: ${boundary.trim()}${responseScript.trim() ? ` — ${responseScript.trim()}` : ''}`;

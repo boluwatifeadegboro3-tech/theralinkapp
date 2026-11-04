@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
@@ -99,17 +100,15 @@ export function WorryTimeScheduler() {
 
       const scheduledTime = resolveRevisitTime(revisit, new Date());
 
-      const { error } = await supabase
-        .from('user_tool_entries')
-        .insert({
-          user_id: user.id,
-          tool_type: 'worry_scheduler',
-          entry_data: {
-            worry,
-            scheduled_time: scheduledTime.toISOString(),
-            processed: false
-          }
-        });
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'worry_scheduler',
+        entryData: {
+          worry,
+          scheduled_time: scheduledTime.toISOString(),
+          processed: false
+        }
+      });
 
       if (error) throw error;
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: worry.trim(), source_type: 'tool_entry' }));
@@ -141,7 +140,8 @@ export function WorryTimeScheduler() {
             ...entry,
             processed: true,
             resolution
-          }
+          },
+          completed_at: new Date().toISOString(),
         })
         .eq('id', id);
 

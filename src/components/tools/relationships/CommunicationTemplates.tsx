@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -96,14 +97,12 @@ export function CommunicationTemplates() {
           if (error) throw error;
         }
       } else {
-        const { error } = await supabase
-          .from('user_tool_entries')
-          .insert({
-            user_id: user.id,
-            tool_type: 'communication_template_favorite',
-            entry_data: { template_id: templateId },
-          });
-        
+        const { error } = await saveToolEntry({
+          userId: user.id,
+          toolType: 'communication_template_favorite',
+          entryData: { template_id: templateId },
+        });
+
         if (error) throw error;
       }
     },

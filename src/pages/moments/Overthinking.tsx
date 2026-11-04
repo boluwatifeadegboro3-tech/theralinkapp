@@ -7,7 +7,7 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 
 const CREAM = '#f7efe4';
 const SOFT = 'rgba(247,239,228,0.62)';
@@ -50,10 +50,10 @@ export default function Overthinking() {
     setWritten(text);
     if (!user?.id) return;
     try {
-      await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'overthinking_reset',
-        entry_data: { thought: text },
+      await saveToolEntry({
+        userId: user.id,
+        toolType: 'overthinking_reset',
+        entryData: { thought: text },
       });
     } catch { /* best-effort — never block the exercise on this */ }
     import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));

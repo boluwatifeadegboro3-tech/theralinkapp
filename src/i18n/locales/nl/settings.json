@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Samenvattingen delen met mijn therapeut",
         "description": "Geldt alleen als u verbonden bent met een therapeut. Bepaalt automatische sessiesamenvattingen en overzichten."
+      },
+      "toolkitSharing": {
+        "title": "Mijn Toolkit- en Moments-activiteit delen met mijn therapeut",
+        "description": "Geldt alleen als je verbonden bent met een therapeut en delen hierboven hebt ingeschakeld. Standaard uitgeschakeld — nieuwe Toolkit-oefeningen en Moments worden pas opgenomen in de sessievoorbereiding als je dit inschakelt."
       }
     }
   },

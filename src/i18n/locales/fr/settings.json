@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Partager des résumés avec mon thérapeute",
         "description": "S'applique uniquement si vous êtes connecté à un thérapeute. Contrôle les résumés de séance et synthèses automatiques."
+      },
+      "toolkitSharing": {
+        "title": "Partager mon activité Boîte à outils et Moments avec mon thérapeute",
+        "description": "S'applique uniquement si vous êtes connecté à un thérapeute et avez activé le partage ci-dessus. Désactivé par défaut — les nouveaux exercices de la Boîte à outils et les Moments ne seront pas inclus dans la préparation de séance tant que vous n'activez pas cette option."
       }
     }
   },

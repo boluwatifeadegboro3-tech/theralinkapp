@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Özetleri terapistimle paylaş",
         "description": "Yalnızca bir terapiste bağlıysanız geçerlidir. Otomatik seans özetlerini ve bültenleri kontrol eder."
+      },
+      "toolkitSharing": {
+        "title": "Toolkit ve Moments etkinliğimi terapistimle paylaş",
+        "description": "Yalnızca bir terapiste bağlıysanız ve yukarıdaki paylaşımı açtıysanız geçerlidir. Varsayılan olarak kapalıdır — bunu açana kadar yeni Toolkit alıştırmaları ve Moments seans hazırlığına dahil edilmeyecektir."
       }
     }
   },

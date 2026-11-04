@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { format } from '@/lib/dateFormat';
@@ -54,32 +55,32 @@ export function SocialConfidenceTracker() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
+  const fetchChallenges = async (userId: string) => {
+    const { data } = await supabase
+      .from('user_tool_entries')
+      .select('id, entry_data, created_at')
+      .eq('user_id', userId)
+      .eq('tool_type', 'social_confidence')
+      .order('created_at', { ascending: false })
+      .limit(20);
+    return (data || []).map(row => {
+      const d = row.entry_data as EntryData;
+      return {
+        id: row.id,
+        description: (d?.description as string) || '',
+        difficulty: (d?.difficulty as number) || 5,
+        outcome: (d?.outcome as Outcome | null) || null,
+        reflection: (d?.reflection as string) || '',
+        created_at: row.created_at,
+      };
+    });
+  };
+
   useEffect(() => {
     if (!user) return;
     const load = async () => {
       setLoading(true);
-      const { data } = await supabase
-        .from('user_tool_entries')
-        .select('id, entry_data, created_at')
-        .eq('user_id', user.id)
-        .eq('tool_type', 'social_confidence')
-        .order('created_at', { ascending: false })
-        .limit(20);
-      if (data) {
-        setChallenges(
-          data.map(row => {
-            const d = row.entry_data as EntryData;
-            return {
-              id: row.id,
-              description: (d?.description as string) || '',
-              difficulty: (d?.difficulty as number) || 5,
-              outcome: (d?.outcome as Outcome | null) || null,
-              reflection: (d?.reflection as string) || '',
-              created_at: row.created_at,
-            };
-          })
-        );
-      }
+      setChallenges(await fetchChallenges(user.id));
       setLoading(false);
     };
     load();
@@ -88,25 +89,13 @@ export function SocialConfidenceTracker() {
   const addChallenge = async () => {
     if (!newDesc.trim() || !user) return;
     setSaving(true);
-    const { data, error } = await supabase
-      .from('user_tool_entries')
-      .insert({
-        user_id: user.id,
-        tool_type: 'social_confidence',
-        entry_data: { description: newDesc.trim(), difficulty: newDifficulty, outcome: null, reflection: '' },
-      })
-      .select()
-      .single();
-    if (!error && data) {
-      const d = data.entry_data as EntryData;
-      setChallenges(prev => [{
-        id: data.id,
-        description: (d?.description as string) || '',
-        difficulty: (d?.difficulty as number) || 5,
-        outcome: null,
-        reflection: '',
-        created_at: data.created_at,
-      }, ...prev]);
+    const { error } = await saveToolEntry({
+      userId: user.id,
+      toolType: 'social_confidence',
+      entryData: { description: newDesc.trim(), difficulty: newDifficulty, outcome: null, reflection: '' },
+    });
+    if (!error) {
+      setChallenges(await fetchChallenges(user.id));
       setNewDesc('');
       setNewDifficulty(5);
       setAddingNew(false);
@@ -123,6 +112,7 @@ export function SocialConfidenceTracker() {
     const existing = challenges.find(c => c.id === id);
     if (!existing) return;
     const updated = { ...existing, ...patch };
+    const justResolved = !existing.outcome && !!patch.outcome;
     await supabase
       .from('user_tool_entries')
       .update({
@@ -132,6 +122,7 @@ export function SocialConfidenceTracker() {
           outcome: updated.outcome,
           reflection: updated.reflection,
         },
+        ...(justResolved ? { completed_at: new Date().toISOString() } : {}),
       })
       .eq('id', id);
     if (patch.outcome) triggerIntelligenceUpdate();

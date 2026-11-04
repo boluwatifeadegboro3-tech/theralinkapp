@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { saveActiveActivity, resumeStepFor, clearActiveActivity } from '@/lib/activeActivity';
@@ -38,10 +38,10 @@ export default function Ground() {
     if (!done) return;
     try { localStorage.setItem('theralink_journey_skill_done', 'true'); } catch {}
     if (user?.id) {
-      (supabase.from('user_tool_entries') as any).insert({
-        user_id: user.id,
-        tool_type: 'moment_ground_complete',
-        entry_data: { source: 'ground_sequence_complete' },
+      saveToolEntry({
+        userId: user.id,
+        toolType: 'moment_ground_complete',
+        entryData: { source: 'ground_sequence_complete' },
       }).then(() => triggerIntelligenceUpdate(), () => {});
     }
   }, [done, user?.id]);

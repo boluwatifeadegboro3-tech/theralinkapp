@@ -8,7 +8,7 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 
 const INK = '#2f2b26';
 const SOFT = 'rgba(47,43,38,0.6)';
@@ -31,10 +31,10 @@ export default function Numb() {
     const trimmed = text.trim();
     if (!user?.id || !trimmed) return;
     try {
-      await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'numb_write',
-        entry_data: { thought: trimmed },
+      await saveToolEntry({
+        userId: user.id,
+        toolType: 'numb_write',
+        entryData: { thought: trimmed },
       });
     } catch { /* best-effort */ }
     import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
