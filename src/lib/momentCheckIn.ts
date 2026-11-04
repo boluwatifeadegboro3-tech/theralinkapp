@@ -17,8 +17,12 @@ import { supabase } from "@/integrations/supabase/client";
 export interface SaveMomentCheckInParams {
   userId: string;
   /** One of the 13 ids MomentsGrid.tsx and ACTION_POOLS already use
-   * ('anger', 'lonely', 'overwhelmed', ...). */
-  momentType: string;
+   * ('anger', 'lonely', 'overwhelmed', ...), or omitted/null for a
+   * check_ins row started from a Toolkit exercise rather than a Moment
+   * flow (THERALINK_MASTER_ROADMAP.md Phase 3, Priority 5 — "Toolkit
+   * completion -> optional Moments reflection"). Either way entry_type
+   * stays 'moment', so it reads back the same way in History. */
+  momentType?: string | null;
   /** What was written on the moment's own screen, if that flow collected
    * any free text -- the same content already forwarded to "Talk to
    * Thera" via MomentReflection's theraRef prop. */
@@ -40,7 +44,7 @@ export async function saveMomentCheckIn({
     user_id: userId,
     entry_type: "moment",
     mode: "moment",
-    moment_type: momentType,
+    moment_type: momentType ?? null,
     free_text: freeText?.trim() || null,
     trigger_text: triggerText?.trim() || null,
     helped_response: helpedResponse ?? null,

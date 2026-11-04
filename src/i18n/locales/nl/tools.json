@@ -1799,5 +1799,9 @@
       "Wacht de korte pauze af, of tik op \"Skip the pause\" als je eerder klaar bent.",
       "Tik op \"I'm done\" om te stoppen, of op \"Name something else\" om een ander woord te proberen."
     ]
+  },
+  "saveAsMoment": {
+    "button": "Omzetten naar een Moment-reflectie",
+    "saved": "Opgeslagen als Moment"
   }
 }

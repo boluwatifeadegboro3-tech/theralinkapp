@@ -62,6 +62,8 @@
     "justClose": "とりあえず閉じる",
     "tryAgainPrompt": "試してみました。今の気分は?",
     "notSomethingToClick": "クリックするものではなく、やってみるもの",
+    "toolkitRecommendationBody": "書いた内容に合ったツールです。",
+    "libraryGuideBody": "書いた内容に合った短い読み物です。",
     "betterTitle": "良かったです。それに気づく価値があります。",
     "betterBody": "小さな成功は神経系に届きます。記録しますか?",
     "saveAsReflection": "振り返りとして保存",

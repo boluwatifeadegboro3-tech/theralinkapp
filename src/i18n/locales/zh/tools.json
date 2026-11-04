@@ -1799,5 +1799,9 @@
       "等待短暂的停顿结束，或如果准备好了就点击\"Skip the pause\"。",
       "点击\"I'm done\"完成，或点击\"Name something else\"再试一个词。"
     ]
+  },
+  "saveAsMoment": {
+    "button": "转化为一次瞬间反思",
+    "saved": "已保存为瞬间"
   }
 }

@@ -62,6 +62,8 @@
     "justClose": "sadece kapat",
     "tryAgainPrompt": "Denedim. şimdi nasıl hissediyorum?",
     "notSomethingToClick": "tıklanacak değil, yapılacak bir şey",
+    "toolkitRecommendationBody": "Yazdıklarınla eşleşen bir araç.",
+    "libraryGuideBody": "Yazdıklarınla eşleşen kısa bir okuma.",
     "betterTitle": "Güzel. bu fark edilmeye değer.",
     "betterBody": "Küçük kazanımlar sinir sistemine ulaşır. Bunu kaydetmek ister misin?",
     "saveAsReflection": "Yansıma olarak kaydet",

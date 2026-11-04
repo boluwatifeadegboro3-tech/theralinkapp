@@ -62,6 +62,8 @@
     "justClose": "直接关闭",
     "tryAgainPrompt": "我试过了，现在感觉如何？",
     "notSomethingToClick": "这是需要去做的事，而不是点一下就好",
+    "toolkitRecommendationBody": "一个与你写的内容相符的工具。",
+    "libraryGuideBody": "一篇与你写的内容相符的简短阅读。",
     "betterTitle": "很好，这值得被注意到。",
     "betterBody": "微小的进步会留在神经系统里。要记录下来吗？",
     "saveAsReflection": "保存为反思",

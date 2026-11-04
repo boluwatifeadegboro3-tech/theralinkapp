@@ -62,6 +62,8 @@
     "justClose": "tutup saja",
     "tryAgainPrompt": "Saya sudah mencobanya. bagaimana perasaan saya sekarang?",
     "notSomethingToClick": "sesuatu untuk dilakukan, bukan untuk diklik",
+    "toolkitRecommendationBody": "Alat yang sesuai dengan apa yang Anda tulis.",
+    "libraryGuideBody": "Bacaan singkat yang sesuai dengan apa yang Anda tulis.",
     "betterTitle": "Bagus. itu layak diperhatikan.",
     "betterBody": "Kemenangan kecil sampai ke sistem saraf. Ingin menyimpannya?",
     "saveAsReflection": "Simpan sebagai refleksi",
