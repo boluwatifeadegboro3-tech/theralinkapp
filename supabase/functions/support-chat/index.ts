@@ -318,11 +318,22 @@ serve(async (req) => {
           });
         }
 
-        const { data: dbMessages } = await supabase
+        // Bounded to the most recent turns: this reads (and then sends to
+        // the AI gateway as prompt context) on every single message in a
+        // conversation that keeps getting reused rather than restarted --
+        // without a cap, both the DB read and the LLM's input-token cost
+        // grow without bound over a conversation's lifetime instead of
+        // staying proportional to one turn. 60 messages (30 exchanges) is
+        // well past what a single real sitting needs, so this only ever
+        // trims genuinely old turns from a conversation kept alive across
+        // many separate sessions.
+        const { data: recentDbMessages } = await supabase
           .from("chat_messages")
           .select("role, content")
           .eq("conversation_id", conversationId)
-          .order("created_at", { ascending: true });
+          .order("created_at", { ascending: false })
+          .limit(60);
+        const dbMessages = recentDbMessages ? [...recentDbMessages].reverse() : recentDbMessages;
 
         if (dbMessages && dbMessages.length > 0) {
           const latestDbMsg = dbMessages[dbMessages.length - 1];
