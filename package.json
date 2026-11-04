@@ -11,7 +11,8 @@
     "lint:dashes": "node scripts/no-dashes.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^6.0.2",
@@ -87,6 +88,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.56.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/jest-axe": "^3.5.9",
     "@types/node": "^26.6.4",
