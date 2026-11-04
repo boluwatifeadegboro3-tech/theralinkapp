@@ -49,7 +49,12 @@ test.describe('Therapist journey', () => {
       await skipTour.click();
     }
 
+    // Desktop shows "Clients" directly in the sidebar; mobile's bottom nav
+    // only keeps 4 primary tabs visible and tucks Clients behind "More".
     const clientsNav = page.getByRole('button', { name: /clients/i });
+    if (!(await clientsNav.isVisible().catch(() => false))) {
+      await page.getByRole('menuitem', { name: /more/i }).click();
+    }
     await expect(clientsNav).toBeVisible();
     await clientsNav.click();
 

@@ -27,7 +27,12 @@ export default defineConfig({
     },
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    // The three real journeys (client/therapist/admin) run under both
+    // projects, so they're exercised at mobile width too, not just desktop.
+    // mobile-viewport.spec.ts is mobile-only -- it has nothing to say about
+    // a desktop layout, so the desktop project skips it.
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: /mobile-viewport\.spec\.ts/ },
+    { name: 'Mobile Chrome', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
     // --host 127.0.0.1: this sandbox's network stack has no IPv6 support,
