@@ -42,6 +42,11 @@
             "title": "Daun di aliran sungai",
             "description": "Amati pikiran mengalir lewat, bukan diperdebatkan",
             "time": "3 menit"
+          },
+          "rejection-reframe": {
+            "title": "Memaknai ulang penolakan",
+            "description": "Pisahkan apa yang terjadi dari cerita yang kamu ceritakan pada dirimu sendiri",
+            "time": "5 menit"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Menu kebahagiaan",
             "description": "Daftar singkat hal-hal yang membuatmu semangat, siap untuk hari-hari yang berat",
             "time": "6 menit"
+          },
+          "sleep-wind-down": {
+            "title": "Rutinitas sebelum tidur",
+            "description": "Checklist malam singkat untuk membantu tubuhmu bersiap tidur",
+            "time": "3 menit"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Memeriksa diri sendiri",
         "subtitle": "Penilaian singkat dan tervalidasi",
         "info": "Penilaian klinis cepat seperti PHQ-9 dan GAD-7 untuk melacak kondisi Anda dari waktu ke waktu."
+      },
+      "sleep-difficulties": {
+        "label": "Kesulitan tidur",
+        "subtitle": "Tenangkan tubuh dan pikiranmu untuk malam ini",
+        "info": "Checklist malam singkat berdasarkan kebiasaan di balik pendekatan non-obat yang paling efektif untuk masalah tidur."
+      },
+      "rejection": {
+        "label": "Menghadapi penolakan",
+        "subtitle": "Sakitnya nyata, tapi ceritanya tidak selalu benar",
+        "info": "Pisahkan apa yang sebenarnya terjadi dari cerita yang pikiranmu katakan tentang artinya."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Ubah menjadi refleksi Momen",
     "saved": "Disimpan sebagai Momen"
+  },
+  "rejectionReframe": {
+    "title": "Memaknai Ulang Penolakan",
+    "description": "Pisahkan apa yang terjadi dari cerita yang kamu ceritakan pada dirimu sendiri, lalu uji cerita itu.",
+    "whatHappenedHeading": "Apa yang terjadi?",
+    "whatHappenedSubheading": "Hanya faktanya, tanpa makna yang kamu berikan dulu.",
+    "whatHappenedPlaceholder": "cth. Mereka tidak membalas pesanku / Aku tidak mendapatkan pekerjaan itu / Mereka bilang tidak saat aku mengajak",
+    "howToSummary": "Penolakan sering datang dengan cerita yang melampaui fakta — \"tidak ada yang menginginkanku\", \"aku akan selalu sendiri\". Ini memisahkan apa yang terjadi dari cerita itu, lalu mengujinya.",
+    "howToSteps": [
+      "Jelaskan apa yang sebenarnya terjadi, tanpa menafsirkannya dulu.",
+      "Perhatikan cerita yang pikiranmu katakan tentang artinya.",
+      "Uji cerita itu: apa yang akan kamu katakan pada teman di posisi ini? Apakah ada saat ceritanya tidak terbukti benar?"
+    ],
+    "continueBtn": "Lanjutkan",
+    "back": "Kembali",
+    "theStoryHeading": "Cerita apa yang kamu ceritakan pada dirimu sendiri?",
+    "theStorySubheading": "Apa arti ini, di pikiranmu, tentang dirimu atau masa depanmu?",
+    "theStoryPlaceholder": "cth. Ini berarti aku tidak cukup baik / Tidak akan ada yang menginginkanku / Aku selalu melakukan ini dengan salah",
+    "whatsTrueHeading": "Apa yang sebenarnya benar?",
+    "whatsTrueSubheading": "Apa yang akan kamu katakan pada teman dalam situasi yang sama persis? Apakah ada saat cerita ini tidak terbukti?",
+    "whatsTruePlaceholder": "cth. Satu penolakan tidak memprediksi semua penolakan di masa depan. Ini menyakitkan, tapi itu tidak membuat ceritanya benar.",
+    "complete": "Selesai",
+    "wellDone": "Itu butuh keberanian.",
+    "completeMessage": "Penolakan menyakitkan karena ini penting bagimu, bukan karena ceritanya benar. Bersikaplah lembut pada dirimu sekarang seperti kamu akan lakukan pada orang yang kamu sayangi.",
+    "workThroughAnother": "Kerjakan yang lain",
+    "toastSavedTitle": "Pemaknaan ulang disimpan"
+  },
+  "sleepWindDown": {
+    "title": "Rutinitas Sebelum Tidur",
+    "description": "Checklist malam singkat berdasarkan kebiasaan di balik pendekatan non-obat yang paling efektif untuk masalah tidur.",
+    "howToSummary": "Langkah-langkah ini tidak akan memperbaiki satu malam buruk dengan sendirinya, tapi melakukannya secara konsisten, hampir setiap malam, itulah yang sebenarnya membantu tubuhmu belajar kapan harus mulai santai.",
+    "howToSteps": [
+      "Kerjakan checklist malam ini sebelum mencoba tidur.",
+      "Centang apa pun yang benar-benar kamu lakukan — sebagian juga dihitung.",
+      "Simpan, dan kembali besok malam. Konsistensi lebih penting daripada satu malam saja."
+    ],
+    "lastNightLabel": "Tadi malam",
+    "stepsFollowed": "langkah diikuti",
+    "stillAwakeTip": "Masih terjaga setelah yang rasanya seperti 20 menit? Bangun, lakukan sesuatu yang menenangkan dengan cahaya redup, dan kembali ke tempat tidur saat kamu merasa mengantuk. Berbaring sambil memaksa diri untuk tidur biasanya berbalik jadi buruk.",
+    "doneRatio": "{{done}}/{{total}} malam ini",
+    "saveBtn": "Simpan malam ini",
+    "toastSavedTitle": "Tersimpan",
+    "items": {
+      "wakeTime": {
+        "label": "Waktu bangun yang sama besok",
+        "detail": "Bahkan setelah malam yang berat — ini salah satu pengaruh terkuat pada jam tubuhmu."
+      },
+      "screensAway": {
+        "label": "Jauhkan layar selama 30 menit terakhir",
+        "detail": "Cahaya yang lebih redup dan lebih sedikit layar membantu tubuhmu beralih ke tidur."
+      },
+      "dimLights": {
+        "label": "Lampu diredupkan untuk satu jam terakhir",
+        "detail": "Cahaya terang di malam hari membuat jam tubuhmu mundur."
+      },
+      "worriesWritten": {
+        "label": "Kekhawatiran besok sudah ditulis",
+        "detail": "Mengeluarkannya dari pikiranmu lebih awal di malam hari menenangkan pikiran saat malam."
+      },
+      "onlyWhenSleepy": {
+        "label": "Baru tidur saat benar-benar mengantuk",
+        "detail": "Bukan hanya lelah — ini membuat tempat tidur tetap terhubung dengan tidur, bukan frustrasi."
+      }
+    }
   }
 }

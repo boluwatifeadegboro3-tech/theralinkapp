@@ -42,6 +42,11 @@
             "title": "溪流落叶",
             "description": "看着思绪飘过，而不是与它们争辩",
             "time": "3 分钟"
+          },
+          "rejection-reframe": {
+            "title": "拒绝重构",
+            "description": "把发生的事和你告诉自己的那个故事分开来看",
+            "time": "5分钟"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "快乐清单",
             "description": "一份能让你振作起来的简短清单，为低落的日子准备好",
             "time": "6 分钟"
+          },
+          "sleep-wind-down": {
+            "title": "睡前放松",
+            "description": "一份简短的晚间清单，帮助你的身体为睡眠做好准备",
+            "time": "3分钟"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "检查自己的状态",
         "subtitle": "简短且经过验证的评估",
         "info": "PHQ-9和GAD-7等快速临床评估，用于随时间追踪你的状态。"
+      },
+      "sleep-difficulties": {
+        "label": "睡眠困难",
+        "subtitle": "让身心为夜晚安定下来",
+        "info": "一份简短的晚间清单，基于针对睡眠问题最有效的非药物方法背后的习惯。"
+      },
+      "rejection": {
+        "label": "应对被拒绝",
+        "subtitle": "伤痛是真实的，但故事未必是真的",
+        "info": "把实际发生的事和你脑海中关于它意味着什么的那个故事分开来看。"
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "转化为一次瞬间反思",
     "saved": "已保存为瞬间"
+  },
+  "rejectionReframe": {
+    "title": "拒绝重构",
+    "description": "把发生的事和你告诉自己的那个故事分开来看，然后检验那个故事。",
+    "whatHappenedHeading": "发生了什么？",
+    "whatHappenedSubheading": "只说事实，先不加上你给它的意义。",
+    "whatHappenedPlaceholder": "例如：他们没有回复我的消息 / 我没有得到那份工作 / 我问的时候他们说不",
+    "howToSummary": "被拒绝常常伴随着超出事实本身的故事——\"没有人想要我\"\"我会永远孤单一人\"。这个练习把发生的事从那个故事中分开，然后检验它。",
+    "howToSteps": [
+      "描述实际发生的事，先不要解读它。",
+      "注意你脑海中关于这件事意味着什么的那个故事。",
+      "检验那个故事：在这种情况下你会对朋友说什么？有没有一次它并不是真的？"
+    ],
+    "continueBtn": "继续",
+    "back": "返回",
+    "theStoryHeading": "你在对自己讲什么故事？",
+    "theStorySubheading": "在你脑海中，这对你或你的未来意味着什么？",
+    "theStoryPlaceholder": "例如：这意味着我不够好 / 永远不会有人想要我 / 我总是把这件事做错",
+    "whatsTrueHeading": "什么才是真正的事实？",
+    "whatsTrueSubheading": "在完全相同的情况下你会对朋友说什么？有没有一次这个故事并不成立？",
+    "whatsTruePlaceholder": "例如：一次拒绝不能预测未来的每一次拒绝。这很痛，但这不代表那个故事是真的。",
+    "complete": "完成",
+    "wellDone": "这需要勇气。",
+    "completeMessage": "被拒绝之所以痛，是因为这件事对你很重要，不是因为那个故事是真的。现在请像对待你爱的人一样，善待自己。",
+    "workThroughAnother": "再做一次",
+    "toastSavedTitle": "重构内容已保存"
+  },
+  "sleepWindDown": {
+    "title": "睡前放松",
+    "description": "一份简短的晚间清单，基于针对睡眠问题最有效的非药物方法背后的习惯。",
+    "howToSummary": "这些步骤本身不会解决某一个糟糕的夜晚，但在大多数晚上坚持做，才是真正帮助你的身体学会何时该放松下来的方法。",
+    "howToSteps": [
+      "在尝试入睡之前，完成今晚的清单。",
+      "勾选你真正做到的事项——部分完成也算。",
+      "保存它，明晚再来。持续比某一个晚上更重要。"
+    ],
+    "lastNightLabel": "昨晚",
+    "stepsFollowed": "项步骤已完成",
+    "stillAwakeTip": "感觉过了20分钟还醒着吗？起身，在昏暗的灯光下做些平静的事，感到困了再回去。躺着强迫自己入睡往往会适得其反。",
+    "doneRatio": "今晚 {{done}}/{{total}}",
+    "saveBtn": "保存今晚",
+    "toastSavedTitle": "已保存",
+    "items": {
+      "wakeTime": {
+        "label": "明天保持同样的起床时间",
+        "detail": "即使经历了糟糕的一晚——这是影响你生物钟最有力的方法之一。"
+      },
+      "screensAway": {
+        "label": "最后30分钟远离屏幕",
+        "detail": "减少光线和屏幕能帮助你的身体转向睡眠。"
+      },
+      "dimLights": {
+        "label": "最后一小时调暗灯光",
+        "detail": "晚上强光会使你的生物钟推迟。"
+      },
+      "worriesWritten": {
+        "label": "写下了明天的烦恼",
+        "detail": "晚上早些时候把它们从脑中清出去，能在夜里让心安静下来。"
+      },
+      "onlyWhenSleepy": {
+        "label": "只在感到困的时候才上床",
+        "detail": "不只是累——这能让床与睡眠联系在一起，而不是与烦躁联系在一起。"
+      }
+    }
   }
 }

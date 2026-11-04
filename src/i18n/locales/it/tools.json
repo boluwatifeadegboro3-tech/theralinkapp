@@ -42,6 +42,11 @@
             "title": "Foglie sul ruscello",
             "description": "Osserva i pensieri scorrere via invece di discuterci",
             "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Rielaborare un rifiuto",
+            "description": "Separa cosa è successo dalla storia che ti stai raccontando",
+            "time": "5 min"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Menu della gioia",
             "description": "Un breve elenco di cose che ti sollevano, pronto per i giorni difficili",
             "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Routine della sera",
+            "description": "Una breve checklist serale per aiutare il tuo corpo a prepararsi al sonno",
+            "time": "3 min"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Fare il punto su di te",
         "subtitle": "Valutazioni brevi e validate",
         "info": "Valutazioni cliniche rapide come PHQ-9 e GAD-7 per monitorare il tuo andamento nel tempo."
+      },
+      "sleep-difficulties": {
+        "label": "Difficoltà a dormire",
+        "subtitle": "Prepara corpo e mente per la notte",
+        "info": "Una breve checklist serale basata sulle abitudini dietro l'approccio non farmacologico più efficace contro i disturbi del sonno."
+      },
+      "rejection": {
+        "label": "Affrontare un rifiuto",
+        "subtitle": "Il dolore è reale, la storia non sempre è vera",
+        "info": "Separa cosa è successo davvero dalla storia che la tua mente ti racconta sul suo significato."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Trasforma in una riflessione di Momento",
     "saved": "Salvato come Momento"
+  },
+  "rejectionReframe": {
+    "title": "Rielaborare un Rifiuto",
+    "description": "Separa cosa è successo dalla storia che ti stai raccontando, poi metti alla prova quella storia.",
+    "whatHappenedHeading": "Cosa è successo?",
+    "whatHappenedSubheading": "Solo i fatti, senza il significato che gli stai ancora dando.",
+    "whatHappenedPlaceholder": "es. Non hanno risposto al mio messaggio / Non ho avuto il lavoro / Hanno detto no quando ho chiesto",
+    "howToSummary": "Un rifiuto spesso arriva con una storia che va oltre i fatti — \"nessuno mi vuole\", \"sarò sempre solo\". Questo separa cosa è successo da quella storia, poi la metti alla prova.",
+    "howToSteps": [
+      "Descrivi cosa è successo davvero, senza interpretarlo ancora.",
+      "Nota la storia che la tua mente ti sta raccontando su cosa significhi.",
+      "Metti alla prova quella storia: cosa diresti a un amico in questa situazione? C'è stata una volta in cui non si è rivelata vera?"
+    ],
+    "continueBtn": "Continua",
+    "back": "Indietro",
+    "theStoryHeading": "Che storia ti stai raccontando?",
+    "theStorySubheading": "Cosa significa, nella tua mente, su di te o sul tuo futuro?",
+    "theStoryPlaceholder": "es. Vuol dire che non sono abbastanza bravo / Nessuno mi vorrà mai / Faccio sempre questo errore",
+    "whatsTrueHeading": "Cos'è davvero vero?",
+    "whatsTrueSubheading": "Cosa diresti a un amico in questa esatta situazione? C'è stato un momento in cui questa storia non ha retto?",
+    "whatsTruePlaceholder": "es. Un rifiuto non predice ogni rifiuto futuro. Fa male, e questo non rende vera la storia.",
+    "complete": "Fatto",
+    "wellDone": "Ci è voluto coraggio.",
+    "completeMessage": "Un rifiuto fa male perché ti importa, non perché la storia sia vera. Sii gentile con te stesso ora come lo saresti con qualcuno che ami.",
+    "workThroughAnother": "Lavorane un altro",
+    "toastSavedTitle": "Rielaborazione salvata"
+  },
+  "sleepWindDown": {
+    "title": "Routine della Sera",
+    "description": "Una breve checklist serale basata sulle abitudini dietro l'approccio non farmacologico più efficace contro i disturbi del sonno.",
+    "howToSummary": "Questi passaggi non risolveranno una brutta notte da soli, ma farli con costanza, quasi ogni sera, è ciò che aiuta davvero il tuo corpo a imparare quando rilassarsi.",
+    "howToSteps": [
+      "Completa la checklist di stasera prima di provare a dormire.",
+      "Spunta ciò che sei riuscito davvero a fare — anche parziale conta.",
+      "Salvala, e torna domani sera. La costanza conta più di una singola notte."
+    ],
+    "lastNightLabel": "Ieri notte",
+    "stepsFollowed": "passaggi seguiti",
+    "stillAwakeTip": "Ancora sveglio dopo quelli che sembrano 20 minuti? Alzati, fai qualcosa di tranquillo con luce soffusa, e torna a letto quando ti senti assonnato. Restare lì a forzare il sonno tende a ritorcersi contro.",
+    "doneRatio": "{{done}}/{{total}} stasera",
+    "saveBtn": "Salva stasera",
+    "toastSavedTitle": "Salvato",
+    "items": {
+      "wakeTime": {
+        "label": "Stessa ora di sveglia domani",
+        "detail": "Anche dopo una brutta notte — è una delle leve più forti sul tuo orologio biologico."
+      },
+      "screensAway": {
+        "label": "Schermi lontani per gli ultimi 30 minuti",
+        "detail": "Meno luce e meno schermi aiuta il tuo corpo a spostarsi verso il sonno."
+      },
+      "dimLights": {
+        "label": "Luci abbassate per l'ultima ora",
+        "detail": "Una luce intensa la sera ritarda il tuo orologio biologico."
+      },
+      "worriesWritten": {
+        "label": "Preoccupazioni di domani scritte",
+        "detail": "Tirarle fuori dalla testa prima nella serata calma la mente di notte."
+      },
+      "onlyWhenSleepy": {
+        "label": "A letto solo quando sei assonnato",
+        "detail": "Non solo stanco — questo mantiene il letto legato al sonno, non alla frustrazione."
+      }
+    }
   }
 }

@@ -42,6 +42,11 @@
             "title": "Hojas en una corriente",
             "description": "Observa cómo los pensamientos flotan en lugar de discutir con ellos",
             "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Replantear el rechazo",
+            "description": "Separa lo que pasó de la historia que te estás contando",
+            "time": "5 min"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Menú de alegría",
             "description": "Una lista breve de cosas que te animan, lista para los días difíciles",
             "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Rutina para dormir",
+            "description": "Una breve lista nocturna que ayuda a tu cuerpo a prepararse para dormir",
+            "time": "3 min"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Revisar cómo estás",
         "subtitle": "Evaluaciones breves y validadas",
         "info": "Evaluaciones clínicas rápidas como PHQ-9 y GAD-7 para seguir tu evolución con el tiempo."
+      },
+      "sleep-difficulties": {
+        "label": "Dificultad para dormir",
+        "subtitle": "Prepara tu cuerpo y mente para la noche",
+        "info": "Una breve lista de preparación nocturna basada en los hábitos detrás del enfoque no farmacológico más eficaz para el insomnio."
+      },
+      "rejection": {
+        "label": "Afrontar el rechazo",
+        "subtitle": "El dolor es real, la historia no siempre es cierta",
+        "info": "Separa lo que realmente pasó de la historia que tu mente te cuenta sobre lo que significa."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Convertir en una reflexión de Momento",
     "saved": "Guardado como Momento"
+  },
+  "rejectionReframe": {
+    "title": "Replantear el rechazo",
+    "description": "Separa lo que pasó de la historia que te estás contando, y luego pon esa historia a prueba.",
+    "whatHappenedHeading": "¿Qué pasó?",
+    "whatHappenedSubheading": "Solo los hechos, sin el significado que todavía les estás dando.",
+    "whatHappenedPlaceholder": "ej. No respondieron a mi mensaje / No conseguí el trabajo / Dijeron que no cuando lo pedí",
+    "howToSummary": "El rechazo suele venir con una historia que va más allá de los hechos — \"nadie me quiere\", \"siempre estaré solo\". Esto separa lo que pasó de esa historia, y luego la pone a prueba.",
+    "howToSteps": [
+      "Describe lo que realmente pasó, sin interpretarlo aún.",
+      "Observa la historia que tu mente te está contando sobre lo que esto significa.",
+      "Pon esa historia a prueba: ¿qué le dirías a un amigo en esta situación? ¿Hay algún momento en que no se cumplió?"
+    ],
+    "continueBtn": "Continuar",
+    "back": "Atrás",
+    "theStoryHeading": "¿Qué historia te estás contando?",
+    "theStorySubheading": "¿Qué significa esto, en tu mente, sobre ti o tu futuro?",
+    "theStoryPlaceholder": "ej. Esto significa que no soy suficiente / Nadie me va a querer nunca / Siempre hago esto mal",
+    "whatsTrueHeading": "¿Qué es realmente cierto?",
+    "whatsTrueSubheading": "¿Qué le dirías a un amigo en esta misma situación? ¿Hubo un momento en que esta historia no se cumplió?",
+    "whatsTruePlaceholder": "ej. Un rechazo no predice todos los futuros. Esto duele, y eso no hace que la historia sea cierta.",
+    "complete": "Listo",
+    "wellDone": "Eso requirió valentía.",
+    "completeMessage": "El rechazo duele porque te importa, no porque la historia sea cierta. Sé tan amable contigo ahora como lo serías con alguien que quieres.",
+    "workThroughAnother": "Trabajar otro",
+    "toastSavedTitle": "Replanteamiento guardado"
+  },
+  "sleepWindDown": {
+    "title": "Rutina para dormir",
+    "description": "Una breve lista nocturna basada en los hábitos detrás del enfoque no farmacológico más eficaz para el insomnio.",
+    "howToSummary": "Estos pasos no van a arreglar una mala noche por sí solos, pero hacerlos de forma constante, la mayoría de las noches, es lo que realmente ayuda a tu cuerpo a aprender cuándo relajarse.",
+    "howToSteps": [
+      "Haz la lista de esta noche antes de intentar dormir.",
+      "Marca lo que realmente lograste — lo parcial también cuenta.",
+      "Guárdala y vuelve mañana por la noche. La constancia importa más que una sola noche."
+    ],
+    "lastNightLabel": "Anoche",
+    "stepsFollowed": "pasos seguidos",
+    "stillAwakeTip": "¿Sigues despierto después de lo que se siente como 20 minutos? Levántate, haz algo tranquilo con luz tenue, y vuelve cuando tengas sueño. Quedarte ahí intentando forzar el sueño suele ser contraproducente.",
+    "doneRatio": "{{done}}/{{total}} esta noche",
+    "saveBtn": "Guardar esta noche",
+    "toastSavedTitle": "Guardado",
+    "items": {
+      "wakeTime": {
+        "label": "Misma hora de despertar mañana",
+        "detail": "Incluso después de una mala noche — es una de las palancas más fuertes sobre tu reloj corporal."
+      },
+      "screensAway": {
+        "label": "Pantallas fuera los últimos 30 minutos",
+        "detail": "Menos luz y menos pantallas ayuda a tu cuerpo a prepararse para dormir."
+      },
+      "dimLights": {
+        "label": "Luces tenues la última hora",
+        "detail": "La luz brillante por la noche retrasa tu reloj corporal."
+      },
+      "worriesWritten": {
+        "label": "Preocupaciones de mañana anotadas",
+        "detail": "Sacarlas de tu cabeza más temprano en la noche calma la mente."
+      },
+      "onlyWhenSleepy": {
+        "label": "Ir a la cama solo con sueño",
+        "detail": "No solo cansado — esto mantiene la cama ligada al sueño, no a la frustración."
+      }
+    }
   }
 }

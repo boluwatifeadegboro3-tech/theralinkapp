@@ -42,6 +42,11 @@
             "title": "Lá trôi trên dòng suối",
             "description": "Quan sát những suy nghĩ trôi qua thay vì tranh cãi với chúng",
             "time": "3 phút"
+          },
+          "rejection-reframe": {
+            "title": "Nhìn nhận lại sự từ chối",
+            "description": "Tách những gì đã xảy ra khỏi câu chuyện bạn đang kể cho mình",
+            "time": "5 phút"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Danh sách niềm vui",
             "description": "Một danh sách ngắn những điều khiến bạn phấn chấn, sẵn sàng cho những ngày khó khăn",
             "time": "6 phút"
+          },
+          "sleep-wind-down": {
+            "title": "Thói quen trước khi ngủ",
+            "description": "Một danh sách kiểm tra buổi tối ngắn giúp cơ thể bạn chuẩn bị cho giấc ngủ",
+            "time": "3 phút"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Kiểm tra bản thân",
         "subtitle": "Các đánh giá ngắn, đã được xác nhận",
         "info": "Các đánh giá lâm sàng nhanh như PHQ-9 và GAD-7 để theo dõi tình trạng của bạn theo thời gian."
+      },
+      "sleep-difficulties": {
+        "label": "Khó ngủ",
+        "subtitle": "Làm dịu cơ thể và tâm trí cho đêm nay",
+        "info": "Một danh sách kiểm tra buổi tối ngắn, dựa trên những thói quen đằng sau phương pháp không dùng thuốc hiệu quả nhất cho vấn đề về giấc ngủ."
+      },
+      "rejection": {
+        "label": "Đối mặt với sự từ chối",
+        "subtitle": "Nỗi đau là thật, nhưng câu chuyện không phải lúc nào cũng đúng",
+        "info": "Tách những gì thực sự đã xảy ra khỏi câu chuyện mà tâm trí bạn đang kể về ý nghĩa của nó."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Biến thành một chiêm nghiệm Khoảnh khắc",
     "saved": "Đã lưu thành Khoảnh khắc"
+  },
+  "rejectionReframe": {
+    "title": "Nhìn Nhận Lại Sự Từ Chối",
+    "description": "Tách những gì đã xảy ra khỏi câu chuyện bạn đang kể cho mình, sau đó kiểm chứng câu chuyện đó.",
+    "whatHappenedHeading": "Điều gì đã xảy ra?",
+    "whatHappenedSubheading": "Chỉ sự thật, chưa cần ý nghĩa bạn đang gán cho nó.",
+    "whatHappenedPlaceholder": "VD: Họ không trả lời tin nhắn của tôi / Tôi không được công việc đó / Họ nói không khi tôi hỏi",
+    "howToSummary": "Sự từ chối thường kèm theo một câu chuyện vượt xa sự thật — \"không ai muốn tôi\", \"tôi sẽ luôn một mình\". Bài tập này tách những gì đã xảy ra khỏi câu chuyện đó, rồi kiểm chứng nó.",
+    "howToSteps": [
+      "Mô tả điều thực sự đã xảy ra, chưa diễn giải nó.",
+      "Để ý câu chuyện mà tâm trí bạn đang kể về ý nghĩa của điều này.",
+      "Kiểm chứng câu chuyện đó: bạn sẽ nói gì với một người bạn trong tình huống này? Có lúc nào nó không đúng không?"
+    ],
+    "continueBtn": "Tiếp tục",
+    "back": "Quay lại",
+    "theStoryHeading": "Bạn đang kể cho mình câu chuyện gì?",
+    "theStorySubheading": "Điều này có nghĩa gì, trong đầu bạn, về bạn hoặc tương lai của bạn?",
+    "theStoryPlaceholder": "VD: Điều này nghĩa là tôi không đủ tốt / Sẽ không ai muốn tôi nữa / Tôi luôn làm sai điều này",
+    "whatsTrueHeading": "Điều gì thực sự đúng?",
+    "whatsTrueSubheading": "Bạn sẽ nói gì với một người bạn trong chính tình huống này? Có lúc nào câu chuyện này không đúng không?",
+    "whatsTruePlaceholder": "VD: Một lần từ chối không dự đoán mọi lần từ chối trong tương lai. Điều này đau, nhưng điều đó không làm câu chuyện trở thành sự thật.",
+    "complete": "Hoàn thành",
+    "wellDone": "Điều đó cần sự can đảm.",
+    "completeMessage": "Sự từ chối đau vì nó quan trọng với bạn, không phải vì câu chuyện đó đúng. Hãy tử tế với bản thân ngay bây giờ như bạn sẽ làm với người bạn yêu thương.",
+    "workThroughAnother": "Làm thêm một lần nữa",
+    "toastSavedTitle": "Đã lưu bản nhìn nhận lại"
+  },
+  "sleepWindDown": {
+    "title": "Thói Quen Trước Khi Ngủ",
+    "description": "Một danh sách kiểm tra buổi tối ngắn, dựa trên những thói quen đằng sau phương pháp không dùng thuốc hiệu quả nhất cho vấn đề về giấc ngủ.",
+    "howToSummary": "Những bước này không tự giải quyết một đêm tồi tệ, nhưng làm chúng đều đặn, hầu hết các đêm, thực sự giúp cơ thể bạn học được khi nào nên thư giãn.",
+    "howToSteps": [
+      "Hoàn thành danh sách kiểm tra tối nay trước khi bạn thử ngủ.",
+      "Đánh dấu những gì bạn thực sự làm được — làm một phần cũng được tính.",
+      "Lưu lại, và trở lại vào tối mai. Sự đều đặn quan trọng hơn một đêm duy nhất."
+    ],
+    "lastNightLabel": "Tối qua",
+    "stepsFollowed": "bước đã thực hiện",
+    "stillAwakeTip": "Vẫn thức sau khoảng 20 phút? Hãy đứng lên, làm điều gì nhẹ nhàng trong ánh sáng mờ, và trở lại khi bạn cảm thấy buồn ngủ. Nằm đó và cố ép giấc ngủ đến thường có tác dụng ngược.",
+    "doneRatio": "{{done}}/{{total}} tối nay",
+    "saveBtn": "Lưu tối nay",
+    "toastSavedTitle": "Đã lưu",
+    "items": {
+      "wakeTime": {
+        "label": "Giờ thức dậy giống nhau vào ngày mai",
+        "detail": "Ngay cả sau một đêm khó khăn — đây là một trong những đòn bẩy mạnh nhất với đồng hồ sinh học của bạn."
+      },
+      "screensAway": {
+        "label": "Tránh màn hình trong 30 phút cuối",
+        "detail": "Ánh sáng thấp hơn và ít màn hình hơn giúp cơ thể bạn chuyển hướng sang giấc ngủ."
+      },
+      "dimLights": {
+        "label": "Giảm độ sáng đèn trong giờ cuối",
+        "detail": "Ánh sáng mạnh vào buổi tối làm chậm đồng hồ sinh học của bạn."
+      },
+      "worriesWritten": {
+        "label": "Đã viết ra những lo lắng của ngày mai",
+        "detail": "Lấy chúng ra khỏi đầu sớm hơn vào buổi tối giúp làm dịu tâm trí vào ban đêm."
+      },
+      "onlyWhenSleepy": {
+        "label": "Chỉ lên giường khi buồn ngủ",
+        "detail": "Không chỉ là mệt mỏi — điều này giữ cho giường gắn liền với giấc ngủ, không phải sự bực bội."
+      }
+    }
   }
 }

@@ -42,6 +42,11 @@
             "title": "Blätter auf dem Fluss",
             "description": "Beobachte, wie Gedanken vorbeiziehen, statt mit ihnen zu streiten",
             "time": "3 Min."
+          },
+          "rejection-reframe": {
+            "title": "Zurückweisung umdeuten",
+            "description": "Trenne, was passiert ist, von der Geschichte, die du dir erzählst",
+            "time": "5 Min."
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Freudenliste",
             "description": "Eine kurze Liste von Dingen, die dich aufheitern, griffbereit für schlechte Tage",
             "time": "6 Min."
+          },
+          "sleep-wind-down": {
+            "title": "Schlaf-Abendroutine",
+            "description": "Eine kurze abendliche Checkliste, die deinem Körper hilft, sich auf den Schlaf einzustellen",
+            "time": "3 Min."
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Bei dir selbst nachfragen",
         "subtitle": "Kurze, validierte Fragebögen",
         "info": "Schnelle klinische Fragebögen wie PHQ-9 und GAD-7, um deinen Verlauf im Blick zu behalten."
+      },
+      "sleep-difficulties": {
+        "label": "Schlafprobleme",
+        "subtitle": "Körper und Geist auf die Nacht einstellen",
+        "info": "Eine kurze Abend-Checkliste, basierend auf den Gewohnheiten hinter dem wirksamsten nicht-medikamentösen Ansatz bei Schlafproblemen."
+      },
+      "rejection": {
+        "label": "Mit Zurückweisung umgehen",
+        "subtitle": "Der Schmerz ist echt, die Geschichte nicht immer wahr",
+        "info": "Trenne, was tatsächlich passiert ist, von der Geschichte, die dein Kopf dir über ihre Bedeutung erzählt."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "In eine Moment-Reflexion verwandeln",
     "saved": "Als Moment gespeichert"
+  },
+  "rejectionReframe": {
+    "title": "Zurückweisung umdeuten",
+    "description": "Trenne, was passiert ist, von der Geschichte, die du dir erzählst, und prüfe diese Geschichte dann.",
+    "whatHappenedHeading": "Was ist passiert?",
+    "whatHappenedSubheading": "Nur die Fakten, ohne die Bedeutung, die du ihnen noch gibst.",
+    "whatHappenedPlaceholder": "z. B. Sie haben nicht auf meine Nachricht geantwortet / Ich habe den Job nicht bekommen / Sie haben nein gesagt, als ich gefragt habe",
+    "howToSummary": "Zurückweisung kommt oft mit einer Geschichte, die über die Fakten hinausgeht — „niemand will mich“, „ich werde immer allein sein“. Dies trennt, was passiert ist, von dieser Geschichte und prüft sie dann.",
+    "howToSteps": [
+      "Beschreibe, was tatsächlich passiert ist, ohne es schon zu deuten.",
+      "Bemerke die Geschichte, die dein Kopf dir über die Bedeutung erzählt.",
+      "Prüfe diese Geschichte: Was würdest du einem Freund in dieser Lage sagen? Gab es einen Moment, in dem sie sich nicht bewahrheitet hat?"
+    ],
+    "continueBtn": "Weiter",
+    "back": "Zurück",
+    "theStoryHeading": "Welche Geschichte erzählst du dir?",
+    "theStorySubheading": "Was bedeutet das, in deinem Kopf, über dich oder deine Zukunft?",
+    "theStoryPlaceholder": "z. B. Das bedeutet, ich bin nicht gut genug / Niemand wird mich je wollen / Ich mache das immer falsch",
+    "whatsTrueHeading": "Was ist wirklich wahr?",
+    "whatsTrueSubheading": "Was würdest du einem Freund in genau dieser Situation sagen? Gab es einen Moment, in dem diese Geschichte nicht gestimmt hat?",
+    "whatsTruePlaceholder": "z. B. Eine Zurückweisung sagt nichts über jede künftige voraus. Das tut weh, und das macht die Geschichte nicht wahr.",
+    "complete": "Fertig",
+    "wellDone": "Das hat Mut gebraucht.",
+    "completeMessage": "Zurückweisung tut weh, weil es dir wichtig ist — nicht, weil die Geschichte wahr ist. Sei jetzt so freundlich zu dir, wie du es zu jemandem wärst, den du liebst.",
+    "workThroughAnother": "Eine weitere durcharbeiten",
+    "toastSavedTitle": "Umdeutung gespeichert"
+  },
+  "sleepWindDown": {
+    "title": "Schlaf-Abendroutine",
+    "description": "Eine kurze Abend-Checkliste, basierend auf den Gewohnheiten hinter dem wirksamsten nicht-medikamentösen Ansatz bei Schlafproblemen.",
+    "howToSummary": "Diese Schritte lösen keine einzelne schlechte Nacht, aber konsequent an den meisten Abenden hilft deinem Körper tatsächlich zu lernen, wann er sich entspannen soll.",
+    "howToSteps": [
+      "Gehe die heutige Checkliste durch, bevor du schlafen gehst.",
+      "Hake ab, was du wirklich geschafft hast — teilweise zählt auch.",
+      "Speichere sie und komm morgen Abend wieder. Beständigkeit zählt mehr als eine einzelne Nacht."
+    ],
+    "lastNightLabel": "Letzte Nacht",
+    "stepsFollowed": "Schritte befolgt",
+    "stillAwakeTip": "Immer noch wach nach gefühlt 20 Minuten? Steh auf, mach etwas Ruhiges bei gedimmtem Licht und komm zurück, wenn du müde bist. Liegen bleiben und auf den Schlaf warten, geht oft nach hinten los.",
+    "doneRatio": "{{done}}/{{total}} heute Nacht",
+    "saveBtn": "Heute Nacht speichern",
+    "toastSavedTitle": "Gespeichert",
+    "items": {
+      "wakeTime": {
+        "label": "Gleiche Weckzeit morgen",
+        "detail": "Auch nach einer schlechten Nacht — einer der stärksten Hebel für deine innere Uhr."
+      },
+      "screensAway": {
+        "label": "Bildschirme für die letzten 30 Minuten weg",
+        "detail": "Weniger Licht und weniger Bildschirme hilft deinem Körper, sich auf den Schlaf einzustellen."
+      },
+      "dimLights": {
+        "label": "Licht für die letzte Stunde gedimmt",
+        "detail": "Helles Licht am Abend verschiebt deine innere Uhr nach hinten."
+      },
+      "worriesWritten": {
+        "label": "Sorgen für morgen aufgeschrieben",
+        "detail": "Sie früher am Abend aus deinem Kopf zu bekommen, beruhigt den Geist nachts."
+      },
+      "onlyWhenSleepy": {
+        "label": "Erst ins Bett, wenn du müde bist",
+        "detail": "Nicht nur erschöpft — das hält das Bett mit Schlaf verknüpft, nicht mit Frustration."
+      }
+    }
   }
 }

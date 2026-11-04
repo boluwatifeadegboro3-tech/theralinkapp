@@ -42,6 +42,11 @@
             "title": "Dere üzerindeki yapraklar",
             "description": "Düşüncelerle tartışmak yerine akıp gitmelerini izle",
             "time": "3 dk"
+          },
+          "rejection-reframe": {
+            "title": "Reddi yeniden çerçeveleme",
+            "description": "Olanı kendine anlattığın hikayeden ayır",
+            "time": "5 dk"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Neşe menüsü",
             "description": "Zor günler için hazır, seni iyi hissettiren şeylerin kısa bir listesi",
             "time": "6 dk"
+          },
+          "sleep-wind-down": {
+            "title": "Uykuya hazırlık rutini",
+            "description": "Vücudunun uykuya geçmesine yardımcı olan kısa bir akşam kontrol listesi",
+            "time": "3 dk"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Kendini kontrol etmek",
         "subtitle": "Kısa, doğrulanmış değerlendirmeler",
         "info": "PHQ-9 ve GAD-7 gibi hızlı klinik değerlendirmelerle zaman içindeki durumunu takip et."
+      },
+      "sleep-difficulties": {
+        "label": "Uyku sorunu",
+        "subtitle": "Gece için bedenini ve zihnini sakinleştir",
+        "info": "Uyku sorunlarına yönelik en etkili ilaçsız yaklaşımın ardındaki alışkanlıklara dayanan kısa bir akşam kontrol listesi."
+      },
+      "rejection": {
+        "label": "Reddedilmeyle baş etmek",
+        "subtitle": "Acı gerçek, ama hikaye her zaman doğru değil",
+        "info": "Gerçekte ne olduğunu, zihninin bunun ne anlama geldiği hakkında anlattığı hikayeden ayır."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Bir An yansımasına dönüştür",
     "saved": "An olarak kaydedildi"
+  },
+  "rejectionReframe": {
+    "title": "Reddi Yeniden Çerçeveleme",
+    "description": "Olanı kendine anlattığın hikayeden ayır, sonra o hikayeyi sına.",
+    "whatHappenedHeading": "Ne oldu?",
+    "whatHappenedSubheading": "Sadece gerçekler, henüz onlara verdiğin anlam olmadan.",
+    "whatHappenedPlaceholder": "örn. Mesajıma cevap vermediler / İşi alamadım / Sorduğumda hayır dediler",
+    "howToSummary": "Reddedilme genellikle gerçeklerin ötesine geçen bir hikayeyle gelir — \"kimse beni istemiyor\", \"hep yalnız kalacağım\". Bu, olanı o hikayeden ayırır, sonra onu sınar.",
+    "howToSteps": [
+      "Henüz yorumlamadan, gerçekte ne olduğunu anlat.",
+      "Zihninin bunun anlamı hakkında anlattığı hikayeyi fark et.",
+      "O hikayeyi sına: Bu durumdaki bir arkadaşına ne söylerdin? Doğru çıkmadığı bir zaman oldu mu?"
+    ],
+    "continueBtn": "Devam et",
+    "back": "Geri",
+    "theStoryHeading": "Kendine hangi hikayeyi anlatıyorsun?",
+    "theStorySubheading": "Bu, kafanda, senin veya geleceğin hakkında ne anlama geliyor?",
+    "theStoryPlaceholder": "örn. Bu, yeterince iyi olmadığım anlamına geliyor / Beni kimse hiç istemeyecek / Hep bunu yanlış yapıyorum",
+    "whatsTrueHeading": "Gerçekte doğru olan ne?",
+    "whatsTrueSubheading": "Tam da bu durumdaki bir arkadaşına ne söylerdin? Bu hikayenin tutmadığı bir zaman oldu mu?",
+    "whatsTruePlaceholder": "örn. Bir reddedilme, gelecekteki her reddedilmeyi öngörmez. Bu acı veriyor, ama bu hikayeyi doğru yapmıyor.",
+    "complete": "Tamamlandı",
+    "wellDone": "Bunun için cesaret gerekti.",
+    "completeMessage": "Reddedilme acı verir çünkü senin için önemli, hikaye doğru olduğu için değil. Şu an sevdiğin birine davranacağın kadar kendine de nazik ol.",
+    "workThroughAnother": "Bir tane daha üzerinde çalış",
+    "toastSavedTitle": "Yeniden çerçeveleme kaydedildi"
+  },
+  "sleepWindDown": {
+    "title": "Uykuya Hazırlık Rutini",
+    "description": "Uyku sorunlarına yönelik en etkili ilaçsız yaklaşımın ardındaki alışkanlıklara dayanan kısa bir akşam kontrol listesi.",
+    "howToSummary": "Bu adımlar tek başına kötü bir geceyi düzeltmez, ama çoğu akşam tutarlı şekilde yapmak, vücudunun ne zaman yavaşlaması gerektiğini öğrenmesine gerçekten yardımcı olur.",
+    "howToSteps": [
+      "Uyumayı denemeden önce bu akşamın listesini tamamla.",
+      "Gerçekten yapabildiklerini işaretle — kısmi de sayılır.",
+      "Kaydet ve yarın akşam yine gel. Tutarlılık tek bir geceden daha önemli."
+    ],
+    "lastNightLabel": "Dün gece",
+    "stepsFollowed": "adım uygulandı",
+    "stillAwakeTip": "20 dakika gibi hissettiren bir sürenin ardından hâlâ uyanık mısın? Kalk, loş ışıkta sakin bir şey yap ve uykun geldiğinde geri dön. Orada yatıp uykuyu zorlamaya çalışmak genellikle ters etki yapar.",
+    "doneRatio": "Bu akşam {{done}}/{{total}}",
+    "saveBtn": "Bu akşamı kaydet",
+    "toastSavedTitle": "Kaydedildi",
+    "items": {
+      "wakeTime": {
+        "label": "Yarın da aynı kalkış saati",
+        "detail": "Zorlu bir geceden sonra bile — bu, biyolojik saatin üzerindeki en güçlü etkenlerden biri."
+      },
+      "screensAway": {
+        "label": "Son 30 dakika ekranlardan uzak dur",
+        "detail": "Daha az ışık ve daha az ekran, vücudunun uykuya geçmesine yardımcı olur."
+      },
+      "dimLights": {
+        "label": "Son bir saat ışıklar kısık",
+        "detail": "Akşamları parlak ışık, biyolojik saatini geciktirir."
+      },
+      "worriesWritten": {
+        "label": "Yarının kaygıları yazıldı",
+        "detail": "Akşamın başında kafandan çıkarmak, geceleyin zihni sakinleştirir."
+      },
+      "onlyWhenSleepy": {
+        "label": "Sadece uykun geldiğinde yatağa gir",
+        "detail": "Sadece yorgun olduğunda değil — bu, yatağı uykuyla ilişkilendirmeyi sağlar, hayal kırıklığıyla değil."
+      }
+    }
   }
 }

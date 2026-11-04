@@ -18,6 +18,8 @@ import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplain
 import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu } from './new-exercises';
+import { SleepWindDown } from './sleep';
+import { RejectionReframe } from './rejection';
 
 export interface ToolDef {
   id: string;
@@ -59,6 +61,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'worry-tree', component: <WorryTree /> },
       { id: 'exposure-ladder', component: <ExposureLadder /> },
       { id: 'leaves-stream', component: <LeavesOnAStream /> },
+      { id: 'rejection-reframe', component: <RejectionReframe /> },
     ],
   },
   {
@@ -84,6 +87,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'energy-audit', component: <EnergyAudit /> },
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
       { id: 'joy-menu', component: <JoyMenu /> },
+      { id: 'sleep-wind-down', component: <SleepWindDown /> },
     ],
   },
   {
@@ -226,6 +230,16 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     id: 'check-in-self',
     emoji: '🩺',
     toolIds: ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history'],
+  },
+  {
+    id: 'sleep-difficulties',
+    emoji: '😴',
+    toolIds: ['sleep-wind-down'],
+  },
+  {
+    id: 'rejection',
+    emoji: '💔',
+    toolIds: ['rejection-reframe'],
   },
 ];
 

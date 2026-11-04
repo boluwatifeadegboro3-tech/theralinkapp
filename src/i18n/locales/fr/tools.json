@@ -42,6 +42,11 @@
             "title": "Feuilles sur un ruisseau",
             "description": "Observez les pensées flotter au lieu de vous disputer avec elles",
             "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Reformuler un rejet",
+            "description": "Sépare ce qui s'est passé de l'histoire que tu te racontes",
+            "time": "5 min"
           }
         }
       },
@@ -121,6 +126,11 @@
             "title": "Menu de la joie",
             "description": "Une courte liste de ce qui vous fait du bien, prête pour les jours difficiles",
             "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Rituel du soir",
+            "description": "Une courte liste du soir pour aider ton corps à se préparer au sommeil",
+            "time": "3 min"
           }
         }
       },
@@ -342,6 +352,16 @@
         "label": "Faire le point sur soi",
         "subtitle": "Des évaluations courtes et validées",
         "info": "Des évaluations cliniques rapides comme le PHQ-9 et le GAD-7 pour suivre votre évolution dans le temps."
+      },
+      "sleep-difficulties": {
+        "label": "Difficultés à dormir",
+        "subtitle": "Apaise ton corps et ton esprit pour la nuit",
+        "info": "Une courte liste du soir basée sur les habitudes derrière l'approche non médicamenteuse la plus efficace contre les troubles du sommeil."
+      },
+      "rejection": {
+        "label": "Faire face à un rejet",
+        "subtitle": "La douleur est réelle, l'histoire n'est pas toujours vraie",
+        "info": "Sépare ce qui s'est vraiment passé de l'histoire que ton esprit te raconte sur ce que cela signifie."
       }
     }
   },
@@ -1812,5 +1832,69 @@
   "saveAsMoment": {
     "button": "Transformer en réflexion de Moment",
     "saved": "Enregistré comme Moment"
+  },
+  "rejectionReframe": {
+    "title": "Reformuler un rejet",
+    "description": "Sépare ce qui s'est passé de l'histoire que tu te racontes, puis mets cette histoire à l'épreuve.",
+    "whatHappenedHeading": "Qu'est-ce qui s'est passé ?",
+    "whatHappenedSubheading": "Juste les faits, sans le sens que tu leur donnes encore.",
+    "whatHappenedPlaceholder": "ex. Ils n'ont pas répondu à mon message / Je n'ai pas eu le poste / Ils ont dit non quand j'ai demandé",
+    "howToSummary": "Un rejet s'accompagne souvent d'une histoire qui va plus loin que les faits — « personne ne veut de moi », « je serai toujours seul ». Ceci sépare ce qui s'est passé de cette histoire, puis la met à l'épreuve.",
+    "howToSteps": [
+      "Décris ce qui s'est vraiment passé, sans l'interpréter encore.",
+      "Remarque l'histoire que ton esprit te raconte sur ce que cela signifie.",
+      "Mets cette histoire à l'épreuve : que dirais-tu à un ami dans cette situation ? Y a-t-il eu un moment où elle ne s'est pas vérifiée ?"
+    ],
+    "continueBtn": "Continuer",
+    "back": "Retour",
+    "theStoryHeading": "Quelle histoire te racontes-tu ?",
+    "theStorySubheading": "Qu'est-ce que cela signifie, dans ta tête, sur toi ou ton avenir ?",
+    "theStoryPlaceholder": "ex. Ça veut dire que je ne suis pas assez bien / Personne ne voudra jamais de moi / Je fais toujours ça mal",
+    "whatsTrueHeading": "Qu'est-ce qui est vraiment vrai ?",
+    "whatsTrueSubheading": "Que dirais-tu à un ami dans exactement cette situation ? Y a-t-il eu un moment où cette histoire ne tenait pas ?",
+    "whatsTruePlaceholder": "ex. Un rejet ne prédit pas tous les suivants. Ça fait mal, et ça ne rend pas l'histoire vraie.",
+    "complete": "Terminé",
+    "wellDone": "Il a fallu du courage pour ça.",
+    "completeMessage": "Un rejet fait mal parce que ça compte pour toi, pas parce que l'histoire est vraie. Sois aussi bienveillant avec toi-même que tu le serais avec quelqu'un que tu aimes.",
+    "workThroughAnother": "Travailler sur un autre",
+    "toastSavedTitle": "Reformulation enregistrée"
+  },
+  "sleepWindDown": {
+    "title": "Rituel du soir",
+    "description": "Une courte liste du soir basée sur les habitudes derrière l'approche non médicamenteuse la plus efficace contre les troubles du sommeil.",
+    "howToSummary": "Ces étapes ne régleront pas une mauvaise nuit à elles seules, mais les faire régulièrement, la plupart des soirs, aide vraiment ton corps à apprendre quand se relâcher.",
+    "howToSteps": [
+      "Fais la liste de ce soir avant d'essayer de dormir.",
+      "Coche ce que tu as vraiment réussi — le partiel compte aussi.",
+      "Enregistre-la et reviens demain soir. La régularité compte plus qu'une seule nuit."
+    ],
+    "lastNightLabel": "Hier soir",
+    "stepsFollowed": "étapes suivies",
+    "stillAwakeTip": "Encore éveillé après ce qui semble être 20 minutes ? Lève-toi, fais quelque chose de calme sous une lumière tamisée, et reviens quand tu as sommeil. Rester allongé à vouloir forcer le sommeil a tendance à se retourner contre toi.",
+    "doneRatio": "{{done}}/{{total}} ce soir",
+    "saveBtn": "Enregistrer ce soir",
+    "toastSavedTitle": "Enregistré",
+    "items": {
+      "wakeTime": {
+        "label": "Même heure de réveil demain",
+        "detail": "Même après une mauvaise nuit — c'est l'un des leviers les plus puissants sur ton horloge biologique."
+      },
+      "screensAway": {
+        "label": "Écrans éteints pour les 30 dernières minutes",
+        "detail": "Moins de lumière et moins d'écrans aide ton corps à basculer vers le sommeil."
+      },
+      "dimLights": {
+        "label": "Lumières tamisées pour la dernière heure",
+        "detail": "Une lumière vive le soir retarde ton horloge biologique."
+      },
+      "worriesWritten": {
+        "label": "Soucis de demain notés par écrit",
+        "detail": "Les sortir de ta tête plus tôt dans la soirée apaise l'esprit la nuit."
+      },
+      "onlyWhenSleepy": {
+        "label": "Se mettre au lit seulement quand on a sommeil",
+        "detail": "Pas juste fatigué — cela garde le lit lié au sommeil, pas à la frustration."
+      }
+    }
   }
 }
