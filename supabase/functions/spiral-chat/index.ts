@@ -18,8 +18,10 @@ interface ChatMessage {
 }
 
 interface CheckIn {
-  mood_int: number;
-  stress_int: number;
+  // Nullable -- a Moment reflection (entry_type === 'moment') routinely
+  // has no mood/stress recorded, unlike an ordinary check-in.
+  mood_int: number | null;
+  stress_int: number | null;
   feeling_tags: string[] | null;
   reflection_text: string | null;
   created_at: string;
@@ -31,15 +33,19 @@ interface TrackProgress {
   tracks: { name: string } | null;
 }
 
-// Calculate mood trend from recent check-ins
+// Calculate mood trend from recent check-ins. A Moment reflection
+// (check_ins.entry_type === 'moment') routinely has no mood recorded,
+// unlike an ordinary check-in -- excluded here rather than treated as a
+// mood of 0.
 function calculateMoodTrend(checkIns: CheckIn[]): string {
-  if (checkIns.length < 3) return "not enough data";
-  
-  const recent = checkIns.slice(0, 3);
-  const older = checkIns.slice(3, 6);
-  
+  const withMood = checkIns.filter((c): c is CheckIn & { mood_int: number } => typeof c.mood_int === "number");
+  if (withMood.length < 3) return "not enough data";
+
+  const recent = withMood.slice(0, 3);
+  const older = withMood.slice(3, 6);
+
   if (older.length === 0) return "stable";
-  
+
   const recentAvg = recent.reduce((sum, c) => sum + c.mood_int, 0) / recent.length;
   const olderAvg = older.reduce((sum, c) => sum + c.mood_int, 0) / older.length;
   
@@ -349,13 +355,19 @@ serve(async (req) => {
       }
 
       if (recentCheckIns && recentCheckIns.length > 0) {
-        const avgMood = recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length;
-        const avgStress = recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length;
+        const moodValues = recentCheckIns.map((c) => c.mood_int).filter((v): v is number => typeof v === "number");
+        const stressValues = recentCheckIns.map((c) => c.stress_int).filter((v): v is number => typeof v === "number");
         const moodTrend = calculateMoodTrend(recentCheckIns);
         const commonFeelings = getCommonFeelings(recentCheckIns);
-        
-        contextParts.push(`Recent mood pattern: ${moodTrend} trend, averaging ${avgMood.toFixed(1)}/10`);
-        contextParts.push(`Recent stress level: averaging ${avgStress.toFixed(1)}/10`);
+
+        if (moodValues.length > 0) {
+          const avgMood = moodValues.reduce((sum, v) => sum + v, 0) / moodValues.length;
+          contextParts.push(`Recent mood pattern: ${moodTrend} trend, averaging ${avgMood.toFixed(1)}/10`);
+        }
+        if (stressValues.length > 0) {
+          const avgStress = stressValues.reduce((sum, v) => sum + v, 0) / stressValues.length;
+          contextParts.push(`Recent stress level: averaging ${avgStress.toFixed(1)}/10`);
+        }
         
         if (commonFeelings.length > 0) {
           contextParts.push(`Feelings they've been experiencing: ${commonFeelings.join(', ')}`);

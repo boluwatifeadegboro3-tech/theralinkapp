@@ -23,6 +23,7 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
 import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
+import { entriesWithNumericMood } from '@/lib/checkin/moodStats';
 import { humanizeValue } from '@/lib/humanLabels';
 import { normaliseLifeExperiences, getItemLabel } from '@/lib/lifeExperiences';
 
@@ -43,8 +44,12 @@ interface ClientProfile {
 
 interface CheckIn {
   id: string;
-  mood_int: number;
-  stress_int: number;
+  // Nullable in the DB — a shared Moment reflection (check_ins.entry_type
+  // === 'moment') routinely has no mood recorded, unlike an ordinary
+  // check-in (THERALINK_MASTER_ROADMAP.md Phase 4: "unified data structure
+  // doesn't break therapist workflows").
+  mood_int: number | null;
+  stress_int: number | null;
   created_at: string;
   reflection_text: string | null;
   feeling_tags: string[] | null;
@@ -563,16 +568,21 @@ export default function TherapistClient() {
     }
   };
 
-  // Calculate mood trend
+  // Calculate mood trend. A shared Moment reflection routinely has no
+  // mood_int recorded, so it's excluded here rather than counted as a 0 —
+  // averaging in a null would both throw (null has no arithmetic identity
+  // issue in JS, it coerces to 0) and silently skew the trend toward "down"
+  // every time one is mixed in with ordinary check-ins.
+  const withMood = entriesWithNumericMood(checkIns);
   const moodTrend = (() => {
-    if (checkIns.length < 3) return 'stable';
-    const recent = checkIns.slice(-3);
-    const older = checkIns.slice(-6, -3);
+    if (withMood.length < 3) return 'stable';
+    const recent = withMood.slice(-3);
+    const older = withMood.slice(-6, -3);
     if (older.length === 0) return 'stable';
-    
+
     const recentAvg = recent.reduce((a, b) => a + b.mood_int, 0) / recent.length;
     const olderAvg = older.reduce((a, b) => a + b.mood_int, 0) / older.length;
-    
+
     if (recentAvg - olderAvg > 0.5) return 'up';
     if (olderAvg - recentAvg > 0.5) return 'down';
     return 'stable';
@@ -740,7 +750,7 @@ export default function TherapistClient() {
                 </div>
                 <div>
                   <p className="font-display font-light text-2xl tabular-nums">
-                    {checkIns.length > 0 ? (checkIns[checkIns.length - 1].mood_int).toFixed(0) : '-'}
+                    {withMood.length > 0 ? withMood[withMood.length - 1].mood_int.toFixed(0) : '-'}
                   </p>
                   <p className="text-xs text-muted-foreground">{t('clientDetail.stats.latestMood')}</p>
                 </div>
@@ -1069,11 +1079,11 @@ export default function TherapistClient() {
                         </div>
                         <div className="flex gap-4 text-sm">
                           <div className="text-center">
-                            <p className="font-display font-light text-2xl tabular-nums text-primary">{checkIn.mood_int}</p>
+                            <p className="font-display font-light text-2xl tabular-nums text-primary">{checkIn.mood_int ?? '—'}</p>
                             <p className="text-xs text-muted-foreground">{t('clientDetail.mood')}</p>
                           </div>
                           <div className="text-center">
-                            <p className="font-display font-light text-2xl tabular-nums text-destructive">{checkIn.stress_int}</p>
+                            <p className="font-display font-light text-2xl tabular-nums text-destructive">{checkIn.stress_int ?? '—'}</p>
                             <p className="text-xs text-muted-foreground">{t('clientDetail.stress')}</p>
                           </div>
                         </div>
