@@ -1,17 +1,18 @@
 import { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
-import { Clock, ChevronRight, ArrowLeft, Star, Bookmark } from 'lucide-react';
+import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNeedGroups, type ToolDef } from './useToolSections';
 import { assignmentRoute } from '@/lib/assignmentRoutes';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
 import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
+import { findGuideForTool } from '@/config/libraryGuides';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -271,6 +272,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       navigate(activeTool.externalPath);
       return null;
     }
+    const libraryGuide = findGuideForTool(activeTool.id);
     return (
       <div className="space-y-4">
         {!onNavChange && (
@@ -303,6 +305,14 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
             <li>{t('guide.step2', { defaultValue: 'Follow the prompts below one at a time — there are no wrong answers.' })}</li>
             <li>{t('guide.step3', { defaultValue: 'When you finish, notice how you feel compared with before. Your entry is saved to Saved Work.' })}</li>
           </ol>
+          {libraryGuide && (
+            <Link
+              to={`/library?guide=${libraryGuide.id}`}
+              className="mt-3 flex items-center gap-1.5 text-primary font-medium hover:underline"
+            >
+              <BookOpen className="h-3.5 w-3.5" /> {t('guide.readMore', { defaultValue: 'Read the Library guide: {{title}}', title: libraryGuide.title })}
+            </Link>
+          )}
         </section>
         {activeTool.component}
       </div>

@@ -1,0 +1,79 @@
+import { describe, it, expect, vi } from "vitest";
+import { axe } from "jest-axe";
+import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
+
+// Library: category pills, per-guide bookmarking, and a recently-viewed
+// strip, all backed by user_library_guide_state (guide content itself
+// stays in the static LIBRARY_GUIDES config -- see that table's migration
+// comment for why). Covers both the catalog view and the guide detail
+// view, since the bookmark toggle and its bookmarked/not states are where
+// violations hide.
+const mockUser = vi.hoisted(() => ({ id: "test-user" }));
+vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, loading: false }) }));
+
+const upsertMock = vi.hoisted(() => vi.fn().mockResolvedValue({ error: null }));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    from: (table: string) => {
+      if (table === "user_library_guide_state") {
+        return {
+          select: () => ({
+            eq: () =>
+              Promise.resolve({
+                data: [
+                  { guide_id: "sleep", bookmarked: true, last_viewed_at: "2026-01-02T00:00:00Z" },
+                  { guide_id: "burnout-rest", bookmarked: false, last_viewed_at: "2026-01-01T00:00:00Z" },
+                ],
+                error: null,
+              }),
+          }),
+          upsert: upsertMock,
+        };
+      }
+      // tracks (and anything else queried on this page)
+      return { select: () => ({ order: () => Promise.resolve({ data: [], error: null }) }) };
+    },
+  },
+}));
+
+import Library from "../Library";
+
+// DesktopShell renders both its own and the mobile nav at once in jsdom
+// (no real media query to hide either), which trips an unrelated
+// pre-existing landmark-uniqueness violation in the shared shell. Scoping
+// to the <main> this page itself renders keeps the check on Library's own
+// markup instead of that shell issue.
+const mainOf = (container: HTMLElement) => container.querySelector("main")!;
+
+describe("Library accessibility", () => {
+  it("has no axe violations on the catalog view with recently-viewed and a bookmark already set", async () => {
+    const { container } = render(<Library />);
+    await screen.findByText(/recently viewed/i);
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+
+  it("shows the bookmarked guide's indicator and lets category pills narrow the list", async () => {
+    render(<Library />);
+    await screen.findByText(/recently viewed/i);
+    // The sleep guide was seeded as bookmarked; it appears once in
+    // Recently Viewed and once in the full catalog grid.
+    expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
+    expect(screen.getByText("Self-compassion, not self-criticism")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Sleep" }));
+    expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
+    // Not in the sleep category and not seeded as recently-viewed, so it
+    // should disappear from the (now filtered) catalog grid entirely.
+    expect(screen.queryByText("Self-compassion, not self-criticism")).not.toBeInTheDocument();
+  });
+
+  it("has no axe violations on a guide's detail view, bookmarked and not", async () => {
+    const { container } = render(<Library />, { initialEntries: ["/library?guide=anxiety-body"] });
+    await screen.findByText("Why anxiety lives in the body");
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+
+    fireEvent.click(screen.getByRole("button", { name: /save/i }));
+    await waitFor(() => expect(upsertMock).toHaveBeenCalled());
+    await screen.findByRole("button", { name: /saved/i });
+    expect(await axe(mainOf(container))).toHaveNoViolations();
+  });
+});

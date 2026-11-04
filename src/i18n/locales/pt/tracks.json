@@ -72,7 +72,21 @@
     "description": "Um lugar para voltar sempre, não um currículo. Nada aqui precisa ser terminado. Toque no que ajuda agora.",
     "programsTitle": "Programas",
     "programsDescription": "Trajetos mais longos sobre ansiedade, humor baixo, regulação emocional e mais. Leia em qualquer ordem. Sem sequência para perder.",
-    "footer": "Você tem permissão para pular hoje."
+    "footer": "Você tem permissão para pular hoje.",
+    "recentlyViewed": "Vistos recentemente",
+    "allCategories": "Todos",
+    "bookmarkAdd": "Salvar",
+    "bookmarkRemove": "Salvo",
+    "categories": {
+      "anxiety": "Ansiedade",
+      "thinking": "Pensamento",
+      "acceptance": "Aceitação",
+      "emotions": "Emoções",
+      "mood": "Humor",
+      "burnout": "Esgotamento",
+      "sleep": "Sono",
+      "self-compassion": "Autocompaixão"
+    }
   },
   "bookmarkButton": {
     "removedToast": "Removido dos favoritos",

@@ -11,7 +11,21 @@
     "description": "A place to return to, not a syllabus. Nothing here needs to be finished. Tap what helps right now.",
     "programsTitle": "Programs",
     "programsDescription": "Longer arcs through anxiety, low mood, emotional regulation, and more. Read in any order. No streak to lose.",
-    "footer": "You're allowed to skip today."
+    "footer": "You're allowed to skip today.",
+    "recentlyViewed": "Recently viewed",
+    "allCategories": "All",
+    "bookmarkAdd": "Save",
+    "bookmarkRemove": "Saved",
+    "categories": {
+      "anxiety": "Anxiety",
+      "thinking": "Thinking",
+      "acceptance": "Acceptance",
+      "emotions": "Emotions",
+      "mood": "Mood",
+      "burnout": "Burnout",
+      "sleep": "Sleep",
+      "self-compassion": "Self-compassion"
+    }
   },
   "list": {
     "recommended": "Recommended for you",

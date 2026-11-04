@@ -72,7 +72,21 @@
     "description": "一个可以随时回来的地方，而不是一份教学大纲。这里的内容不需要“完成”，点击当下能帮到你的内容即可。",
     "programsTitle": "课程",
     "programsDescription": "关于焦虑、情绪低落、情绪调节等主题的深度课程系列，可任意顺序阅读，不必担心打断连续记录。",
-    "footer": "今天跳过也没关系。"
+    "footer": "今天跳过也没关系。",
+    "recentlyViewed": "最近查看",
+    "allCategories": "全部",
+    "bookmarkAdd": "保存",
+    "bookmarkRemove": "已保存",
+    "categories": {
+      "anxiety": "焦虑",
+      "thinking": "思维",
+      "acceptance": "接纳",
+      "emotions": "情绪",
+      "mood": "情绪状态",
+      "burnout": "倦怠",
+      "sleep": "睡眠",
+      "self-compassion": "自我关怀"
+    }
   },
   "bookmarkButton": {
     "removedToast": "已从收藏中移除",

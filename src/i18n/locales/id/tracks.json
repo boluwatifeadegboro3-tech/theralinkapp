@@ -11,7 +11,21 @@
     "description": "Tempat untuk kembali, bukan silabus. Tidak ada yang perlu diselesaikan di sini. Ketuk apa pun yang membantu sekarang.",
     "programsTitle": "Program",
     "programsDescription": "Rangkaian yang lebih panjang untuk kecemasan, suasana hati rendah, regulasi emosi, dan lainnya. Baca dalam urutan apa pun. Tidak ada rentetan yang bisa hilang.",
-    "footer": "Anda diperbolehkan melewatkan hari ini."
+    "footer": "Anda diperbolehkan melewatkan hari ini.",
+    "recentlyViewed": "Baru dilihat",
+    "allCategories": "Semua",
+    "bookmarkAdd": "Simpan",
+    "bookmarkRemove": "Tersimpan",
+    "categories": {
+      "anxiety": "Kecemasan",
+      "thinking": "Pikiran",
+      "acceptance": "Penerimaan",
+      "emotions": "Emosi",
+      "mood": "Mood",
+      "burnout": "Burnout",
+      "sleep": "Tidur",
+      "self-compassion": "Belas kasih diri"
+    }
   },
   "list": {
     "recommended": "Direkomendasikan untuk Anda",
