@@ -1,10 +1,13 @@
 import { supabase } from '@/integrations/supabase/client';
+import { reportToSentry } from '@/lib/sentry';
 
 /**
  * Fire-and-forget crash report so an uncaught error leaves a trace
  * somewhere besides a visitor's own browser console. Never throws itself -
  * a logging failure (e.g. the crash was connectivity-related in the first
  * place) must never interrupt an error boundary's own render/catch path.
+ * client_errors (below) is the primary, always-on sink; reportToSentry is a
+ * secondary forward that's a no-op unless VITE_SENTRY_DSN is configured.
  */
 export function logClientError(boundary: 'route' | 'page' | 'root' | 'unhandled', error: unknown) {
   try {
@@ -27,6 +30,7 @@ export function logClientError(boundary: 'route' | 'page' | 'root' | 'unhandled'
         user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
       } as never)
       .then(() => undefined, () => undefined);
+    reportToSentry(error, { boundary, pathname: typeof window !== 'undefined' ? window.location.pathname : undefined });
   } catch {
     // Never let logging itself break the boundary it's logging from.
   }
