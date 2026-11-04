@@ -15,6 +15,7 @@ import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 type Boundary = {
   id: string;
@@ -209,6 +210,12 @@ export function BoundaryBuilder() {
                 {t('common.cancel')}
               </Button>
             </div>
+
+            {selectedArea && boundary.trim() && (
+              <div className="flex justify-center">
+                <SaveAsMomentButton text={`In ${selectedArea}: ${boundary.trim()}${responseScript.trim() ? ` — ${responseScript.trim()}` : ''}`} />
+              </div>
+            )}
 
             {/* Examples */}
             <div className="pt-2 border-t border-border">

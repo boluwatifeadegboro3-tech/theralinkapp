@@ -13,6 +13,7 @@ import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 type Stage =
   | 'pre-contemplation'
@@ -148,11 +149,8 @@ export function ChangeReadinessWorksheet() {
         completedAt: new Date().toISOString(),
       });
       if (error) throw error;
-      const answered = responses.filter((r) => r.trim());
-      if (answered.length) {
-        import('@/lib/memory').then(({ rememberFromText }) =>
-          rememberFromText({ text: `${transition.trim()} (${STAGES[stage].label}): ${answered.join(' ')}`, source_type: 'tool_entry' })
-        );
+      if (momentText) {
+        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: momentText, source_type: 'tool_entry' }));
       }
       setPastEntries(await fetchPastEntries(user.id));
       triggerIntelligenceUpdate();
@@ -169,6 +167,10 @@ export function ChangeReadinessWorksheet() {
 
   const stageConfig = stage ? STAGES[stage] : null;
   const canSave = transition.trim() && stage && responses.some(r => r.trim());
+  const answered = responses.filter((r) => r.trim());
+  const momentText = stage && transition.trim() && answered.length
+    ? `${transition.trim()} (${STAGES[stage].label}): ${answered.join(' ')}`
+    : '';
 
   return (
     <Card>
@@ -301,6 +303,12 @@ export function ChangeReadinessWorksheet() {
             <RotateCcw className="h-4 w-4" />
           </Button>
         </div>
+
+        {momentText && (
+          <div className="flex justify-center">
+            <SaveAsMomentButton text={momentText} />
+          </div>
+        )}
       </CardContent>
     </Card>
   );

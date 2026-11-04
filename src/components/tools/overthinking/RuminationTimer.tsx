@@ -12,6 +12,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 const DEFAULT_DURATION = 10 * 60; // 10 minutes in seconds
 
@@ -151,6 +152,10 @@ export function RuminationTimer() {
             >
               <RotateCcw className="w-4 h-4" />
             </Button>
+          </div>
+
+          <div className="flex justify-center">
+            <SaveAsMomentButton text={`Worry time: ${worryTopic.trim()}${reflection.trim() ? ` — ${reflection.trim()}` : ''}`} />
           </div>
         </CardContent>
       </Card>

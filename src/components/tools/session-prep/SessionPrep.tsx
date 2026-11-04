@@ -12,6 +12,7 @@ import { formatDistanceToNow } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 interface PrepEntry {
   id: string;
@@ -73,6 +74,13 @@ export function SessionPrep() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [history]);
 
+  const composedText = [
+    weekEvents.trim() && `This week: ${weekEvents.trim()}`,
+    howFelt.trim() && `Felt: ${howFelt.trim()}`,
+    bringToSession.trim() && `Wants to bring to session: ${bringToSession.trim()}`,
+    questionsForTherapist.trim() && `Questions for therapist: ${questionsForTherapist.trim()}`,
+  ].filter(Boolean).join(' ');
+
   const handleSave = async () => {
     if (!user) return;
     setSaving(true);
@@ -89,14 +97,8 @@ export function SessionPrep() {
         completedAt: new Date().toISOString(),
       });
       if (error) throw error;
-      const parts = [
-        weekEvents.trim() && `This week: ${weekEvents.trim()}`,
-        howFelt.trim() && `Felt: ${howFelt.trim()}`,
-        bringToSession.trim() && `Wants to bring to session: ${bringToSession.trim()}`,
-        questionsForTherapist.trim() && `Questions for therapist: ${questionsForTherapist.trim()}`,
-      ].filter(Boolean);
-      if (parts.length) {
-        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: parts.join(' '), source_type: 'tool_entry' }));
+      if (composedText) {
+        import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: composedText, source_type: 'tool_entry' }));
       }
       notifySaved(t('sessionPrep.toastSavedTitle'));
       loadDraft();
@@ -178,6 +180,12 @@ export function SessionPrep() {
         <Save className="h-4 w-4 mr-2" />
         {saving ? t('sessionPrep.savingBtn') : t('sessionPrep.saveNotesBtn')}
       </Button>
+
+      {hasContent && (
+        <div className="flex justify-center">
+          <SaveAsMomentButton text={composedText} />
+        </div>
+      )}
 
       {history.length > 1 && (
         <div>

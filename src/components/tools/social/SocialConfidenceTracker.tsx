@@ -15,6 +15,7 @@ import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 type Outcome = 'done' | 'avoided' | 'partial';
 
@@ -284,14 +285,19 @@ export function SocialConfidenceTracker() {
                           className="text-sm resize-none"
                         />
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => deleteChallenge(c.id)}
-                        className="text-destructive hover:text-destructive gap-1.5 text-xs"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" /> {t('socialConfidence.removeChallenge')}
-                      </Button>
+                      <div className="flex items-center justify-between">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => deleteChallenge(c.id)}
+                          className="text-destructive hover:text-destructive gap-1.5 text-xs"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" /> {t('socialConfidence.removeChallenge')}
+                        </Button>
+                        {c.outcome && c.reflection.trim() && (
+                          <SaveAsMomentButton text={`${c.description} — ${outcomeLabels[c.outcome]}: ${c.reflection.trim()}`} />
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

@@ -16,6 +16,7 @@ import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 type WorryEntry = {
   id: string;
@@ -361,6 +362,11 @@ export function WorryTimeScheduler() {
                   rows={3}
                 />
               </div>
+              {processingWorry && resolution.trim() && (
+                <div className="flex justify-center">
+                  <SaveAsMomentButton text={`${processingWorry.worry} — decided: ${resolution.trim()}`} />
+                </div>
+              )}
               <Button
                 className="w-full"
                 onClick={() => processingWorry && processWorry.mutate({ 
