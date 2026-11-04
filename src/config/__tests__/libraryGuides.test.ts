@@ -24,6 +24,6 @@ describe("findGuideForTool", () => {
   });
 
   it("returns undefined for a tool id with no matching guide", () => {
-    expect(findGuideForTool("habit-tracker")).toBeUndefined();
+    expect(findGuideForTool("micro-goals")).toBeUndefined();
   });
 });

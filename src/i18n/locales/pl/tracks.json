@@ -85,7 +85,12 @@
       "mood": "Nastrój",
       "burnout": "Wypalenie",
       "sleep": "Sen",
-      "self-compassion": "Samowspółczucie"
+      "self-compassion": "Samowspółczucie",
+      "relationships": "Relacje",
+      "self-esteem": "Samoocena",
+      "boundaries": "Granice",
+      "grief": "Żal",
+      "healthy-habits": "Zdrowe nawyki"
     }
   },
   "bookmarkButton": {

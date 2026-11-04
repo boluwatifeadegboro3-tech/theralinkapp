@@ -85,7 +85,12 @@
       "mood": "المزاج",
       "burnout": "الاحتراق النفسي",
       "sleep": "النوم",
-      "self-compassion": "الرأفة بالنفس"
+      "self-compassion": "الرأفة بالنفس",
+      "relationships": "العلاقات",
+      "self-esteem": "تقدير الذات",
+      "boundaries": "الحدود",
+      "grief": "الحزن",
+      "healthy-habits": "عادات صحية"
     }
   },
   "bookmarkButton": {

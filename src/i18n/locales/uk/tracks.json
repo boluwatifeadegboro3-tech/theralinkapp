@@ -85,7 +85,12 @@
       "mood": "Настрій",
       "burnout": "Виснаження",
       "sleep": "Сон",
-      "self-compassion": "Співчуття до себе"
+      "self-compassion": "Співчуття до себе",
+      "relationships": "Стосунки",
+      "self-esteem": "Самооцінка",
+      "boundaries": "Межі",
+      "grief": "Горе",
+      "healthy-habits": "Здорові звички"
     }
   },
   "bookmarkButton": {

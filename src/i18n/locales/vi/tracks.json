@@ -85,7 +85,12 @@
       "mood": "Tâm trạng",
       "burnout": "Kiệt sức",
       "sleep": "Giấc ngủ",
-      "self-compassion": "Tự trắc ẩn"
+      "self-compassion": "Tự trắc ẩn",
+      "relationships": "Mối quan hệ",
+      "self-esteem": "Tự trọng",
+      "boundaries": "Ranh giới",
+      "grief": "Đau buồn",
+      "healthy-habits": "Thói quen lành mạnh"
     }
   },
   "bookmarkButton": {

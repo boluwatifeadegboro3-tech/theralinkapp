@@ -85,7 +85,12 @@
       "mood": "気分",
       "burnout": "バーンアウト",
       "sleep": "睡眠",
-      "self-compassion": "セルフコンパッション"
+      "self-compassion": "セルフコンパッション",
+      "relationships": "人間関係",
+      "self-esteem": "自尊心",
+      "boundaries": "境界線",
+      "grief": "悲しみ",
+      "healthy-habits": "健康的な習慣"
     }
   },
   "bookmarkButton": {

@@ -11,7 +11,12 @@ export type LibraryGuideCategory =
   | 'mood'
   | 'burnout'
   | 'sleep'
-  | 'self-compassion';
+  | 'self-compassion'
+  | 'relationships'
+  | 'self-esteem'
+  | 'boundaries'
+  | 'grief'
+  | 'healthy-habits';
 
 export interface LibraryGuide {
   id: string;
@@ -26,6 +31,7 @@ export interface LibraryGuide {
 
 export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
   'anxiety', 'thinking', 'acceptance', 'emotions', 'mood', 'burnout', 'sleep', 'self-compassion',
+  'relationships', 'self-esteem', 'boundaries', 'grief', 'healthy-habits',
 ];
 
 export const LIBRARY_GUIDES: LibraryGuide[] = [
@@ -177,6 +183,99 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Neff, K. D. (2003). Self-compassion: an alternative conceptualization of a healthy attitude toward oneself. Self and Identity, 2(2), 85 to 101.',
       'MacBeth, A. & Gumley, A. (2012). Exploring compassion: a meta-analysis of the association between self-compassion and psychopathology. Clinical Psychology Review, 32(6), 545 to 552.',
       'Breines, J. G. & Chen, S. (2012). Self-compassion increases self-improvement motivation. Personality and Social Psychology Bulletin, 38(9), 1133 to 1143.',
+    ],
+  },
+  {
+    id: 'attachment-relationships',
+    category: 'relationships',
+    title: 'How early bonds shape adult relationships',
+    summary: 'Attachment styles, where they come from, and how to recognise your own pattern.',
+    minutes: 6,
+    sections: [
+      { heading: 'Where attachment comes from', body: 'As infants, we learn whether the people around us are reliably available. That early experience builds a template, called an attachment style, for what to expect from closeness as adults. It is a pattern, not a diagnosis, and it can shift with new relationships and reflection.' },
+      { heading: 'The four broad patterns', body: 'Secure: comfortable with closeness and with being alone. Anxious: craves closeness but worries about rejection or abandonment. Avoidant: values independence and can feel crowded by closeness. Disorganised: wants closeness but also fears it, often after inconsistent or frightening early care.' },
+      { heading: 'Patterns are not a life sentence', body: 'Attachment research describes these as tendencies, not fixed traits. A steady relationship, therapy, or simply noticing your own pattern in the moment can move it towards security over time.' },
+      { heading: 'Noticing your pattern in real time', body: 'Ask what you tend to do when a relationship feels uncertain: reach out more, pull away, or feel both at once. Naming the pattern, without judging it, is usually the first step to responding differently.' },
+    ],
+    tryIt: { label: 'Explore your attachment style', to: '/tools?tool=attachment-styles' },
+    references: [
+      'Bowlby, J. (1969). Attachment and Loss, Vol. 1: Attachment. Hogarth Press.',
+      'Ainsworth, M. D. S. et al. (1978). Patterns of Attachment. Lawrence Erlbaum.',
+      'Mikulincer, M. & Shaver, P. R. (2007). Attachment in Adulthood: Structure, Dynamics, and Change. Guilford Press.',
+    ],
+  },
+  {
+    id: 'self-esteem-evidence',
+    category: 'self-esteem',
+    title: 'Building self-esteem on evidence, not affirmations',
+    summary: 'Why repeating positive statements rarely works, and what actually moves self-esteem.',
+    minutes: 5,
+    sections: [
+      { heading: 'Why affirmations often fall flat', body: 'Telling yourself "I am worthy" when you do not believe it can make the gap between the statement and how you feel more obvious, not less. Self-esteem research finds this approach is weakest for the people who need it most.' },
+      { heading: 'Self-esteem as a running total', body: 'Self-esteem tends to track what you have actually done and how you have actually treated others and yourself, more than what you say to yourself. It behaves like a running total built from real evidence, not a switch you can flip with words alone.' },
+      { heading: 'The trap of fragile high self-esteem', body: 'Self-esteem that depends on constantly proving yourself, such as through appearance, approval or performance, tends to be unstable and can fuel anxiety when those props wobble. Steadier self-esteem comes from a broader sense of self, not any single area.' },
+      { heading: 'Building it with small evidence', body: 'Keep a short record of things you handled reasonably well, however small, and times you acted in line with your own values. Over weeks this becomes real evidence to draw on, which outlasts any single pep talk.' },
+    ],
+    references: [
+      'Crocker, J. & Park, L. E. (2004). The costly pursuit of self-esteem. Psychological Bulletin, 130(3), 392 to 414.',
+      'Baumeister, R. F. et al. (2003). Does high self-esteem cause better performance, interpersonal success, happiness, or healthier lifestyles? Psychological Science in the Public Interest, 4(1), 1 to 44.',
+      'Mruk, C. J. (2013). Self-Esteem and Positive Psychology (4th ed.). Springer.',
+    ],
+  },
+  {
+    id: 'healthy-boundaries',
+    category: 'boundaries',
+    title: 'Boundaries without the guilt',
+    summary: 'What a boundary actually is, why saying it feels so hard, and a simple way to say it.',
+    minutes: 5,
+    sections: [
+      { heading: 'What a boundary actually is', body: 'A boundary is a limit on what you will do or accept, not a demand about what someone else must do. "I will not discuss this after 9pm" is a boundary. "You have to stop texting me" is a request, which is a different, and harder to guarantee, thing.' },
+      { heading: 'Why it feels so uncomfortable', body: 'Stating a limit often triggers a fear of conflict, of being seen as selfish, or of losing the relationship. That discomfort is a normal, learnable response to render, not a sign you are doing something wrong.' },
+      { heading: 'A simple structure for saying it', body: 'Describe the situation factually. Express how it affects you. Assert the specific limit. Reinforce why it matters to the relationship, not just to you. Keeping it brief and unapologetic makes it easier to hold.' },
+      { heading: 'Expect some pushback', body: 'People used to a boundary not existing often test it at first. Repeating the same limit calmly, without a longer explanation each time, tends to work better than justifying it further.' },
+    ],
+    tryIt: { label: 'Open the Boundary Builder', to: '/tools?tool=boundary-builder' },
+    references: [
+      'Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.',
+      'Speed, B. C., Goldstein, B. L. & Goldfried, M. R. (2018). Assertiveness training: a forgotten evidence-based treatment. Clinical Psychology: Science and Practice, 25(1), e12216.',
+    ],
+  },
+  {
+    id: 'grief-process',
+    category: 'grief',
+    title: 'Grief does not move in a straight line',
+    summary: 'Why the "five stages" idea is misleading, and what grief research actually shows.',
+    minutes: 6,
+    sections: [
+      { heading: 'The five stages were never a map', body: 'The well-known stages of grief were originally described in terminally ill patients coming to terms with their own death, not in bereaved people generally, and their author never meant them as a fixed sequence everyone must pass through in order.' },
+      { heading: 'Moving back and forth, not through', body: 'Grief research describes people moving back and forth between confronting the loss and taking a break from it, sometimes within the same hour. Both are part of coping, not a sign that one is healthier than the other.' },
+      { heading: 'Staying connected rather than letting go', body: 'Rather than needing to "move on," many people adapt by keeping an ongoing bond with who or what they lost, through memory, ritual or continued values. This is now understood as a normal and often helpful part of adjusting, not unfinished grief.' },
+      { heading: 'When to seek extra support', body: 'Most people adapt gradually without it stopping their life. If grief feels frozen for a long period, or daily functioning stays severely disrupted months on, that is worth bringing to a professional, not something to push through alone.' },
+    ],
+    tryIt: { label: 'Open the Grieving moment', to: '/moments/grief' },
+    references: [
+      'Stroebe, M. & Schut, H. (1999). The dual process model of coping with bereavement: rationale and description. Death Studies, 23(3), 197 to 224.',
+      'Klass, D., Silverman, P. R. & Nickman, S. L. (eds.) (1996). Continuing Bonds: New Understandings of Grief. Taylor & Francis.',
+      'Bonanno, G. A. (2009). The Other Side of Sadness: What the New Science of Bereavement Tells Us About Life After Loss. Basic Books.',
+    ],
+  },
+  {
+    id: 'habits-that-stick',
+    category: 'healthy-habits',
+    title: 'Habits that actually stick',
+    summary: 'Why habits take longer than you think, and the small design choices that make them last.',
+    minutes: 5,
+    sections: [
+      { heading: 'Forget the 21-day myth', body: 'The oft-quoted "21 days to a habit" is not well supported. A real study tracking daily habits found the average time for a new behaviour to become automatic was closer to two to three months, and it varied widely by person and habit.' },
+      { heading: 'Attach it to something already automatic', body: 'A new habit sticks faster when it rides on an existing routine, such as "after I pour my morning coffee" rather than a vague intention to do it "sometime today." The existing routine becomes the cue.' },
+      { heading: 'Decide the if-then in advance', body: 'Written as "If it is 7pm, then I will lay out tomorrow\'s gym clothes," this kind of specific plan, known as an implementation intention, reliably outperforms a general goal like "exercise more" across dozens of studies.' },
+      { heading: 'Expect it to feel fragile at first', body: 'Early repetitions feel effortful because the automatic pathway has not formed yet. Missing a day occasionally does not meaningfully slow the process, provided you pick it back up rather than treating the slip as failure.' },
+    ],
+    tryIt: { label: 'Open the Habit Tracker', to: '/tools?tool=habit-tracker' },
+    references: [
+      'Lally, P. et al. (2010). How are habits formed: modelling habit formation in the real world. European Journal of Social Psychology, 40(6), 998 to 1009.',
+      'Gollwitzer, P. M. (1999). Implementation intentions: strong effects of simple plans. American Psychologist, 54(7), 493 to 503.',
+      'Gardner, B. (2015). A review and analysis of the use of "habit" in understanding, predicting and influencing health-related behaviour. Health Psychology Review, 9(3), 277 to 295.',
     ],
   },
 ];
