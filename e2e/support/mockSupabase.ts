@@ -198,7 +198,12 @@ export async function installSupabaseMocks(
         updated.push(merged);
         return merged;
       });
-      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(updated) });
+      // Same single-object contract .select().single() relies on after an
+      // insert (see the POST branch below) -- a PATCH chained the same way
+      // must not get an array either.
+      const wantsSingle = (request.headers()['accept'] ?? '').includes('vnd.pgrst.object');
+      const patchBody = wantsSingle ? JSON.stringify(updated[0] ?? null) : JSON.stringify(updated);
+      await route.fulfill({ status: 200, contentType: 'application/json', body: patchBody });
       return;
     }
 
@@ -260,7 +265,14 @@ export async function installSupabaseMocks(
         results.push(created);
       }
     }
-    await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify(results) });
+    // .insert(...).select().single() (createConversation-style chains) sets
+    // the same vnd.pgrst.object Accept header a GET .single() does, and
+    // expects one object back, not a one-element array -- without this,
+    // callers reading `data.id` off an insert get `undefined` and silently
+    // never learn the row's real id.
+    const wantsSingleInsert = (request.headers()['accept'] ?? '').includes('vnd.pgrst.object');
+    const insertBody = wantsSingleInsert ? JSON.stringify(results[0] ?? null) : JSON.stringify(results);
+    await route.fulfill({ status: 201, contentType: 'application/json', body: insertBody });
   });
 
   await page.route(`${SUPABASE_URL}/functions/v1/**`, async (route) => {
