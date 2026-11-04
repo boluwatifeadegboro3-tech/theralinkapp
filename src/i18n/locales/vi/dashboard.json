@@ -2271,7 +2271,14 @@
     "nothingWrittenDown": "Không có gì được viết ra trong lần này.",
     "moreAnswers_one": "{{count}} câu trả lời khác",
     "moreAnswers_other": "{{count}} câu trả lời khác",
-    "stepsGiven": "CÁC BƯỚC ĐÃ ĐƯA RA"
+    "stepsGiven": "CÁC BƯỚC ĐÃ ĐƯA RA",
+    "moment": "Khoảnh khắc",
+    "momentTrigger": "Điều gì có thể đã gây ra điều này",
+    "momentHelped": {
+      "better": "Cảm thấy tốt hơn sau đó",
+      "same": "Cảm thấy gần như vẫn vậy",
+      "worse": "Cảm thấy tệ hơn"
+    }
   },
   "journalCard": {
     "guidedJournal": "NHẬT KÝ CÓ HƯỚNG DẪN",
@@ -2543,7 +2550,8 @@
       "checkins": "Điểm danh",
       "journal": "Nhật ký",
       "ritual": "Nghi thức buổi tối",
-      "toolkit": "Đã lưu"
+      "toolkit": "Đã lưu",
+      "moments": "Khoảnh khắc"
     },
     "gathering": "Đang thu thập các lượt điểm danh của bạn…",
     "emptyState": "Câu chuyện của bạn bắt đầu bằng một lượt điểm danh. Hãy dành một khoảnh khắc khi bạn sẵn sàng.",
@@ -2981,7 +2989,8 @@
       "checkIn": "Check-in",
       "journal": "Nhật ký",
       "reflection": "Suy ngẫm",
-      "eveningRitual": "Nghi thức buổi tối"
+      "eveningRitual": "Nghi thức buổi tối",
+      "moment": "Khoảnh khắc"
     },
     "dayPart": {
       "work": "công việc",

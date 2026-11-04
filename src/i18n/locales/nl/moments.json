@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "Hoe voel je je nu?",
+    "triggerLabel": "Wat zou dit getriggerd kunnen hebben? (optioneel)",
+    "triggerPlaceholder": "Geen druk — sla over als je het liever niet zegt",
     "better": "beter",
     "same": "hetzelfde",
     "worse": "slechter",

@@ -2273,7 +2273,14 @@
     "nothingWrittenDown": "이번에는 작성된 내용이 없어요.",
     "moreAnswers_one": "답변 {{count}}개 더 있음",
     "moreAnswers_other": "답변 {{count}}개 더 있음",
-    "stepsGiven": "제안된 단계"
+    "stepsGiven": "제안된 단계",
+    "moment": "모먼트",
+    "momentTrigger": "무엇이 이것을 유발했을 수 있는지",
+    "momentHelped": {
+      "better": "이후 기분이 나아졌음",
+      "same": "거의 비슷했음",
+      "worse": "기분이 더 나빠졌음"
+    }
   },
   "journalCard": {
     "guidedJournal": "가이드 저널",
@@ -2545,7 +2552,8 @@
       "checkins": "체크인",
       "journal": "저널",
       "ritual": "저녁 의식",
-      "toolkit": "저장됨"
+      "toolkit": "저장됨",
+      "moments": "모먼트"
     },
     "gathering": "체크인을 모으는 중…",
     "emptyState": "당신의 이야기는 체크인 하나로 시작돼요. 준비가 되면 잠시 시간을 내보세요.",
@@ -2983,7 +2991,8 @@
       "checkIn": "체크인",
       "journal": "저널",
       "reflection": "성찰",
-      "eveningRitual": "저녁 루틴"
+      "eveningRitual": "저녁 루틴",
+      "moment": "모먼트"
     },
     "dayPart": {
       "work": "일",

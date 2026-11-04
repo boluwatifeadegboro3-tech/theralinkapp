@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "كيف حالك الآن؟",
+    "triggerLabel": "ما الذي قد يكون سبب هذا؟ (اختياري)",
+    "triggerPlaceholder": "لا ضغط — تخطَّ هذا إن كنت تفضل عدم القول",
     "better": "أفضل",
     "same": "نفس الشيء",
     "worse": "أسوأ",

@@ -664,7 +664,9 @@ export type Database = {
           is_demo: boolean
           is_shared_with_therapist: boolean
           keep_audio_forever: boolean
+          migration_batch: string | null
           mode: string
+          moment_type: string | null
           mood_int: number | null
           mood_word_custom: string | null
           mood_words: string[] | null
@@ -682,6 +684,8 @@ export type Database = {
           stress_int: number | null
           time_band: string | null
           title: string | null
+          trigger_tags: string[] | null
+          trigger_text: string | null
           user_id: string
           voice_used: boolean | null
         }
@@ -704,7 +708,9 @@ export type Database = {
           is_demo?: boolean
           is_shared_with_therapist?: boolean
           keep_audio_forever?: boolean
+          migration_batch?: string | null
           mode?: string
+          moment_type?: string | null
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
@@ -722,6 +728,8 @@ export type Database = {
           stress_int?: number | null
           time_band?: string | null
           title?: string | null
+          trigger_tags?: string[] | null
+          trigger_text?: string | null
           user_id: string
           voice_used?: boolean | null
         }
@@ -744,7 +752,9 @@ export type Database = {
           is_demo?: boolean
           is_shared_with_therapist?: boolean
           keep_audio_forever?: boolean
+          migration_batch?: string | null
           mode?: string
+          moment_type?: string | null
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
@@ -762,6 +772,8 @@ export type Database = {
           stress_int?: number | null
           time_band?: string | null
           title?: string | null
+          trigger_tags?: string[] | null
+          trigger_text?: string | null
           user_id?: string
           voice_used?: boolean | null
         }

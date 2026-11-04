@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "你现在感觉怎么样？",
+    "triggerLabel": "是什么可能引发了这种感觉？(可选)",
+    "triggerPlaceholder": "不强求——如果不想说可以跳过",
     "better": "好一些",
     "same": "差不多",
     "worse": "更糟",

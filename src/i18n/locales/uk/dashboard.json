@@ -2283,7 +2283,14 @@
     "nothingWrittenDown": "У цьому записі нічого не написано.",
     "moreAnswers_one": "{{count}} ще відповідь",
     "moreAnswers_other": "{{count}} ще відповідей",
-    "stepsGiven": "НАДАНІ КРОКИ"
+    "stepsGiven": "НАДАНІ КРОКИ",
+    "moment": "Момент",
+    "momentTrigger": "Що могло це спричинити",
+    "momentHelped": {
+      "better": "Стало краще після цього",
+      "same": "Залишилось приблизно так само",
+      "worse": "Стало гірше"
+    }
   },
   "journalCard": {
     "guidedJournal": "КЕРОВАНИЙ ЩОДЕННИК",
@@ -2557,7 +2564,8 @@
       "checkins": "Чек-іни",
       "journal": "Щоденник",
       "ritual": "Вечірній ритуал",
-      "toolkit": "Збережене"
+      "toolkit": "Збережене",
+      "moments": "Моменти"
     },
     "gathering": "Збираємо ваші чек-іни…",
     "emptyState": "Ваша історія починається з одного чек-іну. Приділіть момент, коли будете готові.",
@@ -2995,7 +3003,8 @@
       "checkIn": "Чек-ін",
       "journal": "Щоденник",
       "reflection": "Рефлексія",
-      "eveningRitual": "Вечірній ритуал"
+      "eveningRitual": "Вечірній ритуал",
+      "moment": "Момент"
     },
     "dayPart": {
       "work": "робота",

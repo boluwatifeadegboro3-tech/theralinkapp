@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "Şimdi nasılsın?",
+    "triggerLabel": "Bunu ne tetiklemiş olabilir? (isteğe bağlı)",
+    "triggerPlaceholder": "Baskı yok — söylemek istemiyorsan atlayabilirsin",
     "better": "daha iyi",
     "same": "aynı",
     "worse": "daha kötü",

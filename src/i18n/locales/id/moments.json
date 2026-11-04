@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "Bagaimana perasaanmu sekarang?",
+    "triggerLabel": "Apa yang mungkin memicu ini? (opsional)",
+    "triggerPlaceholder": "Tidak perlu dipaksakan — lewati saja jika tidak ingin menjawab",
     "better": "lebih baik",
     "same": "sama saja",
     "worse": "lebih buruk",

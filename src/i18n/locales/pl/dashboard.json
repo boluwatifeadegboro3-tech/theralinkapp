@@ -2283,7 +2283,14 @@
     "moreAnswers_one": "{{count}} kolejna odpowiedź",
     "moreAnswers_other": "{{count}} kolejnych odpowiedzi",
     "stepsGiven": "PODANE KROKI",
-    "checkIn": "CHECK-IN"
+    "checkIn": "CHECK-IN",
+    "moment": "Moment",
+    "momentTrigger": "Co mogło to wywołać",
+    "momentHelped": {
+      "better": "Poczuł się lepiej później",
+      "same": "Poczuł się podobnie",
+      "worse": "Poczuł się gorzej"
+    }
   },
   "journalCard": {
     "guidedJournal": "PROWADZONY DZIENNIK",
@@ -2557,7 +2564,8 @@
       "checkins": "Check-iny",
       "journal": "Dziennik",
       "ritual": "Rytuał wieczorny",
-      "toolkit": "Zapisane"
+      "toolkit": "Zapisane",
+      "moments": "Momenty"
     },
     "gathering": "Zbieranie Twoich check-inów…",
     "emptyState": "Twoja historia zaczyna się od jednego check-inu. Poświęć chwilę, kiedy będziesz gotowy/a.",
@@ -2995,7 +3003,8 @@
       "checkIn": "Check-in",
       "journal": "Dziennik",
       "reflection": "Refleksja",
-      "eveningRitual": "Rytuał wieczorny"
+      "eveningRitual": "Rytuał wieczorny",
+      "moment": "Moment"
     },
     "dayPart": {
       "work": "praca",

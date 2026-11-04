@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "How are you now?",
+    "triggerLabel": "What might have triggered this? (optional)",
+    "triggerPlaceholder": "No pressure — skip if you'd rather not say",
     "better": "better",
     "same": "same",
     "worse": "worse",

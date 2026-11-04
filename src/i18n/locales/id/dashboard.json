@@ -2271,7 +2271,14 @@
     "nothingWrittenDown": "Tidak ada yang dituliskan pada yang ini.",
     "moreAnswers_one": "{{count}} jawaban lagi",
     "moreAnswers_other": "{{count}} jawaban lagi",
-    "stepsGiven": "LANGKAH YANG DIBERIKAN"
+    "stepsGiven": "LANGKAH YANG DIBERIKAN",
+    "moment": "Momen",
+    "momentTrigger": "Apa yang mungkin memicu ini",
+    "momentHelped": {
+      "better": "Merasa lebih baik setelahnya",
+      "same": "Merasa hampir sama",
+      "worse": "Merasa lebih buruk"
+    }
   },
   "journalCard": {
     "guidedJournal": "JURNAL TERPANDU",
@@ -2543,7 +2550,8 @@
       "checkins": "Check-in",
       "journal": "Jurnal",
       "ritual": "Ritual malam",
-      "toolkit": "Tersimpan"
+      "toolkit": "Tersimpan",
+      "moments": "Momen"
     },
     "gathering": "Mengumpulkan check-in Anda…",
     "emptyState": "Cerita Anda dimulai dengan satu check-in. Luangkan waktu sejenak saat Anda siap.",
@@ -2981,7 +2989,8 @@
       "checkIn": "Check-in",
       "journal": "Jurnal",
       "reflection": "Refleksi",
-      "eveningRitual": "Ritual malam"
+      "eveningRitual": "Ritual malam",
+      "moment": "Momen"
     },
     "dayPart": {
       "work": "pekerjaan",

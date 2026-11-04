@@ -1746,7 +1746,14 @@
     "moreAnswers_one": "{{count}} और उत्तर",
     "moreAnswers_other": "{{count}} और उत्तर",
     "nothingWrittenDown": "इसमें कुछ भी नहीं लिखा गया था।",
-    "stepsGiven": "दिए गए कदम"
+    "stepsGiven": "दिए गए कदम",
+    "moment": "पल",
+    "momentTrigger": "इसे किस चीज़ ने ट्रिगर किया हो सकता है",
+    "momentHelped": {
+      "better": "बाद में बेहतर महसूस हुआ",
+      "same": "लगभग वैसा ही महसूस हुआ",
+      "worse": "बदतर महसूस हुआ"
+    }
   },
   "connectionsCard": {
     "requestsSent_one": "आपने 1 अनुरोध भेजा है जिसका अभी तक जवाब नहीं आया।",
@@ -2091,7 +2098,8 @@
       "checkins": "चेक-इन",
       "journal": "डायरी",
       "ritual": "शाम की रस्म",
-      "toolkit": "सहेजा गया"
+      "toolkit": "सहेजा गया",
+      "moments": "पल"
     },
     "gathering": "आपके चेक-इन इकट्ठे किए जा रहे हैं…",
     "loadingMore": "लोड हो रहा है…",
@@ -2984,7 +2992,8 @@
       "checkIn": "चेक-इन",
       "journal": "जर्नल",
       "reflection": "चिंतन",
-      "eveningRitual": "शाम की रस्म"
+      "eveningRitual": "शाम की रस्म",
+      "moment": "पल"
     },
     "dayPart": {
       "work": "काम",

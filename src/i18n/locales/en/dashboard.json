@@ -2325,7 +2325,14 @@
     "nothingWrittenDown": "Nothing was written down in this one.",
     "moreAnswers_one": "{{count}} more answer",
     "moreAnswers_other": "{{count}} more answers",
-    "stepsGiven": "STEPS GIVEN"
+    "stepsGiven": "STEPS GIVEN",
+    "moment": "Moment",
+    "momentTrigger": "What might have triggered this",
+    "momentHelped": {
+      "better": "Felt better afterwards",
+      "same": "Felt about the same",
+      "worse": "Felt worse"
+    }
   },
   "journalCard": {
     "guidedJournal": "GUIDED JOURNAL",
@@ -2597,7 +2604,8 @@
       "checkins": "Check-ins",
       "journal": "Journal",
       "ritual": "Evening ritual",
-      "toolkit": "Saved"
+      "toolkit": "Saved",
+      "moments": "Moments"
     },
     "gathering": "Gathering your check-ins…",
     "emptyState": "Your story starts with a single check-in. Take a moment when you're ready.",
@@ -3075,7 +3083,8 @@
       "checkIn": "Check-in",
       "journal": "Journal",
       "reflection": "Reflection",
-      "eveningRitual": "Evening ritual"
+      "eveningRitual": "Evening ritual",
+      "moment": "Moment"
     },
     "carrying": {
       "sentenceCount": "{{count}} check-ins logged for \"{{label}}\" this period.",

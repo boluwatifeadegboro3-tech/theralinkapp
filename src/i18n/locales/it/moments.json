@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "Come stai adesso?",
+    "triggerLabel": "Cosa potrebbe averlo scatenato? (opzionale)",
+    "triggerPlaceholder": "Nessuna pressione: salta se preferisci non dirlo",
     "better": "meglio",
     "same": "uguale",
     "worse": "peggio",

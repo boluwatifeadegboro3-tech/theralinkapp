@@ -53,6 +53,8 @@
   },
   "reflection": {
     "howAreYouNow": "Bây giờ bạn cảm thấy thế nào?",
+    "triggerLabel": "Điều gì có thể đã gây ra điều này? (không bắt buộc)",
+    "triggerPlaceholder": "Không ép buộc — bỏ qua nếu bạn không muốn nói",
     "better": "tốt hơn",
     "same": "vẫn vậy",
     "worse": "tệ hơn",

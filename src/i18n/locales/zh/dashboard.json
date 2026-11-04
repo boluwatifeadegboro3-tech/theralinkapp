@@ -2274,7 +2274,14 @@
     "nothingWrittenDown": "这一条没有写下任何内容。",
     "moreAnswers_one": "还有 {{count}} 个答案",
     "moreAnswers_other": "还有 {{count}} 个答案",
-    "stepsGiven": "给出的步骤"
+    "stepsGiven": "给出的步骤",
+    "moment": "瞬间",
+    "momentTrigger": "是什么可能引发了这种感觉",
+    "momentHelped": {
+      "better": "之后感觉好些了",
+      "same": "感觉大致相同",
+      "worse": "感觉更糟了"
+    }
   },
   "journalCard": {
     "guidedJournal": "引导式日记",
@@ -2546,7 +2553,8 @@
       "checkins": "签到",
       "journal": "日记",
       "ritual": "晚间仪式",
-      "toolkit": "已保存"
+      "toolkit": "已保存",
+      "moments": "瞬间"
     },
     "gathering": "正在收集您的签到记录…",
     "emptyState": "你的故事从第一次签到开始。准备好时，花一点时间记录下来吧。",
@@ -2984,7 +2992,8 @@
       "checkIn": "打卡",
       "journal": "日记",
       "reflection": "反思",
-      "eveningRitual": "晚间仪式"
+      "eveningRitual": "晚间仪式",
+      "moment": "瞬间"
     },
     "dayPart": {
       "work": "工作",
