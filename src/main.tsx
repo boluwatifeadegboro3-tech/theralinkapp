@@ -118,6 +118,12 @@ idle(() => {
   import("./i18n").catch(() => {});
 });
 
+// Optional APM sink -- a true no-op unless VITE_SENTRY_DSN is set (see
+// src/lib/sentry.ts). Deferred the same way as i18n above.
+idle(() => {
+  import("./lib/sentry").then(({ initSentry }) => initSentry()).catch(() => {});
+});
+
 // --- Service worker registration, guarded for the Lovable preview iframe ---
 // In iframed/preview contexts the SW caches the shell and serves stale HTML,
 // so we never register there and proactively clean up anything already
