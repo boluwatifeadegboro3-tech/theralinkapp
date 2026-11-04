@@ -8,16 +8,18 @@ import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 
-interface BookmarkButtonProps {
-  moduleId: string;
+type BookmarkTarget = { moduleId: string; toolType?: never } | { moduleId?: never; toolType: string };
+
+type BookmarkButtonProps = BookmarkTarget & {
   isBookmarked: boolean;
   onToggle: (isBookmarked: boolean) => void;
   variant?: 'icon' | 'button';
   className?: string;
-}
+};
 
 export function BookmarkButton({
   moduleId,
+  toolType,
   isBookmarked,
   onToggle,
   variant = 'icon',
@@ -27,12 +29,14 @@ export function BookmarkButton({
   const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation(['tracks', 'common']);
+  const column = moduleId ? 'module_id' : 'tool_type';
+  const value = moduleId ?? toolType;
 
   const handleToggle = async () => {
     if (!user || isLoading) return;
 
     setIsLoading(true);
-    
+
     try {
       if (isBookmarked) {
         // Remove bookmark
@@ -40,8 +44,8 @@ export function BookmarkButton({
           .from('user_module_bookmarks')
           .delete()
           .eq('user_id', user.id)
-          .eq('module_id', moduleId);
-        
+          .eq(column, value);
+
         onToggle(false);
         toast({
           description: t('bookmarkButton.removedToast'),
@@ -53,9 +57,9 @@ export function BookmarkButton({
           .from('user_module_bookmarks')
           .insert({
             user_id: user.id,
-            module_id: moduleId,
+            [column]: value,
           });
-        
+
         onToggle(true);
         toast({
           description: t('bookmarkButton.addedToast'),

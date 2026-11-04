@@ -87,7 +87,7 @@ export default function Tracks() {
       supabase.from('modules').select('*').eq('status', 'published').order('order_index'),
       supabase.from('module_completions').select('module_id').eq('user_id', user!.id),
       supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
-      supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id),
+      supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id).not('module_id', 'is', null),
     ]);
 
     if (trackData) setTracks(trackData);
@@ -95,7 +95,7 @@ export default function Tracks() {
     if (completionData) setCompletions(completionData);
     setHasRiskFlag(flagData && flagData.length > 0);
     if (bookmarkData) {
-      setBookmarkedModules(new Set(bookmarkData.map(b => b.module_id)));
+      setBookmarkedModules(new Set(bookmarkData.map(b => b.module_id).filter((id): id is string => id !== null)));
     }
   };
 
