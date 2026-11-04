@@ -7,6 +7,7 @@ import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { notifySaved } from '@/lib/notifySaved';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { cn } from '@/lib/utils';
 
 export interface WorksheetField {
@@ -41,6 +42,11 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
 
   const set = (v: string) => setAnswers((a) => ({ ...a, [field.id]: v }));
 
+  const composedText = config.fields
+    .map((f) => answers[f.id]?.trim())
+    .filter((v): v is string => !!v)
+    .join(' ');
+
   const save = async () => {
     if (!user) return;
     setSaving(true);
@@ -50,12 +56,8 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
       entryData: { title: config.title, answers },
       completedAt: new Date().toISOString(),
     });
-    const text = config.fields
-      .map((f) => answers[f.id]?.trim())
-      .filter((v): v is string => !!v)
-      .join(' ');
-    if (text) {
-      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `${config.title}: ${text}`, source_type: 'tool_entry' }));
+    if (composedText) {
+      import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `${config.title}: ${composedText}`, source_type: 'tool_entry' }));
     }
     setSaving(false);
     notifySaved(`${config.title} saved`);
@@ -111,6 +113,12 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
               </Button>
             )}
           </div>
+
+          {last && composedText && (
+            <div className="flex justify-center">
+              <SaveAsMomentButton text={`${config.title}: ${composedText}`} />
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

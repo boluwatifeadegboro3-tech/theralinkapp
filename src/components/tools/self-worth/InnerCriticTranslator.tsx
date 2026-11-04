@@ -15,6 +15,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 interface Translation {
   id: string;
@@ -271,6 +272,12 @@ export function InnerCriticTranslator() {
                 <Save className="w-4 h-4 mr-2" />
                 {t('innerCriticTranslator.saveToLibrary')}
               </Button>
+
+              {criticStatement.trim() && translation.trim() && (
+                <div className="flex justify-center">
+                  <SaveAsMomentButton text={`Inner critic said "${criticStatement.trim()}" — reframed as "${translation.trim()}"`} />
+                </div>
+              )}
 
               {/* Example translations */}
               <div className="pt-4 border-t">

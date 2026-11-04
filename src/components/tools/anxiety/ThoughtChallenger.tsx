@@ -19,6 +19,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 interface ThoughtChallenge {
   id: string;
@@ -267,6 +268,13 @@ export function ThoughtChallenger() {
                 </p>
               )}
             </div>
+            {situation.trim() && automaticThought.trim() && (
+              <div className="flex justify-center">
+                <SaveAsMomentButton
+                  text={`${situation.trim()} — thought: "${automaticThought.trim()}"${balancedThought.trim() ? ` — reframed: "${balancedThought.trim()}"` : ''}`}
+                />
+              </div>
+            )}
           </div>
         );
       default:

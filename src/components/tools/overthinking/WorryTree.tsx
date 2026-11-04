@@ -12,6 +12,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
 
@@ -62,6 +63,9 @@ export function WorryTree() {
       notifySaved(t('worryTree.toastSavedTitle'));
     },
   });
+
+  const resolution = session.isActionable ? session.actionPlan : session.letGoStrategy && `letting go by: ${session.letGoStrategy}`;
+  const momentText = `${session.worry}${resolution ? ` — ${resolution}` : ''}`;
 
   const handleComplete = () => {
     saveSession.mutate(session);
@@ -279,6 +283,9 @@ export function WorryTree() {
                 </Link>
               </Button>
             )}
+            <div className="flex justify-center mb-3">
+              <SaveAsMomentButton text={momentText} />
+            </div>
             <Button onClick={handleReset} variant="outline">
               <RotateCcw className="w-4 h-4 mr-2" /> {t('worryTree.workThroughAnother')}
             </Button>
