@@ -1,6 +1,13 @@
 import "@testing-library/jest-dom";
-import { vi } from "vitest";
+import { vi, expect } from "vitest";
+import { toHaveNoViolations } from "jest-axe";
 import "@/i18n"; // real i18next init so t() resolves real English copy, not raw keys
+
+// Phase 8 (THERALINK_MASTER_ROADMAP.md priority 16): no automated
+// accessibility regression coverage existed anywhere in this codebase
+// before this. Registered globally so any test file can call
+// `expect(await axe(container)).toHaveNoViolations()`.
+expect.extend(toHaveNoViolations);
 
 // Mock window.matchMedia
 Object.defineProperty(window, "matchMedia", {
