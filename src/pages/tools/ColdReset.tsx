@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Snowflake, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from 'sonner';
@@ -70,10 +70,11 @@ export default function ColdReset() {
   const logCompletion = async () => {
     if (!user || !selected) return;
     try {
-      const { error } = await (supabase as any).from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'cold_reset',
-        entry_data: { steps: OPTIONS.map((o) => o.id), seconds: OPTIONS.reduce((n, o) => n + o.seconds, 0) },
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'cold_reset',
+        entryData: { steps: OPTIONS.map((o) => o.id), seconds: OPTIONS.reduce((n, o) => n + o.seconds, 0) },
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       triggerIntelligenceUpdate();

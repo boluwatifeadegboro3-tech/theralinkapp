@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { notifySaved } from '@/lib/notifySaved';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -101,9 +101,12 @@ export function LeavesOnAStream() {
 
   const save = async () => {
     if (!user || !released.length) return;
-    await supabase.from('user_tool_entries').insert([
-      { user_id: user.id, tool_type: 'leaves_on_stream', entry_data: { title: 'Leaves on a stream', thoughts: released } as any },
-    ]);
+    await saveToolEntry({
+      userId: user.id,
+      toolType: 'leaves_on_stream',
+      entryData: { title: 'Leaves on a stream', thoughts: released },
+      completedAt: new Date().toISOString(),
+    });
     import('@/lib/memory').then(({ rememberFromText }) =>
       rememberFromText({ text: `Noticed and let pass: ${released.join('; ')}`, source_type: 'tool_entry' })
     );

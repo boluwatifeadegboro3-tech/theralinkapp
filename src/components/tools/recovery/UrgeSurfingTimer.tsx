@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -118,16 +118,17 @@ export function UrgeSurfingTimer() {
     if (!user) return;
     setSaving(true);
     try {
-      const { error } = await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'urge_surfing',
-        entry_data: {
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'urge_surfing',
+        entryData: {
           urge_description: urgeDescription,
           pre_intensity: preIntensity,
           post_intensity: postIntensity,
           duration_s: elapsed,
           reduction: preIntensity - postIntensity,
         },
+        completedAt: new Date().toISOString(),
       });
       if (error) throw error;
       import('@/lib/memory').then(({ rememberFromText }) =>

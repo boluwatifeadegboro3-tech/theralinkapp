@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { ShieldCheck, Save, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -68,11 +69,11 @@ export function RelapsePreventionPlan() {
 
   async function savePlan() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert([{
-      user_id: user.id,
-      tool_type: 'relapse_prevention',
-      entry_data: plan as any,
-    }]);
+    await saveToolEntry({
+      userId: user.id,
+      toolType: 'relapse_prevention',
+      entryData: plan,
+    });
     notifySaved(t('relapsePreventionPlan.toastSavedTitle', 'Plan saved'));
   }
 

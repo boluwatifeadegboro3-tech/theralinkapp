@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Progress } from '@/components/ui/progress';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
@@ -88,18 +88,17 @@ export function RuminationTimer() {
   const saveSession = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error('Must be logged in');
-      
-      const { error } = await supabase
-        .from('user_tool_entries')
-        .insert({
-          user_id: user.id,
-          tool_type: 'rumination_timer',
-          entry_data: {
-            topic: worryTopic,
-            duration_used: DEFAULT_DURATION - timeRemaining,
-            reflection
-          }
-        });
+
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'rumination_timer',
+        entryData: {
+          topic: worryTopic,
+          duration_used: DEFAULT_DURATION - timeRemaining,
+          reflection
+        },
+        completedAt: new Date().toISOString(),
+      });
 
       if (error) throw error;
       const text = `Worry time: ${worryTopic.trim()}${reflection.trim() ? ` — ${reflection.trim()}` : ''}`;

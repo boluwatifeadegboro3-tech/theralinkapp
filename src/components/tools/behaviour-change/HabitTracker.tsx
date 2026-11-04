@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, X, Check } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { startOfWeek, addDays, isSameDay } from 'date-fns';
@@ -63,11 +64,11 @@ export function HabitTracker() {
 
   async function saveData(updatedHabits: Habit[], updatedEntries: HabitEntry[]): Promise<boolean> {
     if (!user) return false;
-    const { error } = await supabase.from('user_tool_entries').insert([{
-      user_id: user.id,
-      tool_type: 'habit_tracker',
-      entry_data: { habits: updatedHabits, entries: updatedEntries } as any,
-    }]);
+    const { error } = await saveToolEntry({
+      userId: user.id,
+      toolType: 'habit_tracker',
+      entryData: { habits: updatedHabits, entries: updatedEntries },
+    });
     if (error) {
       console.warn('habit tracker save failed', error);
       return false;

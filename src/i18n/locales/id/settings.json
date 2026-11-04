@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Bagikan ringkasan dengan terapis saya",
         "description": "Hanya berlaku jika Anda terhubung dengan terapis. Mengontrol ringkasan sesi otomatis dan intisari."
+      },
+      "toolkitSharing": {
+        "title": "Bagikan aktivitas Toolkit & Moments saya dengan terapis saya",
+        "description": "Hanya berlaku jika Anda terhubung dengan terapis dan telah mengaktifkan berbagi di atas. Nonaktif secara default — latihan Toolkit dan Moments baru tidak akan disertakan dalam persiapan sesi sampai Anda mengaktifkan ini."
       }
     }
   },

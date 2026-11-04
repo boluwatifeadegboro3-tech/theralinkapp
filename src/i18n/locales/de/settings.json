@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Zusammenfassungen mit meinem Therapeuten teilen",
         "description": "Gilt nur, wenn Sie mit einem Therapeuten verbunden sind. Steuert automatische Sitzungszusammenfassungen und Digests."
+      },
+      "toolkitSharing": {
+        "title": "Meine Toolkit- & Moments-Aktivität mit meinem Therapeuten teilen",
+        "description": "Gilt nur, wenn Sie mit einem Therapeuten verbunden sind und die Freigabe oben aktiviert haben. Standardmäßig deaktiviert — neue Toolkit-Übungen und Moments werden erst in die Sitzungsvorbereitung aufgenommen, wenn Sie dies aktivieren."
       }
     }
   },

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Heart, Save, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -45,7 +46,7 @@ export function SelfSoothingKit() {
 
   async function saveKit() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'self_soothing_kit', entry_data: kit as any }]);
+    await saveToolEntry({ userId: user.id, toolType: 'self_soothing_kit', entryData: kit, completedAt: new Date().toISOString() });
     const parts = SENSES.map((s) => (kit[s]?.length ? `${t(`tools.selfSoothing.${s}`)}: ${kit[s].join(', ')}` : null)).filter(Boolean);
     if (parts.length) {
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: `Self-soothing kit — ${parts.join('; ')}`, source_type: 'tool_entry' }));

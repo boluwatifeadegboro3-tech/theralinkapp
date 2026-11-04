@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Eye, Save, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -48,7 +49,7 @@ export function SafePlaceVisualization() {
 
   async function savePlace() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert([{ user_id: user.id, tool_type: 'safe_place', entry_data: place as any }]);
+    await saveToolEntry({ userId: user.id, toolType: 'safe_place', entryData: place, completedAt: new Date().toISOString() });
     setSavedPlace(place);
     const parts = SENSE_KEYS.map((k) => (place.senses[k]?.trim() ? `${t(`tools.safePlace.${k}`)}: ${place.senses[k].trim()}` : null)).filter(Boolean);
     if (parts.length) {

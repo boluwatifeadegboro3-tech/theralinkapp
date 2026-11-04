@@ -9,6 +9,7 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 const CREAM = '#eceaf6';
@@ -47,10 +48,10 @@ export default function Low() {
       ].filter(Boolean).join('\n');
       try {
         await Promise.all([
-          (supabase.from('user_tool_entries') as any).insert({
-            user_id: user.id,
-            tool_type: 'moment_low',
-            entry_data: { weight: w || null, care, helps: h || null, source: 'moment_low' },
+          saveToolEntry({
+            userId: user.id,
+            toolType: 'moment_low',
+            entryData: { weight: w || null, care, helps: h || null, source: 'moment_low' },
           }),
           (supabase.from('check_ins') as any).insert({
             user_id: user.id,

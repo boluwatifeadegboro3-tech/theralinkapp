@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Shield, Save, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
@@ -80,11 +81,11 @@ export function CrisisCopingPlan() {
 
   async function savePlan() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert([{
-      user_id: user.id,
-      tool_type: 'crisis_coping_plan',
-      entry_data: plan as any,
-    }]);
+    await saveToolEntry({
+      userId: user.id,
+      toolType: 'crisis_coping_plan',
+      entryData: plan,
+    });
     notifySaved(t('crisisCopingPlan.toastSavedTitle'));
   }
 

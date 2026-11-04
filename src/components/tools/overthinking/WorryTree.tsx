@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
@@ -39,19 +39,17 @@ export function WorryTree() {
     mutationFn: async (data: WorrySession) => {
       if (!user) throw new Error('Not authenticated');
       
-      const { error } = await supabase
-        .from('user_tool_entries')
-        .insert({
-          user_id: user.id,
-          tool_type: 'worry_tree',
-          entry_data: {
-            worry: data.worry,
-            is_actionable: data.isActionable,
-            action_plan: data.actionPlan,
-            let_go_strategy: data.letGoStrategy,
-            completed_at: new Date().toISOString(),
-          },
-        });
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'worry_tree',
+        entryData: {
+          worry: data.worry,
+          is_actionable: data.isActionable,
+          action_plan: data.actionPlan,
+          let_go_strategy: data.letGoStrategy,
+        },
+        completedAt: new Date().toISOString(),
+      });
 
       if (error) throw error;
       const resolution = data.isActionable ? data.actionPlan : data.letGoStrategy && `letting go by: ${data.letGoStrategy}`;
