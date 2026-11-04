@@ -141,6 +141,7 @@ export function InnerCriticTranslator() {
             size="sm"
             onClick={() => setShowLibrary(!showLibrary)}
             className="gap-1"
+            aria-label={showLibrary ? t('innerCriticTranslator.backToTranslator') : t('innerCriticTranslator.yourKinderVocabulary')}
           >
             <Book className="w-4 h-4" />
             {savedTranslations.length > 0 && (

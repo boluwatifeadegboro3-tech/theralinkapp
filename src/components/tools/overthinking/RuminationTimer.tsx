@@ -149,6 +149,7 @@ export function RuminationTimer() {
             <Button
               variant="outline"
               onClick={handleReset}
+              aria-label="Discard without saving"
             >
               <RotateCcw className="w-4 h-4" />
             </Button>
@@ -245,6 +246,7 @@ export function RuminationTimer() {
                 variant="ghost"
                 size="icon"
                 onClick={handleReset}
+                aria-label="Reset timer"
               >
                 <RotateCcw className="w-4 h-4" />
               </Button>
