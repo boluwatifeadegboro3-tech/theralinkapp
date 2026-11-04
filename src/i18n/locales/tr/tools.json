@@ -3,6 +3,14 @@
     "back": "Geri",
     "allExercises": "Tüm egzersizler",
     "fromYourTherapist": "Terapistinizden",
+    "savedExercises": "Kaydedilen alıştırmalar",
+    "feedback": {
+      "question": "Bu yardımcı oldu mu?",
+      "yes": "Evet",
+      "somewhat": "Biraz",
+      "no": "Hayır",
+      "thanks": "Bize bildirdiğiniz için teşekkürler."
+    },
     "evidenceBasedSubtitle": "Seanslar arasında kullanılan, kanıta dayalı egzersizler",
     "sections": {
       "thinking": {

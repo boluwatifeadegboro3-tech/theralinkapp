@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
-import { Clock, ChevronRight, ArrowLeft, Star } from 'lucide-react';
+import { Clock, ChevronRight, ArrowLeft, Star, Bookmark } from 'lucide-react';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,6 +10,8 @@ import { useTranslation } from 'react-i18next';
 import { useNeedGroups, type ToolDef } from './useToolSections';
 import { assignmentRoute } from '@/lib/assignmentRoutes';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { BookmarkButton } from '@/components/tracks/BookmarkButton';
+import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -72,6 +74,55 @@ function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment)
   );
 }
 
+// ─── Saved exercises block ──────────────────────────────────────────────────
+function SavedExercisesSection({
+  tools,
+  bookmarkedIds,
+  onOpen,
+  onUnbookmark,
+}: {
+  tools: ToolDef[];
+  bookmarkedIds: Set<string>;
+  onOpen: (toolId: string) => void;
+  onUnbookmark: (toolId: string) => void;
+}) {
+  const { t } = useTranslation('tools');
+  const saved = tools.filter((tool) => bookmarkedIds.has(tool.id));
+  if (!saved.length) return null;
+
+  return (
+    <div className="mb-6">
+      <div className="flex items-center gap-2 mb-3">
+        <Bookmark className="h-4 w-4 text-primary" />
+        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide">{t('allToolsHub.savedExercises')}</h3>
+      </div>
+      <div className="space-y-2">
+        {saved.map((tool) => (
+          <div
+            key={tool.id}
+            className="w-full bg-card border border-border/50 rounded-xl px-4 py-3 flex items-center gap-2"
+          >
+            <button
+              onClick={() => onOpen(tool.id)}
+              className="min-w-0 flex-1 text-left"
+            >
+              <p className="text-sm font-semibold text-foreground leading-tight">{tool.title}</p>
+              <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{tool.description}</p>
+            </button>
+            <BookmarkButton
+              toolType={tool.id}
+              isBookmarked
+              onToggle={(isBookmarked) => {
+                if (!isBookmarked) onUnbookmark(tool.id);
+              }}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─── Tool card ───────────────────────────────────────────────────────────────
 function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
   return (
@@ -107,7 +158,9 @@ export interface HubNav { title: string; back: () => void }
 
 export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: (active: boolean) => void; onNavChange?: (nav: HubNav | null) => void } = {}) {
   const { t } = useTranslation('tools');
+  const { user } = useAuth();
   const SECTIONS = useNeedGroups(t);
+  const allTools = SECTIONS.flatMap((s) => s.tools);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
@@ -116,6 +169,33 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   // Opened straight into a tool from elsewhere: back leaves to where the person came from.
   const [openedDirectly, setOpenedDirectly] = useState(false);
   const { goBack } = useSmartBack('/toolkit');
+  const [bookmarkedTools, setBookmarkedTools] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!user) return;
+    supabase
+      .from('user_module_bookmarks')
+      .select('tool_type')
+      .eq('user_id', user.id)
+      .not('tool_type', 'is', null)
+      .then(({ data }) => {
+        if (data) setBookmarkedTools(new Set(data.map((row) => row.tool_type).filter((id): id is string => id !== null)));
+      });
+  }, [user]);
+
+  const setToolBookmarked = (toolId: string, isBookmarked: boolean) => {
+    setBookmarkedTools((prev) => {
+      const next = new Set(prev);
+      if (isBookmarked) next.add(toolId);
+      else next.delete(toolId);
+      return next;
+    });
+  };
+
+  const submitToolFeedback = (toolId: string, response: FeedbackResponse) => {
+    if (!user) return;
+    supabase.from('module_feedback').insert({ user_id: user.id, tool_type: toolId, response });
+  };
 
   // Deep link straight into a tool: /tools?tool=behaviour-log
   const requestedTool = searchParams.get('tool');
@@ -203,6 +283,17 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
         </Button>
         )}
+        <div className="flex justify-end">
+          <BookmarkButton
+            toolType={activeTool.id}
+            isBookmarked={bookmarkedTools.has(activeTool.id)}
+            onToggle={(isBookmarked) => setToolBookmarked(activeTool.id, isBookmarked)}
+            variant="button"
+          />
+        </div>
+        <div key={activeTool.id} className="rounded-xl border border-border/60 bg-muted/20 px-4 py-3">
+          <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} />
+        </div>
         <section aria-label={t('guide.aria', { defaultValue: 'How to use this exercise' })} className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
           <p className="font-medium text-foreground">{t('guide.what', { defaultValue: 'What this is' })}</p>
           <p className="text-muted-foreground">{activeTool.description}</p>
@@ -263,6 +354,19 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
 
       {/* Therapist-assigned tools */}
       <TherapistAssignedSection onOpen={(assignment) => navigate(assignmentRoute(assignment))} />
+
+      {/* Saved exercises */}
+      <SavedExercisesSection
+        tools={allTools}
+        bookmarkedIds={bookmarkedTools}
+        onOpen={(toolId) => {
+          const section = SECTIONS.find((s) => s.tools.some((tl) => tl.id === toolId));
+          if (!section) return;
+          setActiveSectionId(section.id);
+          setActiveToolId(toolId);
+        }}
+        onUnbookmark={(toolId) => setToolBookmarked(toolId, false)}
+      />
 
       {/* Section pills */}
       <div className="space-y-3">

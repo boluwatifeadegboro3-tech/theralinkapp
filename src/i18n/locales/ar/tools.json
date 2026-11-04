@@ -3,6 +3,14 @@
     "back": "رجوع",
     "allExercises": "كل التمارين",
     "fromYourTherapist": "من معالجك",
+    "savedExercises": "التمارين المحفوظة",
+    "feedback": {
+      "question": "هل كان هذا مفيدًا؟",
+      "yes": "نعم",
+      "somewhat": "إلى حد ما",
+      "no": "لا",
+      "thanks": "شكرًا لإخبارنا."
+    },
     "evidenceBasedSubtitle": "تمارين قائمة على الأدلة لاستخدامها بين الجلسات",
     "sections": {
       "thinking": {

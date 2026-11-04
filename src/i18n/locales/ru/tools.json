@@ -3,6 +3,14 @@
     "back": "Назад",
     "allExercises": "Все упражнения",
     "fromYourTherapist": "От вашего терапевта",
+    "savedExercises": "Сохранённые упражнения",
+    "feedback": {
+      "question": "Это было полезно?",
+      "yes": "Да",
+      "somewhat": "Отчасти",
+      "no": "Нет",
+      "thanks": "Спасибо, что сообщили."
+    },
     "evidenceBasedSubtitle": "Научно обоснованные упражнения для использования между сессиями",
     "sections": {
       "thinking": {

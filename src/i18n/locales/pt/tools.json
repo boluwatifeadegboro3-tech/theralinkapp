@@ -3,6 +3,14 @@
     "back": "Voltar",
     "allExercises": "Todos os exercícios",
     "fromYourTherapist": "Do seu terapeuta",
+    "savedExercises": "Exercícios salvos",
+    "feedback": {
+      "question": "Isso ajudou?",
+      "yes": "Sim",
+      "somewhat": "Um pouco",
+      "no": "Não",
+      "thanks": "Obrigado por nos contar."
+    },
     "evidenceBasedSubtitle": "Exercícios baseados em evidências para usar entre as sessões",
     "sections": {
       "thinking": {
