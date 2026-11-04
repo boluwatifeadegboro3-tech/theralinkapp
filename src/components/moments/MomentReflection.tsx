@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { ArrowRight, LifeBuoy } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useMomentClose } from '@/hooks/useMomentClose';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
@@ -233,14 +234,14 @@ export function MomentReflection({
     setAnswered(answer);
     if (user?.id) {
       try {
-        await supabase.from('user_tool_entries').insert({
-          user_id: user.id,
-          tool_type: `moment_${momentId}`,
-          entry_data: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 } as any,
+        await saveToolEntry({
+          userId: user.id,
+          toolType: `moment_${momentId}`,
+          entryData: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 },
           // This moment has been worked through and rated, so it is finished —
           // it must not reappear under "Your saved work".
-          completed_at: new Date().toISOString(),
-        } as any);
+          completedAt: new Date().toISOString(),
+        });
         triggerIntelligenceUpdate();
       } catch {/* silent */}
       try {

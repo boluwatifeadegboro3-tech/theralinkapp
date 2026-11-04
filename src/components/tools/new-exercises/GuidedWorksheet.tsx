@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Save } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { notifySaved } from '@/lib/notifySaved';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -44,9 +44,11 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
   const save = async () => {
     if (!user) return;
     setSaving(true);
-    await supabase.from('user_tool_entries').insert([
-      { user_id: user.id, tool_type: config.toolType, entry_data: { title: config.title, answers } as any },
-    ]);
+    await saveToolEntry({
+      userId: user.id,
+      toolType: config.toolType,
+      entryData: { title: config.title, answers },
+    });
     const text = config.fields
       .map((f) => answers[f.id]?.trim())
       .filter((v): v is string => !!v)

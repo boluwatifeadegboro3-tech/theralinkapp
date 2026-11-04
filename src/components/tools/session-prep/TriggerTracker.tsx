@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -63,10 +64,10 @@ export function TriggerTracker() {
     if (!user || !situation.trim() || !emotion.trim()) return;
     setSaving(true);
     try {
-      await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'trigger_tracker',
-        entry_data: { situation, emotion, intensity, response },
+      await saveToolEntry({
+        userId: user.id,
+        toolType: 'trigger_tracker',
+        entryData: { situation, emotion, intensity, response },
       });
       const text = `${situation} (felt ${emotion}, intensity ${intensity}/10)${response.trim() ? ` — ${response.trim()}` : ''}`;
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));

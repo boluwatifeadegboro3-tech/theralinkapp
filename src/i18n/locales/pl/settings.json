@@ -183,6 +183,10 @@
       "therapistSharing": {
         "title": "Udostępniaj podsumowania mojemu terapeucie",
         "description": "Dotyczy tylko sytuacji, gdy jesteś połączony/a z terapeutą. Kontroluje automatyczne podsumowania sesji i zestawienia."
+      },
+      "toolkitSharing": {
+        "title": "Udostępnij moją aktywność w Toolkit i Moments mojemu terapeucie",
+        "description": "Dotyczy tylko sytuacji, gdy jesteś połączony z terapeutą i masz włączone udostępnianie powyżej. Domyślnie wyłączone — nowe ćwiczenia Toolkit i Moments nie zostaną uwzględnione w przygotowaniu do sesji, dopóki tego nie włączysz."
       }
     }
   },

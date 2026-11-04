@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
@@ -118,10 +118,10 @@ export function FocusBlockScheduler() {
         focus_rating: focusRating,
         completed_output: completed,
       };
-      const { error } = await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'focus_block',
-        entry_data: entryData as unknown as import('@/integrations/supabase/types').Json,
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'focus_block',
+        entryData,
       });
       if (error) throw error;
       if (completed.trim()) {

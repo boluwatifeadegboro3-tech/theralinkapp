@@ -262,6 +262,10 @@
       "therapistSharing": {
         "title": "Share summaries with my therapist",
         "description": "Only applies if you are connected to a therapist. Controls automatic session summaries and digests."
+      },
+      "toolkitSharing": {
+        "title": "Share my Toolkit & Moments activity with my therapist",
+        "description": "Only applies if you are connected to a therapist and have sharing turned on above. Off by default — new Toolkit exercises and Moments won't be included in session prep until you turn this on."
       }
     }
   },

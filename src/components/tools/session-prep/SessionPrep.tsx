@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from '@/lib/dateFormat';
@@ -76,10 +77,10 @@ export function SessionPrep() {
     if (!user) return;
     setSaving(true);
     try {
-      const { error } = await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'session_prep',
-        entry_data: {
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'session_prep',
+        entryData: {
           week_events: weekEvents,
           how_felt: howFelt,
           bring_to_session: bringToSession,

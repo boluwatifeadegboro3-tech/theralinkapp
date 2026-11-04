@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -141,10 +142,10 @@ export function TIPPSkillTool() {
     if (!user || !selected) return;
     setSaving(true);
     try {
-      const { error } = await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'tipp_skill',
-        entry_data: {
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'tipp_skill',
+        entryData: {
           technique: selected,
           pre_distress: preRating,
           post_distress: postRating,

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from '@/lib/dateFormat';
@@ -50,10 +51,10 @@ export function WeeklyReflection() {
     if (!user) return;
     setSaving(true);
     try {
-      await supabase.from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'weekly_reflection',
-        entry_data: {
+      await saveToolEntry({
+        userId: user.id,
+        toolType: 'weekly_reflection',
+        entryData: {
           went_well: wentWell,
           challenged,
           do_over: doOver,

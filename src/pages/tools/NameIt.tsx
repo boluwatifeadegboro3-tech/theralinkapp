@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Tag, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { supabase } from '@/integrations/supabase/client';
+import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from 'sonner';
@@ -80,10 +80,10 @@ export default function NameIt() {
       return;
     }
     try {
-      const { error } = await (supabase as any).from('user_tool_entries').insert({
-        user_id: user.id,
-        tool_type: 'affect_labelling',
-        entry_data: { feeling: word },
+      const { error } = await saveToolEntry({
+        userId: user.id,
+        toolType: 'affect_labelling',
+        entryData: { feeling: word },
       });
       if (error) throw error;
       triggerIntelligenceUpdate();
