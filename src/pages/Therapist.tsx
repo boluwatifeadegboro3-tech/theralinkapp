@@ -206,13 +206,11 @@ export default function Therapist() {
   }, [searchParams, navigationType]);
 
   const goToView = useCallback((view: TherapistView) => {
-    setActiveView((prev) => {
-      if (prev !== view) {
-        navigate(`/therapist${view === 'dashboard' ? '' : `?view=${view}`}`);
-      }
-      return view;
-    });
-  }, [navigate]);
+    if (activeView !== view) {
+      navigate(`/therapist${view === 'dashboard' ? '' : `?view=${view}`}`);
+    }
+    setActiveView(view);
+  }, [navigate, activeView]);
 
   // Jumps straight to a named section inside the Profile view (e.g.
   // "Manage availability" from Sessions or Settings) instead of landing at

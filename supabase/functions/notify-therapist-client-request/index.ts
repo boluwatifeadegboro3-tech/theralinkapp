@@ -2,6 +2,7 @@ import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { verifyJwt } from '../_shared/auth.ts'
+import { checkRateLimit } from '../_shared/rate-limit.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -38,6 +39,9 @@ Deno.serve(async (req) => {
     const { data: userData } = await verifyJwt(token)
     const caller = userData?.user
     if (!caller) return json({ error: 'unauthorized' }, 401)
+
+    const rl = await checkRateLimit(`notify-therapist-client-request:user:${caller.id}`, 40, 3600)
+    if (!rl.allowed) return json({ error: 'Too many requests' }, 429)
 
     const { data: request } = await admin
       .from('client_requests')

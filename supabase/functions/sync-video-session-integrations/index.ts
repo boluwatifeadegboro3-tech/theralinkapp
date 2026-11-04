@@ -1,5 +1,6 @@
 
-import { verifyJwt } from "../_shared/auth.ts";import { z } from 'https://esm.sh/zod@3.23.8'
+import { verifyJwt } from "../_shared/auth.ts";
+import { z } from 'https://esm.sh/zod@3.23.8'
 import {
   corsHeaders,
   json,
@@ -7,6 +8,7 @@ import {
   getAdminClient,
   getValidAccessToken,
 } from '../_shared/oauth.ts'
+import { checkRateLimit } from '../_shared/rate-limit.ts'
 
 const Body = z.object({
   video_session_id: z.string().uuid().min(1),
@@ -29,6 +31,9 @@ Deno.serve(async (req) => {
     const userClient = getUserClient(auth)
     const { data: { user } } = await verifyJwt(req.headers.get('Authorization'))
     if (!user) return json({ error: 'unauthenticated' }, 401)
+
+    const rl = await checkRateLimit(`sync-video-session-integrations:user:${user.id}`, 10, 60)
+    if (!rl.allowed) return json({ error: 'Too many requests' }, 429)
 
     const parsed = Body.safeParse(await req.json())
     if (!parsed.success) return json({ error: 'bad_request', detail: parsed.error.flatten() }, 400)

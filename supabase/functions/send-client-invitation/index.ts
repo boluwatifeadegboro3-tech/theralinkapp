@@ -16,6 +16,7 @@ import { verifyJwt } from "../_shared/auth.ts";// Send (or resend) a client invi
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
+import { checkRateLimit } from '../_shared/rate-limit.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -52,6 +53,9 @@ Deno.serve(async (req) => {
     })
     const { data: { user } } = await verifyJwt(req.headers.get('Authorization'))
     if (!user) return json({ error: 'unauthenticated' }, 401)
+
+    const rl = await checkRateLimit(`send-client-invitation:user:${user.id}`, 20, 3600)
+    if (!rl.allowed) return json({ error: 'Too many requests' }, 429)
 
     const parsed = Body.safeParse(await req.json().catch(() => ({})))
     if (!parsed.success) {

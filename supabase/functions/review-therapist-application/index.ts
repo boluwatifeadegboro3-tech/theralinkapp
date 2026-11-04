@@ -1,6 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { verifyJwt } from '../_shared/auth.ts';
+import { checkRateLimit } from '../_shared/rate-limit.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -27,6 +28,9 @@ Deno.serve(async (req) => {
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const { data: isAdmin } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' });
     if (!isAdmin) return json({ error: 'Not authorised' }, 403);
+
+    const rl = await checkRateLimit(`review-therapist-application:user:${user.id}`, 30, 3600);
+    if (!rl.allowed) return json({ error: 'Too many requests' }, 429);
 
     const body = await req.json().catch(() => ({}));
     const id = typeof body?.applicationId === 'string' ? body.applicationId : '';

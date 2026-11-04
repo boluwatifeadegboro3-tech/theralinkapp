@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
 
 const resendApiKey = Deno.env.get("RESEND_API_KEY");
 
@@ -211,6 +212,13 @@ const handler = async (req: Request): Promise<Response> => {
       if (!roleRow) {
         return new Response(JSON.stringify({ error: "Forbidden" }), {
           status: 403, headers: { "Content-Type": "application/json", ...corsHeaders },
+        });
+      }
+
+      const rl = await checkRateLimit(`send-credential-notification:user:${userId}`, 20, 3600);
+      if (!rl.allowed) {
+        return new Response(JSON.stringify({ error: "Too many requests" }), {
+          status: 429, headers: { "Content-Type": "application/json", ...corsHeaders },
         });
       }
     }

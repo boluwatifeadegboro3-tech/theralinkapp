@@ -1,10 +1,12 @@
 
-import { verifyJwt } from "../_shared/auth.ts";// suggest-focus-areas — keyword + signal scorer for Focus Areas suggestions.
+import { verifyJwt } from "../_shared/auth.ts";
+// suggest-focus-areas — keyword + signal scorer for Focus Areas suggestions.
 // No LLM. Reads check_ins (feeling_tags, reflection_text) + profiles.onboarding_goals
 // and matches them against a small keyword index over the taxonomy.
 // Returns up to 5 suggestions with a one-line "why".
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -116,6 +118,14 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const rl = await checkRateLimit(`suggest-focus-areas:user:${userId}`, 30, 60);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfter) },
       });
     }
 
