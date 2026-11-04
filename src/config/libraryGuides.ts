@@ -180,3 +180,24 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
 ];
+
+/**
+ * Reverse of each guide's own tryIt link: given an AllToolsHub tool id
+ * (useToolSections.tsx's ToolDef.id), finds the one guide, if any, whose
+ * "try it" points back at that same tool -- so opening a Toolkit exercise
+ * can link forward to the Library guide behind it, not just the other way
+ * around. Derived from tryIt.to rather than duplicated as a second map, so
+ * the two links can never point at different things.
+ */
+const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
+for (const guide of LIBRARY_GUIDES) {
+  const match = guide.tryIt?.to.match(/[?&]tool=([a-z-]+)/);
+  if (match) TOOL_ID_TO_GUIDE.set(match[1], guide);
+}
+// TIPP's guide links to the standalone /tools/tipp route rather than
+// AllToolsHub's ?tool= query form, so it doesn't match the pattern above.
+TOOL_ID_TO_GUIDE.set('tipp', LIBRARY_GUIDES.find((g) => g.id === 'big-emotions')!);
+
+export function findGuideForTool(toolId: string): LibraryGuide | undefined {
+  return TOOL_ID_TO_GUIDE.get(toolId);
+}
