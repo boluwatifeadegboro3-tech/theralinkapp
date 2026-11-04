@@ -1,6 +1,7 @@
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { findOwnedCustomerByEmail } from "../_shared/stripe-customer.ts";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
@@ -70,6 +71,14 @@ serve(async (req) => {
     const userEmail = claimsData.claims.email as string | undefined;
     if (!userId || !userEmail) throw new Error("User not authenticated or email not available");
     logStep("User authenticated via claims", { userId, email: userEmail });
+
+    const rl = await checkRateLimit(`check-therapist-subscription:user:${userId}`, 10, 60);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfter) },
+      });
+    }
 
     // Service role client for DB operations
     const supabaseClient = createClient(

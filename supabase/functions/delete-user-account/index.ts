@@ -1,6 +1,7 @@
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { verifyJwt } from "../_shared/auth.ts";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -27,6 +28,14 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const rl = await checkRateLimit(`delete-user-account:user:${caller.id}`, 5, 60);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfter) },
       });
     }
 

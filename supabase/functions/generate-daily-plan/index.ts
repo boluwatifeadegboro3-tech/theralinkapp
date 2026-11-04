@@ -1,8 +1,10 @@
 
-import { verifyJwt } from "../_shared/auth.ts";// Generates a personalized daily focus for the signed-in user.
+import { verifyJwt } from "../_shared/auth.ts";
+// Generates a personalized daily focus for the signed-in user.
 // Deterministic journey selection with per-phase variant rotation so the
 // same journey produces different steps day-to-day.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -281,6 +283,14 @@ Deno.serve(async (req) => {
     if (userErr || !userData.user) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
     const userId = userData.user.id;
+
+    const rl = await checkRateLimit(`generate-daily-plan:user:${userId}`, 20, 60);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfter) },
+      });
+    }
+
     const today = new Date().toISOString().slice(0, 10);
 
     const { data: existing } = await supabase

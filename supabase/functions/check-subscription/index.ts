@@ -3,6 +3,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { verifyJwt } from "../_shared/auth.ts";
 import { resolveStripeCustomerId } from "../_shared/stripe-customer.ts";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -76,6 +77,14 @@ serve(async (req) => {
     }
     if (!user.email) throw new Error("User email not available");
     logStep("User authenticated", { userId: user.id, email: user.email });
+
+    const rl = await checkRateLimit(`check-subscription:user:${user.id}`, 10, 60);
+    if (!rl.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfter) },
+      });
+    }
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     const customerId = await resolveStripeCustomerId(supabaseClient, stripe, user.id, user.email);

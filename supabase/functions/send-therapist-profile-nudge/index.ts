@@ -2,6 +2,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { verifyJwt } from '../_shared/auth.ts'
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
+import { checkRateLimit } from '../_shared/rate-limit.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -25,6 +26,9 @@ Deno.serve(async (req) => {
       const { data: isAdmin } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' })
       if (!isAdmin) return json({ error: 'Forbidden' }, 403)
       callerEmail = user.email ?? null
+
+      const rl = await checkRateLimit(`send-therapist-profile-nudge:user:${user.id}`, 10, 3600)
+      if (!rl.allowed) return json({ error: 'Too many requests' }, 429)
     }
 
     const body = await req.json().catch(() => ({}))
