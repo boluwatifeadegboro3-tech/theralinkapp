@@ -6,6 +6,8 @@ import { consumePendingInvite } from '@/lib/invitation';
 import { channelId } from '@/lib/realtime';
 import { toast as sonnerToast } from 'sonner';
 import { MfaGate } from '@/components/auth/MfaGate';
+import { SuspendedGate } from '@/components/auth/SuspendedGate';
+import { isAccountLocked } from '@/lib/accountModeration';
 
 
 interface Profile {
@@ -21,6 +23,12 @@ interface Profile {
   created_at: string;
   referral_code: string | null;
   organization_id: string | null;
+  // Set by admin_set_user_moderation (account-level ban/suspend, distinct
+  // from circle-level moderation). Already present on every row this
+  // select('*') fetches -- just not previously acted on anywhere.
+  is_banned: boolean;
+  suspended_until: string | null;
+  moderation_reason: string | null;
 }
 
 interface AuthContextType {
@@ -476,7 +484,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signOut,
       refreshProfile,
     }}>
-      {user && mfaOwedFactor ? (
+      {user && profile && isAccountLocked(profile) ? (
+        <SuspendedGate
+          isBanned={profile.is_banned}
+          reason={profile.moderation_reason}
+          suspendedUntil={profile.suspended_until}
+          onSignOut={() => void signOut()}
+        />
+      ) : user && mfaOwedFactor ? (
         <MfaGate
           onVerify={async (code) => {
             const res = await verifyMfa(mfaOwedFactor, code);
