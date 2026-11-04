@@ -105,12 +105,18 @@ serve(async (req) => {
       return json({ skipped: "insufficient signal" });
     }
 
-    // Build compact context
-    const moodAvg = checkins.length
-      ? Math.round((checkins.reduce((s, c) => s + (c.mood_int ?? 0), 0) / checkins.length) * 10) / 10
+    // Build compact context. A Moment reflection (check_ins.entry_type ===
+    // 'moment') routinely has no mood/stress recorded -- average over
+    // entries that have one, not over every entry with a missing value
+    // coerced to 0, which would otherwise skew these numbers (and the AI
+    // "discoveries" generated from them) down every time one is mixed in.
+    const moodValues = checkins.map((c) => c.mood_int).filter((v): v is number => typeof v === 'number');
+    const stressValues = checkins.map((c) => c.stress_int).filter((v): v is number => typeof v === 'number');
+    const moodAvg = moodValues.length
+      ? Math.round((moodValues.reduce((s, v) => s + v, 0) / moodValues.length) * 10) / 10
       : null;
-    const stressAvg = checkins.length
-      ? Math.round((checkins.reduce((s, c) => s + (c.stress_int ?? 0), 0) / checkins.length) * 10) / 10
+    const stressAvg = stressValues.length
+      ? Math.round((stressValues.reduce((s, v) => s + v, 0) / stressValues.length) * 10) / 10
       : null;
     const tagCounts: Record<string, number> = {};
     for (const c of checkins) for (const t of (c.feeling_tags ?? [])) {

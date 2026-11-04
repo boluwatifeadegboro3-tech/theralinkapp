@@ -169,7 +169,7 @@ Deno.serve(async (req) => {
     } else {
       const [profileRes, checkInsRes, reflectionsRes, momentsRes, toolsRes, assessmentsRes, riskRes, safeRes] = await Promise.all([
         supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns, energy_level, intensity_level, country, timezone').eq('id', effectiveClientId).maybeSingle(),
-        supabase.from('check_ins').select('mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
+        supabase.from('check_ins').select('entry_type, moment_type, trigger_text, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
         supabase.from('reflections').select('title, q1, a1, q2, a2, created_at').eq('user_id', effectiveClientId).eq('shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(40),
         supabase.from('captured_moments').select('kind, text, audio_transcript, source, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(50),
         supabase.from('user_tool_entries').select('tool_type, entry_data, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(60),
@@ -194,10 +194,17 @@ Deno.serve(async (req) => {
     const sinceLastSession = lastCompletedSession?.scheduled_for || relationship.connected_at || since;
 
     const recentCheckIns = checkIns.filter((c) => new Date(c.created_at) >= new Date(sinceLastSession));
-    const moodValues = checkIns.map((c) => Number(c.mood_int)).filter(Number.isFinite);
-    const stressValues = checkIns.map((c) => Number(c.stress_int)).filter(Number.isFinite);
-    const sleepValues = checkIns.map((c) => Number(c.sleep_quality_int)).filter(Number.isFinite);
-    const energyValues = checkIns.map((c) => Number(c.energy_level_int)).filter(Number.isFinite);
+    // A shared Moment reflection (entry_type === 'moment') routinely has no
+    // mood/stress/sleep/energy recorded, unlike an ordinary check-in. Filter
+    // out the missing value itself, not Number(null) === 0 -- that would
+    // silently count a Moment with no mood as a worst-possible mood of 0
+    // and drag every average down (THERALINK_MASTER_ROADMAP.md Phase 4:
+    // "unified data structure doesn't break therapist workflows").
+    const numeric = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+    const moodValues = checkIns.map((c) => c.mood_int).filter(numeric);
+    const stressValues = checkIns.map((c) => c.stress_int).filter(numeric);
+    const sleepValues = checkIns.map((c) => c.sleep_quality_int).filter(numeric);
+    const energyValues = checkIns.map((c) => c.energy_level_int).filter(numeric);
     const allTags = checkIns.flatMap((c) => humanList([...(c.feeling_tags || []), ...(c.mood_words || [])]));
     const tagCounts = allTags.reduce((acc: Record<string, number>, tag) => {
       acc[tag] = (acc[tag] || 0) + 1;
@@ -229,7 +236,21 @@ Deno.serve(async (req) => {
     })).slice(-30);
 
     const clinicalTimeline = [
-      ...recentCheckIns.map((c) => ({ date: c.created_at, event: `Check-in: mood ${c.mood_int}/10, stress ${c.stress_int}/10${c.sleep_quality_int ? `, sleep ${c.sleep_quality_int}/5` : ''}${c.energy_level_int ? `, energy ${c.energy_level_int}/5` : ''}. ${compactText(c.one_sentence || c.reflection_text || c.free_text, 160)}` })),
+      // A Moment flow (entry_type === 'moment') is labelled by which one it
+      // was rather than as a generic "Check-in", and only states a mood/
+      // stress number when one was actually recorded -- most Moment rows
+      // don't set these fields at all.
+      ...recentCheckIns.map((c) => {
+        const label = c.entry_type === 'moment' ? `Moment (${human(c.moment_type || 'unspecified')})` : 'Check-in';
+        const stats = [
+          typeof c.mood_int === 'number' ? `mood ${c.mood_int}/10` : null,
+          typeof c.stress_int === 'number' ? `stress ${c.stress_int}/10` : null,
+          c.sleep_quality_int ? `sleep ${c.sleep_quality_int}/5` : null,
+          c.energy_level_int ? `energy ${c.energy_level_int}/5` : null,
+        ].filter(Boolean).join(', ');
+        const text = compactText(c.trigger_text || c.one_sentence || c.reflection_text || c.free_text, 160);
+        return { date: c.created_at, event: `${label}${stats ? `: ${stats}` : ''}${text ? `. ${text}` : ''}` };
+      }),
       ...journalEntries.filter((j) => new Date(j.date) >= new Date(sinceLastSession)).map((j) => ({ date: j.date, event: `${j.source}: ${j.text}` })),
       ...toolEntries.filter((t) => new Date(t.date) >= new Date(sinceLastSession)).map((t) => ({ date: t.date, event: `Used ${t.tool}. ${t.data}` })),
       ...assignments.filter((a: any) => new Date(a.created_at) >= new Date(sinceLastSession)).map((a: any) => ({ date: a.created_at, event: `Assignment ${human(a.status)}: ${a.title}` })),

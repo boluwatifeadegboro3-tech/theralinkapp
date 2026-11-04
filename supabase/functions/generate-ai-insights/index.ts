@@ -11,8 +11,11 @@ const corsHeaders = {
 
 interface CheckIn {
   id: string;
-  mood_int: number;
-  stress_int: number;
+  // Nullable -- a shared/own Moment reflection (check_ins.entry_type ===
+  // 'moment') routinely has no mood or stress recorded, unlike an ordinary
+  // check-in.
+  mood_int: number | null;
+  stress_int: number | null;
   created_at: string;
   feeling_tags?: string[] | null;
   reflection_text?: string | null;
@@ -768,9 +771,15 @@ function analyzePatterns(checkIns: CheckIn[], dayNames: string[]) {
     return { insufficient: true };
   }
 
+  // A Moment reflection (check_ins.entry_type === 'moment') routinely has no
+  // mood recorded, unlike an ordinary check-in -- every mood-based stat
+  // below is computed over entries that actually have one, not over every
+  // entry with a missing value silently coerced to 0.
+  const moodCheckIns = checkIns.filter((c): c is CheckIn & { mood_int: number } => typeof c.mood_int === 'number');
+
   const dayMoods: Record<number, number[]> = {};
 
-  checkIns.forEach(c => {
+  moodCheckIns.forEach(c => {
     const day = new Date(c.created_at).getDay();
     if (!dayMoods[day]) dayMoods[day] = [];
     dayMoods[day].push(c.mood_int);
@@ -795,8 +804,8 @@ function analyzePatterns(checkIns: CheckIn[], dayNames: string[]) {
   });
 
   // Calculate mood trend (last 7 days vs previous 7 days)
-  const recentCheckIns = checkIns.slice(0, Math.min(7, checkIns.length));
-  const olderCheckIns = checkIns.slice(7, Math.min(14, checkIns.length));
+  const recentCheckIns = moodCheckIns.slice(0, Math.min(7, moodCheckIns.length));
+  const olderCheckIns = moodCheckIns.slice(7, Math.min(14, moodCheckIns.length));
   
   const recentAvg = recentCheckIns.length > 0 
     ? recentCheckIns.reduce((a, c) => a + c.mood_int, 0) / recentCheckIns.length 
@@ -832,8 +841,9 @@ function analyzePatterns(checkIns: CheckIn[], dayNames: string[]) {
     .map(([tag]) => tag);
 
   // Calculate averages
-  const avgMood = checkIns.reduce((a, c) => a + c.mood_int, 0) / checkIns.length;
-  const avgStress = checkIns.reduce((a, c) => a + c.stress_int, 0) / checkIns.length;
+  const stressCheckIns = checkIns.filter((c): c is CheckIn & { stress_int: number } => typeof c.stress_int === 'number');
+  const avgMood = moodCheckIns.length > 0 ? moodCheckIns.reduce((a, c) => a + c.mood_int, 0) / moodCheckIns.length : null;
+  const avgStress = stressCheckIns.length > 0 ? stressCheckIns.reduce((a, c) => a + c.stress_int, 0) / stressCheckIns.length : null;
 
   // Check-in streak
   const streak = calculateStreak(checkIns);
@@ -918,8 +928,14 @@ async function fetchCohortData(supabase: any, goals: string[], userId: string) {
       return null;
     }
 
-    // Calculate average mood for cohort (aggregate only)
-    const cohortAvgMood = cohortCheckIns.reduce((a: number, c: any) => a + c.mood_int, 0) / cohortCheckIns.length;
+    // Calculate average mood for cohort (aggregate only). A shared Moment
+    // reflection routinely has no mood recorded -- average over entries
+    // that have one, not over every entry with a missing value coerced to
+    // 0.
+    const cohortMoodValues = cohortCheckIns.map((c: any) => c.mood_int).filter((v: unknown): v is number => typeof v === 'number');
+    const cohortAvgMood = cohortMoodValues.length > 0
+      ? cohortMoodValues.reduce((a: number, v: number) => a + v, 0) / cohortMoodValues.length
+      : null;
 
     // Get popular tracks among cohort (aggregate only)
     const { data: cohortTracks } = await supabase

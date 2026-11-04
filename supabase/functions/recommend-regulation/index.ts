@@ -99,9 +99,16 @@ serve(async (req) => {
     let contextInfo = "";
     if (checkIns && checkIns.length > 0) {
       const latest = checkIns[0];
-      contextInfo = `Recent emotional state: Mood ${latest.mood_int}/10, Stress ${latest.stress_int}/10`;
+      // The most recent row can be a Moment reflection with no mood/stress
+      // recorded, unlike an ordinary check-in -- state each only when it
+      // was actually recorded, rather than render the literal text "null".
+      const stats = [
+        typeof latest.mood_int === 'number' ? `Mood ${latest.mood_int}/10` : null,
+        typeof latest.stress_int === 'number' ? `Stress ${latest.stress_int}/10` : null,
+      ].filter(Boolean).join(', ');
+      contextInfo = stats ? `Recent emotional state: ${stats}` : '';
       if (latest.feeling_tags && latest.feeling_tags.length > 0) {
-        contextInfo += `, feeling ${latest.feeling_tags.join(', ')}`;
+        contextInfo += contextInfo ? `, feeling ${latest.feeling_tags.join(', ')}` : `Recent feelings: ${latest.feeling_tags.join(', ')}`;
       }
     }
 
