@@ -4,6 +4,13 @@
     "allExercises": "Alle Übungen",
     "fromYourTherapist": "Von deinem Therapeuten",
     "savedExercises": "Gespeicherte Übungen",
+    "feedback": {
+      "question": "War das hilfreich?",
+      "yes": "Ja",
+      "somewhat": "Etwas",
+      "no": "Nein",
+      "thanks": "Danke für dein Feedback."
+    },
     "evidenceBasedSubtitle": "Evidenzbasierte Übungen für die Zeit zwischen den Sitzungen",
     "sections": {
       "thinking": {

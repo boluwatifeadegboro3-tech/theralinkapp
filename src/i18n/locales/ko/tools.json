@@ -4,6 +4,13 @@
     "allExercises": "모든 연습",
     "fromYourTherapist": "치료사가 추천한 항목",
     "savedExercises": "저장된 연습",
+    "feedback": {
+      "question": "도움이 되었나요?",
+      "yes": "네",
+      "somewhat": "조금",
+      "no": "아니요",
+      "thanks": "알려주셔서 감사합니다."
+    },
     "evidenceBasedSubtitle": "세션 사이에 활용하는 근거 기반 연습들입니다",
     "sections": {
       "thinking": {

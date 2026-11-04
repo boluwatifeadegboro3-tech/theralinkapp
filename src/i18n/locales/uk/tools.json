@@ -4,6 +4,13 @@
     "allExercises": "Усі вправи",
     "fromYourTherapist": "Від твого терапевта",
     "savedExercises": "Збережені вправи",
+    "feedback": {
+      "question": "Це було корисно?",
+      "yes": "Так",
+      "somewhat": "Частково",
+      "no": "Ні",
+      "thanks": "Дякуємо, що повідомили."
+    },
     "evidenceBasedSubtitle": "Науково обґрунтовані вправи для використання між сесіями",
     "sections": {
       "thinking": {

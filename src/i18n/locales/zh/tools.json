@@ -4,6 +4,13 @@
     "allExercises": "所有练习",
     "fromYourTherapist": "来自你的治疗师",
     "savedExercises": "已保存的练习",
+    "feedback": {
+      "question": "这对你有帮助吗?",
+      "yes": "有帮助",
+      "somewhat": "有一点",
+      "no": "没有帮助",
+      "thanks": "感谢你的反馈。"
+    },
     "evidenceBasedSubtitle": "基于循证的练习，供两次咨询之间使用",
     "sections": {
       "thinking": {

@@ -4,6 +4,13 @@
     "allExercises": "แบบฝึกหัดทั้งหมด",
     "fromYourTherapist": "จากนักบำบัดของคุณ",
     "savedExercises": "แบบฝึกหัดที่บันทึกไว้",
+    "feedback": {
+      "question": "สิ่งนี้ช่วยได้ไหม?",
+      "yes": "ใช่",
+      "somewhat": "ช่วยได้บ้าง",
+      "no": "ไม่",
+      "thanks": "ขอบคุณที่แจ้งให้เราทราบ"
+    },
     "evidenceBasedSubtitle": "แบบฝึกหัดที่อิงหลักฐานเชิงประจักษ์ ใช้ระหว่างเซสชัน",
     "sections": {
       "thinking": {

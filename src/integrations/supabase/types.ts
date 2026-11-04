@@ -2428,24 +2428,27 @@ export type Database = {
           capacity_level: string | null
           created_at: string | null
           id: string
-          module_id: string
+          module_id: string | null
           response: string
+          tool_type: string | null
           user_id: string
         }
         Insert: {
           capacity_level?: string | null
           created_at?: string | null
           id?: string
-          module_id: string
+          module_id?: string | null
           response: string
+          tool_type?: string | null
           user_id: string
         }
         Update: {
           capacity_level?: string | null
           created_at?: string | null
           id?: string
-          module_id?: string
+          module_id?: string | null
           response?: string
+          tool_type?: string | null
           user_id?: string
         }
         Relationships: [

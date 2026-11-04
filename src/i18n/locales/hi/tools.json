@@ -4,6 +4,13 @@
     "allExercises": "सभी अभ्यास",
     "fromYourTherapist": "आपके थेरेपिस्ट की ओर से",
     "savedExercises": "सहेजे गए अभ्यास",
+    "feedback": {
+      "question": "क्या इससे मदद मिली?",
+      "yes": "हाँ",
+      "somewhat": "कुछ हद तक",
+      "no": "नहीं",
+      "thanks": "हमें बताने के लिए धन्यवाद।"
+    },
     "evidenceBasedSubtitle": "सत्रों के बीच उपयोग किए जाने वाले साक्ष्य-आधारित अभ्यास",
     "sections": {
       "thinking": {

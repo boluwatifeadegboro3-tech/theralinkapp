@@ -5,6 +5,13 @@
     "fromYourTherapist": "From your therapist",
     "savedExercises": "Saved exercises",
     "evidenceBasedSubtitle": "Evidence-based exercises used between sessions",
+    "feedback": {
+      "question": "Was this helpful?",
+      "yes": "Yes",
+      "somewhat": "Somewhat",
+      "no": "No",
+      "thanks": "Thanks for letting us know."
+    },
     "sections": {
       "thinking": {
         "label": "Thinking",

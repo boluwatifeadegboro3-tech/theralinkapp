@@ -4,6 +4,13 @@
     "allExercises": "Alle oefeningen",
     "fromYourTherapist": "Van je therapeut",
     "savedExercises": "Opgeslagen oefeningen",
+    "feedback": {
+      "question": "Heeft dit geholpen?",
+      "yes": "Ja",
+      "somewhat": "Een beetje",
+      "no": "Nee",
+      "thanks": "Bedankt voor je reactie."
+    },
     "evidenceBasedSubtitle": "Evidence-based oefeningen om tussen sessies te gebruiken",
     "sections": {
       "thinking": {

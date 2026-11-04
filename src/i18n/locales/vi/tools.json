@@ -4,6 +4,13 @@
     "allExercises": "Tất cả bài tập",
     "fromYourTherapist": "Từ nhà trị liệu của bạn",
     "savedExercises": "Bài tập đã lưu",
+    "feedback": {
+      "question": "Điều này có giúp được gì không?",
+      "yes": "Có",
+      "somewhat": "Một chút",
+      "no": "Không",
+      "thanks": "Cảm ơn bạn đã cho chúng tôi biết."
+    },
     "evidenceBasedSubtitle": "Các bài tập dựa trên bằng chứng, sử dụng giữa các buổi trị liệu",
     "sections": {
       "thinking": {

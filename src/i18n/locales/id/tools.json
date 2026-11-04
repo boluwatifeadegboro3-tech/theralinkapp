@@ -4,6 +4,13 @@
     "allExercises": "Semua latihan",
     "fromYourTherapist": "Dari terapis Anda",
     "savedExercises": "Latihan tersimpan",
+    "feedback": {
+      "question": "Apakah ini membantu?",
+      "yes": "Ya",
+      "somewhat": "Agak",
+      "no": "Tidak",
+      "thanks": "Terima kasih telah memberi tahu kami."
+    },
     "evidenceBasedSubtitle": "Latihan berbasis bukti yang digunakan di antara sesi",
     "sections": {
       "thinking": {

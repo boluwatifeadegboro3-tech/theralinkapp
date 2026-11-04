@@ -4,6 +4,13 @@
     "allExercises": "Wszystkie ćwiczenia",
     "fromYourTherapist": "Od Twojego terapeuty",
     "savedExercises": "Zapisane ćwiczenia",
+    "feedback": {
+      "question": "Czy to pomogło?",
+      "yes": "Tak",
+      "somewhat": "Trochę",
+      "no": "Nie",
+      "thanks": "Dziękujemy za informację."
+    },
     "evidenceBasedSubtitle": "Ćwiczenia oparte na dowodach, wykonywane między sesjami",
     "sections": {
       "thinking": {

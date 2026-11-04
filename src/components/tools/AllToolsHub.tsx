@@ -11,6 +11,7 @@ import { useNeedGroups, type ToolDef } from './useToolSections';
 import { assignmentRoute } from '@/lib/assignmentRoutes';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
+import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -191,6 +192,11 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     });
   };
 
+  const submitToolFeedback = (toolId: string, response: FeedbackResponse) => {
+    if (!user) return;
+    supabase.from('module_feedback').insert({ user_id: user.id, tool_type: toolId, response });
+  };
+
   // Deep link straight into a tool: /tools?tool=behaviour-log
   const requestedTool = searchParams.get('tool');
   useEffect(() => {
@@ -284,6 +290,9 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
             onToggle={(isBookmarked) => setToolBookmarked(activeTool.id, isBookmarked)}
             variant="button"
           />
+        </div>
+        <div key={activeTool.id} className="rounded-xl border border-border/60 bg-muted/20 px-4 py-3">
+          <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} />
         </div>
         <section aria-label={t('guide.aria', { defaultValue: 'How to use this exercise' })} className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
           <p className="font-medium text-foreground">{t('guide.what', { defaultValue: 'What this is' })}</p>

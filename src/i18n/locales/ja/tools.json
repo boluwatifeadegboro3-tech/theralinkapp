@@ -4,6 +4,13 @@
     "allExercises": "すべてのエクササイズ",
     "fromYourTherapist": "セラピストからのおすすめ",
     "savedExercises": "保存した練習",
+    "feedback": {
+      "question": "役に立ちましたか?",
+      "yes": "はい",
+      "somewhat": "少し",
+      "no": "いいえ",
+      "thanks": "お知らせいただきありがとうございます。"
+    },
     "evidenceBasedSubtitle": "セッションの合間に取り組む、科学的根拠に基づいたエクササイズです",
     "sections": {
       "thinking": {
