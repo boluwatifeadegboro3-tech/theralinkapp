@@ -6204,6 +6204,50 @@ export type Database = {
         }
         Relationships: []
       }
+      user_memory_fact_history: {
+        Row: {
+          certainty: string | null
+          detail: string | null
+          fact_id: string
+          id: string
+          meta: Json
+          recorded_at: string
+          source_id: string | null
+          source_type: string | null
+          user_id: string
+        }
+        Insert: {
+          certainty?: string | null
+          detail?: string | null
+          fact_id: string
+          id?: string
+          meta?: Json
+          recorded_at?: string
+          source_id?: string | null
+          source_type?: string | null
+          user_id: string
+        }
+        Update: {
+          certainty?: string | null
+          detail?: string | null
+          fact_id?: string
+          id?: string
+          meta?: Json
+          recorded_at?: string
+          source_id?: string | null
+          source_type?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_memory_fact_history_fact_id_fkey"
+            columns: ["fact_id"]
+            isOneToOne: false
+            referencedRelation: "user_memory_facts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_memory_facts: {
         Row: {
           certainty: string
@@ -6218,7 +6262,9 @@ export type Database = {
           last_seen_at: string
           mention_count: number
           meta: Json
+          related_fact_id: string | null
           scope: string
+          situation_id: string | null
           source_id: string | null
           source_type: string | null
           subject: string
@@ -6240,7 +6286,9 @@ export type Database = {
           last_seen_at?: string
           mention_count?: number
           meta?: Json
+          related_fact_id?: string | null
           scope?: string
+          situation_id?: string | null
           source_id?: string | null
           source_type?: string | null
           subject: string
@@ -6262,7 +6310,9 @@ export type Database = {
           last_seen_at?: string
           mention_count?: number
           meta?: Json
+          related_fact_id?: string | null
           scope?: string
+          situation_id?: string | null
           source_id?: string | null
           source_type?: string | null
           subject?: string
@@ -6271,7 +6321,15 @@ export type Database = {
           user_id?: string
           user_pinned?: boolean
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "user_memory_facts_related_fact_id_fkey"
+            columns: ["related_fact_id"]
+            isOneToOne: false
+            referencedRelation: "user_memory_facts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_memory_items: {
         Row: {
@@ -6366,6 +6424,7 @@ export type Database = {
           ai_memory_enabled: boolean
           ai_personalization_enabled: boolean
           ai_therapist_sharing_enabled: boolean
+          ai_toolkit_sharing_enabled: boolean
           checkin_reminder_enabled: boolean | null
           checkin_reminder_time: string | null
           created_at: string | null
@@ -6396,6 +6455,7 @@ export type Database = {
           ai_memory_enabled?: boolean
           ai_personalization_enabled?: boolean
           ai_therapist_sharing_enabled?: boolean
+          ai_toolkit_sharing_enabled?: boolean
           checkin_reminder_enabled?: boolean | null
           checkin_reminder_time?: string | null
           created_at?: string | null
@@ -6426,6 +6486,7 @@ export type Database = {
           ai_memory_enabled?: boolean
           ai_personalization_enabled?: boolean
           ai_therapist_sharing_enabled?: boolean
+          ai_toolkit_sharing_enabled?: boolean
           checkin_reminder_enabled?: boolean | null
           checkin_reminder_time?: string | null
           created_at?: string | null
@@ -6477,6 +6538,7 @@ export type Database = {
           dismissed_at: string | null
           entry_data: Json
           id: string
+          is_shared_with_therapist: boolean
           tool_type: string
           updated_at: string | null
           user_id: string
@@ -6487,6 +6549,7 @@ export type Database = {
           dismissed_at?: string | null
           entry_data?: Json
           id?: string
+          is_shared_with_therapist?: boolean
           tool_type: string
           updated_at?: string | null
           user_id: string
@@ -6497,6 +6560,7 @@ export type Database = {
           dismissed_at?: string | null
           entry_data?: Json
           id?: string
+          is_shared_with_therapist?: boolean
           tool_type?: string
           updated_at?: string | null
           user_id?: string

@@ -127,6 +127,41 @@
       "when": 1793706372552,
       "tag": "0017_org_department_wellbeing",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793844416374,
+      "tag": "0018_memory_fact_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793844430411,
+      "tag": "0019_memory_fact_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1793844457517,
+      "tag": "0020_memory_fact_situation_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1793844480517,
+      "tag": "0021_therapist_sharing_consent_and_founder_rbac",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1793844518397,
+      "tag": "0022_user_tool_entries_hot_path_index",
+      "breakpoints": true
     }
   ]
 }
