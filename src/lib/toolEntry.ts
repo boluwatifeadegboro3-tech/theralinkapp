@@ -1,3 +1,4 @@
+import type { Json } from "@/integrations/supabase/types";
 import { supabase } from "@/integrations/supabase/client";
 
 /**
@@ -45,7 +46,7 @@ async function getToolkitSharingPref(userId: string): Promise<boolean> {
 export interface SaveToolEntryParams {
   userId: string;
   toolType: string;
-  entryData: Record<string, unknown>;
+  entryData: object;
   /** Pass to mark the entry done at save time (see Toolkit completion
    * tracking). Omit for an in-progress / partial save. */
   completedAt?: string;
@@ -58,7 +59,7 @@ export async function saveToolEntry({ userId, toolType, entryData, completedAt }
   return supabase.from("user_tool_entries").insert({
     user_id: userId,
     tool_type: toolType,
-    entry_data: entryData,
+    entry_data: entryData as Json,
     is_shared_with_therapist: isSharedWithTherapist,
     ...(completedAt ? { completed_at: completedAt } : {}),
   });

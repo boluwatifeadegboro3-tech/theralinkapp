@@ -58,7 +58,7 @@ export function BookmarkButton({
           .insert({
             user_id: user.id,
             [column]: value,
-          });
+          } as { user_id: string; module_id?: string; tool_type?: string });
 
         onToggle(true);
         toast({
