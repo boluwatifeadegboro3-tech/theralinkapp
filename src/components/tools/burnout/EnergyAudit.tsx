@@ -156,10 +156,11 @@ export function EnergyAudit() {
               <Minus className="w-4 h-4 text-red-500" />
               Energy Drains ({drains.length})
             </h4>
-            <Button 
-              size="sm" 
+            <Button
+              size="sm"
               variant="ghost"
               onClick={() => setAddingType(addingType === 'drain' ? null : 'drain')}
+              aria-label={t('energyAudit.addDrainAriaLabel', 'Add energy drain')}
             >
               <Plus className="w-4 h-4" />
             </Button>
@@ -221,10 +222,11 @@ export function EnergyAudit() {
               <Plus className="w-4 h-4 text-green-500" />
               Energy Gains ({gains.length})
             </h4>
-            <Button 
-              size="sm" 
+            <Button
+              size="sm"
               variant="ghost"
               onClick={() => setAddingType(addingType === 'gain' ? null : 'gain')}
+              aria-label={t('energyAudit.addGainAriaLabel', 'Add energy gain')}
             >
               <Plus className="w-4 h-4" />
             </Button>

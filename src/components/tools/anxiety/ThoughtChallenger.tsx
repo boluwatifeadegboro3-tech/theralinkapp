@@ -209,6 +209,7 @@ export function ThoughtChallenger() {
                 min={1}
                 max={10}
                 step={1}
+                aria-label={t('thoughtChallenger.intensityLabel')}
               />
             </div>
           </div>
@@ -261,6 +262,7 @@ export function ThoughtChallenger() {
                 min={1}
                 max={10}
                 step={1}
+                aria-label={t('thoughtChallenger.feelNowLabel')}
               />
               {emotionIntensity[0] > newEmotionIntensity[0] && (
                 <p className="text-sm text-emerald-600">

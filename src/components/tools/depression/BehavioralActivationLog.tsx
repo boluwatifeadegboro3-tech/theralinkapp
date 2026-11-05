@@ -283,6 +283,7 @@ export function BehavioralActivationLog() {
                     max={10}
                     step={1}
                     onValueChange={([v]) => setPleasure(v)}
+                    aria-label={t('behavioralActivation.pleasureRating')}
                   />
                   <p className="text-xs text-muted-foreground mt-1">{t('behavioralActivation.pleasureHint')}</p>
                 </div>
@@ -298,6 +299,7 @@ export function BehavioralActivationLog() {
                     max={10}
                     step={1}
                     onValueChange={([v]) => setMastery(v)}
+                    aria-label={t('behavioralActivation.masteryRating')}
                   />
                   <p className="text-xs text-muted-foreground mt-1">{t('behavioralActivation.masteryHint')}</p>
                 </div>

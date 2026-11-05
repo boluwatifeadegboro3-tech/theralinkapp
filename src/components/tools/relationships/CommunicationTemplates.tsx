@@ -174,6 +174,7 @@ export function CommunicationTemplates() {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label={t('communicationTemplates.closeTemplate', 'Close template')}
                   onClick={() => setSelectedTemplate(null)}
                 >
                   <X className="w-4 h-4" />

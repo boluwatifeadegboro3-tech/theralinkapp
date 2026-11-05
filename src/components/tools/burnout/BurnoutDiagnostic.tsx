@@ -396,7 +396,11 @@ export function BurnoutDiagnostic() {
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Progress bar */}
-        <Progress value={((step + 1) / QUESTIONS.length) * 100} className="h-1" />
+        <Progress
+          value={((step + 1) / QUESTIONS.length) * 100}
+          className="h-1"
+          aria-label={t('burnoutDiagnostic.questionProgress', 'Question {{current}} of {{total}}', { current: step + 1, total: QUESTIONS.length })}
+        />
 
         <AnimatePresence mode="wait">
           <motion.div

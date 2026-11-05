@@ -162,7 +162,7 @@ export function HabitTracker() {
               onKeyDown={e => e.key === 'Enter' && addHabit()}
               className="text-sm"
             />
-            <Button size="sm" onClick={addHabit} disabled={!newHabit.trim()}>
+            <Button size="sm" onClick={addHabit} disabled={!newHabit.trim()} aria-label={t('habitTracker.addHabitAriaLabel', 'Add habit')}>
               <Plus className="h-4 w-4" />
             </Button>
           </div>
@@ -190,7 +190,11 @@ export function HabitTracker() {
                       <td className="py-2 pr-2">
                         <div className="flex items-center justify-between gap-1">
                           <span className="text-sm text-foreground truncate">{habit.name}</span>
-                          <button onClick={() => removeHabit(habit.id)} className="text-muted-foreground hover:text-destructive shrink-0">
+                          <button
+                            onClick={() => removeHabit(habit.id)}
+                            className="text-muted-foreground hover:text-destructive shrink-0"
+                            aria-label={t('habitTracker.removeHabitAriaLabel', 'Remove {{name}}', { name: habit.name })}
+                          >
                             <X className="h-3 w-3" />
                           </button>
                         </div>
@@ -202,6 +206,8 @@ export function HabitTracker() {
                             <button
                               onClick={() => toggleEntry(habit.id, d)}
                               className={`w-7 h-7 rounded-md border transition-all ${done ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 hover:border-primary/30'}`}
+                              aria-pressed={done}
+                              aria-label={t('habitTracker.toggleDayAriaLabel', '{{habit}} on {{day}}', { habit: habit.name, day: format(d, 'EEEE') })}
                             >
                               {done && <Check className="h-3.5 w-3.5 mx-auto" />}
                             </button>

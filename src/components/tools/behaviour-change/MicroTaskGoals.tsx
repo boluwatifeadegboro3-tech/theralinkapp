@@ -144,7 +144,7 @@ export function MicroTaskGoals() {
               onKeyDown={e => e.key === 'Enter' && addGoal()}
               className="text-sm"
             />
-            <Button size="sm" onClick={addGoal} disabled={!newGoal.trim()}>
+            <Button size="sm" onClick={addGoal} disabled={!newGoal.trim()} aria-label={t('microTaskGoals.addGoalAriaLabel', 'Add goal')}>
               <Plus className="h-4 w-4" />
             </Button>
           </div>
@@ -167,12 +167,16 @@ export function MicroTaskGoals() {
                         <p className="text-sm font-semibold text-foreground">{goal.title}</p>
                         {total > 0 && (
                           <div className="flex items-center gap-2 mt-1.5">
-                            <Progress value={progress} className="h-1.5 flex-1" />
+                            <Progress value={progress} className="h-1.5 flex-1" aria-label={t('microTaskGoals.goalProgressAriaLabel', '{{goal}} progress', { goal: goal.title })} />
                             <span className="text-xs text-muted-foreground whitespace-nowrap">{completed}/{total}</span>
                           </div>
                         )}
                       </div>
-                      <button onClick={() => deleteGoal(goal.id)} className="text-muted-foreground hover:text-destructive">
+                      <button
+                        onClick={() => deleteGoal(goal.id)}
+                        className="text-muted-foreground hover:text-destructive"
+                        aria-label={t('microTaskGoals.deleteGoalAriaLabel', 'Delete {{goal}}', { goal: goal.title })}
+                      >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -204,7 +208,13 @@ export function MicroTaskGoals() {
                           onKeyDown={e => e.key === 'Enter' && addTask(goal.id)}
                           className="text-xs h-8"
                         />
-                        <Button size="sm" variant="ghost" onClick={() => addTask(goal.id)} className="h-8 px-2">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => addTask(goal.id)}
+                          className="h-8 px-2"
+                          aria-label={t('microTaskGoals.addTaskAriaLabel', 'Add task')}
+                        >
                           <Plus className="h-3.5 w-3.5" />
                         </Button>
                       </div>

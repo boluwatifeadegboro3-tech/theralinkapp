@@ -174,7 +174,7 @@ export function ExposureLadder() {
               <span className="text-muted-foreground">{t('exposureLadder.overallProgress')}</span>
               <span className="font-medium">{overallProgress}%</span>
             </div>
-            <Progress value={overallProgress} className="h-2" />
+            <Progress value={overallProgress} className="h-2" aria-label={t('exposureLadder.overallProgress')} />
           </div>
         )}
 
@@ -242,6 +242,7 @@ export function ExposureLadder() {
                     size="icon"
                     className="h-8 w-8 text-destructive hover:text-destructive"
                     onClick={() => deleteItem(item.id)}
+                    title={t('common:actions.delete')}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -272,6 +273,7 @@ export function ExposureLadder() {
                 min={1}
                 max={10}
                 step={1}
+                aria-label={t('exposureLadder.intensityLabel')}
               />
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span>{t('exposureLadder.leastScary')}</span>

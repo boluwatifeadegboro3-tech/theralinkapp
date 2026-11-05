@@ -124,7 +124,11 @@ export function RelapsePreventionPlan() {
                 {(plan[key] as string[]).map((item, i) => (
                   <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
                     <span className="text-sm text-foreground flex-1">{item}</span>
-                    <button onClick={() => removeItem(key, i)} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
+                    <button
+                      onClick={() => removeItem(key, i)}
+                      aria-label={t('relapsePreventionPlan.removeItem', 'Remove "{{item}}"', { item })}
+                      className="text-muted-foreground hover:text-destructive"
+                    ><X className="h-3 w-3" /></button>
                   </div>
                 ))}
               </div>
@@ -136,7 +140,12 @@ export function RelapsePreventionPlan() {
                   onKeyDown={e => e.key === 'Enter' && addItem(key)}
                   className="text-sm"
                 />
-                <Button size="sm" variant="ghost" onClick={() => addItem(key)}><Plus className="h-4 w-4" /></Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  aria-label={t('relapsePreventionPlan.addItem', 'Add to {{title}}', { title: t(`relapsePreventionPlan.sections.${key}.title`, title) })}
+                  onClick={() => addItem(key)}
+                ><Plus className="h-4 w-4" /></Button>
               </div>
             </div>
           ))}

@@ -1,10 +1,10 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { Plus, Trash2, Zap } from 'lucide-react';
+import * as SliderPrimitive from '@radix-ui/react-slider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
@@ -155,14 +155,26 @@ export function TriggerTracker() {
             <Label className="text-xs font-semibold text-foreground">
               {t('triggerTracker.intensity')}: <span className={`font-bold ${intensityColor}`}>{intensity}/10</span>
             </Label>
-            <Slider
+            {/* Rendered via the raw Radix primitives (not the shared <Slider>) so
+                aria-label can reach the thumb itself — the shared wrapper in
+                @/components/ui/slider.tsx doesn't forward props to its Thumb,
+                so an accessible name set on the wrapper never lands there. */}
+            <SliderPrimitive.Root
               value={[intensity]}
               onValueChange={([v]) => setIntensity(v)}
               min={1}
               max={10}
               step={1}
-              className="w-full"
-            />
+              className="relative flex w-full touch-none select-none items-center"
+            >
+              <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-secondary">
+                <SliderPrimitive.Range className="absolute h-full bg-primary" />
+              </SliderPrimitive.Track>
+              <SliderPrimitive.Thumb
+                aria-label={t('triggerTracker.intensity')}
+                className="block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+              />
+            </SliderPrimitive.Root>
             <div className="flex justify-between text-[10px] text-muted-foreground">
               <span>{t('triggerTracker.intensityLow')}</span>
               <span>{t('triggerTracker.intensityModerate')}</span>

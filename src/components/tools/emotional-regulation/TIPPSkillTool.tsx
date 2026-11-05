@@ -205,7 +205,7 @@ export function TIPPSkillTool() {
             <div className="flex justify-between text-sm text-muted-foreground">
               <span>{t('tippSkillTool.scaleNone', '0. None')}</span><span>{t('tippSkillTool.scaleUnbearable', '10. Unbearable')}</span>
             </div>
-            <Slider value={[postRating]} onValueChange={([v]) => setPostRating(v)} min={0} max={10} step={1} className="py-2" />
+            <Slider value={[postRating]} onValueChange={([v]) => setPostRating(v)} min={0} max={10} step={1} className="py-2" aria-label={t('tippSkillTool.postRateTitle', 'After: How intense is your distress now?')} />
             <div className="text-center text-3xl font-bold text-foreground">{postRating}</div>
           </div>
           <div className="flex gap-3">
@@ -289,7 +289,7 @@ export function TIPPSkillTool() {
             <div className="flex justify-between text-sm text-muted-foreground">
               <span>{t('tippSkillTool.scaleNone', '0. None')}</span><span>{t('tippSkillTool.scaleUnbearable', '10. Unbearable')}</span>
             </div>
-            <Slider value={[preRating]} onValueChange={([v]) => setPreRating(v)} min={0} max={10} step={1} className="py-2" />
+            <Slider value={[preRating]} onValueChange={([v]) => setPreRating(v)} min={0} max={10} step={1} className="py-2" aria-label={t('tippSkillTool.preRateTitle', 'Before you start: Rate your distress')} />
             <div className="text-center text-3xl font-bold text-foreground">{preRating}</div>
           </div>
           <Button onClick={startTechnique} className="w-full gap-2">
