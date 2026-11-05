@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -77,6 +78,30 @@ serve(async (req) => {
           ...corsHeaders, "Content-Type": "application/json",
           "Retry-After": String(Math.max(recRlUser.retryAfter, recRlIp.retryAfter)),
         },
+      });
+    }
+
+    // This sends the person's own typed "problem" text plus mood/stress/
+    // coping-pattern context to the AI gateway, same as the sibling
+    // personalization functions (post-checkin-reflection, generate-focus-insight)
+    // already gate on ai_personalization_enabled -- this one was missing that
+    // check. On decline, degrade to the same static fallback already used
+    // below for an AI gateway failure, rather than a differently-shaped
+    // response the caller doesn't expect.
+    const regConsent = await getAiConsent(supabaseClient, userData.user.id);
+    if (!consentAllows(regConsent, "personalization")) {
+      return new Response(JSON.stringify({
+        insight: "I can see you're going through something difficult right now. That's okay - let's work through this together.",
+        steps: [
+          { step: 1, title: "Pause", instruction: "Take a moment to acknowledge that you're seeking help - that takes courage.", duration: "10 seconds" },
+          { step: 2, title: "Ground yourself", instruction: "Feel your feet on the floor. Press them down gently.", duration: "15 seconds" },
+          { step: 3, title: "Breathe slowly", instruction: "Take one slow breath in through your nose, and let it out through your mouth.", duration: "30 seconds" },
+          { step: 4, title: "Notice your surroundings", instruction: "Look around and name 3 things you can see right now.", duration: "30 seconds" }
+        ],
+        technique: "breathing",
+        encouragement: "You're doing great by taking this step. Each breath brings you closer to feeling more regulated."
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
