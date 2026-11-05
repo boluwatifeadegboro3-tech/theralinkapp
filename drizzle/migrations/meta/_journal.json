@@ -162,6 +162,13 @@
       "when": 1793844518397,
       "tag": "0022_user_tool_entries_hot_path_index",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1793844616215,
+      "tag": "0023_toolkit_exercise_bookmarks",
+      "breakpoints": true
     }
   ]
 }
