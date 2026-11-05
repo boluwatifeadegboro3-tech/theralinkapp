@@ -204,6 +204,7 @@ export function UrgeSurfingTimer() {
               max={10}
               step={1}
               className="py-2"
+              aria-label={t('urgeSurfingTimer.postRateTitle', 'After the wave. how intense is the urge now?')}
             />
             <div className="text-center text-3xl font-bold text-foreground">{postIntensity}</div>
             {!postIntensityTouched && (
@@ -290,7 +291,7 @@ export function UrgeSurfingTimer() {
           <div className="flex justify-between text-xs text-muted-foreground">
             <span>{t('urgeSurfingTimer.barelyNoticeable', '0. Barely noticeable')}</span><span>{t('urgeSurfingTimer.overwhelming', '10. Overwhelming')}</span>
           </div>
-          <Slider value={[preIntensity]} onValueChange={([v]) => setPreIntensity(v)} min={0} max={10} step={1} className="py-2" />
+          <Slider value={[preIntensity]} onValueChange={([v]) => setPreIntensity(v)} min={0} max={10} step={1} className="py-2" aria-label={t('urgeSurfingTimer.howIntenseNow', 'How intense is it right now? ({{intensity}}/10)', { intensity: preIntensity })} />
         </div>
 
         <Button onClick={startSurfing} disabled={!urgeDescription.trim()} className="w-full gap-2">

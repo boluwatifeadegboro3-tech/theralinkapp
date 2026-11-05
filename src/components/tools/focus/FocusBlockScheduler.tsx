@@ -194,7 +194,7 @@ export function FocusBlockScheduler() {
             <div className="flex justify-between text-xs text-muted-foreground">
               <span>Focus quality: {focusRating}/10</span>
             </div>
-            <Slider value={[focusRating]} onValueChange={([v]) => setFocusRating(v)} min={1} max={10} step={1} />
+            <Slider value={[focusRating]} onValueChange={([v]) => setFocusRating(v)} min={1} max={10} step={1} aria-label="Focus quality" />
           </div>
 
           <div className="flex gap-2">
@@ -245,7 +245,13 @@ export function FocusBlockScheduler() {
                 onKeyDown={e => e.key === 'Enter' && logDistraction()}
                 className="text-sm h-8"
               />
-              <Button size="sm" variant="outline" onClick={logDistraction} className="shrink-0 h-8 px-3">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={logDistraction}
+                className="shrink-0 h-8 px-3"
+                aria-label={t('focusBlock.logDistractionAriaLabel', 'Log distraction')}
+              >
                 <Plus className="h-4 w-4" />
               </Button>
             </div>

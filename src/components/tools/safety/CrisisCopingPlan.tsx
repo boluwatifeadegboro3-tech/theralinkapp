@@ -141,7 +141,11 @@ export function CrisisCopingPlan() {
                 {(plan[key] as string[]).map((item, i) => (
                   <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
                     <span className="text-sm text-foreground flex-1">{item}</span>
-                    <button onClick={() => removeItem(key, i)} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
+                    <button
+                      onClick={() => removeItem(key, i)}
+                      aria-label={t('crisisCopingPlan.removeItem', 'Remove "{{item}}"', { item })}
+                      className="text-muted-foreground hover:text-destructive"
+                    ><X className="h-3 w-3" /></button>
                   </div>
                 ))}
               </div>
@@ -153,7 +157,12 @@ export function CrisisCopingPlan() {
                   onKeyDown={e => e.key === 'Enter' && addItem(key)}
                   className="text-sm"
                 />
-                <Button size="sm" variant="ghost" onClick={() => addItem(key)}><Plus className="h-4 w-4" /></Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  aria-label={t('crisisCopingPlan.addItem', 'Add to {{title}}', { title })}
+                  onClick={() => addItem(key)}
+                ><Plus className="h-4 w-4" /></Button>
               </div>
             </div>
           ))}
@@ -165,13 +174,22 @@ export function CrisisCopingPlan() {
             {plan.supportContacts.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
                 <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
-                <button onClick={() => setPlan(prev => ({ ...prev, supportContacts: prev.supportContacts.filter((_, j) => j !== i) }))} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
+                <button
+                  onClick={() => setPlan(prev => ({ ...prev, supportContacts: prev.supportContacts.filter((_, j) => j !== i) }))}
+                  aria-label={t('crisisCopingPlan.removeContact', 'Remove "{{name}}"', { name: c.name })}
+                  className="text-muted-foreground hover:text-destructive"
+                ><X className="h-3 w-3" /></button>
               </div>
             ))}
             <div className="flex gap-2">
               <Input placeholder={t('crisisCopingPlan.namePlaceholder')} value={contactName} onChange={e => setContactName(e.target.value)} className="text-sm" />
               <Input placeholder={t('crisisCopingPlan.phonePlaceholder')} value={contactPhone} onChange={e => setContactPhone(e.target.value)} className="text-sm" />
-              <Button size="sm" variant="ghost" onClick={() => addContact('supportContacts')}><Plus className="h-4 w-4" /></Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label={t('crisisCopingPlan.addSupportContact', 'Add support contact')}
+                onClick={() => addContact('supportContacts')}
+              ><Plus className="h-4 w-4" /></Button>
             </div>
           </div>
 
@@ -182,13 +200,22 @@ export function CrisisCopingPlan() {
             {plan.professionals.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
                 <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
-                <button onClick={() => setPlan(prev => ({ ...prev, professionals: prev.professionals.filter((_, j) => j !== i) }))} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
+                <button
+                  onClick={() => setPlan(prev => ({ ...prev, professionals: prev.professionals.filter((_, j) => j !== i) }))}
+                  aria-label={t('crisisCopingPlan.removeProfessional', 'Remove "{{name}}"', { name: c.name })}
+                  className="text-muted-foreground hover:text-destructive"
+                ><X className="h-3 w-3" /></button>
               </div>
             ))}
             <div className="flex gap-2">
               <Input placeholder={t('crisisCopingPlan.serviceNamePlaceholder')} value={proName} onChange={e => setProName(e.target.value)} className="text-sm" />
               <Input placeholder={t('crisisCopingPlan.phonePlaceholder')} value={proPhone} onChange={e => setProPhone(e.target.value)} className="text-sm" />
-              <Button size="sm" variant="ghost" onClick={() => addContact('professionals')}><Plus className="h-4 w-4" /></Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label={t('crisisCopingPlan.addProfessional', 'Add professional')}
+                onClick={() => addContact('professionals')}
+              ><Plus className="h-4 w-4" /></Button>
             </div>
           </div>
 

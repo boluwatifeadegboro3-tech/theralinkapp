@@ -101,7 +101,13 @@ export function SelfSoothingKit() {
                   {(kit[key] || []).map((item, i) => (
                     <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
                       <span className="text-sm text-foreground flex-1">{item}</span>
-                      <button onClick={() => removeItem(key, i)} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
+                      <button
+                        onClick={() => removeItem(key, i)}
+                        className="text-muted-foreground hover:text-destructive"
+                        aria-label={t('tools.selfSoothing.removeItemAriaLabel', 'Remove {{item}}', { item })}
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -122,7 +128,15 @@ export function SelfSoothingKit() {
                     onKeyDown={e => e.key === 'Enter' && addItem(key)}
                     className="text-sm h-8"
                   />
-                  <Button size="sm" variant="ghost" onClick={() => addItem(key)} className="h-8 px-2"><Plus className="h-3.5 w-3.5" /></Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => addItem(key)}
+                    className="h-8 px-2"
+                    aria-label={t('tools.selfSoothing.addItemAriaLabel', 'Add {{sense}} item', { sense: label.toLowerCase() })}
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </Button>
                 </div>
               </div>
             );

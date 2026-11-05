@@ -188,7 +188,7 @@ export function SocialConfidenceTracker() {
                 <span>{t('socialConfidence.difficultyLabel', { value: newDifficulty })}</span>
                 <span>{newDifficulty <= 3 ? t('socialConfidence.difficultyLow') : newDifficulty <= 6 ? t('socialConfidence.difficultyMedium') : t('socialConfidence.difficultyHigh')}</span>
               </div>
-              <Slider value={[newDifficulty]} onValueChange={([v]) => setNewDifficulty(v)} min={1} max={10} step={1} className="py-1" />
+              <Slider value={[newDifficulty]} onValueChange={([v]) => setNewDifficulty(v)} min={1} max={10} step={1} className="py-1" aria-label={t('socialConfidence.difficultyLabel', { value: newDifficulty })} />
             </div>
             <div className="flex gap-2">
               <Button size="sm" onClick={addChallenge} disabled={saving || !newDesc.trim()} className="flex-1">
