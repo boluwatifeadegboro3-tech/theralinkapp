@@ -85,7 +85,12 @@
       "mood": "Ánimo",
       "burnout": "Agotamiento",
       "sleep": "Sueño",
-      "self-compassion": "Autocompasión"
+      "self-compassion": "Autocompasión",
+      "relationships": "Relaciones",
+      "self-esteem": "Autoestima",
+      "boundaries": "Límites",
+      "grief": "Duelo",
+      "healthy-habits": "Hábitos saludables"
     }
   },
   "bookmarkButton": {

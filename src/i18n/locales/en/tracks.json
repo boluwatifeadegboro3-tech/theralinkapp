@@ -24,7 +24,12 @@
       "mood": "Mood",
       "burnout": "Burnout",
       "sleep": "Sleep",
-      "self-compassion": "Self-compassion"
+      "self-compassion": "Self-compassion",
+      "relationships": "Relationships",
+      "self-esteem": "Self-esteem",
+      "boundaries": "Boundaries",
+      "grief": "Grief",
+      "healthy-habits": "Healthy habits"
     }
   },
   "list": {

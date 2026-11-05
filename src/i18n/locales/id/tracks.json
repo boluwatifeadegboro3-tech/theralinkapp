@@ -24,7 +24,12 @@
       "mood": "Mood",
       "burnout": "Burnout",
       "sleep": "Tidur",
-      "self-compassion": "Belas kasih diri"
+      "self-compassion": "Belas kasih diri",
+      "relationships": "Hubungan",
+      "self-esteem": "Harga diri",
+      "boundaries": "Batasan",
+      "grief": "Duka",
+      "healthy-habits": "Kebiasaan sehat"
     }
   },
   "list": {

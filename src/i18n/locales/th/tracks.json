@@ -24,7 +24,12 @@
       "mood": "อารมณ์โดยรวม",
       "burnout": "ภาวะหมดไฟ",
       "sleep": "การนอน",
-      "self-compassion": "ความเมตตาต่อตนเอง"
+      "self-compassion": "ความเมตตาต่อตนเอง",
+      "relationships": "ความสัมพันธ์",
+      "self-esteem": "ความภาคภูมิใจในตนเอง",
+      "boundaries": "ขอบเขต",
+      "grief": "ความเศร้าโศก",
+      "healthy-habits": "นิสัยที่ดีต่อสุขภาพ"
     }
   },
   "list": {

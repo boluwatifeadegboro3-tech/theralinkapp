@@ -85,7 +85,12 @@
       "mood": "情绪状态",
       "burnout": "倦怠",
       "sleep": "睡眠",
-      "self-compassion": "自我关怀"
+      "self-compassion": "自我关怀",
+      "relationships": "人际关系",
+      "self-esteem": "自尊",
+      "boundaries": "界限",
+      "grief": "悲伤",
+      "healthy-habits": "健康习惯"
     }
   },
   "bookmarkButton": {

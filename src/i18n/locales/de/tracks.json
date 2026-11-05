@@ -85,7 +85,12 @@
       "mood": "Stimmung",
       "burnout": "Burnout",
       "sleep": "Schlaf",
-      "self-compassion": "Selbstmitgefühl"
+      "self-compassion": "Selbstmitgefühl",
+      "relationships": "Beziehungen",
+      "self-esteem": "Selbstwertgefühl",
+      "boundaries": "Grenzen",
+      "grief": "Trauer",
+      "healthy-habits": "Gesunde Gewohnheiten"
     }
   },
   "bookmarkButton": {

@@ -83,7 +83,12 @@
       "mood": "Ruh hali",
       "burnout": "Tükenmişlik",
       "sleep": "Uyku",
-      "self-compassion": "Kendine şefkat"
+      "self-compassion": "Kendine şefkat",
+      "relationships": "İlişkiler",
+      "self-esteem": "Benlik saygısı",
+      "boundaries": "Sınırlar",
+      "grief": "Yas",
+      "healthy-habits": "Sağlıklı alışkanlıklar"
     },
     "backAriaLabel": "Geri",
     "programsTitle": "Programlar"

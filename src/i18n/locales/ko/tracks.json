@@ -85,7 +85,12 @@
       "mood": "기분",
       "burnout": "번아웃",
       "sleep": "수면",
-      "self-compassion": "자기 자비"
+      "self-compassion": "자기 자비",
+      "relationships": "관계",
+      "self-esteem": "자존감",
+      "boundaries": "경계",
+      "grief": "애도",
+      "healthy-habits": "건강한 습관"
     }
   },
   "bookmarkButton": {

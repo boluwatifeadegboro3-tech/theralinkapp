@@ -86,7 +86,12 @@
       "mood": "Stemming",
       "burnout": "Burn-out",
       "sleep": "Slaap",
-      "self-compassion": "Zelfcompassie"
+      "self-compassion": "Zelfcompassie",
+      "relationships": "Relaties",
+      "self-esteem": "Zelfwaardering",
+      "boundaries": "Grenzen",
+      "grief": "Verdriet",
+      "healthy-habits": "Gezonde gewoontes"
     }
   },
   "bookmarkButton": {
