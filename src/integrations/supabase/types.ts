@@ -664,7 +664,9 @@ export type Database = {
           is_demo: boolean
           is_shared_with_therapist: boolean
           keep_audio_forever: boolean
+          migration_batch: string | null
           mode: string
+          moment_type: string | null
           mood_int: number | null
           mood_word_custom: string | null
           mood_words: string[] | null
@@ -682,6 +684,8 @@ export type Database = {
           stress_int: number | null
           time_band: string | null
           title: string | null
+          trigger_tags: string[] | null
+          trigger_text: string | null
           user_id: string
           voice_used: boolean | null
         }
@@ -704,7 +708,9 @@ export type Database = {
           is_demo?: boolean
           is_shared_with_therapist?: boolean
           keep_audio_forever?: boolean
+          migration_batch?: string | null
           mode?: string
+          moment_type?: string | null
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
@@ -722,6 +728,8 @@ export type Database = {
           stress_int?: number | null
           time_band?: string | null
           title?: string | null
+          trigger_tags?: string[] | null
+          trigger_text?: string | null
           user_id: string
           voice_used?: boolean | null
         }
@@ -744,7 +752,9 @@ export type Database = {
           is_demo?: boolean
           is_shared_with_therapist?: boolean
           keep_audio_forever?: boolean
+          migration_batch?: string | null
           mode?: string
+          moment_type?: string | null
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
@@ -762,6 +772,8 @@ export type Database = {
           stress_int?: number | null
           time_band?: string | null
           title?: string | null
+          trigger_tags?: string[] | null
+          trigger_text?: string | null
           user_id?: string
           voice_used?: boolean | null
         }
@@ -2416,24 +2428,27 @@ export type Database = {
           capacity_level: string | null
           created_at: string | null
           id: string
-          module_id: string
+          module_id: string | null
           response: string
+          tool_type: string | null
           user_id: string
         }
         Insert: {
           capacity_level?: string | null
           created_at?: string | null
           id?: string
-          module_id: string
+          module_id?: string | null
           response: string
+          tool_type?: string | null
           user_id: string
         }
         Update: {
           capacity_level?: string | null
           created_at?: string | null
           id?: string
-          module_id?: string
+          module_id?: string | null
           response?: string
+          tool_type?: string | null
           user_id?: string
         }
         Relationships: [
@@ -6204,6 +6219,33 @@ export type Database = {
         }
         Relationships: []
       }
+      user_library_guide_state: {
+        Row: {
+          bookmarked: boolean
+          created_at: string | null
+          guide_id: string
+          id: string
+          last_viewed_at: string | null
+          user_id: string
+        }
+        Insert: {
+          bookmarked?: boolean
+          created_at?: string | null
+          guide_id: string
+          id?: string
+          last_viewed_at?: string | null
+          user_id: string
+        }
+        Update: {
+          bookmarked?: boolean
+          created_at?: string | null
+          guide_id?: string
+          id?: string
+          last_viewed_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_memory_fact_history: {
         Row: {
           certainty: string | null
@@ -7268,7 +7310,9 @@ export type Database = {
           is_demo: boolean
           is_shared_with_therapist: boolean
           keep_audio_forever: boolean
+          migration_batch: string | null
           mode: string
+          moment_type: string | null
           mood_int: number | null
           mood_word_custom: string | null
           mood_words: string[] | null
@@ -7286,6 +7330,8 @@ export type Database = {
           stress_int: number | null
           time_band: string | null
           title: string | null
+          trigger_tags: string[] | null
+          trigger_text: string | null
           user_id: string
           voice_used: boolean | null
         }[]

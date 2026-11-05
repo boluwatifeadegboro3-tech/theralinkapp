@@ -169,6 +169,76 @@
       "when": 1793844616215,
       "tag": "0023_toolkit_exercise_bookmarks",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1793844682447,
+      "tag": "0024_toolkit_exercise_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1793844685679,
+      "tag": "0025_user_library_guide_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1793844697681,
+      "tag": "0026_user_library_guide_state_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1793844722745,
+      "tag": "0027_cleanup_user_data_library_guide_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1793844728390,
+      "tag": "0028_fix_notifications_index_collision_dedupe_check_in_dimensions",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1793844735930,
+      "tag": "0029_fix_therapist_clients_self_activation_gap",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1793844765434,
+      "tag": "0030_fix_caller_supplied_id_oracle_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1793844785012,
+      "tag": "0031_fix_client_rpcs_missing_auth_uid_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1793844790691,
+      "tag": "0032_fix_convert_external_to_internal_self_assert",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1793844801325,
+      "tag": "0033_moments_unified_check_ins_schema_only",
+      "breakpoints": true
     }
   ]
 }
