@@ -527,38 +527,28 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   return (
     <div>
       {/* Header: theme + compassionate opener */}
-      <div data-tour="focus-today-head" className="flex items-start gap-3 mb-2.5">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <p className="eyebrow" style={{ color: SAGE }}>{t('todaysFocus.path.eyebrow')}</p>
-            <FeatureExplainer
-              title={t('todaysFocus.path.explainerTitle')}
-              what={t('todaysFocus.path.explainerWhat')}
-              does={t('todaysFocus.path.explainerDoes')}
-              when={t('todaysFocus.path.explainerWhen')}
-            />
-          </div>
-
-          <h3 className="font-display font-light text-lg leading-tight text-foreground">
-            <em className="not-italic italic" style={{ color: SAGE }}>
-              {planTitle || (generating ? t('todaysFocus.path.shaping') : t('todaysFocus.path.defaultTitle'))}
-            </em>
-          </h3>
-          {safetyMode ? (
-            <p className="text-label mt-1.5 leading-snug text-muted-foreground">
-              {t('todaysFocus.path.safetyMessage')}
-            </p>
-          ) : planSummary ? (
-            <p className="text-label mt-1.5 leading-snug text-muted-foreground line-clamp-2">
-              {planSummary}
-            </p>
-          ) : null}
+      <div data-tour="focus-today-head" className="flex items-center justify-between gap-3 mb-3">
+        <h3 className="text-base font-semibold text-foreground">
+          {t('todaysFocus.path.eyebrow')}
+        </h3>
+        <div className="flex items-center gap-2">
+          {generating && <BrandLoader className="h-3.5 w-3.5 text-muted-foreground" />}
+          <button
+            type="button"
+            onClick={() => (carryingLabels.length > 0 ? setCarryingOpen(true) : onEditLifeContext())}
+            className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Manage focus areas
+          </button>
         </div>
       </div>
+      {safetyMode && (
+        <p className="mb-3 text-sm leading-snug text-muted-foreground">
+          {t('todaysFocus.path.safetyMessage')}
+        </p>
+      )}
 
-
-      {/* Carrying chips — first three, then the full list behind "View all" */}
-      {carryingLabels.length > 0 && (
+      {false && carryingLabels.length > 0 && (
         <div className="w-full flex flex-wrap items-center gap-1.5 mb-2.5 px-2 py-1.5 -mx-2">
           <span className="text-overline uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
@@ -620,7 +610,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
       {/* Progress */}
-      {totalActions > 0 && !safetyMode && (
+      {false && totalActions > 0 && !safetyMode && (
         <div className="flex items-center justify-between mb-2.5">
           <p className="text-xs font-medium text-foreground/80">
             {t('todaysFocus.path.progressLabel')} · <span style={{ color: SAGE }}>{doneCount}/{totalActions}</span> {t('todaysFocus.path.actionsLabel')}
@@ -664,7 +654,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
       {(() => {
         const goalActions = actions.filter((r) => r.is_goal);
-        if (goalActions.length === 0) return null;
+        if (goalActions.length >= 0) return null;
         const goalLabel = goalActions[0].concern;
         return (
           <button
