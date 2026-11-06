@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ChevronDown, Flame, Target } from 'lucide-react';
@@ -349,6 +349,9 @@ function SectionLabel({ title, hint }: { title: string; hint: string }) {
   );
 }
 
+type ProgressTab = 'summary' | 'life' | 'checks' | 'steady' | 'more';
+const PROGRESS_TABS: [ProgressTab, string][] = [['summary', 'Summary'], ['life', 'Your life'], ['checks', 'Check-ups & focus'], ['steady', 'Steadiness'], ['more', 'Review & share']];
+
 export default function Growth() {
   const { t } = useTranslation('dashboard');
   usePageMeta({ title: 'Your Wellbeing | Theralink', description: 'How you have been, what is changing, and what seems to help.' });
@@ -356,6 +359,10 @@ export default function Growth() {
   const { data, isLoading } = useProgressStory(range);
   const { therapistClientId } = useLinkedTherapist();
   const ranges = getRanges(t);
+  const [params, setParams] = useSearchParams();
+  const rawTab = params.get('tab');
+  const tab: ProgressTab = PROGRESS_TABS.some(([k]) => k === rawTab) ? (rawTab as ProgressTab) : 'summary';
+  const selectTab = (key: ProgressTab) => { const next = new URLSearchParams(params); next.set('tab', key); setParams(next, { replace: true }); };
   const rangeLabel = ranges.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
@@ -365,33 +372,33 @@ export default function Growth() {
       <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <nav aria-label="Progress sections" className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-          {[['summary', 'Summary'], ['life', 'Your life'], ['checks', 'Check-ups & focus'], ['steady', 'Steadiness'], ['more', 'Review & share']].map(([href, label]) => (
-            <a key={href} href={`#progress-${href}`} className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors">{label}</a>
+        <div role="tablist" aria-label="Progress sections" className="flex gap-1 overflow-x-auto border-b border-border -mx-1 px-1">
+          {PROGRESS_TABS.map(([key, label]) => (
+            <button key={key} type="button" role="tab" id={`progress-tab-${key}`} aria-controls={`progress-${key}`} aria-selected={tab === key} onClick={() => selectTab(key)} className={`shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors ${tab === key ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{label}</button>
           ))}
-        </nav>
+        </div>
 
-        <section id="progress-summary" className="scroll-mt-20">
+        <section id="progress-summary" role="tabpanel" aria-labelledby="progress-tab-summary" hidden={tab !== 'summary'} className="scroll-mt-20">
           <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
         </section>
 
-        <section id="progress-life" className="scroll-mt-20 space-y-3">
+        <section id="progress-life" role="tabpanel" aria-labelledby="progress-tab-life" hidden={tab !== 'life'} className="scroll-mt-20 space-y-3">
           <SectionLabel title="Your life" hint="Drawn from what you've written and said." />
           <ProgressInsights data={data} />
         </section>
 
-        <section id="progress-checks" className="scroll-mt-20 space-y-4">
+        <section id="progress-checks" role="tabpanel" aria-labelledby="progress-tab-checks" hidden={tab !== 'checks'} className="scroll-mt-20 space-y-4">
           <SectionLabel title="Check-ups & focus" hint="Your questionnaire results and what you're working on." />
           <AssessmentProgressCard />
           <GoalProgressSection />
         </section>
 
-        <section id="progress-steady" className="scroll-mt-20 space-y-3">
+        <section id="progress-steady" role="tabpanel" aria-labelledby="progress-tab-steady" hidden={tab !== 'steady'} className="scroll-mt-20 space-y-3">
           <SectionLabel title="Steadiness" hint="How sleep and hard days affect how you feel." />
           <HowYouCopeCard daily={data.daily} />
         </section>
 
-        <section id="progress-more" className="scroll-mt-20 space-y-4">
+        <section id="progress-more" role="tabpanel" aria-labelledby="progress-tab-more" hidden={tab !== 'more'} className="scroll-mt-20 space-y-4">
           <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
           <details className="group border-b border-border/60 pb-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium text-foreground">
