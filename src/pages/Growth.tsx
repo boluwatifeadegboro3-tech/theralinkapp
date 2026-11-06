@@ -342,9 +342,9 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
 
 function SectionLabel({ title, hint }: { title: string; hint: string }) {
   return (
-    <div>
-      <h2 className="font-display text-xl text-foreground">{title}</h2>
-      <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>
+    <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-2">
+      <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</h2>
+      <span className="sr-only">{hint}</span>
     </div>
   );
 }
@@ -393,8 +393,8 @@ export default function Growth() {
 
         <section id="progress-more" className="scroll-mt-20 space-y-4">
           <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
-          <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
+          <details className="group border-b border-border/60 pb-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium text-foreground">
               {t('progress.monthInReview.seeSection')}
               <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
@@ -403,7 +403,7 @@ export default function Growth() {
             </div>
           </details>
           <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
             <p className="text-sm text-muted-foreground">A one-page summary for your GP or another professional.</p>
             <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
           </div>

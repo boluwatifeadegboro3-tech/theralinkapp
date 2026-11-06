@@ -75,7 +75,7 @@ export function AssessmentProgressCard() {
   const { data } = useExtras();
   if (!data) return null;
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+    <section className="border-b border-border/60 pb-5">
       <CardHeader icon={ClipboardCheck} title="Your questionnaires" />
       {data.assessments.length ? (
         <ul className="mt-2 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
@@ -98,13 +98,13 @@ export function HowYouCopeCard({ daily = [] }: { daily?: { entries: number; stat
   const hasDays = counted.length >= 3;
   if (!sleep && !bounce && !homework && !hasDays) {
     return (
-      <section className="rounded-2xl border border-dashed border-border bg-card p-5 sm:p-6">
+      <section className="border-b border-border/60 pb-5">
         <p className="text-sm leading-6 text-muted-foreground">This fills in after a few more check-ins that include your sleep and mood. Nothing is guessed.</p>
       </section>
     );
   }
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+    <section className="border-b border-border/60 pb-5">
       <CardHeader icon={Activity} title="Recovery and steadiness" />
       {hasDays && (
         <div className="mt-4">
@@ -124,12 +124,12 @@ export function HowYouCopeCard({ daily = [] }: { daily?: { entries: number; stat
           <div className="py-4 first:pt-0">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Sleep and mood</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <div className="rounded-xl border border-border px-3 py-2.5">
+              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">Mood after poor sleep</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.lowSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
                 <div className="text-[11px] text-muted-foreground">{sleep.lowCount} check-ins</div>
               </div>
-              <div className="rounded-xl border border-border px-3 py-2.5">
+              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">Mood after good sleep</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{sleep.goodSleepMood}<span className="text-xs text-muted-foreground">/10</span></div>
                 <div className="text-[11px] text-muted-foreground">{sleep.goodCount} check-ins</div>
@@ -141,11 +141,11 @@ export function HowYouCopeCard({ daily = [] }: { daily?: { entries: number; stat
           <div className="py-4 first:pt-0">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Bouncing back after a hard day</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <div className="rounded-xl border border-border px-3 py-2.5">
+              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">Earlier on</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.earlierDays} <span className="text-xs text-muted-foreground">days</span></div>
               </div>
-              <div className="rounded-xl border border-border px-3 py-2.5">
+              <div className="rounded-lg bg-muted/40 px-3 py-2.5">
                 <div className="text-[11px] text-muted-foreground">Recently</div>
                 <div className="mt-0.5 font-display text-xl tabular-nums">{bounce.recentDays} <span className="text-xs text-muted-foreground">days</span></div>
               </div>
