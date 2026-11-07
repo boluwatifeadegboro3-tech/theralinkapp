@@ -237,7 +237,7 @@ function PeriodDetail({ daily, rangeLabel }: { daily: DayPoint[]; rangeLabel: st
       : `In the second half of this period your mood was ${Math.abs(diff).toFixed(1)} points ${diff > 0 ? 'higher' : 'lower'} on average than in the first half.`);
   }
   return (
-    <div className="mt-4 rounded-lg border border-border/70 px-4 py-3">
+    <div className="mt-5 rounded-xl border-l-2 border-primary/60 bg-primary/[0.03] px-4 py-3.5">
       <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">This period in detail</p>
       <ul className="mt-2 space-y-1.5 text-sm leading-6 text-foreground">
         {lines.map((l) => <li key={l}>{l}</li>)}
@@ -345,9 +345,9 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
 
 function SectionLabel({ title, hint }: { title: string; hint: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-2">
-      <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</h2>
-      <span className="sr-only">{hint}</span>
+    <div className="pb-1">
+      <h2 className="font-display text-2xl leading-tight text-foreground">{title}</h2>
+      <p className="mt-1 text-sm leading-6 text-muted-foreground">{hint}</p>
     </div>
   );
 }
@@ -396,8 +396,8 @@ export default function Growth() {
 
         <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
-          <details className="group border-b border-border/60 pb-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium text-foreground">
+          <details className="group rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
               {t('progress.monthInReview.seeSection')}
               <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
@@ -406,7 +406,7 @@ export default function Growth() {
             </div>
           </details>
           <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">A one-page summary for your GP or another professional.</p>
             <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
           </div>

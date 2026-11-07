@@ -75,7 +75,7 @@ export function AssessmentProgressCard() {
   const { data } = useExtras();
   if (!data) return null;
   return (
-    <section className="border-b border-border/60 pb-5">
+    <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
       <CardHeader icon={ClipboardCheck} title="Your questionnaires" />
       {data.assessments.length ? (
         <ul className="mt-2 divide-y divide-border">{data.assessments.map((t) => <AssessmentRowView key={t.type} t={t} />)}</ul>
@@ -98,13 +98,13 @@ export function HowYouCopeCard({ daily = [] }: { daily?: { entries: number; stat
   const hasDays = counted.length >= 3;
   if (!sleep && !bounce && !homework && !hasDays) {
     return (
-      <section className="border-b border-border/60 pb-5">
+      <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
         <p className="text-sm leading-6 text-muted-foreground">This fills in after a few more check-ins that include your sleep and mood. Nothing is guessed.</p>
       </section>
     );
   }
   return (
-    <section className="border-b border-border/60 pb-5">
+    <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
       <CardHeader icon={Activity} title="Recovery and steadiness" />
       {hasDays && (
         <div className="mt-4">
