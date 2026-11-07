@@ -21,6 +21,9 @@ import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActiveGoal, useGoalProgressSince, daysBetween, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
 import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } from '@/lib/wellbeingBands';
+import { Button } from '@/components/ui/button';
+import { TabsContent } from '@/components/ui/tabs';
+import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -349,9 +352,6 @@ function SectionLabel({ title, hint }: { title: string; hint: string }) {
   );
 }
 
-type ProgressTab = 'summary' | 'life' | 'checks' | 'steady' | 'more';
-const PROGRESS_TABS: [ProgressTab, string][] = [['summary', 'Summary'], ['life', 'Your life'], ['checks', 'Check-ups & focus'], ['steady', 'Steadiness'], ['more', 'Review & share']];
-
 export default function Growth() {
   const { t } = useTranslation('dashboard');
   usePageMeta({ title: 'Your Wellbeing | Theralink', description: 'How you have been, what is changing, and what seems to help.' });
@@ -370,35 +370,31 @@ export default function Growth() {
     <DesktopShell><main className="w-full px-4 py-6 lg:px-0"><div className="mx-auto max-w-3xl lg:mx-0 space-y-8">
       <NextSessionPill className="w-full" />
       <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
-      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
+      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`h-auto rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <div role="tablist" aria-label="Progress sections" className="flex gap-1 overflow-x-auto border-b border-border -mx-1 px-1">
-          {PROGRESS_TABS.map(([key, label]) => (
-            <button key={key} type="button" role="tab" id={`progress-tab-${key}`} aria-controls={`progress-${key}`} aria-selected={tab === key} onClick={() => selectTab(key)} className={`shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors ${tab === key ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>{label}</button>
-          ))}
-        </div>
+        <ProgressTabs value={tab} onValueChange={selectTab}>
 
-        <section id="progress-summary" role="tabpanel" aria-labelledby="progress-tab-summary" hidden={tab !== 'summary'} className="scroll-mt-20">
+        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 motion-reduce:animate-none">
           <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
-        </section>
+        </TabsContent>
 
-        <section id="progress-life" role="tabpanel" aria-labelledby="progress-tab-life" hidden={tab !== 'life'} className="scroll-mt-20 space-y-3">
+        <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
           <SectionLabel title="Your life" hint="Drawn from what you've written and said." />
           <ProgressInsights data={data} />
-        </section>
+        </TabsContent>
 
-        <section id="progress-checks" role="tabpanel" aria-labelledby="progress-tab-checks" hidden={tab !== 'checks'} className="scroll-mt-20 space-y-4">
+        <TabsContent value="checks" forceMount hidden={tab !== 'checks'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <SectionLabel title="Check-ups & focus" hint="Your questionnaire results and what you're working on." />
           <AssessmentProgressCard />
           <GoalProgressSection />
-        </section>
+        </TabsContent>
 
-        <section id="progress-steady" role="tabpanel" aria-labelledby="progress-tab-steady" hidden={tab !== 'steady'} className="scroll-mt-20 space-y-3">
+        <TabsContent value="steady" forceMount hidden={tab !== 'steady'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
           <SectionLabel title="Steadiness" hint="How sleep and hard days affect how you feel." />
           <HowYouCopeCard daily={data.daily} />
-        </section>
+        </TabsContent>
 
-        <section id="progress-more" role="tabpanel" aria-labelledby="progress-tab-more" hidden={tab !== 'more'} className="scroll-mt-20 space-y-4">
+        <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
           <details className="group border-b border-border/60 pb-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium text-foreground">
@@ -415,7 +411,8 @@ export default function Growth() {
             <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
           </div>
           <PrivacyNote />
-        </section>
+        </TabsContent>
+        </ProgressTabs>
       </>}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
