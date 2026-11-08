@@ -376,6 +376,13 @@
 
   p { text-wrap: pretty; }
 
+  /* Calm, consistent keyboard focus across every interactive surface. */
+  a:focus-visible, [role="button"]:focus-visible, [role="tab"]:focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.6);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
