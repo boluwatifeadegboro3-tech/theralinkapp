@@ -183,7 +183,7 @@ export function FounderLiveUsers() {
             <tbody>
               {users.map((u) => {
                 // eslint-disable-next-line react-hooks/purity -- "online now" display intentionally varies with wall-clock time; this component re-renders every second by design (see doc comment above) specifically so this stays live
-                const online = u.last_active_at && Date.now() - new Date(u.last_active_at).getTime() < 120_000;
+                const online = u.last_active_at && Date.now() - new Date(u.last_active_at).getTime() < 6 * 60_000;
                 return (
                   <tr key={u.id} style={{ borderTop: `1px solid ${taupeBorder}`, color: forest }}>
                     <td className="px-3 py-2">

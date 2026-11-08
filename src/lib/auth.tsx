@@ -314,11 +314,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const ping = () => {
       if (document.visibilityState !== 'visible') return;
       const now = Date.now();
-      if (now - last < 20_000) return; // throttle interaction-driven pings
+      if (now - last < 5 * 60_000) return; // at most one save per 5 minutes
       last = now;
       supabase.functions.invoke('track-activity').catch(() => {});
     };
-    const interval = setInterval(ping, 60 * 1000);
+    const interval = setInterval(ping, 5 * 60 * 1000);
     window.addEventListener('click', ping, { passive: true });
     window.addEventListener('keydown', ping, { passive: true });
     const onVisible = () => {
