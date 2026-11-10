@@ -24,7 +24,7 @@
     "disconnect": "Disconnect",
     "nothingHere": "Nothing here",
     "nothingHereBody": "Requests declined by either side will appear here for your records.",
-    "declinedNoHardFeelings": "They were unable to take this on right now — no hard feelings.",
+    "declinedNoHardFeelings": "They were unable to take this on right now. No hard feelings.",
     "youCancelledRequest": "You cancelled this request.",
     "requestExpired": "This request expired without a response.",
     "keepLooking": "Keep looking",
@@ -263,9 +263,9 @@
     "stress": "Stress",
     "focusAreas": "Focus Areas",
     "focusAreasDesc": "What your client has currently marked as their focus",
-    "focusAreasUpdated": " — updated {{date}}",
+    "focusAreasUpdated": " · updated {{date}}",
     "clientGoals": "Client Goals",
-    "clientGoalsDesc": "Set once at signup — may not reflect their current focus.",
+    "clientGoalsDesc": "Set once at signup. May not reflect their current focus.",
     "recentActions": "Recent actions",
     "recentActionsDesc": "What they've done between sessions, and whether it helped.",
     "helped": "Helped",
@@ -812,7 +812,7 @@
     "acceptError": "Failed to confirm session",
     "proposalDeclined": "Proposal declined",
     "declineError": "Failed to decline proposal",
-    "alreadyHandled": "This proposal was already handled — refreshing.",
+    "alreadyHandled": "This proposal was already handled. Refreshing.",
     "proposedOn": "Proposed on",
     "acceptErrorNotFound": "This proposal no longer exists.",
     "acceptErrorAlreadyHandled": "This proposal has already been responded to.",
@@ -922,7 +922,7 @@
     "placeholder": "I saw this, we'll talk about it in our next session.",
     "sending": "Sending…",
     "sendNudge": "Send nudge",
-    "suggestedMessage": "I saw your last check in ({{trigger}}). Nothing you need to do right now — we'll look at it together in our next session.",
+    "suggestedMessage": "I saw your last check in ({{trigger}}). Nothing you need to do right now. We'll look at it together in our next session.",
     "stressTrigger": "stress at {{value}}/10",
     "moodTrigger": "mood at {{value}}/10",
     "sendError": "Could not send",
@@ -988,7 +988,7 @@
   "credentialReverificationBanner": {
     "title": "Credentials under re-verification",
     "onDate": " on {{date}}",
-    "body": "You updated a verified detail{{dateSuffix}}. Your profile stays live while our clinical team reviews the change — usually within minutes, up to 24 hours."
+    "body": "You updated a verified detail{{dateSuffix}}. Your profile stays live while our clinical team reviews the change. Usually within minutes, up to 24 hours."
   },
   "feelingTagCloud": {
     "title": "Feeling Patterns",
@@ -1366,7 +1366,7 @@
     "refreshFailedTitle": "Couldn't refresh link",
     "newLinkTitle": "New invite link generated",
     "newLinkDesc": "Any previous link is now inactive.",
-    "body": "Share this with a client. When they sign up on Theralink and paste it at step 3, you'll be connected automatically. This link doesn't expire — once a client uses it, a fresh link is generated automatically so it can't be reused by anyone else.",
+    "body": "Share this with a client. When they sign up on Theralink and paste it at step 3, you'll be connected automatically. This link doesn't expire. Once a client uses it, a fresh link is generated automatically so it can't be reused by anyone else.",
     "shareableLink": "Shareable link",
     "loading": "Loading…",
     "copyLinkAria": "Copy link",
@@ -1573,7 +1573,7 @@
   },
   "therapistRequestsView": {
     "title": "Requests needing a response",
-    "subtitle": "One inbox for every connection and session request — received or sent."
+    "subtitle": "One inbox for every connection and session request. Received or sent."
   },
   "therapistSessionsView": {
     "tabs": {
@@ -2013,7 +2013,7 @@
     },
     "publicListing": {
       "title": "Not listed publicly yet",
-      "body": "Your profile — including whether you're accepting new clients — is saved, but won't appear in Find a Therapist until your application is approved."
+      "body": "Your profile (including whether you're accepting new clients) is saved, but won't appear in Find a Therapist until your application is approved."
     }
   },
   "profilePage": {
@@ -2059,7 +2059,7 @@
       "requestConnection": "Request connection",
       "notAccepting": "Not accepting new clients right now.",
       "joinWaitlist": "Notify me when they reopen",
-      "onWaitlist": "You're on the waitlist — we'll let you know",
+      "onWaitlist": "You're on the waitlist. We'll let you know",
       "leaveWaitlist": "Leave waitlist",
       "gateNotice": "Before you can request to connect, we ask every client to complete a short intake form so {{name}} understands your situation from the first message."
     },
@@ -2169,7 +2169,7 @@
       },
       {
         "label": "Practice details",
-        "why": "Session length, cancellation policy, insurance — the everyday details clients look for."
+        "why": "Session length, cancellation policy, insurance. The everyday details clients look for."
       },
       {
         "label": "Client experience",
@@ -2260,7 +2260,7 @@
       "yearsExperienceHint": "Clients see this on your profile.",
       "yearsExperiencePlaceholder": "e.g. 8",
       "govIdLabel": "Government-issued ID *",
-      "govIdHint": "Used once to verify your identity before approval. Stored securely — never shown to clients.",
+      "govIdHint": "Used once to verify your identity before approval. Stored securely. Never shown to clients.",
       "govIdUpload": "Upload ID",
       "govIdReplace": "Replace ID",
       "govIdUploading": "Uploading…",
@@ -2343,7 +2343,7 @@
       "reviewCadenceLabel": "How often will you review what clients share? (required)",
       "welcomeMessageLabel": "Welcome message (required)",
       "welcomeMessageHint": "The first thing prospective clients read on your profile.",
-      "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here.",
+      "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy. I'm glad you're here.",
       "firstSessionLabel": "What to expect in the first session (required)",
       "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
       "philosophyLabel": "Treatment philosophy (required)",
@@ -2531,8 +2531,8 @@
     },
     "success": {
       "title": "Application Submitted! 🎉",
-      "body": "Our team will review your credentials, usually within minutes, up to 24 hours. Keep an eye on your inbox — we'll notify you as soon as a decision is made.",
-      "body2": "While you wait, you're welcome to use Theralink the way clients do — try a check-in, explore the tools, see the experience from their side.",
+      "body": "Our team will review your credentials, usually within minutes, up to 24 hours. Keep an eye on your inbox. We'll notify you as soon as a decision is made.",
+      "body2": "While you wait, you're welcome to use Theralink the way clients do. Try a check-in, explore the tools, see the experience from their side.",
       "viewStatus": "View application status",
       "exploreWhileWait": "Explore Theralink while you wait"
     },
@@ -2602,14 +2602,14 @@
         "replacePhoto": "Replace photo",
         "uploadHeadshot": "Upload headshot (JPG/PNG, max 5 MB)",
         "govIdLabel": "Government-issued ID *",
-        "govIdReplace": "ID uploaded — click to replace",
+        "govIdReplace": "ID uploaded, click to replace",
         "govIdUpload": "Upload passport / driver licence (PDF/JPG/PNG, max 10 MB)",
         "govIdStorageNote": "Stored privately; only visible to Theralink admins during review."
       },
       "sub3": {
         "licenseTypeLabel": "Licence Type *",
         "licenseTypePlaceholder": "Select licence type",
-        "worldwideNote": "Practising outside the UK? You're welcome here. Theralink is used by practitioners worldwide — enter your local regulator or registration body below.",
+        "worldwideNote": "Practising outside the UK? You're welcome here. Theralink is used by practitioners worldwide. Enter your local regulator or registration body below.",
         "licenseNumberLabel": "Licence Number *",
         "licenseNumberPlaceholder": "MFT-12345",
         "licensingBodyLabel": "Licensing body *",
@@ -2654,7 +2654,7 @@
         "currencyRateLabel": "Currency & Hourly Rate *",
         "currencyPlaceholder": "Currency",
         "ratePlaceholder": "150",
-        "availabilityWindowsHelper": "Tap the times you're generally free to see clients. Shown on your public profile — you can refine it anytime."
+        "availabilityWindowsHelper": "Tap the times you're generally free to see clients. Shown on your public profile. You can refine it anytime."
       },
       "sub6": {
         "intro": "Everything below is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.",

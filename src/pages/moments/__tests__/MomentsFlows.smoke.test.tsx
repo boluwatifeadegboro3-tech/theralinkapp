@@ -82,8 +82,8 @@ describe("Moments flows smoke test (mocked backend)", () => {
   it("Panicky (previously saved nothing at all) now writes a check_ins Moment row", async () => {
     render(<Panicky />, { initialEntries: ["/moments/panicky"] });
 
-    fireEvent.click(await screen.findByRole("button", { name: "Done — next" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Done — next" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Done, next" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Done, next" }));
     fireEvent.click(await screen.findByRole("button", { name: "The wave is passing" }));
 
     fireEvent.click(await screen.findByRole("button", { name: "better" }));

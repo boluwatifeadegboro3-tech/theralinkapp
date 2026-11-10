@@ -3,12 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { X, BookOpen, Users, Wrench, MessageCircle, Target, ClipboardList, NotebookPen } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { useUndiscoveredFeatures, type DiscoverableFeatureKey } from '@/hooks/useUndiscoveredFeatures';
 import { riseIn } from '@/lib/motion';
 
-const SAGE = 'hsl(var(--sage))';
 const STORAGE_KEY = 'theralink:feature_nudge';
 const COOLDOWN_MS = 5 * 24 * 60 * 60 * 1000; // 5 days between nudges
 
@@ -81,13 +79,7 @@ export function FeatureDiscoveryCard() {
       initial={reduceMotion ? false : riseIn.initial}
       animate={riseIn.animate}
       transition={riseIn.transition}
-      className="rounded-2xl p-5 text-foreground"
-      style={{
-        borderLeft: `3px solid ${SAGE}`,
-        border: '1px solid hsl(var(--sage) / 0.14)',
-        borderLeftColor: SAGE,
-        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px hsl(var(--sage) / 0.20)',
-      }}
+      className="rounded-2xl border border-border/60 bg-card p-5 text-foreground shadow-sm"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
@@ -96,7 +88,7 @@ export function FeatureDiscoveryCard() {
           </span>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
-              <TheralinkMark className="h-9 w-9 shrink-0" /> {t('featureDiscoveryCard.eyebrow')}
+              {t('featureDiscoveryCard.eyebrow')}
             </p>
             <p className="font-display mt-1 text-lg font-light leading-tight text-foreground">
               {t(`featureDiscoveryCard.features.${pick}.title`)}

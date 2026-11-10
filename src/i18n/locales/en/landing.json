@@ -181,7 +181,7 @@
       },
       "q2": {
         "question": "Is it really free?",
-        "answer": "Yes. Theralink is free for you to use — therapists pay for the platform, not clients."
+        "answer": "Yes. Theralink is free for you to use. Therapists pay for the platform, not clients."
       },
       "q3": {
         "question": "Is my information private?",
@@ -193,7 +193,7 @@
       },
       "q5": {
         "question": "What if I need to talk to someone right now?",
-        "answer": "Theralink isn't a crisis service. If you or someone else is in immediate danger, please use <help>local emergency resources</help> — Theralink can help you find them for your country."
+        "answer": "Theralink isn't a crisis service. If you or someone else is in immediate danger, please use <help>local emergency resources</help>. Theralink can help you find them for your country."
       },
       "q6": {
         "question": "Can I delete my data?",

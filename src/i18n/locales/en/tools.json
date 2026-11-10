@@ -384,9 +384,9 @@
     "habitAdded": "Habit added",
     "habitRemoved": "Habit removed",
     "toastSaveFailedTitle": "Could not save that change",
-    "howToSummary": "Track small daily habits and watch your consistency build over the week — the grid makes your streak visible so it is easier to keep going.",
+    "howToSummary": "Track small daily habits and watch your consistency build over the week. The grid makes your streak visible so it is easier to keep going.",
     "howToSteps": [
-      "Add a habit you want to build — keep it small and specific.",
+      "Add a habit you want to build. Keep it small and specific.",
       "Tap the box for today each time you do it.",
       "Look back at the week to see your pattern, not just today.",
       "Remove a habit anytime it no longer fits what you need."
@@ -399,10 +399,10 @@
     "taskPlaceholder": "Add a micro-task...",
     "emptyState": "Create your first goal to get started",
     "goalCompleted": "🎉 Goal completed!",
-    "howToSummary": "Break a bigger goal into small tasks you can actually check off — momentum comes from finishing small things, not from the size of the goal.",
+    "howToSummary": "Break a bigger goal into small tasks you can actually check off. Momentum comes from finishing small things, not from the size of the goal.",
     "howToSteps": [
       "Name a goal you are working toward.",
-      "Break it into a few small, concrete tasks — small enough to finish in one sitting.",
+      "Break it into a few small, concrete tasks. Small enough to finish in one sitting.",
       "Check off tasks as you complete them and watch the progress bar fill.",
       "Add more tasks as the goal evolves; it is fine to adjust as you go."
     ]
@@ -448,7 +448,7 @@
     "back": "Back",
     "cancel": "Cancel",
     "cancelConfirmTitle": "Discard this thought challenge?",
-    "cancelConfirmDescription": "What you've written so far — the situation, the thought, any evidence — will be lost. This can't be undone.",
+    "cancelConfirmDescription": "What you've written so far (the situation, the thought, any evidence) will be lost. This can't be undone.",
     "cancelConfirmKeepGoing": "Keep going",
     "cancelConfirmDiscard": "Discard",
     "history": "Previous Challenges",
@@ -457,7 +457,7 @@
     "newChallenge": "New Challenge",
     "saveComplete": "Save & Complete",
     "howItWorks": "How it works",
-    "howToSummary": "When an anxious thought feels overwhelming, this tool guides you through examining it objectively — finding evidence for and against it — to develop a more balanced perspective.",
+    "howToSummary": "When an anxious thought feels overwhelming, this tool guides you through examining it objectively (finding evidence for and against it) to develop a more balanced perspective.",
     "howToSteps": [
       "Write down the situation and the automatic thought exactly as it came to you.",
       "Name the emotion and how intense it felt.",
@@ -545,12 +545,12 @@
       "tomorrowMorning": "Tomorrow morning"
     },
     "revisitAt": "Revisit {{date}}",
-    "notUntil": "Not until {{date}} — you can still process it early if you need to.",
+    "notUntil": "Not until {{date}}. You can still process it early if you need to.",
     "toastSaveFailedTitle": "Could not save that",
     "howToSummary": "Instead of pushing a worry away or getting stuck in it, park it for a specific time. This gives your mind permission to stop right now, knowing you'll come back to it.",
     "howToSteps": [
       "Write down the worry and pick when you'll revisit it.",
-      "Let it go until that time comes — you've already scheduled it.",
+      "Let it go until that time comes. You've already scheduled it.",
       "When the time arrives, open it and decide what to do, if anything.",
       "Mark it processed once you've thought it through."
     ]
@@ -615,11 +615,11 @@
     "pleasureHint": "How enjoyable was it?",
     "masteryHint": "How accomplished do you feel?",
     "toastSaveFailedTitle": "Could not save that",
-    "howToSummary": "Behavioral activation fights low mood by scheduling activities that bring pleasure or a sense of accomplishment — even before you feel motivated to do them.",
+    "howToSummary": "Behavioral activation fights low mood by scheduling activities that bring pleasure or a sense of accomplishment. Even before you feel motivated to do them.",
     "howToSteps": [
-      "Pick an activity from the quick picks, or add your own — something small still counts.",
-      "Do the activity even without motivation — action usually comes before motivation, not after.",
-      "Afterward, rate how much pleasure and mastery it gave you — this builds real evidence of what helps.",
+      "Pick an activity from the quick picks, or add your own. Something small still counts.",
+      "Do the activity even without motivation. Action usually comes before motivation, not after.",
+      "Afterward, rate how much pleasure and mastery it gave you. This builds real evidence of what helps.",
       "Check your completed list when you're stuck for ideas on what to try next."
     ]
   },
@@ -657,10 +657,10 @@
     "sessionSavedDesc": "You're building healthier thinking patterns.",
     "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
     "thoughtPlaceholder": "Write down what's on your mind...",
-    "howToSummary": "Give yourself permission to think through a worry — but only for a set time. This contains rumination instead of letting it take over your whole day.",
+    "howToSummary": "Give yourself permission to think through a worry. But only for a set time. This contains rumination instead of letting it take over your whole day.",
     "howToSteps": [
       "Name the specific thought or worry you want to focus on.",
-      "Start the timer and let yourself fully think it through — no judging, no solving, just thinking.",
+      "Start the timer and let yourself fully think it through. No judging, no solving, just thinking.",
       "When time's up, stop and jot down any insight before moving on.",
       "If the worry comes back later, remind yourself you already gave it its time."
     ],
@@ -731,7 +731,7 @@
     "whatHappenedHeading": "What happened?",
     "whatHappenedSubheading": "Just the facts, without the meaning you're giving it yet.",
     "whatHappenedPlaceholder": "e.g. They didn't reply to my message / I didn't get the job / They said no when I asked",
-    "howToSummary": "Rejection often comes with a story that goes further than the facts — \"no one wants me,\" \"I'll always be alone.\" This separates what happened from that story, then tests it.",
+    "howToSummary": "Rejection often comes with a story that goes further than the facts. \"no one wants me,\" \"I'll always be alone.\" This separates what happened from that story, then tests it.",
     "howToSteps": [
       "Describe what actually happened, without interpreting it yet.",
       "Notice the story your mind is telling you about what this means.",
@@ -757,7 +757,7 @@
     "howToSummary": "These steps won't fix a bad night on their own, but doing them consistently, most nights, is what actually helps your body learn when to wind down.",
     "howToSteps": [
       "Work through tonight's checklist before you try to sleep.",
-      "Check off whatever you actually managed — partial counts.",
+      "Check off whatever you actually managed. Partial counts.",
       "Save it, and come back tomorrow night. Consistency matters more than any single night."
     ],
     "lastNightLabel": "Last night",
@@ -769,7 +769,7 @@
     "items": {
       "wakeTime": {
         "label": "Same wake time tomorrow",
-        "detail": "Even after a rough night — this is one of the strongest levers on your body clock."
+        "detail": "Even after a rough night. This is one of the strongest levers on your body clock."
       },
       "screensAway": {
         "label": "Screens away for the last 30 minutes",
@@ -785,7 +785,7 @@
       },
       "onlyWhenSleepy": {
         "label": "Only getting into bed when sleepy",
-        "detail": "Not just tired — this keeps bed linked with sleep, not frustration."
+        "detail": "Not just tired. This keeps bed linked with sleep, not frustration."
       }
     }
   },
@@ -881,7 +881,7 @@
     "howToSteps": [
       "Tap a distortion to see a real-world example of how it sounds in your head.",
       "Read the suggested reframe next to it.",
-      "Notice which ones show up most for you — that's where to focus first."
+      "Notice which ones show up most for you. That's where to focus first."
     ],
     "keyTakeaway": "Key takeaway"
   },
@@ -941,7 +941,7 @@
       "Pick the area of life where you need a boundary.",
       "Write the boundary itself in plain, simple terms.",
       "Draft a short response script you can say out loud in the moment.",
-      "Mark it \"used\" each time you say it — that builds confidence it gets easier."
+      "Mark it \"used\" each time you say it. That builds confidence it gets easier."
     ]
   },
   "communicationTemplates": {
@@ -1025,7 +1025,7 @@
         ]
       }
     ],
-    "howToSummary": "Pre-written scripts for difficult conversations — pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
+    "howToSummary": "Pre-written scripts for difficult conversations. Pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
     "howToSteps": [
       "Browse by category or look through all templates for the conversation you need.",
       "Tap a template to open it and fill in the bracketed parts with your own details.",
@@ -1097,7 +1097,7 @@
     "toastSavedTitle": "Safety plan saved",
     "howToSummary": "Build your safety plan now, while you are calm, so it is ready exactly when you need it most.",
     "howToSteps": [
-      "Fill in your warning signs and coping strategies honestly — this plan is just for you.",
+      "Fill in your warning signs and coping strategies honestly. This plan is just for you.",
       "Add people and places that help you feel distracted or grounded.",
       "List support contacts and professionals so the numbers are already in one place.",
       "Save it, and come back to update it any time your situation changes."
@@ -1226,11 +1226,11 @@
     "entryIntensity": "{{emotion}} · Intensity {{intensity}}/10",
     "emptyTitle": "No triggers logged yet.",
     "emptySubtitle": "Tracking patterns helps you and your therapist.",
-    "howToSummary": "Track what sets off strong emotions, how intense they were, and how you responded — patterns become visible once you compare a few entries.",
+    "howToSummary": "Track what sets off strong emotions, how intense they were, and how you responded. Patterns become visible once you compare a few entries.",
     "howToSteps": [
       "Log the situation as soon as you can afterward, while details are fresh.",
       "Pick the feeling it brought up and rate how intense it was.",
-      "Note how you actually responded — not how you wish you had.",
+      "Note how you actually responded. Not how you wish you had.",
       "Review past entries every so often to spot recurring triggers or useful responses."
     ]
   },
@@ -1256,7 +1256,7 @@
     "habitHint": "A 5-minute weekly habit that compounds fast.",
     "toastSavedTitle": "Reflection saved",
     "toastSavedDescription": "Great work reflecting on your week.",
-    "howToSummary": "A short weekly check-in with yourself — what went well, what was hard, and what you'd do differently — builds self-awareness over time.",
+    "howToSummary": "A short weekly check-in with yourself (what went well, what was hard, and what you'd do differently) builds self-awareness over time.",
     "howToSteps": [
       "Write one or two things that went well this week.",
       "Note what felt challenging or difficult.",
@@ -1277,9 +1277,9 @@
     "toastAddedTitle": "Challenge added",
     "toastAddFailedTitle": "Could not save challenge",
     "toastRemovedTitle": "Challenge removed",
-    "howToSummary": "Set small social challenges, track your attempts, and build confidence step by step — the goal is practice, not perfection.",
+    "howToSummary": "Set small social challenges, track your attempts, and build confidence step by step. The goal is practice, not perfection.",
     "howToSteps": [
-      "Add a small social challenge — pick an example or write your own.",
+      "Add a small social challenge. Pick an example or write your own.",
       "Rate how difficult it feels before you attempt it.",
       "After trying, log whether you did it, did it partially, or avoided it, and why.",
       "Start with easier challenges and work up to harder ones as your confidence builds."
@@ -1310,16 +1310,16 @@
   },
   "coldReset": {
     "toastLoggedTitle": "Logged",
-    "toastLogFailedTitle": "Could not log this — your reset still counts, but we could not save it",
+    "toastLogFailedTitle": "Could not log this. Your reset still counts, but we could not save it",
     "howToSummary": "Cold slows your heart rate within seconds by triggering your body's dive reflex. Work through all three steps in order, or skip ahead with \"Next step\" when you're ready to move on.",
     "howToSteps": [
       "Splash or hold something cold against your face or wrist for the step's full time.",
-      "Use \"Next step\" to move on early, or let the timer run out — either way advances you.",
+      "Use \"Next step\" to move on early, or let the timer run out. Either way advances you.",
       "After the last step, notice your breath before tapping \"I'm done\"."
     ]
   },
   "nameIt": {
-    "toastSaveFailedTitle": "Could not save this — it still counts, but we could not record it",
+    "toastSaveFailedTitle": "Could not save this. It still counts, but we could not record it",
     "oneWordPlaceholder": "One word",
     "howToSummary": "Putting a single word to a feeling settles the part of the brain that's driving it. Pick a word, sit with it for a short pause, then say how it feels.",
     "howToSteps": [
@@ -1362,7 +1362,7 @@
     "howToSummary": "Based on the Stages of Change model, this worksheet helps you figure out exactly where you are with a transition, so you can take the next realistic step instead of pushing toward one that is too far ahead.",
     "howToSteps": [
       "Describe the specific change or transition you are navigating.",
-      "Pick the stage that honestly matches where you are right now — not where you wish you were.",
+      "Pick the stage that honestly matches where you are right now. Not where you wish you were.",
       "Answer the reflection prompts for that stage.",
       "Save it and revisit later to see how your stage has shifted over time."
     ]
@@ -1475,11 +1475,11 @@
     "howToSummary": "This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.",
     "howToSteps": [
       "Answer honestly based on how you have felt recently, not how you think you should feel.",
-      "Go through all nine questions — each one feeds into one of the three dimensions below.",
+      "Go through all nine questions. Each one feeds into one of the three dimensions below.",
       "Review your results and the recommended next steps for your primary dimension.",
       "Retake it periodically and check your history to see whether things are improving."
     ],
-    "recommendationsBasedOn": "Based mainly on your {{dimension}} score — that's where these will help most.",
+    "recommendationsBasedOn": "Based mainly on your {{dimension}} score. That's where these will help most.",
     "recommendationsBalanced": "Your three areas are fairly balanced, so these cover a bit of everything."
   },
   "tippSkillTool": {
@@ -1551,7 +1551,7 @@
     "useAnotherTechnique": "Use another technique",
     "toastSaved": "TIPP session saved",
     "toastSaveFailed": "Could not save. try again",
-    "howToSummary": "TIPP uses your body's physiology to bring down overwhelming emotion fast — pick one technique and follow it through.",
+    "howToSummary": "TIPP uses your body's physiology to bring down overwhelming emotion fast. Pick one technique and follow it through.",
     "howToSteps": [
       "Choose the technique that fits what you have available right now.",
       "Rate how intense the feeling is before you start.",
@@ -1609,7 +1609,7 @@
     "howToSummary": "How you learned to connect early in life shapes your relationship patterns now. Tap each style to see its traits.",
     "howToSteps": [
       "Tap each attachment style to read its core pattern and traits.",
-      "Notice which style(s) sound most like you — most people are a mix depending on the relationship.",
+      "Notice which style(s) sound most like you. Most people are a mix depending on the relationship.",
       "Use this as a starting point for self-understanding, not a fixed label."
     ]
   },
@@ -1758,7 +1758,7 @@
     "howToSteps": [
       "Notice the urge without acting on it.",
       "Watch it rise, peak, and pass like a wave.",
-      "Stay present — most urges lose their peak intensity within about 15 minutes."
+      "Stay present. Most urges lose their peak intensity within about 15 minutes."
     ]
   },
   "relapsePreventionPlan": {
@@ -1803,7 +1803,7 @@
   "needFinder": {
     "showMe": "Show me",
     "basedOnWhatYouWrote": "Based on what you wrote. These stay here while you work through them.",
-    "openAgain": "Opened — start again",
+    "openAgain": "Opened, start again",
     "open": "Open"
   },
   "sit": {

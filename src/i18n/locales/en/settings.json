@@ -267,7 +267,7 @@
       },
       "toolkitSharing": {
         "title": "Share my Toolkit & Moments activity with my therapist",
-        "description": "Only applies if you are connected to a therapist and have sharing turned on above. Off by default — new Toolkit exercises and Moments won't be included in session prep until you turn this on."
+        "description": "Only applies if you are connected to a therapist and have sharing turned on above. Off by default. New Toolkit exercises and Moments won't be included in session prep until you turn this on."
       }
     }
   },
@@ -284,7 +284,7 @@
     },
     "toasts": {
       "sendFailed": "Could not send report. Please email info@theralinkapp.me instead.",
-      "sent": "Thanks — your report was sent to the team."
+      "sent": "Thanks. Your report was sent to the team."
     }
   },
   "clientHelpSupportCard": {
@@ -450,7 +450,7 @@
   },
   "nudgeTimeCard": {
     "title": "When should we reach you?",
-    "description": "Pick the exact time for your daily check-in reminder, daily moment, and weekly progress summary — a gentle nudge, on your schedule, not ours.",
+    "description": "Pick the exact time for your daily check-in reminder, daily moment, and weekly progress summary. A gentle nudge, on your schedule, not ours.",
     "sendLabel": "Send my reminders at",
     "helperText": "In your local time ({{timezone}}). Turn individual reminders on or off above.",
     "toasts": {
@@ -478,7 +478,7 @@
   },
   "pushNotificationCard": {
     "title": "Reminders",
-    "unsupportedDescription": "This device or browser does not support notifications. You can still use Theralink normally — nothing depends on reminders.",
+    "unsupportedDescription": "This device or browser does not support notifications. You can still use Theralink normally. Nothing depends on reminders.",
     "supportedDescription": "Gentle nudges on this device. You choose the time, and you can turn everything off in one switch.",
     "master": {
       "label": "Notifications",

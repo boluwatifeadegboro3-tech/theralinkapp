@@ -98,7 +98,7 @@
     "genericError": "Error",
     "messageTherapist": "Message your therapist",
     "requestReschedule": "Request reschedule",
-    "reschedulingSession": "Rescheduling your session on {{date}} — pick a new time below.",
+    "reschedulingSession": "Rescheduling your session on {{date}}. Pick a new time below.",
     "cancelReschedule": "Cancel",
     "loadErrorDescription": "Something went wrong loading your therapist connection. Please try again."
   },
@@ -119,8 +119,8 @@
     "generic": "Something went wrong",
     "networkError": "Network error. Please check your connection.",
     "unauthorized": "You are not authorized to perform this action.",
-    "completionNotSaved": "That didn't save to your wellbeing history — your progress on this action is still recorded.",
-    "feedbackNotSaved": "That feedback didn't save — please try again."
+    "completionNotSaved": "That didn't save to your wellbeing history. Your progress on this action is still recorded.",
+    "feedbackNotSaved": "That feedback didn't save. Please try again."
   },
   "time": {
     "today": "Today",
@@ -313,7 +313,7 @@
     "backToHome": "Back to home",
     "meta": {
       "title": "Contact Us",
-      "description": "Have a question about Theralink? Get in touch with our team — we usually reply within one business day."
+      "description": "Have a question about Theralink? Get in touch with our team. We usually reply within one business day."
     },
     "openTicket": "Open a support ticket"
   },
@@ -427,7 +427,7 @@
     },
     "meta": {
       "title": "App Guide",
-      "description": "A complete walkthrough of everything Theralink offers — therapeutic tools, guided programmes, Thera AI, professional support, progress and more."
+      "description": "A complete walkthrough of everything Theralink offers. Therapeutic tools, guided programmes, Thera AI, professional support, progress and more."
     }
   },
   "becomeTherapistPage": {
@@ -511,10 +511,10 @@
     "pricingTitle": "Simple, transparent pricing",
     "pricingSubtitle": "Start free. Upgrade only when you outgrow your client limit.",
     "billedAnnually": "billed annually",
-    "pricingFootnote": "Prices in GBP. Clients always use Theralink for free — you're never charged on their behalf. Cancel anytime.",
+    "pricingFootnote": "Prices in GBP. Clients always use Theralink for free. You're never charged on their behalf. Cancel anytime.",
     "meta": {
       "title": "For Therapists",
-      "description": "Join Theralink's therapist network — support clients between sessions with AI-powered session prep, assignable tools, and real-time insights. Free to apply."
+      "description": "Join Theralink's therapist network. Support clients between sessions with AI-powered session prep, assignable tools, and real-time insights. Free to apply."
     }
   },
   "questionnaireQuestions": {

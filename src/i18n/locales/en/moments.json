@@ -55,7 +55,7 @@
   "reflection": {
     "howAreYouNow": "How are you now?",
     "triggerLabel": "What might have triggered this? (optional)",
-    "triggerPlaceholder": "No pressure — skip if you'd rather not say",
+    "triggerPlaceholder": "No pressure. Skip if you'd rather not say",
     "better": "better",
     "same": "same",
     "worse": "worse",
@@ -321,7 +321,7 @@
     },
     "overthinking": {
       "circuitBreak": {
-        "label": "Circuit break — 60 seconds",
+        "label": "Circuit break. 60 seconds",
         "body": "Stand up, shake it out, look across the room."
       },
       "writeLoop": {
@@ -448,7 +448,7 @@
     "talkToThera": "Talk to Thera",
     "thatsEnough": "That's enough",
     "done": "You stayed with it. That counts.",
-    "howItWorks": "Numbness is protective, not a problem to fix quickly. These are small, no-pressure nudges toward feeling something again — notice one thing, don't force anything."
+    "howItWorks": "Numbness is protective, not a problem to fix quickly. These are small, no-pressure nudges toward feeling something again. Notice one thing, don't force anything."
   },
   "low": {
     "headingPlain": "Low is allowed.",
@@ -476,7 +476,7 @@
     "savedNote": "Saved to your journal, so this day is part of what Theralink tracks for you.",
     "twoMinuteReset": "A two minute reset",
     "seeJournal": "See your journal",
-    "howItWorks": "Naming the weight, choosing one small act of care, and noting what's helped before — not to lift your mood right away, just to be witnessed by yourself today."
+    "howItWorks": "Naming the weight, choosing one small act of care, and noting what's helped before. Not to lift your mood right away, just to be witnessed by yourself today."
   },
   "overthinking": {
     "headingPlain": "Your brain is looping.",
@@ -484,7 +484,7 @@
     "subtitle": "Get the thoughts out. Then we break the loop.",
     "quote": "What's the thought that keeps coming back? Write it here. Get it out of your head and onto the page.",
     "placeholder": "I keep thinking about…",
-    "circuitBreak": "Circuit break — 60 seconds",
+    "circuitBreak": "Circuit break. 60 seconds",
     "circuitBreakBody": "Physical pattern interrupt. Stand up, shake it out.",
     "talkToThera": "Talk to Thera",
     "whatsUnderneath": "What's underneath?",
@@ -505,7 +505,7 @@
     "savedBody": "It doesn't have to stay in your head right now. Come back to it whenever you're ready.",
     "underneathHeading": "Thank you for going deeper.",
     "underneathBody": "Whatever you found, it's saved. You can pick this back up anytime.",
-    "howItWorks": "Write it down to get it out of your head — then, if you want, the 60-second circuit break gives your body something physical to do instead of looping. Writing and the exercise both stay available; neither rules out the other."
+    "howItWorks": "Write it down to get it out of your head. Then, if you want, the 60-second circuit break gives your body something physical to do instead of looping. Writing and the exercise both stay available; neither rules out the other."
   },
   "overwhelmed": {
     "settleHeading": "Let's slow the breath first.",
@@ -539,7 +539,7 @@
       "stepDefault": "Drink a glass of water, then do the one thing already in front of you.",
       "why": "Small is enough right now."
     },
-    "howItWorks": "A slow paced breath first, in time with the circle growing and shrinking — no thinking required. Then you'll offload what's weighing on you and we'll help you pick just one thing to start with."
+    "howItWorks": "A slow paced breath first, in time with the circle growing and shrinking. No thinking required. Then you'll offload what's weighing on you and we'll help you pick just one thing to start with."
   },
   "spiralling": {
     "heading": "Let's slow this down together",
@@ -552,7 +552,7 @@
     "talkToThera": "Talk to Thera",
     "done": "That's {{target}} rounds.",
     "doneBody": "Notice your shoulders. Notice your jaw.",
-    "howItWorks": "This is 4-7-8 breathing — breathe in for 4, hold for 7, breathe out for 8. The long exhale slows your heart rate and tells your body it's safe to stop spiraling."
+    "howItWorks": "This is 4-7-8 breathing. Breathe in for 4, hold for 7, breathe out for 8. The long exhale slows your heart rate and tells your body it's safe to stop spiraling."
   },
   "grief": {
     "heading": "Grief comes in waves, not stages",
@@ -566,7 +566,7 @@
     "breatheBody": "90 seconds of slow, witnessed breath.",
     "talkToThera": "Talk to Thera",
     "footer": "or sit here. the candle is enough.",
-    "howItWorks": "There's no fixing grief, only moving through it. Pick whichever feels possible right now — sitting with a memory, writing what you didn't get to say, or just breathing for a minute.",
+    "howItWorks": "There's no fixing grief, only moving through it. Pick whichever feels possible right now. Sitting with a memory, writing what you didn't get to say, or just breathing for a minute.",
     "checkInCta": "How am I feeling now?"
   },
   "cant_sleep": {
@@ -628,7 +628,7 @@
     "done": "You're here.",
     "coldWater": "Cold water",
     "talkToThera": "Talk to Thera",
-    "howItWorks": "The 5-4-3-2-1 technique: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste — in that order. Working through the senses pulls your attention out of your head and back into the room."
+    "howItWorks": "The 5-4-3-2-1 technique: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste. In that order. Working through the senses pulls your attention out of your head and back into the room."
   },
   "faraway": {
     "heading": "Let's find your way back, slowly",
@@ -685,7 +685,7 @@
     "underneathWord5": "shame",
     "underneathWord6": "unmet need",
     "namingEnough": "naming is enough. no answer required.",
-    "howItWorks": "Anger needs somewhere to go before it can talk. Move your body for 90 seconds, write without filtering, or name what's underneath it — whichever feels most true right now.",
+    "howItWorks": "Anger needs somewhere to go before it can talk. Move your body for 90 seconds, write without filtering, or name what's underneath it. Whichever feels most true right now.",
     "imDone": "I'm done"
   },
   "lonely": {
@@ -713,7 +713,7 @@
     "headingPlain": "Your body is alarming.",
     "headingEmphasis": "Let's bring it back down.",
     "subtitle": "This is physical. We treat it physically first.",
-    "quote": "Panic is a false alarm — but the body doesn't know that yet. Help it feel safe.",
+    "quote": "Panic is a false alarm. But the body doesn't know that yet. Help it feel safe.",
     "anchor1Label": "Cold water on your face or wrists",
     "anchor1Body": "Activates the dive reflex. Slows the heart rate. Do this first.",
     "anchor2Label": "Press your feet hard into the floor",
@@ -722,12 +722,12 @@
     "anchor3Body": "In for 4. Out for 8. Repeat until the wave passes.",
     "breathInCount": "in… 4",
     "breathOutCount": "out… 8",
-    "doneNext": "Done — next",
+    "doneNext": "Done, next",
     "waveIsPassing": "The wave is passing",
     "closingQuote": "The wave will pass. It always does.",
     "talkToThera": "Talk to Thera",
     "needGrounding": "I need grounding",
     "done": "The wave will pass. It always does.",
-    "howItWorks": "Panic is a body state, not a thinking problem — these three work on the body directly: cool down, feel your feet on the ground, then slow your breath, in that order."
+    "howItWorks": "Panic is a body state, not a thinking problem. These three work on the body directly: cool down, feel your feet on the ground, then slow your breath, in that order."
   }
 }

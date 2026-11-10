@@ -97,7 +97,7 @@
     "browserSuggests": "Your browser suggests {{country}}.",
     "useCountry": "Use {{country}}",
     "immediateDangerTitle": "If you may be in immediate danger",
-    "callNumber": "Call {{number}} — {{label}}",
+    "callNumber": "Call {{number}} ({{label}})",
     "callLine": "Call {{number}}",
     "textLine": "Text {{number}}",
     "chatOnline": "Chat online (opens {{hostname}})",

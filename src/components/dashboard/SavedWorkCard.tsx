@@ -24,13 +24,7 @@ export function SavedWorkCard() {
       initial={reduceMotion ? false : riseIn.initial}
       animate={riseIn.animate}
       transition={riseIn.transition}
-      className="rounded-2xl p-5 text-foreground"
-      style={{
-        borderLeft: `3px solid ${SAGE}`,
-        border: '1px solid hsl(var(--sage) / 0.14)',
-        borderLeftColor: SAGE,
-        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px hsl(var(--sage) / 0.20)',
-      }}
+      className="rounded-2xl border border-border/60 bg-card p-5 text-foreground shadow-sm"
     >
       <Button
         type="button"
