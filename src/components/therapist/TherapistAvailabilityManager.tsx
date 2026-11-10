@@ -167,7 +167,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">{t('availability.day')}</span>
               <Select value={newDay} onValueChange={setNewDay}>
-                <SelectTrigger className="w-32 h-8 text-xs">
+                <SelectTrigger className="w-32 h-8 text-xs" aria-label={t('availability.day')}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -180,7 +180,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">{t('availability.startTime')}</span>
               <Select value={newStart} onValueChange={setNewStart}>
-                <SelectTrigger className="w-24 h-8 text-xs">
+                <SelectTrigger className="w-24 h-8 text-xs" aria-label={t('availability.startTime')}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="max-h-48">
@@ -191,7 +191,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">{t('availability.endTime')}</span>
               <Select value={newEnd} onValueChange={setNewEnd}>
-                <SelectTrigger className="w-24 h-8 text-xs">
+                <SelectTrigger className="w-24 h-8 text-xs" aria-label={t('availability.endTime')}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="max-h-48">
@@ -236,6 +236,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
                     size="icon"
                     className="h-7 w-7 text-muted-foreground hover:text-destructive"
                     onClick={() => removeSlot(slot.id)}
+                    aria-label={t('availability.remove')}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>

@@ -128,12 +128,12 @@ export function TherapistSettingsView({
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4 rounded-xl border border-card-border p-3">
               <div>
-                <Label className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
+                <Label htmlFor="allow-client-messaging" className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
                 <p className="text-xs text-muted-foreground">
                   {t('therapistSettingsView.allowMessagingDesc')}
                 </p>
               </div>
-              <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
+              <Switch id="allow-client-messaging" checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
             </div>
             <BoundariesCard />
             <QuietModeCard />

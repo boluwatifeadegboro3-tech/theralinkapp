@@ -68,7 +68,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <Progress value={usagePercentage} className="w-24" />
+              <Progress value={usagePercentage} className="w-24" aria-label={t('therapistSubscriptionCard.clientUsage')} />
               {isPaid ? (
                 <Button variant="outline" size="sm" onClick={openCustomerPortal}>
                   {t('therapistSubscriptionCard.manage')}
@@ -119,6 +119,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <Progress
                 value={usagePercentage}
                 className={isNearLimit ? '[&>div]:bg-amber-500' : ''}
+                aria-label={t('therapistSubscriptionCard.clientUsage')}
               />
             )}
             {isNearLimit && (
@@ -162,7 +163,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
                 {t('therapistSubscriptionCard.upgradeUnlock')}
               </p>
-              <Progress value={usagePercentage} className="mt-2 [&>div]:bg-amber-500" />
+              <Progress value={usagePercentage} className="mt-2 [&>div]:bg-amber-500" aria-label={t('therapistSubscriptionCard.clientUsage')} />
             </div>
           </div>
         </CardContent>

@@ -63,7 +63,11 @@ export const ClientEngagementScore = ({
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="relative pt-1">
-          <Progress value={metrics.total} className="h-3" />
+          <Progress
+            value={metrics.total}
+            className="h-3"
+            aria-label={t('engagement.scoreTitle', 'Engagement Score')}
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-4 pt-2">
@@ -75,7 +79,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.checkIn)}>{metrics.checkIn}%</span>
             </div>
-            <Progress value={metrics.checkIn} className="h-1.5" />
+            <Progress value={metrics.checkIn} className="h-1.5" aria-label={t('engagement.checkIns', 'Check-ins')} />
           </div>
 
           <div className="space-y-1">
@@ -86,7 +90,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.assignment)}>{metrics.assignment}%</span>
             </div>
-            <Progress value={metrics.assignment} className="h-1.5" />
+            <Progress value={metrics.assignment} className="h-1.5" aria-label={t('engagement.assignments', 'Assignments')} />
           </div>
 
           <div className="space-y-1">
@@ -97,7 +101,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.module)}>{metrics.module}%</span>
             </div>
-            <Progress value={metrics.module} className="h-1.5" />
+            <Progress value={metrics.module} className="h-1.5" aria-label={t('engagement.modules', 'Modules')} />
           </div>
 
           <div className="space-y-1">
@@ -108,7 +112,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.activity)}>{metrics.activity}%</span>
             </div>
-            <Progress value={metrics.activity} className="h-1.5" />
+            <Progress value={metrics.activity} className="h-1.5" aria-label={t('engagement.activity', 'Activity')} />
           </div>
         </div>
       </CardContent>

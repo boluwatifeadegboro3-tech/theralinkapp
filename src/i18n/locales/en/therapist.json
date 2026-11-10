@@ -172,6 +172,7 @@
     "removeConfirmDesc": "Are you sure you want to remove {{name}} from your client list? They will no longer be able to communicate with you through the platform.",
     "cancel": "Cancel",
     "editName": "Edit name",
+    "moreActionsAria": "More actions",
     "saveName": "Save name",
     "customNamePlaceholder": "Enter client label...",
     "selectClient": "Select client",
@@ -528,6 +529,8 @@
       "workStress": "Work stress"
     },
     "customThemePlaceholder": "Add your own theme…",
+    "addCustomThemeAria": "Add custom theme",
+    "addActionItemAria": "Add action item",
     "noDetailsRecorded": "No details recorded."
   },
   "sessionPrep": {
@@ -628,12 +631,14 @@
       "title": "Treatment Goals",
       "description": "Track therapeutic goals for {{name}}.",
       "placeholder": "Add a treatment goal...",
+      "addAria": "Add goal",
       "noGoals": "No goals added yet.",
       "done": "Done"
     },
     "milestones": {
       "title": "Therapy Milestones",
       "placeholder": "Record a milestone achieved...",
+      "addAria": "Add milestone",
       "noMilestones": "No milestones recorded yet.",
       "delete": "Delete milestone"
     },
@@ -744,6 +749,7 @@
     "memberActive": "Active",
     "noReports": "No reports for this circle.",
     "addNotePlaceholder": "Log a note about this circle…",
+    "submitNoteAria": "Submit note",
     "noteLogged": "Note logged",
     "loggedByYou": "Logged by you",
     "reportedBy": "Reported by {{name}}",
@@ -975,7 +981,8 @@
     "statusInactive": "Inactive",
     "lastActivityNever": "Never",
     "lastActivityLine": "{{reason}} · Last activity {{time}}",
-    "view": "View"
+    "view": "View",
+    "chatAria": "Chat with {{name}}"
   },
   "credentialReverificationBanner": {
     "title": "Credentials under re-verification",
@@ -1070,6 +1077,9 @@
     "add": "Add",
     "noWindows": "No windows set. when notifications are off, all signals stay quiet until you open Theralink.",
     "to": "to",
+    "dayOfWeekAria": "Day of week",
+    "startTimeAria": "Start time",
+    "endTimeAria": "End time",
     "removeWindow": "Remove window",
     "saveError": "Could not save",
     "daysShort": [
@@ -1751,6 +1761,7 @@
     "addAClient": "Add a client",
     "toStartWritingObservations": " to start writing observations.",
     "selectClientPlaceholder": "Select a client…",
+    "selectClientAria": "Select a client",
     "notePlaceholder": "Capture an observation, theme, or follow-up…",
     "saved": "✓ Saved",
     "saving": "Saving…",
@@ -1946,6 +1957,7 @@
     "badge": "Find a Therapist",
     "heading": "Find Support",
     "subtitle": "Browse vetted therapists and request a session.",
+    "therapistsHeading": "Therapists",
     "viewPendingRequests": "View pending requests",
     "viewProfile": "View profile",
     "loadErrorTitle": "Couldn't load therapists",
@@ -2779,7 +2791,8 @@
     "suggestionMoodDeclining": "Review {{name}}. mood declining",
     "suggestionReply": "Reply to {{name}}",
     "completedCount": "Completed ({{count}})",
-    "empty": "No tasks yet. Add one above or click a suggestion."
+    "empty": "No tasks yet. Add one above or click a suggestion.",
+    "removeTaskAria": "Remove task: {{text}}"
   },
   "clientsTab": {
     "pendingInvitationsCount_one": "{{count}} invitation awaiting a response",
@@ -2815,6 +2828,7 @@
     "updateError": "Could not update the charge. Please try again."
   },
   "clientDetailPanel": {
+    "backAria": "Back",
     "overview": "Overview",
     "chat": "Chat",
     "chatUnavailableExternal": "Chat isn't available for external (non-Theralink) clients."

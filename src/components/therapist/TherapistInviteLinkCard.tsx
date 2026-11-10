@@ -94,11 +94,12 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
       </p>
 
       <div className="space-y-2">
-        <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+        <label htmlFor="invite-link-value" className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
           {t('therapistInviteLinkCard.shareableLink')}
         </label>
         <div className="flex gap-2">
           <Input
+            id="invite-link-value"
             readOnly
             value={loading ? t('therapistInviteLinkCard.loading') : link}
             className="font-mono text-xs"
@@ -118,11 +119,12 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
       </div>
 
       <div className="space-y-2">
-        <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+        <label htmlFor="invite-short-code" className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
           {t('therapistInviteLinkCard.shortCode')}
         </label>
         <div className="flex gap-2">
           <Input
+            id="invite-short-code"
             readOnly
             value={loading ? t('therapistInviteLinkCard.shortCodeLoading') : shortCode}
             className="font-mono text-base tracking-widest"

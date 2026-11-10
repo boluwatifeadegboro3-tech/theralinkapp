@@ -628,6 +628,7 @@ export function ModerationTab() {
                       size="sm"
                       disabled={submittingNote || !(noteDrafts[assignment.circle_id] ?? '').trim()}
                       onClick={() => submitNote(assignment.circle_id)}
+                      aria-label={t('moderation.submitNoteAria')}
                     >
                       <Send className="h-4 w-4" />
                     </Button>

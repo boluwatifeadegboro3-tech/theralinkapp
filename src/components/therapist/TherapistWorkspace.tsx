@@ -286,7 +286,7 @@ export function TherapistWorkspace({
             <h3 className="text-lg font-semibold text-foreground">{t('workspace.title')}</h3>
           </div>
           <Select value={selectedClientId} onValueChange={handleClientChange}>
-            <SelectTrigger className="w-full sm:w-64">
+            <SelectTrigger className="w-full sm:w-64" aria-label={t('clients.selectClient')}>
               <SelectValue placeholder={t('clients.selectClient')} />
             </SelectTrigger>
             <SelectContent>
@@ -408,7 +408,7 @@ export function TherapistWorkspace({
                   onKeyDown={(e) => e.key === 'Enter' && addGoal()}
                   className="text-sm min-w-0"
                 />
-                <Button size="sm" onClick={addGoal} className="shrink-0">
+                <Button size="sm" onClick={addGoal} className="shrink-0" aria-label={t('workspace.goals.addAria')}>
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>
@@ -459,7 +459,7 @@ export function TherapistWorkspace({
                   onKeyDown={(e) => e.key === 'Enter' && addMilestone()}
                   className="text-sm min-w-0"
                 />
-                <Button size="sm" onClick={addMilestone} variant="outline" className="shrink-0">
+                <Button size="sm" onClick={addMilestone} variant="outline" className="shrink-0" aria-label={t('workspace.milestones.addAria')}>
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>

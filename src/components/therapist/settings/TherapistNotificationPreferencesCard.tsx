@@ -83,10 +83,11 @@ export function TherapistNotificationPreferencesCard() {
         {ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">
-              <Label className="text-sm">{t(row.labelKey)}</Label>
+              <Label htmlFor={`notif-${row.key}`} className="text-sm">{t(row.labelKey)}</Label>
               <p className="text-xs text-muted-foreground">{t(row.descKey)}</p>
             </div>
             <Switch
+              id={`notif-${row.key}`}
               checked={prefs[row.key]}
               onCheckedChange={(v) => update(row.key, v)}
               disabled={!loaded}
@@ -101,10 +102,11 @@ export function TherapistNotificationPreferencesCard() {
         {EMAIL_ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">
-              <Label className="text-sm">{t(row.labelKey)}</Label>
+              <Label htmlFor={`notif-${row.key}`} className="text-sm">{t(row.labelKey)}</Label>
               <p className="text-xs text-muted-foreground">{t(row.descKey)}</p>
             </div>
             <Switch
+              id={`notif-${row.key}`}
               checked={prefs[row.key]}
               onCheckedChange={(v) => update(row.key, v)}
               disabled={!loaded}

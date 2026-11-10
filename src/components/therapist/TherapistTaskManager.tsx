@@ -111,11 +111,15 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
 
       {/* Task list */}
       <div className="space-y-1.5">
-        {pending.map(t => (
-          <div key={t.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-card border border-border">
-            <input type="checkbox" checked={false} onChange={() => toggleTask(t.id)} className="accent-primary" />
-            <span className="text-sm flex-1">{t.text}</span>
-            <button onClick={() => removeTask(t.id)} className="text-muted-foreground hover:text-destructive">
+        {pending.map(task => (
+          <div key={task.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-card border border-border">
+            <input type="checkbox" checked={false} onChange={() => toggleTask(task.id)} aria-label={task.text} className="accent-primary" />
+            <span className="text-sm flex-1">{task.text}</span>
+            <button
+              onClick={() => removeTask(task.id)}
+              aria-label={t('taskManager.removeTaskAria', { text: task.text })}
+              className="text-muted-foreground hover:text-destructive"
+            >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -123,11 +127,15 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
         {done.length > 0 && (
           <>
             <p className="text-[11px] text-muted-foreground pt-3">{t('taskManager.completedCount', { count: done.length })}</p>
-            {done.map(t => (
-              <div key={t.id} className="flex items-center gap-3 px-3 py-2 rounded-xl opacity-50">
-                <input type="checkbox" checked onChange={() => toggleTask(t.id)} className="accent-primary" />
-                <span className="text-sm flex-1 line-through">{t.text}</span>
-                <button onClick={() => removeTask(t.id)} className="text-muted-foreground hover:text-destructive">
+            {done.map(task => (
+              <div key={task.id} className="flex items-center gap-3 px-3 py-2 rounded-xl opacity-50">
+                <input type="checkbox" checked onChange={() => toggleTask(task.id)} aria-label={task.text} className="accent-primary" />
+                <span className="text-sm flex-1 line-through">{task.text}</span>
+                <button
+                  onClick={() => removeTask(task.id)}
+                  aria-label={t('taskManager.removeTaskAria', { text: task.text })}
+                  className="text-muted-foreground hover:text-destructive"
+                >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>

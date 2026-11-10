@@ -211,6 +211,7 @@ export default function TherapistMarketplace() {
           </p>
         </div>
 
+        <h2 className="sr-only">{t('marketplace.therapistsHeading')}</h2>
         <TherapistDiscoveryPanel
           therapists={therapists}
           loading={loading}
