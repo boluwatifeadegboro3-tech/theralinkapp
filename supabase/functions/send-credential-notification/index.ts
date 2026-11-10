@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
+import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
 
 const resendApiKey = Deno.env.get("RESEND_API_KEY");
 
@@ -243,6 +244,14 @@ const handler = async (req: Request): Promise<Response> => {
     const therapistEmail = profileData.email;
     const therapistName = escapeHtml(profileData.nickname || "Therapist");
     logStep("Found therapist", { therapistId });
+
+    if (await isEmailSuppressed(supabaseClient, therapistEmail)) {
+      logStep("Recipient is suppressed, skipping send", { therapistId });
+      return new Response(JSON.stringify({ success: true, skipped: "suppressed" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
 
     // Get email template (rejectionReason is also user/admin-supplied text)
     const template = getEmailTemplate(type, {

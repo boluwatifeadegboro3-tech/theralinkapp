@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
 
 const resendApiKey = Deno.env.get("RESEND_API_KEY");
 
@@ -123,7 +124,9 @@ serve(async (req) => {
 
     // Email is best-effort — don't fail the request if Resend rejects
     // (e.g. unverified domain in test mode).
-    if (resendApiKey) {
+    if (resendApiKey && await isEmailSuppressed(supabase, profile.email)) {
+      console.warn("send-connection-notification recipient is suppressed, skipping email", { therapistId });
+    } else if (resendApiKey) {
       try {
         const res = await fetch("https://api.resend.com/emails", {
           method: "POST",

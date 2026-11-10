@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
+import { isEmailSuppressed } from '../_shared/suppressed-emails.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -63,6 +64,13 @@ serve(async (req) => {
       });
     }
     const email = authUser.user.email;
+
+    if (await isEmailSuppressed(adminClient, email)) {
+      return new Response(JSON.stringify({ success: true, skipped: 'suppressed' }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     // Resolve the role server-side from user_roles. The caller hint is only a
     // fallback for brand-new signups whose role row has not landed yet.
