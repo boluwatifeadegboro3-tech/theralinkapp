@@ -110,3 +110,6 @@ verify_jwt = false
 
   [functions.unsubscribe-reengagement]
     verify_jwt = false
+
+  [functions.handle-email-unsubscribe]
+    verify_jwt = false

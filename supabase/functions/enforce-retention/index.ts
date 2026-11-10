@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -67,7 +68,9 @@ serve(async (req) => {
 
         // Final warning email
         const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-        if (RESEND_API_KEY && p.email) {
+        if (RESEND_API_KEY && p.email && await isEmailSuppressed(admin, p.email)) {
+          console.warn("retention email skipped, recipient suppressed", { user_id: p.id });
+        } else if (RESEND_API_KEY && p.email) {
           try {
             await fetch("https://api.resend.com/emails", {
               method: "POST",

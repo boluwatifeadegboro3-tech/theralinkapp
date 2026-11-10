@@ -5,6 +5,7 @@
 // Sends at most once per email address — reminder_sent_at gates re-sends.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -79,6 +80,13 @@ serve(async (req) => {
       if (alreadySignedUp.has(row.email.toLowerCase())) {
         // Mark as handled so it's never re-checked, without sending anything.
         await supabase.from("pending_signups").update({ reminder_sent_at: new Date().toISOString() }).eq("id", row.id);
+        continue;
+      }
+
+      if (await isEmailSuppressed(supabase, row.email)) {
+        // Mark as handled so it's never re-checked, without sending anything.
+        await supabase.from("pending_signups").update({ reminder_sent_at: new Date().toISOString() }).eq("id", row.id);
+        console.log(`Skipping signup reminder to ${row.id}: recipient is suppressed`);
         continue;
       }
 

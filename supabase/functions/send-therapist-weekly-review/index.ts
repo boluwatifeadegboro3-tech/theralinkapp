@@ -3,6 +3,7 @@
 //  Here's what you might want to glance at before Monday."
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { isEmailSuppressed } from '../_shared/suppressed-emails.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -11,6 +12,23 @@ const corsHeaders = {
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 const FROM = 'Theralink <info@theralinkapp.me>';
+const UNSUBSCRIBE_SECRET = Deno.env.get('UNSUBSCRIBE_HMAC_SECRET')!;
+
+// Same token format as unsubscribe-reengagement/send-reengagement-email:
+// base64(userId|timestamp|HMAC-SHA256(userId|timestamp)).
+async function generateUnsubscribeToken(userId: string): Promise<string> {
+  const timestamp = Date.now().toString();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(UNSUBSCRIBE_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${userId}|${timestamp}`));
+  const hmacHex = Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+  return btoa(`${userId}|${timestamp}|${hmacHex}`);
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -90,13 +108,23 @@ Deno.serve(async (req) => {
       // Profile + email
       const { data: tProfile } = await supabase
         .from('profiles')
-        .select('nickname')
+        .select('nickname, therapist_weekly_review_unsubscribed')
         .eq('id', therapistId)
         .maybeSingle();
+
+      if ((tProfile as any)?.therapist_weekly_review_unsubscribed) {
+        sent.push({ therapistId, status: 'unsubscribed' });
+        continue;
+      }
 
       const { data: { user: authUser } } = await supabase.auth.admin.getUserById(therapistId);
       const email = authUser?.email;
       if (!email) continue;
+
+      if (await isEmailSuppressed(supabase, email)) {
+        sent.push({ therapistId, status: 'suppressed' });
+        continue;
+      }
 
       // Active clients
       const { data: rels } = await supabase
@@ -140,6 +168,9 @@ Deno.serve(async (req) => {
         ? "No one's flagged as having a heavier week. That's worth a small breath of relief."
         : `${heavierNicknames.length} client${heavierNicknames.length === 1 ? '' : 's'} ${heavierNicknames.length === 1 ? 'has' : 'have'} had a heavier-than-usual week: ${safeHeavier.join(', ')}${heavierNicknames.length > 6 ? '…' : ''}.`;
 
+      const unsubscribeToken = await generateUnsubscribeToken(therapistId);
+      const unsubscribeUrl = `https://theralinkapp.me/email-unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
+
       const html = `
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#1a1a1a;line-height:1.55;">
           <p style="font-size:13px;color:#7a7a7a;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 20px;">Sunday morning · Theralink</p>
@@ -149,7 +180,7 @@ Deno.serve(async (req) => {
           <p style="font-size:15px;margin:0 0 22px;">${heavyLine}</p>
           <p style="font-size:14px;color:#5a5a5a;margin:0 0 22px;">No need to do anything now. When you next log in, the people who'd most appreciate a closer look will be at the top of your client list.</p>
           <a href="https://theralinkapp.me/therapist" style="display:inline-block;background:#3a7563;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;">Open Monday's view</a>
-          <p style="font-size:11px;color:#9a9a9a;margin:32px 0 0;">You're receiving this because you have active clients on Theralink. <a href="https://theralinkapp.me/email-unsubscribe" style="color:#9a9a9a;">Unsubscribe</a>.</p>
+          <p style="font-size:11px;color:#9a9a9a;margin:32px 0 0;">You're receiving this because you have active clients on Theralink. <a href="${unsubscribeUrl}" style="color:#9a9a9a;">Unsubscribe</a>.</p>
         </div>
       `;
 
