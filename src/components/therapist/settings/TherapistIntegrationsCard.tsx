@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Plug, Calendar, Video, CreditCard } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
 import { useAuth } from '@/lib/auth'
 import { supabase } from '@/integrations/supabase/client'
 
@@ -69,7 +70,8 @@ export function TherapistIntegrationsCard() {
   const zoom = connections.find((c) => c.provider === 'zoom')
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+    <Card>
+    <CardContent className="p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
         <Plug className="h-4 w-4 text-primary" /> {t('therapistIntegrationsCard.title')}
       </h3>
@@ -131,6 +133,7 @@ export function TherapistIntegrationsCard() {
         </div>
       </div>
       {loading && <p className="text-xs text-muted-foreground">{t('therapistIntegrationsCard.loadingConnectionStatus')}</p>}
-    </div>
+    </CardContent>
+    </Card>
   )
 }

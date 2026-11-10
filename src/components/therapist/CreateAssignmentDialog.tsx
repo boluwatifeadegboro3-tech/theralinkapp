@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { EmptyState } from '@/components/common/EmptyState';
 import {
   Dialog,
   DialogContent,
@@ -155,7 +156,7 @@ export function CreateAssignmentDialog({
             </div>
 
             {activeClients.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-3 text-center">{t('assignments.noActiveClients')}</p>
+              <EmptyState title={t('assignments.noActiveClients')} compact />
             ) : (
               <ScrollArea className="h-40 border rounded-md">
                 <div className="p-1">

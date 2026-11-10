@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { EmptyState } from '@/components/common/EmptyState';
 import { useTranslation } from 'react-i18next';
 
 const FIELDS: Array<{ live: string; pending: string; labelKey: string }> = [
@@ -109,7 +110,7 @@ export function ProfileChangesTab() {
         <CardContent className="space-y-4">
           {loading && <div className="py-6 flex justify-center"><BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" /></div>}
           {!loading && rows.length === 0 && (
-            <div className="text-center py-8 text-muted-foreground text-sm">{t('profileChangesTab.noPendingChanges')}</div>
+            <EmptyState title={t('profileChangesTab.noPendingChanges')} compact />
           )}
           {rows.map((row) => {
             const pending = FIELDS.filter((f) => hasPending(row, f));

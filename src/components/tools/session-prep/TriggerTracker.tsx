@@ -234,12 +234,15 @@ export function TriggerTracker() {
                   iconOnly
                   className="text-muted-foreground hover:text-primary transition-colors"
                 />
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
                   onClick={() => handleDelete(entry.id)}
-                  className="text-muted-foreground hover:text-destructive transition-colors"
+                  className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                  aria-label={t('triggerTracker.deleteEntryAriaLabel', 'Delete entry')}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                </Button>
               </div>
             </div>
           ))}

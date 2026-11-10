@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { getCompletedCheckInSteps } from '@/lib/checkin/planReturn';
 import { riseIn } from '@/lib/motion';
+import { Card, CardContent } from '@/components/ui/card';
 
 type Step = { id: string; title: string; detail?: string; durationMin?: number | null; route?: string };
 
@@ -45,12 +46,13 @@ export function LatestCheckInStepsCard() {
   const open = () => navigate(`/check-in?resume=${encodeURIComponent(data.id)}`);
 
   return (
-    <motion.section
+    <motion.div
       initial={reduceMotion ? false : riseIn.initial}
       animate={riseIn.animate}
       transition={riseIn.transition}
-      className="rounded-2xl border border-border bg-card p-5"
     >
+    <Card>
+    <CardContent className="p-5">
       <div className="flex items-start gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10">
           <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -76,6 +78,8 @@ export function LatestCheckInStepsCard() {
       <button type="button" onClick={open} className="mt-3 text-xs font-semibold text-primary hover:underline">
         {remaining.length > 3 ? `See all ${remaining.length} steps` : 'Open these steps'}
       </button>
-    </motion.section>
+    </CardContent>
+    </Card>
+    </motion.div>
   );
 }

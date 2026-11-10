@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Bell } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -72,7 +73,8 @@ export function TherapistNotificationPreferencesCard() {
   };
 
   return (
-    <div id="notifications" className="rounded-2xl border border-border bg-card p-5 space-y-4 scroll-mt-24">
+    <Card id="notifications" className="scroll-mt-24">
+    <CardContent className="p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
         <Bell className="h-4 w-4 text-primary" /> {t('therapistNotificationPreferencesCard.title')}
       </h3>
@@ -116,6 +118,7 @@ export function TherapistNotificationPreferencesCard() {
           </div>
         ))}
       </div>
-    </div>
+    </CardContent>
+    </Card>
   );
 }

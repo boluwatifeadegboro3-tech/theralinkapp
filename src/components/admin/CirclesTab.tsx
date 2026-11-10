@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { EmptyState } from '@/components/common/EmptyState';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -157,10 +158,8 @@ export function CirclesTab({
             const memberUserIds = new Set(circleMembers.map((m) => m.user_id));
             const availableCandidates = candidates.filter((c) => !memberUserIds.has(c.id));
             return (
-            <div
-              key={circle.id}
-              className="p-4 border border-border rounded-lg space-y-3"
-            >
+            <Card key={circle.id}>
+            <CardContent className="p-4 space-y-3">
               <div>
                 <p className="font-medium text-foreground">{circle.title}</p>
                 <p className="text-sm text-muted-foreground">{circle.topic}</p>
@@ -268,13 +267,12 @@ export function CirclesTab({
                   </Button>
                 </div>
               </div>
-            </div>
+            </CardContent>
+            </Card>
             );
           })}
           {circles.length === 0 && (
-            <p className="text-center text-muted-foreground py-8">
-              {t('circlesTab.noCirclesFound')}
-            </p>
+            <EmptyState title={t('circlesTab.noCirclesFound')} compact />
           )}
         </div>
       </CardContent>

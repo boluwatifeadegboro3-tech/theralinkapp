@@ -172,13 +172,15 @@ export function MicroTaskGoals() {
                           </div>
                         )}
                       </div>
-                      <button
+                      <Button
+                        variant="ghost"
+                        size="icon"
                         onClick={() => deleteGoal(goal.id)}
-                        className="text-muted-foreground hover:text-destructive"
+                        className="h-7 w-7 text-muted-foreground hover:text-destructive"
                         aria-label={t('microTaskGoals.deleteGoalAriaLabel', 'Delete {{goal}}', { goal: goal.title })}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                      </button>
+                      </Button>
                     </div>
 
                     {/* Tasks */}

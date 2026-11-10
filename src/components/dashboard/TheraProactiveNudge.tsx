@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useSpiralRisk } from '@/hooks/useSpiralRisk';
 import { riseIn } from '@/lib/motion';
+import { Button } from '@/components/ui/button';
 
 /**
  * Thera-initiated, soft proactive nudge. Surfaces only when the predictor
@@ -66,14 +67,16 @@ export function TheraProactiveNudge() {
       >
         {signal.suggestion.cta} ›
       </Link>
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         onClick={dismiss}
         aria-label={t('theraProactiveNudge.dismissAriaLabel')}
-        className="absolute top-2.5 right-2.5 p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors"
+        className="absolute top-2.5 right-2.5 h-6 w-6 rounded-md"
       >
         <X className="h-3.5 w-3.5" />
-      </button>
+      </Button>
     </motion.div>
   );
 }

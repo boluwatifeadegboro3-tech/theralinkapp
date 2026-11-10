@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { usePushPreferences } from '@/hooks/usePushPreferences';
 import { riseIn } from '@/lib/motion';
+import { Button } from '@/components/ui/button';
 
 /**
  * Asks for notification permission only once someone has settled in —
@@ -76,14 +77,16 @@ export function PushPermissionPrompt() {
       className="rounded-2xl p-4 relative"
       style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--cream-deep))' }}
     >
-      <button
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={dismiss}
         aria-label={t('pushPermissionPrompt.dismissAriaLabel')}
-        className="absolute top-3 right-3 p-1 rounded-full"
+        className="absolute top-3 right-3 h-7 w-7"
         style={{ color: 'hsl(var(--ink-muted))' }}
       >
         <X className="w-4 h-4" />
-      </button>
+      </Button>
       <div className="flex items-start gap-3 pr-6">
         <span
           className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center"

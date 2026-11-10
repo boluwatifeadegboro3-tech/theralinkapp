@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyState } from '@/components/common/EmptyState';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -182,7 +183,7 @@ export function SupportTicketsTab({ profiles, focusTicketId }: SupportTicketsTab
           {loading ? (
             <div className="space-y-2 p-3">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-14 w-full" />)}</div>
           ) : visible.length === 0 ? (
-            <p className="text-sm text-muted-foreground text-center py-10 px-4">No tickets here.</p>
+            <EmptyState title="No tickets here." compact />
           ) : (
             <ul className="max-h-[600px] overflow-y-auto">
               {visible.map((tk) => (

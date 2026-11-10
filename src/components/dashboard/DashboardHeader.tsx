@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
 import { NotificationBell } from '@/components/notifications';
 import { fade } from '@/lib/motion';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -86,12 +87,14 @@ export function DashboardHeader({
               no reason to trap scroll. */}
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
                 aria-label={t('dashboardHeader.openMenuAriaLabel')}
-                className="w-9 h-9 rounded-full flex items-center justify-center bg-muted border border-card-border text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="h-9 w-9 rounded-full bg-muted border border-card-border text-primary hover:bg-muted hover:text-primary"
               >
                 <Menu className="h-4 w-4" />
-              </button>
+              </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
               {userRole !== 'therapist' && (

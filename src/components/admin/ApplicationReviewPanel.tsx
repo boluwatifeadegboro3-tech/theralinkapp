@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Bot, CheckCircle2, Circle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
 import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { milestoneTitle, missingRequired, type ReviewCheck } from '@/lib/applicationReview';
@@ -48,7 +49,8 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
   };
 
   return (
-    <div className="rounded-lg border border-border p-4 space-y-3">
+    <Card>
+    <CardContent className="p-4 space-y-3">
       <div>
         <h4 className="text-sm font-semibold text-foreground">{t('applicationReviewPanel.beforeYouApprove')}</h4>
         <p className="text-xs text-muted-foreground mt-0.5">
@@ -117,6 +119,7 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
           </p>
         )}
       </div>
-    </div>
+    </CardContent>
+    </Card>
   );
 }

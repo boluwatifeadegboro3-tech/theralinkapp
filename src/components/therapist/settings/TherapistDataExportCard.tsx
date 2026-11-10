@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -120,7 +121,8 @@ export function TherapistDataExportCard() {
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+    <Card>
+    <CardContent className="p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
         <Download className="h-4 w-4 text-primary" /> {t('therapistDataExportCard.downloadMyData')}
       </h3>
@@ -130,6 +132,7 @@ export function TherapistDataExportCard() {
       <Button size="sm" variant="outline" onClick={handleExport} disabled={busy}>
         {busy ? t('therapistDataExportCard.preparing') : t('therapistDataExportCard.downloadPdf')}
       </Button>
-    </div>
+    </CardContent>
+    </Card>
   );
 }

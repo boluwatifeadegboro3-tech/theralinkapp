@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/common/EmptyState';
 import type { Client } from './types';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
@@ -115,13 +116,15 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
           <div key={task.id} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-card border border-border">
             <input type="checkbox" checked={false} onChange={() => toggleTask(task.id)} aria-label={task.text} className="accent-primary" />
             <span className="text-sm flex-1">{task.text}</span>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => removeTask(task.id)}
               aria-label={t('taskManager.removeTaskAria', { text: task.text })}
-              className="text-muted-foreground hover:text-destructive"
+              className="h-7 w-7 text-muted-foreground hover:text-destructive"
             >
               <Trash2 className="h-3.5 w-3.5" />
-            </button>
+            </Button>
           </div>
         ))}
         {done.length > 0 && (
@@ -131,19 +134,21 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
               <div key={task.id} className="flex items-center gap-3 px-3 py-2 rounded-xl opacity-50">
                 <input type="checkbox" checked onChange={() => toggleTask(task.id)} aria-label={task.text} className="accent-primary" />
                 <span className="text-sm flex-1 line-through">{task.text}</span>
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
                   onClick={() => removeTask(task.id)}
                   aria-label={t('taskManager.removeTaskAria', { text: task.text })}
-                  className="text-muted-foreground hover:text-destructive"
+                  className="h-7 w-7 text-muted-foreground hover:text-destructive"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                </Button>
               </div>
             ))}
           </>
         )}
         {pending.length === 0 && done.length === 0 && (
-          <p className="text-sm text-muted-foreground text-center py-8">{t('taskManager.empty')}</p>
+          <EmptyState title={t('taskManager.empty')} compact />
         )}
       </div>
     </div>

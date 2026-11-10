@@ -190,13 +190,15 @@ export function HabitTracker() {
                       <td className="py-2 pr-2">
                         <div className="flex items-center justify-between gap-1">
                           <span className="text-sm text-foreground truncate">{habit.name}</span>
-                          <button
+                          <Button
+                            variant="ghost"
+                            size="icon"
                             onClick={() => removeHabit(habit.id)}
-                            className="text-muted-foreground hover:text-destructive shrink-0"
+                            className="h-6 w-6 text-muted-foreground hover:text-destructive shrink-0"
                             aria-label={t('habitTracker.removeHabitAriaLabel', 'Remove {{name}}', { name: habit.name })}
                           >
                             <X className="h-3 w-3" />
-                          </button>
+                          </Button>
                         </div>
                       </td>
                       {weekDays.map(d => {

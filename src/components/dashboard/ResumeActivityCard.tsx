@@ -5,6 +5,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { getActiveActivity, clearActiveActivity, type ActiveActivity } from '@/lib/activeActivity';
 import { riseIn } from '@/lib/motion';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
 /** One calm line offering to pick up an exercise left part-way through. */
 export function ResumeActivityCard() {
@@ -29,8 +31,9 @@ export function ResumeActivityCard() {
       initial={reduceMotion ? false : riseIn.initial}
       animate={riseIn.animate}
       transition={riseIn.transition}
-      className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
     >
+    <Card>
+    <CardContent className="flex items-center gap-3 p-4">
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground truncate">{t('launch.pickUp')}</p>
         <p className="text-xs text-muted-foreground truncate">
@@ -43,14 +46,18 @@ export function ResumeActivityCard() {
       >
         {t('launch.resumeBtn')}
       </Link>
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label="Dismiss"
         onClick={() => clearActiveActivity()}
-        className="rounded-md p-1.5 text-muted-foreground hover:text-foreground"
+        className="h-8 w-8 shrink-0"
       >
         <X className="h-4 w-4" />
-      </button>
+      </Button>
+    </CardContent>
+    </Card>
     </motion.div>
   );
 }

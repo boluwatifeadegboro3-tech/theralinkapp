@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Card, CardContent } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -50,7 +51,8 @@ export function TherapistDeleteAccountCard() {
   };
 
   return (
-    <div className="rounded-2xl border border-destructive/30 bg-card p-5 space-y-4">
+    <Card className="border-destructive/30">
+    <CardContent className="p-5 space-y-4">
       <h3 className="text-sm font-semibold text-destructive flex items-center gap-2">
         <AlertTriangle className="h-4 w-4" /> {t('therapistDeleteAccountCard.deleteAccount')}
       </h3>
@@ -90,6 +92,7 @@ export function TherapistDeleteAccountCard() {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </CardContent>
+    </Card>
   );
 }

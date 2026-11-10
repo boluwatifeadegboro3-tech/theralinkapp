@@ -113,18 +113,20 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
               className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2"
             >
               <span className="min-w-0 flex-1 truncate text-sm text-foreground">{row.label}</span>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 aria-label={t('carryingManagerDialog.removeLabel', { label: row.label })}
                 onClick={() =>
                   row.custom
                     ? setWorkingCustom((prev) => prev.filter((c) => c !== row.id))
                     : setWorkingIds((prev) => prev.filter((i) => i !== row.id))
                 }
-                className="shrink-0 rounded-full p-1 text-muted-foreground hover:text-foreground"
+                className="shrink-0 h-7 w-7"
               >
                 <X className="h-4 w-4" />
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

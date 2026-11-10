@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface PipelineStats {
   invited_total: number;
@@ -54,7 +55,8 @@ export function IntakePipelineCard() {
     : [];
 
   return (
-    <section className="rounded-xl border border-border bg-card p-5 mb-8">
+    <Card className="mb-8">
+    <CardContent className="p-5">
       <h2 className="text-base font-semibold text-foreground">{t('intakePipelineCard.title')}</h2>
       <p className="text-sm text-muted-foreground mb-4">{t('intakePipelineCard.subtitle')}</p>
       {error ? (
@@ -74,6 +76,7 @@ export function IntakePipelineCard() {
           )}
         </div>
       )}
-    </section>
+    </CardContent>
+    </Card>
   );
 }
