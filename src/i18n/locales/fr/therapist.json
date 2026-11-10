@@ -1204,7 +1204,10 @@
       "Quand vous êtes-vous senti(e) le plus vous-même récemment ?",
       "Que sait votre corps que votre esprit n'a pas encore rattrapé ?",
       "Que ressentiriez-vous comme une bienveillance envers vous-même aujourd'hui ?"
-    ]
+    ],
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "linkCopiedBody": "Votre client peut ouvrir cet exercice directement après s'être connecté."
   },
   "therapistAdminView": {
     "title": "Admin",

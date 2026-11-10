@@ -798,5 +798,33 @@
       "in_progress": "Sedang diproses",
       "resolved": "Terselesaikan"
     }
+  },
+  "reset": {
+    "urgentHelp": "Dalam bahaya? Dapatkan bantuan darurat",
+    "introTitle": "Mari pelan-pelan dulu",
+    "introBody": "Satu menit. Tiga napas pelan untuk menenangkan tubuh, lalu langkah grounding singkat. Gratis, tanpa daftar.",
+    "start": "Mulai",
+    "breathCount": "Napas {{current}} dari {{total}}",
+    "breatheIn": "Tarik napas lewat hidung",
+    "secondSip": "Tarikan kedua yang lebih pendek",
+    "breatheOut": "Embuskan panjang dan pelan lewat mulut",
+    "skip": "Lewati ke grounding",
+    "stepCount": "Langkah {{current}} dari {{total}}",
+    "groundSteps": [
+      "Sebutkan 5 hal yang bisa kamu lihat",
+      "Rasakan 4 hal, seperti kakimu di lantai",
+      "Dengarkan 3 suara",
+      "Temukan 2 hal yang bisa kamu cium",
+      "Perhatikan 1 rasa di mulutmu"
+    ],
+    "takeTime": "Santai saja. Ketuk saat kamu siap.",
+    "next": "Berikutnya",
+    "done": "Selesai",
+    "afterTitle": "Bagus, kamu sudah berhenti sejenak",
+    "afterBody": "Theralink gratis untuk individu. Simpan perasaanmu, simpan alat seperti ini di dekatmu, dan lihat apa yang membantumu dari waktu ke waktu.",
+    "createAccount": "Buat akun gratismu",
+    "again": "Ulangi",
+    "disclaimer": "Theralink bukan layanan darurat. Jika kamu mungkin menyakiti diri sendiri atau orang lain,",
+    "disclaimerLink": "cari bantuan darurat sekarang"
   }
 }

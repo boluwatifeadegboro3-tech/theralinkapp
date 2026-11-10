@@ -1906,5 +1906,25 @@
         "detail": "Pas juste fatigué — cela garde le lit lié au sommeil, pas à la frustration."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Une courte séquence corporelle qui signale la sécurité à votre système nerveux : expirations lentes, fredonnement, regard autour de la pièce et doux étirement du cou.",
+      "howTo": [
+        "Inspirez par le nez, prenez une seconde petite inspiration, puis expirez lentement par la bouche. Répétez trois fois.",
+        "Fredonnez une note grave et régulière pendant une longue expiration. Sentez la vibration dans la poitrine et la gorge.",
+        "Tournez lentement la tête et posez le regard sur cinq choses autour de vous. Remarquez que vous êtes ici, maintenant.",
+        "Croisez les doigts derrière la tête et regardez d'un côté, avec les yeux seulement, pendant 30 secondes, puis de l'autre."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Quand une tâche semble trop grande pour commencer, réduisez-la jusqu'à ce que la première étape prenne deux minutes ou moins. Utile pour le TDAH, la baisse de moral et la surcharge.",
+      "howTo": [
+        "Nommez la tâche que vous évitez.",
+        "Remarquez ce qui la rend difficile à commencer.",
+        "Réduisez-la à une première étape de deux minutes ou moins.",
+        "Faites seulement cette étape. S'arrêter ensuite compte quand même."
+      ]
+    }
   }
 }

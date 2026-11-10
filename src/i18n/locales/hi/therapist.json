@@ -2121,7 +2121,10 @@
     "tryPrefix": "आज़माएं: {{label}}",
     "typeJournalPrompt": "डायरी संकेत",
     "typeLabel": "सुझाव का प्रकार",
-    "typeSkill": "कौशल / शरीर-पहले उपकरण"
+    "typeSkill": "कौशल / शरीर-पहले उपकरण",
+    "copyLink": "लिंक कॉपी करें",
+    "linkCopied": "लिंक कॉपी हुआ",
+    "linkCopiedBody": "आपका क्लाइंट साइन इन करने के बाद यह अभ्यास सीधे खोल सकता है।"
   },
   "therapistAdminView": {
     "description": "अपनी सदस्यता और मॉडरेशन सेटिंग्स प्रबंधित करें।",

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -167,18 +168,14 @@ export function LeavesOnAStream() {
 }
 
 export function VagusNerveReset() {
+  const { t } = useTranslation('tools');
   return (
     <GuidedWorksheet
       config={{
         toolType: 'vagus_reset',
-        title: 'Body reset',
-        summary: 'A short body-based sequence that signals safety to your nervous system: slow out-breaths, humming, looking around the room and a gentle neck stretch.',
-        howTo: [
-          'Breathe in through your nose, then take a second small sip of air, then breathe out slowly through your mouth. Repeat three times.',
-          'Hum a low, steady note for one long out-breath. Feel the buzz in your chest and throat.',
-          'Slowly turn your head and let your eyes rest on five things around you. Notice that you are here, now.',
-          'Lace your fingers behind your head and look to one side with your eyes only for 30 seconds, then the other side.',
-        ],
+        title: t('allToolsHub.sections.emotions.tools.vagus-reset.title'),
+        summary: t('newExercises.vagusReset.summary'),
+        howTo: t('newExercises.vagusReset.howTo', { returnObjects: true }) as string[],
         fields: [
           { id: 'before', label: 'How tense did your body feel before?', options: ['Very tense', 'Somewhat tense', 'A little tense'] },
           { id: 'helped', label: 'Which part helped most?', options: ['Slow out-breaths', 'Humming', 'Looking around', 'Neck stretch', 'Not sure yet'] },
@@ -191,18 +188,14 @@ export function VagusNerveReset() {
 }
 
 export function TaskDeescalator() {
+  const { t } = useTranslation('tools');
   return (
     <GuidedWorksheet
       config={{
         toolType: 'task_deescalator',
-        title: 'Getting unstuck',
-        summary: 'When a task feels too big to start, shrink it until the first step takes two minutes or less. Helpful for ADHD, low mood and overwhelm.',
-        howTo: [
-          'Name the task you keep avoiding.',
-          'Notice what makes it feel hard to start.',
-          'Shrink it to a first step that takes two minutes or less.',
-          'Do just that step. Stopping after it still counts.',
-        ],
+        title: t('allToolsHub.sections.behaviour-change.tools.task-deescalator.title'),
+        summary: t('newExercises.taskDeescalator.summary'),
+        howTo: t('newExercises.taskDeescalator.howTo', { returnObjects: true }) as string[],
         fields: [
           { id: 'task', label: 'What task are you stuck on?' },
           { id: 'blocker', label: 'What makes it hard to start?', options: ['Too big', 'Boring', 'Not sure where to begin', 'Worried it will go badly', 'Low energy'] },

@@ -17,7 +17,9 @@ import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
@@ -43,10 +45,27 @@ export function SuggestResourceDialog({
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
-  const TOOL_OPTIONS: { id: string; label: string }[] = [
-    { id: 'cold-reset', label: t('suggestResourceDialog.coldReset') },
-    { id: 'tipp', label: t('suggestResourceDialog.tipp') },
-  ];
+  const { t: tTools } = useTranslation('tools');
+  // Every Toolkit exercise a client can open directly (assessments are set separately).
+  const hubSections = tTools('allToolsHub.sections', { returnObjects: true }) as Record<string, { label?: string; tools?: Record<string, { title?: string }> }>;
+  const TOOL_GROUPS = Object.entries(hubSections ?? {})
+    .filter(([id, sec]) => id !== 'assessments' && sec?.tools)
+    .map(([id, sec]) => ({
+      id,
+      label: sec.label ?? id,
+      tools: Object.entries(sec.tools ?? {}).map(([toolId, tool]) => ({ id: toolId, label: tool?.title ?? toolId })),
+    }));
+  const TOOL_OPTIONS = TOOL_GROUPS.flatMap((g) => g.tools);
+  const copyToolLink = async () => {
+    if (!target) return;
+    const link = `${window.location.origin}/tools?tool=${encodeURIComponent(target)}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      toast({ title: t('suggestResourceDialog.linkCopied'), description: t('suggestResourceDialog.linkCopiedBody') });
+    } catch {
+      window.prompt(t('suggestResourceDialog.copyLink'), link);
+    }
+  };
   const JOURNAL_PROMPTS = t('suggestResourceDialog.journalPrompts', { returnObjects: true }) as string[];
   const [type, setType] = useState<SuggestionType>('skill');
   const [target, setTarget] = useState('');
@@ -161,13 +180,23 @@ export function SuggestResourceDialog({
                   <SelectValue placeholder={t('suggestResourceDialog.toolPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
-                  {TOOL_OPTIONS.map((t) => (
-                    <SelectItem key={t.id} value={t.id}>
-                      {t.label}
-                    </SelectItem>
+                  {TOOL_GROUPS.map((group) => (
+                    <SelectGroup key={group.id}>
+                      <SelectLabel className="text-xs text-muted-foreground">{group.label}</SelectLabel>
+                      {group.tools.map((tool) => (
+                        <SelectItem key={`${group.id}-${tool.id}`} value={tool.id}>
+                          {tool.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
                   ))}
                 </SelectContent>
               </Select>
+              {target && (
+                <Button type="button" variant="ghost" size="sm" className="h-8 px-2 text-xs" onClick={copyToolLink}>
+                  {t('suggestResourceDialog.copyLink')}
+                </Button>
+              )}
             </div>
           )}
 

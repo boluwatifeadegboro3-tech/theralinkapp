@@ -36,7 +36,7 @@ export function MomentChrome({
   const { close } = useMomentClose();
   const muted = darkText ? 'rgba(247,244,239,0.55)' : 'rgba(42,38,32,0.45)';
   const labelTone = labelColor ?? muted;
-  const crisisTone = crisisColor ?? (darkText ? 'rgba(247,244,239,0.5)' : 'rgba(42,38,32,0.45)');
+  const crisisTone = crisisColor ?? (darkText ? 'rgba(247,244,239,0.72)' : 'rgba(42,38,32,0.68)');
 
   return (
     <div
@@ -54,7 +54,7 @@ export function MomentChrome({
           type="button"
           onClick={() => close()}
           aria-label={t('chrome.closeAria')}
-          className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-100"
+          className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
           style={{ color: muted, opacity: 0.75 }}
         >
           <X className="w-5 h-5" strokeWidth={1.5} />
@@ -65,11 +65,11 @@ export function MomentChrome({
         >
           {t('chrome.label')}
         </span>
-        <span className="w-9 h-9" />
+        <span className="w-10 h-10" />
       </div>
 
       {/* Body */}
-      <main className="flex-1 flex flex-col w-full max-w-md mx-auto px-5 pb-8 relative z-10">
+      <main className="flex-1 flex flex-col w-full max-w-md mx-auto px-6 pb-8 relative z-10">
         {children}
       </main>
 
@@ -77,7 +77,7 @@ export function MomentChrome({
       <div className="shrink-0 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] text-center pointer-events-none relative z-20">
         <Link
           to="/get-help"
-          className="pointer-events-auto inline-block text-[11px] tracking-wide underline-offset-4 hover:underline transition-opacity"
+          className="pointer-events-auto inline-block py-2 text-xs tracking-wide underline-offset-4 hover:underline transition-opacity"
           style={{ color: crisisTone, letterSpacing: '0.5px' }}
         >
           {t('chrome.crisisLink')}

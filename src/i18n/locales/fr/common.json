@@ -798,5 +798,33 @@
       "in_progress": "En cours",
       "resolved": "Résolu"
     }
+  },
+  "reset": {
+    "urgentHelp": "En danger ? Obtenir de l'aide urgente",
+    "introTitle": "Ralentissons un peu",
+    "introBody": "Une minute. Trois respirations lentes pour apaiser votre corps, puis un court exercice d'ancrage. Gratuit, sans inscription.",
+    "start": "Commencer",
+    "breathCount": "Respiration {{current}} sur {{total}}",
+    "breatheIn": "Inspirez par le nez",
+    "secondSip": "Une seconde petite inspiration",
+    "breatheOut": "Expirez longuement et lentement par la bouche",
+    "skip": "Passer à l'ancrage",
+    "stepCount": "Étape {{current}} sur {{total}}",
+    "groundSteps": [
+      "Nommez 5 choses que vous voyez",
+      "Remarquez 4 choses que vous sentez, comme vos pieds au sol",
+      "Écoutez 3 choses que vous entendez",
+      "Trouvez 2 choses que vous sentez à l'odorat",
+      "Remarquez 1 chose que vous goûtez"
+    ],
+    "takeTime": "Prenez votre temps. Touchez quand vous êtes prêt·e.",
+    "next": "Suivant",
+    "done": "Terminé",
+    "afterTitle": "Bravo d'avoir fait une pause",
+    "afterBody": "Theralink est gratuit pour les particuliers. Enregistrez ce que vous avez ressenti, gardez des outils comme celui-ci à portée de main et voyez ce qui vous aide avec le temps.",
+    "createAccount": "Créer votre compte gratuit",
+    "again": "Recommencer",
+    "disclaimer": "Theralink n'est pas un service d'urgence. Si vous risquez de vous blesser ou de blesser quelqu'un,",
+    "disclaimerLink": "trouvez de l'aide urgente maintenant"
   }
 }

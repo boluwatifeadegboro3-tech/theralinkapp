@@ -1906,5 +1906,25 @@
         "detail": "Sadece yorgun olduğunda değil — bu, yatağı uykuyla ilişkilendirmeyi sağlar, hayal kırıklığıyla değil."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Sinir sistemine güvende olduğunu bildiren kısa, bedene dayalı bir dizi: yavaş nefes verme, mırıldanma, odaya göz gezdirme ve hafif boyun esnetme.",
+      "howTo": [
+        "Burnundan nefes al, ikinci küçük bir nefes daha al, sonra ağzından yavaşça ver. Üç kez tekrarla.",
+        "Uzun bir nefes verişi boyunca alçak, sabit bir ses mırıldan. Göğsünde ve boğazında titreşimi hisset.",
+        "Başını yavaşça çevir ve bakışını çevrendeki beş şeyde dinlendir. Şu an burada olduğunu fark et.",
+        "Parmaklarını başının arkasında birleştir ve 30 saniye yalnızca gözlerinle bir yana, sonra diğer yana bak."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Bir iş başlamak için fazla büyük geldiğinde, ilk adım iki dakika ya da daha az sürene kadar küçült. DEHB, düşük ruh hali ve bunalmışlıkta işe yarar.",
+      "howTo": [
+        "Ertelediğin işi söyle.",
+        "Başlamayı neyin zorlaştırdığını fark et.",
+        "İki dakika ya da daha kısa süren bir ilk adıma indir.",
+        "Sadece o adımı yap. Sonra durmak da sayılır."
+      ]
+    }
   }
 }

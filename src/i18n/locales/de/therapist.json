@@ -1204,7 +1204,10 @@
       "Wann haben Sie sich zuletzt am meisten wie Sie selbst gefühlt?",
       "Was weiß Ihr Körper, das Ihr Verstand noch nicht eingeholt hat?",
       "Was würde sich heute wie Freundlichkeit zu sich selbst anfühlen?"
-    ]
+    ],
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert",
+    "linkCopiedBody": "Deine Klientin oder dein Klient kann diese Übung nach der Anmeldung direkt öffnen."
   },
   "therapistAdminView": {
     "title": "Admin",

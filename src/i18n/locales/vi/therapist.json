@@ -1204,7 +1204,10 @@
       "Khi nào gần đây bạn cảm thấy giống chính mình nhất?",
       "Cơ thể bạn biết điều gì mà tâm trí bạn chưa bắt kịp?",
       "Điều gì sẽ cảm thấy như một sự tử tế với chính bạn hôm nay?"
-    ]
+    ],
+    "copyLink": "Sao chép liên kết",
+    "linkCopied": "Đã sao chép liên kết",
+    "linkCopiedBody": "Khách hàng của bạn có thể mở bài tập này ngay sau khi đăng nhập."
   },
   "therapistAdminView": {
     "title": "Quản trị",

@@ -69,3 +69,9 @@
 - [ ] Verify invitations and intake journeys where account access allows
 - [ ] Ad campaign: confirm audience, platform and budget with user
 - [ ] Translate Body reset / Getting unstuck exercise steps
+
+- [x] Calm notice on Progress when written insights pause (AI credits)
+- [x] Translate the calm reset page and the Body reset / Getting unstuck instructions into all 19 languages
+- [x] Therapists can suggest any Toolkit exercise and copy a direct link for a client
+- [x] Moments: clearer close button and crisis link
+- [ ] Check-in screen restyle (held back: layout tuned to stop screen shaking)

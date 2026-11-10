@@ -1906,5 +1906,25 @@
         "detail": "Niet alleen moe — dit houdt bed verbonden met slaap, niet met frustratie."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Een korte lichaamsgerichte reeks die je zenuwstelsel veiligheid laat voelen: langzaam uitademen, neuriën, rondkijken en een zachte nekstretch.",
+      "howTo": [
+        "Adem in door je neus, neem een tweede kleine teug lucht en adem langzaam uit door je mond. Herhaal drie keer.",
+        "Neurie een lage, rustige toon tijdens één lange uitademing. Voel het trillen in je borst en keel.",
+        "Draai langzaam je hoofd en laat je blik op vijf dingen om je heen rusten. Merk op dat je hier bent, nu.",
+        "Vouw je vingers achter je hoofd en kijk 30 seconden alleen met je ogen naar één kant, daarna naar de andere."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Als een taak te groot voelt om te beginnen, maak hem kleiner tot de eerste stap twee minuten of minder duurt. Handig bij ADHD, sombere stemming en overweldiging.",
+      "howTo": [
+        "Noem de taak die je blijft vermijden.",
+        "Merk op wat het moeilijk maakt om te beginnen.",
+        "Maak er een eerste stap van twee minuten of minder van.",
+        "Doe alleen die stap. Daarna stoppen telt ook."
+      ]
+    }
   }
 }

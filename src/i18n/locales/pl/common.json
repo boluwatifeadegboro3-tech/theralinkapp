@@ -798,5 +798,33 @@
       "in_progress": "W trakcie",
       "resolved": "Rozwiązane"
     }
+  },
+  "reset": {
+    "urgentHelp": "W niebezpieczeństwie? Uzyskaj pilną pomoc",
+    "introTitle": "Zwolnijmy trochę",
+    "introBody": "Jedna minuta. Trzy powolne oddechy, by uspokoić ciało, a potem krótkie ćwiczenie uziemienia. Za darmo, bez rejestracji.",
+    "start": "Zacznij",
+    "breathCount": "Oddech {{current}} z {{total}}",
+    "breatheIn": "Wdech przez nos",
+    "secondSip": "Drugi, krótszy łyk powietrza",
+    "breatheOut": "Długi, powolny wydech ustami",
+    "skip": "Przejdź do uziemienia",
+    "stepCount": "Krok {{current}} z {{total}}",
+    "groundSteps": [
+      "Nazwij 5 rzeczy, które widzisz",
+      "Zauważ 4 rzeczy, które czujesz, np. stopy na podłodze",
+      "Wsłuchaj się w 3 dźwięki",
+      "Znajdź 2 zapachy",
+      "Zauważ 1 smak"
+    ],
+    "takeTime": "Nie spiesz się. Stuknij, gdy będziesz gotowy.",
+    "next": "Dalej",
+    "done": "Gotowe",
+    "afterTitle": "Dobrze, że się zatrzymałeś",
+    "afterBody": "Theralink jest darmowy dla osób prywatnych. Zapisz, jak się czułeś, miej takie ćwiczenia pod ręką i zobacz z czasem, co ci pomaga.",
+    "createAccount": "Załóż darmowe konto",
+    "again": "Jeszcze raz",
+    "disclaimer": "Theralink nie jest służbą ratunkową. Jeśli możesz zrobić krzywdę sobie lub komuś,",
+    "disclaimerLink": "znajdź pilną pomoc teraz"
   }
 }

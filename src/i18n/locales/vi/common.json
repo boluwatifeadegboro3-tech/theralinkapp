@@ -798,5 +798,33 @@
       "in_progress": "Đang xử lý",
       "resolved": "Đã giải quyết"
     }
+  },
+  "reset": {
+    "urgentHelp": "Đang gặp nguy hiểm? Tìm trợ giúp khẩn cấp",
+    "introTitle": "Hãy chậm lại một chút",
+    "introBody": "Một phút. Ba hơi thở chậm để cơ thể dịu lại, rồi một bước neo giữ ngắn. Miễn phí, không cần đăng ký.",
+    "start": "Bắt đầu",
+    "breathCount": "Hơi thở {{current}} / {{total}}",
+    "breatheIn": "Hít vào bằng mũi",
+    "secondSip": "Hít thêm một hơi ngắn",
+    "breatheOut": "Thở ra dài và chậm bằng miệng",
+    "skip": "Chuyển sang neo giữ",
+    "stepCount": "Bước {{current}} / {{total}}",
+    "groundSteps": [
+      "Kể 5 thứ bạn nhìn thấy",
+      "Để ý 4 thứ bạn cảm nhận được, như bàn chân trên sàn",
+      "Lắng nghe 3 âm thanh",
+      "Tìm 2 mùi bạn ngửi thấy",
+      "Để ý 1 vị bạn nếm được"
+    ],
+    "takeTime": "Cứ từ từ. Chạm khi bạn sẵn sàng.",
+    "next": "Tiếp",
+    "done": "Xong",
+    "afterTitle": "Bạn đã dừng lại, thật tốt",
+    "afterBody": "Theralink miễn phí cho cá nhân. Lưu lại cảm nhận, giữ những công cụ như thế này bên mình và xem điều gì giúp bạn theo thời gian.",
+    "createAccount": "Tạo tài khoản miễn phí",
+    "again": "Làm lại",
+    "disclaimer": "Theralink không phải dịch vụ khẩn cấp. Nếu bạn có thể làm hại bản thân hoặc người khác,",
+    "disclaimerLink": "hãy tìm trợ giúp khẩn cấp ngay"
   }
 }

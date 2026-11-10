@@ -798,5 +798,33 @@
       "in_progress": "In progress",
       "resolved": "Resolved"
     }
+  },
+  "reset": {
+    "urgentHelp": "In danger? Get urgent help",
+    "introTitle": "Let's slow things down",
+    "introBody": "One minute. Three slow breaths to settle your body, then a short grounding step. Free, no sign-up.",
+    "start": "Start the reset",
+    "breathCount": "Breath {{current}} of {{total}}",
+    "breatheIn": "Breathe in through your nose",
+    "secondSip": "A second, shorter sip of air",
+    "breatheOut": "Long, slow breath out through your mouth",
+    "skip": "Skip to grounding",
+    "stepCount": "Step {{current}} of {{total}}",
+    "groundSteps": [
+      "Name 5 things you can see",
+      "Notice 4 things you can feel, like your feet on the floor",
+      "Listen for 3 things you can hear",
+      "Find 2 things you can smell",
+      "Notice 1 thing you can taste"
+    ],
+    "takeTime": "Take your time. Tap when you're ready.",
+    "next": "Next",
+    "done": "Done",
+    "afterTitle": "Well done for pausing",
+    "afterBody": "Theralink is free for individuals. Save how you felt, keep tools like this one close, and see what helps you over time.",
+    "createAccount": "Create your free account",
+    "again": "Do it again",
+    "disclaimer": "Theralink is not an emergency service. If you might hurt yourself or someone else,",
+    "disclaimerLink": "find urgent help now"
   }
 }

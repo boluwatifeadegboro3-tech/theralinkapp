@@ -1906,5 +1906,25 @@
         "detail": "Không chỉ là mệt mỏi — điều này giữ cho giường gắn liền với giấc ngủ, không phải sự bực bội."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Một chuỗi ngắn dựa trên cơ thể giúp báo hiệu an toàn cho hệ thần kinh: thở ra chậm, ngân nga, nhìn quanh phòng và giãn cổ nhẹ.",
+      "howTo": [
+        "Hít vào bằng mũi, hít thêm một chút, rồi thở ra chậm bằng miệng. Lặp lại ba lần.",
+        "Ngân một nốt trầm, đều trong một hơi thở ra dài. Cảm nhận rung ở ngực và cổ họng.",
+        "Từ từ quay đầu và để mắt dừng trên năm thứ quanh bạn. Nhận ra bạn đang ở đây, lúc này.",
+        "Đan tay sau đầu và chỉ dùng mắt nhìn sang một bên trong 30 giây, rồi sang bên kia."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Khi một việc có vẻ quá lớn để bắt đầu, hãy thu nhỏ nó đến khi bước đầu chỉ mất hai phút hoặc ít hơn. Hữu ích với ADHD, tâm trạng thấp và quá tải.",
+      "howTo": [
+        "Gọi tên việc bạn cứ né tránh.",
+        "Để ý điều gì khiến khó bắt đầu.",
+        "Thu nhỏ thành bước đầu mất hai phút hoặc ít hơn.",
+        "Chỉ làm bước đó. Dừng sau đó vẫn được tính."
+      ]
+    }
   }
 }

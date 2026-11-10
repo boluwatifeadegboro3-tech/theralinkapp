@@ -1204,7 +1204,10 @@
       "Kapan terakhir kali Anda merasa paling menjadi diri sendiri?",
       "Apa yang diketahui tubuh Anda tetapi belum disadari pikiran Anda?",
       "Apa yang akan terasa seperti kebaikan untuk diri Anda sendiri hari ini?"
-    ]
+    ],
+    "copyLink": "Salin tautan",
+    "linkCopied": "Tautan disalin",
+    "linkCopiedBody": "Klienmu bisa langsung membuka latihan ini setelah masuk."
   },
   "therapistAdminView": {
     "title": "Admin",

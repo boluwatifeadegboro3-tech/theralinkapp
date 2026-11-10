@@ -1906,5 +1906,25 @@
         "detail": "Não apenas cansado — isso mantém a cama ligada ao sono, não à frustração."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Uma curta sequência corporal que sinaliza segurança ao sistema nervoso: expirações lentas, cantarolar, olhar ao redor e um leve alongamento do pescoço.",
+      "howTo": [
+        "Inspire pelo nariz, faça uma segunda pequena inspiração e expire devagar pela boca. Repita três vezes.",
+        "Cantarole uma nota grave e constante durante uma longa expiração. Sinta a vibração no peito e na garganta.",
+        "Vire a cabeça devagar e deixe o olhar pousar em cinco coisas ao seu redor. Note que você está aqui, agora.",
+        "Entrelace os dedos atrás da cabeça e olhe para um lado só com os olhos por 30 segundos, depois para o outro."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Quando uma tarefa parece grande demais para começar, reduza-a até o primeiro passo levar dois minutos ou menos. Útil para TDAH, humor baixo e sobrecarga.",
+      "howTo": [
+        "Diga qual tarefa você continua evitando.",
+        "Note o que torna difícil começar.",
+        "Reduza-a a um primeiro passo de dois minutos ou menos.",
+        "Faça só esse passo. Parar depois também conta."
+      ]
+    }
   }
 }

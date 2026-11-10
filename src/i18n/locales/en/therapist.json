@@ -1216,7 +1216,10 @@
       "When did you feel most like yourself recently?",
       "What does your body know that your mind hasn't caught up to?",
       "What would feel like a kindness to yourself today?"
-    ]
+    ],
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "linkCopiedBody": "Your client can open this exercise straight away after signing in."
   },
   "therapistAdminView": {
     "title": "Admin",

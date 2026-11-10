@@ -1204,7 +1204,10 @@
       "¿Cuándo te sentiste más como tú mismo/a recientemente?",
       "¿Qué sabe tu cuerpo que tu mente aún no ha alcanzado?",
       "¿Qué se sentiría como una bondad hacia ti mismo/a hoy?"
-    ]
+    ],
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado",
+    "linkCopiedBody": "Tu cliente puede abrir este ejercicio directamente después de iniciar sesión."
   },
   "therapistAdminView": {
     "title": "Admin",

@@ -1204,7 +1204,10 @@
       "Son zamanlarda ne zaman kendin gibi hissettin?",
       "Bedeninin bildiği ama zihninin henüz yakalayamadığı şey ne?",
       "Bugün kendine karşı nazik olmak nasıl hissettirirdi?"
-    ]
+    ],
+    "copyLink": "Bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı",
+    "linkCopiedBody": "Danışanın giriş yaptıktan sonra bu egzersizi hemen açabilir."
   },
   "therapistAdminView": {
     "title": "Yönetim",

@@ -1601,7 +1601,10 @@
       "Kiedy ostatnio czułeś/aś się najbardziej sobą?",
       "Co wie Twoje ciało, czego umysł jeszcze nie dogonił?",
       "Co byłoby dziś aktem życzliwości wobec siebie?"
-    ]
+    ],
+    "copyLink": "Kopiuj link",
+    "linkCopied": "Skopiowano link",
+    "linkCopiedBody": "Twój klient może otworzyć to ćwiczenie od razu po zalogowaniu."
   },
   "therapistAdminView": {
     "title": "Administracja",

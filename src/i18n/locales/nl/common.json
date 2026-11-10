@@ -798,5 +798,33 @@
       "in_progress": "In behandeling",
       "resolved": "Opgelost"
     }
+  },
+  "reset": {
+    "urgentHelp": "In gevaar? Zoek direct hulp",
+    "introTitle": "Laten we het rustiger aan doen",
+    "introBody": "Eén minuut. Drie langzame ademhalingen om je lichaam te kalmeren, daarna een korte aardingsoefening. Gratis, zonder aanmelden.",
+    "start": "Beginnen",
+    "breathCount": "Ademhaling {{current}} van {{total}}",
+    "breatheIn": "Adem in door je neus",
+    "secondSip": "Een tweede, kortere teug lucht",
+    "breatheOut": "Lang en langzaam uitademen door je mond",
+    "skip": "Naar aarding",
+    "stepCount": "Stap {{current}} van {{total}}",
+    "groundSteps": [
+      "Noem 5 dingen die je ziet",
+      "Merk 4 dingen op die je voelt, zoals je voeten op de vloer",
+      "Luister naar 3 dingen die je hoort",
+      "Vind 2 dingen die je ruikt",
+      "Merk 1 ding op dat je proeft"
+    ],
+    "takeTime": "Neem je tijd. Tik als je klaar bent.",
+    "next": "Volgende",
+    "done": "Klaar",
+    "afterTitle": "Goed dat je even pauzeerde",
+    "afterBody": "Theralink is gratis voor individuen. Bewaar hoe je je voelde, houd oefeningen als deze dichtbij en zie wat je na verloop van tijd helpt.",
+    "createAccount": "Maak je gratis account",
+    "again": "Nog een keer",
+    "disclaimer": "Theralink is geen noodhulpdienst. Als je jezelf of iemand anders iets zou kunnen aandoen,",
+    "disclaimerLink": "zoek nu direct hulp"
   }
 }

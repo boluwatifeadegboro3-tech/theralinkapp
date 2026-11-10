@@ -1906,5 +1906,25 @@
         "detail": "Nicht nur erschöpft — das hält das Bett mit Schlaf verknüpft, nicht mit Frustration."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Eine kurze körperbasierte Abfolge, die deinem Nervensystem Sicherheit signalisiert: langsames Ausatmen, Summen, Umschauen im Raum und eine sanfte Nackendehnung.",
+      "howTo": [
+        "Atme durch die Nase ein, nimm einen zweiten kleinen Atemzug und atme langsam durch den Mund aus. Dreimal wiederholen.",
+        "Summe einen tiefen, gleichmäßigen Ton während eines langen Ausatmens. Spüre das Vibrieren in Brust und Hals.",
+        "Dreh langsam den Kopf und lass den Blick auf fünf Dingen um dich herum ruhen. Bemerke, dass du hier bist, jetzt.",
+        "Verschränke die Finger hinter dem Kopf und schau 30 Sekunden nur mit den Augen zu einer Seite, dann zur anderen."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Wenn eine Aufgabe zu groß wirkt, verkleinere sie, bis der erste Schritt höchstens zwei Minuten dauert. Hilfreich bei ADHS, gedrückter Stimmung und Überforderung.",
+      "howTo": [
+        "Benenne die Aufgabe, die du immer wieder aufschiebst.",
+        "Bemerke, was den Anfang schwer macht.",
+        "Verkleinere sie auf einen ersten Schritt von höchstens zwei Minuten.",
+        "Mach nur diesen Schritt. Danach aufzuhören zählt trotzdem."
+      ]
+    }
   }
 }

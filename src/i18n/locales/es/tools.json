@@ -1906,5 +1906,25 @@
         "detail": "No solo cansado — esto mantiene la cama ligada al sueño, no a la frustración."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Una breve secuencia corporal que transmite seguridad a tu sistema nervioso: exhalaciones lentas, tararear, mirar alrededor y un suave estiramiento del cuello.",
+      "howTo": [
+        "Inhala por la nariz, toma una segunda inhalación pequeña y exhala despacio por la boca. Repite tres veces.",
+        "Tararea una nota grave y constante durante una exhalación larga. Siente la vibración en el pecho y la garganta.",
+        "Gira la cabeza despacio y deja que tu mirada se pose en cinco cosas a tu alrededor. Nota que estás aquí, ahora.",
+        "Entrelaza los dedos detrás de la cabeza y mira hacia un lado solo con los ojos durante 30 segundos, luego hacia el otro."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Cuando una tarea parece demasiado grande para empezar, redúcela hasta que el primer paso dure dos minutos o menos. Útil para TDAH, ánimo bajo y agobio.",
+      "howTo": [
+        "Nombra la tarea que sigues evitando.",
+        "Nota qué hace que cueste empezar.",
+        "Redúcela a un primer paso de dos minutos o menos.",
+        "Haz solo ese paso. Parar después también cuenta."
+      ]
+    }
   }
 }

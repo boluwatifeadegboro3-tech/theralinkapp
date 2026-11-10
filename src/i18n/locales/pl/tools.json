@@ -1906,5 +1906,25 @@
         "detail": "Nie tylko zmęczony/zmęczona — to utrzymuje łóżko związane ze snem, a nie z frustracją."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Krótka sekwencja oparta na ciele, która sygnalizuje układowi nerwowemu bezpieczeństwo: powolne wydechy, nucenie, rozglądanie się i delikatne rozciąganie szyi.",
+      "howTo": [
+        "Wdech przez nos, drugi mały łyk powietrza, potem powolny wydech ustami. Powtórz trzy razy.",
+        "Nuć niski, równy dźwięk przez jeden długi wydech. Poczuj wibrację w klatce piersiowej i gardle.",
+        "Powoli obróć głowę i zatrzymaj wzrok na pięciu rzeczach wokół. Zauważ, że jesteś tu i teraz.",
+        "Spleć palce za głową i patrz w bok samymi oczami przez 30 sekund, potem w drugą stronę."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Gdy zadanie wydaje się za duże, zmniejszaj je, aż pierwszy krok zajmie najwyżej dwie minuty. Pomaga przy ADHD, obniżonym nastroju i przytłoczeniu.",
+      "howTo": [
+        "Nazwij zadanie, którego wciąż unikasz.",
+        "Zauważ, co utrudnia rozpoczęcie.",
+        "Zmniejsz je do pierwszego kroku na najwyżej dwie minuty.",
+        "Zrób tylko ten krok. Przerwa po nim też się liczy."
+      ]
+    }
   }
 }

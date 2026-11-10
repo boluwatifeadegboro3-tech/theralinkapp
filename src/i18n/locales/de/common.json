@@ -798,5 +798,33 @@
       "in_progress": "In Bearbeitung",
       "resolved": "Gelöst"
     }
+  },
+  "reset": {
+    "urgentHelp": "In Gefahr? Sofort Hilfe holen",
+    "introTitle": "Lass uns langsamer werden",
+    "introBody": "Eine Minute. Drei langsame Atemzüge, um deinen Körper zu beruhigen, dann eine kurze Erdungsübung. Kostenlos, ohne Anmeldung.",
+    "start": "Starten",
+    "breathCount": "Atemzug {{current}} von {{total}}",
+    "breatheIn": "Atme durch die Nase ein",
+    "secondSip": "Ein zweiter, kürzerer Atemzug",
+    "breatheOut": "Lang und langsam durch den Mund ausatmen",
+    "skip": "Zur Erdung springen",
+    "stepCount": "Schritt {{current}} von {{total}}",
+    "groundSteps": [
+      "Nenne 5 Dinge, die du sehen kannst",
+      "Spüre 4 Dinge, zum Beispiel deine Füße auf dem Boden",
+      "Höre 3 Dinge, die du hören kannst",
+      "Finde 2 Dinge, die du riechen kannst",
+      "Bemerke 1 Sache, die du schmecken kannst"
+    ],
+    "takeTime": "Lass dir Zeit. Tippe, wenn du bereit bist.",
+    "next": "Weiter",
+    "done": "Fertig",
+    "afterTitle": "Gut, dass du innegehalten hast",
+    "afterBody": "Theralink ist für Einzelpersonen kostenlos. Halte fest, wie du dich gefühlt hast, behalte Übungen wie diese griffbereit und sieh mit der Zeit, was dir hilft.",
+    "createAccount": "Kostenloses Konto erstellen",
+    "again": "Noch einmal",
+    "disclaimer": "Theralink ist kein Notdienst. Wenn du dir oder anderen etwas antun könntest,",
+    "disclaimerLink": "hol dir jetzt sofort Hilfe"
   }
 }

@@ -1906,5 +1906,25 @@
         "detail": "Non solo stanco — questo mantiene il letto legato al sonno, non alla frustrazione."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Una breve sequenza corporea che segnala sicurezza al sistema nervoso: espirazioni lente, canticchiare, guardarsi intorno e un leggero allungamento del collo.",
+      "howTo": [
+        "Inspira dal naso, fai un secondo piccolo respiro, poi espira lentamente dalla bocca. Ripeti tre volte.",
+        "Canticchia una nota bassa e costante per una lunga espirazione. Senti la vibrazione nel petto e in gola.",
+        "Gira lentamente la testa e lascia che lo sguardo si posi su cinque cose intorno a te. Nota che sei qui, ora.",
+        "Intreccia le dita dietro la testa e guarda da un lato solo con gli occhi per 30 secondi, poi dall'altro."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Quando un compito sembra troppo grande per iniziare, riducilo finché il primo passo dura due minuti o meno. Utile per ADHD, umore basso e sovraccarico.",
+      "howTo": [
+        "Nomina il compito che continui a rimandare.",
+        "Nota cosa rende difficile iniziare.",
+        "Riducilo a un primo passo di due minuti o meno.",
+        "Fai solo quel passo. Fermarsi dopo conta comunque."
+      ]
+    }
   }
 }

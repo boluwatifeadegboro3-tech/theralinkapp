@@ -798,5 +798,33 @@
       "in_progress": "İşleniyor",
       "resolved": "Çözüldü"
     }
+  },
+  "reset": {
+    "urgentHelp": "Tehlikede misin? Acil yardım al",
+    "introTitle": "Biraz yavaşlayalım",
+    "introBody": "Bir dakika. Bedenini sakinleştirmek için üç yavaş nefes, ardından kısa bir topraklanma adımı. Ücretsiz, kayıt gerekmez.",
+    "start": "Başla",
+    "breathCount": "Nefes {{current}} / {{total}}",
+    "breatheIn": "Burnundan nefes al",
+    "secondSip": "İkinci, daha kısa bir nefes",
+    "breatheOut": "Ağzından uzun ve yavaşça nefes ver",
+    "skip": "Topraklanmaya geç",
+    "stepCount": "Adım {{current}} / {{total}}",
+    "groundSteps": [
+      "Görebildiğin 5 şeyi say",
+      "Hissedebildiğin 4 şeyi fark et, örneğin yerdeki ayaklarını",
+      "Duyabildiğin 3 sesi dinle",
+      "Koklayabildiğin 2 şey bul",
+      "Tadabildiğin 1 şeyi fark et"
+    ],
+    "takeTime": "Acele etme. Hazır olduğunda dokun.",
+    "next": "İleri",
+    "done": "Bitti",
+    "afterTitle": "Durduğun için tebrikler",
+    "afterBody": "Theralink bireyler için ücretsizdir. Nasıl hissettiğini kaydet, bunun gibi araçları yakınında tut ve zamanla neyin işe yaradığını gör.",
+    "createAccount": "Ücretsiz hesabını oluştur",
+    "again": "Tekrar yap",
+    "disclaimer": "Theralink bir acil durum hizmeti değildir. Kendine ya da başkasına zarar verebileceksen,",
+    "disclaimerLink": "şimdi acil yardım bul"
   }
 }

@@ -1942,7 +1942,10 @@
       "Wanneer voelde u zich recentelijk het meest uzelf?",
       "Wat weet uw lichaam dat uw geest nog niet heeft ingehaald?",
       "Wat zou vandaag als een vriendelijk gebaar naar uzelf toe voelen?"
-    ]
+    ],
+    "copyLink": "Link kopiëren",
+    "linkCopied": "Link gekopieerd",
+    "linkCopiedBody": "Je cliënt kan deze oefening direct openen na het inloggen."
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Cliëntlimiet bereikt",

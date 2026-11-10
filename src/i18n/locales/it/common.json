@@ -798,5 +798,33 @@
       "in_progress": "In corso",
       "resolved": "Risolto"
     }
+  },
+  "reset": {
+    "urgentHelp": "In pericolo? Chiedi aiuto urgente",
+    "introTitle": "Rallentiamo un po'",
+    "introBody": "Un minuto. Tre respiri lenti per calmare il corpo, poi un breve esercizio di radicamento. Gratis, senza registrazione.",
+    "start": "Inizia",
+    "breathCount": "Respiro {{current}} di {{total}}",
+    "breatheIn": "Inspira dal naso",
+    "secondSip": "Un secondo respiro più breve",
+    "breatheOut": "Espira a lungo e lentamente dalla bocca",
+    "skip": "Passa al radicamento",
+    "stepCount": "Passo {{current}} di {{total}}",
+    "groundSteps": [
+      "Nomina 5 cose che vedi",
+      "Nota 4 cose che senti al tatto, come i piedi sul pavimento",
+      "Ascolta 3 cose che senti",
+      "Trova 2 cose di cui senti l'odore",
+      "Nota 1 cosa di cui senti il sapore"
+    ],
+    "takeTime": "Prenditi il tuo tempo. Tocca quando sei pronto.",
+    "next": "Avanti",
+    "done": "Fatto",
+    "afterTitle": "Bravo per esserti fermato",
+    "afterBody": "Theralink è gratuito per i privati. Salva come ti sei sentito, tieni a portata di mano strumenti come questo e scopri cosa ti aiuta nel tempo.",
+    "createAccount": "Crea il tuo account gratuito",
+    "again": "Ripeti",
+    "disclaimer": "Theralink non è un servizio di emergenza. Se potresti fare del male a te stesso o a qualcuno,",
+    "disclaimerLink": "cerca subito aiuto urgente"
   }
 }

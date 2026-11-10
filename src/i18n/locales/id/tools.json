@@ -1906,5 +1906,25 @@
         "detail": "Bukan hanya lelah — ini membuat tempat tidur tetap terhubung dengan tidur, bukan frustrasi."
       }
     }
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Rangkaian singkat berbasis tubuh yang memberi sinyal aman pada sistem sarafmu: embusan napas pelan, bersenandung, melihat sekeliling, dan peregangan leher ringan.",
+      "howTo": [
+        "Tarik napas lewat hidung, tarik sedikit lagi, lalu embuskan pelan lewat mulut. Ulangi tiga kali.",
+        "Bersenandunglah dengan nada rendah dan stabil selama satu embusan panjang. Rasakan getaran di dada dan tenggorokan.",
+        "Putar kepala perlahan dan biarkan matamu berhenti pada lima benda di sekitarmu. Sadari bahwa kamu di sini, sekarang.",
+        "Kaitkan jari di belakang kepala dan lirik ke satu sisi dengan mata saja selama 30 detik, lalu sisi lainnya."
+      ]
+    },
+    "taskDeescalator": {
+      "summary": "Saat tugas terasa terlalu besar untuk dimulai, kecilkan sampai langkah pertama butuh dua menit atau kurang. Membantu untuk ADHD, suasana hati rendah, dan kewalahan.",
+      "howTo": [
+        "Sebutkan tugas yang terus kamu hindari.",
+        "Perhatikan apa yang membuatnya sulit dimulai.",
+        "Kecilkan menjadi langkah pertama dua menit atau kurang.",
+        "Lakukan langkah itu saja. Berhenti setelahnya tetap dihitung."
+      ]
+    }
   }
 }

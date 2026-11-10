@@ -1204,7 +1204,10 @@
       "Quando ti sei sentito/a più te stesso/a di recente?",
       "Cosa sa il tuo corpo che la tua mente non ha ancora capito?",
       "Cosa potrebbe essere un gesto di gentilezza verso te stesso/a oggi?"
-    ]
+    ],
+    "copyLink": "Copia link",
+    "linkCopied": "Link copiato",
+    "linkCopiedBody": "Il tuo cliente può aprire subito questo esercizio dopo aver effettuato l'accesso."
   },
   "therapistAdminView": {
     "title": "Amministrazione",
