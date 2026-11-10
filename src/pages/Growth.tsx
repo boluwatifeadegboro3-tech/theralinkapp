@@ -420,7 +420,13 @@ export default function Growth() {
 
 function ProgressInsights({ data }: { data: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[]; helps: HelpItem[] } }) {
   const real = useRealLifeInsights();
-  return (
+  const paused = real.error instanceof Error && real.error.message === 'insights_paused';
+  return (<>
+    {paused && (
+      <p role="status" className="mb-4 rounded-xl border-l-2 border-primary/60 bg-primary/[0.03] px-4 py-3 text-sm text-muted-foreground">
+        Written insights are taking a short pause and will come back on their own. Everything you have logged is safe and still shown below.
+      </p>
+    )}
     <InsightTabs
       real={real.data}
       patterns={data.patterns}
@@ -431,5 +437,5 @@ function ProgressInsights({ data }: { data: { patterns: PatternItem[]; goingWell
       helps={data.helps}
       realHelps={real.data?.helps}
     />
-  );
+  </>);
 }

@@ -21,7 +21,11 @@ export function useRealLifeInsights() {
     retry: false,
     queryFn: async (): Promise<RealLifeInsights | null> => {
       const { data, error } = await supabase.functions.invoke('progress-insights', { body: {} });
-      if (error) return null;
+      if (error) {
+        const status = (error as { context?: { status?: number } }).context?.status;
+        if (status === 402 || status === 429) throw new Error('insights_paused');
+        return null;
+      }
       return (data?.insights as RealLifeInsights | null) ?? null;
     },
   });
