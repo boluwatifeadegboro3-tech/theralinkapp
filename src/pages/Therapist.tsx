@@ -41,6 +41,7 @@ import { TherapistInsightsView } from '@/components/therapist/TherapistInsightsV
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
 const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
@@ -865,7 +866,7 @@ export default function Therapist() {
                 so the dashboard no longer nags about them. */}
 
             {subscriptionStatus && isLapsed && (
-              <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
+              <PageContainer size="console" className="pt-4">
                 <SubscriptionStatusBanner
                   tier={subscriptionStatus.tier}
                   currentClientCount={subscriptionStatus.currentClientCount}
@@ -876,10 +877,10 @@ export default function Therapist() {
                   onUpgrade={openCustomerPortal}
                   onManageBilling={openCustomerPortal}
                 />
-              </div>
+              </PageContainer>
             )}
             {subscriptionStatus && !isLapsed && subscriptionStatus.tier === 'free' && (
-              <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
+              <PageContainer size="console" className="pt-4">
                 <button
                   type="button"
                   onClick={() => goToView('admin')}
@@ -893,7 +894,7 @@ export default function Therapist() {
                   </div>
                   <span className="text-xs text-primary font-medium shrink-0">{t('console.freePlanBanner.cta')}</span>
                 </button>
-              </div>
+              </PageContainer>
             )}
             <HomeView
 
@@ -1012,7 +1013,7 @@ export default function Therapist() {
       case 'profile':
         return (
           <div>
-            <div className="px-4 sm:px-6 pt-4 w-full max-w-3xl lg:max-w-none">
+            <PageContainer size="console" className="pt-4">
               <button
                 type="button"
                 onClick={() => goToView('admin')}
@@ -1026,7 +1027,7 @@ export default function Therapist() {
                 </div>
                 <span className="text-xs text-primary font-medium shrink-0">{t('console.billingBanner.cta')}</span>
               </button>
-            </div>
+            </PageContainer>
             <TherapistProfileView activeClients={activeClients} onNavigate={goToView} initialSection={searchParams.get('section') ?? undefined} />
           </div>
         );

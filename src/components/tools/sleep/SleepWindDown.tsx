@@ -1,6 +1,6 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
-import { Moon, Check, Sparkles } from 'lucide-react';
+import { Moon, Check, Lightbulb } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -128,7 +128,7 @@ export function SleepWindDown() {
         </div>
 
         <div className="p-3 rounded-lg border border-dashed border-border bg-muted/20 flex items-start gap-2">
-          <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+          <Lightbulb className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <p className="text-xs text-muted-foreground leading-5">{t('sleepWindDown.stillAwakeTip')}</p>
         </div>
 

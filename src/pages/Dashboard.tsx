@@ -55,6 +55,7 @@ import { MyTherapistCard, NextSessionPill } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { useDailyReflection } from '@/hooks/useDailyReflection';
 
 /**
@@ -286,7 +287,7 @@ export default function Dashboard() {
             ) : undefined
           }
         >
-          <div className="w-full px-5 md:px-10 lg:px-0 pt-4 pb-8 md:pb-12 max-w-screen-2xl mx-auto">
+          <PageContainer size="default" insetFromShell className="pt-4 pb-8 md:pb-12">
             <div className="space-y-6 min-w-0">
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
@@ -400,7 +401,7 @@ export default function Dashboard() {
                 </PageErrorBoundary>
               </FadeInSection>
             </div>
-          </div>
+          </PageContainer>
         </DesktopShell>
         <Day14RecheckModal />
       </AppScrollContainer>

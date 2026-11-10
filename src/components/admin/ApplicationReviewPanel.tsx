@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Circle, Sparkles, XCircle } from 'lucide-react';
+import { Bot, CheckCircle2, Circle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -83,7 +83,7 @@ export function ApplicationReviewPanel({ applicationId, checks }: { applicationI
       <div className="border-t border-border pt-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" /> {t('applicationReviewPanel.reviewAssistant')}
+            <Bot className="h-4 w-4 text-primary" /> {t('applicationReviewPanel.reviewAssistant')}
           </span>
           <Button size="sm" variant="outline" onClick={runAiReview} disabled={loading}>
             {loading ? <BrandLoader size="sm" /> : review ? t('applicationReviewPanel.checkAgain') : t('applicationReviewPanel.checkThisApplication')}
