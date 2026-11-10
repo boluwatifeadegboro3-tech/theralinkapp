@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Plus, ArrowLeft } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
@@ -164,8 +166,9 @@ export default function Overwhelmed() {
         )}
       </div>
 
+      <AnimatePresence mode="wait">
       {step === 'settle' && (
-        <div className="flex-1 flex flex-col items-center justify-center">
+        <SoftTransition key="settle" intent="crisis" className="flex-1 flex flex-col items-center justify-center">
           <BreathingVisual
             phase={phase === 'in' ? 'inhale' : phase === 'hold' ? 'hold' : 'exhale'}
             inhaleSeconds={3.8}
@@ -188,11 +191,11 @@ export default function Overwhelmed() {
           >
             {t('overwhelmed.skipAhead')}
           </button>
-        </div>
+        </SoftTransition>
       )}
 
       {step === 'offload' && (
-        <>
+        <SoftTransition key="offload" intent="crisis">
           <div className="space-y-2 mt-4">
             {items.map((v, i) => (
               <div
@@ -247,20 +250,20 @@ export default function Overwhelmed() {
               {t('overwhelmed.orLeaveItDone')}
             </button>
           </div>
-        </>
+        </SoftTransition>
       )}
 
       {step === 'thinking' && (
-        <div className="flex-1 flex flex-col items-center justify-center gap-3">
+        <SoftTransition key="thinking" intent="crisis" className="flex-1 flex flex-col items-center justify-center gap-3">
           <BrandLoader className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.thinkingLabel')}
           </p>
-        </div>
+        </SoftTransition>
       )}
 
       {step === 'plan' && plan && (
-        <>
+        <SoftTransition key="plan" intent="crisis">
           {plan.pick && (
             <div
               className="mt-4 px-4 py-3 rounded-2xl bg-card"
@@ -308,17 +311,18 @@ export default function Overwhelmed() {
               {t('overwhelmed.somethingElseWrite')}
             </button>
           </div>
-        </>
+        </SoftTransition>
       )}
 
       {step === 'parked' && (
-        <div className="flex-1 flex flex-col items-center justify-center text-center">
+        <SoftTransition key="parked" intent="crisis" className="flex-1 flex flex-col items-center justify-center text-center">
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.parkedBody')}
           </p>
           <MomentReflection momentId="overwhelmed" />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

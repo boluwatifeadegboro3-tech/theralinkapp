@@ -3,6 +3,9 @@ import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -122,11 +125,17 @@ export default function Grief() {
           `checkingIn` for why that used to happen. */}
       {/* One step at a time: breathe → memory → letter. Opening a step
           advances the marker first, so coming back lands on the next one. */}
+      <AnimatePresence mode="wait">
       {griefStep < griefSteps.length && (
-        <div className="mt-4">
-          <p className="text-[11px] uppercase tracking-wider mb-2" style={{ color: 'hsl(var(--sage))' }}>
+        <SoftTransition key={griefStep} intent="crisis" className="mt-4">
+          <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: 'hsl(var(--sage))' }}>
             {t('grief.stepOf', { n: griefStep + 1, total: griefSteps.length, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
+          <Progress
+            value={((griefStep + 1) / griefSteps.length) * 100}
+            className="h-1 mb-2"
+            aria-label={t('grief.stepOf', { n: griefStep + 1, total: griefSteps.length, defaultValue: 'Step {{n}} of {{total}}' })}
+          />
           <button
             type="button"
             onClick={() => { const s = griefSteps[griefStep]; setGriefStep(griefStep + 1); navigate(s.to); }}
@@ -155,8 +164,9 @@ export default function Grief() {
               {t('grief.skipStep', 'Skip this step')}
             </button>
           </div>
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
 
       {/* checkingIn: coming back here from the primary action or either
           secondary link used to force straight into the closing check-in,
@@ -164,8 +174,9 @@ export default function Grief() {
           after the first had no way back. The options above now always
           stay up; the check-in appears alongside them, not in place of
           them, and only once it's actually been asked for. */}
+      <AnimatePresence mode="wait">
       {!checkingIn ? (
-        <div className="mt-8">
+        <SoftTransition key="cta" intent="crisis" className="mt-8">
           <button
             type="button"
             onClick={() => setCheckingIn(true)}
@@ -180,9 +191,9 @@ export default function Grief() {
           >
             {t('grief.footer')}
           </p>
-        </div>
+        </SoftTransition>
       ) : (
-        <div className="mt-6">
+        <SoftTransition key="checkingIn" intent="crisis" className="mt-6">
           <MomentReflection
             momentId="grief"
             textColor="hsl(var(--ink-soft))"
@@ -191,8 +202,9 @@ export default function Grief() {
             pillText="hsl(var(--forest))"
             accentColor="hsl(var(--sage))"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

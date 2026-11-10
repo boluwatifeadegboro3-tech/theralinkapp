@@ -3,6 +3,8 @@ import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -116,8 +118,9 @@ export default function Spiralling() {
         <MomentHowTo>{t('spiralling.howItWorks')}</MomentHowTo>
       </div>
 
+      <AnimatePresence mode="wait">
       {!done ? (
-        <>
+        <SoftTransition key="active" intent="crisis">
           <div className="flex-1 flex items-center justify-center relative min-h-[340px]">
             {/* Echo rings */}
             {[0, 1].map((i) => (
@@ -173,9 +176,9 @@ export default function Spiralling() {
             {t('spiralling.roundLabel', { round, target })}
           </p>
 
-        </>
+        </SoftTransition>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center">
           <p
             className="text-[22px] italic text-center mb-2"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
@@ -193,8 +196,9 @@ export default function Spiralling() {
             pillText="hsl(var(--cream))"
             accentColor="#8aa89a"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

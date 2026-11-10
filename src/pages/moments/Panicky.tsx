@@ -3,6 +3,8 @@ import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Droplets, Footprints, Wind } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -66,8 +68,9 @@ export default function Panicky() {
         />
       </div>
 
+      <AnimatePresence mode="wait">
       {!done ? (
-        <div className="pt-4">
+        <SoftTransition key="active" intent="crisis" className="pt-4">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {t('panicky.headingPlain')} <em>{t('panicky.headingEmphasis')}</em>
           </h1>
@@ -132,9 +135,9 @@ export default function Panicky() {
             “{t('panicky.closingQuote')}”
           </p>
 
-        </div>
+        </SoftTransition>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
           <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {t('panicky.done')}
           </p>
@@ -145,8 +148,9 @@ export default function Panicky() {
             pillText={CREAM}
             accentColor="#1d6f66"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

@@ -3,6 +3,9 @@ import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -90,11 +93,13 @@ export default function Overthinking() {
       darkText
       background="linear-gradient(180deg, #3a2413 0%, #4d3118 55%, #35210f 100%)"
     >
+      <AnimatePresence mode="wait">
       {phase === 'capture' && (
-        <div className="pt-4 pb-10">
-          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+        <SoftTransition key="capture" intent="crisis" className="pt-4 pb-10">
+          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
+          <Progress value={(1 / 3) * 100} className="h-1 mb-3 bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em>
           </h1>
@@ -136,14 +141,15 @@ export default function Overthinking() {
               {t('overthinking.skipStep', 'Skip this step')}
             </button>
           </div>
-        </div>
+        </SoftTransition>
       )}
 
       {phase === 'underneath' && (
-        <div className="pt-6 pb-10">
-          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+        <SoftTransition key="underneath" intent="crisis" className="pt-6 pb-10">
+          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
+          <Progress value={100} className="h-1 mb-3 bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           {written && (
             <div className="mb-4 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
@@ -174,18 +180,19 @@ export default function Overthinking() {
               {t('overthinking.skipStep', 'Skip this step')}
             </button>
           </div>
-        </div>
+        </SoftTransition>
       )}
 
       {phase === 'break' && (
-        <div className="flex-1 flex flex-col items-center justify-center min-h-[420px] text-center">
+        <SoftTransition key="break" intent="crisis" className="flex-1 flex flex-col items-center justify-center min-h-[420px] text-center">
           {written && (
             <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
               <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
             </div>
           )}
-          <p className="text-[11px] uppercase mb-4" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} · {t('overthinking.circuitBreakLabel')}</p>
+          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} · {t('overthinking.circuitBreakLabel')}</p>
+          <Progress value={(2 / 3) * 100} className="h-1 mb-4 w-full max-w-[200px] bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           <p className="text-[26px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {BREAK_STEPS[stepIdx]}
           </p>
@@ -193,11 +200,11 @@ export default function Overthinking() {
           <button type="button" onClick={() => setPhase('underneath')} className="mt-6 text-[12.5px] underline" style={{ color: SOFT }}>
             {t('overthinking.thatsEnough')}
           </button>
-        </div>
+        </SoftTransition>
       )}
 
       {phase === 'done' && (
-        <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
           {/* Previously only shown during the break countdown, then gone by
               the time the person reached this screen — so circuit break's
               "loop is broken" message read as generic, disconnected from
@@ -224,8 +231,9 @@ export default function Overthinking() {
             pillText={CREAM}
             accentColor="#a5701f"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

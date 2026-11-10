@@ -2,11 +2,14 @@ import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
+import { Progress } from '@/components/ui/progress';
 
 const STEPS = ['move', 'write', 'underneath'];
 
@@ -107,16 +110,27 @@ export default function Anger() {
       />
 
       {!done && nextStep && (
-        <p className="relative z-10 text-[12.5px] text-center pt-4" style={{ color: 'rgba(247,244,239,0.65)' }}>
-          {t('anger.stepProgress', 'Step {{current}} of {{total}}', {
-            current: STEPS.indexOf(nextStep) + 1,
-            total: STEPS.length,
-          })}
-        </p>
+        <div className="relative z-10 pt-4 px-6">
+          <p className="text-[12.5px] text-center mb-1.5" style={{ color: 'rgba(247,244,239,0.65)' }}>
+            {t('anger.stepProgress', 'Step {{current}} of {{total}}', {
+              current: STEPS.indexOf(nextStep) + 1,
+              total: STEPS.length,
+            })}
+          </p>
+          <Progress
+            value={((STEPS.indexOf(nextStep) + 1) / STEPS.length) * 100}
+            className="h-1 bg-[rgba(247,244,239,0.15)]"
+            aria-label={t('anger.stepProgress', 'Step {{current}} of {{total}}', {
+              current: STEPS.indexOf(nextStep) + 1,
+              total: STEPS.length,
+            })}
+          />
+        </div>
       )}
 
+      <AnimatePresence mode="wait">
       {nextStep === 'move' && (
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-2">
+        <SoftTransition key="move" intent="crisis" className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-2">
           {!moveDone && !moveStopped && (
             <MomentHowTo>{t('anger.howItWorks')}</MomentHowTo>
           )}
@@ -153,11 +167,11 @@ export default function Anger() {
               </button>
             </>
           )}
-        </div>
+        </SoftTransition>
       )}
 
       {nextStep === 'write' && (
-        <div className="relative z-10 mt-3">
+        <SoftTransition key="write" intent="crisis" className="relative z-10 mt-3">
           <p className="text-[12px] mb-3" style={{ color: 'rgba(247,244,239,0.75)' }}>
             {t('anger.writeDisclaimer')}
           </p>
@@ -192,11 +206,11 @@ export default function Anger() {
               {t('anger.skipStep', 'Skip this step')}
             </button>
           </div>
-        </div>
+        </SoftTransition>
       )}
 
       {nextStep === 'underneath' && (
-        <div className="relative z-10 mt-3">
+        <SoftTransition key="underneath" intent="crisis" className="relative z-10 mt-3">
           <p
             className="text-[20px] italic mb-3"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
@@ -234,11 +248,11 @@ export default function Anger() {
           >
             {t('anger.imDone')}
           </button>
-        </div>
+        </SoftTransition>
       )}
 
       {done && (
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center pt-4">
+        <SoftTransition key="done" intent="crisis" className="relative z-10 flex-1 flex flex-col items-center justify-center pt-4">
           <MomentReflection
             momentId="anger"
             engaged={seconds < 90 || !!vent.trim()}
@@ -248,8 +262,9 @@ export default function Anger() {
             pillText="hsl(var(--cream))"
             accentColor="#5c2018"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

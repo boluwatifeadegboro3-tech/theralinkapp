@@ -4,6 +4,9 @@ import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Eye, Hand, Music } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -58,8 +61,9 @@ export default function Numb() {
       background="linear-gradient(180deg, #d9d5cd 0%, #cfcac1 60%, #d4d0c8 100%)"
       labelColor="rgba(47,43,38,0.4)"
     >
+      <AnimatePresence mode="wait">
       {!done ? (
-        <div className="pt-4">
+        <SoftTransition key="active" intent="crisis" className="pt-4">
           <h1
             className="text-[26px] leading-tight"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}
@@ -78,14 +82,20 @@ export default function Numb() {
           </p>
           <MomentHowTo>{t('numb.howItWorks')}</MomentHowTo>
 
-          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('numb.stepOf', { n: Math.min(seen.length, PROMPTS.length) + 1, total: PROMPTS.length + 1, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
+          <Progress
+            value={((Math.min(seen.length, PROMPTS.length) + 1) / (PROMPTS.length + 1)) * 100}
+            className="h-1 mb-3 bg-[rgba(47,43,38,0.1)]"
+            aria-label={t('numb.stepOf', { n: Math.min(seen.length, PROMPTS.length) + 1, total: PROMPTS.length + 1, defaultValue: 'Step {{n}} of {{total}}' })}
+          />
+          <AnimatePresence mode="wait">
           {seen.length < PROMPTS.length && (() => {
             const p = PROMPTS[seen.length];
             const Icon = p.icon;
             return (
-              <div>
+              <SoftTransition key={`prompt-${seen.length}`} intent="crisis">
                 <div className="flex items-start gap-3 rounded-2xl px-4 py-3.5" style={{ background: 'rgba(255,255,255,0.35)', border: '1px solid rgba(47,43,38,0.12)', color: INK }}>
                   <Icon className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
                   <span>
@@ -101,11 +111,12 @@ export default function Numb() {
                     {t('numb.skipStep', 'Skip this step')}
                   </button>
                 </div>
-              </div>
+              </SoftTransition>
             );
           })()}
 
-          {seen.length >= PROMPTS.length && (<>
+          {seen.length >= PROMPTS.length && (
+          <SoftTransition key="note" intent="crisis">
           <div className="mt-7">
             <label className="text-[13px]" style={{ color: INK }}>
               {t('numb.noteLabel')}
@@ -130,10 +141,12 @@ export default function Numb() {
               {t('numb.thatsEnough')}
             </button>
           </div>
-          </>)}
-        </div>
+          </SoftTransition>
+          )}
+          </AnimatePresence>
+        </SoftTransition>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
           <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}>
             {t('numb.done')}
           </p>
@@ -145,8 +158,9 @@ export default function Numb() {
             pillText={INK}
             accentColor="#7a736a"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }
