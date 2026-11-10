@@ -7,6 +7,9 @@ import type { Circle, WaitlistInvite } from "../types";
 const invite: WaitlistInvite = {
   id: "inv1",
   circle_id: "circle-1",
+  user_id: "u1",
+  invited_at: new Date().toISOString(),
+  status: "pending",
   expires_at: new Date(Date.now() + 3600000).toISOString(),
 };
 

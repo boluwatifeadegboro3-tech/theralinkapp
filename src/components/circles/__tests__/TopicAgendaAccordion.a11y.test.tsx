@@ -6,7 +6,10 @@ import type { AgendaTemplate } from "../types";
 
 const agenda: AgendaTemplate = {
   id: "a1",
-  topic: "anxiety",
+  topic_category: "anxiety",
+  phase: "core",
+  moderator_prompts: [],
+  red_flags_to_watch: [],
   agenda_title: "Managing Anxiety",
   objective: "Learn grounding techniques",
   agenda_steps: ["Check in", "Teach technique", "Practice", "Reflect"],

@@ -145,7 +145,7 @@ const FormMessage = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<
             transition={slideDown.transition}
             style={{ overflow: "hidden" }}
             className={cn("text-sm font-medium text-destructive", className)}
-            {...props}
+            {...(props as unknown as React.ComponentProps<typeof motion.p>)}
           >
             {body}
           </motion.p>
