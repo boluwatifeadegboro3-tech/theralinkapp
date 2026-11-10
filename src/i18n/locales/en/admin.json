@@ -87,6 +87,9 @@
     "colStatus": "Status",
     "colAssigned": "Assigned",
     "colActions": "Actions",
+    "pauseAssignmentAria": "Pause assignment",
+    "resumeAssignmentAria": "Resume assignment",
+    "terminateAssignmentAria": "Terminate assignment",
     "sessionsCardTitle": "Session Approvals",
     "sessionsCardDescription": "Review and approve moderation sessions logged by therapists.",
     "noSessionsYet": "No sessions to review yet.",
@@ -95,6 +98,8 @@
     "colAttendees": "Attendees",
     "colAmount": "Amount",
     "minutesSuffix": "min",
+    "approveSessionAria": "Approve session",
+    "rejectSessionAria": "Reject session",
     "payoutsCardTitle": "Payout History",
     "payoutsCardDescription": "Track payments made to therapist moderators.",
     "noPayoutsYet": "No payouts recorded yet.",
@@ -323,7 +328,8 @@
   "adminHeader": {
     "brand": "Theralink",
     "roleLabel": "Admin",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "refreshAriaLabel": "Refresh"
   },
   "statsGrid": {
     "totalUsers": "Total Users",
@@ -359,6 +365,7 @@
   },
   "userCard": {
     "noNickname": "No nickname",
+    "roleSelectAriaLabel": "Role",
     "roleUser": "user",
     "roleModerator": "moderator",
     "roleTherapist": "therapist",
@@ -526,6 +533,8 @@
   },
   "funnelAnalyticsDashboard": {
     "retry": "Retry",
+    "refreshAriaLabel": "Refresh",
+    "dateRangeAriaLabel": "Date range",
     "noVisitors": "No one has visited the signup flow yet in this window.",
     "conversionInsight_one": "{{completed}} of {{total}} person who started signing up actually finished. that's {{pct}} out of every 100.",
     "conversionInsight_other": "{{completed}} of {{total}} people who started signing up actually finished. that's {{pct}} out of every 100.",
@@ -577,6 +586,7 @@
   },
   "analyticsDashboard": {
     "retry": "Retry",
+    "dateRangeAriaLabel": "Date range",
     "sourceOtherSearch": "Other search",
     "sourceOtherReferral": "Other referral",
     "sourceDirect": "Direct / typed URL",

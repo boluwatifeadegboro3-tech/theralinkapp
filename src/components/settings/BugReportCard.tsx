@@ -61,6 +61,7 @@ export function BugReportCard() {
             if (fieldError) setFieldError(null);
           }}
           placeholder={t('bugReportCard.placeholder')}
+          aria-label={t('bugReportCard.title')}
           rows={4}
           maxLength={2000}
           aria-invalid={!!fieldError}

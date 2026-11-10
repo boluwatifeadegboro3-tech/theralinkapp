@@ -110,6 +110,7 @@ export function PushNotificationCard() {
               <Switch
                 checked={prefs.push_daily_reminder}
                 onCheckedChange={(v) => update({ push_daily_reminder: v })}
+                aria-label={t('pushNotificationCard.dailyReminder.label')}
               />
             </div>
 
@@ -122,7 +123,7 @@ export function PushNotificationCard() {
                 value={String(prefs.push_reminder_hour)}
                 onValueChange={(v) => update({ push_reminder_hour: Number(v) })}
               >
-                <SelectTrigger className="w-32">
+                <SelectTrigger className="w-32" aria-label={t('pushNotificationCard.reminderTime.label')}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -145,6 +146,7 @@ export function PushNotificationCard() {
               <Switch
                 checked={prefs.push_weekly_progress}
                 onCheckedChange={(v) => update({ push_weekly_progress: v })}
+                aria-label={t('pushNotificationCard.weeklyProgress.label')}
               />
             </div>
 
@@ -158,6 +160,7 @@ export function PushNotificationCard() {
               <Switch
                 checked={prefs.push_goal_reminders}
                 onCheckedChange={(v) => update({ push_goal_reminders: v })}
+                aria-label={t('pushNotificationCard.focusReminders.label')}
               />
             </div>
           </>

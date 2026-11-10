@@ -459,7 +459,7 @@ export function ModeratorAssignmentsTab() {
                 <div className="space-y-2">
                   <Label>{t('moderatorAssignments.circleLabel')}</Label>
                   <Select value={newCircleId} onValueChange={setNewCircleId}>
-                    <SelectTrigger>
+                    <SelectTrigger aria-label={t('moderatorAssignments.circleLabel')}>
                       <SelectValue placeholder={t('moderatorAssignments.selectCircle')} />
                     </SelectTrigger>
                     <SelectContent>
@@ -480,7 +480,7 @@ export function ModeratorAssignmentsTab() {
                 <div className="space-y-2">
                   <Label>{t('moderatorAssignments.therapistLabel')}</Label>
                   <Select value={newTherapistId} onValueChange={setNewTherapistId}>
-                    <SelectTrigger>
+                    <SelectTrigger aria-label={t('moderatorAssignments.therapistLabel')}>
                       <SelectValue placeholder={t('moderatorAssignments.selectTherapist')} />
                     </SelectTrigger>
                     <SelectContent>
@@ -499,10 +499,11 @@ export function ModeratorAssignmentsTab() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>{t('moderatorAssignments.rateLabel')}</Label>
+                  <Label htmlFor="moderator-assignment-rate">{t('moderatorAssignments.rateLabel')}</Label>
                   <div className="relative">
                     <PoundSterling className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
+                      id="moderator-assignment-rate"
                       type="number"
                       step="0.01"
                       min="0"
@@ -514,8 +515,9 @@ export function ModeratorAssignmentsTab() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>{t('moderatorAssignments.notesLabel')}</Label>
+                  <Label htmlFor="moderator-assignment-notes">{t('moderatorAssignments.notesLabel')}</Label>
                   <Textarea
+                    id="moderator-assignment-notes"
                     placeholder={t('moderatorAssignments.notesPlaceholder')}
                     value={newNotes}
                     onChange={(e) => setNewNotes(e.target.value)}
@@ -594,6 +596,9 @@ export function ModeratorAssignmentsTab() {
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => handleToggleStatus(assignment.id, assignment.status)}
+                                  aria-label={assignment.status === 'active'
+                                    ? t('moderatorAssignments.pauseAssignmentAria')
+                                    : t('moderatorAssignments.resumeAssignmentAria')}
                                 >
                                   {assignment.status === 'active' ? (
                                     <Pause className="h-4 w-4" />
@@ -606,6 +611,7 @@ export function ModeratorAssignmentsTab() {
                                   size="sm"
                                   className="text-destructive hover:text-destructive"
                                   onClick={() => handleTerminateAssignment(assignment.id)}
+                                  aria-label={t('moderatorAssignments.terminateAssignmentAria')}
                                 >
                                   <XCircle className="h-4 w-4" />
                                 </Button>
@@ -675,6 +681,7 @@ export function ModeratorAssignmentsTab() {
                                 size="sm"
                                 className="text-emerald-600 hover:text-emerald-700"
                                 onClick={() => handleApproveSession(session.id)}
+                                aria-label={t('moderatorAssignments.approveSessionAria')}
                               >
                                 <CheckCircle2 className="h-4 w-4" />
                               </Button>
@@ -683,6 +690,7 @@ export function ModeratorAssignmentsTab() {
                                 size="sm"
                                 className="text-destructive hover:text-destructive"
                                 onClick={() => handleRejectSession(session.id)}
+                                aria-label={t('moderatorAssignments.rejectSessionAria')}
                               >
                                 <XCircle className="h-4 w-4" />
                               </Button>

@@ -78,7 +78,7 @@ export function TracksTab({
                     value=""
                     onValueChange={(value) => onAssignTrackModerator(track.id, value)}
                   >
-                    <SelectTrigger className="w-full max-w-xs">
+                    <SelectTrigger className="w-full max-w-xs" aria-label={t('tracksTab.addModeratorLabel')}>
                       <SelectValue placeholder={t('tracksTab.selectModeratorPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>

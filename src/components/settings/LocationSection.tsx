@@ -63,7 +63,7 @@ export function LocationSection({ country, timezone, onCountryChange, onTimezone
         <div className="space-y-2">
           <Label>{t('location.country')}</Label>
           <Select value={country} onValueChange={onCountryChange}>
-            <SelectTrigger>
+            <SelectTrigger aria-label={t('location.country')}>
               <SelectValue placeholder={t('location.countryPlaceholder')} />
             </SelectTrigger>
             <SelectContent className="max-h-[300px]">
@@ -77,7 +77,7 @@ export function LocationSection({ country, timezone, onCountryChange, onTimezone
         <div className="space-y-2">
           <Label>{t('location.timezone')}</Label>
           <Select value={timezone} onValueChange={onTimezoneChange}>
-            <SelectTrigger>
+            <SelectTrigger aria-label={t('location.timezone')}>
               <SelectValue placeholder={t('location.timezonePlaceholder')} />
             </SelectTrigger>
             <SelectContent className="max-h-[300px]">
