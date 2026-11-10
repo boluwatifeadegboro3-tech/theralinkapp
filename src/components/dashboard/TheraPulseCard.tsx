@@ -166,9 +166,16 @@ export default function TheraPulseCard() {
             <TheralinkMark className="h-3.5 w-3.5" />
             {t('theraPulseCard.label')}
           </div>
-          <button type="button" aria-label={t('theraPulseCard.dismissAriaLabel')} onClick={dismiss} className="text-muted-foreground hover:text-foreground">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={t('theraPulseCard.dismissAriaLabel')}
+            onClick={dismiss}
+            className="h-7 w-7 text-muted-foreground hover:text-foreground"
+          >
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
 
         {/* Prior turns as small chips */}
