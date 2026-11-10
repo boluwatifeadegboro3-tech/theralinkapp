@@ -1,6 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
 import confetti from 'canvas-confetti';
@@ -447,7 +447,20 @@ export default function Onboarding() {
                     </p>
                   </div>
                 )}
-                <p className="text-xs text-muted-foreground">{t('onboarding.step1.whatTheralinkIs')}</p>
+                <p className="text-xs text-muted-foreground">
+                  {t('onboarding.step1.whatTheralinkIs', 'Theralink is here for emotional support, understanding yourself better, and steady personal growth — alongside your therapist\'s care, not instead of it.')}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <Trans
+                    i18nKey="onboarding.crisisNote"
+                    t={t}
+                    defaults="If you're ever in danger, call <1>112</1> or see <3>crisis support</3>."
+                    components={{
+                      1: <a href="tel:112" className="font-medium text-foreground underline underline-offset-2" />,
+                      3: <Link to="/get-help" className="font-medium text-foreground underline underline-offset-2" />,
+                    }}
+                  />
+                </p>
               </motion.div>
             )}
 
@@ -752,6 +765,18 @@ export default function Onboarding() {
                     {t('onboarding.step7.eligibilityLabel')}
                   </Label>
                 </div>
+
+                <p className="text-xs text-muted-foreground px-1">
+                  <Trans
+                    i18nKey="onboarding.crisisNote"
+                    t={t}
+                    defaults="If you're ever in danger, call <1>112</1> or see <3>crisis support</3>."
+                    components={{
+                      1: <a href="tel:112" className="font-medium text-foreground underline underline-offset-2" onClick={(e) => e.stopPropagation()} />,
+                      3: <Link to="/get-help" className="font-medium text-foreground underline underline-offset-2" onClick={(e) => e.stopPropagation()} />,
+                    }}
+                  />
+                </p>
               </motion.div>
             )}
           </AnimatePresence>

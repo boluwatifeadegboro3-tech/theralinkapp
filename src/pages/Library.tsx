@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Layers } from 'lucide-react';
+import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Layers, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
@@ -201,6 +201,27 @@ export default function Library() {
               <p className="font-display text-lg text-foreground">{t('libraryPage.programsTitle')}</p>
               <p className="text-sm text-muted-foreground mt-1 leading-snug">
                 {t('libraryPage.programsDescription')}
+              </p>
+            </div>
+            <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('/sprint')}
+          className="w-full text-left rounded-[18px] bg-card border border-card-border p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
+        >
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <Zap className="h-5 w-5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-display text-lg text-foreground">
+                {t('libraryPage.stabilitySprintTitle', { defaultValue: 'Stability Sprint' })}
+              </p>
+              <p className="text-sm text-muted-foreground mt-1 leading-snug">
+                {t('libraryPage.stabilitySprintDescription', { defaultValue: 'A focused 7-day programme to rebuild stability and daily healthy habits.' })}
               </p>
             </div>
             <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />

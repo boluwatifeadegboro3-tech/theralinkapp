@@ -368,6 +368,13 @@ export default function Dashboard() {
                     <PageErrorBoundary>
                       <BetweenSessionGrid hideHeader />
                     </PageErrorBoundary>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/support')}
+                      className="w-full text-left text-sm text-muted-foreground hover:text-foreground underline-offset-2 hover:underline px-1"
+                    >
+                      {tCommon('dashboardPage.notSureWhatMightHelp', { ns: 'dashboard', defaultValue: 'Not sure what might help right now?' })}
+                    </button>
                   </div>
                 </div>
               </FadeInSection>

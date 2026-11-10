@@ -44,6 +44,14 @@ function buildRoutes(t: TFunction): Record<string, SelfRoute> {
       icon: Wind,
       reason: t('supportPage.routes.ground.reason'),
     },
+    sit: {
+      key: 'sit',
+      title: t('supportPage.routes.sit.title', 'Just sit with this'),
+      body: t('supportPage.routes.sit.body', 'No prompts, no questions — a held space for when something is moving and you can\'t name it yet.'),
+      to: '/sit',
+      icon: Wind,
+      reason: t('supportPage.routes.sit.reason', 'For when you don\'t need a tool, just a quiet moment'),
+    },
     journal: {
       key: 'journal',
       title: t('supportPage.routes.journal.title'),
@@ -219,12 +227,14 @@ export default function Support() {
 
   if (band === 'struggling') {
     add(ROUTES.ground);
+    add(ROUTES.sit);
     add(ROUTES.thera);
     if (mood !== null && mood <= 5.5) add(ROUTES.journal);
     add(ROUTES.focus);
     add(ROUTES.tools);
   } else if (band === 'mixed') {
     if (stress !== null && stress <= 4.5) add(ROUTES.ground);
+    if (stress !== null && stress <= 4.5) add(ROUTES.sit);
     add(
       goal
         ? { ...ROUTES.focus, reason: t('supportPage.routes.focus.reasonMixed', { area: goalAreaLabel(t, goal.area_key).toLowerCase() }) }

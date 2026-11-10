@@ -75,8 +75,11 @@ describe("Profile Page", () => {
   it("renders settings page title", async () => {
     render(<Profile />, { initialEntries: ["/profile"] });
 
+    // "Settings" now also appears as the desktop sidebar's quick-access
+    // link (always rendered alongside the page in this jsdom test), so
+    // more than one match is expected here — just confirm it's reachable.
     await waitFor(() => {
-      expect(screen.getByText("Settings")).toBeInTheDocument();
+      expect(screen.getAllByText("Settings").length).toBeGreaterThan(0);
     });
   });
 
@@ -97,7 +100,7 @@ describe("Profile Page", () => {
     render(<Profile />, { initialEntries: ["/settings"] });
 
     await waitFor(() => {
-      expect(screen.getByText("Settings")).toBeInTheDocument();
+      expect(screen.getAllByText("Settings").length).toBeGreaterThan(0);
     });
     expect(screen.queryByText("Subscription")).not.toBeInTheDocument();
     expect(screen.queryByText(/manage your theralink subscription/i)).not.toBeInTheDocument();
@@ -107,7 +110,7 @@ describe("Profile Page", () => {
     render(<Profile />, { initialEntries: ["/settings"] });
 
     await waitFor(() => {
-      expect(screen.getByText("Settings")).toBeInTheDocument();
+      expect(screen.getAllByText("Settings").length).toBeGreaterThan(0);
     });
     expect(screen.queryByRole("button", { name: /save changes/i })).not.toBeInTheDocument();
   });
