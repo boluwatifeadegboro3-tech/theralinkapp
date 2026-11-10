@@ -32,7 +32,7 @@ export default function Reset() {
   const [round, setRound] = useState(0);
   const [step, setStep] = useState(0);
   const [ground, setGround] = useState(0);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     if (phase !== "breathe") return;
