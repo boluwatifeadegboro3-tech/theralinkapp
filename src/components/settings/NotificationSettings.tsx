@@ -19,9 +19,11 @@ interface UserPreferences {
 interface NotificationSettingsProps {
   preferences: UserPreferences;
   onPreferenceChange: (key: keyof UserPreferences, value: boolean) => void;
+  /** Check-in reminders are client-only; therapists and admins never get them. */
+  showCheckInReminder?: boolean;
 }
 
-export function NotificationSettings({ preferences, onPreferenceChange }: NotificationSettingsProps) {
+export function NotificationSettings({ preferences, onPreferenceChange, showCheckInReminder = true }: NotificationSettingsProps) {
   const { t } = useTranslation('settings');
   return (
     <Card>
@@ -93,19 +95,21 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
           />
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="space-y-0.5">
-            <Label htmlFor="checkin-reminder">{t('notificationSettingsCard.checkinReminder.label')}</Label>
-            <p className="text-sm text-muted-foreground">
-              {t('notificationSettingsCard.checkinReminder.description')}
-            </p>
+        {showCheckInReminder && (
+          <div className="flex items-center justify-between">
+            <div className="space-y-0.5">
+              <Label htmlFor="checkin-reminder">{t('notificationSettingsCard.checkinReminder.label')}</Label>
+              <p className="text-sm text-muted-foreground">
+                {t('notificationSettingsCard.checkinReminder.description')}
+              </p>
+            </div>
+            <Switch
+              id="checkin-reminder"
+              checked={preferences.checkin_reminder_enabled}
+              onCheckedChange={(checked) => onPreferenceChange('checkin_reminder_enabled', checked)}
+            />
           </div>
-          <Switch
-            id="checkin-reminder"
-            checked={preferences.checkin_reminder_enabled}
-            onCheckedChange={(checked) => onPreferenceChange('checkin_reminder_enabled', checked)}
-          />
-        </div>
+        )}
       </CardContent>
     </Card>
   );

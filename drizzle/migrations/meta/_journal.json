@@ -239,6 +239,27 @@
       "when": 1793844801325,
       "tag": "0033_moments_unified_check_ins_schema_only",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1794341202893,
+      "tag": "0034_apply_batch_client_summary_rpcs",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1794341516634,
+      "tag": "0035_apply_missing_github_safety_and_feature_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1794341555200,
+      "tag": "0036_session_proposal_notifications_and_pending_application_update",
+      "breakpoints": true
     }
   ]
 }

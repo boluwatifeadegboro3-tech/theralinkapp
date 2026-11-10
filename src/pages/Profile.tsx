@@ -481,6 +481,7 @@ export default function Profile() {
                   <NotificationSettings
                     preferences={preferences}
                     onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
+                    showCheckInReminder={userRole !== 'therapist' && userRole !== 'admin'}
                   />
                   <div className="mt-4">
                     <NudgeTimeCard />

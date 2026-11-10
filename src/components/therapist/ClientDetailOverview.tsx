@@ -15,6 +15,8 @@ import type { Client } from './types';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 import { ClientOverviewInsights } from './ClientOverviewInsights';
 import { ClientNudgeCard } from './ClientNudgeCard';
+import { SuggestResourceDialog } from './SuggestResourceDialog';
+import { TheralinkMark } from '@/components/TheralinkMark';
 
 
 interface CheckIn {
@@ -58,6 +60,8 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [nextSession, setNextSession] = useState<{ scheduled_for: string } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const clientName = client.profile.nickname || 'Client';
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
   const [focusAreas, setFocusAreas] = useState<string[]>([]);
 
@@ -274,6 +278,31 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
       )}
 
       <ClientNudgeCard client={client} checkIns={checkIns} />
+
+      {/* Exercise sharing must be reachable for every connected client, not
+          only the ones that surface on the console home. */}
+      {!client.is_external && (
+        <>
+          <Card>
+            <CardContent className="px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">{t('suggestResourceDialog.eyebrow')}</p>
+                <p className="text-sm text-foreground">{t('suggestResourceDialog.description')}</p>
+              </div>
+              <Button variant="outline" className="gap-2 shrink-0" onClick={() => setSuggestOpen(true)}>
+                <TheralinkMark className="h-4 w-4" />
+                {t('suggestResourceDialog.title', { name: clientName })}
+              </Button>
+            </CardContent>
+          </Card>
+          <SuggestResourceDialog
+            open={suggestOpen}
+            onOpenChange={setSuggestOpen}
+            clientId={client.client_user_id}
+            clientName={clientName}
+          />
+        </>
+      )}
 
 
 

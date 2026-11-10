@@ -16,3 +16,4 @@
 - Client connection requests are created only via submit_client_request_with_intake and cannot be accepted without an attached intake (DB trigger), so therapists always review intake first.
 - WCAG 2.2 AA is the formal accessibility target; new interactive components get a jest-axe (`toHaveNoViolations`) regression test rendered in the state where their real content/controls are showing, not just the default render, since the conditional branches are where violations hide.
 - Progress section navigation uses the shared accessible tabs with URL-backed selection; keep panels mounted so changing sections preserves review state.
+- SQL files in supabase/migrations authored outside Lovable are not applied automatically; before relying on one, confirm its functions/tables exist on the live database and apply missing pieces via a Lovable migration.

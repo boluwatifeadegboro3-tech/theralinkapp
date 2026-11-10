@@ -37,7 +37,8 @@ const defaults: Preferences = {
 export default function NotificationSettingsPage() {
   const { t } = useTranslation('settings');
   usePageMeta({ title: t('notificationSettingsPage.pageTitle'), description: t('notificationSettingsPage.pageDescription') });
-  const { user } = useAuth();
+  const { user, userRole } = useAuth();
+  const isClient = userRole !== 'therapist' && userRole !== 'admin';
   const { toast } = useToast();
   const [prefs, setPrefs] = useState<Preferences>(defaults);
   const [loading, setLoading] = useState(true);
@@ -104,7 +105,7 @@ export default function NotificationSettingsPage() {
       ) : (
         <div className="space-y-4">
           <PushNotificationCard />
-          <NotificationSettings preferences={prefs} onPreferenceChange={handleChange} />
+          <NotificationSettings preferences={prefs} onPreferenceChange={handleChange} showCheckInReminder={isClient} />
           <NudgeTimeCard />
         </div>
       )}

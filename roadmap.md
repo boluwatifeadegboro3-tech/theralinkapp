@@ -75,3 +75,12 @@
 - [x] Therapists can suggest any Toolkit exercise and copy a direct link for a client
 - [x] Moments: clearer close button and crisis link
 - [ ] Check-in screen restyle (held back: layout tuned to stop screen shaking)
+
+## 2026-11-10
+- [x] Apply missing server setups from GitHub: therapist client summaries, peer circle joining, crisis-language alerts on messages, connection safeguards, waitlist, session charges, legal acceptances, feature switches, application checks, session-proposal notifications
+- [x] Check-in reminder prompt and switch hidden for therapists
+- [x] Exercise sharing reachable from every client's page
+- [x] Verified: Moment close returns to the same dashboard spot; focus steps open their screen; exercise link copies
+- [ ] Therapist account f4440abd has an approved application but no therapist role, so invite links fail (blocked: needs owner decision)
+- [ ] Invitation → intake → therapist review and a brand-new therapist application end to end (blocked: needs a fresh client/applicant test account)
+- [ ] Real-phone speed check (blocked: needs a physical device)
