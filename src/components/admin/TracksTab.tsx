@@ -1,6 +1,7 @@
 import { Layers } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { EmptyState } from '@/components/common/EmptyState';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Track, TrackAssignment, Profile } from './types';
 import { useTranslation } from 'react-i18next';
@@ -42,10 +43,8 @@ export function TracksTab({
           {tracks.map((track) => {
             const assignments = getTrackAssignments(track.id);
             return (
-              <div 
-                key={track.id}
-                className="p-4 border border-border rounded-lg space-y-3"
-              >
+              <Card key={track.id}>
+              <CardContent className="p-4 space-y-3">
                 <div>
                   <p className="font-medium text-foreground">{track.name}</p>
                   <p className="text-sm text-muted-foreground">{track.description || t('tracksTab.noDescription')}</p>
@@ -92,13 +91,12 @@ export function TracksTab({
                     </SelectContent>
                   </Select>
                 </div>
-              </div>
+              </CardContent>
+              </Card>
             );
           })}
           {tracks.length === 0 && (
-            <p className="text-center text-muted-foreground py-8">
-              {t('tracksTab.noTracksFound')}
-            </p>
+            <EmptyState title={t('tracksTab.noTracksFound')} compact />
           )}
         </div>
       </CardContent>

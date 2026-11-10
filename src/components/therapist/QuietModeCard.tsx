@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -92,14 +93,17 @@ export function QuietModeCard() {
 
   if (!loaded) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-5">
-        <p className="text-sm text-muted-foreground">{t('quietModeCard.loading')}</p>
-      </div>
+      <Card>
+        <CardContent className="p-5">
+          <p className="text-sm text-muted-foreground">{t('quietModeCard.loading')}</p>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
+    <Card>
+    <CardContent className="p-5 space-y-5">
       <div>
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-primary" /> {t('quietModeCard.title')}
@@ -198,6 +202,7 @@ export function QuietModeCard() {
           </div>
         )}
       </div>
-    </div>
+    </CardContent>
+    </Card>
   );
 }

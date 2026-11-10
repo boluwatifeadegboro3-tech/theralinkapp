@@ -3,6 +3,7 @@ import { memo, useState } from 'react';
 import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -130,7 +131,8 @@ export const UserCard = memo(function UserCard({
 
 
   return (
-    <div className="p-4 border border-border rounded-lg space-y-3">
+    <Card>
+    <CardContent className="p-4 space-y-3">
       {/* Top row: Name, role badge */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
@@ -379,6 +381,7 @@ export const UserCard = memo(function UserCard({
           </AlertDialog>
         )}
       </div>
-    </div>
+    </CardContent>
+    </Card>
   );
 });

@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Card, CardContent } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -114,14 +115,17 @@ export function BoundariesCard() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-5 flex items-center justify-center">
-        <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />
-      </div>
+      <Card>
+        <CardContent className="p-5 flex items-center justify-center">
+          <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
+    <Card>
+    <CardContent className="p-5 space-y-5">
       <div>
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
           <Shield className="h-4 w-4 text-primary" /> {t('boundariesCard.heading')}
@@ -238,6 +242,7 @@ export function BoundariesCard() {
           t('boundariesCard.saveBoundaries')
         )}
       </Button>
-    </div>
+    </CardContent>
+    </Card>
   );
 }

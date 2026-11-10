@@ -9,11 +9,12 @@
  * there rather than pushing everything below it down.
  */
 import { Skeleton } from '@/components/ui/skeleton';
+import { Card } from '@/components/ui/card';
 
 export function DashboardCardSkeleton({ lines = 2, className = '' }: { lines?: number; className?: string }) {
   return (
-    <div
-      className={`rounded-2xl p-5 bg-card border border-card-border ${className}`}
+    <Card
+      className={`p-5 ${className}`}
       aria-hidden
     >
       <Skeleton className="h-3 w-24 bg-foreground/10 mb-3" />
@@ -24,6 +25,6 @@ export function DashboardCardSkeleton({ lines = 2, className = '' }: { lines?: n
           style={{ width: i === lines - 1 ? '60%' : '90%' }}
         />
       ))}
-    </div>
+    </Card>
   );
 }

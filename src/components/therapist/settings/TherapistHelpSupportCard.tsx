@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { LifeBuoy, Mail, BookOpen, MessageSquare, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { useNavigate } from 'react-router-dom';
 
@@ -15,7 +16,8 @@ export function TherapistHelpSupportCard() {
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+    <Card>
+    <CardContent className="p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
         <LifeBuoy className="h-4 w-4 text-primary" /> {t('therapistHelpSupportCard.title')}
       </h3>
@@ -56,6 +58,7 @@ export function TherapistHelpSupportCard() {
           <LogOut className="h-4 w-4 mr-2" /> {t('therapistHelpSupportCard.signOut')}
         </Button>
       </div>
-    </div>
+    </CardContent>
+    </Card>
   );
 }
