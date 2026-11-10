@@ -92,4 +92,5 @@
 - [x] Phase 3: Toolkit topic shelves (anxiety, low mood, overthinking, trauma grounding, grief, sleep, burnout)
 - [ ] Phase 5: list Dr Sam Tife on Find a Therapist (blocked: no database write access this session; owner can switch on in Admin > Marketplace)
 - [x] Phase 4 pass: long dashes removed from English wording app-wide; quieter Saved Work and "Something new" home cards
-- [ ] Phase 5 therapist console polish; further Phase 4 screen passes ( clinical toolkits, UI declutter, therapist console + listing)
+- [x] Phase 5 pass: therapist dashboard tiles show context, Quick Note on-brand, removed unproven "all engaged"
+- [ ] Further screen-by-screen tidy passes ( clinical toolkits, UI declutter, therapist console + listing)
