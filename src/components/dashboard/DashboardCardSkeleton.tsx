@@ -8,17 +8,19 @@
  * space up front, so the real content fades into a slot that's already
  * there rather than pushing everything below it down.
  */
+import { Skeleton } from '@/components/ui/skeleton';
+
 export function DashboardCardSkeleton({ lines = 2, className = '' }: { lines?: number; className?: string }) {
   return (
     <div
-      className={`rounded-2xl p-5 bg-card border border-card-border animate-pulse ${className}`}
+      className={`rounded-2xl p-5 bg-card border border-card-border ${className}`}
       aria-hidden
     >
-      <div className="h-3 w-24 rounded bg-foreground/10 mb-3" />
+      <Skeleton className="h-3 w-24 bg-foreground/10 mb-3" />
       {Array.from({ length: lines }).map((_, i) => (
-        <div
+        <Skeleton
           key={i}
-          className="h-3 rounded bg-foreground/10 mb-2 last:mb-0"
+          className="h-3 bg-foreground/10 mb-2 last:mb-0"
           style={{ width: i === lines - 1 ? '60%' : '90%' }}
         />
       ))}

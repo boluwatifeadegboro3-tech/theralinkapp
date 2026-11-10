@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface SkeletonCardProps {
   className?: string;
@@ -8,30 +9,30 @@ export function SkeletonCard({ className }: SkeletonCardProps) {
   return (
     <div className={cn('rounded-xl border border-border bg-card p-6 space-y-4', className)}>
       <div className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full bg-muted animate-pulse" />
+        <Skeleton className="w-12 h-12 rounded-full" />
         <div className="flex-1 space-y-2">
-          <div className="h-4 bg-muted rounded animate-pulse w-3/4" />
-          <div className="h-3 bg-muted rounded animate-pulse w-1/2" />
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-3 w-1/2" />
         </div>
       </div>
       <div className="space-y-2">
-        <div className="h-3 bg-muted rounded animate-pulse" />
-        <div className="h-3 bg-muted rounded animate-pulse w-5/6" />
+        <Skeleton className="h-3" />
+        <Skeleton className="h-3 w-5/6" />
       </div>
     </div>
   );
 }
 
 export function SkeletonText({ className }: { className?: string }) {
-  return <div className={cn('h-4 bg-muted rounded animate-pulse', className)} />;
+  return <Skeleton className={cn('h-4', className)} />;
 }
 
 export function SkeletonAvatar({ className }: { className?: string }) {
-  return <div className={cn('w-10 h-10 rounded-full bg-muted animate-pulse', className)} />;
+  return <Skeleton className={cn('w-10 h-10 rounded-full', className)} />;
 }
 
 export function SkeletonButton({ className }: { className?: string }) {
-  return <div className={cn('h-10 bg-muted rounded-md animate-pulse', className)} />;
+  return <Skeleton className={cn('h-10 rounded-md', className)} />;
 }
 
 interface PageLoaderProps {
@@ -60,7 +61,7 @@ export function PageLoader({ variant = 'dashboard' }: PageLoaderProps) {
     return (
       <div className="space-y-6 animate-fade-in">
         <div className="flex items-start gap-4">
-          <div className="w-16 h-16 rounded-xl bg-muted animate-pulse" />
+          <Skeleton className="w-16 h-16 rounded-xl" />
           <div className="flex-1 space-y-2">
             <SkeletonText className="w-1/2 h-6" />
             <SkeletonText className="w-3/4" />
@@ -71,7 +72,7 @@ export function PageLoader({ variant = 'dashboard' }: PageLoaderProps) {
           <SkeletonText className="w-5/6" />
           <SkeletonText className="w-4/5" />
         </div>
-        <div className="h-48 bg-muted rounded-xl animate-pulse" />
+        <Skeleton className="h-48 rounded-xl" />
       </div>
     );
   }
