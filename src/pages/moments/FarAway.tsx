@@ -2,9 +2,12 @@ import { useEffect } from 'react';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { Progress } from '@/components/ui/progress';
 
 const STEPS = ['anchor0', 'anchor1', 'anchor2'];
 
@@ -69,18 +72,29 @@ export default function FarAway() {
             </p>
             <MomentHowTo>{t('faraway.howItWorks')}</MomentHowTo>
             {nextStep && (
-              <p className="text-[12.5px] mt-3" style={{ color: 'rgba(247,244,239,0.65)' }}>
-                {t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
-                  current: STEPS.indexOf(nextStep) + 1,
-                  total: STEPS.length,
-                })}
-              </p>
+              <div className="mt-3">
+                <p className="text-[12.5px] mb-1.5" style={{ color: 'rgba(247,244,239,0.65)' }}>
+                  {t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
+                    current: STEPS.indexOf(nextStep) + 1,
+                    total: STEPS.length,
+                  })}
+                </p>
+                <Progress
+                  value={((STEPS.indexOf(nextStep) + 1) / STEPS.length) * 100}
+                  className="h-1 bg-[rgba(247,244,239,0.2)]"
+                  aria-label={t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
+                    current: STEPS.indexOf(nextStep) + 1,
+                    total: STEPS.length,
+                  })}
+                />
+              </div>
             )}
           </div>
 
           <div className="space-y-3 mt-2 relative z-10">
+            <AnimatePresence mode="wait">
             {nextStep === 'anchor0' && (
-              <>
+              <SoftTransition key="anchor0" intent="crisis">
                 <div className="rounded-2xl p-4" style={card}>
                   <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
                     {t('faraway.anchor01Label')}
@@ -118,11 +132,11 @@ export default function FarAway() {
                 >
                   {t('faraway.skipStep', 'Skip this step')}
                 </button>
-              </>
+              </SoftTransition>
             )}
 
             {nextStep === 'anchor1' && (
-              <>
+              <SoftTransition key="anchor1" intent="crisis">
                 <div className="rounded-2xl p-4" style={card}>
                   <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
                     {t('faraway.anchor02Label')}
@@ -163,11 +177,11 @@ export default function FarAway() {
                 >
                   {t('faraway.skipStep', 'Skip this step')}
                 </button>
-              </>
+              </SoftTransition>
             )}
 
             {nextStep === 'anchor2' && (
-              <>
+              <SoftTransition key="anchor2" intent="crisis">
                 <div className="rounded-2xl p-4" style={card}>
                   <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
                     {t('faraway.anchor03Label')}
@@ -205,13 +219,15 @@ export default function FarAway() {
                 >
                   {t('faraway.skipStep', 'Skip this step')}
                 </button>
-              </>
+              </SoftTransition>
             )}
+            </AnimatePresence>
           </div>
 
         </>
       ) : (
-        <div className="flex-1 flex flex-col justify-center pt-8 text-center relative z-10">
+        <AnimatePresence mode="wait">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col justify-center pt-8 text-center relative z-10">
         <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}>
           {t('faraway.doneHeading', "You're here. That's enough for now.")}
         </p>
@@ -224,7 +240,8 @@ export default function FarAway() {
           pillText="hsl(var(--cream))"
           accentColor="#6b5f7a"
         />
-        </div>
+        </SoftTransition>
+        </AnimatePresence>
       )}
     </MomentChrome>
   );

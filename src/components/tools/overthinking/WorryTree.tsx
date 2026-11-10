@@ -1,8 +1,9 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { TreeDeciduous, ArrowRight, ArrowLeft, CheckCircle2, XCircle, Target, Leaf, RotateCcw, Clock } from 'lucide-react';
+import { CompletionCheck } from '@/components/CompletionCheck';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -13,6 +14,7 @@ import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
 
@@ -81,12 +83,7 @@ export function WorryTree() {
     switch (step) {
       case 'identify':
         return (
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-4"
-          >
+          <SoftTransition key={step} className="space-y-4">
             <div className="text-center mb-6">
               <TreeDeciduous className="w-12 h-12 mx-auto text-primary mb-3" />
               <h3 className="font-semibold text-lg">{t('worryTree.identifyHeading')}</h3>
@@ -114,17 +111,12 @@ export function WorryTree() {
             >
               {t('worryTree.continueBtn')} <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
-          </motion.div>
+          </SoftTransition>
         );
 
       case 'actionable':
         return (
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-4"
-          >
+          <SoftTransition key={step} className="space-y-4">
             <div className="text-center mb-6">
               <Target className="w-12 h-12 mx-auto text-primary mb-3" />
               <h3 className="font-semibold text-lg">{t('worryTree.actionableHeading')}</h3>
@@ -168,17 +160,12 @@ export function WorryTree() {
             <Button variant="ghost" onClick={() => setStep('identify')} className="w-full">
               <ArrowLeft className="w-4 h-4 mr-2" /> {t('worryTree.back')}
             </Button>
-          </motion.div>
+          </SoftTransition>
         );
 
       case 'action-plan':
         return (
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-4"
-          >
+          <SoftTransition key={step} className="space-y-4">
             <div className="text-center mb-6">
               <CheckCircle2 className="w-12 h-12 mx-auto text-primary mb-3" />
               <h3 className="font-semibold text-lg">{t('worryTree.actionPlanHeading')}</h3>
@@ -206,17 +193,12 @@ export function WorryTree() {
                 {t('worryTree.complete')} <CheckCircle2 className="w-4 h-4 ml-2" />
               </Button>
             </div>
-          </motion.div>
+          </SoftTransition>
         );
 
       case 'let-go':
         return (
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-4"
-          >
+          <SoftTransition key={step} className="space-y-4">
             <div className="text-center mb-6">
               <Leaf className="w-12 h-12 mx-auto text-secondary mb-3" />
               <h3 className="font-semibold text-lg">{t('worryTree.letGoHeading')}</h3>
@@ -253,19 +235,13 @@ export function WorryTree() {
                 {t('worryTree.complete')} <CheckCircle2 className="w-4 h-4 ml-2" />
               </Button>
             </div>
-          </motion.div>
+          </SoftTransition>
         );
 
       case 'complete':
         return (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="text-center py-6"
-          >
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
-              <TreeDeciduous className="w-8 h-8 text-primary" />
-            </div>
+          <SoftTransition key={step} className="text-center py-6">
+            <CompletionCheck size={48} className="mx-auto mb-4 text-primary" label={t('worryTree.wellDone')} />
             <h3 className="font-semibold text-lg mb-2">{t('worryTree.wellDone')}</h3>
             <p className="text-sm text-muted-foreground mb-6">
               {session.isActionable
@@ -289,7 +265,7 @@ export function WorryTree() {
             <Button onClick={handleReset} variant="outline">
               <RotateCcw className="w-4 h-4 mr-2" /> {t('worryTree.workThroughAnother')}
             </Button>
-          </motion.div>
+          </SoftTransition>
         );
     }
   };

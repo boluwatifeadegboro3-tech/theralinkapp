@@ -1,6 +1,7 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { fade } from '@/lib/motion';
 import { Shield, Plus, Check, X, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -255,8 +256,7 @@ export function BoundaryBuilder() {
             {boundaries.map((b) => (
               <motion.div
                 key={b.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                {...fade}
                 className="p-3 rounded-lg border border-border"
               >
                 <div className="flex items-start justify-between gap-2">

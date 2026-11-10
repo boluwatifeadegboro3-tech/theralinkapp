@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Flame, Sprout, Pencil } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -82,8 +85,9 @@ export default function Low() {
       darkText
       background="linear-gradient(180deg, #1b1f3d 0%, #2a2f57 65%, #3d4272 100%)"
     >
+      <AnimatePresence mode="wait">
       {!done ? (
-        <div className="pt-4">
+        <SoftTransition key="active" intent="crisis" className="pt-4">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {t('low.headingPlain')} <em>{t('low.headingEmphasis')}</em>
           </h1>
@@ -98,10 +102,16 @@ export default function Low() {
           </p>
           <MomentHowTo>{t('low.howItWorks')}</MomentHowTo>
 
-          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+          <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('low.stepOf', { n: lowStep + 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
-          {lowStep === 0 && <div className="rounded-2xl p-4" style={pill}>
+          <Progress
+            value={((lowStep + 1) / 3) * 100}
+            className="h-1 mb-3 bg-[rgba(236,234,246,0.12)]"
+            aria-label={t('low.stepOf', { n: lowStep + 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
+          />
+          <AnimatePresence mode="wait">
+          {lowStep === 0 && <SoftTransition key="step-0" intent="crisis"><div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">
               <Flame className="h-4 w-4" strokeWidth={1.5} />
               <div>
@@ -117,9 +127,9 @@ export default function Low() {
               className="w-full rounded-xl px-3.5 py-2.5 text-[14px] bg-transparent outline-none"
               style={{ border: '1px solid rgba(236,234,246,0.2)', color: CREAM }}
             />
-          </div>}
+          </div></SoftTransition>}
 
-          {lowStep === 1 && <div className="rounded-2xl p-4" style={pill}>
+          {lowStep === 1 && <SoftTransition key="step-1" intent="crisis"><div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">
               <Sprout className="h-4 w-4" strokeWidth={1.5} />
               <div>
@@ -145,9 +155,9 @@ export default function Low() {
                 </button>
               ))}
             </div>
-          </div>}
+          </div></SoftTransition>}
 
-          {lowStep === 2 && <div className="rounded-2xl p-4" style={pill}>
+          {lowStep === 2 && <SoftTransition key="step-2" intent="crisis"><div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">
               <Pencil className="h-4 w-4" strokeWidth={1.5} />
               <div>
@@ -162,18 +172,21 @@ export default function Low() {
               className="w-full rounded-xl p-3 text-[14px] bg-transparent outline-none resize-none"
               style={{ border: '1px solid rgba(236,234,246,0.2)', color: CREAM }}
             />
-          </div>}
+          </div></SoftTransition>}
+          </AnimatePresence>
 
+          <AnimatePresence mode="wait">
           {lowStep < 2 ? (
-            <div className="flex flex-col items-center gap-3 mt-5">
+            <SoftTransition key="next" intent="crisis" className="flex flex-col items-center gap-3 mt-5">
               <button type="button" onClick={() => setLowStep(lowStep + 1)} className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]" style={pill}>
                 {t('low.next', 'Next')}
               </button>
               <button type="button" onClick={() => setLowStep(lowStep + 1)} className="text-[12.5px] underline-offset-4 hover:underline" style={{ color: SOFT }}>
                 {t('low.skipStep', 'Skip this step')}
               </button>
-            </div>
-          ) : (<>
+            </SoftTransition>
+          ) : (
+            <SoftTransition key="closing" intent="crisis">
           <p
             className="text-[15px] italic text-center mt-7"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(236,234,246,0.88)' }}
@@ -193,10 +206,12 @@ export default function Low() {
             </button>
 
           </div>
-          </>)}
-        </div>
+            </SoftTransition>
+          )}
+          </AnimatePresence>
+        </SoftTransition>
       ) : (
-        <div className="flex-1 flex flex-col pt-8">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col pt-8">
           <p className="text-[22px] italic text-center" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             {t('low.closingQuote')}
           </p>
@@ -229,9 +244,10 @@ export default function Low() {
             pillText={CREAM}
             accentColor="#4b4f86"
           />
-        </div>
+        </SoftTransition>
 
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -8,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { notifySaved } from '@/lib/notifySaved';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { cn } from '@/lib/utils';
 
 export interface WorksheetField {
@@ -80,28 +82,30 @@ export function GuidedWorksheet({ config }: { config: WorksheetConfig }) {
           </div>
           <p className="text-xs text-muted-foreground">Step {index + 1} of {config.fields.length}</p>
 
-          <div className="space-y-3">
-            <p className="text-base font-medium text-foreground">{field.label}</p>
-            {field.hint && <p className="text-sm text-muted-foreground">{field.hint}</p>}
-            {field.options && (
-              <div className="flex flex-wrap gap-2">
-                {field.options.map((o) => (
-                  <button
-                    key={o}
-                    type="button"
-                    onClick={() => set(o)}
-                    className={cn(
-                      'rounded-full border px-3 py-1 text-xs transition-colors',
-                      value === o ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:bg-muted',
-                    )}
-                  >
-                    {o}
-                  </button>
-                ))}
-              </div>
-            )}
-            <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder="Write a few words…" />
-          </div>
+          <AnimatePresence mode="wait">
+            <SoftTransition key={field.id} className="space-y-3">
+              <p className="text-base font-medium text-foreground">{field.label}</p>
+              {field.hint && <p className="text-sm text-muted-foreground">{field.hint}</p>}
+              {field.options && (
+                <div className="flex flex-wrap gap-2">
+                  {field.options.map((o) => (
+                    <button
+                      key={o}
+                      type="button"
+                      onClick={() => set(o)}
+                      className={cn(
+                        'rounded-full border px-3 py-1 text-xs transition-colors',
+                        value === o ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:bg-muted',
+                      )}
+                    >
+                      {o}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <Textarea value={value} onChange={(e) => set(e.target.value.slice(0, 500))} rows={3} placeholder="Write a few words…" />
+            </SoftTransition>
+          </AnimatePresence>
 
           <div className="flex gap-2">
             <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Back</Button>

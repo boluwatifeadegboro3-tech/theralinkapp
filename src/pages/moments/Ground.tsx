@@ -2,6 +2,8 @@ import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -74,8 +76,9 @@ export default function Ground() {
         <MomentHowTo>{t('ground.howItWorks')}</MomentHowTo>
       </div>
 
+      <AnimatePresence mode="wait">
       {!done ? (
-        <div className="space-y-2.5 mt-3">
+        <SoftTransition key="active" intent="crisis" className="space-y-2.5 mt-3">
           {SENSES.map((s, i) => {
             const isActive = i === active;
             const isComplete = i < active;
@@ -142,9 +145,9 @@ export default function Ground() {
           >
             {t('ground.tapToContinue')}
           </p>
-        </div>
+        </SoftTransition>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center text-center">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center text-center">
           <p
             className="text-[22px] italic mb-2"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5c2018' }}
@@ -159,8 +162,9 @@ export default function Ground() {
             pillText="#5c2018"
             accentColor="#a85a3e"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
 
     </MomentChrome>
   );

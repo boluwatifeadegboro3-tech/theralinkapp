@@ -2,6 +2,8 @@ import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -107,44 +109,56 @@ export default function CantSleep() {
         <style>{`@keyframes theralink-star{0%,100%{opacity:.14}50%{opacity:.55}}`}</style>
       </div>
 
-      {tool === 'breath' && completed.length === 0 && !done && (
-        <div className="pt-4">
-          {/* Moon */}
-          <div className="flex justify-center mb-6">
-            <div
-              className="rounded-full"
-              style={{
-                width: 84,
-                height: 84,
-                background: 'radial-gradient(circle at 35% 35%, #f2f5fb 0%, #c9d5ea 55%, #9fb0ce 100%)',
-                boxShadow: '0 0 44px rgba(200,215,240,0.35)',
-              }}
-            />
-          </div>
+      <AnimatePresence mode="wait">
+      {tool === 'breath' && !done && (
+        <SoftTransition key="breath" intent="crisis">
+          {completed.length === 0 && (
+            <div className="pt-4">
+              {/* Moon */}
+              <div className="flex justify-center mb-6">
+                <div
+                  className="rounded-full"
+                  style={{
+                    width: 84,
+                    height: 84,
+                    background: 'radial-gradient(circle at 35% 35%, #f2f5fb 0%, #c9d5ea 55%, #9fb0ce 100%)',
+                    boxShadow: '0 0 44px rgba(200,215,240,0.35)',
+                  }}
+                />
+              </div>
 
-          <h1
-            className="text-[27px] leading-tight text-center"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}
-          >
-            {t('cant_sleep.headingPlain')} <em>{t('cant_sleep.headingEmphasis')}</em>
-          </h1>
-          <p className="text-center text-[13.5px] mt-2" style={{ color: SOFT }}>
-            {t('cant_sleep.subtitle')}
-          </p>
+              <h1
+                className="text-[27px] leading-tight text-center"
+                style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}
+              >
+                {t('cant_sleep.headingPlain')} <em>{t('cant_sleep.headingEmphasis')}</em>
+              </h1>
+              <p className="text-center text-[13.5px] mt-2" style={{ color: SOFT }}>
+                {t('cant_sleep.subtitle')}
+              </p>
 
-          <p
-            className="text-[14px] italic text-center mt-6 mb-3 px-2"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,242,248,0.8)' }}
-          >
-            “{t('cant_sleep.quote')}”
-          </p>
-          <MomentHowTo>{t('cant_sleep.howItWorks')}</MomentHowTo>
-        </div>
+              <p
+                className="text-[14px] italic text-center mt-6 mb-3 px-2"
+                style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,242,248,0.8)' }}
+              >
+                “{t('cant_sleep.quote')}”
+              </p>
+              <MomentHowTo>{t('cant_sleep.howItWorks')}</MomentHowTo>
+            </div>
+          )}
+          <SleepBreath onDone={() => finishTool('breath')} />
+        </SoftTransition>
       )}
-
-      {tool === 'breath' && !done && <SleepBreath onDone={() => finishTool('breath')} />}
-      {tool === 'dump' && !done && <BrainDump onDone={(text) => finishTool('dump', text)} />}
-      {tool === 'scan' && !done && <BodyScan onDone={() => finishTool('scan')} />}
+      {tool === 'dump' && !done && (
+        <SoftTransition key="dump" intent="crisis">
+          <BrainDump onDone={(text) => finishTool('dump', text)} />
+        </SoftTransition>
+      )}
+      {tool === 'scan' && !done && (
+        <SoftTransition key="scan" intent="crisis">
+          <BodyScan onDone={() => finishTool('scan')} />
+        </SoftTransition>
+      )}
 
       {/* "That's enough for now" above always finishes the active tool and
           moves straight into the next uncompleted one — no menu screen in
@@ -175,7 +189,7 @@ export default function CantSleep() {
 
 
       {done && (
-        <div className="flex-1 flex flex-col items-center justify-center pt-8">
+        <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8">
           <p
             className="text-[22px] italic text-center"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}
@@ -193,8 +207,9 @@ export default function CantSleep() {
             pillText={CREAM}
             accentColor="#54648c"
           />
-        </div>
+        </SoftTransition>
       )}
+      </AnimatePresence>
     </MomentChrome>
   );
 }

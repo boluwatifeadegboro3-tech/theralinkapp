@@ -5,6 +5,7 @@ import { toast } from '@/hooks/use-toast';
 import { ToastAction } from '@/components/ui/toast';
 import { ArrowRight, LifeBuoy } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
+import { CompletionCheck } from '@/components/CompletionCheck';
 import { supabase } from '@/integrations/supabase/client';
 import { saveMomentCheckIn } from '@/lib/momentCheckIn';
 import { saveToolEntry } from '@/lib/toolEntry';
@@ -358,10 +359,7 @@ export function MomentReflection({
           className="rounded-2xl p-5 text-center"
           style={{ background: pillBg, border: `1px solid ${pillBorder}`, color: pillText }}
         >
-          <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
-               style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
-            <TheralinkMark className="h-4 w-4" />
-          </div>
+          <CompletionCheck size={40} className="mx-auto mb-3" style={{ color: accentColor }} />
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {t('reflection.betterTitle')}
           </p>

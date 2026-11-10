@@ -1,6 +1,7 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useRef } from 'react';
-import { Brain, Play, Pause, RotateCcw, Plus, CheckCircle2, AlertCircle } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { Brain, Play, Pause, RotateCcw, Plus, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +12,8 @@ import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { CompletionCheck } from '@/components/CompletionCheck';
 
 type BlockPhase = 'setup' | 'running' | 'done';
 
@@ -146,12 +149,14 @@ export function FocusBlockScheduler() {
 
   const pct = phase === 'running' ? (startTime - timeLeft) / startTime : 0;
 
-  if (phase === 'done') {
-    return (
-      <Card>
+  return (
+    <Card>
+      <AnimatePresence mode="wait">
+      {phase === 'done' && (
+        <SoftTransition key="done">
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5 text-green-500" />
+            <CompletionCheck size={24} className="text-green-500" />
             Focus block complete
           </CardTitle>
         </CardHeader>
@@ -206,13 +211,11 @@ export function FocusBlockScheduler() {
             </Button>
           </div>
         </CardContent>
-      </Card>
-    );
-  }
+        </SoftTransition>
+      )}
 
-  if (phase === 'running') {
-    return (
-      <Card>
+      {phase === 'running' && (
+        <SoftTransition key="running">
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />
@@ -260,59 +263,60 @@ export function FocusBlockScheduler() {
             )}
           </div>
         </CardContent>
-      </Card>
-    );
-  }
+        </SoftTransition>
+      )}
 
-  // Setup phase
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base flex items-center gap-2">
-          <Brain className="h-5 w-5 text-primary" />
-          Focus Block Scheduler
-        </CardTitle>
-        <p className="text-sm text-muted-foreground mt-1">
-          Set a task and a time block. Distractions get logged. not acted on. keeping you in flow.
-        </p>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <ToolHowToCard howTo={{
-          summary: t('focusBlock.howToSummary'),
-          steps: t('focusBlock.howToSteps', { returnObjects: true }) as string[],
-        }} />
-        <div className="space-y-2">
-          <label className="text-sm font-medium">What are you working on?</label>
-          <Input
-            placeholder="e.g. Write report introduction, Study chapter 3…"
-            value={task}
-            onChange={e => setTask(e.target.value)}
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-sm font-medium">{t('focusBlock.durationLabel')}</label>
-          <div className="flex gap-2">
-            {DURATIONS.map(d => (
-              <button
-                key={d.seconds}
-                onClick={() => setSelectedDuration(d.seconds)}
-                className={`flex-1 py-2.5 rounded-lg border text-sm font-medium transition-all ${
-                  selectedDuration === d.seconds
-                    ? 'border-primary bg-primary/10 text-primary'
-                    : 'border-border text-muted-foreground hover:border-primary/40 hover:bg-muted/50'
-                }`}
-              >
-                {d.label}
-              </button>
-            ))}
+      {phase === 'setup' && (
+        <SoftTransition key="setup">
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <Brain className="h-5 w-5 text-primary" />
+            Focus Block Scheduler
+          </CardTitle>
+          <p className="text-sm text-muted-foreground mt-1">
+            Set a task and a time block. Distractions get logged. not acted on. keeping you in flow.
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <ToolHowToCard howTo={{
+            summary: t('focusBlock.howToSummary'),
+            steps: t('focusBlock.howToSteps', { returnObjects: true }) as string[],
+          }} />
+          <div className="space-y-2">
+            <label className="text-sm font-medium">What are you working on?</label>
+            <Input
+              placeholder="e.g. Write report introduction, Study chapter 3…"
+              value={task}
+              onChange={e => setTask(e.target.value)}
+            />
           </div>
-        </div>
 
-        <Button onClick={startBlock} disabled={!task.trim()} className="w-full gap-2">
-          <Play className="h-4 w-4" /> Start focus block
-        </Button>
-      </CardContent>
+          <div className="space-y-2">
+            <label className="text-sm font-medium">{t('focusBlock.durationLabel')}</label>
+            <div className="flex gap-2">
+              {DURATIONS.map(d => (
+                <button
+                  key={d.seconds}
+                  onClick={() => setSelectedDuration(d.seconds)}
+                  className={`flex-1 py-2.5 rounded-lg border text-sm font-medium transition-all ${
+                    selectedDuration === d.seconds
+                      ? 'border-primary bg-primary/10 text-primary'
+                      : 'border-border text-muted-foreground hover:border-primary/40 hover:bg-muted/50'
+                  }`}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <Button onClick={startBlock} disabled={!task.trim()} className="w-full gap-2">
+            <Play className="h-4 w-4" /> Start focus block
+          </Button>
+        </CardContent>
+        </SoftTransition>
+      )}
+      </AnimatePresence>
     </Card>
   );
 }

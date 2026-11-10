@@ -15,11 +15,12 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 
 interface ThoughtChallenge {
   id: string;
@@ -388,15 +389,9 @@ export function ThoughtChallenger() {
         </div>
 
         <AnimatePresence mode="wait">
-          <motion.div
-            key={step}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.2 }}
-          >
+          <SoftTransition key={step}>
             {renderStepContent()}
-          </motion.div>
+          </SoftTransition>
         </AnimatePresence>
 
         <div className="flex gap-2 pt-2">

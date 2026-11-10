@@ -20,9 +20,9 @@ describe("WorryTree accessibility", () => {
       target: { value: "I might fail my exam" },
     });
     fireEvent.click(screen.getByRole("button", { name: /Continue/ }));
-    fireEvent.click(screen.getByRole("button", { name: /No, I can't/ }));
-    fireEvent.click(screen.getByText("Accept uncertainty"));
-    fireEvent.click(screen.getByRole("button", { name: /Complete/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /No, I can't/ }));
+    fireEvent.click(await screen.findByText("Accept uncertainty"));
+    fireEvent.click(await screen.findByRole("button", { name: /Complete/ }));
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
