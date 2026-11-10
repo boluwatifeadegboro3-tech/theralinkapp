@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { tapStyle, tapScaleClass } from '../microInteractions';
 
 export function FinalCtaDark() {
   const { t } = useTranslation('landing');
@@ -32,8 +33,8 @@ export function FinalCtaDark() {
         </p>
         <Button
           asChild
-          className="h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
-          style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)' }}
+          className={`h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all ${tapScaleClass}`}
+          style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)', ...tapStyle }}
         >
           <Link to="/auth?mode=signup">{t('finalCtaDark.cta')}</Link>
         </Button>

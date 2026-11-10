@@ -658,6 +658,16 @@
 /* ============================================================
    LANDING THEME — re-exports global tokens, adds gold radial wash
    ============================================================ */
+
+/* Smooth in-page scrolling for the landing nav's #section anchors, scoped to
+   when the landing page is mounted (Landing.tsx sets this data attribute) so
+   it never affects the rest of the app. The reduced-motion override above
+   (`scroll-behavior: auto !important`) already wins over this for anyone
+   with that preference. */
+html[data-public-landing='true'] {
+  scroll-behavior: smooth;
+}
+
 .landing-theme {
   --ll-cream: hsl(var(--cream));
   --ll-warm-white: hsl(var(--surface-warm));

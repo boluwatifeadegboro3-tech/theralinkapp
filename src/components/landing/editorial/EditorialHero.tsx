@@ -1,9 +1,12 @@
+import { useEffect, useRef } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Lock, Check } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { HeroPreviewCards } from './HeroPreviewCards';
+import { tapStyle, tapScaleClass } from '../microInteractions';
+import { loadGsap, prefersReducedMotion } from '../gsapClient';
 
 type Audience = 'therapist' | 'client';
 
@@ -14,15 +17,59 @@ interface Props {
 
 export function EditorialHero({ audience, onAudienceChange }: Props) {
   const { t } = useTranslation('landing');
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+
+  // Subtle background parallax as the hero scrolls past — transform-only
+  // (translateY), never layout-triggering, and skipped entirely under
+  // reduced motion rather than just made faster.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const bg = bgRef.current;
+    if (!section || !bg || prefersReducedMotion()) return;
+
+    let cancelled = false;
+    let scrollTrigger: { kill: () => void } | undefined;
+
+    loadGsap().then(({ gsap }) => {
+      if (cancelled || !section || !bg) return;
+      const tween = gsap.fromTo(
+        bg,
+        { y: -24 },
+        {
+          y: 24,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        },
+      );
+      scrollTrigger = tween.scrollTrigger ?? undefined;
+    });
+
+    return () => {
+      cancelled = true;
+      scrollTrigger?.kill();
+    };
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       className="relative overflow-hidden px-6 md:px-12 pt-10 pb-16 md:pt-16 md:pb-28 min-h-[calc(100dvh-4rem)] lg:min-h-0 flex flex-col justify-center"
-      style={{
-        background:
-          'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
-      }}
     >
+      <div
+        ref={bgRef}
+        aria-hidden="true"
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
+        }}
+      />
       <div className="w-full max-w-[1200px] mx-auto lg:flex lg:items-center lg:justify-between lg:gap-8 xl:gap-16">
         <div className="max-w-[620px] lg:flex-1 lg:min-w-0">
           {/* Section heading */}
@@ -50,11 +97,12 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'therapist'}
               aria-selected={audience === 'therapist'}
-              className="h-full min-h-0 min-w-0 w-full overflow-hidden px-2 md:px-4 py-2 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-colors duration-200 cursor-pointer hover:opacity-90 leading-[1.15] appearance-none"
+              className={`h-full min-h-0 min-w-0 w-full overflow-hidden px-2 md:px-4 py-2 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-colors cursor-pointer hover:opacity-90 leading-[1.15] appearance-none ${tapScaleClass}`}
               style={{
                 background: audience === 'therapist' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'therapist' ? '#fff' : 'var(--ll-ink-muted)',
                 boxShadow: audience === 'therapist' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
+                ...tapStyle,
               }}
             >
               {t('editorialHero.audienceTherapist')}
@@ -64,11 +112,12 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'client'}
               aria-selected={audience === 'client'}
-              className="h-full min-h-0 min-w-0 w-full overflow-hidden px-2 md:px-4 py-2 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-colors duration-200 cursor-pointer hover:opacity-90 leading-[1.15] appearance-none"
+              className={`h-full min-h-0 min-w-0 w-full overflow-hidden px-2 md:px-4 py-2 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-colors cursor-pointer hover:opacity-90 leading-[1.15] appearance-none ${tapScaleClass}`}
               style={{
                 background: audience === 'client' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'client' ? '#fff' : 'var(--ll-ink-muted)',
                 boxShadow: audience === 'client' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
+                ...tapStyle,
               }}
             >
               {t('editorialHero.audienceClient')}
@@ -122,7 +171,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
-            <Button asChild className="mb-1 h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all bg-foreground text-background hover:bg-foreground/90">
+            <Button asChild className={`mb-1 h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all bg-foreground text-background hover:bg-foreground/90 ${tapScaleClass}`} style={tapStyle}>
               <Link
                 to="/auth?mode=signup"
                 onClick={() => {
