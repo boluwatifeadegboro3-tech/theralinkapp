@@ -93,6 +93,7 @@ const ClientIntakeForm = lazyWithRetry(() => import("./pages/ClientIntakeForm"))
 const JournalNewEntry = lazyWithRetry(() => import("./pages/JournalNewEntry"));
 const JournalEntryPage = lazyWithRetry(() => import("./pages/JournalEntryPage"));
 const Contact = lazyWithRetry(() => import("./pages/Contact"));
+const Reset = lazyWithRetry(() => import("./pages/Reset"));
 const SupportTickets = lazyWithRetry(() => import("./pages/SupportTickets"));
 const JoinTherapist = lazyWithRetry(() => import("./pages/JoinTherapist"));
 const JoinTherapistInvite = lazyWithRetry(() => import("./pages/JoinTherapistInvite"));
@@ -358,6 +359,7 @@ const router = createBrowserRouter(
         { path: "/journal/new", element: <RequireAuth><JournalNewEntry /></RequireAuth> },
         { path: "/journal/entry/:id", element: <RequireAuth><JournalEntryPage /></RequireAuth> },
         { path: "/contact", element: <Contact /> },
+        { path: "/reset", element: <Reset /> },
         { path: "/support/tickets", element: <SupportTickets /> },
         { path: "/join/:token", element: <JoinTherapist /> },
         { path: "/join-therapist", element: <JoinTherapistInvite /> },
