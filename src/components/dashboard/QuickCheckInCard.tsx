@@ -5,7 +5,7 @@ import { Check, ChevronUp, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
@@ -296,13 +296,16 @@ export function QuickCheckInCard() {
         queryClient.invalidateQueries({ queryKey: ['journey-data'] }),
         queryClient.invalidateQueries({ queryKey: ['wellbeing-areas'] }),
       ]);
-      toast.success(t('quickCheckInCard.loggedToast'));
+      toast({ title: t('quickCheckInCard.loggedToast') });
     } catch (e) {
       console.warn('quick check-in failed', e);
       const message = e instanceof Error ? e.message : '';
-      toast.error(/session|jwt|auth/i.test(message)
-        ? t('quickCheckInCard.sessionExpiredToast')
-        : t('quickCheckInCard.saveFailedToast'));
+      toast({
+        title: /session|jwt|auth/i.test(message)
+          ? t('quickCheckInCard.sessionExpiredToast')
+          : t('quickCheckInCard.saveFailedToast'),
+        variant: 'destructive',
+      });
     } finally {
       setSaving(false);
     }

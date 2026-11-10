@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 
 export function BugReportCard() {
   const { t } = useTranslation('settings');
@@ -36,10 +36,10 @@ export function BugReportCard() {
     });
     setSubmitting(false);
     if (error) {
-      toast.error(t('bugReportCard.toasts.sendFailed'));
+      toast({ title: t('bugReportCard.toasts.sendFailed'), variant: 'destructive' });
       return;
     }
-    toast.success(t('bugReportCard.toasts.sent'));
+    toast({ title: t('bugReportCard.toasts.sent') });
     setMessage('');
   };
 

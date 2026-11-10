@@ -12,7 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { isToday, isTomorrow, addDays } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
@@ -257,12 +257,12 @@ export function ModerationTab() {
     });
     setSubmittingNote(false);
     if (error) {
-      toast.error(error.message);
+      toast({ title: error.message, variant: 'destructive' });
       return;
     }
     setNoteDrafts((prev) => ({ ...prev, [circleId]: '' }));
     await fetchReports(circleId);
-    toast.success(t('moderation.noteLogged'));
+    toast({ title: t('moderation.noteLogged') });
   };
 
   const handleLogSession = async () => {
@@ -284,9 +284,9 @@ export function ModerationTab() {
       });
     
     if (error) {
-      toast.error(error.message);
+      toast({ title: error.message, variant: 'destructive' });
     } else {
-      toast.success(t('moderation.sessionLogged'));
+      toast({ title: t('moderation.sessionLogged') });
       setLogDialogOpen(false);
       resetSessionForm();
       fetchData();

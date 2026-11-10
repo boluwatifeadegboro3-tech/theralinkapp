@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
 import { useIdleLogout } from "@/hooks/useIdleLogout";
@@ -62,7 +61,6 @@ export default function AppShellAdornments() {
   return (
     <TheraMomentProvider>
       <Toaster />
-      <Sonner position="top-center" richColors closeButton />
       <OfflineIndicator />
       <IdleLogoutWarning />
     </TheraMomentProvider>

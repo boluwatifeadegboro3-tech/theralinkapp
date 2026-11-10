@@ -7,6 +7,7 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
+import { BreathingVisual } from '@/components/BreathingVisual';
 
 const CREAM = '#e8f4f1';
 const SOFT = 'rgba(232,244,241,0.62)';
@@ -56,19 +57,13 @@ export default function Panicky() {
     >
       {/* Pulse rings — the racing heart, mirrored */}
       <div className="pointer-events-none fixed inset-0 flex items-center justify-center z-0" aria-hidden>
-        {[0, 1].map((i) => (
-          <span
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width: 220,
-              height: 220,
-              border: '1px solid rgba(120,200,186,0.22)',
-              animation: `theralink-pulse 3.4s ease-out ${i * 1.7}s infinite`,
-            }}
-          />
-        ))}
-        <style>{`@keyframes theralink-pulse{0%{transform:scale(.5);opacity:.55}100%{transform:scale(1.9);opacity:0}}`}</style>
+        <BreathingVisual
+          variant="pulse"
+          inhaleSeconds={1.7}
+          exhaleSeconds={1.7}
+          restSize={220}
+          borderColor="rgba(120,200,186,0.22)"
+        />
       </div>
 
       {!done ? (

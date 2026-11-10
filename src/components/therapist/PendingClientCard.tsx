@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import type { Client } from './types';
 
 interface PendingClientCardProps {
@@ -26,10 +26,10 @@ export function PendingClientCard({ client, onCancelled }: PendingClientCardProp
         .update({ status: 'ended' })
         .eq('id', client.id);
       if (error) throw error;
-      toast.success(t('invite.cancelled'));
+      toast({ title: t('invite.cancelled') });
       onCancelled?.();
     } catch {
-      toast.error(t('invite.cancelFailed'));
+      toast({ title: t('invite.cancelFailed'), variant: 'destructive' });
     } finally {
       setCancelling(false);
     }

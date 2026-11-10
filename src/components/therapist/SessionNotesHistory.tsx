@@ -17,7 +17,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 interface SessionNote {
   id: string;
@@ -89,10 +89,10 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
         .delete()
         .eq('id', deleteTarget);
       if (error) throw error;
-      toast.success(t('sessionNotes.noteDeleted'));
+      toast({ title: t('sessionNotes.noteDeleted') });
       setNotes(prev => prev.filter(n => n.id !== deleteTarget));
     } catch {
-      toast.error(t('sessionNotes.deleteNoteFailed'));
+      toast({ title: t('sessionNotes.deleteNoteFailed'), variant: 'destructive' });
     } finally {
       setDeleting(false);
       setDeleteTarget(null);

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -72,10 +72,10 @@ export default function WellbeingGoalNew() {
         timeframeDays: timeframe,
         baseline,
       });
-      toast.success(t('focusGoal.new.saved'));
+      toast({ title: t('focusGoal.new.saved') });
       navigate('/focus/goal', { replace: true });
     } catch {
-      toast.error(t('focusGoal.new.saveFailed'));
+      toast({ title: t('focusGoal.new.saveFailed'), variant: 'destructive' });
     }
   };
 

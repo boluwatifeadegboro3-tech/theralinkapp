@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -77,7 +77,7 @@ export function ExposureLadder() {
       });
 
     if (error) {
-      toast.error(t('exposureLadder.toastAddFailedTitle'));
+      toast({ title: t('exposureLadder.toastAddFailedTitle'), variant: 'destructive' });
     } else {
       notifySaved(t('exposureLadder.added'));
       setNewFear('');
@@ -101,7 +101,7 @@ export function ExposureLadder() {
       .eq('id', itemId);
 
     if (error) {
-      toast.error(t('exposureLadder.toastRecordFailedTitle'));
+      toast({ title: t('exposureLadder.toastRecordFailedTitle'), variant: 'destructive' });
     } else {
       notifySaved(successful ? t('exposureLadder.greatProgress') : t('exposureLadder.everyAttempt'));
       fetchItems();
@@ -115,7 +115,7 @@ export function ExposureLadder() {
       .eq('id', itemId);
 
     if (error) {
-      toast.error(t('exposureLadder.toastDeleteFailedTitle'));
+      toast({ title: t('exposureLadder.toastDeleteFailedTitle'), variant: 'destructive' });
     } else {
       fetchItems();
     }

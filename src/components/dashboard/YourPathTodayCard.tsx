@@ -19,6 +19,7 @@ import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDialog';
 import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 
@@ -855,13 +856,13 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             {[0, 1, 2].map((i) => (
               <li
                 key={`sk-${i}`}
-                className="rounded-xl px-3 py-3.5 flex items-center gap-3 animate-pulse"
+                className="rounded-xl px-3 py-3.5 flex items-center gap-3"
                 style={{ background: 'hsl(var(--sage) / 0.05)', border: '1px solid hsl(var(--sage) / 0.10)' }}
               >
-                <div className="h-8 w-8 rounded-full" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
+                <Skeleton className="h-8 w-8 rounded-full" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
                 <div className="flex-1 space-y-1.5">
-                  <div className="h-3 w-1/3 rounded" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
-                  <div className="h-2.5 w-2/3 rounded" style={{ background: 'hsl(var(--sage) / 0.10)' }} />
+                  <Skeleton className="h-3 w-1/3" style={{ background: 'hsl(var(--sage) / 0.14)' }} />
+                  <Skeleton className="h-2.5 w-2/3" style={{ background: 'hsl(var(--sage) / 0.10)' }} />
                 </div>
               </li>
             ))}

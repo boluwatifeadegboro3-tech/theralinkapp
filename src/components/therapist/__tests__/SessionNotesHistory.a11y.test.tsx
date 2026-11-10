@@ -33,7 +33,6 @@ vi.mock("@/integrations/supabase/client", () => ({
     }),
   },
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { SessionNotesHistory } from "../SessionNotesHistory";
 

@@ -8,7 +8,7 @@ import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
@@ -138,7 +138,7 @@ export function FocusBlockScheduler() {
       setFocusRating(7);
       setCompleted('');
     } catch {
-      toast.error(t('focusBlock.toastSaveFailedTitle'));
+      toast({ title: t('focusBlock.toastSaveFailedTitle'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }

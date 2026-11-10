@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { useSmartBack } from '@/hooks/useSmartBack';
 
 const getSteps = (t: TFunction) => [
@@ -100,10 +100,10 @@ export default function EveningRitual() {
     });
     setSaving(false);
     if (error) {
-      toast.error(t('eveningRitualPage.saveFailed'));
+      toast({ title: t('eveningRitualPage.saveFailed'), variant: 'destructive' });
       return;
     }
-    toast.success(t('eveningRitualPage.saved'));
+    toast({ title: t('eveningRitualPage.saved') });
     setDone(true);
     setSavedToHistory(true);
     redirectTimerRef.current = setTimeout(() => navigate('/dashboard', { replace: true }), 2200);

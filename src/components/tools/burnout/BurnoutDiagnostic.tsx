@@ -11,7 +11,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEntryIdHighlight } from '@/hooks/useEntryIdHighlight';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
@@ -150,7 +150,7 @@ export function BurnoutDiagnostic() {
       .single();
 
     if (error) {
-      toast.error(t('burnoutDiagnostic.saveFailed', 'Failed to save assessment'));
+      toast({ title: t('burnoutDiagnostic.saveFailed', 'Failed to save assessment'), variant: 'destructive' });
     } else {
       setResults(data);
       setStep(9);

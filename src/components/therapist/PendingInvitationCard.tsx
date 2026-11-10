@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { isPast } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 
 export interface PendingInvitationRow {
   id: string;
@@ -55,10 +55,10 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
         .update({ status: 'cancelled', responded_at: new Date().toISOString() })
         .eq('id', invitation.id);
       if (error) throw error;
-      toast.success(t('pendingInvitationCard.cancelledToast'));
+      toast({ title: t('pendingInvitationCard.cancelledToast') });
       onChanged?.();
     } catch (e: any) {
-      toast.error(e?.message || t('pendingInvitationCard.cancelError'));
+      toast({ title: e?.message || t('pendingInvitationCard.cancelError'), variant: 'destructive' });
     } finally {
       setBusy(null);
     }
@@ -68,9 +68,9 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
     if (!inviteUrl) return;
     try {
       await navigator.clipboard.writeText(inviteUrl);
-      toast.success(t('pendingInvitationCard.linkCopied'));
+      toast({ title: t('pendingInvitationCard.linkCopied') });
     } catch {
-      toast.error(t('pendingInvitationCard.copyError'));
+      toast({ title: t('pendingInvitationCard.copyError'), variant: 'destructive' });
     }
   };
 
@@ -88,16 +88,18 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
         headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       });
       if (error) throw error;
-      toast.success(t('pendingInvitationCard.resentToast'));
+      toast({ title: t('pendingInvitationCard.resentToast') });
       onChanged?.();
     } catch (e: any) {
       const msg = String(e?.message || '');
       if (/email_send_failed|502|non-2xx/i.test(msg)) {
-        toast.error(t('pendingInvitationCard.emailFailedTitle'), {
+        toast({
+          title: t('pendingInvitationCard.emailFailedTitle'),
           description: inviteUrl ? t('pendingInvitationCard.emailFailedDesc') : undefined,
+          variant: 'destructive',
         });
       } else {
-        toast.error(msg || t('pendingInvitationCard.resendError'));
+        toast({ title: msg || t('pendingInvitationCard.resendError'), variant: 'destructive' });
       }
       onChanged?.();
     } finally {

@@ -46,3 +46,41 @@ export const scaleIn = {
 export const stagger = (delayChildren = 0.04, staggerChildren = 0.05) => ({
   animate: { transition: { delayChildren, staggerChildren } },
 });
+
+/** Fade + small rise for route/section-level transitions — like riseIn but for bigger visual units. */
+export const pageTransition = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: 6 },
+  transition: { duration: duration.slow, ease: easeCalm },
+};
+
+/**
+ * Repeating inhale/hold/exhale scale cycle for breathing visuals (e.g. BreathingVisual).
+ * Built on duration.breathe; durations here are relative defaults — callers passing their
+ * own phase timings should build a transition of this same shape instead.
+ */
+export const breathe = {
+  animate: { scale: [1, 1.25, 1.25, 1] },
+  transition: {
+    duration: duration.breathe * 4,
+    times: [0, 0.4, 0.6, 1],
+    ease: easeCalm,
+    repeat: Infinity,
+  },
+};
+
+/** Expand + fade in downward — for form validation messages, toasts. */
+export const slideDown = {
+  initial: { height: 0, opacity: 0 },
+  animate: { height: "auto", opacity: 1 },
+  exit: { height: 0, opacity: 0 },
+  transition: { duration: duration.fast, ease: easeCalm },
+};
+
+/** Collapse + fade out upward — counterpart to slideDown for dismissal. */
+export const slideUp = {
+  initial: { height: "auto", opacity: 1 },
+  animate: { height: 0, opacity: 0 },
+  transition: { duration: duration.fast, ease: easeCalm },
+};

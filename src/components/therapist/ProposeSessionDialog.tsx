@@ -13,7 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 
 interface ProposeSessionDialogProps {
   open: boolean;
@@ -156,10 +156,10 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
       // The client is notified server-side by a DB trigger on
       // session_slot_proposals inserts (see notify_client_of_session_proposal).
 
-      toast.success(t('scheduling.proposalSent'));
+      toast({ title: t('scheduling.proposalSent') });
       handleClose();
     } catch {
-      toast.error(t('scheduling.proposalError'));
+      toast({ title: t('scheduling.proposalError'), variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }

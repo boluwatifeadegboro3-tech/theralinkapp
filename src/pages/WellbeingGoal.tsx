@@ -2,7 +2,7 @@ import { fitsNow } from '@/lib/timeOfDayFit';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { ArrowRight, Check, ChevronDown, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -71,7 +71,7 @@ export default function WellbeingGoal() {
   const handleDeletePast = (id: string) => {
     if (!window.confirm(t('focusGoal.active.confirmDelete'))) return;
     deleteGoal.mutate(id, {
-      onError: () => toast.error(t('focusGoal.active.deleteFailed')),
+      onError: () => toast({ title: t('focusGoal.active.deleteFailed'), variant: 'destructive' }),
     });
   };
 
@@ -124,7 +124,7 @@ export default function WellbeingGoal() {
       id: goal.id,
       patch: { status: 'active', started_on: shift(goal.started_on), ends_on: shift(goal.ends_on) } as any,
     });
-    toast.success(t('focusGoal.active.resumed'));
+    toast({ title: t('focusGoal.active.resumed') });
   };
 
   const finish = async (outcome: 'continue' | 'new' | 'break') => {
@@ -135,7 +135,7 @@ export default function WellbeingGoal() {
         id: goal.id,
         patch: { status: 'paused', review_note: reviewNote || null, updated_at: new Date().toISOString() } as any,
       });
-      toast.success(t('focusGoal.active.pausedToast'));
+      toast({ title: t('focusGoal.active.pausedToast') });
       return;
     }
     await update.mutateAsync({
@@ -157,11 +157,11 @@ export default function WellbeingGoal() {
         id: goal.id,
         patch: { ends_on: next.toISOString().slice(0, 10) },
       });
-      toast.success(t('focusGoal.active.extended'));
+      toast({ title: t('focusGoal.active.extended') });
     } else if (outcome === 'new') {
       navigate('/focus/new');
     } else {
-      toast.success(t('focusGoal.active.closed'));
+      toast({ title: t('focusGoal.active.closed') });
     }
   };
 

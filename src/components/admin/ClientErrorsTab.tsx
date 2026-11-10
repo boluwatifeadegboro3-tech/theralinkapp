@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Wrench, Check } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -51,21 +51,22 @@ export function ClientErrorsTab() {
   const removeIds = async (ids: string[]) => {
     const { error } = await supabase.from('client_errors' as never).delete().in('id', ids);
     if (error) {
-      toast.error('Could not remove: ' + error.message);
+      toast({ title: 'Could not remove: ' + error.message, variant: 'destructive' });
       return;
     }
     qc.setQueryData<ClientErrorRow[]>(['admin-client-errors'], (old) => (old ?? []).filter((r) => !ids.includes(r.id)));
-    toast.success(ids.length > 1 ? 'Errors removed' : 'Marked as fixed');
+    toast({ title: ids.length > 1 ? 'Errors removed' : 'Marked as fixed' });
   };
 
   const onFix = async (row: ClientErrorRow) => {
     try {
       await navigator.clipboard.writeText(buildFixPrompt(row));
-      toast.success('Fix request copied', {
+      toast({
+        title: 'Fix request copied',
         description: 'Paste it into the Lovable chat and it will be fixed. Then tap "Fixed" to remove it.',
       });
     } catch {
-      toast.error('Could not copy — please try again');
+      toast({ title: 'Could not copy — please try again', variant: 'destructive' });
     }
   };
 

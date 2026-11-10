@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 
@@ -138,7 +138,7 @@ export function UrgeSurfingTimer() {
       notifySaved(t('urgeSurfingTimer.toastSaved', 'Session saved. well done'));
       setPhase('saved');
     } catch {
-      toast.error(t('urgeSurfingTimer.toastSaveFailed', 'Could not save'));
+      toast({ title: t('urgeSurfingTimer.toastSaveFailed', 'Could not save'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }

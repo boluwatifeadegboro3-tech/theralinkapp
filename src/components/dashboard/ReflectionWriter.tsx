@@ -14,7 +14,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Pencil, CheckCircle2, AlertCircle } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
+import { ToastAction } from '@/components/ui/toast';
 import { useTranslation } from 'react-i18next';
 
 interface ReflectionWriterProps {
@@ -69,16 +70,18 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['daily-goals'] });
       queryClient.invalidateQueries({ queryKey: ['today-checkin-reflection'] });
-      toast.success(t('reflection.saved'), {
-        action: {
-          label: t('reflection.viewAll'),
-          onClick: () => navigate('/reflections'),
-        },
+      toast({
+        title: t('reflection.saved'),
+        action: (
+          <ToastAction altText={t('reflection.viewAll')} onClick={() => navigate('/reflections')}>
+            {t('reflection.viewAll')}
+          </ToastAction>
+        ),
       });
       onOpenChange(false);
     },
     onError: () => {
-      toast.error(t('reflection.saveFailed'));
+      toast({ title: t('reflection.saveFailed'), variant: 'destructive' });
     },
   });
 

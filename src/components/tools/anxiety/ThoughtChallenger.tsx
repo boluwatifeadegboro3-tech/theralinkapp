@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -117,7 +117,7 @@ export function ThoughtChallenger() {
       });
 
     if (error) {
-      toast.error(t('thoughtChallenger.toastSaveFailedTitle'));
+      toast({ title: t('thoughtChallenger.toastSaveFailedTitle'), variant: 'destructive' });
     } else {
       notifySaved(t('thoughtChallenger.saved'));
       resetForm();

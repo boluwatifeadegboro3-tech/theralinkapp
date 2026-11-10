@@ -9,7 +9,6 @@ vi.mock("@/integrations/supabase/client", () => ({
     functions: { invoke: vi.fn() },
   },
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { PendingInvitationCard } from "../PendingInvitationCard";
 import type { PendingInvitationRow } from "../PendingInvitationCard";

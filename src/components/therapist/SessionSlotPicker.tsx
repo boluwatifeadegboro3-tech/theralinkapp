@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 
 interface SlotProposal {
   id: string;
@@ -69,7 +69,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         }
       }
 
-      toast.success(t('scheduling.slotAccepted'));
+      toast({ title: t('scheduling.slotAccepted') });
       await fetchProposals();
     } catch (err: any) {
       // accept_session_slot_proposal raises one of a handful of
@@ -85,7 +85,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         proposal_not_pending: 'scheduling.acceptErrorAlreadyHandled',
         proposal_expired: 'scheduling.acceptErrorExpired',
       };
-      toast.error(t(code && key[code] ? key[code] : 'scheduling.acceptError'));
+      toast({ title: t(code && key[code] ? key[code] : 'scheduling.acceptError'), variant: 'destructive' });
       await fetchProposals();
     } finally {
       setActioning(null);
@@ -109,14 +109,14 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         .select('id');
       if (error) throw error;
       if (!updated || updated.length === 0) {
-        toast.error(t('scheduling.alreadyHandled'));
+        toast({ title: t('scheduling.alreadyHandled'), variant: 'destructive' });
         await fetchProposals();
         return;
       }
-      toast.success(t('scheduling.proposalDeclined'));
+      toast({ title: t('scheduling.proposalDeclined') });
       await fetchProposals();
     } catch {
-      toast.error(t('scheduling.declineError'));
+      toast({ title: t('scheduling.declineError'), variant: 'destructive' });
     } finally {
       setActioning(null);
     }
