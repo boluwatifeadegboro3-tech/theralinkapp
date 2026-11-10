@@ -177,6 +177,7 @@
     "customNamePlaceholder": "Enter client label...",
     "selectClient": "Select client",
     "searchPlaceholder": "Search clients…",
+    "clearSearchAria": "Clear search",
     "saveNameError": "Error",
     "saveNameErrorDesc": "Could not save name.",
     "filterAll": "All",
@@ -1183,7 +1184,8 @@
     "paymentFailed": "Payment failed. {{tier}} paused",
     "accessLimited": "Access limited to 3 of your {{count}} clients. All client data is safe.",
     "updateBilling": "Update billing",
-    "upgrade": "Upgrade"
+    "upgrade": "Upgrade",
+    "usageAria": "Client usage"
   },
   "suggestResourceDialog": {
     "eyebrow": "Personal suggestion",

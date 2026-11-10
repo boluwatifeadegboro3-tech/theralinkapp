@@ -186,6 +186,7 @@ export function ClientsTab({
               <button
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 onClick={() => setSearch('')}
+                aria-label={t('clients.clearSearchAria')}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
