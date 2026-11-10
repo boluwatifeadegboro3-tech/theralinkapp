@@ -6,6 +6,7 @@ import { formatDistanceToNow } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatWindow } from '@/components/communication';
+import { EmptyState } from '@/components/common/EmptyState';
 import type { Client } from './types';
 
 interface TherapistMessagesViewProps {
@@ -123,7 +124,7 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
               ))}
             </div>
           ) : conversations.length === 0 ? (
-            <p className="text-sm text-muted-foreground p-6 text-center">{t('therapistMessagesView.noConnectedClients')}</p>
+            <EmptyState title={t('therapistMessagesView.noConnectedClients')} compact />
           ) : (
             <ul>
               {conversations.map((c) => {

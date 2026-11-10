@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { ClipboardList, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { EmptyState } from '@/components/common/EmptyState';
 import type { Assignment } from './types';
 
 interface BetweenSessionActivityProps {
@@ -45,7 +46,7 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
           <h3 className="text-sm font-semibold text-foreground">{t('betweenSessionActivity.recentAssignments')}</h3>
         </div>
         {assignments.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-8">{t('betweenSessionActivity.noAssignments')}</p>
+          <EmptyState title={t('betweenSessionActivity.noAssignments')} compact />
         ) : (
           <div className="divide-y divide-border">
             {assignments.slice(0, 20).map(a => {

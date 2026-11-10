@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { EmptyState } from '@/components/common/EmptyState';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -86,7 +87,7 @@ export function MarketplaceTab() {
         {loading ? (
           <div className="flex justify-center py-8"><BrandLoader className="h-5 w-5 animate-spin" /></div>
         ) : shown.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-6 text-center">{t('marketplaceTab.noListedTherapists')}</p>
+          <EmptyState title={t('marketplaceTab.noListedTherapists')} compact />
         ) : (
           shown.map((r) => {
             const listed = r.discoverable && r.discoverable_status === 'approved';

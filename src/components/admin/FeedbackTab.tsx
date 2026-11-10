@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/common/EmptyState';
 import { useTranslation } from 'react-i18next';
 
 interface FeedbackItem {
@@ -101,7 +102,7 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-12 text-muted-foreground">{t('feedbackTab.noFeedback')}</div>
+        <EmptyState title={t('feedbackTab.noFeedback')} />
       ) : (
         <div className="space-y-3">
           {filtered.map(item => (

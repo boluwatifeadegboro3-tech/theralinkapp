@@ -3,6 +3,7 @@ import { ListChecks, ChevronDown, ChevronRight, UserCheck, UserX } from 'lucide-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { EmptyState } from '@/components/common/EmptyState';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
@@ -145,7 +146,7 @@ export function CircleWaitlistTab() {
         {loading ? (
           <p className="text-sm text-muted-foreground py-8 text-center">{t('circleWaitlistTab.loading')}</p>
         ) : circles.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-8 text-center">{t('circleWaitlistTab.noCircles')}</p>
+          <EmptyState title={t('circleWaitlistTab.noCircles')} compact />
         ) : (
           circles.map(c => {
             const isOpen = open === c.id;
