@@ -92,7 +92,7 @@ export function FunnelAnalyticsDashboard() {
             value={dateRange.toString()}
             onValueChange={(value) => setDateRange(parseInt(value))}
           >
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-[140px]" aria-label={t('funnelAnalyticsDashboard.dateRangeAriaLabel')}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -102,7 +102,13 @@ export function FunnelAnalyticsDashboard() {
               <SelectItem value="90">{t('funnelAnalyticsDashboard.range90')}</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" size="icon" onClick={refetch} disabled={loading}>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={refetch}
+            disabled={loading}
+            aria-label={t('funnelAnalyticsDashboard.refreshAriaLabel')}
+          >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
           </Button>
         </div>

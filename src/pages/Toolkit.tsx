@@ -106,7 +106,7 @@ export default function Toolkit() {
         </div>
       </header>
 
-      <main id="main-content" className="w-full max-w-4xl flex-1 px-4 py-5" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
+      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
         {!toolOpen && (
           <>
             <p className="mb-5 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -137,7 +137,7 @@ export default function Toolkit() {
             />
 
             <div
-              className="mt-8 grid grid-cols-2 gap-2 rounded-xl border border-border bg-card p-1.5"
+              className="mt-8 grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1"
               role="tablist"
               aria-label={t('toolkitPage.sectionsAriaLabel')}
             >
@@ -155,8 +155,8 @@ export default function Toolkit() {
                     aria-selected={active}
                     onClick={() => setView(tab.id)}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                      active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                      'flex items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-all duration-200',
+                      active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -184,7 +184,7 @@ export default function Toolkit() {
             <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
               {t('toolkitPage.skillsIntro')}
             </p>
-            <div className="mb-4 max-w-xl rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
+            <div className="mb-5 max-w-xl rounded-xl border-l-2 border-primary/60 bg-primary/[0.03] p-4 text-sm leading-6">
               <p className="font-medium text-foreground">{t('toolkitPage.skillsGuideTitle', { defaultValue: 'How skills work' })}</p>
               <ol className="list-decimal pl-5 text-muted-foreground">
                 <li>{t('toolkitPage.skillsGuide1', { defaultValue: 'Skills are techniques you practise on calm days so they work when things get hard.' })}</li>

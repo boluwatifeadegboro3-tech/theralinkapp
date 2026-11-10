@@ -3095,6 +3095,7 @@ export type Database = {
           therapist_specialties: string[] | null
           therapist_tour_completed: boolean
           therapist_verified: boolean | null
+          therapist_weekly_review_unsubscribed: boolean
           therapist_welcome_seen_at: string | null
           therapy_types: string[] | null
           timezone: string | null
@@ -3300,6 +3301,7 @@ export type Database = {
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
           therapist_verified?: boolean | null
+          therapist_weekly_review_unsubscribed?: boolean
           therapist_welcome_seen_at?: string | null
           therapy_types?: string[] | null
           timezone?: string | null
@@ -3505,6 +3507,7 @@ export type Database = {
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
           therapist_verified?: boolean | null
+          therapist_weekly_review_unsubscribed?: boolean
           therapist_welcome_seen_at?: string | null
           therapy_types?: string[] | null
           timezone?: string | null

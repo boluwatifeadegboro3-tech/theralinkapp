@@ -210,6 +210,11 @@ idle(() => {
       };
       setInterval(checkForUpdate, 5 * 60 * 1000);
       document.addEventListener("visibilitychange", checkForUpdate);
+      // Phones restore frozen pages (lock screen, app switch, back button)
+      // without a visibility change, and desktops regain focus or network.
+      window.addEventListener("pageshow", checkForUpdate);
+      window.addEventListener("focus", checkForUpdate);
+      window.addEventListener("online", checkForUpdate);
 
     } catch {
       // vite-plugin-pwa virtual module isn't available in some build contexts.

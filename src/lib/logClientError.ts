@@ -13,7 +13,7 @@ export function logClientError(boundary: 'route' | 'page' | 'root' | 'unhandled'
   try {
     // Search-engine crawlers often fetch old cached pages whose files no
     // longer exist; those aren't real visitors, so don't report them.
-    if (typeof navigator !== 'undefined' && /bot|crawler|spider|crawling/i.test(navigator.userAgent)) return;
+    if (typeof navigator !== 'undefined' && /bot|crawler|spider|crawling|HeadlessChrome|PhantomJS|Lighthouse/i.test(navigator.userAgent)) return;
     const message = error instanceof Error ? error.message : String(error ?? '');
     // Not real faults: a visitor closing a share sheet, or an old open tab
     // fetching files from a previous release (auto-recovered by reload).

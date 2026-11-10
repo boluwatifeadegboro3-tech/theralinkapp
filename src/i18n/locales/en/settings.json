@@ -17,6 +17,8 @@
     "changePasswordDescription": "Enter a new password for your account.",
     "newPassword": "New Password",
     "newPasswordPlaceholder": "Enter new password",
+    "showPasswordAria": "Show password",
+    "hidePasswordAria": "Hide password",
     "confirmPassword": "Confirm Password",
     "confirmPasswordPlaceholder": "Confirm new password",
     "cancel": "Cancel",
@@ -300,6 +302,7 @@
     "browseCircles": "Browse Circles",
     "browseMoreCircles": "Browse More Circles",
     "waitlistBadge": "Waitlist",
+    "leaveCircleAria": "Leave {{title}}",
     "leaveDialog": {
       "title": "Leave Circle?",
       "description": "Are you sure you want to leave \"{{title}}\"? You can always rejoin later, but you may be placed on the waitlist.",

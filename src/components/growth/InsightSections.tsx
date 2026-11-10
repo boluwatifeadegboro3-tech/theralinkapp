@@ -111,9 +111,9 @@ function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; cou
         {shown.map((o, i) => {
           const day = format(new Date(`${o.date}T00:00:00`), 'd MMM');
           return o.href ? (
-            <Link key={`${o.date}-${i}`} to={o.href} title="See what you wrote" className="rounded-full border border-primary/30 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/5">{day}</Link>
+            <Link key={`${o.date}-${i}`} to={o.href} title="See what you wrote" className="text-xs font-medium text-primary underline-offset-2 hover:underline">{day}</Link>
           ) : (
-            <span key={`${o.date}-${i}`} title="In a moment or chat with Thera" className="rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">{day}</span>
+            <span key={`${o.date}-${i}`} title="In a moment or chat with Thera" className="text-xs text-muted-foreground">{day}</span>
           );
         })}
       </div>
@@ -122,7 +122,7 @@ function WhereYouSaidIt({ occurrences, count }: { occurrences: Occurrence[]; cou
           &ldquo;{o.note!.length > 90 ? `${o.note!.slice(0, 87).trimEnd()}…` : o.note}&rdquo;
         </p>
       ))}
-      {shown.some((o) => o.href) && <p className="mt-1.5 text-[11px] text-muted-foreground">Tap a green date to see what you wrote.</p>}
+
     </div>
   );
 }
@@ -259,8 +259,8 @@ export function InsightTabs({
   ];
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
-      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.sections.combinedPatternsTitle', { defaultValue: 'Insight category' })}>
+    <section>
+      <div className="flex gap-5 overflow-x-auto border-b border-border/60" role="tablist" aria-label={t('growthPage.sections.combinedPatternsTitle', { defaultValue: 'Insight category' })}>
         {tabs.map(([key, label]) => (
           <button
             key={key}
@@ -268,14 +268,14 @@ export function InsightTabs({
             role="tab"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`rounded-md px-2 py-2 text-xs font-medium ${tab === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}
+            className={`-mb-px shrink-0 border-b-2 pb-2 pt-1 text-sm transition-colors ${tab === key ? 'border-primary font-medium text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
           >
             {label}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">{subtitleByTab[tab]}</p>
-      <div className="mt-4">
+      <p className="sr-only">{subtitleByTab[tab]}</p>
+      <div className="mt-1">
         <RowList key={tab} rows={rowsByTab[tab]} empty={emptyByTab[tab]} onDismiss={setDismissTarget} />
         {tab === 'helps' && exploring.length > 0 && (
           <div className="mt-3 border-t border-border pt-3">

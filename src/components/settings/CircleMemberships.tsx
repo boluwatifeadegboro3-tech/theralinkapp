@@ -150,6 +150,7 @@ export function CircleMemberships({ userId }: CircleMembershipsProps) {
                       setSelectedCircle(circle);
                       setLeaveDialogOpen(true);
                     }}
+                    aria-label={t('circleMemberships.leaveCircleAria', { title: circle.title })}
                   >
                     <LogOut className="h-4 w-4" />
                   </Button>

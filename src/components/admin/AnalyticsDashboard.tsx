@@ -100,7 +100,7 @@ export function AnalyticsDashboard() {
             value={dateRange.toString()}
             onValueChange={(value) => setDateRange(parseInt(value))}
           >
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-[140px]" aria-label={t('analyticsDashboard.dateRangeAriaLabel')}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

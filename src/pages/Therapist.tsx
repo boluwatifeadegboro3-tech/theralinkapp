@@ -74,7 +74,7 @@ interface BatchAssignmentRow {
 }
 
 export default function Therapist() {
-  const { user, userRole, profile, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
@@ -512,8 +512,11 @@ export default function Therapist() {
   }, [user, t, toast, hasLoaded]);
 
   useEffect(() => {
-    if (user && (userRole === 'therapist' || userRole === 'admin')) fetchData();
-  }, [user, userRole, fetchData]);
+    // Access is decided by RequireTherapist (role, or an approved application
+    // while the role catches up). Gating on the role again here left approved
+    // therapists without the role row on an endless loading screen.
+    if (user) fetchData();
+  }, [user, fetchData]);
 
   // Realtime: refresh when therapist-scoped tables change so the dashboard
   // updates without requiring a browser refresh. Filtered per table to the
@@ -529,7 +532,7 @@ export default function Therapist() {
   const clientUserIdsKey = clientUserIds.join(',');
 
   useEffect(() => {
-    if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
+    if (!user) return;
     const channels: ReturnType<typeof supabase.channel>[] = [];
     const subscribe = (tbl: string, filter?: string) => {
       let channel = supabase.channel(`therapist-${tbl}-${user.id}-${channelId()}`);
@@ -560,7 +563,7 @@ export default function Therapist() {
     return () => {
       channels.forEach((c) => supabase.removeChannel(c));
     };
-  }, [user, userRole, fetchData, tcIdsKey, clientUserIdsKey]);
+  }, [user, fetchData, tcIdsKey, clientUserIdsKey]);
 
   // Unified add-client flow: one form, backend routes to existing user vs external.
   const handleAddClient = async (payload: { name: string; email: string; note?: string }) => {

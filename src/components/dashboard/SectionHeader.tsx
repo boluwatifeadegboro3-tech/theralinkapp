@@ -20,7 +20,7 @@ export function SectionHeader({ label, subtitle, showAll, onToggle, canToggle = 
         <button
           type="button"
           onClick={onToggle}
-          className="shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-primary/50 bg-primary/10 text-primary shadow-sm hover:bg-primary/20 transition-colors"
+          className="shrink-0 text-xs font-medium px-3 py-1 rounded-full text-primary hover:bg-primary/[0.08] transition-colors"
         >
           {showAll ? t('sectionHeader.showLess') : t('sectionHeader.all')}
         </button>

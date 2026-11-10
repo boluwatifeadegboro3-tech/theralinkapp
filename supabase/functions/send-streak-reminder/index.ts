@@ -203,25 +203,34 @@ serve(async (req) => {
     // Calculate streak for each eligible user (count consecutive days before yesterday)
     const usersToRemind: { userId: string; streak: number }[] = [];
 
+    // Get check-ins for the last 30 days for ALL eligible users in a single
+    // batched query, then group in memory — avoids one round-trip per user.
+    const thirtyDaysAgo = new Date(today);
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+    const { data: recentCheckinsAll } = await supabase
+      .from('check_ins')
+      .select('user_id, created_at')
+      .in('user_id', eligibleUsers)
+      .gte('created_at', thirtyDaysAgo.toISOString())
+      .order('created_at', { ascending: false });
+
+    const checkinDaysByUser = new Map<string, Set<string>>();
+    for (const c of recentCheckinsAll || []) {
+      const day = c.created_at.split('T')[0];
+      let days = checkinDaysByUser.get(c.user_id);
+      if (!days) {
+        days = new Set<string>();
+        checkinDaysByUser.set(c.user_id, days);
+      }
+      days.add(day);
+    }
+
     for (const userId of eligibleUsers) {
-      // Get check-ins for the last 30 days to calculate streak
-      const thirtyDaysAgo = new Date(today);
-      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-      const { data: recentCheckins } = await supabase
-        .from('check_ins')
-        .select('created_at')
-        .eq('user_id', userId)
-        .gte('created_at', thirtyDaysAgo.toISOString())
-        .order('created_at', { ascending: false });
-
-      if (!recentCheckins || recentCheckins.length === 0) continue;
+      const checkinDays = checkinDaysByUser.get(userId);
+      if (!checkinDays || checkinDays.size === 0) continue;
 
       // Count consecutive days ending yesterday
-      const checkinDays = new Set(
-        recentCheckins.map(c => c.created_at.split('T')[0])
-      );
-
       let streak = 0;
       const checkDate = new Date(yesterday);
       while (checkinDays.has(checkDate.toISOString().split('T')[0])) {

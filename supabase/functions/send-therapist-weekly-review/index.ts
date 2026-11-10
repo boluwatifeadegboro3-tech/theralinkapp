@@ -3,6 +3,7 @@
 //  Here's what you might want to glance at before Monday."
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { isEmailSuppressed } from '../_shared/suppressed-emails.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -11,6 +12,23 @@ const corsHeaders = {
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 const FROM = 'Theralink <info@theralinkapp.me>';
+const UNSUBSCRIBE_SECRET = Deno.env.get('UNSUBSCRIBE_HMAC_SECRET')!;
+
+// Same token format as unsubscribe-reengagement/send-reengagement-email:
+// base64(userId|timestamp|HMAC-SHA256(userId|timestamp)).
+async function generateUnsubscribeToken(userId: string): Promise<string> {
+  const timestamp = Date.now().toString();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(UNSUBSCRIBE_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${userId}|${timestamp}`));
+  const hmacHex = Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+  return btoa(`${userId}|${timestamp}|${hmacHex}`);
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -50,17 +68,63 @@ Deno.serve(async (req) => {
     const uniqueTherapists = Array.from(new Set((therapists || []).map((r: any) => r.therapist_user_id)));
     const sent: any[] = [];
 
+    // All active client relationships across every therapist, fetched once
+    // so the per-client "heavier week" checks below can run as three
+    // batched queries total instead of three queries per client.
+    const { data: allActiveRels } = await supabase
+      .from('therapist_clients')
+      .select('client_user_id')
+      .in('therapist_user_id', uniqueTherapists)
+      .eq('status', 'active');
+    const allClientIds = Array.from(
+      new Set((allActiveRels || []).map((r: any) => r.client_user_id).filter(Boolean))
+    );
+
+    const moodsByClient = new Map<string, number[]>();
+    const alertCountByClient = new Map<string, number>();
+    const nicknameByClient = new Map<string, string | null>();
+
+    if (allClientIds.length) {
+      const [{ data: allCheckins }, { data: allAlerts }, { data: allClientProfiles }] = await Promise.all([
+        supabase.from('check_ins').select('user_id, mood_int').in('user_id', allClientIds).gte('created_at', since),
+        supabase.from('safeguarding_alerts').select('client_user_id').in('client_user_id', allClientIds).gte('created_at', since),
+        supabase.from('profiles').select('id, nickname').in('id', allClientIds),
+      ]);
+
+      for (const row of (allCheckins || []) as any[]) {
+        const arr = moodsByClient.get(row.user_id) || [];
+        arr.push(row.mood_int);
+        moodsByClient.set(row.user_id, arr);
+      }
+      for (const row of (allAlerts || []) as any[]) {
+        alertCountByClient.set(row.client_user_id, (alertCountByClient.get(row.client_user_id) || 0) + 1);
+      }
+      for (const row of (allClientProfiles || []) as any[]) {
+        nicknameByClient.set(row.id, row.nickname ?? null);
+      }
+    }
+
     for (const therapistId of uniqueTherapists) {
       // Profile + email
       const { data: tProfile } = await supabase
         .from('profiles')
-        .select('nickname')
+        .select('nickname, therapist_weekly_review_unsubscribed')
         .eq('id', therapistId)
         .maybeSingle();
+
+      if ((tProfile as any)?.therapist_weekly_review_unsubscribed) {
+        sent.push({ therapistId, status: 'unsubscribed' });
+        continue;
+      }
 
       const { data: { user: authUser } } = await supabase.auth.admin.getUserById(therapistId);
       const email = authUser?.email;
       if (!email) continue;
+
+      if (await isEmailSuppressed(supabase, email)) {
+        sent.push({ therapistId, status: 'suppressed' });
+        continue;
+      }
 
       // Active clients
       const { data: rels } = await supabase
@@ -87,15 +151,12 @@ Deno.serve(async (req) => {
       // Heavier-than-usual clients (avg mood last 7d <=4 or any safeguarding alert in 7d)
       const heavierNicknames: string[] = [];
       for (const cid of clientIds) {
-        const [{ data: cIns }, { data: alerts }, { data: cProf }] = await Promise.all([
-          supabase.from('check_ins').select('mood_int').eq('user_id', cid).gte('created_at', since),
-          supabase.from('safeguarding_alerts').select('id').eq('client_user_id', cid).gte('created_at', since),
-          supabase.from('profiles').select('nickname').eq('id', cid).maybeSingle(),
-        ]);
-        const moods = (cIns || []).map((r: any) => r.mood_int).filter((n: any) => typeof n === 'number');
+        const moods = (moodsByClient.get(cid) || []).filter((n: any) => typeof n === 'number');
         const avg = moods.length ? moods.reduce((s: number, n: number) => s + n, 0) / moods.length : null;
-        const heavier = (avg !== null && avg <= 4) || (alerts && alerts.length > 0);
-        if (heavier && (cProf as any)?.nickname) heavierNicknames.push((cProf as any).nickname);
+        const alertsCount = alertCountByClient.get(cid) || 0;
+        const heavier = (avg !== null && avg <= 4) || alertsCount > 0;
+        const nickname = nicknameByClient.get(cid);
+        if (heavier && nickname) heavierNicknames.push(nickname);
       }
 
       const escapeHtml = (s: string) =>
@@ -107,6 +168,9 @@ Deno.serve(async (req) => {
         ? "No one's flagged as having a heavier week. That's worth a small breath of relief."
         : `${heavierNicknames.length} client${heavierNicknames.length === 1 ? '' : 's'} ${heavierNicknames.length === 1 ? 'has' : 'have'} had a heavier-than-usual week: ${safeHeavier.join(', ')}${heavierNicknames.length > 6 ? '…' : ''}.`;
 
+      const unsubscribeToken = await generateUnsubscribeToken(therapistId);
+      const unsubscribeUrl = `https://theralinkapp.me/email-unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
+
       const html = `
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#1a1a1a;line-height:1.55;">
           <p style="font-size:13px;color:#7a7a7a;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 20px;">Sunday morning · Theralink</p>
@@ -116,7 +180,7 @@ Deno.serve(async (req) => {
           <p style="font-size:15px;margin:0 0 22px;">${heavyLine}</p>
           <p style="font-size:14px;color:#5a5a5a;margin:0 0 22px;">No need to do anything now. When you next log in, the people who'd most appreciate a closer look will be at the top of your client list.</p>
           <a href="https://theralinkapp.me/therapist" style="display:inline-block;background:#3a7563;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;">Open Monday's view</a>
-          <p style="font-size:11px;color:#9a9a9a;margin:32px 0 0;">You're receiving this because you have active clients on Theralink. <a href="https://theralinkapp.me/email-unsubscribe" style="color:#9a9a9a;">Unsubscribe</a>.</p>
+          <p style="font-size:11px;color:#9a9a9a;margin:32px 0 0;">You're receiving this because you have active clients on Theralink. <a href="${unsubscribeUrl}" style="color:#9a9a9a;">Unsubscribe</a>.</p>
         </div>
       `;
 

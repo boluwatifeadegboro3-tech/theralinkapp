@@ -257,9 +257,9 @@ export function DiscoverabilitySection() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>{t('discoverabilitySection.photoLabel')}</Label>
+              <Label htmlFor="d-photo">{t('discoverabilitySection.photoLabel')}</Label>
               {form.public_photo_url && <img src={form.public_photo_url} alt="" className="w-20 h-20 rounded-full object-cover" />}
-              <Input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
+              <Input id="d-photo" type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
             </div>
 
             <div className="space-y-1.5">
@@ -305,7 +305,11 @@ export function DiscoverabilitySection() {
 
             <div className="flex items-center justify-between gap-3 p-3 rounded-lg border">
               <Label className="text-sm">{t('discoverabilitySection.showAccreditationLabel')}</Label>
-              <Switch checked={form.discoverable_show_accreditation} onCheckedChange={v => setForm(f => ({ ...f, discoverable_show_accreditation: v }))} />
+              <Switch
+                checked={form.discoverable_show_accreditation}
+                onCheckedChange={v => setForm(f => ({ ...f, discoverable_show_accreditation: v }))}
+                aria-label={t('discoverabilitySection.showAccreditationLabel')}
+              />
             </div>
 
             <div className="space-y-1.5">
@@ -367,6 +371,7 @@ export function DiscoverabilitySection() {
               <Switch
                 checked={form.public_accepting_clients}
                 onCheckedChange={v => setForm(f => ({ ...f, public_accepting_clients: v }))}
+                aria-label={t('discoverabilitySection.acceptingClientsLabel')}
               />
             </div>
 

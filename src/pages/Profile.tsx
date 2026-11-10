@@ -30,7 +30,7 @@ import { ConnectTherapistCard } from '@/components/settings/ConnectTherapistCard
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -95,10 +95,10 @@ function CollapsibleSection({
           <button className="w-full text-left">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg flex items-center gap-2">
+                <h2 className="font-display font-light leading-tight tracking-tight text-foreground text-lg flex items-center gap-2">
                   {icon}
                   {title}
-                </CardTitle>
+                </h2>
                 <ChevronDown
                   className={cn(
                     'h-4 w-4 text-muted-foreground transition-transform duration-200',
@@ -402,7 +402,7 @@ export default function Profile() {
       </header>
 
       <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
-        <div className="w-full max-w-3xl mx-auto lg:max-w-none lg:mx-0 space-y-6">
+        <div className="w-full max-w-3xl mx-auto space-y-6">
           <div>
             <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-tight tracking-tight mb-1">
               {isSettingsPage ? t('settings:title') : t('settings:profilePage.title')}
@@ -562,10 +562,10 @@ export default function Profile() {
                 <button className="w-full text-left">
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between">
-                      <CardTitle className="text-lg flex items-center gap-2">
+                      <h2 className="font-display font-light leading-tight tracking-tight text-foreground text-lg flex items-center gap-2">
                         <Heart className="h-5 w-5 text-primary" />
                         {t('settings:moreFeatures.title', 'More Features')}
-                      </CardTitle>
+                      </h2>
                       <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
                     </div>
                     <CardDescription>
@@ -601,10 +601,10 @@ export default function Profile() {
                   <button className="w-full text-left">
                     <CardHeader className="pb-3">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="text-lg flex items-center gap-2">
+                        <h2 className="font-display font-light leading-tight tracking-tight text-foreground text-lg flex items-center gap-2">
                           <Shield className="h-5 w-5 text-primary" />
                           {t('settings:consoleAccess.title', 'Console Access')}
-                        </CardTitle>
+                        </h2>
                         <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
                       </div>
                       <CardDescription>

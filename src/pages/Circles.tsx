@@ -465,10 +465,10 @@ export default function Circles() {
       <CirclesHeader />
 
       <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
-        <div className="max-w-3xl mx-auto lg:mx-0">
+        <div className="max-w-3xl mx-auto">
           <PagePurpose>{t('circlesPage.pagePurpose')}</PagePurpose>
           <div className="mb-8">
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">{t('circlesPage.title')}</h1>
+            <h1 className="font-display text-3xl font-light tracking-tight text-foreground mb-2">{t('circlesPage.title')}</h1>
             <p className="text-muted-foreground">
               {t('circlesPage.subtitle')}
             </p>
@@ -598,7 +598,7 @@ export default function Circles() {
             })}
           </div>
         </div>
-        <div className="max-w-3xl mx-auto lg:mx-0">
+        <div className="max-w-3xl mx-auto">
           <NextStepFooter currentPage="circle" prefer={['check-in', 'journal', 'skill']} />
         </div>
       </main>

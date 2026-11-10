@@ -43,7 +43,7 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
   };
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+    <section className="border-b border-border/60 pb-5">
       <CardHeader title={t('progress.share.title')} subtitle={t('progress.share.body')} icon={Send} />
       <p className="mt-3 rounded-xl bg-muted/50 p-3 text-[13px] leading-6 text-foreground/85">
         {summary}

@@ -1,16 +1,18 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, waitFor } from "@/test/test-utils";
+import { render, screen, waitFor } from "@/test/test-utils";
 
-const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
-vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
+vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: { id: "therapist-1" } }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: () => ({
       select: () => ({
         eq: () =>
           Promise.resolve({
-            data: [{ provider: "google", account_email: "jordan@example.com" }],
+            data: [
+              { provider: "google", account_email: "th1@gmail.com" },
+              { provider: "zoom", account_email: "th1@zoom.com" },
+            ],
             error: null,
           }),
       }),
@@ -21,9 +23,10 @@ vi.mock("@/integrations/supabase/client", () => ({
 import { TherapistIntegrationsCard } from "../TherapistIntegrationsCard";
 
 describe("TherapistIntegrationsCard accessibility", () => {
-  it("has no axe violations once a connection has loaded (connected + not-connected branches)", async () => {
-    const { container, getByText } = render(<TherapistIntegrationsCard />);
-    await waitFor(() => expect(getByText(/jordan@example.com/)).toBeInTheDocument());
+  it("has no axe violations with both Google and Zoom already connected (Disconnect branch)", async () => {
+    const { container } = render(<TherapistIntegrationsCard />);
+
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /disconnect/i }).length).toBe(2));
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

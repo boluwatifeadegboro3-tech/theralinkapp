@@ -527,43 +527,28 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   return (
     <div>
       {/* Header: theme + compassionate opener */}
-      <div data-tour="focus-today-head" className="flex items-start gap-3 mb-2.5">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <p className="eyebrow" style={{ color: SAGE }}>{t('todaysFocus.path.eyebrow')}</p>
-            <FeatureExplainer
-              title={t('todaysFocus.path.explainerTitle')}
-              what={t('todaysFocus.path.explainerWhat')}
-              does={t('todaysFocus.path.explainerDoes')}
-              when={t('todaysFocus.path.explainerWhen')}
-            />
-          </div>
-
-          <h3 className="font-display font-light text-lg leading-tight text-foreground">
-            <em className="not-italic italic" style={{ color: SAGE }}>
-              {planTitle || (generating ? t('todaysFocus.path.shaping') : t('todaysFocus.path.defaultTitle'))}
-            </em>
-          </h3>
-          {safetyMode ? (
-            <p className="text-label mt-1.5 leading-snug text-muted-foreground">
-              {t('todaysFocus.path.safetyMessage')}
-            </p>
-          ) : planSummary ? (
-            <p className="text-label mt-1.5 leading-snug text-muted-foreground line-clamp-2">
-              {planSummary}
-            </p>
-          ) : null}
+      <div data-tour="focus-today-head" className="flex items-center justify-between gap-3 mb-3">
+        <h3 className="text-base font-semibold text-foreground">
+          {t('todaysFocus.path.eyebrow')}
+        </h3>
+        <div className="flex items-center gap-2">
+          {generating && <BrandLoader className="h-3.5 w-3.5 text-muted-foreground" />}
+          <button
+            type="button"
+            onClick={() => (carryingLabels.length > 0 ? setCarryingOpen(true) : onEditLifeContext())}
+            className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Manage focus areas
+          </button>
         </div>
       </div>
-
-      {carryingLabels.length > 2 && !safetyMode && (
-        <p className="mb-2.5 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-caption leading-snug text-foreground">
-          {t('todaysFocus.path.focusLimitNotice', 'It usually works best to focus on 1 or 2 of these at a time. Real change takes root more easily when your day is not split across everything at once.')}
+      {safetyMode && (
+        <p className="mb-3 text-sm leading-snug text-muted-foreground">
+          {t('todaysFocus.path.safetyMessage')}
         </p>
       )}
 
-      {/* Carrying chips — first three, then the full list behind "View all" */}
-      {carryingLabels.length > 0 && (
+      {false && carryingLabels.length > 0 && (
         <div className="w-full flex flex-wrap items-center gap-1.5 mb-2.5 px-2 py-1.5 -mx-2">
           <span className="text-overline uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
@@ -625,7 +610,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
       {/* Progress */}
-      {totalActions > 0 && !safetyMode && (
+      {false && totalActions > 0 && !safetyMode && (
         <div className="flex items-center justify-between mb-2.5">
           <p className="text-xs font-medium text-foreground/80">
             {t('todaysFocus.path.progressLabel')} · <span style={{ color: SAGE }}>{doneCount}/{totalActions}</span> {t('todaysFocus.path.actionsLabel')}
@@ -669,7 +654,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
       {(() => {
         const goalActions = actions.filter((r) => r.is_goal);
-        if (goalActions.length === 0) return null;
+        if (goalActions.length >= 0) return null;
         const goalLabel = goalActions[0].concern;
         return (
           <button
@@ -687,7 +672,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       })()}
 
       {/* Action slots */}
-      <ul className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/70 bg-card">
+      <ul className="divide-y divide-border/50 border-t border-border/50">
         <AnimatePresence initial={false}>
           {actions.map((r, idx) => {
             const done = r.status === 'completed';
@@ -727,18 +712,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
                 onClick={(e) => { if (done) e.stopPropagation(); }}
-                className="px-4 py-4"
-                style={{ background: done ? 'hsl(var(--sage) / 0.04)' : undefined }}
+                className="py-4"
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                    className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 border"
                     style={{
-                      background: done ? SAGE : 'hsl(var(--sage) / 0.14)',
-                      color: done ? 'hsl(var(--cream))' : SAGE,
+                      background: done ? SAGE : 'transparent',
+                      borderColor: done ? SAGE : 'hsl(var(--border))',
+                      color: done ? 'hsl(var(--cream))' : 'hsl(var(--muted-foreground))',
                     }}
                   >
-                    {done ? <Check className="h-4 w-4" /> : <span className="text-label font-semibold">{idx + 1}</span>}
+                    {done ? <Check className="h-3.5 w-3.5" /> : <span className="text-[11px] font-medium">{idx + 1}</span>}
                   </span>
                   <div className="flex-1 min-w-0">
                     {(r.concern || r.duration_min) && (() => {
@@ -777,22 +762,19 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     )}
 
 
-                    {r.reason && !done && (
-                      <p className="text-caption mt-1.5 leading-relaxed text-muted-foreground line-clamp-1">{r.reason}</p>
-                    )}
+
                   </div>
                 </div>
 
 
                 {/* Action row — Done only. Skip/Save were removed to keep the focus tight. */}
-                <div className="flex items-center gap-1.5 mt-2 flex-wrap pl-12">
+                <div className="flex items-center gap-1.5 mt-2.5 flex-wrap pl-9">
                   {!done && (
                     <>
                       <button
                         type="button"
                         onClick={() => handleComplete(r)}
-                        className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium"
-                        style={{ background: SAGE, color: '#fff' }}
+                        className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
                       >
                         <Check className="h-3 w-3" /> {t('todaysFocus.path.done')}
                       </button>

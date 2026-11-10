@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ChevronDown, Flame, Target } from 'lucide-react';
@@ -21,6 +21,9 @@ import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { useActiveGoal, useGoalProgressSince, daysBetween, goalMovement, nextCheckpoint } from '@/hooks/useWellbeingGoal';
 import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } from '@/lib/wellbeingBands';
+import { Button } from '@/components/ui/button';
+import { TabsContent } from '@/components/ui/tabs';
+import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -234,7 +237,7 @@ function PeriodDetail({ daily, rangeLabel }: { daily: DayPoint[]; rangeLabel: st
       : `In the second half of this period your mood was ${Math.abs(diff).toFixed(1)} points ${diff > 0 ? 'higher' : 'lower'} on average than in the first half.`);
   }
   return (
-    <div className="mt-4 rounded-lg border border-border/70 px-4 py-3">
+    <div className="mt-5 rounded-xl border-l-2 border-primary/60 bg-primary/[0.03] px-4 py-3.5">
       <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">This period in detail</p>
       <ul className="mt-2 space-y-1.5 text-sm leading-6 text-foreground">
         {lines.map((l) => <li key={l}>{l}</li>)}
@@ -342,9 +345,9 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
 
 function SectionLabel({ title, hint }: { title: string; hint: string }) {
   return (
-    <div>
-      <h2 className="font-display text-xl text-foreground">{title}</h2>
-      <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>
+    <div className="pb-1">
+      <h2 className="font-display text-2xl leading-tight text-foreground">{title}</h2>
+      <p className="mt-1 text-sm leading-6 text-muted-foreground">{hint}</p>
     </div>
   );
 }
@@ -356,6 +359,10 @@ export default function Growth() {
   const { data, isLoading } = useProgressStory(range);
   const { therapistClientId } = useLinkedTherapist();
   const ranges = getRanges(t);
+  const [params, setParams] = useSearchParams();
+  const rawTab = params.get('tab');
+  const tab: ProgressTab = PROGRESS_TABS.some(([k]) => k === rawTab) ? (rawTab as ProgressTab) : 'summary';
+  const selectTab = (key: ProgressTab) => { const next = new URLSearchParams(params); next.set('tab', key); setParams(next, { replace: true }); };
   const rangeLabel = ranges.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
@@ -363,37 +370,33 @@ export default function Growth() {
     <DesktopShell><main className="w-full px-4 py-6 lg:px-0"><div className="mx-auto max-w-3xl lg:mx-0 space-y-8">
       <NextSessionPill className="w-full" />
       <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
-      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
+      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`h-auto rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
       {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <nav aria-label="Progress sections" className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-          {[['summary', 'Summary'], ['life', 'Your life'], ['checks', 'Check-ups & focus'], ['steady', 'Steadiness'], ['more', 'Review & share']].map(([href, label]) => (
-            <a key={href} href={`#progress-${href}`} className="shrink-0 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors">{label}</a>
-          ))}
-        </nav>
+        <ProgressTabs value={tab} onValueChange={selectTab}>
 
-        <section id="progress-summary" className="scroll-mt-20">
+        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 motion-reduce:animate-none">
           <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
-        </section>
+        </TabsContent>
 
-        <section id="progress-life" className="scroll-mt-20 space-y-3">
+        <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
           <SectionLabel title="Your life" hint="Drawn from what you've written and said." />
           <ProgressInsights data={data} />
-        </section>
+        </TabsContent>
 
-        <section id="progress-checks" className="scroll-mt-20 space-y-4">
+        <TabsContent value="checks" forceMount hidden={tab !== 'checks'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <SectionLabel title="Check-ups & focus" hint="Your questionnaire results and what you're working on." />
           <AssessmentProgressCard />
           <GoalProgressSection />
-        </section>
+        </TabsContent>
 
-        <section id="progress-steady" className="scroll-mt-20 space-y-3">
+        <TabsContent value="steady" forceMount hidden={tab !== 'steady'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
           <SectionLabel title="Steadiness" hint="How sleep and hard days affect how you feel." />
           <HowYouCopeCard daily={data.daily} />
-        </section>
+        </TabsContent>
 
-        <section id="progress-more" className="scroll-mt-20 space-y-4">
+        <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
-          <details className="group rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+          <details className="group rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
               {t('progress.monthInReview.seeSection')}
               <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -403,12 +406,13 @@ export default function Growth() {
             </div>
           </details>
           <ShareWithTherapistCard therapistLinkId={therapistClientId} summary={data.summary} />
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">A one-page summary for your GP or another professional.</p>
             <PrintSummaryButton summary={data.summary} score={data.wellbeingScore} />
           </div>
           <PrivacyNote />
-        </section>
+        </TabsContent>
+        </ProgressTabs>
       </>}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;

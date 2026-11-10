@@ -2,7 +2,7 @@
 
 - [x] Keep sign-in loading continuously branded without blank frames or repeated entrance animations
 - [x] Preserve email destinations through sign-in, including query parameters and anchors
-- [ ] Verify email sign-in return and loading in the browser (signed-out redirect verified; signed-in check stops at the account's required authenticator verification)
+- [x] Verify email sign-in return: signed-out link goes to sign-in with destination kept; signed-in lands on exact page, tab and anchor
 
 - [x] Fix therapist Submit for review schema mismatch; all submitted fields checked against live schema
 - [ ] Verify applicant submission end to end (blocked: available preview session belongs to an already-approved therapist)
@@ -57,10 +57,13 @@
 - [x] Landing page: every section fades in and out while scrolling; phone preview on its own screen; cleaner header
 - [x] Remove My Focus from the dashboard (and its tour step) for now
 - [x] Smoother, cleaner loading across Theralink
-- [ ] App-wide tidy pass of every page (Progress, therapist Home/nav done; remaining pages in batches)
+- [x] App-wide tidy pass of every page (client screens checked at 1280 and 390px)
 - [x] Private Workspace page regrouping and More menu regrouping (separated client tabs, session actions and practice/account groups)
 
 ## Current continuation
+- [x] Finish Progress tabs: signed-in navigation and month review verified at 1280, 695 and 390px; refresh/keyboard checks and 21 tests pass
 - [x] Fix removed onboarding page-file recovery; six tests and browser navigation/storage checks pass; seven matching reports cleared (signed-in applicant journey not checked)
-- [ ] Review remaining crowded page layouts and apply focused cleanup
-- [ ] Verify Workspace/More, invitations and intake journeys where account access allows
+- [x] Review remaining crowded page layouts and apply focused cleanup (Library, Programmes, History, Saved Work, Circles, Profile centred with matching headings and tab styles; checked at 1280px)
+- [ ] Check-in and Moments visual pass (left as is: their layout was tuned to stop screen shaking)
+- [x] Fix therapist console endless loading for approved therapists missing the role; Workspace, Requests, Clients and phone More checked
+- [ ] Verify invitations and intake journeys where account access allows
