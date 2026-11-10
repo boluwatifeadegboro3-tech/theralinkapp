@@ -62,7 +62,11 @@ export function SubscriptionStatusBanner({
         <span className="text-muted-foreground text-[11px]">
           {currentClientCount}/{clientLimit === Infinity ? '∞' : clientLimit}
         </span>
-        <Progress value={usagePercentage} className={`w-14 h-1 ${isNearLimit ? '[&>div]:bg-amber-500' : ''}`} />
+        <Progress
+          value={usagePercentage}
+          className={`w-14 h-1 ${isNearLimit ? '[&>div]:bg-amber-500' : ''}`}
+          aria-label={t('subscriptionStatusBanner.usageAria')}
+        />
       </div>
       {tier === 'free' && (
         <Button size="sm" onClick={onUpgrade} className="h-6 text-[11px] px-2.5 rounded-full">

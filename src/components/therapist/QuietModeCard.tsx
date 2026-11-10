@@ -112,10 +112,11 @@ export function QuietModeCard() {
 
       <div className="flex items-center justify-between">
         <div className="pr-4">
-          <Label className="text-sm">{t('quietModeCard.suppressLabel')}</Label>
+          <Label htmlFor="quiet-suppress-all" className="text-sm">{t('quietModeCard.suppressLabel')}</Label>
           <p className="text-xs text-muted-foreground">{t('quietModeCard.suppressDesc')}</p>
         </div>
         <Switch
+          id="quiet-suppress-all"
           checked={config.suppress_all_notifications}
           onCheckedChange={() => toggle('suppress_all_notifications')}
         />
@@ -123,10 +124,11 @@ export function QuietModeCard() {
 
       <div className="flex items-center justify-between">
         <div className="pr-4">
-          <Label className="text-sm">{t('quietModeCard.prepOnlyLabel')}</Label>
+          <Label htmlFor="quiet-prep-only" className="text-sm">{t('quietModeCard.prepOnlyLabel')}</Label>
           <p className="text-xs text-muted-foreground">{t('quietModeCard.prepOnlyDesc')}</p>
         </div>
         <Switch
+          id="quiet-prep-only"
           checked={config.session_prep_only}
           onCheckedChange={() => toggle('session_prep_only')}
         />
@@ -134,10 +136,11 @@ export function QuietModeCard() {
 
       <div className="flex items-center justify-between">
         <div className="pr-4">
-          <Label className="text-sm">{t('quietModeCard.safetyLabel')}</Label>
+          <Label htmlFor="quiet-risk-override" className="text-sm">{t('quietModeCard.safetyLabel')}</Label>
           <p className="text-xs text-muted-foreground">{t('quietModeCard.safetyDesc')}</p>
         </div>
         <Switch
+          id="quiet-risk-override"
           checked={config.risk_flag_override}
           onCheckedChange={() => toggle('risk_flag_override')}
         />
@@ -163,7 +166,7 @@ export function QuietModeCard() {
             {config.availability_windows.map((w, i) => (
               <div key={i} className="flex items-center gap-2">
                 <Select value={String(w.day)} onValueChange={(v) => updateWindow(i, { day: Number(v) })}>
-                  <SelectTrigger className="w-[100px] h-9">
+                  <SelectTrigger className="w-[100px] h-9" aria-label={t('quietModeCard.dayOfWeekAria')}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -176,6 +179,7 @@ export function QuietModeCard() {
                   type="time"
                   value={w.start}
                   onChange={(e) => updateWindow(i, { start: e.target.value })}
+                  aria-label={t('quietModeCard.startTimeAria')}
                   className="w-[120px] h-9"
                 />
                 <span className="text-xs text-muted-foreground">{t('quietModeCard.to')}</span>
@@ -183,6 +187,7 @@ export function QuietModeCard() {
                   type="time"
                   value={w.end}
                   onChange={(e) => updateWindow(i, { end: e.target.value })}
+                  aria-label={t('quietModeCard.endTimeAria')}
                   className="w-[120px] h-9"
                 />
                 <Button size="sm" variant="ghost" onClick={() => removeWindow(i)} aria-label={t('quietModeCard.removeWindow')}>

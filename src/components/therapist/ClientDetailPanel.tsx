@@ -39,7 +39,13 @@ export function ClientDetailPanel({
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-start gap-3">
-        <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8 mt-0.5" onClick={onBack}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="shrink-0 h-8 w-8 mt-0.5"
+          onClick={onBack}
+          aria-label={t('clientDetailPanel.backAria')}
+        >
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div className="flex-1 min-w-0">

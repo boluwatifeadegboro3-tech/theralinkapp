@@ -228,7 +228,7 @@ export function SessionPrepTab({
 
             <div className="flex flex-col sm:flex-row gap-3">
             <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
-              <SelectTrigger className="w-full sm:w-64">
+              <SelectTrigger className="w-full sm:w-64" aria-label={t('sessionPrep.selectClient')}>
                 <SelectValue placeholder={t('sessionPrep.selectClient')} />
               </SelectTrigger>
               <SelectContent>

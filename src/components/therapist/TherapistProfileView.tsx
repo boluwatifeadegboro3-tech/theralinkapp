@@ -349,8 +349,8 @@ export function TherapistProfileView({
             <Textarea rows={2} value={(profile.therapist_modalities || []).join('\n')} onChange={(e) => set('therapist_modalities', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'CBT\nDBT\nEMDR'} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">{t('therapistProfileView.fields.specialties')}</Label>
-            <Textarea rows={3} value={(profile.therapist_specialties || []).join('\n')} onChange={(e) => set('therapist_specialties', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
+            <Label htmlFor="profile-specialties" className="text-xs">{t('therapistProfileView.fields.specialties')}</Label>
+            <Textarea id="profile-specialties" rows={3} value={(profile.therapist_specialties || []).join('\n')} onChange={(e) => set('therapist_specialties', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
           </div>
           <div className="space-y-1.5">
             <Label className="text-xs">{t('therapistProfileView.fields.therapyTypes')}</Label>
@@ -367,12 +367,12 @@ export function TherapistProfileView({
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label className="text-xs">{t('therapistProfileView.fields.yearsLicensed')}</Label>
-              <Input type="number" value={profile.years_licensed || ''} onChange={(e) => set('years_licensed', parseInt(e.target.value) || null)} />
+              <Label htmlFor="profile-years-licensed" className="text-xs">{t('therapistProfileView.fields.yearsLicensed')}</Label>
+              <Input id="profile-years-licensed" type="number" value={profile.years_licensed || ''} onChange={(e) => set('years_licensed', parseInt(e.target.value) || null)} />
             </div>
             <div className="space-y-1.5 flex flex-col justify-end">
-              <Label className="text-xs">{t('therapistProfileView.fields.slidingScale')}</Label>
-              <Switch checked={!!profile.sliding_scale} onCheckedChange={(v) => set('sliding_scale', v)} />
+              <Label htmlFor="profile-sliding-scale" className="text-xs">{t('therapistProfileView.fields.slidingScale')}</Label>
+              <Switch id="profile-sliding-scale" checked={!!profile.sliding_scale} onCheckedChange={(v) => set('sliding_scale', v)} />
             </div>
           </div>
           <div className="space-y-1.5">
@@ -381,18 +381,18 @@ export function TherapistProfileView({
           </div>
           <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
             <div className="space-y-1">
-              <Label className="text-xs">{t('therapistProfileView.fields.lgbtqAffirming')}</Label>
+              <Label htmlFor="profile-lgbtq-affirming" className="text-xs">{t('therapistProfileView.fields.lgbtqAffirming')}</Label>
               <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.lgbtqAffirmingHelp')}</p>
               {profile.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
             </div>
-            <Switch checked={!!profile.lgbtq_affirming} onCheckedChange={(v) => set('lgbtq_affirming', v)} />
+            <Switch id="profile-lgbtq-affirming" checked={!!profile.lgbtq_affirming} onCheckedChange={(v) => set('lgbtq_affirming', v)} />
           </div>
           <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
             <div className="space-y-1">
-              <Label className="text-xs">{t('therapistProfileView.fields.faithBased')}</Label>
+              <Label htmlFor="profile-faith-based" className="text-xs">{t('therapistProfileView.fields.faithBased')}</Label>
               <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.faithBasedHelp')}</p>
             </div>
-            <Switch checked={!!profile.faith_based} onCheckedChange={(v) => set('faith_based', v)} />
+            <Switch id="profile-faith-based" checked={!!profile.faith_based} onCheckedChange={(v) => set('faith_based', v)} />
           </div>
           <Button size="sm" onClick={saveClinical} disabled={saving === 'clinical'}>
             {saveLabel('clinical')}
@@ -665,12 +665,12 @@ export function TherapistProfileView({
             <Textarea rows={2} value={profile.cancellation_policy || ''} onChange={(e) => set('cancellation_policy', e.target.value)} placeholder={t('therapistProfileView.fields.cancellationPolicyPlaceholder')} />
           </div>
           <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
-            <Label className="text-xs">{t('therapistProfileView.fields.freeConsultation')}</Label>
-            <Switch checked={!!profile.free_consultation} onCheckedChange={(v) => set('free_consultation', v)} />
+            <Label htmlFor="profile-free-consultation" className="text-xs">{t('therapistProfileView.fields.freeConsultation')}</Label>
+            <Switch id="profile-free-consultation" checked={!!profile.free_consultation} onCheckedChange={(v) => set('free_consultation', v)} />
           </div>
           <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
-            <Label className="text-xs">{t('therapistProfileView.fields.eveningWeekendAvailability')}</Label>
-            <Switch checked={!!profile.evening_weekend_availability} onCheckedChange={(v) => set('evening_weekend_availability', v)} />
+            <Label htmlFor="profile-evening-weekend" className="text-xs">{t('therapistProfileView.fields.eveningWeekendAvailability')}</Label>
+            <Switch id="profile-evening-weekend" checked={!!profile.evening_weekend_availability} onCheckedChange={(v) => set('evening_weekend_availability', v)} />
           </div>
           <Button size="sm" onClick={saveCredentials} disabled={saving === 'credentials'}>
             {saveLabel('credentials')}

@@ -29,10 +29,10 @@ export function CaseloadHealth({ clients }: CaseloadHealthProps) {
 
   return (
     <div className="rounded-2xl border bg-card p-5 space-y-4">
-      <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+      <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
         <Activity className="h-4 w-4 text-primary" />
         {t('caseloadHealth.heading')}
-      </h3>
+      </h2>
 
       {/* Bar */}
       <div className="flex h-2.5 rounded-full overflow-hidden bg-muted">

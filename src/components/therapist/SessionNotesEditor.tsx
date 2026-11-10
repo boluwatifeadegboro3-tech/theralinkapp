@@ -243,7 +243,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           <div className="space-y-2">
             <label className="text-sm font-medium">{t('sessionNotes.type')}</label>
             <Select value={sessionType} onValueChange={setSessionType}>
-              <SelectTrigger>
+              <SelectTrigger aria-label={t('sessionNotes.type')}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -385,7 +385,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTheme())}
               className="text-sm"
             />
-            <Button type="button" size="icon" variant="outline" onClick={addCustomTheme}>
+            <Button type="button" size="icon" variant="outline" onClick={addCustomTheme} aria-label={t('sessionNotes.addCustomThemeAria')}>
               <Plus className="h-4 w-4" />
             </Button>
           </div>
@@ -404,7 +404,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
               onChange={(e) => setNewActionItem(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && addActionItem()}
             />
-            <Button type="button" size="icon" variant="outline" onClick={addActionItem}>
+            <Button type="button" size="icon" variant="outline" onClick={addActionItem} aria-label={t('sessionNotes.addActionItemAria')}>
               <Plus className="h-4 w-4" />
             </Button>
           </div>

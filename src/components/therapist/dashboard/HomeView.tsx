@@ -561,6 +561,7 @@ export function HomeView({
             <select
               value={noteClientId}
               onChange={(e) => setNoteClientId(e.target.value)}
+              aria-label={t('homeView.selectClientAria')}
               className="w-full text-sm rounded-xl border border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
             >
               <option value="">{t('homeView.selectClientPlaceholder')}</option>

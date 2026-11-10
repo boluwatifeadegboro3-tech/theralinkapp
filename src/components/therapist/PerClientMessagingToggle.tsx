@@ -66,7 +66,11 @@ export function PerClientMessagingToggle({ therapistClientId }: Props) {
           </p>
         </div>
       </div>
-      <Switch checked={allow} onCheckedChange={toggle} />
+      <Switch
+        checked={allow}
+        onCheckedChange={toggle}
+        aria-label={t('perClientMessagingToggle.title')}
+      />
     </div>
   );
 }
