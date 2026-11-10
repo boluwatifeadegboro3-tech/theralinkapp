@@ -10,6 +10,7 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { BreathingVisual } from '@/components/BreathingVisual';
 
 type Step = 'settle' | 'offload' | 'thinking' | 'plan' | 'parked';
 
@@ -29,7 +30,6 @@ export default function Overwhelmed() {
   const [plan, setPlan] = useMomentState<{ pick: string; step: string; why: string } | null>('plan', null);
   const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
-  const [animateIn, setAnimateIn] = useState(false);
   // Real value is always set by the effect below before it's read; this
   // placeholder only satisfies the ref's type.
   const startedAt = useRef<number>(0);
@@ -37,13 +37,6 @@ export default function Overwhelmed() {
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setStep('parked');
   }, [searchParams]);
-
-  // Kick the circle from its resting size to the "in" size on the very next
-  // paint so it's visibly animating the instant the screen opens.
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setAnimateIn(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
 
   // Paced breathing runs immediately. No input, no decisions.
   useEffect(() => {
@@ -173,15 +166,13 @@ export default function Overwhelmed() {
 
       {step === 'settle' && (
         <div className="flex-1 flex flex-col items-center justify-center">
-          <div
-            className="rounded-full transition-all ease-in-out"
-            style={{
-              width: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
-              height: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
-              transitionDuration: !animateIn ? '0ms' : phase === 'hold' ? '400ms' : '3800ms',
-              background: 'radial-gradient(circle, hsl(var(--sage) / 0.22) 0%, hsl(var(--sage) / 0.06) 70%)',
-              border: '1px solid hsl(var(--sage) / 0.3)',
-            }}
+          <BreathingVisual
+            phase={phase === 'in' ? 'inhale' : phase === 'hold' ? 'hold' : 'exhale'}
+            inhaleSeconds={3.8}
+            holdSeconds={0.4}
+            exhaleSeconds={3.8}
+            restSize={120}
+            activeSize={200}
           />
           <p className="mt-8 text-[15px]" style={{ color: INK }}>
             {phase === 'in' ? t('overwhelmed.breatheInLabel') : phase === 'hold' ? t('overwhelmed.hold') : t('overwhelmed.breatheOutLabel')}

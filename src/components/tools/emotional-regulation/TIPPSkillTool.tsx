@@ -9,8 +9,9 @@ import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { BreathingVisual } from '@/components/BreathingVisual';
 
 type TIPPTechnique = 'temperature' | 'intense-exercise' | 'paced-breathing' | 'progressive-muscle';
 type Phase = 'select' | 'pre-rate' | 'active' | 'post-rate' | 'saved';
@@ -114,6 +115,7 @@ export function TIPPSkillTool() {
   const [timeLeft, setTimeLeft] = useState(0);
   const [timerRunning, setTimerRunning] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const technique = TECHNIQUES.find(t => t.id === selected);
@@ -128,6 +130,18 @@ export function TIPPSkillTool() {
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, [timerRunning, timeLeft]);
 
+  // Paced-breathing visual: inhale 4s / hold 1s / exhale 6s, matching the
+  // technique's own instructions. Only cycles while that technique's timer
+  // is running; chains itself forward one phase at a time.
+  useEffect(() => {
+    if (!(selected === 'paced-breathing' && timerRunning)) return;
+    const PHASE_MS = { inhale: 4000, hold: 1000, exhale: 6000 } as const;
+    const id = window.setTimeout(() => {
+      setBreathPhase(p => (p === 'inhale' ? 'hold' : p === 'hold' ? 'exhale' : 'inhale'));
+    }, PHASE_MS[breathPhase]);
+    return () => window.clearTimeout(id);
+  }, [selected, timerRunning, breathPhase]);
+
   const startTechnique = () => {
     if (!technique) return;
     setCurrentStep(0);
@@ -135,6 +149,7 @@ export function TIPPSkillTool() {
       setTimeLeft(technique.durationSeconds);
       setTimerRunning(false);
     }
+    setBreathPhase('inhale');
     setPhase('active');
   };
 
@@ -157,7 +172,7 @@ export function TIPPSkillTool() {
       notifySaved(t('tippSkillTool.toastSaved', 'TIPP session saved'));
       setPhase('saved');
     } catch {
-      toast.error(t('tippSkillTool.toastSaveFailed', 'Could not save. try again'));
+      toast({ title: t('tippSkillTool.toastSaveFailed', 'Could not save. try again'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }
@@ -170,6 +185,7 @@ export function TIPPSkillTool() {
     setPostRating(5);
     setCurrentStep(0);
     setTimerRunning(false);
+    setBreathPhase('inhale');
   };
 
   if (phase === 'saved') {
@@ -240,6 +256,26 @@ export function TIPPSkillTool() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
+          {technique.id === 'paced-breathing' && (
+            <div className="flex flex-col items-center py-2">
+              <BreathingVisual
+                phase={breathPhase}
+                inhaleSeconds={4}
+                holdSeconds={1}
+                exhaleSeconds={6}
+                restSize={100}
+                activeSize={140}
+              >
+                <span className="text-xs font-medium text-foreground">
+                  {breathPhase === 'inhale'
+                    ? t('tippSkillTool.breatheIn', 'Breathe in')
+                    : breathPhase === 'hold'
+                      ? t('tippSkillTool.breatheHold', 'Hold')
+                      : t('tippSkillTool.breatheOut', 'Breathe out')}
+                </span>
+              </BreathingVisual>
+            </div>
+          )}
           <div className="space-y-2">
             {steps.map((step, i) => (
               <div

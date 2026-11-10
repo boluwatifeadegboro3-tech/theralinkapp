@@ -1,7 +1,6 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
 import { useEffect } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
@@ -10,6 +9,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
+import { BreathingVisual } from '@/components/BreathingVisual';
 
 const CREAM = '#eef3f8';
 const SOFT = 'rgba(238,243,248,0.62)';
@@ -43,7 +43,6 @@ export default function Anxious() {
   const [breathPhase, setBreathPhase] = useMomentState<'inhale' | 'exhale'>('breathPhase', 'inhale');
   const [completedBreaths, setCompletedBreaths] = useMomentState('completedBreaths', 0);
   const [done, setDone] = useMomentState('done', false);
-  const reduceMotion = useReducedMotion();
 
   // Returning here from a feature this moment sent the user to (e.g. journaling)
   // — skip straight back to "how are you now" instead of restarting the flow.
@@ -174,29 +173,21 @@ export default function Anxious() {
               <p className="text-[15px] mb-6" style={{ color: CREAM }}>
                 {timing === 'later' ? t('anxious.step2PromptLater') : t('anxious.step2PromptNow')}
               </p>
-              <div
-                key={breathPhase}
-                className="mx-auto rounded-full flex items-center justify-center"
-                style={{
-                  width: 150,
-                  height: 150,
-                  background: 'radial-gradient(circle, rgba(200,222,240,0.24) 0%, rgba(200,222,240,0) 70%)',
-                  border: '1px solid rgba(200,222,240,0.32)',
-                  color: CREAM,
-                  animation: reduceMotion
-                    ? 'none'
-                    : `${breathPhase === 'inhale' ? 'theralink-breathe-in' : 'theralink-breathe-out'} 4s ease-in-out forwards`,
-                  transform: reduceMotion ? (breathPhase === 'inhale' ? 'scale(1.12)' : 'scale(0.82)') : undefined,
-                }}
+              <BreathingVisual
+                className="mx-auto"
+                phase={breathPhase === 'inhale' ? 'inhale' : 'exhale'}
+                inhaleSeconds={4}
+                exhaleSeconds={4}
+                restSize={123}
+                activeSize={168}
+                fill="radial-gradient(circle, rgba(200,222,240,0.24) 0%, rgba(200,222,240,0) 70%)"
+                borderColor="rgba(200,222,240,0.32)"
+                style={{ color: CREAM }}
               >
                 <span className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   {breathPhase === 'inhale' ? t('anxious.breatheIn') : t('anxious.breatheOut')}
                 </span>
-              </div>
-              <style>{`
-                @keyframes theralink-breathe-in { from { transform: scale(.82); } to { transform: scale(1.12); } }
-                @keyframes theralink-breathe-out { from { transform: scale(1.12); } to { transform: scale(.82); } }
-              `}</style>
+              </BreathingVisual>
               <p className="text-[12px] mt-6" style={{ color: SOFT, letterSpacing: '1px' }}>
                 {t('anxious.breathCount', { current: Math.min(completedBreaths + 1, 4), total: 4 })}
               </p>
