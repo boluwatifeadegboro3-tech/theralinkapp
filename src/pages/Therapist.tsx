@@ -3,12 +3,14 @@ import { channelId } from '@/lib/realtime';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import { useNavigate, useSearchParams, useNavigationType, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { startOfWeek, endOfWeek } from 'date-fns';
 import { computeEngagement } from '@/components/therapist/engagementUtils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { markDashboardPainted } from '@/lib/tourEvents';
+import { pageTransition } from '@/lib/motion';
 
 import {
   TherapistLayout,
@@ -79,6 +81,7 @@ export default function Therapist() {
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
+  const reduceMotion = useReducedMotion();
 
   const {
     status: subscriptionStatus,
@@ -1036,7 +1039,21 @@ export default function Therapist() {
   return (
     <>
       <TherapistLayout activeView={activeView} onViewChange={goToView}>
-        {renderView()}
+        {/* Section-level transition between console views (Home/Clients/Workspace/etc).
+            Keyed by activeView only, so a view's own internal loading state
+            (e.g. HomeView's sub-fetch skeletons) never re-triggers this fade —
+            it only runs on an actual section switch. */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeView}
+            initial={reduceMotion ? false : pageTransition.initial}
+            animate={pageTransition.animate}
+            exit={reduceMotion ? undefined : pageTransition.exit}
+            transition={reduceMotion ? { duration: 0 } : pageTransition.transition}
+          >
+            {renderView()}
+          </motion.div>
+        </AnimatePresence>
       </TherapistLayout>
 
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />

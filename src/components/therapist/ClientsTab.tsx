@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientDetailPanel } from './ClientDetailPanel';
 import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
+import { riseIn } from '@/lib/motion';
 import type { Client } from './types';
 
 type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
@@ -49,6 +51,7 @@ export function ClientsTab({
   onOpenPrepInWorkspace,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
+  const reduceMotion = useReducedMotion();
   const [search, setSearch] = useState('');
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
@@ -124,18 +127,21 @@ export function ClientsTab({
     </Collapsible>
   );
 
-  // If a client is selected, show inline detail panel
+  // If a client is selected, show inline detail panel instead of the list.
+  // Both branches below are rendered through the same AnimatePresence at the
+  // bottom of this component so switching between them transitions instead
+  // of swapping instantly.
+  let content: React.ReactNode;
+
   if (detailClient) {
-    return (
+    content = (
       <ClientDetailPanel
         client={detailClient}
         onBack={() => setDetailClient(null)}
       />
     );
-  }
-
-  if (activeClients.length === 0 && pendingClients.length === 0 && pendingInvitations.length === 0) {
-    return (
+  } else if (activeClients.length === 0 && pendingClients.length === 0 && pendingInvitations.length === 0) {
+    content = (
       <div className="space-y-4">
         <TherapistInviteLinkCard />
 
@@ -157,9 +163,8 @@ export function ClientsTab({
         </Card>
       </div>
     );
-  }
-
-  return (
+  } else {
+    content = (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-foreground">{t('clientsTab.headerTitle')}</h2>
@@ -288,5 +293,20 @@ export function ClientsTab({
       )}
 
     </div>
+    );
+  }
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={detailClient ? 'detail' : 'list'}
+        initial={reduceMotion ? false : riseIn.initial}
+        animate={riseIn.animate}
+        exit={reduceMotion ? undefined : riseIn.exit}
+        transition={reduceMotion ? { duration: 0 } : riseIn.transition}
+      >
+        {content}
+      </motion.div>
+    </AnimatePresence>
   );
 }

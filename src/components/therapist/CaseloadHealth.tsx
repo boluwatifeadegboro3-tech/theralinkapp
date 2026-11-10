@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Activity } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { duration, easeCalm } from '@/lib/motion';
 import type { Client } from './types';
 
 interface CaseloadHealthProps {
@@ -9,6 +11,7 @@ interface CaseloadHealthProps {
 
 export function CaseloadHealth({ clients }: CaseloadHealthProps) {
   const { t } = useTranslation('therapist');
+  const reduceMotion = useReducedMotion();
   const buckets = useMemo(() => {
     let active = 0, improving = 0, atRisk = 0, disengaged = 0;
     for (const c of clients) {
@@ -37,10 +40,12 @@ export function CaseloadHealth({ clients }: CaseloadHealthProps) {
       {/* Bar */}
       <div className="flex h-2.5 rounded-full overflow-hidden bg-muted">
         {buckets.map(b => b.count > 0 && (
-          <div
+          <motion.div
             key={b.label}
-            className={`${b.color} transition-all`}
-            style={{ width: `${(b.count / total) * 100}%` }}
+            className={b.color}
+            initial={false}
+            animate={{ width: `${(b.count / total) * 100}%` }}
+            transition={reduceMotion ? { duration: 0 } : { duration: duration.slow, ease: easeCalm }}
           />
         ))}
       </div>

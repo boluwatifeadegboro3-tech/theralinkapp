@@ -13,6 +13,7 @@ import {
 } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { duration } from '@/lib/motion';
 import {
   ClinicalAssessment,
   AssessmentType,
@@ -166,6 +167,9 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
                 strokeWidth={2}
                 dot={{ fill: 'hsl(var(--primary))', strokeWidth: 2, r: 4 }}
                 activeDot={{ r: 6 }}
+                isAnimationActive={true}
+                animationDuration={duration.slow * 1000}
+                animationEasing="ease-out"
               />
             </LineChart>
           </ResponsiveContainer>
