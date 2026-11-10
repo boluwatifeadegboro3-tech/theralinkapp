@@ -7,6 +7,7 @@ import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { TrackFinder } from '@/components/tracks/TrackFinder';
 import { supabase } from '@/integrations/supabase/client';
@@ -116,18 +117,18 @@ export default function Library() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
-        <div className="container mx-auto px-4 h-14 flex items-center gap-3">
+        <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
           {guide ? (
             <SmartBackButton label="Cancel" ariaLabel="Cancel" iconClassName="hidden" className="h-9 px-2 text-muted-foreground" />
           ) : (
             <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
           )}
           <h1 className="font-display text-lg">{t('libraryPage.heading')}</h1>
-        </div>
+        </PageContainer>
       </header>
 
       {guide ? (
-      <main className="flex-1 w-full max-w-2xl mx-auto px-5 sm:px-6 py-8">
+      <PageContainer as="main" size="article" insetFromShell className="flex-1 py-8">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
@@ -179,9 +180,9 @@ export default function Library() {
           </ol>
           <p className="text-xs text-muted-foreground mt-4 italic">For learning only. It does not replace advice from your therapist or doctor.</p>
         </section>
-      </main>
+      </PageContainer>
       ) : (
-      <main className="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-6 py-8 space-y-7">
+      <PageContainer as="main" size="narrow" insetFromShell className="flex-1 py-8 space-y-7">
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -303,7 +304,7 @@ export default function Library() {
         <p className="text-xs text-muted-foreground text-center pt-2">
           {t('libraryPage.footer')}
         </p>
-      </main>
+      </PageContainer>
       )}
       </DesktopShell>
 

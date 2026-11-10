@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
+import { PageContainer } from '@/components/layout/PageContainer';
 import { AllToolsHub, type HubNav } from '@/components/tools/AllToolsHub';
 import { useToolIndex } from '@/components/tools/useToolSections';
 import { SkillsPanel } from '@/components/toolkit/SkillsPanel';
@@ -94,7 +95,7 @@ export default function Toolkit() {
     <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
       <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto flex h-14 items-center gap-3 px-4">
+        <PageContainer as="div" size="wide" insetFromShell className="flex h-14 items-center gap-3">
           {hubNav && view === 'exercises' ? (
             <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={hubNav.back} aria-label={t('toolkitPage.backAriaLabel')}>
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -103,10 +104,10 @@ export default function Toolkit() {
             <SmartBackButton label="" size="icon" ariaLabel={t('toolkitPage.backAriaLabel')} className="shrink-0" />
           )}
           <h1 className="truncate font-display text-xl font-light tracking-tight text-foreground">{hubNav && view === 'exercises' ? hubNav.title : t('toolkitPage.heading')}</h1>
-        </div>
+        </PageContainer>
       </header>
 
-      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
+      <PageContainer as="main" id="main-content" size="wide" insetFromShell className="flex-1 py-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
         {!toolOpen && (
           <>
             <p className="mb-5 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -195,7 +196,7 @@ export default function Toolkit() {
             <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} />
           </section>
         )}
-      </main>
+      </PageContainer>
       </DesktopShell>
 
       <MobileBottomNav />
