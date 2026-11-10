@@ -89,4 +89,6 @@
 ## 2026-11-10 Five-phase plan
 - [x] Phase 1 start: calm fade-in for all Right Now screens (reduced-motion aware)
 - [x] Phase 2: step counters on Can't Sleep and Overwhelmed (other moments already had them; all 13 already ask "how are you now")
-- [ ] Phases 3-5 ( clinical toolkits, UI declutter, therapist console + listing)
+- [x] Phase 3: Toolkit topic shelves (anxiety, low mood, overthinking, trauma grounding, grief, sleep, burnout)
+- [ ] Phase 5: list Dr Sam Tife on Find a Therapist (blocked: no database write access this session; owner can switch on in Admin > Marketplace)
+- [ ] Phases 4-5 remainder ( clinical toolkits, UI declutter, therapist console + listing)
