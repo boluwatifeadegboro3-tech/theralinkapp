@@ -2,9 +2,11 @@ import * as React from "react";
 import * as LabelPrimitive from "@radix-ui/react-label";
 import { Slot } from "@radix-ui/react-slot";
 import { Controller, ControllerProps, FieldPath, FieldValues, FormProvider, useFormContext } from "react-hook-form";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
+import { slideDown } from "@/lib/motion";
 
 const Form = FormProvider;
 
@@ -112,15 +114,43 @@ const FormMessage = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<
   ({ className, children, ...props }, ref) => {
     const { error, formMessageId } = useFormField();
     const body = error ? String(error?.message) : children;
+    const reduceMotion = useReducedMotion();
 
-    if (!body) {
-      return null;
+    // Reduced motion: skip the height/fade transition, same instant
+    // appear/disappear as before.
+    if (reduceMotion) {
+      if (!body) return null;
+      return (
+        <p ref={ref} id={formMessageId} className={cn("text-sm font-medium text-destructive", className)} {...props}>
+          {body}
+        </p>
+      );
     }
 
+    // FormMessage is rendered unconditionally by callers (the error/children
+    // check above decides visibility), so this component itself stays
+    // mounted and AnimatePresence here can actually play an exit transition
+    // when the message clears. overflow: hidden keeps the growing/shrinking
+    // height from clipping the text mid-transition.
     return (
-      <p ref={ref} id={formMessageId} className={cn("text-sm font-medium text-destructive", className)} {...props}>
-        {body}
-      </p>
+      <AnimatePresence initial={false}>
+        {body ? (
+          <motion.p
+            key="form-message"
+            ref={ref}
+            id={formMessageId}
+            initial={slideDown.initial}
+            animate={slideDown.animate}
+            exit={slideDown.exit}
+            transition={slideDown.transition}
+            style={{ overflow: "hidden" }}
+            className={cn("text-sm font-medium text-destructive", className)}
+            {...props}
+          >
+            {body}
+          </motion.p>
+        ) : null}
+      </AnimatePresence>
     );
   },
 );
