@@ -131,6 +131,12 @@ export default function Anger() {
       <AnimatePresence mode="wait">
       {nextStep === 'move' && (
         <SoftTransition key="move" intent="crisis" className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-2">
+          <h1 className="text-[26px] leading-tight font-light mb-2 px-6" style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}>
+            {t('anger.moveHeading', 'Let the anger move through your body')}
+          </h1>
+          <p className="text-[14px] mb-6 px-8 max-w-sm" style={{ color: 'rgba(247,244,239,0.8)' }}>
+            {t('anger.moveIntro', 'For 90 seconds, follow each prompt below. The anger has somewhere to go, so it does not have to come out at anyone.')}
+          </p>
           {!moveDone && !moveStopped && (
             <MomentHowTo>{t('anger.howItWorks')}</MomentHowTo>
           )}
