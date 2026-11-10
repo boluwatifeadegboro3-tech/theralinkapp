@@ -25,7 +25,14 @@ export function AdminHeader({ loading, onRefresh }: AdminHeaderProps) {
             <Shield className="h-3 w-3 mr-1" />
             {t('adminHeader.roleLabel')}
           </Badge>
-          <Button variant="ghost" size="icon" onClick={onRefresh} disabled={loading} className="h-8 w-8">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onRefresh}
+            disabled={loading}
+            className="h-8 w-8"
+            aria-label={t('adminHeader.refreshAriaLabel')}
+          >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
           </Button>
           <Link to="/dashboard">

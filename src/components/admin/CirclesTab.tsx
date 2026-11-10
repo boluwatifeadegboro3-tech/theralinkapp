@@ -174,7 +174,7 @@ export function CirclesTab({
                     value={circle.agenda_template_id || 'none'}
                     onValueChange={(value) => onAssignAgenda(circle.id, value)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label={t('circlesTab.agendaTemplateLabel')}>
                       <SelectValue placeholder={t('circlesTab.selectAgendaPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>
@@ -195,7 +195,7 @@ export function CirclesTab({
                     value={circle.moderator_user_id || 'none'}
                     onValueChange={(value) => onAssignModerator(circle.id, value)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label={t('circlesTab.moderatorLabel')}>
                       <SelectValue>
                         {getModeratorName(circle.moderator_user_id)}
                       </SelectValue>
@@ -248,7 +248,7 @@ export function CirclesTab({
                     value={addSelection[circle.id] || ''}
                     onValueChange={(value) => setAddSelection((s) => ({ ...s, [circle.id]: value }))}
                   >
-                    <SelectTrigger className="h-8 text-xs">
+                    <SelectTrigger className="h-8 text-xs" aria-label={t('circlesTab.addMemberPlaceholder')}>
                       <SelectValue placeholder={t('circlesTab.addMemberPlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>

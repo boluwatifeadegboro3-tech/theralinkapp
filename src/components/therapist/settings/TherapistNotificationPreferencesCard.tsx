@@ -90,6 +90,7 @@ export function TherapistNotificationPreferencesCard() {
               checked={prefs[row.key]}
               onCheckedChange={(v) => update(row.key, v)}
               disabled={!loaded}
+              aria-label={t(row.labelKey)}
             />
           </div>
         ))}
@@ -108,6 +109,7 @@ export function TherapistNotificationPreferencesCard() {
               checked={prefs[row.key]}
               onCheckedChange={(v) => update(row.key, v)}
               disabled={!loaded}
+              aria-label={t(row.labelKey)}
             />
           </div>
         ))}

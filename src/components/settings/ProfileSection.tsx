@@ -66,8 +66,8 @@ export function ProfileSection({ profile, nickname, onNicknameChange, userId }: 
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label>{t('profile.email')}</Label>
-          <Input value={profile.email} disabled className="bg-muted" />
+          <Label htmlFor="profile-email">{t('profile.email')}</Label>
+          <Input id="profile-email" value={profile.email} disabled className="bg-muted" />
         </div>
 
         <div className="space-y-2">

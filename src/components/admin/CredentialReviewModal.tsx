@@ -119,7 +119,7 @@ export function CredentialReviewModal({
 
           {/* Professional License */}
           <div>
-            <h4 className="font-medium mb-3">{t('credentialReview.professionalLicense')}</h4>
+            <h3 className="font-medium mb-3">{t('credentialReview.professionalLicense')}</h3>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
                 <span className="text-muted-foreground">{t('credentialReview.type')}</span>
@@ -191,7 +191,7 @@ export function CredentialReviewModal({
 
           {/* Education */}
           <div>
-            <h4 className="font-medium mb-3">{t('credentialReview.education')}</h4>
+            <h3 className="font-medium mb-3">{t('credentialReview.education')}</h3>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
                 <span className="text-muted-foreground">{t('credentialReview.degree')}</span>
@@ -212,7 +212,7 @@ export function CredentialReviewModal({
 
           {/* Insurance */}
           <div>
-            <h4 className="font-medium mb-3">{t('credentialReview.malpracticeInsurance')}</h4>
+            <h3 className="font-medium mb-3">{t('credentialReview.malpracticeInsurance')}</h3>
             <p className="text-sm">
               {credential.insurance_provider || t('credentialReview.notProvided')}
             </p>
@@ -223,7 +223,7 @@ export function CredentialReviewModal({
             <>
               <Separator />
               <div>
-                <h4 className="font-medium mb-3">{t('credentialReview.additionalCertifications')}</h4>
+                <h3 className="font-medium mb-3">{t('credentialReview.additionalCertifications')}</h3>
                 <div className="flex flex-wrap gap-2">
                   {credential.additional_certifications.map((cert, idx) => (
                     <Badge key={idx} variant="secondary">{cert}</Badge>
@@ -238,13 +238,13 @@ export function CredentialReviewModal({
             <>
               <Separator />
               <div>
-                <h4 className="font-medium mb-3 flex items-center gap-2">
+                <h3 className="font-medium mb-3 flex items-center gap-2">
                   {t('credentialReview.uploadedDocuments')}
                   <span className="text-xs text-muted-foreground flex items-center gap-1">
                     <Lock className="h-3 w-3" />
                     {t('credentialReview.securedAccess')}
                   </span>
-                </h4>
+                </h3>
                 {loadingUrls ? (
                   <div className="flex items-center gap-2 p-3 text-muted-foreground">
                     <BrandLoader className="h-4 w-4 animate-spin" />
@@ -286,7 +286,7 @@ export function CredentialReviewModal({
           {/* Timeline */}
           <Separator />
           <div>
-            <h4 className="font-medium mb-3">{t('credentialReview.timeline')}</h4>
+            <h3 className="font-medium mb-3">{t('credentialReview.timeline')}</h3>
             <div className="text-sm space-y-1">
               <p>
                 <span className="text-muted-foreground">{t('credentialReview.submitted')}</span>{' '}
@@ -308,7 +308,7 @@ export function CredentialReviewModal({
             <>
               <Separator />
               <div>
-                <h4 className="font-medium mb-2 text-destructive">{t('credentialReview.rejectionReasonTitle')}</h4>
+                <h3 className="font-medium mb-2 text-destructive">{t('credentialReview.rejectionReasonTitle')}</h3>
                 <p className="text-sm bg-destructive/10 p-3 rounded-lg">
                   {credential.rejection_reason}
                 </p>

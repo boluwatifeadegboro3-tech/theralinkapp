@@ -186,7 +186,7 @@ export const UserCard = memo(function UserCard({
           onValueChange={handleRoleChange}
           disabled={savingRole}
         >
-          <SelectTrigger className="w-32">
+          <SelectTrigger className="w-32" aria-label={t('userCard.roleSelectAriaLabel')}>
             {savingRole ? <BrandLoader className="h-3.5 w-3.5 animate-spin" /> : <SelectValue />}
           </SelectTrigger>
           <SelectContent>
@@ -227,7 +227,7 @@ export const UserCard = memo(function UserCard({
                 {t('userCard.grantPremium')}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-72" align="start">
+            <PopoverContent className="w-72" align="start" aria-label={t('userCard.grantPopoverTitle')}>
               <div className="space-y-3">
                 <div>
                   <h4 className="font-medium text-sm">{t('userCard.grantPopoverTitle')}</h4>
@@ -249,6 +249,7 @@ export const UserCard = memo(function UserCard({
                     value={grantExpiry}
                     onChange={e => setGrantExpiry(e.target.value)}
                     className="h-8 text-sm"
+                    aria-label={t('userCard.expiresLabel')}
                   />
                 </div>
                 <div className="flex gap-2">
@@ -272,7 +273,11 @@ export const UserCard = memo(function UserCard({
               {t('userCard.moderate')}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-80" align="start">
+          <PopoverContent
+            className="w-80"
+            align="start"
+            aria-label={t('userCard.moderatePopoverTitle', { name: profile.nickname || profile.email })}
+          >
             <div className="space-y-3">
               <div>
                 <h4 className="font-medium text-sm">{t('userCard.moderatePopoverTitle', { name: profile.nickname || profile.email })}</h4>
