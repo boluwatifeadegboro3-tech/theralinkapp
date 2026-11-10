@@ -1,6 +1,7 @@
 // Progress insights built from what the person actually wrote: check-ins,
-// moments, reflections and how actions felt afterward. Every item must be
-// backed by at least two dated mentions; nothing is invented.
+// moments, reflections, their own messages to Thera and how actions felt
+// afterward. Every item must be backed by at least two dated mentions;
+// nothing is invented.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { verifyJwt } from "../_shared/auth.ts";
 import { getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
@@ -53,7 +54,7 @@ const schema = {
     month,
   },
 };
-const PROMPT_VERSION = "v9";
+const PROMPT_VERSION = "v10";
 
 const clip = (s: unknown, n = 300) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -92,7 +93,7 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
   if (!consentAllows(consent, "personalization")) return json({ insights: null, reason: "consent" });
 
   const since = new Date(Date.now() - 60 * 86400000).toISOString();
-  const [checkIns, reflections, actions, moments, facts, factHistory] = await Promise.all([
+  const [checkIns, reflections, actions, moments, facts, factHistory, chatMessages] = await Promise.all([
     db.from("check_ins").select("id, created_at, mood_int, reflection_text, free_text, prompt_response, helped_response, one_sentence, reflection, opening_answer, carrying_tag, feeling_tags, additional_notes")
       .eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(80),
     db.from("reflections").select("id, created_at, a1, a2").eq("user_id", userId).gte("created_at", since).order("created_at", { ascending: false }).limit(30),
@@ -103,6 +104,17 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
       .eq("user_id", userId).eq("user_forgotten", false).gte("last_seen_at", since).order("last_seen_at", { ascending: false }).limit(40),
     db.from("user_memory_fact_history").select("fact_id, detail, recorded_at")
       .eq("user_id", userId).gte("recorded_at", since).order("recorded_at", { ascending: true }).limit(120),
+    // chat_messages has no user_id column of its own -- ownership is via
+    // conversation_id -> chat_conversations.user_id. The embedded-resource
+    // filter (same pattern as send-unread-message-emails's
+    // therapist_clients!inner join) scopes this explicitly in code rather
+    // than leaning on RLS alone, matching every other source here. Only the
+    // person's own messages are selected, never Thera's replies -- the same
+    // "surface only what they themselves wrote" rule recentMomentWriting
+    // already applies to moment/tool entries.
+    db.from("chat_messages").select("id, content, created_at, chat_conversations!inner(user_id)")
+      .eq("chat_conversations.user_id", userId).eq("role", "user").gte("created_at", since)
+      .order("created_at", { ascending: false }).limit(80),
   ]);
 
   // A fact's detail is overwritten on every re-mention, so the row alone
@@ -180,6 +192,15 @@ async function handle(authHeader: string, userId: string): Promise<Response> {
   for (const m of moments) {
     lines.push(`- ${m.at.slice(0, 10)} ${m.source}: "${m.text}"`);
     addSource(m.at, { type: "moment", id: m.id });
+  }
+  for (const cm of chatMessages.data ?? []) {
+    const w = clip(cm.content, 280);
+    // Skip one- or two-word replies ("yes", "ok thanks") -- same bar
+    // recentMomentWriting uses for free text -- so filler doesn't crowd out
+    // substantive evidence or get counted toward the two-mentions rule.
+    if (!w || w.trim().split(/\s+/).filter(Boolean).length < 4) continue;
+    lines.push(`- ${String(cm.created_at).slice(0, 10)} said to Thera: "${w}"`);
+    addSource(cm.created_at, { type: "chat_message", id: cm.id });
   }
   for (const f of facts.data ?? []) {
     if (!f.detail) continue;
