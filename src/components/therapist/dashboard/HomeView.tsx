@@ -255,7 +255,7 @@ export function HomeView({
     {
       label: t('homeView.stats.activeClients'),
       value: activeClients.length,
-      sub: t('homeView.stats.allEngaged'),
+      sub: t('homeView.stats.connectedToYou'),
     },
     {
       label: t('homeView.stats.sessionsToday'),
@@ -361,14 +361,17 @@ export function HomeView({
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border border-card-border">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-[18px] bg-card-border border border-card-border">
           {stats.map((s) => (
-            <div key={s.label} className="px-2 py-3 text-center min-w-0" title={s.sub}>
-              <p className="font-display text-[22px] font-light leading-none text-foreground tabular-nums">
+            <div key={s.label} className="bg-card px-4 py-4 min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium leading-tight">
+                {s.label}
+              </p>
+              <p className="mt-2 font-sans text-2xl font-semibold leading-none text-foreground tabular-nums">
                 {s.value}
               </p>
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-2 font-medium leading-tight">
-                {s.label}
+              <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground truncate" title={s.sub}>
+                {s.sub}
               </p>
             </div>
           ))}
@@ -578,8 +581,7 @@ export function HomeView({
 
       {/* Quick note */}
       <section
-        className="rounded-[20px] p-5"
-        style={{ background: 'linear-gradient(135deg, #f0ecff 0%, #e8f6f2 100%)' }}
+        className="rounded-[20px] border border-card-border bg-card p-5"
       >
         <p className="eyebrow mb-3">{t('homeView.quickNote')}</p>
 

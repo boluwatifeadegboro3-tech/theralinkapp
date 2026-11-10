@@ -1026,7 +1026,8 @@
       "noneScheduled": "कोई निर्धारित नहीं",
       "sessionsToday": "आज के सत्र",
       "stableVsLastWeek": "पिछले सप्ताह की तुलना में स्थिर",
-      "upFromLastWeek": "↑ पिछले सप्ताह से {{delta}}"
+      "upFromLastWeek": "↑ पिछले सप्ताह से {{delta}}",
+      "connectedToYou": "आपसे जुड़े"
     },
     "toStartWritingObservations": " अवलोकन लिखना शुरू करने के लिए।",
     "todaysSessions": "आज के सत्र",

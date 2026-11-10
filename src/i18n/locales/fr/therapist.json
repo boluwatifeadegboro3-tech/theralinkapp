@@ -1726,7 +1726,8 @@
       "last7Days": "7 derniers jours",
       "upFromLastWeek": "↑ {{delta}} par rapport à la semaine dernière",
       "downFromLastWeek": "↓ {{delta}} par rapport à la semaine dernière",
-      "stableVsLastWeek": "stable par rapport à la semaine dernière"
+      "stableVsLastWeek": "stable par rapport à la semaine dernière",
+      "connectedToYou": "en lien avec vous"
     },
     "startingNow": "Commence maintenant",
     "inMinutes": "Dans {{count}} min",

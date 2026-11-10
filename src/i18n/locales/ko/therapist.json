@@ -1726,7 +1726,8 @@
       "last7Days": "최근 7일",
       "upFromLastWeek": "↑ 지난주 대비 {{delta}}",
       "downFromLastWeek": "↓ 지난주 대비 {{delta}}",
-      "stableVsLastWeek": "지난주와 비슷함"
+      "stableVsLastWeek": "지난주와 비슷함",
+      "connectedToYou": "나와 연결됨"
     },
     "startingNow": "지금 시작",
     "inMinutes": "{{count}}분 후",

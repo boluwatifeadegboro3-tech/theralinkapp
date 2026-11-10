@@ -1011,7 +1011,8 @@
       "last7Days": "останні 7 днів",
       "upFromLastWeek": "↑ {{delta}} порівняно з минулим тижнем",
       "downFromLastWeek": "↓ {{delta}} порівняно з минулим тижнем",
-      "stableVsLastWeek": "стабільно порівняно з минулим тижнем"
+      "stableVsLastWeek": "стабільно порівняно з минулим тижнем",
+      "connectedToYou": "пов'язані з вами"
     },
     "startingNow": "Починається зараз",
     "inMinutes": "Через {{count}} хв",

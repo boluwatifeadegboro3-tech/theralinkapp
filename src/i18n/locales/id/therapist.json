@@ -1726,7 +1726,8 @@
       "last7Days": "7 hari terakhir",
       "upFromLastWeek": "↑ {{delta}} dari minggu lalu",
       "downFromLastWeek": "↓ {{delta}} dari minggu lalu",
-      "stableVsLastWeek": "stabil dibanding minggu lalu"
+      "stableVsLastWeek": "stabil dibanding minggu lalu",
+      "connectedToYou": "terhubung denganmu"
     },
     "startingNow": "Dimulai sekarang",
     "inMinutes": "Dalam {{count}} mnt",

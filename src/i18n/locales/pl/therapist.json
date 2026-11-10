@@ -1033,7 +1033,8 @@
       "last7Days": "ostatnie 7 dni",
       "upFromLastWeek": "↑ {{delta}} w porównaniu z zeszłym tygodniem",
       "downFromLastWeek": "↓ {{delta}} w porównaniu z zeszłym tygodniem",
-      "stableVsLastWeek": "stabilnie w porównaniu z zeszłym tygodniem"
+      "stableVsLastWeek": "stabilnie w porównaniu z zeszłym tygodniem",
+      "connectedToYou": "połączeni z tobą"
     },
     "startingNow": "Rozpoczyna się teraz",
     "inMinutes": "Za {{count}} min",

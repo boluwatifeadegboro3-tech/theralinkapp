@@ -1726,7 +1726,8 @@
       "last7Days": "7 ngày qua",
       "upFromLastWeek": "↑ {{delta}} so với tuần trước",
       "downFromLastWeek": "↓ {{delta}} so với tuần trước",
-      "stableVsLastWeek": "ổn định so với tuần trước"
+      "stableVsLastWeek": "ổn định so với tuần trước",
+      "connectedToYou": "đã kết nối với bạn"
     },
     "startingNow": "Bắt đầu ngay bây giờ",
     "inMinutes": "Trong {{count}} phút",

@@ -1726,7 +1726,8 @@
       "last7Days": "son 7 gün",
       "upFromLastWeek": "↑ geçen haftaya göre {{delta}}",
       "downFromLastWeek": "↓ geçen haftaya göre {{delta}}",
-      "stableVsLastWeek": "geçen haftaya göre sabit"
+      "stableVsLastWeek": "geçen haftaya göre sabit",
+      "connectedToYou": "sana bağlı"
     },
     "startingNow": "Şimdi başlıyor",
     "inMinutes": "{{count}} dk içinde",

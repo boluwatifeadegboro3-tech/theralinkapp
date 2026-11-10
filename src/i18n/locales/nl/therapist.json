@@ -1581,7 +1581,8 @@
       "last7Days": "laatste 7 dagen",
       "upFromLastWeek": "↑ {{delta}} t.o.v. vorige week",
       "downFromLastWeek": "↓ {{delta}} t.o.v. vorige week",
-      "stableVsLastWeek": "stabiel t.o.v. vorige week"
+      "stableVsLastWeek": "stabiel t.o.v. vorige week",
+      "connectedToYou": "met jou verbonden"
     },
     "startingNow": "Begint nu",
     "inMinutes": "Over {{count}} min",

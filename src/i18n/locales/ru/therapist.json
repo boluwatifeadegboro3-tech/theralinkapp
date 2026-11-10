@@ -1726,7 +1726,8 @@
       "last7Days": "последние 7 дней",
       "upFromLastWeek": "↑ {{delta}} по сравнению с прошлой неделей",
       "downFromLastWeek": "↓ {{delta}} по сравнению с прошлой неделей",
-      "stableVsLastWeek": "стабильно по сравнению с прошлой неделей"
+      "stableVsLastWeek": "стабильно по сравнению с прошлой неделей",
+      "connectedToYou": "связаны с вами"
     },
     "startingNow": "Начинается сейчас",
     "inMinutes": "Через {{count}} мин",

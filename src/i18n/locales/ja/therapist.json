@@ -1726,7 +1726,8 @@
       "last7Days": "過去7日間",
       "upFromLastWeek": "↑ 前週比{{delta}}",
       "downFromLastWeek": "↓ 前週比{{delta}}",
-      "stableVsLastWeek": "前週比、安定しています"
+      "stableVsLastWeek": "前週比、安定しています",
+      "connectedToYou": "あなたとつながっています"
     },
     "startingNow": "まもなく開始",
     "inMinutes": "あと{{count}}分",

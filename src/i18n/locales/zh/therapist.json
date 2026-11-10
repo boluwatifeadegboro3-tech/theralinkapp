@@ -1726,7 +1726,8 @@
       "last7Days": "过去 7 天",
       "upFromLastWeek": "↑ 较上周 {{delta}}",
       "downFromLastWeek": "↓ 较上周 {{delta}}",
-      "stableVsLastWeek": "与上周相比保持稳定"
+      "stableVsLastWeek": "与上周相比保持稳定",
+      "connectedToYou": "已与你连接"
     },
     "startingNow": "即将开始",
     "inMinutes": "{{count}} 分钟后",
