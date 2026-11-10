@@ -293,9 +293,13 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
 
-              <PageErrorBoundary>
-                <PushPermissionPrompt />
-              </PageErrorBoundary>
+              {/* Reminders are a client-only choice; therapists previewing the
+                  client dashboard should never be asked to turn them on. */}
+              {!isTherapistRole && (
+                <PageErrorBoundary>
+                  <PushPermissionPrompt />
+                </PageErrorBoundary>
+              )}
 
               {/* TODAY — exactly one primary "what should I do" slot, plus the
                   lighter-weight quick check-in. Today's Focus used to compete

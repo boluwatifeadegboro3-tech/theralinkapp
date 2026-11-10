@@ -1824,6 +1824,39 @@ export type Database = {
         }
         Relationships: []
       }
+      feature_flags: {
+        Row: {
+          created_at: string
+          description: string | null
+          enabled: boolean
+          id: string
+          key: string
+          name: string
+          rollout_percentage: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          key: string
+          name: string
+          rollout_percentage?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          enabled?: boolean
+          id?: string
+          key?: string
+          name?: string
+          rollout_percentage?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       focus_action_library: {
         Row: {
           body: string
@@ -2075,6 +2108,30 @@ export type Database = {
           last_seen_at?: string
           user_agent?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      legal_acceptances: {
+        Row: {
+          accepted_at: string
+          id: string
+          kind: string
+          user_id: string
+          version: string
+        }
+        Insert: {
+          accepted_at?: string
+          id?: string
+          kind: string
+          user_id: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: string
+          kind?: string
+          user_id?: string
+          version?: string
         }
         Relationships: []
       }
@@ -2873,6 +2930,33 @@ export type Database = {
         }
         Relationships: []
       }
+      pending_signups: {
+        Row: {
+          created_at: string
+          email: string
+          first_entered_at: string
+          id: string
+          last_entered_at: string
+          reminder_sent_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          first_entered_at?: string
+          id?: string
+          last_entered_at?: string
+          reminder_sent_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          first_entered_at?: string
+          id?: string
+          last_entered_at?: string
+          reminder_sent_at?: string | null
+        }
+        Relationships: []
+      }
       pre_session_digests: {
         Row: {
           client_user_id: string
@@ -3095,6 +3179,7 @@ export type Database = {
           therapist_specialties: string[] | null
           therapist_tour_completed: boolean
           therapist_verified: boolean | null
+          therapist_weekly_review_unsubscribed: boolean
           therapist_welcome_seen_at: string | null
           therapy_types: string[] | null
           timezone: string | null
@@ -3300,6 +3385,7 @@ export type Database = {
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
           therapist_verified?: boolean | null
+          therapist_weekly_review_unsubscribed?: boolean
           therapist_welcome_seen_at?: string | null
           therapy_types?: string[] | null
           timezone?: string | null
@@ -3505,6 +3591,7 @@ export type Database = {
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
           therapist_verified?: boolean | null
+          therapist_weekly_review_unsubscribed?: boolean
           therapist_welcome_seen_at?: string | null
           therapy_types?: string[] | null
           timezone?: string | null
@@ -4152,6 +4239,62 @@ export type Database = {
         }
         Relationships: []
       }
+      session_charges: {
+        Row: {
+          amount: number
+          client_id: string
+          cpt_code: string | null
+          created_at: string
+          currency: string
+          diagnosis_code: string | null
+          id: string
+          notes: string | null
+          paid_status: string
+          session_date: string
+          session_request_id: string | null
+          therapist_id: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          client_id: string
+          cpt_code?: string | null
+          created_at?: string
+          currency?: string
+          diagnosis_code?: string | null
+          id?: string
+          notes?: string | null
+          paid_status?: string
+          session_date: string
+          session_request_id?: string | null
+          therapist_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          client_id?: string
+          cpt_code?: string | null
+          created_at?: string
+          currency?: string
+          diagnosis_code?: string | null
+          id?: string
+          notes?: string | null
+          paid_status?: string
+          session_date?: string
+          session_request_id?: string | null
+          therapist_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "session_charges_session_request_id_fkey"
+            columns: ["session_request_id"]
+            isOneToOne: false
+            referencedRelation: "session_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       session_requests: {
         Row: {
           client_note: string | null
@@ -4159,6 +4302,7 @@ export type Database = {
           id: string
           proposed_time: string
           requested_by: string
+          rescheduled_from_id: string | null
           status: string
           therapist_client_id: string
           therapist_note: string | null
@@ -4170,6 +4314,7 @@ export type Database = {
           id?: string
           proposed_time: string
           requested_by: string
+          rescheduled_from_id?: string | null
           status?: string
           therapist_client_id: string
           therapist_note?: string | null
@@ -4181,12 +4326,20 @@ export type Database = {
           id?: string
           proposed_time?: string
           requested_by?: string
+          rescheduled_from_id?: string | null
           status?: string
           therapist_client_id?: string
           therapist_note?: string | null
           updated_at?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "session_requests_rescheduled_from_id_fkey"
+            columns: ["rescheduled_from_id"]
+            isOneToOne: false
+            referencedRelation: "session_requests"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "session_requests_therapist_client_id_fkey"
             columns: ["therapist_client_id"]
@@ -5806,6 +5959,33 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_waitlist: {
+        Row: {
+          client_user_id: string
+          created_at: string
+          id: string
+          notified_at: string | null
+          status: string
+          therapist_user_id: string
+        }
+        Insert: {
+          client_user_id: string
+          created_at?: string
+          id?: string
+          notified_at?: string | null
+          status?: string
+          therapist_user_id: string
+        }
+        Update: {
+          client_user_id?: string
+          created_at?: string
+          id?: string
+          notified_at?: string | null
+          status?: string
+          therapist_user_id?: string
+        }
+        Relationships: []
+      }
       thought_challenges: {
         Row: {
           automatic_thought: string
@@ -6576,6 +6756,24 @@ export type Database = {
         }
         Relationships: []
       }
+      user_stripe_customers: {
+        Row: {
+          created_at: string
+          stripe_customer_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          stripe_customer_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          stripe_customer_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_tool_entries: {
         Row: {
           completed_at: string | null
@@ -7342,6 +7540,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      advance_circle_waitlist: {
+        Args: { p_circle_id: string }
+        Returns: undefined
+      }
       apply_profile_changes: {
         Args: {
           _decision: string
@@ -7463,6 +7665,24 @@ export type Database = {
           stress_int: number
         }[]
       }
+      get_client_checkins_for_therapist_batch: {
+        Args: {
+          p_client_ids: string[]
+          p_limit?: number
+          p_therapist_id: string
+        }
+        Returns: {
+          client_id: string
+          created_at: string
+          energy_level_int: number
+          feeling_tags: string[]
+          id: string
+          mood_int: number
+          reflection_text: string
+          sleep_quality_int: number
+          stress_int: number
+        }[]
+      }
       get_client_checkins_since_last_session: {
         Args: { p_client_id: string; p_therapist_id: string }
         Returns: {
@@ -7480,6 +7700,21 @@ export type Database = {
       }
       get_client_profile_for_therapist: {
         Args: { p_client_id: string; p_therapist_id: string }
+        Returns: {
+          coping_patterns: string[]
+          country: string
+          custom_focus_areas: string[]
+          energy_level: string
+          id: string
+          intensity_level: string
+          life_experiences: Json
+          nickname: string
+          support_goals: string[]
+          timezone: string
+        }[]
+      }
+      get_client_profiles_for_therapist_batch: {
+        Args: { p_client_ids: string[]; p_therapist_id: string }
         Returns: {
           coping_patterns: string[]
           country: string
@@ -7522,6 +7757,16 @@ export type Database = {
       get_client_risk_flags_for_therapist: {
         Args: { p_client_id: string; p_therapist_id: string }
         Returns: {
+          created_at: string
+          id: string
+          reason: string
+          resolved: boolean
+        }[]
+      }
+      get_client_risk_flags_for_therapist_batch: {
+        Args: { p_client_ids: string[]; p_therapist_id: string }
+        Returns: {
+          client_id: string
           created_at: string
           id: string
           reason: string
@@ -7757,6 +8002,7 @@ export type Database = {
       }
       is_verified_therapist: { Args: { _uid: string }; Returns: boolean }
       is_within_quiet_hours: { Args: { p_quiet_hours: Json }; Returns: boolean }
+      join_circle: { Args: { p_circle_id: string }; Returns: string }
       join_organization_via_invite: { Args: { p_code: string }; Returns: Json }
       lookup_client_therapist_invite: {
         Args: { _token: string }
@@ -7825,6 +8071,10 @@ export type Database = {
         Args: { p_circle_id: string; p_user_id: string }
         Returns: undefined
       }
+      promote_own_circle_membership: {
+        Args: { p_circle_id: string }
+        Returns: undefined
+      }
       record_signup_attribution: {
         Args: {
           _landing_path: string
@@ -7845,6 +8095,13 @@ export type Database = {
         Returns: undefined
       }
       rotate_invite_token: { Args: never; Returns: string }
+      scan_text_for_risk: {
+        Args: { p_text: string }
+        Returns: {
+          flagged: boolean
+          terms: string[]
+        }[]
+      }
       seed_demo_client: { Args: { p_therapist_id: string }; Returns: string }
       set_own_discoverability: {
         Args: { _discoverable: boolean }
