@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles, Check } from 'lucide-react';
+import { Bookmark, BookmarkCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { saveMomentCheckIn } from '@/lib/momentCheckIn';
@@ -54,7 +54,7 @@ export function SaveAsMomentButton({
         'inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors disabled:opacity-60 shrink-0'
       }
     >
-      {state === 'saved' ? <Check className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />}
+      {state === 'saved' ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
       {!iconOnly && label}
     </button>
   );
