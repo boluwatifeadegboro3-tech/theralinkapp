@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Home, BookOpen, BarChart2, AlertTriangle, User, Heart, Compass, NotebookPen } from 'lucide-react';
+import { Home, BookOpen, BarChart2, AlertTriangle, User, Heart, Compass, NotebookPen, Settings } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
@@ -19,6 +19,7 @@ const quickAccess = [
   { to: '/thera', icon: TheralinkMark, label: 'Thera AI', tourId: 'nav-thera' },
   { to: '/profile/focus-areas', icon: Compass, label: 'Focus areas' },
   { to: '/journal/new', icon: NotebookPen, label: 'Journal', tourId: 'nav-journal' },
+  { to: '/settings', icon: Settings, label: 'Settings', tourId: 'nav-settings' },
 ];
 
 /**

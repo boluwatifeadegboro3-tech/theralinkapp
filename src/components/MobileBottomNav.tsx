@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
-import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
+import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
@@ -19,11 +19,14 @@ interface NavItem {
   tourId?: string;
 }
 
+// Index 3 (Get Help) is swapped out for a role-specific portal link below for
+// admin/org/moderator/therapist users — keep that index stable if reordering.
 const baseNavItems: NavItem[] = [
   { to: '/dashboard', icon: Home, labelKey: 'nav.home', tourId: 'nav-home' },
   { to: '/history', icon: BookOpen, labelKey: 'nav.history', tourId: 'nav-history' },
   { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', tourId: 'nav-progress' },
   { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp', tourId: 'nav-get-help' },
+  { to: '/support-chat', icon: MessageCircle, labelKey: 'nav.thera', tourId: 'nav-thera-mobile' },
   { to: '/profile', icon: User, labelKey: 'nav.profile', tourId: 'nav-profile' },
 ];
 
@@ -129,8 +132,10 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   };
 
   const portalItem = getPortalItem();
+  // Only the Get Help slot (index 3) is swapped for the role portal link;
+  // Thera AI and Profile after it stay put either way.
   const navItems = portalItem
-    ? [...baseNavItems.slice(0, 3), portalItem, baseNavItems[4]]
+    ? [...baseNavItems.slice(0, 3), portalItem, ...baseNavItems.slice(4)]
     : baseNavItems;
 
   const navMarkup = (
@@ -162,7 +167,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
             aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>
-              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 min-h-[48px] px-1 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/20 focus-visible:ring-offset-2 rounded-lg ${
+              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 min-h-[48px] px-0.5 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/20 focus-visible:ring-offset-2 rounded-lg ${
                 isActive ? 'text-sage' : 'text-ink-muted hover:text-foreground'
               }`
             }
