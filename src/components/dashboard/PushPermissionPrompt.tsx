@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { BellRing, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { usePushPreferences } from '@/hooks/usePushPreferences';
+import { riseIn } from '@/lib/motion';
 
 /**
  * Asks for notification permission only once someone has settled in —
@@ -19,6 +21,7 @@ export function PushPermissionPrompt() {
   const { isSupported, permission, subscribe, loading: pushLoading } = usePushNotifications();
   const { prefs, loading, update } = usePushPreferences();
   const { toast } = useToast();
+  const reduceMotion = useReducedMotion();
   const [eligible, setEligible] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -66,7 +69,10 @@ export function PushPermissionPrompt() {
   };
 
   return (
-    <div
+    <motion.div
+      initial={reduceMotion ? false : riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
       className="rounded-2xl p-4 relative"
       style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--cream-deep))' }}
     >
@@ -111,6 +117,6 @@ export function PushPermissionPrompt() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

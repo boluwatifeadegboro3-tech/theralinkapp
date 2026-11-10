@@ -1,9 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { BookmarkCheck, ChevronRight } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
 import { Button } from '@/components/ui/button';
 import { DashboardCardSkeleton } from './DashboardCardSkeleton';
+import { riseIn } from '@/lib/motion';
 
 const SAGE = 'hsl(var(--sage))';
 
@@ -12,12 +14,16 @@ export function SavedWorkCard() {
   const { t } = useTranslation('dashboard');
   const { items, loading } = useSavedWork(5);
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
 
   if (loading) return <DashboardCardSkeleton lines={1} />;
   if (items.length === 0) return null;
 
   return (
-    <section
+    <motion.section
+      initial={reduceMotion ? false : riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
       className="rounded-2xl p-5 text-foreground"
       style={{
         borderLeft: `3px solid ${SAGE}`,
@@ -48,6 +54,6 @@ export function SavedWorkCard() {
         </span>
         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
       </Button>
-    </section>
+    </motion.section>
   );
 }

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Wind, MessageCircle, Wrench, Search, Users, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
+import { riseIn } from '@/lib/motion';
 
 const TILES = [
   {
@@ -67,9 +69,14 @@ interface BetweenSessionGridProps {
 
 export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSessionGridProps = {}) {
   const { t } = useTranslation('dashboard');
+  const reduceMotion = useReducedMotion();
   const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
   return (
-    <section id="everyday-support" data-tour="between-session-grid" style={{ scrollMarginTop: '80px' }}>
+    <motion.section
+      initial={reduceMotion ? false : riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
+      id="everyday-support" data-tour="between-session-grid" style={{ scrollMarginTop: '80px' }}>
       {!hideHeader && <p className="eyebrow mb-4">{t('betweenSessionGrid.eyebrow')}</p>}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
         {visible.map((t2) => {
@@ -104,7 +111,7 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
           );
         })}
       </div>
-    </section>
+    </motion.section>
   );
 }
 

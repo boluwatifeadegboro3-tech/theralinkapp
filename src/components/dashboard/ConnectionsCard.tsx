@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Users, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { riseIn } from '@/lib/motion';
 
 /**
  * Small dashboard card that appears only when the client has at least one
@@ -25,6 +27,7 @@ export function ConnectionsCard({
 } = {}) {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
+  const reduceMotion = useReducedMotion();
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -45,21 +48,23 @@ export function ConnectionsCard({
   if (count === 0) return null;
 
   return (
-    <Link to="/connections" className="block">
-      <Card className="hover:border-primary transition-colors">
-        <CardContent className="p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-            <Users className="w-5 h-5 text-primary" />
-          </div>
-          <div className="flex-1">
-            <p className="font-medium text-sm">{t('connectionsCard.waitingOn', { count })}</p>
-            <p className="text-xs text-muted-foreground">
-              {t('connectionsCard.requestsSent', { count })}
-            </p>
-          </div>
-          <ChevronRight className="w-4 h-4 text-muted-foreground" />
-        </CardContent>
-      </Card>
-    </Link>
+    <motion.div initial={reduceMotion ? false : riseIn.initial} animate={riseIn.animate} transition={riseIn.transition}>
+      <Link to="/connections" className="block">
+        <Card className="hover:border-primary transition-colors">
+          <CardContent className="p-4 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <Users className="w-5 h-5 text-primary" />
+            </div>
+            <div className="flex-1">
+              <p className="font-medium text-sm">{t('connectionsCard.waitingOn', { count })}</p>
+              <p className="text-xs text-muted-foreground">
+                {t('connectionsCard.requestsSent', { count })}
+              </p>
+            </div>
+            <ChevronRight className="w-4 h-4 text-muted-foreground" />
+          </CardContent>
+        </Card>
+      </Link>
+    </motion.div>
   );
 }

@@ -16,6 +16,7 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { markDashboardPainted } from '@/lib/tourEvents';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
+import { riseIn } from '@/lib/motion';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
@@ -61,15 +62,17 @@ import { useDailyReflection } from '@/hooks/useDailyReflection';
  * load instead of appearing all at once — the page previously had no motion
  * anywhere, which read as static rather than a living product. Respects
  * prefers-reduced-motion (renders with no animation at all for those users).
+ * Sourced from the shared riseIn token (lib/motion.ts) rather than hand-tuned
+ * duration/easing values, with a per-index stagger offset on top.
  */
 function FadeInSection({ index, children }: { index: number; children: React.ReactNode }) {
   const reduceMotion = useReducedMotion();
   if (reduceMotion) return <>{children}</>;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      initial={riseIn.initial}
+      animate={riseIn.animate}
+      transition={{ ...riseIn.transition, delay: index * 0.07 }}
     >
       {children}
     </motion.div>

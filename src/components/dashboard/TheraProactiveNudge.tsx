@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useSpiralRisk } from '@/hooks/useSpiralRisk';
+import { riseIn } from '@/lib/motion';
 
 /**
  * Thera-initiated, soft proactive nudge. Surfaces only when the predictor
@@ -48,9 +49,9 @@ export function TheraProactiveNudge() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
+      initial={riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
       className="relative rounded-2xl px-4 py-3.5 pr-9 text-sm bg-card"
       style={{ borderLeft: `3px solid ${accent}`, border: '1px solid hsl(var(--sage) / 0.18)', borderLeftWidth: 3, borderLeftColor: accent }}
     >

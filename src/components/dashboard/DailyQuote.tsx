@@ -7,6 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { getPersonalizedQuote, QuoteCategory } from '@/data/quotes';
 import { useAuth } from '@/lib/auth';
+import { riseIn } from '@/lib/motion';
 
 const CATEGORY_COLORS: Record<QuoteCategory, string> = {
   anxiety: 'from-blue-500/10 to-cyan-500/10',
@@ -52,9 +53,9 @@ export function DailyQuote() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
+      initial={riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
     >
       <Card className={`relative overflow-hidden border-none shadow-sm bg-gradient-to-br ${gradientClass}`}>
         <CardContent className="p-5">
