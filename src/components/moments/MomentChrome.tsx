@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMomentClose } from '@/hooks/useMomentClose';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface MomentChromeProps {
   children: ReactNode;
@@ -34,6 +35,7 @@ export function MomentChrome({
 }: MomentChromeProps) {
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
+  const reduce = useReducedMotion();
   const muted = darkText ? 'rgba(247,244,239,0.55)' : 'rgba(42,38,32,0.45)';
   const labelTone = labelColor ?? muted;
   const crisisTone = crisisColor ?? (darkText ? 'rgba(247,244,239,0.72)' : 'rgba(42,38,32,0.68)');
@@ -69,9 +71,14 @@ export function MomentChrome({
       </div>
 
       {/* Body */}
-      <main className="flex-1 flex flex-col w-full max-w-md mx-auto px-6 pb-8 relative z-10">
+      <motion.main
+        initial={reduce ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="flex-1 flex flex-col w-full max-w-md mx-auto px-6 pb-8 relative z-10"
+      >
         {children}
-      </main>
+      </motion.main>
 
       {/* Crisis link */}
       <div className="shrink-0 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] text-center pointer-events-none relative z-20">

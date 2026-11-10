@@ -85,3 +85,7 @@
 - [x] Checked the saved sync branch (lovable-sync-1792237273): its skipped-step completion fix is already in the app (recovered earlier), nothing new to apply
 - [ ] Invitation → intake → therapist review and a brand-new therapist application end to end (blocked: needs a fresh client/applicant test account)
 - [ ] Real-phone speed check (blocked: needs a physical device)
+
+## 2026-11-10 Five-phase plan
+- [x] Phase 1 start: calm fade-in for all Right Now screens (reduced-motion aware)
+- [ ] Phases 2-5 (Moments steps/ratings, clinical toolkits, UI declutter, therapist console + listing)
