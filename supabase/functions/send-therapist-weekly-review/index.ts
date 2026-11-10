@@ -50,6 +50,42 @@ Deno.serve(async (req) => {
     const uniqueTherapists = Array.from(new Set((therapists || []).map((r: any) => r.therapist_user_id)));
     const sent: any[] = [];
 
+    // All active client relationships across every therapist, fetched once
+    // so the per-client "heavier week" checks below can run as three
+    // batched queries total instead of three queries per client.
+    const { data: allActiveRels } = await supabase
+      .from('therapist_clients')
+      .select('client_user_id')
+      .in('therapist_user_id', uniqueTherapists)
+      .eq('status', 'active');
+    const allClientIds = Array.from(
+      new Set((allActiveRels || []).map((r: any) => r.client_user_id).filter(Boolean))
+    );
+
+    const moodsByClient = new Map<string, number[]>();
+    const alertCountByClient = new Map<string, number>();
+    const nicknameByClient = new Map<string, string | null>();
+
+    if (allClientIds.length) {
+      const [{ data: allCheckins }, { data: allAlerts }, { data: allClientProfiles }] = await Promise.all([
+        supabase.from('check_ins').select('user_id, mood_int').in('user_id', allClientIds).gte('created_at', since),
+        supabase.from('safeguarding_alerts').select('client_user_id').in('client_user_id', allClientIds).gte('created_at', since),
+        supabase.from('profiles').select('id, nickname').in('id', allClientIds),
+      ]);
+
+      for (const row of (allCheckins || []) as any[]) {
+        const arr = moodsByClient.get(row.user_id) || [];
+        arr.push(row.mood_int);
+        moodsByClient.set(row.user_id, arr);
+      }
+      for (const row of (allAlerts || []) as any[]) {
+        alertCountByClient.set(row.client_user_id, (alertCountByClient.get(row.client_user_id) || 0) + 1);
+      }
+      for (const row of (allClientProfiles || []) as any[]) {
+        nicknameByClient.set(row.id, row.nickname ?? null);
+      }
+    }
+
     for (const therapistId of uniqueTherapists) {
       // Profile + email
       const { data: tProfile } = await supabase
@@ -87,15 +123,12 @@ Deno.serve(async (req) => {
       // Heavier-than-usual clients (avg mood last 7d <=4 or any safeguarding alert in 7d)
       const heavierNicknames: string[] = [];
       for (const cid of clientIds) {
-        const [{ data: cIns }, { data: alerts }, { data: cProf }] = await Promise.all([
-          supabase.from('check_ins').select('mood_int').eq('user_id', cid).gte('created_at', since),
-          supabase.from('safeguarding_alerts').select('id').eq('client_user_id', cid).gte('created_at', since),
-          supabase.from('profiles').select('nickname').eq('id', cid).maybeSingle(),
-        ]);
-        const moods = (cIns || []).map((r: any) => r.mood_int).filter((n: any) => typeof n === 'number');
+        const moods = (moodsByClient.get(cid) || []).filter((n: any) => typeof n === 'number');
         const avg = moods.length ? moods.reduce((s: number, n: number) => s + n, 0) / moods.length : null;
-        const heavier = (avg !== null && avg <= 4) || (alerts && alerts.length > 0);
-        if (heavier && (cProf as any)?.nickname) heavierNicknames.push((cProf as any).nickname);
+        const alertsCount = alertCountByClient.get(cid) || 0;
+        const heavier = (avg !== null && avg <= 4) || alertsCount > 0;
+        const nickname = nicknameByClient.get(cid);
+        if (heavier && nickname) heavierNicknames.push(nickname);
       }
 
       const escapeHtml = (s: string) =>

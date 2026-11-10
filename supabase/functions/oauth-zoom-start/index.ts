@@ -7,6 +7,7 @@ import {
   getUserClient,
   validateRedirectOrigin,
 } from '../_shared/oauth.ts'
+import { checkRateLimit } from '../_shared/rate-limit.ts'
 
 const Body = z.object({
   origin: z.string().url().max(512),
@@ -24,6 +25,9 @@ Deno.serve(async (req) => {
     const userClient = getUserClient(auth)
     const { data: { user } } = await verifyJwt(req.headers.get('Authorization'))
     if (!user) return json({ error: 'unauthenticated' }, 401)
+
+    const rl = await checkRateLimit(`oauth-zoom-start:user:${user.id}`, 10, 60)
+    if (!rl.allowed) return json({ error: 'Too many requests' }, 429)
 
     const parsed = Body.safeParse(await req.json())
     if (!parsed.success) return json({ error: 'bad_request', detail: parsed.error.flatten() }, 400)
