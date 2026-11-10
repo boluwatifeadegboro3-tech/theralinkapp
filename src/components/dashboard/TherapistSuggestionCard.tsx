@@ -3,9 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Heart, ArrowRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DashboardCardSkeleton } from './DashboardCardSkeleton';
+import { riseIn } from '@/lib/motion';
 
 function routeForSuggestion(type: string | null, target: string | null) {
   if (!target) return '/dashboard';
@@ -27,17 +29,21 @@ export function TherapistSuggestionCard() {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { suggestions, loading, markDone } = useTherapistSuggestions(user?.id);
+  const reduceMotion = useReducedMotion();
 
   if (loading) return <DashboardCardSkeleton lines={2} />;
   if (!suggestions.length) return null;
 
   return (
     <div className="space-y-3">
-      {suggestions.map((s) => (
-        <Card
+      {suggestions.map((s, index) => (
+        <motion.div
           key={s.id}
-          className="border-primary/25 bg-primary/5 p-4"
+          initial={reduceMotion ? false : riseIn.initial}
+          animate={riseIn.animate}
+          transition={{ ...riseIn.transition, delay: reduceMotion ? 0 : index * 0.05 }}
         >
+        <Card className="border-primary/25 bg-primary/5 p-4">
           <div className="flex items-start gap-2 mb-2">
             <Heart className="h-4 w-4 text-primary mt-0.5" />
             <div className="text-xs text-muted-foreground">
@@ -67,6 +73,7 @@ export function TherapistSuggestionCard() {
             </Button>
           </div>
         </Card>
+        </motion.div>
       ))}
     </div>
   );

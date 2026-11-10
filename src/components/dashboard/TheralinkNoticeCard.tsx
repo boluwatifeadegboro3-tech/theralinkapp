@@ -6,6 +6,7 @@ import { useTheralinkNotices, type TheralinkNotice } from '@/hooks/useTheralinkN
 import { useInsightActions } from '@/hooks/useInsightActions';
 import { mapNoticeToDimension } from '@/lib/insightMapping';
 import { markNoticeAnchor } from '@/lib/interventionOutcomes';
+import { riseIn } from '@/lib/motion';
 
 /**
  * Theralink Notice card v4 — fixed home placement under Your Path Today.
@@ -93,10 +94,10 @@ export function TheralinkNoticeCard() {
       {notice && (
         <motion.section
           key={notice.key}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={riseIn.initial}
+          animate={riseIn.animate}
           exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+          transition={riseIn.transition}
           aria-label={t('theralinkNoticeCard.ariaLabel')}
           style={{
             background: SAGE_BG,

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
 import { NotificationBell } from '@/components/notifications';
+import { fade } from '@/lib/motion';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,9 +25,13 @@ export function DashboardHeader({
   onSignOut,
 }: DashboardHeaderProps) {
   const { t } = useTranslation('common');
+  const reduceMotion = useReducedMotion();
 
   return (
-    <header
+    <motion.header
+      initial={reduceMotion ? false : fade.initial}
+      animate={fade.animate}
+      transition={fade.transition}
       className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] lg:sticky lg:h-16 lg:pt-0"
       role="banner"
     >
@@ -148,6 +154,6 @@ export function DashboardHeader({
           </DropdownMenu>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

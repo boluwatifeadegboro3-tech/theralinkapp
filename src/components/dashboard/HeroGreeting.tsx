@@ -2,9 +2,12 @@ import { useMemo } from 'react';
 import { startOfWeek, addDays, isSameDay } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { riseIn } from '@/lib/motion';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface CheckInLite { created_at: string; mood_int?: number | null }
 
@@ -69,6 +72,7 @@ function greetingFor(t: TFunction): string {
 export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps) {
   const { t } = useTranslation('dashboard');
   const { ids: focusIds } = useFocusAreas();
+  const reduceMotion = useReducedMotion();
   const today = new Date();
   const weekStart = startOfWeek(today, { weekStartsOn: 1 }); // Monday
 
@@ -86,7 +90,10 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
   const labels = t('heroGreeting.dayLabels', { returnObjects: true }) as string[];
 
   return (
-    <section
+    <motion.section
+      initial={reduceMotion ? false : riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
       className="w-full px-5 pt-7 pb-7 md:px-8"
       style={{
         background: 'linear-gradient(135deg, #e8f0ec 0%, hsl(var(--cream-deep)) 100%)',
@@ -133,7 +140,7 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
           {days.map((d, i) => (
             <div key={i} className="flex flex-col items-center gap-1.5">
               {loading ? (
-                <div className="w-8 h-8 rounded-[10px] bg-foreground/10 animate-pulse" aria-hidden />
+                <Skeleton className="w-8 h-8 rounded-[10px] bg-foreground/10" aria-hidden />
               ) : (
                 <div
                   className={`w-8 h-8 rounded-[10px] flex items-center justify-center text-[11px] font-medium transition-colors ${
@@ -151,6 +158,6 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

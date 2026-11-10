@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2';
+import { riseIn } from '@/lib/motion';
+import { Skeleton } from '@/components/ui/skeleton';
 
 /**
  * MomentsGrid — the new spine of the between sessions experience.
@@ -75,6 +78,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
   const { t: tEmergency } = useTranslation('emergency');
   const { ids, loading } = useFocusAreas();
   const { recordUse, sortByUse } = useAdaptiveOrder('moments');
+  const reduceMotion = useReducedMotion();
   const [crisisOpen, setCrisisOpen] = useState(false);
   const excludeSet = new Set(exclude || []);
   // Focus areas set the baseline order; real usage then pulls the moments this
@@ -93,7 +97,12 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
 
 
   return (
-    <section aria-label={t('grid.eyebrow')}>
+    <motion.section
+      initial={reduceMotion ? false : riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
+      aria-label={t('grid.eyebrow')}
+    >
       {!hideHeader && (
         <div className="mb-3 flex items-baseline justify-between">
           <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('grid.eyebrow')}</p>
@@ -118,7 +127,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
           </button>
         )}
         {loading && Array.from({ length: limit ?? 6 }).map((_, index) => (
-          <div key={`moment-loading-${index}`} className="min-h-[116px] rounded-[18px] bg-muted/40 animate-pulse" />
+          <Skeleton key={`moment-loading-${index}`} className="min-h-[116px] rounded-[18px] bg-muted/40" />
         ))}
         {!loading && visible.map((m) => {
           const Icon = m.icon;
@@ -147,7 +156,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
         })}
       </div>
       {showCrisisTile && <SpiralSessionModal open={crisisOpen} onOpenChange={setCrisisOpen} />}
-    </section>
+    </motion.section>
   );
 }
 

@@ -22,6 +22,7 @@ import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkele
 import { Skeleton } from '@/components/ui/skeleton';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
+import { duration, easeSnap } from '@/lib/motion';
 
 
 
@@ -711,7 +712,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: duration.fast, ease: easeSnap }}
                 onClick={(e) => { if (done) e.stopPropagation(); }}
                 className="py-4"
               >

@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { X, ArrowRight } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { toast } from '@/hooks/use-toast';
+import { riseIn } from '@/lib/motion';
 
 // Thera Pulse — a short adaptive conversation. Answers save to
 // `pulse_responses`, then the client asks `pulse-next-step` for either a
@@ -157,7 +158,7 @@ export default function TheraPulseCard() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: 'easeOut' }}>
+    <motion.div initial={riseIn.initial} animate={riseIn.animate} transition={riseIn.transition}>
     <Card className="border-primary/30 bg-primary/[0.03]">
       <CardContent className="p-4 sm:p-5 space-y-3">
         <div className="flex items-start justify-between gap-3">

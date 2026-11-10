@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { X, BookOpen, Users, Wrench, MessageCircle, Target, ClipboardList, NotebookPen } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { useUndiscoveredFeatures, type DiscoverableFeatureKey } from '@/hooks/useUndiscoveredFeatures';
+import { riseIn } from '@/lib/motion';
 
 const SAGE = 'hsl(var(--sage))';
 const STORAGE_KEY = 'theralink:feature_nudge';
@@ -48,6 +50,7 @@ export function FeatureDiscoveryCard() {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const undiscovered = useUndiscoveredFeatures();
+  const reduceMotion = useReducedMotion();
   const [dismissed, setDismissed] = useState(false);
 
   const pick = useMemo(() => {
@@ -74,7 +77,10 @@ export function FeatureDiscoveryCard() {
   };
 
   return (
-    <section
+    <motion.section
+      initial={reduceMotion ? false : riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
       className="rounded-2xl p-5 text-foreground"
       style={{
         borderLeft: `3px solid ${SAGE}`,
@@ -114,6 +120,6 @@ export function FeatureDiscoveryCard() {
       <Button size="sm" className="mt-3" onClick={handleExplore}>
         {t(`featureDiscoveryCard.features.${pick}.cta`)}
       </Button>
-    </section>
+    </motion.section>
   );
 }

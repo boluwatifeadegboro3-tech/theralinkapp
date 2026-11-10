@@ -9,6 +9,8 @@ import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
+import { duration as motionDuration, easeCalm } from '@/lib/motion';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const FOREST = 'hsl(var(--sage))';
 const INK = 'hsl(var(--ink))';
@@ -312,7 +314,11 @@ export function QuickCheckInCard() {
   };
 
   if (checking) {
-    return <section className="rounded-2xl p-5 bg-card border border-card-border h-[92px] animate-pulse" aria-hidden />;
+    return (
+      <section className="rounded-2xl p-5 bg-card border border-card-border h-[92px]" aria-hidden>
+        <Skeleton className="h-full w-full rounded-xl" />
+      </section>
+    );
   }
 
   return (
@@ -327,7 +333,7 @@ export function QuickCheckInCard() {
           ref={cardRef as any}
           initial={false}
           exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
+          transition={{ duration: motionDuration.base, ease: easeCalm }}
           className="rounded-2xl p-5 bg-card border border-card-border overflow-hidden"
         >
       <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.eyebrow')}</p>
@@ -367,7 +373,7 @@ export function QuickCheckInCard() {
         initial={{ opacity: 0, height: 0 }}
         animate={{ opacity: 1, height: 'auto' }}
         exit={{ opacity: 0, height: 0 }}
-        transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
+        transition={{ duration: motionDuration.base, ease: easeCalm }}
         style={{ overflow: 'hidden' }}
       >
       {/* 2. Topics */}

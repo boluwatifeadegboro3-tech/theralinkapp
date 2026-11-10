@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
+import { fade } from '@/lib/motion';
 
 interface SectionHeaderProps {
   label: string;
@@ -10,8 +12,14 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ label, subtitle, showAll, onToggle, canToggle = true }: SectionHeaderProps) {
   const { t } = useTranslation('dashboard');
+  const reduceMotion = useReducedMotion();
   return (
-    <div className="mb-3 flex items-baseline justify-between gap-3">
+    <motion.div
+      initial={reduceMotion ? false : fade.initial}
+      animate={fade.animate}
+      transition={fade.transition}
+      className="mb-3 flex items-baseline justify-between gap-3"
+    >
       <div>
         <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{label}</p>
         {subtitle && <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>}
@@ -25,6 +33,6 @@ export function SectionHeader({ label, subtitle, showAll, onToggle, canToggle = 
           {showAll ? t('sectionHeader.showLess') : t('sectionHeader.all')}
         </button>
       )}
-    </div>
+    </motion.div>
   );
 }

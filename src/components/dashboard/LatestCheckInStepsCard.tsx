@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ClipboardList } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { getCompletedCheckInSteps } from '@/lib/checkin/planReturn';
+import { riseIn } from '@/lib/motion';
 
 type Step = { id: string; title: string; detail?: string; durationMin?: number | null; route?: string };
 
@@ -14,6 +16,7 @@ type Step = { id: string; title: string; detail?: string; durationMin?: number |
 export function LatestCheckInStepsCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
 
   const { data } = useQuery({
     queryKey: ['latest-checkin-steps', user?.id],
@@ -42,7 +45,12 @@ export function LatestCheckInStepsCard() {
   const open = () => navigate(`/check-in?resume=${encodeURIComponent(data.id)}`);
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-5">
+    <motion.section
+      initial={reduceMotion ? false : riseIn.initial}
+      animate={riseIn.animate}
+      transition={riseIn.transition}
+      className="rounded-2xl border border-border bg-card p-5"
+    >
       <div className="flex items-start gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10">
           <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -68,6 +76,6 @@ export function LatestCheckInStepsCard() {
       <button type="button" onClick={open} className="mt-3 text-xs font-semibold text-primary hover:underline">
         {remaining.length > 3 ? `See all ${remaining.length} steps` : 'Open these steps'}
       </button>
-    </section>
+    </motion.section>
   );
 }

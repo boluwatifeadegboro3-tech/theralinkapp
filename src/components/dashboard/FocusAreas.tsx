@@ -14,6 +14,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { slideDown } from '@/lib/motion';
 
 interface FocusAreasProps {
   userContext: UserContext;
@@ -456,9 +457,10 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
           <AnimatePresence>
             {showInsights && (
               <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
+                initial={slideDown.initial}
+                animate={slideDown.animate}
+                exit={slideDown.exit}
+                transition={slideDown.transition}
                 className="overflow-hidden"
               >
                 <div className="pt-3 space-y-3">
