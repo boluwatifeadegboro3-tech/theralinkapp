@@ -81,6 +81,7 @@
 - [x] Check-in reminder prompt and switch hidden for therapists
 - [x] Exercise sharing reachable from every client's page
 - [x] Verified: Moment close returns to the same dashboard spot; focus steps open their screen; exercise link copies
-- [ ] Therapist account f4440abd has an approved application but no therapist role, so invite links fail (blocked: needs owner decision)
+- [x] Gave approved therapist account f4440abd the therapist role; invite link lookup now loads
+- [x] Checked the saved sync branch (lovable-sync-1792237273): its skipped-step completion fix is already in the app (recovered earlier), nothing new to apply
 - [ ] Invitation → intake → therapist review and a brand-new therapist application end to end (blocked: needs a fresh client/applicant test account)
 - [ ] Real-phone speed check (blocked: needs a physical device)
