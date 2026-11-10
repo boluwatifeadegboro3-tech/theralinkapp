@@ -94,3 +94,10 @@
 - [x] Phase 4 pass: long dashes removed from English wording app-wide; quieter Saved Work and "Something new" home cards
 - [x] Phase 5 pass: therapist dashboard tiles show context, Quick Note on-brand, removed unproven "all engaged"
 - [ ] Further screen-by-screen tidy passes ( clinical toolkits, UI declutter, therapist console + listing)
+
+## 2026-11-10 Premium redesign (approved concepts)
+- [x] Landing hero: forest photo, frosted preview, forest buttons
+- [x] Client side menu in deep forest green
+- [ ] Toolkit topic cards with photos (concept)
+- [ ] Thera and Peer Circles layout (concept)
+- [ ] Phone sign-in screen with forest photo (concept)

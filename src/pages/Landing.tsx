@@ -148,7 +148,7 @@ export default function Landing() {
           <Link
             to="/auth?mode=signup"
             className={`inline-flex items-center justify-center h-9 px-5 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap ${tapScaleClass}`}
-            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)', ...tapStyle }}
+            style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
           >
             {t('nav.signUp')}
           </Link>
@@ -165,7 +165,7 @@ export default function Landing() {
           <Link
             to="/auth?mode=signup"
             className={`inline-flex items-center justify-center h-8 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap ${tapScaleClass}`}
-            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)', ...tapStyle }}
+            style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
           >
             {t('nav.signUp')}
           </Link>
