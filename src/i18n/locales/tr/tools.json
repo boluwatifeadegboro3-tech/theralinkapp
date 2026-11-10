@@ -1926,5 +1926,20 @@
         "Sadece o adımı yap. Sonra durmak da sayılır."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Yaşadığın şeye göre göz at",
+    "intro": "Nereden başlayacağını ve hangi egzersizlerin uygun olduğunu görmek için bir konu seç.",
+    "startNow": "Rehberli anla başla",
+    "alsoHelps": "Uygun egzersizler",
+    "topics": {
+      "anxiety": "Kaygı ve stres",
+      "low": "Düşük ruh hali",
+      "overthinking": "Aşırı düşünme",
+      "grounding": "Travma sonrası topraklanma",
+      "grief": "Yas ve kayıp",
+      "sleep": "Uyku",
+      "burnout": "İş tükenmişliği"
+    }
   }
 }

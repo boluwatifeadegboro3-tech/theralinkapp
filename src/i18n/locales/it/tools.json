@@ -1926,5 +1926,20 @@
         "Fai solo quel passo. Fermarsi dopo conta comunque."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Esplora in base a ciò che stai vivendo",
+    "intro": "Scegli un tema per vedere da dove iniziare e quali esercizi sono adatti.",
+    "startNow": "Inizia con il momento guidato",
+    "alsoHelps": "Esercizi adatti",
+    "topics": {
+      "anxiety": "Ansia e stress",
+      "low": "Umore basso",
+      "overthinking": "Rimuginio",
+      "grounding": "Radicamento dopo un trauma",
+      "grief": "Lutto e perdita",
+      "sleep": "Sonno",
+      "burnout": "Burnout lavorativo"
+    }
   }
 }

@@ -1926,5 +1926,20 @@
         "Mach nur diesen Schritt. Danach aufzuhören zählt trotzdem."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Nach dem stöbern, was du gerade erlebst",
+    "intro": "Wähle ein Thema, um zu sehen, wo du anfangen kannst und welche Übungen passen.",
+    "startNow": "Mit dem geführten Moment beginnen",
+    "alsoHelps": "Passende Übungen",
+    "topics": {
+      "anxiety": "Angst und Stress",
+      "low": "Gedrückte Stimmung",
+      "overthinking": "Grübeln",
+      "grounding": "Erdung nach einem Trauma",
+      "grief": "Trauer und Verlust",
+      "sleep": "Schlaf",
+      "burnout": "Burnout im Job"
+    }
   }
 }

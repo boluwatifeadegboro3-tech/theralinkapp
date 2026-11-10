@@ -10,6 +10,7 @@ import { PageContainer } from '@/components/layout/PageContainer';
 import { AllToolsHub, type HubNav } from '@/components/tools/AllToolsHub';
 import { useToolIndex } from '@/components/tools/useToolSections';
 import { SkillsPanel } from '@/components/toolkit/SkillsPanel';
+import { TopicShelves } from '@/components/toolkit/TopicShelves';
 import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
 import { useSkillPractice } from '@/hooks/useSkillPractice';
 import { useAuth } from '@/lib/auth';
@@ -136,6 +137,17 @@ export default function Toolkit() {
                 setParams(next, { replace: true });
               }}
             />
+
+            {view === 'exercises' && (
+              <TopicShelves
+                onOpenTool={(id) => {
+                  const next = new URLSearchParams(params);
+                  next.delete('view');
+                  next.set('tool', id);
+                  setParams(next, { replace: true });
+                }}
+              />
+            )}
 
             <div
               className="mt-8 grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1"

@@ -1926,5 +1926,20 @@
         "Do just that step. Stopping after it still counts."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Browse by what you're going through",
+    "intro": "Pick a topic to see where to start and which exercises fit it.",
+    "startNow": "Start with the guided moment",
+    "alsoHelps": "Exercises that fit",
+    "topics": {
+      "anxiety": "Anxiety and stress",
+      "low": "Low mood",
+      "overthinking": "Overthinking",
+      "grounding": "Grounding after trauma",
+      "grief": "Grief and loss",
+      "sleep": "Sleep",
+      "burnout": "Work burnout"
+    }
   }
 }

@@ -1926,5 +1926,20 @@
         "Zrób tylko ten krok. Przerwa po nim też się liczy."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Przeglądaj według tego, przez co przechodzisz",
+    "intro": "Wybierz temat, aby zobaczyć, od czego zacząć i które ćwiczenia pasują.",
+    "startNow": "Zacznij od prowadzonego momentu",
+    "alsoHelps": "Pasujące ćwiczenia",
+    "topics": {
+      "anxiety": "Lęk i stres",
+      "low": "Obniżony nastrój",
+      "overthinking": "Nadmierne myślenie",
+      "grounding": "Uziemienie po traumie",
+      "grief": "Żałoba i strata",
+      "sleep": "Sen",
+      "burnout": "Wypalenie zawodowe"
+    }
   }
 }

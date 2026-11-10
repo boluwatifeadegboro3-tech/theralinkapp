@@ -1926,5 +1926,20 @@
         "Lakukan langkah itu saja. Berhenti setelahnya tetap dihitung."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Jelajahi sesuai yang sedang kamu alami",
+    "intro": "Pilih topik untuk melihat dari mana memulai dan latihan mana yang cocok.",
+    "startNow": "Mulai dengan momen terpandu",
+    "alsoHelps": "Latihan yang cocok",
+    "topics": {
+      "anxiety": "Cemas dan stres",
+      "low": "Suasana hati rendah",
+      "overthinking": "Overthinking",
+      "grounding": "Grounding setelah trauma",
+      "grief": "Duka dan kehilangan",
+      "sleep": "Tidur",
+      "burnout": "Kelelahan kerja"
+    }
   }
 }

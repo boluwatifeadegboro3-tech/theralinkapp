@@ -1926,5 +1926,20 @@
         "Faites seulement cette étape. S'arrêter ensuite compte quand même."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Parcourir selon ce que vous vivez",
+    "intro": "Choisissez un thème pour savoir par où commencer et quels exercices conviennent.",
+    "startNow": "Commencer par le moment guidé",
+    "alsoHelps": "Exercices adaptés",
+    "topics": {
+      "anxiety": "Anxiété et stress",
+      "low": "Humeur basse",
+      "overthinking": "Ruminations",
+      "grounding": "Ancrage après un traumatisme",
+      "grief": "Deuil et perte",
+      "sleep": "Sommeil",
+      "burnout": "Épuisement professionnel"
+    }
   }
 }

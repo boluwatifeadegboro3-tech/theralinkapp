@@ -1926,5 +1926,20 @@
         "Doe alleen die stap. Daarna stoppen telt ook."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Bladeren op wat je doormaakt",
+    "intro": "Kies een onderwerp om te zien waar je begint en welke oefeningen passen.",
+    "startNow": "Begin met het begeleide moment",
+    "alsoHelps": "Passende oefeningen",
+    "topics": {
+      "anxiety": "Angst en stress",
+      "low": "Sombere stemming",
+      "overthinking": "Piekeren",
+      "grounding": "Gronden na trauma",
+      "grief": "Rouw en verlies",
+      "sleep": "Slaap",
+      "burnout": "Burn-out door werk"
+    }
   }
 }

@@ -1926,5 +1926,20 @@
         "只做这一步。做完就停也算数。"
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "按你正在经历的浏览",
+    "intro": "选择一个主题，看看从哪里开始、哪些练习合适。",
+    "startNow": "从引导时刻开始",
+    "alsoHelps": "合适的练习",
+    "topics": {
+      "anxiety": "焦虑与压力",
+      "low": "情绪低落",
+      "overthinking": "想太多",
+      "grounding": "创伤后的稳定练习",
+      "grief": "悲伤与失去",
+      "sleep": "睡眠",
+      "burnout": "工作倦怠"
+    }
   }
 }

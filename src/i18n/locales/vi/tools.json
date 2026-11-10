@@ -1926,5 +1926,20 @@
         "Chỉ làm bước đó. Dừng sau đó vẫn được tính."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Xem theo điều bạn đang trải qua",
+    "intro": "Chọn một chủ đề để biết nên bắt đầu từ đâu và bài tập nào phù hợp.",
+    "startNow": "Bắt đầu với khoảnh khắc có hướng dẫn",
+    "alsoHelps": "Bài tập phù hợp",
+    "topics": {
+      "anxiety": "Lo âu và căng thẳng",
+      "low": "Tâm trạng chán nản",
+      "overthinking": "Suy nghĩ quá nhiều",
+      "grounding": "Neo giữ sau sang chấn",
+      "grief": "Đau buồn và mất mát",
+      "sleep": "Giấc ngủ",
+      "burnout": "Kiệt sức vì công việc"
+    }
   }
 }

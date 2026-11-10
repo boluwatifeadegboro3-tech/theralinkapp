@@ -1926,5 +1926,20 @@
         "Haz solo ese paso. Parar después también cuenta."
       ]
     }
+  },
+  "toolkitTopics": {
+    "heading": "Explora según lo que estás viviendo",
+    "intro": "Elige un tema para ver por dónde empezar y qué ejercicios encajan.",
+    "startNow": "Empieza con el momento guiado",
+    "alsoHelps": "Ejercicios que encajan",
+    "topics": {
+      "anxiety": "Ansiedad y estrés",
+      "low": "Ánimo bajo",
+      "overthinking": "Pensar demasiado",
+      "grounding": "Anclaje tras un trauma",
+      "grief": "Duelo y pérdida",
+      "sleep": "Sueño",
+      "burnout": "Agotamiento laboral"
+    }
   }
 }
