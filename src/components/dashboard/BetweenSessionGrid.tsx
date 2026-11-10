@@ -1,9 +1,20 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Wind, MessageCircle, Wrench, Search, Users, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
+import { Wind, Users, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
 import { riseIn } from '@/lib/motion';
 
+// Dashboard-specific shortcuts only — things that earn a second entry point
+// beyond the one already one tap away in ClientSidebar's "Quick access"
+// (Toolkit, Library, Find support, Thera AI, Focus areas, Journal). `toolkit`,
+// `thera`, `find-therapist` and `library` tiles were removed from here: they
+// duplicated the sidebar exactly (same destinations — `/thera` and
+// `/support-chat` render the same SupportChat page, and `/therapists` and
+// the sidebar's `/find-support` both render the same therapist-discovery
+// experience) with no dashboard-native behaviour of their own. `journal` and
+// `circles` stay even though sidebar/other pages also reach some of those
+// destinations: journal starts a dashboard-native quick entry, and circles
+// has no one-tap sidebar equivalent at all.
 const TILES = [
   {
     id: 'check-in',
@@ -36,29 +47,9 @@ const TILES = [
     to: '/tools/cold-reset',
   },
   {
-    id: 'thera',
-    icon: MessageCircle,
-    to: '/support-chat',
-  },
-  {
-    id: 'toolkit',
-    icon: Wrench,
-    to: '/toolkit',
-  },
-  {
-    id: 'find-therapist',
-    icon: Search,
-    to: '/therapists',
-  },
-  {
     id: 'circles',
     icon: Users,
     to: '/circles',
-  },
-  {
-    id: 'library',
-    icon: Layers,
-    to: '/library',
   },
 ];
 
@@ -85,15 +76,7 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
             <Link
               key={t2.id}
               to={t2.to}
-              data-tour={
-                t2.id === 'toolkit'
-                  ? 'toolkit'
-                  : t2.id === 'journal'
-                  ? 'nav-journal'
-                  : t2.id === 'thera'
-                  ? 'nav-thera'
-                  : undefined
-              }
+              data-tour={t2.id === 'journal' ? 'nav-journal' : undefined}
               className="group relative rounded-[18px] bg-card border border-card-border p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift overflow-hidden"
             >
               {/* Top edge accent on hover */}
