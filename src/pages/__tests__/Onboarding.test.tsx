@@ -55,12 +55,14 @@ describe("Onboarding Page", () => {
     await screen.findByRole("button", { name: "Not yet" });
   };
 
-  it("starts by asking for a first name, with the not-a-crisis-service note", () => {
+  it("starts by asking for a first name, with a tappable crisis-help note", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
     expect(screen.getByText("Step 1 of 7")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("e.g. Alex")).toBeInTheDocument();
-    expect(screen.getByText(/not a crisis service/i)).toBeInTheDocument();
+    expect(screen.getByText(/emotional support/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "112" })).toHaveAttribute("href", "tel:112");
+    expect(screen.getByRole("link", { name: "crisis support" })).toHaveAttribute("href", "/get-help");
   });
 
   it("keeps Continue disabled until a first name is entered", () => {
