@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { riseIn } from '@/lib/motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -62,6 +64,7 @@ export function TherapistWorkspace({
   const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
+  const reduceMotion = useReducedMotion();
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
   const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
   const [selectedTCId, setSelectedTCId] = useState<string>(activeClients[0]?.therapistClientId || '');
@@ -349,6 +352,18 @@ export function TherapistWorkspace({
       </div>
 
 
+      {/* Tab content swap. Kept as the same conditional blocks each tab already
+          used (not switched to a mount-preserving pattern — see TherapistWorkspace
+          notes) — this just wraps the swap in the shared fade/rise transition. */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={reduceMotion ? false : riseIn.initial}
+          animate={riseIn.animate}
+          exit={reduceMotion ? undefined : riseIn.exit}
+          transition={reduceMotion ? { duration: 0 } : riseIn.transition}
+          className="space-y-6"
+        >
       {/* Session Prep */}
       {activeTab === 'prep' && selectedClientId && (
         <SessionPrepTab
@@ -551,7 +566,8 @@ export function TherapistWorkspace({
           </Card>
         )
       )}
-
+        </motion.div>
+      </AnimatePresence>
 
       {/* Schedule modal */}
       {selectedTCId && selectedClient && (

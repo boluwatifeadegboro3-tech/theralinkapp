@@ -1,8 +1,46 @@
 import { useMemo } from 'react';
 import { TrendingUp, Activity, Calendar, Target } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/lib/utils';
+import { duration, easeCalm } from '@/lib/motion';
+
+/**
+ * Motion-driven replacement for the shared `Progress` primitive's CSS-only
+ * `transition-all` fill, so the engagement score bars animate with the same
+ * duration/easing tokens as the rest of the platform instead of a raw CSS
+ * transition. Keeps the same `role="progressbar"` semantics.
+ */
+function MotionProgressBar({
+  value,
+  className,
+  ariaLabel,
+}: {
+  value: number;
+  className?: string;
+  ariaLabel: string;
+}) {
+  const reduceMotion = useReducedMotion();
+  const clamped = Math.min(100, Math.max(0, value));
+  return (
+    <div
+      role="progressbar"
+      aria-valuenow={Math.round(clamped)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={ariaLabel}
+      className={cn('relative h-2 w-full overflow-hidden rounded-full bg-muted', className)}
+    >
+      <motion.div
+        className="h-full bg-primary"
+        initial={false}
+        animate={{ width: `${clamped}%` }}
+        transition={reduceMotion ? { duration: 0 } : { duration: duration.slow, ease: easeCalm }}
+      />
+    </div>
+  );
+}
 
 interface ClientEngagementScoreProps {
   checkInCount: number;
@@ -63,10 +101,10 @@ export const ClientEngagementScore = ({
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="relative pt-1">
-          <Progress
+          <MotionProgressBar
             value={metrics.total}
             className="h-3"
-            aria-label={t('engagement.scoreTitle', 'Engagement Score')}
+            ariaLabel={t('engagement.scoreTitle', 'Engagement Score')}
           />
         </div>
 
@@ -79,7 +117,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.checkIn)}>{metrics.checkIn}%</span>
             </div>
-            <Progress value={metrics.checkIn} className="h-1.5" aria-label={t('engagement.checkIns', 'Check-ins')} />
+            <MotionProgressBar value={metrics.checkIn} className="h-1.5" ariaLabel={t('engagement.checkIns', 'Check-ins')} />
           </div>
 
           <div className="space-y-1">
@@ -90,7 +128,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.assignment)}>{metrics.assignment}%</span>
             </div>
-            <Progress value={metrics.assignment} className="h-1.5" aria-label={t('engagement.assignments', 'Assignments')} />
+            <MotionProgressBar value={metrics.assignment} className="h-1.5" ariaLabel={t('engagement.assignments', 'Assignments')} />
           </div>
 
           <div className="space-y-1">
@@ -101,7 +139,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.module)}>{metrics.module}%</span>
             </div>
-            <Progress value={metrics.module} className="h-1.5" aria-label={t('engagement.modules', 'Modules')} />
+            <MotionProgressBar value={metrics.module} className="h-1.5" ariaLabel={t('engagement.modules', 'Modules')} />
           </div>
 
           <div className="space-y-1">
@@ -112,7 +150,7 @@ export const ClientEngagementScore = ({
               </span>
               <span className={getScoreColor(metrics.activity)}>{metrics.activity}%</span>
             </div>
-            <Progress value={metrics.activity} className="h-1.5" aria-label={t('engagement.activity', 'Activity')} />
+            <MotionProgressBar value={metrics.activity} className="h-1.5" ariaLabel={t('engagement.activity', 'Activity')} />
           </div>
         </div>
       </CardContent>

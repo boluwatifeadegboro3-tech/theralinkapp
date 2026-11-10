@@ -14,6 +14,7 @@ import { CredentialReverificationBanner } from '../CredentialReverificationBanne
 import { therapistFullName } from '@/lib/therapistName';
 import { Link } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -67,6 +68,10 @@ export function HomeView({
   const [checkInsToday, setCheckInsToday] = useState(0);
   const [pendingRequests, setPendingRequests] = useState(0);
   const [moodAvg, setMoodAvg] = useState<{ current: number | null; prev: number | null }>({ current: null, prev: null });
+  // Tracks the check-ins/mood aggregate fetch below, independently of
+  // loadingSessions, so the stat tiles can show a skeleton for exactly as
+  // long as the values they display are still in flight.
+  const [loadingStats, setLoadingStats] = useState(true);
 
   // Quick note state
   const [noteClientId, setNoteClientId] = useState('');
@@ -122,11 +127,18 @@ export function HomeView({
 
   // Aggregate check ins today + mood-week-over-week
   useEffect(() => {
-    if (!user || activeClients.length === 0) return;
+    if (!user || activeClients.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- no clients to aggregate for, so there's nothing pending; clears the initial skeleton instead of leaving it on forever
+      setLoadingStats(false);
+      return;
+    }
     let cancelled = false;
     (async () => {
       const internalIds = activeClients.filter(c => !c.is_external && c.client_user_id).map(c => c.client_user_id!);
-      if (internalIds.length === 0) return;
+      if (internalIds.length === 0) {
+        if (!cancelled) setLoadingStats(false);
+        return;
+      }
 
       const todayStart = startOfDay(new Date());
       const sevenAgo = subDays(new Date(), 7);
@@ -159,6 +171,7 @@ export function HomeView({
       const avg = (arr: number[]) => arr.length ? +(arr.reduce((s, n) => s + n, 0) / arr.length).toFixed(1) : null;
       setCheckInsToday(todayCount);
       setMoodAvg({ current: avg(moodsCurrent), prev: avg(moodsPrev) });
+      setLoadingStats(false);
     })();
     return () => { cancelled = true; };
   }, [user, activeClients]);
@@ -333,22 +346,42 @@ export function HomeView({
         </p>
       </section>
 
-      {/* Stats: one compact row, number over a short label */}
-      <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border border-card-border">
-        {stats.map((s) => (
-          <div key={s.label} className="px-2 py-3 text-center min-w-0" title={s.sub}>
-            <p className="font-display text-[22px] font-light leading-none text-foreground tabular-nums">
-              {s.value}
-            </p>
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-2 font-medium leading-tight">
-              {s.label}
-            </p>
-          </div>
-        ))}
-      </div>
+      {/* Stats: one compact row, number over a short label. Values depend on
+          both the today's-sessions fetch and the check-ins/mood aggregate
+          fetch below, so skeleton tiles cover the window where either is
+          still in flight rather than briefly showing 0/— before the real
+          numbers land. */}
+      {(loadingSessions || loadingStats) ? (
+        <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border border-card-border">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="px-2 py-3 text-center min-w-0 space-y-2">
+              <Skeleton className="h-[22px] w-8 mx-auto" />
+              <Skeleton className="h-[10px] w-12 mx-auto" />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border border-card-border">
+          {stats.map((s) => (
+            <div key={s.label} className="px-2 py-3 text-center min-w-0" title={s.sub}>
+              <p className="font-display text-[22px] font-light leading-none text-foreground tabular-nums">
+                {s.value}
+              </p>
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mt-2 font-medium leading-tight">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
-      {/* Imminent session prep. auto-surfaces within 15 min of next session */}
-      {imminent && (
+      {/* Imminent session prep. auto-surfaces within 15 min of next session.
+          Whether this banner shows at all depends on todaySessions, so a
+          skeleton holds its place while that's still loading instead of the
+          banner silently popping in afterwards. */}
+      {loadingSessions ? (
+        <Skeleton className="h-[84px] rounded-[20px]" />
+      ) : imminent && (
         <section
           className="rounded-[20px] p-5 border flex items-center gap-4"
           style={{ background: 'linear-gradient(135deg, #fff8e6 0%, #f0ece0 100%)', borderColor: 'hsl(var(--gold) / 0.35)' }}
@@ -387,7 +420,7 @@ export function HomeView({
       <section>
         <p className="eyebrow mb-3">{t('homeView.todaysSessions')}</p>
         {loadingSessions ? (
-          <div className="rounded-[18px] bg-card border border-card-border h-20 animate-pulse" />
+          <Skeleton className="rounded-[18px] h-20" />
         ) : todaySessions.length === 0 ? (
           <div className="rounded-[18px] bg-card border border-card-border p-5 text-center">
             <p className="text-sm text-muted-foreground">{t('homeView.noSessionsToday')}</p>
