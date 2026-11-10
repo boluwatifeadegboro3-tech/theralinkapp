@@ -89,6 +89,11 @@
             "title": "Opposite action",
             "description": "Plan one small step against an unhelpful urge",
             "time": "4 min"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "Values compass",
             "description": "Check today against what matters and pick one step",
             "time": "5 min"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

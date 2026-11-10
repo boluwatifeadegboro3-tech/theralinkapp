@@ -89,6 +89,11 @@
             "title": "การกระทำสวนทาง",
             "description": "วางแผนก้าวเล็ก ๆ หนึ่งก้าวเพื่อต้านแรงกระตุ้นที่ไม่ช่วยอะไร",
             "time": "4 นาที"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "เข็มทิศคุณค่า",
             "description": "เทียบวันนี้กับสิ่งที่สำคัญ แล้วเลือกหนึ่งก้าว",
             "time": "5 นาที"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

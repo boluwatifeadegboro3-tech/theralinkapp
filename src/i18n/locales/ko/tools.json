@@ -89,6 +89,11 @@
             "title": "반대 행동",
             "description": "도움이 안 되는 충동에 맞서는 작은 한 걸음을 계획합니다",
             "time": "4분"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "가치관 나침반",
             "description": "오늘을 중요한 것과 비교해보고 한 걸음을 선택합니다",
             "time": "5분"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

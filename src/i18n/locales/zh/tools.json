@@ -89,6 +89,11 @@
             "title": "反向行动",
             "description": "针对一个没有帮助的冲动，计划一个小步骤来对抗它",
             "time": "4 分钟"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "价值观指南针",
             "description": "对照今天与真正重要的事情，选出一个步骤",
             "time": "5 分钟"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

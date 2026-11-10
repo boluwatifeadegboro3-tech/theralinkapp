@@ -89,6 +89,11 @@
             "title": "Hành động đối lập",
             "description": "Lên kế hoạch cho một bước nhỏ chống lại một thôi thúc không có ích",
             "time": "4 phút"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "La bàn giá trị",
             "description": "Đối chiếu hôm nay với những điều quan trọng với bạn và chọn một bước đi",
             "time": "5 phút"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

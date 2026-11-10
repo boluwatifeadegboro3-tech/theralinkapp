@@ -89,6 +89,11 @@
             "title": "Ters eylem",
             "description": "İşe yaramayan bir dürtüye karşı küçük bir adım planla",
             "time": "4 dk"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "Değerler pusulası",
             "description": "Bugünü önemli olanla karşılaştır ve bir adım seç",
             "time": "5 dk"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

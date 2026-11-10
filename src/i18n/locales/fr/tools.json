@@ -89,6 +89,11 @@
             "title": "Action opposée",
             "description": "Planifiez un petit pas contre une impulsion inutile",
             "time": "4 min"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "Boussole des valeurs",
             "description": "Comparez votre journée à ce qui compte et choisissez un pas",
             "time": "5 min"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

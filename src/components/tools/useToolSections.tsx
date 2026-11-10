@@ -17,7 +17,7 @@ import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
 import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
 import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
-import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu } from './new-exercises';
+import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
 
@@ -75,6 +75,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'safe-place', component: <SafePlaceVisualization /> },
       { id: 'self-soothing', component: <SelfSoothingKit /> },
       { id: 'opposite-action', component: <OppositeActionPlanner /> },
+      { id: 'vagus-reset', component: <VagusNerveReset /> },
     ],
   },
   {
@@ -108,6 +109,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'habit-tracker', component: <HabitTracker /> },
       { id: 'micro-goals', component: <MicroTaskGoals /> },
       { id: 'values-compass', component: <ValuesCompass /> },
+      { id: 'task-deescalator', component: <TaskDeescalator /> },
     ],
   },
   {
@@ -190,7 +192,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     emoji: '😮‍💨',
     toolIds: [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
-      'safe-place', 'self-soothing', 'opposite-action', 'anxiety-cycle', 'window-of-tolerance',
+      'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
     ],
   },
   {
@@ -204,7 +206,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
   {
     id: 'running-empty',
     emoji: '🔋',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator'],
   },
   {
     id: 'new-habit',

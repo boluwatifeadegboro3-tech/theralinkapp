@@ -89,6 +89,11 @@
             "title": "الفعل المعاكس",
             "description": "خطّط لخطوة صغيرة ضد دافع غير مفيد",
             "time": "4 دقائق"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "بوصلة القيم",
             "description": "قارن يومك الحالي بما يهمّك واختر خطوة واحدة",
             "time": "5 دقائق"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

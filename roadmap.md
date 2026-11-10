@@ -67,3 +67,5 @@
 - [ ] Check-in and Moments visual pass (left as is: their layout was tuned to stop screen shaking)
 - [x] Fix therapist console endless loading for approved therapists missing the role; Workspace, Requests, Clients and phone More checked
 - [ ] Verify invitations and intake journeys where account access allows
+- [ ] Ad campaign: confirm audience, platform and budget with user
+- [ ] Translate Body reset / Getting unstuck exercise steps

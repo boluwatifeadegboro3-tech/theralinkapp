@@ -89,6 +89,11 @@
             "title": "Противоположное действие",
             "description": "Спланируйте один небольшой шаг против бесполезного порыва",
             "time": "4 мин"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "Компас ценностей",
             "description": "Сравните сегодняшний день с тем, что важно, и выберите один шаг",
             "time": "5 мин"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

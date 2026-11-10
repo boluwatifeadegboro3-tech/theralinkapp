@@ -89,6 +89,11 @@
             "title": "विपरीत कार्रवाई",
             "description": "किसी बेकार आवेग के विरुद्ध एक छोटा कदम तय करें",
             "time": "4 मिनट"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "मूल्यों की कम्पास",
             "description": "आज की तुलना उससे करें जो मायने रखता है, और एक कदम चुनें",
             "time": "5 मिनट"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },

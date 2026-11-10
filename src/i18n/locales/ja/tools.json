@@ -89,6 +89,11 @@
             "title": "反対行動",
             "description": "役に立たない衝動に逆らう小さな一歩を計画します",
             "time": "4分"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
           }
         }
       },
@@ -185,6 +190,11 @@
             "title": "価値観のコンパス",
             "description": "今日を大切なことと照らし合わせ、一歩を選びます",
             "time": "5分"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
           }
         }
       },
