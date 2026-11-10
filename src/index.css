@@ -406,6 +406,14 @@
    * Cooler neutral surfaces, tighter radii, hairline borders, sans
    * headings and tabular numbers — precise and professional, while
    * the client experience keeps the warm cream + serif sanctuary.
+   *
+   * INTENTIONAL SCOPED EXCEPTION — not accidental fragmentation.
+   * `.theme-clinical` has exactly one consumer, TherapistLayout.tsx,
+   * and its sans-serif/weight-500 heading treatment is a deliberate
+   * per-surface departure from the client-facing app's serif/lighter
+   * headings, not a token-system inconsistency. This has already
+   * been raised and re-verified as intentional more than once — do
+   * not "unify" it into the default heading styles.
    * ------------------------------------------------------------- */
   .theme-clinical {
     --background: 40 14% 97%;
@@ -446,20 +454,6 @@
 
 @layer utilities {
   /* Typography conventions */
-  .h-display {
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(2.5rem, 5vw, 3.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-  }
-  .h-section {
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(1.875rem, 3.5vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
   .h-italic-gold {
     font-family: var(--font-display);
     font-style: italic;
@@ -657,6 +651,14 @@
 
 /* ============================================================
    LANDING THEME — re-exports global tokens, adds gold radial wash
+
+   INTENTIONAL SCOPED EXCEPTION — not accidental fragmentation.
+   `.landing-theme` has exactly one consumer, Landing.tsx, and its
+   `--ll-*` custom properties are a deliberate editorial palette
+   built intentionally for the public landing page's own visual
+   identity, distinct from the rest of the app's tokens. This has
+   already been raised and re-verified as intentional more than
+   once — do not fold it into the shared token set.
    ============================================================ */
 
 /* Smooth in-page scrolling for the landing nav's #section anchors, scoped to
