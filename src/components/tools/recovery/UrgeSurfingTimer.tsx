@@ -1,6 +1,6 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useRef } from 'react';
-import { Waves, Play, Pause, CheckCircle2, RotateCcw } from 'lucide-react';
+import { Waves, Play, Pause, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { CompletionCheck } from '@/components/CompletionCheck';
 
 type Phase = 'setup' | 'surfing' | 'post-rate' | 'saved';
 
@@ -161,7 +162,7 @@ export function UrgeSurfingTimer() {
     return (
       <Card>
         <CardContent className="p-8 text-center space-y-4">
-          <CheckCircle2 className="h-12 w-12 text-green-500 mx-auto" />
+          <CompletionCheck size={48} className="mx-auto text-green-500" label={t('urgeSurfingTimer.surfedTheWave', 'You surfed the wave.')} />
           <h3 className="text-lg font-semibold">{t('urgeSurfingTimer.surfedTheWave', 'You surfed the wave.')}</h3>
           {reduction > 0 ? (
             <p className="text-muted-foreground">

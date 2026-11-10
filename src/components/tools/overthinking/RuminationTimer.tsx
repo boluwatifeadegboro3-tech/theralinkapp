@@ -1,7 +1,8 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Timer, Play, Pause, StopCircle, RotateCcw, CheckCircle } from 'lucide-react';
+import { Timer, Play, Pause, StopCircle, RotateCcw } from 'lucide-react';
+import { CompletionCheck } from '@/components/CompletionCheck';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -116,7 +117,7 @@ export function RuminationTimer() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <CheckCircle className="w-5 h-5 text-green-500" />
+            <CompletionCheck size={20} className="text-green-500" />
             Worry Time Complete
           </CardTitle>
         </CardHeader>
