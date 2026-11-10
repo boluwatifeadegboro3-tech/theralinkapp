@@ -1344,7 +1344,7 @@
       },
       "toolkit": {
         "title": "O kit de ferramentas",
-        "body": "Exercícios práticos agrupados pelo propósito: aterramento, questionar pensamentos, TIPP, reinício com frio, sono, tempo de preocupação, autocompaixão e mais. Cada um te guia passo a passo.",
+        "body": "Diferente dos Momentos: aqui você escolhe um exercício por habilidade ou técnica — aterramento, questionar pensamentos, respiração e mais. Descreva o que você precisa, e ele encontra o certo.",
         "actionLabel": "Abrir o kit de ferramentas"
       },
       "progress": {
@@ -1363,8 +1363,8 @@
         "actionLabel": "Mostrar"
       },
       "rightNow": {
-        "title": "Agora mesmo",
-        "body": "Ferramentas para este exato momento — respiração, aterramento e formas rápidas de se estabilizar, direto no seu painel.",
+        "title": "Momentos",
+        "body": "Momentos são breves percursos guiados para um sentimento ou situação específicos, direto no seu painel — respiração, aterramento e mais.",
         "actionLabel": "Mostre-me"
       },
       "savedWork": {
@@ -2693,8 +2693,8 @@
   "dashboardPage": {
     "spiraling": "Em espiral?",
     "dailyReflection": "Reflexão diária",
-    "rightNow": "Agora",
-    "rightNowSubtitle": "Tudo bem só tocar.",
+    "rightNow": "Momentos",
+    "rightNowSubtitle": "Um breve percurso guiado para exatamente o que você sente agora — diferente dos exercícios do kit de ferramentas, que você escolhe por habilidade.",
     "today": "Hoje",
     "yourSupport": "Seu apoio",
     "explore": "Explorar",

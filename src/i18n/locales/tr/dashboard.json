@@ -1343,7 +1343,7 @@
       },
       "toolkit": {
         "title": "Araç seti",
-        "body": "Amaçlarına göre gruplandırılmış pratik alıştırmalar: topraklama, düşünceleri sorgulama, TIPP, soğuk sıfırlama, uyku, endişe zamanı, öz-şefkat ve daha fazlası. Her biri sizi adım adım yönlendirir.",
+        "body": "Anlar'dan farklı olarak: burada bir alıştırmayı beceriye veya tekniğe göre seçersin — topraklama, düşünceleri sorgulama, nefes ve daha fazlası. Neye ihtiyacın olduğunu anlat, sana uygun olanı bulsun.",
         "actionLabel": "Araç setini aç"
       },
       "progress": {
@@ -1362,8 +1362,8 @@
         "actionLabel": "Bana göster"
       },
       "rightNow": {
-        "title": "Şu anda",
-        "body": "Tam bu an için araçlar — nefes, topraklama ve kendini sakinleştirmenin hızlı yolları, doğrudan panelinde.",
+        "title": "Anlar",
+        "body": "Anlar, belirli bir duygu veya durum için kısa, yönlendirilmiş akışlardır — doğrudan panelinde: nefes, topraklama ve daha fazlası.",
         "actionLabel": "Göster bana"
       },
       "savedWork": {
@@ -2692,8 +2692,8 @@
   "dashboardPage": {
     "spiraling": "Sarmal mı yaşıyorsun?",
     "dailyReflection": "Günlük yansıma",
-    "rightNow": "Şu anda",
-    "rightNowSubtitle": "Sadece dokunman yeterli.",
+    "rightNow": "Anlar",
+    "rightNowSubtitle": "Şu an tam olarak hissettiğin şey için kısa, yönlendirilmiş bir akış — beceriye göre seçtiğin Araç seti alıştırmalarından farklı.",
     "today": "Bugün",
     "yourSupport": "Desteğin",
     "explore": "Keşfet",

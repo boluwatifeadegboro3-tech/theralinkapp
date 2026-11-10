@@ -1344,7 +1344,7 @@
       },
       "toolkit": {
         "title": "Das Werkzeugset",
-        "body": "Praktische Übungen, gruppiert nach Zweck: Erdung, Gedanken hinterfragen, TIPP, Cold Reset, Schlaf, Sorgenzeit, Selbstmitgefühl und mehr. Jede führt dich Schritt für Schritt.",
+        "body": "Anders als Momente: Hier wählst du eine Übung nach Fähigkeit oder Technik — Erdung, Gedanken hinterfragen, Atmung und mehr. Beschreibe, was du brauchst, und es findet die richtige.",
         "actionLabel": "Werkzeugset öffnen"
       },
       "progress": {
@@ -1363,8 +1363,8 @@
         "actionLabel": "Zeig es mir"
       },
       "rightNow": {
-        "title": "Gerade jetzt",
-        "body": "Werkzeuge für genau diesen Moment — Atmung, Erdung und schnelle Wege, dich zu beruhigen, direkt auf deinem Dashboard.",
+        "title": "Momente",
+        "body": "Momente sind kurze geführte Abläufe für ein bestimmtes Gefühl oder eine bestimmte Situation, direkt auf deinem Dashboard — Atmung, Erdung und mehr.",
         "actionLabel": "Zeig es mir"
       },
       "savedWork": {
@@ -2693,8 +2693,8 @@
   "dashboardPage": {
     "spiraling": "In einer Abwärtsspirale?",
     "dailyReflection": "Tägliche Reflexion",
-    "rightNow": "Gerade jetzt",
-    "rightNowSubtitle": "Es ist okay, einfach nur zu tippen.",
+    "rightNow": "Momente",
+    "rightNowSubtitle": "Ein kurzer geführter Ablauf für genau das, was du jetzt fühlst — anders als die Übungen im Werkzeugset, die du nach Fähigkeit auswählst.",
     "today": "Heute",
     "yourSupport": "Deine Unterstützung",
     "explore": "Entdecken",

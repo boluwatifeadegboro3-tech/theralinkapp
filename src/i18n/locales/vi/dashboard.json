@@ -1341,7 +1341,7 @@
       },
       "toolkit": {
         "title": "Bộ công cụ của bạn",
-        "body": "Các bài tập ngắn cho một khoảnh khắc khó khăn, và các kỹ năng bạn có thể luyện tập lại. Mô tả điều bạn cần và nó sẽ tìm cái phù hợp nhất.",
+        "body": "Khác với Khoảnh khắc: ở đây bạn chọn bài tập theo kỹ năng hoặc kỹ thuật — tiếp đất, thử thách suy nghĩ, hít thở, và hơn thế nữa. Hãy mô tả điều bạn cần, hệ thống sẽ tìm bài tập phù hợp.",
         "actionLabel": "Mở bộ công cụ"
       },
       "progress": {
@@ -1360,8 +1360,8 @@
         "actionLabel": "Cho tôi xem"
       },
       "rightNow": {
-        "title": "Ngay lúc này",
-        "body": "Công cụ cho chính khoảnh khắc này — hít thở, tiếp đất, và những cách nhanh chóng để ổn định bản thân, ngay trên bảng điều khiển của bạn.",
+        "title": "Khoảnh khắc",
+        "body": "Khoảnh khắc là những luồng hướng dẫn ngắn cho một cảm xúc hoặc tình huống cụ thể, ngay trên bảng điều khiển của bạn — hít thở, tiếp đất, và hơn thế nữa.",
         "actionLabel": "Cho tôi xem"
       },
       "savedWork": {
@@ -2690,8 +2690,8 @@
   "dashboardPage": {
     "spiraling": "Đang trong vòng xoáy?",
     "dailyReflection": "Suy ngẫm hàng ngày",
-    "rightNow": "Ngay bây giờ",
-    "rightNowSubtitle": "Chỉ cần chạm vào cũng được.",
+    "rightNow": "Khoảnh khắc",
+    "rightNowSubtitle": "Một luồng hướng dẫn ngắn cho đúng cảm giác của bạn ngay bây giờ — khác với các bài tập trong bộ công cụ mà bạn chọn theo kỹ năng.",
     "today": "Hôm nay",
     "yourSupport": "Hỗ trợ của bạn",
     "explore": "Khám phá",

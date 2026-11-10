@@ -1343,7 +1343,7 @@
       },
       "toolkit": {
         "title": "La boîte à outils",
-        "body": "Des exercices pratiques regroupés selon leur usage : ancrage, remise en question des pensées, TIPP, réinitialisation par le froid, sommeil, temps d'inquiétude, autocompassion et plus. Chacun vous guide étape par étape.",
+        "body": "À la différence des Moments : ici, tu choisis un exercice par compétence ou technique — ancrage, remise en question des pensées, respiration, et plus. Décris ce dont tu as besoin, et il trouvera le bon.",
         "actionLabel": "Ouvrir la boîte à outils"
       },
       "progress": {
@@ -1362,8 +1362,8 @@
         "actionLabel": "Montrez-moi"
       },
       "rightNow": {
-        "title": "Maintenant",
-        "body": "Des outils pour cet instant précis — respiration, ancrage, et des moyens rapides de te stabiliser, directement sur ton tableau de bord.",
+        "title": "Moments",
+        "body": "Les Moments sont de courts parcours guidés pour un sentiment ou une situation précise, directement sur ton tableau de bord — respiration, ancrage, et plus encore.",
         "actionLabel": "Montre-moi"
       },
       "savedWork": {
@@ -2692,8 +2692,8 @@
   "dashboardPage": {
     "spiraling": "En spirale ?",
     "dailyReflection": "Réflexion quotidienne",
-    "rightNow": "En ce moment",
-    "rightNowSubtitle": "C'est bien d'appuyer, tout simplement.",
+    "rightNow": "Moments",
+    "rightNowSubtitle": "Un court parcours guidé pour exactement ce que tu ressens maintenant — différent des exercices de la boîte à outils, que tu choisis par compétence.",
     "today": "Aujourd'hui",
     "yourSupport": "Votre soutien",
     "explore": "Explorer",

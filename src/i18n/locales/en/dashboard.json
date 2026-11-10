@@ -1668,7 +1668,7 @@
       },
       "toolkit": {
         "title": "Your toolkit",
-        "body": "Short exercises for a hard moment, and skills you can practise again. Describe what you need and it finds the right one.",
+        "body": "Different from Moments: pick an exercise by skill or technique — grounding, challenging thoughts, breathing, and more. Describe what you need and it finds the right one.",
         "actionLabel": "Open the toolkit"
       },
       "progress": {
@@ -1687,8 +1687,8 @@
         "actionLabel": "Show me"
       },
       "rightNow": {
-        "title": "Right now",
-        "body": "Tools for this exact moment — breathing, grounding, and quick ways to steady yourself, right on your dashboard.",
+        "title": "Moments",
+        "body": "Moments are short guided flows for a specific feeling or situation, right here on your dashboard — breathing, grounding, and more.",
         "actionLabel": "Show me"
       },
       "savedWork": {
@@ -2784,8 +2784,8 @@
   "dashboardPage": {
     "spiraling": "Spiraling?",
     "dailyReflection": "Daily reflection",
-    "rightNow": "Right now",
-    "rightNowSubtitle": "It's okay to just tap.",
+    "rightNow": "Moments",
+    "rightNowSubtitle": "A short guided flow for exactly how you're feeling right now — different from Toolkit's pick-by-skill exercises.",
     "today": "Today",
     "yourSupport": "Your support",
     "explore": "Explore",

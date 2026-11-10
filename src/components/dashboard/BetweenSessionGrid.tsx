@@ -1,9 +1,22 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Wind, MessageCircle, Wrench, Search, Users, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
+import { Wind, Wrench, Layers, Users, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
 import { riseIn } from '@/lib/motion';
 
+// Dashboard-specific shortcuts, plus a couple of destinations that have no
+// other one-tap path on mobile today. `thera` and `find-therapist` tiles were
+// removed from here: they duplicated ClientSidebar's "Quick access" exactly
+// (same destinations — `/thera` and `/support-chat` render the same
+// SupportChat page, and `/therapists` and the sidebar's `/find-support` both
+// render the same therapist-discovery experience), and both remain reachable
+// elsewhere on mobile (Thera via the mobile bottom nav; find-therapist via
+// Profile's own link). `toolkit` and `library` duplicate the sidebar too, but
+// unlike thera/find-therapist, ClientSidebar is desktop-only (lg and up) and
+// neither has any other mobile-reachable entry point today, so they stay
+// here rather than becoming unreachable on phones. `journal` and `circles`
+// stay for different reasons: journal starts a dashboard-native quick entry,
+// and circles has no one-tap sidebar equivalent at all.
 const TILES = [
   {
     id: 'check-in',
@@ -36,19 +49,9 @@ const TILES = [
     to: '/tools/cold-reset',
   },
   {
-    id: 'thera',
-    icon: MessageCircle,
-    to: '/support-chat',
-  },
-  {
     id: 'toolkit',
     icon: Wrench,
     to: '/toolkit',
-  },
-  {
-    id: 'find-therapist',
-    icon: Search,
-    to: '/therapists',
   },
   {
     id: 'circles',
@@ -90,8 +93,6 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
                   ? 'toolkit'
                   : t2.id === 'journal'
                   ? 'nav-journal'
-                  : t2.id === 'thera'
-                  ? 'nav-thera'
                   : undefined
               }
               className="group relative rounded-[18px] bg-card border border-card-border p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift overflow-hidden"

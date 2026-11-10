@@ -1344,7 +1344,7 @@
       },
       "toolkit": {
         "title": "工具箱",
-        "body": "按用途分类的实用练习：着陆练习、质疑想法、TIPP、冷静重置、睡眠、担忧时间、自我关怀等等。每一项都会一步步引导您完成。",
+        "body": "与瞬间不同：在这里，你按技巧或方法挑选练习——着陆练习、质疑想法、呼吸等等。描述你的需求，它会为你找到合适的练习。",
         "actionLabel": "打开工具箱"
       },
       "progress": {
@@ -1363,8 +1363,8 @@
         "actionLabel": "带我看看"
       },
       "rightNow": {
-        "title": "此刻",
-        "body": "针对当下这一刻的工具——呼吸、着陆练习，以及快速稳定自己的方法，就在你的主页上。",
+        "title": "瞬间",
+        "body": "瞬间是针对特定感受或情境的简短引导流程，就在你的主页上——呼吸、着陆练习等等。",
         "actionLabel": "带我看看"
       },
       "savedWork": {
@@ -2693,8 +2693,8 @@
   "dashboardPage": {
     "spiraling": "情绪失控了吗？",
     "dailyReflection": "每日反思",
-    "rightNow": "此刻",
-    "rightNowSubtitle": "只需轻轻一点也没关系。",
+    "rightNow": "瞬间",
+    "rightNowSubtitle": "针对你此刻确切感受的简短引导流程——与按技巧挑选的工具箱练习不同。",
     "today": "今天",
     "yourSupport": "你的支持",
     "explore": "探索",

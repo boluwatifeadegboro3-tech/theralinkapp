@@ -1343,7 +1343,7 @@
       },
       "toolkit": {
         "title": "Il toolkit",
-        "body": "Esercizi pratici raggruppati per scopo: grounding, mettere in discussione i pensieri, TIPP, cold reset, sonno, tempo per le preoccupazioni, autocompassione e altro. Ognuno ti guida passo dopo passo.",
+        "body": "A differenza dei Momenti: qui scegli un esercizio in base all'abilità o alla tecnica — grounding, mettere in discussione i pensieri, respirazione e altro. Descrivi cosa ti serve e troverà quello giusto.",
         "actionLabel": "Apri il toolkit"
       },
       "progress": {
@@ -1362,8 +1362,8 @@
         "actionLabel": "Mostramelo"
       },
       "rightNow": {
-        "title": "Proprio ora",
-        "body": "Strumenti per questo preciso momento — respirazione, radicamento e modi rapidi per calmarti, direttamente sulla tua dashboard.",
+        "title": "Momenti",
+        "body": "I Momenti sono brevi percorsi guidati per un'emozione o una situazione specifica, direttamente sulla tua dashboard — respirazione, radicamento e altro.",
         "actionLabel": "Mostrami"
       },
       "savedWork": {
@@ -2692,8 +2692,8 @@
   "dashboardPage": {
     "spiraling": "In spirale?",
     "dailyReflection": "Riflessione giornaliera",
-    "rightNow": "Adesso",
-    "rightNowSubtitle": "Va bene anche solo toccare.",
+    "rightNow": "Momenti",
+    "rightNowSubtitle": "Un breve percorso guidato per esattamente ciò che senti in questo momento — diverso dagli esercizi del toolkit, che scegli in base all'abilità.",
     "today": "Oggi",
     "yourSupport": "Il tuo supporto",
     "explore": "Esplora",

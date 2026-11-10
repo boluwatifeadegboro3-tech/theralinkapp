@@ -1343,7 +1343,7 @@
       },
       "toolkit": {
         "title": "De toolkit",
-        "body": "Praktische oefeningen gegroepeerd op doel: gronding, gedachten uitdagen, TIPP, koude reset, slaap, piekertijd, zelfcompassie en meer. Elke oefening begeleidt je stap voor stap.",
+        "body": "Anders dan Momenten: hier kies je een oefening op vaardigheid of techniek — gronding, gedachten uitdagen, ademhaling en meer. Beschrijf wat je nodig hebt, en de juiste wordt gevonden.",
         "actionLabel": "Open de toolkit"
       },
       "progress": {
@@ -1362,8 +1362,8 @@
         "actionLabel": "Laat zien"
       },
       "rightNow": {
-        "title": "Op dit moment",
-        "body": "Hulpmiddelen voor precies dit moment — ademhaling, gronding en snelle manieren om jezelf te kalmeren, direct op je dashboard.",
+        "title": "Momenten",
+        "body": "Momenten zijn korte begeleide flows voor een specifiek gevoel of situatie, direct op je dashboard — ademhaling, gronding en meer.",
         "actionLabel": "Laat zien"
       },
       "savedWork": {
@@ -2692,8 +2692,8 @@
   "dashboardPage": {
     "spiraling": "Aan het spiralen?",
     "dailyReflection": "Dagelijkse reflectie",
-    "rightNow": "Op dit moment",
-    "rightNowSubtitle": "Het is oké om gewoon te tikken.",
+    "rightNow": "Momenten",
+    "rightNowSubtitle": "Een korte begeleide flow voor precies wat je nu voelt — anders dan de oefeningen in de toolkit, die je kiest op vaardigheid.",
     "today": "Vandaag",
     "yourSupport": "Jouw ondersteuning",
     "explore": "Verkennen",
