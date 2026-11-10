@@ -49,7 +49,8 @@
   "chrome": {
     "label": "An",
     "closeAria": "Kapat",
-    "crisisLink": "Kriz anındayım. şimdi yardım al"
+    "crisisLink": "Kriz anındayım. şimdi yardım al",
+    "stepOf": "Adım {{n}} / {{total}}"
   },
   "reflection": {
     "howAreYouNow": "Şimdi nasılsın?",

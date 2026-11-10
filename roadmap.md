@@ -88,4 +88,5 @@
 
 ## 2026-11-10 Five-phase plan
 - [x] Phase 1 start: calm fade-in for all Right Now screens (reduced-motion aware)
-- [ ] Phases 2-5 (Moments steps/ratings, clinical toolkits, UI declutter, therapist console + listing)
+- [x] Phase 2: step counters on Can't Sleep and Overwhelmed (other moments already had them; all 13 already ask "how are you now")
+- [ ] Phases 3-5 ( clinical toolkits, UI declutter, therapist console + listing)

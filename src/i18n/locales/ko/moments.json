@@ -49,7 +49,8 @@
   "chrome": {
     "label": "순간",
     "closeAria": "닫기",
-    "crisisLink": "위기 상황입니다. 지금 도움 받기"
+    "crisisLink": "위기 상황입니다. 지금 도움 받기",
+    "stepOf": "{{total}}단계 중 {{n}}단계"
   },
   "reflection": {
     "howAreYouNow": "지금은 어떠세요?",

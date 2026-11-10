@@ -49,7 +49,8 @@
   "chrome": {
     "label": "Moment",
     "closeAria": "Sluiten",
-    "crisisLink": "In crisis. zoek nu hulp"
+    "crisisLink": "In crisis. zoek nu hulp",
+    "stepOf": "Stap {{n}} van {{total}}"
   },
   "reflection": {
     "howAreYouNow": "Hoe voel je je nu?",

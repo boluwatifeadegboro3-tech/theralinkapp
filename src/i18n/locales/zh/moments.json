@@ -49,7 +49,8 @@
   "chrome": {
     "label": "此刻",
     "closeAria": "关闭",
-    "crisisLink": "处于危机中？立即获取帮助"
+    "crisisLink": "处于危机中？立即获取帮助",
+    "stepOf": "第 {{n}} 步，共 {{total}} 步"
   },
   "reflection": {
     "howAreYouNow": "你现在感觉怎么样？",

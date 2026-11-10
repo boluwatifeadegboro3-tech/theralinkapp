@@ -1,6 +1,7 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -137,6 +138,15 @@ export default function Overwhelmed() {
             <ArrowLeft className="w-3.5 h-3.5" />
             {t('overwhelmed.backToList')}
           </button>
+        )}
+        {step !== 'parked' && (
+          <MomentStepCounter
+            step={step === 'settle' ? 1 : step === 'plan' ? 3 : 2}
+            total={3}
+            color="hsl(var(--ink-soft))"
+            trackColor="hsl(var(--sage) / 0.15)"
+            fillColor="hsl(var(--sage))"
+          />
         )}
         <h1
           className="text-[30px] font-medium leading-[1.1] tracking-tight"

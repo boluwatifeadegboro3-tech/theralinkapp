@@ -49,7 +49,8 @@
   "chrome": {
     "label": "Khoảnh khắc",
     "closeAria": "Đóng",
-    "crisisLink": "Đang gặp khủng hoảng. nhận trợ giúp ngay"
+    "crisisLink": "Đang gặp khủng hoảng. nhận trợ giúp ngay",
+    "stepOf": "Bước {{n}} / {{total}}"
   },
   "reflection": {
     "howAreYouNow": "Bây giờ bạn cảm thấy thế nào?",

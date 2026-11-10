@@ -49,7 +49,8 @@
   "chrome": {
     "label": "Moment",
     "closeAria": "Schließen",
-    "crisisLink": "In einer Krise. jetzt Hilfe holen"
+    "crisisLink": "In einer Krise. jetzt Hilfe holen",
+    "stepOf": "Schritt {{n}} von {{total}}"
   },
   "reflection": {
     "howAreYouNow": "Wie geht es dir jetzt?",

@@ -6,6 +6,7 @@ import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
+import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
@@ -109,6 +110,11 @@ export default function CantSleep() {
         <style>{`@keyframes theralink-star{0%,100%{opacity:.14}50%{opacity:.55}}`}</style>
       </div>
 
+      {!done && tool && (
+        <div className="relative z-10 pt-2">
+          <MomentStepCounter step={completed.length + 1} total={3} color={SOFT} trackColor="rgba(238,242,248,0.12)" fillColor="rgba(238,242,248,0.6)" />
+        </div>
+      )}
       <AnimatePresence mode="wait">
       {tool === 'breath' && !done && (
         <SoftTransition key="breath" intent="crisis">

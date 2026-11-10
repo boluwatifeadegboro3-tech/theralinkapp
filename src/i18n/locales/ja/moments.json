@@ -49,7 +49,8 @@
   "chrome": {
     "label": "瞬間",
     "closeAria": "閉じる",
-    "crisisLink": "危機的状況です。今すぐ助けを求める"
+    "crisisLink": "危機的状況です。今すぐ助けを求める",
+    "stepOf": "ステップ {{n}} / {{total}}"
   },
   "reflection": {
     "howAreYouNow": "今はどんな気持ちですか?",
