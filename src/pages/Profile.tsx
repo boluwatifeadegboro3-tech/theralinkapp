@@ -539,6 +539,17 @@ export default function Profile() {
                 >
                   <div className="space-y-6">
                     <AiConsentSettings />
+                    <Link
+                      to="/memory"
+                      className="block rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
+                    >
+                      <div className="font-display italic text-base text-foreground">
+                        {t('settings:profilePage.memoryLinkTitle', 'What Thera remembers')}
+                      </div>
+                      <div className="text-sm text-muted-foreground mt-1">
+                        {t('settings:profilePage.memoryLinkDescription', 'See and manage the things Thera has remembered about you.')}
+                      </div>
+                    </Link>
                     <ClientDataExportCard />
                     <PrivacySettings userId={user.id} userEmail={profile.email} />
                   </div>

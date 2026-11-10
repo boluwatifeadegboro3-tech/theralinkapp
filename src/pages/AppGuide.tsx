@@ -108,7 +108,7 @@ const getAllFeatures = (t: TFunction) => [
     icon: Zap,
     title: t('appGuidePage.features.stabilitySprint.title'),
     description: t('appGuidePage.features.stabilitySprint.description'),
-    link: '/stability-sprint',
+    link: '/sprint',
     color: 'text-yellow-500',
     bg: 'bg-yellow-500/10',
     tag: 'Programme',

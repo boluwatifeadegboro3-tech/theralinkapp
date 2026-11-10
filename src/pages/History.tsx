@@ -215,7 +215,7 @@ export default function History() {
       <DesktopShell>
         {/* Header */}
         <header className="sticky top-0 z-20 bg-background px-5 pt-4 pb-3.5">
-          <div className="w-full max-w-3xl mx-auto flex items-center gap-2.5">
+          <div className="w-full max-w-3xl mx-auto flex items-center justify-between gap-2.5">
             <button
               type="button"
               onClick={() => goBack()}
@@ -223,6 +223,13 @@ export default function History() {
               className="inline-flex p-0.5 text-muted-foreground hover:text-foreground transition-colors"
             >
               <ArrowLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/reflect')}
+              className="text-xs font-medium text-primary hover:underline underline-offset-2"
+            >
+              {t('historyPage.newReflection', { defaultValue: 'Guided reflection' })}
             </button>
           </div>
         </header>
