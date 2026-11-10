@@ -1,6 +1,8 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { slideDown } from '@/lib/motion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { Heart, ArrowRight, Save, Book, Trash2 } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -161,12 +163,7 @@ export function InnerCriticTranslator() {
         </div>
         <AnimatePresence mode="wait">
           {showLibrary ? (
-            <motion.div
-              key="library"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-            >
+            <SoftTransition key="library">
               <h3 className="font-medium mb-3">{t('innerCriticTranslator.yourKinderVocabulary')}</h3>
               {savedTranslations.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
@@ -213,15 +210,9 @@ export function InnerCriticTranslator() {
                   </div>
                 </ScrollArea>
               )}
-            </motion.div>
+            </SoftTransition>
           ) : (
-            <motion.div
-              key="translator"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="space-y-4"
-            >
+            <SoftTransition key="translator" className="space-y-4">
               {/* Inner Critic Statement */}
               <div className="space-y-2">
                 <label className="text-sm font-medium flex items-center gap-2">
@@ -238,8 +229,7 @@ export function InnerCriticTranslator() {
               {/* Translation prompt */}
               {criticStatement.trim() && (
                 <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
+                  {...slideDown}
                   className="p-3 bg-primary/5 rounded-lg border border-primary/20"
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -297,7 +287,7 @@ export function InnerCriticTranslator() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </SoftTransition>
           )}
         </AnimatePresence>
       </CardContent>

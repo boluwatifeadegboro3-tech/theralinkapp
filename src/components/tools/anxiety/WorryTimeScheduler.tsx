@@ -1,6 +1,7 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { riseIn } from '@/lib/motion';
 import { Clock, Plus, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -275,8 +276,7 @@ export function WorryTimeScheduler() {
               <motion.div
                 key={worry.id}
                 ref={register(worry.id)}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                {...riseIn}
                 className="p-3 rounded-lg border border-border bg-muted/30 flex items-start justify-between gap-2"
               >
                 <div className="flex-1">

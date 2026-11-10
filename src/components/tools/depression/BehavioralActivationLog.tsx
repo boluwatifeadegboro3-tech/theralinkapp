@@ -1,6 +1,7 @@
 import { notifySaved } from '@/lib/notifySaved';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { riseIn, fade, scaleIn } from '@/lib/motion';
 import { Activity, Plus, Star, Check, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -204,8 +205,7 @@ export function BehavioralActivationLog() {
             {pendingActivities.map((activity) => (
               <motion.div
                 key={activity.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                {...riseIn}
                 className="flex items-center justify-between p-3 rounded-lg border border-border"
               >
                 <div>
@@ -255,14 +255,12 @@ export function BehavioralActivationLog() {
         {/* Rating modal */}
         {ratingActivity && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            {...fade}
             className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4"
             onClick={() => setRatingActivity(null)}
           >
             <motion.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
+              {...scaleIn}
               className="bg-card border border-border rounded-xl p-6 max-w-sm w-full space-y-6"
               onClick={(e) => e.stopPropagation()}
             >

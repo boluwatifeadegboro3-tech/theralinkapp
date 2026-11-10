@@ -2,6 +2,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { notifySaved } from '@/lib/notifySaved';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -11,6 +12,7 @@ import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
 
 const SENSE_KEYS = ['see', 'hear', 'feel', 'smell'] as const;
 
@@ -107,8 +109,9 @@ export function SafePlaceVisualization() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <AnimatePresence mode="wait">
           {step === 0 && (
-            <div className="space-y-4 py-4 text-center">
+            <SoftTransition key="intro" className="space-y-4 py-4 text-center">
               <ToolHowToCard howTo={{
                 summary: t('tools.safePlace.introText'),
                 steps: t('tools.safePlace.howToSteps', { returnObjects: true }) as string[],
@@ -116,11 +119,11 @@ export function SafePlaceVisualization() {
               <Button onClick={() => setStep(1)}>
                 {t('tools.safePlace.begin')} <ChevronRight className="h-4 w-4 ml-1" />
               </Button>
-            </div>
+            </SoftTransition>
           )}
 
           {step >= 1 && step <= 4 && currentPrompt && (
-            <div className="space-y-4">
+            <SoftTransition key={step} className="space-y-4">
               <div className="text-center">
                 <span className="text-2xl">{currentPrompt.emoji}</span>
                 <p className="text-sm font-semibold mt-2">{currentPrompt.question}</p>
@@ -139,11 +142,11 @@ export function SafePlaceVisualization() {
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>
-            </div>
+            </SoftTransition>
           )}
 
           {step === 5 && (
-            <div className="space-y-4">
+            <SoftTransition key="review" className="space-y-4">
               <p className="text-sm text-center font-medium">{t('tools.safePlace.yourPlace')}</p>
               <div className="space-y-2">
                 {prompts.map(p => (
@@ -157,8 +160,9 @@ export function SafePlaceVisualization() {
                 <Save className="h-4 w-4 mr-2" />
                 {t('tools.safePlace.savePlace')}
               </Button>
-            </div>
+            </SoftTransition>
           )}
+          </AnimatePresence>
         </CardContent>
       </Card>
     </div>
