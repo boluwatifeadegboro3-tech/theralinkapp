@@ -10,7 +10,7 @@ import { Slider } from '@/components/ui/slider';
 import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
@@ -103,7 +103,7 @@ export function SocialConfidenceTracker() {
       triggerIntelligenceUpdate();
       notifySaved(t('socialConfidence.toastAddedTitle'));
     } else {
-      toast.error(t('socialConfidence.toastAddFailedTitle'));
+      toast({ title: t('socialConfidence.toastAddFailedTitle'), variant: 'destructive' });
     }
     setSaving(false);
   };
@@ -137,7 +137,7 @@ export function SocialConfidenceTracker() {
   const deleteChallenge = async (id: string) => {
     await supabase.from('user_tool_entries').delete().eq('id', id);
     setChallenges(prev => prev.filter(c => c.id !== id));
-    toast.success(t('socialConfidence.toastRemovedTitle'));
+    toast({ title: t('socialConfidence.toastRemovedTitle') });
   };
 
   const doneCount = challenges.filter(c => c.outcome === 'done').length;

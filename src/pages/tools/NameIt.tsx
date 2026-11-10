@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -89,7 +89,7 @@ export default function NameIt() {
       if (error) throw error;
       triggerIntelligenceUpdate();
     } catch {
-      toast.error(t('nameIt.toastSaveFailedTitle'));
+      toast({ title: t('nameIt.toastSaveFailedTitle'), variant: 'destructive' });
     }
     void logActionCompletion({
       actionTitle: `Name it to tame it · ${word}`,

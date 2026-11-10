@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
 import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     auth: { getUser: () => Promise.resolve({ data: { user: null }, error: null }) },

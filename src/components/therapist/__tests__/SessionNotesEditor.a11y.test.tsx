@@ -5,7 +5,6 @@ import { render, screen, fireEvent } from "@/test/test-utils";
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from: () => ({ insert: () => Promise.resolve({ data: null, error: null }) }) },
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { SessionNotesEditor } from "../SessionNotesEditor";
 

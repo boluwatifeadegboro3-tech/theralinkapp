@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import i18n from '@/i18n';
 
@@ -80,7 +80,7 @@ export function useIdleLogout(): UseIdleLogoutResult {
       if (elapsed >= SIGN_OUT_AFTER_MS) {
         setWarningOpen(false);
         void signOut().then(() => {
-          toast(i18n.t('idleLogout.signedOutToast'));
+          toast({ title: i18n.t('idleLogout.signedOutToast') });
         });
         return;
       }

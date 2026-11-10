@@ -5,7 +5,6 @@ import { render, screen } from "@/test/test-utils";
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from: () => ({ update: () => ({ eq: () => Promise.resolve({ data: null, error: null }) }) }) },
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { PendingClientCard } from "../PendingClientCard";
 import type { Client } from "../types";

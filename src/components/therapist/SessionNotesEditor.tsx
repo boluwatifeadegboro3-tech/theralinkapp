@@ -14,7 +14,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 
 interface SessionNotesEditorProps {
   therapistId: string;
@@ -143,7 +143,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       if (!response.ok) throw new Error(data.error || 'Failed to generate draft');
 
       if (data.declined) {
-        toast.error(data.message || t('sessionNotes.aiSharingDeclinedFallback'));
+        toast({ title: data.message || t('sessionNotes.aiSharingDeclinedFallback'), variant: 'destructive' });
         return;
       }
 
@@ -152,14 +152,14 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         setSoapO(data.soap.objective || '');
         setSoapA(data.soap.assessment || '');
         setSoapP(data.soap.plan || '');
-        toast.success(t('sessionNotes.soapDraftReady'));
+        toast({ title: t('sessionNotes.soapDraftReady') });
       } else if (data.draft) {
         setNoteContent(data.draft);
-        toast.success(t('sessionNotes.aiDraftReady'));
+        toast({ title: t('sessionNotes.aiDraftReady') });
       }
     } catch (error: any) {
       console.error('Draft error:', error);
-      toast.error(error.message || t('sessionNotes.draftFailedFallback'));
+      toast({ title: error.message || t('sessionNotes.draftFailedFallback'), variant: 'destructive' });
     } finally {
       setDrafting(false);
     }
@@ -168,7 +168,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   const handleSave = async () => {
     const content = buildNoteContent();
     if (!hasAnyContent) {
-      toast.error(t('sessionNotes.errorEmpty'));
+      toast({ title: t('sessionNotes.errorEmpty'), variant: 'destructive' });
       return;
     }
 
@@ -190,7 +190,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
       if (error) throw error;
 
-      toast.success(t('sessionNotes.saved'));
+      toast({ title: t('sessionNotes.saved') });
       setNoteContent('');
       setSoapS(''); setSoapO(''); setSoapA(''); setSoapP('');
       setThemes([]);
@@ -201,7 +201,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       onSave?.();
     } catch (error) {
       console.error('Error saving session notes:', error);
-      toast.error(t('sessionNotes.saveFailed'));
+      toast({ title: t('sessionNotes.saveFailed'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }

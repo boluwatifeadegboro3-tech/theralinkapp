@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 
 import {
   ModuleFeedback,
@@ -250,7 +250,7 @@ export default function Tracks() {
         module_id: moduleId
       });
     if (completionError) {
-      toast.error(t('page.saveProgressError'));
+      toast({ title: t('page.saveProgressError'), variant: 'destructive' });
       return;
     }
 
@@ -318,7 +318,7 @@ export default function Tracks() {
         response,
       });
     if (feedbackError) {
-      toast.error(t('page.saveFeedbackError'));
+      toast({ title: t('page.saveFeedbackError'), variant: 'destructive' });
     }
 
     try {

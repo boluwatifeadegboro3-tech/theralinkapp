@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
+import { ToastAction } from '@/components/ui/toast';
 import { ArrowRight, LifeBuoy } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { supabase } from '@/integrations/supabase/client';
@@ -328,11 +329,17 @@ export function MomentReflection({
     });
     setSavingReflection(false);
     if (error) {
-      toast.error(t('reflection.reflectionSaveFailed'));
+      toast({ title: t('reflection.reflectionSaveFailed'), variant: 'destructive' });
       return;
     }
-    toast.success(t('reflection.reflectionSaved'), {
-      action: { label: t('reflection.view'), onClick: () => navigate('/history?tab=reflections') },
+    const viewLabel = t('reflection.view');
+    toast({
+      title: t('reflection.reflectionSaved'),
+      action: (
+        <ToastAction altText={viewLabel} onClick={() => navigate('/history?tab=reflections')}>
+          {viewLabel}
+        </ToastAction>
+      ),
     });
   };
 

@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import i18n, { ensureLocaleLoaded } from '@/i18n';
 import { consumePendingInvite } from '@/lib/invitation';
 import { channelId } from '@/lib/realtime';
-import { toast as sonnerToast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { MfaGate } from '@/components/auth/MfaGate';
 import { SuspendedGate } from '@/components/auth/SuspendedGate';
 import { isAccountLocked } from '@/lib/accountModeration';
@@ -180,7 +180,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             setTimeout(() => {
               consumePendingInvite().then((r) => {
                 if (r?.status === 'accepted') {
-                  sonnerToast.success('Connected with your therapist');
+                  toast({ title: 'Connected with your therapist' });
                 }
               }).catch(() => undefined);
             }, 0);

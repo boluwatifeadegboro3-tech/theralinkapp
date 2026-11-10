@@ -2,7 +2,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { ClipboardList } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -94,7 +94,7 @@ export default function ClientIntakeForm() {
   const handleSubmit = async () => {
     if (!user || !connectionId) return;
     if (!form.consent_to_treat) {
-      toast.error(t('intakeForm.consentRequired'));
+      toast({ title: t('intakeForm.consentRequired'), variant: 'destructive' });
       return;
     }
     setSaving(true);
@@ -133,11 +133,11 @@ export default function ClientIntakeForm() {
             therapist_user_id: tc.therapist_user_id,
           });
       if (error) throw error;
-      toast.success(t('intakeForm.submittedTitle'), { description: t('intakeForm.submittedDesc') });
+      toast({ title: t('intakeForm.submittedTitle'), description: t('intakeForm.submittedDesc') });
       navigate('/my-therapist', { replace: true });
     } catch (error) {
       console.error('Intake form submit failed', error);
-      toast.error(t('intakeForm.saveError'));
+      toast({ title: t('intakeForm.saveError'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }

@@ -183,12 +183,19 @@ idle(() => {
       const updateSW = registerSW({
         immediate: true,
         onNeedRefresh() {
-          Promise.all([import("sonner"), pwaCopy()]).then(([{ toast }, copy]) => {
-            toast(copy.updateAvailable, {
-              duration: Infinity,
-              action: { label: copy.refresh, onClick: () => updateSW(true) },
-            });
-          }).catch(() => {});
+          Promise.all([import("@/hooks/use-toast"), import("@/components/ui/toast"), pwaCopy()]).then(
+            ([{ toast }, { ToastAction }, copy]) => {
+              toast({
+                title: copy.updateAvailable,
+                duration: Infinity,
+                action: (
+                  <ToastAction altText={copy.refresh} onClick={() => updateSW(true)}>
+                    {copy.refresh}
+                  </ToastAction>
+                ),
+              });
+            },
+          ).catch(() => {});
         },
         // Offline caching finishes silently. The old "ready to work offline"
         // toast fired again after every new deployment and kept interrupting.

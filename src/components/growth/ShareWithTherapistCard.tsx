@@ -3,7 +3,7 @@ import { Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { CardHeader } from '@/components/growth/CardHeader';
 
 interface Props {
@@ -34,9 +34,9 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
       });
       if (error) throw error;
       setSent(true);
-      toast.success(t('progress.share.sentToast'));
+      toast({ title: t('progress.share.sentToast') });
     } catch {
-      toast.error(t('progress.share.errorToast'));
+      toast({ title: t('progress.share.errorToast'), variant: 'destructive' });
     } finally {
       setSending(false);
     }

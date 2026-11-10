@@ -12,7 +12,6 @@ vi.mock("@/hooks/useTherapistSubscription", () => ({
     checkoutLoading: false,
   }),
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {

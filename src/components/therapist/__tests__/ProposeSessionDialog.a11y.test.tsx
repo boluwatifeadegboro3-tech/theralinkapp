@@ -7,7 +7,6 @@ vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from: () => ({ insert: () => Promise.resolve({ data: null, error: null }) }) },
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { ProposeSessionDialog } from "../ProposeSessionDialog";
 

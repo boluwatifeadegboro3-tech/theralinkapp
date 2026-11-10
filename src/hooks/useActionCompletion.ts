@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -98,7 +98,7 @@ export function useActionCompletion() {
         // Best-effort background write — never block the action the user
         // just completed, but a silent-forever failure is how this table
         // goes quietly empty, so surface it.
-        toast.error(t('errors.completionNotSaved'));
+        toast({ title: t('errors.completionNotSaved'), variant: 'destructive' });
         return null;
       }
       return (data as any)?.id ?? null;
@@ -121,7 +121,7 @@ export function useActionCompletion() {
       .eq('id', completionId);
     if (error) {
       console.warn('[useActionCompletion] logOutcome failed', error);
-      toast.error(t('errors.feedbackNotSaved'));
+      toast({ title: t('errors.feedbackNotSaved'), variant: 'destructive' });
     }
   }, [t]);
 

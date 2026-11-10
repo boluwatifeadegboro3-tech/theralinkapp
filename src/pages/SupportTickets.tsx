@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { LifeBuoy, Plus, Send, ArrowLeft } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -126,9 +126,9 @@ export default function SupportTickets() {
       setCategory('other');
       setCreateOpen(false);
       setSearchParams({ ticket: newTicket.id });
-      toast.success(t('supportTickets.createdTitle'));
+      toast({ title: t('supportTickets.createdTitle') });
     } catch {
-      toast.error(t('supportTickets.createError'));
+      toast({ title: t('supportTickets.createError'), variant: 'destructive' });
     } finally {
       setCreating(false);
     }
@@ -145,7 +145,7 @@ export default function SupportTickets() {
       setReply('');
       loadThread();
     } catch {
-      toast.error(t('supportTickets.sendError'));
+      toast({ title: t('supportTickets.sendError'), variant: 'destructive' });
     } finally {
       setSending(false);
     }

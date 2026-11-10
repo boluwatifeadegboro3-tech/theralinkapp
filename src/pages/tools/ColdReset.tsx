@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -78,9 +78,9 @@ export default function ColdReset() {
       });
       if (error) throw error;
       triggerIntelligenceUpdate();
-      toast.success(t('coldReset.toastLoggedTitle'));
+      toast({ title: t('coldReset.toastLoggedTitle') });
     } catch {
-      toast.error(t('coldReset.toastLogFailedTitle'));
+      toast({ title: t('coldReset.toastLogFailedTitle'), variant: 'destructive' });
     }
     void logActionCompletion({
       actionTitle: 'Cold reset',

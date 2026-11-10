@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { useAuth } from '@/lib/auth';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
@@ -159,7 +159,7 @@ export function ChangeReadinessWorksheet() {
       setStage(null);
       setResponses(['', '', '']);
     } catch {
-      toast.error(t('changeReadiness.toastSaveFailedTitle'));
+      toast({ title: t('changeReadiness.toastSaveFailedTitle'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }
