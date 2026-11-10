@@ -1614,7 +1614,7 @@
       },
       "toolkit": {
         "title": "Perangkat alat",
-        "body": "Latihan praktis yang dikelompokkan berdasarkan tujuannya: grounding, menantang pikiran, TIPP, cold reset, tidur, waktu khawatir, self-compassion, dan lainnya. Setiap alat memandu Anda langkah demi langkah.",
+        "body": "Berbeda dari Momen: di sini kamu memilih latihan berdasarkan keterampilan atau teknik — grounding, menantang pikiran, pernapasan, dan lainnya. Jelaskan apa yang kamu butuhkan, dan sistem akan menemukan yang tepat.",
         "actionLabel": "Buka perangkat"
       },
       "progress": {
@@ -1633,8 +1633,8 @@
         "actionLabel": "Tunjukkan"
       },
       "rightNow": {
-        "title": "Saat ini juga",
-        "body": "Alat untuk momen ini — pernapasan, grounding, dan cara cepat menenangkan diri, langsung dari dasbormu.",
+        "title": "Momen",
+        "body": "Momen adalah alur terpandu singkat untuk perasaan atau situasi tertentu, langsung di dasbormu — pernapasan, grounding, dan lainnya.",
         "actionLabel": "Tunjukkan"
       },
       "savedWork": {
@@ -2690,8 +2690,8 @@
   "dashboardPage": {
     "spiraling": "Sedang kalut?",
     "dailyReflection": "Refleksi harian",
-    "rightNow": "Saat ini",
-    "rightNowSubtitle": "Tidak apa-apa untuk sekadar mengetuk.",
+    "rightNow": "Momen",
+    "rightNowSubtitle": "Alur terpandu singkat untuk persis apa yang kamu rasakan sekarang — berbeda dari latihan Perangkat alat, yang kamu pilih berdasarkan keterampilan.",
     "today": "Hari ini",
     "yourSupport": "Dukungan Anda",
     "explore": "Jelajahi",

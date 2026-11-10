@@ -1343,7 +1343,7 @@
       },
       "toolkit": {
         "title": "El kit de herramientas",
-        "body": "Ejercicios prácticos agrupados por su propósito: enraizamiento, cuestionar pensamientos, TIPP, reinicio con frío, sueño, tiempo de preocupación, autocompasión y más. Cada uno te guía paso a paso.",
+        "body": "A diferencia de los Momentos: aquí eliges un ejercicio por habilidad o técnica — enraizamiento, cuestionar pensamientos, respiración y más. Describe lo que necesitas y encontrará el adecuado.",
         "actionLabel": "Abrir la caja de herramientas"
       },
       "progress": {
@@ -1362,8 +1362,8 @@
         "actionLabel": "Muéstramelo"
       },
       "rightNow": {
-        "title": "Ahora mismo",
-        "body": "Herramientas para este momento exacto: respiración, enraizamiento y formas rápidas de calmarte, justo en tu panel.",
+        "title": "Momentos",
+        "body": "Los Momentos son breves recorridos guiados para un sentimiento o situación concretos, aquí mismo en tu panel: respiración, enraizamiento y más.",
         "actionLabel": "Muéstrame"
       },
       "savedWork": {
@@ -2692,8 +2692,8 @@
   "dashboardPage": {
     "spiraling": "¿En espiral?",
     "dailyReflection": "Reflexión diaria",
-    "rightNow": "Ahora mismo",
-    "rightNowSubtitle": "Está bien con solo tocar.",
+    "rightNow": "Momentos",
+    "rightNowSubtitle": "Un breve recorrido guiado para justo lo que sientes ahora mismo, distinto de los ejercicios del kit de herramientas, que eliges por habilidad.",
     "today": "Hoy",
     "yourSupport": "Tu apoyo",
     "explore": "Explorar",

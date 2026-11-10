@@ -1351,7 +1351,7 @@
       },
       "toolkit": {
         "title": "Twój zestaw narzędzi",
-        "body": "Krótkie ćwiczenia na trudną chwilę i umiejętności, które możesz ćwiczyć wielokrotnie. Opisz, czego potrzebujesz, a znajdzie odpowiednie.",
+        "body": "Inaczej niż Momenty: tutaj wybierasz ćwiczenie według umiejętności lub techniki — uziemianie, podważanie myśli, oddychanie i więcej. Opisz, czego potrzebujesz, a system znajdzie właściwe.",
         "actionLabel": "Otwórz zestaw narzędzi"
       },
       "progress": {
@@ -1370,8 +1370,8 @@
         "actionLabel": "Pokaż mi"
       },
       "rightNow": {
-        "title": "Właśnie teraz",
-        "body": "Narzędzia na ten dokładnie moment — oddychanie, uziemianie i szybkie sposoby, by się uspokoić, prosto na twoim pulpicie.",
+        "title": "Momenty",
+        "body": "Momenty to krótkie, prowadzone ścieżki dla konkretnego uczucia lub sytuacji, prosto na twoim pulpicie — oddychanie, uziemianie i więcej.",
         "actionLabel": "Pokaż mi"
       },
       "savedWork": {
@@ -2704,8 +2704,8 @@
   "dashboardPage": {
     "spiraling": "Wpadasz w spiralę?",
     "dailyReflection": "Codzienna refleksja",
-    "rightNow": "Teraz",
-    "rightNowSubtitle": "Możesz po prostu dotknąć.",
+    "rightNow": "Momenty",
+    "rightNowSubtitle": "Krótka, prowadzona ścieżka dla tego, co czujesz właśnie teraz — inna niż ćwiczenia w zestawie narzędzi, które wybierasz według umiejętności.",
     "today": "Dziś",
     "yourSupport": "Twoje wsparcie",
     "explore": "Odkryj",
