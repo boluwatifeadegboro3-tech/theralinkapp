@@ -402,7 +402,7 @@ export default function Profile() {
       </header>
 
       <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
-        <div className="w-full max-w-3xl mx-auto lg:max-w-none lg:mx-0 space-y-6">
+        <div className="w-full max-w-3xl mx-auto space-y-6">
           <div>
             <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-tight tracking-tight mb-1">
               {isSettingsPage ? t('settings:title') : t('settings:profilePage.title')}

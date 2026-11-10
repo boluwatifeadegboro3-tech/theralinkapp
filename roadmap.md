@@ -63,5 +63,6 @@
 ## Current continuation
 - [x] Finish Progress tabs: signed-in navigation and month review verified at 1280, 695 and 390px; refresh/keyboard checks and 21 tests pass
 - [x] Fix removed onboarding page-file recovery; six tests and browser navigation/storage checks pass; seven matching reports cleared (signed-in applicant journey not checked)
-- [ ] Review remaining crowded page layouts and apply focused cleanup
+- [x] Review remaining crowded page layouts and apply focused cleanup (Library, Programmes, History, Saved Work, Circles, Profile centred with matching headings and tab styles; checked at 1280px)
+- [ ] Check-in and Moments visual pass (left as is: their layout was tuned to stop screen shaking)
 - [ ] Verify Workspace/More, invitations and intake journeys where account access allows

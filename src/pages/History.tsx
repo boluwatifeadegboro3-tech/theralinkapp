@@ -215,7 +215,7 @@ export default function History() {
       <DesktopShell>
         {/* Header */}
         <header className="sticky top-0 z-20 bg-background px-5 pt-4 pb-3.5">
-          <div className="w-full max-w-screen-md mx-auto lg:max-w-none lg:mx-0 flex items-center gap-2.5">
+          <div className="w-full max-w-3xl mx-auto flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => goBack()}
@@ -227,7 +227,7 @@ export default function History() {
           </div>
         </header>
 
-        <main className="w-full max-w-screen-md mx-auto xl:max-w-3xl xl:mx-0 px-5">
+        <main className="w-full max-w-3xl mx-auto px-5">
           {/* Quiet title */}
           <div className="mt-2 mb-7">
             <p className="eyebrow">{t('historyPage.eyebrow')}</p>
@@ -240,20 +240,21 @@ export default function History() {
           <div
             role="tablist"
             aria-label={t('historyPage.filterAria')}
-            className="flex flex-wrap gap-1.5 mb-6"
+            className="mb-6 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border border-border/60 bg-muted/50 p-1"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
               return (
                 <button
                   key={f.id}
+                  type="button"
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`rounded-full px-3 py-1.5 text-[12.5px] transition-colors border ${
+                  className={`rounded-xl px-3 py-1.5 text-[12.5px] font-medium transition-all duration-200 ${
                     active
-                      ? 'border-sage bg-sage text-card font-semibold'
-                      : 'border-sage/[0.18] text-ink-muted font-normal'
+                      ? 'bg-card text-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {f.label}

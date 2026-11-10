@@ -93,7 +93,7 @@ export default function Saved() {
         </div>
 
         {!loading && items.length > 0 && tabs.length > 2 && (
-          <div className="mt-6 flex gap-1 rounded-xl bg-muted/60 p-1" role="tablist">
+          <div className="mt-6 flex gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist">
             {tabs.map((key) => (
               <button
                 key={key}
@@ -101,7 +101,7 @@ export default function Saved() {
                 role="tab"
                 aria-selected={activeTab === key}
                 onClick={() => setTab(key)}
-                className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${activeTab === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`flex-1 rounded-full px-3 py-2 text-xs font-medium transition-all duration-200 ${activeTab === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {tabLabel(key)} <span className="ml-1 tabular-nums opacity-60">{counts[key]}</span>
               </button>

@@ -597,9 +597,9 @@ export default function Tracks() {
       <TracksHeader />
 
       <main className="flex-1 container mx-auto px-4 py-8 pb-36 md:pb-8">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">{t('header.title')}</h1>
+            <h1 className="font-display text-3xl font-light tracking-tight text-foreground mb-2">{t('header.title')}</h1>
             <p className="text-muted-foreground">
               {t('page.subtitle')}
             </p>

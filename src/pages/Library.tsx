@@ -127,7 +127,7 @@ export default function Library() {
       </header>
 
       {guide ? (
-      <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-8">
+      <main className="flex-1 w-full max-w-2xl mx-auto px-5 sm:px-6 py-8">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5" /> {guide.minutes} min read
@@ -181,7 +181,7 @@ export default function Library() {
         </section>
       </main>
       ) : (
-      <main className="flex-1 w-full max-w-2xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-6 py-8 space-y-7">
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
         <p className="text-sm text-muted-foreground leading-relaxed">
