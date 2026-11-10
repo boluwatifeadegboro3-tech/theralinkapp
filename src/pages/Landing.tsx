@@ -26,6 +26,8 @@ import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaCl
 import { useTranslation } from 'react-i18next';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { ScrollFade } from '@/components/landing/ScrollFade';
+import { GsapReveal } from '@/components/landing/GsapReveal';
+import { tapStyle, tapScaleClass } from '@/components/landing/microInteractions';
 import { HeroPreviewCards } from '@/components/landing/editorial/HeroPreviewCards';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
@@ -40,14 +42,14 @@ function ClientView() {
   const { t } = useTranslation('landing');
   return (
     <>
-      <ScrollFade>
+      <GsapReveal staggerSelector=".grid > *">
         <div id="features" style={{ scrollMarginTop: '5rem' }}>
           <WhatItIs />
         </div>
-      </ScrollFade>
-      <ScrollFade><HowItWorksClient /></ScrollFade>
-      <ScrollFade><PrivacySection /></ScrollFade>
-      <ScrollFade>
+      </GsapReveal>
+      <GsapReveal staggerSelector=".grid > *"><HowItWorksClient /></GsapReveal>
+      <GsapReveal staggerSelector=".grid > *"><PrivacySection /></GsapReveal>
+      <GsapReveal>
       <QuoteBand
         text={t(
           'quoteBandClient.text',
@@ -55,7 +57,7 @@ function ClientView() {
         )}
         attribution={t('quoteBandClient.attr', 'What clients tell us')}
       />
-      </ScrollFade>
+      </GsapReveal>
 
       <ScrollFade>
         <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
@@ -67,7 +69,7 @@ function ClientView() {
         </section>
       </ScrollFade>
 
-      <ScrollFade><FinalCtaClient /></ScrollFade>
+      <GsapReveal><FinalCtaClient /></GsapReveal>
     </>
   );
 }
@@ -126,27 +128,27 @@ export default function Landing() {
           Thera<span style={{ color: 'var(--ll-sage)' }}>link</span>
         </Link>
         <div className="hidden md:flex items-center gap-9">
-          <a href="#how-it-works" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
+          <a href="#how-it-works" className={`text-[14px] transition-colors hover:opacity-100 ${tapScaleClass}`} style={{ color: 'var(--ll-ink-light)', ...tapStyle }}>
             {t('nav.howItWorks')}
           </a>
-          <a href="#features" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
+          <a href="#features" className={`text-[14px] transition-colors hover:opacity-100 ${tapScaleClass}`} style={{ color: 'var(--ll-ink-light)', ...tapStyle }}>
             {t('nav.features')}
           </a>
-          <a href="#faq" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
+          <a href="#faq" className={`text-[14px] transition-colors hover:opacity-100 ${tapScaleClass}`} style={{ color: 'var(--ll-ink-light)', ...tapStyle }}>
             {t('nav.faq')}
           </a>
           <LanguageSelector className="h-9 w-9" />
           <Link
             to="/auth"
-            className="inline-flex items-center justify-center h-9 px-4 rounded-full text-[14px] font-medium border transition-colors whitespace-nowrap"
-            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)' }}
+            className={`inline-flex items-center justify-center h-9 px-4 rounded-full text-[14px] font-medium border transition-colors whitespace-nowrap ${tapScaleClass}`}
+            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)', ...tapStyle }}
           >
             {t('nav.signIn')}
           </Link>
           <Link
             to="/auth?mode=signup"
-            className="inline-flex items-center justify-center h-9 px-5 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap"
-            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
+            className={`inline-flex items-center justify-center h-9 px-5 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap ${tapScaleClass}`}
+            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)', ...tapStyle }}
           >
             {t('nav.signUp')}
           </Link>
@@ -155,15 +157,15 @@ export default function Landing() {
           <LanguageSelector className="h-8 w-8" />
           <Link
             to="/auth"
-            className="inline-flex items-center justify-center h-8 px-3 rounded-full text-[13px] font-medium border whitespace-nowrap"
-            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)' }}
+            className={`inline-flex items-center justify-center h-8 px-3 rounded-full text-[13px] font-medium border whitespace-nowrap ${tapScaleClass}`}
+            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)', ...tapStyle }}
           >
             {t('nav.signIn')}
           </Link>
           <Link
             to="/auth?mode=signup"
-            className="inline-flex items-center justify-center h-8 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap"
-            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
+            className={`inline-flex items-center justify-center h-8 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap ${tapScaleClass}`}
+            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)', ...tapStyle }}
           >
             {t('nav.signUp')}
           </Link>
@@ -185,13 +187,13 @@ export default function Landing() {
 
         {audience === 'therapist' ? (
           <>
-            <ScrollFade><FeaturesGrid /></ScrollFade>
+            <GsapReveal staggerSelector=".grid > *"><FeaturesGrid /></GsapReveal>
             <ScrollFade><ExistingClientsSection /></ScrollFade>
             <ScrollFade><DiscoverabilitySection /></ScrollFade>
             <ScrollFade><TherapistHowItWorks /></ScrollFade>
             <ScrollFade><InternationalBand /></ScrollFade>
-            <ScrollFade><TrustGovernanceSection /></ScrollFade>
-            <ScrollFade><OrganisationsBand /></ScrollFade>
+            <GsapReveal staggerSelector=".grid > *"><TrustGovernanceSection /></GsapReveal>
+            <GsapReveal staggerSelector=".grid > *"><OrganisationsBand /></GsapReveal>
 
             <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
               <LazySection minHeight={400}>
@@ -201,13 +203,13 @@ export default function Landing() {
               </LazySection>
             </section>
 
-            <ScrollFade><FinalCtaDark /></ScrollFade>
+            <GsapReveal><FinalCtaDark /></GsapReveal>
           </>
 
         ) : (
           <>
             <ClientView />
-            <ScrollFade><OrganisationsBand /></ScrollFade>
+            <GsapReveal staggerSelector=".grid > *"><OrganisationsBand /></GsapReveal>
           </>
         )}
       </main>

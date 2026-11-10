@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { tapStyle, tapScaleClass } from '../../microInteractions';
 
 export function FinalCtaClient() {
   const { t } = useTranslation('landing');
@@ -32,16 +33,16 @@ export function FinalCtaClient() {
         </p>
         <Button
           asChild
-          className="h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
-          style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)' }}
+          className={`h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all ${tapScaleClass}`}
+          style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)', ...tapStyle }}
         >
           <Link to="/questionnaire">{t('finalCtaClientCard.cta')}</Link>
         </Button>
         <div className="mt-5">
           <Link
             to="/auth?mode=signin"
-            className="text-[13px] underline-offset-4 hover:underline"
-            style={{ color: 'rgba(247,244,239,0.6)' }}
+            className={`text-[13px] underline-offset-4 hover:underline ${tapScaleClass}`}
+            style={{ color: 'rgba(247,244,239,0.6)', ...tapStyle }}
           >
             {t('finalCtaClientCard.signInLink')}
           </Link>
