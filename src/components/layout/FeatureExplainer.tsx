@@ -1,6 +1,7 @@
 import { Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Button } from '@/components/ui/button';
 
 interface FeatureExplainerProps {
   title: string;
@@ -33,13 +34,15 @@ export function FeatureExplainer({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           aria-label={t('featureExplainer.whatIsX', { title })}
-          className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors ${className ?? ''}`}
+          className={`w-6 h-6 text-muted-foreground hover:text-primary hover:bg-primary/10 ${className ?? ''}`}
         >
           <Info className="h-3.5 w-3.5" />
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         align="start"

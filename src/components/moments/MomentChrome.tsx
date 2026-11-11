@@ -4,6 +4,7 @@ import { ChevronLeft, Leaf } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMomentClose } from '@/hooks/useMomentClose';
 import { motion, useReducedMotion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
 
 interface MomentChromeProps {
   children: ReactNode;
@@ -31,14 +32,16 @@ export function MomentChrome({ children }: MomentChromeProps) {
       style={{ fontFamily: 'var(--font-sans)' }}
     >
       <div className="relative z-10 flex shrink-0 items-center justify-between px-4 pt-5 pb-1">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => close()}
           aria-label={t('chrome.backAria', t('chrome.closeAria'))}
-          className="flex h-11 w-11 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-11 w-11 text-foreground/80 hover:bg-muted hover:text-foreground"
         >
           <ChevronLeft className="h-6 w-6" strokeWidth={1.6} />
-        </button>
+        </Button>
         <span className="text-[12px] font-semibold uppercase tracking-[0.22em] text-forest">
           {t('chrome.label')}
         </span>

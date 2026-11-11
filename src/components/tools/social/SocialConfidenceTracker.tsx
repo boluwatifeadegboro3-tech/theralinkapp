@@ -230,8 +230,8 @@ export function SocialConfidenceTracker() {
             {challenges.map(c => {
               const isExpanded = expandedId === c.id;
               return (
-                <div key={c.id} className="border border-border rounded-lg overflow-hidden">
-                  <div
+                <Card key={c.id} className="overflow-hidden">
+                  <CardContent
                     className="flex items-center gap-3 p-3 cursor-pointer hover:bg-muted/30 transition-colors"
                     onClick={() => setExpandedId(isExpanded ? null : c.id)}
                   >
@@ -250,9 +250,9 @@ export function SocialConfidenceTracker() {
                       <span className="text-xs text-muted-foreground">{format(new Date(c.created_at), 'MMM d')}</span>
                       {isExpanded ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
                     </div>
-                  </div>
+                  </CardContent>
                   {isExpanded && (
-                    <div className="border-t border-border p-3 space-y-3 bg-muted/20">
+                    <CardContent className="border-t border-border p-3 space-y-3 bg-muted/20">
                       {/* Outcome selection */}
                       <div>
                         <p className="text-xs font-medium mb-2">{t('socialConfidence.howDidItGo')}</p>
@@ -298,9 +298,9 @@ export function SocialConfidenceTracker() {
                           <SaveAsMomentButton text={`${c.description} — ${outcomeLabels[c.outcome]}: ${c.reflection.trim()}`} />
                         )}
                       </div>
-                    </div>
+                    </CardContent>
                   )}
-                </div>
+                </Card>
               );
             })}
           </div>

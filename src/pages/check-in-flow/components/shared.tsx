@@ -4,6 +4,7 @@ import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+import { Button } from '@/components/ui/button';
 import { CARD_BORDER, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, SAGE_PALE, WHITE } from '../constants';
 import { transcribeAudio } from '../logic';
 
@@ -24,14 +25,16 @@ export function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepId
             behavior from step 1 on, so it's only shown there; a same-size
             spacer keeps the dots centered either way. */}
         {stepIdx > 0 ? (
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={onBack}
             aria-label={t('checkInFlow.header.previousStep')}
-            className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
+            className="w-10 h-10 hover:bg-black/5 tap-press"
             style={{ color: FOREST_DEEP }}
           >
             <ArrowLeft className="w-5 h-5" />
-          </button>
+          </Button>
         ) : (
           <span className="w-10 h-10" aria-hidden="true" />
         )}
@@ -45,14 +48,16 @@ export function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepId
           ))}
         </div>
 
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={onExit}
           aria-label={t('checkInFlow.header.closeCheckIn')}
-          className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
+          className="w-10 h-10 hover:bg-black/5 tap-press"
           style={{ color: FOREST_DEEP }}
         >
           <X className="w-5 h-5" />
-        </button>
+        </Button>
         </div>
       )}
       <div className="w-full flex justify-center pt-2">
