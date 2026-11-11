@@ -1,4 +1,5 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { SAVED_NAV_EVENT } from "@/lib/notifySaved";
@@ -9,6 +10,7 @@ import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
 import { RouteTransitionFallback } from "@/components/RouteTransitionFallback";
+import { BrandLoader } from "@/components/BrandLoader";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { AppTour } from "@/components/onboarding/AppTour";
@@ -144,7 +146,27 @@ const queryClient = new QueryClient({
 });
 
 // Every route/auth wait uses the same immediately visible brand mark.
-const PageLoader = () => <RouteTransitionFallback />;
+// A between-page wait, not a boot/auth gate (RouteTransitionFallback is for
+// those — see AuthenticatedRedirect, SupportChat). Showing the full branded
+// splash here replaced the whole screen on every first visit to a page in a
+// session; this instead waits a beat so a fast chunk load shows nothing at
+// all, and only a genuinely slow one gets a small, quiet mark rather than a
+// dedicated loading screen.
+const PageLoader = () => {
+  const { t } = useTranslation('common');
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShow(true), 220);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!show) return null;
+  return (
+    <div className="flex items-center justify-center" style={{ minHeight: '50dvh' }} role="status">
+      <BrandLoader size="md" className="opacity-60" />
+      <span className="sr-only">{t('actions.loading')}</span>
+    </div>
+  );
+};
 const InitialLoader = () => <SplashScreen />;
 
 // Warm up the most likely next routes during browser idle time, without
