@@ -46,6 +46,7 @@
     "articles": "文章",
     "videos": "视频",
     "apps": "推荐应用",
+    "findSupportHeading": "在您所在的地方寻找支持",
     "inCountry": "{{country}}的资源",
     "globalResources": "全球资源",
     "byCountry": "按国家/地区划分的资源",

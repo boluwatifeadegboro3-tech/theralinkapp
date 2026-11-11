@@ -46,6 +46,7 @@
     "articles": "Articles",
     "videos": "Videos",
     "apps": "Recommended Apps",
+    "findSupportHeading": "Find support where you are",
     "inCountry": "Resources in {{country}}",
     "globalResources": "Global Resources",
     "byCountry": "Resources by Country",

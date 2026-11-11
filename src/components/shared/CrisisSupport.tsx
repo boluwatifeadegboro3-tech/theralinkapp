@@ -13,15 +13,25 @@ interface Props {
   /** Compact version for dialogs and inline placements. */
   compact?: boolean;
   className?: string;
+  /**
+   * Controlled country code, for a parent page that needs the same
+   * selection elsewhere on the page (e.g. GetHelp's resource lists below).
+   * Omit to manage it internally (the default, used by every other caller).
+   */
+  country?: string | null;
+  onCountryChange?: (code: string | null) => void;
 }
 
 /**
  * The single crisis-support surface used across the product.
  * Country selection is manual and always changeable; nothing is inferred silently.
  */
-export function CrisisSupport({ compact = false, className = '' }: Props) {
+export function CrisisSupport({ compact = false, className = '', country: controlledCountry, onCountryChange }: Props) {
   const { t } = useTranslation('support');
-  const { country, setCountry, suggestion, ready } = useCrisisCountry();
+  const internalCrisisCountry = useCrisisCountry();
+  const country = controlledCountry !== undefined ? controlledCountry : internalCrisisCountry.country;
+  const setCountry = onCountryChange ?? internalCrisisCountry.setCountry;
+  const { suggestion, ready } = internalCrisisCountry;
   const [search, setSearch] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const resolved = findCrisisCountry(country);

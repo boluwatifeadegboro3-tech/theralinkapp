@@ -13,6 +13,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { fireMilestone } from '@/lib/milestones';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
+import { countryName } from '@/config/countries';
 
 interface Resource {
   id: string;
@@ -29,9 +31,13 @@ export default function GetHelp() {
   const { t } = useTranslation(['help', 'common']);
   const [resources, setResources] = useState<Resource[]>([]);
   const [resourcesLoading, setResourcesLoading] = useState(true);
-  const [userCountry, setUserCountry] = useState<string | null>(null);
 
   const { user, profile } = useAuth();
+  // Shared with CrisisSupport's own search box below, so picking a country
+  // once drives every location-based section on this page instead of two
+  // independent "which country" states disagreeing with each other.
+  const { country: selectedCountry, setCountry: setSelectedCountry } = useCrisisCountry();
+  const userCountry = selectedCountry ?? profile?.country ?? null;
 
   const groundingTips = [
     t('help:grounding.tip1', 'Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).'),
@@ -59,12 +65,8 @@ export default function GetHelp() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     fetchResources();
-    if (profile?.country) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to profile arriving asynchronously from auth context, not a simple render-derivable value
-      setUserCountry(profile.country);
-    }
     void fireMilestone('crisis_access');
-  }, [profile]);
+  }, []);
 
   const localResources = resources.filter(
     (r) => r.country === userCountry && !r.is_global
@@ -144,9 +146,8 @@ export default function GetHelp() {
             </CardContent>
           </Card>
 
-          <CrisisSupport className="mb-8" />
-
-          {/* Grounding Tips */}
+          {/* Grounding Tips — a do-this-now action, so it stays with the
+              Emergency card rather than interrupting the find-support flow below. */}
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="text-lg">{t('help:grounding.title')}</CardTitle>
@@ -168,13 +169,23 @@ export default function GetHelp() {
             </CardContent>
           </Card>
 
+          {/* Find support where you are — one section, one country selection,
+              shared by the curated panel and the resource lists below it. */}
+          <section aria-labelledby="find-support-heading" className="mb-8 space-y-5">
+            <h2 id="find-support-heading" className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <Globe className="h-5 w-5 text-primary" />
+              {t('help:resources.findSupportHeading', 'Find support where you are')}
+            </h2>
+
+            <CrisisSupport country={userCountry} onCountryChange={setSelectedCountry} />
+
           {/* Local Resources */}
           {userCountry && localResources.length > 0 && (
-            <div className="mb-8">
-              <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-                <Phone className="h-5 w-5 text-primary" />
-                {t('help:resources.inCountry', 'Resources in {{country}}', { country: userCountry })}
-              </h2>
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+                <Phone className="h-4 w-4 text-primary" />
+                {t('help:resources.inCountry', 'Resources in {{country}}', { country: countryName(userCountry) })}
+              </h3>
               <div className="space-y-3">
                 {localResources.map((resource) => (
                   <Card key={resource.id}>
@@ -210,13 +221,13 @@ export default function GetHelp() {
 
           {/* No Local Resources Notice */}
           {userCountry && localResources.length === 0 && (
-            <Card className="mb-8">
+            <Card>
               <CardContent className="p-5">
                 <p className="font-medium text-foreground mb-2">
                   {t('help:resources.varyByCountry', 'Emergency services vary by country.')}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {t('help:resources.noResourcesNotice', "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.", { country: userCountry })}
+                  {t('help:resources.noResourcesNotice', "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.", { country: countryName(userCountry) })}
                 </p>
 
                 <div className="space-y-3 mt-4 pt-4 border-t border-border/50">
@@ -248,11 +259,11 @@ export default function GetHelp() {
           )}
 
           {/* Global Resources */}
-          <div className="mb-8">
-            <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-              <Globe className="h-5 w-5 text-primary" />
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+              <Globe className="h-4 w-4 text-primary" />
               {t('help:resources.globalResources', 'Global Resources')}
-            </h2>
+            </h3>
             {resourcesLoading ? (
               <div className="space-y-3">
                 {[1, 2, 3].map((i) => (
@@ -291,9 +302,9 @@ export default function GetHelp() {
           {/* Other Countries */}
           {otherResources.length > 0 && (
             <div>
-              <h2 className="text-lg font-semibold text-foreground mb-4">
+              <h3 className="text-sm font-semibold text-foreground mb-3">
                 {t('help:resources.byCountry', 'Resources by Country')}
-              </h2>
+              </h3>
               <div className="space-y-3">
                 {Object.entries(
                   otherResources.reduce((acc, r) => {
@@ -334,6 +345,7 @@ export default function GetHelp() {
               </div>
             </div>
           )}
+          </section>
         </div>
       </main>
     </div>
