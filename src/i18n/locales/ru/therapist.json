@@ -1773,7 +1773,9 @@
     "openWorkspaceDesc": "Заметки о сессиях, повестки, задания и клинические инструменты в одном месте.",
     "defaultClientName": "Клиент",
     "moodLabel": "Настроение",
-    "stressLabel": "Стресс"
+    "stressLabel": "Стресс",
+    "searchClientsPlaceholder": "Поиск клиентов…",
+    "noClientsFound": "Клиенты не найдены."
   },
   "sessionSavingsCard": {
     "footer": "Чтение этой сводки = <1>экономия ~{{minutes}} минут</1> в начале вашей сессии.",

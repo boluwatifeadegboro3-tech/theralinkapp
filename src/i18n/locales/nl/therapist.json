@@ -1624,7 +1624,9 @@
     "openWorkspaceDesc": "Sessienotities, agenda's, huiswerk en klinische tools op één plek.",
     "defaultClientName": "Cliënt",
     "moodLabel": "Stemming",
-    "stressLabel": "Stress"
+    "stressLabel": "Stress",
+    "searchClientsPlaceholder": "Cliënten zoeken…",
+    "noClientsFound": "Geen cliënten gevonden."
   },
   "invitationPage": {
     "pageTitle": "Therapeutuitnodiging · Theralink",

@@ -1773,7 +1773,9 @@
     "openWorkspaceDesc": "세션 노트, 안건, 과제, 임상 도구를 한곳에서 관리하세요.",
     "defaultClientName": "내담자",
     "moodLabel": "기분",
-    "stressLabel": "스트레스"
+    "stressLabel": "스트레스",
+    "searchClientsPlaceholder": "고객 검색…",
+    "noClientsFound": "고객을 찾을 수 없습니다."
   },
   "sessionSavingsCard": {
     "footer": "이 요약을 읽으면 세션 시작 시 <1>약 {{minutes}}분 절약</1>됩니다.",

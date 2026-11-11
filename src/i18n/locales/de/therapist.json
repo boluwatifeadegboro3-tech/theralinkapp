@@ -1773,7 +1773,9 @@
     "openWorkspaceDesc": "Sitzungsnotizen, Ablaufpläne, Hausaufgaben und klinische Werkzeuge an einem Ort.",
     "defaultClientName": "Klient",
     "moodLabel": "Stimmung",
-    "stressLabel": "Stress"
+    "stressLabel": "Stress",
+    "searchClientsPlaceholder": "Klienten suchen…",
+    "noClientsFound": "Keine Klienten gefunden."
   },
   "sessionSavingsCard": {
     "footer": "Diese Zusammenfassung zu lesen = <1>~{{minutes}} Minuten gespart</1> zu Beginn Ihrer Sitzung.",

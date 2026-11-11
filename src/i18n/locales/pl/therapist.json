@@ -1076,7 +1076,9 @@
     "openWorkspaceDesc": "Notatki z sesji, plany, zadania domowe i narzędzia kliniczne w jednym miejscu.",
     "defaultClientName": "Klient",
     "moodLabel": "Nastrój",
-    "stressLabel": "Stres"
+    "stressLabel": "Stres",
+    "searchClientsPlaceholder": "Szukaj klientów…",
+    "noClientsFound": "Nie znaleziono klientów."
   },
   "console": {
     "welcomeBack": "Witaj ponownie",

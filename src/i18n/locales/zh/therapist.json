@@ -1773,7 +1773,9 @@
     "openWorkspaceDesc": "疗程笔记、议程、任务和临床工具，全部集中在一处。",
     "defaultClientName": "客户",
     "moodLabel": "心情",
-    "stressLabel": "压力"
+    "stressLabel": "压力",
+    "searchClientsPlaceholder": "搜索客户…",
+    "noClientsFound": "未找到客户。"
   },
   "sessionSavingsCard": {
     "footer": "阅读这份摘要 = 在疗程开始时<1>节省约 {{minutes}} 分钟</1>。",

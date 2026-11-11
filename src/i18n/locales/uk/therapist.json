@@ -1054,7 +1054,9 @@
     "openWorkspaceDesc": "Нотатки сесій, порядок денний, домашні завдання та клінічні інструменти в одному місці.",
     "defaultClientName": "Клієнт",
     "moodLabel": "Настрій",
-    "stressLabel": "Стрес"
+    "stressLabel": "Стрес",
+    "searchClientsPlaceholder": "Пошук клієнтів…",
+    "noClientsFound": "Клієнтів не знайдено."
   },
   "console": {
     "welcomeBack": "З поверненням",

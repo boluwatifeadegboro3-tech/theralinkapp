@@ -1773,7 +1773,9 @@
     "openWorkspaceDesc": "Seans notları, gündemler, ödevler ve klinik araçlar tek bir yerde.",
     "defaultClientName": "Danışan",
     "moodLabel": "Ruh Hali",
-    "stressLabel": "Stres"
+    "stressLabel": "Stres",
+    "searchClientsPlaceholder": "Danışan ara…",
+    "noClientsFound": "Danışan bulunamadı."
   },
   "sessionSavingsCard": {
     "footer": "Bu özeti okumak = seansınızın başında <1>~{{minutes}} dakika tasarruf</1> demektir.",

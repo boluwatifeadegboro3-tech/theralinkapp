@@ -1799,6 +1799,8 @@
     "toStartWritingObservations": " to start writing observations.",
     "selectClientPlaceholder": "Select a client…",
     "selectClientAria": "Select a client",
+    "searchClientsPlaceholder": "Search clients…",
+    "noClientsFound": "No clients found.",
     "notePlaceholder": "Capture an observation, theme, or follow-up…",
     "saved": "✓ Saved",
     "saving": "Saving…",
