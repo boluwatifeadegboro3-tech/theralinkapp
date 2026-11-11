@@ -119,7 +119,7 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     // --- The one tap-only moment ---
-    await screen.findByText("A couple of quick ones");
+    await screen.findByText("How are you feeling today?");
     const overallRow = screen.getByText("Overall, how are you doing today?").closest("div")!;
     fireEvent.click(within(overallRow).getByRole("button", { name: "Pretty good" }));
     const energyRow = screen.getByText("Energy right now").closest("div")!;

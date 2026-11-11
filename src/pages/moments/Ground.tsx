@@ -160,7 +160,7 @@ export default function Ground() {
             pillBg="rgba(247,244,239,0.6)"
             pillBorder="rgba(168,90,62,0.3)"
             pillText="#5c2018"
-            accentColor="#a85a3e"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}

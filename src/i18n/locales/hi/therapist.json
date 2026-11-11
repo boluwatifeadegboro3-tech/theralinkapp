@@ -2345,7 +2345,10 @@
   },
   "therapistLayout": {
     "clientDashboard": "क्लाइंट डैशबोर्ड",
-    "clientDashboardAria": "क्लाइंट डैशबोर्ड खोलें"
+    "clientDashboardAria": "क्लाइंट डैशबोर्ड खोलें",
+    "goodMorning": "सुप्रभात",
+    "goodAfternoon": "नमस्कार",
+    "goodEvening": "शुभ संध्या"
   },
   "therapistMessagesView": {
     "backAria": "बातचीत पर वापस जाएं",
@@ -2655,7 +2658,8 @@
       "settings": "सेटिंग्स",
       "tasks": "कार्य",
       "workspace": "कार्यस्थान"
-    }
+    },
+    "note": "बेहतर देखभाल, उज्जवल दिन।"
   },
   "therapistSubscriptionCard": {
     "active": "सक्रिय",

@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Открыть панель клиента",
-    "clientDashboard": "Панель клиента"
+    "clientDashboard": "Панель клиента",
+    "goodMorning": "Доброе утро",
+    "goodAfternoon": "Добрый день",
+    "goodEvening": "Добрый вечер"
   },
   "therapistMessagesView": {
     "title": "Сообщения",
@@ -1641,7 +1644,8 @@
       "admin": "Оплата и план",
       "settings": "Настройки"
     },
-    "ariaNeedsAttention": "{{label}}, требует внимания: {{count}}"
+    "ariaNeedsAttention": "{{label}}, требует внимания: {{count}}",
+    "note": "Лучшая забота приносит светлые дни."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Без ограничений",

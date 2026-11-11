@@ -135,14 +135,14 @@ export default function Library() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
+      <header className="bg-background">
         <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
           {guide ? (
             <SmartBackButton label="Cancel" ariaLabel="Cancel" iconClassName="hidden" className="h-9 px-2 text-muted-foreground" />
           ) : (
             <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
           )}
-          <h1 className="font-display text-lg">{t('libraryPage.heading')}</h1>
+          {guide && <span className="font-display text-lg">{t('libraryPage.heading')}</span>}
         </PageContainer>
       </header>
 
@@ -201,17 +201,20 @@ export default function Library() {
         </section>
       </PageContainer>
       ) : (
-      <PageContainer as="main" size="narrow" insetFromShell className="flex-1 py-8 space-y-7">
+      <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-8 space-y-7">
+        <div>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">{t('libraryPage.heading')}</p>
+          <h1 className="mt-2 font-display text-[44px] leading-none tracking-tight text-foreground md:text-[56px]">{t('libraryPage.heading')}</h1>
+          <p className="mt-4 text-[17px] text-muted-foreground leading-relaxed">
+            {t('libraryPage.description')}
+          </p>
+        </div>
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
-
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {t('libraryPage.description')}
-        </p>
 
         <button
           type="button"
           onClick={() => navigate('/tracks')}
-          className="w-full text-left rounded-[18px] bg-card border border-card-border p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
+          className="w-full text-left rounded-3xl bg-card border border-card-border/70 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
         >
           <div className="flex items-start gap-4">
             <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
@@ -230,7 +233,7 @@ export default function Library() {
         <button
           type="button"
           onClick={() => navigate('/sprint')}
-          className="w-full text-left rounded-[18px] bg-card border border-card-border p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
+          className="w-full text-left rounded-3xl bg-card border border-card-border/70 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
         >
           <div className="flex items-start gap-4">
             <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">

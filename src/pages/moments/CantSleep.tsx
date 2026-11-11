@@ -11,8 +11,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
 
-const CREAM = '#eef2f8';
-const SOFT = 'rgba(238,242,248,0.62)';
+const CREAM = 'hsl(var(--forest))';
+const SOFT = 'hsl(var(--forest) / 0.62)';
 
 type ToolId = 'breath' | 'dump' | 'scan';
 
@@ -87,7 +87,6 @@ export default function CantSleep() {
 
   return (
     <MomentChrome
-      darkText
       background="linear-gradient(180deg, #0b1224 0%, #131c33 55%, #0d1526 100%)"
     >
       {/* Stars — the only animation, very soft */}
@@ -101,18 +100,18 @@ export default function CantSleep() {
               top: `${s.top}%`,
               width: s.size,
               height: s.size,
-              background: '#dfe7f5',
+              background: 'hsl(var(--forest))',
               opacity: 0.35,
               animation: `theralink-star 6s ease-in-out ${s.delay}s infinite`,
             }}
           />
         ))}
-        <style>{`@keyframes theralink-star{0%,100%{opacity:.14}50%{opacity:.55}}`}</style>
+        <style>{`@keyframes theralink-star{0%,100%{opacity:0}50%{opacity:0}}`}</style>
       </div>
 
       {!done && tool && (
         <div className="relative z-10 pt-2">
-          <MomentStepCounter step={completed.length + 1} total={3} color={SOFT} trackColor="rgba(238,242,248,0.12)" fillColor="rgba(238,242,248,0.6)" />
+          <MomentStepCounter step={completed.length + 1} total={3} color={SOFT} trackColor="hsl(var(--forest) / 0.12)" fillColor="hsl(var(--forest) / 0.6)" />
         </div>
       )}
       <AnimatePresence mode="wait">
@@ -127,8 +126,8 @@ export default function CantSleep() {
                   style={{
                     width: 84,
                     height: 84,
-                    background: 'radial-gradient(circle at 35% 35%, #f2f5fb 0%, #c9d5ea 55%, #9fb0ce 100%)',
-                    boxShadow: '0 0 44px rgba(200,215,240,0.35)',
+                    background: 'radial-gradient(circle at 35% 35%, hsl(var(--cream)) 0%, hsl(var(--sage-pale)) 55%, hsl(var(--forest) / 0.35) 100%)',
+                    boxShadow: '0 0 44px hsl(var(--forest) / 0.35)',
                   }}
                 />
               </div>
@@ -145,7 +144,7 @@ export default function CantSleep() {
 
               <p
                 className="text-[14px] italic text-center mt-6 mb-3 px-2"
-                style={{ fontFamily: "var(--font-display)", color: 'rgba(238,242,248,0.8)' }}
+                style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.8)' }}
               >
                 “{t('cant_sleep.quote')}”
               </p>
@@ -182,7 +181,7 @@ export default function CantSleep() {
                 className="text-[11.5px] px-2.5 py-1 rounded-full"
                 style={{
                   color: isNow ? CREAM : SOFT,
-                  border: `1px solid ${isNow ? 'rgba(238,242,248,0.5)' : 'rgba(238,242,248,0.15)'}`,
+                  border: `1px solid ${isNow ? 'hsl(var(--forest) / 0.5)' : 'hsl(var(--forest) / 0.15)'}`,
                   textDecoration: isDone ? 'line-through' : 'none',
                 }}
               >
@@ -208,10 +207,10 @@ export default function CantSleep() {
           <MomentReflection
             momentId="cant_sleep"
             textColor={SOFT}
-            pillBg="rgba(223,231,245,0.08)"
-            pillBorder="rgba(223,231,245,0.22)"
+            pillBg="hsl(var(--forest) / 0.08)"
+            pillBorder="hsl(var(--forest) / 0.22)"
             pillText={CREAM}
-            accentColor="#54648c"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}
@@ -277,8 +276,8 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
         style={{
           width: 170,
           height: 170,
-          background: 'radial-gradient(circle, rgba(200,215,240,0.28) 0%, rgba(200,215,240,0) 70%)',
-          border: '1px solid rgba(200,215,240,0.35)',
+          background: 'radial-gradient(circle, hsl(var(--forest) / 0.28) 0%, hsl(var(--forest) / 0) 70%)',
+          border: '1px solid hsl(var(--forest) / 0.35)',
           color: CREAM,
           transform: `scale(${scale})`,
           transition: `transform ${BREATH_PHASES[idx].secs}s ease-in-out`,
@@ -317,13 +316,13 @@ function BrainDump({ onDone }: { onDone: (text: string) => void }) {
         rows={9}
         placeholder={t('cant_sleep.brainDumpPlaceholder')}
         className="mt-5 w-full rounded-2xl p-4 text-[14px] bg-transparent outline-none resize-none"
-        style={{ border: '1px solid rgba(223,231,245,0.18)', color: CREAM }}
+        style={{ border: '1px solid hsl(var(--forest) / 0.18)', color: CREAM }}
       />
       <button
         type="button"
         onClick={() => onDone(text)}
         className="mt-4 w-full rounded-full py-3 text-[13.5px]"
-        style={{ background: 'rgba(223,231,245,0.12)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
+        style={{ background: 'hsl(var(--forest) / 0.12)', border: '1px solid hsl(var(--forest) / 0.22)', color: CREAM }}
       >
         {t('cant_sleep.leaveItHere')}
       </button>

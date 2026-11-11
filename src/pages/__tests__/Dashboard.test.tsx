@@ -128,7 +128,7 @@ describe("Dashboard Page", () => {
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {
-      expect(screen.getAllByText(/TestUser/).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/TestUser/).length).toBeGreaterThan(0);
     });
   });
 
@@ -242,7 +242,7 @@ describe("Dashboard Page", () => {
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {
-      expect(screen.getAllByText(/DrSmith/).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/DrSmith/).length).toBeGreaterThan(0);
     });
   });
 });

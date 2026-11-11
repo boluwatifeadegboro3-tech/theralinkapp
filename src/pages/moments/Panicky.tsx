@@ -11,8 +11,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 import { BreathingVisual } from '@/components/BreathingVisual';
 
-const CREAM = '#e8f4f1';
-const SOFT = 'rgba(232,244,241,0.62)';
+const CREAM = 'hsl(var(--forest))';
+const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 07 · My body feels panicky — deep teal, pulse rings, body before cognition. */
 export default function Panicky() {
@@ -47,14 +47,13 @@ export default function Panicky() {
   }, [stage, done]);
 
   const pill = {
-    background: 'rgba(232,244,241,0.1)',
-    border: '1px solid rgba(232,244,241,0.24)',
+    background: 'hsl(var(--forest) / 0.1)',
+    border: '1px solid hsl(var(--forest) / 0.24)',
     color: CREAM,
   };
 
   return (
     <MomentChrome
-      darkText
       background="linear-gradient(180deg, #08302e 0%, #0f4541 55%, #0a3330 100%)"
     >
       {/* Pulse rings — the racing heart, mirrored */}
@@ -79,7 +78,7 @@ export default function Panicky() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-3"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(232,244,241,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.82)' }}
           >
             “{t('panicky.quote')}”
           </p>
@@ -95,8 +94,8 @@ export default function Panicky() {
                   key={a.label}
                   className="rounded-2xl px-4 py-4"
                   style={{
-                    background: current ? 'rgba(232,244,241,0.14)' : 'rgba(232,244,241,0.05)',
-                    border: `1px solid ${current ? 'rgba(232,244,241,0.3)' : 'rgba(232,244,241,0.12)'}`,
+                    background: current ? 'hsl(var(--forest) / 0.14)' : 'hsl(var(--forest) / 0.05)',
+                    border: `1px solid ${current ? 'hsl(var(--forest) / 0.3)' : 'hsl(var(--forest) / 0.12)'}`,
                     color: CREAM,
                     opacity: passed ? 0.5 : 1,
                   }}
@@ -130,7 +129,7 @@ export default function Panicky() {
 
           <p
             className="text-[15px] italic text-center mt-7"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(232,244,241,0.88)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.88)' }}
           >
             “{t('panicky.closingQuote')}”
           </p>
@@ -143,10 +142,10 @@ export default function Panicky() {
           </p>
           <MomentReflection
             momentId="panicky"
-            pillBg="rgba(232,244,241,0.08)"
-            pillBorder="rgba(232,244,241,0.22)"
+            pillBg="hsl(var(--forest) / 0.08)"
+            pillBorder="hsl(var(--forest) / 0.22)"
             pillText={CREAM}
-            accentColor="#1d6f66"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}

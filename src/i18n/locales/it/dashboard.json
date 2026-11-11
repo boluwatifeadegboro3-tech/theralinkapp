@@ -609,7 +609,7 @@
       "savedToHistory": "Salvato nella tua cronologia"
     },
     "vitals": {
-      "heading": "Un paio di domande veloci",
+      "heading": "Come ti senti oggi?",
       "overallLabel": "In generale, come stai andando oggi?",
       "overallOptions": [
         "Sto davvero lottando",
@@ -642,7 +642,9 @@
         "Bene",
         "Molto bene"
       ],
-      "needOverall": "Scegli come stai per continuare."
+      "needOverall": "Scegli come stai per continuare.",
+      "eyebrow": "Check-in quotidiano",
+      "honest": "Sii onesto con te stesso. Non esistono risposte giuste o sbagliate."
     },
     "skipLink": "Salta questo",
     "notFound": {

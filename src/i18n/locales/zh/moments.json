@@ -50,7 +50,10 @@
     "label": "此刻",
     "closeAria": "关闭",
     "crisisLink": "处于危机中？立即获取帮助",
-    "stepOf": "第 {{n}} 步，共 {{total}} 步"
+    "stepOf": "第 {{n}} 步，共 {{total}} 步",
+    "quoteLine1": "更平静的心",
+    "quoteLine2": "成就更明亮的明天。",
+    "backAria": "返回"
   },
   "reflection": {
     "howAreYouNow": "你现在感觉怎么样？",

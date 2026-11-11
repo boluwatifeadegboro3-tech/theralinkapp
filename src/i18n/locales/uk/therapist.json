@@ -1495,7 +1495,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Відкрити панель клієнта",
-    "clientDashboard": "Панель клієнта"
+    "clientDashboard": "Панель клієнта",
+    "goodMorning": "Доброго ранку",
+    "goodAfternoon": "Добрий день",
+    "goodEvening": "Добрий вечір"
   },
   "therapistMessagesView": {
     "title": "Повідомлення",
@@ -1768,7 +1771,8 @@
       "admin": "Тариф і оплата",
       "settings": "Налаштування"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} потребує уваги"
+    "ariaNeedsAttention": "{{label}}, {{count}} потребує уваги",
+    "note": "Краща турбота приносить світліші дні."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Необмежено",

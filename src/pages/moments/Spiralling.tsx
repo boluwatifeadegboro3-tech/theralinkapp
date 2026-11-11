@@ -105,13 +105,12 @@ export default function Spiralling() {
 
   return (
     <MomentChrome
-      darkText
-      background="linear-gradient(180deg, hsl(var(--forest)) 0%, #2d5142 50%, hsl(var(--forest)) 100%)"
+      background="linear-gradient(180deg, hsl(var(--cream)) 0%, #2d5142 50%, hsl(var(--cream)) 100%)"
     >
       <div className="text-center pt-6 pb-4">
         <h1
           className="text-[26px] italic font-medium leading-tight"
-          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
+          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
         >
           {t('spiralling.heading')}
         </h1>
@@ -130,7 +129,7 @@ export default function Spiralling() {
                 style={{
                   width: 180 + i * 50,
                   height: 180 + i * 50,
-                  borderColor: 'rgba(216,226,220,0.18)',
+                  borderColor: 'hsl(var(--forest) / 0.18)',
                   transform: `scale(${liveScale})`,
                   transition: `transform ${transitionDur} ease-in-out, opacity ${transitionDur} ease-in-out`,
                   opacity: 0.5 - i * 0.18,
@@ -147,9 +146,9 @@ export default function Spiralling() {
                 width: 160,
                 height: 160,
                 background:
-                  'radial-gradient(circle, rgba(216,226,220,0.3) 0%, rgba(216,226,220,0) 70%)',
-                border: '1px solid rgba(216,226,220,0.4)',
-                color: 'hsl(var(--cream))',
+                  'radial-gradient(circle, hsl(var(--forest) / 0.3) 0%, hsl(var(--forest) / 0) 70%)',
+                border: '1px solid hsl(var(--forest) / 0.4)',
+                color: 'hsl(var(--forest))',
                 transform: `scale(${liveScale})`,
                 transition: `transform ${transitionDur} ease-in-out`,
               }}
@@ -171,7 +170,7 @@ export default function Spiralling() {
 
           <p
             className="text-center text-[12px] mt-2 mb-6"
-            style={{ color: 'rgba(247,244,239,0.55)', letterSpacing: '1px' }}
+            style={{ color: 'hsl(var(--forest) / 0.55)', letterSpacing: '1px' }}
           >
             {t('spiralling.roundLabel', { round, target })}
           </p>
@@ -181,20 +180,20 @@ export default function Spiralling() {
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center">
           <p
             className="text-[22px] italic text-center mb-2"
-            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
           >
             {t('spiralling.done', { target })}
           </p>
-          <p className="text-[13px] text-center" style={{ color: 'rgba(247,244,239,0.65)' }}>
+          <p className="text-[13px] text-center" style={{ color: 'hsl(var(--forest) / 0.65)' }}>
             {t('spiralling.doneBody')}
           </p>
           <MomentReflection
             momentId="spiralling"
-            textColor="rgba(247,244,239,0.75)"
-            pillBg="rgba(216,226,220,0.08)"
-            pillBorder="rgba(216,226,220,0.3)"
-            pillText="hsl(var(--cream))"
-            accentColor="#8aa89a"
+            textColor="hsl(var(--forest) / 0.75)"
+            pillBg="hsl(var(--forest) / 0.08)"
+            pillBorder="hsl(var(--forest) / 0.3)"
+            pillText="hsl(var(--forest))"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}

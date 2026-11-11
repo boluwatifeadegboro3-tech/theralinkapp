@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "An",
+    "label": "Şu an",
     "closeAria": "Kapat",
     "crisisLink": "Kriz anındayım. şimdi yardım al",
-    "stepOf": "Adım {{n}} / {{total}}"
+    "stepOf": "Adım {{n}} / {{total}}",
+    "quoteLine1": "Daha sakin bir zihin",
+    "quoteLine2": "daha aydınlık bir yarın kurar.",
+    "backAria": "Geri"
   },
   "reflection": {
     "howAreYouNow": "Şimdi nasılsın?",

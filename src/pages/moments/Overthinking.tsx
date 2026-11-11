@@ -12,8 +12,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
 
-const CREAM = '#f7efe4';
-const SOFT = 'rgba(247,239,228,0.62)';
+const CREAM = 'hsl(var(--forest))';
+const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 04 · I'm overthinking — deep amber, expanding rings, externalise then interrupt. */
 export default function Overthinking() {
@@ -83,14 +83,13 @@ export default function Overthinking() {
 
   const stepIdx = Math.min(BREAK_STEPS.length - 1, Math.floor((60 - secs) / 12));
   const pill = {
-    background: 'rgba(247,239,228,0.1)',
-    border: '1px solid rgba(247,239,228,0.24)',
+    background: 'hsl(var(--forest) / 0.1)',
+    border: '1px solid hsl(var(--forest) / 0.24)',
     color: CREAM,
   };
 
   return (
     <MomentChrome
-      darkText
       background="linear-gradient(180deg, #3a2413 0%, #4d3118 55%, #35210f 100%)"
     >
       <AnimatePresence mode="wait">
@@ -99,7 +98,7 @@ export default function Overthinking() {
           <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
-          <Progress value={(1 / 3) * 100} className="h-1 mb-3 bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
+          <Progress value={(1 / 3) * 100} className="h-1 mb-3 bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em>
           </h1>
@@ -108,7 +107,7 @@ export default function Overthinking() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-4"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(247,239,228,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.82)' }}
           >
             “{t('overthinking.quote')}”
           </p>
@@ -120,7 +119,7 @@ export default function Overthinking() {
             rows={6}
             placeholder={t('overthinking.placeholder')}
             className="w-full rounded-2xl p-4 text-[14px] bg-transparent outline-none resize-none"
-            style={{ border: '1px solid rgba(247,239,228,0.2)', color: CREAM }}
+            style={{ border: '1px solid hsl(var(--forest) / 0.2)', color: CREAM }}
           />
           <button
             type="button"
@@ -149,9 +148,9 @@ export default function Overthinking() {
           <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>
             {t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
-          <Progress value={100} className="h-1 mb-3 bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
+          <Progress value={100} className="h-1 mb-3 bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 3, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           {written && (
-            <div className="mb-4 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
+            <div className="mb-4 px-4 py-3 rounded-xl" style={{ background: 'hsl(var(--forest) / 0.06)', border: '1px solid hsl(var(--forest) / 0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
               <p className="text-[13px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>“{written}”</p>
             </div>
@@ -186,13 +185,13 @@ export default function Overthinking() {
       {phase === 'break' && (
         <SoftTransition key="break" intent="crisis" className="flex-1 flex flex-col items-center justify-center min-h-[420px] text-center">
           {written && (
-            <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
+            <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'hsl(var(--forest) / 0.06)', border: '1px solid hsl(var(--forest) / 0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
               <p className="text-[13px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>“{written}”</p>
             </div>
           )}
           <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} · {t('overthinking.circuitBreakLabel')}</p>
-          <Progress value={(2 / 3) * 100} className="h-1 mb-4 w-full max-w-[200px] bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
+          <Progress value={(2 / 3) * 100} className="h-1 mb-4 w-full max-w-[200px] bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           <p className="text-[26px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {BREAK_STEPS[stepIdx]}
           </p>
@@ -212,7 +211,7 @@ export default function Overthinking() {
               like nothing happened with it. Now it stays visible through to
               the end, whichever path got them here. */}
           {written && (
-            <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
+            <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'hsl(var(--forest) / 0.06)', border: '1px solid hsl(var(--forest) / 0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
               <p className="text-[13px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>“{written}”</p>
             </div>
@@ -226,10 +225,10 @@ export default function Overthinking() {
           <MomentReflection
             momentId="overthinking"
             theraRef={written}
-            pillBg="rgba(247,239,228,0.08)"
-            pillBorder="rgba(247,239,228,0.22)"
+            pillBg="hsl(var(--forest) / 0.08)"
+            pillBorder="hsl(var(--forest) / 0.22)"
             pillText={CREAM}
-            accentColor="#a5701f"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}

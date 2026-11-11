@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Khoảnh khắc",
+    "label": "Ngay lúc này",
     "closeAria": "Đóng",
     "crisisLink": "Đang gặp khủng hoảng. nhận trợ giúp ngay",
-    "stepOf": "Bước {{n}} / {{total}}"
+    "stepOf": "Bước {{n}} / {{total}}",
+    "quoteLine1": "Một tâm trí bình yên hơn",
+    "quoteLine2": "tạo nên ngày mai tươi sáng hơn.",
+    "backAria": "Quay lại"
   },
   "reflection": {
     "howAreYouNow": "Bây giờ bạn cảm thấy thế nào?",

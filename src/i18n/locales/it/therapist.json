@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Apri la dashboard del cliente",
-    "clientDashboard": "Dashboard cliente"
+    "clientDashboard": "Dashboard cliente",
+    "goodMorning": "Buongiorno",
+    "goodAfternoon": "Buon pomeriggio",
+    "goodEvening": "Buonasera"
   },
   "therapistMessagesView": {
     "title": "Messaggi",
@@ -1641,7 +1644,8 @@
       "admin": "Fatturazione e Piano",
       "settings": "Impostazioni"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} richiedono attenzione"
+    "ariaNeedsAttention": "{{label}}, {{count}} richiedono attenzione",
+    "note": "Una cura migliore porta giorni più luminosi."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Illimitato",

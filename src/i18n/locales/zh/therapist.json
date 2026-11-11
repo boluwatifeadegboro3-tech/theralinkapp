@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "打开客户仪表板",
-    "clientDashboard": "客户仪表板"
+    "clientDashboard": "客户仪表板",
+    "goodMorning": "早上好",
+    "goodAfternoon": "下午好",
+    "goodEvening": "晚上好"
   },
   "therapistMessagesView": {
     "title": "消息",
@@ -1641,7 +1644,8 @@
       "admin": "账单与方案",
       "settings": "设置"
     },
-    "ariaNeedsAttention": "{{label}}，{{count}} 项需要关注"
+    "ariaNeedsAttention": "{{label}}，{{count}} 项需要关注",
+    "note": "更好的照护，带来更明亮的日子。"
   },
   "therapistSubscriptionCard": {
     "unlimited": "无限制",

@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Abrir panel del cliente",
-    "clientDashboard": "Panel del cliente"
+    "clientDashboard": "Panel del cliente",
+    "goodMorning": "Buenos días",
+    "goodAfternoon": "Buenas tardes",
+    "goodEvening": "Buenas noches"
   },
   "therapistMessagesView": {
     "title": "Mensajes",
@@ -1641,7 +1644,8 @@
       "admin": "Facturación y Plan",
       "settings": "Configuración"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} necesitan atención"
+    "ariaNeedsAttention": "{{label}}, {{count}} necesitan atención",
+    "note": "Una mejor atención trae días más luminosos."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Ilimitado",

@@ -80,11 +80,11 @@ export default function GetHelp() {
   return (
     <div className={`min-h-dvh flex flex-col bg-background ${user ? 'pb-28 md:pb-0' : ''}`}>
       {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="bg-background">
+        <div className="container mx-auto px-4 py-5 flex items-center justify-between">
           <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2">
-            <TheralinkLogo size="lg" />
-            <span className="text-xl font-bold text-foreground">Theralink</span>
+            <TheralinkLogo size="md" />
+            <span className="font-display text-2xl tracking-tight text-forest">Theralink</span>
           </Link>
           <SmartBackButton label={user ? t('common:nav.dashboard') : t('common:nav.home')} fallback={user ? '/dashboard' : '/'} />
 
@@ -97,15 +97,12 @@ export default function GetHelp() {
           <section
             aria-labelledby="crisis-heading"
             role="region"
-            className="mb-8 p-6 bg-destructive/10 border-2 border-destructive/30 rounded-xl"
+            className="mb-8"
           >
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center shrink-0" aria-hidden="true">
-                <AlertTriangle className="h-6 w-6 text-destructive" />
-              </div>
+            <div>
               <div>
-                <h1 id="crisis-heading" className="text-xl font-bold text-destructive mb-2">{t('help:header.title')}</h1>
-                <p className="text-foreground">
+                <h1 id="crisis-heading" className="font-display text-[40px] leading-tight tracking-tight text-forest mb-3">{t('help:header.title')}</h1>
+                <p className="text-[17px] leading-relaxed text-foreground/80">
                   {t('help:crisis.emergencyNotice', 'If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. Theralink cannot provide emergency services.')}
                 </p>
               </div>
@@ -113,9 +110,9 @@ export default function GetHelp() {
           </section>
 
           {/* Emergency Services Quick Access */}
-          <Card className="mb-8 border-2 border-destructive/20 bg-destructive/5">
+          <Card className="mb-8 rounded-3xl border border-rust/25 bg-rust/[0.07] shadow-none">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2 text-destructive">
+              <CardTitle className="font-display text-2xl font-normal flex items-center gap-2 text-rust">
                 <Siren className="h-5 w-5" />
                 {t('help:emergency.title')}
               </CardTitle>
@@ -124,16 +121,21 @@ export default function GetHelp() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {emergencyNumbers.map((item) => (
                   <a
                     key={item.number}
                     href={`tel:${item.number}`}
-                    className="flex flex-col p-3 rounded-lg bg-background border border-border hover:border-destructive/50 transition-colors"
+                    className="flex items-center gap-3 p-4 rounded-2xl bg-card/80 border border-transparent hover:border-rust/40 transition-colors"
                   >
-                    <span className="text-lg font-bold text-destructive">{item.number}</span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rust text-cream" aria-hidden="true">
+                      <Phone className="h-5 w-5" />
+                    </span>
+                    <span className="flex min-w-0 flex-col">
+                    <span className="font-display text-2xl leading-none text-rust">{item.number}</span>
                     <span className="text-xs font-medium text-foreground">{item.region}</span>
                     <span className="text-xs text-muted-foreground">{item.description}</span>
+                    </span>
                   </a>
                 ))}
               </div>

@@ -28,7 +28,8 @@
     "growth": "My Progress",
     "reflections": "Reflections",
     "progress": "Progress",
-    "history": "History"
+    "history": "History",
+    "getHelpNow": "Get help now"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Toggle therapist details",

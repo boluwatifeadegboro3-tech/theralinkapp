@@ -237,17 +237,19 @@ export default function History() {
         <main className="w-full max-w-3xl mx-auto px-5">
           {/* Quiet title */}
           <div className="mt-2 mb-7">
-            <p className="eyebrow">{t('historyPage.eyebrow')}</p>
-            <h1 className="font-display italic font-medium text-[26px] text-forest mt-1.5 leading-tight tracking-tight">
-              {t('historyPage.title')}
+            <h1 className="font-display text-[44px] md:text-[56px] leading-none tracking-tight text-foreground">
+              {t('historyPage.eyebrow')}
             </h1>
+            <p className="mt-3 text-[17px] text-muted-foreground">
+              {t('historyPage.title')}
+            </p>
           </div>
 
           {/* One compact filter control */}
           <div
             role="tablist"
             aria-label={t('historyPage.filterAria')}
-            className="mb-6 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border border-border/60 bg-muted/50 p-1"
+            className="mb-6 inline-flex max-w-full flex-wrap gap-2"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
@@ -258,10 +260,10 @@ export default function History() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`rounded-xl px-3 py-1.5 text-[12.5px] font-medium transition-all duration-200 ${
+                  className={`rounded-full border px-4 py-2 text-[14px] transition-all duration-200 ${
                     active
-                      ? 'bg-card text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground'
+                      ? 'border-forest bg-forest text-forest-foreground'
+                      : 'border-border bg-card text-foreground/80 hover:border-forest/40 hover:text-foreground'
                   }`}
                 >
                   {f.label}

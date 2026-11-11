@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Moment",
+    "label": "Nu",
     "closeAria": "Sluiten",
     "crisisLink": "In crisis. zoek nu hulp",
-    "stepOf": "Stap {{n}} van {{total}}"
+    "stepOf": "Stap {{n}} van {{total}}",
+    "quoteLine1": "Een rustiger hoofd",
+    "quoteLine2": "bouwt aan een lichtere morgen.",
+    "backAria": "Terug"
   },
   "reflection": {
     "howAreYouNow": "Hoe voel je je nu?",

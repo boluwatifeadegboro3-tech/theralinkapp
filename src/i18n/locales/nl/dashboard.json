@@ -609,7 +609,7 @@
       "savedToHistory": "Opgeslagen in je geschiedenis"
     },
     "vitals": {
-      "heading": "Een paar korte vragen",
+      "heading": "Hoe voel je je vandaag?",
       "overallLabel": "Hoe gaat het vandaag over het geheel genomen?",
       "overallOptions": [
         "Ik worstel echt",
@@ -642,7 +642,9 @@
         "Goed",
         "Heel goed"
       ],
-      "needOverall": "Kies hoe het met je gaat om verder te gaan."
+      "needOverall": "Kies hoe het met je gaat om verder te gaan.",
+      "eyebrow": "Dagelijkse check-in",
+      "honest": "Wees eerlijk tegen jezelf. Er is geen goed of fout antwoord."
     },
     "skipLink": "Deze overslaan",
     "notFound": {

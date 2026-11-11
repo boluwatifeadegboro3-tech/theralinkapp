@@ -609,7 +609,7 @@
       "savedToHistory": "Đã lưu vào lịch sử của bạn"
     },
     "vitals": {
-      "heading": "Một vài câu hỏi nhanh",
+      "heading": "Hôm nay bạn cảm thấy thế nào?",
       "overallLabel": "Nhìn chung, hôm nay bạn thế nào?",
       "overallOptions": [
         "Thực sự đang chật vật",
@@ -642,7 +642,9 @@
         "Tốt",
         "Rất tốt"
       ],
-      "needOverall": "Chọn tình trạng của bạn để tiếp tục."
+      "needOverall": "Chọn tình trạng của bạn để tiếp tục.",
+      "eyebrow": "Check-in hằng ngày",
+      "honest": "Hãy thành thật với bản thân. Không có câu trả lời đúng hay sai."
     },
     "skipLink": "Bỏ qua điều này",
     "notFound": {

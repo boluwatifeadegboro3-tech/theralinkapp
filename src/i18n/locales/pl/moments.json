@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Chwila",
+    "label": "Teraz",
     "closeAria": "Zamknij",
     "crisisLink": "Kryzys. uzyskaj pomoc teraz",
-    "stepOf": "Krok {{n}} z {{total}}"
+    "stepOf": "Krok {{n}} z {{total}}",
+    "quoteLine1": "Spokojniejszy umysł",
+    "quoteLine2": "buduje jaśniejsze jutro.",
+    "backAria": "Wstecz"
   },
   "reflection": {
     "howAreYouNow": "Jak się teraz czujesz?",

@@ -32,30 +32,29 @@ export default function FarAway() {
   const nextStep = STEPS.find((s) => !completed.includes(s));
 
   const card = {
-    background: 'rgba(255,255,255,0.18)',
+    background: 'hsl(var(--forest) / 0.18)',
     backdropFilter: 'blur(14px)',
     WebkitBackdropFilter: 'blur(14px)',
-    border: '1px solid rgba(255,255,255,0.25)',
+    border: '1px solid hsl(var(--forest) / 0.25)',
   } as const;
 
   const anchorLabelStyle = {
     fontFamily: "'DM Mono', monospace",
-    color: 'rgba(247,244,239,0.65)',
+    color: 'hsl(var(--forest) / 0.65)',
     letterSpacing: '1.5px',
   } as const;
 
   return (
     <MomentChrome
-      darkText
       background="linear-gradient(180deg, #6b5f7a 0%, #c9c0d4 100%)"
-      labelColor="rgba(247,244,239,0.55)"
-      crisisColor="rgba(247,244,239,0.6)"
+      labelColor="hsl(var(--forest) / 0.55)"
+      crisisColor="hsl(var(--forest) / 0.6)"
     >
       <div
         className="absolute top-0 left-0 right-0 h-[260px] pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at top, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 70%)',
+            'radial-gradient(ellipse at top, hsl(var(--forest) / 0.25) 0%, hsl(var(--forest) / 0) 70%)',
         }}
       />
       {!done ? (
@@ -63,17 +62,17 @@ export default function FarAway() {
           <div className="pt-4 pb-4 relative z-10">
             <h1
               className="text-[28px] italic font-medium leading-tight"
-              style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
+              style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
             >
               {t('faraway.heading')}
             </h1>
-            <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.75)' }}>
+            <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--forest) / 0.75)' }}>
               {t('faraway.subtitle')}
             </p>
             <MomentHowTo>{t('faraway.howItWorks')}</MomentHowTo>
             {nextStep && (
               <div className="mt-3">
-                <p className="text-[12.5px] mb-1.5" style={{ color: 'rgba(247,244,239,0.65)' }}>
+                <p className="text-[12.5px] mb-1.5" style={{ color: 'hsl(var(--forest) / 0.65)' }}>
                   {t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
                     current: STEPS.indexOf(nextStep) + 1,
                     total: STEPS.length,
@@ -81,7 +80,7 @@ export default function FarAway() {
                 </p>
                 <Progress
                   value={((STEPS.indexOf(nextStep) + 1) / STEPS.length) * 100}
-                  className="h-1 bg-[rgba(247,244,239,0.2)]"
+                  className="h-1 bg-[hsl(var(--forest) / 0.2)]"
                   aria-label={t('faraway.stepProgress', 'Step {{current}} of {{total}}', {
                     current: STEPS.indexOf(nextStep) + 1,
                     total: STEPS.length,
@@ -99,7 +98,7 @@ export default function FarAway() {
                   <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
                     {t('faraway.anchor01Label')}
                   </p>
-                  <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
+                  <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--forest))' }}>
                     {t('faraway.anchor01Prompt')}
                   </p>
                   <input
@@ -110,8 +109,8 @@ export default function FarAway() {
                     className="w-full bg-transparent outline-none text-[15px] italic pb-1"
                     style={{
                       fontFamily: "var(--font-display)",
-                      color: 'hsl(var(--cream))',
-                      borderBottom: '1px solid rgba(247,244,239,0.4)',
+                      color: 'hsl(var(--forest))',
+                      borderBottom: '1px solid hsl(var(--forest) / 0.4)',
                     }}
                   />
                 </div>
@@ -120,7 +119,7 @@ export default function FarAway() {
                   onClick={() => markDone('anchor0')}
                   disabled={!where.trim()}
                   className="w-full py-2.5 rounded-full text-[13px] font-medium disabled:opacity-40"
-                  style={{ background: 'rgba(255,255,255,0.22)', color: 'hsl(var(--cream))' }}
+                  style={{ background: 'hsl(var(--forest) / 0.22)', color: 'hsl(var(--forest))' }}
                 >
                   {t('faraway.continueStep', 'Continue')}
                 </button>
@@ -128,7 +127,7 @@ export default function FarAway() {
                   type="button"
                   onClick={() => skipStep('anchor0')}
                   className="w-full text-[12.5px] underline-offset-4 hover:underline"
-                  style={{ color: 'rgba(247,244,239,0.65)' }}
+                  style={{ color: 'hsl(var(--forest) / 0.65)' }}
                 >
                   {t('faraway.skipStep', 'Skip this step')}
                 </button>
@@ -141,10 +140,10 @@ export default function FarAway() {
                   <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
                     {t('faraway.anchor02Label')}
                   </p>
-                  <p className="text-[14px] mb-2" style={{ color: 'hsl(var(--cream))' }}>
+                  <p className="text-[14px] mb-2" style={{ color: 'hsl(var(--forest))' }}>
                     {t('faraway.anchor02Prompt')}
                   </p>
-                  <p className="text-[13px] mb-3" style={{ color: 'rgba(247,244,239,0.75)' }}>
+                  <p className="text-[13px] mb-3" style={{ color: 'hsl(var(--forest) / 0.75)' }}>
                     {t('faraway.anchor02Body')}
                   </p>
                   <input
@@ -155,8 +154,8 @@ export default function FarAway() {
                     className="w-full bg-transparent outline-none text-[15px] italic pb-1"
                     style={{
                       fontFamily: "var(--font-display)",
-                      color: 'hsl(var(--cream))',
-                      borderBottom: '1px solid rgba(247,244,239,0.4)',
+                      color: 'hsl(var(--forest))',
+                      borderBottom: '1px solid hsl(var(--forest) / 0.4)',
                     }}
                   />
                 </div>
@@ -165,7 +164,7 @@ export default function FarAway() {
                   onClick={() => markDone('anchor1')}
                   disabled={!sound.trim()}
                   className="w-full py-2.5 rounded-full text-[13px] font-medium disabled:opacity-40"
-                  style={{ background: 'rgba(255,255,255,0.22)', color: 'hsl(var(--cream))' }}
+                  style={{ background: 'hsl(var(--forest) / 0.22)', color: 'hsl(var(--forest))' }}
                 >
                   {t('faraway.continueStep', 'Continue')}
                 </button>
@@ -173,7 +172,7 @@ export default function FarAway() {
                   type="button"
                   onClick={() => skipStep('anchor1')}
                   className="w-full text-[12.5px] underline-offset-4 hover:underline"
-                  style={{ color: 'rgba(247,244,239,0.65)' }}
+                  style={{ color: 'hsl(var(--forest) / 0.65)' }}
                 >
                   {t('faraway.skipStep', 'Skip this step')}
                 </button>
@@ -186,7 +185,7 @@ export default function FarAway() {
                   <p className="text-[10px] font-medium mb-2" style={anchorLabelStyle}>
                     {t('faraway.anchor03Label')}
                   </p>
-                  <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
+                  <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--forest))' }}>
                     {t('faraway.anchor03Prompt')}
                   </p>
                   <input
@@ -197,8 +196,8 @@ export default function FarAway() {
                     className="w-full bg-transparent outline-none text-[15px] italic pb-1"
                     style={{
                       fontFamily: "var(--font-display)",
-                      color: 'hsl(var(--cream))',
-                      borderBottom: '1px solid rgba(247,244,239,0.4)',
+                      color: 'hsl(var(--forest))',
+                      borderBottom: '1px solid hsl(var(--forest) / 0.4)',
                     }}
                   />
                 </div>
@@ -207,7 +206,7 @@ export default function FarAway() {
                   onClick={() => markDone('anchor2')}
                   disabled={!truth.trim()}
                   className="w-full py-2.5 rounded-full text-[13px] font-medium disabled:opacity-40"
-                  style={{ background: 'rgba(255,255,255,0.22)', color: 'hsl(var(--cream))' }}
+                  style={{ background: 'hsl(var(--forest) / 0.22)', color: 'hsl(var(--forest))' }}
                 >
                   {t('faraway.continueStep', 'Continue')}
                 </button>
@@ -215,7 +214,7 @@ export default function FarAway() {
                   type="button"
                   onClick={() => skipStep('anchor2')}
                   className="w-full text-[12.5px] underline-offset-4 hover:underline"
-                  style={{ color: 'rgba(247,244,239,0.65)' }}
+                  style={{ color: 'hsl(var(--forest) / 0.65)' }}
                 >
                   {t('faraway.skipStep', 'Skip this step')}
                 </button>
@@ -228,17 +227,17 @@ export default function FarAway() {
       ) : (
         <AnimatePresence mode="wait">
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col justify-center pt-8 text-center relative z-10">
-        <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}>
+        <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}>
           {t('faraway.doneHeading', "You're here. That's enough for now.")}
         </p>
         <MomentReflection
           momentId="faraway"
           theraRef={[where, sound, truth].map((s) => s.trim()).filter(Boolean).join(' · ')}
-          textColor="rgba(247,244,239,0.85)"
-          pillBg="rgba(255,255,255,0.15)"
-          pillBorder="rgba(255,255,255,0.35)"
-          pillText="hsl(var(--cream))"
-          accentColor="#6b5f7a"
+          textColor="hsl(var(--forest) / 0.85)"
+          pillBg="hsl(var(--forest) / 0.15)"
+          pillBorder="hsl(var(--forest) / 0.35)"
+          pillText="hsl(var(--forest))"
+          accentColor="hsl(var(--forest))"
         />
         </SoftTransition>
         </AnimatePresence>

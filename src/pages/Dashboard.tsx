@@ -9,7 +9,7 @@ import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
-import { DashboardRail } from '@/components/dashboard/DashboardRail';
+import { WeekDotsCard } from '@/components/dashboard/DashboardRail';
 import homeValley from '@/assets/home-valley.webp';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -58,7 +58,6 @@ import { SubscriptionSuccessModal } from '@/components/subscription';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
-import { useDailyReflection } from '@/hooks/useDailyReflection';
 
 /**
  * Staggered entrance so the dashboard's main sections settle into place on
@@ -209,7 +208,6 @@ export default function Dashboard() {
   });
 
   // Daily reflection — personalised to what the user is facing right now
-  const { reflection: dailyReflection, loading: reflectionLoading } = useDailyReflection();
 
 
   // Prevent dashboard flash for therapist applicants while their post-auth route
@@ -281,12 +279,7 @@ export default function Dashboard() {
       <AppScrollContainer id="main-content" className="pt-16 lg:pt-0">
         <AddToHomeBanner />
         <DesktopShell
-          rightRail={
-            <>
-              {hasSuggestionRail && <TherapistSuggestionCard />}
-              <DashboardRail checkIns={checkIns} loading={dashboardLoading} />
-            </>
-          }
+          rightRail={hasSuggestionRail ? <TherapistSuggestionCard /> : undefined}
         >
           <PageContainer size="default" insetFromShell className="pt-4 pb-8 md:pb-12">
             <div className="space-y-6 min-w-0">
@@ -320,7 +313,6 @@ export default function Dashboard() {
                   above it with no indication they were related. */}
               <FadeInSection index={0}>
                 <div>
-                  <SectionHeader label={tCommon('dashboardPage.today', { ns: 'dashboard' })} />
                   <div className="space-y-3">
                     <PageErrorBoundary>
                       <ResumeActivityCard />
@@ -335,19 +327,22 @@ export default function Dashboard() {
                 </div>
               </FadeInSection>
 
-              {/* RIGHT NOW — practical therapeutic support leads; the quick
-                  check-in follows as a supporting signal, not the centrepiece. */}
+              {/* Quiet pair under Today's Focus: how are you right now, and this week. */}
               <FadeInSection index={1}>
-                <div className="space-y-3">
+                <div className="grid gap-4 md:grid-cols-2">
                   <PageErrorBoundary>
-                    <RightNowSection />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <div data-tour="checkin-quick">
+                    <div data-tour="checkin-quick" className="h-full">
                       <QuickCheckInCard />
                     </div>
                   </PageErrorBoundary>
+                  <WeekDotsCard checkIns={checkIns} loading={dashboardLoading} />
                 </div>
+              </FadeInSection>
+
+              <FadeInSection index={2}>
+                <PageErrorBoundary>
+                  <RightNowSection />
+                </PageErrorBoundary>
               </FadeInSection>
 
               {/* YOUR SUPPORT — everything about the therapist relationship
@@ -356,7 +351,7 @@ export default function Dashboard() {
                   section itself disappears once every card inside it has
                   reported nothing to show, rather than leaving a bare
                   "Your support" label with empty space under it. */}
-              <FadeInSection index={2}>
+              <FadeInSection index={3}>
                 <YourSupportSection user={user} />
               </FadeInSection>
 
@@ -402,18 +397,6 @@ export default function Dashboard() {
                 </PageErrorBoundary>
               </div>
 
-              <FadeInSection index={4}>
-                <PageErrorBoundary>
-                  <div className="rounded-3xl p-7 text-center bg-sage-pale/60 border border-card-border">
-                    <p className="eyebrow mb-3 text-primary">{tCommon('dashboardPage.dailyReflection', { ns: 'dashboard' })}</p>
-                    <p
-                      className={`font-display italic text-xl md:text-2xl leading-snug text-forest transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
-                    >
-                      "{dailyReflection}"
-                    </p>
-                  </div>
-                </PageErrorBoundary>
-              </FadeInSection>
             </div>
           </PageContainer>
         </DesktopShell>

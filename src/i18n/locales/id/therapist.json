@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Buka dasbor klien",
-    "clientDashboard": "Dasbor klien"
+    "clientDashboard": "Dasbor klien",
+    "goodMorning": "Selamat pagi",
+    "goodAfternoon": "Selamat siang",
+    "goodEvening": "Selamat malam"
   },
   "therapistMessagesView": {
     "title": "Messages",
@@ -1641,7 +1644,8 @@
       "admin": "Tagihan & Paket",
       "settings": "Settings"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} memerlukan perhatian"
+    "ariaNeedsAttention": "{{label}}, {{count}} memerlukan perhatian",
+    "note": "Perawatan yang lebih baik membawa hari yang lebih cerah."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Unlimited",

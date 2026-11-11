@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
-import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus, LifeBuoy } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, ChevronDown, Compass, Bug, MessageSquarePlus, LifeBuoy, MapPin, Bell, MessageCircle, Palette, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -462,7 +462,7 @@ export default function Profile() {
                 {/* Location & Timezone. collapsible */}
                 <CollapsibleSection
                   title={t('settings:location.title', 'Location & Timezone')}
-                  icon={<span className="h-5 w-5 text-primary">🌍</span>}
+                  icon={<MapPin className="h-5 w-5 text-primary" strokeWidth={1.6} />}
                 >
                   <LocationSection
                     country={country}
@@ -475,7 +475,7 @@ export default function Profile() {
                 <div id="notifications" style={{ scrollMarginTop: '80px' }}>
                 <CollapsibleSection
                   title={t('settings:notifications.title', 'Notifications')}
-                  icon={<span className="h-5 w-5 text-primary">🔔</span>}
+                  icon={<Bell className="h-5 w-5 text-primary" strokeWidth={1.6} />}
                   defaultOpen={typeof window !== 'undefined' && window.location.hash === '#notifications'}
                 >
                   <NotificationSettings
@@ -492,7 +492,7 @@ export default function Profile() {
                 {/* Connect to a therapist. collapsible */}
                 <CollapsibleSection
                   title={t('settings:profilePage.connectTherapist')}
-                  icon={<span className="h-5 w-5 text-primary">🤝</span>}
+                  icon={<Users className="h-5 w-5 text-primary" strokeWidth={1.6} />}
                 >
                   <ConnectTherapistCard />
                 </CollapsibleSection>
@@ -501,7 +501,7 @@ export default function Profile() {
                 <div id="tone" style={{ scrollMarginTop: '80px' }}>
                   <CollapsibleSection
                     title={t('settings:profilePage.theraTone')}
-                    icon={<span className="h-5 w-5 text-primary">💬</span>}
+                    icon={<MessageCircle className="h-5 w-5 text-primary" strokeWidth={1.6} />}
                     defaultOpen={typeof window !== 'undefined' && window.location.hash === '#tone'}
                   >
                     <ToneSettings />
@@ -512,7 +512,7 @@ export default function Profile() {
                 {/* Theme & Voice. collapsible */}
                 <CollapsibleSection
                   title={t('settings:appearance.title', 'Theme & Voice')}
-                  icon={<span className="h-5 w-5 text-primary">🎨</span>}
+                  icon={<Palette className="h-5 w-5 text-primary" strokeWidth={1.6} />}
                 >
                   <AppearanceSettings
                     theme={preferences.theme}
@@ -528,7 +528,7 @@ export default function Profile() {
                 {/* Language. collapsible */}
                 <CollapsibleSection
                   title={t('settings:language.title', 'Language')}
-                  icon={<span className="h-5 w-5 text-primary">🌐</span>}
+                  icon={<Globe className="h-5 w-5 text-primary" strokeWidth={1.6} />}
                 >
                   <LanguageSettings />
                 </CollapsibleSection>
