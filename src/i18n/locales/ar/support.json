@@ -275,7 +275,8 @@
       "viewAllResources": "عرض جميع موارد الأزمات",
       "continueAnyway": "متابعة المحادثة مع ثيرا على أي حال"
     },
-    "startNewChatAriaLabel": "بدء محادثة جديدة",
-    "openHistoryAriaLabel": "فتح سجل المحادثات"
+    "newChatLabel": "محادثة جديدة",
+
+    "historyLabel": "السجل"
   }
 }

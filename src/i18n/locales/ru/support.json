@@ -275,7 +275,8 @@
       "viewAllResources": "Посмотреть все кризисные ресурсы",
       "continueAnyway": "Всё равно продолжить общение с Thera"
     },
-    "startNewChatAriaLabel": "Начать новый чат",
-    "openHistoryAriaLabel": "Открыть историю переписки"
+    "newChatLabel": "Новый чат",
+
+    "historyLabel": "История"
   }
 }

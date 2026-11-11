@@ -275,7 +275,8 @@
       "viewAllResources": "Vedi Tutte le Risorse per le Crisi",
       "continueAnyway": "Continua comunque a chattare con Thera"
     },
-    "startNewChatAriaLabel": "Avvia nuova chat",
-    "openHistoryAriaLabel": "Apri cronologia conversazioni"
+    "newChatLabel": "Nuova chat",
+
+    "historyLabel": "Cronologia"
   }
 }

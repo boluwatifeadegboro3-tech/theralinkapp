@@ -275,7 +275,8 @@
       "viewAllResources": "Xem tất cả nguồn hỗ trợ khủng hoảng",
       "continueAnyway": "Vẫn tiếp tục trò chuyện với Thera"
     },
-    "startNewChatAriaLabel": "Bắt đầu cuộc trò chuyện mới",
-    "openHistoryAriaLabel": "Mở lịch sử trò chuyện"
+    "newChatLabel": "Cuộc trò chuyện mới",
+
+    "historyLabel": "Lịch sử"
   }
 }

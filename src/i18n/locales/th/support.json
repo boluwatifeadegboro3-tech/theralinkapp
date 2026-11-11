@@ -275,7 +275,8 @@
       "viewAllResources": "ดูแหล่งช่วยเหลือในภาวะวิกฤตทั้งหมด",
       "continueAnyway": "พูดคุยกับ Thera ต่อไป"
     },
-    "startNewChatAriaLabel": "เริ่มแชทใหม่",
-    "openHistoryAriaLabel": "เปิดประวัติการสนทนา"
+    "newChatLabel": "แชทใหม่",
+
+    "historyLabel": "ประวัติ"
   }
 }

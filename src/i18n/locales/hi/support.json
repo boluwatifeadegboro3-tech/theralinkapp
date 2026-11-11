@@ -275,7 +275,8 @@
       "viewAllResources": "सभी संकट संसाधन देखें",
       "continueAnyway": "फिर भी थेरा से बातचीत जारी रखें"
     },
-    "startNewChatAriaLabel": "नई चैट शुरू करें",
-    "openHistoryAriaLabel": "बातचीत का इतिहास खोलें"
+    "newChatLabel": "नई चैट",
+
+    "historyLabel": "इतिहास"
   }
 }

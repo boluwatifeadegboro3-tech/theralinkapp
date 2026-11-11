@@ -275,7 +275,8 @@
       "viewAllResources": "查看所有危机资源",
       "continueAnyway": "仍然继续与 Thera 聊天"
     },
-    "startNewChatAriaLabel": "开始新对话",
-    "openHistoryAriaLabel": "打开对话历史"
+    "newChatLabel": "新对话",
+
+    "historyLabel": "历史"
   }
 }

@@ -275,7 +275,8 @@
       "viewAllResources": "Tüm Kriz Kaynaklarını Gör",
       "continueAnyway": "Yine de Thera ile sohbete devam et"
     },
-    "startNewChatAriaLabel": "Yeni sohbet başlat",
-    "openHistoryAriaLabel": "Sohbet geçmişini aç"
+    "newChatLabel": "Yeni sohbet",
+
+    "historyLabel": "Geçmiş"
   }
 }

@@ -271,7 +271,7 @@ export function SupportChatContainer() {
           {/* Header */}
           <div className="flex items-start justify-between gap-3 w-full max-w-2xl mx-auto px-5 sm:px-8 pt-5 pb-3 shrink-0">
             <div className="min-w-0">
-              <h1 className="font-display text-[26px] sm:text-4xl leading-tight tracking-tight text-foreground">
+              <h1 className="font-display text-[22px] sm:text-[28px] leading-tight tracking-tight text-foreground">
                 {t('support:chatConcept.title', 'Chat with Thera')}
               </h1>
               <p className="mt-1.5 text-sm text-muted-foreground">
@@ -283,24 +283,24 @@ export function SupportChatContainer() {
               </span>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleNewChat}
-                className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
-                aria-label={t('support:chatContainer.startNewChatAriaLabel')}
+                className="h-8 px-2.5 gap-1.5 text-muted-foreground hover:text-foreground"
               >
                 <PenSquare className="w-4 h-4" />
+                <span className="text-xs font-medium">{t('support:chatContainer.newChatLabel', 'New chat')}</span>
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setHistoryOpen(true)}
-                className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
-                aria-label={t('support:chatContainer.openHistoryAriaLabel')}
+                className="h-8 px-2.5 gap-1.5 text-muted-foreground hover:text-foreground"
               >
                 <History className="w-4 h-4" />
+                <span className="text-xs font-medium">{t('support:chatContainer.historyLabel', 'History')}</span>
               </Button>
             </div>
           </div>
