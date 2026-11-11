@@ -1,9 +1,12 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen, fireEvent } from "@/test/test-utils";
+import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 
+const { rpcMock } = vi.hoisted(() => ({
+  rpcMock: vi.fn().mockResolvedValue({ data: null, error: null }),
+}));
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { rpc: vi.fn().mockResolvedValue({ data: null, error: null }) },
+  supabase: { rpc: rpcMock },
 }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 
@@ -66,5 +69,36 @@ describe("UserCard accessibility", () => {
 
     expect(await axe(container)).toHaveNoViolations();
     expect(await axe(dialog)).toHaveNoViolations();
+  });
+
+  it("has no axe violations with the read-only caseload panel expanded for a therapist row", async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{
+        active_client_count: 12,
+        open_risk_flag_count: 2,
+        quiet_7d_count: 3,
+        quiet_14d_count: 1,
+      }],
+      error: null,
+    });
+
+    const { container } = render(
+      <UserCard
+        profile={baseProfile}
+        role="therapist"
+        hasGrant={false}
+        onRoleChange={vi.fn()}
+        onAddStrike={vi.fn()}
+        onDeleteAccount={vi.fn()}
+        onGrantPremium={vi.fn()}
+        onRevokePremium={vi.fn()}
+      />
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /view caseload/i }));
+    await waitFor(() => expect(screen.getByText(/active clients/i)).toBeTruthy());
+    await screen.findByText("12");
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
