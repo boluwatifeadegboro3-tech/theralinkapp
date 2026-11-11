@@ -14,7 +14,7 @@ import { CredentialReverificationBanner } from '../CredentialReverificationBanne
 import { ClientTriageList } from '../ClientTriageList';
 import { therapistFullName } from '@/lib/therapistName';
 import { Link } from 'react-router-dom';
-import { Inbox } from 'lucide-react';
+import { Inbox, Users, CalendarDays, CheckCircle2, Activity } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface HomeViewProps {
@@ -257,21 +257,29 @@ export function HomeView({
 
   const stats = [
     {
+      icon: Users,
+      tone: 'sage',
       label: t('homeView.stats.activeClients'),
       value: activeClients.length,
       sub: t('homeView.stats.connectedToYou'),
     },
     {
+      icon: CalendarDays,
+      tone: 'sage',
       label: t('homeView.stats.sessionsToday'),
       value: todaySessions.length,
       sub: nextSessionTime ? t('homeView.stats.nextAt', { time: nextSessionTime }) : t('homeView.stats.noneScheduled'),
     },
     {
+      icon: CheckCircle2,
+      tone: 'sage',
       label: t('homeView.stats.checkInsToday'),
       value: checkInsToday,
       sub: t('homeView.stats.acrossAllClients'),
     },
     {
+      icon: Activity,
+      tone: moodTrendDown ? 'warning' : 'sage',
       label: t('homeView.stats.avgClientMood'),
       value: moodAvg.current != null ? moodAvg.current : '—',
       sub: moodDelta == null
@@ -333,20 +341,14 @@ export function HomeView({
           </span>
         </Link>
       )}
-      {/* Hero greeting band */}
-      <section
-        className="rounded-[24px] px-6 py-7 md:px-8"
-        style={{ background: 'linear-gradient(135deg, #e8f0ec 0%, #f0ece0 100%)' }}
-      >
-        <p className="eyebrow mb-3">{format(new Date(), 'EEEE · MMMM d')}</p>
-        <h1 className="font-display font-light text-3xl md:text-[30px] leading-[1.15] tracking-tight text-foreground">
-          {greetingFor(t)},{' '}
-          <em className="font-display italic text-primary not-italic font-normal">
-            {therapistFullName(profile as any)}
-          </em>
+      {/* Greeting */}
+      <section className="flex flex-col gap-1 pt-1">
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{format(new Date(), 'EEEE · MMMM d')}</p>
+        <h1 className="text-[26px] md:text-[28px] font-semibold leading-tight tracking-tight text-foreground">
+          {greetingFor(t)}, {therapistFullName(profile as any)}
         </h1>
-        <p className="mt-3 text-sm text-muted-foreground font-sans">
-          {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
+        <p className="text-sm text-muted-foreground">
+          {t('homeView.brandLine', 'Support today. Brighter tomorrows.')} · {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
         </p>
       </section>
 
@@ -356,27 +358,26 @@ export function HomeView({
           still in flight rather than briefly showing 0/— before the real
           numbers land. */}
       {(loadingSessions || loadingStats) ? (
-        <div className="grid grid-cols-4 divide-x divide-card-border rounded-[18px] bg-card border border-card-border">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="px-2 py-3 text-center min-w-0 space-y-2">
+            <div key={i} className="rounded-2xl border border-card-border bg-card p-5 min-w-0 space-y-2">
               <Skeleton className="h-[22px] w-8 mx-auto" />
               <Skeleton className="h-[10px] w-12 mx-auto" />
             </div>
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-[18px] bg-card-border border border-card-border">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4">
           {stats.map((s) => (
-            <div key={s.label} className="bg-card px-4 py-4 min-w-0">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium leading-tight">
-                {s.label}
-              </p>
-              <p className="mt-2 font-sans text-2xl font-semibold leading-none text-foreground tabular-nums">
-                {s.value}
-              </p>
-              <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground truncate" title={s.sub}>
-                {s.sub}
-              </p>
+            <div key={s.label} className="flex items-start gap-4 rounded-2xl border border-card-border bg-card p-4 md:p-5 min-w-0 shadow-[0_1px_2px_hsl(var(--foreground)/0.03)]">
+              <span className={`hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${s.tone === 'warning' ? 'bg-warning/15 text-warning' : 'bg-sage-pale text-forest'}`}>
+                <s.icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[13px] leading-tight text-muted-foreground">{s.label}</p>
+                <p className="mt-1.5 font-sans text-[28px] font-semibold leading-none text-foreground tabular-nums">{s.value}</p>
+                <p className="mt-2 text-[11.5px] leading-snug text-muted-foreground truncate" title={s.sub}>{s.sub}</p>
+              </div>
             </div>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMomentClose } from '@/hooks/useMomentClose';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -56,18 +56,18 @@ export function MomentChrome({
           type="button"
           onClick={() => close()}
           aria-label={t('chrome.closeAria')}
-          className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
-          style={{ color: muted, opacity: 0.75 }}
+          className="w-11 h-11 rounded-full flex items-center justify-center transition-[opacity,background-color] duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+          style={{ color: darkText ? 'rgba(247,244,239,0.85)' : 'rgba(42,38,32,0.7)', background: darkText ? 'rgba(247,244,239,0.08)' : 'rgba(42,38,32,0.05)' }}
         >
-          <X className="w-5 h-5" strokeWidth={1.5} />
+          <ChevronLeft className="w-5 h-5" strokeWidth={1.6} />
         </button>
         <span
-          className="text-[10px] uppercase font-semibold"
+          className="text-[11px] uppercase font-semibold"
           style={{ letterSpacing: '2.5px', color: labelTone }}
         >
-          {t('chrome.label')}
+          {t('chrome.rightNow', 'Right now')}
         </span>
-        <span className="w-10 h-10" />
+        <span className="w-11 h-11" />
       </div>
 
       {/* Body */}

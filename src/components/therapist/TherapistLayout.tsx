@@ -35,21 +35,21 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
 
   return (
     <SidebarProvider defaultOpen>
-      <div className="theme-clinical min-h-screen flex w-full bg-background">
+      <div className="theme-clinical min-h-screen flex w-full bg-cream">
         {/* Sidebar is rendered but visually hidden below lg via its own responsive class */}
         <div className="hidden lg:block sticky top-0 h-screen shrink-0">
           <TherapistSidebar activeView={activeView} onViewChange={onViewChange} />
         </div>
 
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-14 flex items-center justify-between border-b border-border px-5 bg-card/90 backdrop-blur-md shrink-0">
+          <header className="h-16 flex items-center justify-between border-b border-border/70 px-5 lg:px-8 bg-cream/90 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold text-foreground">{t(`therapistSidebar.items.${activeView}`)}</span>
             </div>
             <Link
               to="/dashboard?as=client"
               onClick={() => { try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {} }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-xs font-medium text-foreground hover:bg-muted transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border bg-card text-xs font-medium text-foreground hover:bg-muted transition-colors"
               aria-label={t('therapistLayout.clientDashboardAria')}
             >
               <LayoutDashboard className="w-3.5 h-3.5" />

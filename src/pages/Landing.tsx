@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
-import { EditorialHero } from '@/components/landing/editorial/EditorialHero';
+import { ConceptHero } from '@/components/landing/concept/ConceptHero';
+import { ConceptFeatures } from '@/components/landing/concept/ConceptFeatures';
 import { LanguageSelector } from '@/components/LanguageSelector';
 
 import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
@@ -24,11 +25,11 @@ import { PrivacySection } from '@/components/landing/editorial/client/PrivacySec
 
 import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaClient';
 import { useTranslation } from 'react-i18next';
+import { Sprout } from 'lucide-react';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { ScrollFade } from '@/components/landing/ScrollFade';
 import { GsapReveal } from '@/components/landing/GsapReveal';
 import { tapStyle, tapScaleClass } from '@/components/landing/microInteractions';
-import { HeroPreviewCards } from '@/components/landing/editorial/HeroPreviewCards';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
@@ -124,33 +125,37 @@ export default function Landing() {
         }}
       >
 
-        <Link to="/" className="font-display text-[22px] font-semibold tracking-tight" style={{ color: 'var(--ll-ink)' }}>
-          Thera<span style={{ color: 'var(--ll-sage)' }}>link</span>
+        <Link to="/" className="flex items-center gap-2.5 font-display text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
+          <Sprout className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
+          Theralink
         </Link>
-        <div className="hidden md:flex items-center gap-9">
-          <a href="#how-it-works" className={`text-[14px] transition-colors hover:opacity-100 ${tapScaleClass}`} style={{ color: 'var(--ll-ink-light)', ...tapStyle }}>
-            {t('nav.howItWorks')}
-          </a>
-          <a href="#features" className={`text-[14px] transition-colors hover:opacity-100 ${tapScaleClass}`} style={{ color: 'var(--ll-ink-light)', ...tapStyle }}>
-            {t('nav.features')}
-          </a>
-          <a href="#faq" className={`text-[14px] transition-colors hover:opacity-100 ${tapScaleClass}`} style={{ color: 'var(--ll-ink-light)', ...tapStyle }}>
-            {t('nav.faq')}
-          </a>
+        <div className="hidden lg:flex items-center gap-8">
+          {[
+            { to: '/become-therapist', label: t('concept.navProviders', 'For providers') },
+            { to: '/enterprise', label: t('concept.navOrganisations', 'For organisations') },
+            { to: '/clinical-evidence', label: t('concept.navResources', 'Resources') },
+            { to: '/become-therapist#pricing', label: t('concept.navPricing', 'Pricing') },
+          ].map((item) => (
+            <Link key={item.label} to={item.to} className={`text-[14px] transition-colors hover:text-foreground ${tapScaleClass}`} style={{ color: 'var(--ll-ink-light)', ...tapStyle }}>
+              {item.label}
+            </Link>
+          ))}
+        </div>
+        <div className="hidden md:flex items-center gap-3">
           <LanguageSelector className="h-9 w-9" />
           <Link
             to="/auth"
-            className={`inline-flex items-center justify-center h-9 px-4 rounded-full text-[14px] font-medium border transition-colors whitespace-nowrap ${tapScaleClass}`}
-            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)', ...tapStyle }}
+            className={`inline-flex items-center justify-center h-10 px-4 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap ${tapScaleClass}`}
+            style={{ color: 'var(--ll-ink)', ...tapStyle }}
           >
             {t('nav.signIn')}
           </Link>
           <Link
             to="/auth?mode=signup"
-            className={`inline-flex items-center justify-center h-9 px-5 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap ${tapScaleClass}`}
+            className={`inline-flex items-center justify-center h-10 px-6 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap ${tapScaleClass}`}
             style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
           >
-            {t('nav.signUp')}
+            {t('concept.getStarted', 'Get started')}
           </Link>
         </div>
         <div className="md:hidden flex items-center gap-1.5">
@@ -176,14 +181,8 @@ export default function Landing() {
       <AddToHomeBanner />
 
       <main className="flex-1">
-        <ScrollFade>
-          <EditorialHero audience={audience} onAudienceChange={setAudience} />
-        </ScrollFade>
-
-        {/* Phone: the product preview gets a screen of its own */}
-        <ScrollFade className="lg:hidden min-h-[80dvh] flex items-center justify-center px-6 py-12">
-          <HeroPreviewCards variant="stacked" audience={audience} />
-        </ScrollFade>
+        <ConceptHero audience={audience} onAudienceChange={setAudience} />
+        <ConceptFeatures audience={audience} />
 
         {audience === 'therapist' ? (
           <>
