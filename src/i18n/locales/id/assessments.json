@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Jawabanmu sejauh ini tidak akan disimpan.",
     "cancelConfirmDiscard": "Berhenti dan buang",
     "cancelConfirmKeepGoing": "Lanjutkan",
-    "cancelConfirmTitle": "Hentikan asesmen ini?"
+    "cancelConfirmTitle": "Hentikan asesmen ini?",
+    "eyebrow": "Pemeriksaan"
   },
   "trend": {
     "trendTitle": "Tren {{name}}",

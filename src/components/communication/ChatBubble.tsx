@@ -29,13 +29,13 @@ export function ChatBubble({
       )}
       <div
         className={cn(
-          'rounded-2xl px-4 py-2 break-words',
+          'rounded-3xl px-5 py-3 break-words',
           isOwn
-            ? 'bg-primary text-primary-foreground rounded-br-md'
-            : 'bg-muted text-foreground rounded-bl-md'
+            ? 'bg-sage-pale text-foreground rounded-br-lg'
+            : 'bg-card border border-card-border/70 text-foreground rounded-bl-lg'
         )}
       >
-        <p className="text-sm whitespace-pre-wrap">{content}</p>
+        <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{content}</p>
       </div>
       <div className="flex items-center gap-1 px-2">
         <span className="text-xs text-muted-foreground">

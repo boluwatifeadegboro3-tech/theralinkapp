@@ -88,7 +88,8 @@
     "cancelConfirmTitle": "Deze vragenlijst stoppen?",
     "cancelConfirmDescription": "Je antwoorden tot nu toe worden niet opgeslagen.",
     "cancelConfirmKeepGoing": "Doorgaan",
-    "cancelConfirmDiscard": "Stoppen en verwijderen"
+    "cancelConfirmDiscard": "Stoppen en verwijderen",
+    "eyebrow": "Check-up"
   },
   "trend": {
     "trendTitle": "{{name}}-trend",

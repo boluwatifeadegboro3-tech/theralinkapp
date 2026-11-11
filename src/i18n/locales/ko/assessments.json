@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "지금까지 작성한 답변은 저장되지 않습니다.",
     "cancelConfirmDiscard": "중단하고 삭제",
     "cancelConfirmKeepGoing": "계속하기",
-    "cancelConfirmTitle": "이 평가를 중단하시겠습니까?"
+    "cancelConfirmTitle": "이 평가를 중단하시겠습니까?",
+    "eyebrow": "점검"
   },
   "trend": {
     "trendTitle": "{{name}} 추이",

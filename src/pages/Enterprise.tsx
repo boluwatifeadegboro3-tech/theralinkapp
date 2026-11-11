@@ -81,12 +81,12 @@ export default function Enterprise() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
       {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+      <header className="bg-background">
         <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
               <TheralinkLogo size="lg" />
-              <span className="text-xl font-bold text-foreground hidden sm:inline">Theralink</span>
+              <span className="font-display text-2xl tracking-tight text-forest hidden sm:inline">Theralink</span>
             </Link>
             <Badge variant="secondary" className="bg-primary/10 text-primary text-xs sm:text-sm shrink-0">
               <span className="hidden sm:inline">{t('header.title')}</span>
@@ -123,7 +123,7 @@ export default function Enterprise() {
               </div>
             )}
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{organization.name}</h1>
+              <h1 className="font-display text-[40px] md:text-[52px] leading-tight tracking-tight text-forest">{organization.name}</h1>
               <p className="text-muted-foreground capitalize">{t('enterprisePage.accountType', { type: organization.type })}</p>
             </div>
           </div>
@@ -131,8 +131,8 @@ export default function Enterprise() {
 
         {/* License Status */}
         {license && (
-          <Card className="mb-6">
-            <CardContent className="p-4">
+          <Card className="mb-6 rounded-3xl border-card-border/70 shadow-none">
+            <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center">
@@ -150,7 +150,7 @@ export default function Enterprise() {
                 <div className="w-32">
                   <Progress 
                     value={(license.used_seats / license.seat_count) * 100} 
-                    className="h-2"
+                    className="h-2.5 bg-muted [&>div]:bg-forest"
                   />
                 </div>
               </div>
@@ -161,36 +161,36 @@ export default function Enterprise() {
         <Tabs defaultValue="dashboard" className="space-y-6">
           <div className="relative">
             <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
-              <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
-                <TabsTrigger value="dashboard" className="whitespace-nowrap gap-2">
+              <TabsList className="inline-flex h-12 items-center gap-1 rounded-full bg-muted p-1 w-max">
+                <TabsTrigger value="dashboard" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <BarChart3 className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.dashboard')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="members" className="whitespace-nowrap gap-2">
+                <TabsTrigger value="members" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <Users className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.members')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="departments" className="whitespace-nowrap gap-2">
+                <TabsTrigger value="departments" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <FolderKanban className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.departments')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="invite" className="whitespace-nowrap gap-2">
+                <TabsTrigger value="invite" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <UserPlus className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.invite')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="analytics" className="whitespace-nowrap gap-2">
+                <TabsTrigger value="analytics" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <TrendingUp className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.analytics')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="progress" className="whitespace-nowrap gap-2">
+                <TabsTrigger value="progress" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <BarChart3 className="h-4 w-4" />
                   <span className="hidden sm:inline">Progress</span>
                 </TabsTrigger>
-                <TabsTrigger value="billing" className="whitespace-nowrap gap-2">
+                <TabsTrigger value="billing" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <CreditCard className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.billing')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="settings" className="whitespace-nowrap gap-2">
+                <TabsTrigger value="settings" className="whitespace-nowrap gap-2 rounded-full px-4">
                   <Settings className="h-4 w-4" />
                   <span className="hidden sm:inline">{t('tabs.settings')}</span>
                 </TabsTrigger>

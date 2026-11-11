@@ -14,13 +14,15 @@ import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
 import { SessionPrepTab } from './SessionPrepTab';
 import { BetweenSessionActivity } from './BetweenSessionActivity';
+import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
+import { FlagConcernDialog } from './FlagConcernDialog';
 import { ScheduleVideoModal, ChatWindow } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, CalendarPlus,
-   MessageCircle, ChevronRight, Brain
+   MessageCircle, ChevronRight, Brain, Flag
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Client, Assignment } from './types';
@@ -94,6 +96,8 @@ export function TherapistWorkspace({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTab]);
   const [scheduleOpen, setScheduleOpen] = useState(false);
+  const [flagConcernOpen, setFlagConcernOpen] = useState(false);
+  const [flagConcernDraft, setFlagConcernDraft] = useState('');
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -349,6 +353,15 @@ export function TherapistWorkspace({
           }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
             <Video className="h-3.5 w-3.5" /> {t('workspace.videoCall')}
           </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium border-destructive/30 text-destructive hover:bg-destructive/5"
+            onClick={() => { setFlagConcernDraft(''); setFlagConcernOpen(true); }}
+            disabled={!selectedClientId}
+          >
+            <Flag className="h-3.5 w-3.5" /> {t('workspace.flagConcern')}
+          </Button>
       </div>
 
 
@@ -380,11 +393,21 @@ export function TherapistWorkspace({
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
         <div className="space-y-4">
+          <WorkspaceClinicalContext
+            key={`context-${selectedClientId}`}
+            clientUserId={selectedClientId}
+            clientName={selectedClient?.profile.nickname || undefined}
+          />
           <SessionNotesEditor
             key={selectedClientId}
             therapistId={user.id}
             clientId={selectedClientId}
+            clientName={selectedClient?.profile.nickname || undefined}
             onSave={() => setNotesRefreshTrigger((n) => n + 1)}
+            onRequestFlagConcern={(draftNote) => {
+              setFlagConcernDraft(draftNote);
+              setFlagConcernOpen(true);
+            }}
           />
           <SessionNotesHistory
             therapistId={user.id}
@@ -576,6 +599,20 @@ export function TherapistWorkspace({
           onOpenChange={(open) => { setScheduleOpen(open); if (!open) refetchSessions(); }}
           therapistClientId={selectedTCId}
           clientName={selectedClient.profile.nickname || 'Client'}
+        />
+      )}
+
+      {/* Flag a concern — reachable from the pills row above and from the
+          crisis session-note confirmation (SessionNotesEditor), both of
+          which only ever set flagConcernOpen/flagConcernDraft, never write
+          risk_flags directly themselves. */}
+      {selectedClientId && (
+        <FlagConcernDialog
+          open={flagConcernOpen}
+          onOpenChange={setFlagConcernOpen}
+          clientUserId={selectedClientId}
+          clientName={selectedClient?.profile.nickname || 'Client'}
+          initialNote={flagConcernDraft}
         />
       )}
     </div>

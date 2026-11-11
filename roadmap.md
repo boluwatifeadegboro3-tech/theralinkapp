@@ -103,4 +103,5 @@
 - [ ] Phone sign-in screen with forest photo (concept)
 
 - [x] Redesign pass 1: sign-in photo screen, all Right Now screens cream, check-in slider, minimal home, minimal therapist console, Get help, History, Library title, Settings icons
-- [ ] Redesign pass 2: Library photo programme cards + lesson reader, one-question check-ups and result screen, onboarding cards, Messages, Find a therapist, Organization portal, therapist session note + homework drawer
+- [x] Redesign pass 2: Library photo programme cards + lesson reader, one-question check-ups and result screen, onboarding cards, Messages, Find a therapist, Organization portal, therapist session note editor
+- [ ] Optional polish: homework assignment panel as a side drawer, organisation invite screen layout

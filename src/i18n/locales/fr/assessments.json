@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Vos réponses jusqu'ici ne seront pas enregistrées.",
     "cancelConfirmDiscard": "Arrêter et abandonner",
     "cancelConfirmKeepGoing": "Continuer",
-    "cancelConfirmTitle": "Arrêter cette évaluation ?"
+    "cancelConfirmTitle": "Arrêter cette évaluation ?",
+    "eyebrow": "Bilan"
   },
   "trend": {
     "trendTitle": "Tendance {{name}}",

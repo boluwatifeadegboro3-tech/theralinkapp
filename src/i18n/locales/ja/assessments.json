@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "これまでの回答は保存されません。",
     "cancelConfirmDiscard": "中止して破棄",
     "cancelConfirmKeepGoing": "続ける",
-    "cancelConfirmTitle": "この評価を中止しますか？"
+    "cancelConfirmTitle": "この評価を中止しますか？",
+    "eyebrow": "チェック"
   },
   "trend": {
     "trendTitle": "{{name}}の推移",

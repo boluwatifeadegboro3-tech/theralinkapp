@@ -125,7 +125,8 @@
     "cancelConfirmDescription": "अब तक के आपके उत्तर सहेजे नहीं जाएंगे।",
     "cancelConfirmDiscard": "रोकें और छोड़ें",
     "cancelConfirmKeepGoing": "जारी रखें",
-    "cancelConfirmTitle": "क्या इस मूल्यांकन को रोकना है?"
+    "cancelConfirmTitle": "क्या इस मूल्यांकन को रोकना है?",
+    "eyebrow": "जाँच"
   },
   "trend": {
     "needMoreData": "अपना रुझान देखने के लिए कम से कम 2 मूल्यांकन पूरे करें",

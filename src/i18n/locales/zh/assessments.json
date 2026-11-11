@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "到目前为止的回答将不会被保存。",
     "cancelConfirmDiscard": "停止并放弃",
     "cancelConfirmKeepGoing": "继续",
-    "cancelConfirmTitle": "要停止此次评估吗？"
+    "cancelConfirmTitle": "要停止此次评估吗？",
+    "eyebrow": "自查"
   },
   "trend": {
     "trendTitle": "{{name}}趋势",

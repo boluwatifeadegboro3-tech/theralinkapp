@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Şimdiye kadar verdiğin yanıtlar kaydedilmeyecek.",
     "cancelConfirmDiscard": "Durdur ve sil",
     "cancelConfirmKeepGoing": "Devam et",
-    "cancelConfirmTitle": "Bu değerlendirmeyi durdurmak istiyor musun?"
+    "cancelConfirmTitle": "Bu değerlendirmeyi durdurmak istiyor musun?",
+    "eyebrow": "Kontrol"
   },
   "trend": {
     "trendTitle": "{{name}} Eğilimi",

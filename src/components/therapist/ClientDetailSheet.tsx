@@ -11,12 +11,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck, BarChart3 } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck, BarChart3, Flag } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
+import { FlagConcernDialog } from './FlagConcernDialog';
 import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { ClientPatternDetection } from './ClientPatternDetection';
 import { SessionChargesCard } from './SessionChargesCard';
@@ -105,6 +106,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
   const [suggestOpen, setSuggestOpen] = useState(false);
+  const [flagConcernOpen, setFlagConcernOpen] = useState(false);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
 
   const clientName = client.profile.nickname || 'Client';
@@ -228,6 +230,19 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
     }
   };
 
+  // Re-pull just the risk-flags list after the therapist flags a new
+  // concern (Flag a concern), rather than re-running the whole fetchAll
+  // effect, so the rest of the sheet doesn't flash back into its loading
+  // state for an unrelated write.
+  const refetchRiskFlags = async () => {
+    if (!user) return;
+    const { data } = await supabase.rpc('get_client_risk_flags_for_therapist', {
+      p_therapist_id: user.id,
+      p_client_id: client.client_user_id,
+    });
+    setRiskFlags(((data as any[]) || []).filter((f: any) => !f.resolved));
+  };
+
   const moodIcon = client.moodTrend === 'up'
     ? <TrendingUp className="h-4 w-4 text-[hsl(var(--success,142_70%_45%))]" />
     : client.moodTrend === 'down'
@@ -317,6 +332,14 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               >
                 <ClipboardEdit className="h-4 w-4 stroke-[2.25]" />
                 {t('clientDetail.openWorkspace')}
+              </Button>
+              <Button
+                variant="outline"
+                className="h-11 px-5 rounded-pill bg-card border border-destructive/30 text-destructive font-sans font-semibold text-sm gap-2 hover:border-destructive/50 hover:bg-destructive/5 shrink-0"
+                onClick={() => setFlagConcernOpen(true)}
+              >
+                <Flag className="h-4 w-4 stroke-[2.25]" />
+                {t('clientDetail.flagConcern')}
               </Button>
             </div>
           </SheetHeader>
@@ -656,6 +679,13 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
         onOpenChange={setSuggestOpen}
         clientId={client.client_user_id}
         clientName={clientName}
+      />
+      <FlagConcernDialog
+        open={flagConcernOpen}
+        onOpenChange={setFlagConcernOpen}
+        clientUserId={client.client_user_id}
+        clientName={clientName}
+        onFlagged={refetchRiskFlags}
       />
     </>
   );

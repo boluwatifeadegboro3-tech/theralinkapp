@@ -565,7 +565,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <button
             type="button"
             onClick={() => (carryingLabels.length > 0 ? setCarryingOpen(true) : onEditLifeContext())}
-            className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             Manage focus areas
           </button>

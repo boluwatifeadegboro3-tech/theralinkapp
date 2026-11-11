@@ -4,7 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
 import confetti from 'canvas-confetti';
-import { ArrowRight, ArrowLeft, Lock, Heart, Check, Shield, Plus, X } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Lock, Check, Shield, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -387,7 +387,8 @@ export default function Onboarding() {
       className="min-h-screen bg-background py-8 px-5"
     >
       <div className="max-w-md mx-auto">
-        <div className="flex justify-end mb-2">
+        <div className="flex items-center justify-between mb-8">
+          <span className="font-display text-[28px] tracking-tight text-forest">Theralink</span>
           <button
             type="button"
             onClick={() => {
@@ -398,41 +399,29 @@ export default function Onboarding() {
             {t('onboarding.signOut')}
           </button>
         </div>
-        <div className="flex items-center justify-center gap-2 mb-8">
-          <TheralinkLogo size="lg" />
-          <span className="font-display font-light text-2xl tracking-tight text-foreground">
-            Thera<span className="text-primary">link</span>
-          </span>
-        </div>
 
         {/* Progress */}
-        <div className="mb-8 space-y-2">
+        <div className="mb-8 space-y-2.5">
+          <p className="text-[15px] text-foreground/80">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
           <div className="flex gap-1">
             {Array.from({ length: TOTAL }).map((_, i) => (
               <div
                 key={i}
                 className={cn(
                   'flex-1 h-1.5 rounded-full transition-all duration-500',
-                  i < step ? 'bg-primary' : 'bg-muted'
+                  i < step ? 'bg-forest' : 'bg-muted'
                 )}
               />
             ))}
           </div>
-          <p className="text-[11px] text-muted-foreground text-center">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
         </div>
 
-        <div className="rounded-3xl bg-card border border-card-border p-6 md:p-7">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Heart className="h-5 w-5 text-primary" />
-            </div>
-            <p className="eyebrow">{t('onboarding.gettingToKnowYou')}</p>
-          </div>
+        <div>
 
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div key="s1" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step1.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
                 <div className="space-y-2">
@@ -466,7 +455,7 @@ export default function Onboarding() {
 
             {step === 2 && (
               <motion.div key="s2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step2.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
                 <div className="grid grid-cols-1 gap-2">
@@ -479,8 +468,8 @@ export default function Onboarding() {
                       type="button"
                       onClick={() => setHasTherapist(opt.id as 'yes' | 'no')}
                       className={cn(
-                        'h-14 rounded-2xl border text-sm font-medium font-sans text-left px-4 transition-colors',
-                        hasTherapist === opt.id ? 'border-primary bg-primary/5 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                        'h-16 rounded-2xl border text-[16px] font-medium font-sans text-left px-5 transition-colors',
+                        hasTherapist === opt.id ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
                       )}
                     >
                       {opt.label}
@@ -492,7 +481,7 @@ export default function Onboarding() {
 
             {step === 3 && hasTherapist === 'yes' && (
               <motion.div key="s3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
 
@@ -608,7 +597,7 @@ export default function Onboarding() {
 
             {step === 4 && (
               <motion.div key="s4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                   <Trans i18nKey="onboarding.step4.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
                 <p className="text-xs text-muted-foreground">{t('onboarding.step4.helper')}</p>
@@ -677,7 +666,7 @@ export default function Onboarding() {
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                     <Shield className="h-5 w-5 text-primary" />
                   </div>
-                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                     <Trans i18nKey="onboarding.step6.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                   </h2>
                 </div>
@@ -744,7 +733,7 @@ export default function Onboarding() {
                   <div className="w-14 h-14 rounded-full bg-card/70 flex items-center justify-center mx-auto mb-4">
                     <Lock className="h-6 w-6 text-primary" strokeWidth={2.25} />
                   </div>
-                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
                     <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                   </h2>
                   <p className="text-sm text-muted-foreground mt-3 leading-relaxed">

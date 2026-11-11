@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Twoje dotychczasowe odpowiedzi nie zostaną zapisane.",
     "cancelConfirmDiscard": "Przerwij i odrzuć",
     "cancelConfirmKeepGoing": "Kontynuuj",
-    "cancelConfirmTitle": "Przerwać tę ocenę?"
+    "cancelConfirmTitle": "Przerwać tę ocenę?",
+    "eyebrow": "Sprawdzenie"
   },
   "trend": {
     "trendTitle": "Trend: {{name}}",
