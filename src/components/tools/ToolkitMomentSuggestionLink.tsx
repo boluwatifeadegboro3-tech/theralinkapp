@@ -17,7 +17,7 @@ import { getToolkitMomentSuggestion } from '@/lib/momentRecommendations';
  * a loading or error state.
  */
 export function ToolkitMomentSuggestionLink({ toolType, className }: { toolType: string; className?: string }) {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common', 'moments']);
   const [dismissed, setDismissed] = useState(false);
   const suggestion = getToolkitMomentSuggestion(toolType);
   if (!suggestion || dismissed) return null;
@@ -28,12 +28,12 @@ export function ToolkitMomentSuggestionLink({ toolType, className }: { toolType:
         to={suggestion.to}
         className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
       >
-        {suggestion.rawLabel} <ArrowRight className="h-3 w-3" />
+        {t(`grid.${suggestion.labelKey}`, { ns: 'moments' })} <ArrowRight className="h-3 w-3" />
       </Link>
       <button
         type="button"
         onClick={() => setDismissed(true)}
-        aria-label={t('aria.dismiss')}
+        aria-label={t('aria.dismiss', { ns: 'common' })}
         className="p-1 text-muted-foreground hover:text-foreground"
       >
         <X className="h-3 w-3" />
