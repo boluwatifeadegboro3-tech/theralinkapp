@@ -12,6 +12,29 @@ import { scanForCrisisLanguage } from "../_shared/risk-keywords.ts";
 import { buildCrisisResourceText } from "../_shared/crisis-resources.ts";
 import { LANGUAGE_NAMES } from "../_shared/language-names.ts";
 
+// Real Toolkit exercise ids Thera may deep-link a suggestion chip to (see
+// "## Suggestion chips" in SYSTEM_PROMPT below). Kept in sync with the
+// client-side list of the same name in src/lib/toolkitTools.ts — which is
+// in turn kept in sync with the real tool components in
+// src/components/tools/useToolSections.tsx — both checked against this
+// array by src/lib/__tests__/toolkitTools.test.ts. Never used to generate a
+// route directly: the client always re-validates the id itself before
+// navigating, through the same appRoutes.ts check it uses for every other
+// AI-suggested destination, so a drifted or otherwise-wrong id here still
+// can't produce a dead link — it only stops being an option Thera is told
+// about.
+const TOOLKIT_TOOL_IDS = [
+  "thought-challenge", "belief-examination", "worry-tree", "exposure-ladder", "leaves-stream", "rejection-reframe",
+  "breathing", "grounding", "tipp", "urge-surfing", "safe-place", "self-soothing", "opposite-action", "vagus-reset",
+  "behaviour-log", "rumination-timer", "trigger-tracker", "energy-audit", "boundary-builder", "joy-menu", "sleep-wind-down",
+  "anxiety-cycle", "cognitive-distortions", "stress-response", "attachment-styles", "window-of-tolerance",
+  "habit-tracker", "micro-goals", "values-compass", "task-deescalator",
+  "crisis-plan", "relapse-prevention",
+  "session-prep", "weekly-reflection", "worry-time", "change-readiness", "communication-templates", "social-confidence",
+  "reset", "focus-block", "burnout-check",
+  "phq9", "gad7", "who5", "dass21", "core10", "ors", "srs", "assessment-history",
+];
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -76,6 +99,8 @@ After EVERY reply, append a single line at the very end in this exact format:
 - 2 or 3 chips. Keep each chip under 4 words.
 - Match the emotional context. Examples: "Tell me more", "I want to sit with that", "Open journal", "Try a Moment", "Not now".
 - After a crisis acknowledgement the chips MUST be: Get help now | I'm safe, just struggling
+- When — and only when — you are recommending ONE specific Toolkit exercise by name (not journaling, not a Moment, not a general "check out the toolkit"), make that one chip a deep link instead of plain text, written as "<short label>::tool:<id>" (the label before "::" still under 4 words). <id> MUST be exactly one of: ${TOOLKIT_TOOL_IDS.join(", ")} — never invent, abbreviate or guess an id, and never put more than one tool link in the same chip line. Everything else (journaling, a Moment, "not now", general check-ins) stays a plain-text chip.
+  Example: [CHIPS] Try the Worry Tree::tool:worry-tree | Not now
 - Never include the [CHIPS] line anywhere except the final line.`;
 
 // Empty. adaptive guidance now lives inside the main prompt.

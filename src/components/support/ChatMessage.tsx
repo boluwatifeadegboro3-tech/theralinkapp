@@ -7,6 +7,7 @@ import ReactMarkdown from 'react-markdown';
 import type { Message } from '@/hooks/useSupportChat';
 import { ConversationInsightCard } from './ConversationInsightCard';
 import type { ConversationAnalysis } from '@/hooks/useSupportChat';
+import { parseToolChip } from '@/lib/toolkitTools';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { useTranslation } from 'react-i18next';
 
@@ -119,7 +120,9 @@ export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps
                     onClick={() => onChipClick?.(chip)}
                     className="text-xs font-medium px-3 py-1.5 rounded-full border border-accent/60 bg-accent text-accent-foreground hover:bg-accent/80 transition-colors"
                   >
-                    {chip}
+                    {/* A tool-linked chip carries a "::tool:<id>" marker for
+                        onChipClick to parse — never shown to the user. */}
+                    {parseToolChip(chip).label}
                   </button>
                 ))}
               </div>

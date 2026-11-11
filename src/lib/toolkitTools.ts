@@ -1,0 +1,102 @@
+/**
+ * Lets Thera (the support-chat AI companion) deep-link a suggestion chip
+ * straight into a specific Toolkit exercise, instead of only naming it in
+ * prose.
+ *
+ * `TOOLKIT_TOOL_IDS` is the exhaustive, hand-maintained list of real
+ * Toolkit exercise ids Thera is allowed to reference. It must stay in sync
+ * with:
+ * - the leaf tool ids in SECTION_STRUCT, src/components/tools/useToolSections.tsx
+ * - the matching `TOOLKIT_TOOL_IDS` list embedded in the support-chat system
+ *   prompt, supabase/functions/support-chat/index.ts
+ * Both are cross-checked against this file by
+ * src/lib/__tests__/toolkitTools.test.ts, so drift fails CI rather than
+ * shipping a chip that silently does nothing (or, worse, a model that was
+ * told about an id nobody validates).
+ *
+ * Kept as a plain id list here — rather than importing useToolSections.tsx
+ * directly — so parsing a chat chip never pulls all 49 tool exercise
+ * components into this bundle's chunk.
+ */
+
+import { resolveSuggestionRoute } from '@/lib/appRoutes';
+
+export const TOOLKIT_TOOL_IDS = [
+  // thinking
+  'thought-challenge', 'belief-examination', 'worry-tree', 'exposure-ladder', 'leaves-stream', 'rejection-reframe',
+  // emotions
+  'breathing', 'grounding', 'tipp', 'urge-surfing', 'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset',
+  // patterns
+  'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
+  // psychoeducation
+  'anxiety-cycle', 'cognitive-distortions', 'stress-response', 'attachment-styles', 'window-of-tolerance',
+  // behaviour-change
+  'habit-tracker', 'micro-goals', 'values-compass', 'task-deescalator',
+  // safety
+  'crisis-plan', 'relapse-prevention',
+  // session-prep
+  'session-prep', 'weekly-reflection', 'worry-time', 'change-readiness', 'communication-templates', 'social-confidence',
+  // quick
+  'reset', 'focus-block', 'burnout-check',
+  // assessments
+  'phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history',
+] as const;
+
+export type ToolkitToolId = (typeof TOOLKIT_TOOL_IDS)[number];
+
+/**
+ * A handful of ids resolve outside the generic `/tools?tool=<id>` deep
+ * link — this mirrors the `externalPath` entries already in
+ * useToolSections.tsx's SECTION_STRUCT (and the `/tools/<id>` REWRITES
+ * already in appRoutes.ts for the two that have one).
+ */
+const TOOLKIT_TOOL_EXTERNAL_PATHS: Partial<Record<ToolkitToolId, string>> = {
+  breathing: '/emergency-calm?start=breathing',
+  grounding: '/emergency-calm?start=grounding',
+  reset: '/emergency-calm',
+  phq9: '/assessment/phq9',
+  gad7: '/assessment/gad7',
+  who5: '/assessment/who5',
+  dass21: '/assessment/dass21',
+  core10: '/assessment/core10',
+  ors: '/assessment/ors',
+  srs: '/assessment/srs',
+  'assessment-history': '/assessment/history',
+};
+
+export function isToolkitToolId(id: string): id is ToolkitToolId {
+  return (TOOLKIT_TOOL_IDS as readonly string[]).includes(id);
+}
+
+/**
+ * Resolve a Thera-recommended tool id to a real, navigable route.
+ *
+ * Reuses appRoutes.ts's "does this destination actually exist?" check
+ * (`resolveSuggestionRoute`) as the final gate rather than building a
+ * second one. Returns null for any id that isn't on `TOOLKIT_TOOL_IDS` —
+ * including anything hallucinated — so the caller can fall back to its
+ * default chip behaviour instead of risking a dead or wrong link.
+ */
+export function resolveToolkitToolRoute(id: string): string | null {
+  if (!isToolkitToolId(id)) return null;
+  const path = TOOLKIT_TOOL_EXTERNAL_PATHS[id] ?? `/tools?tool=${encodeURIComponent(id)}`;
+  return resolveSuggestionRoute(path);
+}
+
+const TOOL_CHIP_MARKER_RE = /::tool:([a-z0-9-]+)\s*$/i;
+
+/**
+ * Split a support-chat suggestion chip into its visible label and, when
+ * present, the Toolkit tool id Thera encoded after a `::tool:<id>` marker
+ * (e.g. `"Try the Worry Tree::tool:worry-tree"`).
+ *
+ * A chip from before this feature existed, or any chip that simply doesn't
+ * carry the marker, comes back with `toolId: null` and `label` equal to the
+ * original text — unchanged, for full backward compatibility with chips
+ * already sitting in conversation history.
+ */
+export function parseToolChip(chip: string): { label: string; toolId: string | null } {
+  const match = chip.match(TOOL_CHIP_MARKER_RE);
+  if (!match) return { label: chip, toolId: null };
+  return { label: chip.slice(0, match.index).trim(), toolId: match[1].toLowerCase() };
+}
