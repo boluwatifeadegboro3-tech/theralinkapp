@@ -66,7 +66,7 @@ export default function Numb() {
         <SoftTransition key="active" intent="crisis" className="pt-4">
           <h1
             className="text-[26px] leading-tight"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}
+            style={{ fontFamily: "var(--font-display)", color: INK }}
           >
             {t('numb.headingPlain')} <em>{t('numb.headingEmphasis')}</em>
           </h1>
@@ -76,7 +76,7 @@ export default function Numb() {
 
           <p
             className="text-[14px] italic mt-6 mb-3"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(47,43,38,0.78)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(47,43,38,0.78)' }}
           >
             “{t('numb.quote')}”
           </p>
@@ -147,7 +147,7 @@ export default function Numb() {
         </SoftTransition>
       ) : (
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
-          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}>
+          <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: INK }}>
             {t('numb.done')}
           </p>
           <MomentReflection

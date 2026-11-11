@@ -446,14 +446,14 @@ function InviteHeader({ invite, children }: { invite: VerifyRow; children: React
           />
         ) : (
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto border border-primary/20">
-            <span className="text-2xl font-semibold text-primary" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <span className="text-2xl font-semibold text-primary" style={{ fontFamily: 'var(--font-display)' }}>
               {initials}
             </span>
           </div>
         )}
         <div>
           <p className="text-xs text-muted-foreground">Invitation from</p>
-          <h1 className="text-xl font-semibold text-foreground" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h1 className="text-xl font-semibold text-foreground" style={{ fontFamily: 'var(--font-display)' }}>
             {invite.therapist_display_name}
           </h1>
           {invite.therapist_modality && (

@@ -189,7 +189,7 @@ export function TextWithVoice({
             background: WHITE,
             borderColor: `${SAGE}55`,
             color: INK,
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "var(--font-sans)",
             fontSize: 14,
             lineHeight: 1.5,
           }}
@@ -214,7 +214,7 @@ export function TextWithVoice({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="text-[12px] text-center italic"
-            style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ color: INK_SOFT, fontFamily: "var(--font-display)" }}
           >
             {t('checkInFlow.voice.transcribing')}
           </motion.p>
@@ -226,7 +226,7 @@ export function TextWithVoice({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="text-[12px] text-center italic"
-            style={{ color: SAGE, fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ color: SAGE, fontFamily: "var(--font-display)" }}
           >
             {t('checkInFlow.voice.recordingCaption')}
           </motion.p>
@@ -238,7 +238,7 @@ export function TextWithVoice({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="text-[12px] text-center"
-            style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+            style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}
           >
             {micMessage}
           </motion.p>
@@ -259,7 +259,7 @@ export function ContinueButton({ onClick, disabled, label, loading }: { onClick:
       style={{
         background: FOREST_DEEP,
         color: 'hsl(var(--cream))',
-        fontFamily: "'Outfit', sans-serif",
+        fontFamily: "var(--font-sans)",
         fontSize: 14,
         letterSpacing: 0.3,
       }}

@@ -51,12 +51,12 @@ export function Conversation({
         <div className="space-y-4">
           {turns.map((turn, i) => (
             <div key={`${i}-${turn.question}`} className="space-y-1">
-              <p className="text-[12.5px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+              <p className="text-[12.5px]" style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}>
                 {turn.question}
               </p>
               <div
                 className="rounded-2xl px-4 py-3 text-[14px]"
-                style={{ background: WHITE, color: INK, border: `1px solid ${CARD_BORDER}`, fontFamily: "'Outfit', sans-serif" }}
+                style={{ background: WHITE, color: INK, border: `1px solid ${CARD_BORDER}`, fontFamily: "var(--font-sans)" }}
               >
                 {turn.answer}
               </div>
@@ -68,7 +68,7 @@ export function Conversation({
       <div className="text-center pt-2">
         <h1
           className="italic px-2 min-h-[60px] flex items-center justify-center"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
+          style={{ fontFamily: "var(--font-display)", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
           aria-live="polite"
         >
           {/* Every turn of every check-in swaps this text - without a
@@ -97,7 +97,7 @@ export function Conversation({
               type="button"
               onClick={() => onSend(s)}
               className="rounded-full px-4 py-2 text-[13px] tap-press"
-              style={{ background: SAGE_PALE, color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif" }}
+              style={{ background: SAGE_PALE, color: FOREST_DEEP, fontFamily: "var(--font-sans)" }}
             >
               {s}
             </button>
@@ -124,7 +124,7 @@ export function Conversation({
             type="button"
             onClick={onFinish}
             className="text-[13px] underline-offset-4 hover:underline"
-            style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+            style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}
           >
             {t('checkInFlow.conversation.finish', "That's everything for now")}
           </button>

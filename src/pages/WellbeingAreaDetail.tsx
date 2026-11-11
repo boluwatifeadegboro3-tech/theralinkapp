@@ -55,7 +55,7 @@ export default function WellbeingAreaDetail() {
   const recorded = chartPoints.filter((p) => p.value != null).length;
 
   return (
-    <div className="min-h-screen pb-28 md:pb-0" style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}>
+    <div className="min-h-screen pb-28 md:pb-0" style={{ background: BG, color: INK, fontFamily: "var(--font-sans)" }}>
       <PageHeader title={meta?.label} />
 
       <DesktopShell><main className="w-full max-w-2xl mx-auto lg:mx-0 px-4 py-6 space-y-5">

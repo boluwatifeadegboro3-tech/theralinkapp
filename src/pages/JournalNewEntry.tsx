@@ -149,7 +149,7 @@ export default function JournalNewEntry() {
       }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
       `}</style>
 
       {/* Header */}
@@ -238,7 +238,7 @@ export default function JournalNewEntry() {
             outline: 'none',
             resize: 'none',
             overflow: 'hidden',
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "var(--font-display)",
             fontWeight: 600,
             fontSize: 32,
             color: INK,

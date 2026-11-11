@@ -141,7 +141,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   const navMarkup = (
     <nav
       ref={ref}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border shadow-[0_-8px_24px_-18px_hsl(var(--forest)/0.35)]"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom)',
         opacity: isVisible ? 1 : 0,
@@ -157,7 +157,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       aria-label={t('aria.mainNavigation')}
       role="navigation"
     >
-      <div className="flex items-stretch justify-around py-2.5 px-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] w-full overflow-hidden" role="menubar">
+      <div className="flex items-stretch justify-around py-2 px-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] w-full overflow-hidden" role="menubar">
         {navItems.map(({ to, icon: Icon, labelKey, navId, tourId }) => (
           <NavLink
             key={to}
@@ -167,18 +167,21 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
             aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>
-              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 min-h-[48px] px-0.5 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/20 focus-visible:ring-offset-2 rounded-lg ${
-                isActive ? 'text-sage' : 'text-ink-muted hover:text-foreground'
+              `relative flex-1 min-w-0 flex flex-col items-center gap-1 min-h-[52px] px-0.5 py-1 transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-xl ${
+                isActive ? 'text-forest' : 'text-ink-muted hover:text-foreground'
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
-                <span className="text-[10px] font-sans font-medium tracking-wide truncate max-w-full">{t(labelKey)}</span>
-                {isActive && (
-                  <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-sage" aria-hidden="true" />
-                )}
+                <span
+                  className={`flex h-8 w-12 items-center justify-center rounded-full transition-colors duration-300 ${
+                    isActive ? 'bg-forest text-forest-foreground' : ''
+                  }`}
+                >
+                  <Icon className="h-[19px] w-[19px] shrink-0" aria-hidden="true" strokeWidth={isActive ? 1.9 : 1.6} />
+                </span>
+                <span className={`text-[10px] font-sans tracking-wide truncate max-w-full ${isActive ? 'font-semibold' : 'font-medium'}`}>{t(labelKey)}</span>
               </>
             )}
           </NavLink>

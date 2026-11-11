@@ -128,7 +128,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                     <div className="min-w-0">
                       <DialogTitle
                         className="text-xl font-semibold tracking-tight"
-                        style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--foreground))' }}
+                        style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--foreground))' }}
                       >
                         {label}
                       </DialogTitle>
@@ -366,7 +366,7 @@ function StatTile({ value, suffix, label }: { value: string; suffix?: string; la
       className="rounded-xl px-3 py-3 text-center"
       style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }}
     >
-      <div className="leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 600, color: 'hsl(var(--foreground))', letterSpacing: '-0.01em' }}>
+      <div className="leading-none" style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 600, color: 'hsl(var(--foreground))', letterSpacing: '-0.01em' }}>
         {value}
         {suffix && <span className="text-sm font-normal align-baseline" style={{ color: 'var(--neutral-caption)' }}>{suffix}</span>}
       </div>

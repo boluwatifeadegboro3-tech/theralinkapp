@@ -460,7 +460,7 @@ export default function TherapistProfilePage() {
                   ) : (
                     <div
                       className="w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center shrink-0 text-cream font-semibold text-4xl"
-                      style={{ background: avatarColorFor(t.id), fontFamily: "'Cormorant Garamond', serif" }}
+                      style={{ background: avatarColorFor(t.id), fontFamily: "var(--font-display)" }}
                     >
                       {initialsOfName(displayName)}
                     </div>

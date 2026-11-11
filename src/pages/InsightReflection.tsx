@@ -246,7 +246,7 @@ export default function InsightReflection() {
           </div>
           <h1
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: 28,
               color: FOREST,
               margin: 0,
@@ -313,7 +313,7 @@ export default function InsightReflection() {
             gap: 6,
             fontSize: 13,
             cursor: 'pointer',
-            fontFamily: 'Outfit, sans-serif',
+            fontFamily: 'var(--font-sans)',
             padding: 0,
             marginBottom: 20,
           }}
@@ -349,7 +349,7 @@ export default function InsightReflection() {
           </p>
           <p
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontStyle: 'italic',
               fontSize: 17,
               color: FOREST,
@@ -381,7 +381,7 @@ export default function InsightReflection() {
         {/* Guided questions + editor */}
         <h1
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "var(--font-display)",
             fontSize: 24,
             color: FOREST,
             margin: 0,
@@ -399,7 +399,7 @@ export default function InsightReflection() {
                   display: 'block',
                   fontSize: 14,
                   color: INK,
-                  fontFamily: 'Outfit, sans-serif',
+                  fontFamily: 'var(--font-sans)',
                   fontWeight: 500,
                   marginBottom: 8,
                   lineHeight: 1.45,
@@ -445,7 +445,7 @@ export default function InsightReflection() {
               color: INK_MUTED,
               fontSize: 13,
               cursor: 'pointer',
-              fontFamily: 'Outfit, sans-serif',
+              fontFamily: 'var(--font-sans)',
               padding: '10px 16px',
             }}
           >
@@ -461,7 +461,7 @@ export default function InsightReflection() {
               border: 'none',
               padding: '10px 22px',
               borderRadius: 999,
-              fontFamily: 'Outfit, sans-serif',
+              fontFamily: 'var(--font-sans)',
               fontSize: 14,
               fontWeight: 500,
               cursor: canSave && !saving ? 'pointer' : 'not-allowed',
@@ -507,7 +507,7 @@ const primaryBtn: React.CSSProperties = {
   border: 'none',
   padding: '14px 22px',
   borderRadius: 999,
-  fontFamily: 'Outfit, sans-serif',
+  fontFamily: 'var(--font-sans)',
   fontSize: 15,
   fontWeight: 500,
   cursor: 'pointer',
@@ -523,7 +523,7 @@ const secondaryBtn: React.CSSProperties = {
   border: `1px solid ${SAGE}55`,
   padding: '12px 22px',
   borderRadius: 999,
-  fontFamily: 'Outfit, sans-serif',
+  fontFamily: 'var(--font-sans)',
   fontSize: 14,
   cursor: 'pointer',
 };

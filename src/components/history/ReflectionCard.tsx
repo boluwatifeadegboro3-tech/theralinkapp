@@ -77,7 +77,7 @@ const eyebrowStyle: CSSProperties = {
 const dateStyle: CSSProperties = { fontSize: 10, color: MUTED, flexShrink: 0 };
 
 const titleStyle: CSSProperties = {
-  fontFamily: "'Cormorant Garamond', serif",
+  fontFamily: "var(--font-display)",
   fontStyle: 'italic',
   fontWeight: 500,
   fontSize: 17,

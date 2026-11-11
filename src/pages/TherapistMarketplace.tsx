@@ -199,7 +199,7 @@ export default function TherapistMarketplace() {
           <h1
             className="leading-tight mb-2"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               color: FOREST_DEEP,
               fontSize: 'clamp(28px, 4vw, 36px)',
             }}

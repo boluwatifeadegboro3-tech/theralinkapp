@@ -16,7 +16,7 @@ export default {
   	extend: {
   		fontFamily: {
   			sans: [
-  				'Outfit',
+  				'Figtree',
   				'ui-sans-serif',
   				'system-ui',
   				'-apple-system',
@@ -28,7 +28,7 @@ export default {
   				'sans-serif'
   			],
   			display: [
-  				'Cormorant Garamond',
+  				'"Source Serif 4"',
   				'Georgia',
   				'Cambria',
   				'Times New Roman',
@@ -36,7 +36,7 @@ export default {
   				'serif'
   			],
   			serif: [
-  				'Cormorant Garamond',
+  				'"Source Serif 4"',
   				'Georgia',
   				'serif'
   			],

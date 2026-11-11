@@ -69,7 +69,7 @@ export default function Invitations() {
   return (
     <main className="container mx-auto px-4 py-8 max-w-2xl space-y-6">
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+        <h1 className="text-2xl font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
           {t('invitationsPage.heading')}
         </h1>
         <p className="text-sm text-muted-foreground">

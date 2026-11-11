@@ -123,7 +123,7 @@ export default function Reflect() {
             gap: 6,
             fontSize: 13,
             cursor: 'pointer',
-            fontFamily: 'Outfit, sans-serif',
+            fontFamily: 'var(--font-sans)',
           }}
         >
           <ArrowLeft className="h-4 w-4" /> {t('reflectPage.backAriaLabel')}
@@ -164,7 +164,7 @@ export default function Reflect() {
                 <>
                   <p
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
+                      fontFamily: "var(--font-display)",
                       fontStyle: 'italic',
                       fontSize: 22,
                       color: FOREST,
@@ -187,7 +187,7 @@ export default function Reflect() {
                       border: 'none',
                       outline: 'none',
                       background: 'transparent',
-                      fontFamily: 'Outfit, sans-serif',
+                      fontFamily: 'var(--font-sans)',
                       fontSize: 15,
                       color: INK,
                       lineHeight: 1.7,
@@ -204,7 +204,7 @@ export default function Reflect() {
                         style={{
                           background: SAGE, color: CREAM, border: 'none',
                           padding: '10px 28px', borderRadius: 999,
-                          fontFamily: 'Outfit, sans-serif', fontSize: 13, fontWeight: 500,
+                          fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 500,
                           cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
                         }}
                       >
@@ -225,7 +225,7 @@ export default function Reflect() {
             >
               <p
                 style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "var(--font-display)",
                   fontStyle: 'italic',
                   fontSize: 22,
                   color: FOREST,
@@ -248,7 +248,7 @@ export default function Reflect() {
                   border: 'none',
                   outline: 'none',
                   background: 'transparent',
-                  fontFamily: 'Outfit, sans-serif',
+                  fontFamily: 'var(--font-sans)',
                   fontSize: 15,
                   color: INK,
                   lineHeight: 1.7,
@@ -264,7 +264,7 @@ export default function Reflect() {
                     style={{
                       background: SAGE, color: CREAM, border: 'none',
                       padding: '10px 28px', borderRadius: 999,
-                      fontFamily: 'Outfit, sans-serif', fontSize: 13, fontWeight: 500,
+                      fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 500,
                       cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
                     }}
                   >

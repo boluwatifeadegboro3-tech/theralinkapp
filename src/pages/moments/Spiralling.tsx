@@ -111,7 +111,7 @@ export default function Spiralling() {
       <div className="text-center pt-6 pb-4">
         <h1
           className="text-[26px] italic font-medium leading-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
+          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
         >
           {t('spiralling.heading')}
         </h1>
@@ -156,7 +156,7 @@ export default function Spiralling() {
             >
               <span
                 className="text-[13px] italic mb-1"
-                style={{ fontFamily: "'Cormorant Garamond', serif", letterSpacing: '0.5px' }}
+                style={{ fontFamily: "var(--font-display)", letterSpacing: '0.5px' }}
               >
                 {phaseLabel}
               </span>
@@ -181,7 +181,7 @@ export default function Spiralling() {
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center">
           <p
             className="text-[22px] italic text-center mb-2"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
           >
             {t('spiralling.done', { target })}
           </p>

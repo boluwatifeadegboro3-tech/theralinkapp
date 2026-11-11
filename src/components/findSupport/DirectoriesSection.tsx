@@ -125,7 +125,7 @@ export function DirectoriesSection({
       {showHeading && (
         <h2
           className="text-center mb-2"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: forestDeep, fontSize: 'clamp(26px, 3.5vw, 32px)' }}
+          style={{ fontFamily: "var(--font-display)", color: forestDeep, fontSize: 'clamp(26px, 3.5vw, 32px)' }}
         >
           {t('directoriesSection.heading')}
         </h2>
@@ -151,7 +151,7 @@ export function DirectoriesSection({
               >
                 <span
                   className="text-[20px]"
-                  style={{ fontFamily: "'Cormorant Garamond', serif", color: forestDeep }}
+                  style={{ fontFamily: "var(--font-display)", color: forestDeep }}
                 >
                   {t(`directoriesSection.regions.${region.regionKey}.label`)}
                 </span>
@@ -175,7 +175,7 @@ export function DirectoriesSection({
                         <div>
                           <h3
                             className="text-[20px] leading-tight"
-                            style={{ fontFamily: "'Cormorant Garamond', serif", color: forestDeep }}
+                            style={{ fontFamily: "var(--font-display)", color: forestDeep }}
                           >
                             {d.name}
                           </h3>
@@ -202,7 +202,7 @@ export function DirectoriesSection({
 
       <p
         className="text-center mt-6 italic text-[14px]"
-        style={{ fontFamily: "'Cormorant Garamond', serif", color: inkSoft }}
+        style={{ fontFamily: "var(--font-display)", color: inkSoft }}
       >
         {t('directoriesSection.footer')}
       </p>

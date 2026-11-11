@@ -30,7 +30,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
         className="tl-splash-wordmark"
         style={{
           fontFamily:
-            "'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif",
+            "'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif",
           fontSize: 32,
           fontWeight: 400,
           color: "hsl(var(--forest))",

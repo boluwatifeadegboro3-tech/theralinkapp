@@ -95,7 +95,7 @@ export default function Toolkit() {
   return (
     <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur-sm">
+      <header className="border-b border-border/50 bg-background">
         <PageContainer as="div" size="wide" insetFromShell className="flex h-14 items-center gap-3">
           {hubNav && view === 'exercises' ? (
             <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={hubNav.back} aria-label={t('toolkitPage.backAriaLabel')}>
@@ -104,16 +104,18 @@ export default function Toolkit() {
           ) : (
             <SmartBackButton label="" size="icon" ariaLabel={t('toolkitPage.backAriaLabel')} className="shrink-0" />
           )}
-          <h1 className="truncate font-display text-xl font-light tracking-tight text-foreground">{hubNav && view === 'exercises' ? hubNav.title : t('toolkitPage.heading')}</h1>
+          <p className="truncate text-sm text-muted-foreground">{hubNav && view === 'exercises' ? hubNav.title : t('toolkitPage.heading')}</p>
         </PageContainer>
       </header>
 
       <PageContainer as="main" id="main-content" size="wide" insetFromShell className="flex-1 py-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
         {!toolOpen && (
           <>
-            <p className="mb-5 max-w-xl text-sm leading-6 text-muted-foreground">
-              {t('toolkitPage.intro')}
-            </p>
+            <div className="mb-7">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('toolkitPage.redesign.eyebrow', 'TOOLS FOR A KINDER YOU')}</p>
+              <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">{t('toolkitPage.redesign.title', 'Your mental health toolkit')}</h1>
+              <p className="mt-3 text-base leading-7 text-muted-foreground">{t('toolkitPage.redesign.subtitle', "Evidence-based tools and guided resources for life's ups and downs.")}</p>
+            </div>
 
             <NeedFinder
               heading={t('toolkitPage.finder.heading')}

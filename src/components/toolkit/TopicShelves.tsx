@@ -1,7 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight } from 'lucide-react';
+import anxietyPhoto from '@/assets/topic-anxiety.webp';
+import sleepPhoto from '@/assets/topic-sleep.webp';
+import lowPhoto from '@/assets/topic-low-mood.webp';
+import burnoutPhoto from '@/assets/topic-burnout.webp';
+import griefPhoto from '@/assets/topic-grief.webp';
+import { ArrowRight, Play } from 'lucide-react';
 import { useToolIndex } from '@/components/tools/useToolSections';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +21,17 @@ export const TOPICS: { id: string; moment: string; tools: string[] }[] = [
   { id: 'burnout', moment: '/moments/overwhelmed', tools: ['burnout-check', 'energy-audit', 'boundary-builder', 'task-deescalator'] },
 ];
 
+const TOPIC_ART: Record<string, { photo: string; description: string }> = {
+  anxiety: { photo: anxietyPhoto, description: 'Tools to feel calmer and more in control.' },
+  sleep: { photo: sleepPhoto, description: 'Guided practices for better rest.' },
+  low: { photo: lowPhoto, description: 'Gentle support for brighter days.' },
+  burnout: { photo: burnoutPhoto, description: 'Rebalance and reconnect with what matters.' },
+  grief: { photo: griefPhoto, description: 'A compassionate space to process and heal.' },
+  overthinking: { photo: anxietyPhoto, description: 'Make room between you and your thoughts.' },
+  grounding: { photo: burnoutPhoto, description: 'Reconnect with the here and now.' },
+};
+const CARD_ORDER = ['anxiety', 'sleep', 'low', 'burnout', 'grief', 'overthinking', 'grounding'];
+
 export function TopicShelves({ onOpenTool }: { onOpenTool: (id: string) => void }) {
   const { t } = useTranslation('tools');
   const index = useToolIndex();
@@ -25,9 +41,12 @@ export function TopicShelves({ onOpenTool }: { onOpenTool: (id: string) => void 
 
   return (
     <section className="mt-8" aria-labelledby="toolkit-topics">
-      <h2 id="toolkit-topics" className="text-sm font-medium text-foreground">{t('toolkitTopics.heading')}</h2>
-      <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground">{t('toolkitTopics.intro')}</p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <h2 id="toolkit-topics" className="sr-only">{t('toolkitTopics.heading')}</h2>
+      <p className="sr-only">{t('toolkitTopics.intro')}</p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={active === null} onClick={() => setActive(null)} className={cn('min-h-11 rounded-full border px-5 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2', active === null ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-foreground')}>
+          {t('toolkitTopics.all', 'All')}
+        </button>
         {TOPICS.map((tp) => (
           <button
             key={tp.id}
@@ -35,16 +54,31 @@ export function TopicShelves({ onOpenTool }: { onOpenTool: (id: string) => void 
             aria-pressed={active === tp.id}
             onClick={() => setActive(active === tp.id ? null : tp.id)}
             className={cn(
-              'rounded-full border px-3.5 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              active === tp.id ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:border-primary/50',
+              'min-h-11 rounded-full border px-4 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2',
+              active === tp.id ? 'border-forest bg-forest text-forest-foreground' : 'border-border bg-card text-foreground hover:border-primary/50',
             )}
           >
             {t(`toolkitTopics.topics.${tp.id}`)}
           </button>
         ))}
       </div>
+      <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3" aria-label={t('toolkitTopics.cardsLabel', 'Explore topics')}>
+        {CARD_ORDER.filter((id) => active === null || id === active).map((id) => {
+          const tp = TOPICS.find((item) => item.id === id)!;
+          const art = TOPIC_ART[id];
+          return (
+            <button key={id} type="button" aria-expanded={active === id} aria-controls="toolkit-topic-detail" onClick={() => setActive(id)} className="relative isolate flex min-h-80 w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl p-5 text-left text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 sm:w-[calc((100%-2rem)/3)] xl:w-[calc((100%-4rem)/5)]">
+              <img src={art.photo} width={768} height={864} loading="lazy" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-forest/65 via-forest/30 to-forest/85" />
+              <span className="font-display text-[26px] leading-[1.1]">{t(`toolkitTopics.topics.${id}`)}</span>
+              <span className="mt-3 max-w-44 text-sm leading-6">{t(`toolkitTopics.descriptions.${id}`, art.description)}</span>
+              <span className="mt-auto inline-flex w-fit items-center gap-2 rounded-full border border-cream/60 bg-forest/40 px-3 py-1.5 text-xs"><Play className="h-3 w-3" aria-hidden="true" />{t('toolkitTopics.explore', 'Explore tools')}</span>
+            </button>
+          );
+        })}
+      </div>
       {topic && (
-        <div className="mt-4 max-w-xl rounded-xl border border-border/60 bg-card p-4 animate-in fade-in-0 duration-300 motion-reduce:animate-none">
+        <div id="toolkit-topic-detail" className="mt-4 max-w-xl rounded-2xl border border-border/60 bg-card p-4 animate-in fade-in-0 duration-300 motion-reduce:animate-none">
           <Link
             to={topic.moment}
             className="flex items-center justify-between rounded-lg bg-primary/[0.06] px-3 py-2.5 text-sm font-medium text-foreground hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

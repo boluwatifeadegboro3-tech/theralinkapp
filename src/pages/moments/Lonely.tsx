@@ -79,7 +79,7 @@ export default function Lonely() {
       <AnimatePresence mode="wait">
       {!done ? (
         <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}>
+          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: INK }}>
             {t('lonely.headingPlain')} <em>{t('lonely.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
@@ -87,7 +87,7 @@ export default function Lonely() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-3"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(58,44,29,0.8)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(58,44,29,0.8)' }}
           >
             “{t('lonely.quote')}”
           </p>
@@ -234,7 +234,7 @@ export default function Lonely() {
         </SoftTransition>
       ) : (
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
-          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}>
+          <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: INK }}>
             {t('lonely.done')}
           </p>
           <MomentReflection

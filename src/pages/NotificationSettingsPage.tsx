@@ -89,7 +89,7 @@ export default function NotificationSettingsPage() {
         {saving && <BrandLoader className="h-4 w-4 animate-spin text-muted-foreground" />}
       </div>
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+        <h1 className="text-2xl font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
           {t('notificationSettingsPage.heading')}
         </h1>
         <p className="text-sm text-muted-foreground">{t('notificationSettingsPage.subheading')}</p>
