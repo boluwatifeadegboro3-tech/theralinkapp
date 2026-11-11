@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Phone, ExternalLink, Globe, Search, Siren } from 'lucide-react';
+import { Phone, ExternalLink, Globe, Search, Siren } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -148,7 +147,7 @@ export default function GetHelp() {
           <CrisisSupport className="mb-8" />
 
           {/* Grounding Tips */}
-          <Card className="mb-8 border-primary/20">
+          <Card className="mb-8">
             <CardHeader>
               <CardTitle className="text-lg">{t('help:grounding.title')}</CardTitle>
               <CardDescription>
@@ -178,7 +177,7 @@ export default function GetHelp() {
               </h2>
               <div className="space-y-3">
                 {localResources.map((resource) => (
-                  <Card key={resource.id} className="border-success/30 bg-success/5">
+                  <Card key={resource.id}>
                     <CardContent className="p-4">
                       <h3 className="font-semibold text-foreground">{resource.title}</h3>
                       {resource.description && (
@@ -187,7 +186,7 @@ export default function GetHelp() {
                       <div className="flex flex-wrap gap-2 mt-3">
                         {resource.phone && (
                           <a href={`tel:${resource.phone.replace(/\D/g, '')}`}>
-                            <Button variant="success" size="sm">
+                            <Button variant="soft" size="sm">
                               <Phone className="h-4 w-4" />
                               {resource.phone}
                             </Button>
@@ -211,44 +210,41 @@ export default function GetHelp() {
 
           {/* No Local Resources Notice */}
           {userCountry && localResources.length === 0 && (
-            <div className="mb-8 p-5 bg-accent/50 border border-accent rounded-lg">
-              <div className="flex items-start gap-3 mb-4">
-                <AlertTriangle className="h-5 w-5 text-accent-foreground shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium text-foreground mb-2">
-                    {t('help:resources.varyByCountry', 'Emergency services vary by country.')}
-                  </p>
-                  <p className="text-sm text-accent-foreground">
-                    {t('help:resources.noResourcesNotice', "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.", { country: userCountry })}
-                  </p>
+            <Card className="mb-8">
+              <CardContent className="p-5">
+                <p className="font-medium text-foreground mb-2">
+                  {t('help:resources.varyByCountry', 'Emergency services vary by country.')}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {t('help:resources.noResourcesNotice', "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.", { country: userCountry })}
+                </p>
+
+                <div className="space-y-3 mt-4 pt-4 border-t border-border/50">
+                  <p className="text-sm font-medium text-foreground">{t('help:resources.howToFind', 'How to find local help:')}</p>
+                  <ul className="text-sm text-muted-foreground space-y-2">
+                    <li className="flex items-start gap-2">
+                      <span className="text-primary">•</span>
+                      {t('help:resources.searchTip', 'Search "[your country] crisis hotline" or "mental health helpline"')}
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-primary">•</span>
+                      {t('help:resources.hospitalTip', 'Contact local hospitals or health services for emergency mental health support')}
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-primary">•</span>
+                      {t('help:resources.generalEmergencyTip', 'In many countries, general emergency services (like 911, 999, or 112) can help')}
+                    </li>
+                  </ul>
+
+                  <Button variant="soft" size="sm" className="mt-2" asChild>
+                    <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">
+                      <Search className="h-4 w-4" />
+                      {t('help:resources.findHelpline', 'Find a Helpline (findahelpline.com)')}
+                    </a>
+                  </Button>
                 </div>
-              </div>
-              
-              <div className="space-y-3 mt-4 pt-4 border-t border-border/50">
-                <p className="text-sm font-medium text-foreground">{t('help:resources.howToFind', 'How to find local help:')}</p>
-                <ul className="text-sm text-muted-foreground space-y-2">
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary">•</span>
-                    {t('help:resources.searchTip', 'Search "[your country] crisis hotline" or "mental health helpline"')}
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary">•</span>
-                    {t('help:resources.hospitalTip', 'Contact local hospitals or health services for emergency mental health support')}
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary">•</span>
-                    {t('help:resources.generalEmergencyTip', 'In many countries, general emergency services (like 911, 999, or 112) can help')}
-                  </li>
-                </ul>
-                
-                <Button variant="soft" size="sm" className="mt-2" asChild>
-                  <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">
-                    <Search className="h-4 w-4" />
-                    {t('help:resources.findHelpline', 'Find a Helpline (findahelpline.com)')}
-                  </a>
-                </Button>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           )}
 
           {/* Global Resources */}
