@@ -78,3 +78,68 @@ export function getRecommendedActions(triggerText: string | undefined | null): R
   });
   return actions;
 }
+
+/**
+ * Reverse of the lookup above: a Toolkit `tool_type` (the same ids
+ * saveToolEntry()/user_tool_entries.tool_type uses) to a relevant Moment,
+ * so finishing a Toolkit exercise can nudge someone toward the Moment
+ * flow built around the same underlying approach -- Moment -> Toolkit
+ * already exists via getRecommendedActions above; this is Toolkit -> Moment.
+ *
+ * Reuses the exact same guideId grouping as RULES above rather than
+ * inventing a second classification (e.g. RuminationTimer and WorryTree
+ * both address the looping-thoughts pattern RULES' own thinking-traps rule
+ * matches, so they pair with the Overthinking moment; TIPPSkillTool is the
+ * big-emotions guide's own tryIt action, so it pairs with the Overwhelmed
+ * moment the guide's pattern describes). Each `labelKey` is the Moment's
+ * own `moments:grid.<labelKey>` tile key (MomentsGrid.tsx's own
+ * `labelKey` field) -- unlike getRecommendedActions' Library-derived
+ * `rawLabel` (genuinely English-only content), a Moment tile label is
+ * translated into all 19 locales already, so this reuses the real key
+ * rather than hardcoding the English tile text.
+ *
+ * Deliberately conservative, same as RULES: a tool_type with no clear,
+ * defensible Moment pairing (e.g. FocusBlockScheduler's focus_block) is
+ * left out entirely rather than guessed at.
+ */
+interface ToolkitMomentMapping {
+  toolType: string;
+  /** Documents which RULES guideId this pairing was derived from. */
+  guideId: string;
+  to: string;
+  /** Key into moments:grid.<labelKey>, matching MomentsGrid.tsx's own tiles. */
+  labelKey: string;
+}
+
+const TOOLKIT_MOMENT_MAP: ToolkitMomentMapping[] = [
+  // Both live in the Toolkit's "overthinking" category and address the
+  // same looping-thoughts pattern as RULES' thinking-traps rule.
+  { toolType: 'rumination_timer', guideId: 'thinking-traps', to: '/moments/overthinking', labelKey: 'tileOverthinking' },
+  { toolType: 'worry_tree', guideId: 'thinking-traps', to: '/moments/overthinking', labelKey: 'tileOverthinking' },
+  // WorryTimeScheduler is the sleep guide's own tryIt action (?tool=worry-time).
+  { toolType: 'worry_scheduler', guideId: 'sleep', to: '/moments/cant-sleep', labelKey: 'tileCantSleep' },
+  // TIPPSkillTool is the big-emotions guide's own tryIt action (the "tipp"
+  // special case in libraryGuides.ts' TOOL_ID_TO_GUIDE).
+  { toolType: 'tipp_skill', guideId: 'big-emotions', to: '/moments/overwhelmed', labelKey: 'tileOverwhelmed' },
+  // A DBT distress-tolerance skill for riding out a feeling at its peak --
+  // the same territory as the big-emotions guide's own pattern.
+  { toolType: 'urge_surfing', guideId: 'big-emotions', to: '/moments/overwhelmed', labelKey: 'tileOverwhelmed' },
+];
+
+export interface ToolkitMomentSuggestion {
+  key: string;
+  to: string;
+  /** Key into moments:grid.<labelKey> -- translate with useTranslation('moments'). */
+  labelKey: string;
+}
+
+/**
+ * Returns the one Moment suggestion for a Toolkit `tool_type`, if this
+ * conservative table has a defensible pairing for it, or undefined
+ * otherwise -- parallel shape to getRecommendedActions above.
+ */
+export function getToolkitMomentSuggestion(toolType: string | undefined | null): ToolkitMomentSuggestion | undefined {
+  const mapping = TOOLKIT_MOMENT_MAP.find((m) => m.toolType === toolType);
+  if (!mapping) return undefined;
+  return { key: `toolkit_moment_${mapping.toolType}`, to: mapping.to, labelKey: mapping.labelKey };
+}

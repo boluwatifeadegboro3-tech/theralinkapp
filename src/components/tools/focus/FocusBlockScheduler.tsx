@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { CompletionCheck } from '@/components/CompletionCheck';
+import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
 
 type BlockPhase = 'setup' | 'running' | 'done';
 
@@ -210,6 +211,7 @@ export function FocusBlockScheduler() {
               <RotateCcw className="h-4 w-4" />
             </Button>
           </div>
+          <ToolkitMomentSuggestionLink toolType="focus_block" />
         </CardContent>
         </SoftTransition>
       )}

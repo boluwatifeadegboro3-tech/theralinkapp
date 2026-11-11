@@ -15,6 +15,7 @@ import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { BreathingVisual } from '@/components/BreathingVisual';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { CompletionCheck } from '@/components/CompletionCheck';
+import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
 
 type TIPPTechnique = 'temperature' | 'intense-exercise' | 'paced-breathing' | 'progressive-muscle';
 type Phase = 'select' | 'pre-rate' | 'active' | 'post-rate' | 'saved';
@@ -216,6 +217,7 @@ export function TIPPSkillTool() {
                 <Button variant="outline" onClick={reset} className="gap-2">
                   <RotateCcw className="h-4 w-4" /> {t('tippSkillTool.useAnotherTechnique', 'Use another technique')}
                 </Button>
+                <ToolkitMomentSuggestionLink toolType="tipp_skill" />
               </CardContent>
             </SoftTransition>
           );

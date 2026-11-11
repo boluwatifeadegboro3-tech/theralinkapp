@@ -14,6 +14,7 @@ import { toast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
@@ -265,6 +266,7 @@ export function WorryTree() {
             <Button onClick={handleReset} variant="outline">
               <RotateCcw className="w-4 h-4 mr-2" /> {t('worryTree.workThroughAnother')}
             </Button>
+            <ToolkitMomentSuggestionLink toolType="worry_tree" className="mt-3 flex items-center justify-center gap-1.5" />
           </SoftTransition>
         );
     }
