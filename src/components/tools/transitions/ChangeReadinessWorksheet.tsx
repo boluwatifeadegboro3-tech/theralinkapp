@@ -209,7 +209,7 @@ export function ChangeReadinessWorksheet() {
         }} />
         {/* History panel */}
         {showHistory && (
-          <div className="border border-border rounded-lg divide-y divide-border">
+          <Card className="divide-y divide-border">
             {loading ? (
               <div className="p-3 text-center text-sm text-muted-foreground">Loading…</div>
             ) : pastEntries.map(entry => (
@@ -225,7 +225,7 @@ export function ChangeReadinessWorksheet() {
                 </Badge>
               </div>
             ))}
-          </div>
+          </Card>
         )}
 
         {/* Step 1 */}

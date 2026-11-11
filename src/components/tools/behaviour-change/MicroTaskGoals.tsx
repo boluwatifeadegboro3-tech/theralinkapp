@@ -161,7 +161,8 @@ export function MicroTaskGoals() {
                 const progress = total > 0 ? (completed / total) * 100 : 0;
 
                 return (
-                  <div key={goal.id} className="border border-border/50 rounded-xl p-4 space-y-3">
+                  <Card key={goal.id}>
+                  <CardContent className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1">
                         <p className="text-sm font-semibold text-foreground">{goal.title}</p>
@@ -221,7 +222,8 @@ export function MicroTaskGoals() {
                         </Button>
                       </div>
                     )}
-                  </div>
+                  </CardContent>
+                  </Card>
                 );
               })}
             </div>

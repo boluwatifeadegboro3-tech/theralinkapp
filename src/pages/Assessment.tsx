@@ -308,7 +308,8 @@ export default function Assessment() {
                 </div>
 
                 {latestAssessment && (
-                  <div className="p-4 border border-border rounded-xl">
+                  <Card>
+                  <CardContent className="p-4">
                     <p className="text-xs text-muted-foreground mb-1">{t('assessmentsPage.previousResult')}</p>
                     <div className="flex items-center justify-between">
                       <span className="text-sm">
@@ -319,7 +320,8 @@ export default function Assessment() {
                         <Button variant="link" size="sm" className="text-xs">{t('results.history')}</Button>
                       </Link>
                     </div>
-                  </div>
+                  </CardContent>
+                  </Card>
                 )}
 
                 <div className="flex justify-center gap-4">
