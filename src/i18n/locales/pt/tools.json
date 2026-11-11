@@ -91,8 +91,8 @@
             "time": "4 min"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "title": "Reiniciar o corpo",
+            "description": "Expirações lentas, cantarolar e orientação para calmar o sistema nervoso",
             "time": "3 min"
           }
         }
@@ -192,8 +192,8 @@
             "time": "5 min"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "title": "Sair do bloqueio",
+            "description": "Reduza uma tarefa que evita a um primeiro passo de dois minutos",
             "time": "3 min"
           }
         }
@@ -1915,7 +1915,39 @@
         "Cantarole uma nota grave e constante durante uma longa expiração. Sinta a vibração no peito e na garganta.",
         "Vire a cabeça devagar e deixe o olhar pousar em cinco coisas ao seu redor. Note que você está aqui, agora.",
         "Entrelace os dedos atrás da cabeça e olhe para um lado só com os olhos por 30 segundos, depois para o outro."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "Quão tenso estava o seu corpo antes?",
+          "options": [
+            "Muito tenso",
+            "Algo tenso",
+            "Um pouco tenso"
+          ]
+        },
+        "helped": {
+          "label": "Qual parte ajudou mais?",
+          "options": [
+            "Expirações lentas",
+            "Cantarolar",
+            "Olhar ao redor",
+            "Alongamento do pescoço",
+            "Ainda não sei"
+          ]
+        },
+        "after": {
+          "label": "Como está o seu corpo agora?",
+          "options": [
+            "Mais calmo",
+            "Mais ou menos igual",
+            "Mais tenso"
+          ]
+        },
+        "note": {
+          "label": "Notou alguma coisa?",
+          "hint": "Por exemplo: os meus ombros relaxaram, a minha mandíbula destensou."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Quando uma tarefa parece grande demais para começar, reduza-a até o primeiro passo levar dois minutos ou menos. Útil para TDAH, humor baixo e sobrecarga.",
@@ -1924,7 +1956,36 @@
         "Note o que torna difícil começar.",
         "Reduza-a a um primeiro passo de dois minutos ou menos.",
         "Faça só esse passo. Parar depois também conta."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "Em que tarefa está travado?"
+        },
+        "blocker": {
+          "label": "O que torna difícil começar?",
+          "options": [
+            "Muito grande",
+            "Aborrecida",
+            "Não sei por onde começar",
+            "Preocupa-me que corra mal",
+            "Pouca energia"
+          ]
+        },
+        "step": {
+          "label": "Qual é um primeiro passo que leva dois minutos ou menos?",
+          "hint": "Por exemplo: abrir o documento, pôr o primeiro prato no lava-loiça, escrever uma frase."
+        },
+        "support": {
+          "label": "O que tornaria mais fácil começar?",
+          "options": [
+            "Um temporizador",
+            "Música",
+            "Alguém por perto",
+            "Uma recompensa depois",
+            "Nada extra"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {

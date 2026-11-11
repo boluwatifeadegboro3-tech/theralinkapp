@@ -177,10 +177,26 @@ export function VagusNerveReset() {
         summary: t('newExercises.vagusReset.summary'),
         howTo: t('newExercises.vagusReset.howTo', { returnObjects: true }) as string[],
         fields: [
-          { id: 'before', label: 'How tense did your body feel before?', options: ['Very tense', 'Somewhat tense', 'A little tense'] },
-          { id: 'helped', label: 'Which part helped most?', options: ['Slow out-breaths', 'Humming', 'Looking around', 'Neck stretch', 'Not sure yet'] },
-          { id: 'after', label: 'How does your body feel now?', options: ['Calmer', 'About the same', 'More tense'] },
-          { id: 'note', label: 'Anything you noticed?', hint: 'For example: my shoulders dropped, my jaw unclenched.' },
+          {
+            id: 'before',
+            label: t('newExercises.vagusReset.fields.before.label'),
+            options: t('newExercises.vagusReset.fields.before.options', { returnObjects: true }) as string[],
+          },
+          {
+            id: 'helped',
+            label: t('newExercises.vagusReset.fields.helped.label'),
+            options: t('newExercises.vagusReset.fields.helped.options', { returnObjects: true }) as string[],
+          },
+          {
+            id: 'after',
+            label: t('newExercises.vagusReset.fields.after.label'),
+            options: t('newExercises.vagusReset.fields.after.options', { returnObjects: true }) as string[],
+          },
+          {
+            id: 'note',
+            label: t('newExercises.vagusReset.fields.note.label'),
+            hint: t('newExercises.vagusReset.fields.note.hint'),
+          },
         ],
       }}
     />
@@ -197,10 +213,25 @@ export function TaskDeescalator() {
         summary: t('newExercises.taskDeescalator.summary'),
         howTo: t('newExercises.taskDeescalator.howTo', { returnObjects: true }) as string[],
         fields: [
-          { id: 'task', label: 'What task are you stuck on?' },
-          { id: 'blocker', label: 'What makes it hard to start?', options: ['Too big', 'Boring', 'Not sure where to begin', 'Worried it will go badly', 'Low energy'] },
-          { id: 'step', label: 'What is a first step that takes two minutes or less?', hint: 'For example: open the document, put the first dish in the sink, write one sentence.' },
-          { id: 'support', label: 'What would make starting easier?', options: ['A timer', 'Music', 'Someone nearby', 'A reward after', 'Nothing extra'] },
+          {
+            id: 'task',
+            label: t('newExercises.taskDeescalator.fields.task.label'),
+          },
+          {
+            id: 'blocker',
+            label: t('newExercises.taskDeescalator.fields.blocker.label'),
+            options: t('newExercises.taskDeescalator.fields.blocker.options', { returnObjects: true }) as string[],
+          },
+          {
+            id: 'step',
+            label: t('newExercises.taskDeescalator.fields.step.label'),
+            hint: t('newExercises.taskDeescalator.fields.step.hint'),
+          },
+          {
+            id: 'support',
+            label: t('newExercises.taskDeescalator.fields.support.label'),
+            options: t('newExercises.taskDeescalator.fields.support.options', { returnObjects: true }) as string[],
+          },
         ],
       }}
     />
