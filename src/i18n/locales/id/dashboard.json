@@ -882,7 +882,7 @@
       "savedToHistory": "Tersimpan di riwayatmu"
     },
     "vitals": {
-      "heading": "Beberapa pertanyaan singkat",
+      "heading": "Bagaimana perasaanmu hari ini?",
       "overallLabel": "Secara keseluruhan, bagaimana keadaanmu hari ini?",
       "overallOptions": [
         "Sangat berjuang",
@@ -915,7 +915,9 @@
         "Baik",
         "Sangat baik"
       ],
-      "needOverall": "Pilih bagaimana keadaanmu untuk melanjutkan."
+      "needOverall": "Pilih bagaimana keadaanmu untuk melanjutkan.",
+      "eyebrow": "Check-in harian",
+      "honest": "Jujurlah pada dirimu. Tidak ada jawaban benar atau salah."
     },
     "skipLink": "Lewati ini",
     "notFound": {

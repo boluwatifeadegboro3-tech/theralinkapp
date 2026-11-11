@@ -610,7 +610,7 @@
       "savedToHistory": "履歴に保存しました"
     },
     "vitals": {
-      "heading": "いくつか簡単な質問です",
+      "heading": "今日の気分はどうですか？",
       "overallLabel": "全体的に、今日の調子はどうですか？",
       "overallOptions": [
         "本当に苦しい",
@@ -643,7 +643,9 @@
         "良い",
         "とても良い"
       ],
-      "needOverall": "続けるには、今の調子を選んでください。"
+      "needOverall": "続けるには、今の調子を選んでください。",
+      "eyebrow": "今日のチェックイン",
+      "honest": "自分に正直に。正しい答えも間違った答えもありません。"
     },
     "skipLink": "これをスキップ",
     "notFound": {

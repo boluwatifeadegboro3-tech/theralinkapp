@@ -255,13 +255,13 @@ export function ContinueButton({ onClick, disabled, label, loading }: { onClick:
     <button
       onClick={onClick}
       disabled={disabled || loading}
-      className="mt-8 mx-auto flex items-center gap-2 px-6 py-3 rounded-full transition-all disabled:opacity-40"
+      className="mt-8 mx-auto flex h-14 w-full max-w-md items-center justify-center gap-2 px-6 rounded-full transition-all disabled:opacity-40"
       style={{
         background: FOREST_DEEP,
         color: 'hsl(var(--cream))',
         fontFamily: "var(--font-sans)",
-        fontSize: 14,
-        letterSpacing: 0.3,
+        fontSize: 16,
+        letterSpacing: 0.2,
       }}
     >
       <span>{label ?? t('checkInFlow.continueButton')}</span>

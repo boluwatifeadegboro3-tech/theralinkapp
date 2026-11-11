@@ -610,7 +610,7 @@
       "savedToHistory": "In deinem Verlauf gespeichert"
     },
     "vitals": {
-      "heading": "Ein paar kurze Fragen",
+      "heading": "Wie fühlst du dich heute?",
       "overallLabel": "Wie geht es Ihnen heute insgesamt?",
       "overallOptions": [
         "Sehr schwer",
@@ -643,7 +643,9 @@
         "Gut",
         "Sehr gut"
       ],
-      "needOverall": "Wähle aus, wie es dir geht, um fortzufahren."
+      "needOverall": "Wähle aus, wie es dir geht, um fortzufahren.",
+      "eyebrow": "Täglicher Check-in",
+      "honest": "Sei ehrlich zu dir. Es gibt kein Richtig oder Falsch."
     },
     "skipLink": "Diesen überspringen",
     "notFound": {

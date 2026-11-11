@@ -609,7 +609,7 @@
       "savedToHistory": "Geçmişine kaydedildi"
     },
     "vitals": {
-      "heading": "Birkaç hızlı soru",
+      "heading": "Bugün nasıl hissediyorsun?",
       "overallLabel": "Genel olarak bugün nasılsın?",
       "overallOptions": [
         "Gerçekten zorlanıyorum",
@@ -642,7 +642,9 @@
         "İyi",
         "Çok iyi"
       ],
-      "needOverall": "Devam etmek için nasıl olduğunu seç."
+      "needOverall": "Devam etmek için nasıl olduğunu seç.",
+      "eyebrow": "Günlük kontrol",
+      "honest": "Kendine karşı dürüst ol. Doğru ya da yanlış cevap yok."
     },
     "skipLink": "Bunu atla",
     "notFound": {

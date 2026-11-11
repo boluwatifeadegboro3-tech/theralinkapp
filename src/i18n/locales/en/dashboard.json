@@ -936,7 +936,7 @@
       "savedToHistory": "Saved to your history"
     },
     "vitals": {
-      "heading": "A couple of quick ones",
+      "heading": "How are you feeling today?",
       "overallLabel": "Overall, how are you doing today?",
       "overallOptions": [
         "Really struggling",
@@ -969,7 +969,9 @@
         "Well",
         "Very well"
       ],
-      "needOverall": "Pick how you are doing to carry on."
+      "needOverall": "Pick how you are doing to carry on.",
+      "eyebrow": "Daily check-in",
+      "honest": "Be honest with yourself. There is no right or wrong answer."
     },
     "skipLink": "Skip this one",
     "notFound": {

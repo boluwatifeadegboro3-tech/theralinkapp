@@ -609,7 +609,7 @@
       "savedToHistory": "기록에 저장되었습니다"
     },
     "vitals": {
-      "heading": "몇 가지 간단한 질문",
+      "heading": "오늘 기분이 어떠세요?",
       "overallLabel": "전반적으로 오늘 어떻게 지내고 있나요?",
       "overallOptions": [
         "정말 힘들어요",
@@ -642,7 +642,9 @@
         "좋음",
         "매우 좋음"
       ],
-      "needOverall": "계속하려면 지금 기분을 선택해 주세요."
+      "needOverall": "계속하려면 지금 기분을 선택해 주세요.",
+      "eyebrow": "오늘의 체크인",
+      "honest": "자신에게 솔직해지세요. 정답도 오답도 없어요."
     },
     "skipLink": "이것 건너뛰기",
     "notFound": {

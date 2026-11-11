@@ -610,7 +610,7 @@
       "savedToHistory": "已保存到你的历史记录"
     },
     "vitals": {
-      "heading": "几个简单的问题",
+      "heading": "你今天感觉怎么样？",
       "overallLabel": "总的来说，你今天感觉怎么样？",
       "overallOptions": [
         "真的很挣扎",
@@ -643,7 +643,9 @@
         "好",
         "很好"
       ],
-      "needOverall": "选择你现在的状态以继续。"
+      "needOverall": "选择你现在的状态以继续。",
+      "eyebrow": "每日签到",
+      "honest": "对自己诚实一点。没有对错之分。"
     },
     "skipLink": "跳过这个",
     "notFound": {

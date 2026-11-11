@@ -609,7 +609,7 @@
       "savedToHistory": "Zapisano w Twojej historii"
     },
     "vitals": {
-      "heading": "Kilka szybkich pytań",
+      "heading": "Jak się dziś czujesz?",
       "overallLabel": "Ogólnie, jak sobie dziś radzisz?",
       "overallOptions": [
         "Naprawdę się zmagam",
@@ -642,7 +642,9 @@
         "Dobrze",
         "Bardzo dobrze"
       ],
-      "needOverall": "Wybierz, jak się czujesz, aby kontynuować."
+      "needOverall": "Wybierz, jak się czujesz, aby kontynuować.",
+      "eyebrow": "Codzienne sprawdzenie",
+      "honest": "Bądź wobec siebie szczery. Nie ma dobrych ani złych odpowiedzi."
     },
     "skipLink": "Pomiń to",
     "notFound": {

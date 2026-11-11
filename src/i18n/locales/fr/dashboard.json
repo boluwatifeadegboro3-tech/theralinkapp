@@ -609,7 +609,7 @@
       "savedToHistory": "Enregistré dans ton historique"
     },
     "vitals": {
-      "heading": "Quelques questions rapides",
+      "heading": "Comment vous sentez-vous aujourd’hui ?",
       "overallLabel": "Globalement, comment allez-vous aujourd'hui ?",
       "overallOptions": [
         "Ça va vraiment mal",
@@ -642,7 +642,9 @@
         "Bien",
         "Très bien"
       ],
-      "needOverall": "Choisis comment tu te sens pour continuer."
+      "needOverall": "Choisis comment tu te sens pour continuer.",
+      "eyebrow": "Point du jour",
+      "honest": "Soyez honnête avec vous-même. Il n’y a pas de bonne ou de mauvaise réponse."
     },
     "skipLink": "Passer celui-ci",
     "notFound": {
