@@ -1663,7 +1663,8 @@
     "niceStart": "✨ Güzel bir başlangıç.",
     "backAriaLabel": "Geri",
     "saving": "Kaydediliyor…",
-    "couldNotSave": "Kaydedilemedi"
+    "couldNotSave": "Kaydedilemedi",
+    "preferGuidedReflection": "Bunun yerine iki rehberli soru ister misin?"
   },
   "journalEntryPage": {
     "backToHistory": "Geçmiş",

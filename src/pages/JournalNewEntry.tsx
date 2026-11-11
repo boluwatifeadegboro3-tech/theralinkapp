@@ -214,6 +214,15 @@ export default function JournalNewEntry() {
           </button>
         </div>
       </header>
+      <div className="w-full flex justify-center pt-2">
+        <button
+          type="button"
+          onClick={() => navigate('/reflect')}
+          className="text-xs font-medium text-primary hover:underline underline-offset-2"
+        >
+          {t('journalNewEntryPage.preferGuidedReflection')}
+        </button>
+      </div>
       <div className="w-full flex justify-center py-2">
         <CrisisSupportLink />
       </div>

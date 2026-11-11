@@ -1661,7 +1661,8 @@
     "untitledEntry": "Bài viết chưa đặt tên",
     "putDownWellDone": "✨ Đã đặt xuống. Làm tốt lắm.",
     "niceStart": "✨ Khởi đầu tốt đấy.",
-    "couldNotSave": "Không thể lưu"
+    "couldNotSave": "Không thể lưu",
+    "preferGuidedReflection": "Bạn muốn thử hai câu hỏi dẫn dắt thay vào đó?"
   },
   "journalEntryPage": {
     "backToHistory": "Lịch sử",

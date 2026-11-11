@@ -1663,7 +1663,8 @@
     "untitledEntry": "Voce senza titolo",
     "putDownWellDone": "✨ Messo giù. Ben fatto.",
     "niceStart": "✨ Bell'inizio.",
-    "couldNotSave": "Impossibile salvare"
+    "couldNotSave": "Impossibile salvare",
+    "preferGuidedReflection": "Preferisci due domande guidate?"
   },
   "journalEntryPage": {
     "backToHistory": "Cronologia",

@@ -1663,7 +1663,8 @@
     "untitledEntry": "Запись без названия",
     "putDownWellDone": "✨ Отложено. Отличная работа.",
     "niceStart": "✨ Хорошее начало.",
-    "couldNotSave": "Не удалось сохранить"
+    "couldNotSave": "Не удалось сохранить",
+    "preferGuidedReflection": "Предпочитаете два наводящих вопроса?"
   },
   "journalEntryPage": {
     "backToHistory": "История",

@@ -1663,7 +1663,8 @@
     "untitledEntry": "Entrée sans titre",
     "putDownWellDone": "✨ Posé. Bien joué.",
     "niceStart": "✨ Beau début.",
-    "couldNotSave": "Impossible d'enregistrer"
+    "couldNotSave": "Impossible d'enregistrer",
+    "preferGuidedReflection": "Tu préfères deux questions guidées ?"
   },
   "journalEntryPage": {
     "backToHistory": "Historique",
