@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
+import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
 import { CompletionCheck } from '@/components/CompletionCheck';
 
 type Phase = 'setup' | 'surfing' | 'post-rate' | 'saved';
@@ -179,6 +180,7 @@ export function UrgeSurfingTimer() {
               text={`Urge: ${urgeDescription.trim()} — intensity ${preIntensity}/10 before, ${postIntensity}/10 after surfing it`}
             />
           </div>
+          <ToolkitMomentSuggestionLink toolType="urge_surfing" />
         </CardContent>
       </Card>
     );
