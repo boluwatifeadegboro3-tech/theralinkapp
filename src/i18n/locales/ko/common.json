@@ -145,7 +145,8 @@
     "stepOf": "{{total}}개 중 {{current}}번째",
     "professionalPath": "🌿 전문가 경로를 선택하셨네요. 테라피스트로 설정해 드릴게요",
     "alreadyHaveAccount": "이미 계정이 있으신가요? 로그인",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "이전 단계"
   },
   "aria": {
     "sendFeedback": "피드백 보내기",

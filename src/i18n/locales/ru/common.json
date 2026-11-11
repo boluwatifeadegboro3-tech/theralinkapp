@@ -145,7 +145,8 @@
     "stepOf": "{{current}} из {{total}}",
     "professionalPath": "🌿 Вы выбрали профессиональный путь. мы настроим для вас профиль терапевта",
     "alreadyHaveAccount": "Уже есть аккаунт? Войти",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Предыдущий шаг"
   },
   "aria": {
     "sendFeedback": "Отправить отзыв",

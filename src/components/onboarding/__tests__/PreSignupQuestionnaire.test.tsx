@@ -60,7 +60,7 @@ describe("PreSignupQuestionnaire", () => {
     fireEvent.click(screen.getByText("I'm a client seeking support"));
     fireEvent.click(screen.getByRole("button", { name: /Continue/ }));
     await waitFor(() => expect(screen.getByText("2 of 4")).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: "" }));
+    fireEvent.click(screen.getByRole("button", { name: "Previous step" }));
     await waitFor(() => expect(screen.getByText("1 of 4")).toBeInTheDocument());
   });
 

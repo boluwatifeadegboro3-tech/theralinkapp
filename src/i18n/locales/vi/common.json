@@ -171,7 +171,8 @@
     "stepOf": "{{current}}/{{total}}",
     "professionalPath": "🌿 Bạn đang đi theo lộ trình chuyên môn. Chúng tôi sẽ thiết lập tài khoản của bạn như một nhà trị liệu",
     "alreadyHaveAccount": "Đã có tài khoản? Đăng nhập",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Bước trước"
   },
   "aria": {
     "sendFeedback": "Gửi phản hồi",

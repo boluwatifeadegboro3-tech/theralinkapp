@@ -171,7 +171,8 @@
     "stepOf": "{{current}} z {{total}}",
     "professionalPath": "🌿 Jesteś na ścieżce profesjonalnej. skonfigurujemy Cię jako terapeutę",
     "alreadyHaveAccount": "Masz już konto? Zaloguj się",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Poprzedni krok"
   },
   "aria": {
     "sendFeedback": "Wyślij opinię",

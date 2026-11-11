@@ -171,7 +171,8 @@
     "stepOf": "{{current}} з {{total}}",
     "professionalPath": "🌿 Ти на професійному шляху. Ми налаштуємо тобі акаунт терапевта",
     "alreadyHaveAccount": "Уже маєш акаунт? Увійти",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Попередній крок"
   },
   "aria": {
     "sendFeedback": "Надіслати відгук",

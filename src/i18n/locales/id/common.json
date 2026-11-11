@@ -171,7 +171,8 @@
     "stepOf": "{{current}} dari {{total}}",
     "professionalPath": "🌿 Anda berada di jalur profesional. kami akan menyiapkan Anda sebagai terapis",
     "alreadyHaveAccount": "Sudah punya akun? Masuk",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Langkah sebelumnya"
   },
   "aria": {
     "sendFeedback": "Kirim masukan",
