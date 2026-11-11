@@ -607,6 +607,8 @@ export default function Auth() {
                   {t('authPage.oauthTermsNote', { defaultValue: 'By continuing, you agree to our Terms and Privacy Policy.' })}
                 </p>
               )}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode !== 'update-password' && !mfaFactorId && (
@@ -762,8 +764,6 @@ export default function Auth() {
             </Button>
           </form>
 
-            </div>
-          )}
 
           {mode !== 'update-password' && (
             <div className="mt-6 text-center space-y-3">
