@@ -145,7 +145,8 @@
     "stepOf": "{{total}} adımdan {{current}}.",
     "professionalPath": "🌿 Profesyonel yoldasınız. sizi terapist olarak ayarlayacağız",
     "alreadyHaveAccount": "Zaten bir hesabınız var mı? Giriş yapın",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Önceki adım"
   },
   "aria": {
     "sendFeedback": "Geri bildirim gönder",

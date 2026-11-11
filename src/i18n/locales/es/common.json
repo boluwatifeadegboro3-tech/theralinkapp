@@ -145,7 +145,8 @@
     "stepOf": "{{current}} de {{total}}",
     "professionalPath": "🌿 Estás en el camino profesional. te configuraremos como terapeuta",
     "alreadyHaveAccount": "¿Ya tienes una cuenta? Inicia sesión",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Paso anterior"
   },
   "aria": {
     "sendFeedback": "Enviar comentarios",

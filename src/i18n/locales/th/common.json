@@ -171,7 +171,8 @@
     "stepOf": "{{current}} จาก {{total}}",
     "professionalPath": "🌿 คุณอยู่ในเส้นทางสายอาชีพ เราจะตั้งค่าบัญชีให้คุณในฐานะนักบำบัด",
     "alreadyHaveAccount": "มีบัญชีอยู่แล้วใช่ไหม เข้าสู่ระบบ",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "ขั้นตอนก่อนหน้า"
   },
   "aria": {
     "sendFeedback": "ส่งความคิดเห็น",

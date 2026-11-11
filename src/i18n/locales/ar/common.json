@@ -145,7 +145,8 @@
     "stepOf": "{{current}} من {{total}}",
     "professionalPath": "🌿 أنت على المسار المهني. سنقوم بإعدادك كمعالج",
     "alreadyHaveAccount": "لديك حساب بالفعل؟ سجّل الدخول",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "الخطوة السابقة"
   },
   "aria": {
     "sendFeedback": "إرسال ملاحظات",

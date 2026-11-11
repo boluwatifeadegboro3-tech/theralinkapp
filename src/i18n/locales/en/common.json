@@ -171,7 +171,8 @@
     "stepOf": "{{current}} of {{total}}",
     "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
     "alreadyHaveAccount": "Already have an account? Log in",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Previous step"
   },
   "aria": {
     "sendFeedback": "Send feedback",

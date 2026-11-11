@@ -145,7 +145,8 @@
     "stepOf": "{{current}} van {{total}}",
     "professionalPath": "🌿 Je bevindt je op het professionele pad. we zetten je op als therapeut",
     "alreadyHaveAccount": "Heb je al een account? Inloggen",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Vorige stap"
   },
   "aria": {
     "sendFeedback": "Feedback versturen",

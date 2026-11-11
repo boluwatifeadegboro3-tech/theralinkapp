@@ -73,7 +73,8 @@
     "stepOf": "{{current}} / {{total}}",
     "professionalPath": "🌿 你选择了专业人士的路径，我们会为你设置治疗师账户",
     "alreadyHaveAccount": "已经有账户了？登录",
-    "charCount": "{{current}}/{{max}}"
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "上一步"
   },
   "aria": {
     "sendFeedback": "发送反馈",
