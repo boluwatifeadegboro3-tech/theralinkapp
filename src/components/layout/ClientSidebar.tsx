@@ -49,9 +49,7 @@ export function ClientSidebar() {
       aria-label={t('aria.mainNavigation')}
     >
       <NavLink to="/dashboard" className="flex items-center gap-2.5 px-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sidebar-accent">
-          <TheralinkMark className="h-5 w-5 text-sidebar-primary" />
-        </span>
+        <TheralinkMark className="h-7 w-7 text-sidebar-primary" />
         <span className="leading-tight">
           <span className="block font-display text-[22px] tracking-tight text-sidebar-primary">Theralink</span>
           <span className="block text-[10.5px] text-sidebar-foreground/60">{t('nav.brandLine', 'A calmer, brighter you')}</span>
@@ -82,20 +80,14 @@ export function ClientSidebar() {
       </div>
 
       <div className="mt-auto space-y-3">
-        <div className="relative overflow-hidden rounded-2xl bg-sidebar-accent/60 p-4">
-          <Sprout className="absolute -right-2 -bottom-2 h-14 w-14 text-sidebar-foreground/10" aria-hidden="true" />
-          <p className="relative font-display text-[15px] leading-snug text-sidebar-primary">
-            {t('nav.sidebarNote', "You're doing brighter things here.")}
-          </p>
-        </div>
 
         <NavLink
           to="/get-help"
           data-tour="nav-get-help"
-          className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-sidebar-primary border border-sidebar-foreground/15 hover:bg-sidebar-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] text-sidebar-primary border-t border-sidebar-foreground/10 hover:bg-sidebar-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         >
           <AlertTriangle className="h-[18px] w-[18px] shrink-0" strokeWidth={1.6} />
-          <span>{t('nav.notOkay', 'Not okay right now?')}</span>
+          <span>{t('nav.getHelpNow', 'Get help now')}</span>
         </NavLink>
 
         {(userRole === 'therapist' || userRole === 'admin') && (

@@ -28,7 +28,8 @@
     "console": "Console",
     "applyTherapist": "थेरेपिस्ट बनने के लिए आवेदन करें",
     "reflections": "Reflections",
-    "history": "इतिहास"
+    "history": "इतिहास",
+    "getHelpNow": "अभी मदद लें"
   },
   "actions": {
     "save": "सहेजें",

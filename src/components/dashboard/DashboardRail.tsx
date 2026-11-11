@@ -141,3 +141,43 @@ function QuoteCard() {
     </div>
   );
 }
+
+/** Minimal home card: one dot per day this week, filled on days you checked in. */
+export function WeekDotsCard({ checkIns, loading }: { checkIns: CheckInLite[]; loading?: boolean }) {
+  const { t } = useTranslation('dashboard');
+  const today = new Date();
+  const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+  const days = Array.from({ length: 7 }).map((_, i) => {
+    const date = addDays(weekStart, i);
+    return {
+      date,
+      checked: checkIns.some((c) => isSameDay(new Date(c.created_at), date)),
+      isToday: isSameDay(date, today),
+    };
+  });
+  const weekCount = days.filter((d) => d.checked).length;
+  return (
+    <section className="h-full rounded-3xl border border-card-border/70 bg-card p-6" aria-labelledby="home-week">
+      <h2 id="home-week" className="font-display text-[24px] leading-tight text-foreground">{t('rail.thisWeek', 'This week')}</h2>
+      <p className="mt-1 text-[14px] text-muted-foreground">
+        {loading ? '\u00a0' : t('rail.weekCount', { count: weekCount, defaultValue: '{{count}} check-in days so far' })}
+      </p>
+      <ol className="mt-5 grid grid-cols-7 gap-1">
+        {days.map((d, i) => (
+          <li key={i} className="flex flex-col items-center gap-2">
+            <span
+              className={`block h-9 w-9 rounded-full transition-colors ${
+                loading ? 'bg-muted animate-pulse' : d.checked ? 'bg-forest' : d.isToday ? 'border-2 border-forest/50 bg-card' : 'bg-muted'
+              }`}
+              aria-hidden="true"
+            />
+            <span className={`text-[12px] ${d.isToday ? 'font-semibold text-foreground' : 'text-muted-foreground'}`}>
+              {format(d.date, 'EEE')}
+            </span>
+            <span className="sr-only">{d.checked ? t('rail.checkedIn', 'checked in') : t('rail.notCheckedIn', 'no check-in')}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

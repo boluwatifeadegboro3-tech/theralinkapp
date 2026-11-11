@@ -106,7 +106,7 @@ export default function CantSleep() {
             }}
           />
         ))}
-        <style>{`@keyframes theralink-star{0%,100%{opacity:.06}50%{opacity:.2}}`}</style>
+        <style>{`@keyframes theralink-star{0%,100%{opacity:0}50%{opacity:0}}`}</style>
       </div>
 
       {!done && tool && (

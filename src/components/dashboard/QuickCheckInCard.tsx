@@ -17,11 +17,11 @@ const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 
 const FACES = [
-  { emoji: '😞', key: 'rough', mood: 2 },
-  { emoji: '🙁', key: 'low', mood: 4 },
-  { emoji: '😐', key: 'okay', mood: 6 },
-  { emoji: '🙂', key: 'good', mood: 8 },
-  { emoji: '😄', key: 'great', mood: 10 },
+  { emoji: '😞', key: 'rough', mood: 2, dot: 'hsl(var(--rust) / 0.55)' },
+  { emoji: '🙁', key: 'low', mood: 4, dot: 'hsl(var(--rust) / 0.28)' },
+  { emoji: '😐', key: 'okay', mood: 6, dot: 'hsl(var(--gold) / 0.45)' },
+  { emoji: '🙂', key: 'good', mood: 8, dot: 'hsl(var(--sage-soft) / 0.7)' },
+  { emoji: '😄', key: 'great', mood: 10, dot: 'hsl(var(--sage) / 0.85)' },
 ];
 
 // Canonical (English) topic values. These are stored, compared and persisted
@@ -334,35 +334,33 @@ export function QuickCheckInCard() {
           initial={false}
           exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
           transition={{ duration: motionDuration.base, ease: easeCalm }}
-          className="rounded-2xl p-5 bg-card border border-card-border overflow-hidden"
+          className="h-full rounded-3xl p-6 bg-card border border-card-border/70 overflow-hidden"
         >
-      <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.eyebrow')}</p>
-
-      {/* 1. Mood */}
-      <p className="text-label font-medium mt-1" style={{ color: INK }}>{t('quickCheckInCard.moodPrompt')}</p>
-      <div className="mt-3 grid grid-cols-5 gap-1.5">
-        {FACES.map((f) => (
-          <button
-            key={f.mood}
-            type="button"
-            onClick={() => { if (mood === f.mood && expanded) { setExpanded(false); } else { setMood(f.mood); setExpanded(true); } }}
-            aria-label={t(`quickCheckInCard.faces.${f.key}`)}
-            aria-pressed={mood === f.mood}
-            className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
-            style={{
-              background: mood === f.mood ? 'hsl(var(--sage) / 0.12)' : 'transparent',
-              border: `1px solid ${mood === f.mood ? 'hsl(var(--primary) / 0.45)' : 'hsl(var(--border))'}`,
-            }}
-          >
-            <span className="text-2xl leading-none">{f.emoji}</span>
-            <span
-              className="text-overline"
-              style={{ color: mood === f.mood ? FOREST : INK_SOFT, fontWeight: mood === f.mood ? 600 : 400 }}
+      <h2 className="font-display text-[24px] leading-tight" style={{ color: INK }}>{t('quickCheckInCard.moodPrompt')}</h2>
+      <p className="mt-1 text-[14px]" style={{ color: INK_SOFT }}>{t('checkInFlow.vitals.honest')}</p>
+      <div className="mt-5 grid grid-cols-5 gap-1">
+        {FACES.map((f) => {
+          const active = mood === f.mood;
+          return (
+            <button
+              key={f.mood}
+              type="button"
+              onClick={() => { if (active && expanded) { setExpanded(false); } else { setMood(f.mood); setExpanded(true); } }}
+              aria-label={t(`quickCheckInCard.faces.${f.key}`)}
+              aria-pressed={active}
+              className="group flex flex-col items-center gap-2 rounded-2xl py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {t(`quickCheckInCard.faces.${f.key}`)}
-            </span>
-          </button>
-        ))}
+              <span
+                className={`block h-12 w-12 rounded-full transition-transform duration-200 group-hover:scale-105 ${active ? 'ring-2 ring-forest ring-offset-2 ring-offset-card scale-105' : ''}`}
+                style={{ background: f.dot }}
+                aria-hidden="true"
+              />
+              <span className="text-[13px]" style={{ color: active ? FOREST : INK_SOFT, fontWeight: active ? 600 : 400 }}>
+                {t(`quickCheckInCard.faces.${f.key}`)}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Everything below stays folded until a mood is chosen. */}

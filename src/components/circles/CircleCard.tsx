@@ -18,6 +18,7 @@ const PHOTO_BY_TOPIC: Record<string, string> = {
   depression: lakePhoto,
   low_mood: lakePhoto,
 };
+const ROTATION = [anxietyPhoto, forestPhoto, everydayPhoto, hillsPhoto, griefPhoto, lakePhoto];
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';

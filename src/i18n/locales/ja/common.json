@@ -28,7 +28,8 @@
     "console": "Console",
     "applyTherapist": "セラピストとして応募する",
     "reflections": "Reflections",
-    "history": "履歴"
+    "history": "履歴",
+    "getHelpNow": "今すぐ助けを求める"
   },
   "actions": {
     "save": "保存",
