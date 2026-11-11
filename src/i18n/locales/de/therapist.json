@@ -1834,8 +1834,6 @@
     "connect": "Verbinden",
     "zoom": "Zoom",
     "generateMeetingLinks": "Meeting-Links für Videositzungen erstellen.",
-    "stripe": "Stripe",
-    "stripeDesc": "Abrechnung für Ihr Theralink-Abonnement.",
     "connected": "Verbunden",
     "loadingConnectionStatus": "Verbindungsstatus wird geladen…"
   },

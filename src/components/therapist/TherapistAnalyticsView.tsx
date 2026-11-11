@@ -10,13 +10,15 @@ interface TherapistAnalyticsViewProps {
   sessionsThisWeek: number;
   /** % of resolved sessions (completed + no-show) over the last 30 days that were no-shows. null when there's no resolved-session data yet to compute a rate from. */
   noShowRate?: number | null;
+  /** Jumps to Clients, pre-filtered to low-engagement clients, from CaseloadHealth's disengaged bucket. */
+  onViewDisengagedClients?: () => void;
 }
 
 /**
  * Therapist Analytics view — aggregate caseload signals only, no per-client PHI.
  * Composes existing CaseloadHealth with headline metrics derived from loaded data.
  */
-export function TherapistAnalyticsView({ activeClients, assignments, sessionsThisWeek, noShowRate }: TherapistAnalyticsViewProps) {
+export function TherapistAnalyticsView({ activeClients, assignments, sessionsThisWeek, noShowRate, onViewDisengagedClients }: TherapistAnalyticsViewProps) {
   const { t } = useTranslation('therapist');
   const metrics = useMemo(() => {
     const total = activeClients.length;
@@ -88,7 +90,7 @@ export function TherapistAnalyticsView({ activeClients, assignments, sessionsThi
         <MetricCard icon={Activity} label={t('therapistAnalyticsView.avgLatestMood')} value={metrics.avgMood ?? '—'} hint={t('therapistAnalyticsView.scaleHint')} />
       </div>
 
-      <CaseloadHealth clients={activeClients} />
+      <CaseloadHealth clients={activeClients} onDisengagedClick={onViewDisengagedClients} />
 
       <div className="rounded-2xl border bg-card p-5 text-xs text-muted-foreground">
         {t('therapistAnalyticsView.footerNote')}

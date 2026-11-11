@@ -2163,8 +2163,6 @@
     "connect": "Połącz",
     "zoom": "Zoom",
     "generateMeetingLinks": "Generuj linki do spotkań na sesje wideo.",
-    "stripe": "Stripe",
-    "stripeDesc": "Rozliczenia dla Twojej subskrypcji Theralink.",
     "connected": "Połączono",
     "loadingConnectionStatus": "Wczytywanie statusu połączenia…"
   },

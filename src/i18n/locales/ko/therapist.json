@@ -1834,8 +1834,6 @@
     "connect": "연결",
     "zoom": "Zoom",
     "generateMeetingLinks": "화상 세션용 미팅 링크를 생성합니다.",
-    "stripe": "Stripe",
-    "stripeDesc": "Theralink 구독 결제 관리.",
     "connected": "연결됨",
     "loadingConnectionStatus": "연결 상태 불러오는 중…"
   },

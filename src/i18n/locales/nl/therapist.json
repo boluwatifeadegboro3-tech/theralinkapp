@@ -2544,8 +2544,6 @@
     "connect": "Verbinden",
     "zoom": "Zoom",
     "generateMeetingLinks": "Genereer meetinglinks voor videosessies.",
-    "stripe": "Stripe",
-    "stripeDesc": "Facturering voor uw Theralink-abonnement.",
     "connected": "Verbonden",
     "loadingConnectionStatus": "Verbindingsstatus laden…"
   },

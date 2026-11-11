@@ -2317,8 +2317,6 @@
     "generateMeetingLinks": "वीडियो सत्रों के लिए मीटिंग लिंक बनाएं।",
     "googleCalendar": "Google कैलेंडर",
     "loadingConnectionStatus": "कनेक्शन स्थिति लोड हो रही है…",
-    "stripe": "Stripe",
-    "stripeDesc": "आपकी Theralink सदस्यता के लिए बिलिंग।",
     "syncSessions": "सत्र और उपलब्धता सिंक करें।",
     "title": "जुड़े हुए इंटीग्रेशन",
     "zoom": "Zoom"

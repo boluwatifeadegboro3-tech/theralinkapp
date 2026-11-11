@@ -1832,12 +1832,10 @@
     "disconnect": "Отключить",
     "connect": "Подключить",
     "generateMeetingLinks": "Создавайте ссылки на встречи для видеосессий.",
-    "stripeDesc": "Оплата вашей подписки Theralink.",
     "connected": "Подключено",
     "loadingConnectionStatus": "Загрузка статуса подключения…",
     "googleCalendar": "Google Calendar",
-    "zoom": "Zoom",
-    "stripe": "Stripe"
+    "zoom": "Zoom"
   },
   "therapistNotificationPreferencesCard": {
     "title": "Настройки уведомлений",

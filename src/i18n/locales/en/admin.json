@@ -417,7 +417,13 @@
     "toastUserBanned": "User banned",
     "toastUserSuspended_one": "User suspended for {{count}} day",
     "toastUserSuspended_other": "User suspended for {{count}} days",
-    "toastModerationCleared": "Moderation cleared"
+    "toastModerationCleared": "Moderation cleared",
+    "viewCaseload": "View caseload",
+    "caseloadLoading": "Loading caseload summary...",
+    "caseloadActiveClients": "Active clients",
+    "caseloadOpenRiskFlags": "Open risk flags",
+    "caseloadQuiet7d": "Quiet 7+ days",
+    "caseloadQuiet14d": "Quiet 14+ days"
   },
   "applicationFullDetail": {
     "preparingLinks": "Preparing secure links…",

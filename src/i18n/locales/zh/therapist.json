@@ -1834,8 +1834,6 @@
     "connect": "连接",
     "zoom": "Zoom",
     "generateMeetingLinks": "为视频疗程生成会议链接。",
-    "stripe": "Stripe",
-    "stripeDesc": "用于您的 Theralink 订阅账单。",
     "connected": "已连接",
     "loadingConnectionStatus": "正在加载连接状态…"
   },

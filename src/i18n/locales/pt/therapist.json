@@ -1834,8 +1834,6 @@
     "connect": "Conectar",
     "zoom": "Zoom",
     "generateMeetingLinks": "Gere links de reunião para sessões de vídeo.",
-    "stripe": "Stripe",
-    "stripeDesc": "Cobrança da sua assinatura do Theralink.",
     "connected": "Conectado",
     "loadingConnectionStatus": "Carregando status da conexão…"
   },

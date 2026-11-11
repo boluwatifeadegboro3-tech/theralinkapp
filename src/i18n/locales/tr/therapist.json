@@ -1834,8 +1834,6 @@
     "connect": "Bağlan",
     "zoom": "Zoom",
     "generateMeetingLinks": "Video seansları için toplantı bağlantıları oluşturun.",
-    "stripe": "Stripe",
-    "stripeDesc": "Theralink aboneliğiniz için faturalandırma.",
     "connected": "Bağlandı",
     "loadingConnectionStatus": "Bağlantı durumu yükleniyor…"
   },

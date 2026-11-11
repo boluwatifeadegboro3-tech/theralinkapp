@@ -1,6 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { memo, useState } from 'react';
-import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban } from 'lucide-react';
+import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban, Users, ChevronDown, ChevronUp } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,6 +22,13 @@ interface FeatureGrant {
   grant_type: string;
   note: string | null;
   expires_at: string | null;
+}
+
+interface CaseloadSummary {
+  active_client_count: number;
+  open_risk_flag_count: number;
+  quiet_7d_count: number;
+  quiet_14d_count: number;
 }
 
 interface UserCardProps {
@@ -60,6 +67,11 @@ export const UserCard = memo(function UserCard({
   const [moderating, setModerating] = useState(false);
   const [savingRole, setSavingRole] = useState(false);
   const [addingStrike, setAddingStrike] = useState(false);
+  const [caseloadOpen, setCaseloadOpen] = useState(false);
+  const [caseloadLoading, setCaseloadLoading] = useState(false);
+  const [caseloadSummary, setCaseloadSummary] = useState<CaseloadSummary | null>(null);
+  const [caseloadError, setCaseloadError] = useState<string | null>(null);
+  const caseloadPanelId = `caseload-panel-${profile.id}`;
 
   const handleRoleChange = async (value: string) => {
     setSavingRole(true);
@@ -127,6 +139,29 @@ export const UserCard = memo(function UserCard({
     setGrantOpen(false);
     setGrantNote('');
     setGrantExpiry('');
+  };
+
+  // Read-only admin drill-in: aggregate caseload health for a therapist.
+  // No action here can modify or disconnect anything -- strictly visibility,
+  // via the audited admin_get_therapist_caseload_summary RPC (never raw
+  // check-in content or clinical free text).
+  const handleToggleCaseload = async () => {
+    const nextOpen = !caseloadOpen;
+    setCaseloadOpen(nextOpen);
+    if (nextOpen && !caseloadSummary && !caseloadLoading) {
+      setCaseloadLoading(true);
+      setCaseloadError(null);
+      const { data, error } = await supabase.rpc('admin_get_therapist_caseload_summary' as any, {
+        p_therapist_id: profile.id,
+      } as any);
+      setCaseloadLoading(false);
+      if (error) {
+        setCaseloadError(error.message);
+        return;
+      }
+      const row = Array.isArray(data) ? data[0] : data;
+      setCaseloadSummary((row as CaseloadSummary) ?? null);
+    }
   };
 
 
@@ -354,7 +389,23 @@ export const UserCard = memo(function UserCard({
           </PopoverContent>
         </Popover>
 
-
+        {role === 'therapist' && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleToggleCaseload}
+            aria-expanded={caseloadOpen}
+            aria-controls={caseloadPanelId}
+          >
+            <Users className="h-3.5 w-3.5 mr-1" />
+            {t('userCard.viewCaseload')}
+            {caseloadOpen ? (
+              <ChevronUp className="h-3.5 w-3.5 ml-1" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5 ml-1" />
+            )}
+          </Button>
+        )}
 
         {onDeleteAccount && (
           <AlertDialog>
@@ -381,6 +432,45 @@ export const UserCard = memo(function UserCard({
           </AlertDialog>
         )}
       </div>
+
+      {/* Read-only caseload summary (therapist rows only). Strictly
+          visibility: no action here modifies or disconnects anything. */}
+      {role === 'therapist' && caseloadOpen && (
+        <div
+          id={caseloadPanelId}
+          className="rounded-lg border border-border bg-muted/30 p-3 space-y-2"
+        >
+          {caseloadLoading && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <BrandLoader className="h-3.5 w-3.5 animate-spin" />
+              {t('userCard.caseloadLoading')}
+            </div>
+          )}
+          {!caseloadLoading && caseloadError && (
+            <p className="text-sm text-destructive">{caseloadError}</p>
+          )}
+          {!caseloadLoading && !caseloadError && caseloadSummary && (
+            <dl className="grid grid-cols-2 gap-2 text-sm">
+              <div>
+                <dt className="text-xs text-muted-foreground">{t('userCard.caseloadActiveClients')}</dt>
+                <dd className="font-semibold text-foreground">{caseloadSummary.active_client_count}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{t('userCard.caseloadOpenRiskFlags')}</dt>
+                <dd className="font-semibold text-foreground">{caseloadSummary.open_risk_flag_count}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{t('userCard.caseloadQuiet7d')}</dt>
+                <dd className="font-semibold text-foreground">{caseloadSummary.quiet_7d_count}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{t('userCard.caseloadQuiet14d')}</dt>
+                <dd className="font-semibold text-foreground">{caseloadSummary.quiet_14d_count}</dd>
+              </div>
+            </dl>
+          )}
+        </div>
+      )}
     </CardContent>
     </Card>
   );
