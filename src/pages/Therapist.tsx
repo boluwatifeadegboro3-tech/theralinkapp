@@ -38,7 +38,7 @@ import { TherapistNotificationsView } from '@/components/therapist/TherapistNoti
 import { TherapistAnalyticsView } from '@/components/therapist/TherapistAnalyticsView';
 import { TherapistInsightsView } from '@/components/therapist/TherapistInsightsView';
 
-import type { Client, Assignment, Track, Skill } from '@/components/therapist';
+import type { Client, Assignment, Track, Skill, MoodFilter } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -125,6 +125,9 @@ export default function Therapist() {
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
   const [workspaceInitialTab, setWorkspaceInitialTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | null>(null);
+  // One-shot filter to land Clients on (e.g. CaseloadHealth's disengaged
+  // bucket on Insights), consumed by ClientsTab the same way workspaceInitialTab is.
+  const [clientsInitialMoodFilter, setClientsInitialMoodFilter] = useState<MoodFilter | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
@@ -941,6 +944,8 @@ export default function Therapist() {
                 handleSessionPrepClientSelect(clientId);
                 goToView('workspace');
               }}
+              initialMoodFilter={clientsInitialMoodFilter}
+              onInitialMoodFilterConsumed={() => setClientsInitialMoodFilter(null)}
             />
           </div>
         );
@@ -996,6 +1001,10 @@ export default function Therapist() {
             assignments={assignments}
             sessionsThisWeek={sessionsThisWeek}
             noShowRate={noShowRate}
+            onViewDisengagedClients={() => {
+              setClientsInitialMoodFilter('low-engagement');
+              goToView('clients');
+            }}
           />
         );
 
