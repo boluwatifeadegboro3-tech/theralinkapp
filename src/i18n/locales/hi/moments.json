@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "पल",
+    "label": "अभी",
     "closeAria": "बंद करें",
     "crisisLink": "संकट में हैं? अभी मदद पाएं",
-    "stepOf": "चरण {{n}} / {{total}}"
+    "stepOf": "चरण {{n}} / {{total}}",
+    "quoteLine1": "एक शांत मन",
+    "quoteLine2": "एक उज्जवल कल बनाता है।",
+    "backAria": "वापस"
   },
   "reflection": {
     "howAreYouNow": "अभी आप कैसा महसूस कर रहे हैं?",

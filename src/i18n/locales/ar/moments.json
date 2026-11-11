@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "لحظة",
+    "label": "الآن",
     "closeAria": "إغلاق",
     "crisisLink": "في أزمة؟ احصل على مساعدة الآن",
-    "stepOf": "الخطوة {{n}} من {{total}}"
+    "stepOf": "الخطوة {{n}} من {{total}}",
+    "quoteLine1": "عقل أهدأ",
+    "quoteLine2": "يصنع غدًا أكثر إشراقًا.",
+    "backAria": "رجوع"
   },
   "reflection": {
     "howAreYouNow": "كيف حالك الآن؟",

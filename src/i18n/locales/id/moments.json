@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Momen",
+    "label": "Saat ini",
     "closeAria": "Tutup",
     "crisisLink": "Sedang krisis. dapatkan bantuan sekarang",
-    "stepOf": "Langkah {{n}} dari {{total}}"
+    "stepOf": "Langkah {{n}} dari {{total}}",
+    "quoteLine1": "Pikiran yang lebih tenang",
+    "quoteLine2": "membangun hari esok yang lebih cerah.",
+    "backAria": "Kembali"
   },
   "reflection": {
     "howAreYouNow": "Bagaimana perasaanmu sekarang?",

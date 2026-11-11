@@ -156,7 +156,7 @@ export default function Numb() {
             pillBg="rgba(255,255,255,0.5)"
             pillBorder="rgba(47,43,38,0.14)"
             pillText={INK}
-            accentColor="#7a736a"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}

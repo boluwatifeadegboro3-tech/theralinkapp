@@ -13,8 +13,8 @@ import { saveToolEntry } from '@/lib/toolEntry';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 import { BreathingVisual } from '@/components/BreathingVisual';
 
-const CREAM = '#eef3f8';
-const SOFT = 'rgba(238,243,248,0.62)';
+const CREAM = 'hsl(var(--forest))';
+const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 03 · I'm feeling anxious — steel blue, three-step guided inquiry, one step at a time. */
 export default function Anxious() {
@@ -80,14 +80,13 @@ export default function Anxious() {
   }, [step, done, breathPhase, completedBreaths]);
 
   const pill = {
-    background: 'rgba(223,235,245,0.1)',
-    border: '1px solid rgba(223,235,245,0.24)',
+    background: 'hsl(var(--forest) / 0.1)',
+    border: '1px solid hsl(var(--forest) / 0.24)',
     color: CREAM,
   };
 
   return (
     <MomentChrome
-      darkText
       background="linear-gradient(180deg, #21384d 0%, #2c4a63 55%, #223b51 100%)"
     >
       <AnimatePresence mode="wait">
@@ -101,7 +100,7 @@ export default function Anxious() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-7"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(238,243,248,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.82)' }}
           >
             “{t('anxious.quote')}”
           </p>
@@ -124,7 +123,7 @@ export default function Anxious() {
                 rows={3}
                 placeholder={t('anxious.step0Placeholder')}
                 className="mt-3 w-full rounded-2xl p-3.5 text-[14px] bg-transparent outline-none resize-none"
-                style={{ border: '1px solid rgba(223,235,245,0.2)', color: CREAM }}
+                style={{ border: '1px solid hsl(var(--forest) / 0.2)', color: CREAM }}
               />
               <button
                 type="button"
@@ -140,7 +139,7 @@ export default function Anxious() {
           </AnimatePresence>
 
           {step >= 1 && what.trim() && (
-            <div className="mb-4 rounded-2xl px-4 py-3" style={{ border: '1px solid rgba(223,235,245,0.18)' }}>
+            <div className="mb-4 rounded-2xl px-4 py-3" style={{ border: '1px solid hsl(var(--forest) / 0.18)' }}>
               <p className="text-[11px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>
                 {t('anxious.youWrote', 'What you wrote')}
               </p>
@@ -186,8 +185,8 @@ export default function Anxious() {
                 exhaleSeconds={4}
                 restSize={123}
                 activeSize={168}
-                fill="radial-gradient(circle, rgba(200,222,240,0.24) 0%, rgba(200,222,240,0) 70%)"
-                borderColor="rgba(200,222,240,0.32)"
+                fill="radial-gradient(circle, hsl(var(--forest) / 0.24) 0%, hsl(var(--forest) / 0) 70%)"
+                borderColor="hsl(var(--forest) / 0.32)"
                 style={{ color: CREAM }}
               >
                 <span className="text-[13px] italic" style={{ fontFamily: "var(--font-display)" }}>
@@ -214,10 +213,10 @@ export default function Anxious() {
             momentId="anxious"
             engaged={completedBreaths > 0}
             theraRef={what}
-            pillBg="rgba(223,235,245,0.08)"
-            pillBorder="rgba(223,235,245,0.22)"
+            pillBg="hsl(var(--forest) / 0.08)"
+            pillBorder="hsl(var(--forest) / 0.22)"
             pillText={CREAM}
-            accentColor="#42688a"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}

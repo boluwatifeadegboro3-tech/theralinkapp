@@ -30,6 +30,16 @@ vi.mock("@/hooks/use-toast", () => ({
 
 import Auth from "@/pages/Auth";
 
+// The first screen offers Google, Apple or email; open the email form.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const renderAuth = (options?: any) => {
+  const result = render(<Auth />, options);
+  const emailButton = screen.queryByRole("button", { name: /with email/i });
+  if (emailButton) fireEvent.click(emailButton);
+  return result;
+};
+
+
 describe("Auth Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -47,14 +57,14 @@ describe("Auth Page", () => {
   });
 
   it("renders login form by default", () => {
-    render(<Auth />, { initialEntries: ["/auth"] });
+    renderAuth({ initialEntries: ["/auth"] });
     expect(screen.getByRole("heading", { level: 2 }).textContent).toMatch(/welcome back/i);
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });
 
   it("renders signup form when mode=signup", () => {
-    render(<Auth />, { initialEntries: ["/auth?mode=signup"] });
+    renderAuth({ initialEntries: ["/auth?mode=signup"] });
     // Use getAllByText since title and button both say "Create Account"
     const elements = screen.getAllByText("Create Account");
     expect(elements.length).toBeGreaterThan(0);
@@ -72,7 +82,7 @@ describe("Auth Page", () => {
       refreshProfile: vi.fn(),
     });
 
-    render(<Auth />, { initialEntries: ["/auth"] });
+    renderAuth({ initialEntries: ["/auth"] });
 
     fireEvent.change(screen.getByPlaceholderText("Enter your email"), { target: { value: "test@example.com" } });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "password123" } });
@@ -86,13 +96,13 @@ describe("Auth Page", () => {
   it("does not allow sign-in submissions while the session is being checked", () => {
     const signIn = vi.fn();
     mockUseAuth.mockReturnValue({ user: null, profile: null, loading: true, signUp: vi.fn(), signIn, signOut: vi.fn(), refreshProfile: vi.fn() });
-    render(<Auth />, { initialEntries: ["/auth"] });
+    renderAuth({ initialEntries: ["/auth"] });
     expect(screen.queryByRole('button', { name: 'Sign In' })).not.toBeInTheDocument();
     expect(signIn).not.toHaveBeenCalled();
   });
 
   it("shows remember me checkbox", () => {
-    render(<Auth />, { initialEntries: ["/auth"] });
+    renderAuth({ initialEntries: ["/auth"] });
     expect(screen.getByText("Remember me")).toBeInTheDocument();
   });
 });

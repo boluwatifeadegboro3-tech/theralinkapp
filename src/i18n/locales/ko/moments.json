@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "순간",
+    "label": "지금",
     "closeAria": "닫기",
     "crisisLink": "위기 상황입니다. 지금 도움 받기",
-    "stepOf": "{{total}}단계 중 {{n}}단계"
+    "stepOf": "{{total}}단계 중 {{n}}단계",
+    "quoteLine1": "더 차분한 마음이",
+    "quoteLine2": "더 밝은 내일을 만듭니다.",
+    "backAria": "뒤로"
   },
   "reflection": {
     "howAreYouNow": "지금은 어떠세요?",

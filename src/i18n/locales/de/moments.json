@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Moment",
+    "label": "Jetzt gerade",
     "closeAria": "Schließen",
     "crisisLink": "In einer Krise. jetzt Hilfe holen",
-    "stepOf": "Schritt {{n}} von {{total}}"
+    "stepOf": "Schritt {{n}} von {{total}}",
+    "quoteLine1": "Ein ruhigerer Geist",
+    "quoteLine2": "schafft ein helleres Morgen.",
+    "backAria": "Zurück"
   },
   "reflection": {
     "howAreYouNow": "Wie geht es dir jetzt?",

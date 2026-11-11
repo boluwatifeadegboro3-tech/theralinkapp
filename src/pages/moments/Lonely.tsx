@@ -242,7 +242,7 @@ export default function Lonely() {
             pillBg="rgba(255,255,255,0.55)"
             pillBorder="rgba(58,44,29,0.14)"
             pillText={INK}
-            accentColor="#a8722c"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
       )}

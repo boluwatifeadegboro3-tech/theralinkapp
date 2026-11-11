@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "瞬間",
+    "label": "いま",
     "closeAria": "閉じる",
     "crisisLink": "危機的状況です。今すぐ助けを求める",
-    "stepOf": "ステップ {{n}} / {{total}}"
+    "stepOf": "ステップ {{n}} / {{total}}",
+    "quoteLine1": "穏やかな心が",
+    "quoteLine2": "明るい明日をつくります。",
+    "backAria": "戻る"
   },
   "reflection": {
     "howAreYouNow": "今はどんな気持ちですか?",

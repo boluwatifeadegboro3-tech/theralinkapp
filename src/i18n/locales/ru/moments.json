@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Момент",
+    "label": "Прямо сейчас",
     "closeAria": "Закрыть",
     "crisisLink": "Кризис. получить помощь сейчас",
-    "stepOf": "Шаг {{n}} из {{total}}"
+    "stepOf": "Шаг {{n}} из {{total}}",
+    "quoteLine1": "Спокойный ум",
+    "quoteLine2": "строит светлое завтра.",
+    "backAria": "Назад"
   },
   "reflection": {
     "howAreYouNow": "Как вы себя чувствуете сейчас?",

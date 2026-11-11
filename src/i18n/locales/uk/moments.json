@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Момент",
+    "label": "Просто зараз",
     "closeAria": "Закрити",
     "crisisLink": "У кризі. отримати допомогу зараз",
-    "stepOf": "Крок {{n}} з {{total}}"
+    "stepOf": "Крок {{n}} з {{total}}",
+    "quoteLine1": "Спокійніший розум",
+    "quoteLine2": "будує світліше завтра.",
+    "backAria": "Назад"
   },
   "reflection": {
     "howAreYouNow": "Як ви себе почуваєте зараз?",

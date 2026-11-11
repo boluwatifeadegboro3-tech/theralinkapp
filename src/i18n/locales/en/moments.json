@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Moment",
+    "label": "Right now",
     "closeAria": "Close",
     "crisisLink": "In crisis. get help now",
-    "stepOf": "Step {{n}} of {{total}}"
+    "stepOf": "Step {{n}} of {{total}}",
+    "quoteLine1": "A calmer mind",
+    "quoteLine2": "builds a brighter tomorrow.",
+    "backAria": "Back"
   },
   "reflection": {
     "howAreYouNow": "How are you now?",

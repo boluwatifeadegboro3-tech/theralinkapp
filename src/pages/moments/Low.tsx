@@ -15,8 +15,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
-const CREAM = '#eceaf6';
-const SOFT = 'rgba(236,234,246,0.62)';
+const CREAM = 'hsl(var(--forest))';
+const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 05 · I'm feeling low — deep indigo, witnessing before action. */
 export default function Low() {
@@ -74,15 +74,14 @@ export default function Low() {
   };
 
   const pill = {
-    background: 'rgba(236,234,246,0.09)',
-    border: '1px solid rgba(236,234,246,0.22)',
+    background: 'hsl(var(--forest) / 0.09)',
+    border: '1px solid hsl(var(--forest) / 0.22)',
     color: CREAM,
   };
 
 
   return (
     <MomentChrome
-      darkText
       background="linear-gradient(180deg, #1b1f3d 0%, #2a2f57 65%, #3d4272 100%)"
     >
       <AnimatePresence mode="wait">
@@ -96,7 +95,7 @@ export default function Low() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-3"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(236,234,246,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.82)' }}
           >
             “{t('low.quote')}”
           </p>
@@ -107,7 +106,7 @@ export default function Low() {
           </p>
           <Progress
             value={((lowStep + 1) / 3) * 100}
-            className="h-1 mb-3 bg-[rgba(236,234,246,0.12)]"
+            className="h-1 mb-3 bg-[hsl(var(--forest) / 0.12)]"
             aria-label={t('low.stepOf', { n: lowStep + 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           />
           <AnimatePresence mode="wait">
@@ -125,7 +124,7 @@ export default function Low() {
               maxLength={30}
               placeholder={t('low.weightPlaceholder')}
               className="w-full rounded-xl px-3.5 py-2.5 text-[14px] bg-transparent outline-none"
-              style={{ border: '1px solid rgba(236,234,246,0.2)', color: CREAM }}
+              style={{ border: '1px solid hsl(var(--forest) / 0.2)', color: CREAM }}
             />
           </div></SoftTransition>}
 
@@ -146,8 +145,8 @@ export default function Low() {
                   aria-pressed={care === c}
                   className="rounded-full px-3.5 py-2 text-[12.5px]"
                   style={{
-                    background: care === c ? 'rgba(236,234,246,0.22)' : 'transparent',
-                    border: '1px solid rgba(236,234,246,0.22)',
+                    background: care === c ? 'hsl(var(--forest) / 0.22)' : 'transparent',
+                    border: '1px solid hsl(var(--forest) / 0.22)',
                     color: CREAM,
                   }}
                 >
@@ -170,7 +169,7 @@ export default function Low() {
               onChange={(e) => setHelps(e.target.value)}
               rows={3}
               className="w-full rounded-xl p-3 text-[14px] bg-transparent outline-none resize-none"
-              style={{ border: '1px solid rgba(236,234,246,0.2)', color: CREAM }}
+              style={{ border: '1px solid hsl(var(--forest) / 0.2)', color: CREAM }}
             />
           </div></SoftTransition>}
           </AnimatePresence>
@@ -189,7 +188,7 @@ export default function Low() {
             <SoftTransition key="closing" intent="crisis">
           <p
             className="text-[15px] italic text-center mt-7"
-            style={{ fontFamily: "var(--font-display)", color: 'rgba(236,234,246,0.88)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest) / 0.88)' }}
           >
             “{t('low.closingQuote')}”
           </p>
@@ -239,10 +238,10 @@ export default function Low() {
           <MomentReflection
             momentId="low"
             theraRef={[weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ')}
-            pillBg="rgba(236,234,246,0.08)"
-            pillBorder="rgba(236,234,246,0.22)"
+            pillBg="hsl(var(--forest) / 0.08)"
+            pillBorder="hsl(var(--forest) / 0.22)"
             pillText={CREAM}
-            accentColor="#4b4f86"
+            accentColor="hsl(var(--forest))"
           />
         </SoftTransition>
 

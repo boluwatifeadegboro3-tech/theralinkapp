@@ -46,6 +46,16 @@ vi.mock("@/hooks/useAnalytics", () => ({
 
 import Auth from "../Auth";
 
+// The first screen offers Google, Apple or email; open the email form.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const renderAuth = (options?: any) => {
+  const result = render(<Auth />, options);
+  const emailButton = screen.queryByRole("button", { name: /with email/i });
+  if (emailButton) fireEvent.click(emailButton);
+  return result;
+};
+
+
 describe("Auth Integration Tests", () => {
   beforeEach(() => {
     resetSupabaseMocks();
@@ -61,7 +71,7 @@ describe("Auth Integration Tests", () => {
 
   describe("Login Flow", () => {
     it("renders login form by default", () => {
-      render(<Auth />);
+      renderAuth();
       
       expect(screen.getByText("Sign In")).toBeInTheDocument();
       expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
@@ -69,7 +79,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("validates email format before submission", async () => {
-      render(<Auth />);
+      renderAuth();
       
       const emailInput = screen.getByLabelText(/email/i);
       const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
@@ -88,7 +98,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("validates password length before submission", async () => {
-      render(<Auth />);
+      renderAuth();
       
       const emailInput = screen.getByLabelText(/email/i);
       const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
@@ -107,7 +117,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("calls signIn with valid credentials", async () => {
-      render(<Auth />);
+      renderAuth();
       
       const emailInput = screen.getByLabelText(/email/i);
       const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
@@ -124,7 +134,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("shows password toggle functionality", async () => {
-      render(<Auth />);
+      renderAuth();
       
       const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       expect(passwordInput).toHaveAttribute("type", "password");
@@ -139,7 +149,7 @@ describe("Auth Integration Tests", () => {
 
   describe("Signup Flow", () => {
     it("switches to signup mode", async () => {
-      render(<Auth />);
+      renderAuth();
       
       // Find the "Sign up" link/button
       const signupLink = screen.getByText(/don't have an account/i);
@@ -151,7 +161,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("validates signup form fields", async () => {
-      render(<Auth />);
+      renderAuth();
       
       // Switch to signup mode
       const signupLink = screen.getByText(/don't have an account/i);
@@ -178,7 +188,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("calls signUp with valid data", async () => {
-      render(<Auth />);
+      renderAuth();
       
       // Switch to signup
       const signupLink = screen.getByText(/don't have an account/i);
@@ -204,7 +214,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("stores referral code when provided", async () => {
-      render(<Auth />);
+      renderAuth();
       
       // Switch to signup
       const signupLink = screen.getByText(/don't have an account/i);
@@ -225,7 +235,7 @@ describe("Auth Integration Tests", () => {
 
   describe("Password Reset Flow", () => {
     it("shows reset password form when forgot password is clicked", async () => {
-      render(<Auth />);
+      renderAuth();
       
       const forgotLink = screen.getByText(/forgot.*password/i);
       fireEvent.click(forgotLink);
@@ -236,7 +246,7 @@ describe("Auth Integration Tests", () => {
     });
 
     it("validates email for password reset", async () => {
-      render(<Auth />);
+      renderAuth();
       
       const forgotLink = screen.getByText(/forgot.*password/i);
       fireEvent.click(forgotLink);
@@ -259,7 +269,7 @@ describe("Auth Integration Tests", () => {
     it("sends password reset email with valid email", async () => {
       mockSupabaseClient.auth.resetPasswordForEmail.mockResolvedValueOnce({ error: null });
       
-      render(<Auth />);
+      renderAuth();
       
       const forgotLink = screen.getByText(/forgot.*password/i);
       fireEvent.click(forgotLink);
@@ -285,7 +295,7 @@ describe("Auth Integration Tests", () => {
 
   describe("Remember Me Functionality", () => {
     it("has remember me checkbox checked by default", () => {
-      render(<Auth />);
+      renderAuth();
       
       const checkbox = screen.getByRole("checkbox", { name: /remember/i });
       expect(checkbox).toBeChecked();
@@ -294,7 +304,7 @@ describe("Auth Integration Tests", () => {
     it("stores session-only flag when remember me is unchecked", async () => {
       mockSignIn.mockResolvedValueOnce({ error: null });
       
-      render(<Auth />);
+      renderAuth();
       
       // Uncheck remember me
       const checkbox = screen.getByRole("checkbox", { name: /remember/i });
@@ -320,7 +330,7 @@ describe("Auth Integration Tests", () => {
     it("displays error message on failed login", async () => {
       mockSignIn.mockResolvedValueOnce({ error: new Error("Invalid credentials") });
       
-      render(<Auth />);
+      renderAuth();
       
       const emailInput = screen.getByLabelText(/email/i);
       const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
@@ -341,7 +351,7 @@ describe("Auth Integration Tests", () => {
       error.message = "User already registered";
       mockSignUp.mockResolvedValueOnce({ error });
       
-      render(<Auth />);
+      renderAuth();
       
       // Switch to signup
       const signupLink = screen.getByText(/don't have an account/i);
@@ -381,7 +391,7 @@ describe("Auth Integration Tests", () => {
       
       localStorage.setItem("theralink_presignup_responses", JSON.stringify(responses));
       
-      render(<Auth />);
+      renderAuth();
       
       // Switch to signup - should not show questionnaire if responses exist
       const signupLink = screen.getByText(/don't have an account/i);
@@ -394,14 +404,14 @@ describe("Auth Integration Tests", () => {
 
   describe("Accessibility", () => {
     it("has proper form labeling", () => {
-      render(<Auth />);
+      renderAuth();
       
       expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/password/i, { selector: "input" })).toBeInTheDocument();
     });
 
     it("form can be submitted with keyboard", async () => {
-      render(<Auth />);
+      renderAuth();
       
       const emailInput = screen.getByLabelText(/email/i);
       const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });

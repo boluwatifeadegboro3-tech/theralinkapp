@@ -47,10 +47,13 @@
     }
   },
   "chrome": {
-    "label": "Momento",
+    "label": "Ahora mismo",
     "closeAria": "Cerrar",
     "crisisLink": "En crisis. obtén ayuda ahora",
-    "stepOf": "Paso {{n}} de {{total}}"
+    "stepOf": "Paso {{n}} de {{total}}",
+    "quoteLine1": "Una mente más tranquila",
+    "quoteLine2": "construye un mañana más luminoso.",
+    "backAria": "Atrás"
   },
   "reflection": {
     "howAreYouNow": "¿Cómo estás ahora?",
