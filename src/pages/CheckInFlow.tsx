@@ -809,7 +809,7 @@ export default function CheckInFlow() {
               {phase === 'chat' && lifeContext.length === 0 && !focusGateDismissed && (
                 <div className="space-y-6 text-center">
                   <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.gate.eyebrow')}</p>
-                  <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 25, lineHeight: 1.35 }}>
+                  <h1 className="italic" style={{ fontFamily: "var(--font-display)", color: FOREST_DEEP, fontSize: 25, lineHeight: 1.35 }}>
                     {t('checkInFlow.gate.heading')}
                   </h1>
                   <p className="text-[14px]" style={{ color: INK_SOFT }}>{t('checkInFlow.gate.subtitle')}</p>
@@ -840,7 +840,7 @@ export default function CheckInFlow() {
                   <p
                     className="italic px-2"
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
+                      fontFamily: "var(--font-display)",
                       color: FOREST_DEEP,
                       fontSize: 22,
                       lineHeight: 1.5,
@@ -884,7 +884,7 @@ export default function CheckInFlow() {
                 <div className="space-y-6 text-center py-10">
                   <h1
                     className="italic px-2"
-                    style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
+                    style={{ fontFamily: "var(--font-display)", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
                   >
                     {t('checkInFlow.notFound.heading')}
                   </h1>

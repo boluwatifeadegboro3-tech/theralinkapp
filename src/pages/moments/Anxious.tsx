@@ -93,7 +93,7 @@ export default function Anxious() {
       <AnimatePresence mode="wait">
       {!done ? (
         <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('anxious.headingPlain')} <em>{t('anxious.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
@@ -101,7 +101,7 @@ export default function Anxious() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-7"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,243,248,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(238,243,248,0.82)' }}
           >
             “{t('anxious.quote')}”
           </p>
@@ -144,7 +144,7 @@ export default function Anxious() {
               <p className="text-[11px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>
                 {t('anxious.youWrote', 'What you wrote')}
               </p>
-              <p className="text-[14px] italic" style={{ color: CREAM, fontFamily: "'Cormorant Garamond', serif" }}>
+              <p className="text-[14px] italic" style={{ color: CREAM, fontFamily: "var(--font-display)" }}>
                 “{what.trim()}”
               </p>
             </div>
@@ -190,7 +190,7 @@ export default function Anxious() {
                 borderColor="rgba(200,222,240,0.32)"
                 style={{ color: CREAM }}
               >
-                <span className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                <span className="text-[13px] italic" style={{ fontFamily: "var(--font-display)" }}>
                   {breathPhase === 'inhale' ? t('anxious.breatheIn') : t('anxious.breatheOut')}
                 </span>
               </BreathingVisual>
@@ -207,7 +207,7 @@ export default function Anxious() {
         </SoftTransition>
       ) : (
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
-          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('anxious.done')}
           </p>
           <MomentReflection

@@ -6,6 +6,7 @@ import { TheralinkMark } from '@/components/TheralinkMark';
 import { lovable } from '@/integrations/lovable/index';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import authForestLake from '@/assets/auth-forest-lake.webp';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -491,7 +492,7 @@ export default function Auth() {
 
   // ── Main auth page: split layout on desktop, stacked on mobile ──
   return (
-    <div className="min-h-screen flex bg-background">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-background">
       {/* Always a way back to the landing page, even when this screen was
           opened in a fresh tab and the browser has no history to go back to. */}
       <div className="absolute top-4 left-4 z-50">
@@ -499,7 +500,7 @@ export default function Auth() {
           type="button"
           variant="ghost"
           size="sm"
-          className="text-muted-foreground"
+          className="rounded-full bg-background/80 text-foreground backdrop-blur-sm hover:bg-background"
           onClick={() => {
             if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
             navigate('/');
@@ -511,63 +512,58 @@ export default function Auth() {
       </div>
 
       {/* Language selector */}
-      <div className="absolute top-4 right-4 z-50">
+      <div className="absolute top-4 right-4 z-50 rounded-full bg-background/80 backdrop-blur-sm">
         <LanguageSelector />
       </div>
 
-      {/* Left brand panel. hidden on mobile */}
-      <div className="hidden lg:flex lg:w-1/2 bg-surface-warm border-r border-card-border flex-col justify-between p-12 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(184,151,90,0.10),_transparent_60%)] pointer-events-none" aria-hidden="true" />
-        <Link to="/" className="flex items-center gap-3 relative">
-          <TheralinkLogo size="md" />
-          <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
-        </Link>
+      {/* Photo brand panel: full height on desktop, a banner on phones */}
+      <div className="relative w-full h-[38vh] min-h-[260px] lg:h-auto lg:min-h-screen lg:w-1/2 overflow-hidden">
+        <img
+          src={authForestLake}
+          alt=""
+          width={900}
+          height={1575}
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest/30 via-forest/35 to-forest/90" aria-hidden="true" />
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 pb-10 pt-14 text-center text-forest-foreground lg:items-start lg:justify-between lg:p-12 lg:text-left">
+          <Link to="/" className="flex flex-col items-center gap-2 lg:mt-12 lg:flex-row lg:gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground">
+            <TheralinkLogo size="md" />
+            <span className="font-display text-[40px] leading-none tracking-tight lg:text-3xl">Theralink</span>
+          </Link>
+          <p className="mt-3 font-display text-lg italic text-forest-foreground/90 lg:hidden">
+            {t('authPage.photoTagline', 'A calmer you. A brighter tomorrow.')}
+          </p>
+          <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.32em] text-forest-foreground/75 lg:hidden">
+            {t('authPage.photoPillars', 'Reflect · Heal · Grow')}
+          </p>
 
-        <div className="space-y-8 relative">
-          <div className="space-y-3">
-            <div className="eyebrow">
-              <TheralinkMark className="h-3.5 w-3.5 inline-block mr-1.5 -mt-0.5" />
-              {t('authPage.brandEyebrow')}
-            </div>
-            <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">
-              <Trans t={t} i18nKey="authPage.brandHeadline" components={{ em: <em className="text-gold not-italic italic font-light" /> }} />
+          <div className="hidden lg:block max-w-md space-y-5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-forest-foreground/75">
+              {t('authPage.photoPillars', 'Reflect · Heal · Grow')}
+            </p>
+            <h1 className="font-display text-5xl leading-[1.08] tracking-tight text-forest-foreground">
+              {t('authPage.photoTagline', 'A calmer you. A brighter tomorrow.')}
             </h1>
-            <p className="font-sans font-light text-muted-foreground text-lg leading-relaxed">
+            <p className="text-base leading-relaxed text-forest-foreground/85">
               {t('authPage.brandSubtitle')}
             </p>
           </div>
 
-          <div className="space-y-4">
-            {BRAND_FEATURES.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-start gap-4 p-4 rounded-2xl bg-card border border-border">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Icon className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground text-sm">{title}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <p className="hidden lg:flex items-center gap-2 text-sm text-forest-foreground/80">
+            <TheralinkMark className="h-4 w-4" />
+            {t('authPage.trustedByThousands')}
+          </p>
         </div>
-
-        <p className="text-xs text-muted-foreground">
-          {t('authPage.trustedByThousands')}
-        </p>
       </div>
 
-      {/* Right form panel */}
-      <div className="flex-1 flex flex-col items-center justify-center p-6 lg:p-12">
-        {/* Mobile-only logo */}
-        <Link to="/" className="flex items-center gap-2 mb-8 lg:hidden">
-          <TheralinkLogo size="lg" />
-          <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
-        </Link>
-
+      {/* Form panel */}
+      <div className="relative z-10 -mt-8 flex flex-1 flex-col items-center rounded-t-[28px] bg-background px-6 pb-10 pt-8 lg:mt-0 lg:justify-center lg:rounded-none lg:p-12">
         <div className="w-full max-w-md">
-          <div className="mb-8">
-            <h2 className="font-display font-light text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
+          <div className="mb-6 text-center lg:text-left">
+            <h2 className="font-display text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
               {mode === 'update-password' ? t('updatePassword.title')
                 : mode === 'reset' ? t('reset.title')
                 : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold not-italic italic font-light" /> }} />
@@ -580,6 +576,37 @@ export default function Auth() {
                 : t('authPage.signInToContinue')}
             </p>
           </div>
+
+          {(mode === 'login' || mode === 'signup') && !mfaFactorId && (
+            <div className="mb-6 space-y-3">
+              <button
+                type="button"
+                onClick={() => handleOAuth('google')}
+                disabled={!!oauthLoading}
+                className="w-full h-12 rounded-full flex items-center justify-center gap-3 px-5 text-[15px] font-medium border border-border bg-card text-foreground shadow-[0_1px_2px_hsl(var(--foreground)/0.06)] transition-[transform,box-shadow] duration-200 hover:shadow-[0_6px_18px_-10px_hsl(var(--foreground)/0.3)] active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <svg aria-hidden="true" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+                {t('authPage.continueWithGoogle', { defaultValue: 'Continue with Google' })}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOAuth('apple')}
+                disabled={!!oauthLoading}
+                className="w-full h-12 rounded-full flex items-center justify-center gap-3 px-5 text-[15px] font-medium bg-foreground text-background transition-[transform,opacity] duration-200 hover:opacity-90 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <svg aria-hidden="true" width="16" height="18" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                {t('authPage.continueWithApple', { defaultValue: 'Continue with Apple' })}
+              </button>
+              <div className="flex items-center gap-3 pt-2 text-xs text-muted-foreground">
+                <span className="h-px flex-1 bg-border" />
+                {t('authPage.orWithEmail', 'or use your email')}
+                <span className="h-px flex-1 bg-border" />
+              </div>
+              {mode === 'signup' && (
+                <p className="text-[11px] text-center text-muted-foreground">
+                  {t('authPage.oauthTermsNote', { defaultValue: 'By continuing, you agree to our Terms and Privacy Policy.' })}
+                </p>
+              )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode !== 'update-password' && !mfaFactorId && (
@@ -723,7 +750,7 @@ export default function Auth() {
               </div>
             )}
 
-            <Button type="submit" variant="hero" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full h-12 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" disabled={loading}>
               {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                 : mode === 'update-password' ? t('updatePassword.submit')
@@ -735,37 +762,6 @@ export default function Auth() {
             </Button>
           </form>
 
-          {(mode === 'login' || mode === 'signup') && !mfaFactorId && (
-            <div className="mt-6 space-y-3">
-              <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span className="h-px flex-1 bg-border" />
-                {t('authPage.orContinueWith', { defaultValue: 'or' })}
-                <span className="h-px flex-1 bg-border" />
-              </div>
-              <button
-                type="button"
-                onClick={() => handleOAuth('google')}
-                disabled={!!oauthLoading}
-                className="w-full h-11 rounded-[0.75rem] flex items-center justify-center gap-[10px] px-3 text-sm font-medium border disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                style={{ background: '#FFFFFF', borderColor: '#747775', color: '#1F1F1F' }}
-              >
-                <svg aria-hidden="true" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-                {t('authPage.continueWithGoogle', { defaultValue: 'Continue with Google' })}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOAuth('apple')}
-                disabled={!!oauthLoading}
-                className="w-full h-11 rounded-[0.75rem] flex items-center justify-center px-3 text-sm font-medium disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                style={{ background: '#000000', color: '#FFFFFF' }}
-              >
-                {t('authPage.continueWithApple', { defaultValue: 'Continue with Apple' })}
-              </button>
-              {mode === 'signup' && (
-                <p className="text-[11px] text-center text-muted-foreground">
-                  {t('authPage.oauthTermsNote', { defaultValue: 'By continuing, you agree to our Terms and Privacy Policy.' })}
-                </p>
-              )}
             </div>
           )}
 

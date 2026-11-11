@@ -168,7 +168,7 @@ export default function WellbeingGoal() {
   return (
     <div
       className="min-h-screen pb-28 md:pb-0"
-      style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}
+      style={{ background: BG, color: INK, fontFamily: "var(--font-sans)" }}
     >
       <PageHeader title={t('focusGoal.active.title')} />
 

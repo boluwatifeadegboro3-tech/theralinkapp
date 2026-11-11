@@ -1,4 +1,4 @@
-/* Fonts loaded asynchronously via index.html (Cormorant Garamond + Outfit) */
+/* Fonts loaded asynchronously via index.html (Source Serif 4 + Figtree) */
 
 @import "tailwindcss";
 /* Keep the existing JS config (theme tokens, tailwindcss-animate plugin)
@@ -148,9 +148,9 @@
     --chart-4: 144 16% 60%;
     --chart-5: 36 8% 51%;
 
-    --font-sans: 'Outfit', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --font-display: 'Cormorant Garamond', Georgia, serif;
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: 'Source Serif 4', Georgia, serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     --tracking-normal: 0em;
@@ -375,8 +375,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -691,7 +691,7 @@ html[data-public-landing='true'] {
 
   background: var(--ll-cream);
   color: var(--ll-ink);
-  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
 }
 .dark .landing-theme,
@@ -719,12 +719,12 @@ html[data-public-landing='true'] {
   }
 }
 .landing-theme .font-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 .landing-theme .font-body {
-  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
 }
 .landing-theme em {
   font-style: italic;

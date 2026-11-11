@@ -63,7 +63,7 @@ export default function Ground() {
       <div className="pt-4 pb-3 relative z-10">
         <h1
           className="text-[30px] font-medium leading-[1.1] tracking-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5c2018' }}
+          style={{ fontFamily: "var(--font-display)", color: '#5c2018' }}
         >
           {t('ground.headingPlain')} <em style={{ color: '#a85a3e' }}>{t('ground.headingEmphasis')}</em>
         </h1>
@@ -104,7 +104,7 @@ export default function Ground() {
                 <span
                   className="text-[40px] font-medium leading-none w-12 text-center"
                   style={{
-                    fontFamily: "'Cormorant Garamond', serif",
+                    fontFamily: "var(--font-display)",
                     color: '#a85a3e',
                     textDecoration: isComplete ? 'line-through' : 'none',
                   }}
@@ -118,7 +118,7 @@ export default function Ground() {
                   {isActive && (
                     <p
                       className="text-[12px] italic mt-1"
-                      style={{ color: 'hsl(var(--ink-muted))', fontFamily: "'Cormorant Garamond', serif" }}
+                      style={{ color: 'hsl(var(--ink-muted))', fontFamily: "var(--font-display)" }}
                     >
                       {s.hint}
                     </p>
@@ -150,7 +150,7 @@ export default function Ground() {
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center text-center">
           <p
             className="text-[22px] italic mb-2"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5c2018' }}
+            style={{ fontFamily: "var(--font-display)", color: '#5c2018' }}
           >
             {t('ground.done')}
           </p>

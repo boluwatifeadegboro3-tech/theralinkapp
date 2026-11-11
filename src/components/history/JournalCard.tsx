@@ -91,7 +91,7 @@ const eyebrowStyle: CSSProperties = {
 };
 
 const titleStyle: CSSProperties = {
-  fontFamily: "'Cormorant Garamond', serif",
+  fontFamily: "var(--font-display)",
   fontStyle: 'italic',
   fontWeight: 500,
   fontSize: 17,

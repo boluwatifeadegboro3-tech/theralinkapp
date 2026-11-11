@@ -131,7 +131,7 @@ export default function Anger() {
       <AnimatePresence mode="wait">
       {nextStep === 'move' && (
         <SoftTransition key="move" intent="crisis" className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-2">
-          <h1 className="text-[26px] leading-tight font-light mb-2 px-6" style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}>
+          <h1 className="text-[26px] leading-tight font-light mb-2 px-6" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}>
             {t('anger.moveHeading', 'Let the anger move through your body')}
           </h1>
           <p className="text-[14px] mb-6 px-8 max-w-sm" style={{ color: 'rgba(247,244,239,0.8)' }}>
@@ -142,7 +142,7 @@ export default function Anger() {
           )}
           <p
             className="text-[18px] italic mb-6"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
           >
             {moveDone ? t('anger.restBreathe') : MOVE_PROMPTS[Math.floor((90 - seconds) / 18) % MOVE_PROMPTS.length]}
           </p>
@@ -191,7 +191,7 @@ export default function Anger() {
             style={{
               background: 'rgba(247,244,239,0.95)',
               color: 'hsl(var(--ink))',
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "var(--font-sans)",
             }}
           />
           <button
@@ -219,7 +219,7 @@ export default function Anger() {
         <SoftTransition key="underneath" intent="crisis" className="relative z-10 mt-3">
           <p
             className="text-[20px] italic mb-3"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
           >
             {t('anger.underneathHeading')}
           </p>
@@ -232,7 +232,7 @@ export default function Anger() {
                   background: 'rgba(247,244,239,0.12)',
                   border: '1px solid rgba(247,244,239,0.2)',
                   color: 'hsl(var(--cream))',
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "var(--font-display)",
                   fontSize: '16px',
                 }}
               >
@@ -242,7 +242,7 @@ export default function Anger() {
           </div>
           <p
             className="text-[12px] mt-4 italic text-center"
-            style={{ color: 'rgba(247,244,239,0.7)', fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ color: 'rgba(247,244,239,0.7)', fontFamily: "var(--font-display)" }}
           >
             {t('anger.namingEnough')}
           </p>

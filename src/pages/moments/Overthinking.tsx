@@ -100,7 +100,7 @@ export default function Overthinking() {
             {t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
           <Progress value={(1 / 3) * 100} className="h-1 mb-3 bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
@@ -108,7 +108,7 @@ export default function Overthinking() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-4"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(247,239,228,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(247,239,228,0.82)' }}
           >
             “{t('overthinking.quote')}”
           </p>
@@ -153,7 +153,7 @@ export default function Overthinking() {
           {written && (
             <div className="mb-4 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
-              <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
+              <p className="text-[13px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>“{written}”</p>
             </div>
           )}
           <button
@@ -188,12 +188,12 @@ export default function Overthinking() {
           {written && (
             <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
-              <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
+              <p className="text-[13px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>“{written}”</p>
             </div>
           )}
           <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} · {t('overthinking.circuitBreakLabel')}</p>
           <Progress value={(2 / 3) * 100} className="h-1 mb-4 w-full max-w-[200px] bg-[rgba(247,239,228,0.12)]" aria-label={t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
-          <p className="text-[26px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <p className="text-[26px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {BREAK_STEPS[stepIdx]}
           </p>
           <p className="text-[30px] mt-6" style={{ fontFamily: "'DM Mono', monospace", color: CREAM }}>{secs}</p>
@@ -214,10 +214,10 @@ export default function Overthinking() {
           {written && (
             <div className="max-w-xs mb-6 px-4 py-3 rounded-xl" style={{ background: 'rgba(247,239,228,0.06)', border: '1px solid rgba(247,239,228,0.16)' }}>
               <p className="text-[10px] uppercase mb-1" style={{ color: SOFT, letterSpacing: '1.5px' }}>{t('overthinking.writtenLabel')}</p>
-              <p className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>“{written}”</p>
+              <p className="text-[13px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>“{written}”</p>
             </div>
           )}
-          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t(`overthinking.${doneReason === 'save' ? 'savedHeading' : doneReason === 'underneath' ? 'underneathHeading' : 'done'}`)}
           </p>
           <p className="text-[13px] mt-1.5" style={{ color: SOFT }}>

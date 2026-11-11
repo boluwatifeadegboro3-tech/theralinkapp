@@ -59,7 +59,7 @@ const primaryBtn: React.CSSProperties = {
   border: 'none',
   padding: '9px 16px',
   borderRadius: 999,
-  fontFamily: 'Outfit, sans-serif',
+  fontFamily: 'var(--font-sans)',
   fontSize: 13,
   fontWeight: 500,
   cursor: 'pointer',
@@ -70,7 +70,7 @@ const secondaryBtn: React.CSSProperties = {
   border: `1px solid ${SAGE}`,
   padding: '8px 15px',
   borderRadius: 999,
-  fontFamily: 'Outfit, sans-serif',
+  fontFamily: 'var(--font-sans)',
   fontSize: 13,
   fontWeight: 500,
   cursor: 'pointer',
@@ -123,7 +123,7 @@ export function TheralinkNoticeCard() {
 
           <p
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontStyle: 'italic',
               fontSize: 15,
               color: FOREST,
@@ -166,7 +166,7 @@ export function TheralinkNoticeCard() {
                 background: 'none',
                 border: 'none',
                 padding: '4px 8px',
-                fontFamily: 'Outfit, sans-serif',
+                fontFamily: 'var(--font-sans)',
                 fontSize: 12,
                 color: INK_MUTED,
                 cursor: 'pointer',

@@ -88,7 +88,7 @@ export default function Low() {
       <AnimatePresence mode="wait">
       {!done ? (
         <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('low.headingPlain')} <em>{t('low.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
@@ -96,7 +96,7 @@ export default function Low() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-3"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(236,234,246,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(236,234,246,0.82)' }}
           >
             “{t('low.quote')}”
           </p>
@@ -189,7 +189,7 @@ export default function Low() {
             <SoftTransition key="closing" intent="crisis">
           <p
             className="text-[15px] italic text-center mt-7"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(236,234,246,0.88)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(236,234,246,0.88)' }}
           >
             “{t('low.closingQuote')}”
           </p>
@@ -212,7 +212,7 @@ export default function Low() {
         </SoftTransition>
       ) : (
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col pt-8">
-          <p className="text-[22px] italic text-center" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <p className="text-[22px] italic text-center" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('low.closingQuote')}
           </p>
 

@@ -150,7 +150,7 @@ export default function Overwhelmed() {
         )}
         <h1
           className="text-[30px] font-medium leading-[1.1] tracking-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}
+          style={{ fontFamily: "var(--font-display)", color: INK }}
         >
           {step === 'settle' && <>{t('overwhelmed.settleHeading')}</>}
           {(step === 'offload' || step === 'thinking') && (

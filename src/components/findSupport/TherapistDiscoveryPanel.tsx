@@ -425,7 +425,7 @@ export function TherapistDiscoveryPanel({
         >
           <p
             className="text-[15px] italic leading-relaxed"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: inkSoft }}
+            style={{ fontFamily: "var(--font-display)", color: inkSoft }}
           >
             {t('therapistDiscoveryPanel.noMatches')}
           </p>

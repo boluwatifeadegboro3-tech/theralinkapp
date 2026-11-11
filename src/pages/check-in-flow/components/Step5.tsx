@@ -45,7 +45,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="italic"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 18 }}
+            style={{ fontFamily: "var(--font-display)", color: INK_SOFT, fontSize: 18 }}
           >
             {t('checkInFlow.result.oneMoment')}
           </motion.p>
@@ -58,7 +58,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
             transition={{ duration: 0.2 }}
             className="italic px-2"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               color: FOREST_DEEP,
               fontSize: 22,
               lineHeight: 1.5,
@@ -72,7 +72,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
       </AnimatePresence>
 
       {!loading && (!plan || plan.steps.length === 0) && (
-        <p className="text-[14px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+        <p className="text-[14px]" style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}>
           {t('checkInFlow.result.doingOkay')}
         </p>
       )}
@@ -118,7 +118,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               )}
               <p
                 className="flex items-center gap-2 text-[11px] uppercase tracking-wider mb-1"
-                style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
+                style={{ color: SAGE, fontFamily: "var(--font-sans)", letterSpacing: 1 }}
               >
                 <span>{done ? t('checkInFlow.result.done') : whenLabel(t, s.when)}</span>
                 {!done && s.durationMin != null && (
@@ -132,13 +132,13 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               </p>
               <p
                 className="text-[15px] mb-1"
-                style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif", fontWeight: 500 }}
+                style={{ color: FOREST_DEEP, fontFamily: "var(--font-sans)", fontWeight: 500 }}
               >
                 {s.title}
               </p>
               <p
                 className="text-[13px] mb-3"
-                style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif", lineHeight: 1.5 }}
+                style={{ color: INK_SOFT, fontFamily: "var(--font-sans)", lineHeight: 1.5 }}
               >
                 {s.detail}
               </p>
@@ -149,7 +149,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               )}
               <span
                 className="inline-flex items-center gap-1.5 text-[13px]"
-                style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif" }}
+                style={{ color: FOREST_DEEP, fontFamily: "var(--font-sans)" }}
               >
                 {done ? t('checkInFlow.result.doItAgain') : s.cta}
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -166,7 +166,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
       {showFeedback && (
         <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
           <p className="eyebrow mb-1" style={{ color: FOREST }}>{t('checkInFlow.result.doneForTodayEyebrow')}</p>
-          <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>{t('checkInFlow.result.howDidThatFeel')}</p>
+          <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "var(--font-sans)" }}>{t('checkInFlow.result.howDidThatFeel')}</p>
           <div className="grid grid-cols-2 gap-2">
             {FEEL_NOW_OPTIONS.map((opt, i) => {
               const active = feedback === opt;
@@ -193,14 +193,14 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           {feedback && (
             <div className="mt-5 pt-4" style={{ borderTop: `1px solid ${CARD_BORDER}` }}>
               {sameWorse && (
-                <p className="text-[13px] mb-3 leading-relaxed" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+                <p className="text-[13px] mb-3 leading-relaxed" style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}>
                   {t(
                     'checkInFlow.result.sameWorseAck',
                     "Thank you for saying so. It is okay that this one did not shift things. Different days need different things, so let's try something else.",
                   )}
                 </p>
               )}
-              <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif", fontWeight: 500 }}>
+              <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "var(--font-sans)", fontWeight: 500 }}>
                 {t('checkInFlow.result.whatNext', 'What would you like to do next?')}
               </p>
               <div className="space-y-2">
@@ -210,7 +210,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
                     onClick={onContinueWithFocus}
                     disabled={personalizing || loadingAlternatives}
                     className="w-full inline-flex items-center justify-between rounded-xl px-4 py-3 text-[13.5px] disabled:opacity-50"
-                    style={{ background: FOREST, color: WHITE, fontFamily: "'Outfit', sans-serif" }}
+                    style={{ background: FOREST, color: WHITE, fontFamily: "var(--font-sans)" }}
                   >
                     {personalizing
                       ? t('checkInFlow.result.shapingNextSteps')
@@ -224,7 +224,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
                     onClick={onGetOtherRecommendation}
                     disabled={loadingAlternatives || personalizing}
                     className="w-full rounded-xl px-4 py-3 text-[13.5px] disabled:opacity-50"
-                    style={{ border: `1px solid ${CARD_BORDER}`, color: INK, fontFamily: "'Outfit', sans-serif" }}
+                    style={{ border: `1px solid ${CARD_BORDER}`, color: INK, fontFamily: "var(--font-sans)" }}
                   >
                     {loadingAlternatives
                       ? t('checkInFlow.result.findingDifferent')
@@ -235,7 +235,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
                   type="button"
                   onClick={onDone}
                   className="w-full rounded-xl px-4 py-3 text-[13.5px]"
-                  style={{ border: `1px solid ${CARD_BORDER}`, color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+                  style={{ border: `1px solid ${CARD_BORDER}`, color: INK_SOFT, fontFamily: "var(--font-sans)" }}
                 >
                   {t('checkInFlow.result.comeBackTomorrow', 'Come back tomorrow')}
                 </button>
@@ -247,17 +247,17 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
 
       {showCrisis && (
         <div className="rounded-2xl p-4 text-left space-y-2" style={{ border: '1px solid hsl(var(--destructive) / 0.3)', background: 'hsl(var(--destructive) / 0.05)' }}>
-          <p className="text-[14px] font-medium" style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}>
+          <p className="text-[14px] font-medium" style={{ color: 'hsl(var(--destructive))', fontFamily: "var(--font-sans)" }}>
             {t('checkInFlow.result.notShiftingHeading')}
           </p>
-          <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+          <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}>
             {t('checkInFlow.result.notShiftingBody')}
           </p>
           <button
             type="button"
             onClick={onGetHelp}
             className="text-[13px] underline underline-offset-4"
-            style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}
+            style={{ color: 'hsl(var(--destructive))', fontFamily: "var(--font-sans)" }}
           >
             {t('checkInFlow.result.seeSupportOptions')}
           </button>
@@ -272,7 +272,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           style={{
             background: FOREST_DEEP,
             color: 'hsl(var(--cream))',
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "var(--font-sans)",
             fontSize: 14,
           }}
         >
@@ -288,7 +288,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
         <button
           onClick={onDone}
           className="text-[14px] underline-offset-4 hover:underline"
-          style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+          style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}
         >
           {showFeedback ? t('checkInFlow.result.doneForTodayButton') : t('checkInFlow.result.exitWithoutActionButton')}
         </button>

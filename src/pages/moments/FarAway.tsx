@@ -63,7 +63,7 @@ export default function FarAway() {
           <div className="pt-4 pb-4 relative z-10">
             <h1
               className="text-[28px] italic font-medium leading-tight"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
+              style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}
             >
               {t('faraway.heading')}
             </h1>
@@ -109,7 +109,7 @@ export default function FarAway() {
                     placeholder={t('faraway.anchor01Placeholder')}
                     className="w-full bg-transparent outline-none text-[15px] italic pb-1"
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
+                      fontFamily: "var(--font-display)",
                       color: 'hsl(var(--cream))',
                       borderBottom: '1px solid rgba(247,244,239,0.4)',
                     }}
@@ -154,7 +154,7 @@ export default function FarAway() {
                     placeholder={t('faraway.anchor02Placeholder', 'What did you notice?')}
                     className="w-full bg-transparent outline-none text-[15px] italic pb-1"
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
+                      fontFamily: "var(--font-display)",
                       color: 'hsl(var(--cream))',
                       borderBottom: '1px solid rgba(247,244,239,0.4)',
                     }}
@@ -196,7 +196,7 @@ export default function FarAway() {
                     placeholder={t('faraway.anchor03Placeholder')}
                     className="w-full bg-transparent outline-none text-[15px] italic pb-1"
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
+                      fontFamily: "var(--font-display)",
                       color: 'hsl(var(--cream))',
                       borderBottom: '1px solid rgba(247,244,239,0.4)',
                     }}
@@ -228,7 +228,7 @@ export default function FarAway() {
       ) : (
         <AnimatePresence mode="wait">
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col justify-center pt-8 text-center relative z-10">
-        <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}>
+        <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--cream))' }}>
           {t('faraway.doneHeading', "You're here. That's enough for now.")}
         </p>
         <MomentReflection

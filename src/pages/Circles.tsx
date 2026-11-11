@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Plus, Sprout } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -467,11 +469,20 @@ export default function Circles() {
       <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-3xl mx-auto">
           <PagePurpose>{t('circlesPage.pagePurpose')}</PagePurpose>
-          <div className="mb-8">
-            <h1 className="font-display text-3xl font-light tracking-tight text-foreground mb-2">{t('circlesPage.title')}</h1>
-            <p className="text-muted-foreground">
-              {t('circlesPage.subtitle')}
-            </p>
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="mb-2 font-display text-[32px] sm:text-4xl tracking-tight text-foreground">{t('circlesPage.title')}</h1>
+              <p className="text-muted-foreground">
+                {t('circlesPage.conceptSubtitle', 'Real people. Shared experiences. A stronger you.')}
+              </p>
+            </div>
+            <Button
+              className="min-h-11 shrink-0 rounded-full bg-forest text-forest-foreground hover:bg-forest/90"
+              onClick={() => document.getElementById('circle-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            >
+              <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              {t('circlesPage.findCircle', 'Find a Circle')}
+            </Button>
           </div>
 
           {/* My Circles. active membership shown prominently at top */}
@@ -520,7 +531,7 @@ export default function Circles() {
           <CommunityRulesCard />
 
           {/* Circles Grouped by Topic */}
-          <div className="space-y-8">
+          <div id="circle-list" className="scroll-mt-24 space-y-8">
             {!loading && circles.length === 0 && (
               <Card className="border-muted bg-muted/30">
                 <CardContent className="py-6 text-center space-y-3">
@@ -546,7 +557,7 @@ export default function Circles() {
               return (
                 <div key={group.topic} className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-semibold text-foreground">{group.topicLabel}</h2>
+                    <h2 className="font-display text-xl text-foreground">{group.topicLabel}</h2>
                     {allFull && (
                       <Badge variant="secondary" className="text-xs">{t('circlesPage.allSessionsFull')}</Badge>
                     )}
@@ -596,6 +607,14 @@ export default function Circles() {
                 </div>
               );
             })}
+          </div>
+
+          <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-sage-pale p-6 sm:flex-row sm:items-center">
+            <Sprout className="h-10 w-10 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
+            <div className="flex-1">
+              <h2 className="font-display text-xl text-foreground">{t('circlesPage.togetherTitle', 'Stronger together.')}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{t('circlesPage.togetherDescription', 'Different stories. A shared belief in brighter days.')}</p>
+            </div>
           </div>
         </div>
         <div className="max-w-3xl mx-auto">

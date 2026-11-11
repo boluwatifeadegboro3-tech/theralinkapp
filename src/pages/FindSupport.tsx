@@ -163,15 +163,15 @@ function RequestDialog({
       <DialogContent className="max-w-md" style={{ background: CREAM }}>
         <DialogHeader>
           <DialogTitle
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 24 }}
+            style={{ fontFamily: "var(--font-display)", color: FOREST_DEEP, fontSize: 24 }}
           >
             {therapist?.nickname ? t('findSupportPage.requestSessionWith', { name: therapist.nickname }) : t('findSupportPage.requestASession')}
           </DialogTitle>
-          <DialogDescription style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+          <DialogDescription style={{ color: INK_SOFT, fontFamily: "var(--font-sans)" }}>
             {t('findSupportPage.theyllReplyByEmail')}
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={submit} className="space-y-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
+        <form onSubmit={submit} className="space-y-3" style={{ fontFamily: "var(--font-sans)" }}>
           <div>
             <Label htmlFor="r-name">{t('findSupportPage.yourName')}</Label>
             <Input
@@ -275,7 +275,7 @@ export default function FindSupport() {
       style={{
         background: SAGE_PALE,
         color: INK,
-        fontFamily: "'Outfit', sans-serif",
+        fontFamily: "var(--font-sans)",
       }}
     >
       {/* Header */}
@@ -302,7 +302,7 @@ export default function FindSupport() {
           <h1
             className="leading-[1.05] mb-6"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               color: FOREST_DEEP,
               fontSize: 'clamp(36px, 6vw, 48px)',
             }}
@@ -312,7 +312,7 @@ export default function FindSupport() {
           <p
             className="mb-6 italic"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               color: INK_SOFT,
               fontSize: 'clamp(18px, 2.4vw, 22px)',
             }}
@@ -329,7 +329,7 @@ export default function FindSupport() {
           <h2
             className="text-center mb-8"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               color: FOREST_DEEP,
               fontSize: 'clamp(26px, 3.5vw, 32px)',
             }}
@@ -375,7 +375,7 @@ export default function FindSupport() {
             <AlertTriangle className="w-5 h-5" style={{ color: FOREST_DEEP }} />
             <h2
               style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "var(--font-display)",
                 color: FOREST_DEEP,
                 fontSize: 'clamp(22px, 3vw, 26px)',
               }}

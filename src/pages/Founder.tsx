@@ -106,7 +106,7 @@ function Dot({ light }: { light: Light }) {
 
 function Insight({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-serif italic text-lg leading-snug mb-4" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+    <p className="font-serif italic text-lg leading-snug mb-4" style={{ color: forest, fontFamily: "var(--font-display)" }}>
       {children}
     </p>
   );
@@ -189,7 +189,7 @@ function StatCard({ label, current, prev, suffix = "" }: { label: string; curren
     <Card className="flex flex-col gap-1">
       <div className="text-[10px] uppercase tracking-wider" style={{ color: taupe }}>{label}</div>
       <div className="flex items-baseline gap-2">
-        <div className="text-3xl font-serif" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+        <div className="text-3xl font-serif" style={{ color: forest, fontFamily: "var(--font-display)" }}>
           {current}{suffix}
         </div>
         {delta !== undefined && delta !== 0 && (
@@ -250,7 +250,7 @@ function Drawer({ open, onClose, title, children }: { open: boolean; onClose: ()
       <div className="absolute inset-0 bg-black/30" onClick={onClose} />
       <div className="relative bg-card w-full max-w-md h-full overflow-y-auto p-6" style={{ borderLeft: `1px solid ${taupeBorder}` }}>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-serif text-xl" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>{title}</h3>
+          <h3 className="font-serif text-xl" style={{ color: forest, fontFamily: "var(--font-display)" }}>{title}</h3>
           <button onClick={onClose} className="p-1 hover:bg-cream-deep rounded"><X className="w-4 h-4" /></button>
         </div>
         {children}
@@ -327,7 +327,7 @@ export default function Founder() {
   return (
     <div
       className="min-h-screen font-sans transition-opacity duration-[400ms]"
-      style={{ background: cream, color: forest, opacity: mounted ? 1 : 0, fontFamily: "'Outfit', system-ui, sans-serif" }}
+      style={{ background: cream, color: forest, opacity: mounted ? 1 : 0, fontFamily: "var(--font-sans)" }}
     >
       <div className="max-w-[1400px] mx-auto px-6 py-8">
 
@@ -341,7 +341,7 @@ export default function Founder() {
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </Link>
-            <h1 className="font-serif text-3xl" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+            <h1 className="font-serif text-3xl" style={{ color: forest, fontFamily: "var(--font-display)" }}>
               Theralink · Founder
             </h1>
           </div>
@@ -386,7 +386,7 @@ export default function Founder() {
             style={{ background: headerBg, border: `1px solid ${LIGHT_COLOR[headerLight]}33` }}
           >
             <Dot light={headerLight} />
-            <p className="font-serif italic text-lg" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+            <p className="font-serif italic text-lg" style={{ color: forest, fontFamily: "var(--font-display)" }}>
               {data.header_health.sentence}
             </p>
           </div>
@@ -742,7 +742,7 @@ export default function Founder() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-sm font-serif italic" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+                  <p className="text-sm font-serif italic" style={{ color: forest, fontFamily: "var(--font-display)" }}>
                     Everything looks good this week. Keep going.
                   </p>
                 )}

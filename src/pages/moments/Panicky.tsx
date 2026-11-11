@@ -71,7 +71,7 @@ export default function Panicky() {
       <AnimatePresence mode="wait">
       {!done ? (
         <SoftTransition key="active" intent="crisis" className="pt-4">
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('panicky.headingPlain')} <em>{t('panicky.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
@@ -79,7 +79,7 @@ export default function Panicky() {
           </p>
           <p
             className="text-[14px] italic mt-5 mb-3"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(232,244,241,0.82)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(232,244,241,0.82)' }}
           >
             “{t('panicky.quote')}”
           </p>
@@ -130,7 +130,7 @@ export default function Panicky() {
 
           <p
             className="text-[15px] italic text-center mt-7"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(232,244,241,0.88)' }}
+            style={{ fontFamily: "var(--font-display)", color: 'rgba(232,244,241,0.88)' }}
           >
             “{t('panicky.closingQuote')}”
           </p>
@@ -138,7 +138,7 @@ export default function Panicky() {
         </SoftTransition>
       ) : (
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
-          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+          <p className="text-[22px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {t('panicky.done')}
           </p>
           <MomentReflection

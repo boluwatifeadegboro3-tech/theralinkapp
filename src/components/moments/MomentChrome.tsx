@@ -45,7 +45,7 @@ export function MomentChrome({
       style={{
         background,
         color: darkText ? 'hsl(var(--cream))' : 'hsl(var(--ink))',
-        fontFamily: "'Outfit', system-ui, sans-serif",
+        fontFamily: "var(--font-sans)",
         minHeight: '100dvh',
       }}
       className="flex flex-col relative overflow-x-hidden"

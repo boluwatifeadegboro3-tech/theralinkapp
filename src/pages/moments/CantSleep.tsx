@@ -135,7 +135,7 @@ export default function CantSleep() {
 
               <h1
                 className="text-[27px] leading-tight text-center"
-                style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}
+                style={{ fontFamily: "var(--font-display)", color: CREAM }}
               >
                 {t('cant_sleep.headingPlain')} <em>{t('cant_sleep.headingEmphasis')}</em>
               </h1>
@@ -145,7 +145,7 @@ export default function CantSleep() {
 
               <p
                 className="text-[14px] italic text-center mt-6 mb-3 px-2"
-                style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,242,248,0.8)' }}
+                style={{ fontFamily: "var(--font-display)", color: 'rgba(238,242,248,0.8)' }}
               >
                 “{t('cant_sleep.quote')}”
               </p>
@@ -198,7 +198,7 @@ export default function CantSleep() {
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center pt-8">
           <p
             className="text-[22px] italic text-center"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}
+            style={{ fontFamily: "var(--font-display)", color: CREAM }}
           >
             {t('cant_sleep.done')}
           </p>
@@ -284,7 +284,7 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
           transition: `transform ${BREATH_PHASES[idx].secs}s ease-in-out`,
         }}
       >
-        <span className="text-[13px] italic mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+        <span className="text-[13px] italic mb-1" style={{ fontFamily: "var(--font-display)" }}>
           {phaseLabel}
         </span>
         <span className="text-[28px]" style={{ fontFamily: "'DM Mono', monospace" }}>{count}</span>
@@ -304,7 +304,7 @@ function BrainDump({ onDone }: { onDone: (text: string) => void }) {
   const [text, setText] = useMomentState('text', '');
   return (
     <div className="flex-1 flex flex-col pt-6">
-      <p className="text-[20px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+      <p className="text-[20px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
         {t('cant_sleep.brainDumpHeading')}
       </p>
       <p className="text-[13px] mt-1.5" style={{ color: SOFT }}>
@@ -355,7 +355,7 @@ function BodyScan({ onDone }: { onDone: () => void }) {
       <p className="text-[12px] uppercase mb-4" style={{ color: SOFT, letterSpacing: '2px' }}>
         {t('cant_sleep.bodyScanLabel')}
       </p>
-      <p className="text-[24px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+      <p className="text-[24px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
         {t('cant_sleep.letPartRest', { part: SCAN_PARTS[i] })}
       </p>
       <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>

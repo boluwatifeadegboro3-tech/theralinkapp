@@ -38,7 +38,7 @@ export function TherapistAvatar({
         height: size,
         background: avatarColorFor(id),
         fontSize: size * 0.36,
-        fontFamily: "'Cormorant Garamond', serif",
+        fontFamily: "var(--font-display)",
       }}
     >
       {initialsOf(name)}

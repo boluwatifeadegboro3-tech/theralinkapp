@@ -1,5 +1,23 @@
 import { memo } from 'react';
-import { Users, UserPlus, UserMinus, ExternalLink, AlertTriangle, Shield } from 'lucide-react';
+import { Users, UserPlus, UserMinus, ExternalLink, AlertTriangle, ShieldCheck, CalendarDays } from 'lucide-react';
+import anxietyPhoto from '@/assets/topic-anxiety.webp';
+import forestPhoto from '@/assets/topic-burnout.webp';
+import everydayPhoto from '@/assets/circle-everyday.webp';
+import hillsPhoto from '@/assets/circle-hills.webp';
+import griefPhoto from '@/assets/topic-grief.webp';
+import lakePhoto from '@/assets/auth-forest-lake.webp';
+
+const PHOTO_BY_TOPIC: Record<string, string> = {
+  anxiety: anxietyPhoto,
+  burnout: forestPhoto,
+  stress: forestPhoto,
+  life_transitions: forestPhoto,
+  relationships: hillsPhoto,
+  loneliness: hillsPhoto,
+  grief: griefPhoto,
+  depression: lakePhoto,
+  low_mood: lakePhoto,
+};
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -61,23 +79,49 @@ export const CircleCard = memo(function CircleCard({
   const { t } = useTranslation(['circles', 'common']);
   const isFull = memberCount >= circle.max_size;
   const spotsLeft = circle.max_size - memberCount;
+  // Each topic leads with its own photo; sibling circles (B, C…) rotate
+  // through the set so a topic's list doesn't repeat one picture.
+  const basePhoto = PHOTO_BY_TOPIC[circle.topic] ?? everydayPhoto;
+  const labelOffset = Math.max(0, (circle.circle_label || 'A').toUpperCase().charCodeAt(0) - 65);
+  const photo = labelOffset === 0 ? basePhoto : ROTATION.filter((src) => src !== basePhoto)[(labelOffset - 1) % (ROTATION.length - 1)];
 
   return (
-    <Card 
-      className={`${hasRiskFlag ? 'opacity-50' : ''}`}
+    <Card
+      className={`rounded-2xl border-card-border bg-card shadow-[0_1px_2px_hsl(var(--foreground)/0.04)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_hsl(var(--forest)/0.35)] motion-reduce:transform-none ${hasRiskFlag ? 'opacity-50' : ''}`}
       role="article"
       aria-label={`${circle.title} ${circle.circle_label} circle`}
     >
-      <CardContent className="py-4">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-3">
-            <div>
-              <h3 className="font-medium text-foreground">
-                {circle.title} {circle.circle_label}. {circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : ''} {circle.start_time ? formatTime(circle.start_time) : ''}
+      <CardContent className="p-4 sm:p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-4">
+            <img
+              src={photo}
+              alt=""
+              width={112}
+              height={112}
+              loading="lazy"
+              className="h-20 w-20 shrink-0 rounded-2xl object-cover sm:h-24 sm:w-24"
+            />
+            <div className="min-w-0">
+              <h3 className="font-display text-lg leading-snug text-foreground sm:text-xl">
+                {circle.title} {circle.circle_label}
               </h3>
-              <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1" aria-label={`${memberCount} of ${circle.max_size} members`}>
-                  <Users className="h-3 w-3" aria-hidden="true" />
+              {circle.description && (
+                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{circle.description}</p>
+              )}
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1 rounded-full bg-sage-pale px-2.5 py-1 font-medium text-forest">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t('circleCard.moderatorLed')}
+                </span>
+                {(circle.day_of_week !== null || circle.start_time) && (
+                  <span className="inline-flex items-center gap-1">
+                    <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+                    {circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : ''} {circle.start_time ? formatTime(circle.start_time) : ''}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1" aria-label={`${memberCount} of ${circle.max_size} members`}>
+                  <Users className="h-3.5 w-3.5" aria-hidden="true" />
                   {memberCount}/{circle.max_size}
                 </span>
                 {isFull ? (
@@ -87,15 +131,11 @@ export const CircleCard = memo(function CircleCard({
                     {t('circleCard.spotsLeft', { count: spotsLeft })}
                   </Badge>
                 )}
-                <span className="flex items-center gap-1 text-xs">
-                  <Shield className="h-3 w-3 text-primary" aria-hidden="true" />
-                  {t('circleCard.moderatorLed')}
-                </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2" role="group" aria-label={t('common:aria.circleActions')}>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end" role="group" aria-label={t('common:aria.circleActions')}>
             {memberStatus === 'active' ? (
               <>
                 <Badge variant="default" className="mr-2">{t('circleCard.member')}</Badge>

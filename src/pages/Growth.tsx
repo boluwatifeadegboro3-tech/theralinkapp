@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ChevronDown, Flame, Target } from 'lucide-react';
+import { ChevronDown, Flame, Target, Leaf } from 'lucide-react';
 import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
 import { CardHeader } from '@/components/growth/CardHeader';
-import { PageHeader } from '@/components/layout/PageHeader';
+import { BrandLoader } from '@/components/BrandLoader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
@@ -366,12 +366,49 @@ export default function Growth() {
   const rangeLabel = ranges.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
-    <PageHeader title="Progress" />
-    <DesktopShell><main className="w-full px-4 py-6 lg:px-0"><div className="mx-auto max-w-3xl lg:mx-0 space-y-8">
-      <NextSessionPill className="w-full" />
-      <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t('growthPage.intro')}</p>
-      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`h-auto rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
-      {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
+    <DesktopShell><main className="w-full px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl space-y-6">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <header>
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('growthPage.redesign.eyebrow', 'YOUR JOURNEY')}</p>
+        <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">{t('growthPage.redesign.title', 'Progress')}</h1>
+        <p className="mt-3 text-base leading-7 text-muted-foreground">{t('growthPage.redesign.subtitle', 'Small steps make a meaningful difference.')}</p>
+      </header>
+      <div className="grid w-full max-w-md shrink-0 grid-cols-4 gap-1 rounded-full border border-border/70 bg-card p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`min-h-10 rounded-full px-2 py-1.5 text-xs font-medium ${range === item.value ? 'bg-forest text-forest-foreground shadow-sm hover:bg-forest hover:text-forest-foreground' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
+      </div>
+      {isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
+        <div className="grid gap-5 lg:grid-cols-[1.7fr_1fr]">
+          <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="steadiness-heading">
+            <h2 id="steadiness-heading" className="font-display text-xl">{t('growthPage.redesign.steadiness', 'Overall steadiness')}</h2>
+            <p className="mb-6 mt-1 text-sm text-muted-foreground">{t('growthPage.redesign.chartSubtitle', 'Your recorded mood over time.')}</p>
+            <MoodTrendChart daily={data.daily} sessionDates={data.sessionDates} />
+          </section>
+          <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="notes-heading">
+            <div className="flex items-center justify-between gap-4">
+              <h2 id="notes-heading" className="font-display text-xl">{t('growthPage.redesign.notes', 'Your notes')}</h2>
+              <Link to="/history" className="rounded text-sm text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">{t('growthPage.redesign.viewAll', 'View all')}</Link>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">{t('growthPage.redesign.notesSubtitle', 'Moments of insight, strength and growth.')}</p>
+            {data.journey.some((entry) => entry.kind !== 'action' && entry.detail.trim()) ? (
+              <ul className="mt-6 space-y-5">
+                {data.journey.filter((entry) => entry.kind !== 'action' && entry.detail.trim()).slice(0, 3).map((entry) => (
+                  <li key={entry.id} className="flex items-start gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest"><Leaf className="h-5 w-5" aria-hidden="true" /></span>
+                    <div className="min-w-0">
+                      {entry.href ? <Link to={entry.href} className="block rounded text-sm leading-6 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"><span className="line-clamp-3 break-words font-display text-[15px] italic">“{entry.detail}”</span></Link> : <p className="line-clamp-3 break-words font-display text-[15px] italic leading-6">“{entry.detail}”</p>}
+                      <time dateTime={entry.date} className="mt-1 block text-xs text-muted-foreground">{new Date(entry.date).toLocaleDateString()}</time>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="mt-8 text-sm leading-6 text-muted-foreground">{t('growthPage.redesign.noNotes', 'Your written reflections will appear here when you have notes to look back on.')}</p>}
+          </section>
+        </div>
+        <aside className="flex flex-wrap items-center gap-4 rounded-2xl border border-border/50 bg-sage-pale px-5 py-5 text-forest sm:px-6">
+          <Leaf className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <p className="min-w-0 flex-1 text-sm leading-6">{t('growthPage.redesign.encouragement', "Progress isn't a straight line, but you're still moving forward.")}</p>
+          <span className="text-xs">{t('growthPage.redesign.reassurance', "You've got this.")}</span>
+        </aside>
+        <NextSessionPill className="w-full" />
         <ProgressTabs value={tab} onValueChange={selectTab}>
 
         <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 motion-reduce:animate-none">

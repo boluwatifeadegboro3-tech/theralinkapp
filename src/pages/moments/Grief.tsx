@@ -99,7 +99,7 @@ export default function Grief() {
       <div className="pt-4 pb-3 relative z-10 pr-16">
         <h1
           className="text-[28px] italic font-medium leading-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
+          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
         >
           {t('grief.heading')}
         </h1>
@@ -108,7 +108,7 @@ export default function Grief() {
         </p>
         <p
           className="text-[14px] mt-5 italic"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--sage))' }}
+          style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--sage))' }}
         >
           {t('grief.quote')}
         </p>
@@ -144,7 +144,7 @@ export default function Grief() {
           >
             <p
               className="text-[16px] font-medium mb-1"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
+              style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
             >
               {griefSteps[griefStep].title}
             </p>
@@ -187,7 +187,7 @@ export default function Grief() {
           </button>
           <p
             className="text-center text-[12px] italic mt-4"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--ink-muted))' }}
+            style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--ink-muted))' }}
           >
             {t('grief.footer')}
           </p>

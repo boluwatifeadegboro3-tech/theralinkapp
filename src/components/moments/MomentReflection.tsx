@@ -360,7 +360,7 @@ export function MomentReflection({
           style={{ background: pillBg, border: `1px solid ${pillBorder}`, color: pillText }}
         >
           <CompletionCheck size={40} className="mx-auto mb-3" style={{ color: accentColor }} />
-          <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+          <p className="font-display text-lg mb-1" style={{ fontFamily: "var(--font-display)" }}>
             {t('reflection.betterTitle')}
           </p>
           <p className="text-sm opacity-80 mb-5">{t('reflection.betterBody')}</p>
@@ -406,7 +406,7 @@ export function MomentReflection({
                style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
             {answered === 'worse' ? <LifeBuoy className="h-4 w-4" /> : <TheralinkMark className="h-4 w-4" />}
           </div>
-          <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+          <p className="font-display text-lg mb-1" style={{ fontFamily: "var(--font-display)" }}>
             {title}
           </p>
           <div className="rounded-xl p-3.5 mt-3 mb-4 text-left" style={{ background: 'rgba(0,0,0,0.04)' }}>
@@ -495,7 +495,7 @@ export function MomentReflection({
     <div className="mt-10 mb-2 text-center animate-in fade-in duration-700">
       <p
         className="text-[15px] mb-4 italic"
-        style={{ fontFamily: "'Cormorant Garamond', serif", color: textColor }}
+        style={{ fontFamily: "var(--font-display)", color: textColor }}
       >
         {t('reflection.howAreYouNow')}
       </p>

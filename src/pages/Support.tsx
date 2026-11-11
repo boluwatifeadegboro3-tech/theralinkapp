@@ -119,7 +119,7 @@ function Section({
       </p>
       <h2
         className="text-[19px] mb-3"
-        style={{ color: INK, fontFamily: "'Cormorant Garamond', serif" }}
+        style={{ color: INK, fontFamily: "var(--font-display)" }}
       >
         {title}
       </h2>
@@ -266,7 +266,7 @@ export default function Support() {
         <header className="mt-3 mb-7">
           <h1
             className="text-[27px] leading-tight"
-            style={{ color: INK, fontFamily: "'Cormorant Garamond', serif" }}
+            style={{ color: INK, fontFamily: "var(--font-display)" }}
           >
             {t('supportPage.heading')}
           </h1>
