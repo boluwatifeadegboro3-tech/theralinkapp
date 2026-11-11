@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen, waitFor } from "@/test/test-utils";
+import { render, screen, waitFor, fireEvent } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, profile: { nickname: "Dr. Smith" } }) }));
@@ -71,9 +71,31 @@ describe("HomeView accessibility", () => {
       />,
     );
     await waitFor(() => expect(screen.getByText(/open prep/i)).toBeInTheDocument());
-    expect(screen.getAllByText(/risk flag active/i).length).toBeGreaterThan(0);
+    // "Needs attention" is now rendered by ClientTriageList (see HomeView.tsx),
+    // which surfaces this risk-flagged client under its own reason/status text
+    // rather than the old alerts section's "Risk flag active" copy.
+    expect(screen.getAllByText(/high distress check in/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/at risk/i).length).toBeGreaterThan(0);
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it("adapts ClientTriageList's full Client onChat callback to the {therapistClientId, name} shape onChat expects", async () => {
+    const onChat = vi.fn();
+    render(
+      <HomeView
+        activeClients={clients}
+        assignments={assignments}
+        sessionsThisWeek={1}
+        onSelectClient={vi.fn()}
+        onInviteClick={vi.fn()}
+        onRemoveDemoClients={vi.fn()}
+        onChat={onChat}
+      />,
+    );
+    await waitFor(() => expect(screen.getByText(/high distress check in/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /chat with jordan/i }));
+    expect(onChat).toHaveBeenCalledWith({ therapistClientId: "tc-1", name: "Jordan" });
   });
 });

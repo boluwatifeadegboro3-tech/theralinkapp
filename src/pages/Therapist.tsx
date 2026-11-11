@@ -905,6 +905,7 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onJumpToInsights={() => goToView('clients')}
               onOpenWorkspace={() => goToView('workspace')}
+              onChat={(info) => handleOpenChat(info)}
               onRemoveDemoClients={async () => {
                 if (!user) return;
                 await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
