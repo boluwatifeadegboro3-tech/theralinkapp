@@ -101,3 +101,5 @@
 - [ ] Toolkit topic cards with photos (concept)
 - [ ] Thera and Peer Circles layout (concept)
 - [ ] Phone sign-in screen with forest photo (concept)
+
+- [ ] Full app redesign to match approved concept pictures (concepts/ and concepts/v2/), clean minimal dashboard + therapist console; awaiting user approval of v2 pictures
