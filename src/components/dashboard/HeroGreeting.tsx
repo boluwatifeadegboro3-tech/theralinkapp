@@ -89,40 +89,40 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
   const weekCount = days.filter((d) => d.checked).length;
   const labels = t('heroGreeting.dayLabels', { returnObjects: true }) as string[];
 
+  const sub = loading ? null : adaptiveSubline(checkIns, focusIds, t);
+
   return (
     <motion.section
       initial={reduceMotion ? false : riseIn.initial}
       animate={riseIn.animate}
       transition={riseIn.transition}
-      className="w-full px-5 pt-7 pb-7 md:px-8"
-      style={{
-        background: 'linear-gradient(135deg, #e8f0ec 0%, hsl(var(--cream-deep)) 100%)',
-      }}
+      className="w-full px-1 pt-4 pb-2 md:pt-6"
     >
-      <div className="max-w-xl mx-auto md:mx-0">
-        <p className="eyebrow mb-3">{format(today, 'EEEE · MMMM d')}</p>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{format(today, 'EEEE · MMMM d')}</p>
 
-        <h1 className="font-display font-light text-3xl md:text-[32px] leading-[1.1] tracking-tight text-foreground">
-          <span className="sr-only">{t('heroGreeting.srDashboard')}</span>
-          {greetingFor(t)},
-          {nickname && (
-            <>
-              <br />
-              <em className="not-italic font-display italic text-primary font-normal">
-                {nickname}
-              </em>
-            </>
-          )}
-        </h1>
+          <h1 className="mt-2 font-display text-[32px] md:text-[42px] leading-[1.08] tracking-tight text-foreground">
+            <span className="sr-only">{t('heroGreeting.srDashboard')}</span>
+            {greetingFor(t)}{nickname ? <>, <span className="text-forest">{nickname}</span></> : null}
+          </h1>
 
-        {!loading && (() => {
-          const sub = adaptiveSubline(checkIns, focusIds, t);
-          return sub ? (
-            <p className="mt-3 text-sm text-foreground/80 font-display italic">{sub}</p>
-          ) : null;
-        })()}
+          <p className="mt-2 text-[15px] text-muted-foreground">
+            {sub ?? t('heroGreeting.conceptSubline', 'A calmer mind is a kinder tomorrow.')}
+          </p>
+        </div>
 
-        <p className="mt-2 text-xs text-muted-foreground font-sans">
+        <figure className="hidden lg:block shrink-0 text-right">
+          <blockquote className="font-display text-lg italic text-foreground/80">
+            {t('heroGreeting.conceptQuote', '“Progress, not perfection.”')}
+          </blockquote>
+          <figcaption className="mt-1 text-xs text-muted-foreground">Theralink</figcaption>
+        </figure>
+      </div>
+
+      {/* This-week strip: shown here below xl; on xl+ it lives in the right rail. */}
+      <div className="mt-5 xl:hidden">
+        <p className="text-xs text-muted-foreground font-sans">
           {loading ? (
             <span className="inline-block h-3 w-40 rounded bg-foreground/10 animate-pulse align-middle" />
           ) : (
@@ -132,23 +132,19 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
             </>
           )}
         </p>
-
-        {/* Streak strip - a neutral pulse while loading, since an
-            all-unchecked strip would otherwise read as definitive (and
-            wrong) data rather than a loading state. */}
-        <div className="mt-5 flex items-center gap-2">
+        <div className="mt-3 flex items-center gap-2">
           {days.map((d, i) => (
             <div key={i} className="flex flex-col items-center gap-1.5">
               {loading ? (
-                <Skeleton className="w-8 h-8 rounded-[10px] bg-foreground/10" aria-hidden />
+                <Skeleton className="w-8 h-8 rounded-full bg-foreground/10" aria-hidden />
               ) : (
                 <div
-                  className={`w-8 h-8 rounded-[10px] flex items-center justify-center text-[11px] font-medium transition-colors ${
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-medium transition-colors ${
                     d.checked
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'bg-forest text-forest-foreground'
                       : d.isToday
-                        ? 'bg-card border border-primary/40 text-primary'
-                        : 'bg-card/60 border border-card-border text-muted-foreground'
+                        ? 'bg-card border border-forest/40 text-forest'
+                        : 'bg-card/70 border border-card-border text-muted-foreground'
                   }`}
                 >
                   {d.checked ? <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" /> : labels[i]}

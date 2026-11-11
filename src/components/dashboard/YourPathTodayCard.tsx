@@ -23,6 +23,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 import { duration, easeSnap } from '@/lib/motion';
+import focusStones from '@/assets/focus-stones.webp';
 
 
 
@@ -91,11 +92,23 @@ export function YourPathTodayCard() {
     <motion.section
       layout
       aria-label={t('todaysFocus.path.eyebrow')}
-      className="rounded-[20px] border border-card-border bg-card p-6 text-foreground shadow-soft"
+      className="relative isolate overflow-hidden rounded-[28px] border border-card-border bg-card p-6 md:p-8 text-foreground shadow-[0_1px_2px_hsl(var(--foreground)/0.04),0_24px_48px_-32px_hsl(var(--forest)/0.28)]"
     >
+      {/* Calm stones photo on wider screens, faded into the card so the
+          steps stay fully readable on top of it. */}
+      <img
+        src={focusStones}
+        alt=""
+        width={900}
+        height={684}
+        loading="lazy"
+        className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden h-full w-[46%] object-cover md:block"
+      />
+      <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[46%] bg-gradient-to-r from-card via-card/80 to-card/10 md:block" aria-hidden="true" />
       {/* `layout` on this section animates its height smoothly when the
           stage below switches between the short CarryingStage and the
           much taller PathStage, instead of snapping. */}
+      <div className="relative md:max-w-[68%]">
       <AnimatePresence mode="wait">
         {stage === 'life_context' && (
           <CarryingStage
@@ -115,6 +128,7 @@ export function YourPathTodayCard() {
           />
         )}
       </AnimatePresence>
+      </div>
     </motion.section>
   );
 }
@@ -529,10 +543,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   return (
     <div>
       {/* Header: theme + compassionate opener */}
-      <div data-tour="focus-today-head" className="flex items-center justify-between gap-3 mb-3">
-        <h3 className="text-base font-semibold text-foreground">
-          {t('todaysFocus.path.eyebrow')}
-        </h3>
+      <div data-tour="focus-today-head" className="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sage">
+            {t('todaysFocus.path.eyebrow')}
+          </p>
+          <h3 className="mt-2 font-display text-[26px] md:text-[30px] leading-tight tracking-tight text-foreground">
+            {t('todaysFocus.path.conceptTitle', 'Small steps for today')}
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t('todaysFocus.path.conceptSubtitle', 'Chosen around what you told us you are carrying.')}
+          </p>
+        </div>
         <div className="flex items-center gap-2">
           {generating && <BrandLoader className="h-3.5 w-3.5 text-muted-foreground" />}
           <button
@@ -612,12 +634,22 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
       {/* Progress */}
-      {false && totalActions > 0 && !safetyMode && (
-        <div className="flex items-center justify-between mb-2.5">
-          <p className="text-xs font-medium text-foreground/80">
-            {t('todaysFocus.path.progressLabel')} · <span style={{ color: SAGE }}>{doneCount}/{totalActions}</span> {t('todaysFocus.path.actionsLabel')}
-          </p>
-          {generating && <BrandLoader className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
+      {totalActions > 0 && !safetyMode && (
+        <div className="mb-4 flex items-center gap-3">
+          <div
+            className="h-1.5 flex-1 overflow-hidden rounded-full bg-sage/15"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={totalActions}
+            aria-valuenow={doneCount}
+            aria-label={t('todaysFocus.path.progressLabel')}
+          >
+            <div
+              className="h-full origin-left rounded-full bg-forest transition-transform duration-500 ease-out motion-reduce:transition-none"
+              style={{ transform: `scaleX(${totalActions ? doneCount / totalActions : 0})` }}
+            />
+          </div>
+          <span className="shrink-0 text-xs font-medium tabular-nums text-muted-foreground">{doneCount} / {totalActions}</span>
         </div>
       )}
 
@@ -718,14 +750,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 border"
+                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-colors duration-300"
                     style={{
-                      background: done ? SAGE : 'transparent',
-                      borderColor: done ? SAGE : 'hsl(var(--border))',
-                      color: done ? 'hsl(var(--cream))' : 'hsl(var(--muted-foreground))',
+                      background: done ? 'hsl(var(--forest))' : 'hsl(var(--sage-pale))',
+                      borderColor: done ? 'hsl(var(--forest))' : 'hsl(var(--sage) / 0.25)',
+                      color: done ? 'hsl(var(--forest-foreground))' : 'hsl(var(--forest))',
                     }}
                   >
-                    {done ? <Check className="h-3.5 w-3.5" /> : <span className="text-[11px] font-medium">{idx + 1}</span>}
+                    {done ? <Check className="h-4 w-4" /> : <span className="font-display text-[14px] font-medium">{idx + 1}</span>}
                   </span>
                   <div className="flex-1 min-w-0">
                     {(r.concern || r.duration_min) && (() => {
@@ -770,13 +802,13 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
                 {/* Action row — Done only. Skip/Save were removed to keep the focus tight. */}
-                <div className="flex items-center gap-1.5 mt-2.5 flex-wrap pl-9">
+                <div className="flex items-center gap-1.5 mt-2.5 flex-wrap pl-11">
                   {!done && (
                     <>
                       <button
                         type="button"
                         onClick={() => handleComplete(r)}
-                        className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
+                        className="inline-flex min-h-8 items-center gap-1 rounded-full bg-forest px-3.5 py-1.5 text-xs font-medium text-forest-foreground transition-[transform,opacity] duration-200 hover:opacity-90 active:scale-95"
                       >
                         <Check className="h-3 w-3" /> {t('todaysFocus.path.done')}
                       </button>

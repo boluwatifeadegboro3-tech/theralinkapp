@@ -5,7 +5,7 @@ export { DailyQuote } from './DailyQuote';
 export { useTodaysPractice } from '@/hooks/useTodaysPractice';
 
 // New extracted components
-export { DashboardHeader } from './DashboardHeader';
+export { DashboardHeader, DesktopTopBar } from './DashboardHeader';
 export { RiskFlagWarning } from './RiskFlagWarning';
 export { ReflectionWriter } from './ReflectionWriter';
 

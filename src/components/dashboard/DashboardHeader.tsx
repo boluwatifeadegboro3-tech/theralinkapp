@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
+import { Search, Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
 import { NotificationBell } from '@/components/notifications';
 import { fade } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,7 @@ export function DashboardHeader({
       initial={reduceMotion ? false : fade.initial}
       animate={fade.animate}
       transition={fade.transition}
-      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] lg:sticky lg:h-16 lg:pt-0"
+      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] lg:hidden"
       role="banner"
     >
       <div className="w-full h-full max-w-screen-2xl mx-auto px-5 flex items-center justify-between">
@@ -43,11 +44,12 @@ export function DashboardHeader({
           className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md lg:hidden"
           aria-label={t('aria.theralinkHome')}
         >
-          <span className="font-display font-light text-2xl tracking-tight text-foreground">
-            Thera<span className="text-primary">link</span>
+          <span className="leading-tight">
+            <span className="block font-display text-[22px] tracking-tight text-foreground">Theralink</span>
+            <span className="block text-[9px] font-medium uppercase tracking-[0.2em] text-muted-foreground">{t('dashboardHeader.brandLine', 'A calmer you. A brighter tomorrow.')}</span>
           </span>
         </Link>
-        <span className="hidden lg:block" aria-hidden="true" />
+
 
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
           <Link
@@ -158,5 +160,75 @@ export function DashboardHeader({
         </div>
       </div>
     </motion.header>
+  );
+}
+
+/**
+ * Desktop (lg+) top bar shown inside the main column next to the sidebar:
+ * search that hands words to the Toolkit finder, notifications, profile.
+ */
+export function DesktopTopBar({ nickname, userRole }: { nickname?: string | null; userRole: string | null }) {
+  const { t } = useTranslation('common');
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+
+  // Search hands the words straight to the Toolkit finder, which matches
+  // them against real exercises and skills.
+  const onSearch = (e: FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (q) {
+      try {
+        sessionStorage.setItem('theralink:toolkit-finder', JSON.stringify({ need: q, submitted: q, opened: [] }));
+      } catch { /* storage unavailable: the Toolkit still opens */ }
+    }
+    navigate('/toolkit');
+  };
+  const initial = (nickname?.trim()?.[0] || 'T').toUpperCase();
+
+  return (
+    <div className="hidden lg:flex items-center gap-4 pt-6 pb-2">
+      <form onSubmit={onSearch} role="search" className="flex flex-1 max-w-xl">
+          <label className="relative w-full">
+            <span className="sr-only">{t('dashboardHeader.searchLabel', 'Search tools and resources')}</span>
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('dashboardHeader.searchPlaceholder', 'Search resources, tools, or anything...')}
+              className="h-11 w-full rounded-full border border-card-border bg-card pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+          </label>
+        </form>
+      <div className="ml-auto flex items-center gap-2">
+        {userRole === 'therapist' && (
+          <Link
+            to="/therapist"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-card-border bg-card text-xs font-medium text-foreground hover:bg-muted transition-colors"
+          >
+            <Stethoscope className="h-3.5 w-3.5" />
+            {t('nav.console')}
+          </Link>
+        )}
+        {userRole === 'admin' && (
+          <Link
+            to="/admin"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-card-border bg-card text-xs font-medium text-foreground hover:bg-muted transition-colors"
+          >
+            <Shield className="h-3.5 w-3.5" />
+            {t('nav.admin')}
+          </Link>
+        )}
+        <NotificationBell />
+        <Link
+          to="/profile"
+          aria-label={t('nav.profile')}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-sm font-semibold text-forest-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          {initial}
+        </Link>
+      </div>
+    </div>
   );
 }

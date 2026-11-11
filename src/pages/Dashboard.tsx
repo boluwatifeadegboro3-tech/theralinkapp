@@ -9,6 +9,8 @@ import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
+import { DashboardRail } from '@/components/dashboard/DashboardRail';
+import homeValley from '@/assets/home-valley.webp';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
@@ -18,7 +20,7 @@ import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
 import { riseIn } from '@/lib/motion';
 
-import { DashboardHeader } from '@/components/dashboard';
+import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
@@ -280,19 +282,28 @@ export default function Dashboard() {
         <AddToHomeBanner />
         <DesktopShell
           rightRail={
-            hasSuggestionRail ? (
-              <>
-                <TherapistSuggestionCard />
-              </>
-            ) : undefined
+            <>
+              {hasSuggestionRail && <TherapistSuggestionCard />}
+              <DashboardRail checkIns={checkIns} loading={dashboardLoading} />
+            </>
           }
         >
           <PageContainer size="default" insetFromShell className="pt-4 pb-8 md:pb-12">
             <div className="space-y-6 min-w-0">
+              <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
+
+              {/* Phone-only calm photo banner, as in the approved phone design. */}
+              <div className="relative overflow-hidden rounded-3xl lg:hidden">
+                <img src={homeValley} alt="" width={900} height={480} loading="lazy" className="h-36 w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-r from-forest/75 via-forest/35 to-transparent" aria-hidden="true" />
+                <p className="absolute inset-y-0 left-0 flex max-w-[70%] items-center px-5 font-display text-xl leading-snug text-forest-foreground">
+                  {tCommon('dashboardPage.bannerLine', { ns: 'dashboard', defaultValue: 'A healthier mind is a kinder tomorrow.' })}
+                </p>
+              </div>
 
               {/* Reminders are a client-only choice; therapists previewing the
                   client dashboard should never be asked to turn them on. */}
@@ -393,11 +404,10 @@ export default function Dashboard() {
 
               <FadeInSection index={4}>
                 <PageErrorBoundary>
-                  <div className="rounded-[20px] p-6 text-center bg-surface-warm border border-card-border">
+                  <div className="rounded-3xl p-7 text-center bg-sage-pale/60 border border-card-border">
                     <p className="eyebrow mb-3 text-primary">{tCommon('dashboardPage.dailyReflection', { ns: 'dashboard' })}</p>
                     <p
-                      className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
-                      style={{ color: 'hsl(var(--gold))' }}
+                      className={`font-display italic text-xl md:text-2xl leading-snug text-forest transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
                     >
                       "{dailyReflection}"
                     </p>
