@@ -80,7 +80,11 @@
     "checkedIn": "سجّل الحضور {{time}}",
     "clientFallback": "عميل",
     "external": "خارجي",
-    "assignExercise": "تعيين تمرين"
+    "assignExercise": "تعيين تمرين",
+    "sortAria": "ترتيب العملاء حسب",
+    "sortLastActive": "النشاط الأخير",
+    "sortRiskSeverity": "خطورة الخطر",
+    "sortName": "الاسم (A–Z)"
   },
   "invite": {
     "title": "دعوة عميل",

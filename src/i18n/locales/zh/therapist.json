@@ -80,7 +80,11 @@
     "engagementLow": "低",
     "clientFallback": "客户",
     "external": "外部",
-    "assignExercise": "分配练习"
+    "assignExercise": "分配练习",
+    "sortAria": "按此排序客户",
+    "sortLastActive": "最近活动",
+    "sortRiskSeverity": "风险程度",
+    "sortName": "姓名（A–Z）"
   },
   "clientDetail": {
     "openWorkspace": "工作区",

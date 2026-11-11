@@ -200,7 +200,11 @@
     "engagementLow": "Rendah",
     "clientFallback": "Klien",
     "external": "Eksternal",
-    "assignExercise": "Tetapkan latihan"
+    "assignExercise": "Tetapkan latihan",
+    "sortAria": "Urutkan klien berdasarkan",
+    "sortLastActive": "Terakhir aktif",
+    "sortRiskSeverity": "Tingkat risiko",
+    "sortName": "Nama (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Ruang Kerja",

@@ -80,7 +80,11 @@
     "engagementLow": "低",
     "clientFallback": "クライアント",
     "external": "外部",
-    "assignExercise": "エクササイズを割り当てる"
+    "assignExercise": "エクササイズを割り当てる",
+    "sortAria": "クリエントの並び替え",
+    "sortLastActive": "最近のアトビティ",
+    "sortRiskSeverity": "リスクの重度",
+    "sortName": "名前（A–Z）"
   },
   "clientDetail": {
     "openWorkspace": "ワークスペース",

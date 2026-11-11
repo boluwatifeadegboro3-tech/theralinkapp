@@ -111,7 +111,11 @@
     "engagementLow": "Niski",
     "clientFallback": "Klient",
     "external": "Zewnętrzny",
-    "assignExercise": "Przypisz ćwiczenie"
+    "assignExercise": "Przypisz ćwiczenie",
+    "sortAria": "Sortuj klientów według",
+    "sortLastActive": "Ostatnia aktywność",
+    "sortRiskSeverity": "Poziom ryzyka",
+    "sortName": "Nazwa (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Przestrzeń robocza",

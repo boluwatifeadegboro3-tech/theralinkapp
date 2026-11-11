@@ -80,7 +80,11 @@
     "engagementLow": "Bajo",
     "clientFallback": "Cliente",
     "external": "Externo",
-    "assignExercise": "Asignar ejercicio"
+    "assignExercise": "Asignar ejercicio",
+    "sortAria": "Ordenar clientes por",
+    "sortLastActive": "Actividad reciente",
+    "sortRiskSeverity": "Gravedad de riesgo",
+    "sortName": "Nombre (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Espacio de Trabajo",

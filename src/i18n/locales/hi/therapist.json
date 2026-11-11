@@ -80,7 +80,11 @@
     "engagementLow": "कम",
     "clientFallback": "क्लाइंट",
     "external": "बाहरी",
-    "assignExercise": "अभ्यास असाइन करें"
+    "assignExercise": "अभ्यास असाइन करें",
+    "sortAria": "ग्राहकों को इस आधार पर क्रमबद्ध करें",
+    "sortLastActive": "अंतिम सक्रिय",
+    "sortRiskSeverity": "जोख़़िम गंभीरता",
+    "sortName": "नाम (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "कार्यस्थान",

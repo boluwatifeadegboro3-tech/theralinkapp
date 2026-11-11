@@ -80,7 +80,11 @@
     "engagementLow": "낮음",
     "clientFallback": "내담자",
     "external": "외부",
-    "assignExercise": "연습 과제 할당"
+    "assignExercise": "연습 과제 할당",
+    "sortAria": "고객 정렬 기준",
+    "sortLastActive": "최신 활동",
+    "sortRiskSeverity": "위험 심각도",
+    "sortName": "이름 (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "워크스페이스",

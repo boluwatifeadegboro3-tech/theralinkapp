@@ -111,7 +111,11 @@
     "engagementLow": "Низька",
     "clientFallback": "Клієнт",
     "external": "Зовнішній",
-    "assignExercise": "Призначити вправу"
+    "assignExercise": "Призначити вправу",
+    "sortAria": "Сортувати клієнтів за",
+    "sortLastActive": "Остання активність",
+    "sortRiskSeverity": "Ступінь ризику",
+    "sortName": "ім'я (А–я)"
   },
   "clientDetail": {
     "openWorkspace": "Робочий простір",

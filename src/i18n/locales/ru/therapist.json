@@ -80,7 +80,11 @@
     "engagementLow": "Низкая",
     "clientFallback": "Клиент",
     "external": "Внешний",
-    "assignExercise": "Назначить упражнение"
+    "assignExercise": "Назначить упражнение",
+    "sortAria": "Сортировать клиентов по",
+    "sortLastActive": "Последняя активность",
+    "sortRiskSeverity": "Степень риска",
+    "sortName": "Имя (А–я)"
   },
   "clientDetail": {
     "openWorkspace": "Рабочее пространство",

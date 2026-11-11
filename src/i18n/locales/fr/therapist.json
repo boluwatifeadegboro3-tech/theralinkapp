@@ -80,7 +80,11 @@
     "saveNameErrorDesc": "Impossible d'enregistrer le nom.",
     "clientFallback": "Client",
     "external": "Externe",
-    "assignExercise": "Attribuer un exercice"
+    "assignExercise": "Attribuer un exercice",
+    "sortAria": "Trier les clients par",
+    "sortLastActive": "Dernière activité",
+    "sortRiskSeverity": "Gravité du risque",
+    "sortName": "Nom (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Espace de Travail",

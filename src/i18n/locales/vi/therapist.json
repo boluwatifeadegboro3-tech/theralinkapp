@@ -111,7 +111,11 @@
     "engagementLow": "Thấp",
     "clientFallback": "Khách hàng",
     "external": "Bên ngoài",
-    "assignExercise": "Giao bài tập"
+    "assignExercise": "Giao bài tập",
+    "sortAria": "Sắp xếp khách hàng theo",
+    "sortLastActive": "Hoạt động gần nhất",
+    "sortRiskSeverity": "Mậc độ rủi ro",
+    "sortName": "Tên (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Không gian làm việc",

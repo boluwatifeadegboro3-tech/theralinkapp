@@ -80,7 +80,11 @@
     "engagementLow": "Düşük",
     "clientFallback": "Danışan",
     "external": "Harici",
-    "assignExercise": "Egzersiz ata"
+    "assignExercise": "Egzersiz ata",
+    "sortAria": "Danışanları sırala",
+    "sortLastActive": "Son aktif",
+    "sortRiskSeverity": "Risk şiddeti",
+    "sortName": "İsim (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Çalışma Alanı",

@@ -96,6 +96,68 @@ describe("ClientsTab", () => {
     expect(screen.queryByText("John Doe")).not.toBeInTheDocument();
   });
 
+  it("sorts by last-active by default and supports switching to name (A-Z)", () => {
+    const sortTestClients: Client[] = [
+      {
+        id: "sa", client_user_id: "ua", status: "active", therapistClientId: "tca",
+        connected_at: "2024-01-01", invited_at: "2024-01-01",
+        profile: { nickname: "Amir" }, hasRiskFlag: false,
+        lastCheckIn: { mood_int: 5, stress_int: 4, created_at: "2024-01-02T00:00:00.000Z" },
+      },
+      {
+        id: "sz", client_user_id: "uz", status: "active", therapistClientId: "tcz",
+        connected_at: "2024-01-01", invited_at: "2024-01-01",
+        profile: { nickname: "Zara" }, hasRiskFlag: false,
+        lastCheckIn: { mood_int: 5, stress_int: 4, created_at: "2024-06-01T00:00:00.000Z" },
+      },
+    ];
+    const { container } = renderWithRouter(
+      <ClientsTab {...defaultProps} activeClients={sortTestClients} pendingClients={[]} />
+    );
+
+    // Default sort is last-active, most recent first: Zara checked in far
+    // more recently than Amir, so Zara's card renders first.
+    const defaultOrder = container.textContent || "";
+    expect(defaultOrder.indexOf("Zara")).toBeLessThan(defaultOrder.indexOf("Amir"));
+
+    fireEvent.click(screen.getByRole("combobox", { name: /sort clients by/i }));
+    fireEvent.click(screen.getByRole("option", { name: /^Name/i }));
+
+    const nameOrder = container.textContent || "";
+    expect(nameOrder.indexOf("Amir")).toBeLessThan(nameOrder.indexOf("Zara"));
+  });
+
+  it("offers a risk-severity sort that tie-breaks risk-flagged clients by name", () => {
+    const riskSortClients: Client[] = [
+      {
+        id: "r1", client_user_id: "ur1", status: "active", therapistClientId: "tcr1",
+        connected_at: "2024-01-01", invited_at: "2024-01-01",
+        profile: { nickname: "Zara" }, hasRiskFlag: true,
+        lastCheckIn: { mood_int: 5, stress_int: 4, created_at: "2024-06-01T00:00:00.000Z" },
+      },
+      {
+        id: "r2", client_user_id: "ur2", status: "active", therapistClientId: "tcr2",
+        connected_at: "2024-01-01", invited_at: "2024-01-01",
+        profile: { nickname: "Amir" }, hasRiskFlag: true,
+        lastCheckIn: { mood_int: 5, stress_int: 4, created_at: "2024-01-02T00:00:00.000Z" },
+      },
+    ];
+    const { container } = renderWithRouter(
+      <ClientsTab {...defaultProps} activeClients={riskSortClients} pendingClients={[]} />
+    );
+
+    // Default last-active: Zara (more recent check-in) before Amir.
+    const defaultOrder = container.textContent || "";
+    expect(defaultOrder.indexOf("Zara")).toBeLessThan(defaultOrder.indexOf("Amir"));
+
+    fireEvent.click(screen.getByRole("combobox", { name: /sort clients by/i }));
+    fireEvent.click(screen.getByRole("option", { name: /Risk severity/i }));
+
+    // Risk-severity sort tie-breaks risk-flagged clients by name: Amir before Zara.
+    const riskOrder = container.textContent || "";
+    expect(riskOrder.indexOf("Amir")).toBeLessThan(riskOrder.indexOf("Zara"));
+  });
+
   it("applies and consumes a one-shot initialMoodFilter prop (CaseloadHealth deep-link)", () => {
     const mixedClients: Client[] = [
       ...activeClients,

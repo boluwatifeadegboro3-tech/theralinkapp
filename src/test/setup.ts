@@ -38,6 +38,11 @@ global.IntersectionObserver = class {
   disconnect = vi.fn();
 } as unknown as typeof IntersectionObserver;
 
+// Mock scrollIntoView — jsdom doesn't implement it, but Radix Select calls it
+// on the active item when its content opens, so any test that opens a Select
+// (e.g. ClientsTab's sort control) throws without this.
+Element.prototype.scrollIntoView = vi.fn();
+
 // Mock crypto.randomUUID
 Object.defineProperty(global, "crypto", {
   value: {

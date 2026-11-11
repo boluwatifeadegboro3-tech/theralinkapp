@@ -200,7 +200,11 @@
     "engagementLow": "ต่ำ",
     "clientFallback": "ผู้รับบริการ",
     "external": "ภายนอก",
-    "assignExercise": "มอบหมายแบบฝึกหัด"
+    "assignExercise": "มอบหมายแบบฝึกหัด",
+    "sortAria": "เรียงลำดับละกควอยตาม",
+    "sortLastActive": "ประทับล้าสุด",
+    "sortRiskSeverity": "ความรุนแรมของความเสี่ยง",
+    "sortName": "ชื่อ (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "พื้นที่ทำงาน",
