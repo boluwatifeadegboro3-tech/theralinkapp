@@ -523,14 +523,6 @@ export default function Auth() {
           <Link to="/" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <h1 className="font-display text-[56px] leading-none tracking-tight text-forest">Theralink</h1>
           </Link>
-          <p className="mt-5 text-[17px] leading-snug text-forest/85">
-            {t('authPage.taglineLine1', 'A calmer you.')}<br />
-            {t('authPage.taglineLine2', 'A brighter tomorrow.')}
-          </p>
-          <p className="mt-[16vh] text-[12px] font-medium uppercase tracking-[0.42em] text-forest-foreground/90">
-            {t('authPage.photoPillars', 'Reflect · Heal · Grow')}
-          </p>
-
           <div className="mt-auto w-full space-y-4 pt-10">
             <button
               type="button"
@@ -636,20 +628,7 @@ export default function Auth() {
             <TheralinkLogo size="md" />
             <span className="font-display text-[40px] leading-none tracking-tight lg:text-3xl">Theralink</span>
           </Link>
-          <p className="mt-3 font-display text-lg italic text-forest-foreground/90 lg:hidden">
-            {t('authPage.photoTagline', 'A calmer you. A brighter tomorrow.')}
-          </p>
-          <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.32em] text-forest-foreground/75 lg:hidden">
-            {t('authPage.photoPillars', 'Reflect · Heal · Grow')}
-          </p>
-
           <div className="hidden lg:block max-w-md space-y-5">
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-forest-foreground/75">
-              {t('authPage.photoPillars', 'Reflect · Heal · Grow')}
-            </p>
-            <h1 className="font-display text-5xl leading-[1.08] tracking-tight text-forest-foreground">
-              {t('authPage.photoTagline', 'A calmer you. A brighter tomorrow.')}
-            </h1>
             <p className="text-base leading-relaxed text-forest-foreground/85">
               {t('authPage.brandSubtitle')}
             </p>
