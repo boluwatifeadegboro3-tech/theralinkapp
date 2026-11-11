@@ -80,7 +80,11 @@
     "engagementLow": "Laag",
     "clientFallback": "Cliënt",
     "external": "Extern",
-    "assignExercise": "Oefening toewijzen"
+    "assignExercise": "Oefening toewijzen",
+    "sortAria": "Cliënten sorteren op",
+    "sortLastActive": "Laatst actief",
+    "sortRiskSeverity": "Risico-ernst",
+    "sortName": "Naam (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Werkruimte",
@@ -1620,7 +1624,9 @@
     "openWorkspaceDesc": "Sessienotities, agenda's, huiswerk en klinische tools op één plek.",
     "defaultClientName": "Cliënt",
     "moodLabel": "Stemming",
-    "stressLabel": "Stress"
+    "stressLabel": "Stress",
+    "searchClientsPlaceholder": "Cliënten zoeken…",
+    "noClientsFound": "Geen cliënten gevonden."
   },
   "invitationPage": {
     "pageTitle": "Therapeutuitnodiging · Theralink",

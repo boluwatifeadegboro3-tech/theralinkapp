@@ -3,11 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle } from 'lucide-react';
+import { Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle, Check, ChevronsUpDown } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { cn } from '@/lib/utils';
 import type { Client, Assignment } from '../types';
 import { CredentialReverificationBanner } from '../CredentialReverificationBanner';
 import { ClientTriageList } from '../ClientTriageList';
@@ -73,6 +76,11 @@ export function HomeView({
   const [noteText, setNoteText] = useState('');
   const [noteSaving, setNoteSaving] = useState(false);
   const [noteSaved, setNoteSaved] = useState(false);
+  // Searchable client picker for the quick note — a plain <select> doesn't
+  // scale once a therapist's caseload grows, so this is a combobox (Popover
+  // + Command, the same primitives shadcn's own combobox recipe pairs) built
+  // from this codebase's existing, otherwise-unused Command component.
+  const [noteClientPickerOpen, setNoteClientPickerOpen] = useState(false);
 
   // Today's sessions
   useEffect(() => {
@@ -188,6 +196,11 @@ export function HomeView({
   const internalClients = useMemo(
     () => activeClients.filter((c) => !c.is_external && c.client_user_id),
     [activeClients]
+  );
+
+  const selectedNoteClient = useMemo(
+    () => internalClients.find((c) => c.client_user_id === noteClientId) || null,
+    [internalClients, noteClientId]
   );
 
   const nextSessionTime = todaySessions[0]
@@ -553,19 +566,49 @@ export function HomeView({
           </div>
         ) : (
           <div className="space-y-3">
-            <select
-              value={noteClientId}
-              onChange={(e) => setNoteClientId(e.target.value)}
-              aria-label={t('homeView.selectClientAria')}
-              className="w-full text-sm rounded-xl border border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
-            >
-              <option value="">{t('homeView.selectClientPlaceholder')}</option>
-              {internalClients.map((c) => (
-                <option key={c.id} value={c.client_user_id!}>
-                  {c.profile.nickname || defaultClientName}
-                </option>
-              ))}
-            </select>
+            <Popover open={noteClientPickerOpen} onOpenChange={setNoteClientPickerOpen}>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  role="combobox"
+                  aria-expanded={noteClientPickerOpen}
+                  aria-label={t('homeView.selectClientAria')}
+                  className="w-full flex items-center justify-between gap-2 text-sm rounded-xl border border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
+                >
+                  <span className={cn('truncate', !selectedNoteClient && 'text-muted-foreground')}>
+                    {selectedNoteClient ? (selectedNoteClient.profile.nickname || defaultClientName) : t('homeView.selectClientPlaceholder')}
+                  </span>
+                  <ChevronsUpDown className="h-4 w-4 opacity-50 shrink-0" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                className="w-[var(--radix-popover-trigger-width)] p-0"
+                align="start"
+                aria-label={t('homeView.selectClientAria')}
+              >
+                <Command>
+                  <CommandInput placeholder={t('homeView.searchClientsPlaceholder')} />
+                  <CommandList>
+                    <CommandEmpty>{t('homeView.noClientsFound')}</CommandEmpty>
+                    <CommandGroup>
+                      {internalClients.map((c) => (
+                        <CommandItem
+                          key={c.id}
+                          value={c.profile.nickname || defaultClientName}
+                          onSelect={() => {
+                            setNoteClientId(c.client_user_id!);
+                            setNoteClientPickerOpen(false);
+                          }}
+                        >
+                          <Check className={cn('mr-2 h-4 w-4', noteClientId === c.client_user_id ? 'opacity-100' : 'opacity-0')} />
+                          {c.profile.nickname || defaultClientName}
+                        </CommandItem>
+                      ))}
+                    </CommandGroup>
+                  </CommandList>
+                </Command>
+              </PopoverContent>
+            </Popover>
 
             <Textarea
               value={noteText}

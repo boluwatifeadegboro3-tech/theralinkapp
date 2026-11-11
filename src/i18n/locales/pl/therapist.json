@@ -111,7 +111,11 @@
     "engagementLow": "Niski",
     "clientFallback": "Klient",
     "external": "Zewnętrzny",
-    "assignExercise": "Przypisz ćwiczenie"
+    "assignExercise": "Przypisz ćwiczenie",
+    "sortAria": "Sortuj klientów według",
+    "sortLastActive": "Ostatnia aktywność",
+    "sortRiskSeverity": "Poziom ryzyka",
+    "sortName": "Nazwa (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Przestrzeń robocza",
@@ -1072,7 +1076,9 @@
     "openWorkspaceDesc": "Notatki z sesji, plany, zadania domowe i narzędzia kliniczne w jednym miejscu.",
     "defaultClientName": "Klient",
     "moodLabel": "Nastrój",
-    "stressLabel": "Stres"
+    "stressLabel": "Stres",
+    "searchClientsPlaceholder": "Szukaj klientów…",
+    "noClientsFound": "Nie znaleziono klientów."
   },
   "console": {
     "welcomeBack": "Witaj ponownie",

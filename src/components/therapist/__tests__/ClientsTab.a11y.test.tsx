@@ -66,4 +66,35 @@ describe("ClientsTab accessibility", () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  it("has no axe violations with the sort control's options open", async () => {
+    render(
+      <ClientsTab
+        activeClients={clients}
+        pendingClients={[]}
+        pendingInvitations={[]}
+        therapistId="t1"
+        onInviteClick={vi.fn()}
+        onChat={vi.fn()}
+        onVideo={vi.fn()}
+        onRemoveClient={vi.fn()}
+        onAssignExercise={vi.fn()}
+        onOpenPrepInWorkspace={vi.fn()}
+      />,
+    );
+    const trigger = screen.getByRole("combobox", { name: /sort clients by/i });
+    fireEvent.click(trigger);
+    expect(await screen.findByRole("option", { name: /Risk severity/i })).toBeInTheDocument();
+
+    // Radix's SelectContent is rendered through a portal straight to
+    // document.body, outside the render container — so axe must scan that
+    // panel directly (found via the trigger's aria-controls) rather than
+    // `container`. Scanning the whole document.body here would also pull in
+    // the rest of ClientsTab's pre-existing page markup, unrelated to this
+    // sort control and out of scope for this change.
+    const panel = document.getElementById(trigger.getAttribute("aria-controls") || "");
+    expect(panel).toBeTruthy();
+    const results = await axe(panel!);
+    expect(results).toHaveNoViolations();
+  });
 });

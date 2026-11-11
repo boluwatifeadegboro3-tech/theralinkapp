@@ -111,7 +111,11 @@
     "engagementLow": "Низька",
     "clientFallback": "Клієнт",
     "external": "Зовнішній",
-    "assignExercise": "Призначити вправу"
+    "assignExercise": "Призначити вправу",
+    "sortAria": "Сортувати клієнтів за",
+    "sortLastActive": "Остання активність",
+    "sortRiskSeverity": "Ступінь ризику",
+    "sortName": "ім'я (А–я)"
   },
   "clientDetail": {
     "openWorkspace": "Робочий простір",
@@ -1050,7 +1054,9 @@
     "openWorkspaceDesc": "Нотатки сесій, порядок денний, домашні завдання та клінічні інструменти в одному місці.",
     "defaultClientName": "Клієнт",
     "moodLabel": "Настрій",
-    "stressLabel": "Стрес"
+    "stressLabel": "Стрес",
+    "searchClientsPlaceholder": "Пошук клієнтів…",
+    "noClientsFound": "Клієнтів не знайдено."
   },
   "console": {
     "welcomeBack": "З поверненням",

@@ -200,7 +200,11 @@
     "engagementLow": "Rendah",
     "clientFallback": "Klien",
     "external": "Eksternal",
-    "assignExercise": "Tetapkan latihan"
+    "assignExercise": "Tetapkan latihan",
+    "sortAria": "Urutkan klien berdasarkan",
+    "sortLastActive": "Terakhir aktif",
+    "sortRiskSeverity": "Tingkat risiko",
+    "sortName": "Nama (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Ruang Kerja",
@@ -1769,7 +1773,9 @@
     "openWorkspaceDesc": "Catatan sesi, agenda, tugas, dan alat klinis dalam satu tempat.",
     "defaultClientName": "Klien",
     "moodLabel": "Suasana Hati",
-    "stressLabel": "Stres"
+    "stressLabel": "Stres",
+    "searchClientsPlaceholder": "Cari klien…",
+    "noClientsFound": "Klien tidak ditemukan."
   },
   "sessionSavingsCard": {
     "footer": "Membaca intisari ini = <1>~{{minutes}} menit terhemat</1> di awal sesi Anda.",

@@ -80,7 +80,11 @@
     "engagementLow": "Bajo",
     "clientFallback": "Cliente",
     "external": "Externo",
-    "assignExercise": "Asignar ejercicio"
+    "assignExercise": "Asignar ejercicio",
+    "sortAria": "Ordenar clientes por",
+    "sortLastActive": "Actividad reciente",
+    "sortRiskSeverity": "Gravedad de riesgo",
+    "sortName": "Nombre (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Espacio de Trabajo",
@@ -1769,7 +1773,9 @@
     "openWorkspaceDesc": "Notas de sesión, agendas, tareas y herramientas clínicas en un solo lugar.",
     "defaultClientName": "Cliente",
     "moodLabel": "Ánimo",
-    "stressLabel": "Estrés"
+    "stressLabel": "Estrés",
+    "searchClientsPlaceholder": "Buscar clientes…",
+    "noClientsFound": "No se encontraron clientes."
   },
   "sessionSavingsCard": {
     "footer": "Leer este resumen = <1>~{{minutes}} minutos ahorrados</1> al inicio de tu sesión.",
