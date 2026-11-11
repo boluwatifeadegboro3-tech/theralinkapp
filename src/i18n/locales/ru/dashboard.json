@@ -484,7 +484,9 @@
       "talkToTherapist": "Поговорить со своим терапевтом",
       "findTherapist": "Найти терапевта",
       "needUrgentHelp": "Нужна срочная помощь?",
-      "changeFocusAreas": "Изменить мои области фокуса",
+      "manageTodaysFocus": "Управление фокусом на сегодня",
+
+      "manageFocusAreas": "Управление областями фокуса",
       "talkThroughSomething": "Обсудить что-то конкретное",
       "setLongerGoal": "Поставить долгосрочную цель",
       "forMorning": "На это утро",
@@ -2017,6 +2019,8 @@
     "removeLabel": "Удалить {{label}}",
     "addPlaceholder": "Добавьте что-то своими словами",
     "addAriaLabel": "Добавить",
+
+    "browseAllFocusAreas": "Просмотреть все области фокуса",
     "update": "Обновить",
     "saveErrorTitle": "Не удалось сохранить",
     "saveErrorFallback": "Пожалуйста, попробуйте снова."

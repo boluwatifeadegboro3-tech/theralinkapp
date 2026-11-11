@@ -484,7 +484,9 @@
       "talkToTherapist": "Praat met je therapeut",
       "findTherapist": "Vind een therapeut",
       "needUrgentHelp": "Dringend hulp nodig?",
-      "changeFocusAreas": "Mijn focusgebieden wijzigen",
+      "manageTodaysFocus": "Dagelijkse focus beheren",
+
+      "manageFocusAreas": "Focusgebieden beheren",
       "talkThroughSomething": "Praat over iets specifieks",
       "setLongerGoal": "Stel een langetermijndoel in",
       "forMorning": "Voor deze ochtend",
@@ -2017,6 +2019,8 @@
     "removeLabel": "{{label}} verwijderen",
     "addPlaceholder": "Voeg iets toe in je eigen woorden",
     "addAriaLabel": "Toevoegen",
+
+    "browseAllFocusAreas": "Alle focusgebieden bekijken",
     "update": "Bijwerken",
     "saveErrorTitle": "Kon niet worden opgeslagen",
     "saveErrorFallback": "Probeer het opnieuw."

@@ -484,7 +484,9 @@
       "talkToTherapist": "Поговорити зі своїм терапевтом",
       "findTherapist": "Знайти терапевта",
       "needUrgentHelp": "Потрібна термінова допомога?",
-      "changeFocusAreas": "Змінити мої напрями фокусу",
+      "manageTodaysFocus": "Керувати фокусом на сьогодні",
+
+      "manageFocusAreas": "Керувати напрямами фокусу",
       "talkThroughSomething": "Обговорити щось конкретне",
       "setLongerGoal": "Поставити довгострокову ціль",
       "forMorning": "На сьогоднішній ранок",
@@ -2027,6 +2029,8 @@
     "removeLabel": "Видалити {{label}}",
     "addPlaceholder": "Додайте щось своїми словами",
     "addAriaLabel": "Додати",
+
+    "browseAllFocusAreas": "Переглянути всі напрями фокусу",
     "update": "Оновити",
     "saveErrorTitle": "Не вдалося зберегти",
     "saveErrorFallback": "Будь ласка, спробуйте ще раз."

@@ -484,7 +484,9 @@
       "talkToTherapist": "التحدث مع معالجك",
       "findTherapist": "إيجاد معالج",
       "needUrgentHelp": "بحاجة إلى مساعدة عاجلة؟",
-      "changeFocusAreas": "تغيير مجالات تركيزي",
+      "manageTodaysFocus": "إدارة تركيز اليوم",
+
+      "manageFocusAreas": "إدارة مجالات التركيز",
       "talkThroughSomething": "تحدث عن أمر محدد",
       "setLongerGoal": "حدد هدفًا طويل المدى",
       "forMorning": "لهذا الصباح",
@@ -2017,6 +2019,8 @@
     "removeLabel": "إزالة {{label}}",
     "addPlaceholder": "أضف شيئاً بكلماتك الخاصة",
     "addAriaLabel": "إضافة",
+
+    "browseAllFocusAreas": "تصفح كل مجالات التركيز",
     "update": "تحديث",
     "saveErrorTitle": "تعذّر الحفظ",
     "saveErrorFallback": "يرجى المحاولة مرة أخرى."
