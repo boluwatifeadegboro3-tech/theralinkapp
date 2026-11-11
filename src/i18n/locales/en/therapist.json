@@ -206,6 +206,7 @@
   },
   "clientDetail": {
     "openWorkspace": "Workspace",
+    "flagConcern": "Flag a concern",
     "loadingCommunication": "Loading communication...",
     "chatWith": "Chat with {{name}}",
     "videoSessions": "Video Sessions",
@@ -532,7 +533,13 @@
     "customThemePlaceholder": "Add your own theme…",
     "addCustomThemeAria": "Add custom theme",
     "addActionItemAria": "Add action item",
-    "noDetailsRecorded": "No details recorded."
+    "noDetailsRecorded": "No details recorded.",
+    "crisisFlagPrompt": {
+      "title": "Also flag a concern for this client?",
+      "description": "This note about {{name}} is tagged as a Crisis Session. You can additionally raise a risk flag so it's reviewed alongside their other risk alerts — or just save the note as labeled.",
+      "notNow": "Just save the note",
+      "flagConcern": "Flag a concern"
+    }
   },
   "sessionPrep": {
     "title": "AI Session Prep",
@@ -619,6 +626,20 @@
     "pdfExportedDesc": "Summary for {{name}} downloaded.",
     "exportFailed": "Export failed",
     "exportFailedDesc": "Could not generate PDF.",
+    "flagConcern": "Flag a concern",
+    "clinicalContext": {
+      "title": "Clinical context",
+      "description": "Recent check-ins, assessment trend and risk-flag history for {{name}} — read-only.",
+      "recentCheckIns": "Recent check-ins",
+      "noCheckIns": "No check-ins shared yet.",
+      "assessmentTrend": "Assessment scores",
+      "noAssessments": "No assessments completed yet.",
+      "riskFlags": "Risk-flag history",
+      "noRiskFlags": "No risk flags on record.",
+      "openFlag": "Open",
+      "resolvedFlag": "Resolved",
+      "loading": "Loading clinical context…"
+    },
     "tabs": {
       "notes": "Session Notes",
       "goals": "Treatment Goals",
@@ -2838,5 +2859,19 @@
     "overview": "Overview",
     "chat": "Chat",
     "chatUnavailableExternal": "Chat isn't available for external (non-Theralink) clients."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Clinical concern",
+    "title": "Flag a concern about {{name}}",
+    "description": "Describe what concerns you. This creates a risk flag reviewed alongside system-detected alerts — it does not notify {{name}} directly.",
+    "noteLabel": "What's concerning you?",
+    "notePlaceholder": "e.g. Client described feeling hopeless and withdrew from plans they'd been looking forward to…",
+    "cancel": "Cancel",
+    "submit": "Flag a concern",
+    "sending": "Flagging…",
+    "successTitle": "Concern flagged",
+    "successDesc": "Your note about {{name}} has been recorded as a risk flag for review.",
+    "errorTitle": "Could not flag concern",
+    "errorDesc": "Please try again. If this keeps happening, contact support."
   }
 }
