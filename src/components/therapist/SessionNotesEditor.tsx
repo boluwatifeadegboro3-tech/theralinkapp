@@ -1,7 +1,7 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw } from 'lucide-react';
+import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw, Flag } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,6 +11,16 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { cn } from '@/lib/utils';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
@@ -19,10 +29,21 @@ import { toast } from '@/hooks/use-toast';
 interface SessionNotesEditorProps {
   therapistId: string;
   clientId: string;
+  /** Used only to pre-fill the optional "flag a concern" confirmation offered after saving a Crisis Session note — never sent anywhere on its own. */
+  clientName?: string;
   onSave?: () => void;
+  /**
+   * Called when the therapist accepts the post-save offer to also flag a
+   * concern for a note tagged 'crisis' (Task 2's tie-in to Task 1). This
+   * component never writes risk_flags itself — it only hands the draft
+   * note up so the caller can open the shared FlagConcernDialog, which is
+   * what actually performs the write, exactly as it does from
+   * ClientDetailSheet/TherapistWorkspace's own "Flag a concern" button.
+   */
+  onRequestFlagConcern?: (draftNote: string) => void;
 }
 
-export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNotesEditorProps) => {
+export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, onRequestFlagConcern }: SessionNotesEditorProps) => {
   const { t } = useTranslation('therapist');
 
   const SESSION_TYPES = [
@@ -67,6 +88,8 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   const [nextFocus, setNextFocus] = useState('');
   const [saving, setSaving] = useState(false);
   const [drafting, setDrafting] = useState(false);
+  const [crisisFlagPromptOpen, setCrisisFlagPromptOpen] = useState(false);
+  const [lastSavedCrisisDraft, setLastSavedCrisisDraft] = useState('');
 
   const buildNoteContent = () => {
     if (noteMode === 'free') return noteContent;
@@ -172,6 +195,14 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       return;
     }
 
+    const wasCrisis = sessionType === 'crisis';
+    // Built before any state resets below, so the "flag a concern" draft
+    // (if offered) reflects exactly what was just saved.
+    const crisisDraft = [content, themes.length > 0 ? `Themes: ${themes.join(', ')}` : '']
+      .filter(Boolean)
+      .join('\n\n')
+      .trim();
+
     setSaving(true);
     try {
       const { error } = await supabase
@@ -199,6 +230,14 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       setSessionType('follow-up');
       setSessionDate(new Date());
       onSave?.();
+
+      // Offer — never silently fire — to also raise a risk flag when this
+      // note was tagged Crisis Session. The therapist can decline and the
+      // note stays saved as labeled either way.
+      if (wasCrisis && onRequestFlagConcern) {
+        setLastSavedCrisisDraft(crisisDraft);
+        setCrisisFlagPromptOpen(true);
+      }
     } catch (error) {
       console.error('Error saving session notes:', error);
       toast({ title: t('sessionNotes.saveFailed'), variant: 'destructive' });
@@ -449,6 +488,34 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           {saving ? t('sessionNotes.saving') : t('sessionNotes.save')}
         </Button>
       </CardContent>
+
+      {/* Crisis Session tie-in to "Flag a concern" (Task 1). Always an
+          explicit offer the therapist can decline — never fires on its
+          own. Accepting hands the draft note up to the caller, which
+          opens the shared FlagConcernDialog (the only place that actually
+          writes risk_flags); this component performs no write itself. */}
+      <AlertDialog open={crisisFlagPromptOpen} onOpenChange={setCrisisFlagPromptOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <Flag className="h-4 w-4 text-destructive" />
+              {t('sessionNotes.crisisFlagPrompt.title')}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('sessionNotes.crisisFlagPrompt.description', { name: clientName || t('clientDetail.clientFallback') })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('sessionNotes.crisisFlagPrompt.notNow')}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => onRequestFlagConcern?.(lastSavedCrisisDraft)}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {t('sessionNotes.crisisFlagPrompt.flagConcern')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 };
