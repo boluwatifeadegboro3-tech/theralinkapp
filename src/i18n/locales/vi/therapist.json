@@ -1834,8 +1834,6 @@
     "connect": "Kết nối",
     "zoom": "Zoom",
     "generateMeetingLinks": "Tạo liên kết cuộc họp cho buổi trị liệu video.",
-    "stripe": "Stripe",
-    "stripeDesc": "Thanh toán cho gói đăng ký Theralink của bạn.",
     "connected": "Đã kết nối",
     "loadingConnectionStatus": "Đang tải trạng thái kết nối…"
   },

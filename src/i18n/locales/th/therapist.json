@@ -1834,8 +1834,6 @@
     "connect": "Connect",
     "zoom": "Zoom",
     "generateMeetingLinks": "สร้างลิงก์การประชุมสำหรับเซสชันวิดีโอ",
-    "stripe": "Stripe",
-    "stripeDesc": "การเรียกเก็บเงินสำหรับการสมัครสมาชิก Theralink ของคุณ",
     "connected": "Connected",
     "loadingConnectionStatus": "กำลังโหลดสถานะการเชื่อมต่อ…"
   },
