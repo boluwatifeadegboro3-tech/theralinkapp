@@ -132,7 +132,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 <div key={message.id}>
                   {showSeparator && (
                     <div className="flex justify-center my-3">
-                      <span className="text-xs text-muted-foreground bg-muted/60 rounded-full px-3 py-1">
+                      <span className="text-xs text-muted-foreground px-3 py-1">
                         {formatDateSeparator(currentDate, t)}
                       </span>
                     </div>
@@ -270,7 +270,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 onChange={(e) => setNewMessage(e.target.value.slice(0, MAX_MESSAGE_LENGTH))}
                 onKeyDown={handleKeyDown}
                 placeholder={t('chatWindow.messagePlaceholder')}
-                className="min-h-[44px] max-h-[120px] resize-none"
+                className="min-h-[48px] max-h-[120px] resize-none rounded-3xl border-card-border/70 bg-card px-5 py-3"
                 rows={1}
                 maxLength={MAX_MESSAGE_LENGTH}
               />
@@ -279,7 +279,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 disabled={!newMessage.trim() || sending}
                 size="icon"
                 aria-label={t('chatWindow.sendMessageAria')}
-                className="shrink-0"
+                className="h-12 w-12 shrink-0 rounded-full bg-forest text-forest-foreground hover:bg-forest/90"
               >
                 {sending ? (
                   <BrandLoader className="h-4 w-4 animate-spin" />

@@ -11,7 +11,7 @@ import { SessionNotesEditor } from "../SessionNotesEditor";
 describe("SessionNotesEditor accessibility", () => {
   it("has no axe violations in SOAP mode with a theme selected and an action item added", async () => {
     const { container } = render(<SessionNotesEditor therapistId="t1" clientId="c1" />);
-    fireEvent.click(screen.getByText("SOAP format"));
+    fireEvent.click(screen.getByRole("button", { name: "SOAP" }));
     fireEvent.click(screen.getAllByText(/anxiety/i)[0]);
 
     const actionInput = screen.getByPlaceholderText(/add action item/i);

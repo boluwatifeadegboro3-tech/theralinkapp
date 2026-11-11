@@ -1,7 +1,7 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw, Flag } from 'lucide-react';
+import { Plus, Tag, ListTodo, Target, Save, CalendarIcon, RefreshCw, Flag } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -247,11 +247,10 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
   };
 
   return (
-    <Card>
+    <Card className="rounded-3xl border-card-border/70 shadow-none">
       <CardHeader className="pb-4">
-        <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <FileText className="h-5 w-5 text-primary" />
+        <div className="flex items-center justify-between gap-3">
+          <CardTitle className="font-display text-[30px] font-normal leading-tight tracking-tight">
             {t('sessionNotes.newTitle')}
           </CardTitle>
           <Button
@@ -336,18 +335,22 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-sm font-medium">{t('sessionNotes.content')}</label>
-            <div className="flex rounded-md border border-border overflow-hidden text-xs">
+            <div className="flex gap-5 border-b border-border text-[15px]" role="group" aria-label={t('sessionNotes.content')}>
               <button
-                onClick={() => setNoteMode('free')}
-                className={`px-3 py-1.5 transition-colors ${noteMode === 'free' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+                type="button"
+                aria-pressed={noteMode === 'soap'}
+                onClick={() => setNoteMode('soap')}
+                className={`-mb-px border-b-2 px-1 pb-2 transition-colors ${noteMode === 'soap' ? 'border-forest text-forest' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
               >
-                Free text
+                SOAP
               </button>
               <button
-                onClick={() => setNoteMode('soap')}
-                className={`px-3 py-1.5 transition-colors ${noteMode === 'soap' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+                type="button"
+                aria-pressed={noteMode === 'free'}
+                onClick={() => setNoteMode('free')}
+                className={`-mb-px border-b-2 px-1 pb-2 transition-colors ${noteMode === 'free' ? 'border-forest text-forest' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
               >
-                SOAP format
+                Free text
               </button>
             </div>
           </div>
@@ -363,23 +366,21 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
           ) : (
             <div className="space-y-3">
               {[
-                { key: 'S', label: 'Subjective', hint: "What the client reported. their words, feelings, concerns", value: soapS, setter: setSoapS },
-                { key: 'O', label: 'Objective', hint: "Your clinical observations. affect, behaviour, appearance", value: soapO, setter: setSoapO },
-                { key: 'A', label: 'Assessment', hint: "Your clinical formulation and diagnostic impressions", value: soapA, setter: setSoapA },
-                { key: 'P', label: 'Plan', hint: "Next steps, interventions, homework assigned, referrals", value: soapP, setter: setSoapP },
+                { key: 'S', label: 'Subjective', hint: "What the client reported: their words, feelings and concerns.", value: soapS, setter: setSoapS },
+                { key: 'O', label: 'Objective', hint: "Your clinical observations: affect, behaviour and appearance.", value: soapO, setter: setSoapO },
+                { key: 'A', label: 'Assessment', hint: "Your clinical formulation and diagnostic impressions.", value: soapA, setter: setSoapA },
+                { key: 'P', label: 'Plan', hint: "Next steps, interventions, homework assigned and referrals.", value: soapP, setter: setSoapP },
               ].map(({ key, label, hint, value, setter }) => (
-                <div key={key} className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0">{key}</span>
-                    <span className="text-sm font-medium">{label}</span>
-                    <span className="text-xs text-muted-foreground">. {hint}</span>
-                  </div>
+                <div key={key} className="rounded-2xl border border-card-border/70 bg-card p-5">
+                  <label htmlFor={`soap-${key}`} className="block font-display text-[22px] leading-tight text-foreground">{label}</label>
+                  <p className="mt-1 text-sm text-muted-foreground">{hint}</p>
                   <Textarea
+                    id={`soap-${key}`}
                     placeholder={`${label}…`}
                     value={value}
                     onChange={(e) => setter(e.target.value)}
                     rows={3}
-                    className="resize-none text-sm"
+                    className="mt-3 resize-none border-0 bg-muted/40 text-[15px] focus-visible:ring-1"
                   />
                 </div>
               ))}
