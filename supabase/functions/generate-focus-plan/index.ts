@@ -186,6 +186,17 @@ const CARRY_TO_TRIGGER: Record<string, string[]> = {
   thoughts_that_scare_me: ["anxiety", "panic"],
 };
 
+// `thoughts_that_scare_me` (intrusive thoughts) sits at the edge of
+// OCD-spectrum presentations, where AI-generated reassurance-style content
+// is a documented maintaining behaviour, not a relief (see
+// docs/audit/MENTAL_HEALTH_LANDSCAPE_AND_ROADMAP.md). Until a mental-health
+// professional reviews what framing, if any, is safe here, this carrying
+// tag never reaches the AI composer or the generic rule-based step-writer
+// below -- it is filtered out of `concerns` before either runs, and gets
+// one fixed, non-generated response instead (unreviewedConcernRow()),
+// the same pattern safetyPlan() already uses for high-risk disclosures.
+const NO_AI_CONCERN_IDS = new Set(["thoughts_that_scare_me"]);
+
 // wellbeing_goals.area_key uses the small AREA_ORDER vocabulary from
 // src/hooks/useWellbeingAreas.ts (mood/stress/energy/sleep/emotional) —
 // distinct from the much larger carrying-tag id space above. This maps a
@@ -1047,6 +1058,43 @@ function safetyPlan(userId: string, today: string, title: string) {
   }));
 }
 
+/** Fixed, non-generated response for any carrying tag in NO_AI_CONCERN_IDS
+ * -- no AI call, no library matching, same reasoning as safetyPlan() above.
+ * Makes no reassurance claim and offers no psychoeducation; it names the
+ * gap honestly and points to the Get Help page's resource directory,
+ * where the matching specialist resource (added alongside this change)
+ * lives. The exact wording here still needs a mental-health professional's
+ * review before it ships -- see docs/audit/MENTAL_HEALTH_LANDSCAPE_AND_ROADMAP.md. */
+function unreviewedConcernRow(
+  userId: string,
+  today: string,
+  slot: Slot,
+  language: string | null | undefined,
+  severity: number,
+  planTitle: string,
+  acknowledgement: string | null,
+) {
+  return {
+    user_id: userId,
+    focus_date: today,
+    language,
+    slot,
+    action_id: null,
+    title: "A note on what you shared",
+    body: "We don't yet have dedicated guidance for this kind of thought, and we'd rather tell you that honestly than guess. The International OCD Foundation specialises in this -- you can find their details on the Get Help page.",
+    category: "unreviewed_support",
+    reason: "This is here because of what you told us you're carrying -- we want to point you somewhere more specialised rather than offer something generic.",
+    route: "/get-help",
+    status: "pending",
+    severity,
+    plan_title: planTitle,
+    plan_summary: acknowledgement,
+    concern: "thoughts that scare me",
+    is_goal: false,
+    duration_min: null,
+  };
+}
+
 async function writeReasons(
   actions: { slot: string; title: string; body: string }[],
   context: string,
@@ -1723,7 +1771,7 @@ Deno.serve(async (req) => {
       area.includes("_") ? area.replace(/_/g, " ").trim() : area.trim();
 
     const concerns: Concern[] = selectedAreas.length > 0
-      ? selectedAreas.slice(0, MAX_CONCERNS).map((area, i) => {
+      ? selectedAreas.filter((area) => !NO_AI_CONCERN_IDS.has(area)).slice(0, MAX_CONCERNS).map((area, i) => {
           const mapped = CARRY_TO_TRIGGER[area] ?? [];
           const areaContext = typeof focusAreaContext[area] === "string" ? focusAreaContext[area].trim().slice(0, 300) : "";
           return {
@@ -2147,6 +2195,26 @@ Deno.serve(async (req) => {
           counts.set(c.label, (counts.get(c.label) ?? 0) + 1);
         }
       }
+    }
+
+    // See NO_AI_CONCERN_IDS above: this carrying tag never reached `concerns`,
+    // so none of the AI/rule-based steps above could have written anything
+    // for it. Give it its one fixed row now, in its own free slot.
+    if (carrying.includes("thoughts_that_scare_me")) {
+      const usedSlots = new Set(rows.map((r) => r.slot));
+      let extra = 1;
+      while (usedSlots.has(`extra_${extra}`)) extra++;
+      rows.push(
+        unreviewedConcernRow(
+          user.id,
+          today,
+          `extra_${extra}` as Slot,
+          requestedLanguage,
+          cls.severity,
+          cls.title,
+          acknowledgement,
+        ),
+      );
     }
 
     if (rows.length > 0) {
