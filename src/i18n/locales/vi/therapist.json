@@ -111,7 +111,11 @@
     "engagementLow": "Thấp",
     "clientFallback": "Khách hàng",
     "external": "Bên ngoài",
-    "assignExercise": "Giao bài tập"
+    "assignExercise": "Giao bài tập",
+    "sortAria": "Sắp xếp khách hàng theo",
+    "sortLastActive": "Hoạt động gần nhất",
+    "sortRiskSeverity": "Mậc độ rủi ro",
+    "sortName": "Tên (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "Không gian làm việc",
@@ -1769,7 +1773,9 @@
     "openWorkspaceDesc": "Ghi chú buổi trị liệu, chương trình, bài tập về nhà và công cụ lâm sàng ở cùng một nơi.",
     "defaultClientName": "Khách hàng",
     "moodLabel": "Tâm trạng",
-    "stressLabel": "Căng thẳng"
+    "stressLabel": "Căng thẳng",
+    "searchClientsPlaceholder": "Tìm kiếm khách hàng…",
+    "noClientsFound": "Không tìm thấy khách hàng."
   },
   "sessionSavingsCard": {
     "footer": "Đọc bản tóm tắt này = <1>tiết kiệm khoảng {{minutes}} phút</1> ở đầu buổi trị liệu của bạn.",

@@ -80,7 +80,11 @@
     "engagementLow": "कम",
     "clientFallback": "क्लाइंट",
     "external": "बाहरी",
-    "assignExercise": "अभ्यास असाइन करें"
+    "assignExercise": "अभ्यास असाइन करें",
+    "sortAria": "ग्राहकों को इस आधार पर क्रमबद्ध करें",
+    "sortLastActive": "अंतिम सक्रिय",
+    "sortRiskSeverity": "जोख़़िम गंभीरता",
+    "sortName": "नाम (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "कार्यस्थान",
@@ -1035,7 +1039,9 @@
     "unreadMessages_other": "{{count}} अपठित संदेश",
     "viewRequest": "अनुरोध देखें",
     "moodLabel": "मूड",
-    "stressLabel": "तनाव"
+    "stressLabel": "तनाव",
+    "searchClientsPlaceholder": "ग्राहक खोजें…",
+    "noClientsFound": "कोई ग्राहक नहीं मिला।"
   },
   "invitationPage": {
     "acceptDisclaimer": "स्वीकार करने पर आपका Theralink खाता आपके थेरेपिस्ट से जुड़ जाता है। आप सेटिंग्स से कभी भी कनेक्शन समाप्त कर सकते हैं।",

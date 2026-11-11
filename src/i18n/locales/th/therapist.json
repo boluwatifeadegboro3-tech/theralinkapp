@@ -200,7 +200,11 @@
     "engagementLow": "ต่ำ",
     "clientFallback": "ผู้รับบริการ",
     "external": "ภายนอก",
-    "assignExercise": "มอบหมายแบบฝึกหัด"
+    "assignExercise": "มอบหมายแบบฝึกหัด",
+    "sortAria": "เรียงลำดับละกควอยตาม",
+    "sortLastActive": "ประทับล้าสุด",
+    "sortRiskSeverity": "ความรุนแรมของความเสี่ยง",
+    "sortName": "ชื่อ (A–Z)"
   },
   "clientDetail": {
     "openWorkspace": "พื้นที่ทำงาน",
@@ -1769,7 +1773,9 @@
     "openWorkspaceDesc": "บันทึกเซสชัน วาระการประชุม การบ้าน และเครื่องมือทางคลินิก ทั้งหมดในที่เดียว",
     "defaultClientName": "Client",
     "moodLabel": "อารมณ์",
-    "stressLabel": "ความเครียด"
+    "stressLabel": "ความเครียด",
+    "searchClientsPlaceholder": "ค้นหาละกความ…",
+    "noClientsFound": "ไม่พบละกความ"
   },
   "sessionSavingsCard": {
     "footer": "การอ่านสรุปนี้ = <1>ประหยัดได้ ~{{minutes}} นาที</1> ในช่วงเริ่มต้นเซสชันของคุณ",

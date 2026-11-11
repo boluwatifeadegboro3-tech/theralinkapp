@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
@@ -17,6 +18,7 @@ import { riseIn } from '@/lib/motion';
 import type { Client } from './types';
 
 export type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable' | 'low-engagement';
+export type ClientSortOption = 'last-active' | 'risk' | 'name';
 
 interface ClientsTabProps {
   activeClients: Client[];
@@ -62,6 +64,7 @@ export function ClientsTab({
   const reduceMotion = useReducedMotion();
   const [search, setSearch] = useState('');
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
+  const [sortBy, setSortBy] = useState<ClientSortOption>('last-active');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
 
@@ -82,8 +85,17 @@ export function ClientsTab({
     setDetailClient(client);
   };
 
+  // "Last active" mirrors what ClientCard itself surfaces ("Checked in X ago"):
+  // the most recent check-in, falling back to when the connection was made or
+  // invited for clients who have never checked in (never-checked-in clients
+  // sort to the bottom rather than floating to the top with timestamp 0).
+  const lastActiveTime = (c: Client): number => {
+    const iso = c.lastCheckIn?.created_at || c.connected_at || c.invited_at;
+    return iso ? new Date(iso).getTime() : 0;
+  };
+
   const filteredActive = useMemo(() => {
-    return activeClients.filter(c => {
+    const filtered = activeClients.filter(c => {
       const name = c.profile.nickname || '';
       const matchesSearch = !search || name.toLowerCase().includes(search.toLowerCase());
       const matchesMood =
@@ -95,7 +107,21 @@ export function ClientsTab({
         c.moodTrend === 'stable';
       return matchesSearch && matchesMood;
     });
-  }, [activeClients, search, moodFilter]);
+
+    const sorted = [...filtered];
+    sorted.sort((a, b) => {
+      if (sortBy === 'name') {
+        return (a.profile.nickname || '').localeCompare(b.profile.nickname || '');
+      }
+      if (sortBy === 'risk') {
+        if (!!a.hasRiskFlag !== !!b.hasRiskFlag) return a.hasRiskFlag ? -1 : 1;
+        return (a.profile.nickname || '').localeCompare(b.profile.nickname || '');
+      }
+      // 'last-active': most recent first
+      return lastActiveTime(b) - lastActiveTime(a);
+    });
+    return sorted;
+  }, [activeClients, search, moodFilter, sortBy]);
 
   const riskFlagClients = filteredActive.filter(c => c.hasRiskFlag);
   const normalClients = filteredActive.filter(c => !c.hasRiskFlag);
@@ -216,33 +242,46 @@ export function ClientsTab({
               </button>
             )}
           </div>
-          <div className="relative -mx-1">
-            <div className="flex gap-1.5 overflow-x-auto scrollbar-hide px-1 pb-0.5">
-              {moodFilters.map(f => (
-                <button
-                  key={f.key}
-                  onClick={() => setMoodFilter(f.key)}
-                  className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
-                    moodFilter === f.key
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
-                  }`}
-                >
-                  {f.icon}
-                  {f.label}
-                  {f.key !== 'all' && (
-                    <span className="opacity-70">
-                      ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
-                        : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
-                        : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
-                        : f.key === 'low-engagement' ? activeClients.filter(c => c.engagementLevel === 'low').length
-                        : activeClients.filter(c => c.moodTrend === 'stable').length})
-                    </span>
-                  )}
-                </button>
-              ))}
+          <div className="flex items-center gap-2">
+            <div className="relative -mx-1 flex-1 min-w-0">
+              <div className="flex gap-1.5 overflow-x-auto scrollbar-hide px-1 pb-0.5">
+                {moodFilters.map(f => (
+                  <button
+                    key={f.key}
+                    onClick={() => setMoodFilter(f.key)}
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                      moodFilter === f.key
+                        ? 'bg-primary text-primary-foreground border-primary'
+                        : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
+                    }`}
+                  >
+                    {f.icon}
+                    {f.label}
+                    {f.key !== 'all' && (
+                      <span className="opacity-70">
+                        ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
+                          : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
+                          : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
+                          : f.key === 'low-engagement' ? activeClients.filter(c => c.engagementLevel === 'low').length
+                          : activeClients.filter(c => c.moodTrend === 'stable').length})
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
             </div>
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
+
+            <Select value={sortBy} onValueChange={(v) => setSortBy(v as ClientSortOption)}>
+              <SelectTrigger className="h-8 w-[150px] shrink-0 text-xs" aria-label={t('clients.sortAria')}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="last-active">{t('clients.sortLastActive')}</SelectItem>
+                <SelectItem value="risk">{t('clients.sortRiskSeverity')}</SelectItem>
+                <SelectItem value="name">{t('clients.sortName')}</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
         </div>

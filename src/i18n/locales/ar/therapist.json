@@ -80,7 +80,11 @@
     "checkedIn": "سجّل الحضور {{time}}",
     "clientFallback": "عميل",
     "external": "خارجي",
-    "assignExercise": "تعيين تمرين"
+    "assignExercise": "تعيين تمرين",
+    "sortAria": "ترتيب العملاء حسب",
+    "sortLastActive": "النشاط الأخير",
+    "sortRiskSeverity": "خطورة الخطر",
+    "sortName": "الاسم (A–Z)"
   },
   "invite": {
     "title": "دعوة عميل",
@@ -1769,7 +1773,9 @@
     "openWorkspaceDesc": "ملاحظات الجلسة وأجنداتها والواجبات والأدوات السريرية في مكان واحد.",
     "defaultClientName": "عميل",
     "moodLabel": "المزاج",
-    "stressLabel": "التوتر"
+    "stressLabel": "التوتر",
+    "searchClientsPlaceholder": "البحث عن العملاء…",
+    "noClientsFound": "لم يتم العر على عملاء."
   },
   "sessionSavingsCard": {
     "footer": "قراءة هذا الملخص = <1>حوالي {{minutes}} دقائق موفَّرة</1> في بداية جلستك.",

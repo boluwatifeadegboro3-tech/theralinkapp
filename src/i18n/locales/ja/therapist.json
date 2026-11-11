@@ -80,7 +80,11 @@
     "engagementLow": "低",
     "clientFallback": "クライアント",
     "external": "外部",
-    "assignExercise": "エクササイズを割り当てる"
+    "assignExercise": "エクササイズを割り当てる",
+    "sortAria": "クリエントの並び替え",
+    "sortLastActive": "最近のアトビティ",
+    "sortRiskSeverity": "リスクの重度",
+    "sortName": "名前（A–Z）"
   },
   "clientDetail": {
     "openWorkspace": "ワークスペース",
@@ -1769,7 +1773,9 @@
     "openWorkspaceDesc": "セッションノート、アジェンダ、課題、臨床ツールを1か所にまとめています。",
     "defaultClientName": "クライアント",
     "moodLabel": "気分",
-    "stressLabel": "ストレス"
+    "stressLabel": "ストレス",
+    "searchClientsPlaceholder": "クリエントを検索…",
+    "noClientsFound": "クリエントが見つかりません。"
   },
   "sessionSavingsCard": {
     "footer": "このダイジェストを読むことは、セッション開始時に<1>約{{minutes}}分の時間短縮</1>になります。",
