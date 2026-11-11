@@ -102,4 +102,5 @@
 - [ ] Thera and Peer Circles layout (concept)
 - [ ] Phone sign-in screen with forest photo (concept)
 
-- [ ] Full app redesign to match approved concept pictures (concepts/ and concepts/v2/), clean minimal dashboard + therapist console; awaiting user approval of v2 pictures
+- [x] Redesign pass 1: sign-in photo screen, all Right Now screens cream, check-in slider, minimal home, minimal therapist console, Get help, History, Library title, Settings icons
+- [ ] Redesign pass 2: Library photo programme cards + lesson reader, one-question check-ups and result screen, onboarding cards, Messages, Find a therapist, Organization portal, therapist session note + homework drawer
