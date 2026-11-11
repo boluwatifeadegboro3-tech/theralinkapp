@@ -367,11 +367,13 @@ export default function Connections() {
               <EmptyState title={t('connectionsPage.noActivityYet')} body={t('connectionsPage.noActivityYetBody')} />
             ) : (
               history.map((h) => (
-                <div key={h.id} className="flex items-center gap-3 p-3 border border-border rounded-lg text-sm">
-                  <HistoryIcon className="h-4 w-4 text-muted-foreground" />
-                  <span className="flex-1"><strong>{nameOf(h.therapist, t('connectionsPage.therapistFallback'))}</strong> · <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
-                  <span className="text-xs text-muted-foreground">{new Date(h.created_at).toLocaleDateString()}</span>
-                </div>
+                <Card key={h.id}>
+                  <CardContent className="flex items-center gap-3 p-3 text-sm">
+                    <HistoryIcon className="h-4 w-4 text-muted-foreground" />
+                    <span className="flex-1"><strong>{nameOf(h.therapist, t('connectionsPage.therapistFallback'))}</strong> · <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
+                    <span className="text-xs text-muted-foreground">{new Date(h.created_at).toLocaleDateString()}</span>
+                  </CardContent>
+                </Card>
               ))
             )}
           </TabsContent>

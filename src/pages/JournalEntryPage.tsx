@@ -23,6 +23,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
 
 interface Turn { question: string; answer: string }
 interface PromptAnswer { question: string; answer: string }
@@ -114,7 +115,7 @@ export default function JournalEntryPage() {
           </button>
           {entry && (
             <AlertDialog>
-              <AlertDialogTrigger asChild><button type="button" aria-label={t('journalEntryPage.deleteEntryAriaLabel')} className="p-2 text-muted-foreground"><Trash2 className="h-4 w-4" /></button></AlertDialogTrigger>
+              <AlertDialogTrigger asChild><Button type="button" variant="ghost" size="icon" aria-label={t('journalEntryPage.deleteEntryAriaLabel')} className="h-9 w-9 text-muted-foreground"><Trash2 className="h-4 w-4" /></Button></AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader><AlertDialogTitle>{t('journalEntryPage.deleteThisEntry')}</AlertDialogTitle><AlertDialogDescription>{t('journalEntryPage.cannotBeUndone')}</AlertDialogDescription></AlertDialogHeader>
                 <AlertDialogFooter><AlertDialogCancel>{t('journalEntryPage.cancel')}</AlertDialogCancel><AlertDialogAction onClick={remove}>{t('journalEntryPage.delete')}</AlertDialogAction></AlertDialogFooter>

@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -99,10 +100,8 @@ function SavedExercisesSection({
       </div>
       <div className="space-y-2">
         {saved.map((tool) => (
-          <div
-            key={tool.id}
-            className="w-full bg-card border border-border/50 rounded-xl px-4 py-3 flex items-center gap-2"
-          >
+          <Card key={tool.id}>
+          <CardContent className="px-4 py-3 flex items-center gap-2">
             <button
               onClick={() => onOpen(tool.id)}
               className="min-w-0 flex-1 text-left"
@@ -117,7 +116,8 @@ function SavedExercisesSection({
                 if (!isBookmarked) onUnbookmark(tool.id);
               }}
             />
-          </div>
+          </CardContent>
+          </Card>
         ))}
       </div>
     </div>

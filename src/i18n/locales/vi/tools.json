@@ -91,9 +91,9 @@
             "time": "4 phút"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
-            "time": "3 min"
+            "title": "Đặt lại cơ thể",
+            "description": "Thở ra chậm, ngân nga và định hướng để làm dịu hệ thần kinh",
+            "time": "3 phút"
           }
         }
       },
@@ -192,9 +192,9 @@
             "time": "5 phút"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
-            "time": "3 min"
+            "title": "Thoát khỏi bế tắc",
+            "description": "Thu nhỏ việc bạn né tránh thành bước đầu hai phút",
+            "time": "3 phút"
           }
         }
       },
@@ -1915,7 +1915,39 @@
         "Ngân một nốt trầm, đều trong một hơi thở ra dài. Cảm nhận rung ở ngực và cổ họng.",
         "Từ từ quay đầu và để mắt dừng trên năm thứ quanh bạn. Nhận ra bạn đang ở đây, lúc này.",
         "Đan tay sau đầu và chỉ dùng mắt nhìn sang một bên trong 30 giây, rồi sang bên kia."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "Trước đó cơ thể bạn căng đến mức nào?",
+          "options": [
+            "Rất căng",
+            "Khá căng",
+            "Hơi căng"
+          ]
+        },
+        "helped": {
+          "label": "Phần nào giúp được nhiều nhất?",
+          "options": [
+            "Thở ra chậm",
+            "Ngân nga",
+            "Nhìn quanh",
+            "Giãn cổ",
+            "Chưa chắc"
+          ]
+        },
+        "after": {
+          "label": "Bây giờ cơ thể bạn cảm thấy thế nào?",
+          "options": [
+            "Bình tĩnh hơn",
+            "Gần như vẫn vậy",
+            "Căng hơn"
+          ]
+        },
+        "note": {
+          "label": "Bạn có nhận ra điều gì không?",
+          "hint": "Ví dụ: vai tôi hạ xuống, hàm tôi thả lỏng."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Khi một việc có vẻ quá lớn để bắt đầu, hãy thu nhỏ nó đến khi bước đầu chỉ mất hai phút hoặc ít hơn. Hữu ích với ADHD, tâm trạng thấp và quá tải.",
@@ -1924,7 +1956,36 @@
         "Để ý điều gì khiến khó bắt đầu.",
         "Thu nhỏ thành bước đầu mất hai phút hoặc ít hơn.",
         "Chỉ làm bước đó. Dừng sau đó vẫn được tính."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "Bạn đang bị kẹt ở việc gì?"
+        },
+        "blocker": {
+          "label": "Điều gì khiến việc bắt đầu khó khăn?",
+          "options": [
+            "Quá lớn",
+            "Nhàm chán",
+            "Không biết bắt đầu từ đâu",
+            "Lo nó sẽ không tốt",
+            "Ít năng lượng"
+          ]
+        },
+        "step": {
+          "label": "Bước đầu nào chỉ mất hai phút hoặc ít hơn?",
+          "hint": "Ví dụ: mở tài liệu, đặt cái đĩa đầu tiên vào bồn rửa, viết một câu."
+        },
+        "support": {
+          "label": "Điều gì sẽ giúp bắt đầu dễ hơn?",
+          "options": [
+            "Hẹn giờ",
+            "Âm nhạc",
+            "Có người ở gần",
+            "Phần thưởng sau đó",
+            "Không cần thêm gì"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {

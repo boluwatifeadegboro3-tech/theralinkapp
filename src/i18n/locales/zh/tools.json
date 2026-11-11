@@ -91,9 +91,9 @@
             "time": "4 分钟"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
-            "time": "3 min"
+            "title": "身体重启",
+            "description": "缓慢呼气、哼鸣和环顾四周,让神经系统平静下来",
+            "time": "3 分钟"
           }
         }
       },
@@ -192,9 +192,9 @@
             "time": "5 分钟"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
-            "time": "3 min"
+            "title": "摆脱卡住的状态",
+            "description": "把你一直回避的事缩小成两分钟的第一步",
+            "time": "3 分钟"
           }
         }
       },
@@ -1915,7 +1915,39 @@
         "在一次长呼气中哼一个低沉平稳的音。感受胸口和喉咙的震动。",
         "慢慢转动头部,让目光停在身边的五样东西上。留意你此刻就在这里。",
         "双手十指交叉放在脑后,只用眼睛看向一侧 30 秒,再看向另一侧。"
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "之前你的身体有多紧张?",
+          "options": [
+            "非常紧张",
+            "有点紧张",
+            "稍微紧张"
+          ]
+        },
+        "helped": {
+          "label": "哪个部分帮助最大?",
+          "options": [
+            "缓慢呼气",
+            "哼鸣",
+            "环顾四周",
+            "颈部伸展",
+            "还不确定"
+          ]
+        },
+        "after": {
+          "label": "现在你的身体感觉如何?",
+          "options": [
+            "更平静",
+            "差不多一样",
+            "更紧张"
+          ]
+        },
+        "note": {
+          "label": "你注意到什么了吗?",
+          "hint": "例如:我的肩膀放松了,下巴也松开了。"
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "当一件事大到难以开始时,把它缩小,直到第一步只需两分钟或更少。适合 ADHD、情绪低落和不堪重负时使用。",
@@ -1924,7 +1956,36 @@
         "留意是什么让它难以开始。",
         "把它缩小成两分钟内能完成的第一步。",
         "只做这一步。做完就停也算数。"
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "你卡在哪件事上了?"
+        },
+        "blocker": {
+          "label": "是什么让开始变得困难?",
+          "options": [
+            "太大了",
+            "太无聊",
+            "不知道从哪里开始",
+            "担心会搞砸",
+            "精力不足"
+          ]
+        },
+        "step": {
+          "label": "两分钟或更短时间能完成的第一步是什么?",
+          "hint": "例如:打开文档,把第一个盘子放进水槽,写一句话。"
+        },
+        "support": {
+          "label": "什么能让开始变得更容易?",
+          "options": [
+            "计时器",
+            "音乐",
+            "身边有人",
+            "之后的奖励",
+            "不需要额外的东西"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {

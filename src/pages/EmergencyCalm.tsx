@@ -137,13 +137,15 @@ export default function EmergencyCalm() {
   if (!selectedSequence) {
     return (
       <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6">
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={handleExit}
-          className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute top-4 right-4 h-10 w-10 text-muted-foreground hover:text-foreground"
           aria-label={t('sequencePage.exitCalmingExercise')}
         >
           <X className="h-6 w-6" />
-        </button>
+        </Button>
 
         <div className="max-w-md w-full text-center space-y-8">
           <div>
@@ -262,13 +264,15 @@ export default function EmergencyCalm() {
   return (
     <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6 relative overflow-hidden">
       {/* Exit button */}
-      <button
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={handleExit}
-        className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors z-10"
+        className="absolute top-4 right-4 h-10 w-10 text-muted-foreground hover:text-foreground z-10"
         aria-label={t('sequencePage.exitCalmingExercise')}
       >
         <X className="h-6 w-6" />
-      </button>
+      </Button>
 
       {/* Breathing animation circle */}
       {step?.breatheIn || step?.breatheOut || step?.hold ? (

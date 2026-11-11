@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Card } from '@/components/ui/card';
 
 interface SkeletonCardProps {
   className?: string;
@@ -7,7 +8,7 @@ interface SkeletonCardProps {
 
 export function SkeletonCard({ className }: SkeletonCardProps) {
   return (
-    <div className={cn('rounded-xl border border-border bg-card p-6 space-y-4', className)}>
+    <Card className={cn('p-6 space-y-4', className)}>
       <div className="flex items-center gap-4">
         <Skeleton className="w-12 h-12 rounded-full" />
         <div className="flex-1 space-y-2">
@@ -19,7 +20,7 @@ export function SkeletonCard({ className }: SkeletonCardProps) {
         <Skeleton className="h-3" />
         <Skeleton className="h-3 w-5/6" />
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -44,14 +45,14 @@ export function PageLoader({ variant = 'dashboard' }: PageLoaderProps) {
     return (
       <div className="space-y-4 animate-fade-in">
         {[1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="flex items-center gap-4 p-4 border border-border rounded-lg">
+          <Card key={i} className="flex items-center gap-4 p-4">
             <SkeletonAvatar />
             <div className="flex-1 space-y-2">
               <SkeletonText className="w-1/3" />
               <SkeletonText className="w-1/2" />
             </div>
             <SkeletonButton className="w-20" />
-          </div>
+          </Card>
         ))}
       </div>
     );

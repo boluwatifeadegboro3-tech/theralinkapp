@@ -3,6 +3,30 @@
  * psychological ideas, each with the published sources they draw on and a
  * link to the matching exercise. Educational only, not a diagnosis.
  */
+/**
+ * Category taxonomy decision (follow-up to
+ * docs/audit/MENTAL_HEALTH_LANDSCAPE_AND_ROADMAP.md's "Safe to add now"
+ * list): that doc flagged `work_and_money`, `identity_and_meaning` and
+ * `parenthood` as onboarding-taxonomy groups with no matching Library
+ * category, and left adding a category vs folding into an existing one as
+ * an open decision. Resolved here as:
+ * - `work-and-money` and `identity-and-meaning` and `parenting` are added
+ *   as new categories, because each is a genuinely distinct life domain
+ *   (money, identity, raising a child) that doesn't sit honestly under any
+ *   existing label -- forcing "financial stress" under `burnout` or "who am
+ *   I right now" under `acceptance`, for instance, would mislabel the
+ *   content for anyone scanning by category.
+ * - The other 5 new guides fold into existing categories instead, because
+ *   each already has a natural home: anger under `emotions` (alongside
+ *   `big-emotions`), breakup/divorce and trust-after-letdown under
+ *   `relationships` (alongside `attachment-relationships` and
+ *   `healthy-boundaries`), a new diagnosis under `life-transitions` (it is
+ *   a destabilising life change even though its content, correctly, does
+ *   not reuse the "neutral zone" framing verbatim -- see that guide's own
+ *   body), and the shame/secrecy guide under `self-compassion` (alongside
+ *   the existing self-compassion guide, since secrecy here is a shame
+ *   response, not a relationship or identity issue).
+ */
 export type LibraryGuideCategory =
   | 'anxiety'
   | 'thinking'
@@ -19,7 +43,10 @@ export type LibraryGuideCategory =
   | 'healthy-habits'
   | 'trauma-informed'
   | 'loneliness'
-  | 'life-transitions';
+  | 'life-transitions'
+  | 'work-and-money'
+  | 'identity-and-meaning'
+  | 'parenting';
 
 export interface LibraryGuide {
   id: string;
@@ -36,6 +63,7 @@ export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
   'anxiety', 'thinking', 'acceptance', 'emotions', 'mood', 'burnout', 'sleep', 'self-compassion',
   'relationships', 'self-esteem', 'boundaries', 'grief', 'healthy-habits',
   'trauma-informed', 'loneliness', 'life-transitions',
+  'work-and-money', 'identity-and-meaning', 'parenting',
 ];
 
 export const LIBRARY_GUIDES: LibraryGuide[] = [
@@ -338,6 +366,157 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       "Bridges, W. (2004). Transitions: Making Sense of Life's Changes (2nd ed.). Da Capo Press.",
       'Prochaska, J. O. & DiClemente, C. C. (1983). Stages and processes of self-change of smoking: toward an integrative model of change. Journal of Consulting and Clinical Psychology, 51(3), 390 to 395.',
       'Schlossberg, N. K. (1981). A model for analyzing human adaptation to transition. The Counseling Psychologist, 9(2), 2 to 18.',
+    ],
+  },
+  {
+    id: 'anger-secondary-emotion',
+    category: 'emotions',
+    title: 'Anger as a secondary emotion',
+    summary: 'Why anger so often sits on top of hurt, fear or exhaustion, and what changes when you look underneath it.',
+    minutes: 5,
+    sections: [
+      { heading: 'What anger is usually protecting', body: 'Anger tends to arrive fast and loud, which makes it easy to treat as the whole story. Appraisal research describes it as a response to a perceived wrong or a blocked goal, often standing in front of something more vulnerable, such as hurt, fear, shame or exhaustion, that is harder to feel or to show.' },
+      { heading: 'The body gets there before you do', body: 'Anger shares the same fast physiology as the threat response: heart rate and blood pressure rise, muscles tense, thinking narrows to the immediate problem. That is useful for acting quickly, but it also means anger can be in full swing before you have had a chance to notice what triggered it.' },
+      { heading: 'Finding what is underneath', body: 'A useful question in the moment, or shortly after, is: "If I were not angry right now, what else would I be feeling?" Underneath irritation at being interrupted might be a fear of not being taken seriously. Underneath anger at a friend might be hurt that they forgot something that mattered to you.' },
+      { heading: 'Anger is still a real signal', body: 'None of this means anger is wrong or should be talked out of existing. It often marks a boundary that has been crossed or a need that is not being met. The aim is not to suppress it, but to pause between feeling it and acting on it, long enough to respond to what is actually going on rather than to the loudest part of it.' },
+    ],
+    tryIt: { label: 'Try the Opposite Action planner', to: '/tools?tool=opposite-action' },
+    references: [
+      'Lazarus, R. S. (1991). Emotion and Adaptation. Oxford University Press.',
+      'Novaco, R. W. (1976). The functions and regulation of the emotion of anger. American Journal of Psychiatry, 133(10), 1124 to 1128.',
+      'Lerner, H. G. (1985). The Dance of Anger: A Woman\'s Guide to Changing the Patterns of Intimate Relationships. Harper & Row.',
+    ],
+  },
+  {
+    id: 'breakup-or-divorce',
+    category: 'relationships',
+    title: 'After a breakup or divorce',
+    summary: 'Why the end of a relationship can feel like grief, relief and a loss of self all at once, and what tends to actually help.',
+    minutes: 6,
+    sections: [
+      { heading: 'More than one loss at once', body: 'A breakup or divorce is rarely just the loss of a person. It is often also the loss of an imagined future, daily routines, shared friends, and a role, "someone\'s partner", that had quietly become part of how you saw yourself. Feeling the size of this, even for a relationship you are relieved to leave, is common, not a sign you are overreacting.' },
+      { heading: 'Why it can feel like grief, even when it is a relief', body: 'Studies of couples separating, including in low-stakes moments like an airport goodbye, find the same attachment-related distress researchers see in other kinds of loss: protest, searching, a pull back towards the person even when the relationship was not working. Relief and grief showing up together is a known pattern, not a contradiction.' },
+      { heading: 'Rebuilding a sense of self, on purpose', body: 'Research on self-concept after a breakup finds that people often describe themselves in fewer, less clear terms right afterwards, something researchers call a loss of self-concept clarity. Deliberately reconnecting with interests, friendships and routines that predate the relationship, rather than waiting to "feel like yourself" first, is one of the more consistent ways people rebuild that clarity.' },
+      { heading: 'A timeline that is not a straight line', body: 'Tracking people\'s mood after a breakup over weeks and months shows real ups and downs rather than a steady climb back to normal. A hard day two months in does not mean you have gone backwards. It is part of how adjustment to this kind of loss normally looks.' },
+    ],
+    tryIt: { label: 'Try the Self-soothing kit', to: '/tools?tool=self-soothing' },
+    references: [
+      'Fraley, R. C. & Shaver, P. R. (1998). Airport separations: a naturalistic study of adult attachment dynamics in separating couples. Journal of Personality and Social Psychology, 75(5), 1198 to 1212.',
+      'Slotter, E. B., Gardner, W. L. & Finkel, E. J. (2010). Who am I without you? The influence of romantic breakup on the self-concept. Personality and Social Psychology Bulletin, 36(2), 147 to 160.',
+      'Sbarra, D. A. & Emery, R. E. (2005). The emotional sequelae of nonmarital relationship dissolution: analysis of change and intraindividual variability over time. Personal Relationships, 12(2), 213 to 232.',
+    ],
+  },
+  {
+    id: 'trust-after-being-let-down',
+    category: 'relationships',
+    title: 'Trust after being let down',
+    summary: 'Why one broken trust can make everyone feel riskier, and how trust tends to actually get rebuilt.',
+    minutes: 5,
+    sections: [
+      { heading: 'Trust is a bet, not just a feeling', body: 'Researchers who study trust across different fields converge on a similar definition: a willingness to be vulnerable to someone else\'s actions, based on a positive expectation of them. Being let down does not just hurt in the moment, it updates that expectation, which is exactly why it can make trusting the next person feel riskier too.' },
+      { heading: 'Why it generalises further than it should', body: 'One person\'s broken trust can quietly turn into a wider belief, "people always let you down", that then gets applied to people who have not actually done anything to deserve it. It can help to separate what actually happened from the broader story you are now telling yourself about everyone, not just the one person involved.' },
+      { heading: 'Trust rebuilds in small, testable pieces', body: 'Research on repairing trust, including after a specific violation, finds that it is rebuilt gradually, through small, consistent actions that match what someone says, rather than restored all at once by an apology or a promise. The same applies to trusting new people: small, low-stakes tests tend to work better than deciding to trust fully right away.' },
+      { heading: 'Staying open without ignoring the evidence', body: 'Healthy caution after being let down is different from deciding, in advance, that everyone will do the same thing. The aim is to keep noticing actual evidence as it comes in, good and bad, rather than either assuming the worst every time or forcing yourself back to full trust before it is earned.' },
+    ],
+    tryIt: { label: 'Open Rejection reframe', to: '/tools?tool=rejection-reframe' },
+    references: [
+      'Rousseau, D. M., Sitkin, S. B., Burt, R. S. & Camerer, C. (1998). Not so different after all: a cross-discipline view of trust. Academy of Management Review, 23(3), 393 to 404.',
+      'Lewicki, R. J. & Bunker, B. B. (1996). Developing and maintaining trust in work relationships. In Kramer, R. M. & Tyler, T. R. (eds.), Trust in Organizations. Sage.',
+      'Simpson, J. A. (2007). Psychological foundations of trust. Current Directions in Psychological Science, 16(5), 264 to 268.',
+    ],
+  },
+  {
+    id: 'coping-with-a-new-diagnosis',
+    category: 'life-transitions',
+    title: 'Coping with a new diagnosis',
+    summary: 'What tends to happen psychologically right after a diagnosis, yours or someone you love\'s, and how to get steady enough for the next step.',
+    minutes: 6,
+    sections: [
+      { heading: 'Why the news can feel unreal at first', body: 'A sense of shock, numbness or disbelief right after a diagnosis is a well-documented early response to a sudden, threatening piece of information, not a sign of denial or of not caring enough. Classic research on adjusting to threatening events describes this early period as the mind giving itself time before it can absorb the full weight of what it has just heard.' },
+      { heading: 'A diagnosis is information, not a verdict on your whole life', body: 'Sociological research on chronic illness describes a diagnosis as a "biographical disruption": something that interrupts the story you were telling about your life, without necessarily rewriting all of it. It is common, and understandable, for a diagnosis to feel like it has taken over your identity at first. For most conditions, most of who you are stays exactly who you were.' },
+      { heading: 'Living with uncertainty is its own skill', body: 'Research on coping with illness finds that not knowing what happens next is often harder to carry than any single piece of bad news. That discomfort is a normal response to genuine uncertainty, not evidence that you are coping badly, and it tends to ease as you gather real information and find small routines that feel steady regardless of what the next test or appointment brings.' },
+      { heading: 'Letting the practical and the emotional move at different speeds', body: 'Some people want the facts and the next steps before they can feel anything. Others need to feel the news first and cannot take in logistics yet. Neither order is required or wrong, for your own diagnosis or for a loved one\'s, and it is fine for support, practical or emotional, to arrive in stages rather than all at once.' },
+    ],
+    tryIt: { label: 'Understand the stress response', to: '/tools?tool=stress-response' },
+    references: [
+      'Taylor, S. E. (1983). Adjustment to threatening events: a theory of cognitive adaptation. American Psychologist, 38(11), 1161 to 1173.',
+      'Bury, M. (1982). Chronic illness as biographical disruption. Sociology of Health & Illness, 4(2), 167 to 182.',
+      'Mishel, M. H. (1988). Uncertainty in illness. Image: The Journal of Nursing Scholarship, 20(4), 225 to 232.',
+    ],
+  },
+  {
+    id: 'financial-stress',
+    category: 'work-and-money',
+    title: 'The weight of financial stress',
+    summary: 'Why money worry is exhausting rather than just worrying, and small, practical ways to loosen its grip. Not financial advice.',
+    minutes: 5,
+    sections: [
+      { heading: 'Why it drains more than it should', body: 'Experimental research on financial scarcity finds that money worry uses up the same limited mental bandwidth needed for planning, patience and problem-solving elsewhere in life. That is why financial stress can leave you short-tempered or forgetful about things that have nothing to do with money, not just anxious about bills.' },
+      { heading: 'The avoidance trap', body: 'Leaving a statement unopened or a number unchecked brings short-term relief, which is exactly what keeps the avoidance going, while the underlying worry keeps circling in the background and often grows. This is the same avoidance-anxiety loop seen in other kinds of worry: avoiding the trigger relieves anxiety briefly and reinforces avoiding it next time too.' },
+      { heading: 'Separating the facts from the catastrophe', body: 'Financial psychology research describes "money scripts", largely unexamined beliefs about money picked up early in life, that can turn an ordinary setback into a catastrophic story about your worth or your future. Writing down the actual number, separately from the worst-case story your mind is telling about it, is a specific version of the thinking-trap work described elsewhere in this Library.' },
+      { heading: 'One small, concrete step', body: 'Facing a vague mountain of "my finances" is overwhelming by design. A single, specific action, such as opening one account, naming one number, or making one phone call, is both more doable and more informative than the mountain, and tends to lower the dread around the whole area faster than thinking about it more.' },
+    ],
+    tryIt: { label: 'Try Getting unstuck', to: '/tools?tool=task-deescalator' },
+    references: [
+      'Mani, A., Mullainathan, S., Shafir, E. & Zhao, J. (2013). Poverty impedes cognitive function. Science, 341(6149), 976 to 980.',
+      'Klontz, B., Britt, S. L., Mentzer, J. & Klontz, T. (2011). Money beliefs and financial behaviors: development of the Klontz Money Script Inventory. Journal of Financial Therapy, 2(1), 1 to 22.',
+      'Barlow, D. H. (2002). Anxiety and Its Disorders: The Nature and Treatment of Anxiety and Panic (2nd ed.). Guilford Press.',
+    ],
+  },
+  {
+    id: 'parenting-when-stretched-thin',
+    category: 'parenting',
+    title: "Parenting when you're already stretched thin",
+    summary: 'Why ordinary parenting exhaustion is not the same as failing, and what helps when there is nothing left over for yourself.',
+    minutes: 6,
+    sections: [
+      { heading: 'Depleted, not failing', body: 'Parental burnout is now studied as its own distinct state, separate from general work burnout: exhaustion specific to the parenting role, a sense of being a shadow of the parent you want to be, and emotional distance from your own children that you would never have chosen. Recognising it as a measurable, common state, not a personal failing, is often the first relief.' },
+      { heading: 'Co-parenting conflict adds its own weight', body: 'Research on co-parenting after separation finds that ongoing friction with an ex-partner, over decisions, schedules or money, is a distinct source of strain on top of parenting itself, not just an extension of it. Naming that the conflict is its own load can make it easier to seek support for that specifically, rather than folding it into "I\'m just bad at parenting."' },
+      { heading: '"Failing" is often just exhausted, not actually failing', body: 'A widely used idea in parenting psychology, the "good enough" parent, describes a bar that is realistic and protective rather than a consolation prize: children do not need constant attunement, they need enough of it, enough of the time. The gap you feel between your standards and your energy on a hard day is usually a capacity problem, not evidence you are getting it wrong.' },
+      { heading: 'Protecting a sliver of time for yourself', body: 'Studies of parental burnout consistently find that having some time, however small, that belongs to you and not to caregiving, is one of the strongest protective factors against it. This is not indulgence competing with your children\'s needs. A less depleted parent has more, not less, to give.' },
+    ],
+    tryIt: { label: 'Open Communication scripts', to: '/tools?tool=communication-templates' },
+    references: [
+      'Roskam, I., Raes, M.-E. & Mikolajczak, M. (2017). Exhausted parents: development and preliminary validation of the Parental Burnout Inventory. Frontiers in Psychology, 8, 163.',
+      'Markham, M. S. & Coleman, M. (2012). The good, the bad, and the ugly: divorced mothers\' experiences of co-parenting. Family Relations, 61(4), 586 to 600.',
+      'Winnicott, D. W. (1953). Transitional objects and transitional phenomena. International Journal of Psychoanalysis, 34, 89 to 97.',
+    ],
+  },
+  {
+    id: 'carrying-something-unsaid',
+    category: 'self-compassion',
+    title: "Carrying something you haven't told anyone",
+    summary: 'Why keeping something to yourself can be a reasonable way to cope, and why shame, not the secret itself, usually does the damage.',
+    minutes: 5,
+    sections: [
+      { heading: 'Keeping something private is often protective, not a problem', body: 'Research on secrecy finds that most people are holding at least one thing they have not told anyone, and that choosing not to disclose something is frequently a sensible, protective choice, not avoidance or dishonesty. Needing to keep something to yourself for now does not mean something is wrong with you.' },
+      { heading: 'What actually wears on you is the thinking, not the hiding', body: 'That same research finds the cost of a secret comes mainly from how often your mind wanders back to it, turning it over, rather than from the moments you actively conceal it from someone. This matters: the goal is not to get better at hiding something, it is to have somewhere to put the thinking down, even briefly.' },
+      { heading: 'Shame thrives on feeling like the only one', body: 'Shame research describes a specific mechanism: shame convinces you that what you are carrying is uniquely disqualifying, which is exactly what keeps it unspoken. Most things people are most ashamed of are, in fact, extremely common. Remembering that others carry something similar, even if you never find out whose, can loosen shame\'s grip a little without requiring you to tell anyone anything.' },
+      { heading: 'You decide if, when and who', body: 'None of this means a secret needs to be disclosed to be "resolved." Some things are reasonable to keep private indefinitely. If and when you do want to share something, choosing one trusted person, or a therapist, and going at your own pace, tends to go better than deciding you suddenly owe anyone the whole story at once.' },
+    ],
+    references: [
+      'Slepian, M. L., Chun, J. S. & Mason, M. F. (2017). The experience of secrecy. Journal of Personality and Social Psychology, 113(1), 1 to 33.',
+      'Brown, B. (2006). Shame resilience theory: a grounded theory study on women and shame. Families in Society, 87(1), 43 to 52.',
+      'Neff, K. D. (2003). Self-compassion: an alternative conceptualization of a healthy attitude toward oneself. Self and Identity, 2(2), 85 to 101.',
+    ],
+  },
+  {
+    id: 'who-am-i-right-now',
+    category: 'identity-and-meaning',
+    title: 'Who am I right now',
+    summary: 'Why identity can feel unsteady during change, and a gentler way to sit with the question than demanding a finished answer.',
+    minutes: 5,
+    sections: [
+      { heading: 'Identity is not one fixed thing', body: 'Research on self-concept finds that people who see themselves in several distinct ways, not just through one role or relationship, tend to be more resilient when any single part of their life is shaken. If a job, a relationship or a role you relied on has changed, it is the structure of relying on one thing, not something wrong with you, that makes the ground feel unsteady.' },
+      { heading: 'Why it feels loudest during change', body: 'Identity questions tend to surface most during exactly the kind of change this Library also covers elsewhere: a big transition, a loss, a new diagnosis, becoming a parent. Long-standing psychological theory treats identity as something reworked across a whole life, in response to exactly these moments, not something you were supposed to have finished deciding by now.' },
+      { heading: 'Values travel better than roles', body: 'A job title, a relationship status, or a role like parent or carer can change or end. The qualities you want to bring to whatever you do, such as honesty, curiosity or care for people, tend to travel with you through a change far more reliably than any one role does, and can offer something steadier to stand on while the rest resettles.' },
+      { heading: 'Explore rather than demand an answer', body: 'Research on how people actually build a sense of identity describes it as an ongoing, revisable story rather than a single correct answer to find. Treating "who am I right now" as a question to stay curious about, trying a small new interest, noticing what still fits and what does not, tends to go further than waiting for a finished answer before you feel allowed to move forward.' },
+    ],
+    tryIt: { label: 'Open the Joy menu', to: '/tools?tool=joy-menu' },
+    references: [
+      'Linville, P. W. (1987). Self-complexity as a cognitive buffer against stress-related illness and depression. Journal of Personality and Social Psychology, 52(4), 663 to 676.',
+      'Erikson, E. H. (1968). Identity: Youth and Crisis. W. W. Norton.',
+      'McAdams, D. P. (2001). The psychology of life stories. Review of General Psychology, 5(2), 100 to 122.',
     ],
   },
 ];
