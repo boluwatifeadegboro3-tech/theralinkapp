@@ -46,6 +46,7 @@
     "articles": "บทความ",
     "videos": "วิดีโอ",
     "apps": "แอปแนะนำ",
+    "findSupportHeading": "ค้นหาความช่วยเหลือในที่ที่คุณอยู่",
     "inCountry": "แหล่งข้อมูลใน {{country}}",
     "globalResources": "แหล่งข้อมูลทั่วโลก",
     "byCountry": "แหล่งข้อมูลตามประเทศ",
