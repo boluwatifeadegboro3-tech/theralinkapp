@@ -91,8 +91,8 @@
             "time": "4 min"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "title": "Reset corporeo",
+            "description": "Espirazioni lente, canticchiare e orientarsi per calmare il sistema nervoso",
             "time": "3 min"
           }
         }
@@ -192,8 +192,8 @@
             "time": "5 min"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "title": "Uscire dal blocco",
+            "description": "Riduci un compito che eviti a un primo passo di due minuti",
             "time": "3 min"
           }
         }
@@ -1915,7 +1915,39 @@
         "Canticchia una nota bassa e costante per una lunga espirazione. Senti la vibrazione nel petto e in gola.",
         "Gira lentamente la testa e lascia che lo sguardo si posi su cinque cose intorno a te. Nota che sei qui, ora.",
         "Intreccia le dita dietro la testa e guarda da un lato solo con gli occhi per 30 secondi, poi dall'altro."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "Quanto era teso il tuo corpo prima?",
+          "options": [
+            "Molto teso",
+            "Abbastanza teso",
+            "Un po' teso"
+          ]
+        },
+        "helped": {
+          "label": "Quale parte ha aiutato di più?",
+          "options": [
+            "Espirazioni lente",
+            "Canticchiare",
+            "Guardarsi intorno",
+            "Allungamento del collo",
+            "Non ancora sicuro"
+          ]
+        },
+        "after": {
+          "label": "Come si sente il tuo corpo adesso?",
+          "options": [
+            "Più calmo",
+            "Più o meno uguale",
+            "Più teso"
+          ]
+        },
+        "note": {
+          "label": "Hai notato qualcosa?",
+          "hint": "Per esempio: le mie spalle si sono abbassate, la mia mascella si è distesa."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Quando un compito sembra troppo grande per iniziare, riducilo finché il primo passo dura due minuti o meno. Utile per ADHD, umore basso e sovraccarico.",
@@ -1924,7 +1956,36 @@
         "Nota cosa rende difficile iniziare.",
         "Riducilo a un primo passo di due minuti o meno.",
         "Fai solo quel passo. Fermarsi dopo conta comunque."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "Su quale compito sei bloccato?"
+        },
+        "blocker": {
+          "label": "Cosa rende difficile iniziare?",
+          "options": [
+            "Troppo grande",
+            "Noioso",
+            "Non so da dove iniziare",
+            "Temo che vada male",
+            "Poca energia"
+          ]
+        },
+        "step": {
+          "label": "Qual è un primo passo che richiede due minuti o meno?",
+          "hint": "Per esempio: aprire il documento, mettere il primo piatto nel lavello, scrivere una frase."
+        },
+        "support": {
+          "label": "Cosa renderebbe più facile iniziare?",
+          "options": [
+            "Un timer",
+            "Musica",
+            "Qualcuno vicino",
+            "Una ricompensa dopo",
+            "Niente in più"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {

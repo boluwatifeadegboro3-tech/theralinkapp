@@ -91,9 +91,9 @@
             "time": "4 Min."
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
-            "time": "3 min"
+            "title": "Körper zurücksetzen",
+            "description": "Langsames Ausatmen, Summen und Orientieren, um dein Nervensystem zu beruhigen",
+            "time": "3 Min."
           }
         }
       },
@@ -192,9 +192,9 @@
             "time": "5 Min."
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
-            "time": "3 min"
+            "title": "Ins Tun kommen",
+            "description": "Verkleinere eine Aufgabe, die du vermeidest, zu einem Zwei-Minuten-Schritt",
+            "time": "3 Min."
           }
         }
       },
@@ -1915,7 +1915,39 @@
         "Summe einen tiefen, gleichmäßigen Ton während eines langen Ausatmens. Spüre das Vibrieren in Brust und Hals.",
         "Dreh langsam den Kopf und lass den Blick auf fünf Dingen um dich herum ruhen. Bemerke, dass du hier bist, jetzt.",
         "Verschränke die Finger hinter dem Kopf und schau 30 Sekunden nur mit den Augen zu einer Seite, dann zur anderen."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "Wie verspannt hat sich dein Körper vorher gefühlt?",
+          "options": [
+            "Sehr verspannt",
+            "Etwas verspannt",
+            "Ein bisschen verspannt"
+          ]
+        },
+        "helped": {
+          "label": "Welcher Teil hat am meisten geholfen?",
+          "options": [
+            "Langsames Ausatmen",
+            "Summen",
+            "Umschauen",
+            "Nackendehnung",
+            "Noch nicht sicher"
+          ]
+        },
+        "after": {
+          "label": "Wie fühlt sich dein Körper jetzt an?",
+          "options": [
+            "Ruhiger",
+            "Etwa gleich",
+            "Verspannter"
+          ]
+        },
+        "note": {
+          "label": "Ist dir etwas aufgefallen?",
+          "hint": "Zum Beispiel: meine Schultern sind gesunken, mein Kiefer hat sich entspannt."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Wenn eine Aufgabe zu groß wirkt, verkleinere sie, bis der erste Schritt höchstens zwei Minuten dauert. Hilfreich bei ADHS, gedrückter Stimmung und Überforderung.",
@@ -1924,7 +1956,36 @@
         "Bemerke, was den Anfang schwer macht.",
         "Verkleinere sie auf einen ersten Schritt von höchstens zwei Minuten.",
         "Mach nur diesen Schritt. Danach aufzuhören zählt trotzdem."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "An welcher Aufgabe hängst du gerade fest?"
+        },
+        "blocker": {
+          "label": "Was macht den Anfang schwer?",
+          "options": [
+            "Zu groß",
+            "Langweilig",
+            "Unklar, wo ich anfangen soll",
+            "Angst, dass es schlecht läuft",
+            "Wenig Energie"
+          ]
+        },
+        "step": {
+          "label": "Was ist ein erster Schritt, der höchstens zwei Minuten dauert?",
+          "hint": "Zum Beispiel: das Dokument öffnen, das erste Geschirr in die Spüle stellen, einen Satz schreiben."
+        },
+        "support": {
+          "label": "Was würde den Anfang leichter machen?",
+          "options": [
+            "Ein Timer",
+            "Musik",
+            "Jemand in der Nähe",
+            "Eine Belohnung danach",
+            "Nichts Zusätzliches"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {

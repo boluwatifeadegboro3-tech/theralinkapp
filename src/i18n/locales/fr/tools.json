@@ -91,8 +91,8 @@
             "time": "4 min"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "title": "Réinitialisation corporelle",
+            "description": "Expirations lentes, fredonnement et orientation pour calmer votre système nerveux",
             "time": "3 min"
           }
         }
@@ -192,8 +192,8 @@
             "time": "5 min"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "title": "Sortir du blocage",
+            "description": "Réduisez une tâche que vous évitez à une première étape de deux minutes",
             "time": "3 min"
           }
         }
@@ -1915,7 +1915,39 @@
         "Fredonnez une note grave et régulière pendant une longue expiration. Sentez la vibration dans la poitrine et la gorge.",
         "Tournez lentement la tête et posez le regard sur cinq choses autour de vous. Remarquez que vous êtes ici, maintenant.",
         "Croisez les doigts derrière la tête et regardez d'un côté, avec les yeux seulement, pendant 30 secondes, puis de l'autre."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "À quel point votre corps était-il tendu avant ?",
+          "options": [
+            "Très tendu",
+            "Plutôt tendu",
+            "Un peu tendu"
+          ]
+        },
+        "helped": {
+          "label": "Quelle partie a le plus aidé ?",
+          "options": [
+            "Expirations lentes",
+            "Fredonnement",
+            "Regarder autour de vous",
+            "Étirement du cou",
+            "Pas sûr encore"
+          ]
+        },
+        "after": {
+          "label": "Comment votre corps se sent-il maintenant ?",
+          "options": [
+            "Plus calme",
+            "À peu près pareil",
+            "Plus tendu"
+          ]
+        },
+        "note": {
+          "label": "Avez-vous remarqué quelque chose ?",
+          "hint": "Par exemple : mes épaules se sont détendues, ma mâchoire s'est desserrée."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Quand une tâche semble trop grande pour commencer, réduisez-la jusqu'à ce que la première étape prenne deux minutes ou moins. Utile pour le TDAH, la baisse de moral et la surcharge.",
@@ -1924,7 +1956,36 @@
         "Remarquez ce qui la rend difficile à commencer.",
         "Réduisez-la à une première étape de deux minutes ou moins.",
         "Faites seulement cette étape. S'arrêter ensuite compte quand même."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "Sur quelle tâche êtes-vous bloqué ?"
+        },
+        "blocker": {
+          "label": "Qu'est-ce qui rend le démarrage difficile ?",
+          "options": [
+            "Trop grande",
+            "Ennuyeuse",
+            "Je ne sais pas par où commencer",
+            "Peur que ça se passe mal",
+            "Peu d'énergie"
+          ]
+        },
+        "step": {
+          "label": "Quelle est une première étape qui prend deux minutes ou moins ?",
+          "hint": "Par exemple : ouvrir le document, mettre la première assiette dans l'évier, écrire une phrase."
+        },
+        "support": {
+          "label": "Qu'est-ce qui faciliterait le démarrage ?",
+          "options": [
+            "Une minuterie",
+            "De la musique",
+            "Quelqu'un à proximité",
+            "Une récompense après",
+            "Rien de plus"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {

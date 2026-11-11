@@ -1915,7 +1915,25 @@
         "Hum a low, steady note for one long out-breath. Feel the buzz in your chest and throat.",
         "Slowly turn your head and let your eyes rest on five things around you. Notice that you are here, now.",
         "Lace your fingers behind your head and look to one side with your eyes only for 30 seconds, then the other side."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "How tense did your body feel before?",
+          "options": ["Very tense", "Somewhat tense", "A little tense"]
+        },
+        "helped": {
+          "label": "Which part helped most?",
+          "options": ["Slow out-breaths", "Humming", "Looking around", "Neck stretch", "Not sure yet"]
+        },
+        "after": {
+          "label": "How does your body feel now?",
+          "options": ["Calmer", "About the same", "More tense"]
+        },
+        "note": {
+          "label": "Anything you noticed?",
+          "hint": "For example: my shoulders dropped, my jaw unclenched."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "When a task feels too big to start, shrink it until the first step takes two minutes or less. Helpful for ADHD, low mood and overwhelm.",
@@ -1924,7 +1942,24 @@
         "Notice what makes it feel hard to start.",
         "Shrink it to a first step that takes two minutes or less.",
         "Do just that step. Stopping after it still counts."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "What task are you stuck on?"
+        },
+        "blocker": {
+          "label": "What makes it hard to start?",
+          "options": ["Too big", "Boring", "Not sure where to begin", "Worried it will go badly", "Low energy"]
+        },
+        "step": {
+          "label": "What is a first step that takes two minutes or less?",
+          "hint": "For example: open the document, put the first dish in the sink, write one sentence."
+        },
+        "support": {
+          "label": "What would make starting easier?",
+          "options": ["A timer", "Music", "Someone nearby", "A reward after", "Nothing extra"]
+        }
+      }
     }
   },
   "toolkitTopics": {

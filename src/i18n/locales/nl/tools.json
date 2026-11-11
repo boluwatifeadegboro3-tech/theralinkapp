@@ -91,8 +91,8 @@
             "time": "4 min"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "title": "Lichaam resetten",
+            "description": "Langzaam uitademen, neuriën en oriënteren om je zenuwstelsel te kalmeren",
             "time": "3 min"
           }
         }
@@ -192,8 +192,8 @@
             "time": "5 min"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "title": "Weer in beweging komen",
+            "description": "Maak een taak die je vermijdt kleiner tot een stap van twee minuten",
             "time": "3 min"
           }
         }
@@ -1915,7 +1915,39 @@
         "Neurie een lage, rustige toon tijdens één lange uitademing. Voel het trillen in je borst en keel.",
         "Draai langzaam je hoofd en laat je blik op vijf dingen om je heen rusten. Merk op dat je hier bent, nu.",
         "Vouw je vingers achter je hoofd en kijk 30 seconden alleen met je ogen naar één kant, daarna naar de andere."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "Hoe gespannen voelde je lichaam zich eerst?",
+          "options": [
+            "Heel gespannen",
+            "Enigszins gespannen",
+            "Een beetje gespannen"
+          ]
+        },
+        "helped": {
+          "label": "Welk onderdeel hielp het meest?",
+          "options": [
+            "Langzaam uitademen",
+            "Neuriën",
+            "Rondkijken",
+            "Nekstretch",
+            "Nog niet zeker"
+          ]
+        },
+        "after": {
+          "label": "Hoe voelt je lichaam nu?",
+          "options": [
+            "Rustiger",
+            "Ongeveer hetzelfde",
+            "Gespannener"
+          ]
+        },
+        "note": {
+          "label": "Merkte je iets?",
+          "hint": "Bijvoorbeeld: mijn schouders zakten, mijn kaak ontspande."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Als een taak te groot voelt om te beginnen, maak hem kleiner tot de eerste stap twee minuten of minder duurt. Handig bij ADHD, sombere stemming en overweldiging.",
@@ -1924,7 +1956,36 @@
         "Merk op wat het moeilijk maakt om te beginnen.",
         "Maak er een eerste stap van twee minuten of minder van.",
         "Doe alleen die stap. Daarna stoppen telt ook."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "Bij welke taak zit je vast?"
+        },
+        "blocker": {
+          "label": "Wat maakt het moeilijk om te beginnen?",
+          "options": [
+            "Te groot",
+            "Saai",
+            "Weet niet waar te beginnen",
+            "Bang dat het misgaat",
+            "Weinig energie"
+          ]
+        },
+        "step": {
+          "label": "Wat is een eerste stap die twee minuten of minder duurt?",
+          "hint": "Bijvoorbeeld: het document openen, het eerste bord in de gootsteen zetten, één zin schrijven."
+        },
+        "support": {
+          "label": "Wat zou beginnen makkelijker maken?",
+          "options": [
+            "Een timer",
+            "Muziek",
+            "Iemand in de buurt",
+            "Een beloning erna",
+            "Niets extra"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {

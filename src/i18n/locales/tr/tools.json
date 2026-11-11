@@ -91,9 +91,9 @@
             "time": "4 dk"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
-            "time": "3 min"
+            "title": "Bedeni sıfırla",
+            "description": "Sinir sistemini sakinleştirmek için yavaş nefes verme, mırıldanma ve yönelme",
+            "time": "3 dk"
           }
         }
       },
@@ -192,9 +192,9 @@
             "time": "5 dk"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
-            "time": "3 min"
+            "title": "Takılı kalmaktan çıkmak",
+            "description": "Ertelediğin bir işi iki dakikalık bir ilk adıma indir",
+            "time": "3 dk"
           }
         }
       },
@@ -1915,7 +1915,39 @@
         "Uzun bir nefes verişi boyunca alçak, sabit bir ses mırıldan. Göğsünde ve boğazında titreşimi hisset.",
         "Başını yavaşça çevir ve bakışını çevrendeki beş şeyde dinlendir. Şu an burada olduğunu fark et.",
         "Parmaklarını başının arkasında birleştir ve 30 saniye yalnızca gözlerinle bir yana, sonra diğer yana bak."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "Vücudun önce ne kadar gergindi?",
+          "options": [
+            "Çok gergin",
+            "Biraz gergin",
+            "Hafif gergin"
+          ]
+        },
+        "helped": {
+          "label": "Hangi kısım en çok yardımcı oldu?",
+          "options": [
+            "Yavaş nefes vermeler",
+            "Mırıldanma",
+            "Etrafa bakma",
+            "Boyun esnetme",
+            "Henüz bilmiyorum"
+          ]
+        },
+        "after": {
+          "label": "Vücudun şimdi nasıl hissediyor?",
+          "options": [
+            "Daha sakin",
+            "Aşağı yukarı aynı",
+            "Daha gergin"
+          ]
+        },
+        "note": {
+          "label": "Fark ettiğin bir şey var mı?",
+          "hint": "Örneğin: omuzlarım gevşedi, çenem açıldı."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Bir iş başlamak için fazla büyük geldiğinde, ilk adım iki dakika ya da daha az sürene kadar küçült. DEHB, düşük ruh hali ve bunalmışlıkta işe yarar.",
@@ -1924,7 +1956,36 @@
         "Başlamayı neyin zorlaştırdığını fark et.",
         "İki dakika ya da daha kısa süren bir ilk adıma indir.",
         "Sadece o adımı yap. Sonra durmak da sayılır."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "Hangi işte tıkandın?"
+        },
+        "blocker": {
+          "label": "Başlamayı ne zorlaştırıyor?",
+          "options": [
+            "Çok büyük",
+            "Sıkıcı",
+            "Nereden başlayacağımı bilmiyorum",
+            "Kötü gidebileceğinden korkuyorum",
+            "Enerjim az"
+          ]
+        },
+        "step": {
+          "label": "İki dakika ya da daha az süren bir ilk adım ne olabilir?",
+          "hint": "Örneğin: belgeyi açmak, ilk tabağı lavaboya koymak, bir cümle yazmak."
+        },
+        "support": {
+          "label": "Başlamayı ne kolaylaştırırdı?",
+          "options": [
+            "Bir zamanlayıcı",
+            "Müzik",
+            "Yakında biri",
+            "Sonrasında bir ödül",
+            "Fazladan bir şey yok"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {
