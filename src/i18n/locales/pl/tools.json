@@ -91,8 +91,8 @@
             "time": "4 min"
           },
           "vagus-reset": {
-            "title": "Body reset",
-            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "title": "Reset ciała",
+            "description": "Powolne wydechy, nucenie i orientacja, by uspokoić układ nerwowy",
             "time": "3 min"
           }
         }
@@ -192,8 +192,8 @@
             "time": "5 min"
           },
           "task-deescalator": {
-            "title": "Getting unstuck",
-            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "title": "Wyjście z zablokowania",
+            "description": "Zmniejsz zadanie, którego unikasz, do pierwszego kroku na dwie minuty",
             "time": "3 min"
           }
         }
@@ -1915,7 +1915,39 @@
         "Nuć niski, równy dźwięk przez jeden długi wydech. Poczuj wibrację w klatce piersiowej i gardle.",
         "Powoli obróć głowę i zatrzymaj wzrok na pięciu rzeczach wokół. Zauważ, że jesteś tu i teraz.",
         "Spleć palce za głową i patrz w bok samymi oczami przez 30 sekund, potem w drugą stronę."
-      ]
+      ],
+      "fields": {
+        "before": {
+          "label": "Jak napięte było twoje ciało przed tym?",
+          "options": [
+            "Bardzo napięte",
+            "Trochę napięte",
+            "Lekko napięte"
+          ]
+        },
+        "helped": {
+          "label": "Który element pomógł najbardziej?",
+          "options": [
+            "Powolne wydechy",
+            "Nucenie",
+            "Rozglądanie się",
+            "Rozciąganie szyi",
+            "Jeszcze nie wiem"
+          ]
+        },
+        "after": {
+          "label": "Jak czuje się twoje ciało teraz?",
+          "options": [
+            "Spokojniej",
+            "Podobnie jak wcześniej",
+            "Bardziej napięte"
+          ]
+        },
+        "note": {
+          "label": "Co zwróciło twoją uwagę?",
+          "hint": "Na przykład: moje ramiona opadły, szczęka się rozluźniła."
+        }
+      }
     },
     "taskDeescalator": {
       "summary": "Gdy zadanie wydaje się za duże, zmniejszaj je, aż pierwszy krok zajmie najwyżej dwie minuty. Pomaga przy ADHD, obniżonym nastroju i przytłoczeniu.",
@@ -1924,7 +1956,36 @@
         "Zauważ, co utrudnia rozpoczęcie.",
         "Zmniejsz je do pierwszego kroku na najwyżej dwie minuty.",
         "Zrób tylko ten krok. Przerwa po nim też się liczy."
-      ]
+      ],
+      "fields": {
+        "task": {
+          "label": "Jakie zadanie cię blokuje?"
+        },
+        "blocker": {
+          "label": "Co utrudnia rozpoczęcie?",
+          "options": [
+            "Zbyt duże",
+            "Nudne",
+            "Nie wiem, od czego zacząć",
+            "Obawa, że pójdzie źle",
+            "Mało energii"
+          ]
+        },
+        "step": {
+          "label": "Jaki jest pierwszy krok, który zajmie dwie minuty lub mniej?",
+          "hint": "Na przykład: otworzyć dokument, włożyć pierwszy talerz do zlewu, napisać jedno zdanie."
+        },
+        "support": {
+          "label": "Co ułatwiłoby rozpoczęcie?",
+          "options": [
+            "Minutnik",
+            "Muzyka",
+            "Ktoś w pobliżu",
+            "Nagroda potem",
+            "Nic dodatkowego"
+          ]
+        }
+      }
     }
   },
   "toolkitTopics": {
