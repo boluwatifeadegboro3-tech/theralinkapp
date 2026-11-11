@@ -275,7 +275,8 @@
       "viewAllResources": "すべての緊急支援情報を見る",
       "continueAnyway": "それでも Thera との会話を続ける"
     },
-    "startNewChatAriaLabel": "新しいチャットを開始",
-    "openHistoryAriaLabel": "会話履歴を開く"
+    "newChatLabel": "新しいチャット",
+
+    "historyLabel": "履歴"
   }
 }

@@ -275,7 +275,8 @@
       "viewAllResources": "Bekijk Alle Crisishulpbronnen",
       "continueAnyway": "Toch verdergaan met chatten met Thera"
     },
-    "startNewChatAriaLabel": "Nieuwe chat starten",
-    "openHistoryAriaLabel": "Gespreksgeschiedenis openen"
+    "newChatLabel": "Nieuwe chat",
+
+    "historyLabel": "Geschiedenis"
   }
 }

@@ -275,7 +275,8 @@
       "viewAllResources": "Lihat Semua Sumber Daya Krisis",
       "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera"
     },
-    "startNewChatAriaLabel": "Mulai obrolan baru",
-    "openHistoryAriaLabel": "Buka riwayat percakapan"
+    "newChatLabel": "Obrolan baru",
+
+    "historyLabel": "Riwayat"
   }
 }

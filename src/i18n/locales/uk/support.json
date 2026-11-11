@@ -275,7 +275,8 @@
       "viewAllResources": "Переглянути всі кризові ресурси",
       "continueAnyway": "Все одно продовжити спілкування з Thera"
     },
-    "startNewChatAriaLabel": "Почати нову розмову",
-    "openHistoryAriaLabel": "Відкрити історію розмов"
+    "newChatLabel": "Нова розмова",
+
+    "historyLabel": "Історія"
   }
 }
