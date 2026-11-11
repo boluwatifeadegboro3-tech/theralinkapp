@@ -209,6 +209,30 @@ export default function Library() {
             {t('libraryPage.description')}
           </p>
         </div>
+        {featured.length > 0 && (
+          <ul className="grid gap-4 sm:grid-cols-2" aria-label={t('libraryPage.programsTitle')}>
+            {featured.map((tr) => (
+              <li key={tr.id}>
+                <Link
+                  to={`/tracks?trackId=${tr.id}`}
+                  className="group block overflow-hidden rounded-3xl border border-card-border/70 bg-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none"
+                >
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <img src={tr.photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none" />
+                  </div>
+                  <div className="flex items-end justify-between gap-3 p-5">
+                    <div className="min-w-0">
+                      <p className="font-display text-[22px] leading-tight text-foreground">{tr.name}</p>
+                      {tr.description && <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{tr.description}</p>}
+                    </div>
+                    <ArrowRight className="h-5 w-5 shrink-0 text-foreground/70 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
         <button
