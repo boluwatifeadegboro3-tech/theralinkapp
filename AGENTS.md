@@ -17,3 +17,5 @@
 - WCAG 2.2 AA is the formal accessibility target; new interactive components get a jest-axe (`toHaveNoViolations`) regression test rendered in the state where their real content/controls are showing, not just the default render, since the conditional branches are where violations hide.
 - Progress section navigation uses the shared accessible tabs with URL-backed selection; keep panels mounted so changing sections preserves review state.
 - SQL files in supabase/migrations authored outside Lovable are not applied automatically; before relying on one, confirm its functions/tables exist on the live database and apply missing pieces via a Lovable migration.
+- Every Right Now screen uses MomentChrome's single cream frame (its background/darkText props are ignored), so all Moments stay visually consistent with the approved design.
+- The sign-in page opens on a photo screen offering Google, Apple or email; the email form only shows after choosing email (or when a link already carries an email), keeping the first screen simple.
