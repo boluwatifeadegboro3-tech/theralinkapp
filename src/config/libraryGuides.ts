@@ -16,7 +16,10 @@ export type LibraryGuideCategory =
   | 'self-esteem'
   | 'boundaries'
   | 'grief'
-  | 'healthy-habits';
+  | 'healthy-habits'
+  | 'trauma-informed'
+  | 'loneliness'
+  | 'life-transitions';
 
 export interface LibraryGuide {
   id: string;
@@ -32,6 +35,7 @@ export interface LibraryGuide {
 export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
   'anxiety', 'thinking', 'acceptance', 'emotions', 'mood', 'burnout', 'sleep', 'self-compassion',
   'relationships', 'self-esteem', 'boundaries', 'grief', 'healthy-habits',
+  'trauma-informed', 'loneliness', 'life-transitions',
 ];
 
 export const LIBRARY_GUIDES: LibraryGuide[] = [
@@ -216,6 +220,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'The trap of fragile high self-esteem', body: 'Self-esteem that depends on constantly proving yourself, such as through appearance, approval or performance, tends to be unstable and can fuel anxiety when those props wobble. Steadier self-esteem comes from a broader sense of self, not any single area.' },
       { heading: 'Building it with small evidence', body: 'Keep a short record of things you handled reasonably well, however small, and times you acted in line with your own values. Over weeks this becomes real evidence to draw on, which outlasts any single pep talk.' },
     ],
+    tryIt: { label: 'Open the Values Compass', to: '/tools?tool=values-compass' },
     references: [
       'Crocker, J. & Park, L. E. (2004). The costly pursuit of self-esteem. Psychological Bulletin, 130(3), 392 to 414.',
       'Baumeister, R. F. et al. (2003). Does high self-esteem cause better performance, interpersonal success, happiness, or healthier lifestyles? Psychological Science in the Public Interest, 4(1), 1 to 44.',
@@ -276,6 +281,63 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Lally, P. et al. (2010). How are habits formed: modelling habit formation in the real world. European Journal of Social Psychology, 40(6), 998 to 1009.',
       'Gollwitzer, P. M. (1999). Implementation intentions: strong effects of simple plans. American Psychologist, 54(7), 493 to 503.',
       'Gardner, B. (2015). A review and analysis of the use of "habit" in understanding, predicting and influencing health-related behaviour. Health Psychology Review, 9(3), 277 to 295.',
+    ],
+  },
+  {
+    id: 'trauma-informed-support',
+    category: 'trauma-informed',
+    title: 'What trauma-informed support actually means',
+    summary: 'Why safety and choice come first, and how the body can carry old threat long after the danger has passed.',
+    minutes: 6,
+    sections: [
+      { heading: "What 'trauma-informed' means", body: 'A trauma-informed approach starts from the idea that a strong reaction today can be a sensible response to something threatening that happened before, not a sign of being broken. It does not require retelling what happened. The widely used framework names safety, trustworthiness, choice, collaboration and cultural respect as what helps, regardless of the details of any one story.' },
+      { heading: 'The body keeps its own record', body: 'Threat responses are held partly as a body memory, not only as a narrative you can recall on demand. A racing heart, a frozen feeling or sudden anger can be triggered by something that resembles an old threat, even when nothing dangerous is actually happening now. This is a nervous system doing its job a little too well, not a character flaw.' },
+      { heading: 'Grounding comes before the story', body: 'Trauma-informed practice generally works from the body and the present moment inward, rather than starting by reliving what happened. Building a felt sense of safety right now, through breath, orientation to the room or a steady presence, tends to come first; making sense of the past is paced to what a person can tolerate, never forced.' },
+      { heading: 'What this means day to day', body: 'Small amounts of choice and control, over pace, over what is discussed and when, over who is in the room, matter more than they might seem to. A simple, personal "safe place" you can return to in your mind, built in a calm moment, gives you somewhere to go before a wave of reaction takes over.' },
+    ],
+    tryIt: { label: 'Build your safe place', to: '/tools?tool=safe-place' },
+    references: [
+      "Substance Abuse and Mental Health Services Administration (2014). SAMHSA's Concept of Trauma and Guidance for a Trauma-Informed Approach. HHS Publication No. (SMA) 14-4884.",
+      'van der Kolk, B. A. (2014). The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma. Viking.',
+      'Porges, S. W. (2011). The Polyvagal Theory: Neurophysiological Foundations of Emotions, Attachment, Communication, and Self-regulation. W. W. Norton.',
+    ],
+  },
+  {
+    id: 'loneliness-connection',
+    category: 'loneliness',
+    title: 'Loneliness is a signal, not a flaw',
+    summary: 'What loneliness is actually telling you, and why small, low-pressure contact tends to ease it faster than big plans.',
+    minutes: 5,
+    sections: [
+      { heading: 'An old alarm, not a character flaw', body: 'Loneliness research describes it as a biological signal, closer to hunger or thirst than to a personality trait: a gap between the connection you have and the connection you want. It evolved to push social animals back towards the group, which is why it can feel so urgent even when nothing is wrong with you.' },
+      { heading: 'Alone is not the same as lonely', body: 'How connected someone feels tracks the quality of their contact far more closely than the number of people around them. Someone in a crowd can feel deeply lonely, while a single reliable relationship can be enough to feel supported. The goal is not a full social calendar, just a few contacts that feel real.' },
+      { heading: 'The withdrawal trap', body: 'Prolonged loneliness tends to raise alertness to social threat: people start reading neutral faces and comments as more negative than they are. That guardedness is protective in the short term, but it can come across as distant, which makes the next interaction feel less warm, and the loneliness continues.' },
+      { heading: 'Small, repeated, low-stakes contact', body: 'Familiarity tends to build through showing up in the same low-pressure place again and again, such as the same class or the same regular spot, more than through one big effort to make a new best friend. A short, genuine exchange, even just being noticed again, counts as real progress.' },
+    ],
+    tryIt: { label: 'Open the Social Confidence Tracker', to: '/tools?tool=social-confidence' },
+    references: [
+      'Cacioppo, J. T. & Patrick, W. (2008). Loneliness: Human Nature and the Need for Social Connection. W. W. Norton.',
+      'Hawkley, L. C. & Cacioppo, J. T. (2010). Loneliness matters: a theoretical and empirical review of consequences and mechanisms. Annals of Behavioral Medicine, 40(2), 218 to 227.',
+      'Holt-Lunstad, J., Smith, T. B., Baker, M., Harris, T. & Stephenson, D. (2015). Loneliness and social isolation as risk factors for mortality: a meta-analytic review. Perspectives on Psychological Science, 10(2), 227 to 237.',
+    ],
+  },
+  {
+    id: 'life-transitions',
+    category: 'life-transitions',
+    title: "Why transitions feel destabilising even when they're good",
+    summary: 'What is actually happening during a big change, and why the messy middle is not a sign something has gone wrong.',
+    minutes: 5,
+    sections: [
+      { heading: 'Change ends something before it begins something', body: 'A well-known model of transitions describes every change, wanted or not, as starting with an ending: the old routine, role or identity has to loosen before a new one can take hold. This is why even a change you chose, a new job, a move, a relationship starting or ending, can carry a real sense of loss alongside anything good about it.' },
+      { heading: 'The neutral zone', body: 'Between the old and the new sits what is sometimes called the neutral zone: a stretch where the old way does not quite work any more and the new way does not feel solid yet. Feeling unmoored, unproductive or unlike yourself here is a normal part of reorientation, not evidence that the change was a mistake.' },
+      { heading: 'Readiness moves, it does not just arrive', body: 'Research on how people actually change describes readiness as something that fluctuates rather than a single switch flipped once. Going back to an earlier stage, feeling ready one day and unsure the next, is a typical part of the process, not a failure to commit.' },
+      { heading: 'Anchor what stays the same', body: 'During a big change, keeping one or two small routines fixed, a regular meal time, a short walk, a weekly call, gives you something steady to stand on while everything else resettles. Naming where you are in the process can also make the disorientation feel more like a stage to move through than a problem to fix.' },
+    ],
+    tryIt: { label: 'Open the Change Readiness worksheet', to: '/tools?tool=change-readiness' },
+    references: [
+      "Bridges, W. (2004). Transitions: Making Sense of Life's Changes (2nd ed.). Da Capo Press.",
+      'Prochaska, J. O. & DiClemente, C. C. (1983). Stages and processes of self-change of smoking: toward an integrative model of change. Journal of Consulting and Clinical Psychology, 51(3), 390 to 395.',
+      'Schlossberg, N. K. (1981). A model for analyzing human adaptation to transition. The Counseling Psychologist, 9(2), 2 to 18.',
     ],
   },
 ];
