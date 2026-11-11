@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Plus, Trash2, Zap } from 'lucide-react';
 import * as SliderPrimitive from '@radix-ui/react-slider';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -212,10 +213,8 @@ export function TriggerTracker() {
         <div className="space-y-2">
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('triggerTracker.recentTriggersHeading')}</p>
           {entries.map((entry) => (
-            <div
-              key={entry.id}
-              className="bg-card border border-border rounded-xl px-4 py-3 flex items-start gap-3"
-            >
+            <Card key={entry.id}>
+            <CardContent className="px-4 py-3 flex items-start gap-3">
               <div className="mt-0.5">
                 <Zap className={`h-4 w-4 ${entry.intensity >= 7 ? 'text-red-500' : entry.intensity >= 4 ? 'text-yellow-500' : 'text-green-500'}`} />
               </div>
@@ -244,7 +243,8 @@ export function TriggerTracker() {
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </div>
-            </div>
+            </CardContent>
+            </Card>
           ))}
         </div>
       )}

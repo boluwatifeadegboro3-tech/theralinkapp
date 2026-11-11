@@ -6,6 +6,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { Button } from '@/components/ui/button';
 
 interface FeatureInfoProps {
   info: string;
@@ -18,13 +19,15 @@ export const FeatureInfo = React.forwardRef<HTMLButtonElement, FeatureInfoProps>
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button
+        <Button
           type="button"
-          className={`inline-flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors ${className}`}
+          variant="ghost"
+          size="icon"
+          className={`h-6 w-6 text-muted-foreground hover:text-foreground ${className}`}
           aria-label={t('aria.featureInfo')}
         >
           <HelpCircle className="h-3.5 w-3.5" />
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent 
         side="top" 
