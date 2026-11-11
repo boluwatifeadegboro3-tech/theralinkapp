@@ -68,7 +68,8 @@
     "untitledEntry": "Untitled entry",
     "putDownWellDone": "✨ Put down. Well done.",
     "niceStart": "✨ Nice start.",
-    "couldNotSave": "Could not save"
+    "couldNotSave": "Could not save",
+    "preferGuidedReflection": "Prefer two guided questions instead?"
   },
   "journalEntryPage": {
     "backToHistory": "History",

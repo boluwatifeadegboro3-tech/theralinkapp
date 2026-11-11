@@ -1663,7 +1663,8 @@
     "untitledEntry": "مدخل بلا عنوان",
     "putDownWellDone": "✨ لقد وضعته جانباً. أحسنت.",
     "niceStart": "✨ بداية جميلة.",
-    "couldNotSave": "تعذّر الحفظ"
+    "couldNotSave": "تعذّر الحفظ",
+    "preferGuidedReflection": "تفضّل سؤالين موجَّهين بدلاً من ذلك؟"
   },
   "journalEntryPage": {
     "backToHistory": "السجل",

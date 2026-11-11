@@ -1673,7 +1673,8 @@
     "untitledEntry": "Запис без назви",
     "putDownWellDone": "✨ Записано. Молодці.",
     "niceStart": "✨ Гарний початок.",
-    "couldNotSave": "Не вдалося зберегти"
+    "couldNotSave": "Не вдалося зберегти",
+    "preferGuidedReflection": "Бажаєш натомість два скеровані запитання?"
   },
   "journalEntryPage": {
     "backToHistory": "Історія",

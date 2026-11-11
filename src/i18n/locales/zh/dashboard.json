@@ -1664,7 +1664,8 @@
     "untitledEntry": "无标题条目",
     "putDownWellDone": "✨ 已放下心事，做得好。",
     "niceStart": "✨ 好的开始。",
-    "couldNotSave": "保存失败"
+    "couldNotSave": "保存失败",
+    "preferGuidedReflection": "想试试两个引导式问题吗？"
   },
   "journalEntryPage": {
     "backToHistory": "历史记录",

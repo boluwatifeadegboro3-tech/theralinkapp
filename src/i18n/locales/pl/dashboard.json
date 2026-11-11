@@ -1673,7 +1673,8 @@
     "untitledEntry": "Wpis bez tytułu",
     "putDownWellDone": "✨ Zapisane. Dobra robota.",
     "niceStart": "✨ Dobry początek.",
-    "couldNotSave": "Nie udało się zapisać"
+    "couldNotSave": "Nie udało się zapisać",
+    "preferGuidedReflection": "Wolisz dwa prowadzone pytania?"
   },
   "journalEntryPage": {
     "backToHistory": "Historia",

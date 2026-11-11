@@ -1664,7 +1664,8 @@
     "untitledEntry": "無題のエントリー",
     "putDownWellDone": "✨ 書き留めました。よくできました。",
     "niceStart": "✨ 良いスタートです。",
-    "couldNotSave": "保存できませんでした"
+    "couldNotSave": "保存できませんでした",
+    "preferGuidedReflection": "代わりに2つのガイド付き質問はいかがですか？"
   },
   "journalEntryPage": {
     "backToHistory": "履歴",

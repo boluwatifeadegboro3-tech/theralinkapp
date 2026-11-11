@@ -1664,7 +1664,8 @@
     "untitledEntry": "Eintrag ohne Titel",
     "putDownWellDone": "✨ Abgelegt. Gut gemacht.",
     "niceStart": "✨ Guter Anfang.",
-    "couldNotSave": "Konnte nicht gespeichert werden"
+    "couldNotSave": "Konnte nicht gespeichert werden",
+    "preferGuidedReflection": "Lieber zwei geführte Fragen?"
   },
   "journalEntryPage": {
     "backToHistory": "Verlauf",

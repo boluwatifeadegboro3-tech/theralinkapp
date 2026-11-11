@@ -1663,7 +1663,8 @@
     "untitledEntry": "Item zonder titel",
     "putDownWellDone": "✨ Neergelegd. Goed gedaan.",
     "niceStart": "✨ Mooi begin.",
-    "couldNotSave": "Kon niet worden opgeslagen"
+    "couldNotSave": "Kon niet worden opgeslagen",
+    "preferGuidedReflection": "Liever twee begeleide vragen?"
   },
   "journalEntryPage": {
     "backToHistory": "Geschiedenis",

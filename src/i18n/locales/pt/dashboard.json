@@ -1664,7 +1664,8 @@
     "untitledEntry": "Entrada sem título",
     "putDownWellDone": "✨ Você colocou para fora. Muito bem.",
     "niceStart": "✨ Bom começo.",
-    "couldNotSave": "Não foi possível salvar"
+    "couldNotSave": "Não foi possível salvar",
+    "preferGuidedReflection": "Prefere duas perguntas guiadas?"
   },
   "journalEntryPage": {
     "backToHistory": "Histórico",
