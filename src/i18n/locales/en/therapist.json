@@ -185,6 +185,7 @@
     "filterUp": "Trending up",
     "filterDown": "Trending down",
     "filterStable": "Stable",
+    "filterLowEngagement": "Low engagement",
     "filtered": "Filtered",
     "noSearchResults": "No clients match your search or filter.",
     "noClientsHint": "Invite your first client to get started with the therapist portal.",
@@ -913,7 +914,8 @@
     "active": "Active",
     "improving": "Improving",
     "atRisk": "At Risk",
-    "disengaged": "Disengaged"
+    "disengaged": "Disengaged",
+    "viewDisengagedAria": "View {{count}} disengaged clients"
   },
   "clientNudgeCard": {
     "title": "Send a nudge",
@@ -1847,8 +1849,6 @@
     "connect": "Connect",
     "zoom": "Zoom",
     "generateMeetingLinks": "Generate meeting links for video sessions.",
-    "stripe": "Stripe",
-    "stripeDesc": "Billing for your Theralink subscription.",
     "connected": "Connected",
     "loadingConnectionStatus": "Loading connection status…"
   },

@@ -1892,8 +1892,6 @@
     "connect": "Підключити",
     "zoom": "Zoom",
     "generateMeetingLinks": "Створюйте посилання для відеосесій.",
-    "stripe": "Stripe",
-    "stripeDesc": "Оплата вашої підписки Theralink.",
     "connected": "Підключено",
     "loadingConnectionStatus": "Завантаження статусу підключення…"
   },

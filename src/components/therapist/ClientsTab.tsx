@@ -1,7 +1,7 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, ChevronDown } from 'lucide-react';
+import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, UserX, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,7 +16,7 @@ import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 import { riseIn } from '@/lib/motion';
 import type { Client } from './types';
 
-type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
+export type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable' | 'low-engagement';
 
 interface ClientsTabProps {
   activeClients: Client[];
@@ -33,6 +33,12 @@ interface ClientsTabProps {
   onRefresh?: () => void;
   // Session prep now lives in the Workspace view, not inline here.
   onOpenPrepInWorkspace: (clientId: string) => void;
+  // One-shot: a mood/engagement filter to land on (e.g. from CaseloadHealth's
+  // disengaged segment on Insights), applied once and then consumed —
+  // mirrors the workspaceInitialTab/onInitialTabConsumed pattern used for
+  // Workspace deep-links elsewhere in the console.
+  initialMoodFilter?: MoodFilter | null;
+  onInitialMoodFilterConsumed?: () => void;
 }
 
 export function ClientsTab({
@@ -49,6 +55,8 @@ export function ClientsTab({
   onRefresh,
 
   onOpenPrepInWorkspace,
+  initialMoodFilter,
+  onInitialMoodFilterConsumed,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
@@ -56,6 +64,15 @@ export function ClientsTab({
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
+
+  useEffect(() => {
+    if (initialMoodFilter) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing the active filter from a one-shot prop handed down from Therapist.tsx (CaseloadHealth's disengaged click), paired with the consumed-callback below; not computable during render
+      setMoodFilter(initialMoodFilter);
+      onInitialMoodFilterConsumed?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot consume on arrival, same pattern as workspaceInitialTab; must not re-fire on onInitialMoodFilterConsumed identity changes
+  }, [initialMoodFilter]);
 
   const handlePrepClick = (client: Client) => {
     onOpenPrepInWorkspace(client.client_user_id);
@@ -74,6 +91,7 @@ export function ClientsTab({
         moodFilter === 'risk' ? !!c.hasRiskFlag :
         moodFilter === 'up' ? c.moodTrend === 'up' :
         moodFilter === 'down' ? c.moodTrend === 'down' :
+        moodFilter === 'low-engagement' ? c.engagementLevel === 'low' :
         c.moodTrend === 'stable';
       return matchesSearch && matchesMood;
     });
@@ -88,6 +106,7 @@ export function ClientsTab({
     { key: 'up', label: t('clients.filterUp'), icon: <TrendingUp className="h-3 w-3" /> },
     { key: 'down', label: t('clients.filterDown'), icon: <TrendingDown className="h-3 w-3" /> },
     { key: 'stable', label: t('clients.filterStable'), icon: <Minus className="h-3 w-3" /> },
+    { key: 'low-engagement', label: t('clients.filterLowEngagement'), icon: <UserX className="h-3 w-3" /> },
   ];
 
   // Pending invitations/direct-invites strip — shown regardless of whether
@@ -216,6 +235,7 @@ export function ClientsTab({
                       ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
                         : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
                         : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
+                        : f.key === 'low-engagement' ? activeClients.filter(c => c.engagementLevel === 'low').length
                         : activeClients.filter(c => c.moodTrend === 'stable').length})
                     </span>
                   )}

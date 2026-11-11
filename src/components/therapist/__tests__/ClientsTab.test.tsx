@@ -78,4 +78,45 @@ describe("ClientsTab", () => {
     );
     expect(screen.getByText("Needs attention")).toBeInTheDocument();
   });
+
+  it("offers a low-engagement filter chip and filters the list by it", () => {
+    const mixedClients: Client[] = [
+      ...activeClients,
+      {
+        id: "4", client_user_id: "u4", status: "active", therapistClientId: "tc4",
+        connected_at: "2024-01-01", invited_at: "2024-01-01",
+        profile: { nickname: "Quiet Client" }, hasRiskFlag: false, engagementLevel: "low",
+      },
+    ];
+    renderWithRouter(
+      <ClientsTab {...defaultProps} activeClients={mixedClients} pendingClients={[]} />
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Low engagement/i }));
+    expect(screen.getByText("Quiet Client")).toBeInTheDocument();
+    expect(screen.queryByText("John Doe")).not.toBeInTheDocument();
+  });
+
+  it("applies and consumes a one-shot initialMoodFilter prop (CaseloadHealth deep-link)", () => {
+    const mixedClients: Client[] = [
+      ...activeClients,
+      {
+        id: "4", client_user_id: "u4", status: "active", therapistClientId: "tc4",
+        connected_at: "2024-01-01", invited_at: "2024-01-01",
+        profile: { nickname: "Quiet Client" }, hasRiskFlag: false, engagementLevel: "low",
+      },
+    ];
+    const onInitialMoodFilterConsumed = vi.fn();
+    renderWithRouter(
+      <ClientsTab
+        {...defaultProps}
+        activeClients={mixedClients}
+        pendingClients={[]}
+        initialMoodFilter="low-engagement"
+        onInitialMoodFilterConsumed={onInitialMoodFilterConsumed}
+      />
+    );
+    expect(screen.getByText("Quiet Client")).toBeInTheDocument();
+    expect(screen.queryByText("John Doe")).not.toBeInTheDocument();
+    expect(onInitialMoodFilterConsumed).toHaveBeenCalledTimes(1);
+  });
 });

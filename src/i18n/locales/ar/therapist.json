@@ -1834,8 +1834,6 @@
     "connect": "اتصال",
     "zoom": "Zoom",
     "generateMeetingLinks": "إنشاء روابط اجتماعات للجلسات المرئية.",
-    "stripe": "Stripe",
-    "stripeDesc": "فوترة اشتراكك في ثيرالينك.",
     "connected": "متصل",
     "loadingConnectionStatus": "جارٍ تحميل حالة الاتصال…"
   },

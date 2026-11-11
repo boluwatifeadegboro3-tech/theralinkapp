@@ -1,8 +1,7 @@
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Plug, Calendar, Video, CreditCard } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { Plug, Calendar, Video } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useAuth } from '@/lib/auth'
@@ -120,17 +119,13 @@ export function TherapistIntegrationsCard() {
           )}
         </div>
 
-        {/* Stripe */}
-        <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-muted/30">
-          <div className="flex items-start gap-3">
-            <CreditCard className="h-4 w-4 text-primary mt-0.5" />
-            <div>
-              <p className="text-sm font-medium text-foreground">{t('therapistIntegrationsCard.stripe')}</p>
-              <p className="text-xs text-muted-foreground">{t('therapistIntegrationsCard.stripeDesc')}</p>
-            </div>
-          </div>
-          <Badge variant="default" className="shrink-0">{t('therapistIntegrationsCard.connected')}</Badge>
-        </div>
+        {/* Stripe/payouts intentionally omitted: there's no real
+            therapist-side payment integration behind it yet (no
+            stripe_connect/payout infrastructure in supabase/functions), and
+            this card previously showed a static "Connected" badge with
+            nothing real behind it. Re-add this row once a genuine
+            connect/disconnect flow backed by real connection state exists,
+            following the Google Calendar/Zoom pattern above. */}
       </div>
       {loading && <p className="text-xs text-muted-foreground">{t('therapistIntegrationsCard.loadingConnectionStatus')}</p>}
     </CardContent>

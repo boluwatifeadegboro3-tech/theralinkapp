@@ -4,13 +4,14 @@ import type { TFunction } from 'i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { AlertTriangle, Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle } from 'lucide-react';
+import { Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 import type { Client, Assignment } from '../types';
 import { CredentialReverificationBanner } from '../CredentialReverificationBanner';
+import { ClientTriageList } from '../ClientTriageList';
 import { therapistFullName } from '@/lib/therapistName';
 import { Link } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
@@ -25,6 +26,7 @@ interface HomeViewProps {
   onJumpToInsights?: () => void;
   onOpenWorkspace?: () => void;
   onRemoveDemoClients?: () => void | Promise<void>;
+  onChat?: (info: { therapistClientId: string; name: string }) => void;
 }
 
 interface SessionRow {
@@ -55,6 +57,7 @@ export function HomeView({
   onJumpToInsights,
   onOpenWorkspace,
   onRemoveDemoClients,
+  onChat,
 }: HomeViewProps) {
   const { t } = useTranslation('therapist');
   const { user, profile } = useAuth();
@@ -176,10 +179,11 @@ export function HomeView({
     return () => { cancelled = true; };
   }, [user, activeClients]);
 
-  const alerts = useMemo(
-    () => activeClients.filter((c) => c.hasRiskFlag || c.moodTrend === 'down'),
-    [activeClients]
-  );
+  // The narrower risk-flag/mood-down "needs attention" memo that used to live
+  // here is superseded by ClientTriageList below, which covers that same
+  // signal plus "no check-in in 7+ days", "never checked in" and low
+  // engagement — a strict superset, so it's rendered in this section's place
+  // instead of keeping two overlapping widgets.
 
   // fetchData() already computes unreadMessages per client — it just never
   // reached the dashboard, so a therapist had no way to see they had
@@ -543,41 +547,17 @@ export function HomeView({
         </section>
       )}
 
-      {/* Alerts — needs attention */}
-      {alerts.length > 0 && (
-        <section>
-          <p className="eyebrow mb-3 inline-flex items-center gap-1.5" style={{ color: 'hsl(var(--secondary))' }}>
-            <AlertTriangle className="h-3.5 w-3.5" />
-            {t('homeView.needsAttention')}
-          </p>
-          <div className="space-y-2.5">
-            {alerts.slice(0, 5).map((c) => (
-              <div
-                key={c.id}
-                className="rounded-[18px] p-4 flex items-center gap-3 border bg-destructive/5 border-destructive/20"
-              >
-                <div className="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
-                  <AlertTriangle className="h-4 w-4" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-foreground truncate">
-                    {c.profile.nickname || defaultClientName}
-                  </p>
-                  <p className="text-xs text-secondary/90 mt-0.5">
-                    {c.hasRiskFlag ? t('homeView.riskFlagActive') : t('homeView.moodTrendingDown')}
-                  </p>
-                </div>
-                <button
-                  onClick={() => onSelectClient(c)}
-                  className="px-3 h-8 rounded-full bg-secondary text-secondary-foreground text-xs font-medium hover:bg-secondary/90 transition-colors shrink-0"
-                >
-                  {t('homeView.reachOut')}
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Needs attention — clients gone quiet: risk flags, mood drop, no
+          check-in in 7+ days, never checked in, and low engagement, sorted
+          by severity. */}
+      <ClientTriageList
+        clients={activeClients}
+        onSelectClient={onSelectClient}
+        onChat={onChat ? (client) => onChat({
+          therapistClientId: client.therapistClientId || client.id,
+          name: client.profile.nickname || defaultClientName,
+        }) : undefined}
+      />
 
       {/* Quick note */}
       <section

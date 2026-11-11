@@ -1834,8 +1834,6 @@
     "connect": "接続する",
     "zoom": "Zoom",
     "generateMeetingLinks": "ビデオセッション用のミーティングリンクを生成します。",
-    "stripe": "Stripe",
-    "stripeDesc": "Theralinkサブスクリプションの請求に使用します。",
     "connected": "接続済み",
     "loadingConnectionStatus": "接続状況を読み込んでいます…"
   },
