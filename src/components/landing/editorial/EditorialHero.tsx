@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { HeroPreviewCards } from './HeroPreviewCards';
 import { tapStyle, tapScaleClass } from '../microInteractions';
 import { loadGsap, prefersReducedMotion } from '../gsapClient';
+import forestImage from '@/assets/landing-forest.webp';
 
 type Audience = 'therapist' | 'client';
 
@@ -64,10 +65,29 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
       <div
         ref={bgRef}
         aria-hidden="true"
-        className="absolute inset-0 -z-10"
+        className="absolute inset-y-[-24px] right-0 -z-10 hidden lg:block w-[58%]"
+        style={{
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 38%)',
+          maskImage: 'linear-gradient(to right, transparent 0%, #000 38%)',
+        }}
+      >
+        <img
+          src={forestImage}
+          alt=""
+          width={1280}
+          height={1024}
+          loading="eager"
+          decoding="async"
+          className="h-full w-full object-cover opacity-90"
+        />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--ll-cream) 0%, transparent 22%)' }} />
+      </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20"
         style={{
           background:
-            'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
+            'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%)',
         }}
       />
       <div className="w-full max-w-[1200px] mx-auto lg:flex lg:items-center lg:justify-between lg:gap-8 xl:gap-16">
@@ -171,7 +191,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
-            <Button asChild className={`mb-1 h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all bg-foreground text-background hover:bg-foreground/90 ${tapScaleClass}`} style={tapStyle}>
+            <Button asChild className={`mb-1 h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all bg-forest text-forest-foreground hover:bg-forest/90 shadow-[0_8px_24px_-10px_hsl(var(--forest)/0.6)] ${tapScaleClass}`} style={tapStyle}>
               <Link
                 to="/auth?mode=signup"
                 onClick={() => {

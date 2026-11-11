@@ -32,14 +32,14 @@ export function ClientSidebar() {
 
   return (
     <aside
-      className="hidden lg:flex w-[220px] shrink-0 flex-col gap-6 border-r border-card-border bg-background/40 px-4 py-6 sticky top-0 self-start h-[100dvh] overflow-y-auto"
+      className="hidden lg:flex w-[220px] shrink-0 flex-col gap-6 border-r border-sidebar-border bg-sidebar text-sidebar-foreground px-4 py-6 sticky top-0 self-start h-[100dvh] overflow-y-auto"
       aria-label={t('aria.mainNavigation')}
     >
       <NavLink
         to="/dashboard"
-        className="px-2 font-display font-light text-xl tracking-tight text-foreground"
+        className="px-2 font-display text-2xl tracking-tight text-sidebar-primary"
       >
-        Thera<span className="text-primary">link</span>
+        Theralink
       </NavLink>
 
       <nav className="flex flex-col gap-0.5">
@@ -53,8 +53,8 @@ export function ClientSidebar() {
               cn(
                 'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors',
                 isActive
-                  ? 'bg-primary/10 text-primary font-medium'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                  : 'text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
               )
             }
           >
@@ -65,7 +65,7 @@ export function ClientSidebar() {
       </nav>
 
       <div>
-        <p className="px-3 mb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground/70">
+        <p className="px-3 mb-1.5 text-[10px] uppercase tracking-wider text-sidebar-foreground/60">
           Quick access
         </p>
         <nav className="flex flex-col gap-0.5">
@@ -78,8 +78,8 @@ export function ClientSidebar() {
                 cn(
                   'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors',
                   isActive
-                    ? 'bg-primary/10 text-primary font-medium'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                    : 'text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground'
                 )
               }
             >
@@ -93,7 +93,7 @@ export function ClientSidebar() {
       <NavLink
         to="/get-help"
         data-tour="nav-get-help"
-        className="mt-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-destructive hover:bg-destructive/10 transition-colors"
+        className="mt-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-sidebar-primary bg-sidebar-accent/70 hover:bg-sidebar-accent transition-colors"
       >
         <AlertTriangle className="h-5 w-5 shrink-0" strokeWidth={1.6} />
         <span>Not okay right now?</span>
@@ -102,7 +102,7 @@ export function ClientSidebar() {
       {(userRole === 'therapist' || userRole === 'admin') && (
         <NavLink
           to="/therapist"
-          className="px-3 py-2 rounded-lg text-xs text-muted-foreground hover:text-foreground border border-card-border text-center"
+          className="px-3 py-2 rounded-lg text-xs text-sidebar-foreground/80 hover:text-sidebar-accent-foreground border border-sidebar-border text-center"
         >
           Therapist console →
         </NavLink>

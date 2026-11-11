@@ -23,6 +23,7 @@ import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { momentReturnRoute, withMomentReturn } from '@/lib/momentContinuity';
+import { parseToolChip, resolveToolkitToolRoute } from '@/lib/toolkitTools';
 
 const CRISIS_KEYWORDS = [
   'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
@@ -161,6 +162,24 @@ export function SupportChatContainer() {
   };
 
   const handleChipClick = (chip: string) => {
+    // A chip Thera generated as a Toolkit deep link carries a trailing
+    // "::tool:<id>" marker (see support-chat/index.ts's "## Suggestion
+    // chips" prompt). Anything without the marker — including every chip
+    // already sitting in existing conversation history — falls straight
+    // through to the unchanged handling below.
+    const { label, toolId } = parseToolChip(chip);
+    if (toolId) {
+      const route = resolveToolkitToolRoute(toolId);
+      if (route) {
+        navigate(route);
+      } else {
+        // The id doesn't resolve to a real Toolkit exercise (e.g. Thera
+        // hallucinated or misspelled one) — never follow it as a link;
+        // fall back to sending the clean label as a normal reply instead.
+        void doSend(label);
+      }
+      return;
+    }
     const c = chip.toLowerCase();
     if (c.includes('get help') || c.includes('crisis')) {
       navigate('/get-help');

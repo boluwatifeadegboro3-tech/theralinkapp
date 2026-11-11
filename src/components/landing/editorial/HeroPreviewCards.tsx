@@ -69,9 +69,10 @@ export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' 
       <div
         className="rounded-[22px] overflow-hidden"
         style={{
-          background: 'hsl(var(--surface-warm))',
-          border: '1px solid hsl(var(--border))',
-          boxShadow: '0 12px 40px rgba(0,0,0,0.08)',
+          background: 'color-mix(in srgb, hsl(var(--surface-warm)) 82%, transparent)',
+          border: '1px solid color-mix(in srgb, hsl(var(--border)) 70%, transparent)',
+          boxShadow: '0 30px 60px -20px rgba(20,45,35,0.35), 0 0 0 6px color-mix(in srgb, hsl(var(--surface-warm)) 35%, transparent)',
+          backdropFilter: 'blur(12px)',
         }}
       >
         <img
