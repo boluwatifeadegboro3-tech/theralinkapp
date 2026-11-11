@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Ваши ответы на данный момент не будут сохранены.",
     "cancelConfirmDiscard": "Остановить и отменить",
     "cancelConfirmKeepGoing": "Продолжить",
-    "cancelConfirmTitle": "Остановить эту оценку?"
+    "cancelConfirmTitle": "Остановить эту оценку?",
+    "eyebrow": "Проверка"
   },
   "trend": {
     "trendTitle": "Динамика {{name}}",

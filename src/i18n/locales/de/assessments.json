@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Ihre bisherigen Antworten werden nicht gespeichert.",
     "cancelConfirmDiscard": "Abbrechen und verwerfen",
     "cancelConfirmKeepGoing": "Weitermachen",
-    "cancelConfirmTitle": "Diese Einschätzung abbrechen?"
+    "cancelConfirmTitle": "Diese Einschätzung abbrechen?",
+    "eyebrow": "Check-up"
   },
   "trend": {
     "trendTitle": "{{name}}-Trend",

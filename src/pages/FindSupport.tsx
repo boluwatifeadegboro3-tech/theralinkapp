@@ -273,19 +273,19 @@ export default function FindSupport() {
     <div
       className="min-h-screen"
       style={{
-        background: SAGE_PALE,
+        background: 'hsl(var(--background))',
         color: INK,
         fontFamily: "var(--font-sans)",
       }}
     >
       {/* Header */}
-      <header className="border-b" style={{ borderColor: `${SAGE}66`, background: CREAM }}>
+      <header style={{ background: 'hsl(var(--background))' }}>
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <TheralinkLogo size="lg" />
             <span
-              className="text-lg font-semibold"
-              style={{ color: FOREST_DEEP, letterSpacing: '0.02em' }}
+              className="font-display text-2xl tracking-tight"
+              style={{ color: FOREST_DEEP }}
             >
               Theralink
             </span>
@@ -298,28 +298,27 @@ export default function FindSupport() {
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-12">
         {/* 1. Hero */}
-        <section className="mb-16 text-center max-w-3xl mx-auto">
+        <section className="mb-12 max-w-3xl">
           <h1
-            className="leading-[1.05] mb-6"
+            className="leading-[1.05] mb-4 tracking-tight"
             style={{
               fontFamily: "var(--font-display)",
               color: FOREST_DEEP,
-              fontSize: 'clamp(36px, 6vw, 48px)',
+              fontSize: 'clamp(40px, 6vw, 60px)',
             }}
           >
-            {t('findSupportPage.heroTitlePrefix')} <em style={{ fontStyle: 'italic' }}>{t('findSupportPage.heroTitleEmphasis')}</em>
+            {t('findSupportPage.heroTitlePrefix')} {t('findSupportPage.heroTitleEmphasis')}
           </h1>
           <p
-            className="mb-6 italic"
+            className="mb-5"
             style={{
-              fontFamily: "var(--font-display)",
               color: INK_SOFT,
-              fontSize: 'clamp(18px, 2.4vw, 22px)',
+              fontSize: 'clamp(17px, 2.2vw, 20px)',
             }}
           >
             {t('findSupportPage.heroSubtitle')}
           </p>
-          <p className="text-[15px] leading-relaxed max-w-2xl mx-auto" style={{ color: INK }}>
+          <p className="text-[15px] leading-relaxed max-w-2xl" style={{ color: INK_SOFT }}>
             {t('findSupportPage.heroBody')}
           </p>
         </section>
@@ -327,7 +326,7 @@ export default function FindSupport() {
         {/* 2. Therapists on Theralink */}
         <section className="mb-20">
           <h2
-            className="text-center mb-8"
+            className="mb-6"
             style={{
               fontFamily: "var(--font-display)",
               color: FOREST_DEEP,
@@ -367,7 +366,7 @@ export default function FindSupport() {
         <section
           className="rounded-2xl p-6 md:p-8 mb-12"
           style={{
-            background: '#eef2ed',
+            background: SAGE_PALE,
             border: `1px solid ${SAGE}aa`,
           }}
         >

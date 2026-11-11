@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "คำตอบที่คุณกรอกไว้จะไม่ถูกบันทึก",
     "cancelConfirmDiscard": "หยุดและยกเลิก",
     "cancelConfirmKeepGoing": "ทำต่อ",
-    "cancelConfirmTitle": "หยุดการประเมินนี้หรือไม่?"
+    "cancelConfirmTitle": "หยุดการประเมินนี้หรือไม่?",
+    "eyebrow": "การตรวจเช็ก"
   },
   "trend": {
     "trendTitle": "แนวโน้ม {{name}}",

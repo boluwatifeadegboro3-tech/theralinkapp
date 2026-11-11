@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Твої відповіді дотепер не будуть збережені.",
     "cancelConfirmDiscard": "Зупинити й відхилити",
     "cancelConfirmKeepGoing": "Продовжити",
-    "cancelConfirmTitle": "Зупинити цю оцінку?"
+    "cancelConfirmTitle": "Зупинити цю оцінку?",
+    "eyebrow": "Перевірка"
   },
   "trend": {
     "trendTitle": "Динаміка {{name}}",

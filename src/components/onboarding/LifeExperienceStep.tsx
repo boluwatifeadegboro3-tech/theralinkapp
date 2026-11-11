@@ -48,7 +48,7 @@ export function LifeExperienceStep({ value, onChange, details = {}, onDetailsCha
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+        <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
           {t('onboarding.lifeExperience.headingLead')}{' '}
           <em className="text-gold not-italic italic">{t('onboarding.lifeExperience.headingEmphasis')}</em>
         </h2>
@@ -97,16 +97,16 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
     setCustom('');
   };
   return (
-    <div className="rounded-xl border border-card-border bg-card px-3">
+    <div className="rounded-2xl border border-card-border/70 bg-card px-4">
       <button
         type="button"
         onClick={onToggleOpen}
-        className="flex w-full items-center justify-between gap-3 py-3 text-left"
+        className="flex w-full items-center justify-between gap-3 py-4 text-left"
         aria-expanded={open}
       >
         <span>
-          <span className="block text-sm font-medium text-foreground">{getGroupTitle(t, group.id)}</span>
-          <span className="block text-[11px] text-muted-foreground">{getGroupSubtitle(t, group.id)}</span>
+          <span className="block text-[15px] font-medium text-foreground">{getGroupTitle(t, group.id)}</span>
+          <span className="block text-[12.5px] text-muted-foreground">{getGroupSubtitle(t, group.id)}</span>
         </span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
@@ -120,13 +120,13 @@ function GroupBlock({ group, byGroup, toggle, open, onToggleOpen, details, onDet
               type="button"
               onClick={() => toggle(group.id, item.id)}
               className={cn(
-                'w-full flex items-center gap-1.5 text-left px-3.5 py-2 rounded-xl border text-xs font-medium font-sans transition-colors',
+                'w-full flex items-center gap-2 text-left px-4 py-3 rounded-xl border text-sm font-medium font-sans transition-colors',
                 active
-                  ? 'border-primary bg-primary/10 text-foreground'
-                  : 'border-card-border bg-card text-foreground hover:border-primary/40',
+                  ? 'border-forest bg-forest text-forest-foreground'
+                  : 'border-card-border bg-muted/40 text-foreground hover:border-forest/40',
               )}
             >
-              {active && <Check className="h-3 w-3 shrink-0 text-primary" />}
+              {active && <Check className="h-3.5 w-3.5 shrink-0" />}
               {getItemLabel(t, group.id, item.id)}
             </button>
           );

@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "Le risposte date finora non verranno salvate.",
     "cancelConfirmDiscard": "Interrompi e scarta",
     "cancelConfirmKeepGoing": "Continua",
-    "cancelConfirmTitle": "Interrompere questa valutazione?"
+    "cancelConfirmTitle": "Interrompere questa valutazione?",
+    "eyebrow": "Controllo"
   },
   "trend": {
     "trendTitle": "Andamento {{name}}",

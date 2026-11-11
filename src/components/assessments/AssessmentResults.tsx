@@ -138,26 +138,22 @@ export function AssessmentResults({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="flex items-center gap-2 text-base font-bold">
-              {t('results.resultsTitle', { name: info.name })}
-              <Badge className={getSeverityBgColor(assessment.severity, isWho5)}>
-                {getSeverityLabel(t, assessment.severity, isWho5)}
-              </Badge>
-            </CardTitle>
-            <CardDescription>
-              {t('results.completed', { date: format(new Date(assessment.created_at), 'MMMM d, yyyy') })}
-            </CardDescription>
-          </div>
-          {onRetake && (
-            <Button variant="outline" size="sm" onClick={onRetake}>
-              {t('results.retake')}
-            </Button>
-          )}
-        </div>
+    <Card className="rounded-3xl border-card-border/70 shadow-none">
+      <CardHeader className="items-center pt-8 text-center">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          {t('results.resultsTitle', { name: info.name })}
+        </p>
+        <CardTitle className="mt-3 font-display text-[44px] font-normal leading-none text-forest">
+          {getSeverityLabel(t, assessment.severity, isWho5)}
+        </CardTitle>
+        <CardDescription className="mt-3">
+          {t('results.completed', { date: format(new Date(assessment.created_at), 'MMMM d, yyyy') })}
+        </CardDescription>
+        {onRetake && (
+          <Button variant="outline" size="sm" className="mt-4 rounded-full" onClick={onRetake}>
+            {t('results.retake')}
+          </Button>
+        )}
       </CardHeader>
 
       <CardContent className="space-y-6">
@@ -186,7 +182,7 @@ export function AssessmentResults({
               )}
             </div>
           </div>
-          <Progress value={scorePercentage} className="h-2" />
+          <Progress value={scorePercentage} className="h-3 bg-muted [&>div]:bg-forest" />
           <div className="flex justify-between text-xs text-muted-foreground">
             {isWho5 ? (
               <><span>{t('trend.zoneLow')}</span><span>{t('trend.zoneModerate')}</span><span>{t('trend.zoneGood')}</span></>

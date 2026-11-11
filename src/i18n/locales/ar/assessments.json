@@ -88,7 +88,8 @@
     "cancelConfirmDescription": "لن تُحفظ إجاباتك حتى الآن.",
     "cancelConfirmDiscard": "إيقاف وتجاهل",
     "cancelConfirmKeepGoing": "متابعة",
-    "cancelConfirmTitle": "إيقاف هذا التقييم؟"
+    "cancelConfirmTitle": "إيقاف هذا التقييم؟",
+    "eyebrow": "فحص"
   },
   "trend": {
     "trendTitle": "اتجاه {{name}}",

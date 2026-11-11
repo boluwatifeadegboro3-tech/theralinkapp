@@ -13,6 +13,18 @@ import { TrackFinder } from '@/components/tracks/TrackFinder';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
+import anxietyPhoto from '@/assets/topic-anxiety.webp';
+import lowMoodPhoto from '@/assets/topic-low-mood.webp';
+import burnoutPhoto from '@/assets/topic-burnout.webp';
+import lakePhoto from '@/assets/auth-forest-lake.webp';
+
+/** Core programmes shown as photo cards, matched to real programme names. */
+const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
+  { match: /^anxiety/i, photo: anxietyPhoto },
+  { match: /^low mood/i, photo: lowMoodPhoto },
+  { match: /^burnout/i, photo: burnoutPhoto },
+  { match: /^trauma/i, photo: lakePhoto },
+];
 
 /**
  * /library — On-demand reading. Describe what you are looking for and the
@@ -111,6 +123,13 @@ export default function Library() {
       .filter((g): g is typeof LIBRARY_GUIDES[number] => Boolean(g));
   }, [guideState]);
 
+  const featured = FEATURED_PROGRAMMES
+    .map((f) => {
+      const track = tracks.find((tr) => f.match.test(tr.name));
+      return track ? { ...track, photo: f.photo } : null;
+    })
+    .filter((x): x is { id: string; name: string; description: string | null; photo: string } => Boolean(x));
+
   const visibleGuides = activeCategory ? LIBRARY_GUIDES.filter((g) => g.category === activeCategory) : LIBRARY_GUIDES;
 
   return (
@@ -153,22 +172,22 @@ export default function Library() {
             </Button>
           )}
         </div>
-        <h2 className="font-display text-3xl text-foreground mt-2 leading-tight">{guide.title}</h2>
+        <h2 className="font-display text-[40px] md:text-[48px] text-foreground mt-3 leading-[1.05] tracking-tight">{guide.title}</h2>
         <p className="text-base text-muted-foreground mt-3 leading-relaxed">{guide.summary}</p>
         <div className="mt-8 space-y-7">
           {guide.sections.map((sec) => (
             <section key={sec.heading}>
-              <h3 className="text-lg font-semibold text-foreground mb-2">{sec.heading}</h3>
-              <p className="text-[15px] leading-7 text-foreground/85">{sec.body}</p>
+              <h3 className="font-display text-[22px] text-foreground mb-2">{sec.heading}</h3>
+              <p className="font-display text-[18px] leading-8 text-foreground/85">{sec.body}</p>
             </section>
           ))}
         </div>
         {guide.tryIt && (
-          <Link to={guide.tryIt.to} className="mt-8 flex items-center justify-between rounded-2xl border border-primary/30 bg-primary/5 p-4 text-primary font-medium hover:bg-primary/10">
+          <Link to={guide.tryIt.to} className="mt-8 flex items-center justify-between rounded-full bg-forest px-6 py-4 text-forest-foreground font-medium transition-colors hover:bg-forest/90">
             {guide.tryIt.label} <ArrowRight className="h-4 w-4" />
           </Link>
         )}
-        <Button variant="outline" className="mt-8 w-full" onClick={() => setParams({}, { replace: false })}>
+        <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => setParams({}, { replace: false })}>
           Go back
         </Button>
         <section className="mt-10 pt-6 border-t border-border">

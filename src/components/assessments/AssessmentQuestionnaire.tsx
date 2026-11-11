@@ -99,13 +99,14 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
     : t('questionnaire.introDefault');
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
+    <div className="max-w-xl mx-auto">
+      <div>
+        <div>
+          <div className="flex items-start justify-between gap-3">
             <div>
-              <CardTitle>{info.name}</CardTitle>
-              <CardDescription>{info.fullName}</CardDescription>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t('questionnaire.eyebrow')}</p>
+              <h2 className="mt-2 font-display text-[30px] leading-tight text-forest">{info.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{info.fullName}</p>
             </div>
             {responses.some((r) => r !== null) ? (
               <AlertDialog>
@@ -131,13 +132,13 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               </Button>
             )}
           </div>
-          <Progress value={progress} className="mt-4" />
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="text-[15px] text-foreground mt-6">
             {t('questions.questionOf', { current: currentQuestion + 1, total: info.questions.length })}
           </p>
-        </CardHeader>
+          <Progress value={progress} className="mt-3 h-2.5 bg-muted [&>div]:bg-forest" />
+        </div>
 
-        <CardContent className="space-y-6">
+        <div className="mt-8 space-y-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentQuestion}
@@ -151,17 +152,17 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                   <p className="text-sm text-muted-foreground">
                     {introText}
                   </p>
-                  <h3 className="text-lg font-medium">{question.text}</h3>
+                  <h3 className="font-display text-[24px] leading-snug text-foreground">{question.text}</h3>
                 </div>
 
                 {isCriticalQuestion && (
-                  <div className="flex items-start gap-3 p-4 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-200 dark:border-amber-800">
-                    <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5 shrink-0" />
+                  <div className="flex items-start gap-3 p-4 bg-rust/[0.07] rounded-2xl border border-rust/25">
+                    <AlertTriangle className="h-5 w-5 text-rust mt-0.5 shrink-0" />
                     <div className="text-sm">
-                      <p className="font-medium text-amber-800 dark:text-amber-200">
+                      <p className="font-medium text-foreground">
                         {t('questionnaire.importantQuestion')}
                       </p>
-                      <p className="text-amber-700 dark:text-amber-300 mt-1">
+                      <p className="text-foreground/80 mt-1">
                         {t('questionnaire.selfHarmNotice')}
                       </p>
                       <CrisisSupportLink className="mt-2" />
@@ -177,10 +178,10 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                   {responseOptions.map(option => (
                     <div
                       key={option.value}
-                      className={`flex items-center space-x-3 p-4 rounded-lg border transition-colors cursor-pointer ${
+                      className={`flex items-center space-x-3 px-6 py-4 rounded-full border transition-colors cursor-pointer ${
                         currentResponse === option.value
-                          ? 'bg-primary/10 border-primary'
-                          : 'hover:bg-muted/50'
+                          ? 'bg-sage-pale border-forest'
+                          : 'bg-muted/50 border-border/70 hover:border-forest/40'
                       }`}
                       onClick={() => handleResponse(option.value.toString())}
                     >
@@ -190,13 +191,10 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                       />
                       <Label
                         htmlFor={`option-${option.value}`}
-                        className="flex-1 cursor-pointer font-normal"
+                        className="flex-1 cursor-pointer font-display text-[18px] font-normal"
                       >
                         {option.label}
                       </Label>
-                      <span className="text-sm text-muted-foreground">
-                        {t('questionnaire.point', { count: option.value })}
-                      </span>
                     </div>
                   ))}
                 </RadioGroup>
@@ -204,9 +202,10 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex justify-between pt-4">
+          <div className="grid grid-cols-2 gap-3 pt-4">
             <Button
               variant="outline"
+              className="h-12 rounded-full"
               onClick={handleBack}
               disabled={currentQuestion === 0}
             >
@@ -215,6 +214,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
             </Button>
 
             <Button
+              className="h-12 rounded-full"
               onClick={handleNext}
               disabled={!canProceed || submitting}
             >
@@ -230,8 +230,8 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               )}
             </Button>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
