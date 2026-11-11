@@ -2278,7 +2278,8 @@
       "admin": "Facturering & abonnement",
       "settings": "Instellingen"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} vraagt aandacht"
+    "ariaNeedsAttention": "{{label}}, {{count}} vraagt aandacht",
+    "note": "Betere zorg brengt lichtere dagen."
   },
   "invitationsPage": {
     "pageTitle": "Mijn uitnodigingen · Theralink",
@@ -2683,7 +2684,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Cliëntdashboard openen",
-    "clientDashboard": "Cliëntdashboard"
+    "clientDashboard": "Cliëntdashboard",
+    "goodMorning": "Goedemorgen",
+    "goodAfternoon": "Goedemiddag",
+    "goodEvening": "Goedenavond"
   },
   "therapistMessagesView": {
     "title": "Berichten",

@@ -1382,7 +1382,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Open client dashboard",
-    "clientDashboard": "Client dashboard"
+    "clientDashboard": "Client dashboard",
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening"
   },
   "therapistMessagesView": {
     "title": "Messages",
@@ -1655,7 +1658,8 @@
       "admin": "Billing & Plan",
       "settings": "Settings"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} needing attention"
+    "ariaNeedsAttention": "{{label}}, {{count}} needing attention",
+    "note": "Better care brings brighter days."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Unlimited",

@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "เปิดแดชบอร์ดของผู้รับบริการ",
-    "clientDashboard": "แดชบอร์ดผู้รับบริการ"
+    "clientDashboard": "แดชบอร์ดผู้รับบริการ",
+    "goodMorning": "สวัสดีตอนเช้า",
+    "goodAfternoon": "สวัสดีตอนบ่าย",
+    "goodEvening": "สวัสดีตอนเย็น"
   },
   "therapistMessagesView": {
     "title": "Messages",
@@ -1641,7 +1644,8 @@
       "admin": "การเรียกเก็บเงินและแพ็กเกจ",
       "settings": "Settings"
     },
-    "ariaNeedsAttention": "{{label}} มี {{count}} รายการต้องให้ความสนใจ"
+    "ariaNeedsAttention": "{{label}} มี {{count}} รายการต้องให้ความสนใจ",
+    "note": "การดูแลที่ดีขึ้นนำมาซึ่งวันที่สดใสกว่า"
   },
   "therapistSubscriptionCard": {
     "unlimited": "Unlimited",

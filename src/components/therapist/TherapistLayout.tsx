@@ -25,6 +25,10 @@ interface TherapistLayoutProps {
 export function TherapistLayout({ activeView, onViewChange, children }: TherapistLayoutProps) {
   const { t } = useTranslation('therapist');
   const mainRef = useRef<HTMLElement | null>(null);
+  const hour = new Date().getHours();
+  const greeting = hour < 12
+    ? t('therapistLayout.goodMorning', 'Good morning')
+    : hour < 18 ? t('therapistLayout.goodAfternoon', 'Good afternoon') : t('therapistLayout.goodEvening', 'Good evening');
 
   // Switching views (Clients -> Messages, etc.) previously kept whatever
   // scroll position the old view was left at, landing a therapist
@@ -42,14 +46,19 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
         </div>
 
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-14 flex items-center justify-between border-b border-border px-5 bg-card/90 backdrop-blur-md shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-foreground">{t(`therapistSidebar.items.${activeView}`)}</span>
+          <header className="flex items-end justify-between gap-4 px-5 pt-6 pb-3 sm:px-8 lg:pt-8 shrink-0">
+            <div className="min-w-0">
+              {activeView === 'dashboard' && (
+                <p className="text-[15px] text-muted-foreground">{greeting}</p>
+              )}
+              <h1 className="font-display text-[30px] leading-tight tracking-tight text-foreground sm:text-[38px]">
+                {t(`therapistSidebar.items.${activeView}`)}
+              </h1>
             </div>
             <Link
               to="/dashboard?as=client"
               onClick={() => { try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {} }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-xs font-medium text-foreground hover:bg-muted transition-colors"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-card px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
               aria-label={t('therapistLayout.clientDashboardAria')}
             >
               <LayoutDashboard className="w-3.5 h-3.5" />

@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Klienten-Dashboard öffnen",
-    "clientDashboard": "Klienten-Dashboard"
+    "clientDashboard": "Klienten-Dashboard",
+    "goodMorning": "Guten Morgen",
+    "goodAfternoon": "Guten Tag",
+    "goodEvening": "Guten Abend"
   },
   "therapistMessagesView": {
     "title": "Nachrichten",
@@ -1641,7 +1644,8 @@
       "admin": "Abrechnung & Plan",
       "settings": "Einstellungen"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} braucht Aufmerksamkeit"
+    "ariaNeedsAttention": "{{label}}, {{count}} braucht Aufmerksamkeit",
+    "note": "Bessere Versorgung schenkt hellere Tage."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Unbegrenzt",

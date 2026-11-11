@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "فتح لوحة تحكم العميل",
-    "clientDashboard": "لوحة تحكم العميل"
+    "clientDashboard": "لوحة تحكم العميل",
+    "goodMorning": "صباح الخير",
+    "goodAfternoon": "مساء الخير",
+    "goodEvening": "مساء الخير"
   },
   "therapistMessagesView": {
     "title": "الرسائل",
@@ -1641,7 +1644,8 @@
       "admin": "الفوترة والخطة",
       "settings": "الإعدادات"
     },
-    "ariaNeedsAttention": "{{label}}، {{count}} تحتاج انتباهاً"
+    "ariaNeedsAttention": "{{label}}، {{count}} تحتاج انتباهاً",
+    "note": "رعاية أفضل تصنع أيامًا أكثر إشراقًا."
   },
   "therapistSubscriptionCard": {
     "unlimited": "غير محدود",

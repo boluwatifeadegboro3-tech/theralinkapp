@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -34,13 +33,6 @@ interface SessionRow {
   scheduled_for: string;
   duration_minutes: number;
   therapist_client_id: string;
-}
-
-function greetingFor(t: TFunction): string {
-  const h = new Date().getHours();
-  if (h < 12) return t('homeView.greeting.morning');
-  if (h < 18) return t('homeView.greeting.afternoon');
-  return t('homeView.greeting.evening');
 }
 
 function moodChipColor(mood: number): string {
@@ -333,22 +325,10 @@ export function HomeView({
           </span>
         </Link>
       )}
-      {/* Hero greeting band */}
-      <section
-        className="rounded-[24px] px-6 py-7 md:px-8"
-        style={{ background: 'linear-gradient(135deg, #e8f0ec 0%, #f0ece0 100%)' }}
-      >
-        <p className="eyebrow mb-3">{format(new Date(), 'EEEE · MMMM d')}</p>
-        <h1 className="font-display font-light text-3xl md:text-[30px] leading-[1.15] tracking-tight text-foreground">
-          {greetingFor(t)},{' '}
-          <em className="font-display italic text-primary not-italic font-normal">
-            {therapistFullName(profile as any)}
-          </em>
-        </h1>
-        <p className="mt-3 text-sm text-muted-foreground font-sans">
-          {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
-        </p>
-      </section>
+      {/* Quiet summary line; the greeting and title live in the console header. */}
+      <p className="-mt-2 text-sm text-muted-foreground">
+        {therapistFullName(profile as any)} · {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
+      </p>
 
       {/* Stats: one compact row, number over a short label. Values depend on
           both the today's-sessions fetch and the check-ins/mood aggregate
@@ -365,14 +345,14 @@ export function HomeView({
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-[18px] bg-card-border border border-card-border">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="bg-card px-4 py-4 min-w-0">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium leading-tight">
-                {s.label}
-              </p>
-              <p className="mt-2 font-sans text-2xl font-semibold leading-none text-foreground tabular-nums">
+            <div key={s.label} className="min-w-0 rounded-2xl border border-card-border/70 bg-card px-5 py-5">
+              <p className="font-display text-[40px] leading-none text-foreground tabular-nums">
                 {s.value}
+              </p>
+              <p className="mt-3 text-[14px] leading-tight text-muted-foreground">
+                {s.label}
               </p>
               <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground truncate" title={s.sub}>
                 {s.sub}

@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Ouvrir le tableau de bord client",
-    "clientDashboard": "Tableau de bord client"
+    "clientDashboard": "Tableau de bord client",
+    "goodMorning": "Bonjour",
+    "goodAfternoon": "Bon après-midi",
+    "goodEvening": "Bonsoir"
   },
   "therapistMessagesView": {
     "title": "Messages",
@@ -1641,7 +1644,8 @@
       "admin": "Facturation et Forfait",
       "settings": "Paramètres"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} nécessitant votre attention"
+    "ariaNeedsAttention": "{{label}}, {{count}} nécessitant votre attention",
+    "note": "De meilleurs soins pour des jours plus lumineux."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Illimité",

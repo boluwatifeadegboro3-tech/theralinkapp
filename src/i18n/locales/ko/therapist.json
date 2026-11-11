@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "내담자 대시보드 열기",
-    "clientDashboard": "내담자 대시보드"
+    "clientDashboard": "내담자 대시보드",
+    "goodMorning": "좋은 아침이에요",
+    "goodAfternoon": "좋은 오후예요",
+    "goodEvening": "좋은 저녁이에요"
   },
   "therapistMessagesView": {
     "title": "메시지",
@@ -1641,7 +1644,8 @@
       "admin": "결제 및 플랜",
       "settings": "설정"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}}건 확인 필요"
+    "ariaNeedsAttention": "{{label}}, {{count}}건 확인 필요",
+    "note": "더 나은 돌봄이 더 밝은 날을 만듭니다."
   },
   "therapistSubscriptionCard": {
     "unlimited": "무제한",

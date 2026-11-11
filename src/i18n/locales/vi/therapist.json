@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Mở bảng điều khiển khách hàng",
-    "clientDashboard": "Bảng điều khiển khách hàng"
+    "clientDashboard": "Bảng điều khiển khách hàng",
+    "goodMorning": "Chào buổi sáng",
+    "goodAfternoon": "Chào buổi chiều",
+    "goodEvening": "Chào buổi tối"
   },
   "therapistMessagesView": {
     "title": "Tin nhắn",
@@ -1641,7 +1644,8 @@
       "admin": "Thanh toán & Gói",
       "settings": "Cài đặt"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} cần chú ý"
+    "ariaNeedsAttention": "{{label}}, {{count}} cần chú ý",
+    "note": "Chăm sóc tốt hơn mang lại những ngày tươi sáng hơn."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Không giới hạn",

@@ -1368,7 +1368,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Danışan kontrol panelini aç",
-    "clientDashboard": "Danışan kontrol paneli"
+    "clientDashboard": "Danışan kontrol paneli",
+    "goodMorning": "Günaydın",
+    "goodAfternoon": "Tünaydın",
+    "goodEvening": "İyi akşamlar"
   },
   "therapistMessagesView": {
     "title": "Mesajlar",
@@ -1641,7 +1644,8 @@
       "admin": "Faturalandırma ve Plan",
       "settings": "Ayarlar"
     },
-    "ariaNeedsAttention": "{{label}}, ilgi gereken {{count}} öğe"
+    "ariaNeedsAttention": "{{label}}, ilgi gereken {{count}} öğe",
+    "note": "Daha iyi bakım, daha aydınlık günler getirir."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Sınırsız",

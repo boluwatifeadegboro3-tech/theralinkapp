@@ -1766,7 +1766,10 @@
   },
   "therapistLayout": {
     "clientDashboardAria": "Otwórz panel klienta",
-    "clientDashboard": "Panel klienta"
+    "clientDashboard": "Panel klienta",
+    "goodMorning": "Dzień dobry",
+    "goodAfternoon": "Dzień dobry",
+    "goodEvening": "Dobry wieczór"
   },
   "therapistMessagesView": {
     "title": "Wiadomości",
@@ -2039,7 +2042,8 @@
       "admin": "Rozliczenia i plan",
       "settings": "Ustawienia"
     },
-    "ariaNeedsAttention": "{{label}}, {{count}} wymaga uwagi"
+    "ariaNeedsAttention": "{{label}}, {{count}} wymaga uwagi",
+    "note": "Lepsza opieka to jaśniejsze dni."
   },
   "therapistSubscriptionCard": {
     "unlimited": "Bez limitu",

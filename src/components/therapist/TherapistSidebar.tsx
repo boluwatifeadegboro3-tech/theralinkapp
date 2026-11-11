@@ -91,10 +91,10 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
             onViewChange(item.key);
             setOpenMobile(false);
           }}
-          className={`relative gap-3 rounded-xl transition-colors ${
+          className={`relative h-11 gap-3 rounded-xl px-3 text-[15px] transition-colors ${
             isActive
-              ? 'bg-primary/10 text-primary font-medium'
-              : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+              ? 'bg-sage-pale/80 text-forest font-medium'
+              : 'text-foreground/75 hover:bg-card hover:text-foreground'
           }`}
           tooltip={collapsed ? label : undefined}
         >
@@ -115,10 +115,14 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
   };
 
   return (
-    <Sidebar collapsible="none" className="h-screen border-r border-border bg-card text-foreground">
-      <SidebarContent className="pt-4 flex flex-col justify-between h-full">
+    <Sidebar collapsible="none" className="h-screen border-r border-border/60 bg-muted/40 text-foreground">
+      <SidebarContent className="pt-6 flex flex-col justify-between h-full">
+        <div className={`flex items-center gap-2.5 px-4 pb-6 ${collapsed ? 'justify-center px-0' : ''}`}>
+          <TheralinkMark className="h-7 w-7 text-forest" />
+          {!collapsed && <span className="font-display text-[24px] leading-none tracking-tight text-forest">Theralink</span>}
+        </div>
         <SidebarGroup>
-          {!collapsed && <SidebarGroupLabel className="text-[10px] uppercase tracking-wider text-muted-foreground/70 px-3 mb-1">{t('therapistSidebar.groups.main')}</SidebarGroupLabel>}
+          <SidebarGroupLabel className="sr-only">{t('therapistSidebar.groups.main')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainItems.map(renderItem)}
@@ -127,9 +131,14 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
         </SidebarGroup>
 
         <div className="mt-auto">
+          {!collapsed && (
+            <p className="mx-4 mb-3 border-l border-forest/30 pl-3 font-display text-[15px] leading-snug text-muted-foreground">
+              {t('therapistSidebar.note', 'Better care brings brighter days.')}
+            </p>
+          )}
           <SidebarSeparator />
           <SidebarGroup>
-            {!collapsed && <SidebarGroupLabel className="text-[10px] uppercase tracking-wider text-muted-foreground/70 px-3 mb-1">{t('therapistSidebar.groups.manage')}</SidebarGroupLabel>}
+            <SidebarGroupLabel className="sr-only">{t('therapistSidebar.groups.manage')}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {manageItems.map(renderItem)}
