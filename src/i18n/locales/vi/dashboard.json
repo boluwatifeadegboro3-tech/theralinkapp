@@ -484,7 +484,9 @@
       "talkToTherapist": "Nói chuyện với nhà trị liệu của bạn",
       "findTherapist": "Tìm một nhà trị liệu",
       "needUrgentHelp": "Cần trợ giúp khẩn cấp?",
-      "changeFocusAreas": "Thay đổi lĩnh vực trọng tâm của tôi",
+      "manageTodaysFocus": "Quản lý trọng tâm hôm nay",
+
+      "manageFocusAreas": "Quản lý lĩnh vực trọng tâm",
       "talkThroughSomething": "Trò chuyện về một điều cụ thể",
       "setLongerGoal": "Đặt một mục tiêu dài hạn hơn",
       "forMorning": "Cho buổi sáng này",
@@ -2015,6 +2017,8 @@
     "removeLabel": "Xóa {{label}}",
     "addPlaceholder": "Thêm điều gì đó bằng lời của chính bạn",
     "addAriaLabel": "Thêm",
+
+    "browseAllFocusAreas": "Xem tất cả lĩnh vực trọng tâm",
     "update": "Cập nhật",
     "saveErrorTitle": "Không thể lưu",
     "saveErrorFallback": "Vui lòng thử lại."

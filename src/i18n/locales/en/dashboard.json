@@ -813,7 +813,8 @@
       "talkToTherapist": "Talk to your therapist",
       "findTherapist": "Find a therapist",
       "needUrgentHelp": "Need urgent help?",
-      "changeFocusAreas": "Change my focus areas",
+      "manageTodaysFocus": "Manage Today's Focus",
+      "manageFocusAreas": "Manage focus areas",
       "talkThroughSomething": "Talk through something specific",
       "setLongerGoal": "Set a longer-term goal",
       "forMorning": "For this morning",
@@ -2069,6 +2070,7 @@
     "removeLabel": "Remove {{label}}",
     "addPlaceholder": "Add something in your own words",
     "addAriaLabel": "Add",
+    "browseAllFocusAreas": "Browse all focus areas",
     "update": "Update",
     "saveErrorTitle": "Could not save",
     "saveErrorFallback": "Please try again."

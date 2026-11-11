@@ -757,7 +757,9 @@
       "talkToTherapist": "พูดคุยกับนักบำบัดของคุณ",
       "findTherapist": "ค้นหานักบำบัด",
       "needUrgentHelp": "ต้องการความช่วยเหลือด่วนไหม?",
-      "changeFocusAreas": "เปลี่ยนหัวข้อโฟกัสของฉัน",
+      "manageTodaysFocus": "จัดการโฟกัสวันนี้",
+
+      "manageFocusAreas": "จัดการหัวข้อโฟกัส",
       "talkThroughSomething": "พูดคุยเรื่องใดเรื่องหนึ่งโดยเฉพาะ",
       "setLongerGoal": "ตั้งเป้าหมายระยะยาวขึ้น",
       "forMorning": "สำหรับช่วงเช้าวันนี้",
@@ -2015,6 +2017,8 @@
     "removeLabel": "ลบ {{label}}",
     "addPlaceholder": "เพิ่มบางสิ่งด้วยคำพูดของคุณเอง",
     "addAriaLabel": "เพิ่ม",
+
+    "browseAllFocusAreas": "ดูหัวข้อโฟกัสทั้งหมด",
     "update": "อัปเดต",
     "saveErrorTitle": "บันทึกไม่สำเร็จ",
     "saveErrorFallback": "กรุณาลองใหม่อีกครั้ง"

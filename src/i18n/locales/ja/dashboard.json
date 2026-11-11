@@ -485,7 +485,9 @@
       "talkToTherapist": "セラピストと話す",
       "findTherapist": "セラピストを探す",
       "needUrgentHelp": "今すぐ助けが必要ですか?",
-      "changeFocusAreas": "フォーカスエリアを変更する",
+      "manageTodaysFocus": "今日のフォーカスを管理",
+
+      "manageFocusAreas": "フォーカスエリアを管理",
       "talkThroughSomething": "具体的なことについて話す",
       "setLongerGoal": "長期的な目標を設定する",
       "forMorning": "今日の午前中",
@@ -2018,6 +2020,8 @@
     "removeLabel": "{{label}}を削除",
     "addPlaceholder": "自分の言葉で追加する",
     "addAriaLabel": "追加",
+
+    "browseAllFocusAreas": "すべてのフォーカスエリアを見る",
     "update": "更新",
     "saveErrorTitle": "保存できませんでした",
     "saveErrorFallback": "もう一度お試しください。"

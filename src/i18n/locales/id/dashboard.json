@@ -757,7 +757,9 @@
       "talkToTherapist": "Bicara dengan terapismu",
       "findTherapist": "Temukan terapis",
       "needUrgentHelp": "Butuh bantuan segera?",
-      "changeFocusAreas": "Ubah area fokusku",
+      "manageTodaysFocus": "Kelola Fokus Hari Ini",
+
+      "manageFocusAreas": "Kelola area fokus",
       "talkThroughSomething": "Bicarakan hal tertentu",
       "setLongerGoal": "Tetapkan tujuan jangka panjang",
       "forMorning": "Untuk pagi ini",
@@ -2015,6 +2017,8 @@
     "removeLabel": "Hapus {{label}}",
     "addPlaceholder": "Tambahkan sesuatu dengan kata-kata Anda sendiri",
     "addAriaLabel": "Tambah",
+
+    "browseAllFocusAreas": "Jelajahi semua area fokus",
     "update": "Perbarui",
     "saveErrorTitle": "Tidak dapat menyimpan",
     "saveErrorFallback": "Silakan coba lagi."

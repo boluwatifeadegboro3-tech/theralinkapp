@@ -560,14 +560,22 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             {t('todaysFocus.path.conceptSubtitle', 'Chosen around what you told us you are carrying.')}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap justify-end">
           {generating && <BrandLoader className="h-3.5 w-3.5 text-muted-foreground" />}
+          <button
+            type="button"
+            onClick={() => navigate('/focus/steps')}
+            className="whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {t('todaysFocus.path.manageTodaysFocus')}
+          </button>
+          <span className="text-muted-foreground/40" aria-hidden="true">·</span>
           <button
             type="button"
             onClick={() => (carryingLabels.length > 0 ? setCarryingOpen(true) : onEditLifeContext())}
             className="whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            Manage focus areas
+            {t('todaysFocus.path.manageFocusAreas')}
           </button>
         </div>
       </div>
@@ -977,16 +985,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <CrisisSupportLink label={t('todaysFocus.path.needUrgentHelp')} />
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => navigate('/profile/focus-areas')}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-            style={{ background: 'hsl(var(--sage) / 0.10)', border: '1px solid hsl(var(--sage) / 0.22)', color: SAGE }}
-          >
-            <Pencil className="h-3.5 w-3.5" /> {t('todaysFocus.path.changeFocusAreas')}
-          </button>
-        </div>
       </div>
 
     </div>

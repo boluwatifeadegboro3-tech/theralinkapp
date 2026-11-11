@@ -484,7 +484,9 @@
       "talkToTherapist": "Porozmawiaj ze swoim terapeutą",
       "findTherapist": "Znajdź terapeutę",
       "needUrgentHelp": "Potrzebujesz pilnej pomocy?",
-      "changeFocusAreas": "Zmień moje obszary skupienia",
+      "manageTodaysFocus": "Zarządzaj dzisiejszym skupieniem",
+
+      "manageFocusAreas": "Zarządzaj obszarami skupienia",
       "talkThroughSomething": "Omów coś konkretnego",
       "setLongerGoal": "Ustaw cel długoterminowy",
       "forMorning": "Na ten poranek",
@@ -2027,6 +2029,8 @@
     "removeLabel": "Usuń {{label}}",
     "addPlaceholder": "Dodaj coś własnymi słowami",
     "addAriaLabel": "Dodaj",
+
+    "browseAllFocusAreas": "Przeglądaj wszystkie obszary skupienia",
     "update": "Zaktualizuj",
     "saveErrorTitle": "Nie udało się zapisać",
     "saveErrorFallback": "Spróbuj ponownie."

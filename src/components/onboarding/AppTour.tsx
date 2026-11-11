@@ -898,11 +898,11 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
           <button
             type="button"
             onClick={onDismiss}
-            className="h-8 px-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="h-8 px-2 shrink-0 whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             {t('appTour.chrome.skipTour')}
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {step > 0 && (
               <Button
                 type="button"

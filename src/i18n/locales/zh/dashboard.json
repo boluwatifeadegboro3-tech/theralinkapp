@@ -485,7 +485,9 @@
       "talkToTherapist": "和你的治疗师聊聊",
       "findTherapist": "寻找治疗师",
       "needUrgentHelp": "需要紧急帮助吗？",
-      "changeFocusAreas": "更改我的关注领域",
+      "manageTodaysFocus": "管理今日焦点",
+
+      "manageFocusAreas": "管理关注领域",
       "talkThroughSomething": "谈谈具体的事情",
       "setLongerGoal": "设定一个长期目标",
       "forMorning": "今日上午",
@@ -2018,6 +2020,8 @@
     "removeLabel": "移除 {{label}}",
     "addPlaceholder": "用你自己的话添加一些内容",
     "addAriaLabel": "添加",
+
+    "browseAllFocusAreas": "浏览所有关注领域",
     "update": "更新",
     "saveErrorTitle": "保存失败",
     "saveErrorFallback": "请重试。"
