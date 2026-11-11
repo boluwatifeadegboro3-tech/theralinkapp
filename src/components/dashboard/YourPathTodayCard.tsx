@@ -77,6 +77,11 @@ function truncateLabel(text: string, max: number): string {
 // product-facing limit, so the warning only ever appears in the rare case
 // someone selects an extreme number of focus areas.
 const MAX_FOCUS_AREAS = 25;
+// Inline carrying-chip preview row, superseded by "Manage focus areas" ->
+// CarryingManagerDialog below. Kept disabled rather than deleted in case the
+// inline preview is wanted back; a module-level flag (not a literal `false`
+// in the JSX condition) keeps this from tripping no-constant-binary-expression.
+const SHOW_INLINE_CARRYING_CHIPS = false;
 
 export function YourPathTodayCard() {
   const { t } = useTranslation('dashboard');
@@ -572,7 +577,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </p>
       )}
 
-      {false && carryingLabels.length > 0 && (
+      {SHOW_INLINE_CARRYING_CHIPS && carryingLabels.length > 0 && (
         <div className="w-full flex flex-wrap items-center gap-1.5 mb-2.5 px-2 py-1.5 -mx-2">
           <span className="text-overline uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
