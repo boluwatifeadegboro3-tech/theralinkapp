@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Hanyoyi Da Aka Ja-Goranta",
+    "backToDashboard": "Dashboard"
+  },
+  "libraryPage": {
+    "pageTitle": "Laburare · Theralink",
+    "pageDescription": "Karatu da shirye-shirye masu tsayi daidai lokacin da kake buƴatarsu. Babu matsin lambar kwas. Taɴa abin da zai taimaka yanzu.",
+    "heading": "Laburare",
+    "backAriaLabel": "Baya",
+    "description": "Wuri da za ka koma zuwa, ba jerin karatu ba. Babu abin da ke buƴatar kammalawa a nan. Taɴa abin da zai taimaka yanzu.",
+    "programsTitle": "Shirye-shirye",
+    "programsDescription": "Hanyoyi masu tsayi ta cikin damuwa, yanayin raini mara kyau, daidaita motsin rai, da ƴari. Karanta da kowane tsari. Babu jeri da za ka rasa.",
+    "footer": "An yarda ka tsallake yau.",
+    "recentlyViewed": "An duba kwanan nan",
+    "allCategories": "Duka",
+    "bookmarkAdd": "Ajiye",
+    "bookmarkRemove": "An Ajiye",
+    "categories": {
+      "anxiety": "Damuwa",
+      "thinking": "Tunani",
+      "acceptance": "Yarda",
+      "emotions": "Motsin Rai",
+      "mood": "Yanayin Rai",
+      "burnout": "Gajiyar Kai",
+      "sleep": "Barci",
+      "self-compassion": "Tausayin Kai",
+      "relationships": "Alaƴoƴi",
+      "self-esteem": "Darajar Kai",
+      "boundaries": "Iyakoki",
+      "grief": "Baƴin Ciki na Rashi",
+      "healthy-habits": "Halaye Masu Lafiya",
+      "trauma-informed": "Tallafi da Ya San Rauni",
+      "loneliness": "Kaɗaici",
+      "life-transitions": "Canje-canjen Rayuwa",
+      "work-and-money": "Aiki da Kuɗi",
+      "identity-and-meaning": "Asali da Ma'ana",
+      "parenting": "Renon Yara"
+    }
+  },
+  "list": {
+    "recommended": "An shawarta dakai",
+    "allTracks": "Dukkan Hanyoyi",
+    "progress": "Kashi {{percent}}% an kammala",
+    "modules": "Sassa {{count}}",
+    "estimatedTime": "minti {{minutes}}"
+  },
+  "module": {
+    "complete": "Kammala Sashe",
+    "markComplete": "Yiwa Alama A Matsayin An Kammala",
+    "next": "Sashe na Gaba",
+    "previous": "Na Baya",
+    "practice": "Yi Atisaye Yanzu",
+    "exercise": "Atisaye",
+    "content": "Abun Ciki",
+    "bookmark": "Ajiye Alama",
+    "bookmarked": "An Ajiye Alama",
+    "silentMode": "Yanayin Shiru",
+    "lowEnergy": "Zaɴi Mara Ƴarfi",
+    "minimumAction": "Mafi Ƴasan Aiki Mai Yiwuwa"
+  },
+  "premium": {
+    "locked": "Abun Ciki na Premium",
+    "upgrade": "Haɴaka Don Samun Dama",
+    "unlockAll": "Buɗe Dukkan Hanyoyi"
+  },
+  "completion": {
+    "congratulations": "Taya murna!",
+    "trackComplete": "Ka kammala wannan hanya",
+    "nextSteps": "Me ke gaba?",
+    "exploreMore": "Bincika Ƴarin Hanyoyi",
+    "returnToDashboard": "Koma zuwa Dashboard"
+  },
+  "intro": {
+    "startTrack": "Fara Hanya",
+    "continueTrack": "Ci gaba da Hanya",
+    "about": "Game da Wannan Hanya",
+    "whatYouWillLearn": "Abin Da Za Ka Koya",
+    "duration": "Tsawon Lokaci",
+    "difficulty": "Wahala"
+  },
+  "feedback": {
+    "howWasIt": "Yaya wannan sashe yake?",
+    "helpful": "Mai Amfani",
+    "notHelpful": "Ba Mai Amfani Ba",
+    "neutral": "Daidai",
+    "thankYou": "Na gode da ra'ayinka!"
+  },
+  "pacing": {
+    "adaptive": "Saurin Daidaitawa",
+    "adjustedForYou": "An daidaita bisa matakin ƴarfinka",
+    "capacity": "Ƴarfin Yanzu"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Bari mu daidaita kafin ci gaba.",
+    "slowMessage": "Muna ɗaukar shi a hankali. Hakan yana da kyau.",
+    "lowDaysCount": "Kwanakin ƴasan ƴarfi suna da ƴima. Wannan ya isa don yau."
+  },
+  "trackDetailView": {
+    "backToTracks": "Koma zuwa Hanyoyi",
+    "importantSafetyNoteTitle": "Sanarwar Aminci Mai Mahimmanci",
+    "crisisNoteBody": "Idan kana cikin matsala mai tsanani ko kana tunanin cutar kai, don Allah yi amfani da shafin <1>Nemi Taimako Yanzu</1> don tallafi na nan take.",
+    "importantNoteTitle": "Sanarwa Mai Mahimmanci",
+    "addictionNoteBody": "Wannan hanya tana tallafawa taimakon kai tare da dawowa daga jaraba, ba maimakon kula ta ƴwararru ba. Wasu jarabobi suna buƴatar kulawar likita don janyewa cikin aminci. Idan kana buƴatar tallafi na musamman, don Allah ka nemi taimako daga mai bayarwa mai cancanta ko ziyarci shafin <1>Nemi Taimako</1>.",
+    "timeAnchorSuffix": "Tsayawar {{anchor}}"
+  },
+  "names": {
+    "managing-anxiety": "Sarrafa Damuwa",
+    "overcoming-depression": "Shawo Kan Baƴin Ciki",
+    "building-self-worth": "Gina Darajar Kai",
+    "healing-relationships": "Warkar Alaƴoƴi",
+    "beating-burnout": "Shawo Kan Gajiyar Kai",
+    "stopping-overthinking": "Dakatar da Tunani Mai Yawa"
+  },
+  "bookmarkButton": {
+    "removedToast": "An cire daga abokan zama",
+    "addedToast": "An ƴara zuwa abokan zama",
+    "errorTitle": "Kuskure",
+    "errorDescription": "Wani abu bai yi daidai ba. Don Allah a sake gwadawa.",
+    "saved": "An Ajiye",
+    "ariaRemove": "Cire daga abokan zama",
+    "ariaAdd": "Ƴara zuwa abokan zama"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Nemo matsayi mai daɗi. Bari kafaɗunka su saki.",
+      "t15": "Fara lura da numfashinka. Babu buƴatar canza shi.",
+      "t30": "Da kowane fitar iska, sako ƴan ƴari.",
+      "t45": "Kana yin aiki mai kyau. Kasance a nan kawai.",
+      "t60": "Kai rabin hanya. Lura da yadda jikinka yake ji yanzu.",
+      "t75": "Bari duk tunani ya wuce kamar gizagizai.",
+      "t90": "Mayar da hankalinka zuwa wannan lokaci.",
+      "t105": "Kusan kai. Ka tsaya tare dashi."
+    },
+    "practiceComplete": "An Kammala Atisaye",
+    "stayedPresent": "Ka tsaya a nan na minti {{minutes}}. Wannan yana buƴatar ƴarfi.",
+    "breatheIn": "Shaƴa iska...",
+    "hold": "Riƴe...",
+    "breatheOut": "Fitar iska...",
+    "noPressure": "Babu matsin lamba. Rufe a kowane lokaci."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Matsalar kunna sauti",
+    "srLessonNumber": "Darasi {{number}}: ",
+    "ttsLessonIntro": "Darasi {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Atisaye: {{name}}. ",
+    "ttsPurposePrefix": "Manufa: {{purpose}}. ",
+    "ariaLoadingAudio": "Ana loda sauti",
+    "ariaPauseAudio": "Dakata sauti",
+    "ariaPlayAudio": "Kunna sauti don wannan darasi",
+    "exerciseLabel": "Atisaye",
+    "purposeLabel": "Manufa: {{purpose}}",
+    "instructionsLabel": "Umarni"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Safe",
+      "midday": "Tsakar Rana",
+      "evening": "Yamma",
+      "anytime": "Kowane Lokaci"
+    },
+    "audioIssueTitle": "Matsalar kunna sauti",
+    "lessonFallbackTitle": "Darasi {{number}}",
+    "lessonProgress": "Darasi {{current}} na {{total}}",
+    "goToLesson": "Je zuwa darasi {{number}}",
+    "previous": "Na Baya",
+    "next": "Na Gaba",
+    "takeYourTime": "Ɗauki lokacinka da kowane darasi.",
+    "whyThisHappens": "Me ya sa wannan yake faruwa",
+    "whatToDo": "Me za a yi",
+    "suggestedTime": "Lokacin da aka shawarta: {{time}}",
+    "estimatedDuration": "~minti 5",
+    "todaysAction": "Aikin yau",
+    "lowEnergyPrefix": "Idan yau yana jin nauyi, wannan har yanzu ya ƴima:",
+    "buildingPattern": "Kowane lokaci da kake yin atisaye da wannan, kana gina alama da hankalinka zai iya dogara dasu.",
+    "enoughForNow": "Wannan ya isa a yanzu.",
+    "pause": "Dakata",
+    "listen": "Saurara",
+    "ttsWhyThisHappens": "Me ya sa wannan yake faruwa.",
+    "ttsWhatToDo": "Me za a yi.",
+    "ttsLowEnergyPrefix": "Idan yau yana jin nauyi, wannan har yanzu ya ƴima: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Wannan ya taimaka yau?",
+    "subtitle": "Amsarka ta gaskiya tana taimaka mana mu taimaka maka da kyau.",
+    "yes": "Eh",
+    "somewhat": "Kaɗan",
+    "no": "A'a",
+    "skip": "Tsallake a yanzu"
+  },
+  "moduleView": {
+    "backToTrack": "Koma zuwa {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Darasi {{current}} na {{total}}",
+    "practiceWithGuidance": "Yi Atisaye da Jagora (minti 2)",
+    "completed": "An Kammala",
+    "markAsComplete": "Yiwa Alama A Matsayin An Kammala"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Abin da wannan hanya take taimaka da shi",
+      "midpoint": "Kai rabin hanya. tuna me ya sa ka fara",
+      "completion": "Ka yi shi. ga abin da ka yi aiki zuwa gareshi"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Lokacin da wannan ya kasance da wahala a da, wannan ya taimaka"
+  },
+  "timeAnchorBadge": {
+    "morning": "Tsayawar safe",
+    "midday": "Sake farawa na tsakar rana",
+    "evening": "Shakatawar yamma",
+    "anytime": "Kowane Lokaci"
+  },
+  "trackCompletionScreen": {
+    "title": "Ka kammala wannan hanya",
+    "showingUpCounts": "Zuwa yana da ƴima. Ka yi aikin.",
+    "whatNext": "Me ke gaba?",
+    "repeatLater": "Sake wannan hanya daga baya",
+    "repeatLaterDesc": "Koma lokacin da kake buƴatarsa",
+    "startNext": "Fara: {{trackName}}",
+    "recommendedNextStep": "Mataki na gaba da aka shawarta",
+    "joinCircle": "Shiga {{circleName}}",
+    "circleLabel": "Circle {{label}}",
+    "circleTime": "{{day}} a {{time}}",
+    "spotsAvailable_one": "Wuri {{count}} ya samu",
+    "spotsAvailable_other": "Wurare {{count}} sun samu",
+    "joinWaitlist": "Shiga jerin jira",
+    "joinRelatedCircle": "Shiga circle na takwarori mai alaƴa",
+    "connectWithOthers": "Haɗu da wasu (na zaɴi)",
+    "returnToDashboard": "Koma zuwa dashboard",
+    "days": {
+      "sunday": "Lahadi",
+      "monday": "Litinin",
+      "tuesday": "Talata",
+      "wednesday": "Laraba",
+      "thursday": "Alhamis",
+      "friday": "Jumma'a",
+      "saturday": "Asabar"
+    }
+  },
+  "trackFinder": {
+    "heading": "Gaya mana abin da kake fuskanta yanzu",
+    "placeholder": "Misali: Ina kullum tashi ina jin tsoron aiki",
+    "emptyText": "Babu abin da ya dace da waɗancan kalmomi tukuna. Gwada ambaton jin, kamar damuwa, baƴin ciki na rashi ko gajiyar kai.",
+    "openLabel": "Buɗe wannan hanya"
+  },
+  "trackIntro": {
+    "helpsWith": "Abin da wannan hanya take taimaka da shi",
+    "forLabel": "Don:",
+    "disclaimer": "Wannan abun ciki ne na taimakon kai, ba jiyya ko kula ta likitanci ba. Ba ya gano ko magance cuta. Idan kana buƴatar tallafin ƴwararru, don Allah ka nemi taimako daga mai bayarwa mai cancanta.",
+    "defaultOutcome": "Wannan hanya tana taimaka maka fahimtar abin da ke faruwa da ɗaukar ƴanana matakai don jurewa da kyau a rayuwar yau da kullum.",
+    "whoItsFor": {
+      "anxiety": "Duk wanda yake fuskantar damuwa ko tunanin damuwa akai-akai",
+      "depression": "Duk wanda yake fuskantar yanayin raini mara kyau ko jin rabuwa",
+      "stress": "Duk wanda yake jin an mamaye shi ko shimfiɗa fiye da ƴima",
+      "transition": "Duk wanda yake tafiya cikin canje-canjen rayuwa mai girma ko rashin tabbas",
+      "relationships": "Duk wanda yake aiki akan alaƴoƴi mafi lafiya da wasu",
+      "grief": "Duk wanda yake sarrafa rashi ko ƴarewar abu mai mahimmanci",
+      "selfWorth": "Duk wanda yake aiki akan alaƴar da yake dasu da kansa",
+      "sleep": "Duk wanda yake fama da hutawa ko tsarin barci",
+      "addiction": "Duk wanda yake aiki don sake samun iko akan jarabobi ko alamun tilastawa",
+      "default": "Duk wanda yake neman tallafi mai taushi, mai amfani"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "Sassa {{completed}} na {{total}}"
+  },
+  "trackToolsSection": {
+    "title": "Kayan Aikin Hanya",
+    "availableCount": "({{count}} suna samuwa)",
+    "backToTools": "← Koma zuwa kayan aiki",
+    "intro": "Kayan aikin musamman don tallafawa tafiyarka ta cikin wannan hanya.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Matakin Fuskanta",
+          "description": "Fuskanta tsoro a hankali mataki-mataki tare da bin diddigin ci gaba"
+        },
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Bincika kuma sake fasalin tunanin damuwa ta amfani da CBT"
+        },
+        "worryTime": {
+          "name": "Mai Tsara Lokacin Damuwa",
+          "description": "Kiyaye damuwa a cikin wani tazara da aka kafa don kada ya mamaye ranarka"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Gwajin Gajiyar Kai",
+          "description": "Auna gajiyar kaina a cikin girman asibiti 3"
+        },
+        "energyAudit": {
+          "name": "Bincikar Ƴarfi",
+          "description": "Tsara abin da yake cire da kuma dawo da ƴarfinka kowace rana"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Rajistar Kunna Hali",
+          "description": "Tsara ayyuka da suke kawo farin ciki da ƴwarewa"
+        },
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Ƴalubalanci tunani mara kyau na atomatik da shaida"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Bishiyar Damuwa",
+          "description": "Yanke shawara ko damuwa tana buƴatar aiki ko tana buƴatar sakiwa"
+        },
+        "ruminationTimer": {
+          "name": "Agogon Tunani Maimaita",
+          "description": "Kiyaye tunani maimaita a cikin tazarar minti 10, sannan juya hankali"
+        },
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Karya zagayowar ta hanyar bincikar shaidar tunaninka"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Sake fasalin tunani mai ban tsoro ko mara amfani da matsin lamba ya haifar"
+        },
+        "worryTime": {
+          "name": "Mai Tsara Lokacin Damuwa",
+          "description": "Kiyaye tunanin matsin lamba a cikin tazara da aka keɴe"
+        },
+        "energyAudit": {
+          "name": "Bincikar Ƴarfi",
+          "description": "Gano abin da ke cire ƴarfinka kuma dawo da daidaito"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Samfurin Sadarwa",
+          "description": "Rubutun shirye don tattaunawa masu wahala"
+        },
+        "boundaryBuilder": {
+          "name": "Mai Gina Iyaka",
+          "description": "Ƴayyade, yi atisaye, kuma bi diddigin iyakokin kanka"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Mai Fassara Mai Sukar Ciki",
+          "description": "Fassara sukar kai mai tsanani zuwa harshen tausayin kai"
+        },
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Ƴalubalanci imanin da mai sukar cikinka yake amfani dashi akanka"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "Fasahar TIPP",
+          "description": "Dabarar jikin DBT. rage motsin rai mai yawa cikin sauri"
+        },
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Bincika tunanin da yake haifar da rashin daidaituwar motsin rai"
+        },
+        "ruminationTimer": {
+          "name": "Agogon Tunani Maimaita",
+          "description": "Kiyaye tunanin motsin rai maimaita a cikin tazarar lokaci"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Mai Bin Diddigin Ƴancin Zamantakewa",
+          "description": "Tsara kuma bi diddigin ƴan ƴalubalen zamantakewa domin gina ƴancin kai"
+        },
+        "innerCriticTranslator": {
+          "name": "Mai Fassara Mai Sukar Ciki",
+          "description": "Magance muryar sukar kai da take ƴara wahalar yanayin zamantakewa"
+        },
+        "communicationTemplates": {
+          "name": "Samfurin Sadarwa",
+          "description": "Rubutun don fara da riƴe tattaunawa"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Mai Tsara Toshewar Mayar Hankali",
+          "description": "Toshewa irin na Pomodoro tare da rajistar shagaltuwa don kiyaye aiki mai zurfi"
+        },
+        "ruminationTimer": {
+          "name": "Agogon Tunani Maimaita",
+          "description": "Hana zagayowar hankali daga ɓata mayar hankalinka"
+        },
+        "worryTime": {
+          "name": "Mai Tsara Lokacin Damuwa",
+          "description": "Ajiye damuwar da ke shiga ba zato don kada ta katse mayar hankali"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Takardar Shirye don Canji",
+          "description": "Gano matakin canjinka da abin da kake buƴata don ci gaba"
+        },
+        "worryTree": {
+          "name": "Bishiyar Damuwa",
+          "description": "Rarraba rashin tabbas mai aiki daga abubuwan da suke waje da ikonka"
+        },
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Ƴalubalanci tunani mai ban tsoro game da ma'anar canjin"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Agogon Hawan Sha'awa",
+          "description": "Dabarar da aka ja-goranta ta minti 15 don tsira daga sha'awa ba tare da yin aiki da ita ba"
+        },
+        "behavioralActivation": {
+          "name": "Rajistar Kunna Hali",
+          "description": "Maye hali da sha'awa ta haifar da ayyuka masu kyau"
+        },
+        "thoughtChallenger": {
+          "name": "Mai Ƴalubalantar Tunani",
+          "description": "Ƴalubalanci tunanin ba da hujja wanda yake zuwa kafin faɗuwa"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Shirye-shiryen taimakon kai da aka tsara tare da sassan da ƴwararru suka tsara.",
+    "riskFlagNotice": "An iyakance samun damar shiga hanyoyi na wani lokaci. Don Allah ziyarci shafin Nemi Taimako.",
+    "saveProgressError": "Ba a iya ajiye ci gabanka ba. Don Allah a sake gwadawa.",
+    "saveFeedbackError": "Ba a iya ajiye ra'ayinka ba, amma ci gabanka har yanzu an rubuta shi.",
+    "premiumGate": {
+      "title": "Hanyoyin Da Aka Ja-Goranta Fasalin Premium ne",
+      "description": "Buɗe dukkan hanyoyin taimakon kai da aka ja-goranta tare da sassa da aka tsara don taimaka maka gina fasahohi na dindindin.",
+      "features": [
+        "Hanyoyin koyo da aka tsara 6+",
+        "Sassa da ƴwararru suka tsara",
+        "Bin diddigin ci gaba & matakai",
+        "Saurin daidaitawa na musamman"
+      ]
+    }
+  }
+}
