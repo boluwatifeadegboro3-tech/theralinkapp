@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "免費",
+    "premium": "高階版",
+    "premiumAnnual": "高階年度版"
+  },
+  "features": {
+    "basicCheckins": "每日3次Thera簽到",
+    "basicGrounding": "核心基礎和呼吸工具",
+    "breathPacing": "呼吸節奏練習",
+    "readOnlyContent": "心理健康資源庫",
+    "limitedSpiral": "每日1次螺旋中斷",
+    "limitedCalmNow": "每日2次Calm-Now會話",
+    "unlimitedAI": "無限次Thera. 您的AI伴侶會記住您",
+    "fullSpiral": "即時螺旋中斷。 隨時隨地，無限制",
+    "unlimitedCalmNow": "按需Calm-Now. 無每日限制",
+    "personalizedRegulation": "個人化調節。 量身定製，對您有效",
+    "contextAware": "根據您的學習提供情境感知響應",
+    "nightMode": "夜間支援。 在最困難的時候始終陪伴您",
+    "humanCoaching": "1對1人工指導訪問",
+    "prioritySupport": "優先支援及新功能搶先體驗",
+    "fourMonthsFree": "免費4個月。 最超值"
+  },
+  "upgrade": {
+    "title": "升級至高階版",
+    "subtitle": "解鎖您的完整心理健康工具包",
+    "monthly": "每月",
+    "yearly": "每年",
+    "save": "節省{{percent}}%",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "subscribe": "訂閱",
+    "currentPlan": "當前計畫",
+    "earlyBird": "早鳥價"
+  },
+  "gate": {
+    "title": "高階功能",
+    "description": "此功能需要高階訂閱",
+    "unlock": "使用高階版解鎖",
+    "learnMore": "瞭解更多"
+  },
+  "limit": {
+    "title": "已達使用上限",
+    "aiMessages": "您已用完今日的Thera簽到次數",
+    "spiral": "您已達到每日螺旋中斷次數限制",
+    "calmNow": "您已達到每日Calm-Now次數限制",
+    "upgradePrompt": "升級以獲得無限訪問許可權"
+  },
+  "manage": {
+    "title": "管理訂閱",
+    "currentPlan": "當前計畫",
+    "nextBilling": "下個帳單日期",
+    "cancel": "取消訂閱",
+    "resume": "恢復訂閱",
+    "updatePayment": "更新付款方式"
+  },
+  "referral": {
+    "title": "推薦好友",
+    "description": "每成功推薦一位好友註冊，您將獲得{{days}}天免費使用時長",
+    "yourCode": "您的推薦碼",
+    "copy": "複製程式碼",
+    "copied": "已複製！",
+    "share": "分享",
+    "referrals": "您的推薦",
+    "pending": "待處理",
+    "converted": "已轉換"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "情緒螺旋打斷",
+        "benefit": "在最需要時獲得無限次危機支援"
+      },
+      "calmNow": {
+        "title": "即刻平靜",
+        "benefit": "無限次個人化的平靜技巧"
+      },
+      "aiChat": {
+        "title": "AI 簽到",
+        "benefit": "與你的 AI 夥伴無限次對話"
+      }
+    },
+    "dailyLimitReached": "已達每日上限",
+    "usedAllowance": "您今天的 {{feature}} 額度已用完。",
+    "resetsIn_one": "將在 {{count}} 小時後重置",
+    "resetsIn_other": "將在 {{count}} 小時後重置",
+    "upgradeToPremium": "升級到高階版",
+    "monthly": "按月",
+    "annual": "按年",
+    "perYear": "/年",
+    "maybeLater": "以後再說"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "出錯了",
+    "checkoutErrorDesc": "無法開始結帳，請重試。",
+    "manageErrorDesc": "無法開啟訂閱管理。",
+    "premiumActive": "高階版已啟用",
+    "renewsOn": "將於 {{date}} 續訂",
+    "manageSubscription": "管理訂閱",
+    "upgradeToPremium": "升級到高階版",
+    "unlimitedAiChat": "無限 AI 對話及更多功能",
+    "upgrade": "升級",
+    "premium": "高階版",
+    "monthly": "按月",
+    "annual": "按年",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "subscribeMonthly": "按月訂閱",
+    "subscribeAnnually": "按年訂閱"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "帶記憶功能的無限 AI 陪伴指導",
+      "unlimitedSpiralCalmNow": "無限次情緒螺旋打斷和即刻平靜",
+      "contextAware": "瞭解上下文的個人化回應",
+      "nightMode": "夜間模式",
+      "priorityAccess": "優先體驗新功能"
+    },
+    "welcomeTitle": "歡迎加入高階版！🎉",
+    "thankYou": "感謝您的訂閱！現在您已可使用全部高階功能。",
+    "unlockedFeatures": "您已解鎖的功能：",
+    "receiptNotice": "Stripe 已將收據傳送至您的郵箱。",
+    "tryAiCoaching": "立即體驗 AI 陪伴指導",
+    "continueToDashboard": "繼續前往儀表板"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "已達每日上限",
+    "usedAllMessages": "您今天的 {{limit}} 條免費 AI 訊息已全部用完。升級到高階版即可無限對話。",
+    "upgradeToPremium": "升級到高階版",
+    "messagesLeft_one": "今天還剩 {{count}} 條訊息",
+    "messagesLeft_other": "今天還剩 {{count}} 條訊息",
+    "upgrade": "升級"
+  },
+  "page": {
+    "meta": {
+      "title": "訂閱 | Theralink",
+      "description": "管理您的 Theralink 訂閱。"
+    },
+    "backToDashboard": "返回儀表板",
+    "heading": "訂閱"
+  }
+}
