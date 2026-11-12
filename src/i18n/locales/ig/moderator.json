@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Dashboard Nchịkwa",
+    "backToDashboard": "Dashboard"
+  },
+  "moderatorPage": {
+    "heading": "Ikpo Okwu Onye Nchịkwa",
+    "description": "Jikwaa circles, nyochaa ọkọlọtọ, ma debe obodo nchekwa.",
+    "flagsFull": "Ọkọlọtọ Ihe Egwu",
+    "flagsShort": "Ọkọlọtọ",
+    "circles": "Circles",
+    "strikes": "Ntụnye",
+    "logs": "Ndekọ",
+    "couldNotLoad": "Enweghị ike ibubata {{what}}",
+    "tryAgain": "Biko nwaa ọzọ.",
+    "flagResolved": "Edozila ọkọlọtọ",
+    "flagResolvedDescription": "Akara ọkọlọtọ ihe egwu dị ka edoziri.",
+    "genericError": "Njehie",
+    "failedToResolveFlag": "Enweghị ike idozi ọkọlọtọ.",
+    "strikeAdded": "Agbakwunyere ntụnye",
+    "strikeCount": "Onye ọrụ ugbu a nwere ntụnye {{count}}.",
+    "failedToAddStrike": "Enweghị ike ịgbakwunye ntụnye.",
+    "alreadyObserving": "Na-ele anya ugbu a",
+    "alreadyObservingDescription": "Ị bụrịị onye na-ele anya na circle a.",
+    "joinedAsObserver": "Sonyere dịka onye na-ele anya",
+    "joinedAsObserverDescription": "Ị nwere ike ịnweta njikọ nnọkọ circle a ugbu a.",
+    "failedToJoinObserver": "Enweghị ike isonye dịka onye na-ele anya.",
+    "leftCircle": "Ahapụrụ circle",
+    "leftCircleDescription": "Ị naghị ele circle a anya ọzọ.",
+    "failedToLeaveCircle": "Enweghị ike ịhapụ circle.",
+    "noMeetingLink": "Enweghị njikọ nnọkọ",
+    "noMeetingLinkDescription": "Njikọ nnọkọ adịghị maka circle a.",
+    "riskFlagsLoadLabel": "ọkọlọtọ ihe egwu",
+    "moderationLogsLoadLabel": "ndekọ nchịkwa",
+    "circlesLoadLabel": "circles"
+  },
+  "tabs": {
+    "flags": "Ọkọlọtọ Ihe Egwu",
+    "circles": "Circles M",
+    "strikes": "Ntụnye",
+    "logs": "Ndekọ"
+  },
+  "stats": {
+    "openFlags": "Ọkọlọtọ Mepere Emepe",
+    "assignedCircles": "Circles Enyere",
+    "totalStrikes": "Ntụnye Dum",
+    "resolvedToday": "Edoziri Taa"
+  },
+  "flags": {
+    "title": "Usoro Ọkọlọtọ Ihe Egwu",
+    "noFlags": "Ọ nweghị ọkọlọtọ mepere emepe",
+    "priority": "Ikpe Mbụ",
+    "high": "Elu",
+    "medium": "Etiti",
+    "low": "Ala",
+    "review": "Nyochaa",
+    "resolve": "Dozie",
+    "escalate": "Bulie na Admin",
+    "user": "Onye ọrụ",
+    "reason": "Ihe kpatara ya",
+    "createdAt": "Oge Emere Ọkọlọtọ",
+    "cardLabel": "Ọkọlọtọ Ihe Egwu",
+    "active": "Na-arụ ọrụ",
+    "userMeta": "Onye ọrụ: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Dozie Ọkọlọtọ Ihe Egwu",
+    "resolveDialogDescription": "Gbakwunye ndetu banyere otu e si dozie ọkọlọtọ a.",
+    "notesPlaceholder": "Ndetu idozi (nke ọ bụla)...",
+    "cancel": "Kagbuo",
+    "resolving": "Na-edozi...",
+    "markResolved": "Kaa dịka Edoziri"
+  },
+  "circles": {
+    "title": "Circles Enyere",
+    "noCircles": "Ọ nweghị circles enyere",
+    "nextSession": "Nnọkọ Na-esote",
+    "members": "Ndị otu",
+    "observe": "Lee anya",
+    "notes": "Ndetu Nnọkọ"
+  },
+  "strikes": {
+    "title": "Ntụnye Onye Ọrụ",
+    "issueStrike": "Nye Ntụnye",
+    "reason": "Ihe kpatara ya",
+    "violationType": "Ụdị Mmebi Iwu",
+    "user": "Onye ọrụ",
+    "issuedBy": "Onye Nyere Ya",
+    "issuedAt": "Oge Enyere Ya",
+    "noStrikes": "Ọ nweghị ntụnye enyere"
+  },
+  "logs": {
+    "title": "Ndekọ Nchịkwa",
+    "noLogs": "Ọ nweghị ndekọ",
+    "action": "Omume",
+    "moderator": "Onye Nchịkwa",
+    "timestamp": "Oge",
+    "details": "Nkọwa"
+  },
+  "violations": {
+    "harassment": "Mkpagbu",
+    "spam": "Spam",
+    "inappropriateContent": "Ọdịnaya Ezighị Ezi",
+    "privacyViolation": "Mmebi Nzuzo",
+    "other": "Ihe Ọzọ"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Onye Nchịkwa",
+    "roleShort": "Mod",
+    "dashboard": "Dashboard"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Ọkọlọtọ Ihe Egwu Na-arụ Ọrụ",
+    "activeCircles": "Circles Na-arụ Ọrụ",
+    "recentLogs": "Ndekọ Na-adịbeghị Anya",
+    "usersWithStrikes": "Ndị Ọrụ Nwere Ntụnye"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Ọ nweghị ndekọ nchịkwa ugbu a."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Ọ nweghị circles dị."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Ọ nweghị ọkọlọtọ ihe egwu na-arụ ọrụ. Ezigbo ọrụ!"
+  },
+  "observableCircleCard": {
+    "observing": "Na-ele anya",
+    "members": "{{count}}/10",
+    "joinMeeting": "Sonye na Nnọkọ",
+    "leaving": "Na-ahapụ...",
+    "leave": "Hapụ",
+    "joining": "Na-esonye...",
+    "observe": "Lee anya"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Onye ọrụ",
+    "strikeCount_one": "Ntụnye {{count}}",
+    "strikeCount_other": "Ntụnye {{count}}",
+    "addStrike": "Gbakwunye Ntụnye",
+    "confirmTitle": "Gbakwunye Ntụnye",
+    "confirmDescription": "Ị ji n'ezie gbakwunye ntụnye na {{name}}? Ugbu a ha nwere ntụnye {{count}}.",
+    "defaultUserLower": "onye ọrụ a",
+    "cancel": "Kagbuo",
+    "adding": "Na-agbakwunye..."
+  },
+  "strikesTab": {
+    "noStrikes": "Ọ nweghị ndị ọrụ nwere ntụnye."
+  }
+}
