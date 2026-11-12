@@ -481,6 +481,7 @@
       }
     },
     "howItWorksTitle": "How it works",
+    "howItWorksSubtitle": "Four steps from application to your first client.",
     "steps": {
       "apply": {
         "title": "Apply",

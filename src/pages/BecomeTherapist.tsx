@@ -13,6 +13,7 @@ import { SupportLink } from '@/components/shared/SupportLink';
 import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
+import therapistWorkspacePhoto from '@/assets/therapist-workspace-hero.webp';
 
 export default function BecomeTherapist() {
   const { t } = useTranslation('common');
@@ -115,8 +116,10 @@ export default function BecomeTherapist() {
 
       <main className="container mx-auto px-4 py-12 max-w-5xl">
         <>
-            {/* ─── Hero ─── */}
-            <div className="text-center max-w-3xl mx-auto mb-16 space-y-6">
+            {/* ─── Hero: text + a real photo, so the page doesn't open on an
+                all-text block before anything visual appears ─── */}
+            <div className="flex flex-wrap items-center gap-10 mb-16">
+            <div className="flex-1 min-w-[320px] text-center lg:text-left space-y-6">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
                 <Award className="h-4 w-4" />
                 {t('becomeTherapistPage.heroBadge')}
@@ -124,7 +127,7 @@ export default function BecomeTherapist() {
               <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">
                 {t('becomeTherapistPage.heroTitle')}
               </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 {t('becomeTherapistPage.heroSubtitle')}
               </p>
 
@@ -260,13 +263,48 @@ export default function BecomeTherapist() {
                 </div>
               )}
             </div>
+            <div className="flex-1 min-w-[280px]">
+              <img
+                src={therapistWorkspacePhoto}
+                alt=""
+                width={900}
+                height={600}
+                className="w-full h-[300px] object-cover rounded-3xl"
+              />
+            </div>
+            </div>
 
-            {/* ─── Benefits ─── */}
-            <section className="mb-16">
+            {/* ─── How It Works — moved here, right after the hero, so an
+                applicant sees the process before anything else: what
+                happens after they click Apply, not just why they should. ─── */}
+            <section id="how-it-works" className="mb-16 bg-primary/5 -mx-4 px-4 py-12 rounded-3xl" style={{ scrollMarginTop: '5rem' }}>
+              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-2">{t('becomeTherapistPage.howItWorksTitle')}</h2>
+              <p className="text-center text-sm text-muted-foreground mb-8">{t('becomeTherapistPage.howItWorksSubtitle', { defaultValue: 'Four steps from application to your first client.' })}</p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                {steps.map((s, i) => (
+                  <div key={s.step} className="relative text-center">
+                    <div className="w-9 h-9 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm mb-2">
+                      {s.step}
+                    </div>
+                    <h3 className="font-semibold text-foreground text-sm">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{s.description}</p>
+                    {i < steps.length - 1 && (
+                      <div className="hidden lg:block absolute top-[18px] -right-2 transform -translate-y-1/2">
+                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* ─── Why join — a plain divided list, not another grid of
+                boxed cards right after the How It Works band above ─── */}
+            <section className="mb-16 max-w-3xl mx-auto">
               <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-8">{t('becomeTherapistPage.whyJoinTitle')}</h2>
-              <div className="grid sm:grid-cols-2 border-t border-border">
+              <div className="grid sm:grid-cols-2 gap-x-10 gap-y-7">
                 {benefits.map((benefit) => (
-                  <div key={benefit.title} className="flex items-start gap-4 border-b border-border py-6 sm:px-6">
+                  <div key={benefit.title} className="flex items-start gap-4">
                     <div className="w-10 h-10 shrink-0 rounded-[10px] bg-primary/10 flex items-center justify-center">
                       <benefit.icon className="h-5 w-5 text-primary" strokeWidth={1.6} />
                     </div>
@@ -279,48 +317,17 @@ export default function BecomeTherapist() {
               </div>
             </section>
 
-            {/* ─── How It Works ─── */}
-            <section id="how-it-works" className="mb-16" style={{ scrollMarginTop: '5rem' }}>
-              <h2 className="font-display font-light text-2xl md:text-3xl text-center text-foreground mb-8">{t('becomeTherapistPage.howItWorksTitle')}</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                {steps.map((s, i) => (
-                  <div key={s.step} className="relative">
-                    <Card className="border-border h-full">
-                      <CardContent className="pt-6 text-center space-y-2">
-                        <div className="w-10 h-10 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
-                          {s.step}
-                        </div>
-                        <h3 className="font-semibold text-foreground">{s.title}</h3>
-                        <p className="text-sm text-muted-foreground">{s.description}</p>
-                      </CardContent>
-                    </Card>
-                    {i < steps.length - 1 && (
-                      <div className="hidden lg:block absolute top-1/2 -right-2 transform -translate-y-1/2">
-                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* ─── Requirements ─── */}
+            {/* ─── Requirements — a plain checklist, no outer card ─── */}
             <section className="mb-16 max-w-2xl mx-auto">
-              <Card className="border-border">
-                <CardHeader>
-                  <CardTitle className="text-center">{t('becomeTherapistPage.requirementsTitle')}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3">
-                    {requirements.map((req) => (
-                      <li key={req} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span className="text-foreground text-sm">{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+              <h2 className="font-display font-light text-2xl text-center text-foreground mb-6">{t('becomeTherapistPage.requirementsTitle')}</h2>
+              <ul className="space-y-3">
+                {requirements.map((req) => (
+                  <li key={req} className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                    <span className="text-foreground text-sm">{req}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             {/* ─── Pricing ─── */}
@@ -382,24 +389,22 @@ export default function BecomeTherapist() {
               <p className="text-center text-xs text-muted-foreground mt-4">{t('becomeTherapistPage.pricingFootnote')}</p>
             </section>
 
-            {/* ─── Bottom CTA ─── */}
+            {/* ─── Bottom CTA — a solid band, not a third bordered card ─── */}
             {status === 'none' && (
-              <section className="text-center max-w-xl mx-auto">
-                <Card className="border-primary/20 bg-primary/5">
-                  <CardContent className="pt-8 pb-8 space-y-4">
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                      <TheralinkMark className="h-7 w-7 text-primary" />
-                    </div>
-                    <h2 className="font-display font-light text-xl text-foreground">{t('becomeTherapistPage.readyToMakeDifference')}</h2>
-                    <p className="text-muted-foreground text-sm">
-                      {t('becomeTherapistPage.joinNetworkDesc')}
-                    </p>
-                    <Button size="lg" onClick={handleStartApplication} className="w-full sm:w-auto px-8">
-                      {t('becomeTherapistPage.applyNow')}
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </CardContent>
-                </Card>
+              <section className="text-center -mx-4 px-4 py-16 bg-foreground rounded-3xl">
+                <div className="max-w-xl mx-auto space-y-4">
+                  <div className="w-14 h-14 rounded-2xl bg-background/10 flex items-center justify-center mx-auto">
+                    <TheralinkMark className="h-7 w-7 text-background" />
+                  </div>
+                  <h2 className="font-display font-light text-2xl text-background">{t('becomeTherapistPage.readyToMakeDifference')}</h2>
+                  <p className="text-background/80 text-sm">
+                    {t('becomeTherapistPage.joinNetworkDesc')}
+                  </p>
+                  <Button size="lg" variant="secondary" onClick={handleStartApplication} className="w-full sm:w-auto px-8">
+                    {t('becomeTherapistPage.applyNow')}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
               </section>
             )}
           </>
