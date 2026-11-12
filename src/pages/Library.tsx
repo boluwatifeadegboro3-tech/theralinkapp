@@ -16,6 +16,8 @@ import { cn } from '@/lib/utils';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
 import lowMoodPhoto from '@/assets/topic-low-mood.webp';
 import burnoutPhoto from '@/assets/topic-burnout.webp';
+import sleepPhoto from '@/assets/topic-sleep.webp';
+import griefPhoto from '@/assets/topic-grief.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 
 /** Core programmes shown as photo cards, matched to real programme names. */
@@ -25,6 +27,19 @@ const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
   { match: /^burnout/i, photo: burnoutPhoto },
   { match: /^trauma/i, photo: lakePhoto },
 ];
+
+/**
+ * Guide-grid thumbnails, matched to real existing photo assets by guide id.
+ * Only guides with a genuine matching photo get one; the rest stay text-only
+ * rather than showing a placeholder image.
+ */
+const GUIDE_PHOTOS: Record<string, string> = {
+  'anxiety-body': anxietyPhoto,
+  'low-mood-action': lowMoodPhoto,
+  'burnout-rest': burnoutPhoto,
+  sleep: sleepPhoto,
+  'grief-process': griefPhoto,
+};
 
 /**
  * /library — On-demand reading. Describe what you are looking for and the
@@ -327,23 +342,33 @@ export default function Library() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {visibleGuides.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                onClick={() => setParams({ guide: g.id })}
-                className="text-left rounded-2xl bg-card border border-card-border p-4 transition-all hover:border-primary/40 hover:shadow-sm relative"
-              >
-                {guideState.get(g.id)?.bookmarked && (
-                  <BookmarkCheck className="absolute top-3 right-3 h-4 w-4 text-primary" aria-hidden />
-                )}
-                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                  <BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources
-                </div>
-                <p className="font-medium text-foreground leading-snug pr-5">{g.title}</p>
-                <p className="text-sm text-muted-foreground mt-1 leading-snug">{g.summary}</p>
-              </button>
-            ))}
+            {visibleGuides.map((g) => {
+              const photo = GUIDE_PHOTOS[g.id];
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setParams({ guide: g.id })}
+                  className="text-left rounded-2xl bg-card border border-card-border overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm relative"
+                >
+                  {guideState.get(g.id)?.bookmarked && (
+                    <BookmarkCheck className="absolute top-3 right-3 h-4 w-4 text-primary z-10" aria-hidden />
+                  )}
+                  {photo && (
+                    <div className="aspect-[16/7] overflow-hidden">
+                      <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    </div>
+                  )}
+                  <div className="p-4">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                      <BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources
+                    </div>
+                    <p className="font-medium text-foreground leading-snug pr-5">{g.title}</p>
+                    <p className="text-sm text-muted-foreground mt-1 leading-snug">{g.summary}</p>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 
