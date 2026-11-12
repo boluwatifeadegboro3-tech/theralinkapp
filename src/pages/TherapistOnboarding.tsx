@@ -23,6 +23,7 @@ import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import therapistOnboardingPhoto from '@/assets/therapist-workspace-hero.webp';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 import { CURRENCY_CODES, detectDefaultCurrency } from '@/lib/currencyUtils';
 import {
@@ -710,8 +711,16 @@ export default function TherapistOnboarding() {
   const MilestoneIcon = activeMilestone.icon;
 
   return (
-    <div className="min-h-screen bg-background py-8 px-5">
-      <div className="max-w-xl mx-auto">
+    <div className="min-h-screen bg-background lg:flex">
+      {/* Desktop-only photo panel, same real photo already used on the
+          Apply-to-be-a-Therapist page so the two connected flows share one
+          visual thread. Mobile keeps today's single-column card wizard
+          untouched. */}
+      <div className="hidden lg:block w-[460px] shrink-0">
+        <img src={therapistOnboardingPhoto} alt="" className="h-full w-full object-cover" />
+      </div>
+      <div className="flex-1 py-8 px-5 lg:flex lg:items-center lg:justify-center">
+      <div className="max-w-xl mx-auto w-full">
         {/* Brand */}
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
@@ -1361,6 +1370,7 @@ export default function TherapistOnboarding() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
