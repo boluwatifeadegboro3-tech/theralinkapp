@@ -1,0 +1,583 @@
+{
+  "title": "Mipangilio",
+  "save": "Hifadhi Mabadiliko",
+  "saving": "Inahifadhi...",
+  "saved": "Mabadiliko yamehifadhiwa kwa mafanikio",
+  "securitySettings": {
+    "title": "Usalama",
+    "description": "Simamia mipangilio ya usalama wa akaunti yako.",
+    "otherDevices": "Vifaa vingine",
+    "otherDevicesDescription": "Toka kwenye vipindi vyote isipokuwa hiki",
+    "signingOut": "Inatoka…",
+    "signOutOthers": "Toa vingine",
+    "password": "Nenosiri",
+    "passwordDescription": "Badilisha nenosiri la akaunti yako",
+    "change": "Badilisha",
+    "changePasswordTitle": "Badilisha Nenosiri",
+    "changePasswordDescription": "Weka nenosiri jipya kwa akaunti yako.",
+    "newPassword": "Nenosiri Jipya",
+    "newPasswordPlaceholder": "Weka nenosiri jipya",
+    "showPasswordAria": "Onyesha nenosiri",
+    "hidePasswordAria": "Ficha nenosiri",
+    "confirmPassword": "Thibitisha Nenosiri",
+    "confirmPasswordPlaceholder": "Thibitisha nenosiri jipya",
+    "cancel": "Ghairi",
+    "updating": "Inasasisha...",
+    "updatePassword": "Sasisha Nenosiri",
+    "error": "Hitilafu",
+    "toastSignedOutOthersTitle": "Vifaa vingine vimetolewa",
+    "toastSignedOutOthersDescription": "Kipindi kingine chochote kimekomeshwa. Kifaa hiki kinabaki kimeingia.",
+    "toastSignOutFailedDescription": "Imeshindwa kutoa vifaa vingine. Tafadhali jaribu tena.",
+    "toastPasswordTooShortTitle": "Nenosiri ni fupi sana",
+    "toastPasswordTooShortDescription": "Nenosiri linapaswa kuwa na angalau herufi 6.",
+    "toastPasswordsDontMatchTitle": "Manenosiri hayafanani",
+    "toastPasswordsDontMatchDescription": "Tafadhali hakikisha manenosiri yote mawili yanafanana.",
+    "toastPasswordUpdatedTitle": "Nenosiri limesasishwa",
+    "toastPasswordUpdatedDescription": "Nenosiri lako limebadilishwa kwa mafanikio.",
+    "toastUpdateFailedDescription": "Imeshindwa kusasisha nenosiri. Tafadhali jaribu tena."
+  },
+  "profile": {
+    "title": "Wasifu Wako",
+    "description": "Simamia akaunti yako na mapendeleo.",
+    "email": "Barua pepe",
+    "nickname": "Jina la Utani",
+    "nicknameLabel": "Jina la utani (si lazima)",
+    "nicknamePlaceholder": "Tukusalimu vipi?",
+    "memberSince": "Mwanachama tangu {{date}}",
+    "unknownDate": "Haijulikani",
+    "stats": {
+      "checkIns": "Kujisajili",
+      "modules": "Moduli",
+      "circles": "Vikundi"
+    }
+  },
+  "profilePage": {
+    "title": "Wasifu",
+    "description": "Utambulisho wako wa Theralink na maendeleo.",
+    "focusAreas": "Maeneo ya Lengo",
+    "focusAreasSelected": "{{count}} zimechaguliwa. Gusa kusasisha.",
+    "focusAreasEmpty": "Mwambie Theralink unachobeba sasa hivi.",
+    "settingsLinkTitle": "Mipangilio",
+    "settingsLinkDescription": "Mapendeleo, arifa, faragha, usalama na zaidi.",
+    "connectTherapist": "Unganika na mtaalamu wa tiba",
+    "theraTone": "Jinsi Thera anavyoongea nawe",
+    "founderView": "Mtazamo wa mwanzilishi →",
+    "couldNotSaveNickname": "Imeshindwa kuhifadhi jina la utani",
+    "couldNotSaveLocation": "Imeshindwa kuhifadhi eneo",
+    "couldNotSave": "Imeshindwa kuhifadhi",
+    "invalidNickname": "Jina la utani si sahihi",
+    "invalidNicknameDescription": "Jina la utani linaweza kuwa na herufi, nambari, nafasi, vistari na mistari ya chini pekee.",
+    "settingsSaved": "Mipangilio imehifadhiwa",
+    "settingsSavedDescription": "Mabadiliko yako yamehifadhiwa.",
+    "genericError": "Hitilafu",
+    "genericErrorDescription": "Kuna hitilafu imetokea."
+  },
+  "subscription": {
+    "title": "Usajili",
+    "description": "Simamia usajili wako wa Theralink"
+  },
+  "goals": {
+    "title": "Mipangilio ya Malengo",
+    "description": "Sasisha maeneo yako ya lengo na malengo"
+  },
+  "location": {
+    "title": "Eneo na Saa",
+    "country": "Nchi",
+    "timezone": "Eneo la Saa",
+    "cardTitle": "Eneo",
+    "cardDescription": "Hutumika kuonyesha rasilimali za dharura zinazofaa na muda wa vipindi.",
+    "countryPlaceholder": "Chagua nchi yako",
+    "timezonePlaceholder": "Chagua eneo lako la saa",
+    "timezoneHint": "Muda wa vipindi vya kikundi cha wenzako utaonyeshwa kwa eneo lako la saa."
+  },
+  "notifications": {
+    "title": "Arifa",
+    "description": "Simamia jinsi na wakati unapopokea arifa",
+    "checkInReminder": "Kikumbusho cha kujisajili kila siku",
+    "checkInTime": "Muda wa kikumbusho",
+    "circleReminders": "Vikumbusho vya kipindi cha kikundi",
+    "weeklySummary": "Muhtasari wa maendeleo wa kila wiki",
+    "milestones": "Arifa za mafanikio"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Mipangilio ya arifa · Theralink",
+    "pageDescription": "Simamia mapendeleo yako ya arifa.",
+    "heading": "Mipangilio ya arifa",
+    "subheading": "Dhibiti vikumbusho, uhamasishaji, na barua pepe ambazo Theralink inakutumia.",
+    "couldNotSave": "Imeshindwa kuhifadhi"
+  },
+  "appearance": {
+    "title": "Mwonekano",
+    "description": "Rekebisha jinsi Theralink inavyoonekana",
+    "theme": "Mandhari",
+    "themeLight": "Angavu",
+    "themeDark": "Giza",
+    "themeSystem": "Mfumo",
+    "voice": "Sauti",
+    "voiceDescription": "Chagua sauti kwa maudhui yanayosomwa kwa sauti"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Mandhari",
+    "themeCardDescription": "Angavu, giza, au fuata mpangilio wa kifaa chako.",
+    "themeLight": "Angavu",
+    "themeDark": "Giza",
+    "themeSystem": "Mfumo",
+    "voiceCardTitle": "Sauti",
+    "voiceCardDescription": "Chagua sauti kwa maudhui yanayosomwa kwa sauti.",
+    "voiceSamplePhrase": "Hii ni mfano wa jinsi ninavyosikika. Nipo hapa kukuongoza katika safari yako ya ustawi.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Sauti ya kike yenye joto, tulivu",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Sauti ya kiume laini",
+    "loading": "Inapakia...",
+    "stop": "Simamisha",
+    "preview": "Hakikisho",
+    "voiceDisclaimer": "Sauti za AI zinaendeshwa na ElevenLabs. Inarudi kwenye sauti ya kivinjari ikiwa haipatikani.",
+    "textSizeCardTitle": "Ukubwa wa maandishi",
+    "textSizeCardDescription": "Fanya maandishi katika programu yote kuwa madogo au makubwa zaidi, bila kujali ukuzaji wa kivinjari chako.",
+    "textSizeSmall": "Ndogo",
+    "textSizeMedium": "Kati",
+    "textSizeLarge": "Kubwa",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Lugha",
+    "description": "Chagua lugha unayoipendelea",
+    "current": "Lugha ya sasa",
+    "select": "Chagua lugha"
+  },
+  "tone": {
+    "title": "Jinsi Thera anavyoongea nawe",
+    "description": "Thera na mipango yako ya kila siku inafuata haya. Yabadilishe wakati wowote.",
+    "saving": "Inahifadhi",
+    "saved": "Imehifadhiwa",
+    "nameLabel": "Tukuite nani?",
+    "namePlaceholder": "Jina lako, jina la utani, chochote",
+    "pronounsLabel": "Matamshi yako",
+    "pronounsCustomPlaceholder": "Au andika yako mwenyewe",
+    "preferNotToSay": "Napendelea kutojibu",
+    "languagePrefsLabel": "Mapendeleo ya lugha",
+    "languagePrefsHint": "Chagua hadi 2. Thera atayafuata kila wakati. Acha wazi ikiwa hauna mapendeleo.",
+    "options": {
+      "plain_language": {
+        "label": "Lugha rahisi",
+        "hint": "Hakuna maneno magumu ya kliniki au tiba."
+      },
+      "gender_neutral": {
+        "label": "Maneno yasiyoegemea jinsia",
+        "hint": "Epuka maneno yenye jinsia kabisa."
+      },
+      "no_toxic_positivity": {
+        "label": "Ruka uhamasishaji wa kupita kiasi",
+        "hint": "Hakuna \"unaweza\" au mwangaza wa kulazimishwa."
+      },
+      "direct": {
+        "label": "Niongelee moja kwa moja",
+        "hint": "Sema kitu hicho. Ufunguzi laini pungufu."
+      },
+      "no_diagnosis_language": {
+        "label": "Epuka maneno ya utambuzi wa ugonjwa",
+        "hint": "Eleza uzoefu, si lebo."
+      },
+      "shorter_replies": {
+        "label": "Weka majibu mafupi",
+        "hint": "Sentensi chache, si vifungu."
+      },
+      "tough_love": {
+        "label": "Nina sawa na upendo mgumu",
+        "hint": "Thera anaweza kuwa wazi wakati kutaja mfumo kutasaidia zaidi kuliko faraja. Kamwe wakati wa mazungumzo ya usalama."
+      }
+    },
+    "saveFailedTitle": "Kuhifadhi kumeshindwa"
+  },
+  "circles": {
+    "title": "Vikundi Vyangu",
+    "description": "Simamia uanachama wako wa vikundi"
+  },
+  "privacy": {
+    "title": "Faragha na Data",
+    "description": "Dhibiti mipangilio yako ya data na faragha"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Pakua data yangu",
+    "description": "Pata nakala ya kila kitu ulichohifadhi kwenye Theralink - kujisajili, tathmini, historia ya Lengo la Leo, hatua zilizokamilika na maandishi ya zana - kama PDF.",
+    "downloadPdf": "Pakua kama PDF",
+    "preparing": "Inaandaa...",
+    "exportReadyTitle": "Data yako iko tayari",
+    "exportReadyDesc": "Upakuaji unapaswa kuanza kiotomatiki.",
+    "exportFailedTitle": "Imeshindwa kuandaa data yako",
+    "exportFailedDesc": "Kuna hitilafu imetokea. Tafadhali jaribu tena.",
+    "pdf": {
+      "title": "Data Yako ya Theralink",
+      "exported": "Imehamishwa: {{date}}",
+      "account": "Akaunti: {{account}}",
+      "noRecords": "Hakuna rekodi.",
+      "sections": {
+        "profile": "Wasifu",
+        "checkIns": "Kujisajili",
+        "assessments": "Tathmini za Kliniki",
+        "focusRecommendations": "Historia ya Lengo la Leo",
+        "actionCompletions": "Hatua Zilizokamilika",
+        "toolEntries": "Maandishi ya Zana"
+      }
+    }
+  },
+  "security": {
+    "title": "Usalama",
+    "description": "Nenosiri na usalama wa akaunti",
+    "changePassword": "Badilisha Nenosiri"
+  },
+  "moreFeatures": {
+    "title": "Vipengele Zaidi",
+    "description": "Chunguza chaguo za msaada za ziada",
+    "findTherapist": "Pata Mtaalamu wa Tiba",
+    "enterprisePortal": "Mlango wa Biashara"
+  },
+  "consoleAccess": {
+    "title": "Ufikiaji wa Dashibodi",
+    "description": "Una ufikiaji wa kitaalamu kwenye jukwaa hili.",
+    "therapistPortal": "Mlango wa Mtaalamu",
+    "moderatorConsole": "Dashibodi ya Msimamizi",
+    "adminConsole": "Dashibodi ya Msimamizi Mkuu"
+  },
+  "dangerZone": {
+    "title": "Eneo la Hatari",
+    "description": "Vitendo visivyoweza kutenduliwa vya akaunti",
+    "deleteAccount": "Futa Akaunti",
+    "deleteWarning": "Hatua hii haiwezi kutenduliwa. Data yako yote itafutwa kabisa."
+  },
+  "aiConsentSettings": {
+    "intro": "Unachagua AI ya Theralink inayoweza kufanya nini. Mipangilio hii inatekelezwa kwenye seva zetu, si tu kwenye programu. Maudhui yako hayatumiwi kamwe kufundisha miundo ya AI.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Msaada wa AI (Thera)",
+        "description": "Zima kusimamisha vipengele vyote vya AI. Hakuna unachoandika kinachotumwa kwa modeli ya AI wakati hii imezimwa."
+      },
+      "personalization": {
+        "title": "Mapendekezo ya kibinafsi",
+        "description": "Inamwezesha Thera kutumia kujisajili kwako na tafakari zako kuunda Lengo la Leo na ufahamu."
+      },
+      "memory": {
+        "title": "Kumbuka mambo kati ya vipindi",
+        "description": "Inahifadhi maelezo mafupi kuhusu kinachokuhusu ili usihitaji kujirudia."
+      },
+      "therapistSharing": {
+        "title": "Shiriki muhtasari na mtaalamu wangu",
+        "description": "Inatumika tu ikiwa umeunganika na mtaalamu wa tiba. Inadhibiti muhtasari wa kipindi kiotomatiki na ripoti za muhtasari."
+      },
+      "toolkitSharing": {
+        "title": "Shiriki shughuli yangu ya Zana na Momenti na mtaalamu wangu",
+        "description": "Inatumika tu ikiwa umeunganika na mtaalamu wa tiba na una ushiriki umewashwa hapo juu. Imezimwa kwa default. Mazoezi mapya ya Zana na Momenti hayatajumuishwa katika maandalizi ya kipindi hadi utakapoyawasha."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Ripoti hitilafu",
+    "description": "Tuambie kilichokosewa. Ripoti yako inaenda moja kwa moja kwa timu ya Theralink.",
+    "placeholder": "Nini kilitokea? Skrini gani? Ulitarajia nini?",
+    "emailLink": "Au tutumie barua pepe na kiambatisho",
+    "sending": "Inatuma…",
+    "submit": "Tuma ripoti",
+    "errors": {
+      "tooShort": "Tafadhali elezea tatizo kwa undani zaidi kidogo.",
+      "notSignedIn": "Unapaswa kuwa umeingia kuripoti hitilafu."
+    },
+    "toasts": {
+      "sendFailed": "Imeshindwa kutuma ripoti. Tafadhali tuma barua pepe info@theralinkapp.me badala yake.",
+      "sent": "Asante. Ripoti yako imetumwa kwa timu."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Msaada na usaidizi",
+    "emailSupport": "Barua pepe ya msaada",
+    "emailSupportDesc": "info@theralinkapp.me. tunajibu ndani ya siku moja ya kazi",
+    "contactForm": "Fomu ya mawasiliano",
+    "contactFormDesc": "Tutumie ujumbe na viambatisho."
+  },
+  "circleMemberships": {
+    "title": "Vikundi Vyangu",
+    "description": "Vikundi vya msaada wa wenzako ulivyojiunga navyo.",
+    "loading": "Inapakia...",
+    "emptyState": "Hujajiunga na kikundi chochote cha wenzako bado.",
+    "browseCircles": "Vinjari Vikundi",
+    "browseMoreCircles": "Vinjari Vikundi Zaidi",
+    "waitlistBadge": "Orodha ya Kusubiri",
+    "leaveCircleAria": "Ondoka {{title}}",
+    "leaveDialog": {
+      "title": "Ondoka Kikundi?",
+      "description": "Una hakika unataka kuondoka \"{{title}}\"? Unaweza kujiunga tena wakati wowote, lakini unaweza kuwekwa kwenye orodha ya kusubiri.",
+      "leaving": "Inaondoka...",
+      "confirm": "Ondoka Kikundi"
+    },
+    "toasts": {
+      "errorTitle": "Hitilafu",
+      "leaveFailed": "Imeshindwa kuondoka kikundi. Tafadhali jaribu tena.",
+      "leftTitle": "Umeondoka kikundi",
+      "leftDescription": "Umeondoka \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Unganika na mtaalamu wa tiba",
+    "descriptionConnected": "Umeunganika. Kila kitu unachochagua kushiriki kinamfikia.",
+    "descriptionNotConnected": "Una mwaliko kutoka kwa mtaalamu wako? Ongeza kiungo au msimbo hapa.",
+    "connectedWithPrefix": "Umeunganika na",
+    "defaultTherapistName": "mtaalamu wako",
+    "view": "Tazama",
+    "findTherapist": "Au pata mtaalamu wa tiba"
+  },
+  "dangerZoneCard": {
+    "title": "Eneo la Hatari",
+    "description": "Kufuta akaunti yako kutaifanya data yako isiwe na utambulisho. Kumbukumbu zinazohusiana na usalama zinaweza kudumishwa.",
+    "deleteAccount": "Futa Akaunti",
+    "notAuthenticatedError": "Haujaingia",
+    "genericError": "Kuna hitilafu imetokea.",
+    "dialog": {
+      "title": "Futa Akaunti?",
+      "description": "Hatua hii haiwezi kutenduliwa. Data ya wasifu wako itafanywa isiwe na utambulisho, lakini kumbukumbu zinazohusiana na usalama zinaweza kudumishwa kwa kuzingatia sheria.",
+      "deleting": "Inafuta...",
+      "confirm": "Ndiyo, Futa Akaunti Yangu"
+    },
+    "toasts": {
+      "deletedTitle": "Akaunti imefutwa",
+      "deletedDescription": "Akaunti yako imefutwa kabisa.",
+      "errorTitle": "Hitilafu"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Ugunduzi",
+    "sectionHeading": "Kuwa unapatikana kwa wateja wapya",
+    "sectionDescription": "Theralink inaweza kukuorodhesha kwenye ukurasa wetu wa umma wa 'Pata mtaalamu wa tiba'. Unadhibiti kama utaorodheshwa. Mabadiliko yanaanza kutumika papo hapo.",
+    "listMeLabel": "Niorodheshe kwenye ukurasa wa Pata mtaalamu wa tiba wa Theralink",
+    "liveBadge": "Inatumika",
+    "allFieldsRequired": "Sehemu zote zinahitajika kuwa hai. Marekebisho yanahifadhi na kuchapisha tena papo hapo.",
+    "displayNameLabel": "Jina la umma la kuonyesha",
+    "photoLabel": "Picha",
+    "modalityLabel": "Mbinu",
+    "modalityPlaceholder": "mfano Jumuishi",
+    "regionLabel": "Eneo au jiji (Uingereza)",
+    "regionPlaceholder": "mfano London, Manchester",
+    "bioLabel": "Wasifu wa umma (sentensi 2, herufi 280 upeo)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Lugha zinazozungumzwa",
+    "accreditationBodyLabel": "Taasisi ya utambuzi",
+    "accreditationBodyPlaceholder": "mfano BACP",
+    "accreditationNumberLabel": "Nambari ya usajili",
+    "showAccreditationLabel": "Onyesha utambuzi wangu kwa umma",
+    "focusAreasLabel": "Ninachosaidia nacho",
+    "focusAreasPlaceholder": "Ongeza yako mwenyewe (mfano Wasiwasi wa baada ya kujifungua). Bonyeza Enter",
+    "sessionFormatLabel": "Mtindo wa kipindi",
+    "acceptingClientsLabel": "Ninapokea wateja wapya kwa sasa",
+    "saving": "Inahifadhi…",
+    "saveChanges": "Hifadhi mabadiliko",
+    "saveAndGoLive": "Hifadhi na uanze kutumika",
+    "deleteProfileButton": "Futa wasifu wangu wa umma",
+    "deleteProfileHint": "Inakuondoa kutoka Pata Mtaalamu wa Tiba na kufuta maelezo yako ya orodha ya umma. Akaunti yako inabaki salama.",
+    "confirmDeleteProfile": "Futa wasifu wako wa umma?\n\nHii inakuondoa kutoka Pata Mtaalamu wa Tiba na kufuta maelezo yako ya orodha ya umma (picha, wasifu, maeneo ya lengo, n.k.). Akaunti yako na data ya kibinafsi haziathiriwi. Unaweza kutengeneza upya orodha yako wakati wowote.",
+    "modalitySuggestions": [
+      "Jumuishi",
+      "CBT",
+      "Kisaikolojia-Mienendo",
+      "Inayomlenga Mtu",
+      "Kibinadamu",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "Kiingereza",
+      "Kihispania",
+      "Kifaransa",
+      "Kijerumani",
+      "Kiitaliano",
+      "Kireno",
+      "Kipolandi",
+      "Kiarabu",
+      "Kiurdu",
+      "Kihindi",
+      "Kimandarini",
+      "Kikantoni"
+    ],
+    "sessionFormats": {
+      "in_person": "Ana kwa ana",
+      "online": "Mtandaoni",
+      "both": "Vyote viwili"
+    },
+    "toasts": {
+      "updateFailedTitle": "Imeshindwa kusasisha orodha yako",
+      "notChangedTitle": "Orodha yako haikubadilika",
+      "notChangedDescription": "Tafadhali jaribu tena, au wasiliana na msaada kwa info@theralinkapp.me ikiwa inaendelea kutokea.",
+      "liveTitle": "Uko hai kwenye Pata mtaalamu wa tiba",
+      "liveAddDetails": "Ongeza maelezo yako hapa chini ili wateja waone wasifu kamili.",
+      "removedTitle": "Umeondolewa kutoka ukurasa wa umma",
+      "removedDescription": "Hautaonekana kwenye Pata mtaalamu wa tiba.",
+      "uploadFailedTitle": "Kupakia kumeshindwa",
+      "allFieldsRequiredTitle": "Sehemu zote zinahitajika",
+      "allFieldsRequiredDescription": "Tafadhali kamilisha kila sehemu kabla ya kuanza kutumika.",
+      "bioTooLongTitle": "Wasifu ni mrefu sana",
+      "bioTooLongDescription": "Tafadhali weka wasifu wako chini ya herufi 280.",
+      "errorTitle": "Hitilafu",
+      "savedNotListedTitle": "Imehifadhiwa, lakini haijaorodheshwa",
+      "liveClientsDescription": "Wateja sasa wanaweza kukugundua na kukutumia ujumbe.",
+      "profileDeletedTitle": "Wasifu wa umma umefutwa",
+      "profileDeletedDescription": "Hauko tena kwenye orodha ya Pata Mtaalamu wa Tiba.",
+      "savedTitle": "Mabadiliko yamehifadhiwa",
+      "savedDescription": "Wasifu wako wa umma umesasishwa."
+    },
+    "saved": "Imehifadhiwa"
+  },
+  "notificationSettingsCard": {
+    "title": "Arifa",
+    "description": "Chagua masasisho unayopenda kupokea.",
+    "dailyQuote": {
+      "label": "Dakika kwa leo",
+      "description": "Tafakari fupi na mwaliko laini wa kujisajili, kwa muda unaochagua hapa chini"
+    },
+    "circleReminders": {
+      "label": "Vikumbusho vya Kipindi cha Kikundi",
+      "description": "Pokea arifa kabla ya vipindi vyako vya kikundi cha wenzako"
+    },
+    "weeklySummary": {
+      "label": "Muhtasari wa Maendeleo wa Kila Wiki",
+      "description": "Muhtasari wa kila wiki wa safari yako ya ustawi, Jumapili kwa muda unaochagua hapa chini"
+    },
+    "milestones": {
+      "label": "Mafanikio ya Alama za Hatua",
+      "description": "Sherehekea unapofikia alama mpya za hatua"
+    },
+    "checkinReminder": {
+      "label": "Kikumbusho cha Kujisajili Kila Siku",
+      "description": "Uhamasishaji laini wa kukamilisha kujisajili kwako kwa siku, kwa muda unaochagua hapa chini"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Tukufikie saa ngapi?",
+    "description": "Chagua muda sahihi kwa kikumbusho chako cha kujisajili kila siku, dakika ya kila siku, na muhtasari wa maendeleo wa kila wiki. Uhamasishaji laini, kwa ratiba yako, si yetu.",
+    "sendLabel": "Tuma vikumbusho vyangu saa",
+    "helperText": "Kwa muda wako wa eneo ({{timezone}}). Washa au zima vikumbusho mahususi hapo juu.",
+    "toasts": {
+      "saveFailedTitle": "Imeshindwa kuhifadhi",
+      "saved": "Imehifadhiwa"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Futa Historia ya Kujisajili",
+    "clearHistoryDescription": "Futa kabisa kujisajili kwako kwote kwa hisia",
+    "clearButton": "Futa",
+    "retentionNotice": "Baadhi ya data inayohusiana na usalama inaweza kudumishwa kwa kuzingatia sera za jukwaa.",
+    "dialog": {
+      "title": "Futa Historia ya Kujisajili?",
+      "description": "Hii itafuta kabisa kujisajili kwako kwote kwa hisia. Hatua hii haiwezi kutenduliwa. Data yako ya mwelekeo na ufahamu itasasishwa kuanzia upya.",
+      "clearing": "Inafuta...",
+      "confirm": "Ndiyo, Futa Historia"
+    },
+    "toasts": {
+      "clearedTitle": "Kujisajili kumefutwa",
+      "clearedDescription": "Historia yako ya kujisajili imefutwa.",
+      "errorTitle": "Hitilafu",
+      "errorDescription": "Imeshindwa kufuta kujisajili. Tafadhali jaribu tena."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Vikumbusho",
+    "unsupportedDescription": "Kifaa hiki au kivinjari hiki hakitumii arifa. Unaweza bado kutumia Theralink kwa kawaida. Hakuna kinachotegemea vikumbusho.",
+    "supportedDescription": "Uhamasishaji laini kwenye kifaa hiki. Unachagua muda, na unaweza kuzima kila kitu kwa kitufe kimoja.",
+    "master": {
+      "label": "Arifa",
+      "blockedDescription": "Imezuiwa na kivinjari chako. Ruhusu arifa kwa Theralink kwenye mipangilio ya kivinjari chako kuzianzisha hizi.",
+      "enabledDescription": "Washa vikumbusho kwa kifaa hiki."
+    },
+    "dailyReminder": {
+      "label": "Kikumbusho cha kujisajili kila siku",
+      "description": "Kinatumwa tu ikiwa hujajisajili tayari."
+    },
+    "reminderTime": {
+      "label": "Muda wa kikumbusho",
+      "description": "Kinatumwa kwa muda wako wa eneo."
+    },
+    "weeklyProgress": {
+      "label": "Maendeleo ya kila wiki",
+      "description": "Mtazamo wa asubuhi ya Jumapili wa jinsi wiki yako ilivyokwenda."
+    },
+    "focusReminders": {
+      "label": "Vikumbusho vya lengo",
+      "description": "Wakati lengo ulilochagua linafikia mwisho wa muda wake."
+    },
+    "toasts": {
+      "notEnabledTitle": "Arifa hazijaanzishwa",
+      "blockedDescription": "Kivinjari chako kinazuia arifa za Theralink. Unaweza kuziruhusu kwenye mipangilio ya kivinjari chako.",
+      "genericFailDescription": "Hatukuweza kuanzisha arifa sasa hivi.",
+      "onTitle": "Arifa zimewashwa",
+      "onDescription": "Tutatuma tu unachochagua hapa chini.",
+      "offTitle": "Arifa zimezimwa"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Afya ya usalama",
+    "descriptionAllClear": "Kila kitu kinaonekana vizuri. Tutakujulisha ikiwa kuna chochote kinachohitaji umakini.",
+    "descriptionIssues": "Mambo machache unayoweza kurekebisha kwa mgusso mmoja kudumisha akaunti yako salama.",
+    "checking": "Inakagua akaunti yako…",
+    "allClear": "Kila kitu ni sawa",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Barua pepe haijathibitishwa",
+        "detail": "Thibitisha barua pepe yako kurejesha akaunti yako ikiwa utapoteza ufikiaji wakati wowote."
+      },
+      "resendLink": "Tuma kiungo tena",
+      "sending": "Inatuma…",
+      "twoStepOff": {
+        "title": "Uthibitisho wa hatua mbili umezimwa",
+        "detail": "Ongeza msimbo kutoka programu ya uthibitishaji kwa kila kuingia."
+      },
+      "turnOn": "Washa",
+      "staleSignIn": {
+        "title": "Muda mrefu tangu uingie",
+        "detail": "Zimepita zaidi ya siku 30. Ingia tena kusasisha kipindi chako."
+      },
+      "reauthenticate": "Thibitisha tena",
+      "changePassword": {
+        "title": "Sasisha nenosiri lako",
+        "detail": "Tabia nzuri kila miezi michache. Chagua kitu kirefu na cha kipekee."
+      },
+      "change": "Badilisha"
+    },
+    "toasts": {
+      "verificationSentTitle": "Uthibitisho umetumwa",
+      "verificationSentDescription": "Angalia {{email}} kwa kiungo.",
+      "resendFailedTitle": "Imeshindwa kutuma tena"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Ziara ya bidhaa",
+    "therapistDescription": "Mwongozo wa dashibodi yako: wateja, maombi, vipindi, maelezo, kazi na kugundulika.",
+    "clientDescription": "Mwongozo wa Theralink: kujisajili, Thera, zana zako, njia zilizoelekezwa na maendeleo.",
+    "cta": "Fanya ziara tena"
+  },
+  "twoStepVerificationCard": {
+    "title": "Uthibitisho wa hatua mbili",
+    "description": "Ongeza msimbo wa ziada kutoka programu ya uthibitishaji kwa kila kuingia. Inapendekezwa sana kwa akaunti za watibabu.",
+    "checking": "Inakagua…",
+    "enabledLabel": "Imewashwa",
+    "turnOff": "Zima",
+    "notEnabledLabel": "Haijawashwa",
+    "setUp": "Weka tayari",
+    "confirmDisable": "Zima uthibitisho wa hatua mbili? Hii inapunguza usalama wa akaunti yako.",
+    "qrAlt": "Msimbo wa QR wa uthibitisho wa hatua mbili",
+    "manualCodeLabel": "Au weka msimbo huu mwenyewe:",
+    "codeLabel": "Msimbo wa tarakimu 6",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Thibitisha na uwashe",
+    "dialog": {
+      "title": "Weka tayari uthibitisho wa hatua mbili",
+      "description": "Changanua msimbo wa QR kwa programu ya uthibitishaji (1Password, Authy, Google Authenticator), kisha weka msimbo wa tarakimu 6 unaoonyeshwa."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Imewashwa tayari",
+      "alreadyEnabledDescription": "Uthibitisho wa hatua mbili umewashwa tayari kwa akaunti hii.",
+      "enrollFailedTitle": "Imeshindwa kuanzisha usajili",
+      "enabledTitle": "Uthibitisho wa hatua mbili umewashwa",
+      "enabledDescription": "Utaombwa msimbo wakati wa kuingia ijayo.",
+      "verificationFailedTitle": "Uthibitisho umeshindwa",
+      "disableFailedTitle": "Imeshindwa kuzima",
+      "disabledTitle": "Uthibitisho wa hatua mbili umezimwa"
+    }
+  }
+}
