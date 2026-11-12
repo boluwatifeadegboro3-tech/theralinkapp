@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import {
   ArrowLeft, X, Bell, Calendar, MessageCircle, UserPlus,
-  CheckCircle2, Share2, Megaphone, AlarmClock,
+  CheckCircle2, Share2, Megaphone, AlarmClock, Settings,
 } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
@@ -99,15 +99,24 @@ export default function Notifications() {
             <ArrowLeft className="h-4 w-4" />
             {t('notificationsPage.back')}
           </button>
-          {anyUnread && (
-            <button
-              type="button"
-              onClick={() => markAllRead()}
-              className="text-xs text-primary underline underline-offset-2 hover:text-primary/80"
+          <div className="flex items-center gap-3.5">
+            {anyUnread && (
+              <button
+                type="button"
+                onClick={() => markAllRead()}
+                className="text-xs text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                {t('notificationsPage.markAllRead')}
+              </button>
+            )}
+            <Link
+              to={settingsHref}
+              aria-label={t('notificationsPage.notificationSettings')}
+              className="inline-flex p-0.5 text-muted-foreground hover:text-foreground transition-colors"
             >
-              {t('notificationsPage.markAllRead')}
-            </button>
-          )}
+              <Settings className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -211,11 +220,6 @@ export default function Notifications() {
           );
         })}
 
-        <div className="mt-10 text-center">
-          <Link to={settingsHref} className="text-xs text-muted-foreground underline underline-offset-2">
-            {t('notificationsPage.notificationSettings')}
-          </Link>
-        </div>
       </main>
     </div>
   );
