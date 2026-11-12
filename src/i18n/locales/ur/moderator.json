@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "ماڈریشن ڈیش بورڈ",
+    "backToDashboard": "ڈیش بورڈ"
+  },
+  "moderatorPage": {
+    "heading": "ماڈریٹر کنسول",
+    "description": "سرکلز کا انتظام کریں، نشانات کا جائزہ لیں، اور کمیونٹی کو محفوظ رکھیں۔",
+    "flagsFull": "خطرے کے نشانات",
+    "flagsShort": "نشانات",
+    "circles": "سرکلز",
+    "strikes": "اسٹرائیکس",
+    "logs": "لاگز",
+    "couldNotLoad": "{{what}} لوڈ نہیں ہو سکا",
+    "tryAgain": "براہ کرم دوبارہ کوشش کریں۔",
+    "flagResolved": "نشان حل ہو گیا",
+    "flagResolvedDescription": "خطرے کے نشان کو حل شدہ کے طور پر نشان زد کر دیا گیا ہے۔",
+    "genericError": "خرابی",
+    "failedToResolveFlag": "نشان حل کرنے میں ناکامی۔",
+    "strikeAdded": "اسٹرائیک شامل ہو گیا",
+    "strikeCount": "صارف کے پاس اب {{count}} اسٹرائیک(س) ہیں۔",
+    "failedToAddStrike": "اسٹرائیک شامل کرنے میں ناکامی۔",
+    "alreadyObserving": "پہلے سے مشاہدہ کر رہے ہیں",
+    "alreadyObservingDescription": "آپ اس سرکل میں پہلے سے ایک مشاہدہ کار ہیں۔",
+    "joinedAsObserver": "مشاہدہ کار کے طور پر شامل ہو گئے",
+    "joinedAsObserverDescription": "اب آپ اس سرکل کے میٹنگ لنک تک رسائی حاصل کر سکتے ہیں۔",
+    "failedToJoinObserver": "مشاہدہ کار کے طور پر شامل ہونے میں ناکامی۔",
+    "leftCircle": "سرکل چھوڑ دیا",
+    "leftCircleDescription": "اب آپ اس سرکل کا مشاہدہ نہیں کر رہے۔",
+    "failedToLeaveCircle": "سرکل چھوڑنے میں ناکامی۔",
+    "noMeetingLink": "کوئی میٹنگ لنک نہیں",
+    "noMeetingLinkDescription": "اس سرکل کے لیے میٹنگ لنک دستیاب نہیں ہے۔",
+    "riskFlagsLoadLabel": "خطرے کے نشانات",
+    "moderationLogsLoadLabel": "ماڈریشن لاگز",
+    "circlesLoadLabel": "سرکلز"
+  },
+  "tabs": {
+    "flags": "خطرے کے نشانات",
+    "circles": "میرے سرکلز",
+    "strikes": "اسٹرائیکس",
+    "logs": "لاگز"
+  },
+  "stats": {
+    "openFlags": "کھلے نشانات",
+    "assignedCircles": "تفویض شدہ سرکلز",
+    "totalStrikes": "کل اسٹرائیکس",
+    "resolvedToday": "آج حل شدہ"
+  },
+  "flags": {
+    "title": "خطرے کے نشان کی قطار",
+    "noFlags": "کوئی کھلا نشان نہیں",
+    "priority": "ترجیح",
+    "high": "زیادہ",
+    "medium": "درمیانی",
+    "low": "کم",
+    "review": "جائزہ لیں",
+    "resolve": "حل کریں",
+    "escalate": "ایڈمن کو بھیجیں",
+    "user": "صارف",
+    "reason": "وجہ",
+    "createdAt": "نشان زد کیا گیا",
+    "cardLabel": "خطرے کا نشان",
+    "active": "فعال",
+    "userMeta": "صارف: {{id}}... • {{date}}",
+    "resolveDialogTitle": "خطرے کا نشان حل کریں",
+    "resolveDialogDescription": "اس بارے میں نوٹس شامل کریں کہ یہ نشان کیسے حل ہوا۔",
+    "notesPlaceholder": "حل کے نوٹس (ایچھک)...",
+    "cancel": "منسوخ کریں",
+    "resolving": "حل ہو رہا ہے...",
+    "markResolved": "حل شدہ کے طور پر نشان زد کریں"
+  },
+  "circles": {
+    "title": "تفویض شدہ سرکلز",
+    "noCircles": "کوئی تفویض شدہ سرکل نہیں",
+    "nextSession": "اگلا سیشن",
+    "members": "اراکین",
+    "observe": "مشاہدہ کریں",
+    "notes": "سیشن نوٹس"
+  },
+  "strikes": {
+    "title": "صارف کے اسٹرائیکس",
+    "issueStrike": "اسٹرائیک جاری کریں",
+    "reason": "وجہ",
+    "violationType": "خلاف ورزی کی قسم",
+    "user": "صارف",
+    "issuedBy": "جاری کردہ بذریعہ",
+    "issuedAt": "جاری کرنے کا وقت",
+    "noStrikes": "کوئی اسٹرائیک جاری نہیں کیا گیا"
+  },
+  "logs": {
+    "title": "ماڈریشن لاگز",
+    "noLogs": "کوئی لاگ نہیں",
+    "action": "عمل",
+    "moderator": "ماڈریٹر",
+    "timestamp": "وقت کی مہر",
+    "details": "تفصیلات"
+  },
+  "violations": {
+    "harassment": "ہراسانی",
+    "spam": "اسپام",
+    "inappropriateContent": "نامناسب مواد",
+    "privacyViolation": "رازداری کی خلاف ورزی",
+    "other": "دیگر"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "ماڈریٹر",
+    "roleShort": "ماڈ",
+    "dashboard": "ڈیش بورڈ"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "فعال خطرے کے نشانات",
+    "activeCircles": "فعال سرکلز",
+    "recentLogs": "حالیہ لاگز",
+    "usersWithStrikes": "اسٹرائیکس والے صارفین"
+  },
+  "moderationLogsTab": {
+    "noLogs": "ابھی تک کوئی ماڈریشن لاگ نہیں۔"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "کوئی سرکل دستیاب نہیں۔"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "کوئی فعال خطرے کا نشان نہیں۔ بہت خوب!"
+  },
+  "observableCircleCard": {
+    "observing": "مشاہدہ کر رہے ہیں",
+    "members": "{{count}}/10",
+    "joinMeeting": "میٹنگ میں شامل ہوں",
+    "leaving": "چھوڑ رہے ہیں...",
+    "leave": "چھوڑیں",
+    "joining": "شامل ہو رہے ہیں...",
+    "observe": "مشاہدہ کریں"
+  },
+  "strikeUserCard": {
+    "defaultUser": "صارف",
+    "strikeCount_one": "{{count}} اسٹرائیک",
+    "strikeCount_other": "{{count}} اسٹرائیکس",
+    "addStrike": "اسٹرائیک شامل کریں",
+    "confirmTitle": "اسٹرائیک شامل کریں",
+    "confirmDescription": "کیا آپ واقعی {{name}} میں ایک اسٹرائیک شامل کرنا چاہتے ہیں؟ ان کے پاس اس وقت {{count}} اسٹرائیک(س) ہیں۔",
+    "defaultUserLower": "یہ صارف",
+    "cancel": "منسوخ کریں",
+    "adding": "شامل ہو رہا ہے..."
+  },
+  "strikesTab": {
+    "noStrikes": "اسٹرائیکس والے کوئی صارف نہیں۔"
+  }
+}
