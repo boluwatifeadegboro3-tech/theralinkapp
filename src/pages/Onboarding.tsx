@@ -18,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import onboardingPhoto from '@/assets/auth-misty-river.webp';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { countries } from '@/components/settings/LocationSection';
@@ -384,9 +385,16 @@ export default function Onboarding() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
-      className="min-h-screen bg-background py-8 px-5"
+      className="min-h-screen bg-background lg:flex"
     >
-      <div className="max-w-md mx-auto">
+      {/* Desktop-only photo panel — reuses the sign-in page's photo so the
+          arrival journey (sign in -> onboarding) feels visually continuous.
+          Mobile keeps today's single-column form untouched. */}
+      <div className="hidden lg:block w-[460px] shrink-0">
+        <img src={onboardingPhoto} alt="" className="h-full w-full object-cover" />
+      </div>
+      <div className="flex-1 py-8 px-5 lg:flex lg:items-center lg:justify-center">
+      <div className="max-w-md mx-auto w-full">
         <div className="flex items-center justify-between mb-8">
           <span className="font-display text-[28px] tracking-tight text-forest">Theralink</span>
           <button
@@ -787,6 +795,7 @@ export default function Onboarding() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </motion.div>
   );
