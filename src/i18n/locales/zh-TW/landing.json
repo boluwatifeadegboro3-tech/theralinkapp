@@ -1,0 +1,545 @@
+{
+  "editorialHero": {
+    "sectionHeading": "是什麼帶你來到 Theralink？",
+    "audienceAriaLabel": "選擇身份，點選標籤切換",
+    "audienceTherapist": "我是治療師",
+    "audienceClient": "我想改善我的身心健康",
+    "headlineClient": "瞭解你的<1>身心健康</1>。",
+    "headlineTherapist": "<1>支援</1>你的來訪者。<2>簡化</2>你的工作。<3>拓展</3>你的影響力。",
+    "sublineClient": "追蹤你的情緒狀態，瞭解影響身心健康的因素，並採取切實的行動，讓自己感覺更好。",
+    "sublineTherapist": "在療程之間與來訪者保持聯絡，減少行政事務，讓新來訪者更容易找到你。",
+    "ctaTherapist": "建立治療師帳戶 →",
+    "ctaClient": "開始我的身心健康之旅 →",
+    "findProfessionalSupport": "尋找專業支援",
+    "signInToAccount": "登入你的帳戶",
+    "trustPrivate": "私密且安全",
+    "trustFree": "免費，無需信用卡",
+    "trustAvailable": "全球可用"
+  },
+  "nav": {
+    "howItWorks": "使用方式",
+    "features": "功能特色",
+    "faq": "常見問題",
+    "signIn": "登入",
+    "signUp": "註冊"
+  },
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "現代心理健康服務的作業系統",
+    "toggleTherapist": "我是治療師",
+    "toggleClient": "我是客戶",
+    "headline": "現代精神衛生保健的作業系統",
+    "subheadline": "簡化行政工作，管理您的客戶群，在會話之間支援客戶，並發展您的業務..所有這些都整合在一個平台中。",
+    "cta": "開始使用 Theralink",
+    "loginCta": "登入",
+    "trustLine": "基於治療師的反饋構建。"
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "今天 · 4 場療程",
+      "row1Name": "Amara O.",
+      "row1Time": "下午 2:00",
+      "row2Name": "James K.",
+      "row2Time": "下午 3:30",
+      "row3Name": "Priya S.",
+      "row3Time": "下午 5:00",
+      "prepEyebrow": "療程準備 · Amara O.",
+      "checkinsLabel": "自上次療程以來的簽到次數",
+      "reflectionsLine": "已記錄反思 · 3 次心情記錄",
+      "flag": "週二標記為高壓力"
+    },
+    "client": {
+      "heading": "你現在感覺怎麼樣？",
+      "tag1": "焦慮",
+      "tag2": "疲憊",
+      "tag3": "充滿希望",
+      "note": "已私密儲存。您的治療師會在下次療程前看到這些內容。"
+    }
+  },
+  "problem": {
+    "title": "治療在會話結束時並未停止。",
+    "subtitle": "大多數治療挑戰發生在會話之間：",
+    "painPoints": {
+      "regulation": "客戶在情緒調節方面遇到困難",
+      "insights": "重要的見解在會話之間被遺忘",
+      "homework": "家庭作業不總是能堅持完成",
+      "context": "會話在沒有背景資訊的情況下開始",
+      "visibility": "治療師在會診之間缺乏可見性"
+    },
+    "closing": "Theralink 有助於彌合這一差距。"
+  },
+  "solution": {
+    "title": "旨在支援真實的治療工作",
+    "blocks": {
+      "emotional": {
+        "title": "情緒調節支援",
+        "description": "客戶可以使用結構化工具，幫助他們在會話之間管理困難時刻。"
+      },
+      "insights": {
+        "title": "治療師洞察工具",
+        "description": "治療師可以看到參與模式和反思，以更好地理解進展。"
+      },
+      "sessions": {
+        "title": "準備更充分的會話",
+        "description": "客戶會更加了解並投入，從而可以進行更深入的治療工作。"
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "治療師如何使用 Theralink",
+    "steps": {
+      "invite": {
+        "title": "邀請客戶",
+        "description": "治療師選擇合適的客戶，他們可能從會話之間的支援中受益。"
+      },
+      "engage": {
+        "title": "客戶在會話之間參與",
+        "description": "客戶使用情緒調節工具和引導性反思。"
+      },
+      "prepare": {
+        "title": "更有效地準備",
+        "description": "治療師在會話前檢視簡單的洞察報告。"
+      }
+    }
+  },
+  "benefits": {
+    "title": "為支援您的臨床工作而構建",
+    "subtitle": "Theralink 幫助治療師：",
+    "items": [
+      "Improve client engagement between sessions",
+      "Support emotional regulation between sessions",
+      "Reduce session catch-up time",
+      "Strengthen therapy continuity",
+      "Support therapeutic progress outside sessions"
+    ]
+  },
+  "trust": {
+    "title": "設計時考慮到臨床責任",
+    "items": [
+      "Clients control what they share",
+      "No therapy session recordings",
+      "Not a replacement for therapy",
+      "Privacy-focused design",
+      "GDPR aware development"
+    ]
+  },
+  "socialProof": {
+    "counter": "加入 {{count}}+ 位正在探索 Theralink 的治療師",
+    "quotesHeading": "早期使用者的真實反饋"
+  },
+  "finalCta": {
+    "title": "讓治療在會話之間更有效。",
+    "subtitle": "Theralink 旨在幫助治療師將其影響力擴充套件到治療室之外。",
+    "button": "開始使用 Theralink",
+    "secondary": "探索治療師工具",
+    "trustLine": "為支援真正改變的治療師服務。"
+  },
+  "founder": {
+    "title": "我為什麼建立 Theralink",
+    "text": "在看到治療工作在治療室之外發生得如此之多後，我建立了 Theralink。我的目標很簡單：幫助治療師在不增加工作量的情況下支援會話之間的客戶。",
+    "attribution": "Sam Tife，創始人"
+  },
+  "emailCapture": {
+    "placeholder": "您的電子郵箱",
+    "button": "獲取搶先體驗資格",
+    "success": "您已加入名單，我們會與您聯絡。",
+    "duplicate": "您已在名單中，謝謝！",
+    "error": "出現了一些問題，請重試。"
+  },
+  "faq": {
+    "heading": "常見問題",
+    "subheading": "治療師在開始使用前最常問的問題。",
+    "q1": {
+      "question": "Theralink 是否符合 GDPR 和英國資料保護法（UK-DPA）？",
+      "answer": "客戶資料在傳輸和儲存過程中均受加密保護，並透過訪問控制限制可檢視資料的人員。詳細的資料存放位置和保留期限，請閱讀我們完整的<privacy>隱私政策</privacy>。"
+    },
+    "q2": {
+      "question": "Theralink 是否符合 HIPAA 標準？",
+      "answer": "Theralink 按照與 HIPAA 一致的標準設計（加密、訪問控制、審計日誌）。我們目前尚未簽署業務夥伴協議（BAA），因此美國受管轄機構在用於臨床用途前應自行評估其合規需求。"
+    },
+    "q3": {
+      "question": "我要如何邀請我的客戶？",
+      "answer": "您可以從治療師控制檯傳送個人化郵件邀請。您的客戶在一分鐘內即可完成註冊並加入您的服務名單，且對他們完全免費。"
+    },
+    "q4": {
+      "question": "這對我的客戶真的是免費的嗎？",
+      "answer": "是的。Theralink 採用治療師付費模式，您的客戶無需支付任何費用。請檢視<pricing>治療師定價</pricing>。"
+    },
+    "q5": {
+      "question": "如果我取消帳戶，客戶資料會怎樣？",
+      "answer": "您的客戶會保留他們自己的個人帳戶和歷史記錄，只是您將失去治療師控制檯的訪問許可權。資料保留遵循我們的資料處理協議（DPA），客戶可隨時匯出或刪除自己的資料。"
+    },
+    "q6": {
+      "question": "Theralink 是危機服務嗎？",
+      "answer": "不是。Theralink 在療程之間為客戶提供支援，但不能替代治療或緊急護理。如果您或您的客戶正處於危機中，請使用<help>當地緊急資源</help>。"
+    },
+    "client": {
+      "subheading": "在你開始之前，你可能想知道的一切。",
+      "q1": {
+        "question": "我需要已經在接受治療才能使用 Theralink 嗎？",
+        "answer": "不需要。無論你目前是否正在看治療師，Theralink 都可以使用。它是一個私密空間，讓你與自己對話，並在生活中更艱難的時刻之間獲得支援。"
+      },
+      "q2": {
+        "question": "真的是免費的嗎？",
+        "answer": "是的。Theralink 對你來說是免費的——為平台付費的是治療師，而不是客戶。"
+      },
+      "q3": {
+        "question": "我的資訊是私密的嗎？",
+        "answer": "你的簽到記錄和日記條目預設是加密且私密的。你可以選擇與已連線的治療師分享（或不分享）什麼內容。閱讀我們完整的<privacy>隱私政策</privacy>瞭解詳情。"
+      },
+      "q4": {
+        "question": "我可以與自己的治療師建立連線嗎？",
+        "answer": "如果你的治療師使用 Theralink，你們可以連線帳戶，這樣他們就能看到你選擇分享的內容。如果沒有，你仍然可以完全獨立地使用 Theralink。"
+      },
+      "q5": {
+        "question": "如果我現在就需要找人傾訴怎麼辦？",
+        "answer": "Theralink 不是危機服務。如果你或他人正處於緊急危險中，請使用<help>當地緊急資源</help>——Theralink 可以幫助你找到你所在國家的相應資源。"
+      },
+      "q6": {
+        "question": "我可以刪除我的資料嗎？",
+        "answer": "可以，隨時可以在設定中刪除。閱讀我們完整的<privacy>隱私政策</privacy>瞭解你的資料如何被儲存和保留。"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "現代心理健康服務的作業系統。"
+  },
+  "clientHero": {
+    "headlineA": "你不必",
+    "headlineEm": "等待",
+    "headlineB": "到下週",
+    "sub": "Theralink 是一個溫和的空間，讓你在療程之間簽到、反思、感受支援——無論你現在是否有治療師。",
+    "cta": "開始使用 →"
+  },
+  "whatItIs": {
+    "eyebrow": "Theralink 是什麼",
+    "headline": "療程之間的一片安靜空間。",
+    "body1": "Theralink 是一個小而平靜的空間，讓你與自己對話——在心情沉重時、在察覺到變化時，或只是需要片刻安頓自己時。",
+    "body2": "它不是危機服務，也無法替代治療，而是那段「中間時光」——週四的夜晚、漫長的週末，或下次預約前的空檔。",
+    "body3": "無論你是否在 Theralink 上有治療師，它都同樣適用。如果有，你寫下的內容可以為治療師提供溫和的背景資訊；如果沒有，這些內容就只屬於你——一個安放心事的私密角落。"
+  },
+  "howItWorksClient": {
+    "eyebrow": "使用方式",
+    "headline": "在需要的日子裡，邁出小小的一步。",
+    "steps": {
+      "1": {
+        "title": "記錄",
+        "body": "每當思緒變得嘈雜時，只需兩分鐘、輕輕一點，它們就能從腦海中釋放出來，而不是一直困在那裡。無需書寫。"
+      },
+      "2": {
+        "title": "梳理",
+        "body": "Theralink 將你剛剛說出的感受，轉化為幾個小小的步驟，適合你此刻真實的狀態，而不是你原本計畫的樣子。"
+      },
+      "3": {
+        "title": "改善",
+        "body": "看見你在單獨某一天內無法察覺的模式。進步，以及終於能為之命名的語言——屬於你，是否分享，由你決定。"
+      },
+      "4": {
+        "title": "感覺更好",
+        "body": "不會一夜之間發生，也不會每天都有，但會一點點變得更容易承受，有些日子，甚至會徹底輕鬆起來。"
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "隱私優先的設計",
+    "headlineA": "你寫下的內容",
+    "headlineB": "始終屬於你。",
+    "items": {
+      "1": "透過加密和訪問控制加以保護。",
+      "2": "預設私密——由你決定與已連線的治療師分享哪些內容。",
+      "3": "在設定中管理、匯出和刪除你的資訊。保留期限詳見我們的隱私政策。"
+    }
+  },
+  "quoteBandClient": {
+    "text": "「有個地方可以放下心事，哪怕暫時沒有人在那裡傾聽。」",
+    "attr": "客戶們的心聲"
+  },
+  "finalCtaClient": {
+    "headlineA": "你不必",
+    "headlineB": "獨自扛下所有。",
+    "sub": "開啟你的私密空間，不到兩分鐘即可完成。",
+    "cta": "開始使用 →",
+    "trustLine": "客戶免費 · 無需信用卡 · 總部位於英國"
+  },
+  "featuresGrid": {
+    "headingLead": "使用",
+    "headingEmphasis": "Theralink 會帶來什麼改變",
+    "subheading": "為客戶帶來更好的成效，同時不增加您的行政工作量。",
+    "items": {
+      "keepWorking": {
+        "title": "客戶在療程之間持續投入",
+        "body": "反思、日記記錄與引導式工具，讓進步在你見不到他們的六天裡持續發生。"
+      },
+      "walkInKnowing": {
+        "title": "療程開始前你已心中有數",
+        "body": "簡明易讀地呈現這兩週的真實情況，無需猜測，也無需十分鐘的補充說明。"
+      },
+      "fewerAdminHours": {
+        "title": "更少行政時間",
+        "body": "筆記、任務、日程安排和客戶檔案集中在一處，讓你的夜晚屬於自己。"
+      },
+      "fewerClientsDrift": {
+        "title": "更少客戶流失",
+        "body": "預約之間的溫和聯絡讓人們保持投入，從而帶來更穩定的出席率。"
+      },
+      "newClientsFindYou": {
+        "title": "新客戶找到你",
+        "body": "專業檔案頁面，讓正在尋找治療師的人們看到你，並按你設定的條件與你建立聯絡。"
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "加入提供",
+    "headingEmphasis": "更緊密關懷的治療師行列。",
+    "body": "Theralink 由治療師與治療師共同打造，並圍繞真實臨床實踐持續打磨。加入這個平台，幫助你鞏固客戶關係、減輕行政負擔，也讓尋求治療的人們更容易發現你、與你建立聯絡。",
+    "cta": "建立您的治療師帳戶 →",
+    "trustLine": "免費開始 · 無需信用卡"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Theralink 治療師儀表板預覽，顯示客戶名單、今日療程和一條提醒",
+      "dateEyebrow": "今天 · 週二 6月4日",
+      "greeting": "下午好，",
+      "name": "Dr. Reeves",
+      "sessionsAlertLine": "今日 2 場療程 · 1 條提醒",
+      "statActiveLabel": "活躍",
+      "statActiveSub": "全部積極參與",
+      "statTodayLabel": "今天",
+      "statTodaySub": "下一場 下午 2:00",
+      "statCheckInsLabel": "簽到次數",
+      "statCheckInsSub": "本週",
+      "statAvgMoodLabel": "平均心情",
+      "statAvgMoodSub": "↓ 較上次下降",
+      "clientName": "Amara Osei",
+      "stressFlag": "週二標記為高壓力"
+    },
+    "client": {
+      "ariaLabel": "Theralink 應用預覽，顯示早間問候語、每週簽到連續天數和快速簽到心情選擇器",
+      "dateEyebrow": "週日 · 8月30日",
+      "greeting": "早上好",
+      "slowDownLine": "在這裡，我們可以讓一切慢下來。",
+      "checkedInPrefix": "本週你已簽到",
+      "checkedInSuffix": "次",
+      "quickCheckInEyebrow": "快速簽到",
+      "quickCheckInQuestion": "你現在感覺怎麼樣？",
+      "privacyNote": "已私密儲存。它屬於你，是否分享，由你決定。",
+      "faceRough": "真的很掙扎",
+      "faceLow": "有些掙扎",
+      "faceOkay": "還好",
+      "faceGood": "相當不錯",
+      "faceGreat": "很好"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "持續支援你的",
+    "headingEmphasis": "現有客戶",
+    "body1": "治療不會隨著療程結束而停止，但預約之間發生的許多事情往往無人看見。",
+    "body2": "Theralink 幫助治療在療程之間得以延續，讓客戶在整個旅程中保持投入、獲得支援並保持自我負責。作為治療師，您可以在每次療程前獲得關於客戶進展的有意義的洞察，幫助您提供更有依據、更個人化的關懷，同時減少花在瞭解近況上的時間。",
+    "benefits": {
+      "reflectionsJournaling": "安全的客戶反思與日記記錄",
+      "aiSupportedCare": "AI 輔助的療程間關懷",
+      "sessionPrep": "更充分的療程準備",
+      "lessAdmin": "更少的行政工作",
+      "moreInformedSessions": "更有依據的治療療程"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "被",
+    "headingEmphasis": "尋求治療的人發現",
+    "body": "建立專業的治療師檔案，讓尋求治療的人發現你、瞭解你的治療方式，並可以直接透過 Theralink 與你建立聯絡。",
+    "controlLead": "您可以完全自主選擇：",
+    "controlItems": {
+      "countries": "接受哪些國家的客戶",
+      "therapyMode": "提供線上、線下還是混合式治療",
+      "availability": "您的可預約時間",
+      "fees": "您的收費標準"
+    },
+    "closing": "Theralink 幫助彌合尋求支援的人們與願意提供幫助的治療師之間的距離。"
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "使用方式",
+    "headingLead": "五個步驟，實現",
+    "headingEmphasis": "更緊密的關懷",
+    "steps": {
+      "createProfile": "建立您的治療師檔案。",
+      "inviteClients": "邀請您現有的客戶建立連線。",
+      "receiveUpdates": "在療程之間安全接收更新與反思內容。",
+      "beDiscovered": "被尋求治療的人發現。",
+      "deliverCare": "提供更有依據、更連續的關懷。"
+    }
+  },
+  "internationalBand": {
+    "heading": "面向全球開放",
+    "body": "Theralink 面向全球的治療師和客戶開放。您可以自行決定與哪些國家的人合作、是提供線上還是線下治療，以及接受哪些客戶。"
+  },
+  "trustGovernance": {
+    "eyebrow": "信任與臨床治理",
+    "headingLead": "經得起",
+    "headingEmphasis": "專業審視的構建",
+    "items": {
+      "evidenceInformed": {
+        "title": "循證設計",
+        "body": "工具借鑑 CBT、ACT、DBT 及正念練習，並結合 PHQ-9、GAD-7、WHO-5 等經過驗證的測量工具。",
+        "cta": "檢視臨床證據"
+      },
+      "aiAssists": {
+        "title": "AI 輔助而非決策",
+        "body": "AI 負責總結和提示，不進行診斷、治療或臨床決策，臨床責任始終由您承擔。",
+        "cta": "瞭解 AI 的使用方式"
+      },
+      "security": {
+        "title": "安全與保密",
+        "body": "傳輸和儲存均加密，實行行級訪問控制，每條客戶記錄的資料歸屬清晰明確。",
+        "cta": "檢視安全與隱私詳情"
+      }
+    },
+    "disclaimer": "Theralink 是治療的輔助工具，不能替代臨床判斷，也不是緊急或危機服務。",
+    "visitTrustCentre": "訪問信任中心"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "為那些",
+    "headingEmphasis": "中間的日子",
+    "sub": "開啟你的私密空間，不到兩分鐘即可完成。",
+    "cta": "從 Theralink 開始 →",
+    "signInLink": "已有帳戶？登入",
+    "trustLine": "免費開始 · 無需信用卡 · 可獨立使用，也可在有需要時連線治療師"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "為我自己",
+    "headingLead": "我需要",
+    "headingEmphasis": "支援",
+    "subheading": "你不必正在接受治療才能使用 Theralink，你只需要是一個正揹負著什麼、想要一個比自己腦海更安靜的地方來放下它的人。",
+    "quote": "「如果你有治療師，可以與他們連線；如果沒有，也完全沒關係。」",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "日子不再模糊成一片",
+        "body": "情緒湧起的那一刻，就能私密簽到，看清究竟發生了什麼。"
+      },
+      "noticePatterns": {
+        "title": "你開始察覺自己的規律",
+        "body": "什麼讓艱難的日子更艱難，什麼又真正地、悄悄地有幫助。"
+      },
+      "hardMomentsSomewhere": {
+        "title": "艱難的時刻有處可去",
+        "body": "針對情緒螺旋、不堪重負、憤怒、悲傷、麻木或需要紮根時刻的小型引導式練習。"
+      },
+      "notAlone": {
+        "title": "你不是一個人在面對",
+        "body": "Thera 會記住你告訴過它的事，你永遠不必重新解釋，也不用從零開始。"
+      },
+      "startToFeelBetter": {
+        "title": "你開始感覺好一些",
+        "body": "不是瞬間發生，也不是每一天，但會隨著時間變得更穩定，也更像你自己。"
+      },
+      "supportTapAway": {
+        "title": "支援從不遙遠",
+        "body": "適用於您所在國家的危機資源，一旦需要，隨時可用。"
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "信任中心",
+      "description": "Theralink 信任中心：安全性、隱私、臨床證據、AI 透明度與 GDPR 合規資訊，一站彙總。"
+    },
+    "backToHome": "返回首頁",
+    "heading": "信任中心",
+    "tagline": "您的隱私、安全與信任，是我們打造一切的核心。",
+    "intro": "在 Theralink，我們深知心理健康資訊是一個人可以分享的最敏感的資料之一。保護這些資訊，是我們最重要的責任之一。我們所構建的一切，都以隱私、透明、安全和負責任地使用技術為準則。",
+    "cards": {
+      "security": {
+        "title": "安全與隱私",
+        "body": "瞭解我們如何保護您的個人資訊、保障基礎設施安全並守護您的資料。",
+        "cta": "瞭解更多"
+      },
+      "clinical": {
+        "title": "臨床證據",
+        "body": "瞭解支撐 Theralink 的研究成果、循證方法和經過驗證的評估工具。",
+        "cta": "檢視證據"
+      },
+      "ai": {
+        "title": "AI 透明度",
+        "body": "準確瞭解 AI 在 Theralink 中的使用方式、人工監督存在於何處，以及 AI 絕不會做什麼。",
+        "cta": "瞭解更多"
+      },
+      "compliance": {
+        "title": "隱私與合規",
+        "body": "我們如何處理隱私與資料保護，並在適用情況下提供地區性詳情。",
+        "cta": "檢視合規資訊"
+      }
+    },
+    "moreDocs": "更多文件",
+    "links": {
+      "officialTheralink": "Theralink 官方資訊",
+      "securityFaq": "安全常見問題",
+      "privacyPolicy": "隱私政策",
+      "dpa": "資料處理協議",
+      "incidentResponse": "事件響應",
+      "safeguarding": "保護政策",
+      "terms": "使用條款"
+    },
+    "questionsPrefix": "對隱私或安全有疑問？請發郵件至",
+    "disclaimer": "本頁面由 Theralink 團隊維護，用於解答關於本平台的常見安全與隱私問題。它描述的是我們自身的實踐，並非獨立認證或審計結果。"
+  },
+  "organisationsPage": {
+    "metaTitle": "面向機構的 Theralink",
+    "metaDescription": "面向大學和職場的私密、結構化心理健康支援，與專業護理相連線。",
+    "navForIndividuals": "面向個人和治療師",
+    "navGetStarted": "開始使用",
+    "eyebrow": "面向機構",
+    "heading": "為您的整個社群提供結構化的健康支援。",
+    "subheading": "Theralink 幫助大學和企業提供持續、便捷的心理健康支援，並在需要時與專業護理相連線。",
+    "ctaPrimary": "設定您的機構",
+    "ctaSecondary": "聯絡我們",
+    "audiences": {
+      "universities": {
+        "title": "大學",
+        "body": "為學生提供私密、實用的支援，在預約之間和辦公時間之外也能隨時獲得。"
+      },
+      "workplaces": {
+        "title": "職場",
+        "body": "為團隊提供心理療愈工具、引導式專案以及通往專業護理的清晰路徑。"
+      },
+      "private": {
+        "title": "從設計之初就保護隱私",
+        "body": "管理者只能看到匿名的、彙總的健康趨勢，絕不會看到個人條目。"
+      }
+    },
+    "featuresHeading": "您的成員所需的一切，盡在一個私密空間",
+    "features": {
+      "trends": {
+        "title": "彙總的健康趨勢",
+        "body": "檢視您整個社群的總體狀況，小群體資料會被隱藏以保護身份。"
+      },
+      "care": {
+        "title": "與真實護理相連線",
+        "body": "當成員需要更多幫助時，可以從自助工具過渡到持證治療師。"
+      },
+      "seats": {
+        "title": "簡單的席位管理",
+        "body": "使用邀請碼邀請成員，整理部門，並在一處跟蹤席位。"
+      },
+      "tools": {
+        "title": "每日可用的工具",
+        "body": "引導式 Right Now 練習、打卡、專案以及私密日記。"
+      }
+    },
+    "howItWorksHeading": "運作方式",
+    "steps": {
+      "step1": {
+        "title": "設定您的機構",
+        "body": "建立您的工作區，並選擇所需的席位數量。"
+      },
+      "step2": {
+        "title": "邀請您的成員",
+        "body": "分享邀請碼。成員使用自己的帳戶私密加入。"
+      },
+      "step3": {
+        "title": "有隱私保障的支援",
+        "body": "成員自由使用 Theralink。您只能看到匿名化、合併後的趨勢。"
+      }
+    },
+    "finalHeading": "將 Theralink 帶入您的機構",
+    "finalBody": "Theralink 不是緊急服務。成員始終會看到當地的緊急求助途徑。"
+  }
+}
