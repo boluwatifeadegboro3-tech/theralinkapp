@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Eu te peguei.",
+      "Vamos desacelerar isso juntos.",
+      "Você está seguro(a) aqui."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Meus pensamentos não param",
+    "emotionally-overwhelmed": "Eu me sinto sobrecarregado(a) emocionalmente",
+    "panicky-body": "Eu me sinto em pânico no meu corpo",
+    "numb-detached": "Eu me sinto entorpecido(a) ou desapegado(a)",
+    "everything-wrong": "Não tenho certeza - tudo parece errado"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Vamos desacelerar seus pensamentos.",
+      "regulation": "Agora mesmo, apenas note onde você está. Sinta suas mãos. O ar ao seu redor. Seus pensamentos estão se movendo rápido, mas você não precisa segui-los."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Tudo bem sentir tanto assim.",
+      "regulation": "Você não precisa entender tudo agora. Você só precisa deixar estar aqui. Respire. Esta onda vai atingir o pico e passar."
+    },
+    "panicky-body": {
+      "title": "Seu corpo está falando alto.",
+      "regulation": "Pressione seus pés no chão. Empurre para baixo. Sinta a pressão. Agora, uma longa expiração. Deixe seu corpo saber que você está seguro(a).",
+      "cue": "Expire lentamente agora..."
+    },
+    "numb-detached": {
+      "title": "Você ainda está aqui.",
+      "regulation": "Toque em algo perto de você. Note a textura. A temperatura. Você está voltando. Lentamente. Não há pressa."
+    },
+    "everything-wrong": {
+      "title": "Tudo bem.",
+      "regulation": "Quando tudo parece errado, comece aqui: uma inspiração, uma expiração. Isso é o suficiente por este momento.",
+      "cue": "Respire comigo..."
+    }
+  },
+  "orientation": {
+    "title": "O que está acontecendo agora?",
+    "subtitle": "Você não precisa explicar tudo. Apenas escolha o que parece mais próximo."
+  },
+  "deceleration": {
+    "breatheIn": "Inspire...",
+    "holdBreath": "Segure...",
+    "breatheOut": "Solte...",
+    "instruction": "Siga a respiração. Nada mais importa agora."
+  },
+  "stabilization": {
+    "title": "Você conseguiu.",
+    "message": "Isso exigiu coragem. O que quer que você estivesse sentindo era real, e você permaneceu com isso.",
+    "talkToThera": "Falar com Thera",
+    "returnToDashboard": "Voltar para o Painel",
+    "practiceSkill": "Praticar uma Habilidade"
+  },
+  "calmNow.title": "Como você está se sentindo?",
+  "calmNow.personalizedGuide": "Seu Guia Personalizado",
+  "calmNow.dailyLimit": "Limite Diário Atingido",
+  "calmNow.remainingUses": "{{count}} uso(s) restante(s) hoje",
+  "calmNow.tapFeeling": "Toque em como você está se sentindo, ou descreva abaixo:",
+  "calmNow.orDescribe": "ou descreva",
+  "calmNow.placeholder": "ex.: Não consigo parar de me preocupar com amanhã...",
+  "calmNow.getHelp": "Obter Ajuda Personalizada",
+  "calmNow.findingTechnique": "Encontrando a técnica certa para você...",
+  "calmNow.tryDifferent": "Tentar Outra",
+  "calmNow.startExercise": "Iniciar Exercício Guiado",
+  "calmNow.unableToProcess": "Não foi possível processar sua solicitação. Por favor, tente novamente.",
+  "calmNow.panicking": "Panicking",
+  "calmNow.overwhelmed": "Overwhelmed",
+  "calmNow.anxious": "Anxious",
+  "calmNow.sad": "Sad",
+  "calmNow.angry": "Angry",
+  "calmNow.cantFocus": "Não consigo me concentrar",
+  "cognitive.stuckOn": "No que sua mente está presa?",
+  "cognitive.oneSentence": "Apenas uma frase. Isso ajuda a liberá-la.",
+  "cognitive.placeholder": "Estresse no trabalho, uma conversa, incerteza sobre...",
+  "cognitive.charsLeft": "{{count}} caracteres restantes",
+  "cognitive.shareWithAI": "Compartilhar com a IA",
+  "cognitive.skipStep": "Pular esta etapa",
+  "cognitive.justForYou": "Isso é só para você. Ajuda sua mente a deixar ir.",
+  "spiraling.button": "Estou em espiral",
+  "dump.writeDown": "Escreva o que aconteceu.",
+  "dump.getItOut": "Tire isso da sua cabeça. Mantenha em privado, ou compartilhe com a Thera para conversar.",
+  "dump.contained": "Contained",
+  "dump.justStartTyping": "Apenas comece a digitar...",
+  "dump.lockAway": "Guardar e trancar",
+  "dump.shareWithThera": "Compartilhar com a Thera",
+  "dump.nothingToSay": "Nada a dizer",
+  "analysis.talkWithThera": "Conversar com a Thera",
+  "analysis.connectionIssues": "Problemas de conexão. as respostas podem ser limitadas",
+  "analysis.feelingBetter": "Estou me sentindo melhor agora",
+  "analysis.typePlaceholder": "Digite uma mensagem...",
+  "situational.whatsHappening": "O que está acontecendo agora?",
+  "situational.helpsGuide": "Isso nos ajuda a guiá-lo pelos passos certos.",
+  "situational.describePlaceholder": "Descreva o que está acontecendo...",
+  "situational.back": "Back",
+  "situational.continue": "Continue",
+  "situational.describeOwn": "Descreva sua situação com suas próprias palavras",
+  "tagExit.whatTriggered": "O que desencadeou isso?",
+  "tagExit.selectAny": "Selecione qualquer um que se aplique, ou descreva com suas próprias palavras.",
+  "tagExit.describeTrigger": "Ou descreva o que desencadeou isso...",
+  "tagExit.continue": "Continue",
+  "spiralChat.okayForNow": "Estou bem por agora",
+  "spiralChat.shareMind": "Compartilhe o que está em sua mente...",
+  "crisisEscalation": {
+    "notAlone": "Você não está sozinho(a)",
+    "message": "O que você está sentindo importa. Por favor, converse com alguém que possa ajudar. agora mesmo.",
+    "viewAllResources": "Ver todos os recursos de crise",
+    "continueWithTools": "Continuar com ferramentas de apoio",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Gratuito, 24 horas, confidencial",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Apoio por mensagem de texto, 24 horas",
+        "display": "Envie SHOUT para 85258"
+      },
+      "emergencyServices": {
+        "name": "Serviços de Emergência",
+        "description": "Perigo imediato",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Analisando sua situação...",
+    "hereIsWhatISee": "Aqui está o que eu percebo",
+    "talkToThera": "Falar sobre isso agora",
+    "continue": "Continuar",
+    "fallbackAnalysis": "Percebo que você está passando por algo difícil. Aqui está o que pode ajudar agora:\n\n1. **Aterre-se**. Coloque os dois pés firmes no chão, respire devagar três vezes\n2. **Nomeie o que você sente**. Diga em voz alta: \"Estou sentindo...\"\n3. **Uma pequena ação**. Beba água, saia um pouco ou mande mensagem para alguém de confiança\n\nVocê não precisa resolver tudo agora."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Fazer check-in mais tarde?",
+    "description": "Podemos te enviar um lembrete gentil em 2 horas para ver como você está se sentindo.",
+    "yesRemindMe": "Sim, me lembre",
+    "scheduling": "Agendando...",
+    "skip": "Pular",
+    "confirmed": "Faremos um check-in com você em 2 horas"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Isto é uma espiral.",
+    "youAreHere": "Você está aqui."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Reflexão rápida",
+    "whatDidYouLearn": "O que você aprendeu?",
+    "almostDone": "Quase pronto",
+    "whatHelpedMost": "O que mais ajudou?",
+    "learningOptions": {
+      "handle": "Eu consigo lidar com isso",
+      "support": "Preciso de apoio",
+      "rest": "Preciso descansar",
+      "pass": "Isso vai passar"
+    },
+    "helpfulOptions": {
+      "breathing": "Respiração",
+      "naming": "Nomear o que sinto",
+      "reframing": "Reformular o pensamento",
+      "action": "O passo de ação",
+      "thera": "Conversar com a Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Inspire",
+    "hold": "Segure",
+    "breatheOut": "Expire"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Etapa {{current}}/{{total}}",
+    "ready": "Pronto",
+    "next": "Próximo →",
+    "continue": "Continuar"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Interrupção Espiral"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Inspire devagar...",
+      "hold": "Segure...",
+      "breatheOut": "Expire devagar...",
+      "safeHere": "Você está seguro(a). Você está aqui."
+    },
+    "grounding": {
+      "see": "Olhe ao redor. Nomeie 5 coisas que você consegue ver.",
+      "touch": "Toque em algo perto de você. Perceba 4 texturas.",
+      "listen": "Escute. Perceba 3 sons ao seu redor.",
+      "smell": "Perceba 2 coisas que você consegue sentir o cheiro.",
+      "taste": "Perceba 1 coisa que você consegue sentir o gosto.",
+      "groundedPresent": "Você está aterrado(a). Você está presente."
+    },
+    "bodyScan": {
+      "feet": "Sinta seus pés no chão.",
+      "legs": "Relaxe suas pernas. Deixe-as pesadas.",
+      "belly": "Suavize sua barriga. Libere a tensão.",
+      "shoulders": "Deixe seus ombros caírem.",
+      "jaw": "Solte sua mandíbula.",
+      "forehead": "Relaxe sua testa.",
+      "settling": "Seu corpo está se acalmando."
+    },
+    "exitCalmingExercise": "Sair do exercício de acalmar",
+    "safeHereTitle": "Você está seguro(a) aqui",
+    "chooseWhatFeelsRight": "Escolha o que parece certo para você agora.",
+    "startBreathingAria": "Iniciar Reinicialização de Respiração: 60 segundos de respiração ritmada",
+    "breathingResetTitle": "Reinicialização de Respiração",
+    "breathingResetDesc": "60 segundos de respiração ritmada",
+    "startGroundingAria": "Iniciar Aterramento 5-4-3-2-1: exercício de consciência sensorial",
+    "groundingTitle": "Aterramento 5-4-3-2-1",
+    "groundingDesc": "Exercício de consciência sensorial",
+    "startBodyScanAria": "Iniciar Escaneamento Corporal Rápido: libere a tensão em 45 segundos",
+    "bodyScanTitle": "Escaneamento Corporal Rápido",
+    "bodyScanDesc": "Libere a tensão em 45 segundos",
+    "wantToTalkInstead": "Prefere conversar em vez disso?",
+    "youDidIt": "Você conseguiu",
+    "takeAMoment": "Reserve um momento. Você está aqui. Você está bem.",
+    "tryAnotherExercise": "Tentar Outro Exercício",
+    "feelingBetter": "Estou Me Sentindo Melhor",
+    "stillStrugglingTalk": "Ainda com dificuldade? Converse sobre isso",
+    "breathingHowToSummary": "Um padrão de respiração guiada que reduz sua frequência cardíaca: inspire, segure, expire, repetido por três rodadas.",
+    "breathingHowToSteps": [
+      "Siga o círculo e a instrução na ecrã: inspire, segure, depois expire.",
+      "Repete por três rodadas — continua por conta própria, nada para tocar.",
+      "O exercício termina por conta própria após a última rodada."
+    ],
+    "groundingHowToSummary": "A técnica 5-4-3-2-1: perceba algo através de cada um dos seus sentidos, por vez, para trazer sua atenção de volta ao ambiente.",
+    "groundingHowToSteps": [
+      "Siga cada indicação conforme aparece — ver, tocar, ouvir, sentir o cheiro e depois o sabor.",
+      "Apenas perceba o que realmente está ali; nada para digitar ou tocar.",
+      "Passa para o próximo sentido por conta própria após o breve cronômetro de cada indicação."
+    ],
+    "bodyScanHowToSummary": "Um escaneamento corporal rápido: mova sua atenção por cada parte do corpo, por vez, liberando a tensão à medida que avança.",
+    "bodyScanHowToSteps": [
+      "Siga cada indicação conforme aparece, dos pés até a testa.",
+      "Apenas perceba e libere a tensão onde for indicado — nada para digitar ou tocar.",
+      "Avança por conta própria após cada breve cronômetro."
+    ]
+  },
+  "analysis.fallbackOpening": "Estou ouvindo você. É preciso coragem para compartilhar o que está sentindo por dentro. Vamos trabalhar nisso juntos. o que parece mais avassalador agora?",
+  "analysis.fallbackReply1": "Isso parece muito pesado. Quando estiver pronto(a), eu gostaria de ouvir mais sobre isso.",
+  "analysis.fallbackReply2": "Qual parte disso parece mais difícil agora?",
+  "analysis.fallbackReply3": "Obrigado(a) por compartilhar isso. O que seria mais útil agora. só ser ouvido(a), ou algumas ideias?",
+  "analysis.fallbackReply4": "É preciso coragem para dizer isso em voz alta. O que está pesando mais em você agora?",
+  "situations": {
+    "panic": {
+      "label": "Ataque de pânico"
+    },
+    "relationship": {
+      "label": "Ansiedade no relacionamento"
+    },
+    "work": {
+      "label": "Estresse no trabalho"
+    },
+    "overthinking": {
+      "label": "Pensar demais"
+    },
+    "shame": {
+      "label": "Vergonha"
+    },
+    "anger": {
+      "label": "Raiva"
+    },
+    "loneliness": {
+      "label": "Solidão / Isolamento"
+    },
+    "grief": {
+      "label": "Luto / Perda"
+    },
+    "health": {
+      "label": "Ansiedade com a saúde"
+    },
+    "financial": {
+      "label": "Estresse financeiro"
+    },
+    "suicidal": {
+      "label": "Pensamentos suicidas"
+    },
+    "custom": {
+      "label": "Outra coisa..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Fracasso",
+    "rejection": "Rejeição",
+    "control": "Controle",
+    "uncertainty": "Incerteza",
+    "shame": "Vergonha",
+    "other": "Outro"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Caminhar",
+      "affirmation": "Ar fresco é um ótimo reinício. Até 2 minutos podem mudar sua perspectiva."
+    },
+    "water": {
+      "label": "Beber água",
+      "affirmation": "Se hidratar é um pequeno ato de cuidado consigo mesmo. Você merece isso."
+    },
+    "pause": {
+      "label": "Pausar",
+      "affirmation": "Se dar permissão para pausar exige força real."
+    },
+    "message": {
+      "label": "Enviar mensagem",
+      "affirmation": "Procurar alguém é uma das coisas mais corajosas que você pode fazer."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Os próximos 10 minutos.",
+    "whatCanYouDo": "Qual é uma coisa que você pode fazer agora mesmo?",
+    "defaultAffirmation": "Essa é uma ótima escolha. Você vai conseguir."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protocolo de Ancoragem",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Coloque as duas mãos em água fria ou segure algo frio. Concentre-se na temperatura contra a sua pele."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "Diga a si mesmo: \"Estou tendo um ataque de pânico. Vai passar. Meu corpo está seguro.\""
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "5-4-3-2-1: Nomeie 5 coisas que você vê, 4 que ouve, 3 que pode tocar, 2 que sente o cheiro, 1 que saboreia."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Beba um copo de água fria lentamente. Sinta cada gole."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você conseguiu passar por isso. Seu corpo está se calmando. Agende um momento para checar como está mais tarde."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Verificação da Narrativa",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Coloque uma mão no peito. Respire lentamente. Sinta seu coração se acalmando."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "Que história sua mente está contando? Nomeie: \"A história que estou contando a mim mesmo é...\""
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "O que um amigo diria sobre essa situação? Há outra forma de interpretar o que aconteceu?"
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Escreva uma frase sobre o que você realmente sabe versus o que está supondo."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você separou o fato do medo. Isso exige coragem. Verifique como está mais tarde."
+        }
+      ]
+    },
+    "work": {
+      "name": "Reinício de Limites",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Solte os ombros, afastando-os das orelhas. Relaxe a mandíbula. Relaxe as mãos."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "O que exatamente está te sobrecarregando? Nomeie apenas uma coisa. não tudo."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "O que está sob seu controle agora? O que não está? Solte o que não está."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Escolha o menor próximo passo possível. Só um. Escreva-o ou diga em voz alta."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você não precisa resolver tudo. Um passo é suficiente. Verifique como está mais tarde."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Apoio em Crise",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Você está aqui. Você está respirando. Coloque os dois pés no chão e sinta o contacto."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "O que você sente é real e importa. Você não precisa enfrentar isso sozinho."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "Este momento de dor não é permanente. Você já sobreviveu a momentos difíceis antes."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Por favor, procure ajuda agora. ligue para Samaritans (116 123), envie SHOUT por SMS para 85258, ou ligue para 999."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você importa. Pedir ajuda é força, não fraqueza."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Desfusão do Pensamento",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Feche os olhos. Respire fundo três vezes. Sinta o peso do seu corpo na cadeira."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "Note o ciclo de pensamento. Nomeie-o: \"Estou tendo o pensamento de que...\" Não lute contra ele."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "Imagine colocar cada pensamento em uma folha flutuando por um riacho. Observe-os se afastarem."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Configure um temporizador de 10 minutos. Dê a si mesmo permissão para pensar sobre isso depois. não agora."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você quebrou o ciclo. Isso é poderoso. Verifique como está em algumas horas."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Autocompaixão",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Abrace-se gentilmente. Isso se chama \"autoabraço.\" Respire."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "De quem é a voz que te envergonha? É sua, ou de outra pessoa? Nomeie-a."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "Você diria isso a alguém que ama? Fale consigo mesmo como falaria com essa pessoa."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Escreva algo que você fez bem hoje. mesmo que pequeno. Reconheça isso."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "A vergonha perde poder quando você a nomeia. Você acabou de fazer algo corajoso."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Liberação Somática",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Contraia todos os músculos do corpo por 5 segundos. Depois solte completamente. Repita duas vezes."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "O que há por baixo da raiva? Dor? Medo? Frustração? Nomeie o que realmente está lá."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "Conte de 10 para baixo. A cada número, imagine a intensidade caindo 10%."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Movimente seu corpo. caminhe, alongue-se, ou sacuda as mãos. Libere a energia fisicamente."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você escolheu pausar em vez de reagir. Essa é uma força real. Verifique como está mais tarde."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protocolo de Conexão",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Coloque uma mão no coração. Sinta seu calor. Você está aqui, e você importa."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "Diga: \"Estou me sentindo solitário/a agora.\" Nomear isso tira parte do seu poder."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "Solidão é um sentimento, não um fato. Pense em uma pessoa que ficaria feliz em ouvir você."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Envie uma mensagem simples para alguém. mesmo que seja só \"Oi, pensando em você.\" A conexão começa pequena."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você se aproximou. Isso exige coragem. Verifique como está mais tarde."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Acolhendo o Luto",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Deixe seu corpo quieto. Coloque as duas mãos no colo. Não há pressa aqui."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "O que você está lamentando agora? Nomeie com gentileza. uma pessoa, uma época, uma versão de você mesmo."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "O luto é amor sem lugar para ir. Significa que algo importou profundamente para você."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Faça algo gentil por si mesmo agora. uma bebida quente, um cobertor, um momento de quietude."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você honrou o que sente. Isso é suficiente por agora. Seja gentil consigo mesmo hoje."
+        }
+      ]
+    },
+    "health": {
+      "name": "Confiança no Corpo",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Coloque os pés firmes no chão. Sinta a solidez abaixo de você. Seu corpo está aqui, agora."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "Em que sintoma ou medo sua mente está fixada? Nomeie a preocupação, não o diagnóstico."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "A ansiedade amplifica a sensação. Pergunte: \"O que eu realmente sei agora versus o que estou imaginando?\""
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Escreva um fato sobre sua saúde que seja verdade agora. Ancore-se no que é real."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você separou o medo do fato. Essa clareza é poderosa. Verifique como está mais tarde."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Auditoria de Controle",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Relaxe as mãos. Solte os ombros. Respire fundo três vezes. O estresse financeiro também vive no corpo."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "Qual é exatamente o medo? Nomeie a preocupação específica. não \"tudo,\" apenas uma coisa."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "O que está sob seu controle hoje? O que não está? Foque apenas no que você pode influenciar agora."
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Identifique o menor próximo passo. verifique um saldo, faça uma ligação, anote um número."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você enfrentou em vez de evitar. Isso é progresso real. Um passo por vez."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Apoio Geral",
+      "stages": [
+        {
+          "title": "Acalme o corpo",
+          "instruction": "Pause. Coloque os dois pés no chão. Respire fundo três vezes. inspire pelo nariz, expire pela boca."
+        },
+        {
+          "title": "Nomeie a emoção",
+          "instruction": "O que você está sentindo agora? Tente nomear em uma palavra. Não há resposta errada."
+        },
+        {
+          "title": "Reformulação cognitiva",
+          "instruction": "Esse sentimento é temporário. O que você diria a um amigo próximo passando pela mesma coisa?"
+        },
+        {
+          "title": "Ação imediata",
+          "instruction": "Escolha uma pequena coisa que você pode fazer agora para cuidar de si mesmo. mova-se, beba água, saia um pouco."
+        },
+        {
+          "title": "Acompanhamento",
+          "instruction": "Você pausou e escolheu a si mesmo. Isso importa. Verifique como está em algumas horas."
+        }
+      ]
+    }
+  }
+}

@@ -12,6 +12,7 @@ export const languages: Language[] = [
   { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸', rtl: false },
   { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷', rtl: false },
   { code: 'pt', name: 'Portuguese (Brazil)', nativeName: 'Português (Brasil)', flag: '🇧🇷', rtl: false },
+  { code: 'pt-PT', name: 'Portuguese (Portugal)', nativeName: 'Português (Portugal)', flag: '🇵🇹', rtl: false },
   { code: 'de', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪', rtl: false },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦', rtl: true },
   { code: 'zh', name: 'Chinese (Simplified)', nativeName: '中文（简体）', flag: '🇨🇳', rtl: false },

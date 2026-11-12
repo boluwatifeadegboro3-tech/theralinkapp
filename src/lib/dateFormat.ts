@@ -9,15 +9,19 @@ import {
   type Locale,
 } from 'date-fns';
 import {
-  enGB, enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt, ru, tr, zhCN, th, pl, uk, vi,
+  enGB, enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt, ptBR, ru, tr, zhCN, th, pl, uk, vi,
 } from 'date-fns/locale';
 import i18n from 'i18next';
 
 // Keyed by the app's full locale code first (so regional variants like
 // 'en-US' get their own date conventions), with base-language entries as
 // the fallback for codes with no distinct regional variant yet.
+//
+// Note: date-fns's own unqualified `pt` export is the Portugal convention,
+// not Brazil's — so our 'pt' locale (which carries Brazilian-flavoured
+// copy) maps to `ptBR`, and the new 'pt-PT' locale maps to the plain `pt`.
 const LOCALE_MAP: Record<string, Locale> = {
-  en: enGB, 'en-US': enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt, ru, tr, zh: zhCN, th, pl, uk, vi,
+  en: enGB, 'en-US': enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt: ptBR, 'pt-PT': pt, ru, tr, zh: zhCN, th, pl, uk, vi,
 };
 
 /** The date-fns Locale object matching the app's current i18n language. */
