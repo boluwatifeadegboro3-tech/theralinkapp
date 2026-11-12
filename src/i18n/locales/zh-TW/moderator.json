@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "稽核儀表板",
+    "backToDashboard": "儀表板"
+  },
+  "moderatorPage": {
+    "heading": "管理員控制檯",
+    "description": "管理圈子、稽核標記，共同維護社群安全。",
+    "flagsFull": "風險標記",
+    "flagsShort": "標記",
+    "circles": "圈子",
+    "strikes": "違規記錄",
+    "logs": "日誌",
+    "couldNotLoad": "無法載入{{what}}",
+    "tryAgain": "請重試。",
+    "flagResolved": "標記已處理",
+    "flagResolvedDescription": "該風險標記已被標記為已處理。",
+    "genericError": "出錯了",
+    "failedToResolveFlag": "處理標記失敗。",
+    "strikeAdded": "已新增違規記錄",
+    "strikeCount": "該使用者目前有 {{count}} 次違規記錄。",
+    "failedToAddStrike": "新增違規記錄失敗。",
+    "alreadyObserving": "已在觀察中",
+    "alreadyObservingDescription": "您已經是該圈子的觀察員。",
+    "joinedAsObserver": "已加入為觀察員",
+    "joinedAsObserverDescription": "您現在可以訪問該圈子的會議連結。",
+    "failedToJoinObserver": "加入觀察員失敗。",
+    "leftCircle": "已離開圈子",
+    "leftCircleDescription": "您不再觀察該圈子。",
+    "failedToLeaveCircle": "離開圈子失敗。",
+    "noMeetingLink": "沒有會議連結",
+    "noMeetingLinkDescription": "該圈子暫無可用的會議連結。",
+    "riskFlagsLoadLabel": "風險標記",
+    "moderationLogsLoadLabel": "管理日誌",
+    "circlesLoadLabel": "圈子"
+  },
+  "tabs": {
+    "flags": "風險標記",
+    "circles": "我的圈子",
+    "strikes": "警告",
+    "logs": "日誌"
+  },
+  "stats": {
+    "openFlags": "未處理標記",
+    "assignedCircles": "已分配圈子",
+    "totalStrikes": "總警告數",
+    "resolvedToday": "今日已解決"
+  },
+  "flags": {
+    "title": "風險標記佇列",
+    "noFlags": "沒有未處理的標記",
+    "priority": "優先順序",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "review": "審查",
+    "resolve": "解決",
+    "escalate": "上報給管理員",
+    "user": "使用者",
+    "reason": "原因",
+    "createdAt": "標記時間",
+    "cardLabel": "風險標記",
+    "active": "進行中",
+    "userMeta": "使用者：{{id}}... • {{date}}",
+    "resolveDialogTitle": "處理風險標記",
+    "resolveDialogDescription": "新增關於此標記如何處理的說明。",
+    "notesPlaceholder": "處理說明（可選）...",
+    "cancel": "取消",
+    "resolving": "正在處理...",
+    "markResolved": "標記為已處理"
+  },
+  "circles": {
+    "title": "已分配圈子",
+    "noCircles": "沒有已分配的圈子",
+    "nextSession": "下一次會話",
+    "members": "成員",
+    "observe": "觀察",
+    "notes": "會話備註"
+  },
+  "strikes": {
+    "title": "使用者警告",
+    "issueStrike": "發出警告",
+    "reason": "原因",
+    "violationType": "違規型別",
+    "user": "使用者",
+    "issuedBy": "發出人",
+    "issuedAt": "發出時間",
+    "noStrikes": "沒有發出警告"
+  },
+  "logs": {
+    "title": "稽核日誌",
+    "noLogs": "沒有日誌",
+    "action": "操作",
+    "moderator": "稽核員",
+    "timestamp": "時間戳",
+    "details": "詳情"
+  },
+  "violations": {
+    "harassment": "騷擾",
+    "spam": "垃圾郵件",
+    "inappropriateContent": "不當內容",
+    "privacyViolation": "隱私侵犯",
+    "other": "其他"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "管理員",
+    "roleShort": "管理",
+    "dashboard": "儀表板"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "活躍風險標記",
+    "activeCircles": "活躍圈子",
+    "recentLogs": "近期日誌",
+    "usersWithStrikes": "有違規記錄的使用者"
+  },
+  "moderationLogsTab": {
+    "noLogs": "暫無管理日誌。"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "暫無可用圈子。"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "目前沒有活躍的風險標記，做得好！"
+  },
+  "observableCircleCard": {
+    "observing": "觀察中",
+    "members": "{{count}}/10",
+    "joinMeeting": "加入會議",
+    "leaving": "正在離開...",
+    "leave": "離開",
+    "joining": "正在加入...",
+    "observe": "觀察"
+  },
+  "strikeUserCard": {
+    "defaultUser": "使用者",
+    "strikeCount_one": "{{count}} 次違規",
+    "strikeCount_other": "{{count}} 次違規",
+    "addStrike": "新增違規記錄",
+    "confirmTitle": "新增違規記錄",
+    "confirmDescription": "確定要為 {{name}} 新增一次違規記錄嗎？該使用者目前有 {{count}} 次違規記錄。",
+    "defaultUserLower": "該使用者",
+    "cancel": "取消",
+    "adding": "正在新增..."
+  },
+  "strikesTab": {
+    "noStrikes": "沒有使用者有違規記錄。"
+  }
+}
