@@ -622,5 +622,326 @@
       "Lẹ́yìn náà, sọ iye ìdùnnú àti ìjafáfá tí ó fún ọ. Èyí ń kọ́ ẹ̀rí gidi ti ohun tí ó ràn ọ́ lọ́wọ́.",
       "Ṣàyẹ̀wò àkójọ tí ó parí rẹ nígbà tí o bá dúró síbí kan fún èrò nípa ohun tí o óò gbìyànjú tókàn."
     ]
+  },
+  "focusBlock": {
+    "title": "Olùṣètò Àkókò Àfojúsùn",
+    "description": "Ṣètò àwọn ìpàdé àfojúsùn pẹ̀lú ìsinmi tí a kọ́ sínú rẹ̀ láti ṣàkóso àfiyèsí.",
+    "completedPlaceholder": "Ṣàpèjúwe ohun tí o parí…",
+    "distractionPlaceholder": "Kí ló ń yí ọ padà?",
+    "start": "Bẹ̀rẹ̀ Àfojúsùn",
+    "pause": "Dúró",
+    "resume": "Tẹ̀síwájú",
+    "reset": "Tún Ṣe",
+    "focusTime": "Àkókò Àfojúsùn",
+    "breakTime": "Àkókò Ìsinmi",
+    "distractions": "Àwọn Ìdàrúdápọ̀",
+    "toastSavedTitle": "Àkókò àfojúsùn ti fi pamọ́",
+    "toastSaveFailedTitle": "Kò lè fi pamọ́",
+    "howToSummary": "Yan ìṣẹ́ kan àti àkókò kan, lẹ́yìn náà dáàbòbo àkókò yẹn. A ń kọ àwọn ìdàrúdápọ̀ sílẹ̀ dípò kí a ṣe wọ́n, kí wọn má bàa fà ọ́ jáde kúrò nínú ìṣàn iṣẹ́.",
+    "howToSteps": [
+      "Pe orúkọ ìṣẹ́ kan ṣoṣo tí o óò dojúkọ kí o sì yan àkókò.",
+      "Bẹ̀rẹ̀ àkókò náà kí o sì ṣiṣẹ́ lórí ìṣẹ́ yẹn nìkan.",
+      "Nígbà tí nǹkan kan bá yí ọ padà, kọ ọ́ sínú olùmúdìmú dípò kí o dúró láti bá a lò.",
+      "Ní òpin, sọ bí àfojúsùn rẹ ṣe rí kí o sì kọ ohun tí o parí sílẹ̀."
+    ],
+    "durationLabel": "Àkókò"
+  },
+  "ruminationTimer": {
+    "title": "Aago Àríwò-Ìrònú",
+    "description": "Ṣètò àkókò ìdíwọ̀n fún àníyàn, lẹ́yìn náà ṣe àṣà jíjọ̀wọ́ sílẹ̀.",
+    "timesUp": "Àkókò ti tán!",
+    "timesUpDesc": "Àkókò àníyàn rẹ tí a yàn ti parí.",
+    "addTopic": "Fi kókó kún",
+    "addTopicDesc": "Kí ni o fẹ́ ronú nípa rẹ̀ ní àkókò yìí?",
+    "sessionSaved": "Ìpàdé ti fi pamọ́!",
+    "sessionSavedDesc": "O ń kọ́ àwọn àṣà ìrònú tí ó ní ìlera.",
+    "insightPlaceholder": "Ṣé o rí ìjìnlẹ̀ òye kankan? Ṣé àníyàn yìí nílò ìgbésẹ̀?",
+    "thoughtPlaceholder": "Kọ ohun tí ó wà lọ́kàn rẹ sílẹ̀...",
+    "howToSummary": "Fún ara rẹ láààyè láti ronú nípasẹ̀ àníyàn kan. Ṣùgbọ́n fún àkókò kan pàtó nìkan. Èyí ń dá àríwò-ìrònú dúró dípò kí ó gba gbogbo ọjọ́ rẹ.",
+    "howToSteps": [
+      "Pe orúkọ ìrònú tàbí àníyàn pàtó tí o fẹ́ dojúkọ.",
+      "Bẹ̀rẹ̀ aago náà kí o sì jẹ́ kí ara rẹ ronú nípasẹ̀ rẹ̀ pátápátá. Kò sí ìdájọ́, kò sí ìyanjú, kàn ríronú.",
+      "Nígbà tí àkókò bá tán, dúró kí o sì kọ ìjìnlẹ̀ òye kankan sílẹ̀ kí o tó tẹ̀síwájú.",
+      "Tí àníyàn náà bá padà bọ̀ lẹ́yìn, rán ara rẹ létí pé o ti fún un ní àkókò rẹ̀ tẹ́lẹ̀."
+    ],
+    "youThoughtAbout": "O ronú nípa:",
+    "focusingOn": "Ń dojúkọ:"
+  },
+  "worryTree": {
+    "title": "Igi Àníyàn",
+    "description": "Igi ìpinnu láti ràn ọ́ lọ́wọ́ láti ṣàyẹ̀wò àwọn àníyàn dáradára.",
+    "worryPlaceholder": "Mo ní àníyàn nípa...",
+    "actionableMessage": "O ti ṣe ètò kan. Báyìí, gbé ìgbésẹ̀ kékeré àkọ́kọ́ yẹn.",
+    "releaseMessage": "O ti yan láti jọ̀wọ́ ohun tí o kò lè ṣàkóso sílẹ̀. Ó nílò agbára.",
+    "isActionable": "Ṣé èyí nílò ìgbésẹ̀?",
+    "yes": "Bẹ́ẹ̀ni",
+    "no": "Rárá",
+    "whatCanYouDo": "Kí ni o lè ṣe nípa rẹ̀?",
+    "startOver": "Bẹ̀rẹ̀ Padà",
+    "identifyHeading": "Kí ló wà lọ́kàn rẹ?",
+    "identifySubheading": "Kọ àníyàn tí ó ń gba ààyè ọpọlọ sílẹ̀",
+    "continueBtn": "Tẹ̀síwájú",
+    "actionableHeading": "Ṣé o lè ṣe nǹkan kan nípa rẹ̀?",
+    "actionableSubheading": "Ṣé ìgbésẹ̀ kankan wà lábẹ́ àkóso rẹ?",
+    "yesICanAct": "Bẹ́ẹ̀ni, mo lè gbé ìgbésẹ̀",
+    "planConcreteSteps": "Ṣètò àwọn ìgbésẹ̀ tí ó dájú",
+    "noICant": "Rárá, n kò lè",
+    "practiceLettingGo": "Ṣe àṣà jíjọ̀wọ́ sílẹ̀",
+    "back": "Padà",
+    "actionPlanHeading": "Kí ni o lè ṣe?",
+    "actionPlanSubheading": "Kọ àwọn ìgbésẹ̀ pàtó tí o lè gbé sílẹ̀, àti nígbà wo",
+    "actionPlanPlaceholder": "1. Màá...\n2. Ṣáájú ìgbà wo:\n3. Ìgbésẹ̀ kékeré àkọ́kọ́:",
+    "complete": "Parí",
+    "letGoHeading": "Yan ìlànà jíjọ̀wọ́ sílẹ̀",
+    "letGoSubheading": "Níwọ̀n bí o kò ti lè ṣàkóso èyí, báwo ni o óò ṣe jọ̀wọ́ rẹ̀ sílẹ̀?",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Gbà àìdánilójú",
+        "description": "Gbà pé àwọn nǹkan kan wà ní ìta àkóso rẹ"
+      },
+      "distract": {
+        "label": "Ìyípadà àfiyèsí tí ó ní ìlera",
+        "description": "Darí àfiyèsí sí ohun kan tí ó mú ọ kópa"
+      },
+      "ground": {
+        "label": "Padà sí ìsinsinyí",
+        "description": "Lo ìdúróṣinṣin láti padà sí báyìí"
+      },
+      "schedule": {
+        "label": "Ṣètò àkókò àníyàn",
+        "description": "Ṣètò àkókò kan pàtó láti padà sí àníyàn yìí"
+      }
+    },
+    "wellDone": "Iṣẹ́ dáradára!",
+    "workThroughAnother": "Ṣiṣẹ́ nípasẹ̀ àníyàn mìíràn",
+    "toastSavedTitle": "Ìpàdé ti fi pamọ́",
+    "toastSavedDescription": "A ti fi ìrònú igi àníyàn rẹ pamọ́.",
+    "howToSummary": "Pín àníyàn kan sí ohun tí o lè gbé ìgbésẹ̀ lé e lórí tàbí ohun tí o nílò láti jọ̀wọ́ sílẹ̀, ní lílo ọ̀nà igi-àníyàn àtọwọ́dọ́wọ́.",
+    "howToSteps": [
+      "Pe orúkọ àníyàn tí o dúró sí.",
+      "Béèrè lọ́wọ́ ara rẹ: ṣé ohunkóhun wà tí mo lè ṣe ní tòótọ́ nípa èyí?",
+      "Tí ó bá jẹ́ bẹ́ẹ̀ni, ṣe ètò ìgbésẹ̀ kékeré kan. Tí kò bá jẹ́ bẹ́ẹ̀ni, ṣe àṣà jíjọ̀wọ́ rẹ̀ sílẹ̀.",
+      "Ṣàkíyèsí bí ó ṣe rí láti ti pín in sí ẹnikẹ́ni nínú méjèèjì."
+    ],
+    "scheduleThisWorry": "Ṣètò àníyàn yìí"
+  },
+  "rejectionReframe": {
+    "title": "Wíwòye Ìkọ̀sílẹ̀ Padà",
+    "description": "Ya ohun tí ṣẹlẹ̀ níyàtọ̀ sí ìtàn tí o ń sọ fún ara rẹ, lẹ́yìn náà ṣàyẹ̀wò ìtàn náà.",
+    "whatHappenedHeading": "Kí ló ṣẹlẹ̀?",
+    "whatHappenedSubheading": "Àwọn òótọ́ nìkan, láì sí ìtumọ̀ tí o ń fi fún un síbẹ̀.",
+    "whatHappenedPlaceholder": "f.à. Wọn kò dáhùn ìránṣẹ́ mi / N kò rí iṣẹ́ náà / Wọ́n sọ rárá nígbà tí mo béèrè",
+    "howToSummary": "Ìkọ̀sílẹ̀ sábà máa ń wá pẹ̀lú ìtàn kan tí ó lọ ju àwọn òótọ́ lọ. \"Kò sí ẹni tí ó fẹ́ mi,\" \"Màá wà nìkan títí láé.\" Èyí ń ya ohun tí ṣẹlẹ̀ níyàtọ̀ sí ìtàn náà, lẹ́yìn náà ó ń ṣàyẹ̀wò rẹ̀.",
+    "howToSteps": [
+      "Ṣàpèjúwe ohun tí ṣẹlẹ̀ ní tòótọ́, láì túmọ̀ rẹ̀ síbẹ̀.",
+      "Ṣàkíyèsí ìtàn tí ọpọlọ rẹ ń sọ fún ọ nípa ìtumọ̀ rẹ̀.",
+      "Ṣàyẹ̀wò ìtàn náà: kí ni o óò sọ fún ọ̀rẹ́ kan nínú ipò yìí? Ṣé àkókò kan wà tí kò jẹ́ òótọ́?"
+    ],
+    "continueBtn": "Tẹ̀síwájú",
+    "back": "Padà",
+    "theStoryHeading": "Ìtàn kín ló ń sọ fún ara rẹ?",
+    "theStorySubheading": "Kí ni èyí túmọ̀ sí, nínú ọkàn rẹ, nípa ìwọ tàbí ọjọ́ iwájú rẹ?",
+    "theStoryPlaceholder": "f.à. Èyí túmọ̀ sí pé n kò tó / Kò sí ẹni tí yóò fẹ́ mi láé / Mo máa ń ṣe èyí ní àṣìṣe nígbà gbogbo",
+    "whatsTrueHeading": "Kí ló jẹ́ òótọ́ ní tòótọ́?",
+    "whatsTrueSubheading": "Kí ni o óò sọ fún ọ̀rẹ́ kan nínú ipò gan-an yìí? Ṣé àkókò kan wà tí ìtàn yìí kò dúró?",
+    "whatsTruePlaceholder": "f.à. Ìkọ̀sílẹ̀ kan kò sọ àsọtẹ́lẹ̀ fún gbogbo ìkọ̀sílẹ̀ tókàn. Èyí ń dun, kì í sì ṣe pé ìtàn náà jẹ́ òótọ́ nítorí náà.",
+    "complete": "Ti Parí",
+    "wellDone": "Ìyẹn nílò agbára.",
+    "completeMessage": "Ìkọ̀sílẹ̀ ń dun nítorí pé ó kàn ọ́, kì í ṣe nítorí pé ìtàn náà jẹ́ òótọ́. Jẹ́ onínúure sí ara rẹ báyìí bí o ṣe máa jẹ́ onínúure sí ẹnìkan tí o fẹ́ràn.",
+    "workThroughAnother": "Ṣiṣẹ́ nípasẹ̀ mìíràn",
+    "toastSavedTitle": "Wíwòye padà ti fi pamọ́"
+  },
+  "sleepWindDown": {
+    "title": "Ìrọ̀rùn Oorun",
+    "description": "Àtòjọ kúkúrú alẹ́ tí a dá lórí àwọn àṣà tí ó wà lẹ́yìn ọ̀nà tí ó dára jùlọ láì sí oògùn fún oorun tí kò dára.",
+    "howToSummary": "Àwọn ìgbésẹ̀ wọ̀nyí kì yóò tún alẹ́ búburú kan ṣe fúnra wọn, ṣùgbọ́n ṣíṣe wọn déédé, ní ọ̀pọ̀lọpọ̀ alẹ́, ni ó ń ràn ara rẹ lọ́wọ́ ní tòótọ́ láti kẹ́kọ̀ọ́ ìgbà láti balẹ̀.",
+    "howToSteps": [
+      "Ṣiṣẹ́ nípasẹ̀ àtòjọ alẹ́ yìí kí o tó gbìyànjú láti sùn.",
+      "Ṣàmì ohunkóhun tí o ṣe ní tòótọ́. Apá kan ka.",
+      "Fi pamọ́, kí o sì padà bọ̀ wá ní alẹ́ ọ̀la. Ìdúróṣinṣin kàn án ju alẹ́ kankan ṣoṣo lọ."
+    ],
+    "lastNightLabel": "Alẹ́ àná",
+    "stepsFollowed": "àwọn ìgbésẹ̀ tí a tẹ̀lé",
+    "stillAwakeTip": "Ṣì ń jí lẹ́yìn ohun tí ó dàbí ẹni pé ìṣẹ́jú 20? Dìde, ṣe nǹkan kan tí ó balẹ̀ nínú ìmọ́lẹ̀ díẹ̀, kí o sì padà nígbà tí o bá nímọ̀lára oorun. Dídùbúlẹ̀ síbẹ̀ ní fífi agbára mú oorun wá sábà máa ń kùnà.",
+    "doneRatio": "{{done}}/{{total}} ní alẹ́ yìí",
+    "saveBtn": "Fi alẹ́ yìí pamọ́",
+    "toastSavedTitle": "Ti Fi Pamọ́",
+    "items": {
+      "wakeTime": {
+        "label": "Àkókò ìjí kannáán ní ọ̀la",
+        "detail": "Kódà lẹ́yìn alẹ́ tí ó le. Èyí jẹ́ ọ̀kan nínú àwọn ohun tí ó ní agbára jùlọ lórí aago ara rẹ."
+      },
+      "screensAway": {
+        "label": "Mú ìbòjú kúrò fún ìṣẹ́jú 30 tí ó kẹ́yìn",
+        "detail": "Ìmọ́lẹ̀ kékeré àti ìbòjú dínkù ń ràn ara rẹ lọ́wọ́ láti yí padà sí oorun."
+      },
+      "dimLights": {
+        "label": "Ìmọ́lẹ̀ tí ó dín kù fún wákàtí tí ó kẹ́yìn",
+        "detail": "Ìmọ́lẹ̀ tí ó mọ́lẹ̀ ní alẹ́ ń fa aago ara rẹ síwájú."
+      },
+      "worriesWritten": {
+        "label": "Àwọn àníyàn ọ̀la tí a kọ sílẹ̀",
+        "detail": "Yíyọ wọ́n kúrò ní orí rẹ ní kíákíá ní alẹ́ ń mú ọkàn balẹ̀ ní alẹ́."
+      },
+      "onlyWhenSleepy": {
+        "label": "Lọ sí àkéte nìkan nígbà tí o bá nímọ̀lára oorun",
+        "detail": "Kì í ṣe àárẹ̀ nìkan. Èyí ń pa àkéte mọ́ sí oorun, kì í ṣe ìbínú."
+      }
+    }
+  },
+  "anxietyCycle": {
+    "title": "Àyíká Àníyàn",
+    "description": "Àníyàn ń bọ́ ara rẹ nípasẹ̀ àyíká kan. Mímọ àyíká yìí ni ìgbésẹ̀ àkọ́kọ́ láti dá a dúró.",
+    "steps": {
+      "trigger": {
+        "label": "Ohun Tí Ń Mú Wá",
+        "description": "Nǹkan kan ṣẹlẹ̀. ìṣẹ̀lẹ̀ kan, ìrònú, tàbí ìrántí"
+      },
+      "anxiousThought": {
+        "label": "Ìrònú Àníyàn",
+        "description": "\"Ṣé bí nǹkan búburú bá ṣẹlẹ̀?\". ìtumọ̀ ìjì-ńlá"
+      },
+      "physicalResponse": {
+        "label": "Ìdáhùn Ti Ara",
+        "description": "Ọkàn ń lù kíákíá, ìgbọ̀nwọ́, àyà dídì, mímí kíá"
+      },
+      "avoidance": {
+        "label": "Yíyàgò",
+        "description": "Sá kúrò nínú ipò náà láti nímọ̀lára ìtura fún ìgbà díẹ̀"
+      },
+      "reinforcement": {
+        "label": "Ìmúlágbára",
+        "description": "Ọpọlọ ń kẹ́kọ̀ọ́: \"Yíyàgò = àbò\". àníyàn ń di líle sí i"
+      }
+    },
+    "breakCycle": "Dá àyíká náà dúró",
+    "tryTool": "Gbìyànjú ohun èlò kan",
+    "cycleRepeatsNote": "↻ Àyíká náà ń tún ṣẹlẹ̀, ó sì ń líle sí i ní àkókò",
+    "keyTakeawayLabel": "Kókó Pàtàkì",
+    "keyTakeawayText": "Yíyàgò ń fúnni ní ìtura fún ìgbà kúkúrú ṣùgbọ́n ìpalára fún ìgbà pípẹ́. Dídá àyíká náà dúró túmọ̀ sí dídojúkọ àwọn ìbẹ̀rù díẹ̀díẹ̀ dípò yíyàgò fún wọn. èyí ni ìpìlẹ̀ ìtọ́jú ìdojúkọ.",
+    "tryThoughtChallengerBtn": "Gbìyànjú Alátakò Ìrònú →",
+    "howToSummary": "Àníyàn ń bọ́ ara rẹ nípasẹ̀ àyíká kan. Tẹ ìpele kọ̀ọ̀kan láti rí ohun tí ń ṣẹlẹ̀ àti kí nìdí tí ó fi ń bá a lọ.",
+    "howToSteps": [
+      "Tẹ ìpele kọ̀ọ̀kan nínú àyíká náà láti ka ohun tí ń ṣẹlẹ̀ ní àkókò yẹn.",
+      "Ṣàkíyèsí níbi tí o sábà máa ń dúró sí nínú àyíká náà.",
+      "Lo ohun èlò tí ó jọra nísàlẹ̀ láti ṣe àṣà dídá àyíká náà dúró."
+    ]
+  },
+  "cognitiveDistortions": {
+    "title": "Ìtọ́sọ́nà Àwọn Àṣìṣe Ìrònú",
+    "description": "Kẹ́kọ̀ọ́ láti mọ àwọn ìdẹ̀kùn ìrònú tí ó sábà máa ń ṣẹlẹ̀.",
+    "distortions": [
+      {
+        "name": "Ìrònú gbogbo-tàbí-kò-sí-nǹkan",
+        "example": "\"Tí n kò bá pé, mo kùnà pátápátá.\"",
+        "fix": "Wá àárín gbùngbùn. ọ̀pọ̀lọpọ̀ nǹkan wà ní ìwọ̀n."
+      },
+      {
+        "name": "Ṣíṣe àsọtẹ́lẹ̀ ìjì-ńlá",
+        "example": "\"Mo ṣe àṣìṣe níbi iṣẹ́. Dájúdájú wọn yóò lé mi kúrò.\"",
+        "fix": "Béèrè: \"Kí ni àbájáde tí ó ṣeéṣe jùlọ?\" kì í ṣe èyí tí ó burú jùlọ."
+      },
+      {
+        "name": "Kíkà ọkàn",
+        "example": "\"Wọ́n rò pé mo jẹ́ aláìnífẹ̀ẹ́ àti ẹlẹ́gbin.\"",
+        "fix": "O kò lè kà ọkàn ẹnikẹ́ni. Ṣàyẹ̀wò ẹ̀rí náà."
+      },
+      {
+        "name": "Sísọ àsọtẹ́lẹ̀",
+        "example": "\"Èyí yóò jáde ní àṣìṣe dájúdájú.\"",
+        "fix": "Àsọtẹ́lẹ̀ kì í ṣe òótọ́. Kí ló ṣẹlẹ̀ nínú àwọn ipò tí ó jọra tẹ́lẹ̀?"
+      },
+      {
+        "name": "Ìrònú tí ó dá lórí ìmọ̀lára",
+        "example": "\"Mo nímọ̀lára àníyàn, nítorí náà nǹkan kan gbọ́dọ̀ léwu.\"",
+        "fix": "Ìmọ̀lára kì í ṣe òótọ́. Àníyàn lè dìde láì sí ewu gidi."
+      },
+      {
+        "name": "Àwọn gbólóhùn \"yẹ kí\"",
+        "example": "\"Yẹ kí n ti kọjá èyí báyìí.\"",
+        "fix": "Fi \"Mo fẹ́\" dípò \"yẹ kí\". ó jẹ̀lẹ́ńkẹ́ sí i, ó sì jẹ́ òótọ́ sí i."
+      },
+      {
+        "name": "Ìpè ní orúkọ búburú",
+        "example": "\"Mo jẹ́ òmùgọ̀ gan-an.\"",
+        "fix": "Ṣàpèjúwe ìwà náà, kì í ṣe ẹni náà: \"Mo ṣe àṣìṣe kan.\""
+      },
+      {
+        "name": "Dídín ohun rere kù",
+        "example": "\"Ìyìn yẹn kò ka. wọ́n kàn ń ṣe inú rere.\"",
+        "fix": "Ṣé o óò yàgò fún àṣeyọrí ọ̀rẹ́ kan ní ọ̀nà kannáán?"
+      },
+      {
+        "name": "Ìfisílórí-ara-ẹni",
+        "example": "\"Ọ̀rẹ́ mi fagilé. ó gbọ́dọ̀ jẹ́ nítorí mi.\"",
+        "fix": "Gbé èrò sí gbogbo àlàyé tí ó ṣeéṣe, kì í ṣe ẹ̀bi-ara-ẹni nìkan."
+      }
+    ],
+    "howToSummary": "Àwọn ìdẹ̀kùn ìrònú ń mú kí àwọn ipò dàbí ẹni pé ó burú ju bí wọ́n ṣe rí ní tòótọ́ lọ. Tẹ ọ̀kọ̀ọ̀kan láti rí àpẹẹrẹ àti ọ̀nà láti takò ó.",
+    "howToSteps": [
+      "Tẹ àṣìṣe kan láti rí àpẹẹrẹ gidi ti bí ó ṣe dún nínú orí rẹ.",
+      "Ka wíwòye tí a dámọ̀ràn lẹ́gbẹ̀ẹ́ rẹ̀.",
+      "Ṣàkíyèsí èyí tí ó sábà máa ń farahàn jùlọ fún ọ. Ìyẹn ni ibi tí o óò kọ́kọ́ dojúkọ."
+    ],
+    "keyTakeaway": "Kókó Pàtàkì"
+  },
+  "boundaryBuilder": {
+    "title": "Akọ́ Ààlà",
+    "description": "Ṣàlàyé kí o sì ṣe àṣà àwọn ààlà tí ó ní ìlera nínú ìbáṣepọ̀.",
+    "examples": [
+      {
+        "area": "Iṣẹ́",
+        "boundary": "Kò sí í-méèlì iṣẹ́ lẹ́yìn 7pm",
+        "response": "Màá dá ọ lóhùn ní àkọ́kọ́ ohun ní ọ̀la."
+      },
+      {
+        "area": "Ìdílé",
+        "boundary": "Nílò ìfitónilétí fún ìbẹ̀wò",
+        "response": "Màá fẹ́ràn láti rí ọ! Ṣé a lè ṣètò fún ọ̀sẹ̀ tókàn?"
+      },
+      {
+        "area": "Ìtọ́jú ara ẹni",
+        "boundary": "Àṣà òwúrọ̀ tí a dáàbòbo",
+        "response": "Mo ní ìpàdé títí di 9am. Ṣé a lè pàdé lẹ́yìn náà?"
+      }
+    ],
+    "boundaryPlaceholder": "Ààlà wo ni o ń ṣètò?",
+    "responsePlaceholder": "Kí ni o óò sọ nígbà tí a bá dán ààlà yìí wò?",
+    "boundaryAdded": "Ààlà ti fi kún!",
+    "boundaryAddedDesc": "O ń kọ́ àwọn ààlà tí ó ní ìlera sí i.",
+    "enforced": "Iṣẹ́ dáradára!",
+    "enforcedDesc": "Ààlà ti fi lò.",
+    "area": "Agbègbè",
+    "addBoundary": "Fi Ààlà Kún",
+    "subtitle": "Ṣàlàyé àwọn ààlà rẹ kí o sì múra àwọn ọ̀rọ̀ sílẹ̀ láti fi sọ wọ́n.",
+    "myBoundaryLabel": "Ààlà Mi",
+    "responseScriptLabel": "Ọ̀rọ̀ Ìdáhùn",
+    "saveBoundaryBtn": "Fi Ààlà Pamọ́",
+    "examplesLabel": "Àpẹẹrẹ:",
+    "defineNewBoundaryBtn": "Ṣàlàyé Ààlà Tuntun",
+    "yourBoundariesHeading": "Àwọn Ààlà Rẹ",
+    "usedCount": "Ti Lò {{count}}x",
+    "usedBtn": "Ti Lò",
+    "emptyTitle": "Kò sí ààlà tí a ṣàlàyé síbẹ̀.",
+    "emptySubtitle": "Bẹ̀rẹ̀ nípa mímọ ààlà kan tí o fẹ́ ṣètò.",
+    "areas": {
+      "work": "Iṣẹ́",
+      "family": "Ìdílé",
+      "friends": "Àwọn Ọ̀rẹ́",
+      "partner": "Ọkọ/Aya",
+      "selfCare": "Ìtọ́jú Ara Ẹni",
+      "time": "Àkókò",
+      "money": "Owó",
+      "emotional": "Ìmọ̀lára",
+      "physical": "Ti Ara",
+      "digital": "Dídíjítà"
+    },
+    "howToSummary": "Ààlà kan ń ṣiṣẹ́ nìkan tí o bá ní àwọn ọ̀rọ̀ tí ó ti ṣetán kí o tó nílò wọn. Kọ ààlà náà àti ọ̀rọ̀ ìdáhùn kan báyìí, nígbà tí o bá wà ní ìbalẹ̀.",
+    "howToSteps": [
+      "Yan agbègbè ìgbésí ayé tí o nílò ààlà.",
+      "Kọ ààlà náà fúnra rẹ̀ ní ọ̀rọ̀ rírọrùn, tí ó ṣe kedere.",
+      "Kọ ọ̀rọ̀ ìdáhùn kúkúrú kan tí o lè sọ sókè ní àkókò náà.",
+      "Ṣàmì rẹ̀ \"ti lò\" ní ìgbà kọ̀ọ̀kan tí o bá sọ ọ́. Èyí ń kọ́ ìgbẹ́kẹ̀lé pé ó máa rọrùn sí i."
+    ]
   }
 }
