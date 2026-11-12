@@ -1,0 +1,545 @@
+{
+  "editorialHero": {
+    "sectionHeading": "Gịnị wetara gị na Theralink?",
+    "audienceAriaLabel": "Họrọ ndị na-ege ntị. pịa tab iji gbanwee",
+    "audienceTherapist": "Abụ m ọgụgụ isi",
+    "audienceClient": "Achọrọ m imelite ahụike m",
+    "headlineClient": "Nkwado ahụike uche, <1>mgbe niile dị nso</1>.",
+    "headlineTherapist": "<1>Kwado</1> ndị ahịa gị. <2>Mee ya mfe</2> ọrụ gị. <3>Too</3> ohere gị.",
+    "sublineClient": "Akụrụngwa ọgwụgwọ bara uru, mmemme nduzi, akụrụngwa inyeaka onwe na ohere ịnweta nkwado ọkachamara, ejikọtara n'otu ebe nzuzo.",
+    "sublineTherapist": "Nọgide jikọrọ na ndị ahịa gị n'etiti nnọkọ, belata ọrụ ndekọ, ma mee ka ọ dị mfe ka ndị ahịa ọhụrụ chọta gị.",
+    "ctaTherapist": "Mepụta akaụntụ ọgụgụ isi gị →",
+    "ctaClient": "Malite njem ahụike m →",
+    "findProfessionalSupport": "Chọta nkwado ọkachamara",
+    "signInToAccount": "Banye n'akaụntụ gị",
+    "trustPrivate": "Nzuzo na nchekwa",
+    "trustFree": "N'efu, enweghị kaadị kredit",
+    "trustAvailable": "Dị n'ụwa niile"
+  },
+  "nav": {
+    "howItWorks": "Otu o si arụ ọrụ",
+    "features": "Njirimara",
+    "faq": "Ajụjụ A Na-ajụkarị",
+    "signIn": "Banye",
+    "signUp": "Debanye aha"
+  },
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "Sistemu arụmọrụ maka nlekọta ahụike uche nke oge a",
+    "toggleTherapist": "Abụ m ọgụgụ isi",
+    "toggleClient": "Abụ m onye ahịa",
+    "headline": "Sistemu arụmọrụ maka nlekọta ahụike uche nke oge a",
+    "subheadline": "Belata ọrụ ndekọ, jikwaa ndị ahịa gị, kwado ndị ahịa n'etiti nnọkọ, ma too ọrụ gị. ihe niile n'otu platform.",
+    "cta": "Malite iji Theralink",
+    "loginCta": "Banye",
+    "trustLine": "E ji nzaghachi ọgụgụ isi wuo ya."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Taa · Nnọkọ 4",
+      "row1Name": "Amara O.",
+      "row1Time": "2:00pm",
+      "row2Name": "James K.",
+      "row2Time": "3:30pm",
+      "row3Name": "Priya S.",
+      "row3Time": "5:00pm",
+      "prepEyebrow": "Nkwado nnọkọ · Amara O.",
+      "checkinsLabel": "ntinye aka kemgbe nnọkọ ikpeazụ",
+      "reflectionsLine": "Edekọrọ echiche · ntinye mmụọ 3",
+      "flag": "Nrụgide dị elu edere ọkọlọtọ na Tuzdee"
+    },
+    "client": {
+      "heading": "Kedu ka ị na-adị ugbu a?",
+      "tag1": "nchegbu",
+      "tag2": "ike gwụrụ",
+      "tag3": "olileanya",
+      "note": "Echekwara ya nzuzo. Ọgụgụ isi gị na-ahụ nke a tupu nnọkọ gị na-esote."
+    }
+  },
+  "problem": {
+    "title": "Ọgwụgwọ anaghị akwụsị mgbe nnọkọ gwụsịrị.",
+    "subtitle": "Ọtụtụ nsogbu ọgwụgwọ na-emekarị n'etiti nnọkọ:",
+    "painPoints": {
+      "regulation": "Ndị ahịa na-agba mbọ ijikwa mmetụta uche",
+      "insights": "A na-echefu nghọta dị mkpa n'etiti nnọkọ",
+      "homework": "A naghị agbaso ọrụ e nyere mgbe niile",
+      "context": "Nnọkọ na-amalite n'enweghị ihe ndabere",
+      "visibility": "Ndị ọgụgụ isi anaghị ahụ ihe na-emekarị n'etiti nnọkọ"
+    },
+    "closing": "Theralink na-enyere aka dị oyi mgbe ahụ."
+  },
+  "solution": {
+    "title": "Emere iji kwado ọrụ ọgwụgwọ nkeonwe",
+    "blocks": {
+      "emotional": {
+        "title": "Nkwado nhazi mmetụta uche",
+        "description": "Ndị ahịa na-enweta akụrụngwa haziri iji nyere ha aka ijikwa oge siri ike n'etiti nnọkọ."
+      },
+      "insights": {
+        "title": "Akụrụngwa nghọta ọgụgụ isi",
+        "description": "Ndị ọgụgụ isi nwere ike ịhụ usoro itinye aka na echiche iji ghọta ọganihu nke ọma karịa."
+      },
+      "sessions": {
+        "title": "Nnọkọ akwadoro nke ọma karịa",
+        "description": "Ndị ahịa na-abịa na mmata na itinye aka karịa, na-ekwe ohere ọrụ ọgwụgwọ dị omimi karịa."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Otu ndị ọgụgụ isi si eji Theralink",
+    "steps": {
+      "invite": {
+        "title": "Kpọọ ndị ahịa ọnụ",
+        "description": "Ndị ọgụgụ isi na-ahọrọ ndị ahịa dabara nke nwere ike ịbara uru na nkwado n'etiti nnọkọ."
+      },
+      "engage": {
+        "title": "Ndị ahịa na-etinye aka n'etiti nnọkọ",
+        "description": "Ndị ahịa na-eji akụrụngwa nhazi mmetụta uche na echiche nduzi."
+      },
+      "prepare": {
+        "title": "Kwadebe nke ọma karịa",
+        "description": "Ndị ọgụgụ isi na-enyocha nghọta dị mfe tupu nnọkọ."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Ewuru ya iji kwado ọrụ dọkịta gị",
+    "subtitle": "Theralink na-enyere ndị ọgụgụ isi aka:",
+    "items": [
+      "Melite itinye aka onye ahịa n'etiti nnọkọ",
+      "Kwado nhazi mmetụta uche n'etiti nnọkọ",
+      "Belata oge nkwado nnọkọ",
+      "Mee ka nnọkọ ọgwụgwọ sie ike",
+      "Kwado ọganihu ọgwụgwọ dị n'èzí nnọkọ"
+    ]
+  },
+  "trust": {
+    "title": "Ewuru ya na ikike dọkịta n'echiche",
+    "items": [
+      "Ndị ahịa na-achịkwa ihe ha na-ekekọrịta",
+      "Enweghị ndekọ olu nnọkọ ọgwụgwọ",
+      "Ọ bụghị ihe na-adochi ọgwụgwọ",
+      "Nhazi gbadoro ụkwụ na nzuzo",
+      "Mmepe mata GDPR"
+    ]
+  },
+  "socialProof": {
+    "counter": "Sonye na ndị ọgụgụ isi {{count}}+ na-enyocha Theralink",
+    "quotesHeading": "Ihe ndị nnwale mbụ na-ekwu"
+  },
+  "finalCta": {
+    "title": "Mee ka ọgwụgwọ dị irè karịa n'etiti nnọkọ.",
+    "subtitle": "E wuru Theralink iji nyere ndị ọgụgụ isi aka ịgbasaa mmetụta ha gafere ime ụlọ ọgwụgwọ.",
+    "button": "Malite iji Theralink",
+    "secondary": "Chọpụta akụrụngwa ọgụgụ isi",
+    "trustLine": "Maka ndị ọgụgụ isi na-akwado mgbanwe nkeonwe."
+  },
+  "founder": {
+    "title": "Ihe mere m ji wuo Theralink",
+    "text": "Awuru m Theralink mgbe m hụrụ ọtụtụ ọrụ ọgwụgwọ na-eme n'èzí ụlọ ọgwụgwọ. Ebumnuche m dị mfe: inyere ndị ọgụgụ isi aka ikwado ndị ahịa n'etiti nnọkọ n'amụbaghị ọrụ ha.",
+    "attribution": "Sam Tife, Onye Guzobere Ya"
+  },
+  "emailCapture": {
+    "placeholder": "Adreesị email gị",
+    "button": "Nweta ohere mbụ",
+    "success": "Ị nọ na ndepụta. anyị ga-akpọtụrụ gị.",
+    "duplicate": "Ị nọrịị na ndepụta. daalụ!",
+    "error": "Ihe gara ezighị ezi. Biko nwaa ọzọ."
+  },
+  "faq": {
+    "heading": "Ajụjụ A Na-ajụkarị",
+    "subheading": "Ihe niile ndị ọgụgụ isi na-ajụ tupu ha amalite.",
+    "q1": {
+      "question": "Theralink na-agbaso GDPR na UK-DPA?",
+      "answer": "A na-echekwa data onye ahịa site na enkrypshọn n'oge mbufe na n'oge echekwara ya, njikwa ohere na-egbochi onye nwere ike ịhụ ya. Gụọ <privacy>amụma nzuzo</privacy> anyị zuru ezu maka nkọwa ebe data dị na ogologo oge a na-echekwa ya."
+    },
+    "q2": {
+      "question": "Theralink na-agbaso ụkpụrụ HIPAA?",
+      "answer": "E mere Theralink ka ọ dabara na ụkpụrụ HIPAA (enkrypshọn, njikwa ohere, ndekọ nyocha). Anyị abanyeghị na Nkwekọrịta Ndị Otu Azụmahịa ugbu a, ya mere ndị otu US kwesịrị inyocha mkpa iwu ha tupu ha eji ya maka ọgwụgwọ."
+    },
+    "q3": {
+      "question": "Kedu ka m ga-esi kpọọ ndị ahịa m ọnụ?",
+      "answer": "Site na console ọgụgụ isi gị, ị na-ezipu ọkpụkpọ ọnụ email nkeonwe. Onye ahịa gị na-edebanye aha n'ime erubeghị otu nkeji ma sonye n'ndepụta ndị ahịa gị. n'efu kpamkpam nye ha."
+    },
+    "q4": {
+      "question": "Ọ dị n'efu n'ezie maka ndị ahịa m?",
+      "answer": "Ee. Theralink na-eji usoro ebe ọgụgụ isi na-akwụ ụgwọ. ndị ahịa gị anaghị akwụ obere ego ọ bụla. Lee <pricing>ọnụ ahịa ọgụgụ isi</pricing>."
+    },
+    "q5": {
+      "question": "Gịnị na-eme na data onye ahịa ma ọ bụrụ na m akagbuo?",
+      "answer": "Ndị ahịa gị na-ejide akaụntụ onwe ha na akụkọ ha. Ị na-efu ohere ịnweta dashboard ọgụgụ isi. Ndeberezigide data na-agbaso DPA anyị. ndị ahịa nwere ike iwepụta ma ọ bụ hichapụ data ha mgbe ọ bụla."
+    },
+    "q6": {
+      "question": "Theralink bụ ọrụ mberede?",
+      "answer": "Mba. Theralink na-akwado ndị ahịa n'etiti nnọkọ mana ọ bụghị ihe na-adochi ọgwụgwọ ma ọ bụ nlekọta mberede. Ọ bụrụ na gị ma ọ bụ onye ahịa nọ n'ihe mberede, biko jiri <help>akụrụngwa mberede mpaghara</help>."
+    },
+    "client": {
+      "subheading": "Ihe niile ị nwere ike ịjụ tupu ị amalite.",
+      "q1": {
+        "question": "Ekwesịrị m ịnọrịị n'ọgwụgwọ iji jiri Theralink?",
+        "answer": "Mba. Theralink na-arụ ọrụ ma ị na-ahụ ọgụgụ isi ugbu a ma ọ bụghị. Ọ bụ ebe nzuzo itinye aka na onwe gị ma nweta nkwado n'etiti oge ndụ siri ike."
+      },
+      "q2": {
+        "question": "Ọ dị n'efu n'ezie?",
+        "answer": "Ee. Theralink dị n'efu ka ị jiri ya. Ndị ọgụgụ isi na-akwụ ụgwọ platform, ọ bụghị ndị ahịa."
+      },
+      "q3": {
+        "question": "Ozi m dị nzuzo?",
+        "answer": "Ntinye aka gị na ihe ndekọ akwụkwọ gị ka a na-eji enkrypshọn chekwaa, bụrịị nzuzo site na mbụ. Ị na-ahọrọ ihe, ọ bụrụ na o nwere, ị ga-ekekọrịta na ọgụgụ isi ejikọrọ. Gụọ <privacy>amụma nzuzo</privacy> anyị zuru ezu maka nkọwa."
+      },
+      "q4": {
+        "question": "Enwere m ike ijikọ na ọgụgụ isi nke m?",
+        "answer": "Ọ bụrụ na ọgụgụ isi gị na-eji Theralink, ị nwere ike ijikọ akaụntụ unu ka ha hụ ihe ị họọrọ ikekọrịta. Ọ bụrụ na mba, ị ka nwere ike iji Theralink n'onwe gị kpamkpam."
+      },
+      "q5": {
+        "question": "Gịnị ma ọ bụrụ na achọrọ m ịgwa onye okwu ugbu a?",
+        "answer": "Theralink abụghị ọrụ mberede. Ọ bụrụ na gị ma ọ bụ onye ọzọ nọ n'ihe egwu ozugbo, biko jiri <help>akụrụngwa mberede mpaghara</help>. Theralink nwere ike inyere gị aka ịchọta ha maka mba gị."
+      },
+      "q6": {
+        "question": "Enwere m ike ihichapụ data m?",
+        "answer": "Ee, mgbe ọ bụla site na Ntọala. Gụọ <privacy>amụma nzuzo</privacy> anyị zuru ezu maka otu e si echekwa na idebe data gị."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Sistemu arụmọrụ maka nlekọta ahụike uche nke oge a."
+  },
+  "clientHero": {
+    "headlineA": "Ị gaghị",
+    "headlineEm": "eche",
+    "headlineB": "ruo izu na-esote",
+    "sub": "Theralink bụ ebe nwayọọ itinye aka, tụgharịa uche ma nwee mmetụta nkwado n'etiti nnọkọ. ma ị nwere ọgụgụ isi ugbu a ma ọ bụghị.",
+    "cta": "Malite →"
+  },
+  "whatItIs": {
+    "eyebrow": "Ihe Theralink bụ",
+    "headline": "Ebe dị jụụ n'etiti nnọkọ.",
+    "body1": "Theralink bụ obere ebe dị jụụ itinye aka na onwe gị. mgbe ihe dị arọ, mgbe ị chọpụtara mgbanwe, ma ọ bụ naanị mgbe ị chọrọ oge dakpuo.",
+    "body2": "Ọ bụghị ọrụ mberede, ọ bụghịkwa ihe na-adochi ọgwụgwọ. Ọ bụ akụkụ nke dị n'etiti ya. abalị Tọzdee, izu ụka ogologo, oghere tupu nnọkọ gị na-esote.",
+    "body3": "Ọ na-arụ ọrụ ma ị nwere ọgụgụ isi na Theralink ma ọ bụghị. Ọ bụrụ na ị nwere, ihe ị dere nwere ike inye ha ihe ndabere nwayọọ. Ọ bụrụ na ị nweghị, ọ bụ naanị nke gị. ebe nzuzo itinye ihe."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Otu o si arụ ọrụ",
+    "headline": "Nzọụkwụ nta, n'ụbọchị ị chọrọ ha.",
+    "steps": {
+      "1": {
+        "title": "Soro",
+        "body": "Mgbe ọ bụla o kpuru ike, nkeji abụọ, otu pịa, ọ pụọ n'isi gị kama ọ ga-anọgide ebe ahụ. Ekwesịghị idee ihe ọ bụla."
+      },
+      "2": {
+        "title": "Jikwaa",
+        "body": "Theralink na-agbanwee ihe ị ka kpọrọ aha ya ka ọ bụrụ nzọụkwụ nta ole na ole, emere maka ụbọchị ị nọ n'ime ya n'ezie, ọ bụghị nke ị zubere."
+      },
+      "3": {
+        "title": "Melite",
+        "body": "Usoro ị na-apụghị ịhụ n'ime otu ụbọchị ọ bụla. Ọganihu, na n'ikpeazụ, okwu maka ya. Nke gị ị ga-edebe, nke gị ị ga-ekekọrịta naanị ma ọ bụrụ na ị họọrọ."
+      },
+      "4": {
+        "title": "Nwee mmetụta mma",
+        "body": "Ọ bụghị n'otu abalị, ọbụghịkwa kwa ụbọchị. Mana nke ọma nke ọma, ihe ị na-ebu na-adị mfe karịa iji ejide, ụbọchị ụfọdụ, dị mfe kpamkpam."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Nzuzo site na nhazi",
+    "headlineA": "Ihe ị dere",
+    "headlineB": "ka bụ nke gị.",
+    "items": {
+      "1": "Echekwara ya site na enkrypshọn na njikwa ohere.",
+      "2": "Nzuzo site na mbụ. Ị na-ahọrọ ihe ị ga-ekekọrịta na ọgụgụ isi ejikọrọ.",
+      "3": "Jikwaa, wepụta ma hichapụ ozi gị site na Ntọala. Lee Amụma Nzuzo anyị maka nkọwa idebe data."
+    }
+  },
+  "quoteBandClient": {
+    "text": "“Ebe m ga-etinye ihe ahụ. ọbụlagodi mgbe ọ nweghị onye ga-ege ntị tupu.”",
+    "attr": "Ihe ndị ahịa na-agwa anyị"
+  },
+  "finalCtaClient": {
+    "headlineA": "Ị gaghị",
+    "headlineB": "ebu ya niile n'onwe gị.",
+    "sub": "Malite ebe nzuzo gị. ọ na-ewe erubeghị nkeji abụọ.",
+    "cta": "Malite →",
+    "trustLine": "N'efu maka ndị ahịa · Enweghị kaadị kredit · Si na UK"
+  },
+  "featuresGrid": {
+    "headingLead": "Ihe na-agbanwe mgbe ị na-eji",
+    "headingEmphasis": "Theralink",
+    "subheading": "Nsonaazụ mma karịa maka ndị ahịa gị, n'amụbaghị ọrụ ndekọ gị.",
+    "items": {
+      "keepWorking": {
+        "title": "Ndị ahịa na-arụ ọrụ gaa n'ihu n'etiti nnọkọ",
+        "body": "Echiche, ide akwụkwọ ndekọ na akụrụngwa nduzi pụtara na ọganihu na-agaba n'ihu n'ụbọchị isii ị na-ahụghị ha."
+      },
+      "walkInKnowing": {
+        "title": "Ị na-abata ebe amaraworo",
+        "body": "Onyonyo nkenke, nke a pụrụ ịgụ nke otu izu abụọ si aga n'ezie, enweghị ịnwapụta, enweghị nkwado nkeji iri."
+      },
+      "fewerAdminHours": {
+        "title": "Awa dị ole na ole na ọrụ ndekọ",
+        "body": "Ndetu, ọrụ, nhazi oge na ndekọ onye ahịa n'otu ebe, ka mgbede gị fọdụ nke gị."
+      },
+      "fewerClientsDrift": {
+        "title": "Ndị ahịa na-efefe pụọ dị ole na ole",
+        "body": "Nkwukọrịta nwayọọ n'etiti oge nnọkọ na-eme ka ndị mmadụ nọgide na-etinye aka, nke na-apụta dịka ịbịa kwụ aka."
+      },
+      "newClientsFindYou": {
+        "title": "Ndị ahịa ọhụrụ na-achọta gị",
+        "body": "Profaịlụ ọkachamara na-etinye gị n'ihu ndị na-achọ ọgụgụ isi n'ezie, dabere n'usoro gị."
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "Sonye na ndị ọgụgụ isi na-enye",
+    "headingEmphasis": "nlekọta ejikọrọ karịa.",
+    "body": "E wuru Theralink na ndị ọgụgụ isi, maka ndị ọgụgụ isi, a na-emelitekwa ya mgbe niile gbasara ọrụ dọkịta n'ezie. Sonye na platform emere iji nyere gị aka ime ka mmekọrịta onye ahịa gị sie ike, belata ibu ọrụ ndekọ, ma mee ka ọ dị mfe ka ndị na-achọ ọgwụgwọ chọpụta ma jikọọ na gị.",
+    "cta": "Mepụta akaụntụ ọgụgụ isi gị →",
+    "trustLine": "N'efu ịmalite · Ekwesighị kaadị kredit"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Onyonyo dashboard ọgụgụ isi Theralink na-egosi ndepụta onye ahịa, nnọkọ taa, na ọkọlọtọ",
+      "dateEyebrow": "TAA · TUZ 4 JUN",
+      "greeting": "Ehihie ọma,",
+      "name": "Dr. Reeves",
+      "sessionsAlertLine": "Nnọkọ 2 taa · ọkọlọtọ 1",
+      "statActiveLabel": "Na-arụ Ọrụ",
+      "statActiveSub": "niile na-etinye aka",
+      "statTodayLabel": "Taa",
+      "statTodaySub": "na-esote 2:00 PM",
+      "statCheckInsLabel": "Ntinye Aka",
+      "statCheckInsSub": "izu a",
+      "statAvgMoodLabel": "Mmụọ nkezi",
+      "statAvgMoodSub": "↓ site na nke ikpeazụ",
+      "clientName": "Amara Osei",
+      "stressFlag": "Nrụgide dị elu edere ọkọlọtọ na Tuzdee"
+    },
+    "client": {
+      "ariaLabel": "Onyonyo ngwa Theralink na-egosi ekele ụtụtụ, usoro ntinye aka kwa izu, na nhọrọ mmụọ ntinye aka ngwa ngwa",
+      "dateEyebrow": "SỌNDEE · OGỌỌST 30",
+      "greeting": "Ụtụtụ ọma",
+      "slowDownLine": "Anyị nwere ike ikwe ka ihe dajụọ ebe a.",
+      "checkedInPrefix": "Ị tinyela aka",
+      "checkedInSuffix": "ugboro izu a",
+      "quickCheckInEyebrow": "NTINYE AKA NGWA NGWA",
+      "quickCheckInQuestion": "Kedu ka ị dị ugbu a?",
+      "privacyNote": "Echekwara ya nzuzo. Nke gị ị ga-edebe, nke gị ị ga-ekekọrịta naanị ma ọ bụrụ na ị họọrọ.",
+      "faceRough": "Na-ata ahụhụ nke ukwuu",
+      "faceLow": "Na-ata ahụhụ",
+      "faceOkay": "Ọ dị mma",
+      "faceGood": "Ọ dị mma nke ọma",
+      "faceGreat": "Mma"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "Gaa n'ihu na-akwado ndị ahịa",
+    "headingEmphasis": "nke gị ugbu a",
+    "body1": "Ọgwụgwọ anaghị akwụsị mgbe nnọkọ gwụsịrị, mana ọtụtụ nke na-emekarị n'etiti oge nnọkọ anaghị ahụkarị ya.",
+    "body2": "Theralink na-enyere aka ka ọgwụgwọ gaa n'ihu n'etiti nnọkọ, na-ekwe ka ndị ahịa nọgide na-etinye aka, na-enweta nkwado, ma na-aza ajụjụ n'ime njem ha. Dịka ọgụgụ isi, ị na-enweta nghọta bara uru n'ọganihu ndị ahịa gị tupu nnọkọ ọ bụla, na-enyere gị aka inye nlekọta mara ihe ọma karịa, na emere adaba onye ọ bụla, ebe ị na-ebelata oge ị na-eji ịnwapụta.",
+    "benefits": {
+      "reflectionsJournaling": "Echiche onye ahịa na ide akwụkwọ ndekọ e chekwara",
+      "aiSupportedCare": "Nlekọta AI na-akwado n'etiti nnọkọ",
+      "sessionPrep": "Nkwado nnọkọ ka mma",
+      "lessAdmin": "Ọrụ ndekọ dị ole na ole",
+      "moreInformedSessions": "Nnọkọ ọgwụgwọ mara ihe karịa"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "Chọpụta site na",
+    "headingEmphasis": "ndị na-achọ ọgwụgwọ",
+    "body": "Mepụta profaịlụ ọgụgụ isi ọkachamara nke na-ekwe ka ndị na-achọ ọgwụgwọ chọpụta gị, mụta banyere usoro gị, ma jikọọ na gị kpọmkwem site na Theralink.",
+    "controlLead": "Ị na-anọgide na njikwa zuru oke site n'ịhọrọ:",
+    "controlItems": {
+      "countries": "Mba ndị i ga-anabata ndị ahịa si",
+      "therapyMode": "Ma ị na-enye ọgwụgwọ n'ịntanetị, n'ahụ onwe, ma ọ bụ ha abụọ",
+      "availability": "Oge ị dị",
+      "fees": "Ọnụ ahịa gị"
+    },
+    "closing": "Theralink na-enyere aka dị oyi n'etiti ndị na-achọ nkwado na ndị ọgụgụ isi dị njikere inye aka."
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "Otu o si arụ ọrụ",
+    "headingLead": "Nzọụkwụ ise gaa na",
+    "headingEmphasis": "nlekọta ejikọrọ",
+    "steps": {
+      "createProfile": "Mepụta profaịlụ ọgụgụ isi gị.",
+      "inviteClients": "Kpọọ ndị ahịa gị ugbu a ọnụ iji jikọọ.",
+      "receiveUpdates": "Nata mmelite echekwara na echiche n'etiti nnọkọ.",
+      "beDiscovered": "Chọpụta site na ndị na-achọ ọgwụgwọ.",
+      "deliverCare": "Nye nlekọta mara ihe karịa, nke na-aga n'ihu."
+    }
+  },
+  "internationalBand": {
+    "heading": "Dị n'ụwa niile",
+    "body": "Theralink dị maka ndị ọgụgụ isi na ndị ahịa n'ụwa niile. Ị na-ekpebi mba ndị ị dị njikere ịrụ ọrụ na ya, ma ị na-enye ọgwụgwọ n'ịntanetị ma ọ bụ n'ahụ onwe, na onye ị họọrọ ịnabata dịka ndị ahịa."
+  },
+  "trustGovernance": {
+    "eyebrow": "Ntụkwasị obi & nchịkwa dọkịta",
+    "headingLead": "Ewuru ya iguzogide",
+    "headingEmphasis": "nyocha ọkachamara",
+    "items": {
+      "evidenceInformed": {
+        "title": "Emere ya dabere n'ihe akaebe",
+        "body": "Akụrụngwa na-adabere na CBT, ACT, DBT na omume ịmara onwe, tinyere ihe atụ akwadoro dịka PHQ-9, GAD-7 na WHO-5.",
+        "cta": "Gụọ ihe akaebe dọkịta"
+      },
+      "aiAssists": {
+        "title": "AI nke na-enyere aka, ọ naghị ekpebi",
+        "body": "AI na-akpọchi na-akpali. Ọ naghị achọpụta ọrịa, ịgwọ, ma ọ bụ ime mkpebi dọkịta. Ọrụ dọkịta na-anọgide n'aka gị.",
+        "cta": "Hụ otu e si eji AI eme ihe"
+      },
+      "security": {
+        "title": "Nchekwa na nzuzo",
+        "body": "Enkrypshọn n'oge mbufe na n'oge echekwara ya, njikwa ohere n'usoro, na onye nwe data doro anya maka ndekọ onye ahịa ọ bụla.",
+        "cta": "Nyochaa nchekwa & nzuzo"
+      }
+    },
+    "disclaimer": "Theralink na-akwado ọgwụgwọ. Ọ naghị adochi mkpebi dọkịta, ọ bụghịkwa ọrụ mberede ma ọ bụ ọrụ mberede uche.",
+    "visitTrustCentre": "Gaa na Ebe Ntụkwasị Obi"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "Ebe dị jụụ karịa maka ụbọchị",
+    "headingEmphasis": "n'etiti",
+    "sub": "Malite ebe nzuzo gị. ọ na-ewe erubeghị nkeji abụọ.",
+    "cta": "Malite na Theralink →",
+    "signInLink": "Ị nwerela akaụntụ? Banye",
+    "trustLine": "N'efu ịmalite · Ekwesighị kaadị kredit · Jiri ya n'onwe gị ma ọ bụ jikọọ na ọgụgụ isi ebe ọ dị"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "Maka m",
+    "headingLead": "Achọrọ m",
+    "headingEmphasis": "nkwado",
+    "subheading": "Ekwesịghị ịnọrịị n'ọgwụgwọ iji jiri Theralink. Naanị ekwesịrị ịbụ mmadụ na-ebu ihe. ma chọrọ ebe dị jụụ karịa isi gị iji tinye ya.",
+    "quote": "“Ọ bụrụ na ị nwere ọgụgụ isi, ị nwere ike ijikọ ya. Ọ bụrụ na ị nweghị, nke ahụkwa dị mma.”",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "Akụrụngwa bara uru maka oge n'ezie",
+        "body": "mmega ahụ nduzi sitere na CBT, ACT na DBT maka nchegbu, ihe na-eju mmadụ, mmụọ dị ala na nrụgide."
+      },
+      "noticePatterns": {
+        "title": "Mmemme nduzi na akụrụngwa",
+        "body": "ụzọ ndozi na ihe ịgụ nke na-ewu nka nzọụkwụ nzọụkwụ, n'ọsọ nke gị."
+      },
+      "hardMomentsSomewhere": {
+        "title": "Oge siri ike nwere ebe ha ga-aga",
+        "body": "nmalitegharị nduzi nta maka mbelata ọnọdụ, ihe na-eju mmadụ, iwe, iru újú, enweghị mmetụta, ma ọ bụ mkpa idozi onwe."
+      },
+      "notAlone": {
+        "title": "Nkwado ọkachamara mgbe ị chọrọ ya",
+        "body": "chọta ọgụgụ isi, ma ọ bụ jikọọ onye ị na-ahụ ugbu a, ka nlekọta gaa n'ihu n'etiti nnọkọ."
+      },
+      "startToFeelBetter": {
+        "title": "Ị na-amalite inwe mmetụta mma",
+        "body": "ọ bụghị ozugbo, ọbụghịkwa kwa ụbọchị, mana kwụ aka, na ntakịrị ka ị dị ka onwe gị n'ime oge."
+      },
+      "supportTapAway": {
+        "title": "Nkwado anaghị adị anya karịa otu pịa",
+        "body": "Akụrụngwa mberede maka mba gị, dị ebe ahụ ma ọ bụrụ na ị chọrọ ha."
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Ebe Ntụkwasị Obi",
+      "description": "Ebe Ntụkwasị Obi Theralink: nchekwa, nzuzo, ihe akaebe dọkịta, nghọta AI na nrubeama GDPR n'otu ebe."
+    },
+    "backToHome": "Laghachi na Ụlọ",
+    "heading": "Ebe Ntụkwasị Obi",
+    "tagline": "Nzuzo gị, nchekwa gị na ntụkwasị obi gị bụ isi ihe niile anyị na-ewu.",
+    "intro": "Na Theralink, anyị ghọtara na ozi ahụike uche bụ otu n'ime data dị nzuzo karịa onye mmadụ nwere ike ikekọrịta. Ichebe ozi ahụ bụ otu n'ime ihe kacha mkpa anyị. Ihe niile anyị na-ewu na-eduzi ya site na nzuzo, nghọta doro anya, nchekwa na ojiji teknụzụ ziri ezi.",
+    "cards": {
+      "security": {
+        "title": "Nchekwa & Nzuzo",
+        "body": "Mụta otu anyị si echekwa ozi onwe gị, chekwaa akụrụngwa anyị ma chebe data gị.",
+        "cta": "Mụtakwuo"
+      },
+      "clinical": {
+        "title": "Ihe Akaebe Dọkịta",
+        "body": "Mụta banyere nyocha, usoro dabere n'ihe akaebe na akụrụngwa nyocha akwadoro na-eduzi Theralink.",
+        "cta": "Hụ ihe akaebe"
+      },
+      "ai": {
+        "title": "Nghọta Doro Anya AI",
+        "body": "Ghọta kpọmkwem otu e si eji AI eme ihe n'ime Theralink, ebe nlekọta mmadụ dị na ihe AI na-emeghị mgbe niile.",
+        "cta": "Mụtakwuo"
+      },
+      "compliance": {
+        "title": "Nzuzo & Nrubeama",
+        "body": "Otu anyị si ejikwa nzuzo na nchekwa data, nwere nkọwa mpaghara ebe ọ dabara.",
+        "cta": "Hụ nrubeama"
+      }
+    },
+    "moreDocs": "Akwụkwọ ndekọ ọzọ",
+    "links": {
+      "officialTheralink": "Theralink Nkeonwe",
+      "securityFaq": "Ajụjụ A Na-ajụkarị Nchekwa",
+      "privacyPolicy": "Amụma Nzuzo",
+      "dpa": "Nkwekọrịta Nhazi Data",
+      "incidentResponse": "Nzaghachi Ihe Mere",
+      "safeguarding": "Amụma Nchekwa",
+      "terms": "Usoro Ojiji"
+    },
+    "questionsPrefix": "Ajụjụ banyere nzuzo ma ọ bụ nchekwa? Ziga email na",
+    "disclaimer": "Otu Theralink na-elekọta peeji a iji zaa ajụjụ nchekwa na nzuzo a na-ajụkarị banyere platform. Ọ na-akọwa omume anyị n'onwe ma ọ bụghị nnyocha ma ọ bụ nkwenye onwe onwe."
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink maka ụlọ ọrụ",
+    "metaDescription": "Nkwado ahụike uche nzuzo, ahaziri maka mahadum na ebe ọrụ, jikọrọ na nlekọta ọkachamara.",
+    "navForIndividuals": "Maka ndị mmadụ & ndị ọgụgụ isi",
+    "navGetStarted": "Malite",
+    "eyebrow": "Maka ụlọ ọrụ",
+    "heading": "Nkwado ahụike ahaziri maka obodo gị niile.",
+    "subheading": "Theralink na-enyere mahadum na ụlọ ọrụ aka inye nkwado ahụike uche na-aga n'ihu, nke a pụrụ ịnweta, jikọrọ na nlekọta ọkachamara mgbe a chọrọ ya.",
+    "ctaPrimary": "Dozie ụlọ ọrụ gị",
+    "ctaSecondary": "Gwa anyị okwu",
+    "audiences": {
+      "universities": {
+        "title": "Mahadum",
+        "body": "Nye ụmụ akwụkwọ nkwado nzuzo, bara uru nke dị n'etiti oge nnọkọ na n'èzí oge ọrụ."
+      },
+      "workplaces": {
+        "title": "Ebe Ọrụ",
+        "body": "Nye otu akụrụngwa ọgwụgwọ, mmemme nduzi na ụzọ doro anya gaa na nlekọta ọkachamara."
+      },
+      "private": {
+        "title": "Nzuzo site na nhazi",
+        "body": "Ndị ndu na-ahụ naanị usoro ahụike ezoro aha, ezukọtara. Ọ dịghị mgbe ha ga-ahụ ntinye onye ọ bụla."
+      }
+    },
+    "featuresHeading": "Ihe niile ndị gị chọrọ, n'otu ebe nzuzo",
+    "features": {
+      "trends": {
+        "title": "Usoro ahụike ezukọtara",
+        "body": "Hụ otu obodo gị si aga n'ozuzu, ebe e zoro obere otu iji chebe njirimara."
+      },
+      "care": {
+        "title": "Jikọrọ na ezi nlekọta",
+        "body": "Ndị otu nwere ike isite n'akụrụngwa inyeaka onwe gaa n'ọgụgụ isi nwere ikike mgbe ha chọrọ karịa."
+      },
+      "seats": {
+        "title": "Njikwa oche dị mfe",
+        "body": "Kpọọ ndị otu ọnụ site na koodu, haziwe ngalaba ma soro oche n'otu ebe."
+      },
+      "tools": {
+        "title": "Akụrụngwa maka ụbọchị ọ bụla",
+        "body": "Mmega ahụ Right Now nduzi, ntinye aka, mmemme na akwụkwọ ndekọ nzuzo."
+      }
+    },
+    "howItWorksHeading": "Otu o si arụ ọrụ",
+    "steps": {
+      "step1": {
+        "title": "Dozie ụlọ ọrụ gị",
+        "body": "Mepụta ebe ọrụ gị ma họrọ ọnụ ọgụgụ oche ị chọrọ."
+      },
+      "step2": {
+        "title": "Kpọọ ndị gị ọnụ",
+        "body": "Kekọrịta koodu ọkpụkpọ ọnụ. Ndị otu na-esonye na nzuzo site n'akaụntụ nke ha."
+      },
+      "step3": {
+        "title": "Kwado, na nzuzo",
+        "body": "Ndị otu na-eji Theralink n'efu. Ị na-ahụ naanị usoro ezukọtara, ezoro aha."
+      }
+    },
+    "finalHeading": "Wetara ụlọ ọrụ gị Theralink",
+    "finalBody": "Theralink abụghị ọrụ mberede. A na-egosi ndị otu ụzọ enyemaka ngwa ngwa mpaghara mgbe niile."
+  }
+}
