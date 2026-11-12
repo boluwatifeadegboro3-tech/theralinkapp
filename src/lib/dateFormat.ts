@@ -9,18 +9,21 @@ import {
   type Locale,
 } from 'date-fns';
 import {
-  enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt, ru, tr, zhCN,
+  enGB, enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt, ru, tr, zhCN, th, pl, uk, vi,
 } from 'date-fns/locale';
 import i18n from 'i18next';
 
+// Keyed by the app's full locale code first (so regional variants like
+// 'en-US' get their own date conventions), with base-language entries as
+// the fallback for codes with no distinct regional variant yet.
 const LOCALE_MAP: Record<string, Locale> = {
-  en: enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt, ru, tr, zh: zhCN,
+  en: enGB, 'en-US': enUS, ar, de, es, fr, hi, id, it, ja, ko, nl, pt, ru, tr, zh: zhCN, th, pl, uk, vi,
 };
 
 /** The date-fns Locale object matching the app's current i18n language. */
 export function getCurrentDateFnsLocale(): Locale {
-  const lng = i18n.language?.split('-')[0] ?? 'en';
-  return LOCALE_MAP[lng] ?? enUS;
+  const lng = i18n.language ?? 'en';
+  return LOCALE_MAP[lng] ?? LOCALE_MAP[lng.split('-')[0]] ?? enGB;
 }
 
 /**

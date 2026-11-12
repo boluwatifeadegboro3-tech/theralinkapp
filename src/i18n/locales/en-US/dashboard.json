@@ -1,0 +1,3543 @@
+{
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "That took courage to log. Be gentle with yourself today.",
+        "Naming how you feel is the first step. I'm here.",
+        "Hard days are part of the journey. You showed up. that matters."
+      ],
+      "high_stress_checkin": [
+        "You're carrying a lot right now. Try the breathing reset. it helps.",
+        "Stress noted. Even one slow breath can shift things. You've got this.",
+        "Thank you for checking in honestly. Rest when you can."
+      ],
+      "good_checkin": [
+        "Love to see it. Moments like this are worth savouring.",
+        "You're doing the work. and it shows.",
+        "A good day logged. Keep building on it."
+      ],
+      "module_completed": [
+        "You keep showing up. That matters more than you know.",
+        "One more module down. The progress is real, even when it's subtle.",
+        "Nice work today. Learning this stuff is genuinely hard. well done."
+      ],
+      "streak_3": [
+        "3 days in a row. That's a pattern forming.",
+        "Consistency is the quietest superpower."
+      ],
+      "streak_7": [
+        "A full week. Not because you had to. because you chose to.",
+        "Seven days. That's real commitment. Be proud of that."
+      ],
+      "streak_14": [
+        "Two weeks of showing up for yourself. That's something.",
+        "14 days. The habit is yours now."
+      ],
+      "streak_30": [
+        "30 days. Whatever brought you here. you stayed. That's everything.",
+        "A month of choosing yourself. That's not a streak, that's a life change."
+      ],
+      "challenge_completed": [
+        "Challenge complete. Small wins add up to big shifts.",
+        "Done. You showed up every step of the way."
+      ],
+      "first_checkin": [
+        "Your first check in. Welcome. I'm glad you're here.",
+        "That first step is often the hardest. You did it."
+      ],
+      "trauma_checkin": [
+        "You're safe right now. One breath at a time.",
+        "That was brave to name. You don't have to carry it all today.",
+        "Naming hard things takes real courage. I'm here with you.",
+        "You showed up even with this weight on you. That matters."
+      ]
+    }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "Opening your journal…",
+    "backAriaLabel": "Back",
+    "newJournalEntry": "New journal entry",
+    "saving": "Saving…",
+    "save": "Save",
+    "titlePlaceholder": "Title (optional)",
+    "pickedUpWhereYouLeftOff": "Picked up where you left off.",
+    "discard": "Discard",
+    "bodyPlaceholder": "Write whatever's on your mind…",
+    "nothingToSave": "Nothing to save",
+    "writeSomethingFirst": "Write something first.",
+    "untitledEntry": "Untitled entry",
+    "putDownWellDone": "✨ Put down. Well done.",
+    "niceStart": "✨ Nice start.",
+    "couldNotSave": "Could not save",
+    "preferGuidedReflection": "Prefer two guided questions instead?"
+  },
+  "journalEntryPage": {
+    "backToHistory": "History",
+    "conversationAriaLabel": "Check-in conversation",
+    "deleteEntryAriaLabel": "Delete entry",
+    "deleteThisEntry": "Delete this entry?",
+    "cannotBeUndone": "This cannot be undone.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "couldNotDelete": "Could not delete",
+    "entryDeleted": "Entry deleted",
+    "opening": "Opening…",
+    "entryGone": "This entry is no longer here.",
+    "journalEntryDefaultTitle": "Journal entry",
+    "nothingWritten": "Nothing was written on this entry.",
+    "yourCheckIn": "Your check-in",
+    "conversationAsItHappened": "The conversation as it happened.",
+    "morningCheckIn": "Morning check-in",
+    "afternoonCheckIn": "Afternoon check-in",
+    "eveningCheckIn": "Evening check-in",
+    "nightCheckIn": "Late-night check-in",
+    "noConversationSaved": "No conversation was saved for this older check-in.",
+    "whatIHeard": "What I heard",
+    "howItFelt": "How it felt",
+    "mood": "Mood",
+    "stress": "Stress",
+    "outOf10": "out of 10",
+    "moodLow": "low",
+    "moodMixed": "mixed",
+    "moodSteady": "steady",
+    "stressLow": "low",
+    "stressNoticeable": "noticeable",
+    "stressHigh": "high",
+    "whatWasSuggested": "What was suggested",
+    "markedHelpful": "You marked this as {{outcome}}.",
+    "helpfulOutcome": "helpful",
+    "notDifferentOutcome": "not different",
+    "aLittleHelpfulOutcome": "a little helpful",
+    "whatYouDid": "What you did",
+    "saidThisHelped": "You said this helped.",
+    "saidNotMuchChange": "You said this did not change much.",
+    "completed": "Completed.",
+    "closingTheDay": "Closing the day",
+    "noAnswersSaved": "No answers were saved for this older ritual.",
+    "savedFromTool": "Saved from a Theralink tool",
+    "momentYouChose": "A moment you chose to keep",
+    "reflectionDefaultTitle": "Reflection",
+    "nothingWrittenReflection": "Nothing was written on this reflection.",
+    "moodSummary": "Mood was {{word}} ({{score}}/10)",
+    "stressSummary": "Stress felt {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Also came up",
+    "noticedInBody": "Noticed in the body"
+  },
+  "reflectionsPage": {
+    "writeReflection": "Write reflection",
+    "purpose": "Longer-form notes to make sense of what you're going through.",
+    "heading": "My Reflections",
+    "reflectionCount": "{{count}} reflection written",
+    "reflectionCount_plural": "{{count}} reflections written",
+    "privacyDefaultTitle": "Your reflections are private by default",
+    "privacyDefaultBody": "Tap the lock on any entry to share it with your therapist. Locked entries stay only with you.",
+    "gotIt": "Got it",
+    "searchPlaceholder": "Search reflections...",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "last90Days": "Last 90 days",
+    "allTime": "All time",
+    "noMatch": "Nothing matches that search yet.",
+    "emptyHeading": "Understand what today is trying to tell you.",
+    "tryShorter": "Try a shorter phrase or a different feeling.",
+    "emptyDescription": "A reflection is a short note to yourself after a check-in. What you noticed, what shifted.",
+    "writeFirstReflection": "Write your first reflection",
+    "clearSearch": "Clear search",
+    "makePrivate": "Make private",
+    "shareWithTherapist": "Share with therapist",
+    "sharedTapToMakePrivate": "Shared with therapist. tap to make private",
+    "privateTapToShare": "Private. tap to share with therapist",
+    "shared": "Shared",
+    "private": "Private",
+    "couldNotUpdateSharing": "Could not update sharing",
+    "sharedTitle": "Shared with your therapist",
+    "madePrivateTitle": "Made private",
+    "sharedDescription": "Your therapist can now see this reflection.",
+    "madePrivateDescription": "This reflection is private to you again."
+  },
+  "reflectPage": {
+    "backAriaLabel": "Back",
+    "defaultQ1": "What has been sitting with you today?",
+    "defaultQ2": "What part of that feels most alive right now?",
+    "placeholder1": "Write as much or as little as you like…",
+    "placeholder2": "Take your time…",
+    "done": "Done",
+    "saveReflection": "Save reflection",
+    "savedTitle": "Saved",
+    "savedDescription": "Your reflection is in your history.",
+    "couldNotSaveTitle": "Couldn't save",
+    "couldNotSaveDescription": "Please try again.",
+    "defaultTitle": "A reflection"
+  },
+  "memoryPage": {
+    "heading": "Your <1>memory</1>",
+    "backAriaLabel": "Back",
+    "intro": "A quiet record of what you've been carrying: the themes you keep coming back to, the things you've written down, the shape of the last few weeks.",
+    "whereYouAre": "Where you are",
+    "thingsCaptured": "Things you captured",
+    "captureEmpty": "Anything you tap \"capture\" on from the dashboard will land here. No pressure to write a lot.",
+    "empty": "(empty)",
+    "deleteAriaLabel": "Delete",
+    "couldNotDelete": "Could not delete",
+    "whatYoureHereFor": "What you're here for",
+    "update": "Update",
+    "recurringThemes": "Recurring themes",
+    "themesEmpty": "A few more check ins and patterns will start to appear here.",
+    "thingsWritten": "Things you've written",
+    "writtenEmpty": "Nothing here yet. Your written reflections will gather here as you check in.",
+    "situations": {
+      "heading": "How things played out",
+      "notRelated": "Not the same situation"
+    },
+    "facts": {
+      "heading": "What Theralink remembers",
+      "empty": "Nothing remembered yet. It gathers as you write and talk.",
+      "pinAriaLabel": "Pin as important",
+      "unpinAriaLabel": "Unpin",
+      "forgetAriaLabel": "Forget this",
+      "editAriaLabel": "Edit wording",
+      "saveEdit": "Save",
+      "cancelEdit": "Cancel",
+      "forgetConfirmTitle": "Forget this?",
+      "forgetConfirmBody": "Theralink won't bring this up again unless you mention it yourself."
+    }
+  },
+  "insightsPage": {
+    "pageTitle": "Your Insights | Theralink",
+    "pageDescription": "Patterns Theralink has noticed in your own check-ins.",
+    "heading": "Your insights",
+    "whatWeCanSee": "What we can see",
+    "intro": "Everything here comes from your own check-ins. Nothing is guessed, and we never draw medical conclusions. These are patterns, not diagnoses.",
+    "basedOn": "Based on {{count}} check-in",
+    "basedOn_plural": "Based on {{count}} check-ins",
+    "howWeKnow": "How we know",
+    "notEnoughYet": "Not enough to go on yet",
+    "notEnoughDescription": "You have {{count}} check-in so far. After a few more, we can start describing what we see. And after a couple of weeks, real patterns.",
+    "notEnoughDescription_plural": "You have {{count}} check-ins so far. After a few more, we can start describing what we see. And after a couple of weeks, real patterns.",
+    "checkInNow": "Check in now",
+    "nothingNewTitle": "Nothing new to report",
+    "nothingNewDescription": "Nothing stood out this time, and that is a fine result. We would rather say nothing than make something up.",
+    "earlyDays": "Early days. These are simple descriptions rather than patterns. Patterns start showing after about seven check-ins.",
+    "seeChanges": "See how you are changing over time",
+    "confidence": {
+      "early": "Early pattern",
+      "emerging": "Emerging pattern",
+      "consistent": "Consistent pattern",
+      "description": "Description"
+    },
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Your baseline",
+        "blurb": "Where things usually sit for you."
+      },
+      "change": {
+        "label": "What has changed",
+        "blurb": "Movement big enough to be worth noticing."
+      },
+      "pattern": {
+        "label": "Patterns",
+        "blurb": "Things that tend to show up together."
+      },
+      "context": {
+        "label": "What's often present",
+        "blurb": "The themes running through your check-ins."
+      },
+      "helps": {
+        "label": "What helps",
+        "blurb": "Learned from what you told us afterwards."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Your usual mood",
+        "body": "Across your check-ins, your mood tends to sit around {{value}} out of 10.",
+        "evidence": "The average of the {{count}} mood ratings you have recorded."
+      },
+      "baselineStress": {
+        "title": "Your usual stress",
+        "body": "Your stress tends to sit around {{value}} out of 10.",
+        "evidence": "The average of the {{count}} stress ratings you have recorded."
+      },
+      "baselineSleep": {
+        "title": "Your usual sleep",
+        "body": "You tend to rate your sleep around {{value}} out of 5.",
+        "evidence": "The average of the {{count}} sleep answers you have recorded."
+      },
+      "change": {
+        "evidence": "Comparing your most recent {{recentCount}} check-ins with the {{earlierCount}} before them.",
+        "mood": {
+          "title": "Mood has shifted",
+          "better": "Your mood has been better recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your mood has been harder recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale."
+        },
+        "stress": {
+          "title": "Stress has shifted",
+          "better": "Your stress has been better recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your stress has been harder recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale."
+        },
+        "sleep": {
+          "title": "Sleep has shifted",
+          "better": "Your sleep has been better recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your sleep has been harder recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale."
+        },
+        "energy": {
+          "title": "Energy has shifted",
+          "better": "Your energy has been better recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your energy has been harder recently than it was earlier on. {{amount}} points of movement on a {{scale}}-point scale."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}s tend to be heavier",
+        "weekdayBody": "Your stress tends to run higher on {{day}}s (around {{value}}) than on a typical day (around {{base}}).",
+        "weekdayEvidence": "Based on {{count}} {{day}} check-ins compared with your overall average.",
+        "sleepMoodTitle": "Better sleep appears alongside better days",
+        "sleepMoodBody": "On days when you rate your sleep higher, your mood tends to be higher too.",
+        "sleepMoodEvidence": "Based on {{count}} check-ins where you recorded both sleep and mood.",
+        "stressEnergyTitle": "Higher stress appears alongside lower energy",
+        "stressEnergyBody": "When your stress is higher, your energy tends to be lower on the same day.",
+        "stressEnergyEvidence": "Based on {{count}} check-ins where you recorded both stress and energy."
+      },
+      "context": {
+        "feelingsTitle": "What comes up most often",
+        "feelingsBodySingle": "This comes up most in your check-ins: {{list}}.",
+        "feelingsBodyMultiple": "These come up most in your check-ins: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} in {{count}} of {{total}} check-ins",
+        "askTitle": "What you most often ask for",
+        "askBody": "When you check in, you most often say what would help is: {{answer}}.",
+        "askEvidence": "You chose this in {{count}} of your check-ins."
+      },
+      "helps": {
+        "feedbackTitle": "How the suggested steps land",
+        "feedbackBodyPositive": "You said a suggested step helped on {{helpful}} of the {{answered}} times you told us.",
+        "feedbackBodyMixed": "Suggested steps have helped {{helpful}} of the {{answered}} times you told us. Worth trying different ones.",
+        "feedbackEvidence": "Based on your \"how do you feel now?\" answers after a check-in.",
+        "categoryTitle": "The kind of step you actually finish",
+        "categoryBody": "You tend to follow through most on {{category}} steps.",
+        "categoryEvidence": "You completed {{done}} of {{total}} {{category}} steps in your daily focus."
+      }
+    }
+  },
+  "featureInfo": {
+    "checkIn": "Take 30 seconds to log how you're feeling. This helps track patterns over time and personalizes your experience.",
+    "thera": "Talk to your AI companion anytime. Thera listens without judgment and offers gentle guidance when you need it.",
+    "tracks": "Structured learning paths designed by mental health experts. Work through topics like anxiety, burnout, or relationships at your own pace.",
+    "circles": "Join moderated group sessions with others facing similar challenges. Share experiences and learn from each other in a safe space.",
+    "assessments": "Evidence-based questionnaires (PHQ-9, GAD-7, WHO-5) to measure depression, anxiety, and wellbeing over time.",
+    "skillPractice": "Short exercises like breathing techniques and grounding. Practice builds your mental health toolkit.",
+    "trends": "See how your mood and stress change over time. Patterns help you understand what affects your wellbeing.",
+    "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check ins.",
+    "dailyQuote": "Personalized motivational content based on what you're working through.",
+    "favorites": "Quick access to skills, modules, or tools you've marked as favorites.",
+    "upcomingSession": "Your next scheduled peer circle session. Join live for group support.",
+    "weeklyProgress": "A snapshot of your week: mood averages, stress levels, and modules completed compared to last week.",
+    "continueTrack": "Pick up where you left off in your current learning track.",
+    "referral": "Share your referral code with friends. Both of you get free premium days.",
+    "therapistConnection": "Connect with a licensed therapist for professional guidance alongside your self-help journey.",
+    "therapistAssignments": "Tasks and exercises assigned by your therapist for between sessions practice.",
+    "therapistChat": "Send secure messages to your connected therapist.",
+    "spiral": "Immediate crisis support tool. Guides you through breathing, thought containment, and grounding in under 7 minutes.",
+    "insights": "AI-generated patterns from your check ins, identifying trends and suggesting focus areas."
+  },
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "hello": "Hello"
+  },
+  "status": {
+    "checkedIn": "You can check in again any time today. moods change.",
+    "notCheckedIn": "Start your day with a quick check in."
+  },
+  "riskWarning": {
+    "title": "We Care About You",
+    "message": "Based on your recent responses, we want to make sure you have support. Please check our resources or talk to someone you trust."
+  },
+  "checkIn": {
+    "title": "Daily Check in",
+    "description": "How are you feeling today?",
+    "button": "Check In Now",
+    "buttonAgain": "Add another reflection",
+    "complete": "Complete Check-in",
+    "saving": "Saving...",
+    "moodQuestion": "How is your mood?",
+    "stressQuestion": "How stressed are you?",
+    "feelingsQuestion": "What feelings are present?",
+    "feelingsOptional": "(optional)",
+    "reflectionPlaceholder": "Take a moment to reflect...",
+    "characters": "{{current}}/{{max}} characters",
+    "privacyNotice": "Please do not include names, addresses, or identifying details.",
+    "alreadyCheckedIn": "You've already checked in today",
+    "alreadyCheckedInDesc": "Great job taking time for yourself! Come back tomorrow for your next check in.",
+    "nextCheckIn": "Next check in available in {{time}}",
+    "checkInComplete": "Check-in Complete!",
+    "checkInCompleteDesc": "Great job taking time to reflect today. Consistency builds self-awareness.",
+    "toastComplete": "Check-in complete",
+    "toastCompleteDesc": "Great job taking time to reflect today."
+  },
+  "prompts": {
+    "morning": "How are you feeling as you start your day?",
+    "evening": "How was your day overall?",
+    "default": "How are you feeling right now?",
+    "sunday": "What's one thing you'd like to let go of before the new week?",
+    "monday": "What's one small thing you'd like to accomplish this week?",
+    "tuesday": "What's been on your mind lately?",
+    "wednesday": "What's something that brought you a moment of peace recently?",
+    "thursday": "How are you feeling about the week so far?",
+    "friday": "What's one thing you're looking forward to?",
+    "saturday": "How did you take care of yourself this week?"
+  },
+  "mood": {
+    "veryLow": "Very low",
+    "low": "Low",
+    "neutral": "Neutral",
+    "good": "Good",
+    "great": "Great"
+  },
+  "stress": {
+    "veryCalm": "Very calm",
+    "calm": "Calm",
+    "neutral": "Neutral",
+    "stressed": "Stressed",
+    "veryStressed": "Very stressed"
+  },
+  "feelings": {
+    "anxious": "Anxious",
+    "tired": "Tired",
+    "hopeful": "Hopeful",
+    "overwhelmed": "Overwhelmed",
+    "grateful": "Grateful",
+    "frustrated": "Frustrated",
+    "calm": "Calm",
+    "lonely": "Lonely",
+    "sad": "Sad",
+    "focused": "Focused"
+  },
+  "quickActions": {
+    "title": "What do you need right now?",
+    "anxious": "I'm anxious",
+    "anxiousDesc": "Grounding & calming",
+    "stressed": "I'm stressed",
+    "stressedDesc": "Breathing reset",
+    "sad": "I'm sad",
+    "sadDesc": "Talk to Thera",
+    "spiraling": "I'm spiraling",
+    "spiralingDesc": "Immediate support",
+    "exploreAll": "Explore all features",
+    "dismiss": "I'm okay"
+  },
+  "walkthrough": {
+    "step1Title": "Start with a Check in",
+    "step1Desc": "Take 30 seconds to log how you're feeling. This helps track patterns and personalizes your experience.",
+    "step2Title": "Get Support Anytime",
+    "step2Desc": "Chat with Thera for immediate guidance, or try a skill from the library when you need a quick reset.",
+    "step3Title": "Go Deeper with Tracks",
+    "step3Desc": "Start a guided track to build lasting skills. Each track has short, expert-designed modules you can do at your own pace.",
+    "next": "Next",
+    "getStarted": "Get Started"
+  },
+  "suggestions": {
+    "title": "Based on how you're feeling",
+    "talkToThera": {
+      "title": "Talk to Thera",
+      "description": "Sometimes it helps to share what you're feeling with someone who listens without judgment.",
+      "whyHelps": "Expressing emotions reduces their intensity.",
+      "action": "Start a conversation"
+    },
+    "breathing": {
+      "title": "Quick Breathing Exercise",
+      "description": "Your stress is elevated. A 60-second breathing reset can help activate your calm response.",
+      "whyHelps": "Slow breathing activates your parasympathetic nervous system.",
+      "action": "Try Now"
+    },
+    "bodyScan": {
+      "title": "Gentle Body Scan",
+      "description": "When mood is low, reconnecting with your body can help. This takes less than 2 minutes.",
+      "whyHelps": "Body awareness interrupts rumination loops.",
+      "action": "Start Scan"
+    },
+    "grounding": {
+      "title": "5-4-3-2-1 Grounding",
+      "description": "Your mind seems busy. This sensory exercise interrupts anxious thought patterns.",
+      "whyHelps": "Engaging your senses pulls focus away from worry.",
+      "action": "Ground Yourself"
+    },
+    "thoughtReset": {
+      "title": "Thought Reset",
+      "description": "When thoughts spiral, a structured breathing exercise can help create mental space.",
+      "whyHelps": "Creating space between thoughts reduces overwhelm.",
+      "action": "Reset"
+    },
+    "peerCircle": {
+      "title": "Connect with Others",
+      "description": "You don't have to go through this alone. Join a moderated group with others who understand.",
+      "whyHelps": "Social connection is a powerful buffer against loneliness.",
+      "action": "View Circles"
+    },
+    "guidedTrack": {
+      "title": "Start a Guided Track",
+      "description": "Build lasting skills with structured, expert-designed modules at your own pace.",
+      "whyHelps": "Consistent practice builds emotional resilience over time.",
+      "action": "Browse Tracks"
+    },
+    "exploreTracks": "Explore Guided Tracks",
+    "continueDashboard": "Continue to Dashboard"
+  },
+  "supportModal": {
+    "title": "We noticed you're going through a tough time",
+    "description": "High stress and low mood are signals worth paying attention to. Here are some ways we can help:",
+    "talkToThera": "Talk to Thera",
+    "talkToTheraDesc": "Share what you're feeling with someone who listens without judgment",
+    "exploreTracks": "Explore Guided Tracks",
+    "exploreTracksDesc": "Learn practical skills for managing stress and mood",
+    "talkToSomeone": "Talk to Someone, Get Help",
+    "talkToSomeoneDesc": "Connect with crisis support if you need it",
+    "continueDashboard": "Continue to Dashboard"
+  },
+  "crisisModal": {
+    "title": "We're Here for You",
+    "description": "We noticed some of what you shared seems really difficult. Your safety matters most.",
+    "recommendation": "We encourage you to reach out to someone who can help right now:",
+    "crisisResources": "Crisis Resources",
+    "close": "I understand"
+  },
+  "continueTrack": {
+    "title": "Continue Your Journey",
+    "progress": "{{percent}}% complete",
+    "nextModule": "Next: {{title}}",
+    "button": "Continue"
+  },
+  "aiSupport": {
+    "title": "Chat with Thera",
+    "description": "Get personalized guidance anytime",
+    "button": "Chat Now"
+  },
+  "weeklyProgress": {
+    "title": "Weekly Progress",
+    "checkIns": "Check-ins",
+    "modules": "Modules",
+    "skills": "Skills"
+  },
+  "trends": {
+    "title": "Your Trends",
+    "mood": "Mood",
+    "stress": "Stress",
+    "noData": "Complete check ins to see your trends"
+  },
+  "tracks": {
+    "title": "Guided Tracks",
+    "viewAll": "View All",
+    "recommended": "Recommended for you"
+  },
+  "circles": {
+    "title": "Peer Circles",
+    "description": "Connect with supportive communities",
+    "viewAll": "View Circles"
+  },
+  "achievements": {
+    "title": "Your Achievements",
+    "viewAll": "View All"
+  },
+  "todaysPractice": {
+    "title": "Today's Practice",
+    "tryNow": "Try Now",
+    "from": "From: {{title}}",
+    "suggestedPractice": "Suggested practice",
+    "forStress": "For stress relief",
+    "forMood": "For your mood",
+    "perfectTiming": "Perfect timing",
+    "buildingPractice": "Building on practice",
+    "trySomethingNew": "Try something new"
+  },
+  "welcomeBack": {
+    "titleShort": "Welcome back! 👋",
+    "bodyShort": "We're glad you're here. Pick up right where you left off.",
+    "titleMedium": "It's good to see you 💚",
+    "bodyMedium": "Life gets busy. no judgment. A small step today can make a difference.",
+    "titleLong": "We missed you 🌱",
+    "bodyLong": "Taking the first step back is the hardest part. and you just did it. Let's ease in gently.",
+    "daysSince": "It's been <1>{{days}} days</1> since your last check in. What feels right today?",
+    "quickCheckIn": "Quick check in",
+    "breathingExercise": "Breathing exercise",
+    "continueTrack": "Continue a track",
+    "maybeLater": "Maybe later"
+  },
+  "tour": {
+    "welcome": "Welcome to Theralink 👋",
+    "welcomeBody": "Your personal mental wellness companion. Let's take a quick tour so you know your way around.",
+    "letsGo": "Let's go",
+    "dashboard": "Your Dashboard",
+    "dashboardBody": "Your home base. See your daily focus prompt, streak, and quick access to everything you need. all in one place.",
+    "checkIn": "Daily Check-in",
+    "checkInBody": "Rate your mood and stress each day. Just a few taps. Over time, this builds patterns your therapist can see too.",
+    "support": "Between-session Support",
+    "supportBody": "Journal, chat with Thera, run clinical assessments, and use evidence-based therapeutic tools. all between your therapy sessions.",
+    "insights": "Progress Insights",
+    "insightsBody": "See what's helping, what's changing and what keeps coming up in your life. A great thing to bring up in your next session.",
+    "thera": "Chat with Thera",
+    "theraBody": "Your AI companion, available 24/7. Ask anything, explore your feelings, vent freely. Thera is here whenever you need it.",
+    "allSet": "You're all set!",
+    "allSetBody": "Explore at your own pace. We're here whenever you need us. Your therapist can also assign you exercises directly through the app.",
+    "startExploring": "Start exploring",
+    "next": "Next",
+    "skipTour": "Skip tour",
+    "closeTour": "Close tour"
+  },
+  "gettingStarted": {
+    "welcomeTitle": "Welcome to Theralink 👋",
+    "welcomeBody": "You're all set! Theralink has everything you need to support your emotional wellbeing. Let's show you around.",
+    "exploreFeatures": "Explore Features",
+    "exploreLater": "I'll explore later",
+    "exploreTheralink": "Explore Theralink"
+  },
+  "therapistTour": {
+    "welcomeTitle": "Welcome to Your Command Center",
+    "welcomeBody": "Everything you need is organized in the sidebar. This quick tour shows you the key areas.",
+    "letsGo": "Let's go",
+    "dashboardTitle": "Your Dashboard at a Glance",
+    "dashboardBody": "See active clients, who needs attention, pending reflections, and upcoming sessions. all color-coded for urgency.",
+    "clientTitle": "Client Workspace",
+    "clientBody": "Select any client to see their overview, session prep, notes, and between sessions activity. all in one place.",
+    "activityTitle": "Between sessions Tracking",
+    "activityBody": "Inside each client's workspace, the Activity tab shows check ins, reflections, and engagement metrics at a glance.",
+    "prepTitle": "Session Prep & Notes",
+    "prepBody": "Generate AI session prep summaries and manage notes directly from the client workspace. No switching views.",
+    "allSetTitle": "You're All Set",
+    "allSetBody": "Use Tasks for follow-ups, Admin for credentials and billing, and Settings for availability. Your clients are in good hands.",
+    "startConsole": "Start using console",
+    "next": "Next",
+    "skipTour": "Skip tour",
+    "closeTour": "Close tour"
+  },
+  "howFeeling": "How are you feeling right now?",
+  "tools": {
+    "selfSoothing": {
+      "title": "Self-Soothing Kit",
+      "description": "Build a personalized toolkit using all five senses. Use this when you need to ground yourself during distress.",
+      "sight": "Sight",
+      "sound": "Sound",
+      "touch": "Touch",
+      "taste": "Taste",
+      "smell": "Smell",
+      "addPlaceholder": "Add your own {{sense}} item...",
+      "saveKit": "Save my kit",
+      "kitSaved": "Kit saved",
+      "kitSavedDesc": "Your self-soothing kit is ready for when you need it.",
+      "sightDefault1": "Look at photos of loved ones",
+      "sightDefault2": "Watch a candle flame",
+      "sightDefault3": "Look at nature outside",
+      "soundDefault1": "Listen to calming music",
+      "soundDefault2": "Rain sounds",
+      "soundDefault3": "A favorite podcast",
+      "touchDefault1": "Hold a warm drink",
+      "touchDefault2": "Wrap in a soft blanket",
+      "touchDefault3": "Squeeze a stress ball",
+      "tasteDefault1": "Sip herbal tea",
+      "tasteDefault2": "Eat a piece of chocolate slowly",
+      "tasteDefault3": "Suck on a mint",
+      "smellDefault1": "Light a scented candle",
+      "smellDefault2": "Essential oils (lavender)",
+      "smellDefault3": "Fresh coffee",
+      "howToSteps": [
+        "Add things that soothe each of your five senses.",
+        "Use the suggested defaults if you're stuck for ideas.",
+        "Save your kit so it's ready whenever you need grounding."
+      ]
+    },
+    "safePlace": {
+      "title": "Safe Place Visualization",
+      "yourSafePlace": "Your Safe Place",
+      "introText": "Build a mental safe place you can return to whenever you feel overwhelmed. This guided exercise takes about 5 minutes.",
+      "begin": "Begin",
+      "stepOf": "Step {{step}} of 4",
+      "review": "Review",
+      "yourPlace": "Your safe place",
+      "savePlace": "Save my safe place",
+      "placeSaved": "Safe place saved",
+      "placeSavedDesc": "You can revisit this any time.",
+      "createNew": "Create a new safe place",
+      "closeEyes": "Close your eyes and picture this place. Breathe slowly. You are safe here.",
+      "see": "See",
+      "seeQ": "What do you see in your safe place?",
+      "seePlaceholder": "e.g., Warm sunlight through trees, a calm lake, soft colors...",
+      "hear": "Hear",
+      "hearQ": "What do you hear?",
+      "hearPlaceholder": "e.g., Birds singing, gentle wind, water flowing...",
+      "feel": "Feel",
+      "feelQ": "What do you feel on your skin?",
+      "feelPlaceholder": "e.g., Warm breeze, soft grass under my feet, cosy blanket...",
+      "smell": "Smell",
+      "smellQ": "What do you smell?",
+      "smellPlaceholder": "e.g., Fresh rain, flowers, the ocean...",
+      "howToSteps": [
+        "Picture a place that feels calm and safe. Real or imagined.",
+        "Walk through what you'd see, hear, feel, and smell there.",
+        "Save it so you can return to it any time you feel overwhelmed."
+      ]
+    }
+  },
+  "moodGoal.hitTitle": "You hit your mood goal! 🎉",
+  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
+  "moodGoal.keepGoal": "Keep my goal",
+  "moodGoal.raiseGoal": "Raise it to {{value}}",
+  "moodGoal.progressTitle": "Progress isn't always linear",
+  "moodGoal.progressSubtitle": "And that's okay. every week is different.",
+  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "{{count}} check in(s) this week",
+  "moodGoal.breathe": "Take a moment to breathe",
+  "moodGoal.startBreaths": "Start 3 breaths",
+  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
+  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.optional": "(optional)",
+  "moodGoal.noJudgment": "No judgment. just notice...",
+  "moodGoal.whatHelped": "What's one small thing that helped?",
+  "moodGoal.smallestThing": "Even the smallest thing counts...",
+  "moodGoal.keepTrying": "Keep trying. I've got this",
+  "moodGoal.adjustTo": "Adjust to {{value}}",
+  "moodGoal.removeGoal": "Remove goal for now",
+  "reflection.editTitle": "Edit Reflection",
+  "reflection.writeTitle": "Write a Reflection",
+  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "reflection.loading": "Loading...",
+  "reflection.needCheckIn": "You need to complete a check in before writing a reflection.",
+  "reflection.goToCheckIn": "Go to check in",
+  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
+  "reflection.words": "{{count}} words",
+  "reflection.startWriting": "Start writing...",
+  "reflection.cancel": "Cancel",
+  "reflection.save": "Save",
+  "reflection.saved": "Reflection saved",
+  "reflection.viewAll": "View all",
+  "reflection.saveFailed": "Failed to save reflection",
+  "promo.unlockPremium": "Unlock Premium",
+  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
+  "promo.viewPlans": "View Plans",
+  "promo.chatThera": "Chat with Thera",
+  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
+  "promo.startChat": "Start Chat",
+  "promo.inviteFriend": "Invite a Friend",
+  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
+  "promo.shareLink": "Share Link",
+  "therapistBanner.title": "Your Therapist Console is ready",
+  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
+  "therapistBanner.openConsole": "Open Therapist Console",
+  "weekly.title": "This week at a glance",
+  "weekly.checkIns": "{{count}} check in(s)",
+  "weekly.avgMood": "Avg mood",
+  "weekly.avgStress": "Avg stress",
+  "weekly.bestDay": "Best day",
+  "weekly.highestMood": "highest mood",
+  "weekly.vsLastWeek": "vs last week",
+  "insights.aiInsights": "AI Insights",
+  "insights.premiumFeature": "Premium Feature",
+  "insights.upgrade": "Upgrade",
+  "feedback.sendFeedback": "Send Feedback",
+  "feedback.helpImprove": "Help us improve Theralink",
+  "feedback.bugReport": "🐛 Bug Report",
+  "feedback.featureSuggestion": "💡 Feature Suggestion",
+  "feedback.other": "💬 Other",
+  "feedback.yourMessage": "Your message",
+  "feedback.placeholder": "Tell us what's on your mind...",
+  "feedback.submitting": "Submitting...",
+  "feedback.submitFeedback": "Submit Feedback",
+  "feedback.thankYou": "Thank you!",
+  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.error": "Error",
+  "feedback.errorDescription": "Could not submit feedback.",
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Welcome to Theralink",
+      "heading": "What are you <1>carrying?</1>",
+      "subtitle": "Pick anything that's on your mind today. We'll build the rest of the day around it.",
+      "chips": {
+        "anxiety": "Anxiety",
+        "stress": "Stress",
+        "burnout": "Burnout",
+        "relationship": "Relationship",
+        "grief": "Grief",
+        "work": "Work",
+        "family": "Family",
+        "loneliness": "Loneliness",
+        "other": "Something else"
+      },
+      "customPlaceholder": "In your own words…",
+      "continue": "Continue",
+      "saving": "Saving…",
+      "saveErrorTitle": "Couldn't save",
+      "pleaseTryAgain": "Please try again."
+    },
+    "path": {
+      "eyebrow": "Today's Focus",
+      "explainerTitle": "Today's Focus",
+      "explainerWhat": "Your personalized plan for today.",
+      "explainerDoes": "A short list of steps shaped around what you're carrying today, mixing real life and Theralink tools.",
+      "explainerWhen": "Open it each morning and tick actions off.",
+      "shaping": "Shaping today for you…",
+      "defaultTitle": "Coming back to yourself today",
+      "safetyMessage": "Thank you for sharing something this heavy. Today is about safety and support, nothing else.",
+      "carryingLabel": "Carrying",
+      "manyFocusAreasNote": "Steps are shown for {{count}} things at a time. Pick your {{count}} most pressing in View all.",
+      "progressLabel": "Progress",
+      "actionsLabel": "actions",
+      "goalStepsNoteOne": "1 of today's steps also counts toward your focus: {{label}}. See your progress →",
+      "goalStepsNoteOther": "{{count}} of today's steps also count toward your focus: {{label}}. See your progress →",
+      "completedCopy": "You've done today's plan. See you tomorrow.",
+      "completedCopyWithConcerns": "You covered {{concerns}} today. See you tomorrow.",
+      "completedConcernsTwo": "{{first}} and {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} and {{count}} other things",
+      "done": "Done",
+      "open": "Open",
+      "completed": "Completed",
+      "didThatHelp": "Did that help?",
+      "yes": "Yes",
+      "notReally": "Not really",
+      "helpedSuffix": " · helped",
+      "notedSuffix": " · noted",
+      "doneForToday": "Done for today.",
+      "whatNext": "What would you like to do next?",
+      "continueFocus": "Continue with my focus",
+      "shapingNewSteps": "Shaping new steps…",
+      "getOtherRecommendations": "Get other recommendations",
+      "comeBackTomorrow": "Come back tomorrow",
+      "talkToThera": "Talk to Thera",
+      "talkToTherapist": "Talk to your therapist",
+      "findTherapist": "Find a therapist",
+      "needUrgentHelp": "Need urgent help?",
+      "manageTodaysFocus": "Manage Today's Focus",
+      "manageFocusAreas": "Manage focus areas",
+      "talkThroughSomething": "Talk through something specific",
+      "setLongerGoal": "Set a longer-term goal",
+      "forMorning": "For this morning",
+      "forAfternoon": "For this afternoon",
+      "forEvening": "For this evening"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "settled",
+      "heavy": "heavy",
+      "anxious": "anxious",
+      "flat": "flat",
+      "okay": "okay",
+      "tired": "tired",
+      "lighter": "lighter",
+      "raw": "raw",
+      "restless": "restless",
+      "grateful": "grateful",
+      "tense": "tense",
+      "onEdge": "on edge",
+      "wired": "wired",
+      "low": "low",
+      "numb": "numb",
+      "angry": "angry",
+      "frustrated": "frustrated",
+      "irritable": "irritable",
+      "exhausted": "exhausted",
+      "drained": "drained",
+      "content": "content",
+      "hopeful": "hopeful",
+      "mixed": "mixed",
+      "unsure": "unsure"
+    },
+    "optionLabels": {
+      "somethingHappened": "Something that happened",
+      "somethingWorried": "Something I'm worried about",
+      "workOrStudy": "Work or study",
+      "relationships": "Relationships",
+      "myThoughts": "My thoughts",
+      "notSureContext": "I'm not sure",
+      "restOrSleep": "Rest or sleep",
+      "peopleAroundMe": "People around me",
+      "somethingIDid": "Something I did",
+      "movementOutside": "Movement or being outside",
+      "workWentWell": "Work went well",
+      "justToday": "Just today",
+      "aFewDays": "A few days",
+      "coupleWeeks": "A couple of weeks",
+      "longerThanThat": "Longer than that",
+      "notManageable": "Not manageable",
+      "hardToManage": "Hard to manage",
+      "manageable": "Manageable",
+      "fineRightNow": "Fine right now",
+      "calmMeDown": "Something to calm me down",
+      "thinkThrough": "Help thinking it through",
+      "smallStep": "A small step I can do",
+      "feelLessAlone": "To feel less alone",
+      "restNothing": "Rest, nothing demanding",
+      "dontKnowYet": "I don't know yet",
+      "everydayTasks": "Everyday tasks",
+      "lookingAfterYourself": "Looking after yourself",
+      "beingAroundPeople": "Being around people",
+      "thingsYouEnjoy": "Things you enjoy",
+      "pushedThrough": "Pushed through it",
+      "tookStepBack": "Took a step back",
+      "talkedToSomeone": "Talked to someone",
+      "movedBody": "Moved my body / went outside",
+      "triedRelax": "Tried to relax or rest",
+      "avoidedForNow": "Avoided it for now",
+      "usedSubstance": "Used alcohol or something else to cope",
+      "notSureYet": "Not sure yet",
+      "noneOfTheseRight": "None of these feel right",
+      "helpful": "Helpful",
+      "aLittleHelpful": "A little helpful",
+      "noDifferent": "No different",
+      "difficult": "Difficult",
+      "notSureFeeling": "Not sure"
+    },
+    "openingQuestions": {
+      "griefMorning": "How are you arriving at today, with everything you carry?",
+      "griefAfternoon": "What's stayed with you through today so far?",
+      "griefLateNight": "What's sitting with you tonight?",
+      "griefDefault": "What's been sitting with you today?",
+      "burnoutMorning": "How are you arriving at today?",
+      "burnoutEveningLateNight": "How heavy did today feel?",
+      "burnoutDefault": "How much of today already feels like a lot?",
+      "anxietyLateNight": "What's the thought that keeps coming back tonight?",
+      "anxietyMorning": "What are you walking into today with?",
+      "anxietyDefault": "What's pulling at you right now?",
+      "relationshipAfternoonEvening": "How have you been around people today?",
+      "relationshipDefault": "What's on your mind about the people in your life?",
+      "workMorning": "How are you walking into work today?",
+      "workDefault": "How did work sit with you today?",
+      "noneMorning": "How are you arriving at today?",
+      "noneLateNight": "What's on your mind tonight?",
+      "noneEvening": "How did today land for you?",
+      "noneDefault": "What's on your mind right now?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Finish this: the thought that keeps circling is…",
+      "tiredTone": "Finish this: what my body is asking for is…",
+      "angryTone": "Finish this: the part that feels unfair is…",
+      "lowTone": "Finish this: what feels heaviest is…",
+      "heavyOrRaw": "Finish this: the thing most on my mind right now is…",
+      "lighterOrGrateful": "Finish this: what's felt different today is…",
+      "anxiousOrRestless": "Finish this: what I'm most worried about is…",
+      "default": "Finish this: today I feel…"
+    },
+    "fallbackReflection": {
+      "heavy": "You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.",
+      "lighter": "Something shifted today. That's worth noticing. Try to stay with the lightness for a moment longer.",
+      "small": "Thank you for showing up to this. Even a small check in counts. Your day has been seen."
+    },
+    "toasts": {
+      "saveFailedTitle": "Could not save",
+      "saveFailedDesc": "Please try again.",
+      "continueFailedTitle": "Could not continue",
+      "continueFailedDesc": "Your answers are still here. Please try again.",
+      "savedToHistory": "Saved to your history"
+    },
+    "vitals": {
+      "heading": "How are you feeling today?",
+      "overallLabel": "Overall, how are you doing today?",
+      "overallOptions": [
+        "Really struggling",
+        "Struggling",
+        "Okay",
+        "Pretty good",
+        "Good"
+      ],
+      "energyLabel": "Energy right now",
+      "energyOptions": [
+        "Very low",
+        "Low",
+        "Medium",
+        "High",
+        "Very high"
+      ],
+      "stressLabel": "How stressed do you feel?",
+      "stressOptions": [
+        "Not at all",
+        "A little",
+        "Moderate",
+        "High",
+        "Very high"
+      ],
+      "sleepLabel": "How did you sleep?",
+      "sleepOptions": [
+        "Very poorly",
+        "Poorly",
+        "Okay",
+        "Well",
+        "Very well"
+      ],
+      "needOverall": "Pick how you are doing to carry on.",
+      "eyebrow": "Daily check-in",
+      "honest": "Be honest with yourself. There is no right or wrong answer."
+    },
+    "skipLink": "Skip this one",
+    "notFound": {
+      "heading": "This check-in couldn't be found",
+      "body": "The link may be out of date, or it belongs to a different check-in. Nothing was lost. You can start a fresh one.",
+      "startNew": "Start a new check-in"
+    },
+    "patternNote": "You've mentioned low energy and poor sleep several times recently. Worth keeping an eye on how they're connected for you.",
+    "recurringMoodNote": "You've mentioned feeling {{words}} several times recently.",
+    "result": {
+      "whatWeHeard": "What we heard",
+      "oneMoment": "one moment…",
+      "durationMin": "{{minutes}} min",
+      "whatWeNoticed": "Here's what we noticed",
+      "patternWorthNaming": "A pattern worth naming",
+      "validatedTitle": "A validated wellbeing check",
+      "validatedBody": "It's been a couple of weeks. Want to do the WHO-5, a short, validated wellbeing measure? It's separate from today's check-in.",
+      "takeWho5": "Take the WHO-5 (5 questions)",
+      "doingOkay": "You're doing okay today. Keep checking in.",
+      "shapingNextSteps": "Shaping your next steps…",
+      "findingDifferent": "Finding something different…",
+      "whatMightHelpNext": "What might help next",
+      "done": "Done",
+      "doItAgain": "Do it again",
+      "doneForTodayEyebrow": "Done for today.",
+      "howDidThatFeel": "How did that feel?",
+      "notShiftingHeading": "Things don't seem to be shifting",
+      "notShiftingBody": "You've tried a few things and still feel the same or worse. You deserve support that can reach you quickly. Please consider reaching out to a crisis line or someone you trust.",
+      "seeSupportOptions": "See support options",
+      "talkToTheraAboutThis": "Talk to Thera about this",
+      "viewMyWellbeing": "This is your starting point → View my wellbeing",
+      "doneForTodayButton": "Done for today",
+      "exitWithoutActionButton": "Skip for now",
+      "whatIHeard": "What I heard",
+      "chosenForWhatYouShared": "Chosen for what you shared",
+      "forConcern": "For {{concern}}",
+      "whyThisFits": "Why this fits: it supports the part about {{concern}}.",
+      "talkWithTherapist": "Talk with a therapist",
+      "when": {
+        "rightNow": "Right now",
+        "today": "Today",
+        "tonight": "Tonight",
+        "whenReady": "When you are ready"
+      },
+      "differentThemeFallback": "A few different things to try",
+      "whatNext": "What would you like to do next?",
+      "continueWithFocus": "Continue with my focus",
+      "getOtherRecommendation": "Get other recommendation",
+      "comeBackTomorrow": "Come back tomorrow"
+    },
+    "noticedLabels": {
+      "overall": "Overall",
+      "feelings": "Feelings",
+      "stress": "Stress",
+      "energy": "Energy",
+      "sleep": "Sleep",
+      "manageability": "Manageability",
+      "goingOnFor": "Going on for",
+      "onYourMind": "On your mind",
+      "whatMightHelp": "What might help",
+      "energyLow": "Low",
+      "energyMedium": "Medium",
+      "energyHigh": "High",
+      "sleepPoor": "Poor",
+      "sleepOkay": "Okay",
+      "sleepWell": "Well"
+    },
+    "wellbeingScale": [
+      "Really struggling",
+      "Struggling",
+      "Okay",
+      "Pretty good",
+      "Good"
+    ],
+    "stressScale": [
+      "Not at all",
+      "A little",
+      "Moderate",
+      "High",
+      "Very high"
+    ],
+    "header": {
+      "closeCheckIn": "Close check in",
+      "previousStep": "Previous step"
+    },
+    "voice": {
+      "micUnsupported": "Recording is not available in this browser.",
+      "emptyRecording": "I could not hear anything. Try once more.",
+      "tooShort": "That was too short to transcribe. Tap, speak, then tap again.",
+      "transcriptionFailed": "I could not transcribe that. You can try again or type it.",
+      "permissionDenied": "Microphone access was blocked. Allow the mic or type instead.",
+      "startRecording": "Start recording",
+      "stopRecording": "Stop recording",
+      "transcribing": "transcribing…",
+      "recordingCaption": "recording… tap the square when you are done"
+    },
+    "continueButton": "Continue",
+    "gate": {
+      "eyebrow": "Before we begin",
+      "heading": "What would you like Thera to understand about you right now?",
+      "subtitle": "Choose the areas you are working on, or start with what is on your mind today.",
+      "chooseFocusAreas": "Choose focus areas",
+      "writeWhatsOnMind": "Write what is on my mind"
+    },
+    "closing": {
+      "eyebrow": "I hear you",
+      "defaultSummary": "Thank you for staying with that. I've got what you shared, and I'm keeping all of it.",
+      "feltMostlyAbout": "This felt mostly about",
+      "notSureWhichArea": "Not sure which area this belongs to.",
+      "change": "Change",
+      "chooseOne": "Choose one",
+      "noneOfThese": "None of these",
+      "twoQuickOnesLeft": "Two quick ones left, then I'll suggest what might help right now."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "A moment for you",
+        "settleBody": "Settle the body first",
+        "stepOutOfLoop": "Step out of the loop",
+        "letHeatMove": "Let the heat move through",
+        "holdingWeight": "Holding the weight gently",
+        "comeBackHere": "Come back to here",
+        "softerPace": "A softer pace today",
+        "restoringCapacity": "Restoring some capacity",
+        "holdingOnToWorking": "Holding onto what is working"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Two minutes of slow breathing",
+          "detail": "Your body is holding tension. A short reset can soften the next hour.",
+          "cta": "Start breathing"
+        },
+        "spiral_tool": {
+          "title": "Step out of the spiral",
+          "detail": "Name the loop, then take one small action to break it.",
+          "cta": "Open the tool"
+        },
+        "cold_reset": {
+          "title": "A cold reset",
+          "detail": "A 30 second cold splash can take the edge off before you act.",
+          "cta": "Try cold reset"
+        },
+        "grief_moment": {
+          "title": "A grief moment",
+          "detail": "A quiet ritual for what you are carrying. no fixing required.",
+          "cta": "Open grief moment"
+        },
+        "far_away": {
+          "title": "Come back to here",
+          "detail": "A short grounding sequence to bring you into the room again.",
+          "cta": "Open grounding"
+        },
+        "ground_now": {
+          "title": "A grounding moment",
+          "detail": "Three slow breaths and a soft sensory anchor to ease the weight.",
+          "detailPrefersCalm": "You said something to calm you down would help. A few slow breaths is a good place to start.",
+          "detailNotManageable": "This has been hard to manage. A short grounding moment is a place to start.",
+          "cta": "Ground for a minute"
+        },
+        "journal_heavy": {
+          "title": "Write what is heaviest",
+          "detail": "Put words to it. Even a few lines can lift some of the pressure.",
+          "titlePrefersThinking": "Think it through on paper",
+          "detailPrefersThinking": "You said you wanted help thinking it through. Writing it out can untangle it.",
+          "cta": "Open journal"
+        },
+        "evening_ritual": {
+          "title": "A short evening ritual",
+          "detail": "Close the day softly so tomorrow has somewhere to land.",
+          "titlePrefersRest": "Give yourself permission to rest",
+          "detailPrefersRest": "Rest counts as doing something about it. A gentle close to the day.",
+          "cta": "Open evening ritual"
+        },
+        "capture_win": {
+          "title": "Capture what is working",
+          "detail": "Note what helped today so you can come back to it on harder days.",
+          "cta": "Write a short note"
+        },
+        "talk_to_thera": {
+          "title": "Talk it through with Thera",
+          "detail": "I have everything you just shared. We can keep going from here.",
+          "cta": "Open Thera"
+        },
+        "ground_fallback": {
+          "title": "One minute to settle",
+          "detail": "A short grounding moment is a good place to start.",
+          "cta": "Ground for a minute"
+        },
+        "journal_fallback": {
+          "title": "A short journal note",
+          "detail": "Put a few words to what is on your mind.",
+          "cta": "Open journal"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "One moment…",
+      "placeholder": "Say as much or as little as you like…",
+      "finish": "That's everything for now"
+    }
+  },
+  "progress": {
+    "header": "Your Wellbeing",
+    "subtitle": "A plain-language view of how you have felt, what has changed, and what may be shaping your wellbeing.",
+    "whereYouAreNow": "Where you are now",
+    "amIGettingBetter": "Am I getting better?",
+    "verdict": {
+      "easier": "Things are easier than they were",
+      "harder": "It's been harder lately",
+      "same": "About the same",
+      "unknown": "Not enough check-ins yet to compare"
+    },
+    "comparedWithFirst": "Compared with your first check-ins in {{month}}.",
+    "needMoreCheckIns": "Four check-ins, including at least two earlier check-ins, are needed before we compare change.",
+    "whoYoureBecoming": "Who you're becoming",
+    "whatsChanging": "What's changing",
+    "seeTheNumbers": "See the numbers",
+    "somethingWorthNoticing": "Something worth noticing",
+    "yourMonths": "Your months",
+    "deeperDetail": "Deeper detail",
+    "seeTheDetail": "See the detail",
+    "actionsTaken": "Actions you've taken, and what's helped",
+    "wheelCaption": "How each part of life feels right now, compared with where you started.",
+    "biggestGrowth": "Biggest growth: {{areas}}.",
+    "wheelFillsIn": "This fills in once you have a handful of check-ins.",
+    "momentsWorthKeeping": "Moments worth keeping",
+    "eachPartOfWellbeing": "Each part of your wellbeing",
+    "nextLinks": {
+      "patternsTitle": "Patterns",
+      "patternsDesc": "What tends to show up together.",
+      "focusTitle": "Your focus",
+      "focusDesc": "One area, one starting point.",
+      "supportTitle": "Support",
+      "checkInTitle": "Check in",
+      "checkInDesc": "Add today to your record."
+    },
+    "supportDesc": {
+      "notEnough": "Steps for right now, and urgent help.",
+      "harder": "Steadying steps for right now, and urgent help.",
+      "same": "Targeted steps for what still feels hard.",
+      "easier": "Ways to hold onto where you are."
+    },
+    "moodSignal": {
+      "title": "Mood, last two weeks",
+      "subtitle": "One signal among several, not a score. Each bar is a day you rated your mood, 1 to 10."
+    },
+    "recentActions": {
+      "empty": "Once you complete an action from Today's Focus, a moment, or a guided track, it will show up here. With whether it helped.",
+      "helped": "Helped",
+      "didntHelp": "Didn't help"
+    },
+    "emptyState": {
+      "title": "Your progress starts with one check-in",
+      "body": "There is nothing to show yet, and that is completely fine. Once you have a few check-ins, this page fills in on its own: how your mood and stress move, what tends to help you, and how far you have come.",
+      "cta": "Do your first check-in"
+    },
+    "recovery": {
+      "title": "Recovery time",
+      "subtitle": "How long it takes you to settle after a hard moment.",
+      "whenStarted": "When you started",
+      "now": "Now",
+      "minutes": "{{count}} min",
+      "faster": "You are settling about {{percent}}% faster than when you started.",
+      "longer": "Hard moments are taking a bit longer to settle lately. That happens in heavier stretches.",
+      "steady": "Your recovery time is holding roughly steady."
+    },
+    "wins": {
+      "title": "Wins worth counting"
+    },
+    "tracks": {
+      "title": "Your guided tracks",
+      "active": "Active",
+      "lessonsDone": "{{completed}} of {{total}} lessons done"
+    },
+    "share": {
+      "title": "Share with your therapist",
+      "body": "Send a short summary of where you are right now, so your next session starts in the right place.",
+      "sentToast": "Sent to your therapist",
+      "errorToast": "That didn't send. Please try again in a moment.",
+      "shared": "Shared",
+      "sending": "Sending…",
+      "shareButton": "Share this snapshot",
+      "messageContent": "Progress snapshot I wanted to share:\n\n{{summary}}"
+    },
+    "monthInReview": {
+      "title": "Your month in review",
+      "subtitle": "Yours to look back on. Nothing here leaves the app unless you choose to share it.",
+      "checkIns": "Check-ins saved",
+      "longestStreak": "Longest streak",
+      "day": "{{count}} day",
+      "days": "{{count}} days",
+      "wellbeingScore": "Your {{month}} score",
+      "scoreInfo": "From your logged mood, sleep, energy and stress this month, averaged and scaled to 100.",
+      "steadierDays": "Steadier days",
+      "harderDays": "Harder days",
+      "mostPresent": "Most present this month",
+      "searchCta": "Search theralinkapp.me",
+      "downloaded": "Downloaded",
+      "downloadedDesc": "Your month in review was saved to your device.",
+      "couldNotShare": "Could not share",
+      "tryScreenshot": "Try taking a screenshot instead.",
+      "preparing": "Preparing…",
+      "shareMonth": "Share this month",
+      "downloadImage": "Download as image",
+      "seeSection": "See your month in review",
+      "notEnoughData": "No check-ins logged this month or last yet. Your review fills in as soon as you check in."
+    },
+    "weeklyFeedback": {
+      "thanks": "Thank you. That helps us make Theralink better.",
+      "question": "Did Theralink help you this week?",
+      "saveFailedTitle": "Could not save",
+      "saveFailedDesc": "Please try again.",
+      "ariaLabel": "Weekly feedback",
+      "dismissAria": "Dismiss",
+      "responses": {
+        "yes": "Yes",
+        "somewhat": "Somewhat",
+        "no": "No"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Wellbeing wheel",
+      "today": "Today",
+      "whenYouStarted": "When you started",
+      "caption": "Center = struggling (0). Outer edge = thriving (100). A wider shape means more areas feel supported."
+    },
+    "journeyMonths": {
+      "title": "Your story so far"
+    },
+    "themes": {
+      "title": "Themes you're working through",
+      "time": "{{count}} time",
+      "times": "{{count}} times",
+      "recently": "{{count}} recently"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Overall wellbeing",
+      "basedOn": "Based on {{count}} check-ins in the last {{label}}.",
+      "basedOnWithPrevious": "Based on {{count}} check-ins in the last {{label}}, compared with {{previousCount}} before that.",
+      "lowDataNote": "Based on {{count}} check-ins. This may not yet show a reliable trend.",
+      "improving": "Improving",
+      "needsAttention": "Needs attention",
+      "stable": "Stable",
+      "footNote": "Days without a check-in are shown as \"No check-in recorded\". Never as zero. Every area uses the same 0-10 scale where higher is better, including stress.",
+      "comparing": "Comparing the last {{label}} with {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Things are moving in a better direction than {{previousLabel}}.",
+        "needsAttention": "Some areas have been harder than {{previousLabel}}.",
+        "mixed": "Some areas are up, others are down.",
+        "stable": "Holding steady compared with {{previousLabel}}.",
+        "default": "Keep checking in. A few more days and we can show you a real comparison."
+      }
+    },
+    "timeframes": {
+      "choose": "Choose a timeframe",
+      "7d": {
+        "label": "7 days",
+        "job": "What's happening now",
+        "previousLabel": "the 7 days before"
+      },
+      "30d": {
+        "label": "30 days",
+        "job": "Am I progressing",
+        "previousLabel": "the 30 days before"
+      },
+      "90d": {
+        "label": "90 days",
+        "job": "Is the change lasting",
+        "previousLabel": "the 90 days before"
+      },
+      "6m": {
+        "label": "6 months",
+        "job": "What have I learned",
+        "previousLabel": "the 6 months before"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Overall wellbeing",
+        "meaning": "How your whole picture is moving, taking every area together.",
+        "source": "The average of every area you logged on each day, compared with the period before."
+      },
+      "mood": {
+        "label": "Mood",
+        "meaning": "How you have felt in yourself day to day.",
+        "source": "The mood you record in each check-in, on a 1-10 scale."
+      },
+      "stress": {
+        "label": "Stress",
+        "meaning": "How much pressure you have been carrying.",
+        "source": "Your stress rating, flipped so a higher score always means less stress."
+      },
+      "energy": {
+        "label": "Energy",
+        "meaning": "How much you had in the tank.",
+        "source": "The 1-5 energy answer in your check-in, scaled to 0-10."
+      },
+      "sleep": {
+        "label": "Sleep",
+        "meaning": "How well you have been sleeping.",
+        "source": "The 1-5 sleep answer in your check-in, scaled to 0-10."
+      },
+      "manageability": {
+        "label": "Manageability",
+        "meaning": "Whether what you are carrying feels doable.",
+        "source": "Your answer to \"how manageable does it feel?\" in the check-in."
+      },
+      "emotional": {
+        "label": "Emotional wellbeing",
+        "meaning": "The balance of the feelings you named.",
+        "source": "The mix of steadying and difficult feelings you selected in your check-ins."
+      },
+      "connection": {
+        "label": "Connection",
+        "meaning": "How connected or alone you have felt.",
+        "source": "Feelings you named that relate to being supported, or to being lonely or shut off."
+      }
+    },
+    "direction": {
+      "improving": "Improving",
+      "stable": "Stable",
+      "mixed": "Mixed",
+      "needsAttention": "Needs attention",
+      "stillLearning": "Still learning"
+    },
+    "changeSentence": {
+      "notEnough": "Not enough check-ins yet to compare.",
+      "firstPeriod": "First period recorded for {{area}}. Nothing to compare with yet.",
+      "aboutTheSame": "About the same as {{previousLabel}}.",
+      "better": "{{amount}} better than {{previousLabel}}.",
+      "harder": "{{amount}} harder than {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Anxiety",
+        "stress": "Stress",
+        "mood": "Mood",
+        "calm": "Calm",
+        "confidence": "Confidence",
+        "selfEsteem": "Self-esteem",
+        "motivation": "Motivation",
+        "energy": "Energy",
+        "sleep": "Sleep",
+        "social": "Social",
+        "burnout": "Burnout",
+        "overthinking": "Overthinking",
+        "relationships": "Relationships",
+        "workStudy": "Work / study",
+        "recovery": "Recovery",
+        "copingTools": "Coping tools",
+        "reflection": "Reflection"
+      },
+      "wheelLabels": {
+        "consistency": "Consistency"
+      },
+      "guidedTrackFallback": "Guided track",
+      "trends": {
+        "mood": {
+          "label": "Mood",
+          "better": "Mood improving",
+          "worse": "Mood dipping",
+          "flat": "Mood holding steady",
+          "detail": "How you rate your days, compared with your first two weeks"
+        },
+        "stress": {
+          "label": "Stress",
+          "better": "Stress reducing",
+          "worse": "Stress rising",
+          "flat": "Stress holding steady",
+          "detail": "How much pressure you report, compared with your first two weeks"
+        },
+        "reflection": {
+          "label": "Reflection",
+          "better": "Reflection becoming more consistent",
+          "worse": "Reflecting less often",
+          "flat": "Reflection holding steady",
+          "detail": "How often you write things down, last 14 days vs your first two weeks"
+        },
+        "coping": {
+          "label": "Coping tools",
+          "better": "Coping skills increasing",
+          "worse": "Using tools less often",
+          "flat": "Tool use holding steady",
+          "detail": "How often you reach for a tool when things get hard"
+        },
+        "dim": {
+          "improving": "{{label}} improving",
+          "needsAttention": "{{label}} needs attention",
+          "steady": "{{label}} holding steady",
+          "detail": "Based on what you have shared"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "You joined Theralink",
+          "body": "The first step. You decided to pay attention to how you feel."
+        },
+        "firstCheckin": {
+          "title": "Your first check-in",
+          "body": "You said how you felt for the first time. Mood {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "You put your thoughts into words",
+          "body": "Your first reflection. You named something instead of carrying it alone."
+        },
+        "firstTool": {
+          "title": "You reached for support",
+          "body": "A hard moment, and you chose something that helps."
+        },
+        "streak7": {
+          "title": "Seven days in a row",
+          "body": "Showing up became a habit, not an effort."
+        },
+        "therapist": {
+          "title": "You connected with a therapist",
+          "body": "Your reflections now travel with you into your sessions."
+        },
+        "moodUp": {
+          "title": "Your mood is lifting",
+          "body": "Your average day went from {{base}} to {{now}} out of 10."
+        },
+        "stressDown": {
+          "title": "Stress is easing",
+          "body": "From {{base}} down to {{now}} out of 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "You found the words",
+          "body": "You put your thoughts into writing for the first time."
+        },
+        "firstWeek": {
+          "title": "A full week of showing up",
+          "body": "Seven days in a row of paying attention to yourself."
+        },
+        "fiftyCheckins": {
+          "title": "Fifty honest moments",
+          "body": "Fifty times you told the truth about how you felt."
+        },
+        "hundredReflections": {
+          "title": "A hundred reflections",
+          "body": "A hundred times you chose to think it through."
+        },
+        "therapist": {
+          "title": "You let someone in",
+          "body": "You connected your journey with a therapist."
+        },
+        "toolUser": {
+          "title": "Ten moments of self-care",
+          "body": "Ten times you chose to look after yourself."
+        },
+        "calmest": {
+          "title": "Lighter than before",
+          "body": "Your stress is lower now than when you started."
+        },
+        "happiest": {
+          "title": "Brighter than before",
+          "body": "Your mood is higher now than when you started."
+        }
+      },
+      "comparisons": {
+        "noData": "no data",
+        "notEnough": "Not enough check-ins yet to compare {{measure}}.",
+        "same": "{{measure}} is about the same as {{thenLabel}}.",
+        "changed": "{{measure}} went from {{then}} {{thenLabel}} to {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "That is the direction you want.",
+        "worthNoticing": "{{direction}} than before, which is worth noticing.",
+        "lower": "Lower",
+        "higher": "Higher",
+        "measures": {
+          "mood": "Mood",
+          "stress": "Stress",
+          "checkins": "Check-ins",
+          "reflections": "Reflections written"
+        },
+        "scales": {
+          "outOf10Higher": "out of 10, higher is better",
+          "outOf10Lower": "out of 10, lower is better",
+          "daysShowedUp": "days you showed up",
+          "entriesInPeriod": "entries in the period"
+        },
+        "labels": {
+          "whenJoined": "when you joined",
+          "now": "now",
+          "earlierThisMonth": "earlier this month",
+          "last7Days": "in the last 7 days",
+          "first2Weeks": "in your first two weeks",
+          "last14Days": "in the last 14 days"
+        }
+      },
+      "becoming": {
+        "selfAware": "You're becoming more self-aware.",
+        "pauseAndReach": "You pause and reach for something that helps before things escalate.",
+        "askForHelp": "You're asking for help sooner.",
+        "recoveringFaster": "You're recovering from difficult days faster.",
+        "buildingHabits": "You're building habits that support your wellbeing.",
+        "puttingIntoWords": "You're putting feelings into words instead of carrying them silently.",
+        "lessPressure": "You're carrying less pressure than you used to."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Pattern detected",
+          "body": "Your mood tends to lift after you write a reflection. On those days you rate your mood around {{a}}, compared with {{b}} otherwise.",
+          "basis": "Based on your reflections and the check-ins around them."
+        },
+        "toolStress": {
+          "title": "What usually helps you",
+          "body": "The day after you use a grounding or calming tool, your stress is usually lower. It is a reliable move for you.",
+          "basis": "Based on your tool use and the next day check-in."
+        },
+        "strengthTools": {
+          "title": "Your biggest strength",
+          "body": "You keep using coping tools even during stressful weeks. Most people stop exactly when they need them most.",
+          "basis": "Based on your tool use during your higher-stress days."
+        },
+        "consistency": {
+          "title": "You show up",
+          "body": "You checked in on {{count}} different days in the last month. That consistency is what makes patterns visible in the first place.",
+          "basis": "Based on your check-ins in the last 30 days."
+        },
+        "therapist": {
+          "title": "You are not doing this alone",
+          "body": "Your therapist sees what you choose to share, so sessions start where you actually are.",
+          "basis": "Based on your therapist connection."
+        },
+        "early": {
+          "title": "Your story is still forming",
+          "body": "There is not enough history yet to see a pattern. A few more check-ins and this section starts filling in on its own.",
+          "basis": "Based on the data you have shared so far."
+        }
+      },
+      "wins": {
+        "showedUp_one": "You checked in on {{count}} day this month.",
+        "showedUp_other": "You checked in on {{count}} days this month.",
+        "reflected_one": "You wrote {{count}} reflection in the last two weeks.",
+        "reflected_other": "You wrote {{count}} reflections in the last two weeks.",
+        "tools_one": "You reached for a tool {{count}} time recently instead of pushing through alone.",
+        "tools_other": "You reached for a tool {{count}} times recently instead of pushing through alone.",
+        "modules_one": "You've finished {{count}} guided-track lesson.",
+        "modules_other": "You've finished {{count}} guided-track lessons.",
+        "settled": "You brought yourself back down from a hard moment.",
+        "run": "Your longest run of showing up is {{count}} days in a row."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Wellbeing",
+      "metaDescriptionFallback": "How this part of your wellbeing is changing.",
+      "rightNow": "Right now",
+      "trend": "Trend",
+      "higherIsBetter": "Higher is always better",
+      "avg": "avg",
+      "needTwoOrMore": "Two or more check-ins in this period will draw the line here.",
+      "noCheckInRecorded": "No check-in recorded",
+      "daysRecorded_one": "{{count}} day recorded out of {{total}}. Gaps mean \"No check-in recorded\", not zero.",
+      "daysRecorded_other": "{{count}} days recorded out of {{total}}. Gaps mean \"No check-in recorded\", not zero.",
+      "whatChanged": "What changed",
+      "nowLine": "Now: {{value}} average over the last {{label}}.",
+      "beforeLine": "Before: {{value}} across {{label}}.",
+      "notEnoughData": "not enough data",
+      "noRecord": "no record",
+      "yourDays": "Your days",
+      "betterDays": "Better days",
+      "inBetween": "In between",
+      "difficultDays": "Difficult days",
+      "howWeCalculated": "How we calculated this",
+      "scaleExplainer": "Everything is placed on a 0-10 scale where higher is better, so stress is flipped and the 1-5 answers are doubled. Several check-ins on the same day are averaged into one point.",
+      "directionExplainer": "The direction compares the last {{label}} with {{previousLabel}}. A change of half a point or more counts as movement; anything smaller is treated as stable. Fewer than three recorded days shows \"Still learning\" rather than a guess.",
+      "dayScoreExplainer": "Better days score 7 or above, difficult days score below 4."
+    }
+  },
+  "appTour": {
+    "chrome": {
+      "stepOf": "Step {{current}} of {{total}}",
+      "closeTour": "Close tour",
+      "previousStep": "Previous step",
+      "continueTour": "Continue the tour",
+      "skipTour": "Skip tour",
+      "newStep": "New"
+    },
+    "client": {
+      "next": "Next",
+      "welcome": {
+        "title": "Welcome to Theralink",
+        "body": "A quick tour so you know where everything lives. You can leave at any point.",
+        "cta": "Show me"
+      },
+      "quickCheckIn": {
+        "title": "Start with a check-in",
+        "body": "Tell Thera how you are in your own words. It listens, then suggests one small thing that fits what you said.",
+        "actionLabel": "Open the check-in"
+      },
+      "todaysFocus": {
+        "title": "Today's focus",
+        "body": "What you're carrying right now, and the steps for today. It updates as you check in.",
+        "actionLabel": "Show me my focus"
+      },
+      "toolkit": {
+        "title": "Your toolkit",
+        "body": "Different from Moments: pick an exercise by skill or technique. Grounding, challenging thoughts, breathing, and more. Describe what you need and it finds the right one.",
+        "actionLabel": "Open the toolkit"
+      },
+      "progress": {
+        "title": "Your progress",
+        "body": "How you've been, what keeps coming back, and what you've said helps. Built only from what you've saved.",
+        "actionLabel": "See my progress"
+      },
+      "youreReady": {
+        "title": "That's it",
+        "body": "The more you check in, the better Theralink understands what helps you.",
+        "cta": "Do my first check-in"
+      },
+      "getHelp": {
+        "title": "Need help right now?",
+        "body": "This button is always one tap away, wherever you are in Theralink, and opens real support options immediately.",
+        "actionLabel": "Show me"
+      },
+      "rightNow": {
+        "title": "Moments",
+        "body": "Moments are short guided flows for a specific feeling or situation, right here on your dashboard. Breathing, grounding, and more.",
+        "actionLabel": "Show me"
+      },
+      "savedWork": {
+        "title": "Your saved work",
+        "body": "Anything you've started in the toolkit or saved from a check-in lives here, so you can pick it back up.",
+        "actionLabel": "Open saved work"
+      },
+      "journal": {
+        "title": "Journal",
+        "body": "A private space to write freely, whenever you need to get something out of your head.",
+        "actionLabel": "Write an entry"
+      },
+      "history": {
+        "title": "History",
+        "body": "Every check-in and saved entry, in order, so you can look back on how things have gone.",
+        "actionLabel": "Open history"
+      },
+      "thera": {
+        "title": "Talk to Thera",
+        "body": "An AI companion you can talk to anytime, built to understand your situation and respond with care.",
+        "actionLabel": "Open Thera"
+      },
+      "myTherapist": {
+        "title": "Your therapist",
+        "body": "Connect with a real therapist, message them between sessions, and share what you choose from your check-ins.",
+        "actionLabel": "Show me"
+      },
+      "profile": {
+        "title": "Profile & settings",
+        "body": "Your account, notification preferences, and everything about how Theralink works for you.",
+        "actionLabel": "Open profile"
+      },
+      "exploreMore": {
+        "title": "More ways to feel supported",
+        "body": "Circles for group support, a library of guided courses, tools to ground or reset, and a way to find a real therapist if you don't have one yet. All here whenever you want them."
+      },
+      "reminders": {
+        "title": "Reminders are off",
+        "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
+        "actionLabel": "Open notification settings"
+      }
+    },
+    "therapist": {
+      "next": "Next",
+      "welcome": {
+        "title": "Welcome to Theralink",
+        "body": "A quick tour around your console. You can leave at any point.",
+        "cta": "Show me"
+      },
+      "clients": {
+        "title": "Clients",
+        "body": "Every connected client in one list, ordered by who needs you most. Open one for their timeline, check-ins, notes and assignments.",
+        "actionLabel": "Open my clients"
+      },
+      "requests": {
+        "title": "Requests",
+        "body": "Connection and session requests land here. Accept or decline, and the client is told either way.",
+        "actionLabel": "Open requests"
+      },
+      "sessions": {
+        "title": "Sessions",
+        "body": "Today, upcoming and past in one place, with secure video from inside Theralink.",
+        "actionLabel": "Open my sessions"
+      },
+      "publicProfile": {
+        "title": "Your public profile",
+        "body": "How you work, your specialties, fees and availability. This is what clients see when they look for a therapist.",
+        "actionLabel": "Edit my profile"
+      },
+      "youreSetUp": {
+        "title": "You're set up",
+        "body": "Finish your profile and set your availability so clients can find and book you.",
+        "cta": "Finish my profile"
+      },
+      "messages": {
+        "title": "Messages",
+        "body": "One inbox for every client conversation, so nothing gets missed across your caseload.",
+        "actionLabel": "Open messages"
+      },
+      "dashboard": {
+        "title": "Your dashboard",
+        "body": "A quick read on your day. Who needs you, what's upcoming, and what's changed since you last looked.",
+        "actionLabel": "Show me"
+      },
+      "tasks": {
+        "title": "Tasks",
+        "body": "Follow-ups and to-dos across your caseload, so nothing slips between sessions.",
+        "actionLabel": "Open tasks"
+      },
+      "workspace": {
+        "title": "Workspace",
+        "body": "Draft session notes, prep for upcoming sessions, and keep your own working documents.",
+        "actionLabel": "Open workspace"
+      },
+      "insights": {
+        "title": "Insights",
+        "body": "Patterns across your caseload. Who's trending up, who needs attention, built from what clients have shared.",
+        "actionLabel": "Open insights"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "body": "Choose what you hear about and how. New requests, messages, and client activity.",
+        "actionLabel": "Open notifications"
+      },
+      "analytics": {
+        "title": "Analytics",
+        "body": "How your practice is going over time. Sessions, client growth, and engagement.",
+        "actionLabel": "Open analytics"
+      },
+      "billing": {
+        "title": "Billing",
+        "body": "Your plan, payment details, and invoices, all in one place.",
+        "actionLabel": "Open billing"
+      },
+      "settings": {
+        "title": "Settings",
+        "body": "Availability, account details, and how your console works.",
+        "actionLabel": "Open settings"
+      }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Feel steadier day to day",
+      "fewerDifficultDays": "Have fewer difficult days",
+      "handleBetter": "Handle it better when it hits",
+      "understandTrigger": "Understand what sets it off"
+    },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Have more days that feel okay or better",
+        "noticeMoodsEarly": "Notice low moods earlier and respond to them",
+        "enjoyableThing": "Do one thing I enjoy most days",
+        "lessFlatEvenings": "Feel less flat in the evenings"
+      },
+      "stress": {
+        "catchOverwhelm": "Catch overwhelm before it spirals",
+        "switchOffAfterWork": "Switch off after work or study",
+        "lessTenseBody": "Feel less tense in my body",
+        "handleBusyDays": "Handle busy days without shutting down"
+      },
+      "energy": {
+        "throughAfternoon": "Get through the afternoon without crashing",
+        "wakeWithMore": "Wake up with a bit more in the tank",
+        "paceMyDay": "Pace my day so I am not running on empty",
+        "moveBodyABit": "Move my body a little most days"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Fall asleep without racing thoughts",
+        "wakeMoreRested": "Wake up feeling more rested",
+        "steadierBedtime": "Keep a steadier bedtime",
+        "backToSleep": "Get back to sleep when I wake at night"
+      },
+      "emotional": {
+        "calmDownFaster": "Calm down faster when feelings hit hard",
+        "nameMyFeelings": "Name what I am feeling instead of being swept up",
+        "reactLessChoice": "React less and choose my response more",
+        "feelSteadierDayToDay": "Feel steadier day to day"
+      }
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 days",
+        "blurb": "A short experiment"
+      },
+      "days30": {
+        "label": "30 days",
+        "blurb": "Enough time to see real change"
+      },
+      "days90": {
+        "label": "90 days",
+        "blurb": "For something that moves slowly"
+      }
+    },
+    "suggestStatementTemplate": "I want to {{outcome}} with my {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, over the coming weeks.",
+    "new": {
+      "title": "Choose your focus",
+      "description": "Pick one area of wellbeing to work on, with a timeframe and a starting point.",
+      "saved": "Your focus is set",
+      "saveFailed": "We couldn't save that. Please try again.",
+      "intro": "One area at a time. We record where you are starting from today so that, at the end, you can see what actually changed.",
+      "step1": "1. What do you want to work on?",
+      "suggestedFromCheckIns": "Suggested from your recent check-ins.",
+      "suggested": "suggested",
+      "step2": "2. What would better look like?",
+      "step3": "3. Your goal, in your words",
+      "leaveBlank": "Write this yourself. Edit it however you like, or leave it blank to use the suggestion below.",
+      "step3b": "Tell us about your day-to-day",
+      "contextWhy": "This is what we'll actually build your daily steps around. The more real detail, the more useful they'll be.",
+      "contextPlaceholder": "What does a typical day look like for you? Your routine, what's hard about it, anything you're already trying...",
+      "step4": "4. How long?",
+      "startingPoint": "Your starting point",
+      "baselineKnown": "Over your last 30 days, {{area}} averages {{value}} out of 10. On this scale, higher is always better, whatever the area. This is what we'll compare against.",
+      "baselineUnknown": "We do not have enough check-ins to set a starting point for {{area}} yet. We will record one as soon as you check in.",
+      "settingFocus": "Setting your focus…",
+      "startFocus": "Start this focus",
+      "customDuration": "Custom",
+      "customDurationBlurb": "Pick your own number of days",
+      "customDurationHelp": "Between 7 and 365 days",
+      "writeYourOwnOutcome": "Write your own",
+      "customOutcomePlaceholder": "What would better actually look like for you?"
+    },
+    "active": {
+      "title": "Your focus",
+      "description": "Track the one wellbeing area you chose to work on.",
+      "extended": "Focus extended",
+      "closed": "Focus closed. You can pick a new one whenever you want.",
+      "nothingInFocus": "Nothing in focus right now",
+      "nothingInFocusBody": "Pick one area of your wellbeing to work on. We will record where you are starting from, then show you what changes.",
+      "chooseYourFocus": "Choose your focus",
+      "dayOf": "Day {{day}} of {{total}}",
+      "timeframeUp": "Your timeframe is up. Time to look back.",
+      "daysToGo_one": "{{count}} day to go.",
+      "daysToGo_other": "{{count}} days to go.",
+      "againstStartingPoint": "Against your starting point",
+      "scaleExplainer": "Every area is scored 0-10 where higher is always better. Even stress, where feeling calmer raises the number.",
+      "notEnoughToCompare": "Not enough check-ins yet to compare. Keep checking in and this fills itself in.",
+      "nowVsStarted": "{{area}}: {{now}} now, {{started}} when you started",
+      "aboutTheSame": "About the same so far. That is normal early on.",
+      "better": "{{amount}} better than when you started.",
+      "harder": "{{amount}} harder than when you started.",
+      "sinceStartedCount_one": "Based on {{count}} check-in since you started.",
+      "sinceStartedCount_other": "Based on {{count}} check-ins since you started.",
+      "seeTheDetail": "See the detail",
+      "whatWeAreLearning": "What we are learning",
+      "allYourInsights": "See more in your Progress",
+      "todaysSupport": "Today's support",
+      "todaysSupportBody": "Your daily focus already picks steps based on how you have been. Anything you finish here counts towards this goal.",
+      "goToTodaysFocus": "Go to today's focus",
+      "yourReview": "Your review",
+      "endThisEarly": "End this early",
+      "howDidItGo": "How did it go? Anything you write here stays private to you.",
+      "reviewPlaceholder": "What changed? What helped?",
+      "keepGoing": "Keep going",
+      "newFocus": "New focus",
+      "takeABreak": "Take a break",
+      "earlierFocuses": "Earlier focuses",
+      "earlierFocusesCount_one": "Earlier focuses ({{count}})",
+      "earlierFocusesCount_other": "Earlier focuses ({{count}})",
+      "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}",
+      "deleteFocus": "Delete this focus",
+      "confirmDelete": "Delete this earlier focus? This can't be undone.",
+      "deleteFailed": "We couldn't delete that. Please try again.",
+      "pastAim": "Aim: {{outcome}}",
+      "pastLength": "Length: {{count}} days",
+      "pastStartingPoint": "Starting point: {{value}}/10",
+      "pastStartingPointUnknown": "Starting point: not recorded",
+      "pastReview": "Your review: {{note}}",
+      "yourSchedule": "Your schedule",
+      "checkpoints": {
+        "checkin": "Check in",
+        "midpoint": "Midpoint",
+        "review": "Review"
+      },
+      "checkpointBlurbs": {
+        "checkin": "A quick moment to notice how it's going so far.",
+        "midpoint": "You're halfway there. A good point to look at your movement so far.",
+        "review": "Your timeframe ends here. Time for an honest look back."
+      },
+      "youAreHere": "You are here",
+      "checkpointDay": "Day {{count}}",
+      "resumed": "Welcome back. Your focus is running again.",
+      "pausedToast": "Your focus is paused. Resume whenever you are ready.",
+      "todaysSteps": "Today's steps",
+      "stepsAlsoOnDashboard": "See all of today's steps in Today's Focus →",
+      "fallbackStepsNote": "These are suggestions while your tracked plan loads. They won't check off here.",
+      "yourRoadmap": "Your roadmap",
+      "start": "Start",
+      "markDone": "Mark done",
+      "dayLabel": "Day {{day}}",
+      "slots": {
+        "rightNow": "Right now",
+        "laterToday": "Later today",
+        "thisAfternoon": "This afternoon",
+        "tonight": "Tonight",
+        "alsoToday": "Also today"
+      }
+    }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "Your therapist",
+    "suggestedForYou": "suggested this for you",
+    "open": "Open",
+    "markDone": "Mark done"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "You have a therapist invitation",
+    "title_other": "{{count}} therapist invitations",
+    "subtitle": "Review, then accept or decline.",
+    "defaultTherapistName": "A therapist",
+    "invitedYouToConnect": "Invited you to connect",
+    "expires": "Expires {{time}}",
+    "review": "Review"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "Could not save your rating",
+    "saveErrorDescription": "Please try again, or email info@theralinkapp.me if it keeps happening.",
+    "ratingUpdated": "Rating updated",
+    "thankYou": "Thank you for your rating",
+    "yourRating": "Your rating",
+    "rateName": "Rate {{name}}",
+    "ratingAriaLabel": "Rating out of five",
+    "star_one": "{{count}} star",
+    "star_other": "{{count}} stars",
+    "commentPlaceholder": "Anything you would like others to know? (optional)",
+    "anonymousNote": "Your name is never shown next to your rating.",
+    "saving": "Saving…",
+    "updateRating": "Update rating",
+    "submitRating": "Submit rating"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "A note from {{name}}",
+    "defaultTherapistName": "your therapist",
+    "gotIt": "Got it"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "Everyday support",
+    "focusTile": {
+      "myFocus": "My focus: {{area}}",
+      "setFocus": "Set a focus",
+      "dayProgress": "Day {{day}} of {{total}} · today's steps",
+      "pickArea": "Pick one area and get a plan with a schedule."
+    },
+    "tiles": {
+      "check-in": {
+        "label": "Check in",
+        "description": "Log how you are right now"
+      },
+      "check-in-history": {
+        "label": "History",
+        "description": "Look back at past check ins"
+      },
+      "journal": {
+        "label": "Journal",
+        "description": "Write whatever's on your mind"
+      },
+      "evening-ritual": {
+        "label": "Close the day",
+        "description": "2-minute evening ritual"
+      },
+      "regulate": {
+        "label": "Regulate emotions",
+        "description": "Breathing & grounding"
+      },
+      "cold-reset": {
+        "label": "Cold reset",
+        "description": "30-second physiological reset"
+      },
+      "thera": {
+        "label": "Chat with Thera",
+        "description": "24/7 AI companion"
+      },
+      "toolkit": {
+        "label": "Toolkit",
+        "description": "Evidence-based exercises and coping skills"
+      },
+      "find-therapist": {
+        "label": "Find a Therapist",
+        "description": "Browse vetted professionals"
+      },
+      "circles": {
+        "label": "Support Circles",
+        "description": "Connect with others going through the same thing"
+      },
+      "library": {
+        "label": "Library",
+        "description": "Reads & longer programs, on demand."
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "What you're carrying",
+    "description": "Everything you've chosen or written. Today's steps are shaped around this list.",
+    "emptyState": "Nothing here yet. Add what's been on your mind.",
+    "removeLabel": "Remove {{label}}",
+    "addPlaceholder": "Add something in your own words",
+    "addAriaLabel": "Add",
+    "browseAllFocusAreas": "Browse all focus areas",
+    "update": "Update",
+    "saveErrorTitle": "Could not save",
+    "saveErrorFallback": "Please try again."
+  },
+  "connectionsCard": {
+    "waitingOn_one": "Waiting on a therapist",
+    "waitingOn_other": "Waiting on therapists",
+    "requestsSent_one": "You've sent 1 request that hasn't been answered yet.",
+    "requestsSent_other": "You've sent {{count}} requests that haven't been answered yet."
+  },
+  "day14RecheckModal": {
+    "eyebrow": "Two weeks in",
+    "title": "What's shifted in the last two weeks?",
+    "description": "Your focus areas shape the support you see across Theralink. A 30-second re-tune keeps it relevant.",
+    "notNow": "Not now",
+    "retune": "Re-tune my focus"
+  },
+  "firstJourneyCard": {
+    "checklist": {
+      "focusToday": {
+        "label": "Set today's focus",
+        "description": "Practical steps to settle what you told us is on your mind. Start at the top and work down."
+      },
+      "tone": {
+        "label": "Set how Thera speaks to you",
+        "description": "Choose the tone that feels right. Gentle, direct, or somewhere between."
+      },
+      "checkIn": {
+        "label": "Do your first check in",
+        "description": "A minute on how today is sitting with you. This is where your tracking and progress begin."
+      },
+      "everyday": {
+        "label": "Go through Everyday support",
+        "description": "Short, guided pieces for the moments between check-ins."
+      }
+    }
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "Take this slowly today.",
+      "pregnancy_loss": "Take this slowly today.",
+      "parent_ageing_or_dying": "Take this slowly today.",
+      "burnt_out": "We don't have to do much today.",
+      "everything_heavier": "However today lands, just being here counts.",
+      "anger_dont_know": "However today lands, you don't have to push.",
+      "mind_wont_switch_off": "We can let things slow down here.",
+      "not_feeling_like_myself": "Whatever today is, you're allowed to be here.",
+      "sleep_stopped_working": "Go gently. rest counts too.",
+      "caring_for_someone": "Even five quiet minutes today is enough.",
+      "new_baby": "Even five quiet minutes today is enough.",
+      "breakup_or_divorce": "Take this slowly today.",
+      "toxic_workplace": "However work feels today, you can put it down here.",
+      "childhood_still_affects": "You're allowed to take this gently.",
+      "specific_event_unhealed": "You're allowed to take this gently."
+    },
+    "noCheckInsYet": "We'll meet you wherever today is.",
+    "fewDaysSince": "It's been a few days. No pressure. Just glad you're here.",
+    "moodLow": "Today sounds heavy. Go gently with yourself.",
+    "moodMidLow": "A wobblier day. We'll keep things small.",
+    "moodMid": "A steady kind of day.",
+    "moodHigh": "A lighter day. worth noticing.",
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening",
+    "srDashboard": "Your wellness dashboard. ",
+    "checkedInPrefix": "You've checked in",
+    "timeUnit_one": "time",
+    "timeUnit_other": "times",
+    "thisWeek": "this week",
+    "dayLabels": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "Dismiss reminder prompt",
+    "enabledToastTitle": "Reminders on",
+    "enabledToastDescription": "One gentle nudge a day, at a time you can change in settings.",
+    "title": "Want a daily reminder?",
+    "description": "You have been checking in regularly. We can send one quiet nudge a day. And nothing else unless you ask for it.",
+    "turnOn": "Turn on reminders",
+    "notNow": "Not now"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "Quick check-in",
+    "faces": {
+      "rough": "Rough",
+      "low": "Low",
+      "okay": "Okay",
+      "good": "Good",
+      "great": "Great"
+    },
+    "topics": {
+      "work": "Work",
+      "sleep": "Sleep",
+      "people": "People",
+      "money": "Money",
+      "health": "Health",
+      "nothingSpecific": "Nothing specific"
+    },
+    "moodPrompt": "How are you right now?",
+    "mindPrompt": "What's on your mind?",
+    "chooseAtLeastOne": "Choose at least one",
+    "removeTopic": "Remove {{tag}}",
+    "addYourOwn": "Add your own",
+    "addYourOwnTopicAriaLabel": "Add your own topic",
+    "sleepQuestion": "How did you sleep?",
+    "sleepHint": "Higher = better sleep",
+    "sleepOptions": [
+      "Very poor",
+      "Poor",
+      "Okay",
+      "Good",
+      "Great"
+    ],
+    "energyQuestion": "Energy right now",
+    "energyHint": "Higher = more energy",
+    "energyOptions": [
+      "Empty",
+      "Low",
+      "Steady",
+      "High",
+      "Full"
+    ],
+    "saving": "Saving…",
+    "logIt": "Log it",
+    "exploreFurther": "Want to explore this further?",
+    "exploreFurtherBody": "A full check-in gathers more detail and gives your Progress a clearer picture over time.",
+    "startFullCheckIn": "Start full check-in",
+    "loggedToast": "Logged. Thank you for checking in.",
+    "sessionExpiredToast": "Your session needs refreshing. Please sign in again.",
+    "saveFailedToast": "That didn't save. Your answers are still here. Please try again.",
+    "collapse": "Collapse"
+  },
+  "savedWorkCard": {
+    "title": "Your saved work",
+    "itemsWaiting_one": "{{count}} item waiting",
+    "itemsWaiting_other": "{{count}} items waiting",
+    "mostRecent": "Most recent: {{label}}",
+    "done": "Done",
+    "removeAriaLabel": "Remove {{label}} from saved work",
+    "removeTitle": "Remove from saved work",
+    "seeAll": "See all"
+  },
+  "savedWorkPage": {
+    "backToDashboard": "Back to dashboard",
+    "heading": "Your saved work",
+    "subtitle": "Only things you started and haven't finished, so you can pick them up where you left off. Finished work moves to History.",
+    "loading": "Loading your saved work...",
+    "emptyState": "Nothing saved yet. When you start a tool, track, or journal entry, it'll show up here so you can pick it back up.",
+    "done": "Done",
+    "removeAriaLabel": "Remove {{label}}",
+    "removeTitle": "Remove from saved work",
+    "groups": {
+      "writing": "Writing",
+      "exercises": "Exercises",
+      "guidedTracks": "Guided tracks"
+    },
+    "meta": {
+      "title": "Saved work",
+      "description": "Everything you started and saved. Pick back up where you left off."
+    }
+  },
+  "sectionHeader": {
+    "showLess": "Show less",
+    "all": "All"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "From Thera",
+    "dismissAriaLabel": "Not now"
+  },
+  "theraPulseCard": {
+    "label": "Thera Pulse",
+    "dismissAriaLabel": "Dismiss pulse",
+    "scaleLow": "Low",
+    "scaleHigh": "High",
+    "somethingElse": "Something else",
+    "customPlaceholder": "Say it in your own words…",
+    "send": "Send",
+    "thinking": "Thinking with you…",
+    "notNow": "Not now",
+    "talkToThera": "Talk to Thera",
+    "talkToTheraCopy": "Want to talk this through?",
+    "thanksToastTitle": "Thanks, noted.",
+    "thanksToastDescription": "This goes into today's picture.",
+    "templates": {
+      "mood_now": {
+        "text": "How is your mood right now?",
+        "low": "Low",
+        "high": "Bright"
+      },
+      "stress_now": {
+        "text": "How intense does stress feel right now?",
+        "low": "Calm",
+        "high": "Overwhelming"
+      },
+      "energy_now": {
+        "text": "How is your energy in this moment?",
+        "low": "Depleted",
+        "high": "Energised"
+      },
+      "sleep_last": {
+        "text": "How restorative did last night feel?",
+        "low": "Rough",
+        "high": "Deep"
+      },
+      "connection_today": {
+        "text": "How connected do you feel to people today?",
+        "low": "Isolated",
+        "high": "Connected"
+      },
+      "focus_now": {
+        "text": "How focused do you feel right now?",
+        "low": "Scattered",
+        "high": "Sharp"
+      },
+      "breath_now": {
+        "text": "How does your breath feel right now?",
+        "low": "Tight",
+        "high": "Open"
+      },
+      "self_kindness": {
+        "text": "How kind are you being to yourself in this moment?",
+        "low": "Harsh",
+        "high": "Gentle"
+      }
+    }
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Theralink observation",
+    "noticedSomething": "I've noticed something",
+    "meanings": {
+      "sittingWith": "That kind of shift is sometimes worth sitting with.",
+      "compoundQuietly": "Habits like this tend to compound quietly.",
+      "worthNoticing": "That's worth noticing."
+    },
+    "fallbackCta": {
+      "exploreWithThera": "Explore this with Thera",
+      "openMoment": "Open this moment",
+      "reflectOnThis": "Reflect on this",
+      "writeAboutThis": "Write about this"
+    },
+    "notNow": "Not now"
+  },
+  "checkinCard": {
+    "eveningRitual": "EVENING RITUAL",
+    "journal": "JOURNAL",
+    "checkIn": "CHECK-IN",
+    "howAreYouDoing": "How are you doing?",
+    "inOneSentence": "In one sentence",
+    "nothingWrittenDown": "Nothing was written down in this one.",
+    "moreAnswers_one": "{{count}} more answer",
+    "moreAnswers_other": "{{count}} more answers",
+    "stepsGiven": "STEPS GIVEN",
+    "moment": "Moment",
+    "momentTrigger": "What might have triggered this",
+    "momentHelped": {
+      "better": "Felt better afterwards",
+      "same": "Felt about the same",
+      "worse": "Felt worse"
+    }
+  },
+  "journalCard": {
+    "guidedJournal": "GUIDED JOURNAL",
+    "reflect": "REFLECT",
+    "journal": "JOURNAL",
+    "untitledEntry": "Untitled entry",
+    "wordCount_one": "{{count}} word",
+    "wordCount_other": "{{count}} words"
+  },
+  "entryDetailDialog": {
+    "logged": "Logged",
+    "joyful": "Joyful",
+    "calm": "Calm",
+    "hopeful": "Hopeful",
+    "steady": "Steady",
+    "neutral": "Neutral",
+    "frustrated": "Frustrated",
+    "overwhelmed": "Overwhelmed",
+    "low": "Low",
+    "heavy": "Heavy",
+    "bodyZones": {
+      "head": "Head",
+      "throatChest": "Throat / chest",
+      "stomach": "Stomach",
+      "shoulders": "Shoulders / upper back",
+      "hands": "Hands",
+      "legs": "Legs / feet"
+    },
+    "entryDeletedTitle": "Entry deleted",
+    "entryDeletedDesc": "This entry has been removed.",
+    "couldNotDeleteTitle": "Could not delete",
+    "tryAgain": "Try again.",
+    "mood": "Mood",
+    "stress": "Stress",
+    "whatsGoingOn": "WHAT'S GOING ON",
+    "body": "Body",
+    "voiceRecordingUsed": "Voice recording used",
+    "input": "Input",
+    "time": "Time",
+    "themes": "Themes",
+    "whatWasOnYourMind": "What was on your mind",
+    "yourSentence": "Your sentence",
+    "yourNote": "YOUR NOTE",
+    "noNote": "No note on this entry.",
+    "deleteEntry": "Delete entry",
+    "deleteThisEntry": "Delete this entry?",
+    "deleteConfirmBody": "This will permanently remove the check in and any reflection text. This action cannot be undone.",
+    "cancel": "Cancel",
+    "deleting": "Deleting…",
+    "delete": "Delete",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "No written reflection on this entry.",
+    "sharedWithTherapist": "Shared with therapist. tap to make private",
+    "privateShareToggle": "Private. tap to share with therapist"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera suggests",
+    "timePrompts": {
+      "morning1": "What do you want today to feel like?",
+      "morning2": "What is the one thing that would make today easier?",
+      "midday1": "How has the day landed so far?",
+      "midday2": "What has taken the most out of you today?",
+      "evening1": "What are you still carrying from today?",
+      "evening2": "What went better than you expected today?",
+      "lateNight1": "What is keeping your mind busy right now?",
+      "lateNight2": "What can wait until tomorrow?"
+    },
+    "focusPrompts": {
+      "anxiety": "What is the worry underneath the worry?",
+      "burnout": "Where did your energy actually go today?",
+      "sleep": "Write down everything your mind is holding onto.",
+      "mood": "What felt even slightly lighter today?",
+      "relationships": "Who has been on your mind, and why?",
+      "work": "What part of work is taking the most from you right now?",
+      "confidence": "What did you handle today that you would not have a year ago?",
+      "grief": "What do you want to remember about them today?"
+    },
+    "factPrompts": {
+      "person": "What's the latest with {{subject}}?",
+      "event": "Reflecting on {{subject}}. what's stayed with you?",
+      "worry": "Is {{subject}} still on your mind today?",
+      "win": "{{subject}} mattered. What did it teach you?",
+      "trigger": "{{subject}} has come up before. How did it feel today?",
+      "routine": "How is {{subject}} feeling lately?",
+      "value": "Where did {{subject}} show up this week?",
+      "default": "Anything new with {{subject}}?"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera suggests",
+    "readingWhatYouWrote": "Reading what you wrote…",
+    "openingQuestion": "What's on your mind today?"
+  },
+  "focusStepsPage": {
+    "back": "Back",
+    "title": "Today's steps",
+    "subtitle": "Everything on your plan today, grouped under what it's for.",
+    "whatYouToldUs": "What you told us",
+    "changeFocusAreas": "Change focus areas",
+    "loading": "Loading your steps…",
+    "noSteps": "No steps yet for today.",
+    "done": "Done",
+    "open": "Open",
+    "completed": "Completed",
+    "steadySteps": "Steady steps",
+    "yourFocus": "Your focus (your longer plan): {{label}}",
+    "seeGoalProgress": "See your goal's progress →"
+  },
+  "activityPage": {
+    "title": "Activity & Streak",
+    "back": "Back",
+    "dayStreak": "day streak",
+    "milestone": "{{milestone}} milestone",
+    "filters": {
+      "all": "All",
+      "checkIn": "Check-ins",
+      "reflection": "Reflections",
+      "skill": "Skills",
+      "spiral": "Spirals",
+      "module": "Modules",
+      "thoughtChallenge": "Challenges"
+    },
+    "dateRanges": {
+      "7d": "7d",
+      "30d": "30d",
+      "90d": "90d",
+      "all": "All"
+    },
+    "noActivities": "No activities found for this period.",
+    "moodStress": "Mood {{mood}}/10",
+    "stressLabel": "Stress {{stress}}/10",
+    "stabilised": "✅ Stabilized",
+    "inProgress": "🔄 In progress"
+  },
+  "growthPage": {
+    "title": "A clearer view of how you have been",
+    "eyebrow": "Your mental wellbeing",
+    "intro": "Built from what you save, what you try, and what you say helped. Never compared with anyone else.",
+    "timeRangeAriaLabel": "Time range",
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "1y": "1 year"
+    },
+    "rhythmLabels": {
+      "steady": "good day",
+      "mixed": "mixed day",
+      "hard": "harder day",
+      "activity": "saved activity",
+      "empty": "nothing saved"
+    },
+    "rhythmAriaLabel": "Your saved wellbeing rhythm, from {{start}} to today",
+    "legend": {
+      "goodDay": "Good day",
+      "mixedDay": "Mixed day",
+      "hardDay": "Hard day",
+      "savedNoMood": "Saved, no mood logged",
+      "worthNoticing": "Worth noticing",
+      "recurring": "Recurring",
+      "earlyWatching": "Early, still watching",
+      "goingWellShowingUp": "Keeps showing up"
+    },
+    "lastPeriod": "Last {{range}}",
+    "savedEntries": "{{count}} saved entries in this period",
+    "savedEntry": "{{count}} saved entry in this period",
+    "mentionedOn": "Mentioned on",
+    "timesCount": "{{count}} times",
+    "seeMorePatterns_one": "{{count}} more thing came up at least twice: {{labels}}",
+    "seeMorePatterns_other": "{{count}} more things came up at least twice: {{labels}}",
+    "sections": {
+      "changesTitle": "What's changing",
+      "changesSubtitle": "What is different now compared with before: real situations, relationships, concerns, decisions and how you respond.",
+      "patternsTitle": "Patterns",
+      "patternsSubtitle": "What keeps happening? The people, situations, events, concerns and habits that keep coming up in what you write.",
+      "goingWellTitle": "What's going well",
+      "goingWellSubtitle": "What has gone well in your actual life: tasks you finished, hard conversations, achievements and good developments.",
+      "helpsTitle": "What helps",
+      "helpsSubtitle": "What you have found helpful: real actions, conversations, decisions and experiences, plus Theralink tools you said helped.",
+      "combinedPatternsTitle": "What keeps showing up",
+      "comparedTitle": "Compared to last period",
+      "focusTitle": "Your focus"
+    },
+    "tabs": {
+      "patterns": "Patterns",
+      "goingWell": "Going well",
+      "changing": "Changing",
+      "helps": "Helps"
+    },
+    "changeStatus": {
+      "flat": "Holding steady",
+      "good": "Moving gently",
+      "worth": "Worth noticing"
+    },
+    "learning": {
+      "changes": "A few more check-ins with mood, sleep, stress or energy will make changes visible here.",
+      "patterns": "Recurring themes will appear after the same thing shows up more than once.",
+      "goingWell": "Calmer, steadier moments will appear here once the same one shows up more than once.",
+      "helps": "Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it.",
+      "carrying": "Once you've logged a few check-ins about the same thing you're carrying, this will show how it's been changing.",
+      "changingEmpty": "Nothing to show yet. Once you've checked in a few times across two periods, or kept a habit going for a couple of weeks, what's changing for you will show up here."
+    },
+    "carrying": {
+      "title": "What's changed for what you're carrying"
+    },
+    "habitImpact": {
+      "title": "Since you started tracking this"
+    },
+    "doItNow": "Do it now",
+    "tryIt": "Try it",
+    "helpsGroups": {
+      "proven": "Proven for you",
+      "exploring": "Still finding out"
+    },
+    "rhythmTruncatedNote": "Showing the most recent {{shown}} of {{total}} days in this range.",
+    "atAGlance": {
+      "whatsHappening": "What's happening",
+      "whatHelpsYou": "What helps you",
+      "whatToDoNext": "What to do next",
+      "doItAgain": "Do \"{{label}}\" again",
+      "tryItAgain": "Try \"{{label}}\" again",
+      "doACheckIn": "Do a check-in",
+      "notEnoughYet": "Not enough yet to say. Rate how things felt after an exercise and this will fill in.",
+      "nothingStandsOut": "Nothing stands out yet from what you've rated."
+    },
+    "scoreCard": {
+      "title": "Wellbeing score",
+      "notEnoughData": "Not enough check-ins in this range yet to show a score. It needs at least 3 with a mood, sleep, stress or energy rating.",
+      "vsPrevious": "vs. the previous {{range}}",
+      "description": "A 0–100 read of mood, stress, sleep and energy, averaged over this range."
+    },
+    "moodTrend": {
+      "title": "Mood over time",
+      "notEnoughData": "Not enough mood check-ins yet to draw a trend.",
+      "tooltip": "Mood: {{score}}/10",
+      "sessionDay": "Marked days had a therapy session"
+    },
+    "streak": {
+      "none": "Check in today to start a streak.",
+      "days": "{{count}}-day streak",
+      "nextMilestone": "{{count}} more to a {{milestone}}-day milestone"
+    },
+    "focus": {
+      "noneTitle": "Set a focus to track real progress",
+      "noneBody": "Choose one area to work on and we'll track your movement against where you started."
+    },
+    "goalProgress": {
+      "sinceArea": "since you started on {{area}}",
+      "checkpointToday": "Your next checkpoint is today.",
+      "checkpointIn_one": "Next checkpoint in {{count}} day.",
+      "checkpointIn_other": "Next checkpoint in {{count}} days."
+    },
+    "showMoreExploring_one": "Show {{count}} more",
+    "showMoreExploring_other": "Show {{count}} more",
+    "oftenComesUpWith": "Often comes up with: {{labels}}",
+    "dismissAriaLabel": "Not relevant, stop showing this",
+    "dismissConfirmTitle": "Not relevant?",
+    "dismissConfirmBody": "Theralink won't bring this up again unless you mention it yourself.",
+    "dismissCancel": "Cancel",
+    "dismissConfirmAction": "Not relevant"
+  },
+  "historyPage": {
+    "eyebrow": "History",
+    "title": "A quiet record of what you noticed.",
+    "back": "Back",
+    "filterAria": "Filter entries",
+    "filters": {
+      "all": "All",
+      "checkins": "Check-ins",
+      "journal": "Journal",
+      "ritual": "Evening ritual",
+      "toolkit": "Saved",
+      "moments": "Moments"
+    },
+    "gathering": "Gathering your check-ins…",
+    "emptyState": "Your story starts with a single check-in. Take a moment when you're ready.",
+    "loadingMore": "Loading…",
+    "viewAllEntries": "View all entries",
+    "today": "TODAY",
+    "yesterday": "YESTERDAY",
+    "savedFromToolkit": {
+      "title": "Saved from Toolkit",
+      "seeAll": "See all"
+    }
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "A reflection",
+    "defaultWhy": "This reflection was opened from a Theralink observation.",
+    "defaultQuestions": [
+      "What is coming up for you as you read this?",
+      "When did you first notice this pattern in yourself?",
+      "What would feel supportive to try next?"
+    ],
+    "emotional": {
+      "title": "What this is weighing",
+      "why": "Theralink noticed this theme returning across recent check-ins. Sitting with it for a moment can help name what is underneath.",
+      "q1": "When you read \"{{body}}\". What does your body do first?",
+      "q2": "What has been feeding this in your day-to-day life lately?",
+      "q3": "If a close friend told you the same thing, what would you want them to hear?"
+    },
+    "moment": {
+      "title": "Being with this moment",
+      "why": "This came from a recent moment you moved through. Reflecting can turn a passing feeling into insight.",
+      "q1": "What was happening around you when this feeling was strongest?",
+      "q2": "What did you do that helped, even a little?",
+      "q3": "What might you want to try differently next time it shows up?"
+    },
+    "positive": {
+      "title": "Noticing what is working",
+      "why": "Theralink flagged an actual shift in your entries. Naming a positive change makes it easier to keep.",
+      "q1": "\"{{body}}\". What do you think has been contributing to that?",
+      "q2": "What has been different in your routine, sleep or relationships lately?",
+      "q3": "What is one small thing you want to protect going forward?"
+    },
+    "consistency": {
+      "title": "Your rhythm",
+      "why": "You have been showing up more consistently. That kind of quiet steadiness is worth marking.",
+      "q1": "What has made checking in easier this week?",
+      "q2": "How does it feel in your body when you do it regularly versus when you skip?",
+      "q3": "What would make it easy to keep going next week?"
+    },
+    "journaling": {
+      "title": "What comes next",
+      "why": "Theralink noticed something worth putting into words. Writing about it, even briefly, helps consolidate the shift.",
+      "q1": "\"{{body}}\". What makes that true for you right now?",
+      "q2": "What have you been telling yourself about it?",
+      "q3": "What is one honest sentence you would want future you to read?"
+    },
+    "back": "Back",
+    "noticedLabel": "I've noticed something",
+    "defaultObservation": "This reflection is here to help you sit with a recent Theralink observation.",
+    "whyThisWasNoticed": "Why this was noticed. ",
+    "answerPlaceholder": "Take your time…",
+    "notNow": "Not now",
+    "saving": "Saving",
+    "saveReflection": "Save reflection",
+    "couldNotSave": "Couldn't save",
+    "pleaseTryAgain": "Please try again.",
+    "success": {
+      "title": "Reflection saved",
+      "timeline": "Added to your <strong>Between-Session Timeline</strong>.",
+      "thera": "Thera will use this to better understand your patterns.",
+      "progress": "Visible in your <strong>Progress</strong> and Reflections history.",
+      "therapist": "Your therapist will see this in your weekly summary.",
+      "viewTimeline": "View your History",
+      "continueHome": "Continue home"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "Step 1 of 3 · about a minute",
+        "title": "What landed today?",
+        "helper": "One thing. small or big. that you're carrying out of today.",
+        "placeholder": "A meeting that drained me. A laugh I needed. Something a friend said…"
+      },
+      "soft": {
+        "eyebrow": "Step 2 of 3",
+        "title": "Where can you be a little softer with yourself tonight?",
+        "helper": "Not a fix. Just a small kindness.",
+        "placeholder": "Skip the dishes. Phone in another room. Earlier bed."
+      },
+      "tomorrow": {
+        "eyebrow": "Step 3 of 3",
+        "title": "What's the smallest next thing tomorrow?",
+        "helper": "One sentence. Not the whole list.",
+        "placeholder": "Reply to that one email. Drink water before coffee."
+      }
+    },
+    "labels": {
+      "arrived": "What landed",
+      "soft": "Being softer",
+      "tomorrow": "Tomorrow"
+    },
+    "saveFailed": "Could not save tonight's reflection",
+    "saved": "Saved to your history",
+    "back": "Back",
+    "skip": "Skip",
+    "closing": "Closing…",
+    "closeTheDay": "Close the day",
+    "next": "Next",
+    "doneTitle": "That's enough for tonight.",
+    "doneBody": "You closed the day. Sleep when you can.",
+    "seeInHistory": "See it in your history",
+    "backToDashboard": "Back to dashboard"
+  },
+  "focusAreasCard": {
+    "title": "Your Focus Areas",
+    "edit": "Edit",
+    "emptyMessage": "We don't know what you're working on yet. Set your goals to get personalized recommendations.",
+    "setGoals": "Set Your Goals",
+    "weeklyCheckIns": "Weekly check ins",
+    "daysProgress": "{{count}}/7 days",
+    "streakDays": "{{count}}-day streak",
+    "practices": "{{count}} practices",
+    "modules": "{{count}} modules",
+    "upFromLastWeek": "Up from last week",
+    "trendImproving": "Mood improving",
+    "trendDeclining": "Needs attention",
+    "trendStable": "Mood stable",
+    "topSkillWorking": "<1>{{skillName}}</1> is working well for you ({{count}} practices)",
+    "personalizedInsights": "Personalized insights",
+    "suggestedFocus": "Suggested focus",
+    "explore": "Explore",
+    "insights": {
+      "streakObservation": "{{count}}-day check in streak! You're building momentum.",
+      "streakSuggestion": "Consistency is your superpower. Keep showing up for yourself.",
+      "skillWorksWell": "{{skillName}} seems to work well for you.",
+      "moreCheckInsObservation": "You've checked in {{count}} times this week. More than last week!",
+      "engagementSuggestion": "Your engagement is growing. Try adding a skill practice to your routine.",
+      "practiceMoreSuggestion": "Consider practicing {{skillName}} more.",
+      "moodImprovingObservation": "Your mood has been trending upward recently.",
+      "keepJournalingSuggestion": "Keep doing what's working. Consider journaling what's helping.",
+      "mightBeContributing": "{{skillName}} might be contributing to this.",
+      "moodDippedObservation": "Your mood has dipped recently. This is a good time for extra self care.",
+      "tryRegulationSuggestion": "Try a quick regulation exercise or reach out for support.",
+      "hasHelpedBefore": "{{skillName}} has helped you before.",
+      "practicedSkillsObservation": "You've practiced skills {{count}} times this week.",
+      "commitmentSuggestion": "Great commitment! Skills get stronger with repetition.",
+      "mostImprovement": "{{skillName}} shows the most improvement.",
+      "focusedOnObservation": "You're focused on {{goal}}.",
+      "smallActionsSuggestion": "Small daily actions add up. What's one thing you can do today?",
+      "buildingAwarenessObservation": "You're building awareness through regular check ins.",
+      "setGoalSuggestion": "Set a goal to give your practice more direction."
+    }
+  },
+  "focusAreasPage": {
+    "back": "Back",
+    "title": "Focus Areas",
+    "subtitle": "This isn't a diagnosis. It's just so Theralink knows where you're starting from. You can change this anytime.",
+    "loading": "Loading…",
+    "somethingElse": "Something else",
+    "customPlaceholder": "Type your own…",
+    "add": "Add",
+    "remove": "Remove",
+    "addDetailHint": "+ Add detail below",
+    "done": "Done",
+    "selectedCount": "{{count}} selected",
+    "saving": "Saving…",
+    "savedAutomatically": "Saved automatically",
+    "saveFailed": "Couldn't save",
+    "saveSuccessTitle": "Saved",
+    "saveSuccessDesc": "Theralink will use this to shape what you see.",
+    "myDayTitle": "Your usual day",
+    "myDayHint": "When you wake, work or study, who you are with, your evenings and when you sleep. Today's steps are fitted around this.",
+    "myDayPlaceholder": "e.g. Up at 7, commute 8 to 9, work until 5, gym on Tuesdays, kids in bed by 8, sleep around 11",
+    "notRightNow": "I'd rather not say right now"
+  },
+  "dashboardPage": {
+    "spiraling": "Spiraling?",
+    "dailyReflection": "Daily reflection",
+    "rightNow": "Moments",
+    "rightNowSubtitle": "A short guided flow for exactly how you're feeling right now. Different from Toolkit's pick-by-skill exercises.",
+    "today": "Today",
+    "yourSupport": "Your support",
+    "explore": "Explore",
+    "crisisTileDesc": "Immediate support"
+  },
+  "supportPage": {
+    "meta": {
+      "title": "Support | Theralink",
+      "description": "Support that fits where you are right now. Things you can do yourself, professional support, and urgent help if you need it."
+    },
+    "heading": "Support",
+    "routes": {
+      "ground": {
+        "title": "Steady yourself now",
+        "body": "A short guided reset for when everything feels like too much.",
+        "reason": "For moments of high stress"
+      },
+      "journal": {
+        "title": "Write it out",
+        "body": "Put what is going on into words, privately, with a prompt to start you off.",
+        "reason": "Helps when thoughts keep looping",
+        "reasonSteady": "Notice what has been working, so you can repeat it"
+      },
+      "thera": {
+        "title": "Talk it through with Thera",
+        "body": "A private conversation that remembers what you have been working on.",
+        "reason": "For thinking out loud"
+      },
+      "tools": {
+        "title": "Practical tools",
+        "body": "Grounding, breathing, thought challenges and more. Pick what fits.",
+        "reason": "Skills you can use anytime"
+      },
+      "tracks": {
+        "title": "Guided tracks",
+        "body": "Short lessons that build one skill at a time over a few weeks.",
+        "reason": "For steady, longer-term change",
+        "reasonSteady": "A good time to build a skill while you have capacity"
+      },
+      "checkin": {
+        "title": "Check in",
+        "body": "Two minutes to record how today has been, so your support can adjust.",
+        "reason": "We learn from every check-in",
+        "reasonSteady": "Keeps the picture accurate while things are good"
+      },
+      "focus": {
+        "title": "Today's focus",
+        "body": "The small steps chosen for you today, based on what you told us.",
+        "reason": "Built from your recent check-ins",
+        "reasonMixed": "Chosen around your focus on {{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "Right now",
+        "title": "Steadying things today",
+        "intro": "Your recent check-ins have been heavy, so these start with settling your body before anything else."
+      },
+      "mixed": {
+        "eyebrow": "Right now",
+        "title": "Lifting where it is dragging",
+        "intro": "Some parts are working and some are not. These target the areas pulling your score down."
+      },
+      "steady": {
+        "eyebrow": "Right now",
+        "title": "Holding onto where you are",
+        "intro": "Things look reasonably steady. These help you keep it that way and build a little further."
+      },
+      "unknown": {
+        "eyebrow": "Right now",
+        "title": "Things you can do yourself",
+        "intro": "A few check-ins will let Theralink shape this around you."
+      }
+    },
+    "urgentBanner": {
+      "title": "Things have looked heavy this week",
+      "body": "Your recent check-ins have been consistently low. You do not have to hold that on your own. Urgent support is available any time of day.",
+      "cta": "Get urgent help now"
+    },
+    "professional": {
+      "eyebrow": "With someone",
+      "title": "Working with a professional",
+      "yourTherapist": {
+        "title": "Your therapist",
+        "body": "Send a message, share how you have been, or look at what is coming up next.",
+        "cta": "Go to your therapist"
+      },
+      "findTherapist": {
+        "title": "Find a therapist",
+        "body": "Browse verified therapists on Theralink, or search the UK professional registers. Therapy stays optional. Theralink works either way.",
+        "browseCta": "Browse therapists",
+        "otherCta": "Other ways to find support"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "If it gets urgent",
+      "title": "If you need help urgently",
+      "body": "Theralink is not an emergency service. If you are in crisis, thinking about harming yourself, or someone is at immediate risk, there are people available right now.",
+      "cta": "See urgent support options"
+    }
+  },
+  "savedWork": {
+    "categoryPrefix": "Therapeutic tools",
+    "categories": {
+      "patterns": "Patterns",
+      "behaviourChange": "Behavior change",
+      "emotions": "Emotions",
+      "thinking": "Thinking",
+      "safetyPlanning": "Safety planning",
+      "transitions": "Transitions",
+      "relationships": "Relationships",
+      "social": "Social",
+      "focus": "Focus",
+      "burnout": "Burnout"
+    },
+    "sections": {
+      "moments": "Moments",
+      "home": "Home",
+      "toolkit": "Your toolkit"
+    },
+    "items": {
+      "momentGround": "Grounding exercise",
+      "momentOverwhelmed": "Overwhelm reset",
+      "momentSpiralling": "Spiral reset",
+      "momentGrief": "Grief moment",
+      "momentFaraway": "Feeling far away",
+      "safePlace": "Safe place",
+      "selfSoothing": "Self-soothing kit",
+      "beliefExamination": "Belief examination",
+      "oppositeAction": "Opposite action",
+      "valuesCompass": "Values compass",
+      "joyMenu": "Joy menu",
+      "leavesOnStream": "Leaves on a stream",
+      "focusPath": "Today's focus",
+      "savedRecommendation": "Saved recommendation",
+      "exercise": "Exercise",
+      "overthinkingReset": "Overthinking reset",
+      "momentAngerVent": "Anger: written down",
+      "momentAnxiousWrite": "Anxious: written down",
+      "momentCantSleepWrite": "Can't sleep: written down",
+      "momentNumbWrite": "Numb: written down"
+    },
+    "preview": {
+      "moodBetter": "Felt a bit better afterwards",
+      "moodSame": "Felt about the same afterwards",
+      "moodWorse": "Still felt heavy afterwards",
+      "chosenFor": "Chosen for: {{need}}",
+      "savedToTryLater": "Saved to try later",
+      "completedGrounding": "Completed the grounding sequence",
+      "activityLogged": "Activity logged",
+      "noGoalsYet": "No goals yet",
+      "goalCountOne": "{{count}} goal",
+      "goalCountOther": "{{count}} goals",
+      "savedEntry": "Saved entry",
+      "burnoutType": "Burnout type: {{type}}"
+    },
+    "continueModule": "Continue: {{module}}",
+    "continueWhereLeftOff": "Continue where you left off",
+    "fromSection": "From: {{section}}",
+    "fromTracks": "From: Tracks",
+    "fromJournal": "From: Journal",
+    "journalDraft": "Journal draft",
+    "trackFallback": "Track",
+    "fromSkills": "From: Toolkit > Skills",
+    "practiceAgainPreview": "Practice this again"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "Check-in",
+      "reflection": "Reflection",
+      "tool": "Tool",
+      "moment": "Moment",
+      "chat": "Thera",
+      "milestone": "Milestone"
+    },
+    "filters": {
+      "all": "All",
+      "check_in": "Check-ins",
+      "reflection": "Reflections",
+      "tool": "Tools",
+      "moment": "Moments",
+      "chat": "Thera",
+      "milestone": "Milestones",
+      "positive": "Positive days",
+      "negative": "Hard days"
+    },
+    "moodWord": {
+      "default": "Check-in",
+      "light": "Light",
+      "steady": "Steady",
+      "tender": "Tender",
+      "heavy": "Heavy"
+    },
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "moodMeta": "Mood {{value}}/10",
+    "stressMeta": "Stress {{value}}/10",
+    "reflectionFallback": "Reflection",
+    "fromInsight": "From \"{{name}}\" insight",
+    "toolUsedFallback": "Tool used",
+    "toolCompleted": "Completed",
+    "momentFallback": "Moment",
+    "talkedWithThera": "Talked with Thera",
+    "backAriaLabel": "Back",
+    "heading": "Between-session timeline",
+    "subtitle": "Everything that happened between sessions (check-ins, reflections, tools, moments and Thera) in one story.",
+    "emptyState": {
+      "body": "Nothing on your timeline yet. Check in, reflect, or use a tool. Everything you do will land here.",
+      "cta": "Start with a check-in"
+    },
+    "noFilterResults": "Nothing matches this filter yet."
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Thera suggests",
+    "hide": "Hide",
+    "dismissAria": "Dismiss suggestions",
+    "themePrompt": "You've been circling {{theme}} lately. what's underneath it?",
+    "factPrompt": "What's alive for you around {{subject}} today?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Mood",
+      "stress": "Stress",
+      "sleep": "Sleep",
+      "energy": "Energy"
+    },
+    "period": {
+      "7d": "the week before",
+      "30d": "the month before",
+      "90d": "the three months before",
+      "1y": "the year before"
+    },
+    "summary": {
+      "savedEntry": "You have {{count}} saved entry here. A clearer picture will grow as you keep checking in.",
+      "savedEntries": "You have {{count}} saved entries here. A clearer picture will grow as you keep checking in.",
+      "nothingSaved": "Nothing has been saved in this period yet.",
+      "moodUnknown": "You saved {{count}} moments in this period.",
+      "openerSteady": "Things have felt mostly steady",
+      "openerMixed": "Your days have moved between lighter and harder moments",
+      "openerHeavy": "This has been a heavier stretch",
+      "closerNone": ".",
+      "closerEasing": ", with some easing compared with before.",
+      "closerHeavier": ", and it has felt heavier than before.",
+      "closerSimilar": ", broadly similar to before."
+    },
+    "change": {
+      "phraseFlat": "has stayed similar to",
+      "phraseEasing": "has been easing compared with",
+      "phraseHarder": "has felt harder than",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} hasn't come up in what you've saved this period, after being mentioned {{count}} times before. Worth noticing if that's easing.",
+      "topicLess": "{{topic}} has come up less than before. {{prevCount}} mentions before this period, {{curCount}} now.",
+      "topicMore": "{{topic}} has come up more than before. {{count}} times this period, worth noticing."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "mornings",
+        "afternoons": "afternoons",
+        "evenings": "evenings",
+        "lateAtNight": "late at night"
+      },
+      "whyEarly": "Mentioned {{count}} time so far. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyPlural": "Mentioned {{count}} times so far. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyWhen": "Mentioned {{count}} time so far, {{when}}. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyEarlyWhenPlural": "Mentioned {{count}} times so far, {{when}}. Still early, so Theralink will keep watching before calling it a pattern.",
+      "whyNoticeHardDay": "Mentioned in {{count}} of your {{total}} entries this period. And {{hardDay}} of those were also marked a harder day. Often an early sign a day is turning.",
+      "whyNoticeStress": "Mentioned {{count}} time, most often alongside your highest stress ratings.",
+      "whyNoticeStressPlural": "Mentioned {{count}} times, most often alongside your highest stress ratings.",
+      "whySteady": "Mentioned {{count}} time this period.",
+      "whySteadyPlural": "Mentioned {{count}} times this period.",
+      "whySteadyWhen": "Mentioned {{count}} time this period, mostly {{when}}.",
+      "whySteadyWhenPlural": "Mentioned {{count}} times this period, mostly {{when}}.",
+      "contextNote": "Last time you said: “{{note}}”.",
+      "contextRelated": "Often comes up alongside {{related}}.",
+      "whyMemory": "Keeps coming up across your check-ins, journaling and conversations with Thera. {{count}} times so far."
+    },
+    "help": {
+      "defaultActionLabel": "An action",
+      "helpedBefore": "Helped {{helpful}} of the last {{total}} times you tried it.",
+      "triedOnceHelped": "Helped the one time you tried it.",
+      "triedMultipleHelped": "Helped {{helpful}} of the {{total}} times you tried it.",
+      "triedOnceNotEnough": "Tried once so far. Theralink is still learning how this fits for you.",
+      "triedMultipleNotEnough": "Tried {{total}} times so far. Theralink is still learning how this fits for you.",
+      "worthTrying": "{{label}} helped at least once.",
+      "notEnoughEvidence": "You tried {{label}}; Theralink is still learning how it fits.",
+      "momentWorthTrying": "Working through \"{{label}}\" helped at least once.",
+      "momentNotEnoughEvidence": "You worked through \"{{label}}\"; Theralink is still learning how it fits."
+    },
+    "action": {
+      "markedHelpful": "Marked helpful",
+      "notDifferent": "Did not feel different",
+      "completed": "Completed"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Journal",
+      "reflection": "Reflection",
+      "eveningRitual": "Evening ritual",
+      "moment": "Moment"
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} check-ins logged for \"{{label}}\" this period.",
+      "sentenceEasing": "{{count}} check-ins logged for \"{{label}}\" this period. Mood has been easing compared with before.",
+      "sentenceHarder": "{{count}} check-ins logged for \"{{label}}\" this period. It's felt harder than before.",
+      "sentenceFlat": "{{count}} check-ins logged for \"{{label}}\" this period. Broadly similar to before."
+    },
+    "habit": {
+      "sentenceBanded": "You've had better {{when}} since you started tracking \"{{habit}}\".",
+      "sentenceOverall": "Your mood has been better since you started tracking \"{{habit}}\"."
+    },
+    "dayPart": {
+      "work": "work",
+      "study": "study",
+      "commute": "your commute",
+      "kids": "the kids",
+      "gym": "exercise",
+      "sleep": "sleep",
+      "partner": "your partner",
+      "mentioned": "{{label}} came up in {{count}} check-ins.",
+      "better": "On the {{count}} check-ins that mentioned {{label}}, your mood was higher than your usual.",
+      "harder": "On the {{count}} check-ins that mentioned {{label}}, your mood was lower than your usual."
+    }
+  },
+  "notices": {
+    "themeWeighing": "You've mentioned {{tag}} a lot lately.",
+    "weekHeavier": "This week has felt heavier than last week.",
+    "nightShift": "You've been checking in late at night more often lately.",
+    "calmerAfterJournaling": "You tend to feel calmer on days when you write.",
+    "consistencyUptick": "You've been checking in much more consistently this week.",
+    "lighterLanguage": "The way you've been describing things has felt lighter lately.",
+    "themeFading": "You've been mentioning {{tag}} less than you used to.",
+    "memoryPerson": "{{subject}} has come up a few times lately.",
+    "memoryPlace": "{{subject}} has come up a few times lately.",
+    "memoryOther": "{{subject}} has come up a few times lately.",
+    "tagPhrases": {
+      "beHeard": "being heard",
+      "beSeen": "being seen",
+      "letGo": "letting go",
+      "slowDown": "slowing down",
+      "reachOut": "reaching out"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "frequent grounding sessions this week",
+      "twoGroundingSessions": "two grounding sessions this week",
+      "moodTrendingLower": "mood trending lower",
+      "stressTrendingUp": "stress trending up",
+      "sleepLighter": "sleep has been lighter",
+      "lastCheckInTender": "last check in was tender",
+      "stressHighLastCheckIn": "stress was high at last check in",
+      "harderWindow": "this is usually a harder window for you"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera noticed a pattern",
+      "elevatedBody": "{{reasons}}. A short reset now tends to keep the rest of the day softer.",
+      "watchTitle": "Checking in gently",
+      "watchBodyWithReason": "Thera noticed {{reason}}. No pressure. Just here.",
+      "watchBodyDefault": "Thera is here if you want to land for a minute.",
+      "ctaBreathing": "Two minutes of breathing",
+      "ctaCalm": "Open a moment of calm",
+      "ctaWrite": "Write one line",
+      "ctaCheckIn": "Quick check in"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Daily Inspiration",
+    "quotes": {
+      "anxiety": [
+        "Anxiety is the dizziness of freedom.",
+        "You don't have to control your thoughts. You just have to stop letting them control you.",
+        "Nothing diminishes anxiety faster than action.",
+        "Worry is like a rocking chair: it gives you something to do but never gets you anywhere.",
+        "The greatest weapon against stress is our ability to choose one thought over another.",
+        "You are not your anxiety. You are the awareness noticing the anxiety.",
+        "Breathe. It's just a bad day, not a bad life.",
+        "This feeling will pass. The fear is real but the danger is not."
+      ],
+      "low_mood": [
+        "Even the darkest night will end and the sun will rise.",
+        "Stars can't shine without darkness.",
+        "The only way out is through.",
+        "You are allowed to be both a masterpiece and a work in progress.",
+        "There is hope, even when your brain tells you there isn't.",
+        "Sometimes the bravest thing you can do is just keep going.",
+        "Healing is not linear. Every small step matters.",
+        "You've survived 100% of your worst days. You're doing better than you think."
+      ],
+      "burnout": [
+        "Rest is not idleness... it is sometimes necessary to keep going.",
+        "You can't pour from an empty cup. Take care of yourself first.",
+        "Almost everything will work again if you unplug it for a few minutes, including you.",
+        "It's okay to take a break. You are not a machine.",
+        "Self-care is not selfish. You cannot serve from an empty vessel.",
+        "Burnout is nature's way of telling you that you've been going through the motions.",
+        "The time to relax is when you don't have time for it.",
+        "Your worth is not measured by your productivity."
+      ],
+      "relationships": [
+        "The greatest thing you'll ever learn is just to love and be loved in return.",
+        "We are most alive when we're in love.",
+        "The quality of your life is the quality of your relationships.",
+        "Connection is why we're here; it gives purpose and meaning to our lives.",
+        "People don't always need advice. Sometimes they just need a hand to hold.",
+        "Healthy boundaries are not walls. They are gates.",
+        "The best relationships are the ones where you can be yourself.",
+        "Not all storms come to disrupt your life, some come to clear your path."
+      ],
+      "self_worth": [
+        "You are enough just as you are.",
+        "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+        "You yourself, as much as anybody in the entire universe, deserve your love and affection.",
+        "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+        "You are not a drop in the ocean. You are the entire ocean in a drop.",
+        "Owning our story and loving ourselves through that process is the bravest thing we'll ever do.",
+        "Your value doesn't decrease based on someone's inability to see your worth.",
+        "You don't have to be perfect to be worthy of love and belonging."
+      ],
+      "clarity": [
+        "The mind is everything. What you think you become.",
+        "Clarity comes from engagement, not thought.",
+        "In the middle of difficulty lies opportunity.",
+        "The clearer you are, the faster you'll get there.",
+        "Sometimes you have to let go to see clearly.",
+        "Understanding is the first step to acceptance.",
+        "When you can't control what's happening, control how you respond.",
+        "The answers you seek never come when the mind is busy."
+      ],
+      "general": [
+        "Every day is a new beginning. Take a deep breath and start again.",
+        "Be gentle with yourself. You're doing the best you can.",
+        "Progress, not perfection.",
+        "Small steps every day lead to big changes.",
+        "You are braver than you believe, stronger than you seem, and smarter than you think.",
+        "The journey of a thousand miles begins with a single step.",
+        "It does not matter how slowly you go as long as you do not stop.",
+        "Your present circumstances don't determine where you can go; they merely determine where you start."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "what you're carrying",
+    "back": "Back",
+    "loading": "Loading…",
+    "continue": "Continue",
+    "toasts": {
+      "buildFailedTitle": "Couldn't build your path",
+      "buildFailedDescription": "We'll show a general one.",
+      "gladShiftedTitle": "Glad something shifted.",
+      "gladShiftedDescription": "Your path is here whenever you need it.",
+      "savedTitle": "Saved to your dashboard",
+      "savedDescription": "Your path will be there when you come back."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Thank you for naming this.",
+      "insight": "Naming what you're carrying is the first thing that lightens it.",
+      "resetTitle": "5-4-3-2-1 grounding",
+      "resetWhy": "A short body-first reset.",
+      "journalPrompt": "What feels loudest right now, and what does it want you to know?",
+      "gentleNextStep": "Come back tomorrow with one sentence about how this shifted."
+    },
+    "emptyState": {
+      "message": "Nothing selected yet. Tell Theralink what you're carrying first.",
+      "openFocusAreas": "Open Focus Areas"
+    },
+    "theraSeedMessage": "I just named \"{{label}}\" as what's loudest. I'd like to talk through it.",
+    "acknowledge": {
+      "messages": [
+        "Thank you for naming this.",
+        "That took something to name.",
+        "Naming it is the first move."
+      ],
+      "oneMoment": "One moment…"
+    },
+    "stepLoudest": {
+      "heading": "Which one feels loudest right now?",
+      "subheading": "Pick the one most alive in your body today.",
+      "skip": "Skip this step"
+    },
+    "stepIntensityNeed": {
+      "heading": "How heavy does it feel?",
+      "subheading": "There's no wrong answer. This shapes what comes next.",
+      "justNoticing": "Just noticing",
+      "cantCarryIt": "I can't carry it",
+      "whatWouldHelp": "What would help most right now?",
+      "buildMyPath": "Build my path",
+      "needs": {
+        "calmBody": {
+          "label": "Calm my body",
+          "sub": "Bring the volume down first."
+        },
+        "makeSense": {
+          "label": "Make sense of it",
+          "sub": "Help me understand what's happening."
+        },
+        "beHeard": {
+          "label": "Just be heard",
+          "sub": "I need to get it out of my head."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Building something just for what you named…",
+      "resetEyebrow": "2-minute reset",
+      "journalEyebrow": "Journal prompt",
+      "circleEyebrow": "A room for this",
+      "circleTitle": "A peer circle is meeting around this",
+      "circleBody": "Real people, sitting with similar things. You don't have to speak.",
+      "findACircle": "Find a circle",
+      "theraEyebrow": "Talk it through",
+      "theraTitle": "Talk it through with Thera",
+      "theraBody": "Bring this into a conversation. Pre-filled with what you named.",
+      "openThera": "Open Thera",
+      "start": "Start",
+      "write": "Write",
+      "unsafeNotice": "If this is unsafe right now, tap here for crisis support.",
+      "heading": "Your path for the next few minutes",
+      "youChose": "You chose \"{{label}}\". We'll go one step at a time. Pause whenever you need.",
+      "insight": "Insight",
+      "attemptCount": "Attempt {{count}}/3",
+      "triedSoFar": "You've tried {{count}} thing so far.",
+      "triedSoFar_plural": "You've tried {{count}} things so far.",
+      "saveForLater": "Save my path for later"
+    },
+    "escalation": {
+      "heavy": "We've tried a few things and it's still heavy. That's worth more than I can hold.",
+      "reachOut": "Please reach out to someone who can sit with you in a way I can't.",
+      "talkToTherapist": "Talk to your therapist",
+      "findSupport": "Find support",
+      "getCrisisHelp": "Get crisis help now"
+    },
+    "feelCheck": {
+      "heading": "How do you feel now?",
+      "subheading": "No right answer. We'll keep going if you need.",
+      "better": "Better",
+      "same": "Same",
+      "worse": "Worse"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Data synced",
+    "dataSyncedDescription": "{{count}} check-in synced successfully.",
+    "dataSyncedDescription_plural": "{{count}} check-ins synced successfully."
+  },
+  "sprintDayContent": {
+    "dayLabel": "Day {{day}}",
+    "intensityLow": "Low",
+    "intensityMedium": "Medium",
+    "intensityHigh": "High",
+    "day1": {
+      "instructions": "List up to 3 things that are genuinely stressing you right now. Tag each with its intensity.",
+      "placeholder": "What's stressing you?",
+      "add": "Add"
+    },
+    "day2": {
+      "instructions": "Practice 4-7-8 breathing: Inhale for 4 seconds, hold for 7, exhale for 8. Complete 4 cycles.",
+      "startBreathing": "Start Breathing",
+      "continue": "Continue",
+      "completedCycles": "✓ Great job completing all 4 cycles!"
+    },
+    "day3": {
+      "instructions": "What negative thought keeps coming back? Write the automatic thought that plays on repeat.",
+      "placeholder": "e.g. 'I'm not good enough' or 'Nothing ever works out'",
+      "followUp": "You'll work with this thought again tomorrow."
+    },
+    "day4": {
+      "instructions": "Take the negative thought you identified yesterday and build a balanced alternative.",
+      "originalThoughtLabel": "Original thought",
+      "originalThoughtPlaceholder": "The automatic negative thought...",
+      "balancedAlternativeLabel": "Balanced alternative",
+      "balancedAlternativePlaceholder": "A more realistic, balanced way to see this..."
+    },
+    "day5": {
+      "instructions": "Identify your personal triggers. What situations, people, or events activate your stress response?",
+      "placeholder": "Add a trigger...",
+      "add": "Add"
+    },
+    "day6": {
+      "instructions": "Write down what your inner critic says, then rewrite it with compassion.",
+      "innerCriticLabel": "Inner critic says...",
+      "innerCriticPlaceholder": "e.g. 'You always mess things up'",
+      "compassionateRewriteLabel": "Compassionate rewrite",
+      "compassionateRewritePlaceholder": "e.g. 'You're doing your best in a difficult situation'"
+    },
+    "day7": {
+      "instructions": "You've made it through the week! Let's reflect on what changed.",
+      "questions": [
+        "What surprised you this week?",
+        "Which exercise helped the most?",
+        "What will you keep doing?"
+      ]
+    },
+    "finalReflectionLabel": "Final reflection",
+    "optionalThoughtsLabel": "Any thoughts? (optional)",
+    "reflectionPlaceholder": "Write anything you'd like to remember...",
+    "saving": "Saving...",
+    "completeSprint": "Complete Sprint 🎉",
+    "completeDay": "Complete Day",
+    "thoughtPrefix": "Thought: {{thought}}",
+    "reframedPrefix": "Original: {{original}} → Reframed: {{reframed}}",
+    "triggersPrefix": "Triggers: {{triggers}}",
+    "criticCompassionPrefix": "Critic: {{critic}} → Compassion: {{compassion}}"
+  },
+  "focusContext": {
+    "title": "Quick question",
+    "subtitle": "This helps me give you steps that actually fit. Totally optional.",
+    "placeholder": "Type as much or as little as you'd like...",
+    "skip": "Skip",
+    "next": "Next",
+    "done": "Done",
+    "progress": "Question {{current}} of {{total}}",
+    "prompts": {
+      "relationships": "What's going on with {{label}}? A sentence or two helps me point you to the right steps.",
+      "loss_and_change": "Can you share a little about {{label}}? Even a few words helps me tailor this.",
+      "identity_and_meaning": "What's coming up around {{label}} for you right now?",
+      "work_and_money": "What's happening with {{label}}? The more specific, the more useful your steps will be.",
+      "trauma_and_past": "Would you like to share anything about {{label}}? Only what feels okay. This helps me respond in a way that actually fits.",
+      "parenthood": "What's going on with {{label}}?",
+      "big_life_moments": "Tell me a bit about {{label}}. What does it look like for you?",
+      "hidden_struggles": "If you're comfortable, is there anything about this you'd like me to know? You don't have to share details. Even a general sense helps."
+    }
+  },
+  "billingReceiptsCard": {
+    "heading": "Billing & receipts",
+    "empty": "No charges from your therapist yet.",
+    "fetchError": "Couldn't load your billing receipts. Please try again.",
+    "download": "Download receipt",
+    "statusUnpaid": "Unpaid",
+    "statusPaid": "Paid",
+    "statusWaived": "Waived",
+    "pdf": {
+      "title": "Session Receipt",
+      "generatedOn": "Generated on {{date}}",
+      "therapist": "Therapist",
+      "client": "Client",
+      "sessionDate": "Session date",
+      "cptCode": "CPT code",
+      "diagnosisCode": "Diagnosis code",
+      "amount": "Amount",
+      "paymentStatus": "Payment status",
+      "disclaimer": "This receipt is provided for your own insurance reimbursement submission. Theralink does not submit claims or guarantee reimbursement."
+    }
+  },
+  "wellbeingBand": {
+    "struggling": "Struggling",
+    "gettingBy": "Getting by",
+    "doingWell": "Doing well",
+    "legend100": "On this 0–100 scale: 0–39 struggling · 40–69 getting by · 70–100 doing well.",
+    "legend10": "On this 0–10 scale: below 4 struggling · 4–6 getting by · 7 and above doing well."
+  },
+  "intakeForm": {
+    "title": "Intake form",
+    "description": "Share presenting concerns, history, and goals with your therapist.",
+    "intro": "This helps {{name}} understand what you're bringing into therapy before your first session.",
+    "yourTherapist": "your therapist",
+    "notFound": "We couldn't find that connection.",
+    "back": "Back to My Therapist",
+    "presentingConcerns": {
+      "label": "What's bringing you to therapy?",
+      "hint": "The concerns, symptoms, or situations you want help with.",
+      "placeholder": "e.g. anxiety that's been building for a few months, trouble sleeping..."
+    },
+    "relevantHistory": {
+      "label": "Relevant background",
+      "hint": "Past therapy, diagnoses, major life events. Whatever feels relevant.",
+      "placeholder": "e.g. saw a therapist in 2022 for grief, no prior diagnoses..."
+    },
+    "medications": {
+      "label": "Current medications",
+      "hint": "Any medications you're currently taking, if relevant.",
+      "placeholder": "e.g. none, or list medications and dosages"
+    },
+    "safety": {
+      "label": "Safety considerations",
+      "hint": "Anything your therapist should know to keep you safe. Leave blank if none.",
+      "placeholder": "e.g. none right now"
+    },
+    "goals": {
+      "label": "Your goals for therapy",
+      "hint": "What would progress look like to you?",
+      "placeholder": "e.g. feel less overwhelmed day to day, understand my patterns better..."
+    },
+    "consentLabel": "I consent to receiving therapy from {{name}} through Theralink and understand this information will be shared with them.",
+    "consentRequired": "Please confirm your consent before submitting.",
+    "submit": "Submit intake form",
+    "saving": "Submitting…",
+    "submittedTitle": "Intake form submitted",
+    "submittedDesc": "Your therapist can now see this before your next session.",
+    "saveError": "Couldn't save your intake form. Please try again."
+  },
+  "intakeFormCard": {
+    "title": "Help your therapist get to know you",
+    "description": "Fill in a short intake form with your presenting concerns, history, and goals for {{name}}.",
+    "start": "Start intake form",
+    "submittedOn": "Intake form submitted {{date}}",
+    "edit": "Edit"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Something new to try",
+    "dismiss": "Dismiss",
+    "features": {
+      "library": {
+        "title": "Explore the Library",
+        "description": "Guided lessons on mood, sleep, self-esteem and more. Pick a track that fits what you're working through.",
+        "cta": "Browse the Library"
+      },
+      "circles": {
+        "title": "Join a Circle",
+        "description": "Small group sessions with people navigating similar things, led by a moderator.",
+        "cta": "See open Circles"
+      },
+      "toolkit": {
+        "title": "Try the Toolkit",
+        "description": "Short, practical exercises for anxiety, overthinking, and hard moments. Pick one and try it now.",
+        "cta": "Open the Toolkit"
+      },
+      "thera": {
+        "title": "Talk to Thera",
+        "description": "Theralink's AI companion is there any time you want to think something through.",
+        "cta": "Start a conversation"
+      },
+      "wellbeing_goal": {
+        "title": "Set a focus goal",
+        "description": "Pick one area to work on and track real movement against your own starting point.",
+        "cta": "Set a focus goal"
+      },
+      "assessments": {
+        "title": "Take a quick assessment",
+        "description": "PHQ-9, GAD-7 and others give you a clearer baseline to track change against over time.",
+        "cta": "Take an assessment"
+      },
+      "journal": {
+        "title": "Write a reflection",
+        "description": "A longer, two-question journal entry. Different from a quick check-in, for when something needs more space.",
+        "cta": "Write a reflection"
+      }
+    }
+  },
+  "launch": {
+    "paused": "Paused",
+    "pausedBody": "You are on a break. Days are not counting, and nothing has ended.",
+    "resume": "Resume focus",
+    "writing": "Writing",
+    "exercises": "Exercises",
+    "skills": "Skills",
+    "tracks": "Guided tracks",
+    "pickUp": "Pick up where you left off",
+    "resumeBtn": "Resume"
+  }
+}

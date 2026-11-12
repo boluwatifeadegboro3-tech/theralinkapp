@@ -17,6 +17,7 @@ const namespaces = [
 
 // Map of code -> dynamic loader. Keep keys in sync with supportedLanguageCodes.
 const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
+  'en-US': () => import('./resources/en-US'),
   es: () => import('./resources/es'),
   fr: () => import('./resources/fr'),
   ar: () => import('./resources/ar'),
@@ -52,7 +53,7 @@ export async function ensureLocaleLoaded(lng: string) {
     loadedLocales.add(lng);
     // Re-render the current screen straight away in the newly loaded
     // language, instead of waiting for the next navigation.
-    if (i18n.language?.split('-')[0] === lng) {
+    if (i18n.language === lng) {
       i18n.emit('languageChanged', i18n.language);
     }
   } catch {
@@ -67,10 +68,12 @@ i18n
     resources: { en },
     fallbackLng: 'en',
     supportedLngs: supportedLanguageCodes,
-    // Browser languages arrive as regional codes (en-GB, pt-BR, fr-CA). Strip
-    // the region so the device language is honoured out of the box instead of
-    // silently falling back to English.
-    load: 'languageOnly',
+    // Some of our locale codes carry a region (en-US, and more regional
+    // variants to come). A browser language that exactly matches one of
+    // those is honoured as-is; one that doesn't (e.g. en-AU, fr-CA) falls
+    // back to its bare language code via nonExplicitSupportedLngs below —
+    // so leave `load` at its default ('all') rather than force-stripping
+    // every region, which would collapse en-US back down to en-GB's content.
     nonExplicitSupportedLngs: true,
     ns: namespaces,
     defaultNS: 'common',
@@ -87,7 +90,7 @@ i18n
 // Load the detected language (if not English) right after init so the UI
 // settles into the correct locale without blocking the initial bundle.
 if (i18n.language && i18n.language !== 'en') {
-  ensureLocaleLoaded(i18n.language.split('-')[0]);
+  ensureLocaleLoaded(i18n.language);
 }
 
 // Update document direction + lazy-load locale on language changes
@@ -95,7 +98,7 @@ i18n.on('languageChanged', (lng) => {
   const isRtl = isRtlLanguage(lng);
   document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
   document.documentElement.lang = lng;
-  ensureLocaleLoaded(lng.split('-')[0]);
+  ensureLocaleLoaded(lng);
 });
 
 // Set initial direction

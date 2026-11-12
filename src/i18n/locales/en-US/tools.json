@@ -1,0 +1,2006 @@
+{
+  "allToolsHub": {
+    "back": "Back",
+    "allExercises": "All exercises",
+    "fromYourTherapist": "From your therapist",
+    "savedExercises": "Saved exercises",
+    "evidenceBasedSubtitle": "Evidence-based exercises used between sessions",
+    "feedback": {
+      "question": "Was this helpful?",
+      "yes": "Yes",
+      "somewhat": "Somewhat",
+      "no": "No",
+      "thanks": "Thanks for letting us know."
+    },
+    "sections": {
+      "thinking": {
+        "label": "Thinking",
+        "subtitle": "CBT-based thought work",
+        "info": "CBT-based tools to identify and reframe unhelpful thoughts, core beliefs, and worry patterns.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Thought challenge",
+            "description": "Identify and reframe negative thinking patterns",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Belief examination",
+            "description": "Challenge harsh inner criticism and core beliefs",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Worry tree",
+            "description": "Decide if a worry is actionable or needs letting go",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Exposure ladder",
+            "description": "Gradually face fears step by step with tracking",
+            "time": "10 min"
+          },
+          "leaves-stream": {
+            "title": "Leaves on a stream",
+            "description": "Watch thoughts float past instead of arguing with them",
+            "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Rejection reframe",
+            "description": "Separate what happened from the story you're telling yourself",
+            "time": "5 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emotions",
+        "subtitle": "Regulation and stabilization",
+        "info": "DBT and somatic-based tools to regulate intense emotions, reduce distress, and calm the nervous system.",
+        "tools": {
+          "breathing": {
+            "title": "Breathing regulation",
+            "description": "Guided breathing to calm the nervous system",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Grounding exercise",
+            "description": "5-4-3-2-1 sensory grounding method",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "TIPP skill",
+            "description": "DBT physiological technique. reduce intense emotions fast",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Urge surfing",
+            "description": "Ride out cravings without acting on them",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Safe place visualization",
+            "description": "Build a mental safe place for moments of overwhelm",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Self-soothing kit",
+            "description": "Personalized 5-senses coping menu for distress",
+            "time": "5 min"
+          },
+          "opposite-action": {
+            "title": "Opposite action",
+            "description": "Plan one small step against an unhelpful urge",
+            "time": "4 min"
+          },
+          "vagus-reset": {
+            "title": "Body reset",
+            "description": "Slow out-breaths, humming and orienting to calm your nervous system",
+            "time": "3 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Patterns",
+        "subtitle": "Behavioral awareness",
+        "info": "Track triggers, behaviors, and daily patterns to understand what drives your emotional responses.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Behavior log",
+            "description": "Schedule activities that bring pleasure and mastery",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Rumination timer",
+            "description": "Contain overthinking to a focused window, then redirect",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Trigger tracker",
+            "description": "Log triggers, emotions and responses. spot patterns over time",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Energy audit",
+            "description": "Map what drains and restores your energy each day",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Boundary builder",
+            "description": "Define, practice, and track your personal boundaries",
+            "time": "8 min"
+          },
+          "joy-menu": {
+            "title": "Joy menu",
+            "description": "A short list of things that lift you, ready for low days",
+            "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Sleep wind-down",
+            "description": "A short evening checklist to help your body settle for sleep",
+            "time": "3 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psychoeducation",
+        "subtitle": "Understanding your mind and body",
+        "info": "Visual explainers to help you understand anxiety cycles, cognitive distortions, stress responses, attachment styles, and the window of tolerance.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "The anxiety cycle",
+            "description": "Understand the trigger → avoidance → reinforcement loop",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Cognitive distortions",
+            "description": "10 common thinking traps with examples and fixes",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "The stress response",
+            "description": "Fight, flight, freeze, and fawn explained",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Attachment styles",
+            "description": "Secure, anxious, avoidant, and disorganised patterns",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Window of tolerance",
+            "description": "Hyper/hypoarousal zones and how to stay regulated",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Behavior change",
+        "subtitle": "Build habits and track goals",
+        "info": "Tools to build daily habits, set micro-goals, and track your progress toward meaningful behavior change.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Habit tracker",
+            "description": "Track daily habits with a weekly completion grid",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Micro-task goals",
+            "description": "Break goals into small steps. track your progress",
+            "time": "5 min"
+          },
+          "values-compass": {
+            "title": "Values compass",
+            "description": "Check today against what matters and pick one step",
+            "time": "5 min"
+          },
+          "task-deescalator": {
+            "title": "Getting unstuck",
+            "description": "Shrink a task you keep avoiding into a two-minute first step",
+            "time": "3 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Safety planning",
+        "subtitle": "Crisis support and prevention",
+        "info": "Structured safety plans for crisis moments and relapse prevention. ideally completed with your therapist.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Crisis coping plan",
+            "description": "Stanley-Brown safety plan. structured crisis support",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Relapse prevention plan",
+            "description": "Identify triggers, warning signs, and coping strategies",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Preparation",
+        "subtitle": "Between-session awareness",
+        "info": "Prepare for your therapy sessions and reflect on your week. your therapist can see your session prep notes.",
+        "tools": {
+          "session-prep": {
+            "title": "Session preparation",
+            "description": "Prepare notes for your next therapy session. therapist can see these",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Weekly reflection",
+            "description": "Three prompts to close the week with intention",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Worry time scheduler",
+            "description": "Contain worry to a set window so it doesn't take over",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Change readiness",
+            "description": "Identify your stage of change and what moves you forward",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Communication scripts",
+            "description": "Ready-made scripts for difficult conversations",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Social confidence tracker",
+            "description": "Set and track small social exposure challenges",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Quick support",
+        "subtitle": "Under 5 minutes",
+        "info": "Fast-access tools for moments when you need immediate support. breathing resets, focus timers, and burnout checks.",
+        "tools": {
+          "reset": {
+            "title": "2-minute reset",
+            "description": "Quick calm. breathing and grounding combined",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Focus block",
+            "description": "Pomodoro-style deep work with a distraction log",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Burnout diagnostic",
+            "description": "Measure burnout across 3 clinical dimensions",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Clinical assessments",
+        "subtitle": "Validated mental health screenings",
+        "info": "Standardised, clinically validated assessments (PHQ-9, GAD-7, CORE-10 and more) to measure your mental health over time.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depression",
+            "description": "Checks low mood, tiredness and loss of interest over the last two weeks. Use it to see if heavy periods are lifting.",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Anxiety",
+            "description": "Checks worry, tension and feeling on edge over the last two weeks. Use it to track anxiety over time.",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Wellbeing",
+            "description": "Five quick questions on calm, energy and interest in daily life. A good regular check. Higher is better.",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depression, Anxiety & Stress",
+            "description": "A deeper look when stress, low mood and tension are all mixed together. Gives a separate result for each.",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Psychological distress",
+            "description": "Checks general distress and how you are coping day to day. Widely used in UK therapy.",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Outcome Rating Scale",
+            "description": "How your personal life, relationships and routine are going. Best taken before a therapy session.",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Session Rating Scale",
+            "description": "How your last therapy session felt: being heard, goals and approach. Best taken right after a session.",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "View assessment history",
+            "description": "See your past results side by side to notice how things have shifted.",
+            "time": ""
+          }
+        }
+      }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Anxious right now",
+        "subtitle": "Calm your body and mind",
+        "info": "Breathing, grounding, and regulation tools for when anxiety or panic hits in the moment."
+      },
+      "thought-loop": {
+        "label": "Stuck in a thought",
+        "subtitle": "Examine and reframe it",
+        "info": "CBT-based tools to catch, challenge, and work through unhelpful or repetitive thoughts."
+      },
+      "running-empty": {
+        "label": "Running on empty",
+        "subtitle": "Notice and rebuild your energy",
+        "info": "Tools to spot burnout, track what drains and restores you, and protect focused time."
+      },
+      "new-habit": {
+        "label": "Building a new habit",
+        "subtitle": "Small, steady changes",
+        "info": "Track habits and goals, and check how ready you feel for a change you're working on."
+      },
+      "relationships": {
+        "label": "Relationships & speaking up",
+        "subtitle": "Boundaries and communication",
+        "info": "Tools to set boundaries, prepare for hard conversations, and build social confidence."
+      },
+      "therapy-prep": {
+        "label": "Getting ready for therapy",
+        "subtitle": "Between-session awareness",
+        "info": "Prepare for sessions, reflect on your week, and track triggers and worries between visits."
+      },
+      "safety-planning": {
+        "label": "Safety planning",
+        "subtitle": "For harder moments",
+        "info": "A coping plan and relapse-prevention plan to have ready before things get hard."
+      },
+      "check-in-self": {
+        "label": "Checking in with yourself",
+        "subtitle": "Short question sets used across mental healthcare. Each one puts a number on one part of how you are doing, so you can compare over time. Results stay private to you, and your therapist if you are connected.",
+        "info": "These are standard questionnaires, not a diagnosis. Pick the one that matches what you want to keep an eye on, and repeat it every couple of weeks to see change."
+      },
+      "sleep-difficulties": {
+        "label": "Trouble sleeping",
+        "subtitle": "Settle your body and mind for the night",
+        "info": "A short wind-down checklist based on the habits behind the most effective non-medication approach to poor sleep."
+      },
+      "rejection": {
+        "label": "Dealing with rejection",
+        "subtitle": "The hurt is real, the story isn't always true",
+        "info": "Separate what actually happened from the story your mind is telling you about what it means."
+      }
+    }
+  },
+  "habitTracker": {
+    "title": "Habit Tracker",
+    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
+    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
+    "emptyState": "Add your first habit above to start tracking",
+    "habitColumn": "Habit",
+    "habitAdded": "Habit added",
+    "habitRemoved": "Habit removed",
+    "toastSaveFailedTitle": "Could not save that change",
+    "howToSummary": "Track small daily habits and watch your consistency build over the week. The grid makes your streak visible so it is easier to keep going.",
+    "howToSteps": [
+      "Add a habit you want to build. Keep it small and specific.",
+      "Tap the box for today each time you do it.",
+      "Look back at the week to see your pattern, not just today.",
+      "Remove a habit anytime it no longer fits what you need."
+    ]
+  },
+  "microTaskGoals": {
+    "title": "Micro-Task Goals",
+    "description": "Set a goal, break it into small steps. Small wins build momentum.",
+    "goalPlaceholder": "e.g., Improve sleep routine",
+    "taskPlaceholder": "Add a micro-task...",
+    "emptyState": "Create your first goal to get started",
+    "goalCompleted": "🎉 Goal completed!",
+    "howToSummary": "Break a bigger goal into small tasks you can actually check off. Momentum comes from finishing small things, not from the size of the goal.",
+    "howToSteps": [
+      "Name a goal you are working toward.",
+      "Break it into a few small, concrete tasks. Small enough to finish in one sitting.",
+      "Check off tasks as you complete them and watch the progress bar fill.",
+      "Add more tasks as the goal evolves; it is fine to adjust as you go."
+    ]
+  },
+  "exposureLadder": {
+    "title": "Exposure Ladder",
+    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
+    "addStep": "Add Step",
+    "placeholder": "Describe the feared situation...",
+    "intensityLabel": "Intensity",
+    "markSuccess": "Mark as successful attempt",
+    "recordAttempt": "Record attempt",
+    "emptyState": "No items yet. Add your first fear to begin.",
+    "overallProgress": "Overall Progress",
+    "leastScary": "Least scary",
+    "mostScary": "Most scary",
+    "howToUse": "How to use:",
+    "howToSummary": "Build your fear hierarchy from easiest to hardest, then practice working up it.",
+    "howToSteps": [
+      "Add situations that trigger anxiety, rated 1-10.",
+      "Start practicing with the lowest-intensity items.",
+      "Record each attempt, whether successful or not.",
+      "Move up the ladder as you build confidence."
+    ],
+    "added": "Added to your ladder",
+    "greatProgress": "Great progress! 🎉",
+    "everyAttempt": "Every attempt builds strength",
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "Failed to add item",
+    "toastRecordFailedTitle": "Failed to record attempt",
+    "toastDeleteFailedTitle": "Failed to delete"
+  },
+  "thoughtChallenger": {
+    "title": "Thought Challenger",
+    "description": "Challenge unhelpful thought patterns using CBT techniques.",
+    "toastSaveFailedTitle": "Failed to save",
+    "emotionPlaceholder": "Or type your own emotion...",
+    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
+    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
+    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "prev": "Previous",
+    "next": "Next",
+    "back": "Back",
+    "cancel": "Cancel",
+    "cancelConfirmTitle": "Discard this thought challenge?",
+    "cancelConfirmDescription": "What you've written so far (the situation, the thought, any evidence) will be lost. This can't be undone.",
+    "cancelConfirmKeepGoing": "Keep going",
+    "cancelConfirmDiscard": "Discard",
+    "history": "Previous Challenges",
+    "guidingQuestions": "Guiding Questions",
+    "saved": "Thought challenge saved!",
+    "newChallenge": "New Challenge",
+    "saveComplete": "Save & Complete",
+    "howItWorks": "How it works",
+    "howToSummary": "When an anxious thought feels overwhelming, this tool guides you through examining it objectively (finding evidence for and against it) to develop a more balanced perspective.",
+    "howToSteps": [
+      "Write down the situation and the automatic thought exactly as it came to you.",
+      "Name the emotion and how intense it felt.",
+      "List evidence that supports the thought, then evidence against it.",
+      "Write a more balanced, realistic version of the thought.",
+      "Rate how intense the feeling is now, after challenging it."
+    ],
+    "intensityLabel": "Intensity",
+    "guidingQuestionsList": [
+      "What would I tell a friend in this situation?",
+      "Have I handled similar situations before?",
+      "Am I thinking in all-or-nothing terms?",
+      "What's the worst that could realistically happen?"
+    ],
+    "feelNowLabel": "How do you feel now?",
+    "reducedIntensity": "You've reduced your emotional intensity by {{points}} points!",
+    "thoughtLabel": "Thought:",
+    "balancedLabel": "Balanced:",
+    "steps": [
+      {
+        "title": "The Situation",
+        "prompt": "What happened? Describe the situation briefly."
+      },
+      {
+        "title": "Automatic Thought",
+        "prompt": "What thought popped into your head?"
+      },
+      {
+        "title": "The Emotion",
+        "prompt": "What emotion did you feel? How intense was it?"
+      },
+      {
+        "title": "Evidence For",
+        "prompt": "What evidence supports this thought?"
+      },
+      {
+        "title": "Evidence Against",
+        "prompt": "What evidence contradicts this thought?"
+      },
+      {
+        "title": "Balanced Thought",
+        "prompt": "What's a more balanced way to see this?"
+      }
+    ],
+    "commonEmotions": [
+      "Anxious",
+      "Sad",
+      "Angry",
+      "Frustrated",
+      "Overwhelmed",
+      "Hopeless",
+      "Guilty",
+      "Ashamed",
+      "Lonely",
+      "Scared"
+    ]
+  },
+  "worryTimeScheduler": {
+    "title": "Worry Time Scheduler",
+    "description": "Park your worries here and process them during your scheduled worry time.",
+    "worryPlaceholder": "What's worrying you?",
+    "processPlaceholder": "Is this worry actionable? What can you do about it?",
+    "worryParked": "Worry parked!",
+    "worryParkedDesc": "You can process it during your scheduled worry time.",
+    "worryProcessed": "Worry processed!",
+    "worryProcessedDesc": "Great job working through it.",
+    "parkedWorries": "Parked Worries",
+    "scheduleTime": "Schedule Worry Time",
+    "process": "Process",
+    "park": "Park this worry",
+    "addWorry": "Add a Worry to Process Later",
+    "processTitle": "Process This Worry",
+    "whatDecided": "What did you decide/realize?",
+    "markProcessed": "Mark as Processed",
+    "cancel": "Cancel",
+    "parkWorryBtn": "Park Worry",
+    "pendingCount": "Pending ({{count}})",
+    "addedOn": "Added {{date}}",
+    "processedCount": "Processed ({{count}})",
+    "revisitLabel": "When do you want to come back to this?",
+    "revisitOption": {
+      "in1Hour": "In 1 hour",
+      "in2Hours": "In 2 hours",
+      "thisEvening": "This evening",
+      "tomorrowMorning": "Tomorrow morning"
+    },
+    "revisitAt": "Revisit {{date}}",
+    "notUntil": "Not until {{date}}. You can still process it early if you need to.",
+    "toastSaveFailedTitle": "Could not save that",
+    "howToSummary": "Instead of pushing a worry away or getting stuck in it, park it for a specific time. This gives your mind permission to stop right now, knowing you'll come back to it.",
+    "howToSteps": [
+      "Write down the worry and pick when you'll revisit it.",
+      "Let it go until that time comes. You've already scheduled it.",
+      "When the time arrives, open it and decide what to do, if anything.",
+      "Mark it processed once you've thought it through."
+    ]
+  },
+  "energyAudit": {
+    "title": "Energy Audit",
+    "description": "Track what drains and replenishes your energy throughout the day.",
+    "drains": "Energy Drains",
+    "gains": "Energy Gains",
+    "customDrainPlaceholder": "Custom drain...",
+    "customGainPlaceholder": "Custom gain...",
+    "saved": "Energy audit saved!",
+    "savedDesc": "Check your patterns over time.",
+    "cognitiveLoad": "Cognitive Load",
+    "decisions": "Decisions Made",
+    "toastSaveFailedTitle": "Could not save your audit",
+    "howToSummary": "A quick way to see what's draining your energy today and what's giving it back.",
+    "howToSteps": [
+      "List what's draining your energy right now, big or small.",
+      "List what's restoring or giving you energy.",
+      "Save today's audit to see your energy balance.",
+      "Come back daily to notice patterns in what drains or helps you."
+    ],
+    "energyBalance": "Energy Balance"
+  },
+  "behavioralActivation": {
+    "title": "Behavioral Activation Log",
+    "description": "Schedule and track mood-boosting activities to fight depression.",
+    "activityPlaceholder": "Or add your own...",
+    "activityAdded": "Activity added!",
+    "activityAddedDesc": "Complete it and rate how it felt.",
+    "niceWork": "Nice work!",
+    "activityLogged": "Activity logged.",
+    "pleasureRating": "Pleasure",
+    "masteryRating": "Mastery",
+    "suggested": "Suggested Activities",
+    "cardTitle": "Behavioral Activation",
+    "cardDescription": "Schedule meaningful activities and track how they affect your mood.",
+    "suggestedActivitiesList": [
+      "Take a short walk",
+      "Call a friend",
+      "Cook a meal",
+      "Read for 10 min",
+      "Listen to music",
+      "Stretch/yoga",
+      "Tidy one area",
+      "Take a shower",
+      "Sit outside",
+      "Write in journal"
+    ],
+    "quickPicksLabel": "Quick picks:",
+    "addBtn": "Add",
+    "planActivityBtn": "Plan an Activity",
+    "plannedActivitiesHeading": "Planned Activities",
+    "addedOn": "Added {{date}}",
+    "doneBtn": "Done",
+    "completedCount": "Completed ({{count}})",
+    "pleasureScore": "Pleasure: {{score}}/10",
+    "masteryScore": "Mastery: {{score}}/10",
+    "rateActivityHeading": "Rate: {{activity}}",
+    "howDidItGo": "How did it go?",
+    "pleasureHint": "How enjoyable was it?",
+    "masteryHint": "How accomplished do you feel?",
+    "toastSaveFailedTitle": "Could not save that",
+    "howToSummary": "Behavioral activation fights low mood by scheduling activities that bring pleasure or a sense of accomplishment. Even before you feel motivated to do them.",
+    "howToSteps": [
+      "Pick an activity from the quick picks, or add your own. Something small still counts.",
+      "Do the activity even without motivation. Action usually comes before motivation, not after.",
+      "Afterward, rate how much pleasure and mastery it gave you. This builds real evidence of what helps.",
+      "Check your completed list when you're stuck for ideas on what to try next."
+    ]
+  },
+  "focusBlock": {
+    "title": "Focus Block Scheduler",
+    "description": "Structure focus sessions with built-in breaks to manage attention.",
+    "completedPlaceholder": "Describe what you completed…",
+    "distractionPlaceholder": "What's distracting you?",
+    "start": "Start Focus",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset",
+    "focusTime": "Focus Time",
+    "breakTime": "Break Time",
+    "distractions": "Distractions",
+    "toastSavedTitle": "Focus block saved",
+    "toastSaveFailedTitle": "Could not save",
+    "howToSummary": "Pick one task and a time block, then protect that time. Distractions get logged instead of acted on, so they don't pull you out of flow.",
+    "howToSteps": [
+      "Name the single task you'll focus on and choose a duration.",
+      "Start the block and work only on that task.",
+      "When something distracts you, log it in the catcher instead of stopping to deal with it.",
+      "At the end, rate your focus and note what you got done."
+    ],
+    "durationLabel": "Duration"
+  },
+  "ruminationTimer": {
+    "title": "Rumination Timer",
+    "description": "Set a time limit for worry, then practice letting go.",
+    "timesUp": "Time's up!",
+    "timesUpDesc": "Your dedicated worry time has ended.",
+    "addTopic": "Add a topic",
+    "addTopicDesc": "What do you want to think about during this time?",
+    "sessionSaved": "Session saved!",
+    "sessionSavedDesc": "You're building healthier thinking patterns.",
+    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
+    "thoughtPlaceholder": "Write down what's on your mind...",
+    "howToSummary": "Give yourself permission to think through a worry. But only for a set time. This contains rumination instead of letting it take over your whole day.",
+    "howToSteps": [
+      "Name the specific thought or worry you want to focus on.",
+      "Start the timer and let yourself fully think it through. No judging, no solving, just thinking.",
+      "When time's up, stop and jot down any insight before moving on.",
+      "If the worry comes back later, remind yourself you already gave it its time."
+    ],
+    "youThoughtAbout": "You thought about:",
+    "focusingOn": "Focusing on:"
+  },
+  "worryTree": {
+    "title": "Worry Tree",
+    "description": "A decision tree to help you process worries effectively.",
+    "worryPlaceholder": "I'm worried about...",
+    "actionableMessage": "You've made a plan. Now take that first small step.",
+    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
+    "isActionable": "Is this actionable?",
+    "yes": "Yes",
+    "no": "No",
+    "whatCanYouDo": "What can you do about it?",
+    "startOver": "Start Over",
+    "identifyHeading": "What's on your mind?",
+    "identifySubheading": "Write down the worry that's taking up mental space",
+    "continueBtn": "Continue",
+    "actionableHeading": "Can you do something about it?",
+    "actionableSubheading": "Is there any action within your control?",
+    "yesICanAct": "Yes, I can act",
+    "planConcreteSteps": "Plan concrete steps",
+    "noICant": "No, I can't",
+    "practiceLettingGo": "Practice letting go",
+    "back": "Back",
+    "actionPlanHeading": "What can you do?",
+    "actionPlanSubheading": "Write specific actions you can take, and when",
+    "actionPlanPlaceholder": "1. I will...\n2. By when:\n3. First small step:",
+    "complete": "Complete",
+    "letGoHeading": "Choose a letting-go strategy",
+    "letGoSubheading": "Since you can't control this, how will you release it?",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Accept uncertainty",
+        "description": "Acknowledge that some things are beyond your control"
+      },
+      "distract": {
+        "label": "Healthy distraction",
+        "description": "Redirect attention to something engaging"
+      },
+      "ground": {
+        "label": "Return to present",
+        "description": "Use grounding to come back to now"
+      },
+      "schedule": {
+        "label": "Schedule worry time",
+        "description": "Set a specific time to revisit this worry"
+      }
+    },
+    "wellDone": "Well done!",
+    "workThroughAnother": "Work through another worry",
+    "toastSavedTitle": "Session saved",
+    "toastSavedDescription": "Your worry tree reflection has been saved.",
+    "howToSummary": "Sort a worry into something you can act on or something you need to let go of, using the classic worry-tree method.",
+    "howToSteps": [
+      "Name the worry you're stuck on.",
+      "Ask yourself: is there anything I can actually do about this?",
+      "If yes, make a small action plan. If no, practice letting it go.",
+      "Notice how it feels to have sorted it either way."
+    ],
+    "scheduleThisWorry": "Schedule this worry"
+  },
+  "rejectionReframe": {
+    "title": "Rejection Reframe",
+    "description": "Separate what happened from the story you're telling yourself, then test that story.",
+    "whatHappenedHeading": "What happened?",
+    "whatHappenedSubheading": "Just the facts, without the meaning you're giving it yet.",
+    "whatHappenedPlaceholder": "e.g. They didn't reply to my message / I didn't get the job / They said no when I asked",
+    "howToSummary": "Rejection often comes with a story that goes further than the facts. \"no one wants me,\" \"I'll always be alone.\" This separates what happened from that story, then tests it.",
+    "howToSteps": [
+      "Describe what actually happened, without interpreting it yet.",
+      "Notice the story your mind is telling you about what this means.",
+      "Test that story: what would you tell a friend in this position? Is there a time it didn't turn out to be true?"
+    ],
+    "continueBtn": "Continue",
+    "back": "Back",
+    "theStoryHeading": "What story are you telling yourself?",
+    "theStorySubheading": "What does this mean, in your mind, about you or your future?",
+    "theStoryPlaceholder": "e.g. This means I'm not good enough / No one will ever want me / I always do this wrong",
+    "whatsTrueHeading": "What's actually true?",
+    "whatsTrueSubheading": "What would you say to a friend in this exact situation? Is there a time this story didn't hold up?",
+    "whatsTruePlaceholder": "e.g. One rejection doesn't predict every future one. This hurts, and that doesn't make the story true.",
+    "complete": "Done",
+    "wellDone": "That took courage.",
+    "completeMessage": "Rejection hurts because it matters to you, not because the story is true. Be as kind to yourself right now as you'd be to someone you love.",
+    "workThroughAnother": "Work through another",
+    "toastSavedTitle": "Reframe saved"
+  },
+  "sleepWindDown": {
+    "title": "Sleep Wind-Down",
+    "description": "A short evening checklist based on the habits behind the most effective non-medication approach to poor sleep.",
+    "howToSummary": "These steps won't fix a bad night on their own, but doing them consistently, most nights, is what actually helps your body learn when to wind down.",
+    "howToSteps": [
+      "Work through tonight's checklist before you try to sleep.",
+      "Check off whatever you actually managed. Partial counts.",
+      "Save it, and come back tomorrow night. Consistency matters more than any single night."
+    ],
+    "lastNightLabel": "Last night",
+    "stepsFollowed": "steps followed",
+    "stillAwakeTip": "Still awake after what feels like 20 minutes? Get up, do something calm in dim light, and come back when you feel sleepy. Lying there willing sleep to come tends to backfire.",
+    "doneRatio": "{{done}}/{{total}} tonight",
+    "saveBtn": "Save tonight",
+    "toastSavedTitle": "Saved",
+    "items": {
+      "wakeTime": {
+        "label": "Same wake time tomorrow",
+        "detail": "Even after a rough night. This is one of the strongest levers on your body clock."
+      },
+      "screensAway": {
+        "label": "Screens away for the last 30 minutes",
+        "detail": "Lower light and fewer screens helps your body shift toward sleep."
+      },
+      "dimLights": {
+        "label": "Lights dimmed for the last hour",
+        "detail": "Bright light in the evening pushes your body clock later."
+      },
+      "worriesWritten": {
+        "label": "Tomorrow's worries written down",
+        "detail": "Getting them out of your head earlier in the evening quiets the mind at night."
+      },
+      "onlyWhenSleepy": {
+        "label": "Only getting into bed when sleepy",
+        "detail": "Not just tired. This keeps bed linked with sleep, not frustration."
+      }
+    }
+  },
+  "anxietyCycle": {
+    "title": "The Anxiety Cycle",
+    "description": "Anxiety feeds itself through a loop. Understanding this cycle is the first step to breaking it.",
+    "steps": {
+      "trigger": {
+        "label": "Trigger",
+        "description": "Something happens. an event, thought, or memory"
+      },
+      "anxiousThought": {
+        "label": "Anxious thought",
+        "description": "\"What if something bad happens?\". catastrophic interpretation"
+      },
+      "physicalResponse": {
+        "label": "Physical response",
+        "description": "Heart racing, sweating, tight chest, shallow breathing"
+      },
+      "avoidance": {
+        "label": "Avoidance",
+        "description": "Escape the situation to feel temporary relief"
+      },
+      "reinforcement": {
+        "label": "Reinforcement",
+        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+      }
+    },
+    "breakCycle": "Break the cycle",
+    "tryTool": "Try a tool",
+    "cycleRepeatsNote": "↻ The cycle repeats and intensifies over time",
+    "keyTakeawayLabel": "Key takeaway",
+    "keyTakeawayText": "Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. this is the basis of exposure therapy.",
+    "tryThoughtChallengerBtn": "Try the Thought Challenger →",
+    "howToSummary": "Anxiety feeds itself through a loop. Tap each stage to see what's happening and why it keeps going.",
+    "howToSteps": [
+      "Tap each stage of the cycle to read what happens at that point.",
+      "Notice where in the loop you usually get caught.",
+      "Use the related tool below to practice interrupting the cycle."
+    ]
+  },
+  "cognitiveDistortions": {
+    "title": "Cognitive Distortions Guide",
+    "description": "Learn to recognize common thinking traps.",
+    "distortions": [
+      {
+        "name": "All-or-nothing thinking",
+        "example": "\"If I'm not perfect, I'm a total failure.\"",
+        "fix": "Look for the middle ground. most things exist on a spectrum."
+      },
+      {
+        "name": "Catastrophising",
+        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
+        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+      },
+      {
+        "name": "Mind reading",
+        "example": "\"They think I'm boring and weird.\"",
+        "fix": "You can't read minds. Check the evidence."
+      },
+      {
+        "name": "Fortune telling",
+        "example": "\"This will definitely go wrong.\"",
+        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+      },
+      {
+        "name": "Emotional reasoning",
+        "example": "\"I feel anxious, so something must be dangerous.\"",
+        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+      },
+      {
+        "name": "Should statements",
+        "example": "\"I should be over this by now.\"",
+        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+      },
+      {
+        "name": "Labeling",
+        "example": "\"I'm such an idiot.\"",
+        "fix": "Describe the behavior, not the person: \"I made a mistake.\""
+      },
+      {
+        "name": "Discounting the positive",
+        "example": "\"That compliment doesn't count. they were just being nice.\"",
+        "fix": "Would you dismiss a friend's achievement the same way?"
+      },
+      {
+        "name": "Personalization",
+        "example": "\"My friend canceled. it must be because of me.\"",
+        "fix": "Consider all possible explanations, not just self-blame."
+      }
+    ],
+    "howToSummary": "Thinking traps make situations feel worse than they really are. Tap each one to see an example and a way to counter it.",
+    "howToSteps": [
+      "Tap a distortion to see a real-world example of how it sounds in your head.",
+      "Read the suggested reframe next to it.",
+      "Notice which ones show up most for you. That's where to focus first."
+    ],
+    "keyTakeaway": "Key takeaway"
+  },
+  "boundaryBuilder": {
+    "title": "Boundary Builder",
+    "description": "Define and practice healthy boundaries in relationships.",
+    "examples": [
+      {
+        "area": "Work",
+        "boundary": "No work emails after 7pm",
+        "response": "I'll get back to you first thing tomorrow."
+      },
+      {
+        "area": "Family",
+        "boundary": "Need notice for visits",
+        "response": "I'd love to see you! Can we schedule for next week?"
+      },
+      {
+        "area": "Self-care",
+        "boundary": "Protected morning routine",
+        "response": "I have a commitment until 9am. Can we meet after?"
+      }
+    ],
+    "boundaryPlaceholder": "What limit are you setting?",
+    "responsePlaceholder": "What will you say when this boundary is tested?",
+    "boundaryAdded": "Boundary added!",
+    "boundaryAddedDesc": "You're building healthier limits.",
+    "enforced": "Great job!",
+    "enforcedDesc": "Boundary enforced.",
+    "area": "Area",
+    "addBoundary": "Add Boundary",
+    "subtitle": "Define your limits and prepare scripts to communicate them.",
+    "myBoundaryLabel": "My Boundary",
+    "responseScriptLabel": "Response Script",
+    "saveBoundaryBtn": "Save Boundary",
+    "examplesLabel": "Examples:",
+    "defineNewBoundaryBtn": "Define a New Boundary",
+    "yourBoundariesHeading": "Your Boundaries",
+    "usedCount": "Used {{count}}x",
+    "usedBtn": "Used",
+    "emptyTitle": "No boundaries defined yet.",
+    "emptySubtitle": "Start by identifying one limit you want to set.",
+    "areas": {
+      "work": "Work",
+      "family": "Family",
+      "friends": "Friends",
+      "partner": "Partner",
+      "selfCare": "Self-care",
+      "time": "Time",
+      "money": "Money",
+      "emotional": "Emotional",
+      "physical": "Physical",
+      "digital": "Digital"
+    },
+    "howToSummary": "A boundary only works if you have the words ready before you need them. Write the boundary and a response script now, while you're calm.",
+    "howToSteps": [
+      "Pick the area of life where you need a boundary.",
+      "Write the boundary itself in plain, simple terms.",
+      "Draft a short response script you can say out loud in the moment.",
+      "Mark it \"used\" each time you say it. That builds confidence it gets easier."
+    ]
+  },
+  "communicationTemplates": {
+    "title": "Communication Templates",
+    "description": "Ready-to-use scripts for difficult conversations.",
+    "customizePlaceholder": "Customize your script...",
+    "copied": "Copied to clipboard!",
+    "customize": "Customize",
+    "toastCopiedTitle": "Copied!",
+    "toastCopiedDescription": "Script copied to clipboard.",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Setting a Boundary",
+        "script": "I care about our relationship, and I need to be honest with you. When [situation], I feel [emotion]. Going forward, I need [specific boundary]. I hope you can understand this is about taking care of myself, not rejecting you.",
+        "placeholders": [
+          "situation",
+          "emotion",
+          "specific boundary"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Saying No Gracefully",
+        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding.",
+        "placeholders": [
+          "request"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Asking for Help",
+        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me.",
+        "placeholders": [
+          "situation",
+          "specific ask"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Expressing Disappointment",
+        "script": "I want to share something that's been on my mind. When [event happened], I felt disappointed because I was hoping for [expectation]. I'm not blaming you. I just wanted you to know how it affected me.",
+        "placeholders": [
+          "event happened",
+          "expectation"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Giving Constructive Feedback",
+        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side.",
+        "placeholders": [
+          "specific behavior",
+          "observation/impact"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "Apologizing Sincerely",
+        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?",
+        "placeholders": [
+          "specific action",
+          "specific change"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Starting a Difficult Conversation",
+        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?",
+        "placeholders": [
+          "emotion",
+          "need",
+          "specific request"
+        ]
+      }
+    ],
+    "howToSummary": "Pre-written scripts for difficult conversations. Pick one, fill in the blanks for your situation, and use it as-is or as a starting point.",
+    "howToSteps": [
+      "Browse by category or look through all templates for the conversation you need.",
+      "Tap a template to open it and fill in the bracketed parts with your own details.",
+      "Edit the wording freely until it sounds like something you would actually say.",
+      "Copy it to use right away, or save it as a favorite for next time."
+    ],
+    "fillInParts": "Fill in these parts:",
+    "categories": {
+      "boundaries": "Boundaries",
+      "help": "Asking for Help",
+      "feelings": "Expressing Feelings",
+      "feedback": "Giving Feedback",
+      "repair": "Repair & Apology",
+      "needs": "Expressing Needs"
+    },
+    "allCategoriesFilter": "All",
+    "yourFavorites": "Your Favorites ({{count}})",
+    "saveButtonLabel": "Save",
+    "savedButtonLabel": "Saved",
+    "copiedButtonLabel": "Copied!",
+    "copyToClipboardButtonLabel": "Copy to Clipboard"
+  },
+  "crisisCopingPlan": {
+    "title": "Crisis Coping Plan",
+    "description": "Create a personalized safety plan for difficult moments.",
+    "introText": "A structured safety plan based on the Stanley-Brown model. Complete this with your therapist or on your own.",
+    "warningSigns": "Warning Signs",
+    "copingStrategies": "Coping Strategies",
+    "trustedContacts": "Trusted Contacts",
+    "professionals": "Professionals",
+    "safeEnvironment": "Safe Environment",
+    "reasonsToLive": "Reasons to Live",
+    "namePlaceholder": "Name",
+    "phonePlaceholder": "Phone",
+    "serviceNamePlaceholder": "Name / Service",
+    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
+    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
+    "saved": "Plan saved!",
+    "savedDesc": "Your crisis coping plan has been updated.",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Warning signs",
+        "subtitle": "What thoughts, feelings, or situations tell you a crisis may be developing?",
+        "placeholder": "e.g., Difficulty sleeping, withdrawing from friends..."
+      },
+      "internalCoping": {
+        "title": "2. Internal coping strategies",
+        "subtitle": "Things you can do on your own to take your mind off problems",
+        "placeholder": "e.g., Go for a walk, listen to music, take a shower..."
+      },
+      "distractionPeople": {
+        "title": "3. People who can distract",
+        "subtitle": "People and social settings that provide distraction",
+        "placeholder": "e.g., Call my sister, visit a coffee shop..."
+      },
+      "distractionPlaces": {
+        "title": "4. Safe places",
+        "subtitle": "Places you can go to feel safer",
+        "placeholder": "e.g., The library, a friend's house..."
+      }
+    },
+    "supportContactsTitle": "5. People I can contact for help",
+    "supportContactsSubtitle": "People you can reach out to when you need support",
+    "professionalsTitle": "6. Professionals & crisis lines",
+    "professionalsSubtitle": "Therapists, GPs, crisis lines (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Making the environment safe",
+    "reasonsForLivingTitle": "8. My reasons for living",
+    "saveSafetyPlanBtn": "Save safety plan",
+    "toastSavedTitle": "Safety plan saved",
+    "howToSummary": "Build your safety plan now, while you are calm, so it is ready exactly when you need it most.",
+    "howToSteps": [
+      "Fill in your warning signs and coping strategies honestly. This plan is just for you.",
+      "Add people and places that help you feel distracted or grounded.",
+      "List support contacts and professionals so the numbers are already in one place.",
+      "Save it, and come back to update it any time your situation changes."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "Inner Critic Translator",
+    "description": "Transform harsh self-talk into compassionate language.",
+    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
+    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "guidingPrompts": [
+      "What would you say to a friend in this situation?",
+      "What's the fear or need behind this criticism?",
+      "Can you add context or acknowledge difficulty?"
+    ],
+    "examples": [
+      {
+        "critic": "You're so lazy.",
+        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+      },
+      {
+        "critic": "You're a failure.",
+        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+      },
+      {
+        "critic": "Nobody likes you.",
+        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+      }
+    ],
+    "saved": "Translation saved!",
+    "journal": "Journal",
+    "innerCriticSays": "Inner Critic says:",
+    "compassionateTranslationLabel": "Compassionate translation:",
+    "tryThis": "Try this:",
+    "nextTip": "Next tip",
+    "saveToLibrary": "Save to Library",
+    "needInspiration": "Need inspiration? Try an example:",
+    "yourKinderVocabulary": "Your Kinder Vocabulary",
+    "backToTranslator": "Back to translator",
+    "noTranslationsSaved": "No translations saved yet",
+    "startTranslating": "Start translating",
+    "toastSavedTitle": "Translation saved",
+    "toastSavedDescription": "Added to your kinder vocabulary library.",
+    "toastDeletedTitle": "Deleted",
+    "toastDeletedDescription": "Translation removed.",
+    "howToSummary": "When your inner critic gets loud, this tool helps you catch the harsh thought and rewrite it in a kinder, more honest voice.",
+    "howToSteps": [
+      "Write down exactly what your inner critic is saying.",
+      "Use a guiding prompt if you're stuck on how to respond.",
+      "Write a compassionate, more balanced translation of that thought.",
+      "Save it to your library so you can return to it later."
+    ]
+  },
+  "sessionPrep": {
+    "title": "Session Prep",
+    "description": "Prepare for your therapy session with guided prompts.",
+    "weekHighlights": "Week Highlights",
+    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
+    "emotionalTone": "Emotional Tone",
+    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
+    "topicToExplore": "Topic to Explore",
+    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
+    "questionsForTherapist": "Questions for Therapist",
+    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "save": "Save",
+    "saved": "Session prep saved!",
+    "digestHeading": "Pre-Session Digest",
+    "digestSubheading": "Prepare for your therapy session. your therapist can see these notes",
+    "lastSaved": "Last saved {{time}}",
+    "weekEventsLabel": "What happened this week?",
+    "howFeltLabel": "How did you feel overall?",
+    "bringToSessionLabel": "What do you want to bring to your session?",
+    "questionsForTherapistLabel": "Questions for your therapist",
+    "savingBtn": "Saving…",
+    "saveNotesBtn": "Save prep notes",
+    "hidePreviousNotes": "Hide previous notes ({{count}} saved)",
+    "showPreviousNotes": "Show previous notes ({{count}} saved)",
+    "nothingSavedYet": "Nothing saved yet.",
+    "fillInPrompt": "Fill in what's on your mind before your next session.",
+    "toastSavedTitle": "Session prep saved",
+    "toastSavedDescription": "Your notes are ready for your next session.",
+    "toastSaveFailedTitle": "Could not save your notes",
+    "howToSummary": "Jot down what happened this week and what you want to bring up, so you walk into your next session ready instead of trying to remember it all on the spot.",
+    "howToSteps": [
+      "Note the week's events and how they felt while they're still fresh.",
+      "Write down the one thing you most want to bring up.",
+      "Add any questions you want to ask your therapist.",
+      "Save it, and pull it up right before your session starts."
+    ]
+  },
+  "triggerTracker": {
+    "title": "Trigger Tracker",
+    "description": "Identify patterns in what triggers strong emotions.",
+    "emotionPlaceholder": "Or type your own emotion...",
+    "addTrigger": "Add Trigger",
+    "situation": "Situation",
+    "emotion": "Emotion",
+    "intensity": "Intensity",
+    "copingUsed": "Coping Used",
+    "emptyState": "No triggers tracked yet",
+    "subtitle": "Log situations that trigger difficult emotions. helps identify patterns over time",
+    "logTriggerBtn": "Log a trigger",
+    "situationLabel": "What happened? (the situation)",
+    "situationPlaceholder": "e.g. My manager gave critical feedback in front of the team",
+    "feelingLabel": "How did you feel?",
+    "emotionOptions": [
+      "Anxious",
+      "Angry",
+      "Sad",
+      "Overwhelmed",
+      "Frustrated",
+      "Fearful",
+      "Lonely",
+      "Ashamed",
+      "Irritable",
+      "Numb"
+    ],
+    "intensityLow": "Low",
+    "intensityModerate": "Moderate",
+    "intensityVeryHigh": "Very high",
+    "responseLabel": "How did you respond? (optional)",
+    "responsePlaceholder": "e.g. I went quiet and avoided eye contact, then worried about it all evening",
+    "savingBtn": "Saving…",
+    "saveEntryBtn": "Save entry",
+    "recentTriggersHeading": "Recent triggers",
+    "entryIntensity": "{{emotion}} · Intensity {{intensity}}/10",
+    "emptyTitle": "No triggers logged yet.",
+    "emptySubtitle": "Tracking patterns helps you and your therapist.",
+    "howToSummary": "Track what sets off strong emotions, how intense they were, and how you responded. Patterns become visible once you compare a few entries.",
+    "howToSteps": [
+      "Log the situation as soon as you can afterward, while details are fresh.",
+      "Pick the feeling it brought up and rate how intense it was.",
+      "Note how you actually responded. Not how you wish you had.",
+      "Review past entries every so often to spot recurring triggers or useful responses."
+    ]
+  },
+  "weeklyReflection": {
+    "title": "Weekly Reflection",
+    "description": "Reflect on your week to build self-awareness.",
+    "winsLabel": "Wins & Progress",
+    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "challengesLabel": "Challenges",
+    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
+    "learningLabel": "Key Learning",
+    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "save": "Save",
+    "saved": "Reflection saved!",
+    "subheading": "Three prompts to close the week with intention",
+    "lastReflection": "Last reflection {{time}}",
+    "wentWellLabel": "✅ What went well this week?",
+    "challengedLabel": "🌊 What challenged you?",
+    "doOverLabel": "🔄 One thing you'd do differently",
+    "savingBtn": "Saving…",
+    "saveReflectionBtn": "Save reflection",
+    "noReflectionsYet": "No reflections yet.",
+    "habitHint": "A 5-minute weekly habit that compounds fast.",
+    "toastSavedTitle": "Reflection saved",
+    "toastSavedDescription": "Great work reflecting on your week.",
+    "howToSummary": "A short weekly check-in with yourself (what went well, what was hard, and what you'd do differently) builds self-awareness over time.",
+    "howToSteps": [
+      "Write one or two things that went well this week.",
+      "Note what felt challenging or difficult.",
+      "Think of one thing you'd do differently next time.",
+      "Save it and come back next week to build the habit."
+    ]
+  },
+  "socialConfidence": {
+    "title": "Social Confidence Tracker",
+    "description": "Track and build confidence in social situations.",
+    "challengePlaceholder": "Describe your social challenge…",
+    "reflectionPlaceholder": "What happened? What did you notice?",
+    "addChallenge": "Add Challenge",
+    "completed": "Completed",
+    "skipped": "Skipped",
+    "pending": "Pending",
+    "emptyState": "No challenges tracked yet",
+    "toastAddedTitle": "Challenge added",
+    "toastAddFailedTitle": "Could not save challenge",
+    "toastRemovedTitle": "Challenge removed",
+    "howToSummary": "Set small social challenges, track your attempts, and build confidence step by step. The goal is practice, not perfection.",
+    "howToSteps": [
+      "Add a small social challenge. Pick an example or write your own.",
+      "Rate how difficult it feels before you attempt it.",
+      "After trying, log whether you did it, did it partially, or avoided it, and why.",
+      "Start with easier challenges and work up to harder ones as your confidence builds."
+    ],
+    "exampleChallenges": [
+      "Make eye contact and smile at a stranger",
+      "Ask a question in a group setting",
+      "Start a conversation with a colleague I rarely speak to",
+      "Accept an invitation instead of declining",
+      "Share my opinion in a discussion"
+    ],
+    "difficultyLabel": "Difficulty: {{value}}/10",
+    "difficultyLow": "😌 Low",
+    "difficultyMedium": "😐 Medium",
+    "difficultyHigh": "😰 High",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "orPickExample": "Or pick an example:",
+    "loadingChallenges": "Loading your challenges…",
+    "difficultyShort": "Difficulty {{value}}/10",
+    "howDidItGo": "How did it go?",
+    "reflectionLabel": "Reflection (optional)",
+    "removeChallenge": "Remove challenge",
+    "outcomeDone": "Did it",
+    "outcomePartial": "Partially",
+    "outcomeAvoided": "Avoided",
+    "doneRatio": "{{done}}/{{total}} done"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Logged",
+    "toastLogFailedTitle": "Could not log this. Your reset still counts, but we could not save it",
+    "howToSummary": "Cold slows your heart rate within seconds by triggering your body's dive reflex. Work through all three steps in order, or skip ahead with \"Next step\" when you're ready to move on.",
+    "howToSteps": [
+      "Splash or hold something cold against your face or wrist for the step's full time.",
+      "Use \"Next step\" to move on early, or let the timer run out. Either way advances you.",
+      "After the last step, notice your breath before tapping \"I'm done\"."
+    ]
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Could not save this. It still counts, but we could not record it",
+    "oneWordPlaceholder": "One word",
+    "howToSummary": "Putting a single word to a feeling settles the part of the brain that's driving it. Pick a word, sit with it for a short pause, then say how it feels.",
+    "howToSteps": [
+      "Tap one of the suggested words, or type your own.",
+      "Say the sentence to yourself and let the word be there without trying to fix it.",
+      "Wait out the short pause, or tap \"Skip the pause\" if you're ready sooner.",
+      "Tap \"I'm done\" to finish, or \"Name something else\" to try another word."
+    ]
+  },
+  "changeReadiness": {
+    "title": "Change Readiness Worksheet",
+    "description": "Assess where you are in the change process.",
+    "toastSavedTitle": "Worksheet saved",
+    "toastSaveFailedTitle": "Could not save",
+    "stages": {
+      "precontemplation": {
+        "name": "Pre-contemplation",
+        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+      },
+      "contemplation": {
+        "name": "Contemplation",
+        "description": "Aware change may be needed. but ambivalent or not yet committed."
+      },
+      "preparation": {
+        "name": "Preparation",
+        "description": "Getting ready. building motivation and planning first steps."
+      },
+      "action": {
+        "name": "Action",
+        "description": "Actively making changes. effort is high, support is critical."
+      },
+      "maintenance": {
+        "name": "Maintenance",
+        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+      }
+    },
+    "save": "Save",
+    "saved": "Worksheet saved!",
+    "history": "History",
+    "howToSummary": "Based on the Stages of Change model, this worksheet helps you figure out exactly where you are with a transition, so you can take the next realistic step instead of pushing toward one that is too far ahead.",
+    "howToSteps": [
+      "Describe the specific change or transition you are navigating.",
+      "Pick the stage that honestly matches where you are right now. Not where you wish you were.",
+      "Answer the reflection prompts for that stage.",
+      "Save it and revisit later to see how your stage has shifted over time."
+    ]
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "delete": "Delete",
+    "howItWorks": "How it works"
+  },
+  "burnoutDiagnostic": {
+    "title": "Burnout Diagnostic",
+    "description": "A 2-3 minute assessment to understand your current burnout risk.",
+    "introListLabel": "This assessment evaluates three burnout dimensions:",
+    "dimensions": {
+      "overload": {
+        "label": "Overload",
+        "desc": "Too much demand, too little capacity"
+      },
+      "underRecovery": {
+        "label": "Under-recovery",
+        "desc": "Insufficient rest and restoration"
+      },
+      "meaningErosion": {
+        "label": "Meaning erosion",
+        "desc": "Disconnection from purpose"
+      }
+    },
+    "historyMeaningShort": "Meaning",
+    "startAssessment": "Start Assessment",
+    "historyTitle": "Assessment History",
+    "noPreviousAssessments": "No previous assessments.",
+    "resultsTitle": "Your Results",
+    "overallRisk": "Overall burnout risk",
+    "recommendedNextSteps": "Recommended Next Steps",
+    "takeAgain": "Take Again",
+    "questionProgress": "Question {{current}} of {{total}}",
+    "saving": "Saving...",
+    "seeResults": "See Results",
+    "saveFailed": "Failed to save assessment",
+    "questions": {
+      "q1": {
+        "text": "I feel like I have too many responsibilities right now."
+      },
+      "q2": {
+        "text": "I struggle to complete tasks that used to feel manageable."
+      },
+      "q3": {
+        "text": "I feel overwhelmed by my to-do list."
+      },
+      "q4": {
+        "text": "I don't have enough time for rest or hobbies."
+      },
+      "q5": {
+        "text": "Even after sleeping, I still feel tired."
+      },
+      "q6": {
+        "text": "I can't remember the last time I felt truly relaxed."
+      },
+      "q7": {
+        "text": "My work feels meaningless or pointless."
+      },
+      "q8": {
+        "text": "I feel disconnected from why I started doing what I do."
+      },
+      "q9": {
+        "text": "I go through the motions without feeling engaged."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Not at all",
+      "rarely": "Rarely",
+      "sometimes": "Sometimes",
+      "often": "Often",
+      "always": "Always"
+    },
+    "riskLevels": {
+      "low": "Low Risk",
+      "moderate": "Moderate Risk",
+      "high": "High Risk",
+      "critical": "Critical",
+      "lowDesc": "Your answers suggest things are mostly manageable right now.",
+      "moderateDesc": "Some real strain is showing. Worth a few small changes before it builds further.",
+      "highDesc": "This is a lot to be carrying. The steps below are worth acting on, not just reading.",
+      "criticalDesc": "Your answers describe a level of strain that's hard to sustain. Please also consider talking to your therapist or another professional about this."
+    },
+    "recommendations": {
+      "overload": [
+        "Audit your commitments and identify 1-2 things to delegate or drop",
+        "Set hard boundaries on work hours this week",
+        "Practice saying \"not right now\" to new requests"
+      ],
+      "underRecovery": [
+        "Schedule 2 \"recovery blocks\" of at least 30 minutes this week",
+        "Improve sleep hygiene: same bedtime, no screens 1hr before",
+        "Add one enjoyable activity that isn't productive"
+      ],
+      "meaningErosion": [
+        "Reconnect with your original motivation.journal about why you started",
+        "Find one small way to add creativity or autonomy to your routine",
+        "Schedule time with people who energize you"
+      ],
+      "highScore": [
+        "Consider speaking with a mental health professional",
+        "This is a signal to make significant changes.don't push through alone"
+      ]
+    },
+    "howToSummary": "This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.",
+    "howToSteps": [
+      "Answer honestly based on how you have felt recently, not how you think you should feel.",
+      "Go through all nine questions. Each one feeds into one of the three dimensions below.",
+      "Review your results and the recommended next steps for your primary dimension.",
+      "Retake it periodically and check your history to see whether things are improving."
+    ],
+    "recommendationsBasedOn": "Based mainly on your {{dimension}} score. That's where these will help most.",
+    "recommendationsBalanced": "Your three areas are fairly balanced, so these cover a bit of everything."
+  },
+  "tippSkillTool": {
+    "title": "TIPP Skill. DBT Regulation",
+    "description": "TIPP targets your body's physiology to quickly reduce overwhelming emotions. Choose a technique.",
+    "techniques": {
+      "temperature": {
+        "label": "Temperature",
+        "tagline": "Cool your nervous system fast",
+        "steps": [
+          "Fill a bowl with cold water or hold an ice pack.",
+          "Take a deep breath and hold it (if comfortable).",
+          "Submerge your face in cold water for 30 seconds, OR hold the ice pack to your face/wrists.",
+          "Focus on the physical sensation. cold overrides emotional intensity.",
+          "Repeat 2–3 times as needed."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Intense Exercise",
+        "tagline": "Burn off emotional energy",
+        "steps": [
+          "Choose an intense movement: jumping jacks, running in place, push-ups, or climbing stairs fast.",
+          "Go as hard as you can for 20 minutes. or at least 5 minutes if 20 is not possible.",
+          "Focus on your breath and body, not the emotion.",
+          "After: slow down gradually, stretch, drink water.",
+          "Notice how your emotional intensity has shifted."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Paced Breathing",
+        "tagline": "Activate your calming system",
+        "steps": [
+          "Sit or lie in a comfortable position.",
+          "Inhale slowly through your nose for 4 counts.",
+          "Hold for 1 count.",
+          "Exhale slowly through your mouth for 6 counts.",
+          "The exhale must be longer than the inhale. this activates your parasympathetic system.",
+          "Repeat for at least 2 minutes."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Progressive Muscle Relaxation",
+        "tagline": "Release stored tension group by group",
+        "steps": [
+          "Start at your feet. tense them as tight as possible for 10 seconds.",
+          "Release suddenly and notice the relaxation. Breathe.",
+          "Move to your calves, then thighs, then abdomen.",
+          "Continue: hands → forearms → shoulders → face.",
+          "End by tensing your whole body at once, then releasing completely.",
+          "Rest in the relaxation for 1–2 minutes."
+        ]
+      }
+    },
+    "preRateTitle": "Before you start: Rate your distress",
+    "helpsMeasure": "This helps you measure whether the {{label}} technique worked for you.",
+    "scaleNone": "0. None",
+    "scaleUnbearable": "10. Unbearable",
+    "begin": "Begin {{label}}",
+    "pause": "Pause",
+    "start": "Start",
+    "nextStep": "Next step",
+    "doneRate": "Done. rate how you feel",
+    "postRateTitle": "After: How intense is your distress now?",
+    "saveFinish": "Save & finish",
+    "saving": "Saving…",
+    "sessionRecorded": "Session recorded",
+    "distressDropped": "Your distress dropped by {{points}} points. that's real regulation.",
+    "savedGeneric": "Saved. Consistent practice builds regulation capacity over time.",
+    "useAnotherTechnique": "Use another technique",
+    "toastSaved": "TIPP session saved",
+    "toastSaveFailed": "Could not save. try again",
+    "howToSummary": "TIPP uses your body's physiology to bring down overwhelming emotion fast. Pick one technique and follow it through.",
+    "howToSteps": [
+      "Choose the technique that fits what you have available right now.",
+      "Rate how intense the feeling is before you start.",
+      "Follow the steps for that technique.",
+      "Rate the intensity again afterward to see what shifted."
+    ]
+  },
+  "attachmentStylesGuide": {
+    "title": "Attachment Styles",
+    "description": "How you learned to connect in early life shapes your relationship patterns today. Awareness is the first step to change.",
+    "keyTakeawayLabel": "Key takeaway",
+    "keyTakeaway": "Attachment styles aren't fixed. With awareness and practice. often in therapy. you can develop \"earned secure\" attachment over time. Most people show a mix of styles depending on context.",
+    "styles": {
+      "secure": {
+        "name": "Secure",
+        "core": "Comfortable with closeness and independence",
+        "traits": [
+          "Trusts others and themselves",
+          "Communicates needs openly",
+          "Handles conflict constructively",
+          "Can be alone without anxiety"
+        ]
+      },
+      "anxious": {
+        "name": "Anxious",
+        "core": "Craves closeness but fears rejection",
+        "traits": [
+          "Needs frequent reassurance",
+          "Hyper-aware of partner's mood",
+          "Fear of abandonment",
+          "May become clingy under stress"
+        ]
+      },
+      "avoidant": {
+        "name": "Avoidant",
+        "core": "Values independence, uncomfortable with vulnerability",
+        "traits": [
+          "Withdraws when things get close",
+          "Difficulty expressing emotions",
+          "Values self-reliance highly",
+          "May seem distant or dismissive"
+        ]
+      },
+      "disorganised": {
+        "name": "Disorganised",
+        "core": "Wants closeness but fears it. push-pull dynamic",
+        "traits": [
+          "Unpredictable in relationships",
+          "Difficulty trusting others",
+          "May swing between anxious and avoidant",
+          "Often linked to early trauma"
+        ]
+      }
+    },
+    "howToSummary": "How you learned to connect early in life shapes your relationship patterns now. Tap each style to see its traits.",
+    "howToSteps": [
+      "Tap each attachment style to read its core pattern and traits.",
+      "Notice which style(s) sound most like you. Most people are a mix depending on the relationship.",
+      "Use this as a starting point for self-understanding, not a fixed label."
+    ]
+  },
+  "stressResponseExplainer": {
+    "title": "The Stress Response",
+    "description": "Your nervous system has four automatic responses to perceived threat. None are \"wrong\". they're survival strategies.",
+    "signsOf": "Signs of {{name}} response:",
+    "keyTakeawayLabel": "Key takeaway",
+    "keyTakeaway": "These responses are automatic. your body is trying to protect you. Learning to recognize which response you default to helps you choose a more intentional reaction.",
+    "tryTipp": "Try the TIPP Skill for regulation →",
+    "responses": {
+      "fight": {
+        "name": "Fight",
+        "description": "Confrontation, anger, aggression, feeling the need to control",
+        "signs": [
+          "Clenched jaw or fists",
+          "Raised voice",
+          "Urge to argue",
+          "Feeling \"fired up\""
+        ]
+      },
+      "flight": {
+        "name": "Flight",
+        "description": "Escape, avoidance, restlessness, urge to leave",
+        "signs": [
+          "Restless legs",
+          "Difficulty sitting still",
+          "Urge to run away",
+          "Avoiding situations"
+        ]
+      },
+      "freeze": {
+        "name": "Freeze",
+        "description": "Shutdown, numbness, dissociation, feeling stuck",
+        "signs": [
+          "Feeling \"blank\"",
+          "Unable to move or speak",
+          "Zoning out",
+          "Feeling detached"
+        ]
+      },
+      "fawn": {
+        "name": "Fawn",
+        "description": "People-pleasing, over-accommodating, suppressing own needs",
+        "signs": [
+          "Agreeing to avoid conflict",
+          "Difficulty saying no",
+          "Prioritizing others' feelings",
+          "Losing sense of self"
+        ]
+      }
+    },
+    "howToSummary": "Your nervous system has four automatic responses to perceived threat. Tap each one to see its signs and learn which one you default to.",
+    "howToSteps": [
+      "Tap each response to see its signs.",
+      "Notice which one feels most familiar to you under stress.",
+      "Try the suggested regulation technique when you notice that response happening."
+    ]
+  },
+  "windowOfToleranceExplainer": {
+    "title": "The Window of Tolerance",
+    "description": "Your nervous system has a \"window\" where you can cope with stress. Outside this window, you become dysregulated.",
+    "keyTakeawayLabel": "Key takeaway",
+    "keyTakeaway": "Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self care widen it. The goal isn't to never leave your window. it's to get back faster.",
+    "tryBreathing": "Try breathing & grounding exercises →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hyperarousal",
+        "position": "Above the window",
+        "description": "Too activated. fight/flight mode",
+        "signs": [
+          "Anxiety, panic, rage",
+          "Racing thoughts",
+          "Hypervigilance",
+          "Difficulty sleeping"
+        ],
+        "regulation": "Grounding, slow breathing, cold water (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Window of Tolerance",
+        "position": "Optimal zone",
+        "description": "Regulated. able to think, feel, and function",
+        "signs": [
+          "Can process emotions",
+          "Thinking clearly",
+          "Connected to body",
+          "Present in the moment"
+        ],
+        "regulation": "This is where you want to be. the goal of regulation skills"
+      },
+      "hypoarousal": {
+        "name": "Hypoarousal",
+        "position": "Below the window",
+        "description": "Shutdown. freeze/collapse mode",
+        "signs": [
+          "Numbness, flatness",
+          "Disconnection, dissociation",
+          "Feeling \"foggy\"",
+          "Lack of energy or motivation"
+        ],
+        "regulation": "Movement, sensory stimulation, temperature change"
+      }
+    },
+    "howToSummary": "Your nervous system has a zone where you can cope well with stress. Read each zone to recognize when you have left it and what helps you return.",
+    "howToSteps": [
+      "Read through all three zones to understand the full range.",
+      "Notice which zone you're in right now.",
+      "Try the suggested regulation technique for that zone to help you return to your window."
+    ]
+  },
+  "urgeSurfingTimer": {
+    "title": "Urge Surfing Timer",
+    "activeTitle": "Urge Surfing",
+    "description": "Urges peak and pass in 15–20 minutes. This tool guides you through surfing the wave rather than acting on it.",
+    "whatUrge": "What urge are you experiencing?",
+    "urgePlaceholder": "e.g. Urge to drink, urge to scroll, urge to isolate…",
+    "howIntenseNow": "How intense is it right now? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Barely noticeable",
+    "overwhelming": "10. Overwhelming",
+    "howItWorksLabel": "How urge surfing works:",
+    "howItWorksDesc": "You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.",
+    "startSurf": "Start 15-min urge surf",
+    "pause": "Pause",
+    "resume": "Resume",
+    "endEarly": "End early",
+    "postRateTitle": "After the wave. how intense is the urge now?",
+    "surfedFor": "You surfed for {{time}}. Rate your urge intensity now.",
+    "gone": "0. Gone",
+    "moveSlider": "Move the slider to rate how it feels now.",
+    "saveFinish": "Save & finish",
+    "saving": "Saving…",
+    "surfedTheWave": "You surfed the wave.",
+    "intensityDropped": "Urge intensity dropped {{points}} points. That's your nervous system proving it can ride it out.",
+    "stayedWithDiscomfort": "You stayed with the discomfort without acting on it. That is the practice.",
+    "startNewSession": "Start a new session",
+    "toastSaved": "Session saved. well done",
+    "toastSaveFailed": "Could not save",
+    "prompts": {
+      "p0": "The urge has started. Take a slow breath. You don't have to act on it.",
+      "p1": "Notice where you feel this in your body. Is it tension? Heat? Restlessness? Just observe.",
+      "p2": "Urges are like waves. they build, peak, and pass. You are the shore, not the wave.",
+      "p3": "Observe the urge without judging it. It is information, not a command.",
+      "p4": "You're past the halfway point. Many urges peak between 5–10 minutes. Notice if it's shifting.",
+      "p5": "You are not your urge. There is space between the feeling and the action. You are in that space."
+    },
+    "howToSteps": [
+      "Notice the urge without acting on it.",
+      "Watch it rise, peak, and pass like a wave.",
+      "Stay present. Most urges lose their peak intensity within about 15 minutes."
+    ]
+  },
+  "relapsePreventionPlan": {
+    "title": "Relapse Prevention Plan",
+    "description": "Identify your risks and build a plan to stay on track. Review this regularly with your therapist.",
+    "commitmentsLabel": "My commitments",
+    "commitmentsSubtitle": "What are you committing to? Write it in your own words.",
+    "commitmentsPlaceholder": "e.g., I commit to reaching out before things get worse...",
+    "saveButton": "Save prevention plan",
+    "toastSavedTitle": "Plan saved",
+    "toastSavedDesc": "Your relapse prevention plan has been updated.",
+    "sections": {
+      "triggers": {
+        "title": "My triggers",
+        "subtitle": "Situations, people, or feelings that could lead to a setback",
+        "placeholder": "e.g., Stress at work, being alone on weekends..."
+      },
+      "earlyWarningSignals": {
+        "title": "Early warning signs",
+        "subtitle": "How would you know you're starting to slip?",
+        "placeholder": "e.g., Skipping meals, isolating from friends..."
+      },
+      "copingStrategies": {
+        "title": "My coping strategies",
+        "subtitle": "What has helped you before? What will you do instead?",
+        "placeholder": "e.g., Call a friend, go for a walk, use breathing exercises..."
+      },
+      "supportContacts": {
+        "title": "My support network",
+        "subtitle": "People who can help when things get tough",
+        "placeholder": "e.g., My therapist, my best friend Sarah..."
+      }
+    },
+    "howToSummary": "Identify your risks before they turn into a setback, and have a plan ready for the moment you need it.",
+    "howToSteps": [
+      "List your triggers and early warning signs honestly, even the small ones.",
+      "Write coping strategies you can actually use in the moment, not just in theory.",
+      "Add people you can reach out to, and commit to doing it before things get worse.",
+      "Review this plan regularly with your therapist and update it as you learn more about yourself."
+    ]
+  },
+  "needFinder": {
+    "showMe": "Show me",
+    "basedOnWhatYouWrote": "Based on what you wrote. These stay here while you work through them.",
+    "openAgain": "Opened, start again",
+    "open": "Open"
+  },
+  "sit": {
+    "meta": {
+      "title": "Sit with this · Theralink",
+      "description": "A held space for moments that don't have words yet."
+    },
+    "back": "Back",
+    "mainLine1": "You don't have to do anything.",
+    "mainLine2": "I'm just here.",
+    "subtitle": "Stay as long as you need. There's no timer.",
+    "returnToDashboard": "When you're ready, return to the dashboard."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7-Day Stability Sprint",
+      "description": "Build your mental health foundation in 7 days"
+    },
+    "dashboard": "Dashboard",
+    "back": "Back",
+    "complete": {
+      "title": "Sprint Complete!",
+      "body": "You've completed your 7-Day Stability Sprint. These skills are now part of your toolkit.",
+      "viewGrowth": "View Your Growth"
+    },
+    "intro": {
+      "title": "7-Day Stability Sprint",
+      "body": "Build your mental health foundation in 7 days. Each day takes 3–5 minutes.",
+      "begin": "Begin Day 1"
+    },
+    "dayOf": "Day {{day}} of {{total}}",
+    "cooldown": {
+      "dayComplete": "Day {{day}} complete ✓",
+      "comeBackTomorrow": "Come back tomorrow for Day {{day}}. Each day unlocks 24 hours after completing the previous one.",
+      "backToDashboard": "Back to Dashboard"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint Complete!",
+      "sprintCompleteDesc": "You did it! Check your Growth page to see your progress.",
+      "dayCompleteTitle": "Day {{day}} complete!",
+      "dayCompleteDesc": "Come back tomorrow for Day {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "What's actually stressing you?",
+        "subtitle": "List your top 3 stressors and tag their intensity"
+      },
+      "2": {
+        "title": "Breathing control under pressure",
+        "subtitle": "Guided 4-7-8 breathing with timer"
+      },
+      "3": {
+        "title": "Catch the thought",
+        "subtitle": "Identify automatic negative thoughts"
+      },
+      "4": {
+        "title": "Reframe it",
+        "subtitle": "Build a balanced alternative thought"
+      },
+      "5": {
+        "title": "Trigger awareness",
+        "subtitle": "Map triggers to body sensations"
+      },
+      "6": {
+        "title": "Self-talk rewrite",
+        "subtitle": "Replace inner critic with compassion"
+      },
+      "7": {
+        "title": "Progress reflection",
+        "subtitle": "Review your week and celebrate"
+      }
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Your toolkit | Theralink",
+      "description": "Evidence-based exercises for difficult moments and skills you can practice again."
+    },
+    "backAriaLabel": "Back",
+    "heading": "Toolkit",
+    "intro": "Everything practical in one place. Describe what you're going through and we'll open the right one.",
+    "finder": {
+      "heading": "Tell us briefly what you're going through",
+      "placeholder": "One or two sentences is enough, e.g. racing thoughts before sleep, or dreading work tomorrow",
+      "emptyText": "Nothing matched those words yet. Try describing the feeling itself, like overwhelmed, angry or can't sleep.",
+      "openLabel": "Start"
+    },
+    "sectionsAriaLabel": "Toolkit sections",
+    "tabs": {
+      "exercises": "Exercises",
+      "skills": "Skills"
+    },
+    "exercisesHeading": "Exercises",
+    "exercisesIntro": "One-off exercises for a moment that is hard right now. You open one, do it, and feel the difference in a few minutes.",
+    "skillsHeading": "Skills",
+    "skillsIntro": "Things you practice more than once. They take repetition rather than a single go, and they get easier each time you come back.",
+    "mainAriaLabel": "Toolkit",
+    "skillMeta": "{{duration}} min · practice again"
+  },
+  "saveAsMoment": {
+    "button": "Turn into a Moment reflection",
+    "saved": "Saved as a Moment"
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "A short body-based sequence that signals safety to your nervous system: slow out-breaths, humming, looking around the room and a gentle neck stretch.",
+      "howTo": [
+        "Breathe in through your nose, then take a second small sip of air, then breathe out slowly through your mouth. Repeat three times.",
+        "Hum a low, steady note for one long out-breath. Feel the buzz in your chest and throat.",
+        "Slowly turn your head and let your eyes rest on five things around you. Notice that you are here, now.",
+        "Lace your fingers behind your head and look to one side with your eyes only for 30 seconds, then the other side."
+      ],
+      "fields": {
+        "before": {
+          "label": "How tense did your body feel before?",
+          "options": [
+            "Very tense",
+            "Somewhat tense",
+            "A little tense"
+          ]
+        },
+        "helped": {
+          "label": "Which part helped most?",
+          "options": [
+            "Slow out-breaths",
+            "Humming",
+            "Looking around",
+            "Neck stretch",
+            "Not sure yet"
+          ]
+        },
+        "after": {
+          "label": "How does your body feel now?",
+          "options": [
+            "Calmer",
+            "About the same",
+            "More tense"
+          ]
+        },
+        "note": {
+          "label": "Anything you noticed?",
+          "hint": "For example: my shoulders dropped, my jaw unclenched."
+        }
+      }
+    },
+    "taskDeescalator": {
+      "summary": "When a task feels too big to start, shrink it until the first step takes two minutes or less. Helpful for ADHD, low mood and overwhelm.",
+      "howTo": [
+        "Name the task you keep avoiding.",
+        "Notice what makes it feel hard to start.",
+        "Shrink it to a first step that takes two minutes or less.",
+        "Do just that step. Stopping after it still counts."
+      ],
+      "fields": {
+        "task": {
+          "label": "What task are you stuck on?"
+        },
+        "blocker": {
+          "label": "What makes it hard to start?",
+          "options": [
+            "Too big",
+            "Boring",
+            "Not sure where to begin",
+            "Worried it will go badly",
+            "Low energy"
+          ]
+        },
+        "step": {
+          "label": "What is a first step that takes two minutes or less?",
+          "hint": "For example: open the document, put the first dish in the sink, write one sentence."
+        },
+        "support": {
+          "label": "What would make starting easier?",
+          "options": [
+            "A timer",
+            "Music",
+            "Someone nearby",
+            "A reward after",
+            "Nothing extra"
+          ]
+        }
+      }
+    }
+  },
+  "toolkitTopics": {
+    "heading": "Browse by what you're going through",
+    "intro": "Pick a topic to see where to start and which exercises fit it.",
+    "startNow": "Start with the guided moment",
+    "alsoHelps": "Exercises that fit",
+    "topics": {
+      "anxiety": "Anxiety and stress",
+      "low": "Low mood",
+      "overthinking": "Overthinking",
+      "grounding": "Grounding after trauma",
+      "grief": "Grief and loss",
+      "sleep": "Sleep",
+      "burnout": "Work burnout"
+    }
+  }
+}

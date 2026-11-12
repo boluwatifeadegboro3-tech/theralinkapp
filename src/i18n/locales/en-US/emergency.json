@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "I've got you.",
+      "Let's slow this down together.",
+      "You're safe here."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "My thoughts won't stop",
+    "emotionally-overwhelmed": "I feel emotionally overwhelmed",
+    "panicky-body": "I feel panicky in my body",
+    "numb-detached": "I feel numb or detached",
+    "everything-wrong": "I'm not sure. everything feels wrong"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Let's slow your thoughts down.",
+      "regulation": "Right now, just notice where you are. Feel your hands. The air around you. Your thoughts are moving fast, but you don't have to follow them."
+    },
+    "emotionally-overwhelmed": {
+      "title": "It's okay to feel this much.",
+      "regulation": "You don't have to understand it all right now. You just have to let it be here. Breathe. This wave will crest and pass."
+    },
+    "panicky-body": {
+      "title": "Your body is speaking loudly.",
+      "regulation": "Press your feet into the ground. Push down. Feel the pressure. Now, one long exhale. Let your body know you're safe.",
+      "cue": "Exhale slowly now..."
+    },
+    "numb-detached": {
+      "title": "You're still here.",
+      "regulation": "Touch something near you. Notice the texture. The temperature. You're coming back. Slowly. There's no rush."
+    },
+    "everything-wrong": {
+      "title": "That's okay.",
+      "regulation": "When everything feels wrong, start here: one breath in, one breath out. That's enough for this moment.",
+      "cue": "Breathe with me..."
+    }
+  },
+  "orientation": {
+    "title": "What's happening right now?",
+    "subtitle": "You don't have to explain everything. Just pick what feels closest."
+  },
+  "deceleration": {
+    "breatheIn": "Breathe in...",
+    "holdBreath": "Hold...",
+    "breatheOut": "Let it go...",
+    "instruction": "Follow the breath. Nothing else matters right now."
+  },
+  "stabilization": {
+    "title": "You made it through.",
+    "message": "That took courage. Whatever you were feeling was real, and you stayed with it.",
+    "talkToThera": "Talk to Thera",
+    "returnToDashboard": "Return to Dashboard",
+    "practiceSkill": "Practice a Skill"
+  },
+  "calmNow.title": "How are you feeling?",
+  "calmNow.personalizedGuide": "Your Personalized Guide",
+  "calmNow.dailyLimit": "Daily Limit Reached",
+  "calmNow.remainingUses": "{{count}} use(s) remaining today",
+  "calmNow.tapFeeling": "Tap how you're feeling, or describe it below:",
+  "calmNow.orDescribe": "or describe it",
+  "calmNow.placeholder": "e.g., I can't stop worrying about tomorrow...",
+  "calmNow.getHelp": "Get Personalized Help",
+  "calmNow.findingTechnique": "Finding the right technique for you...",
+  "calmNow.tryDifferent": "Try Different",
+  "calmNow.startExercise": "Start Guided Exercise",
+  "calmNow.unableToProcess": "Unable to process your request. Please try again.",
+  "calmNow.panicking": "Panicking",
+  "calmNow.overwhelmed": "Overwhelmed",
+  "calmNow.anxious": "Anxious",
+  "calmNow.sad": "Sad",
+  "calmNow.angry": "Angry",
+  "calmNow.cantFocus": "Can't focus",
+  "cognitive.stuckOn": "What is your mind stuck on?",
+  "cognitive.oneSentence": "One sentence only. This helps release it.",
+  "cognitive.placeholder": "Work stress, a conversation, uncertainty about...",
+  "cognitive.charsLeft": "{{count}} characters left",
+  "cognitive.shareWithAI": "Share with AI",
+  "cognitive.skipStep": "Skip this step",
+  "cognitive.justForYou": "This is just for you. It helps your brain let go.",
+  "spiraling.button": "I'm Spiralling",
+  "dump.writeDown": "Write down what happened.",
+  "dump.getItOut": "Get it out of your head. Keep it private, or share it with Thera to talk through.",
+  "dump.contained": "Contained",
+  "dump.justStartTyping": "Just start typing...",
+  "dump.lockAway": "Lock it away",
+  "dump.shareWithThera": "Share with Thera",
+  "dump.nothingToSay": "Nothing to say",
+  "analysis.talkWithThera": "Talk with Thera",
+  "analysis.connectionIssues": "Connection issues. responses may be limited",
+  "analysis.feelingBetter": "I'm feeling better now",
+  "analysis.typePlaceholder": "Type a message...",
+  "situational.whatsHappening": "What's happening right now?",
+  "situational.helpsGuide": "This helps us guide you through the right steps.",
+  "situational.describePlaceholder": "Describe what's happening...",
+  "situational.back": "Back",
+  "situational.continue": "Continue",
+  "situational.describeOwn": "Describe your situation in your own words",
+  "tagExit.whatTriggered": "What triggered this?",
+  "tagExit.selectAny": "Select any that apply, or describe in your own words.",
+  "tagExit.describeTrigger": "Or describe what triggered this...",
+  "tagExit.continue": "Continue",
+  "spiralChat.okayForNow": "I'm okay for now",
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "You're not alone",
+    "message": "What you're feeling matters. Please talk to someone who can help. right now.",
+    "viewAllResources": "View all crisis resources",
+    "continueWithTools": "Continue with support tools",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Free, 24/7, confidential",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Text support, 24/7",
+        "display": "Text SHOUT to 85258"
+      },
+      "emergencyServices": {
+        "name": "Emergency Services",
+        "description": "Immediate danger",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Analyzing your situation...",
+    "hereIsWhatISee": "Here's what I see",
+    "talkToThera": "Talk it through now",
+    "continue": "Continue",
+    "fallbackAnalysis": "I can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself**. Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel**. Say it out loud: \"I'm feeling...\"\n3. **One small action**. Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Check in later?",
+    "description": "We can send you a gentle reminder in 2 hours to see how you're feeling.",
+    "yesRemindMe": "Yes, remind me",
+    "scheduling": "Scheduling...",
+    "skip": "Skip",
+    "confirmed": "We'll check in with you in 2 hours"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "This is a spiral.",
+    "youAreHere": "You are here."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Quick reflection",
+    "whatDidYouLearn": "What did you learn?",
+    "almostDone": "Almost done",
+    "whatHelpedMost": "What helped most?",
+    "learningOptions": {
+      "handle": "I can handle it",
+      "support": "I need support",
+      "rest": "I need rest",
+      "pass": "It will pass"
+    },
+    "helpfulOptions": {
+      "breathing": "Breathing",
+      "naming": "Naming it",
+      "reframing": "Reframing",
+      "action": "The action step",
+      "thera": "Talking to Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Breathe in",
+    "hold": "Hold",
+    "breatheOut": "Breathe out"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Stage {{current}}/{{total}}",
+    "ready": "Ready",
+    "next": "Next →",
+    "continue": "Continue"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Spiral Interruption"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Breathe in slowly...",
+      "hold": "Hold...",
+      "breatheOut": "Breathe out slowly...",
+      "safeHere": "You are safe. You are here."
+    },
+    "grounding": {
+      "see": "Look around. Name 5 things you can see.",
+      "touch": "Touch something near you. Notice 4 textures.",
+      "listen": "Listen. Notice 3 sounds around you.",
+      "smell": "Notice 2 things you can smell.",
+      "taste": "Notice 1 thing you can taste.",
+      "groundedPresent": "You are grounded. You are present."
+    },
+    "bodyScan": {
+      "feet": "Feel your feet on the ground.",
+      "legs": "Relax your legs. Let them be heavy.",
+      "belly": "Soften your belly. Release tension.",
+      "shoulders": "Drop your shoulders down.",
+      "jaw": "Unclench your jaw.",
+      "forehead": "Relax your forehead.",
+      "settling": "Your body is settling."
+    },
+    "exitCalmingExercise": "Exit calming exercise",
+    "safeHereTitle": "You're safe here",
+    "chooseWhatFeelsRight": "Choose what feels right for you now.",
+    "startBreathingAria": "Start Breathing Reset: 60 seconds of paced breathing",
+    "breathingResetTitle": "Breathing Reset",
+    "breathingResetDesc": "60 seconds of paced breathing",
+    "startGroundingAria": "Start 5-4-3-2-1 Grounding: sensory awareness exercise",
+    "groundingTitle": "5-4-3-2-1 Grounding",
+    "groundingDesc": "Sensory awareness exercise",
+    "startBodyScanAria": "Start Quick Body Scan: release tension in 45 seconds",
+    "bodyScanTitle": "Quick Body Scan",
+    "bodyScanDesc": "Release tension in 45 seconds",
+    "breathingHowToSummary": "A paced breathing pattern that slows your heart rate: breathe in, hold, breathe out, on repeat for three rounds.",
+    "breathingHowToSteps": [
+      "Follow the circle and the instruction on screen: breathe in, hold, then breathe out.",
+      "Repeat for three rounds. It keeps going on its own, no need to tap anything.",
+      "The exercise ends on its own after the last round."
+    ],
+    "groundingHowToSummary": "The 5-4-3-2-1 technique: notice something through each of your senses in turn to bring your attention back to the room.",
+    "groundingHowToSteps": [
+      "Follow each prompt as it appears. See, touch, listen, smell, then taste.",
+      "Just notice what's actually there; there's nothing to type or tap.",
+      "It moves to the next sense on its own after each prompt's short timer."
+    ],
+    "bodyScanHowToSummary": "A quick body scan: move your attention through each part of your body in turn, releasing tension as you go.",
+    "bodyScanHowToSteps": [
+      "Follow each prompt as it appears, moving from your feet up to your forehead.",
+      "Just notice and release tension where you're told to. Nothing to type or tap.",
+      "It moves on by itself after each short timer."
+    ],
+    "wantToTalkInstead": "Want to talk it through instead?",
+    "youDidIt": "You did it",
+    "takeAMoment": "Take a moment. You are here. You are okay.",
+    "tryAnotherExercise": "Try Another Exercise",
+    "feelingBetter": "I'm Feeling Better",
+    "stillStrugglingTalk": "Still struggling? Talk it through"
+  },
+  "analysis.fallbackOpening": "I hear you. It takes courage to share what's going on inside. Let's work through this together. what feels most overwhelming right now?",
+  "analysis.fallbackReply1": "That sounds really heavy. When you're ready, I'd like to hear more about that.",
+  "analysis.fallbackReply2": "I hear you. What part of that feels the hardest right now?",
+  "analysis.fallbackReply3": "Thank you for sharing that. What would feel most helpful. just being heard, or some ideas?",
+  "analysis.fallbackReply4": "That takes courage to say out loud. What's sitting with you the most right now?",
+  "situations": {
+    "panic": {
+      "label": "Panic attack"
+    },
+    "relationship": {
+      "label": "Relationship anxiety"
+    },
+    "work": {
+      "label": "Work stress"
+    },
+    "overthinking": {
+      "label": "Overthinking"
+    },
+    "shame": {
+      "label": "Shame"
+    },
+    "anger": {
+      "label": "Anger"
+    },
+    "loneliness": {
+      "label": "Loneliness / Isolation"
+    },
+    "grief": {
+      "label": "Grief / Loss"
+    },
+    "health": {
+      "label": "Health anxiety"
+    },
+    "financial": {
+      "label": "Financial stress"
+    },
+    "suicidal": {
+      "label": "Suicidal thoughts"
+    },
+    "custom": {
+      "label": "Something else..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Failure",
+    "rejection": "Rejection",
+    "control": "Control",
+    "uncertainty": "Uncertainty",
+    "shame": "Shame",
+    "other": "Other"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Walk",
+      "affirmation": "Fresh air is a great reset. Even 2 minutes can shift your perspective."
+    },
+    "water": {
+      "label": "Water",
+      "affirmation": "Hydrating is a small act of caring for yourself. You deserve that."
+    },
+    "pause": {
+      "label": "Pause",
+      "affirmation": "Giving yourself permission to pause takes real strength."
+    },
+    "message": {
+      "label": "Message Someone",
+      "affirmation": "Reaching out to someone is one of the bravest things you can do."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "The next 10 minutes.",
+    "whatCanYouDo": "What is one thing you can do right now?",
+    "defaultAffirmation": "That's a great choice. You've got this."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Grounding Protocol",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place both hands under cold water or hold something cold. Focus on the temperature against your skin."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Say to yourself: \"I am having a panic attack. It will pass. My body is safe.\""
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "5-4-3-2-1: Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Drink a glass of cold water slowly. Feel each sip."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You made it through. Your body is calming down. Schedule a check in for later."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Narrative Check",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place one hand on your chest. Breathe slowly. Feel your heartbeat settling."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What story is your mind telling you? Name it: \"The story I'm telling myself is...\""
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "What would a friend say about this situation? Is there another way to read what happened?"
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Write one sentence about what you actually know vs. what you're assuming."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You separated fact from fear. That takes courage. Check in with yourself later."
+        }
+      ]
+    },
+    "work": {
+      "name": "Boundary Reset",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Drop your shoulders away from your ears. Unclench your jaw. Relax your hands."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What specifically is overwhelming you? Name just one thing. not everything."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "What is in your control right now? What is not? Let go of what isn't."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Choose the smallest possible next step. Just one. Write it down or say it aloud."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You don't have to solve it all. One step is enough. Check in later."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Crisis Support",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "You are here. You are breathing. Place both feet flat on the floor and feel the ground."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What you're feeling is real and it matters. You don't have to face this alone."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "This moment of pain is not permanent. You have survived hard moments before."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Please reach out now. call Samaritans (116 123), text SHOUT to 85258, or call 999."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You matter. Reaching out is strength, not weakness."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Thought Defusion",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Close your eyes. Take three slow breaths. Feel the weight of your body in the chair."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Notice the thought loop. Label it: \"I'm having the thought that...\" Don't fight it."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Imagine placing each thought on a leaf floating down a stream. Watch them drift away."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Set a 10-minute timer. Give yourself permission to think about it later. not now."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You broke the loop. That's powerful. Check in with yourself in a couple of hours."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Self-Compassion",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Wrap your arms around yourself gently. This is called a \"self-hold.\" Breathe."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Whose voice is shaming you? Is it yours, or someone else's? Name it."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Would you say this to someone you love? Speak to yourself the way you'd speak to them."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Write one thing you did well today. however small. Own it."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Shame loses power when you name it. You just did something brave."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Somatic Release",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Tense every muscle in your body for 5 seconds. Then release completely. Repeat twice."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What's underneath the anger? Hurt? Fear? Frustration? Name what's really there."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Count backwards from 10. With each number, imagine the intensity dropping by 10%."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Move your body. walk, stretch, or shake your hands out. Release the energy physically."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You chose to pause instead of react. That's real strength. Check in later."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Connection Protocol",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place a hand on your heart. Feel its warmth. You are here, and you matter."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Say it: \"I feel lonely right now.\" Naming it takes away some of its power."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Loneliness is a feeling, not a fact. Think of one person who would be glad to hear from you."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Send a simple message to someone. even just \"Hey, thinking of you.\" Connection starts small."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You reached out. That takes courage. Check in with yourself later."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Grief Holding",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Let your body be still. Place both hands on your lap. There is no rush here."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What are you grieving right now? Name it gently. a person, a time, a version of yourself."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Grief is love with nowhere to go. It means something mattered deeply to you."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Do one gentle thing for yourself right now. a warm drink, a blanket, a moment of stillness."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You honored what you feel. That is enough for now. Be gentle with yourself today."
+        }
+      ]
+    },
+    "health": {
+      "name": "Body Trust",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place your feet flat on the ground. Feel the solidity beneath you. Your body is here, right now."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What symptom or fear is your mind fixating on? Name the worry, not the diagnosis."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Anxiety amplifies sensation. Ask: \"What do I actually know right now vs. what am I imagining?\""
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Write down one fact about your health that is true right now. Ground yourself in what is real."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You separated fear from fact. That clarity is powerful. Check in later."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Control Audit",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Unclench your hands. Drop your shoulders. Take three slow breaths. Money stress lives in the body too."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What exactly is the fear? Name the specific worry. not \"everything,\" just one thing."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "What is in your control today? What is not? Focus only on what you can influence right now."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Identify the smallest next step. check a balance, make one call, write one number down."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You faced it instead of avoiding it. That's real progress. One step at a time."
+        }
+      ]
+    },
+    "custom": {
+      "name": "General Support",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Pause. Place both feet on the floor. Take three deep breaths. in through the nose, out through the mouth."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What are you feeling right now? Try to name it in one word. There's no wrong answer."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "This feeling is temporary. What would you tell a close friend going through the same thing?"
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Choose one small thing you can do right now to care for yourself. move, drink water, step outside."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You paused and chose yourself. That matters. Check in with yourself in a couple of hours."
+        }
+      ]
+    }
+  }
+}

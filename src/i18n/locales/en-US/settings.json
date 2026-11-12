@@ -1,0 +1,583 @@
+{
+  "title": "Settings",
+  "save": "Save Changes",
+  "saving": "Saving...",
+  "saved": "Changes saved successfully",
+  "securitySettings": {
+    "title": "Security",
+    "description": "Manage your account security settings.",
+    "otherDevices": "Other devices",
+    "otherDevicesDescription": "Sign out of every session except this one",
+    "signingOut": "Signing out…",
+    "signOutOthers": "Sign out others",
+    "password": "Password",
+    "passwordDescription": "Change your account password",
+    "change": "Change",
+    "changePasswordTitle": "Change Password",
+    "changePasswordDescription": "Enter a new password for your account.",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password",
+    "showPasswordAria": "Show password",
+    "hidePasswordAria": "Hide password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm new password",
+    "cancel": "Cancel",
+    "updating": "Updating...",
+    "updatePassword": "Update Password",
+    "error": "Error",
+    "toastSignedOutOthersTitle": "Other devices signed out",
+    "toastSignedOutOthersDescription": "Every other session has been ended. This device stays signed in.",
+    "toastSignOutFailedDescription": "Could not sign out other devices. Please try again.",
+    "toastPasswordTooShortTitle": "Password too short",
+    "toastPasswordTooShortDescription": "Password must be at least 6 characters.",
+    "toastPasswordsDontMatchTitle": "Passwords don't match",
+    "toastPasswordsDontMatchDescription": "Please make sure both passwords match.",
+    "toastPasswordUpdatedTitle": "Password updated",
+    "toastPasswordUpdatedDescription": "Your password has been changed successfully.",
+    "toastUpdateFailedDescription": "Could not update password. Please try again."
+  },
+  "profile": {
+    "title": "Your Profile",
+    "description": "Manage your account and preferences.",
+    "email": "Email",
+    "nickname": "Nickname",
+    "nicknameLabel": "Nickname (optional)",
+    "nicknamePlaceholder": "How should we greet you?",
+    "memberSince": "Member since {{date}}",
+    "unknownDate": "Unknown",
+    "stats": {
+      "checkIns": "Check-ins",
+      "modules": "Modules",
+      "circles": "Circles"
+    }
+  },
+  "profilePage": {
+    "title": "Profile",
+    "description": "Your Theralink identity and progress.",
+    "focusAreas": "Focus Areas",
+    "focusAreasSelected": "{{count}} selected. Tap to update.",
+    "focusAreasEmpty": "Tell Theralink what you're carrying right now.",
+    "settingsLinkTitle": "Settings",
+    "settingsLinkDescription": "Preferences, notifications, privacy, security and more.",
+    "connectTherapist": "Connect to a therapist",
+    "theraTone": "How Thera speaks to you",
+    "founderView": "Founder view →",
+    "couldNotSaveNickname": "Could not save nickname",
+    "couldNotSaveLocation": "Could not save location",
+    "couldNotSave": "Could not save",
+    "invalidNickname": "Invalid nickname",
+    "invalidNicknameDescription": "Nickname can only contain letters, numbers, spaces, hyphens, and underscores.",
+    "settingsSaved": "Settings saved",
+    "settingsSavedDescription": "Your changes have been saved.",
+    "genericError": "Error",
+    "genericErrorDescription": "Something went wrong."
+  },
+  "subscription": {
+    "title": "Subscription",
+    "description": "Manage your Theralink subscription"
+  },
+  "goals": {
+    "title": "Goal Settings",
+    "description": "Update your focus areas and goals"
+  },
+  "location": {
+    "title": "Location & Timezone",
+    "country": "Country",
+    "timezone": "Timezone",
+    "cardTitle": "Location",
+    "cardDescription": "Used to show relevant crisis resources and session times.",
+    "countryPlaceholder": "Select your country",
+    "timezonePlaceholder": "Select your timezone",
+    "timezoneHint": "Peer circle session times will be displayed in your timezone."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Manage how and when you receive notifications",
+    "checkInReminder": "Daily check in reminder",
+    "checkInTime": "Reminder time",
+    "circleReminders": "Circle session reminders",
+    "weeklySummary": "Weekly progress summary",
+    "milestones": "Achievement notifications"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Notification settings · Theralink",
+    "pageDescription": "Manage your notification preferences.",
+    "heading": "Notification settings",
+    "subheading": "Control the reminders, nudges, and emails Theralink sends you.",
+    "couldNotSave": "Could not save"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Customize how Theralink looks",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "voice": "Voice",
+    "voiceDescription": "Choose a voice for read-aloud content"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Theme",
+    "themeCardDescription": "Light, dark, or follow your device setting.",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "voiceCardTitle": "Voice",
+    "voiceCardDescription": "Choose a voice for read-aloud content.",
+    "voiceSamplePhrase": "This is a sample of how I sound. I'm here to guide you through your wellness journey.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Warm, calm female voice",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Gentle male voice",
+    "loading": "Loading...",
+    "stop": "Stop",
+    "preview": "Preview",
+    "voiceDisclaimer": "AI voices powered by ElevenLabs. Falls back to browser voice if unavailable.",
+    "textSizeCardTitle": "Text size",
+    "textSizeCardDescription": "Make text throughout the app smaller or larger, independent of your browser zoom.",
+    "textSizeSmall": "Small",
+    "textSizeMedium": "Medium",
+    "textSizeLarge": "Large",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose your preferred language",
+    "current": "Current language",
+    "select": "Select language"
+  },
+  "tone": {
+    "title": "How Thera speaks to you",
+    "description": "Thera and your daily plans follow these. Change them any time.",
+    "saving": "Saving",
+    "saved": "Saved",
+    "nameLabel": "What should we call you?",
+    "namePlaceholder": "Your name, a nickname, anything",
+    "pronounsLabel": "Your pronouns",
+    "pronounsCustomPlaceholder": "Or type your own",
+    "preferNotToSay": "Prefer not to say",
+    "languagePrefsLabel": "Language preferences",
+    "languagePrefsHint": "Pick up to 2. Thera will always follow them. Leave blank if you have no preference.",
+    "options": {
+      "plain_language": {
+        "label": "Plain language",
+        "hint": "No clinical or therapy jargon."
+      },
+      "gender_neutral": {
+        "label": "Gender-neutral wording",
+        "hint": "Avoid gendered words entirely."
+      },
+      "no_toxic_positivity": {
+        "label": "Skip the cheerleading",
+        "hint": "No \"you've got this\" or forced brightness."
+      },
+      "direct": {
+        "label": "Be direct with me",
+        "hint": "Say the thing. Fewer soft openings."
+      },
+      "no_diagnosis_language": {
+        "label": "Avoid diagnosis words",
+        "hint": "Describe experiences, not labels."
+      },
+      "shorter_replies": {
+        "label": "Keep replies short",
+        "hint": "A few sentences, not paragraphs."
+      },
+      "tough_love": {
+        "label": "I'm okay with tough love",
+        "hint": "Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation."
+      }
+    },
+    "saveFailedTitle": "Save failed"
+  },
+  "circles": {
+    "title": "My Circles",
+    "description": "Manage your circle memberships"
+  },
+  "privacy": {
+    "title": "Privacy & Data",
+    "description": "Control your data and privacy settings"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Download my data",
+    "description": "Get a copy of everything you've saved in Theralink - check-ins, assessments, Today's Focus history, completed actions and tool entries - as a PDF.",
+    "downloadPdf": "Download as PDF",
+    "preparing": "Preparing...",
+    "exportReadyTitle": "Your data is ready",
+    "exportReadyDesc": "The download should start automatically.",
+    "exportFailedTitle": "Couldn't prepare your data",
+    "exportFailedDesc": "Something went wrong. Please try again.",
+    "pdf": {
+      "title": "Your Theralink Data",
+      "exported": "Exported: {{date}}",
+      "account": "Account: {{account}}",
+      "noRecords": "No records.",
+      "sections": {
+        "profile": "Profile",
+        "checkIns": "Check-ins",
+        "assessments": "Clinical Assessments",
+        "focusRecommendations": "Today's Focus History",
+        "actionCompletions": "Completed Actions",
+        "toolEntries": "Tool Entries"
+      }
+    }
+  },
+  "security": {
+    "title": "Security",
+    "description": "Password and account security",
+    "changePassword": "Change Password"
+  },
+  "moreFeatures": {
+    "title": "More Features",
+    "description": "Explore additional support options",
+    "findTherapist": "Find a Therapist",
+    "enterprisePortal": "Enterprise Portal"
+  },
+  "consoleAccess": {
+    "title": "Console Access",
+    "description": "You have professional access on this platform.",
+    "therapistPortal": "Therapist Portal",
+    "moderatorConsole": "Moderator Console",
+    "adminConsole": "Admin Console"
+  },
+  "dangerZone": {
+    "title": "Danger Zone",
+    "description": "Irreversible account actions",
+    "deleteAccount": "Delete Account",
+    "deleteWarning": "This action cannot be undone. All your data will be permanently deleted."
+  },
+  "aiConsentSettings": {
+    "intro": "You choose what Theralink's AI can do. These settings are enforced on our servers, not just in the app. Your content is never used to train AI models.",
+    "rows": {
+      "aiFeatures": {
+        "title": "AI support (Thera)",
+        "description": "Turn off to stop all AI features. Nothing you write is sent to an AI model while this is off."
+      },
+      "personalization": {
+        "title": "Personalized suggestions",
+        "description": "Lets Thera use your check-ins and reflections to shape Today's Focus and insights."
+      },
+      "memory": {
+        "title": "Remember things between sessions",
+        "description": "Saves short notes about what matters to you so you do not have to repeat yourself."
+      },
+      "therapistSharing": {
+        "title": "Share summaries with my therapist",
+        "description": "Only applies if you are connected to a therapist. Controls automatic session summaries and digests."
+      },
+      "toolkitSharing": {
+        "title": "Share my Toolkit & Moments activity with my therapist",
+        "description": "Only applies if you are connected to a therapist and have sharing turned on above. Off by default. New Toolkit exercises and Moments won't be included in session prep until you turn this on."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Report a bug",
+    "description": "Tell us what went wrong. Your report goes straight to the Theralink team.",
+    "placeholder": "What happened? Which screen? What did you expect?",
+    "emailLink": "Or email us with an attachment",
+    "sending": "Sending…",
+    "submit": "Send report",
+    "errors": {
+      "tooShort": "Please describe the issue in a bit more detail.",
+      "notSignedIn": "You must be signed in to report a bug."
+    },
+    "toasts": {
+      "sendFailed": "Could not send report. Please email info@theralinkapp.me instead.",
+      "sent": "Thanks. Your report was sent to the team."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Help & support",
+    "emailSupport": "Email support",
+    "emailSupportDesc": "info@theralinkapp.me. we reply within one business day",
+    "contactForm": "Contact form",
+    "contactFormDesc": "Send us a message with attachments."
+  },
+  "circleMemberships": {
+    "title": "My Circles",
+    "description": "Peer support circles you've joined.",
+    "loading": "Loading...",
+    "emptyState": "You haven't joined any peer circles yet.",
+    "browseCircles": "Browse Circles",
+    "browseMoreCircles": "Browse More Circles",
+    "waitlistBadge": "Waitlist",
+    "leaveCircleAria": "Leave {{title}}",
+    "leaveDialog": {
+      "title": "Leave Circle?",
+      "description": "Are you sure you want to leave \"{{title}}\"? You can always rejoin later, but you may be placed on the waitlist.",
+      "leaving": "Leaving...",
+      "confirm": "Leave Circle"
+    },
+    "toasts": {
+      "errorTitle": "Error",
+      "leaveFailed": "Could not leave the circle. Please try again.",
+      "leftTitle": "Left circle",
+      "leftDescription": "You have left \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Connect to a therapist",
+    "descriptionConnected": "You are connected. Everything you choose to share goes to them.",
+    "descriptionNotConnected": "Have an invite from your therapist? Add the link or code here.",
+    "connectedWithPrefix": "Connected with",
+    "defaultTherapistName": "your therapist",
+    "view": "View",
+    "findTherapist": "Or find a therapist"
+  },
+  "dangerZoneCard": {
+    "title": "Danger Zone",
+    "description": "Deleting your account will anonymize your data. Safety-related logs may be retained.",
+    "deleteAccount": "Delete Account",
+    "notAuthenticatedError": "Not authenticated",
+    "genericError": "Something went wrong.",
+    "dialog": {
+      "title": "Delete Account?",
+      "description": "This action cannot be undone. Your profile data will be anonymized, but safety-related logs may be retained for compliance.",
+      "deleting": "Deleting...",
+      "confirm": "Yes, Delete My Account"
+    },
+    "toasts": {
+      "deletedTitle": "Account deleted",
+      "deletedDescription": "Your account has been permanently deleted.",
+      "errorTitle": "Error"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Discoverability",
+    "sectionHeading": "Be findable by new clients",
+    "sectionDescription": "Theralink can list you on our public 'Find a therapist' page. You control whether to be listed. Changes go live instantly.",
+    "listMeLabel": "List me on Theralink's Find a therapist page",
+    "liveBadge": "Live",
+    "allFieldsRequired": "All fields are required to go live. Edits save and re-publish instantly.",
+    "displayNameLabel": "Public display name",
+    "photoLabel": "Photo",
+    "modalityLabel": "Modality",
+    "modalityPlaceholder": "e.g. Integrative",
+    "regionLabel": "Region or city (UK)",
+    "regionPlaceholder": "e.g. London, Manchester",
+    "bioLabel": "Public bio (2 sentences, 280 char max)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Languages spoken",
+    "accreditationBodyLabel": "Accreditation body",
+    "accreditationBodyPlaceholder": "e.g. BACP",
+    "accreditationNumberLabel": "Registration number",
+    "showAccreditationLabel": "Show my accreditation publicly",
+    "focusAreasLabel": "What I help with",
+    "focusAreasPlaceholder": "Add your own (e.g. Postnatal anxiety). Press Enter",
+    "sessionFormatLabel": "Session format",
+    "acceptingClientsLabel": "Currently accepting new clients",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "saveAndGoLive": "Save and go live",
+    "deleteProfileButton": "Delete my public profile",
+    "deleteProfileHint": "Removes you from Find a Therapist and clears your public listing details. Your account stays intact.",
+    "confirmDeleteProfile": "Delete your public profile?\n\nThis removes you from Find a Therapist and clears your public listing details (photo, bio, focus areas, etc.). Your account and private data are not affected. You can re-create your listing any time.",
+    "modalitySuggestions": [
+      "Integrative",
+      "CBT",
+      "Psychodynamic",
+      "Person-centerd",
+      "Humanistic",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "English",
+      "Spanish",
+      "French",
+      "German",
+      "Italian",
+      "Portuguese",
+      "Polish",
+      "Arabic",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Cantonese"
+    ],
+    "sessionFormats": {
+      "in_person": "In person",
+      "online": "Online",
+      "both": "Both"
+    },
+    "toasts": {
+      "updateFailedTitle": "Couldn't update your listing",
+      "notChangedTitle": "Your listing didn't change",
+      "notChangedDescription": "Please try again, or contact support at info@theralinkapp.me if it keeps happening.",
+      "liveTitle": "You're live on Find a therapist",
+      "liveAddDetails": "Add your details below so clients see a full profile.",
+      "removedTitle": "Removed from public page",
+      "removedDescription": "You will not appear on Find a therapist.",
+      "uploadFailedTitle": "Upload failed",
+      "allFieldsRequiredTitle": "All fields required",
+      "allFieldsRequiredDescription": "Please complete every field before going live.",
+      "bioTooLongTitle": "Bio too long",
+      "bioTooLongDescription": "Please keep your bio under 280 characters.",
+      "errorTitle": "Error",
+      "savedNotListedTitle": "Saved, but not listed",
+      "liveClientsDescription": "Clients can now discover and message you.",
+      "profileDeletedTitle": "Public profile deleted",
+      "profileDeletedDescription": "You are no longer listed on Find a Therapist.",
+      "savedTitle": "Changes saved",
+      "savedDescription": "Your public profile has been updated."
+    },
+    "saved": "Saved"
+  },
+  "notificationSettingsCard": {
+    "title": "Notifications",
+    "description": "Choose what updates you'd like to receive.",
+    "dailyQuote": {
+      "label": "A moment for today",
+      "description": "A short reflection and a gentle invite to check in, at the time you choose below"
+    },
+    "circleReminders": {
+      "label": "Circle Session Reminders",
+      "description": "Get notified before your peer circle sessions"
+    },
+    "weeklySummary": {
+      "label": "Weekly Progress Summary",
+      "description": "A weekly summary of your wellness journey, Sundays at the time you choose below"
+    },
+    "milestones": {
+      "label": "Milestone Achievements",
+      "description": "Celebrate when you reach new milestones"
+    },
+    "checkinReminder": {
+      "label": "Daily Check-in Reminder",
+      "description": "A gentle nudge to complete your daily check in, at the time you choose below"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "When should we reach you?",
+    "description": "Pick the exact time for your daily check-in reminder, daily moment, and weekly progress summary. A gentle nudge, on your schedule, not ours.",
+    "sendLabel": "Send my reminders at",
+    "helperText": "In your local time ({{timezone}}). Turn individual reminders on or off above.",
+    "toasts": {
+      "saveFailedTitle": "Could not save",
+      "saved": "Saved"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Clear Check-in History",
+    "clearHistoryDescription": "Permanently delete all your mood check ins",
+    "clearButton": "Clear",
+    "retentionNotice": "Some safety-related data may be retained in compliance with platform policies.",
+    "dialog": {
+      "title": "Clear Check-in History?",
+      "description": "This will permanently delete all your mood check ins. This action cannot be undone. Your trend data and insights will be reset.",
+      "clearing": "Clearing...",
+      "confirm": "Yes, Clear History"
+    },
+    "toasts": {
+      "clearedTitle": "Check-ins cleared",
+      "clearedDescription": "Your check in history has been deleted.",
+      "errorTitle": "Error",
+      "errorDescription": "Could not clear check ins. Please try again."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Reminders",
+    "unsupportedDescription": "This device or browser does not support notifications. You can still use Theralink normally. Nothing depends on reminders.",
+    "supportedDescription": "Gentle nudges on this device. You choose the time, and you can turn everything off in one switch.",
+    "master": {
+      "label": "Notifications",
+      "blockedDescription": "Blocked by your browser. Allow notifications for Theralink in your browser settings to turn these on.",
+      "enabledDescription": "Turn reminders on for this device."
+    },
+    "dailyReminder": {
+      "label": "Daily check-in reminder",
+      "description": "Only sent if you have not already checked in."
+    },
+    "reminderTime": {
+      "label": "Reminder time",
+      "description": "Sent in your local time."
+    },
+    "weeklyProgress": {
+      "label": "Weekly progress",
+      "description": "A Sunday morning look at how your week went."
+    },
+    "focusReminders": {
+      "label": "Focus reminders",
+      "description": "When the focus you chose reaches the end of its timeframe."
+    },
+    "toasts": {
+      "notEnabledTitle": "Notifications not enabled",
+      "blockedDescription": "Your browser is blocking notifications for Theralink. You can allow them in your browser settings.",
+      "genericFailDescription": "We could not turn notifications on just now.",
+      "onTitle": "Notifications on",
+      "onDescription": "We will only send what you choose below.",
+      "offTitle": "Notifications off"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Security health",
+    "descriptionAllClear": "Everything looks good. We'll let you know if anything needs attention.",
+    "descriptionIssues": "A few things you can fix in one tap to keep your account safe.",
+    "checking": "Checking your account…",
+    "allClear": "All clear",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Email not verified",
+        "detail": "Verify your email to recover your account if you ever lose access."
+      },
+      "resendLink": "Resend link",
+      "sending": "Sending…",
+      "twoStepOff": {
+        "title": "Two-step verification is off",
+        "detail": "Add a code from an authenticator app to every sign-in."
+      },
+      "turnOn": "Turn on",
+      "staleSignIn": {
+        "title": "Long time since you signed in",
+        "detail": "It's been over 30 days. Sign in again to refresh your session."
+      },
+      "reauthenticate": "Re-authenticate",
+      "changePassword": {
+        "title": "Update your password",
+        "detail": "A good habit every few months. Pick something long and unique."
+      },
+      "change": "Change"
+    },
+    "toasts": {
+      "verificationSentTitle": "Verification sent",
+      "verificationSentDescription": "Check {{email}} for the link.",
+      "resendFailedTitle": "Couldn't resend"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Product tour",
+    "therapistDescription": "A walkthrough of your console: clients, requests, sessions, notes, assignments and getting discovered.",
+    "clientDescription": "A walkthrough of Theralink: check-ins, Thera, your tools, guided tracks and progress.",
+    "cta": "Take the tour again"
+  },
+  "twoStepVerificationCard": {
+    "title": "Two-step verification",
+    "description": "Add an extra code from an authenticator app on every sign-in. Strongly recommended for therapist accounts.",
+    "checking": "Checking…",
+    "enabledLabel": "Enabled",
+    "turnOff": "Turn off",
+    "notEnabledLabel": "Not enabled",
+    "setUp": "Set up",
+    "confirmDisable": "Turn off two-step verification? This reduces your account security.",
+    "qrAlt": "Two-step verification QR code",
+    "manualCodeLabel": "Or enter this code manually:",
+    "codeLabel": "6-digit code",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Verify & enable",
+    "dialog": {
+      "title": "Set up two-step verification",
+      "description": "Scan the QR code with an authenticator app (1Password, Authy, Google Authenticator), then enter the 6-digit code it shows."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Already enabled",
+      "alreadyEnabledDescription": "Two-step verification is already on for this account.",
+      "enrollFailedTitle": "Could not start enrollment",
+      "enabledTitle": "Two-step verification enabled",
+      "enabledDescription": "You will be asked for a code on next sign-in.",
+      "verificationFailedTitle": "Verification failed",
+      "disableFailedTitle": "Could not disable",
+      "disabledTitle": "Two-step verification turned off"
+    }
+  }
+}
