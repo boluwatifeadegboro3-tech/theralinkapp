@@ -18,6 +18,7 @@ const namespaces = [
 // Map of code -> dynamic loader. Keep keys in sync with supportedLanguageCodes.
 const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
   'en-US': () => import('./resources/en-US'),
+  'pt-PT': () => import('./resources/pt-PT'),
   es: () => import('./resources/es'),
   fr: () => import('./resources/fr'),
   ar: () => import('./resources/ar'),
