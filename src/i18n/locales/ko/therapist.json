@@ -400,7 +400,7 @@
     "exporting": "내보내는 중…",
     "pdfExported": "PDF 내보냄",
     "pdfExportedDesc": "{{name}}님의 요약이 다운로드되었습니다.",
-    "exportFailed": "내보내기 실패",
+    "exportFailed": "요약을 내보낼 수 없습니다",
     "exportFailedDesc": "PDF를 생성할 수 없습니다.",
     "tabs": {
       "notes": "세션 노트",
@@ -445,7 +445,8 @@
     "videoCall": "화상 통화",
     "joinVideoRoom": "화상 회의실 참가",
     "availableTenMinBefore": "예정된 세션 10분 전부터 이용 가능",
-    "showMoreOptionsAriaLabel": "워크스페이스 옵션 더 보기"
+    "showMoreOptionsAriaLabel": "워크스페이스 옵션 더 보기",
+    "exportSummary": "요약 내보내기"
   },
   "availability": {
     "title": "주간 이용 가능 시간",

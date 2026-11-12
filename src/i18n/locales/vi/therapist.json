@@ -431,7 +431,7 @@
     "exporting": "Đang xuất…",
     "pdfExported": "Đã xuất PDF",
     "pdfExportedDesc": "Đã tải xuống bản tóm tắt cho {{name}}.",
-    "exportFailed": "Xuất thất bại",
+    "exportFailed": "Không thể xuất tóm tắt",
     "exportFailedDesc": "Không thể tạo PDF.",
     "tabs": {
       "notes": "Ghi chú buổi trị liệu",
@@ -476,7 +476,8 @@
     "videoCall": "Cuộc gọi video",
     "joinVideoRoom": "Tham gia phòng video",
     "availableTenMinBefore": "Khả dụng 10 phút trước buổi trị liệu đã lên lịch",
-    "showMoreOptionsAriaLabel": "Hiện thêm tùy chọn không gian làm việc"
+    "showMoreOptionsAriaLabel": "Hiện thêm tùy chọn không gian làm việc",
+    "exportSummary": "Xuất tóm tắt"
   },
   "availability": {
     "title": "Lịch rảnh hằng tuần",

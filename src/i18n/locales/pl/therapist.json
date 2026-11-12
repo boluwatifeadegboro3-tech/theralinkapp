@@ -431,7 +431,7 @@
     "exporting": "Eksportowanie…",
     "pdfExported": "PDF wyeksportowany",
     "pdfExportedDesc": "Pobrano podsumowanie dla {{name}}.",
-    "exportFailed": "Eksport nie powiódł się",
+    "exportFailed": "Nie udało się wyeksportować podsumowania",
     "exportFailedDesc": "Nie udało się wygenerować PDF.",
     "tabs": {
       "notes": "Notatki z sesji",
@@ -476,7 +476,8 @@
     "videoCall": "Rozmowa wideo",
     "joinVideoRoom": "Dołącz do pokoju wideo",
     "availableTenMinBefore": "Dostępne 10 minut przed zaplanowaną sesją",
-    "showMoreOptionsAriaLabel": "Pokaż więcej opcji przestrzeni roboczej"
+    "showMoreOptionsAriaLabel": "Pokaż więcej opcji przestrzeni roboczej",
+    "exportSummary": "Eksportuj podsumowanie"
   },
   "availability": {
     "title": "Dostępność tygodniowa",

@@ -397,10 +397,10 @@
     "noActiveClientsDesc": "La tua area di lavoro privata apparirà qui una volta che avrai clienti attivi.",
     "saving": "Salvataggio in corso…",
     "exportPDF": "Esporta PDF",
-    "exporting": "Esportazione in corso…",
+    "exporting": "Esportazione…",
     "pdfExported": "PDF esportato",
     "pdfExportedDesc": "Riassunto per {{name}} scaricato.",
-    "exportFailed": "Esportazione fallita",
+    "exportFailed": "Impossibile esportare il riepilogo",
     "exportFailedDesc": "Impossibile generare il PDF.",
     "tabs": {
       "notes": "Note Sessione",
@@ -445,7 +445,8 @@
     "videoCall": "Videochiamata",
     "joinVideoRoom": "Entra nella stanza video",
     "availableTenMinBefore": "Disponibile 10 minuti prima di una sessione programmata",
-    "showMoreOptionsAriaLabel": "Mostra altre opzioni dello spazio di lavoro"
+    "showMoreOptionsAriaLabel": "Mostra altre opzioni dello spazio di lavoro",
+    "exportSummary": "Esporta riepilogo"
   },
   "availability": {
     "title": "Disponibilità Settimanale",

@@ -397,10 +397,10 @@
     "noActiveClientsDesc": "Aktif danışanlarınız olduğunda özel çalışma alanınız burada görünecektir.",
     "saving": "Kaydediliyor…",
     "exportPDF": "PDF Dışa Aktar",
-    "exporting": "Dışa Aktarılıyor…",
+    "exporting": "Dışa aktarılıyor…",
     "pdfExported": "PDF dışa aktarıldı",
     "pdfExportedDesc": "{{name}} için özet indirildi.",
-    "exportFailed": "Dışa aktarma başarısız",
+    "exportFailed": "Özet dışa aktarılamadı",
     "exportFailedDesc": "PDF oluşturulamadı.",
     "tabs": {
       "notes": "Seans Notları",
@@ -445,7 +445,8 @@
     "videoCall": "Görüntülü görüşme",
     "joinVideoRoom": "Görüntülü görüşme odasına katıl",
     "availableTenMinBefore": "Planlanmış bir seanstan 10 dakika önce kullanılabilir",
-    "showMoreOptionsAriaLabel": "Daha fazla çalışma alanı seçeneği göster"
+    "showMoreOptionsAriaLabel": "Daha fazla çalışma alanı seçeneği göster",
+    "exportSummary": "Özeti dışa aktar"
   },
   "availability": {
     "title": "Haftalık Uygunluk",

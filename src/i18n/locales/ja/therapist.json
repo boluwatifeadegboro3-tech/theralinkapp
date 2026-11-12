@@ -400,7 +400,7 @@
     "exporting": "エクスポート中…",
     "pdfExported": "PDFがエクスポートされました",
     "pdfExportedDesc": "{{name}}の概要がダウンロードされました。",
-    "exportFailed": "エクスポートに失敗しました",
+    "exportFailed": "サマリーをエクスポートできませんでした",
     "exportFailedDesc": "PDFを生成できませんでした。",
     "tabs": {
       "notes": "セッションノート",
@@ -445,7 +445,8 @@
     "videoCall": "ビデオ通話",
     "joinVideoRoom": "ビデオルームに参加",
     "availableTenMinBefore": "予定されたセッションの10分前から利用可能",
-    "showMoreOptionsAriaLabel": "ワークスペースのその他のオプションを表示"
+    "showMoreOptionsAriaLabel": "ワークスペースのその他のオプションを表示",
+    "exportSummary": "サマリーをエクスポート"
   },
   "availability": {
     "title": " साप्ताहिकの空き状況",

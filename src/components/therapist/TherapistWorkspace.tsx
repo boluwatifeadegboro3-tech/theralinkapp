@@ -22,9 +22,10 @@ import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, CalendarPlus,
-   MessageCircle, ChevronRight, Brain, Flag
+   MessageCircle, ChevronRight, Brain, Flag, Download
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
 
 interface Goal {
@@ -98,6 +99,7 @@ export function TherapistWorkspace({
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const [flagConcernOpen, setFlagConcernOpen] = useState(false);
   const [flagConcernDraft, setFlagConcernDraft] = useState('');
+  const [exportingSummary, setExportingSummary] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -232,6 +234,40 @@ export function TherapistWorkspace({
     }
   };
 
+  const handleExportSummary = async () => {
+    const client = activeClients.find(c => c.client_user_id === selectedClientId);
+    if (!client || !user) return;
+    setExportingSummary(true);
+    try {
+      const { data, error } = await supabase
+        .from('therapist_session_notes')
+        .select('id, session_date, session_type, note_content, created_at')
+        .eq('therapist_id', user.id)
+        .eq('client_id', selectedClientId)
+        .order('session_date', { ascending: false });
+      if (error) throw error;
+
+      await exportWorkspacePDF({
+        clientName: client.profile.nickname || 'Client',
+        connectionDate: client.connected_at,
+        goals: workspace.goals,
+        milestones: workspace.milestones,
+        observations: workspace.observations,
+        sessionNotes: ((data as any[]) || []).map((n) => ({
+          id: n.id,
+          session_date: n.session_date,
+          created_at: n.created_at,
+          note_type: n.session_type,
+          content: n.note_content || '',
+        })),
+      });
+    } catch {
+      toast({ title: t('common.error'), description: t('workspace.exportFailed'), variant: 'destructive' });
+    } finally {
+      setExportingSummary(false);
+    }
+  };
+
   const updateRailOverflow = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
@@ -361,6 +397,15 @@ export function TherapistWorkspace({
             disabled={!selectedClientId}
           >
             <Flag className="h-3.5 w-3.5" /> {t('workspace.flagConcern')}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium"
+            onClick={handleExportSummary}
+            disabled={!selectedClientId || exportingSummary}
+          >
+            <Download className="h-3.5 w-3.5" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
           </Button>
       </div>
 

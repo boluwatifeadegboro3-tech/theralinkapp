@@ -612,7 +612,7 @@
     "exporting": "Mengekspor…",
     "pdfExported": "PDF diekspor",
     "pdfExportedDesc": "Ringkasan untuk {{name}} diunduh.",
-    "exportFailed": "Ekspor gagal",
+    "exportFailed": "Tidak dapat mengekspor ringkasan",
     "exportFailedDesc": "Tidak dapat menghasilkan PDF.",
     "tabs": {
       "notes": "Catatan Sesi",
@@ -657,7 +657,8 @@
     "videoCall": "Panggilan video",
     "joinVideoRoom": "Gabung ke ruang video",
     "availableTenMinBefore": "Tersedia 10 menit sebelum sesi terjadwal",
-    "showMoreOptionsAriaLabel": "Tampilkan opsi ruang kerja lainnya"
+    "showMoreOptionsAriaLabel": "Tampilkan opsi ruang kerja lainnya",
+    "exportSummary": "Ekspor ringkasan"
   },
   "availability": {
     "title": "Ketersediaan Mingguan",

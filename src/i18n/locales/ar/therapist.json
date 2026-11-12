@@ -334,13 +334,14 @@
     },
     "pdfExported": "تم تصدير ملف PDF",
     "pdfExportedDesc": "تم تنزيل الملخص الخاص بـ {{name}}.",
-    "exportFailed": "فشل التصدير",
+    "exportFailed": "تعذر تصدير الملخص",
     "exportFailedDesc": "تعذّر إنشاء ملف PDF.",
     "sessionPrep": "التحضير للجلسة",
     "videoCall": "مكالمة فيديو",
     "joinVideoRoom": "انضم إلى غرفة الفيديو",
     "availableTenMinBefore": "متاح قبل 10 دقائق من الجلسة المجدولة",
-    "showMoreOptionsAriaLabel": "إظهار المزيد من خيارات مساحة العمل"
+    "showMoreOptionsAriaLabel": "إظهار المزيد من خيارات مساحة العمل",
+    "exportSummary": "تصدير الملخص"
   },
   "availability": {
     "title": "التوفر الأسبوعي",

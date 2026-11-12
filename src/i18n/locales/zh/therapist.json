@@ -400,7 +400,7 @@
     "exporting": "正在导出…",
     "pdfExported": "PDF已导出",
     "pdfExportedDesc": "{{name}}的摘要已下载。",
-    "exportFailed": "导出失败",
+    "exportFailed": "无法导出摘要",
     "exportFailedDesc": "无法生成PDF。",
     "tabs": {
       "notes": "会话笔记",
@@ -445,7 +445,8 @@
     "videoCall": "视频通话",
     "joinVideoRoom": "加入视频会议室",
     "availableTenMinBefore": "预约疗程开始前10分钟可用",
-    "showMoreOptionsAriaLabel": "显示更多工作区选项"
+    "showMoreOptionsAriaLabel": "显示更多工作区选项",
+    "exportSummary": "导出摘要"
   },
   "availability": {
     "title": "每周可用时间",

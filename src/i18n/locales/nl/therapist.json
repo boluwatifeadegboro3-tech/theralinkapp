@@ -397,10 +397,10 @@
     "noActiveClientsDesc": "Uw privé werkruimte verschijnt hier zodra u actieve cliënten heeft.",
     "saving": "Opslaan…",
     "exportPDF": "PDF Exporteren",
-    "exporting": "Exporteren…",
+    "exporting": "Bezig met exporteren…",
     "pdfExported": "PDF geëxporteerd",
     "pdfExportedDesc": "Samenvatting voor {{name}} gedownload.",
-    "exportFailed": "Exporteren mislukt",
+    "exportFailed": "Kon samenvatting niet exporteren",
     "exportFailedDesc": "PDF kon niet worden gegenereerd.",
     "tabs": {
       "notes": "Sessie Notities",
@@ -445,7 +445,8 @@
     "videoCall": "Videogesprek",
     "joinVideoRoom": "Deelnemen aan de videoruimte",
     "availableTenMinBefore": "Beschikbaar 10 minuten voor een geplande sessie",
-    "showMoreOptionsAriaLabel": "Meer werkruimte-opties tonen"
+    "showMoreOptionsAriaLabel": "Meer werkruimte-opties tonen",
+    "exportSummary": "Samenvatting exporteren"
   },
   "availability": {
     "title": "Wekelijkse Beschikbaarheid",

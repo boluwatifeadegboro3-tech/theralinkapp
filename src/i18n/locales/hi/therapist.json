@@ -400,7 +400,7 @@
     "exporting": "निर्यात किया जा रहा है…",
     "pdfExported": "PDF निर्यात की गई",
     "pdfExportedDesc": "{{name}} के लिए सारांश डाउनलोड किया गया।",
-    "exportFailed": "निर्यात विफल रहा",
+    "exportFailed": "सारांश निर्यात नहीं किया जा सका",
     "exportFailedDesc": "PDF उत्पन्न नहीं हो सकी।",
     "tabs": {
       "notes": "सेशन नोट्स",
@@ -445,7 +445,8 @@
     "videoCall": "वीडियो कॉल",
     "joinVideoRoom": "वीडियो रूम में शामिल हों",
     "availableTenMinBefore": "निर्धारित सेशन से 10 मिनट पहले उपलब्ध",
-    "showMoreOptionsAriaLabel": "वर्कस्पेस के और विकल्प दिखाएं"
+    "showMoreOptionsAriaLabel": "वर्कस्पेस के और विकल्प दिखाएं",
+    "exportSummary": "सारांश निर्यात करें"
   },
   "availability": {
     "title": "साप्ताहिक उपलब्धता",

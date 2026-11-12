@@ -400,7 +400,7 @@
     "exporting": "Exportation…",
     "pdfExported": "PDF exporté",
     "pdfExportedDesc": "Résumé pour {{name}} téléchargé.",
-    "exportFailed": "Échec de l'export",
+    "exportFailed": "Impossible d'exporter le résumé",
     "exportFailedDesc": "Impossible de générer le PDF.",
     "tabs": {
       "notes": "Notes de Séance",
@@ -445,7 +445,8 @@
     "videoCall": "Appel vidéo",
     "joinVideoRoom": "Rejoindre la salle vidéo",
     "availableTenMinBefore": "Disponible 10 minutes avant une séance programmée",
-    "showMoreOptionsAriaLabel": "Afficher plus d'options d'espace de travail"
+    "showMoreOptionsAriaLabel": "Afficher plus d'options d'espace de travail",
+    "exportSummary": "Exporter le résumé"
   },
   "availability": {
     "title": "Disponibilité Hebdomadaire",

@@ -397,10 +397,10 @@
     "noActiveClientsDesc": "Ваше личное рабочее пространство появится здесь, как только у вас появятся активные клиенты.",
     "saving": "Сохранение…",
     "exportPDF": "Экспорт в PDF",
-    "exporting": "Экспорт…",
+    "exporting": "Экспортируется…",
     "pdfExported": "PDF экспортирован",
     "pdfExportedDesc": "Сводка для {{name}} загружена.",
-    "exportFailed": "Экспорт не удался",
+    "exportFailed": "Не удалось экспортировать сводку",
     "exportFailedDesc": "Не удалось сгенерировать PDF.",
     "tabs": {
       "notes": "Заметки о сессии",
@@ -445,7 +445,8 @@
     "videoCall": "Видеозвонок",
     "joinVideoRoom": "Присоединиться к видеокомнате",
     "availableTenMinBefore": "Доступно за 10 минут до запланированной сессии",
-    "showMoreOptionsAriaLabel": "Показать больше опций рабочего пространства"
+    "showMoreOptionsAriaLabel": "Показать больше опций рабочего пространства",
+    "exportSummary": "Экспортировать сводку"
   },
   "availability": {
     "title": "Еженедельная доступность",
