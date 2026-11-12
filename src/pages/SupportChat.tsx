@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Shield } from 'lucide-react';
+import { Shield, PenSquare, History } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SupportChatContainer } from '@/components/support';
+import type { SupportChatHandle } from '@/components/support/SupportChatContainer';
 import { RouteTransitionFallback } from '@/components/RouteTransitionFallback';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useAuth } from '@/lib/auth';
@@ -13,12 +14,14 @@ import { momentReturnRoute } from '@/lib/momentContinuity';
 import { ArrowLeft } from 'lucide-react';
 
 export default function SupportChat() {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation(['common', 'support']);
   usePageMeta(PAGE_META.supportChat);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const returnTo = momentReturnRoute(searchParams.get('returnTo'));
+  const chatRef = useRef<SupportChatHandle>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -48,19 +51,38 @@ export default function SupportChat() {
             </Button>
           ) : <SmartBackButton label={t('nav.back')} className="h-8" />}
 
-          
-          <Button variant="ghost" size="sm" asChild className="h-8 text-muted-foreground">
-            <Link to="/get-help">
-              <Shield className="w-4 h-4 mr-1" />
-              {t('nav.crisis')}
-            </Link>
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => chatRef.current?.newChat()}
+              className="h-8 px-2.5 gap-1.5 text-muted-foreground"
+            >
+              <PenSquare className="w-4 h-4" />
+              <span className="text-xs font-medium">{t('support:chatContainer.newChatLabel', 'New chat')}</span>
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setHistoryOpen(true)}
+              className="h-8 px-2.5 gap-1.5 text-muted-foreground"
+            >
+              <History className="w-4 h-4" />
+              <span className="text-xs font-medium">{t('support:chatContainer.historyLabel', 'History')}</span>
+            </Button>
+            <Button variant="ghost" size="sm" asChild className="h-8 text-muted-foreground">
+              <Link to="/get-help">
+                <Shield className="w-4 h-4 mr-1" />
+                {t('nav.crisis')}
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
 
       {/* Main chat area - fills remaining height */}
       <main className="flex-1 min-h-0 overflow-hidden">
-        <SupportChatContainer />
+        <SupportChatContainer ref={chatRef} historyOpen={historyOpen} onHistoryOpenChange={setHistoryOpen} />
       </main>
     </div>
   );

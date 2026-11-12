@@ -1,7 +1,7 @@
-import { useRef, useState, useLayoutEffect, useEffect } from 'react';
+import { useRef, useState, useLayoutEffect, useEffect, useCallback, forwardRef, useImperativeHandle } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { History, PenSquare, AlertTriangle, PhoneCall, Sprout, ArrowRight } from 'lucide-react';
+import { AlertTriangle, PhoneCall, Sprout, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import {
@@ -35,7 +35,17 @@ function containsCrisisKeyword(text: string): boolean {
   return CRISIS_KEYWORDS.some((kw) => lower.includes(kw));
 }
 
-export function SupportChatContainer() {
+export interface SupportChatHandle {
+  newChat: () => void;
+}
+
+interface SupportChatContainerProps {
+  historyOpen: boolean;
+  onHistoryOpenChange: (open: boolean) => void;
+}
+
+export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatContainerProps>(
+  function SupportChatContainer({ historyOpen, onHistoryOpenChange }, ref) {
   const { t } = useTranslation(['support', 'common']);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -60,7 +70,6 @@ export function SupportChatContainer() {
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const [historyOpen, setHistoryOpen] = useState(false);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
 
@@ -151,14 +160,14 @@ export function SupportChatContainer() {
 
   const handleSelectConversation = async (id: string) => {
     scrollModeRef.current = 'top';
-    setHistoryOpen(false);
+    onHistoryOpenChange(false);
     await loadConversation(id);
   };
 
-  const handleNewChat = () => {
+  const handleNewChat = useCallback(() => {
     startNewChat();
-    setHistoryOpen(false);
-  };
+    onHistoryOpenChange(false);
+  }, [startNewChat, onHistoryOpenChange]);
 
   const handleChipClick = (chip: string) => {
     // A chip Thera generated as a Toolkit deep link carries a trailing
@@ -204,6 +213,8 @@ export function SupportChatContainer() {
     void doSend(chip);
   };
 
+  useImperativeHandle(ref, () => ({ newChat: handleNewChat }), [handleNewChat]);
+
   const lastMessage = messages[messages.length - 1];
 
   return (
@@ -243,7 +254,7 @@ export function SupportChatContainer() {
       </Dialog>
 
       {/* Conversation history overlay. full-screen on mobile, side sheet on desktop */}
-      <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
+      <Sheet open={historyOpen} onOpenChange={onHistoryOpenChange}>
         <SheetContent
           side="left"
           className="w-full sm:max-w-md p-0 flex flex-col"
@@ -268,43 +279,6 @@ export function SupportChatContainer() {
 
       <div className="flex h-full min-h-0 bg-background overflow-hidden">
         <div className="flex-1 flex flex-col min-h-0">
-          {/* Header */}
-          <div className="flex items-start justify-between gap-3 w-full max-w-2xl mx-auto px-5 sm:px-8 pt-5 pb-3 shrink-0">
-            <div className="min-w-0">
-              <h1 className="font-display text-[22px] sm:text-[28px] leading-tight tracking-tight text-foreground">
-                {t('support:chatConcept.title', 'Chat with Thera')}
-              </h1>
-              <p className="mt-1.5 text-sm text-muted-foreground">
-                {t('support:chatConcept.subtitle', 'Your AI companion for support, reflection, and guidance.')}
-              </p>
-              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-sage-pale px-3 py-1 text-xs font-medium text-forest">
-                <span className="h-1.5 w-1.5 rounded-full bg-forest" aria-hidden="true" />
-                {t('support:chatConcept.availability', 'Always here for you')}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1 shrink-0">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleNewChat}
-                className="h-8 px-2.5 gap-1.5 text-muted-foreground hover:text-foreground"
-              >
-                <PenSquare className="w-4 h-4" />
-                <span className="text-xs font-medium">{t('support:chatContainer.newChatLabel', 'New chat')}</span>
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setHistoryOpen(true)}
-                className="h-8 px-2.5 gap-1.5 text-muted-foreground hover:text-foreground"
-              >
-                <History className="w-4 h-4" />
-                <span className="text-xs font-medium">{t('support:chatContainer.historyLabel', 'History')}</span>
-              </Button>
-            </div>
-          </div>
-
           <UsageLimitBanner />
 
           {/* Messages */}
@@ -332,12 +306,9 @@ export function SupportChatContainer() {
                     <p className="mt-2 leading-relaxed text-muted-foreground">
                       {t('support:chatConcept.introduction', "I'm here to listen, support, and help you explore whatever's on your mind.")}
                     </p>
-                    <p className="mt-3 font-semibold text-foreground">
-                      {t('support:chatConcept.feeling', 'How are you feeling today?')}
+                    <p className="mt-3 font-medium text-foreground">
+                      {displayGreeting}
                     </p>
-                    {greeting && !greetingLoading && (
-                      <p className="mt-3 text-sm text-muted-foreground">{displayGreeting}</p>
-                    )}
                   </div>
                 </div>
 
@@ -426,4 +397,5 @@ export function SupportChatContainer() {
       </div>
     </>
   );
-}
+  },
+);
