@@ -1,0 +1,583 @@
+{
+  "title": "সেটিংস",
+  "save": "পরিবর্তন সংরক্ষণ করুন",
+  "saving": "সংরক্ষণ করা হচ্ছে...",
+  "saved": "পরিবর্তন সফলভাবে সংরক্ষিত হয়েছে",
+  "securitySettings": {
+    "title": "সুরক্ষা",
+    "description": "আপনার অ্যাকাউন্টের সুরক্ষা সেটিংস পরিচালনা করুন।",
+    "otherDevices": "অন্য ডিভাইস",
+    "otherDevicesDescription": "এটি ছাড়া অন্য সব সেশন থেকে সাইন আউট করুন",
+    "signingOut": "সাইন আউট করা হচ্ছে…",
+    "signOutOthers": "অন্যদের সাইন আউট করুন",
+    "password": "পাসওয়ার্ড",
+    "passwordDescription": "আপনার অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন করুন",
+    "change": "পরিবর্তন করুন",
+    "changePasswordTitle": "পাসওয়ার্ড পরিবর্তন করুন",
+    "changePasswordDescription": "আপনার অ্যাকাউন্টের জন্য একটি নতুন পাসওয়ার্ড লিখুন।",
+    "newPassword": "নতুন পাসওয়ার্ড",
+    "newPasswordPlaceholder": "নতুন পাসওয়ার্ড লিখুন",
+    "showPasswordAria": "পাসওয়ার্ড দেখান",
+    "hidePasswordAria": "পাসওয়ার্ড লুকান",
+    "confirmPassword": "পাসওয়ার্ড নিশ্চিত করুন",
+    "confirmPasswordPlaceholder": "নতুন পাসওয়ার্ড নিশ্চিত করুন",
+    "cancel": "বাতিল করুন",
+    "updating": "আপডেট করা হচ্ছে...",
+    "updatePassword": "পাসওয়ার্ড আপডেট করুন",
+    "error": "ত্রুটি",
+    "toastSignedOutOthersTitle": "অন্য ডিভাইস সাইন আউট হয়েছে",
+    "toastSignedOutOthersDescription": "অন্য সব সেশন শেষ হয়েছে। এই ডিভাইস সাইন ইন থাকবে।",
+    "toastSignOutFailedDescription": "অন্য ডিভাইস সাইন আউট করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "toastPasswordTooShortTitle": "পাসওয়ার্ড অনেক ছোট",
+    "toastPasswordTooShortDescription": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+    "toastPasswordsDontMatchTitle": "পাসওয়ার্ড মিলছে না",
+    "toastPasswordsDontMatchDescription": "অনুগ্রহ করে নিশ্চিত করুন দুটি পাসওয়ার্ড মিলছে।",
+    "toastPasswordUpdatedTitle": "পাসওয়ার্ড আপডেট হয়েছে",
+    "toastPasswordUpdatedDescription": "আপনার পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে।",
+    "toastUpdateFailedDescription": "পাসওয়ার্ড আপডেট করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+  },
+  "profile": {
+    "title": "আপনার প্রোফাইল",
+    "description": "আপনার অ্যাকাউন্ট ও পছন্দসমূহ পরিচালনা করুন।",
+    "email": "ইমেইল",
+    "nickname": "ডাকনাম",
+    "nicknameLabel": "ডাকনাম (ঐচ্ছিক)",
+    "nicknamePlaceholder": "আমরা আপনাকে কীভাবে সম্বোধন করব?",
+    "memberSince": "{{date}} থেকে সদস্য",
+    "unknownDate": "অজানা",
+    "stats": {
+      "checkIns": "চেক-ইন",
+      "modules": "মডিউল",
+      "circles": "সার্কেল"
+    }
+  },
+  "profilePage": {
+    "title": "প্রোফাইল",
+    "description": "আপনার Theralink পরিচয় ও অগ্রগতি।",
+    "focusAreas": "ফোকাস এলাকা",
+    "focusAreasSelected": "{{count}}টি নির্বাচিত। আপডেট করতে ট্যাপ করুন।",
+    "focusAreasEmpty": "আপনি এখন কী বহন করছেন তা Theralink-কে বলুন।",
+    "settingsLinkTitle": "সেটিংস",
+    "settingsLinkDescription": "পছন্দ, নোটিফিকেশন, গোপনীয়তা, সুরক্ষা এবং আরও।",
+    "connectTherapist": "একজন থেরাপিস্টের সাথে সংযুক্ত হন",
+    "theraTone": "Thera আপনার সাথে কীভাবে কথা বলে",
+    "founderView": "প্রতিষ্ঠাতা দৃশ্য →",
+    "couldNotSaveNickname": "ডাকনাম সংরক্ষণ করা যায়নি",
+    "couldNotSaveLocation": "অবস্থান সংরক্ষণ করা যায়নি",
+    "couldNotSave": "সংরক্ষণ করা যায়নি",
+    "invalidNickname": "অবৈধ ডাকনাম",
+    "invalidNicknameDescription": "ডাকনামে শুধুমাত্র অক্ষর, সংখ্যা, স্পেস, হাইফেন ও আন্ডারস্কোর থাকতে পারে।",
+    "settingsSaved": "সেটিংস সংরক্ষিত হয়েছে",
+    "settingsSavedDescription": "আপনার পরিবর্তনগুলো সংরক্ষিত হয়েছে।",
+    "genericError": "ত্রুটি",
+    "genericErrorDescription": "কিছু ভুল হয়েছে।"
+  },
+  "subscription": {
+    "title": "সাবস্ক্রিপশন",
+    "description": "আপনার Theralink সাবস্ক্রিপশন পরিচালনা করুন"
+  },
+  "goals": {
+    "title": "লক্ষ্য সেটিংস",
+    "description": "আপনার ফোকাস এলাকা ও লক্ষ্য আপডেট করুন"
+  },
+  "location": {
+    "title": "অবস্থান ও টাইমজোন",
+    "country": "দেশ",
+    "timezone": "টাইমজোন",
+    "cardTitle": "অবস্থান",
+    "cardDescription": "প্রাসঙ্গিক সংকট সম্পদ ও সেশনের সময় দেখাতে ব্যবহৃত।",
+    "countryPlaceholder": "আপনার দেশ নির্বাচন করুন",
+    "timezonePlaceholder": "আপনার টাইমজোন নির্বাচন করুন",
+    "timezoneHint": "পিয়ার সার্কেল সেশনের সময় আপনার টাইমজোনে দেখানো হবে।"
+  },
+  "notifications": {
+    "title": "নোটিফিকেশন",
+    "description": "আপনি কীভাবে ও কখন নোটিফিকেশন পাবেন তা পরিচালনা করুন",
+    "checkInReminder": "দৈনিক চেক-ইন রিমাইন্ডার",
+    "checkInTime": "রিমাইন্ডারের সময়",
+    "circleReminders": "সার্কেল সেশন রিমাইন্ডার",
+    "weeklySummary": "সাপ্তাহিক অগ্রগতি সারাংশ",
+    "milestones": "অর্জন নোটিফিকেশন"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "নোটিফিকেশন সেটিংস · Theralink",
+    "pageDescription": "আপনার নোটিফিকেশন পছন্দ পরিচালনা করুন।",
+    "heading": "নোটিফিকেশন সেটিংস",
+    "subheading": "Theralink যে রিমাইন্ডার, নাজ ও ইমেইল পাঠায় তা নিয়ন্ত্রণ করুন।",
+    "couldNotSave": "সংরক্ষণ করা যায়নি"
+  },
+  "appearance": {
+    "title": "অ্যাপিয়ারেন্স",
+    "description": "Theralink কেমন দেখাবে তা কাস্টমাইজ করুন",
+    "theme": "থিম",
+    "themeLight": "লাইট",
+    "themeDark": "ডার্ক",
+    "themeSystem": "সিস্টেম",
+    "voice": "কণ্ঠস্বর",
+    "voiceDescription": "শোনানো কনটেন্টের জন্য একটি কণ্ঠস্বর বেছে নিন"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "থিম",
+    "themeCardDescription": "লাইট, ডার্ক, বা আপনার ডিভাইসের সেটিং অনুসরণ করুন।",
+    "themeLight": "লাইট",
+    "themeDark": "ডার্ক",
+    "themeSystem": "সিস্টেম",
+    "voiceCardTitle": "কণ্ঠস্বর",
+    "voiceCardDescription": "শোনানো কনটেন্টের জন্য একটি কণ্ঠস্বর বেছে নিন।",
+    "voiceSamplePhrase": "এটি আমার কণ্ঠের একটি নমুনা। আমি আপনার সুস্থতার যাত্রায় আপনাকে গাইড করতে এখানে আছি।",
+    "voiceLaura": "লরা",
+    "voiceLauraDescription": "উষ্ণ, শান্ত নারী কণ্ঠ",
+    "voiceBrian": "ব্রায়ান",
+    "voiceBrianDescription": "মৃদু পুরুষ কণ্ঠ",
+    "loading": "লোড হচ্ছে...",
+    "stop": "বন্ধ করুন",
+    "preview": "প্রিভিউ",
+    "voiceDisclaimer": "ElevenLabs দ্বারা পরিচালিত AI কণ্ঠস্বর। অনুপলব্ধ হলে ব্রাউজার কণ্ঠস্বরে ফিরে যায়।",
+    "textSizeCardTitle": "লেখার আকার",
+    "textSizeCardDescription": "আপনার ব্রাউজার জুম থেকে স্বাধীনভাবে অ্যাপ জুড়ে লেখা ছোট বা বড় করুন।",
+    "textSizeSmall": "ছোট",
+    "textSizeMedium": "মাঝারি",
+    "textSizeLarge": "বড়",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "ভাষা",
+    "description": "আপনার পছন্দের ভাষা বেছে নিন",
+    "current": "বর্তমান ভাষা",
+    "select": "ভাষা নির্বাচন করুন"
+  },
+  "tone": {
+    "title": "Thera আপনার সাথে কীভাবে কথা বলে",
+    "description": "Thera ও আপনার দৈনিক পরিকল্পনা এগুলো অনুসরণ করে। যেকোনো সময় এগুলো পরিবর্তন করুন।",
+    "saving": "সংরক্ষণ করা হচ্ছে",
+    "saved": "সংরক্ষিত",
+    "nameLabel": "আমরা আপনাকে কী বলে ডাকব?",
+    "namePlaceholder": "আপনার নাম, একটি ডাকনাম, কিছু",
+    "pronounsLabel": "আপনার সর্বনাম",
+    "pronounsCustomPlaceholder": "অথবা আপনার নিজের লিখুন",
+    "preferNotToSay": "বলতে চাই না",
+    "languagePrefsLabel": "ভাষা পছন্দ",
+    "languagePrefsHint": "২টি পর্যন্ত বেছে নিন। Thera সবসময় এগুলো অনুসরণ করবে। পছন্দ না থাকলে খালি রাখুন।",
+    "options": {
+      "plain_language": {
+        "label": "সহজ ভাষা",
+        "hint": "কোনো ক্লিনিক্যাল বা থেরাপি জার্গন নেই।"
+      },
+      "gender_neutral": {
+        "label": "লিঙ্গ-নিরপেক্ষ শব্দচয়ন",
+        "hint": "লিঙ্গভিত্তিক শব্দ সম্পূর্ণ এড়িয়ে চলুন।"
+      },
+      "no_toxic_positivity": {
+        "label": "চিয়ারলিডিং এড়িয়ে যান",
+        "hint": "কোনো \"আপনি পারবেন\" বা জোরপূর্বক উজ্জ্বলতা নয়।"
+      },
+      "direct": {
+        "label": "আমার সাথে সরাসরি থাকুন",
+        "hint": "বিষয়টি বলুন। কম নরম শুরু।"
+      },
+      "no_diagnosis_language": {
+        "label": "নির্ণয়ের শব্দ এড়িয়ে চলুন",
+        "hint": "লেবেল নয়, অভিজ্ঞতা বর্ণনা করুন।"
+      },
+      "shorter_replies": {
+        "label": "উত্তর সংক্ষিপ্ত রাখুন",
+        "hint": "অনুচ্ছেদ নয়, কয়েকটি বাক্য।"
+      },
+      "tough_love": {
+        "label": "আমি কঠোর পরামর্শে ঠিক আছি",
+        "hint": "একটি প্যাটার্ন তুলে ধরা আরামের চেয়ে বেশি সাহায্য করবে মনে করলে Thera স্পষ্টভাবে বলতে পারে। নিরাপত্তা সংক্রান্ত কথোপকথনের সময় কখনও না।"
+      }
+    },
+    "saveFailedTitle": "সংরক্ষণ ব্যর্থ হয়েছে"
+  },
+  "circles": {
+    "title": "আমার সার্কেল",
+    "description": "আপনার সার্কেল সদস্যপদ পরিচালনা করুন"
+  },
+  "privacy": {
+    "title": "গোপনীয়তা ও তথ্য",
+    "description": "আপনার তথ্য ও গোপনীয়তা সেটিংস নিয়ন্ত্রণ করুন"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "আমার তথ্য ডাউনলোড করুন",
+    "description": "আপনি Theralink-এ সংরক্ষণ করা সবকিছুর একটি কপি পান - চেক-ইন, অ্যাসেসমেন্ট, Today's Focus ইতিহাস, সম্পন্ন কার্যক্রম এবং টুল এন্ট্রি - একটি PDF হিসেবে।",
+    "downloadPdf": "PDF হিসেবে ডাউনলোড করুন",
+    "preparing": "প্রস্তুত করা হচ্ছে...",
+    "exportReadyTitle": "আপনার তথ্য প্রস্তুত",
+    "exportReadyDesc": "ডাউনলোড স্বয়ংক্রিয়ভাবে শুরু হওয়া উচিত।",
+    "exportFailedTitle": "আপনার তথ্য প্রস্তুত করা যায়নি",
+    "exportFailedDesc": "কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "pdf": {
+      "title": "আপনার Theralink তথ্য",
+      "exported": "এক্সপোর্ট করা হয়েছে: {{date}}",
+      "account": "অ্যাকাউন্ট: {{account}}",
+      "noRecords": "কোনো রেকর্ড নেই।",
+      "sections": {
+        "profile": "প্রোফাইল",
+        "checkIns": "চেক-ইন",
+        "assessments": "ক্লিনিক্যাল অ্যাসেসমেন্ট",
+        "focusRecommendations": "Today's Focus ইতিহাস",
+        "actionCompletions": "সম্পন্ন কার্যক্রম",
+        "toolEntries": "টুল এন্ট্রি"
+      }
+    }
+  },
+  "security": {
+    "title": "সুরক্ষা",
+    "description": "পাসওয়ার্ড ও অ্যাকাউন্ট সুরক্ষা",
+    "changePassword": "পাসওয়ার্ড পরিবর্তন করুন"
+  },
+  "moreFeatures": {
+    "title": "আরও ফিচার",
+    "description": "অতিরিক্ত সহায়তা বিকল্প অন্বেষণ করুন",
+    "findTherapist": "একজন থেরাপিস্ট খুঁজুন",
+    "enterprisePortal": "এন্টারপ্রাইজ পোর্টাল"
+  },
+  "consoleAccess": {
+    "title": "কনসোল অ্যাক্সেস",
+    "description": "এই প্ল্যাটফর্মে আপনার পেশাদার অ্যাক্সেস আছে।",
+    "therapistPortal": "থেরাপিস্ট পোর্টাল",
+    "moderatorConsole": "মডারেটর কনসোল",
+    "adminConsole": "অ্যাডমিন কনসোল"
+  },
+  "dangerZone": {
+    "title": "ঝুঁকিপূর্ণ এলাকা",
+    "description": "অপরিবর্তনীয় অ্যাকাউন্ট কার্যক্রম",
+    "deleteAccount": "অ্যাকাউন্ট মুছুন",
+    "deleteWarning": "এই কার্যক্রম অপরিবর্তনীয়। আপনার সব তথ্য স্থায়ীভাবে মুছে ফেলা হবে।"
+  },
+  "aiConsentSettings": {
+    "intro": "Theralink-এর AI কী করতে পারে তা আপনি বেছে নেন। এই সেটিংস আমাদের সার্ভারে প্রয়োগ করা হয়, শুধু অ্যাপে নয়। আপনার কনটেন্ট কখনও AI মডেল প্রশিক্ষণে ব্যবহৃত হয় না।",
+    "rows": {
+      "aiFeatures": {
+        "title": "AI সহায়তা (Thera)",
+        "description": "সব AI ফিচার বন্ধ করতে বন্ধ করুন। এটি বন্ধ থাকলে আপনার লেখা কিছুই AI মডেলে পাঠানো হয় না।"
+      },
+      "personalization": {
+        "title": "ব্যক্তিগতকৃত পরামর্শ",
+        "description": "Thera-কে Today's Focus ও অন্তর্দৃষ্টি গঠনে আপনার চেক-ইন ও প্রতিফলন ব্যবহার করতে দেয়।"
+      },
+      "memory": {
+        "title": "সেশনের মধ্যে বিষয় মনে রাখুন",
+        "description": "আপনার জন্য গুরুত্বপূর্ণ বিষয়ে সংক্ষিপ্ত নোট সংরক্ষণ করে যাতে আপনাকে পুনরাবৃত্তি করতে না হয়।"
+      },
+      "therapistSharing": {
+        "title": "আমার থেরাপিস্টের সাথে সারাংশ শেয়ার করুন",
+        "description": "শুধুমাত্র আপনি একজন থেরাপিস্টের সাথে সংযুক্ত থাকলে প্রযোজ্য। স্বয়ংক্রিয় সেশন সারাংশ ও ডাইজেস্ট নিয়ন্ত্রণ করে।"
+      },
+      "toolkitSharing": {
+        "title": "আমার থেরাপিস্টের সাথে আমার টুলকিট ও মোমেন্ট কার্যক্রম শেয়ার করুন",
+        "description": "শুধুমাত্র আপনি একজন থেরাপিস্টের সাথে সংযুক্ত থাকলে এবং উপরে শেয়ারিং চালু থাকলে প্রযোজ্য। ডিফল্টরূপে বন্ধ। আপনি এটি চালু না করা পর্যন্ত নতুন টুলকিট অনুশীলন ও মোমেন্ট সেশন প্রস্তুতিতে অন্তর্ভুক্ত হবে না।"
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "একটি বাগ রিপোর্ট করুন",
+    "description": "কী ভুল হয়েছে আমাদের বলুন। আপনার রিপোর্ট সরাসরি Theralink টিমে যায়।",
+    "placeholder": "কী ঘটেছে? কোন স্ক্রিন? আপনি কী প্রত্যাশা করেছিলেন?",
+    "emailLink": "অথবা একটি অ্যাটাচমেন্টসহ আমাদের ইমেইল করুন",
+    "sending": "পাঠানো হচ্ছে…",
+    "submit": "রিপোর্ট পাঠান",
+    "errors": {
+      "tooShort": "অনুগ্রহ করে সমস্যাটি আরও বিস্তারিতভাবে বর্ণনা করুন।",
+      "notSignedIn": "একটি বাগ রিপোর্ট করতে আপনাকে সাইন ইন থাকতে হবে।"
+    },
+    "toasts": {
+      "sendFailed": "রিপোর্ট পাঠানো যায়নি। অনুগ্রহ করে এর পরিবর্তে info@theralinkapp.me-এ ইমেইল করুন।",
+      "sent": "ধন্যবাদ। আপনার রিপোর্ট টিমে পাঠানো হয়েছে।"
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "সাহায্য ও সহায়তা",
+    "emailSupport": "ইমেইল সহায়তা",
+    "emailSupportDesc": "info@theralinkapp.me। আমরা এক কার্যদিবসের মধ্যে উত্তর দিই",
+    "contactForm": "যোগাযোগ ফর্ম",
+    "contactFormDesc": "অ্যাটাচমেন্টসহ আমাদের একটি বার্তা পাঠান।"
+  },
+  "circleMemberships": {
+    "title": "আমার সার্কেল",
+    "description": "আপনি যে পিয়ার সাপোর্ট সার্কেলে যুক্ত হয়েছেন।",
+    "loading": "লোড হচ্ছে...",
+    "emptyState": "আপনি এখনও কোনো পিয়ার সার্কেলে যুক্ত হননি।",
+    "browseCircles": "সার্কেল ব্রাউজ করুন",
+    "browseMoreCircles": "আরও সার্কেল ব্রাউজ করুন",
+    "waitlistBadge": "ওয়েটলিস্ট",
+    "leaveCircleAria": "{{title}} ছেড়ে যান",
+    "leaveDialog": {
+      "title": "সার্কেল ছাড়বেন?",
+      "description": "আপনি কি নিশ্চিত যে \"{{title}}\" ছাড়তে চান? আপনি সবসময় পরে আবার যুক্ত হতে পারেন, কিন্তু আপনাকে ওয়েটলিস্টে রাখা হতে পারে।",
+      "leaving": "ছেড়ে যাওয়া হচ্ছে...",
+      "confirm": "সার্কেল ছাড়ুন"
+    },
+    "toasts": {
+      "errorTitle": "ত্রুটি",
+      "leaveFailed": "সার্কেল ছাড়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      "leftTitle": "সার্কেল ছেড়েছেন",
+      "leftDescription": "আপনি \"{{title}}\" ছেড়ে দিয়েছেন"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "একজন থেরাপিস্টের সাথে সংযুক্ত হন",
+    "descriptionConnected": "আপনি সংযুক্ত আছেন। আপনি যা শেয়ার করতে বেছে নেন তা তাদের কাছে যায়।",
+    "descriptionNotConnected": "আপনার থেরাপিস্টের কাছ থেকে একটি আমন্ত্রণ আছে? এখানে লিঙ্ক বা কোড যুক্ত করুন।",
+    "connectedWithPrefix": "সংযুক্ত",
+    "defaultTherapistName": "আপনার থেরাপিস্ট",
+    "view": "দেখুন",
+    "findTherapist": "অথবা একজন থেরাপিস্ট খুঁজুন"
+  },
+  "dangerZoneCard": {
+    "title": "ঝুঁকিপূর্ণ এলাকা",
+    "description": "আপনার অ্যাকাউন্ট মুছে ফেললে আপনার তথ্য নাম-পরিচয়হীন করা হবে। নিরাপত্তা-সংক্রান্ত লগ সংরক্ষিত থাকতে পারে।",
+    "deleteAccount": "অ্যাকাউন্ট মুছুন",
+    "notAuthenticatedError": "প্রমাণীকৃত নয়",
+    "genericError": "কিছু ভুল হয়েছে।",
+    "dialog": {
+      "title": "অ্যাকাউন্ট মুছবেন?",
+      "description": "এই কার্যক্রম অপরিবর্তনীয়। আপনার প্রোফাইল তথ্য নাম-পরিচয়হীন করা হবে, কিন্তু নিরাপত্তা-সংক্রান্ত লগ সম্মতির জন্য সংরক্ষিত থাকতে পারে।",
+      "deleting": "মুছে ফেলা হচ্ছে...",
+      "confirm": "হ্যাঁ, আমার অ্যাকাউন্ট মুছুন"
+    },
+    "toasts": {
+      "deletedTitle": "অ্যাকাউন্ট মুছে ফেলা হয়েছে",
+      "deletedDescription": "আপনার অ্যাকাউন্ট স্থায়ীভাবে মুছে ফেলা হয়েছে।",
+      "errorTitle": "ত্রুটি"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "আবিষ্কারযোগ্যতা",
+    "sectionHeading": "নতুন ক্লায়েন্টদের কাছে খুঁজে পাওয়া যায়",
+    "sectionDescription": "Theralink আমাদের পাবলিক 'একজন থেরাপিস্ট খুঁজুন' পেজে আপনাকে তালিকাভুক্ত করতে পারে। আপনি নিয়ন্ত্রণ করেন তালিকাভুক্ত হবেন কিনা। পরিবর্তন তাৎক্ষণিকভাবে লাইভ হয়।",
+    "listMeLabel": "Theralink-এর একজন থেরাপিস্ট খুঁজুন পেজে আমাকে তালিকাভুক্ত করুন",
+    "liveBadge": "লাইভ",
+    "allFieldsRequired": "লাইভ হতে সব ক্ষেত্র প্রয়োজন। সম্পাদনা তাৎক্ষণিকভাবে সংরক্ষিত ও পুনঃপ্রকাশিত হয়।",
+    "displayNameLabel": "পাবলিক প্রদর্শন নাম",
+    "photoLabel": "ছবি",
+    "modalityLabel": "পদ্ধতি",
+    "modalityPlaceholder": "যেমন, ইন্টিগ্রেটিভ",
+    "regionLabel": "অঞ্চল বা শহর (UK)",
+    "regionPlaceholder": "যেমন, লন্ডন, ম্যানচেস্টার",
+    "bioLabel": "পাবলিক বায়ো (২ বাক্য, সর্বোচ্চ ২৮০ অক্ষর)",
+    "bioCounter": "{{count}}/২৮০",
+    "languagesLabel": "কথ্য ভাষা",
+    "accreditationBodyLabel": "স্বীকৃতিদানকারী সংস্থা",
+    "accreditationBodyPlaceholder": "যেমন, BACP",
+    "accreditationNumberLabel": "নিবন্ধন নম্বর",
+    "showAccreditationLabel": "আমার স্বীকৃতি পাবলিকভাবে দেখান",
+    "focusAreasLabel": "আমি যা নিয়ে সাহায্য করি",
+    "focusAreasPlaceholder": "আপনার নিজের যুক্ত করুন (যেমন, প্রসবোত্তর উদ্বেগ)। Enter চাপুন",
+    "sessionFormatLabel": "সেশনের ফরম্যাট",
+    "acceptingClientsLabel": "বর্তমানে নতুন ক্লায়েন্ট গ্রহণ করছি",
+    "saving": "সংরক্ষণ করা হচ্ছে…",
+    "saveChanges": "পরিবর্তন সংরক্ষণ করুন",
+    "saveAndGoLive": "সংরক্ষণ করুন ও লাইভ হন",
+    "deleteProfileButton": "আমার পাবলিক প্রোফাইল মুছুন",
+    "deleteProfileHint": "আপনাকে Find a Therapist থেকে অপসারণ করে এবং আপনার পাবলিক তালিকার বিবরণ মুছে ফেলে। আপনার অ্যাকাউন্ট অক্ষত থাকে।",
+    "confirmDeleteProfile": "আপনার পাবলিক প্রোফাইল মুছবেন?\n\nএটি আপনাকে Find a Therapist থেকে অপসারণ করে এবং আপনার পাবলিক তালিকার বিবরণ (ছবি, বায়ো, ফোকাস এলাকা, ইত্যাদি) মুছে ফেলে। আপনার অ্যাকাউন্ট ও ব্যক্তিগত তথ্য প্রভাবিত হয় না। আপনি যেকোনো সময় আপনার তালিকা পুনরায় তৈরি করতে পারেন।",
+    "modalitySuggestions": [
+      "ইন্টিগ্রেটিভ",
+      "CBT",
+      "সাইকোডাইনামিক",
+      "ব্যক্তি-কেন্দ্রিক",
+      "হিউম্যানিস্টিক",
+      "EMDR",
+      "স্কিমা"
+    ],
+    "languageOptions": [
+      "ইংরেজি",
+      "স্প্যানিশ",
+      "ফরাসি",
+      "জার্মান",
+      "ইতালিয়ান",
+      "পর্তুগিজ",
+      "পোলিশ",
+      "আরবি",
+      "উর্দু",
+      "হিন্দি",
+      "ম্যান্ডারিন",
+      "ক্যান্টনিজ"
+    ],
+    "sessionFormats": {
+      "in_person": "ব্যক্তিগতভাবে",
+      "online": "অনলাইন",
+      "both": "দুটোই"
+    },
+    "toasts": {
+      "updateFailedTitle": "আপনার তালিকা আপডেট করা যায়নি",
+      "notChangedTitle": "আপনার তালিকা পরিবর্তিত হয়নি",
+      "notChangedDescription": "অনুগ্রহ করে আবার চেষ্টা করুন, বা এটি চলতে থাকলে info@theralinkapp.me-এ সহায়তার সাথে যোগাযোগ করুন।",
+      "liveTitle": "আপনি Find a therapist-এ লাইভ",
+      "liveAddDetails": "ক্লায়েন্টরা একটি সম্পূর্ণ প্রোফাইল দেখতে নিচে আপনার বিবরণ যুক্ত করুন।",
+      "removedTitle": "পাবলিক পেজ থেকে অপসারিত",
+      "removedDescription": "আপনি Find a therapist-এ দেখা যাবেন না।",
+      "uploadFailedTitle": "আপলোড ব্যর্থ হয়েছে",
+      "allFieldsRequiredTitle": "সব ক্ষেত্র প্রয়োজন",
+      "allFieldsRequiredDescription": "লাইভ হওয়ার আগে অনুগ্রহ করে প্রতিটি ক্ষেত্র সম্পন্ন করুন।",
+      "bioTooLongTitle": "বায়ো অনেক দীর্ঘ",
+      "bioTooLongDescription": "অনুগ্রহ করে আপনার বায়ো ২৮০ অক্ষরের নিচে রাখুন।",
+      "errorTitle": "ত্রুটি",
+      "savedNotListedTitle": "সংরক্ষিত, কিন্তু তালিকাভুক্ত নয়",
+      "liveClientsDescription": "ক্লায়েন্টরা এখন আপনাকে আবিষ্কার করতে ও বার্তা পাঠাতে পারে।",
+      "profileDeletedTitle": "পাবলিক প্রোফাইল মুছে ফেলা হয়েছে",
+      "profileDeletedDescription": "আপনি আর Find a Therapist-এ তালিকাভুক্ত নন।",
+      "savedTitle": "পরিবর্তন সংরক্ষিত হয়েছে",
+      "savedDescription": "আপনার পাবলিক প্রোফাইল আপডেট হয়েছে।"
+    },
+    "saved": "সংরক্ষিত"
+  },
+  "notificationSettingsCard": {
+    "title": "নোটিফিকেশন",
+    "description": "আপনি কী আপডেট পেতে চান তা বেছে নিন।",
+    "dailyQuote": {
+      "label": "আজকের জন্য একটি মুহূর্ত",
+      "description": "একটি সংক্ষিপ্ত প্রতিফলন ও চেক-ইন করার একটি মৃদু আমন্ত্রণ, নিচে আপনার বেছে নেওয়া সময়ে"
+    },
+    "circleReminders": {
+      "label": "সার্কেল সেশন রিমাইন্ডার",
+      "description": "আপনার পিয়ার সার্কেল সেশনের আগে নোটিফিকেশন পান"
+    },
+    "weeklySummary": {
+      "label": "সাপ্তাহিক অগ্রগতি সারাংশ",
+      "description": "আপনার সুস্থতার যাত্রার একটি সাপ্তাহিক সারাংশ, রবিবার নিচে আপনার বেছে নেওয়া সময়ে"
+    },
+    "milestones": {
+      "label": "মাইলফলক অর্জন",
+      "description": "আপনি নতুন মাইলফলকে পৌঁছালে উদযাপন করুন"
+    },
+    "checkinReminder": {
+      "label": "দৈনিক চেক-ইন রিমাইন্ডার",
+      "description": "নিচে আপনার বেছে নেওয়া সময়ে আপনার দৈনিক চেক-ইন সম্পন্ন করার একটি মৃদু অনুস্মারক"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "আমরা কখন আপনার কাছে পৌঁছাব?",
+    "description": "আপনার দৈনিক চেক-ইন রিমাইন্ডার, দৈনিক মুহূর্ত, এবং সাপ্তাহিক অগ্রগতি সারাংশের জন্য সঠিক সময় বেছে নিন। একটি মৃদু অনুস্মারক, আপনার সময়সূচিতে, আমাদের নয়।",
+    "sendLabel": "আমার রিমাইন্ডার পাঠান",
+    "helperText": "আপনার স্থানীয় সময়ে ({{timezone}})। উপরে পৃথক রিমাইন্ডার চালু বা বন্ধ করুন।",
+    "toasts": {
+      "saveFailedTitle": "সংরক্ষণ করা যায়নি",
+      "saved": "সংরক্ষিত"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "চেক-ইন ইতিহাস মুছুন",
+    "clearHistoryDescription": "আপনার সব মুড চেক-ইন স্থায়ীভাবে মুছুন",
+    "clearButton": "মুছুন",
+    "retentionNotice": "প্ল্যাটফর্ম নীতি অনুসারে কিছু নিরাপত্তা-সংক্রান্ত তথ্য সংরক্ষিত থাকতে পারে।",
+    "dialog": {
+      "title": "চেক-ইন ইতিহাস মুছবেন?",
+      "description": "এটি আপনার সব মুড চেক-ইন স্থায়ীভাবে মুছে ফেলবে। এই কার্যক্রম অপরিবর্তনীয়। আপনার প্রবণতার তথ্য ও অন্তর্দৃষ্টি রিসেট হবে।",
+      "clearing": "মুছে ফেলা হচ্ছে...",
+      "confirm": "হ্যাঁ, ইতিহাস মুছুন"
+    },
+    "toasts": {
+      "clearedTitle": "চেক-ইন মুছে ফেলা হয়েছে",
+      "clearedDescription": "আপনার চেক-ইন ইতিহাস মুছে ফেলা হয়েছে।",
+      "errorTitle": "ত্রুটি",
+      "errorDescription": "চেক-ইন মুছা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+    }
+  },
+  "pushNotificationCard": {
+    "title": "রিমাইন্ডার",
+    "unsupportedDescription": "এই ডিভাইস বা ব্রাউজার নোটিফিকেশন সমর্থন করে না। আপনি এখনও স্বাভাবিকভাবে Theralink ব্যবহার করতে পারেন। কিছুই রিমাইন্ডারের উপর নির্ভর করে না।",
+    "supportedDescription": "এই ডিভাইসে মৃদু অনুস্মারক। আপনি সময় বেছে নেন, এবং এক সুইচে সবকিছু বন্ধ করতে পারেন।",
+    "master": {
+      "label": "নোটিফিকেশন",
+      "blockedDescription": "আপনার ব্রাউজার দ্বারা ব্লক করা হয়েছে। এগুলো চালু করতে আপনার ব্রাউজার সেটিংসে Theralink-এর জন্য নোটিফিকেশন অনুমতি দিন।",
+      "enabledDescription": "এই ডিভাইসের জন্য রিমাইন্ডার চালু করুন।"
+    },
+    "dailyReminder": {
+      "label": "দৈনিক চেক-ইন রিমাইন্ডার",
+      "description": "শুধুমাত্র আপনি এখনও চেক-ইন না করলে পাঠানো হয়।"
+    },
+    "reminderTime": {
+      "label": "রিমাইন্ডারের সময়",
+      "description": "আপনার স্থানীয় সময়ে পাঠানো হয়।"
+    },
+    "weeklyProgress": {
+      "label": "সাপ্তাহিক অগ্রগতি",
+      "description": "আপনার সপ্তাহ কেমন গেছে তার একটি রবিবার সকালের দৃষ্টিভঙ্গি।"
+    },
+    "focusReminders": {
+      "label": "ফোকাস রিমাইন্ডার",
+      "description": "আপনার বেছে নেওয়া ফোকাস তার সময়সীমার শেষে পৌঁছালে।"
+    },
+    "toasts": {
+      "notEnabledTitle": "নোটিফিকেশন চালু নয়",
+      "blockedDescription": "আপনার ব্রাউজার Theralink-এর জন্য নোটিফিকেশন ব্লক করছে। আপনি আপনার ব্রাউজার সেটিংসে এগুলো অনুমতি দিতে পারেন।",
+      "genericFailDescription": "আমরা এখন নোটিফিকেশন চালু করতে পারিনি।",
+      "onTitle": "নোটিফিকেশন চালু",
+      "onDescription": "আমরা শুধুমাত্র নিচে আপনার বেছে নেওয়া বিষয়গুলো পাঠাব।",
+      "offTitle": "নোটিফিকেশন বন্ধ"
+    }
+  },
+  "securityHealthCard": {
+    "title": "সুরক্ষা স্বাস্থ্য",
+    "descriptionAllClear": "সবকিছু ঠিক দেখাচ্ছে। কিছুর প্রয়োজন হলে আমরা আপনাকে জানাব।",
+    "descriptionIssues": "আপনার অ্যাকাউন্ট নিরাপদ রাখতে এক ট্যাপে ঠিক করতে পারেন এমন কিছু বিষয়।",
+    "checking": "আপনার অ্যাকাউন্ট চেক করা হচ্ছে…",
+    "allClear": "সব ঠিক আছে",
+    "checks": {
+      "emailNotVerified": {
+        "title": "ইমেইল যাচাই করা হয়নি",
+        "detail": "আপনি কখনও অ্যাক্সেস হারালে আপনার অ্যাকাউন্ট পুনরুদ্ধার করতে আপনার ইমেইল যাচাই করুন।"
+      },
+      "resendLink": "লিঙ্ক পুনরায় পাঠান",
+      "sending": "পাঠানো হচ্ছে…",
+      "twoStepOff": {
+        "title": "টু-স্টেপ ভেরিফিকেশন বন্ধ",
+        "detail": "প্রতিটি সাইন-ইনে একটি অথেন্টিকেটর অ্যাপ থেকে একটি কোড যুক্ত করুন।"
+      },
+      "turnOn": "চালু করুন",
+      "staleSignIn": {
+        "title": "আপনি সাইন ইন করার পর দীর্ঘ সময় হয়েছে",
+        "detail": "৩০ দিনের বেশি হয়ে গেছে। আপনার সেশন রিফ্রেশ করতে আবার সাইন ইন করুন।"
+      },
+      "reauthenticate": "পুনঃপ্রমাণীকরণ করুন",
+      "changePassword": {
+        "title": "আপনার পাসওয়ার্ড আপডেট করুন",
+        "detail": "কয়েক মাসে একবার একটি ভালো অভ্যাস। দীর্ঘ ও অনন্য কিছু বেছে নিন।"
+      },
+      "change": "পরিবর্তন করুন"
+    },
+    "toasts": {
+      "verificationSentTitle": "যাচাইকরণ পাঠানো হয়েছে",
+      "verificationSentDescription": "লিঙ্কের জন্য {{email}} চেক করুন।",
+      "resendFailedTitle": "পুনরায় পাঠানো যায়নি"
+    }
+  },
+  "tourReplayCard": {
+    "title": "পণ্য ভ্রমণ",
+    "therapistDescription": "আপনার কনসোলের একটি ওয়াকথ্রু: ক্লায়েন্ট, অনুরোধ, সেশন, নোট, অ্যাসাইনমেন্ট এবং আবিষ্কৃত হওয়া।",
+    "clientDescription": "Theralink-এর একটি ওয়াকথ্রু: চেক-ইন, Thera, আপনার সরঞ্জাম, গাইডেড ট্র্যাক এবং অগ্রগতি।",
+    "cta": "আবার ভ্রমণ করুন"
+  },
+  "twoStepVerificationCard": {
+    "title": "টু-স্টেপ ভেরিফিকেশন",
+    "description": "প্রতিটি সাইন-ইনে একটি অথেন্টিকেটর অ্যাপ থেকে একটি অতিরিক্ত কোড যুক্ত করুন। থেরাপিস্ট অ্যাকাউন্টের জন্য দৃঢ়ভাবে সুপারিশ করা হয়।",
+    "checking": "চেক করা হচ্ছে…",
+    "enabledLabel": "চালু",
+    "turnOff": "বন্ধ করুন",
+    "notEnabledLabel": "চালু নয়",
+    "setUp": "সেট আপ করুন",
+    "confirmDisable": "টু-স্টেপ ভেরিফিকেশন বন্ধ করবেন? এটি আপনার অ্যাকাউন্টের সুরক্ষা কমায়।",
+    "qrAlt": "টু-স্টেপ ভেরিফিকেশন QR কোড",
+    "manualCodeLabel": "অথবা ম্যানুয়ালি এই কোডটি লিখুন:",
+    "codeLabel": "৬-সংখ্যার কোড",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "যাচাই করুন ও চালু করুন",
+    "dialog": {
+      "title": "টু-স্টেপ ভেরিফিকেশন সেট আপ করুন",
+      "description": "একটি অথেন্টিকেটর অ্যাপ (1Password, Authy, Google Authenticator) দিয়ে QR কোড স্ক্যান করুন, তারপর এটি দেখানো ৬-সংখ্যার কোড লিখুন।"
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "ইতিমধ্যে চালু",
+      "alreadyEnabledDescription": "এই অ্যাকাউন্টের জন্য টু-স্টেপ ভেরিফিকেশন ইতিমধ্যে চালু আছে।",
+      "enrollFailedTitle": "নিবন্ধন শুরু করা যায়নি",
+      "enabledTitle": "টু-স্টেপ ভেরিফিকেশন চালু হয়েছে",
+      "enabledDescription": "পরবর্তী সাইন-ইনে আপনাকে একটি কোড চাওয়া হবে।",
+      "verificationFailedTitle": "যাচাইকরণ ব্যর্থ হয়েছে",
+      "disableFailedTitle": "বন্ধ করা যায়নি",
+      "disabledTitle": "টু-স্টেপ ভেরিফিকেশন বন্ধ হয়েছে"
+    }
+  }
+}
