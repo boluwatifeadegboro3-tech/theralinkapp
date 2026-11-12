@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Anọ m gị.",
+      "Ka anyị dajụọ ya ọnụ.",
+      "Ị nọ na nchekwa ebe a."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Echiche m agaghị akwụsị",
+    "emotionally-overwhelmed": "Mmetụta uche m na-eju m",
+    "panicky-body": "Ahụ m na-ama jijiji n'ụjọ",
+    "numb-detached": "Enweghị m mmetụta ma ọ bụ ekewapụla m onwe m",
+    "everything-wrong": "Amaghị m. ihe niile dị ka ezighị ezi"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Ka anyị dajụọ echiche gị.",
+      "regulation": "Ugbu a, naanị chọpụta ebe ị nọ. Nwee mmetụta aka gị. Ikuku gbara gị gburugburu. Echiche gị na-aga ngwa ngwa, mana ị ekwesịghị iso ha."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Ọ dị mma inwe mmetụta ọtụtụ dị otú a.",
+      "regulation": "Ị ekwesịghị ịghọta ya niile ugbu a. Naanị kwere ka ọ dịrị ebe a. Kuo ume. Ebili mmiri a ga-eru n'elu ma gafee."
+    },
+    "panicky-body": {
+      "title": "Ahụ́ gị na-ekwu okwu dara ụda.",
+      "regulation": "Gbanye ụkwụ gị n'ala. Kwanye ike. Nwee mmetụta nrụgide ahụ. Ugbu a, kupụ ume otu ogologo oge. Mee ka ahụ́ gị mara na ị nọ na nchekwa.",
+      "cue": "Kupụ ume nwayọọ ugbu a..."
+    },
+    "numb-detached": {
+      "title": "Ị ka nọ ebe a.",
+      "regulation": "Metụ ihe dị gị nso aka. Chọpụta otu ihe ahụ dị. Okpomọkụ ya. Ị na-alaghachi. Nwayọọ. Enweghị mkpa ngwa ngwa."
+    },
+    "everything-wrong": {
+      "title": "Nke ahụ dị mma.",
+      "regulation": "Mgbe ihe niile dị ka ezighị ezi, malite ebe a: otu iku ume n'ime, otu iku ume na-apụ. Nke ahụ ezuola maka oge a.",
+      "cue": "Kuo ume ya na m..."
+    }
+  },
+  "orientation": {
+    "title": "Gịnị na-eme ugbu a?",
+    "subtitle": "Ị ekwesịghị ịkọwa ihe niile. Naanị họrọ ihe dị gị nso."
+  },
+  "deceleration": {
+    "breatheIn": "Kuru ume...",
+    "holdBreath": "Jide ya...",
+    "breatheOut": "Hapụ ya...",
+    "instruction": "Soro iku ume ahụ. Ọ nweghị ihe ọzọ dị mkpa ugbu a."
+  },
+  "stabilization": {
+    "title": "Ị gafere ya.",
+    "message": "Nke ahụ chọrọ obi ike. Ihe ọ bụla ị nwere mmetụta ya bụ eziokwu, ị nọnyeere ya.",
+    "talkToThera": "Gwa Thera Okwu",
+    "returnToDashboard": "Laghachi na Dashboard",
+    "practiceSkill": "Mee Otu Nka"
+  },
+  "calmNow.title": "Kedu ka ị na-adị?",
+  "calmNow.personalizedGuide": "Nduzi Emere Adaba Gị",
+  "calmNow.dailyLimit": "Erutela Oke Ụbọchị",
+  "calmNow.remainingUses": "Ojiji {{count}} fọdụrụ taa",
+  "calmNow.tapFeeling": "Pịa otu ị na-adị, ma ọ bụ kọwaa ya n'okpuru:",
+  "calmNow.orDescribe": "ma ọ bụ kọwaa ya",
+  "calmNow.placeholder": "dịka, Enweghị m ike ịkwụsị ichegbu banyere echi...",
+  "calmNow.getHelp": "Nweta Enyemaka Emere Adaba Gị",
+  "calmNow.findingTechnique": "Na-achọta usoro ziri ezi maka gị...",
+  "calmNow.tryDifferent": "Nwaa Nke Ọzọ",
+  "calmNow.startExercise": "Malite Mmega Ahụ Nduzi",
+  "calmNow.unableToProcess": "Enweghị ike ịhazi arịrịọ gị. Biko nwaa ọzọ.",
+  "calmNow.panicking": "Ụjọ Na-eme",
+  "calmNow.overwhelmed": "Na-eju Mmadụ",
+  "calmNow.anxious": "Nchegbu",
+  "calmNow.sad": "Mwute",
+  "calmNow.angry": "Iwe",
+  "calmNow.cantFocus": "Enweghị ike ilekwasị anya",
+  "cognitive.stuckOn": "Gịnị uche gị kwụsịrị na ya?",
+  "cognitive.oneSentence": "Otu ahịrịokwu naanị. Nke a na-enyere aka ihapụ ya.",
+  "cognitive.placeholder": "Nrụgide ọrụ, mkparịta ụka, amaghị ama banyere...",
+  "cognitive.charsLeft": "Mkpụrụedemede {{count}} fọdụrụ",
+  "cognitive.shareWithAI": "Kekọrịta na AI",
+  "cognitive.skipStep": "Wụlie nzọụkwụ a",
+  "cognitive.justForYou": "Nke a bụ naanị maka gị. Ọ na-enyere ụbụrụ gị aka ihapụ ya.",
+  "spiraling.button": "Ana M Ada N'Ọnọdụ Mberede",
+  "dump.writeDown": "Dee ihe mere.",
+  "dump.getItOut": "Wepụ ya n'isi gị. Debe ya nzuzo, ma ọ bụ kekọrịta ya na Thera iji kwuo okwu banyere ya.",
+  "dump.contained": "Ejidere ya",
+  "dump.justStartTyping": "Naanị malite ide...",
+  "dump.lockAway": "Kpọchie ya",
+  "dump.shareWithThera": "Kekọrịta na Thera",
+  "dump.nothingToSay": "Ọ nweghị ihe a ga-ekwu",
+  "analysis.talkWithThera": "Gwa Thera Okwu",
+  "analysis.connectionIssues": "Nsogbu njikọ. nzaghachi nwere ike ịdị oke",
+  "analysis.feelingBetter": "Ana m enwe mmetụta mma ugbu a",
+  "analysis.typePlaceholder": "Pịnye ozi...",
+  "situational.whatsHappening": "Gịnị na-eme ugbu a?",
+  "situational.helpsGuide": "Nke a na-enyere anyị aka iduzi gị gafere nzọụkwụ ziri ezi.",
+  "situational.describePlaceholder": "Kọwaa ihe na-eme...",
+  "situational.back": "Laghachi",
+  "situational.continue": "Gaa n'ihu",
+  "situational.describeOwn": "Kọwaa ọnọdụ gị n'okwu nke gị",
+  "tagExit.whatTriggered": "Gịnị kpaliri nke a?",
+  "tagExit.selectAny": "Họrọ ihe ọ bụla dabara, ma ọ bụ kọwaa ya n'okwu nke gị.",
+  "tagExit.describeTrigger": "Ma ọ bụ kọwaa ihe kpaliri nke a...",
+  "tagExit.continue": "Gaa n'ihu",
+  "spiralChat.okayForNow": "Adị m mma ugbu a",
+  "spiralChat.shareMind": "Kekọrịta ihe dị n'uche gị...",
+  "crisisEscalation": {
+    "notAlone": "Ọ bụghị naanị gị",
+    "message": "Ihe ị na-enwe mmetụta ya dị mkpa. Biko gwa onye nwere ike inyere gị aka okwu. ugbu a.",
+    "viewAllResources": "Hụ akụrụngwa mberede niile",
+    "continueWithTools": "Gaa n'ihu na akụrụngwa nkwado",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "N'efu, awa 24/7, nzuzo",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Nkwado text, awa 24/7",
+        "display": "Zipu text SHOUT na 85258"
+      },
+      "emergencyServices": {
+        "name": "Ọrụ Mberede",
+        "description": "Ihe egwu ozugbo",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Na-enyocha ọnọdụ gị...",
+    "hereIsWhatISee": "Nke a bụ ihe m na-ahụ",
+    "talkToThera": "Kwuo okwu banyere ya ugbu a",
+    "continue": "Gaa n'ihu",
+    "fallbackAnalysis": "Ana m ahụ na ị na-agafe ihe siri ike. Nke a bụ ihe nwere ike inyere aka ugbu a:\n\n1. **Dozie onwe gị**. Gbanye ụkwụ gị abụọ n'ala, kuo ume nwayọọ ugboro atọ\n2. **Kpọọ aha ihe ị na-enwe mmetụta ya**. Kwuo ya n'olu dara ụda: \"Ana m enwe mmetụta...\"\n3. **Otu obere omume**. Ṅụọ mmiri, pụọ n'èzí, ma ọ bụ zipu onye ị tụkwasịrị obi ozi\n\nỊ ekwesịghị ịghọta ya niile ugbu a."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Tinye aka emesịa?",
+    "description": "Anyị nwere ike izipu gị ncheta nwayọọ n'ime awa abụọ iji hụ otu ị na-adị.",
+    "yesRemindMe": "Ee, chetara m",
+    "scheduling": "Na-edozi oge...",
+    "skip": "Wụlie",
+    "confirmed": "Anyị ga-atinye aka na gị n'ime awa abụọ"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Nke a bụ ọnọdụ mberede.",
+    "youAreHere": "Ị nọ ebe a."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Echiche ngwa ngwa",
+    "whatDidYouLearn": "Gịnị ka ị mụtara?",
+    "almostDone": "Fọrọ nke nta",
+    "whatHelpedMost": "Gịnị nyeere aka karịa?",
+    "learningOptions": {
+      "handle": "Enwere m ike ijide ya",
+      "support": "Achọrọ m nkwado",
+      "rest": "Achọrọ m izu ike",
+      "pass": "Ọ ga-agafe"
+    },
+    "helpfulOptions": {
+      "breathing": "Iku Ume",
+      "naming": "Ịkpọ Aha Ya",
+      "reframing": "Ịgbanwe Echiche",
+      "action": "Nzọụkwụ Omume",
+      "thera": "Ịgwa Thera Okwu"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Kuru ume",
+    "hold": "Jide ya",
+    "breatheOut": "Kupụ ume"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Ogo {{current}}/{{total}}",
+    "ready": "Njikere",
+    "next": "Na-esote →",
+    "continue": "Gaa n'ihu"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Spiral Interruption"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Kuru ume nwayọọ...",
+      "hold": "Jide ya...",
+      "breatheOut": "Kupụ ume nwayọọ...",
+      "safeHere": "Ị nọ na nchekwa. Ị nọ ebe a."
+    },
+    "grounding": {
+      "see": "Lee anya gburugburu. Kpọọ aha ihe ise ị na-ahụ.",
+      "touch": "Metụ ihe dị gị nso aka. Chọpụta ihe anọ ị na-enwe mmetụta aka ya.",
+      "listen": "Gee ntị. Chọpụta ụda atọ gburugburu gị.",
+      "smell": "Chọpụta ihe abụọ ị na-esi ísì.",
+      "taste": "Chọpụta ihe otu ị na-atọ ụtọ.",
+      "groundedPresent": "Ị dozie onwe gị. Ị nọ ebe a."
+    },
+    "bodyScan": {
+      "feet": "Nwee mmetụta ụkwụ gị n'ala.",
+      "legs": "Zụrụ ahụ ụkwụ gị. Kwere ka ọ dị arọ.",
+      "belly": "Mee ka afọ gị dị nro. Hapụ nrụgide.",
+      "shoulders": "Dakpuo ubu gị.",
+      "jaw": "Tọghata agba gị.",
+      "forehead": "Zụrụ ahụ egedege ihu gị.",
+      "settling": "Ahụ́ gị na-ebanye n'ọnọdụ jụụ."
+    },
+    "exitCalmingExercise": "Pụọ na mmega ahụ idajụ",
+    "safeHereTitle": "Ị nọ na nchekwa ebe a",
+    "chooseWhatFeelsRight": "Họrọ ihe dị gị ka ọ ziri ezi ugbu a.",
+    "startBreathingAria": "Malite Nhazigharị Iku Ume: sekọnd 60 nke iku ume n'usoro",
+    "breathingResetTitle": "Nhazigharị Iku Ume",
+    "breathingResetDesc": "Sekọnd 60 nke iku ume n'usoro",
+    "startGroundingAria": "Malite Idozi Onwe 5-4-3-2-1: mmega ahụ mmata mmetụta anụ ahụ́",
+    "groundingTitle": "Idozi Onwe 5-4-3-2-1",
+    "groundingDesc": "Mmega ahụ mmata mmetụta anụ ahụ́",
+    "startBodyScanAria": "Malite Nleba Anya Ahụ́ Ngwa Ngwa: hapụ nrụgide n'ime sekọnd 45",
+    "bodyScanTitle": "Nleba Anya Ahụ́ Ngwa Ngwa",
+    "bodyScanDesc": "Hapụ nrụgide n'ime sekọnd 45",
+    "breathingHowToSummary": "Usoro iku ume n'usoro nke na-eme ka ọbọ obi gị dajụ: kuru ume, jide ya, kupụ ume, mezie ugboro atọ.",
+    "breathingHowToSteps": [
+      "Soro cycle na ntụziaka dị na ihuenyo: kuru ume, jide ya, mgbe ahụ kupụ ume.",
+      "Mezie ugboro atọ. Ọ na-aga n'ihu n'onwe ya, ekwesịghị ịpịa ihe ọ bụla.",
+      "Mmega ahụ na-akwụsị n'onwe ya mgbe usoro ikpeazụ gasịrị."
+    ],
+    "groundingHowToSummary": "Usoro 5-4-3-2-1: chọpụta ihe site na mmetụta anụ ahụ́ gị n'otu n'otu iji weghachi nlebara anya gị n'ime ụlọ.",
+    "groundingHowToSteps": [
+      "Soro ntụziaka ọ bụla ka ọ na-apụta. Hụ, metụ, gee ntị, sie ísì, mgbe ahụ tọọ ụtọ.",
+      "Naanị chọpụta ihe dị n'ezie ebe ahụ; ọ nweghị ihe ị ga-ede ma ọ bụ pịa.",
+      "Ọ na-aga na mmetụta anụ ahụ́ na-esote n'onwe ya mgbe oge nta ntụziaka ọ bụla gwụsịrị."
+    ],
+    "bodyScanHowToSummary": "Nleba anya ahụ́ ngwa ngwa: na-eburu nlebara anya gị gafere akụkụ ahụ́ gị n'otu n'otu, na-ahapụ nrụgide ka ị na-aga.",
+    "bodyScanHowToSteps": [
+      "Soro ntụziaka ọ bụla ka ọ na-apụta, site n'ụkwụ gị gaa n'egedege ihu gị.",
+      "Naanị chọpụta ma hapụ nrụgide ebe a gwara gị. Ọ nweghị ihe ị ga-ede ma ọ bụ pịa.",
+      "Ọ na-aga n'ihu n'onwe ya mgbe oge nta ọ bụla gwụsịrị."
+    ],
+    "wantToTalkInstead": "Ị chọrọ ikwu okwu banyere ya kama?",
+    "youDidIt": "Ị mere ya",
+    "takeAMoment": "Were ntabi anya. Ị nọ ebe a. Ị dị mma.",
+    "tryAnotherExercise": "Nwaa Mmega Ahụ Ọzọ",
+    "feelingBetter": "Ana M Enwe Mmetụta Mma",
+    "stillStrugglingTalk": "Ka ị na-ata ahụhụ? Kwuo okwu banyere ya"
+  },
+  "analysis.fallbackOpening": "Ana m anụ gị. Ọ chọrọ obi ike ikekọrịta ihe na-eme n'ime gị. Ka anyị rụọ ọrụ gafere nke a ọnụ. gịnị dị gị ka ọ na-eju gị karịa ugbu a?",
+  "analysis.fallbackReply1": "Nke ahụ dị ka ihe dị arọ nke ukwuu. Mgbe ị dị njikere, ọ ga-amasị m ịnụ ihe ọzọ banyere ya.",
+  "analysis.fallbackReply2": "Ana m anụ gị. Kedu akụkụ nke ahụ dị gị ka ọ siri ike karịa ugbu a?",
+  "analysis.fallbackReply3": "Daalụ maka ikekọrịta nke ahụ. Gịnị ga-aba uru karịa. naanị ka a nụrụ gị, ma ọ bụ echiche ụfọdụ?",
+  "analysis.fallbackReply4": "Nke ahụ chọrọ obi ike ikwu ya n'olu dara ụda. Gịnị dị gị n'obi karịa ugbu a?",
+  "situations": {
+    "panic": {
+      "label": "Ọnwụ ụjọ"
+    },
+    "relationship": {
+      "label": "Nchegbu mmekọrịta"
+    },
+    "work": {
+      "label": "Nrụgide ọrụ"
+    },
+    "overthinking": {
+      "label": "Iche Echiche Karịa"
+    },
+    "shame": {
+      "label": "Ihere"
+    },
+    "anger": {
+      "label": "Iwe"
+    },
+    "loneliness": {
+      "label": "Ime Naanị / Ikewapụ Onwe"
+    },
+    "grief": {
+      "label": "Iru Újú / Mfu"
+    },
+    "health": {
+      "label": "Nchegbu Ahụike"
+    },
+    "financial": {
+      "label": "Nrụgide Ego"
+    },
+    "suicidal": {
+      "label": "Echiche Igbu Onwe"
+    },
+    "custom": {
+      "label": "Ihe ọzọ..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Ọdaama",
+    "rejection": "Ajụjụ",
+    "control": "Njikwa",
+    "uncertainty": "Amaghị Ama",
+    "shame": "Ihere",
+    "other": "Ihe Ọzọ"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Gaa Ije",
+      "affirmation": "Ikuku ọhụrụ bụ nhazigharị dị mma. Ọbụlagodi nkeji abụọ nwere ike ịgbanwe echiche gị."
+    },
+    "water": {
+      "label": "Mmiri",
+      "affirmation": "Ịṅụ mmiri bụ obere omume ilekọta onwe gị. I kwesịrị ya."
+    },
+    "pause": {
+      "label": "Kwụsị Nwa Oge",
+      "affirmation": "Inye onwe gị ikike ịkwụsị nwa oge chọrọ ezigbo ike."
+    },
+    "message": {
+      "label": "Zipu Onye Ozi",
+      "affirmation": "Ịga zipu onye mmadụ ozi bụ otu n'ime ihe nwere obi ike kacha ị nwere ike ime."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Nkeji iri na-esote.",
+    "whatCanYouDo": "Gịnị bụ otu ihe ị nwere ike ime ugbu a?",
+    "defaultAffirmation": "Nke ahụ bụ nhọrọ dị mma. Ị ga-eme ya."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Usoro Idozi Onwe",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Tinye aka gị abụọ n'okpuru mmiri oyi ma ọ bụ jide ihe oyi. Lekwasị anya n'okpomọkụ ya n'elu akpụkpọ ahụ́ gị."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Gwa onwe gị: \"Ana m enwe ọnwụ ụjọ. Ọ ga-agafe. Ahụ́ m dị na nchekwa.\""
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "5-4-3-2-1: Kpọọ aha ihe ise ị na-ahụ, anọ ị na-anụ, atọ ị nwere ike imetụ aka, abụọ ị na-esi ísì, otu ị na-atọ ụtọ."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Ṅụọ otu iko mmiri oyi nwayọọ. Nwee mmetụta ihe mịmị ọ bụla."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị gafere ya. Ahụ́ gị na-ada jụụ. Doziri ntinye aka maka emesịa."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Nlele Akụkọ",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Tinye otu aka n'obi gị. Kuo ume nwayọọ. Nwee mmetụta ọbọ obi gị na-ada jụụ."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Kedu akụkọ uche gị na-agwa gị? Kpọọ aha ya: \"Akụkọ m na-agwa onwe m bụ...\""
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Gịnị ka enyi gị ga-ekwu banyere ọnọdụ a? O nwere ụzọ ọzọ ị ga-eji ghọta ihe mere?"
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Dee ahịrịokwu otu banyere ihe ị maara n'ezie megide ihe ị na-eche na ya."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị kewapụrụ eziokwu n'ebe egwu dị. Nke ahụ chọrọ obi ike. Tinye aka na onwe gị emesịa."
+        }
+      ]
+    },
+    "work": {
+      "name": "Nhazigharị Oke",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Dakpuo ubu gị. Tọghata agba gị. Zụrụ ahụ aka gị."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Gịnị kpọmkwem na-eju gị? Kpọọ naanị otu ihe aha. ọ bụghị ihe niile."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Gịnị dị n'okpuru njikwa gị ugbu a? Gịnị adịghị? Hapụ ihe na-adịghị n'okpuru njikwa gị."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Họrọ nzọụkwụ kacha nta na-esote. Naanị otu. Dee ya ma ọ bụ kwuo ya n'olu dara ụda."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị ekwesịghị idozi ya niile. Otu nzọụkwụ ezuola. Tinye aka na onwe gị emesịa."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Nkwado Mberede",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Ị nọ ebe a. Ị na-eku ume. Gbanye ụkwụ gị abụọ n'ala ma nwee mmetụta ala ahụ."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Ihe ị na-enwe mmetụta ya bụ eziokwu ma dị mkpa. Ị ekwesịghị iche ihu nke a naanị gị."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Oge mgbu a abụghị nke ga-adịgide. Ị gafegoro oge siri ike na mbụ."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Biko chọọ enyemaka ugbu a. kpọọ Samaritans (116 123), zipu text SHOUT na 85258, ma ọ bụ kpọọ 999."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị dị mkpa. Ịchọ enyemaka bụ ike, ọ bụghị adịghị ike."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Ikewapụ Echiche",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Mechie anya gị. Kuo ume nwayọọ ugboro atọ. Nwee mmetụta ibu ahụ́ gị na oche."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Chọpụta usoro echiche na-emegharị. Kpọọ ya aha: \"Enwere m echiche na...\" Ezogharịa ya."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Chere na ị na-etinye echiche ọ bụla n'elu akwụkwọ osisi na-ese n'elu mmiri. Lee ka ha na-aga."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Dozie ihe ndekọ oge nkeji iri. Nye onwe gị ikike iche ya echiche emesịa. ọ bụghị ugbu a."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị kwụsịrị usoro ahụ. Nke ahụ dị ike. Tinye aka na onwe gị n'ime awa ole na ole."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Ime Onwe Gị Ebere",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Were aka gị abụọ makụọ onwe gị nwayọọ. A na-akpọ ya \"ijide onwe gị.\" Kuo ume."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Olu onye na-eme gị ihere? Ọ bụ nke gị, ka ọ bụ nke onye ọzọ? Kpọọ ya aha."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Ị ga-ekwu nke a nye onye ị hụrụ n'anya? Gwa onwe gị okwu ka ị ga-esi gwa ha."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Dee otu ihe ị mere nke ọma taa. n'agbanyeghị ole obere ya. Nabata ya."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ihere na-efu ike ya mgbe ị kpọrọ ya aha. Ị mere ihe nwere obi ike."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Ịhapụ Nrụgide Anụ Ahụ́",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Mee ka akwara ahụ́ gị niile sie ike n'ime sekọnd 5. Mgbe ahụ hapụ ya kpamkpam. Mezie ugboro abụọ."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Gịnị dị n'okpuru iwe ahụ? Mmerụ? Egwu? Mkpasu iwe? Kpọọ ihe dị n'ezie aha."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Gụọ azụ site na 10. Na nọmba ọ bụla, chere na ike ya na-ebelata 10%."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Mee ka ahụ́ gị gaa n'ihu. jee ije, saa ahụ́, ma ọ bụ fesa aka gị. Wepụ ike ahụ n'anụ ahụ́."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị họọrọ ịkwụsị nwa oge kama ime ihe ozugbo. Nke ahụ bụ ezigbo ike. Tinye aka emesịa."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Usoro Njikọ",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Tinye aka n'obi gị. Nwee mmetụta okpomọkụ ya. Ị nọ ebe a, ị dịkwa mkpa."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Kwuo ya: \"Ana m enwe mmetụta ime naanị m ugbu a.\" Ịkpọ ya aha na-ewepụ ụfọdụ ike ya."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Ime naanị bụ mmetụta, ọ bụghị eziokwu. Chee banyere otu onye ga-aṅụrị ọṅụ ịnụ gị."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Zipu onye mmadụ ozi dị mfe. ọbụlagodi \"Ndewo, ana m echeta gị.\" Njikọ na-amalite obere."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị kpọrọ ọnụ. Nke ahụ chọrọ obi ike. Tinye aka na onwe gị emesịa."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Ijide Iru Újú",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Kwere ka ahụ́ gị guzo jụụ. Tinye aka gị abụọ n'apata gị. Enweghị mkpa ngwa ngwa ebe a."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Gịnị ka ị na-eru újú ya ugbu a? Kpọọ ya aha nwayọọ. otu mmadụ, otu oge, otu akụkụ nke onwe gị."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Iru újú bụ ịhụnanya na-enweghị ebe ọ ga-aga. Ọ pụtara na ihe metụtara gị nke ukwuu."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Mee otu ihe nwayọọ maka onwe gị ugbu a. ihe ọñụñụ ọkụ, akwa, ntabi anya jụụ."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị sọpụrụrụ ihe ị na-enwe mmetụta ya. Nke ahụ ezuola maka ugbu a. Nwee obi dị nro n'ebe onwe gị nọ taa."
+        }
+      ]
+    },
+    "health": {
+      "name": "Ntụkwasị Obi Ahụ́",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Gbanye ụkwụ gị n'ala. Nwee mmetụta ike guzo n'okpuru gị. Ahụ́ gị nọ ebe a, ugbu a."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Mgbaàmà ma ọ bụ egwu gịnị ka uche gị na-elekwasị anya na ya? Kpọọ nchegbu ahụ aha, ọ bụghị nchọpụta ọrịa."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Nchegbu na-abawanye mmetụta. Jụọ: \"Gịnị ka m maara n'ezie ugbu a megide ihe m na-eche n'echiche?\""
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Dee otu eziokwu banyere ahụike gị nke bụ eziokwu ugbu a. Dozie onwe gị n'ihe bụ eziokwu."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị kewapụrụ egwu n'ebe eziokwu dị. Nghọta ahụ dị ike. Tinye aka emesịa."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Nyocha Njikwa",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Tọghata aka gị. Dakpuo ubu gị. Kuo ume nwayọọ ugboro atọ. Nrụgide ego na-anọkwa n'anụ ahụ́."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Gịnị kpọmkwem bụ egwu ahụ? Kpọọ nchegbu ahụ kpọmkwem aha. ọ bụghị \"ihe niile,\" naanị otu ihe."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Gịnị dị n'okpuru njikwa gị taa? Gịnị adịghị? Lekwasị anya naanị n'ihe ị nwere ike imetụta ugbu a."
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Chọpụta nzọụkwụ kacha nta na-esote. lelee ego fọdụrụ, mee otu oku, dee otu nọmba."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị chere ihu ya kama izere ya. Nke ahụ bụ ezigbo ọganihu. Otu nzọụkwụ n'otu oge."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Nkwado Izugbe",
+      "stages": [
+        {
+          "title": "Dajụọ Ahụ́",
+          "instruction": "Kwụsị nwa oge. Gbanye ụkwụ gị abụọ n'ala. Kuo ume miri emi ugboro atọ. n'imi gị, kupụ ya n'ọnụ gị."
+        },
+        {
+          "title": "Kpọọ Aha Mmetụta",
+          "instruction": "Gịnị ka ị na-enwe mmetụta ya ugbu a? Nwaa ịkpọ ya aha n'otu okwu. Ọ nweghị azịza ezighị ezi."
+        },
+        {
+          "title": "Gbanwee Echiche",
+          "instruction": "Mmetụta a bụ nke oge. Gịnị ka ị ga-agwa ezigbo enyi na-agafe otu ihe ahụ?"
+        },
+        {
+          "title": "Omume Ozugbo",
+          "instruction": "Họrọ otu obere ihe ị nwere ike ime ugbu a iji lekọta onwe gị. gaa ije, ṅụọ mmiri, pụọ n'èzí."
+        },
+        {
+          "title": "Nsochi",
+          "instruction": "Ị kwụsịrị nwa oge ma họrọ onwe gị. Nke ahụ dị mkpa. Tinye aka na onwe gị n'ime awa ole na ole."
+        }
+      ]
+    }
+  }
+}
