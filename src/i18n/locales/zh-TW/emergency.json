@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "I've got you.",
+      "Let's slow this down together.",
+      "You're safe here."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "我的思緒停不下來",
+    "emotionally-overwhelmed": "我感到情緒失控",
+    "panicky-body": "我身體感到恐慌",
+    "numb-detached": "我感到麻木或抽離",
+    "everything-wrong": "我不確定..一切都感覺不對"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "讓我們放慢你的思緒。",
+      "regulation": "現在，注意你所在的地方。感受你的雙手。你周圍的空氣。你的思緒轉很快，但你不必跟著它們走。"
+    },
+    "emotionally-overwhelmed": {
+      "title": "感到這麼多情緒是可以的。",
+      "regulation": "你現在不必理解所有事情。你只需要允許它們存在。呼吸。這個情緒的浪潮會到達頂峰然後過去。"
+    },
+    "panicky-body": {
+      "title": "你的身體在大聲說話。",
+      "regulation": "把你的腳踩在地上。向下用力。感受壓力。現在，慢慢呼氣。讓你的身體知道你是安全的。",
+      "cue": "現在慢慢呼氣..."
+    },
+    "numb-detached": {
+      "title": "你還在。",
+      "regulation": "觸控你身邊的事物。注意它的質地。溫度。你正在回來。慢慢地。不著急。"
+    },
+    "everything-wrong": {
+      "title": "沒關係。",
+      "regulation": "當一切感覺不對時，從這裡開始：吸氣，呼氣。這一刻，這樣就足夠了。",
+      "cue": "和我一起呼吸..."
+    }
+  },
+  "orientation": {
+    "title": "現在發生了什麼？",
+    "subtitle": "你不必解釋一切。選擇最貼近你感受的即可。"
+  },
+  "deceleration": {
+    "breatheIn": "吸氣...",
+    "holdBreath": "屏住...",
+    "breatheOut": "撥出...",
+    "instruction": "跟著呼吸。此刻，沒有其他事重要。"
+  },
+  "stabilization": {
+    "title": "你做到了。",
+    "message": "這需要勇氣。無論你當時感受到什麼都是真實的，而你堅持了下來。",
+    "talkToThera": "與Thera交談",
+    "returnToDashboard": "返回儀表盤",
+    "practiceSkill": "練習一項技能"
+  },
+  "calmNow.title": "你現在感覺怎麼樣？",
+  "calmNow.personalizedGuide": "你的專屬指南",
+  "calmNow.dailyLimit": "已達到每日使用上限",
+  "calmNow.remainingUses": "今天還可使用{{count}}次",
+  "calmNow.tapFeeling": "點選你現在的感受，或在下方描述：",
+  "calmNow.orDescribe": "或描述一下",
+  "calmNow.placeholder": "例如：我一直擔心明天會發生的事...",
+  "calmNow.getHelp": "獲取個人化幫助",
+  "calmNow.findingTechnique": "正在為你尋找合適的方法...",
+  "calmNow.tryDifferent": "換一種方法",
+  "calmNow.startExercise": "開始引導練習",
+  "calmNow.unableToProcess": "無法處理你的請求，請重試。",
+  "calmNow.panicking": "Panicking",
+  "calmNow.overwhelmed": "Overwhelmed",
+  "calmNow.anxious": "Anxious",
+  "calmNow.sad": "Sad",
+  "calmNow.angry": "Angry",
+  "calmNow.cantFocus": "無法集中注意力",
+  "cognitive.stuckOn": "你的腦海裡一直在想什麼？",
+  "cognitive.oneSentence": "只需一句話，這有助於釋放它。",
+  "cognitive.placeholder": "工作壓力、一段對話、某種不確定感...",
+  "cognitive.charsLeft": "還剩{{count}}個字元",
+  "cognitive.shareWithAI": "與AI分享",
+  "cognitive.skipStep": "跳過此步驟",
+  "cognitive.justForYou": "這隻屬於你自己。它能幫助你的大腦放下。",
+  "spiraling.button": "我在情緒漩渦中",
+  "dump.writeDown": "把發生的事情寫下來。",
+  "dump.getItOut": "把它從腦海中傾訴出來。可以只留給自己，也可以與Thera分享，一起談談。",
+  "dump.contained": "Contained",
+  "dump.justStartTyping": "開始打字吧...",
+  "dump.lockAway": "把它鎖起來",
+  "dump.shareWithThera": "與Thera分享",
+  "dump.nothingToSay": "沒什麼想說的",
+  "analysis.talkWithThera": "與Thera交談",
+  "analysis.connectionIssues": "連線出現問題，回覆可能會受限",
+  "analysis.feelingBetter": "我現在感覺好些了",
+  "analysis.typePlaceholder": "輸入訊息...",
+  "situational.whatsHappening": "現在發生了什麼？",
+  "situational.helpsGuide": "這能幫助我們為你指引正確的步驟。",
+  "situational.describePlaceholder": "描述正在發生的事情...",
+  "situational.back": "Back",
+  "situational.continue": "Continue",
+  "situational.describeOwn": "用你自己的話描述你的情況",
+  "tagExit.whatTriggered": "是什麼觸發了這次情緒？",
+  "tagExit.selectAny": "選擇適用的選項，或用你自己的話描述。",
+  "tagExit.describeTrigger": "或描述觸發原因...",
+  "tagExit.continue": "Continue",
+  "spiralChat.okayForNow": "我現在還好",
+  "spiralChat.shareMind": "說說你心裡在想什麼...",
+  "crisisEscalation": {
+    "notAlone": "你並不孤單",
+    "message": "你的感受很重要。請立即和能夠幫助你的人談談。",
+    "viewAllResources": "檢視全部危機資源",
+    "continueWithTools": "繼續使用支援工具",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "免費、全天候、保密",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "危機簡訊熱線",
+        "description": "全天候簡訊支援",
+        "display": "傳送 SHOUT 至 85258"
+      },
+      "emergencyServices": {
+        "name": "緊急服務",
+        "description": "即時危險",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "正在分析您的情況...",
+    "hereIsWhatISee": "以下是我看到的情況",
+    "talkToThera": "現在說說看",
+    "continue": "繼續",
+    "fallbackAnalysis": "我能看出您正經歷一些困難。現在可能有幫助的方法：\n\n1. **讓自己紮根**。雙腳平放在地上，緩慢深呼吸三次\n2. **說出你的感受**。大聲說出來：「我現在感覺……」\n3. **做一個小行動**。喝口水、到外面走走，或給你信任的人發條訊息\n\n您不需要現在就把一切都想清楚。"
+  },
+  "followUpScheduler": {
+    "checkInLater": "稍後再來看看嗎？",
+    "description": "我們可以在 2 小時後溫柔地提醒您，看看您感覺如何。",
+    "yesRemindMe": "好的，提醒我",
+    "scheduling": "正在安排...",
+    "skip": "跳過",
+    "confirmed": "我們將在 2 小時後與您確認"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "這是一次情緒螺旋。",
+    "youAreHere": "你在這裡。"
+  },
+  "reflectionCapture": {
+    "quickReflection": "快速反思",
+    "whatDidYouLearn": "你學到了什麼？",
+    "almostDone": "快完成了",
+    "whatHelpedMost": "什麼最有幫助？",
+    "learningOptions": {
+      "handle": "我可以應對",
+      "support": "我需要支援",
+      "rest": "我需要休息",
+      "pass": "這會過去的"
+    },
+    "helpfulOptions": {
+      "breathing": "呼吸練習",
+      "naming": "為感受命名",
+      "reframing": "重新看待",
+      "action": "行動步驟",
+      "thera": "與 Thera 交談"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "吸氣",
+    "hold": "屏息",
+    "breatheOut": "呼氣"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}。第 {{current}}/{{total}} 階段",
+    "ready": "準備好了",
+    "next": "下一步 →",
+    "continue": "繼續"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "情緒螺旋打斷"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "緩慢吸氣...",
+      "hold": "屏息...",
+      "breatheOut": "緩慢呼氣...",
+      "safeHere": "你是安全的，你在這裡。"
+    },
+    "grounding": {
+      "see": "環顧四周，說出你能看到的 5 樣東西。",
+      "touch": "觸控附近的東西，感受 4 種不同的質感。",
+      "listen": "仔細聽，注意周圍的 3 種聲音。",
+      "smell": "注意你能聞到的 2 種氣味。",
+      "taste": "注意你能嚐到的 1 種味道。",
+      "groundedPresent": "你已紮根，你在當下。"
+    },
+    "bodyScan": {
+      "feet": "感受雙腳踏在地面上的感覺。",
+      "legs": "放鬆你的雙腿，讓它們變得沉重。",
+      "belly": "放鬆你的腹部，釋放緊張感。",
+      "shoulders": "放下你的雙肩。",
+      "jaw": "放鬆你的下頜。",
+      "forehead": "放鬆你的額頭。",
+      "settling": "你的身體正在放鬆下來。"
+    },
+    "exitCalmingExercise": "退出平靜練習",
+    "safeHereTitle": "你在這裡是安全的",
+    "chooseWhatFeelsRight": "選擇此刻最適合你的方式。",
+    "startBreathingAria": "開始呼吸重置：60 秒有節奏呼吸練習",
+    "breathingResetTitle": "呼吸重置",
+    "breathingResetDesc": "60 秒有節奏呼吸練習",
+    "startGroundingAria": "開始 5-4-3-2-1 紮根練習：感官覺察練習",
+    "groundingTitle": "5-4-3-2-1 紮根練習",
+    "groundingDesc": "感官覺察練習",
+    "startBodyScanAria": "開始快速身體掃描：45 秒釋放緊張感",
+    "bodyScanTitle": "快速身體掃描",
+    "bodyScanDesc": "45 秒釋放緊張感",
+    "breathingHowToSummary": "一種有節奏的呼吸方式，能在三輪迴圈中逐漸減慢心率：吸氣、屏息、呼氣。",
+    "breathingHowToSteps": [
+      "Follow the circle and the instruction on screen: breathe in, hold, then breathe out.",
+      "Repeat for three rounds. It keeps going on its own, no need to tap anything.",
+      "The exercise ends on its own after the last round."
+    ],
+    "groundingHowToSummary": "5-4-3-2-1 技巧：依次用你的每個感官去留意一些東西，把注意力帶回當下的房間。",
+    "groundingHowToSteps": [
+      "Follow each prompt as it appears. See, touch, listen, smell, then taste.",
+      "Just notice what's actually there; there's nothing to type or tap.",
+      "It moves to the next sense on its own after each prompt's short timer."
+    ],
+    "bodyScanHowToSummary": "一次快速的身體掃描：依次把注意力移到身體的每個部位，邊走邊釋放緊張。",
+    "bodyScanHowToSteps": [
+      "Follow each prompt as it appears, moving from your feet up to your forehead.",
+      "Just notice and release tension where you're told to. Nothing to type or tap.",
+      "It moves on by itself after each short timer."
+    ],
+    "wantToTalkInstead": "想改為聊一聊嗎？",
+    "youDidIt": "你做到了",
+    "takeAMoment": "停一下。你在這裡，你很好。",
+    "tryAnotherExercise": "嘗試另一個練習",
+    "feelingBetter": "我感覺好多了",
+    "stillStrugglingTalk": "仍然感到掙扎？聊一聊吧"
+  },
+  "analysis.fallbackOpening": "我聽到你了。願意說出內心正在經歷的事情需要勇氣。讓我們一起來面對它——現在最讓你感到難以承受的是什麼？",
+  "analysis.fallbackReply1": "聽起來真的很沉重。等你準備好了，我很想多瞭解一些。",
+  "analysis.fallbackReply2": "這其中哪一部分現在感覺最難？",
+  "analysis.fallbackReply3": "謝謝你願意分享。現在什麼對你最有幫助——只是被傾聽，還是一些建議？",
+  "analysis.fallbackReply4": "把這些說出來需要勇氣。現在最壓在你心頭的是什麼？",
+  "situations": {
+    "panic": {
+      "label": "恐慌發作"
+    },
+    "relationship": {
+      "label": "關係焦慮"
+    },
+    "work": {
+      "label": "工作壓力"
+    },
+    "overthinking": {
+      "label": "過度思考"
+    },
+    "shame": {
+      "label": "羞恥感"
+    },
+    "anger": {
+      "label": "憤怒"
+    },
+    "loneliness": {
+      "label": "孤獨 / 孤立感"
+    },
+    "grief": {
+      "label": "悲傷 / 失去"
+    },
+    "health": {
+      "label": "健康焦慮"
+    },
+    "financial": {
+      "label": "財務壓力"
+    },
+    "suicidal": {
+      "label": "有自殺念頭"
+    },
+    "custom": {
+      "label": "其他..."
+    }
+  },
+  "triggerTags": {
+    "failure": "失敗",
+    "rejection": "被拒絕",
+    "control": "失控感",
+    "uncertainty": "不確定",
+    "shame": "羞恥感",
+    "other": "其他"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "散步",
+      "affirmation": "呼吸一下新鮮空氣是很好的重置方式。哪怕只是兩分鐘，也能改變你的視角。"
+    },
+    "water": {
+      "label": "喝水",
+      "affirmation": "補水是善待自己的一個小舉動。你值得這樣對待自己。"
+    },
+    "pause": {
+      "label": "暫停",
+      "affirmation": "允許自己暫停一下，需要真正的力量。"
+    },
+    "message": {
+      "label": "給某人發訊息",
+      "affirmation": "主動聯絡別人是你能做的最勇敢的事情之一。"
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "接下來的10分鐘。",
+    "whatCanYouDo": "現在你能做的一件事是什麼？",
+    "defaultAffirmation": "這是個很好的選擇。你可以做到。"
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "紮根方案",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place both hands under cold water or hold something cold. Focus on the temperature against your skin."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Say to yourself: \"I am having a panic attack. It will pass. My body is safe.\""
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "5-4-3-2-1: Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Drink a glass of cold water slowly. Feel each sip."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You made it through. Your body is calming down. Schedule a check in for later."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "敘事核查",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place one hand on your chest. Breathe slowly. Feel your heartbeat settling."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What story is your mind telling you? Name it: \"The story I'm telling myself is...\""
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "What would a friend say about this situation? Is there another way to read what happened?"
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Write one sentence about what you actually know vs. what you're assuming."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You separated fact from fear. That takes courage. Check in with yourself later."
+        }
+      ]
+    },
+    "work": {
+      "name": "邊界重置",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Drop your shoulders away from your ears. Unclench your jaw. Relax your hands."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What specifically is overwhelming you? Name just one thing. not everything."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "What is in your control right now? What is not? Let go of what isn't."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Choose the smallest possible next step. Just one. Write it down or say it aloud."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You don't have to solve it all. One step is enough. Check in later."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "危機支援",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "You are here. You are breathing. Place both feet flat on the floor and feel the ground."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What you're feeling is real and it matters. You don't have to face this alone."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "This moment of pain is not permanent. You have survived hard moments before."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Please reach out now. call Samaritans (116 123), text SHOUT to 85258, or call 999."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You matter. Reaching out is strength, not weakness."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "思維解離",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Close your eyes. Take three slow breaths. Feel the weight of your body in the chair."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Notice the thought loop. Label it: \"I'm having the thought that...\" Don't fight it."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Imagine placing each thought on a leaf floating down a stream. Watch them drift away."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Set a 10-minute timer. Give yourself permission to think about it later. not now."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You broke the loop. That's powerful. Check in with yourself in a couple of hours."
+        }
+      ]
+    },
+    "shame": {
+      "name": "自我關懷",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Wrap your arms around yourself gently. This is called a \"self-hold.\" Breathe."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Whose voice is shaming you? Is it yours, or someone else's? Name it."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Would you say this to someone you love? Speak to yourself the way you'd speak to them."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Write one thing you did well today. however small. Own it."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Shame loses power when you name it. You just did something brave."
+        }
+      ]
+    },
+    "anger": {
+      "name": "身體釋放",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Tense every muscle in your body for 5 seconds. Then release completely. Repeat twice."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What's underneath the anger? Hurt? Fear? Frustration? Name what's really there."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Count backwards from 10. With each number, imagine the intensity dropping by 10%."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Move your body. walk, stretch, or shake your hands out. Release the energy physically."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You chose to pause instead of react. That's real strength. Check in later."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "連線方案",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place a hand on your heart. Feel its warmth. You are here, and you matter."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "Say it: \"I feel lonely right now.\" Naming it takes away some of its power."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Loneliness is a feeling, not a fact. Think of one person who would be glad to hear from you."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Send a simple message to someone. even just \"Hey, thinking of you.\" Connection starts small."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You reached out. That takes courage. Check in with yourself later."
+        }
+      ]
+    },
+    "grief": {
+      "name": "悲傷承載",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Let your body be still. Place both hands on your lap. There is no rush here."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What are you grieving right now? Name it gently. a person, a time, a version of yourself."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Grief is love with nowhere to go. It means something mattered deeply to you."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Do one gentle thing for yourself right now. a warm drink, a blanket, a moment of stillness."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You honoured what you feel. That is enough for now. Be gentle with yourself today."
+        }
+      ]
+    },
+    "health": {
+      "name": "身體信任",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Place your feet flat on the ground. Feel the solidity beneath you. Your body is here, right now."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What symptom or fear is your mind fixating on? Name the worry, not the diagnosis."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "Anxiety amplifies sensation. Ask: \"What do I actually know right now vs. what am I imagining?\""
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Write down one fact about your health that is true right now. Ground yourself in what is real."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You separated fear from fact. That clarity is powerful. Check in later."
+        }
+      ]
+    },
+    "financial": {
+      "name": "掌控盤點",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Unclench your hands. Drop your shoulders. Take three slow breaths. Money stress lives in the body too."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What exactly is the fear? Name the specific worry. not \"everything,\" just one thing."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "What is in your control today? What is not? Focus only on what you can influence right now."
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Identify the smallest next step. check a balance, make one call, write one number down."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You faced it instead of avoiding it. That's real progress. One step at a time."
+        }
+      ]
+    },
+    "custom": {
+      "name": "通用支援",
+      "stages": [
+        {
+          "title": "Slow Body",
+          "instruction": "Pause. Place both feet on the floor. Take three deep breaths. in through the nose, out through the mouth."
+        },
+        {
+          "title": "Name Emotion",
+          "instruction": "What are you feeling right now? Try to name it in one word. There's no wrong answer."
+        },
+        {
+          "title": "Cognitive Reframe",
+          "instruction": "This feeling is temporary. What would you tell a close friend going through the same thing?"
+        },
+        {
+          "title": "Immediate Action",
+          "instruction": "Choose one small thing you can do right now to care for yourself. move, drink water, step outside."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "You paused and chose yourself. That matters. Check in with yourself in a couple of hours."
+        }
+      ]
+    }
+  }
+}
