@@ -1,0 +1,120 @@
+{
+  "description": "Akpa nka ọgwụgwọ nke gị bụ {{count}}. Nka ọ bụla bụ omume aka ị nwere ike iji n'oge ọ bụla iji chịkwaa nrụgide uche, hazie mmetụta uche, ma wuo ike iju ihe. Pịa nka ọ bụla iji mụtakwuo ma malite imegharị ya.",
+  "header": {
+    "title": "Ọbá Akwụkwọ Nka Gị",
+    "backToDashboard": "Dashboard"
+  },
+  "search": {
+    "placeholder": "Chọọ site n'aha nka, ngalaba, ma ọ bụ ihe ị chọrọ enyemaka na ya...",
+    "noResults": "Anyị enweghị ike ịchọta nka ọ bụla dabara na ọchụchọ gị. Nwaa okwu ọzọ ma ọ bụ chọgharịa site na ngalaba dị n'elu.",
+    "clearSearch": "Hichapụ ọchụchọ"
+  },
+  "list": {
+    "allSkills": "Nka Niile",
+    "favorites": "Ihe A Hụrụ N'anya",
+    "practiced": "Emegharịrị N'oge Na-adịbeghị Anya",
+    "recommended": "Ndị A Tụrụ Aro"
+  },
+  "card": {
+    "practice": "Malite Omume",
+    "duration": "{{minutes}} nkeji",
+    "practiced": "Ị mụbewo nke a ugboro {{count}}",
+    "lastPracticed": "E mere ya ikpeazụ na {{date}}",
+    "confidence": "Ntụkwasị obi: {{level}}/5"
+  },
+  "practice": {
+    "start": "Malite Omume",
+    "pause": "Kwụsị Nwa Oge",
+    "resume": "Gaa N'ihu",
+    "complete": "Mezuo",
+    "skip": "Wụlie",
+    "instructions": "Ntụziaka Nzọụkwụ Ọ Bụla",
+    "listenAloud": "Gee Ya Ntị N'olu Dara Ụda",
+    "stopAudio": "Kwụsị Ụda",
+    "beginPractice": "Adị m Njikere. Malite Omume",
+    "quickReference": "Nduzi Nzọụkwụ Ọ Bụla (soro ya)",
+    "donePracticing": "Emechaala m. Mezuo Omume",
+    "niceWork": "Ezigbo ọrụ ịmezu omume gị!",
+    "practicedFor": "Ị ji {{time}} mee nka a. Oge ọ bụla na-eba uru n'iwu ike iju ihe.",
+    "confidenceQuestion": "Site na 1 ruo 5, olee otu ntụkwasị obi gị dị maka iji nka a n'onwe gị oge ọzọ?",
+    "reflectionsQuestion": "Were ntabi anya chee echiche. Gịnị ka ị chọpụtara n'oge omume a?",
+    "reflectionsPlaceholder": "Dịka ọmụmaatụ: Kedu ka ahụ́ gị dị? E nwere echiche ọ bụla bịara? O nwere ihe ịtụnanya ma ọ bụ ihe siri ike?",
+    "logPractice": "Chekwaa ma Dekọọ Omume A",
+    "introHint": "Gụọ ntụziaka dị n'okpuru, mgbe ahụ pịa malite mgbe ị dị njikere. Ọ dịghị mkpa ime ngwa ngwa. Were oge gị.",
+    "timerHint": "Ihe ndekọ oge bụ naanị maka nsochi. Were ego ọ bụla ị chọrọ. Kwụsị nwa oge mgbe ọ bụla.",
+    "hearAgain": "Nụ ntụziaka ahụ ọzọ",
+    "doItAgain": "Mee ya ọzọ"
+  },
+  "confidence": {
+    "title": "Olee otu ntụkwasị obi gị dị?",
+    "notConfident": "Enweghị ntụkwasị obi",
+    "somewhat": "Nke ntakịrị",
+    "confident": "Enwere ntụkwasị obi",
+    "veryConfident": "Enwere ntụkwasị obi nke ukwuu"
+  },
+  "streak": {
+    "title": "Usoro Omume",
+    "days": "ụbọchị {{count}}",
+    "day": "usoro ụbọchị",
+    "keepGoing": "Ị na-eme nke ọma. gaa n'ihu na usoro gị!",
+    "startStreak": "Mee otu nka taa ka ị malite usoro gị!"
+  },
+  "categories": {
+    "breathing": "Iku Ume",
+    "grounding": "Idozi Onwe",
+    "mindfulness": "Ịmara Onwe",
+    "relaxation": "Izu Ike",
+    "cognitive": "Echiche",
+    "emotional": "Nhazi Mmetụta Uche",
+    "behavioral": "Omume",
+    "social": "Mmekọrịta",
+    "all": "Ngalaba Niile",
+    "description": "Nyochaa nka site na ngalaba iji chọta ihe kacha abara gị uru ugbu a"
+  },
+  "difficulty": {
+    "beginner": "Onye Mbido",
+    "intermediate": "Etiti",
+    "advanced": "Elu"
+  },
+  "daily": {
+    "title": "Nka A Tụrụ Aro Taa",
+    "basedOn": "Dabere na ntinye aka gị na-adịbeghị anya",
+    "tryThis": "Nwaa Nke A"
+  },
+  "skillsPanel": {
+    "description": "Nka ị na-emegharị karịa otu ugboro. Nka ọ bụla na-adị mfe ka ị na-alaghachi na ya, a na-echekwa omume gị n'akụkọ gị.",
+    "searchPlaceholder": "Chọọ nka",
+    "searchAriaLabel": "Chọọ nka",
+    "categories": {
+      "all": "Niile",
+      "breathing": "Iku Ume",
+      "grounding": "Idozi Onwe",
+      "cognitive": "Iche Echiche",
+      "behavioral": "Ime Ihe",
+      "emotional": "Mmetụta Uche",
+      "social": "Ndị Mmadụ"
+    },
+    "noMatch": "Ọ nweghị nka dabara na nke a ugbu a.",
+    "clearSearch": "Hichapụ ọchụchọ"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Edekọla omume!",
+    "practiceLoggedDescription": "Gaa n'ihu na ezigbo ọrụ.",
+    "logErrorTitle": "Njehie",
+    "logErrorDescription": "Enweghị ike idekọ omume. Biko nwaa ọzọ."
+  },
+  "guidedSteps": {
+    "stepOf": "Nzọụkwụ {{current}} nke {{total}}",
+    "paceLabel": "Ọsọ",
+    "paceSlow": "Nwayọọ",
+    "paceGentle": "Nwayọọ nwayọọ",
+    "paceSteady": "Kwụ Otu",
+    "previousStep": "Nzọụkwụ gara aga",
+    "pauseGuide": "Kwụsị nduzi nwa oge",
+    "resumeGuide": "Gaa n'ihu na nduzi",
+    "replayStep": "Megharịa nzọụkwụ a",
+    "turnVoiceOff": "Gbanyụọ olu",
+    "turnVoiceOn": "Gbanye olu",
+    "nextStep": "Nzọụkwụ na-esote"
+  }
+}
