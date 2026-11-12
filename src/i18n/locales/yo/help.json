@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Gba Ìrànlọ́wọ́ Báyìí",
+    "backToDashboard": "Dáṣíbodù"
+  },
+  "emergency": {
+    "title": "Iṣẹ́ Pàjáwìrì",
+    "description": "Pe nọ́mbà pàjáwìrì ní agbègbè rẹ fún ìrànlọ́wọ́ lójúkanná nínú ipò tí ẹ̀mí wà nínú ewu.",
+    "call": "Pe",
+    "police": "Ọlọ́pàá",
+    "ambulance": "Ọ̀kọ̀ Ìwòsàn",
+    "fire": "Iná",
+    "crisis": "Ìlà Ìdààmú",
+    "international": "Àgbáyé",
+    "usCanada": "United States & Canada",
+    "uk": "United Kingdom",
+    "australia": "Australia",
+    "worksInEU": "Ó ń ṣiṣẹ́ ní EU, àti ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè mìíràn",
+    "policeFireMedical": "Ọlọ́pàá, Iná, Ìṣègùn",
+    "emergencyServices": "Iṣẹ́ pàjáwìrì",
+    "tapToCall": "Tẹ nọ́mbà kan láti pè. Tí o kò bá dá ọ lójú èyí tí o óò lò, gbìyànjú 112 (ó ń ṣiṣẹ́ ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè)."
+  },
+  "crisis": {
+    "title": "Ìrànlọ́wọ́ Ìdààmú",
+    "subtitle": "Tí o bá wà nínú ewu lójúkanná, pe iṣẹ́ pàjáwìrì",
+    "hotlines": "Àwọn Ìlà Ìdààmú",
+    "text": "Ìrànlọ́wọ́ Ọ̀rọ̀",
+    "chat": "Ìfọ̀rọ̀wérọ̀ Lórí Ẹ̀rọ",
+    "emergencyNotice": "Tí o bá nímọ̀lára pé o kò lábòbò, tí o ń rò nípa ìpalára ara rẹ, tàbí tí o lè ṣe ìpalára ẹlòmíràn, kàn sí nọ́mbà pàjáwìrì ní agbègbè rẹ lẹ́sẹ̀kẹsẹ̀. Theralink kò lè pèsè iṣẹ́ pàjáwìrì."
+  },
+  "grounding": {
+    "title": "Àwọn Ìlànà Ìdúróṣinṣin",
+    "subtitle": "Gbìyànjú àwọn ìlànà rírọrùn wọ̀nyí láti ràn ọ́ lọ́wọ́ láti mú ọ̀nà ẹ̀mí rẹ balẹ̀ nísinsinyí.",
+    "tip1": "Mí mímí díẹ̀díẹ̀: fà sí inú fún ìṣẹ́jú-ààyá mẹ́rin, fà jáde fún ìṣẹ́jú-ààyá mẹ́fà (ṣe é ní ìgbà márùn-ún).",
+    "tip2": "Pe orúkọ nǹkan márùn-ún tí o rí, mẹ́rin tí o nímọ̀lára, mẹ́ta tí o gbọ́.",
+    "tip3": "Lọ sí ibi tí ó léwu dínà, tí ó sì ní ìmọ́lẹ̀ tí ó bá ṣeéṣe.",
+    "breathing": "Mímí Apótí",
+    "breathingDesc": "Mí sí inú fún ìṣẹ́jú-ààyá 4, dúró fún 4, mí jáde fún 4, dúró fún 4",
+    "fiveSenses": "Ìlànà 5-4-3-2-1",
+    "fiveSensesDesc": "Ṣàkíyèsí nǹkan márùn-ún tí o rí, mẹ́rin tí o gbọ́, mẹ́ta tí o nímọ̀lára, méjì tí o ń rí òórùn, ọ̀kan tí o ń tọ́wò",
+    "coldWater": "Omi Tútù",
+    "coldWaterDesc": "Fi omi tútù sí ojú rẹ tàbí gbé yìnyín mú"
+  },
+  "resources": {
+    "title": "Àwọn Ohun Èlò Ìrànlọ́wọ́",
+    "articles": "Àwọn Àpilẹ̀kọ",
+    "videos": "Àwọn Fídíò",
+    "apps": "Àwọn Ẹ̀rọ Tí A Dámọ̀ràn",
+    "findSupportHeading": "Wá ìrànlọ́wọ́ ní ibi tí o wà",
+    "inCountry": "Àwọn Ohun Èlò ní {{country}}",
+    "globalResources": "Àwọn Ohun Èlò Àgbáyé",
+    "byCountry": "Àwọn Ohun Èlò Nípa Orílẹ̀-Èdè",
+    "visitWebsite": "Ṣàbẹ̀wò Sí Ojú-Òpó Wẹ́ẹ̀bù",
+    "varyByCountry": "Iṣẹ́ pàjáwìrì yàtọ̀ láti orílẹ̀-èdè sí orílẹ̀-èdè.",
+    "noResourcesNotice": "Tí o bá wà nínú ewu lójúkanná, kàn sí nọ́mbà pàjáwìrì ní agbègbè rẹ. A kò síbẹ̀ ní ohun èlò ìdààmú pàtó fún {{country}}.",
+    "howToFind": "Bí a ṣe lè rí ìrànlọ́wọ́ ní agbègbè rẹ:",
+    "searchTip": "Wá \"ìlà ìdààmú [orílẹ̀-èdè rẹ]\" tàbí \"ìlà ìrànlọ́wọ́ ìlera ọpọlọ\"",
+    "hospitalTip": "Kàn sí àwọn ilé-ìwòsàn tàbí iṣẹ́ ìlera ní agbègbè rẹ fún ìrànlọ́wọ́ pàjáwìrì ti ìlera ọpọlọ",
+    "generalEmergencyTip": "Ní ọ̀pọ̀lọpọ̀ orílẹ̀-èdè, iṣẹ́ pàjáwìrì gbogbogbò (bí 911, 999, tàbí 112) lè ràn ọ́ lọ́wọ́",
+    "findHelpline": "Wá Ìlà Ìrànlọ́wọ́ (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Balẹ̀ Báyìí",
+    "subtitle": "Àwọn ohun èlò ìdarí fún pàjáwìrì",
+    "startExercise": "Bẹ̀rẹ̀ Eré Ìdárayá",
+    "breathe": "Mí pẹ̀lú mi",
+    "youAreSafe": "O wà láàbò"
+  },
+  "professional": {
+    "title": "Ìrànlọ́wọ́ Akọ́ṣẹ́mọṣẹ́",
+    "findTherapist": "Wá Onímọ̀-Ìtọ́jú Kan",
+    "talkToSomeone": "Sọ̀rọ̀ Pẹ̀lú Ẹnìkan",
+    "scheduleSession": "Ṣètò Ìpàdé Kan"
+  },
+  "safety": {
+    "title": "Ìṣètò Ìláàbò",
+    "warningSigns": "Àwọn Àmì Ìkìlọ̀",
+    "copingStrategies": "Àwọn Ọgbọ́n Ìdojúkọ",
+    "supportContacts": "Àwọn Olùbánisọ̀rọ̀ Ìrànlọ́wọ́"
+  }
+}
