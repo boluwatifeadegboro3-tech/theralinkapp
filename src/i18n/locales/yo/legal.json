@@ -1,0 +1,632 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Ìlànà Ìpamọ́",
+    "pageDescription": "Kẹ́kọ̀ọ́ bí Theralink ṣe ń kó, ń lo, àti ń dáàbòbo dátà ara ẹni rẹ ní bíbá UK GDPR àti Òfin Ìdáàbòbò Dátà 2018 mu.",
+    "backToHome": "Padà Sí Ilé",
+    "title": "Ìlànà Ìpamọ́",
+    "effectiveDate": "Ọjọ́ Tí Ó Bẹ̀rẹ̀ Ṣíṣẹ́: {{date}}",
+    "lastUpdated": "Ìgbà Tí Ó Kẹ́yìn Di Ìmúdójúiwọ̀n: {{date}}",
+    "introWelcome": "Káàbọ̀ sí Theralink (\"àwa\", \"wa\", \"wa\").",
+    "introNotMedical": "Theralink jẹ́ pèpéle ìdarí-ara-ẹni àti ìrànlọ́wọ́ ìmọ̀lára. <1>Kì í ṣe iṣẹ́ ìṣègùn tàbí ìtọ́jú.</1>",
+    "introExplains": "Ìlànà Ìpamọ́ yìí ń ṣàlàyé bí a ṣe ń kó, lo, fi pamọ́, àti dáàbòbo dátà ara ẹni rẹ ní bíbá <1>UK GDPR</1> àti <3>Òfin Ìdáàbòbò Dátà 2018</3> mu.",
+    "section1Title": "1. Ẹni Tí À Ń Jẹ́",
+    "section1Intro": "Theralink ni a ń ṣiṣẹ́ lé e lórí láti ọ̀dọ̀:",
+    "section1Email": "Í-méèlì: <1>info@theralinkapp.me</1>",
+    "section1Location": "Ipò: United Kingdom",
+    "section1Controller": "Àwa ni <1>olùṣàkóso dátà</1> fún dátà ara ẹni rẹ.",
+    "section2Title": "2. Dátà Tí À Ń Kó",
+    "section2Intro": "A lè kó kí a sì ṣiṣẹ́ dátà wọ̀nyí:",
+    "section2AccountTitle": "A. Àlàyé Àkáǹtì",
+    "section2AccountName": "Orúkọ (tí a bá pèsè)",
+    "section2AccountEmail": "Àdírẹ́sì í-méèlì",
+    "section2AccountPassword": "Ọ̀rọ̀ ìpamọ́ (tí a dáàmùrè)",
+    "section2ContentTitle": "B. Àkóónú Tí Olùlò Dá",
+    "section2ContentReflections": "Àwọn ìrònú",
+    "section2ContentRatings": "Àwọn àmì ìmọ̀lára",
+    "section2ContentJournals": "Àwọn ìwé-ìròyìn",
+    "section2ContentCheckIns": "Àwọn ìdáhùn ìyẹ̀wò-ìpò",
+    "section2UsageTitle": "C. Dátà Ìlò",
+    "section2UsageTimestamps": "Àkókò ìpàdé",
+    "section2UsageFeature": "Ìlò ẹ̀yà",
+    "section2UsageDevice": "Irú ẹ̀rọ/ẹ̀rọ aṣàwárí",
+    "section2UsageIp": "Àdírẹ́sì IP (fún ààbò)",
+    "section2CommunicationTitle": "D. Dátà Ìbánisọ̀rọ̀",
+    "section2CommunicationSupport": "Àwọn ìránṣẹ́ tí a fi ránṣẹ́ sí ìrànlọ́wọ́",
+    "section3Title": "3. Bí À Ń Lo Dátà Rẹ",
+    "section3Intro": "À ń lo dátà rẹ láti:",
+    "section3Provide": "Pèsè kí a sì pa pèpéle Theralink mọ́",
+    "section3Enable": "Jẹ́ kí àwọn ohun èlò ìdarí ìmọ̀lára ṣiṣẹ́",
+    "section3Improve": "Mú ìrírí olùlò dára sí i",
+    "section3Monitor": "Ṣàkíyèsí iṣẹ́ àti ààbò",
+    "section3Respond": "Dáhùn sí àwọn ìbéèrè ìrànlọ́wọ́",
+    "section3Prevent": "Dènà ìlò tí kò tọ́ tàbí ìlò aburú pèpéle náà",
+    "section3NoSell": "A kì í tà dátà rẹ.",
+    "section4Title": "4. Ìpìlẹ̀ Òfin Fún Ìṣiṣẹ́ (UK GDPR)",
+    "section4Intro": "À ń ṣiṣẹ́ dátà rẹ lábẹ́:",
+    "section4Consent": "<1>Ìyọ́nda</1> , Nígbà tí o bá dá àkáǹtì tí o sì ń lo pèpéle náà",
+    "section4LegitimateInterest": "<1>Àǹfààní Tí Ó Yẹ</1> , Láti mú iṣẹ́-ṣíṣe dára sí i kí o sì rí i dájú pé ààbò wà",
+    "section4LegalObligation": "<1>Ojúṣe Òfin</1> , Níbi tí òfin bá béèrè",
+    "section4Withdraw": "O lè yọ ìyọ́nda rẹ kúrò nígbàkigbà nípa pípa àkáǹtì rẹ rẹ́.",
+    "section5Title": "5. Ìpamọ́ & Ààbò Dátà",
+    "section5Intro": "À ń gbé àwọn ìgbésẹ̀ ìmọ̀-ẹ̀rọ àti ìṣètò tí ó bá mu láti dáàbòbo dátà rẹ.",
+    "section5Encrypted": "Gbogbo dátà ni a ń fi ránṣẹ́ nípasẹ̀ ìsopọ̀ tí a dáàmùrè (HTTPS).",
+    "section5Stored": "A ń fi dátà pamọ́ sínú àyíká ìmọ̀-ẹ̀rọ tí a ṣàkóso, tí ó sì láàbò.",
+    "section5Restricted": "Ààyè sí àwọn ètò ìṣàkóso ni a ń dín kù.",
+    "section5Safeguards": "À ń fi àwọn ìdáàbòbò sí ààyè láti dènà ààyè tí kò ní àṣẹ.",
+    "section5NoSystem": "Bí a tí ń fi àwọn ìgbésẹ̀ ààbò lágbára sí ààyè, kò sí ẹ̀rọ kan tí ó láàbò 100%.",
+    "section6Title": "6. Ìpamọ́ Dátà",
+    "section6Intro": "À ń pa dátà rẹ mọ́:",
+    "section6Active": "Níwọ̀n ìgbà tí àkáǹtì rẹ bá ń ṣiṣẹ́",
+    "section6Deletion": "Títí tí o bá béèrè fún ìparẹ́",
+    "section6Legal": "Tàbí bí òfin bá béèrè",
+    "section6Inactive": "Àwọn àkáǹtì tí kò ń ṣiṣẹ́ lè parẹ́ lẹ́yìn àkókò àìṣiṣẹ́.",
+    "section7Title": "7. Àwọn Ẹ̀tọ́ Rẹ (UK GDPR)",
+    "section7Intro": "O ní ẹ̀tọ́ láti:",
+    "section7Access": "Ní ààyè sí dátà ara ẹni rẹ",
+    "section7Correct": "Tún dátà tí kò tọ́ ṣe",
+    "section7Deletion": "Béèrè fún ìparẹ́ (Ẹ̀tọ́ Sí Ìparẹ́)",
+    "section7Restrict": "Dín ìṣiṣẹ́ dátà kù",
+    "section7Portability": "Béèrè fún gbígbé dátà kiri",
+    "section7Object": "Tako ìṣiṣẹ́ dátà",
+    "section7ExerciseContact": "Láti lo àwọn ẹ̀tọ́ rẹ, kàn sí:",
+    "section7RespondWithin": "A óò dáhùn láàrin oṣù kan.",
+    "section8Title": "8. Pípín Dátà",
+    "section8NoSellRent": "A kì í tà tàbí fi dátà rẹ sewà.",
+    "section8Intro": "A lè pín dátà pẹ̀lú àwọn wọ̀nyí nìkan:",
+    "section8Hosting": "Àwọn olùpèsè ìkọ́lé ẹ̀rọ",
+    "section8Analytics": "Àwọn olùpèsè ìtúpalẹ̀ (tí ó bá kàn án)",
+    "section8Ai": "Olùpèsè ìṣiṣẹ́ AI kan (lọ́wọ́lọ́wọ́ Lovable AI Gateway), tí a ń lò láti ṣe àwọn ìbéèrè ìyẹ̀wò-ìpò, àwọn ìrònú, àti àwọn ìdáhùn ìfọ̀rọ̀wérọ̀ Thera - a ń fi àkóónú ìyẹ̀wò-ìpò àti ìfọ̀rọ̀wérọ̀ rẹ ránṣẹ́ sí olùpèsè yìí láti dá àwọn ìdáhùn wọ̀nyí, lábẹ́ àdéhùn ìṣiṣẹ́ dátà, a kì í sì lò ó láti kọ́ àwọn àwòṣe rẹ̀",
+    "section8Legal": "Àwọn aláṣẹ òfin tí òfin bá béèrè",
+    "section8ThirdParties": "A béèrè pé kí gbogbo ẹgbẹ́ kẹta pa àwọn ìlànà ààbò dátà mọ́.",
+    "section9Title": "9. Gbígbé Lọ Sí Òkèèrè",
+    "section9Body": "Tí a bá fi dátà pamọ́ ní ìta UK, à ń rí i dájú pé àwọn ìdáàbòbò tí ó yẹ wà ní ààyè, bí Àwọn Gbólóhùn Àdéhùn Déédé.",
+    "section10Title": "10. Ìpamọ́ Àwọn Ọmọdé",
+    "section10Body": "Theralink kò yẹ fún àwọn olùlò tí kò tí ì pé ọdún 18. A kì í mọ̀ọ́mọ̀ kó dátà láti ọ̀dọ̀ àwọn ọmọdé.",
+    "section11Title": "11. Ìkìlọ̀ Ìṣègùn",
+    "section11NotMedical": "Theralink <1>kì í ṣe iṣẹ́ ìṣègùn</1>, kò sì fúnni ní ìtọ́jú, àyẹ̀wò àìsàn, tàbí ìwòsàn.",
+    "section11Crisis": "Tí o bá ń la ìdààmú ìlera ọpọlọ kọjá, kàn sí iṣẹ́ pàjáwìrì tàbí akọ́ṣẹ́mọṣẹ́ tí a fúnni láṣẹ.",
+    "section12Title": "12. Àwọn Àtúnṣe Sí Ìlànà Yìí",
+    "section12Body": "A lè ṣe ìmúdójúiwọ̀n Ìlànà Ìpamọ́ yìí lẹ́ẹ̀kọ̀ọ̀kan. A óò fi àwọn àtúnṣe sí ojú-ìwé yìí pẹ̀lú ọjọ́ tí ó bẹ̀rẹ̀ ṣíṣẹ́ tuntun.",
+    "section13Title": "13. Kàn Sí Wa",
+    "section13Intro": "Tí o bá ní ìbéèrè nípa ìlànà yìí tàbí dátà rẹ:",
+    "section13Email": "Í-méèlì: <1>info@theralinkapp.me</1>",
+    "section13Location": "Ipò: United Kingdom"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Àwọn Òfin Iṣẹ́",
+    "pageTitle": "Àwọn Òfin Iṣẹ́",
+    "effectiveBadge": "Ó ń ṣiṣẹ́ lọ́gán",
+    "lastUpdatedLine": "Ìgbà tí ó kẹ́yìn di ìmúdójúiwọ̀n: <1>26 March 2026</1> · Àwọn Òfin wọ̀nyí ń darí ìlò Theralink rẹ tí Theralink Ltd ń ṣiṣẹ́ lé e lórí.",
+    "disclaimerBanner": "Theralink jẹ́ ohun èlò ìrànlọ́wọ́, <1>KÌ Í ṢE</1> iṣẹ́ ìdààmú tàbí ìtọ́jú ìṣègùn. Tí o bá wà nínú ewu lójúkanná, pe iṣẹ́ pàjáwìrì báyìí.",
+    "contentsLabel": "Àkóónú",
+    "introParagraph": "Àwọn Òfin Iṣẹ́ wọ̀nyí (\"Àwọn Òfin\") ń darí ìlò pèpéle Theralink rẹ. Nípa dídá àkáǹtì tàbí lílò àwọn iṣẹ́ wa, o gbà láti tẹ̀lé Àwọn Òfin wọ̀nyí. Jọ̀wọ́ ka wọ́n dáradára.",
+    "contactHeading": "Àwọn Ìbéèrè Nípa Àwọn Òfin Wọ̀nyí?",
+    "contactSubheading": "Àwọn ẹgbẹ́ òfin àti ìpamọ́ wa máa ń dùn láti ràn ọ́ lọ́wọ́.",
+    "contactLegalLabel": "Àwọn ìbéèrè òfin:",
+    "contactDataLabel": "Àwọn ìbéèrè dátà:",
+    "contactGeneralLabel": "Gbogbogbò:",
+    "footerPrivacyPolicy": "Ìlànà Ìpamọ́",
+    "footerCrisisResources": "Àwọn Ohun Èlò Ìdààmú",
+    "footerBackToApp": "Padà Sí Ẹ̀rọ",
+    "section1": {
+      "title": "1. Ààlà Pèpéle",
+      "intro": "Theralink jẹ́ ohun èlò ìrànlọ́wọ́ àlàáfíà dídíjítà tí a ṣe láti ràn àwọn ẹnìkọ̀ọ̀kan lọ́wọ́ pẹ̀lú ìdarí ìmọ̀lára, ìrònú, àti àwọn eré ìdárayá ìrànlọ́wọ́-ara-ẹni tí a darí láàrin àwọn ìpàdé ìtọ́jú. Theralink KÌ Í ṣe iṣẹ́ ìtọ́jú, ìtọ́jú ìṣègùn, iṣẹ́ ìṣègùn, tàbí pèpéle ìdásí ìdààmú.",
+      "para1": "Nípa lílò Theralink o gbà pé:",
+      "bullet1": "Pèpéle náà ń fi kún ṣùgbọ́n kì í rọ́pò ìtọ́jú akọ́ṣẹ́mọṣẹ́, ìdámọ̀ràn, tàbí ìtọ́jú ọpọlọ.",
+      "bullet2": "Theralink wà fún àwọn ẹnìkọ̀ọ̀kan tí ó ní ìṣòro ìmọ̀lára tàbí ọpọlọ kékeré sí agbedemeji.",
+      "bullet3": "Tí o bá ń la ìṣòro ìlera ọpọlọ tí ó le tàbí tí ó díjú kọjá, o yẹ kí o wá ìrànlọ́wọ́ akọ́ṣẹ́mọṣẹ́ tí ó yẹ."
+    },
+    "section2": {
+      "title": "2. Ojúṣe Ìṣègùn & Ìkìlọ̀ Ìdààmú",
+      "intro": "Theralink kò gbé ojúṣe ìṣègùn fún olùlò kankan. Pèpéle náà kò fúnni ní àyẹ̀wò àìsàn, ìwé-oògùn, tàbí àyẹ̀wò ìṣègùn.",
+      "sub1Heading": "Nínú pàjáwìrì ìlera ọpọlọ tàbí ipò ìdààmú:",
+      "sub1Bullet1": "Pe iṣẹ́ pàjáwìrì (f.à., 999 ní UK, 911 ní US).",
+      "sub1Bullet2": "Kàn sí ìlà ìdààmú bí Samaritans (116 123 , UK) tàbí ìbájọ̀ rẹ̀ ní agbègbè rẹ.",
+      "sub1Bullet3": "Ṣàbẹ̀wò sí A&E / ẹ̀ka pàjáwìrì tí ó súnmọ́ ọ jùlọ.",
+      "sub2Heading": "Àwọn ìdíwọ̀n pàtàkì:",
+      "sub2Bullet1": "Tí o bá fihàn ìrònú ìgbẹ̀mí-ara-ẹni, ìpalára-ara-ẹni, tàbí ewu tí ó súnmọ́ sí ara rẹ tàbí ẹlòmíràn, Theralink yóò darí rẹ sí àwọn ohun èlò ìdààmú. Èyí jẹ́ ẹ̀yà ààbò, kì í ṣe ìdásí ìṣègùn.",
+      "sub2Bullet2": "Theralink kò lè kàn sí iṣẹ́ pàjáwìrì fún ọ.",
+      "sub2Bullet3": "Àwọn onímọ̀-ìtọ́jú lórí pèpéle náà jẹ́ akọ́ṣẹ́mọṣẹ́ tí ó dá wà. Theralink kì í gbaṣẹ́ fún àwọn onímọ̀-ìtọ́jú kò sì gba ojúṣe kankan fún ìmọ̀ràn, ìwà, tàbí àwọn ìpinnu akọ́ṣẹ́mọṣẹ́ onímọ̀-ìtọ́jú kankan tí ó ń lo pèpéle náà."
+    },
+    "section3": {
+      "title": "3. Ìdáàbòbò Dátà & Ìkọ̀kọ̀",
+      "intro": "A ń fi ìpamọ́ àti ìkọ̀kọ̀ rẹ ṣe pàtàkì. Dátà ìlera ọpọlọ ni a ṣàpèjúwe gẹ́gẹ́ bí Dátà Ẹ̀ka Pàtàkì lábẹ́ UK GDPR.",
+      "sub1Heading": "Bí a ṣe ń dáàbòbo dátà rẹ:",
+      "sub1Bullet1": "Gbogbo dátà ni a dáàmùrè nígbà tí ó bá wà ní ìpamọ́ (AES-256) àti nígbà ìrékọjá (TLS 1.3).",
+      "sub1Bullet2": "Ààbò Ipele-Ẹsẹ̀ Tí Ó Le (RLS) ń rí i dájú pé ìwọ àti onímọ̀-ìtọ́jú tí o ti sopọ̀ mọ́ nìkan ló lè ní ààyè sí dátà rẹ.",
+      "sub1Bullet3": "A kì í tà, fi sewà, tàbí pín dátà ara ẹni rẹ pẹ̀lú ẹgbẹ́ kẹta fún ìpolówó.",
+      "sub1Bullet4": "Àwọn àkọsílẹ̀ ìyẹ̀wò ń kọ gbogbo ààyè sí dátà tí ó ní ìtumọ̀ pàtàkì sílẹ̀ fún ojúṣe.",
+      "sub2Heading": "Ìpamọ́ dátà:",
+      "sub2Bullet1": "O lè béèrè fún ìparẹ́ àkáǹtì àti dátà rẹ nígbàkigbà nípasẹ̀ Ìṣètò Ìwé Àkọsílẹ̀.",
+      "sub2Bullet2": "Àwọn dátà ìtúpalẹ̀ kan tí a kò fi orúkọ sí lè wà ní ìpamọ́ fún ìmúdára pèpéle.",
+      "sub2Bullet3": "Fún àlàyé pípé, wo Ìlànà Ìpamọ́ wa ní theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Àwọn Ojúṣe Olùlò",
+      "intro": "Nípa lílò Theralink o gbà láti:",
+      "bullet1": "Lo pèpéle náà fún ìrànlọ́wọ́ ìlera ọpọlọ ara ẹni nìkan, kì í ṣe fún àfojúsùn tí kò bá òfin mu.",
+      "bullet2": "Pèsè àlàyé tí ó tọ́ nígbà ìbẹ̀rẹ̀ àti ìṣètò àkáǹtì.",
+      "bullet3": "Kò gbọ́dọ̀ pín àwọn àmì ìwọlé rẹ pẹ̀lú ẹlòmíràn.",
+      "bullet4": "Kò gbọ́dọ̀ gbìyànjú láti ní ààyè sí dátà àwọn olùlò mìíràn.",
+      "bullet5": "Wá ìrànlọ́wọ́ akọ́ṣẹ́mọṣẹ́ pàjáwìrì tí ààbò rẹ bá wà nínú ewu.",
+      "bullet6": "Fi ọ̀wọ̀ bá àwọn ọmọ ẹgbẹ́ àwùjọ mìíràn nínú Àwọn Àyíká Ẹgbẹ́.",
+      "bullet7": "Kò gbọ́dọ̀ lo pèpéle náà láti yọ ẹnìkan lẹ́nu, dẹ́rùbà, tàbí fi ìpalára hàn sí ẹlòmíràn.",
+      "para1": "Ìrúfin àwọn òfin wọ̀nyí lè mú kí a dá àkáǹtì dúró tàbí kí a pa á."
+    },
+    "section5": {
+      "title": "5. Ìtumọ̀ Pàtàkì Dátà Ìlera Ọpọlọ",
+      "intro": "O yé ọ tí o sì gbà pé:",
+      "bullet1": "Àlàyé tí o pín lórí Theralink (àwọn ìyẹ̀wò-ìpò, àkọsílẹ̀ ìwé-ìròyìn, àwọn ìfọ̀rọ̀wérọ̀, àwọn àyẹ̀wò) jẹ́ dátà ìlera ọpọlọ tí ó ní ìtumọ̀ pàtàkì.",
+      "bullet2": "A ń ṣiṣẹ́ dátà yìí láti pèsè àwọn ẹ̀yà ìrànlọ́wọ́ tí a ṣe fún ọ.",
+      "bullet3": "Onímọ̀-ìtọ́jú tí o ti sopọ̀ mọ́ (tí ó bá sí) lè ní ààyè sí dátà tí o pín pẹ̀lú wọn gẹ́gẹ́ bí apá kan nínú ìbáṣepọ̀ ìtọ́jú rẹ.",
+      "bullet4": "Àwọn ìjìnlẹ̀ òye tí AI dá kì í ṣe àyẹ̀wò ìṣègùn, a kò sì yẹ kí a gbẹ́kẹ̀lé wọn bẹ́ẹ̀.",
+      "bullet5": "Theralink ń lo àwòṣe AI tí ó fojú sí ìpamọ́. A ń lo àwọn ìfọ̀rọ̀wérọ̀ rẹ pẹ̀lú Thera (olùbá AI) láti pèsè ìdáhùn nínú ìpàdé náà nìkan."
+    },
+    "section6": {
+      "title": "6. Ìdíwọ̀n Ojúṣe",
+      "intro": "Títí dé ìwọ̀n tí òfin bá gbà láàyè:",
+      "bullet1": "Theralink ń pèsè pèpéle náà \"bí ó ti rí\" láì sí ẹ̀rí irú kankan.",
+      "bullet2": "Theralink kò ní ojúṣe fún ìnira ìmọ̀lára, ìpalára, tàbí àbájáde búburú tí ó wá láti ìlò pèpéle náà.",
+      "bullet3": "Theralink kò ní ojúṣe fún ìwà tàbí ìmọ̀ràn àwọn onímọ̀-ìtọ́jú tí ó dá wà lórí pèpéle náà.",
+      "bullet4": "Àpapọ̀ ojúṣe Theralink sí ọ fún ìbéèrè kankan kì yóò kọjá iye tí o san fún iṣẹ́ náà ní oṣù 12 tí ó kọjá.",
+      "para1": "Àwọn ìdíwọ̀n wọ̀nyí kì í ṣiṣẹ́ níbi tí òfin tí ó bá kàn án kọ̀ (f.à., nínú ọ̀rọ̀ àìní-ìtọ́jú ńlá tàbí jìbìtì)."
+    },
+    "section7": {
+      "title": "7. Òfin Tí Ó Ń Darí",
+      "intro": "Àwọn Òfin wọ̀nyí ni òfin England àti Wales ń darí. Àwọn ìjà kankan tí ó jáde láti inú tàbí tí ó kàn Àwọn Òfin wọ̀nyí yóò wà lábẹ́ àṣẹ àwọn ilé-ẹjọ́ England àti Wales nìkan.",
+      "bullet1": "Tí a bá rí pé ọ̀rọ̀ kan nínú Àwọn Òfin wọ̀nyí kò lè ṣiṣẹ́, àwọn ọ̀rọ̀ tí ó kù yóò ṣì ṣiṣẹ́ ní kíkún.",
+      "bullet2": "Àìmúṣẹ ẹ̀tọ́ tàbí ọ̀rọ̀ kan nínú Àwọn Òfin wọ̀nyí láti ọ̀dọ̀ wa kì yóò ka á sí ìjọ̀wọ́ ẹ̀tọ́ yẹn sílẹ̀.",
+      "bullet3": "Àwọn Òfin wọ̀nyí jẹ́ àdéhùn pípé láàrin ìwọ àti Theralink nípa ìlò pèpéle náà."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Ìgbéléwọ̀n Ìpa Ìdáàbòbò Dátà",
+    "pageDescription": "DPIA Theralink. àkójọ dátà, ìpìlẹ̀ òfin, ewu, àti àwọn ìtúnṣe fún ìṣiṣẹ́ dátà ìrànlọ́wọ́ ìlera ọpọlọ lábẹ́ UK GDPR.",
+    "backToTrust": "Padà Sí Ìgbẹ́kẹ̀lé & Ààbò",
+    "title": "Ìgbéléwọ̀n Ìpa Ìdáàbòbò Dátà",
+    "lastReviewed": "Ìgbà Tí Ó Kẹ́yìn Ṣàyẹ̀wò: {{date}}",
+    "intro": "Nítorí pé Theralink ń ṣiṣẹ́ àlàyé tí ó kàn ìrànlọ́wọ́ ìlera ọpọlọ, à ń pa Ìgbéléwọ̀n Ìpa Ìdáàbòbò Dátà kan mọ́ ní ìbámu pẹ̀lú ìtọ́ni Abala 35 UK GDPR láti ọ̀dọ̀ ICO. Ojú-ìwé yìí jẹ́ àkópọ̀ gbogbogbò; a ń ṣàyẹ̀wò ìwé àkọsílẹ̀ inú pípé ní ọdún kan ó kéré tán.",
+    "section1": {
+      "title": "1. Ààlà Ìṣiṣẹ́",
+      "body": "Theralink jẹ́ pèpéle ìdarí-ara-ẹni tí a tò délẹ̀ àti ìrànlọ́wọ́ láàrin àwọn ìpàdé tí àwọn alábàárà ń lò papọ̀ pẹ̀lú, àti pẹ̀lú ìyọ́nda, onímọ̀-ìtọ́jú wọn. Kì í ṣe iṣẹ́ ìṣègùn. Ojúṣe ìṣègùn wà pẹ̀lú onímọ̀-ìtọ́jú tí a fún láṣẹ."
+    },
+    "section2": {
+      "title": "2. Àkójọ Dátà",
+      "headerCategory": "Ẹ̀ka Dátà",
+      "headerPurpose": "Góńgó",
+      "headerRetention": "Ìpamọ́",
+      "row1Category": "Àkáǹtì (í-méèlì, ìpè-àmì)",
+      "row1Purpose": "Ìfọwọ́sí Ìdánimọ̀",
+      "row1Retention": "Títí dé ìparẹ́ àkáǹtì",
+      "row2Category": "Ìyẹ̀wò-ìpò ìmọ̀lára / másùnmáwo",
+      "row2Purpose": "Títọpinpin ìdarí-ara-ẹni",
+      "row2Retention": "Títí dé ìparẹ́ àkáǹtì",
+      "row3Category": "Àwọn ìrònú, ìwé-ìròyìn",
+      "row3Purpose": "Àkóónú tí olùlò ní",
+      "row3Retention": "Títí dé ìparẹ́ àkáǹtì",
+      "row4Category": "Àwọn ìránṣẹ́ onímọ̀-ìtọ́jú, alábàárà",
+      "row4Purpose": "Ìbánisọ̀rọ̀ láàrin àwọn ìpàdé",
+      "row4Retention": "Títí tí ẹnikẹ́ni nínú méjèèjì bá parẹ́",
+      "row5Category": "Àwọn àyẹ̀wò ìṣègùn (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Títọpinpin àbájáde pẹ̀lú ìyọ́nda",
+      "row5Retention": "Títí dé ìparẹ́ àkáǹtì",
+      "row6Category": "Àkọsílẹ̀ ìyẹ̀wò ti ààyè onímọ̀-ìtọ́jú",
+      "row6Purpose": "Ojúṣe",
+      "row6Retention": "Oṣù 24",
+      "row7Category": "Ìsanwó (àwọn onímọ̀-ìtọ́jú nìkan)",
+      "row7Purpose": "Ìṣàkóso ìforúkọsílẹ̀",
+      "row7Retention": "Bí òfin orí-owó bá béèrè"
+    },
+    "section3": {
+      "title": "3. Ìpìlẹ̀ Òfin",
+      "bullet1": "<1>Ìyọ́nda (Abala 6(1)(a) àti Abala 9(2)(a)):</1> Fún ìdásílẹ̀ àkáǹtì, àkóónú tí ó kàn ìlera ọpọlọ, àti pípín dátà pẹ̀lú onímọ̀-ìtọ́jú.",
+      "bullet2": "<1>Àdéhùn (Abala 6(1)(b)):</1> Láti pèsè iṣẹ́ tí olùlò forúkọsílẹ̀ fún.",
+      "bullet3": "<1>Àǹfààní Tí Ó Yẹ (Abala 6(1)(f)):</1> Ààbò pèpéle, ìdènà ìlò aburú, àti àkọsílẹ̀ ìyẹ̀wò.",
+      "bullet4": "<1>Ojúṣe Òfin (Abala 6(1)(c)):</1> Ìdáhùn sí àwọn ìbéèrè tí ó bá òfin mu àti àwọn ìfitónilétí ìrúfin."
+    },
+    "section4": {
+      "title": "4. Àkọsílẹ̀ Ewu & Àwọn Ìtúnṣe",
+      "likelihoodImpactLine": "Ìṣeéṣe: {{likelihood}} · Ìpa: {{impact}}",
+      "risk1": {
+        "risk": "Ààyè tí kò ní àṣẹ sí àkáǹtì tàbí àkóónú alábàárà",
+        "likelihood": "Kékeré",
+        "impact": "Gíga",
+        "mitigation1": "Ààbò Ipele-Ẹsẹ̀ lórí gbogbo tábìlì dátà olùlò",
+        "mitigation2": "Ìdáàbòbò ọ̀rọ̀ ìpamọ́ tí ó jò (HIBP) tí a fi lò",
+        "mitigation3": "Ìfọwọ́sí ìgbésẹ̀-méjì wà fún àwọn àkáǹtì onímọ̀-ìtọ́jú",
+        "mitigation4": "Kò sí ìforúkọsílẹ̀ aláìníkọ; ìfọwọ́sí àmì-ìpàdé tí ó ṣe kedere"
+      },
+      "risk2": {
+        "risk": "Onímọ̀-ìtọ́jú tí ń wo dátà alábàárà tí kò tọ́",
+        "likelihood": "Kékeré Gidigidi",
+        "impact": "Gíga",
+        "mitigation1": "Ààyè onímọ̀-ìtọ́jú tí a ṣàkóso nípasẹ̀ tábìlì ìbáṣepọ̀ `therapist_clients`",
+        "mitigation2": "Àwọn ìgbésẹ̀ `SECURITY DEFINER` ní ìhà ẹ̀rọ ń fi àyẹ̀wò ààyè lò",
+        "mitigation3": "Ìwòye kọ̀ọ̀kan tí ó ní ìtumọ̀ pàtàkì ń kọ sí àkọsílẹ̀ ìyẹ̀wò tí a kò lè yí padà"
+      },
+      "risk3": {
+        "risk": "Ìrúfin dátà olùpèsè",
+        "likelihood": "Kékeré",
+        "impact": "Gíga",
+        "mitigation1": "Àkójọ olùṣiṣẹ́-kéjì tí a yẹ̀wò, tí a sì dín kù pẹ̀lú SCCs níbi tí ó bá kàn án",
+        "mitigation2": "AES-256 nígbà ìpamọ́, TLS 1.3 nígbà ìrékọjá",
+        "mitigation3": "Ìdáhùn sí ìṣẹ̀lẹ̀ tí a kọ sílẹ̀ pẹ̀lú ìfitónilétí ICO wákàtí 72"
+      },
+      "risk4": {
+        "risk": "Ìṣiṣẹ́ AI ti àkóónú tí ó ní ìtumọ̀ pàtàkì",
+        "likelihood": "Agbedemeji",
+        "impact": "Agbedemeji",
+        "mitigation1": "Kò sí ìkọ́ni lórí dátà olùlò",
+        "mitigation2": "Àwọn ìbéèrè ni a ń darí nípasẹ̀ Lovable AI Gateway lábẹ́ SCCs",
+        "mitigation3": "Àwọn ẹ̀yà AI jẹ́ ìyọ́nda-wọlé, tí a sì ṣàpèjúwe ní èdè rírọrùn"
+      },
+      "risk5": {
+        "risk": "Ìlò aburú pèpéle fún ìrànlọ́wọ́ ìdààmú",
+        "likelihood": "Agbedemeji",
+        "impact": "Gíga",
+        "mitigation1": "Ìkìlọ̀ tí ó dúró ṣinṣin pé Theralink kì í ṣe iṣẹ́ ìdààmú",
+        "mitigation2": "Ìmọ̀ ọ̀rọ̀-àmì ń darí àwọn olùlò sí àwọn ohun èlò pàjáwìrì agbègbè ní /get-help",
+        "mitigation3": "Ẹnu-ọ̀nà ìyọ́nda-ààbò tí ó pọndandan nígbà ìbẹ̀rẹ̀"
+      }
+    },
+    "section5": {
+      "title": "5. Ewu Tí Ó Kù",
+      "body": "Lẹ́yìn àwọn ìtúnṣe lókè, a ṣe àyẹ̀wò ewu tí ó kù gẹ́gẹ́ bí <1>kékeré</1>. Àlàfo tí ó tóbi jùlọ tí ó kù ni àìsí ìròyìn ìdánwò ìlúmọ̀nà tí ó dá wà; ìdojúkọ èyí wà lórí ìlànà ààbò wa."
+    },
+    "section6": {
+      "title": "6. Àyẹ̀wò",
+      "body": "A ń ṣàyẹ̀wò DPIA yìí ní ọdún kan ó kéré tán, àti nígbàkigbà tí àtúnṣe tí ó ní ìtumọ̀ pàtàkì bá ṣẹlẹ̀ sí ìṣiṣẹ́ (f.à. olùṣiṣẹ́-kéjì tuntun, ẹ̀ka dátà tuntun, ẹ̀yà tuntun tí ó yí ìpìlẹ̀ òfin padà)."
+    },
+    "section7": {
+      "title": "7. Kàn Sí Wa",
+      "contactLabel": "Olùbánisọ̀rọ̀ Ìdáàbòbò Dátà:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Ìlànà Ìdáhùn Sí Ìṣẹ̀lẹ̀",
+    "pageDescription": "Bí Theralink ṣe ń mọ̀, ń dáhùn sí, àti ń fi àwọn olùlò létí nípa àwọn ìṣẹ̀lẹ̀ ààbò tàbí dátà, ní ìbámu pẹ̀lú ojúṣe ìfitónilétí wákàtí 72 UK GDPR.",
+    "backToTrust": "Padà Sí Ìgbẹ́kẹ̀lé & Ààbò",
+    "title": "Ìlànà Ìdáhùn Sí Ìṣẹ̀lẹ̀",
+    "lastReviewed": "Ìgbà Tí Ó Kẹ́yìn Ṣàyẹ̀wò: {{date}}",
+    "section1": {
+      "title": "1. Góńgó",
+      "body": "Ìlànà yìí ń ṣàpèjúwe bí Theralink ṣe ń mọ̀, ń dá dúró, ń ṣàyẹ̀wò, àti ń fi àwọn alábàáṣepọ̀ létí nípa àwọn ìṣẹ̀lẹ̀ ààbò tàbí dátà ara ẹni. Ó wà kí àwọn onímọ̀-ìtọ́jú àti alábàárà mọ̀ ohun tí wọn yóò retí tí nǹkan kan bá ṣìṣe."
+    },
+    "section2": {
+      "title": "2. Ohun Tí Ó Ka Gẹ́gẹ́ Bí Ìṣẹ̀lẹ̀",
+      "bullet1": "Ààyè, ìfihàn, ìyípadà, tàbí ìpàdánù dátà ara ẹni tí kò ní àṣẹ.",
+      "bullet2": "Ìwólulẹ̀ àwọn ètò ìfọwọ́sí ìdánimọ̀ tàbí àwọn àkáǹtì onímọ̀-ìtọ́jú.",
+      "bullet3": "Ìdáwọ́dúró iṣẹ́ tí ó ju ìṣẹ́jú 30 lọ.",
+      "bullet4": "Ìwá àwòrí ẹ̀rọ kóòdù kan tí ó lè mú ọ̀kan nínú àwọn ohun lókè wá."
+    },
+    "section3": {
+      "title": "3. Ìmọ̀",
+      "intro": "A ń mọ̀ àwọn ìṣẹ̀lẹ̀ nípasẹ̀:",
+      "bullet1": "Àṣàkíyèsí pèpéle láìfọwọ́ṣe àti títọpinpin àṣìṣe.",
+      "bullet2": "Àwọn àyẹ̀wò ààbò àti ìyẹ̀wò database lẹ́ẹ̀kọ̀ọ̀kan.",
+      "bullet3": "Àyẹ̀wò àkọsílẹ̀-ìyẹ̀wò fún àwọn ìgbésẹ̀ tí ó ní ìtumọ̀ pàtàkì (ààyè onímọ̀-ìtọ́jú sí dátà, ìparẹ́ àkáǹtì, ìyípadà ipò).",
+      "bullet4": "Àwọn ìròyìn láti ọ̀dọ̀ àwọn olùlò tàbí àwọn olùwádìí lóde nípasẹ̀ <1>info@theralinkapp.me</1> tàbí <2>ojú-ìwé ìfihàn ojúṣe wa</2>."
+    },
+    "section4": {
+      "title": "4. Ìlà Àkókò Ìdáhùn",
+      "bullet1": "<1>Láàrin wákàtí 1 ti ìmọ̀:</1> Ṣàyẹ̀wò ìròyìn, pín ìwọ̀n, kí o sì bẹ̀rẹ̀ ìdádúró.",
+      "bullet2": "<1>Láàrin wákàtí 24:</1> Mọ ààlà, àwọn olùlò tí ó kàn, àti ìdí gbòǹgbò.",
+      "bullet3": "<1>Láàrin wákàtí 72 ti ìmọ̀ ìrúfin dátà ara ẹni tí ó yẹ:</1> Fi Ilé-Iṣẹ́ Alábòójútó Àlàyé UK (ICO) létí níbi tí Abala 33 UK GDPR bá béèrè.",
+      "bullet4": "<1>Láì sí ìdúró tí kò pọndandan:</1> Fi àwọn olùlò tí ó kàn létí tààrà (í-méèlì àti nínú ẹ̀rọ) níbi tí ìṣẹ̀lẹ̀ náà bá lè mú ewu gíga wá sí ẹ̀tọ́ àti òmìnira wọn (Abala 34)."
+    },
+    "section5": {
+      "title": "5. Ìdádúró & Ìmúpadàbọ̀sípò",
+      "bullet1": "Yọ àwọn àmì ìwọlé tí ó bàjẹ́ kúrò kí o sì yí àwọn àmì tàbí àwọn àṣẹ tí ó kàn padà.",
+      "bullet2": "Tún àwòrí tí ó wà lábẹ́ rẹ̀ ṣe kí o sì fi ìdánwò padà fọwọ́sí.",
+      "bullet3": "Padà kó iṣẹ́ láti inú ẹ̀dà tí ó mọ́ tí ìdúróṣinṣin dátà bá wà nínú ìbéèrè. A ń pa àwọn ẹ̀dà ojoojúmọ́ mọ́ pẹ̀lú ìmúpadàbọ̀sípò àkókò-kan-pàtó lórí ẹ̀rọ tí a ṣàkóso.",
+      "bullet4": "Pa ẹ̀rí mọ́ fún àyẹ̀wò lẹ́yìn-ìṣẹ̀lẹ̀."
+    },
+    "section6": {
+      "title": "6. Ìbánisọ̀rọ̀",
+      "body": "Àwọn ìbánisọ̀rọ̀ olùlò yóò sọ, ní èdè rírọrùn: kí ló ṣẹlẹ̀, dátà wo ló kàn, kí ni a ti ṣe, kí ni à ń béèrè lọ́wọ́ olùlò láti ṣe, àti bí a ṣe lè kàn sí wa pẹ̀lú ìbéèrè. A kì yóò dín ìwọ̀n ìṣẹ̀lẹ̀ kù. A kì yóò dúró láti fi ìfihàn hàn láti dáàbòbo orúkọ."
+    },
+    "section7": {
+      "title": "7. Àyẹ̀wò Lẹ́yìn-Ìṣẹ̀lẹ̀",
+      "body": "Láàrin ọjọ́ 14 ti ìyanjú a óò ṣe àyẹ̀wò tí kò ní ẹ̀bi, a óò sì ṣe ìmúdójúiwọ̀n àwọn ìdènà, kóòdù, àṣàkíyèsí, tàbí ìlànà yìí láti dènà ìṣẹlẹ̀ padà. A óò fi àkópọ̀ tí a ti ṣàtúnṣe kún àkọsílẹ̀ ìṣẹ̀lẹ̀ inú wa."
+    },
+    "section8": {
+      "title": "8. Kàn Sí Wa",
+      "body": "Àwọn àníyàn ààbò tàbí ìpamọ́: <1>info@theralinkapp.me</1>. Àwọn àlàyé ìfihàn ojúṣe ní <2>ojú-ìwé ìfihàn ojúṣe wa</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Gbé PDF Sílẹ̀",
+    "title": "Ìlànà Ìdáàbòbò",
+    "effectiveDate": "Ọjọ́ Tí Ó Bẹ̀rẹ̀ Ṣíṣẹ́: {{date}}",
+    "section1": {
+      "title": "1. Góńgó",
+      "body": "Ìlànà yìí ń ṣètò ìlànà Theralink fún dídáàbòbo àwọn olùlò tí ó lè wà nínú ewu ìpalára. Theralink jẹ́ ohun èlò ìrànlọ́wọ́ tí a tò délẹ̀. <1>kì í ṣe iṣẹ́ ìdààmú</1>. ṣùgbọ́n à ń fi ojúṣe ìtọ́jú wa ṣe pàtàkì."
+    },
+    "crisisResources": {
+      "title": "Àwọn Ohun Èlò Ìdààmú Fún Orílẹ̀-Èdè Rẹ",
+      "body": "Yan orílẹ̀-èdè rẹ láti rí àwọn ìlà ìdààmú tí ó kàn ọ́. Theralink kì í kó ipò pàtó rẹ láé; yíyàn náà jẹ́ ti ara rẹ, o sì lè yí i padà nígbàkigbà."
+    },
+    "section2": {
+      "title": "2. Ààlà",
+      "body": "Ìlànà yìí kàn gbogbo olùlò, onímọ̀-ìtọ́jú, alábòójútó, àti òṣìṣẹ́ tí ó ń bá pèpéle Theralink ṣiṣẹ́."
+    },
+    "section3": {
+      "title": "3. Ìmọ̀ Ìdààmú Láìfọwọ́ṣe",
+      "intro": "Theralink ń ṣe àṣàkíyèsí láìfọwọ́ṣe láti mọ àwọn àmì ìdààmú:",
+      "bullet1": "Àwọn ọ̀rọ̀-àmì àti gbólóhùn tí ó kàn ìpalára-ara-ẹni tàbí ìrònú ìgbẹ̀mí-ara-ẹni nínú àwọn ìyẹ̀wò-ìpò àti àkọsílẹ̀ ìwé-ìròyìn",
+      "bullet2": "Àwọn àmì ìmọ̀lára rírẹlẹ̀ tí ó dúró ṣinṣin (ìmọ̀lára ≤ 2 fún ọjọ́ 3+ ní ọ̀nà kan)",
+      "bullet3": "Àwọn àmì ìmọ̀lára tí ó kàn ìdààmú tààrà tí a yàn nígbà ìyẹ̀wò-ìpò",
+      "whenDetected": "Nígbà tí a bá rí i, pèpéle náà lójúkanná:",
+      "detectedBullet1": "Ń fihàn àwọn ohun èlò ìdààmú fún orílẹ̀-èdè tí olùlò yàn (Theralink kì í kó ipò pàtó rẹ láé). A ń fihàn àwọn ìlà orílẹ̀-èdè tí a fọwọ́sí níbi tí a bá ní wọn, àti ọ̀nà ìjápọ̀ sí àkójọ ìlà ìrànlọ́wọ́ àgbáyé ní ibòmíràn",
+      "detectedBullet2": "Ń gbé àmì ewu dìde tí onímọ̀-ìtọ́jú tí olùlò ti sopọ̀ mọ́ lè rí, tí ó bá sí ọ̀kan. Èyí jẹ́ ìtulẹ̀ tí a ń ṣe dáradára jùlọ fún onímọ̀-ìtọ́jú láti ṣàyẹ̀wò, kì í ṣe àṣàkíyèsí àkókò gidi, wọ́n sì lè rí i ní wákàtí tàbí ọjọ́ lẹ́yìn",
+      "detectedBullet3": "Ń fúnni ní ààyè sí àwọn ohun èlò ìdúróṣinṣin Ìbalẹ̀ Pàjáwìrì"
+    },
+    "section4": {
+      "title": "4. Àwọn Ojúṣe Onímọ̀-Ìtọ́jú",
+      "intro": "Àwọn onímọ̀-ìtọ́jú tí ń lo Theralink ni wọ́n ń pa <1>ojúṣe ìṣègùn pípé</1> mọ́ fún àwọn alábàárà wọn:",
+      "bullet1": "Ṣàyẹ̀wò àwọn àmì ewu láìpẹ́ nígbà tí a bá fi wọ́n létí",
+      "bullet2": "Pa àwọn ìlànà ìdáàbòbò tiwọn mọ́ ní ìbámu pẹ̀lú ẹgbẹ́ akọ́ṣẹ́mọṣẹ́ àti alábòójútó tí ó kàn ibi tí wọ́n ń ṣiṣẹ́",
+      "bullet3": "Gbé àníyàn lọ sí òkè nípasẹ̀ ìlànà ìṣàkóso ìṣègùn tiwọn",
+      "bullet4": "Kọ àwọn ìgbésẹ̀ ìdáàbòbò sílẹ̀ nínú àwọn àkọsílẹ̀ akọ́ṣẹ́mọṣẹ́ tiwọn"
+    },
+    "section5": {
+      "title": "5. Àwọn Ojúṣe Alábòójútó",
+      "intro": "Àwọn alábòójútó Àyíká Ẹgbẹ́ gbọ́dọ̀:",
+      "bullet1": "Parí ìdánilẹ́kọ̀ọ́ ìmọ̀ ìdáàbòbò kí wọ́n tó bójútó",
+      "bullet2": "Dásí tí ọmọ-ẹgbẹ́ kan bá fihàn ewu ìpalára nígbà ìpàdé",
+      "bullet3": "Darí àwọn ọmọ-ẹgbẹ́ sí àwọn ohun èlò ìdààmú kí wọ́n sì ròyìn ìṣẹ̀lẹ̀ nípasẹ̀ àkọsílẹ̀ ìṣàkóso",
+      "bullet4": "Má ṣe gbìyànjú láti pèsè ìtọ́jú tàbí ìmọ̀ràn ìṣègùn láàrin àwọn àyíká láé"
+    },
+    "section6": {
+      "title": "6. Àwọn Ìdíwọ̀n Pèpéle",
+      "intro": "Theralink <1>kì í ṣe iṣẹ́ ìdààmú</1>. Pèpéle náà:",
+      "bullet1": "Kì í ṣàkíyèsí àkóónú olùlò ní àkókò gidi. A ń ṣàyẹ̀wò àwọn àmì ewu nígbà tí onímọ̀-ìtọ́jú bá tókàn ṣiṣẹ́, kì í ṣe lójúkanná",
+      "bullet2": "Kì í rọ́pò ìmọ̀ ìṣègùn akọ́ṣẹ́mọṣẹ́",
+      "bullet3": "Kò lè ṣe ìtọ́kasí iṣẹ́ pàjáwìrì fún àwọn olùlò",
+      "bullet4": "Ń gbẹ́kẹ̀lé ìmọ̀ láìfọwọ́ṣe tí kò lè mú gbogbo ipò"
+    },
+    "section7": {
+      "title": "7. Dátà àti Ìkọ̀kọ̀",
+      "intro": "A ń lo àníyàn ìdáàbòbò pẹ̀lú ìkọ̀kọ̀ tí ó le. A ń pín àlàyé nìkan:",
+      "bullet1": "Pẹ̀lú onímọ̀-ìtọ́jú olùlò tí ó ti sopọ̀ mọ́",
+      "bullet2": "Pẹ̀lú iṣẹ́ pàjáwìrì tí ewu ẹ̀mí bá wà lójúkanná (bí òfin bá béèrè)",
+      "bullet3": "Bí ojúṣe òfin tàbí ìlànà bá béèrè"
+    },
+    "section8": {
+      "title": "8. Àwọn Ọmọdé àti Àwọn Ọ̀dọ́",
+      "body": "Theralink kò yẹ fún àwọn olùlò tí kò tí ì pé ọdún 18. Tí a bá mọ̀ pé olùlò kan kò tí ì pé ọdún 18, a óò dá àkáǹtì wọn dúró, a óò sì gbé àwọn ìgbésẹ̀ tí ó yẹ ní ìbámu pẹ̀lú òfin ìdáàbòbò tí ó kàn orílẹ̀-èdè olùlò náà."
+    },
+    "section9": {
+      "title": "9. United Kingdom",
+      "body": "Apá yìí kàn àwọn olùlò àti onímọ̀-ìtọ́jú ní United Kingdom. Ní ibòmíràn, àwọn apá gbogbogbò lókè ni ó kàn, àwọn iṣẹ́, alábòójútó, àti òfin orílẹ̀-èdè tirẹ sì gbà ipò wọn.",
+      "bullet1": "Iṣẹ́ pàjáwìrì: 999. Ìrànlọ́wọ́ ìṣègùn NHS tí kò yára: 111.",
+      "bullet2": "Samaritans: pe 116 123, ọ̀fẹ́, wákàtí 24 lójúmọ́, ní ojoojúmọ́.",
+      "bullet3": "Shout: fi ọ̀rọ̀ SHOUT ránṣẹ́ sí 85258 fún ìrànlọ́wọ́ ọ̀rọ̀-ìkọ̀wé ọ̀fẹ́, wákàtí 24.",
+      "bullet4": "A retí pé àwọn onímọ̀-ìtọ́jú UK yóò tẹ̀lé àwọn ìbéèrè ìdáàbòbò ti ẹgbẹ́ akọ́ṣẹ́mọṣẹ́ wọn, bí BACP, UKCP tàbí BPS.",
+      "bullet5": "Òfin ìdáàbòbò UK, pẹ̀lú Children Act 1989 àti 2004 àti Care Act 2014, kàn àwọn àníyàn tí a gbé dìde nípa àwọn olùlò ní UK.",
+      "bullet6": "A lè gbé àwọn àníyàn ìdáàbòbò dátà ní UK dìde pẹ̀lú Information Commissioner's Office (ICO).",
+      "outsideUk": "Tí o bá wà ní ìta UK, lo olùyan orílẹ̀-èdè lókè láti rí àwọn ìlà ìdààmú tí ó kàn ibi tí o wà."
+    },
+    "section10": {
+      "title": "10. Àyẹ̀wò",
+      "body": "A ń ṣàyẹ̀wò ìlànà yìí lọ́dọọdún, a sì ń ṣe ìmúdójúiwọ̀n rẹ̀ bí ó bá nílò láti fi àwọn àtúnṣe sí òfin, agbára pèpéle, tàbí ìtọ́ni àṣà tí ó dára jùlọ láti ọ̀dọ̀ àwọn alábòójútó àti ẹgbẹ́ akọ́ṣẹ́mọṣẹ́ tí ó kàn án hàn."
+    },
+    "section11": {
+      "title": "11. Kàn Sí Wa",
+      "email": "Í-méèlì: <1>info@theralinkapp.me</1>",
+      "location": "Ipò: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Ìlànà Ìdáàbòbò",
+      "effectiveDateLine": "Ọjọ́ Tí Ó Bẹ̀rẹ̀ Ṣíṣẹ́: {{date}}",
+      "section1Title": "1. Góńgó",
+      "section1Body": "Ìlànà yìí ń ṣètò ìlànà Theralink fún dídáàbòbo àwọn olùlò tí ó lè wà nínú ewu ìpalára. Theralink jẹ́ ohun èlò ìrànlọ́wọ́ tí a tò délẹ̀. kì í ṣe iṣẹ́ ìdààmú. ṣùgbọ́n à ń fi ojúṣe ìtọ́jú wa ṣe pàtàkì.",
+      "section2Title": "2. Ààlà",
+      "section2Body": "Ìlànà yìí kàn gbogbo olùlò, onímọ̀-ìtọ́jú, alábòójútó, àti òṣìṣẹ́ tí ó ń bá pèpéle Theralink ṣiṣẹ́.",
+      "section3Title": "3. Ìmọ̀ Ìdààmú Láìfọwọ́ṣe",
+      "section3Intro": "Theralink ń ṣe àṣàkíyèsí láìfọwọ́ṣe láti mọ àwọn àmì ìdààmú:",
+      "section3Bullet1": "• Àwọn ọ̀rọ̀-àmì àti gbólóhùn tí ó kàn ìpalára-ara-ẹni tàbí ìrònú ìgbẹ̀mí-ara-ẹni nínú àwọn ìyẹ̀wò-ìpò àti àkọsílẹ̀ ìwé-ìròyìn",
+      "section3Bullet2": "• Àwọn àmì ìmọ̀lára rírẹlẹ̀ tí ó dúró ṣinṣin (ìmọ̀lára ≤ 2 fún ọjọ́ 3+ ní ọ̀nà kan)",
+      "section3Bullet3": "• Àwọn àmì ìmọ̀lára tí ó kàn ìdààmú tààrà tí a yàn nígbà ìyẹ̀wò-ìpò",
+      "section3WhenDetected": "Nígbà tí a bá rí i, pèpéle náà lójúkanná:",
+      "section3DetectedBullet1": "• Ń fihàn àwọn ohun èlò ìdààmú fún orílẹ̀-èdè tí olùlò yàn, tàbí àkójọ ìlà ìrànlọ́wọ́ àgbáyé",
+      "section3DetectedBullet2": "• Ń gbé àmì ewu dìde tí onímọ̀-ìtọ́jú tí ó ti sopọ̀ mọ́ lè rí (ìtulẹ̀ tí a ṣe dáradára jùlọ, kì í ṣe àṣàkíyèsí àkókò gidi)",
+      "section3DetectedBullet3": "• Ń fúnni ní ààyè sí àwọn ohun èlò ìdúróṣinṣin Ìbalẹ̀ Pàjáwìrì",
+      "section4Title": "4. Àwọn Ojúṣe Onímọ̀-Ìtọ́jú",
+      "section4Intro": "Àwọn onímọ̀-ìtọ́jú tí ń lo Theralink ni wọ́n ń pa ojúṣe ìṣègùn pípé mọ́ fún àwọn alábàárà wọn. Ní pàtó:",
+      "section4Bullet1": "• Ṣàyẹ̀wò àwọn àmì ewu láìpẹ́ nígbà tí a bá fi wọ́n létí",
+      "section4Bullet2": "• Pa àwọn ìlànà ìdáàbòbò tiwọn mọ́ ní ìbámu pẹ̀lú ẹgbẹ́ akọ́ṣẹ́mọṣẹ́ àti alábòójútó tí ó kàn ibi tí wọ́n ń ṣiṣẹ́",
+      "section4Bullet3": "• Gbé àníyàn lọ sí òkè nípasẹ̀ ìlànà ìṣàkóso ìṣègùn tiwọn",
+      "section4Bullet4": "• Kọ àwọn ìgbésẹ̀ ìdáàbòbò sílẹ̀ nínú àwọn àkọsílẹ̀ akọ́ṣẹ́mọṣẹ́ tiwọn",
+      "section5Title": "5. Àwọn Ojúṣe Alábòójútó",
+      "section5Intro": "Àwọn alábòójútó Àyíká Ẹgbẹ́ gbọ́dọ̀:",
+      "section5Bullet1": "• Parí ìdánilẹ́kọ̀ọ́ ìmọ̀ ìdáàbòbò kí wọ́n tó bójútó",
+      "section5Bullet2": "• Dásí tí ọmọ-ẹgbẹ́ kan bá fihàn ewu ìpalára nígbà ìpàdé",
+      "section5Bullet3": "• Darí àwọn ọmọ-ẹgbẹ́ sí àwọn ohun èlò ìdààmú kí wọ́n sì ròyìn ìṣẹ̀lẹ̀ nípasẹ̀ àkọsílẹ̀ ìṣàkóso",
+      "section5Bullet4": "• Má ṣe gbìyànjú láti pèsè ìtọ́jú tàbí ìmọ̀ràn ìṣègùn láàrin àwọn àyíká láé",
+      "section6Title": "6. Àwọn Ìdíwọ̀n Pèpéle",
+      "section6Intro": "Theralink kì í ṣe iṣẹ́ ìdààmú. Pèpéle náà:",
+      "section6Bullet1": "• Kò lè fi dájú ìṣàkíyèsí àkókò gidi ti gbogbo àkóónú olùlò",
+      "section6Bullet2": "• Kì í rọ́pò ìmọ̀ ìṣègùn akọ́ṣẹ́mọṣẹ́",
+      "section6Bullet3": "• Kò lè ṣe ìtọ́kasí iṣẹ́ pàjáwìrì fún àwọn olùlò",
+      "section6Bullet4": "• Ń gbẹ́kẹ̀lé ìmọ̀ láìfọwọ́ṣe tí kò lè mú gbogbo ipò",
+      "section7Title": "7. Dátà àti Ìkọ̀kọ̀",
+      "section7Intro": "A ń lo àníyàn ìdáàbòbò pẹ̀lú ìkọ̀kọ̀ tí ó le. A ń pín àlàyé nìkan:",
+      "section7Bullet1": "• Pẹ̀lú onímọ̀-ìtọ́jú olùlò tí ó ti sopọ̀ mọ́",
+      "section7Bullet2": "• Pẹ̀lú iṣẹ́ pàjáwìrì tí ewu ẹ̀mí bá wà lójúkanná (bí òfin bá béèrè)",
+      "section7Bullet3": "• Bí ojúṣe òfin tàbí ìlànà bá béèrè",
+      "section8Title": "8. Àwọn Ọmọdé àti Àwọn Ọ̀dọ́",
+      "section8Body": "Theralink kò yẹ fún àwọn olùlò tí kò tí ì pé ọdún 18. Tí a bá mọ̀ pé olùlò kan kò tí ì pé ọdún 18, a óò dá àkáǹtì wọn dúró, a óò sì gbé àwọn ìgbésẹ̀ tí ó yẹ ní ìbámu pẹ̀lú òfin ìdáàbòbò tí ó kàn orílẹ̀-èdè olùlò náà.",
+      "section9Title": "9. United Kingdom",
+      "section9Intro": "Apá yìí kàn àwọn olùlò àti onímọ̀-ìtọ́jú ní United Kingdom. Ní ibòmíràn, àwọn apá gbogbogbò lókè ni ó kàn, àwọn iṣẹ́, alábòójútó, àti òfin orílẹ̀-èdè tirẹ sì gbà ipò wọn.",
+      "section9Bullet1": "• Iṣẹ́ pàjáwìrì: 999. Ìrànlọ́wọ́ ìṣègùn NHS tí kò yára: 111.",
+      "section9Bullet2": "• Samaritans: pe 116 123, ọ̀fẹ́, wákàtí 24 lójúmọ́, ní ojoojúmọ́.",
+      "section9Bullet3": "• Shout: fi ọ̀rọ̀ SHOUT ránṣẹ́ sí 85258 fún ìrànlọ́wọ́ ọ̀rọ̀-ìkọ̀wé ọ̀fẹ́, wákàtí 24.",
+      "section9Bullet4": "• A retí pé àwọn onímọ̀-ìtọ́jú UK yóò tẹ̀lé àwọn ìbéèrè ìdáàbòbò ti ẹgbẹ́ akọ́ṣẹ́mọṣẹ́ wọn, bí BACP, UKCP tàbí BPS.",
+      "section9Bullet5": "• Òfin ìdáàbòbò UK, pẹ̀lú Children Act 1989 àti 2004 àti Care Act 2014, kàn àwọn àníyàn tí a gbé dìde nípa àwọn olùlò ní UK.",
+      "section9Bullet6": "• A lè gbé àwọn àníyàn ìdáàbòbò dátà ní UK dìde pẹ̀lú Information Commissioner's Office (ICO).",
+      "section10Title": "10. Àyẹ̀wò",
+      "section10Body": "A ń ṣàyẹ̀wò ìlànà yìí lọ́dọọdún, a sì ń ṣe ìmúdójúiwọ̀n rẹ̀ bí ó bá nílò láti fi àwọn àtúnṣe sí òfin, agbára pèpéle, tàbí ìtọ́ni àṣà tí ó dára jùlọ láti ọ̀dọ̀ àwọn alábòójútó àti ẹgbẹ́ akọ́ṣẹ́mọṣẹ́ tí ó kàn án hàn.",
+      "section11Title": "11. Kàn Sí Wa",
+      "section11Line1": "Àwọn àníyàn ìdáàbòbò: info@theralinkapp.me",
+      "section11Line2": "Ipò: United Kingdom",
+      "footerLine": "Theralink. Ìlànà Ìdáàbòbò. Ewé {{page}} nínú {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Ìfihàn Ojúṣe",
+    "pageDescription": "Bí a ṣe ń ròyìn àwòrí ẹ̀rọ kóòdù ní Theralink, ohun tí o óò retí, àti àwọn òfin ìdánwò ààbò wa.",
+    "backToTrust": "Padà Sí Ìgbẹ́kẹ̀lé & Ààbò",
+    "title": "Ìfihàn Ojúṣe",
+    "lastReviewed": "Ìgbà Tí Ó Kẹ́yìn Ṣàyẹ̀wò: {{date}}",
+    "section1": {
+      "title": "Báwo Ni A Ṣe Ń Ròyìn",
+      "body": "Fi í-méèlì ránṣẹ́ sí <1>info@theralinkapp.me</1> pẹ̀lú àwọn àlàyé àwòrí ẹ̀rọ kóòdù kankan tí o rí. Fi URL tàbí ààyè tí ó kàn án kún, àwọn ìgbésẹ̀ láti tún un ṣe, àti ìpa tí o gbà pé ó ní. Àwòrán tàbí fídíò kúkúrú kan ràn lọ́wọ́."
+    },
+    "section2": {
+      "title": "Ohun Tí O Óò Retí",
+      "bullet1": "À ń fọwọ́sí gbígbà gbogbo ìròyìn láàrin wákàtí 72.",
+      "bullet2": "À ń ṣàyẹ̀wò pẹ̀lú ìgbọ́kànlé, a sì ń jẹ́ kí o mọ̀ bí à ń ṣiṣẹ́ lórí ìtúnṣe.",
+      "bullet3": "A óò fi orúkọ rẹ hàn ní gbangba tí o bá fẹ́ kí a ṣe bẹ́ẹ̀, ní kété tí ìṣòro náà bá ti yanjú."
+    },
+    "section3": {
+      "title": "Àwọn Òfin Ìdánwò",
+      "body": "Theralink ní dátà ìlera ọpọlọ tí ó ní ìtumọ̀ pàtàkì, nítorí náà jọ̀wọ́ má ṣe ṣe àwọn ìdánwò tí ó lè mú iṣẹ́ náà burú fún àwọn olùlò gidi. Ìyẹn túmọ̀ sí kò sí àṣàwárí láìfọwọ́ṣe lórí àwọn ààyè tí a fọwọ́sí ìdánimọ̀, kò sí ìdánwò ìdáwọ́dúró-iṣẹ́, kò sí ẹ̀rọ-ìbánisọ̀rọ̀-láàwòṣe fún òṣìṣẹ́ tàbí àwọn onímọ̀-ìtọ́jú, àti kò sí ààyè sí, ìyípadà, tàbí ìpamọ́ dátà ẹlòmíràn. Lo àkáǹtì ìdánwò tìrẹ nígbàkigbà tí ó bá ṣeéṣe."
+    },
+    "section4": {
+      "title": "Ìlànà Tí Ẹ̀rọ Lè Kà",
+      "body": "A ti tẹ̀jáde àwọn àlàyé olùbánisọ̀rọ̀ kannáán nínú fáìlì ààbò tí ẹ̀rọ lè kà ní <1>/.well-known/security.txt</1>. Gbogbo ìlànà ìṣàkóso ìṣẹ̀lẹ̀ wa wà nínú <2>Ìlànà Ìdáhùn Sí Ìṣẹ̀lẹ̀</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Gbé PDF Sílẹ̀",
+    "title": "Ìlànà Ìlò Tí A Gbà Láàyè",
+    "effectiveDate": "Ọjọ́ Tí Ó Bẹ̀rẹ̀ Ṣíṣẹ́: {{date}}",
+    "section1": {
+      "title": "1. Góńgó",
+      "body": "Ìlànà Ìlò Tí A Gbà Láàyè yìí (\"AUP\") ń ṣètò àwọn òfin àti ìrètí fún gbogbo olùlò pèpéle Theralink. Ó wà láti pa àyíká tí ó láàbò, tí ó ní ìrànlọ́wọ́, tí ó sì jẹ́ akọ́ṣẹ́mọṣẹ́ mọ́ fún gbogbo ènìyàn."
+    },
+    "section2": {
+      "title": "2. Ààlà",
+      "body": "Ìlànà yìí kàn gbogbo olùlò pẹ̀lú àwọn ẹnìkọ̀ọ̀kan, àwọn onímọ̀-ìtọ́jú, àwọn alábòójútó, àti àwọn alákòóso àjọ."
+    },
+    "section3": {
+      "title": "3. Ìlò Tí A Gbà Láàyè",
+      "intro": "O lè lo Theralink láti:",
+      "bullet1": "Parí àwọn ìyẹ̀wò-ìpò, ìrònú, àti àkọsílẹ̀ ìwé-ìròyìn fún ìdarí ìmọ̀lára ara ẹni",
+      "bullet2": "Kópa nínú Àwọn Àyíká Ìrànlọ́wọ́ Ẹgbẹ́ ní ọ̀nà tí ó ní ọ̀wọ̀",
+      "bullet3": "Lo àwọn ìtọ́nisọ́nà tí a darí àti àwọn ohun èlò ilé-ìkówèésí ọgbọ́n fún ìdàgbàsókè ara ẹni",
+      "bullet4": "Bá onímọ̀-ìtọ́jú rẹ sọ̀rọ̀ nípasẹ̀ pèpéle náà",
+      "bullet5": "Ṣàkóso iṣẹ́ ìtọ́jú rẹ (àwọn onímọ̀-ìtọ́jú)"
+    },
+    "section4": {
+      "title": "4. Ìwà Tí A Kò Gbà Láàyè",
+      "intro": "O kò gbọ́dọ̀:",
+      "bullet1": "Lo pèpéle náà láti yọ àwọn olùlò mìíràn lẹ́nu, ṣe ìwà ipá, dẹ́rùbà, tàbí dójútì wọn",
+      "bullet2": "Pín àlàyé ara ẹni olùlò mìíràn láì sí ìyọ́nda",
+      "bullet3": "Fi àkóónú tí ó ń gbé ìpalára-ara-ẹni, ìwà ipá, tàbí ìgbésẹ̀ tí kò bá òfin mu lárugẹ",
+      "bullet4": "Ṣe ìdánimọ̀ tàbí ìwé-ẹ̀rí akọ́ṣẹ́mọṣẹ́ rẹ ní èké",
+      "bullet5": "Lo pèpéle náà fún ìpolówó ìṣòwò tí kò kàn àwọn iṣẹ́ ìtọ́jú",
+      "bullet6": "Gbìyànjú láti ní ààyè sí dátà àwọn olùlò mìíràn tàbí yàgò fún àwọn ìgbésẹ̀ ààbò",
+      "bullet7": "Lo àwọn àkọsílẹ̀ láìfọwọ́ṣe, bots, tàbí scrapers lórí pèpéle náà",
+      "bullet8": "Gbé fáìlì tàbí kóòdù búburú sókè",
+      "bullet9": "Lo àwọn ẹ̀yà AI láti dá àkóónú tí ó léwu, tí ó ṣi ènìyàn lọ́nà, tàbí tí ó léwu sí ìṣègùn"
+    },
+    "section5": {
+      "title": "5. Ìwà Nínú Àyíká Ẹgbẹ́",
+      "intro": "Láàrin Àwọn Àyíká Ìrànlọ́wọ́ Ẹgbẹ́, àwọn òfin síi ń ṣiṣẹ́:",
+      "bullet1": "Ní ọ̀wọ̀ fún ìkọ̀kọ̀. má ṣe pín ohun tí ẹlòmíràn fihàn ní ìta àyíká náà",
+      "bullet2": "Má ṣe fúnni ní ìmọ̀ràn ìṣègùn tí ìwọ kì í bá ṣe akọ́ṣẹ́mọṣẹ́ tí a fún láṣẹ",
+      "bullet3": "Tẹ̀lé àwọn ìtọ́ni alábòójútó",
+      "bullet4": "Lo àwọn gbólóhùn \"Èmi\" kí o sì yàgò fún èdè tí ó lè fa ìjà"
+    },
+    "section6": {
+      "title": "6. Àwọn Ìwọ̀n Àkóónú",
+      "intro": "Gbogbo àkóónú tí o dá kò gbọ́dọ̀ ní:",
+      "bullet1": "Ọ̀rọ̀ ìkórìíra tàbí àkóónú ìyàsọ́tọ̀",
+      "bullet2": "Àkóónú ìbálòpọ̀ tí ó ṣe kedere",
+      "bullet3": "Àkóónú tí ó ba àwọn ẹ̀tọ́ ohun ìní ìmọ̀ jẹ́",
+      "bullet4": "Ìránṣẹ́ àìwúlò tàbí àkóónú tí ó ń dá ìdàrúdápọ̀ léraléra"
+    },
+    "section7": {
+      "title": "7. Ìmúṣẹ",
+      "intro": "Ìrúfin ìlànà yìí lè mú kí a:",
+      "bullet1": "Fi ìkìlọ̀ aláṣẹ ránṣẹ́",
+      "bullet2": "Dá àwọn ẹ̀yà àkáǹtì dúró fún ìgbà díẹ̀",
+      "bullet3": "Mú kúrò nínú Àwọn Àyíká Ìrànlọ́wọ́ Ẹgbẹ́",
+      "bullet4": "Pa àkáǹtì rẹ pátápátá",
+      "bullet5": "Ròyìn sí àwọn aláṣẹ tí ó kàn níbi tí òfin bá béèrè",
+      "closing": "Theralink ń ṣiṣẹ́ pẹ̀lú <1>ìlànà ìkìlọ̀ mẹ́ta</1> fún àwọn ìrúfin tí kò le. Àwọn ìrúfin tí ó le (f.à. ìhàlẹ̀ ìwà ipá, jìbìtì ìwé-ẹ̀rí) lè mú kí a pa àkáǹtì lójúkanná."
+    },
+    "section8": {
+      "title": "8. Ìròyìn Ìrúfin",
+      "body": "Tí o bá rí ìrúfin kan, ròyìn rẹ̀ sí <1>info@theralinkapp.me</1> tàbí nípasẹ̀ ètò ìròyìn ìṣàkóso inú ẹ̀rọ. Gbogbo ìròyìn ni a ń ṣàyẹ̀wò ní ìkọ̀kọ̀."
+    },
+    "section9": {
+      "title": "9. Àwọn Àtúnṣe Sí Ìlànà Yìí",
+      "body": "A lè ṣe ìmúdójúiwọ̀n AUP yìí lẹ́ẹ̀kọ̀ọ̀kan. A óò fi àwọn àtúnṣe tí ó ní ìtumọ̀ pàtàkì ránṣẹ́ nípasẹ̀ pèpéle náà. Ìlò tí ó bá a lọ túmọ̀ sí ìtẹ́wọ́gbà ìlànà tí a ṣe ìmúdójúiwọ̀n."
+    },
+    "section10": {
+      "title": "10. Kàn Sí Wa",
+      "email": "Í-méèlì: <1>info@theralinkapp.me</1>",
+      "location": "Ipò: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Ìlànà Ìlò Tí A Gbà Láàyè",
+      "effectiveDateLine": "Ọjọ́ Tí Ó Bẹ̀rẹ̀ Ṣíṣẹ́: {{date}}",
+      "section1Title": "1. Góńgó",
+      "section1Body": "Ìlànà Ìlò Tí A Gbà Láàyè yìí (\"AUP\") ń ṣètò àwọn òfin àti ìrètí fún gbogbo olùlò pèpéle Theralink. Ó wà láti pa àyíká tí ó láàbò, tí ó ní ìrànlọ́wọ́, tí ó sì jẹ́ akọ́ṣẹ́mọṣẹ́ mọ́ fún gbogbo ènìyàn.",
+      "section2Title": "2. Ààlà",
+      "section2Body": "Ìlànà yìí kàn gbogbo olùlò pẹ̀lú àwọn ẹnìkọ̀ọ̀kan, àwọn onímọ̀-ìtọ́jú, àwọn alábòójútó, àti àwọn alákòóso àjọ.",
+      "section3Title": "3. Ìlò Tí A Gbà Láàyè",
+      "section3Intro": "O lè lo Theralink láti:",
+      "section3Bullet1": "• Parí àwọn ìyẹ̀wò-ìpò, ìrònú, àti àkọsílẹ̀ ìwé-ìròyìn fún ìdarí ìmọ̀lára ara ẹni",
+      "section3Bullet2": "• Kópa nínú Àwọn Àyíká Ìrànlọ́wọ́ Ẹgbẹ́ ní ọ̀nà tí ó ní ọ̀wọ̀",
+      "section3Bullet3": "• Lo àwọn ìtọ́nisọ́nà tí a darí àti àwọn ohun èlò ilé-ìkówèésí ọgbọ́n fún ìdàgbàsókè ara ẹni",
+      "section3Bullet4": "• Bá onímọ̀-ìtọ́jú rẹ sọ̀rọ̀ nípasẹ̀ pèpéle náà",
+      "section3Bullet5": "• Ṣàkóso iṣẹ́ ìtọ́jú rẹ (àwọn onímọ̀-ìtọ́jú)",
+      "section4Title": "4. Ìwà Tí A Kò Gbà Láàyè",
+      "section4Intro": "O kò gbọ́dọ̀:",
+      "section4Bullet1": "• Lo pèpéle náà láti yọ àwọn olùlò mìíràn lẹ́nu, ṣe ìwà ipá, dẹ́rùbà, tàbí dójútì wọn",
+      "section4Bullet2": "• Pín àlàyé ara ẹni olùlò mìíràn láì sí ìyọ́nda",
+      "section4Bullet3": "• Fi àkóónú tí ó ń gbé ìpalára-ara-ẹni, ìwà ipá, tàbí ìgbésẹ̀ tí kò bá òfin mu lárugẹ",
+      "section4Bullet4": "• Ṣe ìdánimọ̀ tàbí ìwé-ẹ̀rí akọ́ṣẹ́mọṣẹ́ rẹ ní èké",
+      "section4Bullet5": "• Lo pèpéle náà fún ìpolówó ìṣòwò tí kò kàn àwọn iṣẹ́ ìtọ́jú",
+      "section4Bullet6": "• Gbìyànjú láti ní ààyè sí dátà àwọn olùlò mìíràn tàbí yàgò fún àwọn ìgbésẹ̀ ààbò",
+      "section4Bullet7": "• Lo àwọn àkọsílẹ̀ láìfọwọ́ṣe, bots, tàbí scrapers lórí pèpéle náà",
+      "section4Bullet8": "• Gbé fáìlì tàbí kóòdù búburú sókè",
+      "section4Bullet9": "• Lo àwọn ẹ̀yà AI láti dá àkóónú tí ó léwu, tí ó ṣi ènìyàn lọ́nà, tàbí tí ó léwu sí ìṣègùn",
+      "section5Title": "5. Ìwà Nínú Àyíká Ẹgbẹ́",
+      "section5Intro": "Láàrin Àwọn Àyíká Ìrànlọ́wọ́ Ẹgbẹ́, àwọn òfin síi ń ṣiṣẹ́:",
+      "section5Bullet1": "• Ní ọ̀wọ̀ fún ìkọ̀kọ̀. má ṣe pín ohun tí ẹlòmíràn fihàn ní ìta àyíká náà",
+      "section5Bullet2": "• Má ṣe fúnni ní ìmọ̀ràn ìṣègùn tí ìwọ kì í bá ṣe akọ́ṣẹ́mọṣẹ́ tí a fún láṣẹ",
+      "section5Bullet3": "• Tẹ̀lé àwọn ìtọ́ni alábòójútó",
+      "section5Bullet4": "• Lo àwọn gbólóhùn \"Èmi\" kí o sì yàgò fún èdè tí ó lè fa ìjà",
+      "section6Title": "6. Àwọn Ìwọ̀n Àkóónú",
+      "section6Intro": "Gbogbo àkóónú tí o dá (àkọsílẹ̀ ìwé-ìròyìn, ìrònú, ìránṣẹ́ àyíká) kò gbọ́dọ̀ ní:",
+      "section6Bullet1": "• Ọ̀rọ̀ ìkórìíra tàbí àkóónú ìyàsọ́tọ̀",
+      "section6Bullet2": "• Àkóónú ìbálòpọ̀ tí ó ṣe kedere",
+      "section6Bullet3": "• Àkóónú tí ó ba àwọn ẹ̀tọ́ ohun ìní ìmọ̀ jẹ́",
+      "section6Bullet4": "• Ìránṣẹ́ àìwúlò tàbí àkóónú tí ó ń dá ìdàrúdápọ̀ léraléra",
+      "section7Title": "7. Ìmúṣẹ",
+      "section7Intro": "Ìrúfin ìlànà yìí lè mú kí a:",
+      "section7Bullet1": "• Fi ìkìlọ̀ aláṣẹ ránṣẹ́",
+      "section7Bullet2": "• Dá àwọn ẹ̀yà àkáǹtì dúró fún ìgbà díẹ̀",
+      "section7Bullet3": "• Mú kúrò nínú Àwọn Àyíká Ìrànlọ́wọ́ Ẹgbẹ́",
+      "section7Bullet4": "• Pa àkáǹtì rẹ pátápátá",
+      "section7Bullet5": "• Ròyìn sí àwọn aláṣẹ tí ó kàn níbi tí òfin bá béèrè",
+      "section7Closing": "Theralink ń ṣiṣẹ́ pẹ̀lú ìlànà ìkìlọ̀ mẹ́ta fún àwọn ìrúfin tí kò le. Àwọn ìrúfin tí ó le (f.à. ìhàlẹ̀ ìwà ipá, jìbìtì ìwé-ẹ̀rí) lè mú kí a pa àkáǹtì lójúkanná.",
+      "section8Title": "8. Ìròyìn Ìrúfin",
+      "section8Body": "Tí o bá rí ìrúfin ìlànà yìí, ròyìn rẹ̀ sí info@theralinkapp.me tàbí nípasẹ̀ ètò ìròyìn ìṣàkóso inú ẹ̀rọ. Gbogbo ìròyìn ni a ń ṣàyẹ̀wò ní ìkọ̀kọ̀.",
+      "section9Title": "9. Àwọn Àtúnṣe Sí Ìlànà Yìí",
+      "section9Body": "A lè ṣe ìmúdójúiwọ̀n AUP yìí lẹ́ẹ̀kọ̀ọ̀kan. A óò fi àwọn àtúnṣe tí ó ní ìtumọ̀ pàtàkì ránṣẹ́ nípasẹ̀ pèpéle náà. Ìlò tí ó bá a lọ túmọ̀ sí ìtẹ́wọ́gbà ìlànà tí a ṣe ìmúdójúiwọ̀n.",
+      "section10Title": "10. Kàn Sí Wa",
+      "section10Line1": "Í-méèlì: info@theralinkapp.me",
+      "section10Line2": "Ipò: United Kingdom",
+      "footerLine": "Theralink. Ìlànà Ìlò Tí A Gbà Láàyè. Ewé {{page}} nínú {{total}}"
+    }
+  }
+}
