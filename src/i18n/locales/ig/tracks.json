@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Ụzọ Nduzi",
+    "backToDashboard": "Dashboard"
+  },
+  "libraryPage": {
+    "pageTitle": "Ọbá Akwụkwọ · Theralink",
+    "pageDescription": "Ihe ịgụ na mmemme ogologo mgbe ị chọrọ ya. Enweghị nrụgide ọmụmụ ihe. Pịa ihe na-enyere aka ugbu a.",
+    "heading": "Ọbá Akwụkwọ",
+    "backAriaLabel": "Laghachi",
+    "description": "Ebe ị ga-alaghachi, ọ bụghị akwụkwọ ọmụmụ. Ọ nweghị ihe n'ebe a chọrọ imechaa. Pịa ihe na-enyere aka ugbu a.",
+    "programsTitle": "Mmemme",
+    "programsDescription": "Ogologo ụzọ gafere nchegbu, mmụọ dị ala, nhazi mmetụta uche, na ndị ọzọ. Gụọ n'usoro ọ bụla. Enweghị usoro ị ga-efu.",
+    "footer": "Ikike dị gị iwụlie taa.",
+    "recentlyViewed": "Ndị a hụrụ n'oge na-adịbeghị anya",
+    "allCategories": "Niile",
+    "bookmarkAdd": "Chekwaa",
+    "bookmarkRemove": "Echekwara",
+    "categories": {
+      "anxiety": "Nchegbu",
+      "thinking": "Iche Echiche",
+      "acceptance": "Nnabata",
+      "emotions": "Mmetụta Uche",
+      "mood": "Mmụọ",
+      "burnout": "Ike Ọgwụgwụ",
+      "sleep": "Ụra",
+      "self-compassion": "Ime onwe gị ebere",
+      "relationships": "Mmekọrịta",
+      "self-esteem": "Uru Onwe",
+      "boundaries": "Oke",
+      "grief": "Iru Újú",
+      "healthy-habits": "Omume ahụike",
+      "trauma-informed": "Nkwado mara mmerụ ahụ́",
+      "loneliness": "Ime naanị",
+      "life-transitions": "Mgbanwe ndụ",
+      "work-and-money": "Ọrụ na ego",
+      "identity-and-meaning": "Njirimara na uru",
+      "parenting": "Ịzụ Nwa"
+    }
+  },
+  "list": {
+    "recommended": "A tụrụ aro maka gị",
+    "allTracks": "Ụzọ Niile",
+    "progress": "{{percent}}% zuru oke",
+    "modules": "Ngalaba {{count}}",
+    "estimatedTime": "Nkeji {{minutes}}"
+  },
+  "module": {
+    "complete": "Mezuo Ngalaba",
+    "markComplete": "Kaa dịka Emezuru",
+    "next": "Ngalaba Na-esote",
+    "previous": "Gara Aga",
+    "practice": "Mee Ya Ugbu A",
+    "exercise": "Mmega Ahụ",
+    "content": "Ọdịnaya",
+    "bookmark": "Chekwaa Akara",
+    "bookmarked": "Echekwara Akara",
+    "silentMode": "Ọnọdụ Gbara Nkịtị",
+    "lowEnergy": "Nhọrọ Ike Dị Ala",
+    "minimumAction": "Omume Kacha Nta Ị Nwere Ike Ime"
+  },
+  "premium": {
+    "locked": "Ọdịnaya Premium",
+    "upgrade": "Gbagoo Iji Nweta Ohere",
+    "unlockAll": "Mepee Ụzọ Niile"
+  },
+  "completion": {
+    "congratulations": "Ekele!",
+    "trackComplete": "Ị mezuola ụzọ a",
+    "nextSteps": "Gịnị Na-esote?",
+    "exploreMore": "Chọpụta Ụzọ Ndị Ọzọ",
+    "returnToDashboard": "Laghachi na Dashboard"
+  },
+  "intro": {
+    "startTrack": "Malite Ụzọ",
+    "continueTrack": "Gaa n'ihu na Ụzọ",
+    "about": "Banyere Ụzọ A",
+    "whatYouWillLearn": "Ihe Ị Ga-amụta",
+    "duration": "Ogologo Oge",
+    "difficulty": "Ihe Isi Ike"
+  },
+  "feedback": {
+    "howWasIt": "Kedu ka ngalaba a dị?",
+    "helpful": "O Baara Uru",
+    "notHelpful": "O Baghị Uru",
+    "neutral": "N'etiti",
+    "thankYou": "Daalụ maka nzaghachi gị!"
+  },
+  "pacing": {
+    "adaptive": "Ọsọ Dabara Adaba",
+    "adjustedForYou": "Agbanwere ya dabere na ogo ike gị",
+    "capacity": "Ike Ugbu A"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Ka anyị dozie onwe anyị tupu anyị aga n'ihu.",
+    "slowMessage": "Anyị na-eme ya nwayọọ. Nke ahụ dị mma.",
+    "lowDaysCount": "Ụbọchị ndị ike na-ala bara uru. Nke a ezuola maka taa."
+  },
+  "trackDetailView": {
+    "backToTracks": "Laghachi na Ụzọ",
+    "importantSafetyNoteTitle": "Ndetu Nchekwa Dị Mkpa",
+    "crisisNoteBody": "Ọ bụrụ na ị nọ n'ihe mberede ma ọ bụ na-eche echiche imerụ onwe gị ahụ́, biko jiri peeji <1>Nweta Enyemaka Ugbu A</1> maka nkwado ngwa ngwa.",
+    "importantNoteTitle": "Ndetu Dị Mkpa",
+    "addictionNoteBody": "Ụzọ a na-akwado inyeaka onwe n'akụkụ mgbake, ọ bụghị iji dochie nlekọta ọkachamara. Ụfọdụ mmanye chọrọ nlekọta dọkịta maka ịhapụ ya nke dị nchekwa. Ọ bụrụ na ị chọrọ nkwado ọkachamara, biko chọọ enyemaka n'aka onye na-enye ozi zuru ezu ma ọ bụ gaa na peeji <1>Nweta Enyemaka</1>.",
+    "timeAnchorSuffix": "Ebe ntinye {{anchor}}"
+  },
+  "names": {
+    "managing-anxiety": "Ijikwa Nchegbu",
+    "overcoming-depression": "Imeri Mgbu Mkpu",
+    "building-self-worth": "Iwu Uru Onwe",
+    "healing-relationships": "Igwọ Mmekọrịta",
+    "beating-burnout": "Imeri Ike Ọgwụgwụ",
+    "stopping-overthinking": "Ikwụsị Iche Echiche Karịa"
+  },
+  "bookmarkButton": {
+    "removedToast": "Ewepụrụ n'ihe a hụrụ n'anya",
+    "addedToast": "Agbakwunyere n'ihe a hụrụ n'anya",
+    "errorTitle": "Njehie",
+    "errorDescription": "Ihe gara ezighị ezi. Biko nwaa ọzọ.",
+    "saved": "Echekwara",
+    "ariaRemove": "Wepụ n'ihe a hụrụ n'anya",
+    "ariaAdd": "Gbakwunye n'ihe a hụrụ n'anya"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Chọta ọnọdụ dị mma. Kwere ka ubu gị dakpuo.",
+      "t15": "Malite ịmata iku ume gị. Ọ dịghị mkpa ịgbanwe ya.",
+      "t30": "Mgbe ọ bụla ị kupụrụ ume, hapụ ntakịrị ọzọ.",
+      "t45": "Ị na-eme nke ọma. Naanị nọrọ ebe a.",
+      "t60": "Ọkara agafeela. Chọpụta ka ahụ́ gị dị ugbu a.",
+      "t75": "Kwere ka echiche ọ bụla gafee dịka igwe ojii.",
+      "t90": "Na-eweghachi nlebara anya gị n'oge a.",
+      "t105": "Fọrọ nke nta. Ị nọnyeere ya."
+    },
+    "practiceComplete": "Emezuru Omume",
+    "stayedPresent": "Ị nọnyere nkeji {{minutes}}. Nke ahụ chọrọ ike.",
+    "breatheIn": "Kuru ume...",
+    "hold": "Jide ya...",
+    "breatheOut": "Kupụ ume...",
+    "noPressure": "Enweghị nrụgide. Mechie ya mgbe ọ bụla."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Nsogbu ịkpọ ụda",
+    "srLessonNumber": "Nkuzi {{number}}: ",
+    "ttsLessonIntro": "Nkuzi {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Mmega Ahụ: {{name}}. ",
+    "ttsPurposePrefix": "Ebumnuche: {{purpose}}. ",
+    "ariaLoadingAudio": "Na-ebubata ụda",
+    "ariaPauseAudio": "Kwụsị ụda nwa oge",
+    "ariaPlayAudio": "Kpọọ ụda maka nkuzi a",
+    "exerciseLabel": "Mmega Ahụ",
+    "purposeLabel": "Ebumnuche: {{purpose}}",
+    "instructionsLabel": "Ntụziaka"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Ụtụtụ",
+      "midday": "Ehihie",
+      "evening": "Mgbede",
+      "anytime": "Oge Ọ Bụla"
+    },
+    "audioIssueTitle": "Nsogbu ịkpọ ụda",
+    "lessonFallbackTitle": "Nkuzi {{number}}",
+    "lessonProgress": "Nkuzi {{current}} nke {{total}}",
+    "goToLesson": "Gaa na nkuzi {{number}}",
+    "previous": "Gara Aga",
+    "next": "Na-esote",
+    "takeYourTime": "Were oge gị na nkuzi ọ bụla.",
+    "whyThisHappens": "Ihe mere nke a si eme",
+    "whatToDo": "Ihe ị ga-eme",
+    "suggestedTime": "Oge a tụrụ aro: {{time}}",
+    "estimatedDuration": "~nkeji 5",
+    "todaysAction": "Omume taa",
+    "lowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru:",
+    "buildingPattern": "Oge ọ bụla ị na-eme nke a, ị na-ewulite usoro uche gị nwere ike ịdabere na ya.",
+    "enoughForNow": "Nke a ezuola maka ugbu a.",
+    "pause": "Kwụsị Nwa Oge",
+    "listen": "Gee Ntị",
+    "ttsWhyThisHappens": "Ihe mere nke a si eme.",
+    "ttsWhatToDo": "Ihe ị ga-eme.",
+    "ttsLowEnergyPrefix": "Ọ bụrụ na taa adị arọ, nke a ka ga-aba uru: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Nke a nyere aka taa?",
+    "subtitle": "Nzaghachi eziokwu gị na-enyere anyị aka ikwado gị nke ọma karịa.",
+    "yes": "Ee",
+    "somewhat": "Nke ntakịrị",
+    "no": "Mba",
+    "skip": "Wụlie ugbu a"
+  },
+  "moduleView": {
+    "backToTrack": "Laghachi na {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Nkuzi {{current}} nke {{total}}",
+    "practiceWithGuidance": "Mee ya na Nduzi (nkeji 2)",
+    "completed": "Emechara",
+    "markAsComplete": "Kaa dịka Emezuru"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Ihe ụzọ a na-enyere aka na ya",
+      "midpoint": "Ọkara agafeela. cheta ihe mere i ji malite",
+      "completion": "Ị mere ya. lee ihe i rụrụ ọrụ n'ihi ya"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Mgbe nke a siri ike na mbụ, nke a nyeere aka"
+  },
+  "timeAnchorBadge": {
+    "morning": "Ebe ntinye ụtụtụ",
+    "midday": "Nmalitegharị ehihie",
+    "evening": "Izu ike mgbede",
+    "anytime": "Oge Ọ Bụla"
+  },
+  "trackCompletionScreen": {
+    "title": "Ị mezuola ụzọ a",
+    "showingUpCounts": "Ịbịa bara uru. Ị rụrụ ọrụ ahụ.",
+    "whatNext": "Gịnị na-esote?",
+    "repeatLater": "Megharịa ụzọ a emesịa",
+    "repeatLaterDesc": "Laghachi mgbe ị chọrọ ya",
+    "startNext": "Malite: {{trackName}}",
+    "recommendedNextStep": "Nzọụkwụ na-esote a kwadoro",
+    "joinCircle": "Sonye na {{circleName}}",
+    "circleLabel": "Circle {{label}}",
+    "circleTime": "{{day}} na {{time}}",
+    "spotsAvailable_one": "Oghere {{count}} dị",
+    "spotsAvailable_other": "Oghere {{count}} dị",
+    "joinWaitlist": "Sonye na ndepụta ndị na-eche",
+    "joinRelatedCircle": "Sonye na circle ndị ibe metụtara",
+    "connectWithOthers": "Jikọọ na ndị ọzọ (nke ọ bụla)",
+    "returnToDashboard": "Laghachi na dashboard",
+    "days": {
+      "sunday": "Sọndee",
+      "monday": "Mọnde",
+      "tuesday": "Tuzdee",
+      "wednesday": "Wenzdee",
+      "thursday": "Tọzdee",
+      "friday": "Fraịdee",
+      "saturday": "Satọdee"
+    }
+  },
+  "trackFinder": {
+    "heading": "Gwa anyị ihe ị na-agafe ugbu a",
+    "placeholder": "Dịka ọmụmaatụ: Ana m eteta na-atụ egwu ọrụ",
+    "emptyText": "Ọ nweghị ihe dabara na okwu ndị ahụ. Nwaa ịkpọ aha mmetụta ahụ, dịka nchegbu, iru újú ma ọ bụ ike ọgwụgwụ.",
+    "openLabel": "Meghee ụzọ a"
+  },
+  "trackIntro": {
+    "helpsWith": "Ihe ụzọ a na-enyere aka na ya",
+    "forLabel": "Maka:",
+    "disclaimer": "Nke a bụ ọdịnaya inyeaka onwe, ọ bụghị ọgwụgwọ ma ọ bụ nlekọta dọkịta. Ọ naghị achọpụta ma ọ bụ gwọ ọrịa. Ọ bụrụ na ị chọrọ nkwado ọkachamara, biko chọọ enyemaka n'aka onye na-enye ozi zuru ezu.",
+    "defaultOutcome": "Ụzọ a na-enyere gị aka ghọta ihe na-emekarị ma mee nzọụkwụ nta iji jikwaa ndụ kwa ụbọchị nke ọma karịa.",
+    "whoItsFor": {
+      "anxiety": "Onye ọ bụla na-enwe nchegbu ma ọ bụ echiche na-eyi egwu mgbe niile",
+      "depression": "Onye ọ bụla na-agafe mmụọ dị ala ma ọ bụ mmetụta ikewapụ onwe",
+      "stress": "Onye ọ bụla na-enwe mmetụta ihe na-eju ya ma ọ bụ agbatịrị",
+      "transition": "Onye ọ bụla na-agafe mgbanwe ndụ dị ukwuu ma ọ bụ amaghị ama",
+      "relationships": "Onye ọ bụla na-arụ ọrụ na mmekọrịta dị mma karịa na ndị ọzọ",
+      "grief": "Onye ọ bụla na-anyocha mfu ma ọ bụ ngwụcha dị ukwuu",
+      "selfWorth": "Onye ọ bụla na-arụ ọrụ na mmekọrịta ha na onwe ha",
+      "sleep": "Onye ọ bụla na-agba mbọ maka izu ike ma ọ bụ usoro ụra",
+      "addiction": "Onye ọ bụla na-arụ ọrụ iweghachite njikwa n'elu usoro mmanye ma ọ bụ mmanye",
+      "default": "Onye ọ bụla na-achọ nkwado nwayọọ, bara uru"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} nke ngalaba {{total}}"
+  },
+  "trackToolsSection": {
+    "title": "Akụrụngwa Ụzọ",
+    "availableCount": "(dị {{count}})",
+    "backToTools": "← Laghachi na akụrụngwa",
+    "intro": "Akụrụngwa pụrụ iche iji kwado njem gị gafere ụzọ a.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Steepụ Ihu Egwu",
+          "description": "Chee ihu egwu nke nta nke nta na nzọụkwụ, soro ọganihu"
+        },
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Nyochaa ma gbanwee echiche nchegbu site na CBT"
+        },
+        "worryTime": {
+          "name": "Nhazi Oge Nchegbu",
+          "description": "Debe nchegbu n'ime oge edobere ka ọ ghara iwere ụbọchị gị"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Nyocha Ike Ọgwụgwụ",
+          "description": "Tụọ ike ọgwụgwụ gị gafere akụkụ dọkịta atọ"
+        },
+        "energyAudit": {
+          "name": "Nyocha Ike",
+          "description": "Depụta ihe na-ewepụ ma na-emeghachite ike gị kwa ụbọchị"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Ndekọ Omume Ime Ihe",
+          "description": "Hazie omume ndị na-eweta obi ụtọ na nkà"
+        },
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Gbagha echiche ọjọọ na-akpaghị aka site n'ihe akaebe"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Osisi Nchegbu",
+          "description": "Kpebie ma nchegbu bụ ihe ị nwere ike ime ihe gbasara ya ma ọ bụ ị ga-ahapụ ya"
+        },
+        "ruminationTimer": {
+          "name": "Ihe Ndekọ Oge Iche Echiche Ugboro Ugboro",
+          "description": "Debe iche echiche ugboro ugboro n'ime nkeji 10, mgbe ahụ chigharịa echiche"
+        },
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Kwụsị usoro ahụ site na nyocha ihe akaebe maka echiche gị"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Gbanwee echiche oke ihe egwu ma ọ bụ nke na-abaghị uru nke nrụgide na-akpali"
+        },
+        "worryTime": {
+          "name": "Nhazi Oge Nchegbu",
+          "description": "Debe iche echiche nrụgide n'ime oge edobere"
+        },
+        "energyAudit": {
+          "name": "Nyocha Ike",
+          "description": "Chọpụta ihe na-ewepụ ike gị ma meghachi nguzozi"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Ụdịdị Mkparịta Ụka Akwadoro",
+          "description": "Ihe odide akwadoro maka mkparịta ụka siri ike"
+        },
+        "boundaryBuilder": {
+          "name": "Onye Na-ewu Oke",
+          "description": "Kọwaa, na-eme, ma soro oke onwe gị"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Onye Ntụgharị Nkatọ N'ime",
+          "description": "Tụgharịa nkatọ onwe gị siri ike ka ọ bụrụ asụsụ nwere obi ebere"
+        },
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Gbagha nkwenye nkatọ n'ime gị na-eji megide gị"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "Nka TIPP",
+          "description": "Usoro anụ ahụ́ DBT. belata mmetụta uche na-eju n'ime oge nta"
+        },
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Nyochaa echiche ndị na-akpali enweghị nhazi mmetụta uche"
+        },
+        "ruminationTimer": {
+          "name": "Ihe Ndekọ Oge Iche Echiche Ugboro Ugboro",
+          "description": "Debe echiche mmetụta uche na-emegharị n'ime oge edobere"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Onye Na-esochi Ntụkwasị Obi Mmekọrịta",
+          "description": "Hazie ma soro obere ihe ị ga-eme na mmekọrịta iji wuo ntụkwasị obi"
+        },
+        "innerCriticTranslator": {
+          "name": "Onye Ntụgharị Nkatọ N'ime",
+          "description": "Jụọ olu nkatọ onwe nke na-eme ka ọnọdụ mmekọrịta sie ike karịa"
+        },
+        "communicationTemplates": {
+          "name": "Ụdịdị Mkparịta Ụka Akwadoro",
+          "description": "Ihe odide maka ịmalite na idozi mkparịta ụka"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Nhazi Oge Ilekwasị Anya",
+          "description": "Oge ngwa ngwa dịka Pomodoro na ndekọ ihe na-asachapụ uche iji chebe ọrụ miri emi"
+        },
+        "ruminationTimer": {
+          "name": "Ihe Ndekọ Oge Iche Echiche Ugboro Ugboro",
+          "description": "Gbochie usoro uche na-emegharị site n'imebi ilekwasị anya gị"
+        },
+        "worryTime": {
+          "name": "Nhazi Oge Nchegbu",
+          "description": "Debe nchegbu abatabata ka ọ ghara ịkụcha ilekwasị anya"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Akwụkwọ Njikere Mgbanwe",
+          "description": "Chọpụta ogo mgbanwe gị na ihe ị chọrọ iji gaa n'ihu"
+        },
+        "worryTree": {
+          "name": "Osisi Nchegbu",
+          "description": "Kewapụ amaghị ama ị nwere ike ime ihe gbasara ya na ihe gbagọọ n'aka gị"
+        },
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Gbagha iche echiche oke ihe egwu banyere ihe mgbanwe ahụ pụtara"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Ihe Ndekọ Oge Igafe Mmanye",
+          "description": "Usoro nduzi nkeji 15 iji gafe ọchịchọ n'emeghị ihe gbasara ya"
+        },
+        "behavioralActivation": {
+          "name": "Ndekọ Omume Ime Ihe",
+          "description": "Dochie omume mmanye na-akpali na omume mma"
+        },
+        "thoughtChallenger": {
+          "name": "Onye Na-agba Echiche Ọsọ",
+          "description": "Gbagha echiche ikwuwa iwu nke na-ebute ndaba"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Mmemme inyeaka onwe ndozi nke ngalaba ọkachamara haziri.",
+    "riskFlagNotice": "A gbochiela ohere ịnweta ụzọ nwa oge. Biko gaa na peeji Nweta Enyemaka.",
+    "saveProgressError": "Enweghị ike ichekwa ọganihu gị. Biko nwaa ọzọ.",
+    "saveFeedbackError": "Enweghị ike ichekwa nzaghachi gị, mana a dekọwo ọganihu gị.",
+    "premiumGate": {
+      "title": "Ụzọ Nduzi Bụ Njirimara Premium",
+      "description": "Mepee ụzọ inyeaka onwe nduzi niile nwere ngalaba e ji nchọpụta mee iji nyere gị aka iwuli nka ga-adịgide.",
+      "features": [
+        "Ụzọ ọmụmụ ihe ndozi 6+",
+        "Ngalaba e ji nchọpụta mee",
+        "Nsochi ọganihu & ihe ngosi",
+        "Ọsọ gbadoro ụkwụ na gị"
+      ]
+    }
+  }
+}
