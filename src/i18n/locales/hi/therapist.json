@@ -768,7 +768,8 @@
     "statusAtRisk": "जोखिम में",
     "statusInactive": "निष्क्रिय",
     "statusLow": "कम",
-    "view": "देखें"
+    "view": "देखें",
+    "showLess": "कम दिखाएं"
   },
   "connectionsPage": {
     "accept": "स्वीकार करें",

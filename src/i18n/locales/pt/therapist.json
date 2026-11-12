@@ -980,7 +980,8 @@
     "statusInactive": "Inativo",
     "lastActivityNever": "Nunca",
     "lastActivityLine": "{{reason}} · Última atividade {{time}}",
-    "view": "Ver"
+    "view": "Ver",
+    "showLess": "Mostrar menos"
   },
   "credentialReverificationBanner": {
     "title": "Credenciais em nova verificação",

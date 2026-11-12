@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, MessageCircle } from 'lucide-react';
 import { differenceInDays } from 'date-fns';
@@ -23,6 +23,7 @@ interface ClientTriageListProps {
 
 export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTriageListProps) {
   const { t } = useTranslation('therapist');
+  const [expanded, setExpanded] = useState(false);
   const triageItems = useMemo(() => {
     const items: TriageItem[] = [];
 
@@ -74,7 +75,7 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
 
   if (triageItems.length === 0) return null;
 
-  const displayed = triageItems.slice(0, 5);
+  const displayed = expanded ? triageItems : triageItems.slice(0, 5);
 
   return (
     <section>
@@ -84,7 +85,16 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
           {t('clientTriageList.heading')}
         </h2>
         {triageItems.length > 5 && (
-          <span className="text-xs text-muted-foreground">{t('clientTriageList.moreCount', { count: triageItems.length - 5 })}</span>
+          <button
+            type="button"
+            onClick={() => setExpanded((e) => !e)}
+            aria-expanded={expanded}
+            className="text-xs font-medium text-primary hover:underline underline-offset-2"
+          >
+            {expanded
+              ? t('clientTriageList.showLess')
+              : t('clientTriageList.moreCount', { count: triageItems.length - 5 })}
+          </button>
         )}
       </div>
 

@@ -980,7 +980,8 @@
     "statusInactive": "Etkin Değil",
     "lastActivityNever": "Hiç",
     "lastActivityLine": "{{reason}} · Son etkinlik {{time}}",
-    "view": "Görüntüle"
+    "view": "Görüntüle",
+    "showLess": "Daha az göster"
   },
   "credentialReverificationBanner": {
     "title": "Belgeler yeniden doğrulanıyor",

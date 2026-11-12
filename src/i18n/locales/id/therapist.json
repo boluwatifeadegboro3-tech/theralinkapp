@@ -980,7 +980,8 @@
     "statusInactive": "Tidak Aktif",
     "lastActivityNever": "Tidak pernah",
     "lastActivityLine": "{{reason}} · Aktivitas terakhir {{time}}",
-    "view": "Lihat"
+    "view": "Lihat",
+    "showLess": "Tampilkan lebih sedikit"
   },
   "credentialReverificationBanner": {
     "title": "Kredensial sedang diverifikasi ulang",

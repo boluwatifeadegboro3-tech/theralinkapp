@@ -980,7 +980,8 @@
     "statusInactive": "Không hoạt động",
     "lastActivityNever": "Chưa bao giờ",
     "lastActivityLine": "{{reason}} · Hoạt động gần nhất {{time}}",
-    "view": "Xem"
+    "view": "Xem",
+    "showLess": "Thu gọn"
   },
   "credentialReverificationBanner": {
     "title": "Chứng chỉ đang được xác minh lại",
