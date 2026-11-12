@@ -428,10 +428,10 @@
     "noActiveClientsDesc": "Твій приватний робочий простір з'явиться тут, щойно з'являться активні клієнти.",
     "saving": "Збереження…",
     "exportPDF": "Експорт у PDF",
-    "exporting": "Експорт…",
+    "exporting": "Експортується…",
     "pdfExported": "PDF експортовано",
     "pdfExportedDesc": "Підсумок для {{name}} завантажено.",
-    "exportFailed": "Не вдалося експортувати",
+    "exportFailed": "Не вдалося експортувати підсумок",
     "exportFailedDesc": "Не вдалося згенерувати PDF.",
     "tabs": {
       "notes": "Нотатки сесії",
@@ -476,7 +476,8 @@
     "videoCall": "Відеодзвінок",
     "joinVideoRoom": "Приєднатися до відеокімнати",
     "availableTenMinBefore": "Доступно за 10 хвилин до запланованої сесії",
-    "showMoreOptionsAriaLabel": "Показати більше опцій робочого простору"
+    "showMoreOptionsAriaLabel": "Показати більше опцій робочого простору",
+    "exportSummary": "Експортувати підсумок"
   },
   "availability": {
     "title": "Щотижнева доступність",

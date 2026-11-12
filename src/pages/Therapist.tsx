@@ -882,7 +882,20 @@ export default function Therapist() {
                 />
               </PageContainer>
             )}
-            {subscriptionStatus && !isLapsed && subscriptionStatus.tier === 'free' && (
+            {subscriptionStatus && !isLapsed && isNearLimit && (
+              <PageContainer size="console" className="pt-4">
+                <SubscriptionStatusBanner
+                  tier={subscriptionStatus.tier}
+                  currentClientCount={subscriptionStatus.currentClientCount}
+                  clientLimit={subscriptionStatus.clientLimit}
+                  usagePercentage={usagePercentage}
+                  isNearLimit={isNearLimit}
+                  onUpgrade={openCustomerPortal}
+                  onManageBilling={openCustomerPortal}
+                />
+              </PageContainer>
+            )}
+            {subscriptionStatus && !isLapsed && !isNearLimit && subscriptionStatus.tier === 'free' && (
               <PageContainer size="console" className="pt-4">
                 <button
                   type="button"

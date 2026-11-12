@@ -629,7 +629,7 @@
     "exporting": "Exporting…",
     "pdfExported": "PDF exported",
     "pdfExportedDesc": "Summary for {{name}} downloaded.",
-    "exportFailed": "Export failed",
+    "exportFailed": "Could not export summary",
     "exportFailedDesc": "Could not generate PDF.",
     "flagConcern": "Flag a concern",
     "clinicalContext": {
@@ -685,7 +685,8 @@
       "past": "Past Sessions",
       "markComplete": "Mark Complete",
       "completeAndNotes": "Complete & Add Notes"
-    }
+    },
+    "exportSummary": "Export summary"
   },
   "availability": {
     "title": "Weekly Availability",

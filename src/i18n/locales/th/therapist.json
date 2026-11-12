@@ -612,7 +612,7 @@
     "exporting": "กำลังส่งออก…",
     "pdfExported": "ส่งออก PDF แล้ว",
     "pdfExportedDesc": "ดาวน์โหลดสรุปสำหรับ {{name}} แล้ว",
-    "exportFailed": "ส่งออกไม่สำเร็จ",
+    "exportFailed": "ไม่สามารถส่งออกสรุปได้",
     "exportFailedDesc": "ไม่สามารถสร้าง PDF ได้",
     "tabs": {
       "notes": "บันทึกเซสชัน",
@@ -657,7 +657,8 @@
     "videoCall": "วิดีโอคอล",
     "joinVideoRoom": "เข้าร่วมห้องวิดีโอ",
     "availableTenMinBefore": "ใช้งานได้ 10 นาทีก่อนเซสชันที่นัดหมาย",
-    "showMoreOptionsAriaLabel": "แสดงตัวเลือกพื้นที่ทำงานเพิ่มเติม"
+    "showMoreOptionsAriaLabel": "แสดงตัวเลือกพื้นที่ทำงานเพิ่มเติม",
+    "exportSummary": "ส่งออกสรุป"
   },
   "availability": {
     "title": "เวลาว่างรายสัปดาห์",

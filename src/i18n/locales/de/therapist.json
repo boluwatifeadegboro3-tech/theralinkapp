@@ -397,10 +397,10 @@
     "noActiveClientsDesc": "Ihr privater Arbeitsbereich wird hier angezeigt, sobald Sie aktive Klienten haben.",
     "saving": "Speichern…",
     "exportPDF": "PDF exportieren",
-    "exporting": "Wird exportiert…",
+    "exporting": "Wird exportiert …",
     "pdfExported": "PDF exportiert",
     "pdfExportedDesc": "Zusammenfassung für {{name}} heruntergeladen.",
-    "exportFailed": "Export fehlgeschlagen",
+    "exportFailed": "Zusammenfassung konnte nicht exportiert werden",
     "exportFailedDesc": "PDF konnte nicht generiert werden.",
     "tabs": {
       "notes": "Sitzungsnotizen",
@@ -445,7 +445,8 @@
     "videoCall": "Videoanruf",
     "joinVideoRoom": "Dem Videoraum beitreten",
     "availableTenMinBefore": "10 Minuten vor einer geplanten Sitzung verfügbar",
-    "showMoreOptionsAriaLabel": "Weitere Workspace-Optionen anzeigen"
+    "showMoreOptionsAriaLabel": "Weitere Workspace-Optionen anzeigen",
+    "exportSummary": "Zusammenfassung exportieren"
   },
   "availability": {
     "title": "Wöchentliche Verfügbarkeit",
