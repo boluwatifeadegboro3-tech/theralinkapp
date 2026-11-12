@@ -132,7 +132,7 @@ export default function Landing() {
         <div className="hidden lg:flex items-center gap-8">
           {[
             { to: '/become-therapist', label: t('concept.navProviders', 'For providers') },
-            { to: '/enterprise', label: t('concept.navOrganisations', 'For organisations') },
+            { to: '/organisations', label: t('concept.navOrganisations', 'For organisations') },
             { to: '/clinical-evidence', label: t('concept.navResources', 'Resources') },
             { to: '/become-therapist#pricing', label: t('concept.navPricing', 'Pricing') },
           ].map((item) => (

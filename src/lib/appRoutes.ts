@@ -19,7 +19,7 @@ const ROUTE_PATTERNS: string[] = [
   '/therapist', '/therapist/welcome', '/therapist/demo-client',
   '/therapist/demo-client-experience', '/therapist/client/:clientId',
   '/therapists', '/therapists/:id', '/become-therapist', '/therapist-signup',
-  '/therapist-pending', '/enterprise', '/enterprise/setup',
+  '/therapist-pending', '/organisations', '/enterprise', '/enterprise/setup',
   '/assessment', '/assessment/:type', '/guide', '/tools', '/privacy-policy',
   '/history', '/journal', '/sprint', '/growth', '/reflections', '/activity',
   '/progress', '/unsubscribe',

@@ -25,7 +25,7 @@ export function OrganisationsBand() {
             </div>
           ))}
         </div>
-        <Link to="/enterprise" className="inline-flex items-center text-[14px] font-medium underline underline-offset-4" style={{ color: 'var(--ll-sage)' }}>
+        <Link to="/organisations" className="inline-flex items-center text-[14px] font-medium underline underline-offset-4" style={{ color: 'var(--ll-sage)' }}>
           Explore Theralink for organisations →
         </Link>
       </div>
