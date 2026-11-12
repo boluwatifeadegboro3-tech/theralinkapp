@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "同伴支援圈",
+    "backToDashboard": "儀表盤"
+  },
+  "list": {
+    "myCircles": "我的圈子",
+    "availableCircles": "可用圈子",
+    "noCircles": "暫無可用圈子",
+    "joinWaitlist": "加入候補名單"
+  },
+  "card": {
+    "members": "{{count}} 位成員",
+    "maxSize": "最多 {{count}} 人",
+    "spotsLeft": "還剩 {{count}} 個空位",
+    "full": "已滿",
+    "join": "加入圈子",
+    "leave": "退出圈子",
+    "joined": "已加入",
+    "waitlisted": "候補中",
+    "nextSession": "下一次會議",
+    "schedule": "日程"
+  },
+  "session": {
+    "notes": "會議筆記",
+    "keyTakeaways": "主要收穫",
+    "actionItems": "行動專案",
+    "saveNotes": "儲存筆記",
+    "noNotes": "暫無筆記"
+  },
+  "agenda": {
+    "title": "會議議程",
+    "objective": "目標",
+    "steps": "討論步驟",
+    "exercise": "引導式練習"
+  },
+  "rules": {
+    "title": "社群準則",
+    "respectful": "互相尊重和支援",
+    "confidential": "討論內容保密",
+    "noAdvice": "分享經驗，而非建議",
+    "safeSpace": "這是一個安全的空間"
+  },
+  "waitlist": {
+    "invited": "您被邀請了！",
+    "spotAvailable": "有空位了",
+    "acceptInvite": "接受邀請",
+    "declineInvite": "拒絕",
+    "expiresIn": "{{hours}} 小時後過期"
+  },
+  "topics": {
+    "anxiety": "焦慮",
+    "depression": "抑鬱",
+    "burnout": "職業倦怠",
+    "relationships": "人際關係",
+    "self-worth": "自我價值",
+    "overthinking": "過度思考",
+    "general": "一般支援"
+  },
+  "circlesPage": {
+    "title": "同伴圈子",
+    "subtitle": "有人管理的小組支援會話，無私信功能，邊界清晰安全。",
+    "pagePurpose": "在小型、有人管理的同伴群體中，探索與你相似的經歷。",
+    "explainer": "圈子是實時的、由管理員主持的小組會話。經過培訓的管理員會開啟並引導每一次會面。成為成員後，您將看到加入連結。",
+    "riskFlagNotice": "圈子的訪問許可權暫時受限，請前往<link>獲取幫助頁面</link>。",
+    "couldNotLoadCircles": "我們暫時無法載入圈子，可能是您的網路連線或我們這邊出現了小問題。",
+    "noCirclesAvailable": "目前沒有可加入的圈子。請稍後再檢視。",
+    "tryAgain": "重試",
+    "allSessionsFull": "所有場次已滿",
+    "allCirclesFullNotice": "該主題下的所有圈子目前都已滿員。加入等候名單，當有空位或新圈子建立時，我們會通知您。",
+    "anotherCircle": "另一個圈子",
+    "premiumGate": {
+      "title": "同伴圈子是高階版功能",
+      "description": "在有人管理的安全小組會話中，與經歷相似旅程的人建立聯絡。",
+      "features": [
+        "11 topic-based support groups",
+        "Weekly live sessions",
+        "Professional moderation",
+        "Structured agendas"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "無法載入圈子",
+      "couldNotLoadDesc": "請下拉重新整理或稍後重試。",
+      "errorTitle": "出錯了",
+      "somethingWentWrong": "出現了一些問題。",
+      "onWaitlistTitle": "您已加入等候名單",
+      "onWaitlistDesc": "當有空位或安排了新場次時，我們會通知您。",
+      "alreadyInCircleTitle": "已在圈子中",
+      "alreadyInCircleDesc": "您已是 {{circle}} 的成員，請先離開該圈子才能加入其他圈子。",
+      "oneCircleAtATime": "您一次只能活躍於一個圈子。請先離開當前圈子。",
+      "alreadyMemberTitle": "已是成員",
+      "alreadyMemberDesc": "您已經是該圈子的活躍成員。",
+      "joinedCircleTitle": "已加入圈子",
+      "joinedCircleDesc": "歡迎加入圈子！請留意日程安排中的即將到來的場次。",
+      "leftCircleTitle": "已離開圈子",
+      "leftCircleDesc": "您已離開該圈子。",
+      "welcomeToCircleTitle": "歡迎加入圈子！",
+      "welcomeToCircleDesc": "您現在是活躍成員，請留意日程安排中的即將到來的場次。",
+      "inviteDeclinedTitle": "邀請已拒絕",
+      "inviteDeclinedDesc": "您已從等候名單中移除。",
+      "reportSubmittedTitle": "舉報已提交",
+      "reportSubmittedDesc": "感謝您幫助維護社群安全。"
+    }
+  },
+  "days": {
+    "sunday": "星期日",
+    "monday": "星期一",
+    "tuesday": "星期二",
+    "wednesday": "星期三",
+    "thursday": "星期四",
+    "friday": "星期五",
+    "saturday": "星期六"
+  },
+  "communityRulesCard": {
+    "title": "社群規則",
+    "rules": [
+      "No self-harm instructions or graphic descriptions.",
+      "No diagnosis or medical advice.",
+      "Be respectful: no harassment, threats, hate, or coercion.",
+      "No solicitation, spam, or off-platform recruiting.",
+      "Follow session agendas and time limits.",
+      "Respect privacy. do not share personal details."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "會話議程：{{title}}",
+    "objective": "目標",
+    "sessionSteps": "會話步驟",
+    "guidedExercise": "引導練習"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "有空位了！",
+    "spotAvailableFor": "{{circleTitle}} 有一個空位留給您。",
+    "defaultCircleName": "一個圈子",
+    "acceptJoin": "接受並加入",
+    "decline": "拒絕",
+    "expired": "已過期",
+    "remainingHoursMinutes": "剩餘 {{hours}} 小時 {{minutes}} 分鐘",
+    "remainingMinutes": "剩餘 {{minutes}} 分鐘"
+  },
+  "circleCard": {
+    "full": "已滿",
+    "spotsLeft_one": "還剩 {{count}} 個名額",
+    "spotsLeft_other": "還剩 {{count}} 個名額",
+    "moderatorLed": "由主持人帶領",
+    "member": "成員",
+    "joinMeeting": "加入會議",
+    "leave": "退出",
+    "reportDialogTitle": "舉報問題",
+    "reportDialogDescription": "幫助我們透過舉報問題來維護社群安全。",
+    "issueTypeLabel": "問題型別",
+    "selectIssueTypePlaceholder": "選擇問題型別",
+    "issueHarassment": "騷擾",
+    "issueInappropriateContent": "不當內容",
+    "issueCrisisBehavior": "危機行為",
+    "issueMedicalAdvice": "不安全或不專業的醫療建議",
+    "issueRuleViolation": "違反規則",
+    "issueSpam": "垃圾資訊",
+    "issueOther": "其他",
+    "additionalNotesLabel": "補充說明（可選）",
+    "additionalNotesPlaceholder": "提供任何補充資訊...",
+    "submitReport": "提交舉報",
+    "onWaitlist": "已加入候補名單",
+    "fullTryAnother": "已滿，試試其他場次",
+    "joinWaitlist": "加入候補名單",
+    "join": "加入"
+  },
+  "myCirclesSection": {
+    "heading": "我的圈子",
+    "activeMember": "活躍成員",
+    "scheduleTBC": "日程待定",
+    "dayPlural": "{{day}}",
+    "joinSession": "加入會話",
+    "noLinkYet": "暫無連結",
+    "leave": "離開"
+  }
+}
