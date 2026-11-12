@@ -1,0 +1,318 @@
+{
+  "title": "Tathmini za Kliniki",
+  "subtitle": "Uchunguzi wa afya ya akili wenye msingi wa ushahidi",
+  "backToDashboard": "Dashibodi",
+  "types": {
+    "phq9": "PHQ-9 Msongo wa Mawazo",
+    "gad7": "GAD-7 Wasiwasi",
+    "burnout": "Tathmini ya Uchovu wa Kupindukia"
+  },
+  "start": "Anza Tathmini",
+  "continue": "Endelea na Tathmini",
+  "retake": "Fanya Tathmini Tena",
+  "lastTaken": "Ilifanywa mwisho {{date}}",
+  "questions": {
+    "instructions": "Katika wiki 2 zilizopita, ni mara ngapi umesumbuliwa na yafuatayo?",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "submit": "Wasilisha",
+    "questionOf": "Swali {{current}} la {{total}}"
+  },
+  "options": {
+    "notAtAll": "Hata kidogo",
+    "severalDays": "Siku kadhaa",
+    "moreThanHalf": "Zaidi ya nusu ya siku",
+    "nearlyEveryDay": "Karibu kila siku"
+  },
+  "results": {
+    "title": "Matokeo Yako",
+    "score": "Alama",
+    "severity": "Kiwango cha Ukali",
+    "minimal": "Kidogo Sana",
+    "mild": "Kidogo",
+    "moderate": "Wastani",
+    "moderatelySevere": "Wastani Mkali",
+    "severe": "Mkali",
+    "recommendations": "Mapendekezo",
+    "history": "Historia ya Tathmini",
+    "trends": "Mwelekeo kwa Muda",
+    "improvement": "Maboresho",
+    "decline": "Kushuka",
+    "noChange": "Hakuna Mabadiliko",
+    "yourScore": "Alama Yako",
+    "zoneHealthy": "Afya Njema",
+    "trendImproving": "Inaboreka",
+    "trendNeedsAttention": "Inahitaji Umakini",
+    "trendStable": "Thabiti",
+    "subscaleScores": "Alama za Vipimo Vidogo",
+    "dass21Norm": "Alama zimerudufishwa kulingana na kigezo cha DASS-42 (kigezo cha ×2 kimetumika)",
+    "subscaleDepression": "Msongo wa Mawazo",
+    "subscaleAnxiety": "Wasiwasi",
+    "subscaleStress": "Msongo",
+    "yourResponses": "Majibu Yako",
+    "notAvailable": "Hayupatikani",
+    "disclaimerLabel": "Tahadhari:",
+    "disclaimerText": "Zana hii ya uchunguzi si chombo cha utambuzi wa ugonjwa. Matokeo yanapaswa kujadiliwa na mtoa huduma za afya aliyehitimu kwa tathmini sahihi na mapendekezo ya matibabu."
+  },
+  "reminder": {
+    "title": "Ukumbusho wa Tathmini",
+    "message": "Zimepita siku {{days}} tangu tathmini yako ya mwisho",
+    "takeNow": "Fanya Sasa",
+    "later": "Nikumbushe Baadaye",
+    "disable": "Zima Vikumbusho"
+  },
+  "disclaimer": {
+    "title": "Taarifa Muhimu",
+    "text": "Tathmini hizi ni kwa madhumuni ya uchunguzi tu na hazifanyi utambuzi wa kitiba. Tafadhali wasiliana na mtaalamu wa afya kwa tathmini sahihi."
+  },
+  "history": {
+    "cardTitle": "Historia ya Tathmini",
+    "countLabel": "tathmini {{count}} za {{name}}",
+    "noneYet": "Hakuna tathmini za {{name}} bado",
+    "takeFirst": "Fanya Tathmini Yako ya Kwanza",
+    "scoreLabel": "Alama: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Katika wiki 2 zilizopita, ni kiasi gani cha muda...",
+    "introDass21": "Katika wiki iliyopita, tafadhali kadiria kiasi kila kauli ilivyokuhusu:",
+    "introCore10": "Katika wiki iliyopita, yafuatayo yalikuwa ya kweli kiasi gani kwako?",
+    "introDefault": "Katika wiki 2 zilizopita, ni mara ngapi umesumbuliwa na:",
+    "importantQuestion": "Swali Muhimu",
+    "selfHarmNotice": "Ikiwa una mawazo ya kujidhuru, tafadhali tafuta msaada sasa hivi. Gusa hapa chini kupata rasilimali za dharura kwa nchi yako, au wasiliana na huduma zako za dharura za eneo lako.",
+    "point_one": "alama {{count}}",
+    "point_other": "alama {{count}}",
+    "submitting": "Inawasilisha...",
+    "completeAssessment": "Kamilisha Tathmini",
+    "saveErrorTitle": "Imeshindwa kuhifadhi majibu yako",
+    "saveErrorDescription": "Kuna hitilafu imetokea wakati wa kuhifadhi tathmini hii. Tafadhali jaribu tena.",
+    "cancelConfirmTitle": "Simamisha tathmini hii?",
+    "cancelConfirmDescription": "Majibu yako hadi sasa hayatahifadhiwa.",
+    "cancelConfirmKeepGoing": "Endelea",
+    "cancelConfirmDiscard": "Simamisha na ufute",
+    "eyebrow": "Ukaguzi"
+  },
+  "trend": {
+    "trendTitle": "Mwelekeo wa {{name}}",
+    "needMoreData": "Kamilisha angalau tathmini 2 kuona mwelekeo wako",
+    "notEnoughData": "Data haitoshi kuonyesha mwelekeo",
+    "scoresOverTime": "Alama zako za {{name}} kwa muda",
+    "pointsChange": "{{arrow}} alama {{amount}}",
+    "scoreTooltip": "Alama: {{score}} / {{max}}",
+    "zoneMinimal": "Kidogo Sana",
+    "zoneMild": "Kidogo",
+    "zoneModerate": "Wastani",
+    "zoneModSevere": "Wastani Mkali",
+    "zoneSevere": "Mkali",
+    "zoneLow": "Chini",
+    "zoneGood": "Nzuri"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Historia ya Tathmini",
+    "assessmentMetaTitle": "Tathmini ya {{name}}",
+    "metaDescription": "Fuatilia afya yako ya akili kwa zana za uchunguzi wa kliniki zilizothibitishwa",
+    "intro": "Zana za uchunguzi zenye msingi wa ushahidi. Matokeo ni ya faragha na yanashirikiwa tu na mtaalamu wako aliyeunganika.",
+    "lastScore": "Alama ya mwisho:",
+    "viewAllHistory": "Tazama historia yote",
+    "viewAllHistoryDesc": "Kagua tathmini zilizopita na ufuatilie maendeleo yako kwa muda",
+    "viewHistory": "Tazama Historia",
+    "takesAbout": "Tathmini hii inachukua kama dakika {{minutes}}.",
+    "questionsCount": "maswali {{count}}",
+    "scoredRange": "kila moja imepimwa 0–{{max}}, upeo {{maxScore}}.",
+    "higherScoresBetter": "Alama za juu zinaonyesha ustawi bora.",
+    "threeSubscales": "Vipimo vidogo vitatu: Msongo wa Mawazo, Wasiwasi, na Msongo.",
+    "core10Range": "Alama ya wastani ya ≤1.0 iko ndani ya kiwango cha afya njema.",
+    "privacyNote": "Majibu yako ni ya faragha na yanaonekana tu kwako na mtaalamu wowote uliyeunganika naye.",
+    "previousResult": "Matokeo yaliyotangulia",
+    "cancel": "Ghairi",
+    "badges": {
+      "depression": "Msongo wa Mawazo",
+      "anxiety": "Wasiwasi",
+      "wellbeing": "Ustawi",
+      "dass21": "Msongo wa Mawazo · Wasiwasi · Msongo",
+      "core10": "Dhiki ya kisaikolojia",
+      "ors": "Matokeo ya kipindi",
+      "srs": "Muungano wa matibabu"
+    },
+    "descriptions": {
+      "phq9": "Dodoso la Afya ya Mgonjwa-9 (Patient Health Questionnaire-9). Kipimo kikuu cha kiwango cha juu cha uchunguzi wa msongo wa mawazo",
+      "gad7": "Ugonjwa wa Wasiwasi wa Jumla-7 (Generalized Anxiety Disorder-7). Kipimo kilichothibitishwa cha ukali wa wasiwasi",
+      "who5": "Kielezo cha Ustawi cha WHO (WHO Wellbeing Index). Ustawi chanya wa kisaikolojia",
+      "dass21": "DASS-21. Vipimo vidogo vitatu vilivyothibitishwa katika tathmini moja kamili",
+      "core10": "CORE-10. Kipimo cha dhiki kinachoratibiwa na BACP kinachotumika sana katika tiba nchini Uingereza",
+      "ors": "ORS. Kipimo cha haraka cha vipengele 4 vya matokeo mwanzoni mwa kila kipindi",
+      "srs": "SRS. Kipimo cha haraka cha vipengele 4 vya muungano mwishoni mwa kila kipindi"
+    }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Patient Health Questionnaire-9",
+      "description": "Zana ya uchunguzi iliyothibitishwa kwa ukali wa msongo wa mawazo"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Generalized Anxiety Disorder-7",
+      "description": "Zana ya uchunguzi iliyothibitishwa kwa ukali wa wasiwasi"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO Wellbeing Index",
+      "description": "Kipimo kilichothibitishwa cha ustawi chanya wa kisaikolojia"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depression Anxiety Stress Scales (21-item)",
+      "description": "Inapima msongo wa mawazo, wasiwasi, na msongo katika vipimo vidogo vitatu vilivyothibitishwa"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Clinical Outcomes in Routine Evaluation (10-item)",
+      "description": "Kipimo kinachoratibiwa na BACP cha dhiki ya kisaikolojia ya jumla, kinachotumika sana katika tiba nchini Uingereza"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Outcome Rating Scale",
+      "description": "Kipimo kifupi cha vipengele 4 cha mchoro wa kiwango cha utendaji wa mteja. kilichobuniwa kwa mwanzo wa kila kipindi"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Session Rating Scale",
+      "description": "Kipimo kifupi cha vipengele 4 cha mchoro wa kiwango cha muungano wa matibabu. kilichobuniwa kwa mwisho wa kila kipindi"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Hamu au furaha kidogo katika kufanya mambo",
+      "2": "Kujihisi chini, mwenye msongo wa mawazo, au bila matumaini",
+      "3": "Shida ya kupata usingizi au kudumu kwenye usingizi, au kulala sana",
+      "4": "Kujihisi mchovu au kuwa na nguvu kidogo",
+      "5": "Hamu ndogo ya kula au kula sana kupita kiasi",
+      "6": "Kujihisi vibaya kuhusu nafsi yako. au kwamba wewe ni mshindwa au umemkwaza nafsi yako au familia yako",
+      "7": "Shida ya kuzingatia mambo, kama kusoma gazeti au kutazama televisheni",
+      "8": "Kusogea au kuongea pole pole kiasi ambacho watu wengine wangeligundua? Au kinyume chake. kuwa na wasiwasi au kutotulia kiasi cha kusogea zaidi kuliko kawaida",
+      "9": "Mawazo kwamba ungekuwa bora zaidi ukiwa umefariki au kujidhuru kwa namna fulani"
+    },
+    "gad7": {
+      "1": "Kujihisi na wasiwasi, hofu, au mkazo",
+      "2": "Kutokuwa na uwezo wa kusimamisha au kudhibiti wasiwasi",
+      "3": "Kuwa na wasiwasi mkubwa kuhusu mambo mbalimbali",
+      "4": "Shida ya kustarehe",
+      "5": "Kutotulia kiasi kwamba ni vigumu kukaa tuli",
+      "6": "Kuwa na hasira au kuudhika kwa urahisi",
+      "7": "Kujihisi na hofu kana kwamba jambo baya linaweza kutokea"
+    },
+    "who5": {
+      "1": "Nimejihisi mchangamfu na katika hali nzuri",
+      "2": "Nimejihisi mtulivu na mstarehe",
+      "3": "Nimejihisi mwenye bidii na nguvu",
+      "4": "Nilipata usingizi na kuamka nikiwa nimepumzika na kwa upya",
+      "5": "Maisha yangu ya kila siku yamekuwa na mambo yanayonipendeza"
+    },
+    "dass21": {
+      "1": "Nilikuta ni vigumu kutuliza",
+      "2": "Nilitambua ukavu wa kinywa changu",
+      "3": "Sikuweza kupata hisia yoyote chanya kabisa",
+      "4": "Nilipata shida ya kupumua (mfano, kupumua kwa haraka kupita kiasi, kupumua kwa shida bila mazoezi ya mwili)",
+      "5": "Nilikuta ni vigumu kujijengea hamasa ya kufanya mambo",
+      "6": "Nilikuwa na mwelekeo wa kuitikia kwa nguvu kupita kiasi hali mbalimbali",
+      "7": "Nilipata kutetemeka (mfano, kwenye mikono)",
+      "8": "Nilijihisi ninatumia nguvu nyingi za wasiwasi",
+      "9": "Niliwa na wasiwasi kuhusu hali ambazo ningeweza kupatwa na hofu kubwa na kujifanya mjinga",
+      "10": "Nilijihisi sina kitu cha kutarajia",
+      "11": "Nilijikuta nikiwa na msisimko wa hasira",
+      "12": "Nilikuta ni vigumu kustarehe",
+      "13": "Nilijihisi mwenye huzuni na kukata tamaa",
+      "14": "Sikuvumilia chochote kilichonizuia kuendelea na kile nilichokuwa nafanya",
+      "15": "Nilijihisi karibu na hofu kubwa",
+      "16": "Sikuweza kuwa na hamasa kuhusu chochote",
+      "17": "Nilijihisi sina thamani kubwa kama mtu",
+      "18": "Nilijihisi mwenye kuchukia kwa haraka",
+      "19": "Nilitambua mapigo ya moyo wangu bila mazoezi ya mwili (mfano, hisia ya kuongezeka kwa mapigo ya moyo, moyo kukosa pigo)",
+      "20": "Nilijihisi na hofu bila sababu nzuri",
+      "21": "Nilijihisi maisha hayana maana"
+    },
+    "core10": {
+      "1": "Nimejihisi sawa kuhusu nafsi yangu",
+      "2": "Nimejihisi sina uwezo wa kusimamisha hisia za huzuni",
+      "3": "Nimesumbuliwa na maumivu ya mwili",
+      "4": "Nimejihisi na hofu au nimejaa wasiwasi mkubwa",
+      "5": "Nimejihisi na uwezo wa kukabiliana mambo yanapokwenda vibaya",
+      "6": "Nimesumbuliwa na mawazo, hisia au kumbukumbu nisizozitaka",
+      "7": "Nimejihisi sina mtu anayenitaka",
+      "8": "Nimekuwa na mawazo ya kujidhuru",
+      "9": "Nimejihisi kama kupiga kelele au kulia",
+      "10": "Nimejihisi kama mambo hayana matumaini"
+    },
+    "ors": {
+      "1": "Kibinafsi. Ustawi wa kibinafsi",
+      "2": "Kati ya watu. Jinsi mambo yanavyokwenda vizuri kwenye mahusiano ya karibu",
+      "3": "Kijamii. Kuridhika na kazi, masomo, urafiki",
+      "4": "Kwa jumla. Hisia ya jumla ya ustawi"
+    },
+    "srs": {
+      "1": "Uhusiano. Nilijihisi ninasikilizwa, kueleweka, na kuheshimiwa",
+      "2": "Malengo na Mada. Tulifanya kazi na kuzungumza kuhusu nilichokitaka",
+      "3": "Mbinu au Njia. Mbinu ya mtaalamu inafaa vizuri kwangu",
+      "4": "Kwa jumla. Kwa ujumla, kipindi cha leo kilikuwa sahihi kwangu"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Hakuna wakati",
+      "someOfTime": "Baadhi ya wakati",
+      "lessThanHalf": "Chini ya nusu ya wakati",
+      "moreThanHalf": "Zaidi ya nusu ya wakati",
+      "mostOfTime": "Wakati mwingi",
+      "allOfTime": "Wakati wote"
+    },
+    "dass21": {
+      "didNotApply": "Haikunihusu kabisa",
+      "someDegree": "Ilinihusu kwa kiasi fulani, au baadhi ya wakati",
+      "considerableDegree": "Ilinihusu kwa kiasi kikubwa, au sehemu nzuri ya wakati",
+      "veryMuch": "Ilinihusu sana, au wakati mwingi"
+    },
+    "core10": {
+      "notAtAll": "Hata kidogo",
+      "onlyOccasionally": "Mara chache tu",
+      "sometimes": "Wakati mwingine",
+      "often": "Mara nyingi",
+      "mostOrAll": "Wakati mwingi au wote"
+    },
+    "vasMin": "Hata kidogo",
+    "vasMax": "Sana"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Nzuri",
+      "mild": "Wastani",
+      "moderate": "Chini",
+      "moderately_severe": "Chini",
+      "severe": "Chini Sana"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Tathmini imekamilika",
+    "assessmentCompletedDescription": "Alama yako ya {{name}} ni {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Ustawi wako ni mzuri! Endelea na tabia zako chanya na mazoezi ya kujitunza.",
+    "who5ModerateA": "Zingatia kuongeza shughuli zaidi zinazokuletea furaha na kuridhika.",
+    "who5ModerateB": "Zingatia ubora wa usingizi na kudumisha mahusiano ya kijamii.",
+    "who5LowA": "Ustawi wa chini umegundulika. Zingatia kufanya uchunguzi wa PHQ-9 wa msongo wa mawazo.",
+    "who5LowB": "Kuzungumza na mtaalamu wa afya ya akili inaweza kuwa na faida.",
+    "dass21DepressionElevated": "Kipimo kidogo cha msongo wa mawazo ni {{severity}}. Zingatia kujadili hili na mtaalamu wako wa tiba au mtaalamu wa afya.",
+    "dass21AnxietyElevated": "Kipimo kidogo cha wasiwasi ni {{severity}}. Zana za kupumua na kutuliza zinaweza kusaidia kudhibiti dalili.",
+    "dass21StressElevated": "Kipimo kidogo cha msongo ni {{severity}}. Jaribu zana za ukaguzi wa nguvu na ujenzi wa mipaka.",
+    "dass21AllNormal": "Vipimo vidogo vyote vitatu viko katika kiwango cha kawaida. Endelea kufuatilia kwa muda.",
+    "core10Healthy": "Dhiki yako iko ndani ya kiwango cha afya njema. Endelea na kujitunza na msaada wako wa sasa.",
+    "core10Moderate": "Dhiki ya wastani imegundulika. Zana za matibabu na kujisajili mara kwa mara zinaweza kusaidia.",
+    "core10SevereA": "Alama yako inaonyesha dhiki kubwa. Tunapendekeza sana kuzungumza na mtaalamu wa tiba.",
+    "crisisLineNotice": "Ikiwa una mawazo ya kujidhuru, tafadhali wasiliana na simu ya dharura mara moja.",
+    "phqGadMinimal": "Dalili zako ni ndogo sana. Endelea na mazoezi yako ya sasa ya kujitunza.",
+    "phqGadMildA": "Zingatia kufanya mazoezi ya uwepo wa akili au mbinu za kustarehe kila siku.",
+    "phqGadMildB": "Mazoezi ya mwili ya mara kwa mara na usafi wa usingizi vinaweza kusaidia kudhibiti dalili.",
+    "phqGadModerateA": "Zingatia kuzungumza na mtaalamu wa afya ya akili.",
+    "phqGadModerateB": "Endelea na njia za matibabu na vikundi vya msaada wa wenzako.",
+    "phqGadSevereA": "Tunapendekeza sana kushauriana na mtaalamu wa afya ya akili."
+  }
+}
