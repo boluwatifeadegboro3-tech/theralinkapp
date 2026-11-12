@@ -8,14 +8,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { EmptyState } from '@/components/common/EmptyState';
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  Sheet as Dialog,
+  SheetContent,
+  SheetDescription as DialogDescription,
+  SheetFooter as DialogFooter,
+  SheetHeader as DialogHeader,
+  SheetTitle as DialogTitle,
+  SheetTrigger as DialogTrigger,
+} from '@/components/ui/sheet';
 import {
   Select,
   SelectContent,
@@ -126,14 +126,14 @@ export function CreateAssignmentDialog({
         </DialogTrigger>
       )}
 
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>{t('assignments.create')}</DialogTitle>
+      <SheetContent side="right" className="w-full sm:max-w-lg flex flex-col gap-0 p-0 bg-background">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-border/60 text-left">
+          <DialogTitle className="text-xl font-semibold tracking-tight">{t('assignments.create')}</DialogTitle>
           <DialogDescription>
             {t('assignments.createDescription')}
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-4 py-4">
+        <div className="flex-1 overflow-y-auto space-y-5 px-6 py-5">
 
           {/* Multi-client selector */}
           <div className="space-y-2">
@@ -158,7 +158,7 @@ export function CreateAssignmentDialog({
             {activeClients.length === 0 ? (
               <EmptyState title={t('assignments.noActiveClients')} compact />
             ) : (
-              <ScrollArea className="h-40 border rounded-md">
+              <ScrollArea className="h-48 border border-border/60 rounded-xl bg-card">
                 <div className="p-1">
                   {activeClients.map((client) => {
                     const selected = selectedClientIds.has(client.client_user_id);
@@ -292,7 +292,7 @@ export function CreateAssignmentDialog({
             />
           </div>
         </div>
-        <DialogFooter>
+        <DialogFooter className="px-6 py-4 border-t border-border/60 gap-2 sm:gap-2">
           <Button
             variant="outline"
             onClick={() => {
@@ -311,7 +311,7 @@ export function CreateAssignmentDialog({
               : t('assignments.create')}
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </SheetContent>
     </Dialog>
   );
 }

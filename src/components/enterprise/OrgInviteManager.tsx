@@ -162,9 +162,9 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
   return (
     <div className="space-y-6">
       {/* Create New Code */}
-      <Card>
+      <Card className="rounded-2xl border-border/60 shadow-none">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-lg font-semibold tracking-tight">
             <UserPlus className="h-5 w-5" />
             {t('orgInviteManager.createCardTitle')}
           </CardTitle>
@@ -178,7 +178,7 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>{t('orgInviteManager.maxUsesLabel')}</Label>
               <Input
@@ -201,7 +201,7 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
             </div>
           </div>
           <Button
-            variant="hero"
+            className="rounded-full w-full sm:w-auto"
             onClick={handleCreateCode}
             disabled={creating || availableSeats <= 0}
           >
@@ -212,11 +212,11 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
       </Card>
 
       {/* Existing Codes */}
-      <Card>
+      <Card className="rounded-2xl border-border/60 shadow-none">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>{t('orgInviteManager.activeCodesTitle')}</CardTitle>
-            <Button variant="ghost" size="sm" onClick={fetchInviteCodes} disabled={loading}>
+            <CardTitle className="text-lg font-semibold tracking-tight">{t('orgInviteManager.activeCodesTitle')}</CardTitle>
+            <Button variant="ghost" size="sm" onClick={fetchInviteCodes} disabled={loading} aria-label={t('orgInviteManager.activeCodesTitle')}>
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             </Button>
           </div>
@@ -231,12 +231,12 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
               return (
                 <div
                   key={invite.id}
-                  className={`flex items-center justify-between p-3 rounded-lg border ${
-                    inactive ? 'border-muted bg-muted/30' : 'border-border'
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border ${
+                    inactive ? 'border-border/40 bg-muted/30' : 'border-border/60 bg-card'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <code className={`text-lg font-mono ${inactive ? 'text-muted-foreground' : 'text-foreground'}`}>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <code className={`text-base sm:text-lg font-mono tracking-wider ${inactive ? 'text-muted-foreground' : 'text-foreground'}`}>
                       {invite.code}
                     </code>
                     {expired && (
@@ -250,8 +250,8 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
                       </Badge>
                     )}
                   </div>
-                  <div className="flex items-center gap-4">
-                    <div className="text-right text-sm text-muted-foreground">
+                  <div className="flex items-center justify-between sm:justify-end gap-4">
+                    <div className="sm:text-right text-sm text-muted-foreground">
                       {invite.uses_remaining !== null && (
                         <p>{t('orgInviteManager.usesLeft', { count: invite.uses_remaining })}</p>
                       )}
