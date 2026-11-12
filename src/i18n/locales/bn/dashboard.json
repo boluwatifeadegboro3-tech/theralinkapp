@@ -1813,5 +1813,584 @@
         "actionLabel": "সেটিংস খুলুন"
       }
     }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "দিনে দিনে আরও স্থির অনুভব করুন",
+      "fewerDifficultDays": "কম কঠিন দিন থাকুক",
+      "handleBetter": "যখন আঘাত করে তখন এটা আরও ভালোভাবে সামলান",
+      "understandTrigger": "কী এটাকে শুরু করে তা বুঝুন"
+    },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "আরও দিন যা ঠিক বা ভালো অনুভব হয়",
+        "noticeMoodsEarly": "কম মুড আগে লক্ষ্য করুন এবং এর প্রতি সাড়া দিন",
+        "enjoyableThing": "অধিকাংশ দিনে একটা জিনিস করুন যা আমি উপভোগ করি",
+        "lessFlatEvenings": "সন্ধ্যায় কম নিস্তেজ অনুভব করুন"
+      },
+      "stress": {
+        "catchOverwhelm": "অভিভূত হওয়ার আগে তা ধরে ফেলুন",
+        "switchOffAfterWork": "কাজ বা পড়াশোনার পর বন্ধ করুন",
+        "lessTenseBody": "শরীরে কম টেনশন অনুভব করুন",
+        "handleBusyDays": "বন্ধ না হয়ে ব্যস্ত দিনগুলো সামলান"
+      },
+      "energy": {
+        "throughAfternoon": "ভেঙে না পড়ে দুপুর পার করুন",
+        "wakeWithMore": "একটু বেশি শক্তি নিয়ে ঘুম থেকে উঠুন",
+        "paceMyDay": "আমার দিনের গতি নির্ধারণ করুন যাতে খালি না হয়ে যাই",
+        "moveBodyABit": "অধিকাংশ দিনে একটু শরীর নাড়ান"
+      },
+      "sleep": {
+        "fallAsleepEasier": "দৌড়ানো চিন্তা ছাড়া ঘুমিয়ে পড়ুন",
+        "wakeMoreRested": "আরও বিশ্রাম নিয়ে জাগুন",
+        "steadierBedtime": "আরও স্থির ঘুমের সময় রাখুন",
+        "backToSleep": "রাতে জেগে গেলে আবার ঘুমাতে পারুন"
+      },
+      "emotional": {
+        "calmDownFaster": "অনুভূতি কঠিনভাবে আঘাত করলে আরও দ্রুত শান্ত হন",
+        "nameMyFeelings": "ভেসে যাওয়ার পরিবর্তে আমি যা অনুভব করছি তার নাম দিন",
+        "reactLessChoice": "কম প্রতিক্রিয়া দিন এবং আমার সাড়া আরও বেছে নিন",
+        "feelSteadierDayToDay": "দিনে দিনে আরও স্থির অনুভব করুন"
+      }
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "১৪ দিন",
+        "blurb": "একটি সংক্ষিপ্ত পরীক্ষা"
+      },
+      "days30": {
+        "label": "৩০ দিন",
+        "blurb": "বাস্তব পরিবর্তন দেখার জন্য যথেষ্ট সময়"
+      },
+      "days90": {
+        "label": "৯০ দিন",
+        "blurb": "যা ধীরে ধীরে এগোয় তার জন্য"
+      }
+    },
+    "suggestStatementTemplate": "আমি আমার {{area}} নিয়ে {{outcome}} করতে চাই।",
+    "suggestStatementCustomTemplate": "{{outcome}}, আসন্ন সপ্তাহগুলোতে।",
+    "new": {
+      "title": "আপনার ফোকাস বেছে নিন",
+      "description": "একটি সময়সীমা ও শুরুর বিন্দু নিয়ে সুস্থতার একটি ক্ষেত্র বেছে নিন কাজ করার জন্য।",
+      "saved": "আপনার ফোকাস নির্ধারিত হয়েছে",
+      "saveFailed": "আমরা এটা সংরক্ষণ করতে পারিনি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      "intro": "একবারে একটা ক্ষেত্র। আমরা আজ আপনার শুরুর বিন্দু রেকর্ড করি যাতে শেষে, আপনি দেখতে পারেন সত্যিই কী পরিবর্তিত হয়েছে।",
+      "step1": "১. আপনি কী নিয়ে কাজ করতে চান?",
+      "suggestedFromCheckIns": "আপনার সাম্প্রতিক চেক-ইন থেকে প্রস্তাবিত।",
+      "suggested": "প্রস্তাবিত",
+      "step2": "২. ভালো কেমন দেখাবে?",
+      "step3": "৩. আপনার লক্ষ্য, আপনার শব্দে",
+      "leaveBlank": "এটা নিজে লিখুন। যেভাবে ইচ্ছা সম্পাদনা করুন, বা নিচের প্রস্তাব ব্যবহার করতে খালি রাখুন।",
+      "step3b": "আপনার দিন-প্রতিদিন সম্পর্কে বলুন",
+      "contextWhy": "এটাই যার চারপাশে আমরা আসলে আপনার দৈনিক পদক্ষেপ তৈরি করব। যত বেশি বাস্তব বিবরণ, তত বেশি উপযোগী হবে।",
+      "contextPlaceholder": "আপনার একটি সাধারণ দিন কেমন দেখায়? আপনার রুটিন, এতে কী কঠিন, আপনি ইতিমধ্যে যা চেষ্টা করছেন...",
+      "step4": "৪. কতদিন?",
+      "startingPoint": "আপনার শুরুর বিন্দু",
+      "baselineKnown": "আপনার গত ৩০ দিনে, {{area}} ১০-এর মধ্যে {{value}} গড়। এই স্কেলে, এলাকা যাই হোক, বেশি সবসময় ভালো। এটাই আমরা তুলনা করব।",
+      "baselineUnknown": "{{area}}-এর জন্য একটি শুরুর বিন্দু নির্ধারণ করার জন্য আমাদের কাছে এখনও যথেষ্ট চেক-ইন নেই। আপনি চেক ইন করার সাথে সাথেই আমরা একটি রেকর্ড করব।",
+      "settingFocus": "আপনার ফোকাস নির্ধারণ করা হচ্ছে…",
+      "startFocus": "এই ফোকাস শুরু করুন",
+      "customDuration": "কাস্টম",
+      "customDurationBlurb": "আপনার নিজের দিনের সংখ্যা বেছে নিন",
+      "customDurationHelp": "৭ থেকে ৩৬৫ দিনের মধ্যে",
+      "writeYourOwnOutcome": "আপনার নিজের লিখুন",
+      "customOutcomePlaceholder": "আপনার জন্য ভালো আসলে কেমন দেখাবে?"
+    },
+    "active": {
+      "title": "আপনার ফোকাস",
+      "description": "আপনি কাজ করতে বেছে নেওয়া একটি সুস্থতার ক্ষেত্র ট্র্যাক করুন।",
+      "extended": "ফোকাস বর্ধিত হয়েছে",
+      "closed": "ফোকাস বন্ধ। আপনি যখনই চান একটি নতুন বেছে নিতে পারেন।",
+      "nothingInFocus": "এখন কোনো ফোকাসে কিছু নেই",
+      "nothingInFocusBody": "কাজ করার জন্য আপনার সুস্থতার একটি ক্ষেত্র বেছে নিন। আমরা আপনি কোথা থেকে শুরু করছেন তা রেকর্ড করব, তারপর কী পরিবর্তিত হয় দেখাব।",
+      "chooseYourFocus": "আপনার ফোকাস বেছে নিন",
+      "dayOf": "দিন {{day}} এর {{total}}টির মধ্যে",
+      "timeframeUp": "আপনার সময়সীমা শেষ। পিছনে তাকানোর সময়।",
+      "daysToGo_one": "{{count}} দিন বাকি।",
+      "daysToGo_other": "{{count}} দিন বাকি।",
+      "againstStartingPoint": "আপনার শুরুর বিন্দুর বিপরীতে",
+      "scaleExplainer": "প্রতিটি ক্ষেত্র ০-১০ স্কোর করা হয় যেখানে বেশি সবসময় ভালো। এমনকি স্ট্রেসও, যেখানে আরও শান্ত অনুভব করা সংখ্যা বাড়ায়।",
+      "notEnoughToCompare": "তুলনা করার জন্য এখনও যথেষ্ট চেক-ইন নেই। চেক ইন করতে থাকুন এবং এটা নিজে থেকেই পূর্ণ হবে।",
+      "nowVsStarted": "{{area}}: এখন {{now}}, আপনি শুরু করার সময় {{started}}",
+      "aboutTheSame": "এখন পর্যন্ত প্রায় একই। শুরুতে এটা স্বাভাবিক।",
+      "better": "আপনি শুরু করার তুলনায় {{amount}} ভালো।",
+      "harder": "আপনি শুরু করার তুলনায় {{amount}} কঠিন।",
+      "sinceStartedCount_one": "আপনি শুরু করার পর থেকে {{count}}টি চেক-ইনের উপর ভিত্তি করে।",
+      "sinceStartedCount_other": "আপনি শুরু করার পর থেকে {{count}}টি চেক-ইনের উপর ভিত্তি করে।",
+      "seeTheDetail": "বিবরণ দেখুন",
+      "whatWeAreLearning": "আমরা যা শিখছি",
+      "allYourInsights": "আপনার Progress-এ আরও দেখুন",
+      "todaysSupport": "আজকের সহায়তা",
+      "todaysSupportBody": "আপনার দৈনিক ফোকাস ইতিমধ্যে আপনি কেমন ছিলেন তার উপর ভিত্তি করে পদক্ষেপ বেছে নেয়। আপনি এখানে যা সম্পন্ন করেন তা এই লক্ষ্যের দিকে গণনা হয়।",
+      "goToTodaysFocus": "আজকের ফোকাসে যান",
+      "yourReview": "আপনার পর্যালোচনা",
+      "endThisEarly": "এটা আগেই শেষ করুন",
+      "howDidItGo": "কেমন হলো? এখানে আপনি যা লিখেন তা আপনার কাছে ব্যক্তিগত থাকে।",
+      "reviewPlaceholder": "কী পরিবর্তিত হয়েছে? কী সাহায্য করেছে?",
+      "keepGoing": "চালিয়ে যান",
+      "newFocus": "নতুন ফোকাস",
+      "takeABreak": "একটা বিরতি নিন",
+      "earlierFocuses": "আগের ফোকাস",
+      "earlierFocusesCount_one": "আগের ফোকাস ({{count}})",
+      "earlierFocusesCount_other": "আগের ফোকাস ({{count}})",
+      "earlierFocusMeta": "{{area}} · {{started}} থেকে {{ended}}",
+      "deleteFocus": "এই ফোকাস মুছুন",
+      "confirmDelete": "এই আগের ফোকাস মুছবেন? এটা ফিরিয়ে আনা যাবে না।",
+      "deleteFailed": "আমরা এটা মুছতে পারিনি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      "pastAim": "লক্ষ্য: {{outcome}}",
+      "pastLength": "সময়কাল: {{count}} দিন",
+      "pastStartingPoint": "শুরুর বিন্দু: {{value}}/১০",
+      "pastStartingPointUnknown": "শুরুর বিন্দু: রেকর্ড করা হয়নি",
+      "pastReview": "আপনার পর্যালোচনা: {{note}}",
+      "yourSchedule": "আপনার সময়সূচী",
+      "checkpoints": {
+        "checkin": "চেক ইন করুন",
+        "midpoint": "মধ্যবিন্দু",
+        "review": "পর্যালোচনা"
+      },
+      "checkpointBlurbs": {
+        "checkin": "এখন পর্যন্ত কেমন চলছে লক্ষ্য করার একটি দ্রুত মুহূর্ত।",
+        "midpoint": "আপনি অর্ধেক পথে। এখন পর্যন্ত আপনার চলাফেরা দেখার একটি ভালো বিন্দু।",
+        "review": "আপনার সময়সীমা এখানে শেষ হয়। পিছনে সৎ দৃষ্টিতে তাকানোর সময়।"
+      },
+      "youAreHere": "আপনি এখানে আছেন",
+      "checkpointDay": "দিন {{count}}",
+      "resumed": "ফিরে আসার জন্য স্বাগতম। আপনার ফোকাস আবার চলছে।",
+      "pausedToast": "আপনার ফোকাস বিরত। আপনি প্রস্তুত হলে পুনরায় শুরু করুন।",
+      "todaysSteps": "আজকের পদক্ষেপ",
+      "stepsAlsoOnDashboard": "Today's Focus-এ আজকের সব পদক্ষেপ দেখুন →",
+      "fallbackStepsNote": "আপনার ট্র্যাক করা পরিকল্পনা লোড হওয়ার সময় এগুলো প্রস্তাব। এগুলো এখানে টিক দেওয়া যাবে না।",
+      "yourRoadmap": "আপনার রোডম্যাপ",
+      "start": "শুরু করুন",
+      "markDone": "সম্পন্ন চিহ্নিত করুন",
+      "dayLabel": "দিন {{day}}",
+      "slots": {
+        "rightNow": "এখনই",
+        "laterToday": "আজ পরে",
+        "thisAfternoon": "আজ দুপুরে",
+        "tonight": "আজ রাতে",
+        "alsoToday": "আজও"
+      }
+    }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "আপনার থেরাপিস্ট",
+    "suggestedForYou": "আপনার জন্য এটা প্রস্তাব করেছেন",
+    "open": "খুলুন",
+    "markDone": "সম্পন্ন চিহ্নিত করুন"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "আপনার একটি থেরাপিস্ট আমন্ত্রণ আছে",
+    "title_other": "{{count}}টি থেরাপিস্ট আমন্ত্রণ",
+    "subtitle": "পর্যালোচনা করুন, তারপর গ্রহণ বা প্রত্যাখ্যান করুন।",
+    "defaultTherapistName": "একজন থেরাপিস্ট",
+    "invitedYouToConnect": "আপনাকে সংযুক্ত হতে আমন্ত্রণ জানিয়েছে",
+    "expires": "{{time}}-এ মেয়াদ শেষ",
+    "review": "পর্যালোচনা করুন"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "আপনার রেটিং সংরক্ষণ করা যায়নি",
+    "saveErrorDescription": "অনুগ্রহ করে আবার চেষ্টা করুন, বা এটা চলতে থাকলে info@theralinkapp.me-এ ইমেইল করুন।",
+    "ratingUpdated": "রেটিং আপডেট হয়েছে",
+    "thankYou": "আপনার রেটিংয়ের জন্য ধন্যবাদ",
+    "yourRating": "আপনার রেটিং",
+    "rateName": "{{name}}-কে রেট করুন",
+    "ratingAriaLabel": "পাঁচের মধ্যে রেটিং",
+    "star_one": "{{count}} স্টার",
+    "star_other": "{{count}} স্টার",
+    "commentPlaceholder": "অন্যদের জানাতে চান এমন কিছু? (ঐচ্ছিক)",
+    "anonymousNote": "আপনার রেটিংয়ের পাশে আপনার নাম কখনও দেখানো হয় না।",
+    "saving": "সংরক্ষণ করা হচ্ছে…",
+    "updateRating": "রেটিং আপডেট করুন",
+    "submitRating": "রেটিং জমা দিন"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "{{name}}-এর কাছ থেকে একটি নোট",
+    "defaultTherapistName": "আপনার থেরাপিস্ট",
+    "gotIt": "বুঝেছি"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "প্রতিদিনের সহায়তা",
+    "focusTile": {
+      "myFocus": "আমার ফোকাস: {{area}}",
+      "setFocus": "একটি ফোকাস নির্ধারণ করুন",
+      "dayProgress": "দিন {{day}} এর {{total}}টির মধ্যে · আজকের পদক্ষেপ",
+      "pickArea": "একটি ক্ষেত্র বেছে নিন এবং একটি সময়সূচীসহ একটি পরিকল্পনা পান।"
+    },
+    "tiles": {
+      "check-in": {
+        "label": "চেক ইন করুন",
+        "description": "আপনি এখন কেমন তা লগ করুন"
+      },
+      "check-in-history": {
+        "label": "ইতিহাস",
+        "description": "অতীতের চেক ইনগুলো ফিরে দেখুন"
+      },
+      "journal": {
+        "label": "জার্নাল",
+        "description": "আপনার মনে যা আছে তা লিখুন"
+      },
+      "evening-ritual": {
+        "label": "দিন বন্ধ করুন",
+        "description": "২-মিনিটের সন্ধ্যার রিচুয়াল"
+      },
+      "regulate": {
+        "label": "অনুভূতি নিয়ন্ত্রণ করুন",
+        "description": "শ্বাস-প্রশ্বাস ও গ্রাউন্ডিং"
+      },
+      "cold-reset": {
+        "label": "কোল্ড রিসেট",
+        "description": "৩০-সেকেন্ডের শারীরবৃত্তীয় রিসেট"
+      },
+      "thera": {
+        "label": "Thera-র সাথে চ্যাট করুন",
+        "description": "২৪/৭ AI সহচর"
+      },
+      "toolkit": {
+        "label": "টুলকিট",
+        "description": "প্রমাণ-ভিত্তিক অনুশীলন ও মোকাবেলার স্কিল"
+      },
+      "find-therapist": {
+        "label": "একজন থেরাপিস্ট খুঁজুন",
+        "description": "যাচাইকৃত পেশাদারদের ব্রাউজ করুন"
+      },
+      "circles": {
+        "label": "সাপোর্ট সার্কেল",
+        "description": "একই বিষয়ের মধ্য দিয়ে যাওয়া অন্যদের সাথে সংযুক্ত হন"
+      },
+      "library": {
+        "label": "লাইব্রেরি",
+        "description": "চাহিদা অনুযায়ী পড়া ও দীর্ঘ প্রোগ্রাম।"
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "আপনি যা বহন করছেন",
+    "description": "আপনি বেছে নেওয়া বা লেখা সবকিছু। আজকের পদক্ষেপ এই তালিকার চারপাশে আকার দেওয়া।",
+    "emptyState": "এখানে এখনও কিছু নেই। আপনার মনে যা আছে তা যুক্ত করুন।",
+    "removeLabel": "{{label}} অপসারণ করুন",
+    "addPlaceholder": "আপনার নিজের ভাষায় কিছু যুক্ত করুন",
+    "addAriaLabel": "যুক্ত করুন",
+    "browseAllFocusAreas": "সব ফোকাস ক্ষেত্র ব্রাউজ করুন",
+    "update": "আপডেট",
+    "saveErrorTitle": "সংরক্ষণ করা যায়নি",
+    "saveErrorFallback": "অনুগ্রহ করে আবার চেষ্টা করুন।"
+  },
+  "connectionsCard": {
+    "waitingOn_one": "একজন থেরাপিস্টের জন্য অপেক্ষা করছেন",
+    "waitingOn_other": "থেরাপিস্টদের জন্য অপেক্ষা করছেন",
+    "requestsSent_one": "আপনি ১টি অনুরোধ পাঠিয়েছেন যার এখনও উত্তর আসেনি।",
+    "requestsSent_other": "আপনি {{count}}টি অনুরোধ পাঠিয়েছেন যার এখনও উত্তর আসেনি।"
+  },
+  "day14RecheckModal": {
+    "eyebrow": "দুই সপ্তাহ হয়ে গেছে",
+    "title": "গত দুই সপ্তাহে কী পরিবর্তিত হয়েছে?",
+    "description": "আপনার ফোকাস ক্ষেত্রগুলো Theralink জুড়ে আপনি যে সহায়তা দেখেন তা আকার দেয়। একটি ৩০-সেকেন্ডের পুনঃসামঞ্জস্য এটাকে প্রাসঙ্গিক রাখে।",
+    "notNow": "এখন না",
+    "retune": "আমার ফোকাস পুনঃসামঞ্জস্য করুন"
+  },
+  "firstJourneyCard": {
+    "checklist": {
+      "focusToday": {
+        "label": "আজকের ফোকাস নির্ধারণ করুন",
+        "description": "আপনি আমাদের বলেছেন আপনার মনে যা আছে তা স্থির করার ব্যবহারিক পদক্ষেপ। উপর থেকে শুরু করুন এবং নিচে কাজ করুন।"
+      },
+      "tone": {
+        "label": "Thera আপনার সাথে কীভাবে কথা বলবে নির্ধারণ করুন",
+        "description": "যে টোন ঠিক মনে হয় তা বেছে নিন। মৃদু, সরাসরি, বা মাঝামাঝি কিছু।"
+      },
+      "checkIn": {
+        "label": "আপনার প্রথম চেক ইন করুন",
+        "description": "আজ আপনার সাথে কেমন বসছে তার উপর এক মিনিট। এখান থেকেই আপনার ট্র্যাকিং ও অগ্রগতি শুরু হয়।"
+      },
+      "everyday": {
+        "label": "Everyday Support দেখুন",
+        "description": "চেক-ইনের মধ্যবর্তী মুহূর্তগুলোর জন্য সংক্ষিপ্ত, গাইডেড অংশ।"
+      }
+    }
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "আজ এটা ধীরে ধীরে নিন।",
+      "pregnancy_loss": "আজ এটা ধীরে ধীরে নিন।",
+      "parent_ageing_or_dying": "আজ এটা ধীরে ধীরে নিন।",
+      "burnt_out": "আজ আমাদের বেশি কিছু করতে হবে না।",
+      "everything_heavier": "আজ যেভাবেই আসুক, শুধু এখানে থাকাটাই গণনা হয়।",
+      "anger_dont_know": "আজ যেভাবেই আসুক, আপনাকে ধাক্কা দিতে হবে না।",
+      "mind_wont_switch_off": "আমরা এখানে বিষয়গুলোকে ধীর হতে দিতে পারি।",
+      "not_feeling_like_myself": "আজ যা-ই হোক, আপনার এখানে থাকার অনুমতি আছে।",
+      "sleep_stopped_working": "মৃদুভাবে যান। বিশ্রামও গণনা হয়।",
+      "caring_for_someone": "আজ এমনকি পাঁচ শান্ত মিনিটও যথেষ্ট।",
+      "new_baby": "আজ এমনকি পাঁচ শান্ত মিনিটও যথেষ্ট।",
+      "breakup_or_divorce": "আজ এটা ধীরে ধীরে নিন।",
+      "toxic_workplace": "আজ কাজ যেমনই অনুভব হোক, আপনি এখানে এটা নামিয়ে রাখতে পারেন।",
+      "childhood_still_affects": "আপনার এটা মৃদুভাবে নেওয়ার অনুমতি আছে।",
+      "specific_event_unhealed": "আপনার এটা মৃদুভাবে নেওয়ার অনুমতি আছে।"
+    },
+    "noCheckInsYet": "আজ যেখানেই থাকুন, আমরা আপনার সাথে দেখা করব।",
+    "fewDaysSince": "কয়েক দিন হয়ে গেছে। কোনো চাপ নেই। শুধু আপনি এখানে আছেন সেটাই ভালো।",
+    "moodLow": "আজ ভারী মনে হচ্ছে। নিজের সাথে মৃদু থাকুন।",
+    "moodMidLow": "একটা অস্থির দিন। আমরা বিষয়গুলো ছোট রাখব।",
+    "moodMid": "একটা স্থির ধরনের দিন।",
+    "moodHigh": "একটা হালকা দিন। লক্ষ্য করার মতো।",
+    "goodMorning": "সুপ্রভাত",
+    "goodAfternoon": "শুভ অপরাহ্ন",
+    "goodEvening": "শুভ সন্ধ্যা",
+    "srDashboard": "আপনার সুস্থতার ড্যাশবোর্ড। ",
+    "checkedInPrefix": "আপনি চেক ইন করেছেন",
+    "timeUnit_one": "বার",
+    "timeUnit_other": "বার",
+    "thisWeek": "এই সপ্তাহে",
+    "dayLabels": [
+      "সো",
+      "ম",
+      "বু",
+      "বৃ",
+      "শু",
+      "শ",
+      "র"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "রিমাইন্ডার প্রম্পট বাতিল করুন",
+    "enabledToastTitle": "রিমাইন্ডার চালু",
+    "enabledToastDescription": "দিনে একটা মৃদু নাজ, সেটিংসে আপনি যে সময় পরিবর্তন করতে পারেন।",
+    "title": "একটি দৈনিক রিমাইন্ডার চান?",
+    "description": "আপনি নিয়মিত চেক ইন করছেন। আমরা দিনে একটা শান্ত নাজ পাঠাতে পারি। এবং আপনি না চাইলে অন্য কিছু নয়।",
+    "turnOn": "রিমাইন্ডার চালু করুন",
+    "notNow": "এখন না"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "দ্রুত চেক-ইন",
+    "faces": {
+      "rough": "কঠিন",
+      "low": "কম",
+      "okay": "ঠিক আছে",
+      "good": "ভালো",
+      "great": "দারুণ"
+    },
+    "topics": {
+      "work": "কাজ",
+      "sleep": "ঘুম",
+      "people": "মানুষ",
+      "money": "অর্থ",
+      "health": "স্বাস্থ্য",
+      "nothingSpecific": "বিশেষ কিছু না"
+    },
+    "moodPrompt": "আপনি এখন কেমন আছেন?",
+    "mindPrompt": "আপনার মনে কী আছে?",
+    "chooseAtLeastOne": "অন্তত একটা বেছে নিন",
+    "removeTopic": "{{tag}} অপসারণ করুন",
+    "addYourOwn": "আপনার নিজের যুক্ত করুন",
+    "addYourOwnTopicAriaLabel": "আপনার নিজের বিষয় যুক্ত করুন",
+    "sleepQuestion": "আপনি কেমন ঘুমিয়েছেন?",
+    "sleepHint": "বেশি = ভালো ঘুম",
+    "sleepOptions": [
+      "খুব খারাপ",
+      "খারাপ",
+      "ঠিক আছে",
+      "ভালো",
+      "দারুণ"
+    ],
+    "energyQuestion": "এখন এনার্জি",
+    "energyHint": "বেশি = বেশি এনার্জি",
+    "energyOptions": [
+      "খালি",
+      "কম",
+      "স্থির",
+      "উচ্চ",
+      "পূর্ণ"
+    ],
+    "saving": "সংরক্ষণ করা হচ্ছে…",
+    "logIt": "এটা লগ করুন",
+    "exploreFurther": "এটা আরও অন্বেষণ করতে চান?",
+    "exploreFurtherBody": "একটি সম্পূর্ণ চেক-ইন আরও বিবরণ জড়ো করে এবং সময়ের সাথে আপনার Progress-এ একটি পরিষ্কার ছবি দেয়।",
+    "startFullCheckIn": "সম্পূর্ণ চেক-ইন শুরু করুন",
+    "loggedToast": "লগ করা হয়েছে। চেক ইন করার জন্য ধন্যবাদ।",
+    "sessionExpiredToast": "আপনার সেশন রিফ্রেশ করা প্রয়োজন। অনুগ্রহ করে আবার সাইন ইন করুন।",
+    "saveFailedToast": "তা সংরক্ষিত হয়নি। আপনার উত্তর এখনও এখানে আছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "collapse": "সংক্ষিপ্ত করুন"
+  },
+  "savedWorkCard": {
+    "title": "আপনার সংরক্ষিত কাজ",
+    "itemsWaiting_one": "{{count}}টি আইটেম অপেক্ষায়",
+    "itemsWaiting_other": "{{count}}টি আইটেম অপেক্ষায়",
+    "mostRecent": "সবচেয়ে সাম্প্রতিক: {{label}}",
+    "done": "সম্পন্ন",
+    "removeAriaLabel": "সংরক্ষিত কাজ থেকে {{label}} অপসারণ করুন",
+    "removeTitle": "সংরক্ষিত কাজ থেকে অপসারণ করুন",
+    "seeAll": "সব দেখুন"
+  },
+  "savedWorkPage": {
+    "backToDashboard": "ড্যাশবোর্ডে ফিরে যান",
+    "heading": "আপনার সংরক্ষিত কাজ",
+    "subtitle": "শুধুমাত্র যা আপনি শুরু করেছেন এবং শেষ করেননি, যাতে আপনি যেখানে ছেড়েছিলেন সেখান থেকে তুলে নিতে পারেন। সমাপ্ত কাজ History-তে চলে যায়।",
+    "loading": "আপনার সংরক্ষিত কাজ লোড হচ্ছে...",
+    "emptyState": "এখনও কিছু সংরক্ষিত নেই। আপনি একটি সরঞ্জাম, ট্র্যাক, বা জার্নাল এন্ট্রি শুরু করলে, এটা এখানে দেখা যাবে যাতে আপনি এটা পুনরায় তুলে নিতে পারেন।",
+    "done": "সম্পন্ন",
+    "removeAriaLabel": "{{label}} অপসারণ করুন",
+    "removeTitle": "সংরক্ষিত কাজ থেকে অপসারণ করুন",
+    "groups": {
+      "writing": "লেখা",
+      "exercises": "অনুশীলন",
+      "guidedTracks": "গাইডেড ট্র্যাক"
+    },
+    "meta": {
+      "title": "সংরক্ষিত কাজ",
+      "description": "আপনি শুরু করে সংরক্ষণ করা সবকিছু। আপনি যেখানে ছেড়েছিলেন সেখান থেকে তুলে নিন।"
+    }
+  },
+  "sectionHeader": {
+    "showLess": "কম দেখান",
+    "all": "সব"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "Thera থেকে",
+    "dismissAriaLabel": "এখন না"
+  },
+  "theraPulseCard": {
+    "label": "Thera Pulse",
+    "dismissAriaLabel": "পালস বাতিল করুন",
+    "scaleLow": "কম",
+    "scaleHigh": "উচ্চ",
+    "somethingElse": "অন্য কিছু",
+    "customPlaceholder": "আপনার নিজের ভাষায় বলুন…",
+    "send": "পাঠান",
+    "thinking": "আপনার সাথে চিন্তা করছি…",
+    "notNow": "এখন না",
+    "talkToThera": "Thera-র সাথে কথা বলুন",
+    "talkToTheraCopy": "এটা নিয়ে কথা বলতে চান?",
+    "thanksToastTitle": "ধন্যবাদ, নোট করা হয়েছে।",
+    "thanksToastDescription": "এটা আজকের ছবিতে যায়।",
+    "templates": {
+      "mood_now": {
+        "text": "আপনার মুড এখন কেমন?",
+        "low": "কম",
+        "high": "উজ্জ্বল"
+      },
+      "stress_now": {
+        "text": "এখন স্ট্রেস কতটা তীব্র মনে হয়?",
+        "low": "শান্ত",
+        "high": "অভিভূতকারী"
+      },
+      "energy_now": {
+        "text": "এই মুহূর্তে আপনার এনার্জি কেমন?",
+        "low": "নিঃশেষিত",
+        "high": "চনমনে"
+      },
+      "sleep_last": {
+        "text": "গত রাত কতটা পুনরুদ্ধারকারী মনে হয়েছিল?",
+        "low": "কঠিন",
+        "high": "গভীর"
+      },
+      "connection_today": {
+        "text": "আজ আপনি মানুষের সাথে কতটা সংযুক্ত অনুভব করছেন?",
+        "low": "বিচ্ছিন্ন",
+        "high": "সংযুক্ত"
+      },
+      "focus_now": {
+        "text": "এখন আপনি কতটা মনোযোগী অনুভব করছেন?",
+        "low": "বিক্ষিপ্ত",
+        "high": "তীক্ষ্ণ"
+      },
+      "breath_now": {
+        "text": "এখন আপনার শ্বাস কেমন লাগছে?",
+        "low": "টাইট",
+        "high": "খোলা"
+      },
+      "self_kindness": {
+        "text": "এই মুহূর্তে আপনি নিজের প্রতি কতটা দয়ালু?",
+        "low": "কঠোর",
+        "high": "মৃদু"
+      }
+    }
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Theralink পর্যবেক্ষণ",
+    "noticedSomething": "আমি কিছু লক্ষ্য করেছি",
+    "meanings": {
+      "sittingWith": "এই ধরনের পরিবর্তন কখনো কখনো এর সাথে বসে থাকার মূল্য রাখে।",
+      "compoundQuietly": "এই ধরনের অভ্যাস নিরবে যোগ হতে থাকে।",
+      "worthNoticing": "এটা লক্ষ্য করার মতো।"
+    },
+    "fallbackCta": {
+      "exploreWithThera": "Thera-র সাথে এটা অন্বেষণ করুন",
+      "openMoment": "এই মুহূর্ত খুলুন",
+      "reflectOnThis": "এটা নিয়ে প্রতিফলন করুন",
+      "writeAboutThis": "এটা নিয়ে লিখুন"
+    },
+    "notNow": "এখন না"
+  },
+  "checkinCard": {
+    "eveningRitual": "সন্ধ্যার রিচুয়াল",
+    "journal": "জার্নাল",
+    "checkIn": "চেক-ইন",
+    "howAreYouDoing": "আপনি কেমন করছেন?",
+    "inOneSentence": "এক বাক্যে",
+    "nothingWrittenDown": "এটিতে কিছু লেখা হয়নি।",
+    "moreAnswers_one": "{{count}}টি আরও উত্তর",
+    "moreAnswers_other": "{{count}}টি আরও উত্তর",
+    "stepsGiven": "দেওয়া পদক্ষেপ",
+    "moment": "মুহূর্ত",
+    "momentTrigger": "কী এটা ট্রিগার করতে পারে",
+    "momentHelped": {
+      "better": "পরে ভালো অনুভূত হয়েছে",
+      "same": "পরে প্রায় একই অনুভূত হয়েছে",
+      "worse": "পরে খারাপ অনুভূত হয়েছে"
+    }
+  },
+  "journalCard": {
+    "guidedJournal": "গাইডেড জার্নাল",
+    "reflect": "প্রতিফলন",
+    "journal": "জার্নাল",
+    "untitledEntry": "শিরোনামহীন এন্ট্রি",
+    "wordCount_one": "{{count}} শব্দ",
+    "wordCount_other": "{{count}} শব্দ"
+  },
+  "entryDetailDialog": {
+    "logged": "লগ করা হয়েছে",
+    "joyful": "আনন্দিত",
+    "calm": "শান্ত",
+    "hopeful": "আশাবাদী",
+    "steady": "স্থির",
+    "neutral": "নিরপেক্ষ",
+    "frustrated": "হতাশ",
+    "overwhelmed": "অভিভূত",
+    "low": "কম",
+    "heavy": "ভারী",
+    "bodyZones": {
+      "head": "মাথা",
+      "throatChest": "গলা / বুক",
+      "stomach": "পেট",
+      "shoulders": "কাঁধ / উপরের পিঠ",
+      "hands": "হাত",
+      "legs": "পা / পায়ের তলা"
+    },
+    "entryDeletedTitle": "এন্ট্রি মুছে ফেলা হয়েছে",
+    "entryDeletedDesc": "এই এন্ট্রি অপসারণ করা হয়েছে।",
+    "couldNotDeleteTitle": "মুছা যায়নি",
+    "tryAgain": "আবার চেষ্টা করুন।",
+    "mood": "মুড",
+    "stress": "স্ট্রেস",
+    "whatsGoingOn": "কী চলছে",
+    "body": "শরীর",
+    "voiceRecordingUsed": "ভয়েস রেকর্ডিং ব্যবহার করা হয়েছে",
+    "input": "ইনপুট",
+    "time": "সময়",
+    "themes": "থিম",
+    "whatWasOnYourMind": "আপনার মনে কী ছিল",
+    "yourSentence": "আপনার বাক্য",
+    "yourNote": "আপনার নোট",
+    "noNote": "এই এন্ট্রিতে কোনো নোট নেই।",
+    "deleteEntry": "এন্ট্রি মুছুন",
+    "deleteThisEntry": "এই এন্ট্রিটি মুছবেন?",
+    "deleteConfirmBody": "এটা স্থায়ীভাবে চেক ইন এবং কোনো প্রতিফলন টেক্সট অপসারণ করবে। এই কাজ ফিরিয়ে আনা যাবে না।",
+    "cancel": "বাতিল করুন",
+    "deleting": "মুছে ফেলা হচ্ছে…",
+    "delete": "মুছুন",
+    "moodOutOf10": "{{value}}/১০",
+    "noWrittenReflection": "এই এন্ট্রিতে কোনো লিখিত প্রতিফলন নেই।",
+    "sharedWithTherapist": "থেরাপিস্টের সাথে শেয়ার করা হয়েছে। ব্যক্তিগত করতে ট্যাপ করুন",
+    "privateShareToggle": "ব্যক্তিগত। থেরাপিস্টের সাথে শেয়ার করতে ট্যাপ করুন"
   }
 }
