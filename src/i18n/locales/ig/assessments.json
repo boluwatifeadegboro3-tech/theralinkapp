@@ -1,0 +1,318 @@
+{
+  "title": "Nyocha Dọkịta",
+  "subtitle": "Nyocha ahụike uche dabere na ihe akwadoro",
+  "backToDashboard": "Dashboard",
+  "types": {
+    "phq9": "PHQ-9 Mgbu Mkpu",
+    "gad7": "GAD-7 Nchegbu",
+    "burnout": "Nyocha Ike Ọgwụgwụ"
+  },
+  "start": "Malite Nyocha",
+  "continue": "Gaa n'ihu na Nyocha",
+  "retake": "Megharịa Nyocha",
+  "lastTaken": "Emere ikpeazụ {{date}}",
+  "questions": {
+    "instructions": "N'izu abụọ gara aga, ugboro ole ka ihe ndị a na-esogbu gị?",
+    "previous": "Gara Aga",
+    "next": "Na-esote",
+    "submit": "Bunye",
+    "questionOf": "Ajụjụ {{current}} nke {{total}}"
+  },
+  "options": {
+    "notAtAll": "Ọ dịghị atụmatụ ọ bụla",
+    "severalDays": "Ụbọchị ole na ole",
+    "moreThanHalf": "Karịa ọkara ụbọchị",
+    "nearlyEveryDay": "Fọrọ nke nta ka ọ bụrụ kwa ụbọchị"
+  },
+  "results": {
+    "title": "Nsonaazụ Gị",
+    "score": "Akara",
+    "severity": "Ogo Ike",
+    "minimal": "Dị Ntakịrị",
+    "mild": "Dị Nro",
+    "moderate": "Etiti",
+    "moderatelySevere": "Dị Ike Etiti",
+    "severe": "Dị Ike",
+    "recommendations": "Ndụmọdụ",
+    "history": "Akụkọ Nyocha",
+    "trends": "Usoro N'ime Oge",
+    "improvement": "Mmelite",
+    "decline": "Mbelata",
+    "noChange": "Enweghị Mgbanwe",
+    "yourScore": "Akara Gị",
+    "zoneHealthy": "Dị Ahụike",
+    "trendImproving": "Na-emelite",
+    "trendNeedsAttention": "Chọrọ Nlebara Anya",
+    "trendStable": "Kwụ Aka",
+    "subscaleScores": "Akara Ngalaba Nta",
+    "dass21Norm": "A na-amụba akara ya ugboro abụọ ka o dabara na ụkpụrụ DASS-42 (e tinyere mmụba ×2)",
+    "subscaleDepression": "Mgbu Mkpu",
+    "subscaleAnxiety": "Nchegbu",
+    "subscaleStress": "Nrụgide",
+    "yourResponses": "Nzaghachi Gị",
+    "notAvailable": "Enweghị",
+    "disclaimerLabel": "Nkwuputa:",
+    "disclaimerText": "Akụrụngwa nyocha a abụghị ihe nchọpụta ọrịa. Ekwesịrị ịkpa nsonaazụ ya na onye nlekọta ahụike zuru ezu maka nyocha na ndụmọdụ ọgwụgwọ ziri ezi."
+  },
+  "reminder": {
+    "title": "Ncheta Nyocha",
+    "message": "Ọ bụla ụbọchị {{days}} kemgbe nyocha gị ikpeazụ",
+    "takeNow": "Mee Ya Ugbu A",
+    "later": "Chetara M Emesịa",
+    "disable": "Gbanyụọ Ncheta"
+  },
+  "disclaimer": {
+    "title": "Ozi Dị Mkpa",
+    "text": "Nyocha ndị a bụ naanị maka nyocha, ọ bụghị nchọpụta ọrịa dọkịta. Biko jụta onye ọkachamara ahụike ase maka nyocha ziri ezi."
+  },
+  "history": {
+    "cardTitle": "Akụkọ Nyocha",
+    "countLabel": "Nyocha {{name}} {{count}}",
+    "noneYet": "Ọ nweghị nyocha {{name}} ugbu a",
+    "takeFirst": "Mee Nyocha Mbụ Gị",
+    "scoreLabel": "Akara: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "N'izu abụọ gara aga, ogo ole ka...",
+    "introDass21": "N'izu gara aga, biko kpebie otu okwu ọ bụla si metụta gị:",
+    "introCore10": "N'izu gara aga, kedu ka ihe ndị a si bụrụ eziokwu banyere gị?",
+    "introDefault": "N'izu abụọ gara aga, ugboro ole ka ihe ndị a na-esogbu gị:",
+    "importantQuestion": "Ajụjụ Dị Mkpa",
+    "selfHarmNotice": "Ọ bụrụ na ị na-eche echiche imerụ onwe gị ahụ́, biko chọọ nkwado ugbu a. Pịa n'okpuru iji chọta akụrụngwa mberede maka mba gị, ma ọ bụ kpọtụrụ ọrụ mberede mpaghara gị.",
+    "point_one": "Isi {{count}}",
+    "point_other": "Isi {{count}}",
+    "submitting": "Na-ebunye...",
+    "completeAssessment": "Mezuo Nyocha",
+    "saveErrorTitle": "Enweghị ike ichekwa azịza gị",
+    "saveErrorDescription": "Ihe gara ezighị ezi n'ichekwa nyocha a. Biko nwaa ọzọ.",
+    "cancelConfirmTitle": "Kwụsị nyocha a?",
+    "cancelConfirmDescription": "A gaghị echekwa azịza gị ruo ugbu a.",
+    "cancelConfirmKeepGoing": "Gaa n'ihu",
+    "cancelConfirmDiscard": "Kwụsị ma wụpụ",
+    "eyebrow": "Nyocha Ahụike"
+  },
+  "trend": {
+    "trendTitle": "Usoro {{name}}",
+    "needMoreData": "Mezuo opekata mpe nyocha 2 iji hụ usoro gị",
+    "notEnoughData": "Enweghị data zuru oke igosi usoro",
+    "scoresOverTime": "Akara {{name}} gị n'ime oge",
+    "pointsChange": "{{arrow}} isi {{amount}}",
+    "scoreTooltip": "Akara: {{score}} / {{max}}",
+    "zoneMinimal": "Dị Ntakịrị",
+    "zoneMild": "Dị Nro",
+    "zoneModerate": "Etiti",
+    "zoneModSevere": "Ike Etiti",
+    "zoneSevere": "Dị Ike",
+    "zoneLow": "Ala",
+    "zoneGood": "Mma"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Akụkọ Nyocha",
+    "assessmentMetaTitle": "Nyocha {{name}}",
+    "metaDescription": "Soro ahụike uche gị site n'akụrụngwa nyocha dọkịta akwadoro",
+    "intro": "Akụrụngwa nyocha dabere na ihe akwadoro. Nsonaazụ bụ nzuzo ma naanị ekekọrịta ya na ọgụgụ isi gị jikọrọ.",
+    "lastScore": "Akara ikpeazụ:",
+    "viewAllHistory": "Hụ akụkọ niile",
+    "viewAllHistoryDesc": "Nyochaa nyocha gara aga ma soro ọganihu gị n'ime oge",
+    "viewHistory": "Hụ Akụkọ",
+    "takesAbout": "Nyocha a na-ewe ihe dị ka nkeji {{minutes}}.",
+    "questionsCount": "Ajụjụ {{count}}",
+    "scoredRange": "akara ọ bụla site na 0 ruo {{max}}, kachasị {{maxScore}}.",
+    "higherScoresBetter": "Akara dị elu na-egosi ahụike mma karịa.",
+    "threeSubscales": "Ngalaba nta atọ: Mgbu Mkpu, Nchegbu, na Nrụgide.",
+    "core10Range": "Nkezi akara nke ≤1.0 dị n'ime ogo ahụike.",
+    "privacyNote": "Nzaghachi gị bụ nzuzo ma naanị gị na ọgụgụ isi ọ bụla ejikọrọ ya ga-ahụ ya.",
+    "previousResult": "Nsonaazụ gara aga",
+    "cancel": "Kagbuo",
+    "badges": {
+      "depression": "Mgbu Mkpu",
+      "anxiety": "Nchegbu",
+      "wellbeing": "Ahụike",
+      "dass21": "Mgbu Mkpu · Nchegbu · Nrụgide",
+      "core10": "Mgbu Uche",
+      "ors": "Nsonaazụ Nnọkọ",
+      "srs": "Njikọ Ọgwụgwọ"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Ọkọlọtọ nyocha mgbu mkpu kacha mma",
+      "gad7": "Generalized Anxiety Disorder-7. Ihe atụ ike nchegbu akwadoro",
+      "who5": "WHO Wellbeing Index. Ahụike uche ọma",
+      "dass21": "DASS-21. Ngalaba nta atọ akwadoro n'otu nyocha zuru ezu",
+      "core10": "CORE-10. Ihe atụ mgbu uche jikọrọ na BACP nke a na-eji n'ọtụtụ UK",
+      "ors": "ORS. Ihe atụ nsonaazụ 4 ngwa ngwa maka mmalite nnọkọ ọ bụla",
+      "srs": "SRS. Ihe atụ njikọ 4 ngwa ngwa maka ngwụcha nnọkọ ọ bụla"
+    }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Patient Health Questionnaire-9",
+      "description": "Akụrụngwa nyocha akwadoro maka ogo mgbu mkpu"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Generalized Anxiety Disorder-7",
+      "description": "Akụrụngwa nyocha akwadoro maka ogo nchegbu"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO Wellbeing Index",
+      "description": "Ihe atụ akwadoro nke ahụike uche ọma"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depression Anxiety Stress Scales (ihe 21)",
+      "description": "Na-atụ mgbu mkpu, nchegbu, na nrụgide site na ngalaba nta atọ akwadoro"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Clinical Outcomes in Routine Evaluation (ihe 10)",
+      "description": "Ihe atụ jikọrọ na BACP nke mgbu uche izugbe, a na-eji n'ọtụtụ ọgwụgwọ UK"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Outcome Rating Scale",
+      "description": "Ihe atụ nke onyonyo 4 nkenke maka ọrụ onye ahịa. emere maka mmalite nnọkọ ọ bụla"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Session Rating Scale",
+      "description": "Ihe atụ nke onyonyo 4 nkenke maka njikọ ọgwụgwọ. emere maka ngwụcha nnọkọ ọ bụla"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Mmasị ntakịrị ma ọ bụ obi ụtọ ntakịrị n'ime ihe",
+      "2": "Ịnwe mmetụta ịda mbà, mgbu mkpu, ma ọ bụ enweghị olileanya",
+      "3": "Nsogbu idaba n'ụra ma ọ bụ ịnọgide n'ụra, ma ọ bụ ihi ụra oke ukwuu",
+      "4": "Ịnwe mmetụta ike gwụrụ gị ma ọ bụ enweghị ike",
+      "5": "Agụụ adịghị eri gị nke ọma ma ọ bụ iri nri oke ukwuu",
+      "6": "Ịnwe mmetụta ọjọọ banyere onwe gị. ma ọ bụ na ị bụ onye daara n'ule ma ọ bụ na i meriri onwe gị ma ọ bụ ezinụlọ gị",
+      "7": "Nsogbu ilekwasị anya n'ihe, dịka ịgụ akwụkwọ akụkọ ma ọ bụ ikiri telivishọn",
+      "8": "Ị na-aga ije ma ọ bụ ikwu okwu nwayọọ nke ndị ọzọ ga-achọpụta ya? Ma ọ bụ ihe megidere ya. ị na-enwe mwute oke ukwuu na enweghị izu ike karịa ka ị na-adịkarị",
+      "9": "Echiche na ọ ga-akara mma ma ọ bụrụ na ị nwụọ ma ọ bụ imerụ onwe gị ahụ́ n'ụzọ ọ bụla"
+    },
+    "gad7": {
+      "1": "Ịnwe mmetụta ụjọ, nchegbu, ma ọ bụ enweghị udo",
+      "2": "Enweghị ike ịkwụsị ma ọ bụ ịchịkwa nchegbu",
+      "3": "Ichegbu onwe gị karịa banyere ihe dị iche iche",
+      "4": "Nsogbu izu ike",
+      "5": "Ịnwe mwute nke na-eme ka ọ sie ike ịnọdụ ọdụ jụụ",
+      "6": "Iwe na-ewe gị ọsọ ọsọ ma ọ bụ iru ụjụ",
+      "7": "Ịnwe mmetụta ụjọ ka a ga-asị na ihe ọjọọ ga-eme"
+    },
+    "who5": {
+      "1": "Enwere m obi ụtọ na mmụọ dị mma",
+      "2": "Enwere m mmetụta udo na izu ike",
+      "3": "Enwere m mmetụta ịdị arọ na ike",
+      "4": "Ana m eteta na mmetụta ọhụrụ na izu ike",
+      "5": "Ndụ m kwa ụbọchị jupụtara n'ihe na-amasị m"
+    },
+    "dass21": {
+      "1": "Ọ siri m ike izu ike",
+      "2": "Amara m na ọnụ m dị akọ",
+      "3": "Enweghị m ike inwe mmetụta ọ bụla dị mma",
+      "4": "Enwere m nsogbu iku ume (dịka iku ume ngwa ngwa oke ukwuu, mkpụ ume n'enweghị mgbalị anụ ahụ́)",
+      "5": "O siri m ike inweta mkpali ime ihe",
+      "6": "Ana m emeghachi omume karịa ka ọ dị mma n'ọnọdụ dị iche iche",
+      "7": "Enwere m ahụ́ ịma jijiji (dịka n'aka)",
+      "8": "Enwere m mmetụta na m na-eji ike akwara ahụ́ nke ukwuu",
+      "9": "Enwere m nchegbu banyere ọnọdụ ebe m nwere ike ịtụ ụjọ ma mee onwe m ihe ọchị",
+      "10": "Enwere m mmetụta na enweghị m ihe ọ bụla m na-echere n'echiche",
+      "11": "Achọtara m onwe m na-enwe ọgba aghara",
+      "12": "O siri m ike izu ike",
+      "13": "Enwere m mmetụta ịda mbà na mwute",
+      "14": "Enweghị m ndidi maka ihe ọ bụla na-egbochi m ime ihe m na-eme",
+      "15": "Enwere m mmetụta na m fọrọ nke nta ka m tụọ ụjọ oke ukwuu",
+      "16": "Enweghị m ike inwe mmasị n'ihe ọ bụla",
+      "17": "Enwere m mmetụta na adịghị m aka ọ bụla dịka mmadụ",
+      "18": "Enwere m mmetụta na m na-ewe iwe ngwa ngwa",
+      "19": "Amara m banyere ọrụ obi m n'enweghị mgbalị anụ ahụ́ (dịka mmetụta ọbịbịa obi ngwa ngwa, obi na-efu ụda)",
+      "20": "Enwere m ụjọ n'enweghị ezigbo ihe kpatara ya",
+      "21": "Enwere m mmetụta na ndụ enweghị isi ihe"
+    },
+    "core10": {
+      "1": "Enwere m mmetụta mma banyere onwe m",
+      "2": "Enweghị m ike ịkwụsị mmetụta mwute",
+      "3": "Mgbu anụ ahụ́ na-esogbu m",
+      "4": "Enwere m mmetụta ụjọ ma ọ bụ egwu jupụtara",
+      "5": "Enwere m mmetụta na m nwere ike iju ihe mgbe ihe gara ezighị ezi",
+      "6": "Echiche, mmetụta, ma ọ bụ ncheta m na-achọghị na-esogbu m",
+      "7": "Enwere m mmetụta na ọ dịghị onye chọrọ m",
+      "8": "Enwere m echiche imerụ onwe m ahụ́",
+      "9": "Enwere m mmetụta ịtị mkpu ma ọ bụ ibe ákwá",
+      "10": "Enwere m mmetụta na ihe niile enweghị olileanya"
+    },
+    "ors": {
+      "1": "N'onwe onye. Ahụike onwe onye",
+      "2": "N'etiti mmadụ na ibe ya. Otu ihe si aga nke ọma na mmekọrịta chiri anya",
+      "3": "N'ọha. Afọ ojuju n'ọrụ, akwụkwọ, mmekọrịta enyi",
+      "4": "N'ozuzu. Mmetụta ahụike izugbe"
+    },
+    "srs": {
+      "1": "Mmekọrịta. Enwere m mmetụta na a nụrụ m, a ghọtara m, a sọpụrụ m",
+      "2": "Ebumnuche na Isiokwu. Anyị rụrụ ọrụ na kwuru okwu banyere ihe m chọrọ",
+      "3": "Ụzọ ma ọ bụ Usoro. Ụzọ ọgụgụ isi ji eme ihe dabara m",
+      "4": "N'ozuzu. N'ozuzu, nnọkọ taa dabara m"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Mgbe ọ bụla adịghị",
+      "someOfTime": "Oge ụfọdụ",
+      "lessThanHalf": "Erubeghị ọkara oge",
+      "moreThanHalf": "Karịa ọkara oge",
+      "mostOfTime": "Ọtụtụ oge",
+      "allOfTime": "Oge niile"
+    },
+    "dass21": {
+      "didNotApply": "Ọ metụtaghị m ma ọlị",
+      "someDegree": "Ọ metụtara m n'ogo ụfọdụ, ma ọ bụ oge ụfọdụ",
+      "considerableDegree": "Ọ metụtara m n'ogo dị ukwuu, ma ọ bụ ọtụtụ oge",
+      "veryMuch": "Ọ metụtara m nke ukwuu, ma ọ bụ ọtụtụ oge"
+    },
+    "core10": {
+      "notAtAll": "Ọ dịghị atụmatụ ọ bụla",
+      "onlyOccasionally": "Naanị mgbe ụfọdụ",
+      "sometimes": "Mgbe ụfọdụ",
+      "often": "Ugboro ugboro",
+      "mostOrAll": "Ọtụtụ ma ọ bụ oge niile"
+    },
+    "vasMin": "Ọ dịghị atụmatụ ọ bụla",
+    "vasMax": "Nke ukwuu"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Mma",
+      "mild": "Etiti",
+      "moderate": "Ala",
+      "moderately_severe": "Ala",
+      "severe": "Ala Nke Ukwuu"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Emechaala nyocha",
+    "assessmentCompletedDescription": "Akara {{name}} gị bụ {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Ahụike gị dị mma! Gaa n'ihu na omume mma na nlekọta onwe gị.",
+    "who5ModerateA": "Tụlee ịgbakwunye omume ndị na-eweta gị ọṅụ na ọganihu.",
+    "who5ModerateB": "Lekwasị anya n'ịdị mma ụra na idobe mmekọrịta.",
+    "who5LowA": "Achọpụtara ahụike dị ala. Tụlee ime nyocha mgbu mkpu PHQ-9.",
+    "who5LowB": "Ịgwa onye ọkachamara ahụike uche okwu nwere ike ịbara uru.",
+    "dass21DepressionElevated": "Ngalaba nta mgbu mkpu dị {{severity}}. Tụlee ikwu banyere nke a na ọgụgụ isi gị ma ọ bụ onye ọkachamara.",
+    "dass21AnxietyElevated": "Ngalaba nta nchegbu dị {{severity}}. Akụrụngwa iku ume na idozi onwe nwere ike inyere aka ijikwa mgbaàmà.",
+    "dass21StressElevated": "Ngalaba nta nrụgide dị {{severity}}. Nwaa akụrụngwa nyocha ike na iwu oke.",
+    "dass21AllNormal": "Ngalaba nta atọ niile dị n'ime ogo izugbe. Gaa n'ihu na-enyocha ya n'ime oge.",
+    "core10Healthy": "Mgbu uche gị dị n'ime ogo ahụike. Gaa n'ihu na nlekọta onwe gị na nkwado gị ugbu a.",
+    "core10Moderate": "Achọpụtara mgbu uche etiti. Akụrụngwa ọgwụgwọ na ntinye aka mgbe niile nwere ike inyere aka.",
+    "core10SevereA": "Akara gị na-egosi mgbu uche dị ukwuu. Anyị na-akwado ike ka ị gwa ọgụgụ isi okwu.",
+    "crisisLineNotice": "Ọ bụrụ na ị nwere echiche imerụ onwe gị ahụ́, biko kpọtụrụ ahịrị mberede ozugbo.",
+    "phqGadMinimal": "Mgbaàmà gị dị ntakịrị. Gaa n'ihu na nlekọta onwe gị ugbu a.",
+    "phqGadMildA": "Tụlee ime mmụta uche kwa ụbọchị ma ọ bụ usoro izu ike.",
+    "phqGadMildB": "Mmega ahụ mgbe niile na ịdị mma ụra nwere ike inyere aka ijikwa mgbaàmà.",
+    "phqGadModerateA": "Tụlee ikwu okwu na onye ọkachamara ahụike uche.",
+    "phqGadModerateB": "Gaa n'ihu na ụzọ ọgwụgwọ na circles nkwado ndị ibe.",
+    "phqGadSevereA": "Anyị na-akwado ike ịjụta onye ọkachamara ahụike uche."
+  }
+}
