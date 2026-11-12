@@ -1,0 +1,583 @@
+{
+  "title": "設定",
+  "save": "儲存更改",
+  "saving": "正在儲存...",
+  "saved": "更改已成功儲存",
+  "securitySettings": {
+    "title": "安全",
+    "description": "管理你的帳戶安全設定。",
+    "otherDevices": "其他裝置",
+    "otherDevicesDescription": "登出除此裝置外的所有工作階段",
+    "signingOut": "正在登出…",
+    "signOutOthers": "登出其他裝置",
+    "password": "密碼",
+    "passwordDescription": "更改你的帳戶密碼",
+    "change": "更改",
+    "changePasswordTitle": "更改密碼",
+    "changePasswordDescription": "為你的帳戶輸入新密碼。",
+    "newPassword": "新密碼",
+    "newPasswordPlaceholder": "輸入新密碼",
+    "showPasswordAria": "顯示密碼",
+    "hidePasswordAria": "隱藏密碼",
+    "confirmPassword": "確認密碼",
+    "confirmPasswordPlaceholder": "確認新密碼",
+    "cancel": "取消",
+    "updating": "更新中...",
+    "updatePassword": "更新密碼",
+    "error": "錯誤",
+    "toastSignedOutOthersTitle": "已登出其他裝置",
+    "toastSignedOutOthersDescription": "所有其他會話均已結束。此裝置保持登入狀態。",
+    "toastSignOutFailedDescription": "無法登出其他裝置，請重試。",
+    "toastPasswordTooShortTitle": "密碼太短",
+    "toastPasswordTooShortDescription": "密碼必須至少包含6個字元。",
+    "toastPasswordsDontMatchTitle": "密碼不匹配",
+    "toastPasswordsDontMatchDescription": "請確保兩次輸入的密碼一致。",
+    "toastPasswordUpdatedTitle": "密碼已更新",
+    "toastPasswordUpdatedDescription": "你的密碼已成功更改。",
+    "toastUpdateFailedDescription": "無法更新密碼，請重試。"
+  },
+  "profile": {
+    "title": "您的個人資料",
+    "description": "管理您的帳戶和偏好設定。",
+    "email": "電子郵件",
+    "nickname": "暱稱",
+    "nicknameLabel": "暱稱（可選）",
+    "nicknamePlaceholder": "我們應該如何稱呼您？",
+    "memberSince": "註冊於 {{date}}",
+    "unknownDate": "未知",
+    "stats": {
+      "checkIns": "簽到",
+      "modules": "模組",
+      "circles": "小組"
+    }
+  },
+  "profilePage": {
+    "title": "個人資料",
+    "description": "您的 Theralink 身份與進展。",
+    "focusAreas": "關注領域",
+    "focusAreasSelected": "已選擇 {{count}} 項，點選以更新。",
+    "focusAreasEmpty": "告訴 Theralink 你此刻正在經歷什麼。",
+    "settingsLinkTitle": "設定",
+    "settingsLinkDescription": "偏好設定、通知、隱私、安全等更多選項。",
+    "connectTherapist": "連線治療師",
+    "theraTone": "Thera 與你對話的方式",
+    "founderView": "創始人檢視 →",
+    "couldNotSaveNickname": "無法儲存暱稱",
+    "couldNotSaveLocation": "無法儲存位置資訊",
+    "couldNotSave": "無法儲存",
+    "invalidNickname": "暱稱無效",
+    "invalidNicknameDescription": "暱稱只能包含字母、數字、空格、連字元和下劃線。",
+    "settingsSaved": "設定已儲存",
+    "settingsSavedDescription": "您的更改已儲存。",
+    "genericError": "出錯了",
+    "genericErrorDescription": "出現了一些問題。"
+  },
+  "subscription": {
+    "title": "訂閱",
+    "description": "管理您的 Theralink 訂閱"
+  },
+  "goals": {
+    "title": "目標設定",
+    "description": "更新您的重點關注領域和目標"
+  },
+  "location": {
+    "title": "位置和時區",
+    "country": "國家",
+    "timezone": "時區",
+    "cardTitle": "位置",
+    "cardDescription": "用於顯示相關的危機資源和會話時間。",
+    "countryPlaceholder": "選擇您所在的國家/地區",
+    "timezonePlaceholder": "選擇您的時區",
+    "timezoneHint": "同伴小組的會話時間將以您的時區顯示。"
+  },
+  "notifications": {
+    "title": "通知",
+    "description": "管理您接收通知的方式和時間",
+    "checkInReminder": "每日簽到提醒",
+    "checkInTime": "提醒時間",
+    "circleReminders": "小組會議提醒",
+    "weeklySummary": "每週進度總結",
+    "milestones": "成就通知"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "通知設定 · Theralink",
+    "pageDescription": "管理您的通知偏好設定。",
+    "heading": "通知設定",
+    "subheading": "控制 Theralink 傳送給您的提醒、推送和郵件。",
+    "couldNotSave": "無法儲存"
+  },
+  "appearance": {
+    "title": "外觀",
+    "description": "自定義 Theralink 的顯示方式",
+    "theme": "主題",
+    "themeLight": "淺色",
+    "themeDark": "深色",
+    "themeSystem": "系統",
+    "voice": "語音",
+    "voiceDescription": "為朗讀內容選擇一種語音"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "主題",
+    "themeCardDescription": "淺色、深色，或跟隨您的裝置設定。",
+    "themeLight": "淺色",
+    "themeDark": "深色",
+    "themeSystem": "系統",
+    "voiceCardTitle": "語音",
+    "voiceCardDescription": "為朗讀內容選擇一個語音。",
+    "voiceSamplePhrase": "這是我聲音的示例。我在這裡陪伴您走過健康之旅。",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "溫暖沉穩的女聲",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "溫和的男聲",
+    "loading": "載入中...",
+    "stop": "停止",
+    "preview": "試聽",
+    "voiceDisclaimer": "AI 語音由 ElevenLabs 提供支援，不可用時將回退到瀏覽器語音。",
+    "textSizeCardTitle": "文字大小",
+    "textSizeCardDescription": "獨立於瀏覽器縮放，讓應用中的文字變小或變大。",
+    "textSizeSmall": "小",
+    "textSizeMedium": "中",
+    "textSizeLarge": "大",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "語言",
+    "description": "選擇您的首選語言",
+    "current": "當前語言",
+    "select": "選擇語言"
+  },
+  "tone": {
+    "title": "Thera 與你交流的方式",
+    "description": "Thera 和你的每日計畫都會遵循這些設定。隨時可以更改。",
+    "saving": "儲存中",
+    "saved": "已儲存",
+    "nameLabel": "我們該怎麼稱呼你？",
+    "namePlaceholder": "你的名字、暱稱，隨便什麼都行",
+    "pronounsLabel": "你的代詞",
+    "pronounsCustomPlaceholder": "或輸入你自己的",
+    "preferNotToSay": "不想說",
+    "languagePrefsLabel": "語言偏好",
+    "languagePrefsHint": "最多選擇2項。Thera會始終遵循。如果沒有偏好可以留空。",
+    "options": {
+      "plain_language": {
+        "label": "簡單直白的語言",
+        "hint": "不使用臨床或治療術語。"
+      },
+      "gender_neutral": {
+        "label": "性別中立的措辭",
+        "hint": "完全避免帶有性別色彩的詞語。"
+      },
+      "no_toxic_positivity": {
+        "label": "不做虛假的積極鼓勵",
+        "hint": "不說「你可以的」之類的強行樂觀。"
+      },
+      "direct": {
+        "label": "對我直接一點",
+        "hint": "開門見山。少一些委婉的鋪墊。"
+      },
+      "no_diagnosis_language": {
+        "label": "避免診斷性詞語",
+        "hint": "描述真實感受，而不是貼標籤。"
+      },
+      "shorter_replies": {
+        "label": "回覆簡短一些",
+        "hint": "幾句話就好，不要長篇大論。"
+      },
+      "tough_love": {
+        "label": "必要時我可以接受直言不諱",
+        "hint": "當指出某個模式比安慰更有幫助時，Thera 可以直接甚至坦率地表達。涉及安全的對話中絕不會這樣做。"
+      }
+    },
+    "saveFailedTitle": "儲存失敗"
+  },
+  "circles": {
+    "title": "我的小組",
+    "description": "管理您的小組會員資格"
+  },
+  "privacy": {
+    "title": "隱私與資料",
+    "description": "控制您的資料和隱私設定"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "下載我的資料",
+    "description": "獲取你在 Theralink 中儲存的一切內容的副本——簽到、評估、今日焦點歷史、已完成的行動和工具記錄——以 PDF 形式匯出。",
+    "downloadPdf": "下載為 PDF",
+    "preparing": "準備中...",
+    "exportReadyTitle": "你的資料已準備好",
+    "exportReadyDesc": "下載應會自動開始。",
+    "exportFailedTitle": "無法準備你的資料",
+    "exportFailedDesc": "出了點問題，請重試。",
+    "pdf": {
+      "title": "你的 Theralink 資料",
+      "exported": "匯出時間：{{date}}",
+      "account": "帳戶：{{account}}",
+      "noRecords": "暫無記錄。",
+      "sections": {
+        "profile": "個人資料",
+        "checkIns": "簽到",
+        "assessments": "臨床評估",
+        "focusRecommendations": "今日焦點歷史",
+        "actionCompletions": "已完成的行動",
+        "toolEntries": "工具記錄"
+      }
+    }
+  },
+  "security": {
+    "title": "安全",
+    "description": "密碼和帳戶安全",
+    "changePassword": "更改密碼"
+  },
+  "moreFeatures": {
+    "title": "更多功能",
+    "description": "探索其他支援選項",
+    "findTherapist": "尋找治療師",
+    "enterprisePortal": "企業門戶"
+  },
+  "consoleAccess": {
+    "title": "控制檯訪問",
+    "description": "您在此平台擁有專業訪問許可權。",
+    "therapistPortal": "治療師門戶",
+    "moderatorConsole": "版主控制檯",
+    "adminConsole": "管理員控制檯"
+  },
+  "dangerZone": {
+    "title": "危險區域",
+    "description": "不可逆的帳戶操作",
+    "deleteAccount": "刪除帳戶",
+    "deleteWarning": "此操作無法撤消。您的所有資料將被永久刪除。"
+  },
+  "aiConsentSettings": {
+    "intro": "您可以自行決定 Theralink 的 AI 能做什麼。這些設定由我們的伺服器強制執行，而不僅僅是在應用內。您的內容絕不會被用於訓練 AI 模型。",
+    "rows": {
+      "aiFeatures": {
+        "title": "AI 支援（Thera）",
+        "description": "關閉後將停用所有 AI 功能。關閉期間，您寫的任何內容都不會傳送給 AI 模型。"
+      },
+      "personalization": {
+        "title": "個人化建議",
+        "description": "讓 Thera 使用你的簽到和反思內容，為「今日關注」和洞察提供依據。"
+      },
+      "memory": {
+        "title": "在會話之間記住資訊",
+        "description": "儲存關於你在意事項的簡短記錄，讓你無需反覆重複。"
+      },
+      "therapistSharing": {
+        "title": "與我的治療師共享摘要",
+        "description": "僅在您與治療師建立連線時適用，用於控制自動生成的療程摘要和彙總。"
+      },
+      "toolkitSharing": {
+        "title": "與我的治療師分享我的工具箱和此刻活動",
+        "description": "僅在您已連線治療師並開啟上方的共享選項時適用。預設關閉 — 在您開啟此選項之前，新的工具箱練習和此刻記錄不會包含在會談準備中。"
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "反饋問題",
+    "description": "告訴我們出了什麼問題，您的反饋會直接傳送給 Theralink 團隊。",
+    "placeholder": "發生了什麼？在哪個頁面？您原本期望的結果是什麼？",
+    "emailLink": "或透過郵件傳送附件給我們",
+    "sending": "正在傳送…",
+    "submit": "傳送反饋",
+    "errors": {
+      "tooShort": "請更詳細地描述這個問題。",
+      "notSignedIn": "您必須登入才能反饋問題。"
+    },
+    "toasts": {
+      "sendFailed": "無法傳送反饋，請改為發郵件至 info@theralinkapp.me。",
+      "sent": "謝謝——您的反饋已傳送給團隊。"
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "幫助與支援",
+    "emailSupport": "郵件支援",
+    "emailSupportDesc": "info@theralinkapp.me——我們會在一個工作日內回覆",
+    "contactForm": "聯絡表單",
+    "contactFormDesc": "向我們傳送帶附件的留言。"
+  },
+  "circleMemberships": {
+    "title": "我的圈子",
+    "description": "您已加入的同伴支援圈子。",
+    "loading": "正在載入...",
+    "emptyState": "您尚未加入任何同伴圈子。",
+    "browseCircles": "瀏覽圈子",
+    "browseMoreCircles": "瀏覽更多圈子",
+    "waitlistBadge": "候補名單",
+    "leaveCircleAria": "退出 {{title}}",
+    "leaveDialog": {
+      "title": "離開圈子？",
+      "description": "確定要離開「{{title}}」嗎？您之後仍可重新加入，但可能會被放入候補名單。",
+      "leaving": "正在離開...",
+      "confirm": "離開圈子"
+    },
+    "toasts": {
+      "errorTitle": "出錯了",
+      "leaveFailed": "無法離開該圈子，請重試。",
+      "leftTitle": "已離開圈子",
+      "leftDescription": "您已離開「{{title}}」"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "連線治療師",
+    "descriptionConnected": "您已建立連線。您選擇分享的一切都會傳送給對方。",
+    "descriptionNotConnected": "收到治療師的邀請了嗎？在此處新增連結或程式碼。",
+    "connectedWithPrefix": "已連線",
+    "defaultTherapistName": "您的治療師",
+    "view": "檢視",
+    "findTherapist": "或尋找治療師"
+  },
+  "dangerZoneCard": {
+    "title": "危險操作區",
+    "description": "刪除您的帳戶將匿名化您的資料。與安全相關的日誌可能會被保留。",
+    "deleteAccount": "刪除帳戶",
+    "notAuthenticatedError": "未透過身份驗證",
+    "genericError": "出現了一些問題。",
+    "dialog": {
+      "title": "刪除帳戶？",
+      "description": "此操作無法撤銷。您的個人資料資料將被匿名化，但與安全相關的日誌可能出於合規要求而被保留。",
+      "deleting": "正在刪除...",
+      "confirm": "是的，刪除我的帳戶"
+    },
+    "toasts": {
+      "deletedTitle": "帳戶已刪除",
+      "deletedDescription": "您的帳戶已被永久刪除。",
+      "errorTitle": "出錯了"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "可被發現設定",
+    "sectionHeading": "讓新客戶能找到你",
+    "sectionDescription": "Theralink 可以將您列示在我們的公開「尋找治療師」頁面上。是否被列示，由您決定，更改會立即生效。",
+    "listMeLabel": "將我列示在 Theralink 的尋找治療師頁面上",
+    "liveBadge": "已上線",
+    "allFieldsRequired": "所有欄位均需填寫才能上線。修改會立即儲存並重新發布。",
+    "displayNameLabel": "公開顯示名稱",
+    "photoLabel": "照片",
+    "modalityLabel": "治療流派",
+    "modalityPlaceholder": "例如：整合療法",
+    "regionLabel": "地區或城市（英國）",
+    "regionPlaceholder": "例如：倫敦、曼徹斯特",
+    "bioLabel": "公開簡介（2 句話，最多 280 字元）",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "使用語言",
+    "accreditationBodyLabel": "認證機構",
+    "accreditationBodyPlaceholder": "例如：BACP",
+    "accreditationNumberLabel": "註冊編號",
+    "showAccreditationLabel": "公開顯示我的認證資訊",
+    "focusAreasLabel": "我擅長幫助的方面",
+    "focusAreasPlaceholder": "新增自定義內容（例如：產後焦慮），按回車鍵確認",
+    "sessionFormatLabel": "療程形式",
+    "acceptingClientsLabel": "目前正在接受新客戶",
+    "saving": "正在儲存…",
+    "saveChanges": "儲存更改",
+    "saveAndGoLive": "儲存並上線",
+    "deleteProfileButton": "刪除我的公開檔案",
+    "deleteProfileHint": "將您從「尋找治療師」中移除，並清除您的公開列示資訊，您的帳戶不受影響。",
+    "confirmDeleteProfile": "刪除您的公開檔案？\n\n此操作將把您從「尋找治療師」中移除，並清除您的公開列示資訊（照片、簡介、關注領域等）。您的帳戶和私人資料不受影響，您可以隨時重新建立列示資訊。",
+    "modalitySuggestions": [
+      "Integrative",
+      "CBT",
+      "Psychodynamic",
+      "Person-centred",
+      "Humanistic",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "English",
+      "Spanish",
+      "French",
+      "German",
+      "Italian",
+      "Portuguese",
+      "Polish",
+      "Arabic",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Cantonese"
+    ],
+    "sessionFormats": {
+      "in_person": "線下面談",
+      "online": "線上",
+      "both": "兩者皆可"
+    },
+    "toasts": {
+      "updateFailedTitle": "無法更新您的列示資訊",
+      "notChangedTitle": "您的列示資訊未發生變化",
+      "notChangedDescription": "請重試，如果問題持續出現，請聯絡 info@theralinkapp.me 獲取支援。",
+      "liveTitle": "您已在「尋找治療師」上線",
+      "liveAddDetails": "請在下方補充您的詳細資訊，以便客戶看到完整檔案。",
+      "removedTitle": "已從公開頁面移除",
+      "removedDescription": "您將不會出現在「尋找治療師」頁面上。",
+      "uploadFailedTitle": "上傳失敗",
+      "allFieldsRequiredTitle": "所有欄位均為必填項",
+      "allFieldsRequiredDescription": "請在上線前填寫完所有欄位。",
+      "bioTooLongTitle": "簡介過長",
+      "bioTooLongDescription": "請將簡介控制在 280 字元以內。",
+      "errorTitle": "出錯了",
+      "savedNotListedTitle": "已儲存，但尚未上線列示",
+      "liveClientsDescription": "客戶現在可以發現並聯系您了。",
+      "profileDeletedTitle": "公開檔案已刪除",
+      "profileDeletedDescription": "您不再列示於「尋找治療師」頁面上。",
+      "savedTitle": "更改已儲存",
+      "savedDescription": "您的公開資料已更新。"
+    },
+    "saved": "已儲存"
+  },
+  "notificationSettingsCard": {
+    "title": "通知",
+    "description": "選擇您希望接收哪些更新。",
+    "dailyQuote": {
+      "label": "每日勵志語錄",
+      "description": "每天接收一條為您個人化定製的勵志語錄"
+    },
+    "circleReminders": {
+      "label": "圈子會話提醒",
+      "description": "在您的同伴圈子會話開始前收到通知"
+    },
+    "weeklySummary": {
+      "label": "每週進展摘要",
+      "description": "接收您健康旅程的每週摘要"
+    },
+    "milestones": {
+      "label": "里程碑成就",
+      "description": "在您達成新的里程碑時慶祝一下"
+    },
+    "checkinReminder": {
+      "label": "每日簽到提醒",
+      "description": "溫和地提醒您完成每日簽到"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "首選提醒時間",
+    "description": "我們應該在什麼時候輕輕提醒您？過多打擾會降低簽到率，所以我們每天只傳送一次溫和的提醒。",
+    "sendLabel": "在以下時段傳送我的每日提醒…",
+    "helperText": "按你的當地時間（{{timezone}}）。可在上方開啟或關閉各項提醒。",
+    "toasts": {
+      "saveFailedTitle": "無法儲存",
+      "saved": "已儲存"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "清除簽到歷史",
+    "clearHistoryDescription": "永久刪除您所有的心情簽到記錄",
+    "clearButton": "清除",
+    "retentionNotice": "出於平台政策合規要求，部分與安全相關的資料可能會被保留。",
+    "dialog": {
+      "title": "清除簽到歷史？",
+      "description": "此操作將永久刪除您所有的心情簽到記錄，且無法撤銷。您的趨勢資料和洞察分析將被重置。",
+      "clearing": "正在清除...",
+      "confirm": "是的，清除歷史記錄"
+    },
+    "toasts": {
+      "clearedTitle": "簽到記錄已清除",
+      "clearedDescription": "您的簽到歷史已被刪除。",
+      "errorTitle": "出錯了",
+      "errorDescription": "無法清除簽到記錄，請重試。"
+    }
+  },
+  "pushNotificationCard": {
+    "title": "提醒",
+    "unsupportedDescription": "此裝置或瀏覽器不支援通知功能。您仍可正常使用 Theralink——沒有任何功能依賴於提醒。",
+    "supportedDescription": "在此裝置上收到溫和的提醒。您可以自行選擇時間，也可以一鍵全部關閉。",
+    "master": {
+      "label": "通知",
+      "blockedDescription": "已被您的瀏覽器阻止。請在瀏覽器設定中允許 Theralink 傳送通知以開啟此功能。",
+      "enabledDescription": "為此裝置開啟提醒。"
+    },
+    "dailyReminder": {
+      "label": "每日簽到提醒",
+      "description": "僅在您尚未簽到時傳送。"
+    },
+    "reminderTime": {
+      "label": "提醒時間",
+      "description": "按您的當地時間傳送。"
+    },
+    "weeklyProgress": {
+      "label": "每週進展",
+      "description": "週日早晨回顧您這一週的情況。"
+    },
+    "focusReminders": {
+      "label": "關注提醒",
+      "description": "當您選擇的關注事項到達其時間範圍的末尾時提醒您。"
+    },
+    "toasts": {
+      "notEnabledTitle": "通知未開啟",
+      "blockedDescription": "您的瀏覽器正在阻止 Theralink 傳送通知，您可以在瀏覽器設定中允許它們。",
+      "genericFailDescription": "我們目前無法開啟通知。",
+      "onTitle": "通知已開啟",
+      "onDescription": "我們只會傳送您在下方選擇的內容。",
+      "offTitle": "通知已關閉"
+    }
+  },
+  "securityHealthCard": {
+    "title": "帳戶安全狀況",
+    "descriptionAllClear": "一切正常。如有需要注意的事項，我們會通知您。",
+    "descriptionIssues": "有幾項內容您可以一鍵修復，以保障帳戶安全。",
+    "checking": "正在檢查您的帳戶…",
+    "allClear": "一切正常",
+    "checks": {
+      "emailNotVerified": {
+        "title": "郵箱尚未驗證",
+        "detail": "驗證您的郵箱，以便在失去訪問許可權時可以找回帳戶。"
+      },
+      "resendLink": "重新傳送連結",
+      "sending": "正在傳送…",
+      "twoStepOff": {
+        "title": "兩步驗證已關閉",
+        "detail": "為每次登入新增來自身份驗證器應用的驗證碼。"
+      },
+      "turnOn": "開啟",
+      "staleSignIn": {
+        "title": "距離上次登入已過去很久",
+        "detail": "已超過 30 天，請重新登入以重新整理您的會話。"
+      },
+      "reauthenticate": "重新驗證身份",
+      "changePassword": {
+        "title": "更新您的密碼",
+        "detail": "每隔幾個月更新一次是個好習慣，請選擇足夠長且獨特的密碼。"
+      },
+      "change": "修改"
+    },
+    "toasts": {
+      "verificationSentTitle": "驗證郵件已傳送",
+      "verificationSentDescription": "請檢視 {{email}} 獲取連結。",
+      "resendFailedTitle": "重新傳送失敗"
+    }
+  },
+  "tourReplayCard": {
+    "title": "產品導覽",
+    "therapistDescription": "瀏覽您的控制檯：客戶、請求、療程、筆記、任務分配以及如何被人發現。",
+    "clientDescription": "瀏覽 Theralink：簽到、Thera、您的工具、引導課程與進展。",
+    "cta": "再次進行產品導覽"
+  },
+  "twoStepVerificationCard": {
+    "title": "兩步驗證",
+    "description": "每次登入時，透過身份驗證器應用新增額外的驗證碼。強烈建議治療師帳戶開啟此功能。",
+    "checking": "正在檢查…",
+    "enabledLabel": "已開啟",
+    "turnOff": "關閉",
+    "notEnabledLabel": "未開啟",
+    "setUp": "設定",
+    "confirmDisable": "關閉兩步驗證？這會降低您帳戶的安全性。",
+    "qrAlt": "兩步驗證二維碼",
+    "manualCodeLabel": "或手動輸入此程式碼：",
+    "codeLabel": "6 位驗證碼",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "驗證並啟用",
+    "dialog": {
+      "title": "設定兩步驗證",
+      "description": "使用身份驗證器應用（1Password、Authy、Google Authenticator）掃描二維碼，然後輸入應用顯示的 6 位驗證碼。"
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "已經開啟",
+      "alreadyEnabledDescription": "該帳戶的兩步驗證已經開啟。",
+      "enrollFailedTitle": "無法開始設定",
+      "enabledTitle": "兩步驗證已啟用",
+      "enabledDescription": "下次登入時將要求您輸入驗證碼。",
+      "verificationFailedTitle": "驗證失敗",
+      "disableFailedTitle": "無法關閉",
+      "disabledTitle": "兩步驗證已關閉"
+    }
+  }
+}
