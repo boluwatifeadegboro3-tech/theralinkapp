@@ -25,6 +25,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   th: "Thai",
   pl: "Polish",
   uk: "Ukrainian",
+  ur: "Urdu",
 };
 
 /**
