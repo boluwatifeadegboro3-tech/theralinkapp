@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Vikundi vya Msaada wa Wenzako",
+    "backToDashboard": "Dashibodi"
+  },
+  "list": {
+    "myCircles": "Vikundi Vyangu",
+    "availableCircles": "Vikundi Vinavyopatikana",
+    "noCircles": "Hakuna vikundi vinavyopatikana",
+    "joinWaitlist": "Jiunge na Orodha ya Kusubiri"
+  },
+  "card": {
+    "members": "wanachama {{count}}",
+    "maxSize": "Upeo {{count}}",
+    "spotsLeft": "nafasi {{count}} zimebaki",
+    "full": "Imejaa",
+    "join": "Jiunge na Kikundi",
+    "leave": "Ondoka Kikundi",
+    "joined": "Umejiunga",
+    "waitlisted": "Kwenye Orodha ya Kusubiri",
+    "nextSession": "Kipindi Kijacho",
+    "schedule": "Ratiba"
+  },
+  "session": {
+    "notes": "Maelezo ya Kipindi",
+    "keyTakeaways": "Mambo Muhimu ya Kuzingatia",
+    "actionItems": "Hatua za Kutekeleza",
+    "saveNotes": "Hifadhi Maelezo",
+    "noNotes": "Hakuna maelezo bado"
+  },
+  "agenda": {
+    "title": "Ratiba ya Kipindi",
+    "objective": "Lengo",
+    "steps": "Hatua za Mjadala",
+    "exercise": "Zoezi Lililoelekezwa"
+  },
+  "rules": {
+    "title": "Miongozo ya Jamii",
+    "respectful": "Kuwa na heshima na msaada",
+    "confidential": "Weka majadiliano kuwa ya siri",
+    "noAdvice": "Shiriki uzoefu, si ushauri",
+    "safeSpace": "Hii ni nafasi salama"
+  },
+  "waitlist": {
+    "invited": "Umekaribishwa!",
+    "spotAvailable": "Nafasi inapatikana",
+    "acceptInvite": "Kubali Mwaliko",
+    "declineInvite": "Kataa",
+    "expiresIn": "Inaisha muda baada ya saa {{hours}}"
+  },
+  "topics": {
+    "anxiety": "Wasiwasi",
+    "depression": "Msongo wa Mawazo",
+    "burnout": "Uchovu wa Kupindukia",
+    "relationships": "Mahusiano",
+    "self-worth": "Thamani ya Nafsi",
+    "overthinking": "Kufikiria Kupita Kiasi",
+    "general": "Msaada wa Jumla"
+  },
+  "circlesPage": {
+    "title": "Vikundi vya Wenzako",
+    "subtitle": "Vipindi vya msaada wa kikundi vinavyosimamiwa. Hakuna ujumbe wa faragha. Mipaka salama.",
+    "pagePurpose": "Chunguza uzoefu unaofanana na wako katika vikundi vidogo vya wenzako vinavyosimamiwa.",
+    "explainer": "Vikundi ni vipindi vya moja kwa moja vinavyosimamiwa na msimamizi. Msimamizi aliyefunzwa anaanzisha na kuongoza kila mkutano. Utaona kiungo cha kujiunga pindi unapokuwa mwanachama.",
+    "riskFlagNotice": "Ufikiaji wa vikundi umezuiwa kwa muda. Tafadhali tembelea <link>ukurasa wa Pata Msaada</link>.",
+    "couldNotLoadCircles": "Hatukuweza kupakia vikundi kwa sasa. Muunganisho wako au upande wetu huenda umekuwa na hitilafu.",
+    "noCirclesAvailable": "Hakuna vikundi vyovyote vilivyo wazi kujiunga kwa sasa. Angalia tena hivi karibuni.",
+    "tryAgain": "Jaribu tena",
+    "allSessionsFull": "Vipindi vyote vimejaa",
+    "allCirclesFullNotice": "Vikundi vyote vya mada hii vimejaa kwa sasa. Jiunge na orodha ya kusubiri ili kujulishwa wakati nafasi inapatikana au kikundi kipya kinapoundwa.",
+    "anotherCircle": "kikundi kingine",
+    "premiumGate": {
+      "title": "Vikundi vya Wenzako ni Kipengele cha Premium",
+      "description": "Ungana na wengine wanaopitia safari zinazofanana katika vipindi vya kikundi vilivyosimamiwa na salama.",
+      "features": [
+        "Vikundi 11 vya msaada kwa mada",
+        "Vipindi vya moja kwa moja vya kila wiki",
+        "Usimamizi wa kitaalamu",
+        "Ratiba zilizopangwa"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Imeshindwa kupakia vikundi",
+      "couldNotLoadDesc": "Vuta kuonyesha upya au jaribu tena baadaye.",
+      "errorTitle": "Hitilafu",
+      "somethingWentWrong": "Kuna hitilafu imetokea.",
+      "onWaitlistTitle": "Uko kwenye orodha ya kusubiri",
+      "onWaitlistDesc": "Tutakujulisha wakati nafasi inapatikana au kipindi kingine kinapangwa.",
+      "alreadyInCircleTitle": "Tayari uko kwenye kikundi",
+      "alreadyInCircleDesc": "Wewe ni mwanachama wa {{circle}}. Ondoka humo kwanza ili kujiunga na kingine.",
+      "oneCircleAtATime": "Unaweza kuwa hai kwenye kikundi kimoja tu kwa wakati mmoja. Ondoka kikundi chako cha sasa kwanza.",
+      "alreadyMemberTitle": "Tayari ni mwanachama",
+      "alreadyMemberDesc": "Wewe tayari ni mwanachama hai wa kikundi hiki.",
+      "joinedCircleTitle": "Umejiunga na kikundi",
+      "joinedCircleDesc": "Karibu kwenye kikundi! Angalia ratiba kwa vipindi vijavyo.",
+      "leftCircleTitle": "Umeondoka kikundi",
+      "leftCircleDesc": "Umeondoka kikundi.",
+      "welcomeToCircleTitle": "Karibu kwenye kikundi!",
+      "welcomeToCircleDesc": "Sasa wewe ni mwanachama hai. Angalia ratiba kwa vipindi vijavyo.",
+      "inviteDeclinedTitle": "Mwaliko umekataliwa",
+      "inviteDeclinedDesc": "Umeondolewa kwenye orodha ya kusubiri.",
+      "reportSubmittedTitle": "Taarifa imewasilishwa",
+      "reportSubmittedDesc": "Asante kwa kusaidia kulinda usalama wa jamii yetu."
+    }
+  },
+  "days": {
+    "sunday": "Jumapili",
+    "monday": "Jumatatu",
+    "tuesday": "Jumanne",
+    "wednesday": "Jumatano",
+    "thursday": "Alhamisi",
+    "friday": "Ijumaa",
+    "saturday": "Jumamosi"
+  },
+  "communityRulesCard": {
+    "title": "Kanuni za Jamii",
+    "rules": [
+      "Hakuna maelekezo ya kujidhuru au maelezo ya kutisha.",
+      "Hakuna utambuzi wa ugonjwa au ushauri wa kitiba.",
+      "Kuwa na heshima: hakuna unyanyasaji, vitisho, chuki, au kulazimisha.",
+      "Hakuna uombaji, taka, au kuhamasisha nje ya jukwaa.",
+      "Fuata ratiba za vipindi na vikomo vya muda.",
+      "Heshimu faragha. usishiriki maelezo ya kibinafsi."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Ratiba ya Kipindi: {{title}}",
+    "objective": "Lengo",
+    "sessionSteps": "Hatua za Kipindi",
+    "guidedExercise": "Zoezi Lililoelekezwa"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Nafasi imepatikana!",
+    "spotAvailableFor": "{{circleTitle}} ina nafasi inayopatikana kwako.",
+    "defaultCircleName": "Kikundi",
+    "acceptJoin": "Kubali na Jiunge",
+    "decline": "Kataa",
+    "expired": "Imepitwa na wakati",
+    "remainingHoursMinutes": "zimebaki saa {{hours}} dakika {{minutes}}",
+    "remainingMinutes": "zimebaki dakika {{minutes}}"
+  },
+  "circleCard": {
+    "full": "Imejaa",
+    "spotsLeft_one": "nafasi {{count}} imebaki",
+    "spotsLeft_other": "nafasi {{count}} zimebaki",
+    "moderatorLed": "Inaongozwa na msimamizi",
+    "member": "Mwanachama",
+    "joinMeeting": "Jiunge na Mkutano",
+    "leave": "Ondoka",
+    "reportDialogTitle": "Ripoti Tatizo",
+    "reportDialogDescription": "Tusaidie kulinda usalama wa jamii kwa kuripoti wasiwasi wowote.",
+    "issueTypeLabel": "Aina ya Tatizo",
+    "selectIssueTypePlaceholder": "Chagua aina ya tatizo",
+    "issueHarassment": "Unyanyasaji",
+    "issueInappropriateContent": "Maudhui Yasiyofaa",
+    "issueCrisisBehavior": "Tabia ya dharura / lugha ya kujidhuru",
+    "issueMedicalAdvice": "Ushauri wa kitiba usio salama au usio na ujuzi",
+    "issueRuleViolation": "Ukiukaji wa kanuni au mipaka",
+    "issueSpam": "Taka",
+    "issueOther": "Nyingine",
+    "additionalNotesLabel": "Maelezo Zaidi (Si Lazima)",
+    "additionalNotesPlaceholder": "Toa muktadha wowote zaidi...",
+    "submitReport": "Wasilisha Ripoti",
+    "onWaitlist": "Kwenye Orodha ya Kusubiri",
+    "fullTryAnother": "Imejaa. jaribu kipindi kingine",
+    "joinWaitlist": "Jiunge na Orodha ya Kusubiri",
+    "join": "Jiunge"
+  },
+  "myCirclesSection": {
+    "heading": "Kikundi Changu",
+    "activeMember": "Mwanachama Hai",
+    "scheduleTBC": "Ratiba Haijathibitishwa",
+    "dayPlural": "{{day}}",
+    "joinSession": "Jiunge na Kipindi",
+    "noLinkYet": "Hakuna kiungo bado",
+    "leave": "Ondoka"
+  }
+}
