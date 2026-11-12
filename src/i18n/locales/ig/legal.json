@@ -1,0 +1,1117 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Amụma Nzuzo",
+    "pageDescription": "Mụta otu Theralink si anakọta, jiri, ma chekwaa data onwe gị dabere na UK GDPR na Iwu Nchekwa Data 2018.",
+    "backToHome": "Laghachi na Ụlọ",
+    "title": "Amụma Nzuzo",
+    "effectiveDate": "Ụbọchị Ọ Malitere: {{date}}",
+    "lastUpdated": "Emelite Ikpeazụ: {{date}}",
+    "introWelcome": "Nnọọ na Theralink (\"anyị\", \"nke anyị\", \"anyị\").",
+    "introNotMedical": "Theralink bụ platform nhazi onwe na nkwado mmetụta uche. <1>Ọ bụghị ọrụ dọkịta ma ọ bụ ọgwụgwọ.</1>",
+    "introExplains": "Amụma Nzuzo a na-akọwa otu anyị si anakọta, iji, chekwaa, na echekwa data onwe gị dabere na <1>UK GDPR</1> na <3>Iwu Nchekwa Data 2018</3>.",
+    "section1Title": "1. Onye Anyị Bụ",
+    "section1Intro": "Theralink bụ nke a na-arụ ya:",
+    "section1Email": "Email: <1>info@theralinkapp.me</1>",
+    "section1Location": "Ebe: United Kingdom",
+    "section1Controller": "Anyị bụ <1>onye nchịkwa data</1> maka data onwe gị.",
+    "section2Title": "2. Data Anyị Na-anakọta",
+    "section2Intro": "Anyị nwere ike ịnakọta ma hazie data ndị a:",
+    "section2AccountTitle": "A. Ozi Akaụntụ",
+    "section2AccountName": "Aha (ọ bụrụ na enyere ya)",
+    "section2AccountEmail": "Adreesị email",
+    "section2AccountPassword": "Paswọọdụ (enkrypt)",
+    "section2ContentTitle": "B. Ọdịnaya Onye Ọrụ Mepụtara",
+    "section2ContentReflections": "Echiche",
+    "section2ContentRatings": "Ọnụ ọgụgụ mmetụta uche",
+    "section2ContentJournals": "Akwụkwọ ndekọ",
+    "section2ContentCheckIns": "Nzaghachi ntinye aka",
+    "section2UsageTitle": "C. Data Ojiji",
+    "section2UsageTimestamps": "Oge nnọkọ edekọrọ",
+    "section2UsageFeature": "Ojiji njirimara",
+    "section2UsageDevice": "Ụdị ngwaọrụ/njem ịntanetị",
+    "section2UsageIp": "Adreesị IP (maka nchekwa)",
+    "section2CommunicationTitle": "D. Data Nkwukọrịta",
+    "section2CommunicationSupport": "Ozi ezigara nkwado",
+    "section3Title": "3. Otu Anyị Si Eji Data Gị",
+    "section3Intro": "Anyị na-eji data gị:",
+    "section3Provide": "Inye ma debe platform Theralink",
+    "section3Enable": "Ikwe ohere akụrụngwa nhazi mmetụta uche",
+    "section3Improve": "Imelite ahụmahụ onye ọrụ",
+    "section3Monitor": "Ileba anya n'arụmọrụ na nchekwa",
+    "section3Respond": "Ịza arịrịọ nkwado",
+    "section3Prevent": "Igbochi ojiji ezighị ezi ma ọ bụ mmebi platform",
+    "section3NoSell": "Anyị anaghị ere data gị.",
+    "section4Title": "4. Ndabere Iwu Maka Nhazi (UK GDPR)",
+    "section4Intro": "Anyị na-ahazi data gị n'okpuru:",
+    "section4Consent": "<1>Nkwenye</1>, Mgbe ị mepụtara akaụntụ na iji platform",
+    "section4LegitimateInterest": "<1>Mmasị Ziri Ezi</1>, Iji melite arụmọrụ ma hụ na nchekwa dị",
+    "section4LegalObligation": "<1>Mmanye Iwu</1>, Ebe iwu chọrọ ya",
+    "section4Withdraw": "Ị nwere ike iwepụ nkwenye gị mgbe ọ bụla site n'ihichapụ akaụntụ gị.",
+    "section5Title": "5. Nchekwa & Nzuzo Data",
+    "section5Intro": "Anyị na-ewere usoro teknụzụ na nhazi ezuru ezu iji chekwaa data gị.",
+    "section5Encrypted": "A na-eziga data niile site na njikọ enkrypt (HTTPS).",
+    "section5Stored": "A na-echekwa data n'ime akụrụngwa nchekwa, ejikọrọ nke ọma.",
+    "section5Restricted": "A gbochiri ohere ịnweta sistemu nchịkwa.",
+    "section5Safeguards": "Anyị na-etinye nchekwa megide ohere anabataghị.",
+    "section5NoSystem": "Ọ bụ ezie na anyị na-etinye usoro nchekwa siri ike, ọ nweghị sistemu chekwara 100%.",
+    "section6Title": "6. Idebe Data",
+    "section6Intro": "Anyị na-edebe data gị:",
+    "section6Active": "Ruo mgbe akaụntụ gị na-arụ ọrụ",
+    "section6Deletion": "Ruo mgbe ị rịọrọ ka ehichapụ ya",
+    "section6Legal": "Ma ọ bụ dịka mmanye iwu chọrọ",
+    "section6Inactive": "Enwere ike ihichapụ akaụntụ na-arụghị ọrụ mgbe oge ụfọdụ agafeela.",
+    "section7Title": "7. Ikike Gị (UK GDPR)",
+    "section7Intro": "Ị nwere ikike:",
+    "section7Access": "Inweta data onwe gị",
+    "section7Correct": "Idozi data ezighị ezi",
+    "section7Deletion": "Ịrịọ ihichapụ (Ikike Ihichapụ)",
+    "section7Restrict": "Igbochi nhazi",
+    "section7Portability": "Ịrịọ ibufe data",
+    "section7Object": "Ime mgbagha na nhazi",
+    "section7ExerciseContact": "Iji mee ihe banyere ikike gị, kpọtụrụ:",
+    "section7RespondWithin": "Anyị ga-aza n'ime otu ọnwa.",
+    "section8Title": "8. Ikesa Data",
+    "section8NoSellRent": "Anyị anaghị ere ma ọ bụ gbazite data gị.",
+    "section8Intro": "Anyị nwere ike ikekọrịta data naanị na:",
+    "section8Hosting": "Ndị na-enye akụrụngwa nchekwa",
+    "section8Analytics": "Ndị na-enye nyocha (ọ bụrụ na ọ dabara)",
+    "section8Ai": "Onye na-enye nhazi AI (ugbu a Lovable AI Gateway), a na-eji ya mepụta ajụjụ ntinye aka, echiche, na nzaghachi mkparịta ụka Thera - a na-eziga ọdịnaya ntinye aka na mkparịta ụka gị na onye enye a iji mepụta nzaghachi ndị ahụ, n'okpuru nkwekọrịta nhazi data, a naghị ejikwa ya azụ ụzọ AI ya",
+    "section8Legal": "Ndị ọchịchị iwu ma ọ bụrụ na iwu chọrọ ya",
+    "section8ThirdParties": "A na-achọ ka ndị ọzọ niile debe ụkpụrụ nchekwa data.",
+    "section9Title": "9. Mbufe Mba Ụwa",
+    "section9Body": "Ọ bụrụ na a na-echekwa data n'èzí UK, anyị na-ahụ na nchekwa ziri ezi dị, dịka Ndebiri Nkwekọrịta Ọnụ Ahịa.",
+    "section10Title": "10. Nzuzo Ụmụaka",
+    "section10Body": "Theralink abụghị maka ndị ọrụ erubeghị afọ 18. Anyị anaghị ama ama anakọta data n'aka ụmụaka.",
+    "section11Title": "11. Nkwuputa Dọkịta",
+    "section11NotMedical": "Theralink <1>abụghị ọrụ dọkịta</1> ma ọ naghị enye ọgwụgwọ, nchọpụta ọrịa, ma ọ bụ mgbake.",
+    "section11Crisis": "Ọ bụrụ na ị na-enwe nsogbu ahụike uche mberede, kpọtụrụ ọrụ mberede ma ọ bụ onye ọkachamara enyere ikike.",
+    "section12Title": "12. Mgbanwe na Amụma A",
+    "section12Body": "Anyị nwere ike imelite Amụma Nzuzo a mgbe ụfọdụ. A ga-etinye mgbanwe na peeji a nwere ụbọchị emelitere ọhụrụ.",
+    "section13Title": "13. Kọntaktị",
+    "section13Intro": "Ọ bụrụ na ị nwere ajụjụ banyere amụma a ma ọ bụ data gị:",
+    "section13Email": "Email: <1>info@theralinkapp.me</1>",
+    "section13Location": "Ebe: United Kingdom"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Usoro Ọrụ",
+    "pageTitle": "Usoro Ọrụ",
+    "effectiveBadge": "Na-amalite ozugbo",
+    "lastUpdatedLine": "Emelitere ikpeazụ: <1>26 Maachị 2026</1> · Usoro ndị a na-achịkwa ojiji gị Theralink nke Theralink Ltd na-arụ.",
+    "disclaimerBanner": "Theralink bụ akụrụngwa nkwado, <1>Ọ BỤGHỊ</1> ọrụ mberede ma ọ bụ ọgwụgwọ dọkịta. Ọ bụrụ na ị nọ n'ihe egwu ozugbo, kpọọ ọrụ mberede ugbu a.",
+    "contentsLabel": "Ọdịnaya",
+    "introParagraph": "Usoro Ọrụ ndị a (\"Usoro\") na-achịkwa ojiji gị platform Theralink. Site n'imepụta akaụntụ ma ọ bụ iji ọrụ anyị, ị kwenyere ikegide usoro ndị a. Biko gụọ ha nke ọma.",
+    "contactHeading": "O nwere ajụjụ banyere Usoro ndị a?",
+    "contactSubheading": "Otu iwu na nzuzo anyị dị njikere inyere gị aka.",
+    "contactLegalLabel": "Ajụjụ iwu:",
+    "contactDataLabel": "Arịrịọ data:",
+    "contactGeneralLabel": "Izugbe:",
+    "footerPrivacyPolicy": "Amụma Nzuzo",
+    "footerCrisisResources": "Akụrụngwa Mberede",
+    "footerBackToApp": "Laghachi na Ngwa",
+    "section1": {
+      "title": "1. Ókè Platform",
+      "intro": "Theralink bụ akụrụngwa nkwado ahụike dijitalụ emere iji nyere ndị mmadụ aka na nhazi mmetụta uche, echiche, na mmega ahụ inyeaka onwe nduzi n'etiti nnọkọ ọgwụgwọ. Theralink ABỤGHỊ ọrụ ọgwụgwọ, mgbake dọkịta, ọrụ dọkịta, ma ọ bụ platform mberede.",
+      "para1": "Site n'iji Theralink, ị na-ekwenye na:",
+      "bullet1": "Platform na-agbakwunye mana ọ naghị adochi ọgwụgwọ ọkachamara, ndụmọdụ, ma ọ bụ nlekọta uche dọkịta.",
+      "bullet2": "Theralink bụ maka ndị mmadụ nwere nsogbu mmetụta uche ma ọ bụ uche dị nro ruo n'etiti.",
+      "bullet3": "Ọ bụrụ na ị na-enwe nsogbu ahụike uche dị ike ma ọ bụ gbagwoju anya, ị kwesịrị ịchọ nkwado ọkachamara enyere ikike."
+    },
+    "section2": {
+      "title": "2. Ọrụ Dọkịta & Nkwuputa Mberede",
+      "intro": "Theralink anaghị ebu ọrụ dọkịta maka onye ọrụ ọ bụla. Platform anaghị enye nchọpụta ọrịa, ndepụta ọgwụ, ma ọ bụ nyocha dọkịta.",
+      "sub1Heading": "N'ọnọdụ mberede ahụike uche ma ọ bụ ọnọdụ mberede:",
+      "sub1Bullet1": "Kpọọ ọrụ mberede (dịka, 999 na UK, 911 na US).",
+      "sub1Bullet2": "Kpọtụrụ ahịrị mberede dịka Samaritans (116 123, UK) ma ọ bụ nke yiri ya na mpaghara gị.",
+      "sub1Bullet3": "Gaa na A&E/ngalaba mberede kachasị nso.",
+      "sub2Heading": "Oke dị mkpa:",
+      "sub2Bullet1": "Ọ bụrụ na ị kpughere echiche igbu onwe, imerụ onwe ahụ́, ma ọ bụ ihe egwu dị nso nye onwe gị ma ọ bụ ndị ọzọ, Theralink ga-eduzi gị gaa n'akụrụngwa mberede. Nke a bụ njirimara nchekwa, ọ bụghị mgbake dọkịta.",
+      "sub2Bullet2": "Theralink enweghị ike ịkpọtụrụ ọrụ mberede n'aha gị.",
+      "sub2Bullet3": "Ndị ọgụgụ isi na platform a bụ ọkachamara nọchiri onwe ha. Theralink anaghị azụ ndị ọgụgụ isi ma anabataghị ibu ọrụ ọ bụla maka ndụmọdụ, omume, ma ọ bụ mkpebi ọkachamara nke ọgụgụ isi ọ bụla na-eji platform a."
+    },
+    "section3": {
+      "title": "3. Nchekwa Data & Nzuzo",
+      "intro": "A na-ewere nzuzo gị na ihe nzuzo gị kpọrọ ihe. Data ahụike uche bụ Ngalaba Pụrụ Iche n'okpuru UK GDPR.",
+      "sub1Heading": "Otu anyị si echekwa data gị:",
+      "sub1Bullet1": "A na-eji enkrypshọn (AES-256) chekwaa data niile n'oge e chekwara ya na (TLS 1.3) n'oge mbufe.",
+      "sub1Bullet2": "Nchekwa Ahịrị Siri Ike (RLS) na-ahụ na naanị gị na ọgụgụ isi gị ejikọrọ nwere ike ịnweta data gị.",
+      "sub1Bullet3": "Anyị anaghị ere, gbazite, ma ọ bụ kekọrịta data onwe gị na ndị ọzọ maka ahịa.",
+      "sub1Bullet4": "Ndekọ nyocha na-edekọ ohere niile e nwere n'ịnweta data dị nro maka ịza ajụjụ.",
+      "sub2Heading": "Idebe data:",
+      "sub2Bullet1": "Ị nwere ike ịrịọ ihichapụ akaụntụ gị na data gị mgbe ọ bụla site na Ntọala Profaịlụ.",
+      "sub2Bullet2": "Enwere ike idebe data nyocha ụfọdụ ezoro aha maka imelite platform.",
+      "sub2Bullet3": "Maka nkọwa zuru oke, lee Amụma Nzuzo anyị na theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Ọrụ Onye Ọrụ",
+      "intro": "Site n'iji Theralink, ị kwenyere:",
+      "bullet1": "Iji platform naanị maka nkwado ahụike uche onwe gị ma ọ bụghị maka ebumnuche iwu na-akwadoghị.",
+      "bullet2": "Inye ozi ziri ezi n'oge nhazi akaụntụ gị.",
+      "bullet3": "Ịghara ikekọrịta ozi nbanye gị na ndị ọzọ.",
+      "bullet4": "Ịghara ịnwa ịnweta data ndị ọrụ ndị ọzọ.",
+      "bullet5": "Ịchọ nkwado ọkachamara mberede ma ọ bụrụ na nchekwa gị dị n'ihe egwu.",
+      "bullet6": "Isopụrụ ndị otu obodo ndị ọzọ n'ime Circles Ndị Ibe.",
+      "bullet7": "Ịghara iji platform iji mee mkpagbu, iyi egwu, ma ọ bụ imerụ ndị ọzọ ahụ́.",
+      "para1": "Imebi usoro ndị a nwere ike ibute nkwụsị nwa oge ma ọ bụ nkwụsị kpamkpam akaụntụ gị."
+    },
+    "section5": {
+      "title": "5. Nkenke Data Ahụike Uche",
+      "intro": "Ị ghọtara ma kwenye na:",
+      "bullet1": "Ozi ị kekọrịtara na Theralink (ntinye aka, ihe ndekọ akwụkwọ, mkparịta ụka, nyocha) bụ data ahụike uche dị nro.",
+      "bullet2": "A na-ahazi data a iji nye njirimara nkwado emere adaba gị.",
+      "bullet3": "Ọgụgụ isi gị ejikọrọ (ọ bụrụ na o nwere) nwere ike ịnweta data ị kekọrịtara ya dịka akụkụ nke mmekọrịta ọgwụgwọ gị.",
+      "bullet4": "Nghọta AI mepụtara abụghị nyocha dọkịta, ekwesịghị ịdabere na ya dịka otú ahụ.",
+      "bullet5": "Theralink na-eji usoro AI na-echekwa nzuzo. A na-eji mkparịta ụka gị na Thera (onye enyi AI) inye nzaghachi n'ime nnọkọ naanị."
+    },
+    "section6": {
+      "title": "6. Oke Ibu Ọrụ",
+      "intro": "Ruo n'oke iwu kwere:",
+      "bullet1": "Theralink na-enye platform \"dịka ọ dị\" na-enweghị nkwa ọ bụla.",
+      "bullet2": "Theralink anaghị ebu ọrụ maka mwute uche, mmerụ ahụ́, ma ọ bụ nsonaazụ ọjọọ ọ bụla sitere n'iji platform a.",
+      "bullet3": "Theralink anaghị ebu ọrụ maka omume ma ọ bụ ndụmọdụ ndị ọgụgụ isi nọchiri onwe ha na platform.",
+      "bullet4": "Ibu ọrụ zuru oke Theralink nye gị maka arịrịọ ọ bụla agaghị akarị ego ị kwụrụ maka ọrụ a n'ime ọnwa iri na abụọ gara aga.",
+      "para1": "Oke ndị a adịghị adaba ebe iwu na-akwadoghị ya (dịka, n'ọnọdụ oke nlegharaanya ma ọ bụ aghụghọ)."
+    },
+    "section7": {
+      "title": "7. Iwu Na-achịkwa",
+      "intro": "Iwu England na Wales na-achịkwa Usoro ndị a. Esemokwu ọ bụla sitere na ma ọ bụ metụtara usoro ndị a ga-adaba n'okpuru ikike naanị nke ụlọikpe England na Wales.",
+      "bullet1": "Ọ bụrụ na achọpụta na usoro ọ bụla n'ime Usoro ndị a enweghị ike imanye ya, usoro ndị fọdụrụ ga-aga n'ihu dị ike ma rụọ ọrụ.",
+      "bullet2": "Enweghị anyị ike imanye ikike ma ọ bụ usoro ọ bụla n'ime Usoro ndị a agaghị abụ ihe a ga-ewere dịka nhapụ ikike ndị ahụ.",
+      "bullet3": "Usoro ndị a bụ nkwekọrịta zuru oke n'etiti gị na Theralink gbasara ojiji gị platform."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Nyocha Mmetụta Nchekwa Data",
+    "pageDescription": "DPIA Theralink. nchịkọta data, ndabere iwu, ihe egwu, na mbelata maka nhazi data nkwado ahụike uche n'okpuru UK GDPR.",
+    "backToTrust": "Laghachi na Ntụkwasị Obi & Nchekwa",
+    "title": "Nyocha Mmetụta Nchekwa Data",
+    "lastReviewed": "Enyochara ikpeazụ: {{date}}",
+    "intro": "N'ihi na Theralink na-ahazi ozi metụtara nkwado ahụike uche, anyị na-edebe Nyocha Mmetụta Nchekwa Data dabere n'ntụziaka UK GDPR Article 35 nke ICO. Peeji a bụ nchịkọta ọha; a na-enyocha akwụkwọ zuru oke n'ime opekata mpe kwa afọ.",
+    "section1": {
+      "title": "1. Ókè Nhazi",
+      "body": "Theralink bụ platform nhazi onwe na nkwado n'etiti nnọkọ nke ndị ahịa na-eji n'akụkụ, na nkwenye, ọgụgụ isi ha. Ọ bụghị ọrụ dọkịta. Ọrụ dọkịta na-anọgide n'aka ọgụgụ isi enyere ikike."
+    },
+    "section2": {
+      "title": "2. Nchịkọta Data",
+      "headerCategory": "Ngalaba data",
+      "headerPurpose": "Ebumnuche",
+      "headerRetention": "Idebe",
+      "row1Category": "Akaụntụ (email, aha nkenke)",
+      "row1Purpose": "Nkwenye",
+      "row1Retention": "Ruo mgbe ehichapụrụ akaụntụ",
+      "row2Category": "Ntinye aka mmụọ / nrụgide",
+      "row2Purpose": "Nsochi nhazi onwe",
+      "row2Retention": "Ruo mgbe ehichapụrụ akaụntụ",
+      "row3Category": "Echiche, akwụkwọ ndekọ",
+      "row3Purpose": "Ọdịnaya onye ọrụ nwere",
+      "row3Retention": "Ruo mgbe ehichapụrụ akaụntụ",
+      "row4Category": "Ozi ọgụgụ isi, onye ahịa",
+      "row4Purpose": "Nkwukọrịta n'etiti nnọkọ",
+      "row4Retention": "Ruo mgbe otu n'ime ha hichapụrụ ya",
+      "row5Category": "Nyocha dọkịta (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Nsochi nsonaazụ na nkwenye",
+      "row5Retention": "Ruo mgbe ehichapụrụ akaụntụ",
+      "row6Category": "Ndekọ nyocha ohere ọgụgụ isi",
+      "row6Purpose": "Ịza ajụjụ",
+      "row6Retention": "Ọnwa 24",
+      "row7Category": "Ịkwụ ụgwọ (ndị ọgụgụ isi naanị)",
+      "row7Purpose": "Njikwa ndebanye aha",
+      "row7Retention": "Dịka iwu ụtụ isi chọrọ"
+    },
+    "section3": {
+      "title": "3. Ndabere Iwu",
+      "bullet1": "<1>Nkwenye (Art. 6(1)(a) na Art. 9(2)(a)):</1> Maka imepụta akaụntụ, ọdịnaya metụtara ahụike uche, na ikekọrịta data na ọgụgụ isi.",
+      "bullet2": "<1>Nkwekọrịta (Art. 6(1)(b)):</1> Iji nye ọrụ onye ọrụ debanyere aha maka ya.",
+      "bullet3": "<1>Mmasị Ziri Ezi (Art. 6(1)(f)):</1> Nchekwa platform, igbochi mmebi, na ndekọ nyocha.",
+      "bullet4": "<1>Mmanye Iwu (Art. 6(1)(c)):</1> Ịza arịrịọ iwu na ọkwa mmebi."
+    },
+    "section4": {
+      "title": "4. Ndekọ Ihe Egwu & Mbelata",
+      "likelihoodImpactLine": "Ohere: {{likelihood}} · Mmetụta: {{impact}}",
+      "risk1": {
+        "risk": "Ohere anabataghị ịnweta akaụntụ onye ahịa ma ọ bụ ọdịnaya ya",
+        "likelihood": "Ala",
+        "impact": "Elu",
+        "mitigation1": "Nchekwa Ahịrị Siri Ike na tebụl data onye ọrụ ọ bụla",
+        "mitigation2": "Nchekwa paswọọdụ ezoputara (HIBP) amanyere",
+        "mitigation3": "Nkwenye nzọụkwụ abụọ dị maka akaụntụ ọgụgụ isi",
+        "mitigation4": "Enweghị ndebanye aha ezoro aha; nkwenye token nnọkọ doro anya"
+      },
+      "risk2": {
+        "risk": "Ọgụgụ isi na-ele data onye ahịa ezighị ezi anya",
+        "likelihood": "Ala Nke Ukwuu",
+        "impact": "Elu",
+        "mitigation1": "Ohere ọgụgụ isi na-agafe tebụl mmekọrịta `therapist_clients`",
+        "mitigation2": "Ọrụ `SECURITY DEFINER` n'akụkụ sava na-amanye nlele ohere",
+        "mitigation3": "Ọgụgụ dị nro ọ bụla na-ede na ndekọ nyocha na-agbanwghị agbanwe"
+      },
+      "risk3": {
+        "risk": "Mmebi data onye na-enye ọrụ",
+        "likelihood": "Ala",
+        "impact": "Elu",
+        "mitigation1": "Ndepụta onye nhazi nta a nyochara nke dị oke na SCC ebe ọ dabara",
+        "mitigation2": "AES-256 n'oge echekwara ya, TLS 1.3 n'oge mbufe",
+        "mitigation3": "Nzaghachi ihe mere e dere ede nwere ọkwa ICO n'ime awa 72"
+      },
+      "risk4": {
+        "risk": "Nhazi AI nke ọdịnaya dị nro",
+        "likelihood": "Etiti",
+        "impact": "Etiti",
+        "mitigation1": "Enweghị ọzụzụ na data onye ọrụ",
+        "mitigation2": "Arịrịọ gafere Lovable AI Gateway n'okpuru SCC",
+        "mitigation3": "Njirimara AI bụ ọhọrọ ma a na-akọwa ya n'asụsụ dị mfe"
+      },
+      "risk5": {
+        "risk": "Ojiji platform ezighị ezi maka nkwado mberede",
+        "likelihood": "Etiti",
+        "impact": "Elu",
+        "mitigation1": "Nkwuputa na-anọgide na Theralink abụghị ọrụ mberede",
+        "mitigation2": "Nchọpụta okwu na-eduzi ndị ọrụ gaa n'akụrụngwa mberede mpaghara na /get-help",
+        "mitigation3": "Ọnụ ụzọ nkwenye nchekwa amanyere n'oge nhazi mbụ"
+      }
+    },
+    "section5": {
+      "title": "5. Ihe Egwu Fọdụrụ",
+      "body": "Mgbe mbelata ndị a gasịrị, a tụrụ ihe egwu fọdụrụ dịka <1>ala</1>. Oghere kasị ukwuu fọdụrụ bụ enweghị akụkọ nnwale mbanye onye ọ bụla na-adabereghị; idozi nke a dị n'ụzọ nchekwa anyị."
+    },
+    "section6": {
+      "title": "6. Nleba Anya",
+      "body": "A na-enyocha DPIA a opekata mpe kwa afọ, na mgbe ọ bụla mgbanwe dị mkpa mere na nhazi (dịka onye nhazi nta ọhụrụ, ngalaba data ọhụrụ, njirimara ọhụrụ na-agbanwe ndabere iwu)."
+    },
+    "section7": {
+      "title": "7. Kọntaktị",
+      "contactLabel": "Kọntaktị Nchekwa Data:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Amụma Nzaghachi Ihe Mere",
+    "pageDescription": "Otu Theralink si achọpụta, zaghachi, ma mara ndị ọrụ ozi gbasara ihe mere na nchekwa ma ọ bụ data, dabere n'ọrụ ọkwa UK GDPR nke awa 72.",
+    "backToTrust": "Laghachi na Ntụkwasị Obi & Nchekwa",
+    "title": "Amụma Nzaghachi Ihe Mere",
+    "lastReviewed": "Enyochara ikpeazụ: {{date}}",
+    "section1": {
+      "title": "1. Ebumnuche",
+      "body": "Amụma a na-akọwa otu Theralink si achọpụta, kwụsị, nyochaa, ma mara ndị metụtara ozi gbasara ihe mere na nchekwa ma ọ bụ data onwe onye. Ọ dị ka ndị ọgụgụ isi na ndị ahịa maara kpọmkwem ihe ha ga-atụ anya ya ma ihe ọ bụla gaa ezighị ezi."
+    },
+    "section2": {
+      "title": "2. Ihe A Na-agụ Dịka Ihe Mere",
+      "bullet1": "Ohere anabataghị, nkwuputa, mgbanwe, ma ọ bụ mfu data onwe onye.",
+      "bullet2": "Mmebi sistemu nkwenye ma ọ bụ akaụntụ ọgụgụ isi.",
+      "bullet3": "Nkwụsị ọrụ na-emetụta karịa nkeji 30.",
+      "bullet4": "Nchọpụta adịghị ike software nke nwere ike ibute ihe ọ bụla n'ime ndị ahụ."
+    },
+    "section3": {
+      "title": "3. Nchọpụta",
+      "intro": "A na-achọpụta ihe mere site na:",
+      "bullet1": "Nleba anya platform na nsochi njehie akpaghị aka.",
+      "bullet2": "Nyocha nchekwa oge na oge na ịnyocha database.",
+      "bullet3": "Nyochaa ndekọ nyocha maka ọrụ dị nro (ohere ọgụgụ isi ịnweta data, ihichapụ akaụntụ, mgbanwe ọrụ).",
+      "bullet4": "Akụkọ si n'aka ndị ọrụ ma ọ bụ ndị nyocha èzí site na <1>info@theralinkapp.me</1> ma ọ bụ <2>peeji nkwuputa ọrụ anyị</2>."
+    },
+    "section4": {
+      "title": "4. Usoro Oge Nzaghachi",
+      "bullet1": "<1>N'ime otu awa nke nchọpụta:</1> Nyochaa akụkọ, kewaa ike ya, ma malite ijigide ya.",
+      "bullet2": "<1>N'ime awa 24:</1> Chọpụta ókè ya, ndị ọrụ metụtara, na mkpatara ya.",
+      "bullet3": "<1>N'ime awa 72 ebe anyị mara mmebi data onwe onye dabara ndịna:</1> Mara ndị Information Commissioner's Office (ICO) UK ebe UK GDPR Article 33 chọrọ ya.",
+      "bullet4": "<1>N'enweghị oge egbu oge:</1> Mara ndị ọrụ metụtara kpọmkwem (email na n'ime ngwa) ebe ihe mere nwere ike ibute ihe egwu dị elu na ikike na nnwere onwe ha (Article 34)."
+    },
+    "section5": {
+      "title": "5. Ijigide & Imeghachi",
+      "bullet1": "Wepụ nbanye aha mebiri ma gbanwee igodo ma ọ bụ token ọ bụla metụtara.",
+      "bullet2": "Dozie adịghị ike ahụ ma kwado ya na nnwale ọzọ.",
+      "bullet3": "Weghachi ọrụ site na nchekwa dị ọcha ma ọ bụrụ na izi ezi data dị n'ajụjụ. A na-edebe nchekwa kwa ụbọchị nwere nweghachi n'oge kpọmkwem n'akụrụngwa ejikọrọ.",
+      "bullet4": "Chekwaa ihe akaebe maka nyocha mgbe ihe mere gasịrị."
+    },
+    "section6": {
+      "title": "6. Nkwukọrịta",
+      "body": "Nkwukọrịta gaa nye onye ọrụ ga-ekwupụta, n'asụsụ dị mfe: ihe merenụ, data gịnị metụtara, ihe anyị emere, ihe anyị na-arịọ onye ọrụ ime, na otu ị ga-esi kpọtụrụ anyị maka ajụjụ. Anyị agaghị ebelata ya. Anyị agaghị egbu oge ikwuputa ya iji chebe aha anyị."
+    },
+    "section7": {
+      "title": "7. Nyocha Mgbe Ihe Mere Gasịrị",
+      "body": "N'ime ụbọchị 14 nke idozi ya, anyị na-eme nyocha na-amabughị onye, na melite njikwa, koodu, nleba anya, ma ọ bụ amụma a iji gbochie ya imegharị. A na-agbakwunye nchịkọta ewepụrụ aha na ndekọ ihe mere anyị n'ime."
+    },
+    "section8": {
+      "title": "8. Kọntaktị",
+      "body": "Nchegbu nchekwa ma ọ bụ nzuzo: <1>info@theralinkapp.me</1>. Nkọwa nkwuputa ọrụ dị na <2>peeji nkwuputa ọrụ anyị</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Budata PDF",
+    "title": "Amụma Nchekwa",
+    "effectiveDate": "Ụbọchị Ọ Malitere: {{date}}",
+    "section1": {
+      "title": "1. Ebumnuche",
+      "body": "Amụma a na-akọwa ụzọ Theralink si echekwa ndị ọrụ nwere ike ịnọ n'ihe egwu mmerụ. Theralink bụ akụrụngwa nkwado haziri. <1>ọ bụghị ọrụ mberede</1>. mana anyị na-ewere ọrụ nlekọta anyị ya oke ihe."
+    },
+    "crisisResources": {
+      "title": "Akụrụngwa mberede maka mba gị",
+      "body": "Họrọ mba gị iji hụ ahịrị mberede dabara gị. Theralink anaghị anakọta ebe gị kpọmkwem mgbe ọ bụla; nhọrọ ya bụ aka onwe gị ị nwekwara ike ịgbanwe ya mgbe ọ bụla."
+    },
+    "section2": {
+      "title": "2. Ókè",
+      "body": "Amụma a na-emetụta ndị ọrụ niile, ndị ọgụgụ isi, ndị nchịkwa, na ndị ọrụ niile na-eme mmekọrịta na platform Theralink."
+    },
+    "section3": {
+      "title": "3. Nchọpụta Mberede Akpaghị Aka",
+      "intro": "Theralink na-etinye nleba anya akpaghị aka iji chọpụta ngosi mberede:",
+      "bullet1": "Okwu na ahịrịokwu metụtara imerụ onwe ahụ́ ma ọ bụ echiche igbu onwe n'ime ntinye aka na ihe ndekọ akwụkwọ",
+      "bullet2": "Akara mmụọ dị ala na-anọgide (mmụọ ≤ 2 ruo ụbọchị 3+ n'usoro)",
+      "bullet3": "Akara mmetụta metụtara mberede doro anya ahọrọrọ n'oge ntinye aka",
+      "whenDetected": "Mgbe achọpụtara ya, platform na-eme ozugbo:",
+      "detectedBullet1": "Na-egosi akụrụngwa mberede maka mba onye ọrụ họọrọ (Theralink anaghị anakọta ebe kpọmkwem mgbe ọ bụla). A na-egosi ahịrị mba akwadoro ebe anyị nwere ha, na njikọ gaa na ndepụta ahịrị enyemaka mba ụwa ebe ọ bụla ọzọ",
+      "detectedBullet2": "Na-ebuli ọkọlọtọ ihe egwu nke ọgụgụ isi onye ọrụ ejikọrọ ga-ahụ, ọ bụrụ na o nwere ya. Nke a bụ ọkpụkpọ ọnụ mgbalị kacha mma ka ọgụgụ isi nyochaa, ọ bụghị nleba anya n'oge, enwere ike ịhụ ya awa ma ọ bụ ụbọchị emesịa",
+      "detectedBullet3": "Na-enye ohere ịnweta akụrụngwa idozi onwe Emergency Calm"
+    },
+    "section4": {
+      "title": "4. Ọrụ Ọgụgụ Isi",
+      "intro": "Ndị ọgụgụ isi na-eji Theralink na-anọgide na <1>ọrụ dọkịta zuru oke</1> maka ndị ahịa ha:",
+      "bullet1": "Nyochaa ọkọlọtọ ihe egwu ozugbo mgbe amaara ha",
+      "bullet2": "Debe usoro nchekwa nke ha dabere n'ụlọ ọrụ ọkachamara na onye na-achịkwa ha ebe ha na-arụ ọrụ",
+      "bullet3": "Bulie nchegbu site n'usoro nchịkwa dọkịta nke ha",
+      "bullet4": "Dekọọ omume nchekwa n'ime ndekọ ọkachamara nke ha"
+    },
+    "section5": {
+      "title": "5. Ọrụ Onye Nchịkwa",
+      "intro": "Ndị nchịkwa Circle Ndị Ibe aghaghị:",
+      "bullet1": "Mezuo ọzụzụ nghọta nchekwa tupu ịchịkwa",
+      "bullet2": "Tinye aka ma ọ bụrụ na onye sonyere kpughere ihe egwu mmerụ n'oge nnọkọ",
+      "bullet3": "Duzie ndị sonyeere gaa n'akụrụngwa mberede ma kọọ ihe mere site na ndekọ nchịkwa",
+      "bullet4": "Ghara ịnwa inye ọgwụgwọ ma ọ bụ ndụmọdụ dọkịta n'ime circles"
+    },
+    "section6": {
+      "title": "6. Oke Platform",
+      "intro": "Theralink <1>abụghị ọrụ mberede</1>. Platform:",
+      "bullet1": "Anaghị ele ọdịnaya onye ọrụ anya n'oge; ndị ọgụgụ isi na-enyocha ọkọlọtọ ihe egwu mgbe ha na-esote na-arụ ọrụ, ọ bụghị ozugbo",
+      "bullet2": "Anaghị adochi mkpebi dọkịta ọkachamara",
+      "bullet3": "Enweghị ike ikwunye ọrụ mberede n'aha ndị ọrụ",
+      "bullet4": "Na-adabere na nchọpụta akpaghị aka nke nwere ike ọ gaghị ejide ọnọdụ niile"
+    },
+    "section7": {
+      "title": "7. Data na Nzuzo",
+      "intro": "A na-ejikwa nchegbu nchekwa na nzuzo siri ike. A na-ekekọrịta ozi naanị:",
+      "bullet1": "Na ọgụgụ isi onye ọrụ ejikọrọ",
+      "bullet2": "Na ọrụ mberede ma ọ bụrụ na ihe egwu dị nso na ndụ (dịka iwu chọrọ)",
+      "bullet3": "Dịka mmanye iwu ma ọ bụ ọchịchị chọrọ"
+    },
+    "section8": {
+      "title": "8. Ụmụaka na Ndị Na-eto Eto",
+      "body": "Theralink abụghị maka ndị ọrụ erubeghị afọ 18. Ọ bụrụ na anyị mara na onye ọrụ erubeghị afọ 18, a ga-akwụsị akaụntụ ha nwa oge ma were nzọụkwu ziri ezi dabere n'iwu nchekwa dabara na mba onye ọrụ ahụ."
+    },
+    "section9": {
+      "title": "9. United Kingdom",
+      "body": "Ngalaba a na-emetụta ndị ọrụ na ndị ọgụgụ isi na United Kingdom. Ebe ọ bụla ọzọ, ngalaba izugbe n'elu na-adaba ma ọrụ, ndị na-achịkwa, na iwu mba onwe gị na-anọchi anya ha.",
+      "bullet1": "Ọrụ mberede: 999. Enyemaka dọkịta NHS na-abụghị mberede: 111.",
+      "bullet2": "Samaritans: kpọọ 116 123, n'efu, awa 24 kwa ụbọchị.",
+      "bullet3": "Shout: zipu text SHOUT na 85258 maka nkwado text n'efu, awa 24.",
+      "bullet4": "A na-atụ anya ndị ọgụgụ isi UK ịgbaso mkpa nchekwa nke ụlọ ọrụ ọkachamara ha, dịka BACP, UKCP ma ọ bụ BPS.",
+      "bullet5": "Iwu nchekwa UK, gụnyere Children Act 1989 na 2004 na Care Act 2014, na-emetụta nchegbu ewelitere banyere ndị ọrụ na UK.",
+      "bullet6": "Enwere ike iwelite nchegbu nchekwa data na UK na Information Commissioner's Office (ICO).",
+      "outsideUk": "Ọ bụrụ na ị nọ n'èzí UK, jiri onye nhọrọ mba n'elu iji hụ ahịrị mberede dabara ebe ị nọ."
+    },
+    "section10": {
+      "title": "10. Nleba Anya",
+      "body": "A na-enyocha amụma a kwa afọ ma melite ya dịka achọrọ iji gosipụta mgbanwe iwu, ikike platform, ma ọ bụ nduzi omume kachasị mma si n'aka ndị ọchịchị na ụlọ ọrụ ọkachamara metụtara ya."
+    },
+    "section11": {
+      "title": "11. Kọntaktị",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Ebe: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Amụma Nchekwa",
+      "effectiveDateLine": "Ụbọchị Ọ Malitere: {{date}}",
+      "section1Title": "1. Ebumnuche",
+      "section1Body": "Amụma a na-akọwa ụzọ Theralink si echekwa ndị ọrụ nwere ike ịnọ n'ihe egwu mmerụ. Theralink bụ akụrụngwa nkwado haziri. ọ bụghị ọrụ mberede. mana anyị na-ewere ọrụ nlekọta anyị ya oke ihe.",
+      "section2Title": "2. Ókè",
+      "section2Body": "Amụma a na-emetụta ndị ọrụ niile, ndị ọgụgụ isi, ndị nchịkwa, na ndị ọrụ niile na-eme mmekọrịta na platform Theralink.",
+      "section3Title": "3. Nchọpụta Mberede Akpaghị Aka",
+      "section3Intro": "Theralink na-etinye nleba anya akpaghị aka iji chọpụta ngosi mberede:",
+      "section3Bullet1": "• Okwu na ahịrịokwu metụtara imerụ onwe ahụ́ ma ọ bụ echiche igbu onwe n'ime ntinye aka na ihe ndekọ akwụkwọ",
+      "section3Bullet2": "• Akara mmụọ dị ala na-anọgide (mmụọ ≤ 2 ruo ụbọchị 3+ n'usoro)",
+      "section3Bullet3": "• Akara mmetụta metụtara mberede doro anya ahọrọrọ n'oge ntinye aka",
+      "section3WhenDetected": "Mgbe achọpụtara ya, platform na-eme ozugbo:",
+      "section3DetectedBullet1": "• Na-egosi akụrụngwa mberede maka mba onye ọrụ họọrọ, ma ọ bụ ndepụta ahịrị enyemaka mba ụwa",
+      "section3DetectedBullet2": "• Na-ebuli ọkọlọtọ ihe egwu nke ọgụgụ isi ejikọrọ ga-ahụ (mgbalị kacha mma, ọ bụghị nleba anya n'oge)",
+      "section3DetectedBullet3": "• Na-enye ohere ịnweta akụrụngwa idozi onwe Emergency Calm",
+      "section4Title": "4. Ọrụ Ọgụgụ Isi",
+      "section4Intro": "Ndị ọgụgụ isi na-eji Theralink na-anọgide na ọrụ dọkịta zuru oke maka ndị ahịa ha. Kpọmkwem:",
+      "section4Bullet1": "• Nyochaa ọkọlọtọ ihe egwu ozugbo mgbe amaara ha",
+      "section4Bullet2": "• Debe usoro nchekwa nke ha dabere n'ụlọ ọrụ ọkachamara na onye na-achịkwa ha ebe ha na-arụ ọrụ",
+      "section4Bullet3": "• Bulie nchegbu site n'usoro nchịkwa dọkịta nke ha",
+      "section4Bullet4": "• Dekọọ omume nchekwa n'ime ndekọ ọkachamara nke ha",
+      "section5Title": "5. Ọrụ Onye Nchịkwa",
+      "section5Intro": "Ndị nchịkwa Circle Ndị Ibe aghaghị:",
+      "section5Bullet1": "• Mezuo ọzụzụ nghọta nchekwa tupu ịchịkwa",
+      "section5Bullet2": "• Tinye aka ma ọ bụrụ na onye sonyere kpughere ihe egwu mmerụ n'oge nnọkọ",
+      "section5Bullet3": "• Duzie ndị sonyeere gaa n'akụrụngwa mberede ma kọọ ihe mere site na ndekọ nchịkwa",
+      "section5Bullet4": "• Ghara ịnwa inye ọgwụgwọ ma ọ bụ ndụmọdụ dọkịta n'ime circles",
+      "section6Title": "6. Oke Platform",
+      "section6Intro": "Theralink abụghị ọrụ mberede. Platform:",
+      "section6Bullet1": "• Enweghị ike ikwe nkwa nleba anya n'oge nke ọdịnaya onye ọrụ niile",
+      "section6Bullet2": "• Anaghị adochi mkpebi dọkịta ọkachamara",
+      "section6Bullet3": "• Enweghị ike ikwunye ọrụ mberede n'aha ndị ọrụ",
+      "section6Bullet4": "• Na-adabere na nchọpụta akpaghị aka nke nwere ike ọ gaghị ejide ọnọdụ niile",
+      "section7Title": "7. Data na Nzuzo",
+      "section7Intro": "A na-ejikwa nchegbu nchekwa na nzuzo siri ike. A na-ekekọrịta ozi naanị:",
+      "section7Bullet1": "• Na ọgụgụ isi onye ọrụ ejikọrọ",
+      "section7Bullet2": "• Na ọrụ mberede ma ọ bụrụ na ihe egwu dị nso na ndụ (dịka iwu chọrọ)",
+      "section7Bullet3": "• Dịka mmanye iwu ma ọ bụ ọchịchị chọrọ",
+      "section8Title": "8. Ụmụaka na Ndị Na-eto Eto",
+      "section8Body": "Theralink abụghị maka ndị ọrụ erubeghị afọ 18. Ọ bụrụ na anyị mara na onye ọrụ erubeghị afọ 18, a ga-akwụsị akaụntụ ha nwa oge ma were nzọụkwu ziri ezi dabere n'iwu nchekwa dabara na mba onye ọrụ ahụ.",
+      "section9Title": "9. United Kingdom",
+      "section9Intro": "Ngalaba a na-emetụta ndị ọrụ na ndị ọgụgụ isi na United Kingdom. Ebe ọ bụla ọzọ, ngalaba izugbe n'elu na-adaba ma ọrụ, ndị na-achịkwa, na iwu mba onwe gị na-anọchi anya ha.",
+      "section9Bullet1": "• Ọrụ mberede: 999. Enyemaka dọkịta NHS na-abụghị mberede: 111.",
+      "section9Bullet2": "• Samaritans: kpọọ 116 123, n'efu, awa 24 kwa ụbọchị.",
+      "section9Bullet3": "• Shout: zipu text SHOUT na 85258 maka nkwado text n'efu, awa 24.",
+      "section9Bullet4": "• A na-atụ anya ndị ọgụgụ isi UK ịgbaso mkpa nchekwa nke ụlọ ọrụ ọkachamara ha, dịka BACP, UKCP ma ọ bụ BPS.",
+      "section9Bullet5": "• Iwu nchekwa UK, gụnyere Children Act 1989 na 2004 na Care Act 2014, na-emetụta nchegbu ewelitere banyere ndị ọrụ na UK.",
+      "section9Bullet6": "• Enwere ike iwelite nchegbu nchekwa data na UK na Information Commissioner's Office (ICO).",
+      "section10Title": "10. Nleba Anya",
+      "section10Body": "A na-enyocha amụma a kwa afọ ma melite ya dịka achọrọ iji gosipụta mgbanwe iwu, ikike platform, ma ọ bụ nduzi omume kachasị mma si n'aka ndị ọchịchị na ụlọ ọrụ ọkachamara metụtara ya.",
+      "section11Title": "11. Kọntaktị",
+      "section11Line1": "Nchegbu nchekwa: info@theralinkapp.me",
+      "section11Line2": "Ebe: United Kingdom",
+      "footerLine": "Theralink. Amụma Nchekwa. Peeji {{page}} nke {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Nkwuputa Ziri Ezi",
+    "pageDescription": "Otu esi akọ adịghị ike nchekwa na Theralink, ihe ị ga-atụ anya ya, na iwu nnwale ebe nchekwa anyị.",
+    "backToTrust": "Laghachi na Ntụkwasị Obi & Nchekwa",
+    "title": "Nkwuputa Ziri Ezi",
+    "lastReviewed": "Enyochara ikpeazụ: {{date}}",
+    "section1": {
+      "title": "Otu esi akọ ya",
+      "body": "Ziga email <1>info@theralinkapp.me</1> nwere nkọwa nke adịghị ike nchekwa ọ bụla ị chọtara. Tinye URL ma ọ bụ ngalaba metụtara ya, nzọụkwụ e ji emegharị ya, na mmetụta ị kwenyere na o nwere. Onyonyo ihuenyo ma ọ bụ ndekọ nkenke na-enyere aka."
+    },
+    "section2": {
+      "title": "Ihe ị ga-atụ anya ya",
+      "bullet1": "Anyị na-anabata akụkọ ọ bụla n'ime awa 72.",
+      "bullet2": "Anyị na-enyocha ya n'ezi obi ma na-eme ka ị mara ọganihu ka anyị na-arụ ọrụ na ngwọta.",
+      "bullet3": "Anyị ga-eme ka aha gị pụta ọha ma ọ bụrụ na ị chọrọ, ozugbo edozie nsogbu ahụ."
+    },
+    "section3": {
+      "title": "Iwu Nnwale",
+      "body": "Theralink nwere data ahụike uche dị nro, ya mere biko emeghị nnwale nwere ike imebi ọrụ maka ndị ọrụ n'ezie. Nke ahụ pụtara enweghị nnyocha akpaghị aka nke ngalaba nkwenye, enweghị nnwale mkpochapụ ọrụ, enweghị nrụgide mmekọrịta mmadụ na ndị ọrụ ma ọ bụ ndị ọgụgụ isi, na enweghị ohere ịnweta, mgbanwe, ma ọ bụ idebe data onye ọzọ. Jiri akaụntụ nnwale nke gị mgbe ọ bụla o kwere omume."
+    },
+    "section4": {
+      "title": "Amụma Igwe Nwere Ike Ịgụ",
+      "body": "A na-ebipụta otu ozi kọntaktị na faịlụ nchekwa igwe nwere ike ịgụ anyị na <1>/.well-known/security.txt</1>. Usoro anyị zuru oke maka ijigide ihe mere dị na <2>Amụma Nzaghachi Ihe Mere</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Budata PDF",
+    "title": "Amụma Ojiji Nabatara",
+    "effectiveDate": "Ụbọchị Ọ Malitere: {{date}}",
+    "section1": {
+      "title": "1. Ebumnuche",
+      "body": "Amụma Ojiji Nabatara a (\"AUP\") na-akọwa usoro na olileanya maka ndị ọrụ platform Theralink niile. Ọ dị iji debe gburugburu dị nchekwa, na-akwado, na ọkachamara maka onye ọ bụla."
+    },
+    "section2": {
+      "title": "2. Ókè",
+      "body": "Amụma a na-emetụta ndị ọrụ niile gụnyere ndị mmadụ, ndị ọgụgụ isi, ndị nchịkwa, na ndị nchịkwa otu."
+    },
+    "section3": {
+      "title": "3. Ojiji Nabatara",
+      "intro": "Ị nwere ike iji Theralink:",
+      "bullet1": "Mezuo ntinye aka, echiche, na ihe ndekọ akwụkwọ maka nhazi mmetụta uche onwe gị",
+      "bullet2": "Sonye na Circles Nkwado Ndị Ibe n'ụzọ nsọpụrụ",
+      "bullet3": "Jiri ụzọ nduzi na akụrụngwa ọbá akwụkwọ nka maka ọganihu onwe gị",
+      "bullet4": "Kwukọrịta na ọgụgụ isi gị site na platform",
+      "bullet5": "Jikwaa ọrụ ọgwụgwọ gị (ndị ọgụgụ isi)"
+    },
+    "section4": {
+      "title": "4. Omume Amachibidoro",
+      "intro": "Ị ekwesịghị:",
+      "bullet1": "Iji platform iji mee mkpagbu, mkpagbu, iyi egwu, ma ọ bụ ịtụ ndị ọrụ ndị ọzọ egwu",
+      "bullet2": "Ikekọrịta ozi onwe onye ọrụ ọzọ na-enweghị nkwenye",
+      "bullet3": "Ibipụta ọdịnaya na-akwado imerụ onwe ahụ́, ime ihe ike, ma ọ bụ omume na-adịghị n'ókè iwu",
+      "bullet4": "Inye njirimara gị ma ọ bụ akwụkwọ ikike ọkachamara gị n'ụzọ ezighị ezi",
+      "bullet5": "Iji platform maka mkpọsa ahịa na-ejikọghị ya na ọrụ ọgwụgwọ",
+      "bullet6": "Ịnwa ịnweta data ndị ọrụ ndị ọzọ ma ọ bụ gbanarị usoro nchekwa",
+      "bullet7": "Iji ihe odide akpaghị aka, bot, ma ọ bụ scraper na platform",
+      "bullet8": "Ibulite faịlụ ma ọ bụ koodu ọjọọ",
+      "bullet9": "Iji njirimara AI mepụta ọdịnaya na-emerụ ahụ́, na-eduhie, ma ọ bụ dị ize ndụ dọkịta"
+    },
+    "section5": {
+      "title": "5. Omume Circle Ndị Ibe",
+      "intro": "N'ime Circles Nkwado Ndị Ibe, iwu ndị ọzọ na-adaba:",
+      "bullet1": "Sọpụrụ nzuzo. ekekọrịtaghị ihe ndị ọzọ kpughere n'èzí circle",
+      "bullet2": "Enyeghị ndụmọdụ dọkịta ma ọ bụrụ na ị bụghị ọkachamara enyere ikike",
+      "bullet3": "Gbaso ntụziaka onye nchịkwa",
+      "bullet4": "Jiri okwu \"Abụ m\" ma zere okwu na-akpata esemokwu"
+    },
+    "section6": {
+      "title": "6. Ụkpụrụ Ọdịnaya",
+      "intro": "Ọdịnaya ọ bụla ị mepụtara ekwesịghị inwe:",
+      "bullet1": "Okwu ịkpọasị ma ọ bụ ọdịnaya ịkpa oke",
+      "bullet2": "Ọdịnaya mmekọrịta mmadụ na ibe ya doro anya",
+      "bullet3": "Ọdịnaya na-emebi ikike ihe ọmụmụ",
+      "bullet4": "Spam ma ọ bụ ọdịnaya na-asachapụ uche na-emegharị"
+    },
+    "section7": {
+      "title": "7. Imanye",
+      "intro": "Imebi amụma a nwere ike ibute:",
+      "bullet1": "Ịdọ aka ná ntị doro anya",
+      "bullet2": "Nkwụsị nwa oge nke njirimara akaụntụ",
+      "bullet3": "Iwepụ na Circles Nkwado Ndị Ibe",
+      "bullet4": "Nkwụsị akaụntụ kpamkpam",
+      "bullet5": "Ịkọ ndị ọchịchị metụtara ya ebe iwu chọrọ",
+      "closing": "Theralink na-eji <1>usoro ntụnye atọ</1> maka mmebi na-adịghị oke njọ. Mmebi dị ike (dịka, iyi ihe ike egwu, aghụghọ akwụkwọ ikike) nwere ike ibute nkwụsị ozugbo."
+    },
+    "section8": {
+      "title": "8. Ịkọ Mmebi",
+      "body": "Ọ bụrụ na ị hụrụ mmebi, kọọ ya na <1>info@theralinkapp.me</1> ma ọ bụ site na sistemu ịkọ nchịkwa n'ime ngwa. A na-enyocha akụkọ niile na nzuzo."
+    },
+    "section9": {
+      "title": "9. Mgbanwe na Amụma A",
+      "body": "Anyị nwere ike imelite AUP a mgbe ụfọdụ. A ga-ekwupụta mgbanwe dị mkpa site na platform. Ojiji ya na-aga n'ihu pụtara ị nabatara amụma emelitere."
+    },
+    "section10": {
+      "title": "10. Kọntaktị",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Ebe: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Amụma Ojiji Nabatara",
+      "effectiveDateLine": "Ụbọchị Ọ Malitere: {{date}}",
+      "section1Title": "1. Ebumnuche",
+      "section1Body": "Amụma Ojiji Nabatara a (\"AUP\") na-akọwa usoro na olileanya maka ndị ọrụ platform Theralink niile. Ọ dị iji debe gburugburu dị nchekwa, na-akwado, na ọkachamara maka onye ọ bụla.",
+      "section2Title": "2. Ókè",
+      "section2Body": "Amụma a na-emetụta ndị ọrụ niile gụnyere ndị mmadụ, ndị ọgụgụ isi, ndị nchịkwa, na ndị nchịkwa otu.",
+      "section3Title": "3. Ojiji Nabatara",
+      "section3Intro": "Ị nwere ike iji Theralink:",
+      "section3Bullet1": "• Mezuo ntinye aka, echiche, na ihe ndekọ akwụkwọ maka nhazi mmetụta uche onwe gị",
+      "section3Bullet2": "• Sonye na Circles Nkwado Ndị Ibe n'ụzọ nsọpụrụ",
+      "section3Bullet3": "• Jiri ụzọ nduzi na akụrụngwa ọbá akwụkwọ nka maka ọganihu onwe gị",
+      "section3Bullet4": "• Kwukọrịta na ọgụgụ isi gị site na platform",
+      "section3Bullet5": "• Jikwaa ọrụ ọgwụgwọ gị (ndị ọgụgụ isi)",
+      "section4Title": "4. Omume Amachibidoro",
+      "section4Intro": "Ị ekwesịghị:",
+      "section4Bullet1": "• Iji platform iji mee mkpagbu, mkpagbu, iyi egwu, ma ọ bụ ịtụ ndị ọrụ ndị ọzọ egwu",
+      "section4Bullet2": "• Ikekọrịta ozi onwe onye ọrụ ọzọ na-enweghị nkwenye",
+      "section4Bullet3": "• Ibipụta ọdịnaya na-akwado imerụ onwe ahụ́, ime ihe ike, ma ọ bụ omume na-adịghị n'ókè iwu",
+      "section4Bullet4": "• Inye njirimara gị ma ọ bụ akwụkwọ ikike ọkachamara gị n'ụzọ ezighị ezi",
+      "section4Bullet5": "• Iji platform maka mkpọsa ahịa na-ejikọghị ya na ọrụ ọgwụgwọ",
+      "section4Bullet6": "• Ịnwa ịnweta data ndị ọrụ ndị ọzọ ma ọ bụ gbanarị usoro nchekwa",
+      "section4Bullet7": "• Iji ihe odide akpaghị aka, bot, ma ọ bụ scraper na platform",
+      "section4Bullet8": "• Ibulite faịlụ ma ọ bụ koodu ọjọọ",
+      "section4Bullet9": "• Iji njirimara AI mepụta ọdịnaya na-emerụ ahụ́, na-eduhie, ma ọ bụ dị ize ndụ dọkịta",
+      "section5Title": "5. Omume Circle Ndị Ibe",
+      "section5Intro": "N'ime Circles Nkwado Ndị Ibe, iwu ndị ọzọ na-adaba:",
+      "section5Bullet1": "• Sọpụrụ nzuzo. ekekọrịtaghị ihe ndị ọzọ kpughere n'èzí circle",
+      "section5Bullet2": "• Enyeghị ndụmọdụ dọkịta ma ọ bụrụ na ị bụghị ọkachamara enyere ikike",
+      "section5Bullet3": "• Gbaso ntụziaka onye nchịkwa",
+      "section5Bullet4": "• Jiri okwu \"Abụ m\" ma zere okwu na-akpata esemokwu",
+      "section6Title": "6. Ụkpụrụ Ọdịnaya",
+      "section6Intro": "Ọdịnaya ọ bụla ị mepụtara (ihe ndekọ akwụkwọ, echiche, ozi circle) ekwesịghị inwe:",
+      "section6Bullet1": "• Okwu ịkpọasị ma ọ bụ ọdịnaya ịkpa oke",
+      "section6Bullet2": "• Ọdịnaya mmekọrịta mmadụ na ibe ya doro anya",
+      "section6Bullet3": "• Ọdịnaya na-emebi ikike ihe ọmụmụ",
+      "section6Bullet4": "• Spam ma ọ bụ ọdịnaya na-asachapụ uche na-emegharị",
+      "section7Title": "7. Imanye",
+      "section7Intro": "Imebi amụma a nwere ike ibute:",
+      "section7Bullet1": "• Ịdọ aka ná ntị doro anya",
+      "section7Bullet2": "• Nkwụsị nwa oge nke njirimara akaụntụ",
+      "section7Bullet3": "• Iwepụ na Circles Nkwado Ndị Ibe",
+      "section7Bullet4": "• Nkwụsị akaụntụ kpamkpam",
+      "section7Bullet5": "• Ịkọ ndị ọchịchị metụtara ya ebe iwu chọrọ",
+      "section7Closing": "Theralink na-eji usoro ntụnye atọ maka mmebi na-adịghị oke njọ. Mmebi dị ike (dịka, iyi ihe ike egwu, aghụghọ akwụkwọ ikike) nwere ike ibute nkwụsị ozugbo.",
+      "section8Title": "8. Ịkọ Mmebi",
+      "section8Body": "Ọ bụrụ na ị hụrụ mmebi nke amụma a, kọọ ya na info@theralinkapp.me ma ọ bụ site na sistemu ịkọ nchịkwa n'ime ngwa. A na-enyocha akụkọ niile na nzuzo.",
+      "section9Title": "9. Mgbanwe na Amụma A",
+      "section9Body": "Anyị nwere ike imelite AUP a mgbe ụfọdụ. A ga-ekwupụta mgbanwe dị mkpa site na platform. Ojiji ya na-aga n'ihu pụtara ị nabatara amụma emelitere.",
+      "section10Title": "10. Kọntaktị",
+      "section10Line1": "Email: info@theralinkapp.me",
+      "section10Line2": "Ebe: United Kingdom",
+      "footerLine": "Theralink. Amụma Ojiji Nabatara. Peeji {{page}} nke {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Budata PDF",
+    "title": "Nkwekọrịta Nhazi Data",
+    "effectiveDate": "Ụbọchị Ọ Malitere: {{date}}",
+    "section1": {
+      "title": "1. Ndị Metụtara",
+      "intro": "Nkwekọrịta Nhazi Data a (\"DPA\") dabara n'etiti:",
+      "bullet1": "<1>Ọgụgụ Isi</1> (\"Onye Nchịkwa Data\"). ọkachamara edebanyere aha na-eji Theralink jikwaa mmekọrịta onye ahịa.",
+      "bullet2": "<1>Theralink</1> (\"Onye Nhazi Data\"). platform a na-arụ ya na United Kingdom nke na-ahazi data onwe onye n'aha Onye Nchịkwa."
+    },
+    "section2": {
+      "title": "2. Nkọwa",
+      "body": "\"Data Onwe Onye\", \"Nhazi\", \"Onye Metụtara Data\", \"Onye Nhazi Nta\", na \"Ọchịchị Nlekọta\" nwere ihe ha pụtara dịka <1>UK GDPR</1> na <3>Iwu Nchekwa Data 2018</3> si kọwaa ha."
+    },
+    "section3": {
+      "title": "3. Ókè na Ebumnuche",
+      "body1": "Theralink na-ahazi data onwe onye naanị maka inye ọnụ ụzọ ọgụgụ isi, gụnyere: njikwa mmekọrịta onye ahịa, ndetu nnọkọ, nhazi oge, nsochi nsonaazụ, na nkwado nnọkọ AI na-enyere aka.",
+      "body2": "<1>Ndị metụtara data:</1> Ndị ahịa nke ọgụgụ isi debanyere aha na platform Theralink.",
+      "body3": "<1>Ụdị data:</1> Aha, email, data ntinye aka mmụọ, ihe ndekọ akwụkwọ, ndetu nnọkọ, akara nyocha, na nkwukọrịta ọgụgụ isi na onye ahịa."
+    },
+    "section4": {
+      "title": "4. Ọrụ Onye Nhazi",
+      "intro": "Theralink ga-:",
+      "bullet1": "Hazie data onwe onye naanị dabere na ntụziaka edere ede si n'aka Onye Nchịkwa.",
+      "bullet2": "Hụ na ndị enyere ikike ịhazi data onwe onye ka ha gbara ndu nzuzo.",
+      "bullet3Intro": "Tinye usoro teknụzụ na nhazi ziri ezi dabere na Article 32 UK GDPR:",
+      "bullet3Sub1": "Enkrypshọn AES-256 n'oge echekwara ya na TLS 1.3 n'oge mbufe",
+      "bullet3Sub2": "Nchekwa Ahịrị Siri Ike na-ahụ na data onye ọgụgụ isi na onye ahịa ekewapụrụ onwe ha",
+      "bullet3Sub3": "Nyocha nchekwa mgbe niile na nyocha ohere ịnweta",
+      "bullet4": "Ejikọghị onye nhazi ọzọ n'enweghị ikike edere ede mbụ.",
+      "bullet5": "Inyere Onye Nchịkwa aka ịza arịrịọ onye metụtara data (ohere ịnweta, idozi, ihichapụ, ibufe).",
+      "bullet6": "Hichapụ ma ọ bụ weghachi data onwe onye niile mgbe nkwekọrịta kwụsịrị, ma ọ bụrụ na iwu achọghị idebe ya.",
+      "bullet7": "Inye ozi niile achọrọ igosipụta nrubeama na ikwe ohere nyocha."
+    },
+    "section5": {
+      "title": "5. Ndị Nhazi Nta",
+      "intro": "Theralink na-eji ụdị ndị nhazi nta ndị a:",
+      "bullet1": "Akụrụngwa nchekwa igwe ojii (ebe echekwara data na njikwa)",
+      "bullet2": "Ọrụ nkwenye (nkwenye njirimara)",
+      "bullet3": "Ndị na-enye ụdịdị AI (nkwado nnọkọ. onye na-enye ya anaghị edebe data)",
+      "notice": "A ga-ama Onye Nchịkwa mgbanwe ọ bụla na ndị nhazi nta na <1>ọkwa ụbọchị 30</1>."
+    },
+    "section6": {
+      "title": "6. Ọkwa Mmebi Data",
+      "intro": "Theralink ga-ama Onye Nchịkwa <1>n'enweghị oge egbu oge</1> (na n'ime awa 72) mgbe ọ matara mmebi data onwe onye, na-enye:",
+      "bullet1": "Ụdị mmebi ahụ gụnyere ngalaba na ọnụ ọgụgụ ihe atụ nke ndị metụtara",
+      "bullet2": "Nkọwa kọntaktị nke onye nlekọta nchekwa data",
+      "bullet3": "Nsonaazụ eleghị anya nke mmebi ahụ",
+      "bullet4": "Usoro e were ma ọ bụ a tụrụ aro iji dozie mmebi ahụ"
+    },
+    "section7": {
+      "title": "7. Mbufe Mba Ụwa",
+      "body": "Ebe a na-ebufe data onwe onye gaa n'èzí UK, Theralink na-ahụ na nchekwa ziri ezi dị, gụnyere Nkwekọrịta Mbufe Data Mba Ụwa UK ma ọ bụ Ndebiri Nkwekọrịta Ọnụ Ahịa dịka ọ dabara."
+    },
+    "section8": {
+      "title": "8. Idebe Data",
+      "body": "A na-edebe data onwe onye ruo mgbe akaụntụ ọgụgụ isi na-arụ ọrụ. Mgbe akaụntụ mechiri ma ọ bụ onye ahịa kewapụrụ onwe ya, a na-ehichapụ data n'ime <1>ụbọchị 90</1> belụsọ na mmanye iwu chọrọ ka a debe ya."
+    },
+    "section9": {
+      "title": "9. Iwu Na-achịkwa",
+      "body": "Iwu England na Wales na-achịkwa DPA a. Esemokwu ọ bụla ga-adaba n'okpuru ikike naanị nke ụlọikpe England na Wales."
+    },
+    "section10": {
+      "title": "10. Kọntaktị",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Ebe: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Nkwekọrịta Nhazi Data. NZUZO",
+      "effectiveDateLine": "Ụbọchị Ọ Malitere: {{date}}",
+      "section1Title": "1. Ndị Metụtara",
+      "section1Intro": "Nkwekọrịta Nhazi Data a (\"DPA\") dabara n'etiti:",
+      "section1Bullet1": "• Ọgụgụ Isi (\"Onye Nchịkwa Data\"). ọkachamara edebanyere aha na-eji Theralink jikwaa mmekọrịta onye ahịa.",
+      "section1Bullet2": "• Theralink (\"Onye Nhazi Data\"). platform a na-arụ ya na United Kingdom nke na-ahazi data onwe onye n'aha Onye Nchịkwa.",
+      "section2Title": "2. Nkọwa",
+      "section2Body": "\"Data Onwe Onye\", \"Nhazi\", \"Onye Metụtara Data\", \"Onye Nhazi Nta\", na \"Ọchịchị Nlekọta\" nwere ihe ha pụtara dịka UK GDPR na Iwu Nchekwa Data 2018 si kọwaa ha.",
+      "section3Title": "3. Ókè na Ebumnuche",
+      "section3Body1": "Theralink na-ahazi data onwe onye naanị maka inye ọnụ ụzọ ọgụgụ isi, gụnyere: njikwa mmekọrịta onye ahịa, ndetu nnọkọ, nhazi oge, nsochi nsonaazụ, na nkwado nnọkọ AI na-enyere aka.",
+      "section3Body2": "Ndị metụtara data gụnyere: ndị ahịa nke ọgụgụ isi debanyere aha na platform Theralink.",
+      "section3Body3": "Ụdị data ahazi: aha, email, data ntinye aka mmụọ, ihe ndekọ akwụkwọ, ndetu nnọkọ, akara nyocha, na nkwukọrịta ọgụgụ isi na onye ahịa.",
+      "section4Title": "4. Ọrụ Onye Nhazi",
+      "section4Intro": "Theralink ga-:",
+      "section4A": "a) Hazie data onwe onye naanị dabere na ntụziaka edere ede si n'aka Onye Nchịkwa, gụnyere mbufe gaa mba ndị ọzọ.",
+      "section4B": "b) Hụ na ndị enyere ikike ịhazi data onwe onye ka ha gbara ndu nzuzo.",
+      "section4C": "c) Tinye usoro teknụzụ na nhazi ziri ezi dabere na Article 32 UK GDPR, gụnyere:",
+      "section4CBullet1": "   • Enkrypshọn AES-256 n'oge echekwara ya na TLS 1.3 n'oge mbufe",
+      "section4CBullet2": "   • Nchekwa Ahịrị Siri Ike na-ahụ na data onye ọgụgụ isi na onye ahịa ekewapụrụ onwe ha",
+      "section4CBullet3": "   • Nyocha nchekwa mgbe niile na nyocha ohere ịnweta",
+      "section4D": "d) Ejikọghị onye nhazi ọzọ n'enweghị ikike edere ede mbụ nke Onye Nchịkwa.",
+      "section4E": "e) Inyere Onye Nchịkwa aka ịza arịrịọ onye metụtara data (ohere ịnweta, idozi, ihichapụ, ibufe).",
+      "section4F": "f) Hichapụ ma ọ bụ weghachi data onwe onye niile mgbe nkwekọrịta kwụsịrị, ma ọ bụrụ na iwu achọghị idebe ya.",
+      "section4G": "g) Inye ozi niile achọrọ igosipụta nrubeama na ikwe ohere nyocha.",
+      "section5Title": "5. Ndị Nhazi Nta",
+      "section5Intro": "Theralink na-eji ụdị ndị nhazi nta ndị a:",
+      "section5Bullet1": "• Akụrụngwa nchekwa igwe ojii (ebe echekwara data na njikwa)",
+      "section5Bullet2": "• Ọrụ nkwenye (nkwenye njirimara)",
+      "section5Bullet3": "• Ndị na-enye ụdịdị AI (nkwado nnọkọ. onye na-enye ya anaghị edebe data)",
+      "section5Notice": "A ga-ama Onye Nchịkwa mgbanwe ọ bụla na ndị nhazi nta na ọkwa ụbọchị 30.",
+      "section6Title": "6. Ọkwa Mmebi Data",
+      "section6Intro": "Theralink ga-ama Onye Nchịkwa n'enweghị oge egbu oge (na n'ihe ọ bụla n'ime awa 72) mgbe ọ matara mmebi data onwe onye, na-enye:",
+      "section6Bullet1": "• Ụdị mmebi ahụ gụnyere ngalaba na ọnụ ọgụgụ ihe atụ nke ndị metụtara",
+      "section6Bullet2": "• Aha na nkọwa kọntaktị nke onye nlekọta nchekwa data",
+      "section6Bullet3": "• Nsonaazụ eleghị anya nke mmebi ahụ",
+      "section6Bullet4": "• Usoro e were ma ọ bụ a tụrụ aro iji dozie mmebi ahụ",
+      "section7Title": "7. Mbufe Mba Ụwa",
+      "section7Body": "Ebe a na-ebufe data onwe onye gaa n'èzí UK, Theralink na-ahụ na nchekwa ziri ezi dị, gụnyere Nkwekọrịta Mbufe Data Mba Ụwa UK ma ọ bụ Ndebiri Nkwekọrịta Ọnụ Ahịa dịka ọ dabara.",
+      "section8Title": "8. Idebe Data",
+      "section8Body": "A na-edebe data onwe onye ruo mgbe akaụntụ ọgụgụ isi na-arụ ọrụ. Mgbe akaụntụ mechiri ma ọ bụ onye ahịa kewapụrụ onwe ya, a na-ehichapụ data n'ime ụbọchị 90 belụsọ na mmanye iwu chọrọ ka a debe ya.",
+      "section9Title": "9. Iwu Na-achịkwa",
+      "section9Body": "Iwu England na Wales na-achịkwa DPA a. Esemokwu ọ bụla ga-adaba n'okpuru ikike naanị nke ụlọikpe England na Wales.",
+      "section10Title": "10. Kọntaktị",
+      "section10Line1": "Ajụjụ Nchekwa Data: info@theralinkapp.me",
+      "section10Line2": "Ebe: United Kingdom",
+      "footerLine": "Theralink. Nkwekọrịta Nhazi Data. Peeji {{page}} nke {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Budata PDF",
+    "title": "Nkwekọrịta Ọgụgụ Isi",
+    "effectiveDate": "Ụbọchị Ọ Malitere: {{date}}",
+    "section1": {
+      "title": "1. Mmalite",
+      "body": "Nkwekọrịta Ọgụgụ Isi a (\"Nkwekọrịta\") na-achịkwa mmekọrịta n'etiti Theralink na ndị ọgụgụ isi (\"gị\", \"Ọgụgụ Isi\") na-eji platform jikwaa mmekọrịta onye ahịa na inye nkwado ọgwụgwọ."
+    },
+    "section2": {
+      "title": "2. Ikike na Akwụkwọ Ikike",
+      "intro": "Site n'idebanye aha dịka Ọgụgụ Isi na Theralink, ị na-akwado na:",
+      "bullet1": "Ị nwere nzere akwadoro na ndụmọdụ, ọgwụgwọ uche, ma ọ bụ ọkachamara uche dọkịta",
+      "bullet2": "Ị bụ onye otu nke ụlọ ọrụ ọkachamara metụtara ya (dịka, BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Ị na-edebe mkpuchi nchekwa omume ọjọọ ọkachamara",
+      "bullet4": "Ị na-agbaso usoro omume ziri ezi nke ụlọ ọrụ ọkachamara gị",
+      "bullet5": "Iwu kwere ka ị rụọ ọrụ na mpaghara ikike gị",
+      "closing": "Theralink na-edebe ikike ịrịọ ihe akaebe akwụkwọ ikike ma kwụsị akaụntụ nwa oge ka a na-eche nkwenye."
+    },
+    "section3": {
+      "title": "3. Omume Ọkachamara",
+      "intro": "Ị kwenyere:",
+      "bullet1": "Idebe oke ọkachamara ziri ezi na ndị ahịa mgbe niile",
+      "bullet2": "Inye ọrụ n'ime ókè ikike gị",
+      "bullet3": "Ịza ọkọlọtọ ihe egwu na nchegbu nchekwa ozugbo",
+      "bullet4": "Idebe nzuzo dabere n'usoro ọkachamara gị na UK GDPR",
+      "bullet5": "Ịghara iji Theralink akpọ ndị ahịa ọnụ maka ọrụ dị n'èzí platform na-emebi usoro ndị a",
+      "bullet6": "Idebe Amụma Nchekwa na Amụma Ojiji Nabatara Theralink"
+    },
+    "section4": {
+      "title": "4. Ọrụ Data",
+      "intro": "Dịka Onye Nchịkwa Data maka data onye ahịa gị (dabere na <1>Nkwekọrịta Nhazi Data</1>):",
+      "bullet1": "Ị na-ebu ọrụ inweta nkwenye ziri ezi n'aka ndị ahịa",
+      "bullet2": "Ị ga-arịrịrị debe ndekọ nke gị dịka ụlọ ọrụ ọkachamara gị chọrọ",
+      "bullet3": "Ị ekwesịghị iwepụta ma ọ bụ chekwaa data onye ahịa n'ebe echekwaghị",
+      "bullet4": "Ị ga-arịrịrị mara Theralink ma ọ bụrụ na ị mara mmebi data na-emetụta ndị ahịa gị"
+    },
+    "section5": {
+      "title": "5. Ọrụ Dọkịta",
+      "intro": "Theralink bụ akụrụngwa njikwa ọrụ na nkwado onye ahịa. <1>Ọrụ dọkịta maka nlekọta onye ahịa dabere kpamkpam n'aka gị.</1> Theralink anaghị:",
+      "bullet1": "Inye nleba anya dọkịta",
+      "bullet2": "Ime mkpebi dọkịta n'aha gị",
+      "bullet3": "Ekwe nkwa izi ezi ọdịnaya nkwado nnọkọ AI mepụtara",
+      "bullet4": "Anabata ibu ọrụ maka nsonaazụ dọkịta"
+    },
+    "section6": {
+      "title": "6. Njirimara AI Na-enyere Aka",
+      "intro": "Theralink na-enye nkwado nnọkọ na nghọta AI na-enyere aka. Ị na-akwado na:",
+      "bullet1": "Nsonaazụ AI bụ naanị aro ma achọrọ inyocha ya na mkpebi ọkachamara",
+      "bullet2": "Ọdịnaya AI mepụtara abụghị ndụmọdụ dọkịta",
+      "bullet3": "Ị na-ebu ọrụ maka mkpebi dọkịta ọ bụla e mere site n'iji ozi AI na-enyere aka"
+    },
+    "section7": {
+      "title": "7. Nchịkwa Circle Ndị Ibe",
+      "intro": "Ọ bụrụ na ị na-achịkwa Circles Nkwado Ndị Ibe, ị kwenyere:",
+      "bullet1": "Imezu ọzụzụ nchekwa achọrọ",
+      "bullet2": "Igbaso ntụziaka nchịkwa Circle",
+      "bullet3": "Ịkọ ihe mere nchekwa site na ndekọ nchịkwa",
+      "bullet4": "Idebe oke ọkachamara n'ime nhazi otu"
+    },
+    "section8": {
+      "title": "8. Ọnụ Ahịa na Ịkwụ Ụgwọ",
+      "body": "Njirimara ọgụgụ isi na Theralink nwere ike ịdabere na ego ndebanye aha ma ọ bụ ụgwọ kwa onye ahịa dịka edepụtara na usoro ọnụ ahịa ugbu a. Theralink na-edebe ikike ịgbanwe ọnụ ahịa na ọkwa ụbọchị 30."
+    },
+    "section9": {
+      "title": "9. Mkwụsị",
+      "intro": "Onye ọ bụla n'ime ndị abụọ ahụ nwere ike ịkwụsị Nkwekọrịta a na ọkwa edere ede ụbọchị 30. Mgbe ọ kwụsịrị:",
+      "bullet1": "A ga-eji usoro doro anya kwụsị mmekọrịta onye ahịa",
+      "bullet2": "A ga-edebe data onye ahịa ruo ụbọchị 90 mgbe ahụ ehichapụ ya (belụsọ na mmanye iwu chọrọ ya ọzọ)",
+      "bullet3": "Ị ga-arịrịrị mara ndị ahịa gị banyere mgbanwe ahụ"
+    },
+    "section10": {
+      "title": "10. Oke Ibu Ọrụ",
+      "intro": "Theralink na-enye platform \"dịka ọ dị\" ma ruo n'oke iwu kwere na-ewepụ ibu ọrụ maka:",
+      "bullet1": "Nsonaazụ dọkịta sitere n'ojiji gị platform",
+      "bullet2": "Mfu data gafere nchekwa teknụzụ ziri ezi",
+      "bullet3": "Omume ma ọ bụ ihe ndị ahịa hapụrụ ime",
+      "bullet4": "Nkwụsị ọrụ ndị ọzọ na-enye"
+    },
+    "section11": {
+      "title": "11. Iwu Na-achịkwa",
+      "body": "Iwu England na Wales na-achịkwa Nkwekọrịta a."
+    },
+    "section12": {
+      "title": "12. Kọntaktị",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Ebe: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Nkwekọrịta Ọgụgụ Isi",
+      "effectiveDateLine": "Ụbọchị Ọ Malitere: {{date}}",
+      "section1Title": "1. Mmalite",
+      "section1Body": "Nkwekọrịta Ọgụgụ Isi a (\"Nkwekọrịta\") na-achịkwa mmekọrịta n'etiti Theralink na ndị ọgụgụ isi (\"gị\", \"Ọgụgụ Isi\") na-eji platform jikwaa mmekọrịta onye ahịa na inye nkwado ọgwụgwọ.",
+      "section2Title": "2. Ikike na Akwụkwọ Ikike",
+      "section2Intro": "Site n'idebanye aha dịka Ọgụgụ Isi na Theralink, ị na-akwado na:",
+      "section2Bullet1": "• Ị nwere nzere akwadoro na ndụmọdụ, ọgwụgwọ uche, ma ọ bụ ọkachamara uche dọkịta",
+      "section2Bullet2": "• Ị bụ onye otu nke ụlọ ọrụ ọkachamara metụtara ya (dịka, BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Ị na-edebe mkpuchi nchekwa omume ọjọọ ọkachamara",
+      "section2Bullet4": "• Ị na-agbaso usoro omume ziri ezi nke ụlọ ọrụ ọkachamara gị",
+      "section2Bullet5": "• Iwu kwere ka ị rụọ ọrụ na mpaghara ikike gị",
+      "section2Closing": "Theralink na-edebe ikike ịrịọ ihe akaebe akwụkwọ ikike ma kwụsị akaụntụ nwa oge ka a na-eche nkwenye.",
+      "section3Title": "3. Omume Ọkachamara",
+      "section3Intro": "Ị kwenyere:",
+      "section3Bullet1": "• Idebe oke ọkachamara ziri ezi na ndị ahịa mgbe niile",
+      "section3Bullet2": "• Inye ọrụ n'ime ókè ikike gị",
+      "section3Bullet3": "• Ịza ọkọlọtọ ihe egwu na nchegbu nchekwa ozugbo",
+      "section3Bullet4": "• Idebe nzuzo dabere n'usoro ọkachamara gị na UK GDPR",
+      "section3Bullet5": "• Ịghara iji Theralink akpọ ndị ahịa ọnụ maka ọrụ dị n'èzí platform na-emebi usoro ndị a",
+      "section3Bullet6": "• Idebe Amụma Nchekwa na Amụma Ojiji Nabatara Theralink",
+      "section4Title": "4. Ọrụ Data",
+      "section4Intro": "Dịka Onye Nchịkwa Data maka data onye ahịa gị (dabere na Nkwekọrịta Nhazi Data):",
+      "section4Bullet1": "• Ị na-ebu ọrụ inweta nkwenye ziri ezi n'aka ndị ahịa",
+      "section4Bullet2": "• Ị ga-arịrịrị debe ndekọ nke gị dịka ụlọ ọrụ ọkachamara gị chọrọ",
+      "section4Bullet3": "• Ị ekwesịghị iwepụta ma ọ bụ chekwaa data onye ahịa n'ebe echekwaghị",
+      "section4Bullet4": "• Ị ga-arịrịrị mara Theralink ma ọ bụrụ na ị mara mmebi data na-emetụta ndị ahịa gị",
+      "section5Title": "5. Ọrụ Dọkịta",
+      "section5Intro": "Theralink bụ akụrụngwa njikwa ọrụ na nkwado onye ahịa. Ọrụ dọkịta maka nlekọta onye ahịa dabere kpamkpam n'aka gị. Theralink anaghị:",
+      "section5Bullet1": "• Inye nleba anya dọkịta",
+      "section5Bullet2": "• Ime mkpebi dọkịta n'aha gị",
+      "section5Bullet3": "• Ekwe nkwa izi ezi ọdịnaya nkwado nnọkọ AI mepụtara",
+      "section5Bullet4": "• Anabata ibu ọrụ maka nsonaazụ dọkịta",
+      "section6Title": "6. Njirimara AI Na-enyere Aka",
+      "section6Intro": "Theralink na-enye nkwado nnọkọ na nghọta AI na-enyere aka. Ị na-akwado na:",
+      "section6Bullet1": "• Nsonaazụ AI bụ naanị aro ma achọrọ inyocha ya na mkpebi ọkachamara",
+      "section6Bullet2": "• Ọdịnaya AI mepụtara abụghị ndụmọdụ dọkịta",
+      "section6Bullet3": "• Ị na-ebu ọrụ maka mkpebi dọkịta ọ bụla e mere site n'iji ozi AI na-enyere aka",
+      "section7Title": "7. Nchịkwa Circle Ndị Ibe",
+      "section7Intro": "Ọ bụrụ na ị na-achịkwa Circles Nkwado Ndị Ibe, ị kwenyere:",
+      "section7Bullet1": "• Imezu ọzụzụ nchekwa achọrọ",
+      "section7Bullet2": "• Igbaso ntụziaka nchịkwa Circle",
+      "section7Bullet3": "• Ịkọ ihe mere nchekwa site na ndekọ nchịkwa",
+      "section7Bullet4": "• Idebe oke ọkachamara n'ime nhazi otu",
+      "section8Title": "8. Ọnụ Ahịa na Ịkwụ Ụgwọ",
+      "section8Body": "Njirimara ọgụgụ isi na Theralink nwere ike ịdabere na ego ndebanye aha ma ọ bụ ụgwọ kwa onye ahịa dịka edepụtara na usoro ọnụ ahịa ugbu a. Theralink na-edebe ikike ịgbanwe ọnụ ahịa na ọkwa ụbọchị 30.",
+      "section9Title": "9. Mkwụsị",
+      "section9Intro": "Onye ọ bụla n'ime ndị abụọ ahụ nwere ike ịkwụsị Nkwekọrịta a na ọkwa edere ede ụbọchị 30. Mgbe ọ kwụsịrị:",
+      "section9Bullet1": "• A ga-eji usoro doro anya kwụsị mmekọrịta onye ahịa",
+      "section9Bullet2": "• A ga-edebe data onye ahịa ruo ụbọchị 90 mgbe ahụ ehichapụ ya (belụsọ na mmanye iwu chọrọ ya ọzọ)",
+      "section9Bullet3": "• Ị ga-arịrịrị mara ndị ahịa gị banyere mgbanwe ahụ",
+      "section10Title": "10. Oke Ibu Ọrụ",
+      "section10Intro": "Theralink na-enye platform \"dịka ọ dị\" ma ruo n'oke iwu kwere na-ewepụ ibu ọrụ maka:",
+      "section10Bullet1": "• Nsonaazụ dọkịta sitere n'ojiji gị platform",
+      "section10Bullet2": "• Mfu data gafere nchekwa teknụzụ ziri ezi",
+      "section10Bullet3": "• Omume ma ọ bụ ihe ndị ahịa hapụrụ ime",
+      "section10Bullet4": "• Nkwụsị ọrụ ndị ọzọ na-enye",
+      "section11Title": "11. Iwu Na-achịkwa",
+      "section11Body": "Iwu England na Wales na-achịkwa Nkwekọrịta a.",
+      "section12Title": "12. Kọntaktị",
+      "section12Body": "Nkwado ọgụgụ isi: info@theralinkapp.me",
+      "footerLine": "Theralink. Nkwekọrịta Ọgụgụ Isi. Peeji {{page}} nke {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Ajụjụ A Na-ajụkarị Nchekwa",
+    "pageDescription": "Azịza ajụjụ a na-ajụkarị banyere otu Theralink si echekwa, enkrypt, ma chebe ozi gị.",
+    "backToTrust": "Laghachi na Ebe Ntụkwasị Obi",
+    "title": "Ajụjụ A Na-ajụkarị Nchekwa",
+    "subtitle": "Azịza doro anya nye ajụjụ ndị ahịa, ndị ọgụgụ isi, na ụlọ ọrụ na-ajụkarị.",
+    "faq1": {
+      "q": "Ebee ka a na-echekwa data m?",
+      "a": "A na-echekwa ozi gị n'akụrụngwa igwe ojii ejikọrọ (Supabase, enyere site na Lovable Cloud), nwere data mbụ dị na UK na EU. Ebe onye nhazi nta na-arụ ọrụ n'èzí UK, anyị na-adabere na Ndebiri Nkwekọrịta Ọnụ Ahịa."
+    },
+    "faq2": {
+      "q": "Ozi m enkrypt?",
+      "a": "Ee. A na-eji TLS enkrypt okporo ụzọ niile n'oge mbufe, a na-enkrypt data n'oge echekwara ya n'akụrụngwa ejikọrọ. Nchekwa na-eketa otu enkrypshọn ahụ. Anyị anaghị eji enkrypshọn mbụ ruo ọgwụgwụ, n'ihi na nke ahụ ga-egbochi njirimara ikesa na nkwado ị na-ahọrọ iji."
+    },
+    "faq3": {
+      "q": "Onye nwere ike ịnweta ozi m?",
+      "a": "Naanị gị, na ọgụgụ isi ọ bụla ị họọrọ kpọmkwem ikekọrịta ya. A na-amanye iwu ohere na ọkwa database, ya mere otu ọgụgụ isi enweghị ike ịhụ ndị ahịa ọgụgụ isi ọzọ. A na-ede omume ọgụgụ isi dị nro n'ime ndekọ nyocha."
+    },
+    "faq4": {
+      "q": "Theralink na-ere data onye ọrụ?",
+      "a": "Mba. Anyị anaghị ere ma ọ bụ gbazite ozi onwe onye, anyị anaghịkwa ekekọrịta data na ndị na-eme mgbasa ozi ma ọ bụ ndị na-ewu profaịlụ."
+    },
+    "faq5": {
+      "q": "AI nwere ike ịgụ ozi m?",
+      "a": "Njirimara AI na-ahazi naanị ọdịnaya achọrọ imepụta ihe ị rịọrọ, dịka echiche ma ọ bụ nchịkọta. A naghị eji ọdịnaya ahụike uche gị azụ ụzọ AI ọ bụla, ndị na-enye ụdịdị AI anaghịkwa edebe ya maka ọzụzụ."
+    },
+    "faq6": {
+      "q": "Kedu ka a na-echekwa akaụntụ m?",
+      "a": "Akaụntụ na-eji nkwenye nchekwa nwere nlele paswọọdụ ezoputara, nkwenye nzọụkwụ abụọ nke ọ bụla họọrọ, na ikike ịpụ na ngwaọrụ ndị ọzọ mgbe ọ bụla."
+    },
+    "faq7": {
+      "q": "Ndị ọgụgụ isi nwere ike iwepụta data ha?",
+      "a": "Ee. Ndị ọgụgụ isi nwere ike iwepụta akụkọ ọganihu onye ahịa na akwụkwọ ndekọ nnọkọ dịka PDF, ha nwekwara ike ịrịọ wepụta zuru oke nke data akaụntụ ha site n'izigara anyị email."
+    },
+    "faq8": {
+      "q": "Gịnị na-eme ma o nwere ihe mere na nchekwa?",
+      "a": "Anyị na-agbaso usoro nzaghachi ihe mere edere ede. Ebe mmebi data onwe onye metụtara ndị ọrụ, anyị na-amara UK ICO n'ime awa 72 ebe achọrọ ya ma mara ndị ọrụ metụtara kpọmkwem."
+    },
+    "faq9": {
+      "q": "Kedu ka m ga-esi kpọtụrụ otu ahụ gbasara nzuzo?",
+      "a": "Ziga email info@theralinkapp.me. Anyị na-aza arịrịọ nchekwa data n'ime otu ọnwa."
+    },
+    "footerLine": "Ị ka nwere ajụjụ? Ziga email <1>info@theralinkapp.me</1> ma ọ bụ gụọ peeji <2>Nchekwa & Nzuzo</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Laghachi",
+    "headerTitle": "Otu Theralink si eji AI",
+    "introBanner": "Nchịkọta n'asụsụ dị mfe nke ebe AI nọ na Theralink, ihe ọ na-eme, ihe ọ na-emeghị, na ebe ederede onye ahịa na-aga n'ezie.",
+    "section1": {
+      "title": "Ihe AI na-eme",
+      "item1": "<1>Tupu nchịkọta nnọkọ gị maka ndị ọgụgụ isi.</1> Naanị ma ọ bụrụ na ị hapụrụ nchịkọta AI ọgụgụ isi gbanyere na Ntọala. Ihe dị ka awa 24 tupu nnọkọ ahaziri ọ bụla, ọrụ akpaghị aka na-ejikọta ntinye aka ụbọchị 14 gara aga nke onye ahịa (mmụọ, nrụgide, ụra, ike, akara mmetụta, echiche ederede efu), isiokwu na-emegharị, akara ahụmahụ ndụ, na ọkọlọtọ nchekwa ọ bụla n'ime akụkọ ahịrịokwu 4–7 maka ọgụgụ isi.",
+      "item2": "<1>Ndị enyemaka ọhọrọ n'ime ngwa.</1> Echiche mgbe ntinye aka gasịrị, aro nhazi, nghọta ilekwasị anya, mkparịta ụka onye enyi \"Thera\", na onye enyemaka ndetu nnọkọ nkenke maka ndị ọgụgụ isi. Onye ọ bụla na-arụ ọrụ naanị mgbe onye ọrụ kpalitere ya kpọmkwem."
+    },
+    "section2": {
+      "title": "AI anaghị eme nyocha ihe egwu",
+      "para1": "Nchọpụta okwu mberede bụ nnyocha okwu akara aka na-arụ ọrụ n'ime njem ịntanetị n'onwe ya (dịka, \"achọrọ m ịnwụ\", \"gbuo onwe m\", \"merụọ onwe m ahụ́\"). Ọ naghị ezipu ọdịnaya ọ bụla gaa na ihe ndabere AI ka o mee mkpebi ahụ. Mgbe o dabara, Theralink na-egosi onye ahịa akụrụngwa mberede maka mba ha. Ọ bụrụ na onye ahịa nwere ọgụgụ isi ejikọrọ, nke a na-emepụtakwa ọkọlọtọ ihe egwu nke a ga-egosi ọgụgụ isi ahụ n'ime console ha.",
+      "para2": "<1>Ihe ọkọlọtọ ihe egwu bụ na ọ bụghịkwa ya.</1> A na-ebuli ọkọlọtọ mgbe nnyocha okwu dabara, mgbe ntinye aka na-edekọ mmụọ dị ala nke ukwuu ụbọchị ole na ole n'usoro, ma ọ bụ mgbe onye ahịa họọrọ akara mmetụta mberede doro anya. Ọkọlọtọ ahụ na-apụta n'ime console ọgụgụ isi na, ebe ọgụgụ isi gbanyere ọkwa email, n'ime email ọkwa. Ọ bụ ọkpụkpọ ọnụ mgbalị kacha mma ịlele ya, ọ bụghị nleba anya n'oge: ọ nweghị onye na-ele ntinye aka gị anya ka ị na-ede ya, enwere ike ịhụ ọkọlọtọ awa ma ọ bụ ụbọchị emesịa dabere na mgbe ọgụgụ isi ga-esote na-arụ ọrụ, Theralink anaghịkwa akpọtụrụ ọrụ mberede n'aha gị.",
+      "para3": "Ọrụ dọkịta maka ihe egwu na-anọgide mgbe niile n'aka ọgụgụ isi. Theralink abụghị ọrụ mberede ma ọ bụ ọrụ mberede uche. Ọ bụrụ na ị nwere ike ịnọ n'ihe egwu ozugbo, jiri nọmba mberede mpaghara gị ma ọ bụ ahịrị mberede maka mba gị."
+    },
+    "section3": {
+      "title": "Ebe ederede onye ahịa na-aga",
+      "item1": "A na-eduzi arịrịọ AI gafere <1>Lovable AI Gateway</1>, proxy n'akụkụ sava. Site n'ebe ahụ, a na-ezipu arịrịọ gaa <3>Google Gemini</3> (ụdịdị Gemini). A naghị ezipu ọdịnaya gaa onye enye AI ọzọ ọ bụla.",
+      "item2": "Anyị anaghị eji ọdịnaya gị azụ ụzọ ụdịdị ọ bụla, anyị anaghịkwa ekwe ka onye enye AI anyị na-adabere na ya mee otú ahụ n'okpuru usoro API ụlọ ọrụ anyị na-adabere na ya. Anyị na-ebipụta usoro onye enye ugbu a mgbe a rịọrọ ya.",
+      "item3": "A na-echekwa ọdịnaya ntinye aka mbụ, akwụkwọ ndekọ, na echiche n'ime database Theralink, enkrypt n'oge echekwara ya, nwere nchekwa ahịrị ka naanị onye ọrụ (na ọgụgụ isi ha ejikọrọ kpọmkwem) nwee ike ịgụ ya.",
+      "item4": "<1>Ozi kpọmkwem</1> n'etiti onye ahịa na ọgụgụ isi <3>a naghị ezipu ha na AI</3>. A na-echekwa ha, nyochaa ha n'ime njem ịntanetị maka okwu mberede, ma gosi ọgụgụ isi ha.",
+      "item5": "<1>Ihe ndekọ akwụkwọ na echiche nzuzo</1> ka a na-ezipu naanị na AI mgbe onye ọrụ kpalitere njirimara AI kpọmkwem na ha. A naghị ezigharị ha nzuzo maka nyocha."
+    },
+    "section4": {
+      "title": "Ihe AI na-emeghị"
+    },
+    "doesNotDo": {
+      "item1": "Chọpụta ọrịa uche",
+      "item2": "Dochie ndị ọgụgụ isi",
+      "item3": "Ime mkpebi dọkịta",
+      "item4": "Depụta ọgwụ",
+      "item5": "Dochie ọrụ mberede",
+      "item6": "Ikekọrịta ozi nzuzo na ndị ọrụ ndị ọzọ",
+      "item7": "Tụọ ma ọ bụ kewaa ihe egwu igbu onwe ma ọ bụ imerụ onwe ahụ́",
+      "item8": "Izipu ndị ahịa ozi n'aha ọgụgụ isi",
+      "item9": "Mụta site na data gị n'ime oge. Arịrịọ ọ bụla enweghị steeti"
+    },
+    "section5": {
+      "title": "Nlekọta Mmadụ",
+      "body": "Ndị ọgụgụ isi na-anọgide na-ebu ọrụ maka mkpebi dọkịta ọ bụla. AI na-ede ntụrụndụ, na-akpọchi, na-atụ aro; mmadụ na-enyocha, dezie, ma kpebie. Ọ nweghị ihe AI mepụtara ka a na-ezipu nye onye ahịa ma ọ bụ tinye na ndekọ dọkịta n'enweghị ọgụgụ isi họọrọ ime ya. AI bụ onye enyemaka, ọ bụghị dibịa."
+    },
+    "section6": {
+      "title": "Ụkpụrụ AI Ziri Ezi"
+    },
+    "principles": {
+      "transparencyTitle": "Nghọta Doro Anya",
+      "transparencyBody": "Anyị na-ekwu doro anya ebe AI na-arụ ọrụ na ihe ọ na-ahụ.",
+      "privacyTitle": "Nzuzo",
+      "privacyBody": "Anyị anaghị eji ọdịnaya ahụike uche azụ ụdịdị, ị nwekwara ike gbanyụọ njirimara AI kpamkpam na Ntọala.",
+      "oversightTitle": "Nlekọta Mmadụ",
+      "oversightBody": "Mkpebi dọkịta na-anọgide mgbe niile n'aka ọgụgụ isi.",
+      "fairnessTitle": "Izi Ezi",
+      "fairnessBody": "A na-enyocha asụsụ na aro iji gbochie nkewa ma ọ bụ ikewapụ.",
+      "improvementTitle": "Mmelite Mgbe Niile",
+      "improvementBody": "A na-enyocha nsonaazụ ma melite ntụziaka ka anyị na-amụta.",
+      "safetyTitle": "Nchekwa",
+      "safetyBody": "Nchọpụta ihe egwu bụ nke akara aka, akụrụngwa mberede dịkwa naanị otu pịa anya."
+    },
+    "footerLine": "O nwere ajụjụ gbasara nke a? Ziga email info@theralinkapp.me. Usoro data zuru oke dị n'Amụma Nzuzo anyị na DPA. Lekwa <1>Ebe Ntụkwasị Obi</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Laghachi na Ebe Ntụkwasị Obi",
+    "pageTitle": "Nchekwa & Nzuzo",
+    "pageDescription": "Otu Theralink si echekwa, enkrypt, ma chebe ozi ahụike uche, onye nwere ike ịnweta ya, na otu e si eji AI ziri ezi.",
+    "title": "Nchekwa & Nzuzo",
+    "lastReviewed": "Enyochara ikpeazụ: {{date}}",
+    "intro": "Ozi ahụike uche kwesịrị nchekwa kachasị elu. E mere Theralink ka nchekwa na nzuzo bụrụ isi ihe ya, ka ozi ndị mmadụ tụkwasịrị anyị obi nọgide dị nzuzo, a na-achịkwa ya, ma dị nchekwa. Otu Theralink na-elekọta peeji a na-akọwa njikwa anyị na-arụ taa.",
+    "section1": {
+      "title": "Otu a na-echekwa data gị",
+      "body": "A na-echekwa ozi onye ahịa n'akụrụngwa igwe ojii ejikọrọ (Supabase, site na Lovable Cloud), echekwara site na enkrypshọn n'oge mbufe, enkrypshọn n'oge echekwara ya, nkwenye nchekwa, iwu ohere n'ọkwa database na omume arụmọrụ ụkpụrụ ngalaba."
+    },
+    "section2": {
+      "title": "Ozi Gị",
+      "bullet1": "Anyị anaghị ere ozi onwe onye mgbe ọ bụla.",
+      "bullet2": "A na-eji ozi gị naanị inye ọrụ Theralink.",
+      "bullet3": "Naanị ndị ọrụ enyere ikike nwere ike ịnweta ozi nke ha.",
+      "bullet4": "Ị na-anọgide na njikwa data onwe gị, gụnyere ihichapụ ya."
+    },
+    "section3": {
+      "title": "AI na Data Gị",
+      "body": "AI na-enyere aka na echiche emere adaba gị, mmega ahụ ahụike, enyemaka ndekọ, na arụmọrụ ọgụgụ isi. AI anaghị achọpụta ọrịa uche, dochie ọgụgụ isi, eme mkpebi dọkịta, depụta ọgwụ, ma ọ bụ arụ ọrụ na-enweghị nlekọta mmadụ. Mkpebi dọkịta na-anọgide mgbe niile n'aka ọgụgụ isi.",
+      "readMore": "Gụọ peeji <1>Nghọta Doro Anya AI</1> zuru oke."
+    },
+    "section4": {
+      "title": "Enkrypshọn",
+      "transit": "<1>N'oge mbufe:</1> A na-eji HTTPS nwere HSTS gbanyere e ji nye okporo ụzọ niile. Ọ nweghị njedebe edeghị ede nzuzo.",
+      "atRest": "<1>N'oge echekwara ya:</1> A na-eji AES-256 enkrypt data n'akụrụngwa ejikọrọ. Nchekwa na-eketa otu enkrypshọn ahụ.",
+      "e2eeNote": "<1>Ndetu banyere enkrypshọn mbụ ruo ọgwụgwụ:</1> Anyị anaghị eji ezigbo enkrypshọn mbụ ruo ọgwụgwụ, n'ihi na ime otú ahụ ga-egbochi ọgụgụ isi gị ịgụ ihe ị họọrọ ikekọrịta na ha, ọ ga-emebikwa njirimara AI nke na-enyere gị aka ịhazi n'etiti nnọkọ. Kama, anyị na-edebe data platform nwere ike ịgụ n'okpuru njikwa ohere siri ike (lee n'okpuru)."
+    },
+    "section5": {
+      "title": "Njikwa Ohere",
+      "bullet1": "A na-amanye Nchekwa Ahịrị Siri Ike na tebụl ọ bụla nwere data onye ọrụ, n'ọkwa database. Ọgụgụ isi enweghị ike ịjụ data ọgụgụ isi ọzọ, ọbụlagodi ma ọ bụrụ na adịghị ike dị na koodu ngwa anyị.",
+      "bullet2": "Ọrụ dị n'ime tebụl dị iche na profaịlụ onye ọrụ iji gbochie usoro mbuli elu ikike a na-ahụkarị.",
+      "bullet3": "Omume ọgụgụ isi dị nro (ilele ntinye aka onye ahịa, imeghe nchịkọta tupu nnọkọ gị) na-ede ntinye n'ime ndekọ nyocha.",
+      "bullet4": "Ọrụ edge na-akwado token nnọkọ doro anya. Ọ nweghị ntụkwasị obi efu nke njirimara onye ọrụ ọ bụla.",
+      "bullet5": "Akwụkwọ ikike ọgụgụ isi na akwụkwọ ebulitere na-anọ n'akụrụngwa nchekwa nzuzo nwere usoro ibulite doro anya ejikọrọ na usoro nkwenye."
+    },
+    "section6": {
+      "title": "Nchekwa Akaụntụ",
+      "bullet1": "<1>Nchekwa paswọọdụ ezoputara:</1> A na-enyocha paswọọdụ ọhụrụ megide database Have I Been Pwned. A na-ajụ paswọọdụ ejiri ugboro ugboro ma ọ bụ mebiri n'oge ndebanye aha na n'oge mgbanwe paswọọdụ.",
+      "bullet2": "<1>Nkwenye nzọụkwụ abụọ (TOTP):</1> Dị maka akaụntụ ọ bụla site na ngalaba nchekwa nke peeji Profaịlụ. A na-akwado ike maka akaụntụ ọ bụla nwere data onye ahịa.",
+      "bullet3": "<1>Enweghị ndebanye aha ezoro aha.</1> Email na paswọọdụ, ma ọ bụ nbanye Google.",
+      "bullet4": "<1>Njikwa Nnọkọ:</1> Ị nwere ike ịpụ na ngwaọrụ ndị ọzọ niile mgbe ọ bụla site na ngalaba nchekwa nke peeji Profaịlụ gị.",
+      "bullet5": "<1>Ikekọrịta na ọgụgụ isi:</1> Ihe niile ị dere bụ nzuzo nye gị ruo mgbe ị jikọrọ ọgụgụ isi. Mgbe ị nabatara ọgụgụ isi, ntinye aka gị na-aghọ ihe ọgụgụ isi ahụ ga-ahụ ka ha nwee ihe ndabere site na mbụ. Ihe ndekọ akwụkwọ na echiche na-anọgide nzuzo belụsọ na ị kekọrịta ha otu n'otu, ikwụsị njikọ ahụ na-akwụsị ikekọrịta ahụ.",
+      "bullet6": "<1>Idebe akaụntụ na-arụghị ọrụ:</1> A na-ehichapụ nwayọọ akaụntụ na-arụghị ọrụ ruo ọnwa 24, nwere oge amara nke ụbọchị 30 tupu ewepụ ya ruo mgbe ebighị ebi. A na-eziga ndị ahịa email tupu nzọụkwụ ọ bụla."
+    },
+    "section7": {
+      "title": "Ebe Data Na-anọ",
+      "body": "Theralink dị n'ụwa niile. Onye na-enye akụrụngwa anyị na-echekwa database mbụ na nchekwa faịlụ na European Union / United Kingdom, enwere ike inye nkwado site n'ebe ndị ọzọ. Ebe onye nhazi nta na-ahazi data n'èzí mpaghara ahụ, anyị na-adabere na Ndebiri Nkwekọrịta Ọnụ Ahịa. Ọ bụrụ na ị chọrọ nkwenye edere ede nke mpaghara njikọ ugbu a maka mbinye ọ bụla, kpọtụrụ anyị anyị ga-enye ya."
+    },
+    "section8": {
+      "title": "Ihe anyị na-emeghị mgbe ọ bụla",
+      "bullet1": "Anyị anaghị ere ma ọ bụ gbazite data onwe onye ọ bụla.",
+      "bullet2": "Anyị anaghị eji ọdịnaya ahụike uche (echiche, akwụkwọ ndekọ, mkparịta ụka) azụ ụdịdị AI. Onye na-enye ụdịdị anaghị edebe mkparịta ụka ezigara onye enyi AI maka ọzụzụ.",
+      "bullet3": "Anyị anaghị ekekọrịta data na ndị mgbasa ozi ma ọ bụ ndị na-ewu profaịlụ onye ọrụ."
+    },
+    "section9": {
+      "title": "Ikike Gị",
+      "intro": "Ebe ọ bụla ị bi, ị nwere ike ịrịọ anyị (iwu UK/EU GDPR na-akwado ikike ndị a, anyị na-eji ha na ndị ọrụ niile):",
+      "bullet1": "Inweta ihe oyiyi data gị.",
+      "bullet2": "Idozi ihe ọ bụla ezighị ezi.",
+      "bullet3": "Ihichapụ akaụntụ gị. nke a na-ewepụ ntinye aka gị, echiche, ozi, ọrụ e nyere na akụkọ nyocha gafere platform.",
+      "bullet4": "Igbochi ma ọ bụ ime mgbagha na nhazi.",
+      "bullet5": "Ibufe data gị gaa ọrụ ọzọ.",
+      "contactLine": "Kpọtụrụ <1>info@theralinkapp.me</1>. Anyị na-aza n'ime otu ọnwa."
+    },
+    "section10": {
+      "title": "Ndị Nhazi Nta",
+      "intro": "Ndị a bụ naanị ndị ọzọ na-emetụta data onye ọrụ mgbe ọ bụla, maka naanị ebumnuche dị warara edepụtara n'okpuru."
+    },
+    "subprocessors": {
+      "headerProvider": "Onye Na-enye Ya",
+      "headerPurpose": "Ebumnuche",
+      "headerRegion": "Mpaghara",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Database, nkwenye, nchekwa faịlụ, ọrụ edge",
+      "row1Region": "EU / UK",
+      "row2Name": "Resend",
+      "row2Purpose": "Nnyefe email ndebanye aha na nkwenye",
+      "row2Region": "EU / US (SCC dị)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Ịkwụ ụgwọ ndebanye aha ọgụgụ isi (ọ nweghị data onye ahịa)",
+      "row3Region": "EU / US (SCC dị)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Nzaghachi onye enyi AI. Enweghị ọzụzụ na data onye ọrụ.",
+      "row4Region": "EU / US (SCC dị)"
+    },
+    "section11": {
+      "title": "Ọ bụrụ na ihe agaa ezighị ezi",
+      "body": "Anyị na-agbaso usoro nzaghachi ihe mere edere ede. N'ọnọdụ mmebi data onwe onye metụtara ndị ọrụ, anyị ga-ama ọchịchị nlekọta metụtara ya (UK ICO maka ndebanye aha UK anyị, na ọchịchị ọ bụla ọzọ dabara) n'ime awa 72 ebe achọrọ ya ma mara ndị ọrụ metụtara kpọmkwem.",
+      "linksLine": "Gụọ <1>amụma nzaghachi ihe mere</1> zuru oke. Iji kọọ adịghị ike nchekwa, lee <2>peeji nkwuputa ọrụ anyị</2>."
+    },
+    "section12": {
+      "title": "Nrubeama & Akwụkwọ Ndekọ",
+      "linkPrivacyPolicy": "Amụma Nzuzo",
+      "linkDpa": "Nkwekọrịta Nhazi Data",
+      "linkDpia": "Nyocha Mmetụta Nchekwa Data (DPIA)",
+      "linkSafeguarding": "Amụma Nchekwa",
+      "linkAcceptableUse": "Amụma Ojiji Nabatara",
+      "linkTerms": "Usoro Ojiji",
+      "icoLine": "Ndebanye aha onye nchịkwa data UK ICO: <1>{{number}}</1>",
+      "contactLabel": "Kọntaktị Nchekwa Data:"
+    },
+    "section13": {
+      "title": "Oke Eziokwu",
+      "body": "Anyị enwetabeghị akwụkwọ ikike SOC 2 ma ọ bụ ISO 27001 ugbu a, anyị enyebeghịkwa ikike nnwale mbanye nnọchiteanya. Anyị na-adabere n'ọnọdụ nrubeama onye na-enye akụrụngwa ejikọrọ anyị na njikwa nchekwa akọwapụtara na peeji a. Ka anyị na-eto, anyị ga-agbakwunye nkwenye èzí ndị ahụ ma bipụta ha ebe a."
+    },
+    "section14": {
+      "title": "Chọrọ Enyemaka?",
+      "body": "O nwere ajụjụ banyere nzuzo ma ọ bụ nchekwa? Kpọtụrụ anyị na <1>info@theralinkapp.me</1>. Ị nwekwara ike gụọ <2>Ajụjụ A Na-ajụkarị Nchekwa</2>."
+    }
+  }
+}
