@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Nemi Taimako Yanzu",
+    "backToDashboard": "Dashboard"
+  },
+  "emergency": {
+    "title": "Hidimomin Gaggawa",
+    "description": "Kira lambar gaggawa ta yankinka don samun taimako na gaggawa cikin yanayi mai haɗarin rai.",
+    "call": "Kira",
+    "police": "Ƴan sanda",
+    "ambulance": "Motar asibiti",
+    "fire": "Kashe gobara",
+    "crisis": "Layin Gaggawa",
+    "international": "Na ƙasa da ƙasa",
+    "usCanada": "Amurka & Kanada",
+    "uk": "Birtaniya",
+    "australia": "Ostareliya",
+    "worksInEU": "Yana aiki a EU, da sauran ƙasashe da yawa",
+    "policeFireMedical": "Ƴan sanda, Kashe gobara, Lafiya",
+    "emergencyServices": "Hidimomin gaggawa",
+    "tapToCall": "Taɓa lamba don kira. Idan ba ka tabbata wacce za a yi amfani da ita ba, gwada 112 (yana aiki a ƙasashe da yawa)."
+  },
+  "crisis": {
+    "title": "Tallafin Gaggawa",
+    "subtitle": "Idan kana cikin haɗari na nan take, kira hidimomin gaggawa",
+    "hotlines": "Layukan Waya na Gaggawa",
+    "text": "Tallafin Rubutu",
+    "chat": "Hira Ta Kan Layi",
+    "emergencyNotice": "Idan kana jin ba lafiya, kana tunanin cutar kai, ko kana iya cutar wani, tuntuɓi lambar gaggawa ta yankinka nan take. Theralink ba zai iya ba da hidimomin gaggawa ba."
+  },
+  "grounding": {
+    "title": "Dabarun Kwantar da Hankali",
+    "subtitle": "Gwada waɗannan dabaru masu sauƙi don taimakawa kwantar da tsarin jijiyoyinka yanzu.",
+    "tip1": "Yi numfashi a hankali: shaƙa iska na daƙiƙa 4, fitar da ita na daƙiƙa 6 (maimaita sau 5).",
+    "tip2": "Faɗi abubuwa 5 da kake gani, 4 da kake ji a jiki, 3 da kake ji da kunne.",
+    "tip3": "Je wurin da yafi aminci kuma mai haske idan zai yiwu.",
+    "breathing": "Numfashin Akwatin",
+    "breathingDesc": "Shaƙa iska na daƙiƙa 4, riƙe na daƙiƙa 4, fitar na daƙiƙa 4, riƙe na daƙiƙa 4",
+    "fiveSenses": "Dabarar 5-4-3-2-1",
+    "fiveSensesDesc": "Lura da abubuwa 5 da kake gani, 4 da kake ji da kunne, 3 da kake ji a jiki, 2 da kake jin ƙamshinsu, 1 da kake ɗandanawa",
+    "coldWater": "Ruwan Sanyi",
+    "coldWaterDesc": "Yayyafa ruwan sanyi a fuskarka ko riƙe kankara"
+  },
+  "resources": {
+    "title": "Albarkatu Masu Amfani",
+    "articles": "Maƙaloli",
+    "videos": "Bidiyo",
+    "apps": "Manhajojin da Aka Shawarta",
+    "findSupportHeading": "Nemi tallafi inda kake",
+    "inCountry": "Albarkatu a {{country}}",
+    "globalResources": "Albarkatun Duniya",
+    "byCountry": "Albarkatu Bisa Ƙasa",
+    "visitWebsite": "Ziyarci Shafin Yanar Gizo",
+    "varyByCountry": "Hidimomin gaggawa sun bambanta bisa ƙasa.",
+    "noResourcesNotice": "Idan kana cikin haɗari na nan take, tuntuɓi lambar gaggawa ta yankinka. Ba mu da albarkatun gaggawa na musamman don {{country}} a jera tukuna.",
+    "howToFind": "Yadda za ka nemi taimako na gida:",
+    "searchTip": "Bincika \"layin gaggawa na [ƙasarka]\" ko \"layin tallafin lafiyar hankali\"",
+    "hospitalTip": "Tuntuɓi asibitoci ko hidimomin lafiya na gida don tallafin lafiyar hankali na gaggawa",
+    "generalEmergencyTip": "A ƙasashe da yawa, hidimomin gaggawa na gaba ɗaya (kamar 911, 999, ko 112) na iya taimakawa",
+    "findHelpline": "Nemo Layin Taimako (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Kwantar da Hankali Yanzu",
+    "subtitle": "Kayan aikin tsara motsin rai na gaggawa",
+    "startExercise": "Fara Atisaye",
+    "breathe": "Yi numfashi tare da ni",
+    "youAreSafe": "Kana cikin aminci"
+  },
+  "professional": {
+    "title": "Taimakon Ƙwararru",
+    "findTherapist": "Nemo Mai Ba da Shawarwarin Kwantar da Hankali",
+    "talkToSomeone": "Yi Magana da Wani",
+    "scheduleSession": "Tsara Zama"
+  },
+  "safety": {
+    "title": "Shirin Aminci",
+    "warningSigns": "Alamomin Gargaɗi",
+    "copingStrategies": "Dabarun Jurewa",
+    "supportContacts": "Masu Tuntuɓa na Tallafi"
+  }
+}
