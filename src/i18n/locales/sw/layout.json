@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Faragha",
+    "terms": "Vigezo",
+    "contact": "Mawasiliano",
+    "getHelp": "Pata msaada"
+  },
+  "backToHome": "Rudi Nyumbani",
+  "secondaryContent": "Maudhui ya pili",
+  "featureExplainer": {
+    "whatIsX": "{{title}} ni nini?",
+    "whatItIs": "Ni nini",
+    "whatItDoes": "Inafanya nini",
+    "whenToUseIt": "Wakati wa kuitumia"
+  },
+  "nextStep": {
+    "eyebrow": "Hatua inayofuata",
+    "defaultPrompt": "Ungependa kufanya nini sasa?",
+    "checkIn": "Jisajili",
+    "journal": "Andika kuhusu hili",
+    "skill": "Jaribu ujuzi",
+    "circle": "Chunguza Kikundi",
+    "dashboard": "Rudi dashibodi"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Ukurasa huu ni wa nini"
+  }
+}
