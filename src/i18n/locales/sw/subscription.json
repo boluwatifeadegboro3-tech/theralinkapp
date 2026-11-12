@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Bure",
+    "premium": "Premium",
+    "premiumAnnual": "Premium ya Mwaka"
+  },
+  "features": {
+    "basicCheckins": "Kujisajili na Thera mara 3 kwa siku",
+    "basicGrounding": "Zana za msingi za kutuliza na kupumua",
+    "breathPacing": "Mazoezi ya kuratibu upumuaji",
+    "readOnlyContent": "Maktaba ya rasilimali za afya ya akili",
+    "limitedSpiral": "Kuzuia Mzunguko mara 1 kwa siku",
+    "limitedCalmNow": "Vipindi 2 vya Tulia-Sasa kwa siku",
+    "unlimitedAI": "Thera bila kikomo. msaidizi wako wa AI anakukumbuka",
+    "fullSpiral": "Kuzuia Mzunguko mara moja. wakati wowote, bila kikomo",
+    "unlimitedCalmNow": "Tulia-Sasa wakati wowote. hakuna vikomo vya kila siku",
+    "personalizedRegulation": "Udhibiti wa kibinafsi. uliobuniwa kwa kinachofanya kazi kwako",
+    "contextAware": "Majibu yanayozingatia muktadha na kujifunza kutoka kwako",
+    "nightMode": "Msaada wa usiku. upo pale ambapo ni vigumu zaidi",
+    "humanCoaching": "Ufikiaji wa ushauri wa mtu mmoja na mwingine",
+    "prioritySupport": "Msaada wa kipaumbele na ufikiaji wa mapema wa vipengele vipya",
+    "fourMonthsFree": "Miezi 4 bure. thamani bora"
+  },
+  "upgrade": {
+    "title": "Pandisha hadi Premium",
+    "subtitle": "Fungua mkusanyiko wako kamili wa ustawi wa akili",
+    "monthly": "Kila Mwezi",
+    "yearly": "Kila Mwaka",
+    "save": "Okoa {{percent}}%",
+    "perMonth": "/mwezi",
+    "perYear": "/mwaka",
+    "subscribe": "Jisajili",
+    "currentPlan": "Mpango wa Sasa",
+    "earlyBird": "Bei ya mapema"
+  },
+  "gate": {
+    "title": "Kipengele cha Premium",
+    "description": "Kipengele hiki kinahitaji usajili wa Premium",
+    "unlock": "Fungua na Premium",
+    "learnMore": "Jifunze Zaidi"
+  },
+  "limit": {
+    "title": "Kikomo cha Matumizi Kimefikiwa",
+    "aiMessages": "Umetumia kujisajili kwako na Thera kwa leo",
+    "spiral": "Umefikia kikomo chako cha kila siku cha Kuzuia Mzunguko",
+    "calmNow": "Umefikia kikomo chako cha kila siku cha Tulia-Sasa",
+    "upgradePrompt": "Pandisha kwa ufikiaji usio na kikomo"
+  },
+  "manage": {
+    "title": "Simamia Usajili",
+    "currentPlan": "Mpango wa Sasa",
+    "nextBilling": "Tarehe ya Malipo Ijayo",
+    "cancel": "Ghairi Usajili",
+    "resume": "Endelea na Usajili",
+    "updatePayment": "Sasisha Njia ya Malipo"
+  },
+  "referral": {
+    "title": "Mpatie Rafiki",
+    "description": "Pata siku {{days}} za bure kwa kila rafiki anayejisajili",
+    "yourCode": "Msimbo Wako wa Marejeleo",
+    "copy": "Nakili Msimbo",
+    "copied": "Imenakiliwa!",
+    "share": "Shiriki",
+    "referrals": "Marejeleo Yako",
+    "pending": "Yanayosubiri",
+    "converted": "Yaliyobadilika"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Kuzuia Mzunguko",
+        "benefit": "Msaada wa dharura bila kikomo pale unapouhitaji zaidi"
+      },
+      "calmNow": {
+        "title": "Tulia-Sasa",
+        "benefit": "Mbinu za kutuliza za kibinafsi bila kikomo"
+      },
+      "aiChat": {
+        "title": "Kujisajili na AI",
+        "benefit": "Mazungumzo bila kikomo na msaidizi wako wa AI"
+      }
+    },
+    "dailyLimitReached": "Kikomo cha Kila Siku Kimefikiwa",
+    "usedAllowance": "Umetumia kiwango chako cha kila siku cha {{feature}}.",
+    "resetsIn_one": "Inarudishwa baada ya saa {{count}}",
+    "resetsIn_other": "Inarudishwa baada ya saa {{count}}",
+    "upgradeToPremium": "Pandisha hadi Premium",
+    "monthly": "Kila Mwezi",
+    "annual": "Kila Mwaka",
+    "perYear": "/mwaka",
+    "maybeLater": "Labda baadaye"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Hitilafu",
+    "checkoutErrorDesc": "Imeshindwa kuanzisha malipo. Tafadhali jaribu tena.",
+    "manageErrorDesc": "Imeshindwa kufungua usimamizi wa usajili.",
+    "premiumActive": "Premium Inatumika",
+    "renewsOn": "Inahuishwa tarehe {{date}}",
+    "manageSubscription": "Simamia Usajili",
+    "upgradeToPremium": "Pandisha hadi Premium",
+    "unlimitedAiChat": "Mazungumzo ya AI bila kikomo na zaidi",
+    "upgrade": "Pandisha",
+    "premium": "Premium",
+    "monthly": "Kila Mwezi",
+    "annual": "Kila Mwaka",
+    "perMonth": "/mwezi",
+    "perYear": "/mwaka",
+    "subscribeMonthly": "Jisajili kwa Mwezi",
+    "subscribeAnnually": "Jisajili kwa Mwaka"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Ushauri wa AI bila kikomo wenye kumbukumbu",
+      "unlimitedSpiralCalmNow": "Kuzuia Mzunguko na Tulia-Sasa bila kikomo",
+      "contextAware": "Majibu ya kibinafsi yanayozingatia muktadha",
+      "nightMode": "Hali ya usiku",
+      "priorityAccess": "Ufikiaji wa kipaumbele wa vipengele vipya"
+    },
+    "welcomeTitle": "Karibu kwenye Premium! 🎉",
+    "thankYou": "Asante kwa kujisajili! Sasa una ufikiaji wa vipengele vyote vya premium.",
+    "unlockedFeatures": "Vipengele vyako vilivyofunguliwa:",
+    "receiptNotice": "Risiti imetumwa kwenye barua pepe yako kutoka Stripe.",
+    "tryAiCoaching": "Jaribu Ushauri wa AI Sasa",
+    "continueToDashboard": "Endelea hadi Dashibodi"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Kikomo cha kila siku kimefikiwa",
+    "usedAllMessages": "Umetumia ujumbe wote {{limit}} wa bure wa AI kwa leo. Pandisha hadi Premium kwa mazungumzo bila kikomo.",
+    "upgradeToPremium": "Pandisha hadi Premium",
+    "messagesLeft_one": "ujumbe {{count}} umebaki leo",
+    "messagesLeft_other": "ujumbe {{count}} umebaki leo",
+    "upgrade": "Pandisha"
+  },
+  "page": {
+    "meta": {
+      "title": "Usajili | Theralink",
+      "description": "Simamia usajili wako wa Theralink."
+    },
+    "backToDashboard": "Rudi dashibodi",
+    "heading": "Usajili"
+  }
+}
