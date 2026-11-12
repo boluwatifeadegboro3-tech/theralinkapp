@@ -943,5 +943,249 @@
       "Kọ ọ̀rọ̀ ìdáhùn kúkúrú kan tí o lè sọ sókè ní àkókò náà.",
       "Ṣàmì rẹ̀ \"ti lò\" ní ìgbà kọ̀ọ̀kan tí o bá sọ ọ́. Èyí ń kọ́ ìgbẹ́kẹ̀lé pé ó máa rọrùn sí i."
     ]
+  },
+  "communicationTemplates": {
+    "title": "Àwọn Ọ̀rọ̀ Ìbánisọ̀rọ̀",
+    "description": "Àwọn ọ̀rọ̀ tí ó ṣetán láti lò fún àwọn ìjíròrò líle.",
+    "customizePlaceholder": "Ṣe ọ̀rọ̀ rẹ gẹ́gẹ́ bí tìrẹ...",
+    "copied": "Ti Dàkọ Sí Àwo Ìdáwọ́lé!",
+    "customize": "Ṣe Gẹ́gẹ́ Bí Tìrẹ",
+    "toastCopiedTitle": "Ti Dàkọ!",
+    "toastCopiedDescription": "Ọ̀rọ̀ ti dàkọ sí àwo ìdáwọ́lé.",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Ṣíṣètò Ààlà",
+        "script": "Mo fẹ́ràn ìbáṣepọ̀ wa, mo sì nílò láti jẹ́ olóòótọ́ pẹ̀lú ọ. Nígbà tí [ipò náà], mo nímọ̀lára [ìmọ̀lára náà]. Láti ìsinsinyí lọ, mo nílò [ààlà pàtó]. Mo nírètí pé o lè yé ọ pé èyí jẹ́ nípa ìtọ́jú ara mi, kì í ṣe ìkọ̀sílẹ̀ rẹ.",
+        "placeholders": [
+          "situation",
+          "emotion",
+          "specific boundary"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Sísọ Rárá Ní Ọ̀nà Jẹ̀lẹ́ńkẹ́",
+        "script": "O ṣeun fún rírò mi. N kò lè [ìbéèrè náà] báyìí. Mo mọrírì pé o yóò yé ọ.",
+        "placeholders": [
+          "request"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Bíbéèrè Fún Ìrànlọ́wọ́",
+        "script": "Mo ń jàgbọ́n pẹ̀lú [ipò náà] mo sì nílò ìrànlọ́wọ́ gan-an. Ṣé o lè ràn mí lọ́wọ́ pẹ̀lú [ìbéèrè pàtó]? Yóò túmọ̀ sí ọ̀pọ̀lọpọ̀ fún mi.",
+        "placeholders": [
+          "situation",
+          "specific ask"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Fífihàn Ìbànújẹ́",
+        "script": "Mo fẹ́ pín nǹkan kan tí ó wà lọ́kàn mi. Nígbà tí [ìṣẹ̀lẹ̀ náà ṣẹlẹ̀], mo nímọ̀lára ìbànújẹ́ nítorí mo ní ìrètí fún [ìrètí náà]. N kò ń fi ẹ̀bi fún ọ. Mo kàn fẹ́ kí o mọ bí ó ṣe kàn mí.",
+        "placeholders": [
+          "event happened",
+          "expectation"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Fífún Èsì Tí Ó Wúlò",
+        "script": "Mo ti ṣàkíyèsí [ìwà pàtó] mo sì fẹ́ pín ìwòye mi. Mo rò pé [àkíyèsí/ìpa rẹ̀]. Kí ni ìwòye rẹ nípa èyí? Mo ṣí sílẹ̀ láti gbọ́ apá tìrẹ.",
+        "placeholders": [
+          "specific behavior",
+          "observation/impact"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "Bíbéèrè Àforíjì Ní Tòótọ́",
+        "script": "Mo fẹ́ béèrè àforíjì fún [ìgbésẹ̀ pàtó]. Mo lè rí bí ó ṣe kàn ọ́, mo sì gba apá mi nínú ẹ̀bi. Mo ti pinnu láti [ìyípadà pàtó]. Ṣé a lè sọ̀rọ̀ nípa bí a óò ṣe tẹ̀síwájú?",
+        "placeholders": [
+          "specific action",
+          "specific change"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Bíbẹ̀rẹ̀ Ìjíròrò Líle",
+        "script": "Nǹkan kan wà tí mo ti ń rò láti sọ. Mo ti ń nímọ̀lára [ìmọ̀lára náà] nítorí mo nílò [àìní náà] síi. Ṣé o óò ṣí sílẹ̀ sí [ìbéèrè pàtó]?",
+        "placeholders": [
+          "emotion",
+          "need",
+          "specific request"
+        ]
+      }
+    ],
+    "howToSummary": "Àwọn ọ̀rọ̀ tí a ti kọ tẹ́lẹ̀ fún àwọn ìjíròrò líle. Yan ọ̀kan, fi àlàyé rẹ kún ààyè tí ó ṣí, kí o sì lo gẹ́gẹ́ bí ó ti rí tàbí gẹ́gẹ́ bí ìbẹ̀rẹ̀.",
+    "howToSteps": [
+      "Wo nípa ẹ̀ka tàbí wo gbogbo àwọn ọ̀rọ̀ fún ìjíròrò tí o nílò.",
+      "Tẹ ọ̀rọ̀ kan láti ṣí i kí o sì fi àwọn àlàyé tìrẹ kún ààyè tí ó ṣí.",
+      "Ṣàtúnṣe ọ̀rọ̀ náà bí o fẹ́ títí tí ó fi dún bí ohun tí o óò sọ ní tòótọ́.",
+      "Dàkọ rẹ̀ láti lò lọ́gán, tàbí fi pamọ́ gẹ́gẹ́ bí ìfẹ́ fún ìgbà tókàn."
+    ],
+    "fillInParts": "Fi àwọn apá wọ̀nyí kún:",
+    "categories": {
+      "boundaries": "Àwọn Ààlà",
+      "help": "Bíbéèrè Fún Ìrànlọ́wọ́",
+      "feelings": "Fífihàn Ìmọ̀lára",
+      "feedback": "Fífún Èsì",
+      "repair": "Ìtúnṣe & Àforíjì",
+      "needs": "Fífihàn Àìní"
+    },
+    "allCategoriesFilter": "Gbogbo",
+    "yourFavorites": "Àwọn Ìfẹ́ Rẹ ({{count}})",
+    "saveButtonLabel": "Fi Pamọ́",
+    "savedButtonLabel": "Ti Fi Pamọ́",
+    "copiedButtonLabel": "Ti Dàkọ!",
+    "copyToClipboardButtonLabel": "Dàkọ Sí Àwo Ìdáwọ́lé"
+  },
+  "crisisCopingPlan": {
+    "title": "Ètò Ìdojúkọ Ìdààmú",
+    "description": "Dá ètò ààbò tí a ṣe fún ọ fún àwọn àsìkò líle.",
+    "introText": "Ètò ààbò tí a tò délẹ̀ tí ó dá lórí àwòṣe Stanley-Brown. Parí èyí pẹ̀lú onímọ̀-ìtọ́jú rẹ tàbí fúnra rẹ.",
+    "warningSigns": "Àwọn Àmì Ìkìlọ̀",
+    "copingStrategies": "Àwọn Ọgbọ́n Ìdojúkọ",
+    "trustedContacts": "Àwọn Olùbánisọ̀rọ̀ Tí A Gbẹ́kẹ̀lé",
+    "professionals": "Àwọn Akọ́ṣẹ́mọṣẹ́",
+    "safeEnvironment": "Àyíká Tí Ó Láàbò",
+    "reasonsToLive": "Àwọn Ìdí Láti Wà Láàyè",
+    "namePlaceholder": "Orúkọ",
+    "phonePlaceholder": "Fóònù",
+    "serviceNamePlaceholder": "Orúkọ / Iṣẹ́",
+    "safeEnvironmentPlaceholder": "Àwọn ìgbésẹ̀ tí o lè gbé láti mú àyíká rẹ láàbò sí i...",
+    "reasonsPlaceholder": "Ohun tí ó kàn ọ́ jùlọ. àwọn ènìyàn, góńgó, ẹ̀ya...",
+    "saved": "Ètò ti fi pamọ́!",
+    "savedDesc": "Ètò ìdojúkọ ìdààmú rẹ ti di ìmúdójúiwọ̀n.",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Àwọn àmì ìkìlọ̀",
+        "subtitle": "Àwọn ìrònú, ìmọ̀lára, tàbí ipò wo ló ń sọ fún ọ pé ìdààmú kan lè ń dàgbà?",
+        "placeholder": "f.à., Ìṣòro oorun, yíyàgò fún àwọn ọ̀rẹ́..."
+      },
+      "internalCoping": {
+        "title": "2. Àwọn ọgbọ́n ìdojúkọ inú",
+        "subtitle": "Àwọn nǹkan tí o lè ṣe fúnra rẹ láti yí ọkàn rẹ padà kúrò lórí ìṣòro",
+        "placeholder": "f.à., Lọ rìn, gbọ́ orin, wẹ̀..."
+      },
+      "distractionPeople": {
+        "title": "3. Àwọn ènìyàn tí ó lè yí ọkàn padà",
+        "subtitle": "Àwọn ènìyàn àti ipò àwùjọ tí ó ń fúnni ní ìyípadà ọkàn",
+        "placeholder": "f.à., Pe arábìnrin mi, ṣàbẹ̀wò sí ilé kọfí kan..."
+      },
+      "distractionPlaces": {
+        "title": "4. Àwọn ibi tí ó láàbò",
+        "subtitle": "Àwọn ibi tí o lè lọ láti nímọ̀lára àbò sí i",
+        "placeholder": "f.à., Ilé-ìkówèésí, ilé ọ̀rẹ́ kan..."
+      }
+    },
+    "supportContactsTitle": "5. Àwọn ènìyàn tí mo lè kàn sí fún ìrànlọ́wọ́",
+    "supportContactsSubtitle": "Àwọn ènìyàn tí o lè kàn sí nígbà tí o nílò ìrànlọ́wọ́",
+    "professionalsTitle": "6. Àwọn akọ́ṣẹ́mọṣẹ́ & ìlà ìdààmú",
+    "professionalsSubtitle": "Àwọn onímọ̀-ìtọ́jú, GP, ìlà ìdààmú (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Mímú àyíká láàbò",
+    "reasonsForLivingTitle": "8. Àwọn ìdí mi láti wà láàyè",
+    "saveSafetyPlanBtn": "Fi ètò ààbò pamọ́",
+    "toastSavedTitle": "Ètò ààbò ti fi pamọ́",
+    "howToSummary": "Kọ́ ètò ààbò rẹ báyìí, nígbà tí o wà ní ìbalẹ̀, kí ó lè ṣetán ní gan-an nígbà tí o nílò rẹ̀ jùlọ.",
+    "howToSteps": [
+      "Fi àwọn àmì ìkìlọ̀ àti àwọn ọgbọ́n ìdojúkọ rẹ kún ní ṣe òótọ́. Ètò yìí jẹ́ tirẹ nìkan.",
+      "Fi àwọn ènìyàn àti ibi tí ó ràn ọ́ lọ́wọ́ láti nímọ̀lára ìyípadà ọkàn tàbí ìdúróṣinṣin kún.",
+      "Ṣe àtòjọ àwọn olùbánisọ̀rọ̀ ìrànlọ́wọ́ àti àwọn akọ́ṣẹ́mọṣẹ́ kí àwọn nọ́mbà tí ó wà ní ibi kan tẹ́lẹ̀.",
+      "Fi pamọ́, kí o sì padà bọ̀ wá láti ṣe ìmúdójúiwọ̀n rẹ̀ nígbàkigbà tí ipò rẹ bá yípadà."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "Atúmọ̀ Alátakò Inú",
+    "description": "Yí ọ̀rọ̀ líle sí ara ẹni padà sí èdè àánú.",
+    "criticPlaceholder": "Kọ ọ̀rọ̀ líle tí o ń sọ fún ara rẹ sílẹ̀...",
+    "compassionatePlaceholder": "Tún kọ pẹ̀lú inú rere àti ìmọ̀...",
+    "guidingPrompts": [
+      "Kí ni o óò sọ fún ọ̀rẹ́ kan nínú ipò yìí?",
+      "Kí ni ìbẹ̀rù tàbí àìní tí ó wà lábẹ́ ẹ̀gàn yìí?",
+      "Ṣé o lè fi àlàyé kún tàbí gbà pé ó le?"
+    ],
+    "examples": [
+      {
+        "critic": "O jẹ́ ọ̀lẹ gan-an.",
+        "compassionate": "O nímọ̀lára àárẹ̀, o sì ń jàgbọ́n pẹ̀lú ìfẹ́-ọkàn. Ó dára bẹ́ẹ̀. gbogbo ènìyàn ní ọjọ́ tí agbára wọn kéré."
+      },
+      {
+        "critic": "Olùkùnà ni ọ.",
+        "compassionate": "O ń dojúkọ àwọn ìṣòro báyìí. Jíjàgbọ́n kì í túmọ̀ sí iye lórí rẹ."
+      },
+      {
+        "critic": "Kò sí ẹni tí ó fẹ́ ọ.",
+        "compassionate": "O nímọ̀lára àìsí ẹnikẹ́ni àti àìsopọ̀. Ó nílò agbára láti kàn sí ẹlòmíràn."
+      }
+    ],
+    "saved": "Ìtúmọ̀ ti fi pamọ́!",
+    "journal": "Ìwé-Ìròyìn",
+    "innerCriticSays": "Alátakò Inú ń sọ pé:",
+    "compassionateTranslationLabel": "Ìtúmọ̀ àánú:",
+    "tryThis": "Gbìyànjú Èyí:",
+    "nextTip": "Ìmọ̀ràn Tókàn",
+    "saveToLibrary": "Fi Pamọ́ Sí Ilé-Ìkówèésí",
+    "needInspiration": "O nílò ìmísí? Gbìyànjú àpẹẹrẹ kan:",
+    "yourKinderVocabulary": "Ọ̀rọ̀ Rẹ Tí Ó Rọrùn Sí I",
+    "backToTranslator": "Padà sí atúmọ̀",
+    "noTranslationsSaved": "Kò sí ìtúmọ̀ tí a fi pamọ́ síbẹ̀",
+    "startTranslating": "Bẹ̀rẹ̀ títúmọ̀",
+    "toastSavedTitle": "Ìtúmọ̀ ti fi pamọ́",
+    "toastSavedDescription": "Ti fi kún ilé-ìkówèésí ọ̀rọ̀ jẹ̀lẹ́ńkẹ́ rẹ.",
+    "toastDeletedTitle": "Ti Parẹ́",
+    "toastDeletedDescription": "Ìtúmọ̀ ti mú kúrò.",
+    "howToSummary": "Nígbà tí alátakò inú rẹ bá ga, ohun èlò yìí ràn ọ́ lọ́wọ́ láti mú ìrònú líle náà kí o sì tún un kọ ní ohùn tí ó jẹ̀lẹ́ńkẹ́ sí i, tí ó sì jẹ́ òótọ́ sí i.",
+    "howToSteps": [
+      "Kọ ohun gan-an tí alátakò inú rẹ ń sọ sílẹ̀.",
+      "Lo ìtọ́ni kan tí o bá dúró síbí kan lórí bí o óò ṣe dáhùn.",
+      "Kọ ìtúmọ̀ àánú, tí ó dọ́gba sí i ti ìrònú náà.",
+      "Fi pamọ́ sí ilé-ìkówèésí rẹ kí o lè padà sí i lẹ́yìn."
+    ]
+  },
+  "sessionPrep": {
+    "title": "Ìmúrasílẹ̀ Ìpàdé",
+    "description": "Múra sílẹ̀ fún ìpàdé ìtọ́jú rẹ pẹ̀lú àwọn ìtọ́ni tí a darí.",
+    "weekHighlights": "Àwọn Kókó Ọ̀sẹ̀ Náà",
+    "weekHighlightsPlaceholder": "Àwọn ìṣẹ̀lẹ̀, ipò, tàbí àsìkò pàtàkì tí ó farahàn…",
+    "emotionalTone": "Ohùn Ìmọ̀lára",
+    "emotionalTonePlaceholder": "Ohùn ìmọ̀lára ọ̀sẹ̀ náà. f.à. àníyàn, ìrètí sí i, àárẹ̀…",
+    "topicToExplore": "Kókó-Ẹ̀kọ́ Láti Ṣàwárí",
+    "topicToExplorePlaceholder": "Kókó-ẹ̀kọ́, àkòrí, tàbí ìmọ̀lára tí o fẹ́ ṣàwárí jùlọ…",
+    "questionsForTherapist": "Àwọn Ìbéèrè Fún Onímọ̀-Ìtọ́jú",
+    "questionsPlaceholder": "Ohunkóhun tí o ti ń ronú nípa rẹ̀ tàbí fẹ́ béèrè…",
+    "save": "Fi Pamọ́",
+    "saved": "Ìmúrasílẹ̀ ìpàdé ti fi pamọ́!",
+    "digestHeading": "Àkópọ̀ Kí Ìpàdé Tó Dé",
+    "digestSubheading": "Múra sílẹ̀ fún ìpàdé ìtọ́jú rẹ. onímọ̀-ìtọ́jú rẹ lè rí àwọn àkọsílẹ̀ wọ̀nyí",
+    "lastSaved": "Ìgbà tí ó kẹ́yìn fi pamọ́ {{time}}",
+    "weekEventsLabel": "Kí ló ṣẹlẹ̀ ní ọ̀sẹ̀ yìí?",
+    "howFeltLabel": "Báwo ni o ṣe nímọ̀lára lápapọ̀?",
+    "bringToSessionLabel": "Kí ni o fẹ́ mú wá sí ìpàdé rẹ?",
+    "questionsForTherapistLabel": "Àwọn ìbéèrè fún onímọ̀-ìtọ́jú rẹ",
+    "savingBtn": "Ń Fi Pamọ́…",
+    "saveNotesBtn": "Fi àkọsílẹ̀ ìmúrasílẹ̀ pamọ́",
+    "hidePreviousNotes": "Fi àkọsílẹ̀ tẹ́lẹ̀ pamọ́ ({{count}} ti fi pamọ́)",
+    "showPreviousNotes": "Fihàn àkọsílẹ̀ tẹ́lẹ̀ ({{count}} ti fi pamọ́)",
+    "nothingSavedYet": "Kò sí ohun tí a fi pamọ́ síbẹ̀.",
+    "fillInPrompt": "Fi ohun tí ó wà lọ́kàn rẹ kún kí ìpàdé rẹ tókàn tó dé.",
+    "toastSavedTitle": "Ìmúrasílẹ̀ ìpàdé ti fi pamọ́",
+    "toastSavedDescription": "Àwọn àkọsílẹ̀ rẹ ti ṣetán fún ìpàdé rẹ tókàn.",
+    "toastSaveFailedTitle": "Kò lè fi àkọsílẹ̀ rẹ pamọ́",
+    "howToSummary": "Kọ ohun tí ṣẹlẹ̀ ní ọ̀sẹ̀ yìí àti ohun tí o fẹ́ mẹ́nu kàn sílẹ̀, kí o lè wọlé sí ìpàdé rẹ tókàn ní ìmúrasílẹ̀ dípò kí o gbìyànjú láti rántí gbogbo rẹ̀ lójúkanná.",
+    "howToSteps": [
+      "Kọ àwọn ìṣẹ̀lẹ̀ ọ̀sẹ̀ náà àti bí wọ́n ṣe rí nígbà tí wọ́n ṣì jẹ́ tuntun sílẹ̀.",
+      "Kọ ohun kan ṣoṣo tí o fẹ́ mẹ́nu kàn jùlọ sílẹ̀.",
+      "Fi ìbéèrè kankan tí o fẹ́ béèrè lọ́wọ́ onímọ̀-ìtọ́jú rẹ kún.",
+      "Fi pamọ́, kí o sì mú wá ṣáájú kí ìpàdé rẹ tó bẹ̀rẹ̀."
+    ]
   }
 }
