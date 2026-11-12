@@ -64,7 +64,7 @@ export function ConceptFeatures({ audience }: { audience: Audience }) {
           <Link to="/become-therapist" className="inline-flex items-center gap-2 rounded-full border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted" style={{ borderColor: 'var(--ll-border)' }}>
             <Stethoscope className="h-4 w-4 text-forest" aria-hidden="true" />{t('concept.forProviders', 'For providers')}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-          <Link to="/enterprise" className="inline-flex items-center gap-2 rounded-full border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted" style={{ borderColor: 'var(--ll-border)' }}>
+          <Link to="/organisations" className="inline-flex items-center gap-2 rounded-full border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted" style={{ borderColor: 'var(--ll-border)' }}>
             <Building2 className="h-4 w-4 text-forest" aria-hidden="true" />{t('concept.forOrganisations', 'For organisations')}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>

@@ -481,5 +481,66 @@
     "trustPrivate": "Privat und sicher",
     "trustFree": "Kostenlos, keine Kreditkarte nötig",
     "trustAvailable": "Weltweit verfügbar"
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink für Organisationen",
+    "metaDescription": "Private, strukturierte Unterstützung für die psychische Gesundheit für Universitäten und Arbeitsplätze, verbunden mit professioneller Betreuung.",
+    "navForIndividuals": "Für Einzelpersonen & Therapeuten",
+    "navGetStarted": "Jetzt starten",
+    "eyebrow": "Für Organisationen",
+    "heading": "Strukturierte Unterstützung für das Wohlbefinden Ihrer gesamten Gemeinschaft.",
+    "subheading": "Theralink hilft Universitäten und Unternehmen, kontinuierliche, zugängliche Unterstützung für die psychische Gesundheit anzubieten, verbunden mit professioneller Betreuung, wenn sie benötigt wird.",
+    "ctaPrimary": "Richten Sie Ihre Organisation ein",
+    "ctaSecondary": "Sprechen Sie mit uns",
+    "audiences": {
+      "universities": {
+        "title": "Universitäten",
+        "body": "Bieten Sie Studierenden private, praktische Unterstützung, die zwischen Terminen und außerhalb der Bürozeiten verfügbar ist."
+      },
+      "workplaces": {
+        "title": "Arbeitsplätze",
+        "body": "Bieten Sie Teams therapeutische Werkzeuge, geführte Programme und einen klaren Weg zu professioneller Betreuung."
+      },
+      "private": {
+        "title": "Privatsphäre von Grund auf",
+        "body": "Führungskräfte sehen nur anonymisierte, aggregierte Wohlbefindens-Trends. Niemals individuelle Einträge."
+      }
+    },
+    "featuresHeading": "Alles, was Ihre Mitarbeitenden brauchen, an einem privaten Ort",
+    "features": {
+      "trends": {
+        "title": "Aggregierte Wohlbefindens-Trends",
+        "body": "Sehen Sie, wie es Ihrer Gemeinschaft insgesamt geht, wobei kleine Gruppen zum Schutz der Identität ausgeblendet werden."
+      },
+      "care": {
+        "title": "Verbunden mit echter Betreuung",
+        "body": "Mitglieder können von Selbsthilfe-Werkzeugen zu einem lizenzierten Therapeuten wechseln, wenn sie mehr benötigen."
+      },
+      "seats": {
+        "title": "Einfache Platzverwaltung",
+        "body": "Laden Sie Mitglieder mit einem Code ein, organisieren Sie Abteilungen und verfolgen Sie Plätze an einem Ort."
+      },
+      "tools": {
+        "title": "Werkzeuge für jeden Tag",
+        "body": "Geführte Akut-Übungen, Check-ins, Programme und ein privates Tagebuch."
+      }
+    },
+    "howItWorksHeading": "So funktioniert es",
+    "steps": {
+      "step1": {
+        "title": "Richten Sie Ihre Organisation ein",
+        "body": "Erstellen Sie Ihren Arbeitsbereich und wählen Sie, wie viele Plätze Sie benötigen."
+      },
+      "step2": {
+        "title": "Laden Sie Ihre Mitarbeitenden ein",
+        "body": "Teilen Sie einen Einladungscode. Mitglieder treten privat mit ihrem eigenen Konto bei."
+      },
+      "step3": {
+        "title": "Unterstützung, mit Privatsphäre",
+        "body": "Mitglieder nutzen Theralink frei. Sie sehen nur anonymisierte, zusammengefasste Trends."
+      }
+    },
+    "finalHeading": "Bringen Sie Theralink in Ihre Organisation",
+    "finalBody": "Theralink ist kein Notdienst. Mitgliedern werden stets lokale Hilfsangebote für Notfälle angezeigt."
   }
 }

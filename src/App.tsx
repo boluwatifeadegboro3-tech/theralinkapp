@@ -80,6 +80,7 @@ const Assessment = lazyWithRetry(() => import("./pages/Assessment"));
 const TherapistClient = lazyWithRetry(() => import("./pages/TherapistClient"));
 const Enterprise = lazyWithRetry(() => import("./pages/Enterprise"));
 const EnterpriseSetup = lazyWithRetry(() => import("./pages/EnterpriseSetup"));
+const OrganisationsLanding = lazyWithRetry(() => import("./pages/OrganisationsLanding"));
 const TherapistMarketplace = lazyWithRetry(() => import("./pages/TherapistMarketplace"));
 const TherapistProfilePage = lazyWithRetry(() => import("./pages/TherapistProfilePage"));
 const BecomeTherapist = lazyWithRetry(() => import("./pages/BecomeTherapist"));
@@ -351,6 +352,7 @@ const router = createBrowserRouter(
         { path: "/become-therapist", element: <BecomeTherapist /> },
         { path: "/therapist-signup", element: <Navigate to="/therapist/onboarding" replace /> },
         { path: "/therapist-pending", element: <TherapistPending /> },
+        { path: "/organisations", element: <OrganisationsLanding /> },
         { path: "/enterprise", element: <Enterprise /> },
         { path: "/enterprise/setup", element: <EnterpriseSetup /> },
         { path: "/assessment/:type", element: <RequireAuth><Assessment /></RequireAuth> },

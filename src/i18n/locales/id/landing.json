@@ -480,5 +480,66 @@
     "trustPrivate": "Privat dan aman",
     "trustFree": "Gratis, tanpa kartu kredit",
     "trustAvailable": "Tersedia di seluruh dunia"
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink untuk organisasi",
+    "metaDescription": "Dukungan kesejahteraan mental yang privat dan terstruktur untuk universitas dan tempat kerja, terhubung dengan perawatan profesional.",
+    "navForIndividuals": "Untuk individu & terapis",
+    "navGetStarted": "Mulai",
+    "eyebrow": "Untuk organisasi",
+    "heading": "Dukungan kesejahteraan terstruktur untuk seluruh komunitas Anda.",
+    "subheading": "Theralink membantu universitas dan bisnis memberikan dukungan kesejahteraan mental yang berkelanjutan dan mudah diakses, terhubung dengan perawatan profesional saat dibutuhkan.",
+    "ctaPrimary": "Siapkan organisasi Anda",
+    "ctaSecondary": "Bicara dengan kami",
+    "audiences": {
+      "universities": {
+        "title": "Universitas",
+        "body": "Berikan mahasiswa dukungan privat dan praktis yang tersedia di antara janji temu dan di luar jam kerja."
+      },
+      "workplaces": {
+        "title": "Tempat kerja",
+        "body": "Tawarkan tim alat terapeutik, program terpandu, dan jalur yang jelas menuju perawatan profesional."
+      },
+      "private": {
+        "title": "Privat sejak dirancang",
+        "body": "Pemimpin hanya melihat tren kesejahteraan agregat dan anonim. Tidak pernah entri individu."
+      }
+    },
+    "featuresHeading": "Semua yang dibutuhkan orang-orang Anda, di satu tempat privat",
+    "features": {
+      "trends": {
+        "title": "Tren kesejahteraan agregat",
+        "body": "Lihat bagaimana komunitas Anda secara keseluruhan, dengan kelompok kecil disembunyikan untuk melindungi identitas."
+      },
+      "care": {
+        "title": "Terhubung dengan perawatan nyata",
+        "body": "Anggota dapat beralih dari alat bantu mandiri ke terapis berlisensi saat mereka membutuhkan lebih banyak."
+      },
+      "seats": {
+        "title": "Manajemen kursi yang sederhana",
+        "body": "Undang anggota dengan kode, atur departemen, dan lacak kursi di satu tempat."
+      },
+      "tools": {
+        "title": "Alat untuk setiap hari",
+        "body": "Latihan Right Now terpandu, check-in, program, dan jurnal pribadi."
+      }
+    },
+    "howItWorksHeading": "Cara kerjanya",
+    "steps": {
+      "step1": {
+        "title": "Siapkan organisasi Anda",
+        "body": "Buat ruang kerja Anda dan pilih berapa banyak kursi yang Anda butuhkan."
+      },
+      "step2": {
+        "title": "Undang orang-orang Anda",
+        "body": "Bagikan kode undangan. Anggota bergabung secara privat dengan akun mereka sendiri."
+      },
+      "step3": {
+        "title": "Dukungan, dengan privasi",
+        "body": "Anggota menggunakan Theralink dengan bebas. Anda hanya melihat tren anonim yang digabungkan."
+      }
+    },
+    "finalHeading": "Bawa Theralink ke organisasi Anda",
+    "finalBody": "Theralink bukan layanan darurat. Anggota selalu ditunjukkan jalur bantuan darurat setempat."
   }
 }

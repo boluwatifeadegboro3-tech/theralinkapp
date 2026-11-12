@@ -481,5 +481,66 @@
     "trustPrivate": "Gizli ve güvenli",
     "trustFree": "Ücretsiz, kredi kartı gerekmez",
     "trustAvailable": "Dünya genelinde kullanılabilir"
+  },
+  "organisationsPage": {
+    "metaTitle": "Kurumlar için Theralink",
+    "metaDescription": "Üniversiteler ve işyerleri için profesyonel bakıma bağlı, özel ve yapılandırılmış ruhsal iyi oluş desteği.",
+    "navForIndividuals": "Bireyler ve terapistler için",
+    "navGetStarted": "Başlayın",
+    "eyebrow": "Kurumlar için",
+    "heading": "Tüm topluluğunuz için yapılandırılmış iyi oluş desteği.",
+    "subheading": "Theralink, üniversitelerin ve işletmelerin, ihtiyaç duyulduğunda profesyonel bakıma bağlanan, sürekli ve erişilebilir ruhsal iyi oluş desteği sunmasına yardımcı olur.",
+    "ctaPrimary": "Kurumunuzu oluşturun",
+    "ctaSecondary": "Bizimle konuşun",
+    "audiences": {
+      "universities": {
+        "title": "Üniversiteler",
+        "body": "Öğrencilere randevular arasında ve mesai saatleri dışında da erişilebilen özel, pratik destek sunun."
+      },
+      "workplaces": {
+        "title": "İşyerleri",
+        "body": "Ekiplere terapötik araçlar, rehberli programlar ve profesyonel bakıma giden net bir yol sunun."
+      },
+      "private": {
+        "title": "Tasarımdan itibaren gizlilik",
+        "body": "Liderler yalnızca anonimleştirilmiş, toplu iyi oluş eğilimlerini görür. Bireysel kayıtlar asla görünmez."
+      }
+    },
+    "featuresHeading": "İnsanlarınızın ihtiyaç duyduğu her şey, tek bir özel alanda",
+    "features": {
+      "trends": {
+        "title": "Toplu iyi oluş eğilimleri",
+        "body": "Kimliği korumak için küçük grupların gizlendiği, topluluğunuzun genel durumunu görün."
+      },
+      "care": {
+        "title": "Gerçek bakıma bağlı",
+        "body": "Üyeler daha fazlasına ihtiyaç duyduklarında kendi kendine yardım araçlarından lisanslı bir terapiste geçebilir."
+      },
+      "seats": {
+        "title": "Basit koltuk yönetimi",
+        "body": "Üyeleri bir kodla davet edin, departmanları düzenleyin ve koltukları tek bir yerden takip edin."
+      },
+      "tools": {
+        "title": "Her gün için araçlar",
+        "body": "Rehberli Right Now egzersizleri, check-in'ler, programlar ve özel bir günlük."
+      }
+    },
+    "howItWorksHeading": "Nasıl çalışır",
+    "steps": {
+      "step1": {
+        "title": "Kurumunuzu oluşturun",
+        "body": "Çalışma alanınızı oluşturun ve kaç koltuğa ihtiyacınız olduğunu seçin."
+      },
+      "step2": {
+        "title": "İnsanlarınızı davet edin",
+        "body": "Bir davet kodu paylaşın. Üyeler kendi hesaplarıyla özel olarak katılır."
+      },
+      "step3": {
+        "title": "Gizlilikle birlikte destek",
+        "body": "Üyeler Theralink'i özgürce kullanır. Siz yalnızca anonimleştirilmiş, birleşik eğilimleri görürsünüz."
+      }
+    },
+    "finalHeading": "Theralink'i kurumunuza getirin",
+    "finalBody": "Theralink bir acil durum hizmeti değildir. Üyelere her zaman yerel acil yardım yolları gösterilir."
   }
 }

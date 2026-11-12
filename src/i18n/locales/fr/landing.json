@@ -567,5 +567,66 @@
     "trustPrivate": "Privé et sécurisé",
     "trustFree": "Gratuit, sans carte bancaire",
     "trustAvailable": "Disponible dans le monde entier"
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink pour les organisations",
+    "metaDescription": "Un soutien structuré et privé pour le bien-être mental destiné aux universités et aux entreprises, relié à un accompagnement professionnel.",
+    "navForIndividuals": "Pour les particuliers et les thérapeutes",
+    "navGetStarted": "Commencer",
+    "eyebrow": "Pour les organisations",
+    "heading": "Un soutien structuré pour le bien-être de toute votre communauté.",
+    "subheading": "Theralink aide les universités et les entreprises à offrir un soutien continu et accessible pour le bien-être mental, relié à un accompagnement professionnel en cas de besoin.",
+    "ctaPrimary": "Configurez votre organisation",
+    "ctaSecondary": "Parlez-nous",
+    "audiences": {
+      "universities": {
+        "title": "Universités",
+        "body": "Offrez aux étudiants un soutien privé et concret, disponible entre les rendez-vous et en dehors des heures de bureau."
+      },
+      "workplaces": {
+        "title": "Entreprises",
+        "body": "Proposez à vos équipes des outils thérapeutiques, des programmes guidés et une voie claire vers un accompagnement professionnel."
+      },
+      "private": {
+        "title": "Confidentialité intégrée",
+        "body": "Les responsables ne voient que des tendances de bien-être agrégées et anonymisées. Jamais les saisies individuelles."
+      }
+    },
+    "featuresHeading": "Tout ce dont vos membres ont besoin, dans un seul espace privé",
+    "features": {
+      "trends": {
+        "title": "Tendances de bien-être agrégées",
+        "body": "Observez l'évolution globale de votre communauté, les petits groupes étant masqués pour protéger l'identité."
+      },
+      "care": {
+        "title": "Relié à un accompagnement réel",
+        "body": "Les membres peuvent passer des outils d'auto-assistance à un thérapeute agréé lorsqu'ils ont besoin de plus."
+      },
+      "seats": {
+        "title": "Gestion simple des places",
+        "body": "Invitez des membres avec un code, organisez des services et suivez les places à un seul endroit."
+      },
+      "tools": {
+        "title": "Des outils pour chaque jour",
+        "body": "Exercices guidés pour l'instant présent, suivis quotidiens, programmes et journal privé."
+      }
+    },
+    "howItWorksHeading": "Comment ça marche",
+    "steps": {
+      "step1": {
+        "title": "Configurez votre organisation",
+        "body": "Créez votre espace de travail et choisissez le nombre de places dont vous avez besoin."
+      },
+      "step2": {
+        "title": "Invitez vos membres",
+        "body": "Partagez un code d'invitation. Les membres rejoignent en privé avec leur propre compte."
+      },
+      "step3": {
+        "title": "Un soutien, avec confidentialité",
+        "body": "Les membres utilisent Theralink librement. Vous ne voyez que des tendances anonymisées et combinées."
+      }
+    },
+    "finalHeading": "Apportez Theralink à votre organisation",
+    "finalBody": "Theralink n'est pas un service d'urgence. Les membres se voient toujours proposer les ressources d'aide urgente locales."
   }
 }

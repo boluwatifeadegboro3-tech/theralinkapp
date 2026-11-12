@@ -481,5 +481,66 @@
     "trustPrivate": "Privé en veilig",
     "trustFree": "Gratis, geen creditcard nodig",
     "trustAvailable": "Wereldwijd beschikbaar"
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink voor organisaties",
+    "metaDescription": "Privé, gestructureerde ondersteuning voor mentaal welzijn voor universiteiten en werkplekken, verbonden met professionele zorg.",
+    "navForIndividuals": "Voor individuen & therapeuten",
+    "navGetStarted": "Aan de slag",
+    "eyebrow": "Voor organisaties",
+    "heading": "Gestructureerde welzijnsondersteuning voor uw hele gemeenschap.",
+    "subheading": "Theralink helpt universiteiten en bedrijven om continue, toegankelijke ondersteuning voor mentaal welzijn te bieden, verbonden met professionele zorg wanneer dat nodig is.",
+    "ctaPrimary": "Richt uw organisatie in",
+    "ctaSecondary": "Neem contact op",
+    "audiences": {
+      "universities": {
+        "title": "Universiteiten",
+        "body": "Bied studenten privé, praktische ondersteuning die er is tussen afspraken door en buiten kantooruren."
+      },
+      "workplaces": {
+        "title": "Werkplekken",
+        "body": "Bied teams therapeutische tools, begeleide programma's en een duidelijke route naar professionele zorg."
+      },
+      "private": {
+        "title": "Privacy vanaf het ontwerp",
+        "body": "Leidinggevenden zien alleen geanonimiseerde, geaggregeerde welzijnstrends. Nooit individuele invoer."
+      }
+    },
+    "featuresHeading": "Alles wat uw mensen nodig hebben, op één privéplek",
+    "features": {
+      "trends": {
+        "title": "Geaggregeerde welzijnstrends",
+        "body": "Zie hoe het met uw gemeenschap als geheel gaat, waarbij kleine groepen worden verborgen om identiteit te beschermen."
+      },
+      "care": {
+        "title": "Verbonden met echte zorg",
+        "body": "Leden kunnen overstappen van zelfhulptools naar een erkende therapeut wanneer ze meer nodig hebben."
+      },
+      "seats": {
+        "title": "Eenvoudig plaatsbeheer",
+        "body": "Nodig leden uit met een code, organiseer afdelingen en volg plaatsen op één plek."
+      },
+      "tools": {
+        "title": "Tools voor elke dag",
+        "body": "Begeleide Right Now-oefeningen, check-ins, programma's en een privédagboek."
+      }
+    },
+    "howItWorksHeading": "Hoe het werkt",
+    "steps": {
+      "step1": {
+        "title": "Richt uw organisatie in",
+        "body": "Maak uw werkruimte aan en kies hoeveel plaatsen u nodig heeft."
+      },
+      "step2": {
+        "title": "Nodig uw mensen uit",
+        "body": "Deel een uitnodigingscode. Leden sluiten zich privé aan met hun eigen account."
+      },
+      "step3": {
+        "title": "Ondersteuning, met privacy",
+        "body": "Leden gebruiken Theralink vrijelijk. U ziet alleen geanonimiseerde, gecombineerde trends."
+      }
+    },
+    "finalHeading": "Breng Theralink naar uw organisatie",
+    "finalBody": "Theralink is geen noodhulpdienst. Leden krijgen altijd lokale noodhulproutes te zien."
   }
 }

@@ -481,5 +481,66 @@
     "trustPrivate": "私密且安全",
     "trustFree": "免费，无需信用卡",
     "trustAvailable": "全球可用"
+  },
+  "organisationsPage": {
+    "metaTitle": "面向机构的 Theralink",
+    "metaDescription": "面向大学和职场的私密、结构化心理健康支持，与专业护理相连接。",
+    "navForIndividuals": "面向个人和治疗师",
+    "navGetStarted": "开始使用",
+    "eyebrow": "面向机构",
+    "heading": "为您的整个社区提供结构化的健康支持。",
+    "subheading": "Theralink 帮助大学和企业提供持续、便捷的心理健康支持，并在需要时与专业护理相连接。",
+    "ctaPrimary": "设置您的机构",
+    "ctaSecondary": "联系我们",
+    "audiences": {
+      "universities": {
+        "title": "大学",
+        "body": "为学生提供私密、实用的支持，在预约之间和办公时间之外也能随时获得。"
+      },
+      "workplaces": {
+        "title": "职场",
+        "body": "为团队提供心理疗愈工具、引导式项目以及通往专业护理的清晰路径。"
+      },
+      "private": {
+        "title": "从设计之初就保护隐私",
+        "body": "管理者只能看到匿名的、汇总的健康趋势，绝不会看到个人条目。"
+      }
+    },
+    "featuresHeading": "您的成员所需的一切，尽在一个私密空间",
+    "features": {
+      "trends": {
+        "title": "汇总的健康趋势",
+        "body": "查看您整个社区的总体状况，小群体数据会被隐藏以保护身份。"
+      },
+      "care": {
+        "title": "与真实护理相连接",
+        "body": "当成员需要更多帮助时，可以从自助工具过渡到持证治疗师。"
+      },
+      "seats": {
+        "title": "简单的席位管理",
+        "body": "使用邀请码邀请成员，整理部门，并在一处跟踪席位。"
+      },
+      "tools": {
+        "title": "每日可用的工具",
+        "body": "引导式 Right Now 练习、打卡、项目以及私密日记。"
+      }
+    },
+    "howItWorksHeading": "运作方式",
+    "steps": {
+      "step1": {
+        "title": "设置您的机构",
+        "body": "创建您的工作区，并选择所需的席位数量。"
+      },
+      "step2": {
+        "title": "邀请您的成员",
+        "body": "分享邀请码。成员使用自己的账户私密加入。"
+      },
+      "step3": {
+        "title": "有隐私保障的支持",
+        "body": "成员自由使用 Theralink。您只能看到匿名化、合并后的趋势。"
+      }
+    },
+    "finalHeading": "将 Theralink 带入您的机构",
+    "finalBody": "Theralink 不是紧急服务。成员始终会看到当地的紧急求助途径。"
   }
 }

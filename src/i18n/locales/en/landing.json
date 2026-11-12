@@ -480,5 +480,66 @@
     },
     "questionsPrefix": "Questions about privacy or security? Email",
     "disclaimer": "This page is maintained by the Theralink team to answer common security and privacy questions about the platform. It describes our own practices and is not an independent certification or audit."
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink for organisations",
+    "metaDescription": "Private, structured mental wellbeing support for universities and workplaces, connected to professional care.",
+    "navForIndividuals": "For individuals & therapists",
+    "navGetStarted": "Get started",
+    "eyebrow": "For organisations",
+    "heading": "Structured wellbeing support for your whole community.",
+    "subheading": "Theralink helps universities and businesses provide continuous, accessible mental wellbeing support, connected to professional care when it is needed.",
+    "ctaPrimary": "Set up your organisation",
+    "ctaSecondary": "Talk to us",
+    "audiences": {
+      "universities": {
+        "title": "Universities",
+        "body": "Give students private, practical support that is there between appointments and outside office hours."
+      },
+      "workplaces": {
+        "title": "Workplaces",
+        "body": "Offer teams therapeutic tools, guided programmes and a clear route to professional care."
+      },
+      "private": {
+        "title": "Private by design",
+        "body": "Leaders see anonymised, aggregate wellbeing trends only. Never individual entries."
+      }
+    },
+    "featuresHeading": "Everything your people need, in one private place",
+    "features": {
+      "trends": {
+        "title": "Aggregate wellbeing trends",
+        "body": "See how your community is doing overall, with small groups hidden to protect identity."
+      },
+      "care": {
+        "title": "Connected to real care",
+        "body": "Members can move from self-help tools to a licensed therapist when they need more."
+      },
+      "seats": {
+        "title": "Simple seat management",
+        "body": "Invite members with a code, organise departments and track seats in one place."
+      },
+      "tools": {
+        "title": "Tools for every day",
+        "body": "Guided Right Now exercises, check-ins, programmes and a private journal."
+      }
+    },
+    "howItWorksHeading": "How it works",
+    "steps": {
+      "step1": {
+        "title": "Set up your organisation",
+        "body": "Create your workspace and choose how many seats you need."
+      },
+      "step2": {
+        "title": "Invite your people",
+        "body": "Share an invite code. Members join privately with their own account."
+      },
+      "step3": {
+        "title": "Support, with privacy",
+        "body": "Members use Theralink freely. You see only anonymised, combined trends."
+      }
+    },
+    "finalHeading": "Bring Theralink to your organisation",
+    "finalBody": "Theralink is not an emergency service. Members are always shown local urgent-help routes."
   }
 }

@@ -480,5 +480,66 @@
     "trustPrivate": "Riêng tư và bảo mật",
     "trustFree": "Miễn phí, không cần thẻ tín dụng",
     "trustAvailable": "Có sẵn trên toàn thế giới"
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink dành cho tổ chức",
+    "metaDescription": "Hỗ trợ sức khỏe tâm thần riêng tư, có cấu trúc dành cho các trường đại học và nơi làm việc, kết nối với dịch vụ chăm sóc chuyên nghiệp.",
+    "navForIndividuals": "Dành cho cá nhân & nhà trị liệu",
+    "navGetStarted": "Bắt đầu",
+    "eyebrow": "Dành cho tổ chức",
+    "heading": "Hỗ trợ sức khỏe tinh thần có cấu trúc cho toàn bộ cộng đồng của bạn.",
+    "subheading": "Theralink giúp các trường đại học và doanh nghiệp cung cấp hỗ trợ sức khỏe tâm thần liên tục, dễ tiếp cận, kết nối với dịch vụ chăm sóc chuyên nghiệp khi cần thiết.",
+    "ctaPrimary": "Thiết lập tổ chức của bạn",
+    "ctaSecondary": "Trò chuyện với chúng tôi",
+    "audiences": {
+      "universities": {
+        "title": "Trường đại học",
+        "body": "Cung cấp cho sinh viên sự hỗ trợ riêng tư, thiết thực, luôn sẵn sàng giữa các cuộc hẹn và ngoài giờ làm việc."
+      },
+      "workplaces": {
+        "title": "Nơi làm việc",
+        "body": "Cung cấp cho các nhóm công cụ trị liệu, chương trình có hướng dẫn và lộ trình rõ ràng đến dịch vụ chăm sóc chuyên nghiệp."
+      },
+      "private": {
+        "title": "Riêng tư ngay từ thiết kế",
+        "body": "Lãnh đạo chỉ thấy các xu hướng sức khỏe tổng hợp, ẩn danh. Không bao giờ thấy các mục nhập cá nhân."
+      }
+    },
+    "featuresHeading": "Mọi thứ mọi người của bạn cần, trong một không gian riêng tư",
+    "features": {
+      "trends": {
+        "title": "Xu hướng sức khỏe tổng hợp",
+        "body": "Xem tình hình chung của cộng đồng bạn, với các nhóm nhỏ được ẩn đi để bảo vệ danh tính."
+      },
+      "care": {
+        "title": "Kết nối với dịch vụ chăm sóc thực sự",
+        "body": "Thành viên có thể chuyển từ các công cụ tự trợ giúp sang nhà trị liệu được cấp phép khi họ cần nhiều hơn."
+      },
+      "seats": {
+        "title": "Quản lý chỗ đơn giản",
+        "body": "Mời thành viên bằng mã, sắp xếp các phòng ban và theo dõi số chỗ ở một nơi."
+      },
+      "tools": {
+        "title": "Công cụ cho mỗi ngày",
+        "body": "Bài tập Right Now có hướng dẫn, check-in, chương trình và nhật ký riêng tư."
+      }
+    },
+    "howItWorksHeading": "Cách thức hoạt động",
+    "steps": {
+      "step1": {
+        "title": "Thiết lập tổ chức của bạn",
+        "body": "Tạo không gian làm việc của bạn và chọn số lượng chỗ bạn cần."
+      },
+      "step2": {
+        "title": "Mời mọi người của bạn",
+        "body": "Chia sẻ mã mời. Thành viên tham gia riêng tư bằng tài khoản của chính họ."
+      },
+      "step3": {
+        "title": "Hỗ trợ, cùng với sự riêng tư",
+        "body": "Thành viên sử dụng Theralink một cách tự do. Bạn chỉ thấy các xu hướng ẩn danh, kết hợp."
+      }
+    },
+    "finalHeading": "Mang Theralink đến tổ chức của bạn",
+    "finalBody": "Theralink không phải là dịch vụ khẩn cấp. Thành viên luôn được chỉ dẫn các kênh trợ giúp khẩn cấp tại địa phương."
   }
 }
