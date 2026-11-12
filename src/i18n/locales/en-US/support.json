@@ -1,0 +1,281 @@
+{
+  "officialPage": {
+    "pageTitle": "Official Theralink | Verify our domain and contacts",
+    "pageDescription": "How to confirm you are using the official Theralink website and contacting a real Theralink address.",
+    "trustCentre": "← Trust Center",
+    "heading": "Official Theralink",
+    "intro": "Theralink is a between-session mental wellbeing product. People can use it on their own to check in, reflect and notice patterns, and can choose to share selected information with a therapist where a connection exists.",
+    "officialDomainTitle": "Official domain",
+    "officialDomainBody": "Our only official website is <1>{{domain}}</1> (including <3>www.{{domain}}</3>). Check the address bar before signing in or sharing anything personal.",
+    "confirmedEmailsTitle": "Confirmed email addresses",
+    "notFromUs": "Any email that does not end in <1>@{{domain}}</1> is not from us.",
+    "neverAskTitle": "What we will never ask for",
+    "neverAskBody": "Theralink will never ask for your password or a one-time authentication code by email, message or phone. If you receive a request like that, do not respond, and report it to <1>{{email}}</1>.",
+    "beforeSharingTitle": "Before you share anything sensitive",
+    "beforeSharingBody": "Confirm the domain, confirm the sender address, and open Theralink directly rather than through a link you were sent. Official social accounts will be listed here once they are confirmed.",
+    "footerDisclaimer": "Theralink is not an emergency or crisis service and is not monitored continuously.",
+    "findCrisisSupport": "Find crisis support"
+  },
+  "header": {
+    "title": "Chat with Thera",
+    "backToDashboard": "Dashboard"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Voice input error",
+    "voiceErrors": {
+      "notAllowed": "Microphone access denied. Please enable it in your browser settings.",
+      "noSpeech": "No speech detected. Please try again.",
+      "audioCapture": "No microphone found. Please check your device.",
+      "network": "Network error. Please check your connection.",
+      "default": "Voice input failed. Please try again."
+    },
+    "transcribing": "Transcribing...",
+    "listeningSpeakNow": "Listening... speak now",
+    "aiDisclaimer": "Theralink can make mistakes. Not a substitute for professional care."
+  },
+  "chat": {
+    "placeholder": "Message Thera...",
+    "limitReachedPlaceholder": "Daily limit reached - upgrade to continue",
+    "send": "Send",
+    "typing": "Thera is typing...",
+    "newConversation": "New Conversation",
+    "conversations": "Conversations",
+    "noConversations": "No conversations yet",
+    "startChat": "Start a conversation",
+    "welcomeTitle": "How can I help you today?",
+    "defaultGreeting": "Hey. What's on your mind?"
+  },
+  "messages": {
+    "welcome": "Hey! I'm Thera, and I'm here for you. How are you feeling today?",
+    "error": "Sorry, something went wrong. Please try again.",
+    "limit": "You've reached your daily message limit.",
+    "limitReached": "Daily limit reached",
+    "upgradePrompt": "Upgrade to Premium for unlimited conversations with me.",
+    "loadError": "Error loading conversation",
+    "tryAgain": "Please try again",
+    "signInRequired": "Sign in to chat with Thera",
+    "signInRequiredDesc": "Your conversations are private to your account.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "paymentRequired": "Service temporarily unavailable. Please try again later.",
+    "serviceUnavailable": "Thera is temporarily unavailable. Please try again in a moment.",
+    "connectionFailed": "Failed to connect",
+    "emptyResponse": "Thera is taking a moment. Please try sending that again.",
+    "timeoutTitle": "Thera is taking a moment",
+    "timeoutDesc": "No response yet. Please try again.",
+    "retryHint": "That message did not go through. Please try again.",
+    "connectionIssue": "Connection issue",
+    "deleteError": "Error deleting conversation"
+  },
+  "suggestions": {
+    "title": "Suggested Topics",
+    "anxiety": "I'm feeling anxious about an upcoming situation",
+    "moodPatterns": "Help me understand my mood patterns",
+    "groundingTechniques": "What are some grounding techniques?",
+    "stressManagement": "How can I manage stress better?",
+    "stress": "I'm stressed about work",
+    "sleep": "I can't sleep well",
+    "mood": "My mood has been low",
+    "relationships": "I'm having relationship issues"
+  },
+  "disclaimer": {
+    "title": "AI Support Disclaimer",
+    "text": "Thera provides supportive conversation but is not a replacement for professional mental healthcare. If you're in crisis, please reach out to a mental health professional or emergency services."
+  },
+  "feedback": {
+    "helpful": "Was this helpful?",
+    "yes": "Yes",
+    "no": "No",
+    "thankYou": "Thank you for your feedback"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink is not an emergency or crisis service and is not monitored continuously. If you may be in immediate danger, contact your local emergency services now.",
+    "ariaLabel": "Crisis support",
+    "chooseCountry": "Choose your country to see relevant support",
+    "searchCountries": "Search countries",
+    "noCountryFound": "No country found.",
+    "showingSupportFor": "Showing support for {{country}}.",
+    "browserSuggests": "Your browser suggests {{country}}.",
+    "useCountry": "Use {{country}}",
+    "immediateDangerTitle": "If you may be in immediate danger",
+    "callNumber": "Call {{number}} ({{label}})",
+    "callLine": "Call {{number}}",
+    "textLine": "Text {{number}}",
+    "chatOnline": "Chat online (opens {{hostname}})",
+    "sourceLine": "Source: {{source}} · Last verified {{lastVerified}} · Next review {{nextReview}}",
+    "verifiedElsewhere": "Verified helplines for {{country}} are listed in our partner directory.",
+    "contactLocalEmergency": "Contact your local emergency number if you may be in immediate danger, or open the directory below for helplines in {{country}}.",
+    "openDirectory": "Open {{name}} (leaves Theralink)",
+    "directoryDescription": "A free directory of verified helplines in over 130 countries.",
+    "emergencyLabel": "Emergency services",
+    "hours24_7": "24 hours, every day",
+    "lines": {
+      "lifeline988": {
+        "description": "Free, confidential support for people in distress."
+      },
+      "samaritans": {
+        "description": "Someone to talk to, whatever you are going through."
+      },
+      "shout": {
+        "description": "Text-based support if talking out loud feels like too much."
+      },
+      "nhs111": {
+        "description": "Urgent medical and mental health help that is not life-threatening."
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Need urgent help?",
+    "dialogTitle": "Urgent support"
+  },
+  "supportLink": {
+    "defaultLabel": "contact the Theralink team"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "I noticed you updated what you're carrying. Tell me more about what's been happening.",
+      "chips": [
+        "Where do I start?",
+        "Something changed",
+        "Sit with me"
+      ]
+    },
+    "todaysFocus": {
+      "content": "You opened today's focus. What's most alive for you in it right now?",
+      "chips": [
+        "Talk it through",
+        "I feel stuck",
+        "Help me start"
+      ]
+    },
+    "rightNow": {
+      "content": "You came here from Right Now. What's happening in your body or mind at this moment?",
+      "chips": [
+        "I need to calm down",
+        "I feel overwhelmed",
+        "Let's slow down"
+      ]
+    },
+    "laterToday": {
+      "content": "You opened Later Today. How do you want the rest of the day to feel?",
+      "chips": [
+        "I need a plan",
+        "I'm anxious about later",
+        "Help me pace myself"
+      ]
+    },
+    "tonight": {
+      "content": "You opened tonight's step. What felt heaviest today?",
+      "chips": [
+        "Wind me down",
+        "I can't sleep",
+        "Reflect with me"
+      ]
+    },
+    "reflection": {
+      "content": "You're heading into reflection. What would help most, unpacking something or just being heard?",
+      "chips": [
+        "Just listen",
+        "Help me unpack",
+        "Name what I feel"
+      ]
+    },
+    "journalPrompt": {
+      "content": "You came from a journal prompt. Want to talk through what's coming up before you write?",
+      "chips": [
+        "Let's talk it out",
+        "Help me find words",
+        "Skip and write"
+      ]
+    },
+    "notification": {
+      "content": "You came here from a notification. What made you tap through?",
+      "chips": [
+        "A feeling",
+        "Something happened",
+        "Just checking in"
+      ]
+    },
+    "moodInsight": {
+      "content": "You opened this from a mood insight. Has anything changed since your last check-in?",
+      "chips": [
+        "Yes, a lot",
+        "A little",
+        "Not really"
+      ]
+    },
+    "moment": {
+      "content": "You just came from: “{{label}}”. Do you want to stay with it, or move through what’s underneath?",
+      "chips": [
+        "Stay with it",
+        "What's underneath?",
+        "Ground me"
+      ]
+    },
+    "focusComplete": {
+      "content": "You worked through today's plan. How are you actually feeling now that it's done?",
+      "chips": [
+        "Lighter",
+        "Still heavy",
+        "Somewhere in between"
+      ]
+    },
+    "pulse": {
+      "content": "You just checked in with a quick pulse. What's underneath that right now?",
+      "chips": [
+        "Talk it through",
+        "I need a hand",
+        "Just checking in"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "You came here from a grounding exercise. Whether it helped or not, I'm here, tell me what's going on.",
+      "chips": [
+        "Still struggling",
+        "It helped a little",
+        "I need to talk"
+      ]
+    },
+    "carryingUpdateWithLabel": "I just named \"{{label}}\" as what's loudest. I'd like to talk through it.",
+    "withRef": {
+      "content": "I can see what you were just working through: \"{{ref}}\". Let's pick up from there.",
+      "chips": [
+        "Let's continue",
+        "Something's changed",
+        "Start fresh instead"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Private to you",
+    "newChatLabel": "New chat",
+    "historyLabel": "History",
+    "history": {
+      "subtitle": "Here for you, always."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Talk it through. I'll listen.",
+      "adjustTone": "Adjust tone and pronouns"
+    },
+    "crisisDialog": {
+      "title": "Your safety matters most",
+      "description": "It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.",
+      "resourcesLabel": "Crisis resources:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (free, 24/7)",
+      "shout": "📱 Shout: Text HELLO to 85258",
+      "international": "🌍 International: visit /get-help",
+      "viewAllResources": "View All Crisis Resources",
+      "continueAnyway": "Continue chatting with Thera anyway"
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Thanks for checking in. I can see your check-in, so we can pick up from there. What feels most worth talking about right now?",
+    "noTopic": "Thanks for checking in. I can see your check-in, so we can pick up from there. What feels most worth talking about right now?",
+    "chips": [
+      "There's more to it",
+      "I just need to vent",
+      "Sit with me for a bit"
+    ]
+  }
+}

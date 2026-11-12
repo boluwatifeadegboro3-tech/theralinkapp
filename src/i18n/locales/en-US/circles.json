@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Peer Support Circles",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "myCircles": "My Circles",
+    "availableCircles": "Available Circles",
+    "noCircles": "No circles available",
+    "joinWaitlist": "Join Waitlist"
+  },
+  "card": {
+    "members": "{{count}} members",
+    "maxSize": "Max {{count}}",
+    "spotsLeft": "{{count}} spots left",
+    "full": "Full",
+    "join": "Join Circle",
+    "leave": "Leave Circle",
+    "joined": "Joined",
+    "waitlisted": "On Waitlist",
+    "nextSession": "Next Session",
+    "schedule": "Schedule"
+  },
+  "session": {
+    "notes": "Session Notes",
+    "keyTakeaways": "Key Takeaways",
+    "actionItems": "Action Items",
+    "saveNotes": "Save Notes",
+    "noNotes": "No notes yet"
+  },
+  "agenda": {
+    "title": "Session Agenda",
+    "objective": "Objective",
+    "steps": "Discussion Steps",
+    "exercise": "Guided Exercise"
+  },
+  "rules": {
+    "title": "Community Guidelines",
+    "respectful": "Be respectful and supportive",
+    "confidential": "Keep discussions confidential",
+    "noAdvice": "Share experiences, not advice",
+    "safeSpace": "This is a safe space"
+  },
+  "waitlist": {
+    "invited": "You're Invited!",
+    "spotAvailable": "A spot is available",
+    "acceptInvite": "Accept Invite",
+    "declineInvite": "Decline",
+    "expiresIn": "Expires in {{hours}} hours"
+  },
+  "topics": {
+    "anxiety": "Anxiety",
+    "depression": "Depression",
+    "burnout": "Burnout",
+    "relationships": "Relationships",
+    "self-worth": "Self-Worth",
+    "overthinking": "Overthinking",
+    "general": "General Support"
+  },
+  "circlesPage": {
+    "title": "Peer Circles",
+    "subtitle": "Moderated group support sessions. No private messaging. Safe boundaries.",
+    "pagePurpose": "Explore experiences similar to yours in small, moderated peer groups.",
+    "explainer": "Circles are live, moderator-led group sessions. A trained moderator starts and guides each meeting. You'll see the join link once you're a member.",
+    "riskFlagNotice": "Access to circles is temporarily limited. Please visit the <link>Get Help page</link>.",
+    "couldNotLoadCircles": "We could not load the circles just now. Your connection or our end may have hiccupped.",
+    "noCirclesAvailable": "There aren't any circles open to join right now. Check back soon.",
+    "tryAgain": "Try again",
+    "allSessionsFull": "All sessions full",
+    "allCirclesFullNotice": "All circles for this topic are currently full. Join the waitlist to be notified when a spot opens or a new circle is created.",
+    "anotherCircle": "another circle",
+    "premiumGate": {
+      "title": "Peer Circles are a Premium Feature",
+      "description": "Connect with others on similar journeys in moderated, safe group sessions.",
+      "features": [
+        "11 topic-based support groups",
+        "Weekly live sessions",
+        "Professional moderation",
+        "Structured agendas"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Couldn't load circles",
+      "couldNotLoadDesc": "Pull to refresh or try again later.",
+      "errorTitle": "Error",
+      "somethingWentWrong": "Something went wrong.",
+      "onWaitlistTitle": "You're on the waitlist",
+      "onWaitlistDesc": "We'll notify you when a spot opens or another session is scheduled.",
+      "alreadyInCircleTitle": "Already in a circle",
+      "alreadyInCircleDesc": "You're a member of {{circle}}. Leave it first to join another.",
+      "oneCircleAtATime": "You can only be active in one circle at a time. Leave your current circle first.",
+      "alreadyMemberTitle": "Already a member",
+      "alreadyMemberDesc": "You are already an active member of this circle.",
+      "joinedCircleTitle": "Joined circle",
+      "joinedCircleDesc": "Welcome to the circle! Check the schedule for upcoming sessions.",
+      "leftCircleTitle": "Left circle",
+      "leftCircleDesc": "You have left the circle.",
+      "welcomeToCircleTitle": "Welcome to the circle!",
+      "welcomeToCircleDesc": "You are now an active member. Check the schedule for upcoming sessions.",
+      "inviteDeclinedTitle": "Invite declined",
+      "inviteDeclinedDesc": "You have been removed from the waitlist.",
+      "reportSubmittedTitle": "Report submitted",
+      "reportSubmittedDesc": "Thank you for helping keep our community safe."
+    }
+  },
+  "days": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "communityRulesCard": {
+    "title": "Community Rules",
+    "rules": [
+      "No self-harm instructions or graphic descriptions.",
+      "No diagnosis or medical advice.",
+      "Be respectful: no harassment, threats, hate, or coercion.",
+      "No solicitation, spam, or off-platform recruiting.",
+      "Follow session agendas and time limits.",
+      "Respect privacy. do not share personal details."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Session Agenda: {{title}}",
+    "objective": "Objective",
+    "sessionSteps": "Session Steps",
+    "guidedExercise": "Guided Exercise"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "A spot has opened up!",
+    "spotAvailableFor": "{{circleTitle}} has a spot available for you.",
+    "defaultCircleName": "A circle",
+    "acceptJoin": "Accept & Join",
+    "decline": "Decline",
+    "expired": "Expired",
+    "remainingHoursMinutes": "{{hours}}h {{minutes}}m remaining",
+    "remainingMinutes": "{{minutes}}m remaining"
+  },
+  "circleCard": {
+    "full": "Full",
+    "spotsLeft_one": "{{count}} spot left",
+    "spotsLeft_other": "{{count}} spots left",
+    "moderatorLed": "Moderator-led",
+    "member": "Member",
+    "joinMeeting": "Join Meeting",
+    "leave": "Leave",
+    "reportDialogTitle": "Report an Issue",
+    "reportDialogDescription": "Help us keep the community safe by reporting any concerns.",
+    "issueTypeLabel": "Type of Issue",
+    "selectIssueTypePlaceholder": "Select issue type",
+    "issueHarassment": "Harassment",
+    "issueInappropriateContent": "Inappropriate Content",
+    "issueCrisisBehavior": "Crisis behavior / self-harm language",
+    "issueMedicalAdvice": "Unsafe or unqualified medical advice",
+    "issueRuleViolation": "Rule or boundary violation",
+    "issueSpam": "Spam",
+    "issueOther": "Other",
+    "additionalNotesLabel": "Additional Notes (Optional)",
+    "additionalNotesPlaceholder": "Provide any additional context...",
+    "submitReport": "Submit Report",
+    "onWaitlist": "On Waitlist",
+    "fullTryAnother": "Full. try another session",
+    "joinWaitlist": "Join Waitlist",
+    "join": "Join"
+  },
+  "myCirclesSection": {
+    "heading": "My Circle",
+    "activeMember": "Active Member",
+    "scheduleTBC": "Schedule TBC",
+    "dayPlural": "{{day}}s",
+    "joinSession": "Join Session",
+    "noLinkYet": "No link yet",
+    "leave": "Leave"
+  }
+}

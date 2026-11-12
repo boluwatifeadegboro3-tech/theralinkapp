@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Therapist directories worldwide",
+    "subtitle": "Trusted public registers and directories, by region.",
+    "footer": "If you find a therapist through one of these directories, you can invite them to Theralink so they can support you between sessions here too.",
+    "regions": {
+      "uk": {
+        "label": "United Kingdom",
+        "bacp": "The UK's largest professional body for counselors and psychotherapists.",
+        "ukcp": "Find a registered psychotherapist or psychotherapeutic counselor.",
+        "babcp": "The professional body for CBT therapists in the UK.",
+        "hcpc": "Statutory regulator for clinical and counseling psychologists."
+      },
+      "us": {
+        "label": "United States",
+        "psychologyToday": "The most-used US directory. Filter by insurance, specialty, and identity.",
+        "apaLocator": "Find a licensed psychologist near you in the US.",
+        "goodTherapy": "Vetted US therapists committed to ethical, collaborative care.",
+        "inclusiveTherapists": "Culturally responsive, social justice-oriented care."
+      },
+      "ca": {
+        "label": "Canada",
+        "ccpa": "Find a Canadian Certified Counselor (CCC) near you.",
+        "crpo": "Public register of regulated psychotherapists in Ontario."
+      },
+      "au": {
+        "label": "Australia & New Zealand",
+        "aps": "Find a registered psychologist anywhere in Australia.",
+        "pacfa": "Registered counselors and psychotherapists in Australia.",
+        "nzac": "Find a registered counselor in Aotearoa New Zealand."
+      },
+      "ie": {
+        "label": "Ireland",
+        "iacp": "Ireland's largest professional body for counselors and psychotherapists.",
+        "psi": "Find a chartered psychologist registered with PSI."
+      },
+      "eu": {
+        "label": "Europe",
+        "efpa": "National psychology associations across Europe.",
+        "bptk": "German federal chamber of psychotherapists. registered practitioners.",
+        "ffpp": "French federation directory of registered psychologists.",
+        "itsComplicated": "Vetted European therapists offering online sessions in many languages."
+      },
+      "global": {
+        "label": "Worldwide & online",
+        "therapyRoute": "Search therapists in over 150 countries. in person and online.",
+        "inclusiveTherapistsGlobal": "Culturally responsive care available across multiple regions.",
+        "psychologyTodayWorldwide": "Region pickers for UK, US, Canada, Australia, Ireland, and more.",
+        "findAHelpline": "Free, confidential support hotlines in 130+ countries."
+      }
+    }
+  }
+}
