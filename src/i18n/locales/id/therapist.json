@@ -2830,5 +2830,19 @@
     "overview": "Ringkasan",
     "chat": "Obrolan",
     "chatUnavailableExternal": "Obrolan tidak tersedia untuk klien eksternal (non-Theralink)."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Kekhawatiran klinis",
+    "title": "Tandai kekhawatiran tentang {{name}}",
+    "description": "Jelaskan apa yang membuat Anda khawatir. Ini akan membuat tanda risiko yang ditinjau bersama peringatan yang terdeteksi sistem — tidak akan memberi tahu {{name}} secara langsung.",
+    "noteLabel": "Apa yang membuat Anda khawatir?",
+    "notePlaceholder": "mis. Klien menggambarkan perasaan putus asa dan menarik diri dari rencana yang sebelumnya dinanti-nantikan…",
+    "cancel": "Batal",
+    "submit": "Tandai kekhawatiran",
+    "sending": "Menandai…",
+    "successTitle": "Kekhawatiran ditandai",
+    "successDesc": "Catatan Anda tentang {{name}} telah dicatat sebagai tanda risiko untuk ditinjau.",
+    "errorTitle": "Tidak dapat menandai kekhawatiran",
+    "errorDesc": "Silakan coba lagi. Jika ini terus terjadi, hubungi dukungan."
   }
 }

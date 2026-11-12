@@ -2830,5 +2830,19 @@
     "overview": "Übersicht",
     "chat": "Chat",
     "chatUnavailableExternal": "Chat ist für externe (Nicht-Theralink-)Klienten nicht verfügbar."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Klinisches Anliegen",
+    "title": "Ein Anliegen zu {{name}} melden",
+    "description": "Beschreiben Sie, was Sie beunruhigt. Dies erstellt eine Risikomeldung, die zusammen mit systemseitig erkannten Warnungen überprüft wird — {{name}} wird nicht direkt benachrichtigt.",
+    "noteLabel": "Was beunruhigt Sie?",
+    "notePlaceholder": "z. B. Der Klient beschrieb ein Gefühl der Hoffnungslosigkeit und zog sich von Plänen zurück, auf die er sich gefreut hatte …",
+    "cancel": "Abbrechen",
+    "submit": "Anliegen melden",
+    "sending": "Wird gemeldet …",
+    "successTitle": "Anliegen gemeldet",
+    "successDesc": "Ihre Notiz zu {{name}} wurde als Risikomeldung zur Überprüfung erfasst.",
+    "errorTitle": "Anliegen konnte nicht gemeldet werden",
+    "errorDesc": "Bitte versuchen Sie es erneut. Wenn dies weiterhin auftritt, wenden Sie sich an den Support."
   }
 }

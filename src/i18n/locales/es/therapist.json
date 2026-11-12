@@ -2830,5 +2830,19 @@
     "overview": "Resumen",
     "chat": "Chat",
     "chatUnavailableExternal": "El chat no está disponible para clientes externos (que no usan Theralink)."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Preocupación clínica",
+    "title": "Marcar una preocupación sobre {{name}}",
+    "description": "Describe qué te preocupa. Esto crea una señal de riesgo que se revisa junto con las alertas detectadas por el sistema; no notifica a {{name}} directamente.",
+    "noteLabel": "¿Qué te preocupa?",
+    "notePlaceholder": "p. ej., El cliente describió sentirse desesperanzado y se retiró de planes que esperaba con ilusión…",
+    "cancel": "Cancelar",
+    "submit": "Marcar una preocupación",
+    "sending": "Marcando…",
+    "successTitle": "Preocupación marcada",
+    "successDesc": "Tu nota sobre {{name}} se ha registrado como una señal de riesgo para su revisión.",
+    "errorTitle": "No se pudo marcar la preocupación",
+    "errorDesc": "Inténtalo de nuevo. Si esto sigue ocurriendo, contacta con soporte."
   }
 }

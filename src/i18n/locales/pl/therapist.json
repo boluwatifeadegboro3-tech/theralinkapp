@@ -2834,5 +2834,19 @@
     "overview": "Przegląd",
     "chat": "Czat",
     "chatUnavailableExternal": "Czat nie jest dostępny dla klientów zewnętrznych (spoza Theralink)."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Obawa kliniczna",
+    "title": "Zgłoś obawę dotyczącą {{name}}",
+    "description": "Opisz, co Cię niepokoi. Spowoduje to utworzenie flagi ryzyka, która zostanie przeanalizowana razem z alertami wykrytymi przez system — {{name}} nie zostanie o tym bezpośrednio powiadomiony(a).",
+    "noteLabel": "Co Cię niepokoi?",
+    "notePlaceholder": "np. Klient opisał poczucie beznadziei i wycofał się z planów, na które wcześniej czekał…",
+    "cancel": "Anuluj",
+    "submit": "Zgłoś obawę",
+    "sending": "Zgłaszanie…",
+    "successTitle": "Obawa zgłoszona",
+    "successDesc": "Twoja notatka dotycząca {{name}} została zapisana jako flaga ryzyka do przeglądu.",
+    "errorTitle": "Nie udało się zgłosić obawy",
+    "errorDesc": "Spróbuj ponownie. Jeśli problem się powtarza, skontaktuj się z pomocą techniczną."
   }
 }

@@ -2830,5 +2830,19 @@
     "overview": "Panoramica",
     "chat": "Chat",
     "chatUnavailableExternal": "La chat non è disponibile per i clienti esterni (non Theralink)."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Preoccupazione clinica",
+    "title": "Segnala una preoccupazione su {{name}}",
+    "description": "Descrivi cosa ti preoccupa. Questo crea una segnalazione di rischio che viene esaminata insieme agli avvisi rilevati dal sistema — non notifica direttamente {{name}}.",
+    "noteLabel": "Cosa ti preoccupa?",
+    "notePlaceholder": "ad es. Il cliente ha descritto un senso di disperazione e si è ritirato da progetti che attendeva con entusiasmo…",
+    "cancel": "Annulla",
+    "submit": "Segnala una preoccupazione",
+    "sending": "Segnalazione…",
+    "successTitle": "Preoccupazione segnalata",
+    "successDesc": "La tua nota su {{name}} è stata registrata come segnalazione di rischio per la revisione.",
+    "errorTitle": "Impossibile segnalare la preoccupazione",
+    "errorDesc": "Riprova. Se il problema persiste, contatta l'assistenza."
   }
 }

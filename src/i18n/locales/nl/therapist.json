@@ -2830,5 +2830,19 @@
     "overview": "Overzicht",
     "chat": "Chat",
     "chatUnavailableExternal": "Chat is niet beschikbaar voor externe (niet-Theralink) cliënten."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Klinische zorg",
+    "title": "Een zorg melden over {{name}}",
+    "description": "Beschrijf wat je zorgen baart. Dit maakt een risicomelding aan die samen met systeemgegenereerde waarschuwingen wordt beoordeeld — {{name}} wordt hier niet rechtstreeks over geïnformeerd.",
+    "noteLabel": "Wat baart je zorgen?",
+    "notePlaceholder": "bijv. Cliënt beschreef zich hopeloos te voelen en trok zich terug uit plannen waar hij/zij naar had uitgekeken…",
+    "cancel": "Annuleren",
+    "submit": "Zorg melden",
+    "sending": "Bezig met melden…",
+    "successTitle": "Zorg gemeld",
+    "successDesc": "Je notitie over {{name}} is vastgelegd als risicomelding ter beoordeling.",
+    "errorTitle": "Kon de zorg niet melden",
+    "errorDesc": "Probeer het opnieuw. Als dit blijft gebeuren, neem contact op met support."
   }
 }

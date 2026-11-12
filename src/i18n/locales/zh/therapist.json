@@ -2830,5 +2830,19 @@
     "overview": "概览",
     "chat": "聊天",
     "chatUnavailableExternal": "外部（非 Theralink）客户无法使用聊天功能。"
+  },
+  "flagConcernDialog": {
+    "eyebrow": "临床关注事项",
+    "title": "标记关于{{name}}的担忧",
+    "description": "描述你所担忧的内容。这将创建一个风险标记，与系统检测到的警报一并审核——不会直接通知{{name}}。",
+    "noteLabel": "你担忧的是什么？",
+    "notePlaceholder": "例如：来访者表示感到绝望，并退出了原本期待的计划……",
+    "cancel": "取消",
+    "submit": "标记担忧",
+    "sending": "正在标记…",
+    "successTitle": "已标记担忧",
+    "successDesc": "你关于{{name}}的记录已作为风险标记保存，供审核。",
+    "errorTitle": "无法标记担忧",
+    "errorDesc": "请重试。如果问题持续存在，请联系支持团队。"
   }
 }

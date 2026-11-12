@@ -102,7 +102,7 @@ export function FlagConcernDialog({
             {t('flagConcernDialog.title', { name: clientName })}
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed">
-            {t('flagConcernDialog.description')}
+            {t('flagConcernDialog.description', { name: clientName })}
           </DialogDescription>
         </DialogHeader>
 

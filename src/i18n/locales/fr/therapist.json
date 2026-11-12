@@ -2830,5 +2830,19 @@
     "overview": "Aperçu",
     "chat": "Discussion",
     "chatUnavailableExternal": "La discussion n'est pas disponible pour les clients externes (hors Theralink)."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Préoccupation clinique",
+    "title": "Signaler une préoccupation à propos de {{name}}",
+    "description": "Décrivez ce qui vous préoccupe. Cela crée un signalement de risque examiné aux côtés des alertes détectées par le système — {{name}} n'en est pas directement informé(e).",
+    "noteLabel": "Qu'est-ce qui vous préoccupe ?",
+    "notePlaceholder": "p. ex. Le client a dit se sentir désespéré et s'est retiré de projets qu'il attendait avec impatience…",
+    "cancel": "Annuler",
+    "submit": "Signaler une préoccupation",
+    "sending": "Signalement…",
+    "successTitle": "Préoccupation signalée",
+    "successDesc": "Votre note à propos de {{name}} a été enregistrée comme signalement de risque pour examen.",
+    "errorTitle": "Impossible de signaler la préoccupation",
+    "errorDesc": "Veuillez réessayer. Si le problème persiste, contactez le support."
   }
 }
