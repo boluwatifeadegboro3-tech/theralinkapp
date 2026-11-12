@@ -1,0 +1,56 @@
+{
+  "title": "کامیابیاں",
+  "subtitle": "اپنی پیشرفت کو ٹریک کریں اور بیجز حاصل کریں",
+  "unlocked": "اَن لاک ہو گیا!",
+  "locked": "لاک شدہ",
+  "unlockedAt": "{{date}} پر اَن لاک ہوا",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "کامیابی اَن لاک ہو گئی!",
+    "congratulations": "مبارک ہو!",
+    "youEarned": "آپ نے حاصل کیا",
+    "badge": "بیج",
+    "continue": "جاری رکھیں",
+    "awesome": "بہترین!"
+  },
+  "categories": {
+    "checkins": "چیک انز",
+    "tracks": "ٹریکس",
+    "circles": "سرکلز",
+    "skills": "مہارتیں",
+    "streaks": "سلسلے",
+    "special": "خاص"
+  },
+  "badges": {
+    "first_checkin": "پہلا چیک ان",
+    "checkin_streak_7": "ہفتہ وار جنگجو",
+    "checkin_streak_30": "ماہانہ ماسٹر",
+    "morning_checkin": "صبح کا پرندہ",
+    "evening_checkin": "رات کا پرندہ",
+    "first_track": "ٹریک کا آغاز",
+    "track_complete": "ٹریک مکمل کرنے والا",
+    "all_tracks": "ٹریک چیمپیئن",
+    "first_circle": "سرکل میں شامل",
+    "skill_master": "مہارت کا ماسٹر",
+    "first_skill": "پہلی مشق"
+  },
+  "descriptions": {
+    "first_checkin": "اپنا پہلا روزانہ چیک ان مکمل کریں",
+    "checkin_streak_7": "لگاتار 7 دن چیک ان کریں",
+    "checkin_streak_30": "لگاتار 30 دن چیک ان کریں",
+    "morning_checkin": "صبح 9 بجے سے پہلے چیک ان کریں",
+    "evening_checkin": "رات 8 بجے کے بعد چیک ان کریں",
+    "first_track": "اپنا پہلا گائیڈڈ ٹریک شروع کریں",
+    "track_complete": "ایک گائیڈڈ ٹریک مکمل کریں",
+    "all_tracks": "تمام گائیڈڈ ٹریکس مکمل کریں",
+    "first_circle": "اپنے پہلے پیئر سرکل میں شامل ہوں",
+    "skill_master": "10 مختلف مہارتوں کی مشق کریں",
+    "first_skill": "اپنی پہلی مہارت کی مشق کریں"
+  },
+  "list": {
+    "loading": "کامیابیاں لوڈ ہو رہی ہیں...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "ابھی تک کوئی کامیابی اَن لاک نہیں ہوئی۔",
+    "keepGoing": "اپنا پہلا بیج حاصل کرنے کے لیے جاری رکھیں!"
+  }
+}
