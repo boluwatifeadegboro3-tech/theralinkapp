@@ -2830,5 +2830,19 @@
     "overview": "Tổng quan",
     "chat": "Trò chuyện",
     "chatUnavailableExternal": "Trò chuyện không khả dụng cho khách hàng bên ngoài (không dùng Theralink)."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Mối lo ngại lâm sàng",
+    "title": "Gắn cờ mối lo ngại về {{name}}",
+    "description": "Mô tả điều khiến bạn lo ngại. Việc này sẽ tạo một cờ rủi ro được xem xét cùng với các cảnh báo do hệ thống phát hiện — sẽ không thông báo trực tiếp cho {{name}}.",
+    "noteLabel": "Điều gì khiến bạn lo ngại?",
+    "notePlaceholder": "vd: Khách hàng mô tả cảm giác tuyệt vọng và rút lui khỏi những kế hoạch mà họ từng mong chờ…",
+    "cancel": "Hủy",
+    "submit": "Gắn cờ mối lo ngại",
+    "sending": "Đang gắn cờ…",
+    "successTitle": "Đã gắn cờ mối lo ngại",
+    "successDesc": "Ghi chú của bạn về {{name}} đã được ghi lại dưới dạng cờ rủi ro để xem xét.",
+    "errorTitle": "Không thể gắn cờ mối lo ngại",
+    "errorDesc": "Vui lòng thử lại. Nếu tình trạng này tiếp diễn, hãy liên hệ bộ phận hỗ trợ."
   }
 }

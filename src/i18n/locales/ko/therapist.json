@@ -2830,5 +2830,19 @@
     "overview": "개요",
     "chat": "채팅",
     "chatUnavailableExternal": "외부(비-Theralink) 클라이언트는 채팅을 사용할 수 없습니다."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "임상적 우려",
+    "title": "{{name}}님에 대한 우려 신고",
+    "description": "무엇이 우려되는지 설명해 주세요. 이는 시스템이 감지한 경고와 함께 검토되는 위험 신호를 생성합니다. {{name}}님에게 직접 알리지는 않습니다.",
+    "noteLabel": "무엇이 우려되나요?",
+    "notePlaceholder": "예: 내담자가 절망감을 느낀다고 말했고 기대하던 계획에서 물러났습니다…",
+    "cancel": "취소",
+    "submit": "우려 신고",
+    "sending": "신고 중…",
+    "successTitle": "우려가 신고되었습니다",
+    "successDesc": "{{name}}님에 대한 메모가 검토를 위한 위험 신호로 기록되었습니다.",
+    "errorTitle": "우려를 신고할 수 없습니다",
+    "errorDesc": "다시 시도해 주세요. 계속 발생하면 지원팀에 문의하세요."
   }
 }

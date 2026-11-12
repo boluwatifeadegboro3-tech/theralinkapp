@@ -2830,5 +2830,19 @@
     "overview": "Genel Bakış",
     "chat": "Sohbet",
     "chatUnavailableExternal": "Sohbet, harici (Theralink dışı) danışanlar için kullanılamaz."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Klinik endişe",
+    "title": "{{name}} hakkında bir endişe bildir",
+    "description": "Sizi neyin endişelendirdiğini açıklayın. Bu, sistem tarafından algılanan uyarılarla birlikte incelenen bir risk işareti oluşturur — {{name}} doğrudan bilgilendirilmez.",
+    "noteLabel": "Sizi ne endişelendiriyor?",
+    "notePlaceholder": "örn. Danışan kendini umutsuz hissettiğini belirtti ve sabırsızlıkla beklediği planlardan geri çekildi…",
+    "cancel": "İptal",
+    "submit": "Endişe bildir",
+    "sending": "Bildiriliyor…",
+    "successTitle": "Endişe bildirildi",
+    "successDesc": "{{name}} hakkındaki notunuz inceleme için bir risk işareti olarak kaydedildi.",
+    "errorTitle": "Endişe bildirilemedi",
+    "errorDesc": "Lütfen tekrar deneyin. Bu sorun devam ederse destek ekibiyle iletişime geçin."
   }
 }
