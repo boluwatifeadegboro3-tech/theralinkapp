@@ -1,0 +1,56 @@
+{
+  "title": "成就",
+  "subtitle": "追蹤您的進度並獲得徽章",
+  "unlocked": "已解鎖！",
+  "locked": "已鎖定",
+  "unlockedAt": "於 {{date}} 解鎖",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "成就已解鎖！",
+    "congratulations": "恭喜！",
+    "youEarned": "您已獲得",
+    "badge": "徽章",
+    "continue": "繼續",
+    "awesome": "太棒了！"
+  },
+  "categories": {
+    "checkins": "簽到",
+    "tracks": "軌跡",
+    "circles": "圈子",
+    "skills": "技能",
+    "streaks": "連勝",
+    "special": "特殊"
+  },
+  "badges": {
+    "first_checkin": "首次簽到",
+    "checkin_streak_7": "周勇士",
+    "checkin_streak_30": "月度大師",
+    "morning_checkin": "早起鳥",
+    "evening_checkin": "夜貓子",
+    "first_track": "軌跡初學者",
+    "track_complete": "軌跡完成者",
+    "all_tracks": "軌跡冠軍",
+    "first_circle": "圈子加入者",
+    "skill_master": "技能大師",
+    "first_skill": "首次練習"
+  },
+  "descriptions": {
+    "first_checkin": "完成您的首次每日簽到",
+    "checkin_streak_7": "連續簽到 7 天",
+    "checkin_streak_30": "連續簽到 30 天",
+    "morning_checkin": "早上 9 點前簽到",
+    "evening_checkin": "晚上 8 點後簽到",
+    "first_track": "開始您的第一個引導軌跡",
+    "track_complete": "完成一個引導軌跡",
+    "all_tracks": "完成所有引導軌跡",
+    "first_circle": "加入您的第一個同伴圈子",
+    "skill_master": "練習 10 種不同的技能",
+    "first_skill": "練習您的第一個技能"
+  },
+  "list": {
+    "loading": "正在載入成就...",
+    "countLabel": "（{{unlocked}}/{{total}}）",
+    "noneUnlocked": "尚未解鎖任何成就。",
+    "keepGoing": "繼續努力，解鎖你的第一個徽章！"
+  }
+}
