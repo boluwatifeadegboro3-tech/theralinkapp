@@ -1011,7 +1011,8 @@
     "lastActivityNever": "Never",
     "lastActivityLine": "{{reason}} · Last activity {{time}}",
     "view": "View",
-    "chatAria": "Chat with {{name}}"
+    "chatAria": "Chat with {{name}}",
+    "showLess": "Show less"
   },
   "credentialReverificationBanner": {
     "title": "Credentials under re-verification",

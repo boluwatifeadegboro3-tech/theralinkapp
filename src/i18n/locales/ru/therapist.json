@@ -980,7 +980,8 @@
     "statusInactive": "Неактивен(на)",
     "lastActivityNever": "Никогда",
     "lastActivityLine": "{{reason}} · Последняя активность {{time}}",
-    "view": "Смотреть"
+    "view": "Смотреть",
+    "showLess": "Показать меньше"
   },
   "credentialReverificationBanner": {
     "title": "Документы на повторной проверке",

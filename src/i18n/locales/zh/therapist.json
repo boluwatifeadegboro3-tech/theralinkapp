@@ -980,7 +980,8 @@
     "statusInactive": "不活跃",
     "lastActivityNever": "从未",
     "lastActivityLine": "{{reason}} · 最近活动 {{time}}",
-    "view": "查看"
+    "view": "查看",
+    "showLess": "收起"
   },
   "credentialReverificationBanner": {
     "title": "资质正在重新验证中",

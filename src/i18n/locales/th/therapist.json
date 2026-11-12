@@ -980,7 +980,8 @@
     "statusInactive": "Inactive",
     "lastActivityNever": "Never",
     "lastActivityLine": "{{reason}} · กิจกรรมล่าสุด {{time}}",
-    "view": "View"
+    "view": "View",
+    "showLess": "แสดงน้อยลง"
   },
   "credentialReverificationBanner": {
     "title": "คุณวุฒิอยู่ระหว่างการยืนยันใหม่",

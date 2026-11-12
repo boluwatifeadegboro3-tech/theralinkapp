@@ -961,7 +961,8 @@
     "statusInactive": "Неактивний",
     "lastActivityNever": "Ніколи",
     "lastActivityLine": "{{reason}} · Остання активність {{time}}",
-    "view": "Переглянути"
+    "view": "Переглянути",
+    "showLess": "Показати менше"
   },
   "credentialReverificationBanner": {
     "title": "Кваліфікація на повторній перевірці",

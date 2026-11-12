@@ -980,7 +980,8 @@
     "statusInactive": "非アクティブ",
     "lastActivityNever": "なし",
     "lastActivityLine": "{{reason}} · 最終アクティビティ {{time}}",
-    "view": "表示"
+    "view": "表示",
+    "showLess": "表示を減らす"
   },
   "credentialReverificationBanner": {
     "title": "資格情報の再確認中",

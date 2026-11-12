@@ -980,7 +980,8 @@
     "statusInactive": "غير نشط",
     "lastActivityNever": "أبداً",
     "lastActivityLine": "{{reason}} · آخر نشاط {{time}}",
-    "view": "عرض"
+    "view": "عرض",
+    "showLess": "عرض أقل"
   },
   "credentialReverificationBanner": {
     "title": "المؤهلات قيد إعادة التحقق",

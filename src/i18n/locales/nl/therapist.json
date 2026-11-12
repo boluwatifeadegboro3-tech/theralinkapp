@@ -2357,7 +2357,8 @@
     "statusInactive": "Inactief",
     "lastActivityNever": "Nooit",
     "lastActivityLine": "{{reason}} · Laatste activiteit {{time}}",
-    "view": "Bekijken"
+    "view": "Bekijken",
+    "showLess": "Minder weergeven"
   },
   "firstClientGuide": {
     "eyebrow": "Eén stap om te beginnen",

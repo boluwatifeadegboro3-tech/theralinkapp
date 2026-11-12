@@ -980,7 +980,8 @@
     "statusInactive": "비활성",
     "lastActivityNever": "없음",
     "lastActivityLine": "{{reason}} · 마지막 활동 {{time}}",
-    "view": "보기"
+    "view": "보기",
+    "showLess": "간략히 보기"
   },
   "credentialReverificationBanner": {
     "title": "자격 재확인 진행 중",
