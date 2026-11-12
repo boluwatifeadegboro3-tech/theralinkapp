@@ -4,10 +4,8 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { OutcomesList } from '@/components/therapist/demo/OutcomesList';
-import { SessionSavingsCard } from '@/components/therapist/demo/SessionSavingsCard';
-import { DEMO_OUTCOMES } from '@/data/demoTherapistClient';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import welcomePhoto from '@/assets/therapist-workspace-hero.webp';
 
 export default function TherapistWelcome() {
   const { t } = useTranslation('therapist');
@@ -34,6 +32,9 @@ export default function TherapistWelcome() {
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-2xl px-5 py-10 md:py-16">
+        <div className="rounded-3xl overflow-hidden mb-8">
+          <img src={welcomePhoto} alt="" className="h-48 w-full object-cover" />
+        </div>
         <p
           className="text-[11px] uppercase tracking-[0.18em] mb-3"
           style={{ color: 'hsl(var(--primary))' }}
