@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "ফ্রি",
+    "premium": "প্রিমিয়াম",
+    "premiumAnnual": "প্রিমিয়াম বার্ষিক"
+  },
+  "features": {
+    "basicCheckins": "প্রতিদিন ৩টি Thera চেক-ইন",
+    "basicGrounding": "মূল গ্রাউন্ডিং ও শ্বাস-প্রশ্বাসের সরঞ্জাম",
+    "breathPacing": "শ্বাসের গতি নিয়ন্ত্রণ অনুশীলন",
+    "readOnlyContent": "মানসিক স্বাস্থ্য সম্পদ লাইব্রেরি",
+    "limitedSpiral": "প্রতিদিন ১টি স্পাইরাল ইন্টারাপশন",
+    "limitedCalmNow": "প্রতিদিন ২টি Calm-Now সেশন",
+    "unlimitedAI": "সীমাহীন Thera। আপনার AI সঙ্গী আপনাকে মনে রাখে",
+    "fullSpiral": "তাৎক্ষণিক স্পাইরাল ইন্টারাপশন। যেকোনো সময়, সীমাহীন",
+    "unlimitedCalmNow": "চাহিদামতো Calm-Now। কোনো দৈনিক সীমা নেই",
+    "personalizedRegulation": "ব্যক্তিগতকৃত নিয়ন্ত্রণ। আপনার জন্য যা কাজ করে তা অনুযায়ী",
+    "contextAware": "প্রসঙ্গ-সচেতন সাড়া যা আপনার থেকে শেখে",
+    "nightMode": "রাত্রিকালীন সহায়তা। যখন সবচেয়ে কঠিন সময়, তখনও পাশে থাকে",
+    "humanCoaching": "১-এর-সাথে-১ মানব কোচিং অ্যাক্সেস",
+    "prioritySupport": "অগ্রাধিকার সহায়তা ও নতুন ফিচারে আগাম প্রবেশাধিকার",
+    "fourMonthsFree": "৪ মাস বিনামূল্যে। সেরা মূল্য"
+  },
+  "upgrade": {
+    "title": "প্রিমিয়ামে আপগ্রেড করুন",
+    "subtitle": "আপনার সম্পূর্ণ মানসিক সুস্থতা টুলকিট আনলক করুন",
+    "monthly": "মাসিক",
+    "yearly": "বার্ষিক",
+    "save": "{{percent}}% সাশ্রয় করুন",
+    "perMonth": "/মাস",
+    "perYear": "/বছর",
+    "subscribe": "সাবস্ক্রাইব করুন",
+    "currentPlan": "বর্তমান পরিকল্পনা",
+    "earlyBird": "আর্লি বার্ড মূল্য"
+  },
+  "gate": {
+    "title": "প্রিমিয়াম ফিচার",
+    "description": "এই ফিচারটির জন্য প্রিমিয়াম সাবস্ক্রিপশন প্রয়োজন",
+    "unlock": "প্রিমিয়াম দিয়ে আনলক করুন",
+    "learnMore": "আরও জানুন"
+  },
+  "limit": {
+    "title": "ব্যবহারের সীমা শেষ",
+    "aiMessages": "আপনি আজকের জন্য আপনার Thera চেক-ইন ব্যবহার করে ফেলেছেন",
+    "spiral": "আপনি আপনার দৈনিক স্পাইরাল ইন্টারাপশন সীমায় পৌঁছেছেন",
+    "calmNow": "আপনি আপনার দৈনিক Calm-Now সীমায় পৌঁছেছেন",
+    "upgradePrompt": "সীমাহীন অ্যাক্সেসের জন্য আপগ্রেড করুন"
+  },
+  "manage": {
+    "title": "সাবস্ক্রিপশন পরিচালনা করুন",
+    "currentPlan": "বর্তমান পরিকল্পনা",
+    "nextBilling": "পরবর্তী বিলিং তারিখ",
+    "cancel": "সাবস্ক্রিপশন বাতিল করুন",
+    "resume": "সাবস্ক্রিপশন পুনরায় শুরু করুন",
+    "updatePayment": "পেমেন্ট পদ্ধতি আপডেট করুন"
+  },
+  "referral": {
+    "title": "একজন বন্ধুকে রেফার করুন",
+    "description": "সাইন আপ করা প্রতিটি বন্ধুর জন্য {{days}} দিন বিনামূল্যে পান",
+    "yourCode": "আপনার রেফারেল কোড",
+    "copy": "কোড কপি করুন",
+    "copied": "কপি হয়েছে!",
+    "share": "শেয়ার করুন",
+    "referrals": "আপনার রেফারেল",
+    "pending": "অমীমাংসিত",
+    "converted": "রূপান্তরিত"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "স্পাইরাল ইন্টারাপশন",
+        "benefit": "যখন সবচেয়ে বেশি প্রয়োজন তখন সীমাহীন সংকট সহায়তা"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "সীমাহীন ব্যক্তিগতকৃত শান্ত করার কৌশল"
+      },
+      "aiChat": {
+        "title": "AI চেক-ইন",
+        "benefit": "আপনার AI সঙ্গীর সাথে সীমাহীন কথোপকথন"
+      }
+    },
+    "dailyLimitReached": "দৈনিক সীমা শেষ",
+    "usedAllowance": "আপনি আপনার দৈনিক {{feature}} সীমা ব্যবহার করে ফেলেছেন।",
+    "resetsIn_one": "{{count}} ঘণ্টায় রিসেট হবে",
+    "resetsIn_other": "{{count}} ঘণ্টায় রিসেট হবে",
+    "upgradeToPremium": "প্রিমিয়ামে আপগ্রেড করুন",
+    "monthly": "মাসিক",
+    "annual": "বার্ষিক",
+    "perYear": "/বছর",
+    "maybeLater": "পরে হয়তো"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "ত্রুটি",
+    "checkoutErrorDesc": "চেকআউট শুরু করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "manageErrorDesc": "সাবস্ক্রিপশন ব্যবস্থাপনা খুলতে ব্যর্থ হয়েছে।",
+    "premiumActive": "প্রিমিয়াম সক্রিয়",
+    "renewsOn": "{{date}}-এ নবায়ন হবে",
+    "manageSubscription": "সাবস্ক্রিপশন পরিচালনা করুন",
+    "upgradeToPremium": "প্রিমিয়ামে আপগ্রেড করুন",
+    "unlimitedAiChat": "সীমাহীন AI চ্যাট ও আরও অনেক কিছু",
+    "upgrade": "আপগ্রেড করুন",
+    "premium": "প্রিমিয়াম",
+    "monthly": "মাসিক",
+    "annual": "বার্ষিক",
+    "perMonth": "/মাস",
+    "perYear": "/বছর",
+    "subscribeMonthly": "মাসিক সাবস্ক্রাইব করুন",
+    "subscribeAnnually": "বার্ষিক সাবস্ক্রাইব করুন"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "স্মৃতিসহ সীমাহীন AI কোচিং",
+      "unlimitedSpiralCalmNow": "সীমাহীন স্পাইরাল ইন্টারাপশন ও Calm-Now",
+      "contextAware": "প্রসঙ্গ-সচেতন ব্যক্তিগতকৃত সাড়া",
+      "nightMode": "রাত্রিকালীন মোড",
+      "priorityAccess": "নতুন ফিচারে অগ্রাধিকার প্রবেশাধিকার"
+    },
+    "welcomeTitle": "প্রিমিয়ামে স্বাগতম! 🎉",
+    "thankYou": "সাবস্ক্রাইব করার জন্য ধন্যবাদ! এখন আপনার সমস্ত প্রিমিয়াম ফিচারে অ্যাক্সেস আছে।",
+    "unlockedFeatures": "আপনার আনলক করা ফিচারসমূহ:",
+    "receiptNotice": "Stripe থেকে আপনার ইমেইলে একটি রসিদ পাঠানো হয়েছে।",
+    "tryAiCoaching": "এখনই AI কোচিং চেষ্টা করুন",
+    "continueToDashboard": "ড্যাশবোর্ডে চালিয়ে যান"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "দৈনিক সীমা শেষ",
+    "usedAllMessages": "আপনি আজকের জন্য আপনার সমস্ত {{limit}}টি ফ্রি AI বার্তা ব্যবহার করে ফেলেছেন। সীমাহীন কথোপকথনের জন্য প্রিমিয়ামে আপগ্রেড করুন।",
+    "upgradeToPremium": "প্রিমিয়ামে আপগ্রেড করুন",
+    "messagesLeft_one": "আজ {{count}}টি বার্তা অবশিষ্ট",
+    "messagesLeft_other": "আজ {{count}}টি বার্তা অবশিষ্ট",
+    "upgrade": "আপগ্রেড করুন"
+  },
+  "page": {
+    "meta": {
+      "title": "সাবস্ক্রিপশন | Theralink",
+      "description": "আপনার Theralink সাবস্ক্রিপশন পরিচালনা করুন।"
+    },
+    "backToDashboard": "ড্যাশবোর্ডে ফিরে যান",
+    "heading": "সাবস্ক্রিপশন"
+  }
+}

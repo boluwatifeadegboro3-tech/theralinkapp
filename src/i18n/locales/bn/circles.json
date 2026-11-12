@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "পিয়ার সাপোর্ট সার্কেল",
+    "backToDashboard": "ড্যাশবোর্ড"
+  },
+  "list": {
+    "myCircles": "আমার সার্কেল",
+    "availableCircles": "উপলব্ধ সার্কেল",
+    "noCircles": "কোনো সার্কেল উপলব্ধ নেই",
+    "joinWaitlist": "ওয়েটলিস্টে যুক্ত হন"
+  },
+  "card": {
+    "members": "{{count}} জন সদস্য",
+    "maxSize": "সর্বোচ্চ {{count}}",
+    "spotsLeft": "{{count}}টি স্থান অবশিষ্ট",
+    "full": "পূর্ণ",
+    "join": "সার্কেলে যুক্ত হন",
+    "leave": "সার্কেল ছাড়ুন",
+    "joined": "যুক্ত হয়েছেন",
+    "waitlisted": "ওয়েটলিস্টে আছেন",
+    "nextSession": "পরবর্তী সেশন",
+    "schedule": "সূচি"
+  },
+  "session": {
+    "notes": "সেশন নোট",
+    "keyTakeaways": "মূল শিক্ষা",
+    "actionItems": "করণীয় বিষয়",
+    "saveNotes": "নোট সংরক্ষণ করুন",
+    "noNotes": "এখনও কোনো নোট নেই"
+  },
+  "agenda": {
+    "title": "সেশন আলোচ্যসূচি",
+    "objective": "লক্ষ্য",
+    "steps": "আলোচনার ধাপ",
+    "exercise": "গাইডেড অনুশীলন"
+  },
+  "rules": {
+    "title": "কমিউনিটি নির্দেশিকা",
+    "respectful": "সম্মানজনক ও সহায়ক আচরণ করুন",
+    "confidential": "আলোচনা গোপনীয় রাখুন",
+    "noAdvice": "পরামর্শ নয়, অভিজ্ঞতা শেয়ার করুন",
+    "safeSpace": "এটি একটি নিরাপদ স্থান"
+  },
+  "waitlist": {
+    "invited": "আপনি আমন্ত্রিত!",
+    "spotAvailable": "একটি স্থান উপলব্ধ",
+    "acceptInvite": "আমন্ত্রণ গ্রহণ করুন",
+    "declineInvite": "প্রত্যাখ্যান করুন",
+    "expiresIn": "{{hours}} ঘণ্টায় মেয়াদ শেষ হবে"
+  },
+  "topics": {
+    "anxiety": "উদ্বেগ",
+    "depression": "বিষণ্নতা",
+    "burnout": "বার্নআউট",
+    "relationships": "সম্পর্ক",
+    "self-worth": "আত্মমূল্য",
+    "overthinking": "অতিরিক্ত চিন্তা",
+    "general": "সাধারণ সহায়তা"
+  },
+  "circlesPage": {
+    "title": "পিয়ার সার্কেল",
+    "subtitle": "মডারেটেড গ্রুপ সাপোর্ট সেশন। কোনো প্রাইভেট মেসেজিং নয়। নিরাপদ সীমারেখা।",
+    "pagePurpose": "ছোট, মডারেটেড পিয়ার গ্রুপে আপনার মতো অভিজ্ঞতা অন্বেষণ করুন।",
+    "explainer": "সার্কেল হলো লাইভ, মডারেটর-পরিচালিত গ্রুপ সেশন। একজন প্রশিক্ষিত মডারেটর প্রতিটি মিটিং শুরু করেন ও পরিচালনা করেন। সদস্য হওয়ার পর আপনি যুক্ত হওয়ার লিঙ্ক দেখতে পাবেন।",
+    "riskFlagNotice": "সার্কেলে প্রবেশাধিকার সাময়িকভাবে সীমিত। অনুগ্রহ করে <link>Get Help পেজ</link> দেখুন।",
+    "couldNotLoadCircles": "আমরা এখন সার্কেলগুলো লোড করতে পারিনি। আপনার সংযোগ বা আমাদের দিকে সমস্যা হতে পারে।",
+    "noCirclesAvailable": "এখন যুক্ত হওয়ার জন্য কোনো সার্কেল খোলা নেই। শীঘ্রই আবার দেখুন।",
+    "tryAgain": "আবার চেষ্টা করুন",
+    "allSessionsFull": "সব সেশন পূর্ণ",
+    "allCirclesFullNotice": "এই বিষয়ের সব সার্কেল এখন পূর্ণ। একটি স্থান খোলা হলে বা নতুন সার্কেল তৈরি হলে জানানোর জন্য ওয়েটলিস্টে যুক্ত হন।",
+    "anotherCircle": "অন্য একটি সার্কেল",
+    "premiumGate": {
+      "title": "পিয়ার সার্কেল একটি প্রিমিয়াম ফিচার",
+      "description": "নিরাপদ, মডারেটেড গ্রুপ সেশনে একই রকম যাত্রায় থাকা অন্যদের সাথে সংযুক্ত হন।",
+      "features": [
+        "১১টি বিষয়-ভিত্তিক সাপোর্ট গ্রুপ",
+        "সাপ্তাহিক লাইভ সেশন",
+        "পেশাদার মডারেশন",
+        "সুগঠিত আলোচ্যসূচি"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "সার্কেল লোড করা যায়নি",
+      "couldNotLoadDesc": "রিফ্রেশ করতে টানুন বা পরে আবার চেষ্টা করুন।",
+      "errorTitle": "ত্রুটি",
+      "somethingWentWrong": "কিছু ভুল হয়েছে।",
+      "onWaitlistTitle": "আপনি ওয়েটলিস্টে আছেন",
+      "onWaitlistDesc": "একটি স্থান খোলা হলে বা অন্য সেশন নির্ধারিত হলে আমরা আপনাকে জানাব।",
+      "alreadyInCircleTitle": "ইতিমধ্যে একটি সার্কেলে আছেন",
+      "alreadyInCircleDesc": "আপনি {{circle}}-এর সদস্য। অন্যটিতে যুক্ত হওয়ার আগে এটি ছাড়ুন।",
+      "oneCircleAtATime": "আপনি একসময়ে একটি সার্কেলেই সক্রিয় থাকতে পারবেন। প্রথমে আপনার বর্তমান সার্কেল ছাড়ুন।",
+      "alreadyMemberTitle": "ইতিমধ্যে একজন সদস্য",
+      "alreadyMemberDesc": "আপনি ইতিমধ্যে এই সার্কেলের একজন সক্রিয় সদস্য।",
+      "joinedCircleTitle": "সার্কেলে যুক্ত হয়েছেন",
+      "joinedCircleDesc": "সার্কেলে স্বাগতম! আসন্ন সেশনের জন্য সূচি দেখুন।",
+      "leftCircleTitle": "সার্কেল ছেড়েছেন",
+      "leftCircleDesc": "আপনি সার্কেল ছেড়ে দিয়েছেন।",
+      "welcomeToCircleTitle": "সার্কেলে স্বাগতম!",
+      "welcomeToCircleDesc": "আপনি এখন একজন সক্রিয় সদস্য। আসন্ন সেশনের জন্য সূচি দেখুন।",
+      "inviteDeclinedTitle": "আমন্ত্রণ প্রত্যাখ্যাত",
+      "inviteDeclinedDesc": "আপনাকে ওয়েটলিস্ট থেকে অপসারণ করা হয়েছে।",
+      "reportSubmittedTitle": "রিপোর্ট জমা হয়েছে",
+      "reportSubmittedDesc": "আমাদের কমিউনিটি নিরাপদ রাখতে সাহায্য করার জন্য ধন্যবাদ।"
+    }
+  },
+  "days": {
+    "sunday": "রবিবার",
+    "monday": "সোমবার",
+    "tuesday": "মঙ্গলবার",
+    "wednesday": "বুধবার",
+    "thursday": "বৃহস্পতিবার",
+    "friday": "শুক্রবার",
+    "saturday": "শনিবার"
+  },
+  "communityRulesCard": {
+    "title": "কমিউনিটি নিয়মাবলী",
+    "rules": [
+      "আত্ম-ক্ষতির নির্দেশনা বা স্পষ্ট বিবরণ নিষিদ্ধ।",
+      "কোনো রোগ নির্ণয় বা চিকিৎসা পরামর্শ নয়।",
+      "সম্মানজনক আচরণ করুন: কোনো হয়রানি, হুমকি, বিদ্বেষ বা জবরদস্তি নয়।",
+      "কোনো প্রলোভন, স্প্যাম, বা প্ল্যাটফর্মের বাইরে নিয়োগ নয়।",
+      "সেশনের আলোচ্যসূচি ও সময়সীমা অনুসরণ করুন।",
+      "গোপনীয়তাকে সম্মান করুন। ব্যক্তিগত তথ্য শেয়ার করবেন না।"
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "সেশন আলোচ্যসূচি: {{title}}",
+    "objective": "লক্ষ্য",
+    "sessionSteps": "সেশনের ধাপ",
+    "guidedExercise": "গাইডেড অনুশীলন"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "একটি স্থান খোলা হয়েছে!",
+    "spotAvailableFor": "{{circleTitle}}-এ আপনার জন্য একটি স্থান উপলব্ধ।",
+    "defaultCircleName": "একটি সার্কেল",
+    "acceptJoin": "গ্রহণ করুন ও যুক্ত হন",
+    "decline": "প্রত্যাখ্যান করুন",
+    "expired": "মেয়াদ শেষ",
+    "remainingHoursMinutes": "{{hours}} ঘণ্টা {{minutes}} মিনিট বাকি",
+    "remainingMinutes": "{{minutes}} মিনিট বাকি"
+  },
+  "circleCard": {
+    "full": "পূর্ণ",
+    "spotsLeft_one": "{{count}}টি স্থান অবশিষ্ট",
+    "spotsLeft_other": "{{count}}টি স্থান অবশিষ্ট",
+    "moderatorLed": "মডারেটর-পরিচালিত",
+    "member": "সদস্য",
+    "joinMeeting": "মিটিংয়ে যুক্ত হন",
+    "leave": "ছেড়ে যান",
+    "reportDialogTitle": "একটি সমস্যা রিপোর্ট করুন",
+    "reportDialogDescription": "যেকোনো উদ্বেগ রিপোর্ট করে আমাদের কমিউনিটি নিরাপদ রাখতে সাহায্য করুন।",
+    "issueTypeLabel": "সমস্যার ধরন",
+    "selectIssueTypePlaceholder": "সমস্যার ধরন নির্বাচন করুন",
+    "issueHarassment": "হয়রানি",
+    "issueInappropriateContent": "অনুপযুক্ত কনটেন্ট",
+    "issueCrisisBehavior": "সংকট আচরণ / আত্ম-ক্ষতির ভাষা",
+    "issueMedicalAdvice": "অনিরাপদ বা অযোগ্য চিকিৎসা পরামর্শ",
+    "issueRuleViolation": "নিয়ম বা সীমারেখা লঙ্ঘন",
+    "issueSpam": "স্প্যাম",
+    "issueOther": "অন্যান্য",
+    "additionalNotesLabel": "অতিরিক্ত নোট (ঐচ্ছিক)",
+    "additionalNotesPlaceholder": "কোনো অতিরিক্ত প্রসঙ্গ প্রদান করুন...",
+    "submitReport": "রিপোর্ট জমা দিন",
+    "onWaitlist": "ওয়েটলিস্টে আছেন",
+    "fullTryAnother": "পূর্ণ। অন্য একটি সেশন চেষ্টা করুন",
+    "joinWaitlist": "ওয়েটলিস্টে যুক্ত হন",
+    "join": "যুক্ত হন"
+  },
+  "myCirclesSection": {
+    "heading": "আমার সার্কেল",
+    "activeMember": "সক্রিয় সদস্য",
+    "scheduleTBC": "সূচি নির্ধারিত হবে",
+    "dayPlural": "{{day}}সমূহ",
+    "joinSession": "সেশনে যুক্ত হন",
+    "noLinkYet": "এখনও কোনো লিঙ্ক নেই",
+    "leave": "ছেড়ে যান"
+  }
+}
