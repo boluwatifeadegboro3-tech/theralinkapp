@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, AudioLines, CalendarDays, ChevronRight, Lock, ShieldCheck, Smile, Sparkles, Video } from 'lucide-react';
 import heroForest from '@/assets/landing-hero-forest.webp';
@@ -42,60 +42,72 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
       <div className="relative mx-auto grid max-w-[1280px] gap-12 px-6 pb-16 pt-12 md:px-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-24">
         {/* Copy */}
         <div className="max-w-[620px]">
-          <motion.p {...rise(0)} className="text-[12px] font-medium uppercase tracking-[0.2em]" style={{ color: 'var(--ll-ink-light)' }}>
-            {t('concept.eyebrow', 'Better care. Brighter tomorrows.')}
-          </motion.p>
-          <motion.h1
-            {...rise(0.08)}
-            id="hero-heading"
-            className="mt-5 font-display text-[42px] leading-[1.04] tracking-tight md:text-[60px] lg:text-[66px]"
-            style={{ color: 'hsl(var(--forest))' }}
+          {/* Audience selector — same two tabs as before */}
+          <motion.div
+            {...rise(0)}
+            className="mb-8 grid h-14 w-full max-w-[560px] grid-cols-2 gap-1 rounded-full border bg-card p-1 md:h-16"
+            style={{ borderColor: 'hsl(var(--sage))' }}
+            role="tablist"
+            aria-label={t('editorialHero.audienceAriaLabel')}
           >
-            {t('concept.headline', 'The operating system for modern mental healthcare')}
-          </motion.h1>
-          <motion.p {...rise(0.16)} className="mt-6 max-w-[540px] text-[18px] leading-[1.6] md:text-[19px]" style={{ color: 'var(--ll-ink-light)' }}>
-            {isClient
-              ? t('concept.sublineClient', 'Theralink brings practical therapeutic tools, guided programmes and real professional support together, so you can feel steadier, sooner. Free for you, always.')
-              : t('concept.sublineTherapist', 'Theralink unifies care, insight and human connection, so you can do your best clinical work and your clients can feel better, sooner.')}
-          </motion.p>
-
-          <motion.div {...rise(0.24)} className="mt-9 flex flex-wrap items-center gap-3">
-            <Link
-              to={isClient ? '/auth?mode=signup' : '/become-therapist'}
-              className="group inline-flex h-[52px] items-center gap-3 rounded-xl bg-forest px-6 text-[15px] font-medium text-forest-foreground shadow-[0_14px_30px_-14px_hsl(var(--forest)/0.6)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_hsl(var(--forest)/0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              {t('concept.ctaPrimary', 'Get started')}
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-            <Link
-              to={isClient ? '/reset' : '/contact'}
-              className="inline-flex h-[52px] items-center rounded-xl border bg-card/70 px-6 text-[15px] font-medium backdrop-blur transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink)' }}
-            >
-              {isClient ? t('concept.ctaSecondaryClient', 'Try a 60-second reset') : t('concept.ctaSecondaryTherapist', 'Book a demo')}
-            </Link>
-          </motion.div>
-
-          {/* Real promises, in place of logos and star ratings */}
-          <motion.ul {...rise(0.32)} className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[13.5px]" style={{ color: 'var(--ll-ink-light)' }}>
-            <li className="flex items-center gap-2"><Lock className="h-4 w-4 text-forest" aria-hidden="true" />{t('concept.trustPrivate', 'Private by default')}</li>
-            <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-forest" aria-hidden="true" />{t('concept.trustNoTraining', 'Never used to train AI')}</li>
-            <li className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-forest" aria-hidden="true" />{t('concept.trustFree', 'Free for clients, worldwide')}</li>
-          </motion.ul>
-
-          <motion.div {...rise(0.4)} className="mt-10 inline-flex rounded-full border bg-card/80 p-1 backdrop-blur" role="group" aria-label={t('editorialHero.audienceAriaLabel')} style={{ borderColor: 'var(--ll-border)' }}>
-            {(['client', 'therapist'] as const).map((a) => (
+            {(['therapist', 'client'] as const).map((a) => (
               <button
                 key={a}
                 type="button"
+                role="tab"
+                aria-selected={audience === a}
                 aria-pressed={audience === a}
                 onClick={() => onAudienceChange(a)}
-                className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${audience === a ? 'bg-forest text-forest-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`h-full rounded-full px-2 text-[14px] font-medium leading-[1.15] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'bg-forest text-forest-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
               </button>
             ))}
           </motion.div>
+
+          <motion.div key={audience} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+            <p className="text-[13px] font-medium tracking-tight" style={{ color: 'var(--ll-ink-light)' }}>
+              {t('editorialHero.sectionHeading')}
+            </p>
+            <h1
+              id="hero-heading"
+              className="mt-4 font-display text-[40px] leading-[1.06] tracking-tight md:text-[56px] lg:text-[62px]"
+              style={{ color: 'hsl(var(--forest))' }}
+            >
+              <Trans
+                t={t}
+                i18nKey={isClient ? 'editorialHero.headlineClient' : 'editorialHero.headlineTherapist'}
+                components={{ 1: <span className="text-sage" />, 2: <span className="text-sage" />, 3: <span className="text-sage" /> }}
+              />
+            </h1>
+            <p className="mt-6 max-w-[540px] text-[18px] leading-[1.6] md:text-[19px]" style={{ color: 'var(--ll-ink-light)' }}>
+              {isClient ? t('editorialHero.sublineClient') : t('editorialHero.sublineTherapist')}
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link
+                to="/auth?mode=signup"
+                onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
+                className="group inline-flex h-[52px] items-center gap-3 rounded-xl bg-forest px-6 text-[15px] font-medium text-forest-foreground shadow-[0_14px_30px_-14px_hsl(var(--forest)/0.6)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                {(isClient ? t('editorialHero.ctaClient') : t('editorialHero.ctaTherapist')).replace(/\s*→$/, '')}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              <Link
+                to={isClient ? '/therapists' : '/auth?mode=signin'}
+                className="inline-flex h-[52px] items-center rounded-xl border bg-card/70 px-6 text-[15px] font-medium backdrop-blur transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink)' }}
+              >
+                {isClient ? t('editorialHero.findProfessionalSupport') : t('editorialHero.signInToAccount')}
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.ul {...rise(0.32)} className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[13.5px]" style={{ color: 'var(--ll-ink-light)' }}>
+            <li className="flex items-center gap-2"><Lock className="h-4 w-4 text-forest" aria-hidden="true" />{t('editorialHero.trustPrivate')}</li>
+            <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-forest" aria-hidden="true" />{t('editorialHero.trustFree')}</li>
+            <li className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-forest" aria-hidden="true" />{t('editorialHero.trustAvailable')}</li>
+          </motion.ul>
         </div>
 
         {/* Floating product cards */}
@@ -145,7 +157,6 @@ function BreathingCard({ reduce, className = '' }: { reduce: boolean; className?
           <span className="block text-sm text-muted-foreground">4s</span>
         </span>
       </div>
-      <p className="text-center text-[11.5px] text-muted-foreground">{t('concept.cardBreathingNote', 'A calmer you is a brighter tomorrow.')}</p>
     </div>
   );
 }
