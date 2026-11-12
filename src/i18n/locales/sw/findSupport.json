@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Orodha za watibabu duniani kote",
+    "subtitle": "Sajili na orodha za umma zinazotegemewa, kwa eneo.",
+    "footer": "Ikiwa unampata mtaalamu kupitia mojawapo ya orodha hizi, unaweza kumkaribisha kwenye Theralink ili akusaidie kati ya vipindi hapa pia.",
+    "regions": {
+      "uk": {
+        "label": "Uingereza",
+        "bacp": "Chama kikubwa zaidi cha kitaalamu cha washauri na wataalamu wa tiba ya kisaikolojia nchini Uingereza.",
+        "ukcp": "Pata mtaalamu wa tiba ya kisaikolojia au mshauri wa tiba ya kisaikolojia aliyesajiliwa.",
+        "babcp": "Chama cha kitaalamu cha watibabu wa CBT nchini Uingereza.",
+        "hcpc": "Msimamizi wa kisheria wa wanasaikolojia wa kliniki na ushauri."
+      },
+      "us": {
+        "label": "Marekani",
+        "psychologyToday": "Orodha inayotumika zaidi Marekani. Chuja kwa bima, utaalamu, na utambulisho.",
+        "apaLocator": "Pata mwanasaikolojia aliyepewa leseni karibu nawe Marekani.",
+        "goodTherapy": "Watibabu wa Marekani waliochunguzwa wanaojitolea kwa utunzaji wa kimaadili na wa ushirikiano.",
+        "inclusiveTherapists": "Utunzaji unaozingatia utamaduni na haki za kijamii."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Pata Mshauri Aliyethibitishwa wa Kanada (CCC) karibu nawe.",
+        "crpo": "Sajili la umma la wataalamu wa tiba ya kisaikolojia walioratibiwa huko Ontario."
+      },
+      "au": {
+        "label": "Australia na New Zealand",
+        "aps": "Pata mwanasaikolojia aliyesajiliwa popote Australia.",
+        "pacfa": "Washauri na wataalamu wa tiba ya kisaikolojia waliosajiliwa Australia.",
+        "nzac": "Pata mshauri aliyesajiliwa huko Aotearoa New Zealand."
+      },
+      "ie": {
+        "label": "Ayalandi",
+        "iacp": "Chama kikubwa zaidi cha kitaalamu cha washauri na wataalamu wa tiba ya kisaikolojia nchini Ayalandi.",
+        "psi": "Pata mwanasaikolojia mwenye hati aliyesajiliwa na PSI."
+      },
+      "eu": {
+        "label": "Ulaya",
+        "efpa": "Vyama vya kitaifa vya saikolojia kote Ulaya.",
+        "bptk": "Chama cha shirikisho la Ujerumani cha wataalamu wa tiba ya kisaikolojia. watendaji waliosajiliwa.",
+        "ffpp": "Orodha ya shirikisho la Ufaransa la wanasaikolojia waliosajiliwa.",
+        "itsComplicated": "Watibabu wa Ulaya waliochunguzwa wanaotoa vipindi mtandaoni kwa lugha nyingi."
+      },
+      "global": {
+        "label": "Duniani kote na mtandaoni",
+        "therapyRoute": "Tafuta watibabu katika zaidi ya nchi 150. ana kwa ana na mtandaoni.",
+        "inclusiveTherapistsGlobal": "Utunzaji unaozingatia utamaduni unaopatikana katika maeneo mengi.",
+        "psychologyTodayWorldwide": "Vichaguzi vya eneo kwa Uingereza, Marekani, Kanada, Australia, Ayalandi, na zaidi.",
+        "findAHelpline": "Simu za msaada za bure na za siri katika nchi zaidi ya 130."
+      }
+    }
+  }
+}
