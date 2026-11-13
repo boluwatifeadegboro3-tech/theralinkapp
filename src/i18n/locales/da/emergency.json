@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Jeg har dig.",
+      "Lad os sænke tempoet sammen.",
+      "Du er tryg her."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Mine tanker vil ikke stoppe",
+    "emotionally-overwhelmed": "Jeg føler mig følelsesmæssigt overvældet",
+    "panicky-body": "Jeg føler panik i kroppen",
+    "numb-detached": "Jeg føler mig følelsesløs eller afkoblet",
+    "everything-wrong": "Jeg er ikke sikker. alt føles forkert"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Lad os sænke dine tanker.",
+      "regulation": "Lige nu, læg bare mærke til, hvor du er. Følg dine hænder. Luften omkring dig. Dine tanker bevæger sig hurtigt, men du behøver ikke følge dem."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Det er okay at føle så meget.",
+      "regulation": "Du behøver ikke forstå det hele lige nu. Du skal bare lade det være her. Træk vejret. Denne bølge vil toppe og passere."
+    },
+    "panicky-body": {
+      "title": "Din krop taler højt.",
+      "regulation": "Pres dine fødder ned i jorden. Pres ned. Mærk trykket. Nu, ét langt udåndingspust. Lad din krop vide, at du er tryg.",
+      "cue": "Ånd langsomt ud nu..."
+    },
+    "numb-detached": {
+      "title": "Du er her stadig.",
+      "regulation": "Rør ved noget tæt på dig. Læg mærke til teksturen. Temperaturen. Du kommer tilbage. Langsomt. Der er ingen grund til at skynde sig."
+    },
+    "everything-wrong": {
+      "title": "Det er okay.",
+      "regulation": "Når alt føles forkert, start her: ét åndedrag ind, ét åndedrag ud. Det er nok for dette øjeblik.",
+      "cue": "Træk vejret med mig..."
+    }
+  },
+  "orientation": {
+    "title": "Hvad sker der lige nu?",
+    "subtitle": "Du behøver ikke forklare alt. Vælg bare det, der føles tættest på."
+  },
+  "deceleration": {
+    "breatheIn": "Træk vejret ind...",
+    "holdBreath": "Hold...",
+    "breatheOut": "Lad det gå...",
+    "instruction": "Følg vejrtrækningen. Intet andet betyder noget lige nu."
+  },
+  "stabilization": {
+    "title": "Du kom igennem det.",
+    "message": "Det krævede mod. Hvad du følte var ægte, og du blev ved det.",
+    "talkToThera": "Tal med Thera",
+    "returnToDashboard": "Tilbage til dashboard",
+    "practiceSkill": "Øv en færdighed"
+  },
+  "calmNow.title": "Hvordan har du det?",
+  "calmNow.personalizedGuide": "Din personlige guide",
+  "calmNow.dailyLimit": "Daglig grænse nået",
+  "calmNow.remainingUses": "{{count}} brug tilbage i dag",
+  "calmNow.tapFeeling": "Tryk på, hvordan du har det, eller beskriv det nedenfor:",
+  "calmNow.orDescribe": "eller beskriv det",
+  "calmNow.placeholder": "fx Jeg kan ikke stoppe med at bekymre mig om i morgen...",
+  "calmNow.getHelp": "Få personlig hjælp",
+  "calmNow.findingTechnique": "Finder den rette teknik til dig...",
+  "calmNow.tryDifferent": "Prøv en anden",
+  "calmNow.startExercise": "Start guidet øvelse",
+  "calmNow.unableToProcess": "Kunne ikke behandle din anmodning. Prøv venligst igen.",
+  "calmNow.panicking": "Panik",
+  "calmNow.overwhelmed": "Overvældet",
+  "calmNow.anxious": "Anspændt",
+  "calmNow.sad": "Ked af det",
+  "calmNow.angry": "Vred",
+  "calmNow.cantFocus": "Kan ikke fokusere",
+  "cognitive.stuckOn": "Hvad sidder dit sind fast i?",
+  "cognitive.oneSentence": "Kun én sætning. Dette hjælper med at slippe det.",
+  "cognitive.placeholder": "Arbejdsstress, en samtale, usikkerhed om...",
+  "cognitive.charsLeft": "{{count}} tegn tilbage",
+  "cognitive.shareWithAI": "Del med AI",
+  "cognitive.skipStep": "Spring dette trin over",
+  "cognitive.justForYou": "Dette er kun for dig. Det hjælper din hjerne med at give slip.",
+  "spiraling.button": "Jeg er ved at spiralere",
+  "dump.writeDown": "Skriv ned, hvad der skete.",
+  "dump.getItOut": "Få det ud af dit hoved. Hold det privat, eller del det med Thera for at tale det igennem.",
+  "dump.contained": "Indeholdt",
+  "dump.justStartTyping": "Begynd bare at skrive...",
+  "dump.lockAway": "Lås det væk",
+  "dump.shareWithThera": "Del med Thera",
+  "dump.nothingToSay": "Intet at sige",
+  "analysis.talkWithThera": "Tal med Thera",
+  "analysis.connectionIssues": "Forbindelsesproblemer. svar kan være begrænsede",
+  "analysis.feelingBetter": "Jeg har det bedre nu",
+  "analysis.typePlaceholder": "Skriv en besked...",
+  "situational.whatsHappening": "Hvad sker der lige nu?",
+  "situational.helpsGuide": "Dette hjælper os med at guide dig gennem de rette skridt.",
+  "situational.describePlaceholder": "Beskriv, hvad der sker...",
+  "situational.back": "Tilbage",
+  "situational.continue": "Fortsæt",
+  "situational.describeOwn": "Beskriv din situation med dine egne ord",
+  "tagExit.whatTriggered": "Hvad udløste dette?",
+  "tagExit.selectAny": "Vælg alle, der passer, eller beskriv med dine egne ord.",
+  "tagExit.describeTrigger": "Eller beskriv, hvad der udløste dette...",
+  "tagExit.continue": "Fortsæt",
+  "spiralChat.okayForNow": "Jeg er okay for nu",
+  "spiralChat.shareMind": "Del, hvad der fylder dine tanker...",
+  "crisisEscalation": {
+    "notAlone": "Du er ikke alene",
+    "message": "Hvad du føler betyder noget. Tal venligst med nogen, der kan hjælpe. lige nu.",
+    "viewAllResources": "Se alle kriseressourcer",
+    "continueWithTools": "Fortsæt med støtteværktøjer",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Gratis, 24/7, fortroligt",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Sms-støtte, 24/7",
+        "display": "Sms SHOUT til 85258"
+      },
+      "emergencyServices": {
+        "name": "Alarmtjenester",
+        "description": "Overhængende fare",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Analyserer din situation...",
+    "hereIsWhatISee": "Her er, hvad jeg ser",
+    "talkToThera": "Tal det igennem nu",
+    "continue": "Fortsæt",
+    "fallbackAnalysis": "Jeg kan se, at du går igennem noget svært. Her er, hvad der kan hjælpe lige nu:\n\n1. **Find jordforbindelse**. Placér begge fødder fladt på gulvet, tag tre langsomme åndedrag\n2. **Navngiv, hvad du føler**. Sig det højt: \"Jeg føler...\"\n3. **Én lille handling**. Drik vand, gå udenfor, eller send en sms til en, du har tillid til\n\nDu behøver ikke løse det hele lige nu."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Tjek ind senere?",
+    "description": "Vi kan sende dig en mild påmindelse om 2 timer for at se, hvordan du har det.",
+    "yesRemindMe": "Ja, påmind mig",
+    "scheduling": "Planlægger...",
+    "skip": "Spring over",
+    "confirmed": "Vi tjekker ind hos dig om 2 timer"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Dette er en spiral.",
+    "youAreHere": "Du er her."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Hurtig reflektion",
+    "whatDidYouLearn": "Hvad lærte du?",
+    "almostDone": "Næsten færdig",
+    "whatHelpedMost": "Hvad hjalp mest?",
+    "learningOptions": {
+      "handle": "Jeg kan klare det",
+      "support": "Jeg har brug for støtte",
+      "rest": "Jeg har brug for hvile",
+      "pass": "Det vil gå over"
+    },
+    "helpfulOptions": {
+      "breathing": "Vejrtrækning",
+      "naming": "At navngive det",
+      "reframing": "Omfortolkning",
+      "action": "Handlingstrinnet",
+      "thera": "At tale med Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Træk vejret ind",
+    "hold": "Hold",
+    "breatheOut": "Ånd ud"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Trin {{current}}/{{total}}",
+    "ready": "Klar",
+    "next": "Næste →",
+    "continue": "Fortsæt"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Spiralafbrydelse"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Træk vejret langsomt ind...",
+      "hold": "Hold...",
+      "breatheOut": "Ånd langsomt ud...",
+      "safeHere": "Du er tryg. Du er her."
+    },
+    "grounding": {
+      "see": "Kig omkring dig. Nævn 5 ting, du kan se.",
+      "touch": "Rør ved noget tæt på dig. Læg mærke til 4 teksturer.",
+      "listen": "Lyt. Læg mærke til 3 lyde omkring dig.",
+      "smell": "Læg mærke til 2 ting, du kan lugte.",
+      "taste": "Læg mærke til 1 ting, du kan smage.",
+      "groundedPresent": "Du har jordforbindelse. Du er til stede."
+    },
+    "bodyScan": {
+      "feet": "Mærk dine fødder på jorden.",
+      "legs": "Slap af i dine ben. Lad dem være tunge.",
+      "belly": "Blødgør din mave. Slip spændingen.",
+      "shoulders": "Lad dine skuldre falde ned.",
+      "jaw": "Slap af i din kæbe.",
+      "forehead": "Slap af i din pande.",
+      "settling": "Din krop falder til ro."
+    },
+    "exitCalmingExercise": "Afslut beroligende øvelse",
+    "safeHereTitle": "Du er tryg her",
+    "chooseWhatFeelsRight": "Vælg det, der føles rigtigt for dig nu.",
+    "startBreathingAria": "Start vejrtrækningsnulstilling: 60 sekunder med tempostyret vejrtrækning",
+    "breathingResetTitle": "Vejrtrækningsnulstilling",
+    "breathingResetDesc": "60 sekunder med tempostyret vejrtrækning",
+    "startGroundingAria": "Start 5-4-3-2-1-jordforbindelse: sensorisk bevidsthedsøvelse",
+    "groundingTitle": "5-4-3-2-1-jordforbindelse",
+    "groundingDesc": "Sensorisk bevidsthedsøvelse",
+    "startBodyScanAria": "Start hurtig kropsscanning: frigør spænding på 45 sekunder",
+    "bodyScanTitle": "Hurtig kropsscanning",
+    "bodyScanDesc": "Frigør spænding på 45 sekunder",
+    "breathingHowToSummary": "Et tempostyret vejrtrækningsmønster, der sænker din hjerterytme: træk vejret ind, hold, ånd ud, gentaget over tre runder.",
+    "breathingHowToSteps": [
+      "Følg cirklen og instruktionen på skærmen: træk vejret ind, hold, og ånd derefter ud.",
+      "Gentag over tre runder. Den fortsætter selv, intet behov for at trykke på noget.",
+      "Øvelsen slutter selv efter den sidste runde."
+    ],
+    "groundingHowToSummary": "5-4-3-2-1-teknikken: læg mærke til noget gennem hver af dine sanser på skift for at bringe din opmærksomhed tilbage til rummet.",
+    "groundingHowToSteps": [
+      "Følg hver instruktion, når den dukker op. Se, rør, lyt, lugt, smag derefter.",
+      "Læg bare mærke til, hvad der rent faktisk er der; der er intet at skrive eller trykke på.",
+      "Den går videre til næste sans selv efter hver instruktions korte timer."
+    ],
+    "bodyScanHowToSummary": "En hurtig kropsscanning: flyt din opmærksomhed gennem hver del af din krop på skift, og frigør spænding undervejs.",
+    "bodyScanHowToSteps": [
+      "Følg hver instruktion, når den dukker op, og bevæg dig fra dine fødder op til din pande.",
+      "Læg bare mærke til og frigør spænding, hvor du bliver bedt om det. Intet at skrive eller trykke på.",
+      "Den går videre af sig selv efter hver kort timer."
+    ],
+    "wantToTalkInstead": "Vil du hellere tale det igennem?",
+    "youDidIt": "Du gjorde det",
+    "takeAMoment": "Tag et øjeblik. Du er her. Du er okay.",
+    "tryAnotherExercise": "Prøv en anden øvelse",
+    "feelingBetter": "Jeg har det bedre",
+    "stillStrugglingTalk": "Stadig svært? Tal det igennem"
+  },
+  "analysis.fallbackOpening": "Jeg hører dig. Det kræver mod at dele, hvad der sker indeni. Lad os arbejde os igennem dette sammen. hvad føles mest overvældende lige nu?",
+  "analysis.fallbackReply1": "Det lyder virkelig tungt. Når du er klar, vil jeg gerne høre mere om det.",
+  "analysis.fallbackReply2": "Jeg hører dig. Hvilken del af det føles sværest lige nu?",
+  "analysis.fallbackReply3": "Tak for at dele det. Hvad ville føles mest hjælpsomt. bare at blive hørt, eller nogle idéer?",
+  "analysis.fallbackReply4": "Det kræver mod at sige det højt. Hvad sidder mest fast i dig lige nu?",
+  "situations": {
+    "panic": {
+      "label": "Panikanfald"
+    },
+    "relationship": {
+      "label": "Angst i forhold"
+    },
+    "work": {
+      "label": "Arbejdsstress"
+    },
+    "overthinking": {
+      "label": "Overtænkning"
+    },
+    "shame": {
+      "label": "Skam"
+    },
+    "anger": {
+      "label": "Vrede"
+    },
+    "loneliness": {
+      "label": "Ensomhed / isolation"
+    },
+    "grief": {
+      "label": "Sorg / tab"
+    },
+    "health": {
+      "label": "Helbredsangst"
+    },
+    "financial": {
+      "label": "Økonomisk stress"
+    },
+    "suicidal": {
+      "label": "Selvmordstanker"
+    },
+    "custom": {
+      "label": "Noget andet..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Fiasko",
+    "rejection": "Afvisning",
+    "control": "Kontrol",
+    "uncertainty": "Usikkerhed",
+    "shame": "Skam",
+    "other": "Andet"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Gå en tur",
+      "affirmation": "Frisk luft er en god nulstilling. Selv 2 minutter kan skifte dit perspektiv."
+    },
+    "water": {
+      "label": "Vand",
+      "affirmation": "At få vand i kroppen er en lille handling af omsorg for dig selv. Du fortjener det."
+    },
+    "pause": {
+      "label": "Pause",
+      "affirmation": "At give dig selv tilladelse til at pause kræver ægte styrke."
+    },
+    "message": {
+      "label": "Skriv til nogen",
+      "affirmation": "At nå ud til nogen er en af de modigste ting, du kan gøre."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "De næste 10 minutter.",
+    "whatCanYouDo": "Hvad er én ting, du kan gøre lige nu?",
+    "defaultAffirmation": "Det er et godt valg. Du kan godt."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Jordforbindelsesprotokol",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Placér begge hænder under koldt vand, eller hold noget koldt. Fokusér på temperaturen mod din hud."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Sig til dig selv: \"Jeg har et panikanfald. Det vil gå over. Min krop er tryg.\""
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "5-4-3-2-1: Nævn 5 ting du ser, 4 du hører, 3 du kan røre, 2 du lugter, 1 du smager."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Drik et glas koldt vand langsomt. Mærk hver tår."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du kom igennem det. Din krop falder til ro. Planlæg et tjek-ind senere."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Narrativtjek",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Placér en hånd på dit bryst. Træk vejret langsomt. Mærk dit hjerteslag falde til ro."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvilken historie fortæller dit sind dig? Navngiv den: \"Historien, jeg fortæller mig selv, er...\""
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Hvad ville en ven sige om denne situation? Er der en anden måde at læse, hvad der skete?"
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Skriv én sætning om, hvad du faktisk ved, i modsætning til, hvad du antager."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du skilte fakta fra frygt. Det kræver mod. Tjek ind med dig selv senere."
+        }
+      ]
+    },
+    "work": {
+      "name": "Grænsenulstilling",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Lad dine skuldre falde væk fra ørerne. Slap af i din kæbe. Slap af i dine hænder."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvad specifikt overvælder dig? Navngiv kun én ting. ikke alting."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Hvad har du kontrol over lige nu? Hvad har du ikke? Slip det, du ikke har kontrol over."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Vælg det mindst mulige næste skridt. Bare ét. Skriv det ned, eller sig det højt."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du behøver ikke løse det hele. Ét skridt er nok. Tjek ind senere."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Krisehjælp",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Du er her. Du trækker vejret. Placér begge fødder fladt på gulvet, og mærk jorden."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvad du føler, er ægte, og det betyder noget. Du behøver ikke stå med dette alene."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Dette øjeblik af smerte er ikke permanent. Du har overlevet svære øjeblikke før."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Søg venligst hjælp nu. ring til Samaritans (116 123), send sms SHOUT til 85258, eller ring 999."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du betyder noget. At søge hjælp er styrke, ikke svaghed."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Tankedefusion",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Luk dine øjne. Tag tre langsomme åndedrag. Mærk vægten af din krop i stolen."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Læg mærke til tankeløkken. Navngiv den: \"Jeg har den tanke, at...\" Bekæmp den ikke."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Forestil dig, at du placerer hver tanke på et blad, der flyder ned ad en flod. Se dem drive væk."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Sæt en 10-minutters timer. Giv dig selv tilladelse til at tænke på det senere. ikke nu."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du brød løkken. Det er stærkt. Tjek ind med dig selv om et par timer."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Selvmedfølelse",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Læg dine arme forsigtigt omkring dig selv. Dette kaldes et \"selv-hold\". Træk vejret."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvis stemme skammer dig? Er det din egen, eller en andens? Navngiv den."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Ville du sige dette til en, du elsker? Tal til dig selv, som du ville tale til dem."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Skriv én ting, du gjorde godt i dag. uanset hvor lille. Ejerskab det."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Skam taber sin magt, når du navngiver den. Du gjorde lige noget modigt."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Somatisk udløsning",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Spænd hver muskel i din krop i 5 sekunder. Slip derefter helt. Gentag to gange."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvad ligger under vreden? Sårethed? Frygt? Frustration? Navngiv, hvad der egentlig er der."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Tæl baglæns fra 10. Med hvert tal, forestil dig, at intensiteten falder med 10%."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Bevæg din krop. gå, stræk dig, eller ryst dine hænder ud. Frigør energien fysisk."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du valgte at pause i stedet for at reagere. Det er reel styrke. Tjek ind senere."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Forbindelsesprotokol",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Placér en hånd på dit hjerte. Mærk dets varme. Du er her, og du betyder noget."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Sig det: \"Jeg føler mig ensom lige nu.\" At navngive det tager noget af dets magt."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Ensomhed er en følelse, ikke et faktum. Tænk på én person, der ville være glad for at høre fra dig."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Send en simpel besked til nogen. selv bare \"Hej, tænker på dig.\" Forbindelse starter småt."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du nåede ud. Det kræver mod. Tjek ind med dig selv senere."
+        }
+      ]
+    },
+    "grief": {
+      "name": "At holde sorgen",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Lad din krop være stille. Placér begge hænder i skødet. Der er ingen grund til at skynde sig her."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvad sørger du over lige nu? Navngiv det forsigtigt. en person, en tid, en udgave af dig selv."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Sorg er kærlighed uden noget sted at gå hen. Det betyder, at noget betød meget for dig."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Gør én mild ting for dig selv lige nu. en varm drik, et tæppe, et øjeblik af stilhed."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du ærede, hvad du føler. Det er nok for nu. Vær mild ved dig selv i dag."
+        }
+      ]
+    },
+    "health": {
+      "name": "Tillid til kroppen",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Placér dine fødder fladt på jorden. Mærk soliditeten under dig. Din krop er her, lige nu."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvilket symptom eller frygt fikserer dit sind på? Navngiv bekymringen, ikke diagnosen."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Angst forstærker fornemmelser. Spørg: \"Hvad ved jeg faktisk lige nu, i modsætning til hvad jeg forestiller mig?\""
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Skriv ét faktum om dit helbred, der er sandt lige nu. Find jordforbindelse i det, der er reelt."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du skilte frygt fra fakta. Den klarhed er stærk. Tjek ind senere."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Kontrolrevision",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Slap af i dine hænder. Lad dine skuldre falde ned. Tag tre langsomme åndedrag. Pengestress bor også i kroppen."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvad er frygten præcist? Navngiv den specifikke bekymring. ikke \"alting\", bare én ting."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Hvad har du kontrol over i dag? Hvad har du ikke? Fokusér kun på det, du kan påvirke lige nu."
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Identificér det mindste næste skridt. tjek en saldo, ring ét opkald, skriv ét tal ned."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du mødte det i stedet for at undgå det. Det er reel fremgang. Ét skridt ad gangen."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Generel støtte",
+      "stages": [
+        {
+          "title": "Sænk kroppen",
+          "instruction": "Pause. Placér begge fødder på gulvet. Tag tre dybe åndedrag. ind gennem næsen, ud gennem munden."
+        },
+        {
+          "title": "Navngiv følelsen",
+          "instruction": "Hvad føler du lige nu? Prøv at navngive det med ét ord. Der er intet forkert svar."
+        },
+        {
+          "title": "Kognitiv omfortolkning",
+          "instruction": "Denne følelse er forbigående. Hvad ville du sige til en nær ven, der gik igennem det samme?"
+        },
+        {
+          "title": "Øjeblikkelig handling",
+          "instruction": "Vælg én lille ting, du kan gøre lige nu for at tage dig af dig selv. bevæg dig, drik vand, gå udenfor."
+        },
+        {
+          "title": "Opfølgning",
+          "instruction": "Du holdt pause og valgte dig selv. Det betyder noget. Tjek ind med dig selv om et par timer."
+        }
+      ]
+    }
+  }
+}
