@@ -542,5 +542,45 @@
     },
     "finalHeading": "Theralink'i kurumunuza getirin",
     "finalBody": "Theralink bir acil durum hizmeti değildir. Üyelere her zaman yerel acil yardım yolları gösterilir."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Yaşadıklarınız için destek",
+      "title": "Bugün sizin için önemli olanla başlayın"
+    },
+    "therapist": {
+      "eyebrow": "Pratiğiniz etrafında tasarlandı",
+      "title": "Daha az evrak. Eğitimini aldığınız işe daha fazla zaman."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Kaygı ve panik",
+        "body": "Nefesinizi ve bedeninizi yavaşlatmak için rehberli adımlar."
+      },
+      "sleep": {
+        "title": "Uyku",
+        "body": "Zihniniz susmadığında rahatlayın."
+      },
+      "lowMood": {
+        "title": "Düşük ruh hali",
+        "body": "Zor günler için küçük, pratik adımlar."
+      },
+      "burnout": {
+        "title": "Stres ve tükenmişlik",
+        "body": "Enerjinizi geri kazanmanıza yardımcı programlar."
+      },
+      "between": {
+        "title": "Seanslar arası destek",
+        "body": "Ödev verin ve danışanların neyi tamamladığını görün."
+      },
+      "prep": {
+        "title": "Hazırlıklı gelin",
+        "body": "Her seanstan önce özetlenen kontroller ve notlar."
+      },
+      "discover": {
+        "title": "Keşfedilin",
+        "body": "Yeni danışanların sizi bulması için herkese açık bir profil."
+      }
+    }
   }
 }

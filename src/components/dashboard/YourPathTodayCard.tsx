@@ -569,14 +569,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           >
             {t('todaysFocus.path.manageTodaysFocus')}
           </button>
-          <span className="text-muted-foreground/40" aria-hidden="true">·</span>
-          <button
-            type="button"
-            onClick={() => (carryingLabels.length > 0 ? setCarryingOpen(true) : onEditLifeContext())}
-            className="whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {t('todaysFocus.path.manageFocusAreas')}
-          </button>
         </div>
       </div>
       {safetyMode && (

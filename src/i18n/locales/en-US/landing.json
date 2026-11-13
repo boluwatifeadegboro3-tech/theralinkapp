@@ -541,5 +541,45 @@
     },
     "finalHeading": "Bring Theralink to your organization",
     "finalBody": "Theralink is not an emergency service. Members are always shown local urgent-help routes."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Support for what you are facing",
+      "title": "Start with what matters to you today"
+    },
+    "therapist": {
+      "eyebrow": "Built around your practice",
+      "title": "Less admin. More of the work you trained for."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Anxiety and panic",
+        "body": "Guided steps to slow your breathing and body down."
+      },
+      "sleep": {
+        "title": "Sleep",
+        "body": "Wind down when your mind will not switch off."
+      },
+      "lowMood": {
+        "title": "Low mood",
+        "body": "Small, practical actions for heavy days."
+      },
+      "burnout": {
+        "title": "Stress and burnout",
+        "body": "Programmes that help you recover your energy."
+      },
+      "between": {
+        "title": "Between-session support",
+        "body": "Assign homework and see what clients complete."
+      },
+      "prep": {
+        "title": "Walk in knowing",
+        "body": "Check-ins and notes, summarised before each session."
+      },
+      "discover": {
+        "title": "Get discovered",
+        "body": "A public profile so new clients can find you."
+      }
+    }
   }
 }

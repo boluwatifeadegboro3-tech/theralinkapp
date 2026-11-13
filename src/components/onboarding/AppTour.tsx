@@ -902,7 +902,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
           >
             {t('appTour.chrome.skipTour')}
           </button>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex min-w-0 items-center justify-end gap-2">
             {step > 0 && (
               <Button
                 type="button"
@@ -910,7 +910,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
                 size="sm"
                 onClick={onBack}
                 aria-label={t('appTour.chrome.previousStep')}
-                className="h-8 w-8 p-0"
+                className="h-8 w-8 shrink-0 p-0"
               >
                 <ChevronLeft className="w-4 h-4" />
               </Button>
@@ -918,12 +918,12 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
             <Button
               type="button"
               size="sm"
-              className="h-8 gap-1 px-3.5 text-xs"
+              className="h-8 min-w-0 gap-1 px-3.5 text-xs"
               onClick={onNext}
               aria-label={nextIsIconOnly ? current.cta : undefined}
             >
-              {current.action ? t('appTour.chrome.continueTour') : current.cta}
-              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="truncate">{current.action ? t('appTour.chrome.continueTour') : current.cta}</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
             </Button>
           </div>
         </div>

@@ -396,7 +396,17 @@ export default function Auth() {
   };
 
   const [oauthLoading, setOauthLoading] = useState<null | 'google' | 'apple'>(null);
+  const requireTermsForSignup = () => {
+    if (mode === 'signup' && !agreedToTerms) {
+      setErrors((prev) => ({ ...prev, terms: t('authPage.mustAgreeToTerms') }));
+      toast({ title: t('authPage.mustAgreeToTerms'), variant: 'destructive' });
+      return false;
+    }
+    return true;
+  };
+
   const handleOAuth = async (provider: 'google' | 'apple') => {
+    if (!requireTermsForSignup()) return;
     setOauthLoading(provider);
     const dest = safeAuthDestination(searchParams.get('redirect'));
     if (dest) sessionStorage.setItem('theralink_oauth_redirect', dest);
@@ -426,11 +436,11 @@ export default function Auth() {
   // Signed in and on the way to the right screen: show the calm branded
   // loader instead of the idle form, which made sign-in look frozen.
   if (user && !authLoading && !checkingMfa && !mfaFactorId && mode !== 'update-password' && mode !== 'reset') {
-    return <SplashScreen />;
+    return <SplashScreen branded />;
   }
 
   if (authLoading && !user) {
-    return <SplashScreen />;
+    return <SplashScreen branded />;
   }
 
   if (passwordUpdated) {
@@ -520,10 +530,43 @@ export default function Auth() {
         </div>
 
         <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col items-center px-6 pb-8 pt-[14vh] text-center animate-fade-in motion-reduce:animate-none">
-          <Link to="/" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <h1 className="font-display text-[56px] leading-none tracking-tight text-forest">Theralink</h1>
+          <Link to="/" className="flex flex-col items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <TheralinkLogo size="xl" />
+            <h1 className="font-display text-[52px] leading-none tracking-tight text-forest">Theralink</h1>
           </Link>
           <div className="mt-auto w-full space-y-4 pt-10">
+            {mode === 'signup' && (
+              <div className="rounded-2xl bg-background/85 p-3.5 text-left backdrop-blur-sm">
+                <div className="flex items-start gap-2.5">
+                  <Checkbox
+                    id="agree-to-terms-welcome"
+                    checked={agreedToTerms}
+                    onCheckedChange={(checked) => {
+                      setAgreedToTerms(checked === true);
+                      if (checked === true) setErrors((prev) => ({ ...prev, terms: undefined }));
+                    }}
+                    aria-invalid={!!errors.terms}
+                    aria-describedby={errors.terms ? 'agree-to-terms-welcome-error' : undefined}
+                    className={`mt-0.5 ${errors.terms ? 'border-destructive ring-2 ring-destructive/30' : ''}`}
+                  />
+                  <Label htmlFor="agree-to-terms-welcome" className="cursor-pointer text-xs font-normal leading-5 text-foreground">
+                    <Trans
+                      t={t}
+                      i18nKey="authPage.termsAgreement"
+                      components={{
+                        terms: <Link to="/terms" className="font-medium text-primary underline underline-offset-2" />,
+                        privacy: <Link to="/privacy-policy" className="font-medium text-primary underline underline-offset-2" />,
+                        aup: <Link to="/acceptable-use" className="font-medium text-primary underline underline-offset-2" />,
+                        therapistAgreement: <Link to="/therapist-agreement" className="font-medium text-primary underline underline-offset-2" />,
+                      }}
+                    />
+                  </Label>
+                </div>
+                {errors.terms && (
+                  <p id="agree-to-terms-welcome-error" role="alert" className="mt-2 text-xs text-destructive">{errors.terms}</p>
+                )}
+              </div>
+            )}
             <button
               type="button"
               onClick={() => handleOAuth('google')}
@@ -551,7 +594,7 @@ export default function Auth() {
 
             <button
               type="button"
-              onClick={() => setShowEmail(true)}
+              onClick={() => { if (requireTermsForSignup()) setShowEmail(true); }}
               className="w-full rounded-full py-2 text-[16px] font-medium text-forest-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground"
             >
               {mode === 'signup'
@@ -569,11 +612,6 @@ export default function Auth() {
                 : t('login.noAccount') + ' ' + t('login.signupLink')}
             </button>
 
-            {mode === 'signup' && (
-              <p className="text-[11px] text-forest-foreground/75">
-                {t('authPage.oauthTermsNote', { defaultValue: 'By continuing, you agree to our Terms and Privacy Policy.' })}
-              </p>
-            )}
           </div>
 
           <p className="mt-8 text-sm text-forest-foreground/85">

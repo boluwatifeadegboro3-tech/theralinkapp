@@ -1,5 +1,27 @@
-import { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 import theralinkLogo from "@/assets/theralink-logo.webp";
+
+/**
+ * After the person has moved to a second screen, waits between screens show
+ * a plain cream frame instead of the branded logo, so moving around the app
+ * reads as one smooth transition. Only the very first load (and screens that
+ * ask for it, such as finishing sign-in) shows the Theralink mark.
+ */
+let hasNavigatedInApp = false;
+export function markInAppNavigation() {
+  hasNavigatedInApp = true;
+}
+export function resetInAppNavigationForTests() {
+  hasNavigatedInApp = false;
+}
+export function isQuietSplash() {
+  return hasNavigatedInApp;
+}
+
+type SplashScreenProps = {
+  /** Always show the Theralink mark, even between screens. */
+  branded?: boolean;
+};
 
 /**
  * Branded splash used for in-app Suspense / auth-hydration fallbacks.
@@ -8,7 +30,20 @@ import theralinkLogo from "@/assets/theralink-logo.webp";
  * single drawn sage underline. No dots, no shimmer, no fade gate, so
  * handoff from the HTML loader is seamless.
  */
-export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_props, ref) {
+export const SplashScreen = forwardRef<HTMLDivElement, SplashScreenProps>(function SplashScreen({ branded = false }, ref) {
+  // Decided once per mount so a wait never switches style halfway through.
+  const [quiet] = useState(() => !branded && hasNavigatedInApp);
+  if (quiet) {
+    return (
+      <div
+        ref={ref}
+        className="animate-fade-in motion-reduce:animate-none"
+        style={{ backgroundColor: "hsl(var(--background))", minHeight: "100dvh" }}
+        aria-hidden="true"
+        data-tl-splash="quiet"
+      />
+    );
+  }
   return (
     <div
       ref={ref}

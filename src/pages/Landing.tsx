@@ -5,6 +5,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
 import { ConceptHero } from '@/components/landing/concept/ConceptHero';
 import { ConceptFeatures } from '@/components/landing/concept/ConceptFeatures';
+import { PhotoShowcase } from '@/components/landing/concept/PhotoShowcase';
 import { LanguageSelector } from '@/components/LanguageSelector';
 
 import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
@@ -25,7 +26,7 @@ import { PrivacySection } from '@/components/landing/editorial/client/PrivacySec
 
 import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaClient';
 import { useTranslation } from 'react-i18next';
-import { Sprout } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { ScrollFade } from '@/components/landing/ScrollFade';
 import { GsapReveal } from '@/components/landing/GsapReveal';
@@ -126,7 +127,7 @@ export default function Landing() {
       >
 
         <Link to="/" className="flex items-center gap-2.5 font-display text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
-          <Sprout className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
+          <TheralinkLogo size="sm" className="h-8" />
           Theralink
         </Link>
         <div className="hidden lg:flex items-center gap-8">
@@ -183,6 +184,7 @@ export default function Landing() {
       <main className="flex-1">
         <ConceptHero audience={audience} onAudienceChange={setAudience} />
         <ConceptFeatures audience={audience} />
+        <PhotoShowcase audience={audience} />
 
         {audience === 'therapist' ? (
           <>

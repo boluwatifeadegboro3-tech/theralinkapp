@@ -542,5 +542,45 @@
     },
     "finalHeading": "Bringen Sie Theralink in Ihre Organisation",
     "finalBody": "Theralink ist kein Notdienst. Mitgliedern werden stets lokale Hilfsangebote für Notfälle angezeigt."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Unterstützung für das, was Sie gerade beschäftigt",
+      "title": "Beginnen Sie mit dem, was Ihnen heute wichtig ist"
+    },
+    "therapist": {
+      "eyebrow": "Rund um Ihre Praxis gebaut",
+      "title": "Weniger Verwaltung. Mehr von der Arbeit, für die Sie ausgebildet sind."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Angst und Panik",
+        "body": "Geführte Schritte, um Atmung und Körper zu beruhigen."
+      },
+      "sleep": {
+        "title": "Schlaf",
+        "body": "Zur Ruhe kommen, wenn der Kopf nicht abschaltet."
+      },
+      "lowMood": {
+        "title": "Gedrückte Stimmung",
+        "body": "Kleine, praktische Schritte für schwere Tage."
+      },
+      "burnout": {
+        "title": "Stress und Burnout",
+        "body": "Programme, die Ihnen helfen, neue Energie zu finden."
+      },
+      "between": {
+        "title": "Unterstützung zwischen den Sitzungen",
+        "body": "Hausaufgaben vergeben und sehen, was Klienten erledigen."
+      },
+      "prep": {
+        "title": "Gut vorbereitet",
+        "body": "Check-ins und Notizen, vor jeder Sitzung zusammengefasst."
+      },
+      "discover": {
+        "title": "Gefunden werden",
+        "body": "Ein öffentliches Profil, damit neue Klienten Sie finden."
+      }
+    }
   }
 }

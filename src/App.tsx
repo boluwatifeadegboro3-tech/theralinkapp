@@ -8,9 +8,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
-import { SplashScreen } from "@/components/SplashScreen";
+import { SplashScreen, markInAppNavigation } from "@/components/SplashScreen";
 import { RouteTransitionFallback } from "@/components/RouteTransitionFallback";
-import { BrandLoader } from "@/components/BrandLoader";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { AppTour } from "@/components/onboarding/AppTour";
@@ -155,15 +154,8 @@ const queryClient = new QueryClient({
 // dedicated loading screen.
 const PageLoader = () => {
   const { t } = useTranslation('common');
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setShow(true), 220);
-    return () => window.clearTimeout(timer);
-  }, []);
-  if (!show) return null;
   return (
-    <div className="flex items-center justify-center" style={{ minHeight: '50dvh' }} role="status">
-      <BrandLoader size="md" className="opacity-60" />
+    <div style={{ minHeight: '50dvh' }} role="status">
       <span className="sr-only">{t('actions.loading')}</span>
     </div>
   );
@@ -221,6 +213,12 @@ const useIdlePrefetch = () => {
 const RouteTransition = () => {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
+  // Once the person moves past the first screen, waits between screens are a
+  // plain fade instead of the Theralink loading mark.
+  const [firstPath] = useState(location.pathname);
+  useEffect(() => {
+    if (location.pathname !== firstPath) markInAppNavigation();
+  }, [location.pathname, firstPath]);
   return (
     <div className="route-frame relative z-10">
       <NavigationTracker />

@@ -542,5 +542,45 @@
     },
     "finalHeading": "Breng Theralink naar uw organisatie",
     "finalBody": "Theralink is geen noodhulpdienst. Leden krijgen altijd lokale noodhulproutes te zien."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Steun voor waar je mee te maken hebt",
+      "title": "Begin met wat vandaag belangrijk voor je is"
+    },
+    "therapist": {
+      "eyebrow": "Gebouwd rond je praktijk",
+      "title": "Minder administratie. Meer van het werk waarvoor je bent opgeleid."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Angst en paniek",
+        "body": "Begeleide stappen om je ademhaling en lichaam te kalmeren."
+      },
+      "sleep": {
+        "title": "Slaap",
+        "body": "Tot rust komen als je hoofd niet stopt."
+      },
+      "lowMood": {
+        "title": "Sombere stemming",
+        "body": "Kleine, praktische stappen voor zware dagen."
+      },
+      "burnout": {
+        "title": "Stress en burn-out",
+        "body": "Programma's die je helpen energie terug te krijgen."
+      },
+      "between": {
+        "title": "Steun tussen sessies",
+        "body": "Wijs huiswerk toe en zie wat cliënten afronden."
+      },
+      "prep": {
+        "title": "Goed voorbereid",
+        "body": "Check-ins en notities, samengevat voor elke sessie."
+      },
+      "discover": {
+        "title": "Word gevonden",
+        "body": "Een openbaar profiel zodat nieuwe cliënten je vinden."
+      }
+    }
   }
 }

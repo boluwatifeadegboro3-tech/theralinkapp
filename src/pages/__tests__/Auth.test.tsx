@@ -34,6 +34,9 @@ import Auth from "@/pages/Auth";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const renderAuth = (options?: any) => {
   const result = render(<Auth />, options);
+  // Creating an account needs the Terms and Privacy agreement first.
+  const agree = document.getElementById("agree-to-terms-welcome");
+  if (agree) fireEvent.click(agree);
   const emailButton = screen.queryByRole("button", { name: /with email/i });
   if (emailButton) fireEvent.click(emailButton);
   return result;
@@ -68,6 +71,17 @@ describe("Auth Page", () => {
     // Use getAllByText since title and button both say "Create Account"
     const elements = screen.getAllByText("Create Account");
     expect(elements.length).toBeGreaterThan(0);
+  });
+
+  it("keeps sign-up closed until the Terms and Privacy agreement is ticked", () => {
+    render(<Auth />, { initialEntries: ["/auth?mode=signup"] });
+    fireEvent.click(screen.getByRole("button", { name: /sign up with email/i }));
+    expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy-policy");
+    fireEvent.click(document.getElementById("agree-to-terms-welcome")!);
+    fireEvent.click(screen.getByRole("button", { name: /sign up with email/i }));
+    expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });
 
   it("calls signIn with correct credentials", async () => {

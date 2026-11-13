@@ -541,5 +541,45 @@
     },
     "finalHeading": "Bawa Theralink ke organisasi Anda",
     "finalBody": "Theralink bukan layanan darurat. Anggota selalu ditunjukkan jalur bantuan darurat setempat."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Dukungan untuk apa yang sedang Anda hadapi",
+      "title": "Mulai dari yang penting bagi Anda hari ini"
+    },
+    "therapist": {
+      "eyebrow": "Dibangun di sekitar praktik Anda",
+      "title": "Lebih sedikit administrasi. Lebih banyak pekerjaan yang Anda pelajari."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Cemas dan panik",
+        "body": "Langkah terpandu untuk memperlambat napas dan menenangkan tubuh."
+      },
+      "sleep": {
+        "title": "Tidur",
+        "body": "Bersantai saat pikiran tidak mau berhenti."
+      },
+      "lowMood": {
+        "title": "Suasana hati rendah",
+        "body": "Tindakan kecil dan praktis untuk hari yang berat."
+      },
+      "burnout": {
+        "title": "Stres dan kelelahan",
+        "body": "Program yang membantu memulihkan energi Anda."
+      },
+      "between": {
+        "title": "Dukungan antar sesi",
+        "body": "Berikan tugas dan lihat apa yang diselesaikan klien."
+      },
+      "prep": {
+        "title": "Datang dengan siap",
+        "body": "Check-in dan catatan dirangkum sebelum setiap sesi."
+      },
+      "discover": {
+        "title": "Mudah ditemukan",
+        "body": "Profil publik agar klien baru dapat menemukan Anda."
+      }
+    }
   }
 }

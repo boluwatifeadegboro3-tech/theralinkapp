@@ -84,6 +84,16 @@ export default function FocusSteps() {
           </div>
         )}
 
+        {focusLabels.length === 0 && (
+          <button
+            type="button"
+            onClick={() => navigate('/profile/focus-areas')}
+            className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
+          >
+            <Pencil className="h-3 w-3" /> {t('focusStepsPage.changeFocusAreas')}
+          </button>
+        )}
+
         {loading && data.length === 0 && (
           <p className="mt-8 text-sm text-muted-foreground">{t('focusStepsPage.loading')}</p>
         )}

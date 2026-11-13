@@ -541,5 +541,45 @@
     },
     "finalHeading": "Mang Theralink đến tổ chức của bạn",
     "finalBody": "Theralink không phải là dịch vụ khẩn cấp. Thành viên luôn được chỉ dẫn các kênh trợ giúp khẩn cấp tại địa phương."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Hỗ trợ cho điều bạn đang đối mặt",
+      "title": "Bắt đầu từ điều quan trọng với bạn hôm nay"
+    },
+    "therapist": {
+      "eyebrow": "Xây dựng xoay quanh công việc của bạn",
+      "title": "Ít giấy tờ hơn. Nhiều thời gian hơn cho công việc bạn được đào tạo."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Lo âu và hoảng loạn",
+        "body": "Các bước hướng dẫn giúp chậm nhịp thở và thả lỏng cơ thể."
+      },
+      "sleep": {
+        "title": "Giấc ngủ",
+        "body": "Thư giãn khi tâm trí không chịu nghỉ."
+      },
+      "lowMood": {
+        "title": "Tâm trạng chán nản",
+        "body": "Những hành động nhỏ, thiết thực cho ngày nặng nề."
+      },
+      "burnout": {
+        "title": "Căng thẳng và kiệt sức",
+        "body": "Các chương trình giúp bạn lấy lại năng lượng."
+      },
+      "between": {
+        "title": "Hỗ trợ giữa các buổi",
+        "body": "Giao bài tập và xem khách hàng hoàn thành những gì."
+      },
+      "prep": {
+        "title": "Chuẩn bị sẵn sàng",
+        "body": "Tóm tắt check-in và ghi chú trước mỗi buổi."
+      },
+      "discover": {
+        "title": "Được tìm thấy",
+        "body": "Hồ sơ công khai để khách hàng mới tìm thấy bạn."
+      }
+    }
   }
 }

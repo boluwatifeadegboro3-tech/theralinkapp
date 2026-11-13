@@ -542,5 +542,45 @@
     },
     "finalHeading": "将 Theralink 带入您的机构",
     "finalBody": "Theralink 不是紧急服务。成员始终会看到当地的紧急求助途径。"
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "为你正在面对的事提供支持",
+      "title": "从今天对你重要的事开始"
+    },
+    "therapist": {
+      "eyebrow": "围绕你的执业而设计",
+      "title": "更少行政工作，更多时间做你专业的事。"
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "焦虑与惊恐",
+        "body": "引导步骤，帮助放慢呼吸、放松身体。"
+      },
+      "sleep": {
+        "title": "睡眠",
+        "body": "当思绪停不下来时，慢慢放松。"
+      },
+      "lowMood": {
+        "title": "情绪低落",
+        "body": "为沉重的日子准备的小而实用的行动。"
+      },
+      "burnout": {
+        "title": "压力与倦怠",
+        "body": "帮助你恢复精力的课程。"
+      },
+      "between": {
+        "title": "会谈之间的支持",
+        "body": "布置作业，查看来访者完成了什么。"
+      },
+      "prep": {
+        "title": "有备而来",
+        "body": "每次会谈前汇总签到和笔记。"
+      },
+      "discover": {
+        "title": "被更多人找到",
+        "body": "公开资料，让新来访者找到你。"
+      }
+    }
   }
 }
