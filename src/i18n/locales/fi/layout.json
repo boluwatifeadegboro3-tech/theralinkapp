@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Tietosuoja",
+    "terms": "Käyttöehdot",
+    "contact": "Yhteystiedot",
+    "getHelp": "Hae apua"
+  },
+  "backToHome": "Takaisin etusivulle",
+  "secondaryContent": "Toissijainen sisältö",
+  "featureExplainer": {
+    "whatIsX": "Mikä on {{title}}?",
+    "whatItIs": "Mitä se on",
+    "whatItDoes": "Mitä se tekee",
+    "whenToUseIt": "Milloin sitä kannattaa käyttää"
+  },
+  "nextStep": {
+    "eyebrow": "Seuraava askel",
+    "defaultPrompt": "Mitä haluaisit tehdä seuraavaksi?",
+    "checkIn": "Tee tilannekatsaus",
+    "journal": "Kirjoita päiväkirjaan tästä",
+    "skill": "Kokeile taitoa",
+    "circle": "Tutustu piiriin",
+    "dashboard": "Takaisin kojelautaan"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Mihin tämä on tarkoitettu"
+  }
+}
