@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Hae apua nyt",
+    "backToDashboard": "Kojelauta"
+  },
+  "emergency": {
+    "title": "Hätäpalvelut",
+    "description": "Soita paikalliseen hätänumeroon saadaksesi välittömän avun henkeä uhkaavissa tilanteissa.",
+    "call": "Soita",
+    "police": "Poliisi",
+    "ambulance": "Ambulanssi",
+    "fire": "Palokunta",
+    "crisis": "Kriisilinja",
+    "international": "Kansainvälinen",
+    "usCanada": "Yhdysvallat ja Kanada",
+    "uk": "Yhdistynyt kuningaskunta",
+    "australia": "Australia",
+    "worksInEU": "Toimii EU:ssa ja monissa muissa maissa",
+    "policeFireMedical": "Poliisi, palokunta, ensihoito",
+    "emergencyServices": "Hätäpalvelut",
+    "tapToCall": "Napauta numeroa soittaaksesi. Jos et ole varma, mitä käyttää, kokeile numeroa 112 (toimii monissa maissa)."
+  },
+  "crisis": {
+    "title": "Kriisituki",
+    "subtitle": "Jos olet välittömässä vaarassa, soita hätäpalveluihin",
+    "hotlines": "Kriisipuhelimet",
+    "text": "Tekstitukipalvelu",
+    "chat": "Verkkochat",
+    "emergencyNotice": "Jos tunnet olosi turvattomaksi, harkitset itsensä vahingoittamista tai voisit vahingoittaa muita, ota välittömästi yhteyttä paikalliseen hätänumeroon. Theralink ei voi tarjota hätäpalveluita."
+  },
+  "grounding": {
+    "title": "Maadoitustekniikat",
+    "subtitle": "Kokeile näitä yksinkertaisia tekniikoita rauhoittaaksesi hermostoasi juuri nyt.",
+    "tip1": "Hengitä hitaasti: sisäänhengitys 4 sekuntia, uloshengitys 6 sekuntia (toista 5 kertaa).",
+    "tip2": "Nimeä 5 asiaa, jotka näet, 4 jotka tunnet, 3 jotka kuulet.",
+    "tip3": "Siirry turvallisempaan, valoisampaan paikkaan, jos mahdollista.",
+    "breathing": "Laatikkohengitys",
+    "breathingDesc": "Hengitä sisään 4 s, pidätä 4 s, ulos 4 s, pidätä 4 s",
+    "fiveSenses": "5-4-3-2-1-tekniikka",
+    "fiveSensesDesc": "Huomaa 5 asiaa, jotka näet, 4 jotka kuulet, 3 jotka tunnet, 2 jotka haistat, 1 jonka maistat",
+    "coldWater": "Kylmä vesi",
+    "coldWaterDesc": "Roiskuta kylmää vettä kasvoillesi tai pidä jääpalaa kädessäsi"
+  },
+  "resources": {
+    "title": "Hyödyllisiä resursseja",
+    "articles": "Artikkelit",
+    "videos": "Videot",
+    "apps": "Suositellut sovellukset",
+    "findSupportHeading": "Löydä tukea sijaintisi perusteella",
+    "inCountry": "Resurssit maassa {{country}}",
+    "globalResources": "Globaalit resurssit",
+    "byCountry": "Resurssit maittain",
+    "visitWebsite": "Vieraile verkkosivustolla",
+    "varyByCountry": "Hätäpalvelut vaihtelevat maittain.",
+    "noResourcesNotice": "Jos olet välittömässä vaarassa, ota yhteyttä paikalliseen hätänumeroon. Meillä ei ole vielä listattuna erityisiä kriisiresursseja maalle {{country}}.",
+    "howToFind": "Kuinka löytää paikallista apua:",
+    "searchTip": "Hae \"[maasi] kriisipuhelin\" tai \"mielenterveyden auttava puhelin\"",
+    "hospitalTip": "Ota yhteyttä paikallisiin sairaaloihin tai terveyspalveluihin kiireellistä mielenterveystukea varten",
+    "generalEmergencyTip": "Monissa maissa yleiset hätäpalvelut (kuten 911, 999 tai 112) voivat auttaa",
+    "findHelpline": "Löydä auttava puhelin (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Rauhoitu nyt",
+    "subtitle": "Hätätilanteen säätelytyökalut",
+    "startExercise": "Aloita harjoitus",
+    "breathe": "Hengitä kanssani",
+    "youAreSafe": "Olet turvassa"
+  },
+  "professional": {
+    "title": "Ammattilaisen apu",
+    "findTherapist": "Löydä terapeutti",
+    "talkToSomeone": "Keskustele jonkun kanssa",
+    "scheduleSession": "Varaa istunto"
+  },
+  "safety": {
+    "title": "Turvasuunnittelu",
+    "warningSigns": "Varoitusmerkit",
+    "copingStrategies": "Selviytymiskeinot",
+    "supportContacts": "Tukiyhteydet"
+  }
+}
