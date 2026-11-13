@@ -1,0 +1,1117 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Integritetspolicy",
+    "pageDescription": "Läs om hur Theralink samlar in, använder och skyddar dina personuppgifter i enlighet med den brittiska GDPR-lagstiftningen och Data Protection Act 2018.",
+    "backToHome": "Tillbaka till startsidan",
+    "title": "Integritetspolicy",
+    "effectiveDate": "Ikraftträdandedatum: {{date}}",
+    "lastUpdated": "Senast uppdaterad: {{date}}",
+    "introWelcome": "Välkommen till Theralink (\"vi\", \"vår\", \"oss\").",
+    "introNotMedical": "Theralink är en plattform för självreglering och emotionellt stöd. <1>Det är inte en medicinsk eller terapeutisk tjänst.</1>",
+    "introExplains": "Denna integritetspolicy förklarar hur vi samlar in, använder, lagrar och skyddar dina personuppgifter i enlighet med <1>den brittiska GDPR-lagstiftningen</1> och <3>Data Protection Act 2018</3>.",
+    "section1Title": "1. Vem vi är",
+    "section1Intro": "Theralink drivs av:",
+    "section1Email": "E-post: <1>info@theralinkapp.me</1>",
+    "section1Location": "Plats: Storbritannien",
+    "section1Controller": "Vi är <1>personuppgiftsansvariga</1> för dina personuppgifter.",
+    "section2Title": "2. Vilka uppgifter vi samlar in",
+    "section2Intro": "Vi kan samla in och behandla följande uppgifter:",
+    "section2AccountTitle": "A. Kontoinformation",
+    "section2AccountName": "Namn (om angivet)",
+    "section2AccountEmail": "E-postadress",
+    "section2AccountPassword": "Lösenord (krypterat)",
+    "section2ContentTitle": "B. Användargenererat innehåll",
+    "section2ContentReflections": "Reflektioner",
+    "section2ContentRatings": "Emotionella bedömningar",
+    "section2ContentJournals": "Dagböcker",
+    "section2ContentCheckIns": "Svar från incheckningar",
+    "section2UsageTitle": "C. Användningsdata",
+    "section2UsageTimestamps": "Sessionstidsstämplar",
+    "section2UsageFeature": "Funktionsanvändning",
+    "section2UsageDevice": "Enhets-/webbläsartyp",
+    "section2UsageIp": "IP-adress (för säkerhet)",
+    "section2CommunicationTitle": "D. Kommunikationsdata",
+    "section2CommunicationSupport": "Meddelanden skickade till support",
+    "section3Title": "3. Hur vi använder dina uppgifter",
+    "section3Intro": "Vi använder dina uppgifter för att:",
+    "section3Provide": "Tillhandahålla och underhålla Theralink-plattformen",
+    "section3Enable": "Möjliggöra verktyg för känsloreglering",
+    "section3Improve": "Förbättra användarupplevelsen",
+    "section3Monitor": "Övervaka prestanda och säkerhet",
+    "section3Respond": "Besvara supportförfrågningar",
+    "section3Prevent": "Förhindra missbruk av plattformen",
+    "section3NoSell": "Vi säljer inte dina uppgifter.",
+    "section4Title": "4. Rättslig grund för behandling (brittisk GDPR)",
+    "section4Intro": "Vi behandlar dina uppgifter under:",
+    "section4Consent": "<1>Samtycke</1>, När du skapar ett konto och använder plattformen",
+    "section4LegitimateInterest": "<1>Berättigat intresse</1>, För att förbättra funktionalitet och säkerställa säkerhet",
+    "section4LegalObligation": "<1>Rättslig skyldighet</1>, Där det krävs enligt lag",
+    "section4Withdraw": "Du kan återkalla ditt samtycke när som helst genom att radera ditt konto.",
+    "section5Title": "5. Datalagring och säkerhet",
+    "section5Intro": "Vi vidtar rimliga tekniska och organisatoriska åtgärder för att skydda dina uppgifter.",
+    "section5Encrypted": "All data överförs med krypterade anslutningar (HTTPS).",
+    "section5Stored": "Data lagras i säkra, hanterade infrastrukturmiljöer.",
+    "section5Restricted": "Åtkomst till administrativa system är begränsad.",
+    "section5Safeguards": "Vi implementerar skyddsåtgärder mot obehörig åtkomst.",
+    "section5NoSystem": "Även om vi implementerar starka säkerhetsåtgärder är inget system 100 % säkert.",
+    "section6Title": "6. Datalagringstid",
+    "section6Intro": "Vi behåller dina uppgifter:",
+    "section6Active": "Så länge ditt konto är aktivt",
+    "section6Deletion": "Tills du begär radering",
+    "section6Legal": "Eller enligt vad som krävs av rättsliga skyldigheter",
+    "section6Inactive": "Inaktiva konton kan raderas efter en period av inaktivitet.",
+    "section7Title": "7. Dina rättigheter (brittisk GDPR)",
+    "section7Intro": "Du har rätt att:",
+    "section7Access": "Få tillgång till dina personuppgifter",
+    "section7Correct": "Korrigera felaktiga uppgifter",
+    "section7Deletion": "Begära radering (rätten att bli bortglömd)",
+    "section7Restrict": "Begränsa behandlingen",
+    "section7Portability": "Begära dataportabilitet",
+    "section7Object": "Invända mot behandling",
+    "section7ExerciseContact": "För att utöva dina rättigheter, kontakta:",
+    "section7RespondWithin": "Vi svarar inom en månad.",
+    "section8Title": "8. Delning av data",
+    "section8NoSellRent": "Vi säljer eller hyr inte ut dina uppgifter.",
+    "section8Intro": "Vi kan dela data endast med:",
+    "section8Hosting": "Leverantörer av infrastrukturhosting",
+    "section8Analytics": "Analysleverantörer (om tillämpligt)",
+    "section8Ai": "En AI-behandlingsleverantör (för närvarande Lovable AI Gateway), som används för att generera incheckningsfrågor, reflektioner och Theras chattsvar - ditt incheckningsinnehåll och chattinnehåll skickas till denna leverantör för att producera dessa svar, enligt ett databehandlingsavtal, och används inte för att träna dess modeller",
+    "section8Legal": "Rättsliga myndigheter om det krävs enligt lag",
+    "section8ThirdParties": "Alla tredje parter är skyldiga att upprätthålla datasäkerhetsstandarder.",
+    "section9Title": "9. Internationella överföringar",
+    "section9Body": "Om data lagras utanför Storbritannien säkerställer vi att lämpliga skyddsåtgärder finns på plats, såsom standardavtalsklausuler.",
+    "section10Title": "10. Barns integritet",
+    "section10Body": "Theralink är inte avsett för användare under 18 år. Vi samlar inte medvetet in data från minderåriga.",
+    "section11Title": "11. Medicinsk friskrivning",
+    "section11NotMedical": "Theralink är <1>inte en medicinsk tjänst</1> och tillhandahåller inte terapi, diagnos eller behandling.",
+    "section11Crisis": "Om du upplever en krissituation för psykisk hälsa, kontakta räddningstjänsten eller en legitimerad vårdprofessional.",
+    "section12Title": "12. Ändringar av denna policy",
+    "section12Body": "Vi kan uppdatera denna integritetspolicy periodvis. Ändringar publiceras på denna sida med ett uppdaterat ikraftträdandedatum.",
+    "section13Title": "13. Kontakt",
+    "section13Intro": "Om du har frågor om denna policy eller dina uppgifter:",
+    "section13Email": "E-post: <1>info@theralinkapp.me</1>",
+    "section13Location": "Plats: Storbritannien"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Användarvillkor",
+    "pageTitle": "Användarvillkor",
+    "effectiveBadge": "Träder i kraft omedelbart",
+    "lastUpdatedLine": "Senast uppdaterad: <1>26 mars 2026</1> · Dessa villkor styr din användning av Theralink, som drivs av Theralink Ltd.",
+    "disclaimerBanner": "Theralink är ett stödverktyg, <1>INTE</1> en krisjourtjänst eller klinisk behandling. Om du är i omedelbar fara, ring räddningstjänsten nu.",
+    "contentsLabel": "Innehåll",
+    "introParagraph": "Dessa användarvillkor (\"villkor\") styr din användning av Theralink-plattformen. Genom att skapa ett konto eller använda våra tjänster godkänner du att vara bunden av dessa villkor. Läs dem noggrant.",
+    "contactHeading": "Frågor om dessa villkor?",
+    "contactSubheading": "Våra jurist- och integritetsteam hjälper gärna till.",
+    "contactLegalLabel": "Juridiska frågor:",
+    "contactDataLabel": "Dataförfrågningar:",
+    "contactGeneralLabel": "Allmänt:",
+    "footerPrivacyPolicy": "Integritetspolicy",
+    "footerCrisisResources": "Krisresurser",
+    "footerBackToApp": "Tillbaka till appen",
+    "section1": {
+      "title": "1. Plattformens omfattning",
+      "intro": "Theralink är ett digitalt stödverktyg för välmående, utformat för att hjälpa individer med känsloreglering, reflektion och guidade egenhjälpsövningar mellan terapisessioner. Theralink är INTE en terapitjänst, klinisk behandling, medicinsk tjänst eller plattform för krisintervention.",
+      "para1": "Genom att använda Theralink bekräftar du att:",
+      "bullet1": "Plattformen kompletterar men ersätter inte professionell terapi, rådgivning eller psykiatrisk vård.",
+      "bullet2": "Theralink är avsett för individer med lätta till måttliga emotionella eller psykologiska svårigheter.",
+      "bullet3": "Om du upplever allvarliga eller komplexa psykiska problem bör du söka kvalificerat professionellt stöd."
+    },
+    "section2": {
+      "title": "2. Kliniskt ansvar och friskrivning för krissituationer",
+      "intro": "Theralink har inte kliniskt ansvar för någon användare. Plattformen tillhandahåller inte diagnos, förskrivningar eller kliniska bedömningar.",
+      "sub1Heading": "Vid en akut psykisk kris eller krissituation:",
+      "sub1Bullet1": "Ring räddningstjänsten (t.ex. 999 i Storbritannien, 911 i USA).",
+      "sub1Bullet2": "Kontakta en krislinje som Samaritans (116 123, Storbritannien) eller en lokal motsvarighet.",
+      "sub1Bullet3": "Besök din närmaste akutmottagning.",
+      "sub2Heading": "Viktiga begränsningar:",
+      "sub2Bullet1": "Om du uttrycker suicidtankar, självskada, eller en omedelbar risk för dig själv eller andra, kommer Theralink att hänvisa dig till krisresurser. Detta är en säkerhetsfunktion, inte en klinisk intervention.",
+      "sub2Bullet2": "Theralink kan inte kontakta räddningstjänsten för din räkning.",
+      "sub2Bullet3": "Terapeuter på plattformen är oberoende yrkesutövare. Theralink anställer inte terapeuter och tar inget ansvar för råd, beteende eller professionella beslut från någon terapeut som använder plattformen."
+    },
+    "section3": {
+      "title": "3. Dataskydd och konfidentialitet",
+      "intro": "Din integritet och konfidentialitet tas på största allvar. Data om psykisk hälsa klassificeras som särskild kategori av data enligt brittisk GDPR.",
+      "sub1Heading": "Hur vi skyddar dina uppgifter:",
+      "sub1Bullet1": "All data krypteras vid lagring (AES-256) och vid överföring (TLS 1.3).",
+      "sub1Bullet2": "Strikt radnivåsäkerhet (RLS) säkerställer att endast du och din anslutna terapeut kan komma åt dina uppgifter.",
+      "sub1Bullet3": "Vi säljer, hyr eller delar inte dina personuppgifter med tredje parter för marknadsföring.",
+      "sub1Bullet4": "Granskningsloggar registrerar all åtkomst till känsliga uppgifter för ansvarighet.",
+      "sub2Heading": "Datalagringstid:",
+      "sub2Bullet1": "Du kan begära radering av ditt konto och dina uppgifter när som helst via Profilinställningar.",
+      "sub2Bullet2": "Vissa anonymiserade analysdata kan behållas för plattformsförbättring.",
+      "sub2Bullet3": "För fullständiga detaljer, se vår integritetspolicy på theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Användaransvar",
+      "intro": "Genom att använda Theralink godkänner du att:",
+      "bullet1": "Endast använda plattformen för personligt stöd för psykisk hälsa och inte för något olagligt ändamål.",
+      "bullet2": "Ange korrekt information under introduktion och kontoinställning.",
+      "bullet3": "Inte dela dina inloggningsuppgifter med andra.",
+      "bullet4": "Inte försöka komma åt andra användares uppgifter.",
+      "bullet5": "Söka akut professionellt stöd om din säkerhet är i fara.",
+      "bullet6": "Behandla andra communitymedlemmar med respekt i kamratcirklar.",
+      "bullet7": "Inte använda plattformen för att trakassera, hota eller skada andra.",
+      "para1": "Överträdelse av dessa villkor kan leda till avstängning eller avslutande av kontot."
+    },
+    "section5": {
+      "title": "5. Känslighet hos data om psykisk hälsa",
+      "intro": "Du förstår och samtycker till att:",
+      "bullet1": "Informationen du delar på Theralink (incheckningar, dagboksinlägg, chattkonversationer, bedömningar) är känslig data om psykisk hälsa.",
+      "bullet2": "Denna data behandlas för att tillhandahålla personliga stödfunktioner.",
+      "bullet3": "Din anslutna terapeut (om någon) kan komma åt data du delar med dem som en del av din terapeutiska relation.",
+      "bullet4": "AI-genererade insikter är inte kliniska bedömningar och bör inte förlitas på som sådana.",
+      "bullet5": "Theralink använder integritetsbevarande AI-modeller. Dina konversationer med Thera (AI-följeslagaren) används endast för att ge svar inom sessionen."
+    },
+    "section6": {
+      "title": "6. Ansvarsbegränsning",
+      "intro": "I den maximala utsträckning som lagen tillåter:",
+      "bullet1": "Theralink tillhandahåller plattformen \"i befintligt skick\" utan garantier av något slag.",
+      "bullet2": "Theralink är inte ansvarigt för emotionell stress, skada eller negativa utfall som uppstår från användning av plattformen.",
+      "bullet3": "Theralink är inte ansvarigt för beteende eller råd från oberoende terapeuter på plattformen.",
+      "bullet4": "Theralinks totala ansvar gentemot dig för eventuella krav ska inte överstiga det belopp du betalat för tjänsten under de föregående 12 månaderna.",
+      "para1": "Dessa begränsningar gäller inte där det är förbjudet enligt tillämplig lag (t.ex. vid grov vårdslöshet eller bedrägeri)."
+    },
+    "section7": {
+      "title": "7. Tillämplig lag",
+      "intro": "Dessa villkor styrs av lagarna i England och Wales. Eventuella tvister som uppstår ur eller i samband med dessa villkor ska omfattas av den exklusiva jurisdiktionen hos domstolarna i England och Wales.",
+      "bullet1": "Om någon bestämmelse i dessa villkor anses vara icke verkställbar, kommer de återstående bestämmelserna att fortsätta gälla fullt ut.",
+      "bullet2": "Vår underlåtenhet att genomdriva någon rättighet eller bestämmelse i dessa villkor ska inte anses vara en avsägelse av dessa rättigheter.",
+      "bullet3": "Dessa villkor utgör hela avtalet mellan dig och Theralink avseende din användning av plattformen."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Konsekvensbedömning avseende dataskydd",
+    "pageDescription": "Theralinks DPIA. dataregister, rättslig grund, risker och åtgärder för behandling av stöddata för psykisk hälsa enligt brittisk GDPR.",
+    "backToTrust": "Tillbaka till förtroende och säkerhet",
+    "title": "Konsekvensbedömning avseende dataskydd",
+    "lastReviewed": "Senast granskad: {{date}}",
+    "intro": "Eftersom Theralink behandlar information relaterad till stöd för psykisk hälsa, upprätthåller vi en konsekvensbedömning avseende dataskydd i linje med vägledningen för artikel 35 i brittisk GDPR från ICO. Denna sida är en offentlig sammanfattning; det fullständiga interna dokumentet granskas minst årligen.",
+    "section1": {
+      "title": "1. Behandlingens omfattning",
+      "body": "Theralink är en strukturerad plattform för självreglering och stöd mellan sessioner som används av klienter tillsammans med, och med samtycke från, deras terapeut. Det är inte en medicinsk tjänst. Det kliniska ansvaret ligger kvar hos den legitimerade terapeuten."
+    },
+    "section2": {
+      "title": "2. Dataregister",
+      "headerCategory": "Datakategori",
+      "headerPurpose": "Syfte",
+      "headerRetention": "Lagringstid",
+      "row1Category": "Konto (e-post, smeknamn)",
+      "row1Purpose": "Autentisering",
+      "row1Retention": "Till kontoradering",
+      "row2Category": "Humör-/stressincheckningar",
+      "row2Purpose": "Spårning av självreglering",
+      "row2Retention": "Till kontoradering",
+      "row3Category": "Reflektioner, dagböcker",
+      "row3Purpose": "Användarägt innehåll",
+      "row3Retention": "Till kontoradering",
+      "row4Category": "Meddelanden mellan terapeut och klient",
+      "row4Purpose": "Kommunikation mellan sessioner",
+      "row4Retention": "Tills någon av parterna raderar",
+      "row5Category": "Kliniska bedömningar (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Utfallsspårning med samtycke",
+      "row5Retention": "Till kontoradering",
+      "row6Category": "Granskningsloggar för terapeutåtkomst",
+      "row6Purpose": "Ansvarighet",
+      "row6Retention": "24 månader",
+      "row7Category": "Fakturering (endast terapeuter)",
+      "row7Purpose": "Prenumerationshantering",
+      "row7Retention": "Enligt skattelagstiftningens krav"
+    },
+    "section3": {
+      "title": "3. Rättslig grund",
+      "bullet1": "<1>Samtycke (art. 6(1)(a) och art. 9(2)(a)):</1> För kontoskapande, innehåll relaterat till psykisk hälsa, och delning av data med en terapeut.",
+      "bullet2": "<1>Avtal (art. 6(1)(b)):</1> För att tillhandahålla tjänsten som användaren registrerade sig för.",
+      "bullet3": "<1>Berättigat intresse (art. 6(1)(f)):</1> Plattformssäkerhet, missbruksprevention och granskningsloggning.",
+      "bullet4": "<1>Rättslig skyldighet (art. 6(1)(c)):</1> Att svara på lagliga förfrågningar och överträdelsemeddelanden."
+    },
+    "section4": {
+      "title": "4. Riskregister och åtgärder",
+      "likelihoodImpactLine": "Sannolikhet: {{likelihood}} · Påverkan: {{impact}}",
+      "risk1": {
+        "risk": "Obehörig åtkomst till ett klientkonto eller innehåll",
+        "likelihood": "Låg",
+        "impact": "Hög",
+        "mitigation1": "Radnivåsäkerhet på varje tabell med användardata",
+        "mitigation2": "Skydd mot läckta lösenord (HIBP) genomdrivs",
+        "mitigation3": "Tvåstegsverifiering tillgänglig för terapeutkonton",
+        "mitigation4": "Inga anonyma registreringar; explicit validering av sessionstoken"
+      },
+      "risk2": {
+        "risk": "Terapeut ser fel klients data",
+        "likelihood": "Mycket låg",
+        "impact": "Hög",
+        "mitigation1": "Terapeutåtkomst förmedlas av relationstabellen `therapist_clients`",
+        "mitigation2": "Serversidiga `SECURITY DEFINER`-funktioner genomdriver åtkomstkontroller",
+        "mitigation3": "Varje känslig läsning skriver till en oförändringsbar granskningslogg"
+      },
+      "risk3": {
+        "risk": "Dataintrång hos leverantör",
+        "likelihood": "Låg",
+        "impact": "Hög",
+        "mitigation1": "Begränsad, granskad lista över underbehandlare med SCC där tillämpligt",
+        "mitigation2": "AES-256 vid lagring, TLS 1.3 vid överföring",
+        "mitigation3": "Dokumenterad incidenthantering med anmälan till ICO inom 72 timmar"
+      },
+      "risk4": {
+        "risk": "AI-behandling av känsligt innehåll",
+        "likelihood": "Medel",
+        "impact": "Medel",
+        "mitigation1": "Ingen träning på användardata",
+        "mitigation2": "Förfrågningar dirigeras via Lovable AI Gateway under SCC",
+        "mitigation3": "AI-funktioner är valbara och beskrivs på ett tydligt sätt"
+      },
+      "risk5": {
+        "risk": "Missbruk av plattformen för krisstöd",
+        "likelihood": "Medel",
+        "impact": "Hög",
+        "mitigation1": "Ständig friskrivning att Theralink inte är en krisjourtjänst",
+        "mitigation2": "Nyckelordsdetektering leder användare till lokala akutresurser på /get-help",
+        "mitigation3": "Obligatorisk säkerhetssamtyckesspärr under introduktionen"
+      }
+    },
+    "section5": {
+      "title": "5. Kvarvarande risk",
+      "body": "Efter ovanstående åtgärder bedöms kvarvarande risk som <1>låg</1>. Den största återstående luckan är avsaknaden av en oberoende penetrationstestrapport; att åtgärda detta finns på vår säkerhetsplan."
+    },
+    "section6": {
+      "title": "6. Granskning",
+      "body": "Denna DPIA granskas minst årligen, och när en väsentlig ändring görs i behandlingen (t.ex. en ny underbehandlare, en ny datakategori, en ny funktion som ändrar den rättsliga grunden)."
+    },
+    "section7": {
+      "title": "7. Kontakt",
+      "contactLabel": "Dataskyddskontakt:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Policy för incidenthantering",
+    "pageDescription": "Hur Theralink upptäcker, hanterar och meddelar användare om säkerhets- eller dataincidenter, i linje med den 72-timmars anmälningsskyldighet som gäller enligt brittisk GDPR.",
+    "backToTrust": "Tillbaka till förtroende och säkerhet",
+    "title": "Policy för incidenthantering",
+    "lastReviewed": "Senast granskad: {{date}}",
+    "section1": {
+      "title": "1. Syfte",
+      "body": "Denna policy beskriver hur Theralink upptäcker, begränsar, utreder och meddelar intressenter om säkerhets- eller personuppgiftsincidenter. Den finns så att terapeuter och klienter vet exakt vad de kan förvänta sig om något går fel."
+    },
+    "section2": {
+      "title": "2. Vad som räknas som en incident",
+      "bullet1": "Obehörig åtkomst, avslöjande, ändring eller förlust av personuppgifter.",
+      "bullet2": "Komprometterade autentiseringssystem eller terapeutkonton.",
+      "bullet3": "Tjänstepåverkande driftstopp på mer än 30 minuter.",
+      "bullet4": "Upptäckt av en programvarusårbarhet som kan leda till något av ovanstående."
+    },
+    "section3": {
+      "title": "3. Upptäckt",
+      "intro": "Incidenter upptäcks genom:",
+      "bullet1": "Automatiserad plattformsövervakning och felspårning.",
+      "bullet2": "Regelbundna säkerhetsgenomsökningar och databaslinting.",
+      "bullet3": "Granskning av granskningsloggar för känsliga åtgärder (terapeutens dataåtkomst, kontoradering, rolländringar).",
+      "bullet4": "Rapporter från användare eller externa forskare via <1>info@theralinkapp.me</1> eller <2>vår sida för ansvarsfull avslöjande</2>."
+    },
+    "section4": {
+      "title": "4. Tidslinje för hantering",
+      "bullet1": "<1>Inom 1 timme från upptäckt:</1> Prioritera rapporten, klassificera allvarlighetsgrad och påbörja begränsning.",
+      "bullet2": "<1>Inom 24 timmar:</1> Identifiera omfattning, berörda användare och grundorsak.",
+      "bullet3": "<1>Inom 72 timmar från att vi blivit medvetna om ett kvalificerande personuppgiftsintrång:</1> Meddela den brittiska Information Commissioner's Office (ICO) där det krävs enligt artikel 33 i brittisk GDPR.",
+      "bullet4": "<1>Utan onödig fördröjning:</1> Meddela berörda användare direkt (via e-post och i appen) där incidenten sannolikt kommer att resultera i en hög risk för deras rättigheter och friheter (artikel 34)."
+    },
+    "section5": {
+      "title": "5. Begränsning och återställning",
+      "bullet1": "Återkalla komprometterade autentiseringsuppgifter och rotera eventuella berörda nycklar eller token.",
+      "bullet2": "Åtgärda den underliggande sårbarheten och verifiera med ett omtest.",
+      "bullet3": "Återställ tjänsten från rena säkerhetskopior om dataintegriteten är ifrågasatt. Dagliga säkerhetskopior behålls med återställning vid en specifik tidpunkt på hanterad infrastruktur.",
+      "bullet4": "Bevara bevis för granskning efter incidenten."
+    },
+    "section6": {
+      "title": "6. Kommunikation",
+      "body": "Kommunikation till användare kommer att ange, på tydligt språk: vad som hände, vilka uppgifter som berördes, vad vi har gjort, vad vi ber användaren att göra, och hur man kontaktar oss med frågor. Vi kommer inte att nedtona. Vi kommer inte att fördröja avslöjande för att skydda ryktet."
+    },
+    "section7": {
+      "title": "7. Granskning efter incident",
+      "body": "Inom 14 dagar efter lösning genomför vi en skuldfri granskning och uppdaterar kontroller, kod, övervakning eller denna policy för att förhindra upprepning. En redigerad sammanfattning läggs till i vårt interna incidentregister."
+    },
+    "section8": {
+      "title": "8. Kontakt",
+      "body": "Säkerhets- eller integritetsfrågor: <1>info@theralinkapp.me</1>. Detaljer om ansvarsfullt avslöjande finns på <2>vår sida för ansvarsfull avslöjande</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Ladda ner PDF",
+    "title": "Skyddspolicy",
+    "effectiveDate": "Ikraftträdandedatum: {{date}}",
+    "section1": {
+      "title": "1. Syfte",
+      "body": "Denna policy beskriver Theralinks tillvägagångssätt för att skydda användare som kan vara i riskzonen för skada. Theralink är ett strukturerat stödverktyg. <1>inte en krisjourtjänst</1>. men vi tar vår omsorgsplikt på största allvar."
+    },
+    "crisisResources": {
+      "title": "Krisresurser för ditt land",
+      "body": "Välj ditt land för att se de krislinjer som gäller för dig. Theralink samlar aldrig in din exakta plats; valet görs manuellt och du kan ändra det när som helst."
+    },
+    "section2": {
+      "title": "2. Omfattning",
+      "body": "Denna policy gäller alla användare, terapeuter, moderatorer och personal som interagerar med Theralink-plattformen."
+    },
+    "section3": {
+      "title": "3. Automatiserad krisdetektering",
+      "intro": "Theralink implementerar automatiserad övervakning för att upptäcka indikatorer på kris:",
+      "bullet1": "Nyckelord och fraser associerade med självskada eller suicidtankar i incheckningar och dagboksinlägg",
+      "bullet2": "Ihållande låga humörpoäng (humör ≤ 2 i 3 eller fler dagar i rad)",
+      "bullet3": "Explicita krisrelaterade känslotaggar valda under incheckningar",
+      "whenDetected": "När detta upptäcks gör plattformen omedelbart följande:",
+      "detectedBullet1": "Visar krisresurser för det land användaren väljer (Theralink samlar aldrig in exakt plats). Verifierade nationella linjer visas där vi har dem, och en länk till en internationell hjälplinjekatalog i övrigt",
+      "detectedBullet2": "Höjer en riskflagga synlig för användarens anslutna terapeut, om de har en. Detta är en bästa-ansträngning-uppmaning för terapeuten att granska, inte realtidsövervakning, och kan ses timmar eller dagar senare",
+      "detectedBullet3": "Erbjuder åtkomst till de akuta lugnande jordningsverktygen"
+    },
+    "section4": {
+      "title": "4. Terapeuters ansvar",
+      "intro": "Terapeuter som använder Theralink behåller <1>fullt kliniskt ansvar</1> för sina klienter:",
+      "bullet1": "Granska riskflaggor omgående när de meddelas",
+      "bullet2": "Upprätthålla sina egna skyddsrutiner i enlighet med den yrkesorganisation och tillsynsmyndighet som gäller där de utövar sin verksamhet",
+      "bullet3": "Eskalera farhågor genom sitt eget kliniska styrningsramverk",
+      "bullet4": "Dokumentera skyddsåtgärder inom sina egna yrkesjournaler"
+    },
+    "section5": {
+      "title": "5. Moderatorers ansvar",
+      "intro": "Moderatorer för kamratcirklar måste:",
+      "bullet1": "Slutföra utbildning i skyddsmedvetenhet innan de modererar",
+      "bullet2": "Ingripa om en deltagare avslöjar risk för skada under en session",
+      "bullet3": "Hänvisa deltagare till krisresurser och rapportera incidenter via modereringsloggen",
+      "bullet4": "Aldrig försöka tillhandahålla terapi eller kliniska råd inom cirklar"
+    },
+    "section6": {
+      "title": "6. Plattformens begränsningar",
+      "intro": "Theralink är <1>inte en krisjourtjänst</1>. Plattformen:",
+      "bullet1": "Övervakar inte användarinnehåll i realtid. Riskflaggor granskas av terapeuter nästa gång de arbetar, inte omedelbart",
+      "bullet2": "Ersätter inte professionellt kliniskt omdöme",
+      "bullet3": "Kan inte göra hänvisningar till räddningstjänsten för användares räkning",
+      "bullet4": "Förlitar sig på automatiserad detektering som kanske inte fångar alla situationer"
+    },
+    "section7": {
+      "title": "7. Data och konfidentialitet",
+      "intro": "Skyddsrelaterade frågor hanteras med strikt konfidentialitet. Information delas endast:",
+      "bullet1": "Med användarens anslutna terapeut",
+      "bullet2": "Med räddningstjänsten om det finns ett omedelbart hot mot liv (enligt vad lagen kräver)",
+      "bullet3": "Enligt vad som krävs av rättsliga eller regulatoriska skyldigheter"
+    },
+    "section8": {
+      "title": "8. Barn och unga",
+      "body": "Theralink är inte avsett för användare under 18 år. Om vi blir medvetna om att en användare är under 18 år, stängs deras konto av och lämpliga åtgärder vidtas i enlighet med den skyddslagstiftning som gäller i användarens land."
+    },
+    "section9": {
+      "title": "9. Storbritannien",
+      "body": "Detta avsnitt gäller användare och terapeuter i Storbritannien. Överallt annars gäller de allmänna avsnitten ovan, och dina egna nationella tjänster, tillsynsmyndigheter och lagstiftning tar deras plats.",
+      "bullet1": "Räddningstjänst: 999. NHS icke-akut medicinsk hjälp: 111.",
+      "bullet2": "Samaritans: ring 116 123, gratis, dygnet runt, alla dagar.",
+      "bullet3": "Shout: skicka SMS SHOUT till 85258 för gratis textstöd dygnet runt.",
+      "bullet4": "Brittiska terapeuter förväntas följa skyddskraven från sin yrkesorganisation, såsom BACP, UKCP eller BPS.",
+      "bullet5": "Brittisk skyddslagstiftning, inklusive Children Act 1989 och 2004 samt Care Act 2014, gäller för farhågor som väcks om användare i Storbritannien.",
+      "bullet6": "Dataskyddsfrågor i Storbritannien kan tas upp med Information Commissioner's Office (ICO).",
+      "outsideUk": "Om du är utanför Storbritannien, använd landväljaren ovan för att se de krislinjer som gäller där du är."
+    },
+    "section10": {
+      "title": "10. Granskning",
+      "body": "Denna policy granskas årligen och uppdateras vid behov för att återspegla ändringar i lagstiftning, plattformsförmågor eller bästa praxis-vägledning från relevanta tillsynsmyndigheter och yrkesorganisationer."
+    },
+    "section11": {
+      "title": "11. Kontakt",
+      "email": "E-post: <1>info@theralinkapp.me</1>",
+      "location": "Plats: Storbritannien"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Skyddspolicy",
+      "effectiveDateLine": "Ikraftträdandedatum: {{date}}",
+      "section1Title": "1. Syfte",
+      "section1Body": "Denna policy beskriver Theralinks tillvägagångssätt för att skydda användare som kan vara i riskzonen för skada. Theralink är ett strukturerat stödverktyg. inte en krisjourtjänst. men vi tar vår omsorgsplikt på största allvar.",
+      "section2Title": "2. Omfattning",
+      "section2Body": "Denna policy gäller alla användare, terapeuter, moderatorer och personal som interagerar med Theralink-plattformen.",
+      "section3Title": "3. Automatiserad krisdetektering",
+      "section3Intro": "Theralink implementerar automatiserad övervakning för att upptäcka indikatorer på kris:",
+      "section3Bullet1": "• Nyckelord och fraser associerade med självskada eller suicidtankar i incheckningar och dagboksinlägg",
+      "section3Bullet2": "• Ihållande låga humörpoäng (humör ≤ 2 i 3 eller fler dagar i rad)",
+      "section3Bullet3": "• Explicita krisrelaterade känslotaggar valda under incheckningar",
+      "section3WhenDetected": "När detta upptäcks gör plattformen omedelbart följande:",
+      "section3DetectedBullet1": "• Visar krisresurser för det land användaren väljer, eller en internationell hjälplinjekatalog",
+      "section3DetectedBullet2": "• Höjer en riskflagga synlig för den anslutna terapeuten (bästa ansträngning, inte realtidsövervakning)",
+      "section3DetectedBullet3": "• Erbjuder åtkomst till de akuta lugnande jordningsverktygen",
+      "section4Title": "4. Terapeuters ansvar",
+      "section4Intro": "Terapeuter som använder Theralink behåller fullt kliniskt ansvar för sina klienter. Specifikt:",
+      "section4Bullet1": "• Granska riskflaggor omgående när de meddelas",
+      "section4Bullet2": "• Upprätthålla sina egna skyddsrutiner i enlighet med den yrkesorganisation och tillsynsmyndighet som gäller där de utövar sin verksamhet",
+      "section4Bullet3": "• Eskalera farhågor genom sitt eget kliniska styrningsramverk",
+      "section4Bullet4": "• Dokumentera skyddsåtgärder inom sina egna yrkesjournaler",
+      "section5Title": "5. Moderatorers ansvar",
+      "section5Intro": "Moderatorer för kamratcirklar måste:",
+      "section5Bullet1": "• Slutföra utbildning i skyddsmedvetenhet innan de modererar",
+      "section5Bullet2": "• Ingripa om en deltagare avslöjar risk för skada under en session",
+      "section5Bullet3": "• Hänvisa deltagare till krisresurser och rapportera incidenter via modereringsloggen",
+      "section5Bullet4": "• Aldrig försöka tillhandahålla terapi eller kliniska råd inom cirklar",
+      "section6Title": "6. Plattformens begränsningar",
+      "section6Intro": "Theralink är inte en krisjourtjänst. Plattformen:",
+      "section6Bullet1": "• Kan inte garantera övervakning av allt användarinnehåll i realtid",
+      "section6Bullet2": "• Ersätter inte professionellt kliniskt omdöme",
+      "section6Bullet3": "• Kan inte göra hänvisningar till räddningstjänsten för användares räkning",
+      "section6Bullet4": "• Förlitar sig på automatiserad detektering som kanske inte fångar alla situationer",
+      "section7Title": "7. Data och konfidentialitet",
+      "section7Intro": "Skyddsrelaterade frågor hanteras med strikt konfidentialitet. Information delas endast:",
+      "section7Bullet1": "• Med användarens anslutna terapeut",
+      "section7Bullet2": "• Med räddningstjänsten om det finns ett omedelbart hot mot liv (enligt vad lagen kräver)",
+      "section7Bullet3": "• Enligt vad som krävs av rättsliga eller regulatoriska skyldigheter",
+      "section8Title": "8. Barn och unga",
+      "section8Body": "Theralink är inte avsett för användare under 18 år. Om vi blir medvetna om att en användare är under 18 år, stängs deras konto av och lämpliga åtgärder vidtas i enlighet med den skyddslagstiftning som gäller i användarens land.",
+      "section9Title": "9. Storbritannien",
+      "section9Intro": "Detta avsnitt gäller användare och terapeuter i Storbritannien. Överallt annars gäller de allmänna avsnitten ovan, och dina egna nationella tjänster, tillsynsmyndigheter och lagstiftning tar deras plats.",
+      "section9Bullet1": "• Räddningstjänst: 999. NHS icke-akut medicinsk hjälp: 111.",
+      "section9Bullet2": "• Samaritans: ring 116 123, gratis, dygnet runt, alla dagar.",
+      "section9Bullet3": "• Shout: skicka SMS SHOUT till 85258 för gratis textstöd dygnet runt.",
+      "section9Bullet4": "• Brittiska terapeuter förväntas följa skyddskraven från sin yrkesorganisation, såsom BACP, UKCP eller BPS.",
+      "section9Bullet5": "• Brittisk skyddslagstiftning, inklusive Children Act 1989 och 2004 samt Care Act 2014, gäller för farhågor som väcks om användare i Storbritannien.",
+      "section9Bullet6": "• Dataskyddsfrågor i Storbritannien kan tas upp med Information Commissioner's Office (ICO).",
+      "section10Title": "10. Granskning",
+      "section10Body": "Denna policy granskas årligen och uppdateras vid behov för att återspegla ändringar i lagstiftning, plattformsförmågor eller bästa praxis-vägledning från relevanta tillsynsmyndigheter och yrkesorganisationer.",
+      "section11Title": "11. Kontakt",
+      "section11Line1": "Skyddsfrågor: info@theralinkapp.me",
+      "section11Line2": "Plats: Storbritannien",
+      "footerLine": "Theralink. Skyddspolicy. Sida {{page}} av {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Ansvarsfullt avslöjande",
+    "pageDescription": "Hur man rapporterar en säkerhetssårbarhet i Theralink, vad man kan förvänta sig, och våra regler för säker testning.",
+    "backToTrust": "Tillbaka till förtroende och säkerhet",
+    "title": "Ansvarsfullt avslöjande",
+    "lastReviewed": "Senast granskad: {{date}}",
+    "section1": {
+      "title": "Hur man rapporterar",
+      "body": "Mejla <1>info@theralinkapp.me</1> med detaljerna om varje säkerhetssårbarhet du hittar. Inkludera den berörda URL:en eller slutpunkten, stegen för att återskapa problemet och den påverkan du tror att det har. Skärmdumpar eller en kort inspelning hjälper."
+    },
+    "section2": {
+      "title": "Vad du kan förvänta dig",
+      "bullet1": "Vi bekräftar varje rapport inom 72 timmar.",
+      "bullet2": "Vi utreder i god tro och håller dig uppdaterad medan vi arbetar på en åtgärd.",
+      "bullet3": "Vi krediterar dig offentligt om du vill det, när problemet är löst."
+    },
+    "section3": {
+      "title": "Testregler",
+      "body": "Theralink innehar känslig data om psykisk hälsa, så vänligen kör inte tester som kan försämra tjänsten för verkliga användare. Det betyder inga automatiserade genomsökningar av autentiserade slutpunkter, inga tester av överbelastningsattacker, ingen social manipulation av personal eller terapeuter, och ingen åtkomst till, ändring av, eller lagring av en annan persons uppgifter. Använd ditt eget testkonto när det är möjligt."
+    },
+    "section4": {
+      "title": "Maskinläsbar policy",
+      "body": "Samma kontaktuppgifter publiceras i vår maskinläsbara säkerhetsfil på <1>/.well-known/security.txt</1>. Vår fullständiga incidenthanteringsprocess finns i <2>policyn för incidenthantering</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Ladda ner PDF",
+    "title": "Policy för godtagbar användning",
+    "effectiveDate": "Ikraftträdandedatum: {{date}}",
+    "section1": {
+      "title": "1. Syfte",
+      "body": "Denna policy för godtagbar användning (\"AUP\") definierar reglerna och förväntningarna för alla användare av Theralink-plattformen. Den finns för att upprätthålla en säker, stödjande och professionell miljö för alla."
+    },
+    "section2": {
+      "title": "2. Omfattning",
+      "body": "Denna policy gäller alla användare, inklusive individer, terapeuter, moderatorer och organisationsadministratörer."
+    },
+    "section3": {
+      "title": "3. Godtagbar användning",
+      "intro": "Du kan använda Theralink för att:",
+      "bullet1": "Slutföra incheckningar, reflektioner och dagboksinlägg för personlig känsloreglering",
+      "bullet2": "Delta i kamratstödscirklar på ett respektfullt sätt",
+      "bullet3": "Använda guidade spår och resurser från övningsbiblioteket för personlig utveckling",
+      "bullet4": "Kommunicera med din terapeut genom plattformen",
+      "bullet5": "Hantera din terapipraktik (terapeuter)"
+    },
+    "section4": {
+      "title": "4. Förbjudet beteende",
+      "intro": "Du får inte:",
+      "bullet1": "Använda plattformen för att trakassera, mobba, hota eller skrämma andra användare",
+      "bullet2": "Dela en annan användares personliga information utan samtycke",
+      "bullet3": "Publicera innehåll som främjar självskada, våld eller olaglig verksamhet",
+      "bullet4": "Framställa din identitet eller professionella meriter felaktigt",
+      "bullet5": "Använda plattformen för kommersiell marknadsföring som inte är relaterad till terapeutiska tjänster",
+      "bullet6": "Försöka komma åt andra användares uppgifter eller kringgå säkerhetsåtgärder",
+      "bullet7": "Använda automatiserade skript, bottar eller skrapverktyg på plattformen",
+      "bullet8": "Ladda upp skadliga filer eller kod",
+      "bullet9": "Använda AI-funktioner för att generera skadligt, missvisande eller kliniskt farligt innehåll"
+    },
+    "section5": {
+      "title": "5. Uppförande i kamratcirklar",
+      "intro": "Inom kamratstödscirklar gäller ytterligare regler:",
+      "bullet1": "Respektera konfidentialitet. dela inte vad andra avslöjar utanför cirkeln",
+      "bullet2": "Erbjud inte kliniska råd om du inte är en kvalificerad yrkesutövare",
+      "bullet3": "Följ moderatorns instruktioner",
+      "bullet4": "Använd \"jag\"-påståenden och undvik konfrontativt språk"
+    },
+    "section6": {
+      "title": "6. Innehållsstandarder",
+      "intro": "Allt innehåll du skapar får inte innehålla:",
+      "bullet1": "Hatretorik eller diskriminerande innehåll",
+      "bullet2": "Explicit sexuellt innehåll",
+      "bullet3": "Innehåll som bryter mot immateriella rättigheter",
+      "bullet4": "Skräppost eller repetitivt störande innehåll"
+    },
+    "section7": {
+      "title": "7. Genomdrivande",
+      "intro": "Överträdelser av denna policy kan leda till:",
+      "bullet1": "En formell varning",
+      "bullet2": "Tillfällig avstängning av kontofunktioner",
+      "bullet3": "Borttagning från kamratstödscirklar",
+      "bullet4": "Permanent avslutande av kontot",
+      "bullet5": "Rapportering till relevanta myndigheter där det krävs enligt lag",
+      "closing": "Theralink tillämpar ett <1>tre-varningssystem</1> för icke-kritiska överträdelser. Allvarliga överträdelser (t.ex. hot om våld, bedrägeri med referenser) kan leda till omedelbart avslutande."
+    },
+    "section8": {
+      "title": "8. Rapportera överträdelser",
+      "body": "Om du bevittnar en överträdelse, rapportera den till <1>info@theralinkapp.me</1> eller genom modereringsrapporteringssystemet i appen. Alla rapporter granskas konfidentiellt."
+    },
+    "section9": {
+      "title": "9. Ändringar av denna policy",
+      "body": "Vi kan uppdatera denna AUP periodvis. Väsentliga ändringar kommer att kommuniceras via plattformen. Fortsatt användning utgör godkännande av den uppdaterade policyn."
+    },
+    "section10": {
+      "title": "10. Kontakt",
+      "email": "E-post: <1>info@theralinkapp.me</1>",
+      "location": "Plats: Storbritannien"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Policy för godtagbar användning",
+      "effectiveDateLine": "Ikraftträdandedatum: {{date}}",
+      "section1Title": "1. Syfte",
+      "section1Body": "Denna policy för godtagbar användning (\"AUP\") definierar reglerna och förväntningarna för alla användare av Theralink-plattformen. Den finns för att upprätthålla en säker, stödjande och professionell miljö för alla.",
+      "section2Title": "2. Omfattning",
+      "section2Body": "Denna policy gäller alla användare, inklusive individer, terapeuter, moderatorer och organisationsadministratörer.",
+      "section3Title": "3. Godtagbar användning",
+      "section3Intro": "Du kan använda Theralink för att:",
+      "section3Bullet1": "• Slutföra incheckningar, reflektioner och dagboksinlägg för personlig känsloreglering",
+      "section3Bullet2": "• Delta i kamratstödscirklar på ett respektfullt sätt",
+      "section3Bullet3": "• Använda guidade spår och resurser från övningsbiblioteket för personlig utveckling",
+      "section3Bullet4": "• Kommunicera med din terapeut genom plattformen",
+      "section3Bullet5": "• Hantera din terapipraktik (terapeuter)",
+      "section4Title": "4. Förbjudet beteende",
+      "section4Intro": "Du får inte:",
+      "section4Bullet1": "• Använda plattformen för att trakassera, mobba, hota eller skrämma andra användare",
+      "section4Bullet2": "• Dela en annan användares personliga information utan samtycke",
+      "section4Bullet3": "• Publicera innehåll som främjar självskada, våld eller olaglig verksamhet",
+      "section4Bullet4": "• Framställa din identitet eller professionella meriter felaktigt",
+      "section4Bullet5": "• Använda plattformen för kommersiell marknadsföring som inte är relaterad till terapeutiska tjänster",
+      "section4Bullet6": "• Försöka komma åt andra användares uppgifter eller kringgå säkerhetsåtgärder",
+      "section4Bullet7": "• Använda automatiserade skript, bottar eller skrapverktyg på plattformen",
+      "section4Bullet8": "• Ladda upp skadliga filer eller kod",
+      "section4Bullet9": "• Använda AI-funktioner för att generera skadligt, missvisande eller kliniskt farligt innehåll",
+      "section5Title": "5. Uppförande i kamratcirklar",
+      "section5Intro": "Inom kamratstödscirklar gäller ytterligare regler:",
+      "section5Bullet1": "• Respektera konfidentialitet. dela inte vad andra avslöjar utanför cirkeln",
+      "section5Bullet2": "• Erbjud inte kliniska råd om du inte är en kvalificerad yrkesutövare",
+      "section5Bullet3": "• Följ moderatorns instruktioner",
+      "section5Bullet4": "• Använd \"jag\"-påståenden och undvik konfrontativt språk",
+      "section6Title": "6. Innehållsstandarder",
+      "section6Intro": "Allt innehåll du skapar (dagboksinlägg, reflektioner, cirkelmeddelanden) får inte innehålla:",
+      "section6Bullet1": "• Hatretorik eller diskriminerande innehåll",
+      "section6Bullet2": "• Explicit sexuellt innehåll",
+      "section6Bullet3": "• Innehåll som bryter mot immateriella rättigheter",
+      "section6Bullet4": "• Skräppost eller repetitivt störande innehåll",
+      "section7Title": "7. Genomdrivande",
+      "section7Intro": "Överträdelser av denna policy kan leda till:",
+      "section7Bullet1": "• En formell varning",
+      "section7Bullet2": "• Tillfällig avstängning av kontofunktioner",
+      "section7Bullet3": "• Borttagning från kamratstödscirklar",
+      "section7Bullet4": "• Permanent avslutande av kontot",
+      "section7Bullet5": "• Rapportering till relevanta myndigheter där det krävs enligt lag",
+      "section7Closing": "Theralink tillämpar ett tre-varningssystem för icke-kritiska överträdelser. Allvarliga överträdelser (t.ex. hot om våld, bedrägeri med referenser) kan leda till omedelbart avslutande.",
+      "section8Title": "8. Rapportera överträdelser",
+      "section8Body": "Om du bevittnar en överträdelse av denna policy, rapportera den till info@theralinkapp.me eller genom modereringsrapporteringssystemet i appen. Alla rapporter granskas konfidentiellt.",
+      "section9Title": "9. Ändringar av denna policy",
+      "section9Body": "Vi kan uppdatera denna AUP periodvis. Väsentliga ändringar kommer att kommuniceras via plattformen. Fortsatt användning utgör godkännande av den uppdaterade policyn.",
+      "section10Title": "10. Kontakt",
+      "section10Line1": "E-post: info@theralinkapp.me",
+      "section10Line2": "Plats: Storbritannien",
+      "footerLine": "Theralink. Policy för godtagbar användning. Sida {{page}} av {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Ladda ner PDF",
+    "title": "Databehandlingsavtal",
+    "effectiveDate": "Ikraftträdandedatum: {{date}}",
+    "section1": {
+      "title": "1. Parter",
+      "intro": "Detta databehandlingsavtal (\"DPA\") ingås mellan:",
+      "bullet1": "<1>Terapeuten</1> (\"personuppgiftsansvarig\"). den registrerade yrkesutövaren som använder Theralink för att hantera klientrelationer.",
+      "bullet2": "<1>Theralink</1> (\"personuppgiftsbiträde\"). plattformen som drivs från Storbritannien och som behandlar personuppgifter på den personuppgiftsansvariges uppdrag."
+    },
+    "section2": {
+      "title": "2. Definitioner",
+      "body": "\"Personuppgifter\", \"Behandling\", \"Registrerad\", \"Underbiträde\" och \"Tillsynsmyndighet\" har de betydelser som ges i <1>brittisk GDPR</1> och <3>Data Protection Act 2018</3>."
+    },
+    "section3": {
+      "title": "3. Omfattning och syfte",
+      "body1": "Theralink behandlar personuppgifter uteslutande i syfte att tillhandahålla terapeutportalen, inklusive: hantering av klientrelationer, sessionsanteckningar, schemaläggning, utfallsspårning och AI-assisterad sessionsförberedelse.",
+      "body2": "<1>Registrerade:</1> Klienter hos terapeuten som är registrerade på Theralink-plattformen.",
+      "body3": "<1>Kategorier av data:</1> Namn, e-post, humörincheckningsdata, dagboksinlägg, sessionsanteckningar, bedömningspoäng och kommunikation mellan terapeut och klient."
+    },
+    "section4": {
+      "title": "4. Personuppgiftsbiträdets skyldigheter",
+      "intro": "Theralink ska:",
+      "bullet1": "Endast behandla personuppgifter enligt dokumenterade instruktioner från den personuppgiftsansvarige.",
+      "bullet2": "Säkerställa att personer som är behöriga att behandla personuppgifter är bundna av konfidentialitetsskyldigheter.",
+      "bullet3Intro": "Implementera lämpliga tekniska och organisatoriska åtgärder enligt artikel 32 i brittisk GDPR:",
+      "bullet3Sub1": "AES-256-kryptering vid lagring och TLS 1.3 vid överföring",
+      "bullet3Sub2": "Radnivåsäkerhet som säkerställer dataisolering mellan terapeuter och klienter",
+      "bullet3Sub3": "Regelbundna säkerhetsbedömningar och åtkomstgranskning",
+      "bullet4": "Inte anlita ett annat personuppgiftsbiträde utan föregående skriftligt godkännande.",
+      "bullet5": "Bistå den personuppgiftsansvarige med att besvara registrerades förfrågningar (åtkomst, rättelse, radering, portabilitet).",
+      "bullet6": "Radera eller återlämna alla personuppgifter vid uppsägning, om inte lagring krävs enligt lag.",
+      "bullet7": "Tillhandahålla all information som krävs för att visa efterlevnad och möjliggöra granskningar."
+    },
+    "section5": {
+      "title": "5. Underbiträden",
+      "intro": "Theralink använder följande kategorier av underbiträden:",
+      "bullet1": "Molnhostinginfrastruktur (datalagring och beräkning)",
+      "bullet2": "Autentiseringstjänster (identitetsverifiering)",
+      "bullet3": "AI-modellleverantörer (sessionsförberedelse. inga data behålls av leverantören)",
+      "notice": "Den personuppgiftsansvarige meddelas om eventuella ändringar av underbiträden med <1>30 dagars varsel</1>."
+    },
+    "section6": {
+      "title": "6. Anmälan om dataintrång",
+      "intro": "Theralink ska meddela den personuppgiftsansvarige <1>utan onödig fördröjning</1> (och inom 72 timmar) efter att ha blivit medveten om ett personuppgiftsintrång, och tillhandahålla:",
+      "bullet1": "Intrångets art inklusive kategorier och ungefärligt antal berörda registrerade",
+      "bullet2": "Kontaktuppgifter till dataskyddskontaktpersonen",
+      "bullet3": "Troliga konsekvenser av intrånget",
+      "bullet4": "Åtgärder som vidtagits eller föreslagits för att hantera intrånget"
+    },
+    "section7": {
+      "title": "7. Internationella överföringar",
+      "body": "Om personuppgifter överförs utanför Storbritannien säkerställer Theralink att lämpliga skyddsåtgärder finns på plats, inklusive brittiska internationella dataöverföringsavtal eller standardavtalsklausuler där det är lämpligt."
+    },
+    "section8": {
+      "title": "8. Datalagringstid",
+      "body": "Personuppgifter behålls under terapeutens aktiva kontos giltighetstid. Vid kontots avslutande eller klientens bortkoppling raderas data inom <1>90 dagar</1> om inte rättsliga lagringsskyldigheter gäller."
+    },
+    "section9": {
+      "title": "9. Tillämplig lag",
+      "body": "Detta DPA styrs av lagarna i England och Wales. Eventuella tvister ska omfattas av den exklusiva jurisdiktionen hos domstolarna i England och Wales."
+    },
+    "section10": {
+      "title": "10. Kontakt",
+      "email": "E-post: <1>info@theralinkapp.me</1>",
+      "location": "Plats: Storbritannien"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Databehandlingsavtal. KONFIDENTIELLT",
+      "effectiveDateLine": "Ikraftträdandedatum: {{date}}",
+      "section1Title": "1. Parter",
+      "section1Intro": "Detta databehandlingsavtal (\"DPA\") ingås mellan:",
+      "section1Bullet1": "• Terapeuten (\"personuppgiftsansvarig\"). den registrerade yrkesutövaren som använder Theralink för att hantera klientrelationer.",
+      "section1Bullet2": "• Theralink (\"personuppgiftsbiträde\"). plattformen som drivs från Storbritannien och som behandlar personuppgifter på den personuppgiftsansvariges uppdrag.",
+      "section2Title": "2. Definitioner",
+      "section2Body": "\"Personuppgifter\", \"Behandling\", \"Registrerad\", \"Underbiträde\" och \"Tillsynsmyndighet\" har de betydelser som ges i brittisk GDPR och Data Protection Act 2018.",
+      "section3Title": "3. Omfattning och syfte",
+      "section3Body1": "Theralink behandlar personuppgifter uteslutande i syfte att tillhandahålla terapeutportalen, inklusive: hantering av klientrelationer, sessionsanteckningar, schemaläggning, utfallsspårning och AI-assisterad sessionsförberedelse.",
+      "section3Body2": "Registrerade inkluderar: klienter hos terapeuten som är registrerade på Theralink-plattformen.",
+      "section3Body3": "Kategorier av behandlade data: namn, e-post, humörincheckningsdata, dagboksinlägg, sessionsanteckningar, bedömningspoäng och kommunikation mellan terapeut och klient.",
+      "section4Title": "4. Personuppgiftsbiträdets skyldigheter",
+      "section4Intro": "Theralink ska:",
+      "section4A": "a) Endast behandla personuppgifter enligt dokumenterade instruktioner från den personuppgiftsansvarige, inklusive överföringar till tredje land.",
+      "section4B": "b) Säkerställa att personer som är behöriga att behandla personuppgifter är bundna av konfidentialitetsskyldigheter.",
+      "section4C": "c) Implementera lämpliga tekniska och organisatoriska åtgärder enligt artikel 32 i brittisk GDPR, inklusive:",
+      "section4CBullet1": "   • AES-256-kryptering vid lagring och TLS 1.3 vid överföring",
+      "section4CBullet2": "   • Radnivåsäkerhet som säkerställer dataisolering mellan terapeuter och klienter",
+      "section4CBullet3": "   • Regelbundna säkerhetsbedömningar och åtkomstgranskning",
+      "section4D": "d) Inte anlita ett annat personuppgiftsbiträde utan föregående skriftligt godkännande från den personuppgiftsansvarige.",
+      "section4E": "e) Bistå den personuppgiftsansvarige med att besvara registrerades förfrågningar (åtkomst, rättelse, radering, portabilitet).",
+      "section4F": "f) Radera eller återlämna alla personuppgifter vid uppsägning, om inte lagring krävs enligt lag.",
+      "section4G": "g) Tillhandahålla all information som krävs för att visa efterlevnad och möjliggöra granskningar.",
+      "section5Title": "5. Underbiträden",
+      "section5Intro": "Theralink använder följande kategorier av underbiträden:",
+      "section5Bullet1": "• Molnhostinginfrastruktur (datalagring och beräkning)",
+      "section5Bullet2": "• Autentiseringstjänster (identitetsverifiering)",
+      "section5Bullet3": "• AI-modellleverantörer (sessionsförberedelse. inga data behålls av leverantören)",
+      "section5Notice": "Den personuppgiftsansvarige meddelas om eventuella ändringar av underbiträden med 30 dagars varsel.",
+      "section6Title": "6. Anmälan om dataintrång",
+      "section6Intro": "Theralink ska meddela den personuppgiftsansvarige utan onödig fördröjning (och i alla fall inom 72 timmar) efter att ha blivit medveten om ett personuppgiftsintrång, och tillhandahålla:",
+      "section6Bullet1": "• Intrångets art inklusive kategorier och ungefärligt antal berörda registrerade",
+      "section6Bullet2": "• Namn och kontaktuppgifter till dataskyddskontaktpersonen",
+      "section6Bullet3": "• Troliga konsekvenser av intrånget",
+      "section6Bullet4": "• Åtgärder som vidtagits eller föreslagits för att hantera intrånget",
+      "section7Title": "7. Internationella överföringar",
+      "section7Body": "Om personuppgifter överförs utanför Storbritannien säkerställer Theralink att lämpliga skyddsåtgärder finns på plats, inklusive brittiska internationella dataöverföringsavtal eller standardavtalsklausuler där det är lämpligt.",
+      "section8Title": "8. Datalagringstid",
+      "section8Body": "Personuppgifter behålls under terapeutens aktiva kontos giltighetstid. Vid kontots avslutande eller klientens bortkoppling raderas data inom 90 dagar om inte rättsliga lagringsskyldigheter gäller.",
+      "section9Title": "9. Tillämplig lag",
+      "section9Body": "Detta DPA styrs av lagarna i England och Wales. Eventuella tvister ska omfattas av den exklusiva jurisdiktionen hos domstolarna i England och Wales.",
+      "section10Title": "10. Kontakt",
+      "section10Line1": "Dataskyddsfrågor: info@theralinkapp.me",
+      "section10Line2": "Plats: Storbritannien",
+      "footerLine": "Theralink. Databehandlingsavtal. Sida {{page}} av {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Ladda ner PDF",
+    "title": "Terapeutavtal",
+    "effectiveDate": "Ikraftträdandedatum: {{date}}",
+    "section1": {
+      "title": "1. Introduktion",
+      "body": "Detta terapeutavtal (\"avtalet\") styr relationen mellan Theralink och terapeuter (\"du\", \"terapeuten\") som använder plattformen för att hantera klientrelationer och leverera terapeutiskt stöd."
+    },
+    "section2": {
+      "title": "2. Behörighet och referenser",
+      "intro": "Genom att registrera dig som terapeut på Theralink bekräftar du att:",
+      "bullet1": "Du innehar en erkänd kvalifikation inom rådgivning, psykoterapi eller klinisk psykologi",
+      "bullet2": "Du är medlem i en relevant yrkesorganisation (t.ex. BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Du har yrkesansvarsförsäkring",
+      "bullet4": "Du följer din yrkesorganisations etiska ramverk",
+      "bullet5": "Du har laglig rätt att utöva din verksamhet i din jurisdiktion",
+      "closing": "Theralink förbehåller sig rätten att begära bevis på referenser och att stänga av konton i väntan på verifiering."
+    },
+    "section3": {
+      "title": "3. Professionellt uppförande",
+      "intro": "Du godkänner att:",
+      "bullet1": "Upprätthålla lämpliga professionella gränser med klienter vid alla tidpunkter",
+      "bullet2": "Tillhandahålla tjänster inom din kompetensnivå",
+      "bullet3": "Svara på riskflaggor och skyddsfarhågor omgående",
+      "bullet4": "Upprätthålla konfidentialitet i enlighet med din yrkeskodex och brittisk GDPR",
+      "bullet5": "Inte använda Theralink för att värva klienter för tjänster utanför plattformen i strid med dessa villkor",
+      "bullet6": "Följa Theralinks skyddspolicy och policy för godtagbar användning"
+    },
+    "section4": {
+      "title": "4. Dataansvar",
+      "intro": "Som personuppgiftsansvarig för din klientdata (enligt <1>databehandlingsavtalet</1>):",
+      "bullet1": "Du är ansvarig för att erhålla lämpligt samtycke från klienter",
+      "bullet2": "Du måste föra dina egna journaler enligt vad din yrkesorganisation kräver",
+      "bullet3": "Du får inte exportera eller lagra klientdata på osäkra platser",
+      "bullet4": "Du måste meddela Theralink om du blir medveten om ett dataintrång som påverkar dina klienter"
+    },
+    "section5": {
+      "title": "5. Kliniskt ansvar",
+      "intro": "Theralink är ett verktyg för praktikhantering och klientstöd. <1>Det kliniska ansvaret för klientvård vilar helt och hållet på dig.</1> Theralink gör inte följande:",
+      "bullet1": "Tillhandahåller klinisk handledning",
+      "bullet2": "Fattar kliniska beslut på dina vägnar",
+      "bullet3": "Garanterar noggrannheten i AI-genererat innehåll för sessionsförberedelse",
+      "bullet4": "Tar ansvar för kliniska utfall"
+    },
+    "section6": {
+      "title": "6. AI-assisterade funktioner",
+      "intro": "Theralink erbjuder AI-assisterad sessionsförberedelse och insikter. Du bekräftar att:",
+      "bullet1": "AI-utdata är endast förslag och måste granskas med professionellt omdöme",
+      "bullet2": "AI-genererat innehåll utgör inte kliniska råd",
+      "bullet3": "Du är ansvarig för eventuella kliniska beslut som fattas med hjälp av AI-assisterad information"
+    },
+    "section7": {
+      "title": "7. Moderering av kamratcirklar",
+      "intro": "Om du modererar kamratstödscirklar godkänner du att:",
+      "bullet1": "Slutföra obligatorisk skyddsutbildning",
+      "bullet2": "Följa riktlinjerna för cirkelmoderering",
+      "bullet3": "Rapportera skyddsincidenter via modereringsloggen",
+      "bullet4": "Upprätthålla professionella gränser inom gruppsammanhang"
+    },
+    "section8": {
+      "title": "8. Avgifter och betalningar",
+      "body": "Terapeutfunktioner på Theralink kan vara föremål för prenumerationsavgifter eller avgifter per klient enligt vad som anges i det aktuella prisschemat. Theralink förbehåller sig rätten att ändra prissättningen med 30 dagars varsel."
+    },
+    "section9": {
+      "title": "9. Uppsägning",
+      "intro": "Endera parten kan säga upp detta avtal med 30 dagars skriftligt varsel. Vid uppsägning:",
+      "bullet1": "Klientrelationer kommer att avvecklas på ett ordnat sätt",
+      "bullet2": "Klientdata behålls i 90 dagar och raderas sedan (om inte rättsliga skyldigheter kräver annat)",
+      "bullet3": "Du måste informera dina klienter om övergången"
+    },
+    "section10": {
+      "title": "10. Ansvarsbegränsning",
+      "intro": "Theralink tillhandahåller plattformen \"i befintligt skick\" och utesluter, i den maximala utsträckning som lagen tillåter, ansvar för:",
+      "bullet1": "Kliniska utfall som uppstår från din användning av plattformen",
+      "bullet2": "Dataförlust bortom rimliga tekniska skyddsåtgärder",
+      "bullet3": "Klienters handlingar eller underlåtenheter",
+      "bullet4": "Avbrott i tredjepartstjänster"
+    },
+    "section11": {
+      "title": "11. Tillämplig lag",
+      "body": "Detta avtal styrs av lagarna i England och Wales."
+    },
+    "section12": {
+      "title": "12. Kontakt",
+      "email": "E-post: <1>info@theralinkapp.me</1>",
+      "location": "Plats: Storbritannien"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Terapeutavtal",
+      "effectiveDateLine": "Ikraftträdandedatum: {{date}}",
+      "section1Title": "1. Introduktion",
+      "section1Body": "Detta terapeutavtal (\"avtalet\") styr relationen mellan Theralink och terapeuter (\"du\", \"terapeuten\") som använder plattformen för att hantera klientrelationer och leverera terapeutiskt stöd.",
+      "section2Title": "2. Behörighet och referenser",
+      "section2Intro": "Genom att registrera dig som terapeut på Theralink bekräftar du att:",
+      "section2Bullet1": "• Du innehar en erkänd kvalifikation inom rådgivning, psykoterapi eller klinisk psykologi",
+      "section2Bullet2": "• Du är medlem i en relevant yrkesorganisation (t.ex. BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Du har yrkesansvarsförsäkring",
+      "section2Bullet4": "• Du följer din yrkesorganisations etiska ramverk",
+      "section2Bullet5": "• Du har laglig rätt att utöva din verksamhet i din jurisdiktion",
+      "section2Closing": "Theralink förbehåller sig rätten att begära bevis på referenser och att stänga av konton i väntan på verifiering.",
+      "section3Title": "3. Professionellt uppförande",
+      "section3Intro": "Du godkänner att:",
+      "section3Bullet1": "• Upprätthålla lämpliga professionella gränser med klienter vid alla tidpunkter",
+      "section3Bullet2": "• Tillhandahålla tjänster inom din kompetensnivå",
+      "section3Bullet3": "• Svara på riskflaggor och skyddsfarhågor omgående",
+      "section3Bullet4": "• Upprätthålla konfidentialitet i enlighet med din yrkeskodex och brittisk GDPR",
+      "section3Bullet5": "• Inte använda Theralink för att värva klienter för tjänster utanför plattformen i strid med dessa villkor",
+      "section3Bullet6": "• Följa Theralinks skyddspolicy och policy för godtagbar användning",
+      "section4Title": "4. Dataansvar",
+      "section4Intro": "Som personuppgiftsansvarig för din klientdata (enligt databehandlingsavtalet):",
+      "section4Bullet1": "• Du är ansvarig för att erhålla lämpligt samtycke från klienter",
+      "section4Bullet2": "• Du måste föra dina egna journaler enligt vad din yrkesorganisation kräver",
+      "section4Bullet3": "• Du får inte exportera eller lagra klientdata på osäkra platser",
+      "section4Bullet4": "• Du måste meddela Theralink om du blir medveten om ett dataintrång som påverkar dina klienter",
+      "section5Title": "5. Kliniskt ansvar",
+      "section5Intro": "Theralink är ett verktyg för praktikhantering och klientstöd. Det kliniska ansvaret för klientvård vilar helt och hållet på dig. Theralink gör inte följande:",
+      "section5Bullet1": "• Tillhandahåller klinisk handledning",
+      "section5Bullet2": "• Fattar kliniska beslut på dina vägnar",
+      "section5Bullet3": "• Garanterar noggrannheten i AI-genererat innehåll för sessionsförberedelse",
+      "section5Bullet4": "• Tar ansvar för kliniska utfall",
+      "section6Title": "6. AI-assisterade funktioner",
+      "section6Intro": "Theralink erbjuder AI-assisterad sessionsförberedelse och insikter. Du bekräftar att:",
+      "section6Bullet1": "• AI-utdata är endast förslag och måste granskas med professionellt omdöme",
+      "section6Bullet2": "• AI-genererat innehåll utgör inte kliniska råd",
+      "section6Bullet3": "• Du är ansvarig för eventuella kliniska beslut som fattas med hjälp av AI-assisterad information",
+      "section7Title": "7. Moderering av kamratcirklar",
+      "section7Intro": "Om du modererar kamratstödscirklar godkänner du att:",
+      "section7Bullet1": "• Slutföra obligatorisk skyddsutbildning",
+      "section7Bullet2": "• Följa riktlinjerna för cirkelmoderering",
+      "section7Bullet3": "• Rapportera skyddsincidenter via modereringsloggen",
+      "section7Bullet4": "• Upprätthålla professionella gränser inom gruppsammanhang",
+      "section8Title": "8. Avgifter och betalningar",
+      "section8Body": "Terapeutfunktioner på Theralink kan vara föremål för prenumerationsavgifter eller avgifter per klient enligt vad som anges i det aktuella prisschemat. Theralink förbehåller sig rätten att ändra prissättningen med 30 dagars varsel.",
+      "section9Title": "9. Uppsägning",
+      "section9Intro": "Endera parten kan säga upp detta avtal med 30 dagars skriftligt varsel. Vid uppsägning:",
+      "section9Bullet1": "• Klientrelationer kommer att avvecklas på ett ordnat sätt",
+      "section9Bullet2": "• Klientdata behålls i 90 dagar och raderas sedan (om inte rättsliga skyldigheter kräver annat)",
+      "section9Bullet3": "• Du måste informera dina klienter om övergången",
+      "section10Title": "10. Ansvarsbegränsning",
+      "section10Intro": "Theralink tillhandahåller plattformen \"i befintligt skick\" och utesluter, i den maximala utsträckning som lagen tillåter, ansvar för:",
+      "section10Bullet1": "• Kliniska utfall som uppstår från din användning av plattformen",
+      "section10Bullet2": "• Dataförlust bortom rimliga tekniska skyddsåtgärder",
+      "section10Bullet3": "• Klienters handlingar eller underlåtenheter",
+      "section10Bullet4": "• Avbrott i tredjepartstjänster",
+      "section11Title": "11. Tillämplig lag",
+      "section11Body": "Detta avtal styrs av lagarna i England och Wales.",
+      "section12Title": "12. Kontakt",
+      "section12Body": "Terapeutsupport: info@theralinkapp.me",
+      "footerLine": "Theralink. Terapeutavtal. Sida {{page}} av {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Vanliga frågor om säkerhet",
+    "pageDescription": "Svar på vanliga frågor om hur Theralink lagrar, krypterar och skyddar din information.",
+    "backToTrust": "Tillbaka till förtroendecenter",
+    "title": "Vanliga frågor om säkerhet",
+    "subtitle": "Raka svar på de frågor klienter, terapeuter och organisationer ställer oftast.",
+    "faq1": {
+      "q": "Var lagras mina uppgifter?",
+      "a": "Din information lagras på hanterad molninfrastruktur (Supabase, tillhandahållen via Lovable Cloud), med primär data lagrad i Storbritannien och EU. Där ett underbiträde verkar utanför Storbritannien förlitar vi oss på standardavtalsklausuler."
+    },
+    "faq2": {
+      "q": "Är min information krypterad?",
+      "a": "Ja. All trafik krypteras vid överföring med TLS, och data krypteras vid lagring på hanterad infrastruktur. Säkerhetskopior ärver samma kryptering. Vi använder inte totalsträckskryptering, eftersom det skulle förhindra de delnings- och stödfunktioner du väljer att använda."
+    },
+    "faq3": {
+      "q": "Vem kan komma åt min information?",
+      "a": "Endast du, och eventuell terapeut du uttryckligen väljer att dela med. Åtkomstregler genomdrivs på databasnivå, så en terapeut kan inte se en annan terapeuts klienter. Känsliga terapeutåtgärder skrivs till en granskningslogg."
+    },
+    "faq4": {
+      "q": "Säljer Theralink användardata?",
+      "a": "Nej. Vi säljer eller hyr aldrig ut personlig information, och vi delar inte data med annonsörer eller profileringsleverantörer."
+    },
+    "faq5": {
+      "q": "Kan AI läsa min information?",
+      "a": "AI-funktioner behandlar endast det innehåll som behövs för att generera det du bad om, som en reflektion eller en sammanfattning. Ditt innehåll om psykisk hälsa används aldrig för att träna AI-modeller, och modelleverantörer behåller det inte för träning."
+    },
+    "faq6": {
+      "q": "Hur skyddas mitt konto?",
+      "a": "Konton använder säker autentisering med kontroll av läckta lösenord, valfri tvåstegsverifiering, och möjligheten att logga ut från andra enheter när som helst."
+    },
+    "faq7": {
+      "q": "Kan terapeuter exportera sin data?",
+      "a": "Ja. Terapeuter kan exportera klientframstegsrapporter och sessionsdokumentation som PDF-filer, och kan begära en fullständig export av sin kontodata genom att mejla oss."
+    },
+    "faq8": {
+      "q": "Vad händer om det inträffar en säkerhetsincident?",
+      "a": "Vi följer en dokumenterad process för incidenthantering. Där ett personuppgiftsintrång påverkar användare meddelar vi brittiska ICO inom 72 timmar där det krävs och informerar berörda användare direkt."
+    },
+    "faq9": {
+      "q": "Hur kan jag kontakta teamet angående integritet?",
+      "a": "Mejla info@theralinkapp.me. Vi svarar på dataskyddsförfrågningar inom en månad."
+    },
+    "footerLine": "Har du fortfarande en fråga? Mejla <1>info@theralinkapp.me</1> eller läs sidan <2>Säkerhet och integritet</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Tillbaka",
+    "headerTitle": "Hur Theralink använder AI",
+    "introBanner": "Lättbegriplig sammanfattning av var AI används i Theralink, vad den gör, vad den inte gör, och vart klienttext faktiskt skickas.",
+    "section1": {
+      "title": "Vad AI gör",
+      "item1": "<1>Sammanfattning inför sessionen för terapeuter.</1> Endast om du har terapeutens AI-sammanfattningar aktiverade i Inställningar. Cirka 24 timmar före varje schemalagd session sammanställer ett automatiskt jobb klientens senaste 14 dagar av incheckningar (humör, stress, sömn, energi, känslotaggar, fritextreflektioner), återkommande teman, livserfarenhetstaggar och eventuella skyddsflaggor till en berättelse på 4–7 meningar för terapeuten.",
+      "item2": "<1>Valfria hjälpfunktioner i appen.</1> Reflektioner efter incheckning, förslag på reglering, fokusinsikter, \"Thera\"-följeslagarens chatt, och en utkasthjälp för sessionsanteckningar för terapeuter. Varje funktion körs endast när användaren uttryckligen aktiverar den."
+    },
+    "section2": {
+      "title": "Riskscreening görs inte av AI",
+      "para1": "Detektering av krisspråk är en deterministisk nyckelordsgenomsökning som körs lokalt i webbläsaren (t.ex. \"vill dö\", \"ta mitt liv\", \"skada mig själv\"). Den skickar aldrig innehåll till en AI-modell för att göra den bedömningen. När den matchar visar Theralink klienten krisresurser för deras land. Om klienten har en ansluten terapeut skapar matchningen också en riskflagga som visas för den terapeuten i deras konsol.",
+      "para2": "<1>Vad en riskflagga är och inte är.</1> En flagga höjs när nyckelordsgenomsökningen matchar, när en incheckning registrerar ett väldigt lågt humör flera dagar i rad, eller när en klient väljer en explicit krisrelaterad känslotagg. Flaggan visas i terapeutkonsolen och, där terapeuten har e-postaviseringar aktiverade, i ett aviseringsmejl. Det är en bästa-ansträngning-uppmaning att titta, inte realtidsövervakning: ingen övervakar dina inlägg medan du skriver dem, flaggor kan ses timmar eller dagar senare beroende på när terapeuten nästa arbetar, och Theralink kontaktar aldrig räddningstjänsten för din räkning.",
+      "para3": "Det kliniska ansvaret för risk ligger alltid kvar hos terapeuten. Theralink är inte en akut- eller krisjourtjänst. Om du kan vara i omedelbar fara, använd ditt lokala larmnummer eller en krislinje för ditt land."
+    },
+    "section3": {
+      "title": "Vart klienttext skickas",
+      "item1": "AI-förfrågningar dirigeras genom <1>Lovable AI Gateway</1>, en serversidig proxy. Därifrån skickas förfrågningar till <3>Google Gemini</3> (Gemini-modeller). Innehåll skickas inte till någon annan AI-leverantör.",
+      "item2": "Vi använder inte ditt innehåll för att träna någon modell, och vi tillåter inte vår AI-leverantör att göra det enligt de företagsvillkor för API:er vi förlitar oss på. Vi publicerar de aktuella leverantörsvillkoren på begäran.",
+      "item3": "Den ursprungliga incheckningen, dagboken och reflektionsinnehållet lagras i Theralinks databas, krypterat vid lagring, med radnivåsäkerhet så att endast användaren (och deras terapeut där uttryckligen ansluten) kan läsa det.",
+      "item4": "<1>Direktmeddelanden</1> mellan klient och terapeut <3>skickas inte till AI</3>. De lagras, genomsöks lokalt för krisnyckelord, och visas för terapeuten.",
+      "item5": "<1>Dagboksinlägg och privata reflektioner</1> skickas endast till AI när användaren aktivt aktiverar en AI-funktion på dem. De skickas aldrig tyst för analys."
+    },
+    "section4": {
+      "title": "Vad AI inte gör"
+    },
+    "doesNotDo": {
+      "item1": "Diagnostisera psykisk sjukdom",
+      "item2": "Ersätta terapeuter",
+      "item3": "Fatta kliniska beslut",
+      "item4": "Förskriva behandling",
+      "item5": "Ersätta räddningstjänsten",
+      "item6": "Dela privat information med andra användare",
+      "item7": "Bedöma eller gradera risk för suicid eller självskada",
+      "item8": "Skicka meddelanden till klienter på en terapeuts vägnar",
+      "item9": "Lära sig från din data över tid. Varje förfrågan är tillståndslös"
+    },
+    "section5": {
+      "title": "Mänsklig tillsyn",
+      "body": "Terapeuter förblir ansvariga för varje kliniskt beslut. AI skapar utkast, sammanfattar och föreslår; en person granskar, redigerar och bestämmer. Inget som genereras av AI skickas till en klient eller läggs till i en klinisk journal utan att en terapeut väljer att göra det. AI är en assistent, inte en kliniker."
+    },
+    "section6": {
+      "title": "Principer för ansvarsfull AI"
+    },
+    "principles": {
+      "transparencyTitle": "Transparens",
+      "transparencyBody": "Vi säger tydligt var AI används och vad den ser.",
+      "privacyTitle": "Integritet",
+      "privacyBody": "Vi använder inte innehåll om psykisk hälsa för att träna modeller, och du kan stänga av AI-funktioner helt i Inställningar.",
+      "oversightTitle": "Mänsklig tillsyn",
+      "oversightBody": "Kliniskt omdöme ligger alltid kvar hos terapeuten.",
+      "fairnessTitle": "Rättvisa",
+      "fairnessBody": "Språk och förslag granskas för att undvika stereotyper eller exkludering.",
+      "improvementTitle": "Kontinuerlig förbättring",
+      "improvementBody": "Utdata granskas och uppmaningar förfinas allteftersom vi lär oss.",
+      "safetyTitle": "Säkerhet",
+      "safetyBody": "Riskdetektering är deterministisk, och krisresurser är alltid ett tryck bort."
+    },
+    "footerLine": "Frågor om detta? Mejla info@theralinkapp.me. Fullständiga datavillkor finns i vår integritetspolicy och DPA. Se även <1>förtroendecentret</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Tillbaka till förtroendecenter",
+    "pageTitle": "Säkerhet och integritet",
+    "pageDescription": "Hur Theralink lagrar, krypterar och skyddar information om psykisk hälsa, vem som kan komma åt den, och hur AI används ansvarsfullt.",
+    "title": "Säkerhet och integritet",
+    "lastReviewed": "Senast granskad: {{date}}",
+    "intro": "Information om psykisk hälsa förtjänar den högsta nivån av skydd. Theralink är utformat med säkerhet och integritet i centrum, så att informationen människor anförtror oss förblir privat, kontrollerad och säker. Denna sida underhålls av Theralink-teamet och beskriver de kontroller vi tillämpar idag.",
+    "section1": {
+      "title": "Hur dina uppgifter lagras",
+      "body": "Klientinformation lagras på hanterad molninfrastruktur (Supabase, via Lovable Cloud), skyddad av kryptering vid överföring, kryptering vid lagring, säker autentisering, åtkomstregler på databasnivå och branschstandardiserade driftrutiner."
+    },
+    "section2": {
+      "title": "Din information",
+      "bullet1": "Vi säljer aldrig personlig information.",
+      "bullet2": "Din information används endast för att tillhandahålla Theralink-tjänsten.",
+      "bullet3": "Endast behöriga användare kan komma åt sin egen information.",
+      "bullet4": "Du förblir i kontroll över dina personuppgifter, inklusive radering."
+    },
+    "section3": {
+      "title": "AI och dina uppgifter",
+      "body": "AI hjälper till med personliga reflektioner, välmåendeövningar, administrativ hjälp och terapeutproduktivitet. AI diagnostiserar aldrig psykisk sjukdom, ersätter aldrig en terapeut, fattar aldrig kliniska beslut, förskriver aldrig behandling, och fungerar aldrig utan mänsklig tillsyn. Det kliniska omdömet ligger alltid kvar hos terapeuten.",
+      "readMore": "Läs hela sidan <1>AI-transparens</1>."
+    },
+    "section4": {
+      "title": "Kryptering",
+      "transit": "<1>Vid överföring:</1> All trafik levereras via HTTPS med HSTS aktiverat. Det finns inga oklartextslutpunkter.",
+      "atRest": "<1>Vid lagring:</1> Data krypteras med AES-256 på hanterad infrastruktur. Säkerhetskopior ärver samma kryptering.",
+      "e2eeNote": "<1>En anmärkning om totalsträckskryptering:</1> Vi använder inte sann totalsträckskryptering, eftersom det skulle förhindra din terapeut från att läsa vad du väljer att dela med dem, och skulle bryta de AI-funktioner som hjälper dig reglera dig mellan sessioner. Istället håller vi plattformsläsbar data under strikt åtkomstkontroll (se nedan)."
+    },
+    "section5": {
+      "title": "Åtkomstkontroll",
+      "bullet1": "Radnivåsäkerhet genomdrivs på varje tabell som innehåller användardata, på databasnivå. En terapeut kan bokstavligen inte fråga om en annan terapeuts klienter, även om det fanns en bugg i vår applikationskod.",
+      "bullet2": "Roller finns i en separat tabell från användarprofiler för att förhindra de vanligaste mönstren för privilegieeskalering.",
+      "bullet3": "Känsliga terapeutåtgärder (att visa en klients incheckningar, öppna en sammanfattning inför sessionen) skriver en post till en granskningslogg.",
+      "bullet4": "Edge-funktioner validerar sessionstoken explicit. Inget implicit förtroende för någon användartillhandahållen identifierare.",
+      "bullet5": "Terapeutreferenser och uppladdade dokument finns i privata lagringsutrymmen med explicita uppladdningspolicyer kopplade till verifieringskedjan."
+    },
+    "section6": {
+      "title": "Kontosäkerhet",
+      "bullet1": "<1>Skydd mot läckta lösenord:</1> Nya lösenord kontrolleras mot Have I Been Pwned-databasen. Återanvända eller läckta lösenord avvisas vid registrering och vid lösenordsändring.",
+      "bullet2": "<1>Tvåstegsverifiering (TOTP):</1> Tillgänglig för alla konton från säkerhetsavsnittet på profilsidan. Rekommenderas starkt för alla konton som innehar klientdata.",
+      "bullet3": "<1>Inga anonyma registreringar.</1> E-post och lösenord, eller Google-inloggning.",
+      "bullet4": "<1>Sessionskontroll:</1> Du kan logga ut från alla andra enheter när som helst från säkerhetsavsnittet på din profilsida.",
+      "bullet5": "<1>Delning med en terapeut:</1> Allt du skriver är privat för dig tills du ansluter en terapeut. När du accepterar en terapeut blir dina incheckningar synliga för den terapeuten så att de har sammanhang från början. Dagboksinlägg och reflektioner förblir privata om du inte delar dem en i taget, och att avsluta anslutningen stoppar delningen.",
+      "bullet6": "<1>Lagringstid för inaktiva konton:</1> Konton som är inaktiva i 24 månader mjukraderas, med en 30-dagars nådeperiod innan permanent borttagning. Klienter mejlas innan båda stegen."
+    },
+    "section7": {
+      "title": "Dataresidens",
+      "body": "Theralink är tillgängligt internationellt. Vår infrastrukturleverantör hostar den primära databasen och fillagringen i EU/Storbritannien, och support kan tillhandahållas från andra platser. Där ett underbiträde behandlar data utanför den regionen förlitar vi oss på standardavtalsklausuler. Om du behöver skriftlig bekräftelse av den aktuella hostingregionen för en specifik driftsättning, kontakta oss och vi tillhandahåller den."
+    },
+    "section8": {
+      "title": "Vad vi aldrig gör",
+      "bullet1": "Vi säljer eller hyr aldrig ut någon personuppgift.",
+      "bullet2": "Vi använder inte innehåll om psykisk hälsa (reflektioner, dagböcker, chatt) för att träna AI-modeller. Konversationer som skickas till AI-följeslagaren behålls inte av modelleverantören för träning.",
+      "bullet3": "Vi delar inte data med annonsörer eller analysleverantörer som bygger användarprofiler."
+    },
+    "section9": {
+      "title": "Dina rättigheter",
+      "intro": "Oavsett var du bor kan du be oss att (dessa rättigheter garanteras enligt brittisk/EU-GDPR och vi tillämpar dem för alla användare):",
+      "bullet1": "Få tillgång till en kopia av dina uppgifter.",
+      "bullet2": "Korrigera allt som är felaktigt.",
+      "bullet3": "Radera ditt konto. detta leder till att dina incheckningar, reflektioner, meddelanden, uppgifter och granskningshistorik tas bort över plattformen.",
+      "bullet4": "Begränsa eller invända mot behandling.",
+      "bullet5": "Överföra dina uppgifter till en annan tjänst.",
+      "contactLine": "Kontakta <1>info@theralinkapp.me</1>. Vi svarar inom en månad."
+    },
+    "section10": {
+      "title": "Underbiträden",
+      "intro": "Dessa är de enda tredje parter som någonsin rör användardata, och endast för de begränsade syften som anges nedan."
+    },
+    "subprocessors": {
+      "headerProvider": "Leverantör",
+      "headerPurpose": "Syfte",
+      "headerRegion": "Region",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Databas, autentisering, fillagring, edge-funktioner",
+      "row1Region": "EU/Storbritannien",
+      "row2Name": "Resend",
+      "row2Purpose": "Leverans av transaktions- och autentiseringsmejl",
+      "row2Region": "EU/USA (SCC finns på plats)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Fakturering av terapeutprenumerationer (ingen klientdata)",
+      "row3Region": "EU/USA (SCC finns på plats)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "AI-följeslagarens svar. Ingen träning på användardata.",
+      "row4Region": "EU/USA (SCC finns på plats)"
+    },
+    "section11": {
+      "title": "Om något går fel",
+      "body": "Vi följer en dokumenterad process för incidenthantering. Vid ett personuppgiftsintrång som påverkar användare meddelar vi den relevanta tillsynsmyndigheten (brittiska ICO för vår brittiska registrering, och eventuell annan tillämplig tillsynsmyndighet) inom 72 timmar där det krävs och informerar berörda användare direkt.",
+      "linksLine": "Läs hela <1>policyn för incidenthantering</1>. För att rapportera en sårbarhet, se <2>vår sida för ansvarsfull avslöjande</2>."
+    },
+    "section12": {
+      "title": "Efterlevnad och dokumentation",
+      "linkPrivacyPolicy": "Integritetspolicy",
+      "linkDpa": "Databehandlingsavtal",
+      "linkDpia": "Konsekvensbedömning avseende dataskydd (DPIA)",
+      "linkSafeguarding": "Skyddspolicy",
+      "linkAcceptableUse": "Policy för godtagbar användning",
+      "linkTerms": "Användarvillkor",
+      "icoLine": "Brittisk ICO-registrering som personuppgiftsansvarig: <1>{{number}}</1>",
+      "contactLabel": "Dataskyddskontakt:"
+    },
+    "section13": {
+      "title": "Ärliga begränsningar",
+      "body": "Vi innehar för närvarande inte SOC 2- eller ISO 27001-certifiering, och vi har ännu inte beställt ett oberoende penetrationstest. Vi förlitar oss på vår hanterade infrastrukturleverantörs efterlevnadsstatus och de säkerhetskontroller som beskrivs på denna sida. När vi växer kommer vi att lägga till dessa externa intyg och publicera dem här."
+    },
+    "section14": {
+      "title": "Behöver du hjälp?",
+      "body": "Frågor om integritet eller säkerhet? Kontakta oss på <1>info@theralinkapp.me</1>. Du kan också läsa <2>Vanliga frågor om säkerhet</2>."
+    }
+  }
+}
