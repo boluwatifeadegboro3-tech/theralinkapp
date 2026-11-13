@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Vertaistukipiirit",
+    "backToDashboard": "Kojelauta"
+  },
+  "list": {
+    "myCircles": "Omat piirit",
+    "availableCircles": "Saatavilla olevat piirit",
+    "noCircles": "Ei piirejä saatavilla",
+    "joinWaitlist": "Liity jonotuslistalle"
+  },
+  "card": {
+    "members": "{{count}} jäsentä",
+    "maxSize": "Enintään {{count}}",
+    "spotsLeft": "{{count}} paikkaa jäljellä",
+    "full": "Täynnä",
+    "join": "Liity piiriin",
+    "leave": "Poistu piiristä",
+    "joined": "Liittynyt",
+    "waitlisted": "Jonotuslistalla",
+    "nextSession": "Seuraava istunto",
+    "schedule": "Aikataulu"
+  },
+  "session": {
+    "notes": "Istunnon muistiinpanot",
+    "keyTakeaways": "Keskeiset huomiot",
+    "actionItems": "Toimenpiteet",
+    "saveNotes": "Tallenna muistiinpanot",
+    "noNotes": "Ei muistiinpanoja vielä"
+  },
+  "agenda": {
+    "title": "Istunnon asialista",
+    "objective": "Tavoite",
+    "steps": "Keskustelun vaiheet",
+    "exercise": "Ohjattu harjoitus"
+  },
+  "rules": {
+    "title": "Yhteisön säännöt",
+    "respectful": "Ole kunnioittava ja tukeva",
+    "confidential": "Pidä keskustelut luottamuksellisina",
+    "noAdvice": "Jaa kokemuksia, ei neuvoja",
+    "safeSpace": "Tämä on turvallinen tila"
+  },
+  "waitlist": {
+    "invited": "Sinut on kutsuttu!",
+    "spotAvailable": "Paikka on avoinna",
+    "acceptInvite": "Hyväksy kutsu",
+    "declineInvite": "Hylkää",
+    "expiresIn": "Vanhenee {{hours}} tunnin kuluttua"
+  },
+  "topics": {
+    "anxiety": "Ahdistus",
+    "depression": "Masennus",
+    "burnout": "Loppuunpalaminen",
+    "relationships": "Ihmissuhteet",
+    "self-worth": "Itsearvostus",
+    "overthinking": "Liiallinen murehtiminen",
+    "general": "Yleinen tuki"
+  },
+  "circlesPage": {
+    "title": "Vertaispiirit",
+    "subtitle": "Valvotut ryhmätukisessiot. Ei yksityisviestejä. Turvalliset rajat.",
+    "pagePurpose": "Tutustu kokemuksiin, jotka muistuttavat omiasi pienissä, valvotuissa vertaisryhmissä.",
+    "explainer": "Piirit ovat suoria, valvojan johtamia ryhmäistuntoja. Koulutettu valvoja aloittaa ja ohjaa kutakin tapaamista. Näet liittymislinkin, kun olet jäsen.",
+    "riskFlagNotice": "Pääsy piireihin on tilapäisesti rajoitettu. Käy <link>Hae apua -sivulla</link>.",
+    "couldNotLoadCircles": "Piirejä ei voitu ladata juuri nyt. Yhteydessäsi tai palvelussamme saattoi olla tilapäinen häiriö.",
+    "noCirclesAvailable": "Tällä hetkellä ei ole piirejä, joihin voisi liittyä. Tarkista tilanne pian uudelleen.",
+    "tryAgain": "Yritä uudelleen",
+    "allSessionsFull": "Kaikki istunnot täynnä",
+    "allCirclesFullNotice": "Kaikki tämän aiheen piirit ovat täynnä juuri nyt. Liity jonotuslistalle saadaksesi ilmoituksen, kun paikka avautuu tai uusi piiri perustetaan.",
+    "anotherCircle": "toinen piiri",
+    "premiumGate": {
+      "title": "Vertaispiirit ovat Premium-ominaisuus",
+      "description": "Ole yhteydessä muihin samankaltaisten polkujen kulkijoihin valvotuissa, turvallisissa ryhmäistunnoissa.",
+      "features": [
+        "11 aihekohtaista tukiryhmää",
+        "Viikoittaiset suorat istunnot",
+        "Ammattimainen valvonta",
+        "Jäsennellyt asialistat"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Piirejä ei voitu ladata",
+      "couldNotLoadDesc": "Päivitä vetämällä tai yritä myöhemmin uudelleen.",
+      "errorTitle": "Virhe",
+      "somethingWentWrong": "Jokin meni pieleen.",
+      "onWaitlistTitle": "Olet jonotuslistalla",
+      "onWaitlistDesc": "Ilmoitamme sinulle, kun paikka avautuu tai toinen istunto ajoitetaan.",
+      "alreadyInCircleTitle": "Olet jo piirissä",
+      "alreadyInCircleDesc": "Olet piirin {{circle}} jäsen. Poistu siitä ensin liittyäksesi toiseen.",
+      "oneCircleAtATime": "Voit olla aktiivinen vain yhdessä piirissä kerrallaan. Poistu nykyisestä piiristäsi ensin.",
+      "alreadyMemberTitle": "Olet jo jäsen",
+      "alreadyMemberDesc": "Olet jo tämän piirin aktiivinen jäsen.",
+      "joinedCircleTitle": "Liityit piiriin",
+      "joinedCircleDesc": "Tervetuloa piiriin! Tarkista aikataulu tulevia istuntoja varten.",
+      "leftCircleTitle": "Poistuit piiristä",
+      "leftCircleDesc": "Olet poistunut piiristä.",
+      "welcomeToCircleTitle": "Tervetuloa piiriin!",
+      "welcomeToCircleDesc": "Olet nyt aktiivinen jäsen. Tarkista aikataulu tulevia istuntoja varten.",
+      "inviteDeclinedTitle": "Kutsu hylätty",
+      "inviteDeclinedDesc": "Sinut on poistettu jonotuslistalta.",
+      "reportSubmittedTitle": "Ilmoitus lähetetty",
+      "reportSubmittedDesc": "Kiitos, että autat pitämään yhteisömme turvallisena."
+    }
+  },
+  "days": {
+    "sunday": "Sunnuntai",
+    "monday": "Maanantai",
+    "tuesday": "Tiistai",
+    "wednesday": "Keskiviikko",
+    "thursday": "Torstai",
+    "friday": "Perjantai",
+    "saturday": "Lauantai"
+  },
+  "communityRulesCard": {
+    "title": "Yhteisön säännöt",
+    "rules": [
+      "Ei itsensä vahingoittamiseen liittyviä ohjeita tai graafisia kuvauksia.",
+      "Ei diagnooseja tai lääketieteellisiä neuvoja.",
+      "Ole kunnioittava: ei häirintää, uhkailua, vihaa tai pakottamista.",
+      "Ei tyrkyttämistä, roskapostia tai alustan ulkopuolelle rekrytointia.",
+      "Noudata istuntojen asialistoja ja aikarajoja.",
+      "Kunnioita yksityisyyttä. älä jaa henkilökohtaisia tietoja."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Istunnon asialista: {{title}}",
+    "objective": "Tavoite",
+    "sessionSteps": "Istunnon vaiheet",
+    "guidedExercise": "Ohjattu harjoitus"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Paikka on avautunut!",
+    "spotAvailableFor": "{{circleTitle}}-piirissä on sinulle avoin paikka.",
+    "defaultCircleName": "Piiri",
+    "acceptJoin": "Hyväksy ja liity",
+    "decline": "Hylkää",
+    "expired": "Vanhentunut",
+    "remainingHoursMinutes": "{{hours}} t {{minutes}} min jäljellä",
+    "remainingMinutes": "{{minutes}} min jäljellä"
+  },
+  "circleCard": {
+    "full": "Täynnä",
+    "spotsLeft_one": "{{count}} paikka jäljellä",
+    "spotsLeft_other": "{{count}} paikkaa jäljellä",
+    "moderatorLed": "Valvojan johtama",
+    "member": "Jäsen",
+    "joinMeeting": "Liity kokoukseen",
+    "leave": "Poistu",
+    "reportDialogTitle": "Ilmoita ongelmasta",
+    "reportDialogDescription": "Auta meitä pitämään yhteisö turvallisena ilmoittamalla huolenaiheista.",
+    "issueTypeLabel": "Ongelman tyyppi",
+    "selectIssueTypePlaceholder": "Valitse ongelman tyyppi",
+    "issueHarassment": "Häirintä",
+    "issueInappropriateContent": "Sopimaton sisältö",
+    "issueCrisisBehavior": "Kriisikäyttäytyminen / itsensä vahingoittamiseen viittaava kielenkäyttö",
+    "issueMedicalAdvice": "Turvattomia tai epäpäteviä lääketieteellisiä neuvoja",
+    "issueRuleViolation": "Sääntö- tai rajarikkomus",
+    "issueSpam": "Roskaposti",
+    "issueOther": "Muu",
+    "additionalNotesLabel": "Lisätiedot (valinnainen)",
+    "additionalNotesPlaceholder": "Anna lisätietoja...",
+    "submitReport": "Lähetä ilmoitus",
+    "onWaitlist": "Jonotuslistalla",
+    "fullTryAnother": "Täynnä. kokeile toista istuntoa",
+    "joinWaitlist": "Liity jonotuslistalle",
+    "join": "Liity"
+  },
+  "myCirclesSection": {
+    "heading": "Oma piirini",
+    "activeMember": "Aktiivinen jäsen",
+    "scheduleTBC": "Aikataulu avoinna",
+    "dayPlural": "{{day}}isin",
+    "joinSession": "Liity istuntoon",
+    "noLinkYet": "Ei linkkiä vielä",
+    "leave": "Poistu"
+  }
+}
