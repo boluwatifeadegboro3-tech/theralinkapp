@@ -1,0 +1,56 @@
+{
+  "title": "Prestasjoner",
+  "subtitle": "Følg fremgangen din og tjen merker",
+  "unlocked": "Låst opp!",
+  "locked": "Låst",
+  "unlockedAt": "Låst opp {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Prestasjon låst opp!",
+    "congratulations": "Gratulerer!",
+    "youEarned": "Du har opptjent",
+    "badge": "merket",
+    "continue": "Fortsett",
+    "awesome": "Fantastisk!"
+  },
+  "categories": {
+    "checkins": "Innsjekkinger",
+    "tracks": "Løp",
+    "circles": "Sirkler",
+    "skills": "Ferdigheter",
+    "streaks": "Rekker",
+    "special": "Spesial"
+  },
+  "badges": {
+    "first_checkin": "Første innsjekking",
+    "checkin_streak_7": "Ukekriger",
+    "checkin_streak_30": "Månedsmester",
+    "morning_checkin": "A-menneske",
+    "evening_checkin": "B-menneske",
+    "first_track": "Løpsstarter",
+    "track_complete": "Løpsfullfører",
+    "all_tracks": "Løpsmester",
+    "first_circle": "Sirkeldeltaker",
+    "skill_master": "Ferdighetsmester",
+    "first_skill": "Første øvelse"
+  },
+  "descriptions": {
+    "first_checkin": "Fullfør din første daglige innsjekking",
+    "checkin_streak_7": "Sjekk inn 7 dager i rad",
+    "checkin_streak_30": "Sjekk inn 30 dager i rad",
+    "morning_checkin": "Sjekk inn før klokken 09.00",
+    "evening_checkin": "Sjekk inn etter klokken 20.00",
+    "first_track": "Start ditt første veiledede løp",
+    "track_complete": "Fullfør et veiledet løp",
+    "all_tracks": "Fullfør alle veiledede løp",
+    "first_circle": "Bli med i din første likepersonssirkel",
+    "skill_master": "Øv på 10 forskjellige ferdigheter",
+    "first_skill": "Øv på din første ferdighet"
+  },
+  "list": {
+    "loading": "Laster prestasjoner...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Ingen prestasjoner låst opp ennå.",
+    "keepGoing": "Fortsett for å tjene ditt første merke!"
+  }
+}
