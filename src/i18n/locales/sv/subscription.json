@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Gratis",
+    "premium": "Premium",
+    "premiumAnnual": "Premium årlig"
+  },
+  "features": {
+    "basicCheckins": "3 Thera-incheckningar per dag",
+    "basicGrounding": "Grundläggande jordnings- och andningsverktyg",
+    "breathPacing": "Andningstempoövningar",
+    "readOnlyContent": "Bibliotek med resurser för psykisk hälsa",
+    "limitedSpiral": "1 spiralavbrott per dag",
+    "limitedCalmNow": "2 Lugna-nu-sessioner per dag",
+    "unlimitedAI": "Obegränsad Thera. din AI-följeslagare kommer ihåg dig",
+    "fullSpiral": "Omedelbart spiralavbrott. när som helst, obegränsat",
+    "unlimitedCalmNow": "Lugna-nu på begäran. inga dagliga gränser",
+    "personalizedRegulation": "Personlig reglering. anpassad till vad som fungerar för dig",
+    "contextAware": "Kontextmedvetna svar som lär sig av dig",
+    "nightMode": "Nattstöd. alltid där när det är svårast",
+    "humanCoaching": "Tillgång till personlig coachning",
+    "prioritySupport": "Prioriterad support och tidig åtkomst till nya funktioner",
+    "fourMonthsFree": "4 månader gratis. bäst värde"
+  },
+  "upgrade": {
+    "title": "Uppgradera till Premium",
+    "subtitle": "Lås upp hela din verktygslåda för mentalt välmående",
+    "monthly": "Månadsvis",
+    "yearly": "Årsvis",
+    "save": "Spara {{percent}}%",
+    "perMonth": "/månad",
+    "perYear": "/år",
+    "subscribe": "Prenumerera",
+    "currentPlan": "Nuvarande plan",
+    "earlyBird": "Förhandspris"
+  },
+  "gate": {
+    "title": "Premiumfunktion",
+    "description": "Denna funktion kräver en Premium-prenumeration",
+    "unlock": "Lås upp med Premium",
+    "learnMore": "Läs mer"
+  },
+  "limit": {
+    "title": "Användningsgräns nådd",
+    "aiMessages": "Du har använt dina Thera-incheckningar för idag",
+    "spiral": "Du har nått din dagliga gräns för spiralavbrott",
+    "calmNow": "Du har nått din dagliga gräns för Lugna-nu",
+    "upgradePrompt": "Uppgradera för obegränsad åtkomst"
+  },
+  "manage": {
+    "title": "Hantera prenumeration",
+    "currentPlan": "Nuvarande plan",
+    "nextBilling": "Nästa betalningsdatum",
+    "cancel": "Avsluta prenumeration",
+    "resume": "Återuppta prenumeration",
+    "updatePayment": "Uppdatera betalningsmetod"
+  },
+  "referral": {
+    "title": "Hänvisa en vän",
+    "description": "Få {{days}} dagar gratis för varje vän som registrerar sig",
+    "yourCode": "Din hänvisningskod",
+    "copy": "Kopiera kod",
+    "copied": "Kopierad!",
+    "share": "Dela",
+    "referrals": "Dina hänvisningar",
+    "pending": "Väntande",
+    "converted": "Omvandlad"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiralavbrott",
+        "benefit": "Obegränsat krisstöd när du behöver det som mest"
+      },
+      "calmNow": {
+        "title": "Lugna-nu",
+        "benefit": "Obegränsade personliga lugnande tekniker"
+      },
+      "aiChat": {
+        "title": "AI-incheckningar",
+        "benefit": "Obegränsade samtal med din AI-följeslagare"
+      }
+    },
+    "dailyLimitReached": "Daglig gräns nådd",
+    "usedAllowance": "Du har använt din dagliga kvot för {{feature}}.",
+    "resetsIn_one": "Återställs om {{count}} timme",
+    "resetsIn_other": "Återställs om {{count}} timmar",
+    "upgradeToPremium": "Uppgradera till Premium",
+    "monthly": "Månadsvis",
+    "annual": "Årsvis",
+    "perYear": "/år",
+    "maybeLater": "Kanske senare"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Fel",
+    "checkoutErrorDesc": "Det gick inte att starta kassan. Försök igen.",
+    "manageErrorDesc": "Det gick inte att öppna prenumerationshanteringen.",
+    "premiumActive": "Premium aktivt",
+    "renewsOn": "Förnyas {{date}}",
+    "manageSubscription": "Hantera prenumeration",
+    "upgradeToPremium": "Uppgradera till Premium",
+    "unlimitedAiChat": "Obegränsad AI-chatt och mer",
+    "upgrade": "Uppgradera",
+    "premium": "Premium",
+    "monthly": "Månadsvis",
+    "annual": "Årsvis",
+    "perMonth": "/månad",
+    "perYear": "/år",
+    "subscribeMonthly": "Prenumerera månadsvis",
+    "subscribeAnnually": "Prenumerera årsvis"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Obegränsad AI-coachning med minne",
+      "unlimitedSpiralCalmNow": "Obegränsat spiralavbrott och Lugna-nu",
+      "contextAware": "Kontextmedvetna personliga svar",
+      "nightMode": "Nattläge",
+      "priorityAccess": "Prioriterad åtkomst till nya funktioner"
+    },
+    "welcomeTitle": "Välkommen till Premium! 🎉",
+    "thankYou": "Tack för att du prenumererar! Du har nu tillgång till alla premiumfunktioner.",
+    "unlockedFeatures": "Dina upplåsta funktioner:",
+    "receiptNotice": "Ett kvitto har skickats till din e-post från Stripe.",
+    "tryAiCoaching": "Prova AI-coachning nu",
+    "continueToDashboard": "Fortsätt till instrumentpanelen"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Daglig gräns nådd",
+    "usedAllMessages": "Du har använt alla {{limit}} gratis AI-meddelanden för idag. Uppgradera till Premium för obegränsade samtal.",
+    "upgradeToPremium": "Uppgradera till Premium",
+    "messagesLeft_one": "{{count}} meddelande kvar idag",
+    "messagesLeft_other": "{{count}} meddelanden kvar idag",
+    "upgrade": "Uppgradera"
+  },
+  "page": {
+    "meta": {
+      "title": "Prenumeration | Theralink",
+      "description": "Hantera din Theralink-prenumeration."
+    },
+    "backToDashboard": "Tillbaka till instrumentpanelen",
+    "heading": "Prenumeration"
+  }
+}
