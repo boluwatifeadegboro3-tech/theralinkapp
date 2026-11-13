@@ -1,0 +1,318 @@
+{
+  "title": "Kliiniset arvioinnit",
+  "subtitle": "Näyttöön perustuvat mielenterveysseulonnat",
+  "backToDashboard": "Kojelauta",
+  "types": {
+    "phq9": "PHQ-9 Masennus",
+    "gad7": "GAD-7 Ahdistus",
+    "burnout": "Loppuunpalamisarviointi"
+  },
+  "start": "Aloita arviointi",
+  "continue": "Jatka arviointia",
+  "retake": "Tee arviointi uudelleen",
+  "lastTaken": "Viimeksi tehty {{date}}",
+  "questions": {
+    "instructions": "Kuinka usein viimeisten 2 viikon aikana seuraavat asiat ovat vaivanneet sinua?",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "submit": "Lähetä",
+    "questionOf": "Kysymys {{current}}/{{total}}"
+  },
+  "options": {
+    "notAtAll": "Ei lainkaan",
+    "severalDays": "Useina päivinä",
+    "moreThanHalf": "Useampana kuin puolena päivänä",
+    "nearlyEveryDay": "Lähes joka päivä"
+  },
+  "results": {
+    "title": "Tuloksesi",
+    "score": "Pisteet",
+    "severity": "Vakavuustaso",
+    "minimal": "Minimaalinen",
+    "mild": "Lievä",
+    "moderate": "Keskivaikea",
+    "moderatelySevere": "Melko vaikea",
+    "severe": "Vaikea",
+    "recommendations": "Suositukset",
+    "history": "Arviointihistoria",
+    "trends": "Kehitys ajan myötä",
+    "improvement": "Parannus",
+    "decline": "Heikkeneminen",
+    "noChange": "Ei muutosta",
+    "yourScore": "Pisteesi",
+    "zoneHealthy": "Terve",
+    "trendImproving": "Kohenemassa",
+    "trendNeedsAttention": "Vaatii huomiota",
+    "trendStable": "Vakaa",
+    "subscaleScores": "Osa-asteikoiden pisteet",
+    "dass21Norm": "Pisteet on kaksinkertaistettu DASS-42-normin mukaisiksi (×2-kerroin käytössä)",
+    "subscaleDepression": "Masennus",
+    "subscaleAnxiety": "Ahdistus",
+    "subscaleStress": "Stressi",
+    "yourResponses": "Vastauksesi",
+    "notAvailable": "Ei saatavilla",
+    "disclaimerLabel": "Vastuuvapauslauseke:",
+    "disclaimerText": "Tämä seulontatyökalu ei ole diagnostinen välinen. Tuloksista kannattaa keskustella pätevän terveydenhuollon ammattilaisen kanssa asianmukaista arviointia ja hoitosuosituksia varten."
+  },
+  "reminder": {
+    "title": "Arviointimuistutus",
+    "message": "Viimeisestä arvioinnistasi on kulunut {{days}} päivää",
+    "takeNow": "Tee nyt",
+    "later": "Muistuta myöhemmin",
+    "disable": "Poista muistutukset käytöstä"
+  },
+  "disclaimer": {
+    "title": "Tärkeä huomautus",
+    "text": "Nämä arvioinnit ovat tarkoitettu vain seulontaan, eivätkä ne ole lääketieteellinen diagnoosi. Käänny terveydenhuollon ammattilaisen puoleen asianmukaista arviointia varten."
+  },
+  "history": {
+    "cardTitle": "Arviointihistoria",
+    "countLabel": "{{count}} {{name}}-arviointia",
+    "noneYet": "Ei {{name}}-arviointeja vielä",
+    "takeFirst": "Tee ensimmäinen arviointisi",
+    "scoreLabel": "Pisteet: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Kuinka suuren osan ajasta viimeisten 2 viikon aikana...",
+    "introDass21": "Arvioi, kuinka hyvin seuraavat väittämät ovat kuvanneet sinua viimeisen viikon aikana:",
+    "introCore10": "Kuinka totta seuraavat väittämät ovat olleet sinulle viimeisen viikon aikana?",
+    "introDefault": "Kuinka usein viimeisten 2 viikon aikana seuraavat asiat ovat vaivanneet sinua:",
+    "importantQuestion": "Tärkeä kysymys",
+    "selfHarmNotice": "Jos sinulla on ajatuksia itsesi vahingoittamisesta, hae tukea juuri nyt. Napauta alta löytääksesi maasi kriisiresurssit, tai ota yhteyttä paikallisiin hätäpalveluihin.",
+    "point_one": "{{count}} piste",
+    "point_other": "{{count}} pistettä",
+    "submitting": "Lähetetään...",
+    "completeAssessment": "Suorita arviointi loppuun",
+    "saveErrorTitle": "Vastauksiasi ei voitu tallentaa",
+    "saveErrorDescription": "Jokin meni pieleen tämän arvioinnin tallentamisessa. Yritä uudelleen.",
+    "cancelConfirmTitle": "Keskeytetäänkö tämä arviointi?",
+    "cancelConfirmDescription": "Tähän mennessä antamiasi vastauksia ei tallenneta.",
+    "cancelConfirmKeepGoing": "Jatka",
+    "cancelConfirmDiscard": "Keskeytä ja hylkää",
+    "eyebrow": "Tarkistus"
+  },
+  "trend": {
+    "trendTitle": "{{name}}-kehitys",
+    "needMoreData": "Suorita vähintään 2 arviointia nähdäksesi kehityksesi",
+    "notEnoughData": "Ei tarpeeksi tietoa kehityksen näyttämiseen",
+    "scoresOverTime": "{{name}}-pisteesi ajan myötä",
+    "pointsChange": "{{arrow}} {{amount}} pistettä",
+    "scoreTooltip": "Pisteet: {{score}} / {{max}}",
+    "zoneMinimal": "Minimaalinen",
+    "zoneMild": "Lievä",
+    "zoneModerate": "Keskivaikea",
+    "zoneModSevere": "Melko vaikea",
+    "zoneSevere": "Vaikea",
+    "zoneLow": "Matala",
+    "zoneGood": "Hyvä"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Arviointihistoria",
+    "assessmentMetaTitle": "{{name}}-arviointi",
+    "metaDescription": "Seuraa mielenterveyttäsi validoiduilla kliinisillä seulontatyökaluilla",
+    "intro": "Näyttöön perustuvia seulontatyökaluja. Tulokset ovat yksityisiä ja jaetaan vain terapeutin kanssa, jonka kanssa olet yhteydessä.",
+    "lastScore": "Viimeiset pisteet:",
+    "viewAllHistory": "Näytä koko historia",
+    "viewAllHistoryDesc": "Tarkastele aiempia arviointeja ja seuraa edistymistäsi ajan myötä",
+    "viewHistory": "Näytä historia",
+    "takesAbout": "Tämä arviointi kestää noin {{minutes}} minuuttia.",
+    "questionsCount": "{{count}} kysymystä",
+    "scoredRange": "jokainen pisteytetty 0–{{max}}, enimmäispisteet {{maxScore}}.",
+    "higherScoresBetter": "Korkeammat pisteet kertovat paremmasta hyvinvoinnista.",
+    "threeSubscales": "Kolme osa-asteikkoa: masennus, ahdistus ja stressi.",
+    "core10Range": "Keskiarvo ≤1,0 on terveen vaihteluvälin sisällä.",
+    "privacyNote": "Vastauksesi ovat yksityisiä ja näkyvät vain sinulle ja terapeutille, jonka kanssa olet yhteydessä.",
+    "previousResult": "Edellinen tulos",
+    "cancel": "Peruuta",
+    "badges": {
+      "depression": "Masennus",
+      "anxiety": "Ahdistus",
+      "wellbeing": "Hyvinvointi",
+      "dass21": "Masennus · Ahdistus · Stressi",
+      "core10": "Psykologinen kuormitus",
+      "ors": "Istunnon tulos",
+      "srs": "Terapeuttinen yhteistyösuhde"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Alan standardina pidetty masennusseulonta",
+      "gad7": "Generalized Anxiety Disorder-7. Validoitu ahdistuksen vakavuuden mittari",
+      "who5": "WHO:n hyvinvointi-indeksi. Positiivinen psykologinen hyvinvointi",
+      "dass21": "DASS-21. Kolme validoitua osa-asteikkoa yhdessä kattavassa arvioinnissa",
+      "core10": "CORE-10. BACP:n mukainen kuormitusmittari, laajasti käytössä Yhdistyneen kuningaskunnan terapiassa",
+      "ors": "ORS. Nopea 4-osainen tulosmittari jokaisen istunnon alkuun",
+      "srs": "SRS. Nopea 4-osainen yhteistyösuhteen mittari jokaisen istunnon loppuun"
+    }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Patient Health Questionnaire-9",
+      "description": "Validoitu seulontatyökalu masennuksen vakavuuden arvioimiseen"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Generalized Anxiety Disorder-7",
+      "description": "Validoitu seulontatyökalu ahdistuksen vakavuuden arvioimiseen"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO:n hyvinvointi-indeksi",
+      "description": "Validoitu positiivisen psykologisen hyvinvoinnin mittari"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depression Anxiety Stress Scales (21 osiota)",
+      "description": "Mittaa masennusta, ahdistusta ja stressiä kolmen validoidun osa-asteikon avulla"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Clinical Outcomes in Routine Evaluation (10 osiota)",
+      "description": "BACP:n mukainen yleisen psykologisen kuormituksen mittari, laajasti käytössä Yhdistyneen kuningaskunnan terapiassa"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Outcome Rating Scale",
+      "description": "Lyhyt 4-osainen visuaalinen analogimittari asiakkaan toimintakyvystä. suunniteltu jokaisen istunnon alkuun"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Session Rating Scale",
+      "description": "Lyhyt 4-osainen visuaalinen analogimittari terapeuttisesta yhteistyösuhteesta. suunniteltu jokaisen istunnon loppuun"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Vähäistä mielenkiintoa tai mielihyvää asioiden tekemiseen",
+      "2": "Alakuloisuutta, masentuneisuutta tai toivottomuutta",
+      "3": "Vaikeuksia nukahtaa tai pysyä unessa, tai liiallista nukkumista",
+      "4": "Väsymystä tai vähäistä energiaa",
+      "5": "Heikkoa ruokahalua tai ylensyöntiä",
+      "6": "Huonoa oloa itsestäsi. tai tunnetta siitä, että olet epäonnistunut tai tuottanut pettymyksen itsellesi tai perheellesi",
+      "7": "Keskittymisvaikeuksia, esimerkiksi lehden lukemisessa tai television katsomisessa",
+      "8": "Liikkumista tai puhumista niin hitaasti, että muut olisivat voineet huomata sen. Tai päinvastoin. niin levottomuutta tai hermostuneisuutta, että olet liikkunut huomattavasti tavallista enemmän",
+      "9": "Ajatuksia siitä, että olisit parempi kuolleena, tai ajatuksia vahingoittaa itseäsi jollain tavalla"
+    },
+    "gad7": {
+      "1": "Hermostuneisuutta, ahdistuneisuutta tai kireyttä",
+      "2": "Kyvyttömyyttä lopettaa tai hallita huolestumista",
+      "3": "Liiallista huolestumista eri asioista",
+      "4": "Vaikeuksia rentoutua",
+      "5": "Niin suurta levottomuutta, että paikoillaan istuminen on vaikeaa",
+      "6": "Herkkää ärsyyntymistä tai hermostumista",
+      "7": "Pelokkuutta, ikään kuin jotain kauheaa saattaisi tapahtua"
+    },
+    "who5": {
+      "1": "Olen tuntenut oloni iloiseksi ja hyväntuuliseksi",
+      "2": "Olen tuntenut oloni rauhalliseksi ja rentoutuneeksi",
+      "3": "Olen tuntenut oloni aktiiviseksi ja voimakkaaksi",
+      "4": "Olen herännyt tuntien oloni virkeäksi ja levänneeksi",
+      "5": "Arkipäiväni on ollut täynnä asioita, jotka kiinnostavat minua"
+    },
+    "dass21": {
+      "1": "Minun oli vaikea rauhoittua",
+      "2": "Huomasin suuni olevan kuiva",
+      "3": "En tuntunut pystyvän kokemaan minkäänlaista myönteistä tunnetta",
+      "4": "Koin hengitysvaikeuksia (esim. liian nopeaa hengitystä, hengenahdistusta ilman fyysistä rasitusta)",
+      "5": "Minun oli vaikeaa saada itseni liikkeelle tekemään asioita",
+      "6": "Reagoin tilanteisiin yliampuvasti",
+      "7": "Koin vapinaa (esim. käsissä)",
+      "8": "Tunsin käyttäväni paljon hermostunutta energiaa",
+      "9": "Olin huolissani tilanteista, joissa saattaisin saada paniikkikohtauksen ja tehdä itsestäni naurunalaisen",
+      "10": "Tunsin, että minulla ei ollut mitään odotettavaa",
+      "11": "Huomasin kiihtyväni helposti",
+      "12": "Minun oli vaikea rentoutua",
+      "13": "Tunsin oloni alakuloiseksi ja surulliseksi",
+      "14": "En sietänyt mitään, joka esti minua jatkamasta tekemääni",
+      "15": "Tunsin olevani lähellä paniikkia",
+      "16": "En kyennyt innostumaan mistään",
+      "17": "Tunsin, että en ole ihmisenä kovin arvokas",
+      "18": "Huomasin olevani herkästi ärtyvä",
+      "19": "Olin tietoinen sydämeni toiminnasta ilman fyysistä rasitusta (esim. tunne sydämen tiheälyönnistä tai lyönnin väliin jäämisestä)",
+      "20": "Pelkäsin ilman hyvää syytä",
+      "21": "Tunsin, että elämä on merkityksetöntä"
+    },
+    "core10": {
+      "1": "Olen tuntenut oloni itseni suhteen ihan hyväksi",
+      "2": "En ole kyennyt pysäyttämään surullisia tunteita",
+      "3": "Fyysiset kivut ja vaivat ovat vaivanneet minua",
+      "4": "Olen tuntenut pelkoa tai täynnä kauhua",
+      "5": "Olen kyennyt selviytymään, kun asiat ovat menneet pieleen",
+      "6": "Ei-toivotut ajatukset, tunteet tai muistot ovat vaivanneet minua",
+      "7": "Olen tuntenut, ettei kukaan halua minua",
+      "8": "Minulla on ollut ajatuksia vahingoittaa itseäni",
+      "9": "Olen tuntenut halua huutaa tai itkeä",
+      "10": "Olen tuntenut, että asiat ovat toivottomia"
+    },
+    "ors": {
+      "1": "Yksilöllisesti. Henkilökohtainen hyvinvointi",
+      "2": "Ihmissuhteissa. Kuinka hyvin asiat sujuvat läheisissä ihmissuhteissa",
+      "3": "Sosiaalisesti. Tyytyväisyys työhön, kouluun, ystävyyssuhteisiin",
+      "4": "Yleisesti. Yleinen hyvinvoinnin tunne"
+    },
+    "srs": {
+      "1": "Yhteistyösuhde. Tunsin tulleeni kuulluksi, ymmärretyksi ja kunnioitetuksi",
+      "2": "Tavoitteet ja aiheet. Käsittelimme ja puhuimme siitä, mitä halusin",
+      "3": "Lähestymistapa tai menetelmä. Terapeutin lähestymistapa sopii minulle hyvin",
+      "4": "Yleisesti. Kaiken kaikkiaan tämänpäiväinen istunto sopi minulle"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "En koskaan",
+      "someOfTime": "Jonkin aikaa",
+      "lessThanHalf": "Alle puolet ajasta",
+      "moreThanHalf": "Yli puolet ajasta",
+      "mostOfTime": "Suurimman osan ajasta",
+      "allOfTime": "Koko ajan"
+    },
+    "dass21": {
+      "didNotApply": "Ei pätenyt minuun lainkaan",
+      "someDegree": "Pätenyt minuun jossain määrin, tai jonkin aikaa",
+      "considerableDegree": "Pätenyt minuun huomattavassa määrin, tai suuren osan aikaa",
+      "veryMuch": "Pätenyt minuun erittäin paljon, tai suurimman osan aikaa"
+    },
+    "core10": {
+      "notAtAll": "Ei lainkaan",
+      "onlyOccasionally": "Vain satunnaisesti",
+      "sometimes": "Joskus",
+      "often": "Usein",
+      "mostOrAll": "Suurimman osan tai koko ajan"
+    },
+    "vasMin": "Ei lainkaan",
+    "vasMax": "Erittäin paljon"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Hyvä",
+      "mild": "Keskitasoinen",
+      "moderate": "Matala",
+      "moderately_severe": "Matala",
+      "severe": "Erittäin matala"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Arviointi suoritettu",
+    "assessmentCompletedDescription": "{{name}}-pisteesi on {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Hyvinvointisi on hyvällä tasolla! Jatka myönteisiä tapojasi ja itsestä huolehtimista.",
+    "who5ModerateA": "Harkitse lisää toimintaa, joka tuo sinulle iloa ja täyttymystä.",
+    "who5ModerateB": "Keskity unen laatuun ja sosiaalisten suhteiden ylläpitämiseen.",
+    "who5LowA": "Havaittu matala hyvinvointi. Harkitse PHQ-9-masennusseulonnan tekemistä.",
+    "who5LowB": "Keskustelu mielenterveysalan ammattilaisen kanssa voi olla hyödyllistä.",
+    "dass21DepressionElevated": "Masennuksen osa-asteikko on {{severity}}. Harkitse keskustelemista terapeuttisi tai ammattilaisen kanssa.",
+    "dass21AnxietyElevated": "Ahdistuksen osa-asteikko on {{severity}}. Hengitys- ja maadoitustyökalut voivat auttaa oireiden hallinnassa.",
+    "dass21StressElevated": "Stressin osa-asteikko on {{severity}}. Kokeile energia-auditointia ja rajojen rakentamisen työkaluja.",
+    "dass21AllNormal": "Kaikki kolme osa-asteikkoa ovat normaalilla tasolla. Jatka seurantaa ajan myötä.",
+    "core10Healthy": "Kuormituksesi on terveellä tasolla. Jatka itsestä huolehtimista ja nykyistä tukeasi.",
+    "core10Moderate": "Havaittu kohtalainen kuormitus. Terapeuttiset työkalut ja säännölliset tilannekatsaukset voivat auttaa.",
+    "core10SevereA": "Pisteesi viittaavat merkittävään kuormitukseen. Suosittelemme vahvasti keskustelemista terapeutin kanssa.",
+    "crisisLineNotice": "Jos sinulla on ajatuksia itsesi vahingoittamisesta, ota välittömästi yhteyttä kriisilinjaan.",
+    "phqGadMinimal": "Oireesi ovat minimaaliset. Jatka nykyisiä itsestä huolehtimisen tapojasi.",
+    "phqGadMildA": "Harkitse päivittäisen tietoisen läsnäolon tai rentoutumistekniikoiden harjoittelua.",
+    "phqGadMildB": "Säännöllinen liikunta ja hyvä unihygienia voivat auttaa oireiden hallinnassa.",
+    "phqGadModerateA": "Harkitse keskustelemista mielenterveysalan ammattilaisen kanssa.",
+    "phqGadModerateB": "Jatka terapeuttisten polkujen ja vertaistukipiirien käyttöä.",
+    "phqGadSevereA": "Suosittelemme vahvasti mielenterveysalan ammattilaisen konsultointia."
+  }
+}
