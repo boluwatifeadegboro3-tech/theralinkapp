@@ -1,0 +1,27 @@
+import common from '../locales/ig/common.json';
+import landing from '../locales/ig/landing.json';
+import auth from '../locales/ig/auth.json';
+import dashboard from '../locales/ig/dashboard.json';
+import settings from '../locales/ig/settings.json';
+import tracks from '../locales/ig/tracks.json';
+import circles from '../locales/ig/circles.json';
+import skills from '../locales/ig/skills.json';
+import help from '../locales/ig/help.json';
+import therapist from '../locales/ig/therapist.json';
+import admin from '../locales/ig/admin.json';
+import moderator from '../locales/ig/moderator.json';
+import enterprise from '../locales/ig/enterprise.json';
+import subscription from '../locales/ig/subscription.json';
+import achievements from '../locales/ig/achievements.json';
+import assessments from '../locales/ig/assessments.json';
+import emergency from '../locales/ig/emergency.json';
+import tools from '../locales/ig/tools.json';
+import support from '../locales/ig/support.json';
+import moments from '../locales/ig/moments.json';
+import layout from '../locales/ig/layout.json';
+import communication from '../locales/ig/communication.json';
+import findSupport from '../locales/ig/findSupport.json';
+import lifeExperiences from '../locales/ig/lifeExperiences.json';
+import legal from '../locales/ig/legal.json';
+
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };
