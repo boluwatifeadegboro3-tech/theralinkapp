@@ -1,0 +1,56 @@
+{
+  "title": "Utmärkelser",
+  "subtitle": "Följ dina framsteg och tjäna märken",
+  "unlocked": "Upplåst!",
+  "locked": "Låst",
+  "unlockedAt": "Upplåst {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Utmärkelse upplåst!",
+    "congratulations": "Grattis!",
+    "youEarned": "Du har tjänat",
+    "badge": "märket",
+    "continue": "Fortsätt",
+    "awesome": "Toppen!"
+  },
+  "categories": {
+    "checkins": "Incheckningar",
+    "tracks": "Spår",
+    "circles": "Cirklar",
+    "skills": "Övningar",
+    "streaks": "Serier",
+    "special": "Special"
+  },
+  "badges": {
+    "first_checkin": "Första incheckningen",
+    "checkin_streak_7": "Veckokrigare",
+    "checkin_streak_30": "Månadsmästare",
+    "morning_checkin": "Morgontidig",
+    "evening_checkin": "Nattuggla",
+    "first_track": "Spårstartare",
+    "track_complete": "Spåravslutare",
+    "all_tracks": "Spårmästare",
+    "first_circle": "Cirkelmedlem",
+    "skill_master": "Övningsmästare",
+    "first_skill": "Första övningen"
+  },
+  "descriptions": {
+    "first_checkin": "Slutför din första dagliga incheckning",
+    "checkin_streak_7": "Checka in 7 dagar i rad",
+    "checkin_streak_30": "Checka in 30 dagar i rad",
+    "morning_checkin": "Checka in före 9:00",
+    "evening_checkin": "Checka in efter 20:00",
+    "first_track": "Starta ditt första guidade spår",
+    "track_complete": "Slutför ett guidat spår",
+    "all_tracks": "Slutför alla guidade spår",
+    "first_circle": "Gå med i din första kamratcirkel",
+    "skill_master": "Öva på 10 olika övningar",
+    "first_skill": "Öva din första övning"
+  },
+  "list": {
+    "loading": "Läser in utmärkelser...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Inga utmärkelser upplåsta än.",
+    "keepGoing": "Fortsätt så för att tjäna ditt första märke!"
+  }
+}
