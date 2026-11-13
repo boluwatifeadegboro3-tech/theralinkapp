@@ -1,0 +1,120 @@
+{
+  "description": "Din personlige verktøykasse med {{count}} terapeutiske ferdigheter. Hver ferdighet er en praktisk øvelse du kan bruke når som helst for å håndtere stress, regulere følelser og bygge motstandskraft. Trykk på en ferdighet for å lære mer og begynne å øve.",
+  "header": {
+    "title": "Ferdighetsbiblioteket ditt",
+    "backToDashboard": "Oversikt"
+  },
+  "search": {
+    "placeholder": "Søk etter ferdighetsnavn, kategori, eller det du trenger hjelp med...",
+    "noResults": "Vi fant ingen ferdigheter som matcher søket ditt. Prøv et annet søkeord eller bla gjennom kategoriene over.",
+    "clearSearch": "Fjern søk"
+  },
+  "list": {
+    "allSkills": "Alle ferdigheter",
+    "favorites": "Favoritter",
+    "practiced": "Nylig øvd",
+    "recommended": "Anbefalt"
+  },
+  "card": {
+    "practice": "Begynn å øve",
+    "duration": "{{minutes}} min",
+    "practiced": "Du har øvd på dette {{count}} ganger",
+    "lastPracticed": "Sist øvd {{date}}",
+    "confidence": "Trygghet: {{level}}/5"
+  },
+  "practice": {
+    "start": "Start øvelse",
+    "pause": "Pause",
+    "resume": "Fortsett",
+    "complete": "Fullfør",
+    "skip": "Hopp over",
+    "instructions": "Trinn-for-trinn-instruksjoner",
+    "listenAloud": "Hør høyt",
+    "stopAudio": "Stopp lyd",
+    "beginPractice": "Jeg er klar. Begynn øvelsen",
+    "quickReference": "Trinn-for-trinn-guide (følg med)",
+    "donePracticing": "Jeg er ferdig. Avslutt øvelsen",
+    "niceWork": "Bra jobbet med å fullføre øvelsen!",
+    "practicedFor": "Du brukte {{time}} på denne ferdigheten. hvert øyeblikk bidrar til å bygge motstandskraft.",
+    "confidenceQuestion": "På en skala fra 1 til 5, hvor trygg føler du deg på å bruke denne ferdigheten på egen hånd neste gang?",
+    "reflectionsQuestion": "Ta et øyeblikk til å reflektere. hva la du merke til under denne øvelsen?",
+    "reflectionsPlaceholder": "For eksempel: Hvordan følte kroppen din det? Dukket det opp noen tanker? Var noe overraskende eller utfordrende?",
+    "logPractice": "Lagre og registrer denne øvelsen",
+    "introHint": "Les gjennom instruksjonene under, og trykk begynn når du er klar. Det er ingen hast. gå i ditt eget tempo.",
+    "timerHint": "Tidtakeren er bare for å følge med. ta så lang tid du trenger. Pause når som helst.",
+    "hearAgain": "Hør instruksjonene igjen",
+    "doItAgain": "Gjør det igjen"
+  },
+  "confidence": {
+    "title": "Hvor trygg føler du deg?",
+    "notConfident": "Ikke trygg",
+    "somewhat": "Litt",
+    "confident": "Trygg",
+    "veryConfident": "Veldig trygg"
+  },
+  "streak": {
+    "title": "Øvingsrekke",
+    "days": "{{count}} dager",
+    "day": "dagers rekke",
+    "keepGoing": "Du er i gang. hold rekken gående!",
+    "startStreak": "Øv på en ferdighet i dag for å starte rekken din!"
+  },
+  "categories": {
+    "breathing": "Åndedrett",
+    "grounding": "Jording",
+    "mindfulness": "Oppmerksomt nærvær",
+    "relaxation": "Avslapning",
+    "cognitive": "Kognitiv",
+    "emotional": "Følelsesregulering",
+    "behavioral": "Atferd",
+    "social": "Sosial",
+    "all": "Alle kategorier",
+    "description": "Filtrer ferdigheter etter kategori for å finne det som fungerer best for dine nåværende behov"
+  },
+  "difficulty": {
+    "beginner": "Nybegynner",
+    "intermediate": "Middels",
+    "advanced": "Avansert"
+  },
+  "daily": {
+    "title": "Dagens foreslåtte ferdighet",
+    "basedOn": "Basert på dine nylige innsjekkinger",
+    "tryThis": "Prøv dette"
+  },
+  "skillsPanel": {
+    "description": "Ferdigheter du øver på mer enn én gang. Hver av dem blir lettere hver gang du går tilbake til den, og øvingen din lagres i historikken din.",
+    "searchPlaceholder": "Søk ferdigheter",
+    "searchAriaLabel": "Søk ferdigheter",
+    "categories": {
+      "all": "Alle",
+      "breathing": "Åndedrett",
+      "grounding": "Jording",
+      "cognitive": "Tenkning",
+      "behavioral": "Handling",
+      "emotional": "Følelser",
+      "social": "Mennesker"
+    },
+    "noMatch": "Ingen ferdighet matcher det ennå.",
+    "clearSearch": "Fjern søk"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Øving registrert!",
+    "practiceLoggedDescription": "Fortsett med den gode jobben.",
+    "logErrorTitle": "Feil",
+    "logErrorDescription": "Kunne ikke registrere øving. Vennligst prøv igjen."
+  },
+  "guidedSteps": {
+    "stepOf": "Trinn {{current}} av {{total}}",
+    "paceLabel": "Tempo",
+    "paceSlow": "Sakte",
+    "paceGentle": "Mildt",
+    "paceSteady": "Jevnt",
+    "previousStep": "Forrige trinn",
+    "pauseGuide": "Pause guiden",
+    "resumeGuide": "Fortsett guiden",
+    "replayStep": "Spill av dette trinnet igjen",
+    "turnVoiceOff": "Slå av stemme",
+    "turnVoiceOn": "Slå på stemme",
+    "nextStep": "Neste trinn"
+  }
+}
