@@ -1,0 +1,1117 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Tietosuojakäytäntö",
+    "pageDescription": "Lue, miten Theralink kerää, käyttää ja suojaa henkilötietojasi Yhdistyneen kuningaskunnan GDPR:n ja vuoden 2018 tietosuojalain mukaisesti.",
+    "backToHome": "Takaisin etusivulle",
+    "title": "Tietosuojakäytäntö",
+    "effectiveDate": "Voimaantulopäivä: {{date}}",
+    "lastUpdated": "Viimeksi päivitetty: {{date}}",
+    "introWelcome": "Tervetuloa Theralinkiin (\"me\", \"meidän\", \"meille\").",
+    "introNotMedical": "Theralink on itsesäätelyn ja tunnetuen alusta. <1>Se ei ole lääketieteellinen tai terapeuttinen palvelu.</1>",
+    "introExplains": "Tämä tietosuojakäytäntö selittää, miten keräämme, käytämme, säilytämme ja suojaamme henkilötietojasi <1>Yhdistyneen kuningaskunnan GDPR:n</1> ja <3>vuoden 2018 tietosuojalain</3> mukaisesti.",
+    "section1Title": "1. Keitä olemme",
+    "section1Intro": "Theralinkia ylläpitää:",
+    "section1Email": "Sähköposti: <1>info@theralinkapp.me</1>",
+    "section1Location": "Sijainti: Yhdistynyt kuningaskunta",
+    "section1Controller": "Olemme henkilötietojesi <1>rekisterinpitäjä</1>.",
+    "section2Title": "2. Mitä tietoja keräämme",
+    "section2Intro": "Voimme kerätä ja käsitellä seuraavia tietoja:",
+    "section2AccountTitle": "A. Tilitiedot",
+    "section2AccountName": "Nimi (jos annettu)",
+    "section2AccountEmail": "Sähköpostiosoite",
+    "section2AccountPassword": "Salasana (salattu)",
+    "section2ContentTitle": "B. Käyttäjän luoma sisältö",
+    "section2ContentReflections": "Pohdinnat",
+    "section2ContentRatings": "Tunnearviot",
+    "section2ContentJournals": "Päiväkirjat",
+    "section2ContentCheckIns": "Tilannekatsausten vastaukset",
+    "section2UsageTitle": "C. Käyttötiedot",
+    "section2UsageTimestamps": "Istuntojen aikaleimat",
+    "section2UsageFeature": "Ominaisuuksien käyttö",
+    "section2UsageDevice": "Laite-/selaintyyppi",
+    "section2UsageIp": "IP-osoite (turvallisuutta varten)",
+    "section2CommunicationTitle": "D. Viestintätiedot",
+    "section2CommunicationSupport": "Tukeen lähetetyt viestit",
+    "section3Title": "3. Miten käytämme tietojasi",
+    "section3Intro": "Käytämme tietojasi:",
+    "section3Provide": "Theralink-alustan tarjoamiseen ja ylläpitoon",
+    "section3Enable": "Tunteiden säätelytyökalujen mahdollistamiseen",
+    "section3Improve": "Käyttäjäkokemuksen parantamiseen",
+    "section3Monitor": "Suorituskyvyn ja turvallisuuden seurantaan",
+    "section3Respond": "Tukipyyntöihin vastaamiseen",
+    "section3Prevent": "Alustan väärinkäytön estämiseen",
+    "section3NoSell": "Emme myy tietojasi.",
+    "section4Title": "4. Käsittelyn oikeusperuste (Yhdistyneen kuningaskunnan GDPR)",
+    "section4Intro": "Käsittelemme tietojasi:",
+    "section4Consent": "<1>Suostumus</1> , Kun luot tilin ja käytät alustaa",
+    "section4LegitimateInterest": "<1>Oikeutettu etu</1> , Toiminnallisuuden parantamiseksi ja turvallisuuden varmistamiseksi",
+    "section4LegalObligation": "<1>Lakisääteinen velvoite</1> , Lain niin vaatiessa",
+    "section4Withdraw": "Voit peruuttaa suostumuksesi milloin tahansa poistamalla tilisi.",
+    "section5Title": "5. Tietojen säilytys ja turvallisuus",
+    "section5Intro": "Ryhdymme kohtuullisiin teknisiin ja organisatorisiin toimenpiteisiin suojataksemme tietojasi.",
+    "section5Encrypted": "Kaikki tiedot siirretään salattuja yhteyksiä käyttäen (HTTPS).",
+    "section5Stored": "Tiedot säilytetään turvallisissa, hallinnoiduissa infrastruktuuriympäristöissä.",
+    "section5Restricted": "Pääsy hallinnollisiin järjestelmiin on rajoitettu.",
+    "section5Safeguards": "Toteutamme suojatoimia luvattoman pääsyn estämiseksi.",
+    "section5NoSystem": "Vaikka toteutamme vahvoja turvatoimia, mikään järjestelmä ei ole 100 % turvallinen.",
+    "section6Title": "6. Tietojen säilytysaika",
+    "section6Intro": "Säilytämme tietojasi:",
+    "section6Active": "Niin kauan kuin tilisi pysyy aktiivisena",
+    "section6Deletion": "Kunnes pyydät poistamista",
+    "section6Legal": "Tai lakisääteisten velvoitteiden vaatiessa",
+    "section6Inactive": "Passiiviset tilit voidaan poistaa toimettomuusjakson jälkeen.",
+    "section7Title": "7. Oikeutesi (Yhdistyneen kuningaskunnan GDPR)",
+    "section7Intro": "Sinulla on oikeus:",
+    "section7Access": "Saada pääsy henkilötietoihisi",
+    "section7Correct": "Korjata virheelliset tiedot",
+    "section7Deletion": "Pyytää poistamista (oikeus tulla unohdetuksi)",
+    "section7Restrict": "Rajoittaa käsittelyä",
+    "section7Portability": "Pyytää tietojen siirrettävyyttä",
+    "section7Object": "Vastustaa käsittelyä",
+    "section7ExerciseContact": "Käyttääksesi oikeuksiasi, ota yhteyttä:",
+    "section7RespondWithin": "Vastaamme kuukauden kuluessa.",
+    "section8Title": "8. Tietojen jakaminen",
+    "section8NoSellRent": "Emme myy tai vuokraa tietojasi.",
+    "section8Intro": "Voimme jakaa tietoja vain:",
+    "section8Hosting": "Infrastruktuurin isännöintipalveluntarjoajien kanssa",
+    "section8Analytics": "Analytiikkapalveluntarjoajien kanssa (mikäli sovellettavissa)",
+    "section8Ai": "Tekoälyn käsittelypalveluntarjoajan kanssa (nykyisin Lovable AI Gateway), jota käytetään tilannekatsauskysymysten, pohdintojen ja Theran chat-vastausten luomiseen - tilannekatsaus- ja chat-sisältösi lähetetään tälle palveluntarjoajalle näiden vastausten tuottamiseksi, tietojenkäsittelysopimuksen mukaisesti, eikä sitä käytetä sen mallien kouluttamiseen",
+    "section8Legal": "Viranomaisten kanssa lain niin vaatiessa",
+    "section8ThirdParties": "Kaikkien kolmansien osapuolten on noudatettava tietoturvastandardeja.",
+    "section9Title": "9. Kansainväliset siirrot",
+    "section9Body": "Jos tietoja säilytetään Yhdistyneen kuningaskunnan ulkopuolella, varmistamme, että asianmukaiset suojatoimet, kuten vakiosopimuslausekkeet, ovat käytössä.",
+    "section10Title": "10. Lasten tietosuoja",
+    "section10Body": "Theralinkia ei ole tarkoitettu alle 18-vuotiaille käyttäjille. Emme tietoisesti kerää alaikäisten tietoja.",
+    "section11Title": "11. Lääketieteellinen vastuuvapauslauseke",
+    "section11NotMedical": "Theralink <1>ei ole lääketieteellinen palvelu</1>, eikä se tarjoa terapiaa, diagnoosia tai hoitoa.",
+    "section11Crisis": "Jos koet mielenterveyskriisin, ota yhteyttä hätäpalveluihin tai lisensoituun ammattilaiseen.",
+    "section12Title": "12. Muutokset tähän käytäntöön",
+    "section12Body": "Voimme päivittää tätä tietosuojakäytäntöä ajoittain. Muutokset julkaistaan tällä sivulla päivitetyllä voimaantulopäivällä.",
+    "section13Title": "13. Yhteystiedot",
+    "section13Intro": "Jos sinulla on kysymyksiä tästä käytännöstä tai tiedoistasi:",
+    "section13Email": "Sähköposti: <1>info@theralinkapp.me</1>",
+    "section13Location": "Sijainti: Yhdistynyt kuningaskunta"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Käyttöehdot",
+    "pageTitle": "Käyttöehdot",
+    "effectiveBadge": "Voimassa välittömästi",
+    "lastUpdatedLine": "Viimeksi päivitetty: <1>26. maaliskuuta 2026</1> · Näitä ehtoja noudatetaan käyttäessäsi Theralink Ltd:n ylläpitämää Theralinkia.",
+    "disclaimerBanner": "Theralink on tukityökalu, <1>EI</1> kriisipalvelu tai kliininen hoito. Jos olet välittömässä vaarassa, soita hätäpalveluihin nyt.",
+    "contentsLabel": "Sisällys",
+    "introParagraph": "Nämä käyttöehdot (\"ehdot\") määrittävät Theralink-alustan käyttöäsi. Luomalla tilin tai käyttämällä palvelujamme sitoudut noudattamaan näitä ehtoja. Lue ne huolellisesti.",
+    "contactHeading": "Kysymyksiä näistä ehdoista?",
+    "contactSubheading": "Lakitiimimme ja tietosuojatiimimme auttavat mielellään.",
+    "contactLegalLabel": "Lakiasiat:",
+    "contactDataLabel": "Tietopyynnöt:",
+    "contactGeneralLabel": "Yleiset:",
+    "footerPrivacyPolicy": "Tietosuojakäytäntö",
+    "footerCrisisResources": "Kriisiresurssit",
+    "footerBackToApp": "Takaisin sovellukseen",
+    "section1": {
+      "title": "1. Alustan laajuus",
+      "intro": "Theralink on digitaalinen hyvinvoinnin tukityökalu, joka on suunniteltu auttamaan yksilöitä tunteiden säätelyssä, pohdinnassa ja ohjatuissa itseapuharjoituksissa terapiaistuntojen välillä. Theralink EI ole terapiapalvelu, kliininen hoito, lääketieteellinen palvelu tai kriisi-interventioalusta.",
+      "para1": "Käyttämällä Theralinkia hyväksyt, että:",
+      "bullet1": "Alusta täydentää, mutta ei korvaa ammatillista terapiaa, neuvontaa tai psykiatrista hoitoa.",
+      "bullet2": "Theralink on tarkoitettu henkilöille, joilla on lieviä tai kohtalaisia tunteellisia tai psykologisia vaikeuksia.",
+      "bullet3": "Jos koet vakavia tai monimutkaisia mielenterveysongelmia, sinun tulisi hakea pätevää ammattilaistukea."
+    },
+    "section2": {
+      "title": "2. Kliininen vastuu ja kriisivastuuvapauslauseke",
+      "intro": "Theralink ei kanna kliinistä vastuuta mistään käyttäjästä. Alusta ei tarjoa diagnoosia, reseptejä tai kliinisiä arviointeja.",
+      "sub1Heading": "Mielenterveyden hätätilanteessa tai kriisitilanteessa:",
+      "sub1Bullet1": "Soita hätäpalveluihin (esim. 999 Yhdistyneessä kuningaskunnassa, 911 Yhdysvalloissa).",
+      "sub1Bullet2": "Ota yhteyttä kriisilinjaan, kuten Samaritans (116 123, Yhdistynyt kuningaskunta) tai paikalliseen vastaavaan.",
+      "sub1Bullet3": "Käy lähimmässä päivystyksessä.",
+      "sub2Heading": "Tärkeät rajoitukset:",
+      "sub2Bullet1": "Jos ilmaiset itsetuhoisia ajatuksia, itsensä vahingoittamista tai välitöntä riskiä itsellesi tai muille, Theralink ohjaa sinut kriisiresursseihin. Tämä on turvaominaisuus, ei kliininen interventio.",
+      "sub2Bullet2": "Theralink ei voi ottaa yhteyttä hätäpalveluihin puolestasi.",
+      "sub2Bullet3": "Alustan terapeutit ovat itsenäisiä ammattilaisia. Theralink ei työllistä terapeutteja, eikä se vastaa alustaa käyttävän terapeutin neuvoista, käyttäytymisestä tai ammatillisista päätöksistä."
+    },
+    "section3": {
+      "title": "3. Tietosuoja ja luottamuksellisuus",
+      "intro": "Yksityisyytesi ja luottamuksellisuutesi otetaan vakavasti. Mielenterveystietoja pidetään erityisryhmän tietoina Yhdistyneen kuningaskunnan GDPR:n mukaisesti.",
+      "sub1Heading": "Miten suojaamme tietojasi:",
+      "sub1Bullet1": "Kaikki tiedot on salattu levossa (AES-256) ja siirron aikana (TLS 1.3).",
+      "sub1Bullet2": "Tiukka rivitason tietoturva (RLS) varmistaa, että vain sinä ja yhdistetty terapeuttisi pääsette tietoihisi.",
+      "sub1Bullet3": "Emme myy, vuokraa tai jaa henkilötietojasi kolmansille osapuolille markkinointitarkoituksiin.",
+      "sub1Bullet4": "Tarkastuslokit kirjaavat kaiken arkaluonteisten tietojen käytön vastuullisuuden vuoksi.",
+      "sub2Heading": "Tietojen säilytys:",
+      "sub2Bullet1": "Voit pyytää tilisi ja tietojesi poistamista milloin tahansa profiiliasetuksista.",
+      "sub2Bullet2": "Joitakin anonymisoituja analyyttisiä tietoja voidaan säilyttää alustan kehittämistä varten.",
+      "sub2Bullet3": "Katso lisätietoja tietosuojakäytännöstämme osoitteessa theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Käyttäjän vastuut",
+      "intro": "Käyttämällä Theralinkia hyväksyt, että:",
+      "bullet1": "Käytät alustaa vain henkilökohtaiseen mielenterveystukeen, et laittomiin tarkoituksiin.",
+      "bullet2": "Annat tarkkoja tietoja käyttöönoton ja tilin perustamisen aikana.",
+      "bullet3": "Et jaa kirjautumistietojasi muille.",
+      "bullet4": "Et yritä päästä käsiksi muiden käyttäjien tietoihin.",
+      "bullet5": "Haet kiireellistä ammattilaistukea, jos turvallisuutesi on vaarassa.",
+      "bullet6": "Kohtelet muita yhteisön jäseniä kunnioittavasti vertaispiireissä.",
+      "bullet7": "Et käytä alustaa muiden häirintään, uhkailuun tai vahingoittamiseen.",
+      "para1": "Näiden ehtojen rikkominen voi johtaa tilin jäädyttämiseen tai lopettamiseen."
+    },
+    "section5": {
+      "title": "5. Mielenterveystietojen arkaluonteisuus",
+      "intro": "Ymmärrät ja hyväksyt, että:",
+      "bullet1": "Theralinkissa jakamasi tiedot (tilannekatsaukset, päiväkirjamerkinnät, chat-keskustelut, arvioinnit) ovat arkaluonteisia mielenterveystietoja.",
+      "bullet2": "Näitä tietoja käsitellään henkilökohtaisten tukitoimintojen tarjoamiseksi.",
+      "bullet3": "Yhdistetty terapeuttisi (jos sellainen on) voi käyttää tietoja, jotka jaat hänelle osana terapiasuhdettanne.",
+      "bullet4": "Tekoälyn tuottamat näkemykset eivät ole kliinisiä arvioita, eikä niihin pidä luottaa sellaisina.",
+      "bullet5": "Theralink käyttää tietosuojaa kunnioittavia tekoälymalleja. Keskustelujasi Theran (tekoälykumppanin) kanssa käytetään vain istunnon aikaisten vastausten tuottamiseen."
+    },
+    "section6": {
+      "title": "6. Vastuun rajoitus",
+      "intro": "Lain sallimissa rajoissa:",
+      "bullet1": "Theralink tarjoaa alustan \"sellaisena kuin se on\" ilman minkäänlaisia takuita.",
+      "bullet2": "Theralink ei vastaa mistään tunnevammasta, haitasta tai haitallisista seurauksista, jotka johtuvat alustan käytöstä.",
+      "bullet3": "Theralink ei vastaa alustan itsenäisten terapeuttien käyttäytymisestä tai neuvoista.",
+      "bullet4": "Theralinkin kokonaisvastuu sinulle minkä tahansa vaateen osalta ei ylitä palvelusta edeltävien 12 kuukauden aikana maksamaasi määrää.",
+      "para1": "Näitä rajoituksia ei sovelleta, jos sovellettava laki ne kieltää (esim. törkeän huolimattomuuden tai petoksen tapauksissa)."
+    },
+    "section7": {
+      "title": "7. Sovellettava laki",
+      "intro": "Näitä ehtoja säännellään Englannin ja Walesin lain mukaan. Kaikki näistä ehdoista johtuvat tai niihin liittyvät riidat kuuluvat Englannin ja Walesin tuomioistuinten yksinomaiseen toimivaltaan.",
+      "bullet1": "Jos jokin näiden ehtojen määräys todetaan täytäntöönpanokelvottomaksi, muut määräykset pysyvät täysin voimassa.",
+      "bullet2": "Jos emme toteuta jotakin näiden ehtojen mukaista oikeutta tai määräystä, sitä ei katsota luopumiseksi kyseisistä oikeuksista.",
+      "bullet3": "Nämä ehdot muodostavat täydellisen sopimuksen sinun ja Theralinkin välillä alustan käyttöäsi koskien."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Tietosuojaa koskeva vaikutustenarviointi",
+    "pageDescription": "Theralinkin DPIA. tietoinventaario, oikeusperuste, riskit ja lieventämistoimet mielenterveystukitietojen käsittelyyn Yhdistyneen kuningaskunnan GDPR:n mukaisesti.",
+    "backToTrust": "Takaisin luottamukseen ja turvallisuuteen",
+    "title": "Tietosuojaa koskeva vaikutustenarviointi",
+    "lastReviewed": "Viimeksi tarkastettu: {{date}}",
+    "intro": "Koska Theralink käsittelee mielenterveystukeen liittyviä tietoja, ylläpidämme tietosuojaa koskevaa vaikutustenarviointia Yhdistyneen kuningaskunnan GDPR:n 35 artiklan ja ICO:n ohjeistuksen mukaisesti. Tämä sivu on julkinen yhteenveto; täysi sisäinen asiakirja tarkastetaan vähintään vuosittain.",
+    "section1": {
+      "title": "1. Käsittelyn laajuus",
+      "body": "Theralink on jäsennelty itsesäätelyn ja istuntojen välisen tuen alusta, jota asiakkaat käyttävät terapeuttinsa rinnalla ja suostumuksella. Se ei ole lääketieteellinen palvelu. Kliininen vastuu pysyy lisensoidulla terapeutilla."
+    },
+    "section2": {
+      "title": "2. Tietoinventaario",
+      "headerCategory": "Tietoluokka",
+      "headerPurpose": "Tarkoitus",
+      "headerRetention": "Säilytys",
+      "row1Category": "Tili (sähköposti, lempinimi)",
+      "row1Purpose": "Todennus",
+      "row1Retention": "Tilin poistamiseen asti",
+      "row2Category": "Mieliala-/stressi-tilannekatsaukset",
+      "row2Purpose": "Itsesäätelyn seuranta",
+      "row2Retention": "Tilin poistamiseen asti",
+      "row3Category": "Pohdinnat, päiväkirjat",
+      "row3Purpose": "Käyttäjän omistama sisältö",
+      "row3Retention": "Tilin poistamiseen asti",
+      "row4Category": "Terapeutin ja asiakkaan viestit",
+      "row4Purpose": "Istuntojen välinen viestintä",
+      "row4Retention": "Kunnes jompikumpi osapuoli poistaa",
+      "row5Category": "Kliiniset arvioinnit (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Tulosten seuranta suostumuksella",
+      "row5Retention": "Tilin poistamiseen asti",
+      "row6Category": "Terapeutin käytön tarkastuslokit",
+      "row6Purpose": "Vastuullisuus",
+      "row6Retention": "24 kuukautta",
+      "row7Category": "Laskutus (vain terapeutit)",
+      "row7Purpose": "Tilauksen hallinta",
+      "row7Retention": "Verolainsäädännön vaatimusten mukaisesti"
+    },
+    "section3": {
+      "title": "3. Oikeusperuste",
+      "bullet1": "<1>Suostumus (6(1)(a) ja 9(2)(a) artikla):</1> Tilin luomiseen, mielenterveyteen liittyvään sisältöön ja tietojen jakamiseen terapeutin kanssa.",
+      "bullet2": "<1>Sopimus (6(1)(b) artikla):</1> Palvelun tarjoamiseksi, jonka käyttäjä rekisteröityi käyttämään.",
+      "bullet3": "<1>Oikeutettu etu (6(1)(f) artikla):</1> Alustan turvallisuus, väärinkäytön estäminen ja tarkastusloki.",
+      "bullet4": "<1>Lakisääteinen velvoite (6(1)(c) artikla):</1> Lakisääteisiin pyyntöihin ja tietoturvaloukkausilmoituksiin vastaaminen."
+    },
+    "section4": {
+      "title": "4. Riskirekisteri ja lieventämistoimet",
+      "likelihoodImpactLine": "Todennäköisyys: {{likelihood}} · Vaikutus: {{impact}}",
+      "risk1": {
+        "risk": "Luvaton pääsy asiakkaan tiliin tai sisältöön",
+        "likelihood": "Matala",
+        "impact": "Korkea",
+        "mitigation1": "Rivitason tietoturva jokaisessa käyttäjätietotaulussa",
+        "mitigation2": "Vuotaneiden salasanojen suojaus (HIBP) käytössä",
+        "mitigation3": "Kaksivaiheinen todennus saatavilla terapeuttitileille",
+        "mitigation4": "Ei anonyymejä rekisteröitymisiä; nimenomainen istuntotunnisteen vahvistus"
+      },
+      "risk2": {
+        "risk": "Terapeutti näkee väärän asiakkaan tietoja",
+        "likelihood": "Erittäin matala",
+        "impact": "Korkea",
+        "mitigation1": "Terapeutin pääsy välitetään `therapist_clients`-suhdetaulun kautta",
+        "mitigation2": "Palvelinpuolen `SECURITY DEFINER`-funktiot pakottavat pääsytarkistukset",
+        "mitigation3": "Joka arkaluonteinen luku kirjoittaa muuttumattomaan tarkastuslokiin"
+      },
+      "risk3": {
+        "risk": "Palveluntarjoajan tietoturvaloukkaus",
+        "likelihood": "Matala",
+        "impact": "Korkea",
+        "mitigation1": "Rajoitettu, tarkastettu alikäsittelijöiden luettelo vakiosopimuslausekkeilla tarvittaessa",
+        "mitigation2": "AES-256 levossa, TLS 1.3 siirron aikana",
+        "mitigation3": "Dokumentoitu häiriötilanteiden hallinta 72 tunnin ICO-ilmoituksella"
+      },
+      "risk4": {
+        "risk": "Arkaluonteisen sisällön tekoälykäsittely",
+        "likelihood": "Keskitaso",
+        "impact": "Keskitaso",
+        "mitigation1": "Ei koulutusta käyttäjätiedoilla",
+        "mitigation2": "Pyynnöt reititetään Lovable AI Gatewayn kautta vakiosopimuslausekkeiden alla",
+        "mitigation3": "Tekoälyominaisuudet ovat valinnaisia ja kuvattu selkeällä kielellä"
+      },
+      "risk5": {
+        "risk": "Alustan väärinkäyttö kriisitukena",
+        "likelihood": "Keskitaso",
+        "impact": "Korkea",
+        "mitigation1": "Pysyvä vastuuvapauslauseke siitä, että Theralink ei ole kriisipalvelu",
+        "mitigation2": "Avainsanojen tunnistus ohjaa käyttäjät paikallisiin hätäresursseihin osoitteessa /get-help",
+        "mitigation3": "Pakollinen turvallisuussuostumusportti käyttöönoton aikana"
+      }
+    },
+    "section5": {
+      "title": "5. Jäännösriski",
+      "body": "Yllä mainittujen lieventämistoimien jälkeen jäännösriski arvioidaan <1>matalaksi</1>. Suurin jäljellä oleva puute on riippumattoman tunkeutumistestausraportin puuttuminen; sen korjaaminen on turvallisuusetenemissuunnitelmassamme."
+    },
+    "section6": {
+      "title": "6. Tarkastus",
+      "body": "Tämä DPIA tarkastetaan vähintään vuosittain, ja aina kun käsittelyyn tehdään merkittävä muutos (esim. uusi alikäsittelijä, uusi tietoluokka, uusi ominaisuus, joka muuttaa oikeusperustetta)."
+    },
+    "section7": {
+      "title": "7. Yhteystiedot",
+      "contactLabel": "Tietosuojayhteyshenkilö:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Häiriötilanteiden hallintakäytäntö",
+    "pageDescription": "Miten Theralink havaitsee, vastaa ja ilmoittaa käyttäjille turvallisuus- tai tietoturvapoikkeamista, Yhdistyneen kuningaskunnan GDPR:n 72 tunnin ilmoitusvelvollisuuden mukaisesti.",
+    "backToTrust": "Takaisin luottamukseen ja turvallisuuteen",
+    "title": "Häiriötilanteiden hallintakäytäntö",
+    "lastReviewed": "Viimeksi tarkastettu: {{date}}",
+    "section1": {
+      "title": "1. Tarkoitus",
+      "body": "Tämä käytäntö kuvaa, miten Theralink havaitsee, hallitsee, tutkii ja ilmoittaa sidosryhmille turvallisuus- tai henkilötietopoikkeamista. Se on olemassa, jotta terapeutit ja asiakkaat tietävät tarkalleen, mitä odottaa, jos jokin menee pieleen."
+    },
+    "section2": {
+      "title": "2. Mikä lasketaan poikkeamaksi",
+      "bullet1": "Henkilötietojen luvaton pääsy, paljastuminen, muuttaminen tai menetys.",
+      "bullet2": "Todennusjärjestelmien tai terapeuttitilien vaarantuminen.",
+      "bullet3": "Palvelua häiritsevät katkokset, jotka kestävät yli 30 minuuttia.",
+      "bullet4": "Ohjelmistohaavoittuvuuden löytäminen, joka voisi johtaa mihin tahansa yllä mainittuun."
+    },
+    "section3": {
+      "title": "3. Havaitseminen",
+      "intro": "Poikkeamat havaitaan:",
+      "bullet1": "Automaattisen alustan valvonnan ja virheiden seurannan avulla.",
+      "bullet2": "Säännöllisten turvallisuusskannausten ja tietokantatarkistusten avulla.",
+      "bullet3": "Tarkastuslokin tarkistuksella arkaluonteisille toimille (terapeutin tietojen käyttö, tilin poisto, roolimuutokset).",
+      "bullet4": "Käyttäjien tai ulkoisten tutkijoiden ilmoituksilla osoitteeseen <1>info@theralinkapp.me</1> tai <2>vastuullisen ilmoittamisen sivullamme</2>."
+    },
+    "section4": {
+      "title": "4. Vastausaikataulu",
+      "bullet1": "<1>Tunnin kuluessa havaitsemisesta:</1> Lajittelemme ilmoituksen, luokittelemme vakavuuden ja aloitamme hallinnan.",
+      "bullet2": "<1>24 tunnin kuluessa:</1> Tunnistamme laajuuden, vaikutetut käyttäjät ja perimmäisen syyn.",
+      "bullet3": "<1>72 tunnin kuluessa siitä, kun olemme tulleet tietoisiksi täyttyvästä henkilötietojen tietoturvaloukkauksesta:</1> Ilmoitamme Yhdistyneen kuningaskunnan tietosuojavaltuutetun toimistolle (ICO), jos Yhdistyneen kuningaskunnan GDPR:n 33 artikla sitä vaatii.",
+      "bullet4": "<1>Viipymättä:</1> Ilmoitamme vaikutetuille käyttäjille suoraan (sähköpostitse ja sovelluksessa), jos poikkeama todennäköisesti aiheuttaa suuren riskin heidän oikeuksilleen ja vapauksilleen (34 artikla)."
+    },
+    "section5": {
+      "title": "5. Hallinta ja palautuminen",
+      "bullet1": "Peruutamme vaarantuneet tunnukset ja kierrätämme vaikutetut avaimet tai tunnisteet.",
+      "bullet2": "Korjaamme taustalla olevan haavoittuvuuden ja varmistamme sen uudelleentestauksella.",
+      "bullet3": "Palautamme palvelun puhtaista varmuuskopioista, jos tietojen eheys on kyseenalainen. Päivittäiset varmuuskopiot säilytetään aikapisteeseen palautuksella hallinnoidussa infrastruktuurissa.",
+      "bullet4": "Säilytämme todisteet jälkikäteistä tarkastelua varten."
+    },
+    "section6": {
+      "title": "6. Viestintä",
+      "body": "Käyttäjille suunnatut viestinnät kertovat selkeällä kielellä: mitä tapahtui, mitkä tiedot olivat osallisina, mitä olemme tehneet, mitä pyydämme käyttäjää tekemään, ja miten ottaa meihin yhteyttä kysymyksillä. Emme vähättele. Emme viivytä ilmoittamista maineen suojelemiseksi."
+    },
+    "section7": {
+      "title": "7. Jälkikäteinen tarkastelu",
+      "body": "14 päivän kuluessa ratkaisusta suoritamme syyttelemättömän tarkastelun ja päivitämme valvontaa, koodia, seurantaa tai tätä käytäntöä toistumisen estämiseksi. Tiivistetty yhteenveto lisätään sisäiseen poikkeamarekisteriimme."
+    },
+    "section8": {
+      "title": "8. Yhteystiedot",
+      "body": "Turvallisuus- tai tietosuojahuolet: <1>info@theralinkapp.me</1>. Vastuullisen ilmoittamisen tiedot <2>vastuullisen ilmoittamisen sivullamme</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Lataa PDF",
+    "title": "Suojelukäytäntö",
+    "effectiveDate": "Voimaantulopäivä: {{date}}",
+    "section1": {
+      "title": "1. Tarkoitus",
+      "body": "Tämä käytäntö esittää Theralinkin lähestymistavan vahingon vaarassa olevien käyttäjien suojeluun. Theralink on jäsennelty tukityökalu. <1>ei kriisipalvelu</1>. mutta otamme huolenpitovelvollisuutemme vakavasti."
+    },
+    "crisisResources": {
+      "title": "Kriisiresurssit maallesi",
+      "body": "Valitse maasi nähdäksesi sinulle sovellettavat kriisilinjat. Theralink ei koskaan kerää tarkkaa sijaintiasi; valinta on manuaalinen ja voit muuttaa sitä milloin tahansa."
+    },
+    "section2": {
+      "title": "2. Soveltamisala",
+      "body": "Tätä käytäntöä sovelletaan kaikkiin Theralink-alustan kanssa toimiviin käyttäjiin, terapeutteihin, valvojiin ja henkilöstöön."
+    },
+    "section3": {
+      "title": "3. Automaattinen kriisin havaitseminen",
+      "intro": "Theralink toteuttaa automaattista valvontaa kriisin merkkien havaitsemiseksi:",
+      "bullet1": "Itsensä vahingoittamiseen tai itsetuhoisiin ajatuksiin liittyvät avainsanat ja ilmaisut tilannekatsauksissa ja päiväkirjamerkinnöissä",
+      "bullet2": "Jatkuvasti matalat mielialapisteet (mieliala ≤ 2 vähintään 3 peräkkäisenä päivänä)",
+      "bullet3": "Eksplisiittiset kriisiin liittyvät tunnemerkinnät tilannekatsausten aikana",
+      "whenDetected": "Kun havaitaan, alusta välittömästi:",
+      "detectedBullet1": "Näyttää kriisiresurssit käyttäjän valitsemalle maalle (Theralink ei koskaan kerää tarkkaa sijaintia). Vahvistetut kansalliset linjat näytetään, kun meillä niitä on, ja linkki kansainväliseen auttavien puhelimien hakemistoon kaikkialla muualla",
+      "detectedBullet2": "Nostaa riskilipun, joka näkyy käyttäjän yhdistetylle terapeutille, jos hänellä on sellainen. Tämä on parhaan kykynsä mukainen kehote terapeutille tarkistaa asia, ei reaaliaikaista valvontaa, ja se voidaan nähdä tunteja tai päiviä myöhemmin",
+      "detectedBullet3": "Tarjoaa pääsyn hätätilanteen rauhoittumisen maadoitustyökaluihin"
+    },
+    "section4": {
+      "title": "4. Terapeutin vastuut",
+      "intro": "Theralinkia käyttävät terapeutit säilyttävät <1>täyden kliinisen vastuun</1> asiakkaistaan:",
+      "bullet1": "Tarkistavat riskiliput nopeasti, kun heille ilmoitetaan",
+      "bullet2": "Ylläpitävät omia suojelumenettelyjään heidän käytäntöpaikkaansa sovellettavan ammattijärjestön ja viranomaisen mukaisesti",
+      "bullet3": "Siirtävät huolenaiheet eteenpäin oman kliinisen hallintorakenteensa kautta",
+      "bullet4": "Kirjaavat suojelutoimet omiin ammatillisiin tietueisiinsa"
+    },
+    "section5": {
+      "title": "5. Valvojan vastuut",
+      "intro": "Vertaispiirien valvojien täytyy:",
+      "bullet1": "Suorittaa suojelutietoisuuskoulutus ennen valvontaa",
+      "bullet2": "Puuttua tilanteeseen, jos osallistuja ilmaisee vahingon riskin istunnon aikana",
+      "bullet3": "Ohjata osallistujat kriisiresursseihin ja raportoida poikkeamat valvontalokin kautta",
+      "bullet4": "Ei koskaan yrittää tarjota terapiaa tai kliinisiä neuvoja piireissä"
+    },
+    "section6": {
+      "title": "6. Alustan rajoitukset",
+      "intro": "Theralink <1>ei ole kriisipalvelu</1>. Alusta:",
+      "bullet1": "Ei valvo käyttäjän sisältöä reaaliajassa. Riskiliput tarkistaa terapeutti seuraavan kerran töissä, ei välittömästi",
+      "bullet2": "Ei korvaa ammatillista kliinistä harkintaa",
+      "bullet3": "Ei voi tehdä hätäpalveluiden lähetteitä käyttäjien puolesta",
+      "bullet4": "Luottaa automaattiseen havaitsemiseen, joka ei välttämättä kata kaikkia tilanteita"
+    },
+    "section7": {
+      "title": "7. Tiedot ja luottamuksellisuus",
+      "intro": "Suojeluhuolet käsitellään tiukan luottamuksellisuuden alaisena. Tietoja jaetaan vain:",
+      "bullet1": "Käyttäjän yhdistetyn terapeutin kanssa",
+      "bullet2": "Hätäpalveluiden kanssa, jos on välitön hengenvaara (lain vaatiessa)",
+      "bullet3": "Lakisääteisten tai viranomaisvelvoitteiden vaatiessa"
+    },
+    "section8": {
+      "title": "8. Lapset ja nuoret",
+      "body": "Theralinkia ei ole tarkoitettu alle 18-vuotiaille käyttäjille. Jos tulemme tietoisiksi siitä, että käyttäjä on alle 18-vuotias, hänen tilinsä jäädytetään ja käyttäjän maassa sovellettavan suojelulainsäädännön mukaiset asianmukaiset toimenpiteet tehdään."
+    },
+    "section9": {
+      "title": "9. Yhdistynyt kuningaskunta",
+      "body": "Tämä osio koskee Yhdistyneen kuningaskunnan käyttäjiä ja terapeutteja. Kaikkialla muualla sovelletaan yllä olevia yleisiä osioita, ja omat kansalliset palvelusi, viranomaisesi ja lainsäädäntösi astuvat niiden tilalle.",
+      "bullet1": "Hätäpalvelut: 999. NHS:n ei-kiireellinen lääketieteellinen apu: 111.",
+      "bullet2": "Samaritans: soita 116 123, maksuton, 24 tuntia vuorokaudessa, jokainen päivä.",
+      "bullet3": "Shout: lähetä tekstiviesti SHOUT numeroon 85258 maksutonta, 24 tuntia saatavilla olevaa tekstitukea varten.",
+      "bullet4": "Yhdistyneen kuningaskunnan terapeuttien odotetaan noudattavan ammattijärjestönsä, kuten BACP:n, UKCP:n tai BPS:n, suojeluvaatimuksia.",
+      "bullet5": "Yhdistyneen kuningaskunnan suojelulainsäädäntöä, mukaan lukien Children Act 1989 ja 2004 sekä Care Act 2014, sovelletaan Yhdistyneen kuningaskunnan käyttäjiä koskeviin huolenaiheisiin.",
+      "bullet6": "Tietosuojaa koskevat huolenaiheet Yhdistyneessä kuningaskunnassa voidaan osoittaa tietosuojavaltuutetun toimistolle (ICO).",
+      "outsideUk": "Jos olet Yhdistyneen kuningaskunnan ulkopuolella, käytä yllä olevaa maavalitsinta nähdäksesi sinulle sovellettavat kriisilinjat."
+    },
+    "section10": {
+      "title": "10. Tarkastus",
+      "body": "Tätä käytäntöä tarkastetaan vuosittain ja päivitetään tarvittaessa heijastamaan muutoksia lainsäädännössä, alustan ominaisuuksissa tai asiaankuuluvien viranomaisten ja ammattijärjestöjen parhaiden käytäntöjen ohjeistuksessa."
+    },
+    "section11": {
+      "title": "11. Yhteystiedot",
+      "email": "Sähköposti: <1>info@theralinkapp.me</1>",
+      "location": "Sijainti: Yhdistynyt kuningaskunta"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Suojelukäytäntö",
+      "effectiveDateLine": "Voimaantulopäivä: {{date}}",
+      "section1Title": "1. Tarkoitus",
+      "section1Body": "Tämä käytäntö esittää Theralinkin lähestymistavan vahingon vaarassa olevien käyttäjien suojeluun. Theralink on jäsennelty tukityökalu. ei kriisipalvelu. mutta otamme huolenpitovelvollisuutemme vakavasti.",
+      "section2Title": "2. Soveltamisala",
+      "section2Body": "Tätä käytäntöä sovelletaan kaikkiin Theralink-alustan kanssa toimiviin käyttäjiin, terapeutteihin, valvojiin ja henkilöstöön.",
+      "section3Title": "3. Automaattinen kriisin havaitseminen",
+      "section3Intro": "Theralink toteuttaa automaattista valvontaa kriisin merkkien havaitsemiseksi:",
+      "section3Bullet1": "• Itsensä vahingoittamiseen tai itsetuhoisiin ajatuksiin liittyvät avainsanat ja ilmaisut tilannekatsauksissa ja päiväkirjamerkinnöissä",
+      "section3Bullet2": "• Jatkuvasti matalat mielialapisteet (mieliala ≤ 2 vähintään 3 peräkkäisenä päivänä)",
+      "section3Bullet3": "• Eksplisiittiset kriisiin liittyvät tunnemerkinnät tilannekatsausten aikana",
+      "section3WhenDetected": "Kun havaitaan, alusta välittömästi:",
+      "section3DetectedBullet1": "• Näyttää kriisiresurssit käyttäjän valitsemalle maalle, tai kansainvälisen auttavien puhelimien hakemiston",
+      "section3DetectedBullet2": "• Nostaa riskilipun, joka näkyy yhdistetylle terapeutille (parhaan kykynsä mukaan, ei reaaliaikainen valvonta)",
+      "section3DetectedBullet3": "• Tarjoaa pääsyn hätätilanteen rauhoittumisen maadoitustyökaluihin",
+      "section4Title": "4. Terapeutin vastuut",
+      "section4Intro": "Theralinkia käyttävät terapeutit säilyttävät täyden kliinisen vastuun asiakkaistaan. Erityisesti:",
+      "section4Bullet1": "• Tarkistavat riskiliput nopeasti, kun heille ilmoitetaan",
+      "section4Bullet2": "• Ylläpitävät omia suojelumenettelyjään heidän käytäntöpaikkaansa sovellettavan ammattijärjestön ja viranomaisen mukaisesti",
+      "section4Bullet3": "• Siirtävät huolenaiheet eteenpäin oman kliinisen hallintorakenteensa kautta",
+      "section4Bullet4": "• Kirjaavat suojelutoimet omiin ammatillisiin tietueisiinsa",
+      "section5Title": "5. Valvojan vastuut",
+      "section5Intro": "Vertaispiirien valvojien täytyy:",
+      "section5Bullet1": "• Suorittaa suojelutietoisuuskoulutus ennen valvontaa",
+      "section5Bullet2": "• Puuttua tilanteeseen, jos osallistuja ilmaisee vahingon riskin istunnon aikana",
+      "section5Bullet3": "• Ohjata osallistujat kriisiresursseihin ja raportoida poikkeamat valvontalokin kautta",
+      "section5Bullet4": "• Ei koskaan yrittää tarjota terapiaa tai kliinisiä neuvoja piireissä",
+      "section6Title": "6. Alustan rajoitukset",
+      "section6Intro": "Theralink ei ole kriisipalvelu. Alusta:",
+      "section6Bullet1": "• Ei voi takuuta reaaliaikaista valvontaa kaikesta käyttäjän sisällöstä",
+      "section6Bullet2": "• Ei korvaa ammatillista kliinistä harkintaa",
+      "section6Bullet3": "• Ei voi tehdä hätäpalveluiden lähetteitä käyttäjien puolesta",
+      "section6Bullet4": "• Luottaa automaattiseen havaitsemiseen, joka ei välttämättä kata kaikkia tilanteita",
+      "section7Title": "7. Tiedot ja luottamuksellisuus",
+      "section7Intro": "Suojeluhuolet käsitellään tiukan luottamuksellisuuden alaisena. Tietoja jaetaan vain:",
+      "section7Bullet1": "• Käyttäjän yhdistetyn terapeutin kanssa",
+      "section7Bullet2": "• Hätäpalveluiden kanssa, jos on välitön hengenvaara (lain vaatiessa)",
+      "section7Bullet3": "• Lakisääteisten tai viranomaisvelvoitteiden vaatiessa",
+      "section8Title": "8. Lapset ja nuoret",
+      "section8Body": "Theralinkia ei ole tarkoitettu alle 18-vuotiaille käyttäjille. Jos tulemme tietoisiksi siitä, että käyttäjä on alle 18-vuotias, hänen tilinsä jäädytetään ja käyttäjän maassa sovellettavan suojelulainsäädännön mukaiset asianmukaiset toimenpiteet tehdään.",
+      "section9Title": "9. Yhdistynyt kuningaskunta",
+      "section9Intro": "Tämä osio koskee Yhdistyneen kuningaskunnan käyttäjiä ja terapeutteja. Kaikkialla muualla sovelletaan yllä olevia yleisiä osioita, ja omat kansalliset palvelusi, viranomaisesi ja lainsäädäntösi astuvat niiden tilalle.",
+      "section9Bullet1": "• Hätäpalvelut: 999. NHS:n ei-kiireellinen lääketieteellinen apu: 111.",
+      "section9Bullet2": "• Samaritans: soita 116 123, maksuton, 24 tuntia vuorokaudessa, jokainen päivä.",
+      "section9Bullet3": "• Shout: lähetä tekstiviesti SHOUT numeroon 85258 maksutonta, 24 tuntia saatavilla olevaa tekstitukea varten.",
+      "section9Bullet4": "• Yhdistyneen kuningaskunnan terapeuttien odotetaan noudattavan ammattijärjestönsä, kuten BACP:n, UKCP:n tai BPS:n, suojeluvaatimuksia.",
+      "section9Bullet5": "• Yhdistyneen kuningaskunnan suojelulainsäädäntöä, mukaan lukien Children Act 1989 ja 2004 sekä Care Act 2014, sovelletaan Yhdistyneen kuningaskunnan käyttäjiä koskeviin huolenaiheisiin.",
+      "section9Bullet6": "• Tietosuojaa koskevat huolenaiheet Yhdistyneessä kuningaskunnassa voidaan osoittaa tietosuojavaltuutetun toimistolle (ICO).",
+      "section10Title": "10. Tarkastus",
+      "section10Body": "Tätä käytäntöä tarkastetaan vuosittain ja päivitetään tarvittaessa heijastamaan muutoksia lainsäädännössä, alustan ominaisuuksissa tai asiaankuuluvien viranomaisten ja ammattijärjestöjen parhaiden käytäntöjen ohjeistuksessa.",
+      "section11Title": "11. Yhteystiedot",
+      "section11Line1": "Suojeluun liittyvät huolet: info@theralinkapp.me",
+      "section11Line2": "Sijainti: Yhdistynyt kuningaskunta",
+      "footerLine": "Theralink. Suojelukäytäntö. Sivu {{page}}/{{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Vastuullinen ilmoittaminen",
+    "pageDescription": "Miten ilmoittaa tietoturvahaavoittuvuudesta Theralinkissa, mitä odottaa, ja turvallisen testauksen säännöt.",
+    "backToTrust": "Takaisin luottamukseen ja turvallisuuteen",
+    "title": "Vastuullinen ilmoittaminen",
+    "lastReviewed": "Viimeksi tarkastettu: {{date}}",
+    "section1": {
+      "title": "Miten ilmoittaa",
+      "body": "Lähetä sähköpostia osoitteeseen <1>info@theralinkapp.me</1> ja kerro löytämästäsi tietoturvahaavoittuvuudesta. Sisällytä vaikutettu URL-osoite tai päätepiste, toistovaiheet ja vaikutus, jonka uskot sillä olevan. Kuvakaappaukset tai lyhyt tallenne auttavat."
+    },
+    "section2": {
+      "title": "Mitä odottaa",
+      "bullet1": "Vahvistamme vastaanottaneemme joka ilmoituksen 72 tunnin kuluessa.",
+      "bullet2": "Tutkimme asian vilpittömässä mielessä ja pidämme sinut ajan tasalla, kun työskentelemme korjauksen parissa.",
+      "bullet3": "Annamme sinulle julkisesti kiitoksen, jos haluat, kun ongelma on ratkaistu."
+    },
+    "section3": {
+      "title": "Testauksen säännöt",
+      "body": "Theralink säilyttää arkaluonteisia mielenterveystietoja, joten ole hyvä ja älä suorita testejä, jotka voisivat heikentää palvelua todellisille käyttäjille. Tämä tarkoittaa: ei automaattista todennettujen päätepisteiden skannausta, ei palvelunestotestausta, ei henkilöstön tai terapeuttien sosiaalista manipulointia, ja ei pääsyä toisen henkilön tietoihin, niiden muokkaamista tai säilyttämistä. Käytä omaa testitiliäsi aina kun mahdollista."
+    },
+    "section4": {
+      "title": "Koneluettava käytäntö",
+      "body": "Samat yhteystiedot julkaistaan koneluettavassa tietoturvatiedostossamme osoitteessa <1>/.well-known/security.txt</1>. Koko häiriötilanteiden hallintaprosessimme on <2>häiriötilanteiden hallintakäytännössä</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Lataa PDF",
+    "title": "Hyväksyttävän käytön periaatteet",
+    "effectiveDate": "Voimaantulopäivä: {{date}}",
+    "section1": {
+      "title": "1. Tarkoitus",
+      "body": "Tämä hyväksyttävän käytön periaatteet (\"AUP\") määrittää säännöt ja odotukset kaikille Theralink-alustan käyttäjille. Se on olemassa ylläpitämään turvallista, tukevaa ja ammatillista ympäristöä kaikille."
+    },
+    "section2": {
+      "title": "2. Soveltamisala",
+      "body": "Tätä käytäntöä sovelletaan kaikkiin käyttäjiin, mukaan lukien yksityishenkilöt, terapeutit, valvojat ja organisaation ylläpitäjät."
+    },
+    "section3": {
+      "title": "3. Hyväksyttävä käyttö",
+      "intro": "Voit käyttää Theralinkia:",
+      "bullet1": "Täyttääksesi tilannekatsauksia, pohdintoja ja päiväkirjamerkintöjä henkilökohtaista tunteiden säätelyä varten",
+      "bullet2": "Osallistuaksesi vertaistukipiireihin kunnioittavasti",
+      "bullet3": "Käyttääksesi ohjattuja polkuja ja taitokirjaston resursseja itsensä kehittämiseen",
+      "bullet4": "Viestitelläksesi terapeuttisi kanssa alustan kautta",
+      "bullet5": "Hallitaksesi terapiakäytäntöäsi (terapeutit)"
+    },
+    "section4": {
+      "title": "4. Kielletty käyttäytyminen",
+      "intro": "Et saa:",
+      "bullet1": "Käyttää alustaa muiden käyttäjien häirintään, kiusaamiseen, uhkailuun tai pelotteluun",
+      "bullet2": "Jakaa toisen käyttäjän henkilötietoja ilman suostumusta",
+      "bullet3": "Julkaista sisältöä, joka edistää itsensä vahingoittamista, väkivaltaa tai laittomia toimia",
+      "bullet4": "Esittää virheellisesti henkilöllisyyttäsi tai ammatillisia pätevyyksiäsi",
+      "bullet5": "Käyttää alustaa kaupalliseen tyrkyttämiseen, joka ei liity terapeuttisiin palveluihin",
+      "bullet6": "Yrittää päästä käsiksi muiden käyttäjien tietoihin tai kiertää turvatoimia",
+      "bullet7": "Käyttää automaattisia skriptejä, botteja tai kaavinohjelmia alustalla",
+      "bullet8": "Latata haitallisia tiedostoja tai koodia",
+      "bullet9": "Käyttää tekoälyominaisuuksia haitallisen, harhaanjohtavan tai kliinisesti vaarallisen sisällön tuottamiseen"
+    },
+    "section5": {
+      "title": "5. Vertaispiirin käyttäytyminen",
+      "intro": "Vertaistukipiireissä sovelletaan lisäsääntöjä:",
+      "bullet1": "Kunnioita luottamuksellisuutta. älä jaa sitä, mitä muut paljastavat piirin ulkopuolella",
+      "bullet2": "Älä tarjoa kliinisiä neuvoja, jos et ole pätevä ammattilainen",
+      "bullet3": "Noudata valvojan ohjeita",
+      "bullet4": "Käytä \"minä\"-lausahduksia ja vältä konfrontoivaa kieltä"
+    },
+    "section6": {
+      "title": "6. Sisältöstandardit",
+      "intro": "Kaiken luomasi sisällön ei saa sisältää:",
+      "bullet1": "Vihapuhetta tai syrjivää sisältöä",
+      "bullet2": "Eksplisiittistä seksuaalista sisältöä",
+      "bullet3": "Sisältöä, joka rikkoo immateriaalioikeuksia",
+      "bullet4": "Roskapostia tai toistuvaa häiritsevää sisältöä"
+    },
+    "section7": {
+      "title": "7. Täytäntöönpano",
+      "intro": "Tämän käytännön rikkominen voi johtaa:",
+      "bullet1": "Virallinen varoitus",
+      "bullet2": "Tilin ominaisuuksien tilapäinen jäädyttäminen",
+      "bullet3": "Poistaminen vertaistukipiireistä",
+      "bullet4": "Tilin pysyvä lopettaminen",
+      "bullet5": "Ilmoittaminen asiaankuuluville viranomaisille lain niin vaatiessa",
+      "closing": "Theralink käyttää <1>kolmen varoituksen järjestelmää</1> ei-kriittisiin rikkomuksiin. Vakavat rikkomukset (esim. väkivallan uhkailu, pätevyyspetos) voivat johtaa välittömään lopettamiseen."
+    },
+    "section8": {
+      "title": "8. Rikkomuksista ilmoittaminen",
+      "body": "Jos todistat rikkomuksen, ilmoita siitä osoitteeseen <1>info@theralinkapp.me</1> tai sovelluksen sisäisen valvontailmoitusjärjestelmän kautta. Kaikki ilmoitukset tarkistetaan luottamuksellisesti."
+    },
+    "section9": {
+      "title": "9. Muutokset tähän käytäntöön",
+      "body": "Voimme päivittää tätä AUP:ta ajoittain. Merkittävät muutokset ilmoitetaan alustan kautta. Jatkuva käyttö merkitsee päivitetyn käytännön hyväksymistä."
+    },
+    "section10": {
+      "title": "10. Yhteystiedot",
+      "email": "Sähköposti: <1>info@theralinkapp.me</1>",
+      "location": "Sijainti: Yhdistynyt kuningaskunta"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Hyväksyttävän käytön periaatteet",
+      "effectiveDateLine": "Voimaantulopäivä: {{date}}",
+      "section1Title": "1. Tarkoitus",
+      "section1Body": "Tämä hyväksyttävän käytön periaatteet (\"AUP\") määrittää säännöt ja odotukset kaikille Theralink-alustan käyttäjille. Se on olemassa ylläpitämään turvallista, tukevaa ja ammatillista ympäristöä kaikille.",
+      "section2Title": "2. Soveltamisala",
+      "section2Body": "Tätä käytäntöä sovelletaan kaikkiin käyttäjiin, mukaan lukien yksityishenkilöt, terapeutit, valvojat ja organisaation ylläpitäjät.",
+      "section3Title": "3. Hyväksyttävä käyttö",
+      "section3Intro": "Voit käyttää Theralinkia:",
+      "section3Bullet1": "• Täyttääksesi tilannekatsauksia, pohdintoja ja päiväkirjamerkintöjä henkilökohtaista tunteiden säätelyä varten",
+      "section3Bullet2": "• Osallistuaksesi vertaistukipiireihin kunnioittavasti",
+      "section3Bullet3": "• Käyttääksesi ohjattuja polkuja ja taitokirjaston resursseja itsensä kehittämiseen",
+      "section3Bullet4": "• Viestitelläksesi terapeuttisi kanssa alustan kautta",
+      "section3Bullet5": "• Hallitaksesi terapiakäytäntöäsi (terapeutit)",
+      "section4Title": "4. Kielletty käyttäytyminen",
+      "section4Intro": "Et saa:",
+      "section4Bullet1": "• Käyttää alustaa muiden käyttäjien häirintään, kiusaamiseen, uhkailuun tai pelotteluun",
+      "section4Bullet2": "• Jakaa toisen käyttäjän henkilötietoja ilman suostumusta",
+      "section4Bullet3": "• Julkaista sisältöä, joka edistää itsensä vahingoittamista, väkivaltaa tai laittomia toimia",
+      "section4Bullet4": "• Esittää virheellisesti henkilöllisyyttäsi tai ammatillisia pätevyyksiäsi",
+      "section4Bullet5": "• Käyttää alustaa kaupalliseen tyrkyttämiseen, joka ei liity terapeuttisiin palveluihin",
+      "section4Bullet6": "• Yrittää päästä käsiksi muiden käyttäjien tietoihin tai kiertää turvatoimia",
+      "section4Bullet7": "• Käyttää automaattisia skriptejä, botteja tai kaavinohjelmia alustalla",
+      "section4Bullet8": "• Latata haitallisia tiedostoja tai koodia",
+      "section4Bullet9": "• Käyttää tekoälyominaisuuksia haitallisen, harhaanjohtavan tai kliinisesti vaarallisen sisällön tuottamiseen",
+      "section5Title": "5. Vertaispiirin käyttäytyminen",
+      "section5Intro": "Vertaistukipiireissä sovelletaan lisäsääntöjä:",
+      "section5Bullet1": "• Kunnioita luottamuksellisuutta. älä jaa sitä, mitä muut paljastavat piirin ulkopuolella",
+      "section5Bullet2": "• Älä tarjoa kliinisiä neuvoja, jos et ole pätevä ammattilainen",
+      "section5Bullet3": "• Noudata valvojan ohjeita",
+      "section5Bullet4": "• Käytä \"minä\"-lausahduksia ja vältä konfrontoivaa kieltä",
+      "section6Title": "6. Sisältöstandardit",
+      "section6Intro": "Kaiken luomasi sisällön (päiväkirjamerkinnät, pohdinnat, piiriviestit) ei saa sisältää:",
+      "section6Bullet1": "• Vihapuhetta tai syrjivää sisältöä",
+      "section6Bullet2": "• Eksplisiittistä seksuaalista sisältöä",
+      "section6Bullet3": "• Sisältöä, joka rikkoo immateriaalioikeuksia",
+      "section6Bullet4": "• Roskapostia tai toistuvaa häiritsevää sisältöä",
+      "section7Title": "7. Täytäntöönpano",
+      "section7Intro": "Tämän käytännön rikkominen voi johtaa:",
+      "section7Bullet1": "• Virallinen varoitus",
+      "section7Bullet2": "• Tilin ominaisuuksien tilapäinen jäädyttäminen",
+      "section7Bullet3": "• Poistaminen vertaistukipiireistä",
+      "section7Bullet4": "• Tilin pysyvä lopettaminen",
+      "section7Bullet5": "• Ilmoittaminen asiaankuuluville viranomaisille lain niin vaatiessa",
+      "section7Closing": "Theralink käyttää kolmen varoituksen järjestelmää ei-kriittisiin rikkomuksiin. Vakavat rikkomukset (esim. väkivallan uhkailu, pätevyyspetos) voivat johtaa välittömään lopettamiseen.",
+      "section8Title": "8. Rikkomuksista ilmoittaminen",
+      "section8Body": "Jos todistat tämän käytännön rikkomuksen, ilmoita siitä osoitteeseen info@theralinkapp.me tai sovelluksen sisäisen valvontailmoitusjärjestelmän kautta. Kaikki ilmoitukset tarkistetaan luottamuksellisesti.",
+      "section9Title": "9. Muutokset tähän käytäntöön",
+      "section9Body": "Voimme päivittää tätä AUP:ta ajoittain. Merkittävät muutokset ilmoitetaan alustan kautta. Jatkuva käyttö merkitsee päivitetyn käytännön hyväksymistä.",
+      "section10Title": "10. Yhteystiedot",
+      "section10Line1": "Sähköposti: info@theralinkapp.me",
+      "section10Line2": "Sijainti: Yhdistynyt kuningaskunta",
+      "footerLine": "Theralink. Hyväksyttävän käytön periaatteet. Sivu {{page}}/{{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Lataa PDF",
+    "title": "Tietojenkäsittelysopimus",
+    "effectiveDate": "Voimaantulopäivä: {{date}}",
+    "section1": {
+      "title": "1. Osapuolet",
+      "intro": "Tämä tietojenkäsittelysopimus (\"DPA\") tehdään seuraavien osapuolten välillä:",
+      "bullet1": "<1>Terapeutti</1> (\"rekisterinpitäjä\"). rekisteröity ammattilainen, joka käyttää Theralinkia asiakassuhteiden hallintaan.",
+      "bullet2": "<1>Theralink</1> (\"henkilötietojen käsittelijä\"). Yhdistyneestä kuningaskunnasta toimiva alusta, joka käsittelee henkilötietoja rekisterinpitäjän puolesta."
+    },
+    "section2": {
+      "title": "2. Määritelmät",
+      "body": "\"Henkilötiedot\", \"käsittely\", \"rekisteröity\", \"alikäsittelijä\" ja \"valvontaviranomainen\" tarkoittavat samaa kuin <1>Yhdistyneen kuningaskunnan GDPR:ssä</1> ja <3>vuoden 2018 tietosuojalaissa</3>."
+    },
+    "section3": {
+      "title": "3. Laajuus ja tarkoitus",
+      "body1": "Theralink käsittelee henkilötietoja vain terapeuttiportaalin tarjoamiseksi, mukaan lukien: asiakassuhteiden hallinta, istuntomuistiinpanot, ajanvaraus, tulosten seuranta ja tekoälyavusteinen istuntojen valmistelu.",
+      "body2": "<1>Rekisteröidyt:</1> Terapeutin asiakkaat, jotka ovat rekisteröityneet Theralink-alustalle.",
+      "body3": "<1>Tietoluokat:</1> Nimi, sähköposti, mieliala-tilannekatsaustiedot, päiväkirjamerkinnät, istuntomuistiinpanot, arviointipisteet ja terapeutin ja asiakkaan välinen viestintä."
+    },
+    "section4": {
+      "title": "4. Käsittelijän velvoitteet",
+      "intro": "Theralinkin on:",
+      "bullet1": "Käsiteltävä henkilötietoja vain rekisterinpitäjän dokumentoitujen ohjeiden mukaisesti.",
+      "bullet2": "Varmistettava, että henkilötietoja käsittelemään valtuutetut henkilöt ovat sidottuja luottamuksellisuusvelvoitteisiin.",
+      "bullet3Intro": "Toteutettava asianmukaiset tekniset ja organisatoriset toimenpiteet Yhdistyneen kuningaskunnan GDPR:n 32 artiklan mukaisesti:",
+      "bullet3Sub1": "AES-256-salaus levossa ja TLS 1.3 siirron aikana",
+      "bullet3Sub2": "Rivitason tietoturva, joka varmistaa tietojen eristämisen terapeuttien ja asiakkaiden välillä",
+      "bullet3Sub3": "Säännölliset turvallisuusarvioinnit ja käytön tarkastukset",
+      "bullet4": "Ei saa käyttää toista käsittelijää ilman etukäteistä kirjallista lupaa.",
+      "bullet5": "Avustettava rekisterinpitäjää vastaamaan rekisteröidyn pyyntöihin (pääsy, oikaisu, poistaminen, siirrettävyys).",
+      "bullet6": "Poistettava tai palautettava kaikki henkilötiedot sopimuksen päättyessä, ellei lainsäädäntö vaadi säilyttämistä.",
+      "bullet7": "Asetettava saataville kaikki tiedot, jotka ovat tarpeen vaatimustenmukaisuuden osoittamiseksi ja tarkastusten mahdollistamiseksi."
+    },
+    "section5": {
+      "title": "5. Alikäsittelijät",
+      "intro": "Theralink käyttää seuraavia alikäsittelijöiden luokkia:",
+      "bullet1": "Pilvi-isännöintiinfrastruktuuri (tietojen tallennus ja laskenta)",
+      "bullet2": "Todennuspalvelut (henkilöllisyyden vahvistus)",
+      "bullet3": "Tekoälymallien tarjoajat (istunnon valmistelu. palveluntarjoaja ei säilytä tietoja)",
+      "notice": "Rekisterinpitäjälle ilmoitetaan kaikista alikäsittelijöiden muutoksista <1>30 päivän ilmoitusajalla</1>."
+    },
+    "section6": {
+      "title": "6. Tietoturvaloukkauksista ilmoittaminen",
+      "intro": "Theralinkin on ilmoitettava rekisterinpitäjälle <1>viipymättä</1> (ja 72 tunnin kuluessa) tultuaan tietoiseksi henkilötietojen tietoturvaloukkauksesta, antaen:",
+      "bullet1": "Loukkauksen luonne, mukaan lukien luokat ja vaikutettujen rekisteröityjen arvioitu määrä",
+      "bullet2": "Tietosuojayhteyshenkilön yhteystiedot",
+      "bullet3": "Loukkauksen todennäköiset seuraukset",
+      "bullet4": "Toteutetut tai ehdotetut toimenpiteet loukkauksen käsittelemiseksi"
+    },
+    "section7": {
+      "title": "7. Kansainväliset siirrot",
+      "body": "Kun henkilötietoja siirretään Yhdistyneen kuningaskunnan ulkopuolelle, Theralink varmistaa riittävät suojatoimet, mukaan lukien Yhdistyneen kuningaskunnan kansainväliset tiedonsiirtosopimukset tai vakiosopimuslausekkeet tarpeen mukaan."
+    },
+    "section8": {
+      "title": "8. Tietojen säilytys",
+      "body": "Henkilötietoja säilytetään terapeutin aktiivisen tilin keston ajan. Tilin sulkemisen tai asiakkaan yhteyden katkaisun jälkeen tiedot poistetaan <1>90 päivän</1> kuluessa, ellei lakisääteisiä säilytysvelvoitteita sovelleta."
+    },
+    "section9": {
+      "title": "9. Sovellettava laki",
+      "body": "Tätä DPA:ta säännellään Englannin ja Walesin lain mukaan. Kaikki riidat kuuluvat Englannin ja Walesin tuomioistuinten yksinomaiseen toimivaltaan."
+    },
+    "section10": {
+      "title": "10. Yhteystiedot",
+      "email": "Sähköposti: <1>info@theralinkapp.me</1>",
+      "location": "Sijainti: Yhdistynyt kuningaskunta"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Tietojenkäsittelysopimus. LUOTTAMUKSELLINEN",
+      "effectiveDateLine": "Voimaantulopäivä: {{date}}",
+      "section1Title": "1. Osapuolet",
+      "section1Intro": "Tämä tietojenkäsittelysopimus (\"DPA\") tehdään seuraavien osapuolten välillä:",
+      "section1Bullet1": "• Terapeutti (\"rekisterinpitäjä\"). rekisteröity ammattilainen, joka käyttää Theralinkia asiakassuhteiden hallintaan.",
+      "section1Bullet2": "• Theralink (\"henkilötietojen käsittelijä\"). Yhdistyneestä kuningaskunnasta toimiva alusta, joka käsittelee henkilötietoja rekisterinpitäjän puolesta.",
+      "section2Title": "2. Määritelmät",
+      "section2Body": "\"Henkilötiedot\", \"käsittely\", \"rekisteröity\", \"alikäsittelijä\" ja \"valvontaviranomainen\" tarkoittavat samaa kuin Yhdistyneen kuningaskunnan GDPR:ssä ja vuoden 2018 tietosuojalaissa.",
+      "section3Title": "3. Laajuus ja tarkoitus",
+      "section3Body1": "Theralink käsittelee henkilötietoja vain terapeuttiportaalin tarjoamiseksi, mukaan lukien: asiakassuhteiden hallinta, istuntomuistiinpanot, ajanvaraus, tulosten seuranta ja tekoälyavusteinen istuntojen valmistelu.",
+      "section3Body2": "Rekisteröityihin kuuluvat: terapeutin asiakkaat, jotka ovat rekisteröityneet Theralink-alustalle.",
+      "section3Body3": "Käsitellyt tietoluokat: nimi, sähköposti, mieliala-tilannekatsaustiedot, päiväkirjamerkinnät, istuntomuistiinpanot, arviointipisteet ja terapeutin ja asiakkaan välinen viestintä.",
+      "section4Title": "4. Käsittelijän velvoitteet",
+      "section4Intro": "Theralinkin on:",
+      "section4A": "a) Käsiteltävä henkilötietoja vain rekisterinpitäjän dokumentoitujen ohjeiden mukaisesti, mukaan lukien siirrot kolmansiin maihin.",
+      "section4B": "b) Varmistettava, että henkilötietoja käsittelemään valtuutetut henkilöt ovat sidottuja luottamuksellisuusvelvoitteisiin.",
+      "section4C": "c) Toteutettava asianmukaiset tekniset ja organisatoriset toimenpiteet Yhdistyneen kuningaskunnan GDPR:n 32 artiklan mukaisesti, mukaan lukien:",
+      "section4CBullet1": "   • AES-256-salaus levossa ja TLS 1.3 siirron aikana",
+      "section4CBullet2": "   • Rivitason tietoturva, joka varmistaa tietojen eristämisen terapeuttien ja asiakkaiden välillä",
+      "section4CBullet3": "   • Säännölliset turvallisuusarvioinnit ja käytön tarkastukset",
+      "section4D": "d) Ei saa käyttää toista käsittelijää ilman rekisterinpitäjän etukäteistä kirjallista lupaa.",
+      "section4E": "e) Avustettava rekisterinpitäjää vastaamaan rekisteröidyn pyyntöihin (pääsy, oikaisu, poistaminen, siirrettävyys).",
+      "section4F": "f) Poistettava tai palautettava kaikki henkilötiedot sopimuksen päättyessä, ellei lainsäädäntö vaadi säilyttämistä.",
+      "section4G": "g) Asetettava saataville kaikki tiedot, jotka ovat tarpeen vaatimustenmukaisuuden osoittamiseksi ja tarkastusten mahdollistamiseksi.",
+      "section5Title": "5. Alikäsittelijät",
+      "section5Intro": "Theralink käyttää seuraavia alikäsittelijöiden luokkia:",
+      "section5Bullet1": "• Pilvi-isännöintiinfrastruktuuri (tietojen tallennus ja laskenta)",
+      "section5Bullet2": "• Todennuspalvelut (henkilöllisyyden vahvistus)",
+      "section5Bullet3": "• Tekoälymallien tarjoajat (istunnon valmistelu. palveluntarjoaja ei säilytä tietoja)",
+      "section5Notice": "Rekisterinpitäjälle ilmoitetaan kaikista alikäsittelijöiden muutoksista 30 päivän ilmoitusajalla.",
+      "section6Title": "6. Tietoturvaloukkauksista ilmoittaminen",
+      "section6Intro": "Theralinkin on ilmoitettava rekisterinpitäjälle viipymättä (ja joka tapauksessa 72 tunnin kuluessa) tultuaan tietoiseksi henkilötietojen tietoturvaloukkauksesta, antaen:",
+      "section6Bullet1": "• Loukkauksen luonne, mukaan lukien luokat ja vaikutettujen rekisteröityjen arvioitu määrä",
+      "section6Bullet2": "• Tietosuojayhteyshenkilön nimi ja yhteystiedot",
+      "section6Bullet3": "• Loukkauksen todennäköiset seuraukset",
+      "section6Bullet4": "• Toteutetut tai ehdotetut toimenpiteet loukkauksen käsittelemiseksi",
+      "section7Title": "7. Kansainväliset siirrot",
+      "section7Body": "Kun henkilötietoja siirretään Yhdistyneen kuningaskunnan ulkopuolelle, Theralink varmistaa riittävät suojatoimet, mukaan lukien Yhdistyneen kuningaskunnan kansainväliset tiedonsiirtosopimukset tai vakiosopimuslausekkeet tarpeen mukaan.",
+      "section8Title": "8. Tietojen säilytys",
+      "section8Body": "Henkilötietoja säilytetään terapeutin aktiivisen tilin keston ajan. Tilin sulkemisen tai asiakkaan yhteyden katkaisun jälkeen tiedot poistetaan 90 päivän kuluessa, ellei lakisääteisiä säilytysvelvoitteita sovelleta.",
+      "section9Title": "9. Sovellettava laki",
+      "section9Body": "Tätä DPA:ta säännellään Englannin ja Walesin lain mukaan. Kaikki riidat kuuluvat Englannin ja Walesin tuomioistuinten yksinomaiseen toimivaltaan.",
+      "section10Title": "10. Yhteystiedot",
+      "section10Line1": "Tietosuojaa koskevat pyynnöt: info@theralinkapp.me",
+      "section10Line2": "Sijainti: Yhdistynyt kuningaskunta",
+      "footerLine": "Theralink. Tietojenkäsittelysopimus. Sivu {{page}}/{{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Lataa PDF",
+    "title": "Terapeuttisopimus",
+    "effectiveDate": "Voimaantulopäivä: {{date}}",
+    "section1": {
+      "title": "1. Johdanto",
+      "body": "Tämä terapeuttisopimus (\"sopimus\") sääntelee Theralinkin ja alustaa asiakassuhteiden hallintaan ja terapeuttisen tuen tarjoamiseen käyttävien terapeuttien (\"sinä\", \"terapeutti\") välistä suhdetta."
+    },
+    "section2": {
+      "title": "2. Kelpoisuus ja pätevyydet",
+      "intro": "Rekisteröityessäsi terapeutiksi Theralinkiin vahvistat, että:",
+      "bullet1": "Sinulla on tunnustettu pätevyys neuvonnassa, psykoterapiassa tai kliinisessä psykologiassa",
+      "bullet2": "Olet asiaankuuluvan ammattijärjestön jäsen (esim. BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Ylläpidät ammatillista vastuuvakuutusta",
+      "bullet4": "Noudatat ammattijärjestösi eettistä viitekehystä",
+      "bullet5": "Sinulla on laillinen oikeus harjoittaa ammattiasi lainkäyttöalueellasi",
+      "closing": "Theralink pidättää oikeuden pyytää todisteita pätevyyksistä ja jäädyttää tilejä vahvistuksen ajaksi."
+    },
+    "section3": {
+      "title": "3. Ammatillinen käyttäytyminen",
+      "intro": "Sitoudut:",
+      "bullet1": "Ylläpitämään asianmukaisia ammatillisia rajoja asiakkaiden kanssa kaikkina aikoina",
+      "bullet2": "Tarjoamaan palveluja osaamisalueesi rajoissa",
+      "bullet3": "Vastaamaan riskilippuihin ja suojeluhuoliin nopeasti",
+      "bullet4": "Ylläpitämään luottamuksellisuutta ammattisäännöstösi ja Yhdistyneen kuningaskunnan GDPR:n mukaisesti",
+      "bullet5": "Ei käyttämään Theralinkia asiakkaiden hankkimiseen alustan ulkopuolisiin palveluihin näiden ehtojen vastaisesti",
+      "bullet6": "Noudattamaan Theralinkin suojelukäytäntöä ja hyväksyttävän käytön periaatteita"
+    },
+    "section4": {
+      "title": "4. Tietovastuut",
+      "intro": "Asiakastietosi rekisterinpitäjänä (tietojenkäsittelysopimuksen mukaisesti):",
+      "bullet1": "Olet vastuussa asianmukaisen suostumuksen hankkimisesta asiakkailta",
+      "bullet2": "Sinun täytyy ylläpitää omia tietueitasi ammattijärjestösi vaatimusten mukaisesti",
+      "bullet3": "Et saa viedä tai säilyttää asiakastietoja suojaamattomissa paikoissa",
+      "bullet4": "Sinun täytyy ilmoittaa Theralinkille, jos tulet tietoiseksi asiakkaitasi koskevasta tietoturvaloukkauksesta"
+    },
+    "section5": {
+      "title": "5. Kliininen vastuu",
+      "intro": "Theralink on käytännönhallinta- ja asiakastukityökalu. <1>Kliininen vastuu asiakkaan hoidosta on kokonaan sinulla.</1> Theralink ei:",
+      "bullet1": "Tarjoa kliinistä ohjausta",
+      "bullet2": "Tee kliinisiä päätöksiä puolestasi",
+      "bullet3": "Takaa tekoälyn tuottaman istunnon valmistelusisällön tarkkuutta",
+      "bullet4": "Vastaa kliinisistä tuloksista"
+    },
+    "section6": {
+      "title": "6. Tekoälyavusteiset ominaisuudet",
+      "intro": "Theralink tarjoaa tekoälyavusteista istunnon valmistelua ja näkemyksiä. Hyväksyt, että:",
+      "bullet1": "Tekoälyn tuotokset ovat vain ehdotuksia ja niitä on tarkasteltava ammatillisella harkinnalla",
+      "bullet2": "Tekoälyn tuottama sisältö ei ole kliinistä neuvoa",
+      "bullet3": "Olet vastuussa kaikista tekoälyavusteisen tiedon avulla tehdyistä kliinisistä päätöksistä"
+    },
+    "section7": {
+      "title": "7. Vertaispiirin valvonta",
+      "intro": "Jos valvot vertaistukipiirejä, sitoudut:",
+      "bullet1": "Suorittamaan vaaditun suojelukoulutuksen",
+      "bullet2": "Noudattamaan piirin valvontaohjeita",
+      "bullet3": "Raportoimaan suojelupoikkeamat valvontalokin kautta",
+      "bullet4": "Ylläpitämään ammatillisia rajoja ryhmätilanteissa"
+    },
+    "section8": {
+      "title": "8. Maksut ja palkkiot",
+      "body": "Theralinkin terapeuttiominaisuudet voivat olla tilausmaksujen tai asiakaskohtaisten maksujen alaisia nykyisen hinnoitteluaikataulun mukaisesti. Theralink pidättää oikeuden muuttaa hinnoittelua 30 päivän ilmoitusajalla."
+    },
+    "section9": {
+      "title": "9. Sopimuksen päättäminen",
+      "intro": "Jompikumpi osapuoli voi päättää tämän sopimuksen 30 päivän kirjallisella ilmoituksella. Päättämisen jälkeen:",
+      "bullet1": "Asiakassuhteet ajetaan alas järjestäytyneesti",
+      "bullet2": "Asiakastietoja säilytetään 90 päivää, jonka jälkeen ne poistetaan (ellei lakisääteiset velvoitteet muuta vaadi)",
+      "bullet3": "Sinun täytyy ilmoittaa asiakkaillesi siirtymästä"
+    },
+    "section10": {
+      "title": "10. Vastuun rajoitus",
+      "intro": "Theralink tarjoaa alustan \"sellaisena kuin se on\" ja lain sallimissa rajoissa sulkee pois vastuun:",
+      "bullet1": "Kliinisistä tuloksista, jotka johtuvat alustan käytöstäsi",
+      "bullet2": "Tietojen menetyksestä kohtuullisten teknisten suojatoimien ylittyessä",
+      "bullet3": "Asiakkaiden toimista tai laiminlyönneistä",
+      "bullet4": "Kolmannen osapuolen palvelukatkoksista"
+    },
+    "section11": {
+      "title": "11. Sovellettava laki",
+      "body": "Tätä sopimusta säännellään Englannin ja Walesin lain mukaan."
+    },
+    "section12": {
+      "title": "12. Yhteystiedot",
+      "email": "Sähköposti: <1>info@theralinkapp.me</1>",
+      "location": "Sijainti: Yhdistynyt kuningaskunta"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Terapeuttisopimus",
+      "effectiveDateLine": "Voimaantulopäivä: {{date}}",
+      "section1Title": "1. Johdanto",
+      "section1Body": "Tämä terapeuttisopimus (\"sopimus\") sääntelee Theralinkin ja alustaa asiakassuhteiden hallintaan ja terapeuttisen tuen tarjoamiseen käyttävien terapeuttien (\"sinä\", \"terapeutti\") välistä suhdetta.",
+      "section2Title": "2. Kelpoisuus ja pätevyydet",
+      "section2Intro": "Rekisteröityessäsi terapeutiksi Theralinkiin vahvistat, että:",
+      "section2Bullet1": "• Sinulla on tunnustettu pätevyys neuvonnassa, psykoterapiassa tai kliinisessä psykologiassa",
+      "section2Bullet2": "• Olet asiaankuuluvan ammattijärjestön jäsen (esim. BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Ylläpidät ammatillista vastuuvakuutusta",
+      "section2Bullet4": "• Noudatat ammattijärjestösi eettistä viitekehystä",
+      "section2Bullet5": "• Sinulla on laillinen oikeus harjoittaa ammattiasi lainkäyttöalueellasi",
+      "section2Closing": "Theralink pidättää oikeuden pyytää todisteita pätevyyksistä ja jäädyttää tilejä vahvistuksen ajaksi.",
+      "section3Title": "3. Ammatillinen käyttäytyminen",
+      "section3Intro": "Sitoudut:",
+      "section3Bullet1": "• Ylläpitämään asianmukaisia ammatillisia rajoja asiakkaiden kanssa kaikkina aikoina",
+      "section3Bullet2": "• Tarjoamaan palveluja osaamisalueesi rajoissa",
+      "section3Bullet3": "• Vastaamaan riskilippuihin ja suojeluhuoliin nopeasti",
+      "section3Bullet4": "• Ylläpitämään luottamuksellisuutta ammattisäännöstösi ja Yhdistyneen kuningaskunnan GDPR:n mukaisesti",
+      "section3Bullet5": "• Ei käyttämään Theralinkia asiakkaiden hankkimiseen alustan ulkopuolisiin palveluihin näiden ehtojen vastaisesti",
+      "section3Bullet6": "• Noudattamaan Theralinkin suojelukäytäntöä ja hyväksyttävän käytön periaatteita",
+      "section4Title": "4. Tietovastuut",
+      "section4Intro": "Asiakastietosi rekisterinpitäjänä (tietojenkäsittelysopimuksen mukaisesti):",
+      "section4Bullet1": "• Olet vastuussa asianmukaisen suostumuksen hankkimisesta asiakkailta",
+      "section4Bullet2": "• Sinun täytyy ylläpitää omia tietueitasi ammattijärjestösi vaatimusten mukaisesti",
+      "section4Bullet3": "• Et saa viedä tai säilyttää asiakastietoja suojaamattomissa paikoissa",
+      "section4Bullet4": "• Sinun täytyy ilmoittaa Theralinkille, jos tulet tietoiseksi asiakkaitasi koskevasta tietoturvaloukkauksesta",
+      "section5Title": "5. Kliininen vastuu",
+      "section5Intro": "Theralink on käytännönhallinta- ja asiakastukityökalu. Kliininen vastuu asiakkaan hoidosta on kokonaan sinulla. Theralink ei:",
+      "section5Bullet1": "• Tarjoa kliinistä ohjausta",
+      "section5Bullet2": "• Tee kliinisiä päätöksiä puolestasi",
+      "section5Bullet3": "• Takaa tekoälyn tuottaman istunnon valmistelusisällön tarkkuutta",
+      "section5Bullet4": "• Vastaa kliinisistä tuloksista",
+      "section6Title": "6. Tekoälyavusteiset ominaisuudet",
+      "section6Intro": "Theralink tarjoaa tekoälyavusteista istunnon valmistelua ja näkemyksiä. Hyväksyt, että:",
+      "section6Bullet1": "• Tekoälyn tuotokset ovat vain ehdotuksia ja niitä on tarkasteltava ammatillisella harkinnalla",
+      "section6Bullet2": "• Tekoälyn tuottama sisältö ei ole kliinistä neuvoa",
+      "section6Bullet3": "• Olet vastuussa kaikista tekoälyavusteisen tiedon avulla tehdyistä kliinisistä päätöksistä",
+      "section7Title": "7. Vertaispiirin valvonta",
+      "section7Intro": "Jos valvot vertaistukipiirejä, sitoudut:",
+      "section7Bullet1": "• Suorittamaan vaaditun suojelukoulutuksen",
+      "section7Bullet2": "• Noudattamaan piirin valvontaohjeita",
+      "section7Bullet3": "• Raportoimaan suojelupoikkeamat valvontalokin kautta",
+      "section7Bullet4": "• Ylläpitämään ammatillisia rajoja ryhmätilanteissa",
+      "section8Title": "8. Maksut ja palkkiot",
+      "section8Body": "Theralinkin terapeuttiominaisuudet voivat olla tilausmaksujen tai asiakaskohtaisten maksujen alaisia nykyisen hinnoitteluaikataulun mukaisesti. Theralink pidättää oikeuden muuttaa hinnoittelua 30 päivän ilmoitusajalla.",
+      "section9Title": "9. Sopimuksen päättäminen",
+      "section9Intro": "Jompikumpi osapuoli voi päättää tämän sopimuksen 30 päivän kirjallisella ilmoituksella. Päättämisen jälkeen:",
+      "section9Bullet1": "• Asiakassuhteet ajetaan alas järjestäytyneesti",
+      "section9Bullet2": "• Asiakastietoja säilytetään 90 päivää, jonka jälkeen ne poistetaan (ellei lakisääteiset velvoitteet muuta vaadi)",
+      "section9Bullet3": "• Sinun täytyy ilmoittaa asiakkaillesi siirtymästä",
+      "section10Title": "10. Vastuun rajoitus",
+      "section10Intro": "Theralink tarjoaa alustan \"sellaisena kuin se on\" ja lain sallimissa rajoissa sulkee pois vastuun:",
+      "section10Bullet1": "• Kliinisistä tuloksista, jotka johtuvat alustan käytöstäsi",
+      "section10Bullet2": "• Tietojen menetyksestä kohtuullisten teknisten suojatoimien ylittyessä",
+      "section10Bullet3": "• Asiakkaiden toimista tai laiminlyönneistä",
+      "section10Bullet4": "• Kolmannen osapuolen palvelukatkoksista",
+      "section11Title": "11. Sovellettava laki",
+      "section11Body": "Tätä sopimusta säännellään Englannin ja Walesin lain mukaan.",
+      "section12Title": "12. Yhteystiedot",
+      "section12Body": "Terapeuttien tuki: info@theralinkapp.me",
+      "footerLine": "Theralink. Terapeuttisopimus. Sivu {{page}}/{{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Turvallisuuden UKK",
+    "pageDescription": "Vastauksia yleisiin kysymyksiin siitä, miten Theralink säilyttää, salaa ja suojaa tietojasi.",
+    "backToTrust": "Takaisin luottamuskeskukseen",
+    "title": "Turvallisuuden UKK",
+    "subtitle": "Suoria vastauksia kysymyksiin, joita asiakkaat, terapeutit ja organisaatiot kysyvät useimmin.",
+    "faq1": {
+      "q": "Missä tietojani säilytetään?",
+      "a": "Tietosi säilytetään hallinnoidussa pilvi-infrastruktuurissa (Supabase, tarjottuna Lovable Cloudin kautta), ja ensisijaiset tiedot säilytetään Yhdistyneessä kuningaskunnassa ja EU:ssa. Jos alikäsittelijä toimii Yhdistyneen kuningaskunnan ulkopuolella, luotamme vakiosopimuslausekkeisiin."
+    },
+    "faq2": {
+      "q": "Onko tietoni salattu?",
+      "a": "Kyllä. Kaikki liikenne salataan siirron aikana TLS:n avulla, ja tiedot salataan levossa hallinnoidussa infrastruktuurissa. Varmuuskopiot perivät saman salauksen. Emme käytä päästä päähän -salausta, koska se estäisi käyttämäsi jakamis- ja tukiominaisuudet."
+    },
+    "faq3": {
+      "q": "Kuka voi käyttää tietojani?",
+      "a": "Vain sinä, ja terapeutti, jonka kanssa nimenomaisesti valitset jakaa tietosi. Käyttöoikeussäännöt pannaan täytäntöön tietokantatasolla, niin että yksi terapeutti ei voi nähdä toisen terapeutin asiakkaita. Terapeutin arkaluonteiset toimet kirjoitetaan tarkastuslokiin."
+    },
+    "faq4": {
+      "q": "Myykö Theralink käyttäjätietoja?",
+      "a": "Ei. Emme koskaan myy tai vuokraa henkilötietoja, eikä jaa tietoja mainostajille tai profilointipalveluntarjoajille."
+    },
+    "faq5": {
+      "q": "Voiko tekoäly lukea tietojani?",
+      "a": "Tekoälyominaisuudet käsittelevät vain sitä sisältöä, joka tarvitaan pyytämäsi tuottamiseen, kuten pohdintaa tai yhteenvetoa. Mielenterveystietosi ei koskaan käytetä tekoälymallien kouluttamiseen, eivätkä mallien tarjoajat säilytä niitä koulutustarkoituksiin."
+    },
+    "faq6": {
+      "q": "Miten tilini on suojattu?",
+      "a": "Tilit käyttävät turvallista todennusta vuotaneiden salasanojen tarkistuksella, valinnaista kaksivaiheista todennusta, ja mahdollisuutta kirjautua ulos muista laitteista milloin tahansa."
+    },
+    "faq7": {
+      "q": "Voivatko terapeutit viedä tietonsa?",
+      "a": "Kyllä. Terapeutit voivat viedä asiakkaiden edistymisraportit ja istuntodokumentaation PDF-tiedostoina, ja voivat pyytää tilitietojensa täyttä vientiä lähettämällä meille sähköpostia."
+    },
+    "faq8": {
+      "q": "Mitä tapahtuu, jos ilmenee tietoturvapoikkeama?",
+      "a": "Noudatamme dokumentoitua häiriötilanteiden hallintaprosessia. Jos henkilötietojen tietoturvaloukkaus vaikuttaa käyttäjiin, ilmoitamme Yhdistyneen kuningaskunnan ICO:lle 72 tunnin kuluessa, jos vaaditaan, ja ilmoitamme vaikutetuille käyttäjille suoraan."
+    },
+    "faq9": {
+      "q": "Miten voin ottaa yhteyttä tiimiin tietosuojaan liittyen?",
+      "a": "Lähetä sähköpostia osoitteeseen info@theralinkapp.me. Vastaamme tietosuojapyyntöihin kuukauden kuluessa."
+    },
+    "footerLine": "Onko sinulla yhä kysymyksiä? Lähetä sähköpostia osoitteeseen <1>info@theralinkapp.me</1> tai lue <2>Turvallisuus ja tietosuoja</2> -sivu."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Takaisin",
+    "headerTitle": "Miten Theralink käyttää tekoälyä",
+    "introBanner": "Selkeä yhteenveto siitä, missä tekoäly sijaitsee Theralinkissa, mitä se tekee, mitä se ei tee, ja minne asiakastieto todella menee.",
+    "section1": {
+      "title": "Mitä tekoäly tekee",
+      "item1": "<1>Ennen istuntoasi lähetettävä yhteenveto terapeuteille.</1> Vain, jos jätät terapeuttien tekoälyyhteenvedot päälle asetuksista. Noin 24 tuntia ennen joka ajoitettua istuntoa automaattinen tehtävä kokoaa asiakkaan viimeisten 14 päivän tilannekatsaukset (mieliala, stressi, uni, energia, tunnemerkinnät, vapaamuotoiset pohdinnat), toistuvat teemat, elämänkokemusmerkinnät ja mahdolliset suojelulliput 4–7 lauseen kertomukseksi terapeutille.",
+      "item2": "<1>Valinnaiset sovelluksen sisäiset apuvälineet.</1> Tilannekatsauksen jälkeiset pohdinnat, säätelyehdotukset, painopistenäkemykset, \"Thera\"-kumppanichat, ja luonnosistuntomuistiinpanojen apuväline terapeuteille. Jokainen käynnistyy vain, kun käyttäjä nimenomaisesti laukaisee sen."
+    },
+    "section2": {
+      "title": "Riskiseulontaa ei tee tekoäly",
+      "para1": "Kriisikielen havaitseminen on deterministinen avainsanaskannaus, joka suoritetaan paikallisesti selaimessa (esim. \"haluan kuolla\", \"tapan itseni\", \"satutan itseäni\"). Se ei koskaan lähetä sisältöä tekoälymallille tämän arvion tekemiseksi. Kun se löytää osuman, Theralink näyttää asiakkaalle kriisiresurssit hänen maalleen. Jos asiakkaalla on yhdistetty terapeutti, osuma luo myös riskilipun, joka näytetään terapeutille hänen konsolissaan.",
+      "para2": "<1>Mitä riskilippu on ja ei ole.</1> Lippu nostetaan, kun avainsanaskannaus osuu, kun tilannekatsaus kirjaa erittäin matalan mielialan useana peräkkäisenä päivänä, tai kun asiakas valitsee eksplisiittisen kriisiin liittyvän tunnemerkinnän. Lippu näkyy terapeuttikonsolissa ja, jos terapeutilla on sähköposti-ilmoitukset päällä, ilmoitussähköpostissa. Se on parhaan kykynsä mukainen kehote tarkistaa asia, ei reaaliaikaista valvontaa: kukaan ei tarkkaile merkintöjäsi niiden kirjoitushetkellä, liput voidaan nähdä tunteja tai päiviä myöhemmin riippuen siitä, milloin terapeutti seuraavan kerran työskentelee, ja Theralink ei koskaan ota yhteyttä hätäpalveluihin puolestasi.",
+      "para3": "Kliininen vastuu riskistä pysyy aina terapeutilla. Theralink ei ole hätä- tai kriisipalvelu. Jos saatat olla välittömässä vaarassa, käytä paikallista hätänumeroa tai maasi kriisilinjaa."
+    },
+    "section3": {
+      "title": "Minne asiakastieto menee",
+      "item1": "Tekoälypyynnöt reititetään <1>Lovable AI Gatewayn</1> kautta, joka on palvelinpuolen välityspalvelin. Siitä pyynnöt lähetetään <3>Google Geminille</3> (Gemini-mallit). Sisältöä ei lähetetä muille tekoälypalveluntarjoajille.",
+      "item2": "Emme käytä sisältöäsi minkään mallin kouluttamiseen, eikä sallimme tekoälypalveluntarjoajamme tekevän niin sovellettavien yritystason API-ehtojen mukaisesti. Julkaisemme nykyiset palveluntarjoajan ehdot pyydettäessä.",
+      "item3": "Alkuperäinen tilannekatsaus-, päiväkirja- ja pohdintasisältö säilytetään Theralinkin tietokannassa, salattuna levossa, rivitason tietoturvalla, niin että vain käyttäjä (ja hänen terapeuttinsa, jos nimenomaisesti yhdistetty) voi lukea sitä.",
+      "item4": "<1>Suorat viestit</1> asiakkaan ja terapeutin välillä <3>ei lähetetä tekoälylle</3>. Ne säilytetään, skannataan paikallisesti kriisiavainsanojen varalta, ja näytetään terapeutille.",
+      "item5": "<1>Päiväkirjamerkinnät ja yksityiset pohdinnat</1> lähetetään tekoälylle vain, kun käyttäjä aktiivisesti laukaisee tekoälyominaisuuden niille. Niitä ei koskaan lähetetä hiljaisesti analysoitavaksi."
+    },
+    "section4": {
+      "title": "Mitä tekoäly ei tee"
+    },
+    "doesNotDo": {
+      "item1": "Diagnosoi mielenterveyssairautta",
+      "item2": "Korvaa terapeutteja",
+      "item3": "Tee kliinisiä päätöksiä",
+      "item4": "Määrää hoitoa",
+      "item5": "Korvaa hätäpalveluita",
+      "item6": "Jaa yksityisiä tietoja muille käyttäjille",
+      "item7": "Arvioi tai pisteytä itsemurha- tai itsensä vahingoittamisriskiä",
+      "item8": "Viesti asiakkaille terapeutin puolesta",
+      "item9": "Opi tiedoistasi ajan myötä. Joka pyyntö on tilaton"
+    },
+    "section5": {
+      "title": "Ihmisvalvonta",
+      "body": "Terapeutit pysyvät vastuussa joka kliinisestä päätöksestä. Tekoäly laatii luonnoksia, tiivistää ja ehdottaa; ihminen tarkastaa, muokkaa ja päättää. Mitään tekoälyn tuottamaa ei lähetetä asiakkaalle tai lisätä kliiniseen tietueeseen, ellei terapeutti valitse tehdä niin. Tekoäly on avustaja, ei kliinikko."
+    },
+    "section6": {
+      "title": "Vastuullisen tekoälyn periaatteet"
+    },
+    "principles": {
+      "transparencyTitle": "Läpinäkyvyys",
+      "transparencyBody": "Kerromme selkeästi, missä tekoälyä käytetään ja mitä se näkee.",
+      "privacyTitle": "Tietosuoja",
+      "privacyBody": "Emme käytä mielenterveyssisältöä mallien kouluttamiseen, ja voit poistaa tekoälyominaisuudet kokonaan käytöstä asetuksista.",
+      "oversightTitle": "Ihmisvalvonta",
+      "oversightBody": "Kliininen harkinta pysyy aina terapeutilla.",
+      "fairnessTitle": "Oikeudenmukaisuus",
+      "fairnessBody": "Kieli ja ehdotukset tarkastetaan stereotypioinnin tai poissulkemisen välttämiseksi.",
+      "improvementTitle": "Jatkuva parantaminen",
+      "improvementBody": "Tuotoksia tarkastellaan ja kehotteita hienosäädetään, kun opimme.",
+      "safetyTitle": "Turvallisuus",
+      "safetyBody": "Riskin havaitseminen on deterministinen, ja kriisiresurssit ovat aina napautuksen päässä."
+    },
+    "footerLine": "Kysymyksiä tästä? Lähetä sähköpostia osoitteeseen info@theralinkapp.me. Täydet tietoehdot löytyvät tietosuojakäytännöstämme ja DPA:stamme. Katso myös <1>luottamuskeskus</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Takaisin luottamuskeskukseen",
+    "pageTitle": "Turvallisuus ja tietosuoja",
+    "pageDescription": "Miten Theralink säilyttää, salaa ja suojaa mielenterveystietoja, kuka voi käyttää niitä, ja miten tekoälyä käytetään vastuullisesti.",
+    "title": "Turvallisuus ja tietosuoja",
+    "lastReviewed": "Viimeksi tarkastettu: {{date}}",
+    "intro": "Mielenterveystiedot ansaitsevat korkeimman suojan tason. Theralink on suunniteltu niin, että turvallisuus ja tietosuoja ovat sen ytimessä, jotta tiedot, joita ihmiset luottavat meille, pysyvät yksityisinä, hallittuina ja turvallisina. Tätä sivua ylläpitää Theralink-tiimi, ja se kuvaa valvontakeinoja, joita käytämme tänään.",
+    "section1": {
+      "title": "Miten tietosi säilytetään",
+      "body": "Asiakastiedot säilytetään hallinnoidussa pilvi-infrastruktuurissa (Supabase, Lovable Cloudin kautta), suojattuina salauksella siirron aikana, salauksella levossa, turvallisella todennuksella, tietokantatason käyttöoikeussäännöillä ja alan standardien mukaisilla toimintakäytännöillä."
+    },
+    "section2": {
+      "title": "Tietosi",
+      "bullet1": "Emme koskaan myy henkilötietoja.",
+      "bullet2": "Tietojasi käytetään vain Theralink-palvelun tarjoamiseen.",
+      "bullet3": "Vain valtuutetut käyttäjät voivat käyttää omia tietojaan.",
+      "bullet4": "Pysyt hallinnassa henkilötietoihisi nähden, mukaan lukien poistaminen."
+    },
+    "section3": {
+      "title": "Tekoäly ja tietosi",
+      "body": "Tekoäly avustaa henkilökohtaisissa pohdinnoissa, hyvinvointiharjoituksissa, hallinnollisessa avussa ja terapeuttien tuottavuudessa. Tekoäly ei koskaan diagnosoi mielenterveyssairautta, korvaa terapeuttia, tee kliinisiä päätöksiä, määrää hoitoa, tai toimi ilman ihmisvalvontaa. Kliininen harkinta pysyy aina terapeutilla.",
+      "readMore": "Lue koko <1>tekoälyn läpinäkyvyys</1> -sivu."
+    },
+    "section4": {
+      "title": "Salaus",
+      "transit": "<1>Siirron aikana:</1> Kaikki liikenne tarjotaan HTTPS:n yli HSTS käytössä. Ei selväkielisiä päätepisteitä.",
+      "atRest": "<1>Levossa:</1> Tiedot on salattu AES-256:lla hallinnoidussa infrastruktuurissa. Varmuuskopiot perivät saman salauksen.",
+      "e2eeNote": "<1>Huomautus päästä päähän -salauksesta:</1> Emme käytä todellista päästä päähän -salausta, koska se estäisi terapeuttiasi lukemasta sitä, mitä valitset jakaa hänelle, ja rikkoisi tekoälyominaisuudet, jotka auttavat sinua säätelemään tunteitasi istuntojen välillä. Sen sijaan pidämme alustan luettavissa olevat tiedot tiukan käyttöoikeuksien hallinnan alla (katso alla)."
+    },
+    "section5": {
+      "title": "Käyttöoikeuksien hallinta",
+      "bullet1": "Rivitason tietoturva pannaan täytäntöön joka taulussa, joka sisältää käyttäjätietoja, tietokantatasolla. Terapeutti ei kirjaimellisesti voi kysellä toisen terapeutin asiakkaita, vaikka sovelluskoodissamme olisi virhe.",
+      "bullet2": "Roolit asuvat erillisessä taulussa käyttäjäprofiileista yleisimpien oikeuksien eskaloitumiskaavojen estämiseksi.",
+      "bullet3": "Terapeutin arkaluonteiset toimet (asiakkaan tilannekatsausten katsominen, ennen istuntoa -yhteenvedon avaaminen) kirjoittavat merkinnän tarkastuslokiin.",
+      "bullet4": "Reunafunktiot vahvistavat istuntotunnisteet nimenomaisesti. Ei implisiittistä luottamusta mihinkään käyttäjän antamaan tunnisteeseen.",
+      "bullet5": "Terapeutin pätevyydet ja ladatut asiakirjat asuvat yksityisissä tallennussäiliöissä, joissa on nimenomaiset latauskäytännöt sidottuina vahvistusketjuun."
+    },
+    "section6": {
+      "title": "Tilin turvallisuus",
+      "bullet1": "<1>Vuotaneiden salasanojen suojaus:</1> Uudet salasanat tarkistetaan Have I Been Pwned -tietokantaa vasten. Uudelleenkäytetyt tai vuotaneet salasanat hylätään rekisteröitymisessä ja salasanan vaihdon yhteydessä.",
+      "bullet2": "<1>Kaksivaiheinen todennus (TOTP):</1> Saatavilla joka tilille profiilisivun turvallisuusosiosta. Vahvasti suositeltu kaikille tileille, joissa on asiakastietoja.",
+      "bullet3": "<1>Ei anonyymejä rekisteröitymisiä.</1> Sähköposti ja salasana, tai Google-kirjautuminen.",
+      "bullet4": "<1>Istunnon hallinta:</1> Voit kirjautua ulos kaikista muista laitteista milloin tahansa profiilisivusi turvallisuusosiosta.",
+      "bullet5": "<1>Jakaminen terapeutin kanssa:</1> Kaikki kirjoittamasi on yksityistä sinulle, kunnes yhdistät terapeutin. Kun hyväksyt terapeutin, tilannekatsauksesi tulevat näkyviin hänelle, jotta hänellä on konteksti alusta alkaen. Päiväkirjamerkinnät ja pohdinnat pysyvät yksityisinä, ellet jaa niitä yksitellen, ja yhteyden lopettaminen pysäyttää jakamisen.",
+      "bullet6": "<1>Passiivisten tilien säilytys:</1> Tilit, jotka ovat passiivisia 24 kuukautta, poistetaan pehmeästi 30 päivän siirtymäajalla ennen pysyvää poistoa. Asiakkaille lähetetään sähköpostia ennen molempia vaiheita."
+    },
+    "section7": {
+      "title": "Tietojen sijainti",
+      "body": "Theralink on saatavilla kansainvälisesti. Infrastruktuuripalveluntarjoajamme isännöi ensisijaista tietokantaa ja tiedostojen tallennusta Euroopan unionissa / Yhdistyneessä kuningaskunnassa, ja tukea voidaan tarjota muista sijainneista. Jos alikäsittelijä käsittelee tietoja tämän alueen ulkopuolella, luotamme vakiosopimuslausekkeisiin. Jos tarvitset kirjallisen vahvistuksen nykyisestä isännöintialueesta tiettyä käyttöönottoa varten, ota meihin yhteyttä ja toimitamme sen."
+    },
+    "section8": {
+      "title": "Mitä emme koskaan tee",
+      "bullet1": "Emme myy tai vuokraa mitään henkilötietoja.",
+      "bullet2": "Emme käytä mielenterveyssisältöä (pohdinnat, päiväkirjat, chat) tekoälymallien kouluttamiseen. Tekoälykumppanille lähetettyjä keskusteluja ei säilytä mallin tarjoaja koulutustarkoituksiin.",
+      "bullet3": "Emme jaa tietoja mainostajien tai analytiikkapalveluntarjoajien kanssa, jotka rakentavat käyttäjäprofiileja."
+    },
+    "section9": {
+      "title": "Oikeutesi",
+      "intro": "Missä tahansa asutkin, voit pyytää meitä (näitä oikeuksia takaa Yhdistyneen kuningaskunnan/EU:n GDPR, ja sovellamme niitä kaikkiin käyttäjiin):",
+      "bullet1": "Saamaan kopion tiedoistasi.",
+      "bullet2": "Korjaamaan kaiken, mikä on väärin.",
+      "bullet3": "Poistamaan tilisi. tämä poistaa kaskadina tilannekatsauksesi, pohdintasi, viestisi, tehtäväsi ja tarkastushistoriasi alustan kaikkialta.",
+      "bullet4": "Rajoittamaan tai vastustamaan käsittelyä.",
+      "bullet5": "Siirtämään tietosi toiseen palveluun.",
+      "contactLine": "Ota yhteyttä <1>info@theralinkapp.me</1>. Vastaamme kuukauden kuluessa."
+    },
+    "section10": {
+      "title": "Alikäsittelijät",
+      "intro": "Nämä ovat ainoat kolmannet osapuolet, jotka koskaan käsittelevät käyttäjätietoja, ja vain alla lueteltuihin kapeisiin tarkoituksiin."
+    },
+    "subprocessors": {
+      "headerProvider": "Palveluntarjoaja",
+      "headerPurpose": "Tarkoitus",
+      "headerRegion": "Alue",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Tietokanta, todennus, tiedostojen tallennus, reunafunktiot",
+      "row1Region": "EU / Yhdistynyt kuningaskunta",
+      "row2Name": "Resend",
+      "row2Purpose": "Transaktio- ja todennussähköpostien toimitus",
+      "row2Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Terapeuttien tilauslaskutus (ei asiakastietoja)",
+      "row3Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Tekoälykumppanin vastaukset. Ei koulutusta käyttäjätiedoilla.",
+      "row4Region": "EU / Yhdysvallat (vakiosopimuslausekkeet käytössä)"
+    },
+    "section11": {
+      "title": "Jos jokin menee pieleen",
+      "body": "Noudatamme dokumentoitua häiriötilanteiden hallintaprosessia. Käyttäjiin vaikuttavan henkilötietojen tietoturvaloukkauksen sattuessa ilmoitamme asiaankuuluvalle valvontaviranomaiselle (Yhdistyneen kuningaskunnan ICO:lle Yhdistyneen kuningaskunnan rekisteröintimme osalta, ja muulle sovellettavalle sääntelyviranomaiselle) 72 tunnin kuluessa, jos vaaditaan, ja ilmoitamme vaikutetuille käyttäjille suoraan.",
+      "linksLine": "Lue koko <1>häiriötilanteiden hallintakäytäntö</1>. Ilmoittaaksesi haavoittuvuudesta, katso <2>vastuullisen ilmoittamisen sivumme</2>."
+    },
+    "section12": {
+      "title": "Vaatimustenmukaisuus ja dokumentaatio",
+      "linkPrivacyPolicy": "Tietosuojakäytäntö",
+      "linkDpa": "Tietojenkäsittelysopimus",
+      "linkDpia": "Tietosuojaa koskeva vaikutustenarviointi (DPIA)",
+      "linkSafeguarding": "Suojelukäytäntö",
+      "linkAcceptableUse": "Hyväksyttävän käytön periaatteet",
+      "linkTerms": "Käyttöehdot",
+      "icoLine": "Yhdistyneen kuningaskunnan ICO-rekisterinpitäjärekisteröinti: <1>{{number}}</1>",
+      "contactLabel": "Tietosuojayhteyshenkilö:"
+    },
+    "section13": {
+      "title": "Rehelliset rajoitukset",
+      "body": "Meillä ei ole tällä hetkellä SOC 2- tai ISO 27001 -sertifiointia, eikä olemme vielä tilanneet riippumatonta tunkeutumistestiä. Luotamme hallinnoidun infrastruktuuripalveluntarjoajamme vaatimustenmukaisuuteen ja tällä sivulla kuvattuihin turvatoimiin. Kasvaessamme lisäämme näitä ulkoisia todistuksia ja julkaisemme ne tässä."
+    },
+    "section14": {
+      "title": "Tarvitsetko apua?",
+      "body": "Kysymyksiä tietosuojasta tai turvallisuudesta? Ota meihin yhteyttä osoitteessa <1>info@theralinkapp.me</1>. Voit myös lukea <2>turvallisuuden UKK:n</2>."
+    }
+  }
+}
