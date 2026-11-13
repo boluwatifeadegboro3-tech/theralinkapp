@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Modereringspanel",
+    "backToDashboard": "Instrumentpanel"
+  },
+  "moderatorPage": {
+    "heading": "Moderatorkonsol",
+    "description": "Hantera cirklar, granska flaggningar och håll communityn säker.",
+    "flagsFull": "Riskflaggor",
+    "flagsShort": "Flaggor",
+    "circles": "Cirklar",
+    "strikes": "Varningar",
+    "logs": "Loggar",
+    "couldNotLoad": "Det gick inte att läsa in {{what}}",
+    "tryAgain": "Försök igen.",
+    "flagResolved": "Flagga löst",
+    "flagResolvedDescription": "Riskflaggan har markerats som löst.",
+    "genericError": "Fel",
+    "failedToResolveFlag": "Det gick inte att lösa flaggan.",
+    "strikeAdded": "Varning tillagd",
+    "strikeCount": "Användaren har nu {{count}} varning(ar).",
+    "failedToAddStrike": "Det gick inte att lägga till en varning.",
+    "alreadyObserving": "Observerar redan",
+    "alreadyObservingDescription": "Du är redan observatör i denna cirkel.",
+    "joinedAsObserver": "Gick med som observatör",
+    "joinedAsObserverDescription": "Du kan nu komma åt denna cirkels möteslänk.",
+    "failedToJoinObserver": "Det gick inte att gå med som observatör.",
+    "leftCircle": "Lämnade cirkeln",
+    "leftCircleDescription": "Du observerar inte längre denna cirkel.",
+    "failedToLeaveCircle": "Det gick inte att lämna cirkeln.",
+    "noMeetingLink": "Ingen möteslänk",
+    "noMeetingLinkDescription": "Möteslänk är inte tillgänglig för denna cirkel.",
+    "riskFlagsLoadLabel": "riskflaggor",
+    "moderationLogsLoadLabel": "modereringsloggar",
+    "circlesLoadLabel": "cirklar"
+  },
+  "tabs": {
+    "flags": "Riskflaggor",
+    "circles": "Mina cirklar",
+    "strikes": "Varningar",
+    "logs": "Loggar"
+  },
+  "stats": {
+    "openFlags": "Öppna flaggor",
+    "assignedCircles": "Tilldelade cirklar",
+    "totalStrikes": "Totalt antal varningar",
+    "resolvedToday": "Lösta idag"
+  },
+  "flags": {
+    "title": "Riskflaggkö",
+    "noFlags": "Inga öppna flaggor",
+    "priority": "Prioritet",
+    "high": "Hög",
+    "medium": "Medel",
+    "low": "Låg",
+    "review": "Granska",
+    "resolve": "Lös",
+    "escalate": "Eskalera till admin",
+    "user": "Användare",
+    "reason": "Orsak",
+    "createdAt": "Flaggad",
+    "cardLabel": "Riskflagga",
+    "active": "Aktiv",
+    "userMeta": "Användare: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Lös riskflagga",
+    "resolveDialogDescription": "Lägg till anteckningar om hur denna flagga löstes.",
+    "notesPlaceholder": "Anteckningar om lösning (valfritt)...",
+    "cancel": "Avbryt",
+    "resolving": "Löser...",
+    "markResolved": "Markera som löst"
+  },
+  "circles": {
+    "title": "Tilldelade cirklar",
+    "noCircles": "Inga tilldelade cirklar",
+    "nextSession": "Nästa session",
+    "members": "Medlemmar",
+    "observe": "Observera",
+    "notes": "Sessionsanteckningar"
+  },
+  "strikes": {
+    "title": "Användarvarningar",
+    "issueStrike": "Utfärda varning",
+    "reason": "Orsak",
+    "violationType": "Typ av överträdelse",
+    "user": "Användare",
+    "issuedBy": "Utfärdad av",
+    "issuedAt": "Utfärdad",
+    "noStrikes": "Inga varningar utfärdade"
+  },
+  "logs": {
+    "title": "Modereringsloggar",
+    "noLogs": "Inga loggar",
+    "action": "Åtgärd",
+    "moderator": "Moderator",
+    "timestamp": "Tidsstämpel",
+    "details": "Detaljer"
+  },
+  "violations": {
+    "harassment": "Trakasserier",
+    "spam": "Skräppost",
+    "inappropriateContent": "Olämpligt innehåll",
+    "privacyViolation": "Integritetsöverträdelse",
+    "other": "Annat"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Instrumentpanel"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Aktiva riskflaggor",
+    "activeCircles": "Aktiva cirklar",
+    "recentLogs": "Senaste loggar",
+    "usersWithStrikes": "Användare med varningar"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Inga modereringsloggar än."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Inga cirklar tillgängliga."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Inga aktiva riskflaggor. Bra jobbat!"
+  },
+  "observableCircleCard": {
+    "observing": "Observerar",
+    "members": "{{count}}/10",
+    "joinMeeting": "Gå med i mötet",
+    "leaving": "Lämnar...",
+    "leave": "Lämna",
+    "joining": "Går med...",
+    "observe": "Observera"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Användare",
+    "strikeCount_one": "{{count}} varning",
+    "strikeCount_other": "{{count}} varningar",
+    "addStrike": "Lägg till varning",
+    "confirmTitle": "Lägg till varning",
+    "confirmDescription": "Är du säker på att du vill lägga till en varning för {{name}}? De har för närvarande {{count}} varning(ar).",
+    "defaultUserLower": "denna användare",
+    "cancel": "Avbryt",
+    "adding": "Lägger till..."
+  },
+  "strikesTab": {
+    "noStrikes": "Inga användare med varningar."
+  }
+}
