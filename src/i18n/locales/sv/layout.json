@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Integritet",
+    "terms": "Villkor",
+    "contact": "Kontakt",
+    "getHelp": "Få hjälp"
+  },
+  "backToHome": "Tillbaka till startsidan",
+  "secondaryContent": "Sekundärt innehåll",
+  "featureExplainer": {
+    "whatIsX": "Vad är {{title}}?",
+    "whatItIs": "Vad det är",
+    "whatItDoes": "Vad det gör",
+    "whenToUseIt": "När du ska använda det"
+  },
+  "nextStep": {
+    "eyebrow": "Nästa steg",
+    "defaultPrompt": "Vad vill du göra härnäst?",
+    "checkIn": "Checka in",
+    "journal": "Skriv dagbok om detta",
+    "skill": "Prova en övning",
+    "circle": "Utforska en cirkel",
+    "dashboard": "Tillbaka till instrumentpanelen"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Vad detta är till för"
+  }
+}
