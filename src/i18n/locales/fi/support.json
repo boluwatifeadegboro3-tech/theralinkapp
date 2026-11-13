@@ -1,0 +1,281 @@
+{
+  "officialPage": {
+    "pageTitle": "Virallinen Theralink | Vahvista verkkotunnuksemme ja yhteystietomme",
+    "pageDescription": "Kuinka varmistaa, että käytät virallista Theralink-verkkosivustoa ja olet yhteydessä oikeaan Theralink-osoitteeseen.",
+    "trustCentre": "← Luottamuskeskus",
+    "heading": "Virallinen Theralink",
+    "intro": "Theralink on istuntojen välinen mielen hyvinvoinnin tuote. Ihmiset voivat käyttää sitä itsenäisesti tehdäkseen tilannekatsauksia, pohtimaan ja huomaamaan kaavoja, ja voivat halutessaan jakaa valittuja tietoja terapeutin kanssa, jos yhteys on olemassa.",
+    "officialDomainTitle": "Virallinen verkkotunnus",
+    "officialDomainBody": "Ainoa virallinen verkkosivustomme on <1>{{domain}}</1> (mukaan lukien <3>www.{{domain}}</3>). Tarkista osoitepalkki ennen kirjautumista sisään tai henkilökohtaisten tietojen jakamista.",
+    "confirmedEmailsTitle": "Vahvistetut sähköpostiosoitteet",
+    "notFromUs": "Mikä tahansa sähköposti, joka ei pääty tunnukseen <1>@{{domain}}</1>, ei ole meiltä.",
+    "neverAskTitle": "Mitä emme koskaan pyydä",
+    "neverAskBody": "Theralink ei koskaan pyydä salasanaasi tai kertakäyttöistä todennuskoodia sähköpostitse, viestillä tai puhelimitse. Jos saat tällaisen pyynnön, älä vastaa siihen ja ilmoita siitä osoitteeseen <1>{{email}}</1>.",
+    "beforeSharingTitle": "Ennen kuin jaat mitään arkaluonteista",
+    "beforeSharingBody": "Vahvista verkkotunnus, vahvista lähettäjän osoite ja avaa Theralink suoraan sen sijaan, että käyttäisit sinulle lähetettyä linkkiä. Viralliset sosiaalisen median tilit listataan tähän, kun ne on vahvistettu.",
+    "footerDisclaimer": "Theralink ei ole hätä- tai kriisipalvelu, eikä sitä valvota jatkuvasti.",
+    "findCrisisSupport": "Löydä kriisituki"
+  },
+  "header": {
+    "title": "Keskustele Theran kanssa",
+    "backToDashboard": "Kojelauta"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Äänisyötevirhe",
+    "voiceErrors": {
+      "notAllowed": "Mikrofonin käyttöoikeus evätty. Ota se käyttöön selaimesi asetuksista.",
+      "noSpeech": "Puhetta ei havaittu. Yritä uudelleen.",
+      "audioCapture": "Mikrofonia ei löytynyt. Tarkista laitteesi.",
+      "network": "Verkkovirhe. Tarkista yhteytesi.",
+      "default": "Äänisyöte epäonnistui. Yritä uudelleen."
+    },
+    "transcribing": "Litteroidaan...",
+    "listeningSpeakNow": "Kuunnellaan... puhu nyt",
+    "aiDisclaimer": "Theralink voi tehdä virheitä. Ei korvaa ammatillista hoitoa."
+  },
+  "chat": {
+    "placeholder": "Viesti Theralle...",
+    "limitReachedPlaceholder": "Päivittäinen raja saavutettu - päivitä jatkaaksesi",
+    "send": "Lähetä",
+    "typing": "Thera kirjoittaa...",
+    "newConversation": "Uusi keskustelu",
+    "conversations": "Keskustelut",
+    "noConversations": "Ei keskusteluja vielä",
+    "startChat": "Aloita keskustelu",
+    "welcomeTitle": "Miten voin auttaa sinua tänään?",
+    "defaultGreeting": "Hei. Mitä mielessäsi liikkuu?"
+  },
+  "messages": {
+    "welcome": "Hei! Olen Thera, ja olen tässä sinua varten. Miltä sinusta tuntuu tänään?",
+    "error": "Valitettavasti jokin meni pieleen. Yritä uudelleen.",
+    "limit": "Olet saavuttanut päivittäisen viestirajasi.",
+    "limitReached": "Päivittäinen raja saavutettu",
+    "upgradePrompt": "Päivitä Premiumiin saadaksesi rajoittamattomia keskusteluja kanssani.",
+    "loadError": "Virhe keskustelun lataamisessa",
+    "tryAgain": "Yritä uudelleen",
+    "signInRequired": "Kirjaudu sisään keskustellaksesi Theran kanssa",
+    "signInRequiredDesc": "Keskustelusi ovat yksityisiä tilillesi.",
+    "rateLimited": "Liian monta pyyntöä. Odota hetki ja yritä uudelleen.",
+    "paymentRequired": "Palvelu on tilapäisesti poissa käytöstä. Yritä myöhemmin uudelleen.",
+    "serviceUnavailable": "Thera on tilapäisesti poissa käytöstä. Yritä uudelleen hetken kuluttua.",
+    "connectionFailed": "Yhdistäminen epäonnistui",
+    "emptyResponse": "Theralla menee hetki. Yritä lähettää viesti uudelleen.",
+    "timeoutTitle": "Theralla menee hetki",
+    "timeoutDesc": "Ei vastausta vielä. Yritä uudelleen.",
+    "retryHint": "Viesti ei mennyt perille. Yritä uudelleen.",
+    "connectionIssue": "Yhteysongelma",
+    "deleteError": "Virhe keskustelun poistamisessa"
+  },
+  "suggestions": {
+    "title": "Ehdotetut aiheet",
+    "anxiety": "Olen ahdistunut tulevasta tilanteesta",
+    "moodPatterns": "Auta minua ymmärtämään mielialakaavojani",
+    "groundingTechniques": "Mitä maadoitustekniikoita on olemassa?",
+    "stressManagement": "Miten voin hallita stressiä paremmin?",
+    "stress": "Olen stressaantunut töistä",
+    "sleep": "En nuku hyvin",
+    "mood": "Mielialani on ollut matala",
+    "relationships": "Minulla on ihmissuhdeongelmia"
+  },
+  "disclaimer": {
+    "title": "Tekoälytuen vastuuvapauslauseke",
+    "text": "Thera tarjoaa tukevaa keskustelua, mutta ei korvaa ammatillista mielenterveyshoitoa. Jos olet kriisissä, ota yhteyttä mielenterveysalan ammattilaiseen tai hätäpalveluihin."
+  },
+  "feedback": {
+    "helpful": "Oliko tästä apua?",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "thankYou": "Kiitos palautteestasi"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink ei ole hätä- tai kriisipalvelu, eikä sitä valvota jatkuvasti. Jos saatat olla välittömässä vaarassa, ota nyt yhteyttä paikallisiin hätäpalveluihin.",
+    "ariaLabel": "Kriisituki",
+    "chooseCountry": "Valitse maasi nähdäksesi asiaankuuluvan tuen",
+    "searchCountries": "Hae maita",
+    "noCountryFound": "Maata ei löytynyt.",
+    "showingSupportFor": "Näytetään tukea maalle {{country}}.",
+    "browserSuggests": "Selaimesi ehdottaa maata {{country}}.",
+    "useCountry": "Käytä maata {{country}}",
+    "immediateDangerTitle": "Jos saatat olla välittömässä vaarassa",
+    "callNumber": "Soita {{number}} ({{label}})",
+    "callLine": "Soita {{number}}",
+    "textLine": "Tekstiviesti {{number}}",
+    "chatOnline": "Keskustele verkossa (avaa {{hostname}})",
+    "sourceLine": "Lähde: {{source}} · Viimeksi vahvistettu {{lastVerified}} · Seuraava tarkistus {{nextReview}}",
+    "verifiedElsewhere": "Vahvistetut auttavat puhelimet maalle {{country}} löytyvät kumppanihakemistostamme.",
+    "contactLocalEmergency": "Ota yhteyttä paikalliseen hätänumeroon, jos saatat olla välittömässä vaarassa, tai avaa alla oleva hakemisto löytääksesi auttavia puhelimia maassa {{country}}.",
+    "openDirectory": "Avaa {{name}} (poistuu Theralinkista)",
+    "directoryDescription": "Maksuton hakemisto vahvistetuista auttavista puhelimista yli 130 maassa.",
+    "emergencyLabel": "Hätäpalvelut",
+    "hours24_7": "24 tuntia, jokainen päivä",
+    "lines": {
+      "lifeline988": {
+        "description": "Maksuton, luottamuksellinen tuki ahdingossa oleville ihmisille."
+      },
+      "samaritans": {
+        "description": "Joku, jolle puhua, mitä tahansa käytkin läpi."
+      },
+      "shout": {
+        "description": "Tekstipohjaista tukea, jos ääneen puhuminen tuntuu liian vaikealta."
+      },
+      "nhs111": {
+        "description": "Kiireellistä lääketieteellistä ja mielenterveysapua, joka ei ole henkeä uhkaavaa."
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Tarvitsetko kiireellistä apua?",
+    "dialogTitle": "Kiireellinen tuki"
+  },
+  "supportLink": {
+    "defaultLabel": "ota yhteyttä Theralink-tiimiin"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Huomasin, että päivitit sitä, mitä kannat mukanasi. Kerro lisää siitä, mitä on tapahtunut.",
+      "chips": [
+        "Mistä aloitan?",
+        "Jokin muuttui",
+        "Istu kanssani"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Avasit tämän päivän painopisteen. Mikä siinä tuntuu juuri nyt vahvimmalta?",
+      "chips": [
+        "Käy se läpi puhumalla",
+        "Tunnen olevani jumissa",
+        "Auta minua aloittamaan"
+      ]
+    },
+    "rightNow": {
+      "content": "Tulit tänne Juuri nyt -osiosta. Mitä tapahtuu kehossasi tai mielessäsi juuri tällä hetkellä?",
+      "chips": [
+        "Minun täytyy rauhoittua",
+        "Tunnen oloni kuormittuneeksi",
+        "Hidastetaan"
+      ]
+    },
+    "laterToday": {
+      "content": "Avasit Myöhemmin tänään -osion. Miltä haluat lopun päivän tuntuvan?",
+      "chips": [
+        "Tarvitsen suunnitelman",
+        "Olen ahdistunut myöhemmästä",
+        "Auta minua pitämään tahtini"
+      ]
+    },
+    "tonight": {
+      "content": "Avasit illan vaiheen. Mikä tuntui tänään raskaimmalta?",
+      "chips": [
+        "Auta minua rauhoittumaan",
+        "En saa nukuttua",
+        "Pohdi kanssani"
+      ]
+    },
+    "reflection": {
+      "content": "Olet siirtymässä pohdintaan. Mikä auttaisi enemmän, jonkin purkaminen vai vain kuulluksi tuleminen?",
+      "chips": [
+        "Kuuntele vain",
+        "Auta minua purkamaan",
+        "Nimeä, mitä tunnen"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Tulit päiväkirjakehotteesta. Haluatko puhua siitä, mitä on mielessä, ennen kuin kirjoitat?",
+      "chips": [
+        "Puhutaan se läpi",
+        "Auta minua löytämään sanat",
+        "Ohita ja kirjoita"
+      ]
+    },
+    "notification": {
+      "content": "Tulit tänne ilmoituksesta. Mikä sai sinut napauttamaan sitä?",
+      "chips": [
+        "Tunne",
+        "Jotain tapahtui",
+        "Vain tilannekatsaus"
+      ]
+    },
+    "moodInsight": {
+      "content": "Avasit tämän mielialanäkemyksestä. Onko mikään muuttunut viimeisen tilannekatsauksesi jälkeen?",
+      "chips": [
+        "Kyllä, paljon",
+        "Jonkin verran",
+        "Ei oikeastaan"
+      ]
+    },
+    "moment": {
+      "content": "Tulit juuri kohdasta: \"{{label}}\". Haluatko pysyä sen äärellä, vai käydä läpi sen takana olevaa?",
+      "chips": [
+        "Pysy sen äärellä",
+        "Mitä on sen takana?",
+        "Maadoita minut"
+      ]
+    },
+    "focusComplete": {
+      "content": "Käytit läpi tämän päivän suunnitelman. Miltä sinusta todella tuntuu nyt, kun se on valmis?",
+      "chips": [
+        "Kevyemmältä",
+        "Yhä raskaalta",
+        "Jotain siltä väliltä"
+      ]
+    },
+    "pulse": {
+      "content": "Teit juuri nopean tilannekatsauksen. Mikä on sen alla juuri nyt?",
+      "chips": [
+        "Käy se läpi puhumalla",
+        "Tarvitsen apua",
+        "Vain tilannekatsaus"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Tulit tänne maadoitusharjoituksesta. Auttoi se tai ei, olen tässä, kerro mitä on tekeillä.",
+      "chips": [
+        "Yhä vaikeaa",
+        "Se auttoi hieman",
+        "Minun täytyy puhua"
+      ]
+    },
+    "carryingUpdateWithLabel": "Nimesin juuri \"{{label}}\" voimakkaimmaksi asiaksi. Haluaisin puhua siitä.",
+    "withRef": {
+      "content": "Näen, mitä käsittelit juuri: \"{{ref}}\". Jatketaan siitä.",
+      "chips": [
+        "Jatketaan",
+        "Jokin on muuttunut",
+        "Aloita sen sijaan alusta"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Yksityinen sinulle",
+    "newChatLabel": "Uusi keskustelu",
+    "historyLabel": "Historia",
+    "history": {
+      "subtitle": "Tässä sinua varten, aina."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Puhu se läpi. Minä kuuntelen.",
+      "adjustTone": "Säädä sävyä ja pronomineja"
+    },
+    "crisisDialog": {
+      "title": "Turvallisuutesi on tärkeintä",
+      "description": "Vaikuttaa siltä, että saatat käydä läpi jotain vakavaa. Thera ei ole varustettu kriisitukeen. ota yhteyttä välittömään ammattilaisapuun.",
+      "resourcesLabel": "Kriisiresurssit:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (maksuton, 24/7)",
+      "shout": "📱 Shout: Tekstiviesti HELLO numeroon 85258",
+      "international": "🌍 Kansainvälinen: käy osoitteessa /get-help",
+      "viewAllResources": "Näytä kaikki kriisiresurssit",
+      "continueAnyway": "Jatka siitä huolimatta keskustelua Theran kanssa"
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Kiitos tilannekatsauksesta. Näen tilannekatsauksesi, niin voimme jatkaa siitä. Mikä tuntuu juuri nyt tärkeimmältä puhua?",
+    "noTopic": "Kiitos tilannekatsauksesta. Näen tilannekatsauksesi, niin voimme jatkaa siitä. Mikä tuntuu juuri nyt tärkeimmältä puhua?",
+    "chips": [
+      "Siinä on enemmän",
+      "Minun täytyy vain purkaa tunteita",
+      "Istu kanssani hetki"
+    ]
+  }
+}
