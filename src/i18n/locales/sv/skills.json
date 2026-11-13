@@ -1,0 +1,120 @@
+{
+  "description": "Din personliga verktygslåda med {{count}} terapeutiska övningar. Varje övning är en praktisk aktivitet du kan använda när som helst för att hantera stress, reglera känslor och bygga motståndskraft. Tryck på en övning för att lära dig mer och börja öva.",
+  "header": {
+    "title": "Ditt övningsbibliotek",
+    "backToDashboard": "Instrumentpanel"
+  },
+  "search": {
+    "placeholder": "Sök efter övningens namn, kategori eller vad du behöver hjälp med...",
+    "noResults": "Vi kunde inte hitta några övningar som matchar din sökning. Prova ett annat sökord eller bläddra bland kategorierna ovan.",
+    "clearSearch": "Rensa sökning"
+  },
+  "list": {
+    "allSkills": "Alla övningar",
+    "favorites": "Favoriter",
+    "practiced": "Senast övade",
+    "recommended": "Rekommenderade"
+  },
+  "card": {
+    "practice": "Börja öva",
+    "duration": "{{minutes}} min",
+    "practiced": "Du har övat på detta {{count}} gånger",
+    "lastPracticed": "Senast övad {{date}}",
+    "confidence": "Självförtroende: {{level}}/5"
+  },
+  "practice": {
+    "start": "Starta övning",
+    "pause": "Pausa",
+    "resume": "Återuppta",
+    "complete": "Slutför",
+    "skip": "Hoppa över",
+    "instructions": "Steg-för-steg-instruktioner",
+    "listenAloud": "Lyssna högt",
+    "stopAudio": "Stoppa ljud",
+    "beginPractice": "Jag är redo. Börja övningen",
+    "quickReference": "Steg-för-steg-guide (följ med)",
+    "donePracticing": "Jag är klar. Avsluta övningen",
+    "niceWork": "Bra jobbat med att slutföra din övning!",
+    "practicedFor": "Du lade {{time}} på denna övning. Varje stund räknas för att bygga motståndskraft.",
+    "confidenceQuestion": "På en skala från 1 till 5, hur säker känner du dig på att använda denna övning på egen hand nästa gång?",
+    "reflectionsQuestion": "Ta ett ögonblick att reflektera. Vad lade du märke till under denna övning?",
+    "reflectionsPlaceholder": "Till exempel: Hur kändes det i kroppen? Dök några tankar upp? Var något överraskande eller utmanande?",
+    "logPractice": "Spara och logga denna övning",
+    "introHint": "Läs igenom instruktionerna nedan och tryck på börja när du är redo. Det är ingen brådska. Gå i din egen takt.",
+    "timerHint": "Timern är bara till för att hålla koll. Ta den tid du behöver. Pausa när som helst.",
+    "hearAgain": "Hör instruktionerna igen",
+    "doItAgain": "Gör det igen"
+  },
+  "confidence": {
+    "title": "Hur säker känner du dig?",
+    "notConfident": "Inte säker",
+    "somewhat": "Något säker",
+    "confident": "Säker",
+    "veryConfident": "Mycket säker"
+  },
+  "streak": {
+    "title": "Övningsserie",
+    "days": "{{count}} dagar",
+    "day": "dagars serie",
+    "keepGoing": "Du är på en bra våg. Fortsätt din serie!",
+    "startStreak": "Öva en övning idag för att starta din serie!"
+  },
+  "categories": {
+    "breathing": "Andning",
+    "grounding": "Jordning",
+    "mindfulness": "Mindfulness",
+    "relaxation": "Avslappning",
+    "cognitive": "Kognitiv",
+    "emotional": "Känsloreglering",
+    "behavioral": "Beteende",
+    "social": "Socialt",
+    "all": "Alla kategorier",
+    "description": "Filtrera övningar efter kategori för att hitta det som funkar bäst för dina aktuella behov"
+  },
+  "difficulty": {
+    "beginner": "Nybörjare",
+    "intermediate": "Medel",
+    "advanced": "Avancerad"
+  },
+  "daily": {
+    "title": "Dagens föreslagna övning",
+    "basedOn": "Baserat på dina senaste incheckningar",
+    "tryThis": "Prova detta"
+  },
+  "skillsPanel": {
+    "description": "Övningar du övar mer än en gång. Varje en blir lättare ju mer du återvänder till den, och din övning sparas i din historik.",
+    "searchPlaceholder": "Sök övningar",
+    "searchAriaLabel": "Sök övningar",
+    "categories": {
+      "all": "Alla",
+      "breathing": "Andning",
+      "grounding": "Jordning",
+      "cognitive": "Tänkande",
+      "behavioral": "Görande",
+      "emotional": "Känslor",
+      "social": "Människor"
+    },
+    "noMatch": "Ingen övning matchar det ännu.",
+    "clearSearch": "Rensa sökning"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Övning loggad!",
+    "practiceLoggedDescription": "Fortsätt med det bra arbetet.",
+    "logErrorTitle": "Fel",
+    "logErrorDescription": "Det gick inte att logga övningen. Försök igen."
+  },
+  "guidedSteps": {
+    "stepOf": "Steg {{current}} av {{total}}",
+    "paceLabel": "Tempo",
+    "paceSlow": "Långsamt",
+    "paceGentle": "Mjukt",
+    "paceSteady": "Stadigt",
+    "previousStep": "Föregående steg",
+    "pauseGuide": "Pausa guiden",
+    "resumeGuide": "Återuppta guiden",
+    "replayStep": "Spela upp detta steg igen",
+    "turnVoiceOff": "Stäng av röst",
+    "turnVoiceOn": "Slå på röst",
+    "nextStep": "Nästa steg"
+  }
+}
