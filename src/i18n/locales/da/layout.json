@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Privatliv",
+    "terms": "Vilkår",
+    "contact": "Kontakt",
+    "getHelp": "Få hjælp"
+  },
+  "backToHome": "Tilbage til forsiden",
+  "secondaryContent": "Sekundært indhold",
+  "featureExplainer": {
+    "whatIsX": "Hvad er {{title}}?",
+    "whatItIs": "Hvad det er",
+    "whatItDoes": "Hvad det gør",
+    "whenToUseIt": "Hvornår du skal bruge det"
+  },
+  "nextStep": {
+    "eyebrow": "Næste skridt",
+    "defaultPrompt": "Hvad vil du gøre nu?",
+    "checkIn": "Tjek ind",
+    "journal": "Skriv dagbog om dette",
+    "skill": "Prøv en færdighed",
+    "circle": "Udforsk en Circle",
+    "dashboard": "Tilbage til dashboard"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Hvad dette er til"
+  }
+}

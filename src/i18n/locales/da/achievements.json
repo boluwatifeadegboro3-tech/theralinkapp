@@ -1,0 +1,56 @@
+{
+  "title": "Bedrifter",
+  "subtitle": "Følg dine fremskridt og optjen badges",
+  "unlocked": "Låst op!",
+  "locked": "Låst",
+  "unlockedAt": "Låst op den {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Bedrift låst op!",
+    "congratulations": "Tillykke!",
+    "youEarned": "Du har optjent",
+    "badge": "badge'en",
+    "continue": "Fortsæt",
+    "awesome": "Fantastisk!"
+  },
+  "categories": {
+    "checkins": "Tjek ind",
+    "tracks": "Forløb",
+    "circles": "Circles",
+    "skills": "Færdigheder",
+    "streaks": "Serier",
+    "special": "Særlige"
+  },
+  "badges": {
+    "first_checkin": "Første tjek-ind",
+    "checkin_streak_7": "Ugens kriger",
+    "checkin_streak_30": "Månedens mester",
+    "morning_checkin": "Morgenfugl",
+    "evening_checkin": "Natteravn",
+    "first_track": "Forløbsstarter",
+    "track_complete": "Forløbsafslutter",
+    "all_tracks": "Forløbsmester",
+    "first_circle": "Circle-deltager",
+    "skill_master": "Færdighedsmester",
+    "first_skill": "Første øvelse"
+  },
+  "descriptions": {
+    "first_checkin": "Gennemfør dit første daglige tjek-ind",
+    "checkin_streak_7": "Tjek ind 7 dage i træk",
+    "checkin_streak_30": "Tjek ind 30 dage i træk",
+    "morning_checkin": "Tjek ind før kl. 9",
+    "evening_checkin": "Tjek ind efter kl. 20",
+    "first_track": "Start dit første guidede forløb",
+    "track_complete": "Gennemfør et guidet forløb",
+    "all_tracks": "Gennemfør alle guidede forløb",
+    "first_circle": "Bliv medlem af din første peer-circle",
+    "skill_master": "Øv 10 forskellige færdigheder",
+    "first_skill": "Øv din første færdighed"
+  },
+  "list": {
+    "loading": "Indlæser bedrifter...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Ingen bedrifter er låst op endnu.",
+    "keepGoing": "Fortsæt, så optjener du dit første badge!"
+  }
+}
