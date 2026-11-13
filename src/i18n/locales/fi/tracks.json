@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Ohjatut polut",
+    "backToDashboard": "Kojelauta"
+  },
+  "libraryPage": {
+    "pageTitle": "Kirjasto · Theralink",
+    "pageDescription": "Tarvittaessa luettavaa ja pidempiä ohjelmia. Ei kurssipaineita. Napauta se, mikä auttaa juuri nyt.",
+    "heading": "Kirjasto",
+    "backAriaLabel": "Takaisin",
+    "description": "Paikka, johon palata, ei opetussuunnitelma. Mitään tässä ei tarvitse saattaa loppuun. Napauta se, mikä auttaa juuri nyt.",
+    "programsTitle": "Ohjelmat",
+    "programsDescription": "Pidempiä kokonaisuuksia ahdistuksesta, alavireisyydestä, tunteiden säätelystä ja muusta. Lue missä järjestyksessä tahansa. Ei sarjaa menetettäväksi.",
+    "footer": "Saat ohittaa tämän päivän.",
+    "recentlyViewed": "Viimeksi katsotut",
+    "allCategories": "Kaikki",
+    "bookmarkAdd": "Tallenna",
+    "bookmarkRemove": "Tallennettu",
+    "categories": {
+      "anxiety": "Ahdistus",
+      "thinking": "Ajattelu",
+      "acceptance": "Hyväksyminen",
+      "emotions": "Tunteet",
+      "mood": "Mieliala",
+      "burnout": "Loppuunpalaminen",
+      "sleep": "Uni",
+      "self-compassion": "Itsemyötätunto",
+      "relationships": "Ihmissuhteet",
+      "self-esteem": "Itsetunto",
+      "boundaries": "Rajat",
+      "grief": "Suru",
+      "healthy-habits": "Terveelliset tavat",
+      "trauma-informed": "Traumatietoinen tuki",
+      "loneliness": "Yksinäisyys",
+      "life-transitions": "Elämänmuutokset",
+      "work-and-money": "Työ ja raha",
+      "identity-and-meaning": "Identiteetti ja merkitys",
+      "parenting": "Vanhemmuus"
+    }
+  },
+  "list": {
+    "recommended": "Suositeltu sinulle",
+    "allTracks": "Kaikki polut",
+    "progress": "{{percent}} % valmis",
+    "modules": "{{count}} osiota",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Suorita osio",
+    "markComplete": "Merkitse valmiiksi",
+    "next": "Seuraava osio",
+    "previous": "Edellinen",
+    "practice": "Harjoittele nyt",
+    "exercise": "Harjoitus",
+    "content": "Sisältö",
+    "bookmark": "Lisää kirjanmerkki",
+    "bookmarked": "Kirjanmerkki lisätty",
+    "silentMode": "Hiljainen tila",
+    "lowEnergy": "Matalan energian vaihtoehto",
+    "minimumAction": "Pienin mahdollinen askel"
+  },
+  "premium": {
+    "locked": "Premium-sisältö",
+    "upgrade": "Päivitä saadaksesi käyttöoikeuden",
+    "unlockAll": "Avaa kaikki polut"
+  },
+  "completion": {
+    "congratulations": "Onnittelut!",
+    "trackComplete": "Olet suorittanut tämän polun",
+    "nextSteps": "Mitä seuraavaksi?",
+    "exploreMore": "Tutustu lisää polkuihin",
+    "returnToDashboard": "Palaa kojelautaan"
+  },
+  "intro": {
+    "startTrack": "Aloita polku",
+    "continueTrack": "Jatka polkua",
+    "about": "Tietoa tästä polusta",
+    "whatYouWillLearn": "Mitä oppii",
+    "duration": "Kesto",
+    "difficulty": "Vaikeustaso"
+  },
+  "feedback": {
+    "howWasIt": "Miltä tämä osio tuntui?",
+    "helpful": "Hyödyllinen",
+    "notHelpful": "Ei hyödyllinen",
+    "neutral": "Neutraali",
+    "thankYou": "Kiitos palautteestasi!"
+  },
+  "pacing": {
+    "adaptive": "Mukautuva tahti",
+    "adjustedForYou": "Säädetty energiatasosi mukaan",
+    "capacity": "Nykyinen jaksamisesi"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Vakautetaan tilanne ennen etenemistä.",
+    "slowMessage": "Etenemme hitaammin. Se on ok.",
+    "lowDaysCount": "Matalammat päivät lasketaan. Tämä riittää tälle päivälle."
+  },
+  "trackDetailView": {
+    "backToTracks": "Takaisin polkuihin",
+    "importantSafetyNoteTitle": "Tärkeä turvallisuushuomautus",
+    "crisisNoteBody": "Jos olet kriisissä tai ajattelet itsesi vahingoittamista, käytä <1>Hae apua nyt</1> -sivua saadaksesi välitöntä tukea.",
+    "importantNoteTitle": "Tärkeä huomautus",
+    "addictionNoteBody": "Tämä polku tukee itseapua toipumisen rinnalla, ei ammatillisen hoidon korvaajana. Jotkin riippuvuudet vaativat lääketieteellistä valvontaa turvallista vieroitusta varten. Jos tarvitset erikoistunutta tukea, hae apua pätevältä palveluntarjoajalta tai käy <1>Hae apua</1> -sivulla.",
+    "timeAnchorSuffix": "{{anchor}}-ankkuri"
+  },
+  "names": {
+    "managing-anxiety": "Ahdistuksen hallinta",
+    "overcoming-depression": "Masennuksen voittaminen",
+    "building-self-worth": "Itsearvostuksen rakentaminen",
+    "healing-relationships": "Ihmissuhteiden parantaminen",
+    "beating-burnout": "Loppuunpalamisen voittaminen",
+    "stopping-overthinking": "Liiallisen murehtimisen lopettaminen"
+  },
+  "bookmarkButton": {
+    "removedToast": "Poistettu suosikeista",
+    "addedToast": "Lisätty suosikkeihin",
+    "errorTitle": "Virhe",
+    "errorDescription": "Jokin meni pieleen. Yritä uudelleen.",
+    "saved": "Tallennettu",
+    "ariaRemove": "Poista suosikeista",
+    "ariaAdd": "Lisää suosikkeihin"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Etsi mukava asento. Anna hartioidesi laskeutua.",
+      "t15": "Ala huomata hengityksesi. Sitä ei tarvitse muuttaa.",
+      "t30": "Anna itsesi rentoutua hiukan enemmän joka uloshengityksellä.",
+      "t45": "Teet hienoa työtä. Ole vain tässä.",
+      "t60": "Puolimatkassa. Huomaa, miltä kehossasi tuntuu nyt.",
+      "t75": "Anna ajatusten kulkea ohi kuin pilvien.",
+      "t90": "Palauta huomiosi tähän hetkeen.",
+      "t105": "Melkein perillä. Pysyit sen äärellä."
+    },
+    "practiceComplete": "Harjoitus suoritettu",
+    "stayedPresent": "Pysyit läsnä {{minutes}} minuutin ajan. Se vaatii voimaa.",
+    "breatheIn": "Hengitä sisään...",
+    "hold": "Pidätä...",
+    "breatheOut": "Hengitä ulos...",
+    "noPressure": "Ei painetta. Sulje milloin tahansa."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Äänentoisto-ongelma",
+    "srLessonNumber": "Oppitunti {{number}}: ",
+    "ttsLessonIntro": "Oppitunti {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Harjoitus: {{name}}. ",
+    "ttsPurposePrefix": "Tarkoitus: {{purpose}}. ",
+    "ariaLoadingAudio": "Ladataan äänitystä",
+    "ariaPauseAudio": "Keskeytä äänitys",
+    "ariaPlayAudio": "Toista tämän oppitunnin äänitys",
+    "exerciseLabel": "Harjoitus",
+    "purposeLabel": "Tarkoitus: {{purpose}}",
+    "instructionsLabel": "Ohjeet"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Aamu",
+      "midday": "Keskipäivä",
+      "evening": "Ilta",
+      "anytime": "Milloin tahansa"
+    },
+    "audioIssueTitle": "Äänentoisto-ongelma",
+    "lessonFallbackTitle": "Oppitunti {{number}}",
+    "lessonProgress": "Oppitunti {{current}}/{{total}}",
+    "goToLesson": "Siirry oppitunnille {{number}}",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "takeYourTime": "Käytä aikaa joka oppitunnin kanssa.",
+    "whyThisHappens": "Miksi näin tapahtuu",
+    "whatToDo": "Mitä tehdä",
+    "suggestedTime": "Ehdotettu ajankohta: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "Tämän päivän toimi",
+    "lowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan:",
+    "buildingPattern": "Joka kerta kun harjoittelet tätä, rakennat kaavaa, johon mielesi voi luottaa.",
+    "enoughForNow": "Tämä riittää toistaiseksi.",
+    "pause": "Keskeytä",
+    "listen": "Kuuntele",
+    "ttsWhyThisHappens": "Miksi näin tapahtuu.",
+    "ttsWhatToDo": "Mitä tehdä.",
+    "ttsLowEnergyPrefix": "Jos tämä päivä tuntuu raskaalta, tämäkin lasketaan: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Auttoiko tämä tänään?",
+    "subtitle": "Rehellinen vastauksesi auttaa meitä tukemaan sinua paremmin.",
+    "yes": "Kyllä",
+    "somewhat": "Jonkin verran",
+    "no": "Ei",
+    "skip": "Ohita toistaiseksi"
+  },
+  "moduleView": {
+    "backToTrack": "Takaisin polkuun {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Oppitunti {{current}}/{{total}}",
+    "practiceWithGuidance": "Harjoittele ohjatusti (2 min)",
+    "completed": "Suoritettu",
+    "markAsComplete": "Merkitse valmiiksi"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Mihin tämä polku auttaa",
+      "midpoint": "Puolimatkassa. muista, miksi aloitit",
+      "completion": "Sait sen tehtyä. tässä on se, mitä tavoittelit"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Kun tämä oli vaikeaa aiemmin, tämä auttoi"
+  },
+  "timeAnchorBadge": {
+    "morning": "Aamuankkuri",
+    "midday": "Keskipäivän palautuminen",
+    "evening": "Illan rauhoittuminen",
+    "anytime": "Milloin tahansa"
+  },
+  "trackCompletionScreen": {
+    "title": "Suoritit tämän polun",
+    "showingUpCounts": "Paikalle tuleminen lasketaan. Teit työn.",
+    "whatNext": "Mitä seuraavaksi?",
+    "repeatLater": "Toista tämä polku myöhemmin",
+    "repeatLaterDesc": "Palaa tähän, kun tarvitset sitä",
+    "startNext": "Aloita: {{trackName}}",
+    "recommendedNextStep": "Suositeltu seuraava askel",
+    "joinCircle": "Liity piiriin {{circleName}}",
+    "circleLabel": "Piiri {{label}}",
+    "circleTime": "{{day}}isin klo {{time}}",
+    "spotsAvailable_one": "{{count}} paikka saatavilla",
+    "spotsAvailable_other": "{{count}} paikkaa saatavilla",
+    "joinWaitlist": "Liity jonotuslistalle",
+    "joinRelatedCircle": "Liity aiheeseen liittyvään vertaispiiriin",
+    "connectWithOthers": "Ole yhteydessä muihin (valinnainen)",
+    "returnToDashboard": "Palaa kojelautaan",
+    "days": {
+      "sunday": "Sunnuntai",
+      "monday": "Maanantai",
+      "tuesday": "Tiistai",
+      "wednesday": "Keskiviikko",
+      "thursday": "Torstai",
+      "friday": "Perjantai",
+      "saturday": "Lauantai"
+    }
+  },
+  "trackFinder": {
+    "heading": "Kerro, mitä käyt juuri nyt läpi",
+    "placeholder": "Esimerkiksi: Herään jatkuvasti pelätessäni työpäivää",
+    "emptyText": "Mikään ei vastannut näitä sanoja vielä. Kokeile nimetä tunne, kuten ahdistunut, surullinen tai loppuunpalanut.",
+    "openLabel": "Avaa tämä polku"
+  },
+  "trackIntro": {
+    "helpsWith": "Mihin tämä polku auttaa",
+    "forLabel": "Kohderyhmä:",
+    "disclaimer": "Tämä on itseapusisältöä, ei terapiaa tai lääketieteellistä hoitoa. Se ei diagnosoi tai hoida sairauksia. Jos tarvitset ammatillista tukea, hae apua pätevältä palveluntarjoajalta.",
+    "defaultOutcome": "Tämä polku auttaa sinua ymmärtämään, mitä on tekeillä, ja ottamaan pieniä askeleita selviytyäksesi paremmin arjessa.",
+    "whoItsFor": {
+      "anxiety": "Kaikille, jotka kokevat usein huolta tai ahdistavia ajatuksia",
+      "depression": "Kaikille, jotka käyvät läpi alavireisyyttä tai tunnetta irrallisuudesta",
+      "stress": "Kaikille, jotka tuntevat olonsa kuormittuneeksi tai liian venytetyksi",
+      "transition": "Kaikille, jotka navigoivat suurten elämänmuutosten tai epävarmuuden läpi",
+      "relationships": "Kaikille, jotka työskentelevät terveempien suhteiden rakentamiseksi muihin",
+      "grief": "Kaikille, jotka käsittelevät menetystä tai merkittäviä päättymisiä",
+      "selfWorth": "Kaikille, jotka työskentelevät suhteensa itseensä kanssa",
+      "sleep": "Kaikille, joilla on vaikeuksia levon tai nukkumisen kanssa",
+      "addiction": "Kaikille, jotka pyrkivät saamaan takaisin hallinnan riippuvuus- tai pakkomielteisistä kaavoista",
+      "default": "Kaikille, jotka etsivät lempeää, käytännönläheistä tukea"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}}/{{total}} osiota"
+  },
+  "trackToolsSection": {
+    "title": "Polun työkalut",
+    "availableCount": "({{count}} saatavilla)",
+    "backToTools": "← Takaisin työkaluihin",
+    "intro": "Erikoistuneet työkalut tukemaan matkaasi tämän polun läpi.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Altistustikapuu",
+          "description": "Kohtaa pelkoja vaihe vaiheelta seurataen edistymistäsi"
+        },
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Tutki ja muokkaa ahdistavia ajatuksia KBT:n avulla"
+        },
+        "worryTime": {
+          "name": "Huoliajan ajoitin",
+          "description": "Rajaa huolehtiminen määrättyyn aikaikkunaan, jotta se ei vie valtaa päivästäsi"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Loppuunpalamisdiagnostiikka",
+          "description": "Mittaa loppuunpalamisesi kolmessa kliinisessä ulottuvuudessa"
+        },
+        "energyAudit": {
+          "name": "Energia-auditointi",
+          "description": "Kartoita, mikä kuluttaa ja palauttaa energiaasi joka päivä"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Toiminnallisen aktivaation loki",
+          "description": "Aikatauluta toimintaa, joka tuo mielihyvää ja onnistumisen tunnetta"
+        },
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Haasta negatiivisia automaattisia ajatuksia näytön avulla"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Huolipuu",
+          "description": "Päätä, vaatiiko huoli toimintaa vai kannattaako se päästää irti"
+        },
+        "ruminationTimer": {
+          "name": "Märehtimisajastin",
+          "description": "Rajaa märehtiminen 10 minuutin ikkunaan ja ohjaa huomio sitten muualle"
+        },
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Katkaise kehä tutkimalla ajatustesi näyttöä"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Muokkaa katastrofaalisia tai hyödyttömiä stressin ajamia ajatuksia"
+        },
+        "worryTime": {
+          "name": "Huoliajan ajoitin",
+          "description": "Rajaa stressiajattelu määrättyyn aikaikkunaan"
+        },
+        "energyAudit": {
+          "name": "Energia-auditointi",
+          "description": "Tunnista, mikä kuluttaa energiaasi, ja palauta tasapaino"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Viestintämallit",
+          "description": "Valmiita käsikirjoituksia vaikeisiin keskusteluihin"
+        },
+        "boundaryBuilder": {
+          "name": "Rajojen rakentaja",
+          "description": "Määrittele, harjoittele ja seuraa henkilökohtaisia rajojasi"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Sisäisen kriitikon kääntäjä",
+          "description": "Käännä ankara itsekritiikki itsemyötätuntoiseksi kieleksi"
+        },
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Haasta uskomuksia, joita sisäinen kriitikkosi käyttää sinua vastaan"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP-taito",
+          "description": "DBT:n fysiologinen tekniikka. vähentää ylivoimaisia tunteita nopeasti"
+        },
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Tutki ajatuksia, jotka ajavat tunteiden säätelyn häiriöitä"
+        },
+        "ruminationTimer": {
+          "name": "Märehtimisajastin",
+          "description": "Rajaa kehämäiset tunneajatukset tiettyyn aikaikkunaan"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Sosiaalisen varmuuden seuranta",
+          "description": "Aseta ja seuraa pieniä sosiaalisia altistushaasteita rakentaaksesi varmuutta"
+        },
+        "innerCriticTranslator": {
+          "name": "Sisäisen kriitikon kääntäjä",
+          "description": "Käsittele itsekriittistä ääntä, joka vaikeuttaa sosiaalisia tilanteita"
+        },
+        "communicationTemplates": {
+          "name": "Viestintämallit",
+          "description": "Käsikirjoituksia keskustelujen aloittamiseen ja ylläpitämiseen"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Keskittymislohkojen ajoitin",
+          "description": "Pomodoro-tyylisiä lohkoja häiriölokilla syvän työn suojaamiseksi"
+        },
+        "ruminationTimer": {
+          "name": "Märehtimisajastin",
+          "description": "Estä mielen kehämäisiä kierroksia häiritsemästä keskittymistäsi"
+        },
+        "worryTime": {
+          "name": "Huoliajan ajoitin",
+          "description": "Pysäytä tunkeileva huoli, jotta se ei häiritse keskittymistä"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Muutosvalmiuden työkirja",
+          "description": "Tunnista muutosvaiheesi ja se, mitä tarvitset edetäksesi"
+        },
+        "worryTree": {
+          "name": "Huolipuu",
+          "description": "Erota toimintaa vaativa epävarmuus asioista, joihin et voi vaikuttaa"
+        },
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Haasta katastrofaalista ajattelua siitä, mitä muutos tarkoittaa"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Himojen ratsastuksen ajastin",
+          "description": "15 minuutin ohjattu tekniikka himojen kestämiseksi niiden mukaan toimimatta"
+        },
+        "behavioralActivation": {
+          "name": "Toiminnallisen aktivaation loki",
+          "description": "Korvaa himon ajama käyttäytyminen myönteisellä toiminnalla"
+        },
+        "thoughtChallenger": {
+          "name": "Ajatusten haastaja",
+          "description": "Haasta järkeistäviä ajatuksia, jotka edeltävät retkahdusta"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Jäsenneltyjä itseapuohjelmia asiantuntijoiden suunnittelemilla osioilla.",
+    "riskFlagNotice": "Pääsy polkuihin on tilapäisesti rajoitettu. Käy Hae apua -sivulla.",
+    "saveProgressError": "Edistymistäsi ei voitu tallentaa. Yritä uudelleen.",
+    "saveFeedbackError": "Palautettasi ei voitu tallentaa, mutta edistymisesi on yhä tallennettu.",
+    "premiumGate": {
+      "title": "Ohjatut polut ovat Premium-ominaisuus",
+      "description": "Avaa kaikki ohjatut itseapupolut, joissa on jäsenneltyjä osioita pysyvien taitojen rakentamiseen.",
+      "features": [
+        "6+ jäsenneltyä oppimispolkua",
+        "Asiantuntijoiden suunnittelemia osioita",
+        "Edistymisen seuranta ja virstanpylväät",
+        "Henkilökohtainen tahdittaminen"
+      ]
+    }
+  }
+}
