@@ -1317,5 +1317,407 @@
       "Bruk «Neste steg» for å gå videre tidlig, eller la tidtakeren gå ut. Begge veier fører deg videre.",
       "Etter det siste steget, legg merke til åndedrettet ditt før du trykker «Jeg er ferdig»."
     ]
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Kunne ikke lagre dette. Det teller fortsatt, men vi kunne ikke registrere det",
+    "oneWordPlaceholder": "Ett ord",
+    "howToSummary": "Å sette ett ord på en følelse roer den delen av hjernen som driver den. Velg et ord, sitt med det i en kort pause, si deretter hvordan det føles.",
+    "howToSteps": [
+      "Trykk på et av de foreslåtte ordene, eller skriv ditt eget.",
+      "Si setningen til deg selv og la ordet være der uten å forsøke å fikse det.",
+      "Vent ut den korte pausen, eller trykk «Hopp over pausen» hvis du er klar tidligere.",
+      "Trykk «Jeg er ferdig» for å avslutte, eller «Navngi noe annet» for å prøve et annet ord."
+    ]
+  },
+  "changeReadiness": {
+    "title": "Arbeidsark for endringsberedskap",
+    "description": "Vurder hvor du er i endringsprosessen.",
+    "toastSavedTitle": "Arbeidsark lagret",
+    "toastSaveFailedTitle": "Kunne ikke lagre",
+    "stages": {
+      "precontemplation": {
+        "name": "Ikke-overveielse",
+        "description": "Tenker ikke ennå på å endre. eller føler at endring ikke er mulig."
+      },
+      "contemplation": {
+        "name": "Overveielse",
+        "description": "Bevisst at endring kan være nødvendig. men ambivalent eller ikke forpliktet ennå."
+      },
+      "preparation": {
+        "name": "Forberedelse",
+        "description": "Gjør seg klar. bygger motivasjon og planlegger første steg."
+      },
+      "action": {
+        "name": "Handling",
+        "description": "Gjør aktivt endringer. anstrengelsen er høy, støtte er avgjørende."
+      },
+      "maintenance": {
+        "name": "Vedlikehold",
+        "description": "Opprettholder fremgang. håndterer tilbakeslag og forsterker nye mønstre."
+      }
+    },
+    "save": "Lagre",
+    "saved": "Arbeidsark lagret!",
+    "history": "Historikk",
+    "howToSummary": "Basert på Stadier av endring-modellen, hjelper dette arbeidsarket deg å finne ut nøyaktig hvor du er med en overgang, så du kan ta det neste realistiske steget i stedet for å presse mot et som er for langt fremme.",
+    "howToSteps": [
+      "Beskriv den spesifikke endringen eller overgangen du navigerer.",
+      "Velg stadiet som ærlig matcher hvor du er akkurat nå. Ikke hvor du ønsker du var.",
+      "Svar på reflektasjonsimpulsene for det stadiet.",
+      "Lagre det og gjenbesøk senere for å se hvordan stadiet ditt har endret seg over tid."
+    ]
+  },
+  "common": {
+    "cancel": "Avbryt",
+    "save": "Lagre",
+    "back": "Tilbake",
+    "next": "Neste",
+    "delete": "Slett",
+    "howItWorks": "Hvordan det fungerer"
+  },
+  "burnoutDiagnostic": {
+    "title": "Utbrenthetsdiagnose",
+    "description": "En 2-3 minutters vurdering for å forstå din nåværende risiko for utbrenthet.",
+    "introListLabel": "Denne vurderingen evaluerer tre utbrenthetsdimensjoner:",
+    "dimensions": {
+      "overload": {
+        "label": "Overbelastning",
+        "desc": "For mye krav, for lite kapasitet"
+      },
+      "underRecovery": {
+        "label": "Underopphenting",
+        "desc": "Utilstrekkelig hvile og gjenoppbygging"
+      },
+      "meaningErosion": {
+        "label": "Meningsutgravning",
+        "desc": "Frakobling fra formål"
+      }
+    },
+    "historyMeaningShort": "Mening",
+    "startAssessment": "Start vurdering",
+    "historyTitle": "Vurderingshistorikk",
+    "noPreviousAssessments": "Ingen tidligere vurderinger.",
+    "resultsTitle": "Dine resultater",
+    "overallRisk": "Generell risiko for utbrenthet",
+    "recommendedNextSteps": "Anbefalte neste steg",
+    "takeAgain": "Ta på nytt",
+    "questionProgress": "Spørsmål {{current}} av {{total}}",
+    "saving": "Lagrer...",
+    "seeResults": "Se resultater",
+    "saveFailed": "Kunne ikke lagre vurdering",
+    "questions": {
+      "q1": {
+        "text": "Jeg føler at jeg har for mange ansvarsområder akkurat nå."
+      },
+      "q2": {
+        "text": "Jeg sliter med å fullføre oppgaver som tidligere føltes overkommelige."
+      },
+      "q3": {
+        "text": "Jeg føler meg overveldet av gjøre-listen min."
+      },
+      "q4": {
+        "text": "Jeg har ikke nok tid til hvile eller hobbyer."
+      },
+      "q5": {
+        "text": "Selv etter å ha sovet, føler jeg meg fortsatt trett."
+      },
+      "q6": {
+        "text": "Jeg kan ikke huske siste gang jeg følte meg virkelig avslappet."
+      },
+      "q7": {
+        "text": "Arbeidet mitt føles meningsløst eller poengløst."
+      },
+      "q8": {
+        "text": "Jeg føler meg frakoblet fra hvorfor jeg begynte med det jeg gjør."
+      },
+      "q9": {
+        "text": "Jeg går gjennom bevegelsene uten å føle meg engasjert."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Ikke i det hele tatt",
+      "rarely": "Sjelden",
+      "sometimes": "Noen ganger",
+      "often": "Ofte",
+      "always": "Alltid"
+    },
+    "riskLevels": {
+      "low": "Lav risiko",
+      "moderate": "Moderat risiko",
+      "high": "Høy risiko",
+      "critical": "Kritisk",
+      "lowDesc": "Svarene dine tyder på at ting er mestbart akkurat nå.",
+      "moderateDesc": "Noe reell belastning viser seg. Verdt noen få små endringer før det bygger seg videre.",
+      "highDesc": "Dette er mye å bære. Stegene under er verdt å handle på, ikke bare lese.",
+      "criticalDesc": "Svarene dine beskriver et nivå av belastning som er vanskelig å opprettholde. Vennligst overvei også å snakke med terapeuten din eller en annen fagperson om dette."
+    },
+    "recommendations": {
+      "overload": [
+        "Gå gjennom forpliktelsene dine og identifiser 1-2 ting å delegere eller slippe",
+        "Sett harde grenser på arbeidstimene dine denne uken",
+        "Øv på å si «ikke akkurat nå» til nye forespørsler"
+      ],
+      "underRecovery": [
+        "Planlegg 2 «gjenopprettingsblokker» på minst 30 minutter denne uken",
+        "Forbedre søvnhygiene: samme leggetid, ingen skjermer 1t før",
+        "Legg til en behagelig aktivitet som ikke er produktiv"
+      ],
+      "meaningErosion": [
+        "Koble til din opprinnelige motivasjon på nytt. skriv dagbok om hvorfor du begynte",
+        "Finn en liten måte å legge til kreativitet eller autonomi i rutinen din",
+        "Planlegg tid med mennesker som gir deg energi"
+      ],
+      "highScore": [
+        "Overvei å snakke med en fagperson innen psykisk helse",
+        "Dette er et signal om å gjøre betydelige endringer. press deg ikke gjennom alene"
+      ]
+    },
+    "howToSummary": "Denne vurderingen måler utbrenthet på tvers av tre dimensjoner så du kan se hva som faktisk driver den, ikke bare at du føler deg utbrent.",
+    "howToSteps": [
+      "Svar ærlig basert på hvordan du har følt deg nylig, ikke hvordan du tror du bør føle deg.",
+      "Gå gjennom alle de ni spørsmålene. Hvert gir informasjon til en av de tre dimensjonene under.",
+      "Gjennomgå resultatene dine og de anbefalte neste stegene for din primære dimensjon.",
+      "Ta den på nytt periodisk og sjekk historikken din for å se om ting forbedrer seg."
+    ],
+    "recommendationsBasedOn": "Basert hovedsakelig på din {{dimension}}-poengsum. Det er der disse vil hjelpe mest.",
+    "recommendationsBalanced": "Dine tre områder er ganske balanserte, så disse dekker litt av alt."
+  },
+  "tippSkillTool": {
+    "title": "TIPP-ferdighet. DBT-regulering",
+    "description": "TIPP målretter kroppens fysiologi for raskt å redusere overveldende følelser. Velg en teknikk.",
+    "techniques": {
+      "temperature": {
+        "label": "Temperatur",
+        "tagline": "Avkjøl nervesystemet ditt raskt",
+        "steps": [
+          "Fyll en bolle med kaldt vann eller hold en ispose.",
+          "Ta et dypt åndedrett og hold det (om behagelig).",
+          "Dypp ansiktet ditt i kaldt vann i 30 sekunder, ELLER hold isposen mot ansiktet/håndleddene dine.",
+          "Fokuser på den fysiske sansningen. kulde overstyrer emosjonell intensitet.",
+          "Gjenta 2-3 ganger etter behov."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Intens trening",
+        "tagline": "Brenn av emosjonell energi",
+        "steps": [
+          "Velg en intens bevegelse: hoppe jumping jacks, løpe på stedet, armhevinger, eller gå i trapper raskt.",
+          "Gå så hardt du kan i 20 minutter. eller minst 5 minutter hvis 20 ikke er mulig.",
+          "Fokuser på åndedrettet og kroppen din, ikke følelsen.",
+          "Etterpå: sakke ned gradvis, strekk, drikk vann.",
+          "Legg merke til hvordan den emosjonelle intensiteten din har endret seg."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Rolig pusting",
+        "tagline": "Aktiver det roende systemet ditt",
+        "steps": [
+          "Sitt eller ligg i en behagelig posisjon.",
+          "Pust sakte inn gjennom nesen i 4 tellinger.",
+          "Hold i 1 telling.",
+          "Pust sakte ut gjennom munnen i 6 tellinger.",
+          "Utpustet må være lengre enn innpustet. dette aktiverer det parasympatiske systemet ditt.",
+          "Gjenta i minst 2 minutter."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Progressiv muskelavslapning",
+        "tagline": "Frigjør lagret spenning gruppe for gruppe",
+        "steps": [
+          "Start ved føttene dine. spenn dem så hardt som mulig i 10 sekunder.",
+          "Slipp plutselig og legg merke til avslapningen. Pust.",
+          "Beveg deg til leggene dine, deretter lårene, deretter magen.",
+          "Fortsett: hender → underarmer → skuldre → ansikt.",
+          "Avslutt med å spenne hele kroppen samtidig, slipp deretter helt.",
+          "Hvil i avslapningen i 1-2 minutter."
+        ]
+      }
+    },
+    "preRateTitle": "Før du starter: vurder din nød",
+    "helpsMeasure": "Dette hjelper deg å måle om {{label}}-teknikken fungerte for deg.",
+    "scaleNone": "0. Ingen",
+    "scaleUnbearable": "10. Uutholdelig",
+    "begin": "Begynn {{label}}",
+    "pause": "Pause",
+    "start": "Start",
+    "nextStep": "Neste steg",
+    "doneRate": "Gjort. vurder hvordan du har det",
+    "postRateTitle": "Etterpå: hvor intens er din nød nå?",
+    "saveFinish": "Lagre og fullfør",
+    "saving": "Lagrer…",
+    "sessionRecorded": "Sesjon registrert",
+    "distressDropped": "Nøden din falt med {{points}} poeng. det er reell regulering.",
+    "savedGeneric": "Lagret. Konsistent øving bygger reguleringskapasitet over tid.",
+    "useAnotherTechnique": "Bruk en annen teknikk",
+    "toastSaved": "TIPP-sesjon lagret",
+    "toastSaveFailed": "Kunne ikke lagre. prøv igjen",
+    "howToSummary": "TIPP bruker kroppens fysiologi for å bringe ned overveldende følelser raskt. Velg én teknikk og følg den gjennom.",
+    "howToSteps": [
+      "Velg teknikken som passer det du har tilgjengelig akkurat nå.",
+      "Vurder hvor intens følelsen er før du starter.",
+      "Følg stegene for den teknikken.",
+      "Vurder intensiteten igjen etterpå for å se hva som endret seg."
+    ]
+  },
+  "attachmentStylesGuide": {
+    "title": "Tilknytningsstiler",
+    "description": "Hvordan du lærte å knytte deg til andre tidlig i livet former dine relasjonsmønstre i dag. Bevissthet er det første steget til endring.",
+    "keyTakeawayLabel": "Viktig lærdom",
+    "keyTakeaway": "Tilknytningsstiler er ikke faste. Med bevissthet og øving. ofte i terapi. kan du utvikle «opptjent trygg» tilknytning over tid. De fleste mennesker viser en blanding av stiler avhengig av kontekst.",
+    "styles": {
+      "secure": {
+        "name": "Trygg",
+        "core": "Komfortabel med nærhet og uavhengighet",
+        "traits": [
+          "Stoler på andre og seg selv",
+          "Kommuniserer behov åpent",
+          "Håndterer konflikt konstruktivt",
+          "Kan være alene uten angst"
+        ]
+      },
+      "anxious": {
+        "name": "Engstelig",
+        "core": "Lengter etter nærhet men frykter avvisning",
+        "traits": [
+          "Trenger hyppig forsikring",
+          "Hyperbevisst om partnerens humør",
+          "Frykt for å bli forlatt",
+          "Kan bli klengete under stress"
+        ]
+      },
+      "avoidant": {
+        "name": "Unnvikende",
+        "core": "Verdsetter uavhengighet, ukomfortabel med sårbarhet",
+        "traits": [
+          "Trekker seg tilbake når ting blir nære",
+          "Vanskeligheter med å uttrykke følelser",
+          "Verdsetter selvstendighet høyt",
+          "Kan virke fjern eller avfeiende"
+        ]
+      },
+      "disorganised": {
+        "name": "Desorganisert",
+        "core": "Vil ha nærhet men frykter det. skyv-trekk-dynamikk",
+        "traits": [
+          "Uforutsigbar i relasjoner",
+          "Vanskeligheter med å stole på andre",
+          "Kan svinge mellom engstelig og unnvikende",
+          "Ofte knyttet til tidlig traume"
+        ]
+      }
+    },
+    "howToSummary": "Hvordan du lærte å knytte deg til andre tidlig i livet former dine relasjonsmønstre nå. Trykk på hver stil for å se egenskapene.",
+    "howToSteps": [
+      "Trykk på hver tilknytningsstil for å lese dens kjernemønster og egenskaper.",
+      "Legg merke til hvilken stil(er) som høres mest ut som deg. De fleste er en blanding avhengig av relasjonen.",
+      "Bruk dette som et utgangspunkt for selvforståelse, ikke en fast merkelapp."
+    ]
+  },
+  "stressResponseExplainer": {
+    "title": "Stressresponsen",
+    "description": "Nervesystemet ditt har fire automatiske reaksjoner på opplevd fare. Ingen er «feil». de er overlevelsesstrategier.",
+    "signsOf": "Tegn på {{name}}-respons:",
+    "keyTakeawayLabel": "Viktig lærdom",
+    "keyTakeaway": "Disse reaksjonene er automatiske. kroppen din prøver å beskytte deg. Å lære å gjenkjenne hvilken reaksjon du som standard går til hjelper deg å velge en mer bevisst reaksjon.",
+    "tryTipp": "Prøv TIPP-ferdigheten for regulering →",
+    "responses": {
+      "fight": {
+        "name": "Kjemp",
+        "description": "Konfrontasjon, sinne, aggresjon, følelsen av behov for å kontrollere",
+        "signs": [
+          "Sammenbitt kjeve eller never",
+          "Hevet stemme",
+          "Impuls til å argumentere",
+          "Følelsen av å være «opphisset»"
+        ]
+      },
+      "flight": {
+        "name": "Flykt",
+        "description": "Rømning, unngåelse, rastløshet, impuls til å forlate",
+        "signs": [
+          "Rastløse bein",
+          "Vansker med å sitte stille",
+          "Impuls til å løpe bort",
+          "Unngåelse av situasjoner"
+        ]
+      },
+      "freeze": {
+        "name": "Frys",
+        "description": "Nedstengning, nummenhet, dissosiasjon, følelsen av å være fastlåst",
+        "signs": [
+          "Følelsen av å være «tom»",
+          "Ikke i stand til å bevege seg eller tale",
+          "Blir borte i tankene",
+          "Følelsen av å være frakoblet"
+        ]
+      },
+      "fawn": {
+        "name": "Smisk",
+        "description": "Behagesøking, overtilpasning, undertrykking av egne behov",
+        "signs": [
+          "Er enig for å unngå konflikt",
+          "Vanskeligheter med å si nei",
+          "Prioriterer andres følelser",
+          "Mister følelsen av seg selv"
+        ]
+      }
+    },
+    "howToSummary": "Nervesystemet ditt har fire automatiske reaksjoner på opplevd fare. Trykk på hver for å se tegnene og lære hvilken du går til som standard.",
+    "howToSteps": [
+      "Trykk på hver respons for å se tegnene.",
+      "Legg merke til hvilken som føles mest kjent for deg under stress.",
+      "Prøv den foreslåtte reguleringsteknikken når du legger merke til at responsen skjer."
+    ]
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Toleransvinduet",
+    "description": "Nervesystemet ditt har et «vindu» der du kan mestre stress. Utenfor dette vinduet blir du dysregulert.",
+    "keyTakeawayLabel": "Viktig lærdom",
+    "keyTakeaway": "Traume, stress, og søvnmangel smalner alle vinduet ditt. Terapi, reguleringsferdigheter, og egenomsorg utvider det. Målet er ikke å aldri forlate vinduet ditt. det er å komme tilbake raskere.",
+    "tryBreathing": "Prøv åndedretts- og jordingsøvelser →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hyperaktivering",
+        "position": "Over vinduet",
+        "description": "For aktivert. kjemp/flykt-modus",
+        "signs": [
+          "Angst, panikk, raseri",
+          "Raske tanker",
+          "Hypervigilans",
+          "Vansker med å sove"
+        ],
+        "regulation": "Jording, rolig pusting, kaldt vann (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Toleransvinduet",
+        "position": "Optimal sone",
+        "description": "Regulert. i stand til å tenke, føle, og fungere",
+        "signs": [
+          "Kan bearbeide følelser",
+          "Tenker klart",
+          "Koblet til kroppen",
+          "Til stede i øyeblikket"
+        ],
+        "regulation": "Dette er der du vil være. målet for reguleringsferdigheter"
+      },
+      "hypoarousal": {
+        "name": "Hypoaktivering",
+        "position": "Under vinduet",
+        "description": "Nedstengning. frys/kollaps-modus",
+        "signs": [
+          "Nummenhet, flathet",
+          "Frakobling, dissosiasjon",
+          "Følelsen av å være «tåket»",
+          "Mangel på energi eller motivasjon"
+        ],
+        "regulation": "Bevegelse, sensorisk stimulering, temperaturendring"
+      }
+    },
+    "howToSummary": "Nervesystemet ditt har en sone der du kan mestre stress godt. Les hver sone for å gjenkjenne når du har forlatt den og hva som hjelper deg komme tilbake.",
+    "howToSteps": [
+      "Les gjennom alle tre sonene for å forstå hele spekteret.",
+      "Legg merke til hvilken sone du er i akkurat nå.",
+      "Prøv den foreslåtte reguleringsteknikken for den sonen for å hjelpe deg komme tilbake til vinduet ditt."
+    ]
   }
 }
