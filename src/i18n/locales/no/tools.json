@@ -943,5 +943,379 @@
       "Utkast et kort svarmanus du kan si høyt i øyeblikket.",
       "Marker den «brukt» hver gang du sier det. Det bygger trygghet at det blir lettere."
     ]
+  },
+  "communicationTemplates": {
+    "title": "Kommunikasjonsmaler",
+    "description": "Ferdige manus for vanskelige samtaler.",
+    "customizePlaceholder": "Tilpass manuset ditt...",
+    "copied": "Kopiert til utklippstavlen!",
+    "customize": "Tilpass",
+    "toastCopiedTitle": "Kopiert!",
+    "toastCopiedDescription": "Manus kopiert til utklippstavlen.",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Sette en grense",
+        "script": "Jeg bryr meg om forholdet vårt, og jeg må være ærlig med deg. Når [situasjon], føler jeg [følelse]. Fremover trenger jeg [spesifikk grense]. Jeg håper du kan forstå at dette handler om å ta vare på meg selv, ikke å avvise deg.",
+        "placeholders": [
+          "situasjon",
+          "følelse",
+          "spesifikk grense"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Si nei med stil",
+        "script": "Takk for at du tenkte på meg. Jeg kan ikke [forespørsel] akkurat nå. Jeg setter pris på at du forstår.",
+        "placeholders": [
+          "forespørsel"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Be om hjelp",
+        "script": "Jeg sliter med [situasjon] og kunne virkelig trenge litt støtte. Kunne du hjelpe meg med [spesifikk forespørsel]? Det ville betydd mye for meg.",
+        "placeholders": [
+          "situasjon",
+          "spesifikk forespørsel"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Uttrykke skuffelse",
+        "script": "Jeg vil dele noe som har vært på sinnet mitt. Da [hendelsen skjedde], følte jeg meg skuffet fordi jeg hadde hoper på [forventning]. Jeg klandrer deg ikke. Jeg ville bare at du skulle vite hvordan det påvirket meg.",
+        "placeholders": [
+          "hendelsen skjedde",
+          "forventning"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Gi konstruktiv tilbakemelding",
+        "script": "Jeg har lagt merke til [spesifikk atferd] og jeg ville dele mitt perspektiv. Jeg tenker [observasjon/innvirkning]. Hva tenker du om dette? Jeg er åpen for å høre din side.",
+        "placeholders": [
+          "spesifikk atferd",
+          "observasjon/innvirkning"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "Be om tilgivelse på ekte",
+        "script": "Jeg vil be om tilgivelse for [spesifikk handling]. Jeg kan se hvordan det påvirket deg, og jeg tar ansvar for min del. Jeg er forpliktet til [spesifikk endring]. Kan vi snakke om hvordan vi går videre?",
+        "placeholders": [
+          "spesifikk handling",
+          "spesifikk endring"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Starte en vanskelig samtale",
+        "script": "Det er noe jeg har tenkt å ta opp. Jeg har følt meg [følelse] fordi jeg trenger mer [behov]. Ville du være åpen for [spesifikk forespørsel]?",
+        "placeholders": [
+          "følelse",
+          "behov",
+          "spesifikk forespørsel"
+        ]
+      }
+    ],
+    "howToSummary": "Forhåndsskrevne manus for vanskelige samtaler. Velg én, fyll inn blankene for din situasjon, og bruk den som den er eller som et utgangspunkt.",
+    "howToSteps": [
+      "Bla gjennom etter kategori eller se gjennom alle malene for samtalen du behøver.",
+      "Trykk på en mal for å åpne den og fylle inn de parenteserte delene med dine egne detaljer.",
+      "Rediger ordlyden fritt til det hørtes ut som noe du faktisk ville sagt.",
+      "Kopier den for å bruke med en gang, eller lagre den som favoritt for neste gang."
+    ],
+    "fillInParts": "Fyll inn disse delene:",
+    "categories": {
+      "boundaries": "Grenser",
+      "help": "Be om hjelp",
+      "feelings": "Uttrykke følelser",
+      "feedback": "Gi tilbakemelding",
+      "repair": "Gjenoppretting og tilgivelse",
+      "needs": "Uttrykke behov"
+    },
+    "allCategoriesFilter": "Alle",
+    "yourFavorites": "Dine favoritter ({{count}})",
+    "saveButtonLabel": "Lagre",
+    "savedButtonLabel": "Lagret",
+    "copiedButtonLabel": "Kopiert!",
+    "copyToClipboardButtonLabel": "Kopier til utklippstavlen"
+  },
+  "crisisCopingPlan": {
+    "title": "Krisemestringsplan",
+    "description": "Opprett en personlig tilpasset sikkerhetsplan for vanskelige øyeblikk.",
+    "introText": "En strukturert sikkerhetsplan basert på Stanley-Brown-modellen. Fullfør denne med terapeuten din eller på egen hånd.",
+    "warningSigns": "Varseltegn",
+    "copingStrategies": "Mestringsstrategier",
+    "trustedContacts": "Betrodde kontakter",
+    "professionals": "Fagpersoner",
+    "safeEnvironment": "Trygt miljø",
+    "reasonsToLive": "Grunner til å leve",
+    "namePlaceholder": "Navn",
+    "phonePlaceholder": "Telefon",
+    "serviceNamePlaceholder": "Navn / tjeneste",
+    "safeEnvironmentPlaceholder": "Steg du kan ta for å gjøre miljøet ditt tryggere...",
+    "reasonsPlaceholder": "Hva betyr mest for deg. mennesker, mål, verdier...",
+    "saved": "Plan lagret!",
+    "savedDesc": "Krisemestringsplanen din har blitt oppdatert.",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Varseltegn",
+        "subtitle": "Hvilke tanker, følelser, eller situasjoner sier deg at en krise kan være i utvikling?",
+        "placeholder": "f.eks. Vansker med å sove, trekker seg bort fra venner..."
+      },
+      "internalCoping": {
+        "title": "2. Interne mestringsstrategier",
+        "subtitle": "Ting du kan gjøre på egen hånd for å ta tankene bort fra problemer",
+        "placeholder": "f.eks. Gå en tur, hør på musikk, ta en dusj..."
+      },
+      "distractionPeople": {
+        "title": "3. Folk som kan distrahere",
+        "subtitle": "Mennesker og sosiale innstillinger som gir distraksjon",
+        "placeholder": "f.eks. Ring søsteren min, besøk en kafé..."
+      },
+      "distractionPlaces": {
+        "title": "4. Trygge steder",
+        "subtitle": "Steder du kan gå til for å føle deg tryggere",
+        "placeholder": "f.eks. Biblioteket, en venns hus..."
+      }
+    },
+    "supportContactsTitle": "5. Folk jeg kan kontakte for hjelp",
+    "supportContactsSubtitle": "Mennesker du kan ta kontakt med når du trenger støtte",
+    "professionalsTitle": "6. Fagpersoner og krisetelefoner",
+    "professionalsSubtitle": "Terapeuter, allmennleger, krisetelefoner (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Å gjøre miljøet trygt",
+    "reasonsForLivingTitle": "8. Mine grunner til å leve",
+    "saveSafetyPlanBtn": "Lagre sikkerhetsplan",
+    "toastSavedTitle": "Sikkerhetsplan lagret",
+    "howToSummary": "Bygg sikkerhetsplanen din nå, mens du er rolig, så den er klar akkurat når du trenger den mest.",
+    "howToSteps": [
+      "Fyll inn varseltegnene og mestringsstrategiene dine ærlig. Denne planen er bare for deg.",
+      "Legg til mennesker og steder som hjelper deg å føle deg distrahert eller jordet.",
+      "List støttekontakter og fagpersoner slik at nummerne allerede er på ett sted.",
+      "Lagre den, og kom tilbake for å oppdatere den når situasjonen din endrer seg."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "Innerkritiker-tolk",
+    "description": "Omform hard selvtale til medfølende språk.",
+    "criticPlaceholder": "Skriv den harde tingen du sier til deg selv...",
+    "compassionatePlaceholder": "Omskriv med vennlighet og forståelse...",
+    "guidingPrompts": [
+      "Hva ville du sagt til en venn i denne situasjonen?",
+      "Hva er frykten eller behovet bak denne kritikken?",
+      "Kan du legge til kontekst eller erkjenne vansken?"
+    ],
+    "examples": [
+      {
+        "critic": "Du er så lat.",
+        "compassionate": "Du føler deg trett og sliter med motivasjonen. Det er greit. alle har dager med lite energi."
+      },
+      {
+        "critic": "Du er en fiasko.",
+        "compassionate": "Du møter utfordringer akkurat nå. Å slite definerer ikke din verdi."
+      },
+      {
+        "critic": "Ingen liker deg.",
+        "compassionate": "Du føler deg ensom og frakoblet. Å ta kontakt krever mot."
+      }
+    ],
+    "saved": "Oversettelse lagret!",
+    "journal": "Dagbok",
+    "innerCriticSays": "Innerkritikeren sier:",
+    "compassionateTranslationLabel": "Medfølende oversettelse:",
+    "tryThis": "Prøv dette:",
+    "nextTip": "Neste tips",
+    "saveToLibrary": "Lagre i biblioteket",
+    "needInspiration": "Trenger du inspirasjon? Prøv et eksempel:",
+    "yourKinderVocabulary": "Ditt mildere vokabular",
+    "backToTranslator": "Tilbake til tolken",
+    "noTranslationsSaved": "Ingen oversettelser lagret ennå",
+    "startTranslating": "Begynn å oversette",
+    "toastSavedTitle": "Oversettelse lagret",
+    "toastSavedDescription": "Lagt til i ditt mildere vokabularbibliotek.",
+    "toastDeletedTitle": "Slettet",
+    "toastDeletedDescription": "Oversettelse fjernet.",
+    "howToSummary": "Når innerkritikeren din blir høylytt, hjelper dette verktøyet deg å fange den harde tanken og omskrive den med en mildere, mer ærlig stemme.",
+    "howToSteps": [
+      "Skriv ned nøyaktig hva innerkritikeren din sier.",
+      "Bruk en veiledende impuls hvis du sitter fast på hvordan å svare.",
+      "Skriv en medfølende, mer balansert oversettelse av den tanken.",
+      "Lagre den i biblioteket ditt slik at du kan komme tilbake til den senere."
+    ]
+  },
+  "sessionPrep": {
+    "title": "Samtaleforberedelse",
+    "description": "Forbered deg til terapisamtalen din med veiledede impulser.",
+    "weekHighlights": "Ukens høydepunkter",
+    "weekHighlightsPlaceholder": "Viktige hendelser, situasjoner, eller øyeblikk som stakk seg ut…",
+    "emotionalTone": "Følelsesmessig tone",
+    "emotionalTonePlaceholder": "Følelsesmessig tone for uken. f.eks. engstelig, mer forhåpningsfull, utslitt…",
+    "topicToExplore": "Tema å utforske",
+    "topicToExplorePlaceholder": "Temaet, tematikken, eller følelsen du mest vil utforske…",
+    "questionsForTherapist": "Spørsmål til terapeuten",
+    "questionsPlaceholder": "Noe du har lurt på eller vil spørre om…",
+    "save": "Lagre",
+    "saved": "Samtaleforberedelse lagret!",
+    "digestHeading": "Sammendrag før samtalen",
+    "digestSubheading": "Forbered deg til terapisamtalen din. terapeuten din kan se disse notatene",
+    "lastSaved": "Sist lagret {{time}}",
+    "weekEventsLabel": "Hva skjedde denne uken?",
+    "howFeltLabel": "Hvordan hadde du det generelt?",
+    "bringToSessionLabel": "Hva vil du ta opp i samtalen?",
+    "questionsForTherapistLabel": "Spørsmål til terapeuten din",
+    "savingBtn": "Lagrer…",
+    "saveNotesBtn": "Lagre forberedelsesnotater",
+    "hidePreviousNotes": "Skjul tidligere notater ({{count}} lagret)",
+    "showPreviousNotes": "Vis tidligere notater ({{count}} lagret)",
+    "nothingSavedYet": "Ingenting lagret ennå.",
+    "fillInPrompt": "Fyll inn det som er på sinnet ditt før neste samtale.",
+    "toastSavedTitle": "Samtaleforberedelse lagret",
+    "toastSavedDescription": "Notatene dine er klare for neste samtale.",
+    "toastSaveFailedTitle": "Kunne ikke lagre notatene dine",
+    "howToSummary": "Noter hva som skjedde denne uken og hva du vil ta opp, så du kommer forberedt til neste samtale i stedet for å prøve å huske alt på stedet.",
+    "howToSteps": [
+      "Noter ukens hendelser og hvordan de føltes mens de fortsatt er ferske.",
+      "Skriv ned den ene tingen du mest vil ta opp.",
+      "Legg til eventuelle spørsmål du vil spørre terapeuten din.",
+      "Lagre den, og ta den opp rett før samtalen starter."
+    ]
+  },
+  "triggerTracker": {
+    "title": "Utløsersporing",
+    "description": "Identifiser mønstre i hva som utløser sterke følelser.",
+    "emotionPlaceholder": "Eller skriv din egen følelse...",
+    "addTrigger": "Legg til utløser",
+    "situation": "Situasjon",
+    "emotion": "Følelse",
+    "intensity": "Intensitet",
+    "copingUsed": "Mestring brukt",
+    "emptyState": "Ingen utløsere sporet ennå",
+    "subtitle": "Logg situasjoner som utløser vanskelige følelser. hjelper å identifisere mønstre over tid",
+    "logTriggerBtn": "Logg en utløser",
+    "situationLabel": "Hva skjedde? (situasjonen)",
+    "situationPlaceholder": "f.eks. Lederen min gav kritisk tilbakemelding foran teamet",
+    "feelingLabel": "Hvordan følte du deg?",
+    "emotionOptions": [
+      "Engstelig",
+      "Sint",
+      "Trist",
+      "Overveldet",
+      "Frustrert",
+      "Fryktfull",
+      "Ensom",
+      "Skamfull",
+      "Irritabel",
+      "Nummen"
+    ],
+    "intensityLow": "Lav",
+    "intensityModerate": "Moderat",
+    "intensityVeryHigh": "Veldig høy",
+    "responseLabel": "Hvordan reagerte du? (valgfritt)",
+    "responsePlaceholder": "f.eks. Jeg ble stille og unngikk øyekontakt, bekymret meg deretter for det hele kvelden",
+    "savingBtn": "Lagrer…",
+    "saveEntryBtn": "Lagre oppføring",
+    "recentTriggersHeading": "Nylige utløsere",
+    "entryIntensity": "{{emotion}} · Intensitet {{intensity}}/10",
+    "emptyTitle": "Ingen utløsere registrert ennå.",
+    "emptySubtitle": "Å spore mønstre hjelper deg og terapeuten din.",
+    "howToSummary": "Følg hva som utløser sterke følelser, hvor intense de var, og hvordan du reagerte. Mønstre blir synlige når du sammenligner noen oppføringer.",
+    "howToSteps": [
+      "Logg situasjonen så snart du kan etterpå, mens detaljene er ferske.",
+      "Velg følelsen den fremkalte og vurder hvor intens den var.",
+      "Noter hvordan du faktisk reagerte. Ikke hvordan du håper du hadde.",
+      "Gjennomgå tidligere oppføringer fra tid til annen for å oppdage gjentakende utløsere eller nyttige reaksjoner."
+    ]
+  },
+  "weeklyReflection": {
+    "title": "Ukentlig reflektasjon",
+    "description": "Reflekter over uken din for å bygge selvbevissthet.",
+    "winsLabel": "Seire og fremgang",
+    "winsPlaceholder": "Selv små seire teller. en god samtale, å holde en vane, å føle seg stolt…",
+    "challengesLabel": "Utfordringer",
+    "challengesPlaceholder": "Situasjoner, følelser, eller mønstre som var vanskelige…",
+    "learningLabel": "Viktig lærdom",
+    "learningPlaceholder": "Ikke selvkritikk. bare en ærlig lærdom…",
+    "save": "Lagre",
+    "saved": "Reflektasjon lagret!",
+    "subheading": "Tre impulser for å avslutte uken med intensjon",
+    "lastReflection": "Siste reflektasjon {{time}}",
+    "wentWellLabel": "✅ Hva gikk bra denne uken?",
+    "challengedLabel": "🌊 Hva utfordret deg?",
+    "doOverLabel": "🔄 En ting du ville gjort annerledes",
+    "savingBtn": "Lagrer…",
+    "saveReflectionBtn": "Lagre reflektasjon",
+    "noReflectionsYet": "Ingen reflektasjoner ennå.",
+    "habitHint": "En 5-minutters ukentlig vane som bygger seg raskt opp.",
+    "toastSavedTitle": "Reflektasjon lagret",
+    "toastSavedDescription": "Bra jobbet med å reflektere over uken din.",
+    "howToSummary": "En kort ukentlig innsjekking med deg selv (hva gikk bra, hva var vanskelig, og hva du ville gjort annerledes) bygger selvbevissthet over tid.",
+    "howToSteps": [
+      "Skriv ned en eller to ting som gikk bra denne uken.",
+      "Noter hva som føltes utfordrende eller vanskelig.",
+      "Tenk på en ting du ville gjort annerledes neste gang.",
+      "Lagre den og kom tilbake neste uke for å bygge vanen."
+    ]
+  },
+  "socialConfidence": {
+    "title": "Sosial trygghetssporing",
+    "description": "Følg og bygg trygghet i sosiale situasjoner.",
+    "challengePlaceholder": "Beskriv din sosiale utfordring…",
+    "reflectionPlaceholder": "Hva skjedde? Hva la du merke til?",
+    "addChallenge": "Legg til utfordring",
+    "completed": "Fullført",
+    "skipped": "Hoppet over",
+    "pending": "Venter",
+    "emptyState": "Ingen utfordringer sporet ennå",
+    "toastAddedTitle": "Utfordring lagt til",
+    "toastAddFailedTitle": "Kunne ikke lagre utfordring",
+    "toastRemovedTitle": "Utfordring fjernet",
+    "howToSummary": "Sett små sosiale utfordringer, følg forsøkene dine, og bygg trygghet steg for steg. Målet er øving, ikke perfeksjon.",
+    "howToSteps": [
+      "Legg til en liten sosial utfordring. Velg et eksempel eller skriv din egen.",
+      "Vurder hvor vanskelig det føles før du prøver det.",
+      "Etter å ha prøvd, logg om du gjorde det, gjorde det delvis, eller unngikk det, og hvorfor.",
+      "Start med enklere utfordringer og jobb deg opp til vanskeligere mens tryggheten din bygger seg."
+    ],
+    "exampleChallenges": [
+      "Ta øyekontakt og smil til en fremmed",
+      "Spør et spørsmål i en gruppeinnstilling",
+      "Start en samtale med en kollega jeg sjelden snakker med",
+      "Godta en invitasjon i stedet for å avslå",
+      "Del min mening i en diskusjon"
+    ],
+    "difficultyLabel": "Vanskelighetsgrad: {{value}}/10",
+    "difficultyLow": "😌 Lav",
+    "difficultyMedium": "😐 Middels",
+    "difficultyHigh": "😰 Høy",
+    "saving": "Lagrer…",
+    "cancel": "Avbryt",
+    "orPickExample": "Eller velg et eksempel:",
+    "loadingChallenges": "Laster utfordringene dine…",
+    "difficultyShort": "Vanskelighetsgrad {{value}}/10",
+    "howDidItGo": "Hvordan gikk det?",
+    "reflectionLabel": "Reflektasjon (valgfritt)",
+    "removeChallenge": "Fjern utfordring",
+    "outcomeDone": "Gjorde det",
+    "outcomePartial": "Delvis",
+    "outcomeAvoided": "Unngikk",
+    "doneRatio": "{{done}}/{{total}} gjort"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Registrert",
+    "toastLogFailedTitle": "Kunne ikke logge dette. Nullstillingen din teller fortsatt, men vi kunne ikke lagre den",
+    "howToSummary": "Kulde senker hjertefrekvensen din innen sekunder ved å utløse kroppens dykkerrefleks. Jobb gjennom alle tre steg i rekkefølge, eller hopp forover med «Neste steg» når du er klar til å gå videre.",
+    "howToSteps": [
+      "Skyll eller hold noe kaldt mot ansiktet eller håndleddet ditt for stegets fulle tid.",
+      "Bruk «Neste steg» for å gå videre tidlig, eller la tidtakeren gå ut. Begge veier fører deg videre.",
+      "Etter det siste steget, legg merke til åndedrettet ditt før du trykker «Jeg er ferdig»."
+    ]
   }
 }
