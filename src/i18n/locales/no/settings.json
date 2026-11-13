@@ -1,0 +1,583 @@
+{
+  "title": "Innstillinger",
+  "save": "Lagre endringer",
+  "saving": "Lagrer...",
+  "saved": "Endringene er lagret",
+  "securitySettings": {
+    "title": "Sikkerhet",
+    "description": "Administrer sikkerhetsinnstillingene for kontoen din.",
+    "otherDevices": "Andre enheter",
+    "otherDevicesDescription": "Logg ut av alle sesjoner unntatt denne",
+    "signingOut": "Logger ut…",
+    "signOutOthers": "Logg ut andre",
+    "password": "Passord",
+    "passwordDescription": "Endre passordet til kontoen din",
+    "change": "Endre",
+    "changePasswordTitle": "Endre passord",
+    "changePasswordDescription": "Skriv inn et nytt passord for kontoen din.",
+    "newPassword": "Nytt passord",
+    "newPasswordPlaceholder": "Skriv inn nytt passord",
+    "showPasswordAria": "Vis passord",
+    "hidePasswordAria": "Skjul passord",
+    "confirmPassword": "Bekreft passord",
+    "confirmPasswordPlaceholder": "Bekreft nytt passord",
+    "cancel": "Avbryt",
+    "updating": "Oppdaterer...",
+    "updatePassword": "Oppdater passord",
+    "error": "Feil",
+    "toastSignedOutOthersTitle": "Andre enheter er logget ut",
+    "toastSignedOutOthersDescription": "Alle andre sesjoner har blitt avsluttet. Denne enheten er fortsatt innlogget.",
+    "toastSignOutFailedDescription": "Kunne ikke logge ut andre enheter. Vennligst prøv igjen.",
+    "toastPasswordTooShortTitle": "Passordet er for kort",
+    "toastPasswordTooShortDescription": "Passordet må være minst 6 tegn.",
+    "toastPasswordsDontMatchTitle": "Passordene stemmer ikke",
+    "toastPasswordsDontMatchDescription": "Vennligst sørg for at begge passordene stemmer.",
+    "toastPasswordUpdatedTitle": "Passord oppdatert",
+    "toastPasswordUpdatedDescription": "Passordet ditt er endret.",
+    "toastUpdateFailedDescription": "Kunne ikke oppdatere passordet. Vennligst prøv igjen."
+  },
+  "profile": {
+    "title": "Din profil",
+    "description": "Administrer kontoen og preferansene dine.",
+    "email": "E-post",
+    "nickname": "Kallenavn",
+    "nicknameLabel": "Kallenavn (valgfritt)",
+    "nicknamePlaceholder": "Hvordan skal vi hilse på deg?",
+    "memberSince": "Medlem siden {{date}}",
+    "unknownDate": "Ukjent",
+    "stats": {
+      "checkIns": "Innsjekkinger",
+      "modules": "Moduler",
+      "circles": "Sirkler"
+    }
+  },
+  "profilePage": {
+    "title": "Profil",
+    "description": "Din Theralink-identitet og fremgang.",
+    "focusAreas": "Fokusområder",
+    "focusAreasSelected": "{{count}} valgt. Trykk for å oppdatere.",
+    "focusAreasEmpty": "Fortell Theralink hva du bærer med deg akkurat nå.",
+    "settingsLinkTitle": "Innstillinger",
+    "settingsLinkDescription": "Preferanser, varsler, personvern, sikkerhet og mer.",
+    "connectTherapist": "Koble til en terapeut",
+    "theraTone": "Hvordan Thera snakker til deg",
+    "founderView": "Grunnleggervisning →",
+    "couldNotSaveNickname": "Kunne ikke lagre kallenavn",
+    "couldNotSaveLocation": "Kunne ikke lagre sted",
+    "couldNotSave": "Kunne ikke lagre",
+    "invalidNickname": "Ugyldig kallenavn",
+    "invalidNicknameDescription": "Kallenavn kan bare inneholde bokstaver, tall, mellomrom, bindestreker og understreker.",
+    "settingsSaved": "Innstillinger lagret",
+    "settingsSavedDescription": "Endringene dine har blitt lagret.",
+    "genericError": "Feil",
+    "genericErrorDescription": "Noe gikk galt."
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "description": "Administrer ditt Theralink-abonnement"
+  },
+  "goals": {
+    "title": "Målinnstillinger",
+    "description": "Oppdater fokusområdene og målene dine"
+  },
+  "location": {
+    "title": "Sted og tidssone",
+    "country": "Land",
+    "timezone": "Tidssone",
+    "cardTitle": "Sted",
+    "cardDescription": "Brukes til å vise relevante kriseressurser og samlingstider.",
+    "countryPlaceholder": "Velg landet ditt",
+    "timezonePlaceholder": "Velg tidssonen din",
+    "timezoneHint": "Tidspunktene for likepersonssirkler vises i din tidssone."
+  },
+  "notifications": {
+    "title": "Varsler",
+    "description": "Administrer hvordan og når du mottar varsler",
+    "checkInReminder": "Daglig påminnelse om innsjekking",
+    "checkInTime": "Påminnelsestid",
+    "circleReminders": "Påminnelser om sirkelsamlinger",
+    "weeklySummary": "Ukentlig fremgangssammendrag",
+    "milestones": "Varsler om prestasjoner"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Varslingsinnstillinger · Theralink",
+    "pageDescription": "Administrer varslingspreferansene dine.",
+    "heading": "Varslingsinnstillinger",
+    "subheading": "Kontroller påminnelsene, varslene og e-postene Theralink sender deg.",
+    "couldNotSave": "Kunne ikke lagre"
+  },
+  "appearance": {
+    "title": "Utseende",
+    "description": "Tilpass hvordan Theralink ser ut",
+    "theme": "Tema",
+    "themeLight": "Lyst",
+    "themeDark": "Mørkt",
+    "themeSystem": "System",
+    "voice": "Stemme",
+    "voiceDescription": "Velg en stemme for opplesning av innhold"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Lyst, mørkt, eller følg enhetens innstilling.",
+    "themeLight": "Lyst",
+    "themeDark": "Mørkt",
+    "themeSystem": "System",
+    "voiceCardTitle": "Stemme",
+    "voiceCardDescription": "Velg en stemme for opplesning av innhold.",
+    "voiceSamplePhrase": "Dette er en prøve på hvordan jeg høres ut. Jeg er her for å veilede deg gjennom velværereisen din.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Varm, rolig kvinnestemme",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Mild mannsstemme",
+    "loading": "Laster...",
+    "stop": "Stopp",
+    "preview": "Forhåndsvisning",
+    "voiceDisclaimer": "AI-stemmer drevet av ElevenLabs. Faller tilbake til nettleserstemme hvis utilgjengelig.",
+    "textSizeCardTitle": "Tekststørrelse",
+    "textSizeCardDescription": "Gjør tekst i hele appen mindre eller større, uavhengig av nettleserens zoom.",
+    "textSizeSmall": "Liten",
+    "textSizeMedium": "Middels",
+    "textSizeLarge": "Stor",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Språk",
+    "description": "Velg ditt foretrukne språk",
+    "current": "Nåværende språk",
+    "select": "Velg språk"
+  },
+  "tone": {
+    "title": "Hvordan Thera snakker til deg",
+    "description": "Thera og dine daglige planer følger disse. Endre dem når som helst.",
+    "saving": "Lagrer",
+    "saved": "Lagret",
+    "nameLabel": "Hva skal vi kalle deg?",
+    "namePlaceholder": "Navnet ditt, et kallenavn, hva som helst",
+    "pronounsLabel": "Dine pronomen",
+    "pronounsCustomPlaceholder": "Eller skriv din egen",
+    "preferNotToSay": "Foretrekker ikke å si",
+    "languagePrefsLabel": "Språkpreferanser",
+    "languagePrefsHint": "Velg opptil 2. Thera vil alltid følge dem. La stå tomt hvis du ikke har noen preferanse.",
+    "options": {
+      "plain_language": {
+        "label": "Enkelt språk",
+        "hint": "Ingen klinisk eller terapisjargong."
+      },
+      "gender_neutral": {
+        "label": "Kjønnsneutral ordlegging",
+        "hint": "Unngå kjønnede ord helt."
+      },
+      "no_toxic_positivity": {
+        "label": "Hopp over heiarop",
+        "hint": "Ingen «du klarer dette» eller tvunget glede."
+      },
+      "direct": {
+        "label": "Vær direkte med meg",
+        "hint": "Si det rett ut. Færre forsiktige innledninger."
+      },
+      "no_diagnosis_language": {
+        "label": "Unngå diagnoseord",
+        "hint": "Beskriv erfaringer, ikke merkelapper."
+      },
+      "shorter_replies": {
+        "label": "Hold svarene korte",
+        "hint": "Noen få setninger, ikke avsnitt."
+      },
+      "tough_love": {
+        "label": "Jeg er ok med rett tale",
+        "hint": "Thera kan være direkte når det å peke på et mønster hjelper mer enn trøst. Aldri under en sikkerhetssamtale."
+      }
+    },
+    "saveFailedTitle": "Lagring mislyktes"
+  },
+  "circles": {
+    "title": "Mine sirkler",
+    "description": "Administrer sirkelmedlemskapene dine"
+  },
+  "privacy": {
+    "title": "Personvern og data",
+    "description": "Kontroller data- og personverninnstillingene dine"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Last ned mine data",
+    "description": "Få en kopi av alt du har lagret i Theralink - innsjekkinger, vurderinger, Dagens fokus-historikk, fullførte handlinger og verktøyoppføringer - som en PDF.",
+    "downloadPdf": "Last ned som PDF",
+    "preparing": "Forbereder...",
+    "exportReadyTitle": "Dataene dine er klare",
+    "exportReadyDesc": "Nedlastingen bør starte automatisk.",
+    "exportFailedTitle": "Kunne ikke forberede dataene dine",
+    "exportFailedDesc": "Noe gikk galt. Vennligst prøv igjen.",
+    "pdf": {
+      "title": "Dine Theralink-data",
+      "exported": "Eksportert: {{date}}",
+      "account": "Konto: {{account}}",
+      "noRecords": "Ingen oppføringer.",
+      "sections": {
+        "profile": "Profil",
+        "checkIns": "Innsjekkinger",
+        "assessments": "Kliniske vurderinger",
+        "focusRecommendations": "Dagens fokus-historikk",
+        "actionCompletions": "Fullførte handlinger",
+        "toolEntries": "Verktøyoppføringer"
+      }
+    }
+  },
+  "security": {
+    "title": "Sikkerhet",
+    "description": "Passord og kontosikkerhet",
+    "changePassword": "Endre passord"
+  },
+  "moreFeatures": {
+    "title": "Flere funksjoner",
+    "description": "Utforsk flere støttealternativer",
+    "findTherapist": "Finn en terapeut",
+    "enterprisePortal": "Bedriftsportal"
+  },
+  "consoleAccess": {
+    "title": "Konsolltilgang",
+    "description": "Du har profesjonell tilgang på denne plattformen.",
+    "therapistPortal": "Terapeutportal",
+    "moderatorConsole": "Moderatorkonsoll",
+    "adminConsole": "Administratorkonsoll"
+  },
+  "dangerZone": {
+    "title": "Faresone",
+    "description": "Irreversible kontohandlinger",
+    "deleteAccount": "Slett konto",
+    "deleteWarning": "Denne handlingen kan ikke angres. Alle dataene dine vil bli permanent slettet."
+  },
+  "aiConsentSettings": {
+    "intro": "Du velger hva Theralinks AI kan gjøre. Disse innstillingene er påtvunget på våre servere, ikke bare i appen. Innholdet ditt brukes aldri til å trene AI-modeller.",
+    "rows": {
+      "aiFeatures": {
+        "title": "AI-støtte (Thera)",
+        "description": "Slå av for å stoppe alle AI-funksjoner. Ingenting du skriver sendes til en AI-modell mens dette er avslått."
+      },
+      "personalization": {
+        "title": "Personlig tilpassede forslag",
+        "description": "Lar Thera bruke innsjekkingene og reflektasjonene dine til å forme Dagens fokus og innsikter."
+      },
+      "memory": {
+        "title": "Husk ting mellom sesjoner",
+        "description": "Lagrer korte notater om hva som er viktig for deg, så du ikke trenger å gjenta deg selv."
+      },
+      "therapistSharing": {
+        "title": "Del sammendrag med terapeuten min",
+        "description": "Gjelder bare hvis du er koblet til en terapeut. Kontrollerer automatiske samtalesammendrag og oppsummeringer."
+      },
+      "toolkitSharing": {
+        "title": "Del min verktøykasse- og Moments-aktivitet med terapeuten min",
+        "description": "Gjelder bare hvis du er koblet til en terapeut og har deling slått på over. Avslått som standard. Nye verktøykasse-øvelser og Moments vil ikke bli inkludert i samtaleforberedelser før du slår dette på."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Rapporter en feil",
+    "description": "Fortell oss hva som gikk galt. Rapporten din går rett til Theralink-teamet.",
+    "placeholder": "Hva skjedde? Hvilken skjerm? Hva forventet du?",
+    "emailLink": "Eller send oss en e-post med vedlegg",
+    "sending": "Sender…",
+    "submit": "Send rapport",
+    "errors": {
+      "tooShort": "Vennligst beskriv problemet litt mer detaljert.",
+      "notSignedIn": "Du må være logget inn for å rapportere en feil."
+    },
+    "toasts": {
+      "sendFailed": "Kunne ikke sende rapport. Vennligst send e-post til info@theralinkapp.me i stedet.",
+      "sent": "Takk. Rapporten din er sendt til teamet."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Hjelp og støtte",
+    "emailSupport": "E-poststøtte",
+    "emailSupportDesc": "info@theralinkapp.me. vi svarer innen én virkedag",
+    "contactForm": "Kontaktformular",
+    "contactFormDesc": "Send oss en melding med vedlegg."
+  },
+  "circleMemberships": {
+    "title": "Mine sirkler",
+    "description": "Likepersonssirkler du har blitt med i.",
+    "loading": "Laster...",
+    "emptyState": "Du har ikke blitt med i noen likepersonssirkler ennå.",
+    "browseCircles": "Bla gjennom sirkler",
+    "browseMoreCircles": "Bla gjennom flere sirkler",
+    "waitlistBadge": "Venteliste",
+    "leaveCircleAria": "Forlat {{title}}",
+    "leaveDialog": {
+      "title": "Forlate sirkel?",
+      "description": "Er du sikker på at du vil forlate «{{title}}»? Du kan alltid bli med igjen senere, men du kan bli satt på venteliste.",
+      "leaving": "Forlater...",
+      "confirm": "Forlat sirkel"
+    },
+    "toasts": {
+      "errorTitle": "Feil",
+      "leaveFailed": "Kunne ikke forlate sirkelen. Vennligst prøv igjen.",
+      "leftTitle": "Forlot sirkel",
+      "leftDescription": "Du har forlatt «{{title}}»"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Koble til en terapeut",
+    "descriptionConnected": "Du er tilkoblet. Alt du velger å dele går til dem.",
+    "descriptionNotConnected": "Har du en invitasjon fra terapeuten din? Legg til lenken eller koden her.",
+    "connectedWithPrefix": "Koblet til",
+    "defaultTherapistName": "terapeuten din",
+    "view": "Se",
+    "findTherapist": "Eller finn en terapeut"
+  },
+  "dangerZoneCard": {
+    "title": "Faresone",
+    "description": "Å slette kontoen din vil anonymisere dataene dine. Sikkerhetsrelaterte logger kan bli bevart.",
+    "deleteAccount": "Slett konto",
+    "notAuthenticatedError": "Ikke autentisert",
+    "genericError": "Noe gikk galt.",
+    "dialog": {
+      "title": "Slette konto?",
+      "description": "Denne handlingen kan ikke angres. Profildataene dine vil bli anonymisert, men sikkerhetsrelaterte logger kan bli bevart for samsvarsformål.",
+      "deleting": "Sletter...",
+      "confirm": "Ja, slett kontoen min"
+    },
+    "toasts": {
+      "deletedTitle": "Konto slettet",
+      "deletedDescription": "Kontoen din er permanent slettet.",
+      "errorTitle": "Feil"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Synlighet",
+    "sectionHeading": "Vær synlig for nye klienter",
+    "sectionDescription": "Theralink kan liste deg på vår offentlige «Finn en terapeut»-side. Du bestemmer om du vil bli listet. Endringer publiseres umiddelbart.",
+    "listMeLabel": "List meg på Theralinks «Finn en terapeut»-side",
+    "liveBadge": "Live",
+    "allFieldsRequired": "Alle felt er obligatoriske for å gå live. Endringer lagres og publiseres på nytt umiddelbart.",
+    "displayNameLabel": "Offentlig visningsnavn",
+    "photoLabel": "Bilde",
+    "modalityLabel": "Metode",
+    "modalityPlaceholder": "f.eks. Integrativ",
+    "regionLabel": "Region eller by (Storbritannia)",
+    "regionPlaceholder": "f.eks. London, Manchester",
+    "bioLabel": "Offentlig bio (2 setninger, maks 280 tegn)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Språk som tales",
+    "accreditationBodyLabel": "Akkrediteringsorgan",
+    "accreditationBodyPlaceholder": "f.eks. BACP",
+    "accreditationNumberLabel": "Registreringsnummer",
+    "showAccreditationLabel": "Vis akkrediteringen min offentlig",
+    "focusAreasLabel": "Hva jeg hjelper med",
+    "focusAreasPlaceholder": "Legg til din egen (f.eks. Fødselsangst). Trykk Enter",
+    "sessionFormatLabel": "Samtaleformat",
+    "acceptingClientsLabel": "Tar for øyeblikket nye klienter",
+    "saving": "Lagrer…",
+    "saveChanges": "Lagre endringer",
+    "saveAndGoLive": "Lagre og gå live",
+    "deleteProfileButton": "Slett min offentlige profil",
+    "deleteProfileHint": "Fjerner deg fra Finn en terapeut og fjerner detaljene i din offentlige liste. Kontoen din forblir intakt.",
+    "confirmDeleteProfile": "Slette din offentlige profil?\n\nDette fjerner deg fra Finn en terapeut og fjerner detaljene i din offentlige liste (bilde, bio, fokusområder, osv.). Kontoen din og private data påvirkes ikke. Du kan gjenopprette listingen din når som helst.",
+    "modalitySuggestions": [
+      "Integrativ",
+      "CBT",
+      "Psykodynamisk",
+      "Personsentrert",
+      "Humanistisk",
+      "EMDR",
+      "Skjema"
+    ],
+    "languageOptions": [
+      "Engelsk",
+      "Spansk",
+      "Fransk",
+      "Tysk",
+      "Italiensk",
+      "Portugisisk",
+      "Polsk",
+      "Arabisk",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Kantonesisk"
+    ],
+    "sessionFormats": {
+      "in_person": "Fysisk",
+      "online": "På nett",
+      "both": "Begge"
+    },
+    "toasts": {
+      "updateFailedTitle": "Kunne ikke oppdatere listingen din",
+      "notChangedTitle": "Listingen din ble ikke endret",
+      "notChangedDescription": "Vennligst prøv igjen, eller kontakt support på info@theralinkapp.me hvis det fortsetter å skje.",
+      "liveTitle": "Du er live på Finn en terapeut",
+      "liveAddDetails": "Legg til detaljene dine under slik at klienter ser en full profil.",
+      "removedTitle": "Fjernet fra offentlig side",
+      "removedDescription": "Du vil ikke vises på Finn en terapeut.",
+      "uploadFailedTitle": "Opplasting mislyktes",
+      "allFieldsRequiredTitle": "Alle felt er obligatoriske",
+      "allFieldsRequiredDescription": "Vennligst fyll ut hvert felt før du går live.",
+      "bioTooLongTitle": "Bio er for lang",
+      "bioTooLongDescription": "Vennligst hold bioen din under 280 tegn.",
+      "errorTitle": "Feil",
+      "savedNotListedTitle": "Lagret, men ikke listet",
+      "liveClientsDescription": "Klienter kan nå oppdage og sende melding til deg.",
+      "profileDeletedTitle": "Offentlig profil slettet",
+      "profileDeletedDescription": "Du er ikke lenger listet på Finn en terapeut.",
+      "savedTitle": "Endringene er lagret",
+      "savedDescription": "Din offentlige profil har blitt oppdatert."
+    },
+    "saved": "Lagret"
+  },
+  "notificationSettingsCard": {
+    "title": "Varsler",
+    "description": "Velg hvilke oppdateringer du ønsker å få.",
+    "dailyQuote": {
+      "label": "Et øyeblikk for i dag",
+      "description": "En kort reflektasjon og en mild invitasjon til å sjekke inn, på tidspunktet du velger under"
+    },
+    "circleReminders": {
+      "label": "Påminnelser om sirkelsamlinger",
+      "description": "Få varsel før likepersonssirkelsamlingene dine"
+    },
+    "weeklySummary": {
+      "label": "Ukentlig fremgangssammendrag",
+      "description": "Et ukentlig sammendrag av velværereisen din, søndager på tidspunktet du velger under"
+    },
+    "milestones": {
+      "label": "Milepælprestasjoner",
+      "description": "Feire når du når nye milepæler"
+    },
+    "checkinReminder": {
+      "label": "Daglig innsjekkingspåminnelse",
+      "description": "En mild påminnelse om å fullføre den daglige innsjekkingen din, på tidspunktet du velger under"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Når skal vi nå deg?",
+    "description": "Velg det eksakte tidspunktet for din daglige innsjekkingspåminnelse, daglige øyeblikk, og ukentlige fremgangssammendrag. En mild påminnelse, på din tidsplan, ikke vår.",
+    "sendLabel": "Send påminnelsene mine kl.",
+    "helperText": "I din lokale tid ({{timezone}}). Slå individuelle påminnelser på eller av over.",
+    "toasts": {
+      "saveFailedTitle": "Kunne ikke lagre",
+      "saved": "Lagret"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Fjern innsjekkingshistorikk",
+    "clearHistoryDescription": "Slett alle dine humørinnsjekkinger permanent",
+    "clearButton": "Fjern",
+    "retentionNotice": "Noen sikkerhetsrelaterte data kan bli bevart i samsvar med plattformens retningslinjer.",
+    "dialog": {
+      "title": "Fjerne innsjekkingshistorikk?",
+      "description": "Dette vil permanent slette alle dine humørinnsjekkinger. Denne handlingen kan ikke angres. Trenddataene og innsiktene dine vil bli tilbakestilt.",
+      "clearing": "Fjerner...",
+      "confirm": "Ja, fjern historikk"
+    },
+    "toasts": {
+      "clearedTitle": "Innsjekkinger fjernet",
+      "clearedDescription": "Innsjekkingshistorikken din er slettet.",
+      "errorTitle": "Feil",
+      "errorDescription": "Kunne ikke fjerne innsjekkinger. Vennligst prøv igjen."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Påminnelser",
+    "unsupportedDescription": "Denne enheten eller nettleseren støtter ikke varsler. Du kan fortsatt bruke Theralink normalt. Ingenting avhenger av påminnelser.",
+    "supportedDescription": "Milde påminnelser på denne enheten. Du velger tidspunktet, og du kan slå alt av med én bryter.",
+    "master": {
+      "label": "Varsler",
+      "blockedDescription": "Blokkert av nettleseren din. Tillat varsler for Theralink i nettleserinnstillingene dine for å slå disse på.",
+      "enabledDescription": "Slå på påminnelser for denne enheten."
+    },
+    "dailyReminder": {
+      "label": "Daglig innsjekkingspåminnelse",
+      "description": "Sendes bare hvis du ikke allerede har sjekket inn."
+    },
+    "reminderTime": {
+      "label": "Påminnelsestid",
+      "description": "Sendes i din lokale tid."
+    },
+    "weeklyProgress": {
+      "label": "Ukentlig fremgang",
+      "description": "Et søndagsmorgenblikk på hvordan uken din gikk."
+    },
+    "focusReminders": {
+      "label": "Fokuspåminnelser",
+      "description": "Når fokuset du valgte når slutten av tidsrammen sin."
+    },
+    "toasts": {
+      "notEnabledTitle": "Varsler ikke aktivert",
+      "blockedDescription": "Nettleseren din blokkerer varsler for Theralink. Du kan tillate dem i nettleserinnstillingene dine.",
+      "genericFailDescription": "Vi kunne ikke slå på varsler akkurat nå.",
+      "onTitle": "Varsler på",
+      "onDescription": "Vi sender bare det du velger under.",
+      "offTitle": "Varsler av"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Sikkerhetshelse",
+    "descriptionAllClear": "Alt ser bra ut. Vi gir deg beskjed hvis noe krever oppmerksomhet.",
+    "descriptionIssues": "Noen få ting du kan fikse med ett trykk for å holde kontoen din trygg.",
+    "checking": "Sjekker kontoen din…",
+    "allClear": "Alt i orden",
+    "checks": {
+      "emailNotVerified": {
+        "title": "E-post ikke bekreftet",
+        "detail": "Bekreft e-posten din for å gjenopprette kontoen hvis du mister tilgang."
+      },
+      "resendLink": "Send lenke på nytt",
+      "sending": "Sender…",
+      "twoStepOff": {
+        "title": "Tostegsverifisering er av",
+        "detail": "Legg til en kode fra en autentiseringsapp til hver innlogging."
+      },
+      "turnOn": "Slå på",
+      "staleSignIn": {
+        "title": "Lenge siden du logget inn",
+        "detail": "Det er over 30 dager. Logg inn igjen for å oppdatere sesjonen din."
+      },
+      "reauthenticate": "Autentiser på nytt",
+      "changePassword": {
+        "title": "Oppdater passordet ditt",
+        "detail": "En god vane noen få ganger i året. Velg noe langt og unikt."
+      },
+      "change": "Endre"
+    },
+    "toasts": {
+      "verificationSentTitle": "Verifisering sendt",
+      "verificationSentDescription": "Sjekk {{email}} for lenken.",
+      "resendFailedTitle": "Kunne ikke sende på nytt"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Produktomvisning",
+    "therapistDescription": "En gjennomgang av konsollen din: klienter, forespørsler, samtaler, notater, oppgaver og å bli funnet.",
+    "clientDescription": "En gjennomgang av Theralink: innsjekkinger, Thera, verktøyene dine, veiledede løp og fremgang.",
+    "cta": "Ta omvisningen igjen"
+  },
+  "twoStepVerificationCard": {
+    "title": "Tostegsverifisering",
+    "description": "Legg til en ekstra kode fra en autentiseringsapp ved hver innlogging. Sterkt anbefalt for terapeutkontoer.",
+    "checking": "Sjekker…",
+    "enabledLabel": "Aktivert",
+    "turnOff": "Slå av",
+    "notEnabledLabel": "Ikke aktivert",
+    "setUp": "Sett opp",
+    "confirmDisable": "Slå av tostegsverifisering? Dette reduserer kontosikkerheten din.",
+    "qrAlt": "QR-kode for tostegsverifisering",
+    "manualCodeLabel": "Eller skriv inn denne koden manuelt:",
+    "codeLabel": "6-sifret kode",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Verifiser og aktiver",
+    "dialog": {
+      "title": "Sett opp tostegsverifisering",
+      "description": "Skann QR-koden med en autentiseringsapp (1Password, Authy, Google Authenticator), og skriv deretter inn den 6-sifrede koden den viser."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Allerede aktivert",
+      "alreadyEnabledDescription": "Tostegsverifisering er allerede på for denne kontoen.",
+      "enrollFailedTitle": "Kunne ikke starte registrering",
+      "enabledTitle": "Tostegsverifisering aktivert",
+      "enabledDescription": "Du vil bli spurt om en kode ved neste innlogging.",
+      "verificationFailedTitle": "Verifisering mislyktes",
+      "disableFailedTitle": "Kunne ikke deaktivere",
+      "disabledTitle": "Tostegsverifisering slått av"
+    }
+  }
+}
