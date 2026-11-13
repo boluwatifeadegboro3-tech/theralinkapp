@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Terapeutregistre over hele verden",
+    "subtitle": "Pålitelige offentlige registre og oversikter, etter region.",
+    "footer": "Hvis du finner en terapeut gjennom en av disse oversiktene, kan du invitere dem til Theralink slik at de kan støtte deg mellom samtaler her også.",
+    "regions": {
+      "uk": {
+        "label": "Storbritannia",
+        "bacp": "Storbritannias største fagorganisasjon for rådgivere og psykoterapeuter.",
+        "ukcp": "Finn en registrert psykoterapeut eller psykoterapeutisk rådgiver.",
+        "babcp": "Fagorganisasjonen for CBT-terapeuter i Storbritannia.",
+        "hcpc": "Lovregulert tilsynsmyndighet for kliniske psykologer og rådgivningspsykologer."
+      },
+      "us": {
+        "label": "USA",
+        "psychologyToday": "Den mest brukte amerikanske oversikten. Filtrer etter forsikring, spesialitet og identitet.",
+        "apaLocator": "Finn en lisensiert psykolog nær deg i USA.",
+        "goodTherapy": "Kvalitetssikrede amerikanske terapeuter forpliktet til etisk, samarbeidsbasert omsorg.",
+        "inclusiveTherapists": "Kulturelt tilpasset, rettferdighetsorientert omsorg."
+      },
+      "ca": {
+        "label": "Canada",
+        "ccpa": "Finn en Canadian Certified Counsellor (CCC) nær deg.",
+        "crpo": "Offentlig register over regulerte psykoterapeuter i Ontario."
+      },
+      "au": {
+        "label": "Australia og New Zealand",
+        "aps": "Finn en registrert psykolog hvor som helst i Australia.",
+        "pacfa": "Registrerte rådgivere og psykoterapeuter i Australia.",
+        "nzac": "Finn en registrert rådgiver i Aotearoa New Zealand."
+      },
+      "ie": {
+        "label": "Irland",
+        "iacp": "Irlands største fagorganisasjon for rådgivere og psykoterapeuter.",
+        "psi": "Finn en autorisert psykolog registrert hos PSI."
+      },
+      "eu": {
+        "label": "Europa",
+        "efpa": "Nasjonale psykologforeninger i hele Europa.",
+        "bptk": "Tysk føderalt kammer for psykoterapeuter. registrerte behandlere.",
+        "ffpp": "Fransk føderasjonsregister over registrerte psykologer.",
+        "itsComplicated": "Kvalitetssikrede europeiske terapeuter som tilbyr nettbaserte samtaler på mange språk."
+      },
+      "global": {
+        "label": "Hele verden og nett",
+        "therapyRoute": "Søk etter terapeuter i over 150 land. fysisk og på nett.",
+        "inclusiveTherapistsGlobal": "Kulturelt tilpasset omsorg tilgjengelig i flere regioner.",
+        "psychologyTodayWorldwide": "Regionvelgere for Storbritannia, USA, Canada, Australia, Irland og flere.",
+        "findAHelpline": "Gratis, konfidensielle støttelinjer i over 130 land."
+      }
+    }
+  }
+}
