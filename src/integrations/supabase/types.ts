@@ -7624,6 +7624,14 @@ export type Database = {
       }
       founder_signup_journeys: { Args: never; Returns: Json }
       generate_video_room_name: { Args: never; Returns: string }
+      get_active_feature_flags: {
+        Args: never
+        Returns: {
+          enabled: boolean
+          key: string
+          rollout_percentage: number
+        }[]
+      }
       get_ai_consent: {
         Args: { _user_id: string }
         Returns: {

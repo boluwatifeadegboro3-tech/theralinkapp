@@ -35,14 +35,14 @@ interface FeatureFlagRow {
   rollout_percentage: number;
 }
 
-/** Fetches every flag definition once; evaluate individual flags with useFeatureFlag(). */
+/** Fetches every switched-on flag once; evaluate individual flags with useFeatureFlag(). */
 export function useFeatureFlags() {
   return useQuery({
     queryKey: ['feature-flags'],
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
-        .from('feature_flags')
-        .select('key, enabled, rollout_percentage');
+      // Non-admins can't read the flags table directly; this function only
+      // returns the fields needed to evaluate flags that are switched on.
+      const { data, error } = await (supabase as any).rpc('get_active_feature_flags');
       if (error) throw error;
       return (data ?? []) as FeatureFlagRow[];
     },
