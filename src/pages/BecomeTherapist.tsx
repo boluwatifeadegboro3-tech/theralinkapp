@@ -97,12 +97,17 @@ export default function BecomeTherapist() {
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+          <button onClick={() => navigate('/')} aria-label={t('becomeTherapistPage.back', 'Back')} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground">
+            <span aria-hidden="true">←</span>
+          </button>
           <button onClick={() => navigate('/')} className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
             <span className="font-display font-light text-lg tracking-tight text-foreground">
               Thera<span className="text-primary">link</span>
             </span>
           </button>
+          </div>
           <div className="flex items-center gap-2">
             {!user && (
               <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>{t('becomeTherapistPage.signIn')}</Button>

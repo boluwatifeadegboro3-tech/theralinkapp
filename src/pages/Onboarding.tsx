@@ -36,6 +36,11 @@ const TOTAL = 7;
 /** One quiet photo per step (name, therapist, invite, goals, about you, on your mind, safety). */
 const STEP_PHOTOS = [riverPhoto, cosyPhoto, hillsPhoto, stonesPhoto, valleyPhoto, jettyPhoto, lakePhoto];
 
+// Warm the browser cache so moving between steps never waits on a photo.
+if (typeof window !== 'undefined') {
+  for (const src of STEP_PHOTOS) { const img = new Image(); img.src = src; }
+}
+
 /**
  * Nothing was persisted until the very last step, so abandoning the tab
  * mid-flow — closing it, a crash, just coming back tomorrow — lost every

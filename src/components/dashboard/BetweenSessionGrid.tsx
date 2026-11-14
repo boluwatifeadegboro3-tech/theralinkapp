@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Wind, Wrench, Layers, Users, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
+import { Stethoscope, Wind, Wrench, Layers, Users, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
 import { riseIn } from '@/lib/motion';
 
 // Dashboard-specific shortcuts, plus a couple of destinations that have no
@@ -18,6 +18,11 @@ import { riseIn } from '@/lib/motion';
 // stay for different reasons: journal starts a dashboard-native quick entry,
 // and circles has no one-tap sidebar equivalent at all.
 const TILES = [
+  {
+    id: 'find-therapist',
+    icon: Stethoscope,
+    to: '/find-support',
+  },
   {
     id: 'check-in',
     icon: ClipboardCheck,

@@ -41,9 +41,12 @@ export default function OrganisationsLanding() {
   return (
     <div className="landing-theme flex min-h-screen flex-col">
       <nav className="sticky top-0 z-50 flex h-16 items-center justify-between border-b px-6 backdrop-blur-md md:px-12" style={{ background: 'color-mix(in srgb, var(--ll-cream) 88%, transparent)', borderColor: 'var(--ll-border)' }}>
+        <div className="flex items-center gap-3">
+        <Link to="/" aria-label={t('organisationsPage.back', 'Back')} className="inline-flex h-9 w-9 items-center justify-center rounded-full border" style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink-light)' }}><span aria-hidden="true">←</span></Link>
         <Link to="/" className="flex items-center gap-2.5 font-display text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
           <TheralinkLogo size="sm" className="h-8" />Theralink
         </Link>
+        </div>
         <div className="flex items-center gap-2">
           <Link to="/" className="hidden h-10 items-center rounded-full px-4 text-[14px] sm:inline-flex" style={{ color: 'var(--ll-ink-light)' }}>{t('organisationsPage.navForIndividuals', 'For individuals & therapists')}</Link>
           <Link to="/enterprise/setup" className="inline-flex h-10 items-center rounded-full bg-forest px-5 text-[14px] font-medium text-forest-foreground">{t('organisationsPage.navGetStarted', 'Get started')}</Link>
