@@ -49,7 +49,8 @@ export function useSpotlightTarget(selector: string | undefined, active: boolean
           // a still-loading route), then just keep tracking its rect.
           if (!scrolled) {
             scrolled = true;
-            document.querySelector<HTMLElement>(`[data-tour="${selector}"]`)
+            Array.from(document.querySelectorAll<HTMLElement>(`[data-tour="${selector}"]`))
+              .find((el) => el.offsetParent !== null)
               ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }
@@ -65,7 +66,7 @@ export function useSpotlightTarget(selector: string | undefined, active: boolean
     // route, whose chunk fetch + first render can take longer than a
     // same-page layout settle would.
     const poll = window.setInterval(() => { if (!found) update(); }, 200);
-    const stopPoll = window.setTimeout(() => window.clearInterval(poll), 4000);
+    const stopPoll = window.setTimeout(() => window.clearInterval(poll), 10000);
 
     return () => {
       cancelAnimationFrame(frame);
