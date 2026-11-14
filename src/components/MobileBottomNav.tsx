@@ -26,7 +26,7 @@ const baseNavItems: NavItem[] = [
   { to: '/history', icon: BookOpen, labelKey: 'nav.history', tourId: 'nav-history' },
   { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', tourId: 'nav-progress' },
   { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp', tourId: 'nav-get-help' },
-  { to: '/support-chat', icon: MessageCircle, labelKey: 'nav.thera', tourId: 'nav-thera-mobile' },
+  { to: '/support-chat', icon: MessageCircle, labelKey: 'nav.thera', tourId: 'nav-thera' },
   { to: '/profile', icon: User, labelKey: 'nav.profile', tourId: 'nav-profile' },
 ];
 
