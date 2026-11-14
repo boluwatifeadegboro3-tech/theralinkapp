@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "গোপনীয়তা",
+    "terms": "শর্তাবলী",
+    "contact": "যোগাযোগ",
+    "getHelp": "সাহায্য নিন"
+  },
+  "backToHome": "হোমে ফিরে যান",
+  "secondaryContent": "অতিরিক্ত তথ্য",
+  "featureExplainer": {
+    "whatIsX": "{{title}} কী?",
+    "whatItIs": "এটি কী",
+    "whatItDoes": "এটি কী করে",
+    "whenToUseIt": "কখন এটি ব্যবহার করবেন"
+  },
+  "nextStep": {
+    "eyebrow": "পরবর্তী ধাপ",
+    "defaultPrompt": "আপনি এরপর কী করতে চান?",
+    "checkIn": "চেক-ইন করুন",
+    "journal": "এ বিষয়ে জার্নাল লিখুন",
+    "skill": "একটি স্কিল চেষ্টা করুন",
+    "circle": "একটি সার্কেল দেখুন",
+    "dashboard": "ড্যাশবোর্ডে ফিরে যান"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "এটি কীসের জন্য"
+  }
+}

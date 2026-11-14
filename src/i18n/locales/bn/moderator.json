@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "মডারেশন ড্যাশবোর্ড",
+    "backToDashboard": "ড্যাশবোর্ড"
+  },
+  "moderatorPage": {
+    "heading": "মডারেটর কনসোল",
+    "description": "সার্কেল পরিচালনা করুন, ফ্ল্যাগ পর্যালোচনা করুন, এবং কমিউনিটিকে নিরাপদ রাখুন।",
+    "flagsFull": "ঝুঁকি ফ্ল্যাগ",
+    "flagsShort": "ফ্ল্যাগ",
+    "circles": "সার্কেল",
+    "strikes": "স্ট্রাইক",
+    "logs": "লগ",
+    "couldNotLoad": "{{what}} লোড করা যায়নি",
+    "tryAgain": "অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "flagResolved": "ফ্ল্যাগ সমাধান হয়েছে",
+    "flagResolvedDescription": "ঝুঁকি ফ্ল্যাগটি সমাধান হয়েছে বলে চিহ্নিত করা হয়েছে।",
+    "genericError": "ত্রুটি",
+    "failedToResolveFlag": "ফ্ল্যাগ সমাধান করতে ব্যর্থ হয়েছে।",
+    "strikeAdded": "স্ট্রাইক যুক্ত হয়েছে",
+    "strikeCount": "ব্যবহারকারীর এখন {{count}}টি স্ট্রাইক আছে।",
+    "failedToAddStrike": "স্ট্রাইক যুক্ত করতে ব্যর্থ হয়েছে।",
+    "alreadyObserving": "ইতিমধ্যে পর্যবেক্ষণ করছেন",
+    "alreadyObservingDescription": "আপনি ইতিমধ্যে এই সার্কেলে একজন পর্যবেক্ষক।",
+    "joinedAsObserver": "পর্যবেক্ষক হিসেবে যুক্ত হয়েছেন",
+    "joinedAsObserverDescription": "আপনি এখন এই সার্কেলের মিটিং লিঙ্কে প্রবেশ করতে পারবেন।",
+    "failedToJoinObserver": "পর্যবেক্ষক হিসেবে যুক্ত হতে ব্যর্থ হয়েছে।",
+    "leftCircle": "সার্কেল ছেড়েছেন",
+    "leftCircleDescription": "আপনি আর এই সার্কেল পর্যবেক্ষণ করছেন না।",
+    "failedToLeaveCircle": "সার্কেল ছাড়তে ব্যর্থ হয়েছে।",
+    "noMeetingLink": "কোনো মিটিং লিঙ্ক নেই",
+    "noMeetingLinkDescription": "এই সার্কেলের জন্য মিটিং লিঙ্ক উপলব্ধ নেই।",
+    "riskFlagsLoadLabel": "ঝুঁকি ফ্ল্যাগ",
+    "moderationLogsLoadLabel": "মডারেশন লগ",
+    "circlesLoadLabel": "সার্কেল"
+  },
+  "tabs": {
+    "flags": "ঝুঁকি ফ্ল্যাগ",
+    "circles": "আমার সার্কেল",
+    "strikes": "স্ট্রাইক",
+    "logs": "লগ"
+  },
+  "stats": {
+    "openFlags": "খোলা ফ্ল্যাগ",
+    "assignedCircles": "বরাদ্দকৃত সার্কেল",
+    "totalStrikes": "মোট স্ট্রাইক",
+    "resolvedToday": "আজ সমাধান হয়েছে"
+  },
+  "flags": {
+    "title": "ঝুঁকি ফ্ল্যাগ সারি",
+    "noFlags": "কোনো খোলা ফ্ল্যাগ নেই",
+    "priority": "অগ্রাধিকার",
+    "high": "উচ্চ",
+    "medium": "মধ্যম",
+    "low": "নিম্ন",
+    "review": "পর্যালোচনা করুন",
+    "resolve": "সমাধান করুন",
+    "escalate": "অ্যাডমিনের কাছে পাঠান",
+    "user": "ব্যবহারকারী",
+    "reason": "কারণ",
+    "createdAt": "ফ্ল্যাগ করা হয়েছে",
+    "cardLabel": "ঝুঁকি ফ্ল্যাগ",
+    "active": "সক্রিয়",
+    "userMeta": "ব্যবহারকারী: {{id}}... • {{date}}",
+    "resolveDialogTitle": "ঝুঁকি ফ্ল্যাগ সমাধান করুন",
+    "resolveDialogDescription": "এই ফ্ল্যাগটি কীভাবে সমাধান করা হয়েছে তার বিষয়ে নোট যুক্ত করুন।",
+    "notesPlaceholder": "সমাধানের নোট (ঐচ্ছিক)...",
+    "cancel": "বাতিল করুন",
+    "resolving": "সমাধান করা হচ্ছে...",
+    "markResolved": "সমাধান হয়েছে বলে চিহ্নিত করুন"
+  },
+  "circles": {
+    "title": "বরাদ্দকৃত সার্কেল",
+    "noCircles": "কোনো বরাদ্দকৃত সার্কেল নেই",
+    "nextSession": "পরবর্তী সেশন",
+    "members": "সদস্য",
+    "observe": "পর্যবেক্ষণ করুন",
+    "notes": "সেশন নোট"
+  },
+  "strikes": {
+    "title": "ব্যবহারকারীর স্ট্রাইক",
+    "issueStrike": "স্ট্রাইক ইস্যু করুন",
+    "reason": "কারণ",
+    "violationType": "লঙ্ঘনের ধরন",
+    "user": "ব্যবহারকারী",
+    "issuedBy": "ইস্যু করেছেন",
+    "issuedAt": "ইস্যু করা হয়েছে",
+    "noStrikes": "কোনো স্ট্রাইক ইস্যু করা হয়নি"
+  },
+  "logs": {
+    "title": "মডারেশন লগ",
+    "noLogs": "কোনো লগ নেই",
+    "action": "কার্যক্রম",
+    "moderator": "মডারেটর",
+    "timestamp": "সময়",
+    "details": "বিস্তারিত"
+  },
+  "violations": {
+    "harassment": "হয়রানি",
+    "spam": "স্প্যাম",
+    "inappropriateContent": "অনুপযুক্ত কনটেন্ট",
+    "privacyViolation": "গোপনীয়তা লঙ্ঘন",
+    "other": "অন্যান্য"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "মডারেটর",
+    "roleShort": "মড",
+    "dashboard": "ড্যাশবোর্ড"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "সক্রিয় ঝুঁকি ফ্ল্যাগ",
+    "activeCircles": "সক্রিয় সার্কেল",
+    "recentLogs": "সাম্প্রতিক লগ",
+    "usersWithStrikes": "স্ট্রাইকযুক্ত ব্যবহারকারী"
+  },
+  "moderationLogsTab": {
+    "noLogs": "এখনও কোনো মডারেশন লগ নেই।"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "কোনো সার্কেল উপলব্ধ নেই।"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "কোনো সক্রিয় ঝুঁকি ফ্ল্যাগ নেই। দারুণ কাজ!"
+  },
+  "observableCircleCard": {
+    "observing": "পর্যবেক্ষণ করছেন",
+    "members": "{{count}}/১০",
+    "joinMeeting": "মিটিংয়ে যুক্ত হন",
+    "leaving": "ছেড়ে যাওয়া হচ্ছে...",
+    "leave": "ছেড়ে যান",
+    "joining": "যুক্ত হওয়া হচ্ছে...",
+    "observe": "পর্যবেক্ষণ করুন"
+  },
+  "strikeUserCard": {
+    "defaultUser": "ব্যবহারকারী",
+    "strikeCount_one": "{{count}}টি স্ট্রাইক",
+    "strikeCount_other": "{{count}}টি স্ট্রাইক",
+    "addStrike": "স্ট্রাইক যুক্ত করুন",
+    "confirmTitle": "স্ট্রাইক যুক্ত করুন",
+    "confirmDescription": "আপনি কি নিশ্চিত যে {{name}}-কে একটি স্ট্রাইক দিতে চান? তার বর্তমানে {{count}}টি স্ট্রাইক আছে।",
+    "defaultUserLower": "এই ব্যবহারকারী",
+    "cancel": "বাতিল করুন",
+    "adding": "যুক্ত করা হচ্ছে..."
+  },
+  "strikesTab": {
+    "noStrikes": "স্ট্রাইকযুক্ত কোনো ব্যবহারকারী নেই।"
+  }
+}

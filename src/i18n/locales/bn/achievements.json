@@ -1,0 +1,56 @@
+{
+  "title": "অর্জনসমূহ",
+  "subtitle": "আপনার অগ্রগতি দেখুন এবং ব্যাজ অর্জন করুন",
+  "unlocked": "আনলক হয়েছে!",
+  "locked": "লক করা",
+  "unlockedAt": "{{date}} তারিখে আনলক হয়েছে",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "অর্জন আনলক হয়েছে!",
+    "congratulations": "অভিনন্দন!",
+    "youEarned": "আপনি অর্জন করেছেন",
+    "badge": "ব্যাজ",
+    "continue": "চালিয়ে যান",
+    "awesome": "দারুণ!"
+  },
+  "categories": {
+    "checkins": "চেক-ইন",
+    "tracks": "ট্র্যাক",
+    "circles": "সার্কেল",
+    "skills": "স্কিল",
+    "streaks": "ধারাবাহিকতা",
+    "special": "বিশেষ"
+  },
+  "badges": {
+    "first_checkin": "প্রথম চেক-ইন",
+    "checkin_streak_7": "সপ্তাহের যোদ্ধা",
+    "checkin_streak_30": "মাসিক মাস্টার",
+    "morning_checkin": "ভোরের পাখি",
+    "evening_checkin": "নিশাচর",
+    "first_track": "ট্র্যাক শুরুকারী",
+    "track_complete": "ট্র্যাক সমাপনকারী",
+    "all_tracks": "ট্র্যাক চ্যাম্পিয়ন",
+    "first_circle": "সার্কেলে যোগদানকারী",
+    "skill_master": "স্কিল মাস্টার",
+    "first_skill": "প্রথম অনুশীলন"
+  },
+  "descriptions": {
+    "first_checkin": "আপনার প্রথম দৈনিক চেক-ইন সম্পন্ন করুন",
+    "checkin_streak_7": "টানা ৭ দিন চেক-ইন করুন",
+    "checkin_streak_30": "টানা ৩০ দিন চেক-ইন করুন",
+    "morning_checkin": "সকাল ৯টার আগে চেক-ইন করুন",
+    "evening_checkin": "রাত ৮টার পরে চেক-ইন করুন",
+    "first_track": "আপনার প্রথম গাইডেড ট্র্যাক শুরু করুন",
+    "track_complete": "একটি গাইডেড ট্র্যাক সম্পন্ন করুন",
+    "all_tracks": "সমস্ত গাইডেড ট্র্যাক সম্পন্ন করুন",
+    "first_circle": "আপনার প্রথম পিয়ার সার্কেলে যোগ দিন",
+    "skill_master": "১০টি ভিন্ন স্কিল অনুশীলন করুন",
+    "first_skill": "আপনার প্রথম স্কিল অনুশীলন করুন"
+  },
+  "list": {
+    "loading": "অর্জনসমূহ লোড হচ্ছে...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "এখনও কোনো অর্জন আনলক হয়নি।",
+    "keepGoing": "আপনার প্রথম ব্যাজ অর্জন করতে চালিয়ে যান!"
+  }
+}
