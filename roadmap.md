@@ -105,3 +105,8 @@
 - [x] Redesign pass 1: sign-in photo screen, all Right Now screens cream, check-in slider, minimal home, minimal therapist console, Get help, History, Library title, Settings icons
 - [x] Redesign pass 2: Library photo programme cards + lesson reader, one-question check-ups and result screen, onboarding cards, Messages, Find a therapist, Organization portal, therapist session note editor
 - [ ] Optional polish: homework assignment panel as a side drawer, organisation invite screen layout
+
+## 2026-11-14
+- [x] Preview images for Moments, Get help, Thera chat, home screen, therapist application and Notifications
+- [ ] Build those screens (waiting on user approval of the previews)
+- [ ] Add photos to onboarding and every Toolkit and Library item
