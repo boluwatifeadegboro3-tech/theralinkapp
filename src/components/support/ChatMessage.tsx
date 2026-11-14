@@ -40,33 +40,33 @@ export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps
           the bubble fill below, is what now signals who's speaking, so the
           old "Theralink" / "You" name label is gone. */}
       <div className={cn("flex w-full max-w-2xl mx-auto", isUser ? "justify-end" : "justify-start")}>
-        <div className={cn("flex gap-2 max-w-[88%]", isUser && "flex-row-reverse")}>
+        <div className={cn("flex gap-2.5 max-w-[90%] sm:max-w-[80%]", isUser && "flex-row-reverse")}>
           {/* Avatar: AI only — a right-aligned bubble flush with the edge
               doesn't need a second "this is you" signal. */}
           {!isUser && (
-            <div className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5 bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20">
-              <img src={theralinkLogo} alt="Theralink" width={16} height={16} decoding="async" loading="lazy" className="w-4 h-4 object-contain" />
+            <div className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-0.5 bg-card border border-border/70 shadow-sm">
+              <img src={theralinkLogo} alt="Theralink" width={20} height={20} decoding="async" loading="lazy" className="w-5 h-5 object-contain" />
             </div>
           )}
 
           <div className="min-w-0">
             <div className="relative">
               {isUser ? (
-                <p className="text-sm leading-relaxed whitespace-pre-wrap rounded-2xl rounded-tr-md bg-primary text-primary-foreground px-3.5 py-2.5">
+                <p className="text-[15px] leading-7 whitespace-pre-wrap rounded-3xl rounded-tr-lg bg-primary text-primary-foreground px-4 py-3 shadow-sm">
                   {message.content}
                 </p>
               ) : (
-                <div className="prose prose-sm dark:prose-invert max-w-none text-foreground rounded-2xl rounded-tl-md bg-card border border-border px-3.5 py-2.5">
+                <div className="prose dark:prose-invert max-w-none text-[15px] leading-7 text-foreground rounded-3xl rounded-tl-lg bg-card border border-border/60 px-4 py-3 shadow-[0_1px_2px_hsl(var(--foreground)/0.04)]">
                   <ReactMarkdown
                     components={{
-                      p: ({ children }) => <p className="mb-3 last:mb-0 leading-relaxed">{children}</p>,
+                      p: ({ children }) => <p className="my-0 mb-3 last:mb-0 leading-7">{children}</p>,
                       ul: ({ children }) => <ul className="mb-3 ml-4 list-disc space-y-1">{children}</ul>,
                       ol: ({ children }) => <ol className="mb-3 ml-4 list-decimal space-y-1">{children}</ol>,
                       li: ({ children }) => <li className="leading-relaxed">{children}</li>,
                       strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
-                      h1: ({ children }) => <h1 className="text-lg font-bold mb-2 mt-4 first:mt-0">{children}</h1>,
-                      h2: ({ children }) => <h2 className="text-base font-bold mb-2 mt-3 first:mt-0">{children}</h2>,
-                      h3: ({ children }) => <h3 className="text-sm font-bold mb-1 mt-2 first:mt-0">{children}</h3>,
+                      h1: ({ children }) => <h1 className="font-display text-lg font-normal mb-2 mt-4 first:mt-0">{children}</h1>,
+                      h2: ({ children }) => <h2 className="font-display text-base font-normal mb-2 mt-3 first:mt-0">{children}</h2>,
+                      h3: ({ children }) => <h3 className="text-[15px] font-semibold mb-1 mt-2 first:mt-0">{children}</h3>,
                       code: ({ children, className }) => {
                         const isBlock = className?.includes('language-');
                         if (isBlock) {

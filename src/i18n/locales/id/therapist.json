@@ -2386,7 +2386,15 @@
       "submitting": "Mengirim…",
       "submitForReview": "Kirim untuk ditinjau"
     },
-    "progressSaved": "Kemajuan Anda tersimpan"
+    "progressSaved": "Kemajuan Anda tersimpan",
+    "stages": {
+      "about": "Tentang Anda",
+      "credentials": "Kredensial",
+      "practice": "Praktik Anda",
+      "clients": "Cara Anda bekerja",
+      "review": "Tinjau"
+    },
+    "stagesAria": "Tahap pendaftaran"
   },
   "signup": {
     "arrays": {

@@ -101,6 +101,13 @@ function getMilestones(tr: TFunction) {
   }));
 }
 const TOTAL_STEPS = 9;
+const STAGES = [
+  { key: 'about', fallback: 'About you', steps: [1] },
+  { key: 'credentials', fallback: 'Credentials', steps: [2] },
+  { key: 'practice', fallback: 'Your practice', steps: [3, 4, 5] },
+  { key: 'clients', fallback: 'How you work', steps: [6, 7, 8] },
+  { key: 'review', fallback: 'Review', steps: [9] },
+];
 
 /**
  * Therapist onboarding shell — 4 milestones, single mount, framer-motion
@@ -766,13 +773,36 @@ export default function TherapistOnboarding() {
 
         {/* Persistent milestone header */}
         <div className="mb-6">
-          <div className="grid grid-cols-9 gap-1 mb-2 max-w-[260px] mx-auto">
+          {/* Five plain stages so the application feels short; the fine
+              bar underneath still shows each of the nine milestones. */}
+          <ol className="mx-auto mb-4 grid max-w-md grid-cols-5 gap-1" aria-label={tr('onboarding.stagesAria', { defaultValue: 'Application stages' })}>
+            {STAGES.map((stage, i) => {
+              const current = stage.steps.includes(step);
+              const done = step > stage.steps[stage.steps.length - 1];
+              return (
+                <li key={stage.key} className="flex flex-col items-center gap-1.5 text-center" aria-current={current ? 'step' : undefined}>
+                  <span
+                    className={cn(
+                      'flex h-8 w-8 items-center justify-center rounded-full border text-xs font-medium transition-colors duration-500',
+                      done ? 'border-primary bg-primary text-primary-foreground' : current ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground',
+                    )}
+                  >
+                    {done ? <Check className="h-4 w-4" aria-hidden /> : i + 1}
+                  </span>
+                  <span className={cn('text-[11px] leading-tight', current ? 'font-medium text-foreground' : 'text-muted-foreground')}>
+                    {tr(`onboarding.stages.${stage.key}`, { defaultValue: stage.fallback })}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="grid grid-cols-9 gap-1 mb-2 max-w-[260px] mx-auto" aria-hidden>
             {MILESTONES.map((m) => (
               <div
                 key={m.n}
                 className={cn(
                   'h-1 rounded-full transition-all duration-500',
-                  m.n < step ? 'bg-primary' : m.n === step ? 'bg-primary' : 'bg-muted'
+                  m.n <= step ? 'bg-primary' : 'bg-muted'
                 )}
               />
             ))}
@@ -845,7 +875,7 @@ export default function TherapistOnboarding() {
                     <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('onboarding.step1.fullNamePlaceholder')} maxLength={80} />
                   </Field>
                   <Field label={tr('onboarding.step1.primaryModalityLabel')}>
-                    <div className="grid grid-cols-1 gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {MODALITIES.map((m) => (
                         <ChoiceButton key={m} active={modality === m} onClick={() => setModality(m)}>{m}</ChoiceButton>
                       ))}
@@ -883,7 +913,7 @@ export default function TherapistOnboarding() {
                     )}
                   </Field>
                   <Field label={tr('onboarding.step1.referralLabel')}>
-                    <div className="grid grid-cols-1 gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {REFERRAL_SOURCES.map((r) => (
                         <ChoiceButton key={r} active={referral === r} onClick={() => setReferral(r)}>{r}</ChoiceButton>
                       ))}
@@ -1458,12 +1488,14 @@ function ChoiceButton({ active, onClick, children }: { active: boolean; onClick:
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        'h-12 rounded-2xl border text-sm font-medium text-left px-4 transition-colors',
-        active ? 'border-primary bg-primary/5 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+        'flex min-h-12 items-center justify-between gap-2 rounded-2xl border px-4 py-2 text-left text-sm font-medium transition-all duration-200',
+        active ? 'border-primary bg-primary/10 text-foreground shadow-sm' : 'border-card-border bg-card text-foreground hover:border-primary/40 hover:bg-primary/5'
       )}
     >
-      {children}
+      <span className="min-w-0">{children}</span>
+      {active && <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden />}
     </button>
   );
 }

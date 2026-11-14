@@ -26,7 +26,7 @@ export const TOPICS: { id: string; moment: string; tools: string[] }[] = [
 const TOPIC_ART: Record<string, { photo: string; description: string }> = {
   anxiety: { photo: anxietyPhoto, description: 'Tools to feel calmer and more in control.' },
   sleep: { photo: sleepPhoto, description: 'Guided practices for better rest.' },
-  low: { photo: lowPhoto, description: 'Gentle support for brighter days.' },
+  low: { photo: lowPhoto, description: 'Gentle support when your mood is low.' },
   burnout: { photo: burnoutPhoto, description: 'Rebalance and reconnect with what matters.' },
   grief: { photo: griefPhoto, description: 'A compassionate space to process and heal.' },
   overthinking: { photo: overthinkingPhoto, description: 'Make room between you and your thoughts.' },

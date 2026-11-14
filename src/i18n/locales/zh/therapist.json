@@ -2386,7 +2386,15 @@
       "submitting": "正在提交…",
       "submitForReview": "提交审核"
     },
-    "progressSaved": "您的进度已保存"
+    "progressSaved": "您的进度已保存",
+    "stages": {
+      "about": "关于你",
+      "credentials": "资质",
+      "practice": "你的执业",
+      "clients": "你的工作方式",
+      "review": "检查"
+    },
+    "stagesAria": "申请阶段"
   },
   "signup": {
     "arrays": {

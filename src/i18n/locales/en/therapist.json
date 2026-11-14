@@ -2423,7 +2423,15 @@
       "submitting": "Submitting…",
       "submitForReview": "Submit for review"
     },
-    "progressSaved": "Your progress is saved"
+    "progressSaved": "Your progress is saved",
+    "stages": {
+      "about": "About you",
+      "credentials": "Credentials",
+      "practice": "Your practice",
+      "clients": "How you work",
+      "review": "Review"
+    },
+    "stagesAria": "Application stages"
   },
   "signup": {
     "arrays": {

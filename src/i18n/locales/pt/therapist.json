@@ -2386,7 +2386,15 @@
       "submitting": "Enviando…",
       "submitForReview": "Enviar para revisão"
     },
-    "progressSaved": "Seu progresso está salvo"
+    "progressSaved": "Seu progresso está salvo",
+    "stages": {
+      "about": "Sobre você",
+      "credentials": "Credenciais",
+      "practice": "Sua prática",
+      "clients": "Como você trabalha",
+      "review": "Revisão"
+    },
+    "stagesAria": "Etapas da candidatura"
   },
   "signup": {
     "arrays": {

@@ -2386,7 +2386,15 @@
       "submitting": "Submitting…",
       "submitForReview": "ส่งเพื่อตรวจสอบ"
     },
-    "progressSaved": "ความคืบหน้าของคุณถูกบันทึกแล้ว"
+    "progressSaved": "ความคืบหน้าของคุณถูกบันทึกแล้ว",
+    "stages": {
+      "about": "เกี่ยวกับคุณ",
+      "credentials": "คุณวุฒิ",
+      "practice": "การปฏิบัติงานของคุณ",
+      "clients": "วิธีการทำงานของคุณ",
+      "review": "ตรวจสอบ"
+    },
+    "stagesAria": "ขั้นตอนการสมัคร"
   },
   "signup": {
     "arrays": {

@@ -2386,7 +2386,15 @@
       "submitting": "جارٍ الإرسال…",
       "submitForReview": "إرسال للمراجعة"
     },
-    "progressSaved": "تم حفظ تقدمك"
+    "progressSaved": "تم حفظ تقدمك",
+    "stages": {
+      "about": "عنك",
+      "credentials": "المؤهلات",
+      "practice": "ممارستك",
+      "clients": "طريقة عملك",
+      "review": "المراجعة"
+    },
+    "stagesAria": "مراحل الطلب"
   },
   "signup": {
     "arrays": {

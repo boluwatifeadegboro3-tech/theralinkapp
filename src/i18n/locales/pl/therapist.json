@@ -1410,7 +1410,15 @@
       "submitting": "Wysyłanie…",
       "submitForReview": "Prześlij do weryfikacji"
     },
-    "progressSaved": "Twoje postępy są zapisane"
+    "progressSaved": "Twoje postępy są zapisane",
+    "stages": {
+      "about": "O Tobie",
+      "credentials": "Kwalifikacje",
+      "practice": "Twoja praktyka",
+      "clients": "Jak pracujesz",
+      "review": "Podsumowanie"
+    },
+    "stagesAria": "Etapy zgłoszenia"
   },
   "pendingInvitationCard": {
     "statusPending": "Oczekuje na odpowiedź",

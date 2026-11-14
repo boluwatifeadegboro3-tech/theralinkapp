@@ -2423,7 +2423,15 @@
       "submitting": "জমা দেওয়া হচ্ছে…",
       "submitForReview": "পর্যালোচনার জন্য জমা দিন"
     },
-    "progressSaved": "আপনার অগ্রগতি সংরক্ষিত হয়েছে"
+    "progressSaved": "আপনার অগ্রগতি সংরক্ষিত হয়েছে",
+    "stages": {
+      "about": "আপনার সম্পর্কে",
+      "credentials": "যোগ্যতা",
+      "practice": "আপনার প্র্যাকটিস",
+      "clients": "আপনি কীভাবে কাজ করেন",
+      "review": "পর্যালোচনা"
+    },
+    "stagesAria": "আবেদনের ধাপ"
   },
   "signup": {
     "arrays": {

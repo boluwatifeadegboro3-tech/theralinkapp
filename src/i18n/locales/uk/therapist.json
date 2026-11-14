@@ -2386,7 +2386,15 @@
       "submitting": "Надсилання…",
       "submitForReview": "Подати на розгляд"
     },
-    "progressSaved": "Ваш прогрес збережено"
+    "progressSaved": "Ваш прогрес збережено",
+    "stages": {
+      "about": "Про вас",
+      "credentials": "Кваліфікація",
+      "practice": "Ваша практика",
+      "clients": "Як ви працюєте",
+      "review": "Перевірка"
+    },
+    "stagesAria": "Етапи заявки"
   },
   "signup": {
     "arrays": {

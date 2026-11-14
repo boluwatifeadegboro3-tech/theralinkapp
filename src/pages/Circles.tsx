@@ -613,7 +613,7 @@ export default function Circles() {
             <Sprout className="h-10 w-10 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
             <div className="flex-1">
               <h2 className="font-display text-xl text-foreground">{t('circlesPage.togetherTitle', 'Stronger together.')}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{t('circlesPage.togetherDescription', 'Different stories. A shared belief in brighter days.')}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t('circlesPage.togetherDescription', 'Different stories, shared in a safe, moderated space.')}</p>
             </div>
           </div>
         </div>

@@ -1206,7 +1206,15 @@
       "submitting": "Indienen…",
       "submitForReview": "Indienen ter beoordeling"
     },
-    "progressSaved": "Je voortgang is opgeslagen"
+    "progressSaved": "Je voortgang is opgeslagen",
+    "stages": {
+      "about": "Over jou",
+      "credentials": "Kwalificaties",
+      "practice": "Je praktijk",
+      "clients": "Hoe je werkt",
+      "review": "Controleren"
+    },
+    "stagesAria": "Aanmeldfasen"
   },
   "therapistProfileView": {
     "title": "Professioneel profiel",

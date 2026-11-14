@@ -119,3 +119,6 @@
 - [x] Therapist application: own photo per step with fade
 - [x] Toolkit: photo category cards and photo exercise cards
 - [x] Moments: step counter on all 13 (added Grounding, Panicky)
+- [x] Thera chat: larger, easier-to-read message bubbles
+- [x] Therapist application: five named stages, tidier choice grids with ticks
+- [x] Remove remaining "brighter days" lines

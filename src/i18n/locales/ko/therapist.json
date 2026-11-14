@@ -2386,7 +2386,15 @@
       "submitting": "제출하는 중…",
       "submitForReview": "심사 제출"
     },
-    "progressSaved": "진행 상황이 저장되었습니다"
+    "progressSaved": "진행 상황이 저장되었습니다",
+    "stages": {
+      "about": "내 정보",
+      "credentials": "자격",
+      "practice": "진료 정보",
+      "clients": "일하는 방식",
+      "review": "검토"
+    },
+    "stagesAria": "신청 단계"
   },
   "signup": {
     "arrays": {

@@ -2386,7 +2386,15 @@
       "submitting": "Đang gửi…",
       "submitForReview": "Gửi để xét duyệt"
     },
-    "progressSaved": "Tiến độ của bạn đã được lưu"
+    "progressSaved": "Tiến độ của bạn đã được lưu",
+    "stages": {
+      "about": "Về bạn",
+      "credentials": "Chứng chỉ",
+      "practice": "Phòng khám của bạn",
+      "clients": "Cách bạn làm việc",
+      "review": "Xem lại"
+    },
+    "stagesAria": "Các giai đoạn đăng ký"
   },
   "signup": {
     "arrays": {

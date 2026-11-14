@@ -1410,7 +1410,15 @@
     },
     "uploadFailedTitle": "अपलोड विफल",
     "whyWeAsk": "हम क्यों पूछते हैं ·",
-    "progressSaved": "आपकी प्रगति सहेजी गई है"
+    "progressSaved": "आपकी प्रगति सहेजी गई है",
+    "stages": {
+      "about": "आपके बारे में",
+      "credentials": "योग्यताएँ",
+      "practice": "आपकी प्रैक्टिस",
+      "clients": "आप कैसे काम करते हैं",
+      "review": "समीक्षा"
+    },
+    "stagesAria": "आवेदन के चरण"
   },
   "pending": {
     "consoleUnlock": {

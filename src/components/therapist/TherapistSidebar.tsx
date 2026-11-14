@@ -131,11 +131,6 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
         </SidebarGroup>
 
         <div className="mt-auto">
-          {!collapsed && (
-            <p className="mx-4 mb-3 border-l border-forest/30 pl-3 font-display text-[15px] leading-snug text-muted-foreground">
-              {t('therapistSidebar.note', 'Better care brings brighter days.')}
-            </p>
-          )}
           <SidebarSeparator />
           <SidebarGroup>
             <SidebarGroupLabel className="sr-only">{t('therapistSidebar.groups.manage')}</SidebarGroupLabel>

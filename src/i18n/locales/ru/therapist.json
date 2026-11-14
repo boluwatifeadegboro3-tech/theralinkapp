@@ -2386,7 +2386,15 @@
         "Выходные"
       ]
     },
-    "progressSaved": "Ваш прогресс сохранён"
+    "progressSaved": "Ваш прогресс сохранён",
+    "stages": {
+      "about": "О вас",
+      "credentials": "Квалификация",
+      "practice": "Ваша практика",
+      "clients": "Как вы работаете",
+      "review": "Проверка"
+    },
+    "stagesAria": "Этапы заявки"
   },
   "signup": {
     "schema": {

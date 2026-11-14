@@ -2386,7 +2386,15 @@
       "submitting": "Envoi en cours…",
       "submitForReview": "Soumettre pour examen"
     },
-    "progressSaved": "Votre progression est enregistrée"
+    "progressSaved": "Votre progression est enregistrée",
+    "stages": {
+      "about": "À propos de vous",
+      "credentials": "Qualifications",
+      "practice": "Votre pratique",
+      "clients": "Votre façon de travailler",
+      "review": "Vérification"
+    },
+    "stagesAria": "Étapes de la candidature"
   },
   "signup": {
     "arrays": {

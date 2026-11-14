@@ -2386,7 +2386,15 @@
       "submitting": "Gönderiliyor…",
       "submitForReview": "İncelemeye gönder"
     },
-    "progressSaved": "İlerlemeniz kaydedildi"
+    "progressSaved": "İlerlemeniz kaydedildi",
+    "stages": {
+      "about": "Hakkınızda",
+      "credentials": "Yeterlilikler",
+      "practice": "Uygulamanız",
+      "clients": "Nasıl çalışıyorsunuz",
+      "review": "Gözden geçir"
+    },
+    "stagesAria": "Başvuru aşamaları"
   },
   "signup": {
     "arrays": {

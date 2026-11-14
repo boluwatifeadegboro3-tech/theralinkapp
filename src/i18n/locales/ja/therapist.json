@@ -2386,7 +2386,15 @@
       "submitting": "送信しています…",
       "submitForReview": "審査に提出する"
     },
-    "progressSaved": "進捗は保存されています"
+    "progressSaved": "進捗は保存されています",
+    "stages": {
+      "about": "あなたについて",
+      "credentials": "資格",
+      "practice": "あなたの診療",
+      "clients": "働き方",
+      "review": "確認"
+    },
+    "stagesAria": "申請の段階"
   },
   "signup": {
     "arrays": {

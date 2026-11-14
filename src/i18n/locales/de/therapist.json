@@ -2386,7 +2386,15 @@
       "submitting": "Wird abgesendet…",
       "submitForReview": "Zur Prüfung absenden"
     },
-    "progressSaved": "Ihr Fortschritt wird gespeichert"
+    "progressSaved": "Ihr Fortschritt wird gespeichert",
+    "stages": {
+      "about": "Über Sie",
+      "credentials": "Qualifikationen",
+      "practice": "Ihre Praxis",
+      "clients": "Ihre Arbeitsweise",
+      "review": "Überprüfen"
+    },
+    "stagesAria": "Bewerbungsphasen"
   },
   "signup": {
     "arrays": {
