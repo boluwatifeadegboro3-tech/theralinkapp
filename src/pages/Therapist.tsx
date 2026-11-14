@@ -967,7 +967,7 @@ export default function Therapist() {
         return <TherapistTaskManager clients={activeClients} />;
 
       case 'requests':
-        return <TherapistRequestsView />;
+        return <TherapistRequestsView onAddClient={() => setInviteOpen(true)} />;
 
       case 'sessions':
         return (

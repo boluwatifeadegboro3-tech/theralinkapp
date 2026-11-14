@@ -84,6 +84,12 @@ describe("Auth Page", () => {
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });
 
+  it("needs the terms ticked before Google opens, even on the log in tab", () => {
+    render(<Auth />, { initialEntries: ["/auth"] });
+    fireEvent.click(screen.getByRole("button", { name: /continue with google/i }));
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
+
   it("calls signIn with correct credentials", async () => {
     const mockSignIn = vi.fn().mockResolvedValue({ error: null });
     mockUseAuth.mockReturnValue({

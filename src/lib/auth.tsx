@@ -275,6 +275,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [user]);
 
+  // Deleted account: if the account no longer exists on the server while
+  // this device still holds a session, sign out locally and go straight to
+  // the sign-up page instead of leaving a broken signed-in shell.
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    const check = async () => {
+      try {
+        const { error } = await supabase.auth.getUser();
+        if (cancelled || !error) return;
+        const status = (error as { status?: number }).status;
+        const code = (error as { code?: string }).code;
+        const gone = code === 'user_not_found' || status === 404 || status === 403
+          || /does not exist|user not found/i.test(error.message || '');
+        if (!gone) return;
+        await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+        window.location.replace('/auth?mode=signup');
+      } catch { /* offline — try again later */ }
+    };
+    void check();
+    const interval = setInterval(check, 60000);
+    const onFocus = () => { void check(); };
+    window.addEventListener('focus', onFocus);
+    return () => { cancelled = true; clearInterval(interval); window.removeEventListener('focus', onFocus); };
+  }, [user?.id]);
+
   // Realtime role refresh: an admin approving a pending therapist application
   // writes `user_roles` via a delete+insert (see admin_set_user_role), not an
   // UPDATE — so both events are listened for. Without this, an already

@@ -70,7 +70,7 @@ export default function OrganisationsLanding() {
                 <Link to="/enterprise/setup" className="group inline-flex h-[52px] items-center gap-3 rounded-xl bg-forest px-6 text-[15px] font-medium text-forest-foreground shadow-[0_14px_30px_-14px_hsl(var(--forest)/0.6)] transition-transform hover:-translate-y-0.5">
                   {t('organisationsPage.ctaPrimary', 'Set up your organisation')} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
-                <Link to="/contact" className="inline-flex h-[52px] items-center rounded-xl border bg-card/70 px-6 text-[15px] font-medium" style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink)' }}>{t('organisationsPage.ctaSecondary', 'Talk to us')}</Link>
+                <Link to="/auth?mode=signup&redirect=%2Fenterprise%2Fsetup%3Fjoin%3D1" className="inline-flex h-[52px] items-center rounded-xl border bg-card/70 px-6 text-[15px] font-medium" style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink)' }}>{t('organisationsPage.ctaJoin', 'Join with an invite code')}</Link>
               </div>
             </motion.div>
             <img src={heroImg} alt="" className="mt-10 h-64 w-full rounded-[22px] object-cover lg:hidden" />

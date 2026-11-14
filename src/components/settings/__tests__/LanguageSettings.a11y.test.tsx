@@ -9,17 +9,17 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 import { LanguageSettings } from "../LanguageSettings";
 
-describe("LanguageSettings accessibility", () => {
-  it("has no axe violations with the language dropdown open", async () => {
+describe("LanguageSettings", () => {
+  it("has no axe violations with the list showing", async () => {
     const { container } = render(<LanguageSettings />);
-
-    const trigger = screen.getByRole("button");
-    fireEvent.pointerDown(trigger, { button: 0, pointerType: "mouse" });
-    fireEvent.pointerUp(trigger, { button: 0, pointerType: "mouse" });
-    fireEvent.click(trigger);
-    const menu = await screen.findByRole("menu");
-
+    expect(screen.getByText("Français")).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
-    expect(await axe(menu)).toHaveNoViolations();
+  });
+
+  it("finds a language by searching a country", () => {
+    render(<LanguageSettings />);
+    fireEvent.change(screen.getByRole("textbox", { name: /search your country/i }), { target: { value: "Nigeria" } });
+    expect(screen.getByText("English (UK)")).toBeInTheDocument();
+    expect(screen.queryByText("Français")).not.toBeInTheDocument();
   });
 });
