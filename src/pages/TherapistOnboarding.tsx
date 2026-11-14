@@ -746,6 +746,9 @@ export default function TherapistOnboarding() {
             {tr('onboarding.milestoneProgress', { step, total: TOTAL_STEPS })} <span className="text-foreground">{activeMilestone.label}</span>
             {activeMilestone.optional && <span className="ml-2 text-primary/70">· {tr('onboarding.optional')}</span>}
           </p>
+          <p className="text-[11px] text-primary/80 text-center mt-1">
+            {tr('onboarding.progressSaved', { defaultValue: 'Your progress is saved' })}
+          </p>
         </div>
 
         {/* Card */}

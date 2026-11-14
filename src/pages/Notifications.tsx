@@ -104,7 +104,7 @@ export default function Notifications() {
               <button
                 type="button"
                 onClick={() => markAllRead()}
-                className="text-xs text-primary underline underline-offset-2 hover:text-primary/80"
+                className="rounded-full border border-primary/30 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
               >
                 {t('notificationsPage.markAllRead')}
               </button>
@@ -189,7 +189,9 @@ export default function Notifications() {
                               <Icon className="h-4 w-4" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-medium text-foreground leading-snug">
+                              <p className="text-sm font-medium text-foreground leading-snug flex items-start gap-2">
+                                {unread && <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />}
+                                <span className="sr-only">{unread ? t('notificationsPage.unread', 'Unread') : ''}</span>
                                 {n.title}
                               </p>
                               {n.body && (
