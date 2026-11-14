@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, addDays, isSameDay, subDays, startOfDay } from 'date-fns';
 import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
-import { Check, ChevronRight, Sprout, Wrench, MessageCircle, BookOpen } from 'lucide-react';
+import { Check, ChevronRight, Wrench, MessageCircle, BookOpen } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 
 interface CheckInLite { created_at: string; mood_int?: number | null }
@@ -133,9 +133,8 @@ function QuoteCard() {
   const { t } = useTranslation('dashboard');
   return (
     <div className="relative overflow-hidden rounded-3xl bg-forest p-6 text-forest-foreground">
-      <Sprout className="absolute -right-3 -bottom-3 h-24 w-24 text-forest-foreground/10" aria-hidden="true" />
       <p className="relative font-display text-xl leading-snug">
-        {t('rail.quote', 'A calmer you helps a brighter tomorrow.')}
+        {t('rail.quoteSteady', 'Small, steady steps count. Come back whenever you need to.')}
       </p>
       <p className="relative mt-3 text-xs text-forest-foreground/70">Theralink</p>
     </div>

@@ -1,7 +1,8 @@
 import { useRef, useState, useLayoutEffect, useEffect, useCallback, forwardRef, useImperativeHandle } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { AlertTriangle, PhoneCall, Sprout, ArrowRight } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { AlertTriangle, PhoneCall, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import {
@@ -297,7 +298,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                   <div className="flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest">
-                    <Sprout className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.5} aria-hidden="true" />
+                    <TheralinkLogo size="md" className="sm:h-12" />
                   </div>
                   <div className="flex-1 rounded-3xl rounded-tl-lg border border-border/60 bg-card p-5 sm:p-6 shadow-[0_1px_2px_hsl(var(--foreground)/0.04)]">
                     <h2 className="font-display text-2xl text-foreground">

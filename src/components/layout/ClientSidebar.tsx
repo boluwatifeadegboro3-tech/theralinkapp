@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Home, BookOpen, BarChart2, AlertTriangle, Heart, Compass, NotebookPen, Settings, Library, Users, History, Sprout, ChevronRight } from 'lucide-react';
+import { Home, BookOpen, BarChart2, AlertTriangle, Heart, Compass, NotebookPen, Settings, Library, Users, History, MessageCircle, ChevronRight } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
@@ -27,7 +27,7 @@ export function ClientSidebar() {
     { to: '/dashboard', icon: Home, label: t('nav.today', 'Today'), tourId: 'nav-home', end: true },
     { to: '/toolkit', icon: TheralinkMark, label: t('nav.toolkit', 'Toolkit'), tourId: 'toolkit' },
     { to: '/progress', icon: BarChart2, label: t('nav.progress', 'Progress'), tourId: 'nav-progress' },
-    { to: '/thera', icon: Sprout, label: t('nav.thera', 'Thera'), tourId: 'nav-thera' },
+    { to: '/thera', icon: MessageCircle, label: t('nav.thera', 'Thera'), tourId: 'nav-thera' },
     { to: '/library', icon: Library, label: t('nav.library', 'Library') },
     { to: '/circles', icon: Users, label: t('nav.circles', 'Circles') },
     { to: '/history', icon: History, label: t('nav.history', 'History'), tourId: 'nav-history' },

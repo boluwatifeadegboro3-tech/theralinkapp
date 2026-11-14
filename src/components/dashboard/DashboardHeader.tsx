@@ -46,7 +46,6 @@ export function DashboardHeader({
         >
           <span className="leading-tight">
             <span className="block font-display text-[22px] tracking-tight text-foreground">Theralink</span>
-            <span className="block whitespace-nowrap text-[8.5px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{t('dashboardHeader.brandLine', 'A calmer you. A brighter tomorrow.')}</span>
           </span>
         </Link>
 
