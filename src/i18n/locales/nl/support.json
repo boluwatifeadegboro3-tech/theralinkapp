@@ -276,7 +276,8 @@
       "continueAnyway": "Toch verdergaan met chatten met Thera"
     },
     "newChatLabel": "Nieuwe chat",
-
-    "historyLabel": "Geschiedenis"
+    "historyLabel": "Geschiedenis",
+    "notCrisisNote": "Thera is geen crisisdienst.",
+    "getHelpLink": "Nu hulp krijgen"
   }
 }

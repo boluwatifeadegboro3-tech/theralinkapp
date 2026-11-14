@@ -276,7 +276,8 @@
       "continueAnyway": "Yine de Thera ile sohbete devam et"
     },
     "newChatLabel": "Yeni sohbet",
-
-    "historyLabel": "Geçmiş"
+    "historyLabel": "Geçmiş",
+    "notCrisisNote": "Thera bir kriz hizmeti değildir.",
+    "getHelpLink": "Şimdi yardım al"
   }
 }

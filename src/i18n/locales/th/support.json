@@ -276,7 +276,8 @@
       "continueAnyway": "พูดคุยกับ Thera ต่อไป"
     },
     "newChatLabel": "แชทใหม่",
-
-    "historyLabel": "ประวัติ"
+    "historyLabel": "ประวัติ",
+    "notCrisisNote": "Thera ไม่ใช่บริการช่วยเหลือภาวะวิกฤต",
+    "getHelpLink": "ขอความช่วยเหลือตอนนี้"
   }
 }

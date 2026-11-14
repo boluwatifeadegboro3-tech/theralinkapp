@@ -4,6 +4,7 @@ import { endOfMonth, startOfMonth, subMonths } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { Download, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -291,7 +292,7 @@ export function MonthInReview() {
 interface MonthCardProps {
   stats: MonthStats;
   delta: number | null;
-  t: (key: string, options?: Record<string, unknown>) => string;
+  t: TFunction<'dashboard'>;
   showTags: boolean;
   showCta: boolean;
   /** 'top' leaves the bottom square so MonthNarrative can sit flush beneath

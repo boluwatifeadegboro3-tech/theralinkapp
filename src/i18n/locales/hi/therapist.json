@@ -1409,7 +1409,8 @@
       "yourNameFallback": "आपका नाम"
     },
     "uploadFailedTitle": "अपलोड विफल",
-    "whyWeAsk": "हम क्यों पूछते हैं ·"
+    "whyWeAsk": "हम क्यों पूछते हैं ·",
+    "progressSaved": "आपकी प्रगति सहेजी गई है"
   },
   "pending": {
     "consoleUnlock": {

@@ -276,7 +276,8 @@
       "continueAnyway": "Mimo to kontynuuj rozmowę z Thera"
     },
     "newChatLabel": "Nowa rozmowa",
-
-    "historyLabel": "Historia"
+    "historyLabel": "Historia",
+    "notCrisisNote": "Thera nie jest usługą kryzysową.",
+    "getHelpLink": "Uzyskaj pomoc teraz"
   }
 }

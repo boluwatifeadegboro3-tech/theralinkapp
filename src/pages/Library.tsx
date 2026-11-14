@@ -19,6 +19,15 @@ import burnoutPhoto from '@/assets/topic-burnout.webp';
 import sleepPhoto from '@/assets/topic-sleep.webp';
 import griefPhoto from '@/assets/topic-grief.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
+import riverPhoto from '@/assets/auth-misty-river.webp';
+import overthinkingPhoto from '@/assets/topic-overthinking.webp';
+import groundingPhoto from '@/assets/topic-grounding.webp';
+import valleyPhoto from '@/assets/home-valley.webp';
+import mistyForestPhoto from '@/assets/landing-forest.webp';
+import sunlitForestPhoto from '@/assets/landing-hero-forest.webp';
+import stonesPhoto from '@/assets/focus-stones.webp';
+import hillsPhoto from '@/assets/circle-hills.webp';
+import cosyPhoto from '@/assets/circle-everyday.webp';
 
 /** Core programmes shown as photo cards, matched to real programme names. */
 const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
@@ -29,16 +38,35 @@ const FEATURED_PROGRAMMES: { match: RegExp; photo: string }[] = [
 ];
 
 /**
- * Guide-grid thumbnails, matched to real existing photo assets by guide id.
- * Only guides with a genuine matching photo get one; the rest stay text-only
- * rather than showing a placeholder image.
+ * Guide photos (grid thumbnails and the reader header), keyed by guide id.
+ * Quiet scenery chosen to suit each topic; a guide missing here simply
+ * shows no photo rather than a placeholder.
  */
 const GUIDE_PHOTOS: Record<string, string> = {
   'anxiety-body': anxietyPhoto,
+  'thinking-traps': overthinkingPhoto,
+  'defusion-values': mistyForestPhoto,
+  'big-emotions': sunlitForestPhoto,
   'low-mood-action': lowMoodPhoto,
   'burnout-rest': burnoutPhoto,
   sleep: sleepPhoto,
+  'self-compassion': riverPhoto,
+  'attachment-relationships': cosyPhoto,
+  'self-esteem-evidence': hillsPhoto,
+  'healthy-boundaries': groundingPhoto,
   'grief-process': griefPhoto,
+  'habits-that-stick': stonesPhoto,
+  'trauma-informed-support': lakePhoto,
+  'loneliness-connection': cosyPhoto,
+  'life-transitions': valleyPhoto,
+  'anger-secondary-emotion': sunlitForestPhoto,
+  'breakup-or-divorce': griefPhoto,
+  'trust-after-being-let-down': hillsPhoto,
+  'coping-with-a-new-diagnosis': valleyPhoto,
+  'financial-stress': stonesPhoto,
+  'parenting-when-stretched-thin': cosyPhoto,
+  'carrying-something-unsaid': overthinkingPhoto,
+  'who-am-i-right-now': riverPhoto,
 };
 
 /**
@@ -187,6 +215,11 @@ export default function Library() {
             </Button>
           )}
         </div>
+        {GUIDE_PHOTOS[guide.id] && (
+          <div className="mt-4 aspect-[16/7] overflow-hidden rounded-2xl animate-in fade-in-0 duration-500 motion-reduce:animate-none">
+            <img src={GUIDE_PHOTOS[guide.id]} alt="" className="h-full w-full object-cover" />
+          </div>
+        )}
         <h2 className="font-display text-[40px] md:text-[48px] text-foreground mt-3 leading-[1.05] tracking-tight">{guide.title}</h2>
         <p className="text-base text-muted-foreground mt-3 leading-relaxed">{guide.summary}</p>
         <div className="mt-8 space-y-7">
@@ -349,14 +382,14 @@ export default function Library() {
                   key={g.id}
                   type="button"
                   onClick={() => setParams({ guide: g.id })}
-                  className="text-left rounded-2xl bg-card border border-card-border overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm relative"
+                  className="group text-left rounded-2xl bg-card border border-card-border overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm relative"
                 >
                   {guideState.get(g.id)?.bookmarked && (
                     <BookmarkCheck className="absolute top-3 right-3 h-4 w-4 text-primary z-10" aria-hidden />
                   )}
                   {photo && (
                     <div className="aspect-[16/7] overflow-hidden">
-                      <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none" />
                     </div>
                   )}
                   <div className="p-4">

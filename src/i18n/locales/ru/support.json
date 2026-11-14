@@ -276,7 +276,8 @@
       "continueAnyway": "Всё равно продолжить общение с Thera"
     },
     "newChatLabel": "Новый чат",
-
-    "historyLabel": "История"
+    "historyLabel": "История",
+    "notCrisisNote": "Thera не является кризисной службой.",
+    "getHelpLink": "Получить помощь сейчас"
   }
 }

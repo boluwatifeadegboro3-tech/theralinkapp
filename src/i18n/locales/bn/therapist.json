@@ -2422,7 +2422,8 @@
       "continue": "চালিয়ে যান",
       "submitting": "জমা দেওয়া হচ্ছে…",
       "submitForReview": "পর্যালোচনার জন্য জমা দিন"
-    }
+    },
+    "progressSaved": "আপনার অগ্রগতি সংরক্ষিত হয়েছে"
   },
   "signup": {
     "arrays": {

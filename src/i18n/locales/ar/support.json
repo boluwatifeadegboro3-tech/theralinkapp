@@ -276,7 +276,8 @@
       "continueAnyway": "متابعة المحادثة مع ثيرا على أي حال"
     },
     "newChatLabel": "محادثة جديدة",
-
-    "historyLabel": "السجل"
+    "historyLabel": "السجل",
+    "notCrisisNote": "ثيرا ليست خدمة للأزمات.",
+    "getHelpLink": "احصل على المساعدة الآن"
   }
 }

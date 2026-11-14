@@ -2385,7 +2385,8 @@
       "continue": "继续",
       "submitting": "正在提交…",
       "submitForReview": "提交审核"
-    }
+    },
+    "progressSaved": "您的进度已保存"
   },
   "signup": {
     "arrays": {

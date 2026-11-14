@@ -2385,7 +2385,8 @@
       "continue": "Devam Et",
       "submitting": "Gönderiliyor…",
       "submitForReview": "İncelemeye gönder"
-    }
+    },
+    "progressSaved": "İlerlemeniz kaydedildi"
   },
   "signup": {
     "arrays": {

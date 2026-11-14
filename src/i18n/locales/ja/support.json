@@ -276,7 +276,8 @@
       "continueAnyway": "それでも Thera との会話を続ける"
     },
     "newChatLabel": "新しいチャット",
-
-    "historyLabel": "履歴"
+    "historyLabel": "履歴",
+    "notCrisisNote": "Theraは危機対応サービスではありません。",
+    "getHelpLink": "今すぐ助けを求める"
   }
 }

@@ -2385,7 +2385,8 @@
       "continue": "متابعة",
       "submitting": "جارٍ الإرسال…",
       "submitForReview": "إرسال للمراجعة"
-    }
+    },
+    "progressSaved": "تم حفظ تقدمك"
   },
   "signup": {
     "arrays": {

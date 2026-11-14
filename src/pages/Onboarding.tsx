@@ -18,7 +18,13 @@ import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import onboardingPhoto from '@/assets/auth-misty-river.webp';
+import riverPhoto from '@/assets/auth-misty-river.webp';
+import cosyPhoto from '@/assets/circle-everyday.webp';
+import hillsPhoto from '@/assets/circle-hills.webp';
+import stonesPhoto from '@/assets/focus-stones.webp';
+import valleyPhoto from '@/assets/home-valley.webp';
+import jettyPhoto from '@/assets/topic-overthinking.webp';
+import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { countries } from '@/components/settings/LocationSection';
@@ -26,6 +32,8 @@ import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
 const TOTAL = 7;
+/** One quiet photo per step (name, therapist, invite, goals, about you, on your mind, safety). */
+const STEP_PHOTOS = [riverPhoto, cosyPhoto, hillsPhoto, stonesPhoto, valleyPhoto, jettyPhoto, lakePhoto];
 
 /**
  * Nothing was persisted until the very last step, so abandoning the tab
@@ -387,11 +395,22 @@ export default function Onboarding() {
       transition={{ duration: 0.2 }}
       className="min-h-screen bg-background lg:flex"
     >
-      {/* Desktop-only photo panel — reuses the sign-in page's photo so the
-          arrival journey (sign in -> onboarding) feels visually continuous.
-          Mobile keeps today's single-column form untouched. */}
-      <div className="hidden lg:block w-[460px] shrink-0">
-        <img src={onboardingPhoto} alt="" className="h-full w-full object-cover" />
+      {/* Desktop photo panel — starts on the sign-in page's photo so the
+          arrival journey feels continuous, then fades to a calm photo for
+          each step. Phones get a slim photo strip above the progress bar. */}
+      <div className="relative hidden lg:block w-[460px] shrink-0 overflow-hidden">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={step}
+            src={STEP_PHOTOS[step - 1] ?? riverPhoto}
+            alt=""
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
       </div>
       <div className="flex-1 py-8 px-5 lg:flex lg:items-center lg:justify-center">
       <div className="max-w-md mx-auto w-full">
@@ -406,6 +425,21 @@ export default function Onboarding() {
           >
             {t('onboarding.signOut')}
           </button>
+        </div>
+
+        <div className="relative mb-6 h-24 overflow-hidden rounded-2xl lg:hidden" aria-hidden="true">
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={step}
+              src={STEP_PHOTOS[step - 1] ?? riverPhoto}
+              alt=""
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </AnimatePresence>
         </div>
 
         {/* Progress */}

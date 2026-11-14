@@ -2422,7 +2422,8 @@
       "continue": "Continue",
       "submitting": "Submitting…",
       "submitForReview": "Submit for review"
-    }
+    },
+    "progressSaved": "Your progress is saved"
   },
   "signup": {
     "arrays": {

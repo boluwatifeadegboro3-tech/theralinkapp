@@ -1205,7 +1205,8 @@
       "continue": "Doorgaan",
       "submitting": "Indienen…",
       "submitForReview": "Indienen ter beoordeling"
-    }
+    },
+    "progressSaved": "Je voortgang is opgeslagen"
   },
   "therapistProfileView": {
     "title": "Professioneel profiel",

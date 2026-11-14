@@ -276,7 +276,8 @@
       "continueAnyway": "Trotzdem mit Thera weiterchatten"
     },
     "newChatLabel": "Neuer Chat",
-
-    "historyLabel": "Verlauf"
+    "historyLabel": "Verlauf",
+    "notCrisisNote": "Thera ist kein Krisendienst.",
+    "getHelpLink": "Jetzt Hilfe holen"
   }
 }

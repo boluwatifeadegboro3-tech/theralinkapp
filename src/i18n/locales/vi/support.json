@@ -276,7 +276,8 @@
       "continueAnyway": "Vẫn tiếp tục trò chuyện với Thera"
     },
     "newChatLabel": "Cuộc trò chuyện mới",
-
-    "historyLabel": "Lịch sử"
+    "historyLabel": "Lịch sử",
+    "notCrisisNote": "Thera không phải là dịch vụ khủng hoảng.",
+    "getHelpLink": "Nhận trợ giúp ngay"
   }
 }

@@ -109,8 +109,18 @@ export default function Tracks() {
       .eq('track_id', trackId)
       .maybeSingle();
 
-    if (data) {
+    if (data && data.is_active) {
       setTrackProgress(data as TrackProgress);
+    } else if (data) {
+      // Returning to a paused track makes it the one active track again;
+      // the database pauses whichever track was active before.
+      const { data: resumed } = await supabase
+        .from('user_track_progress')
+        .update({ is_active: true, last_active_at: new Date().toISOString() })
+        .eq('id', data.id)
+        .select()
+        .single();
+      setTrackProgress((resumed ?? data) as TrackProgress);
     } else {
       const { data: newProgress } = await supabase
         .from('user_track_progress')

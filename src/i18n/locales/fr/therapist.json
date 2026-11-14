@@ -2385,7 +2385,8 @@
       "continue": "Continuer",
       "submitting": "Envoi en cours…",
       "submitForReview": "Soumettre pour examen"
-    }
+    },
+    "progressSaved": "Votre progression est enregistrée"
   },
   "signup": {
     "arrays": {

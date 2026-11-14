@@ -6,6 +6,8 @@ import sleepPhoto from '@/assets/topic-sleep.webp';
 import lowPhoto from '@/assets/topic-low-mood.webp';
 import burnoutPhoto from '@/assets/topic-burnout.webp';
 import griefPhoto from '@/assets/topic-grief.webp';
+import overthinkingPhoto from '@/assets/topic-overthinking.webp';
+import groundingPhoto from '@/assets/topic-grounding.webp';
 import { ArrowRight, Play } from 'lucide-react';
 import { useToolIndex } from '@/components/tools/useToolSections';
 import { cn } from '@/lib/utils';
@@ -27,8 +29,8 @@ const TOPIC_ART: Record<string, { photo: string; description: string }> = {
   low: { photo: lowPhoto, description: 'Gentle support for brighter days.' },
   burnout: { photo: burnoutPhoto, description: 'Rebalance and reconnect with what matters.' },
   grief: { photo: griefPhoto, description: 'A compassionate space to process and heal.' },
-  overthinking: { photo: anxietyPhoto, description: 'Make room between you and your thoughts.' },
-  grounding: { photo: burnoutPhoto, description: 'Reconnect with the here and now.' },
+  overthinking: { photo: overthinkingPhoto, description: 'Make room between you and your thoughts.' },
+  grounding: { photo: groundingPhoto, description: 'Reconnect with the here and now.' },
 };
 const CARD_ORDER = ['anxiety', 'sleep', 'low', 'burnout', 'grief', 'overthinking', 'grounding'];
 

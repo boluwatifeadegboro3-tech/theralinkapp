@@ -2385,7 +2385,8 @@
       "continue": "계속",
       "submitting": "제출하는 중…",
       "submitForReview": "심사 제출"
-    }
+    },
+    "progressSaved": "진행 상황이 저장되었습니다"
   },
   "signup": {
     "arrays": {

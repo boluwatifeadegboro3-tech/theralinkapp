@@ -2385,7 +2385,8 @@
       "continue": "Continua",
       "submitting": "Invio in corso…",
       "submitForReview": "Invia per la revisione"
-    }
+    },
+    "progressSaved": "I tuoi progressi sono salvati"
   },
   "signup": {
     "arrays": {

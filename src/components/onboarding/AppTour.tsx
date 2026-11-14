@@ -1,6 +1,7 @@
 import type React from "react";
 import { useState, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { motion, AnimatePresence, useReducedMotion, type Transition } from 'framer-motion';
 import { ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -794,7 +795,7 @@ function SpotlightStep({
 }
 
 interface TourCardBodyProps {
-  t: (key: string, opts?: Record<string, unknown>) => string;
+  t: TFunction<'dashboard'>;
   step: number;
   totalSteps: number;
   current: Step;

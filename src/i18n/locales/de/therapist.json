@@ -2385,7 +2385,8 @@
       "continue": "Weiter",
       "submitting": "Wird abgesendet…",
       "submitForReview": "Zur Prüfung absenden"
-    }
+    },
+    "progressSaved": "Ihr Fortschritt wird gespeichert"
   },
   "signup": {
     "arrays": {

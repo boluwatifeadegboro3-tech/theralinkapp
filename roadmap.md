@@ -98,15 +98,17 @@
 ## 2026-11-10 Premium redesign (approved concepts)
 - [x] Landing hero: forest photo, frosted preview, forest buttons
 - [x] Client side menu in deep forest green
-- [ ] Toolkit topic cards with photos (concept)
+- [x] Toolkit topic cards with photos (concept)
 - [ ] Thera and Peer Circles layout (concept)
 - [ ] Phone sign-in screen with forest photo (concept)
 
 - [x] Redesign pass 1: sign-in photo screen, all Right Now screens cream, check-in slider, minimal home, minimal therapist console, Get help, History, Library title, Settings icons
 - [x] Redesign pass 2: Library photo programme cards + lesson reader, one-question check-ups and result screen, onboarding cards, Messages, Find a therapist, Organization portal, therapist session note editor
-- [ ] Optional polish: homework assignment panel as a side drawer, organisation invite screen layout
+- [x] Optional polish: homework assignment panel as a side drawer, organisation invite screen layout
 
 ## 2026-11-14
 - [x] Preview images for Moments, Get help, Thera chat, home screen, therapist application and Notifications
-- [ ] Build those screens (waiting on user approval of the previews)
-- [ ] Add photos to onboarding and every Toolkit and Library item
+- [x] Build those screens (approved and built)
+- [x] Add photos to onboarding and every Toolkit and Library item
+- [x] Thera chat safety line + therapist application "progress saved" translated into all languages
+- [x] Only one guided track active at a time

@@ -276,7 +276,8 @@
       "continueAnyway": "Tetap lanjutkan mengobrol dengan Thera"
     },
     "newChatLabel": "Obrolan baru",
-
-    "historyLabel": "Riwayat"
+    "historyLabel": "Riwayat",
+    "notCrisisNote": "Thera bukan layanan krisis.",
+    "getHelpLink": "Dapatkan bantuan sekarang"
   }
 }

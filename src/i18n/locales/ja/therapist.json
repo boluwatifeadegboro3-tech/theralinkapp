@@ -2385,7 +2385,8 @@
       "continue": "続ける",
       "submitting": "送信しています…",
       "submitForReview": "審査に提出する"
-    }
+    },
+    "progressSaved": "進捗は保存されています"
   },
   "signup": {
     "arrays": {

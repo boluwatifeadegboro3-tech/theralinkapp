@@ -276,7 +276,8 @@
       "continueAnyway": "仍然继续与 Thera 聊天"
     },
     "newChatLabel": "新对话",
-
-    "historyLabel": "历史"
+    "historyLabel": "历史",
+    "notCrisisNote": "Thera 不是危机服务。",
+    "getHelpLink": "立即获取帮助"
   }
 }

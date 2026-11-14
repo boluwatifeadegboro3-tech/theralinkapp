@@ -1409,7 +1409,8 @@
       "continue": "Kontynuuj",
       "submitting": "Wysyłanie…",
       "submitForReview": "Prześlij do weryfikacji"
-    }
+    },
+    "progressSaved": "Twoje postępy są zapisane"
   },
   "pendingInvitationCard": {
     "statusPending": "Oczekuje na odpowiedź",

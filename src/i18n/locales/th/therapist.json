@@ -2385,7 +2385,8 @@
       "continue": "Continue",
       "submitting": "Submitting…",
       "submitForReview": "ส่งเพื่อตรวจสอบ"
-    }
+    },
+    "progressSaved": "ความคืบหน้าของคุณถูกบันทึกแล้ว"
   },
   "signup": {
     "arrays": {

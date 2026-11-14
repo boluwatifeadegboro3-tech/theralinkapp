@@ -267,7 +267,9 @@
       "international": "🌍 International: visit /get-help",
       "viewAllResources": "View All Crisis Resources",
       "continueAnyway": "Continue chatting with Thera anyway"
-    }
+    },
+    "notCrisisNote": "Thera isn't a crisis service.",
+    "getHelpLink": "Get help now"
   },
   "checkInPrime": {
     "withTopic": "Thanks for checking in. I can see your check-in, so we can pick up from there. What feels most worth talking about right now?",

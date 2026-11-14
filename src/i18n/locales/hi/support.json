@@ -276,7 +276,8 @@
       "continueAnyway": "फिर भी थेरा से बातचीत जारी रखें"
     },
     "newChatLabel": "नई चैट",
-
-    "historyLabel": "इतिहास"
+    "historyLabel": "इतिहास",
+    "notCrisisNote": "थेरा संकट सेवा नहीं है।",
+    "getHelpLink": "अभी मदद लें"
   }
 }
