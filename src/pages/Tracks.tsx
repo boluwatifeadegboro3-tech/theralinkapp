@@ -470,6 +470,12 @@ export default function Tracks() {
   };
 
   // Track Completion Screen
+  // A ?trackId= / ?moduleId= deep link is still resolving: show a quiet
+  // cream frame rather than flashing the full list of guided tracks first.
+  if (viewState === 'list' && (searchParams.get('trackId') || searchParams.get('moduleId'))) {
+    return <div className="min-h-screen bg-background" aria-busy="true" />;
+  }
+
   if (viewState === 'track-completion' && selectedTrack) {
     return (
       <TrackCompletionScreen

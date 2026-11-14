@@ -9,6 +9,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen, markInAppNavigation } from "@/components/SplashScreen";
+import { recordRoute } from "@/lib/lastNonMomentRoute";
 import { RouteTransitionFallback } from "@/components/RouteTransitionFallback";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
@@ -219,6 +220,7 @@ const RouteTransition = () => {
   useEffect(() => {
     if (location.pathname !== firstPath) markInAppNavigation();
   }, [location.pathname, firstPath]);
+  useEffect(() => { recordRoute(location.pathname, location.search); }, [location.pathname, location.search]);
   return (
     <div className="route-frame relative z-10">
       <NavigationTracker />

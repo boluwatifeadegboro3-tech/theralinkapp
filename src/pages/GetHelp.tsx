@@ -251,7 +251,7 @@ export default function GetHelp() {
               <h3 className="text-sm font-semibold text-foreground mb-3">
                 {t('help:resources.byCountry', 'Resources by Country')}
               </h3>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid items-start gap-2 sm:grid-cols-2">
                 {Object.entries(
                   otherResources.reduce((acc, r) => {
                     const country = r.country || 'Other';
