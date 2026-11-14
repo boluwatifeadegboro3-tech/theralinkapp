@@ -12,7 +12,11 @@
     "overthinking": "Piekeren",
     "low": "Somber",
     "lonely": "Eenzaam",
-    "panicky": "Paniekerig"
+    "panicky": "Paniekerig",
+    "racing_heart": "Bonzend hart",
+    "restless": "Onrustig",
+    "self_doubt": "Zelftwijfel",
+    "sensory_overload": "Overprikkeld"
   },
   "grid": {
     "eyebrow": "Op dit moment",
@@ -43,8 +47,16 @@
       "low": "Een zachte check-in en één klein ding dat kan helpen",
       "numb": "Eenvoudige manieren om langzaam weer iets te voelen",
       "lonely": "Iets om met dat gevoel te doen, precies waar je bent",
-      "panicky": "Snelle manieren om je zenuwstelsel te kalmeren"
-    }
+      "panicky": "Snelle manieren om je zenuwstelsel te kalmeren",
+      "racing-heart": "Breng je hart tot rust met lange, rustige uitademingen",
+      "restless": "Laat de onrust eruit en kies daarna één kleine stap",
+      "self-doubt": "Schrijf de twijfel op en bekijk hem met een mildere blik",
+      "sensory-overload": "Zet even alles zachter en geef je zintuigen rust"
+    },
+    "tileRacingHeart": "Mijn hart gaat tekeer",
+    "tileRestless": "Ik kan niet stilzitten",
+    "tileSelfDoubt": "Ik twijfel aan mezelf",
+    "tileSensoryOverload": "Te veel geluid of licht"
   },
   "chrome": {
     "label": "Nu",
@@ -409,6 +421,90 @@
         "label": "Praat met Thera",
         "body": "Blijf bij iemand terwijl het overgaat."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Langer uitademen",
+        "body": "4 tellen in, 6 tellen uit. Nog een paar rondes."
+      },
+      "coldWater": {
+        "label": "Koud water op je gezicht of polsen",
+        "body": "Afkoelen helpt je hartslag te vertragen."
+      },
+      "sitDown": {
+        "label": "Ga zitten en leun achterover",
+        "body": "Laat de stoel je gewicht dragen."
+      },
+      "tryGrounding": {
+        "label": "Probeer te aarden",
+        "body": "Zintuig voor zintuig."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Even niet alleen terwijl het zakt."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Wandel vijf minuten stevig door",
+        "body": "Even de trap op en neer telt ook."
+      },
+      "wallPush": {
+        "label": "Duw nog eens tegen de muur",
+        "body": "Tien seconden, drie keer."
+      },
+      "doNextStep": {
+        "label": "Begin met je gekozen kleine stap",
+        "body": "Gewoon even de eerste minuut."
+      },
+      "tryGrounding": {
+        "label": "Probeer te aarden",
+        "body": "Zintuig voor zintuig."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Bespreek waar die onrust vandaan komt."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Onderzoek de gedachte grondig",
+        "body": "Stap voor stap je gedachte checken."
+      },
+      "askSomeone": {
+        "label": "Vraag iemand die je vertrouwt",
+        "body": "\"Waar vind jij dat ik goed in ben?\""
+      },
+      "writeWins": {
+        "label": "Schrijf drie gelukte dingen op",
+        "body": "Groot of klein. Bewaar het lijstje."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Praat de twijfel rustig van je af."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Blijf nog even op deze rustige plek",
+        "body": "Je hoeft nergens naar toe te haasten."
+      },
+      "headphones": {
+        "label": "Koptelefoon of oordopjes",
+        "body": "Stilte, of één kalmerend geluid op herhaling."
+      },
+      "dimLights": {
+        "label": "Dim de lichten of je scherm",
+        "body": "Zet de helderheid zo laag mogelijk."
+      },
+      "tryGrounding": {
+        "label": "Probeer te aarden",
+        "body": "Zintuig voor zintuig."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Een rustige plek om het te bespreken."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "Ik heb aarding nodig",
     "done": "De golf gaat voorbij. Dat gebeurt altijd.",
     "howItWorks": "Paniek is een lichamelijke toestand, geen denkprobleem — deze drie werken direct op het lichaam: afkoelen, je voeten op de grond voelen, en dan je ademhaling vertragen, in die volgorde."
+  },
+  "newMoments": {
+    "doneNext": "Klaar, door",
+    "skipStep": "Stap overslaan",
+    "breatheIn": "Adem in",
+    "breatheOut": "Adem uit",
+    "privateNote": "Alleen jij kunt dit zien, tenzij je het zelf wilt delen."
+  },
+  "racing_heart": {
+    "headingPlain": "Je hart gaat tekeer.",
+    "headingEmphasis": "We brengen het samen tot rust.",
+    "subtitle": "Vier korte stappen. Ongeveer twee minuten.",
+    "safety": "Heb je pijn of druk op je borst, ben je benauwd of voel je je duizelig? Bel dan direct de hulpdiensten.",
+    "safetyLink": "Zoek nu acute hulp",
+    "howItWorks": "Een snelkloppend hart is een gewone reactie op stress. Langer uitademen dan inademen laat je lichaam weten dat je veilig bent. Meestal vertraagt je hart dan binnen een paar minuten.",
+    "step1Label": "Leg een hand op je borst",
+    "step1Body": "Voel je hart kloppen. Je hoeft er nog niets aan te veranderen, wees het alleen gewaar.",
+    "step2Label": "Blaas langzaam uit, alsof door een rietje",
+    "step2Body": "In door je neus in 4 tellen. Uit door getuite lippen in 6 tellen. Volg de cirkel een paar rondes.",
+    "step3Label": "Laat je schouders zakken en ontspan je kaken",
+    "step3Body": "Laat je schouders los. Klem je tanden niet op elkaar. Open je handen.",
+    "step4Label": "Voel hoe het rustiger wordt",
+    "step4Body": "Je hart hoeft niet meteen helemaal rustig te zijn, alleen iets langzamer. Blijf rustig lang uitademen zolang je wilt.",
+    "finish": "Het wordt rustiger",
+    "done": "Je lichaam ontspant. Fijn dat je hier even de tijd voor nam."
+  },
+  "restless": {
+    "headingPlain": "Je kunt niet stilzitten.",
+    "headingEmphasis": "Laten we die energie een uitweg geven.",
+    "subtitle": "Eerst even bewegen, dan één klein ding kiezen om te doen.",
+    "howItWorks": "Onrust is energie die nergens heen kan. Een beetje bewuste beweging helpt om die te ontladen, en één volgende stap kiezen geeft de rest weer richting.",
+    "step1Label": "Schud je handen en armen los",
+    "step1Body": "Schud ze zo'n 20 seconden lekker los. Het mag er best een beetje gek uitzien.",
+    "step2Label": "Duw tegen een muur",
+    "step2Body": "Duw met beide handen zo hard als je kunt tegen een muur gedurende 10 seconden, en laat los. Doe dit drie keer.",
+    "step3Label": "Zet tien rustige stappen",
+    "step3Body": "Loop expres heel langzaam. Voel bij elke stap eerst je hiel en dan je tenen de grond raken.",
+    "step4Label": "Kies één klein ding om nu te doen",
+    "step4Body": "Iets waar je binnen vijf minuten aan kunt beginnen. Houd het klein.",
+    "step4Placeholder": "Hierna ga ik…",
+    "finish": "Ik ben er klaar voor",
+    "done": "Die energie heeft nu een beetje een plek gekregen."
+  },
+  "self_doubt": {
+    "headingPlain": "Je twijfelt aan jezelf.",
+    "headingEmphasis": "Laten we die gedachte eens rustig bekijken.",
+    "subtitle": "Schrijf het op, onderzoek het, en antwoord jezelf vriendelijk.",
+    "howItWorks": "Zelftwijfel klinkt vaak heel overtuigend, maar het is een gedachte, geen feit. Door het op te schrijven neem je er wat afstand van, zodat je ernaar kunt kijken zoals je bij een goede vriend zou doen.",
+    "step1Label": "Wat zegt de twijfel precies?",
+    "step1Body": "Schrijf het op zoals het nu klinkt in je hoofd.",
+    "step1Placeholder": "Ik ben niet goed genoeg om…",
+    "step2Label": "Is dit een feit of een gevoel?",
+    "step2Body": "Je niet goed genoeg voelen is naar en doet pijn. Maar het is geen bewijs dat je het ook bent. Lees je woorden nog eens, maar nu als een gevoel.",
+    "step3Label": "Wat zou je tegen een vriend zeggen?",
+    "step3Body": "Als een goede vriend dit over zichzelf zou zeggen, hoe zou je dan reageren?",
+    "step3Placeholder": "Ik zou zeggen…",
+    "step4Label": "Eén ding dat je goed hebt gedaan",
+    "step4Body": "Iets wat je hebt bereikt, geleerd of doorstaan, hoe klein ook.",
+    "step4Placeholder": "Het is me gelukt om…",
+    "finish": "Dit is even genoeg",
+    "done": "Die twijfel is nog steeds maar een gedachte. Je hebt er iets tegenover gezet."
+  },
+  "sensory_overload": {
+    "headingPlain": "Alles is te hard en te fel.",
+    "headingEmphasis": "Laten we de prikkels zachter zetten.",
+    "subtitle": "Minder prikkels binnenlaten, zodat je lijf weer tot rust komt.",
+    "howItWorks": "Als er meer geluid, licht of beweging is dan je brein aankan, ziet het dat als gevaar. Door prikkels te verminderen en rustig te ademen, kalmeert je zenuwstelsel weer.",
+    "step1Label": "Zet alles even zachter",
+    "step1Body": "Demp het geluid, dim het scherm of de lichten, of zet een koptelefoon op als je die hebt.",
+    "step2Label": "Zoek een rustigere plek",
+    "step2Body": "Een andere kamer, het toilet of even naar buiten. Kun je niet weg? Kijk dan naar een rustige muur of vlak.",
+    "step3Label": "Geef je ogen rust",
+    "step3Body": "Sluit ze, of kijk naar één stil punt. Laat de rest maar wazig worden.",
+    "step4Label": "Rustig en zacht ademen",
+    "step4Body": "4 tellen in, 6 tellen uit. Volg de cirkel tot het allemaal wat minder scherp aanvoelt.",
+    "finish": "Het voelt rustiger",
+    "done": "Minder prikkels. Weer wat ruimte om te ademen."
   }
 }

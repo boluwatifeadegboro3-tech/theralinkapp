@@ -12,7 +12,11 @@
     "overthinking": "Nadmierne myślenie",
     "low": "Dołek",
     "lonely": "Samotność",
-    "panicky": "Panika"
+    "panicky": "Panika",
+    "racing_heart": "Mocne bicie serca",
+    "restless": "Niepokój w ciele",
+    "self_doubt": "Zwątpienie w siebie",
+    "sensory_overload": "Przebodźcowanie"
   },
   "grid": {
     "eyebrow": "Teraz",
@@ -43,8 +47,16 @@
       "low": "Delikatny check-in i jedna mała rzecz, która może pomóc",
       "numb": "Proste sposoby, by znów powoli coś poczuć",
       "lonely": "Coś, co można zrobić z tym uczuciem, dokładnie tam, gdzie jesteś",
-      "panicky": "Szybkie sposoby na uspokojenie układu nerwowego"
-    }
+      "panicky": "Szybkie sposoby na uspokojenie układu nerwowego",
+      "racing-heart": "Uspokój bicie serca długimi, spokojnymi wydechami",
+      "restless": "Uwolnij rozpierającą energię, a potem wybierz jeden mały krok",
+      "self-doubt": "Zapisz tę myśl, a potem spójrz na nią łagodniej",
+      "sensory-overload": "Przygaś otoczenie i daj odpocząć zmysłom"
+    },
+    "tileRacingHeart": "Serce mi mocno bije",
+    "tileRestless": "Nie mogę usiedzieć w miejscu",
+    "tileSelfDoubt": "Wątpię w siebie",
+    "tileSensoryOverload": "Za dużo hałasu lub światła"
   },
   "chrome": {
     "label": "Teraz",
@@ -409,6 +421,90 @@
         "label": "Porozmawiaj z Therą",
         "body": "Zostań z kimś, aż to minie."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Wypuszczaj powietrze dłużej",
+        "body": "Wdech na 4, wydech na 6. Jeszcze kilka powtórzeń."
+      },
+      "coldWater": {
+        "label": "Zimna woda na twarz lub nadgarstki",
+        "body": "Chłód pomaga uspokoić bicie serca."
+      },
+      "sitDown": {
+        "label": "Usiądź i oprzyj się",
+        "body": "Pozwól, by fotel utrzymał Twój ciężar."
+      },
+      "tryGrounding": {
+        "label": "Spróbuj uziemienia",
+        "body": "Skup się na zmysłach, po kolei."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Pobądź z kimś, dopóki wszystko się nie uspokoi."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Idź na szybki, pięciominutowy spacer",
+        "body": "Nawet spacer po schodach w górę i w dół ma znaczenie."
+      },
+      "wallPush": {
+        "label": "Popchnij ścianę jeszcze raz",
+        "body": "Dziesięć sekund, trzy razy."
+      },
+      "doNextStep": {
+        "label": "Zacznij od małej rzeczy, którą masz w planie",
+        "body": "Wystarczy sama pierwsza minuta."
+      },
+      "tryGrounding": {
+        "label": "Spróbuj uziemienia",
+        "body": "Skup się na zmysłach, po kolei."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Opowiedz o tym, co nie daje Ci spokoju."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Przyjrzyj się tej myśli krok po kroku",
+        "body": "Sprawdzenie myśli krok po kroku."
+      },
+      "askSomeone": {
+        "label": "Zapytaj kogoś zaufanego",
+        "body": "\"W czym Twoim zdaniem dobrze sobie radzę?\""
+      },
+      "writeWins": {
+        "label": "Zapisz trzy rzeczy, które udało Ci się zrobić",
+        "body": "Obojętnie jak małe. Zachowaj tę listę."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Przegadaj te wątpliwości z kimś obok."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Zostań w ciszy jeszcze przez chwilę",
+        "body": "Nie musisz nigdzie wracać w pośpiechu."
+      },
+      "headphones": {
+        "label": "Słuchawki lub zatyczki do uszu",
+        "body": "Cisza albo jeden kojący dźwięk w pętli."
+      },
+      "dimLights": {
+        "label": "Przyciemnij światło lub ekran",
+        "body": "Zmniejsz jasność do minimum."
+      },
+      "tryGrounding": {
+        "label": "Spróbuj uziemienia",
+        "body": "Skup się na zmysłach, po kolei."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Spokojna przestrzeń, by to przegadać."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "Potrzebuję uziemienia",
     "done": "Fala minie. Zawsze mija.",
     "howItWorks": "Panika to stan ciała, nie problem myślowy — te trzy rzeczy działają wprost na ciało: schłodź się, poczuj stopy na ziemi, a potem zwolnij oddech, w tej kolejności."
+  },
+  "newMoments": {
+    "doneNext": "Zrobione, dalej",
+    "skipStep": "Pomiń ten krok",
+    "breatheIn": "Wdech",
+    "breatheOut": "Wydech",
+    "privateNote": "Tylko Ty to widzisz, chyba że zdecydujesz się tym podzielić."
+  },
+  "racing_heart": {
+    "headingPlain": "Twoje serce mocno bije.",
+    "headingEmphasis": "Zwolnijmy je razem.",
+    "subtitle": "Cztery krótkie kroki. Około dwóch minut.",
+    "safety": "Jeśli czujesz ból lub ucisk w klatce piersiowej, brakuje Ci tchu lub robi Ci się słabo, natychmiast wezwij pomoc medyczną.",
+    "safetyLink": "Uzyskaj pilną pomoc",
+    "howItWorks": "Szybkie bicie serca to częsta reakcja na stres. Kiedy wydech jest dłuższy niż wdech, ciało dostaje sygnał, że jest bezpieczne. Serce zwykle zwalnia po kilku minutach.",
+    "step1Label": "Połóż dłoń na klatce piersiowej",
+    "step1Body": "Poczuj, jak bije. Nie musisz jeszcze nic zmieniać, po prostu to zauważ.",
+    "step2Label": "Wypuszczaj powietrze powoli, jak przez słomkę",
+    "step2Body": "Wdech przez nos na 4. Wydech przez usta na 6. Podążaj za kołem przez kilka cykli.",
+    "step3Label": "Opuść ramiona i rozluźnij szczękę",
+    "step3Body": "Pozwól ramionom opaść. Rozluźnij zęby. Otwórz dłonie.",
+    "step4Label": "Zauważ, jak wszystko się uspokaja",
+    "step4Body": "Serce nie musi bić całkiem spokojnie, wystarczy, że trochę zwolni. Rób długie wydechy tak długo, jak potrzebujesz.",
+    "finish": "Już zwalnia",
+    "done": "Twoje ciało się uspokaja. Dobrze, że udało Ci się przy tym pobyć."
+  },
+  "restless": {
+    "headingPlain": "Nie możesz usiedzieć w miejscu.",
+    "headingEmphasis": "Znajdźmy ujście dla tej energii.",
+    "subtitle": "Najpierw ruch, potem jedna mała rzecz do zrobienia.",
+    "howItWorks": "Niepokój w ciele to energia, która nie ma dokąd pójść. Krótki, świadomy ruch zużyje jej część, a wybranie kolejnego kroku nada kierunek reszcie.",
+    "step1Label": "Wytrząśnij dłonie i ręce",
+    "step1Body": "Trząś nimi swobodnie przez około 20 sekund. Ma to wyglądać trochę zabawnie.",
+    "step2Label": "Popchnij ścianę",
+    "step2Body": "Dociskaj obie dłonie do ściany z całych sił przez 10 sekund, potem odpuść. Powtórz to trzy razy.",
+    "step3Label": "Zrób dziesięć powolnych kroków",
+    "step3Body": "Idź powoli i uważnie. Przy każdym kroku poczuj piętę, a potem palce.",
+    "step4Label": "Wybierz jedną małą rzecz na teraz",
+    "step4Body": "Coś, co możesz zacząć w ciągu najbliższych pięciu minut. Niech to będzie drobiazg.",
+    "step4Placeholder": "Teraz zajmę się…",
+    "finish": "Mogę działać",
+    "done": "Część tej energii znalazła już swoje ujście."
+  },
+  "self_doubt": {
+    "headingPlain": "Wątpisz w siebie.",
+    "headingEmphasis": "Przyjrzyjmy się tej myśli z bliska.",
+    "subtitle": "Zapisz ją, sprawdź, a potem odpowiedz na nią łagodnie.",
+    "howItWorks": "Zwątpienie brzmi bardzo przekonująco, ale to tylko myśl, a nie fakt. Zapisanie jej daje dystans – dzięki temu możesz spojrzeć na nią tak, jak na wątpliwości bliskiej osoby.",
+    "step1Label": "Co mówi ta wątpliwość?",
+    "step1Body": "Zapisz ją dokładnie tak, jak brzmi w Twojej głowie.",
+    "step1Placeholder": "Nie nadaję się do…",
+    "step2Label": "To fakt czy uczucie?",
+    "step2Body": "Poczucie, że nie dajesz rady, jest prawdziwe i boli. Ale to nie dowód, że tak jest. Przeczytaj swoje słowa jako emocję, a nie fakt.",
+    "step3Label": "Co powiesz bliskiej osobie?",
+    "step3Body": "Gdyby ktoś bliski powiedział Ci to o sobie, co by usłyszał w odpowiedzi?",
+    "step3Placeholder": "Powiem:…",
+    "step4Label": "Jedna rzecz, która Ci wyszła",
+    "step4Body": "Coś, z czym udało Ci się poradzić, czego udało się nauczyć lub co udało się przetrwać – choćby najmniejsza rzecz.",
+    "step4Placeholder": "Udało mi się…",
+    "finish": "Wystarczy na teraz",
+    "done": "Wątpliwość to tylko myśl. Właśnie udało Ci się jej odpowiedzieć."
+  },
+  "sensory_overload": {
+    "headingPlain": "Wszystko jest za głośne i zbyt jasne.",
+    "headingEmphasis": "Przygaśmy to trochę.",
+    "subtitle": "Ogranicz bodźce i daj ciału odpocząć.",
+    "howItWorks": "Gdy dźwięków, światła czy ruchu jest za dużo, mózg odbiera to jako zagrożenie. Ograniczenie bodźców i spokojny oddech pomagają układowi nerwowemu ochłonąć.",
+    "step1Label": "Przygaś otoczenie",
+    "step1Body": "Ścisz dźwięki, przyciemnij ekran lub światło, albo załóż słuchawki, jeśli masz je pod ręką.",
+    "step2Label": "Znajdź cichsze miejsce",
+    "step2Body": "Inny pokój, łazienka albo wyjście na zewnątrz. Jeśli nie możesz zmienić miejsca, odwróć się w stronę ściany lub pustej przestrzeni.",
+    "step3Label": "Daj odpocząć oczom",
+    "step3Body": "Zamknij je albo spójrz na jeden nieruchomy punkt. Pozwól reszcie się rozmyć.",
+    "step4Label": "Spokojne, ciche oddechy",
+    "step4Body": "Wdech na 4, wydech na 6. Podążaj za kołem, aż otoczenie stanie się nieco mniej ostre.",
+    "finish": "Robi się ciszej",
+    "done": "Mniej bodźców. Trochę więcej przestrzeni na oddech."
   }
 }

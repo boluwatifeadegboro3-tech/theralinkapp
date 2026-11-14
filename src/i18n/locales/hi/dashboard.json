@@ -2625,7 +2625,9 @@
       "joyMenu": "खुशी की सूची",
       "leavesOnStream": "धारा में पत्तियां",
       "oppositeAction": "विपरीत कार्रवाई",
-      "valuesCompass": "मूल्यों की कम्पास"
+      "valuesCompass": "मूल्यों की कम्पास",
+      "momentRestlessWrite": "बेचैनी: अगला कदम",
+      "momentSelfDoubtWrite": "खुद पर शक: लिख लिया"
     },
     "preview": {
       "moodBetter": "बाद में थोड़ा बेहतर महसूस हुआ",

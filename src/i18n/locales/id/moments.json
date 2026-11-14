@@ -12,7 +12,11 @@
     "overthinking": "Overthinking",
     "low": "Murung",
     "lonely": "Kesepian",
-    "panicky": "Panik"
+    "panicky": "Panik",
+    "racing_heart": "Jantung berdebar",
+    "restless": "Gelisah",
+    "self_doubt": "Ragu pada diri sendiri",
+    "sensory_overload": "Kewalahan sensori"
   },
   "grid": {
     "eyebrow": "Saat ini",
@@ -43,8 +47,16 @@
       "low": "Check-in lembut dan satu hal kecil yang mungkin membantu",
       "numb": "Cara sederhana untuk mulai merasakan lagi, perlahan",
       "lonely": "Sesuatu untuk dilakukan dengan perasaan itu, tepat di mana kamu berada",
-      "panicky": "Cara cepat untuk menenangkan sistem sarafmu"
-    }
+      "panicky": "Cara cepat untuk menenangkan sistem sarafmu",
+      "racing-heart": "Tenangkan detak jantung dengan hembusan napas panjang dan perlahan",
+      "restless": "Salurkan energi gelisahmu, lalu pilih satu langkah berikutnya",
+      "self-doubt": "Tuliskan keraguan itu, lalu pandanglah dengan lebih lembut",
+      "sensory-overload": "Redakan suasana dan istirahatkan pancaindramu"
+    },
+    "tileRacingHeart": "Jantungku berdebar kencang",
+    "tileRestless": "Aku tidak bisa diam",
+    "tileSelfDoubt": "Aku meragukan diriku",
+    "tileSensoryOverload": "Terlalu bising atau silau"
   },
   "chrome": {
     "label": "Saat ini",
@@ -409,6 +421,90 @@
         "label": "Bicara dengan Thera",
         "body": "Tetap bersama seseorang sampai itu berlalu."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Hembuskan napas lebih panjang",
+        "body": "Tarik 4, hembuskan 6. Beberapa putaran lagi."
+      },
+      "coldWater": {
+        "label": "Air dingin di wajah atau pergelangan tangan",
+        "body": "Sensasi sejuk membantu memperlambat detak jantung."
+      },
+      "sitDown": {
+        "label": "Duduk dan bersandarlah",
+        "body": "Biarkan sandaran kursi menopang tubuhmu."
+      },
+      "tryGrounding": {
+        "label": "Coba grounding",
+        "body": "Fokus pada indra, satu demi satu."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Ditemani seseorang selagi mereda."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Jalan cepat selama lima menit",
+        "body": "Naik turun tangga pun cukup membantu."
+      },
+      "wallPush": {
+        "label": "Dorong dinding lagi",
+        "body": "Sepuluh detik, tiga kali."
+      },
+      "doNextStep": {
+        "label": "Mulai hal kecil yang kamu pilih",
+        "body": "Cukup satu menit pertamanya."
+      },
+      "tryGrounding": {
+        "label": "Coba grounding",
+        "body": "Fokus pada indra, satu demi satu."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Ceritakan apa yang membuatmu gelisah."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Periksa pikiran itu dengan cermat",
+        "body": "Pemeriksaan pikiran langkah demi langkah."
+      },
+      "askSomeone": {
+        "label": "Tanyakan pada orang yang kamu percaya",
+        "body": "\"Menurutmu, apa kelebihanku?\""
+      },
+      "writeWins": {
+        "label": "Tulis tiga hal yang pernah kamu lakukan",
+        "body": "Sekecil apa pun. Simpan daftarnya."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Bicarakan keraguan ini dengan seseorang."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Berdiam di tempat tenang lebih lama",
+        "body": "Tidak perlu buru-buru kembali."
+      },
+      "headphones": {
+        "label": "Headphone atau penutup telinga",
+        "body": "Suasana hening, atau satu suara menenangkan yang berulang."
+      },
+      "dimLights": {
+        "label": "Redupkan lampu atau layar",
+        "body": "Turunkan kecerahan serendah mungkin."
+      },
+      "tryGrounding": {
+        "label": "Coba grounding",
+        "body": "Fokus pada indra, satu demi satu."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Tempat yang tenang untuk membicarakannya."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "Saya butuh grounding",
     "done": "Gelombangnya akan berlalu. Selalu begitu.",
     "howItWorks": "Panik adalah keadaan tubuh, bukan masalah berpikir — tiga hal ini bekerja langsung pada tubuh: dinginkan diri, rasakan kakimu di tanah, lalu perlambat napasmu, dalam urutan itu."
+  },
+  "newMoments": {
+    "doneNext": "Selesai, lanjut",
+    "skipStep": "Lewati langkah ini",
+    "breatheIn": "Tarik napas",
+    "breatheOut": "Hembuskan napas",
+    "privateNote": "Hanya kamu yang bisa melihat ini, kecuali kamu memilih untuk membagikannya."
+  },
+  "racing_heart": {
+    "headingPlain": "Jantungmu berdebar kencang.",
+    "headingEmphasis": "Mari kita tenangkan bersama.",
+    "subtitle": "Empat langkah singkat. Sekitar dua menit.",
+    "safety": "Jika dada terasa nyeri atau tertekan, sesak napas berat, atau merasa ingin pingsan, hubungi layanan darurat sekarang.",
+    "safetyLink": "Cari bantuan darurat",
+    "howItWorks": "Jantung berdebar adalah respon stres yang wajar. Menghembuskan napas lebih panjang dari tarikan napas memberi tahu tubuh bahwa kamu aman, dan detak jantung biasanya melambat dalam beberapa menit.",
+    "step1Label": "Letakkan tangan di dada",
+    "step1Body": "Rasakan detaknya. Belum perlu mengubah apa pun, cukup rasakan saja.",
+    "step2Label": "Hembuskan napas perlahan, seolah lewat sedotan",
+    "step2Body": "Tarik dari hidung hitungan 4. Hembuskan lewat bibir hitungan 6. Ikuti lingkaran ini beberapa kali.",
+    "step3Label": "Turunkan bahu dan lemaskan rahang",
+    "step3Body": "Biarkan bahumu turun rileks. Lepaskan ketegangan gigi. Buka kepalan tanganmu.",
+    "step4Label": "Rasakan mulai mereda",
+    "step4Body": "Jantungmu tidak harus langsung tenang, cukup sedikit melambat. Terus hembuskan napas panjang selama yang kamu butuhkan.",
+    "finish": "Sudah mulai melambat",
+    "done": "Tubuhmu mulai tenang. Terima kasih sudah bertahan melaluinya."
+  },
+  "restless": {
+    "headingPlain": "Kamu tidak bisa diam.",
+    "headingEmphasis": "Mari kita salurkan energi itu.",
+    "subtitle": "Bergerak dulu, lalu pilih satu hal kecil untuk dilakukan.",
+    "howItWorks": "Kegelisahan adalah energi yang belum terarah. Sedikit gerakan yang disengaja membantu melepaskannya, dan menentukan satu langkah berikutnya memberi arah pada sisanya.",
+    "step1Label": "Kibaskan tangan dan lenganmu",
+    "step1Body": "Kibaskan dengan santai selama sekitar 20 detik. Memang terasa sedikit konyol, tidak apa-apa.",
+    "step2Label": "Dorong dinding",
+    "step2Body": "Tekan kedua telapak tangan ke dinding sekuat tenaga selama 10 detik, lalu lepaskan. Lakukan tiga kali.",
+    "step3Label": "Ambil sepuluh langkah perlahan",
+    "step3Body": "Berjalanlah pelan dengan sadar. Rasakan tumit, lalu jari kakimu di setiap langkah.",
+    "step4Label": "Pilih satu hal kecil berikutnya",
+    "step4Body": "Sesuatu yang bisa kamu mulai dalam lima menit ke depan. Cukup hal kecil saja.",
+    "step4Placeholder": "Berikutnya, aku akan…",
+    "finish": "Aku siap",
+    "done": "Sebagian energi itu kini sudah tersalurkan."
+  },
+  "self_doubt": {
+    "headingPlain": "Kamu sedang meragukan dirimu.",
+    "headingEmphasis": "Mari kita lihat pikiran itu lebih dekat.",
+    "subtitle": "Tuliskan, periksa, lalu tanggapi dengan lembut.",
+    "howItWorks": "Keraguan diri terdengar begitu meyakinkan, padahal itu sekadar pikiran, bukan fakta. Menuliskannya memberi sedikit jarak, sehingga kamu bisa memeriksanya seperti saat menenangkan orang tersayang.",
+    "step1Label": "Apa yang dikatakan keraguan itu?",
+    "step1Body": "Tuliskan persis seperti yang terdengar di kepalamu.",
+    "step1Placeholder": "Aku tidak cukup baik untuk…",
+    "step2Label": "Apakah ini fakta atau perasaan?",
+    "step2Body": "Merasa tidak cukup baik itu nyata dan menyakitkan. Tapi perasaan itu bukan bukti bahwa kamu memang tidak mampu. Baca kembali kata-katamu sebagai sebuah perasaan.",
+    "step3Label": "Apa yang akan kamu katakan pada teman?",
+    "step3Body": "Jika seorang teman mengatakan hal ini tentang dirinya, bagaimana kamu akan menjawabnya?",
+    "step3Placeholder": "Aku akan bilang padanya…",
+    "step4Label": "Satu hal bermakna yang pernah kamu lakukan",
+    "step4Body": "Sesuatu yang berhasil kamu lalui, pelajari, atau selesaikan, sekecil apa pun itu.",
+    "step4Placeholder": "Aku sudah…",
+    "finish": "Cukup untuk saat ini",
+    "done": "Keraguan itu tetaplah sebatas pikiran. Kamu sudah menanggapinya."
+  },
+  "sensory_overload": {
+    "headingPlain": "Semuanya terasa terlalu bising dan silau.",
+    "headingEmphasis": "Mari kita redakan sejenak.",
+    "subtitle": "Kurangi apa yang masuk, lalu biarkan tubuhmu tenang.",
+    "howItWorks": "Saat suara, cahaya, atau gerakan melebihi batas yang bisa diolah otak, otak menganggapnya sebagai ancaman. Mengurangi rangsangan dari luar dan bernapas perlahan akan membantu sistem sarafmu tenang kembali.",
+    "step1Label": "Redakan suasana",
+    "step1Body": "Kecilkan suara, redupkan layar atau lampu, atau gunakan headphone jika ada.",
+    "step2Label": "Cari tempat yang lebih tenang",
+    "step2Body": "Pindah ke ruangan lain, toilet, atau ke luar. Jika tidak bisa pindah, tatap dinding atau permukaan yang polos.",
+    "step3Label": "Istirahatkan matamu",
+    "step3Body": "Pejamkan mata, atau pandang satu benda yang diam. Biarkan hal lain memudar.",
+    "step4Label": "Napas pelan dan tenang",
+    "step4Body": "Tarik 4, hembuskan 6. Ikuti lingkaran sampai segalanya terasa sedikit lebih teduh.",
+    "finish": "Terasa lebih tenang",
+    "done": "Beban berkurang. Ada sedikit ruang untuk bernapas lega."
   }
 }

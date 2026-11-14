@@ -12,7 +12,11 @@
     "overthinking": "Suy nghĩ quá nhiều",
     "low": "Buồn bã",
     "lonely": "Cô đơn",
-    "panicky": "Hoảng loạn"
+    "panicky": "Hoảng loạn",
+    "racing_heart": "Tim đập nhanh",
+    "restless": "Bồn chồn",
+    "self_doubt": "Tự nghi ngờ",
+    "sensory_overload": "Quá tải giác quan"
   },
   "grid": {
     "eyebrow": "Ngay bây giờ",
@@ -43,8 +47,16 @@
       "low": "Một lần check-in nhẹ nhàng và một điều nhỏ có thể giúp ích",
       "numb": "Những cách đơn giản để dần cảm nhận lại điều gì đó",
       "lonely": "Điều gì đó để làm cùng cảm giác ấy, ngay nơi bạn đang ở",
-      "panicky": "Những cách nhanh để làm dịu hệ thần kinh của bạn"
-    }
+      "panicky": "Những cách nhanh để làm dịu hệ thần kinh của bạn",
+      "racing-heart": "Làm dịu nhịp tim bằng những hơi thở ra thật chậm và nhẹ",
+      "restless": "Giải phóng bớt năng lượng bồn chồn, rồi chọn một việc nhỏ tiếp theo",
+      "self-doubt": "Viết nỗi nghi ngờ ra, rồi nhìn lại với sự dịu dàng hơn",
+      "sensory-overload": "Giảm bớt kích thích để các giác quan được nghỉ ngơi"
+    },
+    "tileRacingHeart": "Tim mình đang đập nhanh",
+    "tileRestless": "Mình không thể ngồi yên",
+    "tileSelfDoubt": "Mình đang nghi ngờ bản thân",
+    "tileSensoryOverload": "Quá nhiều tiếng ồn hoặc ánh sáng"
   },
   "chrome": {
     "label": "Ngay lúc này",
@@ -409,6 +421,90 @@
         "label": "Trò chuyện với Thera",
         "body": "Ở bên ai đó trong khi nó qua đi."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Thở ra dài hơn",
+        "body": "Hít vào 4, thở ra 6. Thêm vài nhịp nữa nhé."
+      },
+      "coldWater": {
+        "label": "Rửa mặt hoặc làm mát cổ tay",
+        "body": "Cảm giác mát lạnh giúp nhịp tim chậm lại."
+      },
+      "sitDown": {
+        "label": "Ngồi xuống và tựa lưng",
+        "body": "Hãy để chiếc ghế nâng đỡ cơ thể bạn."
+      },
+      "tryGrounding": {
+        "label": "Thử bài tập định tâm",
+        "body": "Cảm nhận từng giác quan một."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện cùng Thera",
+        "body": "Ở bên ai đó trong lúc cơ thể dịu lại."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Đi bộ nhanh khoảng năm phút",
+        "body": "Lên xuống cầu thang cũng được tính."
+      },
+      "wallPush": {
+        "label": "Đẩy vào tường thêm lần nữa",
+        "body": "Mười giây, lặp lại ba lần."
+      },
+      "doNextStep": {
+        "label": "Bắt đầu việc nhỏ bạn vừa chọn",
+        "body": "Chỉ cần làm một phút đầu tiên thôi."
+      },
+      "tryGrounding": {
+        "label": "Thử bài tập định tâm",
+        "body": "Cảm nhận từng giác quan một."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện cùng Thera",
+        "body": "Chia sẻ về điều đang khiến bạn bồn chồn."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Xem lại suy nghĩ một cách thấu đáo",
+        "body": "Từng bước kiểm tra lại suy nghĩ."
+      },
+      "askSomeone": {
+        "label": "Hỏi một người bạn tin tưởng",
+        "body": "\"Bạn thấy mình giỏi ở điểm nào?\""
+      },
+      "writeWins": {
+        "label": "Viết ra ba việc bạn đã làm được",
+        "body": "Lớn hay nhỏ đều được. Hãy giữ danh sách này."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện cùng Thera",
+        "body": "Chia sẻ nỗi hoài nghi với ai đó."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Ở nơi yên tĩnh thêm một chút",
+        "body": "Không có gì phải vội quay lại cả."
+      },
+      "headphones": {
+        "label": "Tai nghe hoặc nút bịt tai",
+        "body": "Không gian yên tĩnh, hoặc một âm thanh êm dịu lặp lại."
+      },
+      "dimLights": {
+        "label": "Giảm sáng đèn hoặc màn hình",
+        "body": "Hạ độ sáng xuống mức thấp nhất."
+      },
+      "tryGrounding": {
+        "label": "Thử bài tập định tâm",
+        "body": "Cảm nhận từng giác quan một."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện cùng Thera",
+        "body": "Một nơi bình yên để giãi bày."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "Tôi cần tiếp đất",
     "done": "Cơn sóng sẽ qua đi. Luôn luôn như vậy.",
     "howItWorks": "Hoảng loạn là trạng thái của cơ thể, không phải vấn đề suy nghĩ — ba điều này tác động trực tiếp lên cơ thể: làm mát, cảm nhận chân chạm đất, rồi làm chậm nhịp thở, theo thứ tự đó."
+  },
+  "newMoments": {
+    "doneNext": "Xong, tiếp tục",
+    "skipStep": "Bỏ qua bước này",
+    "breatheIn": "Hít vào",
+    "breatheOut": "Thở ra",
+    "privateNote": "Chỉ bạn mới thấy nội dung này, trừ khi bạn chọn chia sẻ."
+  },
+  "racing_heart": {
+    "headingPlain": "Tim bạn đang đập nhanh.",
+    "headingEmphasis": "Hãy cùng làm dịu lại nhé.",
+    "subtitle": "Bốn bước ngắn. Khoảng hai phút.",
+    "safety": "Nếu bạn thấy đau thắt ngực, khó thở hoặc choáng váng, hãy gọi cấp cứu ngay.",
+    "safetyLink": "Trợ giúp khẩn cấp",
+    "howItWorks": "Tim đập nhanh là phản ứng tự nhiên khi căng thẳng. Thở ra dài hơn hít vào sẽ báo cho cơ thể biết bạn đang an toàn, và nhịp tim thường sẽ chậm lại sau vài phút.",
+    "step1Label": "Đặt một tay lên ngực",
+    "step1Body": "Cảm nhận nhịp đập. Chưa cần thay đổi gì cả, chỉ cần chú ý đến nó.",
+    "step2Label": "Thở ra thật chậm, như đang thổi qua ống hút",
+    "step2Body": "Hít vào bằng mũi 4 nhịp. Thở ra qua môi 6 nhịp. Cứ theo vòng tròn vài lần.",
+    "step3Label": "Thả lỏng vai và cơ hàm",
+    "step3Body": "Hạ vai xuống. Đừng cắn chặt răng. Mở nhẹ lòng bàn tay.",
+    "step4Label": "Cảm nhận sự dịu lại",
+    "step4Body": "Tim không cần phải bình tĩnh ngay, chỉ cần chậm lại một chút. Cứ thở ra thật dài bao lâu tùy ý bạn.",
+    "finish": "Đã chậm lại rồi",
+    "done": "Cơ thể bạn đang dịu dần. Bạn đã làm rất tốt khi kiên nhẫn ở lại với chính mình."
+  },
+  "restless": {
+    "headingPlain": "Bạn không thể ngồi yên.",
+    "headingEmphasis": "Hãy để nguồn năng lượng này được giải tỏa.",
+    "subtitle": "Vận động trước, rồi chọn một việc nhỏ để làm.",
+    "howItWorks": "Bồn chồn là năng lượng chưa tìm được lối thoát. Chút cử động có chủ đích sẽ giải tỏa bớt, và chọn một việc nhỏ tiếp theo sẽ định hướng cho phần còn lại.",
+    "step1Label": "Rũ nhẹ bàn tay và cánh tay",
+    "step1Body": "Lắc thả lỏng trong khoảng 20 giây. Cứ thấy hơi buồn cười một chút cũng không sao.",
+    "step2Label": "Đẩy người vào tường",
+    "step2Body": "Áp chặt hai lòng bàn tay vào tường hết sức trong 10 giây, rồi thả lỏng. Làm 3 lần.",
+    "step3Label": "Bước chậm mười bước",
+    "step3Body": "Chủ động bước thật chậm. Cảm nhận gót chân rồi đến ngón chân trong từng bước đi.",
+    "step4Label": "Chọn một việc nhỏ để làm tiếp",
+    "step4Body": "Một việc bạn có thể bắt đầu trong năm phút tới. Thật nhỏ thôi nhé.",
+    "step4Placeholder": "Tiếp theo, mình sẽ…",
+    "finish": "Mình sẵn sàng rồi",
+    "done": "Một phần năng lượng giờ đã tìm được lối thoát."
+  },
+  "self_doubt": {
+    "headingPlain": "Bạn đang nghi ngờ chính mình.",
+    "headingEmphasis": "Hãy cùng nhìn lại suy nghĩ này nhé.",
+    "subtitle": "Viết ra, xem lại, rồi đáp lại thật dịu dàng.",
+    "howItWorks": "Sự tự nghi ngờ nghe có vẻ rất chắc chắn, nhưng đó chỉ là một suy nghĩ, không phải sự thật. Viết ra giúp bạn có một khoảng lùi, để nhìn nhận lại như cách bạn dành cho người mình thương.",
+    "step1Label": "Nỗi nghi ngờ đang nói gì?",
+    "step1Body": "Viết ra đúng như những gì vang lên trong đầu bạn.",
+    "step1Placeholder": "Mình không đủ tốt để…",
+    "step2Label": "Đây là sự thật hay là cảm giác?",
+    "step2Body": "Cảm giác mình không đủ tốt là có thật và làm ta đau. Nhưng nó không phải là bằng chứng cho thấy bạn kém cỏi. Hãy đọc lại những dòng đó như một cảm xúc thoáng qua.",
+    "step3Label": "Bạn sẽ nói gì với một người bạn?",
+    "step3Body": "Nếu một người bạn nói với bạn điều này về họ, bạn sẽ an ủi họ thế nào?",
+    "step3Placeholder": "Mình sẽ bảo họ rằng…",
+    "step4Label": "Một việc bạn đã làm được",
+    "step4Body": "Điều gì đó bạn đã xoay xở được, học được hay vượt qua, dù nhỏ đến đâu.",
+    "step4Placeholder": "Mình đã…",
+    "finish": "Tạm thời thế là đủ rồi",
+    "done": "Nghi ngờ cũng chỉ là một suy nghĩ. Bạn đã có câu trả lời cho nó rồi."
+  },
+  "sensory_overload": {
+    "headingPlain": "Mọi thứ đang quá ồn ào và chói mắt.",
+    "headingEmphasis": "Hãy giảm bớt lại nhé.",
+    "subtitle": "Giảm bớt kích thích từ bên ngoài, rồi để cơ thể lắng dịu.",
+    "howItWorks": "Khi có quá nhiều âm thanh, ánh sáng hay chuyển động khiến não bộ quá tải, nó sẽ xem đó là mối đe dọa. Giảm bớt những thứ xung quanh và thở chậm lại sẽ giúp hệ thần kinh dịu xuống.",
+    "step1Label": "Giảm bớt kích thích",
+    "step1Body": "Vặn nhỏ âm thanh, chỉnh tối màn hình hoặc đèn, hoặc đeo tai nghe nếu có.",
+    "step2Label": "Tìm một nơi yên tĩnh hơn",
+    "step2Body": "Một phòng khác, nhà vệ sinh hay ra ngoài trời. Nếu không thể rời đi, hãy nhìn vào một bức tường trống.",
+    "step3Label": "Cho mắt nghỉ ngơi",
+    "step3Body": "Nhắm mắt lại, hoặc nhìn vào một vật cố định. Hãy để mọi thứ xung quanh mờ đi.",
+    "step4Label": "Thở chậm và êm",
+    "step4Body": "Hít vào 4, thở ra 6. Nhìn theo vòng tròn cho đến khi mọi thứ bớt căng thẳng hơn.",
+    "finish": "Cảm thấy yên tĩnh hơn rồi",
+    "done": "Bớt đi những xáo trộn. Có thêm không gian để thở."
   }
 }

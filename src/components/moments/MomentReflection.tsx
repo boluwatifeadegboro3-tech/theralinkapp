@@ -160,6 +160,33 @@ const ACTION_POOLS: Record<string, NextAction[]> = {
     { key: 'tryGrounding', to: '/moments/ground' },
     { key: 'talkToThera', to: '/thera?from=moment_panicky' },
   ],
+  racing_heart: [
+    { key: 'longExhale', to: '/moments/racing-heart' },
+    { key: 'coldWater' },
+    { key: 'sitDown' },
+    { key: 'tryGrounding', to: '/moments/ground' },
+    { key: 'talkToThera', to: '/thera?from=moment_racing_heart' },
+  ],
+  restless: [
+    { key: 'briskWalk' },
+    { key: 'wallPush' },
+    { key: 'doNextStep' },
+    { key: 'tryGrounding', to: '/moments/ground' },
+    { key: 'talkToThera', to: '/thera?from=moment_restless' },
+  ],
+  self_doubt: [
+    { key: 'thoughtChallenge', to: '/tools?tool=thought-challenge' },
+    { key: 'askSomeone' },
+    { key: 'writeWins', to: '/journal/new' },
+    { key: 'talkToThera', to: '/thera?from=moment_self_doubt' },
+  ],
+  sensory_overload: [
+    { key: 'stayQuiet' },
+    { key: 'headphones' },
+    { key: 'dimLights' },
+    { key: 'tryGrounding', to: '/moments/ground' },
+    { key: 'talkToThera', to: '/thera?from=moment_sensory_overload' },
+  ],
 };
 
 const DEFAULT_POOL: NextAction[] = ACTION_POOLS.spiralling;

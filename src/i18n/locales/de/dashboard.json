@@ -2840,7 +2840,9 @@
       "joyMenu": "Freudenliste",
       "leavesOnStream": "Blätter auf dem Fluss",
       "oppositeAction": "Gegenteilige Handlung",
-      "valuesCompass": "Werte-Kompass"
+      "valuesCompass": "Werte-Kompass",
+      "momentRestlessWrite": "Unruhe: nächster Schritt",
+      "momentSelfDoubtWrite": "Selbstzweifel: aufgeschrieben"
     },
     "preview": {
       "moodBetter": "Fühlte sich danach etwas besser",

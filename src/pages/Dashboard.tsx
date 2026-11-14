@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -49,12 +49,10 @@ import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge'
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
-import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
 import { MyTherapistCard, NextSessionPill } from '@/components/client';
-import { SubscriptionSuccessModal } from '@/components/subscription';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -67,6 +65,15 @@ import { PageContainer } from '@/components/layout/PageContainer';
  * Sourced from the shared riseIn token (lib/motion.ts) rather than hand-tuned
  * duration/easing values, with a per-index stagger offset on top.
  */
+// Pop-ups that are rarely shown load after Home has painted, so they never
+// hold up the first screen.
+const SubscriptionSuccessModal = lazy(() =>
+  import('@/components/subscription/SubscriptionSuccessModal').then((m) => ({ default: m.SubscriptionSuccessModal })),
+);
+const Day14RecheckModal = lazy(() =>
+  import('@/components/dashboard/Day14RecheckModal').then((m) => ({ default: m.Day14RecheckModal })),
+);
+
 function FadeInSection({ index, children }: { index: number; children: React.ReactNode }) {
   const reduceMotion = useReducedMotion();
   if (reduceMotion) return <>{children}</>;
@@ -271,7 +278,9 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col bg-background min-h-[100dvh]">
-      <SubscriptionSuccessModal />
+      <Suspense fallback={null}>
+        <SubscriptionSuccessModal />
+      </Suspense>
 
 
       <DashboardHeader
@@ -296,7 +305,7 @@ export default function Dashboard() {
 
               {/* Phone-only calm photo banner, as in the approved phone design. */}
               <div className="relative overflow-hidden rounded-3xl lg:hidden">
-                <img src={homeValley} alt="" width={900} height={480} loading="lazy" className="h-36 w-full object-cover" />
+                <img src={homeValley} alt="" width={900} height={480} loading="eager" decoding="async" fetchPriority="high" className="h-36 w-full object-cover bg-muted" />
                 <div className="absolute inset-0 bg-gradient-to-r from-forest/75 via-forest/35 to-transparent" aria-hidden="true" />
                 <p className="absolute inset-y-0 left-0 flex max-w-[70%] items-center px-5 font-display text-xl leading-snug text-forest-foreground">
                   {tCommon('dashboardPage.bannerLine', { ns: 'dashboard', defaultValue: 'A healthier mind is a kinder tomorrow.' })}
@@ -405,7 +414,9 @@ export default function Dashboard() {
             </div>
           </PageContainer>
         </DesktopShell>
-        <Day14RecheckModal />
+        <Suspense fallback={null}>
+          <Day14RecheckModal />
+        </Suspense>
       </AppScrollContainer>
 
 

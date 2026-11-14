@@ -2839,7 +2839,9 @@
       "joyMenu": "Menu de la joie",
       "leavesOnStream": "Feuilles sur un ruisseau",
       "oppositeAction": "Action opposée",
-      "valuesCompass": "Boussole des valeurs"
+      "valuesCompass": "Boussole des valeurs",
+      "momentRestlessWrite": "Agitation : prochaine étape",
+      "momentSelfDoubtWrite": "Doutes : posés par écrit"
     },
     "preview": {
       "moodBetter": "Vous vous êtes senti(e) un peu mieux après",

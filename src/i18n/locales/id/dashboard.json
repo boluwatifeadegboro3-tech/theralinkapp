@@ -2837,7 +2837,9 @@
       "joyMenu": "Menu kebahagiaan",
       "leavesOnStream": "Daun di aliran sungai",
       "oppositeAction": "Tindakan berlawanan",
-      "valuesCompass": "Kompas nilai"
+      "valuesCompass": "Kompas nilai",
+      "momentRestlessWrite": "Gelisah: langkah berikutnya",
+      "momentSelfDoubtWrite": "Keraguan diri: tertuliskan"
     },
     "preview": {
       "moodBetter": "Merasa sedikit lebih baik setelahnya",

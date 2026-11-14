@@ -2851,7 +2851,9 @@
       "joyMenu": "Menu radości",
       "leavesOnStream": "Liście na strumieniu",
       "oppositeAction": "Przeciwne działanie",
-      "valuesCompass": "Kompas wartości"
+      "valuesCompass": "Kompas wartości",
+      "momentRestlessWrite": "Niepokój: kolejny krok",
+      "momentSelfDoubtWrite": "Zwątpienie: zapisane"
     },
     "preview": {
       "moodBetter": "Czuł(a) się nieco lepiej później",

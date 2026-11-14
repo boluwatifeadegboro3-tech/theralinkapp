@@ -2851,7 +2851,9 @@
       "joyMenu": "Меню радості",
       "leavesOnStream": "Листя на воді",
       "oppositeAction": "Протилежна дія",
-      "valuesCompass": "Компас цінностей"
+      "valuesCompass": "Компас цінностей",
+      "momentRestlessWrite": "Неспокій: наступний крок",
+      "momentSelfDoubtWrite": "Сумніви: записано"
     },
     "preview": {
       "moodBetter": "Після цього стало трохи краще",

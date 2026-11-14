@@ -274,6 +274,13 @@
       "when": 1794658037004,
       "tag": "0038_one_active_guided_track",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1794681776613,
+      "tag": "0039_allow_moment_check_ins",
+      "breakpoints": true
     }
   ]
 }

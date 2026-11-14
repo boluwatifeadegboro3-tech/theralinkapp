@@ -12,7 +12,11 @@
     "overthinking": "Grübeln",
     "low": "Niedergeschlagen",
     "lonely": "Einsam",
-    "panicky": "Panisch"
+    "panicky": "Panisch",
+    "racing_heart": "Herzrasen",
+    "restless": "Innere Unruhe",
+    "self_doubt": "Selbstzweifel",
+    "sensory_overload": "Reizüberflutung"
   },
   "grid": {
     "eyebrow": "Gerade jetzt",
@@ -43,8 +47,16 @@
       "low": "Ein sanfter Check-in und eine kleine Sache, die helfen könnte",
       "numb": "Einfache Wege, langsam wieder etwas zu fühlen",
       "lonely": "Etwas, das du mit dem Gefühl tun kannst, genau dort, wo du bist",
-      "panicky": "Schnelle Wege, dein Nervensystem zu beruhigen"
-    }
+      "panicky": "Schnelle Wege, dein Nervensystem zu beruhigen",
+      "racing-heart": "Beruhigen Sie Ihren Herzschlag mit langen, sanften Atemzügen",
+      "restless": "Bauen Sie die Unruhe ab und wählen Sie einen nächsten Schritt",
+      "self-doubt": "Schreiben Sie den Zweifel auf und betrachten Sie ihn wohlwollender",
+      "sensory-overload": "Reize reduzieren und den Sinnen eine Pause gönnen"
+    },
+    "tileRacingHeart": "Mein Herz rast",
+    "tileRestless": "Ich kann nicht stillsitzen",
+    "tileSelfDoubt": "Ich zweifle an mir",
+    "tileSensoryOverload": "Zu viel Lärm oder Licht"
   },
   "chrome": {
     "label": "Jetzt gerade",
@@ -409,6 +421,90 @@
         "label": "Sprich mit Thera",
         "body": "Bleib mit jemandem zusammen, bis es vorbeigeht."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Länger ausatmen",
+        "body": "4 Sekunden ein, 6 Sekunden aus. Noch ein paar Runden."
+      },
+      "coldWater": {
+        "label": "Kaltes Wasser auf Gesicht oder Handgelenke",
+        "body": "Abkühlung hilft, den Puls zu senken."
+      },
+      "sitDown": {
+        "label": "Hinsetzen und anlehnen",
+        "body": "Lassen Sie das Gewicht vom Stuhl tragen."
+      },
+      "tryGrounding": {
+        "label": "Erdung ausprobieren",
+        "body": "Die Sinne nacheinander wahrnehmen."
+      },
+      "talkToThera": {
+        "label": "Mit Thera sprechen",
+        "body": "Nicht allein sein, während es sich beruhigt."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Fünf Minuten zügig gehen",
+        "body": "Auch Treppensteigen zählt."
+      },
+      "wallPush": {
+        "label": "Noch einmal gegen die Wand drücken",
+        "body": "Zehn Sekunden lang, dreimal."
+      },
+      "doNextStep": {
+        "label": "Mit dem kleinen nächsten Schritt beginnen",
+        "body": "Einfach nur die erste Minute angehen."
+      },
+      "tryGrounding": {
+        "label": "Erdung ausprobieren",
+        "body": "Die Sinne nacheinander wahrnehmen."
+      },
+      "talkToThera": {
+        "label": "Mit Thera sprechen",
+        "body": "Gemeinsam anschauen, was die Unruhe auslöst."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Den Gedanken genauer prüfen",
+        "body": "Schritt für Schritt hinterfragen."
+      },
+      "askSomeone": {
+        "label": "Jemanden fragen, dem Sie vertrauen",
+        "body": "„Was schätzt du an mir?“"
+      },
+      "writeWins": {
+        "label": "Drei Dinge aufschreiben, die Sie geschafft haben",
+        "body": "Ganz egal wie klein. Behalten Sie die Liste."
+      },
+      "talkToThera": {
+        "label": "Mit Thera sprechen",
+        "body": "Den Zweifel mit jemandem teilen."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Noch etwas im Ruhigen bleiben",
+        "body": "Sie müssen sich nicht beeilen, zurückzugehen."
+      },
+      "headphones": {
+        "label": "Kopfhörer oder Ohrstöpsel nutzen",
+        "body": "Stille oder ein beruhigendes Geräusch in Dauerschleife."
+      },
+      "dimLights": {
+        "label": "Licht oder Bildschirm dimmen",
+        "body": "Helligkeit ganz nach unten stellen."
+      },
+      "tryGrounding": {
+        "label": "Erdung ausprobieren",
+        "body": "Die Sinne nacheinander wahrnehmen."
+      },
+      "talkToThera": {
+        "label": "Mit Thera sprechen",
+        "body": "Ein ruhiger Raum, um darüber zu reden."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "Ich brauche Erdung",
     "done": "Die Welle wird vorbeiziehen. Das tut sie immer.",
     "howItWorks": "Panik ist ein Körperzustand, kein Denkproblem — diese drei wirken direkt auf den Körper: abkühlen, deine Füße auf dem Boden fühlen, dann deine Atmung verlangsamen, in dieser Reihenfolge."
+  },
+  "newMoments": {
+    "doneNext": "Erledigt, weiter",
+    "skipStep": "Schritt überspringen",
+    "breatheIn": "Einatmen",
+    "breatheOut": "Ausatmen",
+    "privateNote": "Nur Sie können dies sehen, es sei denn, Sie teilen es."
+  },
+  "racing_heart": {
+    "headingPlain": "Ihr Herz rast.",
+    "headingEmphasis": "Bringen wir es gemeinsam zur Ruhe.",
+    "subtitle": "Vier kurze Schritte. Etwa zwei Minuten.",
+    "safety": "Wenn Sie Schmerzen oder Druck in der Brust haben, keine Luft bekommen oder Ihnen schwindelig wird, rufen Sie sofort den Notruf.",
+    "safetyLink": "Sofortige Hilfe holen",
+    "howItWorks": "Herzrasen ist eine häufige Stressreaktion. Wenn Sie länger aus- als einatmen, signalisiert das Ihrem Körper Sicherheit. Meist beruhigt sich der Puls nach wenigen Minuten.",
+    "step1Label": "Legen Sie eine Hand auf Ihre Brust",
+    "step1Body": "Spüren Sie den Herzschlag. Sie müssen ihn noch nicht ändern, nehmen Sie ihn einfach wahr.",
+    "step2Label": "Atmen Sie langsam aus, wie durch einen Strohhalm",
+    "step2Body": "4 Sekunden durch die Nase ein. 6 Sekunden durch die Lippen aus. Folgen Sie dem Kreis für ein paar Runden.",
+    "step3Label": "Lassen Sie die Schultern sinken und den Kiefer locker",
+    "step3Body": "Schultern hängen lassen. Zähne voneinander lösen. Hände öffnen.",
+    "step4Label": "Spüren Sie, wie es nachlässt",
+    "step4Body": "Ihr Herz muss noch nicht ganz ruhig sein, nur etwas langsamer. Atmen Sie so lange betont langsam aus, wie es guttut.",
+    "finish": "Es wird langsamer",
+    "done": "Ihr Körper kommt zur Ruhe. Gut gemacht, dass Sie drangeblieben sind."
+  },
+  "restless": {
+    "headingPlain": "Sie können nicht stillsitzen.",
+    "headingEmphasis": "Geben wir dieser Energie ein Ventil.",
+    "subtitle": "Erst bewegen, dann eine kleine Sache vornehmen.",
+    "howItWorks": "Innere Unruhe ist Energie, die nicht weiß, wohin. Gezielte Bewegung baut etwas davon ab, und ein nächster Schritt gibt dem Rest eine Richtung.",
+    "step1Label": "Schütteln Sie Hände und Arme aus",
+    "step1Body": "Etwa 20 Sekunden lang locker ausschütteln. Es darf sich ruhig ein wenig albern anfühlen.",
+    "step2Label": "Gegen eine Wand drücken",
+    "step2Body": "Beide Handflächen 10 Sekunden lang so fest wie möglich gegen eine Wand drücken, dann loslassen. Dreimal wiederholen.",
+    "step3Label": "Zehn bewusste Schritte gehen",
+    "step3Body": "Ganz langsam und aufmerksam gehen. Spüren Sie bei jedem Schritt erst die Ferse, dann die Zehen.",
+    "step4Label": "Wählen Sie eine kleine nächste Aufgabe",
+    "step4Body": "Etwas, das Sie in den nächsten fünf Minuten beginnen können. Halten Sie es ganz klein.",
+    "step4Placeholder": "Als Nächstes werde ich…",
+    "finish": "Ich bin bereit",
+    "done": "Ein Teil der Unruhe hat nun eine Richtung gefunden."
+  },
+  "self_doubt": {
+    "headingPlain": "Sie zweifeln an sich.",
+    "headingEmphasis": "Schauen wir uns den Gedanken genauer an.",
+    "subtitle": "Aufschreiben, prüfen und freundlich beantworten.",
+    "howItWorks": "Selbstzweifel klingen oft überzeugend, aber sie sind nur Gedanken, keine Tatsachen. Aufschreiben schafft Abstand – so können Sie den Gedanken so betrachten, wie Sie es für einen lieben Menschen tun würden.",
+    "step1Label": "Was sagt der Zweifel?",
+    "step1Body": "Schreiben Sie es genau so auf, wie es in Ihrem Kopf klingt.",
+    "step1Placeholder": "Ich bin nicht gut genug, um…",
+    "step2Label": "Ist das eine Tatsache oder ein Gefühl?",
+    "step2Body": "Sich nicht gut genug zu fühlen, ist echt und tut weh. Es ist aber kein Beweis dafür, dass Sie es nicht sind. Lesen Sie Ihre Worte als reines Gefühl.",
+    "step3Label": "Was würden Sie einer Freundin oder einem Freund sagen?",
+    "step3Body": "Wenn jemand, der Ihnen wichtig ist, das über sich sagen würde: Wie würden Sie antworten?",
+    "step3Placeholder": "Ich würde sagen…",
+    "step4Label": "Eine Sache, die Sie geschafft haben",
+    "step4Body": "Etwas, das Ihnen gelungen ist, das Sie gelernt oder durchgestanden haben – ganz egal, wie klein.",
+    "step4Placeholder": "Ich habe…",
+    "finish": "Das reicht für den Moment",
+    "done": "Der Zweifel ist nur ein Gedanke. Sie haben ihm geantwortet."
+  },
+  "sensory_overload": {
+    "headingPlain": "Alles ist zu laut und zu hell.",
+    "headingEmphasis": "Schrauben wir die Reize herunter.",
+    "subtitle": "Eindrücke verringern, dann den Körper zur Ruhe kommen lassen.",
+    "howItWorks": "Wenn mehr Geräusche, Licht oder Bewegung da sind, als das Gehirn verarbeiten kann, reagiert es mit Alarm. Weniger Reize und ruhiges Atmen helfen dem Nervensystem, sich wieder zu entspannen.",
+    "step1Label": "Reize dämpfen",
+    "step1Body": "Ton leiser stellen, Bildschirm oder Licht dimmen oder Kopfhörer aufsetzen, falls zur Hand.",
+    "step2Label": "Einen ruhigeren Ort suchen",
+    "step2Body": "Ein anderes Zimmer, das Bad oder kurz nach draußen. Wenn Sie nicht weg können, drehen Sie sich zu einer Wand oder einer ruhigen Fläche.",
+    "step3Label": "Den Augen eine Pause gönnen",
+    "step3Body": "Augen schließen oder einen ruhigen Punkt fixieren. Alles andere verschwimmen lassen.",
+    "step4Label": "Ruhige, sanfte Atemzüge",
+    "step4Body": "4 Sekunden ein, 6 Sekunden aus. Folgen Sie dem Kreis, bis sich alles etwas weicher anfühlt.",
+    "finish": "Es wird ruhiger",
+    "done": "Weniger Eindrücke. Etwas mehr Raum zum Durchatmen."
   }
 }

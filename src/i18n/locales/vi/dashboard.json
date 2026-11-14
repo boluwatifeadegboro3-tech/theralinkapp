@@ -2837,7 +2837,9 @@
       "joyMenu": "Danh sách niềm vui",
       "leavesOnStream": "Lá trôi trên dòng suối",
       "oppositeAction": "Hành động đối lập",
-      "valuesCompass": "La bàn giá trị"
+      "valuesCompass": "La bàn giá trị",
+      "momentRestlessWrite": "Bồn chồn: bước tiếp theo",
+      "momentSelfDoubtWrite": "Tự nghi ngờ: đã viết ra"
     },
     "preview": {
       "moodBetter": "Cảm thấy khá hơn một chút sau đó",

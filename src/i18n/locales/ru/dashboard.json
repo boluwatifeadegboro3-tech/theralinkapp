@@ -2839,7 +2839,9 @@
       "joyMenu": "Меню радости",
       "leavesOnStream": "Листья на воде",
       "oppositeAction": "Противоположное действие",
-      "valuesCompass": "Компас ценностей"
+      "valuesCompass": "Компас ценностей",
+      "momentRestlessWrite": "Беспокойство: следующий шаг",
+      "momentSelfDoubtWrite": "Сомнения: записано"
     },
     "preview": {
       "moodBetter": "После этого стало немного лучше",

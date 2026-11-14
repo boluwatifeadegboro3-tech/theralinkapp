@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy } from 'lucide-react';
+import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy, Activity, Footprints, Sprout, VolumeX } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
@@ -48,6 +48,10 @@ const MOMENTS: Moment[] = [
   { id: 'numb', icon: Snowflake, labelKey: 'tileNumb', to: '/moments/numb', focusAffinity: ['not_feeling_like_myself'] },
   { id: 'lonely', icon: UserRound, labelKey: 'tileLonely', to: '/moments/lonely', focusAffinity: ['breakup_or_divorce', 'lost_about_direction'] },
   { id: 'panicky', icon: Zap, labelKey: 'tilePanicky', to: '/moments/panicky', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'racing-heart', icon: Activity, labelKey: 'tileRacingHeart', to: '/moments/racing-heart', focusAffinity: ['struggling_to_cope'] },
+  { id: 'restless', icon: Footprints, labelKey: 'tileRestless', to: '/moments/restless', focusAffinity: ['feel_stuck', 'burnt_out'] },
+  { id: 'self-doubt', icon: Sprout, labelKey: 'tileSelfDoubt', to: '/moments/self-doubt', focusAffinity: ['imposter_syndrome', 'not_good_enough', 'low_confidence', 'comparing_myself', 'too_hard_on_myself'] },
+  { id: 'sensory-overload', icon: VolumeX, labelKey: 'tileSensoryOverload', to: '/moments/sensory-overload', focusAffinity: ['everything_too_much', 'feel_overwhelmed'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {

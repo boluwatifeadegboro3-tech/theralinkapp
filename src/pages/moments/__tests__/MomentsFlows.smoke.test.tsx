@@ -68,6 +68,8 @@ vi.mock("@/lib/intelligence", () => ({ triggerIntelligenceUpdate: vi.fn() }));
 
 import Panicky from "@/pages/moments/Panicky";
 import Anxious from "@/pages/moments/Anxious";
+import SelfDoubt from "@/pages/moments/SelfDoubt";
+import RacingHeart from "@/pages/moments/RacingHeart";
 
 describe("Moments flows smoke test (mocked backend)", () => {
   beforeEach(() => {
@@ -135,5 +137,34 @@ describe("Moments flows smoke test (mocked backend)", () => {
       free_text: "the exam tomorrow",
       helped_response: "worse",
     });
+  });
+
+  it("Self-doubt saves what was written and records how it felt afterwards", async () => {
+    render(<SelfDoubt />, { initialEntries: ["/moments/self-doubt"] });
+
+    fireEvent.change(await screen.findByPlaceholderText("I'm not good enough to…"), { target: { value: "I'll fail the interview" } });
+    fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
+    await screen.findByRole("heading", { name: "Is this a fact or a feeling?" });
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
+    fireEvent.change(await screen.findByPlaceholderText("I'd tell them…"), { target: { value: "You prepared well" } });
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
+    await screen.findByRole("heading", { name: "One thing you've done that counts" });
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Skip this step" })).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: "Skip this step" }));
+
+    fireEvent.click(await screen.findByRole("button", { name: "better" }));
+
+    await waitFor(() => expect(insertedPayloads.check_ins).toHaveLength(1));
+    expect(insertedPayloads.check_ins[0]).toMatchObject({ moment_type: "self_doubt", helped_response: "better" });
+    const own = insertedPayloads.user_tool_entries.find((p: any) => p.tool_type === "self_doubt_reframe");
+    expect(own).toMatchObject({ entry_data: { doubt: "I'll fail the interview", kinder_view: "You prepared well" } });
+  });
+
+  it("Heart racing always shows the urgent-help link before any step", async () => {
+    render(<RacingHeart />, { initialEntries: ["/moments/racing-heart"] });
+    const link = await screen.findByRole("link", { name: "Get urgent help" });
+    expect(link.getAttribute("href")).toBe("/get-help");
   });
 });

@@ -2840,7 +2840,9 @@
       "joyMenu": "Menu da alegria",
       "leavesOnStream": "Folhas no riacho",
       "oppositeAction": "Ação oposta",
-      "valuesCompass": "Bússola de valores"
+      "valuesCompass": "Bússola de valores",
+      "momentRestlessWrite": "Inquietação: próximo passo",
+      "momentSelfDoubtWrite": "Insegurança: posta no papel"
     },
     "preview": {
       "moodBetter": "Sentiu-se um pouco melhor depois",

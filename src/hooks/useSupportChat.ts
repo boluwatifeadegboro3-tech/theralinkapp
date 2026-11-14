@@ -35,6 +35,13 @@ const MOMENT_LABEL_KEYS: Record<string, string> = {
   numb: 'tileNumb',
   lonely: 'tileLonely',
   panicky: 'tilePanicky',
+  racing_heart: 'tileRacingHeart',
+  'racing-heart': 'tileRacingHeart',
+  restless: 'tileRestless',
+  self_doubt: 'tileSelfDoubt',
+  'self-doubt': 'tileSelfDoubt',
+  sensory_overload: 'tileSensoryOverload',
+  'sensory-overload': 'tileSensoryOverload',
 };
 
 const CHIP_RE = /\n?\s*\[CHIPS\][^\n]*$/i;

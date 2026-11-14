@@ -47,6 +47,8 @@ const MAP: Record<string, ToolRouteEntry> = {
   anxious_write: { itemKey: 'momentAnxiousWrite', route: '/moments/anxious', category: 'moments', isTool: true },
   cant_sleep_write: { itemKey: 'momentCantSleepWrite', route: '/moments/cant-sleep', category: 'moments', isTool: true },
   numb_write: { itemKey: 'momentNumbWrite', route: '/moments/numb', category: 'moments', isTool: true },
+  restless_next_step: { itemKey: 'momentRestlessWrite', route: '/moments/restless', category: 'moments', isTool: true },
+  self_doubt_reframe: { itemKey: 'momentSelfDoubtWrite', route: '/moments/self-doubt', category: 'moments', isTool: true },
   behavioral_activation: { toolsKey: 'behavioralActivation', route: '/tools?tool=behaviour-log', category: 'patterns', isTool: true },
   micro_goals: { toolsKey: 'microTaskGoals', route: '/tools?tool=micro-goals', category: 'behaviourChange', isTool: true },
   urge_surfing: { toolsKey: 'urgeSurfingTimer', route: '/tools?tool=urge-surfing', category: 'emotions', isTool: true },

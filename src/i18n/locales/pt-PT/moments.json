@@ -12,7 +12,11 @@
     "overthinking": "Pensamento excessivo",
     "low": "Para baixo",
     "lonely": "Solitário",
-    "panicky": "Em pânico"
+    "panicky": "Em pânico",
+    "racing_heart": "Coração acelerado",
+    "restless": "Inquietação",
+    "self_doubt": "Insegurança",
+    "sensory_overload": "Sobrecarga sensorial"
   },
   "grid": {
     "eyebrow": "Agora mesmo",
@@ -43,8 +47,16 @@
       "low": "Um check-in suave e uma pequena coisa que pode ajudar",
       "numb": "Formas simples de voltar a sentir algo, devagar",
       "lonely": "Algo para fazer com esse sentimento, bem onde você está",
-      "panicky": "Formas rápidas de acalmar o sistema nervoso"
-    }
+      "panicky": "Formas rápidas de acalmar o sistema nervoso",
+      "racing-heart": "Acalma o coração com expirações longas e suaves",
+      "restless": "Liberta a energia inquieta e escolhe um pequeno passo",
+      "self-doubt": "Põe a dúvida no papel e olha para ela com mais carinho",
+      "sensory-overload": "Baixa os estímulos e dá descanso aos teus sentidos"
+    },
+    "tileRacingHeart": "O meu coração está acelerado",
+    "tileRestless": "Não consigo parar quieto",
+    "tileSelfDoubt": "Estou a duvidar de mim",
+    "tileSensoryOverload": "Demasiado ruído ou luz"
   },
   "chrome": {
     "label": "Agora",
@@ -409,6 +421,90 @@
         "label": "Falar com a Thera",
         "body": "Fique com alguém enquanto passa."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Expira durante mais tempo",
+        "body": "Inspira em 4, expira em 6. Mais algumas rondas."
+      },
+      "coldWater": {
+        "label": "Água fria no rosto ou pulsos",
+        "body": "Arrefecer ajuda a acalmar o coração."
+      },
+      "sitDown": {
+        "label": "Senta-te e encosta-te",
+        "body": "Deixa a cadeira suportar o teu peso."
+      },
+      "tryGrounding": {
+        "label": "Tenta ancorar-te",
+        "body": "Usa os sentidos, um de cada vez."
+      },
+      "talkToThera": {
+        "label": "Fala com a Thera",
+        "body": "Tem companhia enquanto tudo acalma."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Dá uma caminhada rápida de cinco minutos",
+        "body": "Mesmo subir e descer escadas ajuda."
+      },
+      "wallPush": {
+        "label": "Empurra a parede outra vez",
+        "body": "Dez segundos, três vezes."
+      },
+      "doNextStep": {
+        "label": "Começa a pequena coisa que escolheste",
+        "body": "Apenas o primeiro minuto."
+      },
+      "tryGrounding": {
+        "label": "Tenta ancorar-te",
+        "body": "Usa os sentidos, um de cada vez."
+      },
+      "talkToThera": {
+        "label": "Fala com a Thera",
+        "body": "Conversa sobre o que te deixa inquieto."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Questiona o pensamento com calma",
+        "body": "Uma verificação passo a passo."
+      },
+      "askSomeone": {
+        "label": "Pergunta a alguém de confiança",
+        "body": "\"Em que achas que sou bom?\""
+      },
+      "writeWins": {
+        "label": "Escreve três coisas que conseguiste fazer",
+        "body": "Grandes ou pequenas. Guarda a lista."
+      },
+      "talkToThera": {
+        "label": "Fala com a Thera",
+        "body": "Conversa sobre essa dúvida com alguém."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Fica num sítio sossegado mais um pouco",
+        "body": "Não há pressa para voltar."
+      },
+      "headphones": {
+        "label": "Auscultadores ou tampões para os ouvidos",
+        "body": "Silêncio, ou um som calmo em repetição."
+      },
+      "dimLights": {
+        "label": "Atenua as luzes ou o ecrã",
+        "body": "Reduz o brilho ao mínimo."
+      },
+      "tryGrounding": {
+        "label": "Tenta ancorar-te",
+        "body": "Usa os sentidos, um de cada vez."
+      },
+      "talkToThera": {
+        "label": "Fala com a Thera",
+        "body": "Um espaço tranquilo para conversar."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "Preciso de aterramento",
     "done": "A onda vai passar. Sempre passa.",
     "howItWorks": "O pânico é um estado do corpo, não um problema de pensamento — estes três agem diretamente no corpo: refresque-se, sinta os pés no chão, depois desacelere a respiração, nessa ordem."
+  },
+  "newMoments": {
+    "doneNext": "Feito, seguinte",
+    "skipStep": "Saltar este passo",
+    "breatheIn": "Inspira",
+    "breatheOut": "Expira",
+    "privateNote": "Só tu podes ver isto, a menos que decidas partilhar."
+  },
+  "racing_heart": {
+    "headingPlain": "O teu coração está acelerado.",
+    "headingEmphasis": "Vamos acalmá-lo juntos.",
+    "subtitle": "Quatro passos breves. Cerca de dois minutos.",
+    "safety": "Se sentires dor ou aperto no peito, falta de ar ou tonturas, contacta já os serviços de emergência.",
+    "safetyLink": "Obter ajuda urgente",
+    "howItWorks": "Um coração acelerado é uma resposta normal ao stress. Expirar durante mais tempo do que inspiras diz ao corpo que estás seguro, e o ritmo costuma abrandar em poucos minutos.",
+    "step1Label": "Põe a mão no peito",
+    "step1Body": "Sente o bater do coração. Não precisas de mudar nada por enquanto, apenas repara.",
+    "step2Label": "Expira devagar, como se usasses uma palhinha",
+    "step2Body": "Inspira pelo nariz a contar até 4. Expira pela boca a contar até 6. Acompanha o círculo mais algumas vezes.",
+    "step3Label": "Baixa os ombros e relaxa o maxilar",
+    "step3Body": "Deixa cair os ombros. Desaperta os dentes. Abre as mãos.",
+    "step4Label": "Repara no ritmo a serenar",
+    "step4Body": "O coração não tem de ficar totalmente calmo, apenas um pouco mais lento. Continua a expirar devagar enquanto precisares.",
+    "finish": "Está a abrandar",
+    "done": "O teu corpo está a acalmar. Obrigado por teres ficado aqui."
+  },
+  "restless": {
+    "headingPlain": "Não consegues parar quieto.",
+    "headingEmphasis": "Vamos dar uma saída a essa energia.",
+    "subtitle": "Move-te primeiro, depois escolhe uma pequena tarefa.",
+    "howItWorks": "A inquietação é energia sem sítio para onde ir. Um movimento consciente gasta um pouco dessa força, e definir um próximo passo dá um rumo ao resto.",
+    "step1Label": "Sacode as mãos e os braços",
+    "step1Body": "Abana-os de forma descontraída durante 20 segundos. A ideia é parecer um pouco tonto.",
+    "step2Label": "Empurra uma parede",
+    "step2Body": "Pressiona as palmas das mãos contra a parede com força durante 10 segundos e depois relaxa. Faz isto três vezes.",
+    "step3Label": "Dá dez passos lentos",
+    "step3Body": "Caminha devagar, com intenção. Sente o calcanhar e depois a ponta dos pés a cada passo.",
+    "step4Label": "Escolhe uma coisa pequena para fazer a seguir",
+    "step4Body": "Algo que possas começar nos próximos cinco minutos. Mantém a coisa simples.",
+    "step4Placeholder": "A seguir, vou…",
+    "finish": "Sinto-me pronto",
+    "done": "Essa energia já tem para onde ir."
+  },
+  "self_doubt": {
+    "headingPlain": "Estás a duvidar de ti.",
+    "headingEmphasis": "Vamos olhar melhor para esse pensamento.",
+    "subtitle": "Escreve-o, avalia-o e responde com calma.",
+    "howItWorks": "A insegurança parece ter certezas, mas é apenas um pensamento e não um facto. Escrevê-la cria distância, para que possas olhar para ela como farias por alguém de quem gostas.",
+    "step1Label": "O que te diz a dúvida?",
+    "step1Body": "Escreve exatamente como te soa na cabeça.",
+    "step1Placeholder": "Não sou capaz de…",
+    "step2Label": "Isto é um facto ou um sentimento?",
+    "step2Body": "Sentir que não somos suficientes é real e custa. Mas não é prova de que não sejamos. Lê as tuas palavras encarando-as como uma emoção.",
+    "step3Label": "O que dirias a um amigo?",
+    "step3Body": "Se um amigo te dissesse isto sobre si próprio, o que lhe responderias?",
+    "step3Placeholder": "Diria-lhe que…",
+    "step4Label": "Algo que tenhas feito e que conte",
+    "step4Body": "Algo que tenhas superado, aprendido ou concluído, por mais pequeno que seja.",
+    "step4Placeholder": "Eu consegui…",
+    "finish": "Chega por agora",
+    "done": "A dúvida continua a ser apenas um pensamento. Já lhe respondeste."
+  },
+  "sensory_overload": {
+    "headingPlain": "Tudo parece demasiado ruidoso e brilhante.",
+    "headingEmphasis": "Vamos baixar o volume das coisas.",
+    "subtitle": "Reduz os estímulos e deixa o corpo acalmar.",
+    "howItWorks": "Quando há mais som, luz ou movimento do que o cérebro consegue processar, ele reage como se houvesse uma ameaça. Diminuir esses estímulos e respirar devagar ajuda o sistema nervoso a serenar.",
+    "step1Label": "Baixa a intensidade",
+    "step1Body": "Diminui o som, reduz o brilho do ecrã ou as luzes, ou usa auscultadores se os tiveres por perto.",
+    "step2Label": "Procura um sítio mais calmo",
+    "step2Body": "Outra divisão, a casa de banho ou o exterior. Se não te puderes mover, vira-te para uma parede ou superfície lisa.",
+    "step3Label": "Descansa os olhos",
+    "step3Body": "Fecha-os ou foca o olhar num ponto fixo. Deixa tudo o resto ficar desfocado.",
+    "step4Label": "Respirações lentas e suaves",
+    "step4Body": "Inspira em 4, expira em 6. Acompanha o círculo até sentires tudo menos intenso.",
+    "finish": "Sinto tudo mais calmo",
+    "done": "Menos estímulos. Um pouco mais de espaço para respirar."
   }
 }

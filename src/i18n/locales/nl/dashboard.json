@@ -2839,7 +2839,9 @@
       "joyMenu": "Vreugdemenu",
       "leavesOnStream": "Bladeren op een beek",
       "oppositeAction": "Tegenovergestelde actie",
-      "valuesCompass": "Waardenkompas"
+      "valuesCompass": "Waardenkompas",
+      "momentRestlessWrite": "Onrustig: volgende stap",
+      "momentSelfDoubtWrite": "Zelftwijfel: opgeschreven"
     },
     "preview": {
       "moodBetter": "Voelde zich daarna iets beter",

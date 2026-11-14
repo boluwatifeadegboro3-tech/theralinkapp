@@ -2839,7 +2839,9 @@
       "joyMenu": "Menú de alegría",
       "leavesOnStream": "Hojas en el arroyo",
       "oppositeAction": "Acción opuesta",
-      "valuesCompass": "Brújula de valores"
+      "valuesCompass": "Brújula de valores",
+      "momentRestlessWrite": "Inquietud: siguiente paso",
+      "momentSelfDoubtWrite": "Inseguridad: puesta por escrito"
     },
     "preview": {
       "moodBetter": "Se sintió un poco mejor después",

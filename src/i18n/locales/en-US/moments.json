@@ -12,7 +12,11 @@
     "overthinking": "Overthinking",
     "low": "Low",
     "lonely": "Lonely",
-    "panicky": "Panicky"
+    "panicky": "Panicky",
+    "racing_heart": "Heart racing",
+    "restless": "Restless",
+    "self_doubt": "Self-doubt",
+    "sensory_overload": "Sensory overload"
   },
   "grid": {
     "eyebrow": "Right now",
@@ -43,8 +47,16 @@
       "low": "A gentle check-in and one small thing that might help",
       "numb": "Simple ways to feel something again, slowly",
       "lonely": "Something to do with the feeling, right where you are",
-      "panicky": "Fast ways to calm your nervous system"
-    }
+      "panicky": "Fast ways to calm your nervous system",
+      "racing-heart": "Slow your heart down with long, easy breaths out",
+      "restless": "Let the restless energy out, then pick one next step",
+      "self-doubt": "Write the doubt down, then look at it more kindly",
+      "sensory-overload": "Turn things down and give your senses a rest"
+    },
+    "tileRacingHeart": "My heart is racing",
+    "tileRestless": "I can't sit still",
+    "tileSelfDoubt": "I'm doubting myself",
+    "tileSensoryOverload": "Too much noise or light"
   },
   "chrome": {
     "label": "Right now",
@@ -409,6 +421,90 @@
         "label": "Talk to Thera",
         "body": "Stay with someone while it passes."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Breathe out for longer",
+        "body": "In for 4, out for 6. A few more rounds."
+      },
+      "coldWater": {
+        "label": "Cold water on your face or wrists",
+        "body": "Cooling down helps slow the heart."
+      },
+      "sitDown": {
+        "label": "Sit down and lean back",
+        "body": "Let the chair hold your weight."
+      },
+      "tryGrounding": {
+        "label": "Try grounding",
+        "body": "Senses, one at a time."
+      },
+      "talkToThera": {
+        "label": "Talk to Thera",
+        "body": "Stay with someone while it settles."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Go for a brisk five-minute walk",
+        "body": "Even up and down the stairs counts."
+      },
+      "wallPush": {
+        "label": "Push against the wall again",
+        "body": "Ten seconds, three times."
+      },
+      "doNextStep": {
+        "label": "Start the small thing you picked",
+        "body": "Just the first minute of it."
+      },
+      "tryGrounding": {
+        "label": "Try grounding",
+        "body": "Senses, one at a time."
+      },
+      "talkToThera": {
+        "label": "Talk to Thera",
+        "body": "Talk through what's making you restless."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Challenge the thought properly",
+        "body": "A step-by-step thought check."
+      },
+      "askSomeone": {
+        "label": "Ask someone you trust",
+        "body": "\"What do you think I'm good at?\""
+      },
+      "writeWins": {
+        "label": "Write down three things you've done",
+        "body": "Any size. Keep the list."
+      },
+      "talkToThera": {
+        "label": "Talk to Thera",
+        "body": "Talk the doubt through with someone."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Stay somewhere quiet a bit longer",
+        "body": "There's no rush to go back in."
+      },
+      "headphones": {
+        "label": "Headphones or earplugs",
+        "body": "Quiet, or one calm sound on repeat."
+      },
+      "dimLights": {
+        "label": "Dim the lights or screen",
+        "body": "Turn brightness right down."
+      },
+      "tryGrounding": {
+        "label": "Try grounding",
+        "body": "Senses, one at a time."
+      },
+      "talkToThera": {
+        "label": "Talk to Thera",
+        "body": "Somewhere calm to talk it through."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "I need grounding",
     "done": "The wave will pass. It always does.",
     "howItWorks": "Panic is a body state, not a thinking problem. These three work on the body directly: cool down, feel your feet on the ground, then slow your breath, in that order."
+  },
+  "newMoments": {
+    "doneNext": "Done, next",
+    "skipStep": "Skip this step",
+    "breatheIn": "Breathe in",
+    "breatheOut": "Breathe out",
+    "privateNote": "Only you can see this unless you choose to share it."
+  },
+  "racing_heart": {
+    "headingPlain": "Your heart is racing.",
+    "headingEmphasis": "Let's slow it down together.",
+    "subtitle": "Four short steps. About two minutes.",
+    "safety": "If you have chest pain or pressure, can't catch your breath, or feel faint, call emergency services now.",
+    "safetyLink": "Get urgent help",
+    "howItWorks": "A racing heart is a common stress response. Breathing out for longer than you breathe in tells your body it is safe, and the heart usually slows within a few minutes.",
+    "step1Label": "Put a hand on your chest",
+    "step1Body": "Feel it beating. You don't need to change it yet, just notice it.",
+    "step2Label": "Breathe out slowly, as if through a straw",
+    "step2Body": "In through your nose for 4. Out through your lips for 6. Follow the circle for a few rounds.",
+    "step3Label": "Drop your shoulders and soften your jaw",
+    "step3Body": "Let your shoulders fall. Unclench your teeth. Open your hands.",
+    "step4Label": "Notice it settling",
+    "step4Body": "Your heart doesn't need to be calm, only a little slower. Keep breathing out long for as long as you need.",
+    "finish": "It's slowing down",
+    "done": "Your body is settling. Well done for staying with it."
+  },
+  "restless": {
+    "headingPlain": "You can't sit still.",
+    "headingEmphasis": "Let's give that energy somewhere to go.",
+    "subtitle": "Move first, then choose one small thing to do.",
+    "howItWorks": "Restlessness is energy with nowhere to go. A little deliberate movement uses some of it up, and naming one next step gives the rest a direction.",
+    "step1Label": "Shake out your hands and arms",
+    "step1Body": "Shake them loosely for about 20 seconds. It's meant to feel a bit silly.",
+    "step2Label": "Push against a wall",
+    "step2Body": "Press both palms into a wall as hard as you can for 10 seconds, then let go. Do it three times.",
+    "step3Label": "Take ten slow steps",
+    "step3Body": "Walk slowly, on purpose. Feel your heel, then your toes, on every step.",
+    "step4Label": "Pick one small thing to do next",
+    "step4Body": "Something you can start in the next five minutes. Keep it small.",
+    "step4Placeholder": "Next, I'll…",
+    "finish": "I'm ready",
+    "done": "Some of that energy has somewhere to go now."
+  },
+  "self_doubt": {
+    "headingPlain": "You're doubting yourself.",
+    "headingEmphasis": "Let's look at the thought more closely.",
+    "subtitle": "Write it down, check it, then answer it kindly.",
+    "howItWorks": "Self-doubt sounds certain, but it is a thought, not a fact. Writing it down puts a little distance between you and it, so you can check it the way you would for someone you care about.",
+    "step1Label": "What is the doubt saying?",
+    "step1Body": "Write it exactly as it sounds in your head.",
+    "step1Placeholder": "I'm not good enough to…",
+    "step2Label": "Is this a fact or a feeling?",
+    "step2Body": "Feeling not good enough is real and it hurts. It is not proof that you aren't. Read your words back as a feeling.",
+    "step3Label": "What would you say to a friend?",
+    "step3Body": "If a friend told you this about themselves, how would you answer them?",
+    "step3Placeholder": "I'd tell them…",
+    "step4Label": "One thing you've done that counts",
+    "step4Body": "Something you've managed, learned or got through, however small.",
+    "step4Placeholder": "I have…",
+    "finish": "That's enough for now",
+    "done": "The doubt is still a thought. You've answered it."
+  },
+  "sensory_overload": {
+    "headingPlain": "Everything is too loud and too bright.",
+    "headingEmphasis": "Let's turn things down.",
+    "subtitle": "Lower what's coming in, then let your body settle.",
+    "howItWorks": "When there's more sound, light or movement than your brain can sort, it treats it as a threat. Reducing what comes in, then breathing slowly, lets your nervous system calm down.",
+    "step1Label": "Turn things down",
+    "step1Body": "Lower the sound, dim the screen or the lights, or put on headphones if you have them.",
+    "step2Label": "Find somewhere quieter",
+    "step2Body": "Another room, a bathroom or outside. If you can't move, face a wall or a plain surface.",
+    "step3Label": "Rest your eyes",
+    "step3Body": "Close them, or look at one still thing. Let everything else blur.",
+    "step4Label": "Slow, quiet breaths",
+    "step4Body": "In for 4, out for 6. Follow the circle until things feel a little less sharp.",
+    "finish": "It feels quieter",
+    "done": "Less coming in. A little more room to breathe."
   }
 }

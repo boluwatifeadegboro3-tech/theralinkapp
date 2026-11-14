@@ -2839,7 +2839,9 @@
       "joyMenu": "Neşe menüsü",
       "leavesOnStream": "Dere üzerindeki yapraklar",
       "oppositeAction": "Ters eylem",
-      "valuesCompass": "Değerler pusulası"
+      "valuesCompass": "Değerler pusulası",
+      "momentRestlessWrite": "Huzursuzluk: sonraki adım",
+      "momentSelfDoubtWrite": "Kendinden şüphe: yazıya döküldü"
     },
     "preview": {
       "moodBetter": "Sonrasında biraz daha iyi hissetti",

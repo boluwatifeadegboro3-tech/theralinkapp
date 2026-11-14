@@ -12,7 +12,11 @@
     "overthinking": "Aşırı düşünme",
     "low": "Düşkün",
     "lonely": "Yalnız",
-    "panicky": "Panik"
+    "panicky": "Panik",
+    "racing_heart": "Kalp çarpıntısı",
+    "restless": "Huzursuzluk",
+    "self_doubt": "Kendinden şüphe",
+    "sensory_overload": "Aşırı uyarılma"
   },
   "grid": {
     "eyebrow": "Şu an",
@@ -43,8 +47,16 @@
       "low": "Nazik bir kontrol ve yardımcı olabilecek küçük bir şey",
       "numb": "Yavaşça yeniden bir şeyler hissetmenin basit yolları",
       "lonely": "Tam olarak bulunduğunuz yerde bu duyguyla yapılacak bir şey",
-      "panicky": "Sinir sisteminizi hızla sakinleştirmenin yolları"
-    }
+      "panicky": "Sinir sisteminizi hızla sakinleştirmenin yolları",
+      "racing-heart": "Uzun ve rahat nefes verişlerle kalbini yavaşlat",
+      "restless": "İçindeki fazla enerjiyi dışarı at, sonra küçük bir adım seç",
+      "self-doubt": "Şüpheni yazıya dök, sonra ona daha şefkatle bak",
+      "sensory-overload": "Etrafı biraz sakinleştir ve duyularını dinlendir"
+    },
+    "tileRacingHeart": "Kalbim çok hızlı çarpıyor",
+    "tileRestless": "Yerimde duramıyorum",
+    "tileSelfDoubt": "Kendimden şüphe ediyorum",
+    "tileSensoryOverload": "Çok fazla ses ya da ışık var"
   },
   "chrome": {
     "label": "Şu an",
@@ -409,6 +421,90 @@
         "label": "Thera ile konuş",
         "body": "Geçerken biriyle kal."
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Daha uzun nefes ver",
+        "body": "4 saniyede al, 6 saniyede ver. Birkaç tur daha."
+      },
+      "coldWater": {
+        "label": "Yüzüne veya bileklerine soğuk su tut",
+        "body": "Serinlemek kalbi yavaşlatmaya yardımcı olur."
+      },
+      "sitDown": {
+        "label": "Otur ve arkana yaslan",
+        "body": "Bırak oturduğun yer ağırlığını taşısın."
+      },
+      "tryGrounding": {
+        "label": "Topraklanmayı dene",
+        "body": "Duyular, teker teker."
+      },
+      "talkToThera": {
+        "label": "Thera ile konuş",
+        "body": "Sakinleşene kadar biriyle kal."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "5 dakikalık tempolu bir yürüyüşe çık",
+        "body": "Merdiven inip çıkmak bile yeterli."
+      },
+      "wallPush": {
+        "label": "Duvara tekrar bastır",
+        "body": "On saniye, üç kez."
+      },
+      "doNextStep": {
+        "label": "Seçtiğin küçük adıma başla",
+        "body": "Sadece ilk bir dakikasını yap."
+      },
+      "tryGrounding": {
+        "label": "Topraklanmayı dene",
+        "body": "Duyular, teker teker."
+      },
+      "talkToThera": {
+        "label": "Thera ile konuş",
+        "body": "Seni neyin huzursuz ettiğini konuş."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Düşünceyi etraflıca sorgula",
+        "body": "Adım adım düşünce kontrolü."
+      },
+      "askSomeone": {
+        "label": "Güvendiğin birine sor",
+        "body": "\"Sence ben hangi konularda iyiyim?\""
+      },
+      "writeWins": {
+        "label": "Yaptığın üç şeyi yaz",
+        "body": "Büyüklüğü fark etmez. Listeyi sakla."
+      },
+      "talkToThera": {
+        "label": "Thera ile konuş",
+        "body": "İçindeki şüpheyi biriyle konuş."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Sessiz bir yerde biraz daha kal",
+        "body": "Geri dönmek için acele etmene gerek yok."
+      },
+      "headphones": {
+        "label": "Kulaklık veya kulak tıkacı tak",
+        "body": "Tamamen sessizlik ya da tekrarlayan sakin bir ses."
+      },
+      "dimLights": {
+        "label": "Işıkları veya ekranı loşlaştır",
+        "body": "Parlaklığı iyice kıs."
+      },
+      "tryGrounding": {
+        "label": "Topraklanmayı dene",
+        "body": "Duyular, teker teker."
+      },
+      "talkToThera": {
+        "label": "Thera ile konuş",
+        "body": "Rahatça konuşabileceğin sakin bir ortam."
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "Topraklanmaya ihtiyacım var",
     "done": "Dalga geçecek. Her zaman geçer.",
     "howItWorks": "Panik bir beden halidir, düşünme sorunu değil — bu üçü doğrudan bedene etki eder: serinle, ayaklarının yere bastığını hisset, sonra nefesini yavaşlat, bu sırayla."
+  },
+  "newMoments": {
+    "doneNext": "Tamam, devam et",
+    "skipStep": "Bu adımı geç",
+    "breatheIn": "Nefes al",
+    "breatheOut": "Nefes ver",
+    "privateNote": "Sen paylaşmayı seçmedikçe bunu yalnızca sen görebilirsin."
+  },
+  "racing_heart": {
+    "headingPlain": "Kalbin hızlı çarpıyor.",
+    "headingEmphasis": "Birlikte yavaşlatalım.",
+    "subtitle": "Dört kısa adım. Yaklaşık iki dakika.",
+    "safety": "Göğsünde ağrı veya baskı varsa, nefes alamıyorsan ya da bayılacak gibi hissediyorsan hemen acil servisi ara.",
+    "safetyLink": "Acil yardım al",
+    "howItWorks": "Hızlı kalp atışı yaygın bir stres tepkisidir. Nefesi aldığından daha uzun sürede vermek bedenine güvende olduğunu söyler ve kalp genelde birkaç dakika içinde yavaşlar.",
+    "step1Label": "Elini göğsüne koy",
+    "step1Body": "Atışını hisset. Şimdilik değiştirmene gerek yok, sadece fark et.",
+    "step2Label": "Pipetten üfler gibi yavaşça nefes ver",
+    "step2Body": "Burnundan 4 saniyede al. Dudaklarından 6 saniyede ver. Çemberi birkaç tur takip et.",
+    "step3Label": "Omuzlarını düşür, çeneni gevşet",
+    "step3Body": "Omuzlarını serbest bırak. Dişlerini sıkmayı bırak. Ellerini aç.",
+    "step4Label": "Sakinleştiğini fark et",
+    "step4Body": "Kalbinin tamamen durulması gerekmez, biraz yavaşlaması yeterli. İhtiyaç duyduğun sürece uzun nefes vermeye devam et.",
+    "finish": "Yavaşlıyor",
+    "done": "Bedenin sakinleşiyor. Yanında kaldığın için tebrikler."
+  },
+  "restless": {
+    "headingPlain": "Yerinde duramıyorsun.",
+    "headingEmphasis": "Bu enerjiyi akıtacak bir yol bulalım.",
+    "subtitle": "Önce hareket et, sonra yapacak küçük bir şey seç.",
+    "howItWorks": "Huzursuzluk, akacak yer bulamayan enerjidir. Bilinçli küçük bir hareket bu enerjiyi biraz tüketir, sıradaki adımı belirlemekse geri kalanına yön verir.",
+    "step1Label": "Ellerini ve kollarını salla",
+    "step1Body": "Yaklaşık 20 saniye rahatça salla. Biraz tuhaf hissettirmesi çok normal.",
+    "step2Label": "Bir duvara bastır",
+    "step2Body": "İki avucunla da duvara var gücünle 10 saniye bastır, sonra bırak. Bunu üç kez tekrarla.",
+    "step3Label": "On yavaş adım at",
+    "step3Body": "Bilinçli olarak yavaş yürü. Her adımda önce topuğunu, sonra parmaklarını hisset.",
+    "step4Label": "Sırada yapacağın küçük bir şey seç",
+    "step4Body": "Önündeki beş dakika içinde başlayabileceğin bir şey olsun. Küçük tut.",
+    "step4Placeholder": "Sırada şunu yapacağım: …",
+    "finish": "Hazırım",
+    "done": "Bu enerjinin bir kısmı artık nereye gideceğini biliyor."
+  },
+  "self_doubt": {
+    "headingPlain": "Kendinden şüphe ediyorsun.",
+    "headingEmphasis": "Bu düşünceye biraz daha yakından bakalım.",
+    "subtitle": "Yazıya dök, incele, sonra ona şefkatle yanıt ver.",
+    "howItWorks": "Kendinden şüphe etmek kesin bir gerçekmiş gibi hissettirir, ama yalnızca bir düşüncedir. Yazmak aranıza biraz mesafe koyar; böylece ona değer verdiğin birine bakar gibi yaklaşabilirsin.",
+    "step1Label": "İçindeki şüphe ne söylüyor?",
+    "step1Body": "Aklından tam olarak geçtiği gibi yaz.",
+    "step1Placeholder": "Şunu yapacak kadar iyi değilim: …",
+    "step2Label": "Bu bir gerçek mi, yoksa his mi?",
+    "step2Body": "Yetersiz hissetmek gerçektir ve can yakar. Ama öyle olduğunun kanıtı değildir. Yazdıklarını bir his olarak yeniden oku.",
+    "step3Label": "Bir arkadaşına ne söylerdin?",
+    "step3Body": "Bir arkadaşın kendisi hakkında bunu söyleseydi ona nasıl yanıt verirdin?",
+    "step3Placeholder": "Ona derdim ki: …",
+    "step4Label": "Başardığın, değerli bir şey",
+    "step4Body": "Ne kadar küçük olursa olsun üstesinden geldiğin, öğrendiğin veya tamamladığın bir şey.",
+    "step4Placeholder": "Şunu başardım: …",
+    "finish": "Şimdilik bu kadar yeter",
+    "done": "O şüphe yalnızca bir düşünceydi. Ona yanıtını verdin."
+  },
+  "sensory_overload": {
+    "headingPlain": "Her şey çok gürültülü ve çok parlak.",
+    "headingEmphasis": "Etrafı biraz sakinleştirelim.",
+    "subtitle": "Dışarıdan gelenleri azalt, sonra bedeninin yatışmasına izin ver.",
+    "howItWorks": "Beynin işleyebileceğinden fazla ses, ışık ya da hareket olduğunda bunu bir tehdit olarak algılar. Girdileri azaltıp yavaş nefes almak sinir sistemini yatıştırır.",
+    "step1Label": "Etrafı sakinleştir",
+    "step1Body": "Sesi kıs, ekranı veya ışıkları loşlaştır, varsa kulaklık tak.",
+    "step2Label": "Daha sessiz bir yer bul",
+    "step2Body": "Başka bir oda, banyo ya da dışarısı. Hareket edemiyorsan duvara veya sade bir yüzeye dön.",
+    "step3Label": "Gözlerini dinlendir",
+    "step3Body": "Gözlerini kapat ya da sabit bir noktaya bak. Bırak geri kalan her şey flu kalsın.",
+    "step4Label": "Yavaş, sessiz nefesler",
+    "step4Body": "4 saniyede al, 6 saniyede ver. Her şey biraz daha yumuşayana kadar çemberi takip et.",
+    "finish": "Daha sakin hissettiriyor",
+    "done": "Daha az uyaran. Nefes almak için biraz daha fazla alan."
   }
 }

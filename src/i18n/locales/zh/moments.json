@@ -12,7 +12,11 @@
     "overthinking": "想太多",
     "low": "低落",
     "lonely": "孤独",
-    "panicky": "惊慌"
+    "panicky": "惊慌",
+    "racing_heart": "心跳加速",
+    "restless": "坐立不安",
+    "self_doubt": "自我怀疑",
+    "sensory_overload": "感官过载"
   },
   "grid": {
     "eyebrow": "此刻",
@@ -43,8 +47,16 @@
       "low": "一次温和的自我关怀，和一件可能有帮助的小事",
       "numb": "慢慢重新感受一些东西的简单方法",
       "lonely": "就在你所在之处，可以陪伴这种感觉的一件事",
-      "panicky": "快速平静神经系统的方法"
-    }
+      "panicky": "快速平静神经系统的方法",
+      "racing-heart": "缓慢深长地呼气，让心跳慢下来",
+      "restless": "释放躁动的能量，然后选一小步接着做",
+      "self-doubt": "把怀疑写下来，再更温柔地看看它",
+      "sensory-overload": "调低周围的刺激，让感官休息一下"
+    },
+    "tileRacingHeart": "我的心跳好快",
+    "tileRestless": "我静不下来",
+    "tileSelfDoubt": "我在怀疑自己",
+    "tileSensoryOverload": "太吵或太刺眼了"
   },
   "chrome": {
     "label": "此刻",
@@ -409,6 +421,90 @@
         "label": "和Thera聊聊",
         "body": "有人陪着你，直到它过去。"
       }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "延长呼气时间",
+        "body": "吸气 4 秒，呼气 6 秒。再多做几轮。"
+      },
+      "coldWater": {
+        "label": "用冷水拍脸或敷手腕",
+        "body": "降温有助于心跳减缓。"
+      },
+      "sitDown": {
+        "label": "坐下并往后靠",
+        "body": "让椅子托住你的身体。"
+      },
+      "tryGrounding": {
+        "label": "试试着陆练习",
+        "body": "一次调动一种感官。"
+      },
+      "talkToThera": {
+        "label": "和 Thera 聊聊",
+        "body": "在心跳平复时，有人陪着你。"
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "快走五分钟",
+        "body": "上下走几趟楼梯也算。"
+      },
+      "wallPush": {
+        "label": "再去推一会儿墙",
+        "body": "推 10 秒，做三次。"
+      },
+      "doNextStep": {
+        "label": "开始你选好的那件小事",
+        "body": "只要做第一分钟就好。"
+      },
+      "tryGrounding": {
+        "label": "试试着陆练习",
+        "body": "一次调动一种感官。"
+      },
+      "talkToThera": {
+        "label": "和 Thera 聊聊",
+        "body": "聊聊是什么让你静不下来。"
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "认真梳理这个念头",
+        "body": "一步步检验思维。"
+      },
+      "askSomeone": {
+        "label": "问问你信任的人",
+        "body": "\"你觉得我擅长什么？\""
+      },
+      "writeWins": {
+        "label": "写下你做到的三件事",
+        "body": "大小都算，把清单留着。"
+      },
+      "talkToThera": {
+        "label": "和 Thera 聊聊",
+        "body": "找个人把心里的怀疑聊开。"
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "在安静的地方多待一会儿",
+        "body": "不用急着回去。"
+      },
+      "headphones": {
+        "label": "戴上耳机或耳塞",
+        "body": "保持安静，或单曲循环一段舒缓的声音。"
+      },
+      "dimLights": {
+        "label": "调暗灯光或屏幕",
+        "body": "把亮度调到最低。"
+      },
+      "tryGrounding": {
+        "label": "试试着陆练习",
+        "body": "一次调动一种感官。"
+      },
+      "talkToThera": {
+        "label": "和 Thera 聊聊",
+        "body": "找个安静的角落好好聊聊。"
+      }
     }
   },
   "anxious": {
@@ -732,5 +828,82 @@
     "needGrounding": "我需要稳定练习",
     "done": "这波情绪会过去，它一直都会过去。",
     "howItWorks": "恐慌是一种身体状态，不是思维问题——这三件事直接作用于身体：先降温，感受脚踩在地上，然后放慢呼吸，按这个顺序。"
+  },
+  "newMoments": {
+    "doneNext": "完成了，下一步",
+    "skipStep": "跳过这步",
+    "breatheIn": "吸气",
+    "breatheOut": "呼气",
+    "privateNote": "只有你能看到这些，除非你选择分享。"
+  },
+  "racing_heart": {
+    "headingPlain": "心跳有点快。",
+    "headingEmphasis": "我们一起来让它慢下来。",
+    "subtitle": "简单的四个小步骤，大约两分钟。",
+    "safety": "如果你感到胸痛、胸闷、呼吸困难或头晕虚脱，请立刻拨打急救电话。",
+    "safetyLink": "获取紧急帮助",
+    "howItWorks": "心跳加速是面对压力时的常见反应。呼气时间长于吸气时间，能告诉身体现在是安全的，心跳通常会在几分钟内慢下来。",
+    "step1Label": "把手放在胸口",
+    "step1Body": "感受它的跳动。现在还不需要去改变它，只要留意就好。",
+    "step2Label": "像通过吸管一样，慢慢呼气",
+    "step2Body": "用鼻子吸气数 4 秒，微抿嘴唇呼气数 6 秒。跟着圆圈做几轮。",
+    "step3Label": "沉下肩膀，放松下巴",
+    "step3Body": "让肩膀自然下沉。咬紧的牙关松开，手心自然张开。",
+    "step4Label": "感受心跳渐渐平稳",
+    "step4Body": "心跳不需要立刻平静，只要慢一点点就好。按你的节奏，继续慢慢呼气。",
+    "finish": "心跳慢下来了",
+    "done": "身体正在平静下来。很棒，你一直陪着自己。"
+  },
+  "restless": {
+    "headingPlain": "感觉静不下来。",
+    "headingEmphasis": "给这股能量找个出口吧。",
+    "subtitle": "先动一动，然后选一件小小的事去做。",
+    "howItWorks": "坐立不安，是身体里多余的能量无处安放。适度活动可以释放一部分，再定下一个小步骤，能让剩下的能量有个去处。",
+    "step1Label": "甩甩双手和手臂",
+    "step1Body": "放松地甩动大约 20 秒。看起来有点滑稽也没关系。",
+    "step2Label": "用力推墙",
+    "step2Body": "双手手掌贴紧墙面，用尽全力推 10 秒，然后放松。重复三次。",
+    "step3Label": "慢慢走十步",
+    "step3Body": "放慢脚步，专注地走。每一步都去感受脚跟落地，再到脚趾。",
+    "step4Label": "选一件接下来要做的小事",
+    "step4Body": "在接下来五分钟里就能开始做的事。越小越好。",
+    "step4Placeholder": "接下来，我要去…",
+    "finish": "我准备好了",
+    "done": "多余的能量现在有了去处。"
+  },
+  "self_doubt": {
+    "headingPlain": "你在怀疑自己。",
+    "headingEmphasis": "我们来仔细看看这个念头。",
+    "subtitle": "写下来，检验它，再温柔地回应它。",
+    "howItWorks": "自我怀疑听起来很笃定，但它只是一个念头，并不是事实。把它写下来，能让你和它拉开一点距离，好让你像对待在乎的人那样去客观看待它。",
+    "step1Label": "内心的怀疑在说什么？",
+    "step1Body": "脑海里怎么想的，就原原本本地写下来。",
+    "step1Placeholder": "我不够好，无法…",
+    "step2Label": "这是事实，还是一种感觉？",
+    "step2Body": "觉得自己不够好的感觉很真实，也很让人难受。但感觉并不等于事实。重新读一遍你写的话，试着把它只看作一种感受。",
+    "step3Label": "如果是朋友，你会怎么对他说？",
+    "step3Body": "如果朋友这样评价自己，你会如何回应他们？",
+    "step3Placeholder": "我会告诉他们…",
+    "step4Label": "一件你做过而且算数的事",
+    "step4Body": "一件你搞定过、学会过或熬过去的事，再小也算。",
+    "step4Placeholder": "我曾经…",
+    "finish": "现在这样就够了",
+    "done": "怀疑依然只是个念头，而你已经回应了它。"
+  },
+  "sensory_overload": {
+    "headingPlain": "周围太吵、太刺眼了。",
+    "headingEmphasis": "我们把刺激调低一点。",
+    "subtitle": "减少外界干扰，让身体慢慢平复。",
+    "howItWorks": "当声音、光线或动静超出大脑负荷时，它会把这当作一种威胁。减少外界刺激，再慢慢呼吸，你的神经系统就会平静下来。",
+    "step1Label": "把外界声音和光线调小",
+    "step1Body": "调低音量，调暗屏幕或灯光，或者戴上耳机。",
+    "step2Label": "找个更安静的地方",
+    "step2Body": "去另一个房间、洗手间或者室外。如果没法走开，就面朝墙壁或平整的物体表面。",
+    "step3Label": "让眼睛休息一下",
+    "step3Body": "闭上眼睛，或者注视一个静止的物体，让其他东西都模糊开。",
+    "step4Label": "安静、缓慢地呼吸",
+    "step4Body": "吸气 4 秒，呼气 6 秒。跟着圆圈呼吸，直到感觉不那么紧绷刺眼。",
+    "finish": "感觉安静多了",
+    "done": "外界干扰变少了，多了一点喘息的空间。"
   }
 }

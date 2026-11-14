@@ -2840,7 +2840,9 @@
       "joyMenu": "喜びメニュー",
       "leavesOnStream": "小川に流れる葉っぱ",
       "oppositeAction": "反対の行動",
-      "valuesCompass": "価値観コンパス"
+      "valuesCompass": "価値観コンパス",
+      "momentRestlessWrite": "そわそわ：次の一歩",
+      "momentSelfDoubtWrite": "自信のなさ：書き出したこと"
     },
     "preview": {
       "moodBetter": "その後少し良く感じた",

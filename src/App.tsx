@@ -61,6 +61,10 @@ const MomentOverthinking = lazyWithRetry(() => import("./pages/moments/Overthink
 const MomentLow = lazyWithRetry(() => import("./pages/moments/Low"));
 const MomentLonely = lazyWithRetry(() => import("./pages/moments/Lonely"));
 const MomentPanicky = lazyWithRetry(() => import("./pages/moments/Panicky"));
+const MomentRacingHeart = lazyWithRetry(() => import("./pages/moments/RacingHeart"));
+const MomentRestless = lazyWithRetry(() => import("./pages/moments/Restless"));
+const MomentSelfDoubt = lazyWithRetry(() => import("./pages/moments/SelfDoubt"));
+const MomentSensoryOverload = lazyWithRetry(() => import("./pages/moments/SensoryOverload"));
 const Tracks = lazyWithRetry(() => import("./pages/Tracks"));
 
 // Lazy load infrequently visited pages
@@ -337,6 +341,10 @@ const router = createBrowserRouter(
         { path: "/moments/low", element: <MomentLow /> },
         { path: "/moments/lonely", element: <MomentLonely /> },
         { path: "/moments/panicky", element: <MomentPanicky /> },
+        { path: "/moments/racing-heart", element: <MomentRacingHeart /> },
+        { path: "/moments/restless", element: <MomentRestless /> },
+        { path: "/moments/self-doubt", element: <MomentSelfDoubt /> },
+        { path: "/moments/sensory-overload", element: <MomentSensoryOverload /> },
         { path: "/support-chat", element: <SupportChat /> },
         { path: "/thera", element: <SupportChat /> },
         { path: "/chat", element: <SupportChat /> },

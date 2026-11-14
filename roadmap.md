@@ -134,3 +134,8 @@
 - [x] Therapist "Saved" page gathering quick notes, session notes and homework
 - [x] Confetti and tour wait until after Find a therapist (find-support signup path)
 - [ ] Verify a brand-new account finishing setup from saved answers (blocked: needs a fresh email or Google account)
+
+## 2026-11-14
+- [x] Four new Moments: heart racing, can't sit still, doubting myself, too much noise or light (all languages)
+- [x] Moment "how do you feel now?" answers save again (database was refusing them)
+- [x] Home: rarely shown pop-ups load later; phone photo banner loads first

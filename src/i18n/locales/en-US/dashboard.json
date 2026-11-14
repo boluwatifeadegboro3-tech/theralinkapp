@@ -2931,7 +2931,9 @@
       "momentAngerVent": "Anger: written down",
       "momentAnxiousWrite": "Anxious: written down",
       "momentCantSleepWrite": "Can't sleep: written down",
-      "momentNumbWrite": "Numb: written down"
+      "momentNumbWrite": "Numb: written down",
+      "momentRestlessWrite": "Restless: next step",
+      "momentSelfDoubtWrite": "Self-doubt: written down"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",
