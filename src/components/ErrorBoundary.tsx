@@ -1,6 +1,7 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
 import { ErrorFallback } from '@/components/ErrorFallback';
 import { logClientError } from '@/lib/logClientError';
+import { recoverStalePage } from '@/lib/recoverStalePage';
 
 interface Props {
   children: ReactNode;
@@ -26,6 +27,10 @@ export class ErrorBoundary extends Component<Props, State> {
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
     logClientError(this.props.boundaryLabel ?? 'page', error);
+    // Mixed old/new release files (seen right after a publish) surface as
+    // "X is not defined" or a syntax error. Fetch fresh files once.
+    const msg = error?.message ?? '';
+    if (/is not defined|Unexpected token/i.test(msg) && recoverStalePage(msg)) return;
     // Most crashes are momentary (a slow load, a page switch). Quietly try
     // once more before showing the error screen.
     if (!this.autoRetried) {
