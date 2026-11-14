@@ -130,6 +130,7 @@
 - [x] Terms before Google/Apple; real email confirmation; deleted-account sign-out
 - [x] Sign-in screen tidy; Google/Apple re-enable after cancel; become-therapist desktop spacing
 - [x] Get help country flags + reorder; organisations third selector
-- [ ] Onboarding before sign-up for new users
-- [ ] Therapist "Saved" page gathering everything a therapist saved
-- [ ] Confetti and tour wait until after Find a therapist (find-support signup path)
+- [x] Onboarding before sign-up for new users (answers kept on the device, setup finishes after sign-up)
+- [x] Therapist "Saved" page gathering quick notes, session notes and homework
+- [x] Confetti and tour wait until after Find a therapist (find-support signup path)
+- [ ] Verify a brand-new account finishing setup from saved answers (blocked: needs a fresh email or Google account)

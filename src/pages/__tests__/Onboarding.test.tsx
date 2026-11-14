@@ -32,7 +32,11 @@ vi.mock("@/config/pageMeta", () => ({
   },
 }));
 
+vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
+
 import Onboarding from "@/pages/Onboarding";
+import confetti from "canvas-confetti";
+import { GUEST_DRAFT_KEY } from "@/lib/guestOnboarding";
 
 describe("Onboarding Page", () => {
   beforeEach(() => {
@@ -116,5 +120,41 @@ describe("Onboarding Page", () => {
 
     const { container } = render(<Onboarding />, { initialEntries: ["/onboarding"] });
     expect(container.querySelector('[data-tl-splash="true"]')).not.toBeNull();
+  });
+
+  it("lets a new visitor answer the questions before having an account, then sends them to sign up", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
+    render(<Onboarding />, { initialEntries: ["/onboarding?next=%2Ffind-support"] });
+
+    expect(screen.getByText("Step 1 of 7")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /already have an account/i })).toHaveAttribute("href", "/auth");
+    fireEvent.change(screen.getByPlaceholderText("e.g. Alex"), { target: { value: "Ada" } });
+    await waitFor(() => expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain("Ada"));
+  });
+
+  it("finishes setup from answers given before sign-up, holding the confetti until home", async () => {
+    const update = vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) });
+    mockSupabaseClient.from.mockImplementation(() => ({
+      update,
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+    }) as never);
+    localStorage.setItem(GUEST_DRAFT_KEY, JSON.stringify({
+      step: 7, firstName: "Ada", hasTherapist: "no", goals: ["track_feelings"], customGoals: [],
+      lifeExperiences: [{ group: "daily_life_and_self", items: ["feel_stuck"] }], focusDetails: {},
+      demoAge: "25_34", demoTherapyType: "", demoRegion: "United Kingdom", eligibility: true,
+      ready: true, redirectAfter: "/find-support", savedAt: Date.now(),
+    }));
+    localStorage.setItem("theralink_role_intent", "client");
+
+    render(<Onboarding />, { initialEntries: ["/onboarding"] });
+
+    await waitFor(() => expect(update).toHaveBeenCalled());
+    expect(update.mock.calls[0][0]).toMatchObject({ nickname: "Ada", onboarding_completed: true, country: "United Kingdom" });
+    expect(localStorage.getItem(GUEST_DRAFT_KEY)).toBeNull();
+    await waitFor(() => expect(sessionStorage.getItem("theralink_welcome_confetti")).toBe("1"));
+    expect(sessionStorage.getItem("theralink_confetti_fired_at")).toBeNull();
+    expect(confetti).not.toHaveBeenCalled();
   });
 });

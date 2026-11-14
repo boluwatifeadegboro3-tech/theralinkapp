@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
-import { BookMarked, ClipboardList, NotebookPen, Search, StickyNote } from 'lucide-react';
+import { ClipboardList, NotebookPen, Search, StickyNote } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -115,17 +115,10 @@ export function TherapistSavedView({
 
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full">
-      <div className="mb-5 flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-pale text-forest">
-          <BookMarked className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <h1 className="text-xl font-semibold text-foreground">{t('therapistSaved.title', 'Saved')}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t('therapistSaved.subtitle', 'Everything you have saved: quick notes, session notes and homework you have sent.')}
-          </p>
-        </div>
-      </div>
+      <h2 className="sr-only">{t('therapistSaved.title', 'Saved')}</h2>
+      <p className="mb-4 text-sm text-muted-foreground">
+        {t('therapistSaved.subtitle', 'Everything you have saved: quick notes, session notes and homework you have sent.')}
+      </p>
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('therapistSaved.filterLabel', 'Show')}>
@@ -168,7 +161,7 @@ export function TherapistSavedView({
       ) : visible.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center">
           <p className="text-sm text-muted-foreground">
-            {items.length === 0
+            {items.length === 0 || !query.trim()
               ? t('therapistSaved.empty', 'Nothing saved yet. Notes and homework you save will appear here.')
               : t('therapistSaved.noResults', 'Nothing matches your search.')}
           </p>

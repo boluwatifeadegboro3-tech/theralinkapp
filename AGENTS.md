@@ -20,3 +20,4 @@
 - Every Right Now screen uses MomentChrome's single cream frame (its background/darkText props are ignored), so all Moments stay visually consistent with the approved design.
 - The sign-in page opens on a photo screen offering Google, Apple or email; the email form only shows after choosing email (or when a link already carries an email), keeping the first screen simple.
 - One active guided track per person is enforced in the database (a trigger pauses the previous track, plus a partial unique index), so every screen that starts or resumes a track gets the rule without its own check.
+- New client visitors answer onboarding before an account exists; answers live only in an expiring on-device draft (`src/lib/guestOnboarding.ts`) that signed-in onboarding adopts once and then deletes, so nothing personal reaches the server before sign-up and terms.
