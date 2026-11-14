@@ -2884,7 +2884,7 @@
   "flagConcernDialog": {
     "eyebrow": "Clinical concern",
     "title": "Flag a concern about {{name}}",
-    "description": "Describe what concerns you. This creates a risk flag reviewed alongside system-detected alerts — it does not notify {{name}} directly.",
+    "description": "Describe what concerns you. This creates a risk flag reviewed alongside system-detected alerts — the client is not notified directly.",
     "noteLabel": "What's concerning you?",
     "notePlaceholder": "e.g. Client described feeling hopeless and withdrew from plans they'd been looking forward to…",
     "cancel": "Cancel",

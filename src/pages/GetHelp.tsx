@@ -14,7 +14,17 @@ import { PAGE_META } from '@/config/pageMeta';
 import { fireMilestone } from '@/lib/milestones';
 import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
-import { countryName } from '@/config/countries';
+import { countryName, ALL_COUNTRIES } from '@/config/countries';
+
+const COUNTRY_ALIASES: Record<string, string> = { uae: 'AE', uk: 'GB', usa: 'US', 'united states of america': 'US', 'south korea': 'KR' };
+function countryFlag(value: string): string {
+  const key = value.trim().toLowerCase();
+  const code = /^[a-z]{2}$/.test(key)
+    ? key.toUpperCase()
+    : COUNTRY_ALIASES[key] ?? ALL_COUNTRIES.find((c) => c.name.toLowerCase() === key)?.code;
+  if (!code) return '🌍';
+  return String.fromCodePoint(...code.split('').map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+}
 
 interface Resource {
   id: string;
@@ -235,6 +245,54 @@ export default function GetHelp() {
             </Card>
           )}
 
+          {/* Other Countries */}
+          {otherResources.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-3">
+                {t('help:resources.byCountry', 'Resources by Country')}
+              </h3>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {Object.entries(
+                  otherResources.reduce((acc, r) => {
+                    const country = r.country || 'Other';
+                    if (!acc[country]) acc[country] = [];
+                    acc[country].push(r);
+                    return acc;
+                  }, {} as Record<string, Resource[]>)
+                ).map(([country, countryResources]) => (
+                  <details key={country} className="group rounded-2xl border border-border bg-card open:shadow-sm">
+                    <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl">
+                      <span className="text-2xl leading-none" aria-hidden="true">{countryFlag(country)}</span>
+                      <span className="flex-1 text-sm font-semibold text-foreground">{country}</span>
+                      <span className="text-xs text-muted-foreground">{countryResources.length}</span>
+                    </summary>
+                    <div className="space-y-2 px-4 pb-4">
+                      {countryResources.map((resource) => (
+                        <div key={resource.id} className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-medium text-foreground">{resource.title}</span>
+                          {resource.phone && (
+                            <Badge variant="outline">{resource.phone}</Badge>
+                          )}
+                          {resource.url && (
+                            <a
+                              href={resource.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${resource.title} website (opens in new tab)`}
+                            >
+                              <Button variant="ghost" size="sm" className="h-6 px-2" aria-hidden="true" tabIndex={-1}>
+                                <ExternalLink className="h-3 w-3" />
+                              </Button>
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
           {/* Global Resources */}
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
@@ -276,52 +334,6 @@ export default function GetHelp() {
             )}
           </div>
 
-          {/* Other Countries */}
-          {otherResources.length > 0 && (
-            <div>
-              <h3 className="text-sm font-semibold text-foreground mb-3">
-                {t('help:resources.byCountry', 'Resources by Country')}
-              </h3>
-              <div className="space-y-3">
-                {Object.entries(
-                  otherResources.reduce((acc, r) => {
-                    const country = r.country || 'Other';
-                    if (!acc[country]) acc[country] = [];
-                    acc[country].push(r);
-                    return acc;
-                  }, {} as Record<string, Resource[]>)
-                ).map(([country, countryResources]) => (
-                  <Card key={country}>
-                    <CardHeader className="pb-2">
-                      <CardTitle className="text-base">{country}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      {countryResources.map((resource) => (
-                        <div key={resource.id} className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-medium text-foreground">{resource.title}</span>
-                          {resource.phone && (
-                            <Badge variant="outline">{resource.phone}</Badge>
-                          )}
-                          {resource.url && (
-                            <a
-                              href={resource.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Open ${resource.title} website (opens in new tab)`}
-                            >
-                              <Button variant="ghost" size="sm" className="h-6 px-2" aria-hidden="true" tabIndex={-1}>
-                                <ExternalLink className="h-3 w-3" />
-                              </Button>
-                            </a>
-                          )}
-                        </div>
-                      ))}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          )}
           </section>
 
           {/* Grounding Tips — a do-this-now action, so it stays with the

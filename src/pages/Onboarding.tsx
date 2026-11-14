@@ -347,6 +347,9 @@ export default function Onboarding() {
 
 
 
+      // Load the next screen during the confetti so there's no blank pause.
+      void import('@/pages/Dashboard').catch(() => {});
+      void import('@/pages/FindSupport').catch(() => {});
       completionTimerRef.current = setTimeout(() => {
         const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
         if (postRedirect && postRedirect.startsWith('/') && !postRedirect.startsWith('//')) {

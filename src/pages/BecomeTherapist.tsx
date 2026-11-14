@@ -114,17 +114,17 @@ export default function BecomeTherapist() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-12 max-w-5xl">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16 max-w-7xl">
         <>
             {/* ─── Hero: text + a real photo, so the page doesn't open on an
                 all-text block before anything visual appears ─── */}
-            <div className="flex flex-wrap items-center gap-10 mb-16">
-            <div className="flex-1 min-w-[320px] text-center lg:text-left space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] items-center gap-10 lg:gap-16 mb-20">
+            <div className="min-w-0 text-center lg:text-left space-y-6">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
                 <Award className="h-4 w-4" />
                 {t('becomeTherapistPage.heroBadge')}
               </div>
-              <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">
+              <h1 className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-foreground leading-[1.05] tracking-tight">
                 {t('becomeTherapistPage.heroTitle')}
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
@@ -133,7 +133,7 @@ export default function BecomeTherapist() {
 
               {/* Application Status or CTA */}
               {status === 'error' ? (
-                <div className="max-w-md mx-auto">
+                <div className="max-w-md mx-auto lg:mx-0">
                   <Card className="border-destructive/30 bg-destructive/5">
                     <CardContent className="pt-6 text-center space-y-4">
                       <p className="text-sm text-muted-foreground">{t('becomeTherapistPage.statusCheckFailed')}</p>
@@ -142,7 +142,7 @@ export default function BecomeTherapist() {
                   </Card>
                 </div>
               ) : status !== 'none' ? (
-                <div className="max-w-md mx-auto">
+                <div className="max-w-md mx-auto lg:mx-0">
                   {status === 'pending' && (
                     <Card className="border-border bg-muted/30">
                       <CardContent className="pt-6 text-center space-y-3">
@@ -254,22 +254,22 @@ export default function BecomeTherapist() {
                   )}
                 </div>
               ) : (
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                   <Button size="lg" onClick={handleStartApplication} className="text-base px-8 py-6">
                     {t('becomeTherapistPage.startApplication')}
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                  <p className="text-sm text-muted-foreground">Free to apply · No commitment</p>
+                  <p className="text-sm text-muted-foreground whitespace-nowrap">Free to apply · No commitment</p>
                 </div>
               )}
             </div>
-            <div className="flex-1 min-w-[280px]">
+            <div className="min-w-0">
               <img
                 src={therapistWorkspacePhoto}
                 alt=""
                 width={900}
                 height={600}
-                className="w-full h-[300px] object-cover rounded-3xl"
+                className="w-full h-[300px] lg:h-[440px] object-cover rounded-3xl shadow-lg"
               />
             </div>
             </div>

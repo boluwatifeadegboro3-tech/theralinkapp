@@ -1,3 +1,4 @@
+import { ConnectWithCodeCard } from '@/components/findSupport/ConnectWithCodeCard';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
@@ -264,6 +266,7 @@ export default function FindSupport() {
     };
   }, [t, toast]);
 
+  const { user } = useAuth();
   const openRequest = (t: DiscoverableTherapist) => {
     setActive(t);
     setRequestOpen(true);
@@ -321,6 +324,7 @@ export default function FindSupport() {
           <p className="text-[15px] leading-relaxed max-w-2xl" style={{ color: INK_SOFT }}>
             {t('findSupportPage.heroBody')}
           </p>
+          {user && <div className="mt-6 max-w-xl"><ConnectWithCodeCard /></div>}
         </section>
 
         {/* 2. Therapists on Theralink */}

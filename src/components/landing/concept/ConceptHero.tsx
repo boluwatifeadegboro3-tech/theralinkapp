@@ -45,7 +45,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
           {/* Audience selector — same two tabs as before */}
           <motion.div
             {...rise(0)}
-            className="mb-8 grid h-14 w-full max-w-[560px] grid-cols-2 gap-1 rounded-full border bg-card p-1 md:h-16"
+            className="mb-8 grid h-14 w-full max-w-[620px] grid-cols-3 gap-1 rounded-full border bg-card p-1 md:h-16"
             style={{ borderColor: 'hsl(var(--sage))' }}
             role="tablist"
             aria-label={t('editorialHero.audienceAriaLabel')}
@@ -63,6 +63,14 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
               </button>
             ))}
+            <Link
+              to="/organisations"
+              role="tab"
+              aria-selected={false}
+              className="flex h-full items-center justify-center rounded-full px-2 text-center text-[14px] font-medium leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
+            >
+              {t('editorialHero.audienceOrganisation', 'For organisations')}
+            </Link>
           </motion.div>
 
           <motion.div key={audience} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
@@ -94,7 +102,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
               <Link
-                to={isClient ? '/therapists' : '/auth?mode=signin'}
+                to={isClient ? '/auth?mode=signup&redirect=%2Ffind-support' : '/auth?mode=signin'}
                 className="inline-flex h-[52px] items-center rounded-xl border bg-card/70 px-6 text-[15px] font-medium backdrop-blur transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink)' }}
               >

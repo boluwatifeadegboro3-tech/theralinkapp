@@ -34,7 +34,7 @@ export function ClientSidebar() {
   ];
 
   const more: Item[] = [
-    { to: '/find-support', icon: Heart, label: t('nav.professionalSupport', 'Professional support'), tourId: 'nav-find-support' },
+    { to: '/find-support', icon: Heart, label: t('nav.findTherapist', 'Find a therapist'), tourId: 'nav-find-support' },
     { to: '/journal/new', icon: NotebookPen, label: t('nav.journal', 'Journal'), tourId: 'nav-journal' },
     { to: '/profile/focus-areas', icon: Compass, label: t('nav.focusAreas', 'Focus areas') },
     { to: '/settings', icon: Settings, label: t('nav.settings', 'Settings'), tourId: 'nav-settings' },
@@ -66,7 +66,7 @@ export function ClientSidebar() {
 
       <div>
         <p className="px-3 mb-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-sidebar-foreground/50">
-          {t('nav.more', 'More')}
+          {t('nav.explore', 'Explore')}
         </p>
         <nav className="flex flex-col gap-0.5">
           {more.map(({ to, icon: Icon, label, tourId }) => (

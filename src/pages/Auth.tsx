@@ -359,7 +359,13 @@ export default function Auth() {
           if (redirectParam) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
-          toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to Theralink.' }) });
+          if (!(data as { session?: unknown } | undefined)?.session) {
+            // Real address required: the account only opens after the link
+            // in the confirmation email is clicked.
+            setConfirmEmailSentTo(email.trim());
+          } else {
+            toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to Theralink.' }) });
+          }
         }
       } else {
         setCheckingMfa(true);
@@ -396,6 +402,29 @@ export default function Auth() {
   };
 
   const [oauthLoading, setOauthLoading] = useState<null | 'google' | 'apple'>(null);
+  const [confirmEmailSentTo, setConfirmEmailSentTo] = useState<string | null>(null);
+  // If the person cancels the Google/Apple window or presses back, the page
+  // comes back into view with no session — re-enable the buttons.
+  useEffect(() => {
+    if (!oauthLoading) return;
+    const reset = () => { if (document.visibilityState === 'visible') setOauthLoading(null); };
+    const t = window.setTimeout(() => {
+      window.addEventListener('focus', reset);
+      window.addEventListener('pageshow', reset);
+      document.addEventListener('visibilitychange', reset);
+    }, 800);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('focus', reset);
+      window.removeEventListener('pageshow', reset);
+      document.removeEventListener('visibilitychange', reset);
+    };
+  }, [oauthLoading]);
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) setOauthLoading(null); };
+    window.addEventListener('pageshow', onShow);
+    return () => window.removeEventListener('pageshow', onShow);
+  }, []);
   const requireTermsForSignup = () => {
     if (mode === 'signup' && !agreedToTerms) {
       setErrors((prev) => ({ ...prev, terms: t('authPage.mustAgreeToTerms') }));
@@ -406,7 +435,13 @@ export default function Auth() {
   };
 
   const handleOAuth = async (provider: 'google' | 'apple') => {
-    if (!requireTermsForSignup()) return;
+    // Google/Apple can create a brand-new account, so terms are required in
+    // both modes before the provider window opens.
+    if (!agreedToTerms) {
+      setErrors((prev) => ({ ...prev, terms: t('authPage.mustAgreeToTerms') }));
+      toast({ title: t('authPage.mustAgreeToTerms'), variant: 'destructive' });
+      return;
+    }
     setOauthLoading(provider);
     const dest = safeAuthDestination(searchParams.get('redirect'));
     if (dest) sessionStorage.setItem('theralink_oauth_redirect', dest);
@@ -534,9 +569,23 @@ export default function Auth() {
             <TheralinkLogo size="xl" />
             <h1 className="font-display text-[52px] leading-none tracking-tight text-forest">Theralink</h1>
           </Link>
-          <div className="mt-auto w-full space-y-4 pt-10">
-            {mode === 'signup' && (
-              <div className="rounded-2xl bg-background/85 p-3.5 text-left backdrop-blur-sm">
+          <div className="mt-auto w-full space-y-4 rounded-[28px] bg-background/70 p-4 pt-10 shadow-[0_20px_60px_-30px_hsl(var(--foreground)/0.6)] backdrop-blur-md sm:p-5 sm:pt-5 mt-10">
+            <div className="grid grid-cols-2 gap-1 rounded-full bg-muted/80 p-1" role="tablist" aria-label="Sign in or create an account">
+              {(['login', 'signup'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === m}
+                  onClick={() => { if (mode !== m) handleModeChange(m); }}
+                  className={`rounded-full py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === m ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                >
+                  {m === 'login' ? t('login.submit', 'Log in') : t('login.signupLink', 'Sign up')}
+                </button>
+              ))}
+            </div>
+            {(
+              <div className="rounded-2xl bg-card/90 p-3.5 text-left">
                 <div className="flex items-start gap-2.5">
                   <Checkbox
                     id="agree-to-terms-welcome"
@@ -586,31 +635,24 @@ export default function Auth() {
               {t('authPage.continueWithApple', { defaultValue: 'Continue with Apple' })}
             </button>
 
-            <div className="flex items-center gap-4 pt-1 text-sm text-forest-foreground/80">
-              <span className="h-px flex-1 bg-forest-foreground/35" />
+            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="h-px flex-1 bg-border" />
               {t('authPage.or', 'or')}
-              <span className="h-px flex-1 bg-forest-foreground/35" />
+              <span className="h-px flex-1 bg-border" />
             </div>
 
             <button
               type="button"
               onClick={() => { if (requireTermsForSignup()) setShowEmail(true); }}
-              className="w-full rounded-full py-2 text-[16px] font-medium text-forest-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground"
+              className="flex h-14 w-full items-center justify-center gap-3 rounded-full border border-border bg-card/90 px-5 text-[16px] font-medium text-foreground transition-transform duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
+              <Mail className="h-5 w-5" aria-hidden="true" />
               {mode === 'signup'
                 ? t('authPage.signUpWithEmail', 'Sign up with email')
                 : t('authPage.signInWithEmail', 'Sign in with email')}
             </button>
 
-            <button
-              type="button"
-              onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
-              className="w-full text-sm text-forest-foreground/80 hover:text-forest-foreground hover:underline"
-            >
-              {mode === 'signup'
-                ? t('signup.hasAccount') + ' ' + t('signup.loginLink')
-                : t('login.noAccount') + ' ' + t('login.signupLink')}
-            </button>
+
 
           </div>
 
@@ -618,6 +660,26 @@ export default function Auth() {
             {t('authPage.mentalHealthMatters', 'Your mental health matters here.')}
           </p>
         </main>
+      </div>
+    );
+  }
+
+  if (confirmEmailSentTo) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-6">
+        <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-sm space-y-4">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+            <Mail className="h-6 w-6 text-primary" aria-hidden="true" />
+          </div>
+          <h1 className="font-display text-3xl text-foreground">Check your inbox</h1>
+          <p className="text-sm text-muted-foreground">
+            We sent a link to <strong className="text-foreground">{confirmEmailSentTo}</strong>. Open it to finish creating your account.
+          </p>
+          <p className="text-xs text-muted-foreground">Can't see it? Check your spam folder, or go back and check the address.</p>
+          <Button variant="outline" className="rounded-full" onClick={() => { setConfirmEmailSentTo(null); handleModeChange('login'); }}>
+            Back to log in
+          </Button>
+        </div>
       </div>
     );
   }
