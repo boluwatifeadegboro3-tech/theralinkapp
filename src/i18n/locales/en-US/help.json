@@ -39,7 +39,8 @@
     "fiveSenses": "5-4-3-2-1 Technique",
     "fiveSensesDesc": "Notice 5 things you see, 4 you hear, 3 you feel, 2 you smell, 1 you taste",
     "coldWater": "Cold Water",
-    "coldWaterDesc": "Splash cold water on your face or hold ice"
+    "coldWaterDesc": "Splash cold water on your face or hold ice",
+    "resetCta": "Try a 60-second reset"
   },
   "resources": {
     "title": "Helpful Resources",

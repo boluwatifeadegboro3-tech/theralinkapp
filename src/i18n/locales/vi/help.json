@@ -39,7 +39,8 @@
     "fiveSenses": "Kỹ thuật 5-4-3-2-1",
     "fiveSensesDesc": "Nhận biết 5 thứ bạn nhìn thấy, 4 thứ bạn nghe thấy, 3 thứ bạn cảm nhận, 2 thứ bạn ngửi thấy, 1 thứ bạn nếm thấy",
     "coldWater": "Nước lạnh",
-    "coldWaterDesc": "Rửa mặt bằng nước lạnh hoặc cầm đá lạnh"
+    "coldWaterDesc": "Rửa mặt bằng nước lạnh hoặc cầm đá lạnh",
+    "resetCta": "Thử nghỉ lấy lại cân bằng 60 giây"
   },
   "resources": {
     "title": "Tài nguyên hữu ích",

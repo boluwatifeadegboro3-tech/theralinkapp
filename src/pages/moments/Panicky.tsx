@@ -6,6 +6,7 @@ import { Droplets, Footprints, Wind } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
+import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
@@ -83,6 +84,7 @@ export default function Panicky() {
             “{t('panicky.quote')}”
           </p>
           <MomentHowTo>{t('panicky.howItWorks')}</MomentHowTo>
+          <MomentStepCounter step={Math.min(stage + 1, ANCHORS.length)} total={ANCHORS.length} color={SOFT} trackColor="hsl(var(--forest) / 0.12)" fillColor="hsl(var(--forest) / 0.6)" />
 
           <div className="flex flex-col gap-2.5">
             {ANCHORS.map((a, i) => {

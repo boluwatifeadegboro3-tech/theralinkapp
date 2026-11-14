@@ -485,7 +485,6 @@
       "findTherapist": "Znajdź terapeutę",
       "needUrgentHelp": "Potrzebujesz pilnej pomocy?",
       "manageTodaysFocus": "Zarządzaj dzisiejszym skupieniem",
-
       "manageFocusAreas": "Zarządzaj obszarami skupienia",
       "talkThroughSomething": "Omów coś konkretnego",
       "setLongerGoal": "Ustaw cel długoterminowy",
@@ -2030,7 +2029,6 @@
     "removeLabel": "Usuń {{label}}",
     "addPlaceholder": "Dodaj coś własnymi słowami",
     "addAriaLabel": "Dodaj",
-
     "browseAllFocusAreas": "Przeglądaj wszystkie obszary skupienia",
     "update": "Zaktualizuj",
     "saveErrorTitle": "Nie udało się zapisać",
@@ -3555,5 +3553,8 @@
     "tracks": "Ścieżki z przewodnikiem",
     "pickUp": "Wróć tam, gdzie skończyłeś",
     "resumeBtn": "Wznów"
+  },
+  "rail": {
+    "quoteSteady": "Małe, stałe kroki się liczą. Wracaj, kiedy tylko potrzebujesz."
   }
 }

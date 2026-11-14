@@ -146,29 +146,6 @@ export default function GetHelp() {
             </CardContent>
           </Card>
 
-          {/* Grounding Tips — a do-this-now action, so it stays with the
-              Emergency card rather than interrupting the find-support flow below. */}
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="text-lg">{t('help:grounding.title')}</CardTitle>
-              <CardDescription>
-                {t('help:grounding.subtitle')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                {groundingTips.map((tip, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-sm font-medium text-primary shrink-0">
-                      {i + 1}
-                    </span>
-                    <span className="text-foreground">{tip}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-
           {/* Find support where you are — one section, one country selection,
               shared by the curated panel and the resource lists below it. */}
           <section aria-labelledby="find-support-heading" className="mb-8 space-y-5">
@@ -346,6 +323,33 @@ export default function GetHelp() {
             </div>
           )}
           </section>
+
+          {/* Grounding Tips — a do-this-now action, so it stays with the
+              Emergency card rather than interrupting the find-support flow below. */}
+          <Card className="mb-8 rounded-3xl border-border/60 bg-sage-pale/40 shadow-none">
+            <CardHeader>
+              <CardTitle className="text-lg">{t('help:grounding.title')}</CardTitle>
+              <CardDescription>
+                {t('help:grounding.subtitle')}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {groundingTips.map((tip, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-sm font-medium text-primary shrink-0">
+                      {i + 1}
+                    </span>
+                    <span className="text-foreground">{tip}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button variant="soft" className="mt-5 rounded-full" asChild>
+                <Link to="/reset">{t('help:grounding.resetCta', 'Try a 60-second reset')}</Link>
+              </Button>
+            </CardContent>
+          </Card>
+
         </div>
       </main>
     </div>

@@ -23,7 +23,27 @@ import { THERAPIST_AGREEMENT_VERSION } from '@/lib/legalVersion';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import therapistOnboardingPhoto from '@/assets/therapist-workspace-hero.webp';
+import stepCredentialsPhoto from '@/assets/therapist-step-credentials.jpg';
+import stepPracticePhoto from '@/assets/therapist-step-practice.jpg';
+import stepOnlinePhoto from '@/assets/therapist-step-online.jpg';
+import stepSessionPhoto from '@/assets/landing-session-portrait.webp';
+import stepForestPhoto from '@/assets/landing-forest.webp';
+import stepValleyPhoto from '@/assets/home-valley.webp';
+import stepRiverPhoto from '@/assets/auth-misty-river.webp';
+import stepHeroForestPhoto from '@/assets/landing-hero-forest.webp';
+
+/** One calm photo per application step, so each step feels distinct. */
+const STEP_PHOTOS = [
+  stepPracticePhoto,
+  stepCredentialsPhoto,
+  stepOnlinePhoto,
+  stepSessionPhoto,
+  stepForestPhoto,
+  stepValleyPhoto,
+  stepRiverPhoto,
+  stepHeroForestPhoto,
+  stepPracticePhoto,
+];
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 import { CURRENCY_CODES, detectDefaultCurrency } from '@/lib/currencyUtils';
 import {
@@ -716,8 +736,23 @@ export default function TherapistOnboarding() {
           Apply-to-be-a-Therapist page so the two connected flows share one
           visual thread. Mobile keeps today's single-column card wizard
           untouched. */}
-      <div className="hidden lg:block w-[460px] shrink-0">
-        <img src={therapistOnboardingPhoto} alt="" className="h-full w-full object-cover" />
+      <div className="relative hidden lg:block w-[460px] shrink-0 overflow-hidden lg:sticky lg:top-0 lg:h-screen">
+        <AnimatePresence mode="sync">
+          <motion.img
+            key={`photo-${step}`}
+            src={STEP_PHOTOS[step - 1] ?? stepPracticePhoto}
+            alt=""
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/70 to-transparent p-8">
+          <p className="text-xs uppercase tracking-[0.14em] text-background/80">{tr('onboarding.milestoneLabel', { step })}</p>
+          <p className="mt-1 font-display text-2xl text-background">{MILESTONES[step - 1]?.label}</p>
+        </div>
       </div>
       <div className="flex-1 py-8 px-5 lg:flex lg:items-center lg:justify-center">
       <div className="max-w-xl mx-auto w-full">
@@ -752,7 +787,22 @@ export default function TherapistOnboarding() {
         </div>
 
         {/* Card */}
-        <div className="rounded-3xl bg-card border border-card-border p-6 md:p-7">
+        <div className="overflow-hidden rounded-3xl bg-card border border-card-border">
+        <div className="relative h-28 overflow-hidden lg:hidden" aria-hidden>
+          <AnimatePresence mode="sync">
+            <motion.img
+              key={`m-photo-${step}`}
+              src={STEP_PHOTOS[step - 1] ?? stepPracticePhoto}
+              alt=""
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </AnimatePresence>
+        </div>
+        <div className="p-6 md:p-7">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <MilestoneIcon className="h-5 w-5 text-primary" />
@@ -1372,6 +1422,7 @@ export default function TherapistOnboarding() {
               </Button>
             )}
           </div>
+        </div>
         </div>
       </div>
       </div>

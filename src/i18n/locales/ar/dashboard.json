@@ -485,7 +485,6 @@
       "findTherapist": "إيجاد معالج",
       "needUrgentHelp": "بحاجة إلى مساعدة عاجلة؟",
       "manageTodaysFocus": "إدارة تركيز اليوم",
-
       "manageFocusAreas": "إدارة مجالات التركيز",
       "talkThroughSomething": "تحدث عن أمر محدد",
       "setLongerGoal": "حدد هدفًا طويل المدى",
@@ -2020,7 +2019,6 @@
     "removeLabel": "إزالة {{label}}",
     "addPlaceholder": "أضف شيئاً بكلماتك الخاصة",
     "addAriaLabel": "إضافة",
-
     "browseAllFocusAreas": "تصفح كل مجالات التركيز",
     "update": "تحديث",
     "saveErrorTitle": "تعذّر الحفظ",
@@ -3543,5 +3541,8 @@
     "tracks": "المسارات الموجّهة",
     "pickUp": "تابع من حيث توقفت",
     "resumeBtn": "استئناف"
+  },
+  "rail": {
+    "quoteSteady": "الخطوات الصغيرة الثابتة مهمة. عد متى احتجت."
   }
 }

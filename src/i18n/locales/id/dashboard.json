@@ -759,7 +759,6 @@
       "findTherapist": "Temukan terapis",
       "needUrgentHelp": "Butuh bantuan segera?",
       "manageTodaysFocus": "Kelola Fokus Hari Ini",
-
       "manageFocusAreas": "Kelola area fokus",
       "talkThroughSomething": "Bicarakan hal tertentu",
       "setLongerGoal": "Tetapkan tujuan jangka panjang",
@@ -2018,7 +2017,6 @@
     "removeLabel": "Hapus {{label}}",
     "addPlaceholder": "Tambahkan sesuatu dengan kata-kata Anda sendiri",
     "addAriaLabel": "Tambah",
-
     "browseAllFocusAreas": "Jelajahi semua area fokus",
     "update": "Perbarui",
     "saveErrorTitle": "Tidak dapat menyimpan",
@@ -3539,5 +3537,8 @@
     "tracks": "Jalur terpandu",
     "pickUp": "Lanjutkan dari terakhir kali",
     "resumeBtn": "Lanjutkan"
+  },
+  "rail": {
+    "quoteSteady": "Langkah kecil yang konsisten itu berarti. Kembalilah kapan pun Anda perlu."
   }
 }

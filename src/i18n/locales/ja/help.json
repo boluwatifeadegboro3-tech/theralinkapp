@@ -39,7 +39,8 @@
     "fiveSenses": "5-4-3-2-1テクニック",
     "fiveSensesDesc": "見えているものを5つ、聞こえているものを4つ、感じているものを3つ、匂いを2つ、味を1つ意識する",
     "coldWater": "冷水",
-    "coldWaterDesc": "顔に冷水をかけたり、氷を保持したりする"
+    "coldWaterDesc": "顔に冷水をかけたり、氷を保持したりする",
+    "resetCta": "60秒のリセットを試す"
   },
   "resources": {
     "title": "役立つリソース",

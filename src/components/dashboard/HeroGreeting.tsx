@@ -88,9 +88,7 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
             {greetingFor(t)}{nickname ? <>, <span className="text-forest">{nickname}</span></> : null}
           </h1>
 
-          <p className="mt-3 text-[17px] text-muted-foreground">
-            {sub ?? t('heroGreeting.conceptSubline', 'A calmer mind is a kinder tomorrow.')}
-          </p>
+          {sub && <p className="mt-3 text-[17px] text-muted-foreground">{sub}</p>}
         </div>
 
       </div>

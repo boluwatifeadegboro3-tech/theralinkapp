@@ -485,7 +485,6 @@
       "findTherapist": "Vind een therapeut",
       "needUrgentHelp": "Dringend hulp nodig?",
       "manageTodaysFocus": "Dagelijkse focus beheren",
-
       "manageFocusAreas": "Focusgebieden beheren",
       "talkThroughSomething": "Praat over iets specifieks",
       "setLongerGoal": "Stel een langetermijndoel in",
@@ -2020,7 +2019,6 @@
     "removeLabel": "{{label}} verwijderen",
     "addPlaceholder": "Voeg iets toe in je eigen woorden",
     "addAriaLabel": "Toevoegen",
-
     "browseAllFocusAreas": "Alle focusgebieden bekijken",
     "update": "Bijwerken",
     "saveErrorTitle": "Kon niet worden opgeslagen",
@@ -3543,5 +3541,8 @@
     "tracks": "Begeleide trajecten",
     "pickUp": "Ga verder waar je gebleven was",
     "resumeBtn": "Hervatten"
+  },
+  "rail": {
+    "quoteSteady": "Kleine, vaste stappen tellen. Kom terug wanneer je het nodig hebt."
   }
 }

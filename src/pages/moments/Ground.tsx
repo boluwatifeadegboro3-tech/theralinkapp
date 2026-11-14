@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
+import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { saveToolEntry } from '@/lib/toolEntry';
@@ -79,6 +80,7 @@ export default function Ground() {
       <AnimatePresence mode="wait">
       {!done ? (
         <SoftTransition key="active" intent="crisis" className="space-y-2.5 mt-3">
+          <MomentStepCounter step={Math.min(active + 1, SENSES.length)} total={SENSES.length} color="#6b3a2a" trackColor="rgba(168,90,62,0.15)" fillColor="rgba(168,90,62,0.7)" />
           {SENSES.map((s, i) => {
             const isActive = i === active;
             const isComplete = i < active;

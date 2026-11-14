@@ -1,3 +1,4 @@
+import { sectionPhoto } from './sectionPhotos';
 import { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
@@ -125,30 +126,28 @@ function SavedExercisesSection({
 }
 
 // ─── Tool card ───────────────────────────────────────────────────────────────
-function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
+function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void; photo: string }) {
   return (
     <button
       onClick={onClick}
-      className="w-full text-left bg-card border border-border/50 rounded-2xl px-5 py-4 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
+      className="group w-full overflow-hidden rounded-2xl border border-border/50 bg-card text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div className="flex items-center gap-4">
-        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10" aria-hidden>
-          <span className="absolute inset-0 rounded-full bg-primary/20 animate-[toolkit-breathe_4s_ease-in-out_infinite] motion-reduce:animate-none" />
-          <span className="h-4 w-4 rounded-full bg-primary/70" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <span className="inline-block rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-secondary-foreground">
-            Exercise
-          </span>
-          <p className="mt-1.5 text-sm font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
-            {tool.title}
-          </p>
-          <p className="text-xs text-muted-foreground mt-1 leading-snug line-clamp-2">{tool.description}</p>
-          <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-            <Clock className="h-3 w-3" /> {tool.time}
-          </span>
+      <div className="flex items-stretch">
+        <div className="relative w-24 shrink-0 overflow-hidden sm:w-28" aria-hidden>
+          <img src={photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
         </div>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
+        <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
+              {tool.title}
+            </p>
+            <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted-foreground">{tool.description}</p>
+            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] text-secondary-foreground">
+              <Clock className="h-3 w-3" aria-hidden /> {tool.time}
+            </span>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
+        </div>
       </div>
     </button>
   );
@@ -347,6 +346,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
             <ToolCard
               key={tool.id}
               tool={tool}
+              photo={sectionPhoto(activeSection.id)}
               onClick={() => setActiveToolId(tool.id)}
             />
           ))}
@@ -378,31 +378,23 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
         onUnbookmark={(toolId) => setToolBookmarked(toolId, false)}
       />
 
-      {/* Section pills */}
-      <div className="space-y-3">
+      {/* Category photo cards */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {SECTIONS.map((section) => (
           <button
             key={section.id}
             onClick={() => setActiveSectionId(section.id)}
-            className="w-full text-left bg-card border border-border/50 rounded-2xl px-5 py-4 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
+            className="group relative h-36 overflow-hidden rounded-2xl text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="text-xl leading-none">{section.emoji}</span>
-                <div>
-                  <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {section.label}
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{section.subtitle}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Badge variant="secondary" className="h-5 px-1.5 text-xs">
-                  {section.tools.length}
-                </Badge>
-                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-              </div>
-            </div>
+            <img src={sectionPhoto(section.id)} alt="" loading="lazy" decoding="async" aria-hidden className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+            <span className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/35 to-transparent" aria-hidden />
+            <span className="absolute right-3 top-3 rounded-full bg-background/90 px-2 py-0.5 text-[11px] font-medium text-foreground">
+              {section.tools.length}
+            </span>
+            <span className="absolute inset-x-0 bottom-0 p-4">
+              <span className="block text-base font-semibold leading-tight text-background">{section.label}</span>
+              <span className="mt-1 block line-clamp-2 text-xs leading-snug text-background/85">{section.subtitle}</span>
+            </span>
           </button>
         ))}
       </div>

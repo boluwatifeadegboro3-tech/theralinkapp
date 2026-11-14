@@ -39,7 +39,8 @@
     "coldWaterDesc": "Aspergez votre visage d'eau froide ou tenez de la glace",
     "tip1": "Respirez lentement : inspirez pendant 4 secondes, expirez pendant 6 secondes (répétez 5 fois).",
     "tip2": "Nommez 5 choses que vous voyez, 4 que vous ressentez, 3 que vous entendez.",
-    "tip3": "Si possible, déplacez-vous vers un endroit plus sûr et plus lumineux."
+    "tip3": "Si possible, déplacez-vous vers un endroit plus sûr et plus lumineux.",
+    "resetCta": "Essayez une pause de 60 secondes"
   },
   "resources": {
     "title": "Ressources Utiles",

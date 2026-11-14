@@ -39,7 +39,8 @@
     "fiveSenses": "5-4-3-2-1 Technik",
     "fiveSensesDesc": "Beachten Sie 5 Dinge, die Sie sehen, 4, die Sie hören, 3, die Sie fühlen, 2, die Sie riechen, 1, die Sie schmecken",
     "coldWater": "Kaltes Wasser",
-    "coldWaterDesc": "Spritzen Sie kaltes Wasser ins Gesicht oder halten Sie Eis"
+    "coldWaterDesc": "Spritzen Sie kaltes Wasser ins Gesicht oder halten Sie Eis",
+    "resetCta": "Probieren Sie einen 60-Sekunden-Reset"
   },
   "resources": {
     "title": "Hilfreiche Ressourcen",

@@ -486,7 +486,6 @@
       "findTherapist": "Therapeuten finden",
       "needUrgentHelp": "Brauchen Sie dringend Hilfe?",
       "manageTodaysFocus": "Heutigen Fokus verwalten",
-
       "manageFocusAreas": "Fokusbereiche verwalten",
       "talkThroughSomething": "Über etwas Bestimmtes sprechen",
       "setLongerGoal": "Ein langfristiges Ziel setzen",
@@ -2021,7 +2020,6 @@
     "removeLabel": "{{label}} entfernen",
     "addPlaceholder": "Fügen Sie etwas in Ihren eigenen Worten hinzu",
     "addAriaLabel": "Hinzufügen",
-
     "browseAllFocusAreas": "Alle Fokusbereiche durchsuchen",
     "update": "Aktualisieren",
     "saveErrorTitle": "Konnte nicht gespeichert werden",
@@ -3544,5 +3542,8 @@
     "tracks": "Geführte Pfade",
     "pickUp": "Dort weitermachen, wo du aufgehört hast",
     "resumeBtn": "Fortsetzen"
+  },
+  "rail": {
+    "quoteSteady": "Kleine, stetige Schritte zählen. Kommen Sie zurück, wann immer Sie es brauchen."
   }
 }

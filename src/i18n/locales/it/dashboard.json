@@ -485,7 +485,6 @@
       "findTherapist": "Trova un terapeuta",
       "needUrgentHelp": "Hai bisogno di aiuto urgente?",
       "manageTodaysFocus": "Gestisci il focus di oggi",
-
       "manageFocusAreas": "Gestisci le aree di focus",
       "talkThroughSomething": "Parla di qualcosa di specifico",
       "setLongerGoal": "Imposta un obiettivo a lungo termine",
@@ -2020,7 +2019,6 @@
     "removeLabel": "Rimuovi {{label}}",
     "addPlaceholder": "Aggiungi qualcosa con parole tue",
     "addAriaLabel": "Aggiungi",
-
     "browseAllFocusAreas": "Sfoglia tutte le aree di focus",
     "update": "Aggiorna",
     "saveErrorTitle": "Impossibile salvare",
@@ -3583,5 +3581,8 @@
     "tracks": "Percorsi guidati",
     "pickUp": "Riprendi da dove avevi lasciato",
     "resumeBtn": "Riprendi"
+  },
+  "rail": {
+    "quoteSteady": "I piccoli passi costanti contano. Torna quando ne hai bisogno."
   }
 }

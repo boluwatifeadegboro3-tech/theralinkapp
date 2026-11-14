@@ -3539,5 +3539,8 @@
     "tracks": "Guided tracks",
     "pickUp": "Pick up where you left off",
     "resumeBtn": "Resume"
+  },
+  "rail": {
+    "quoteSteady": "Small, steady steps count. Come back whenever you need to."
   }
 }

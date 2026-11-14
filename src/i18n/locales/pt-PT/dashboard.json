@@ -3542,5 +3542,8 @@
     "tracks": "Trilhas guiadas",
     "pickUp": "Continue de onde parou",
     "resumeBtn": "Retomar"
+  },
+  "rail": {
+    "quoteSteady": "Passos pequenos e constantes contam. Volte sempre que precisar."
   }
 }

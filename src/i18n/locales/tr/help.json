@@ -39,7 +39,8 @@
     "fiveSenses": "5-4-3-2-1 Tekniği",
     "fiveSensesDesc": "Gördüğünüz 5 şeye, duyduğunuz 4 şeye, hissettiğiniz 3 şeye, kokladığınız 2 şeye, tattığınız 1 şeye dikkat edin",
     "coldWater": "Soğuk Su",
-    "coldWaterDesc": "Yüzünüze soğuk su sıçratın veya buz tutun"
+    "coldWaterDesc": "Yüzünüze soğuk su sıçratın veya buz tutun",
+    "resetCta": "60 saniyelik bir mola deneyin"
   },
   "resources": {
     "title": "Faydalı Kaynaklar",

@@ -39,7 +39,8 @@
     "fiveSenses": "Teknik 5-4-3-2-1",
     "fiveSensesDesc": "Perhatikan 5 hal yang Anda lihat, 4 yang Anda dengar, 3 yang Anda rasakan, 2 yang Anda cium, 1 yang Anda cicipi",
     "coldWater": "Air Dingin",
-    "coldWaterDesc": "Percikkan air dingin ke wajah Anda atau pegang es"
+    "coldWaterDesc": "Percikkan air dingin ke wajah Anda atau pegang es",
+    "resetCta": "Coba jeda 60 detik"
   },
   "resources": {
     "title": "Sumber Daya Bermanfaat",

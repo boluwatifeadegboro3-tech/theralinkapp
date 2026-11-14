@@ -485,7 +485,6 @@
       "findTherapist": "Tìm một nhà trị liệu",
       "needUrgentHelp": "Cần trợ giúp khẩn cấp?",
       "manageTodaysFocus": "Quản lý trọng tâm hôm nay",
-
       "manageFocusAreas": "Quản lý lĩnh vực trọng tâm",
       "talkThroughSomething": "Trò chuyện về một điều cụ thể",
       "setLongerGoal": "Đặt một mục tiêu dài hạn hơn",
@@ -2018,7 +2017,6 @@
     "removeLabel": "Xóa {{label}}",
     "addPlaceholder": "Thêm điều gì đó bằng lời của chính bạn",
     "addAriaLabel": "Thêm",
-
     "browseAllFocusAreas": "Xem tất cả lĩnh vực trọng tâm",
     "update": "Cập nhật",
     "saveErrorTitle": "Không thể lưu",
@@ -3539,5 +3537,8 @@
     "tracks": "Lộ trình hướng dẫn",
     "pickUp": "Tiếp tục từ chỗ bạn dừng lại",
     "resumeBtn": "Tiếp tục"
+  },
+  "rail": {
+    "quoteSteady": "Những bước nhỏ, đều đặn đều có ý nghĩa. Hãy quay lại bất cứ khi nào bạn cần."
   }
 }

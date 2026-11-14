@@ -486,7 +486,6 @@
       "findTherapist": "寻找治疗师",
       "needUrgentHelp": "需要紧急帮助吗？",
       "manageTodaysFocus": "管理今日焦点",
-
       "manageFocusAreas": "管理关注领域",
       "talkThroughSomething": "谈谈具体的事情",
       "setLongerGoal": "设定一个长期目标",
@@ -2021,7 +2020,6 @@
     "removeLabel": "移除 {{label}}",
     "addPlaceholder": "用你自己的话添加一些内容",
     "addAriaLabel": "添加",
-
     "browseAllFocusAreas": "浏览所有关注领域",
     "update": "更新",
     "saveErrorTitle": "保存失败",
@@ -3542,5 +3540,8 @@
     "tracks": "引导课程",
     "pickUp": "从上次停下的地方继续",
     "resumeBtn": "继续"
+  },
+  "rail": {
+    "quoteSteady": "小而稳定的每一步都很重要。需要时随时回来。"
   }
 }

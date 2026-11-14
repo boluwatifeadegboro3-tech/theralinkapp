@@ -39,7 +39,8 @@
     "coldWaterDesc": "Salpica agua fría en tu cara o sostén hielo",
     "tip1": "Respira despacio: inhala durante 4 segundos, exhala durante 6 segundos (repite 5 veces).",
     "tip2": "Nombra 5 cosas que ves, 4 que sientes, 3 que oyes.",
-    "tip3": "Muévete a un lugar más seguro y luminoso si es posible."
+    "tip3": "Muévete a un lugar más seguro y luminoso si es posible.",
+    "resetCta": "Prueba un reinicio de 60 segundos"
   },
   "resources": {
     "title": "Recursos Útiles",

@@ -52,7 +52,6 @@ export function ClientSidebar() {
         <TheralinkMark className="h-7 w-7 text-sidebar-primary" />
         <span className="leading-tight">
           <span className="block font-display text-[22px] tracking-tight text-sidebar-primary">Theralink</span>
-          <span className="block text-[10.5px] text-sidebar-foreground/60">{t('nav.brandLine', 'A calmer, brighter you')}</span>
         </span>
       </NavLink>
 

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, Leaf } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMomentClose } from '@/hooks/useMomentClose';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -58,14 +58,6 @@ export function MomentChrome({ children }: MomentChromeProps) {
       </motion.main>
 
       <div className="relative z-10 mx-auto w-full max-w-md shrink-0 px-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="flex items-center gap-4 rounded-2xl bg-muted/70 px-5 py-4 text-left">
-          <Leaf className="h-7 w-7 shrink-0 text-forest" strokeWidth={1.3} aria-hidden="true" />
-          <p className="text-[15px] leading-snug text-forest">
-            {t('chrome.quoteLine1')}
-            <br />
-            <span className="text-foreground/75">{t('chrome.quoteLine2')}</span>
-          </p>
-        </div>
         <div className="pt-2 text-center">
           <Link
             to="/get-help"

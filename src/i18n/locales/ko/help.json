@@ -39,7 +39,8 @@
     "fiveSenses": "5-4-3-2-1 기법",
     "fiveSensesDesc": "보이는 것 5가지, 들리는 것 4가지, 느껴지는 것 3가지, 냄새 맡는 것 2가지, 맛보는 것 1가지 알아채기",
     "coldWater": "찬물",
-    "coldWaterDesc": "얼굴에 찬물을 튀기거나 얼음 잡기"
+    "coldWaterDesc": "얼굴에 찬물을 튀기거나 얼음 잡기",
+    "resetCta": "60초 리셋 해보기"
   },
   "resources": {
     "title": "유용한 자료",

@@ -485,7 +485,6 @@
       "findTherapist": "Bir terapist bul",
       "needUrgentHelp": "Acil yardıma mı ihtiyacın var?",
       "manageTodaysFocus": "Bugünün odağını yönet",
-
       "manageFocusAreas": "Odak alanlarını yönet",
       "talkThroughSomething": "Belirli bir konuyu konuş",
       "setLongerGoal": "Uzun vadeli bir hedef belirle",
@@ -2020,7 +2019,6 @@
     "removeLabel": "{{label}} öğesini kaldır",
     "addPlaceholder": "Kendi sözlerinle bir şey ekle",
     "addAriaLabel": "Ekle",
-
     "browseAllFocusAreas": "Tüm odak alanlarına göz at",
     "update": "Güncelle",
     "saveErrorFallback": "Lütfen tekrar dene.",
@@ -3543,5 +3541,8 @@
     "tracks": "Rehberli yollar",
     "pickUp": "Kaldığın yerden devam et",
     "resumeBtn": "Devam et"
+  },
+  "rail": {
+    "quoteSteady": "Küçük ama istikrarlı adımlar önemlidir. İhtiyaç duyduğunuzda geri gelin."
   }
 }

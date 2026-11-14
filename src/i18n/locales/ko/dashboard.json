@@ -485,7 +485,6 @@
       "findTherapist": "치료사 찾기",
       "needUrgentHelp": "긴급한 도움이 필요하신가요?",
       "manageTodaysFocus": "오늘의 포커스 관리",
-
       "manageFocusAreas": "포커스 영역 관리",
       "talkThroughSomething": "구체적인 이야기 나누기",
       "setLongerGoal": "장기 목표 설정하기",
@@ -2020,7 +2019,6 @@
     "removeLabel": "{{label}} 제거",
     "addPlaceholder": "나만의 언어로 추가해 보세요",
     "addAriaLabel": "추가",
-
     "browseAllFocusAreas": "모든 포커스 영역 보기",
     "update": "업데이트",
     "saveErrorTitle": "저장하지 못했습니다",
@@ -3581,5 +3579,8 @@
     "tracks": "가이드 트랙",
     "pickUp": "멈춘 곳에서 이어하기",
     "resumeBtn": "이어하기"
+  },
+  "rail": {
+    "quoteSteady": "작고 꾸준한 걸음이 중요해요. 필요할 때 언제든 돌아오세요."
   }
 }

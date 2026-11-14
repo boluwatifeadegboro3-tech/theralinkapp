@@ -39,7 +39,8 @@
     "fiveSenses": "Tecnica 5-4-3-2-1",
     "fiveSensesDesc": "Nota 5 cose che vedi, 4 che senti, 3 che tocchi, 2 che annusi, 1 che assaggi",
     "coldWater": "Acqua Fredda",
-    "coldWaterDesc": "Sciacquati il viso con acqua fredda o tieni del ghiaccio"
+    "coldWaterDesc": "Sciacquati il viso con acqua fredda o tieni del ghiaccio",
+    "resetCta": "Prova un reset di 60 secondi"
   },
   "resources": {
     "title": "Risorse Utili",

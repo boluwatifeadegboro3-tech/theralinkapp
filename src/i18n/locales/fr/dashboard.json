@@ -485,7 +485,6 @@
       "findTherapist": "Trouver un thérapeute",
       "needUrgentHelp": "Besoin d'aide urgente ?",
       "manageTodaysFocus": "Gérer le focus du jour",
-
       "manageFocusAreas": "Gérer les domaines de focus",
       "talkThroughSomething": "Parler d'un sujet précis",
       "setLongerGoal": "Définir un objectif à long terme",
@@ -2020,7 +2019,6 @@
     "removeLabel": "Retirer {{label}}",
     "addPlaceholder": "Ajoutez quelque chose avec vos propres mots",
     "addAriaLabel": "Ajouter",
-
     "browseAllFocusAreas": "Parcourir tous les domaines de focus",
     "update": "Mettre à jour",
     "saveErrorTitle": "Impossible d'enregistrer",
@@ -3543,5 +3541,8 @@
     "tracks": "Parcours guidés",
     "pickUp": "Reprends là où tu t'es arrêté",
     "resumeBtn": "Reprendre"
+  },
+  "rail": {
+    "quoteSteady": "Les petits pas réguliers comptent. Revenez quand vous en avez besoin."
   }
 }

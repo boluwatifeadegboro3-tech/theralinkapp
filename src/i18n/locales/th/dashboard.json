@@ -759,7 +759,6 @@
       "findTherapist": "ค้นหานักบำบัด",
       "needUrgentHelp": "ต้องการความช่วยเหลือด่วนไหม?",
       "manageTodaysFocus": "จัดการโฟกัสวันนี้",
-
       "manageFocusAreas": "จัดการหัวข้อโฟกัส",
       "talkThroughSomething": "พูดคุยเรื่องใดเรื่องหนึ่งโดยเฉพาะ",
       "setLongerGoal": "ตั้งเป้าหมายระยะยาวขึ้น",
@@ -2018,7 +2017,6 @@
     "removeLabel": "ลบ {{label}}",
     "addPlaceholder": "เพิ่มบางสิ่งด้วยคำพูดของคุณเอง",
     "addAriaLabel": "เพิ่ม",
-
     "browseAllFocusAreas": "ดูหัวข้อโฟกัสทั้งหมด",
     "update": "อัปเดต",
     "saveErrorTitle": "บันทึกไม่สำเร็จ",
@@ -3541,5 +3539,8 @@
     "tracks": "เส้นทางแนะนำ",
     "pickUp": "ทำต่อจากที่ค้างไว้",
     "resumeBtn": "ทำต่อ"
+  },
+  "rail": {
+    "quoteSteady": "ก้าวเล็ก ๆ ที่สม่ำเสมอมีความหมาย กลับมาได้ทุกเมื่อที่ต้องการ"
   }
 }

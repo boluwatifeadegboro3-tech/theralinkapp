@@ -39,7 +39,8 @@
     "fiveSenses": "Technika 5-4-3-2-1",
     "fiveSensesDesc": "Zauważ 5 rzeczy, które widzisz, 4, które słyszysz, 3, które czujesz, 2, które wąchasz, 1, którą smakujesz",
     "coldWater": "Zimna woda",
-    "coldWaterDesc": "Spryskaj twarz zimną wodą lub przytrzymaj lód"
+    "coldWaterDesc": "Spryskaj twarz zimną wodą lub przytrzymaj lód",
+    "resetCta": "Spróbuj 60-sekundowego resetu"
   },
   "resources": {
     "title": "Przydatne zasoby",

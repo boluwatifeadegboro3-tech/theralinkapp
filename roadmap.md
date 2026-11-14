@@ -112,3 +112,10 @@
 - [x] Add photos to onboarding and every Toolkit and Library item
 - [x] Thera chat safety line + therapist application "progress saved" translated into all languages
 - [x] Only one guided track active at a time
+
+## 2026-11-14
+- [x] Remove leftover taglines and leaf icons; Theralink logo for Thera
+- [x] Get help: support lines first, gentle 60-second reset at the end
+- [x] Therapist application: own photo per step with fade
+- [x] Toolkit: photo category cards and photo exercise cards
+- [x] Moments: step counter on all 13 (added Grounding, Panicky)

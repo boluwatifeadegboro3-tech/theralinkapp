@@ -39,7 +39,8 @@
     "fiveSenses": "Técnica 5-4-3-2-1",
     "fiveSensesDesc": "Observe 5 coisas que você vê, 4 que você ouve, 3 que você sente, 2 que você cheira, 1 que você saboreia",
     "coldWater": "Água Fria",
-    "coldWaterDesc": "Jogue água fria no rosto ou segure gelo"
+    "coldWaterDesc": "Jogue água fria no rosto ou segure gelo",
+    "resetCta": "Experimente uma pausa de 60 segundos"
   },
   "resources": {
     "title": "Recursos Úteis",
