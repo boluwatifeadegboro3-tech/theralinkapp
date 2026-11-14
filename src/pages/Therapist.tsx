@@ -42,9 +42,10 @@ import type { Client, Assignment, Track, Skill, MoodFilter } from '@/components/
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { PageContainer } from '@/components/layout/PageContainer';
+import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
-const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
+const CONSOLE_VIEWS: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'saved', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
 
 // Row shapes returned by the batched get_client_*_for_therapist_batch RPCs
 // (not yet in the generated Supabase types — these functions are new).
@@ -999,6 +1000,14 @@ export default function Therapist() {
               onGenerateSessionPrep={handleGenerateSessionPrep}
             />
           </div>
+        );
+
+      case 'saved':
+        return (
+          <TherapistSavedView
+            activeClients={activeClients}
+            onOpenClient={(clientId) => { setWorkspaceClientId(clientId); goToView('workspace'); }}
+          />
         );
 
       case 'insights':

@@ -22,7 +22,7 @@ export function TherapistRequestsView({ onAddClient }: { onAddClient?: () => voi
         {onAddClient && (
           <Button size="sm" variant="outline" className="shrink-0 rounded-full h-8 px-3 text-xs" onClick={onAddClient}>
             <UserPlus className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-            Add client
+            {t('therapistRequestsView.addClient', 'Add client')}
           </Button>
         )}
       </div>

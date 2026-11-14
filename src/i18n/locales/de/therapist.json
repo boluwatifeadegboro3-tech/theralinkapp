@@ -1298,7 +1298,8 @@
       "tasks": "Aufgaben",
       "workspace": "Arbeitsbereich",
       "admin": "Abrechnung & Plan",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "saved": "Gespeichert"
     },
     "navAriaLabel": "Therapeuten-Navigation",
     "more": "Mehr",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "Anfragen, die eine Antwort brauchen",
-    "subtitle": "Ein Posteingang für jede Verbindungs- und Sitzungsanfrage — erhalten oder gesendet."
+    "subtitle": "Ein Posteingang für jede Verbindungs- und Sitzungsanfrage — erhalten oder gesendet.",
+    "addClient": "Klient hinzufügen"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "Analysen",
       "profile": "Profil",
       "admin": "Abrechnung & Plan",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "saved": "Gespeichert"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} braucht Aufmerksamkeit",
     "note": "Bessere Versorgung schenkt hellere Tage."
@@ -2855,5 +2858,29 @@
     "successDesc": "Ihre Notiz zu {{name}} wurde als Risikomeldung zur Überprüfung erfasst.",
     "errorTitle": "Anliegen konnte nicht gemeldet werden",
     "errorDesc": "Bitte versuchen Sie es erneut. Wenn dies weiterhin auftritt, wenden Sie sich an den Support."
+  },
+  "therapistSaved": {
+    "title": "Gespeichert",
+    "subtitle": "Alles, was Sie gespeichert haben: Kurznotizen, Sitzungsnotizen und versendete Aufgaben.",
+    "filterLabel": "Anzeigen",
+    "searchPlaceholder": "Nach Klient oder Text suchen",
+    "loadError": "Ihre gespeicherten Einträge konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "empty": "Noch nichts gespeichert. Notizen und Aufgaben, die Sie speichern, erscheinen hier.",
+    "noResults": "Keine Treffer für Ihre Suche.",
+    "unknownClient": "Klient",
+    "openClient": "Im Arbeitsbereich öffnen",
+    "statusCompleted": "Erledigt",
+    "statusOpen": "Noch offen",
+    "kinds": {
+      "quick": "Kurznotiz",
+      "session": "Sitzungsnotiz"
+    },
+    "tabs": {
+      "all": "Alle",
+      "quick": "Kurznotizen",
+      "session": "Sitzungsnotizen",
+      "homework": "Aufgaben"
+    }
   }
 }

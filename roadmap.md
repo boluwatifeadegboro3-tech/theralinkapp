@@ -122,3 +122,14 @@
 - [x] Thera chat: larger, easier-to-read message bubbles
 - [x] Therapist application: five named stages, tidier choice grids with ticks
 - [x] Remove remaining "brighter days" lines
+
+## 2026-11-14 Console, sign-in and onboarding requests
+- [x] Flag a concern works; "{{name}}" text fixed
+- [x] Add client button in Requests; connect by therapist code; Find a therapist under Explore
+- [x] Language settings with flags, countries and search
+- [x] Terms before Google/Apple; real email confirmation; deleted-account sign-out
+- [x] Sign-in screen tidy; Google/Apple re-enable after cancel; become-therapist desktop spacing
+- [x] Get help country flags + reorder; organisations third selector
+- [ ] Onboarding before sign-up for new users
+- [ ] Therapist "Saved" page gathering everything a therapist saved
+- [ ] Confetti and tour wait until after Find a therapist (find-support signup path)

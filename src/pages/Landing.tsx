@@ -152,7 +152,8 @@ export default function Landing() {
             {t('nav.signIn')}
           </Link>
           <Link
-            to="/auth?mode=signup"
+            to={audience === 'therapist' ? '/auth?mode=signup' : '/onboarding'}
+            onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
             className={`inline-flex items-center justify-center h-10 px-6 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap ${tapScaleClass}`}
             style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
           >
@@ -169,7 +170,8 @@ export default function Landing() {
             {t('nav.signIn')}
           </Link>
           <Link
-            to="/auth?mode=signup"
+            to={audience === 'therapist' ? '/auth?mode=signup' : '/onboarding'}
+            onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
             className={`inline-flex items-center justify-center h-8 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap ${tapScaleClass}`}
             style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
           >

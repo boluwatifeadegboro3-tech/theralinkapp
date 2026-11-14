@@ -1298,7 +1298,8 @@
       "tasks": "タスク",
       "workspace": "ワークスペース",
       "admin": "請求とプラン",
-      "settings": "設定"
+      "settings": "設定",
+      "saved": "保存済み"
     },
     "navAriaLabel": "セラピスト向けナビゲーション",
     "more": "その他",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "返答が必要なリクエスト",
-    "subtitle": "受信・送信を問わず、すべてのつながりとセッションのリクエストを1つの受信箱にまとめています。"
+    "subtitle": "受信・送信を問わず、すべてのつながりとセッションのリクエストを1つの受信箱にまとめています。",
+    "addClient": "クライアントを追加"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "分析",
       "profile": "プロフィール",
       "admin": "請求とプラン",
-      "settings": "設定"
+      "settings": "設定",
+      "saved": "保存済み"
     },
     "ariaNeedsAttention": "{{label}}、{{count}}件が対応待ち",
     "note": "より良いケアが、明るい日々をもたらします。"
@@ -2855,5 +2858,29 @@
     "successDesc": "{{name}}さんについてのメモは、確認用のリスクフラグとして記録されました。",
     "errorTitle": "懸念を報告できませんでした",
     "errorDesc": "もう一度お試しください。問題が続く場合はサポートにお問い合わせください。"
+  },
+  "therapistSaved": {
+    "title": "保存済み",
+    "subtitle": "保存したすべて：クイックメモ、セッションノート、送信した課題。",
+    "filterLabel": "表示",
+    "searchPlaceholder": "クライアント名やテキストで検索",
+    "loadError": "保存済みの項目を読み込めませんでした。",
+    "retry": "再試行",
+    "empty": "まだ保存されたものはありません。保存したメモや課題がここに表示されます。",
+    "noResults": "検索に一致するものはありません。",
+    "unknownClient": "クライアント",
+    "openClient": "ワークスペースで開く",
+    "statusCompleted": "完了",
+    "statusOpen": "未完了",
+    "kinds": {
+      "quick": "クイックメモ",
+      "session": "セッションノート"
+    },
+    "tabs": {
+      "all": "すべて",
+      "quick": "クイックメモ",
+      "session": "セッションノート",
+      "homework": "課題"
+    }
   }
 }

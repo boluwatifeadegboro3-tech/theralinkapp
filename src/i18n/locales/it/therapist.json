@@ -1298,7 +1298,8 @@
       "tasks": "Compiti",
       "workspace": "Spazio di lavoro",
       "admin": "Fatturazione e Piano",
-      "settings": "Impostazioni"
+      "settings": "Impostazioni",
+      "saved": "Salvati"
     },
     "navAriaLabel": "Navigazione terapeuta",
     "more": "Altro",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "Richieste che necessitano di una risposta",
-    "subtitle": "Una sola casella per ogni richiesta di connessione e sessione — ricevuta o inviata."
+    "subtitle": "Una sola casella per ogni richiesta di connessione e sessione — ricevuta o inviata.",
+    "addClient": "Aggiungi cliente"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "Statistiche",
       "profile": "Profilo",
       "admin": "Fatturazione e Piano",
-      "settings": "Impostazioni"
+      "settings": "Impostazioni",
+      "saved": "Salvati"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} richiedono attenzione",
     "note": "Una cura migliore porta giorni più luminosi."
@@ -2855,5 +2858,29 @@
     "successDesc": "La tua nota su {{name}} è stata registrata come segnalazione di rischio per la revisione.",
     "errorTitle": "Impossibile segnalare la preoccupazione",
     "errorDesc": "Riprova. Se il problema persiste, contatta l'assistenza."
+  },
+  "therapistSaved": {
+    "title": "Salvati",
+    "subtitle": "Tutto ciò che hai salvato: note rapide, note di seduta e compiti inviati.",
+    "filterLabel": "Mostra",
+    "searchPlaceholder": "Cerca per cliente o testo",
+    "loadError": "Impossibile caricare gli elementi salvati.",
+    "retry": "Riprova",
+    "empty": "Ancora nulla di salvato. Note e compiti salvati appariranno qui.",
+    "noResults": "Nessun risultato per la tua ricerca.",
+    "unknownClient": "Cliente",
+    "openClient": "Apri nello spazio di lavoro",
+    "statusCompleted": "Completato",
+    "statusOpen": "Non ancora fatto",
+    "kinds": {
+      "quick": "Nota rapida",
+      "session": "Nota di seduta"
+    },
+    "tabs": {
+      "all": "Tutti",
+      "quick": "Note rapide",
+      "session": "Note di seduta",
+      "homework": "Compiti"
+    }
   }
 }

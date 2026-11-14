@@ -1333,7 +1333,8 @@
       "tasks": "Tasks",
       "workspace": "Workspace",
       "admin": "Billing & Plan",
-      "settings": "Settings"
+      "settings": "Settings",
+      "saved": "Saved"
     },
     "navAriaLabel": "Therapist navigation",
     "more": "More",
@@ -1605,7 +1606,8 @@
   },
   "therapistRequestsView": {
     "title": "Requests needing a response",
-    "subtitle": "One inbox for every connection and session request. Received or sent."
+    "subtitle": "One inbox for every connection and session request. Received or sent.",
+    "addClient": "Add client"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1683,7 +1685,8 @@
       "analytics": "Analytics",
       "profile": "Profile",
       "admin": "Billing & Plan",
-      "settings": "Settings"
+      "settings": "Settings",
+      "saved": "Saved"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} needing attention",
     "note": "Better care brings brighter days."
@@ -2894,5 +2897,29 @@
     "successDesc": "Your note about {{name}} has been recorded as a risk flag for review.",
     "errorTitle": "Could not flag concern",
     "errorDesc": "Please try again. If this keeps happening, contact support."
+  },
+  "therapistSaved": {
+    "title": "Saved",
+    "subtitle": "Everything you have saved: quick notes, session notes and homework you have sent.",
+    "filterLabel": "Show",
+    "searchPlaceholder": "Search by client or text",
+    "loadError": "We couldn't load your saved items.",
+    "retry": "Try again",
+    "empty": "Nothing saved yet. Notes and homework you save will appear here.",
+    "noResults": "Nothing matches your search.",
+    "unknownClient": "Client",
+    "openClient": "Open in workspace",
+    "statusCompleted": "Completed",
+    "statusOpen": "Not done yet",
+    "kinds": {
+      "quick": "Quick note",
+      "session": "Session note"
+    },
+    "tabs": {
+      "all": "All",
+      "quick": "Quick notes",
+      "session": "Session notes",
+      "homework": "Homework"
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { readGuestDraft } from '@/lib/guestOnboarding';
 import { Trans, useTranslation } from 'react-i18next';
 import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Gift, Heart, ShieldCheck, Users } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
@@ -651,6 +652,27 @@ export default function Auth() {
                 ? t('authPage.signUpWithEmail', 'Sign up with email')
                 : t('authPage.signInWithEmail', 'Sign in with email')}
             </button>
+            {mode === 'signup' && (() => {
+              const guest = readGuestDraft();
+              if (guest?.ready) {
+                return (
+                  <p className="text-center text-[13px] text-foreground/80">
+                    {t('authPage.answersSaved', 'Your answers are saved. Create your account to finish.')}
+                  </p>
+                );
+              }
+              let intent: string | null = null;
+              try { intent = localStorage.getItem('theralink_role_intent'); } catch { /* optional */ }
+              if (searchParams.get('redirect') || searchParams.get('role') || intent === 'therapist') return null;
+              return (
+                <Link
+                  to="/onboarding"
+                  className="block rounded-lg text-center text-[13px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {t('authPage.answerQuestionsFirst', 'New here? Answer a few quick questions first')}
+                </Link>
+              );
+            })()}
 
 
 

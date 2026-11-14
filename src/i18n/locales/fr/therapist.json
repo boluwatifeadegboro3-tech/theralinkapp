@@ -1298,7 +1298,8 @@
       "tasks": "Tâches",
       "workspace": "Espace de Travail",
       "admin": "Facturation et Forfait",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "saved": "Enregistré"
     },
     "navAriaLabel": "Navigation thérapeute",
     "more": "Plus",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "Demandes nécessitant une réponse",
-    "subtitle": "Une seule boîte de réception pour chaque demande de connexion et de séance — reçue ou envoyée."
+    "subtitle": "Une seule boîte de réception pour chaque demande de connexion et de séance — reçue ou envoyée.",
+    "addClient": "Ajouter un client"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "Analyses",
       "profile": "Profil",
       "admin": "Facturation et Forfait",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "saved": "Enregistré"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} nécessitant votre attention",
     "note": "De meilleurs soins pour des jours plus lumineux."
@@ -2855,5 +2858,29 @@
     "successDesc": "Votre note à propos de {{name}} a été enregistrée comme signalement de risque pour examen.",
     "errorTitle": "Impossible de signaler la préoccupation",
     "errorDesc": "Veuillez réessayer. Si le problème persiste, contactez le support."
+  },
+  "therapistSaved": {
+    "title": "Enregistré",
+    "subtitle": "Tout ce que vous avez enregistré : notes rapides, notes de séance et exercices envoyés.",
+    "filterLabel": "Afficher",
+    "searchPlaceholder": "Rechercher par client ou texte",
+    "loadError": "Impossible de charger vos éléments enregistrés.",
+    "retry": "Réessayer",
+    "empty": "Rien d'enregistré pour l'instant. Vos notes et exercices apparaîtront ici.",
+    "noResults": "Aucun résultat pour votre recherche.",
+    "unknownClient": "Client",
+    "openClient": "Ouvrir dans l'espace de travail",
+    "statusCompleted": "Terminé",
+    "statusOpen": "Pas encore fait",
+    "kinds": {
+      "quick": "Note rapide",
+      "session": "Note de séance"
+    },
+    "tabs": {
+      "all": "Tout",
+      "quick": "Notes rapides",
+      "session": "Notes de séance",
+      "homework": "Exercices"
+    }
   }
 }

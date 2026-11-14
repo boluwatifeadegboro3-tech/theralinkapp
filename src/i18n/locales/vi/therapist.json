@@ -1298,7 +1298,8 @@
       "tasks": "Nhiệm vụ",
       "workspace": "Không gian làm việc",
       "admin": "Thanh toán & Gói",
-      "settings": "Cài đặt"
+      "settings": "Cài đặt",
+      "saved": "Đã lưu"
     },
     "navAriaLabel": "Điều hướng chuyên gia trị liệu",
     "more": "Thêm",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "Yêu cầu cần phản hồi",
-    "subtitle": "Một hộp thư cho mọi yêu cầu kết nối và buổi trị liệu — đã nhận hoặc đã gửi."
+    "subtitle": "Một hộp thư cho mọi yêu cầu kết nối và buổi trị liệu — đã nhận hoặc đã gửi.",
+    "addClient": "Thêm thân chủ"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "Phân tích",
       "profile": "Hồ sơ",
       "admin": "Thanh toán & Gói",
-      "settings": "Cài đặt"
+      "settings": "Cài đặt",
+      "saved": "Đã lưu"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} cần chú ý",
     "note": "Chăm sóc tốt hơn mang lại những ngày tươi sáng hơn."
@@ -2855,5 +2858,29 @@
     "successDesc": "Ghi chú của bạn về {{name}} đã được ghi lại dưới dạng cờ rủi ro để xem xét.",
     "errorTitle": "Không thể gắn cờ mối lo ngại",
     "errorDesc": "Vui lòng thử lại. Nếu tình trạng này tiếp diễn, hãy liên hệ bộ phận hỗ trợ."
+  },
+  "therapistSaved": {
+    "title": "Đã lưu",
+    "subtitle": "Mọi thứ bạn đã lưu: ghi chú nhanh, ghi chú buổi trị liệu và bài tập đã gửi.",
+    "filterLabel": "Hiển thị",
+    "searchPlaceholder": "Tìm theo thân chủ hoặc nội dung",
+    "loadError": "Không thể tải các mục đã lưu.",
+    "retry": "Thử lại",
+    "empty": "Chưa có gì được lưu. Ghi chú và bài tập bạn lưu sẽ hiện ở đây.",
+    "noResults": "Không có kết quả phù hợp.",
+    "unknownClient": "Thân chủ",
+    "openClient": "Mở trong không gian làm việc",
+    "statusCompleted": "Đã hoàn thành",
+    "statusOpen": "Chưa làm",
+    "kinds": {
+      "quick": "Ghi chú nhanh",
+      "session": "Ghi chú buổi"
+    },
+    "tabs": {
+      "all": "Tất cả",
+      "quick": "Ghi chú nhanh",
+      "session": "Ghi chú buổi",
+      "homework": "Bài tập"
+    }
   }
 }

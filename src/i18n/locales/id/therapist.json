@@ -1298,7 +1298,8 @@
       "tasks": "Tasks",
       "workspace": "Workspace",
       "admin": "Tagihan & Paket",
-      "settings": "Settings"
+      "settings": "Settings",
+      "saved": "Tersimpan"
     },
     "navAriaLabel": "Navigasi terapis",
     "more": "More",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "Permintaan yang memerlukan tanggapan",
-    "subtitle": "Satu kotak masuk untuk semua permintaan koneksi dan sesi — yang diterima maupun dikirim."
+    "subtitle": "Satu kotak masuk untuk semua permintaan koneksi dan sesi — yang diterima maupun dikirim.",
+    "addClient": "Tambah klien"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "Analytics",
       "profile": "Profile",
       "admin": "Tagihan & Paket",
-      "settings": "Settings"
+      "settings": "Settings",
+      "saved": "Tersimpan"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} memerlukan perhatian",
     "note": "Perawatan yang lebih baik membawa hari yang lebih cerah."
@@ -2855,5 +2858,29 @@
     "successDesc": "Catatan Anda tentang {{name}} telah dicatat sebagai tanda risiko untuk ditinjau.",
     "errorTitle": "Tidak dapat menandai kekhawatiran",
     "errorDesc": "Silakan coba lagi. Jika ini terus terjadi, hubungi dukungan."
+  },
+  "therapistSaved": {
+    "title": "Tersimpan",
+    "subtitle": "Semua yang Anda simpan: catatan cepat, catatan sesi, dan tugas yang dikirim.",
+    "filterLabel": "Tampilkan",
+    "searchPlaceholder": "Cari berdasarkan klien atau teks",
+    "loadError": "Item tersimpan tidak dapat dimuat.",
+    "retry": "Coba lagi",
+    "empty": "Belum ada yang tersimpan. Catatan dan tugas yang Anda simpan akan muncul di sini.",
+    "noResults": "Tidak ada yang cocok dengan pencarian Anda.",
+    "unknownClient": "Klien",
+    "openClient": "Buka di ruang kerja",
+    "statusCompleted": "Selesai",
+    "statusOpen": "Belum dikerjakan",
+    "kinds": {
+      "quick": "Catatan cepat",
+      "session": "Catatan sesi"
+    },
+    "tabs": {
+      "all": "Semua",
+      "quick": "Catatan cepat",
+      "session": "Catatan sesi",
+      "homework": "Tugas"
+    }
   }
 }

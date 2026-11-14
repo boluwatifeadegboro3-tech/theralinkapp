@@ -1298,7 +1298,8 @@
       "tasks": "Tarefas",
       "workspace": "Espaço de Trabalho",
       "admin": "Cobrança e Plano",
-      "settings": "Configurações"
+      "settings": "Configurações",
+      "saved": "Guardados"
     },
     "navAriaLabel": "Navegação do terapeuta",
     "more": "Mais",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "Solicitações que precisam de resposta",
-    "subtitle": "Uma caixa de entrada para todas as solicitações de conexão e sessão — recebidas ou enviadas."
+    "subtitle": "Uma caixa de entrada para todas as solicitações de conexão e sessão — recebidas ou enviadas.",
+    "addClient": "Adicionar cliente"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "Análises",
       "profile": "Perfil",
       "admin": "Cobrança e Plano",
-      "settings": "Configurações"
+      "settings": "Configurações",
+      "saved": "Guardados"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} precisando de atenção",
     "note": "Um cuidado melhor traz dias mais luminosos."
@@ -2855,5 +2858,29 @@
     "successDesc": "Sua nota sobre {{name}} foi registrada como um sinalizador de risco para revisão.",
     "errorTitle": "Não foi possível sinalizar a preocupação",
     "errorDesc": "Tente novamente. Se isso continuar acontecendo, entre em contacto com o suporte."
+  },
+  "therapistSaved": {
+    "title": "Guardados",
+    "subtitle": "Tudo o que guardou: notas rápidas, notas de sessão e tarefas enviadas.",
+    "filterLabel": "Mostrar",
+    "searchPlaceholder": "Pesquisar por cliente ou texto",
+    "loadError": "Não foi possível carregar os itens guardados.",
+    "retry": "Tentar novamente",
+    "empty": "Ainda nada guardado. As notas e tarefas que guardar aparecerão aqui.",
+    "noResults": "Nada corresponde à sua pesquisa.",
+    "unknownClient": "Cliente",
+    "openClient": "Abrir no espaço de trabalho",
+    "statusCompleted": "Concluída",
+    "statusOpen": "Ainda não feita",
+    "kinds": {
+      "quick": "Nota rápida",
+      "session": "Nota de sessão"
+    },
+    "tabs": {
+      "all": "Tudo",
+      "quick": "Notas rápidas",
+      "session": "Notas de sessão",
+      "homework": "Tarefas"
+    }
   }
 }

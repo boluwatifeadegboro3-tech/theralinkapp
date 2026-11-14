@@ -2249,7 +2249,8 @@
       "tasks": "Taken",
       "workspace": "Werkruimte",
       "admin": "Facturering & abonnement",
-      "settings": "Instellingen"
+      "settings": "Instellingen",
+      "saved": "Opgeslagen"
     },
     "navAriaLabel": "Therapeutnavigatie",
     "more": "Meer",
@@ -2292,7 +2293,8 @@
       "analytics": "Analyses",
       "profile": "Profiel",
       "admin": "Facturering & abonnement",
-      "settings": "Instellingen"
+      "settings": "Instellingen",
+      "saved": "Opgeslagen"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} vraagt aandacht",
     "note": "Betere zorg brengt lichtere dagen."
@@ -2717,7 +2719,8 @@
   },
   "therapistRequestsView": {
     "title": "Verzoeken die een reactie vragen",
-    "subtitle": "Eén postvak voor elk verbindings- en sessieverzoek — ontvangen of verstuurd."
+    "subtitle": "Eén postvak voor elk verbindings- en sessieverzoek — ontvangen of verstuurd.",
+    "addClient": "Cliënt toevoegen"
   },
   "sessionSavingsCard": {
     "footer": "Deze samenvatting lezen = <1>~{{minutes}} minuten bespaard</1> aan het begin van uw sessie.",
@@ -2855,5 +2858,29 @@
     "successDesc": "Je notitie over {{name}} is vastgelegd als risicomelding ter beoordeling.",
     "errorTitle": "Kon de zorg niet melden",
     "errorDesc": "Probeer het opnieuw. Als dit blijft gebeuren, neem contact op met support."
+  },
+  "therapistSaved": {
+    "title": "Opgeslagen",
+    "subtitle": "Alles wat je hebt opgeslagen: snelle notities, sessienotities en verstuurde opdrachten.",
+    "filterLabel": "Toon",
+    "searchPlaceholder": "Zoek op cliënt of tekst",
+    "loadError": "Je opgeslagen items konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "empty": "Nog niets opgeslagen. Notities en opdrachten die je opslaat verschijnen hier.",
+    "noResults": "Niets gevonden voor je zoekopdracht.",
+    "unknownClient": "Cliënt",
+    "openClient": "Openen in werkruimte",
+    "statusCompleted": "Voltooid",
+    "statusOpen": "Nog niet gedaan",
+    "kinds": {
+      "quick": "Snelle notitie",
+      "session": "Sessienotitie"
+    },
+    "tabs": {
+      "all": "Alles",
+      "quick": "Snelle notities",
+      "session": "Sessienotities",
+      "homework": "Opdrachten"
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
 import confetti from 'canvas-confetti';
@@ -29,6 +29,7 @@ import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import { countries } from '@/components/settings/LocationSection';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
+import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
 
 const ROLE_KEY = 'theralink_role_intent';
 const TOTAL = 7;
@@ -45,7 +46,7 @@ const STEP_PHOTOS = [riverPhoto, cosyPhoto, hillsPhoto, stonesPhoto, valleyPhoto
  * is already swept on sign-out (see auth.tsx's signOut), consistent with
  * every other autosaved draft in the app.
  */
-interface OnboardingDraft {
+export interface OnboardingDraft {
   step: number;
   firstName: string;
   hasTherapist: 'yes' | 'no' | null;
@@ -105,6 +106,7 @@ export default function Onboarding() {
   const { t } = useTranslation('auth');
   const { user, profile, loading: authLoading, refreshProfile, signOut } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const completionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -134,12 +136,22 @@ export default function Onboarding() {
   // we skip the "are you working with a therapist?" questions entirely.
   const [invitedTherapistName, setInvitedTherapistName] = useState<string | null>(null);
   const cameFromInvite = invitedTherapistName !== null;
-  const draftRestoredRef = useRef(false);
+  // Which draft (a user id, or 'guest') has been restored on this mount.
+  const draftRestoredRef = useRef<string | null>(null);
+  const isGuest = !authLoading && !user;
+  // Set when a finished guest draft was adopted after sign-up: setup then
+  // completes on its own instead of asking every question again.
+  const [autoCompleting, setAutoCompleting] = useState(false);
+  const autoCompleteStartedRef = useRef(false);
 
   // Auth + role gate
   useEffect(() => {
     if (authLoading) return;
-    if (!user) { navigate('/auth', { replace: true }); return; }
+    if (!user) {
+      // New visitors answer the questions first, then create their account.
+      try { localStorage.setItem(ROLE_KEY, 'client'); } catch { /* optional */ }
+      return;
+    }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (!stored) { navigate('/role-select', { replace: true }); return; }
     if (stored === 'therapist') { navigate('/therapist/onboarding', { replace: true }); return; }
@@ -151,9 +163,33 @@ export default function Onboarding() {
   // Resume right where they left off if a previous attempt was abandoned
   // (closed tab, crash, came back tomorrow) rather than restarting blank.
   useEffect(() => {
-    if (!user || draftRestoredRef.current) return;
-    draftRestoredRef.current = true;
-    const draft = readOnboardingDraft(user.id);
+    if (authLoading) return;
+    const owner = user?.id ?? 'guest';
+    if (draftRestoredRef.current === owner) return;
+    draftRestoredRef.current = owner;
+    let draft: OnboardingDraft | null = null;
+    if (!user) {
+      draft = readGuestDraft();
+      const next = safeLocalPath(searchParams.get('next'));
+      if (next) {
+        try { sessionStorage.setItem('theralink_post_onboarding_redirect', next); } catch { /* optional */ }
+      }
+    } else {
+      // Answers given before the account existed are adopted once, then removed.
+      const guest = readGuestDraft();
+      if (guest) {
+        clearGuestDraft();
+        draft = guest;
+        if (guest.inviteCode) setInviteCode(guest.inviteCode);
+        const after = safeLocalPath(guest.redirectAfter);
+        if (after) {
+          try { sessionStorage.setItem('theralink_post_onboarding_redirect', after); } catch { /* optional */ }
+        }
+        if (isGuestDraftComplete(guest)) setAutoCompleting(true);
+      } else {
+        draft = readOnboardingDraft(user.id);
+      }
+    }
     if (!draft) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from an external store (localStorage draft) on mount, not derivable from render
     if (typeof draft.step === 'number' && draft.step >= 1 && draft.step <= TOTAL) setStep(draft.step);
@@ -167,16 +203,23 @@ export default function Onboarding() {
     if (typeof draft.demoTherapyType === 'string') setDemoTherapyType(draft.demoTherapyType);
     if (typeof draft.demoRegion === 'string') setDemoRegion(draft.demoRegion);
     if (typeof draft.eligibility === 'boolean') setEligibility(draft.eligibility);
-  }, [user]);
+  }, [user, authLoading, searchParams]);
 
   // Quietly autosave as they go — see OnboardingDraft above for why.
   useEffect(() => {
-    if (!user || !draftRestoredRef.current) return;
-    writeOnboardingDraft(user.id, {
+    if (authLoading || draftRestoredRef.current !== (user?.id ?? 'guest')) return;
+    const draft = {
       step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails,
       demoAge, demoTherapyType, demoRegion, eligibility,
-    });
-  }, [user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility]);
+    };
+    if (!user) {
+      // Nothing typed yet: don't leave an empty draft behind.
+      if (!firstName.trim() && step === 1) return;
+      writeGuestDraft({ ...draft, inviteCode, savedAt: Date.now() });
+      return;
+    }
+    writeOnboardingDraft(user.id, draft);
+  }, [authLoading, inviteCode, user, step, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails, demoAge, demoTherapyType, demoRegion, eligibility]);
 
   // Detect an invite-link arrival: a stored pending token, or an already
   // attached therapist connection created moments ago at signup.
@@ -268,7 +311,18 @@ export default function Onboarding() {
   };
 
   const handleComplete = async () => {
-    if (!user) return;
+    if (!user) {
+      // Answers are kept on this device; the account is created next.
+      const next = safeLocalPath(searchParams.get('next'));
+      writeGuestDraft({
+        step: TOTAL, firstName, hasTherapist, goals, customGoals, lifeExperiences, focusDetails,
+        demoAge, demoTherapyType, demoRegion, eligibility,
+        inviteCode: inviteCode.trim(), ready: true, redirectAfter: next, savedAt: Date.now(),
+      });
+      try { localStorage.setItem(ROLE_KEY, 'client'); } catch { /* optional */ }
+      navigate(`/auth?mode=signup${next ? `&redirect=${encodeURIComponent(next)}` : ''}`);
+      return;
+    }
     setSubmitting(true);
     try {
       const profileUpdate: Record<string, unknown> = {
@@ -304,12 +358,18 @@ export default function Onboarding() {
       // much of the settle time is actually left by the time it's ready to
       // show itself, instead of over- or under-waiting regardless of how
       // long its own profile fetch and the intervening navigation took.
+      // Someone heading somewhere else first (e.g. Find a therapist) gets the
+      // celebration and tour when they reach their home screen, not now.
+      let postRedirect: string | null = null;
+      try { postRedirect = safeLocalPath(sessionStorage.getItem('theralink_post_onboarding_redirect')); } catch { /* optional */ }
+      const goingHome = !postRedirect || postRedirect === '/dashboard';
       try {
         sessionStorage.setItem('theralink_welcome_confetti', '1');
         sessionStorage.setItem('theralink_tour_after_confetti', '1');
-        sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now()));
+        if (goingHome) sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now()));
+        else sessionStorage.removeItem('theralink_confetti_fired_at');
       } catch { /* non-blocking */ }
-      fireConfetti();
+      if (goingHome) fireConfetti();
       // Welcome first, connection confirmation after.
       toast({ title: t('onboarding.welcomeToastTitle'), description: t('onboarding.welcomeToastDescription') });
 
@@ -351,26 +411,34 @@ export default function Onboarding() {
       void import('@/pages/Dashboard').catch(() => {});
       void import('@/pages/FindSupport').catch(() => {});
       completionTimerRef.current = setTimeout(() => {
-        const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
-        if (postRedirect && postRedirect.startsWith('/') && !postRedirect.startsWith('//')) {
-          sessionStorage.removeItem('theralink_post_onboarding_redirect');
+        if (postRedirect) {
+          try { sessionStorage.removeItem('theralink_post_onboarding_redirect'); } catch { /* optional */ }
           navigate(postRedirect, { replace: true });
         } else {
           navigate('/dashboard', { replace: true });
         }
-      }, 2200);
+      }, goingHome ? 2200 : 900);
     } catch (e: any) {
+      setAutoCompleting(false);
       toast({ title: t('onboarding.genericErrorTitle'), description: e.message ?? t('onboarding.genericErrorDescription'), variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
   };
 
+  // Finish setup straight away for answers given before sign-up.
+  useEffect(() => {
+    if (!autoCompleting || !user || autoCompleteStartedRef.current) return;
+    autoCompleteStartedRef.current = true;
+    void handleComplete();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, after the adopted answers are in state
+  }, [autoCompleting, user]);
+
   if (authLoading) {
     return <SplashScreen />;
   }
 
-  if (done) {
+  if (done || (autoCompleting && !!user)) {
     return (
       <motion.div
         initial={{ opacity: 0 }}
@@ -382,7 +450,7 @@ export default function Onboarding() {
           <TheralinkLogo size="lg" />
         </div>
         <h1 className="font-display font-light text-3xl text-foreground tracking-tight">
-          {t('onboarding.welcome')} <em className="text-gold not-italic italic">{firstName.split(' ')[0]}</em>
+          {t('onboarding.welcome')} {firstName.trim() && <em className="text-gold not-italic italic">{firstName.split(' ')[0]}</em>}
         </h1>
         <p className="text-muted-foreground mt-3 max-w-sm">
           {t('onboarding.takingYouToYourSpace')}
@@ -419,6 +487,11 @@ export default function Onboarding() {
       <div className="max-w-md mx-auto w-full">
         <div className="flex items-center justify-between mb-8">
           <span className="font-display text-[28px] tracking-tight text-forest">Theralink</span>
+          {isGuest ? (
+            <Link to="/auth" className="text-[12px] text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
+              {t('onboarding.guest.haveAccount', 'Already have an account? Log in')}
+            </Link>
+          ) : (
           <button
             type="button"
             onClick={() => {
@@ -428,6 +501,7 @@ export default function Onboarding() {
           >
             {t('onboarding.signOut')}
           </button>
+          )}
         </div>
 
         <div className="relative mb-6 h-24 overflow-hidden rounded-2xl lg:hidden" aria-hidden="true">
@@ -530,6 +604,20 @@ export default function Onboarding() {
                   <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
 
+                {isGuest ? (
+                  <div className="space-y-2">
+                    <Label htmlFor="guest-invite-code">{t('onboarding.step3.inviteLinkLabel')}</Label>
+                    <Input
+                      id="guest-invite-code"
+                      value={inviteCode}
+                      onChange={(e) => setInviteCode(e.target.value.slice(0, 300))}
+                      autoComplete="off"
+                      maxLength={300}
+                    />
+                    <p className="text-xs text-muted-foreground">{t('onboarding.guest.codeLater', "We'll connect you once your account is created.")}</p>
+                    <p className="text-xs text-muted-foreground">{t('onboarding.guest.inviteLater', 'You can also invite your therapist by email once your account is set up.')}</p>
+                  </div>
+                ) : (<>
                 <div className="inline-flex items-center p-1 rounded-full border border-card-border bg-muted/40" role="tablist">
                   <button
                     type="button"
@@ -637,6 +725,7 @@ export default function Onboarding() {
                     </p>
                   </div>
                 )}
+                </>)}
               </motion.div>
             )}
 
@@ -827,10 +916,15 @@ export default function Onboarding() {
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
-                {submitting ? t('onboarding.settingUp') : t('onboarding.enterTheralink')} <ArrowRight className="h-4 w-4" />
+                {submitting ? t('onboarding.settingUp') : isGuest ? t('onboarding.guest.createAccount', 'Create my account') : t('onboarding.enterTheralink')} <ArrowRight className="h-4 w-4" />
               </Button>
             )}
           </div>
+          {isGuest && (
+            <p className="mt-4 text-center text-[11.5px] text-muted-foreground">
+              {t('onboarding.guest.storedNote', 'Your answers stay on this device until you create your account.')}
+            </p>
+          )}
         </div>
       </div>
       </div>

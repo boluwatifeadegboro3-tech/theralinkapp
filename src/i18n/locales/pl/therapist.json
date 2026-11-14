@@ -1707,7 +1707,8 @@
       "tasks": "Zadania",
       "workspace": "Przestrzeń robocza",
       "admin": "Rozliczenia i plan",
-      "settings": "Ustawienia"
+      "settings": "Ustawienia",
+      "saved": "Zapisane"
     },
     "navAriaLabel": "Nawigacja terapeuty",
     "more": "Więcej",
@@ -1979,7 +1980,8 @@
   },
   "therapistRequestsView": {
     "title": "Prośby wymagające odpowiedzi",
-    "subtitle": "Jedna skrzynka na wszystkie prośby o połączenie i sesję — otrzymane lub wysłane."
+    "subtitle": "Jedna skrzynka na wszystkie prośby o połączenie i sesję — otrzymane lub wysłane.",
+    "addClient": "Dodaj klienta"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -2057,7 +2059,8 @@
       "analytics": "Analityka",
       "profile": "Profil",
       "admin": "Rozliczenia i plan",
-      "settings": "Ustawienia"
+      "settings": "Ustawienia",
+      "saved": "Zapisane"
     },
     "ariaNeedsAttention": "{{label}}, {{count}} wymaga uwagi",
     "note": "Lepsza opieka to jaśniejsze dni."
@@ -2859,5 +2862,29 @@
     "successDesc": "Twoja notatka dotycząca {{name}} została zapisana jako flaga ryzyka do przeglądu.",
     "errorTitle": "Nie udało się zgłosić obawy",
     "errorDesc": "Spróbuj ponownie. Jeśli problem się powtarza, skontaktuj się z pomocą techniczną."
+  },
+  "therapistSaved": {
+    "title": "Zapisane",
+    "subtitle": "Wszystko, co zapisałeś: szybkie notatki, notatki z sesji i wysłane zadania.",
+    "filterLabel": "Pokaż",
+    "searchPlaceholder": "Szukaj po kliencie lub tekście",
+    "loadError": "Nie udało się wczytać zapisanych elementów.",
+    "retry": "Spróbuj ponownie",
+    "empty": "Nic jeszcze nie zapisano. Zapisane notatki i zadania pojawią się tutaj.",
+    "noResults": "Brak wyników wyszukiwania.",
+    "unknownClient": "Klient",
+    "openClient": "Otwórz w przestrzeni roboczej",
+    "statusCompleted": "Ukończone",
+    "statusOpen": "Jeszcze nie zrobione",
+    "kinds": {
+      "quick": "Szybka notatka",
+      "session": "Notatka z sesji"
+    },
+    "tabs": {
+      "all": "Wszystko",
+      "quick": "Szybkie notatki",
+      "session": "Notatki z sesji",
+      "homework": "Zadania"
+    }
   }
 }

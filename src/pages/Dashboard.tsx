@@ -147,7 +147,12 @@ export default function Dashboard() {
     let pending = false;
     try { pending = sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch {}
     if (!pending) return;
-    try { sessionStorage.removeItem('theralink_welcome_confetti'); } catch {}
+    try {
+      sessionStorage.removeItem('theralink_welcome_confetti');
+      // The tour waits for this moment's confetti to settle, including when
+      // someone reaches home later (e.g. after Find a therapist).
+      sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now() + 250));
+    } catch {}
     const t = setTimeout(() => {
       void import('canvas-confetti')
         .then(({ default: confetti }) => {

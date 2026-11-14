@@ -1298,7 +1298,8 @@
       "tasks": "Görevler",
       "workspace": "Çalışma Alanı",
       "admin": "Faturalandırma ve Plan",
-      "settings": "Ayarlar"
+      "settings": "Ayarlar",
+      "saved": "Kaydedilenler"
     },
     "navAriaLabel": "Terapist navigasyonu",
     "more": "Daha Fazla",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "Yanıt bekleyen istekler",
-    "subtitle": "Alınan veya gönderilen her bağlantı ve seans isteği için tek bir gelen kutusu."
+    "subtitle": "Alınan veya gönderilen her bağlantı ve seans isteği için tek bir gelen kutusu.",
+    "addClient": "Danışan ekle"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "Analitik",
       "profile": "Profil",
       "admin": "Faturalandırma ve Plan",
-      "settings": "Ayarlar"
+      "settings": "Ayarlar",
+      "saved": "Kaydedilenler"
     },
     "ariaNeedsAttention": "{{label}}, ilgi gereken {{count}} öğe",
     "note": "Daha iyi bakım, daha aydınlık günler getirir."
@@ -2855,5 +2858,29 @@
     "successDesc": "{{name}} hakkındaki notunuz inceleme için bir risk işareti olarak kaydedildi.",
     "errorTitle": "Endişe bildirilemedi",
     "errorDesc": "Lütfen tekrar deneyin. Bu sorun devam ederse destek ekibiyle iletişime geçin."
+  },
+  "therapistSaved": {
+    "title": "Kaydedilenler",
+    "subtitle": "Kaydettiğiniz her şey: hızlı notlar, seans notları ve gönderdiğiniz ödevler.",
+    "filterLabel": "Göster",
+    "searchPlaceholder": "Danışan veya metinle ara",
+    "loadError": "Kaydedilenler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "empty": "Henüz kayıt yok. Kaydettiğiniz notlar ve ödevler burada görünür.",
+    "noResults": "Aramanızla eşleşen bir şey yok.",
+    "unknownClient": "Danışan",
+    "openClient": "Çalışma alanında aç",
+    "statusCompleted": "Tamamlandı",
+    "statusOpen": "Henüz yapılmadı",
+    "kinds": {
+      "quick": "Hızlı not",
+      "session": "Seans notu"
+    },
+    "tabs": {
+      "all": "Tümü",
+      "quick": "Hızlı notlar",
+      "session": "Seans notları",
+      "homework": "Ödevler"
+    }
   }
 }

@@ -94,7 +94,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
-                to="/auth?mode=signup"
+                to={isClient ? '/onboarding' : '/auth?mode=signup'}
                 onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
                 className="group inline-flex h-[52px] items-center gap-3 rounded-xl bg-forest px-6 text-[15px] font-medium text-forest-foreground shadow-[0_14px_30px_-14px_hsl(var(--forest)/0.6)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
@@ -102,7 +102,8 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
               <Link
-                to={isClient ? '/auth?mode=signup&redirect=%2Ffind-support' : '/auth?mode=signin'}
+                to={isClient ? '/onboarding?next=%2Ffind-support' : '/auth?mode=signin'}
+                onClick={() => { if (isClient) { try { localStorage.setItem('theralink_role_intent', 'client'); } catch { /* optional */ } } }}
                 className="inline-flex h-[52px] items-center rounded-xl border bg-card/70 px-6 text-[15px] font-medium backdrop-blur transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink)' }}
               >

@@ -1298,7 +1298,8 @@
       "tasks": "任务",
       "workspace": "工作区",
       "admin": "账单与方案",
-      "settings": "设置"
+      "settings": "设置",
+      "saved": "已保存"
     },
     "navAriaLabel": "治疗师导航",
     "more": "更多",
@@ -1570,7 +1571,8 @@
   },
   "therapistRequestsView": {
     "title": "需要回应的请求",
-    "subtitle": "一个收件箱管理所有连接请求和疗程请求——无论是收到的还是发出的。"
+    "subtitle": "一个收件箱管理所有连接请求和疗程请求——无论是收到的还是发出的。",
+    "addClient": "添加来访者"
   },
   "therapistSessionsView": {
     "tabs": {
@@ -1648,7 +1650,8 @@
       "analytics": "数据分析",
       "profile": "档案",
       "admin": "账单与方案",
-      "settings": "设置"
+      "settings": "设置",
+      "saved": "已保存"
     },
     "ariaNeedsAttention": "{{label}}，{{count}} 项需要关注",
     "note": "更好的照护，带来更明亮的日子。"
@@ -2855,5 +2858,29 @@
     "successDesc": "你关于{{name}}的记录已作为风险标记保存，供审核。",
     "errorTitle": "无法标记担忧",
     "errorDesc": "请重试。如果问题持续存在，请联系支持团队。"
+  },
+  "therapistSaved": {
+    "title": "已保存",
+    "subtitle": "你保存的所有内容：快速笔记、会谈笔记和已发送的作业。",
+    "filterLabel": "显示",
+    "searchPlaceholder": "按来访者或内容搜索",
+    "loadError": "无法加载已保存的内容。",
+    "retry": "重试",
+    "empty": "还没有保存任何内容。你保存的笔记和作业会显示在这里。",
+    "noResults": "没有符合搜索的结果。",
+    "unknownClient": "来访者",
+    "openClient": "在工作区打开",
+    "statusCompleted": "已完成",
+    "statusOpen": "尚未完成",
+    "kinds": {
+      "quick": "快速笔记",
+      "session": "会谈笔记"
+    },
+    "tabs": {
+      "all": "全部",
+      "quick": "快速笔记",
+      "session": "会谈笔记",
+      "homework": "作业"
+    }
   }
 }

@@ -110,7 +110,7 @@ export default function Reset() {
               </div>
               <div className="space-y-3">
                 <Button asChild size="lg" className="w-full">
-                  <Link to="/auth?mode=signup">{t("reset.createAccount")}</Link>
+                  <Link to="/onboarding">{t("reset.createAccount")}</Link>
                 </Button>
                 <Button variant="outline" className="w-full" onClick={() => { setRound(0); setStep(0); setGround(0); setPhase("breathe"); }}>
                   {t("reset.again")}

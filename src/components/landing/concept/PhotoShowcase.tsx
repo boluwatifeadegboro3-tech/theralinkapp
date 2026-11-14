@@ -15,9 +15,9 @@ type Tile = { id: string; img: string; title: string; body: string; to: string }
 
 const CLIENT: Tile[] = [
   { id: 'anxiety', img: anxiety, title: 'Anxiety and panic', body: 'Guided steps to slow your breathing and body down.', to: '/reset' },
-  { id: 'sleep', img: sleep, title: 'Sleep', body: 'Wind down when your mind will not switch off.', to: '/auth?mode=signup' },
-  { id: 'lowMood', img: lowMood, title: 'Low mood', body: 'Small, practical actions for heavy days.', to: '/auth?mode=signup' },
-  { id: 'burnout', img: burnout, title: 'Stress and burnout', body: 'Programmes that help you recover your energy.', to: '/auth?mode=signup' },
+  { id: 'sleep', img: sleep, title: 'Sleep', body: 'Wind down when your mind will not switch off.', to: '/onboarding' },
+  { id: 'lowMood', img: lowMood, title: 'Low mood', body: 'Small, practical actions for heavy days.', to: '/onboarding' },
+  { id: 'burnout', img: burnout, title: 'Stress and burnout', body: 'Programmes that help you recover your energy.', to: '/onboarding' },
 ];
 const THERAPIST: Tile[] = [
   { id: 'between', img: workspace, title: 'Between-session support', body: 'Assign homework and see what clients complete.', to: '/become-therapist' },
