@@ -90,7 +90,9 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
 
           {sub && <p className="mt-3 text-[17px] text-muted-foreground">{sub}</p>}
         </div>
-
+        <p className="hidden lg:block max-w-[220px] pb-2 font-display italic text-[17px] leading-snug text-muted-foreground">
+          {t('dashboardPage.bannerLine', { defaultValue: 'A healthier mind is a kinder tomorrow.' })}
+        </p>
       </div>
 
     </motion.section>

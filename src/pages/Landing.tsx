@@ -115,7 +115,7 @@ export default function Landing() {
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
       <nav
-        className="landing-nav sticky left-0 right-0 z-50 px-6 md:px-12 flex items-center justify-between backdrop-blur-md"
+        className="landing-nav sticky left-0 right-0 z-50 gap-3 px-4 sm:px-6 md:px-12 flex items-center justify-between backdrop-blur-md"
         style={{
           top: 0,
           height: 'calc(4rem + env(safe-area-inset-top))',
@@ -125,8 +125,8 @@ export default function Landing() {
         }}
       >
 
-        <Link to="/" className="flex items-center gap-2.5 font-display text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
-          <TheralinkLogo size="sm" className="h-8" />
+        <Link to="/" className="flex shrink-0 items-center gap-2 font-display text-[21px] md:text-[24px] tracking-tight" style={{ color: 'hsl(var(--forest))' }}>
+          <TheralinkLogo size="sm" className="h-7 md:h-8" />
           Theralink
         </Link>
         <div className="hidden lg:flex items-center gap-8">
@@ -159,11 +159,11 @@ export default function Landing() {
             {t('concept.getStarted', 'Get started')}
           </Link>
         </div>
-        <div className="md:hidden flex items-center gap-1.5">
-          <LanguageSelector className="h-8 w-8" />
+        <div className="md:hidden flex items-center gap-2">
+          <LanguageSelector className="h-9 w-9" />
           <Link
             to="/auth"
-            className={`inline-flex items-center justify-center h-8 px-3 rounded-full text-[13px] font-medium border whitespace-nowrap ${tapScaleClass}`}
+            className={`inline-flex items-center justify-center h-9 px-3.5 rounded-full text-[13px] font-medium border whitespace-nowrap ${tapScaleClass}`}
             style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)', ...tapStyle }}
           >
             {t('nav.signIn')}
@@ -171,7 +171,7 @@ export default function Landing() {
           <Link
             to={audience === 'therapist' ? '/auth?mode=signup' : '/onboarding'}
             onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
-            className={`inline-flex items-center justify-center h-8 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap ${tapScaleClass}`}
+            className={`inline-flex items-center justify-center h-9 px-4 rounded-full text-[13px] font-medium whitespace-nowrap ${tapScaleClass}`}
             style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--forest-foreground))', ...tapStyle }}
           >
             {t('nav.signUp')}

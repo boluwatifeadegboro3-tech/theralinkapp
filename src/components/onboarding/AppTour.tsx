@@ -672,7 +672,7 @@ function CenteredStep({ children, onDismiss }: { children: ReactNode; onDismiss:
 
 const SPOTLIGHT_PAD = 7;
 const CARD_GAP = 14;
-const CARD_WIDTH = 220;
+const CARD_WIDTH = 340;
 const CARD_ESTIMATED_HEIGHT = 150;
 
 /**
@@ -744,7 +744,7 @@ function SpotlightStep({
       />
       <motion.div
         data-testid="tour-spotlight-highlight"
-        className="fixed z-[61] rounded-xl pointer-events-none shadow-[0_0_0_9999px_hsl(var(--foreground)/0.32)]"
+        className="fixed z-[61] rounded-2xl pointer-events-none shadow-[0_0_0_9999px_hsl(var(--foreground)/0.45)]"
         initial={{ opacity: 0 }}
         animate={{
           opacity: 1,
@@ -757,7 +757,7 @@ function SpotlightStep({
         transition={springTransition}
       />
       <motion.div
-        className="fixed z-[62] rounded-xl pointer-events-none border border-primary ring-2 ring-primary/15"
+        className="fixed z-[62] rounded-2xl pointer-events-none border-2 border-primary/70 shadow-[0_0_0_6px_hsl(var(--primary)/0.18),0_0_36px_8px_hsl(var(--primary)/0.35)]"
         initial={{ opacity: 0 }}
         animate={{
           opacity: 1,
@@ -785,7 +785,7 @@ function SpotlightStep({
               placeBelow ? '-top-[5px]' : 'top-[calc(100%-5px)]',
             )}
           />
-          <div className="relative bg-card rounded-xl border border-border/70 overflow-hidden shadow-lift">
+          <div className="relative bg-card rounded-2xl border border-border/70 overflow-hidden shadow-lift">
             {children}
           </div>
         </div>
@@ -819,64 +819,56 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
   // A plain "Next" with nothing else going on collapses to an icon-only
   // button; a step with its own action, or the final step's real CTA, keeps
   // a labeled button so its meaning doesn't get lost.
-  const nextIsIconOnly = !isCentered && !current.action;
-
+  
   return (
-    <div className={cn('space-y-2.5', isCentered ? 'p-6' : 'p-4')}>
+    <div className={cn(isCentered ? 'p-6 space-y-2.5' : 'p-5 space-y-3')}>
       {!isCentered && (
-        <div className="flex items-center justify-center gap-1" aria-hidden="true">
-          {Array.from({ length: totalSteps }).map((_, i) => (
-            <span
-              key={i}
-              className={cn(
-                'h-1 rounded-full bg-muted transition-all duration-200',
-                i === step ? 'w-3.5 bg-primary' : 'w-1',
-              )}
-            />
-          ))}
-        </div>
+        <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+          {t('appTour.chrome.stepOf', { current: step + 1, total: totalSteps })}
+        </span>
       )}
-      <span className="sr-only">{t('appTour.chrome.stepOf', { current: step + 1, total: totalSteps })}</span>
+      {isCentered && (
+        <span className="sr-only">{t('appTour.chrome.stepOf', { current: step + 1, total: totalSteps })}</span>
+      )}
       <AnimatePresence mode="wait">
           <motion.div
             key={step}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            className="space-y-1"
+            className="space-y-1.5"
           >
             {isCentered && current.showLogo && (
-              <img
-                src={theralinkLogo}
-                alt="Theralink"
-                width={72}
-                height={72}
-                className="w-9 h-9 object-contain mx-auto mb-1"
-              />
+              <img src={theralinkLogo} alt="Theralink" width={72} height={72} className="w-10 h-10 object-contain mx-auto mb-1" />
             )}
             {current.isNew && (
-              <span className="block text-center text-[10px] font-semibold uppercase tracking-wide text-primary">
+              <span className={cn('block text-[10px] font-semibold uppercase tracking-wide text-primary', isCentered && 'text-center')}>
                 {t('appTour.chrome.newStep')}
               </span>
             )}
-            <div className="text-center space-y-1">
-              <h2 className="text-[15px] font-semibold text-foreground leading-snug">{current.title}</h2>
+            <div className={cn('space-y-1.5', isCentered && 'text-center')}>
+              <h2 className={cn('font-display text-foreground leading-snug', isCentered ? 'text-xl' : 'text-[19px]')}>{current.title}</h2>
               {typeof current.body === 'string' ? (
-                <p className="text-[13px] text-muted-foreground leading-relaxed">{current.body}</p>
+                <p className="text-[13.5px] text-muted-foreground leading-relaxed">{current.body}</p>
               ) : (
                 current.body
               )}
             </div>
           </motion.div>
       </AnimatePresence>
-      {/* The screen action sits on its own row so it can't be mis-tapped
-          for "Continue tour" directly beneath it. */}
       {current.action && (
-        <div className="flex justify-center pt-1">
-          <Button type="button" size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onAction}>
+        <div className={cn('flex pt-1', isCentered && 'justify-center')}>
+          <Button type="button" size="sm" variant="outline" className="h-8 gap-1 px-3 text-xs" onClick={onAction}>
             {current.action.label}<ChevronRight className="w-3.5 h-3.5" />
           </Button>
+        </div>
+      )}
+      {!isCentered && (
+        <div className="flex items-center justify-center gap-2 pt-1" aria-hidden="true">
+          {Array.from({ length: totalSteps }).map((_, i) => (
+            <span key={i} className={cn('h-2 w-2 rounded-full transition-colors duration-200', i === step ? 'bg-primary' : 'bg-muted')} />
+          ))}
         </div>
       )}
       {isCentered ? (
@@ -895,38 +887,30 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
           )}
         </div>
       ) : (
-        <div className="flex items-center justify-between gap-2 border-t border-border/70 -mx-4 px-4 pt-3 mt-2">
+        <div className="grid grid-cols-3 items-center gap-2 pt-1">
+          <div>
+            {step > 0 && (
+              <Button type="button" variant="outline" size="sm" onClick={onBack} aria-label={t('appTour.chrome.previousStep')} className="h-9 px-3 text-xs">
+                <ChevronLeft className="w-3.5 h-3.5" />{t('appTour.chrome.back', { defaultValue: 'Back' })}
+              </Button>
+            )}
+          </div>
           <button
             type="button"
             onClick={onDismiss}
-            className="h-8 px-2 shrink-0 whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="h-9 justify-self-center whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             {t('appTour.chrome.skipTour')}
           </button>
-          <div className="flex min-w-0 items-center justify-end gap-2">
-            {step > 0 && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={onBack}
-                aria-label={t('appTour.chrome.previousStep')}
-                className="h-8 w-8 shrink-0 p-0"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </Button>
-            )}
-            <Button
-              type="button"
-              size="sm"
-              className="h-8 min-w-0 gap-1 px-3.5 text-xs"
-              onClick={onNext}
-              aria-label={nextIsIconOnly ? current.cta : undefined}
-            >
-              <span className="truncate">{current.action ? t('appTour.chrome.continueTour') : current.cta}</span>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-            </Button>
-          </div>
+          <Button
+            type="button"
+            size="sm"
+            className="h-9 min-w-0 justify-self-end gap-1 px-4 text-xs"
+            onClick={onNext}
+          >
+            <span className="truncate">{current.action ? t('appTour.chrome.continueTour') : current.cta}</span>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          </Button>
         </div>
       )}
     </div>

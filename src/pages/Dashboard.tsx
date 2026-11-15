@@ -42,6 +42,7 @@ import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
+import { HomeSideRail } from '@/components/dashboard/HomeSideRail';
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
 import { FeatureDiscoveryCard } from '@/components/dashboard/FeatureDiscoveryCard';
 import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
@@ -293,7 +294,7 @@ export default function Dashboard() {
       <AppScrollContainer id="main-content" className="pt-16 lg:pt-0">
         <AddToHomeBanner />
         <DesktopShell
-          rightRail={hasSuggestionRail ? <TherapistSuggestionCard /> : undefined}
+          rightRail={<div className="space-y-4"><HomeSideRail nickname={profile?.nickname} />{hasSuggestionRail && <TherapistSuggestionCard />}</div>}
         >
           <PageContainer size="default" insetFromShell className="pt-4 pb-8 md:pb-12">
             <div className="space-y-6 min-w-0">
@@ -304,10 +305,10 @@ export default function Dashboard() {
               </PageErrorBoundary>
 
               {/* Phone-only calm photo banner, as in the approved phone design. */}
-              <div className="relative overflow-hidden rounded-3xl lg:hidden">
-                <img src={homeValley} alt="" width={900} height={480} loading="eager" decoding="async" fetchPriority="high" className="h-36 w-full object-cover bg-muted" />
+              <div className="relative overflow-hidden rounded-3xl">
+                <img src={homeValley} alt="" width={900} height={480} loading="eager" decoding="async" fetchPriority="high" className="h-36 lg:h-52 w-full object-cover bg-muted" />
                 <div className="absolute inset-0 bg-gradient-to-r from-forest/75 via-forest/35 to-transparent" aria-hidden="true" />
-                <p className="absolute inset-y-0 left-0 flex max-w-[70%] items-center px-5 font-display text-xl leading-snug text-forest-foreground">
+                <p className="absolute inset-y-0 left-0 flex max-w-[70%] items-center px-5 font-display text-xl lg:text-3xl leading-snug text-forest-foreground">
                   {tCommon('dashboardPage.bannerLine', { ns: 'dashboard', defaultValue: 'A healthier mind is a kinder tomorrow.' })}
                 </p>
               </div>
@@ -343,20 +344,29 @@ export default function Dashboard() {
 
               {/* Quiet pair under Today's Focus: how are you right now, and this week. */}
               <FadeInSection index={1}>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 xl:grid-cols-2">
                   <PageErrorBoundary>
                     <div data-tour="checkin-quick" className="h-full">
                       <QuickCheckInCard />
                     </div>
                   </PageErrorBoundary>
-                  <WeekDotsCard checkIns={checkIns} loading={dashboardLoading} />
+                  <PageErrorBoundary>
+                    <div className="rounded-2xl border border-border/70 bg-card p-4 md:p-5">
+                      <RightNowSection />
+                    </div>
+                  </PageErrorBoundary>
                 </div>
               </FadeInSection>
 
               <FadeInSection index={2}>
-                <PageErrorBoundary>
-                  <RightNowSection />
-                </PageErrorBoundary>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <WeekDotsCard checkIns={checkIns} loading={dashboardLoading} />
+                  <PageErrorBoundary>
+                    <div data-tour="saved-work" className="h-full">
+                      <SavedWorkCard />
+                    </div>
+                  </PageErrorBoundary>
+                </div>
               </FadeInSection>
 
               {/* YOUR SUPPORT — everything about the therapist relationship
@@ -376,11 +386,6 @@ export default function Dashboard() {
                 <div>
                   <SectionHeader label={tCommon('dashboardPage.explore', { ns: 'dashboard' })} />
                   <div className="space-y-3">
-                    <PageErrorBoundary>
-                      <div data-tour="saved-work">
-                        <SavedWorkCard />
-                      </div>
-                    </PageErrorBoundary>
                     <PageErrorBoundary>
                       <TheraProactiveNudge />
                     </PageErrorBoundary>

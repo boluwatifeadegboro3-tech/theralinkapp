@@ -148,3 +148,5 @@
 - [x] Get Help: one country open at a time, duplicate helplines hidden
 - [ ] Live Google/Apple sign-in, real-phone test, fresh sign-up test (needs you / a device)
 - [ ] Ad budget and marketplace listing (your decision)
+- [x] Roomier phone header on the landing page
+- [x] Home screen and tour restyled to the approved pictures
