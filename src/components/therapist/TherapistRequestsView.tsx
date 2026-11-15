@@ -12,7 +12,7 @@ export function TherapistRequestsView({ onAddClient }: { onAddClient?: () => voi
   const { t } = useTranslation('therapist');
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full">
-      <div className="mb-4 flex items-start justify-between gap-3">
+      <div className="mb-6 flex items-start justify-between gap-3">
         <div className="min-w-0">
         <h1 className="text-xl font-semibold text-foreground">{t('therapistRequestsView.title')}</h1>
         <p className="text-sm text-muted-foreground mt-1">
@@ -26,7 +26,9 @@ export function TherapistRequestsView({ onAddClient }: { onAddClient?: () => voi
           </Button>
         )}
       </div>
-      <SessionRequestsCard />
+      <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+        <SessionRequestsCard />
+      </div>
     </div>
   );
 }

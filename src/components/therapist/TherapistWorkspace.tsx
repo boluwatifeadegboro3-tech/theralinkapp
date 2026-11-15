@@ -22,8 +22,9 @@ import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, CalendarPlus,
-   MessageCircle, ChevronRight, Brain, Flag, Download
+   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal
 } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client, Assignment } from './types';
@@ -320,35 +321,59 @@ export function TherapistWorkspace({
 
 
   return (
-    <div className="space-y-6 min-w-0">
-      {/* Header + Client Select */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-          <div className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-primary" />
-            <h3 className="text-lg font-semibold text-foreground">{t('workspace.title')}</h3>
+    <div className="space-y-5 min-w-0">
+      {/* Header card: client, main actions, overflow menu */}
+      <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <div className="flex items-center gap-2">
+              <ClipboardList className="h-5 w-5 text-primary" />
+              <h3 className="text-lg font-semibold text-foreground">{t('workspace.title')}</h3>
+              {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
+            </div>
+            <Select value={selectedClientId} onValueChange={handleClientChange}>
+              <SelectTrigger className="w-full sm:w-56" aria-label={t('clients.selectClient')}>
+                <SelectValue placeholder={t('clients.selectClient')} />
+              </SelectTrigger>
+              <SelectContent>
+                {activeClients.map((c) => (
+                  <SelectItem key={c.client_user_id} value={c.client_user_id}>
+                    {c.profile.nickname || 'Client'}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
-          <Select value={selectedClientId} onValueChange={handleClientChange}>
-            <SelectTrigger className="w-full sm:w-64" aria-label={t('clients.selectClient')}>
-              <SelectValue placeholder={t('clients.selectClient')} />
-            </SelectTrigger>
-            <SelectContent>
-              {activeClients.map((c) => (
-                <SelectItem key={c.client_user_id} value={c.client_user_id}>
-                  {c.profile.nickname || 'Client'}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
+          <div className="flex items-center gap-2">
+            <Button type="button" size="sm" className="h-9 flex-1 gap-1.5 rounded-full px-4 text-xs sm:flex-none" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
+              <CalendarPlus className="h-3.5 w-3.5" /> Schedule session
+            </Button>
+            <Button type="button" size="sm" variant="outline" className="h-9 flex-1 gap-1.5 rounded-full px-4 text-xs sm:flex-none" onClick={() => {
+              if (!joinableSession) return;
+              const url = getJoinUrl(joinableSession);
+              if (url) window.open(url, '_blank', 'noopener,noreferrer');
+            }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
+              <Video className="h-3.5 w-3.5" /> {t('workspace.videoCall')}
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" size="icon" variant="ghost" className="h-9 w-9 shrink-0 rounded-full" aria-label={t('workspace.showMoreOptionsAriaLabel')}>
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={handleExportSummary} disabled={!selectedClientId || exportingSummary}>
+                  <Download className="mr-2 h-3.5 w-3.5" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-destructive focus:text-destructive" disabled={!selectedClientId} onSelect={() => { setFlagConcernDraft(''); setFlagConcernOpen(true); }}>
+                  <Flag className="mr-2 h-3.5 w-3.5" /> {t('workspace.flagConcern')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
       </div>
 
-      {/* One stable navigation and action rail for the selected client.
-          A segmented pill group reads at a glance which tab is active —
-          the previous 2px underline was easy to miss, which was most of
-          why this screen read as unstructured even though it was already
-          tabbed. */}
       <div className="relative -mx-1">
         <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 bg-muted/60 border border-border rounded-xl p-1 overflow-x-auto scrollbar-hide pr-9 scroll-smooth">
           {tabs.map((tab) => (
@@ -374,39 +399,6 @@ export function TherapistWorkspace({
             <ChevronRight className="h-4 w-4" />
           </Button>
         )}
-      </div>
-
-      {/* Bordered pills, visually distinct from the tab rail above so they
-          don't read as more tabs. */}
-      <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
-            <CalendarPlus className="h-3.5 w-3.5" /> Schedule session
-          </Button>
-          <Button type="button" variant="outline" className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium" onClick={() => {
-            if (!joinableSession) return;
-            const url = getJoinUrl(joinableSession);
-            if (url) window.open(url, '_blank', 'noopener,noreferrer');
-          }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
-            <Video className="h-3.5 w-3.5" /> {t('workspace.videoCall')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium border-destructive/30 text-destructive hover:bg-destructive/5"
-            onClick={() => { setFlagConcernDraft(''); setFlagConcernOpen(true); }}
-            disabled={!selectedClientId}
-          >
-            <Flag className="h-3.5 w-3.5" /> {t('workspace.flagConcern')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-8 rounded-full shrink-0 gap-1.5 px-3 text-xs font-medium"
-            onClick={handleExportSummary}
-            disabled={!selectedClientId || exportingSummary}
-          >
-            <Download className="h-3.5 w-3.5" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
-          </Button>
       </div>
 
 

@@ -896,30 +896,25 @@ function TourCardBody({ t, step, totalSteps, current, isLast, variant, onNext, o
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-3 items-center gap-2 pt-1">
-          <div>
-            {step > 0 && (
-              <Button type="button" variant="outline" size="sm" onClick={onBack} aria-label={t('appTour.chrome.previousStep')} className="h-9 px-3 text-xs">
+        <div className="space-y-2 pt-1">
+          <div className="flex items-center justify-between gap-2">
+            {step > 0 ? (
+              <Button type="button" variant="outline" size="sm" onClick={onBack} aria-label={t('appTour.chrome.previousStep')} className="h-9 shrink-0 px-3 text-xs">
                 <ChevronLeft className="w-3.5 h-3.5" />{t('appTour.chrome.back', { defaultValue: 'Back' })}
               </Button>
-            )}
+            ) : <span />}
+            <Button type="button" size="sm" className="h-9 min-w-0 gap-1 px-4 text-xs" onClick={onNext}>
+              <span className="truncate">{current.action ? t('appTour.chrome.continueTour') : current.cta}</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+            </Button>
           </div>
           <button
             type="button"
             onClick={onDismiss}
-            className="h-9 justify-self-center whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="block h-8 w-full text-center text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             {t('appTour.chrome.skipTour')}
           </button>
-          <Button
-            type="button"
-            size="sm"
-            className="h-9 min-w-0 justify-self-end gap-1 px-4 text-xs"
-            onClick={onNext}
-          >
-            <span className="truncate">{current.action ? t('appTour.chrome.continueTour') : current.cta}</span>
-            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-          </Button>
         </div>
       )}
     </div>

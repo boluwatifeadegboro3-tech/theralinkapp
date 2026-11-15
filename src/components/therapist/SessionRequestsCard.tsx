@@ -554,7 +554,7 @@ export function SessionRequestsCard() {
           </button>
         </div>
 
-        <section className="space-y-2">
+        <section className="space-y-3">
           <p className="text-xs text-muted-foreground">
             {requestTab === 'connection' ? t('sessionRequestsCard.connectionRequestsDesc') : t('sessionRequestsCard.sessionRequestsDesc')}
           </p>
@@ -563,7 +563,7 @@ export function SessionRequestsCard() {
               {requestTab === 'connection' ? t('sessionRequestsCard.noConnectionRequests') : t('sessionRequestsCard.noSessionRequests')}
             </p>
           ) : (
-            <div className="space-y-2">{activeOpen.map(renderRow)}</div>
+            <div className="space-y-3">{activeOpen.map(renderRow)}</div>
           )}
         </section>
 
