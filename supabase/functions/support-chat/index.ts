@@ -32,6 +32,7 @@ const TOOLKIT_TOOL_IDS = [
   "crisis-plan", "relapse-prevention",
   "session-prep", "weekly-reflection", "worry-time", "change-readiness", "communication-templates", "social-confidence",
   "reset", "focus-block", "burnout-check",
+  "panic-reset", "racing-heart-reset", "sensory-reset", "anger-cool-down", "restless-release", "cant-sleep-settle",
   "phq9", "gad7", "who5", "dass21", "core10", "ors", "srs", "assessment-history",
 ];
 

@@ -56,6 +56,8 @@ describe('resolveToolkitToolRoute', () => {
     expect(resolveToolkitToolRoute('reset')).toBe('/emergency-calm');
     expect(resolveToolkitToolRoute('phq9')).toBe('/assessment/phq9');
     expect(resolveToolkitToolRoute('assessment-history')).toBe('/assessment/history');
+    expect(resolveToolkitToolRoute('panic-reset')).toBe('/moments/panicky');
+    expect(resolveToolkitToolRoute('cant-sleep-settle')).toBe('/moments/cant-sleep');
   });
 
   it('never resolves a hallucinated, unknown, or empty id', () => {

@@ -1,3 +1,4 @@
+import { useRef, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -19,6 +20,24 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
   const reduce = useReducedMotion();
   const rise = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay, ease } };
+
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Arrow keys move between the audience tabs; Home/End jump to the ends.
+  const onTabListKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const tabs = Array.from(tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? []);
+    const current = tabs.indexOf(document.activeElement as HTMLElement);
+    if (current === -1) return;
+    const next =
+      event.key === 'ArrowRight' ? (current + 1) % tabs.length
+        : event.key === 'ArrowLeft' ? (current - 1 + tabs.length) % tabs.length
+          : event.key === 'Home' ? 0
+            : event.key === 'End' ? tabs.length - 1
+              : -1;
+    if (next === -1) return;
+    event.preventDefault();
+    tabs[next].focus();
+  };
 
   const isClient = audience === 'client';
 
@@ -44,12 +63,14 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
           <motion.p {...rise(0)} className="mb-4 text-[15px] font-medium tracking-tight md:text-[16px]" style={{ color: 'var(--ll-ink)' }}>
             {t('editorialHero.sectionHeading')}
           </motion.p>
-          {/* Audience selector */}
+          {/* Audience selector — minimalist underline tabs */}
           <motion.div
             {...rise(0)}
-            className="mb-10 grid w-full max-w-[620px] grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-1 sm:rounded-full sm:border sm:bg-card sm:p-1 sm:shadow-sm md:h-16"
-            style={{ borderColor: 'hsl(var(--sage))' }}
+            ref={tabsRef}
+            onKeyDown={onTabListKeyDown}
+            className="mb-9 flex w-full max-w-[620px] flex-wrap items-center gap-x-5 gap-y-3"
             role="tablist"
+            aria-orientation="horizontal"
             aria-label={t('editorialHero.audienceAriaLabel')}
           >
             {(['therapist', 'client'] as const).map((a) => (
@@ -58,9 +79,8 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 type="button"
                 role="tab"
                 aria-selected={audience === a}
-                aria-pressed={audience === a}
                 onClick={() => onAudienceChange(a)}
-                className={`min-h-[52px] rounded-full border border-border bg-card px-5 py-3 text-[15px] sm:border-0 sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium leading-[1.15] transition-all md:rounded-full md:py-0 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'border-forest bg-forest text-forest-foreground shadow-md' : 'sm:bg-transparent text-muted-foreground hover:text-foreground'}`}
+                className={`rounded-sm border-b-2 px-1.5 pb-2 text-[14.5px] font-medium tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[15px] ${audience === a ? 'border-forest text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
               >
                 {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
               </button>
@@ -69,7 +89,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
               to="/organisations"
               role="tab"
               aria-selected={false}
-              className="flex min-h-[52px] items-center justify-center rounded-full border border-border bg-card px-5 py-3 sm:border-0 sm:bg-transparent text-center text-[15px] sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium md:rounded-full md:py-0 leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
+              className="rounded-sm border-b-2 border-transparent px-1.5 pb-2 text-[14.5px] font-medium tracking-tight text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[15px]"
             >
               {t('editorialHero.audienceOrganisation', 'For organisations')}
             </Link>
