@@ -461,6 +461,18 @@ export default function Auth() {
     setOauthLoading(null);
   };
 
+  // New clients answer onboarding (steps 1-7) before an account exists, so
+  // sign-up is only offered once those answers are saved on this device.
+  useEffect(() => {
+    if (mode !== 'signup' || authLoading || user) return;
+    if (readGuestDraft()?.ready) return;
+    if (searchParams.get('redirect') || searchParams.get('role') || searchParams.get('email')) return;
+    let intent: string | null = null;
+    try { intent = localStorage.getItem('theralink_role_intent'); } catch { /* optional */ }
+    if (intent === 'therapist') return;
+    navigate('/onboarding', { replace: true });
+  }, [mode, authLoading, user, searchParams, navigate]);
+
   const handleModeChange = (newMode: AuthMode) => {
     setMode(newMode);
     setErrors({});
