@@ -31,7 +31,6 @@ import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { ScrollFade } from '@/components/landing/ScrollFade';
 import { GsapReveal } from '@/components/landing/GsapReveal';
 import { tapStyle, tapScaleClass } from '@/components/landing/microInteractions';
-import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
 const LandingFAQ = lazyWithRetry(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })));
@@ -181,7 +180,6 @@ export default function Landing() {
 
       </nav>
 
-      <AddToHomeBanner />
 
       <main className="flex-1">
         <ConceptHero audience={audience} onAudienceChange={setAudience} />

@@ -140,19 +140,8 @@ export default function Toolkit() {
               }}
             />
 
-            {view === 'exercises' && (
-              <TopicShelves
-                onOpenTool={(id) => {
-                  const next = new URLSearchParams(params);
-                  next.delete('view');
-                  next.set('tool', id);
-                  setParams(next, { replace: true });
-                }}
-              />
-            )}
-
             <div
-              className="mt-8 grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1"
+              className="mt-6 grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1"
               role="tablist"
               aria-label={t('toolkitPage.sectionsAriaLabel')}
             >
@@ -180,6 +169,17 @@ export default function Toolkit() {
                 );
               })}
             </div>
+            {view === 'exercises' && (
+              <TopicShelves
+                onOpenTool={(id) => {
+                  const next = new URLSearchParams(params);
+                  next.delete('view');
+                  next.set('tool', id);
+                  setParams(next, { replace: true });
+                }}
+              />
+            )}
+
           </>
         )}
 

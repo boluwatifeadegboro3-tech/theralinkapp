@@ -100,6 +100,7 @@ export default function Library() {
   const guide = LIBRARY_GUIDES.find((g) => g.id === params.get('guide')) ?? null;
   useEffect(() => { window.scrollTo({ top: 0 }); }, [guide?.id]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
+  const [section, setSection] = useState<'reads' | 'programmes'>('reads');
   const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
@@ -268,10 +269,16 @@ export default function Library() {
             {t('libraryPage.description')}
           </p>
         </div>
-        <div className="grid gap-3 rounded-2xl border border-card-border/70 bg-card p-4 text-sm sm:grid-cols-2">
-          <p><span className="font-medium text-foreground">Programmes</span><span className="text-muted-foreground"> — step-by-step courses you follow over a few weeks.</span></p>
-          <p><span className="font-medium text-foreground">Short reads</span><span className="text-muted-foreground"> — one idea in five minutes, further down this page.</span></p>
+        <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
+          {([['reads','Short reads','5 minutes, one idea'],['programmes','Programmes','Step by step, over weeks']] as const).map(([id,label,hint]) => (
+            <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
+              className={cn('rounded-full px-3 py-2 text-sm font-medium transition-all duration-200', section===id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
+              {label}<span className="block text-[11px] font-normal text-muted-foreground">{hint}</span>
+            </button>
+          ))}
         </div>
+        {section === 'programmes' && (<>
+        <p className="text-sm text-muted-foreground">Programmes are guided courses you follow lesson by lesson over a few weeks. You can have one running at a time.</p>
         {featured.length > 0 && (
           <ul className="grid gap-4 sm:grid-cols-2" aria-label={t('libraryPage.programsTitle')}>
             {featured.map((tr) => (
@@ -337,7 +344,9 @@ export default function Library() {
             <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
           </div>
         </button>
+        </>)}
 
+        {section === 'reads' && (<>
         {recentlyViewed.length > 0 && (
           <section>
             <div className="flex items-center gap-2 mb-3">
@@ -360,7 +369,6 @@ export default function Library() {
         )}
 
         <section>
-          <h2 className="font-display text-xl text-foreground mb-1">Short reads</h2>
           <p className="text-sm text-muted-foreground mb-4">5-minute reads you can open any time. Each explains one idea and ends with a question you can answer and save.</p>
 
           <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 mb-4">
@@ -419,6 +427,7 @@ export default function Library() {
             })}
           </div>
         </section>
+        </>)}
 
         <p className="text-xs text-muted-foreground text-center pt-2">
           {t('libraryPage.footer')}
