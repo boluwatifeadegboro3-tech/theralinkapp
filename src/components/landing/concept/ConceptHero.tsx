@@ -41,10 +41,13 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
       <div className="relative mx-auto grid max-w-[1280px] gap-12 px-6 pb-16 pt-12 md:px-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-24">
         {/* Copy */}
         <div className="max-w-[620px]">
-          {/* Audience selector — same two tabs as before */}
+          <motion.p {...rise(0)} className="mb-4 text-[15px] font-medium tracking-tight md:text-[16px]" style={{ color: 'var(--ll-ink)' }}>
+            {t('editorialHero.sectionHeading')}
+          </motion.p>
+          {/* Audience selector */}
           <motion.div
             {...rise(0)}
-            className="mb-8 grid min-h-[52px] w-full max-w-[620px] grid-cols-3 gap-1 rounded-2xl border bg-card p-1 shadow-sm md:h-16 md:rounded-full"
+            className="mb-10 grid w-full max-w-[620px] grid-cols-1 gap-2 rounded-2xl sm:grid-cols-3 sm:gap-1 md:h-16 border bg-card p-1 shadow-sm md:h-16 md:rounded-full"
             style={{ borderColor: 'hsl(var(--sage))' }}
             role="tablist"
             aria-label={t('editorialHero.audienceAriaLabel')}
@@ -57,7 +60,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 aria-selected={audience === a}
                 aria-pressed={audience === a}
                 onClick={() => onAudienceChange(a)}
-                className={`h-full rounded-xl px-1.5 py-2 text-[12.5px] font-medium leading-[1.15] transition-all md:rounded-full md:py-0 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'bg-forest text-forest-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`min-h-[48px] rounded-xl px-4 py-3 text-[15px] sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium leading-[1.15] transition-all md:rounded-full md:py-0 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'bg-forest text-forest-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
               </button>
@@ -66,19 +69,16 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
               to="/organisations"
               role="tab"
               aria-selected={false}
-              className="flex h-full items-center justify-center rounded-xl px-1.5 py-2 text-center text-[12.5px] font-medium md:rounded-full md:py-0 leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
+              className="flex min-h-[48px] items-center justify-center rounded-xl px-4 py-3 text-center text-[15px] sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium md:rounded-full md:py-0 leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
             >
               {t('editorialHero.audienceOrganisation', 'For organisations')}
             </Link>
           </motion.div>
 
           <motion.div key={audience} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-            <p className="text-[13px] font-medium tracking-tight" style={{ color: 'var(--ll-ink-light)' }}>
-              {t('editorialHero.sectionHeading')}
-            </p>
             <h1
               id="hero-heading"
-              className="mt-4 font-display text-[40px] leading-[1.06] tracking-tight md:text-[56px] lg:text-[62px]"
+              className=" font-display text-[40px] leading-[1.06] tracking-tight md:text-[56px] lg:text-[62px]"
               style={{ color: 'hsl(var(--forest))' }}
             >
               <Trans
