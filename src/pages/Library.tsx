@@ -10,7 +10,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { TrackFinder } from '@/components/tracks/TrackFinder';
+import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
@@ -184,6 +184,13 @@ export default function Library() {
     })
     .filter((x): x is { id: string; name: string; description: string | null; photo: string } => Boolean(x));
 
+  const finderItems = useMemo<FinderItem[]>(() => [
+    ...LIBRARY_GUIDES.map((g) => ({ id: `guide:${g.id}`, title: g.title, detail: g.summary, kind: 'Short read', meta: `${g.minutes} min`, text: `${g.title} ${g.summary} ${g.category}` })),
+    ...tracks.map((tr) => ({ id: `track:${tr.id}`, title: tr.name, detail: tr.description ?? '', kind: 'Programme', text: `${tr.name} ${tr.description ?? ''}` })),
+  ], [tracks]);
+  const featuredIds = new Set(featured.map((f) => f.id));
+  const otherTracks = tracks.filter((tr) => !featuredIds.has(tr.id));
+
   const visibleGuides = activeCategory ? LIBRARY_GUIDES.filter((g) => g.category === activeCategory) : LIBRARY_GUIDES;
 
   return (
@@ -269,6 +276,18 @@ export default function Library() {
             {t('libraryPage.description')}
           </p>
         </div>
+        <NeedFinder
+          heading="Tell us what you're going through"
+          placeholder="For example: I can't sleep, or I feel on edge around people"
+          items={finderItems}
+          storageKey="theralink:library-finder"
+          emptyText="Nothing matched yet. Try different words, or browse below."
+          openLabel="Open"
+          onOpen={(item) => {
+            if (item.id.startsWith('track:')) navigate(`/tracks?trackId=${item.id.slice(6)}`);
+            else setParams({ guide: item.id.slice(6) });
+          }}
+        />
         <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
           {([['reads','Short reads','5 minutes, one idea'],['programmes','Programmes','Step by step, over weeks']] as const).map(([id,label,hint]) => (
             <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
@@ -303,26 +322,25 @@ export default function Library() {
           </ul>
         )}
 
-        <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
-        <button
-          type="button"
-          onClick={() => navigate('/tracks')}
-          className="w-full text-left rounded-3xl bg-card border border-card-border/70 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
-        >
-          <div className="flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <Layers className="h-5 w-5" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-display text-lg text-foreground">{t('libraryPage.programsTitle')}</p>
-              <p className="text-sm text-muted-foreground mt-1 leading-snug">
-                {t('libraryPage.programsDescription')}
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
-          </div>
-        </button>
+        {otherTracks.length > 0 && (
+          <section aria-labelledby="more-programmes">
+            <h2 id="more-programmes" className="text-sm font-semibold uppercase tracking-wide text-foreground mb-3 flex items-center gap-2"><Layers className="h-4 w-4 text-primary" /> More programmes</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {otherTracks.map((tr) => (
+                <li key={tr.id}>
+                  <Link to={`/tracks?trackId=${tr.id}`} className="flex h-full items-start justify-between gap-3 rounded-2xl border border-card-border/70 bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm motion-reduce:transform-none">
+                    <div className="min-w-0">
+                      <p className="font-medium text-foreground leading-snug">{tr.name}</p>
+                      {tr.description && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{tr.description}</p>}
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 mt-1 text-muted-foreground" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <button
           type="button"

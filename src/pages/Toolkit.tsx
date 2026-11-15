@@ -117,37 +117,14 @@ export default function Toolkit() {
               <p className="mt-3 text-base leading-7 text-muted-foreground">{t('toolkitPage.redesign.subtitle', "Evidence-based tools and guided resources for life's ups and downs.")}</p>
             </div>
 
-            <NeedFinder
-              heading={t('toolkitPage.finder.heading')}
-              placeholder={t('toolkitPage.finder.placeholder')}
-              items={finderItems}
-              storageKey="theralink:toolkit-finder"
-              emptyText={t('toolkitPage.finder.emptyText')}
-              openLabel={t('toolkitPage.finder.openLabel')}
-              onOpen={(item) => {
-                if (item.id.startsWith('skill:')) {
-                  const next = new URLSearchParams(params);
-                  next.set('view', 'skills');
-                  next.set('openSkill', item.id.slice('skill:'.length));
-                  next.delete('skill');
-                  setParams(next, { replace: true });
-                  return;
-                }
-                const next = new URLSearchParams(params);
-                next.delete('view');
-                next.set('tool', item.id);
-                setParams(next, { replace: true });
-              }}
-            />
-
             <div
-              className="mt-6 grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1"
+              className="grid grid-cols-2 gap-1 rounded-3xl border border-border/60 bg-muted/50 p-1"
               role="tablist"
               aria-label={t('toolkitPage.sectionsAriaLabel')}
             >
               {([
-                { id: 'exercises' as View, icon: Zap, label: t('toolkitPage.tabs.exercises') },
-                { id: 'skills' as View, icon: Repeat, label: t('toolkitPage.tabs.skills') },
+                { id: 'exercises' as View, icon: Zap, label: 'Quick relief', hint: 'When you need help now' },
+                { id: 'skills' as View, icon: Repeat, label: 'Daily practice', hint: 'Build calm over time' },
               ]).map((tab) => {
                 const Icon = tab.icon;
                 const active = view === tab.id;
@@ -159,15 +136,40 @@ export default function Toolkit() {
                     aria-selected={active}
                     onClick={() => setView(tab.id)}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-all duration-200',
+                      'flex flex-col items-center justify-center rounded-2xl px-3 py-2 text-sm font-medium transition-all duration-200',
                       active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
-                    <Icon className="h-4 w-4" />
-                    {tab.label}
+                    <span className="flex items-center gap-1.5"><Icon className="h-4 w-4" />{tab.label}</span>
+                    <span className="text-[11px] font-normal text-muted-foreground">{tab.hint}</span>
                   </button>
                 );
               })}
+            </div>
+            <div className="mt-5">
+              <NeedFinder
+                heading={t('toolkitPage.finder.heading')}
+                placeholder={t('toolkitPage.finder.placeholder')}
+                items={finderItems}
+                storageKey="theralink:toolkit-finder"
+                emptyText={t('toolkitPage.finder.emptyText')}
+                openLabel={t('toolkitPage.finder.openLabel')}
+                onOpen={(item) => {
+                  if (item.id.startsWith('skill:')) {
+                    const next = new URLSearchParams(params);
+                    next.set('view', 'skills');
+                    next.set('openSkill', item.id.slice('skill:'.length));
+                    next.delete('skill');
+                    setParams(next, { replace: true });
+                    return;
+                  }
+                  const next = new URLSearchParams(params);
+                  next.delete('view');
+                  next.set('tool', item.id);
+                  setParams(next, { replace: true });
+                }}
+              />
+
             </div>
             {view === 'exercises' && (
               <TopicShelves
