@@ -47,7 +47,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
           {/* Audience selector */}
           <motion.div
             {...rise(0)}
-            className="mb-10 grid w-full max-w-[620px] grid-cols-1 gap-2 rounded-2xl sm:grid-cols-3 sm:gap-1 md:h-16 border bg-card p-1 shadow-sm md:h-16 md:rounded-full"
+            className="mb-10 grid w-full max-w-[620px] grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-1 sm:rounded-full sm:border sm:bg-card sm:p-1 sm:shadow-sm md:h-16"
             style={{ borderColor: 'hsl(var(--sage))' }}
             role="tablist"
             aria-label={t('editorialHero.audienceAriaLabel')}
@@ -60,7 +60,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 aria-selected={audience === a}
                 aria-pressed={audience === a}
                 onClick={() => onAudienceChange(a)}
-                className={`min-h-[48px] rounded-xl px-4 py-3 text-[15px] sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium leading-[1.15] transition-all md:rounded-full md:py-0 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'bg-forest text-forest-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`min-h-[52px] rounded-full border border-border bg-card px-5 py-3 text-[15px] sm:border-0 sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium leading-[1.15] transition-all md:rounded-full md:py-0 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'border-forest bg-forest text-forest-foreground shadow-md' : 'sm:bg-transparent text-muted-foreground hover:text-foreground'}`}
               >
                 {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
               </button>
@@ -69,7 +69,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
               to="/organisations"
               role="tab"
               aria-selected={false}
-              className="flex min-h-[48px] items-center justify-center rounded-xl px-4 py-3 text-center text-[15px] sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium md:rounded-full md:py-0 leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
+              className="flex min-h-[52px] items-center justify-center rounded-full border border-border bg-card px-5 py-3 sm:border-0 sm:bg-transparent text-center text-[15px] sm:min-h-0 sm:h-full sm:px-1.5 sm:py-2 sm:text-[12.5px] font-medium md:rounded-full md:py-0 leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
             >
               {t('editorialHero.audienceOrganisation', 'For organisations')}
             </Link>
@@ -119,8 +119,10 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
         </div>
 
         {/* Floating product cards */}
-        <div className="relative mx-auto w-full max-w-[560px] lg:mt-4 lg:h-[560px]">
-          <div className="absolute inset-0 -z-10 rounded-[40px] lg:hidden" style={{ background: 'linear-gradient(160deg, hsl(var(--sage-pale)), transparent)' }} aria-hidden="true" />
+        <div className="relative isolate mx-auto w-full max-w-[560px] p-4 lg:mt-4 lg:h-[560px] lg:p-0">
+          <div className="absolute -inset-4 -z-10 overflow-hidden rounded-[32px] lg:hidden" aria-hidden="true">
+            <img src={heroForest} alt="" width={1600} height={1200} loading="eager" className="h-full w-full object-cover" />
+          </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:block">
             <BreathingCard reduce={!!reduce} className="lg:absolute lg:left-0 lg:top-0 lg:w-[280px]" />
             <ResetCard className="lg:absolute lg:right-0 lg:top-14 lg:w-[268px]" />

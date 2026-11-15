@@ -68,9 +68,8 @@ export function NudgeTimeCard() {
           id="reminder-time"
           type="time"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onBlur={() => { if (value) handleChange(value); }}
-          disabled={!loaded || saving}
+          onChange={(e) => { const v = e.target.value; if (v && v !== value) handleChange(v); else setValue(v); }}
+          disabled={!loaded}
           className="max-w-[160px]"
         />
         {timezone && (
