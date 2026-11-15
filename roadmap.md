@@ -139,3 +139,12 @@
 - [x] Four new Moments: heart racing, can't sit still, doubting myself, too much noise or light (all languages)
 - [x] Moment "how do you feel now?" answers save again (database was refusing them)
 - [x] Home: rarely shown pop-ups load later; phone photo banner loads first
+
+## 2026-11-15
+- [x] Rebuild client and therapist welcome emails
+- [x] Onboarding own words feed Today's Focus
+- [x] Photos and gentle motion on every Moment and Moment tile
+- [x] Eight new Library guides, eight new daily skills
+- [x] Get Help: one country open at a time, duplicate helplines hidden
+- [ ] Live Google/Apple sign-in, real-phone test, fresh sign-up test (needs you / a device)
+- [ ] Ad budget and marketplace listing (your decision)

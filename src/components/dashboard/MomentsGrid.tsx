@@ -9,6 +9,7 @@ import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2';
 import { riseIn } from '@/lib/motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { momentImageForPath } from '@/lib/momentImages';
 
 /**
  * MomentsGrid — the new spine of the between sessions experience.
@@ -145,10 +146,24 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
               }}
               className="tap group relative flex min-h-[116px] flex-col rounded-[20px] bg-card border border-card-border p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lift overflow-hidden touch-manipulation"
             >
-              <span className="absolute inset-x-0 top-0 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
-                <Icon className="h-4 w-4" />
-              </div>
+              <span className="absolute inset-x-0 top-0 z-10 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+              {momentImageForPath(m.to) ? (
+                <div className="-mx-5 -mt-5 mb-3 h-20 overflow-hidden" aria-hidden="true">
+                  <img
+                    src={momentImageForPath(m.to)}
+                    alt=""
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              ) : (
+                <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
+                  <Icon className="h-4 w-4" />
+                </div>
+              )}
               <p className="mt-auto font-display text-lg font-normal text-foreground leading-tight break-words">
                 {t(`grid.${m.labelKey}`)}
               </p>

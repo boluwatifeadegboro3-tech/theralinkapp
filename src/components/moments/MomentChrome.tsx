@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { momentImageForPath } from '@/lib/momentImages';
 import { ChevronLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMomentClose } from '@/hooks/useMomentClose';
@@ -25,6 +26,8 @@ export function MomentChrome({ children }: MomentChromeProps) {
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
   const reduce = useReducedMotion();
+  const { pathname } = useLocation();
+  const photo = momentImageForPath(pathname);
 
   return (
     <div
@@ -54,6 +57,23 @@ export function MomentChrome({ children }: MomentChromeProps) {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col px-6 pb-6 text-center [&_h1]:text-[32px] [&_h1]:leading-[1.15] [&_h1]:text-forest"
       >
+        {photo && (
+          <div className="relative mb-5 h-24 w-full shrink-0 overflow-hidden rounded-2xl sm:h-28" aria-hidden="true">
+            <motion.img
+              src={photo}
+              alt=""
+              width={800}
+              height={600}
+              decoding="async"
+              fetchPriority="high"
+              className="h-full w-full object-cover"
+              initial={reduce ? false : { scale: 1.08 }}
+              animate={reduce ? undefined : { scale: [1.08, 1.0, 1.08] }}
+              transition={{ duration: 24, ease: 'easeInOut', repeat: Infinity }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/40" />
+          </div>
+        )}
         {children}
       </motion.main>
 

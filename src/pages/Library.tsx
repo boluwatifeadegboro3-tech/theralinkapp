@@ -22,6 +22,7 @@ import lakePhoto from '@/assets/auth-forest-lake.webp';
 import riverPhoto from '@/assets/auth-misty-river.webp';
 import overthinkingPhoto from '@/assets/topic-overthinking.webp';
 import groundingPhoto from '@/assets/topic-grounding.webp';
+import { MOMENT_IMAGES } from '@/lib/momentImages';
 import valleyPhoto from '@/assets/home-valley.webp';
 import mistyForestPhoto from '@/assets/landing-forest.webp';
 import sunlitForestPhoto from '@/assets/landing-hero-forest.webp';
@@ -67,6 +68,14 @@ const GUIDE_PHOTOS: Record<string, string> = {
   'parenting-when-stretched-thin': cosyPhoto,
   'carrying-something-unsaid': overthinkingPhoto,
   'who-am-i-right-now': riverPhoto,
+  'panic-attacks': MOMENT_IMAGES.panicky,
+  'avoidance-and-exposure': MOMENT_IMAGES.restless,
+  perfectionism: MOMENT_IMAGES['self-doubt'],
+  procrastination: stonesPhoto,
+  'worry-vs-problem-solving': overthinkingPhoto,
+  'urges-and-cravings': MOMENT_IMAGES.anger,
+  'window-of-tolerance': MOMENT_IMAGES['racing-heart'],
+  'movement-and-mood': sunlitForestPhoto,
 };
 
 /**

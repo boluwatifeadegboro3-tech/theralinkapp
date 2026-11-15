@@ -48,6 +48,8 @@ export default function GetHelp() {
   // independent "which country" states disagreeing with each other.
   const { country: selectedCountry, setCountry: setSelectedCountry } = useCrisisCountry();
   const userCountry = selectedCountry ?? profile?.country ?? null;
+  // Only one country's numbers are open at a time, each in its own full-width row.
+  const [openCountry, setOpenCountry] = useState<string | null>(null);
 
   const groundingTips = [
     t('help:grounding.tip1', 'Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).'),
@@ -251,16 +253,26 @@ export default function GetHelp() {
               <h3 className="text-sm font-semibold text-foreground mb-3">
                 {t('help:resources.byCountry', 'Resources by Country')}
               </h3>
-              <div className="grid items-start gap-2 sm:grid-cols-2">
+              <div className="flex flex-col gap-2">
                 {Object.entries(
                   otherResources.reduce((acc, r) => {
                     const country = r.country || 'Other';
                     if (!acc[country]) acc[country] = [];
-                    acc[country].push(r);
+                    // Skip repeated listings of the same service and number.
+                    const dupe = acc[country].some((x) => x.title === r.title && (x.phone ?? '') === (r.phone ?? ''));
+                    if (!dupe) acc[country].push(r);
                     return acc;
                   }, {} as Record<string, Resource[]>)
                 ).map(([country, countryResources]) => (
-                  <details key={country} className="group rounded-2xl border border-border bg-card open:shadow-sm">
+                  <details
+                    key={country}
+                    open={openCountry === country}
+                    onToggle={(e) => {
+                      const isOpen = (e.currentTarget as HTMLDetailsElement).open;
+                      setOpenCountry((cur) => (isOpen ? country : cur === country ? null : cur));
+                    }}
+                    className="group rounded-2xl border border-border bg-card open:shadow-sm"
+                  >
                     <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl">
                       <span className="text-2xl leading-none" aria-hidden="true">{countryFlag(country)}</span>
                       <span className="flex-1 text-sm font-semibold text-foreground">{country}</span>

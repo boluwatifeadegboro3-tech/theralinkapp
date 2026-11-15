@@ -24,6 +24,12 @@ describe("findGuideForTool", () => {
   });
 
   it("returns undefined for a tool id with no matching guide", () => {
-    expect(findGuideForTool("micro-goals")).toBeUndefined();
+    expect(findGuideForTool("focus-block")).toBeUndefined();
+  });
+});
+
+describe("new guides", () => {
+  it("links the procrastination guide from the micro-goals exercise", () => {
+    expect(findGuideForTool("micro-goals")?.id).toBe("procrastination");
   });
 });
