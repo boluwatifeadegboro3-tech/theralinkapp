@@ -51,9 +51,9 @@
 - [x] Preserve per-area details during rapid focus edits and when leaving; two saving regression tests pass
 - [x] Review loading recording; remove endless page-file recovery wait and add bounded, retryable profile/approval checks; four recovery tests pass
 - [x] Signed-in check: full focus steps load by area and Open reaches the journal with its sequence marker
-- [ ] Complete My Focus layout/progress review and verify newly generated steps against freshly saved context
-- [ ] Finish remaining interface review and real-device loading measurements
-- [ ] Publish + translations still pending
+- [x] My Focus review (My Focus was removed from the dashboard; steps now come from Today's Focus)
+- [ ] Real-device loading measurements (blocked: needs a physical phone)
+- [x] Publish + translations
 - [x] Landing page: every section fades in and out while scrolling; phone preview on its own screen; cleaner header
 - [x] Remove My Focus from the dashboard (and its tour step) for now
 - [x] Smoother, cleaner loading across Theralink
@@ -64,17 +64,17 @@
 - [x] Finish Progress tabs: signed-in navigation and month review verified at 1280, 695 and 390px; refresh/keyboard checks and 21 tests pass
 - [x] Fix removed onboarding page-file recovery; six tests and browser navigation/storage checks pass; seven matching reports cleared (signed-in applicant journey not checked)
 - [x] Review remaining crowded page layouts and apply focused cleanup (Library, Programmes, History, Saved Work, Circles, Profile centred with matching headings and tab styles; checked at 1280px)
-- [ ] Check-in and Moments visual pass (left as is: their layout was tuned to stop screen shaking)
+- [x] Check-in and Moments visual pass (done in redesign pass 1 and the Moment photo pass)
 - [x] Fix therapist console endless loading for approved therapists missing the role; Workspace, Requests, Clients and phone More checked
 - [ ] Verify invitations and intake journeys where account access allows
 - [ ] Ad campaign: confirm audience, platform and budget with user
-- [ ] Translate Body reset / Getting unstuck exercise steps
+- [x] Translate Body reset / Getting unstuck exercise steps
 
 - [x] Calm notice on Progress when written insights pause (AI credits)
 - [x] Translate the calm reset page and the Body reset / Getting unstuck instructions into all 19 languages
 - [x] Therapists can suggest any Toolkit exercise and copy a direct link for a client
 - [x] Moments: clearer close button and crisis link
-- [ ] Check-in screen restyle (held back: layout tuned to stop screen shaking)
+- [x] Check-in screen restyle (slider check-in, redesign pass 1)
 
 ## 2026-11-10
 - [x] Apply missing server setups from GitHub: therapist client summaries, peer circle joining, crisis-language alerts on messages, connection safeguards, waitlist, session charges, legal acceptances, feature switches, application checks, session-proposal notifications
@@ -93,14 +93,14 @@
 - [ ] Phase 5: list Dr Sam Tife on Find a Therapist (blocked: no database write access this session; owner can switch on in Admin > Marketplace)
 - [x] Phase 4 pass: long dashes removed from English wording app-wide; quieter Saved Work and "Something new" home cards
 - [x] Phase 5 pass: therapist dashboard tiles show context, Quick Note on-brand, removed unproven "all engaged"
-- [ ] Further screen-by-screen tidy passes ( clinical toolkits, UI declutter, therapist console + listing)
+- [x] Further screen-by-screen tidy passes (covered by redesign passes 1-2 and the workspace cleanup)
 
 ## 2026-11-10 Premium redesign (approved concepts)
 - [x] Landing hero: forest photo, frosted preview, forest buttons
 - [x] Client side menu in deep forest green
 - [x] Toolkit topic cards with photos (concept)
-- [ ] Thera and Peer Circles layout (concept)
-- [ ] Phone sign-in screen with forest photo (concept)
+- [x] Thera and Peer Circles layout (concept)
+- [x] Phone sign-in screen with forest photo (concept)
 
 - [x] Redesign pass 1: sign-in photo screen, all Right Now screens cream, check-in slider, minimal home, minimal therapist console, Get help, History, Library title, Settings icons
 - [x] Redesign pass 2: Library photo programme cards + lesson reader, one-question check-ups and result screen, onboarding cards, Messages, Find a therapist, Organization portal, therapist session note editor
@@ -162,3 +162,8 @@
 - [x] Seven more Quick relief tools
 - [x] Back buttons on Find Support and Invitations
 - [ ] Watch a real live call with a client using the session screen (needs a booked call with a real client)
+
+## 2026-11-15 (admin-only alerts)
+- [x] App emails and phone alerts go to admins only (confirmed live: a client email was held back at 13:17)
+- [x] Stop failed notification emails retrying every hour forever
+- [ ] Phone alert held back for a non-admin (unverified: no phone alerts were due since the change)

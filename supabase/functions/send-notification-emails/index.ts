@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
   const supabase = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
   const { data: rows, error } = await supabase
     .from('notifications')
-    .select('id, user_id, kind, title, body, route')
+    .select('id, user_id, kind, title, body, route, created_at')
     .is('emailed_at', null)
     .order('created_at', { ascending: true })
     .limit(100)
@@ -83,6 +83,11 @@ Deno.serve(async (req) => {
       let detail = ''
       try { detail = await (sendErr as any).context?.text?.() } catch { /* ignore */ }
       console.error('send failed', n.id, sendErr.message, detail)
+      // Stop retrying sends the email service has permanently refused
+      // (same key already failed) or that are over a day old.
+      const permanent = /\b409\b|already failed/i.test(`${sendErr.message} ${detail}`)
+      const stale = n.created_at && Date.now() - new Date(n.created_at).getTime() > 24 * 3600_000
+      if (permanent || stale) await mark(n.id)
       continue
     }
     await mark(n.id)
