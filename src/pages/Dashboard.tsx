@@ -10,7 +10,9 @@ import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationSt
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { WeekDotsCard } from '@/components/dashboard/DashboardRail';
-import homeValley from '@/assets/home-valley.webp';
+import { FocusHeroCard } from '@/components/dashboard/premium/FocusHeroCard';
+import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
+import { FromTherapistCard } from '@/components/dashboard/premium/FromTherapistCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
@@ -35,7 +37,6 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
-import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
@@ -304,14 +305,9 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
 
-              {/* Phone-only calm photo banner, as in the approved phone design. */}
-              <div className="relative overflow-hidden rounded-3xl">
-                <img src={homeValley} alt="" width={900} height={480} loading="eager" decoding="async" fetchPriority="high" className="h-36 lg:h-52 w-full object-cover bg-muted" />
-                <div className="absolute inset-0 bg-gradient-to-r from-forest/75 via-forest/35 to-transparent" aria-hidden="true" />
-                <p className="absolute inset-y-0 left-0 flex max-w-[70%] items-center px-5 font-display text-xl lg:text-3xl leading-snug text-forest-foreground">
-                  {tCommon('dashboardPage.bannerLine', { ns: 'dashboard', defaultValue: 'A healthier mind is a kinder tomorrow.' })}
-                </p>
-              </div>
+              <PageErrorBoundary>
+                <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+              </PageErrorBoundary>
 
               {/* Reminders are a client-only choice; therapists previewing the
                   client dashboard should never be asked to turn them on. */}
@@ -321,28 +317,12 @@ export default function Dashboard() {
                 </PageErrorBoundary>
               )}
 
-              {/* TODAY — exactly one primary "what should I do" slot, plus the
-                  lighter-weight quick check-in. Today's Focus used to compete
-                  for attention with a standalone crisis button, a separate
-                  quick check-in card, and a resume-activity card all stacked
-                  above it with no indication they were related. */}
-              <FadeInSection index={0}>
-                <div>
-                  <div className="space-y-3">
-                    <PageErrorBoundary>
-                      <ResumeActivityCard />
-                    </PageErrorBoundary>
-                    <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                    <PageErrorBoundary>
-                      <div data-tour="focus-today">
-                        <YourPathTodayCard />
-                      </div>
-                    </PageErrorBoundary>
-                  </div>
-                </div>
-              </FadeInSection>
+              <PageErrorBoundary>
+                <ResumeActivityCard />
+              </PageErrorBoundary>
+              <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
 
-              {/* Quiet pair under Today's Focus: how are you right now, and this week. */}
+              {/* Bento: check-in + Right Now, then therapist homework, week, saved work. */}
               <FadeInSection index={1}>
                 <div className="grid gap-4 xl:grid-cols-2">
                   <PageErrorBoundary>
@@ -351,20 +331,30 @@ export default function Dashboard() {
                     </div>
                   </PageErrorBoundary>
                   <PageErrorBoundary>
-                    <div className="rounded-2xl border border-border/70 bg-card p-4 md:p-5">
-                      <RightNowSection />
-                    </div>
+                    <RightNowDeck />
                   </PageErrorBoundary>
                 </div>
               </FadeInSection>
 
               <FadeInSection index={2}>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+                  <PageErrorBoundary>
+                    <FromTherapistCard />
+                  </PageErrorBoundary>
                   <WeekDotsCard checkIns={checkIns} loading={dashboardLoading} />
                   <PageErrorBoundary>
-                    <div data-tour="saved-work" className="h-full">
+                    <div data-tour="saved-work" className="h-full md:col-span-2 2xl:col-span-1">
                       <SavedWorkCard />
                     </div>
+                  </PageErrorBoundary>
+                </div>
+              </FadeInSection>
+
+              {/* Full list of today's steps (done/open/manage) */}
+              <FadeInSection index={3}>
+                <div id="todays-steps" className="scroll-mt-24">
+                  <PageErrorBoundary>
+                    <YourPathTodayCard />
                   </PageErrorBoundary>
                 </div>
               </FadeInSection>
@@ -433,29 +423,6 @@ export default function Dashboard() {
       
       
     </div>
-  );
-}
-
-function RightNowSection() {
-  const { t } = useTranslation('dashboard');
-  const [showAll, setShowAll] = useState(false);
-  // "I'm spiralling" is now the crisis tile itself (showCrisisTile below),
-  // so it's still excluded from the regular tile list to avoid duplicating
-  // the same action twice in one grid.
-  const EXCLUDE = ['spiralling'];
-  const total = ((MomentsGrid as any).total as number) - EXCLUDE.length;
-  const canToggle = total > 6;
-  return (
-    <section data-tour="right-now">
-      <SectionHeader
-        label={t('dashboardPage.rightNow')}
-        subtitle={t('dashboardPage.rightNowSubtitle')}
-        showAll={showAll}
-        onToggle={() => setShowAll((v) => !v)}
-        canToggle={canToggle}
-      />
-      <MomentsGrid hideHeader exclude={EXCLUDE} limit={showAll || !canToggle ? undefined : 6} showCrisisTile />
-    </section>
   );
 }
 

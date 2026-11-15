@@ -1733,6 +1733,11 @@
         "title": "Reminders are off",
         "body": "Check-in reminders start switched off. If you would like a gentle daily nudge, open your notification settings and turn reminders on at a time that suits you.",
         "actionLabel": "Open notification settings"
+      },
+      "betweenSessions": {
+        "title": "Between sessions",
+        "body": "Homework your therapist shares and your next session show here, so nothing gets lost between appointments.",
+        "actionLabel": "Open my therapist"
       }
     },
     "therapist": {
@@ -3545,5 +3550,20 @@
   },
   "rail": {
     "quoteSteady": "Small, steady steps count. Come back whenever you need to."
+  },
+  "premiumHome": {
+    "focusEyebrow": "Today's focus",
+    "focusEmptyTitle": "One small step today",
+    "focusEmptyBody": "Tell us what you are carrying and Theralink will suggest a few gentle steps.",
+    "start": "Start",
+    "allSteps": "See all steps",
+    "rightNowSub": "Common moments. You're not alone.",
+    "allMoments": "All moments",
+    "showLess": "Show less",
+    "fromTherapist": "From your therapist",
+    "viewAll": "View all",
+    "noHomework": "No homework right now. When your therapist shares something, it will appear here.",
+    "findTherapist": "Find a therapist",
+    "homework": "Homework"
   }
 }
