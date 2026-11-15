@@ -63,6 +63,14 @@ export async function ensureLocaleLoaded(lng: string) {
   }
 }
 
+// Older versions saved the auto-detected language, locking people out of
+// their browser language. Keep only choices the person made themselves.
+try {
+  if (typeof window !== 'undefined' && !localStorage.getItem('theralink_language_explicit')) {
+    localStorage.removeItem('theralink_language');
+  }
+} catch { /* storage unavailable */ }
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -80,8 +88,10 @@ i18n
     ns: namespaces,
     defaultNS: 'common',
     detection: {
+      // Browser language by default; a saved choice only exists once the
+      // person explicitly picks a language (saveLanguage writes it).
       order: ['localStorage', 'navigator'],
-      caches: ['localStorage'],
+      caches: [],
       lookupLocalStorage: 'theralink_language',
     },
     interpolation: {

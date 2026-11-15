@@ -42,6 +42,7 @@ export function useLanguageSync() {
           await ensureLocaleLoaded(prefs.language);
           i18n.changeLanguage(prefs.language);
           localStorage.setItem('theralink_language', prefs.language);
+          localStorage.setItem('theralink_language_explicit', '1');
         }
       } catch (error) {
         console.error('Failed to load language preference:', error);
@@ -55,6 +56,7 @@ export function useLanguageSync() {
   const saveLanguage = useCallback(async (langCode: string) => {
     // Always save to localStorage for fallback
     localStorage.setItem('theralink_language', langCode);
+    localStorage.setItem('theralink_language_explicit', '1');
     
     // Load the words first, then switch, so the screen changes in one go.
     await ensureLocaleLoaded(langCode);
