@@ -1,11 +1,11 @@
-// Testing safeguard: app emails and phone alerts reach admins only.
+// Optional testing safeguard (off by default): set ADMIN_ONLY_DELIVERY=on to send app emails and phone alerts to admins only.
 // Importing this module wraps fetch so Resend emails and Web Push calls to
 // non-admin recipients are dropped (logged, reported as delivered so callers
 // don't retry). Sign-in/sign-up auth emails are not affected.
-// Set ADMIN_ONLY_DELIVERY=off to deliver to everyone again.
+// Default: everyone receives emails and alerts.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
-const ENABLED = (Deno.env.get('ADMIN_ONLY_DELIVERY') ?? 'on').toLowerCase() !== 'off'
+const ENABLED = (Deno.env.get('ADMIN_ONLY_DELIVERY') ?? 'off').toLowerCase() !== 'off'
 const FALLBACK_ADMIN = 'info@theralinkapp.me'
 let cache: { emails: Set<string>; ids: Set<string>; at: number } | null = null
 
