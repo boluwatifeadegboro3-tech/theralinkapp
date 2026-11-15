@@ -387,7 +387,6 @@ export default function Auth() {
               description: t('authPage.noAccountFoundDesc', { email: email.trim() }),
               variant: 'destructive',
             });
-            setMode('signup');
           } else {
             toast({ title: t('errors.invalidCredentials'), description: t('errors.invalidCredentials'), variant: 'destructive' });
           }

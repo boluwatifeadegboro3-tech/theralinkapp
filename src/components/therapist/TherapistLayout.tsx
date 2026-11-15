@@ -1,5 +1,7 @@
 import { ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '@/lib/auth';
+import { therapistFullName } from '@/lib/therapistName';
 import { LayoutDashboard } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -25,6 +27,8 @@ interface TherapistLayoutProps {
 export function TherapistLayout({ activeView, onViewChange, children }: TherapistLayoutProps) {
   const { t } = useTranslation('therapist');
   const mainRef = useRef<HTMLElement | null>(null);
+  const { profile } = useAuth();
+  const fullName = therapistFullName(profile as any, '');
   const hour = new Date().getHours();
   const greeting = hour < 12
     ? t('therapistLayout.goodMorning', 'Good morning')
@@ -48,11 +52,10 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
         <div className="flex-1 flex flex-col min-w-0">
           <header className="flex items-end justify-between gap-4 px-5 pt-6 pb-3 sm:px-8 lg:pt-8 shrink-0">
             <div className="min-w-0">
-              {activeView === 'dashboard' && (
-                <p className="text-[15px] text-muted-foreground">{greeting}</p>
-              )}
               <h1 className="font-display text-[30px] leading-tight tracking-tight text-foreground sm:text-[38px]">
-                {t(`therapistSidebar.items.${activeView}`)}
+                {activeView === 'dashboard'
+                  ? (fullName ? `${greeting}, ${fullName}` : greeting)
+                  : t(`therapistSidebar.items.${activeView}`)}
               </h1>
             </div>
             <Link

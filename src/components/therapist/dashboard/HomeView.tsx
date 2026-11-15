@@ -18,6 +18,7 @@ import { therapistFullName } from '@/lib/therapistName';
 import { Link } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -340,7 +341,7 @@ export function HomeView({
       )}
       {/* Quiet summary line; the greeting and title live in the console header. */}
       <p className="-mt-2 text-sm text-muted-foreground">
-        {therapistFullName(profile as any)} · {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
+        {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
       </p>
 
       {/* Stats: one compact row, number over a short label. Values depend on
@@ -415,6 +416,8 @@ export function HomeView({
           </button>
         </section>
       )}
+
+      <NextVideoCallCard />
 
       {/* Today's sessions */}
       <section>

@@ -125,6 +125,7 @@ describe("Dashboard Page", () => {
   });
 
   it("renders dashboard with user greeting", async () => {
+    sessionStorage.setItem("therapist_preview_client", "1");
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {
@@ -141,6 +142,7 @@ describe("Dashboard Page", () => {
       signOut: vi.fn(),
     });
 
+    sessionStorage.setItem("therapist_preview_client", "1");
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
     // While sign-in is still resolving, only the branded splash shows: no header, no private content.
     expect(screen.queryByRole("banner")).not.toBeInTheDocument();
@@ -166,6 +168,7 @@ describe("Dashboard Page", () => {
       isLoading: false,
     });
 
+    sessionStorage.setItem("therapist_preview_client", "1");
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {
@@ -188,6 +191,7 @@ describe("Dashboard Page", () => {
       isLoading: false,
     });
 
+    sessionStorage.setItem("therapist_preview_client", "1");
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {
@@ -214,6 +218,7 @@ describe("Dashboard Page", () => {
       refetch: vi.fn(),
     });
 
+    sessionStorage.setItem("therapist_preview_client", "1");
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {
@@ -239,6 +244,7 @@ describe("Dashboard Page", () => {
       refetch: vi.fn(),
     });
 
+    sessionStorage.setItem("therapist_preview_client", "1");
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {

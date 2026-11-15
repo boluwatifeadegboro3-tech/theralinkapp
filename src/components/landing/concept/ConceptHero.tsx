@@ -60,8 +60,8 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
       <div className="relative mx-auto grid max-w-[1280px] gap-12 px-6 pb-16 pt-12 md:px-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-24">
         {/* Copy */}
         <div className="max-w-[620px]">
-          <motion.p {...rise(0)} className="mb-5 inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-forest">
-            <span aria-hidden="true" className="h-px w-6 bg-forest/60" />
+          <motion.p {...rise(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-forest/20 bg-forest/10 px-4 py-1.5 text-[13px] font-semibold tracking-tight text-forest shadow-[0_6px_18px_-12px_hsl(var(--forest)/0.6)]">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-forest motion-safe:animate-pulse" />
             {t('editorialHero.sectionHeading')}
           </motion.p>
           {/* Audience selector — minimalist underline tabs */}

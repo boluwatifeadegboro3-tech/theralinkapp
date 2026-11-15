@@ -10,8 +10,8 @@ export function isPreviewingAsClient(userRole?: string | null): boolean {
   if (typeof window === 'undefined') return false;
   if (new URLSearchParams(window.location.search).get('as') === 'client') return true;
   try {
-    if (sessionStorage.getItem('therapist_preview_client') === '1') return true;
-    const isTherapistRole = userRole === 'therapist' || userRole === 'admin';
-    return isTherapistRole && sessionStorage.getItem('theralink:console-auto-opened') === '1';
+    // Therapists only see client screens after explicitly choosing "Client dashboard".
+    void userRole;
+    return sessionStorage.getItem('therapist_preview_client') === '1';
   } catch { return false; }
 }

@@ -36,6 +36,7 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
+import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
@@ -141,12 +142,6 @@ export default function Dashboard() {
     // Every other destination (pending/rejected/revoked/become-therapist/
     // onboarding) means this person has no business seeing the client
     // dashboard right now, and must redirect every time.
-    if (dest === '/therapist') {
-      try {
-        if (sessionStorage.getItem('theralink:console-auto-opened') === '1') return;
-        sessionStorage.setItem('theralink:console-auto-opened', '1');
-      } catch {}
-    }
     navigate(dest, { replace: true });
   }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
 
@@ -337,6 +332,7 @@ export default function Dashboard() {
               </FadeInSection>
 
               <FadeInSection index={2}>
+                <div className="mb-4 empty:hidden"><NextVideoCallCard /></div>
                 <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
                   <PageErrorBoundary>
                     <FromTherapistCard />
