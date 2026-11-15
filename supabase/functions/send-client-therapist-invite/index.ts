@@ -3,6 +3,7 @@ import { invokeAppEmail } from '../_shared/send-app-email.ts'
 // Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { checkRateLimit } from '../_shared/rate-limit.ts'
+import { checkInviteRecipient, senderHasConfirmedEmail } from '../_shared/invite-guard.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -86,6 +87,30 @@ Deno.serve(async (req) => {
 
     const admin = createClient(url, serviceKey)
 
+    // Only people who have confirmed their own email address can send
+    // invitations, so throwaway accounts cannot be used to mail strangers.
+    if (!(await senderHasConfirmedEmail(admin, user.id))) {
+      return new Response(JSON.stringify({ error: 'email_not_confirmed' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    // One open invite per therapist address per client.
+    const { data: existingInvite } = await admin
+      .from('client_therapist_invites')
+      .select('id')
+      .eq('client_user_id', user.id)
+      .eq('therapist_email', therapistEmail)
+      .eq('status', 'sent')
+      .maybeSingle()
+    if (existingInvite) {
+      return new Response(JSON.stringify({ error: 'already_invited', inviteId: existingInvite.id }), {
+        status: 409,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
     // The sender name shown in the email comes from the caller's own
     // profile, never from the request, so nobody can impersonate someone else.
     const { data: senderProfile } = await admin
@@ -109,6 +134,14 @@ Deno.serve(async (req) => {
         JSON.stringify({ error: 'daily_invite_limit_reached', limit: DAILY_INVITE_CAP }),
         { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       )
+    }
+
+    const recipientBlock = await checkInviteRecipient(admin, therapistEmail)
+    if (recipientBlock) {
+      return new Response(JSON.stringify({ error: recipientBlock }), {
+        status: recipientBlock === 'recipient_limit' ? 429 : 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
     }
 
     const safeNote = note
@@ -151,7 +184,9 @@ Deno.serve(async (req) => {
           therapistName: therapistName || 'there',
           clientName,
           joinUrl,
-          note: safeNote,
+          // The client's note is shown on the invite page inside Theralink,
+          // never in the email, so the email body stays fully templated.
+          note: '',
         },
       },
     })
@@ -175,7 +210,7 @@ Deno.serve(async (req) => {
       })
     }
 
-    console.log('invite email dispatched', { inviteId: invite.id, sendData })
+    console.log('invite email dispatched', { inviteId: invite.id })
 
     return new Response(JSON.stringify({ success: true, emailSent: true, inviteId: invite.id, joinUrl }), {
       status: 200,

@@ -44,14 +44,12 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (existingProfile) return ok();
 
-    // Real upsert (ON CONFLICT (email) DO UPDATE SET email=.., last_entered_at=..)
-    // so concurrent calls can't race into a duplicate-key error. Only the
-    // listed columns are touched on conflict — first_entered_at (when they
-    // first showed intent) and reminder_sent_at (so a second visit doesn't
-    // trigger a second email once one has already gone out) are left alone.
+    // Insert-only: an address that is already recorded is left untouched,
+    // so an anonymous caller can never modify an existing row (including
+    // its timestamps or reminder state) just by naming its email.
     await supabase
       .from("pending_signups")
-      .upsert({ email, last_entered_at: new Date().toISOString() }, { onConflict: "email" });
+      .upsert({ email }, { onConflict: "email", ignoreDuplicates: true });
 
     return ok();
   } catch (e) {

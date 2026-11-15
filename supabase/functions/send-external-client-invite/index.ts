@@ -4,6 +4,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { checkRateLimit } from '../_shared/rate-limit.ts'
+import { checkInviteRecipient, senderHasConfirmedEmail } from '../_shared/invite-guard.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -59,10 +60,29 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, serviceKey)
 
+    const forbidden = (error: string, status = 403) =>
+      new Response(JSON.stringify({ error }), {
+        status,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+
+    // Only verified therapists (role granted server-side) with a confirmed
+    // email address can send invitations to their external clients.
+    const [{ data: therapistRole }, { data: adminRole }] = await Promise.all([
+      admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'therapist').maybeSingle(),
+      admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle(),
+    ])
+    if (!therapistRole && !adminRole) return forbidden('forbidden')
+    if (!(await senderHasConfirmedEmail(admin, user.id))) return forbidden('email_not_confirmed')
+
+    // Outbound cap per therapist per rolling day.
+    const dailyRl = await checkRateLimit(`send-external-client-invite:daily:${user.id}`, 10, 86400)
+    if (!dailyRl.allowed) return forbidden('daily_invite_limit_reached', 429)
+
     // Verify the external client belongs to this therapist
     const { data: extClient, error: extErr } = await admin
       .from('external_clients')
-      .select('id, display_name, email, therapist_user_id')
+      .select('id, display_name, email, therapist_user_id, invite_sent_at')
       .eq('id', parsed.data.externalClientId)
       .single()
 
@@ -84,6 +104,22 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
+
+    const recipientEmail = String(extClient.email).trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail) || recipientEmail.length > 254) {
+      return forbidden('invalid_email', 400)
+    }
+    if (recipientEmail === (user.email ?? '').toLowerCase()) return forbidden('cannot_invite_self', 400)
+
+    // One invitation per external client per day.
+    if (extClient.invite_sent_at &&
+        Date.now() - new Date(extClient.invite_sent_at as string).getTime() < 24 * 60 * 60 * 1000) {
+      return forbidden('recently_invited', 429)
+    }
+
+    // Per-recipient cap across every sender, plus the suppression list.
+    const recipientBlock = await checkInviteRecipient(admin, recipientEmail)
+    if (recipientBlock) return forbidden(recipientBlock, recipientBlock === 'recipient_limit' ? 429 : 400)
 
     // Therapist display name
     const { data: therapist } = await admin
@@ -114,7 +150,7 @@ Deno.serve(async (req) => {
         headers: { 'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '' },
         body: {
           templateName: 'external-client-invite',
-          recipientEmail: extClient.email,
+          recipientEmail,
           idempotencyKey: `ext-invite-${extClient.id}-${tok.token.slice(0, 8)}`,
           templateData: {
             therapistName,

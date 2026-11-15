@@ -3,6 +3,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
+import { redactForLog } from "../_shared/log-redact.ts";
 
 const resendApiKey = Deno.env.get("RESEND_API_KEY");
 
@@ -48,7 +49,7 @@ interface NotificationRequest {
 }
 
 const logStep = (step: string, data?: unknown) => {
-  console.log(`[send-moderator-notification] ${step}`, data ? JSON.stringify(data) : "");
+  console.log(`[send-moderator-notification] ${step}`, data ? JSON.stringify(redactForLog(data)) : "");
 };
 
 const getDayName = (day: number | null): string => {
@@ -383,7 +384,7 @@ const handler = async (req: Request): Promise<Response> => {
 
       therapistEmail = profileData.email;
       therapistName = escapeHtml(profileData.nickname || "Therapist");
-      logStep("Found therapist", { email: therapistEmail, name: therapistName });
+      logStep("Found therapist");
     }
 
     // Fetch circle info for assignment notifications
@@ -443,7 +444,7 @@ const handler = async (req: Request): Promise<Response> => {
       approvedTotal,
     });
 
-    logStep("Sending email", { to: therapistEmail, subject: template.subject });
+    logStep("Sending email", { subject: template.subject });
 
     // Send email
     const emailResponse = await sendEmail(therapistEmail, template.subject, template.html);

@@ -3,6 +3,7 @@ import "../_shared/admin-only-delivery.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { encode as base64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
+import { isAllowedPushEndpoint } from "../_shared/push.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -88,6 +89,11 @@ async function sendPushNotification(
   publicKeyRaw: Uint8Array,
   privateKey: CryptoKey,
 ): Promise<{ success: boolean; status: number }> {
+  if (!isAllowedPushEndpoint(subscription.endpoint)) {
+    // Not a recognised browser push service: never contact it, and report it
+    // as gone so the stored subscription is cleaned up.
+    return { success: false, status: 410 };
+  }
   const { authorization } = await createVapidAuthHeader(
     subscription.endpoint, vapidSubject, publicKeyRaw, privateKey
   );

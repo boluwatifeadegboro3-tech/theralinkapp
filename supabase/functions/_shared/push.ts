@@ -11,6 +11,32 @@ function base64UrlEncode(data: Uint8Array | ArrayBuffer | string): string {
   return stdBase64UrlEncode(copy.buffer as ArrayBuffer);
 }
 
+/**
+ * Only real browser push services may receive server-signed push requests.
+ * Endpoints are user-writable, so anything else (internal hosts, arbitrary
+ * URLs) is refused before any network request is made.
+ */
+const ALLOWED_PUSH_HOST_SUFFIXES = [
+  "fcm.googleapis.com",
+  "android.googleapis.com",
+  "push.apple.com",
+  "push.services.mozilla.com",
+  "notify.windows.com",
+];
+
+export function isAllowedPushEndpoint(endpoint: unknown): boolean {
+  if (typeof endpoint !== "string" || endpoint.length > 2048) return false;
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
+  const host = url.hostname.toLowerCase();
+  return ALLOWED_PUSH_HOST_SUFFIXES.some((s) => host === s || host.endsWith(`.${s}`));
+}
+
 export interface PushSubscriptionRow {
   id: string;
   user_id: string;
@@ -118,6 +144,9 @@ export async function createWebPushSender(): Promise<PushSender> {
 
   return {
     async deliver(sub, message) {
+      if (!isAllowedPushEndpoint(sub.endpoint)) {
+        return { success: false, stale: true, status: 410 };
+      }
       try {
         const authorization = await vapidAuthHeader(
           sub.endpoint,

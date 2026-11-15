@@ -17,6 +17,7 @@ import { verifyJwt } from "../_shared/auth.ts";// Send (or resend) a client invi
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { checkRateLimit } from '../_shared/rate-limit.ts'
+import { checkInviteRecipient, senderHasConfirmedEmail } from '../_shared/invite-guard.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -80,6 +81,9 @@ Deno.serve(async (req) => {
     // impersonate a therapist to send invitations to arbitrary addresses.
     const isVerifiedTherapist = !!therapistRole || !!adminRole
     if (!isVerifiedTherapist) return json({ error: 'forbidden' }, 403)
+    if (!(await senderHasConfirmedEmail(admin, user.id))) {
+      return json({ error: 'email_not_confirmed' }, 403)
+    }
 
     // Outbound abuse guard: cap how many invitations one therapist can send in
     // a rolling 24 hours, so the sender cannot be used to mail arbitrary
@@ -190,6 +194,12 @@ Deno.serve(async (req) => {
         .eq('status', 'pending')
     }
 
+    // Per-recipient cap across every sender, plus the suppression list.
+    const recipientBlock = await checkInviteRecipient(admin, email)
+    if (recipientBlock) {
+      return json({ error: recipientBlock }, recipientBlock === 'recipient_limit' ? 429 : 400)
+    }
+
     // Generate a URL-safe token
     const bytes = new Uint8Array(24)
     crypto.getRandomValues(bytes)
@@ -235,7 +245,9 @@ Deno.serve(async (req) => {
         idempotencyKey: `client-invite-${inserted.id}`,
         templateData: {
           therapistName,
-          personalMessage: safeMessage,
+          // The therapist's note is shown on the invitation page inside
+          // Theralink, never in the email, so the email stays fully templated.
+          personalMessage: '',
           connectUrl: inviteUrl,
           hasAccount: !!invitedUserId,
         },
