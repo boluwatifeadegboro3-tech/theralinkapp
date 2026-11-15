@@ -108,7 +108,7 @@ const GOAL_OPTIONS = [
 
 export default function Onboarding() {
   usePageMeta(PAGE_META.onboarding);
-  const { t } = useTranslation('auth');
+  const { t, i18n } = useTranslation('auth');
   const { user, profile, loading: authLoading, refreshProfile, signOut } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -344,6 +344,13 @@ export default function Onboarding() {
         const ctx = Object.fromEntries(Object.entries(focusDetails).filter(([k, v]) => selectedKeys.has(k) && v.trim()));
         if (Object.keys(ctx).length) profileUpdate.focus_area_context = ctx;
       }
+      // Own words typed under "What's on your mind" are stored as custom:
+      // items; Today's Focus reads them from custom_focus_areas.
+      const ownWords = Array.from(new Set(lifeExperiences.flatMap((g) => g.items)
+        .filter((id) => id.startsWith('custom:'))
+        .map((id) => id.replace(/^custom:/, '').trim().slice(0, 80))
+        .filter(Boolean)));
+      if (ownWords.length) profileUpdate.custom_focus_areas = ownWords;
       if (demoAge) profileUpdate.age_range = demoAge;
       if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
       if (demoRegion) profileUpdate.country = demoRegion;
@@ -354,6 +361,16 @@ export default function Onboarding() {
         .eq('id', user.id);
       if (error) throw error;
 
+      // Build Today's Focus from these answers now, rather than an empty plan.
+      try { localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10)); } catch { /* ignore */ }
+      void invokeFn('generate-focus-plan', {
+        force: true,
+        local_hour: new Date().getHours(),
+        custom_text: ownWords[0],
+        life_experiences: lifeExperiences.flatMap((g) => g.items.filter((id) => !id.startsWith('custom:'))),
+        custom_focus_areas: ownWords,
+        language: i18n.language,
+      }).catch(() => {});
       await refreshProfile();
       clearOnboardingDraft(user.id);
       setDone(true);
