@@ -115,6 +115,8 @@ describe("Moments flows smoke test (mocked backend)", () => {
 
     fireEvent.click(await screen.findByRole("button", { name: "It's happening right now" }));
     fireEvent.click(await screen.findByRole("button", { name: "that's enough" }));
+    // Writing-based Moments now settle the body with three breaths first.
+    fireEvent.click(await screen.findByRole("button", { name: "Skip breathing" }));
 
     fireEvent.click(await screen.findByRole("button", { name: "worse" }));
 

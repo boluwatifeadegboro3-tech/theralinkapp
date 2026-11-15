@@ -151,6 +151,7 @@ export default function Numb() {
             {t('numb.done')}
           </p>
           <MomentReflection
+            settleFirst
             momentId="numb"
             theraRef={note}
             pillBg="rgba(255,255,255,0.5)"

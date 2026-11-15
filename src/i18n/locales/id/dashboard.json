@@ -2155,7 +2155,47 @@
     "loggedToast": "Tercatat. Terima kasih telah check-in.",
     "sessionExpiredToast": "Sesi Anda perlu disegarkan. Silakan masuk kembali.",
     "saveFailedToast": "Itu tidak tersimpan. Jawaban Anda masih ada di sini — silakan coba lagi.",
-    "collapse": "Ciutkan"
+    "collapse": "Ciutkan",
+    "addSleepEnergy": "Tambahkan data tidur dan energi (opsional)",
+    "nextEyebrow": "Tercatat. Sekarang, luangkan waktu sejenak untuk diri Anda",
+    "nextTitle": "Merasa sedikit lebih tenang dalam sekitar dua menit",
+    "nextDismiss": "Nanti saja",
+    "minutes_one": "{{count}} mnt",
+    "minutes_other": "{{count}} mnt",
+    "steps": {
+      "breathe": {
+        "title": "Perlambat napas Anda",
+        "body": "Dua tarikan napas pendek, satu hembusan napas panjang"
+      },
+      "ground": {
+        "title": "Kembali hadir ke ruangan ini",
+        "body": "Sebutkan apa yang dapat Anda lihat, dengar, dan rasakan"
+      },
+      "low": {
+        "title": "Ringankan suasana hati yang berat",
+        "body": "Satu langkah kecil yang ramah untuk saat ini"
+      },
+      "sleep": {
+        "title": "Bersiap untuk tidur",
+        "body": "Tenangkan pikiran yang riuh sebelum tidur"
+      },
+      "overwhelmed": {
+        "title": "Urai tumpukan beban",
+        "body": "Pilih satu hal dan kesampingkan sisanya untuk sementara"
+      },
+      "lonely": {
+        "title": "Merasa tidak sendirian",
+        "body": "Cara lembut untuk kembali merasa terhubung"
+      },
+      "body": {
+        "title": "Rasakan kondisi tubuh Anda",
+        "body": "Sadari dan kendurkan bagian tubuh yang tegang"
+      },
+      "savour": {
+        "title": "Catat hal yang membantu",
+        "body": "Satu kalimat agar bisa Anda ingat kembali nanti"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Pekerjaan tersimpan Anda",

@@ -271,6 +271,41 @@
             "title": "Diagnostik burnout",
             "description": "Ukur burnout dalam 3 dimensi klinis",
             "time": "5 menit"
+          },
+          "overwhelm-reset": {
+            "title": "Terlalu banyak hal sekaligus",
+            "description": "Urai tumpukan tekanan menjadi satu langkah awal",
+            "time": "3 mnt"
+          },
+          "come-back-to-now": {
+            "title": "Kembali hadir ke ruangan ini",
+            "description": "Rasakan kembali kehadiran diri saat segalanya terasa jauh",
+            "time": "3 mnt"
+          },
+          "numb-reconnect": {
+            "title": "Merasa hampa",
+            "description": "Bangkitkan pancaindra secara perlahan saat merasa datar atau mati rasa",
+            "time": "3 mnt"
+          },
+          "thought-loop-break": {
+            "title": "Hentikan lingkaran pikiran",
+            "description": "Lepaskan overthinking dan kembali jalani hari Anda",
+            "time": "3 mnt"
+          },
+          "self-doubt-steady": {
+            "title": "Menenangkan keraguan diri",
+            "description": "Jawab suara hati yang menghakimi dengan kata-kata yang lebih adil",
+            "time": "3 mnt"
+          },
+          "low-mood-lift": {
+            "title": "Ringankan suasana hati yang berat",
+            "description": "Satu langkah kecil yang ramah saat segalanya terasa berat",
+            "time": "3 mnt"
+          },
+          "lonely-ease": {
+            "title": "Meredakan rasa kesepian",
+            "description": "Cara lembut untuk kembali merasa terhubung",
+            "time": "3 mnt"
           }
         }
       },

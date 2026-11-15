@@ -271,6 +271,41 @@
             "title": "Diagnostic d'épuisement professionnel",
             "description": "Mesure l'épuisement selon 3 dimensions cliniques",
             "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Trop de choses à la fois",
+            "description": "Réduisez la pression à une seule prochaine étape",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Revenir à la pièce",
+            "description": "Vous sentir de nouveau présent quand tout semble lointain",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Ne rien ressentir",
+            "description": "Réveillez doucement vos sens quand vous vous sentez éteint ou anesthésié",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Rompre une boucle de pensées",
+            "description": "Sortez des ruminations pour revenir à votre journée",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Apaiser le doute de soi",
+            "description": "Répondez à la voix intérieure sévère avec plus de justice",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Alléger une humeur lourde",
+            "description": "Un petit geste bienveillant quand tout semble difficile",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Apaiser la solitude",
+            "description": "Une façon douce de vous sentir à nouveau relié aux autres",
+            "time": "3 min"
           }
         }
       },

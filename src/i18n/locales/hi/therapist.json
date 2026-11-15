@@ -446,7 +446,17 @@
     "joinVideoRoom": "वीडियो रूम में शामिल हों",
     "availableTenMinBefore": "निर्धारित सेशन से 10 मिनट पहले उपलब्ध",
     "showMoreOptionsAriaLabel": "वर्कस्पेस के और विकल्प दिखाएं",
-    "exportSummary": "सारांश निर्यात करें"
+    "exportSummary": "सारांश निर्यात करें",
+    "assign": "असाइन करें",
+    "suggest": "सुझाव दें",
+    "schedule": "शेड्यूल करें",
+    "more": "अन्य",
+    "clinicalContext": {
+      "noteOnly": "लिखित नोट",
+      "stress": "तनाव {{n}}",
+      "sleep": "नींद {{n}}/5",
+      "energy": "ऊर्जा {{n}}/5"
+    }
   },
   "availability": {
     "title": "साप्ताहिक उपलब्धता",
@@ -734,7 +744,21 @@
     "noPatterns": "अभी तक कोई महत्वपूर्ण पैटर्न नहीं मिला।",
     "preferredTimePrefix": "आमतौर पर इस दौरान चेक-इन करते हैं",
     "recurringFeelings": "दोहराई जाने वाली भावनाएं",
-    "title": "पहचाने गए पैटर्न"
+    "title": "पहचाने गए पैटर्न",
+    "basedOn": "{{total}} चेक-इन पर आधारित (पिछले 14 दिनों में {{recent}})।",
+    "trendDown": "इस हफ़्ते मूड का औसत {{recent}}/10 रहा, जो पिछले हफ़्तों के {{prior}} से कम है।",
+    "trendUp": "इस हफ़्ते मूड का औसत {{recent}}/10 रहा, जो पिछले हफ़्तों के {{prior}} से बेहतर है।",
+    "trendSteady": "मूड स्थिर रहा: इस हफ़्ते {{recent}}/10 बनाम पहले {{prior}}।",
+    "lowMood": "{{of}} में से {{count}} चेक-इन में मूड 3/10 या उससे कम था।",
+    "highStress": "{{of}} में से {{count}} चेक-इन में तनाव 7/10 या उससे अधिक था।",
+    "stressLink": "ज़्यादा तनाव वाले दिनों में मूड लगातार कम रहा।",
+    "days": "{{worst}} को सबसे कम (औसत {{worstAvg}}), {{best}} को सबसे अच्छा (औसत {{bestAvg}})।",
+    "betterWeekends": "कामकाजी दिनों की तुलना में वीकेंड पर मूड बेहतर रहता है।",
+    "betterWeekdays": "वीकेंड की तुलना में कामकाजी दिनों में मूड बेहतर रहता है।",
+    "time_morning": "आमतौर पर सुबह के समय चेक-इन करते हैं।",
+    "time_afternoon": "आमतौर पर दोपहर के समय चेक-इन करते हैं।",
+    "time_evening": "आमतौर पर शाम के समय चेक-इन करते हैं।",
+    "triggerCount": "अधिक तनाव वाले {{of}} में से {{count}} दिन"
   },
   "clientRequestPreviewDialog": {
     "accept": "स्वीकार करें",
@@ -956,7 +980,8 @@
     "yearsOfPractice": "{{count}}+ वर्षों का अनुभव",
     "yourName": "आपका नाम",
     "requiredField": "आवश्यक",
-    "enterValidEmail": "एक मान्य ईमेल दर्ज करें"
+    "enterValidEmail": "एक मान्य ईमेल दर्ज करें",
+    "back": "वापस"
   },
   "firstClientGuide": {
     "defaultNote": "नमस्ते। मैं चाहता/चाहती हूं कि आप Theralink पर आएं ताकि हम सत्रों के बीच जुड़े रह सकें।",
@@ -1116,7 +1141,8 @@
       "expired": "समाप्त हो गया",
       "pending": "लंबित"
     },
-    "subheading": "{{email}} को भेजी गई हर चीज़।"
+    "subheading": "{{email}} को भेजी गई हर चीज़।",
+    "back": "वापस"
   },
   "joinTherapistInvitePage": {
     "acceptAndConnect": "स्वीकार करें और जुड़ें",
@@ -2142,7 +2168,18 @@
     "typeSkill": "कौशल / शरीर-पहले उपकरण",
     "copyLink": "लिंक कॉपी करें",
     "linkCopied": "लिंक कॉपी हुआ",
-    "linkCopiedBody": "आपका क्लाइंट साइन इन करने के बाद यह अभ्यास सीधे खोल सकता है।"
+    "linkCopiedBody": "आपका क्लाइंट साइन इन करने के बाद यह अभ्यास सीधे खोल सकता है।",
+    "typeMoment": "राइट नाउ मोमेंट",
+    "typeAssessment": "चेक-अप प्रश्नावली",
+    "typeLibraryGuide": "लाइब्रेरी गाइड",
+    "itemLabel": "कोई एक चुनें",
+    "itemPlaceholder": "Theralink से चुनें",
+    "reviewIntro": "{{name}} को यह इस तरह दिखेगा। जब तक आप 'भेजें' पर टैप नहीं करते, कुछ भी नहीं भेजा जाएगा।",
+    "previewFrom": "आपके थेरेपिस्ट की ओर से",
+    "previewWhere": "उनकी होम स्क्रीन और 'मेरे थेरेपिस्ट' में दिखेगा",
+    "review": "भेजने से पहले समीक्षा करें",
+    "edit": "बदलाव करें",
+    "sendTo": "{{name}} को भेजें"
   },
   "therapistAdminView": {
     "description": "अपनी सदस्यता और मॉडरेशन सेटिंग्स प्रबंधित करें।",

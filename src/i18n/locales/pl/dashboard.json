@@ -2167,7 +2167,47 @@
     "loggedToast": "Zapisano. Dziękujemy za check-in.",
     "sessionExpiredToast": "Twoja sesja wymaga odświeżenia. Zaloguj się ponownie.",
     "saveFailedToast": "To się nie zapisało. Twoje odpowiedzi nadal tu są — spróbuj ponownie.",
-    "collapse": "Zwiń"
+    "collapse": "Zwiń",
+    "addSleepEnergy": "Dodaj sen i poziom energii (opcjonalnie)",
+    "nextEyebrow": "Zapisano. Teraz chwila dla Ciebie",
+    "nextTitle": "Poczuj nieco więcej spokoju w około dwie minuty",
+    "nextDismiss": "Nie teraz",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "steps": {
+      "breathe": {
+        "title": "Zwolnij oddech",
+        "body": "Dwa krótkie wdechy, jeden długi wydech"
+      },
+      "ground": {
+        "title": "Wróć do tu i teraz",
+        "body": "Nazwij to, co widzisz, słyszysz i czujesz"
+      },
+      "low": {
+        "title": "Ukojenie przy obniżonym nastroju",
+        "body": "Jeden mały, czuły krok na tę chwilę"
+      },
+      "sleep": {
+        "title": "Wyciszenie przed snem",
+        "body": "Uspokój natłok myśli przed pójściem spać"
+      },
+      "overwhelmed": {
+        "title": "Zmniejsz poczucie przytłoczenia",
+        "body": "Wybierz jedną rzecz, a resztę odłóż na bok"
+      },
+      "lonely": {
+        "title": "Poczuj mniejszą samotność",
+        "body": "Łagodny krok w stronę kontaktu z innymi"
+      },
+      "body": {
+        "title": "Wsłuchaj się w swoje ciało",
+        "body": "Zauważ napięcie i pozwól mu odpłynąć"
+      },
+      "savour": {
+        "title": "Zanotuj, co pomogło",
+        "body": "Jedno zdanie, do którego możesz wrócić"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Twoje zapisane prace",

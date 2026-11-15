@@ -39,6 +39,7 @@ export const TOOLKIT_TOOL_IDS = [
   // quick
   'reset', 'focus-block', 'burnout-check',
   'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
+  'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'thought-loop-break', 'self-doubt-steady', 'low-mood-lift', 'lonely-ease',
   // assessments
   'phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history',
 ] as const;
@@ -61,6 +62,13 @@ const TOOLKIT_TOOL_EXTERNAL_PATHS: Partial<Record<ToolkitToolId, string>> = {
   'anger-cool-down': '/moments/anger',
   'restless-release': '/moments/restless',
   'cant-sleep-settle': '/moments/cant-sleep',
+  'overwhelm-reset': '/moments/overwhelmed',
+  'come-back-to-now': '/moments/faraway',
+  'numb-reconnect': '/moments/numb',
+  'thought-loop-break': '/moments/overthinking',
+  'self-doubt-steady': '/moments/self-doubt',
+  'low-mood-lift': '/moments/low',
+  'lonely-ease': '/moments/lonely',
   phq9: '/assessment/phq9',
   gad7: '/assessment/gad7',
   who5: '/assessment/who5',

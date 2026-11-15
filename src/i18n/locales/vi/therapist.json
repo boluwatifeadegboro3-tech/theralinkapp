@@ -477,7 +477,17 @@
     "joinVideoRoom": "Tham gia phòng video",
     "availableTenMinBefore": "Khả dụng 10 phút trước buổi trị liệu đã lên lịch",
     "showMoreOptionsAriaLabel": "Hiện thêm tùy chọn không gian làm việc",
-    "exportSummary": "Xuất tóm tắt"
+    "exportSummary": "Xuất tóm tắt",
+    "assign": "Giao bài tập",
+    "suggest": "Gợi ý",
+    "schedule": "Lên lịch",
+    "more": "Thêm",
+    "clinicalContext": {
+      "noteOnly": "Ghi chú văn bản",
+      "stress": "Căng thẳng {{n}}",
+      "sleep": "Giấc ngủ {{n}}/5",
+      "energy": "Năng lượng {{n}}/5"
+    }
   },
   "availability": {
     "title": "Lịch rảnh hằng tuần",
@@ -729,7 +739,8 @@
     "call999": "Gọi 999",
     "footerDisclaimer": "Theralink không cung cấp hỗ trợ khủng hoảng hay can thiệp khẩn cấp. Các danh bạ được liệt kê ở trên duy trì tiêu chuẩn xác minh riêng của họ. Chúng tôi không chịu trách nhiệm pháp lý đối với các chuyên gia trị liệu được tìm thấy qua danh bạ bên ngoài.",
     "requiredField": "Bắt buộc",
-    "enterValidEmail": "Nhập một email hợp lệ"
+    "enterValidEmail": "Nhập một email hợp lệ",
+    "back": "Quay lại"
   },
   "invitationsPage": {
     "pageTitle": "Lời mời của tôi · Theralink",
@@ -748,7 +759,8 @@
       "declined": "Đã từ chối",
       "expired": "Đã hết hạn",
       "cancelled": "Đã hủy"
-    }
+    },
+    "back": "Quay lại"
   },
   "invitationPage": {
     "pageTitle": "Lời mời chuyên gia trị liệu · Theralink",
@@ -946,7 +958,21 @@
     "noPatterns": "Chưa phát hiện khuôn mẫu đáng kể nào.",
     "preferredTimePrefix": "Thường điểm danh vào",
     "recurringFeelings": "Cảm xúc lặp lại",
-    "highStressTriggers": "Yếu tố kích hoạt căng thẳng cao"
+    "highStressTriggers": "Yếu tố kích hoạt căng thẳng cao",
+    "basedOn": "Dựa trên {{total}} lần ghi nhận ({{recent}} lần trong 14 ngày qua).",
+    "trendDown": "Tâm trạng trung bình tuần này là {{recent}}/10, giảm so với mức {{prior}} của những tuần trước.",
+    "trendUp": "Tâm trạng trung bình tuần này là {{recent}}/10, tăng so với mức {{prior}} của những tuần trước.",
+    "trendSteady": "Tâm trạng ổn định: {{recent}}/10 trong tuần này so với {{prior}} trước đó.",
+    "lowMood": "Tâm trạng ở mức 3/10 hoặc thấp hơn trong {{count}} trên {{of}} lần ghi nhận.",
+    "highStress": "Căng thẳng ở mức 7/10 hoặc cao hơn trong {{count}} trên {{of}} lần ghi nhận.",
+    "stressLink": "Những ngày căng thẳng cao hơn thường đi kèm với tâm trạng trầm lắng hơn.",
+    "days": "Thấp nhất vào {{worst}} (trung bình {{worstAvg}}), cao nhất vào {{best}} (trung bình {{bestAvg}}).",
+    "betterWeekends": "Tâm trạng vào cuối tuần tốt hơn ngày trong tuần.",
+    "betterWeekdays": "Tâm trạng vào ngày trong tuần tốt hơn cuối tuần.",
+    "time_morning": "Thường ghi nhận vào buổi sáng.",
+    "time_afternoon": "Thường ghi nhận vào buổi chiều.",
+    "time_evening": "Thường ghi nhận vào buổi tối.",
+    "triggerCount": "{{count}} trên {{of}} ngày căng thẳng cao"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "Yêu cầu kết nối",
@@ -1213,7 +1239,18 @@
     ],
     "copyLink": "Sao chép liên kết",
     "linkCopied": "Đã sao chép liên kết",
-    "linkCopiedBody": "Khách hàng của bạn có thể mở bài tập này ngay sau khi đăng nhập."
+    "linkCopiedBody": "Khách hàng của bạn có thể mở bài tập này ngay sau khi đăng nhập.",
+    "typeMoment": "Khoảnh khắc Lúc này",
+    "typeAssessment": "Bảng câu hỏi kiểm tra",
+    "typeLibraryGuide": "Bài đọc thư viện",
+    "itemLabel": "Chọn một mục",
+    "itemPlaceholder": "Chọn từ Theralink",
+    "reviewIntro": "Đây là những gì {{name}} sẽ thấy. Chưa có nội dung nào được gửi đi cho đến khi bạn nhấn Gửi.",
+    "previewFrom": "Từ chuyên viên trị liệu của bạn",
+    "previewWhere": "Hiển thị trên màn hình chính và trong mục Chuyên viên của tôi",
+    "review": "Xem lại trước khi gửi",
+    "edit": "Chỉnh sửa",
+    "sendTo": "Gửi cho {{name}}"
   },
   "therapistAdminView": {
     "title": "Quản trị",

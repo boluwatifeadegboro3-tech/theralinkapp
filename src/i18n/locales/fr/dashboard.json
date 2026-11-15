@@ -2157,7 +2157,47 @@
     "loggedToast": "Enregistré. Merci d'avoir fait votre bilan.",
     "sessionExpiredToast": "Votre session doit être actualisée. Veuillez vous reconnecter.",
     "saveFailedToast": "Cela n'a pas été enregistré. Vos réponses sont toujours là — veuillez réessayer.",
-    "collapse": "Réduire"
+    "collapse": "Réduire",
+    "addSleepEnergy": "Ajouter le sommeil et l'énergie (facultatif)",
+    "nextEyebrow": "Enregistré. Maintenant, un instant pour vous",
+    "nextTitle": "Retrouvez un peu d'apaisement en environ deux minutes",
+    "nextDismiss": "Pas maintenant",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "steps": {
+      "breathe": {
+        "title": "Ralentir votre respiration",
+        "body": "Deux courtes inspirations, une longue expiration"
+      },
+      "ground": {
+        "title": "Revenir à la pièce",
+        "body": "Nommez ce que vous voyez, entendez et ressentez"
+      },
+      "low": {
+        "title": "Alléger une humeur lourde",
+        "body": "Un petit geste bienveillant pour l'instant présent"
+      },
+      "sleep": {
+        "title": "Se préparer au sommeil",
+        "body": "Calmer un esprit agité avant de dormir"
+      },
+      "overwhelmed": {
+        "title": "Alléger la charge",
+        "body": "Choisissez une seule chose et laissez le reste de côté"
+      },
+      "lonely": {
+        "title": "Se sentir moins seul",
+        "body": "Une façon douce de renouer le contact"
+      },
+      "body": {
+        "title": "Être à l'écoute de son corps",
+        "body": "Remarquez et relâchez les zones de tension"
+      },
+      "savour": {
+        "title": "Noter ce qui a aidé",
+        "body": "Une simple ligne pour vous en souvenir"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Votre travail enregistré",

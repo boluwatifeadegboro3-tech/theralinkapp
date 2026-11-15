@@ -236,6 +236,7 @@ export default function Low() {
           )}
 
           <MomentReflection
+            settleFirst
             momentId="low"
             theraRef={[weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ')}
             pillBg="hsl(var(--forest) / 0.08)"

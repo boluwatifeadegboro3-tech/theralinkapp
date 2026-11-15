@@ -19,8 +19,11 @@ import { useAuth } from '@/lib/auth';
 
 interface CheckInRow {
   id: string;
-  mood_int: number;
-  stress_int: number;
+  mood_int: number | null;
+  stress_int: number | null;
+  sleep_quality_int?: number | null;
+  energy_level_int?: number | null;
+  feeling_tags?: string[] | null;
   created_at: string;
 }
 
@@ -140,13 +143,31 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
                   {checkIns.length === 0 ? (
                     <p className="text-xs text-muted-foreground">{t('workspace.clinicalContext.noCheckIns')}</p>
                   ) : (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {checkIns.map((ci) => (
-                        <div key={ci.id} className="flex items-center justify-between text-xs">
-                          <span className="text-muted-foreground">{format(new Date(ci.created_at), 'MMM d')}</span>
-                          <span className={`font-medium ${ci.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
-                            {t('insights.mood')} {ci.mood_int}/10
-                          </span>
+                        <div key={ci.id} className="text-xs">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-muted-foreground">{format(new Date(ci.created_at), 'MMM d')}</span>
+                            {ci.mood_int != null ? (
+                              <span className={`font-medium ${ci.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
+                                {t('insights.mood')} {ci.mood_int}/10
+                              </span>
+                            ) : (
+                              <span className="text-muted-foreground">{t('workspace.clinicalContext.noteOnly', 'Written note')}</span>
+                            )}
+                          </div>
+                          {(ci.stress_int != null || ci.sleep_quality_int != null || ci.energy_level_int != null) && (
+                            <p className="text-[11px] text-muted-foreground">
+                              {[
+                                ci.stress_int != null ? t('workspace.clinicalContext.stress', 'Stress {{n}}', { n: ci.stress_int }) : null,
+                                ci.sleep_quality_int != null ? t('workspace.clinicalContext.sleep', 'Sleep {{n}}/5', { n: ci.sleep_quality_int }) : null,
+                                ci.energy_level_int != null ? t('workspace.clinicalContext.energy', 'Energy {{n}}/5', { n: ci.energy_level_int }) : null,
+                              ].filter(Boolean).join(' · ')}
+                            </p>
+                          )}
+                          {(ci.feeling_tags?.length ?? 0) > 0 && (
+                            <p className="text-[11px] text-muted-foreground capitalize truncate">{ci.feeling_tags!.map((x) => x.replace(/[_-]+/g, ' ')).join(', ')}</p>
+                          )}
                         </div>
                       ))}
                     </div>

@@ -2157,7 +2157,47 @@
       "Dolu"
     ],
     "saving": "Kaydediliyor…",
-    "collapse": "Daralt"
+    "collapse": "Daralt",
+    "addSleepEnergy": "Uyku ve enerjiyi ekleyin (isteğe bağlı)",
+    "nextEyebrow": "Kaydedildi. Şimdi kendinize bir an ayırın",
+    "nextTitle": "Yaklaşık iki dakika içinde biraz daha dengede hissedin",
+    "nextDismiss": "Şimdi değil",
+    "minutes_one": "{{count}} dk.",
+    "minutes_other": "{{count}} dk.",
+    "steps": {
+      "breathe": {
+        "title": "Nefesinizi yavaşlatın",
+        "body": "İki kısa nefes al, bir uzun nefes ver"
+      },
+      "ground": {
+        "title": "Bulunduğun odaya dön",
+        "body": "Gördüğün, duyduğun ve hissettiğin şeyleri fark et"
+      },
+      "low": {
+        "title": "Ağırlaşan hisleri hafiflet",
+        "body": "Şu an için küçük, nazik bir adım"
+      },
+      "sleep": {
+        "title": "Uykuya hazırlan",
+        "body": "Yatmadan önce zihnini sakinleştir"
+      },
+      "overwhelmed": {
+        "title": "Yığılanları küçült",
+        "body": "Yalnızca bir şey seç ve geri kalanını bir kenara bırak"
+      },
+      "lonely": {
+        "title": "Daha az yalnız hisset",
+        "body": "Bağ kurmak için nazik bir yol"
+      },
+      "body": {
+        "title": "Bedenini fark et",
+        "body": "Gerginlik hissettiğin yerleri fark et ve rahatlat"
+      },
+      "savour": {
+        "title": "Neyin iyi geldiğini not et",
+        "body": "Daha sonra tekrar hatırlamak için kısa bir not"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Kaydettiğin işler",

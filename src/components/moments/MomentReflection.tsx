@@ -17,6 +17,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { completeFocusRecommendation } from '@/lib/focusActionPlan';
 import { advanceRightNowSequence } from '@/lib/rightNowSequence';
 import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
+import { SettleBreath } from './SettleBreath';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -36,6 +37,9 @@ interface MomentReflectionProps {
    * must not advance the Right Now sequence — that would invent progress.
    */
   engaged?: boolean;
+  /** Offer three guided breaths before asking how they feel, so writing-based
+   * Moments still end with the body settling. */
+  settleFirst?: boolean;
 }
 
 type Answer = 'better' | 'same' | 'worse';
@@ -210,6 +214,7 @@ export function MomentReflection({
   pillText = 'hsl(var(--forest))',
   accentColor = 'hsl(var(--sage))',
   engaged = true,
+  settleFirst = false,
 }: MomentReflectionProps) {
   const { t } = useTranslation('moments');
   const { close } = useMomentClose();
@@ -225,6 +230,7 @@ export function MomentReflection({
   const [currentAction, setCurrentAction] = useState<NextAction | null>(null);
   const [rounds, setRounds] = useState(0);
   const [triggerText, setTriggerText] = useState('');
+  const [settled, setSettled] = useState(!settleFirst);
 
   // This step was opened from a Right Now sequence (see rightNowSequence.ts)
   // — mark it done and, if other steps are still pending, skip straight to
@@ -377,6 +383,10 @@ export function MomentReflection({
         {t('reflection.movingOn', 'Saved. Opening your next step…')}
       </p>
     );
+  }
+
+  if (!settled) {
+    return <SettleBreath onDone={() => setSettled(true)} textColor={textColor} accentColor={accentColor} />;
   }
 
   if (answered === 'better') {

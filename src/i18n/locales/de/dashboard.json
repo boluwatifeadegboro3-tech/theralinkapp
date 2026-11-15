@@ -2158,7 +2158,47 @@
     "loggedToast": "Erfasst. Danke fürs Einchecken.",
     "sessionExpiredToast": "Ihre Sitzung muss erneuert werden. Bitte melden Sie sich erneut an.",
     "saveFailedToast": "Das wurde nicht gespeichert. Ihre Antworten sind noch hier — bitte versuchen Sie es erneut.",
-    "collapse": "Einklappen"
+    "collapse": "Einklappen",
+    "addSleepEnergy": "Schlaf und Energie hinzufügen (optional)",
+    "nextEyebrow": "Eingetragen. Jetzt ein Moment für dich",
+    "nextTitle": "In etwa zwei Minuten wieder etwas mehr Halt finden",
+    "nextDismiss": "Nicht jetzt",
+    "minutes_one": "{{count}} Min.",
+    "minutes_other": "{{count}} Min.",
+    "steps": {
+      "breathe": {
+        "title": "Den Atem beruhigen",
+        "body": "Zweimal kurz einatmen, einmal lang ausatmen"
+      },
+      "ground": {
+        "title": "Im Raum ankommen",
+        "body": "Benenne, was du sehen, hören und spüren kannst"
+      },
+      "low": {
+        "title": "Schwere Gefühle erleichtern",
+        "body": "Ein kleiner, fürsorglicher Schritt für den Moment"
+      },
+      "sleep": {
+        "title": "Zur Ruhe kommen",
+        "body": "Gedanken vor dem Schlafengehen zur Ruhe bringen"
+      },
+      "overwhelmed": {
+        "title": "Den Berg verkleinern",
+        "body": "Wähle eine Sache und lege den Rest beiseite"
+      },
+      "lonely": {
+        "title": "Dich weniger allein fühlen",
+        "body": "Ein sanfter Weg, Verbindung zu suchen"
+      },
+      "body": {
+        "title": "In den Körper hineinspüren",
+        "body": "Spüre nach, wo Spannung sitzt, und lasse sanft los"
+      },
+      "savour": {
+        "title": "Festhalten, was geholfen hat",
+        "body": "Ein kurzer Satz, zu dem du zurückkehren kannst"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Ihre gespeicherte Arbeit",

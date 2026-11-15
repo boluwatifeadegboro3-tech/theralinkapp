@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { channelId } from '@/lib/realtime';
 import { CalendarDays, Inbox, Clock3, CheckCircle2, Pencil, UserX } from 'lucide-react';
 import { addMinutes, isSameDay, parseISO } from 'date-fns';
@@ -32,6 +33,7 @@ const TABS: Bucket[] = ['today', 'upcoming', 'past'];
  * with the join link opening 10 minutes before the start time.
  */
 export function TherapistSessionsView({ activeClients, onNavigate, onManageAvailability, onOpenSessionNotes }: TherapistSessionsViewProps) {
+  const navigate = useNavigate();
   const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
@@ -233,9 +235,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
               </p>
               <VideoSessionCard
                 session={s}
-                onJoin={(session) =>
-                  window.open(session.join_url || `https://meet.jit.si/${session.room_name}`, '_blank')
-                }
+                onJoin={(session) => navigate(`/session/${session.id}`)}
                 onCancel={cancelSession}
                 showCancelButton={tab !== 'past'}
               />

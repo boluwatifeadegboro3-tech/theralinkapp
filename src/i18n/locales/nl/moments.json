@@ -905,5 +905,14 @@
     "step4Body": "4 tellen in, 6 tellen uit. Volg de cirkel tot het allemaal wat minder scherp aanvoelt.",
     "finish": "Het voelt rustiger",
     "done": "Minder prikkels. Weer wat ruimte om te ademen."
+  },
+  "settle": {
+    "after": "Merk het op. Je lichaam beweegt al wat rustiger mee.",
+    "intro": "Voor je verdergaat: drie rustige ademhalingen met de cirkel.",
+    "in": "Adem in…",
+    "out": "en rustig uit",
+    "count": "Ademhaling {{n}} van {{total}}",
+    "continue": "Verder",
+    "skip": "Ademhaling overslaan"
   }
 }

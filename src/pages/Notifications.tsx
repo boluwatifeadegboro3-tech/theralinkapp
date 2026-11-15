@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import {
   ArrowLeft, X, Bell, Calendar, MessageCircle, UserPlus,
-  CheckCircle2, Share2, Megaphone, AlarmClock, Settings,
+  CheckCircle2, Share2, Megaphone, AlarmClock, Settings, Sparkles, Video,
 } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
@@ -24,6 +24,8 @@ const KIND_ICONS: Record<string, React.ElementType> = {
   discoverability_decision: CheckCircle2,
   self_reminder: AlarmClock,
   system_update: Megaphone,
+  therapist_shared: Sparkles,
+  video_session_booked: Video,
 };
 
 function bucketFor(d: Date): 'today' | 'week' | 'earlier' {
@@ -71,6 +73,8 @@ export default function Notifications() {
     shared_entry: '/therapist?tab=clients',
     discoverability_decision: '/therapist?tab=settings',
     self_reminder: '/dashboard',
+    therapist_shared: '/my-therapist?tab=exercises',
+    video_session_booked: '/dashboard',
     therapist_invitation: '/invitations',
     system_update: settingsHref,
   };

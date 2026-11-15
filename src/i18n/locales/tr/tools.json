@@ -271,6 +271,41 @@
             "title": "Tükenmişlik tanılaması",
             "description": "3 klinik boyutta tükenmişliği ölçün",
             "time": "5 dk"
+          },
+          "overwhelm-reset": {
+            "title": "Her şey üst üste geldiğinde",
+            "description": "Üzerindeki baskı yığınını tek bir adıma indir",
+            "time": "3 dk."
+          },
+          "come-back-to-now": {
+            "title": "Bulunduğun odaya dön",
+            "description": "Her şey uzak hissettirdiğinde yeniden ana dön",
+            "time": "3 dk."
+          },
+          "numb-reconnect": {
+            "title": "Hiçbir şey hissetmediğinde",
+            "description": "Uyuşmuş ya da hissiz hissettiğinde duyularını nazikçe uyandır",
+            "time": "3 dk."
+          },
+          "thought-loop-break": {
+            "title": "Düşünce döngüsünü kır",
+            "description": "Aşırı düşünmekten sıyrılıp gününe geri dön",
+            "time": "3 dk."
+          },
+          "self-doubt-steady": {
+            "title": "Kendinden şüpheyi yatıştır",
+            "description": "İçindeki sert sese daha adil bir yanıt ver",
+            "time": "3 dk."
+          },
+          "low-mood-lift": {
+            "title": "Ağırlaşan hisleri hafiflet",
+            "description": "Her şey ağır geldiğinde küçük, nazik bir adım",
+            "time": "3 dk."
+          },
+          "lonely-ease": {
+            "title": "Yalnızlığı hafiflet",
+            "description": "Yeniden bağ kurmuş hissetmek için nazik bir yol",
+            "time": "3 dk."
           }
         }
       },

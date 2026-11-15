@@ -223,6 +223,7 @@ export default function Overthinking() {
             {t(`overthinking.${doneReason === 'save' ? 'savedBody' : doneReason === 'underneath' ? 'underneathBody' : 'doneBody'}`)}
           </p>
           <MomentReflection
+            settleFirst
             momentId="overthinking"
             theraRef={written}
             pillBg="hsl(var(--forest) / 0.08)"

@@ -905,5 +905,14 @@
     "step4Body": "Hít vào 4, thở ra 6. Nhìn theo vòng tròn cho đến khi mọi thứ bớt căng thẳng hơn.",
     "finish": "Cảm thấy yên tĩnh hơn rồi",
     "done": "Bớt đi những xáo trộn. Có thêm không gian để thở."
+  },
+  "settle": {
+    "after": "Hãy cảm nhận điều đó. Cơ thể bạn lúc này đã chậm rãi hơn một chút.",
+    "intro": "Trước khi tiếp tục, hãy hít thở chậm ba nhịp cùng vòng tròn.",
+    "in": "Hít vào…",
+    "out": "và từ từ thở ra",
+    "count": "Nhịp thở {{n}} trên {{total}}",
+    "continue": "Tiếp tục",
+    "skip": "Bỏ qua phần hít thở"
   }
 }

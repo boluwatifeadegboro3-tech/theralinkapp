@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { addMinutes, differenceInMinutes } from 'date-fns';
+import { addMinutes } from 'date-fns';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/lib/auth';
+import { videoJoinState } from '@/lib/videoJoinWindow';
 import { format } from '@/lib/dateFormat';
 import { Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,6 +15,8 @@ import { useVideoSessions } from '@/hooks/useVideoSessions';
  */
 export function NextVideoCallCard() {
   const { sessions, getJoinUrl } = useVideoSessions();
+  const { userRole } = useAuth();
+  const navigate = useNavigate();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(id); }, []);
 
@@ -22,8 +27,11 @@ export function NextVideoCallCard() {
   if (!next) return null;
 
   const start = new Date(next.scheduled_for);
-  const opensIn = differenceInMinutes(addMinutes(start, -10), now);
-  const canJoin = opensIn <= 0 || next.status === 'active';
+  const { canJoin, opensInMinutes: opensIn } = videoJoinState(next.scheduled_for, next.duration_minutes, now, next.status);
+  // Therapists go through the session room so the client's details sit beside the call.
+  const onJoin = () => (userRole === 'therapist'
+    ? navigate(`/session/${next.id}`)
+    : window.open(getJoinUrl(next), '_blank', 'noopener'));
 
   return (
     <section aria-label="Next video call" className="flex flex-wrap items-center gap-4 rounded-2xl border border-primary/25 bg-primary/5 p-4 md:p-5">
@@ -39,7 +47,7 @@ export function NextVideoCallCard() {
             : 'The join button opens 10 minutes before the start.'}
         </p>
       </div>
-      <Button disabled={!canJoin} onClick={() => window.open(getJoinUrl(next), '_blank', 'noopener')} className="rounded-full">
+      <Button disabled={!canJoin} onClick={onJoin} className="rounded-full">
         Join video call
       </Button>
     </section>

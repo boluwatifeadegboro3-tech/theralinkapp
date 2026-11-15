@@ -905,5 +905,14 @@
     "step4Body": "Wdech na 4, wydech na 6. Podążaj za kołem, aż otoczenie stanie się nieco mniej ostre.",
     "finish": "Robi się ciszej",
     "done": "Mniej bodźców. Trochę więcej przestrzeni na oddech."
+  },
+  "settle": {
+    "after": "Zauważ tę zmianę. Twoje ciało jest teraz nieco spokojniejsze.",
+    "intro": "Zanim przejdziesz dalej, weź trzy spokojne oddechy wraz z okręgiem.",
+    "in": "Wdech…",
+    "out": "i powolny wydech",
+    "count": "Oddech {{n}} z {{total}}",
+    "continue": "Dalej",
+    "skip": "Pomiń ćwiczenie oddechowe"
   }
 }

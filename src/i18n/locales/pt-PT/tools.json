@@ -271,6 +271,41 @@
             "title": "Diagnóstico de esgotamento",
             "description": "Mede o esgotamento em 3 dimensões clínicas",
             "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Demasiado de uma vez",
+            "description": "Reduza a pressão acumulada a apenas um próximo passo",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Voltar à sala",
+            "description": "Volte a sentir-se presente quando tudo parecer distante",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Sem sentir nada",
+            "description": "Desperte suavemente os sentidos quando se sentir dormente ou sem energia",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Quebrar um ciclo de pensamentos",
+            "description": "Saia do excesso de pensamentos e regresse ao seu dia",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Acalmar a insegurança",
+            "description": "Responda à voz interior crítica com algo mais justo",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Aliviar o desânimo",
+            "description": "Um passo pequeno e gentil quando tudo parece pesado",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Atenuar a solidão",
+            "description": "Uma forma suave de voltar a sentir proximidade",
+            "time": "3 min"
           }
         }
       },

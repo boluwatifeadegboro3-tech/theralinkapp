@@ -15,6 +15,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
@@ -267,6 +268,7 @@ export default function FindSupport() {
   }, [t, toast]);
 
   const { user } = useAuth();
+  const { goBack } = useSmartBack('/');
   const openRequest = (t: DiscoverableTherapist) => {
     setActive(t);
     setRequestOpen(true);
@@ -293,9 +295,9 @@ export default function FindSupport() {
               Theralink
             </span>
           </Link>
-          <Link to="/" className="text-[13px]" style={{ color: FOREST }}>
-            ← {t('findSupportPage.home')}
-          </Link>
+          <button type="button" onClick={() => goBack(user ? '/dashboard' : '/')} className="text-[13px]" style={{ color: FOREST }}>
+            ← {t('findSupportPage.back', 'Back')}
+          </button>
         </div>
       </header>
 

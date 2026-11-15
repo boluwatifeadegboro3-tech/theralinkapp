@@ -446,7 +446,17 @@
     "joinVideoRoom": "Deelnemen aan de videoruimte",
     "availableTenMinBefore": "Beschikbaar 10 minuten voor een geplande sessie",
     "showMoreOptionsAriaLabel": "Meer werkruimte-opties tonen",
-    "exportSummary": "Samenvatting exporteren"
+    "exportSummary": "Samenvatting exporteren",
+    "assign": "Toewijzen",
+    "suggest": "Voorstellen",
+    "schedule": "Inplannen",
+    "more": "Meer",
+    "clinicalContext": {
+      "noteOnly": "Geschreven notitie",
+      "stress": "Stress {{n}}",
+      "sleep": "Slaap {{n}}/5",
+      "energy": "Energie {{n}}/5"
+    }
   },
   "availability": {
     "title": "Wekelijkse Beschikbaarheid",
@@ -1779,7 +1789,8 @@
     "call999": "Bel 999",
     "footerDisclaimer": "Theralink biedt geen crisisondersteuning of noodinterventie. De hierboven vermelde registers hanteren hun eigen verificatienormen. Wij aanvaarden geen aansprakelijkheid voor therapeuten die via externe registers zijn gevonden.",
     "requiredField": "Verplicht",
-    "enterValidEmail": "Voer een geldig e-mailadres in"
+    "enterValidEmail": "Voer een geldig e-mailadres in",
+    "back": "Terug"
   },
   "console": {
     "welcomeBack": "Welkom terug",
@@ -1962,7 +1973,18 @@
     ],
     "copyLink": "Link kopiëren",
     "linkCopied": "Link gekopieerd",
-    "linkCopiedBody": "Je cliënt kan deze oefening direct openen na het inloggen."
+    "linkCopiedBody": "Je cliënt kan deze oefening direct openen na het inloggen.",
+    "typeMoment": "Moment voor nu",
+    "typeAssessment": "Check-up vragenlijst",
+    "typeLibraryGuide": "Artikel uit de bibliotheek",
+    "itemLabel": "Kies er een",
+    "itemPlaceholder": "Kies uit Theralink",
+    "reviewIntro": "Zo krijgt {{name}} het te zien. Er wordt niets verstuurd totdat je op Versturen drukt.",
+    "previewFrom": "Van je therapeut",
+    "previewWhere": "Zichtbaar op het startscherm en in Mijn therapeut",
+    "review": "Bekijken voor verzenden",
+    "edit": "Bewerken",
+    "sendTo": "Versturen naar {{name}}"
   },
   "therapistUpgradeModal": {
     "titleLimitReached": "Cliëntlimiet bereikt",
@@ -2316,7 +2338,8 @@
       "declined": "Afgewezen",
       "expired": "Verlopen",
       "cancelled": "Geannuleerd"
-    }
+    },
+    "back": "Terug"
   },
   "therapistNotificationsView": {
     "groups": {
@@ -2604,7 +2627,21 @@
     "noPatterns": "Nog geen significante patronen gedetecteerd.",
     "preferredTimePrefix": "Checkt meestal in tijdens de",
     "recurringFeelings": "Terugkerende gevoelens",
-    "highStressTriggers": "Triggers bij hoge stress"
+    "highStressTriggers": "Triggers bij hoge stress",
+    "basedOn": "Gebaseerd op {{total}} check-ins ({{recent}} in de afgelopen 14 dagen).",
+    "trendDown": "Stemming was gemiddeld {{recent}}/10 deze week, gedaald ten opzichte van {{prior}} in de weken ervoor.",
+    "trendUp": "Stemming was gemiddeld {{recent}}/10 deze week, gestegen ten opzichte van {{prior}} in de weken ervoor.",
+    "trendSteady": "Stabiele stemming: {{recent}}/10 deze week vergeleken met {{prior}} ervoor.",
+    "lowMood": "Stemming was 3/10 of lager bij {{count}} van de {{of}} check-ins.",
+    "highStress": "Stress was 7/10 of hoger bij {{count}} van de {{of}} check-ins.",
+    "stressLink": "Dagen met meer stress vielen telkens samen met een lagere stemming.",
+    "days": "Laagst op {{worst}}s (gem. {{worstAvg}}), hoogst op {{best}}s (gem. {{bestAvg}}).",
+    "betterWeekends": "Stemming is in het weekend hoger dan op doordeweekse dagen.",
+    "betterWeekdays": "Stemming is op doordeweekse dagen hoger dan in het weekend.",
+    "time_morning": "Doet de check-in meestal 's ochtends.",
+    "time_afternoon": "Doet de check-in meestal 's middags.",
+    "time_evening": "Doet de check-in meestal 's avonds.",
+    "triggerCount": "{{count}} van de {{of}} dagen met veel stress"
   },
   "clientTimeline": {
     "title": "Cliënttijdlijn",

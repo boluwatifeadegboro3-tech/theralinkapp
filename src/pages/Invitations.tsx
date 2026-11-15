@@ -10,6 +10,8 @@ import { Badge } from '@/components/ui/badge';
 import { UserPlus, Clock, Inbox, CheckCircle2, XCircle, Ban } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSmartBack } from '@/hooks/useSmartBack';
+import { ArrowLeft } from 'lucide-react';
 
 interface Row {
   id: string;
@@ -38,6 +40,7 @@ export default function Invitations() {
   usePageMeta({ title: t('invitationsPage.pageTitle'), description: t('invitationsPage.pageDescription') });
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack("/dashboard");
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -68,6 +71,9 @@ export default function Invitations() {
 
   return (
     <main className="container mx-auto px-4 py-8 max-w-2xl space-y-6">
+      <button type="button" onClick={() => goBack()} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4" /> {t('invitationsPage.back', 'Back')}
+      </button>
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
           {t('invitationsPage.heading')}

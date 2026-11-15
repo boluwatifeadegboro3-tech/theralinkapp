@@ -271,6 +271,41 @@
             "title": "Diagnostyka wypalenia",
             "description": "Zmierz wypalenie w 3 wymiarach klinicznych",
             "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Zbyt wiele naraz",
+            "description": "Zredukuj natłok spraw do jednego prostego kroku",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Wróć do tu i teraz",
+            "description": "Odzyskaj poczucie obecności, gdy wszystko wydaje się odległe",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Brak emocji",
+            "description": "Łagodnie obudź zmysły, gdy czujesz pustkę lub odrętwienie",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Przerwij pętlę myśli",
+            "description": "Wyjdź z natłoku myśli i wróć do swojego dnia",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Uspokój wątpliwości w siebie",
+            "description": "Odpowiedz surowemu wewnętrznemu głosowi z większą łagodnością",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Ukojenie przy obniżonym nastroju",
+            "description": "Jeden mały, życzliwy krok, gdy wszystko wydaje się trudne",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Złagodź samotność",
+            "description": "Łagodny sposób, by znów poczuć bliskość",
+            "time": "3 min"
           }
         }
       },

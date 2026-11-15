@@ -446,7 +446,17 @@
     "joinVideoRoom": "ビデオルームに参加",
     "availableTenMinBefore": "予定されたセッションの10分前から利用可能",
     "showMoreOptionsAriaLabel": "ワークスペースのその他のオプションを表示",
-    "exportSummary": "サマリーをエクスポート"
+    "exportSummary": "サマリーをエクスポート",
+    "assign": "割り当て",
+    "suggest": "提案する",
+    "schedule": "スケジュール",
+    "more": "その他",
+    "clinicalContext": {
+      "noteOnly": "記入メモ",
+      "stress": "ストレス {{n}}",
+      "sleep": "睡眠 {{n}}/5",
+      "energy": "気力 {{n}}/5"
+    }
   },
   "availability": {
     "title": " साप्ताहिकの空き状況",
@@ -698,7 +708,8 @@
     "call999": "999に電話する",
     "footerDisclaimer": "Theralinkは緊急時のサポートや緊急介入を提供していません。上記のディレクトリは、それぞれ独自の確認基準を設けています。外部ディレクトリを通じて見つけたセラピストについて、私たちは責任を負いません。",
     "requiredField": "必須項目です",
-    "enterValidEmail": "有効なメールアドレスを入力してください"
+    "enterValidEmail": "有効なメールアドレスを入力してください",
+    "back": "戻る"
   },
   "dashboard": {
     "greeting": {
@@ -748,7 +759,8 @@
       "declined": "辞退済み",
       "expired": "期限切れ",
       "cancelled": "キャンセル済み"
-    }
+    },
+    "back": "戻る"
   },
   "invitationPage": {
     "pageTitle": "セラピストからの招待 · Theralink",
@@ -946,7 +958,21 @@
     "noPatterns": "まだ顕著なパターンは検出されていません。",
     "preferredTimePrefix": "通常、チェックインする時間帯は",
     "recurringFeelings": "繰り返し現れる感情",
-    "highStressTriggers": "高ストレスの引き金"
+    "highStressTriggers": "高ストレスの引き金",
+    "basedOn": "{{total}}回のチェックインに基づく分析（直近14日間で{{recent}}回）",
+    "trendDown": "今週の気分は平均{{recent}}/10で、先週までの{{prior}}から低下しています。",
+    "trendUp": "今週の気分は平均{{recent}}/10で、先週までの{{prior}}から上昇しています。",
+    "trendSteady": "気分は安定：今週{{recent}}/10（先週まで{{prior}}）",
+    "lowMood": "{{of}}回のチェックイン中、気分が3/10以下だったのは{{count}}回でした。",
+    "highStress": "{{of}}回のチェックイン中、ストレスが7/10以上だったのは{{count}}回でした。",
+    "stressLink": "ストレスが高かった日は、一貫して気分が落ち込んでいました。",
+    "days": "最も低いのは{{worst}}曜日（平均{{worstAvg}}）、最も高いのは{{best}}曜日（平均{{bestAvg}}）です。",
+    "betterWeekends": "平日に比べて週末のほうが気分が高めです。",
+    "betterWeekdays": "週末に比べて平日のほうが気分が高めです。",
+    "time_morning": "主に朝にチェックインしています。",
+    "time_afternoon": "主に午後にチェックインしています。",
+    "time_evening": "主に夜にチェックインしています。",
+    "triggerCount": "高ストレス日 {{of}}日中{{count}}日"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "つながりのリクエスト",
@@ -1213,7 +1239,18 @@
     ],
     "copyLink": "リンクをコピー",
     "linkCopied": "リンクをコピーしました",
-    "linkCopiedBody": "クライアントはサインイン後すぐにこのエクササイズを開けます。"
+    "linkCopiedBody": "クライアントはサインイン後すぐにこのエクササイズを開けます。",
+    "typeMoment": "今すぐできること",
+    "typeAssessment": "セルフチェックシート",
+    "typeLibraryGuide": "ライブラリ記事",
+    "itemLabel": "項目を選択",
+    "itemPlaceholder": "Theralinkから選ぶ",
+    "reviewIntro": "{{name}}さんにはこのように表示されます。「送信」を押すまで送信されません。",
+    "previewFrom": "担当セラピストより",
+    "previewWhere": "ホーム画面と「担当セラピスト」ページに表示されます",
+    "review": "送信前に確認",
+    "edit": "編集",
+    "sendTo": "{{name}}さんに送信"
   },
   "therapistAdminView": {
     "title": "管理",

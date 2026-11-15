@@ -150,3 +150,15 @@
 - [ ] Ad budget and marketplace listing (your decision)
 - [x] Roomier phone header on the landing page
 - [x] Home screen and tour restyled to the approved pictures
+
+## 2026-11-15 (therapist + retention batch)
+- [x] Session screen with client intake, past therapy, onboarding, check-ins and quick note beside the call
+- [x] Faster check-in with a "what next" step afterwards
+- [x] Connection notifications (therapist shared something, completed work, booked call)
+- [x] Assign and Suggest in the workspace, suggestions reviewed before sending
+- [x] Cleaner workspace; patterns show real counts and dated trends
+- [x] Therapist notifications match the client notifications screen
+- [x] Writing Moments end with a short guided breath before "how do you feel now?"
+- [x] Seven more Quick relief tools
+- [x] Back buttons on Find Support and Invitations
+- [ ] Watch a real live call with a client using the session screen (needs a booked call with a real client)

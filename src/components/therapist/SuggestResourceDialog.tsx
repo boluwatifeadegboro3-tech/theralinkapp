@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Heart } from 'lucide-react';
+import { Heart, ArrowLeft, Send } from 'lucide-react';
+import { assignableOptions } from '@/config/assignableItems';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import {
   Dialog,
@@ -34,7 +35,9 @@ interface SuggestResourceDialogProps {
   clientName: string;
 }
 
-type SuggestionType = 'skill' | 'journal_prompt';
+type SuggestionType = 'skill' | 'journal_prompt' | 'moment' | 'assessment' | 'library_guide';
+
+const CATALOG_TYPES: SuggestionType[] = ['moment', 'assessment', 'library_guide'];
 
 export function SuggestResourceDialog({
   open,
@@ -72,30 +75,42 @@ export function SuggestResourceDialog({
   const [note, setNote] = useState('');
   const [customPrompt, setCustomPrompt] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  // Two-step flow: compose, then review exactly what the client will see before it is sent.
+  const [reviewing, setReviewing] = useState(false);
 
   const reset = () => {
     setType('skill');
     setTarget('');
     setNote('');
     setCustomPrompt('');
+    setReviewing(false);
   };
 
-  const handleSubmit = async () => {
-    if (!user?.id) return;
-
-    let suggestionTarget = target;
-    let title = '';
-
+  const draft = (() => {
     if (type === 'skill') {
       const tool = TOOL_OPTIONS.find((x) => x.id === target);
-      if (!tool) return;
-      title = t('suggestResourceDialog.tryPrefix', { label: tool.label });
-    } else if (type === 'journal_prompt') {
-      const prompt = customPrompt.trim() || target;
-      if (!prompt) return;
-      suggestionTarget = prompt;
-      title = t('suggestResourceDialog.journalPromptTitle');
+      return tool ? { title: t('suggestResourceDialog.tryPrefix', { label: tool.label }), target, detail: tool.label } : null;
     }
+    if (type === 'journal_prompt') {
+      const prompt = customPrompt.trim() || target;
+      return prompt ? { title: t('suggestResourceDialog.journalPromptTitle'), target: prompt, detail: prompt } : null;
+    }
+    const opt = assignableOptions(type).find((o) => o.id === target);
+    return opt ? { title: t('suggestResourceDialog.tryPrefix', { label: opt.label }), target, detail: opt.label } : null;
+  })();
+
+  const typeLabel = (v: SuggestionType) => ({
+    skill: t('suggestResourceDialog.typeSkill'),
+    journal_prompt: t('suggestResourceDialog.typeJournalPrompt'),
+    moment: t('suggestResourceDialog.typeMoment', 'Right Now moment'),
+    assessment: t('suggestResourceDialog.typeAssessment', 'Check-up questionnaire'),
+    library_guide: t('suggestResourceDialog.typeLibraryGuide', 'Library read'),
+  }[v]);
+
+  const handleSubmit = async () => {
+    if (!user?.id || !draft) return;
+    const suggestionTarget = draft.target;
+    const title = draft.title;
 
     setSubmitting(true);
     let error: { message: string } | null;
@@ -103,8 +118,8 @@ export function SuggestResourceDialog({
       const result = await supabase.from('therapist_assignments').insert({
         therapist_id: user.id,
         client_id: clientId,
-        assignment_type: type === 'skill' ? 'skill' : 'journal_prompt',
-        suggestion_type: type,
+        assignment_type: type,
+        suggestion_type: type === 'skill' || type === 'journal_prompt' || type === 'assessment' ? type : null,
         suggestion_target: suggestionTarget,
         title,
         personal_note: note.trim() || null,
@@ -134,11 +149,7 @@ export function SuggestResourceDialog({
     onOpenChange(false);
   };
 
-  const canSubmit = (() => {
-    if (submitting) return false;
-    if (type === 'journal_prompt') return !!(customPrompt.trim() || target);
-    return !!target;
-  })();
+  const canSubmit = !submitting && !!draft;
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) reset(); onOpenChange(o); }}>
@@ -158,6 +169,7 @@ export function SuggestResourceDialog({
           </DialogDescription>
         </DialogHeader>
 
+        {!reviewing ? (
         <div className="space-y-4 py-2">
           <div className="space-y-2">
             <Label>{t('suggestResourceDialog.typeLabel')}</Label>
@@ -167,6 +179,9 @@ export function SuggestResourceDialog({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="skill">{t('suggestResourceDialog.typeSkill')}</SelectItem>
+                <SelectItem value="moment">{typeLabel('moment')}</SelectItem>
+                <SelectItem value="assessment">{typeLabel('assessment')}</SelectItem>
+                <SelectItem value="library_guide">{typeLabel('library_guide')}</SelectItem>
                 <SelectItem value="journal_prompt">{t('suggestResourceDialog.typeJournalPrompt')}</SelectItem>
               </SelectContent>
             </Select>
@@ -197,6 +212,22 @@ export function SuggestResourceDialog({
                   {t('suggestResourceDialog.copyLink')}
                 </Button>
               )}
+            </div>
+          )}
+
+          {CATALOG_TYPES.includes(type) && (
+            <div className="space-y-2">
+              <Label>{t('suggestResourceDialog.itemLabel', 'Choose one')}</Label>
+              <Select value={target} onValueChange={setTarget}>
+                <SelectTrigger>
+                  <SelectValue placeholder={t('suggestResourceDialog.itemPlaceholder', 'Pick from Theralink')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {assignableOptions(type).map((o) => (
+                    <SelectItem key={o.id} value={o.id}>{o.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           )}
 
@@ -235,12 +266,42 @@ export function SuggestResourceDialog({
             <p className="text-[11px] text-muted-foreground text-right">{note.length} / 280</p>
           </div>
         </div>
+        ) : draft && (
+          <div className="space-y-3 py-2" aria-live="polite">
+            <p className="text-sm text-muted-foreground">
+              {t('suggestResourceDialog.reviewIntro', { name: clientName, defaultValue: 'This is how {{name}} will see it. Nothing is sent until you press Send.' })}
+            </p>
+            <div className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-4 space-y-2">
+              <p className="eyebrow text-primary">{t('suggestResourceDialog.previewFrom', 'From your therapist')}</p>
+              <p className="font-display text-lg text-foreground leading-snug">{draft.title}</p>
+              {type === 'journal_prompt' && <p className="text-sm text-foreground/80 italic">“{draft.detail}”</p>}
+              {note.trim() && <p className="text-sm text-foreground/80 border-l-2 border-primary/40 pl-3">{note.trim()}</p>}
+              <p className="text-xs text-muted-foreground">
+                {typeLabel(type)} · {t('suggestResourceDialog.previewWhere', 'Shows on their home screen and in My therapist')}
+              </p>
+            </div>
+          </div>
+        )}
 
         <DialogFooter className="gap-2 sm:gap-2">
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>{t('suggestResourceDialog.cancel')}</Button>
-          <Button onClick={handleSubmit} disabled={!canSubmit}>
-            {submitting ? t('suggestResourceDialog.sending') : t('suggestResourceDialog.sendSuggestion')}
-          </Button>
+          {!reviewing ? (
+            <>
+              <Button variant="ghost" onClick={() => onOpenChange(false)}>{t('suggestResourceDialog.cancel')}</Button>
+              <Button onClick={() => setReviewing(true)} disabled={!canSubmit}>
+                {t('suggestResourceDialog.review', 'Review before sending')}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" className="gap-1.5" onClick={() => setReviewing(false)} disabled={submitting}>
+                <ArrowLeft className="h-4 w-4" /> {t('suggestResourceDialog.edit', 'Edit')}
+              </Button>
+              <Button className="gap-1.5" onClick={handleSubmit} disabled={!canSubmit}>
+                <Send className="h-4 w-4" />
+                {submitting ? t('suggestResourceDialog.sending') : t('suggestResourceDialog.sendTo', { name: clientName, defaultValue: 'Send to {{name}}' })}
+              </Button>
+            </>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

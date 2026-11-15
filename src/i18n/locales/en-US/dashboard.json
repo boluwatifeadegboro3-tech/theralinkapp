@@ -2209,7 +2209,47 @@
     "loggedToast": "Logged. Thank you for checking in.",
     "sessionExpiredToast": "Your session needs refreshing. Please sign in again.",
     "saveFailedToast": "That didn't save. Your answers are still here. Please try again.",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "addSleepEnergy": "Add sleep and energy (optional)",
+    "nextEyebrow": "Logged. Now a moment for you",
+    "nextTitle": "Feel a little steadier in about two minutes",
+    "nextDismiss": "Not now",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "steps": {
+      "breathe": {
+        "title": "Slow your breathing",
+        "body": "Two short breaths in, one long breath out"
+      },
+      "ground": {
+        "title": "Come back to the room",
+        "body": "Name what you can see, hear, and feel"
+      },
+      "low": {
+        "title": "Lift a heavy mood",
+        "body": "One small, kind step for right now"
+      },
+      "sleep": {
+        "title": "Settle for sleep",
+        "body": "Quiet a busy mind before bed"
+      },
+      "overwhelmed": {
+        "title": "Shrink the pile",
+        "body": "Pick one thing and set the rest down"
+      },
+      "lonely": {
+        "title": "Feel less alone",
+        "body": "A gentle way to reach for connection"
+      },
+      "body": {
+        "title": "Check in with your body",
+        "body": "Notice and soften where you hold tension"
+      },
+      "savour": {
+        "title": "Note what helped",
+        "body": "One line so you can come back to it"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Your saved work",

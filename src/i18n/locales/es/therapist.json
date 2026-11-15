@@ -446,7 +446,17 @@
     "joinVideoRoom": "Unirse a la sala de video",
     "availableTenMinBefore": "Disponible 10 minutos antes de una sesión programada",
     "showMoreOptionsAriaLabel": "Mostrar más opciones del espacio de trabajo",
-    "exportSummary": "Exportar resumen"
+    "exportSummary": "Exportar resumen",
+    "assign": "Asignar",
+    "suggest": "Sugerir",
+    "schedule": "Programar",
+    "more": "Más",
+    "clinicalContext": {
+      "noteOnly": "Nota escrita",
+      "stress": "Estrés {{n}}",
+      "sleep": "Sueño {{n}}/5",
+      "energy": "Energía {{n}}/5"
+    }
   },
   "availability": {
     "title": "Disponibilidad Semanal",
@@ -698,7 +708,8 @@
     "call999": "Llama al 999",
     "footerDisclaimer": "Theralink no ofrece apoyo en crisis ni intervención de emergencia. Los directorios listados arriba mantienen sus propios estándares de verificación. No aceptamos responsabilidad por terapeutas encontrados a través de directorios externos.",
     "requiredField": "Obligatorio",
-    "enterValidEmail": "Introduce un correo electrónico válido"
+    "enterValidEmail": "Introduce un correo electrónico válido",
+    "back": "Volver"
   },
   "dashboard": {
     "greeting": {
@@ -748,7 +759,8 @@
       "declined": "Rechazada",
       "expired": "Expirada",
       "cancelled": "Cancelada"
-    }
+    },
+    "back": "Volver"
   },
   "invitationPage": {
     "pageTitle": "Invitación de terapeuta · Theralink",
@@ -946,7 +958,21 @@
     "noPatterns": "Aún no se detectan patrones significativos.",
     "preferredTimePrefix": "Normalmente se registra durante",
     "recurringFeelings": "Sentimientos recurrentes",
-    "highStressTriggers": "Detonantes de alto estrés"
+    "highStressTriggers": "Detonantes de alto estrés",
+    "basedOn": "Basado en {{total}} registros ({{recent}} en los últimos 14 días).",
+    "trendDown": "El estado de ánimo tuvo un promedio de {{recent}}/10 esta semana, menor que {{prior}} en las semanas anteriores.",
+    "trendUp": "El estado de ánimo tuvo un promedio de {{recent}}/10 esta semana, mayor que {{prior}} en las semanas anteriores.",
+    "trendSteady": "Estado de ánimo estable: {{recent}}/10 esta semana frente a {{prior}} antes.",
+    "lowMood": "El estado de ánimo fue de 3/10 o menor en {{count}} de {{of}} registros.",
+    "highStress": "El estrés fue de 7/10 o mayor en {{count}} de {{of}} registros.",
+    "stressLink": "Los días con mayor estrés coincidieron con un estado de ánimo más bajo.",
+    "days": "Más bajo los {{worst}} (promedio {{worstAvg}}), más alto los {{best}} (promedio {{bestAvg}}).",
+    "betterWeekends": "El estado de ánimo es más alto los fines de semana que entre semana.",
+    "betterWeekdays": "El estado de ánimo es más alto entre semana que los fines de semana.",
+    "time_morning": "Suele registrarse por la mañana.",
+    "time_afternoon": "Suele registrarse por la tarde.",
+    "time_evening": "Suele registrarse por la noche.",
+    "triggerCount": "{{count}} de {{of}} días de mucho estrés"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "Solicitud de conexión",
@@ -1213,7 +1239,18 @@
     ],
     "copyLink": "Copiar enlace",
     "linkCopied": "Enlace copiado",
-    "linkCopiedBody": "Tu cliente puede abrir este ejercicio directamente después de iniciar sesión."
+    "linkCopiedBody": "Tu cliente puede abrir este ejercicio directamente después de iniciar sesión.",
+    "typeMoment": "Momento en el presente",
+    "typeAssessment": "Cuestionario de seguimiento",
+    "typeLibraryGuide": "Lectura de la biblioteca",
+    "itemLabel": "Elige una opción",
+    "itemPlaceholder": "Elegir de Theralink",
+    "reviewIntro": "Así es como lo verá {{name}}. No se enviará nada hasta que pulses Enviar.",
+    "previewFrom": "De tu terapeuta",
+    "previewWhere": "Aparece en su pantalla de inicio y en Mi terapeuta",
+    "review": "Revisar antes de enviar",
+    "edit": "Editar",
+    "sendTo": "Enviar a {{name}}"
   },
   "therapistAdminView": {
     "title": "Admin",

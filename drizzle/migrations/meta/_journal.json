@@ -288,6 +288,13 @@
       "when": 1794743755614,
       "tag": "0040_notify_therapist_intake_edit",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1794744576351,
+      "tag": "0041_assignment_types_and_connection_alerts",
+      "breakpoints": true
     }
   ]
 }

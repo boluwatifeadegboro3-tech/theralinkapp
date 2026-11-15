@@ -103,12 +103,14 @@ function CommunicationSection({
   onScheduleVideo: () => void;
 }) {
   const { t } = useTranslation('therapist');
-  const { sessions, upcomingSessions, cancelSession, getJoinUrl, loading } = useVideoSessions({
+  const { sessions, upcomingSessions, cancelSession, loading } = useVideoSessions({
     therapistClientId: therapistClientId || undefined,
   });
 
+  const navigateToRoom = useNavigate();
+  // Therapists join through the session room so client details sit beside the call.
   const handleJoinVideo = (session: VideoSession) => {
-    window.open(getJoinUrl(session), '_blank');
+    navigateToRoom(`/session/${session.id}`);
   };
 
   if (!therapistClientId) {

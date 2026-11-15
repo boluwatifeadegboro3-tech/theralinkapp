@@ -905,5 +905,14 @@
     "step4Body": "4 Sekunden ein, 6 Sekunden aus. Folgen Sie dem Kreis, bis sich alles etwas weicher anfühlt.",
     "finish": "Es wird ruhiger",
     "done": "Weniger Eindrücke. Etwas mehr Raum zum Durchatmen."
+  },
+  "settle": {
+    "after": "Spüre kurz nach. Dein Körper kommt langsam zur Ruhe.",
+    "intro": "Bevor du gehst: drei ruhige Atemzüge im Takt des Kreises.",
+    "in": "Einatmen …",
+    "out": "und langsam ausatmen",
+    "count": "Atemzug {{n}} von {{total}}",
+    "continue": "Weiter",
+    "skip": "Atemübung überspringen"
   }
 }

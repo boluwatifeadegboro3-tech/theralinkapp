@@ -905,5 +905,14 @@
     "step4Body": "4 saniyede al, 6 saniyede ver. Her şey biraz daha yumuşayana kadar çemberi takip et.",
     "finish": "Daha sakin hissettiriyor",
     "done": "Daha az uyaran. Nefes almak için biraz daha fazla alan."
+  },
+  "settle": {
+    "after": "Bunu fark et. Bedenin şimdi biraz daha dingin.",
+    "intro": "Ayrılmadan önce daire ile birlikte üç yavaş nefes al.",
+    "in": "Nefes al…",
+    "out": "ve yavaşça ver",
+    "count": "Nefes: {{n}} / {{total}}",
+    "continue": "Devam et",
+    "skip": "Nefesi atla"
   }
 }

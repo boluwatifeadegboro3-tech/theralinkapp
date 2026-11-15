@@ -271,6 +271,41 @@
             "title": "Chẩn đoán kiệt sức",
             "description": "Đo lường mức độ kiệt sức trên 3 khía cạnh lâm sàng",
             "time": "5 phút"
+          },
+          "overwhelm-reset": {
+            "title": "Quá tải cùng lúc",
+            "description": "Gom bớt áp lực lại thành một bước đi tiếp theo",
+            "time": "3 phút"
+          },
+          "come-back-to-now": {
+            "title": "Trở về với căn phòng",
+            "description": "Cảm nhận lại hiện tại khi mọi thứ dường như quá xa xôi",
+            "time": "3 phút"
+          },
+          "numb-reconnect": {
+            "title": "Không cảm thấy gì",
+            "description": "Nhẹ nhàng đánh thức các giác quan khi bạn thấy vô cảm hay trống rỗng",
+            "time": "3 phút"
+          },
+          "thought-loop-break": {
+            "title": "Ngắt vòng lặp suy nghĩ",
+            "description": "Bước ra khỏi những suy nghĩ luẩn quẩn để trở lại với ngày mới",
+            "time": "3 phút"
+          },
+          "self-doubt-steady": {
+            "title": "Xoa dịu sự tự nghi ngờ",
+            "description": "Đáp lại tiếng nói khắt khe bên trong bằng sự bao dung hơn",
+            "time": "3 phút"
+          },
+          "low-mood-lift": {
+            "title": "Xoa dịu tâm trạng trĩu nặng",
+            "description": "Một bước nhỏ, dịu dàng khi mọi thứ dường như nặng nề",
+            "time": "3 phút"
+          },
+          "lonely-ease": {
+            "title": "Vơi bớt nỗi cô đơn",
+            "description": "Một cách nhẹ nhàng để cảm thấy được kết nối trở lại",
+            "time": "3 phút"
           }
         }
       },

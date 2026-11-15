@@ -205,3 +205,85 @@ export function generateInsightsFromPatterns(patterns: DetectedPatterns): string
 
   return insights;
 }
+
+// ---------------------------------------------------------------------------
+// Therapist-facing summary. Every line is a plain count or average taken from
+// the client's own check-ins (no guessed causes), written in the third person
+// so it reads as clinical context rather than advice to the client.
+// ---------------------------------------------------------------------------
+export interface TherapistPatternSummary {
+  total: number;
+  recent14: number;
+  moodTrend: { recentAvg: number; priorAvg: number; direction: 'down' | 'up' | 'steady' } | null;
+  highStress: { count: number; of: number } | null;
+  lowMood: { count: number; of: number } | null;
+  bestDay: { day: string; avg: number } | null;
+  worstDay: { day: string; avg: number } | null;
+  weekendVsWeekday: DetectedPatterns['weekendVsWeekday'];
+  stressLinkedToLowMood: boolean;
+  preferredCheckInTime: DetectedPatterns['preferredCheckInTime'];
+  recurringFeelings: { tag: string; count: number }[];
+  stressTriggers: { tag: string; count: number; highStressTotal: number }[];
+}
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+export function buildTherapistPatternSummary(checkIns: CheckIn[], now: Date = new Date()): TherapistPatternSummary {
+  const scored = checkIns.filter((c) => typeof c.mood_int === 'number' && typeof c.stress_int === 'number');
+  const dayMs = 86_400_000;
+  const ageDays = (c: CheckIn) => (now.getTime() - parseISO(c.created_at).getTime()) / dayMs;
+  const base = analyzePatterns(checkIns);
+
+  const recent = scored.filter((c) => ageDays(c) <= 7);
+  const prior = scored.filter((c) => ageDays(c) > 7 && ageDays(c) <= 35);
+  let moodTrend: TherapistPatternSummary['moodTrend'] = null;
+  if (recent.length >= 3 && prior.length >= 3) {
+    const r = avg(recent.map((c) => c.mood_int as number));
+    const p = avg(prior.map((c) => c.mood_int as number));
+    const diff = r - p;
+    moodTrend = { recentAvg: round1(r), priorAvg: round1(p), direction: diff <= -1 ? 'down' : diff >= 1 ? 'up' : 'steady' };
+  }
+
+  const highStressRows = scored.filter((c) => (c.stress_int as number) >= 7);
+  const lowMoodRows = scored.filter((c) => (c.mood_int as number) <= 3);
+
+  // Day-of-week averages, same rule as analyzePatterns (2+ check-ins per day, 3+ days, gap of 1+).
+  const byDay: Record<number, number[]> = {};
+  scored.forEach((c) => { const d = getDay(parseISO(c.created_at)); (byDay[d] ||= []).push(c.mood_int as number); });
+  const days = Object.entries(byDay).filter(([, m]) => m.length >= 2).map(([d, m]) => ({ day: DAY_NAMES[+d], avg: round1(avg(m)) }));
+  let bestDay: TherapistPatternSummary['bestDay'] = null;
+  let worstDay: TherapistPatternSummary['worstDay'] = null;
+  if (days.length >= 3) {
+    const sorted = [...days].sort((a, b) => b.avg - a.avg);
+    if (sorted[0].avg - sorted[sorted.length - 1].avg >= 1) { bestDay = sorted[0]; worstDay = sorted[sorted.length - 1]; }
+  }
+
+  const tagCounts: Record<string, number> = {};
+  const highStressTagCounts: Record<string, number> = {};
+  scored.forEach((c) => c.feeling_tags?.forEach((tag) => {
+    const k = tag.toLowerCase();
+    tagCounts[k] = (tagCounts[k] || 0) + 1;
+    if ((c.stress_int as number) >= 7) highStressTagCounts[k] = (highStressTagCounts[k] || 0) + 1;
+  }));
+
+  const corr = scored.length >= 5
+    ? calculateCorrelation(scored.map((c) => c.mood_int as number), scored.map((c) => c.stress_int as number))
+    : 0;
+
+  return {
+    total: scored.length,
+    recent14: scored.filter((c) => ageDays(c) <= 14).length,
+    moodTrend,
+    highStress: scored.length >= 5 && highStressRows.length > 0 ? { count: highStressRows.length, of: scored.length } : null,
+    lowMood: scored.length >= 5 && lowMoodRows.length > 0 ? { count: lowMoodRows.length, of: scored.length } : null,
+    bestDay,
+    worstDay,
+    weekendVsWeekday: base.weekendVsWeekday,
+    stressLinkedToLowMood: corr <= -0.6,
+    preferredCheckInTime: base.preferredCheckInTime,
+    recurringFeelings: Object.entries(tagCounts).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([tag, count]) => ({ tag, count })),
+    stressTriggers: Object.entries(highStressTagCounts).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([tag, count]) => ({ tag, count, highStressTotal: highStressRows.length })),
+  };
+}

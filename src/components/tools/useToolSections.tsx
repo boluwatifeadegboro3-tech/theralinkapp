@@ -143,6 +143,13 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'anger-cool-down', component: null, externalPath: '/moments/anger' },
       { id: 'restless-release', component: null, externalPath: '/moments/restless' },
       { id: 'cant-sleep-settle', component: null, externalPath: '/moments/cant-sleep' },
+      { id: 'overwhelm-reset', component: null, externalPath: '/moments/overwhelmed' },
+      { id: 'come-back-to-now', component: null, externalPath: '/moments/faraway' },
+      { id: 'numb-reconnect', component: null, externalPath: '/moments/numb' },
+      { id: 'thought-loop-break', component: null, externalPath: '/moments/overthinking' },
+      { id: 'self-doubt-steady', component: null, externalPath: '/moments/self-doubt' },
+      { id: 'low-mood-lift', component: null, externalPath: '/moments/low' },
+      { id: 'lonely-ease', component: null, externalPath: '/moments/lonely' },
 
       { id: 'focus-block', component: <FocusBlockScheduler /> },
       { id: 'burnout-check', component: <BurnoutDiagnostic /> },
@@ -201,6 +208,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
       'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
+      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect',
     ],
   },
   {
@@ -209,12 +217,13 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     toolIds: [
       'thought-challenge', 'belief-examination', 'worry-tree',
       'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
+      'thought-loop-break', 'self-doubt-steady',
     ],
   },
   {
     id: 'running-empty',
     emoji: '🔋',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift'],
   },
   {
     id: 'new-habit',
@@ -224,7 +233,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
   {
     id: 'relationships',
     emoji: '🤝',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease'],
   },
   {
     id: 'therapy-prep',

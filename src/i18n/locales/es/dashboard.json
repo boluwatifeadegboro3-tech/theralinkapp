@@ -2157,7 +2157,47 @@
     "loggedToast": "Registrado. Gracias por hacer tu registro.",
     "sessionExpiredToast": "Tu sesión necesita actualizarse. Por favor inicia sesión de nuevo.",
     "saveFailedToast": "Eso no se guardó. Tus respuestas siguen aquí — por favor inténtalo de nuevo.",
-    "collapse": "Contraer"
+    "collapse": "Contraer",
+    "addSleepEnergy": "Añadir sueño y energía (opcional)",
+    "nextEyebrow": "Registrado. Ahora, un momento para ti",
+    "nextTitle": "Siente un poco más de calma en unos dos minutos",
+    "nextDismiss": "Ahora no",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "steps": {
+      "breathe": {
+        "title": "Respira más despacio",
+        "body": "Dos inhalaciones cortas, una exhalación larga"
+      },
+      "ground": {
+        "title": "Vuelve a la habitación",
+        "body": "Nombra lo que puedes ver, oír y sentir"
+      },
+      "low": {
+        "title": "Alivia un ánimo pesado",
+        "body": "Un paso pequeño y amable para este momento"
+      },
+      "sleep": {
+        "title": "Prepárate para dormir",
+        "body": "Calma una mente inquieta antes de acostarte"
+      },
+      "overwhelmed": {
+        "title": "Reduce la carga",
+        "body": "Elige una sola cosa y suelta lo demás"
+      },
+      "lonely": {
+        "title": "Siéntete menos a solas",
+        "body": "Una forma suave de conectar"
+      },
+      "body": {
+        "title": "Conecta con tu cuerpo",
+        "body": "Nota dónde guardas tensión y relájala"
+      },
+      "savour": {
+        "title": "Anota lo que ayudó",
+        "body": "Una frase para que puedas recordarla"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Tu trabajo guardado",

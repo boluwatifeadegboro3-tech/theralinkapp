@@ -195,6 +195,7 @@ export default function Grief() {
       ) : (
         <SoftTransition key="checkingIn" intent="crisis" className="mt-6">
           <MomentReflection
+            settleFirst
             momentId="grief"
             textColor="hsl(var(--ink-soft))"
             pillBg="hsl(var(--sage) / 0.08)"

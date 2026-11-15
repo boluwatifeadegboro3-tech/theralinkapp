@@ -271,6 +271,41 @@
             "title": "Burn-outdiagnose",
             "description": "Meet burn-out op 3 klinische dimensies",
             "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Te veel tegelijk",
+            "description": "Breng een berg spanning terug tot één volgende stap",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Terug naar de ruimte",
+            "description": "Voel je weer aanwezig wanneer alles ver weg lijkt",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Niets voelen",
+            "description": "Maak je zintuigen rustig wakker wanneer je je vlak of verdoofd voelt",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Gedachtenmolen doorbreken",
+            "description": "Stap uit het piekeren en kom terug in je dag",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Zelftwijfel verzachten",
+            "description": "Geef een strenge innerlijke stem een milder antwoord",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Verlicht een zwaar gevoel",
+            "description": "Eén kleine, vriendelijke stap wanneer alles zwaar voelt",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Eenzaamheid verzachten",
+            "description": "Een zachte manier om je weer wat meer verbonden te voelen",
+            "time": "3 min"
           }
         }
       },

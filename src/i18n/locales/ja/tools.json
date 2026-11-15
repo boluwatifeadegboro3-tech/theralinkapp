@@ -271,6 +271,41 @@
             "title": "燃え尽き度診断",
             "description": "3つの臨床的な側面から燃え尽き度を測定します",
             "time": "5分"
+          },
+          "overwhelm-reset": {
+            "title": "抱えきれないときに",
+            "description": "山のようなプレッシャーを、次の一歩だけに絞り込む",
+            "time": "3分"
+          },
+          "come-back-to-now": {
+            "title": "今いる場所に戻る",
+            "description": "すべてが遠く感じられるとき、今この瞬間の感覚を取り戻す",
+            "time": "3分"
+          },
+          "numb-reconnect": {
+            "title": "感情がわかないときに",
+            "description": "気持ちがぼんやりしたり麻痺しているとき、優しく五感を呼び覚ます",
+            "time": "3分"
+          },
+          "thought-loop-break": {
+            "title": "思考のループから抜け出す",
+            "description": "考えすぎを手放して、いつもの一日に戻る",
+            "time": "3分"
+          },
+          "self-doubt-steady": {
+            "title": "自己否定を落ち着かせる",
+            "description": "自分を責める厳しい声に、より公平な言葉で返す",
+            "time": "3分"
+          },
+          "low-mood-lift": {
+            "title": "重い気分を少し軽くする",
+            "description": "すべてが重たく感じられるとき、自分に優しい小さな一歩を",
+            "time": "3分"
+          },
+          "lonely-ease": {
+            "title": "孤独感をやわらげる",
+            "description": "再びつながりを感じるための、穏やかなアプローチ",
+            "time": "3分"
           }
         }
       },

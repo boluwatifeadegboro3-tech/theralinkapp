@@ -905,5 +905,14 @@
     "step4Body": "Inspirez sur 4 temps, expirez sur 6. Suivez le cercle jusqu'à ce que tout devienne un peu plus doux.",
     "finish": "C'est plus calme",
     "done": "Moins de bruit autour. Un peu plus d'espace pour respirer."
+  },
+  "settle": {
+    "after": "Prenez un instant pour le ressentir. Votre corps est un peu plus calme maintenant.",
+    "intro": "Avant de partir, trois respirations lentes en suivant le cercle.",
+    "in": "Inspirez…",
+    "out": "et expirez lentement",
+    "count": "Respiration {{n}} sur {{total}}",
+    "continue": "Continuer",
+    "skip": "Passer la respiration"
   }
 }

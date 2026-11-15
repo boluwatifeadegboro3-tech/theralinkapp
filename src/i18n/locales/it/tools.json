@@ -271,6 +271,41 @@
             "title": "Diagnostica del burnout",
             "description": "Misura il burnout su 3 dimensioni cliniche",
             "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Troppe cose insieme",
+            "description": "Riduci il peso delle pressioni a un unico prossimo passo",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Torna nella stanza",
+            "description": "Torna a sentirti presente quando tutto sembra distante",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Non sentire nulla",
+            "description": "Risveglia con delicatezza i tuoi sensi quando senti un distacco o un vuoto",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Spezza il circolo dei pensieri",
+            "description": "Esci dal rimuginio e torna alla tua giornata",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Calma i dubbi su di te",
+            "description": "Rispondi alla voce critica con qualcosa di più giusto",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Alleggerisci l'umore",
+            "description": "Un piccolo passo gentile quando tutto sembra pesante",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Allevia la solitudine",
+            "description": "Un modo delicato per sentirti di nuovo in contatto",
+            "time": "3 min"
           }
         }
       },

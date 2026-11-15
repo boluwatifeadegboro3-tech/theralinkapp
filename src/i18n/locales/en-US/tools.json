@@ -271,6 +271,41 @@
             "title": "Burnout diagnostic",
             "description": "Measure burnout across 3 clinical dimensions",
             "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Too much at once",
+            "description": "Shrink a pile of pressure down to one next step",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Come back to the room",
+            "description": "Feel present again when everything seems far away",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Feeling nothing",
+            "description": "Gently wake up your senses when you feel flat or numb",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Break a thought loop",
+            "description": "Step out of overthinking and back into your day",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Steady self-doubt",
+            "description": "Answer the harsh inner voice with something fairer",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Lift a heavy mood",
+            "description": "One small, kind step when everything feels heavy",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Ease loneliness",
+            "description": "A gentle way to feel connected again",
+            "time": "3 min"
           }
         }
       },

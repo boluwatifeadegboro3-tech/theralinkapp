@@ -905,5 +905,14 @@
     "step4Body": "Inspira per 4, espira per 6. Segui il cerchio finché tutto sembra un po' meno intenso.",
     "finish": "C'è più calma",
     "done": "Meno stimoli intorno. Un po' più di spazio per respirare."
+  },
+  "settle": {
+    "after": "Fai caso a questa sensazione. Il tuo corpo ora ha un ritmo più calmo.",
+    "intro": "Prima di andare, tre respiri lenti seguendo il cerchio.",
+    "in": "Inspira…",
+    "out": "ed espira lentamente",
+    "count": "Respiro {{n}} di {{total}}",
+    "continue": "Continua",
+    "skip": "Salta la respirazione"
   }
 }

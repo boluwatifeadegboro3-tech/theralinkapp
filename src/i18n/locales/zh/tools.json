@@ -271,6 +271,41 @@
             "title": "倦怠自评",
             "description": "从3个临床维度衡量职业倦怠程度",
             "time": "5分钟"
+          },
+          "overwhelm-reset": {
+            "title": "千头万绪",
+            "description": "将如山的压力拆解为接下来的具体一步",
+            "time": "3 分钟"
+          },
+          "come-back-to-now": {
+            "title": "回到身处的空间",
+            "description": "当一切显得遥远模糊时，重新找回当下的真实感",
+            "time": "3 分钟"
+          },
+          "numb-reconnect": {
+            "title": "内心麻木",
+            "description": "当感到麻木或毫无知觉时，温和唤醒你的感官",
+            "time": "3 分钟"
+          },
+          "thought-loop-break": {
+            "title": "跳出思维死循环",
+            "description": "停止过度思虑，重新回到生活当中",
+            "time": "3 分钟"
+          },
+          "self-doubt-steady": {
+            "title": "平息自我怀疑",
+            "description": "用更温和客观的声音，回应内心严苛的评判",
+            "time": "3 分钟"
+          },
+          "low-mood-lift": {
+            "title": "驱散沉重的心情",
+            "description": "当一切都感到沉重时，迈出微小而温柔的一步",
+            "time": "3 分钟"
+          },
+          "lonely-ease": {
+            "title": "缓解孤独",
+            "description": "用温和的方式重新感受连接",
+            "time": "3 分钟"
           }
         }
       },

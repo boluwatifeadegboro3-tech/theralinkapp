@@ -2155,7 +2155,47 @@
     "loggedToast": "Đã ghi lại. Cảm ơn bạn đã điểm danh.",
     "sessionExpiredToast": "Phiên làm việc của bạn cần được làm mới. Vui lòng đăng nhập lại.",
     "saveFailedToast": "Điều đó chưa được lưu. Câu trả lời của bạn vẫn còn đây — vui lòng thử lại.",
-    "collapse": "Thu gọn"
+    "collapse": "Thu gọn",
+    "addSleepEnergy": "Thêm giấc ngủ và năng lượng (không bắt buộc)",
+    "nextEyebrow": "Đã lưu. Giờ là lúc dành chút thời gian cho bạn",
+    "nextTitle": "Tìm lại cảm giác vững vàng trong khoảng hai phút",
+    "nextDismiss": "Để sau",
+    "minutes_one": "{{count}} phút",
+    "minutes_other": "{{count}} phút",
+    "steps": {
+      "breathe": {
+        "title": "Hít thở chậm lại",
+        "body": "Hai nhịp hít vào ngắn, một nhịp thở ra dài"
+      },
+      "ground": {
+        "title": "Trở về với căn phòng",
+        "body": "Gọi tên những gì bạn thấy, nghe và cảm nhận"
+      },
+      "low": {
+        "title": "Xoa dịu tâm trạng trĩu nặng",
+        "body": "Một bước nhỏ, dịu dàng cho ngay lúc này"
+      },
+      "sleep": {
+        "title": "Thư giãn để ngủ",
+        "body": "Lắng dịu tâm trí bận rộn trước giờ ngủ"
+      },
+      "overwhelmed": {
+        "title": "Thu nhỏ gánh nặng",
+        "body": "Chọn một việc và tạm gác lại phần còn lại"
+      },
+      "lonely": {
+        "title": "Cảm thấy bớt cô đơn",
+        "body": "Một cách nhẹ nhàng để tìm kiếm sự kết nối"
+      },
+      "body": {
+        "title": "Lắng nghe cơ thể bạn",
+        "body": "Nhận biết và thả lỏng những nơi đang căng cứng"
+      },
+      "savour": {
+        "title": "Ghi lại điều đã giúp ích",
+        "body": "Chỉ một dòng để bạn có thể xem lại sau này"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Công việc đã lưu của bạn",

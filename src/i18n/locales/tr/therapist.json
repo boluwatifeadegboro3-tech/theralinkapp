@@ -446,7 +446,17 @@
     "joinVideoRoom": "Görüntülü görüşme odasına katıl",
     "availableTenMinBefore": "Planlanmış bir seanstan 10 dakika önce kullanılabilir",
     "showMoreOptionsAriaLabel": "Daha fazla çalışma alanı seçeneği göster",
-    "exportSummary": "Özeti dışa aktar"
+    "exportSummary": "Özeti dışa aktar",
+    "assign": "Ata",
+    "suggest": "Öner",
+    "schedule": "Planla",
+    "more": "Daha fazla",
+    "clinicalContext": {
+      "noteOnly": "Yazılı not",
+      "stress": "Stres {{n}}",
+      "sleep": "Uyku {{n}}/5",
+      "energy": "Enerji {{n}}/5"
+    }
   },
   "availability": {
     "title": "Haftalık Uygunluk",
@@ -698,7 +708,8 @@
     "therapistsOnTheralink": "Theralink'teki terapistler",
     "emergencyServices": "Acil servisler",
     "requiredField": "Zorunlu",
-    "enterValidEmail": "Geçerli bir e-posta adresi girin"
+    "enterValidEmail": "Geçerli bir e-posta adresi girin",
+    "back": "Geri"
   },
   "dashboard": {
     "greeting": {
@@ -748,7 +759,8 @@
       "declined": "Reddedildi",
       "expired": "Süresi Doldu",
       "cancelled": "İptal Edildi"
-    }
+    },
+    "back": "Geri"
   },
   "invitationPage": {
     "pageTitle": "Terapist daveti · Theralink",
@@ -946,7 +958,21 @@
     "noPatterns": "Henüz önemli bir örüntü tespit edilmedi.",
     "preferredTimePrefix": "Genellikle şu saatlerde check-in yapıyor:",
     "recurringFeelings": "Tekrarlayan duygular",
-    "highStressTriggers": "Yüksek stres tetikleyicileri"
+    "highStressTriggers": "Yüksek stres tetikleyicileri",
+    "basedOn": "{{total}} durum kaydına dayanarak (son 14 günde {{recent}}).",
+    "trendDown": "Ruh hali bu hafta ortalama {{recent}}/10 oldu; önceki haftalardaki {{prior}} seviyesine göre düşüşte.",
+    "trendUp": "Ruh hali bu hafta ortalama {{recent}}/10 oldu; önceki haftalardaki {{prior}} seviyesine göre yükselişte.",
+    "trendSteady": "Ruh hali dengeli: önceki {{prior}} seviyesine kıyasla bu hafta {{recent}}/10.",
+    "lowMood": "Ruh hali, {{of}} kaydın {{count}} tanesinde 3/10 veya daha düşüktü.",
+    "highStress": "Stres, {{of}} kaydın {{count}} tanesinde 7/10 veya daha yüksekti.",
+    "stressLink": "Stresin daha yüksek olduğu günler, ruh halinin de belirgin şekilde daha düşük olduğu günlerle örtüşüyor.",
+    "days": "En düşük {{worst}} günleri (ort. {{worstAvg}}), en yüksek {{best}} günleri (ort. {{bestAvg}}).",
+    "betterWeekends": "Ruh hali hafta sonları hafta içine göre daha yüksek.",
+    "betterWeekdays": "Ruh hali hafta içi hafta sonuna göre daha yüksek.",
+    "time_morning": "Genellikle sabah saatlerinde durum paylaşımı yapıyor.",
+    "time_afternoon": "Genellikle öğleden sonra durum paylaşımı yapıyor.",
+    "time_evening": "Genellikle akşam saatlerinde durum paylaşımı yapıyor.",
+    "triggerCount": "{{of}} yüksek stresli günün {{count}} tanesi"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "Bağlantı isteği",
@@ -1213,7 +1239,18 @@
     ],
     "copyLink": "Bağlantıyı kopyala",
     "linkCopied": "Bağlantı kopyalandı",
-    "linkCopiedBody": "Danışanın giriş yaptıktan sonra bu egzersizi hemen açabilir."
+    "linkCopiedBody": "Danışanın giriş yaptıktan sonra bu egzersizi hemen açabilir.",
+    "typeMoment": "Şu An egzersizi",
+    "typeAssessment": "Değerlendirme anketi",
+    "typeLibraryGuide": "Kütüphane yazısı",
+    "itemLabel": "Birini seçin",
+    "itemPlaceholder": "Theralink içinden seçin",
+    "reviewIntro": "{{name}} bunu bu şekilde görecek. Gönder'e basana kadar hiçbir şey iletilmez.",
+    "previewFrom": "Terapistinizden",
+    "previewWhere": "Ana sayfalarında ve Terapistim bölümünde görünür",
+    "review": "Göndermeden önce inceleyin",
+    "edit": "Düzenle",
+    "sendTo": "{{name}} kişisine gönder"
   },
   "therapistAdminView": {
     "title": "Yönetim",

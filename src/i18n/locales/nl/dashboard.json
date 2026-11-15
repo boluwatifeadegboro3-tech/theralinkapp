@@ -2157,7 +2157,47 @@
       "Hoog",
       "Vol"
     ],
-    "collapse": "Inklappen"
+    "collapse": "Inklappen",
+    "addSleepEnergy": "Slaap en energie toevoegen (optioneel)",
+    "nextEyebrow": "Opgeslagen. Nu een moment voor jezelf",
+    "nextTitle": "Voel je iets rustiger in ongeveer twee minuten",
+    "nextDismiss": "Niet nu",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "steps": {
+      "breathe": {
+        "title": "Vertraag je ademhaling",
+        "body": "Twee korte teugen in, één lange adem uit"
+      },
+      "ground": {
+        "title": "Terug naar de ruimte",
+        "body": "Benoem wat je ziet, hoort en voelt"
+      },
+      "low": {
+        "title": "Verlicht een zwaar gevoel",
+        "body": "Eén kleine, vriendelijke stap voor nu"
+      },
+      "sleep": {
+        "title": "Klaarmaken voor de nacht",
+        "body": "Breng een vol hoofd tot rust voor het slapengaan"
+      },
+      "overwhelmed": {
+        "title": "Maak de berg kleiner",
+        "body": "Kies één ding en laat de rest even liggen"
+      },
+      "lonely": {
+        "title": "Voel je minder alleen",
+        "body": "Een zachte manier om contact te maken"
+      },
+      "body": {
+        "title": "Even voelen in je lichaam",
+        "body": "Merk op waar spanning zit en laat het wat los"
+      },
+      "savour": {
+        "title": "Noteer wat hielp",
+        "body": "Eén korte zin om later op terug te vallen"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "Jouw opgeslagen werk",

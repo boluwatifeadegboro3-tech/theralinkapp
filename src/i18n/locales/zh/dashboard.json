@@ -2158,7 +2158,47 @@
     "loggedToast": "已记录，感谢你的签到。",
     "sessionExpiredToast": "您的会话需要刷新，请重新登录。",
     "saveFailedToast": "保存失败，您的答案仍保留在这里——请重试。",
-    "collapse": "收起"
+    "collapse": "收起",
+    "addSleepEnergy": "记录睡眠与精力（选填）",
+    "nextEyebrow": "已记录。现在，给自己留一点时间",
+    "nextTitle": "用大约两分钟，找回内心的平稳",
+    "nextDismiss": "稍后再说",
+    "minutes_one": "{{count}} 分钟",
+    "minutes_other": "{{count}} 分钟",
+    "steps": {
+      "breathe": {
+        "title": "放慢呼吸",
+        "body": "两次简短吸气，一次缓慢呼气"
+      },
+      "ground": {
+        "title": "回到身处的空间",
+        "body": "留意并说出你看到、听到和感受到的事物"
+      },
+      "low": {
+        "title": "驱散沉重的心情",
+        "body": "在此时此刻，为自己做一件微小而温柔的事"
+      },
+      "sleep": {
+        "title": "安心入睡",
+        "body": "睡前让忙碌的思绪安静下来"
+      },
+      "overwhelmed": {
+        "title": "减轻压迫感",
+        "body": "先选一件事，其余的暂且放下"
+      },
+      "lonely": {
+        "title": "缓解孤独",
+        "body": "以温和的方式建立连接"
+      },
+      "body": {
+        "title": "觉察身体感受",
+        "body": "留意并放松紧绷的部位"
+      },
+      "savour": {
+        "title": "记下有效的方法",
+        "body": "简单写下一句话，方便日后回顾"
+      }
+    }
   },
   "savedWorkCard": {
     "title": "您保存的内容",

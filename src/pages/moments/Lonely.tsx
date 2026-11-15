@@ -238,6 +238,7 @@ export default function Lonely() {
             {t('lonely.done')}
           </p>
           <MomentReflection
+            settleFirst
             momentId="lonely"
             pillBg="rgba(255,255,255,0.55)"
             pillBorder="rgba(58,44,29,0.14)"

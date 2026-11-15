@@ -271,6 +271,41 @@
             "title": "Diagnóstico de agotamiento",
             "description": "Mide el agotamiento en 3 dimensiones clínicas",
             "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Demasiado a la vez",
+            "description": "Reduce una montaña de presión a un solo paso siguiente",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Vuelve a la habitación",
+            "description": "Siéntete presente otra vez cuando todo parezca lejano",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "No sentir nada",
+            "description": "Despierta tus sentidos con suavidad cuando sientas desconexión o vacío",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Rompe un bucle de pensamientos",
+            "description": "Sal de pensar de más y regresa a tu día",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Calma la duda en ti",
+            "description": "Respóndele a esa voz interior dura con algo más justo",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Alivia un ánimo pesado",
+            "description": "Un paso pequeño y amable cuando todo se siente cuesta arriba",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Alivia la soledad",
+            "description": "Una forma suave de sentir conexión de nuevo",
+            "time": "3 min"
           }
         }
       },

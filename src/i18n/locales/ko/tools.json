@@ -271,6 +271,41 @@
             "title": "번아웃 진단",
             "description": "3가지 임상적 차원에서 번아웃을 측정합니다",
             "time": "5분"
+          },
+          "overwhelm-reset": {
+            "title": "한꺼번에 벅찰 때",
+            "description": "밀려드는 부담을 다음 할 일 하나로 줄여봐요",
+            "time": "3분"
+          },
+          "come-back-to-now": {
+            "title": "지금 이 공간으로 돌아오기",
+            "description": "모든 게 아득하게 느껴질 때 다시 현재로 돌아와요",
+            "time": "3분"
+          },
+          "numb-reconnect": {
+            "title": "아무것도 느껴지지 않을 때",
+            "description": "무기력하고 멍할 때 감각을 부드럽게 깨워봐요",
+            "time": "3분"
+          },
+          "thought-loop-break": {
+            "title": "생각의 고리 끊기",
+            "description": "꼬리를 무는 생각에서 벗어나 일상으로 돌아와요",
+            "time": "3분"
+          },
+          "self-doubt-steady": {
+            "title": "자신에 대한 의심 잠재우기",
+            "description": "가혹한 내면의 목소리에 더 다정한 말을 건네봐요",
+            "time": "3분"
+          },
+          "low-mood-lift": {
+            "title": "가라앉은 마음 들어 올리기",
+            "description": "모든 게 무겁게 느껴질 때 내딛는 작고 다정한 한 걸음",
+            "time": "3분"
+          },
+          "lonely-ease": {
+            "title": "외로움 달래기",
+            "description": "다시 연결감을 느낄 수 있는 부드러운 방법",
+            "time": "3분"
           }
         }
       },

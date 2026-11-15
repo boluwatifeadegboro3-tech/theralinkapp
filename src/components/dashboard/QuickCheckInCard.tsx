@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronUp, Plus, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Plus, X, ArrowRight, Wind } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { duration as motionDuration, easeCalm } from '@/lib/motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { nextStepsAfterCheckIn, type NextStep } from '@/lib/checkInNextSteps';
 
 const FOREST = 'hsl(var(--sage))';
 const INK = 'hsl(var(--ink))';
@@ -128,6 +129,10 @@ export function QuickCheckInCard() {
   const [todayTags, setTodayTags] = useState<string[]>(cached?.tags ?? []);
   const [checking, setChecking] = useState(!cached);
   const [expanded, setExpanded] = useState(false);
+  // Sleep and energy are optional so the check-in itself stays under 30 seconds.
+  const [showExtras, setShowExtras] = useState(false);
+  // Steps offered straight after logging; only for the check-in just made here.
+  const [nextSteps, setNextSteps] = useState<NextStep[] | null>(null);
   const cardRef = useRef<HTMLElement | null>(null);
   // The card stays open while someone reads or scrolls; it only folds when
   // they tap its own collapse button or the selected mood again.
@@ -285,6 +290,7 @@ export function QuickCheckInCard() {
       setTodayMood(mood);
       setTodayTags(normalised);
       if (cacheKey) todayCache.set(cacheKey, { id: newId, mood, tags: normalised, saved: true });
+      setNextSteps(nextStepsAfterCheckIn(mood, tags));
       setSaved(true);
       try { if (DRAFT_KEY) sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       try {
@@ -326,7 +332,68 @@ export function QuickCheckInCard() {
     // animates its own exit (height/opacity) first instead of vanishing via
     // a bare `return null`, so everything below it slides up smoothly
     // rather than jumping.
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
+      {saved && nextSteps && (
+        <motion.section
+          key="quick-check-in-next"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
+          transition={{ duration: motionDuration.base, ease: easeCalm }}
+          className="rounded-3xl p-6 bg-card border border-card-border/70 overflow-hidden"
+          aria-live="polite"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.nextEyebrow', 'Logged. Now a moment for you')}</p>
+              <h2 className="mt-1 font-display text-[22px] leading-tight" style={{ color: INK }}>
+                {t('quickCheckInCard.nextTitle', 'Feel a little steadier in about two minutes')}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setNextSteps(null)}
+              aria-label={t('quickCheckInCard.nextDismiss', 'Not now')}
+              className="shrink-0 -mt-1 -mr-1 p-1.5 rounded-full hover:bg-muted transition-colors"
+              style={{ color: INK_SOFT }}
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <ol className="mt-4 space-y-2">
+            {nextSteps.map((step, i) => (
+              <motion.li
+                key={step.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: motionDuration.base, ease: easeCalm, delay: 0.08 * i }}
+              >
+                <button
+                  type="button"
+                  onClick={() => navigate(step.route)}
+                  className="group w-full flex items-center gap-3 rounded-2xl border border-card-border/70 px-4 py-3 text-left transition-colors hover:bg-muted/60"
+                >
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+                    style={{ background: i === 0 ? FOREST : 'hsl(var(--sage) / 0.12)', color: i === 0 ? 'hsl(var(--primary-foreground))' : FOREST }}
+                  >
+                    {i === 0 ? <Wind className="h-4 w-4" /> : <span className="text-caption font-semibold">{i + 1}</span>}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-label font-medium" style={{ color: INK }}>
+                      {t(`quickCheckInCard.steps.${step.id}.title`)}
+                    </span>
+                    <span className="block text-caption" style={{ color: INK_SOFT }}>
+                      {t(`quickCheckInCard.steps.${step.id}.body`)} · {t('quickCheckInCard.minutes', { count: step.minutes, defaultValue: '{{count}} min' })}
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" style={{ color: FOREST }} />
+                </button>
+              </motion.li>
+            ))}
+          </ol>
+        </motion.section>
+      )}
       {!saved && (
         <motion.section
           key="quick-check-in-card"
@@ -483,8 +550,40 @@ export function QuickCheckInCard() {
         </div>
       </div>
 
-      {/* 3. Sleep and energy */}
-      <div className="mt-6 pt-4 border-t border-card-border/70 space-y-4">
+      {/* 4. Log and full check-in */}
+      <div className="mt-5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={save}
+            disabled={!canSave}
+            className="rounded-full px-5 py-2.5 text-label font-medium disabled:opacity-50"
+            style={{ background: FOREST, color: 'hsl(var(--primary-foreground))' }}
+          >
+            {saving ? t('quickCheckInCard.saving') : t('quickCheckInCard.logIt')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowExtras((v) => !v)}
+            aria-expanded={showExtras}
+            className="inline-flex items-center gap-1 text-body-xs font-medium"
+            style={{ color: FOREST }}
+          >
+            {showExtras ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            {t('quickCheckInCard.addSleepEnergy', 'Add sleep and energy (optional)')}
+          </button>
+        </div>
+        <AnimatePresence initial={false}>
+          {showExtras && (
+            <motion.div
+              key="extras"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: motionDuration.base, ease: easeCalm }}
+              style={{ overflow: 'hidden' }}
+            >
+      <div className="pt-4 space-y-4">
         <ScaleRow
           label={t('quickCheckInCard.sleepQuestion')}
           hint={t('quickCheckInCard.sleepHint')}
@@ -500,20 +599,9 @@ export function QuickCheckInCard() {
           onChange={setEnergy}
         />
       </div>
-
-      {/* 4. Log and full check-in */}
-      <div className="mt-5">
-        <div className="flex items-center justify-start">
-          <button
-            type="button"
-            onClick={save}
-            disabled={!canSave}
-            className="rounded-full px-5 py-2.5 text-label font-medium disabled:opacity-50"
-            style={{ background: FOREST, color: 'hsl(var(--primary-foreground))' }}
-          >
-            {saving ? t('quickCheckInCard.saving') : t('quickCheckInCard.logIt')}
-          </button>
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <div className="mt-5 border-t border-card-border/70 pt-4">
           <p className="text-label font-medium" style={{ color: INK }}>{t('quickCheckInCard.exploreFurther')}</p>
           <p className="mt-1 text-body-xs leading-relaxed" style={{ color: INK_SOFT }}>

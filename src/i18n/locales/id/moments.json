@@ -905,5 +905,14 @@
     "step4Body": "Tarik 4, hembuskan 6. Ikuti lingkaran sampai segalanya terasa sedikit lebih teduh.",
     "finish": "Terasa lebih tenang",
     "done": "Beban berkurang. Ada sedikit ruang untuk bernapas lega."
+  },
+  "settle": {
+    "after": "Rasakan perubahan itu. Tubuh Anda kini terasa lebih tenang.",
+    "intro": "Sebelum lanjut, ambil tiga napas perlahan mengikuti lingkaran.",
+    "in": "Tarik napas…",
+    "out": "dan hembuskan perlahan",
+    "count": "Napas ke-{{n}} dari {{total}}",
+    "continue": "Lanjutkan",
+    "skip": "Lewati latihan napas"
   }
 }

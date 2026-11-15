@@ -905,5 +905,14 @@
     "step4Body": "Toma aire en 4, suéltalo en 6. Sigue el círculo hasta que todo se sienta menos abrumador.",
     "finish": "Se siente más calma",
     "done": "Menos ruido fuera. Un poco más de espacio para respirar."
+  },
+  "settle": {
+    "after": "Siente eso. Tu cuerpo ahora va un poco más despacio.",
+    "intro": "Antes de irte, tres respiraciones lentas con el círculo.",
+    "in": "Inhala…",
+    "out": "y exhala despacio",
+    "count": "Respiración {{n}} de {{total}}",
+    "continue": "Continuar",
+    "skip": "Omitir respiración"
   }
 }

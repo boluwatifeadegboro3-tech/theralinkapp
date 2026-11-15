@@ -86,7 +86,8 @@
     "call999": "Call 999",
     "footerDisclaimer": "Theralink does not provide crisis support or emergency intervention. The directories listed above maintain their own verification standards. We don't accept liability for therapists found through external directories.",
     "requiredField": "Required",
-    "enterValidEmail": "Enter a valid email"
+    "enterValidEmail": "Enter a valid email",
+    "back": "Back"
   },
   "header": {
     "title": "Therapist Portal",
@@ -332,7 +333,8 @@
       "declined": "Declined",
       "expired": "Expired",
       "cancelled": "Cancelled"
-    }
+    },
+    "back": "Back"
   },
   "invitationPage": {
     "pageTitle": "Therapist invitation · Theralink",
@@ -643,7 +645,11 @@
       "noRiskFlags": "No risk flags on record.",
       "openFlag": "Open",
       "resolvedFlag": "Resolved",
-      "loading": "Loading clinical context…"
+      "loading": "Loading clinical context…",
+      "noteOnly": "Written note",
+      "stress": "Stress {{n}}",
+      "sleep": "Sleep {{n}}/5",
+      "energy": "Energy {{n}}/5"
     },
     "tabs": {
       "notes": "Session Notes",
@@ -686,7 +692,11 @@
       "markComplete": "Mark Complete",
       "completeAndNotes": "Complete & Add Notes"
     },
-    "exportSummary": "Export summary"
+    "exportSummary": "Export summary",
+    "assign": "Assign",
+    "suggest": "Suggest",
+    "schedule": "Schedule",
+    "more": "More"
   },
   "availability": {
     "title": "Weekly Availability",
@@ -976,7 +986,21 @@
     "noPatterns": "No significant patterns detected yet.",
     "preferredTimePrefix": "Usually checks in during the",
     "recurringFeelings": "Recurring feelings",
-    "highStressTriggers": "High-stress triggers"
+    "highStressTriggers": "High-stress triggers",
+    "basedOn": "Based on {{total}} check-ins ({{recent}} in the last 14 days).",
+    "trendDown": "Mood averaged {{recent}}/10 this week, down from {{prior}} in the weeks before.",
+    "trendUp": "Mood averaged {{recent}}/10 this week, up from {{prior}} in the weeks before.",
+    "trendSteady": "Mood steady: {{recent}}/10 this week vs {{prior}} before.",
+    "lowMood": "Mood was 3/10 or lower on {{count}} of {{of}} check-ins.",
+    "highStress": "Stress was 7/10 or higher on {{count}} of {{of}} check-ins.",
+    "stressLink": "Higher stress days were consistently lower mood days.",
+    "days": "Lowest on {{worst}}s (avg {{worstAvg}}), highest on {{best}}s (avg {{bestAvg}}).",
+    "betterWeekends": "Mood is higher at weekends than on weekdays.",
+    "betterWeekdays": "Mood is higher on weekdays than at weekends.",
+    "time_morning": "Usually checks in during the morning.",
+    "time_afternoon": "Usually checks in during the afternoon.",
+    "time_evening": "Usually checks in during the evening.",
+    "triggerCount": "{{count}} of {{of}} high-stress days"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "Connection request",
@@ -1248,7 +1272,18 @@
     ],
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
-    "linkCopiedBody": "Your client can open this exercise straight away after signing in."
+    "linkCopiedBody": "Your client can open this exercise straight away after signing in.",
+    "typeMoment": "Right Now moment",
+    "typeAssessment": "Check-up questionnaire",
+    "typeLibraryGuide": "Library read",
+    "itemLabel": "Choose one",
+    "itemPlaceholder": "Pick from Theralink",
+    "reviewIntro": "This is how {{name}} will see it. Nothing is sent until you press Send.",
+    "previewFrom": "From your therapist",
+    "previewWhere": "Shows on their home screen and in My therapist",
+    "review": "Review before sending",
+    "edit": "Edit",
+    "sendTo": "Send to {{name}}"
   },
   "therapistAdminView": {
     "title": "Admin",

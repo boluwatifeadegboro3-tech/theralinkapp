@@ -992,6 +992,7 @@ export default function Therapist() {
               initialClientId={workspaceClientId}
               initialTab={workspaceInitialTab}
               onInitialTabConsumed={() => setWorkspaceInitialTab(null)}
+              onAssign={(clientUserId) => { setAssignDefaultClientIds([clientUserId]); setAssignOpen(true); }}
               allAssignments={assignments}
               prepClientId={prepClientId}
               sessionPrep={sessionPrep}

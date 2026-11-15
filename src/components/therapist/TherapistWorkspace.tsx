@@ -16,13 +16,16 @@ import { SessionPrepTab } from './SessionPrepTab';
 import { BetweenSessionActivity } from './BetweenSessionActivity';
 import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
 import { FlagConcernDialog } from './FlagConcernDialog';
+import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { ScheduleVideoModal, ChatWindow } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
+import { videoJoinState } from '@/lib/videoJoinWindow';
+import { useNavigate } from 'react-router-dom';
 import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, CalendarPlus,
-   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal
+   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
@@ -58,15 +61,18 @@ interface TherapistWorkspaceProps {
   onGenerateSessionPrep: (clientId: string) => void;
   /** Called once right after an initialTab is applied, so the caller can clear it and stop forcing this tab on future visits. */
   onInitialTabConsumed?: () => void;
+  /** Opens the shared Assign sheet pre-filled with this client. */
+  onAssign?: (clientUserId: string) => void;
 }
 
 export function TherapistWorkspace({
   activeClients, onNavigate, initialClientId, initialTab,
   allAssignments, prepClientId, sessionPrep, prepLoading, prepGeneratedAt,
-  onPrepClientSelect, onGenerateSessionPrep, onInitialTabConsumed,
+  onPrepClientSelect, onGenerateSessionPrep, onInitialTabConsumed, onAssign,
 }: TherapistWorkspaceProps) {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const { t } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
@@ -99,6 +105,7 @@ export function TherapistWorkspace({
   }, [initialTab]);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const [flagConcernOpen, setFlagConcernOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const [flagConcernDraft, setFlagConcernDraft] = useState('');
   const [exportingSummary, setExportingSummary] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -112,7 +119,7 @@ export function TherapistWorkspace({
     return () => clearInterval(t);
   }, []);
 
-  const { sessions, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
+  const { sessions, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
   });
 
@@ -304,11 +311,7 @@ export function TherapistWorkspace({
   }
 
   // Join link opens 10 minutes before the start and stays open for 2 hours.
-  const joinableSession = sessions.find((s) => {
-    if (s.status === 'cancelled') return false;
-    const start = new Date(s.scheduled_for).getTime();
-    return now.getTime() >= start - 10 * 60 * 1000 && now.getTime() <= start + 2 * 60 * 60 * 1000;
-  }) || null;
+  const joinableSession = sessions.find((s) => videoJoinState(s.scheduled_for, s.duration_minutes, now, s.status).canJoin) || null;
 
 
   const tabs = [
@@ -322,57 +325,72 @@ export function TherapistWorkspace({
 
   return (
     <div className="space-y-5 min-w-0">
-      {/* Header card: client, main actions, overflow menu */}
+      {/* Header card: who you're working with, then every action for them in one tidy row */}
       <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-            <div className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-primary" />
-              <h3 className="text-lg font-semibold text-foreground">{t('workspace.title')}</h3>
-              {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
-            </div>
-            <Select value={selectedClientId} onValueChange={handleClientChange}>
-              <SelectTrigger className="w-full sm:w-56" aria-label={t('clients.selectClient')}>
-                <SelectValue placeholder={t('clients.selectClient')} />
-              </SelectTrigger>
-              <SelectContent>
-                {activeClients.map((c) => (
-                  <SelectItem key={c.client_user_id} value={c.client_user_id}>
-                    {c.profile.nickname || 'Client'}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <Button type="button" size="sm" className="h-9 flex-1 gap-1.5 rounded-full px-4 text-xs sm:flex-none" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
-              <CalendarPlus className="h-3.5 w-3.5" /> Schedule session
-            </Button>
-            <Button type="button" size="sm" variant="outline" className="h-9 flex-1 gap-1.5 rounded-full px-4 text-xs sm:flex-none" onClick={() => {
-              if (!joinableSession) return;
-              const url = getJoinUrl(joinableSession);
-              if (url) window.open(url, '_blank', 'noopener,noreferrer');
-            }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
-              <Video className="h-3.5 w-3.5" /> {t('workspace.videoCall')}
-            </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" size="icon" variant="ghost" className="h-9 w-9 shrink-0 rounded-full" aria-label={t('workspace.showMoreOptionsAriaLabel')}>
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={handleExportSummary} disabled={!selectedClientId || exportingSummary}>
-                  <Download className="mr-2 h-3.5 w-3.5" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-destructive focus:text-destructive" disabled={!selectedClientId} onSelect={() => { setFlagConcernDraft(''); setFlagConcernOpen(true); }}>
-                  <Flag className="mr-2 h-3.5 w-3.5" /> {t('workspace.flagConcern')}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <ClipboardList className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-foreground">{t('workspace.title')}</h3>
+            {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
           </div>
+          <Select value={selectedClientId} onValueChange={handleClientChange}>
+            <SelectTrigger className="w-full sm:w-60" aria-label={t('clients.selectClient')}>
+              <SelectValue placeholder={t('clients.selectClient')} />
+            </SelectTrigger>
+            <SelectContent>
+              {activeClients.map((c) => (
+                <SelectItem key={c.client_user_id} value={c.client_user_id}>
+                  {c.profile.nickname || 'Client'}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
+        <div className="mt-4 border-t border-border/70 pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <Button type="button" size="sm" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign}>
+            <ClipboardPlus className="h-3.5 w-3.5" /> {t('workspace.assign', 'Assign')}
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => setSuggestOpen(true)} disabled={!selectedClientId}>
+            <Lightbulb className="h-3.5 w-3.5" /> {t('workspace.suggest', 'Suggest')}
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
+            <CalendarPlus className="h-3.5 w-3.5" /> {t('workspace.schedule', 'Schedule')}
+          </Button>
+          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => {
+            if (!joinableSession) return;
+            navigate(`/session/${joinableSession.id}`);
+          }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
+            <Video className="h-3.5 w-3.5" /> {t('workspace.videoCall')}
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button type="button" size="sm" variant="ghost" className="col-span-2 h-9 gap-1.5 rounded-full px-3 text-xs text-muted-foreground sm:col-span-1 sm:ml-auto" aria-label={t('workspace.showMoreOptionsAriaLabel')}>
+                <MoreHorizontal className="h-4 w-4" /> <span className="sm:hidden">{t('workspace.more', 'More')}</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={handleExportSummary} disabled={!selectedClientId || exportingSummary}>
+                <Download className="mr-2 h-3.5 w-3.5" /> {exportingSummary ? t('workspace.exporting') : t('workspace.exportSummary')}
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive focus:text-destructive" disabled={!selectedClientId} onSelect={() => { setFlagConcernDraft(''); setFlagConcernOpen(true); }}>
+                <Flag className="mr-2 h-3.5 w-3.5" /> {t('workspace.flagConcern')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        {!joinableSession && (
+          <p className="mt-2 text-[11px] text-muted-foreground">{t('workspace.availableTenMinBefore')}</p>
+        )}
       </div>
+
+      {selectedClientId && (
+        <SuggestResourceDialog
+          open={suggestOpen}
+          onOpenChange={setSuggestOpen}
+          clientId={selectedClientId}
+          clientName={selectedClient?.profile.nickname || 'Client'}
+        />
+      )}
 
       <div className="relative -mx-1">
         <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 bg-muted/60 border border-border rounded-xl p-1 overflow-x-auto scrollbar-hide pr-9 scroll-smooth">

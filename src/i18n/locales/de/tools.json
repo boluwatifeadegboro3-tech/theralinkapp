@@ -271,6 +271,41 @@
             "title": "Burnout-Diagnose",
             "description": "Misst Burnout anhand von 3 klinischen Dimensionen",
             "time": "5 Min."
+          },
+          "overwhelm-reset": {
+            "title": "Alles auf einmal",
+            "description": "Den Berg an Druck auf einen einzigen nächsten Schritt reduzieren",
+            "time": "3 Min."
+          },
+          "come-back-to-now": {
+            "title": "Im Raum ankommen",
+            "description": "Wieder ganz da sein, wenn sich alles weit weg anfühlt",
+            "time": "3 Min."
+          },
+          "numb-reconnect": {
+            "title": "Nichts fühlen",
+            "description": "Deine Sinne behutsam wecken, wenn du dich innerlich taub fühlst",
+            "time": "3 Min."
+          },
+          "thought-loop-break": {
+            "title": "Gedankenschleifen stoppen",
+            "description": "Aus dem Grübeln aussteigen und zurück in den Tag finden",
+            "time": "3 Min."
+          },
+          "self-doubt-steady": {
+            "title": "Selbstzweifel beruhigen",
+            "description": "Der strengen inneren Stimme etwas Sanfteres entgegensetzen",
+            "time": "3 Min."
+          },
+          "low-mood-lift": {
+            "title": "Schwere Gefühle erleichtern",
+            "description": "Ein kleiner, fürsorglicher Schritt, wenn sich alles schwer anfühlt",
+            "time": "3 Min."
+          },
+          "lonely-ease": {
+            "title": "Einsamkeit lindern",
+            "description": "Ein behutsamer Weg, um wieder Verbundenheit zu spüren",
+            "time": "3 Min."
           }
         }
       },

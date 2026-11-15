@@ -446,7 +446,17 @@
     "joinVideoRoom": "加入视频会议室",
     "availableTenMinBefore": "预约疗程开始前10分钟可用",
     "showMoreOptionsAriaLabel": "显示更多工作区选项",
-    "exportSummary": "导出摘要"
+    "exportSummary": "导出摘要",
+    "assign": "布置",
+    "suggest": "推荐",
+    "schedule": "安排时间",
+    "more": "更多",
+    "clinicalContext": {
+      "noteOnly": "文字记录",
+      "stress": "压力 {{n}}",
+      "sleep": "睡眠 {{n}}/5",
+      "energy": "精力 {{n}}/5"
+    }
   },
   "availability": {
     "title": "每周可用时间",
@@ -698,7 +708,8 @@
     "call999": "拨打 999",
     "footerDisclaimer": "Theralink 不提供危机支持或紧急干预。以上列出的名录由各自机构维护自己的验证标准，我们对通过外部名录找到的治疗师不承担责任。",
     "requiredField": "必填项",
-    "enterValidEmail": "请输入有效的电子邮箱"
+    "enterValidEmail": "请输入有效的电子邮箱",
+    "back": "返回"
   },
   "dashboard": {
     "greeting": {
@@ -748,7 +759,8 @@
       "declined": "已拒绝",
       "expired": "已过期",
       "cancelled": "已取消"
-    }
+    },
+    "back": "返回"
   },
   "invitationPage": {
     "pageTitle": "治疗师邀请 · Theralink",
@@ -946,7 +958,21 @@
     "noPatterns": "目前尚未发现明显的模式。",
     "preferredTimePrefix": "通常在此时段签到：",
     "recurringFeelings": "反复出现的感受",
-    "highStressTriggers": "高压力诱因"
+    "highStressTriggers": "高压力诱因",
+    "basedOn": "基于 {{total}} 次记录（过去 14 天内有 {{recent}} 次）。",
+    "trendDown": "本周情绪平均分为 {{recent}}/10，低于前几周的 {{prior}}。",
+    "trendUp": "本周情绪平均分为 {{recent}}/10，高于前几周的 {{prior}}。",
+    "trendSteady": "情绪保持稳定：本周为 {{recent}}/10，此前为 {{prior}}。",
+    "lowMood": "在 {{of}} 次记录中，有 {{count}} 次情绪评分为 3/10 或更低。",
+    "highStress": "在 {{of}} 次记录中，有 {{count}} 次压力评分为 7/10 或更高。",
+    "stressLink": "压力较高的日子里，情绪普遍偏低。",
+    "days": "{{worst}}最低（平均 {{worstAvg}}），{{best}}最高（平均 {{bestAvg}}）。",
+    "betterWeekends": "周末的情绪通常好于工作日。",
+    "betterWeekdays": "工作日的情绪通常好于周末。",
+    "time_morning": "通常在早晨记录。",
+    "time_afternoon": "通常在下午记录。",
+    "time_evening": "通常在晚上记录。",
+    "triggerCount": "{{of}} 个高压日中的 {{count}} 天"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "连接请求",
@@ -1213,7 +1239,18 @@
     ],
     "copyLink": "复制链接",
     "linkCopied": "链接已复制",
-    "linkCopiedBody": "你的来访者登录后即可直接打开这个练习。"
+    "linkCopiedBody": "你的来访者登录后即可直接打开这个练习。",
+    "typeMoment": "当下微练习",
+    "typeAssessment": "自查问卷",
+    "typeLibraryGuide": "科普阅读",
+    "itemLabel": "请选择一项",
+    "itemPlaceholder": "从 Theralink 中挑选",
+    "reviewIntro": "以下是 {{name}} 将会看到的内容。在点击“发送”之前，不会发出任何内容。",
+    "previewFrom": "来自你的咨询师",
+    "previewWhere": "将显示在来访者首页和“我的咨询师”中",
+    "review": "发送前预览",
+    "edit": "编辑",
+    "sendTo": "发送给 {{name}}"
   },
   "therapistAdminView": {
     "title": "管理",

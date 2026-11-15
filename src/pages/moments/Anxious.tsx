@@ -210,6 +210,7 @@ export default function Anxious() {
             {t('anxious.done')}
           </p>
           <MomentReflection
+            settleFirst
             momentId="anxious"
             engaged={completedBreaths > 0}
             theraRef={what}

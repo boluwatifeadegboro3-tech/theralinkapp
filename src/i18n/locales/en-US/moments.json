@@ -905,5 +905,14 @@
     "step4Body": "In for 4, out for 6. Follow the circle until things feel a little less sharp.",
     "finish": "It feels quieter",
     "done": "Less coming in. A little more room to breathe."
+  },
+  "settle": {
+    "after": "Notice that. Your body is a little slower now.",
+    "intro": "Before you go, three slow breaths with the circle.",
+    "in": "Breathe in…",
+    "out": "and slowly out",
+    "count": "Breath {{n}} of {{total}}",
+    "continue": "Continue",
+    "skip": "Skip breathing"
   }
 }

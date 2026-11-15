@@ -86,7 +86,8 @@
     "call999": "Telepon 999",
     "footerDisclaimer": "Theralink tidak menyediakan dukungan krisis atau intervensi darurat. Direktori yang tercantum di atas memiliki standar verifikasi mereka sendiri. Kami tidak bertanggung jawab atas terapis yang ditemukan melalui direktori eksternal.",
     "requiredField": "Wajib diisi",
-    "enterValidEmail": "Masukkan email yang valid"
+    "enterValidEmail": "Masukkan email yang valid",
+    "back": "Kembali"
   },
   "header": {
     "title": "Portal Terapis",
@@ -328,7 +329,8 @@
       "declined": "Ditolak",
       "expired": "Kedaluwarsa",
       "cancelled": "Dibatalkan"
-    }
+    },
+    "back": "Kembali"
   },
   "invitationPage": {
     "pageTitle": "Undangan terapis · Theralink",
@@ -658,7 +660,17 @@
     "joinVideoRoom": "Gabung ke ruang video",
     "availableTenMinBefore": "Tersedia 10 menit sebelum sesi terjadwal",
     "showMoreOptionsAriaLabel": "Tampilkan opsi ruang kerja lainnya",
-    "exportSummary": "Ekspor ringkasan"
+    "exportSummary": "Ekspor ringkasan",
+    "assign": "Tugaskan",
+    "suggest": "Sarankan",
+    "schedule": "Jadwalkan",
+    "more": "Lainnya",
+    "clinicalContext": {
+      "noteOnly": "Catatan tertulis",
+      "stress": "Stres {{n}}",
+      "sleep": "Tidur {{n}}/5",
+      "energy": "Energi {{n}}/5"
+    }
   },
   "availability": {
     "title": "Ketersediaan Mingguan",
@@ -946,7 +958,21 @@
     "noPatterns": "Belum ada pola signifikan yang terdeteksi.",
     "preferredTimePrefix": "Biasanya check-in pada",
     "recurringFeelings": "Perasaan berulang",
-    "highStressTriggers": "Pemicu stres tinggi"
+    "highStressTriggers": "Pemicu stres tinggi",
+    "basedOn": "Berdasarkan {{total}} check-in ({{recent}} dalam 14 hari terakhir).",
+    "trendDown": "Rata-rata suasana hati {{recent}}/10 minggu ini, turun dari {{prior}} pada minggu-minggu sebelumnya.",
+    "trendUp": "Rata-rata suasana hati {{recent}}/10 minggu ini, naik dari {{prior}} pada minggu-minggu sebelumnya.",
+    "trendSteady": "Suasana hati stabil: {{recent}}/10 minggu ini vs {{prior}} sebelumnya.",
+    "lowMood": "Suasana hati bernilai 3/10 atau lebih rendah pada {{count}} dari {{of}} check-in.",
+    "highStress": "Tingkat stres bernilai 7/10 atau lebih tinggi pada {{count}} dari {{of}} check-in.",
+    "stressLink": "Hari-hari dengan stres lebih tinggi secara konsisten bertepatan dengan suasana hati yang lebih rendah.",
+    "days": "Terendah pada hari {{worst}} (rata-rata {{worstAvg}}), tertinggi pada hari {{best}} (rata-rata {{bestAvg}}).",
+    "betterWeekends": "Suasana hati lebih baik di akhir pekan dibandingkan hari kerja.",
+    "betterWeekdays": "Suasana hati lebih baik di hari kerja dibandingkan akhir pekan.",
+    "time_morning": "Biasanya melakukan check-in di pagi hari.",
+    "time_afternoon": "Biasanya melakukan check-in di siang hari.",
+    "time_evening": "Biasanya melakukan check-in di malam hari.",
+    "triggerCount": "{{count}} dari {{of}} hari dengan stres tinggi"
   },
   "clientRequestPreviewDialog": {
     "defaultTitle": "Permintaan koneksi",
@@ -1213,7 +1239,18 @@
     ],
     "copyLink": "Salin tautan",
     "linkCopied": "Tautan disalin",
-    "linkCopiedBody": "Klienmu bisa langsung membuka latihan ini setelah masuk."
+    "linkCopiedBody": "Klienmu bisa langsung membuka latihan ini setelah masuk.",
+    "typeMoment": "Momen Saat Ini",
+    "typeAssessment": "Kuesioner pemeriksaan",
+    "typeLibraryGuide": "Bacaan pustaka",
+    "itemLabel": "Pilih salah satu",
+    "itemPlaceholder": "Pilih dari Theralink",
+    "reviewIntro": "Ini tampilan yang akan dilihat oleh {{name}}. Belum ada yang dikirim sampai Anda menekan Kirim.",
+    "previewFrom": "Dari terapis Anda",
+    "previewWhere": "Tampil di layar utama mereka dan di bagian Terapis saya",
+    "review": "Tinjau sebelum mengirim",
+    "edit": "Edit",
+    "sendTo": "Kirim ke {{name}}"
   },
   "therapistAdminView": {
     "title": "Admin",
