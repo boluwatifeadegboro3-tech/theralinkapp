@@ -271,6 +271,36 @@
             "title": "Burnout diagnostic",
             "description": "Measure burnout across 3 clinical dimensions",
             "time": "5 min"
+          },
+          "panic-reset": {
+            "title": "Panic reset",
+            "description": "Slow a panic wave with paced breathing and steady words",
+            "time": "3 min"
+          },
+          "racing-heart-reset": {
+            "title": "Racing heart reset",
+            "description": "Bring a pounding heart back down step by step",
+            "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Too much noise or light",
+            "description": "Lower input and settle when everything feels loud",
+            "time": "3 min"
+          },
+          "anger-cool-down": {
+            "title": "Cool down anger",
+            "description": "Let a surge of anger pass before you act on it",
+            "time": "90 sec"
+          },
+          "restless-release": {
+            "title": "Restless body release",
+            "description": "Move restless energy out of your body safely",
+            "time": "3 min"
+          },
+          "cant-sleep-settle": {
+            "title": "Settle for sleep",
+            "description": "Quiet a busy mind when you cannot fall asleep",
+            "time": "5 min"
           }
         }
       },
@@ -1919,15 +1949,29 @@
       "fields": {
         "before": {
           "label": "How tense did your body feel before?",
-          "options": ["Very tense", "Somewhat tense", "A little tense"]
+          "options": [
+            "Very tense",
+            "Somewhat tense",
+            "A little tense"
+          ]
         },
         "helped": {
           "label": "Which part helped most?",
-          "options": ["Slow out-breaths", "Humming", "Looking around", "Neck stretch", "Not sure yet"]
+          "options": [
+            "Slow out-breaths",
+            "Humming",
+            "Looking around",
+            "Neck stretch",
+            "Not sure yet"
+          ]
         },
         "after": {
           "label": "How does your body feel now?",
-          "options": ["Calmer", "About the same", "More tense"]
+          "options": [
+            "Calmer",
+            "About the same",
+            "More tense"
+          ]
         },
         "note": {
           "label": "Anything you noticed?",
@@ -1949,7 +1993,13 @@
         },
         "blocker": {
           "label": "What makes it hard to start?",
-          "options": ["Too big", "Boring", "Not sure where to begin", "Worried it will go badly", "Low energy"]
+          "options": [
+            "Too big",
+            "Boring",
+            "Not sure where to begin",
+            "Worried it will go badly",
+            "Low energy"
+          ]
         },
         "step": {
           "label": "What is a first step that takes two minutes or less?",
@@ -1957,7 +2007,13 @@
         },
         "support": {
           "label": "What would make starting easier?",
-          "options": ["A timer", "Music", "Someone nearby", "A reward after", "Nothing extra"]
+          "options": [
+            "A timer",
+            "Music",
+            "Someone nearby",
+            "A reward after",
+            "Nothing extra"
+          ]
         }
       }
     }

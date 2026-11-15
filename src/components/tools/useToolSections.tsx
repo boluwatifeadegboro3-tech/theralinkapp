@@ -137,6 +137,13 @@ const SECTION_STRUCT: SectionStructDef[] = [
     emoji: '⚡',
     tools: [
       { id: 'reset', component: null, externalPath: '/emergency-calm' },
+      { id: 'panic-reset', component: null, externalPath: '/moments/panicky' },
+      { id: 'racing-heart-reset', component: null, externalPath: '/moments/racing-heart' },
+      { id: 'sensory-reset', component: null, externalPath: '/moments/sensory-overload' },
+      { id: 'anger-cool-down', component: null, externalPath: '/moments/anger' },
+      { id: 'restless-release', component: null, externalPath: '/moments/restless' },
+      { id: 'cant-sleep-settle', component: null, externalPath: '/moments/cant-sleep' },
+
       { id: 'focus-block', component: <FocusBlockScheduler /> },
       { id: 'burnout-check', component: <BurnoutDiagnostic /> },
     ],
@@ -193,6 +200,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     toolIds: [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
+      'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
     ],
   },
   {

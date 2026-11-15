@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Layers, Zap } from 'lucide-react';
+import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { GuideReflection } from '@/components/library/GuideReflection';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -189,7 +189,11 @@ export default function Library() {
     ...tracks.map((tr) => ({ id: `track:${tr.id}`, title: tr.name, detail: tr.description ?? '', kind: 'Programme', text: `${tr.name} ${tr.description ?? ''}` })),
   ], [tracks]);
   const featuredIds = new Set(featured.map((f) => f.id));
-  const otherTracks = tracks.filter((tr) => !featuredIds.has(tr.id));
+  const EXTRA_PHOTOS = [sleepPhoto, griefPhoto, riverPhoto, hillsPhoto, groundingPhoto, overthinkingPhoto, valleyPhoto, mistyForestPhoto, sunlitForestPhoto, stonesPhoto, cosyPhoto];
+  const allProgrammes = [
+    ...featured,
+    ...tracks.filter((tr) => !featuredIds.has(tr.id)).map((tr, i) => ({ ...tr, photo: EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] })),
+  ];
 
   const visibleGuides = activeCategory ? LIBRARY_GUIDES.filter((g) => g.category === activeCategory) : LIBRARY_GUIDES;
 
@@ -298,9 +302,9 @@ export default function Library() {
         </div>
         {section === 'programmes' && (<>
         <p className="text-sm text-muted-foreground">Programmes are guided courses you follow lesson by lesson over a few weeks. You can have one running at a time.</p>
-        {featured.length > 0 && (
+        {allProgrammes.length > 0 && (
           <ul className="grid gap-4 sm:grid-cols-2" aria-label={t('libraryPage.programsTitle')}>
-            {featured.map((tr) => (
+            {allProgrammes.map((tr) => (
               <li key={tr.id}>
                 <Link
                   to={`/tracks?trackId=${tr.id}`}
@@ -322,25 +326,6 @@ export default function Library() {
           </ul>
         )}
 
-
-        {otherTracks.length > 0 && (
-          <section aria-labelledby="more-programmes">
-            <h2 id="more-programmes" className="text-sm font-semibold uppercase tracking-wide text-foreground mb-3 flex items-center gap-2"><Layers className="h-4 w-4 text-primary" /> More programmes</h2>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {otherTracks.map((tr) => (
-                <li key={tr.id}>
-                  <Link to={`/tracks?trackId=${tr.id}`} className="flex h-full items-start justify-between gap-3 rounded-2xl border border-card-border/70 bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm motion-reduce:transform-none">
-                    <div className="min-w-0">
-                      <p className="font-medium text-foreground leading-snug">{tr.name}</p>
-                      {tr.description && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{tr.description}</p>}
-                    </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 mt-1 text-muted-foreground" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         <button
           type="button"
