@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { ClipboardList, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 import type { Assignment } from './types';
+import { AssignmentOutcome } from './AssignmentOutcome';
 
 interface BetweenSessionActivityProps {
   assignments: Assignment[];
@@ -57,7 +58,8 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
                   : 'bg-primary/10 text-primary';
 
               return (
-                <div key={a.id} className="flex items-center gap-3 px-4 py-3">
+                <div key={a.id} className="px-4 py-3">
+                <div className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{a.title}</p>
                     <p className="text-[11px] text-muted-foreground">
@@ -67,6 +69,8 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${statusColor}`}>
                     {a.status}
                   </span>
+                </div>
+                {a.status === 'completed' && <AssignmentOutcome assignment={a} />}
                 </div>
               );
             })}

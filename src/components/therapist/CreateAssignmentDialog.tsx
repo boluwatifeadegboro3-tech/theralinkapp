@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { Client, Track, Skill } from './types';
+import { assignableOptions } from '@/config/assignableItems';
 
 interface CreateAssignmentDialogProps {
   open: boolean;
@@ -38,6 +39,7 @@ interface CreateAssignmentDialogProps {
     title: string;
     instructions: string;
     dueDate: string;
+    target?: string;
   }) => Promise<void>;
   isCreating: boolean;
   hideTrigger?: boolean;
@@ -62,6 +64,7 @@ export function CreateAssignmentDialog({
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
   const [dueDate, setDueDate] = useState('');
+  const [target, setTarget] = useState('');
 
   // Sync default selection when dialog opens
   useEffect(() => {
@@ -98,6 +101,7 @@ export function CreateAssignmentDialog({
     setTitle('');
     setInstructions('');
     setDueDate('');
+    setTarget('');
   };
 
   const handleSubmit = async () => {
@@ -108,6 +112,7 @@ export function CreateAssignmentDialog({
       title,
       instructions,
       dueDate,
+      target: target || undefined,
     });
     resetForm();
   };
@@ -200,7 +205,7 @@ export function CreateAssignmentDialog({
 
           <div className="space-y-2">
             <Label>{t('assignments.assignmentType')}</Label>
-            <Select value={type} onValueChange={setType}>
+            <Select value={type} onValueChange={(v) => { setType(v); setItemId(''); setTarget(''); }}>
               <SelectTrigger>
                 <SelectValue placeholder={t('assignments.selectTypePlaceholder')} />
               </SelectTrigger>
@@ -208,6 +213,9 @@ export function CreateAssignmentDialog({
                 <SelectItem value="track">{t('assignments.typeTrack')}</SelectItem>
                 <SelectItem value="module">{t('assignments.typeModule')}</SelectItem>
                 <SelectItem value="skill">{t('assignments.typeSkillPractice')}</SelectItem>
+                <SelectItem value="moment">{t('assignments.typeMoment', 'Right Now moment')}</SelectItem>
+                <SelectItem value="assessment">{t('assignments.typeAssessment', 'Check-up questionnaire')}</SelectItem>
+                <SelectItem value="library_guide">{t('assignments.typeLibraryGuide', 'Library read')}</SelectItem>
                 <SelectItem value="journal_prompt">{t('assignments.typeJournalPrompt')}</SelectItem>
                 <SelectItem value="custom">{t('assignments.typeCustom')}</SelectItem>
               </SelectContent>
@@ -233,6 +241,29 @@ export function CreateAssignmentDialog({
                     <SelectItem key={track.id} value={track.id}>
                       {track.name}
                     </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
+          {assignableOptions(type).length > 0 && (
+            <div className="space-y-2">
+              <Label>{t('assignments.chooseItem', 'Choose what to assign')}</Label>
+              <Select
+                value={target}
+                onValueChange={(val) => {
+                  setTarget(val);
+                  const opt = assignableOptions(type).find(o => o.id === val);
+                  if (opt) setTitle(opt.label);
+                }}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder={t('assignments.chooseItemPlaceholder', 'Pick one')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {assignableOptions(type).map((o) => (
+                    <SelectItem key={o.id} value={o.id}>{o.label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>

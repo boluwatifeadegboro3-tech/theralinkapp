@@ -48,6 +48,9 @@ export interface Assignment {
   due_date: string | null;
   status: string;
   created_at: string;
+  client_notes?: string | null;
+  completed_at?: string | null;
+  suggestion_target?: string | null;
   client?: {
     nickname: string | null;
   };

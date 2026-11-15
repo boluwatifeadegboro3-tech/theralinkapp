@@ -16,6 +16,9 @@ export function assignmentRoute(assignment: AssignmentDestination): string {
     return resolveSuggestionRoute(target.startsWith('/') ? target : `/tools?tool=${encodeURIComponent(target)}`)
       ?? '/my-therapist?tab=exercises';
   }
+  if (assignment.assignment_type === 'moment' && target) return `/moments/${encodeURIComponent(target)}`;
+  if (assignment.assignment_type === 'assessment' && target) return `/assessment/${encodeURIComponent(target)}`;
+  if (assignment.assignment_type === 'library_guide' && target) return `/library?guide=${encodeURIComponent(target)}`;
   if (assignment.assignment_type === 'track' && id) return `/tracks?trackId=${encodeURIComponent(id)}`;
   if (assignment.assignment_type === 'module' && id) return `/tracks?moduleId=${encodeURIComponent(id)}`;
   if (assignment.assignment_type === 'skill' && id) return `/toolkit?view=skills&openSkill=${encodeURIComponent(id)}`;
