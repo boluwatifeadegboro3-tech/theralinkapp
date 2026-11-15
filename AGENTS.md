@@ -22,3 +22,4 @@
 - One active guided track per person is enforced in the database (a trigger pauses the previous track, plus a partial unique index), so every screen that starts or resumes a track gets the rule without its own check.
 - New client visitors answer onboarding before an account exists; answers live only in an expiring on-device draft (`src/lib/guestOnboarding.ts`) that signed-in onboarding adopts once and then deletes, so nothing personal reaches the server before sign-up and terms.
 - New Right Now Moments are built on `GuidedStepsMoment` (one step card at a time, skip allowed, shared reflection), so every newer Moment behaves and saves identically.
+- App emails and Web Push are admin-only while testing: every sending function imports `_shared/admin-only-delivery.ts` (and `send-app-email.ts` checks it), so real users are never alerted; set ADMIN_ONLY_DELIVERY=off to go live. Auth emails are unaffected.

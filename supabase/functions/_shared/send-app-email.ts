@@ -2,6 +2,7 @@
 // through the managed helper while keeping the original call shape
 // ({ data, error }) and the email_send_log history rows.
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { isAdminEmail } from './admin-only-delivery.ts'
 import { sendTemplateEmail } from './transactional-email-templates/send-email.ts'
 
 interface AppEmailBody {
@@ -24,6 +25,10 @@ export async function invokeAppEmail(
 ): Promise<{ data: any; error: Error | null }> {
   const { templateName, recipientEmail, idempotencyKey, templateData } = opts.body
   const base = { message_id: null, template_name: templateName, recipient_email: recipientEmail }
+  if (!(await isAdminEmail(recipientEmail))) {
+    await log({ ...base, status: 'suppressed', error_message: 'admin_only_delivery' })
+    return { data: { success: false, reason: 'admin_only' }, error: null }
+  }
   try {
     const result = await sendTemplateEmail(templateName, recipientEmail, { templateData, idempotencyKey })
     if (result.sent) {

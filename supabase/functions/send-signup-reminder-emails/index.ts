@@ -1,3 +1,4 @@
+import "../_shared/admin-only-delivery.ts";
 // Cron-invoked (every 15 minutes, see migration 20261008130000). Emails
 // anyone who typed a valid email into the signup form 45+ minutes ago and
 // never finished creating an account, with a direct link back to the signup

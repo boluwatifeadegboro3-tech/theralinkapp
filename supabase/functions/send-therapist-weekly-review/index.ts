@@ -1,3 +1,4 @@
+import "../_shared/admin-only-delivery.ts";
 // Sunday morning weekly review email for therapists.
 // "Here's how your week looks. You have 14 sessions. 3 clients have had a heavier-than-usual week.
 //  Here's what you might want to glance at before Monday."

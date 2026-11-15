@@ -1,3 +1,4 @@
+import "../_shared/admin-only-delivery.ts";
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { isTrustedScheduler } from "../_shared/scheduler.ts";

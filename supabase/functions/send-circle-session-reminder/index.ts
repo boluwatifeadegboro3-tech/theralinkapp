@@ -1,3 +1,4 @@
+import "../_shared/admin-only-delivery.ts";
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";

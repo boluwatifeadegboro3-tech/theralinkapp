@@ -1,3 +1,4 @@
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -208,6 +209,7 @@ export default function Terms() {
       {/* Header */}
       <div className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-40">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
+          <SmartBackButton fallback="/" label="" size="icon" />
           <Link to="/" className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
             <span className="font-bold text-foreground tracking-wide">{t('terms.brandName')}</span>
