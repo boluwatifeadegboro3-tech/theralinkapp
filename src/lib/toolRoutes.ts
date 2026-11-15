@@ -36,6 +36,7 @@ interface ToolRouteEntry {
 }
 
 const MAP: Record<string, ToolRouteEntry> = {
+  library_guide_reflection: { itemKey: 'libraryGuideReflection', route: '/library', category: 'toolkit', isTool: true },
   moment_ground: { itemKey: 'momentGround', route: '/moments/ground', category: 'moments', isTool: true },
   moment_ground_complete: { itemKey: 'momentGround', route: '/moments/ground', category: 'moments', isTool: true },
   moment_overwhelmed: { itemKey: 'momentOverwhelmed', route: '/moments/overwhelmed', category: 'moments', isTool: true },

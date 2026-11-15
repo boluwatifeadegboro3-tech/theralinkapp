@@ -2853,7 +2853,8 @@
       "oppositeAction": "Протилежна дія",
       "valuesCompass": "Компас цінностей",
       "momentRestlessWrite": "Неспокій: наступний крок",
-      "momentSelfDoubtWrite": "Сумніви: записано"
+      "momentSelfDoubtWrite": "Сумніви: записано",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Після цього стало трохи краще",

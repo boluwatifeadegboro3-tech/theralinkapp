@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Layers, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, type LibraryGuideCategory } from '@/config/libraryGuides';
+import { GuideReflection } from '@/components/library/GuideReflection';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -239,6 +240,7 @@ export default function Library() {
             </section>
           ))}
         </div>
+        <GuideReflection guideId={guide.id} guideTitle={guide.title} />
         {guide.tryIt && (
           <Link to={guide.tryIt.to} className="mt-8 flex items-center justify-between rounded-full bg-forest px-6 py-4 text-forest-foreground font-medium transition-colors hover:bg-forest/90">
             {guide.tryIt.label} <ArrowRight className="h-4 w-4" />
@@ -265,6 +267,10 @@ export default function Library() {
           <p className="mt-4 text-[17px] text-muted-foreground leading-relaxed">
             {t('libraryPage.description')}
           </p>
+        </div>
+        <div className="grid gap-3 rounded-2xl border border-card-border/70 bg-card p-4 text-sm sm:grid-cols-2">
+          <p><span className="font-medium text-foreground">Programmes</span><span className="text-muted-foreground"> — step-by-step courses you follow over a few weeks.</span></p>
+          <p><span className="font-medium text-foreground">Short reads</span><span className="text-muted-foreground"> — one idea in five minutes, further down this page.</span></p>
         </div>
         {featured.length > 0 && (
           <ul className="grid gap-4 sm:grid-cols-2" aria-label={t('libraryPage.programsTitle')}>
@@ -354,8 +360,8 @@ export default function Library() {
         )}
 
         <section>
-          <h2 className="font-display text-xl text-foreground mb-1">Program readings</h2>
-          <p className="text-sm text-muted-foreground mb-4">Part of Programs: sourced guides on how the mind and body work, each linked to an exercise.</p>
+          <h2 className="font-display text-xl text-foreground mb-1">Short reads</h2>
+          <p className="text-sm text-muted-foreground mb-4">5-minute reads you can open any time. Each explains one idea and ends with a question you can answer and save.</p>
 
           <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 mb-4">
             <button

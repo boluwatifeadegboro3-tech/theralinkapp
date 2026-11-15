@@ -2853,7 +2853,8 @@
       "oppositeAction": "Przeciwne działanie",
       "valuesCompass": "Kompas wartości",
       "momentRestlessWrite": "Niepokój: kolejny krok",
-      "momentSelfDoubtWrite": "Zwątpienie: zapisane"
+      "momentSelfDoubtWrite": "Zwątpienie: zapisane",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Czuł(a) się nieco lepiej później",

@@ -441,11 +441,7 @@ export default function Auth() {
   const handleOAuth = async (provider: 'google' | 'apple') => {
     // Google/Apple can create a brand-new account, so terms are required in
     // both modes before the provider window opens.
-    if (!agreedToTerms) {
-      setErrors((prev) => ({ ...prev, terms: t('authPage.mustAgreeToTerms') }));
-      toast({ title: t('authPage.mustAgreeToTerms'), variant: 'destructive' });
-      return;
-    }
+    if (!requireTermsForSignup()) return;
     setOauthLoading(provider);
     const dest = safeAuthDestination(searchParams.get('redirect'));
     if (dest) sessionStorage.setItem('theralink_oauth_redirect', dest);
@@ -568,12 +564,12 @@ export default function Auth() {
           <LanguageSelector />
         </div>
 
-        <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col items-center px-6 pb-8 pt-[14vh] text-center animate-fade-in motion-reduce:animate-none">
+        <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col items-center px-6 pb-8 pt-[12vh] text-center animate-fade-in motion-reduce:animate-none">
           <Link to="/" className="flex flex-col items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <TheralinkLogo size="xl" />
-            <h1 className="mt-1 font-display text-[52px] leading-none tracking-[0.02em] text-forest">Theralink</h1>
+            <h1 className="mt-2 font-display text-[48px] leading-none tracking-[0.02em] text-forest">Theralink</h1>
           </Link>
-          <div className="mt-auto w-full space-y-4 rounded-[28px] bg-background/70 p-4 pt-10 shadow-[0_20px_60px_-30px_hsl(var(--foreground)/0.6)] backdrop-blur-md sm:p-5 sm:pt-5 mt-10">
+          <div className="mt-14 w-full space-y-4 rounded-[28px] bg-background/75 p-5 shadow-[0_20px_60px_-30px_hsl(var(--foreground)/0.6)] backdrop-blur-md sm:mt-16">
             <div className="grid grid-cols-2 gap-1 rounded-full bg-muted/80 p-1" role="tablist" aria-label="Sign in or create an account">
               {(['login', 'signup'] as const).map((m) => (
                 <button
@@ -588,7 +584,7 @@ export default function Auth() {
                 </button>
               ))}
             </div>
-            {(
+            {mode === 'signup' && (
               <div className="rounded-2xl bg-card/90 p-3.5 text-left">
                 <div className="flex items-start gap-2.5">
                   <Checkbox
@@ -623,7 +619,7 @@ export default function Auth() {
             <button
               type="button"
               onClick={() => handleOAuth('google')}
-              disabled={!!oauthLoading}
+              disabled={!!oauthLoading || (mode === 'signup' && !agreedToTerms)}
               className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-card px-5 text-[16px] font-medium text-foreground shadow-[0_8px_24px_-12px_hsl(var(--foreground)/0.45)] transition-transform duration-200 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <svg aria-hidden="true" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.170 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.450 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.950 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
@@ -632,7 +628,7 @@ export default function Auth() {
             <button
               type="button"
               onClick={() => handleOAuth('apple')}
-              disabled={!!oauthLoading}
+              disabled={!!oauthLoading || (mode === 'signup' && !agreedToTerms)}
               className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-foreground px-5 text-[16px] font-medium text-background transition-transform duration-200 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <svg aria-hidden="true" width="18" height="20" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -648,7 +644,8 @@ export default function Auth() {
             <button
               type="button"
               onClick={() => { if (requireTermsForSignup()) setShowEmail(true); }}
-              className="flex h-14 w-full items-center justify-center gap-3 rounded-full border border-border bg-card/90 px-5 text-[16px] font-medium text-foreground transition-transform duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              disabled={mode === 'signup' && !agreedToTerms}
+              className="flex h-14 w-full items-center justify-center gap-3 rounded-full border border-border bg-card/90 px-5 text-[16px] font-medium text-foreground transition-transform duration-200 active:scale-[0.99] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <Mail className="h-5 w-5" aria-hidden="true" />
               {mode === 'signup'

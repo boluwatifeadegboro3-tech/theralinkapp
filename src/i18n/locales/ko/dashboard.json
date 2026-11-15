@@ -2841,7 +2841,8 @@
       "oppositeAction": "반대 행동",
       "valuesCompass": "가치관 나침반",
       "momentRestlessWrite": "안절부절못함: 다음 단계",
-      "momentSelfDoubtWrite": "자기 의심: 기록 완료"
+      "momentSelfDoubtWrite": "자기 의심: 기록 완료",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "이후 조금 나아진 느낌이었어요",

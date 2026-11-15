@@ -2933,7 +2933,8 @@
       "momentCantSleepWrite": "ঘুম আসছে না: লিখে রাখা",
       "momentNumbWrite": "অনুভূতিহীন: লিখে রাখা",
       "momentRestlessWrite": "অস্থিরতা: পরবর্তী পদক্ষেপ",
-      "momentSelfDoubtWrite": "আত্মসংশয়: যা লিখেছি"
+      "momentSelfDoubtWrite": "আত্মসংশয়: যা লিখেছি",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "পরে একটু ভালো অনুভব হয়েছে",

@@ -2841,7 +2841,8 @@
       "oppositeAction": "Action opposée",
       "valuesCompass": "Boussole des valeurs",
       "momentRestlessWrite": "Agitation : prochaine étape",
-      "momentSelfDoubtWrite": "Doutes : posés par écrit"
+      "momentSelfDoubtWrite": "Doutes : posés par écrit",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Vous vous êtes senti(e) un peu mieux après",

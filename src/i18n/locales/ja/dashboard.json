@@ -2842,7 +2842,8 @@
       "oppositeAction": "反対の行動",
       "valuesCompass": "価値観コンパス",
       "momentRestlessWrite": "そわそわ：次の一歩",
-      "momentSelfDoubtWrite": "自信のなさ：書き出したこと"
+      "momentSelfDoubtWrite": "自信のなさ：書き出したこと",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "その後少し良く感じた",

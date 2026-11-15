@@ -2839,7 +2839,8 @@
       "oppositeAction": "การกระทำสวนทาง",
       "valuesCompass": "เข็มทิศคุณค่า",
       "momentRestlessWrite": "กระสับกระส่าย: ก้าวถัดไป",
-      "momentSelfDoubtWrite": "สงสัยในตัวเอง: บันทึกไว้แล้ว"
+      "momentSelfDoubtWrite": "สงสัยในตัวเอง: บันทึกไว้แล้ว",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "รู้สึกดีขึ้นเล็กน้อยหลังจากนั้น",

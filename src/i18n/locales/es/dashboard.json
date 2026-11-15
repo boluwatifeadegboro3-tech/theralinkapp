@@ -2841,7 +2841,8 @@
       "oppositeAction": "Acción opuesta",
       "valuesCompass": "Brújula de valores",
       "momentRestlessWrite": "Inquietud: siguiente paso",
-      "momentSelfDoubtWrite": "Inseguridad: puesta por escrito"
+      "momentSelfDoubtWrite": "Inseguridad: puesta por escrito",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Se sintió un poco mejor después",

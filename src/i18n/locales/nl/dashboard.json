@@ -2841,7 +2841,8 @@
       "oppositeAction": "Tegenovergestelde actie",
       "valuesCompass": "Waardenkompas",
       "momentRestlessWrite": "Onrustig: volgende stap",
-      "momentSelfDoubtWrite": "Zelftwijfel: opgeschreven"
+      "momentSelfDoubtWrite": "Zelftwijfel: opgeschreven",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Voelde zich daarna iets beter",

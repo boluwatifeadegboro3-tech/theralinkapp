@@ -2842,7 +2842,8 @@
       "oppositeAction": "反向行动",
       "valuesCompass": "价值观指南针",
       "momentRestlessWrite": "静不下来：下一步",
-      "momentSelfDoubtWrite": "自我怀疑：已记录"
+      "momentSelfDoubtWrite": "自我怀疑：已记录",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "之后感觉好了一些",

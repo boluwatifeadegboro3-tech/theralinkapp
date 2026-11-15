@@ -84,10 +84,18 @@ describe("Auth Page", () => {
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
   });
 
-  it("needs the terms ticked before Google opens, even on the log in tab", () => {
+  it("does not ask returning people to agree to terms on the log in tab", () => {
     render(<Auth />, { initialEntries: ["/auth"] });
-    fireEvent.click(screen.getByRole("button", { name: /continue with google/i }));
-    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /continue with google/i })).toBeEnabled();
+  });
+
+  it("keeps every sign-up method locked until the terms are ticked", () => {
+    render(<Auth />, { initialEntries: ["/auth?mode=signup"] });
+    expect(screen.getByRole("button", { name: /continue with google/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /continue with apple/i })).toBeDisabled();
+    fireEvent.click(screen.getByRole("checkbox"));
+    expect(screen.getByRole("button", { name: /continue with google/i })).toBeEnabled();
   });
 
   it("calls signIn with correct credentials", async () => {

@@ -2841,7 +2841,8 @@
       "oppositeAction": "Противоположное действие",
       "valuesCompass": "Компас ценностей",
       "momentRestlessWrite": "Беспокойство: следующий шаг",
-      "momentSelfDoubtWrite": "Сомнения: записано"
+      "momentSelfDoubtWrite": "Сомнения: записано",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "После этого стало немного лучше",

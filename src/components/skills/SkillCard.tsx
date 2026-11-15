@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { 
   Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
-  Clock, Zap, User, Cloud, Droplets, Waves, Calendar
+  Clock, Zap, User, Cloud, Droplets, Waves, Calendar,
+  Target, Sun, Users, Compass, Shield, Footprints, Ear, Sparkles, Anchor, Repeat, Activity, Gauge, Hash, HandHeart, Mountain, MessageCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -13,8 +14,21 @@ import { SkillMasteryBadge } from './SkillMasteryBadge';
 
 const iconMap: Record<string, React.ElementType> = {
   Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
-  Clock, Zap, User, Cloud, Droplets, Waves, Calendar
+  Clock, Zap, User, Cloud, Droplets, Waves, Calendar,
+  Target, Sun, Users, Compass, Shield, Footprints, Ear, Sparkles, Anchor, Repeat, Activity, Gauge, Hash, HandHeart, Mountain, MessageCircle
 };
+
+/** Icons for skills that have none stored, so no skill falls back to a plain heart. */
+const NAME_ICONS: Record<string, string> = {
+  'Paced Breathing with Activity': 'Activity', 'Routine Anchoring': 'Anchor', 'Alternate Nostril Breathing': 'Repeat',
+  'Breath Counting Meditation': 'Hash', 'Cognitive Defusion': 'Cloud', 'Values Clarification': 'Compass',
+  'Distress Tolerance: ACCEPTS': 'Shield', 'Emotional Scaling': 'Gauge', 'Loving-Kindness Meditation': 'HandHeart',
+  'Mindful Walking': 'Footprints', 'Safe Place Visualization': 'Mountain', 'Active Listening': 'Ear',
+  'Assertive "I" Statements': 'MessageCircle', 'Boundary Setting': 'Shield', 'GIVE Skills': 'Sparkles',
+};
+export function skillIconName(skill: { name: string; icon: string | null }) {
+  return (skill.icon && iconMap[skill.icon] ? skill.icon : NAME_ICONS[skill.name]) || 'Heart';
+}
 
 const categoryColors: Record<string, string> = {
   breathing: 'bg-sky-500/10 text-sky-600 border-sky-500/20',
@@ -47,7 +61,7 @@ export const SkillCard = memo(function SkillCard({
   compact = false 
 }: SkillCardProps) {
   const { t } = useTranslation('skills');
-  const IconComponent = iconMap[skill.icon || 'Heart'] || Heart;
+  const IconComponent = iconMap[skillIconName(skill)] || Heart;
 
   if (compact) {
     return (

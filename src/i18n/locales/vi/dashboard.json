@@ -2839,7 +2839,8 @@
       "oppositeAction": "Hành động đối lập",
       "valuesCompass": "La bàn giá trị",
       "momentRestlessWrite": "Bồn chồn: bước tiếp theo",
-      "momentSelfDoubtWrite": "Tự nghi ngờ: đã viết ra"
+      "momentSelfDoubtWrite": "Tự nghi ngờ: đã viết ra",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Cảm thấy khá hơn một chút sau đó",

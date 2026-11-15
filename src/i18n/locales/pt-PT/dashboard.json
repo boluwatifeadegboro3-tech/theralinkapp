@@ -2842,7 +2842,8 @@
       "oppositeAction": "Ação oposta",
       "valuesCompass": "Bússola de valores",
       "momentRestlessWrite": "Inquietação: próximo passo",
-      "momentSelfDoubtWrite": "Insegurança: posta no papel"
+      "momentSelfDoubtWrite": "Insegurança: posta no papel",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Sentiu-se um pouco melhor depois",

@@ -2839,7 +2839,8 @@
       "oppositeAction": "Tindakan berlawanan",
       "valuesCompass": "Kompas nilai",
       "momentRestlessWrite": "Gelisah: langkah berikutnya",
-      "momentSelfDoubtWrite": "Keraguan diri: tertuliskan"
+      "momentSelfDoubtWrite": "Keraguan diri: tertuliskan",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Merasa sedikit lebih baik setelahnya",

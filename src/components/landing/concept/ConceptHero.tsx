@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, AudioLines, CalendarDays, ChevronRight, Lock, ShieldCheck, Smile, Sparkles, Video } from 'lucide-react';
+import { ArrowRight, PenLine, Timer, AudioLines, Lock, ShieldCheck, Sparkles } from 'lucide-react';
 import heroForest from '@/assets/landing-hero-forest.webp';
-import sessionPortrait from '@/assets/landing-session-portrait.webp';
 
 type Audience = 'therapist' | 'client';
 
@@ -45,7 +44,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
           {/* Audience selector — same two tabs as before */}
           <motion.div
             {...rise(0)}
-            className="mb-8 grid h-14 w-full max-w-[620px] grid-cols-3 gap-1 rounded-full border bg-card p-1 md:h-16"
+            className="mb-8 grid min-h-[52px] w-full max-w-[620px] grid-cols-3 gap-1 rounded-2xl border bg-card p-1 shadow-sm md:h-16 md:rounded-full"
             style={{ borderColor: 'hsl(var(--sage))' }}
             role="tablist"
             aria-label={t('editorialHero.audienceAriaLabel')}
@@ -58,7 +57,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 aria-selected={audience === a}
                 aria-pressed={audience === a}
                 onClick={() => onAudienceChange(a)}
-                className={`h-full rounded-full px-2 text-[14px] font-medium leading-[1.15] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'bg-forest text-forest-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`h-full rounded-xl px-1.5 py-2 text-[12.5px] font-medium leading-[1.15] transition-all md:rounded-full md:py-0 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px] ${audience === a ? 'bg-forest text-forest-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
               </button>
@@ -67,7 +66,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
               to="/organisations"
               role="tab"
               aria-selected={false}
-              className="flex h-full items-center justify-center rounded-full px-2 text-center text-[14px] font-medium leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
+              className="flex h-full items-center justify-center rounded-xl px-1.5 py-2 text-center text-[12.5px] font-medium md:rounded-full md:py-0 leading-[1.15] text-muted-foreground transition-all duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-4 md:text-[15px]"
             >
               {t('editorialHero.audienceOrganisation', 'For organisations')}
             </Link>
@@ -124,11 +123,11 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
           <div className="absolute inset-0 -z-10 rounded-[40px] lg:hidden" style={{ background: 'linear-gradient(160deg, hsl(var(--sage-pale)), transparent)' }} aria-hidden="true" />
           <div className="grid gap-4 sm:grid-cols-2 lg:block">
             <BreathingCard reduce={!!reduce} className="lg:absolute lg:left-0 lg:top-0 lg:w-[280px]" />
-            <CheckInCard className="lg:absolute lg:right-0 lg:top-14 lg:w-[268px]" />
-            <SessionCard className="sm:col-span-2 lg:absolute lg:right-4 lg:top-[300px] lg:w-[330px]" />
+            <ResetCard className="lg:absolute lg:right-0 lg:top-14 lg:w-[268px]" />
+            <ReflectionCard className="sm:col-span-2 lg:absolute lg:right-4 lg:top-[300px] lg:w-[330px]" />
           </div>
           <p className="mt-4 text-center text-[11.5px] lg:absolute lg:bottom-6 lg:right-6 lg:mt-0 lg:text-right" style={{ color: 'var(--ll-ink-light)' }}>
-            {t('concept.previewNote', 'Example screens for illustration. Not a real person or booking.')}
+            {t('concept.previewNoteFeatures', 'Example screens from Theralink.')}
           </p>
         </div>
       </div>
@@ -170,52 +169,36 @@ function BreathingCard({ reduce, className = '' }: { reduce: boolean; className?
   );
 }
 
-function CheckInCard({ className = '' }: { className?: string }) {
+function ResetCard({ className = '' }: { className?: string }) {
   const { t } = useTranslation('landing');
-  const faces = ['bg-forest text-forest-foreground', 'bg-sage/30 text-forest', 'bg-muted text-muted-foreground', 'bg-muted text-muted-foreground', 'bg-muted text-muted-foreground'];
+  const steps = [t('concept.resetStep1', 'Slow your breathing'), t('concept.resetStep2', 'Name 5 things you can see'), t('concept.resetStep3', 'Choose one small next step')];
   return (
     <div className={`${glass} ${className}`} aria-hidden="true">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sage-pale text-forest"><Smile className="h-4 w-4" /></span>
-        <p className="text-[15px] font-medium text-foreground">{t('concept.cardCheckIn', 'Daily check-in')}</p>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sage-pale text-forest"><Timer className="h-4 w-4" /></span>
+        <p className="text-[15px] font-medium text-foreground">{t('concept.cardReset', '60-second reset')}</p>
       </div>
-      <p className="mt-4 text-[14px] font-medium text-foreground">{t('concept.cardCheckInQ', 'How are you feeling today?')}</p>
-      <div className="mt-4 flex justify-between">
-        {faces.map((cls, i) => (
-          <span key={i} className={`flex h-9 w-9 items-center justify-center rounded-full ${cls}`}>
-            <Smile className={`h-4 w-4 ${i > 2 ? 'rotate-180' : ''}`} />
-          </span>
+      <ol className="mt-4 space-y-2.5">
+        {steps.map((s, i) => (
+          <li key={s} className="flex items-center gap-2.5 text-[13px] text-foreground">
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] ${i === 0 ? 'bg-forest text-forest-foreground' : 'bg-muted text-muted-foreground'}`}>{i + 1}</span>{s}
+          </li>
         ))}
-      </div>
-      <div className="mt-2 flex justify-between text-[10.5px] text-muted-foreground">
-        <span>{t('concept.muchBetter', 'Much better')}</span>
-        <span>{t('concept.muchHarder', 'Much harder')}</span>
-      </div>
+      </ol>
     </div>
   );
 }
 
-function SessionCard({ className = '' }: { className?: string }) {
+function ReflectionCard({ className = '' }: { className?: string }) {
   const { t } = useTranslation('landing');
   return (
     <div className={`${glass} ${className}`} aria-hidden="true">
       <div className="flex items-center justify-between border-b border-border/60 pb-3">
-        <p className="flex items-center gap-2 text-[15px] font-medium text-foreground"><CalendarDays className="h-4 w-4 text-forest" />{t('concept.cardSession', 'Upcoming session')}</p>
-        <span className="text-[11px] text-muted-foreground underline">{t('concept.viewAll', 'View all')}</span>
+        <p className="flex items-center gap-2 text-[15px] font-medium text-foreground"><PenLine className="h-4 w-4 text-forest" />{t('concept.cardReflection', 'Between-sessions note')}</p>
+        <Lock className="h-4 w-4 text-muted-foreground" />
       </div>
-      <div className="mt-4 flex items-center gap-3">
-        <img src={sessionPortrait} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 rounded-full object-cover" />
-        <div className="min-w-0 flex-1 text-[13px] leading-5">
-          <p className="font-medium text-foreground">{t('concept.cardSessionWho', 'Your therapist')}</p>
-          <p className="text-muted-foreground">{t('concept.cardSessionWhen', 'Thursday · 10:00 AM')}</p>
-          <p className="text-muted-foreground">{t('concept.cardSessionHow', 'Video session')}</p>
-        </div>
-        <ChevronRight className="h-4 w-4 text-muted-foreground" />
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <span className="flex h-10 items-center justify-center gap-1.5 rounded-lg bg-forest text-[13px] font-medium text-forest-foreground"><Video className="h-4 w-4" />{t('concept.join', 'Join session')}</span>
-        <span className="flex h-10 items-center justify-center rounded-lg border border-border text-[13px] text-foreground">{t('concept.reschedule', 'Reschedule')}</span>
-      </div>
+      <p className="mt-4 rounded-xl bg-muted/60 p-3 text-[13px] leading-5 text-foreground">{t('concept.cardReflectionText', 'What helped today, and what I want to bring to my next session.')}</p>
+      <p className="mt-3 text-[11.5px] text-muted-foreground">{t('concept.cardReflectionNote', 'Private to you. Share only if you choose.')}</p>
     </div>
   );
 }

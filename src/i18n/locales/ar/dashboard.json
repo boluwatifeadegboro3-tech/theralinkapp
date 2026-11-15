@@ -2841,7 +2841,8 @@
       "oppositeAction": "الفعل المعاكس",
       "valuesCompass": "بوصلة القيم",
       "momentRestlessWrite": "تململ: الخطوة القادمة",
-      "momentSelfDoubtWrite": "شك في النفس: مسجل ومكتوب"
+      "momentSelfDoubtWrite": "شك في النفس: مسجل ومكتوب",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "شعر بتحسن طفيف بعد ذلك",

@@ -2933,7 +2933,8 @@
       "momentCantSleepWrite": "Can't sleep: written down",
       "momentNumbWrite": "Numb: written down",
       "momentRestlessWrite": "Restless: next step",
-      "momentSelfDoubtWrite": "Self-doubt: written down"
+      "momentSelfDoubtWrite": "Self-doubt: written down",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",

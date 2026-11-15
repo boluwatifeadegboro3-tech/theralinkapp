@@ -2841,7 +2841,8 @@
       "oppositeAction": "Azione opposta",
       "valuesCompass": "Bussola dei valori",
       "momentRestlessWrite": "Agitazione: prossimo passo",
-      "momentSelfDoubtWrite": "Dubbi: messi per iscritto"
+      "momentSelfDoubtWrite": "Dubbi: messi per iscritto",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Si è sentito/a un po' meglio dopo",

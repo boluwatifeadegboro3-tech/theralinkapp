@@ -2841,7 +2841,8 @@
       "oppositeAction": "Ters eylem",
       "valuesCompass": "Değerler pusulası",
       "momentRestlessWrite": "Huzursuzluk: sonraki adım",
-      "momentSelfDoubtWrite": "Kendinden şüphe: yazıya döküldü"
+      "momentSelfDoubtWrite": "Kendinden şüphe: yazıya döküldü",
+      "libraryGuideReflection": "Library reflection"
     },
     "preview": {
       "moodBetter": "Sonrasında biraz daha iyi hissetti",
