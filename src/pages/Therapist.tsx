@@ -42,6 +42,7 @@ import type { Client, Assignment, Track, Skill, MoodFilter } from '@/components/
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { PageContainer } from '@/components/layout/PageContainer';
+import { RequiredProfileQuestions } from '@/components/therapist/RequiredProfileQuestions';
 import { TherapistSavedView } from '@/components/therapist/TherapistSavedView';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
@@ -1074,6 +1075,7 @@ export default function Therapist() {
 
   return (
     <>
+      {user && <RequiredProfileQuestions userId={user.id} />}
       <TherapistLayout activeView={activeView} onViewChange={goToView}>
         {/* Section-level transition between console views (Home/Clients/Workspace/etc).
             Keyed by activeView only, so a view's own internal loading state

@@ -508,6 +508,9 @@ export default function TherapistProfilePage() {
                   >
                     {accepting ? tr('profilePage.accepting') : tr('profilePage.notCurrentlyAccepting')}
                   </Badge>
+                  {t.sliding_scale && (
+                    <Badge variant="outline">{tr('profilePage.slidingScale')}</Badge>
+                  )}
                   {sessionFormats.map((f) => (
                     <Badge key={f} variant="outline" className="gap-1">
                       {/(online|remote|virtual)/i.test(f) ? <Globe className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}

@@ -108,6 +108,11 @@ export function TherapistCardShell({
                 {translate('findSupportPage.yearsOfPractice', { count: t.public_years_experience })}
               </p>
             ) : null}
+            {t.sliding_scale && (
+              <p className="text-[12px] mt-0.5" style={{ color: 'hsl(var(--forest))' }}>
+                {translate('profilePage.slidingScale')}
+              </p>
+            )}
             {t.lgbtq_affirming && (
               <div className="mt-1.5">
                 <LgbtqAffirmingBadge compact />
