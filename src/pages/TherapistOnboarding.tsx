@@ -163,6 +163,7 @@ export default function TherapistOnboarding() {
   const [publicModality, setPublicModality] = useState('');
   const [publicRegion, setPublicRegion] = useState('');
   const [publicBio, setPublicBio] = useState('');
+  const [howIWork, setHowIWork] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
   const [languages, setLanguages] = useState<string[]>(['English']);
   const [languageInput, setLanguageInput] = useState('');
@@ -274,6 +275,7 @@ export default function TherapistOnboarding() {
     if (p.public_session_format) setSessionFormat(p.public_session_format);
     if (p.public_fee_amount != null) setFeeAmount(String(p.public_fee_amount));
     if (p.public_fee_currency) setFeeCurrency(p.public_fee_currency);
+    if (p.therapist_how_i_work) setHowIWork(p.therapist_how_i_work);
     if (p.public_sliding_scale != null) setSlidingScale(p.public_sliding_scale);
     if (Array.isArray(p.public_availability)) setAvailability(p.public_availability);
     if (p.public_accepting_clients != null) setAcceptingClients(p.public_accepting_clients);
@@ -505,6 +507,7 @@ export default function TherapistOnboarding() {
       public_fee_amount: feeAmount ? Number(feeAmount) : undefined,
       public_fee_currency: feeAmount ? feeCurrency : undefined,
       public_sliding_scale: slidingScale,
+      therapist_how_i_work: howIWork.trim() || undefined,
       public_availability: availability.length ? availability : undefined,
       availability_windows: availability.length ? expandAvailabilityWindows(availability, AVAILABILITY_SLOTS) : undefined,
       public_accepting_clients: acceptingClients,
@@ -668,6 +671,7 @@ export default function TherapistOnboarding() {
         public_fee_amount: Number.isFinite(fee) && fee >= 0 ? fee : null,
         public_fee_currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
         public_sliding_scale: slidingScale,
+        therapist_how_i_work: howIWork.trim() || null,
         public_availability: toTextArray(availability) ?? [],
         availability_windows: expandAvailabilityWindows(availability, AVAILABILITY_SLOTS),
         public_accepting_clients: acceptingClients,
@@ -1046,6 +1050,14 @@ export default function TherapistOnboarding() {
                       onChange={(e) => setPublicBio(e.target.value.slice(0, 280))}
                       rows={3}
                       placeholder={tr('onboarding.step3.bioPlaceholder')}
+                    />
+                  </Field>
+                  <Field label={tr('onboarding.step3.howIWorkLabel', 'What therapy with you feels like')} hint={tr('onboarding.step3.howIWorkHint', 'Plain English for clients: how sessions run and what you will work on together. {{count}}/500', { count: howIWork.length })}>
+                    <Textarea
+                      value={howIWork}
+                      onChange={(e) => setHowIWork(e.target.value.slice(0, 500))}
+                      rows={3}
+                      placeholder={tr('onboarding.step3.howIWorkPlaceholder', 'For example: we will untangle repeating thoughts together and practise one small tool you can use between sessions.')}
                     />
                   </Field>
                   <Field label={tr('onboarding.step3.locationLabel')}>

@@ -444,7 +444,7 @@
     "sessionPrep": "Sitzungsvorbereitung",
     "videoCall": "Videoanruf",
     "joinVideoRoom": "Dem Videoraum beitreten",
-    "availableTenMinBefore": "10 Minuten vor einer geplanten Sitzung verfügbar",
+    "availableTenMinBefore": "Der Videoanruf ist 10 Minuten vor einer geplanten Sitzung verfügbar",
     "showMoreOptionsAriaLabel": "Weitere Workspace-Optionen anzeigen",
     "exportSummary": "Zusammenfassung exportieren",
     "assign": "Zuweisen",

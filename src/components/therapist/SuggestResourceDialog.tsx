@@ -35,7 +35,19 @@ interface SuggestResourceDialogProps {
   clientName: string;
 }
 
-type SuggestionType = 'skill' | 'journal_prompt' | 'moment' | 'assessment' | 'library_guide';
+type SuggestionType = 'skill' | 'journal_prompt' | 'moment' | 'assessment' | 'library_guide' | 'external_link' | 'custom';
+
+/** Only real web addresses can be shared as outside links. */
+export function normaliseResourceUrl(raw: string): string | null {
+  const v = raw.trim();
+  if (!v) return null;
+  const withScheme = /^https?:\/\//i.test(v) ? v : `https://${v}`;
+  try {
+    const u = new URL(withScheme);
+    if (!['http:', 'https:'].includes(u.protocol) || !u.hostname.includes('.')) return null;
+    return u.toString().slice(0, 2000);
+  } catch { return null; }
+}
 
 const CATALOG_TYPES: SuggestionType[] = ['moment', 'assessment', 'library_guide'];
 
@@ -74,6 +86,8 @@ export function SuggestResourceDialog({
   const [target, setTarget] = useState('');
   const [note, setNote] = useState('');
   const [customPrompt, setCustomPrompt] = useState('');
+  const [customTitle, setCustomTitle] = useState('');
+  const [linkUrl, setLinkUrl] = useState('');
   const [submitting, setSubmitting] = useState(false);
   // Two-step flow: compose, then review exactly what the client will see before it is sent.
   const [reviewing, setReviewing] = useState(false);
@@ -83,10 +97,21 @@ export function SuggestResourceDialog({
     setTarget('');
     setNote('');
     setCustomPrompt('');
+    setCustomTitle('');
+    setLinkUrl('');
     setReviewing(false);
   };
 
-  const draft = (() => {
+  const draft = ((): { title: string; target: string; detail: string; url?: string | null } | null => {
+    if (type === 'external_link') {
+      const url = normaliseResourceUrl(linkUrl);
+      const title = customTitle.trim();
+      return url && title ? { title, target: url, detail: url, url } : null;
+    }
+    if (type === 'custom') {
+      const title = customTitle.trim();
+      return title ? { title, target: title, detail: title } : null;
+    }
     if (type === 'skill') {
       const tool = TOOL_OPTIONS.find((x) => x.id === target);
       return tool ? { title: t('suggestResourceDialog.tryPrefix', { label: tool.label }), target, detail: tool.label } : null;
@@ -105,6 +130,8 @@ export function SuggestResourceDialog({
     moment: t('suggestResourceDialog.typeMoment', 'Right Now moment'),
     assessment: t('suggestResourceDialog.typeAssessment', 'Check-up questionnaire'),
     library_guide: t('suggestResourceDialog.typeLibraryGuide', 'Library read'),
+    external_link: t('suggestResourceDialog.typeExternalLink', 'Outside link (video, article, podcast)'),
+    custom: t('suggestResourceDialog.typeCustom', 'Anything else, in your own words'),
   }[v]);
 
   const handleSubmit = async () => {
@@ -119,7 +146,8 @@ export function SuggestResourceDialog({
         therapist_id: user.id,
         client_id: clientId,
         assignment_type: type,
-        suggestion_type: type === 'skill' || type === 'journal_prompt' || type === 'assessment' ? type : null,
+        suggestion_type: type,
+        resource_url: draft.url ?? null,
         suggestion_target: suggestionTarget,
         title,
         personal_note: note.trim() || null,
@@ -183,6 +211,8 @@ export function SuggestResourceDialog({
                 <SelectItem value="assessment">{typeLabel('assessment')}</SelectItem>
                 <SelectItem value="library_guide">{typeLabel('library_guide')}</SelectItem>
                 <SelectItem value="journal_prompt">{t('suggestResourceDialog.typeJournalPrompt')}</SelectItem>
+                <SelectItem value="external_link">{typeLabel('external_link')}</SelectItem>
+                <SelectItem value="custom">{typeLabel('custom')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -231,6 +261,23 @@ export function SuggestResourceDialog({
             </div>
           )}
 
+          {(type === 'external_link' || type === 'custom') && (
+            <div className="space-y-2">
+              <Label htmlFor="suggest-title">{type === 'external_link' ? t('suggestResourceDialog.linkTitleLabel', 'What is it called?') : t('suggestResourceDialog.customTitleLabel', 'What would you like them to try?')}</Label>
+              <Input id="suggest-title" value={customTitle} maxLength={120} onChange={(e) => setCustomTitle(e.target.value)}
+                placeholder={type === 'external_link' ? t('suggestResourceDialog.linkTitlePlaceholder', 'For example: 10-minute video on the window of tolerance') : t('suggestResourceDialog.customTitlePlaceholder', 'For example: a 15-minute walk after work')} />
+              {type === 'external_link' && (
+                <>
+                  <Label htmlFor="suggest-url">{t('suggestResourceDialog.linkUrlLabel', 'Web link')}</Label>
+                  <Input id="suggest-url" type="url" inputMode="url" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} placeholder="https://" aria-invalid={!!linkUrl.trim() && !normaliseResourceUrl(linkUrl)} />
+                  {!!linkUrl.trim() && !normaliseResourceUrl(linkUrl) && (
+                    <p className="text-xs text-destructive">{t('suggestResourceDialog.linkInvalid', 'Enter a full web address, like https://example.com')}</p>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+
           {type === 'journal_prompt' && (
             <div className="space-y-2">
               <Label>{t('suggestResourceDialog.promptLabel')}</Label>
@@ -275,6 +322,7 @@ export function SuggestResourceDialog({
               <p className="eyebrow text-primary">{t('suggestResourceDialog.previewFrom', 'From your therapist')}</p>
               <p className="font-display text-lg text-foreground leading-snug">{draft.title}</p>
               {type === 'journal_prompt' && <p className="text-sm text-foreground/80 italic">“{draft.detail}”</p>}
+              {draft.url && <a href={draft.url} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-primary underline underline-offset-4">{draft.url}</a>}
               {note.trim() && <p className="text-sm text-foreground/80 border-l-2 border-primary/40 pl-3">{note.trim()}</p>}
               <p className="text-xs text-muted-foreground">
                 {typeLabel(type)} · {t('suggestResourceDialog.previewWhere', 'Shows on their home screen and in My therapist')}

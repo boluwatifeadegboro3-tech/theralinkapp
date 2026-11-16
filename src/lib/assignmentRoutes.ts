@@ -7,6 +7,18 @@ export interface AssignmentDestination {
   suggestion_target?: string | null;
   instructions?: string | null;
   title: string;
+  resource_url?: string | null;
+}
+
+/** A therapist-shared outside link (video, article, podcast), if any. */
+export function externalAssignmentUrl(assignment: Pick<AssignmentDestination, 'resource_url'>): string | null {
+  const url = assignment.resource_url?.trim();
+  return url && /^https?:\/\//i.test(url) ? url : null;
+}
+
+/** Outside-link homework opens the link itself instead of a Theralink page. */
+export function opensExternally(assignment: AssignmentDestination): boolean {
+  return assignment.assignment_type === 'external_link' && !!externalAssignmentUrl(assignment);
 }
 
 export function assignmentRoute(assignment: AssignmentDestination): string {

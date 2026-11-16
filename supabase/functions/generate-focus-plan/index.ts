@@ -370,7 +370,7 @@ function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<stri
   const skipped = skipCountByCat.get(a.category) ?? 0;
   score -= Math.min(skipped * 0.5, 2);
 
-  score += Math.random() * 0.4;
+  // No random jitter: the same focus areas always produce the same steps.
   return score;
 }
 
@@ -1556,7 +1556,11 @@ Deno.serve(async (req) => {
         .maybeSingle();
       const checkInTime = Date.parse((newestCheckIn as any)?.created_at ?? 0) || 0;
       const languageMatches = (existing ?? []).every((row: any) => (row.language ?? "en") === requestedLanguage);
-      if (existing && existing.length >= SLOTS.length && checkInTime <= newestPlanTime && languageMatches) {
+      // Today's steps stay fixed until the person changes their focus areas
+      // (which sends force=true). A new check-in or a short plan no longer
+      // swaps the steps out from under them.
+      void checkInTime; void newestPlanTime;
+      if (existing && existing.length > 0 && languageMatches) {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });

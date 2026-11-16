@@ -302,6 +302,13 @@
       "when": 1794754100857,
       "tag": "0042_harden_consent_seats_circles_push",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1794798314756,
+      "tag": "0043_assignments_external_links",
+      "breakpoints": true
     }
   ]
 }

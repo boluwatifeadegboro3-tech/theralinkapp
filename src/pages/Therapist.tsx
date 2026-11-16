@@ -706,7 +706,7 @@ export default function Therapist() {
     }
   }, [user, toast, fetchData, t]);
 
-  const handleCreateAssignment = async (data: { clientIds: string[]; type: string; itemId: string; title: string; instructions: string; dueDate: string; target?: string }) => {
+  const handleCreateAssignment = async (data: { clientIds: string[]; type: string; itemId: string; title: string; instructions: string; dueDate: string; target?: string; resourceUrl?: string | null }) => {
     setAssigning(true);
     try {
       const results = await Promise.all(
@@ -717,6 +717,7 @@ export default function Therapist() {
             assignment_type: data.type || 'custom',
             assignment_id: data.itemId || null,
             suggestion_target: data.target || null,
+            resource_url: data.resourceUrl || null,
             title: data.title.trim(),
             instructions: data.instructions.trim() || null,
             due_date: data.dueDate || null,

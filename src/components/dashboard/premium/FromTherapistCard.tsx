@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ClipboardList, UserRound, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { assignmentRoute, type AssignmentDestination } from '@/lib/assignmentRoutes';
+import { assignmentRoute, externalAssignmentUrl, opensExternally, type AssignmentDestination } from '@/lib/assignmentRoutes';
 import { NextSessionPill } from '@/components/client';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -22,7 +22,7 @@ export function FromTherapistCard() {
     let alive = true;
     supabase
       .from('therapist_assignments')
-      .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, status, due_date')
+      .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, resource_url, status, due_date')
       .eq('client_id', user.id)
       .neq('status', 'completed')
       .order('created_at', { ascending: false })
@@ -52,9 +52,10 @@ export function FromTherapistCard() {
             </Link>
           </div>
         ) : (
-          items.map((a) => (
-            <Link key={a.id} to={assignmentRoute(a)}
-              className="flex items-center gap-3 rounded-2xl bg-muted/50 p-4 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
+          items.map((a) => {
+            const external = opensExternally(a) ? externalAssignmentUrl(a) : null;
+            const cls = "flex items-center gap-3 rounded-2xl bg-muted/50 p-4 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest";
+            const inner = (<>
               <ClipboardList className="h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('premiumHome.homework', { defaultValue: 'Homework' })}</span>
@@ -62,8 +63,11 @@ export function FromTherapistCard() {
                 {a.instructions && <span className="block truncate text-[13px] text-muted-foreground">{a.instructions}</span>}
               </span>
               <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-            </Link>
-          ))
+            </>);
+            return external
+              ? <a key={a.id} href={external} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+              : <Link key={a.id} to={assignmentRoute(a)} className={cls}>{inner}</Link>;
+          })
         )}
         <NextSessionPill className="w-full" />
       </div>

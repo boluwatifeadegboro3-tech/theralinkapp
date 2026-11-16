@@ -5,6 +5,7 @@ import { SubscriptionProvider } from "@/lib/subscription-context";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { applyTextSize, getStoredTextSize } from "@/hooks/useTextSize";
 import { useLanguageSync } from "@/hooks/useLanguageSync";
+import { installPointerEventsGuard } from "@/lib/pointerEventsGuard";
 
 const AppShellAdornments = lazyWithRetry(() => import("./AppShellAdornments"));
 
@@ -36,6 +37,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     applyTextSize(getStoredTextSize());
   }, []);
+  // Buttons must never stay frozen by a pop-up that closed mid-navigation.
+  useEffect(() => installPointerEventsGuard(), []);
 
   return (
     <AuthProvider>

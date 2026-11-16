@@ -5251,6 +5251,7 @@ export type Database = {
           id: string
           instructions: string | null
           personal_note: string | null
+          resource_url: string | null
           status: string
           suggestion_target: string | null
           suggestion_type: string | null
@@ -5268,6 +5269,7 @@ export type Database = {
           id?: string
           instructions?: string | null
           personal_note?: string | null
+          resource_url?: string | null
           status?: string
           suggestion_target?: string | null
           suggestion_type?: string | null
@@ -5285,6 +5287,7 @@ export type Database = {
           id?: string
           instructions?: string | null
           personal_note?: string | null
+          resource_url?: string | null
           status?: string
           suggestion_target?: string | null
           suggestion_type?: string | null

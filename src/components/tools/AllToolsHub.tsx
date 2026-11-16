@@ -10,7 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useNeedGroups, type ToolDef } from './useToolSections';
-import { assignmentRoute } from '@/lib/assignmentRoutes';
+import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
 import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
@@ -22,6 +22,7 @@ interface Assignment {
   assignment_id?: string | null;
   suggestion_type?: string | null;
   suggestion_target?: string | null;
+  resource_url?: string | null;
   title: string;
   instructions: string | null;
   assignment_type: string;
@@ -37,7 +38,7 @@ function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment)
     if (!user) return;
     supabase
       .from('therapist_assignments')
-      .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, status')
+      .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, resource_url, status')
       .eq('client_id', user.id)
       .neq('status', 'completed')
       .limit(5)
@@ -363,7 +364,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
       </div>
 
       {/* Therapist-assigned tools */}
-      <TherapistAssignedSection onOpen={(assignment) => navigate(assignmentRoute(assignment))} />
+      <TherapistAssignedSection onOpen={(assignment) => { if (opensExternally(assignment)) { window.open(externalAssignmentUrl(assignment)!, '_blank', 'noopener,noreferrer'); return; } navigate(assignmentRoute(assignment)); }} />
 
       {/* Saved exercises */}
       <SavedExercisesSection

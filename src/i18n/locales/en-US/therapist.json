@@ -624,7 +624,7 @@
     "sessionPrep": "Session prep",
     "videoCall": "Video call",
     "joinVideoRoom": "Join the video room",
-    "availableTenMinBefore": "Available 10 minutes before a scheduled session",
+    "availableTenMinBefore": "Video call is available 10 minutes before a scheduled session",
     "showMoreOptionsAriaLabel": "Show more workspace options",
     "saving": "Saving…",
     "exportPDF": "Export PDF",

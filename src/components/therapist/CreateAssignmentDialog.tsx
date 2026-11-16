@@ -25,6 +25,8 @@ import {
 } from '@/components/ui/select';
 import type { Client, Track, Skill } from './types';
 import { assignableOptions } from '@/config/assignableItems';
+import { normaliseResourceUrl } from './SuggestResourceDialog';
+import { ArrowLeft } from 'lucide-react';
 
 interface CreateAssignmentDialogProps {
   open: boolean;
@@ -40,6 +42,7 @@ interface CreateAssignmentDialogProps {
     instructions: string;
     dueDate: string;
     target?: string;
+    resourceUrl?: string | null;
   }) => Promise<void>;
   isCreating: boolean;
   hideTrigger?: boolean;
@@ -65,6 +68,11 @@ export function CreateAssignmentDialog({
   const [instructions, setInstructions] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [target, setTarget] = useState('');
+  const [linkUrl, setLinkUrl] = useState('');
+  // Compose first, then review exactly what each client will receive.
+  const [reviewing, setReviewing] = useState(false);
+  const resourceUrl = normaliseResourceUrl(linkUrl);
+  const linkInvalid = !!linkUrl.trim() && !resourceUrl;
 
   // Sync default selection when dialog opens
   useEffect(() => {
@@ -102,6 +110,8 @@ export function CreateAssignmentDialog({
     setInstructions('');
     setDueDate('');
     setTarget('');
+    setLinkUrl('');
+    setReviewing(false);
   };
 
   const handleSubmit = async () => {
@@ -113,6 +123,7 @@ export function CreateAssignmentDialog({
       instructions,
       dueDate,
       target: target || undefined,
+      resourceUrl,
     });
     resetForm();
   };
@@ -138,6 +149,22 @@ export function CreateAssignmentDialog({
             {t('assignments.createDescription')}
           </DialogDescription>
         </DialogHeader>
+        {reviewing ? (
+          <div className="flex-1 overflow-y-auto space-y-4 px-6 py-5" aria-live="polite">
+            <p className="text-sm text-muted-foreground">{t('assignments.reviewIntro', 'This is what your client will see. Nothing is sent until you press Send.')}</p>
+            <div className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-4 space-y-2">
+              <p className="eyebrow text-primary">{t('assignments.previewFrom', 'From your therapist')}</p>
+              <p className="font-display text-lg leading-snug text-foreground">{title.trim()}</p>
+              {instructions.trim() && <p className="whitespace-pre-line text-sm text-foreground/80">{instructions.trim()}</p>}
+              {resourceUrl && <a href={resourceUrl} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-primary underline underline-offset-4">{resourceUrl}</a>}
+              {dueDate && <p className="text-xs text-muted-foreground">{t('assignments.previewDue', 'Due {{date}}', { date: new Date(dueDate + 'T00:00:00').toLocaleDateString() })}</p>}
+            </div>
+            <div>
+              <p className="text-xs font-medium text-muted-foreground">{t('assignments.previewRecipients', 'Sending to')}</p>
+              <p className="text-sm text-foreground">{activeClients.filter(c => selectedClientIds.has(c.client_user_id)).map(c => c.profile.nickname || t('assignments.clientFallback')).join(', ')}</p>
+            </div>
+          </div>
+        ) : (
         <div className="flex-1 overflow-y-auto space-y-5 px-6 py-5">
 
           {/* Multi-client selector */}
@@ -217,6 +244,7 @@ export function CreateAssignmentDialog({
                 <SelectItem value="assessment">{t('assignments.typeAssessment', 'Check-up questionnaire')}</SelectItem>
                 <SelectItem value="library_guide">{t('assignments.typeLibraryGuide', 'Library read')}</SelectItem>
                 <SelectItem value="journal_prompt">{t('assignments.typeJournalPrompt')}</SelectItem>
+                <SelectItem value="external_link">{t('assignments.typeExternalLink', 'Outside link (video, article, podcast)')}</SelectItem>
                 <SelectItem value="custom">{t('assignments.typeCustom')}</SelectItem>
               </SelectContent>
             </Select>
@@ -305,6 +333,14 @@ export function CreateAssignmentDialog({
           </div>
 
           <div className="space-y-2">
+            <Label htmlFor="assign-link">
+              {type === 'external_link' ? t('assignments.linkLabel', 'Web link') : t('assignments.linkOptionalLabel', 'Add a web link (optional)')}
+            </Label>
+            <Input id="assign-link" type="url" inputMode="url" placeholder="https://" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} aria-invalid={linkInvalid} />
+            {linkInvalid && <p className="text-xs text-destructive">{t('assignments.linkInvalid', 'Enter a full web address, like https://example.com')}</p>}
+          </div>
+
+          <div className="space-y-2">
             <Label>{t('assignments.instructionsLabel')}</Label>
             <Textarea
               placeholder={t('assignments.instructionsPlaceholder')}
@@ -323,6 +359,7 @@ export function CreateAssignmentDialog({
             />
           </div>
         </div>
+        )}
         <DialogFooter className="px-6 py-4 border-t border-border/60 gap-2 sm:gap-2">
           <Button
             variant="outline"
@@ -333,11 +370,16 @@ export function CreateAssignmentDialog({
           >
             {t('assignments.cancel')}
           </Button>
+          {reviewing && (
+            <Button variant="ghost" className="gap-1.5" onClick={() => setReviewing(false)} disabled={isCreating}>
+              <ArrowLeft className="h-4 w-4" /> {t('assignments.edit', 'Edit')}
+            </Button>
+          )}
           <Button
-            onClick={handleSubmit}
-            disabled={isCreating || count === 0 || !title.trim()}
+            onClick={reviewing ? handleSubmit : () => setReviewing(true)}
+            disabled={isCreating || count === 0 || !title.trim() || linkInvalid || (type === 'external_link' && !resourceUrl)}
           >
-            {isCreating ? t('assignments.creating') : count > 1
+            {!reviewing ? t('assignments.review', 'Review before sending') : isCreating ? t('assignments.creating') : count > 1
               ? t('assignments.assignToCount', { count })
               : t('assignments.create')}
           </Button>

@@ -20,6 +20,12 @@ function routeForSuggestion(type: string | null, target: string | null) {
       return '/tracks';
     case 'assessment':
       return `/assessment/${target}`;
+    case 'moment':
+      return `/moments/${encodeURIComponent(target)}`;
+    case 'library_guide':
+      return `/library?guide=${encodeURIComponent(target)}`;
+    case 'custom':
+      return `/journal/new?title=${encodeURIComponent(target)}`;
     default:
       return '/dashboard';
   }
@@ -64,9 +70,15 @@ export function TherapistSuggestionCard() {
 
           <div className="flex gap-2 mt-2">
             <Button size="sm" asChild>
-              <Link to={routeForSuggestion(s.suggestion_type, s.suggestion_target)}>
-                {t('therapistSuggestionCard.open')} <ArrowRight className="h-3.5 w-3.5 ml-1" />
-              </Link>
+              {(s as { resource_url?: string | null }).resource_url ? (
+                <a href={(s as { resource_url?: string | null }).resource_url!} target="_blank" rel="noopener noreferrer">
+                  {t('therapistSuggestionCard.open')} <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                </a>
+              ) : (
+                <Link to={routeForSuggestion(s.suggestion_type, s.suggestion_target)}>
+                  {t('therapistSuggestionCard.open')} <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                </Link>
+              )}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => markDone(s.id)}>
               <Check className="h-3.5 w-3.5 mr-1" /> {t('therapistSuggestionCard.markDone')}

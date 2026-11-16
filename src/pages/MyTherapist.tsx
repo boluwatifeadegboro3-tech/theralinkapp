@@ -26,7 +26,7 @@ import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
-import { assignmentRoute } from '@/lib/assignmentRoutes';
+import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
 import { addDays, startOfWeek } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -46,6 +46,7 @@ interface Assignment {
   assignment_id?: string | null;
   suggestion_type?: string | null;
   suggestion_target?: string | null;
+  resource_url?: string | null;
   title: string;
   instructions: string | null;
   assignment_type: string;
@@ -270,7 +271,7 @@ export default function MyTherapist() {
     const [{ data: assignmentsData }, { data: slotsData }, { data: pendingReqs }] = await Promise.all([
       supabase
         .from('therapist_assignments')
-        .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, status, due_date, created_at')
+        .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, resource_url, status, due_date, created_at')
         .eq('client_id', user.id)
         .order('created_at', { ascending: false }),
       (supabase as any)
@@ -755,6 +756,11 @@ export default function MyTherapist() {
                           {a.instructions && (
                             <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{a.instructions}</p>
                           )}
+                          {externalAssignmentUrl(a) && (
+                            <a href={externalAssignmentUrl(a)!} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-sm text-primary underline underline-offset-4">
+                              <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" /> <span className="truncate">{externalAssignmentUrl(a)}</span>
+                            </a>
+                          )}
                           {a.due_date && (
                             <p className="text-xs text-muted-foreground mt-2">
                               {t('myTherapist.dueDate', { date: new Date(a.due_date).toLocaleDateString() })}
@@ -767,7 +773,7 @@ export default function MyTherapist() {
                                   size="sm"
                                   variant="soft"
                                   className="h-7 px-3 text-xs gap-1.5"
-                                  onClick={() => navigate(startPath)}
+                                  onClick={() => (opensExternally(a) ? window.open(externalAssignmentUrl(a)!, '_blank', 'noopener,noreferrer') : navigate(startPath))}
                                 >
                                   <ExternalLink className="h-3 w-3" />
                                   {t('myTherapist.start')}

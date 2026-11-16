@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { useFocusActionPlan } from '@/hooks/useFocusActionPlan';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/lib/auth';
+import { flattenItemIds } from '@/lib/lifeExperiences';
 import homeValley from '@/assets/home-valley.webp';
 
 /**
@@ -14,6 +16,10 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data, loading } = useFocusActionPlan();
+  const { profile } = useAuth();
+  const p = profile as unknown as { life_experiences?: unknown; custom_focus_areas?: string[] | null } | null;
+  // Nothing chosen yet: Start takes the person straight to choosing focus areas.
+  const hasFocusAreas = !!p && (flattenItemIds(p.life_experiences).length > 0 || (p.custom_focus_areas ?? []).filter(Boolean).length > 0);
   const next = data.find((r) => r.status === 'pending');
   const doneCount = data.filter((r) => r.status === 'completed').length;
 
@@ -51,7 +57,11 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
           <button
             type="button"
             disabled={loading}
-            onClick={() => (next?.route ? navigate(next.route) : onShowSteps())}
+            onClick={() => {
+              if (!hasFocusAreas && !next) { navigate('/focus-areas?from=dashboard'); return; }
+              // Steps run one at a time, in order: Start always opens the next unfinished one.
+              if (next?.route) navigate(next.route); else onShowSteps();
+            }}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest-foreground px-6 text-[15px] font-medium text-forest transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground/70 disabled:opacity-60"
           >
             {t('premiumHome.start', { defaultValue: 'Start' })} <ArrowRight className="h-4 w-4" aria-hidden="true" />
