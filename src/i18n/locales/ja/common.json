@@ -364,8 +364,8 @@
     "alreadyMessage": "すでに配信は停止されています。"
   },
   "appGuidePage": {
-    "title": "Theralinkを探索する",
-    "subtitle": "あなたをサポートするすべての機能",
+    "title": "Theralink ユーザーガイド",
+    "subtitle": "Theralinkの使い方と始め方",
     "everythingAvailable": "利用できるすべての機能",
     "notSureWhereToStart": "どこから始めればいいかわからない方へ",
     "goByHowYouFeel": "今の気持ちに合わせて選んでみましょう。",
@@ -457,7 +457,7 @@
       "connectWithOthers": "弱さが強さになる、安心できるコミュニティで居場所を見つけましょう。"
     },
     "meta": {
-      "title": "アプリガイド",
+      "title": "ユーザーガイド",
       "description": "Theralinkのすべてを紹介する完全ガイド：セラピーツール、ガイド付きプログラム、Thera AI、専門家のサポート、進捗など。"
     }
   },

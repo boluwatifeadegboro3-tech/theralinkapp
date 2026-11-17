@@ -364,8 +364,8 @@
     "alreadyMessage": "Je bent al afgemeld."
   },
   "appGuidePage": {
-    "title": "Ontdek Theralink",
-    "subtitle": "Alles wat beschikbaar is om je te ondersteunen",
+    "title": "Theralink-gebruikersgids",
+    "subtitle": "Hoe Theralink werkt en waar je begint",
     "everythingAvailable": "Alles wat voor jou beschikbaar is",
     "notSureWhereToStart": "Niet zeker waar je moet beginnen?",
     "goByHowYouFeel": "Ga af op hoe je je nu voelt.",
@@ -457,7 +457,7 @@
       "connectWithOthers": "Vind verbondenheid in een veilige community waar kwetsbaarheid kracht is."
     },
     "meta": {
-      "title": "App-gids",
+      "title": "Gebruikersgids",
       "description": "Een volledig overzicht van alles wat Theralink biedt: therapeutische hulpmiddelen, begeleide programma's, Thera AI, professionele steun, voortgang en meer."
     }
   },

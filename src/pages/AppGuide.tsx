@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useAuth } from '@/lib/auth';
@@ -228,6 +228,28 @@ export default function AppGuide() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-6 space-y-10">
+
+        {/* Introduction */}
+        <section aria-labelledby="guide-intro-heading" className="max-w-3xl">
+          <h2 id="guide-intro-heading" className="text-xl font-semibold text-foreground mb-3">
+            {t('appGuidePage.intro.heading')}
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t('appGuidePage.intro.body')}</p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className="rounded-xl border border-border bg-card p-4">
+                <h3 className="text-sm font-semibold text-foreground mb-1">{t(`appGuidePage.intro.point${n}Title`)}</h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">{t(`appGuidePage.intro.point${n}Body`)}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+            {t('appGuidePage.intro.safety')}{' '}
+            <Link to="/get-help" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
+              {t('appGuidePage.intro.safetyLink')}
+            </Link>
+          </p>
+        </section>
 
         {/* All Features Grid */}
         <section>

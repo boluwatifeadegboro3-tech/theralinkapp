@@ -313,8 +313,8 @@
     "alreadyMessage": "Anda sudah berhenti berlangganan."
   },
   "appGuidePage": {
-    "title": "Jelajahi Theralink",
-    "subtitle": "Semua yang tersedia untuk mendukung Anda",
+    "title": "Panduan pengguna Theralink",
+    "subtitle": "Cara kerja Theralink dan dari mana memulai",
     "everythingAvailable": "Semua yang Tersedia untuk Anda",
     "notSureWhereToStart": "Belum yakin harus mulai dari mana?",
     "goByHowYouFeel": "Sesuaikan dengan perasaan Anda saat ini.",
@@ -406,7 +406,7 @@
       "connectWithOthers": "Temukan rasa memiliki dalam komunitas yang aman, tempat kerentanan adalah kekuatan."
     },
     "meta": {
-      "title": "Panduan Aplikasi",
+      "title": "Panduan pengguna",
       "description": "Panduan lengkap semua yang ditawarkan Theralink: alat terapeutik, program terpandu, Thera AI, dukungan profesional, kemajuan, dan lainnya."
     }
   },

@@ -364,8 +364,8 @@
     "alreadyMessage": "Zaten abonelikten çıkmışsınız."
   },
   "appGuidePage": {
-    "title": "Theralink'i Keşfedin",
-    "subtitle": "Sizi desteklemek için mevcut her şey",
+    "title": "Theralink kullanıcı kılavuzu",
+    "subtitle": "Theralink nasıl çalışır ve nereden başlamalı",
     "everythingAvailable": "Size Sunulan Her Şey",
     "notSureWhereToStart": "Nereden başlayacağınızdan emin değil misiniz?",
     "goByHowYouFeel": "Şu anda nasıl hissettiğinize göre ilerleyin.",
@@ -457,7 +457,7 @@
       "connectWithOthers": "Kırılganlığın güç olduğu güvenli bir toplulukta ait olma hissini bulun."
     },
     "meta": {
-      "title": "Uygulama Kılavuzu",
+      "title": "Kullanıcı kılavuzu",
       "description": "Theralink'in sunduğu her şeyin tam rehberi: terapötik araçlar, rehberli programlar, Thera AI, profesyonel destek, ilerleme ve daha fazlası."
     }
   },

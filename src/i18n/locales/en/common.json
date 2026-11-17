@@ -221,7 +221,7 @@
   "seo": {
     "landing": {
       "title": "The operating system for modern mental healthcare",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "description": "Free for clients: calming tools, guided programmes and access to professional support. For therapists: stay connected with clients between sessions and cut admin."
     },
     "auth": {
       "title": "Sign In or Create Account",
@@ -335,8 +335,8 @@
     "alreadyMessage": "You're already unsubscribed."
   },
   "appGuidePage": {
-    "title": "Explore Theralink",
-    "subtitle": "Everything available to support you",
+    "title": "Theralink user guide",
+    "subtitle": "How Theralink works and where to start",
     "everythingAvailable": "Everything Available to You",
     "notSureWhereToStart": "Not sure where to start?",
     "goByHowYouFeel": "Go by how you feel right now.",
@@ -428,8 +428,20 @@
       "connectWithOthers": "Find belonging in a safe community where vulnerability is strength."
     },
     "meta": {
-      "title": "App Guide",
+      "title": "User guide",
       "description": "A complete walkthrough of everything Theralink offers. Therapeutic tools, guided programmes, Thera AI, professional support, progress and more."
+    },
+    "intro": {
+      "heading": "What Theralink is for",
+      "body": "Theralink is a private space for your mental wellbeing, and it's free for clients. You can use it on its own or alongside therapy. This guide explains what each part of the app does, so you can pick what fits how you feel today.",
+      "point1Title": "Notice how you're doing",
+      "point1Body": "A daily check-in takes about a minute. Over time, Progress shows what you've logged so you can spot what helps.",
+      "point2Title": "Get through hard moments",
+      "point2Body": "Short guided Moments, breathing exercises and grounding tools take a few minutes and work wherever you are.",
+      "point3Title": "Keep going between sessions",
+      "point3Body": "Guided programmes, journaling and reflections help you build skills. If you choose, you can connect with a therapist and share what you want them to see.",
+      "safety": "Theralink is not an emergency service. If you're in danger or thinking about harming yourself, open Get help now.",
+      "safetyLink": "Open Get help"
     }
   },
   "becomeTherapistPage": {

@@ -364,8 +364,8 @@
     "alreadyMessage": "Bạn đã hủy đăng ký trước đó."
   },
   "appGuidePage": {
-    "title": "Khám phá Theralink",
-    "subtitle": "Mọi thứ có sẵn để hỗ trợ bạn",
+    "title": "Hướng dẫn sử dụng Theralink",
+    "subtitle": "Cách Theralink hoạt động và nên bắt đầu từ đâu",
     "everythingAvailable": "Mọi thứ dành cho bạn",
     "notSureWhereToStart": "Chưa biết bắt đầu từ đâu?",
     "goByHowYouFeel": "Hãy chọn theo cảm giác của bạn ngay lúc này.",
@@ -457,7 +457,7 @@
       "connectWithOthers": "Tìm cảm giác thuộc về trong một cộng đồng an toàn, nơi sự cởi mở chính là sức mạnh."
     },
     "meta": {
-      "title": "Hướng dẫn ứng dụng",
+      "title": "Hướng dẫn sử dụng",
       "description": "Hướng dẫn đầy đủ mọi thứ Theralink cung cấp: công cụ trị liệu, chương trình có hướng dẫn, Thera AI, hỗ trợ chuyên môn, tiến trình và hơn thế."
     }
   },

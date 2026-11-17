@@ -364,8 +364,8 @@
     "alreadyMessage": "Subskrypcja jest już anulowana."
   },
   "appGuidePage": {
-    "title": "Poznaj Theralink",
-    "subtitle": "Wszystko, co jest dostępne, by Cię wesprzeć",
+    "title": "Przewodnik użytkownika Theralink",
+    "subtitle": "Jak działa Theralink i od czego zacząć",
     "everythingAvailable": "Wszystko, co jest dla Ciebie dostępne",
     "notSureWhereToStart": "Nie wiesz, od czego zacząć?",
     "goByHowYouFeel": "Kieruj się tym, jak się teraz czujesz.",
@@ -457,7 +457,7 @@
       "connectWithOthers": "Znajdź poczucie przynależności w bezpiecznej społeczności, gdzie wrażliwość jest siłą."
     },
     "meta": {
-      "title": "Przewodnik po aplikacji",
+      "title": "Przewodnik użytkownika",
       "description": "Pełny przewodnik po wszystkim, co oferuje Theralink: narzędzia terapeutyczne, programy prowadzone, Thera AI, wsparcie specjalistów, postępy i więcej."
     }
   },

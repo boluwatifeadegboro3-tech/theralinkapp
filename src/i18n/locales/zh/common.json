@@ -364,8 +364,8 @@
     "alreadyMessage": "您已经取消订阅了。"
   },
   "appGuidePage": {
-    "title": "探索 Theralink",
-    "subtitle": "所有能为您提供支持的功能",
+    "title": "Theralink 用户指南",
+    "subtitle": "Theralink 如何运作以及从哪里开始",
     "everythingAvailable": "所有可供您使用的功能",
     "notSureWhereToStart": "不确定从哪里开始？",
     "goByHowYouFeel": "根据您此刻的感受来选择。",
@@ -457,7 +457,7 @@
       "connectWithOthers": "在一个脆弱即是力量的安全社区中找到归属感。"
     },
     "meta": {
-      "title": "应用指南",
+      "title": "用户指南",
       "description": "Theralink 全部功能的完整指南：治疗工具、引导式课程、Thera AI、专业支持、进展等。"
     }
   },
