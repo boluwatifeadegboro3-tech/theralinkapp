@@ -2174,5 +2174,254 @@
     "awardsLabel": "Priser",
     "publicationsLabel": "Publikasjoner",
     "feeRangeLabel": "Honorarspenn"
+  },
+  "onboarding": {
+    "meta": {
+      "title": "Bli med i Theralink · Onboarding for terapeuter",
+      "description": "Fullfør terapeutprofilen din på Theralink."
+    },
+    "milestones": [
+      {
+        "label": "Profesjonell profil",
+        "why": "Slik at dine fremtidige klienter ser den virkelige behandleren bak profilen. Ikke en skjemaoppføring."
+      },
+      {
+        "label": "Verifisering av kvalifikasjoner",
+        "why": "Alle terapeuter på Theralink er verifisert. Dette steget beskytter klienter og beskytter omdømmet ditt."
+      },
+      {
+        "label": "Praksisprofil",
+        "why": "Det er slik nye klienter finner deg i Finn en terapeut. Varmt, konkret og ærlig fungerer best."
+      },
+      {
+        "label": "Utdanning og opplæring",
+        "why": "Et rikere bilde av opplæringen din hjelper klienter med å finne riktig match."
+      },
+      {
+        "label": "Media og nett",
+        "why": "En kort introduksjonsvideo og en lenke til praksisens nettside gjør at profiler konverterer 3× bedre."
+      },
+      {
+        "label": "Praksisdetaljer",
+        "why": "Samtalelengde, avbestillingsregler, forsikring. De hverdagslige detaljene klienter ser etter."
+      },
+      {
+        "label": "Klientopplevelse",
+        "why": "Hva klienter kan forvente i første samtale med deg, og hvordan du bruker Theralink mellom samtalene."
+      },
+      {
+        "label": "Inkludering og spesialisering",
+        "why": "Kulturell kompetanse og bekreftende praksis hjelper klienter med å føle seg trygge nok til å ta kontakt."
+      },
+      {
+        "label": "Gjennomgå og send inn",
+        "why": "Siste gjennomgang. Du blir med i et lite, kvalitetsdrevet nettverk av klinikere."
+      }
+    ],
+    "milestoneProgress": "Milepæl {{step}} av {{total}} ·",
+    "optional": "Valgfritt",
+    "milestoneLabel": "Milepæl {{step}}",
+    "whyWeAsk": "Hvorfor vi spør ·",
+    "uploadFailedTitle": "Opplasting mislyktes",
+    "couldNotSubmitTitle": "Vi kunne ikke sende inn profilen din",
+    "couldNotSubmitDesc": "Vennligst prøv igjen, eller kontakt support hvis problemet vedvarer.",
+    "applicationSavedWarningTitle": "Søknaden ble lagret med en advarsel",
+    "applicationSavedWarningDescFallback": "Administratorer ser kanskje ikke dette ennå. Vennligst kontakt support hvis du ikke hører fra oss.",
+    "arrays": {
+      "challenges": [
+        "Administrasjon og notater",
+        "Følge klientens fremgang",
+        "Klientengasjement",
+        "Samtaleforberedelse",
+        "Annet"
+      ],
+      "referralSources": [
+        "Søk",
+        "Sosiale medier",
+        "Kollega",
+        "Konferanse",
+        "Annet"
+      ],
+      "sessionFormats": [
+        {
+          "v": "in_person",
+          "l": "Fysisk"
+        },
+        {
+          "v": "online",
+          "l": "På nett"
+        },
+        {
+          "v": "both",
+          "l": "Begge"
+        }
+      ],
+      "availabilitySlots": [
+        "Formiddager på ukedager",
+        "Ettermiddager på ukedager",
+        "Kvelder på ukedager",
+        "Helger"
+      ]
+    },
+    "step1": {
+      "titleLabel": "Tittel *",
+      "selectPlaceholder": "Velg",
+      "fullNameLabel": "Fullt navn *",
+      "fullNamePlaceholder": "f.eks. Sarah Johnson",
+      "primaryModalityLabel": "Primær metode *",
+      "modalityOtherPlaceholder": "f.eks. EMDR, Gestalt…",
+      "clientCountLabel": "Nåværende aktive klienter *",
+      "clientCountHint": "Hjelper oss å tilpasse oversikten din. Et anslag holder.",
+      "clientCountPlaceholder": "f.eks. 12",
+      "challengeLabel": "Største utfordring mellom samtalene",
+      "challengeHint": "Valgfritt. Velg én eller flere.",
+      "challengeOtherPlaceholder": "Fortell oss mer",
+      "referralLabel": "Hvordan hørte du om Theralink? *"
+    },
+    "step2": {
+      "accreditationBodyLabel": "Akkrediteringsorgan *",
+      "accreditationBodyHint": "Uansett hvor du praktiserer. Velg din lokale tilsynsmyndighet eller ditt register.",
+      "accreditationBodyPlaceholder": "Velg ditt registreringsorgan",
+      "accreditationBodyCustomPlaceholder": "Skriv inn tilsynsmyndigheten eller registeret ditt",
+      "registrationNumberLabel": "Registreringsnummer *",
+      "registrationNumberPlaceholder": "f.eks. 123456",
+      "showAccreditationLabel": "Vis akkreditering på den offentlige profilen min",
+      "qualificationsLabel": "Kvalifikasjoner",
+      "qualificationsHint": "Valgfritt, men anbefalt. Klienter stoler på oppførte kvalifikasjoner.",
+      "qualificationsPlaceholder": "f.eks. Master i rådgivningspsykologi",
+      "add": "Legg til",
+      "yearsExperienceLabel": "Antall års erfaring (obligatorisk)",
+      "yearsExperienceHint": "Klienter ser dette på profilen din.",
+      "yearsExperiencePlaceholder": "f.eks. 8",
+      "govIdLabel": "Offentlig utstedt ID *",
+      "govIdHint": "Brukes én gang for å verifisere identiteten din før godkjenning. Lagres sikkert. Vises aldri for klienter.",
+      "govIdUpload": "Last opp ID",
+      "govIdReplace": "Erstatt ID",
+      "govIdUploading": "Laster opp…",
+      "govIdTooLargeTitle": "Filen er for stor",
+      "govIdTooLargeDesc": "Vennligst last opp en fil under 10MB.",
+      "agreementCheckboxPrefix": "Jeg har lest og godtar",
+      "agreementLinkText": "terapeutavtalen"
+    },
+    "step3": {
+      "photoLabel": "Profilbilde *",
+      "displayNameLabel": "Offentlig visningsnavn *",
+      "pronounsLabel": "Pronomen",
+      "pronounsHint": "Valgfritt.",
+      "pronounsPlaceholder": "f.eks. hun/henne, hen/hen",
+      "titleModalityLabel": "Profesjonell tittel / metode *",
+      "titleModalityPlaceholder": "f.eks. Integrativ psykoterapeut",
+      "bioLabel": "Kort bio *",
+      "bioHint": "{{count}}/280 · En varm introduksjon på 1–2 setninger.",
+      "bioPlaceholder": "En varm introduksjon på 1–2 setninger slik at klienter vet hvordan det er å jobbe med deg.",
+      "locationLabel": "Sted *",
+      "locationPlaceholder": "f.eks. London, Storbritannia",
+      "sessionFormatLabel": "Samtaleformat *",
+      "languagesLabel": "Språk jeg jobber på *",
+      "addLanguagePlaceholder": "Legg til et annet språk",
+      "focusAreasLabel": "Spesialområder og fokusområder *",
+      "focusAreasHint": "{{count}} valgt · minst 1 obligatorisk. Legg til ditt eget hvis det ikke står på listen.",
+      "focusAreaPlaceholder": "Legg til ditt eget fokusområde…",
+      "feeLabel": "Samtalehonorar",
+      "optionalHint": "Valgfritt.",
+      "feePlaceholder": "f.eks. 60",
+      "slidingScaleLabel": "Glidende skala tilgjengelig",
+      "availabilityLabel": "Typisk tilgjengelighet *",
+      "acceptingClientsLabel": "Tar for øyeblikket imot nye klienter"
+    },
+    "step4": {
+      "educationLabel": "Utdanning og opplæring",
+      "educationHint": "Gradene dine, opplæringsinstitusjoner og veiledningshistorikk.",
+      "educationPlaceholder": "f.eks. Master i rådgivningspsykologi, University of Edinburgh (2016). 2-årig klinisk praksis ved NHS Lothian.",
+      "certificationsLabel": "Ytterligere sertifiseringer",
+      "certificationsHint": "EMDR, IFS, DBT-Linehan intensiv osv.",
+      "certificationsPlaceholder": "f.eks. EMDR nivå 2, sertifisert IFS-behandler",
+      "membershipsLabel": "Profesjonelle medlemskap",
+      "membershipsPlaceholder": "f.eks. Registrert medlem av BACP, EMDR Association UK"
+    },
+    "step5": {
+      "introVideoLabel": "URL til introduksjonsvideo",
+      "introVideoHint": "En video på 60–90 sekunder hjelper klienter med å kjenne nærværet ditt før de booker.",
+      "introVideoPlaceholder": "https://youtube.com/… eller https://vimeo.com/…",
+      "bannerLabel": "URL til profilens bannerbilde",
+      "bannerHint": "Liggende bilde øverst på den offentlige profilen din.",
+      "bannerPlaceholder": "https://…",
+      "websiteLabel": "Praksisens nettside",
+      "websitePlaceholder": "https://dinpraksis.no",
+      "socialLinksLabel": "Lenker til sosiale medier",
+      "linkedinPlaceholder": "LinkedIn-URL",
+      "instagramPlaceholder": "Instagram-URL",
+      "twitterPlaceholder": "X / Twitter-URL"
+    },
+    "step6": {
+      "officeAddressLabel": "Kontoradresse",
+      "officeAddressHint": "Vises bare hvis du tilbyr fysiske samtaler.",
+      "officeAddressPlaceholder": "f.eks. 12 Marchmont Rd, Edinburgh EH9 1HR",
+      "insuranceLabel": "Forsikringer som godtas",
+      "insuranceHint": "Kommaseparert. La stå tomt hvis kun privat betaling.",
+      "insurancePlaceholder": "f.eks. AXA, Bupa, Vitality",
+      "sessionLengthLabel": "Typisk samtalelengde (minutter)",
+      "sessionLengthPlaceholder": "f.eks. 50",
+      "cancellationPolicyLabel": "Avbestillingsregler",
+      "cancellationPolicyPlaceholder": "f.eks. 24 timers varsel kreves, fullt honorar belastes ved sen avbestilling.",
+      "accessibilityLabel": "Informasjon om tilgjengelighet",
+      "accessibilityPlaceholder": "f.eks. Trinnfri adkomst, teleslynge tilgjengelig.",
+      "responseTimeLabel": "Gjennomsnittlig svartid",
+      "responseTimePlaceholder": "f.eks. innen 24 timer",
+      "eveningWeekendLabel": "Samtaler på kveld / i helger tilgjengelig",
+      "freeConsultationLabel": "Tilby en gratis introduksjonskonsultasjon"
+    },
+    "step7": {
+      "betweenSessionLabel": "Hvordan bruker du Theralink mellom samtalene? (obligatorisk)",
+      "betweenSessionHint": "Klientene dine ser dette på oversikten sin, så de vet hva de kan forvente.",
+      "reviewCadenceLabel": "Hvor ofte vil du gjennomgå det klientene deler? (obligatorisk)",
+      "welcomeMessageLabel": "Velkomstmelding (obligatorisk)",
+      "welcomeMessageHint": "Det første potensielle klienter leser på profilen din.",
+      "welcomeMessagePlaceholder": "f.eks. Takk for at du tar det første steget. Det er ikke lett å ta kontakt. Jeg er glad du er her.",
+      "firstSessionLabel": "Hva man kan forvente i første samtale (obligatorisk)",
+      "firstSessionPlaceholder": "f.eks. Vi bruker mesteparten av timen på å få et bilde av hva som har ført deg hit, og jeg svarer på spørsmål om hvordan jeg jobber.",
+      "philosophyLabel": "Behandlingsfilosofi (obligatorisk)",
+      "philosophyPlaceholder": "f.eks. Jeg tror terapi fungerer best når den er samarbeidende, nysgjerrig og forankret i kroppen så vel som sinnet."
+    },
+    "step8": {
+      "lgbtqLabel": "LHBTQ+-bekreftende praksis",
+      "lgbtqHint": "Vises som et merke på den offentlige profilen din.",
+      "faithLabel": "Trosbasert / åndelig integrert",
+      "faithHint": "For klienter som søker trosinformert terapi.",
+      "culturalExpertiseLabel": "Kulturell kompetanse",
+      "culturalExpertiseHint": "Miljøer du har spesifikk opplæring i eller levd erfaring med.",
+      "culturalExpertisePlaceholder": "f.eks. Sørasiatisk diaspora, førstegenerasjonsinnvandrere, familier med blandet bakgrunn."
+    },
+    "step9": {
+      "intro": "Slik vil du vises i Finn en terapeut. Trykk på en hvilken som helst del for å redigere.",
+      "yourNameFallback": "Navnet ditt",
+      "accepting": "Tar imot nye klienter",
+      "notAccepting": "Tar ikke imot for øyeblikket",
+      "edit": "Rediger",
+      "about": "Om",
+      "aboutFallback": "Legg til en kort introduksjon slik at klienter vet hvem du er.",
+      "areasICanHelpWith": "Områder jeg kan hjelpe med",
+      "noAreasAdded": "Ingen områder lagt til ennå.",
+      "howIWork": "Hvordan jeg jobber",
+      "howIWorkFallback": "Legg til hvordan du jobber slik at klienter vet hva de kan forvente.",
+      "credentials": "Kvalifikasjoner",
+      "yearsShort": "{{years}} år",
+      "practicalInformation": "Praktisk informasjon",
+      "perSession": "{{currency}} {{amount}} per samtale",
+      "slidingScaleAvailable": "Glidende skala tilgjengelig",
+      "minutesValue": "{{minutes}} minutter",
+      "addFeeSessionLanguages": "Legg til honorar, samtalelengde og språk.",
+      "inclusivitySpecialisms": "Inkludering og spesialområder",
+      "faithInformed": "Trosinformert",
+      "nothingAddedYet": "Ingenting lagt til ennå.",
+      "reviewNotice": "Når du sender inn, vil det kliniske gjennomgangsteamet vårt verifisere kvalifikasjonene dine. Du får en avgjørelse på e-post vanligvis innen minutter, opptil 24 timer."
+    },
+    "nav": {
+      "back": "Tilbake",
+      "skipForNow": "Hopp over for nå",
+      "continue": "Fortsett",
+      "submitting": "Sender inn…",
+      "submitForReview": "Send inn til gjennomgang"
+    }
   }
 }
