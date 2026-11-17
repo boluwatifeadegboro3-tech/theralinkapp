@@ -1,4 +1,4 @@
-import { fitsNow } from '@/lib/timeOfDayFit';
+import { fitsNow, orderForNow, dayPartLabel } from '@/lib/timeOfDayFit';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
@@ -52,7 +52,8 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
     document.addEventListener('visibilitychange', onVis);
     return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', onVis); };
   }, []);
-  const timely = fitsNow(data, hour);
+  // The step for this part of the day leads; the card moves on as the clock does.
+  const timely = orderForNow(fitsNow(data, hour), hour);
   const next = timely.find((r) => r.status === 'pending');
   const doneCount = data.filter((r) => r.status === 'completed').length;
   // Every real step finished: a calm completion state instead of the empty prompt.
@@ -83,6 +84,7 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
       <div className="flex min-h-[220px] flex-col justify-center gap-3 p-6 md:min-h-[260px] md:p-9 text-forest-foreground">
         <p className="text-[12px] font-medium uppercase tracking-[0.16em] opacity-85">
           {t('premiumHome.focusEyebrow', { defaultValue: "Today's focus" })}
+          {next && !allDone && !reset && <span className="ml-2 normal-case tracking-normal opacity-80">· {dayPartLabel(hour)}</span>}
           {data.length > 0 && <span className="ml-2 normal-case tracking-normal opacity-80">· {allDone ? `${t('premiumHome.allDoneTag', { defaultValue: 'All done' })} ` : ''}{doneCount}/{data.length}</span>}
         </p>
         {loading && !reset ? (

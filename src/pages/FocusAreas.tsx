@@ -129,6 +129,7 @@ export default function FocusAreas() {
     // cached pre-edit plan. See useFocusActionPlan.ts's `load()` — it reads
     // this flag and passes `force: true` through to the edge function.
     markFocusPlanDirty();
+    try { window.dispatchEvent(new CustomEvent('theralink:focus-areas-changed')); } catch { /* ignore */ }
     // Only one regenerate: the Today's Focus card does it when it next opens,
     // so steps never appear and then swap a few seconds later.
     scheduleRegenerate(i18n.language, Array.from(next), customs);

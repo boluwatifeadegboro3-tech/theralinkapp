@@ -31,3 +31,21 @@ export function fitsNow<T extends { title: string; body?: string | null; status?
 ): T[] {
   return items.filter((r) => r.status === 'completed' || !isPastItsTime(`${r.title} ${r.body ?? ''}`, hour));
 }
+
+/** Which plan slots belong to the part of the day it is now. */
+export function slotsForHour(hour: number): string[] {
+  if (hour >= 17 || hour < 5) return ['tonight'];
+  if (hour >= 12) return ['this_afternoon', 'later_today'];
+  return ['right_now', 'later_today'];
+}
+
+/** Steps for the current part of the day first, the rest after, order kept otherwise. */
+export function orderForNow<T extends { slot?: string | null }>(items: T[], hour = new Date().getHours()): T[] {
+  const now = slotsForHour(hour);
+  const rank = (r: T) => (r.slot && now.includes(r.slot) ? 0 : 1);
+  return items.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i).map((x) => x.r);
+}
+
+export function dayPartLabel(hour: number): string {
+  return hour >= 17 || hour < 5 ? 'This evening' : hour >= 12 ? 'This afternoon' : 'This morning';
+}

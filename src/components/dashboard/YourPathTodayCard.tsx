@@ -1,6 +1,6 @@
 import type React from "react";
 import { BrandLoader } from '@/components/BrandLoader';
-import { fitsNow } from '@/lib/timeOfDayFit';
+import { fitsNow, orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -443,16 +443,19 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // Steps are grouped by the focus area they belong to, so the expanded list
   // reads as "this area → its steps" rather than one undifferentiated pile.
   const allActions = useMemo(() => {
-    const timely = fitsNow(recs);
+    const timely = orderForNow(fitsNow(recs));
+    const nowSlots = slotsForHour(new Date().getHours());
+    const nowFirst = (r: FocusRecommendation) => (nowSlots.includes(r.slot) ? 0 : 1);
     const order = new Map<string, number>();
     [...timely]
-      .sort((a, b) => slotRank(a.slot) - slotRank(b.slot))
+      .sort((a, b) => nowFirst(a) - nowFirst(b) || slotRank(a.slot) - slotRank(b.slot))
       .forEach((r) => {
         const key = r.concern ?? '';
         if (!order.has(key)) order.set(key, order.size);
       });
     return [...timely].sort(
       (a, b) =>
+        nowFirst(a) - nowFirst(b) ||
         (order.get(a.concern ?? '') ?? 99) - (order.get(b.concern ?? '') ?? 99) ||
         slotRank(a.slot) - slotRank(b.slot),
     );

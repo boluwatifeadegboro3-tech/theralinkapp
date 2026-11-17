@@ -23,3 +23,12 @@ describe('time-of-day fit', () => {
     expect(isPastItsTime('Dim the lights before bed', 15)).toBe(false);
   });
 });
+
+import { orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
+describe('time of day step order', () => {
+  const steps = [{ slot: 'right_now' }, { slot: 'this_afternoon' }, { slot: 'tonight' }];
+  it('leads with the morning step before noon', () => { expect(orderForNow(steps, 9)[0].slot).toBe('right_now'); });
+  it('leads with the afternoon step at 2pm', () => { expect(orderForNow(steps, 14)[0].slot).toBe('this_afternoon'); });
+  it('leads with the evening step at 6pm', () => { expect(orderForNow(steps, 18)[0].slot).toBe('tonight'); });
+  it('keeps every step', () => { expect(orderForNow(steps, 14)).toHaveLength(3); expect(slotsForHour(3)).toEqual(['tonight']); });
+});

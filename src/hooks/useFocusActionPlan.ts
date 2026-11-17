@@ -76,6 +76,10 @@ class PersistedPlanCache extends Map<string, FocusRecommendation[]> {
       return undefined;
     }
   }
+  delete(key: string) {
+    try { localStorage.removeItem(`theralink_focus_plan:${key}`); } catch { /* ignore */ }
+    return super.delete(key);
+  }
   set(key: string, value: FocusRecommendation[]) {
     super.set(key, value);
     try {
@@ -211,15 +215,22 @@ export function useFocusActionPlan() {
       const today = todayISO();
       const { data } = await supabase.from("focus_recommendations" as any).select("*").eq("user_id", user.id).eq("focus_date", today);
       const rows = ((data as any) ?? []) as FocusRecommendation[];
-      if (!rows.length) return;
+      if (!rows.length) { setState((s) => ({ ...s, loading: false, generating: false })); return; }
       const sorted = sortRecs(rows);
       planCache.set(planCacheKey(user.id, today), sorted);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());
       clearFocusPlanDirty();
       setState({ data: sorted, loading: false, generating: false });
     };
+    // Focus areas just changed: old steps no longer apply, so show loading
+    // until the new plan is ready instead of the stale step.
+    const onChanged = () => {
+      if (user?.id) { planCache.delete(planCacheKey(user.id, todayISO())); planFetchedAt.delete(planCacheKey(user.id, todayISO())); }
+      setState({ data: [], loading: true, generating: true });
+    };
     window.addEventListener("theralink:focus-plan-ready", onReady);
-    return () => window.removeEventListener("theralink:focus-plan-ready", onReady);
+    window.addEventListener("theralink:focus-areas-changed", onChanged);
+    return () => { window.removeEventListener("theralink:focus-plan-ready", onReady); window.removeEventListener("theralink:focus-areas-changed", onChanged); };
   }, [user?.id]);
 
   const updateStatus = useCallback(
@@ -259,6 +270,8 @@ export function useFocusActionPlan() {
   const regeneratePlan = useCallback(
     // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (user?.id, i18n.language); everything else is a module-level import
     async (opts?: { customText?: string; lifeExperienceIds?: string[]; customEntries?: string[] }) => {
+      // Every Today's Focus card (top card included) drops its old steps now.
+      try { window.dispatchEvent(new CustomEvent("theralink:focus-areas-changed")); } catch { /* ignore */ }
       setState((s) => ({ ...s, generating: true }));
       try {
         const { data: fnData } = await invokeFn("generate-focus-plan", {
@@ -289,8 +302,10 @@ export function useFocusActionPlan() {
             setState({ data: sorted, loading: false, generating: false });
           }
         }
+        try { window.dispatchEvent(new CustomEvent("theralink:focus-plan-ready")); } catch { /* ignore */ }
       } catch (e) {
         console.warn("[useFocusActionPlan] regenerate failed", e);
+        try { window.dispatchEvent(new CustomEvent("theralink:focus-plan-ready")); } catch { /* ignore */ }
         setState((s) => ({ ...s, generating: false }));
       }
     },
