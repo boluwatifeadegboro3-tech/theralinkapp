@@ -11,6 +11,7 @@ import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { WeekDotsCard } from '@/components/dashboard/DashboardRail';
 import { FocusHeroCard } from '@/components/dashboard/premium/FocusHeroCard';
+import { EveningWindDownCard } from '@/components/dashboard/premium/EveningWindDownCard';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
 import { FromTherapistCard } from '@/components/dashboard/premium/FromTherapistCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -302,6 +303,10 @@ export default function Dashboard() {
 
               <PageErrorBoundary>
                 <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+              </PageErrorBoundary>
+
+              <PageErrorBoundary>
+                <EveningWindDownCard />
               </PageErrorBoundary>
 
               {/* Reminders are a client-only choice; therapists previewing the

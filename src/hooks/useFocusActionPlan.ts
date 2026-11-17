@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveFocusActionRoute } from "@/lib/appRoutes";
 import { useAuth } from "@/lib/auth";
-import { isFocusPlanDirty, clearFocusPlanDirty } from "@/lib/focusPlanDirty";
+import { isFocusPlanDirty, clearFocusPlanDirty, focusRegenInFlight } from "@/lib/focusPlanDirty";
 
 export type FocusSlot = "right_now" | "later_today" | "this_afternoon" | "tonight" | `extra_${number}`;
 
@@ -130,6 +130,11 @@ export function useFocusActionPlan() {
       return;
     }
     const today = todayISO();
+    const pending = focusRegenInFlight();
+    if (pending) {
+      setState({ data: [], loading: true, generating: true });
+      await pending;
+    }
     const dirty = isFocusPlanDirty(today);
     const hit = planCache.get(planCacheKey(user.id, today));
     // A cached/persisted plan generated in a different language than the app
@@ -171,7 +176,11 @@ export function useFocusActionPlan() {
     // Ask edge function to generate today's plan
     // Keep whatever is already on screen while a fresh plan is generated —
     // replacing it with a shorter list is what made the card jump.
-    setState((s) => ({ data: rows.length ? sortRecs(rows) : s.data, loading: false, generating: true }));
+    // After a focus-area change the old steps are out of date: show the
+    // loading state until the new plan arrives, instead of flashing old steps.
+    setState((s) => (dirty
+      ? { data: [], loading: true, generating: true }
+      : { data: rows.length ? sortRecs(rows) : s.data, loading: false, generating: true }));
     try {
       // `dirty` means a selection was just edited elsewhere — the edge
       // function's own cache check (keyed only on `force`/custom text/a
@@ -185,7 +194,7 @@ export function useFocusActionPlan() {
       clearFocusPlanDirty();
     } catch (e) {
       console.warn("[useFocusActionPlan] generate failed", e);
-      setState((s) => ({ ...s, generating: false }));
+      setState((s) => ({ ...s, data: s.data.length ? s.data : sortRecs(rows), loading: false, generating: false }));
     }
   }, [user?.id, i18n.language]);
 

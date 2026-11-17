@@ -24,3 +24,21 @@ describe('nextStepsAfterCheckIn', () => {
     expect(ids(8, ['nothing_specific'])).toEqual(['breathe', 'savour', 'ground']);
   });
 });
+
+import { isEveningHour, readNextSteps, writeNextSteps, markNextStepStarted } from '@/lib/checkInNextSteps';
+describe('after check-in persistence and evening hours', () => {
+  it('keeps steps across navigation until dismissed', () => {
+    writeNextSteps('u1', { steps: nextStepsAfterCheckIn(3, []), started: [] });
+    markNextStepStarted('u1', 'breathe');
+    expect(readNextSteps('u1')?.started).toEqual(['breathe']);
+    expect(readNextSteps('u1')?.steps.length).toBe(3);
+    writeNextSteps('u1', null);
+    expect(readNextSteps('u1')).toBeNull();
+  });
+  it('evening is 8pm to 4am', () => {
+    expect(isEveningHour(20)).toBe(true);
+    expect(isEveningHour(3)).toBe(true);
+    expect(isEveningHour(4)).toBe(false);
+    expect(isEveningHour(19)).toBe(false);
+  });
+});

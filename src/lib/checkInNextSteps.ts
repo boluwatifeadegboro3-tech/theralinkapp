@@ -39,3 +39,37 @@ export function nextStepsAfterCheckIn(mood: number, topics: string[]): NextStep[
   picks.push('ground');
   return Array.from(new Set(picks)).slice(0, 3).map((id) => STEPS[id]);
 }
+
+/* Steps offered after today's quick check-in stay on the dashboard until the
+ * person dismisses them, even after opening one and coming back. */
+const keyFor = (userId: string, day = new Date().toISOString().slice(0, 10)) =>
+  `theralink:quick-checkin-next:${userId}:${day}`;
+export const NEXT_STEPS_EVENT = 'theralink:quick-checkin-next';
+
+export interface StoredNextSteps { steps: NextStep[]; started: NextStepId[] }
+
+export function readNextSteps(userId: string): StoredNextSteps | null {
+  try {
+    const raw = sessionStorage.getItem(keyFor(userId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed?.steps) ? { steps: parsed.steps, started: parsed.started ?? [] } : null;
+  } catch { return null; }
+}
+
+export function writeNextSteps(userId: string, value: StoredNextSteps | null) {
+  try {
+    if (value) sessionStorage.setItem(keyFor(userId), JSON.stringify(value));
+    else sessionStorage.removeItem(keyFor(userId));
+    window.dispatchEvent(new CustomEvent(NEXT_STEPS_EVENT));
+  } catch { /* storage blocked */ }
+}
+
+export function markNextStepStarted(userId: string, id: NextStepId) {
+  const cur = readNextSteps(userId);
+  if (!cur || cur.started.includes(id)) return;
+  writeNextSteps(userId, { ...cur, started: [...cur.started, id] });
+}
+
+/** Evening (8pm–4am local) wind-down options. */
+export function isEveningHour(hour: number) { return hour >= 20 || hour < 4; }

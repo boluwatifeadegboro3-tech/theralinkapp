@@ -22,20 +22,21 @@ import {
 } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { markFocusPlanDirty } from '@/lib/focusPlanDirty';
+import { markFocusPlanDirty, clearFocusPlanDirty, setFocusRegenInFlight } from '@/lib/focusPlanDirty';
 import { invokeFn } from '@/lib/invokeFn';
 
 // One background regenerate shortly after the last change, so the dashboard
 // already has the fresh plan when the person gets there.
-let regenTimer: number | null = null;
+let focusRun: Promise<unknown> | null = null;
 function scheduleRegenerate(language: string, lifeIds: string[], customs: string[]) {
-  if (regenTimer) window.clearTimeout(regenTimer);
-  regenTimer = window.setTimeout(() => {
-    regenTimer = null;
-    void invokeFn('generate-focus-plan', { force: true, local_hour: new Date().getHours(), language, life_experiences: lifeIds, custom_focus_areas: customs })
-      .then(() => { try { window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready')); } catch { /* ignore */ } })
-      .catch(() => {});
-  }, 1200);
+  {
+    const run: Promise<unknown> = invokeFn('generate-focus-plan', { force: true, local_hour: new Date().getHours(), language, life_experiences: lifeIds, custom_focus_areas: customs })
+      .then(() => { if (focusRun !== run) return; clearFocusPlanDirty(); try { window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready')); } catch { /* ignore */ } })
+      .catch(() => {})
+      .finally(() => { if (focusRun === run) setFocusRegenInFlight(null); });
+    focusRun = run;
+    setFocusRegenInFlight(run);
+  }
 }
 
 export default function FocusAreas() {
@@ -128,6 +129,8 @@ export default function FocusAreas() {
     // cached pre-edit plan. See useFocusActionPlan.ts's `load()` — it reads
     // this flag and passes `force: true` through to the edge function.
     markFocusPlanDirty();
+    // Only one regenerate: the Today's Focus card does it when it next opens,
+    // so steps never appear and then swap a few seconds later.
     scheduleRegenerate(i18n.language, Array.from(next), customs);
   }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language]);
 

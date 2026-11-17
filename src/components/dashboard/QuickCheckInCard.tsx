@@ -11,7 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { duration as motionDuration, easeCalm } from '@/lib/motion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { nextStepsAfterCheckIn, type NextStep } from '@/lib/checkInNextSteps';
+import { nextStepsAfterCheckIn, readNextSteps, writeNextSteps, markNextStepStarted, type NextStep } from '@/lib/checkInNextSteps';
 
 const FOREST = 'hsl(var(--sage))';
 const INK = 'hsl(var(--ink))';
@@ -132,7 +132,19 @@ export function QuickCheckInCard() {
   // Sleep and energy are optional so the check-in itself stays under 30 seconds.
   const [showExtras, setShowExtras] = useState(false);
   // Steps offered straight after logging; only for the check-in just made here.
-  const [nextSteps, setNextSteps] = useState<NextStep[] | null>(null);
+  const [nextSteps, setNextStepsState] = useState<NextStep[] | null>(() => (user ? readNextSteps(user.id)?.steps ?? null : null));
+  const setNextSteps = (steps: NextStep[] | null) => {
+    setNextStepsState(steps);
+    if (user) writeNextSteps(user.id, steps ? { steps, started: [] } : null);
+  };
+  useEffect(() => {
+    if (user && nextSteps === null) {
+      const stored = readNextSteps(user.id);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- user resolves after first render
+      if (stored) setNextStepsState(stored.steps);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
   const cardRef = useRef<HTMLElement | null>(null);
   // The card stays open while someone reads or scrolls; it only folds when
   // they tap its own collapse button or the selected mood again.
@@ -293,8 +305,9 @@ export function QuickCheckInCard() {
       setNextSteps(nextStepsAfterCheckIn(mood, tags));
       setSaved(true);
       try { if (DRAFT_KEY) sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+      // Today's Focus steps stay fixed for the day; the check-in's own reset
+      // step is shown first on the Today's Focus card instead.
       try {
-        localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
         window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
           detail: { id: (data as any)?.id, customText: tags.filter((tag) => tag !== 'Nothing specific').join(', ') },
         }));
@@ -303,6 +316,8 @@ export function QuickCheckInCard() {
         queryClient.invalidateQueries({ queryKey: ['dashboard-data'] }),
         queryClient.invalidateQueries({ queryKey: ['journey-data'] }),
         queryClient.invalidateQueries({ queryKey: ['wellbeing-areas'] }),
+        queryClient.invalidateQueries({ queryKey: ['progress-story'] }),
+        queryClient.invalidateQueries({ queryKey: ['checkin-streak'] }),
       ]);
       toast({ title: t('quickCheckInCard.loggedToast') });
     } catch (e) {
@@ -370,7 +385,7 @@ export function QuickCheckInCard() {
               >
                 <button
                   type="button"
-                  onClick={() => navigate(step.route)}
+                  onClick={() => { if (user) markNextStepStarted(user.id, step.id); navigate(step.route); }}
                   className="group w-full flex items-center gap-3 rounded-2xl border border-card-border/70 px-4 py-3 text-left transition-colors hover:bg-muted/60"
                 >
                   <span

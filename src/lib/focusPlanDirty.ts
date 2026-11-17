@@ -27,3 +27,10 @@ export function clearFocusPlanDirty() {
     // non-blocking
   }
 }
+
+// A regenerate already running (started from the Focus Areas screen). Today's
+// Focus waits for it instead of starting a second one whose different result
+// would replace the first a few seconds later.
+let inflight: Promise<unknown> | null = null;
+export function setFocusRegenInFlight(p: Promise<unknown> | null) { inflight = p; }
+export function focusRegenInFlight() { return inflight; }
