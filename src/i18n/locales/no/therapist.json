@@ -2423,5 +2423,467 @@
       "submitting": "Sender inn…",
       "submitForReview": "Send inn til gjennomgang"
     }
+  },
+  "signup": {
+    "arrays": {
+      "specialties": [
+        "Angst",
+        "Depresjon",
+        "Traumer og PTSD",
+        "Relasjonsproblemer",
+        "Familieterapi",
+        "Sorg og tap",
+        "Avhengighet og rehabilitering",
+        "Spiseforstyrrelser",
+        "OCD",
+        "Stressmestring",
+        "Selvfølelse",
+        "Livsoverganger",
+        "LHBTQ+-tematikk",
+        "Sinnemestring",
+        "Karriereveiledning",
+        "Parterapi",
+        "Barn og unge",
+        "Utbrenthet"
+      ],
+      "languages": [
+        "Engelsk",
+        "Spansk",
+        "Fransk",
+        "Tysk",
+        "Arabisk",
+        "Hindi",
+        "Urdu",
+        "Portugisisk",
+        "Italiensk",
+        "Mandarin"
+      ],
+      "clientCountries": [
+        "Storbritannia",
+        "Irland",
+        "USA",
+        "Canada",
+        "Australia",
+        "New Zealand",
+        "Nigeria",
+        "Sør-Afrika",
+        "India",
+        "Hele verden på nett"
+      ],
+      "sessionFormats": [
+        {
+          "value": "online",
+          "label": "På nett"
+        },
+        {
+          "value": "in_person",
+          "label": "Fysisk"
+        },
+        {
+          "value": "both",
+          "label": "På nett og fysisk"
+        }
+      ],
+      "therapyTypes": [
+        {
+          "value": "individual",
+          "label": "Individuell"
+        },
+        {
+          "value": "couples",
+          "label": "Par"
+        },
+        {
+          "value": "family",
+          "label": "Familie"
+        },
+        {
+          "value": "group",
+          "label": "Gruppe"
+        }
+      ],
+      "safetyItems": [
+        "Jeg forstår at Theralink er et støtteverktøy, ikke en krisetjeneste",
+        "Jeg påtar meg klinisk ansvar for klientene jeg jobber med på denne plattformen",
+        "Jeg vil ikke bruke plattformen med høyrisikoklienter uten ytterligere fysisk oppfølging",
+        "Jeg samtykker i å ivareta klientenes konfidensialitet i tråd med mine profesjonelle forpliktelser",
+        "Jeg erkjenner at Theralink kan revidere aktivitet på plattformen av sikkerhetshensyn"
+      ],
+      "agreementItems": [
+        "Jeg bekrefter at alle kvalifikasjoner og opplysninger jeg har oppgitt er korrekte og kan verifiseres",
+        "Jeg godtar Theralinks tjenestevilkår for terapeuter",
+        "Jeg forstår at profilen min bare vil være synlig for klienter etter godkjenning",
+        "Jeg samtykker i å svare på klientmeldinger innen 48 timer"
+      ]
+    },
+    "schema": {
+      "invalidEmail": "Skriv inn en gyldig e-postadresse",
+      "passwordMin": "Passordet må være minst 8 tegn",
+      "passwordsDontMatch": "Passordene stemmer ikke",
+      "fullNameRequired": "Fullt navn er obligatorisk",
+      "professionalTitleRequired": "Profesjonell tittel er obligatorisk",
+      "invalidUrl": "Skriv inn en gyldig URL",
+      "licenseTypeRequired": "Lisenstype er obligatorisk",
+      "licenseNumberRequired": "Lisensnummer er obligatorisk",
+      "licensingBodyRequired": "Lisensorgan er obligatorisk",
+      "licenseStateRequired": "Stat/region er obligatorisk",
+      "degreeRequired": "Høyeste kvalifikasjon er obligatorisk",
+      "institutionRequired": "Utstedende institusjon er obligatorisk",
+      "graduationYearRequired": "Kvalifiseringsår er obligatorisk",
+      "enterValidYear": "Skriv inn et gyldig årstall",
+      "selectSpecialty": "Velg minst ett spesialområde",
+      "selectModality": "Velg minst én terapeutisk metode",
+      "selectTherapyType": "Velg minst én terapiform",
+      "selectLanguage": "Velg minst ett språk",
+      "selectSessionFormat": "Velg minst ett samtaleformat",
+      "addClientCountry": "Legg til minst ett land eller én region der du kan ta imot klienter",
+      "countryRequired": "Land er obligatorisk",
+      "timezoneRequired": "Tidssone er obligatorisk",
+      "bioMin": "Bio må være minst 150 tegn",
+      "bioMax": "Maks 1200 tegn",
+      "whoIWorkWithRequired": "Vennligst beskriv hvem du jobber best med",
+      "availabilitySummaryRequired": "Vennligst legg til et kort sammendrag av tilgjengeligheten din",
+      "hourlyRateRequired": "Timepris er obligatorisk",
+      "welcomeMessageRequired": "Legg til en kort velkomstmelding for profilen din (minst 10 tegn)",
+      "firstSessionExpectationsRequired": "Fortell klienter hva de kan forvente i første samtale (minst 10 tegn)",
+      "treatmentPhilosophyRequired": "Del litt om behandlingsfilosofien din (minst 10 tegn)",
+      "availabilityWindowsRequired": "Vennligst velg minst ett tidspunkt du vanligvis er tilgjengelig"
+    },
+    "wizardSteps": {
+      "account": "Konto",
+      "safety": "Sikkerhet",
+      "aboutYou": "Om deg",
+      "agreement": "Avtale",
+      "submit": "Send inn"
+    },
+    "header": {
+      "overview": "Oversikt"
+    },
+    "hero": {
+      "title": "Bli med som terapeut",
+      "subtitle": "Fullfør alle stegene for å sende inn søknaden din til vurdering"
+    },
+    "success": {
+      "title": "Søknad sendt inn! 🎉",
+      "body": "Teamet vårt vil gjennomgå kvalifikasjonene dine, vanligvis innen minutter, opptil 24 timer. Følg med på innboksen din. Vi gir deg beskjed så snart en avgjørelse er tatt.",
+      "body2": "Mens du venter, er du velkommen til å bruke Theralink slik klienter gjør. Prøv en innsjekking, utforsk verktøyene, se opplevelsen fra deres side.",
+      "viewStatus": "Se søknadsstatus",
+      "exploreWhileWait": "Utforsk Theralink mens du venter"
+    },
+    "step1": {
+      "title": "Opprett kontoen din",
+      "subtitle": "Sett opp innloggingsopplysningene dine for Theralink",
+      "emailLabel": "E-postadresse *",
+      "emailPlaceholder": "deg@example.com",
+      "passwordLabel": "Passord *",
+      "passwordPlaceholder": "Min. 8 tegn",
+      "confirmPasswordLabel": "Bekreft passord *",
+      "confirmPasswordPlaceholder": "Gjenta passordet ditt",
+      "alreadyHaveAccount": "Har du allerede en konto?",
+      "signIn": "Logg inn",
+      "next": "Neste",
+      "signUpFailedTitle": "Registrering mislyktes",
+      "signUpNoUserId": "Registreringen lyktes, men ingen bruker-ID ble returnert.",
+      "createYourAccount": "Opprett kontoen din",
+      "setUpCredentials": "Sett opp innloggingsopplysningene dine for Theralink"
+    },
+    "step2": {
+      "title": "Klinisk sikkerhet",
+      "subtitle": "Vennligst les og bekreft hver påstand før du fortsetter. Alle punkter er obligatoriske.",
+      "back": "Tilbake",
+      "next": "Neste"
+    },
+    "step3": {
+      "title": "Om deg",
+      "subStepLabels": {
+        "1": "Personlig informasjon",
+        "2": "Identitet og verifisering (portrettbilde + offentlig ID)",
+        "3": "Detaljer om profesjonell lisens",
+        "4": "Spesialområder, metoder og hvem du jobber med",
+        "5": "Offentlig profil: bio, formater, tilgjengelighet, pris",
+        "6": "Klientopplevelse (obligatorisk) + valgfrie detaljer",
+        "7": "Støttedokumenter (valgfritt)"
+      },
+      "headshotRequiredTitle": "Portrettbilde påkrevd",
+      "headshotRequiredDesc": "Vennligst last opp et profesjonelt portrettbilde for å fortsette.",
+      "govIdRequiredTitle": "Offentlig ID påkrevd",
+      "govIdRequiredDesc": "Vennligst last opp en offentlig utstedt ID for verifisering.",
+      "tooLargeTitle": "For stor",
+      "max5mb": "Maks 5 MB",
+      "max10mb": "Maks 10 MB",
+      "uploadFailedTitle": "Opplasting mislyktes",
+      "fileTooLargeTitle": "Filen er for stor",
+      "fileTooLargeDesc": "{{name}} overstiger 5 MB",
+      "invalidTypeTitle": "Ugyldig filtype",
+      "invalidTypeDesc": "{{name}} må være PDF/JPG/PNG",
+      "sub1": {
+        "fullNameLabel": "Fullt navn *",
+        "fullNamePlaceholder": "Dr. Jane Smith",
+        "emailLabel": "E-post",
+        "emailHint": "Fra kontoen din",
+        "phoneLabel": "Telefonnummer",
+        "phonePlaceholder": "+47 123 45 678",
+        "titleLabel": "Profesjonell tittel *",
+        "titlePlaceholder": "Lisensiert klinisk psykolog",
+        "websiteLabel": "Nettside / LinkedIn (valgfritt)",
+        "websitePlaceholder": "https://linkedin.com/in/dinprofil"
+      },
+      "sub2": {
+        "whyWeAsk": "Hvorfor vi spør: portrettbildet ditt bygger tillit hos klienter på den offentlige profilen din, og en offentlig ID kreves for å verifisere identiteten din før vi godkjenner praksisen din.",
+        "headshotLabel": "Profesjonelt portrettbilde *",
+        "headshotHint": "Dette må være et tydelig bilde av deg selv med synlig ansikt, uten logoer, avatarer eller gruppebilder.",
+        "uploading": "Laster opp…",
+        "replacePhoto": "Erstatt bilde",
+        "uploadHeadshot": "Last opp portrettbilde (JPG/PNG, maks 5 MB)",
+        "govIdLabel": "Offentlig utstedt ID *",
+        "govIdReplace": "ID lastet opp, klikk for å erstatte",
+        "govIdUpload": "Last opp pass / førerkort (PDF/JPG/PNG, maks 10 MB)",
+        "govIdStorageNote": "Lagres privat; kun synlig for Theralink-administratorer under gjennomgangen."
+      },
+      "sub3": {
+        "licenseTypeLabel": "Lisenstype *",
+        "licenseTypePlaceholder": "Velg lisenstype",
+        "worldwideNote": "Praktiserer du utenfor Storbritannia? Du er velkommen her. Theralink brukes av behandlere over hele verden. Skriv inn din lokale tilsynsmyndighet eller ditt registreringsorgan nedenfor.",
+        "licenseNumberLabel": "Lisensnummer *",
+        "licenseNumberPlaceholder": "MFT-12345",
+        "licensingBodyLabel": "Lisensorgan *",
+        "licensingBodyPlaceholder": "f.eks. BACP, HCPC, APA, PSI, AHPRA, din lokale tilsynsmyndighet",
+        "licenseStateLabel": "Stat / region *",
+        "licenseStatePlaceholder": "f.eks. California, Ontario, Lagos, ikke aktuelt",
+        "licenseExpiryLabel": "Lisensens utløpsdato",
+        "yearsExperienceLabel": "Antall års erfaring *",
+        "yearsLicensedLabel": "Antall år med lisens *"
+      },
+      "sub4": {
+        "degreeLabel": "Høyeste kvalifikasjon *",
+        "degreePlaceholder": "Master i klinisk psykologi",
+        "institutionLabel": "Institusjon *",
+        "institutionPlaceholder": "Navn på universitet",
+        "graduationYearLabel": "Kvalifiseringsår *",
+        "graduationYearPlaceholder": "2015",
+        "specialtiesLabel": "Spesialområder * (velg alle som passer)",
+        "addSpecialtyPlaceholder": "Legg til et egendefinert spesialområde…",
+        "add": "Legg til",
+        "modalitiesLabel": "Terapeutiske metoder *",
+        "therapyTypesLabel": "Terapiformer som tilbys *",
+        "minClientAgeLabel": "Minimum klientalder *",
+        "maxClientAgeLabel": "Maksimum klientalder *"
+      },
+      "sub5": {
+        "bioLabel": "Profesjonell bio * (150–1200 tegn)",
+        "bioPlaceholder": "Fortell potensielle klienter om tilnærmingen din, filosofien din og hva som gjør deg unik som terapeut...",
+        "countryLabel": "Land *",
+        "countryPlaceholder": "Hvilket som helst land. f.eks. Storbritannia, Irland, USA, Nigeria",
+        "timezoneLabel": "Tidssone *",
+        "timezonePlaceholder": "Europe/London",
+        "languagesLabel": "Språk *",
+        "sessionFormatsLabel": "Samtaleformater *",
+        "clientLocationsLabel": "Hvor kan klienter være basert? *",
+        "clientLocationsHint": "Velg stedene der lisensen, forsikringen og de profesjonelle reglene dine tillater deg å ta imot klienter.",
+        "clientLocationNotePlaceholder": "Valgfri merknad. f.eks. Jeg jobber på nett med klienter i Storbritannia og Irland, og internasjonalt der lokale regler tillater det.",
+        "whoIWorkWithLabel": "Hvem jobber du best med? *",
+        "whoIWorkWithPlaceholder": "Beskriv klientene, utfordringene eller sammenhengene der arbeidet ditt er sterkest.",
+        "availabilitySummaryLabel": "Sammendrag av tilgjengelighet *",
+        "availabilitySummaryPlaceholder": "f.eks. Ukedager på kveldstid på nett, tirsdag og torsdag ettermiddag fysisk.",
+        "currencyRateLabel": "Valuta og timepris *",
+        "currencyPlaceholder": "Valuta",
+        "ratePlaceholder": "150",
+        "availabilityWindowsHelper": "Trykk på tidspunktene du vanligvis er ledig for klienter. Vises på den offentlige profilen din. Du kan justere det når som helst."
+      },
+      "sub6": {
+        "intro": "Alt nedenfor er valgfritt. Feltene du fyller ut vil vises på den offentlige profilen din og hjelpe klienter med å avgjøre om du passer for dem.",
+        "professionalExtras": "Profesjonelle tillegg",
+        "introVideoLabel": "URL til introduksjonsvideo",
+        "introVideoPlaceholder": "https://youtube.com/…",
+        "certificationsLabel": "Ytterligere sertifiseringer",
+        "certificationsPlaceholder": "EMDR nivå 2, Gottman-metoden nivå 3…",
+        "membershipsLabel": "Medlemskap",
+        "membershipsPlaceholder": "Medlem av BACP, medlem av APA…",
+        "awardsLabel": "Priser",
+        "publicationsLabel": "Publikasjoner",
+        "practiceDetails": "Praksisdetaljer",
+        "slidingScaleLabel": "Prising etter glidende skala",
+        "slidingScaleNotePlaceholder": "Beskriv kort tilbudet ditt med glidende skala",
+        "insuranceLabel": "Forsikringer som godtas (kommaseparert)",
+        "insurancePlaceholder": "Aetna, BUPA, Cigna",
+        "officeAddressLabel": "Kontoradresse",
+        "cancellationPolicyLabel": "Avbestillingsregler",
+        "sessionLengthLabel": "Samtalelengde (min)",
+        "responseTimeLabel": "Gj.sn. svartid (timer)",
+        "eveningAvailabilityLabel": "Tilgjengelig på kvelder",
+        "weekendAvailabilityLabel": "Tilgjengelig i helger",
+        "freeConsultationLabel": "Gratis første konsultasjon",
+        "accessibilityNotesLabel": "Merknader om tilgjengelighet",
+        "accessibilityNotesPlaceholder": "f.eks. Rullestoltilgjengelig kontor, videosamtaler med teksting",
+        "personalInclusive": "Personlige og inkluderende detaljer",
+        "pronounsLabel": "Pronomen",
+        "pronounsPlaceholder": "hun/henne, han/ham, hen/hen",
+        "welcomeMessageLabel": "Velkomstmelding *",
+        "welcomeMessagePlaceholder": "En kort hilsen som vises øverst på profilen din",
+        "firstSessionLabel": "Hva man kan forvente i første samtale *",
+        "philosophyLabel": "Behandlingsfilosofi *",
+        "calendarPreferencesLabel": "Kalenderpreferanser",
+        "calendarPreferencesPlaceholder": "f.eks. Booking minst 24 t i forveien",
+        "culturalExpertiseLabel": "Kulturell kompetanse (kommaseparert)",
+        "culturalExpertisePlaceholder": "Sørasiatisk diaspora, MENA-kulturer",
+        "lgbtqLabel": "LHBTQ+-bekreftende",
+        "faithBasedLabel": "Trosbasert praksis"
+      },
+      "sub7": {
+        "uploading": "Laster opp…",
+        "clickToUpload": "Klikk for å laste opp (PDF, JPG, PNG. maks 5 MB)",
+        "documentsOptional": "Dokumenter er valgfrie, men kan gjøre gjennomgangen raskere."
+      },
+      "back": "Tilbake",
+      "next": "Neste",
+      "continue": "Fortsett"
+    },
+    "step4": {
+      "title": "Plattformavtale",
+      "subtitle": "Vennligst les og bekreft hvert punkt. Alle er obligatoriske for å sende inn.",
+      "viewTerms": "Se vilkårene →",
+      "back": "Tilbake",
+      "next": "Neste"
+    },
+    "step5": {
+      "title": "Gjennomgå og send inn",
+      "subtitle": "Sjekk detaljene dine nedenfor, og send deretter inn søknaden din til vurdering.",
+      "summaryTitle": "Søknadssammendrag",
+      "name": "Navn",
+      "email": "E-post",
+      "titleLabel": "Tittel",
+      "licence": "Lisens",
+      "specialties": "Spesialområder",
+      "documents": "Dokumenter",
+      "documentsUploaded": "{{count}} lastet opp",
+      "whatHappensNext": "Hva skjer nå?",
+      "next1": "Teamet vårt gjennomgår søknaden din vanligvis innen minutter, opptil 24 timer",
+      "next2": "Vi kan ta kontakt for ytterligere verifisering",
+      "next3": "Du får beskjed på e-post når en avgjørelse er tatt",
+      "back": "Tilbake",
+      "submitting": "Sender inn…",
+      "submitApplication": "Send inn søknad"
+    },
+    "submitErrors": {
+      "genericFallback": "Noe gikk galt. Vennligst prøv igjen.",
+      "duplicateKey": "Du har allerede en søknad registrert. Oppdater siden, så blir du sendt til statussiden for den.",
+      "malformedArray": "Et av listefeltene (spesialområder, metoder, språk, forsikring, kulturell kompetanse) inneholdt uventet tekst. Vennligst åpne det steget igjen og velg punktene på nytt.",
+      "submissionFailedTitle": "Innsending mislyktes"
+    }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Britisk pund",
+    "USD": "USD, {{symbol}} Amerikansk dollar",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Kanadisk dollar",
+    "AUD": "AUD, {{symbol}} Australsk dollar",
+    "CHF": "CHF, {{symbol}} Sveitsisk franc",
+    "SEK": "SEK, {{symbol}} Svensk krone",
+    "NOK": "NOK, {{symbol}} Norsk krone",
+    "DKK": "DKK, {{symbol}} Dansk krone"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Autentisering kreves",
+    "authRequiredDescription": "Vennligst logg inn for å abonnere.",
+    "planUpdatedTitle": "Plan oppdatert",
+    "planUpdatedDescription": "Abonnementet ditt har blitt endret.",
+    "checkoutErrorTitle": "Feil ved betaling",
+    "checkoutFailedDefault": "Kunne ikke opprette betaling",
+    "portalErrorTitle": "Portalfeil",
+    "portalFailedDefault": "Kunne ikke åpne portalen"
+  },
+  "common": {
+    "error": "Feil",
+    "couldNotMarkReviewed": "Kunne ikke markere som gjennomgått.",
+    "couldNotSaveWorkspace": "Kunne ikke lagre arbeidsområdet."
+  },
+  "scheduleVideoModal": {
+    "title": "Planlegg videosamtale",
+    "cancel": "Avbryt",
+    "scheduleWithPrefix": "Planlegg en videosamtale med",
+    "secureLinkNotice": "En sikker videolenke vil bli generert. Begge parter blir med fra nettleseren via Jitsi Meet. ingen app nødvendig.",
+    "dateLabel": "Dato",
+    "selectDate": "Velg dato",
+    "hourLabel": "Time",
+    "minLabel": "Min",
+    "durationLabel": "Varighet",
+    "duration30": "30 minutter",
+    "duration45": "45 minutter",
+    "duration60": "60 minutter",
+    "duration90": "90 minutter",
+    "notesLabel": "Notater (valgfritt)",
+    "notesPlaceholder": "Legg til eventuelle notater for samtalen...",
+    "scheduleSessionBtn": "Planlegg samtale",
+    "toastSelectDateTitle": "Velg en dato",
+    "toastSelectDateDescription": "Vennligst velg en dato for samtalen",
+    "toastInvalidTimeTitle": "Ugyldig tidspunkt",
+    "toastInvalidTimeDescription": "Vennligst velg en dato og et tidspunkt i fremtiden",
+    "toastScheduleFailedDescription": "Kunne ikke planlegge videosamtalen"
+  },
+  "taskManager": {
+    "title": "Oppgaver",
+    "subtitle": "Følg oppfølginger og gjøremål for praksisen din.",
+    "addPlaceholder": "Legg til en oppgave...",
+    "add": "Legg til",
+    "suggested": "Foreslått",
+    "suggestionRiskFlag": "Sjekk inn med {{name}}. risikoflagg",
+    "suggestionMoodDeclining": "Gjennomgå {{name}}. synkende humør",
+    "suggestionReply": "Svar {{name}}",
+    "completedCount": "Fullført ({{count}})",
+    "empty": "Ingen oppgaver ennå. Legg til en over eller klikk på et forslag.",
+    "removeTaskAria": "Fjern oppgave: {{text}}"
+  },
+  "clientsTab": {
+    "pendingInvitationsCount_one": "{{count}} invitasjon venter på svar",
+    "pendingInvitationsCount_other": "{{count}} invitasjoner venter på svar",
+    "emptyTitle": "Klientarbeidsområdet ditt",
+    "emptyBody": "Du kan bruke Theralink til å organisere praksisen din selv uten tilkoblede klienter. Notater, oppgaver og tilgjengelighet fungerer alle selvstendig. Inviter klienter når du er klar.",
+    "headerTitle": "Klienter",
+    "inviteButton": "Inviter en klient",
+    "needsAttentionTitle": "Trenger oppmerksomhet",
+    "needsAttentionCount_one": "{{count}} klient med et aktuelt sikkerhetssignal som bør gjennomgås",
+    "needsAttentionCount_other": "{{count}} klienter med et aktuelt sikkerhetssignal som bør gjennomgås"
+  },
+  "sessionCharges": {
+    "heading": "Samtalegebyrer",
+    "logCharge": "Registrer et gebyr",
+    "empty": "Ingen gebyrer registrert ennå.",
+    "dialogTitle": "Registrer et samtalegebyr",
+    "amountLabel": "Beløp",
+    "dateLabel": "Samtaledato",
+    "cptLabel": "CPT-kode (valgfritt)",
+    "diagnosisLabel": "Diagnosekode (valgfritt)",
+    "notesLabel": "Notater (valgfritt)",
+    "paidStatusLabel": "Betalingsstatus",
+    "statusUnpaid": "Ubetalt",
+    "statusPaid": "Betalt",
+    "statusWaived": "Frafalt",
+    "save": "Lagre gebyr",
+    "saveError": "Kunne ikke lagre gebyret.",
+    "saved": "Gebyr registrert.",
+    "markPaid": "Marker som betalt",
+    "markUnpaid": "Marker som ubetalt",
+    "fetchError": "Kunne ikke laste gebyrer. Vennligst prøv igjen.",
+    "updateError": "Kunne ikke oppdatere gebyret. Vennligst prøv igjen."
+  },
+  "clientDetailPanel": {
+    "backAria": "Tilbake",
+    "overview": "Oversikt",
+    "chat": "Chat",
+    "chatUnavailableExternal": "Chat er ikke tilgjengelig for eksterne klienter (uten Theralink)."
+  },
+  "flagConcernDialog": {
+    "eyebrow": "Klinisk bekymring",
+    "title": "Flagg en bekymring om {{name}}",
+    "description": "Beskriv hva som bekymrer deg. Dette oppretter et risikoflagg som gjennomgås sammen med systemoppdagede varsler — det varsler ikke {{name}} direkte.",
+    "noteLabel": "Hva er du bekymret for?",
+    "notePlaceholder": "f.eks. Klienten beskrev en følelse av håpløshet og trakk seg fra planer de hadde gledet seg til…",
+    "cancel": "Avbryt",
+    "submit": "Flagg en bekymring",
+    "sending": "Flagger…",
+    "successTitle": "Bekymring flagget",
+    "successDesc": "Notatet ditt om {{name}} har blitt registrert som et risikoflagg til gjennomgang.",
+    "errorTitle": "Kunne ikke flagge bekymringen",
+    "errorDesc": "Vennligst prøv igjen. Hvis dette fortsetter å skje, kontakt support."
   }
 }
