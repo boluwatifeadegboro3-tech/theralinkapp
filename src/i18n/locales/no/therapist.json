@@ -1742,5 +1742,437 @@
     "recommended": "Anbefalt",
     "upgradeToPro": "Oppgrader til Pro",
     "securePayment": "Sikker betaling via Stripe. Avslutt når som helst."
+  },
+  "homeView": {
+    "greeting": {
+      "morning": "God morgen",
+      "afternoon": "God ettermiddag",
+      "evening": "God kveld"
+    },
+    "demoBanner": "Du utforsker med noen eksempelklienter.",
+    "removeDemoClients": "Fjern demoklienter",
+    "removingDemoClients": "Fjerner…",
+    "requestWaiting_one": "{{count}} klientforespørsel venter på svaret ditt",
+    "requestWaiting_other": "{{count}} klientforespørsler venter på svaret ditt",
+    "viewRequest": "Se forespørsel",
+    "sessionsTodayCount_one": "{{count}} samtale i dag",
+    "sessionsTodayCount_other": "{{count}} samtaler i dag",
+    "activeClientCount_one": "{{count}} aktiv klient",
+    "activeClientCount_other": "{{count}} aktive klienter",
+    "stats": {
+      "activeClients": "Aktive klienter",
+      "allEngaged": "alle engasjert",
+      "sessionsToday": "Samtaler i dag",
+      "nextAt": "neste kl. {{time}}",
+      "noneScheduled": "ingen planlagt",
+      "checkInsToday": "Innsjekkinger i dag",
+      "acrossAllClients": "på tvers av alle klienter",
+      "avgClientMood": "Gj.sn. klienthumør",
+      "last7Days": "siste 7 dager",
+      "upFromLastWeek": "↑ {{delta}} fra forrige uke",
+      "downFromLastWeek": "↓ {{delta}} fra forrige uke",
+      "stableVsLastWeek": "stabilt sammenlignet med forrige uke",
+      "connectedToYou": "koblet til deg"
+    },
+    "startingNow": "Starter nå",
+    "inMinutes": "Om {{count}} min",
+    "prepFor": "Forbered for {{name}} · {{time}}",
+    "prepSafety": "Sikkerhetssjekk og krisevurdering",
+    "prepMoodDown": "Humøret har synkende trend. sjekk mestring",
+    "prepMoodUp": "Gjennomgang og forsterkning av fremgang",
+    "prepGeneral": "Generell innsjekking",
+    "openPrep": "Åpne forberedelse",
+    "todaysSessions": "Dagens samtaler",
+    "noSessionsToday": "Ingen samtaler planlagt i dag.",
+    "sessionLine_one": "{{time}} · Video · {{count}} innsjekking",
+    "sessionLine_other": "{{time}} · Video · {{count}} innsjekkinger",
+    "open": "Åpne",
+    "notes": "Notater",
+    "awaitingResponse": "Venter på svaret ditt",
+    "unreadMessages_one": "{{count}} ulest melding",
+    "unreadMessages_other": "{{count}} uleste meldinger",
+    "reply": "Svar",
+    "needsAttention": "Trenger oppmerksomhet",
+    "riskFlagActive": "Risikoflagg aktivt",
+    "moodTrendingDown": "Humøret har synkende trend",
+    "reachOut": "Ta kontakt",
+    "quickNote": "Raskt notat",
+    "addAClient": "Legg til en klient",
+    "toStartWritingObservations": " for å begynne å skrive observasjoner.",
+    "selectClientPlaceholder": "Velg en klient…",
+    "selectClientAria": "Velg en klient",
+    "searchClientsPlaceholder": "Søk i klienter…",
+    "noClientsFound": "Ingen klienter funnet.",
+    "notePlaceholder": "Noter en observasjon, et tema eller en oppfølging…",
+    "saved": "✓ Lagret",
+    "saving": "Lagrer…",
+    "saveNote": "Lagre notat",
+    "saveNoteFailedTitle": "Kunne ikke lagre notatet",
+    "pleaseTryAgain": "Vennligst prøv igjen.",
+    "openWorkspace": "Åpne arbeidsområde",
+    "openWorkspaceDesc": "Samtalenotater, agendaer, hjemmeoppgaver og kliniske verktøy på ett sted.",
+    "defaultClientName": "Klient",
+    "moodLabel": "Humør",
+    "stressLabel": "Stress"
+  },
+  "sessionSavingsCard": {
+    "footer": "Å lese dette sammendraget = <1>~{{minutes}} minutter spart</1> i starten av samtalen din.",
+    "hero": "Terapeuter sparer <1>~10–15 minutter</1> per samtale ved å lese Theralinks sammendrag før samtalen i stedet for å be klienter oppsummere."
+  },
+  "therapistDataExportCard": {
+    "downloadMyData": "Last ned mine data",
+    "description": "En lesbar PDF-eksport av profilen, kvalifikasjonene, klientene, invitasjonene, samtalenotatene, videosamtalene, tilgjengeligheten og abonnementet ditt.",
+    "preparing": "Forbereder…",
+    "downloadPdf": "Last ned PDF",
+    "exportReadyTitle": "Eksport klar",
+    "exportReadyDesc": "Dataene dine har blitt lastet ned som PDF.",
+    "exportFailedTitle": "Eksport mislyktes",
+    "exportFailedDesc": "Vennligst prøv igjen.",
+    "pdf": {
+      "title": "Theralink. Dataeksport",
+      "exported": "Eksportert {{date}}",
+      "account": "Konto: {{account}}",
+      "noRecords": "Ingen oppføringer.",
+      "sections": {
+        "profile": "Profil",
+        "application": "Terapeutsøknad",
+        "credentials": "Kvalifikasjoner",
+        "clients": "Klienter",
+        "invitations": "Klientinvitasjoner",
+        "sessionNotes": "Samtalenotater",
+        "videoSessions": "Videosamtaler",
+        "availability": "Tilgjengelige tidsluker",
+        "subscription": "Abonnement"
+      }
+    }
+  },
+  "therapistDeleteAccountCard": {
+    "notAuthenticated": "Ikke autentisert",
+    "accountDeletedTitle": "Konto slettet",
+    "accountDeletedDesc": "Terapeutkontoen din har blitt permanent slettet.",
+    "errorTitle": "Feil",
+    "somethingWentWrong": "Noe gikk galt.",
+    "deleteAccount": "Slett konto",
+    "description": "Slett terapeutkontoen, søknaden, kvalifikasjonene og klientjournalene dine permanent. Aktive klienter vil bli varslet. Sikkerhetsrelaterte logger kan bli bevart av samsvarshensyn. Dette kan ikke angres.",
+    "deleteMyAccount": "Slett kontoen min",
+    "permanentTitle": "Dette er permanent",
+    "confirmDesc": "Skriv <strong>DELETE</strong> nedenfor for å bekrefte. Kontoen din og alle tilknyttede terapeutdata vil bli fjernet umiddelbart.",
+    "confirmationLabel": "Bekreftelse",
+    "typeDeletePlaceholder": "Skriv DELETE",
+    "cancel": "Avbryt",
+    "deleting": "Sletter…",
+    "deletePermanently": "Slett permanent"
+  },
+  "therapistHelpSupportCard": {
+    "title": "Hjelp og støtte",
+    "emailSupport": "E-poststøtte",
+    "emailSupportDesc": "info@theralinkapp.me. vi svarer innen én virkedag",
+    "contactForm": "Kontaktskjema",
+    "contactFormDesc": "Send oss en melding med vedlegg.",
+    "therapistAgreement": "Terapeutavtale",
+    "therapistAgreementDesc": "Vilkårene for praksisen din på Theralink.",
+    "signOut": "Logg ut"
+  },
+  "therapistIntegrationsCard": {
+    "title": "Tilkoblede integrasjoner",
+    "googleCalendar": "Google Kalender",
+    "connectedAs": "Tilkoblet som {{email}}",
+    "syncSessions": "Synkroniser samtaler og tilgjengelighet.",
+    "disconnect": "Koble fra",
+    "connect": "Koble til",
+    "zoom": "Zoom",
+    "generateMeetingLinks": "Generer møtelenker for videosamtaler.",
+    "connected": "Tilkoblet",
+    "loadingConnectionStatus": "Laster tilkoblingsstatus…"
+  },
+  "therapistNotificationPreferencesCard": {
+    "title": "Varslingspreferanser",
+    "subtitle": "Velg hva du vil få varsler om. Varsler om krisespråk kommer alltid gjennom.",
+    "saveFailedTitle": "Kunne ikke lagre",
+    "email": "E-post",
+    "rows": {
+      "clientActivity": {
+        "label": "Klientaktivitet",
+        "desc": "Invitasjon godtatt/avslått, nye tilkoblinger."
+      },
+      "messages": {
+        "label": "Meldinger",
+        "desc": "Meldinger mellom samtaler fra aktive klienter."
+      },
+      "systemUpdates": {
+        "label": "Systemoppdateringer",
+        "desc": "Produktendringer, oppdaterte retningslinjer, vedlikeholdsvarsler."
+      }
+    },
+    "emailRows": {
+      "clientRequests": {
+        "label": "Nye klientforespørsler",
+        "desc": "Send meg e-post når noen ber om å koble til. Anbefalt."
+      },
+      "clientMessages": {
+        "label": "Nye klientmeldinger",
+        "desc": "Send meg e-post når en aktiv klient sender en melding."
+      }
+    }
+  },
+  "console": {
+    "welcomeBack": "Velkommen tilbake",
+    "defaultClientName": "Klient {{number}}",
+    "defaultClientFallback": "Klient",
+    "freePlanBanner": {
+      "title": "Du er på gratisplanen",
+      "description": "Se priser for Starter og Pro for å låse opp flere klienter og funksjoner.",
+      "cta": "Se planer →"
+    },
+    "billingBanner": {
+      "title": "Fakturering og plan",
+      "description": "Se priser, administrer abonnementet ditt og se plangrenser.",
+      "cta": "Åpne →"
+    },
+    "addClient": {
+      "limitReachedTitle": "Du har nådd klientgrensen for planen din",
+      "limitReachedDesc": "Oppgrader planen din for å invitere flere klienter.",
+      "errors": {
+        "already_pending": "Den personen har allerede en åpen invitasjon fra deg.",
+        "cannot_invite_self": "Du kan ikke invitere din egen e-postadresse.",
+        "forbidden": "Terapeutkontoen din må være verifisert før du kan invitere klienter.",
+        "email_send_failed": "Invitasjonen ble opprettet, men e-posten kunne ikke sendes. Del invitasjonslenken din i stedet."
+      },
+      "genericError": "Kunne ikke sende invitasjonen. Vennligst prøv igjen.",
+      "alreadyConnectedTitle": "Allerede i listen din",
+      "alreadyConnectedDesc": "{{name}} er allerede koblet til deg.",
+      "alreadyInvitedTitle": "Invitasjon venter allerede",
+      "alreadyInvitedDesc": "{{name}} har en åpen invitasjon fra deg. De kan godta den når som helst.",
+      "invitationSentTitle": "Invitasjon sendt",
+      "invitationSentDesc": "{{name}} vil se invitasjonen i Theralink-appen sin.",
+      "invitationSentDescWithEmail": "{{name}} vil se invitasjonen i Theralink-appen og innboksen sin.",
+      "emailSentTitle": "Invitasjonen er på vei",
+      "clientAddedTitle": "Klient lagt til",
+      "emailSentDesc": "Vi har sendt {{name}} en privat invitasjon på e-post. De blir koblet til deg når de godtar.",
+      "clientAddedDesc": "{{name}} er lagt til. Vi kunne ikke sende invitasjonen, du kan prøve igjen fra profilen deres.",
+      "failTitle": "Kunne ikke legge til klient",
+      "failDesc": "Noe gikk galt. Vennligst prøv igjen om et øyeblikk."
+    },
+    "removeClient": {
+      "notFound": "Klient ikke funnet",
+      "successTitle": "Klient fjernet",
+      "successDesc": "Klienten har blitt fjernet fra listen din.",
+      "errorTitle": "Feil",
+      "errorDesc": "Kunne ikke fjerne klienten."
+    },
+    "createAssignment": {
+      "errorTitle": "Feil",
+      "errorDesc": "Kunne ikke opprette oppgaven."
+    },
+    "sessionPrepGen": {
+      "unavailableTitle": "AI-forberedelse utilgjengelig",
+      "unavailableDesc": "Denne klienten har slått av AI-deling med terapeuten sin.",
+      "errorTitle": "Feil",
+      "errorDesc": "Kunne ikke generere samtaleforberedelse."
+    },
+    "loadErrorTitle": "Kunne ikke laste oversikten din",
+    "loadErrorDesc": "Noe gikk galt under lasting av klientene dine. Vennligst prøv igjen."
+  },
+  "welcome": {
+    "meta": {
+      "title": "Velkommen til Theralink. Terapeut",
+      "description": "Se hva Theralink hjelper deg med."
+    },
+    "eyebrow": "Velkommen til Theralink",
+    "heading": "Konsollen din er klar.",
+    "body": "Ta deg tid når du er klar. Alt er satt opp for deg.",
+    "openConsole": "Åpne konsollen min"
+  },
+  "marketplace": {
+    "therapistFallback": "Terapeut",
+    "therapistFallbackLabel": "Terapeut",
+    "acceptingClients": "Tar imot nye klienter",
+    "currentlyFull": "For øyeblikket fullt",
+    "requested": "Forespurt ✓",
+    "cancelRequest": "Avbryt forespørsel",
+    "connected": "Tilkoblet ✓",
+    "requestSession": "Be om samtale",
+    "back": "Tilbake",
+    "badge": "Finn en terapeut",
+    "heading": "Finn støtte",
+    "subtitle": "Bla gjennom kvalitetssikrede terapeuter og be om en samtale.",
+    "therapistsHeading": "Terapeuter",
+    "viewPendingRequests": "Se ventende forespørsler",
+    "viewProfile": "Se profil",
+    "loadErrorTitle": "Kunne ikke laste terapeuter",
+    "loadErrorDesc": "Noe gikk galt under lasting av terapeutkatalogen. Vennligst prøv igjen.",
+    "requestErrorTitle": "Kunne ikke sende forespørselen",
+    "requestErrorDesc": "Noe gikk galt under sending av forespørselen din. Vennligst prøv igjen.",
+    "cancelErrorTitle": "Kunne ikke avbryte forespørselen",
+    "cancelErrorDesc": "Noe gikk galt under avbrytelse av forespørselen din. Vennligst prøv igjen."
+  },
+  "pending": {
+    "signOut": "Logg ut",
+    "reviewTitle": "Søknad under vurdering",
+    "reviewDescription": "Takk for at du søkte om å bli med i Theralink som kliniker. Teamet vårt gjennomgår kvalifikasjonene dine.",
+    "received": {
+      "title": "Søknad mottatt",
+      "signedInAsPrefix": "Logget inn som"
+    },
+    "reviewTime": {
+      "title": "Typisk behandlingstid",
+      "body": "vanligvis innen minutter, opptil 24 timer. Vi sender deg en e-post når en avgjørelse er tatt."
+    },
+    "consoleUnlock": {
+      "title": "Konsollen din låses opp når du er godkjent",
+      "body": "Du blir automatisk sendt til terapeutkonsollen ved neste innlogging."
+    },
+    "exploreWhileWait": {
+      "title": "Vil du bruke appen mens du venter?",
+      "body": "Prøv Theralink slik klienter gjør. Innsjekkinger, Moments, AI-følgesvennen. Det er den raskeste måten å forstå opplevelsen klientene dine vil få.",
+      "cta": "Utforsk Theralink mens du venter"
+    },
+    "contactSupport": "Kontakt support",
+    "emailPrompt": "Eller send e-post til",
+    "rejected": {
+      "title": "Søknad ikke godkjent",
+      "description": "Vi kunne ikke godkjenne søknaden din på dette tidspunktet.",
+      "reasonLabel": "Grunn",
+      "reapply": "Søk på nytt"
+    },
+    "revoked": {
+      "title": "Terapeuttilgang fjernet",
+      "description": "Tilgangen din til terapeutkonsollen ble fjernet. Du kan fortsatt bruke Theralink som klient, eller søke på nytt nedenfor.",
+      "reapply": "Søk på nytt"
+    },
+    "error": {
+      "title": "Kunne ikke laste søknadsstatusen din",
+      "description": "Noe gikk galt under sjekk av søknaden din. Tilkoblingen din eller noe på vår side kan ha hikket.",
+      "retry": "Prøv igjen"
+    },
+    "publicListing": {
+      "title": "Ikke offentlig oppført ennå",
+      "body": "Profilen din (inkludert om du tar imot nye klienter) er lagret, men vil ikke vises i Finn en terapeut før søknaden din er godkjent."
+    }
+  },
+  "profilePage": {
+    "back": "Tilbake",
+    "therapistFallback": "Terapeut",
+    "notFound": "Terapeut ikke funnet.",
+    "backToSearch": "Tilbake til søk",
+    "responseTime": {
+      "fewHours": "Svarer vanligvis innen noen få timer",
+      "sameDay": "Svarer vanligvis samme dag",
+      "within24h": "Svarer vanligvis innen 24 timer",
+      "withinHours": "Svarer vanligvis innen {{hours}} timer"
+    },
+    "dayLabels": {
+      "mon": "man",
+      "tue": "tir",
+      "wed": "ons",
+      "thu": "tor",
+      "fri": "fre",
+      "sat": "lør",
+      "sun": "søn"
+    },
+    "winLabels": {
+      "morning": "Form.",
+      "afternoon": "Ettm.",
+      "evening": "Kveld"
+    },
+    "sessionFormat": {
+      "inPerson": "Fysisk",
+      "online": "På nett",
+      "both": "På nett og fysisk"
+    },
+    "request": {
+      "connectedWith": "Du er koblet til {{name}}",
+      "openChat": "Åpne chat",
+      "pending": "Tilkoblingsforespørsel venter",
+      "cancelling": "Avbryter…",
+      "cancelRequest": "Avbryt forespørsel",
+      "title": "Be om en tilkobling",
+      "description": "Presenter deg selv og fortell hva du håper å jobbe med.",
+      "placeholder": "Hei, jeg vil gjerne snakke om…",
+      "sending": "Sender…",
+      "requestConnection": "Be om tilkobling",
+      "notAccepting": "Tar ikke imot nye klienter akkurat nå.",
+      "joinWaitlist": "Gi meg beskjed når de åpner igjen",
+      "onWaitlist": "Du står på ventelisten. Vi gir deg beskjed",
+      "leaveWaitlist": "Forlat ventelisten",
+      "gateNotice": "Før du kan be om å koble til, ber vi alle klienter fylle ut et kort inntaksskjema slik at {{name}} forstår situasjonen din fra første melding."
+    },
+    "toasts": {
+      "requestSentTitle": "Forespørsel sendt",
+      "requestSentDesc": "Terapeuten vil gjennomgå forespørselen din. Du kan følge den under Tilkoblinger.",
+      "errorTitle": "Feil",
+      "sendFailed": "Kunne ikke sende forespørselen.",
+      "cancelledTitle": "Forespørsel avbrutt",
+      "cancelledDesc": "Du kan sende en ny forespørsel når du vil.",
+      "cancelFailed": "Kunne ikke avbryte forespørselen.",
+      "waitlistJoinedTitle": "Du står på ventelisten",
+      "waitlistJoinedDesc": "Vi sender deg en e-post i det øyeblikket de tar imot nye klienter igjen.",
+      "waitlistLeftTitle": "Fjernet fra ventelisten",
+      "alreadyConnected": "Du er allerede koblet til denne terapeuten.",
+      "alreadyPending": "Du har allerede en ventende forespørsel hos denne terapeuten."
+    },
+    "verifiedBadge": "Verifisert",
+    "yearsExperience": "{{years}}+ års erfaring",
+    "worksWithClientsIn": "Jobber med klienter i {{list}}",
+    "accepting": "Tar imot nye klienter",
+    "notCurrentlyAccepting": "Tar ikke imot for øyeblikket",
+    "aboutName": "Om {{firstName}}",
+    "shortIntroduction": "Kort introduksjon",
+    "areasICanHelpWith": "Områder jeg kan hjelpe med",
+    "whoIWorkWith": "Hvem jeg jobber med",
+    "goodFitIf": "Du kan passe godt hvis…",
+    "howIWork": "Hvordan jeg jobber",
+    "approachesIDrawOn": "Tilnærminger jeg bygger på",
+    "myStyle": "Min stil",
+    "whatToExpect": "Hva du kan forvente",
+    "experience": "Erfaring",
+    "yearsOfPractice": "{{years}}+ års praksis",
+    "verifiedByTheralink": "Verifisert av Theralink",
+    "credentialsBackground": "Kvalifikasjoner og bakgrunn",
+    "professionalMemberships": "Profesjonelle medlemskap",
+    "additionalCertifications": "Ytterligere sertifiseringer",
+    "visitWebsite": "Besøk nettsiden",
+    "visitPersonalWebsite": "Personlig nettside",
+    "visitPracticeWebsite": "Praksisens nettside",
+    "qualifications": "Kvalifikasjoner",
+    "therapyTypes": "Terapiformer",
+    "modality": "Metode",
+    "practicalInformation": "Praktisk informasjon",
+    "fee": "Honorar",
+    "perSession": "per samtale",
+    "sessionLength": "Samtalelengde",
+    "minutesValue": "{{minutes}} minutter",
+    "formats": "Formater",
+    "timeZone": "Tidssone",
+    "responseTimeLabel": "Svartid",
+    "slidingScale": "Glidende skala",
+    "availableOnRequest": "Tilgjengelig på forespørsel",
+    "languages": "Språk",
+    "insuranceAccepted": "Forsikringer som godtas",
+    "freeConsultation": "Gratis konsultasjon",
+    "eveningWeekendAvailability": "Tilgjengelig på kvelder og i helger",
+    "offered": "Tilbys",
+    "cancellationPolicyLabel": "Avbestillingsregler:",
+    "accessibilityLabel": "Tilgjengelighet:",
+    "clientLocationsAccepted": "Klientsteder som godtas",
+    "weeklyAvailability": "Ukentlig tilgjengelighet",
+    "inclusivitySpecialisms": "Inkludering og spesialområder",
+    "clientReviews": "Klientanmeldelser",
+    "introVideoTitle": "Terapeutintroduksjon",
+    "accreditationBody": "Akkrediteringsorgan",
+    "accreditationNumber": "Registreringsnummer",
+    "gettingStarted": "Komme i gang",
+    "treatmentPhilosophyLabel": "Min tilnærming til terapi",
+    "firstSessionExpectationsLabel": "Hva du kan forvente i første samtale",
+    "clientAgeRangeLabel": "Klientens aldersspenn:",
+    "clientAgeRangeValue": "{{min}}–{{max}} år",
+    "clientAgeMinOnly": "{{min}}+ år",
+    "clientAgeMaxOnly": "Opptil {{max}} år",
+    "culturalExpertise": "Kulturell kompetanse",
+    "faithBasedPractice": "Trosbasert praksis tilgjengelig",
+    "yearsLicensedLabel": "Antall år med lisens",
+    "awardsLabel": "Priser",
+    "publicationsLabel": "Publikasjoner",
+    "feeRangeLabel": "Honorarspenn"
   }
 }
