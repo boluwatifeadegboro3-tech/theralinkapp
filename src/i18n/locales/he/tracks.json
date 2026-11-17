@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "מסלולים מודרכים",
+    "backToDashboard": "לוח הבקרה"
+  },
+  "libraryPage": {
+    "pageTitle": "ספרייה · Theralink",
+    "pageDescription": "קריאות לפי דרישה ותוכניות ארוכות יותר. בלי לחץ של קורס. הקישו על מה שעוזר עכשיו.",
+    "heading": "ספרייה",
+    "backAriaLabel": "חזרה",
+    "description": "מקום לחזור אליו, לא תוכנית לימודים. שום דבר כאן לא חייב להסתיים. הקישו על מה שעוזר עכשיו.",
+    "programsTitle": "תוכניות",
+    "programsDescription": "מסעות ארוכים יותר דרך חרדה, מצב רוח ירוד, ויסות רגשי ועוד. קראו בכל סדר. אין רצף שאפשר לאבד.",
+    "footer": "מותר לכם לדלג היום.",
+    "recentlyViewed": "נצפו לאחרונה",
+    "allCategories": "הכול",
+    "bookmarkAdd": "שמירה",
+    "bookmarkRemove": "נשמר",
+    "categories": {
+      "anxiety": "חרדה",
+      "thinking": "חשיבה",
+      "acceptance": "קבלה",
+      "emotions": "רגשות",
+      "mood": "מצב רוח",
+      "burnout": "שחיקה",
+      "sleep": "שינה",
+      "self-compassion": "חמלה עצמית",
+      "relationships": "מערכות יחסים",
+      "self-esteem": "הערכה עצמית",
+      "boundaries": "גבולות",
+      "grief": "אבל",
+      "healthy-habits": "הרגלים בריאים",
+      "trauma-informed": "תמיכה מודעת טראומה",
+      "loneliness": "בדידות",
+      "life-transitions": "מעברים בחיים",
+      "work-and-money": "עבודה וכסף",
+      "identity-and-meaning": "זהות ומשמעות",
+      "parenting": "הורות"
+    }
+  },
+  "list": {
+    "recommended": "מומלץ עבורכם",
+    "allTracks": "כל המסלולים",
+    "progress": "{{percent}}% הושלמו",
+    "modules": "{{count}} יחידות",
+    "estimatedTime": "{{minutes}} דק'"
+  },
+  "module": {
+    "complete": "סיום היחידה",
+    "markComplete": "סימון כהושלם",
+    "next": "היחידה הבאה",
+    "previous": "הקודם",
+    "practice": "תרגול עכשיו",
+    "exercise": "תרגיל",
+    "content": "תוכן",
+    "bookmark": "סימנייה",
+    "bookmarked": "סומן",
+    "silentMode": "מצב שקט",
+    "lowEnergy": "אפשרות לאנרגיה נמוכה",
+    "minimumAction": "הפעולה המינימלית"
+  },
+  "premium": {
+    "locked": "תוכן פרימיום",
+    "upgrade": "שדרגו כדי לקבל גישה",
+    "unlockAll": "פתיחת כל המסלולים"
+  },
+  "completion": {
+    "congratulations": "כל הכבוד!",
+    "trackComplete": "השלמתם את המסלול הזה",
+    "nextSteps": "מה הלאה?",
+    "exploreMore": "גלו מסלולים נוספים",
+    "returnToDashboard": "חזרה ללוח הבקרה"
+  },
+  "intro": {
+    "startTrack": "התחלת המסלול",
+    "continueTrack": "המשך המסלול",
+    "about": "על המסלול",
+    "whatYouWillLearn": "מה תלמדו",
+    "duration": "משך",
+    "difficulty": "רמת קושי"
+  },
+  "feedback": {
+    "howWasIt": "איך הייתה היחידה הזו?",
+    "helpful": "מועיל",
+    "notHelpful": "לא מועיל",
+    "neutral": "ניטרלי",
+    "thankYou": "תודה על המשוב!"
+  },
+  "pacing": {
+    "adaptive": "קצב מותאם",
+    "adjustedForYou": "מותאם לפי רמת האנרגיה שלכם",
+    "capacity": "יכולת נוכחית"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "בואו נתייצב לפני שנתקדם.",
+    "slowMessage": "אנחנו לוקחים את זה לאט יותר. זה בסדר.",
+    "lowDaysCount": "גם ימים קשים נחשבים. זה מספיק להיום."
+  },
+  "trackDetailView": {
+    "backToTracks": "חזרה למסלולים",
+    "importantSafetyNoteTitle": "הערת בטיחות חשובה",
+    "crisisNoteBody": "אם אתם במשבר או חושבים על פגיעה עצמית, אנא השתמשו בדף <1>קבלו עזרה עכשיו</1> לתמיכה מיידית.",
+    "importantNoteTitle": "הערה חשובה",
+    "addictionNoteBody": "מסלול זה תומך בעזרה עצמית לצד תהליך החלמה, לא כתחליף לטיפול מקצועי. התמכרויות מסוימות דורשות פיקוח רפואי לגמילה בטוחה. אם אתם זקוקים לתמיכה מתמחה, אנא פנו לגורם מוסמך או בקרו בדף <1>קבלת עזרה</1>.",
+    "timeAnchorSuffix": "עוגן {{anchor}}"
+  },
+  "names": {
+    "managing-anxiety": "התמודדות עם חרדה",
+    "overcoming-depression": "התגברות על דיכאון",
+    "building-self-worth": "בניית ערך עצמי",
+    "healing-relationships": "ריפוי מערכות יחסים",
+    "beating-burnout": "ניצחון על שחיקה",
+    "stopping-overthinking": "עצירת חשיבת יתר"
+  },
+  "bookmarkButton": {
+    "removedToast": "הוסר מהמועדפים",
+    "addedToast": "נוסף למועדפים",
+    "errorTitle": "שגיאה",
+    "errorDescription": "משהו השתבש. נסו שוב.",
+    "saved": "נשמר",
+    "ariaRemove": "הסרה מהמועדפים",
+    "ariaAdd": "הוספה למועדפים"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "מצאו תנוחה נוחה. תנו לכתפיים לרדת.",
+      "t15": "התחילו לשים לב לנשימה שלכם. אין צורך לשנות אותה.",
+      "t30": "עם כל נשיפה, שחררו עוד קצת.",
+      "t45": "אתם עושים עבודה נהדרת. פשוט היו כאן.",
+      "t60": "עברנו חצי דרך. שימו לב איך הגוף שלכם מרגיש עכשיו.",
+      "t75": "תנו למחשבות לחלוף כמו עננים.",
+      "t90": "מחזירים את תשומת הלב לרגע הזה.",
+      "t105": "כמעט שם. נשארתם עם זה."
+    },
+    "practiceComplete": "התרגול הושלם",
+    "stayedPresent": "נשארתם נוכחים במשך {{minutes}} דקות. זה דורש כוח.",
+    "breatheIn": "שאפו...",
+    "hold": "החזיקו...",
+    "breatheOut": "נשפו...",
+    "noPressure": "בלי לחץ. אפשר לסגור בכל עת."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "בעיה בהשמעת השמע",
+    "srLessonNumber": "שיעור {{number}}: ",
+    "ttsLessonIntro": "שיעור {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " תרגיל: {{name}}. ",
+    "ttsPurposePrefix": "מטרה: {{purpose}}. ",
+    "ariaLoadingAudio": "טוען שמע",
+    "ariaPauseAudio": "השהיית השמע",
+    "ariaPlayAudio": "השמעת השמע של השיעור הזה",
+    "exerciseLabel": "תרגיל",
+    "purposeLabel": "מטרה: {{purpose}}",
+    "instructionsLabel": "הוראות"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "בוקר",
+      "midday": "צהריים",
+      "evening": "ערב",
+      "anytime": "בכל עת"
+    },
+    "audioIssueTitle": "בעיה בהשמעת השמע",
+    "lessonFallbackTitle": "שיעור {{number}}",
+    "lessonProgress": "שיעור {{current}} מתוך {{total}}",
+    "goToLesson": "מעבר לשיעור {{number}}",
+    "previous": "הקודם",
+    "next": "הבא",
+    "takeYourTime": "קחו את הזמן עם כל שיעור.",
+    "whyThisHappens": "למה זה קורה",
+    "whatToDo": "מה לעשות",
+    "suggestedTime": "זמן מוצע: {{time}}",
+    "estimatedDuration": "~5 דק'",
+    "todaysAction": "הפעולה של היום",
+    "lowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב:",
+    "buildingPattern": "בכל פעם שאתם מתרגלים את זה, אתם בונים דפוס שהמוח שלכם יכול לסמוך עליו.",
+    "enoughForNow": "זה מספיק לעכשיו.",
+    "pause": "השהיה",
+    "listen": "האזנה",
+    "ttsWhyThisHappens": "למה זה קורה.",
+    "ttsWhatToDo": "מה לעשות.",
+    "ttsLowEnergyPrefix": "אם היום מרגיש כבד, גם זה נחשב: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "האם זה עזר היום?",
+    "subtitle": "התשובה הכנה שלכם עוזרת לנו לתמוך בכם טוב יותר.",
+    "yes": "כן",
+    "somewhat": "במידה מסוימת",
+    "no": "לא",
+    "skip": "דילוג בינתיים"
+  },
+  "moduleView": {
+    "backToTrack": "חזרה אל {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · שיעור {{current}} מתוך {{total}}",
+    "practiceWithGuidance": "תרגול מודרך (2 דק')",
+    "completed": "הושלם",
+    "markAsComplete": "סימון כהושלם"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "במה המסלול הזה עוזר",
+      "midpoint": "עברתם חצי דרך. זכרו למה התחלתם",
+      "completion": "עשיתם את זה. הנה מה שעבדתם לקראתו"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "כשזה היה קשה בעבר, זה עזר"
+  },
+  "timeAnchorBadge": {
+    "morning": "עוגן בוקר",
+    "midday": "איפוס צהריים",
+    "evening": "הירגעות ערב",
+    "anytime": "בכל עת"
+  },
+  "trackCompletionScreen": {
+    "title": "השלמתם את המסלול הזה",
+    "showingUpCounts": "להגיע זה מה שנחשב. עשיתם את העבודה.",
+    "whatNext": "מה הלאה?",
+    "repeatLater": "חזרה על המסלול מאוחר יותר",
+    "repeatLaterDesc": "חזרו כשתצטרכו",
+    "startNext": "התחלה: {{trackName}}",
+    "recommendedNextStep": "הצעד הבא המומלץ",
+    "joinCircle": "הצטרפות אל {{circleName}}",
+    "circleLabel": "מעגל {{label}}",
+    "circleTime": "כל {{day}} בשעה {{time}}",
+    "spotsAvailable_one": "{{count}} מקום פנוי",
+    "spotsAvailable_other": "{{count}} מקומות פנויים",
+    "joinWaitlist": "הצטרפות לרשימת ההמתנה",
+    "joinRelatedCircle": "הצטרפות למעגל עמיתים קשור",
+    "connectWithOthers": "התחברות לאחרים (אופציונלי)",
+    "returnToDashboard": "חזרה ללוח הבקרה",
+    "days": {
+      "sunday": "יום ראשון",
+      "monday": "יום שני",
+      "tuesday": "יום שלישי",
+      "wednesday": "יום רביעי",
+      "thursday": "יום חמישי",
+      "friday": "יום שישי",
+      "saturday": "שבת"
+    }
+  },
+  "trackFinder": {
+    "heading": "ספרו לנו מה אתם עוברים עכשיו",
+    "placeholder": "לדוגמה: אני כל הזמן מתעורר/ת באימה מהעבודה",
+    "emptyText": "עדיין לא נמצאה התאמה למילים האלה. נסו לתת שם לתחושה, כמו חרדה, אבל או שחיקה.",
+    "openLabel": "פתיחת המסלול הזה"
+  },
+  "trackIntro": {
+    "helpsWith": "במה המסלול הזה עוזר",
+    "forLabel": "מיועד ל:",
+    "disclaimer": "זהו תוכן לעזרה עצמית, לא טיפול ולא טיפול רפואי. הוא אינו מאבחן או מטפל במצבים. אם אתם זקוקים לתמיכה מקצועית, אנא פנו לגורם מוסמך.",
+    "defaultOutcome": "המסלול הזה עוזר לכם להבין מה קורה ולעשות צעדים קטנים כדי להתמודד טוב יותר בחיי היומיום.",
+    "whoItsFor": {
+      "anxiety": "כל מי שחווה דאגה תכופה או מחשבות חרדתיות",
+      "depression": "כל מי שעובר מצב רוח ירוד או מרגיש מנותק",
+      "stress": "כל מי שמרגיש מוצף או מתוח עד הקצה",
+      "transition": "כל מי שמתמודד עם שינויים גדולים בחיים או עם חוסר ודאות",
+      "relationships": "כל מי שעובד על קשרים בריאים יותר עם אחרים",
+      "grief": "כל מי שמעבד אובדן או סיומים משמעותיים",
+      "selfWorth": "כל מי שעובד על מערכת היחסים עם עצמו",
+      "sleep": "כל מי שמתקשה עם מנוחה או דפוסי שינה",
+      "addiction": "כל מי שפועל להחזיר לעצמו שליטה על דפוסים ממכרים או כפייתיים",
+      "default": "כל מי שמחפש תמיכה עדינה ומעשית"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} מתוך {{total}} יחידות"
+  },
+  "trackToolsSection": {
+    "title": "כלי המסלול",
+    "availableCount": "({{count}} זמינים)",
+    "backToTools": "← חזרה לכלים",
+    "intro": "כלים ייעודיים שיתמכו בכם במסע דרך המסלול הזה.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "סולם חשיפה",
+          "description": "התמודדו עם פחדים בהדרגה, צעד אחר צעד, עם מעקב אחר ההתקדמות"
+        },
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "בחנו ומסגרו מחדש מחשבות חרדתיות בעזרת CBT"
+        },
+        "worryTime": {
+          "name": "מתזמן זמן הדאגה",
+          "description": "תחמו את הדאגה לחלון זמן קבוע כדי שלא תשתלט על היום שלכם"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "אבחון שחיקה",
+          "description": "מדדו את השחיקה שלכם ב-3 ממדים קליניים"
+        },
+        "energyAudit": {
+          "name": "בדיקת אנרגיה",
+          "description": "מפו מה מרוקן ומה מחדש את האנרגיה שלכם בכל יום"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "יומן הפעלה התנהגותית",
+          "description": "תזמנו פעילויות שמביאות הנאה ותחושת מסוגלות"
+        },
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "אתגרו מחשבות אוטומטיות שליליות בעזרת ראיות"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "עץ הדאגות",
+          "description": "החליטו אם דאגה ניתנת לפעולה או שצריך לשחרר אותה"
+        },
+        "ruminationTimer": {
+          "name": "טיימר הרהור",
+          "description": "תחמו את ההרהורים לחלון של 10 דקות, ואז הפנו את תשומת הלב"
+        },
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "שברו את הלולאה על ידי בחינת הראיות למחשבות שלכם"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "מסגרו מחדש מחשבות קטסטרופליות או לא מועילות שנובעות מלחץ"
+        },
+        "worryTime": {
+          "name": "מתזמן זמן הדאגה",
+          "description": "תחמו את מחשבות הלחץ לחלון זמן ייעודי"
+        },
+        "energyAudit": {
+          "name": "בדיקת אנרגיה",
+          "description": "זהו מה מרוקן את האנרגיה שלכם והחזירו את האיזון"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "תבניות תקשורת",
+          "description": "תסריטים מוכנים לשיחות קשות"
+        },
+        "boundaryBuilder": {
+          "name": "בונה הגבולות",
+          "description": "הגדירו, תרגלו ועקבו אחר הגבולות האישיים שלכם"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "מתרגם המבקר הפנימי",
+          "description": "תרגמו ביקורת עצמית קשה לשפה של חמלה עצמית"
+        },
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "אתגרו את האמונות שהמבקר הפנימי משתמש בהן נגדכם"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "מיומנות TIPP",
+          "description": "טכניקה פיזיולוגית מ-DBT. הפחיתו רגשות מציפים במהירות"
+        },
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "בחנו מחשבות שמניעות חוסר ויסות רגשי"
+        },
+        "ruminationTimer": {
+          "name": "טיימר הרהור",
+          "description": "תחמו מחשבות רגשיות חוזרות לחלון זמן מוגבל"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "מעקב ביטחון חברתי",
+          "description": "הציבו ועקבו אחר אתגרי חשיפה חברתית קטנים כדי לבנות ביטחון"
+        },
+        "innerCriticTranslator": {
+          "name": "מתרגם המבקר הפנימי",
+          "description": "התייחסו לקול הביקורתי שמקשה על מצבים חברתיים"
+        },
+        "communicationTemplates": {
+          "name": "תבניות תקשורת",
+          "description": "תסריטים לפתיחת שיחות ולשמירה עליהן"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "מתזמן בלוקי מיקוד",
+          "description": "בלוקים בסגנון פומודורו עם יומן הסחות דעת כדי להגן על עבודה מעמיקה"
+        },
+        "ruminationTimer": {
+          "name": "טיימר הרהור",
+          "description": "מנעו מלולאות מחשבה לשבש את הריכוז שלכם"
+        },
+        "worryTime": {
+          "name": "מתזמן זמן הדאגה",
+          "description": "החנו דאגות פולשניות בצד כדי שלא יפריעו לריכוז"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "דף עבודה למוכנות לשינוי",
+          "description": "זהו באיזה שלב של שינוי אתם נמצאים ומה אתם צריכים כדי להתקדם"
+        },
+        "worryTree": {
+          "name": "עץ הדאגות",
+          "description": "הפרידו בין אי-ודאות שאפשר לפעול לגביה לבין דברים שאינם בשליטתכם"
+        },
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "אתגרו חשיבה קטסטרופלית לגבי המשמעות של השינוי"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "טיימר גלישת דחפים",
+          "description": "טכניקה מודרכת של 15 דקות לעבור תשוקות בלי לפעול לפיהן"
+        },
+        "behavioralActivation": {
+          "name": "יומן הפעלה התנהגותית",
+          "description": "החליפו התנהגות מונעת דחפים בפעילויות חיוביות"
+        },
+        "thoughtChallenger": {
+          "name": "מאתגר המחשבות",
+          "description": "אתגרו את מחשבות ההצדקה שקודמות למעידה"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "תוכניות מובנות לעזרה עצמית עם יחידות שעוצבו על ידי מומחים.",
+    "riskFlagNotice": "הגישה למסלולים מוגבלת באופן זמני. אנא בקרו בדף קבלת העזרה.",
+    "saveProgressError": "לא ניתן היה לשמור את ההתקדמות שלכם. נסו שוב.",
+    "saveFeedbackError": "לא ניתן היה לשמור את המשוב שלכם, אבל ההתקדמות שלכם עדיין נשמרה.",
+    "premiumGate": {
+      "title": "מסלולים מודרכים הם תכונת פרימיום",
+      "description": "פתחו את כל מסלולי העזרה העצמית המודרכים עם יחידות מובנות שיעזרו לכם לבנות מיומנויות לאורך זמן.",
+      "features": [
+        "6+ מסלולי למידה מובנים",
+        "יחידות שעוצבו על ידי מומחים",
+        "מעקב התקדמות ואבני דרך",
+        "קצב מותאם אישית"
+      ]
+    }
+  }
+}
