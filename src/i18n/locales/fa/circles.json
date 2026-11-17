@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "حلقه‌های حمایت همتایان",
+    "backToDashboard": "داشبورد"
+  },
+  "list": {
+    "myCircles": "حلقه‌های من",
+    "availableCircles": "حلقه‌های موجود",
+    "noCircles": "حلقه‌ای در دسترس نیست",
+    "joinWaitlist": "پیوستن به فهرست انتظار"
+  },
+  "card": {
+    "members": "{{count}} عضو",
+    "maxSize": "حداکثر {{count}}",
+    "spotsLeft": "{{count}} جای خالی مانده",
+    "full": "تکمیل",
+    "join": "پیوستن به حلقه",
+    "leave": "ترک حلقه",
+    "joined": "عضو شدید",
+    "waitlisted": "در فهرست انتظار",
+    "nextSession": "جلسهٔ بعدی",
+    "schedule": "برنامه"
+  },
+  "session": {
+    "notes": "یادداشت‌های جلسه",
+    "keyTakeaways": "نکات کلیدی",
+    "actionItems": "اقدامات",
+    "saveNotes": "ذخیرهٔ یادداشت‌ها",
+    "noNotes": "هنوز یادداشتی وجود ندارد"
+  },
+  "agenda": {
+    "title": "دستور جلسه",
+    "objective": "هدف",
+    "steps": "مراحل گفت‌وگو",
+    "exercise": "تمرین راهنما"
+  },
+  "rules": {
+    "title": "رهنمودهای جامعه",
+    "respectful": "محترمانه و حمایتگر باشید",
+    "confidential": "گفت‌وگوها را محرمانه نگه دارید",
+    "noAdvice": "تجربه به اشتراک بگذارید، نه توصیه",
+    "safeSpace": "اینجا فضایی امن است"
+  },
+  "waitlist": {
+    "invited": "شما دعوت شده‌اید!",
+    "spotAvailable": "یک جای خالی وجود دارد",
+    "acceptInvite": "پذیرفتن دعوت",
+    "declineInvite": "رد کردن",
+    "expiresIn": "تا {{hours}} ساعت دیگر منقضی می‌شود"
+  },
+  "topics": {
+    "anxiety": "اضطراب",
+    "depression": "افسردگی",
+    "burnout": "فرسودگی",
+    "relationships": "روابط",
+    "self-worth": "ارزش خود",
+    "overthinking": "نشخوار فکری",
+    "general": "حمایت عمومی"
+  },
+  "circlesPage": {
+    "title": "حلقه‌های همتایان",
+    "subtitle": "جلسات حمایت گروهی با نظارت. بدون پیام خصوصی. مرزهای امن.",
+    "pagePurpose": "تجربه‌هایی مشابه تجربهٔ خود را در گروه‌های کوچک همتایان با نظارت کاوش کنید.",
+    "explainer": "حلقه‌ها جلسات گروهی زنده با هدایت ناظر هستند. یک ناظر آموزش‌دیده هر جلسه را شروع و هدایت می‌کند. پس از عضویت، لینک پیوستن را می‌بینید.",
+    "riskFlagNotice": "دسترسی به حلقه‌ها موقتاً محدود است. لطفاً به <link>صفحهٔ دریافت کمک</link> مراجعه کنید.",
+    "couldNotLoadCircles": "همین حالا نتوانستیم حلقه‌ها را بارگذاری کنیم. ممکن است اتصال شما یا سرور ما دچار اختلال شده باشد.",
+    "noCirclesAvailable": "در حال حاضر حلقه‌ای برای پیوستن باز نیست. به‌زودی دوباره سر بزنید.",
+    "tryAgain": "تلاش دوباره",
+    "allSessionsFull": "همهٔ جلسات تکمیل است",
+    "allCirclesFullNotice": "همهٔ حلقه‌های این موضوع در حال حاضر تکمیل هستند. به فهرست انتظار بپیوندید تا وقتی جایی باز شد یا حلقهٔ جدیدی ساخته شد باخبر شوید.",
+    "anotherCircle": "حلقه‌ای دیگر",
+    "premiumGate": {
+      "title": "حلقه‌های همتایان یک ویژگی پریمیوم هستند",
+      "description": "در جلسات گروهی امن و با نظارت، با دیگرانی که مسیری مشابه دارند ارتباط بگیرید.",
+      "features": [
+        "۱۱ گروه حمایتی موضوعی",
+        "جلسات زندهٔ هفتگی",
+        "نظارت حرفه‌ای",
+        "دستور جلسه‌های ساختاریافته"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "بارگذاری حلقه‌ها ممکن نشد",
+      "couldNotLoadDesc": "برای تازه‌سازی صفحه را پایین بکشید یا بعداً دوباره تلاش کنید.",
+      "errorTitle": "خطا",
+      "somethingWentWrong": "مشکلی پیش آمد.",
+      "onWaitlistTitle": "شما در فهرست انتظار هستید",
+      "onWaitlistDesc": "وقتی جایی باز شود یا جلسهٔ دیگری زمان‌بندی شود به شما خبر می‌دهیم.",
+      "alreadyInCircleTitle": "از قبل در یک حلقه هستید",
+      "alreadyInCircleDesc": "شما عضو {{circle}} هستید. برای پیوستن به حلقهٔ دیگر، ابتدا آن را ترک کنید.",
+      "oneCircleAtATime": "در هر زمان فقط می‌توانید در یک حلقه فعال باشید. ابتدا حلقهٔ فعلی خود را ترک کنید.",
+      "alreadyMemberTitle": "از قبل عضو هستید",
+      "alreadyMemberDesc": "شما از قبل عضو فعال این حلقه هستید.",
+      "joinedCircleTitle": "به حلقه پیوستید",
+      "joinedCircleDesc": "به حلقه خوش آمدید! برنامه را برای جلسات پیش رو بررسی کنید.",
+      "leftCircleTitle": "حلقه را ترک کردید",
+      "leftCircleDesc": "شما حلقه را ترک کردید.",
+      "welcomeToCircleTitle": "به حلقه خوش آمدید!",
+      "welcomeToCircleDesc": "اکنون عضو فعال هستید. برنامه را برای جلسات پیش رو بررسی کنید.",
+      "inviteDeclinedTitle": "دعوت رد شد",
+      "inviteDeclinedDesc": "شما از فهرست انتظار حذف شدید.",
+      "reportSubmittedTitle": "گزارش ارسال شد",
+      "reportSubmittedDesc": "از اینکه به امن نگه داشتن جامعهٔ ما کمک می‌کنید سپاسگزاریم."
+    }
+  },
+  "days": {
+    "sunday": "یکشنبه",
+    "monday": "دوشنبه",
+    "tuesday": "سه‌شنبه",
+    "wednesday": "چهارشنبه",
+    "thursday": "پنجشنبه",
+    "friday": "جمعه",
+    "saturday": "شنبه"
+  },
+  "communityRulesCard": {
+    "title": "قوانین جامعه",
+    "rules": [
+      "هیچ دستورالعملی برای آسیب به خود یا توصیف‌های صریح ممنوع است.",
+      "تشخیص یا توصیهٔ پزشکی ممنوع است.",
+      "محترم باشید: آزار، تهدید، نفرت‌پراکنی یا اجبار ممنوع است.",
+      "درخواست، هرزنامه یا جذب افراد به خارج از پلتفرم ممنوع است.",
+      "از دستور جلسه و محدودیت‌های زمانی پیروی کنید.",
+      "به حریم خصوصی احترام بگذارید. جزئیات شخصی را به اشتراک نگذارید."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "دستور جلسه: {{title}}",
+    "objective": "هدف",
+    "sessionSteps": "مراحل جلسه",
+    "guidedExercise": "تمرین راهنما"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "یک جای خالی باز شده است!",
+    "spotAvailableFor": "{{circleTitle}} یک جای خالی برای شما دارد.",
+    "defaultCircleName": "یک حلقه",
+    "acceptJoin": "پذیرفتن و پیوستن",
+    "decline": "رد کردن",
+    "expired": "منقضی شده",
+    "remainingHoursMinutes": "{{hours}} ساعت و {{minutes}} دقیقه باقی مانده",
+    "remainingMinutes": "{{minutes}} دقیقه باقی مانده"
+  },
+  "circleCard": {
+    "full": "تکمیل",
+    "spotsLeft_one": "{{count}} جای خالی مانده",
+    "spotsLeft_other": "{{count}} جای خالی مانده",
+    "moderatorLed": "با هدایت ناظر",
+    "member": "عضو",
+    "joinMeeting": "پیوستن به جلسه",
+    "leave": "ترک",
+    "reportDialogTitle": "گزارش یک مشکل",
+    "reportDialogDescription": "با گزارش هر نگرانی به ما کمک کنید جامعه را امن نگه داریم.",
+    "issueTypeLabel": "نوع مشکل",
+    "selectIssueTypePlaceholder": "نوع مشکل را انتخاب کنید",
+    "issueHarassment": "آزار و اذیت",
+    "issueInappropriateContent": "محتوای نامناسب",
+    "issueCrisisBehavior": "رفتار بحرانی / زبان آسیب به خود",
+    "issueMedicalAdvice": "توصیهٔ پزشکی ناامن یا غیرتخصصی",
+    "issueRuleViolation": "نقض قوانین یا مرزها",
+    "issueSpam": "هرزنامه",
+    "issueOther": "سایر",
+    "additionalNotesLabel": "یادداشت‌های اضافی (اختیاری)",
+    "additionalNotesPlaceholder": "هر توضیح تکمیلی را بنویسید...",
+    "submitReport": "ارسال گزارش",
+    "onWaitlist": "در فهرست انتظار",
+    "fullTryAnother": "تکمیل. جلسهٔ دیگری را امتحان کنید",
+    "joinWaitlist": "پیوستن به فهرست انتظار",
+    "join": "پیوستن"
+  },
+  "myCirclesSection": {
+    "heading": "حلقهٔ من",
+    "activeMember": "عضو فعال",
+    "scheduleTBC": "برنامه هنوز مشخص نشده",
+    "dayPlural": "{{day}}‌ها",
+    "joinSession": "پیوستن به جلسه",
+    "noLinkYet": "هنوز لینکی وجود ندارد",
+    "leave": "ترک"
+  }
+}
