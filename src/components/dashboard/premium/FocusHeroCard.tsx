@@ -7,6 +7,8 @@ import { useAuth } from '@/lib/auth';
 import { flattenItemIds } from '@/lib/lifeExperiences';
 import { useEffect, useState } from 'react';
 import { readNextSteps, markNextStepStarted, NEXT_STEPS_EVENT, type StoredNextSteps } from '@/lib/checkInNextSteps';
+import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
+import { isRestingToday, FOCUS_REST_EVENT } from '@/lib/focusRest';
 import homeValley from '@/assets/home-valley.webp';
 
 /**
@@ -29,15 +31,30 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
     window.addEventListener(NEXT_STEPS_EVENT, sync);
     return () => window.removeEventListener(NEXT_STEPS_EVENT, sync);
   }, [user?.id]);
+  const [resting, setResting] = useState(() => isRestingToday(user?.id));
+  useEffect(() => {
+    const sync = () => setResting(isRestingToday(user?.id));
+    sync();
+    window.addEventListener(FOCUS_REST_EVENT, sync);
+    return () => window.removeEventListener(FOCUS_REST_EVENT, sync);
+  }, [user?.id]);
   const reset = afterCheckIn?.steps.find((s) => !afterCheckIn.started.includes(s.id)) ?? null;
   const p = profile as unknown as { life_experiences?: unknown; custom_focus_areas?: string[] | null } | null;
   // Nothing chosen yet: Start takes the person straight to choosing focus areas.
   const hasFocusAreas = !!p && (flattenItemIds(p.life_experiences).length > 0 || (p.custom_focus_areas ?? []).filter(Boolean).length > 0);
   const next = data.find((r) => r.status === 'pending');
   const doneCount = data.filter((r) => r.status === 'completed').length;
+  // Every real step finished: a calm completion state instead of the empty prompt.
+  const allDone = !reset && data.length > 0 && !next;
 
-  const title = reset ? t(`quickCheckInCard.steps.${reset.id}.title`) : next?.title ?? t('premiumHome.focusEmptyTitle', { defaultValue: 'One small step today' });
-  const body = reset
+  const title = allDone
+    ? t('premiumHome.allDoneTitle', { defaultValue: "You're all done for today" })
+    : reset ? t(`quickCheckInCard.steps.${reset.id}.title`) : next?.title ?? t('premiumHome.focusEmptyTitle', { defaultValue: 'One small step today' });
+  const body = allDone
+    ? resting
+      ? t('premiumHome.restingBody', { defaultValue: 'Resting is part of the work. Fresh steps will be ready for you tomorrow morning.' })
+      : t('premiumHome.allDoneBody', { defaultValue: 'You completed every step for today. Consistency matters more than doing more.' })
+    : reset
     ? t('premiumHome.resetBody', { defaultValue: 'Based on your check-in. Take a minute or two for yourself right now.' })
     : next
     ? next.body
@@ -55,7 +72,7 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
       <div className="flex min-h-[220px] flex-col justify-center gap-3 p-6 md:min-h-[260px] md:p-9 text-forest-foreground">
         <p className="text-[12px] font-medium uppercase tracking-[0.16em] opacity-85">
           {t('premiumHome.focusEyebrow', { defaultValue: "Today's focus" })}
-          {data.length > 0 && <span className="ml-2 normal-case tracking-normal opacity-80">· {doneCount}/{data.length}</span>}
+          {data.length > 0 && <span className="ml-2 normal-case tracking-normal opacity-80">· {allDone ? `${t('premiumHome.allDoneTag', { defaultValue: 'All done' })} ` : ''}{doneCount}/{data.length}</span>}
         </p>
         {loading && !reset ? (
           <>
@@ -75,17 +92,25 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
             onClick={() => {
               if (reset && user) { markNextStepStarted(user.id, reset.id); navigate(reset.route); return; }
               if (!hasFocusAreas && !next) { navigate('/focus-areas?from=dashboard'); return; }
-              // Steps run one at a time, in order: Start always opens the next unfinished one.
-              if (next?.route) navigate(next.route); else onShowSteps();
+              if (allDone) { onShowSteps(); return; }
+              // Start runs every unfinished step in order; finishing one opens
+              // the next, and the last one returns here.
+              if (next?.route) {
+                const queue = data
+                  .filter((r) => r.status === 'pending' && r.route)
+                  .map((r) => ({ id: r.id, route: r.route! }));
+                startRightNowSequence(queue);
+                navigate(withRightNowMarker(next.route, next.id));
+              } else onShowSteps();
             }}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest-foreground px-6 text-[15px] font-medium text-forest transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground/70 disabled:opacity-60"
           >
-            {t('premiumHome.start', { defaultValue: 'Start' })} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {allDone ? t('premiumHome.seeCompleted', { defaultValue: 'See completed steps' }) : t('premiumHome.start', { defaultValue: 'Start' })} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
-          <button type="button" onClick={onShowSteps}
+          {!allDone && <button type="button" onClick={onShowSteps}
             className="text-[14px] underline-offset-4 opacity-90 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground/70 rounded">
             {t('premiumHome.allSteps', { defaultValue: 'See all steps' })}
-          </button>
+          </button>}
         </div>
       </div>
     </section>

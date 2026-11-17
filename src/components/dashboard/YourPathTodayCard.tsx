@@ -21,6 +21,7 @@ import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDia
 import { DashboardCardSkeleton } from '@/components/dashboard/DashboardCardSkeleton';
 import { Skeleton } from '@/components/ui/skeleton';
 import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
+import { isRestingToday, setRestingToday, FOCUS_REST_EVENT } from '@/lib/focusRest';
 import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 import { duration, easeSnap } from '@/lib/motion';
 import focusStones from '@/assets/focus-stones.webp';
@@ -525,7 +526,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // "What next" after the day's plan is cleared — feedback that drives it now
   // comes from each action's own per-action rating instead of one end-of-day
   // question.
-  const [restingUntilTomorrow, setRestingUntilTomorrow] = useState(false);
+  const [restingUntilTomorrow, setRestingState] = useState(() => isRestingToday(user?.id));
+  useEffect(() => {
+    const sync = () => setRestingState(isRestingToday(user?.id));
+    sync();
+    window.addEventListener(FOCUS_REST_EVENT, sync);
+    return () => window.removeEventListener(FOCUS_REST_EVENT, sync);
+  }, [user?.id]);
+  const setRestingUntilTomorrow = (v: boolean) => { setRestingState(v); setRestingToday(user?.id, v); };
   const needsAlternatives = Object.values(actionFeedback).some((k) => k === 'difficult');
   const alternativesHint = needsAlternatives
     ? "Some of today's steps felt difficult. Suggest different approaches for the same focus."
@@ -534,8 +542,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // A fresh plan resets the "come back tomorrow" gate so it can be shown again.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restingUntilTomorrow is independently settable elsewhere (the "come back tomorrow" gate); this resets it when a fresh plan appears, not derivable purely from allDone during render
-    if (!allDone) setRestingUntilTomorrow(false);
-  }, [allDone]);
+    if (!allDone && totalActions > 0 && restingUntilTomorrow) setRestingUntilTomorrow(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allDone, totalActions]);
 
   const handleTalkToTherapist = () => {
     if (hasTherapist && therapistClientId) {
@@ -974,6 +983,29 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       )}
 
+
+      {allDone && restingUntilTomorrow && (
+        <div
+          className="mt-3 flex items-start gap-3 rounded-xl p-3.5"
+          style={{ background: 'hsl(var(--forest) / 0.08)', border: '1px solid hsl(var(--sage) / 0.22)' }}
+        >
+          <Moon className="mt-0.5 h-4 w-4 shrink-0" style={{ color: SAGE }} aria-hidden="true" />
+          <div>
+            <p className="text-sm font-medium text-foreground">{t('todaysFocus.path.restingTitle', 'Resting until tomorrow')}</p>
+            <p className="mt-1 text-label text-foreground/80 leading-snug">
+              {t('todaysFocus.path.restingBody', 'Stepping away and letting your body settle is part of the work. See you tomorrow.')}
+            </p>
+            <button
+              type="button"
+              onClick={() => setRestingUntilTomorrow(false)}
+              className="mt-2 text-body-xs font-medium underline-offset-4 hover:underline"
+              style={{ color: SAGE }}
+            >
+              {t('todaysFocus.path.changeMind', 'Changed your mind? Shape more steps')}
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <CrisisSupportLink label={t('todaysFocus.path.needUrgentHelp')} />

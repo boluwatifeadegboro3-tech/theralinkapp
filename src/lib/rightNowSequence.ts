@@ -62,7 +62,7 @@ export function withRightNowMarker(route: string, stepId: string): string {
  * nothing to return to afterward.
  */
 export function startRightNowSequence(steps: RightNowStep[]) {
-  if (steps.length < 2) {
+  if (steps.length < 1) {
     clearRightNowSequence();
     return;
   }
@@ -85,8 +85,9 @@ export function advanceRightNowSequence(stepId: string | null): string | null {
   const remaining = sequence.steps.filter((s) => s.id !== stepId);
   if (remaining.length === sequence.steps.length) return null; // stepId wasn't in this sequence
   if (remaining.length === 0) {
+    // Last step of the run: go straight back to the dashboard.
     clearRightNowSequence();
-    return null;
+    return '/dashboard';
   }
   writeSequence(remaining, sequence.startedAt);
   const next = remaining[0];

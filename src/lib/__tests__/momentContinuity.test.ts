@@ -30,6 +30,7 @@ describe('moment continuity', () => {
     startRightNowSequence([{ id: 'first', route: '/moments/anxious' }, { id: 'second', route: '/moments/ground' }, { id: 'third', route: '/moments/numb' }]);
     expect(advanceRightNowSequence('first')).toBe('/moments/ground?from=right_now&step=second');
     expect(advanceRightNowSequence('second')).toBe('/moments/numb?from=right_now&step=third');
+    expect(advanceRightNowSequence('third')).toBe('/dashboard');
     expect(advanceRightNowSequence('third')).toBeNull();
   });
   it('expires old session writing', () => {
