@@ -4,6 +4,10 @@
  * "this morning") are hidden instead of shown at the wrong time.
  */
 const MORNING = /\b(breakfast|this morning|morning coffee|when you wake|after (you )?wak(e|ing)|first thing|before work|before school|morning commute)\b/i;
+// Steps written for the middle of the night ("awake at 4am", "lie still in the
+// dark") stop making sense once the day starts.
+const OVERNIGHT = /\b(at [1-5] ?(am|a\.m\.)|[1-5] ?am\b|middle of the night|lie (still )?in the dark|awake right now|can'?t sleep right now|back to sleep|still awake)/i;
+const EVENING = /\b(before bed|bedtime|tonight|this evening|wind[- ]down|lights out)\b/i;
 const AFTERNOON = /\b(lunch|lunchtime|this afternoon|midday|mid-day)\b/i;
 
 export type DayPart = 'morning' | 'afternoon' | 'evening';
@@ -14,7 +18,10 @@ export function dayPartFor(hour: number): DayPart {
 
 export function isPastItsTime(text: string, hour: number): boolean {
   if (hour >= 12 && MORNING.test(text)) return true;
-  if (hour >= 17 && AFTERNOON.test(text)) return true;
+  if ((hour >= 17 || hour < 6) && AFTERNOON.test(text)) return true;
+  if (hour >= 6 && OVERNIGHT.test(text)) return true;
+  // Bedtime steps finished their night once morning arrives.
+  if (hour >= 6 && hour < 12 && EVENING.test(text)) return true;
   return false;
 }
 

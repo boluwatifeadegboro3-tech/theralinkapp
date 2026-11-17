@@ -1,3 +1,4 @@
+import { fitsNow } from '@/lib/timeOfDayFit';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
@@ -42,10 +43,20 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
   const p = profile as unknown as { life_experiences?: unknown; custom_focus_areas?: string[] | null } | null;
   // Nothing chosen yet: Start takes the person straight to choosing focus areas.
   const hasFocusAreas = !!p && (flattenItemIds(p.life_experiences).length > 0 || (p.custom_focus_areas ?? []).filter(Boolean).length > 0);
-  const next = data.find((r) => r.status === 'pending');
+  // Watch the clock: re-check every minute so a step whose time has passed
+  // (an overnight step at breakfast, a lunch step at dinner) drops away.
+  const [hour, setHour] = useState(() => new Date().getHours());
+  useEffect(() => {
+    const id = window.setInterval(() => setHour(new Date().getHours()), 60_000);
+    const onVis = () => setHour(new Date().getHours());
+    document.addEventListener('visibilitychange', onVis);
+    return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', onVis); };
+  }, []);
+  const timely = fitsNow(data, hour);
+  const next = timely.find((r) => r.status === 'pending');
   const doneCount = data.filter((r) => r.status === 'completed').length;
   // Every real step finished: a calm completion state instead of the empty prompt.
-  const allDone = !reset && data.length > 0 && !next;
+  const allDone = !reset && data.length > 0 && !data.some((r) => r.status === 'pending');
 
   const title = allDone
     ? t('premiumHome.allDoneTitle', { defaultValue: "You're all done for today" })
@@ -96,7 +107,7 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
               // Start runs every unfinished step in order; finishing one opens
               // the next, and the last one returns here.
               if (next?.route) {
-                const queue = data
+                const queue = timely
                   .filter((r) => r.status === 'pending' && r.route)
                   .map((r) => ({ id: r.id, route: r.route! }));
                 startRightNowSequence(queue);

@@ -14,4 +14,12 @@ describe('time-of-day fit', () => {
   it('keeps completed steps visible', () => {
     expect(fitsNow([{ title: 'breakfast', status: 'completed' }], 15)).toHaveLength(1);
   });
+  it('hides a 4am step once morning starts', () => {
+    expect(isPastItsTime('If you are awake right now at 4am, lie still in the dark', 7)).toBe(true);
+    expect(isPastItsTime('If you are awake right now at 4am, lie still in the dark', 4)).toBe(false);
+  });
+  it('hides a before-bed step in the morning', () => {
+    expect(isPastItsTime('Dim the lights before bed', 9)).toBe(true);
+    expect(isPastItsTime('Dim the lights before bed', 15)).toBe(false);
+  });
 });
