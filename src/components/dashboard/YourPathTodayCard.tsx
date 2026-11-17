@@ -1,6 +1,6 @@
 import type React from "react";
 import { BrandLoader } from '@/components/BrandLoader';
-import { fitsNow, orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
+import { orderForNow, slotsForHour } from '@/lib/timeOfDayFit';
 import { invokeFn } from "@/lib/invokeFn";
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -443,7 +443,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // Steps are grouped by the focus area they belong to, so the expanded list
   // reads as "this area → its steps" rather than one undifferentiated pile.
   const allActions = useMemo(() => {
-    const timely = orderForNow(fitsNow(recs));
+    const timely = orderForNow(recs);
     const nowSlots = slotsForHour(new Date().getHours());
     const nowFirst = (r: FocusRecommendation) => (nowSlots.includes(r.slot) ? 0 : 1);
     const order = new Map<string, number>();

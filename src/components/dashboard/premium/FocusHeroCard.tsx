@@ -54,7 +54,9 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
   }, []);
   // The step for this part of the day leads; the card moves on as the clock does.
   const timely = orderForNow(fitsNow(data, hour), hour);
-  const next = timely.find((r) => r.status === 'pending');
+  // Prefer a step that fits the current time; otherwise offer the next one still
+  // waiting so finishing a step always leads to another until the day is done.
+  const next = timely.find((r) => r.status === 'pending') ?? orderForNow(data, hour).find((r) => r.status === 'pending');
   const doneCount = data.filter((r) => r.status === 'completed').length;
   // Every real step finished: a calm completion state instead of the empty prompt.
   const allDone = !reset && data.length > 0 && !data.some((r) => r.status === 'pending');
@@ -109,7 +111,7 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
               // Start runs every unfinished step in order; finishing one opens
               // the next, and the last one returns here.
               if (next?.route) {
-                const queue = timely
+                const queue = orderForNow(data, hour)
                   .filter((r) => r.status === 'pending' && r.route)
                   .map((r) => ({ id: r.id, route: r.route! }));
                 startRightNowSequence(queue);
