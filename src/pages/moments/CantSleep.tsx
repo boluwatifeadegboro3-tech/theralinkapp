@@ -24,7 +24,11 @@ const BREATH_PHASES = [
 
 /** 01 · I can't sleep — midnight navy, faint stars, slow tools only. */
 export default function CantSleep() {
-  usePageMeta({ title: "Can't sleep. Theralink", description: '' });
+  usePageMeta({
+    title: "Can't sleep",
+    description:
+      'Ease toward sleep without forcing it: a slow breathing rhythm, a brain dump to put your thoughts down, and a head-to-toe body scan.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const { user } = useAuth();

@@ -14,7 +14,11 @@ import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { saveActiveActivity, resumeStepFor, clearActiveActivity } from '@/lib/activeActivity';
 
 export default function Ground() {
-  usePageMeta({ title: 'Come back to your body. Theralink', description: '' });
+  usePageMeta({
+    title: 'Come back to your body',
+    description:
+      'The 5-4-3-2-1 grounding exercise: name what you can see, touch, hear, smell and taste to bring yourself back to the present.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const { user } = useAuth();

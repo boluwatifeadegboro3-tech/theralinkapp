@@ -17,7 +17,11 @@ const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 04 · I'm overthinking — deep amber, expanding rings, externalise then interrupt. */
 export default function Overthinking() {
-  usePageMeta({ title: 'Overthinking. Theralink', description: '' });
+  usePageMeta({
+    title: 'Overthinking',
+    description:
+      'Get looping thoughts out of your head and onto the page, then break the cycle with a quick physical pattern interrupt.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const { user } = useAuth();

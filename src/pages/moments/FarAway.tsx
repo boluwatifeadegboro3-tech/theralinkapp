@@ -12,7 +12,11 @@ import { Progress } from '@/components/ui/progress';
 const STEPS = ['anchor0', 'anchor1', 'anchor2'];
 
 export default function FarAway() {
-  usePageMeta({ title: 'Find your way back, slowly. Theralink', description: '' });
+  usePageMeta({
+    title: 'Find your way back, slowly',
+    description:
+      'Three small anchors back into the room when you feel far away: name where you are, notice what is still true, and write it down.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const [where, setWhere] = useMomentState('where', '');

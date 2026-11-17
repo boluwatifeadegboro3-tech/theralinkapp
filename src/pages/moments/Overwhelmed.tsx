@@ -23,7 +23,11 @@ const BREATH_SECONDS = 40;
 
 export default function Overwhelmed() {
   const { t, i18n } = useTranslation('moments');
-  usePageMeta({ title: t('overwhelmed.pageMeta.title'), description: '' });
+  usePageMeta({
+    title: t('overwhelmed.pageMeta.title').replace(/\.\s*Theralink$/, ''),
+    description:
+      'Slow your breath, write down everything that is piling up, and let Theralink help you pick one small thing to start with.',
+  });
   const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();

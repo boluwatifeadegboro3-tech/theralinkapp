@@ -18,7 +18,11 @@ const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 03 · I'm feeling anxious — steel blue, three-step guided inquiry, one step at a time. */
 export default function Anxious() {
-  usePageMeta({ title: 'Feeling anxious. Theralink', description: '' });
+  usePageMeta({
+    title: 'Feeling anxious',
+    description:
+      'A step-by-step Moment for anxiety: name the worry, check whether it is happening now or might happen later, then slow your breathing.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const { user } = useAuth();

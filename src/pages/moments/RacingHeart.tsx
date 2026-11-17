@@ -5,7 +5,11 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 /** My heart is racing — slow the body down with long out-breaths. */
 export default function RacingHeart() {
-  usePageMeta({ title: 'Heart racing. Theralink', description: '' });
+  usePageMeta({
+    title: 'Heart racing',
+    description:
+      'Four short steps, about two minutes, to slow a racing heart with longer out-breaths, plus clear signs of when to call emergency services.',
+  });
   const { t } = useTranslation('moments');
   return (
     <GuidedStepsMoment

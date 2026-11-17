@@ -5,7 +5,11 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 /** I can't sit still — give restless energy somewhere to go, then one next step. */
 export default function Restless() {
-  usePageMeta({ title: "Can't sit still. Theralink", description: '' });
+  usePageMeta({
+    title: "Can't sit still",
+    description:
+      'Give restless energy somewhere to go: shake out your arms, press into a wall, walk slowly on purpose, then choose one small next step.',
+  });
   const { t } = useTranslation('moments');
   return (
     <GuidedStepsMoment

@@ -17,7 +17,11 @@ const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 07 · My body feels panicky — deep teal, pulse rings, body before cognition. */
 export default function Panicky() {
-  usePageMeta({ title: 'Body feels panicky. Theralink', description: '' });
+  usePageMeta({
+    title: 'Body feels panicky',
+    description:
+      'Physical first steps for panic: cold water on your face or wrists, feet pressed into the floor, and breathing out longer than you breathe in.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const [stage, setStage] = useMomentState('stage', () => resumeStepFor('panicky'));

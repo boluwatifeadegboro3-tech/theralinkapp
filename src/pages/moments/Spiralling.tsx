@@ -18,7 +18,11 @@ const PHASES = [
 const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
 
 export default function Spiralling() {
-  usePageMeta({ title: 'A moment to slow down. Theralink', description: '' });
+  usePageMeta({
+    title: 'A moment to slow down',
+    description:
+      'A guided 4-7-8 breathing reset to slow racing thoughts, followed by quick next steps such as cold water or grounding.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const [searchParams] = useSearchParams();

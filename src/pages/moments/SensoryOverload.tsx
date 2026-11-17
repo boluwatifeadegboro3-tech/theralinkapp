@@ -5,7 +5,11 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 /** Too much noise or light — lower the input first, then settle the body. */
 export default function SensoryOverload() {
-  usePageMeta({ title: 'Too much noise or light. Theralink', description: '' });
+  usePageMeta({
+    title: 'Too much noise or light',
+    description:
+      'For when everything is too loud or too bright: lower the sound and light, find a quieter spot, rest your eyes and let your body settle.',
+  });
   const { t } = useTranslation('moments');
   return (
     <GuidedStepsMoment

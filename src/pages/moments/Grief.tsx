@@ -21,7 +21,11 @@ import { usePageMeta } from '@/hooks/usePageMeta';
  * nothing" design is unchanged for anyone who doesn't want it.
  */
 export default function Grief() {
-  usePageMeta({ title: 'Grief comes in waves. Theralink', description: '' });
+  usePageMeta({
+    title: 'Grief comes in waves',
+    description:
+      'Space to sit with grief at your own pace: hold a memory, write a private unsent letter, or take 90 seconds of slow breath.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const [searchParams] = useSearchParams();

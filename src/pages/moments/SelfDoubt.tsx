@@ -5,7 +5,11 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 /** I'm doubting myself — write the doubt, check it, answer it kindly. */
 export default function SelfDoubt() {
-  usePageMeta({ title: 'Doubting myself. Theralink', description: '' });
+  usePageMeta({
+    title: 'Doubting myself',
+    description:
+      'Work through self-doubt: write the thought down, check whether it is a fact or a feeling, then answer it the way you would answer a friend.',
+  });
   const { t } = useTranslation('moments');
   return (
     <GuidedStepsMoment

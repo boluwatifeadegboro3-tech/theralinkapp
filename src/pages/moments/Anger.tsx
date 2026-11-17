@@ -14,7 +14,11 @@ import { Progress } from '@/components/ui/progress';
 const STEPS = ['move', 'write', 'underneath'];
 
 export default function Anger() {
-  usePageMeta({ title: 'Anger is information. Theralink', description: '' });
+  usePageMeta({
+    title: 'Anger is information',
+    description:
+      'A safe outlet for anger: 90 seconds of movement and breath, private writing that never leaves your device, and a look at what sits underneath.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const { user } = useAuth();

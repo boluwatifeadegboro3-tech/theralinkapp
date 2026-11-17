@@ -18,7 +18,11 @@ const SOFT = 'rgba(47,43,38,0.6)';
 
 /** 02 · I feel numb — muted warm grey. Staying with it, not breaking through it. */
 export default function Numb() {
-  usePageMeta({ title: 'Feeling numb. Theralink', description: '' });
+  usePageMeta({
+    title: 'Feeling numb',
+    description:
+      'A gentle Moment for feeling numb: notice one thing you can see and one thing you can touch, and stay with what is here without forcing more.',
+  });
   const { t } = useTranslation('moments');
   useMomentNavigate();
   const { user } = useAuth();

@@ -20,7 +20,11 @@ const SOFT = 'hsl(var(--forest) / 0.62)';
 
 /** 05 · I'm feeling low — deep indigo, witnessing before action. */
 export default function Low() {
-  usePageMeta({ title: 'Feeling low. Theralink', description: '' });
+  usePageMeta({
+    title: 'Feeling low',
+    description:
+      'A quiet Moment for low days: name the weight in one word, choose one small act of care, and write what would help right now.',
+  });
   const { t } = useTranslation('moments');
   useMomentNavigate();
   const [searchParams] = useSearchParams();

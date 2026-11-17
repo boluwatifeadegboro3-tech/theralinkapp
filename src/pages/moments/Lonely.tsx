@@ -17,7 +17,11 @@ const SOFT = 'rgba(58,44,29,0.62)';
 
 /** 06 · I'm lonely — warm cream-amber. The unsent letter is the primary tool. */
 export default function Lonely() {
-  usePageMeta({ title: 'Feeling lonely. Theralink', description: '' });
+  usePageMeta({
+    title: 'Feeling lonely',
+    description:
+      'A Moment for loneliness: write an unsent letter to the person you miss, then make one small connection in real life.',
+  });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
   const [letter, setLetter] = useMomentState('letter', '');
