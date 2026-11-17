@@ -822,5 +822,357 @@
       "forAfternoon": "For denne ettermiddagen",
       "forEvening": "For denne kvelden"
     }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "rolig",
+      "heavy": "tung",
+      "anxious": "engstelig",
+      "flat": "flat",
+      "okay": "ok",
+      "tired": "sliten",
+      "lighter": "lettere",
+      "raw": "sår",
+      "restless": "rastløs",
+      "grateful": "takknemlig",
+      "tense": "anspent",
+      "onEdge": "på vakt",
+      "wired": "oppspilt",
+      "low": "nedfor",
+      "numb": "nummen",
+      "angry": "sint",
+      "frustrated": "frustrert",
+      "irritable": "irritabel",
+      "exhausted": "utmattet",
+      "drained": "tappet",
+      "content": "tilfreds",
+      "hopeful": "håpefull",
+      "mixed": "blandet",
+      "unsure": "usikker"
+    },
+    "optionLabels": {
+      "somethingHappened": "Noe som skjedde",
+      "somethingWorried": "Noe jeg er bekymret for",
+      "workOrStudy": "Jobb eller studier",
+      "relationships": "Relasjoner",
+      "myThoughts": "Tankene mine",
+      "notSureContext": "Jeg er ikke sikker",
+      "restOrSleep": "Hvile eller søvn",
+      "peopleAroundMe": "Folk rundt meg",
+      "somethingIDid": "Noe jeg gjorde",
+      "movementOutside": "Bevegelse eller å være ute",
+      "workWentWell": "Jobben gikk bra",
+      "justToday": "Bare i dag",
+      "aFewDays": "Noen dager",
+      "coupleWeeks": "Et par uker",
+      "longerThanThat": "Lenger enn det",
+      "notManageable": "Ikke håndterbart",
+      "hardToManage": "Vanskelig å håndtere",
+      "manageable": "Håndterbart",
+      "fineRightNow": "Greit akkurat nå",
+      "calmMeDown": "Noe som roer meg ned",
+      "thinkThrough": "Hjelp til å tenke gjennom det",
+      "smallStep": "Et lite steg jeg kan ta",
+      "feelLessAlone": "Å føle meg mindre alene",
+      "restNothing": "Hvile, ingenting krevende",
+      "dontKnowYet": "Jeg vet ikke ennå",
+      "everydayTasks": "Hverdagsoppgaver",
+      "lookingAfterYourself": "Å ta vare på deg selv",
+      "beingAroundPeople": "Å være sammen med folk",
+      "thingsYouEnjoy": "Ting du liker",
+      "pushedThrough": "Presset meg gjennom det",
+      "tookStepBack": "Tok et steg tilbake",
+      "talkedToSomeone": "Snakket med noen",
+      "movedBody": "Beveget kroppen / gikk ut",
+      "triedRelax": "Prøvde å slappe av eller hvile",
+      "avoidedForNow": "Unngikk det foreløpig",
+      "usedSubstance": "Brukte alkohol eller noe annet for å takle det",
+      "notSureYet": "Ikke sikker ennå",
+      "noneOfTheseRight": "Ingen av disse føles riktige",
+      "helpful": "Nyttig",
+      "aLittleHelpful": "Litt nyttig",
+      "noDifferent": "Ingen forskjell",
+      "difficult": "Vanskelig",
+      "notSureFeeling": "Ikke sikker"
+    },
+    "openingQuestions": {
+      "griefMorning": "Hvordan møter du dagen i dag, med alt du bærer på?",
+      "griefAfternoon": "Hva har fulgt deg gjennom dagen så langt?",
+      "griefLateNight": "Hva sitter i deg i kveld?",
+      "griefDefault": "Hva har du båret på i dag?",
+      "burnoutMorning": "Hvordan møter du dagen i dag?",
+      "burnoutEveningLateNight": "Hvor tung føltes dagen i dag?",
+      "burnoutDefault": "Hvor mye av dagen føles allerede som mye?",
+      "anxietyLateNight": "Hvilken tanke kommer stadig tilbake i kveld?",
+      "anxietyMorning": "Hva går du inn i dagen med?",
+      "anxietyDefault": "Hva trekker i deg akkurat nå?",
+      "relationshipAfternoonEvening": "Hvordan har du hatt det sammen med andre i dag?",
+      "relationshipDefault": "Hva tenker du på når det gjelder menneskene i livet ditt?",
+      "workMorning": "Hvordan går du inn i arbeidsdagen i dag?",
+      "workDefault": "Hvordan satt jobben i deg i dag?",
+      "noneMorning": "Hvordan møter du dagen i dag?",
+      "noneLateNight": "Hva tenker du på i kveld?",
+      "noneEvening": "Hvordan opplevde du dagen i dag?",
+      "noneDefault": "Hva tenker du på akkurat nå?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Fullfør denne: tanken som stadig går i ring er…",
+      "tiredTone": "Fullfør denne: det kroppen min ber om er…",
+      "angryTone": "Fullfør denne: det som føles urettferdig er…",
+      "lowTone": "Fullfør denne: det som føles tyngst er…",
+      "heavyOrRaw": "Fullfør denne: det jeg tenker mest på akkurat nå er…",
+      "lighterOrGrateful": "Fullfør denne: det som har føltes annerledes i dag er…",
+      "anxiousOrRestless": "Fullfør denne: det jeg er mest bekymret for er…",
+      "default": "Fullfør denne: i dag føler jeg…"
+    },
+    "fallbackReflection": {
+      "heavy": "Du kom med tyngde i dag. Å sette ord på det er allerede en liten omsorgshandling. La denne kvelden være litt mykere.",
+      "lighter": "Noe endret seg i dag. Det er verdt å legge merke til. Prøv å bli i lettheten et øyeblikk til.",
+      "small": "Takk for at du stilte opp for dette. Selv en liten innsjekking teller. Dagen din er blitt sett."
+    },
+    "toasts": {
+      "saveFailedTitle": "Kunne ikke lagre",
+      "saveFailedDesc": "Vennligst prøv igjen.",
+      "continueFailedTitle": "Kunne ikke fortsette",
+      "continueFailedDesc": "Svarene dine er fortsatt her. Vennligst prøv igjen.",
+      "savedToHistory": "Lagret i historikken din"
+    },
+    "vitals": {
+      "heading": "Hvordan har du det i dag?",
+      "overallLabel": "Alt i alt, hvordan har du det i dag?",
+      "overallOptions": [
+        "Sliter virkelig",
+        "Sliter",
+        "Ok",
+        "Ganske bra",
+        "Bra"
+      ],
+      "energyLabel": "Energi akkurat nå",
+      "energyOptions": [
+        "Svært lav",
+        "Lav",
+        "Middels",
+        "Høy",
+        "Svært høy"
+      ],
+      "stressLabel": "Hvor stresset føler du deg?",
+      "stressOptions": [
+        "Ikke i det hele tatt",
+        "Litt",
+        "Moderat",
+        "Høyt",
+        "Svært høyt"
+      ],
+      "sleepLabel": "Hvordan sov du?",
+      "sleepOptions": [
+        "Svært dårlig",
+        "Dårlig",
+        "Ok",
+        "Godt",
+        "Svært godt"
+      ],
+      "needOverall": "Velg hvordan du har det for å fortsette.",
+      "eyebrow": "Daglig innsjekking",
+      "honest": "Vær ærlig med deg selv. Det finnes ikke noe riktig eller galt svar."
+    },
+    "skipLink": "Hopp over denne",
+    "notFound": {
+      "heading": "Denne innsjekkingen ble ikke funnet",
+      "body": "Lenken kan være utdatert, eller den tilhører en annen innsjekking. Ingenting gikk tapt. Du kan starte en ny.",
+      "startNew": "Start en ny innsjekking"
+    },
+    "patternNote": "Du har nevnt lav energi og dårlig søvn flere ganger i det siste. Verdt å følge med på hvordan de henger sammen for deg.",
+    "recurringMoodNote": "Du har nevnt at du føler deg {{words}} flere ganger i det siste.",
+    "result": {
+      "whatWeHeard": "Det vi hørte",
+      "oneMoment": "et øyeblikk…",
+      "durationMin": "{{minutes}} min",
+      "whatWeNoticed": "Dette la vi merke til",
+      "patternWorthNaming": "Et mønster verdt å nevne",
+      "validatedTitle": "En validert velværesjekk",
+      "validatedBody": "Det har gått et par uker. Vil du ta WHO-5, et kort, validert mål på velvære? Det er separat fra dagens innsjekking.",
+      "takeWho5": "Ta WHO-5 (5 spørsmål)",
+      "doingOkay": "Du har det greit i dag. Fortsett å sjekke inn.",
+      "shapingNextSteps": "Former de neste stegene dine…",
+      "findingDifferent": "Finner noe annet…",
+      "whatMightHelpNext": "Hva som kan hjelpe videre",
+      "done": "Ferdig",
+      "doItAgain": "Gjør det igjen",
+      "doneForTodayEyebrow": "Ferdig for i dag.",
+      "howDidThatFeel": "Hvordan føltes det?",
+      "notShiftingHeading": "Ting ser ikke ut til å endre seg",
+      "notShiftingBody": "Du har prøvd noen ting og føler deg fortsatt likt eller verre. Du fortjener støtte som kan nå deg raskt. Vennligst vurder å kontakte en krisetelefon eller noen du stoler på.",
+      "seeSupportOptions": "Se støttealternativer",
+      "talkToTheraAboutThis": "Snakk med Thera om dette",
+      "viewMyWellbeing": "Dette er utgangspunktet ditt → Se velværet mitt",
+      "doneForTodayButton": "Ferdig for i dag",
+      "exitWithoutActionButton": "Hopp over for nå",
+      "whatIHeard": "Det jeg hørte",
+      "chosenForWhatYouShared": "Valgt ut fra det du delte",
+      "forConcern": "For {{concern}}",
+      "whyThisFits": "Hvorfor dette passer: det støtter delen om {{concern}}.",
+      "talkWithTherapist": "Snakk med en terapeut",
+      "when": {
+        "rightNow": "Akkurat nå",
+        "today": "I dag",
+        "tonight": "I kveld",
+        "whenReady": "Når du er klar"
+      },
+      "differentThemeFallback": "Noen forskjellige ting å prøve",
+      "whatNext": "Hva vil du gjøre nå?",
+      "continueWithFocus": "Fortsett med fokuset mitt",
+      "getOtherRecommendation": "Få en annen anbefaling",
+      "comeBackTomorrow": "Kom tilbake i morgen"
+    },
+    "noticedLabels": {
+      "overall": "Alt i alt",
+      "feelings": "Følelser",
+      "stress": "Stress",
+      "energy": "Energi",
+      "sleep": "Søvn",
+      "manageability": "Håndterbarhet",
+      "goingOnFor": "Har pågått i",
+      "onYourMind": "På hjertet",
+      "whatMightHelp": "Hva som kan hjelpe",
+      "energyLow": "Lav",
+      "energyMedium": "Middels",
+      "energyHigh": "Høy",
+      "sleepPoor": "Dårlig",
+      "sleepOkay": "Ok",
+      "sleepWell": "Godt"
+    },
+    "wellbeingScale": [
+      "Sliter virkelig",
+      "Sliter",
+      "Ok",
+      "Ganske bra",
+      "Bra"
+    ],
+    "stressScale": [
+      "Ikke i det hele tatt",
+      "Litt",
+      "Moderat",
+      "Høyt",
+      "Svært høyt"
+    ],
+    "header": {
+      "closeCheckIn": "Lukk innsjekkingen",
+      "previousStep": "Forrige steg"
+    },
+    "voice": {
+      "micUnsupported": "Opptak er ikke tilgjengelig i denne nettleseren.",
+      "emptyRecording": "Jeg kunne ikke høre noe. Prøv én gang til.",
+      "tooShort": "Det var for kort til å transkribere. Trykk, snakk, og trykk igjen.",
+      "transcriptionFailed": "Jeg kunne ikke transkribere det. Du kan prøve igjen eller skrive det.",
+      "permissionDenied": "Mikrofontilgang ble blokkert. Tillat mikrofonen eller skriv i stedet.",
+      "startRecording": "Start opptak",
+      "stopRecording": "Stopp opptak",
+      "transcribing": "transkriberer…",
+      "recordingCaption": "tar opp… trykk på firkanten når du er ferdig"
+    },
+    "continueButton": "Fortsett",
+    "gate": {
+      "eyebrow": "Før vi begynner",
+      "heading": "Hva vil du at Thera skal forstå om deg akkurat nå?",
+      "subtitle": "Velg områdene du jobber med, eller start med det du har på hjertet i dag.",
+      "chooseFocusAreas": "Velg fokusområder",
+      "writeWhatsOnMind": "Skriv det jeg har på hjertet"
+    },
+    "closing": {
+      "eyebrow": "Jeg hører deg",
+      "defaultSummary": "Takk for at du ble værende med det. Jeg har fått med meg det du delte, og jeg tar vare på alt.",
+      "feltMostlyAbout": "Dette føltes mest som det handlet om",
+      "notSureWhichArea": "Ikke sikker på hvilket område dette hører til.",
+      "change": "Endre",
+      "chooseOne": "Velg ett",
+      "noneOfThese": "Ingen av disse",
+      "twoQuickOnesLeft": "To raske igjen, så foreslår jeg hva som kan hjelpe akkurat nå."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Et øyeblikk for deg",
+        "settleBody": "Ro ned kroppen først",
+        "stepOutOfLoop": "Gå ut av sløyfen",
+        "letHeatMove": "La varmen bevege seg gjennom deg",
+        "holdingWeight": "Bær tyngden varsomt",
+        "comeBackHere": "Kom tilbake hit",
+        "softerPace": "Et mykere tempo i dag",
+        "restoringCapacity": "Gjenopprett litt kapasitet",
+        "holdingOnToWorking": "Hold fast ved det som fungerer"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "To minutter med rolig pusting",
+          "detail": "Kroppen din holder på spenning. En kort nullstilling kan gjøre den neste timen mykere.",
+          "cta": "Start pusting"
+        },
+        "spiral_tool": {
+          "title": "Gå ut av spiralen",
+          "detail": "Sett navn på sløyfen, og ta så én liten handling for å bryte den.",
+          "cta": "Åpne verktøyet"
+        },
+        "cold_reset": {
+          "title": "En kald nullstilling",
+          "detail": "30 sekunder med kaldt vann kan dempe det verste før du handler.",
+          "cta": "Prøv kald nullstilling"
+        },
+        "grief_moment": {
+          "title": "Et sorgøyeblikk",
+          "detail": "Et stille ritual for det du bærer på. ingenting trenger å fikses.",
+          "cta": "Åpne sorgøyeblikk"
+        },
+        "far_away": {
+          "title": "Kom tilbake hit",
+          "detail": "En kort jordingssekvens for å bringe deg tilbake i rommet.",
+          "cta": "Åpne jording"
+        },
+        "ground_now": {
+          "title": "Et jordingsøyeblikk",
+          "detail": "Tre rolige åndedrag og et mykt sanseanker for å lette tyngden.",
+          "detailPrefersCalm": "Du sa at noe som roer deg ned ville hjelpe. Noen rolige åndedrag er et godt sted å starte.",
+          "detailNotManageable": "Dette har vært vanskelig å håndtere. Et kort jordingsøyeblikk er et sted å starte.",
+          "cta": "Jord deg i ett minutt"
+        },
+        "journal_heavy": {
+          "title": "Skriv ned det som er tyngst",
+          "detail": "Sett ord på det. Selv noen få linjer kan lette noe av presset.",
+          "titlePrefersThinking": "Tenk det gjennom på papir",
+          "detailPrefersThinking": "Du sa at du ønsket hjelp til å tenke det gjennom. Å skrive det ned kan nøste det opp.",
+          "cta": "Åpne dagboken"
+        },
+        "evening_ritual": {
+          "title": "Et kort kveldsritual",
+          "detail": "Avslutt dagen mykt så morgendagen har et sted å lande.",
+          "titlePrefersRest": "Gi deg selv lov til å hvile",
+          "detailPrefersRest": "Hvile teller som å gjøre noe med det. En mild avslutning på dagen.",
+          "cta": "Åpne kveldsritualet"
+        },
+        "capture_win": {
+          "title": "Ta vare på det som fungerer",
+          "detail": "Noter hva som hjalp i dag så du kan vende tilbake til det på tyngre dager.",
+          "cta": "Skriv et kort notat"
+        },
+        "talk_to_thera": {
+          "title": "Snakk det gjennom med Thera",
+          "detail": "Jeg har alt du nettopp delte. Vi kan fortsette herfra.",
+          "cta": "Åpne Thera"
+        },
+        "ground_fallback": {
+          "title": "Ett minutt for å roe deg",
+          "detail": "Et kort jordingsøyeblikk er et godt sted å starte.",
+          "cta": "Jord deg i ett minutt"
+        },
+        "journal_fallback": {
+          "title": "Et kort dagboknotat",
+          "detail": "Sett noen ord på det du har på hjertet.",
+          "cta": "Åpne dagboken"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "Et øyeblikk…",
+      "placeholder": "Si så mye eller så lite du vil…",
+      "finish": "Det var alt for nå"
+    }
   }
 }
