@@ -25,3 +25,4 @@
 - App emails and Web Push go to everyone; every sending function imports `_shared/admin-only-delivery.ts`, a testing switch (ADMIN_ONLY_DELIVERY=on) that limits delivery to admins. Auth emails are unaffected.
 - Therapist homework/suggestions may carry an outside `resource_url` (http/https only, DB-checked); `external_link` items open that link in a new tab via `opensExternally`, never a Theralink route.
 - Today's Focus steps for a day stay fixed once generated; only a focus-area change (force=true) regenerates them, so steps never shift by themselves.
+- Public pages' link-preview title/description live in `src/lib/shareMeta.ts`; the build writes a per-route HTML copy from it because social crawlers never run JavaScript. Add new public pages there.

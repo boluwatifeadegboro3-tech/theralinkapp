@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PUBLIC_SHARE_META } from '@/lib/shareMeta';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
@@ -200,6 +202,7 @@ function SectionBody({ content }: { content: SectionContent }) {
 }
 
 export default function Terms() {
+  usePageMeta(PUBLIC_SHARE_META['/terms']);
   const { t } = useTranslation('legal');
   const sections = getSections(t);
   const TABLE_OF_CONTENTS = getTableOfContents(t);

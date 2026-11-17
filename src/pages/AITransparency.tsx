@@ -1,3 +1,5 @@
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PUBLIC_SHARE_META } from '@/lib/shareMeta';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -33,6 +35,7 @@ function getResponsibleAiPrinciples(t: TFunction): [string, string][] {
 }
 
 export default function AITransparency() {
+  usePageMeta(PUBLIC_SHARE_META['/ai-transparency']);
   const navigate = useNavigate();
   const { t } = useTranslation('legal');
   const whatAiDoesNotDo = getWhatAiDoesNotDo(t);

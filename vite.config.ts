@@ -4,6 +4,32 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
+import fs from "fs";
+import type { Plugin } from "vite";
+import { PUBLIC_SHARE_META, renderRouteHtml } from "./src/lib/shareMeta";
+
+// Link-preview crawlers never run JavaScript, so give every public page its
+// own HTML copy with that page's title, description and URL already in it.
+function publicPageSharePreviews(): Plugin {
+  let outDir = "dist";
+  return {
+    name: "theralink-public-share-previews",
+    apply: "build",
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    writeBundle() {
+      const html = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+      for (const [route, meta] of Object.entries(PUBLIC_SHARE_META)) {
+        const page = renderRouteHtml(html, route, meta);
+        const slug = route.replace(/^\//, "");
+        fs.mkdirSync(path.join(outDir, slug), { recursive: true });
+        fs.writeFileSync(path.join(outDir, slug, "index.html"), page);
+        fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
+      }
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -15,6 +41,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     mcpPlugin(),
+    publicPageSharePreviews(),
     VitePWA({
       // "autoUpdate" + injectRegister: null makes vite-plugin-pwa silently
       // force skipWaiting/clientsClaim to true internally (see its own
