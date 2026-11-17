@@ -67,7 +67,7 @@ export default function OrganisationsLanding() {
                 {t('organisationsPage.heading', 'Structured wellbeing support for your whole community.')}
               </h1>
               <p className="mt-6 text-[18px] leading-[1.6]" style={{ color: 'var(--ll-ink-light)' }}>
-                {t('organisationsPage.subheading', 'Theralink helps universities and businesses provide continuous, accessible mental wellbeing support, connected to professional care when it is needed.')}
+                {t('organisationsPage.subheading', 'Structured, accessible mental wellbeing support for student and workplace communities, with clear routes to professional care.')}
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link to="/enterprise/setup" className="group inline-flex h-[52px] items-center gap-3 rounded-xl bg-forest px-6 text-[15px] font-medium text-forest-foreground shadow-[0_14px_30px_-14px_hsl(var(--forest)/0.6)] transition-transform hover:-translate-y-0.5">

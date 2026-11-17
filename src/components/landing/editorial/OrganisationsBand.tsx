@@ -15,7 +15,7 @@ export function OrganisationsBand() {
           Structured wellbeing support for your whole community.
         </h2>
         <p className="text-[15px] leading-relaxed mb-10 max-w-[600px]" style={{ color: 'var(--ll-ink)', opacity: 0.7 }}>
-          Theralink helps universities and businesses provide continuous, accessible mental wellbeing support, connected to professional care when it is needed.
+          Structured, accessible mental wellbeing support for student and workplace communities, with clear routes to professional care.
         </p>
         <div className="grid gap-8 md:grid-cols-3 mb-10">
           {POINTS.map((p) => (
