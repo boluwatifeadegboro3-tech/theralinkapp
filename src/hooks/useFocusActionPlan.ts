@@ -165,7 +165,18 @@ export function useFocusActionPlan() {
       .eq("user_id", user.id)
       .eq("focus_date", today);
 
-    const rows = ((data as any) ?? []) as FocusRecommendation[];
+    let rows = ((data as any) ?? []) as FocusRecommendation[];
+    // A saved plan missing any selected focus area is incomplete: regenerate.
+    if (rows.length > 0) {
+      const { data: prof } = await supabase.from("profiles").select("life_experiences, custom_focus_areas").eq("id", user.id).maybeSingle();
+      const le = ((prof as any)?.life_experiences ?? []) as any[];
+      const ids: string[] = le.flatMap((g) => (typeof g === "string" ? [g] : Array.isArray(g?.items) ? g.items : []));
+      const wanted = [...ids, ...(((prof as any)?.custom_focus_areas ?? []) as string[])]
+        .filter((v) => typeof v === "string" && v.trim() && v !== "thoughts_that_scare_me")
+        .map((v) => (v.includes("_") ? v.replace(/_/g, " ") : v).trim().toLowerCase());
+      const have = new Set(rows.map((r) => String(r.concern ?? "").trim().toLowerCase()));
+      if (!wanted.every((w) => have.has(w))) rows = [];
+    }
     // Any persisted plan for today is the plan. Plans are now sized by how
     // many focus areas the user carries, so a count test caused needless
     // regeneration (and the card briefly emptying) on short plans.

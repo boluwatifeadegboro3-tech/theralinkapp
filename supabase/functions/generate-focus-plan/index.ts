@@ -1560,7 +1560,17 @@ Deno.serve(async (req) => {
       // (which sends force=true). A new check-in or a short plan no longer
       // swaps the steps out from under them.
       void checkInTime; void newestPlanTime;
-      if (existing && existing.length > 0 && languageMatches) {
+      // A saved plan only counts when every selected focus area has steps.
+      const { data: covProfile } = await admin
+        .from("profiles").select("life_experiences, custom_focus_areas").eq("id", user.id).maybeSingle();
+      const wanted = [
+        ...flattenLifeExperienceIds((covProfile as any)?.life_experiences ?? []),
+        ...(((covProfile as any)?.custom_focus_areas ?? []) as string[]),
+      ].filter((v) => typeof v === "string" && v.trim() && !NO_AI_CONCERN_IDS.has(v))
+        .map((v) => (v.includes("_") ? v.replace(/_/g, " ") : v).trim().toLowerCase());
+      const have = new Set((existing ?? []).map((r: any) => String(r.concern ?? "").trim().toLowerCase()));
+      const fullyCovered = wanted.every((w) => have.has(w));
+      if (existing && existing.length > 0 && languageMatches && fullyCovered) {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
@@ -2189,6 +2199,34 @@ Deno.serve(async (req) => {
       for (const c of concerns) {
         const minSteps = c.isGoal ? 3 : 2;
         const options = contextualSteps(c, signals.hour).filter((s) => !usedTitles.has(s.title.toLowerCase()));
+        while ((counts.get(c.label) ?? 0) < minSteps && options.length) {
+          const s = options.shift()!;
+          usedTitles.add(s.title.toLowerCase());
+          rows.push({
+            user_id: user.id, focus_date: today, language: requestedLanguage, slot: nextSlot(),
+            action_id: null, title: s.title, body: s.body, category: s.category, reason: s.reason,
+            route: s.route && isKnownRoute(s.route) ? s.route : null, status: "pending", severity: cls.severity, plan_title: cls.title,
+            plan_summary: acknowledgement, concern: c.label,
+            is_goal: !!goalConcern && c.label === goalConcern.label, duration_min: s.duration,
+          });
+          counts.set(c.label, (counts.get(c.label) ?? 0) + 1);
+        }
+      }
+    }
+
+    // Hard guarantee: every selected or written focus area ends with at
+    // least two steps, whichever path built the plan.
+    {
+      const counts = new Map<string, number>();
+      for (const r of rows) if (r.concern) counts.set(r.concern, (counts.get(r.concern) ?? 0) + 1);
+      const usedSlots = new Set(rows.map((r) => r.slot));
+      const usedTitles = new Set(rows.map((r) => String(r.title).toLowerCase()));
+      let extra = 1;
+      const nextSlot = () => { while (usedSlots.has(`extra_${extra}`)) extra++; const s = `extra_${extra}`; usedSlots.add(s); return s; };
+      for (const c of concerns) {
+        const minSteps = c.isGoal ? 3 : 2;
+        const options = contextualSteps(c, signals.hour)
+          .filter((s) => !usedTitles.has(s.title.toLowerCase()) && !isPastItsTime(`${s.title} ${s.body}`, signals.hour));
         while ((counts.get(c.label) ?? 0) < minSteps && options.length) {
           const s = options.shift()!;
           usedTitles.add(s.title.toLowerCase());
