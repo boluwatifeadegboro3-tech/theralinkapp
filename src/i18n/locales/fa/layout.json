@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "حریم خصوصی",
+    "terms": "شرایط",
+    "contact": "تماس",
+    "getHelp": "دریافت کمک"
+  },
+  "backToHome": "بازگشت به خانه",
+  "secondaryContent": "محتوای ثانویه",
+  "featureExplainer": {
+    "whatIsX": "{{title}} چیست؟",
+    "whatItIs": "چیست",
+    "whatItDoes": "چه کاری انجام می‌دهد",
+    "whenToUseIt": "چه زمانی از آن استفاده کنیم"
+  },
+  "nextStep": {
+    "eyebrow": "گام بعدی",
+    "defaultPrompt": "دوست دارید در ادامه چه کاری انجام دهید؟",
+    "checkIn": "ثبت حال",
+    "journal": "دربارهٔ این بنویسید",
+    "skill": "یک مهارت را امتحان کنید",
+    "circle": "یک حلقه را کاوش کنید",
+    "dashboard": "بازگشت به داشبورد"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "این برای چیست"
+  }
+}
