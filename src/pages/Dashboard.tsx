@@ -11,6 +11,7 @@ import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { WeekDotsCard } from '@/components/dashboard/DashboardRail';
 import { FocusHeroCard } from '@/components/dashboard/premium/FocusHeroCard';
+import { isEveningHour } from '@/lib/checkInNextSteps';
 import { EveningWindDownCard } from '@/components/dashboard/premium/EveningWindDownCard';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
 import { FromTherapistCard } from '@/components/dashboard/premium/FromTherapistCard';
@@ -301,12 +302,13 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
 
+              {/* After 8 PM the evening wind-down takes the focus spot instead of stacking a second card. */}
               <PageErrorBoundary>
-                <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
-              </PageErrorBoundary>
-
-              <PageErrorBoundary>
-                <EveningWindDownCard />
+                {isEveningHour(new Date().getHours()) ? (
+                  <EveningWindDownCard />
+                ) : (
+                  <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+                )}
               </PageErrorBoundary>
 
               {/* Reminders are a client-only choice; therapists previewing the

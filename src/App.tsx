@@ -161,7 +161,7 @@ const queryClient = new QueryClient({
 const PageLoader = () => {
   const { t } = useTranslation('common');
   return (
-    <div style={{ minHeight: '50dvh' }} role="status">
+    <div className="min-h-[100dvh] bg-background animate-in fade-in duration-300" role="status">
       <span className="sr-only">{t('actions.loading')}</span>
     </div>
   );
@@ -194,6 +194,12 @@ const useIdlePrefetch = () => {
           () => import("./pages/Toolkit"),
           () => import("./pages/Progress"),
           () => import("./pages/History"),
+          () => import("./pages/moments/Spiralling"),
+          () => import("./pages/moments/Anxious"),
+          () => import("./pages/moments/Low"),
+          () => import("./pages/moments/Overwhelmed"),
+          () => import("./pages/moments/CantSleep"),
+          () => import("./pages/moments/Ground"),
         ]
       : [() => import("./pages/Auth")];
 
