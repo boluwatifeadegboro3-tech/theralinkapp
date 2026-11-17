@@ -8,7 +8,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
-import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
+import { useDashboardData, calculateTodayCheckedIn, getTodayCheckIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { WeekDotsCard } from '@/components/dashboard/DashboardRail';
 import { FocusHeroCard } from '@/components/dashboard/premium/FocusHeroCard';
 import { isEveningHour } from '@/lib/checkInNextSteps';
@@ -305,7 +305,7 @@ export default function Dashboard() {
               {/* After 8 PM the evening wind-down takes the focus spot instead of stacking a second card. */}
               <PageErrorBoundary>
                 {isEveningHour(new Date().getHours()) ? (
-                  <EveningWindDownCard />
+                  <EveningWindDownCard userId={user?.id} nickname={profile?.nickname} todayCheckIn={getTodayCheckIn(checkIns)} />
                 ) : (
                   <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
                 )}
