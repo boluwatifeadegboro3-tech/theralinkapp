@@ -335,7 +335,8 @@
     "linkClinicalEvidence": "الأدلة السريرية",
     "linkAiTransparency": "شفافية الذكاء الاصطناعي",
     "linkDpia": "تقييم أثر حماية البيانات",
-    "linkIncidentResponse": "الاستجابة للحوادث"
+    "linkIncidentResponse": "الاستجابة للحوادث",
+    "linkMentalHealthApp": "عن التطبيق"
   },
   "contactPage": {
     "title": "تواصل معنا",

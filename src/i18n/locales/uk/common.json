@@ -158,7 +158,8 @@
     "linkClinicalEvidence": "Клінічні докази",
     "linkAiTransparency": "Прозорість ШІ",
     "linkDpia": "Оцінка впливу на захист даних",
-    "linkIncidentResponse": "Реагування на інциденти"
+    "linkIncidentResponse": "Реагування на інциденти",
+    "linkMentalHealthApp": "Про застосунок"
   },
   "questionnaire": {
     "somethingElse": "Щось інше...",

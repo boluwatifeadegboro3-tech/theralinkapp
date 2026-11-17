@@ -29,6 +29,11 @@ export function Footer() {
             <div className={labelClass}>{t('footer.colClients', 'For Clients')}</div>
             <ul className="space-y-3">
               <li>
+                <Link to="/mental-health-app" className={linkClass}>
+                  {t('footer.linkMentalHealthApp', 'About the app')}
+                </Link>
+              </li>
+              <li>
                 <a href="#how-it-works" className={linkClass}>
                   {t('footer.linkHowItWorks', 'How it works')}
                 </a>

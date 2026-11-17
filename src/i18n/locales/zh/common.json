@@ -335,7 +335,8 @@
     "linkClinicalEvidence": "临床证据",
     "linkAiTransparency": "AI 透明度",
     "linkDpia": "数据保护影响评估",
-    "linkIncidentResponse": "事件响应"
+    "linkIncidentResponse": "事件响应",
+    "linkMentalHealthApp": "关于应用"
   },
   "contactPage": {
     "title": "联系我们",

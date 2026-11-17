@@ -335,7 +335,8 @@
     "linkClinicalEvidence": "臨床的根拠",
     "linkAiTransparency": "AIの透明性",
     "linkDpia": "DPIA",
-    "linkIncidentResponse": "インシデント対応"
+    "linkIncidentResponse": "インシデント対応",
+    "linkMentalHealthApp": "アプリについて"
   },
   "contactPage": {
     "title": "お問い合わせ",

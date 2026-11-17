@@ -116,6 +116,7 @@ const Trust = lazyWithRetry(() => import("./pages/Trust"));
 const OfficialTheralink = lazyWithRetry(() => import("./pages/OfficialTheralink"));
 const SecurityPrivacy = lazyWithRetry(() => import("./pages/SecurityPrivacy"));
 const ClinicalEvidence = lazyWithRetry(() => import("./pages/ClinicalEvidence"));
+const MentalHealthApp = lazyWithRetry(() => import("./pages/MentalHealthApp"));
 const SecurityFAQ = lazyWithRetry(() => import("./pages/SecurityFAQ"));
 const IncidentResponse = lazyWithRetry(() => import("./pages/IncidentResponse"));
 const ResponsibleDisclosure = lazyWithRetry(() => import("./pages/ResponsibleDisclosure"));
@@ -414,6 +415,7 @@ const router = createBrowserRouter(
         { path: "/official-theralink", element: <OfficialTheralink /> },
         { path: "/security-privacy", element: <SecurityPrivacy /> },
         { path: "/clinical-evidence", element: <ClinicalEvidence /> },
+        { path: "/mental-health-app", element: <MentalHealthApp /> },
         { path: "/security-faq", element: <SecurityFAQ /> },
         { path: "/security/incident-response", element: <IncidentResponse /> },
         { path: "/incident-response", element: <IncidentResponse /> },

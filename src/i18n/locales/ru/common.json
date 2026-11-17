@@ -335,7 +335,8 @@
     "linkClinicalEvidence": "Клинические доказательства",
     "linkAiTransparency": "Прозрачность ИИ",
     "linkDpia": "Оценка воздействия на защиту данных",
-    "linkIncidentResponse": "Реагирование на инциденты"
+    "linkIncidentResponse": "Реагирование на инциденты",
+    "linkMentalHealthApp": "О приложении"
   },
   "contactPage": {
     "title": "Связаться с нами",

@@ -158,7 +158,8 @@
     "linkIncidentResponse": "Incident Response",
     "builtFor": "Built for therapists and their clients · United Kingdom",
     "badgeGdpr": "GDPR",
-    "badgeUk": "UK"
+    "badgeUk": "UK",
+    "linkMentalHealthApp": "About the app"
   },
   "questionnaire": {
     "somethingElse": "Something else...",

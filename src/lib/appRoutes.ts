@@ -38,7 +38,7 @@ const ROUTE_PATTERNS: string[] = [
   '/moments/racing-heart', '/moments/restless', '/moments/self-doubt', '/moments/sensory-overload',
   '/toolkit', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps', '/focus/action/:id',
   '/support', '/journal/entry/:id', '/tools/name-it', '/subscription',
-  '/official-theralink', '/security/responsible-disclosure',
+  '/official-theralink', '/security/responsible-disclosure', '/mental-health-app',
   '/.lovable/oauth/consent',
 ];
 

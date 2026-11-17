@@ -335,7 +335,8 @@
     "linkClinicalEvidence": "Klinik Kanıt",
     "linkAiTransparency": "Yapay Zeka Şeffaflığı",
     "linkDpia": "DPIA",
-    "linkIncidentResponse": "Olay Müdahalesi"
+    "linkIncidentResponse": "Olay Müdahalesi",
+    "linkMentalHealthApp": "Uygulama hakkında"
   },
   "contactPage": {
     "title": "Bizimle iletişime geçin",

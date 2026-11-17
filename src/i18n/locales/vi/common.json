@@ -158,7 +158,8 @@
     "linkClinicalEvidence": "Bằng chứng Lâm sàng",
     "linkAiTransparency": "Minh bạch AI",
     "linkDpia": "DPIA",
-    "linkIncidentResponse": "Ứng phó Sự cố"
+    "linkIncidentResponse": "Ứng phó Sự cố",
+    "linkMentalHealthApp": "Về ứng dụng"
   },
   "questionnaire": {
     "somethingElse": "Điều gì khác...",

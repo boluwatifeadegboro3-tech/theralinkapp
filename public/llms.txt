@@ -7,6 +7,7 @@ Theralink supports therapists with session insights, client engagement tools, an
 ## Pages
 
 - [Home](/): Overview of Theralink for therapists and clients.
+- [Mental health app overview](/mental-health-app): What Theralink offers clients, therapists and organisations, how support works, and what it is not.
 - [For therapists](/become-therapist): How therapists use Theralink, pricing, and signup.
 - [Pricing](/become-therapist): Therapist plans — Free, Starter, Pro.
 - [Contact](/contact): Get in touch with the Theralink team.

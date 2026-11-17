@@ -158,7 +158,8 @@
     "linkClinicalEvidence": "Dowody kliniczne",
     "linkAiTransparency": "Przejrzystość AI",
     "linkDpia": "DPIA",
-    "linkIncidentResponse": "Reagowanie na incydenty"
+    "linkIncidentResponse": "Reagowanie na incydenty",
+    "linkMentalHealthApp": "O aplikacji"
   },
   "questionnaire": {
     "somethingElse": "Coś innego...",

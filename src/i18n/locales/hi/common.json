@@ -597,7 +597,8 @@
     "linkClinicalEvidence": "क्लिनिकल प्रमाण",
     "linkAiTransparency": "AI पारदर्शिता",
     "linkDpia": "डेटा सुरक्षा प्रभाव आकलन",
-    "linkIncidentResponse": "घटना प्रतिक्रिया"
+    "linkIncidentResponse": "घटना प्रतिक्रिया",
+    "linkMentalHealthApp": "ऐप के बारे में"
   },
   "inviteCodeRedeemer": {
     "connect": "जुड़ें",

@@ -158,7 +158,8 @@
     "linkClinicalEvidence": "หลักฐานทางคลินิก",
     "linkAiTransparency": "ความโปร่งใสของ AI",
     "linkDpia": "DPIA",
-    "linkIncidentResponse": "การตอบสนองต่อเหตุการณ์"
+    "linkIncidentResponse": "การตอบสนองต่อเหตุการณ์",
+    "linkMentalHealthApp": "เกี่ยวกับแอป"
   },
   "questionnaire": {
     "somethingElse": "อย่างอื่น...",

@@ -335,7 +335,8 @@
     "linkClinicalEvidence": "임상적 증거",
     "linkAiTransparency": "AI 투명성",
     "linkDpia": "DPIA",
-    "linkIncidentResponse": "사고 대응"
+    "linkIncidentResponse": "사고 대응",
+    "linkMentalHealthApp": "앱 소개"
   },
   "contactPage": {
     "title": "문의하기",
