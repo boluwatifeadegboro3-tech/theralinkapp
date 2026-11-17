@@ -44,14 +44,13 @@ export default function AITransparency() {
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
           <SmartBackButton label="" size="icon" ariaLabel={t('aiTransparency.backAriaLabel')} />
-
-          <h1 className="font-display font-light text-xl tracking-tight text-foreground">
-            {t('aiTransparency.headerTitle')}
-          </h1>
         </div>
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-6 max-w-2xl space-y-6">
+        <h1 className="font-display text-3xl md:text-4xl tracking-tight text-foreground">
+          {t('aiTransparency.headerTitle')}
+        </h1>
         <div className="flex items-start gap-3 p-4 rounded-2xl bg-primary/5 border border-primary/20">
           <ShieldCheck className="h-5 w-5 text-primary mt-0.5 shrink-0" />
           <p className="text-sm text-foreground/90 leading-relaxed">
