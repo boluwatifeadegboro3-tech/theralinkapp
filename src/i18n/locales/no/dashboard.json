@@ -1174,5 +1174,474 @@
       "placeholder": "Si så mye eller så lite du vil…",
       "finish": "Det var alt for nå"
     }
+  },
+  "progress": {
+    "header": "Ditt velvære",
+    "subtitle": "En oversikt i klartekst over hvordan du har hatt det, hva som har endret seg, og hva som kan påvirke velværet ditt.",
+    "whereYouAreNow": "Hvor du er nå",
+    "amIGettingBetter": "Blir jeg bedre?",
+    "verdict": {
+      "easier": "Ting er lettere enn de var",
+      "harder": "Det har vært tyngre i det siste",
+      "same": "Omtrent det samme",
+      "unknown": "Ikke nok innsjekkinger ennå til å sammenligne"
+    },
+    "comparedWithFirst": "Sammenlignet med de første innsjekkingene dine i {{month}}.",
+    "needMoreCheckIns": "Fire innsjekkinger, inkludert minst to tidligere innsjekkinger, trengs før vi sammenligner endring.",
+    "whoYoureBecoming": "Hvem du er i ferd med å bli",
+    "whatsChanging": "Hva som endrer seg",
+    "seeTheNumbers": "Se tallene",
+    "somethingWorthNoticing": "Noe verdt å legge merke til",
+    "yourMonths": "Månedene dine",
+    "deeperDetail": "Flere detaljer",
+    "seeTheDetail": "Se detaljene",
+    "actionsTaken": "Handlinger du har tatt, og hva som har hjulpet",
+    "wheelCaption": "Hvordan hver del av livet føles akkurat nå, sammenlignet med der du startet.",
+    "biggestGrowth": "Størst vekst: {{areas}}.",
+    "wheelFillsIn": "Dette fylles ut når du har noen innsjekkinger.",
+    "momentsWorthKeeping": "Øyeblikk verdt å ta vare på",
+    "eachPartOfWellbeing": "Hver del av velværet ditt",
+    "nextLinks": {
+      "patternsTitle": "Mønstre",
+      "patternsDesc": "Hva som har en tendens til å dukke opp sammen.",
+      "focusTitle": "Fokuset ditt",
+      "focusDesc": "Ett område, ett utgangspunkt.",
+      "supportTitle": "Støtte",
+      "checkInTitle": "Sjekk inn",
+      "checkInDesc": "Legg til dagen i dag i oversikten din."
+    },
+    "supportDesc": {
+      "notEnough": "Steg for akkurat nå, og akutt hjelp.",
+      "harder": "Stabiliserende steg for akkurat nå, og akutt hjelp.",
+      "same": "Målrettede steg for det som fortsatt føles vanskelig.",
+      "easier": "Måter å holde fast ved der du er."
+    },
+    "moodSignal": {
+      "title": "Humør, siste to uker",
+      "subtitle": "Ett signal blant flere, ikke en poengsum. Hver søyle er en dag du vurderte humøret ditt, fra 1 til 10."
+    },
+    "recentActions": {
+      "empty": "Når du fullfører en handling fra Dagens fokus, et øyeblikk eller et veiledet løp, vises den her. Sammen med om den hjalp.",
+      "helped": "Hjalp",
+      "didntHelp": "Hjalp ikke"
+    },
+    "emptyState": {
+      "title": "Fremgangen din starter med én innsjekking",
+      "body": "Det er ingenting å vise ennå, og det er helt greit. Når du har noen innsjekkinger, fylles denne siden ut av seg selv: hvordan humøret og stresset ditt beveger seg, hva som har en tendens til å hjelpe deg, og hvor langt du har kommet.",
+      "cta": "Ta din første innsjekking"
+    },
+    "recovery": {
+      "title": "Restitusjonstid",
+      "subtitle": "Hvor lang tid det tar deg å roe deg ned etter et vanskelig øyeblikk.",
+      "whenStarted": "Da du startet",
+      "now": "Nå",
+      "minutes": "{{count}} min",
+      "faster": "Du roer deg ned omtrent {{percent}} % raskere enn da du startet.",
+      "longer": "Vanskelige øyeblikk tar litt lengre tid å roe seg i det siste. Det skjer i tyngre perioder.",
+      "steady": "Restitusjonstiden din holder seg omtrent stabil."
+    },
+    "wins": {
+      "title": "Seire verdt å telle"
+    },
+    "tracks": {
+      "title": "Dine veiledede løp",
+      "active": "Aktiv",
+      "lessonsDone": "{{completed}} av {{total}} leksjoner fullført"
+    },
+    "share": {
+      "title": "Del med terapeuten din",
+      "body": "Send et kort sammendrag av hvor du er akkurat nå, så neste samtale starter på riktig sted.",
+      "sentToast": "Sendt til terapeuten din",
+      "errorToast": "Det ble ikke sendt. Vennligst prøv igjen om et øyeblikk.",
+      "shared": "Delt",
+      "sending": "Sender…",
+      "shareButton": "Del dette øyeblikksbildet",
+      "messageContent": "Et øyeblikksbilde av fremgangen min som jeg ville dele:\n\n{{summary}}"
+    },
+    "monthInReview": {
+      "title": "Måneden din oppsummert",
+      "subtitle": "Din å se tilbake på. Ingenting her forlater appen med mindre du velger å dele det.",
+      "checkIns": "Innsjekkinger lagret",
+      "longestStreak": "Lengste rekke",
+      "day": "{{count}} dag",
+      "days": "{{count}} dager",
+      "wellbeingScore": "Poengsummen din for {{month}}",
+      "scoreInfo": "Fra registrert humør, søvn, energi og stress denne måneden, beregnet som gjennomsnitt og skalert til 100.",
+      "steadierDays": "Stabilere dager",
+      "harderDays": "Tyngre dager",
+      "mostPresent": "Mest til stede denne måneden",
+      "searchCta": "Søk etter theralinkapp.me",
+      "downloaded": "Lastet ned",
+      "downloadedDesc": "Månedsoppsummeringen din ble lagret på enheten din.",
+      "couldNotShare": "Kunne ikke dele",
+      "tryScreenshot": "Prøv å ta et skjermbilde i stedet.",
+      "preparing": "Forbereder…",
+      "shareMonth": "Del denne måneden",
+      "downloadImage": "Last ned som bilde",
+      "seeSection": "Se månedsoppsummeringen din",
+      "notEnoughData": "Ingen innsjekkinger registrert denne eller forrige måned ennå. Oppsummeringen fylles ut så snart du sjekker inn."
+    },
+    "weeklyFeedback": {
+      "thanks": "Takk. Det hjelper oss å gjøre Theralink bedre.",
+      "question": "Hjalp Theralink deg denne uken?",
+      "saveFailedTitle": "Kunne ikke lagre",
+      "saveFailedDesc": "Vennligst prøv igjen.",
+      "ariaLabel": "Ukentlig tilbakemelding",
+      "dismissAria": "Lukk",
+      "responses": {
+        "yes": "Ja",
+        "somewhat": "Litt",
+        "no": "Nei"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Velværehjul",
+      "today": "I dag",
+      "whenYouStarted": "Da du startet",
+      "caption": "Midten = sliter (0). Ytterkanten = blomstrer (100). En bredere form betyr at flere områder føles støttet."
+    },
+    "journeyMonths": {
+      "title": "Historien din så langt"
+    },
+    "themes": {
+      "title": "Temaer du jobber deg gjennom",
+      "time": "{{count}} gang",
+      "times": "{{count}} ganger",
+      "recently": "{{count}} nylig"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Generelt velvære",
+      "basedOn": "Basert på {{count}} innsjekkinger de siste {{label}}.",
+      "basedOnWithPrevious": "Basert på {{count}} innsjekkinger de siste {{label}}, sammenlignet med {{previousCount}} før det.",
+      "lowDataNote": "Basert på {{count}} innsjekkinger. Dette viser kanskje ikke en pålitelig trend ennå.",
+      "improving": "Forbedres",
+      "needsAttention": "Trenger oppmerksomhet",
+      "stable": "Stabilt",
+      "footNote": "Dager uten innsjekking vises som «Ingen innsjekking registrert». Aldri som null. Hvert område bruker den samme skalaen fra 0 til 10 der høyere er bedre, inkludert stress.",
+      "comparing": "Sammenligner de siste {{label}} med {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Ting går i en bedre retning enn {{previousLabel}}.",
+        "needsAttention": "Noen områder har vært tyngre enn {{previousLabel}}.",
+        "mixed": "Noen områder går opp, andre går ned.",
+        "stable": "Holder seg stabilt sammenlignet med {{previousLabel}}.",
+        "default": "Fortsett å sjekke inn. Noen dager til, så kan vi vise deg en ekte sammenligning."
+      }
+    },
+    "timeframes": {
+      "choose": "Velg en tidsperiode",
+      "7d": {
+        "label": "7 dager",
+        "job": "Hva som skjer nå",
+        "previousLabel": "de 7 dagene før"
+      },
+      "30d": {
+        "label": "30 dager",
+        "job": "Gjør jeg fremgang",
+        "previousLabel": "de 30 dagene før"
+      },
+      "90d": {
+        "label": "90 dager",
+        "job": "Varer endringen",
+        "previousLabel": "de 90 dagene før"
+      },
+      "6m": {
+        "label": "6 måneder",
+        "job": "Hva har jeg lært",
+        "previousLabel": "de 6 månedene før"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Generelt velvære",
+        "meaning": "Hvordan hele bildet ditt beveger seg, med alle områdene samlet.",
+        "source": "Gjennomsnittet av alle områdene du registrerte hver dag, sammenlignet med perioden før."
+      },
+      "mood": {
+        "label": "Humør",
+        "meaning": "Hvordan du har hatt det med deg selv fra dag til dag.",
+        "source": "Humøret du registrerer i hver innsjekking, på en skala fra 1 til 10."
+      },
+      "stress": {
+        "label": "Stress",
+        "meaning": "Hvor mye press du har båret på.",
+        "source": "Stressvurderingen din, snudd slik at en høyere poengsum alltid betyr mindre stress."
+      },
+      "energy": {
+        "label": "Energi",
+        "meaning": "Hvor mye du hadde å gå på.",
+        "source": "Energisvaret fra 1 til 5 i innsjekkingen din, skalert til 0–10."
+      },
+      "sleep": {
+        "label": "Søvn",
+        "meaning": "Hvor godt du har sovet.",
+        "source": "Søvnsvaret fra 1 til 5 i innsjekkingen din, skalert til 0–10."
+      },
+      "manageability": {
+        "label": "Håndterbarhet",
+        "meaning": "Om det du bærer på føles overkommelig.",
+        "source": "Svaret ditt på «hvor håndterbart føles det?» i innsjekkingen."
+      },
+      "emotional": {
+        "label": "Emosjonelt velvære",
+        "meaning": "Balansen i følelsene du satte navn på.",
+        "source": "Blandingen av stabiliserende og vanskelige følelser du valgte i innsjekkingene dine."
+      },
+      "connection": {
+        "label": "Tilknytning",
+        "meaning": "Hvor tilknyttet eller alene du har følt deg.",
+        "source": "Følelser du satte navn på som handler om å være støttet, eller om å være ensom eller avstengt."
+      }
+    },
+    "direction": {
+      "improving": "Forbedres",
+      "stable": "Stabilt",
+      "mixed": "Blandet",
+      "needsAttention": "Trenger oppmerksomhet",
+      "stillLearning": "Lærer fortsatt"
+    },
+    "changeSentence": {
+      "notEnough": "Ikke nok innsjekkinger ennå til å sammenligne.",
+      "firstPeriod": "Første periode registrert for {{area}}. Ingenting å sammenligne med ennå.",
+      "aboutTheSame": "Omtrent det samme som {{previousLabel}}.",
+      "better": "{{amount}} bedre enn {{previousLabel}}.",
+      "harder": "{{amount}} tyngre enn {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Angst",
+        "stress": "Stress",
+        "mood": "Humør",
+        "calm": "Ro",
+        "confidence": "Selvtillit",
+        "selfEsteem": "Selvfølelse",
+        "motivation": "Motivasjon",
+        "energy": "Energi",
+        "sleep": "Søvn",
+        "social": "Sosialt",
+        "burnout": "Utbrenthet",
+        "overthinking": "Overtenking",
+        "relationships": "Relasjoner",
+        "workStudy": "Jobb / studier",
+        "recovery": "Restitusjon",
+        "copingTools": "Mestringsverktøy",
+        "reflection": "Refleksjon"
+      },
+      "wheelLabels": {
+        "consistency": "Konsistens"
+      },
+      "guidedTrackFallback": "Veiledet løp",
+      "trends": {
+        "mood": {
+          "label": "Humør",
+          "better": "Humøret bedres",
+          "worse": "Humøret synker",
+          "flat": "Humøret holder seg stabilt",
+          "detail": "Hvordan du vurderer dagene dine, sammenlignet med de to første ukene dine"
+        },
+        "stress": {
+          "label": "Stress",
+          "better": "Stresset avtar",
+          "worse": "Stresset øker",
+          "flat": "Stresset holder seg stabilt",
+          "detail": "Hvor mye press du rapporterer, sammenlignet med de to første ukene dine"
+        },
+        "reflection": {
+          "label": "Refleksjon",
+          "better": "Refleksjonen blir mer konsistent",
+          "worse": "Reflekterer sjeldnere",
+          "flat": "Refleksjonen holder seg stabil",
+          "detail": "Hvor ofte du skriver ting ned, siste 14 dager mot de to første ukene dine"
+        },
+        "coping": {
+          "label": "Mestringsverktøy",
+          "better": "Mestringsferdighetene øker",
+          "worse": "Bruker verktøy sjeldnere",
+          "flat": "Verktøybruken holder seg stabil",
+          "detail": "Hvor ofte du tyr til et verktøy når ting blir vanskelig"
+        },
+        "dim": {
+          "improving": "{{label}} bedres",
+          "needsAttention": "{{label}} trenger oppmerksomhet",
+          "steady": "{{label}} holder seg stabilt",
+          "detail": "Basert på det du har delt"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Du ble med i Theralink",
+          "body": "Det første steget. Du bestemte deg for å følge med på hvordan du har det."
+        },
+        "firstCheckin": {
+          "title": "Din første innsjekking",
+          "body": "Du sa hvordan du hadde det for første gang. Humør {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Du satte ord på tankene dine",
+          "body": "Din første refleksjon. Du satte navn på noe i stedet for å bære det alene."
+        },
+        "firstTool": {
+          "title": "Du søkte støtte",
+          "body": "Et vanskelig øyeblikk, og du valgte noe som hjelper."
+        },
+        "streak7": {
+          "title": "Sju dager på rad",
+          "body": "Å stille opp ble en vane, ikke en anstrengelse."
+        },
+        "therapist": {
+          "title": "Du koblet deg til en terapeut",
+          "body": "Refleksjonene dine følger nå med deg inn i samtalene."
+        },
+        "moodUp": {
+          "title": "Humøret ditt løfter seg",
+          "body": "Den gjennomsnittlige dagen din gikk fra {{base}} til {{now}} av 10."
+        },
+        "stressDown": {
+          "title": "Stresset letter",
+          "body": "Fra {{base}} ned til {{now}} av 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Du fant ordene",
+          "body": "Du satte tankene dine på skrift for første gang."
+        },
+        "firstWeek": {
+          "title": "En hel uke med å stille opp",
+          "body": "Sju dager på rad med oppmerksomhet på deg selv."
+        },
+        "fiftyCheckins": {
+          "title": "Femti ærlige øyeblikk",
+          "body": "Femti ganger fortalte du sannheten om hvordan du hadde det."
+        },
+        "hundredReflections": {
+          "title": "Hundre refleksjoner",
+          "body": "Hundre ganger valgte du å tenke det gjennom."
+        },
+        "therapist": {
+          "title": "Du slapp noen inn",
+          "body": "Du koblet reisen din til en terapeut."
+        },
+        "toolUser": {
+          "title": "Ti øyeblikk med egenomsorg",
+          "body": "Ti ganger valgte du å ta vare på deg selv."
+        },
+        "calmest": {
+          "title": "Lettere enn før",
+          "body": "Stresset ditt er lavere nå enn da du startet."
+        },
+        "happiest": {
+          "title": "Lysere enn før",
+          "body": "Humøret ditt er høyere nå enn da du startet."
+        }
+      },
+      "comparisons": {
+        "noData": "ingen data",
+        "notEnough": "Ikke nok innsjekkinger ennå til å sammenligne {{measure}}.",
+        "same": "{{measure}} er omtrent det samme som {{thenLabel}}.",
+        "changed": "{{measure}} gikk fra {{then}} {{thenLabel}} til {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "Det er den retningen du ønsker.",
+        "worthNoticing": "{{direction}} enn før, noe som er verdt å legge merke til.",
+        "lower": "Lavere",
+        "higher": "Høyere",
+        "measures": {
+          "mood": "Humør",
+          "stress": "Stress",
+          "checkins": "Innsjekkinger",
+          "reflections": "Refleksjoner skrevet"
+        },
+        "scales": {
+          "outOf10Higher": "av 10, høyere er bedre",
+          "outOf10Lower": "av 10, lavere er bedre",
+          "daysShowedUp": "dager du stilte opp",
+          "entriesInPeriod": "innlegg i perioden"
+        },
+        "labels": {
+          "whenJoined": "da du ble med",
+          "now": "nå",
+          "earlierThisMonth": "tidligere denne måneden",
+          "last7Days": "de siste 7 dagene",
+          "first2Weeks": "de to første ukene dine",
+          "last14Days": "de siste 14 dagene"
+        }
+      },
+      "becoming": {
+        "selfAware": "Du blir mer selvbevisst.",
+        "pauseAndReach": "Du tar en pause og tyr til noe som hjelper før ting eskalerer.",
+        "askForHelp": "Du ber om hjelp tidligere.",
+        "recoveringFaster": "Du kommer deg raskere etter vanskelige dager.",
+        "buildingHabits": "Du bygger vaner som støtter velværet ditt.",
+        "puttingIntoWords": "Du setter ord på følelser i stedet for å bære dem i stillhet.",
+        "lessPressure": "Du bærer mindre press enn du pleide."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Mønster oppdaget",
+          "body": "Humøret ditt har en tendens til å løfte seg etter at du skriver en refleksjon. På de dagene vurderer du humøret ditt rundt {{a}}, sammenlignet med {{b}} ellers.",
+          "basis": "Basert på refleksjonene dine og innsjekkingene rundt dem."
+        },
+        "toolStress": {
+          "title": "Hva som vanligvis hjelper deg",
+          "body": "Dagen etter at du bruker et jordings- eller beroligende verktøy, er stresset ditt vanligvis lavere. Det er et pålitelig grep for deg.",
+          "basis": "Basert på verktøybruken din og innsjekkingen dagen etter."
+        },
+        "strengthTools": {
+          "title": "Din største styrke",
+          "body": "Du fortsetter å bruke mestringsverktøy selv i stressende uker. De fleste slutter akkurat når de trenger dem mest.",
+          "basis": "Basert på verktøybruken din på dagene med høyere stress."
+        },
+        "consistency": {
+          "title": "Du stiller opp",
+          "body": "Du sjekket inn på {{count}} forskjellige dager den siste måneden. Den konsistensen er det som gjør mønstre synlige i utgangspunktet.",
+          "basis": "Basert på innsjekkingene dine de siste 30 dagene."
+        },
+        "therapist": {
+          "title": "Du gjør ikke dette alene",
+          "body": "Terapeuten din ser det du velger å dele, så samtalene starter der du faktisk er.",
+          "basis": "Basert på terapeuttilkoblingen din."
+        },
+        "early": {
+          "title": "Historien din er fortsatt i ferd med å formes",
+          "body": "Det er ikke nok historikk ennå til å se et mønster. Noen innsjekkinger til, så begynner denne delen å fylles ut av seg selv.",
+          "basis": "Basert på dataene du har delt så langt."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Du sjekket inn på {{count}} dag denne måneden.",
+        "showedUp_other": "Du sjekket inn på {{count}} dager denne måneden.",
+        "reflected_one": "Du skrev {{count}} refleksjon de siste to ukene.",
+        "reflected_other": "Du skrev {{count}} refleksjoner de siste to ukene.",
+        "tools_one": "Du tydde til et verktøy {{count}} gang nylig i stedet for å presse deg gjennom alene.",
+        "tools_other": "Du tydde til et verktøy {{count}} ganger nylig i stedet for å presse deg gjennom alene.",
+        "modules_one": "Du har fullført {{count}} leksjon i et veiledet løp.",
+        "modules_other": "Du har fullført {{count}} leksjoner i veiledede løp.",
+        "settled": "Du roet deg selv ned etter et vanskelig øyeblikk.",
+        "run": "Din lengste rekke med å stille opp er {{count}} dager på rad."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Velvære",
+      "metaDescriptionFallback": "Hvordan denne delen av velværet ditt endrer seg.",
+      "rightNow": "Akkurat nå",
+      "trend": "Trend",
+      "higherIsBetter": "Høyere er alltid bedre",
+      "avg": "gj.sn.",
+      "needTwoOrMore": "To eller flere innsjekkinger i denne perioden tegner linjen her.",
+      "noCheckInRecorded": "Ingen innsjekking registrert",
+      "daysRecorded_one": "{{count}} dag registrert av {{total}}. Hull betyr «Ingen innsjekking registrert», ikke null.",
+      "daysRecorded_other": "{{count}} dager registrert av {{total}}. Hull betyr «Ingen innsjekking registrert», ikke null.",
+      "whatChanged": "Hva som endret seg",
+      "nowLine": "Nå: {{value}} i gjennomsnitt de siste {{label}}.",
+      "beforeLine": "Før: {{value}} over {{label}}.",
+      "notEnoughData": "ikke nok data",
+      "noRecord": "ingen registrering",
+      "yourDays": "Dagene dine",
+      "betterDays": "Bedre dager",
+      "inBetween": "Midt imellom",
+      "difficultDays": "Vanskelige dager",
+      "howWeCalculated": "Slik beregnet vi dette",
+      "scaleExplainer": "Alt plasseres på en skala fra 0 til 10 der høyere er bedre, så stress er snudd og svarene fra 1 til 5 er doblet. Flere innsjekkinger samme dag beregnes som gjennomsnitt til ett punkt.",
+      "directionExplainer": "Retningen sammenligner de siste {{label}} med {{previousLabel}}. En endring på et halvt poeng eller mer regnes som bevegelse; alt mindre behandles som stabilt. Færre enn tre registrerte dager viser «Lærer fortsatt» i stedet for en gjetning.",
+      "dayScoreExplainer": "Bedre dager har 7 eller høyere, vanskelige dager har under 4."
+    }
   }
 }
