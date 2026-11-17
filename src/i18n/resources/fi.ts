@@ -1,0 +1,27 @@
+import common from '../locales/fi/common.json';
+import landing from '../locales/fi/landing.json';
+import auth from '../locales/fi/auth.json';
+import dashboard from '../locales/fi/dashboard.json';
+import settings from '../locales/fi/settings.json';
+import tracks from '../locales/fi/tracks.json';
+import circles from '../locales/fi/circles.json';
+import skills from '../locales/fi/skills.json';
+import help from '../locales/fi/help.json';
+import therapist from '../locales/fi/therapist.json';
+import admin from '../locales/fi/admin.json';
+import moderator from '../locales/fi/moderator.json';
+import enterprise from '../locales/fi/enterprise.json';
+import subscription from '../locales/fi/subscription.json';
+import achievements from '../locales/fi/achievements.json';
+import assessments from '../locales/fi/assessments.json';
+import emergency from '../locales/fi/emergency.json';
+import tools from '../locales/fi/tools.json';
+import support from '../locales/fi/support.json';
+import moments from '../locales/fi/moments.json';
+import layout from '../locales/fi/layout.json';
+import communication from '../locales/fi/communication.json';
+import findSupport from '../locales/fi/findSupport.json';
+import lifeExperiences from '../locales/fi/lifeExperiences.json';
+import legal from '../locales/fi/legal.json';
+
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };
