@@ -141,10 +141,10 @@
   },
   "lessonCard": {
     "audioIssueTitle": "مشکل در پخش صدا",
-    "srLessonNumber": "درس {{number}}:",
+    "srLessonNumber": "درس {{number}}: ",
     "ttsLessonIntro": "درس {{number}}. {{title}}. {{content}}.",
-    "ttsExercisePrefix": " تمرین: {{name}}.",
-    "ttsPurposePrefix": "هدف: {{purpose}}.",
+    "ttsExercisePrefix": " تمرین: {{name}}. ",
+    "ttsPurposePrefix": "هدف: {{purpose}}. ",
     "ariaLoadingAudio": "در حال بارگذاری صدا",
     "ariaPauseAudio": "توقف صدا",
     "ariaPlayAudio": "پخش صدای این درس",
