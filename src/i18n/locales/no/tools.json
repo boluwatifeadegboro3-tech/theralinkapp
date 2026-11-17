@@ -1719,5 +1719,262 @@
       "Legg merke til hvilken sone du er i akkurat nå.",
       "Prøv den foreslåtte reguleringsteknikken for den sonen for å hjelpe deg komme tilbake til vinduet ditt."
     ]
+  },
+  "urgeSurfingTimer": {
+    "title": "Impulssurfingtidtaker",
+    "activeTitle": "Impulssurfing",
+    "description": "Sug topper og passerer innen 15-20 minutter. Dette verktøyet veileder deg gjennom å surfe bølgen i stedet for å handle på den.",
+    "whatUrge": "Hvilket sug opplever du?",
+    "urgePlaceholder": "f.eks. Sug til å drikke, sug til å scrolle, sug til å isolere…",
+    "howIntenseNow": "Hvor intenst er det akkurat nå? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Nesten umerkelig",
+    "overwhelming": "10. Overveldende",
+    "howItWorksLabel": "Hvordan impulssurfing fungerer:",
+    "howItWorksDesc": "Du observerer suget som en bølge. uten å kjempe mot det eller gi etter. Veiledede impulser dukker opp hvert 3. minutt for å hjelpe deg forbli til stede. De fleste sug mister sin toppintensitet innen 15 minutter.",
+    "startSurf": "Start 15-minutters impulssurf",
+    "pause": "Pause",
+    "resume": "Fortsett",
+    "endEarly": "Avslutt tidlig",
+    "postRateTitle": "Etter bølgen. hvor intenst er suget nå?",
+    "surfedFor": "Du surfet i {{time}}. Vurder intensiteten av suget nå.",
+    "gone": "0. Borte",
+    "moveSlider": "Flytt glidebryteren for å vurdere hvordan det føles nå.",
+    "saveFinish": "Lagre og fullfør",
+    "saving": "Lagrer…",
+    "surfedTheWave": "Du surfet bølgen.",
+    "intensityDropped": "Sugintensiteten falt {{points}} poeng. Det er nervesystemet ditt som beviser at det kan ri det ut.",
+    "stayedWithDiscomfort": "Du holdt ut med ubehaget uten å handle på det. Det er øvingen.",
+    "startNewSession": "Start en ny sesjon",
+    "toastSaved": "Sesjon lagret. bra jobbet",
+    "toastSaveFailed": "Kunne ikke lagre",
+    "prompts": {
+      "p0": "Suget har begynt. Ta et sakte åndedrett. Du behøver ikke handle på det.",
+      "p1": "Legg merke til hvor du føler dette i kroppen din. Er det spenning? Varme? Rastløshet? Bare observer.",
+      "p2": "Sug er som bølger. de bygger seg, topper, og passerer. Du er stranden, ikke bølgen.",
+      "p3": "Observer suget uten å dømme det. Det er informasjon, ikke en kommando.",
+      "p4": "Du er forbi halvveis. Mange sug topper mellom 5-10 minutter. Legg merke til om det endrer seg.",
+      "p5": "Du er ikke suget ditt. Det er rom mellom følelsen og handlingen. Du er i det rommet."
+    },
+    "howToSteps": [
+      "Legg merke til suget uten å handle på det.",
+      "Se det stige, toppe, og passere som en bølge.",
+      "Forbli til stede. De fleste sug mister sin toppintensitet innen omtrent 15 minutter."
+    ]
+  },
+  "relapsePreventionPlan": {
+    "title": "Tilbakefallsforebyggingsplan",
+    "description": "Identifiser risikoene dine og bygg en plan for å holde deg på rett spor. Gjennomgå dette regelmessig med terapeuten din.",
+    "commitmentsLabel": "Mine forpliktelser",
+    "commitmentsSubtitle": "Hva forplikter du deg til? Skriv det med dine egne ord.",
+    "commitmentsPlaceholder": "f.eks. Jeg forplikter meg til å ta kontakt før ting blir verre...",
+    "saveButton": "Lagre forebyggingsplan",
+    "toastSavedTitle": "Plan lagret",
+    "toastSavedDesc": "Tilbakefallsforebyggingsplanen din har blitt oppdatert.",
+    "sections": {
+      "triggers": {
+        "title": "Mine utløsere",
+        "subtitle": "Situasjoner, mennesker, eller følelser som kan føre til et tilbakeslag",
+        "placeholder": "f.eks. Stress på jobb, å være alene i helger..."
+      },
+      "earlyWarningSignals": {
+        "title": "Tidlige varseltegn",
+        "subtitle": "Hvordan ville du vite at du begynner å gli?",
+        "placeholder": "f.eks. Hopper over måltider, isolerer meg fra venner..."
+      },
+      "copingStrategies": {
+        "title": "Mine mestringsstrategier",
+        "subtitle": "Hva har hjulpet deg før? Hva vil du gjøre i stedet?",
+        "placeholder": "f.eks. Ring en venn, gå en tur, bruk åndedrettsøvelser..."
+      },
+      "supportContacts": {
+        "title": "Mitt støttenettverk",
+        "subtitle": "Mennesker som kan hjelpe når ting blir vanskelig",
+        "placeholder": "f.eks. Terapeuten min, min beste venn Sarah..."
+      }
+    },
+    "howToSummary": "Identifiser risikoene dine før de blir et tilbakeslag, og ha en plan klar for øyeblikket du trenger den.",
+    "howToSteps": [
+      "List utløserne og de tidlige varseltegnene dine ærlig, selv de små.",
+      "Skriv mestringsstrategier du faktisk kan bruke i øyeblikket, ikke bare i teorien.",
+      "Legg til mennesker du kan kontakte, og forplikt deg til å gjøre det før ting blir verre.",
+      "Gjennomgå denne planen regelmessig med terapeuten din og oppdater den mens du lærer mer om deg selv."
+    ]
+  },
+  "needFinder": {
+    "showMe": "Vis meg",
+    "basedOnWhatYouWrote": "Basert på det du skrev. Disse forblir her mens du jobber gjennom dem.",
+    "openAgain": "Åpnet, start på nytt",
+    "open": "Åpne"
+  },
+  "sit": {
+    "meta": {
+      "title": "Sitt med dette · Theralink",
+      "description": "Et holdt rom for øyeblikk som ikke har ord ennå."
+    },
+    "back": "Tilbake",
+    "mainLine1": "Du behøver ikke gjøre noe.",
+    "mainLine2": "Jeg er bare her.",
+    "subtitle": "Forbli så lenge du trenger. Det er ingen tidtaker.",
+    "returnToDashboard": "Når du er klar, gå tilbake til oversikten."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7-dagers stabilitetsintensiv",
+      "description": "Bygg ditt psykiske helsefundament på 7 dager"
+    },
+    "dashboard": "Oversikt",
+    "back": "Tilbake",
+    "complete": {
+      "title": "Intensiv fullført!",
+      "body": "Du har fullført din 7-dagers stabilitetsintensiv. Disse ferdighetene er nå en del av verktøykassen din.",
+      "viewGrowth": "Se din fremgang"
+    },
+    "intro": {
+      "title": "7-dagers stabilitetsintensiv",
+      "body": "Bygg ditt psykiske helsefundament på 7 dager. Hver dag tar 3-5 minutter.",
+      "begin": "Begynn dag 1"
+    },
+    "dayOf": "Dag {{day}} av {{total}}",
+    "cooldown": {
+      "dayComplete": "Dag {{day}} fullført ✓",
+      "comeBackTomorrow": "Kom tilbake i morgen for dag {{day}}. Hver dag låses opp 24 timer etter at den forrige er fullført.",
+      "backToDashboard": "Tilbake til oversikten"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Intensiv fullført!",
+      "sprintCompleteDesc": "Du gjorde det! Sjekk fremgangssiden din for å se fremgangen din.",
+      "dayCompleteTitle": "Dag {{day}} fullført!",
+      "dayCompleteDesc": "Kom tilbake i morgen for dag {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Hva stresser deg egentlig?",
+        "subtitle": "List dine topp 3 stressfaktorer og tagg deres intensitet"
+      },
+      "2": {
+        "title": "Åndedrettskontroll under press",
+        "subtitle": "Veiledet 4-7-8-pusting med tidtaker"
+      },
+      "3": {
+        "title": "Fang tanken",
+        "subtitle": "Identifiser automatiske negative tanker"
+      },
+      "4": {
+        "title": "Omformuler den",
+        "subtitle": "Bygg en balansert alternativ tanke"
+      },
+      "5": {
+        "title": "Utløserbevissthet",
+        "subtitle": "Kartlegg utløsere til kroppssansninger"
+      },
+      "6": {
+        "title": "Omskriv selvtalen",
+        "subtitle": "Erstatt innerkritikeren med medfølelse"
+      },
+      "7": {
+        "title": "Fremgangsreflektasjon",
+        "subtitle": "Gjennomgå uken din og feire"
+      }
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Verktøykassen din | Theralink",
+      "description": "Evidensbaserte øvelser for vanskelige øyeblikk og ferdigheter du kan øve på igjen."
+    },
+    "backAriaLabel": "Tilbake",
+    "heading": "Verktøykasse",
+    "intro": "Alt praktisk på ett sted. Beskriv hva du går gjennom og vi åpner det rette.",
+    "finder": {
+      "heading": "Fortell oss kort hva du går gjennom",
+      "placeholder": "En eller to setninger er nok, f.eks. raske tanker før søvn, eller gruer meg til jobben i morgen",
+      "emptyText": "Ingenting matchet disse ordene ennå. Prøv å beskrive følelsen selv, som overveldet, sint eller kan ikke sove.",
+      "openLabel": "Start"
+    },
+    "sectionsAriaLabel": "Verktøykasseseksjoner",
+    "tabs": {
+      "exercises": "Øvelser",
+      "skills": "Ferdigheter"
+    },
+    "exercisesHeading": "Øvelser",
+    "exercisesIntro": "Engangsøvelser for et øyeblikk som er vanskelig akkurat nå. Du åpner en, gjør den, og føler forskjellen på noen minutter.",
+    "skillsHeading": "Ferdigheter",
+    "skillsIntro": "Ting du øver på mer enn én gang. De krever repetisjon i stedet for ett enkelt forsøk, og de blir lettere hver gang du kommer tilbake.",
+    "mainAriaLabel": "Verktøykasse",
+    "skillMeta": "{{duration}} min · øv på nytt"
+  },
+  "saveAsMoment": {
+    "button": "Gjør til en Moment-reflektasjon",
+    "saved": "Lagret som et Moment"
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "En kort kroppsbasert sekvens som signaliserer sikkerhet til nervesystemet ditt: sakte utpust, humming, å se rundt i rommet, og en mild nakkestrekk.",
+      "howTo": [
+        "Pust inn gjennom nesen, ta deretter en andre liten slurk med luft, pust deretter sakte ut gjennom munnen. Gjenta tre ganger.",
+        "Hum en lav, stødig tone gjennom ett langt utpust. Føl summingen i brystet og halsen.",
+        "Vri sakte på hodet og la øynene dine hvile på fem ting rundt deg. Legg merke til at du er her, nå.",
+        "Flett fingrene bak hodet og se til en side bare med øynene i 30 sekunder, deretter den andre siden."
+      ],
+      "fields": {
+        "before": {
+          "label": "Hvor spent følte kroppen din seg før?",
+          "options": ["Veldig spent", "Noe spent", "Litt spent"]
+        },
+        "helped": {
+          "label": "Hvilken del hjalp mest?",
+          "options": ["Sakte utpust", "Humming", "Å se rundt", "Nakkestrekk", "Ikke sikker ennå"]
+        },
+        "after": {
+          "label": "Hvordan har kroppen din det nå?",
+          "options": ["Roligere", "Omtrent det samme", "Mer spent"]
+        },
+        "note": {
+          "label": "Noe du la merke til?",
+          "hint": "For eksempel: skuldrene mine slapp, kjeven min slapp av."
+        }
+      }
+    },
+    "taskDeescalator": {
+      "summary": "Når en oppgave føles for stor til å starte, krymp den til det første steget tar to minutter eller mindre. Nyttig for ADHD, nedstemthet, og overveldelse.",
+      "howTo": [
+        "Navngi oppgaven du stadig unngår.",
+        "Legg merke til hva som gjør det vanskelig å starte.",
+        "Krymp det til et første steg som tar to minutter eller mindre.",
+        "Gjør bare det steget. Å stoppe etter det teller fortsatt."
+      ],
+      "fields": {
+        "task": {
+          "label": "Hvilken oppgave sitter du fast på?"
+        },
+        "blocker": {
+          "label": "Hva gjør det vanskelig å starte?",
+          "options": ["For stor", "Kjedelig", "Ikke sikker på hvor å begynne", "Bekymret for at det vil gå dårlig", "Lite energi"]
+        },
+        "step": {
+          "label": "Hva er et første steg som tar to minutter eller mindre?",
+          "hint": "For eksempel: åpne dokumentet, sett den første tallerkenen i vasken, skriv en setning."
+        },
+        "support": {
+          "label": "Hva ville gjort det lettere å starte?",
+          "options": ["En tidtaker", "Musikk", "Noen i nærheten", "En belønning etterpå", "Ingenting ekstra"]
+        }
+      }
+    }
+  },
+  "toolkitTopics": {
+    "heading": "Bla gjennom etter hva du går gjennom",
+    "intro": "Velg et tema for å se hvor du skal starte og hvilke øvelser som passer det.",
+    "startNow": "Start med det veiledede øyeblikket",
+    "alsoHelps": "Øvelser som passer",
+    "topics": {
+      "anxiety": "Angst og stress",
+      "low": "Nedstemthet",
+      "overthinking": "Overtenkning",
+      "grounding": "Jording etter traume",
+      "grief": "Sorg og tap",
+      "sleep": "Søvn",
+      "burnout": "Utbrenthet på jobb"
+    }
   }
 }
