@@ -490,7 +490,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // Two by default, not three — "View more steps" already surfaces the
   // rest, and the card was taking up a disproportionate share of the
   // dashboard's first screen.
-  const actions = showAllActions ? allActions : previewActions.slice(0, 2);
+  // One step per focus area at least, so no chosen area is hidden.
+  const areaCount = new Set(allActions.map((r) => r.concern ?? '')).size;
+  const actions = showAllActions ? allActions : previewActions.slice(0, Math.max(2, areaCount));
   const hiddenActionCount = allActions.length - actions.length;
   // Every not-yet-done step with somewhere to go — opening one of these
   // starts a sequence so finishing it there returns to the next one

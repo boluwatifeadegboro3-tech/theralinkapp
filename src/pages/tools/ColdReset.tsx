@@ -1,3 +1,4 @@
+import { finishFocusStep } from '@/lib/focusActionPlan';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Snowflake, CheckCircle2 } from 'lucide-react';
@@ -92,7 +93,7 @@ export default function ColdReset() {
     });
     // Sent here from a moment's "same/worse" screen — go back to it and ask
     // "how are you now" instead of dropping onto the dashboard.
-    navigate(returnTo || '/dashboard');
+    navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard');
   };
 
   return (

@@ -30,3 +30,16 @@ export async function completeFocusRecommendation(id: string, userId?: string | 
     console.warn('completeFocusRecommendation failed', e);
   }
 }
+
+/**
+ * A Today's Focus step opened as an in-app tool (from=right_now&step=id):
+ * finishing the tool marks that step done and returns where to go next in
+ * the Start sequence (the dashboard after the last one). Null when the tool
+ * wasn't opened from Today's Focus.
+ */
+export async function finishFocusStep(stepId: string | null, userId?: string | null): Promise<string | null> {
+  if (!stepId) return null;
+  await completeFocusRecommendation(stepId, userId);
+  const { advanceRightNowSequence } = await import('@/lib/rightNowSequence');
+  return advanceRightNowSequence(stepId) ?? '/dashboard';
+}

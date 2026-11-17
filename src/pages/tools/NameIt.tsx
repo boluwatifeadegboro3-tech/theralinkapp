@@ -1,3 +1,4 @@
+import { finishFocusStep } from '@/lib/focusActionPlan';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Tag, CheckCircle2 } from 'lucide-react';
@@ -76,7 +77,7 @@ export default function NameIt() {
 
   const finish = async () => {
     if (!user || !word) {
-      navigate(returnTo || '/dashboard');
+      navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard');
       return;
     }
     try {
@@ -99,7 +100,7 @@ export default function NameIt() {
       focusArea: 'Emotional regulation',
       route: '/tools/name-it',
     });
-    navigate(returnTo || '/dashboard');
+    navigate(returnTo || (await finishFocusStep(searchParams.get('step'), user?.id)) || '/dashboard');
   };
 
   const submitCustom = () => {

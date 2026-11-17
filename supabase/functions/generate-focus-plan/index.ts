@@ -1570,9 +1570,12 @@ Deno.serve(async (req) => {
     // Always re-read latest carrying tags so edits take effect
     const { data: profile } = await admin
       .from("profiles")
-      .select("life_experiences, custom_focus_areas, focus_area_context, tone_preferences, pronouns")
+      .select("life_experiences, custom_focus_areas, focus_area_context, tone_preferences, pronouns, focus_areas_updated_at")
       .eq("id", user.id)
       .maybeSingle();
+    // Remembered so a slow run started before a newer focus-area edit never
+    // overwrites the plan built for the newer selection.
+    const focusAreasStamp: string | null = (profile as any)?.focus_areas_updated_at ?? null;
 
     // Server-side, not client-trusted — reused by buildGoalConcern() below
     // to give the person's own set wellbeing goal a guaranteed daily step.
@@ -2221,7 +2224,30 @@ Deno.serve(async (req) => {
       );
     }
 
-    if (rows.length > 0) {
+    // A newer focus-area edit happened while this run was composing: its own
+    // run will write the plan, so this stale one must not overwrite it.
+    const { data: latestProfile } = await admin
+      .from("profiles").select("focus_areas_updated_at").eq("id", user.id).maybeSingle();
+    const staleRun = ((latestProfile as any)?.focus_areas_updated_at ?? null) !== focusAreasStamp;
+
+    if (rows.length > 0 && !staleRun) {
+      // A step already finished today stays finished when the plan is rebuilt.
+      const { data: priorRows } = await admin
+        .from("focus_recommendations")
+        .select("title, status, completed_at")
+        .eq("user_id", user.id)
+        .eq("focus_date", today);
+      const doneByTitle = new Map<string, any>();
+      for (const p of (priorRows as any[]) ?? []) {
+        if ((p.status === "completed" || p.status === "skipped") && typeof p.title === "string") {
+          doneByTitle.set(p.title.trim().toLowerCase(), p);
+        }
+      }
+      for (const r of rows) {
+        const prior = doneByTitle.get(String(r.title ?? "").trim().toLowerCase());
+        if (prior) { r.status = prior.status; r.completed_at = prior.completed_at; }
+        else r.completed_at = null;
+      }
       // Upsert on the unique (user_id, focus_date, slot) index so concurrent
       // invocations don't collide between the delete+insert race window.
       const { error: upsertErr } = await admin
