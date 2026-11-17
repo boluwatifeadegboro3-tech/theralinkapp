@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Percuma",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Tahunan"
+  },
+  "features": {
+    "basicCheckins": "3 semakan Thera sehari",
+    "basicGrounding": "Alat asas membumikan diri & pernafasan",
+    "breathPacing": "Latihan rentak pernafasan",
+    "readOnlyContent": "Perpustakaan sumber kesihatan mental",
+    "limitedSpiral": "1 Pemutus Spiral sehari",
+    "limitedCalmNow": "2 sesi Calm-Now sehari",
+    "unlimitedAI": "Thera tanpa had. Teman AI anda mengingati anda",
+    "fullSpiral": "Pemutus Spiral segera. Bila-bila masa, tanpa had",
+    "unlimitedCalmNow": "Calm-Now atas permintaan. Tiada had harian",
+    "personalizedRegulation": "Pengawalan diperibadikan. Disesuaikan dengan apa yang berkesan untuk anda",
+    "contextAware": "Respons peka konteks yang belajar daripada anda",
+    "nightMode": "Sokongan waktu malam. Sentiasa ada apabila keadaan paling sukar",
+    "humanCoaching": "Akses bimbingan manusia secara 1-ke-1",
+    "prioritySupport": "Sokongan keutamaan & akses awal kepada ciri baharu",
+    "fourMonthsFree": "4 bulan percuma. Nilai terbaik"
+  },
+  "upgrade": {
+    "title": "Naik Taraf ke Premium",
+    "subtitle": "Buka kit alat kesejahteraan mental anda sepenuhnya",
+    "monthly": "Bulanan",
+    "yearly": "Tahunan",
+    "save": "Jimat {{percent}}%",
+    "perMonth": "/bulan",
+    "perYear": "/tahun",
+    "subscribe": "Langgan",
+    "currentPlan": "Pelan Semasa",
+    "earlyBird": "Harga awal"
+  },
+  "gate": {
+    "title": "Ciri Premium",
+    "description": "Ciri ini memerlukan langganan Premium",
+    "unlock": "Buka dengan Premium",
+    "learnMore": "Ketahui Lebih Lanjut"
+  },
+  "limit": {
+    "title": "Had Penggunaan Dicapai",
+    "aiMessages": "Anda telah menggunakan semakan Thera anda untuk hari ini",
+    "spiral": "Anda telah mencapai had harian Pemutus Spiral anda",
+    "calmNow": "Anda telah mencapai had harian Calm-Now anda",
+    "upgradePrompt": "Naik taraf untuk akses tanpa had"
+  },
+  "manage": {
+    "title": "Urus Langganan",
+    "currentPlan": "Pelan Semasa",
+    "nextBilling": "Tarikh Pengebilan Seterusnya",
+    "cancel": "Batalkan Langganan",
+    "resume": "Sambung Semula Langganan",
+    "updatePayment": "Kemas Kini Kaedah Pembayaran"
+  },
+  "referral": {
+    "title": "Rujuk Rakan",
+    "description": "Dapatkan {{days}} hari percuma bagi setiap rakan yang mendaftar",
+    "yourCode": "Kod Rujukan Anda",
+    "copy": "Salin Kod",
+    "copied": "Disalin!",
+    "share": "Kongsi",
+    "referrals": "Rujukan Anda",
+    "pending": "Belum Selesai",
+    "converted": "Berjaya"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Pemutus Spiral",
+        "benefit": "Sokongan krisis tanpa had apabila anda paling memerlukannya"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Teknik menenangkan diri yang diperibadikan tanpa had"
+      },
+      "aiChat": {
+        "title": "Semakan AI",
+        "benefit": "Perbualan tanpa had dengan teman AI anda"
+      }
+    },
+    "dailyLimitReached": "Had Harian Dicapai",
+    "usedAllowance": "Anda telah menggunakan peruntukan {{feature}} harian anda.",
+    "resetsIn_one": "Ditetapkan semula dalam {{count}} jam",
+    "resetsIn_other": "Ditetapkan semula dalam {{count}} jam",
+    "upgradeToPremium": "Naik Taraf ke Premium",
+    "monthly": "Bulanan",
+    "annual": "Tahunan",
+    "perYear": "/thn",
+    "maybeLater": "Mungkin kemudian"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Ralat",
+    "checkoutErrorDesc": "Gagal memulakan pembayaran. Sila cuba lagi.",
+    "manageErrorDesc": "Gagal membuka pengurusan langganan.",
+    "premiumActive": "Premium Aktif",
+    "renewsOn": "Diperbaharui pada {{date}}",
+    "manageSubscription": "Urus Langganan",
+    "upgradeToPremium": "Naik Taraf ke Premium",
+    "unlimitedAiChat": "Sembang AI tanpa had & banyak lagi",
+    "upgrade": "Naik Taraf",
+    "premium": "Premium",
+    "monthly": "Bulanan",
+    "annual": "Tahunan",
+    "perMonth": "/bulan",
+    "perYear": "/tahun",
+    "subscribeMonthly": "Langgan Bulanan",
+    "subscribeAnnually": "Langgan Tahunan"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Bimbingan AI tanpa had dengan memori",
+      "unlimitedSpiralCalmNow": "Pemutus Spiral & Calm-Now tanpa had",
+      "contextAware": "Respons diperibadikan yang peka konteks",
+      "nightMode": "Mod waktu malam",
+      "priorityAccess": "Akses keutamaan kepada ciri baharu"
+    },
+    "welcomeTitle": "Selamat Datang ke Premium! 🎉",
+    "thankYou": "Terima kasih kerana melanggan! Anda kini mempunyai akses kepada semua ciri premium.",
+    "unlockedFeatures": "Ciri-ciri yang telah dibuka untuk anda:",
+    "receiptNotice": "Resit telah dihantar ke e-mel anda daripada Stripe.",
+    "tryAiCoaching": "Cuba Bimbingan AI Sekarang",
+    "continueToDashboard": "Teruskan ke Papan Pemuka"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Had harian dicapai",
+    "usedAllMessages": "Anda telah menggunakan kesemua {{limit}} mesej AI percuma untuk hari ini. Naik taraf ke Premium untuk perbualan tanpa had.",
+    "upgradeToPremium": "Naik Taraf ke Premium",
+    "messagesLeft_one": "{{count}} mesej lagi hari ini",
+    "messagesLeft_other": "{{count}} mesej lagi hari ini",
+    "upgrade": "Naik Taraf"
+  },
+  "page": {
+    "meta": {
+      "title": "Langganan | Theralink",
+      "description": "Urus langganan Theralink anda."
+    },
+    "backToDashboard": "Kembali ke papan pemuka",
+    "heading": "Langganan"
+  }
+}
