@@ -1,3 +1,4 @@
+import { assignmentRoute } from '@/lib/assignmentRoutes';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Heart, ArrowLeft, Send } from 'lucide-react';
@@ -123,6 +124,10 @@ export function SuggestResourceDialog({
     const opt = assignableOptions(type).find((o) => o.id === target);
     return opt ? { title: t('suggestResourceDialog.tryPrefix', { label: opt.label }), target, detail: opt.label } : null;
   })();
+
+  const previewPath = draft && type !== 'external_link' && type !== 'custom'
+    ? assignmentRoute({ assignment_type: type, suggestion_type: type, suggestion_target: draft.target, title: draft.title })
+    : null;
 
   const typeLabel = (v: SuggestionType) => ({
     skill: t('suggestResourceDialog.typeSkill'),
@@ -324,6 +329,20 @@ export function SuggestResourceDialog({
               {type === 'journal_prompt' && <p className="text-sm text-foreground/80 italic">“{draft.detail}”</p>}
               {draft.url && <a href={draft.url} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-primary underline underline-offset-4">{draft.url}</a>}
               {note.trim() && <p className="text-sm text-foreground/80 border-l-2 border-primary/40 pl-3">{note.trim()}</p>}
+              <div className="rounded-xl bg-background/70 p-3 space-y-1">
+                <p className="text-xs font-medium text-foreground">{t('suggestResourceDialog.whatTheyDo', 'What they will be asked to do')}</p>
+                <p className="text-sm text-foreground/80">
+                  {type === 'journal_prompt' ? t('suggestResourceDialog.doJournal', 'Write a short journal entry answering this prompt, then save it.')
+                    : type === 'external_link' ? t('suggestResourceDialog.doLink', 'Open this link, then mark it done and leave you a note.')
+                    : type === 'custom' ? t('suggestResourceDialog.doCustom', 'Try this in their own time, then mark it done and leave you a note.')
+                    : t('suggestResourceDialog.doTool', 'Open “{{label}}” in Theralink, follow its steps, then mark it done.', { label: draft.detail })}
+                </p>
+                {previewPath && (
+                  <a href={previewPath} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-primary underline underline-offset-4">
+                    {t('suggestResourceDialog.tryIt', 'Go through it yourself first (opens in a new tab)')}
+                  </a>
+                )}
+              </div>
               <p className="text-xs text-muted-foreground">
                 {typeLabel(type)} · {t('suggestResourceDialog.previewWhere', 'Shows on their home screen and in My therapist')}
               </p>

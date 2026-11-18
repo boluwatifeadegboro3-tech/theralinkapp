@@ -44,13 +44,13 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
       {/* Recent assignments list */}
       <div className="rounded-2xl border border-border bg-card overflow-hidden">
         <div className="px-4 py-3 border-b border-border bg-muted/30">
-          <h3 className="text-sm font-semibold text-foreground">{t('betweenSessionActivity.recentAssignments')}</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t('betweenSessionActivity.historyTitle', 'History of everything you have sent')}</h3>
         </div>
         {assignments.length === 0 ? (
           <EmptyState title={t('betweenSessionActivity.noAssignments')} compact />
         ) : (
           <div className="divide-y divide-border">
-            {assignments.slice(0, 20).map(a => {
+            {assignments.map(a => {
               const statusColor = a.status === 'completed'
                 ? 'bg-green-500/10 text-green-700 dark:text-green-400'
                 : a.due_date && new Date(a.due_date) < new Date()
@@ -63,8 +63,9 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{a.title}</p>
                     <p className="text-[11px] text-muted-foreground">
-                      {a.client?.nickname || t('betweenSessionActivity.clientFallback')} · {a.assignment_type}
+                      {a.client?.nickname || t('betweenSessionActivity.clientFallback')} · {a.assignment_type.replace(/_/g, ' ')} · {t('betweenSessionActivity.sentOn', 'Sent {{date}}', { date: new Date(a.created_at).toLocaleDateString() })}
                     </p>
+                    {a.instructions && <p className="text-xs text-foreground/70 mt-1 line-clamp-3">{a.instructions}</p>}
                   </div>
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${statusColor}`}>
                     {a.status}

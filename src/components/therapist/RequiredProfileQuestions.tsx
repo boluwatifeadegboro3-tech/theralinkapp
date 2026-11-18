@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
+import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 const MIN_LENGTH = 30;
 
@@ -20,6 +21,8 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
   const [sliding, setSliding] = useState(false);
   const [slidingNote, setSlidingNote] = useState('');
   const [saving, setSaving] = useState(false);
+  // Holds the one-pop-up slot so the tour waits until this is answered.
+  const canShow = useOverlaySlot('required-profile', OVERLAY_PRIORITY.requiredProfile, open);
 
   useEffect(() => {
     let cancelled = false;
@@ -60,7 +63,7 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={() => { /* cannot be dismissed */ }}>
+    <Dialog open={open && canShow} onOpenChange={() => { /* cannot be dismissed */ }}>
       <DialogContent
         className="max-w-lg [&>button]:hidden"
         onEscapeKeyDown={(e) => e.preventDefault()}

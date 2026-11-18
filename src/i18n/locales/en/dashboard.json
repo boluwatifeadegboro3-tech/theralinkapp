@@ -1789,7 +1789,7 @@
       },
       "workspace": {
         "title": "Workspace",
-        "body": "Draft session notes, prep for upcoming sessions, and keep your own working documents.",
+        "body": "Your control room for each client. Pick a client, then prep for sessions, write notes, set goals, and Assign or Suggest something. Before anything is sent you see exactly what they will get. The Activity tab is the history of everything you have sent and what they completed.",
         "actionLabel": "Open workspace"
       },
       "insights": {

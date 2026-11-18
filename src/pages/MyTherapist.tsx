@@ -738,11 +738,14 @@ export default function MyTherapist() {
                 </CardContent>
               </Card>
             ) : (
-              assignments.map(a => {
+              [...assignments].sort((x, y) => Number(x.status === 'completed') - Number(y.status === 'completed')).map((a, i, arr) => {
+                const showPastHeading = a.status === 'completed' && (i === 0 || arr[i - 1].status !== 'completed');
                 const startPath = getStartPath(a);
                 const isPending = a.status !== 'completed';
                 return (
-                  <Card key={a.id} className={`border-border/50 ${isPending ? 'border-primary/20' : ''}`}>
+                  <div key={a.id} className="space-y-3">
+                  {showPastHeading && <h3 className="pt-2 text-sm font-semibold text-muted-foreground">{t('myTherapist.pastHistory', 'History: done before')}</h3>}
+                  <Card className={`border-border/50 ${isPending ? 'border-primary/20' : ''}`}>
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
                         <div className="p-2 rounded-full bg-primary/10 text-primary mt-0.5 shrink-0">
@@ -794,6 +797,7 @@ export default function MyTherapist() {
                       </div>
                     </CardContent>
                   </Card>
+                  </div>
                 );
               })
             )}

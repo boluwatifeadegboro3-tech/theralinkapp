@@ -62,6 +62,7 @@ export function useOverlaySlot(id: string, priority: number, wants: boolean): bo
 }
 
 export const OVERLAY_PRIORITY = {
+  requiredProfile: 110,
   tour: 100,
   subscriptionSuccess: 90,
   day14: 40,
