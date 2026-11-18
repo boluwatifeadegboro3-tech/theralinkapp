@@ -1446,7 +1446,13 @@ interface ContextStep { title: string; body: string; reason: string; duration: n
 function contextualSteps(c: Concern, hour: number): ContextStep[] {
   const label = c.label;
   const ctx = (c.context ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
-  const about = ctx ? `"${ctx}"` : label.toLowerCase();
+  // Taxonomy ids read badly mid-sentence ("around feel stuck"), so phrase them.
+  const lower = label.toLowerCase();
+  const phrased = lower === "everything too much" ? "everything feeling too much"
+    : lower === "sleep stopped working" ? "your sleep"
+    : lower.startsWith("feel ") ? `feeling ${lower.slice(5)}`
+    : lower;
+  const about = ctx ? `"${ctx}"` : phrased;
   const text = `${label} ${ctx}`.toLowerCase();
   const later = hour < 12 ? "this afternoon" : hour < 18 ? "this evening" : "before bed";
   const has = (re: RegExp) => re.test(text);
@@ -1455,7 +1461,19 @@ function contextualSteps(c: Concern, hour: number): ContextStep[] {
     out.push({ title: "Write one calm sentence to say", body: `Write the one thing you want them to understand about ${about}, in a single sentence starting with "I feel". Keep it on your phone for the next conversation.`, reason: `This gives you clear words ready for ${about}, so the next moment is less likely to escalate.`, duration: 5, route: null, category: "relationships" });
     out.push({ title: "Set one small boundary", body: `Pick one specific thing about ${about} you will step back from today, and decide exactly what you'll say if it comes up.`, reason: `This protects your energy around ${about} without needing a big confrontation.`, duration: 8, route: "/tools/boundary-builder", category: "relationships" });
   }
-  if (has(/work|job|study|exam|school|uni|deadline|burnout|overwhelm|money|debt|bill/)) {
+  if (has(/too much|overwhelm|swamped|drowning/)) {
+    out.push({ title: "Empty your head onto paper", body: `Write down everything on your mind about ${about} for two minutes, then circle the one thing that matters most today.`, reason: `This makes ${about} smaller by getting it out of your head and onto one page.`, duration: 3, route: null, category: "practical" });
+    out.push({ title: "Take a 3-minute overwhelm reset", body: `When ${about} starts to build, stop and follow the short overwhelm reset before you carry on.`, reason: `This lowers the pressure in your body before you decide what to do next.`, duration: 3, route: "/moments/overwhelmed", category: "body" });
+  }
+  if (has(/stuck|motivat|procrastinat|can't start|cannot start|no energy to start/)) {
+    out.push({ title: "Do just the first two minutes", body: `Pick one thing you've been putting off around ${about} and do only the first two minutes of it. Stopping after that is fine.`, reason: `Starting tiny gets you moving without needing motivation first.`, duration: 2, route: null, category: "practical" });
+    out.push({ title: "Change where you are for 10 minutes", body: `Move to a different room, or step outside, for ten minutes. Notice whether ${about} feels any different there.`, reason: `A change of setting can loosen the feeling of being stuck.`, duration: 10, route: null, category: "body" });
+  }
+  if (has(/numb|empty|flat|disconnect|nothing/)) {
+    out.push({ title: "Wake up one sense", body: `Hold something cold, taste something strong, or step outside and name three things you can hear. Notice even a small change in ${about}.`, reason: `Strong, simple sensations can gently reconnect you with your body when you feel numb.`, duration: 2, route: "/moments/ground", category: "body" });
+    out.push({ title: "Do one small thing you used to like", body: `Choose one thing you used to enjoy (a song, a snack, a short walk) and do it for five minutes, even if you don't feel like it.`, reason: `Doing comes before feeling: small pleasant actions can slowly bring feeling back.`, duration: 5, route: null, category: "connection" });
+  }
+  if (has(/\b(work|job|study|exam|school|uni|deadline|burnout|money|debt|bills?)\b/)) {
     out.push({ title: "Name the next 10-minute task", body: `Write down the single smallest next step for ${about}, set a 10-minute timer, and do only that.`, reason: `This turns ${about} into something small enough to start.`, duration: 10, route: null, category: "practical" });
     out.push({ title: `Plan a clear stop ${later}`, body: `Choose a time ${later} when you stop thinking about ${about}, and one thing you'll do instead.`, reason: `This gives ${about} an edge so it doesn't fill the whole day.`, duration: 3, route: null, category: "practical" });
   }
@@ -1471,7 +1489,7 @@ function contextualSteps(c: Concern, hour: number): ContextStep[] {
   if (has(/self|confiden|critic|esteem|body|worth/)) {
     out.push({ title: "Answer the inner critic once", body: `Write the harshest thought you've had today about ${about}, then rewrite it the way you'd say it to a friend.`, reason: `This softens the voice that makes ${about} heavier.`, duration: 5, route: "/tools/inner-critic", category: "thoughts" });
   }
-  out.push({ title: `Write what ${label.toLowerCase()} needs today`, body: `Write two lines: what ${about} feels like right now, and one thing that would make it 5% easier today. Then do that one thing.`, reason: `This uses your own words about ${about} to choose a step that actually fits.`, duration: 5, route: null, category: "reflection" });
+  out.push({ title: "Write what would make today 5% easier", body: `Write two lines: what ${about} feels like right now, and one thing that would make it 5% easier today. Then do that one thing.`, reason: `This uses your own words about ${about} to choose a step that actually fits.`, duration: 5, route: null, category: "reflection" });
   out.push({ title: `Take a 5-minute reset ${later}`, body: `${later[0].toUpperCase()}${later.slice(1)}, step away for five minutes — walk, stretch or slow your breathing — and notice how ${about} sits afterwards.`, reason: `This gives your body a break from carrying ${about}.`, duration: 5, route: "/tools/breathing", category: "body" });
   return out;
 }
@@ -2272,7 +2290,7 @@ Deno.serve(async (req) => {
       // A step already finished today stays finished when the plan is rebuilt.
       const { data: priorRows } = await admin
         .from("focus_recommendations")
-        .select("title, status, completed_at")
+        .select("*")
         .eq("user_id", user.id)
         .eq("focus_date", today);
       const doneByTitle = new Map<string, any>();
@@ -2281,10 +2299,29 @@ Deno.serve(async (req) => {
           doneByTitle.set(p.title.trim().toLowerCase(), p);
         }
       }
+      const matched = new Set<string>();
       for (const r of rows) {
-        const prior = doneByTitle.get(String(r.title ?? "").trim().toLowerCase());
-        if (prior) { r.status = prior.status; r.completed_at = prior.completed_at; }
+        const key = String(r.title ?? "").trim().toLowerCase();
+        const prior = doneByTitle.get(key);
+        if (prior) { r.status = prior.status; r.completed_at = prior.completed_at; matched.add(key); }
         else r.completed_at = null;
+      }
+      // A finished step the new plan didn't re-create is kept (in a free
+      // extra slot) while its focus area is still selected, so finishing a
+      // step and then changing focus areas never erases what was done.
+      const currentConcerns = new Set(rows.map((r) => String(r.concern ?? "").trim().toLowerCase()));
+      const taken = new Set(rows.map((r) => String(r.slot)));
+      let freeExtra = 1;
+      for (const [key, prior] of doneByTitle) {
+        if (matched.has(key)) continue;
+        if (!currentConcerns.has(String(prior.concern ?? "").trim().toLowerCase())) continue;
+        while (taken.has(`extra_${freeExtra}`)) freeExtra++;
+        const slot = `extra_${freeExtra}`;
+        taken.add(slot);
+        // Copy only the columns new rows carry, so the batch shares one shape.
+        const keep: Record<string, unknown> = {};
+        for (const k of Object.keys(rows[0])) if (k in prior) keep[k] = prior[k];
+        rows.push({ ...keep, slot, language: requestedLanguage, status: prior.status, completed_at: prior.completed_at } as any);
       }
       // Upsert on the unique (user_id, focus_date, slot) index so concurrent
       // invocations don't collide between the delete+insert race window.
