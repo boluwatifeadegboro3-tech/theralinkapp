@@ -32,3 +32,20 @@ describe('time of day step order', () => {
   it('leads with the evening step at 6pm', () => { expect(orderForNow(steps, 18)[0].slot).toBe('tonight'); });
   it('keeps every step', () => { expect(orderForNow(steps, 14)).toHaveLength(3); expect(slotsForHour(3)).toEqual(['tonight']); });
 });
+
+import { dayPartLabel } from '@/lib/timeOfDayFit';
+describe('early morning (4am) follows the clock', () => {
+  it('calls 4am the morning, not the evening', () => {
+    expect(dayPartLabel(4)).toBe('This morning');
+    expect(dayPartLabel(3)).toBe('Tonight');
+    expect(dayPartLabel(17)).toBe('This evening');
+  });
+  it('leads with a morning step at 4am', () => {
+    expect(slotsForHour(4)).toEqual(['right_now', 'later_today']);
+    expect(orderForNow([{ slot: 'tonight' }, { slot: 'right_now' }], 4)[0].slot).toBe('right_now');
+  });
+  it('hides a bedtime step at 4am', () => {
+    expect(isPastItsTime('4-7-8 breathing at bedtime', 4)).toBe(true);
+    expect(isPastItsTime('4-7-8 breathing at bedtime', 3)).toBe(false);
+  });
+});

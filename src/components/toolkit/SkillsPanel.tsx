@@ -10,6 +10,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import type { TFunction } from 'i18next';
+import { SKILL_CATEGORY_HINT } from '@/lib/toolkitGuidance';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { finishFocusStep } from '@/lib/focusActionPlan';
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
@@ -30,11 +33,15 @@ function categoryLabel(t: TFunction): Record<string, string> {
  * over time, as opposed to the one-off tools you open in a hard moment.
  */
 export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
-  const { t } = useTranslation('skills');
+  const { t, i18n } = useTranslation('skills');
   const { user } = useAuth();
   const { skills, streak, isLoading, logPractice, getSkillPracticeCount, getSkillConfidence } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
   const [search, setSearch] = useState(initialSearch);
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  // Opened from Today's Focus: finishing the practice counts the step done.
+  const focusStepId = params.get('from') === 'right_now' ? params.get('step') : null;
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- seeds editable search state from a prop whenever it changes; search is otherwise freely user-edited, not purely derivable
@@ -66,6 +73,10 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   const handleComplete = async (data: { skillId: string; durationSeconds: number; notes?: string; confidenceRating?: number }) => {
     await logPractice(data);
     if (!user) return;
+    if (focusStepId) {
+      const next = await finishFocusStep(focusStepId, user.id);
+      navigate(next ?? '/dashboard');
+    }
     const { data: practiceLogs } = await supabase.from('skill_practice_log').select('skill_id').eq('user_id', user.id);
     await checkAndUnlockAchievements({
       skillCount: new Set(practiceLogs?.map((p) => p.skill_id) || []).size,
@@ -102,6 +113,9 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           </Button>
         ))}
       </div>
+      {category !== 'all' && (i18n.language ?? 'en').startsWith('en') && SKILL_CATEGORY_HINT[category] && (
+        <p className="-mt-2 mb-5 text-sm text-muted-foreground">{SKILL_CATEGORY_HINT[category]}.</p>
+      )}
 
       {isLoading ? (
         <div className="grid gap-4 md:grid-cols-2">

@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { Skill } from '@/hooks/useSkillPractice';
 import { SkillMasteryBadge } from './SkillMasteryBadge';
+import { skillWhenToUse } from '@/lib/toolkitGuidance';
 
 const iconMap: Record<string, React.ElementType> = {
   Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
@@ -60,7 +61,8 @@ export const SkillCard = memo(function SkillCard({
   onPractice,
   compact = false 
 }: SkillCardProps) {
-  const { t } = useTranslation('skills');
+  const { t, i18n } = useTranslation('skills');
+  const whenToUse = (i18n.language ?? 'en').startsWith('en') ? skillWhenToUse(skill.name) : null;
   const IconComponent = iconMap[skillIconName(skill)] || Heart;
 
   if (compact) {
@@ -129,9 +131,15 @@ export const SkillCard = memo(function SkillCard({
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground mb-4 line-clamp-2 leading-relaxed">
+      <p className="text-xs text-muted-foreground leading-relaxed">
         {skill.description}
       </p>
+      {whenToUse && (
+        <p className="mt-2 rounded-lg bg-muted px-3 py-2 text-xs leading-relaxed text-foreground">
+          <span className="font-semibold">Use it when: </span>{whenToUse}
+        </p>
+      )}
+      <div className="mb-4" />
 
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-border">
         <div className="flex items-center gap-3 text-xs text-muted-foreground" aria-live="polite">

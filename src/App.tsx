@@ -141,6 +141,7 @@ const Connections = lazyWithRetry(() => import("./pages/Connections"));
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
 import AppShell from "./components/AppShell";
+import { FocusStepFinishBar } from "./components/focus/FocusStepFinishBar";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -302,6 +303,7 @@ const RootLayout = () => {
               route change the tour itself triggers — a step's own spotlight
               can live on any page, not just the one the tour started on. */}
           <AppTour />
+          <FocusStepFinishBar />
         </AppShell>
       </Suspense>
     </ErrorBoundary>

@@ -61,7 +61,7 @@ function adaptiveSubline(checkIns: CheckInLite[], focusIds: string[], t: TFuncti
 function greetingFor(t: TFunction): string {
   const h = new Date().getHours();
   if (h < 12) return t('heroGreeting.goodMorning');
-  if (h < 18) return t('heroGreeting.goodAfternoon');
+  if (h < 17) return t('heroGreeting.goodAfternoon');
   return t('heroGreeting.goodEvening');
 }
 

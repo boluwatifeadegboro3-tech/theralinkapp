@@ -15,6 +15,7 @@ import { useSmartBack } from '@/hooks/useSmartBack';
 import { BookmarkButton } from '@/components/tracks/BookmarkButton';
 import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
 import { findGuideForTool } from '@/config/libraryGuides';
+import { toolWhenToUse } from '@/lib/toolkitGuidance';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -128,6 +129,8 @@ function SavedExercisesSection({
 
 // ─── Tool card ───────────────────────────────────────────────────────────────
 function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void; photo: string }) {
+  const { i18n } = useTranslation('tools');
+  const whenToUse = (i18n.language ?? 'en').startsWith('en') ? toolWhenToUse(tool.id) : null;
   return (
     <button
       onClick={onClick}
@@ -143,6 +146,11 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
               {tool.title}
             </p>
             <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted-foreground">{tool.description}</p>
+            {whenToUse && (
+              <p className="mt-1.5 text-xs leading-snug text-foreground">
+                <span className="font-semibold">Use it when: </span>{whenToUse}
+              </p>
+            )}
             <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] text-secondary-foreground">
               <Clock className="h-3 w-3" aria-hidden /> {tool.time}
             </span>
@@ -158,7 +166,7 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
 export interface HubNav { title: string; back: () => void }
 
 export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: (active: boolean) => void; onNavChange?: (nav: HubNav | null) => void } = {}) {
-  const { t } = useTranslation('tools');
+  const { t, i18n } = useTranslation('tools');
   const { user } = useAuth();
   const SECTIONS = useNeedGroups(t);
   const allTools = SECTIONS.flatMap((s) => s.tools);
@@ -299,6 +307,12 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
         <section aria-label={t('guide.aria', { defaultValue: 'How to use this exercise' })} className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
           <p className="font-medium text-foreground">{t('guide.what', { defaultValue: 'What this is' })}</p>
           <p className="text-muted-foreground">{activeTool.description}</p>
+          {i18n.language?.startsWith('en') && toolWhenToUse(activeTool.id) && (
+            <>
+              <p className="mt-3 font-medium text-foreground">When to use it</p>
+              <p className="text-muted-foreground">{toolWhenToUse(activeTool.id)}</p>
+            </>
+          )}
           <p className="mt-3 font-medium text-foreground">{t('guide.how', { defaultValue: 'How to use it' })}</p>
           <ol className="list-decimal pl-5 text-muted-foreground">
             <li>{t('guide.step1', { defaultValue: 'Find somewhere you can pause for about {{time}}.', time: activeTool.time })}</li>

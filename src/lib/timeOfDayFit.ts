@@ -10,6 +10,13 @@ const OVERNIGHT = /\b(at [1-5] ?(am|a\.m\.)|[1-5] ?am\b|middle of the night|lie 
 const EVENING = /\b(before bed|bedtime|tonight|this evening|wind[- ]down|lights out)\b/i;
 const AFTERNOON = /\b(lunch|lunchtime|this afternoon|midday|mid-day)\b/i;
 
+/**
+ * The day restarts at 4am, the same hour the evening wind-down card on the
+ * dashboard hands back to Today's Focus, so the label, the greeting and the
+ * step order all agree with the clock.
+ */
+export const DAY_STARTS = 4;
+
 export type DayPart = 'morning' | 'afternoon' | 'evening';
 
 export function dayPartFor(hour: number): DayPart {
@@ -20,8 +27,9 @@ export function isPastItsTime(text: string, hour: number): boolean {
   if (hour >= 12 && MORNING.test(text)) return true;
   if ((hour >= 17 || hour < 6) && AFTERNOON.test(text)) return true;
   if (hour >= 6 && OVERNIGHT.test(text)) return true;
-  // Bedtime steps finished their night once morning arrives.
-  if (hour >= 6 && hour < 12 && EVENING.test(text)) return true;
+  // Bedtime steps belong to tonight, not to the morning: hidden from 4am
+  // (when the evening wind-down card hands back to Today's Focus) until noon.
+  if (hour >= DAY_STARTS && hour < 12 && EVENING.test(text)) return true;
   return false;
 }
 
@@ -34,7 +42,7 @@ export function fitsNow<T extends { title: string; body?: string | null; status?
 
 /** Which plan slots belong to the part of the day it is now. */
 export function slotsForHour(hour: number): string[] {
-  if (hour >= 17 || hour < 5) return ['tonight'];
+  if (hour >= 17 || hour < DAY_STARTS) return ['tonight'];
   if (hour >= 12) return ['this_afternoon', 'later_today'];
   return ['right_now', 'later_today'];
 }
@@ -47,5 +55,6 @@ export function orderForNow<T extends { slot?: string | null }>(items: T[], hour
 }
 
 export function dayPartLabel(hour: number): string {
-  return hour >= 17 || hour < 5 ? 'This evening' : hour >= 12 ? 'This afternoon' : 'This morning';
+  if (hour < DAY_STARTS) return 'Tonight';
+  return hour >= 17 ? 'This evening' : hour >= 12 ? 'This afternoon' : 'This morning';
 }
