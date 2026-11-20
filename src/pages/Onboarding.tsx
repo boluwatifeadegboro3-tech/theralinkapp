@@ -172,7 +172,7 @@ export default function Onboarding() {
     const owner = user?.id ?? 'guest';
     if (draftRestoredRef.current === owner) return;
     draftRestoredRef.current = owner;
-    let draft: OnboardingDraft | null = null;
+    let draft: OnboardingDraft | null;
     if (!user) {
       draft = readGuestDraft();
       const next = safeLocalPath(searchParams.get('next'));
@@ -185,6 +185,7 @@ export default function Onboarding() {
       if (guest) {
         clearGuestDraft();
         draft = guest;
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from an external store (on-device guest draft) on mount, not derivable from render
         if (guest.inviteCode) setInviteCode(guest.inviteCode);
         const after = safeLocalPath(guest.redirectAfter);
         if (after) {
@@ -196,7 +197,6 @@ export default function Onboarding() {
       }
     }
     if (!draft) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from an external store (localStorage draft) on mount, not derivable from render
     if (typeof draft.step === 'number' && draft.step >= 1 && draft.step <= TOTAL) setStep(draft.step);
     if (typeof draft.firstName === 'string') setFirstName(draft.firstName);
     if (draft.hasTherapist === 'yes' || draft.hasTherapist === 'no') setHasTherapist(draft.hasTherapist);

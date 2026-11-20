@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
@@ -80,7 +80,7 @@ export function GuidedStepsMoment({
   // Live stage, so a tap on a step card that is still fading out can never
   // advance (or finish) a second time.
   const stageRef = useRef(stage);
-  stageRef.current = stage;
+  useLayoutEffect(() => { stageRef.current = stage; }, [stage]);
 
   const current = steps[Math.min(stage, steps.length - 1)];
   const isLast = stage >= steps.length - 1;

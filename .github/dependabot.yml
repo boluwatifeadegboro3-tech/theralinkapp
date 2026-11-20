@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # typescript-eslint only supports TypeScript < 6.1; newer versions break npm ci and lint.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     groups:
       radix-ui:
         patterns:
