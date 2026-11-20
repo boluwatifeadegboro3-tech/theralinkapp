@@ -146,11 +146,7 @@ export function InnerCriticTranslator() {
             aria-label={showLibrary ? t('innerCriticTranslator.backToTranslator') : t('innerCriticTranslator.yourKinderVocabulary')}
           >
             <Book className="w-4 h-4" />
-            {savedTranslations.length > 0 && (
-              <span className="text-xs bg-primary/10 px-1.5 py-0.5 rounded-full">
-                {savedTranslations.length}
-              </span>
-            )}
+            <span className="text-xs">{showLibrary ? t('innerCriticTranslator.backToTranslator') : `Saved (${savedTranslations.length})`}</span>
           </Button>
         </div>
       </CardHeader>

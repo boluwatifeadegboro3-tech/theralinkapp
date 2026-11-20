@@ -1,31 +1,47 @@
 import { useState } from 'react';
 import { ThumbsUp, Minus, ThumbsDown, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { useTranslation } from 'react-i18next';
 
 export type FeedbackResponse = 'yes' | 'somewhat' | 'no';
 
 interface ExerciseFeedbackProps {
   onSubmit: (response: FeedbackResponse) => void;
+  /** Optional follow-up note, sent separately after the vote. */
+  onComment?: (response: FeedbackResponse, comment: string) => void;
 }
 
 /**
- * Lightweight, non-blocking "Was this helpful?" strip for ad-hoc Toolkit
- * exercises, backed by module_feedback (same shape as Tracks' module
- * feedback, extended with a tool_type column). Unlike Tracks' ModuleFeedback,
- * this isn't gated on a detected completion step -- the Toolkit has no
- * generic signal for when a standalone exercise is "done", so it's always
- * available while the tool is open rather than guessing at one.
+ * "Was this helpful?" strip. The vote is sent immediately; for Somewhat/No an
+ * optional follow-up note can be written and is sent afterwards.
  */
-export function ExerciseFeedback({ onSubmit }: ExerciseFeedbackProps) {
+export function ExerciseFeedback({ onSubmit, onComment }: ExerciseFeedbackProps) {
   const { t } = useTranslation('tools');
   const [submitted, setSubmitted] = useState<FeedbackResponse | null>(null);
+  const [comment, setComment] = useState('');
+  const [commentSent, setCommentSent] = useState(false);
 
   if (submitted) {
+    const askMore = onComment && submitted !== 'yes' && !commentSent;
+    const label = submitted === 'somewhat' ? 'What could be improved? (optional)' : 'What would you change? (optional)';
     return (
-      <div className="flex items-center gap-2 text-sm text-muted-foreground px-1">
-        <Check className="h-4 w-4 text-primary" />
-        {t('allToolsHub.feedback.thanks')}
+      <div className="space-y-3">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground px-1">
+          <Check className="h-4 w-4 text-primary" />
+          {t('allToolsHub.feedback.thanks')}
+        </div>
+        {askMore && (
+          <div className="space-y-2">
+            <label htmlFor="exercise-feedback-note" className="text-sm text-foreground">{label}</label>
+            <Textarea id="exercise-feedback-note" value={comment} maxLength={1000}
+              onChange={(e) => setComment(e.target.value)} className="min-h-[80px]" />
+            <Button size="sm" disabled={!comment.trim()}
+              onClick={() => { onComment!(submitted, comment.trim()); setCommentSent(true); }}>
+              Send note
+            </Button>
+          </div>
+        )}
       </div>
     );
   }
@@ -44,7 +60,7 @@ export function ExerciseFeedback({ onSubmit }: ExerciseFeedbackProps) {
           {t('allToolsHub.feedback.yes')}
         </Button>
         <Button variant="outline" size="sm" className="gap-1.5" onClick={() => submit('somewhat')}>
-          <Minus className="h-3.5 w-3.5 text-amber-500" />
+          <Minus className="h-3.5 w-3.5 text-muted-foreground" />
           {t('allToolsHub.feedback.somewhat')}
         </Button>
         <Button variant="outline" size="sm" className="gap-1.5" onClick={() => submit('no')}>

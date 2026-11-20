@@ -204,6 +204,22 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   const submitToolFeedback = (toolId: string, response: FeedbackResponse) => {
     if (!user) return;
     supabase.from('module_feedback').insert({ user_id: user.id, tool_type: toolId, response });
+    const name = SECTIONS.flatMap((s) => s.tools).find((tl) => tl.id === toolId)?.title ?? toolId;
+    void supabase.from('user_feedback').insert({
+      user_id: user.id, feedback_type: 'tool_helpful',
+      message: `Was this helpful? — ${name} (${toolId}): ${response}`,
+      page_url: window.location.href,
+    });
+  };
+
+  const submitToolComment = (toolId: string, response: FeedbackResponse, comment: string) => {
+    if (!user) return;
+    const name = SECTIONS.flatMap((s) => s.tools).find((tl) => tl.id === toolId)?.title ?? toolId;
+    void supabase.from('user_feedback').insert({
+      user_id: user.id, feedback_type: 'tool_helpful_note',
+      message: `Follow-up on ${name} (${toolId}), answered "${response}": ${comment.slice(0, 1000)}`,
+      page_url: window.location.href,
+    });
   };
 
   // Deep link straight into a tool: /tools?tool=behaviour-log
@@ -302,7 +318,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           />
         </div>
         <div key={activeTool.id} className="rounded-xl border border-border/60 bg-muted/20 px-4 py-3">
-          <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} />
+          <ExerciseFeedback onSubmit={(response) => submitToolFeedback(activeTool.id, response)} onComment={(response, comment) => submitToolComment(activeTool.id, response, comment)} />
         </div>
         <section aria-label={t('guide.aria', { defaultValue: 'How to use this exercise' })} className="rounded-xl border border-border bg-muted/40 p-4 text-sm leading-6">
           <p className="font-medium text-foreground">{t('guide.what', { defaultValue: 'What this is' })}</p>

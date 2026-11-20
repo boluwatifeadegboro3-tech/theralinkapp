@@ -17,6 +17,7 @@ import { CheckinCard } from '@/components/history/CheckinCard';
 import { RitualCard } from '@/components/history/RitualCard';
 import { ReflectionCard } from '@/components/history/ReflectionCard';
 import { MomentCard } from '@/components/history/MomentCard';
+import { GuideReflectionsSection } from '@/components/history/GuideReflectionsSection';
 import { historyEntryKind } from '@/lib/historyEntry';
 
 interface Row extends JournalEntryRow {
@@ -237,6 +238,8 @@ export default function History() {
               {t('historyPage.title')}
             </p>
           </div>
+
+          <GuideReflectionsSection />
 
           {/* One compact filter control */}
           <div

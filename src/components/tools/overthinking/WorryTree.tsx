@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
+import { worryTreeIdeas, isStuckAnswer } from '@/lib/worryTreeIdeas';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
@@ -34,6 +35,7 @@ export function WorryTree() {
   const queryClient = useQueryClient();
   
   const [step, setStep] = useState<Step>('identify');
+  const [showIdeas, setShowIdeas] = useState(false);
   const [session, setSession] = useState<WorrySession>({
     worry: '',
     isActionable: null,
@@ -77,6 +79,7 @@ export function WorryTree() {
 
   const handleReset = () => {
     setSession({ worry: '', isActionable: null });
+    setShowIdeas(false);
     setStep('identify');
   };
 
@@ -182,13 +185,30 @@ export function WorryTree() {
               className="min-h-[150px] resize-none"
             />
 
+            {(showIdeas || isStuckAnswer(session.actionPlan || '')) ? (
+              <div className="rounded-lg border border-border bg-muted/40 p-3 space-y-2">
+                <p className="text-sm font-medium">Not sure? Try one of these first steps:</p>
+                {worryTreeIdeas(session.worry).map((idea) => (
+                  <Button key={idea} type="button" variant="outline" size="sm"
+                    className="w-full h-auto py-2 justify-start text-left whitespace-normal"
+                    onClick={() => setSession({ ...session, actionPlan: idea })}>
+                    {idea}
+                  </Button>
+                ))}
+              </div>
+            ) : (
+              <Button type="button" variant="link" size="sm" className="px-0" onClick={() => setShowIdeas(true)}>
+                Not sure what to do? Help me break it down
+              </Button>
+            )}
+
             <div className="flex gap-2">
               <Button variant="ghost" onClick={() => setStep('actionable')}>
                 <ArrowLeft className="w-4 h-4 mr-2" /> {t('worryTree.back')}
               </Button>
               <Button
                 onClick={handleComplete}
-                disabled={!session.actionPlan?.trim() || saveSession.isPending}
+                disabled={!session.actionPlan?.trim() || isStuckAnswer(session.actionPlan) || saveSession.isPending}
                 className="flex-1"
               >
                 {t('worryTree.complete')} <CheckCircle2 className="w-4 h-4 ml-2" />
