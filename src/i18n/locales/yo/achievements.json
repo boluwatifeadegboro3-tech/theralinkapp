@@ -1,0 +1,56 @@
+{
+  "title": "Àwọn Àṣeyọrí",
+  "subtitle": "Tọpinpin ìtẹ̀síwájú rẹ kí o sì jo àwọn àmì ẹ̀yẹ",
+  "unlocked": "Ti Ṣí sílẹ̀!",
+  "locked": "Ti Tì",
+  "unlockedAt": "Ti ṣí sílẹ̀ ní {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Àṣeyọrí Ti Ṣí sílẹ̀!",
+    "congratulations": "Káàbọ̀!",
+    "youEarned": "O ti jo",
+    "badge": "àmì ẹ̀yẹ",
+    "continue": "Tẹ̀síwájú",
+    "awesome": "Àgbàyanu!"
+  },
+  "categories": {
+    "checkins": "Àyẹ̀wò-ìpò",
+    "tracks": "Àwọn Ìtọ́nisọ́nà",
+    "circles": "Àwọn Àyíká",
+    "skills": "Àwọn Ọgbọ́n",
+    "streaks": "Ọ̀wọ́n Ọjọ́",
+    "special": "Pàtàkì"
+  },
+  "badges": {
+    "first_checkin": "Àyẹ̀wò-ìpò Àkọ́kọ́",
+    "checkin_streak_7": "Jagunjagun Ọ̀sẹ̀",
+    "checkin_streak_30": "Akọ́ni Oṣù",
+    "morning_checkin": "Ẹyẹ Àfáàtàn",
+    "evening_checkin": "Òwìwí Alẹ́",
+    "first_track": "Olùbẹ̀rẹ̀ Ìtọ́nisọ́nà",
+    "track_complete": "Olùparí Ìtọ́nisọ́nà",
+    "all_tracks": "Aṣàgbàyọrí Ìtọ́nisọ́nà",
+    "first_circle": "Olùdara Àyíká",
+    "skill_master": "Ẹ̀gbọ́n Ọgbọ́n",
+    "first_skill": "Ìwà-ìṣe Àkọ́kọ́"
+  },
+  "descriptions": {
+    "first_checkin": "Parí àyẹ̀wò-ìpò ojoojúmọ́ àkọ́kọ́ rẹ",
+    "checkin_streak_7": "Ṣàyẹ̀wò ipò rẹ fún ọjọ́ méje ní ọ̀nà kan",
+    "checkin_streak_30": "Ṣàyẹ̀wò ipò rẹ fún ọjọ́ ọgbọ̀n ní ọ̀nà kan",
+    "morning_checkin": "Ṣàyẹ̀wò ipò rẹ ṣáájú aago mẹ́sàán àárọ̀",
+    "evening_checkin": "Ṣàyẹ̀wò ipò rẹ lẹ́yìn aago mẹ́jọ alẹ́",
+    "first_track": "Bẹ̀rẹ̀ ìtọ́nisọ́nà tí a darí àkọ́kọ́ rẹ",
+    "track_complete": "Parí ìtọ́nisọ́nà tí a darí kan",
+    "all_tracks": "Parí gbogbo àwọn ìtọ́nisọ́nà tí a darí",
+    "first_circle": "Darapọ̀ mọ́ àyíká ẹgbẹ́ àkọ́kọ́ rẹ",
+    "skill_master": "Ṣe àṣà ọgbọ́n ọ̀tọ̀ọ̀tọ̀ mẹ́wàá",
+    "first_skill": "Ṣe àṣà ọgbọ́n àkọ́kọ́ rẹ"
+  },
+  "list": {
+    "loading": "Ń kó àwọn àṣeyọrí jọ...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Kò sí àṣeyọrí tí a ti ṣí sílẹ̀ síbẹ̀.",
+    "keepGoing": "Máa tẹ̀síwájú láti jo àmì ẹ̀yẹ àkọ́kọ́ rẹ!"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Dáṣíbodù Ìṣàkóso",
+    "backToDashboard": "Dáṣíbodù"
+  },
+  "moderatorPage": {
+    "heading": "Ilé-Iṣẹ́ Alábòójútó",
+    "description": "Ṣàkóso àwọn àyíká, ṣàyẹ̀wò àwọn àmì, kí o sì pa àwùjọ mọ́ láàbò.",
+    "flagsFull": "Àwọn Àmì Ewu",
+    "flagsShort": "Àmì",
+    "circles": "Àyíká",
+    "strikes": "Ìkìlọ̀",
+    "logs": "Àkọsílẹ̀",
+    "couldNotLoad": "Kò lè kó {{what}} jọ",
+    "tryAgain": "Jọ̀wọ́ gbìyànjú padà.",
+    "flagResolved": "Àmì ti yanjú",
+    "flagResolvedDescription": "A ti ṣe àmì ewu náà bí ẹni tí ó ti yanjú.",
+    "genericError": "Àṣìṣe",
+    "failedToResolveFlag": "Kò lè yanjú àmì náà.",
+    "strikeAdded": "Ìkìlọ̀ ti fi kún",
+    "strikeCount": "Olùlò náà ní ìkìlọ̀ {{count}} báyìí.",
+    "failedToAddStrike": "Kò lè fi ìkìlọ̀ kún.",
+    "alreadyObserving": "Ó ti ń ṣàkíyèsí tẹ́lẹ̀",
+    "alreadyObservingDescription": "O ti jẹ́ olùṣàkíyèsí nínú àyíká yìí tẹ́lẹ̀.",
+    "joinedAsObserver": "Ti dara pọ̀ gẹ́gẹ́ bí olùṣàkíyèsí",
+    "joinedAsObserverDescription": "O lè wọlé sí ọ̀nà ìjápọ̀ ìpàdé àyíká yìí báyìí.",
+    "failedToJoinObserver": "Kò lè dara pọ̀ gẹ́gẹ́ bí olùṣàkíyèsí.",
+    "leftCircle": "Ti kúrò nínú àyíká",
+    "leftCircleDescription": "O kò ṣí ń ṣàkíyèsí àyíká yìí mọ́.",
+    "failedToLeaveCircle": "Kò lè kúrò nínú àyíká.",
+    "noMeetingLink": "Kò sí ọ̀nà ìjápọ̀ ìpàdé",
+    "noMeetingLinkDescription": "Ọ̀nà ìjápọ̀ ìpàdé kò sí fún àyíká yìí.",
+    "riskFlagsLoadLabel": "àwọn àmì ewu",
+    "moderationLogsLoadLabel": "àkọsílẹ̀ ìṣàkóso",
+    "circlesLoadLabel": "àwọn àyíká"
+  },
+  "tabs": {
+    "flags": "Àwọn Àmì Ewu",
+    "circles": "Àwọn Àyíká Mi",
+    "strikes": "Ìkìlọ̀",
+    "logs": "Àkọsílẹ̀"
+  },
+  "stats": {
+    "openFlags": "Àwọn Àmì Tí Ó Ṣí",
+    "assignedCircles": "Àwọn Àyíká Tí A Yàn",
+    "totalStrikes": "Àpapọ̀ Ìkìlọ̀",
+    "resolvedToday": "Ti Yanjú Lónìí"
+  },
+  "flags": {
+    "title": "Ìlà Àwọn Àmì Ewu",
+    "noFlags": "Kò sí àmì tí ó ṣí",
+    "priority": "Pàtàkì",
+    "high": "Gíga",
+    "medium": "Agbedemeji",
+    "low": "Kéékèèké",
+    "review": "Ṣàyẹ̀wò",
+    "resolve": "Yanjú",
+    "escalate": "Gbé Lọ Sí Alábòójútó Ńlá",
+    "user": "Olùlò",
+    "reason": "Ìdí",
+    "createdAt": "Àkókò Tí A Fi Àmì Sí",
+    "cardLabel": "Àmì Ewu",
+    "active": "Ń Ṣiṣẹ́",
+    "userMeta": "Olùlò: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Yanjú Àmì Ewu",
+    "resolveDialogDescription": "Fi àkọsílẹ̀ kún nípa bí a ṣe yanjú àmì yìí.",
+    "notesPlaceholder": "Àkọsílẹ̀ ìyanjú (kò pọndandan)...",
+    "cancel": "Fagilé",
+    "resolving": "Ń Yanjú...",
+    "markResolved": "Ṣàmì Rẹ̀ Bí Tí Ó Ti Yanjú"
+  },
+  "circles": {
+    "title": "Àwọn Àyíká Tí A Yàn",
+    "noCircles": "Kò sí àyíká tí a yàn",
+    "nextSession": "Ìpàdé Tókàn",
+    "members": "Àwọn Ọmọ Ẹgbẹ́",
+    "observe": "Ṣàkíyèsí",
+    "notes": "Àkọsílẹ̀ Ìpàdé"
+  },
+  "strikes": {
+    "title": "Àwọn Ìkìlọ̀ Olùlò",
+    "issueStrike": "Fún Ní Ìkìlọ̀",
+    "reason": "Ìdí",
+    "violationType": "Irú Ìrúfin",
+    "user": "Olùlò",
+    "issuedBy": "Ẹni Tí Ó Fún",
+    "issuedAt": "Àkókò Tí A Fún",
+    "noStrikes": "Kò sí ìkìlọ̀ tí a fún"
+  },
+  "logs": {
+    "title": "Àkọsílẹ̀ Ìṣàkóso",
+    "noLogs": "Kò sí àkọsílẹ̀",
+    "action": "Ìgbésẹ̀",
+    "moderator": "Alábòójútó",
+    "timestamp": "Àkókò",
+    "details": "Àlàyé"
+  },
+  "violations": {
+    "harassment": "Ìyọnu",
+    "spam": "Ìránṣẹ́ Àìwúlò",
+    "inappropriateContent": "Àkóónú Tí Kò Yẹ",
+    "privacyViolation": "Ìrúfin Ìpamọ́",
+    "other": "Mìíràn"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Alábòójútó",
+    "roleShort": "Alábò",
+    "dashboard": "Dáṣíbodù"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Àwọn Àmì Ewu Tí Ń Ṣiṣẹ́",
+    "activeCircles": "Àwọn Àyíká Tí Ń Ṣiṣẹ́",
+    "recentLogs": "Àkọsílẹ̀ Láìpẹ́",
+    "usersWithStrikes": "Àwọn Olùlò Tí Ó Ní Ìkìlọ̀"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Kò sí àkọsílẹ̀ ìṣàkóso síbẹ̀."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Kò sí àyíká tí ó wà."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Kò sí àmì ewu tí ń ṣiṣẹ́. Iṣẹ́ dáradára!"
+  },
+  "observableCircleCard": {
+    "observing": "Ń Ṣàkíyèsí",
+    "members": "{{count}}/10",
+    "joinMeeting": "Dara Pọ̀ Mọ́ Ìpàdé",
+    "leaving": "Ń Kúrò...",
+    "leave": "Kúrò",
+    "joining": "Ń Dara Pọ̀...",
+    "observe": "Ṣàkíyèsí"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Olùlò",
+    "strikeCount_one": "Ìkìlọ̀ {{count}}",
+    "strikeCount_other": "Ìkìlọ̀ {{count}}",
+    "addStrike": "Fi Ìkìlọ̀ Kún",
+    "confirmTitle": "Fi Ìkìlọ̀ Kún",
+    "confirmDescription": "Ṣé ó dá ọ lójú pé o fẹ́ fi ìkìlọ̀ kún {{name}}? Wọ́n ní ìkìlọ̀ {{count}} báyìí.",
+    "defaultUserLower": "olùlò yìí",
+    "cancel": "Fagilé",
+    "adding": "Ń Fi Kún..."
+  },
+  "strikesTab": {
+    "noStrikes": "Kò sí olùlò tí ó ní ìkìlọ̀."
+  }
+}

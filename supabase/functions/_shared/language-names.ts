@@ -29,6 +29,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   bn: "Bengali",
   ur: "Urdu",
   sw: "Swahili",
+  yo: "Yoruba",
 };
 
 /**

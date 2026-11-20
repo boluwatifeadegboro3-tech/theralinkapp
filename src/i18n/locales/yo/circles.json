@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Àwọn Àyíká Ìrànlọ́wọ́ Ẹgbẹ́",
+    "backToDashboard": "Dáṣíbodù"
+  },
+  "list": {
+    "myCircles": "Àwọn Àyíká Mi",
+    "availableCircles": "Àwọn Àyíká Tí Ó Wà",
+    "noCircles": "Kò sí àyíká tí ó wà",
+    "joinWaitlist": "Dara Pọ̀ Mọ́ Àkójọ Ìdúró"
+  },
+  "card": {
+    "members": "{{count}} ọmọ ẹgbẹ́",
+    "maxSize": "Tó pọ̀ jùlọ {{count}}",
+    "spotsLeft": "{{count}} ààyè tí ó kù",
+    "full": "Ti Kún",
+    "join": "Dara Pọ̀ Mọ́ Àyíká",
+    "leave": "Kúrò Nínú Àyíká",
+    "joined": "Ti Dara Pọ̀",
+    "waitlisted": "Lórí Àkójọ Ìdúró",
+    "nextSession": "Ìpàdé Tókàn",
+    "schedule": "Ìgbà"
+  },
+  "session": {
+    "notes": "Àkọsílẹ̀ Ìpàdé",
+    "keyTakeaways": "Àwọn Kókó Pàtàkì",
+    "actionItems": "Àwọn Ìgbésẹ̀ Tí A Óò Gbé",
+    "saveNotes": "Fi Àkọsílẹ̀ Pamọ́",
+    "noNotes": "Kò sí àkọsílẹ̀ síbẹ̀"
+  },
+  "agenda": {
+    "title": "Ètò Ìpàdé",
+    "objective": "Góńgó",
+    "steps": "Àwọn Ìgbésẹ̀ Ìjíròrò",
+    "exercise": "Eré Ìdárayá Tí A Darí"
+  },
+  "rules": {
+    "title": "Àwọn Ìlànà Àwùjọ",
+    "respectful": "Ní ọ̀wọ̀ kí o sì fi ìrànlọ́wọ́ hàn",
+    "confidential": "Pa àwọn ìjíròrò mọ́ ní ìkọ̀kọ̀",
+    "noAdvice": "Pín àwọn ìrírí, kì í ṣe ìmọ̀ràn",
+    "safeSpace": "Èyí jẹ́ ààyè tí ó láàbò"
+  },
+  "waitlist": {
+    "invited": "A Pè Ọ́!",
+    "spotAvailable": "Ààyè kan wà",
+    "acceptInvite": "Gba Ìpè",
+    "declineInvite": "Kọ̀",
+    "expiresIn": "Yóò parí ní wákàtí {{hours}}"
+  },
+  "topics": {
+    "anxiety": "Àníyàn",
+    "depression": "Ìsoríkọ́",
+    "burnout": "Àárẹ̀ Agbára",
+    "relationships": "Ìbáṣepọ̀",
+    "self-worth": "Iyì Ara Ẹni",
+    "overthinking": "Àríwò-Ìrònú",
+    "general": "Ìrànlọ́wọ́ Gbogbogbò"
+  },
+  "circlesPage": {
+    "title": "Àwọn Àyíká Ẹgbẹ́",
+    "subtitle": "Àwọn ìpàdé ìrànlọ́wọ́ ẹgbẹ́ tí a bójútó. Kò sí ìfiránṣẹ́ àṣírí. Àwọn ààlà tí ó láàbò.",
+    "pagePurpose": "Ṣàwárí àwọn ìrírí tí ó jọra pẹ̀lú tirẹ nínú àwọn àkójọpọ̀ ẹgbẹ́ kéékèèké tí a bójútó.",
+    "explainer": "Àwọn Àyíká jẹ́ ìpàdé ẹgbẹ́ tí ó ń lọ lọ́wọ́, tí alábòójútó ń darí. Alábòójútó tí a ti kọ́ ló ń bẹ̀rẹ̀ tí ó sì ń darí ìpàdé kọ̀ọ̀kan. Ìwọ yóò rí ọ̀nà ìjápọ̀ dídara pọ̀ ní kété tí o bá di ọmọ ẹgbẹ́.",
+    "riskFlagNotice": "Ààyè sí àwọn àyíká wà ní ìdínà fún ìgbà díẹ̀. Jọ̀wọ́ ṣàbẹ̀wò sí <link>ojú-ìwé Gba Ìrànlọ́wọ́</link>.",
+    "couldNotLoadCircles": "A kò lè kó àwọn àyíká jọ ní àsìkò yìí. Ìsopọ̀ rẹ tàbí tiwa lè ti ní ìṣòro.",
+    "noCirclesAvailable": "Kò sí àyíká tí ó ṣí sílẹ̀ láti dara pọ̀ mọ́ báyìí. Wo padà láìpẹ́.",
+    "tryAgain": "Gbìyànjú padà",
+    "allSessionsFull": "Gbogbo ìpàdé ti kún",
+    "allCirclesFullNotice": "Gbogbo àyíká fún kókó-ẹ̀kọ́ yìí ti kún báyìí. Dara pọ̀ mọ́ àkójọ ìdúró láti gbà ìfitónilétí nígbà tí ààyè bá ṣí sílẹ̀ tàbí tí a bá dá àyíká tuntun.",
+    "anotherCircle": "àyíká mìíràn",
+    "premiumGate": {
+      "title": "Àwọn Àyíká Ẹgbẹ́ Jẹ́ Ẹ̀yà Premium",
+      "description": "Sopọ̀ pẹ̀lú àwọn ẹlòmíràn tí ó wà lórí ìrìnàjò tí ó jọra nínú àwọn ìpàdé ẹgbẹ́ tí a bójútó, tí ó sì láàbò.",
+      "features": [
+        "Àwọn ẹgbẹ́ ìrànlọ́wọ́ 11 tí a dá lórí kókó-ẹ̀kọ́",
+        "Àwọn ìpàdé ọ̀sẹ̀ọ̀sẹ̀ tí ó ń lọ lọ́wọ́",
+        "Ìṣàkóso akọ́ṣẹ́mọṣẹ́",
+        "Àwọn ètò tí a tò délẹ̀"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Kò lè kó àwọn àyíká jọ",
+      "couldNotLoadDesc": "Fà láti ṣe ìmúdójúiwọ̀n tàbí gbìyànjú padà lẹ́yìn náà.",
+      "errorTitle": "Àṣìṣe",
+      "somethingWentWrong": "Nǹkan kan ṣìṣe.",
+      "onWaitlistTitle": "O wà lórí àkójọ ìdúró",
+      "onWaitlistDesc": "A óò fi tí ọ létí nígbà tí ààyè bá ṣí sílẹ̀ tàbí tí a bá ṣètò ìpàdé mìíràn.",
+      "alreadyInCircleTitle": "Ti wà nínú àyíká kan tẹ́lẹ̀",
+      "alreadyInCircleDesc": "O jẹ́ ọmọ ẹgbẹ́ {{circle}}. Kúrò níbẹ̀ kí o tó dara pọ̀ mọ́ mìíràn.",
+      "oneCircleAtATime": "O lè wà ní àyíká kan ṣoṣo ní àkókò kan náà. Kúrò nínú àyíká lọ́wọ́lọ́wọ́ rẹ ná.",
+      "alreadyMemberTitle": "Ti jẹ́ ọmọ ẹgbẹ́ tẹ́lẹ̀",
+      "alreadyMemberDesc": "O ti jẹ́ ọmọ ẹgbẹ́ tí ń ṣiṣẹ́ nínú àyíká yìí tẹ́lẹ̀.",
+      "joinedCircleTitle": "Ti dara pọ̀ mọ́ àyíká",
+      "joinedCircleDesc": "Káàbọ̀ sí àyíká náà! Wo ìgbà fún àwọn ìpàdé tí ń bọ̀.",
+      "leftCircleTitle": "Ti kúrò nínú àyíká",
+      "leftCircleDesc": "O ti kúrò nínú àyíká náà.",
+      "welcomeToCircleTitle": "Káàbọ̀ sí àyíká náà!",
+      "welcomeToCircleDesc": "O jẹ́ ọmọ ẹgbẹ́ tí ń ṣiṣẹ́ báyìí. Wo ìgbà fún àwọn ìpàdé tí ń bọ̀.",
+      "inviteDeclinedTitle": "Ìpè ti kọ̀",
+      "inviteDeclinedDesc": "A ti mú ọ kúrò nínú àkójọ ìdúró.",
+      "reportSubmittedTitle": "Ìròyìn ti fi ránṣẹ́",
+      "reportSubmittedDesc": "A dúpẹ́ fún ìrànlọ́wọ́ rẹ láti pa àwùjọ wa mọ́ láàbò."
+    }
+  },
+  "days": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "communityRulesCard": {
+    "title": "Àwọn Òfin Àwùjọ",
+    "rules": [
+      "Kò sí ìtọ́nisọ́nà ìpalára-ara-ẹni tàbí àlàyé ìwà ìkà.",
+      "Kò sí àyẹ̀wò àìsàn tàbí ìmọ̀ràn ìṣègùn.",
+      "Ní ọ̀wọ̀: kò sí ìyọnu, ìhàlẹ̀, ìkórìíra, tàbí ìfipá-mú.",
+      "Kò sí ìpòǹbélé, ìránṣẹ́ àìwúlò, tàbí ìwàásù lóde pèpéle.",
+      "Tẹ̀lé àwọn ètò ìpàdé àti ìdíwọ́n àkókò.",
+      "Ní ọ̀wọ̀ fún ìpamọ́. má ṣe pín àwọn àlàyé ara ẹni."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Ètò Ìpàdé: {{title}}",
+    "objective": "Góńgó",
+    "sessionSteps": "Àwọn Ìgbésẹ̀ Ìpàdé",
+    "guidedExercise": "Eré Ìdárayá Tí A Darí"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Ààyè kan ti ṣí sílẹ̀!",
+    "spotAvailableFor": "{{circleTitle}} ní ààyè kan tí ó wà fún ọ.",
+    "defaultCircleName": "Àyíká kan",
+    "acceptJoin": "Gba Kí O Sì Dara Pọ̀",
+    "decline": "Kọ̀",
+    "expired": "Ti Parí",
+    "remainingHoursMinutes": "{{hours}}wk {{minutes}}ìṣ tí ó kù",
+    "remainingMinutes": "{{minutes}}ìṣ tí ó kù"
+  },
+  "circleCard": {
+    "full": "Ti Kún",
+    "spotsLeft_one": "{{count}} ààyè tí ó kù",
+    "spotsLeft_other": "{{count}} ààyè tí ó kù",
+    "moderatorLed": "Alábòójútó-darí",
+    "member": "Ọmọ Ẹgbẹ́",
+    "joinMeeting": "Dara Pọ̀ Mọ́ Ìpàdé",
+    "leave": "Kúrò",
+    "reportDialogTitle": "Ròyìn Ìṣòro Kan",
+    "reportDialogDescription": "Ràn wá lọ́wọ́ láti pa àwùjọ mọ́ láàbò nípa ríròyìn ìbẹ̀rù kankan.",
+    "issueTypeLabel": "Irú Ìṣòro",
+    "selectIssueTypePlaceholder": "Yan irú ìṣòro",
+    "issueHarassment": "Ìyọnu",
+    "issueInappropriateContent": "Àkóónú Tí Kò Yẹ",
+    "issueCrisisBehavior": "Ìwà ìdààmú / ọ̀rọ̀ ìpalára-ara-ẹni",
+    "issueMedicalAdvice": "Ìmọ̀ràn ìṣègùn tí kò láàbò tàbí tí kò bá ẹ̀kọ́ mu",
+    "issueRuleViolation": "Ìrúfin òfin tàbí ààlà",
+    "issueSpam": "Ìránṣẹ́ Àìwúlò",
+    "issueOther": "Mìíràn",
+    "additionalNotesLabel": "Àwọn Àkọsílẹ̀ Síi (Kò Pọndandan)",
+    "additionalNotesPlaceholder": "Pèsè àlàyé síi tí ó bá wà...",
+    "submitReport": "Fi Ìròyìn Ránṣẹ́",
+    "onWaitlist": "Lórí Àkójọ Ìdúró",
+    "fullTryAnother": "Ti Kún. gbìyànjú ìpàdé mìíràn",
+    "joinWaitlist": "Dara Pọ̀ Mọ́ Àkójọ Ìdúró",
+    "join": "Dara Pọ̀"
+  },
+  "myCirclesSection": {
+    "heading": "Àyíká Mi",
+    "activeMember": "Ọmọ Ẹgbẹ́ Tí Ń Ṣiṣẹ́",
+    "scheduleTBC": "Ìgbà Kò Tí Ì Dá",
+    "dayPlural": "{{day}}",
+    "joinSession": "Dara Pọ̀ Mọ́ Ìpàdé",
+    "noLinkYet": "Kò sí ọ̀nà ìjápọ̀ síbẹ̀",
+    "leave": "Kúrò"
+  }
+}

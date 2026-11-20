@@ -1,0 +1,120 @@
+{
+  "description": "Àkójọ ọgbọ́n ìtọ́jú tirẹ ti {{count}}. Ọgbọ́n kọ̀ọ̀kan jẹ́ eré ìṣe tí o lè lò nígbàkigbà láti darí másùnmáwo, ṣàkóso ìmọ̀lára, kí o sì mọ ara le. Tẹ ọgbọ́n kankan láti mọ̀ síi kí o sì bẹ̀rẹ̀ àṣà.",
+  "header": {
+    "title": "Ilé-Ìkówèésí Ọgbọ́n Rẹ",
+    "backToDashboard": "Dáṣíbodù"
+  },
+  "search": {
+    "placeholder": "Wá nípa orúkọ ọgbọ́n, ẹ̀ka, tàbí ohun tí o nílò ìrànlọ́wọ́ nípa...",
+    "noResults": "A kò rí ọgbọ́n kankan tí ó bá àwárí rẹ mu. Gbìyànjú ọ̀rọ̀-àmì mìíràn tàbí wá nípa ẹ̀ka lókè.",
+    "clearSearch": "Mú àwárí kúrò"
+  },
+  "list": {
+    "allSkills": "Gbogbo Ọgbọ́n",
+    "favorites": "Àwọn Ìfẹ́",
+    "practiced": "Tí A Ṣe Láìpẹ́",
+    "recommended": "Tí A Dámọ̀ràn"
+  },
+  "card": {
+    "practice": "Bẹ̀rẹ̀ Àṣà",
+    "duration": "{{minutes}} ìṣẹ́jú",
+    "practiced": "O ti ṣe èyí ní ìgbà {{count}}",
+    "lastPracticed": "Ìgbà tí o kẹ́yìn ṣe {{date}}",
+    "confidence": "Ìgbẹ́kẹ̀lé: {{level}}/5"
+  },
+  "practice": {
+    "start": "Bẹ̀rẹ̀ Àṣà",
+    "pause": "Dúró",
+    "resume": "Tẹ̀síwájú",
+    "complete": "Parí",
+    "skip": "Fò Kọjá",
+    "instructions": "Àwọn Ìtọ́nisọ́nà Ní Ìgbésẹ̀-Sí-Ìgbésẹ̀",
+    "listenAloud": "Gbọ́ Ní Ohùn",
+    "stopAudio": "Dúró Ohùn",
+    "beginPractice": "Mo Ti Ṣetán. Bẹ̀rẹ̀ Àṣà",
+    "quickReference": "Ìtọ́sọ́nà Ìgbésẹ̀-Sí-Ìgbésẹ̀ (tẹ̀lé e)",
+    "donePracticing": "Mo Ti Parí. Parí Àṣà",
+    "niceWork": "Ìyìn fún parí àṣà rẹ!",
+    "practicedFor": "O lo {{time}} lórí ọgbọ́n yìí. Ìṣẹ́jú kọ̀ọ̀kan ṣe ìrànlọ́wọ́ láti mú ara le.",
+    "confidenceQuestion": "Ní òṣùwọ̀n 1 sí 5, bí ìgbẹ́kẹ̀lé rẹ ṣe tó láti lo ọgbọ́n yìí fúnra rẹ ní àsìkò tókàn?",
+    "reflectionsQuestion": "Gbà àkókò díẹ̀ láti ronú. kí ni o ṣàkíyèsí nígbà àṣà yìí?",
+    "reflectionsPlaceholder": "Fún àpẹẹrẹ: Báwo ni ara rẹ ṣe nímọ̀lára? Ṣé èrò kan wá sí orí rẹ? Ṣé nǹkan kan yàtọ̀ tàbí le?",
+    "logPractice": "Fi Pamọ́ Kí O Sì Kọ Àṣà Yìí Sílẹ̀",
+    "introHint": "Ka àwọn ìtọ́nisọ́nà nísàlẹ̀ dáradára, lẹ́yìn náà tẹ bẹ̀rẹ̀ nígbà tí o bá ṣetán. Kò sí ìkánjú. lọ ní ìyára tirẹ.",
+    "timerHint": "Aago náà wà fún títọpinpin nìkan. gbà àkókò tí o nílò. Dúró nígbàkigbà.",
+    "hearAgain": "Gbọ́ àwọn ìtọ́nisọ́nà padà",
+    "doItAgain": "Ṣe é padà"
+  },
+  "confidence": {
+    "title": "Báwo ni ìgbẹ́kẹ̀lé rẹ ṣe rí?",
+    "notConfident": "Kò sí ìgbẹ́kẹ̀lé",
+    "somewhat": "Díẹ̀",
+    "confident": "Ìgbẹ́kẹ̀lé",
+    "veryConfident": "Ìgbẹ́kẹ̀lé Gidigidi"
+  },
+  "streak": {
+    "title": "Ọ̀wọ́n Àṣà",
+    "days": "{{count}} ọjọ́",
+    "day": "ọ̀wọ́n ọjọ́",
+    "keepGoing": "O wà lórí ipa rẹ. máa pa ọ̀wọ́n rẹ mọ́!",
+    "startStreak": "Ṣe àṣà ọgbọ́n kan lónìí láti bẹ̀rẹ̀ ọ̀wọ́n rẹ!"
+  },
+  "categories": {
+    "breathing": "Mímí",
+    "grounding": "Ìdúróṣinṣin",
+    "mindfulness": "Ìfọkànbalẹ̀",
+    "relaxation": "Ìsinmi",
+    "cognitive": "Ìrònú",
+    "emotional": "Ìdarí Ìmọ̀lára",
+    "behavioral": "Ìwà",
+    "social": "Àwùjọ",
+    "all": "Gbogbo Ẹ̀ka",
+    "description": "Ṣàlàyé àwọn ọgbọ́n nípa ẹ̀ka láti rí èyí tí ó bá ìwulò rẹ báyìí mu jùlọ"
+  },
+  "difficulty": {
+    "beginner": "Olùbẹ̀rẹ̀",
+    "intermediate": "Agbedemeji",
+    "advanced": "Alágbára"
+  },
+  "daily": {
+    "title": "Ọgbọ́n Tí A Dámọ̀ràn Fún Òní",
+    "basedOn": "Tí Ó Dá Lórí Àwọn Àyẹ̀wò-Ìpò Rẹ Láìpẹ́",
+    "tryThis": "Gbìyànjú Èyí"
+  },
+  "skillsPanel": {
+    "description": "Àwọn ọgbọ́n tí o ń ṣe ju ẹ̀ẹ̀kan lọ. Ọ̀kan kọ̀ọ̀kan máa rọrùn sí i bí o ṣe máa ń padà bọ̀, àṣà rẹ sì máa ń di fipamọ́ sínú ìtàn rẹ.",
+    "searchPlaceholder": "Wá àwọn ọgbọ́n",
+    "searchAriaLabel": "Wá àwọn ọgbọ́n",
+    "categories": {
+      "all": "Gbogbo",
+      "breathing": "Mímí",
+      "grounding": "Ìdúróṣinṣin",
+      "cognitive": "Ìrònú",
+      "behavioral": "Ìṣe",
+      "emotional": "Ìmọ̀lára",
+      "social": "Àwọn Ènìyàn"
+    },
+    "noMatch": "Kò sí ọgbọ́n tí ó bá èyí mu síbẹ̀.",
+    "clearSearch": "Mú àwárí kúrò"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "A ti kọ àṣà sílẹ̀!",
+    "practiceLoggedDescription": "Máa ṣiṣẹ́ dáradára báyìí.",
+    "logErrorTitle": "Àṣìṣe",
+    "logErrorDescription": "Kò lè kọ àṣà sílẹ̀. Jọ̀wọ́ gbìyànjú padà."
+  },
+  "guidedSteps": {
+    "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}",
+    "paceLabel": "Ìyára",
+    "paceSlow": "Dẹ̀dẹ̀",
+    "paceGentle": "Jẹ̀lẹ́ńkẹ́",
+    "paceSteady": "Ìdúróṣinṣin",
+    "previousStep": "Ìgbésẹ̀ tẹ́lẹ̀",
+    "pauseGuide": "Dúró ìtọ́nisọ́nà",
+    "resumeGuide": "Tẹ̀síwájú ìtọ́nisọ́nà",
+    "replayStep": "Ṣe ìgbésẹ̀ yìí padà",
+    "turnVoiceOff": "Pa ohùn",
+    "turnVoiceOn": "Ṣí ohùn",
+    "nextStep": "Ìgbésẹ̀ tókàn"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Ìpamọ́",
+    "terms": "Àwọn Òfin",
+    "contact": "Kàn sí Wa",
+    "getHelp": "Gba Ìrànlọ́wọ́"
+  },
+  "backToHome": "Padà sí Ilé",
+  "secondaryContent": "Àkóónú kejì",
+  "featureExplainer": {
+    "whatIsX": "Kí ni {{title}}?",
+    "whatItIs": "Kí ni ó",
+    "whatItDoes": "Ohun tí ó ń ṣe",
+    "whenToUseIt": "Ìgbà tí a óò lò ó"
+  },
+  "nextStep": {
+    "eyebrow": "Ìgbésẹ̀ tókàn",
+    "defaultPrompt": "Kí ni o fẹ́ ṣe tókàn?",
+    "checkIn": "Ṣàyẹ̀wò ipò rẹ",
+    "journal": "Kọ̀wé nípa èyí",
+    "skill": "Gbìyànjú ọgbọ́n kan",
+    "circle": "Ṣàwárí Àyíká kan",
+    "dashboard": "Padà sí dáṣíbodù"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Kí nìdí tí ìwé yìí wà"
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "title": "Ìṣètò",
+  "save": "Fi Àwọn Àtúnṣe Pamọ́",
+  "saving": "Ń Fi Pamọ́...",
+  "saved": "Àwọn àtúnṣe ti fi pamọ́ ní àṣeyọrí",
+  "securitySettings": {
+    "title": "Ààbò",
+    "description": "Ṣàkóso àwọn ètò ààbò àkáǹtì rẹ.",
+    "otherDevices": "Àwọn ẹ̀rọ mìíràn",
+    "otherDevicesDescription": "Jáde kúrò nínú gbogbo ìpàdé bíkòṣe èyí yìí",
+    "signingOut": "Ń Jáde…",
+    "signOutOthers": "Jáde kúrò àwọn mìíràn",
+    "password": "Ọ̀rọ̀ Ìpamọ́",
+    "passwordDescription": "Yí ọ̀rọ̀ ìpamọ́ àkáǹtì rẹ padà",
+    "change": "Yí Padà",
+    "changePasswordTitle": "Yí Ọ̀rọ̀ Ìpamọ́ Padà",
+    "changePasswordDescription": "Tẹ ọ̀rọ̀ ìpamọ́ tuntun fún àkáǹtì rẹ sí i.",
+    "newPassword": "Ọ̀rọ̀ Ìpamọ́ Tuntun",
+    "newPasswordPlaceholder": "Tẹ ọ̀rọ̀ ìpamọ́ tuntun sí i",
+    "showPasswordAria": "Fi ọ̀rọ̀ ìpamọ́ hàn",
+    "hidePasswordAria": "Fi ọ̀rọ̀ ìpamọ́ pamọ́",
+    "confirmPassword": "Fọwọ́sí Ọ̀rọ̀ Ìpamọ́",
+    "confirmPasswordPlaceholder": "Fọwọ́sí ọ̀rọ̀ ìpamọ́ tuntun",
+    "cancel": "Fagilé",
+    "updating": "Ń Ṣe Ìmúdójúiwọ̀n...",
+    "updatePassword": "Ṣe Ìmúdójúiwọ̀n Ọ̀rọ̀ Ìpamọ́",
+    "error": "Àṣìṣe",
+    "toastSignedOutOthersTitle": "Àwọn ẹ̀rọ mìíràn ti jáde",
+    "toastSignedOutOthersDescription": "Gbogbo ìpàdé mìíràn ti parí. Ẹ̀rọ yìí wà ní ìwọlé.",
+    "toastSignOutFailedDescription": "Kò lè mú àwọn ẹ̀rọ mìíràn jáde. Jọ̀wọ́ gbìyànjú padà.",
+    "toastPasswordTooShortTitle": "Ọ̀rọ̀ ìpamọ́ kúrú jù",
+    "toastPasswordTooShortDescription": "Ọ̀rọ̀ ìpamọ́ gbọ́dọ̀ ní ààyè mẹ́fà ó kéré tán.",
+    "toastPasswordsDontMatchTitle": "Àwọn ọ̀rọ̀ ìpamọ́ kò bára wọn mu",
+    "toastPasswordsDontMatchDescription": "Jọ̀wọ́ rí i dájú pé àwọn ọ̀rọ̀ ìpamọ́ méjèèjì bára wọn mu.",
+    "toastPasswordUpdatedTitle": "Ọ̀rọ̀ ìpamọ́ ti di ìmúdójúiwọ̀n",
+    "toastPasswordUpdatedDescription": "Ọ̀rọ̀ ìpamọ́ rẹ ti di ìyípadà ní àṣeyọrí.",
+    "toastUpdateFailedDescription": "Kò lè ṣe ìmúdójúiwọ̀n ọ̀rọ̀ ìpamọ́. Jọ̀wọ́ gbìyànjú padà."
+  },
+  "profile": {
+    "title": "Ìwé Àkọsílẹ̀ Rẹ",
+    "description": "Ṣàkóso àkáǹtì àti àwọn ìfẹ́-ọkàn rẹ.",
+    "email": "Í-méèlì",
+    "nickname": "Ìpè-àmì",
+    "nicknameLabel": "Ìpè-àmì (kò pọndandan)",
+    "nicknamePlaceholder": "Báwo ni a óò ṣe kí ọ?",
+    "memberSince": "Ọmọ ẹgbẹ́ láti {{date}}",
+    "unknownDate": "Àìmọ̀",
+    "stats": {
+      "checkIns": "Àwọn Ìyẹ̀wò-Ìpò",
+      "modules": "Àwọn Ẹ̀kọ́",
+      "circles": "Àwọn Àyíká"
+    }
+  },
+  "profilePage": {
+    "title": "Ìwé Àkọsílẹ̀",
+    "description": "Ìdánimọ̀ àti ìtẹ̀síwájú rẹ lórí Theralink.",
+    "focusAreas": "Àwọn Àfojúsùn",
+    "focusAreasSelected": "{{count}} ti yàn. Tẹ̀ láti ṣe ìmúdójúiwọ̀n.",
+    "focusAreasEmpty": "Sọ fún Theralink ohun tí o ń gbé báyìí.",
+    "settingsLinkTitle": "Ìṣètò",
+    "settingsLinkDescription": "Àwọn ìfẹ́-ọkàn, ìfitónilétí, ìpamọ́, ààbò àti síi.",
+    "connectTherapist": "Sopọ̀ mọ́ onímọ̀-ìtọ́jú kan",
+    "theraTone": "Bí Thera ṣe ń bá ọ sọ̀rọ̀",
+    "founderView": "Ìwòye olùdásílẹ̀ →",
+    "couldNotSaveNickname": "Kò lè fi ìpè-àmì pamọ́",
+    "couldNotSaveLocation": "Kò lè fi ipò pamọ́",
+    "couldNotSave": "Kò lè fi pamọ́",
+    "invalidNickname": "Ìpè-àmì tí kò tọ́",
+    "invalidNicknameDescription": "Ìpè-àmì lè ní lẹ́tà, nọ́mbà, ààyè, kọ́lọ́, àti ìlà abẹ́lẹ̀ nìkan.",
+    "settingsSaved": "Àwọn ètò ti fi pamọ́",
+    "settingsSavedDescription": "Àwọn àtúnṣe rẹ ti fi pamọ́.",
+    "genericError": "Àṣìṣe",
+    "genericErrorDescription": "Nǹkan kan ṣìṣe."
+  },
+  "subscription": {
+    "title": "Ìforúkọsílẹ̀",
+    "description": "Ṣàkóso ìforúkọsílẹ̀ Theralink rẹ"
+  },
+  "goals": {
+    "title": "Àwọn Ètò Góńgó",
+    "description": "Ṣe ìmúdójúiwọ̀n àwọn àfojúsùn àti góńgó rẹ"
+  },
+  "location": {
+    "title": "Ipò & Àkókò-Ìbílẹ̀",
+    "country": "Orílẹ̀-Èdè",
+    "timezone": "Àkókò-Ìbílẹ̀",
+    "cardTitle": "Ipò",
+    "cardDescription": "A ń lò ó láti fihàn àwọn ohun èlò ìdààmú tí ó bá ọ mu àti àwọn àkókò ìpàdé.",
+    "countryPlaceholder": "Yan orílẹ̀-èdè rẹ",
+    "timezonePlaceholder": "Yan àkókò-ìbílẹ̀ rẹ",
+    "timezoneHint": "Àwọn àkókò ìpàdé àyíká ẹgbẹ́ yóò fihàn nínú àkókò-ìbílẹ̀ rẹ."
+  },
+  "notifications": {
+    "title": "Àwọn Ìfitónilétí",
+    "description": "Ṣàkóso bí àti nígbà tí o gba àwọn ìfitónilétí",
+    "checkInReminder": "Ìfitónilétí ìyẹ̀wò-ìpò ojoojúmọ́",
+    "checkInTime": "Àkókò ìfitónilétí",
+    "circleReminders": "Àwọn ìfitónilétí ìpàdé àyíká",
+    "weeklySummary": "Àkópọ̀ ìtẹ̀síwájú ọ̀sẹ̀ọ̀sẹ̀",
+    "milestones": "Àwọn ìfitónilétí àṣeyọrí"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Àwọn ètò ìfitónilétí · Theralink",
+    "pageDescription": "Ṣàkóso àwọn ìfẹ́-ọkàn ìfitónilétí rẹ.",
+    "heading": "Àwọn ètò ìfitónilétí",
+    "subheading": "Ṣàkóso àwọn ìfitónilétí, ìtulẹ̀, àti í-méèlì tí Theralink ń fi ránṣẹ́ sí ọ.",
+    "couldNotSave": "Kò lè fi pamọ́"
+  },
+  "appearance": {
+    "title": "Ìrísí",
+    "description": "Ṣe àtúnṣe bí Theralink ṣe ń rí",
+    "theme": "Àṣa",
+    "themeLight": "Ìmọ́lẹ̀",
+    "themeDark": "Òkùnkùn",
+    "themeSystem": "Ẹ̀rọ",
+    "voice": "Ohùn",
+    "voiceDescription": "Yan ohùn kan fún àkóónú kíkà-lóhùn"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Àṣa",
+    "themeCardDescription": "Ìmọ́lẹ̀, òkùnkùn, tàbí tẹ̀lé ètò ẹ̀rọ rẹ.",
+    "themeLight": "Ìmọ́lẹ̀",
+    "themeDark": "Òkùnkùn",
+    "themeSystem": "Ẹ̀rọ",
+    "voiceCardTitle": "Ohùn",
+    "voiceCardDescription": "Yan ohùn kan fún àkóónú kíkà-lóhùn.",
+    "voiceSamplePhrase": "Èyí ni àpẹẹrẹ bí mo ṣe ń dún. Mo wà níhìn-ín láti darí ọ nípasẹ̀ ìrìnàjò àlàáfíà rẹ.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Ohùn obìnrin tí ó gbóná, tí ó sì balẹ̀",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Ohùn ọkùnrin jẹ̀lẹ́ńkẹ́",
+    "loading": "Ń Kó Jọ...",
+    "stop": "Dúró",
+    "preview": "Àṣàyẹ̀wò",
+    "voiceDisclaimer": "Àwọn ohùn AI tí ElevenLabs ń darí. Yóò padà sí ohùn ẹ̀rọ aṣàwárí tí kò bá sí.",
+    "textSizeCardTitle": "Ìwọ̀n Ọ̀rọ̀",
+    "textSizeCardDescription": "Mú ọ̀rọ̀ jálẹ̀ ẹ̀rọ náà kéré tàbí tóbi sí i, láì sí ìkàn sí ìfẹ̀ẹ̀rí ẹ̀rọ aṣàwárí rẹ.",
+    "textSizeSmall": "Kékeré",
+    "textSizeMedium": "Agbedemeji",
+    "textSizeLarge": "Tóbi",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Èdè",
+    "description": "Yan èdè tí o fẹ́ràn",
+    "current": "Èdè lọ́wọ́lọ́wọ́",
+    "select": "Yan èdè"
+  },
+  "tone": {
+    "title": "Bí Thera ṣe ń bá ọ sọ̀rọ̀",
+    "description": "Thera àti àwọn ètò ojoojúmọ́ rẹ ń tẹ̀lé àwọn èyí. Yí wọn padà nígbàkigbà.",
+    "saving": "Ń Fi Pamọ́",
+    "saved": "Ti Fi Pamọ́",
+    "nameLabel": "Kí ni a óò pè ọ́?",
+    "namePlaceholder": "Orúkọ rẹ, ìpè-àmì, ohunkóhun",
+    "pronounsLabel": "Àwọn arọ́pò-orúkọ rẹ",
+    "pronounsCustomPlaceholder": "Tàbí kọ tìrẹ sílẹ̀",
+    "preferNotToSay": "Mo fẹ́ kò sọ",
+    "languagePrefsLabel": "Àwọn ìfẹ́ èdè",
+    "languagePrefsHint": "Yan títí dé méjì. Thera yóò máa tẹ̀lé wọn nígbà gbogbo. Fi sílẹ̀ ní òfo tí o kò bá ní ìfẹ́ kankan.",
+    "options": {
+      "plain_language": {
+        "label": "Èdè rírọrùn",
+        "hint": "Kò sí ọ̀rọ̀ ìṣègùn tàbí ìtọ́jú tí ó le."
+      },
+      "gender_neutral": {
+        "label": "Ọ̀rọ̀ tí kò yàn ìbálẹ̀",
+        "hint": "Yàgò fún àwọn ọ̀rọ̀ tí ó yàn ìbálẹ̀-ọkùnrin/obìnrin pátápátá."
+      },
+      "no_toxic_positivity": {
+        "label": "Fò kọjá ìgbéniyànjú agídí",
+        "hint": "Kò sí \"o lè ṣe é\" tàbí ìmọ́lẹ̀ tí a fi ipá mú."
+      },
+      "direct": {
+        "label": "Jẹ́ títọ́ pẹ̀lú mi",
+        "hint": "Sọ ohun náà. Ìbẹ̀rẹ̀ jẹ̀lẹ́ńkẹ́ dínkù."
+      },
+      "no_diagnosis_language": {
+        "label": "Yàgò fún àwọn ọ̀rọ̀ àyẹ̀wò àìsàn",
+        "hint": "Ṣàpèjúwe àwọn ìrírí, kì í ṣe àwọn àmì."
+      },
+      "shorter_replies": {
+        "label": "Jẹ́ kí àwọn ìdáhùn kúrú",
+        "hint": "Gbólóhùn díẹ̀, kì í ṣe ìpínrọ̀."
+      },
+      "tough_love": {
+        "label": "Ó dára fún mi pẹ̀lú ìfẹ́ tí ó le",
+        "hint": "Thera lè sọ ọ̀rọ̀ tààrà nígbà tí fífi àṣà kan hàn yóò ràn lọ́wọ́ ju ìtùnú lọ. Láé nígbà ìjíròrò ààbò."
+      }
+    },
+    "saveFailedTitle": "Fífi pamọ́ kùnà"
+  },
+  "circles": {
+    "title": "Àwọn Àyíká Mi",
+    "description": "Ṣàkóso ìdarapọ̀ àyíká rẹ"
+  },
+  "privacy": {
+    "title": "Ìpamọ́ & Dátà",
+    "description": "Ṣàkóso dátà àti àwọn ètò ìpamọ́ rẹ"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Gbé dátà mi sílẹ̀",
+    "description": "Gba ẹ̀dà ohun gbogbo tí o ti fi pamọ́ sí Theralink - àwọn ìyẹ̀wò-ìpò, àwọn àyẹ̀wò, ìtàn Àfojúsùn Òní, àwọn ìgbésẹ̀ tí ó parí àti àkọsílẹ̀ ohun èlò - gẹ́gẹ́ bí PDF.",
+    "downloadPdf": "Gbé sílẹ̀ Gẹ́gẹ́ Bí PDF",
+    "preparing": "Ń Múra Sílẹ̀...",
+    "exportReadyTitle": "Dátà rẹ ti ṣetán",
+    "exportReadyDesc": "Gbígbésílẹ̀ náà yóò bẹ̀rẹ̀ láìfọwọ́ṣe.",
+    "exportFailedTitle": "Kò lè múra dátà rẹ sílẹ̀",
+    "exportFailedDesc": "Nǹkan kan ṣìṣe. Jọ̀wọ́ gbìyànjú padà.",
+    "pdf": {
+      "title": "Dátà Theralink Rẹ",
+      "exported": "Ti gbé jáde: {{date}}",
+      "account": "Àkáǹtì: {{account}}",
+      "noRecords": "Kò sí àkọsílẹ̀.",
+      "sections": {
+        "profile": "Ìwé Àkọsílẹ̀",
+        "checkIns": "Àwọn Ìyẹ̀wò-Ìpò",
+        "assessments": "Àwọn Àyẹ̀wò Ìṣègùn",
+        "focusRecommendations": "Ìtàn Àfojúsùn Òní",
+        "actionCompletions": "Àwọn Ìgbésẹ̀ Tí Ó Parí",
+        "toolEntries": "Àwọn Àkọsílẹ̀ Ohun Èlò"
+      }
+    }
+  },
+  "security": {
+    "title": "Ààbò",
+    "description": "Ọ̀rọ̀ ìpamọ́ àti ààbò àkáǹtì",
+    "changePassword": "Yí Ọ̀rọ̀ Ìpamọ́ Padà"
+  },
+  "moreFeatures": {
+    "title": "Àwọn Ẹ̀yà Síi",
+    "description": "Ṣàwárí àwọn àṣàyàn ìrànlọ́wọ́ síi",
+    "findTherapist": "Wá Onímọ̀-Ìtọ́jú Kan",
+    "enterprisePortal": "Pèpéle Ilé-Iṣẹ́"
+  },
+  "consoleAccess": {
+    "title": "Ààyè Ilé-Iṣẹ́",
+    "description": "O ní ààyè akọ́ṣẹ́mọṣẹ́ lórí pèpéle yìí.",
+    "therapistPortal": "Pèpéle Onímọ̀-Ìtọ́jú",
+    "moderatorConsole": "Ilé-Iṣẹ́ Alábòójútó",
+    "adminConsole": "Ilé-Iṣẹ́ Alákòóso"
+  },
+  "dangerZone": {
+    "title": "Agbègbè Ewu",
+    "description": "Àwọn ìgbésẹ̀ àkáǹtì tí a kò lè yí padà",
+    "deleteAccount": "Pa Àkáǹtì Rẹ́",
+    "deleteWarning": "A kò lè yí ìgbésẹ̀ yìí padà. Gbogbo dátà rẹ yóò parẹ́ pátápátá."
+  },
+  "aiConsentSettings": {
+    "intro": "Ìwọ ni ó yan ohun tí AI Theralink lè ṣe. A ń mú àwọn ètò wọ̀nyí ṣẹ lórí àwọn sáfà wa, kì í ṣe nínú ẹ̀rọ nìkan. A kì í lo àkóónú rẹ láti kọ́ àwọn àwòṣe AI láé.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Ìrànlọ́wọ́ AI (Thera)",
+        "description": "Pa láti dá gbogbo àwọn ẹ̀yà AI dúró. Kò sí ohun tí o kọ tí a ó fi ránṣẹ́ sí àwòṣe AI nígbà tí èyí bá pa."
+      },
+      "personalization": {
+        "title": "Àwọn ìmọ̀ràn tí a ṣe fún ọ",
+        "description": "Jẹ́ kí Thera lo àwọn ìyẹ̀wò-ìpò àti ìrònú rẹ láti ṣe àwòṣe Àfojúsùn Òní àti ìjìnlẹ̀ òye."
+      },
+      "memory": {
+        "title": "Rántí àwọn nǹkan láàrin àwọn ìpàdé",
+        "description": "Ó ń fi àwọn àkọsílẹ̀ kúkúrú pamọ́ nípa ohun tí ó kàn ọ́ kí o má ba sọ ọ̀rọ̀ rẹ padà."
+      },
+      "therapistSharing": {
+        "title": "Pín àwọn àkópọ̀ pẹ̀lú onímọ̀-ìtọ́jú mi",
+        "description": "Ó kàn ọ́ nìkan tí o bá sopọ̀ mọ́ onímọ̀-ìtọ́jú kan. Ó ń ṣàkóso àwọn àkópọ̀ ìpàdé àti ìròyìn láìfọwọ́ṣe."
+      },
+      "toolkitSharing": {
+        "title": "Pín ìgbòkègbodò Ohun-Èlò & Ẹ̀wẹ̀ mi pẹ̀lú onímọ̀-ìtọ́jú mi",
+        "description": "Ó kàn ọ́ nìkan tí o bá sopọ̀ mọ́ onímọ̀-ìtọ́jú kan tí o sì ti ṣí pínpín sílẹ̀ lókè. Ti pa ní àkọ́kọ́. Àwọn eré ìdárayá Ohun-Èlò tuntun àti Ẹ̀wẹ̀ kì yóò wà nínú ìmúrasílẹ̀ ìpàdé títí tí o bá ṣí èyí sílẹ̀."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Ròyìn ìṣòro kan",
+    "description": "Sọ fún wa ohun tí ó ṣìṣe. Ìròyìn rẹ máa lọ tààrà sí ẹgbẹ́ Theralink.",
+    "placeholder": "Kí ló ṣẹlẹ̀? Ojú-ìwé kéwo? Kí ni o retí?",
+    "emailLink": "Tàbí fi í-méèlì ránṣẹ́ sí wa pẹ̀lú àfikún",
+    "sending": "Ń Fi Ránṣẹ́…",
+    "submit": "Fi Ìròyìn Ránṣẹ́",
+    "errors": {
+      "tooShort": "Jọ̀wọ́ ṣàpèjúwe ìṣòro náà ní kíá síi.",
+      "notSignedIn": "O gbọ́dọ̀ wọlé láti ròyìn ìṣòro kan."
+    },
+    "toasts": {
+      "sendFailed": "Kò lè fi ìròyìn ránṣẹ́. Jọ̀wọ́ fi í-méèlì ránṣẹ́ sí info@theralinkapp.me dípò.",
+      "sent": "O ṣeun. A ti fi ìròyìn rẹ ránṣẹ́ sí ẹgbẹ́ náà."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Ìrànlọ́wọ́ & ìtìlẹ́yìn",
+    "emailSupport": "Ìrànlọ́wọ́ í-méèlì",
+    "emailSupportDesc": "info@theralinkapp.me. a máa dáhùn láàrin ọjọ́ iṣẹ́ kan",
+    "contactForm": "Fọ́ọ̀mù ìbánisọ̀rọ̀",
+    "contactFormDesc": "Fi ìránṣẹ́ kan ránṣẹ́ sí wa pẹ̀lú àfikún."
+  },
+  "circleMemberships": {
+    "title": "Àwọn Àyíká Mi",
+    "description": "Àwọn àyíká ìrànlọ́wọ́ ẹgbẹ́ tí o ti dara pọ̀ mọ́.",
+    "loading": "Ń Kó Jọ...",
+    "emptyState": "O kò tí ì dara pọ̀ mọ́ àyíká ẹgbẹ́ kankan síbẹ̀.",
+    "browseCircles": "Wo Àwọn Àyíká",
+    "browseMoreCircles": "Wo Àwọn Àyíká Síi",
+    "waitlistBadge": "Àkójọ Ìdúró",
+    "leaveCircleAria": "Kúrò nínú {{title}}",
+    "leaveDialog": {
+      "title": "Kúrò Nínú Àyíká?",
+      "description": "Ṣé ó dá ọ lójú pé o fẹ́ kúrò nínú \"{{title}}\"? O lè padà dara pọ̀ mọ́ lẹ́yìn, ṣùgbọ́n o lè wà sí àkójọ ìdúró.",
+      "leaving": "Ń Kúrò...",
+      "confirm": "Kúrò Nínú Àyíká"
+    },
+    "toasts": {
+      "errorTitle": "Àṣìṣe",
+      "leaveFailed": "Kò lè kúrò nínú àyíká náà. Jọ̀wọ́ gbìyànjú padà.",
+      "leftTitle": "Ti kúrò nínú àyíká",
+      "leftDescription": "O ti kúrò nínú \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Sopọ̀ mọ́ onímọ̀-ìtọ́jú kan",
+    "descriptionConnected": "O ti sopọ̀. Ohunkóhun tí o bá yàn láti pín yóò lọ sí wọn.",
+    "descriptionNotConnected": "O ní ìpè láti ọ̀dọ̀ onímọ̀-ìtọ́jú rẹ? Fi ọ̀nà ìjápọ̀ tàbí àmì kún níhìn-ín.",
+    "connectedWithPrefix": "Ti sopọ̀ pẹ̀lú",
+    "defaultTherapistName": "onímọ̀-ìtọ́jú rẹ",
+    "view": "Wo",
+    "findTherapist": "Tàbí wá onímọ̀-ìtọ́jú kan"
+  },
+  "dangerZoneCard": {
+    "title": "Agbègbè Ewu",
+    "description": "Pípa àkáǹtì rẹ rẹ́ yóò mú dátà rẹ di aláìníkọ. Àwọn àkọsílẹ̀ tí ó kàn ààbò lè fi pamọ́.",
+    "deleteAccount": "Pa Àkáǹtì Rẹ́",
+    "notAuthenticatedError": "Kò fọwọ́sí",
+    "genericError": "Nǹkan kan ṣìṣe.",
+    "dialog": {
+      "title": "Pa Àkáǹtì Rẹ́?",
+      "description": "A kò lè yí ìgbésẹ̀ yìí padà. Dátà ìwé àkọsílẹ̀ rẹ yóò di aláìníkọ, ṣùgbọ́n àwọn àkọsílẹ̀ tí ó kàn ààbò lè fi pamọ́ fún bíbá-òfin-mu.",
+      "deleting": "Ń Parẹ́...",
+      "confirm": "Bẹ́ẹ̀ni, Pa Àkáǹtì Mi Rẹ́"
+    },
+    "toasts": {
+      "deletedTitle": "Àkáǹtì ti parẹ́",
+      "deletedDescription": "Àkáǹtì rẹ ti parẹ́ pátápátá.",
+      "errorTitle": "Àṣìṣe"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Ríríi",
+    "sectionHeading": "Jẹ́ kí àwọn alábàárà tuntun rí ọ",
+    "sectionDescription": "Theralink lè ṣe àkọsílẹ̀ rẹ sí ojú-ìwé gbogbogbò 'Wá onímọ̀-ìtọ́jú' wa. Ìwọ ni ó ṣàkóso bóyá a óò ṣe àkọsílẹ̀ rẹ. Àwọn àtúnṣe máa ṣiṣẹ́ lọ́gán.",
+    "listMeLabel": "Ṣe àkọsílẹ̀ mi sí ojú-ìwé Wá Onímọ̀-Ìtọ́jú Theralink",
+    "liveBadge": "Ń Ṣiṣẹ́",
+    "allFieldsRequired": "Gbogbo pápá nílò fífi kún kí ó tó lè ṣiṣẹ́. Àwọn àtúnṣe máa fi pamọ́ tí wọ́n sì máa tún tẹ̀jáde lọ́gán.",
+    "displayNameLabel": "Orúkọ gbogbogbò",
+    "photoLabel": "Àwòrán",
+    "modalityLabel": "Ìlànà",
+    "modalityPlaceholder": "fún àpẹẹrẹ. Ìparapọ̀",
+    "regionLabel": "Agbègbè tàbí ìlú (UK)",
+    "regionPlaceholder": "fún àpẹẹrẹ. London, Manchester",
+    "bioLabel": "Ìtàn ara ẹni gbogbogbò (gbólóhùn méjì, 280 ààmì tó pọ̀ jùlọ)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Àwọn èdè tí ó sọ",
+    "accreditationBodyLabel": "Ẹgbẹ́ ìwé-ẹ̀rí",
+    "accreditationBodyPlaceholder": "fún àpẹẹrẹ. BACP",
+    "accreditationNumberLabel": "Nọ́mbà ìforúkọsílẹ̀",
+    "showAccreditationLabel": "Fihàn ìwé-ẹ̀rí mi ní gbangba",
+    "focusAreasLabel": "Ohun tí mo ń ràn lọ́wọ́ pẹ̀lú",
+    "focusAreasPlaceholder": "Fi tìrẹ kún (fún àpẹẹrẹ. Àníyàn lẹ́yìn ìbímọ). Tẹ Enter",
+    "sessionFormatLabel": "Irú ìpàdé",
+    "acceptingClientsLabel": "Ń gba àwọn alábàárà tuntun báyìí",
+    "saving": "Ń Fi Pamọ́…",
+    "saveChanges": "Fi àwọn àtúnṣe pamọ́",
+    "saveAndGoLive": "Fi pamọ́ kí ó sì bẹ̀rẹ̀ sí ṣiṣẹ́",
+    "deleteProfileButton": "Pa ìwé àkọsílẹ̀ gbogbogbò mi rẹ́",
+    "deleteProfileHint": "Ó ń mú ọ kúrò nínú Wá Onímọ̀-Ìtọ́jú, ó sì ń mú àwọn àlàyé àkọsílẹ̀ gbogbogbò rẹ kúrò. Àkáǹtì rẹ yóò dúró láìfọwọ́kàn.",
+    "confirmDeleteProfile": "Pa ìwé àkọsílẹ̀ gbogbogbò rẹ?\n\nÈyí ń mú ọ kúrò nínú Wá Onímọ̀-Ìtọ́jú, ó sì ń mú àwọn àlàyé àkọsílẹ̀ gbogbogbò rẹ kúrò (àwòrán, ìtàn ara ẹni, àwọn àfojúsùn, àti síi). Àkáǹtì àti dátà ìkọ̀kọ̀ rẹ kò kàn. O lè tún dá àkọsílẹ̀ rẹ nígbàkigbà.",
+    "modalitySuggestions": [
+      "Ìparapọ̀",
+      "CBT",
+      "Onímọ̀-Ẹ̀mí Ìjìnlẹ̀",
+      "Tí Ó Dá Lórí Ènìyàn",
+      "Onímọ̀ Ènìyàn",
+      "EMDR",
+      "Ìlànà-Ìrònú"
+    ],
+    "languageOptions": [
+      "Gẹ̀ẹ́sì",
+      "Sípáníṣì",
+      "Faransé",
+      "Jámánì",
+      "Ítálì",
+      "Pọ́túgí",
+      "Pólándì",
+      "Lárúbáwá",
+      "Ùrdu",
+      "Híńdì",
+      "Mandarin",
+      "Cantonese"
+    ],
+    "sessionFormats": {
+      "in_person": "Lójúkanná",
+      "online": "Lórí Ẹ̀rọ",
+      "both": "Méjèèjì"
+    },
+    "toasts": {
+      "updateFailedTitle": "Kò lè ṣe ìmúdójúiwọ̀n àkọsílẹ̀ rẹ",
+      "notChangedTitle": "Àkọsílẹ̀ rẹ kò yípadà",
+      "notChangedDescription": "Jọ̀wọ́ gbìyànjú padà, tàbí kàn sí ìrànlọ́wọ́ ní info@theralinkapp.me tí ó bá ń ṣẹlẹ̀ léraléra.",
+      "liveTitle": "O ń ṣiṣẹ́ lórí Wá Onímọ̀-Ìtọ́jú",
+      "liveAddDetails": "Fi àwọn àlàyé rẹ kún nísàlẹ̀ kí àwọn alábàárà lè rí ìwé àkọsílẹ̀ pípé.",
+      "removedTitle": "Ti mú kúrò nínú ojú-ìwé gbogbogbò",
+      "removedDescription": "Ìwọ kì yóò farahàn lórí Wá Onímọ̀-Ìtọ́jú.",
+      "uploadFailedTitle": "Gbígbésókè kùnà",
+      "allFieldsRequiredTitle": "Gbogbo pápá nílò fífi kún",
+      "allFieldsRequiredDescription": "Jọ̀wọ́ parí gbogbo pápá kí ó tó lè ṣiṣẹ́.",
+      "bioTooLongTitle": "Ìtàn ara ẹni gùn jù",
+      "bioTooLongDescription": "Jọ̀wọ́ jẹ́ kí ìtàn ara ẹni rẹ wà ní abẹ́ ààmì 280.",
+      "errorTitle": "Àṣìṣe",
+      "savedNotListedTitle": "Ti fi pamọ́, ṣùgbọ́n kò ṣe àkọsílẹ̀",
+      "liveClientsDescription": "Àwọn alábàárà lè rí ọ báyìí, wọ́n sì lè fi ìránṣẹ́ ránṣẹ́ sí ọ.",
+      "profileDeletedTitle": "Ìwé àkọsílẹ̀ gbogbogbò ti parẹ́",
+      "profileDeletedDescription": "O kò ṣe àkọsílẹ̀ sí Wá Onímọ̀-Ìtọ́jú mọ́.",
+      "savedTitle": "Àwọn àtúnṣe ti fi pamọ́",
+      "savedDescription": "Ìwé àkọsílẹ̀ gbogbogbò rẹ ti di ìmúdójúiwọ̀n."
+    },
+    "saved": "Ti Fi Pamọ́"
+  },
+  "notificationSettingsCard": {
+    "title": "Àwọn Ìfitónilétí",
+    "description": "Yan àwọn ìmúdójúiwọ̀n tí o fẹ́ gbà.",
+    "dailyQuote": {
+      "label": "Àsìkò kan fún òní",
+      "description": "Ìrònú kúkúrú kan àti ìpè jẹ̀lẹ́ńkẹ́ láti ṣe ìyẹ̀wò-ìpò, ní àkókò tí o yàn nísàlẹ̀"
+    },
+    "circleReminders": {
+      "label": "Àwọn Ìfitónilétí Ìpàdé Àyíká",
+      "description": "Gba ìfitónilétí kí àwọn ìpàdé àyíká ẹgbẹ́ rẹ tó bẹ̀rẹ̀"
+    },
+    "weeklySummary": {
+      "label": "Àkópọ̀ Ìtẹ̀síwájú Ọ̀sẹ̀ọ̀sẹ̀",
+      "description": "Àkópọ̀ ọ̀sẹ̀ọ̀sẹ̀ ti ìrìnàjò àlàáfíà rẹ, ní Ọjọ́ Sunday ní àkókò tí o yàn nísàlẹ̀"
+    },
+    "milestones": {
+      "label": "Àwọn Àṣeyọrí Àfojúsùn",
+      "description": "Ṣe àjọyọ̀ nígbà tí o bá dé àwọn àfojúsùn tuntun"
+    },
+    "checkinReminder": {
+      "label": "Ìfitónilétí Ìyẹ̀wò-Ìpò Ojoojúmọ́",
+      "description": "Ìtulẹ̀ jẹ̀lẹ́ńkẹ́ láti parí ìyẹ̀wò-ìpò ojoojúmọ́ rẹ, ní àkókò tí o yàn nísàlẹ̀"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Nígbà wo ni a óò kàn sí ọ?",
+    "description": "Yan àkókò pàtó fún ìfitónilétí ìyẹ̀wò-ìpò ojoojúmọ́ rẹ, àsìkò ojoojúmọ́, àti àkópọ̀ ìtẹ̀síwájú ọ̀sẹ̀ọ̀sẹ̀. Ìtulẹ̀ jẹ̀lẹ́ńkẹ́, ní ìgbà tirẹ, kì í ṣe tiwa.",
+    "sendLabel": "Fi àwọn ìfitónilétí mi ránṣẹ́ ní",
+    "helperText": "Ní àkókò ìbílẹ̀ rẹ ({{timezone}}). Ṣí tàbí pa àwọn ìfitónilétí kọ̀ọ̀kan lókè.",
+    "toasts": {
+      "saveFailedTitle": "Kò lè fi pamọ́",
+      "saved": "Ti Fi Pamọ́"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Nù Ìtàn Ìyẹ̀wò-Ìpò",
+    "clearHistoryDescription": "Pa gbogbo àwọn ìyẹ̀wò-ìpò ìmọ̀lára rẹ rẹ́ pátápátá",
+    "clearButton": "Nù",
+    "retentionNotice": "A lè fi àwọn dátà kan tí ó kàn ààbò pamọ́ fún bíbá àwọn ìlànà pèpéle mu.",
+    "dialog": {
+      "title": "Nù Ìtàn Ìyẹ̀wò-Ìpò?",
+      "description": "Èyí yóò pa gbogbo àwọn ìyẹ̀wò-ìpò ìmọ̀lára rẹ rẹ́ pátápátá. A kò lè yí ìgbésẹ̀ yìí padà. Dátà àṣà àti ìjìnlẹ̀ òye rẹ yóò tún bẹ̀rẹ̀.",
+      "clearing": "Ń Nù...",
+      "confirm": "Bẹ́ẹ̀ni, Nù Ìtàn"
+    },
+    "toasts": {
+      "clearedTitle": "Àwọn ìyẹ̀wò-ìpò ti nù",
+      "clearedDescription": "Ìtàn ìyẹ̀wò-ìpò rẹ ti parẹ́.",
+      "errorTitle": "Àṣìṣe",
+      "errorDescription": "Kò lè nù àwọn ìyẹ̀wò-ìpò. Jọ̀wọ́ gbìyànjú padà."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Àwọn Ìfitónilétí",
+    "unsupportedDescription": "Ẹ̀rọ tàbí ẹ̀rọ aṣàwárí yìí kò gba àwọn ìfitónilétí. O ṣì lè lo Theralink déédé. Kò sí ohun tí ó dá lórí àwọn ìfitónilétí.",
+    "supportedDescription": "Àwọn ìtulẹ̀ jẹ̀lẹ́ńkẹ́ lórí ẹ̀rọ yìí. Ìwọ ni ó yan àkókò, o sì lè pa ohun gbogbo ní àyípadà kan.",
+    "master": {
+      "label": "Àwọn Ìfitónilétí",
+      "blockedDescription": "A ti dí lọ́wọ́ nípasẹ̀ ẹ̀rọ aṣàwárí rẹ. Gba àwọn ìfitónilétí fún Theralink láàyè nínú àwọn ètò ẹ̀rọ aṣàwárí rẹ láti ṣí àwọn wọ̀nyí.",
+      "enabledDescription": "Ṣí àwọn ìfitónilétí fún ẹ̀rọ yìí."
+    },
+    "dailyReminder": {
+      "label": "Ìfitónilétí ìyẹ̀wò-ìpò ojoojúmọ́",
+      "description": "A ó fi ránṣẹ́ nìkan tí o kò bá ti ṣe ìyẹ̀wò-ìpò tẹ́lẹ̀."
+    },
+    "reminderTime": {
+      "label": "Àkókò ìfitónilétí",
+      "description": "A ó fi ránṣẹ́ ní àkókò ìbílẹ̀ rẹ."
+    },
+    "weeklyProgress": {
+      "label": "Ìtẹ̀síwájú ọ̀sẹ̀ọ̀sẹ̀",
+      "description": "Ìwòye òwúrọ̀ Ọjọ́ Sunday ti bí ọ̀sẹ̀ rẹ ti lọ."
+    },
+    "focusReminders": {
+      "label": "Àwọn ìfitónilétí àfojúsùn",
+      "description": "Nígbà tí àfojúsùn tí o yàn bá dé òpin àkókò rẹ."
+    },
+    "toasts": {
+      "notEnabledTitle": "Àwọn ìfitónilétí kò ṣí",
+      "blockedDescription": "Ẹ̀rọ aṣàwárí rẹ ń dí àwọn ìfitónilétí fún Theralink lọ́wọ́. O lè gba wọ́n láàyè nínú àwọn ètò ẹ̀rọ aṣàwárí rẹ.",
+      "genericFailDescription": "A kò lè ṣí àwọn ìfitónilétí báyìí.",
+      "onTitle": "Àwọn ìfitónilétí ti ṣí",
+      "onDescription": "A ó fi ránṣẹ́ nìkan ohun tí o yàn nísàlẹ̀.",
+      "offTitle": "Àwọn ìfitónilétí ti pa"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Ìlera Ààbò",
+    "descriptionAllClear": "Ohun gbogbo dára. A óò jẹ́ kí o mọ̀ tí ohunkóhun bá nílò àfiyèsí.",
+    "descriptionIssues": "Àwọn nǹkan díẹ̀ tí o lè tún ṣe ní tẹ̀ẹ́ kan láti pa àkáǹtì rẹ mọ́ láàbò.",
+    "checking": "Ń ṣàyẹ̀wò àkáǹtì rẹ…",
+    "allClear": "Ohun gbogbo dára",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Í-méèlì kò fọwọ́sí",
+        "detail": "Fọwọ́sí í-méèlì rẹ láti gba àkáǹtì rẹ padà tí o bá pàdánù ààyè láé."
+      },
+      "resendLink": "Tún fi ọ̀nà ìjápọ̀ ránṣẹ́",
+      "sending": "Ń Fi Ránṣẹ́…",
+      "twoStepOff": {
+        "title": "Ìfọwọ́sí ìgbésẹ̀-méjì ti pa",
+        "detail": "Fi àmì kún láti inú ẹ̀rọ ìfọwọ́sí sí ìwọlé kọ̀ọ̀kan."
+      },
+      "turnOn": "Ṣí",
+      "staleSignIn": {
+        "title": "Ìgbà pípẹ́ láti ìgbà tí o wọlé",
+        "detail": "Ó ti ju ọjọ́ 30 lọ. Wọlé padà láti ṣe ìmúdójúiwọ̀n ìpàdé rẹ."
+      },
+      "reauthenticate": "Fọwọ́sí Padà",
+      "changePassword": {
+        "title": "Ṣe ìmúdójúiwọ̀n ọ̀rọ̀ ìpamọ́ rẹ",
+        "detail": "Àṣà rere ní oṣù díẹ̀ kọ̀ọ̀kan. Yan ohun kan tí ó gùn tí ó sì yàtọ̀."
+      },
+      "change": "Yí Padà"
+    },
+    "toasts": {
+      "verificationSentTitle": "Ìfọwọ́sí ti fi ránṣẹ́",
+      "verificationSentDescription": "Ṣàyẹ̀wò {{email}} fún ọ̀nà ìjápọ̀ náà.",
+      "resendFailedTitle": "Kò lè tún fi ránṣẹ́"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Ìrìnàjò ọ̀já",
+    "therapistDescription": "Ìrìnàjò nípasẹ̀ ilé-iṣẹ́ rẹ: àwọn alábàárà, àwọn ìbéèrè, àwọn ìpàdé, àwọn àkọsílẹ̀, àwọn ìṣẹ́ àṣẹ́nilọ́wọ́ àti ríríi.",
+    "clientDescription": "Ìrìnàjò nípasẹ̀ Theralink: àwọn ìyẹ̀wò-ìpò, Thera, àwọn ohun èlò rẹ, àwọn ìtọ́nisọ́nà tí a darí àti ìtẹ̀síwájú.",
+    "cta": "Ṣe ìrìnàjò náà padà"
+  },
+  "twoStepVerificationCard": {
+    "title": "Ìfọwọ́sí ìgbésẹ̀-méjì",
+    "description": "Fi àmì síi kún láti inú ẹ̀rọ ìfọwọ́sí sí ìwọlé kọ̀ọ̀kan. A gbà níyànjú gidigidi fún àwọn àkáǹtì onímọ̀-ìtọ́jú.",
+    "checking": "Ń Ṣàyẹ̀wò…",
+    "enabledLabel": "Ti Ṣí",
+    "turnOff": "Pa",
+    "notEnabledLabel": "Kò Ṣí",
+    "setUp": "Ṣètò",
+    "confirmDisable": "Pa ìfọwọ́sí ìgbésẹ̀-méjì? Èyí ń dín ààbò àkáǹtì rẹ kù.",
+    "qrAlt": "Àmì QR ìfọwọ́sí ìgbésẹ̀-méjì",
+    "manualCodeLabel": "Tàbí tẹ àmì yìí sí i fúnra rẹ:",
+    "codeLabel": "Àmì ẹlẹ́nu-mẹ́fà",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Fọwọ́sí & ṣí",
+    "dialog": {
+      "title": "Ṣètò ìfọwọ́sí ìgbésẹ̀-méjì",
+      "description": "Ṣàyẹ̀wò àmì QR náà pẹ̀lú ẹ̀rọ ìfọwọ́sí kan (1Password, Authy, Google Authenticator), lẹ́yìn náà tẹ àmì ẹlẹ́nu-mẹ́fà tí ó fihàn sí i."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Ti ṣí tẹ́lẹ̀",
+      "alreadyEnabledDescription": "Ìfọwọ́sí ìgbésẹ̀-méjì ti ṣí fún àkáǹtì yìí tẹ́lẹ̀.",
+      "enrollFailedTitle": "Kò lè bẹ̀rẹ̀ ìforúkọsílẹ̀",
+      "enabledTitle": "Ìfọwọ́sí ìgbésẹ̀-méjì ti ṣí",
+      "enabledDescription": "A óò béèrè àmì kan lọ́wọ́ rẹ ní ìwọlé tókàn.",
+      "verificationFailedTitle": "Ìfọwọ́sí kùnà",
+      "disableFailedTitle": "Kò lè pa á",
+      "disabledTitle": "Ìfọwọ́sí ìgbésẹ̀-méjì ti pa"
+    }
+  }
+}
