@@ -33,6 +33,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   ig: "Igbo",
   ha: "Hausa",
   sv: "Swedish",
+  no: "Norwegian",
 };
 
 /**

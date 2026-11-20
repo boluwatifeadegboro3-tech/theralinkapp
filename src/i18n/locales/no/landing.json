@@ -1,0 +1,585 @@
+{
+  "editorialHero": {
+    "sectionHeading": "Hva bringer deg til Theralink?",
+    "audienceAriaLabel": "Velg målgruppe. trykk på en fane for å bytte",
+    "audienceTherapist": "Jeg er terapeut",
+    "audienceClient": "Jeg vil forbedre velværet mitt",
+    "headlineClient": "Støtte for psykisk velvære, <1>alltid innen rekkevidde</1>.",
+    "headlineTherapist": "<1>Støtt</1> klientene dine. <2>Forenkle</2> praksisen din. <3>Voks</3> din rekkevidde.",
+    "sublineClient": "Praktiske terapeutiske verktøy, veiledede programmer, selvhjelpsressurser og tilgang til profesjonell støtte, koblet sammen på ett privat sted.",
+    "sublineTherapist": "Hold kontakten med klientene dine mellom samtaler, reduser administrasjon, og gjør det lettere for nye klienter å finne deg.",
+    "ctaTherapist": "Opprett din terapeutkonto →",
+    "ctaClient": "Start min velværereise →",
+    "findProfessionalSupport": "Finn profesjonell støtte",
+    "signInToAccount": "Logg inn på kontoen din",
+    "trustPrivate": "Privat og trygt",
+    "trustFree": "Gratis, ingen kredittkort",
+    "trustAvailable": "Tilgjengelig verden over"
+  },
+  "nav": {
+    "howItWorks": "Hvordan det fungerer",
+    "features": "Funksjoner",
+    "faq": "Vanlige spørsmål",
+    "signIn": "Logg inn",
+    "signUp": "Registrer deg"
+  },
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "Operativsystemet for moderne psykisk helsehjelp",
+    "toggleTherapist": "Jeg er terapeut",
+    "toggleClient": "Jeg er klient",
+    "headline": "Operativsystemet for moderne psykisk helsehjelp",
+    "subheadline": "Reduser administrasjon, administrer klientporteføljen din, støtt klienter mellom samtaler, og voks praksisen din. alt i én plattform.",
+    "cta": "Begynn å bruke Theralink",
+    "loginCta": "Logg inn",
+    "trustLine": "Bygget med tilbakemeldinger fra terapeuter."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "I dag · 4 samtaler",
+      "row1Name": "Amara O.",
+      "row1Time": "14:00",
+      "row2Name": "James K.",
+      "row2Time": "15:30",
+      "row3Name": "Priya S.",
+      "row3Time": "17:00",
+      "prepEyebrow": "Samtaleforberedelse · Amara O.",
+      "checkinsLabel": "innsjekkinger siden siste samtale",
+      "reflectionsLine": "Reflektasjoner registrert · 3 humøroppføringer",
+      "flag": "Høyt stress flagget tirsdag"
+    },
+    "client": {
+      "heading": "Hvordan har du det akkurat nå?",
+      "tag1": "engstelig",
+      "tag2": "trett",
+      "tag3": "forhåpningsfull",
+      "note": "Lagret privat. Terapeuten din ser dette før din neste samtale."
+    }
+  },
+  "problem": {
+    "title": "Terapi stopper ikke når samtalen tar slutt.",
+    "subtitle": "De fleste terapeutiske utfordringer skjer mellom samtaler:",
+    "painPoints": {
+      "regulation": "Klienter sliter med følelsesregulering",
+      "insights": "Viktige innsikter blir glemt mellom samtaler",
+      "homework": "Hjemmeoppgaver blir ikke alltid fulgt opp",
+      "context": "Samtaler starter uten kontekst",
+      "visibility": "Terapeuter mangler innsyn mellom avtaler"
+    },
+    "closing": "Theralink hjelper å dekke dette gapet."
+  },
+  "solution": {
+    "title": "Utviklet for å støtte reelt terapeutisk arbeid",
+    "blocks": {
+      "emotional": {
+        "title": "Støtte for følelsesregulering",
+        "description": "Klienter får tilgang til strukturerte verktøy som hjelper dem å håndtere vanskelige øyeblikk mellom samtaler."
+      },
+      "insights": {
+        "title": "Innsiktsverktøy for terapeuter",
+        "description": "Terapeuter kan se engasjementsmønstre og reflektasjoner for bedre å forstå fremgang."
+      },
+      "sessions": {
+        "title": "Bedre forberedte samtaler",
+        "description": "Klienter kommer mer bevisste og engasjerte, noe som gir dypere terapeutisk arbeid."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Hvordan terapeuter bruker Theralink",
+    "steps": {
+      "invite": {
+        "title": "Inviter klienter",
+        "description": "Terapeuter velger passende klienter som kan ha nytte av støtte mellom samtaler."
+      },
+      "engage": {
+        "title": "Klienter engasjerer seg mellom samtaler",
+        "description": "Klienter bruker verktøy for følelsesregulering og veiledede reflektasjoner."
+      },
+      "prepare": {
+        "title": "Forbered deg mer effektivt",
+        "description": "Terapeuter gjennomgår enkle innsikter før samtaler."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Bygget for å støtte det kliniske arbeidet ditt",
+    "subtitle": "Theralink hjelper terapeuter med å:",
+    "items": [
+      "Forbedre klientengasjement mellom samtaler",
+      "Støtte følelsesregulering mellom samtaler",
+      "Redusere tid brukt på oppfølging i samtaler",
+      "Styrke kontinuitet i terapien",
+      "Støtte terapeutisk fremgang utenfor samtaler"
+    ]
+  },
+  "trust": {
+    "title": "Utviklet med klinisk ansvar i tankene",
+    "items": [
+      "Klienter kontrollerer hva de deler",
+      "Ingen opptak av terapisamtaler",
+      "Ikke en erstatning for terapi",
+      "Personvernfokusert design",
+      "GDPR-bevisst utvikling"
+    ]
+  },
+  "socialProof": {
+    "counter": "Bli med {{count}}+ terapeuter som utforsker Theralink",
+    "quotesHeading": "Hva tidlige testere sier"
+  },
+  "finalCta": {
+    "title": "Gjør terapi mer effektiv mellom samtaler.",
+    "subtitle": "Theralink er bygget for å hjelpe terapeuter å utvide sin påvirkning utover terapirommet.",
+    "button": "Kom i gang med Theralink",
+    "secondary": "Utforsk terapeutverktøy",
+    "trustLine": "For terapeuter som støtter reell forandring."
+  },
+  "founder": {
+    "title": "Hvorfor jeg bygget Theralink",
+    "text": "Jeg bygget Theralink etter å ha sett hvor mye terapeutisk arbeid som skjer utenfor terapirommet. Målet mitt er enkelt: hjelpe terapeuter å støtte klienter mellom samtaler uten å øke arbeidsmengden.",
+    "attribution": "Sam Tife, grunnlegger"
+  },
+  "emailCapture": {
+    "placeholder": "E-postadressen din",
+    "button": "Få tidlig tilgang",
+    "success": "Du er på listen. vi tar kontakt.",
+    "duplicate": "Du er allerede på listen. takk!",
+    "error": "Noe gikk galt. Vennligst prøv igjen."
+  },
+  "faq": {
+    "heading": "Vanlige spørsmål",
+    "subheading": "Alt terapeuter spør om før de kommer i gang.",
+    "q1": {
+      "question": "Er Theralink i samsvar med GDPR og UK-DPA?",
+      "answer": "Klientdata er beskyttet med kryptering under overføring og i ro, og tilgangskontroller begrenser hvem som kan se dem. Les vår fullstendige <privacy>personvernerklæring</privacy> for detaljer om datalagring og oppbevaring."
+    },
+    "q2": {
+      "question": "Er Theralink HIPAA-tilpasset?",
+      "answer": "Theralink er utviklet etter HIPAA-tilpassede standarder (kryptering, tilgangskontroller, revisjonslogging). Vi signerer for øyeblikket ikke Business Associate Agreements, så amerikanske dekket enheter bør vurdere sine egne samsvarsbehov før klinisk bruk."
+    },
+    "q3": {
+      "question": "Hvordan inviterer jeg klientene mine?",
+      "answer": "Fra terapeutkonsollen din sender du en personlig e-postinvitasjon. Klienten din registrerer seg på under ett minutt og blir med i klientporteføljen din. helt gratis for dem."
+    },
+    "q4": {
+      "question": "Er det virkelig gratis for klientene mine?",
+      "answer": "Ja. Theralink bruker en terapeut-betaler-modell. klientene dine betaler aldri noe. Se <pricing>terapeutpriser</pricing>."
+    },
+    "q5": {
+      "question": "Hva skjer med klientdata hvis jeg avslutter?",
+      "answer": "Klientene dine beholder sin personlige konto og historikk. Du mister tilgang til terapeutdashbordet. Dataoppbevaring følger vår DPA. klienter kan eksportere eller slette dataene sine når som helst."
+    },
+    "q6": {
+      "question": "Er Theralink en krisetjeneste?",
+      "answer": "Nei. Theralink støtter klienter mellom samtaler, men er ikke en erstatning for terapi eller akutt behandling. Hvis du eller en klient er i en krise, vennligst bruk <help>lokale nødressurser</help>."
+    },
+    "client": {
+      "subheading": "Alt du kanskje lurer på før du starter.",
+      "q1": {
+        "question": "Må jeg allerede være i terapi for å bruke Theralink?",
+        "answer": "Nei. Theralink fungerer uavhengig av om du for øyeblikket går til en terapeut. Det er et privat rom for å sjekke inn med deg selv og få støtte mellom livets tøffere øyeblikk."
+      },
+      "q2": {
+        "question": "Er det virkelig gratis?",
+        "answer": "Ja. Theralink er gratis for deg å bruke. Terapeuter betaler for plattformen, ikke klienter."
+      },
+      "q3": {
+        "question": "Er informasjonen min privat?",
+        "answer": "Innsjekkingene og dagbokinnleggene dine er kryptert og private som standard. Du velger hva, om noe, du vil dele med en tilkoblet terapeut. Les vår fullstendige <privacy>personvernerklæring</privacy> for detaljer."
+      },
+      "q4": {
+        "question": "Kan jeg koble meg til min egen terapeut?",
+        "answer": "Hvis terapeuten din bruker Theralink, kan du koble sammen kontoene dine slik at de kan se hva du velger å dele. Hvis ikke, kan du fortsatt bruke Theralink helt på egen hånd."
+      },
+      "q5": {
+        "question": "Hva om jeg trenger å snakke med noen akkurat nå?",
+        "answer": "Theralink er ikke en krisetjeneste. Hvis du eller noen andre er i umiddelbar fare, vennligst bruk <help>lokale nødressurser</help>. Theralink kan hjelpe deg å finne dem for ditt land."
+      },
+      "q6": {
+        "question": "Kan jeg slette dataene mine?",
+        "answer": "Ja, når som helst fra Innstillinger. Les vår fullstendige <privacy>personvernerklæring</privacy> for detaljer om hvordan dataene dine lagres og oppbevares."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Operativsystemet for moderne psykisk helsehjelp."
+  },
+  "clientHero": {
+    "headlineA": "Du trenger ikke",
+    "headlineEm": "vente",
+    "headlineB": "til neste uke",
+    "sub": "Theralink er et mildt rom for å sjekke inn, reflektere og føle seg støttet mellom samtaler. uansett om du har en terapeut akkurat nå.",
+    "cta": "Kom i gang →"
+  },
+  "whatItIs": {
+    "eyebrow": "Hva Theralink er",
+    "headline": "Et stille rom mellom samtaler.",
+    "body1": "Theralink er et lite, rolig rom for å sjekke inn med deg selv. når noe er tungt, når du har merket en forandring, eller bare når du trenger et øyeblikk til å lande.",
+    "body2": "Det er ikke en krisetjeneste, og det er ikke en erstatning for terapi. Det er biten i mellom. torsdagskvelden, den lange helgen, gapet før din neste avtale.",
+    "body3": "Det fungerer uansett om du har en terapeut på Theralink eller ikke. Hvis du har det, kan det du skriver gi dem mild kontekst. Hvis du ikke har det, er det ganske enkelt ditt. et privat sted å legge ting ned."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Hvordan det fungerer",
+    "headline": "Små steg, på dagene du trenger dem.",
+    "steps": {
+      "1": {
+        "title": "Registrer",
+        "body": "Når det blir høylytt, to minutter, ett trykk, og det er ute av hodet ditt i stedet for å sitte fast der. Ingen skriving nødvendig."
+      },
+      "2": {
+        "title": "Håndter",
+        "body": "Theralink gjør det du nettopp navngav til noen få små steg, tilpasset dagen du faktisk har, ikke den du planla."
+      },
+      "3": {
+        "title": "Forbedre",
+        "body": "Mønstre du ikke kunne se fra innsiden av en enkelt dag. Fremgang, og endelig, ord for det. Dine å beholde, dine å dele bare hvis du velger det."
+      },
+      "4": {
+        "title": "Føl deg bedre",
+        "body": "Ikke over natten, og ikke hver dag. Men gradvis blir det du bærer lettere å holde, noen dager, helt lettere."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Privat av design",
+    "headlineA": "Det du skriver",
+    "headlineB": "forblir ditt.",
+    "items": {
+      "1": "Beskyttet med kryptering og tilgangskontroller.",
+      "2": "Privat som standard. Du velger hva du vil dele med en tilkoblet terapeut.",
+      "3": "Administrer, eksporter og slett informasjonen din fra Innstillinger. Se vår personvernerklæring for detaljer om oppbevaring."
+    }
+  },
+  "quoteBandClient": {
+    "text": "«Et sted å legge det ned. selv når ingen er der til å lytte ennå.»",
+    "attr": "Hva klienter forteller oss"
+  },
+  "finalCtaClient": {
+    "headlineA": "Du trenger ikke",
+    "headlineB": "bære alt på egen hånd.",
+    "sub": "Start ditt private rom. det tar under to minutter.",
+    "cta": "Kom i gang →",
+    "trustLine": "Gratis for klienter · Ingen kredittkort · Basert i Storbritannia"
+  },
+  "featuresGrid": {
+    "headingLead": "Hva forandrer seg når du bruker",
+    "headingEmphasis": "Theralink",
+    "subheading": "Bedre resultater for klientene dine, uten å øke din administrative arbeidsmengde.",
+    "items": {
+      "keepWorking": {
+        "title": "Klienter fortsetter å jobbe mellom samtaler",
+        "body": "Reflektasjoner, dagbokskriving og veiledede verktøy betyr at fremgangen fortsetter de seks dagene du ikke ser dem."
+      },
+      "walkInKnowing": {
+        "title": "Du kommer inn allerede informert",
+        "body": "Et kort, leservennlig bilde av hvordan de siste to ukene faktisk gikk, ingen gjetting, ingen ti-minutters oppfølging."
+      },
+      "fewerAdminHours": {
+        "title": "Færre timer på administrasjon",
+        "body": "Notater, oppgaver, tidsplanlegging og klientjournaler på ett sted, så kveldene forblir dine."
+      },
+      "fewerClientsDrift": {
+        "title": "Færre klienter driver bort",
+        "body": "Mild kontakt mellom avtaler holder folk engasjert, noe som viser seg som mer stabilt oppmøte."
+      },
+      "newClientsFindYou": {
+        "title": "Nye klienter finner deg",
+        "body": "En profesjonell profil setter deg foran folk som aktivt søker en terapeut, på dine egne vilkår."
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "Bli med terapeuter som leverer",
+    "headingEmphasis": "mer sammenhengende behandling.",
+    "body": "Theralink er bygget med terapeuter, for terapeuter, og blir kontinuerlig forbedret rundt reell klinisk praksis. Bli med på en plattform designet for å hjelpe deg styrke klientrelasjoner, redusere administrativ belastning, og gjøre det lettere for mennesker som søker terapi å oppdage og koble seg til deg.",
+    "cta": "Opprett din terapeutkonto →",
+    "trustLine": "Gratis å starte · Ingen kredittkort nødvendig"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Forhåndsvisning av Theralinks terapeutdashbord med klientliste, dagens samtaler og et varsel",
+      "dateEyebrow": "I DAG · TIR 4. JUNI",
+      "greeting": "God ettermiddag,",
+      "name": "Dr. Reeves",
+      "sessionsAlertLine": "2 samtaler i dag · 1 varsel",
+      "statActiveLabel": "Aktive",
+      "statActiveSub": "alle engasjert",
+      "statTodayLabel": "I dag",
+      "statTodaySub": "neste 14:00",
+      "statCheckInsLabel": "Innsjekkinger",
+      "statCheckInsSub": "denne uken",
+      "statAvgMoodLabel": "Gj.sn. humør",
+      "statAvgMoodSub": "↓ fra sist",
+      "clientName": "Amara Osei",
+      "stressFlag": "Høyt stress flagget tirsdag"
+    },
+    "client": {
+      "ariaLabel": "Forhåndsvisning av Theralink-appen som viser morgenhilsen, ukentlig innsjekkingsrekke, og rask innsjekking-humørvelger",
+      "dateEyebrow": "SØNDAG · 30. AUGUST",
+      "greeting": "God morgen",
+      "slowDownLine": "Vi kan la ting sakke ned her.",
+      "checkedInPrefix": "Du har sjekket inn",
+      "checkedInSuffix": "ganger denne uken",
+      "quickCheckInEyebrow": "RASK INNSJEKKING",
+      "quickCheckInQuestion": "Hvordan har du det akkurat nå?",
+      "privacyNote": "Lagret privat. Dine å beholde, dine å dele bare hvis du velger det.",
+      "faceRough": "Virkelig sliter",
+      "faceLow": "Sliter",
+      "faceOkay": "Ok",
+      "faceGood": "Ganske bra",
+      "faceGreat": "Bra"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "Fortsett å støtte dine",
+    "headingEmphasis": "eksisterende klienter",
+    "body1": "Terapi stopper ikke når samtalen tar slutt, men mye av det som skjer mellom avtaler forblir ofte usett.",
+    "body2": "Theralink hjelper terapi å fortsette mellom samtaler, slik at klienter kan forbli engasjerte, støttede og ansvarlige gjennom hele reisen sin. Som terapeut får du meningsfull innsikt i klientenes fremgang før hver samtale, noe som hjelper deg å levere mer informert, personlig tilpasset behandling samtidig som du reduserer tiden brukt på oppfølging.",
+    "benefits": {
+      "reflectionsJournaling": "Sikre klientreflektasjoner og dagbokskriving",
+      "aiSupportedCare": "AI-støttet behandling mellom samtaler",
+      "sessionPrep": "Bedre samtaleforberedelse",
+      "lessAdmin": "Mindre administrativt arbeid",
+      "moreInformedSessions": "Mer informerte terapisamtaler"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "Bli oppdaget av",
+    "headingEmphasis": "mennesker som søker terapi",
+    "body": "Opprett en profesjonell terapeutprofil som lar mennesker som søker terapi oppdage deg, lære om din tilnærming, og koble seg til deg direkte gjennom Theralink.",
+    "controlLead": "Du har full kontroll ved å velge:",
+    "controlItems": {
+      "countries": "Hvilke land du tar klienter fra",
+      "therapyMode": "Om du tilbyr nettbasert, fysisk eller hybrid terapi",
+      "availability": "Tilgjengeligheten din",
+      "fees": "Honorarene dine"
+    },
+    "closing": "Theralink hjelper å bygge bro mellom mennesker som søker støtte og terapeuter som er klare til å hjelpe."
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "Hvordan det fungerer",
+    "headingLead": "Fem steg til",
+    "headingEmphasis": "sammenhengende behandling",
+    "steps": {
+      "createProfile": "Opprett din terapeutprofil.",
+      "inviteClients": "Inviter dine eksisterende klienter til å koble seg til.",
+      "receiveUpdates": "Få sikre oppdateringer og reflektasjoner mellom samtaler.",
+      "beDiscovered": "Bli oppdaget av mennesker som søker terapi.",
+      "deliverCare": "Lever mer informert, kontinuerlig behandling."
+    }
+  },
+  "internationalBand": {
+    "heading": "Tilgjengelig internasjonalt",
+    "body": "Theralink er tilgjengelig for terapeuter og klienter verden over. Du bestemmer hvilke land du er tilgjengelig for å jobbe med, om du tilbyr nettbasert eller fysisk terapi, og hvem du velger å ta inn som klienter."
+  },
+  "trustGovernance": {
+    "eyebrow": "Tillit og klinisk styring",
+    "headingLead": "Bygget for å tåle",
+    "headingEmphasis": "profesjonell gransking",
+    "items": {
+      "evidenceInformed": {
+        "title": "Evidensinformert av design",
+        "body": "Verktøyene bygger på CBT, ACT, DBT og mindfulness-praksis, sammen med validerte mål som PHQ-9, GAD-7 og WHO-5.",
+        "cta": "Les det kliniske belegget"
+      },
+      "aiAssists": {
+        "title": "AI som assisterer, aldri avgjør",
+        "body": "AI oppsummerer og foreslår. Den stiller ikke diagnoser, behandler ikke, og tar ikke kliniske beslutninger. Det kliniske ansvaret forblir hos deg.",
+        "cta": "Se hvordan AI brukes"
+      },
+      "security": {
+        "title": "Sikkerhet og konfidensialitet",
+        "body": "Kryptering under overføring og i ro, radnivå-tilgangskontroll, og klart dataeierskap for hver klientjournal.",
+        "cta": "Se sikkerhet og personvern"
+      }
+    },
+    "disclaimer": "Theralink støtter terapi. Det erstatter ikke klinisk vurdering, og det er ikke en nød- eller krisetjeneste.",
+    "visitTrustCentre": "Besøk tillitssenteret"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "Et stillere sted for dagene",
+    "headingEmphasis": "i mellom",
+    "sub": "Start ditt private rom. det tar under to minutter.",
+    "cta": "Start med Theralink →",
+    "signInLink": "Har du allerede en konto? Logg inn",
+    "trustLine": "Gratis å starte · Ingen kredittkort nødvendig · Bruk på egen hånd eller koble til en terapeut der tilgjengelig"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "For meg",
+    "headingLead": "Jeg trenger",
+    "headingEmphasis": "støtte",
+    "subheading": "Du behøver ikke være i terapi for å bruke Theralink. Du trenger bare å være en person som bærer på noe. og vil ha et stillere sted enn ditt eget hode å legge det ned.",
+    "quote": "«Hvis du har en terapeut, kan du koble dem til. Hvis du ikke har det, er det også greit.»",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "Praktiske verktøy for reelle øyeblikk",
+        "body": "veiledede øvelser hentet fra CBT, ACT og DBT for angst, overveldelse, nedstemthet og stress."
+      },
+      "noticePatterns": {
+        "title": "Veiledede programmer og ressurser",
+        "body": "strukturerte løp og lesestoff som bygger ferdigheter steg for steg, i ditt eget tempo."
+      },
+      "hardMomentsSomewhere": {
+        "title": "Vanskelige øyeblikk har et sted å gå",
+        "body": "små veiledede nullstillinger for spiraler, overveldelse, sinne, sorg, nummenhet, eller behov for jording."
+      },
+      "notAlone": {
+        "title": "Profesjonell støtte når du vil ha den",
+        "body": "finn en terapeut, eller koble til den du allerede går til, så behandlingen fortsetter mellom samtaler."
+      },
+      "startToFeelBetter": {
+        "title": "Du begynner å føle deg bedre",
+        "body": "ikke umiddelbart, ikke hver dag, men mer stabilt, og litt mer deg selv over tid."
+      },
+      "supportTapAway": {
+        "title": "Støtte er aldri mer enn et trykk unna",
+        "body": "Kriseressurser for ditt land, der hvis du noen gang trenger dem."
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Tillitssenter",
+      "description": "Theralinks tillitssenter: sikkerhet, personvern, klinisk belegg, AI-åpenhet og GDPR-samsvar på ett sted."
+    },
+    "backToHome": "Tilbake til hjem",
+    "heading": "Tillitssenter",
+    "tagline": "Ditt personvern, sikkerhet og tillit er hjertet av alt vi bygger.",
+    "intro": "Hos Theralink forstår vi at informasjon om psykisk helse er blant de mest sensitive dataene en person kan dele. Å beskytte denne informasjonen er en av våre høyeste prioriteringer. Alt vi bygger er veiledet av personvern, åpenhet, sikkerhet og ansvarlig bruk av teknologi.",
+    "cards": {
+      "security": {
+        "title": "Sikkerhet og personvern",
+        "body": "Lær hvordan vi beskytter din personlige informasjon, sikrer infrastrukturen vår og tar vare på dataene dine.",
+        "cta": "Lær mer"
+      },
+      "clinical": {
+        "title": "Klinisk belegg",
+        "body": "Lær om forskningen, evidensbaserte tilnærmingene og validerte vurderingsverktøyene som ligger til grunn for Theralink.",
+        "cta": "Se belegget"
+      },
+      "ai": {
+        "title": "AI-åpenhet",
+        "body": "Forstå nøyaktig hvordan AI brukes i Theralink, hvor menneskelig tilsyn eksisterer og hva AI aldri gjør.",
+        "cta": "Lær mer"
+      },
+      "compliance": {
+        "title": "Personvern og samsvar",
+        "body": "Hvordan vi håndterer personvern og databeskyttelse, med regionale detaljer der det gjelder.",
+        "cta": "Se samsvar"
+      }
+    },
+    "moreDocs": "Mer dokumentasjon",
+    "links": {
+      "officialTheralink": "Offisiell Theralink",
+      "securityFaq": "Sikkerhet - vanlige spørsmål",
+      "privacyPolicy": "Personvernerklæring",
+      "dpa": "Databehandleravtale",
+      "incidentResponse": "Hendelsesrespons",
+      "safeguarding": "Beskyttelsespolicy",
+      "terms": "Brukervilkår"
+    },
+    "questionsPrefix": "Spørsmål om personvern eller sikkerhet? Send e-post til",
+    "disclaimer": "Denne siden vedlikeholdes av Theralink-teamet for å svare på vanlige sikkerhets- og personvernspørsmål om plattformen. Den beskriver våre egne praksiser og er ikke en uavhengig sertifisering eller revisjon."
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink for organisasjoner",
+    "metaDescription": "Privat, strukturert støtte for psykisk velvære for universiteter og arbeidsplasser, koblet til profesjonell behandling.",
+    "navForIndividuals": "For enkeltpersoner og terapeuter",
+    "navGetStarted": "Kom i gang",
+    "eyebrow": "For organisasjoner",
+    "heading": "Strukturert velværestøtte for hele fellesskapet ditt.",
+    "subheading": "Theralink hjelper universiteter og bedrifter med å gi kontinuerlig, tilgjengelig støtte for psykisk velvære, koblet til profesjonell behandling når det er nødvendig.",
+    "ctaPrimary": "Sett opp organisasjonen din",
+    "ctaSecondary": "Snakk med oss",
+    "audiences": {
+      "universities": {
+        "title": "Universiteter",
+        "body": "Gi studenter privat, praktisk støtte som er der mellom avtaler og utenom kontortid."
+      },
+      "workplaces": {
+        "title": "Arbeidsplasser",
+        "body": "Tilby team terapeutiske verktøy, veiledede programmer og en klar vei til profesjonell behandling."
+      },
+      "private": {
+        "title": "Privat av design",
+        "body": "Ledere ser bare anonymiserte, aggregerte velværetrender. Aldri individuelle oppføringer."
+      }
+    },
+    "featuresHeading": "Alt folkene dine trenger, på ett privat sted",
+    "features": {
+      "trends": {
+        "title": "Aggregerte velværetrender",
+        "body": "Se hvordan fellesskapet ditt gjør det generelt, med små grupper skjult for å beskytte identitet."
+      },
+      "care": {
+        "title": "Koblet til reell behandling",
+        "body": "Medlemmer kan gå fra selvhjelpsverktøy til en lisensiert terapeut når de trenger mer."
+      },
+      "seats": {
+        "title": "Enkel plassadministrasjon",
+        "body": "Inviter medlemmer med en kode, organiser avdelinger og følg plasser på ett sted."
+      },
+      "tools": {
+        "title": "Verktøy for hver dag",
+        "body": "Veiledede Akkurat nå-øvelser, innsjekkinger, programmer og en privat dagbok."
+      }
+    },
+    "howItWorksHeading": "Hvordan det fungerer",
+    "steps": {
+      "step1": {
+        "title": "Sett opp organisasjonen din",
+        "body": "Opprett arbeidsområdet ditt og velg hvor mange plasser du trenger."
+      },
+      "step2": {
+        "title": "Inviter folkene dine",
+        "body": "Del en invitasjonskode. Medlemmer blir med privat med sin egen konto."
+      },
+      "step3": {
+        "title": "Støtte, med personvern",
+        "body": "Medlemmer bruker Theralink fritt. Du ser bare anonymiserte, kombinerte trender."
+      }
+    },
+    "finalHeading": "Bring Theralink til organisasjonen din",
+    "finalBody": "Theralink er ikke en nødtjeneste. Medlemmer vises alltid lokale akutthjelp-veier."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Støtte for det du står foran",
+      "title": "Start med det som betyr noe for deg i dag"
+    },
+    "therapist": {
+      "eyebrow": "Bygget rundt din praksis",
+      "title": "Mindre administrasjon. Mer av arbeidet du er utdannet for."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Angst og panikk",
+        "body": "Veiledede steg for å sakke ned pusten og kroppen din."
+      },
+      "sleep": {
+        "title": "Søvn",
+        "body": "Roe ned når sinnet ditt ikke vil slå seg av."
+      },
+      "lowMood": {
+        "title": "Nedstemthet",
+        "body": "Små, praktiske handlinger for tunge dager."
+      },
+      "burnout": {
+        "title": "Stress og utbrenthet",
+        "body": "Programmer som hjelper deg gjenvinne energien din."
+      },
+      "between": {
+        "title": "Støtte mellom samtaler",
+        "body": "Tildel hjemmeoppgaver og se hva klienter fullfører."
+      },
+      "prep": {
+        "title": "Kom inn informert",
+        "body": "Innsjekkinger og notater, oppsummert før hver samtale."
+      },
+      "discover": {
+        "title": "Bli oppdaget",
+        "body": "En offentlig profil så nye klienter kan finne deg."
+      }
+    }
+  }
+}
