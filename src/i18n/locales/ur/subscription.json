@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "مفت",
+    "premium": "پریمیم",
+    "premiumAnnual": "پریمیم سالانہ"
+  },
+  "features": {
+    "basicCheckins": "روزانہ 3 Thera چیک انز",
+    "basicGrounding": "بنیادی گراؤنڈنگ اور سانس لینے کے ٹولز",
+    "breathPacing": "سانس کی رفتار کی مشقیں",
+    "readOnlyContent": "ذہنی صحت کے وسائل کی لائبریری",
+    "limitedSpiral": "روزانہ 1 سپائرل انٹرپشن",
+    "limitedCalmNow": "روزانہ 2 کالم ناؤ سیشنز",
+    "unlimitedAI": "لامحدود Thera۔ آپ کا AI ساتھی آپ کو یاد رکھتا ہے",
+    "fullSpiral": "فوری سپائرل انٹرپشن۔ کسی بھی وقت، لامحدود",
+    "unlimitedCalmNow": "مطالبہ پر کالم ناؤ۔ کوئی روزانہ حد نہیں",
+    "personalizedRegulation": "ذاتی نوعیت کی ریگولیشن۔ آپ کے لیے موزوں",
+    "contextAware": "سیاق و سباق سے واقف جوابات جو آپ سے سیکھتے ہیں",
+    "nightMode": "رات کے وقت کی مدد۔ جب سب سے مشکل وقت ہو تب ہمیشہ موجود",
+    "humanCoaching": "ون آن ون انسانی کوچنگ تک رسائی",
+    "prioritySupport": "ترجیحی مدد اور نئی خصوصیات تک جلد رسائی",
+    "fourMonthsFree": "4 مہینے مفت۔ بہترین قدر"
+  },
+  "upgrade": {
+    "title": "پریمیم میں اپگریڈ کریں",
+    "subtitle": "اپنا مکمل ذہنی تندرستی ٹول کٹ اَن لاک کریں",
+    "monthly": "ماہانہ",
+    "yearly": "سالانہ",
+    "save": "{{percent}}% بچائیں",
+    "perMonth": "/ماہ",
+    "perYear": "/سال",
+    "subscribe": "سبسکرائب کریں",
+    "currentPlan": "موجودہ منصوبہ",
+    "earlyBird": "ابتدائی قیمت"
+  },
+  "gate": {
+    "title": "پریمیم فیچر",
+    "description": "اس فیچر کے لیے پریمیم سبسکرپشن درکار ہے",
+    "unlock": "پریمیم کے ساتھ اَن لاک کریں",
+    "learnMore": "مزید جانیں"
+  },
+  "limit": {
+    "title": "استعمال کی حد پوری ہو گئی",
+    "aiMessages": "آپ نے آج کے لیے اپنے Thera چیک انز استعمال کر لیے ہیں",
+    "spiral": "آپ اپنی روزانہ سپائرل انٹرپشن کی حد تک پہنچ گئے ہیں",
+    "calmNow": "آپ اپنی روزانہ کالم ناؤ کی حد تک پہنچ گئے ہیں",
+    "upgradePrompt": "لامحدود رسائی کے لیے اپگریڈ کریں"
+  },
+  "manage": {
+    "title": "سبسکرپشن کا انتظام کریں",
+    "currentPlan": "موجودہ منصوبہ",
+    "nextBilling": "اگلی بلنگ کی تاریخ",
+    "cancel": "سبسکرپشن منسوخ کریں",
+    "resume": "سبسکرپشن دوبارہ شروع کریں",
+    "updatePayment": "ادائیگی کا طریقہ اپ ڈیٹ کریں"
+  },
+  "referral": {
+    "title": "ایک دوست کو ریفر کریں",
+    "description": "ہر دوست کے سائن اپ کرنے پر {{days}} دن مفت حاصل کریں",
+    "yourCode": "آپ کا ریفرل کوڈ",
+    "copy": "کوڈ کاپی کریں",
+    "copied": "کاپی ہو گیا!",
+    "share": "شیئر کریں",
+    "referrals": "آپ کی ریفرلز",
+    "pending": "زیرِ غور",
+    "converted": "تبدیل شدہ"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "سپائرل انٹرپشن",
+        "benefit": "جب آپ کو سب سے زیادہ ضرورت ہو تو لامحدود بحرانی مدد"
+      },
+      "calmNow": {
+        "title": "کالم ناؤ",
+        "benefit": "لامحدود ذاتی نوعیت کی پرسکون کرنے والی تکنیکیں"
+      },
+      "aiChat": {
+        "title": "AI چیک انز",
+        "benefit": "اپنے AI ساتھی کے ساتھ لامحدود گفتگو"
+      }
+    },
+    "dailyLimitReached": "روزانہ حد پوری ہو گئی",
+    "usedAllowance": "آپ نے اپنا روزانہ {{feature}} حصہ استعمال کر لیا ہے۔",
+    "resetsIn_one": "{{count}} گھنٹے میں ریسیٹ ہوتا ہے",
+    "resetsIn_other": "{{count}} گھنٹوں میں ریسیٹ ہوتا ہے",
+    "upgradeToPremium": "پریمیم میں اپگریڈ کریں",
+    "monthly": "ماہانہ",
+    "annual": "سالانہ",
+    "perYear": "/سال",
+    "maybeLater": "شاید بعد میں"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "خرابی",
+    "checkoutErrorDesc": "چیک آؤٹ شروع کرنے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔",
+    "manageErrorDesc": "سبسکرپشن مینجمنٹ کھولنے میں ناکامی۔",
+    "premiumActive": "پریمیم فعال ہے",
+    "renewsOn": "{{date}} پر تجدید ہوگی",
+    "manageSubscription": "سبسکرپشن کا انتظام کریں",
+    "upgradeToPremium": "پریمیم میں اپگریڈ کریں",
+    "unlimitedAiChat": "لامحدود AI چیٹ اور مزید",
+    "upgrade": "اپگریڈ کریں",
+    "premium": "پریمیم",
+    "monthly": "ماہانہ",
+    "annual": "سالانہ",
+    "perMonth": "/ماہ",
+    "perYear": "/سال",
+    "subscribeMonthly": "ماہانہ سبسکرائب کریں",
+    "subscribeAnnually": "سالانہ سبسکرائب کریں"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "یادداشت کے ساتھ لامحدود AI کوچنگ",
+      "unlimitedSpiralCalmNow": "لامحدود سپائرل انٹرپشن اور کالم ناؤ",
+      "contextAware": "سیاق و سباق سے واقف ذاتی نوعیت کے جوابات",
+      "nightMode": "رات کا موڈ",
+      "priorityAccess": "نئی خصوصیات تک ترجیحی رسائی"
+    },
+    "welcomeTitle": "پریمیم میں خوش آمدید! 🎉",
+    "thankYou": "سبسکرائب کرنے کا شکریہ! اب آپ کو تمام پریمیم خصوصیات تک رسائی حاصل ہے۔",
+    "unlockedFeatures": "آپ کی اَن لاک شدہ خصوصیات:",
+    "receiptNotice": "Stripe کی طرف سے آپ کے ای میل پر ایک رسید بھیجی گئی ہے۔",
+    "tryAiCoaching": "ابھی AI کوچنگ آزمائیں",
+    "continueToDashboard": "ڈیش بورڈ کی طرف جاری رکھیں"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "روزانہ حد پوری ہو گئی",
+    "usedAllMessages": "آپ نے آج کے لیے اپنے تمام {{limit}} مفت AI پیغامات استعمال کر لیے ہیں۔ لامحدود گفتگو کے لیے پریمیم میں اپگریڈ کریں۔",
+    "upgradeToPremium": "پریمیم میں اپگریڈ کریں",
+    "messagesLeft_one": "آج {{count}} پیغام باقی ہے",
+    "messagesLeft_other": "آج {{count}} پیغامات باقی ہیں",
+    "upgrade": "اپگریڈ کریں"
+  },
+  "page": {
+    "meta": {
+      "title": "سبسکرپشن | Theralink",
+      "description": "اپنی Theralink سبسکرپشن کا انتظام کریں۔"
+    },
+    "backToDashboard": "ڈیش بورڈ پر واپس جائیں",
+    "heading": "سبسکرپشن"
+  }
+}
