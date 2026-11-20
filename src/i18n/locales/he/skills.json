@@ -1,0 +1,120 @@
+{
+  "description": "ערכת הכלים האישית שלכם עם {{count}} מיומנויות טיפוליות. כל מיומנות היא תרגיל מעשי שתוכלו להשתמש בו בכל עת כדי להתמודד עם לחץ, לווסת רגשות ולבנות חוסן. הקישו על מיומנות כלשהי כדי ללמוד עוד ולהתחיל לתרגל.",
+  "header": {
+    "title": "ספריית המיומנויות שלכם",
+    "backToDashboard": "לוח הבקרה"
+  },
+  "search": {
+    "placeholder": "חפשו לפי שם מיומנות, קטגוריה או במה אתם צריכים עזרה...",
+    "noResults": "לא מצאנו מיומנויות שתואמות את החיפוש שלכם. נסו מילת מפתח אחרת או עיינו לפי קטגוריה למעלה.",
+    "clearSearch": "ניקוי החיפוש"
+  },
+  "list": {
+    "allSkills": "כל המיומנויות",
+    "favorites": "מועדפים",
+    "practiced": "תורגלו לאחרונה",
+    "recommended": "מומלצות"
+  },
+  "card": {
+    "practice": "התחילו לתרגל",
+    "duration": "{{minutes}} דק'",
+    "practiced": "תרגלתם את זה {{count}} פעמים",
+    "lastPracticed": "תורגל לאחרונה {{date}}",
+    "confidence": "ביטחון: {{level}}/5"
+  },
+  "practice": {
+    "start": "התחלת תרגול",
+    "pause": "השהיה",
+    "resume": "המשך",
+    "complete": "סיום",
+    "skip": "דילוג",
+    "instructions": "הוראות שלב אחר שלב",
+    "listenAloud": "השמעה בקול",
+    "stopAudio": "עצירת השמע",
+    "beginPractice": "אני מוכן/ה. מתחילים לתרגל",
+    "quickReference": "מדריך שלב אחר שלב (עקבו אחריו)",
+    "donePracticing": "סיימתי. סיום התרגול",
+    "niceWork": "כל הכבוד על השלמת התרגול!",
+    "practicedFor": "הקדשתם {{time}} למיומנות הזו. כל רגע נחשב בבניית חוסן.",
+    "confidenceQuestion": "בסולם של 1 עד 5, כמה בטוחים אתם שתוכלו להשתמש במיומנות הזו בעצמכם בפעם הבאה?",
+    "reflectionsQuestion": "קחו רגע להתבונן. מה שמתם לב אליו במהלך התרגול?",
+    "reflectionsPlaceholder": "לדוגמה: איך הרגיש הגוף שלכם? עלו מחשבות כלשהן? היה משהו מפתיע או מאתגר?",
+    "logPractice": "שמירה ותיעוד של התרגול",
+    "introHint": "קראו את ההוראות למטה, ואז הקישו על התחלה כשתהיו מוכנים. אין לחץ. התקדמו בקצב שלכם.",
+    "timerHint": "הטיימר נועד רק למעקב. קחו כמה זמן שאתם צריכים. אפשר להשהות בכל עת.",
+    "hearAgain": "שמיעת ההוראות שוב",
+    "doItAgain": "לעשות שוב"
+  },
+  "confidence": {
+    "title": "כמה בטוחים אתם מרגישים?",
+    "notConfident": "לא בטוח/ה",
+    "somewhat": "במידה מסוימת",
+    "confident": "בטוח/ה",
+    "veryConfident": "בטוח/ה מאוד"
+  },
+  "streak": {
+    "title": "רצף תרגול",
+    "days": "{{count}} ימים",
+    "day": "ימי רצף",
+    "keepGoing": "אתם בתנופה. המשיכו את הרצף!",
+    "startStreak": "תרגלו מיומנות היום כדי להתחיל רצף!"
+  },
+  "categories": {
+    "breathing": "נשימה",
+    "grounding": "קרקוע",
+    "mindfulness": "קשיבות",
+    "relaxation": "הרפיה",
+    "cognitive": "קוגניטיבי",
+    "emotional": "ויסות רגשי",
+    "behavioral": "התנהגותי",
+    "social": "חברתי",
+    "all": "כל הקטגוריות",
+    "description": "סננו מיומנויות לפי קטגוריה כדי למצוא את מה שמתאים לכם ביותר כרגע"
+  },
+  "difficulty": {
+    "beginner": "מתחילים",
+    "intermediate": "בינוני",
+    "advanced": "מתקדם"
+  },
+  "daily": {
+    "title": "המיומנות המוצעת להיום",
+    "basedOn": "על סמך הצ'ק-אינים האחרונים שלכם",
+    "tryThis": "נסו את זה"
+  },
+  "skillsPanel": {
+    "description": "מיומנויות שמתרגלים יותר מפעם אחת. כל אחת נעשית קלה יותר ככל שחוזרים אליה, והתרגול שלכם נשמר בהיסטוריה.",
+    "searchPlaceholder": "חיפוש מיומנויות",
+    "searchAriaLabel": "חיפוש מיומנויות",
+    "categories": {
+      "all": "הכול",
+      "breathing": "נשימה",
+      "grounding": "קרקוע",
+      "cognitive": "חשיבה",
+      "behavioral": "עשייה",
+      "emotional": "רגשות",
+      "social": "אנשים"
+    },
+    "noMatch": "עדיין אין מיומנות שמתאימה לזה.",
+    "clearSearch": "ניקוי החיפוש"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "התרגול תועד!",
+    "practiceLoggedDescription": "המשיכו כך.",
+    "logErrorTitle": "שגיאה",
+    "logErrorDescription": "תיעוד התרגול נכשל. נסו שוב."
+  },
+  "guidedSteps": {
+    "stepOf": "שלב {{current}} מתוך {{total}}",
+    "paceLabel": "קצב",
+    "paceSlow": "איטי",
+    "paceGentle": "עדין",
+    "paceSteady": "יציב",
+    "previousStep": "השלב הקודם",
+    "pauseGuide": "השהיית ההדרכה",
+    "resumeGuide": "המשך ההדרכה",
+    "replayStep": "השמעת השלב שוב",
+    "turnVoiceOff": "כיבוי הקול",
+    "turnVoiceOn": "הפעלת הקול",
+    "nextStep": "השלב הבא"
+  }
+}
