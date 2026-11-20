@@ -46,6 +46,7 @@ const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
   ha: () => import('./resources/ha'),
   sv: () => import('./resources/sv'),
   no: () => import('./resources/no'),
+  da: () => import('./resources/da'),
 };
 
 const loadedLocales = new Set<string>(['en']);

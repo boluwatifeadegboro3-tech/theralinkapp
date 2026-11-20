@@ -1,0 +1,120 @@
+{
+  "description": "Dit personlige værktøjssæt med {{count}} terapeutiske færdigheder. Hver færdighed er en praktisk øvelse, du kan bruge når som helst for at håndtere stress, regulere dine følelser og opbygge modstandskraft. Tryk på en færdighed for at lære mere og begynde at øve.",
+  "header": {
+    "title": "Dit færdighedsbibliotek",
+    "backToDashboard": "Dashboard"
+  },
+  "search": {
+    "placeholder": "Søg efter navn, kategori eller det, du har brug for hjælp til...",
+    "noResults": "Vi kunne ikke finde nogen færdigheder, der matcher din søgning. Prøv et andet søgeord, eller gennemse efter kategori ovenfor.",
+    "clearSearch": "Ryd søgning"
+  },
+  "list": {
+    "allSkills": "Alle færdigheder",
+    "favorites": "Favoritter",
+    "practiced": "Senest øvet",
+    "recommended": "Anbefalet"
+  },
+  "card": {
+    "practice": "Begynd at øve",
+    "duration": "{{minutes}} min",
+    "practiced": "Du har øvet dette {{count}} gange",
+    "lastPracticed": "Sidst øvet {{date}}",
+    "confidence": "Tiltro: {{level}}/5"
+  },
+  "practice": {
+    "start": "Start øvelse",
+    "pause": "Pause",
+    "resume": "Genoptag",
+    "complete": "Afslut",
+    "skip": "Spring over",
+    "instructions": "Trin-for-trin-vejledning",
+    "listenAloud": "Lyt højt",
+    "stopAudio": "Stop lyd",
+    "beginPractice": "Jeg er klar. Begynd øvelse",
+    "quickReference": "Trin-for-trin-guide (følg med)",
+    "donePracticing": "Jeg er færdig. Afslut øvelse",
+    "niceWork": "Godt gået med at gennemføre din øvelse!",
+    "practicedFor": "Du brugte {{time}} på denne færdighed. Hvert øjeblik tæller i opbygningen af modstandskraft.",
+    "confidenceQuestion": "På en skala fra 1 til 5, hvor sikker føler du dig på at bruge denne færdighed på egen hånd næste gang?",
+    "reflectionsQuestion": "Tag et øjeblik til at reflektere. Hvad lagde du mærke til under denne øvelse?",
+    "reflectionsPlaceholder": "For eksempel: Hvordan følte din krop det? Dukkede der tanker op? Var noget overraskende eller svært?",
+    "logPractice": "Gem og log denne øvelse",
+    "introHint": "Læs vejledningen nedenfor, og tryk på begynd, når du er klar. Der er ingen grund til at skynde sig. Gå i dit eget tempo.",
+    "timerHint": "Timeren er kun til at følge tiden. Tag den tid, du har brug for. Sæt på pause når som helst.",
+    "hearAgain": "Hør vejledningen igen",
+    "doItAgain": "Gør det igen"
+  },
+  "confidence": {
+    "title": "Hvor sikker føler du dig?",
+    "notConfident": "Ikke sikker",
+    "somewhat": "Nogenlunde",
+    "confident": "Sikker",
+    "veryConfident": "Meget sikker"
+  },
+  "streak": {
+    "title": "Øveserie",
+    "days": "{{count}} dage",
+    "day": "dages serie",
+    "keepGoing": "Du er i gang. Hold din serie ved!",
+    "startStreak": "Øv en færdighed i dag for at starte din serie!"
+  },
+  "categories": {
+    "breathing": "Vejrtrækning",
+    "grounding": "Jordforbindelse",
+    "mindfulness": "Mindfulness",
+    "relaxation": "Afslapning",
+    "cognitive": "Kognitiv",
+    "emotional": "Følelsesregulering",
+    "behavioral": "Adfærd",
+    "social": "Social",
+    "all": "Alle kategorier",
+    "description": "Filtrér færdigheder efter kategori for at finde det, der virker bedst for dine nuværende behov"
+  },
+  "difficulty": {
+    "beginner": "Begynder",
+    "intermediate": "Øvet",
+    "advanced": "Avanceret"
+  },
+  "daily": {
+    "title": "Dagens anbefalede færdighed",
+    "basedOn": "Baseret på dine seneste tjek-ind",
+    "tryThis": "Prøv dette"
+  },
+  "skillsPanel": {
+    "description": "Færdigheder, du øver mere end én gang. Hver af dem bliver nemmere, jo mere du vender tilbage til den, og din øvelse bliver gemt i din historik.",
+    "searchPlaceholder": "Søg færdigheder",
+    "searchAriaLabel": "Søg færdigheder",
+    "categories": {
+      "all": "Alle",
+      "breathing": "Vejrtrækning",
+      "grounding": "Jordforbindelse",
+      "cognitive": "Tanker",
+      "behavioral": "Handling",
+      "emotional": "Følelser",
+      "social": "Mennesker"
+    },
+    "noMatch": "Ingen færdighed matcher det endnu.",
+    "clearSearch": "Ryd søgning"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Øvelse logget!",
+    "practiceLoggedDescription": "Fortsæt det gode arbejde.",
+    "logErrorTitle": "Fejl",
+    "logErrorDescription": "Kunne ikke logge øvelsen. Prøv venligst igen."
+  },
+  "guidedSteps": {
+    "stepOf": "Trin {{current}} af {{total}}",
+    "paceLabel": "Tempo",
+    "paceSlow": "Langsomt",
+    "paceGentle": "Mildt",
+    "paceSteady": "Jævnt",
+    "previousStep": "Forrige trin",
+    "pauseGuide": "Sæt guide på pause",
+    "resumeGuide": "Genoptag guide",
+    "replayStep": "Gentag dette trin",
+    "turnVoiceOff": "Slå stemme fra",
+    "turnVoiceOn": "Slå stemme til",
+    "nextStep": "Næste trin"
+  }
+}

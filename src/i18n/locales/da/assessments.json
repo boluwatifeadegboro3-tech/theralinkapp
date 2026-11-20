@@ -1,0 +1,318 @@
+{
+  "title": "Kliniske vurderinger",
+  "subtitle": "Evidensbaserede screeninger af psykisk sundhed",
+  "backToDashboard": "Dashboard",
+  "types": {
+    "phq9": "PHQ-9 Depression",
+    "gad7": "GAD-7 Angst",
+    "burnout": "Udbrændthedsvurdering"
+  },
+  "start": "Start vurdering",
+  "continue": "Fortsæt vurdering",
+  "retake": "Tag vurderingen igen",
+  "lastTaken": "Sidst taget {{date}}",
+  "questions": {
+    "instructions": "I løbet af de sidste 2 uger, hvor ofte har du været plaget af følgende?",
+    "previous": "Forrige",
+    "next": "Næste",
+    "submit": "Indsend",
+    "questionOf": "Spørgsmål {{current}} af {{total}}"
+  },
+  "options": {
+    "notAtAll": "Ikke det mindste",
+    "severalDays": "Flere dage",
+    "moreThanHalf": "Mere end halvdelen af dagene",
+    "nearlyEveryDay": "Næsten hver dag"
+  },
+  "results": {
+    "title": "Dine resultater",
+    "score": "Score",
+    "severity": "Sværhedsgrad",
+    "minimal": "Minimal",
+    "mild": "Mild",
+    "moderate": "Moderat",
+    "moderatelySevere": "Moderat svær",
+    "severe": "Svær",
+    "recommendations": "Anbefalinger",
+    "history": "Vurderingshistorik",
+    "trends": "Udvikling over tid",
+    "improvement": "Forbedring",
+    "decline": "Forværring",
+    "noChange": "Ingen forandring",
+    "yourScore": "Din score",
+    "zoneHealthy": "Sund",
+    "trendImproving": "Forbedres",
+    "trendNeedsAttention": "Kræver opmærksomhed",
+    "trendStable": "Stabil",
+    "subscaleScores": "Underskalascorer",
+    "dass21Norm": "Scorer fordobles for at matche DASS-42-normen (×2-multiplikator anvendt)",
+    "subscaleDepression": "Depression",
+    "subscaleAnxiety": "Angst",
+    "subscaleStress": "Stress",
+    "yourResponses": "Dine svar",
+    "notAvailable": "Ikke tilgængelig",
+    "disclaimerLabel": "Ansvarsfraskrivelse:",
+    "disclaimerText": "Dette screeningsværktøj er ikke et diagnostisk instrument. Resultater bør drøftes med en kvalificeret sundhedsperson for korrekt vurdering og behandlingsanbefalinger."
+  },
+  "reminder": {
+    "title": "Påmindelse om vurdering",
+    "message": "Det er {{days}} dage siden din sidste vurdering",
+    "takeNow": "Tag den nu",
+    "later": "Påmind mig senere",
+    "disable": "Deaktiver påmindelser"
+  },
+  "disclaimer": {
+    "title": "Vigtig meddelelse",
+    "text": "Disse vurderinger er kun til screeningsformål og udgør ikke en medicinsk diagnose. Kontakt venligst en sundhedsperson for korrekt vurdering."
+  },
+  "history": {
+    "cardTitle": "Vurderingshistorik",
+    "countLabel": "{{count}} {{name}}-vurderinger",
+    "noneYet": "Ingen {{name}}-vurderinger endnu",
+    "takeFirst": "Tag din første vurdering",
+    "scoreLabel": "Score: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "I løbet af de sidste 2 uger, hvor stor en del af tiden...",
+    "introDass21": "I løbet af den seneste uge bedes du angive, i hvilken grad hvert udsagn passede på dig:",
+    "introCore10": "I løbet af den seneste uge, hvor sandt var følgende for dig?",
+    "introDefault": "I løbet af de sidste 2 uger, hvor ofte har du været plaget af:",
+    "importantQuestion": "Vigtigt spørgsmål",
+    "selfHarmNotice": "Hvis du har tanker om selvskade, så søg venligst støtte lige nu. Tryk nedenfor for at finde kriseressourcer for dit land, eller kontakt dine lokale alarmtjenester.",
+    "point_one": "{{count}} point",
+    "point_other": "{{count}} point",
+    "submitting": "Indsender...",
+    "completeAssessment": "Afslut vurdering",
+    "saveErrorTitle": "Kunne ikke gemme dine svar",
+    "saveErrorDescription": "Noget gik galt under lagring af denne vurdering. Prøv venligst igen.",
+    "cancelConfirmTitle": "Stop denne vurdering?",
+    "cancelConfirmDescription": "Dine svar indtil nu vil ikke blive gemt.",
+    "cancelConfirmKeepGoing": "Fortsæt",
+    "cancelConfirmDiscard": "Stop og kassér",
+    "eyebrow": "Tjek-op"
+  },
+  "trend": {
+    "trendTitle": "{{name}}-udvikling",
+    "needMoreData": "Gennemfør mindst 2 vurderinger for at se din udvikling",
+    "notEnoughData": "Ikke nok data til at vise udvikling",
+    "scoresOverTime": "Dine {{name}}-scorer over tid",
+    "pointsChange": "{{arrow}} {{amount}} point",
+    "scoreTooltip": "Score: {{score}} / {{max}}",
+    "zoneMinimal": "Minimal",
+    "zoneMild": "Mild",
+    "zoneModerate": "Moderat",
+    "zoneModSevere": "Moderat svær",
+    "zoneSevere": "Svær",
+    "zoneLow": "Lav",
+    "zoneGood": "God"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Vurderingshistorik",
+    "assessmentMetaTitle": "{{name}}-vurdering",
+    "metaDescription": "Følg din psykiske sundhed med validerede kliniske screeningsværktøjer",
+    "intro": "Evidensbaserede screeningsværktøjer. Resultater er private og deles kun med din forbundne terapeut.",
+    "lastScore": "Seneste score:",
+    "viewAllHistory": "Se al historik",
+    "viewAllHistoryDesc": "Gennemgå tidligere vurderinger, og følg dine fremskridt over tid",
+    "viewHistory": "Se historik",
+    "takesAbout": "Denne vurdering tager omkring {{minutes}} minutter.",
+    "questionsCount": "{{count}} spørgsmål",
+    "scoredRange": "hver scoret 0–{{max}}, maks {{maxScore}}.",
+    "higherScoresBetter": "Højere score indikerer bedre velvære.",
+    "threeSubscales": "Tre underskalaer: depression, angst og stress.",
+    "core10Range": "Gennemsnitlig score på ≤1,0 er inden for det sunde område.",
+    "privacyNote": "Dine svar er private og kun synlige for dig og en terapeut, du er forbundet med.",
+    "previousResult": "Forrige resultat",
+    "cancel": "Annullér",
+    "badges": {
+      "depression": "Depression",
+      "anxiety": "Angst",
+      "wellbeing": "Velvære",
+      "dass21": "Depression · Angst · Stress",
+      "core10": "Psykologisk belastning",
+      "ors": "Sessionsresultat",
+      "srs": "Terapeutisk alliance"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Guldstandard for depressionsscreening",
+      "gad7": "Generalized Anxiety Disorder-7. Valideret mål for angstsværhedsgrad",
+      "who5": "WHO's velværeindeks. Positiv psykologisk velvære",
+      "dass21": "DASS-21. Tre validerede underskalaer i én samlet vurdering",
+      "core10": "CORE-10. BACP-tilpasset belastningsmål, der er bredt anvendt i britisk terapi",
+      "ors": "ORS. Hurtigt mål med 4 punkter for resultatet, brugt i starten af hver session",
+      "srs": "SRS. Hurtigt mål med 4 punkter for den terapeutiske alliance, brugt i slutningen af hver session"
+    }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Patient Health Questionnaire-9",
+      "description": "Et valideret screeningsværktøj for depressionens sværhedsgrad"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Generalized Anxiety Disorder-7",
+      "description": "Et valideret screeningsværktøj for angstens sværhedsgrad"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO's velværeindeks",
+      "description": "Et valideret mål for positiv psykologisk velvære"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depression Anxiety Stress Scales (21 punkter)",
+      "description": "Måler depression, angst og stress på tværs af tre validerede underskalaer"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Clinical Outcomes in Routine Evaluation (10 punkter)",
+      "description": "Et BACP-tilpasset mål for generel psykologisk belastning, bredt anvendt i britisk terapi"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Outcome Rating Scale",
+      "description": "Et kort visuelt analogt mål med 4 punkter for klientens funktionsniveau. designet til starten af hver session"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Session Rating Scale",
+      "description": "Et kort visuelt analogt mål med 4 punkter for den terapeutiske alliance. designet til slutningen af hver session"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Lille interesse eller glæde ved at gøre ting",
+      "2": "Følelse af nedtrykthed, depression eller håbløshed",
+      "3": "Problemer med at falde i søvn, blive sovende, eller sove for meget",
+      "4": "Følelse af at være træt eller have lidt energi",
+      "5": "Dårlig appetit eller overspisning",
+      "6": "Følelse af at have det dårligt med dig selv. eller at du er en fiasko, eller at du har svigtet dig selv eller din familie",
+      "7": "Problemer med at koncentrere dig om ting, som at læse avis eller se tv",
+      "8": "At bevæge eller tale så langsomt, at andre mennesker kunne have bemærket det? Eller det modsatte. at være så rastløs eller urolig, at du har bevæget dig langt mere end normalt",
+      "9": "Tanker om, at du hellere ville være død, eller om at skade dig selv på en eller anden måde"
+    },
+    "gad7": {
+      "1": "Følelse af nervøsitet, angst eller at være på kanten",
+      "2": "Manglende evne til at stoppe eller kontrollere bekymringer",
+      "3": "At bekymre dig for meget om forskellige ting",
+      "4": "Problemer med at slappe af",
+      "5": "At være så rastløs, at det er svært at sidde stille",
+      "6": "At blive let irriteret eller irritabel",
+      "7": "Følelse af angst, som om noget frygteligt kunne ske"
+    },
+    "who5": {
+      "1": "Jeg har været glad og i godt humør",
+      "2": "Jeg har følt mig rolig og afslappet",
+      "3": "Jeg har følt mig aktiv og energisk",
+      "4": "Jeg er vågnet frisk og udhvilet",
+      "5": "Min dagligdag har været fuld af ting, der interesserer mig"
+    },
+    "dass21": {
+      "1": "Jeg havde svært ved at falde til ro",
+      "2": "Jeg var bevidst om tørhed i min mund",
+      "3": "Jeg kunne slet ikke synes at opleve positive følelser",
+      "4": "Jeg oplevede vejrtrækningsbesvær (f.eks. meget hurtig vejrtrækning, åndenød uden fysisk anstrengelse)",
+      "5": "Jeg havde svært ved at samle initiativet til at gøre ting",
+      "6": "Jeg havde tendens til at overreagere på situationer",
+      "7": "Jeg oplevede rysten (f.eks. i hænderne)",
+      "8": "Jeg følte, at jeg brugte meget nervøs energi",
+      "9": "Jeg var bekymret for situationer, hvor jeg kunne gå i panik og gøre mig selv til grin",
+      "10": "Jeg følte, at jeg ikke havde noget at se frem til",
+      "11": "Jeg blev let ophidset",
+      "12": "Jeg havde svært ved at slappe af",
+      "13": "Jeg følte mig nedtrykt og melankolisk",
+      "14": "Jeg var intolerant over for alt, der forhindrede mig i at komme videre med det, jeg gjorde",
+      "15": "Jeg følte, at jeg var tæt på at gå i panik",
+      "16": "Jeg var ikke i stand til at blive begejstret for noget",
+      "17": "Jeg følte, at jeg ikke var meget værd som person",
+      "18": "Jeg følte, at jeg var temmelig pirrelig",
+      "19": "Jeg var bevidst om mit hjertes aktivitet uden fysisk anstrengelse (f.eks. fornemmelse af forhøjet hjerterytme, hjertet der springer et slag)",
+      "20": "Jeg følte mig skræmt uden nogen god grund",
+      "21": "Jeg følte, at livet var meningsløst"
+    },
+    "core10": {
+      "1": "Jeg har følt mig okay med mig selv",
+      "2": "Jeg har følt mig ude af stand til at stoppe triste følelser",
+      "3": "Jeg har været plaget af fysiske smerter",
+      "4": "Jeg har følt mig skræmt eller fuld af frygt",
+      "5": "Jeg har følt mig i stand til at klare det, når noget går skævt",
+      "6": "Jeg har været plaget af uønskede tanker, følelser eller minder",
+      "7": "Jeg har følt, at ingen ville have mig",
+      "8": "Jeg har haft tanker om at skade mig selv",
+      "9": "Jeg har følt lyst til at skrige eller græde",
+      "10": "Jeg har følt, at tingene er håbløse"
+    },
+    "ors": {
+      "1": "Individuelt. Personlig velvære",
+      "2": "Mellemmenneskeligt. Hvordan det går i nære relationer",
+      "3": "Socialt. Tilfredshed med arbejde, skole, venskaber",
+      "4": "Samlet. Generel oplevelse af velvære"
+    },
+    "srs": {
+      "1": "Relationen. Jeg følte mig hørt, forstået og respekteret",
+      "2": "Mål og emner. Vi arbejdede med og talte om det, jeg ønskede",
+      "3": "Metode eller tilgang. Terapeutens tilgang passer godt til mig",
+      "4": "Samlet. Overordnet set var dagens session rigtig for mig"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "På intet tidspunkt",
+      "someOfTime": "Noget af tiden",
+      "lessThanHalf": "Mindre end halvdelen af tiden",
+      "moreThanHalf": "Mere end halvdelen af tiden",
+      "mostOfTime": "Størstedelen af tiden",
+      "allOfTime": "Hele tiden"
+    },
+    "dass21": {
+      "didNotApply": "Passede slet ikke på mig",
+      "someDegree": "Passede på mig til en vis grad, eller noget af tiden",
+      "considerableDegree": "Passede på mig i betydelig grad, eller en stor del af tiden",
+      "veryMuch": "Passede meget på mig, eller det meste af tiden"
+    },
+    "core10": {
+      "notAtAll": "Ikke det mindste",
+      "onlyOccasionally": "Kun lejlighedsvis",
+      "sometimes": "Nogle gange",
+      "often": "Ofte",
+      "mostOrAll": "Det meste af tiden eller hele tiden"
+    },
+    "vasMin": "Ikke det mindste",
+    "vasMax": "Meget"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Godt",
+      "mild": "Moderat",
+      "moderate": "Lavt",
+      "moderately_severe": "Lavt",
+      "severe": "Meget lavt"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Vurdering gennemført",
+    "assessmentCompletedDescription": "Din {{name}}-score er {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Dit velvære er godt! Fortsæt med dine positive vaner og din egenomsorg.",
+    "who5ModerateA": "Overvej at tilføje flere aktiviteter, der giver dig glæde og mening.",
+    "who5ModerateB": "Fokusér på søvnkvalitet og at bevare sociale forbindelser.",
+    "who5LowA": "Lavt velvære registreret. Overvej at tage PHQ-9-depressionsscreeningen.",
+    "who5LowB": "Det kan være en fordel at tale med en fagperson inden for psykisk sundhed.",
+    "dass21DepressionElevated": "Depressions-underskalaen er {{severity}}. Overvej at tale om dette med din terapeut eller en fagperson.",
+    "dass21AnxietyElevated": "Angst-underskalaen er {{severity}}. Vejrtrækningsøvelser og jordforbindelsesteknikker kan hjælpe med at håndtere symptomerne.",
+    "dass21StressElevated": "Stress-underskalaen er {{severity}}. Prøv energirevisionen og grænsebyggeren.",
+    "dass21AllNormal": "Alle tre underskalaer er inden for normalområdet. Fortsæt med at følge dette over tid.",
+    "core10Healthy": "Din belastning er inden for det sunde område. Fortsæt med egenomsorg og din nuværende støtte.",
+    "core10Moderate": "Moderat belastning registreret. Terapeutiske værktøjer og regelmæssige tjek-ind kan hjælpe.",
+    "core10SevereA": "Din score indikerer betydelig belastning. Vi anbefaler stærkt at tale med en terapeut.",
+    "crisisLineNotice": "Hvis du har tanker om selvskade, søg venligst hjælp hos en krisetelefon med det samme.",
+    "phqGadMinimal": "Dine symptomer er minimale. Fortsæt med din nuværende egenomsorg.",
+    "phqGadMildA": "Overvej at øve daglig mindfulness eller afslapningsteknikker.",
+    "phqGadMildB": "Regelmæssig motion og god søvnhygiejne kan hjælpe med at håndtere symptomerne.",
+    "phqGadModerateA": "Overvej at tale med en fagperson inden for psykisk sundhed.",
+    "phqGadModerateB": "Fortsæt med de terapeutiske forløb og peer-støttecirclerne.",
+    "phqGadSevereA": "Vi anbefaler stærkt at konsultere en fagperson inden for psykisk sundhed."
+  }
+}
