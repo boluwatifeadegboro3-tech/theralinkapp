@@ -1,0 +1,545 @@
+{
+  "editorialHero": {
+    "sectionHeading": "Nini kinakuleta kwenye Theralink?",
+    "audienceAriaLabel": "Chagua hadhira. gusa kichupo kubadilisha",
+    "audienceTherapist": "Mimi ni mtaalamu wa tiba",
+    "audienceClient": "Nataka kuboresha ustawi wangu",
+    "headlineClient": "Msaada wa ustawi wa akili, <1>daima karibu nawe</1>.",
+    "headlineTherapist": "<1>Saidia</1> wateja wako. <2>Rahisisha</2> taaluma yako. <3>Kuza</3> wigo wako.",
+    "sublineClient": "Zana za matibabu za vitendo, programu zilizoelekezwa, rasilimali za kujisaidia na ufikiaji wa msaada wa kitaalamu, zote zimeunganishwa mahali pa faragha pamoja.",
+    "sublineTherapist": "Dumisha muunganiko na wateja wako kati ya vipindi, punguza utawala, na fanya iwe rahisi zaidi kwa wateja wapya kukupata.",
+    "ctaTherapist": "Fungua akaunti yako ya mtaalamu →",
+    "ctaClient": "Anza safari yangu ya ustawi →",
+    "findProfessionalSupport": "Pata msaada wa kitaalamu",
+    "signInToAccount": "Ingia kwenye akaunti yako",
+    "trustPrivate": "Faragha na salama",
+    "trustFree": "Bure, hakuna kadi ya malipo",
+    "trustAvailable": "Inapatikana duniani kote"
+  },
+  "nav": {
+    "howItWorks": "Jinsi inavyofanya kazi",
+    "features": "Vipengele",
+    "faq": "Maswali",
+    "signIn": "Ingia",
+    "signUp": "Jisajili"
+  },
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "Mfumo wa uendeshaji kwa huduma za afya ya akili za kisasa",
+    "toggleTherapist": "Mimi ni mtaalamu wa tiba",
+    "toggleClient": "Mimi ni mteja",
+    "headline": "Mfumo wa uendeshaji kwa huduma za afya ya akili za kisasa",
+    "subheadline": "Punguza utawala, simamia idadi ya wateja wako, saidia wateja kati ya vipindi, na kuza taaluma yako. yote kwenye jukwaa moja.",
+    "cta": "Anza kutumia Theralink",
+    "loginCta": "Ingia",
+    "trustLine": "Imejengwa kwa maoni ya watibabu."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Leo · Vipindi 4",
+      "row1Name": "Amara O.",
+      "row1Time": "2:00 mchana",
+      "row2Name": "James K.",
+      "row2Time": "3:30 mchana",
+      "row3Name": "Priya S.",
+      "row3Time": "5:00 jioni",
+      "prepEyebrow": "Maandalizi ya kipindi · Amara O.",
+      "checkinsLabel": "kujisajili tangu kipindi kilichopita",
+      "reflectionsLine": "Tafakari zilizorekodiwa · maandishi 3 ya hisia",
+      "flag": "Msongo mkubwa uliowekwa alama Jumanne"
+    },
+    "client": {
+      "heading": "Unajisikiaje sasa hivi?",
+      "tag1": "wasiwasi",
+      "tag2": "mchovu",
+      "tag3": "natumaini",
+      "note": "Imehifadhiwa kwa faragha. Mtaalamu wako anaona hili kabla ya kipindi chako kijacho."
+    }
+  },
+  "problem": {
+    "title": "Tiba haisimami kipindi kinapoisha.",
+    "subtitle": "Changamoto nyingi za matibabu hutokea kati ya vipindi:",
+    "painPoints": {
+      "regulation": "Wateja wanapambana na udhibiti wa hisia",
+      "insights": "Ufahamu muhimu unasahaulika kati ya vipindi",
+      "homework": "Mazoezi ya nyumbani hayafuatiliwi kila wakati",
+      "context": "Vipindi vinaanza bila muktadha",
+      "visibility": "Watibabu hawana uwazi kati ya miadi"
+    },
+    "closing": "Theralink inasaidia kuziba pengo hili."
+  },
+  "solution": {
+    "title": "Iliyobuniwa kusaidia kazi halisi ya matibabu",
+    "blocks": {
+      "emotional": {
+        "title": "Msaada wa udhibiti wa hisia",
+        "description": "Wateja wanafikia zana zilizopangwa kuwasaidia kudhibiti wakati mgumu kati ya vipindi."
+      },
+      "insights": {
+        "title": "Zana za ufahamu za mtaalamu",
+        "description": "Watibabu wanaweza kuona mielekeo ya ushirikiano na tafakari kuelewa vizuri zaidi maendeleo."
+      },
+      "sessions": {
+        "title": "Vipindi vilivyoandaliwa vizuri zaidi",
+        "description": "Wateja wanafika wakiwa na uelewa na ushirikiano zaidi, kuruhusu kazi ya matibabu ya kina zaidi."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Jinsi watibabu wanavyotumia Theralink",
+    "steps": {
+      "invite": {
+        "title": "Karibisha wateja",
+        "description": "Watibabu wanachagua wateja wanaofaa ambao wanaweza kunufaika na msaada kati ya vipindi."
+      },
+      "engage": {
+        "title": "Wateja wanashiriki kati ya vipindi",
+        "description": "Wateja wanatumia zana za udhibiti wa hisia na tafakari zilizoelekezwa."
+      },
+      "prepare": {
+        "title": "Jiandae vizuri zaidi",
+        "description": "Watibabu wanakagua ufahamu rahisi kabla ya vipindi."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Imejengwa kusaidia kazi yako ya kliniki",
+    "subtitle": "Theralink inawasaidia watibabu:",
+    "items": [
+      "Kuboresha ushirikiano wa wateja kati ya vipindi",
+      "Kusaidia udhibiti wa hisia kati ya vipindi",
+      "Kupunguza muda wa kufuatilia kipindi",
+      "Kuimarisha mfuatano wa tiba",
+      "Kusaidia maendeleo ya matibabu nje ya vipindi"
+    ]
+  },
+  "trust": {
+    "title": "Imebuniwa ikizingatia uwajibikaji wa kliniki",
+    "items": [
+      "Wateja wanadhibiti wanachoshiriki",
+      "Hakuna rekodi za vipindi vya tiba",
+      "Si mbadala wa tiba",
+      "Muundo unaozingatia faragha",
+      "Maendeleo yenye ufahamu wa GDPR"
+    ]
+  },
+  "socialProof": {
+    "counter": "Jiunge na watibabu {{count}}+ wanaochunguza Theralink",
+    "quotesHeading": "Wanachokisema wajaribu wa mapema"
+  },
+  "finalCta": {
+    "title": "Fanya tiba kuwa yenye ufanisi zaidi kati ya vipindi.",
+    "subtitle": "Theralink imejengwa kuwasaidia watibabu kupanua athari yao zaidi ya chumba cha tiba.",
+    "button": "Anza na Theralink",
+    "secondary": "Chunguza zana za mtaalamu",
+    "trustLine": "Kwa watibabu wanaosaidia mabadiliko halisi."
+  },
+  "founder": {
+    "title": "Kwa nini nilijenga Theralink",
+    "text": "Nilijenga Theralink baada ya kuona kiasi kikubwa cha kazi ya matibabu kinachotokea nje ya chumba cha tiba. Lengo langu ni rahisi: kuwasaidia watibabu kusaidia wateja kati ya vipindi bila kuongeza mzigo wa kazi.",
+    "attribution": "Sam Tife, Mwanzilishi"
+  },
+  "emailCapture": {
+    "placeholder": "Anwani yako ya barua pepe",
+    "button": "Pata ufikiaji wa mapema",
+    "success": "Uko kwenye orodha. tutawasiliana nawe.",
+    "duplicate": "Uko kwenye orodha tayari. asante!",
+    "error": "Kuna hitilafu imetokea. Tafadhali jaribu tena."
+  },
+  "faq": {
+    "heading": "Maswali yanayoulizwa mara kwa mara",
+    "subheading": "Kila kitu watibabu wanachouliza kabla ya kuanza.",
+    "q1": {
+      "question": "Je, Theralink inazingatia GDPR na UK-DPA?",
+      "answer": "Data ya mteja inalindwa kwa usimbaji wakati wa usafirishaji na wakati imehifadhiwa, na udhibiti wa ufikiaji unazuia nani anayeweza kuiona. Soma <privacy>sera yetu kamili ya faragha</privacy> kwa maelezo ya mahali data inahifadhiwa na muda wa kuihifadhi."
+    },
+    "q2": {
+      "question": "Je, Theralink inazingatia HIPAA?",
+      "answer": "Theralink imebuniwa kulingana na viwango vinavyozingatia HIPAA (usimbaji, udhibiti wa ufikiaji, kurekodi ukaguzi). Kwa sasa hatutii Mikataba ya Mshirika wa Biashara, hivyo mashirika ya Marekani yanayohusika yanapaswa kukagua mahitaji yao ya kufuata sheria kabla ya matumizi ya kliniki."
+    },
+    "q3": {
+      "question": "Ninawezaje kuwakaribisha wateja wangu?",
+      "answer": "Kutoka dashibodi yako ya mtaalamu unatuma mwaliko wa barua pepe binafsi. Mteja wako anajisajili kwa chini ya dakika moja na anajiunga na orodha yako ya wateja. bila malipo kabisa kwao."
+    },
+    "q4": {
+      "question": "Je, ni bure kweli kwa wateja wangu?",
+      "answer": "Ndiyo. Theralink inatumia mfumo wa mtaalamu-anayelipa. wateja wako hawalipi senti kamwe. Tazama <pricing>bei za mtaalamu</pricing>."
+    },
+    "q5": {
+      "question": "Nini kinatokea kwa data ya mteja ikiwa nitaghairi?",
+      "answer": "Wateja wako wanabaki na akaunti yao binafsi na historia yao. Unapoteza ufikiaji wa dashibodi ya mtaalamu. Uhifadhi wa data unafuata DPA yetu. wateja wanaweza kuhamisha au kufuta data yao wakati wowote."
+    },
+    "q6": {
+      "question": "Je, Theralink ni huduma ya dharura?",
+      "answer": "Hapana. Theralink inasaidia wateja kati ya vipindi lakini si mbadala wa tiba au huduma ya dharura. Ikiwa wewe au mteja uko katika dharura, tafadhali tumia <help>rasilimali za dharura za eneo lako</help>."
+    },
+    "client": {
+      "subheading": "Kila kitu unachoweza kuwa unajiuliza kabla ya kuanza.",
+      "q1": {
+        "question": "Je, ninahitaji kuwa kwenye tiba tayari kutumia Theralink?",
+        "answer": "Hapana. Theralink inafanya kazi iwe unaonwa na mtaalamu wa tiba kwa sasa au hapana. Ni nafasi ya faragha kujisajili na nafsi yako na kupata msaada kati ya wakati mgumu wa maisha."
+      },
+      "q2": {
+        "question": "Je, ni bure kweli?",
+        "answer": "Ndiyo. Theralink ni bure kwako kutumia. Watibabu wanalipa kwa jukwaa, si wateja."
+      },
+      "q3": {
+        "question": "Je, taarifa yangu ni ya faragha?",
+        "answer": "Kujisajili kwako na maandishi ya jarida yamesimbwa na ni ya faragha kwa default. Unachagua ni nini, kama kipo, kushiriki na mtaalamu uliyeunganika naye. Soma <privacy>sera yetu kamili ya faragha</privacy> kwa maelezo."
+      },
+      "q4": {
+        "question": "Ninaweza kuunganika na mtaalamu wangu mwenyewe?",
+        "answer": "Ikiwa mtaalamu wako anatumia Theralink, unaweza kuunganisha akaunti zenu ili waweze kuona unachochagua kushiriki. Ikiwa hapana, unaweza bado kutumia Theralink peke yako kabisa."
+      },
+      "q5": {
+        "question": "Je, ikiwa ninahitaji kuzungumza na mtu sasa hivi?",
+        "answer": "Theralink si huduma ya dharura. Ikiwa wewe au mtu mwingine uko katika hatari ya haraka, tafadhali tumia <help>rasilimali za dharura za eneo lako</help>. Theralink inaweza kukusaidia kuzipata kwa nchi yako."
+      },
+      "q6": {
+        "question": "Ninaweza kufuta data yangu?",
+        "answer": "Ndiyo, wakati wowote kutoka Mipangilio. Soma <privacy>sera yetu kamili ya faragha</privacy> kwa maelezo ya jinsi data yako inavyohifadhiwa na kudumishwa."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Mfumo wa uendeshaji kwa huduma za afya ya akili za kisasa."
+  },
+  "clientHero": {
+    "headlineA": "Hauhitaji",
+    "headlineEm": "kusubiri",
+    "headlineB": "hadi wiki ijayo",
+    "sub": "Theralink ni nafasi laini ya kujisajili, kutafakari na kujihisi umesaidiwa kati ya vipindi. iwe una mtaalamu wa tiba kwa sasa au hapana.",
+    "cta": "Anza →"
+  },
+  "whatItIs": {
+    "eyebrow": "Theralink ni nini",
+    "headline": "Nafasi tulivu kati ya vipindi.",
+    "body1": "Theralink ni nafasi ndogo, tulivu ya kujisajili na nafsi yako. wakati kitu kinahisi kizito, wakati umegundua mabadiliko, au tu wakati unahitaji dakika kutuliza.",
+    "body2": "Si huduma ya dharura, na si mbadala wa tiba. Ni kipande kati. jioni ya Alhamisi, wikendi ndefu, pengo kabla ya miadi yako ijayo.",
+    "body3": "Inafanya kazi iwe una mtaalamu wa tiba kwenye Theralink au hapana. Ikiwa unaye, unachoandika kinaweza kumpatia muktadha laini. Ikiwa hapana, ni chako tu. mahali pa faragha kuweka mambo chini."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Jinsi inavyofanya kazi",
+    "headline": "Hatua ndogo, siku unapozihitaji.",
+    "steps": {
+      "1": {
+        "title": "Fuatilia",
+        "body": "Wakati wowote inaposhindana, dakika mbili, mgusso mmoja, na ni nje ya kichwa chako badala ya kukwama hapo. Hakuna uandishi unaohitajika."
+      },
+      "2": {
+        "title": "Simamia",
+        "body": "Theralink inabadilisha ulichotaja kuwa hatua chache ndogo, zilizobuniwa kwa siku unayopitia kwa kweli, si ile uliyoipanga."
+      },
+      "3": {
+        "title": "Boresha",
+        "body": "Mielekeo usingeweza kuiona ndani ya siku moja pekee. Maendeleo, na hatimaye, maneno kwayo. Yako kuyashika, yako kuyashiriki ikiwa tu unachagua."
+      },
+      "4": {
+        "title": "Jihisi vizuri zaidi",
+        "body": "Si mara moja, na si kila siku. Lakini kwa kuendelea, kile unachokibeba kinakuwa rahisi kushikilia, siku nyingine, nyepesi kabisa."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Faragha kwa muundo",
+    "headlineA": "Unachoandika",
+    "headlineB": "kinabaki chako.",
+    "items": {
+      "1": "Kimelindwa kwa usimbaji na udhibiti wa ufikiaji.",
+      "2": "Faragha kwa default. Unachagua nini kushiriki na mtaalamu uliyeunganika naye.",
+      "3": "Simamia, hamisha na ufute taarifa yako kutoka Mipangilio. Tazama Sera yetu ya Faragha kwa maelezo ya uhifadhi."
+    }
+  },
+  "quoteBandClient": {
+    "text": "\"Mahali pa kuweka chini. hata wakati hakuna mtu wa kusikiliza bado.\"",
+    "attr": "Wanachowaambia wateja"
+  },
+  "finalCtaClient": {
+    "headlineA": "Hauhitaji",
+    "headlineB": "kubeba yote peke yako.",
+    "sub": "Anzisha nafasi yako ya faragha. inachukua chini ya dakika mbili.",
+    "cta": "Anza →",
+    "trustLine": "Bure kwa wateja · Hakuna kadi ya malipo · Inatoka Uingereza"
+  },
+  "featuresGrid": {
+    "headingLead": "Kinachobadilika unapotumia",
+    "headingEmphasis": "Theralink",
+    "subheading": "Matokeo bora kwa wateja wako, bila kuongeza mzigo wako wa utawala.",
+    "items": {
+      "keepWorking": {
+        "title": "Wateja wanaendelea kufanya kazi kati ya vipindi",
+        "body": "Tafakari, uandishi wa jarida na zana zilizoelekezwa zinamaanisha maendeleo yanaendelea katika siku sita usiowaona."
+      },
+      "walkInKnowing": {
+        "title": "Unaingia ukijua tayari",
+        "body": "Picha fupi, inayosomeka ya jinsi wiki mbili zilivyokwenda kwa kweli, hakuna kubahatisha, hakuna dakika kumi za kufuatilia."
+      },
+      "fewerAdminHours": {
+        "title": "Masaa machache ya utawala",
+        "body": "Maelezo, kazi, uratibu na rekodi za wateja mahali pamoja, ili jioni zibaki zako."
+      },
+      "fewerClientsDrift": {
+        "title": "Wateja wachache wanapotea",
+        "body": "Mawasiliano laini kati ya miadi huwafanya watu washiriki, jambo linaloonekana kama mahudhurio thabiti zaidi."
+      },
+      "newClientsFindYou": {
+        "title": "Wateja wapya wanakupata",
+        "body": "Wasifu wa kitaalamu unakuweka mbele ya watu wanaotafuta mtaalamu wa tiba kwa bidii, kwa masharti yako."
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "Jiunge na watibabu wanaotoa",
+    "headingEmphasis": "huduma iliyounganika zaidi.",
+    "body": "Theralink imejengwa na watibabu, kwa watibabu, na inaboreshwa mfululizo kulingana na mazoezi halisi ya kliniki. Jiunge na jukwaa lililobuniwa kukusaidia kuimarisha mahusiano ya wateja, kupunguza mzigo wa utawala, na kurahisisha watu wanaotafuta tiba kukugundua na kukuunganika.",
+    "cta": "Fungua akaunti yako ya mtaalamu →",
+    "trustLine": "Bure kuanza · Hakuna kadi ya malipo inayohitajika"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Hakikisho la dashibodi ya mtaalamu wa Theralink linaonyesha orodha ya wateja, vipindi vya leo, na arifa",
+      "dateEyebrow": "LEO · JUMANNE 4 JUN",
+      "greeting": "Habari za mchana,",
+      "name": "Dkt. Reeves",
+      "sessionsAlertLine": "Vipindi 2 leo · arifa 1",
+      "statActiveLabel": "Hai",
+      "statActiveSub": "wote wanashiriki",
+      "statTodayLabel": "Leo",
+      "statTodaySub": "ijayo 2:00 mchana",
+      "statCheckInsLabel": "Kujisajili",
+      "statCheckInsSub": "wiki hii",
+      "statAvgMoodLabel": "Hisia ya wastani",
+      "statAvgMoodSub": "↓ kutoka iliyopita",
+      "clientName": "Amara Osei",
+      "stressFlag": "Msongo mkubwa uliowekwa alama Jumanne"
+    },
+    "client": {
+      "ariaLabel": "Hakikisho la programu ya Theralink linaonyesha salamu ya asubuhi, mfululizo wa kujisajili wa wiki, na kichaguzi cha hisia cha kujisajili kwa haraka",
+      "dateEyebrow": "JUMAPILI · AGOSTI 30",
+      "greeting": "Habari za asubuhi",
+      "slowDownLine": "Tunaweza kuacha mambo yapunguze kasi hapa.",
+      "checkedInPrefix": "Umejisajili",
+      "checkedInSuffix": "mara wiki hii",
+      "quickCheckInEyebrow": "KUJISAJILI KWA HARAKA",
+      "quickCheckInQuestion": "Unajisikiaje sasa hivi?",
+      "privacyNote": "Imehifadhiwa kwa faragha. Yako kuishika, yako kuishiriki ikiwa tu unachagua.",
+      "faceRough": "Ninapambana sana",
+      "faceLow": "Ninapambana",
+      "faceOkay": "Sawa",
+      "faceGood": "Vizuri kabisa",
+      "faceGreat": "Vizuri"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "Endelea kusaidia wateja wako",
+    "headingEmphasis": "waliopo",
+    "body1": "Tiba haisimami kipindi kinapoisha, lakini mengi ya yanayotokea kati ya miadi mara nyingi hayaonekani.",
+    "body2": "Theralink inasaidia tiba kuendelea kati ya vipindi, kuwaruhusu wateja kubaki wakishiriki, kusaidiwa, na kuwajibika katika safari yao yote. Kama mtaalamu, unapata ufahamu wa maana kuhusu maendeleo ya wateja wako kabla ya kila kipindi, kukusaidia kutoa utunzaji wenye taarifa zaidi, wa kibinafsi zaidi huku ukipunguza muda wa kufuatilia.",
+    "benefits": {
+      "reflectionsJournaling": "Tafakari za wateja na uandishi wa jarida wa salama",
+      "aiSupportedCare": "Utunzaji kati ya vipindi unaosaidiwa na AI",
+      "sessionPrep": "Maandalizi bora ya kipindi",
+      "lessAdmin": "Kazi chache za utawala",
+      "moreInformedSessions": "Vipindi vya tiba vyenye taarifa zaidi"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "Gundulika na",
+    "headingEmphasis": "watu wanaotafuta tiba",
+    "body": "Tengeneza wasifu wa kitaalamu wa mtaalamu wa tiba unaowaruhusu watu wanaotafuta tiba kukugundua, kujifunza kuhusu mbinu yako, na kuunganika nawe moja kwa moja kupitia Theralink.",
+    "controlLead": "Unabaki na udhibiti kamili kwa kuchagua:",
+    "controlItems": {
+      "countries": "Nchi gani unakubali wateja kutoka",
+      "therapyMode": "Je, unatoa tiba ya mtandaoni, ana kwa ana, au mchanganyiko",
+      "availability": "Upatikanaji wako",
+      "fees": "Ada zako"
+    },
+    "closing": "Theralink inasaidia kuziba pengo kati ya watu wanaotafuta msaada na watibabu walio tayari kusaidia."
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "Jinsi inavyofanya kazi",
+    "headingLead": "Hatua tano kwa",
+    "headingEmphasis": "utunzaji ulioungananishwa",
+    "steps": {
+      "createProfile": "Tengeneza wasifu wako wa mtaalamu.",
+      "inviteClients": "Karibisha wateja wako waliopo kuunganika.",
+      "receiveUpdates": "Pokea masasisho ya salama na tafakari kati ya vipindi.",
+      "beDiscovered": "Gundulika na watu wanaotafuta tiba.",
+      "deliverCare": "Toa utunzaji wenye taarifa zaidi, wa mfululizo."
+    }
+  },
+  "internationalBand": {
+    "heading": "Inapatikana kimataifa",
+    "body": "Theralink inapatikana kwa watibabu na wateja duniani kote. Unaamua nchi gani uko tayari kufanya kazi nayo, kama unatoa tiba ya mtandaoni au ana kwa ana, na unachagua kukubali nani kama wateja."
+  },
+  "trustGovernance": {
+    "eyebrow": "Uaminifu na usimamizi wa kliniki",
+    "headingLead": "Imejengwa kustahimili",
+    "headingEmphasis": "ukaguzi wa kitaalamu",
+    "items": {
+      "evidenceInformed": {
+        "title": "Yenye msingi wa ushahidi kwa muundo",
+        "body": "Zana zinatumia CBT, ACT, DBT na mazoezi ya uwepo wa akili, pamoja na vipimo vilivyothibitishwa kama PHQ-9, GAD-7 na WHO-5.",
+        "cta": "Soma ushahidi wa kliniki"
+      },
+      "aiAssists": {
+        "title": "AI inayosaidia, kamwe haifanyi maamuzi",
+        "body": "AI inafupisha na kuashiria. Haifanyi utambuzi, matibabu, au maamuzi ya kliniki. Uwajibikaji wa kliniki unabaki kwako.",
+        "cta": "Tazama jinsi AI inavyotumika"
+      },
+      "security": {
+        "title": "Usalama na usiri",
+        "body": "Usimbaji wakati wa usafirishaji na wakati umehifadhiwa, udhibiti wa ufikiaji wa kiwango cha safu, na umiliki wazi wa data kwa kila rekodi ya mteja.",
+        "cta": "Kagua usalama na faragha"
+      }
+    },
+    "disclaimer": "Theralink inasaidia tiba. Haibadilishi uamuzi wa kliniki, na si huduma ya dharura au ya hali ngumu.",
+    "visitTrustCentre": "Tembelea Kituo cha Uaminifu"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "Mahali tulivu zaidi kwa siku",
+    "headingEmphasis": "za kati",
+    "sub": "Anzisha nafasi yako ya faragha. inachukua chini ya dakika mbili.",
+    "cta": "Anza na Theralink →",
+    "signInLink": "Una akaunti tayari? Ingia",
+    "trustLine": "Bure kuanza · Hakuna kadi ya malipo inayohitajika · Tumia peke yako au unganika na mtaalamu wa tiba pale inapopatikana"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "Kwangu",
+    "headingLead": "Ninahitaji",
+    "headingEmphasis": "msaada",
+    "subheading": "Hauhitaji kuwa kwenye tiba kutumia Theralink. Unahitaji tu kuwa mtu anayebeba kitu. na kutaka mahali tulivu zaidi kuliko kichwa chako mwenyewe kukiweka chini.",
+    "quote": "\"Ikiwa una mtaalamu wa tiba, unaweza kumuunganisha. Ikiwa hapana, hiyo ni sawa pia.\"",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "Zana za vitendo kwa wakati halisi",
+        "body": "mazoezi yaliyoelekezwa yanayotoka kwa CBT, ACT na DBT kwa wasiwasi, kuzidiwa, hisia ya chini na msongo."
+      },
+      "noticePatterns": {
+        "title": "Programu zilizoelekezwa na rasilimali",
+        "body": "njia zilizopangwa na masomo yanayojenga ujuzi hatua kwa hatua, kwa kasi yako mwenyewe."
+      },
+      "hardMomentsSomewhere": {
+        "title": "Wakati mgumu una mahali pa kwenda",
+        "body": "urejeshaji mdogo ulioelekezwa kwa mzunguko, kuzidiwa, hasira, majonzi, kutojihisi, au kuhitaji kutuliza."
+      },
+      "notAlone": {
+        "title": "Msaada wa kitaalamu unapouhitaji",
+        "body": "pata mtaalamu wa tiba, au unganisha yule unayemwona tayari, ili utunzaji uendelee kati ya vipindi."
+      },
+      "startToFeelBetter": {
+        "title": "Unaanza kujihisi vizuri zaidi",
+        "body": "si mara moja, si kila siku, lakini kwa uthabiti, na kidogo zaidi kama wewe mwenyewe kwa muda."
+      },
+      "supportTapAway": {
+        "title": "Msaada hauwahi kuwa mbali kuliko mgusso mmoja",
+        "body": "Rasilimali za dharura kwa nchi yako, zipo pale utakapozihitaji."
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Kituo cha Uaminifu",
+      "description": "Kituo cha Uaminifu cha Theralink: usalama, faragha, ushahidi wa kliniki, uwazi wa AI na kuzingatia GDPR mahali pamoja."
+    },
+    "backToHome": "Rudi Nyumbani",
+    "heading": "Kituo cha Uaminifu",
+    "tagline": "Faragha yako, usalama na uaminifu ni kiini cha kila kitu tunachojenga.",
+    "intro": "Katika Theralink, tunafahamu kuwa taarifa za afya ya akili ni kati ya data nyeti zaidi mtu anayoweza kushiriki. Kulinda taarifa hiyo ni mojawapo ya vipaumbele vyetu vikubwa zaidi. Kila kitu tunachojenga kinaongozwa na faragha, uwazi, usalama na matumizi ya kiwajibikaji ya teknolojia.",
+    "cards": {
+      "security": {
+        "title": "Usalama na Faragha",
+        "body": "Jifunze jinsi tunavyolinda taarifa yako ya kibinafsi, kuimarisha miundombinu yetu na kulinda data yako.",
+        "cta": "Jifunze zaidi"
+      },
+      "clinical": {
+        "title": "Ushahidi wa Kliniki",
+        "body": "Jifunze kuhusu utafiti, mbinu zenye msingi wa ushahidi na zana za tathmini zilizothibitishwa zinazofahamisha Theralink.",
+        "cta": "Tazama ushahidi"
+      },
+      "ai": {
+        "title": "Uwazi wa AI",
+        "body": "Elewa kwa usahihi jinsi AI inavyotumika ndani ya Theralink, mahali uangalizi wa binadamu unapokuwepo na AI haifanyi nini kamwe.",
+        "cta": "Jifunze zaidi"
+      },
+      "compliance": {
+        "title": "Faragha na Kuzingatia Sheria",
+        "body": "Jinsi tunavyoshughulikia faragha na ulinzi wa data, na maelezo ya eneo pale inapohusika.",
+        "cta": "Tazama kuzingatia sheria"
+      }
+    },
+    "moreDocs": "Nyaraka zaidi",
+    "links": {
+      "officialTheralink": "Theralink Rasmi",
+      "securityFaq": "Maswali ya Usalama",
+      "privacyPolicy": "Sera ya Faragha",
+      "dpa": "Mkataba wa Uchakataji wa Data",
+      "incidentResponse": "Mwitikio wa Matukio",
+      "safeguarding": "Sera ya Ulinzi",
+      "terms": "Vigezo vya Matumizi"
+    },
+    "questionsPrefix": "Una maswali kuhusu faragha au usalama? Tuma barua pepe",
+    "disclaimer": "Ukurasa huu unasimamiwa na timu ya Theralink kujibu maswali ya kawaida ya usalama na faragha kuhusu jukwaa. Unaelezea mbinu zetu wenyewe na si uthibitisho au ukaguzi huru."
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink kwa mashirika",
+    "metaDescription": "Msaada wa ustawi wa akili wa faragha, uliopangwa kwa vyuo vikuu na mahali pa kazi, uliounganika na utunzaji wa kitaalamu.",
+    "navForIndividuals": "Kwa watu binafsi na watibabu",
+    "navGetStarted": "Anza",
+    "eyebrow": "Kwa mashirika",
+    "heading": "Msaada wa ustawi uliopangwa kwa jamii yako yote.",
+    "subheading": "Theralink inasaidia vyuo vikuu na biashara kutoa msaada wa ustawi wa akili unaoendelea, unaofikika, uliounganika na utunzaji wa kitaalamu unapohitajika.",
+    "ctaPrimary": "Weka shirika lako tayari",
+    "ctaSecondary": "Zungumza nasi",
+    "audiences": {
+      "universities": {
+        "title": "Vyuo Vikuu",
+        "body": "Wape wanafunzi msaada wa faragha, wa vitendo ulio pale kati ya miadi na nje ya masaa ya ofisi."
+      },
+      "workplaces": {
+        "title": "Mahali pa Kazi",
+        "body": "Toa timu zana za matibabu, programu zilizoelekezwa na njia wazi ya utunzaji wa kitaalamu."
+      },
+      "private": {
+        "title": "Faragha kwa muundo",
+        "body": "Viongozi wanaona mielekeo ya ustawi iliyokusanywa, isiyo na utambulisho pekee. Kamwe maandishi ya mtu binafsi."
+      }
+    },
+    "featuresHeading": "Kila kitu watu wako wanachokihitaji, mahali pa faragha pamoja",
+    "features": {
+      "trends": {
+        "title": "Mielekeo ya ustawi iliyokusanywa",
+        "body": "Ona jinsi jamii yako inavyofanya kwa ujumla, na vikundi vidogo vimefichwa kulinda utambulisho."
+      },
+      "care": {
+        "title": "Imeunganika na utunzaji halisi",
+        "body": "Wanachama wanaweza kuhama kutoka zana za kujisaidia hadi mtaalamu wa tiba aliye na leseni wanapohitaji zaidi."
+      },
+      "seats": {
+        "title": "Usimamizi rahisi wa nafasi",
+        "body": "Karibisha wanachama kwa msimbo, panga idara na fuatilia nafasi mahali pamoja."
+      },
+      "tools": {
+        "title": "Zana za kila siku",
+        "body": "Mazoezi ya Sasa Hivi yaliyoelekezwa, kujisajili, programu na jarida la faragha."
+      }
+    },
+    "howItWorksHeading": "Jinsi inavyofanya kazi",
+    "steps": {
+      "step1": {
+        "title": "Weka shirika lako tayari",
+        "body": "Tengeneza nafasi yako ya kazi na uchague nafasi ngapi unahitaji."
+      },
+      "step2": {
+        "title": "Karibisha watu wako",
+        "body": "Shiriki msimbo wa mwaliko. Wanachama wanajiunga kwa faragha na akaunti yao wenyewe."
+      },
+      "step3": {
+        "title": "Msaada, na faragha",
+        "body": "Wanachama wanatumia Theralink kwa uhuru. Unaona tu mielekeo iliyokusanywa, isiyo na utambulisho."
+      }
+    },
+    "finalHeading": "Leta Theralink kwenye shirika lako",
+    "finalBody": "Theralink si huduma ya dharura. Wanachama wanaonyeshwa kila wakati njia za msaada wa haraka za eneo lao."
+  }
+}

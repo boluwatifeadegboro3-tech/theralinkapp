@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Gratis",
+    "premium": "Premium",
+    "premiumAnnual": "Premium årlig"
+  },
+  "features": {
+    "basicCheckins": "3 Thera-innsjekkinger per dag",
+    "basicGrounding": "Grunnleggende jordings- og åndedrettsverktøy",
+    "breathPacing": "Øvelser for pustetakt",
+    "readOnlyContent": "Bibliotek med ressurser for psykisk helse",
+    "limitedSpiral": "1 Spiralavbrudd per dag",
+    "limitedCalmNow": "2 Ro-ned-nå-sesjoner per dag",
+    "unlimitedAI": "Ubegrenset Thera. din AI-følgesvenn husker deg",
+    "fullSpiral": "Umiddelbart spiralavbrudd. når som helst, ubegrenset",
+    "unlimitedCalmNow": "Ro-ned-nå på forespørsel. ingen daglige grenser",
+    "personalizedRegulation": "Personlig tilpasset regulering. skreddersydd for det som fungerer for deg",
+    "contextAware": "Kontekstbevisste svar som lærer av deg",
+    "nightMode": "Nattlig støtte. alltid der når det er vanskeligst",
+    "humanCoaching": "Tilgang til personlig veiledning fra et menneske",
+    "prioritySupport": "Prioritert støtte og tidlig tilgang til nye funksjoner",
+    "fourMonthsFree": "4 måneder gratis. best verdi"
+  },
+  "upgrade": {
+    "title": "Oppgrader til Premium",
+    "subtitle": "Lås opp hele verktøykassen din for psykisk velvære",
+    "monthly": "Månedlig",
+    "yearly": "Årlig",
+    "save": "Spar {{percent}}%",
+    "perMonth": "/måned",
+    "perYear": "/år",
+    "subscribe": "Abonner",
+    "currentPlan": "Nåværende plan",
+    "earlyBird": "Tidligpris"
+  },
+  "gate": {
+    "title": "Premium-funksjon",
+    "description": "Denne funksjonen krever et Premium-abonnement",
+    "unlock": "Lås opp med Premium",
+    "learnMore": "Lær mer"
+  },
+  "limit": {
+    "title": "Bruksgrense nådd",
+    "aiMessages": "Du har brukt opp dine Thera-innsjekkinger for i dag",
+    "spiral": "Du har nådd din daglige grense for Spiralavbrudd",
+    "calmNow": "Du har nådd din daglige grense for Ro-ned-nå",
+    "upgradePrompt": "Oppgrader for ubegrenset tilgang"
+  },
+  "manage": {
+    "title": "Administrer abonnement",
+    "currentPlan": "Nåværende plan",
+    "nextBilling": "Neste fakturadato",
+    "cancel": "Avslutt abonnement",
+    "resume": "Gjenoppta abonnement",
+    "updatePayment": "Oppdater betalingsmetode"
+  },
+  "referral": {
+    "title": "Inviter en venn",
+    "description": "Få {{days}} dager gratis for hver venn som registrerer seg",
+    "yourCode": "Din henvisningskode",
+    "copy": "Kopier kode",
+    "copied": "Kopiert!",
+    "share": "Del",
+    "referrals": "Dine henvisninger",
+    "pending": "Venter",
+    "converted": "Konvertert"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiralavbrudd",
+        "benefit": "Ubegrenset krisestøtte når du trenger det mest"
+      },
+      "calmNow": {
+        "title": "Ro-ned-nå",
+        "benefit": "Ubegrensede personlig tilpassede roteknikker"
+      },
+      "aiChat": {
+        "title": "AI-innsjekkinger",
+        "benefit": "Ubegrensede samtaler med din AI-følgesvenn"
+      }
+    },
+    "dailyLimitReached": "Daglig grense nådd",
+    "usedAllowance": "Du har brukt opp din daglige kvote for {{feature}}.",
+    "resetsIn_one": "Tilbakestilles om {{count}} time",
+    "resetsIn_other": "Tilbakestilles om {{count}} timer",
+    "upgradeToPremium": "Oppgrader til Premium",
+    "monthly": "Månedlig",
+    "annual": "Årlig",
+    "perYear": "/år",
+    "maybeLater": "Kanskje senere"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Feil",
+    "checkoutErrorDesc": "Kunne ikke starte betalingen. Vennligst prøv igjen.",
+    "manageErrorDesc": "Kunne ikke åpne abonnementsadministrasjon.",
+    "premiumActive": "Premium aktiv",
+    "renewsOn": "Fornyes {{date}}",
+    "manageSubscription": "Administrer abonnement",
+    "upgradeToPremium": "Oppgrader til Premium",
+    "unlimitedAiChat": "Ubegrenset AI-chat og mer",
+    "upgrade": "Oppgrader",
+    "premium": "Premium",
+    "monthly": "Månedlig",
+    "annual": "Årlig",
+    "perMonth": "/måned",
+    "perYear": "/år",
+    "subscribeMonthly": "Abonner månedlig",
+    "subscribeAnnually": "Abonner årlig"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Ubegrenset AI-veiledning med hukommelse",
+      "unlimitedSpiralCalmNow": "Ubegrenset Spiralavbrudd og Ro-ned-nå",
+      "contextAware": "Kontekstbevisste, personlig tilpassede svar",
+      "nightMode": "Nattmodus",
+      "priorityAccess": "Prioritert tilgang til nye funksjoner"
+    },
+    "welcomeTitle": "Velkommen til Premium! 🎉",
+    "thankYou": "Takk for at du abonnerer! Du har nå tilgang til alle premium-funksjoner.",
+    "unlockedFeatures": "Funksjonene du har låst opp:",
+    "receiptNotice": "En kvittering har blitt sendt til e-posten din fra Stripe.",
+    "tryAiCoaching": "Prøv AI-veiledning nå",
+    "continueToDashboard": "Fortsett til oversikten"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Daglig grense nådd",
+    "usedAllMessages": "Du har brukt opp alle {{limit}} gratis AI-meldinger for i dag. Oppgrader til Premium for ubegrensede samtaler.",
+    "upgradeToPremium": "Oppgrader til Premium",
+    "messagesLeft_one": "{{count}} melding igjen i dag",
+    "messagesLeft_other": "{{count}} meldinger igjen i dag",
+    "upgrade": "Oppgrader"
+  },
+  "page": {
+    "meta": {
+      "title": "Abonnement | Theralink",
+      "description": "Administrer ditt Theralink-abonnement."
+    },
+    "backToDashboard": "Tilbake til oversikten",
+    "heading": "Abonnement"
+  }
+}

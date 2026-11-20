@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Olen tässä kanssasi.",
+      "Hidastetaan tätä yhdessä.",
+      "Olet turvassa tässä."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Ajatukseni eivät pysähdy",
+    "emotionally-overwhelmed": "Tunnen oloni tunnetasolla kuormittuneeksi",
+    "panicky-body": "Kehossani on paniikin tunnetta",
+    "numb-detached": "Tunnen oloni turtuneeksi tai irralliseksi",
+    "everything-wrong": "En ole varma. kaikki tuntuu väärältä"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Hidastetaan ajatuksiasi.",
+      "regulation": "Huomaa juuri nyt, missä olet. Tunne kätesi. Ilma ympärilläsi. Ajatuksesi liikkuvat nopeasti, mutta sinun ei tarvitse seurata niitä."
+    },
+    "emotionally-overwhelmed": {
+      "title": "On ok tuntea näin paljon.",
+      "regulation": "Sinun ei tarvitse ymmärtää kaikkea juuri nyt. Sinun täytyy vain antaa sen olla tässä. Hengitä. Tämä aalto kohoaa ja laskee."
+    },
+    "panicky-body": {
+      "title": "Kehosi puhuu kovaa.",
+      "regulation": "Paina jalkasi maata vasten. Paina alaspäin. Tunne paine. Nyt, yksi pitkä uloshengitys. Anna kehosi tietää, että olet turvassa.",
+      "cue": "Hengitä hitaasti ulos nyt..."
+    },
+    "numb-detached": {
+      "title": "Olet yhä tässä.",
+      "regulation": "Kosketa jotain lähelläsi. Huomaa pintarakenne. Lämpötila. Olet tulossa takaisin. Hitaasti. Ei ole kiirettä."
+    },
+    "everything-wrong": {
+      "title": "Se on ok.",
+      "regulation": "Kun kaikki tuntuu väärältä, aloita tästä: yksi hengitys sisään, yksi hengitys ulos. Se riittää tälle hetkelle.",
+      "cue": "Hengitä kanssani..."
+    }
+  },
+  "orientation": {
+    "title": "Mitä on tekeillä juuri nyt?",
+    "subtitle": "Sinun ei tarvitse selittää kaikkea. Valitse vain se, mikä tuntuu lähimmältä."
+  },
+  "deceleration": {
+    "breatheIn": "Hengitä sisään...",
+    "holdBreath": "Pidätä...",
+    "breatheOut": "Päästä irti...",
+    "instruction": "Seuraa hengitystä. Mikään muu ei ole tärkeää juuri nyt."
+  },
+  "stabilization": {
+    "title": "Selvisit siitä.",
+    "message": "Se vaati rohkeutta. Mitä tahansa tunsitkin, se oli todellista, ja pysyit sen äärellä.",
+    "talkToThera": "Keskustele Theran kanssa",
+    "returnToDashboard": "Palaa kojelautaan",
+    "practiceSkill": "Harjoittele taitoa"
+  },
+  "calmNow.title": "Miltä sinusta tuntuu?",
+  "calmNow.personalizedGuide": "Henkilökohtainen oppaasi",
+  "calmNow.dailyLimit": "Päivittäinen raja saavutettu",
+  "calmNow.remainingUses": "{{count}} käyttökertaa jäljellä tänään",
+  "calmNow.tapFeeling": "Napauta, miltä sinusta tuntuu, tai kuvaile sitä alla:",
+  "calmNow.orDescribe": "tai kuvaile sitä",
+  "calmNow.placeholder": "esim. En pysty lopettamaan huolehtimista huomisesta...",
+  "calmNow.getHelp": "Hae henkilökohtaista apua",
+  "calmNow.findingTechnique": "Etsitään sinulle sopivaa tekniikkaa...",
+  "calmNow.tryDifferent": "Kokeile toista",
+  "calmNow.startExercise": "Aloita ohjattu harjoitus",
+  "calmNow.unableToProcess": "Pyyntöäsi ei voitu käsitellä. Yritä uudelleen.",
+  "calmNow.panicking": "Paniikissa",
+  "calmNow.overwhelmed": "Kuormittunut",
+  "calmNow.anxious": "Ahdistunut",
+  "calmNow.sad": "Surullinen",
+  "calmNow.angry": "Vihainen",
+  "calmNow.cantFocus": "En pysty keskittymään",
+  "cognitive.stuckOn": "Mihin mielesi on jumissa?",
+  "cognitive.oneSentence": "Vain yksi lause. Tämä auttaa päästämään siitä irti.",
+  "cognitive.placeholder": "Työstressi, keskustelu, epävarmuus siitä...",
+  "cognitive.charsLeft": "{{count}} merkkiä jäljellä",
+  "cognitive.shareWithAI": "Jaa tekoälylle",
+  "cognitive.skipStep": "Ohita tämä vaihe",
+  "cognitive.justForYou": "Tämä on vain sinua varten. Se auttaa mieltäsi päästämään irti.",
+  "spiraling.button": "Olen kierteessä",
+  "dump.writeDown": "Kirjoita ylös, mitä tapahtui.",
+  "dump.getItOut": "Saa se pois mielestäsi. Pidä se yksityisenä, tai jaa se Theralle keskusteltavaksi.",
+  "dump.contained": "Suljettu",
+  "dump.justStartTyping": "Aloita vain kirjoittaminen...",
+  "dump.lockAway": "Lukitse se pois",
+  "dump.shareWithThera": "Jaa Theralle",
+  "dump.nothingToSay": "Ei mitään sanottavaa",
+  "analysis.talkWithThera": "Keskustele Theran kanssa",
+  "analysis.connectionIssues": "Yhteysongelmia. vastaukset voivat olla rajallisia",
+  "analysis.feelingBetter": "Oloni on parempi nyt",
+  "analysis.typePlaceholder": "Kirjoita viesti...",
+  "situational.whatsHappening": "Mitä on tekeillä juuri nyt?",
+  "situational.helpsGuide": "Tämä auttaa meitä ohjaamaan sinua oikeiden askelten läpi.",
+  "situational.describePlaceholder": "Kuvaile, mitä on tekeillä...",
+  "situational.back": "Takaisin",
+  "situational.continue": "Jatka",
+  "situational.describeOwn": "Kuvaile tilannettasi omin sanoin",
+  "tagExit.whatTriggered": "Mikä laukaisi tämän?",
+  "tagExit.selectAny": "Valitse mitä tahansa, mikä sopii, tai kuvaile omin sanoin.",
+  "tagExit.describeTrigger": "Tai kuvaile, mikä laukaisi tämän...",
+  "tagExit.continue": "Jatka",
+  "spiralChat.okayForNow": "Olen toistaiseksi kunnossa",
+  "spiralChat.shareMind": "Jaa, mitä mielessäsi on...",
+  "crisisEscalation": {
+    "notAlone": "Et ole yksin",
+    "message": "Se, mitä tunnet, on tärkeää. Puhu jonkun kanssa, joka voi auttaa. juuri nyt.",
+    "viewAllResources": "Näytä kaikki kriisiresurssit",
+    "continueWithTools": "Jatka tukityökalujen kanssa",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Maksuton, 24/7, luottamuksellinen",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Tekstitukipalvelu, 24/7",
+        "display": "Tekstiviesti SHOUT numeroon 85258"
+      },
+      "emergencyServices": {
+        "name": "Hätäpalvelut",
+        "description": "Välitön vaara",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Analysoidaan tilannettasi...",
+    "hereIsWhatISee": "Tätä minä näen",
+    "talkToThera": "Puhu se läpi nyt",
+    "continue": "Jatka",
+    "fallbackAnalysis": "Näen, että käyt läpi jotain vaikeaa. Tämä voisi auttaa juuri nyt:\n\n1. **Maadoita itsesi**. Aseta molemmat jalat tasaisesti lattialle, ota kolme hidasta hengitystä\n2. **Nimeä se, mitä tunnet**. Sano se ääneen: \"Tunnen...\"\n3. **Yksi pieni teko**. Juo vettä, astu ulos, tai lähetä viesti jollekulle, luottamallesi henkilölle\n\nSinun ei tarvitse ratkaista kaikkea juuri nyt."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Tilannekatsaus myöhemmin?",
+    "description": "Voimme lähettää sinulle lempeän muistutuksen 2 tunnin kuluttua nähdäksemme, miltä sinusta tuntuu.",
+    "yesRemindMe": "Kyllä, muistuta minua",
+    "scheduling": "Ajoitetaan...",
+    "skip": "Ohita",
+    "confirmed": "Otamme sinuun yhteyttä 2 tunnin kuluttua"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Tämä on kierre.",
+    "youAreHere": "Olet tässä."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Nopea pohdinta",
+    "whatDidYouLearn": "Mitä opit?",
+    "almostDone": "Melkein valmis",
+    "whatHelpedMost": "Mikä auttoi enimmäkseen?",
+    "learningOptions": {
+      "handle": "Pystyn käsittelemään tämän",
+      "support": "Tarvitsen tukea",
+      "rest": "Tarvitsen lepoa",
+      "pass": "Se menee ohi"
+    },
+    "helpfulOptions": {
+      "breathing": "Hengitys",
+      "naming": "Sen nimeäminen",
+      "reframing": "Uudelleenjäsentäminen",
+      "action": "Toiminta-askel",
+      "thera": "Theran kanssa puhuminen"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Hengitä sisään",
+    "hold": "Pidätä",
+    "breatheOut": "Hengitä ulos"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Vaihe {{current}}/{{total}}",
+    "ready": "Valmis",
+    "next": "Seuraava →",
+    "continue": "Jatka"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Kierrekatkaisu"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Hengitä hitaasti sisään...",
+      "hold": "Pidätä...",
+      "breatheOut": "Hengitä hitaasti ulos...",
+      "safeHere": "Olet turvassa. Olet tässä."
+    },
+    "grounding": {
+      "see": "Katso ympärillesi. Nimeä 5 asiaa, jotka näet.",
+      "touch": "Kosketa jotain lähelläsi. Huomaa 4 pintarakennetta.",
+      "listen": "Kuuntele. Huomaa 3 ääntä ympärilläsi.",
+      "smell": "Huomaa 2 asiaa, joita haistat.",
+      "taste": "Huomaa 1 asia, jota maistat.",
+      "groundedPresent": "Olet maadoittunut. Olet läsnä."
+    },
+    "bodyScan": {
+      "feet": "Tunne jalkasi maata vasten.",
+      "legs": "Rentouta jalkasi. Anna niiden olla raskaat.",
+      "belly": "Pehmennä vatsaasi. Päästä jännityksestä irti.",
+      "shoulders": "Laske hartiasi alas.",
+      "jaw": "Avaa leukasi jännitys.",
+      "forehead": "Rentouta otsasi.",
+      "settling": "Kehosi rauhoittuu."
+    },
+    "exitCalmingExercise": "Poistu rauhoittumisharjoituksesta",
+    "safeHereTitle": "Olet turvassa tässä",
+    "chooseWhatFeelsRight": "Valitse se, mikä tuntuu sinulle oikealta juuri nyt.",
+    "startBreathingAria": "Aloita hengityksen palautus: 60 sekuntia tahdistettua hengitystä",
+    "breathingResetTitle": "Hengityksen palautus",
+    "breathingResetDesc": "60 sekuntia tahdistettua hengitystä",
+    "startGroundingAria": "Aloita 5-4-3-2-1-maadoitus: aistihavaintoharjoitus",
+    "groundingTitle": "5-4-3-2-1-maadoitus",
+    "groundingDesc": "Aistihavaintoharjoitus",
+    "startBodyScanAria": "Aloita nopea kehonskannaus: vapauta jännitys 45 sekunnissa",
+    "bodyScanTitle": "Nopea kehonskannaus",
+    "bodyScanDesc": "Vapauta jännitys 45 sekunnissa",
+    "breathingHowToSummary": "Tahdistettu hengityskaava, joka hidastaa sykettäsi: hengitä sisään, pidätä, hengitä ulos, toistaen kolme kierrosta.",
+    "breathingHowToSteps": [
+      "Seuraa ympyrää ja näytön ohjetta: hengitä sisään, pidätä, hengitä ulos.",
+      "Toista kolme kierrosta. Se jatkuu itsestään, ei tarvitse napauttaa mitään.",
+      "Harjoitus päättyy itsestään viimeisen kierroksen jälkeen."
+    ],
+    "groundingHowToSummary": "5-4-3-2-1-tekniikka: huomaa jotain vuorotellen kunkin aistisi avulla palauttaaksesi huomiosi huoneeseen.",
+    "groundingHowToSteps": [
+      "Seuraa kutakin kehotetta sen ilmestyessä. Näe, kosketa, kuuntele, haista, sitten maista.",
+      "Huomaa vain se, mikä todella on läsnä; ei ole mitään kirjoitettavaa tai napautettavaa.",
+      "Se siirtyy seuraavaan aistiin itsestään kunkin kehotteen lyhyen ajastimen jälkeen."
+    ],
+    "bodyScanHowToSummary": "Nopea kehonskannaus: siirrä huomiotasi vuorotellen kehonosiesi läpi, vapauttaen jännitystä matkan varrella.",
+    "bodyScanHowToSteps": [
+      "Seuraa kutakin kehotetta sen ilmestyessä, edeten jaloistasi otsaasi asti.",
+      "Huomaa ja vapauta jännitys vain siellä, mihin sinua ohjataan. Ei mitään kirjoitettavaa tai napautettavaa.",
+      "Se siirtyy eteenpäin itsestään kunkin lyhyen ajastimen jälkeen."
+    ],
+    "wantToTalkInstead": "Haluatko puhua siitä sen sijaan?",
+    "youDidIt": "Sait sen tehtyä",
+    "takeAMoment": "Ota hetki aikaa. Olet tässä. Olet kunnossa.",
+    "tryAnotherExercise": "Kokeile toista harjoitusta",
+    "feelingBetter": "Oloni on parempi",
+    "stillStrugglingTalk": "Yhä vaikeaa? Puhu se läpi"
+  },
+  "analysis.fallbackOpening": "Kuulen sinua. Vaatii rohkeutta jakaa, mitä sisälläsi tapahtuu. Käydään tätä läpi yhdessä. mikä tuntuu juuri nyt kaikkein kuormittavimmalta?",
+  "analysis.fallbackReply1": "Se kuulostaa todella raskaalta. Kun olet valmis, haluaisin kuulla siitä enemmän.",
+  "analysis.fallbackReply2": "Kuulen sinua. Mikä osa siitä tuntuu juuri nyt vaikeimmalta?",
+  "analysis.fallbackReply3": "Kiitos, että jaoit sen. Mikä tuntuisi hyödyllisimmältä. vain kuulluksi tuleminen, tai joitakin ideoita?",
+  "analysis.fallbackReply4": "Vaatii rohkeutta sanoa se ääneen. Mikä painaa sinua juuri nyt enimmäkseen?",
+  "situations": {
+    "panic": {
+      "label": "Paniikkikohtaus"
+    },
+    "relationship": {
+      "label": "Ihmissuhdeahdistus"
+    },
+    "work": {
+      "label": "Työstressi"
+    },
+    "overthinking": {
+      "label": "Liiallinen murehtiminen"
+    },
+    "shame": {
+      "label": "Häpeä"
+    },
+    "anger": {
+      "label": "Viha"
+    },
+    "loneliness": {
+      "label": "Yksinäisyys / Eristyneisyys"
+    },
+    "grief": {
+      "label": "Suru / Menetys"
+    },
+    "health": {
+      "label": "Terveysahdistus"
+    },
+    "financial": {
+      "label": "Taloudellinen stressi"
+    },
+    "suicidal": {
+      "label": "Itsetuhoiset ajatukset"
+    },
+    "custom": {
+      "label": "Jokin muu..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Epäonnistuminen",
+    "rejection": "Hylkääminen",
+    "control": "Hallinta",
+    "uncertainty": "Epävarmuus",
+    "shame": "Häpeä",
+    "other": "Muu"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Kävely",
+      "affirmation": "Raikas ilma on hieno tapa palautua. Jopa 2 minuuttia voi muuttaa näkökulmaasi."
+    },
+    "water": {
+      "label": "Vesi",
+      "affirmation": "Nesteytys on pieni teko, jolla huolehdit itsestäsi. Ansaitset sen."
+    },
+    "pause": {
+      "label": "Tauko",
+      "affirmation": "Luvan antaminen itsellesi pysähtyä vaatii todellista voimaa."
+    },
+    "message": {
+      "label": "Lähetä viesti jollekulle",
+      "affirmation": "Yhteyden ottaminen jollekulle on yksi rohkeimmista teoista, joita voit tehdä."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Seuraavat 10 minuuttia.",
+    "whatCanYouDo": "Mikä on yksi asia, jonka voit tehdä juuri nyt?",
+    "defaultAffirmation": "Se on hyvä valinta. Sinä pystyt tähän."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Maadoitusprotokolla",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Laita molemmat kädet kylmän veden alle tai pidä jotain kylmää. Keskity lämpötilaan ihoasi vasten."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Sano itsellesi: \"Minulla on paniikkikohtaus. Se menee ohi. Kehoni on turvassa.\""
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "5-4-3-2-1: Nimeä 5 asiaa, jotka näet, 4 jotka kuulet, 3 jotka voit koskettaa, 2 jotka haistat, 1 jonka maistat."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Juo lasi kylmää vettä hitaasti. Tunne joka kulaus."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Selvisit siitä. Kehosi rauhoittuu. Varaa tilannekatsaus myöhemmäksi."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Narratiivin tarkistus",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Laita yksi käsi rintakehälle. Hengitä hitaasti. Tunne sydämenlyöntisi rauhoittuvan."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Mitä tarinaa mielesi kertoo sinulle? Nimeä se: \"Tarina, jota kerron itselleni, on...\""
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Mitä ystävä sanoisi tästä tilanteesta? Onko olemassa toinen tapa tulkita, mitä tapahtui?"
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Kirjoita yksi lause siitä, mitä todella tiedät verrattuna siihen, mitä oletat."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Erotit tosiasian pelosta. Se vaatii rohkeutta. Tee tilannekatsaus itsellesi myöhemmin."
+        }
+      ]
+    },
+    "work": {
+      "name": "Rajojen palautus",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Laske hartiasi pois korviltasi. Avaa leukasi jännitys. Rentouta kätesi."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Mikä täsmälleen kuormittaa sinua? Nimeä vain yksi asia. ei kaikkea."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Mikä on juuri nyt hallinnassasi? Mikä ei ole? Päästä irti siitä, mikä ei ole."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Valitse pienin mahdollinen seuraava askel. Vain yksi. Kirjoita se ylös tai sano se ääneen."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Sinun ei tarvitse ratkaista kaikkea. Yksi askel riittää. Tee tilannekatsaus myöhemmin."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Kriisituki",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Olet tässä. Hengitä. Aseta molemmat jalat tasaisesti lattialle ja tunne maa."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Se, mitä tunnet, on todellista ja tärkeää. Sinun ei tarvitse kohdata tätä yksin."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Tämä kivun hetki ei ole pysyvä. Olet selvinnyt vaikeista hetkistä aiemminkin."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Ota yhteyttä juuri nyt. soita Samaritansille (116 123), lähetä tekstiviesti SHOUT numeroon 85258, tai soita 999."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Olet tärkeä. Yhteyden ottaminen on voimaa, ei heikkoutta."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Ajatusten irtautuminen",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Sulje silmäsi. Ota kolme hidasta hengitystä. Tunne kehosi paino tuolissa."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Huomaa ajatuskierre. Nimeä se: \"Minulla on ajatus, että...\" Älä taistele sitä vastaan."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Kuvittele asettavasi jokaisen ajatuksen lehdelle, joka kelluu purossa. Katso niiden ajelehtivan pois."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Aseta 10 minuutin ajastin. Anna itsellesi lupa ajatella sitä myöhemmin. ei juuri nyt."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Katkaisit kierteen. Se on voimakasta. Tee tilannekatsaus itsellesi parin tunnin kuluttua."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Itsemyötätunto",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Kiedo kätesi lempeästi itsesi ympärille. Tätä kutsutaan \"itsensä sylissä pitämiseksi\". Hengitä."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Kenen äänikö häpäisee sinua? Onko se omasi, tai jonkun muun? Nimeä se."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Sanoisitko näin jollekin, jota rakastat? Puhu itsellesi niin, kuin puhuisit hänelle."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Kirjoita yksi asia, jonka teit hyvin tänään. kuinka pieni tahansa. Tunnusta se itsellesi."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Häpeä menettää voimansa, kun nimeät sen. Teit juuri jotain rohkeaa."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Kehollinen purkautuminen",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Jännitä kaikki lihaksesi 5 sekunnin ajan. Vapauta sitten täysin. Toista kahdesti."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Mikä on vihan alla? Satutus? Pelko? Turhautuminen? Nimeä se, mikä todella on läsnä."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Laske taaksepäin kymmenestä. Kuvittele intensiteetin laskevan 10 % joka numerolla."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Liikuta kehoasi. kävele, venyttele, tai ravistele käsiäsi. Vapauta energia fyysisesti."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Valitsit pysähtyä sen sijaan, että reagoisit. Se on todellista voimaa. Tee tilannekatsaus myöhemmin."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Yhteysprotokolla",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Laita käsi sydämellesi. Tunne sen lämpö. Olet tässä, ja olet tärkeä."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Sano se: \"Tunnen itseni yksinäiseksi juuri nyt.\" Sen nimeäminen vie osan sen voimasta."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Yksinäisyys on tunne, ei tosiasia. Ajattele yhtä henkilöä, joka olisi iloinen kuullessaan sinusta."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Lähetä yksinkertainen viesti jollekulle. jopa vain \"Hei, ajattelin sinua.\" Yhteys alkaa pienestä."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Otit yhteyttä. Se vaatii rohkeutta. Tee tilannekatsaus itsellesi myöhemmin."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Surun kannattelu",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Anna kehosi olla hiljaa. Laita molemmat kädet syliisi. Ei ole kiirettä."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Mitä suret juuri nyt? Nimeä se lempeästi. ihminen, ajanjakso, versio itsestäsi."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Suru on rakkautta, jolla ei ole paikkaa minne mennä. Se tarkoittaa, että jokin oli sinulle syvästi tärkeää."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Tee itsellesi jokin lempeä asia juuri nyt. lämmin juoma, peitto, hiljaisuuden hetki."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Kunnioitit sitä, mitä tunnet. Se riittää toistaiseksi. Ole lempeä itsellesi tänään."
+        }
+      ]
+    },
+    "health": {
+      "name": "Luottamus kehoon",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Aseta jalkasi tasaisesti maahan. Tunne tukevuus alapuolellasi. Kehosi on tässä, juuri nyt."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Mihin oireeseen tai pelkoon mielesi kiinnittyy? Nimeä huoli, ei diagnoosia."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Ahdistus vahvistaa aistimuksia. Kysy: \"Mitä todella tiedän juuri nyt verrattuna siihen, mitä kuvittelen?\""
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Kirjoita ylös yksi tosiasia terveydestäsi, joka pitää paikkansa juuri nyt. Maadoitu siihen, mikä on todellista."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Erotit pelon tosiasiasta. Se selkeys on voimakasta. Tee tilannekatsaus myöhemmin."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Hallinnan tarkistus",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Avaa kätesi jännitys. Laske hartiasi. Ota kolme hidasta hengitystä. Rahastressi asuu myös kehossa."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Mikä täsmälleen on pelko? Nimeä tarkka huoli. ei \"kaikki\", vain yksi asia."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Mikä on hallinnassasi tänään? Mikä ei ole? Keskity vain siihen, mihin voit vaikuttaa juuri nyt."
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Tunnista pienin seuraava askel. tarkista saldo, soita yksi puhelu, kirjoita yksi luku ylös."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Kohtasit sen sen välttelemisen sijaan. Se on todellista edistymistä. Askel kerrallaan."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Yleinen tuki",
+      "stages": [
+        {
+          "title": "Rauhoita keho",
+          "instruction": "Pysähdy. Aseta molemmat jalat lattialle. Ota kolme syvää hengitystä. sisään nenän kautta, ulos suun kautta."
+        },
+        {
+          "title": "Nimeä tunne",
+          "instruction": "Miltä sinusta tuntuu juuri nyt? Yritä nimeä se yhdellä sanalla. Ei ole väärää vastausta."
+        },
+        {
+          "title": "Kognitiivinen uudelleenjäsennys",
+          "instruction": "Tämä tunne on tilapäinen. Mitä sanoisit läheiselle ystävälle, joka käy läpi samaa asiaa?"
+        },
+        {
+          "title": "Välitön toiminta",
+          "instruction": "Valitse yksi pieni asia, jonka voit tehdä juuri nyt huolehtiaksesi itsestäsi. liiku, juo vettä, astu ulos."
+        },
+        {
+          "title": "Seuranta",
+          "instruction": "Pysähdyit ja valitsit itsesi. Se on tärkeää. Tee tilannekatsaus itsellesi parin tunnin kuluttua."
+        }
+      ]
+    }
+  }
+}

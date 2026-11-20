@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Nzuzo",
+    "terms": "Usoro",
+    "contact": "Kpọtụrụ anyị",
+    "getHelp": "Nweta enyemaka"
+  },
+  "backToHome": "Laghachi na Ụlọ",
+  "secondaryContent": "Ọdịnaya nke abụọ",
+  "featureExplainer": {
+    "whatIsX": "Gịnị bụ {{title}}?",
+    "whatItIs": "Ihe ọ bụ",
+    "whatItDoes": "Ihe ọ na-eme",
+    "whenToUseIt": "Mgbe ị ga-eji ya"
+  },
+  "nextStep": {
+    "eyebrow": "Nzọụkwụ na-esote",
+    "defaultPrompt": "Gịnị ka ị chọrọ ime ozugbo?",
+    "checkIn": "Tinye aka",
+    "journal": "Dee banyere nke a n'akwụkwọ ndekọ",
+    "skill": "Nwaa otu nka",
+    "circle": "Chọpụta otu Circle",
+    "dashboard": "Laghachi na dashboard"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Ihe nke a bụ maka ya"
+  }
+}

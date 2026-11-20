@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Likepersonsstøttesirkler",
+    "backToDashboard": "Oversikt"
+  },
+  "list": {
+    "myCircles": "Mine sirkler",
+    "availableCircles": "Tilgjengelige sirkler",
+    "noCircles": "Ingen sirkler tilgjengelig",
+    "joinWaitlist": "Bli med på venteliste"
+  },
+  "card": {
+    "members": "{{count}} medlemmer",
+    "maxSize": "Maks {{count}}",
+    "spotsLeft": "{{count}} plasser igjen",
+    "full": "Full",
+    "join": "Bli med i sirkel",
+    "leave": "Forlat sirkel",
+    "joined": "Blitt med",
+    "waitlisted": "På venteliste",
+    "nextSession": "Neste samling",
+    "schedule": "Tidsplan"
+  },
+  "session": {
+    "notes": "Samlingsnotater",
+    "keyTakeaways": "Viktige punkter",
+    "actionItems": "Handlingspunkter",
+    "saveNotes": "Lagre notater",
+    "noNotes": "Ingen notater ennå"
+  },
+  "agenda": {
+    "title": "Samlingsagenda",
+    "objective": "Mål",
+    "steps": "Diskusjonstrinn",
+    "exercise": "Veiledet øvelse"
+  },
+  "rules": {
+    "title": "Fellesskapsregler",
+    "respectful": "Vær respektfull og støttende",
+    "confidential": "Hold diskusjoner konfidensielle",
+    "noAdvice": "Del erfaringer, ikke råd",
+    "safeSpace": "Dette er et trygt rom"
+  },
+  "waitlist": {
+    "invited": "Du er invitert!",
+    "spotAvailable": "En plass er tilgjengelig",
+    "acceptInvite": "Godta invitasjon",
+    "declineInvite": "Avslå",
+    "expiresIn": "Utløper om {{hours}} timer"
+  },
+  "topics": {
+    "anxiety": "Angst",
+    "depression": "Depresjon",
+    "burnout": "Utbrenthet",
+    "relationships": "Relasjoner",
+    "self-worth": "Egenverd",
+    "overthinking": "Overtenkning",
+    "general": "Generell støtte"
+  },
+  "circlesPage": {
+    "title": "Likepersonssirkler",
+    "subtitle": "Moderert gruppestøtte. Ingen private meldinger. Trygge grenser.",
+    "pagePurpose": "Utforsk erfaringer som ligner på dine i små, modererte likepersonsgrupper.",
+    "explainer": "Sirkler er direkte, moderatorledede gruppesamlinger. En opplært moderator starter og leder hver samling. Du ser møtelenken når du er medlem.",
+    "riskFlagNotice": "Tilgang til sirkler er midlertidig begrenset. Besøk <link>Få hjelp-siden</link>.",
+    "couldNotLoadCircles": "Vi kunne ikke laste sirklene akkurat nå. Tilkoblingen din eller noe på vår side kan ha hikket.",
+    "noCirclesAvailable": "Det er ingen sirkler åpne for å bli med i akkurat nå. Sjekk igjen snart.",
+    "tryAgain": "Prøv igjen",
+    "allSessionsFull": "Alle samlinger er fulle",
+    "allCirclesFullNotice": "Alle sirkler for dette temaet er for øyeblikket fulle. Bli med på ventelisten for å bli varslet når en plass åpner seg eller en ny sirkel opprettes.",
+    "anotherCircle": "en annen sirkel",
+    "premiumGate": {
+      "title": "Likepersonssirkler er en Premium-funksjon",
+      "description": "Få kontakt med andre på lignende reiser i modererte, trygge gruppesamlinger.",
+      "features": [
+        "11 temabaserte støttegrupper",
+        "Ukentlige direkte samlinger",
+        "Profesjonell moderasjon",
+        "Strukturerte agendaer"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Kunne ikke laste sirkler",
+      "couldNotLoadDesc": "Dra for å oppdatere eller prøv igjen senere.",
+      "errorTitle": "Feil",
+      "somethingWentWrong": "Noe gikk galt.",
+      "onWaitlistTitle": "Du er på ventelisten",
+      "onWaitlistDesc": "Vi varsler deg når en plass åpner seg eller en ny samling planlegges.",
+      "alreadyInCircleTitle": "Allerede i en sirkel",
+      "alreadyInCircleDesc": "Du er medlem av {{circle}}. Forlat den først for å bli med i en annen.",
+      "oneCircleAtATime": "Du kan bare være aktiv i én sirkel om gangen. Forlat den nåværende sirkelen din først.",
+      "alreadyMemberTitle": "Allerede medlem",
+      "alreadyMemberDesc": "Du er allerede et aktivt medlem av denne sirkelen.",
+      "joinedCircleTitle": "Ble med i sirkel",
+      "joinedCircleDesc": "Velkommen til sirkelen! Se tidsplanen for kommende samlinger.",
+      "leftCircleTitle": "Forlot sirkel",
+      "leftCircleDesc": "Du har forlatt sirkelen.",
+      "welcomeToCircleTitle": "Velkommen til sirkelen!",
+      "welcomeToCircleDesc": "Du er nå et aktivt medlem. Se tidsplanen for kommende samlinger.",
+      "inviteDeclinedTitle": "Invitasjon avslått",
+      "inviteDeclinedDesc": "Du har blitt fjernet fra ventelisten.",
+      "reportSubmittedTitle": "Rapport sendt",
+      "reportSubmittedDesc": "Takk for at du hjelper med å holde fellesskapet vårt trygt."
+    }
+  },
+  "days": {
+    "sunday": "Søndag",
+    "monday": "Mandag",
+    "tuesday": "Tirsdag",
+    "wednesday": "Onsdag",
+    "thursday": "Torsdag",
+    "friday": "Fredag",
+    "saturday": "Lørdag"
+  },
+  "communityRulesCard": {
+    "title": "Fellesskapsregler",
+    "rules": [
+      "Ingen instruksjoner for selvskading eller grafiske beskrivelser.",
+      "Ingen diagnose eller medisinske råd.",
+      "Vær respektfull: ingen trakassering, trusler, hat eller tvang.",
+      "Ingen oppfordring, spam eller rekruttering utenfor plattformen.",
+      "Følg samlingsagendaer og tidsgrenser.",
+      "Respekter personvernet. ikke del personlige detaljer."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Samlingsagenda: {{title}}",
+    "objective": "Mål",
+    "sessionSteps": "Samlingstrinn",
+    "guidedExercise": "Veiledet øvelse"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "En plass har åpnet seg!",
+    "spotAvailableFor": "{{circleTitle}} har en plass tilgjengelig for deg.",
+    "defaultCircleName": "En sirkel",
+    "acceptJoin": "Godta og bli med",
+    "decline": "Avslå",
+    "expired": "Utløpt",
+    "remainingHoursMinutes": "{{hours}}t {{minutes}}m igjen",
+    "remainingMinutes": "{{minutes}}m igjen"
+  },
+  "circleCard": {
+    "full": "Full",
+    "spotsLeft_one": "{{count}} plass igjen",
+    "spotsLeft_other": "{{count}} plasser igjen",
+    "moderatorLed": "Moderatorledet",
+    "member": "Medlem",
+    "joinMeeting": "Bli med i møtet",
+    "leave": "Forlat",
+    "reportDialogTitle": "Rapporter et problem",
+    "reportDialogDescription": "Hjelp oss med å holde fellesskapet trygt ved å rapportere eventuelle bekymringer.",
+    "issueTypeLabel": "Type problem",
+    "selectIssueTypePlaceholder": "Velg problemtype",
+    "issueHarassment": "Trakassering",
+    "issueInappropriateContent": "Upassende innhold",
+    "issueCrisisBehavior": "Krisepreget oppførsel / språk om selvskading",
+    "issueMedicalAdvice": "Utrygge eller ukvalifiserte medisinske råd",
+    "issueRuleViolation": "Brudd på regler eller grenser",
+    "issueSpam": "Spam",
+    "issueOther": "Annet",
+    "additionalNotesLabel": "Ytterligere notater (valgfritt)",
+    "additionalNotesPlaceholder": "Gi ytterligere kontekst...",
+    "submitReport": "Send rapport",
+    "onWaitlist": "På venteliste",
+    "fullTryAnother": "Full. prøv en annen samling",
+    "joinWaitlist": "Bli med på venteliste",
+    "join": "Bli med"
+  },
+  "myCirclesSection": {
+    "heading": "Min sirkel",
+    "activeMember": "Aktivt medlem",
+    "scheduleTBC": "Tidsplan ikke fastsatt",
+    "dayPlural": "{{day}}er",
+    "joinSession": "Bli med i samlingen",
+    "noLinkYet": "Ingen lenke ennå",
+    "leave": "Forlat"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "پیئر سپورٹ سرکلز",
+    "backToDashboard": "ڈیش بورڈ"
+  },
+  "list": {
+    "myCircles": "میرے سرکلز",
+    "availableCircles": "دستیاب سرکلز",
+    "noCircles": "کوئی سرکل دستیاب نہیں",
+    "joinWaitlist": "ویٹنگ لسٹ میں شامل ہوں"
+  },
+  "card": {
+    "members": "{{count}} اراکین",
+    "maxSize": "زیادہ سے زیادہ {{count}}",
+    "spotsLeft": "{{count}} جگہیں باقی",
+    "full": "بھرا ہوا",
+    "join": "سرکل میں شامل ہوں",
+    "leave": "سرکل چھوڑیں",
+    "joined": "شامل ہو گئے",
+    "waitlisted": "ویٹنگ لسٹ پر",
+    "nextSession": "اگلا سیشن",
+    "schedule": "شیڈول"
+  },
+  "session": {
+    "notes": "سیشن نوٹس",
+    "keyTakeaways": "اہم نکات",
+    "actionItems": "عملی اقدامات",
+    "saveNotes": "نوٹس محفوظ کریں",
+    "noNotes": "ابھی تک کوئی نوٹس نہیں"
+  },
+  "agenda": {
+    "title": "سیشن ایجنڈا",
+    "objective": "مقصد",
+    "steps": "بحث کے مراحل",
+    "exercise": "گائیڈڈ مشق"
+  },
+  "rules": {
+    "title": "کمیونٹی گائیڈ لائنز",
+    "respectful": "باعزت اور معاون رہیں",
+    "confidential": "بحث کو خفیہ رکھیں",
+    "noAdvice": "تجربات شیئر کریں، مشورے نہیں",
+    "safeSpace": "یہ ایک محفوظ جگہ ہے"
+  },
+  "waitlist": {
+    "invited": "آپ کو مدعو کیا گیا ہے!",
+    "spotAvailable": "ایک جگہ دستیاب ہے",
+    "acceptInvite": "دعوت قبول کریں",
+    "declineInvite": "مسترد کریں",
+    "expiresIn": "{{hours}} گھنٹوں میں ختم ہو جاتا ہے"
+  },
+  "topics": {
+    "anxiety": "اضطراب",
+    "depression": "ڈپریشن",
+    "burnout": "تھکن",
+    "relationships": "تعلقات",
+    "self-worth": "خود اعتمادی",
+    "overthinking": "زیادہ سوچنا",
+    "general": "عمومی مدد"
+  },
+  "circlesPage": {
+    "title": "پیئر سرکلز",
+    "subtitle": "ماڈریٹ شدہ گروپ سپورٹ سیشنز۔ کوئی نجی پیغام رسانی نہیں۔ محفوظ حدود۔",
+    "pagePurpose": "چھوٹے، ماڈریٹ شدہ پیئر گروپس میں اپنے جیسے تجربات کو تلاش کریں۔",
+    "explainer": "سرکلز لائیو، ماڈریٹر کی قیادت والے گروپ سیشنز ہیں۔ ایک تربیت یافتہ ماڈریٹر ہر میٹنگ شروع کرتا اور رہنمائی کرتا ہے۔ آپ رکن بننے کے بعد شمولیت کا لنک دیکھیں گے۔",
+    "riskFlagNotice": "سرکلز تک رسائی عارضی طور پر محدود ہے۔ براہ کرم <link>مدد حاصل کریں صفحہ</link> دیکھیں۔",
+    "couldNotLoadCircles": "ہم ابھی سرکلز لوڈ نہیں کر سکے۔ آپ کا کنکشن یا ہمارا سرور متاثر ہو سکتا ہے۔",
+    "noCirclesAvailable": "ابھی شامل ہونے کے لیے کوئی سرکل کھلا نہیں ہے۔ جلد دوبارہ چیک کریں۔",
+    "tryAgain": "دوبارہ کوشش کریں",
+    "allSessionsFull": "تمام سیشنز بھرے ہوئے ہیں",
+    "allCirclesFullNotice": "اس موضوع کے لیے تمام سرکلز فی الحال بھرے ہوئے ہیں۔ جب کوئی جگہ کھلے یا نیا سرکل بنے تو آگاہ کیے جانے کے لیے ویٹنگ لسٹ میں شامل ہوں۔",
+    "anotherCircle": "ایک اور سرکل",
+    "premiumGate": {
+      "title": "پیئر سرکلز ایک پریمیم فیچر ہیں",
+      "description": "ماڈریٹ شدہ، محفوظ گروپ سیشنز میں اپنے جیسے سفر پر موجود دوسروں سے جڑیں۔",
+      "features": [
+        "11 موضوع پر مبنی سپورٹ گروپس",
+        "ہفتہ وار لائیو سیشنز",
+        "پیشہ ور ماڈریشن",
+        "منظم ایجنڈے"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "سرکلز لوڈ نہیں ہو سکے",
+      "couldNotLoadDesc": "ریفریش کرنے کے لیے کھینچیں یا بعد میں دوبارہ کوشش کریں۔",
+      "errorTitle": "خرابی",
+      "somethingWentWrong": "کچھ غلط ہو گیا۔",
+      "onWaitlistTitle": "آپ ویٹنگ لسٹ پر ہیں",
+      "onWaitlistDesc": "جب جگہ کھلے گی یا ایک اور سیشن شیڈول ہوگا تو ہم آپ کو آگاہ کریں گے۔",
+      "alreadyInCircleTitle": "پہلے سے سرکل میں",
+      "alreadyInCircleDesc": "آپ {{circle}} کے رکن ہیں۔ دوسرے میں شامل ہونے کے لیے پہلے اسے چھوڑیں۔",
+      "oneCircleAtATime": "آپ ایک وقت میں صرف ایک سرکل میں فعال ہو سکتے ہیں۔ پہلے اپنا موجودہ سرکل چھوڑیں۔",
+      "alreadyMemberTitle": "پہلے سے رکن",
+      "alreadyMemberDesc": "آپ اس سرکل کے پہلے سے فعال رکن ہیں۔",
+      "joinedCircleTitle": "سرکل میں شامل ہو گئے",
+      "joinedCircleDesc": "سرکل میں خوش آمدید! آنے والے سیشنز کے لیے شیڈول دیکھیں۔",
+      "leftCircleTitle": "سرکل چھوڑ دیا",
+      "leftCircleDesc": "آپ سرکل چھوڑ چکے ہیں۔",
+      "welcomeToCircleTitle": "سرکل میں خوش آمدید!",
+      "welcomeToCircleDesc": "اب آپ ایک فعال رکن ہیں۔ آنے والے سیشنز کے لیے شیڈول دیکھیں۔",
+      "inviteDeclinedTitle": "دعوت مسترد",
+      "inviteDeclinedDesc": "آپ کو ویٹنگ لسٹ سے ہٹا دیا گیا ہے۔",
+      "reportSubmittedTitle": "رپورٹ جمع ہو گئی",
+      "reportSubmittedDesc": "ہماری کمیونٹی کو محفوظ رکھنے میں مدد کرنے کا شکریہ۔"
+    }
+  },
+  "days": {
+    "sunday": "اتوار",
+    "monday": "پیر",
+    "tuesday": "منگل",
+    "wednesday": "بدھ",
+    "thursday": "جمعرات",
+    "friday": "جمعہ",
+    "saturday": "ہفتہ"
+  },
+  "communityRulesCard": {
+    "title": "کمیونٹی کے اصول",
+    "rules": [
+      "خود کو نقصان پہنچانے کی ہدایات یا واضح تفصیلات نہیں۔",
+      "کوئی تشخیص یا طبی مشورہ نہیں۔",
+      "باعزت رہیں: کوئی ہراسانی، دھمکیاں، نفرت، یا جبر نہیں۔",
+      "کوئی درخواست، اسپام، یا پلیٹ فارم سے باہر بھرتی نہیں۔",
+      "سیشن ایجنڈے اور وقت کی حدود پر عمل کریں۔",
+      "رازداری کا احترام کریں۔ ذاتی تفصیلات شیئر نہ کریں۔"
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "سیشن ایجنڈا: {{title}}",
+    "objective": "مقصد",
+    "sessionSteps": "سیشن کے مراحل",
+    "guidedExercise": "گائیڈڈ مشق"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "ایک جگہ کھل گئی ہے!",
+    "spotAvailableFor": "{{circleTitle}} میں آپ کے لیے ایک جگہ دستیاب ہے۔",
+    "defaultCircleName": "ایک سرکل",
+    "acceptJoin": "قبول کریں اور شامل ہوں",
+    "decline": "مسترد کریں",
+    "expired": "ختم ہو گیا",
+    "remainingHoursMinutes": "{{hours}} گھنٹے {{minutes}} منٹ باقی",
+    "remainingMinutes": "{{minutes}} منٹ باقی"
+  },
+  "circleCard": {
+    "full": "بھرا ہوا",
+    "spotsLeft_one": "{{count}} جگہ باقی",
+    "spotsLeft_other": "{{count}} جگہیں باقی",
+    "moderatorLed": "ماڈریٹر کی قیادت میں",
+    "member": "رکن",
+    "joinMeeting": "میٹنگ میں شامل ہوں",
+    "leave": "چھوڑیں",
+    "reportDialogTitle": "ایک مسئلہ رپورٹ کریں",
+    "reportDialogDescription": "کسی بھی تشویش کی رپورٹ کرکے کمیونٹی کو محفوظ رکھنے میں ہماری مدد کریں۔",
+    "issueTypeLabel": "مسئلے کی قسم",
+    "selectIssueTypePlaceholder": "مسئلے کی قسم منتخب کریں",
+    "issueHarassment": "ہراسانی",
+    "issueInappropriateContent": "نامناسب مواد",
+    "issueCrisisBehavior": "بحرانی رویہ / خود کو نقصان پہنچانے کی زبان",
+    "issueMedicalAdvice": "غیر محفوظ یا غیر تصدیق شدہ طبی مشورہ",
+    "issueRuleViolation": "اصول یا حد کی خلاف ورزی",
+    "issueSpam": "اسپام",
+    "issueOther": "دیگر",
+    "additionalNotesLabel": "اضافی نوٹس (ایچھک)",
+    "additionalNotesPlaceholder": "کوئی اضافی سیاق و سباق فراہم کریں...",
+    "submitReport": "رپورٹ جمع کریں",
+    "onWaitlist": "ویٹنگ لسٹ پر",
+    "fullTryAnother": "بھرا ہوا۔ دوسرا سیشن آزمائیں",
+    "joinWaitlist": "ویٹنگ لسٹ میں شامل ہوں",
+    "join": "شامل ہوں"
+  },
+  "myCirclesSection": {
+    "heading": "میرا سرکل",
+    "activeMember": "فعال رکن",
+    "scheduleTBC": "شیڈول کا تعین ہونا باقی",
+    "dayPlural": "{{day}}",
+    "joinSession": "سیشن میں شامل ہوں",
+    "noLinkYet": "ابھی تک کوئی لنک نہیں",
+    "leave": "چھوڑیں"
+  }
+}

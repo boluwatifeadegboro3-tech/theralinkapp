@@ -1,0 +1,56 @@
+{
+  "title": "Saavutukset",
+  "subtitle": "Seuraa edistymistäsi ja ansaitse merkkejä",
+  "unlocked": "Avattu!",
+  "locked": "Lukittu",
+  "unlockedAt": "Avattu {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Saavutus avattu!",
+    "congratulations": "Onnittelut!",
+    "youEarned": "Olet ansainnut",
+    "badge": "-merkin",
+    "continue": "Jatka",
+    "awesome": "Mahtavaa!"
+  },
+  "categories": {
+    "checkins": "Tilannekatsaukset",
+    "tracks": "Polut",
+    "circles": "Piirit",
+    "skills": "Taidot",
+    "streaks": "Sarjat",
+    "special": "Erikoiset"
+  },
+  "badges": {
+    "first_checkin": "Ensimmäinen tilannekatsaus",
+    "checkin_streak_7": "Viikon sankari",
+    "checkin_streak_30": "Kuukauden mestari",
+    "morning_checkin": "Aamuvirkku",
+    "evening_checkin": "Yökyöpeli",
+    "first_track": "Polun aloittaja",
+    "track_complete": "Polun suorittaja",
+    "all_tracks": "Polkujen mestari",
+    "first_circle": "Piiriin liittyjä",
+    "skill_master": "Taitojen mestari",
+    "first_skill": "Ensimmäinen harjoitus"
+  },
+  "descriptions": {
+    "first_checkin": "Tee ensimmäinen päivittäinen tilannekatsauksesi",
+    "checkin_streak_7": "Tee tilannekatsaus 7 päivänä peräkkäin",
+    "checkin_streak_30": "Tee tilannekatsaus 30 päivänä peräkkäin",
+    "morning_checkin": "Tee tilannekatsaus ennen klo 9",
+    "evening_checkin": "Tee tilannekatsaus klo 20 jälkeen",
+    "first_track": "Aloita ensimmäinen ohjattu polkusi",
+    "track_complete": "Suorita ohjattu polku loppuun",
+    "all_tracks": "Suorita kaikki ohjatut polut loppuun",
+    "first_circle": "Liity ensimmäiseen vertaispiiriisi",
+    "skill_master": "Harjoittele 10 eri taitoa",
+    "first_skill": "Harjoittele ensimmäistä taitoasi"
+  },
+  "list": {
+    "loading": "Ladataan saavutuksia...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Yhtäkään saavutusta ei ole vielä avattu.",
+    "keepGoing": "Jatka samaan malliin ansaitaksesi ensimmäisen merkkisi!"
+  }
+}

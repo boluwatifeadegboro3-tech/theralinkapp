@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "گائیڈڈ ٹریکس",
+    "backToDashboard": "ڈیش بورڈ"
+  },
+  "libraryPage": {
+    "pageTitle": "لائبریری · Theralink",
+    "pageDescription": "مطالبہ پر مواد اور طویل پروگرام۔ کوئی کورس کا دباؤ نہیں۔ ابھی جو مدد کرے اس پر ٹیپ کریں۔",
+    "heading": "لائبریری",
+    "backAriaLabel": "پیچھے",
+    "description": "واپس آنے کی جگہ، نصاب نہیں۔ یہاں کچھ بھی مکمل کرنا ضروری نہیں۔ ابھی جو مدد کرے اس پر ٹیپ کریں۔",
+    "programsTitle": "پروگرامز",
+    "programsDescription": "اضطراب، کم مزاج، جذباتی ریگولیشن، اور مزید کے ذریعے طویل سلسلے۔ کسی بھی ترتیب میں پڑھیں۔ کھونے کے لیے کوئی سلسلہ نہیں۔",
+    "footer": "آج چھوڑنے کی آپ کو اجازت ہے۔",
+    "recentlyViewed": "حال ہی میں دیکھا گیا",
+    "allCategories": "سب",
+    "bookmarkAdd": "محفوظ کریں",
+    "bookmarkRemove": "محفوظ شدہ",
+    "categories": {
+      "anxiety": "اضطراب",
+      "thinking": "سوچنا",
+      "acceptance": "قبولیت",
+      "emotions": "جذبات",
+      "mood": "مزاج",
+      "burnout": "تھکن",
+      "sleep": "نیند",
+      "self-compassion": "خود رحمی",
+      "relationships": "تعلقات",
+      "self-esteem": "خود اعتمادی",
+      "boundaries": "حدود",
+      "grief": "غم",
+      "healthy-habits": "صحت مند عادات",
+      "trauma-informed": "صدمے سے باخبر مدد",
+      "loneliness": "تنہائی",
+      "life-transitions": "زندگی کی تبدیلیاں",
+      "work-and-money": "کام اور پیسہ",
+      "identity-and-meaning": "شناخت اور معنی",
+      "parenting": "والدینیت"
+    }
+  },
+  "list": {
+    "recommended": "آپ کے لیے تجویز کردہ",
+    "allTracks": "تمام ٹریکس",
+    "progress": "{{percent}}% مکمل",
+    "modules": "{{count}} ماڈیولز",
+    "estimatedTime": "{{minutes}} منٹ"
+  },
+  "module": {
+    "complete": "ماڈیول مکمل کریں",
+    "markComplete": "مکمل کے طور پر نشان زد کریں",
+    "next": "اگلا ماڈیول",
+    "previous": "پچھلا",
+    "practice": "ابھی مشق کریں",
+    "exercise": "مشق",
+    "content": "مواد",
+    "bookmark": "بک مارک",
+    "bookmarked": "بک مارک شدہ",
+    "silentMode": "خاموش موڈ",
+    "lowEnergy": "کم توانائی کا اختیار",
+    "minimumAction": "کم از کم قابلِ عمل کام"
+  },
+  "premium": {
+    "locked": "پریمیم مواد",
+    "upgrade": "رسائی کے لیے اپگریڈ کریں",
+    "unlockAll": "تمام ٹریکس اَن لاک کریں"
+  },
+  "completion": {
+    "congratulations": "مبارک ہو!",
+    "trackComplete": "آپ نے یہ ٹریک مکمل کر لیا ہے",
+    "nextSteps": "اگلا کیا؟",
+    "exploreMore": "مزید ٹریکس دیکھیں",
+    "returnToDashboard": "ڈیش بورڈ پر واپس جائیں"
+  },
+  "intro": {
+    "startTrack": "ٹریک شروع کریں",
+    "continueTrack": "ٹریک جاری رکھیں",
+    "about": "اس ٹریک کے بارے میں",
+    "whatYouWillLearn": "آپ کیا سیکھیں گے",
+    "duration": "دورانیہ",
+    "difficulty": "مشکل کی سطح"
+  },
+  "feedback": {
+    "howWasIt": "یہ ماڈیول کیسا تھا؟",
+    "helpful": "مفید",
+    "notHelpful": "غیر مفید",
+    "neutral": "غیر جانبدار",
+    "thankYou": "آپ کے فیڈبیک کا شکریہ!"
+  },
+  "pacing": {
+    "adaptive": "اڈاپٹیو رفتار",
+    "adjustedForYou": "آپ کی توانائی کی سطح کی بنیاد پر ایڈجسٹ کیا گیا",
+    "capacity": "موجودہ صلاحیت"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "آگے بڑھنے سے پہلے آئیں مستحکم ہوں۔",
+    "slowMessage": "ہم اسے آہستہ لے رہے ہیں۔ یہ ٹھیک ہے۔",
+    "lowDaysCount": "کم دن شمار ہوتے ہیں۔ آج کے لیے یہ کافی ہے۔"
+  },
+  "trackDetailView": {
+    "backToTracks": "ٹریکس پر واپس جائیں",
+    "importantSafetyNoteTitle": "اہم حفاظتی نوٹ",
+    "crisisNoteBody": "اگر آپ بحران میں ہیں یا خود کو نقصان پہنچانے کا سوچ رہے ہیں، تو براہ کرم فوری مدد کے لیے <1>ابھی مدد حاصل کریں</1> صفحہ استعمال کریں۔",
+    "importantNoteTitle": "اہم نوٹ",
+    "addictionNoteBody": "یہ ٹریک بحالی کے ساتھ خود مدد کی حمایت کرتا ہے، پیشہ ورانہ علاج کے متبادل کے طور پر نہیں۔ کچھ لتوں کو محفوظ انخلاء کے لیے طبی نگرانی کی ضرورت ہوتی ہے۔ اگر آپ کو خصوصی مدد درکار ہو، تو براہ کرم ایک قابل فراہم کنندہ سے مدد حاصل کریں یا <1>مدد حاصل کریں</1> صفحہ دیکھیں۔",
+    "timeAnchorSuffix": "{{anchor}} اینکر"
+  },
+  "names": {
+    "managing-anxiety": "اضطراب کا انتظام",
+    "overcoming-depression": "ڈپریشن پر قابو پانا",
+    "building-self-worth": "خود اعتمادی بنانا",
+    "healing-relationships": "تعلقات کی شفایابی",
+    "beating-burnout": "تھکن کو شکست دینا",
+    "stopping-overthinking": "زیادہ سوچنا روکنا"
+  },
+  "bookmarkButton": {
+    "removedToast": "پسندیدہ سے ہٹا دیا گیا",
+    "addedToast": "پسندیدہ میں شامل کیا گیا",
+    "errorTitle": "خرابی",
+    "errorDescription": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "saved": "محفوظ شدہ",
+    "ariaRemove": "پسندیدہ سے ہٹائیں",
+    "ariaAdd": "پسندیدہ میں شامل کریں"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "ایک آرام دہ پوزیشن تلاش کریں۔ اپنے کندھوں کو ڈھیلا ہونے دیں۔",
+      "t15": "اپنی سانس پر توجہ دینا شروع کریں۔ اسے بدلنے کی ضرورت نہیں۔",
+      "t30": "ہر سانس باہر نکالنے کے ساتھ، تھوڑا اور چھوڑ دیں۔",
+      "t45": "آپ بہت اچھا کر رہے ہیں۔ فقط یہاں رہیں۔",
+      "t60": "آدھا راستہ طے ہو گیا۔ دیکھیں اب آپ کا جسم کیسا محسوس کرتا ہے۔",
+      "t75": "کسی بھی خیال کو بادلوں کی طرح گزرنے دیں۔",
+      "t90": "اپنی توجہ اس لحظے کی طرف واپس لائیں۔",
+      "t105": "تقریباً ہو گیا۔ آپ اس کے ساتھ رہے۔"
+    },
+    "practiceComplete": "مشق مکمل",
+    "stayedPresent": "آپ {{minutes}} منٹ تک موجود رہے۔ اس کے لیے طاقت درکار ہے۔",
+    "breatheIn": "سانس اندر لیں...",
+    "hold": "روکیں...",
+    "breatheOut": "سانس باہر نکالیں...",
+    "noPressure": "کوئی دباؤ نہیں۔ کسی بھی وقت بند کریں۔"
+  },
+  "lessonCard": {
+    "audioIssueTitle": "آڈیو پلے بیک کا مسئلہ",
+    "srLessonNumber": "سبق {{number}}: ",
+    "ttsLessonIntro": "سبق {{number}}۔ {{title}}۔ {{content}}۔",
+    "ttsExercisePrefix": " مشق: {{name}}۔ ",
+    "ttsPurposePrefix": "مقصد: {{purpose}}۔ ",
+    "ariaLoadingAudio": "آڈیو لوڈ ہو رہی ہے",
+    "ariaPauseAudio": "آڈیو روکیں",
+    "ariaPlayAudio": "اس سبق کے لیے آڈیو چلائیں",
+    "exerciseLabel": "مشق",
+    "purposeLabel": "مقصد: {{purpose}}",
+    "instructionsLabel": "ہدایات"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "صبح",
+      "midday": "دوپہر",
+      "evening": "شام",
+      "anytime": "کسی بھی وقت"
+    },
+    "audioIssueTitle": "آڈیو پلے بیک کا مسئلہ",
+    "lessonFallbackTitle": "سبق {{number}}",
+    "lessonProgress": "سبق {{current}} از {{total}}",
+    "goToLesson": "سبق {{number}} پر جائیں",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "takeYourTime": "ہر سبق کے لیے اپنا وقت لیں۔",
+    "whyThisHappens": "یہ کیوں ہوتا ہے",
+    "whatToDo": "کیا کریں",
+    "suggestedTime": "تجویز کردہ وقت: {{time}}",
+    "estimatedDuration": "~5 منٹ",
+    "todaysAction": "آج کا عمل",
+    "lowEnergyPrefix": "اگر آج بھاری لگ رہا ہے، تو یہ پھر بھی شمار ہوتا ہے:",
+    "buildingPattern": "جب بھی آپ اس کی مشق کرتے ہیں، آپ ایک ایسا نمونہ بنا رہے ہیں جس پر آپ کا ذہن انحصار کر سکتا ہے۔",
+    "enoughForNow": "ابھی کے لیے یہ کافی ہے۔",
+    "pause": "روکیں",
+    "listen": "سنیں",
+    "ttsWhyThisHappens": "یہ کیوں ہوتا ہے۔",
+    "ttsWhatToDo": "کیا کریں۔",
+    "ttsLowEnergyPrefix": "اگر آج بھاری لگ رہا ہے، تو یہ پھر بھی شمار ہوتا ہے: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "کیا آج اس نے مدد کی؟",
+    "subtitle": "آپ کا سچا جواب ہمیں آپ کی بہتر مدد کرنے میں مدد دیتا ہے۔",
+    "yes": "ہاں",
+    "somewhat": "کچھ حد تک",
+    "no": "نہیں",
+    "skip": "ابھی کے لیے نظرانداز کریں"
+  },
+  "moduleView": {
+    "backToTrack": "{{trackName}} پر واپس جائیں",
+    "trackLessonProgress": "{{trackName}} · سبق {{current}} از {{total}}",
+    "practiceWithGuidance": "رہنمائی کے ساتھ مشق کریں (2 منٹ)",
+    "completed": "مکمل",
+    "markAsComplete": "مکمل کے طور پر نشان زد کریں"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "یہ ٹریک کس چیز میں مدد کرتا ہے",
+      "midpoint": "آدھا راستہ طے ہو گیا۔ یاد رکھیں آپ نے کیوں شروع کیا",
+      "completion": "آپ نے یہ کر لیا۔ یہاں ہے جس کے لیے آپ نے کام کیا"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "جب یہ پہلے مشکل تھا، اس نے مدد کی"
+  },
+  "timeAnchorBadge": {
+    "morning": "صبح کا اینکر",
+    "midday": "دوپہر کا ریسیٹ",
+    "evening": "شام کا سکون",
+    "anytime": "کسی بھی وقت"
+  },
+  "trackCompletionScreen": {
+    "title": "آپ نے یہ ٹریک مکمل کر لیا",
+    "showingUpCounts": "حاضر ہونا شمار ہوتا ہے۔ آپ نے کام کیا۔",
+    "whatNext": "اگلا کیا؟",
+    "repeatLater": "یہ ٹریک بعد میں دہرائیں",
+    "repeatLaterDesc": "جب آپ کو ضرورت ہو واپس آئیں",
+    "startNext": "شروع کریں: {{trackName}}",
+    "recommendedNextStep": "تجویز کردہ اگلا قدم",
+    "joinCircle": "{{circleName}} میں شامل ہوں",
+    "circleLabel": "سرکل {{label}}",
+    "circleTime": "{{day}} کو {{time}} پر",
+    "spotsAvailable_one": "{{count}} جگہ دستیاب",
+    "spotsAvailable_other": "{{count}} جگہیں دستیاب",
+    "joinWaitlist": "ویٹنگ لسٹ میں شامل ہوں",
+    "joinRelatedCircle": "ایک متعلقہ پیئر سرکل میں شامل ہوں",
+    "connectWithOthers": "دوسروں سے جڑیں (ایچھک)",
+    "returnToDashboard": "ڈیش بورڈ پر واپس جائیں",
+    "days": {
+      "sunday": "اتوار",
+      "monday": "پیر",
+      "tuesday": "منگل",
+      "wednesday": "بدھ",
+      "thursday": "جمعرات",
+      "friday": "جمعہ",
+      "saturday": "ہفتہ"
+    }
+  },
+  "trackFinder": {
+    "heading": "ہمیں بتائیں آپ ابھی کیا گزر رہے ہیں",
+    "placeholder": "مثال کے طور پر: میں کام کے خوف سے جاگتا رہتا ہوں",
+    "emptyText": "ان الفاظ سے ابھی تک کچھ میل نہیں کرتا۔ احساس کا نام لینے کی کوشش کریں، جیسے پریشان، غمزدہ یا تھکن۔",
+    "openLabel": "یہ ٹریک کھولیں"
+  },
+  "trackIntro": {
+    "helpsWith": "یہ ٹریک کس چیز میں مدد کرتا ہے",
+    "forLabel": "کے لیے:",
+    "disclaimer": "یہ خود مدد کا مواد ہے، تھراپی یا طبی نگہداشت نہیں۔ یہ حالات کی تشخیص یا علاج نہیں کرتا۔ اگر آپ کو پیشہ ورانہ مدد درکار ہو، تو براہ کرم ایک قابل فراہم کنندہ سے مدد حاصل کریں۔",
+    "defaultOutcome": "یہ ٹریک آپ کو سمجھنے میں مدد دیتا ہے کہ کیا ہو رہا ہے اور روزمرہ زندگی میں بہتر طریقے سے مقابلہ کرنے کے لیے چھوٹے قدم اٹھانے میں مدد دیتا ہے۔",
+    "whoItsFor": {
+      "anxiety": "کوئی بھی جو بار بار فکر یا پریشان خیالات کا تجربہ کرتا ہے",
+      "depression": "کوئی بھی جو کم مزاج یا منقطع محسوس کر رہا ہے",
+      "stress": "کوئی بھی جو مغلوب یا پھیلا ہوا محسوس کر رہا ہے",
+      "transition": "کوئی بھی جو بڑی زندگی کی تبدیلیوں یا غیر یقینی صورتحال سے گزر رہا ہے",
+      "relationships": "کوئی بھی جو دوسروں کے ساتھ صحت مند تعلقات پر کام کر رہا ہے",
+      "grief": "کوئی بھی جو نقصان یا اہم خاتمے پر عمل کر رہا ہے",
+      "selfWorth": "کوئی بھی جو خود کے ساتھ اپنے تعلق پر کام کر رہا ہے",
+      "sleep": "کوئی بھی جو آرام یا نیند کے نمونوں سے جھجک رہا ہے",
+      "addiction": "کوئی بھی جو نشہ آور یا جبری نمونوں پر دوبارہ قابو پانے کے لیے کام کر رہا ہے",
+      "default": "کوئی بھی جو نرم، عملی مدد تلاش کر رہا ہے"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{total}} میں سے {{completed}} ماڈیولز"
+  },
+  "trackToolsSection": {
+    "title": "ٹریک ٹولز",
+    "availableCount": "({{count}} دستیاب)",
+    "backToTools": "← ٹولز پر واپس جائیں",
+    "intro": "اس ٹریک کے ذریعے آپ کے سفر کی حمایت کے لیے خصوصی ٹولز۔",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "ایکسپوزر لیڈر",
+          "description": "ٹریک شدہ پیشرفت کے ساتھ آہستہ آہستہ خوف کا قدم بہ قدم سامنا کریں"
+        },
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "CBT کا استعمال کرتے ہوئے پریشان خیالات کا جائزہ لیں اور دوبارہ تشکیل دیں"
+        },
+        "worryTime": {
+          "name": "فکر کے وقت کا شیڈیولر",
+          "description": "فکر کو ایک مقررہ وقفے تک محدود کریں تاکہ یہ آپ کے دن پر غالب نہ آئے"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "تھکن کی تشخیص",
+          "description": "3 کلینیکل جہتوں میں اپنی تھکن کی پیمائش کریں"
+        },
+        "energyAudit": {
+          "name": "توانائی کا آڈٹ",
+          "description": "نقشہ بنائیں کہ ہر دن آپ کی توانائی کیا خرچ کرتا ہے اور کیا بحال کرتا ہے"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "رویہ جاتی فعال سازی لاگ",
+          "description": "خوشی اور مہارت لانے والی سرگرمیاں شیڈول کریں"
+        },
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "ثبوت کے ساتھ منفی خودکار خیالات کو چیلنج کریں"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "فکر کا درخت",
+          "description": "فیصلہ کریں کہ کوئی فکر قابلِ عمل ہے یا اسے چھوڑنا ہے"
+        },
+        "ruminationTimer": {
+          "name": "رومینیشن ٹائمر",
+          "description": "رومینیشن کو 10 منٹ کے وقفے تک محدود کریں، پھر دھیان موڑ دیں"
+        },
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "اپنے خیالات کے لیے ثبوت کا جائزہ لے کر لوپ توڑیں"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "تناؤ سے پیدا ہونے والے تباہ کن یا غیر مفید خیالات کو دوبارہ تشکیل دیں"
+        },
+        "worryTime": {
+          "name": "فکر کے وقت کا شیڈیولر",
+          "description": "تناؤ کی سوچ کو ایک مقررہ وقفے تک محدود کریں"
+        },
+        "energyAudit": {
+          "name": "توانائی کا آڈٹ",
+          "description": "پہچانیں کہ آپ کی توانائی کیا خرچ کر رہا ہے اور توازن بحال کریں"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "رابطے کے ٹیمپلیٹس",
+          "description": "مشکل گفتگو کے لیے تیار شدہ اسکرپٹس"
+        },
+        "boundaryBuilder": {
+          "name": "باؤنڈری بلڈر",
+          "description": "اپنی ذاتی حدود کی وضاحت، مشق، اور ٹریک کریں"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "اندرونی نکتہ چین ترجمہ کار",
+          "description": "سخت خود تنقید کو خود رحمی کی زبان میں ترجمہ کریں"
+        },
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "ان عقائد کو چیلنج کریں جو آپ کا اندرونی نکتہ چین آپ کے خلاف استعمال کرتا ہے"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP مہارت",
+          "description": "DBT جسمانی تکنیک۔ مغلوب کرنے والے جذبات کو تیزی سے کم کریں"
+        },
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "ان خیالات کا جائزہ لیں جو جذباتی بے ضابطگی کو بڑھاتے ہیں"
+        },
+        "ruminationTimer": {
+          "name": "رومینیشن ٹائمر",
+          "description": "گھومتے جذباتی خیالات کو وقت کے مقررہ وقفے تک محدود کریں"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "سماجی اعتماد ٹریکر",
+          "description": "اعتماد بنانے کے لیے چھوٹے سماجی سامنے کے چیلنجز مقرر کریں اور ٹریک کریں"
+        },
+        "innerCriticTranslator": {
+          "name": "اندرونی نکتہ چین ترجمہ کار",
+          "description": "اس خود تنقیدی آواز کو حل کریں جو سماجی صورتحال کو مزید مشکل بناتی ہے"
+        },
+        "communicationTemplates": {
+          "name": "رابطے کے ٹیمپلیٹس",
+          "description": "گفتگو شروع کرنے اور جاری رکھنے کے لیے اسکرپٹس"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "فوکس بلاک شیڈیولر",
+          "description": "گہرے کام کی حفاظت کے لیے ڈسٹریکشن لاگ کے ساتھ پوموڈورو طرز کے بلاکس"
+        },
+        "ruminationTimer": {
+          "name": "رومینیشن ٹائمر",
+          "description": "ذہنی لوپس کو آپ کی توجہ خراب کرنے سے روکیں"
+        },
+        "worryTime": {
+          "name": "فکر کے وقت کا شیڈیولر",
+          "description": "مداخلت کرنے والی فکروں کو روکیں تاکہ وہ فوکس میں خلل نہ ڈالیں"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "تبدیلی کی تیاری کا ورک شیٹ",
+          "description": "اپنی تبدیلی کے مرحلے اور آگے بڑھنے کے لیے درکار چیزیں پہچانیں"
+        },
+        "worryTree": {
+          "name": "فکر کا درخت",
+          "description": "قابلِ عمل غیر یقینی صورتحال کو اپنے قابو سے باہر کی چیزوں سے الگ کریں"
+        },
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "تبدیلی کے معنی کے بارے میں تباہ کن سوچ کو چیلنج کریں"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "اَرج سرفنگ ٹائمر",
+          "description": "خواہشات پر عمل کیے بغیر انہیں برداشت کرنے کے لیے 15 منٹ کی گائیڈڈ تکنیک"
+        },
+        "behavioralActivation": {
+          "name": "رویہ جاتی فعال سازی لاگ",
+          "description": "خواہش سے چلنے والے رویے کو مثبت سرگرمیوں سے بدلیں"
+        },
+        "thoughtChallenger": {
+          "name": "تھاٹ چیلنجر",
+          "description": "وہ جواز پیش کرنے والے خیالات کو چیلنج کریں جو لپس سے پہلے آتے ہیں"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "ماہرین کے ڈیزائن کردہ ماڈیولز کے ساتھ منظم خود مدد پروگرامز۔",
+    "riskFlagNotice": "ٹریکس تک رسائی عارضی طور پر محدود ہے۔ براہ کرم Get Help صفحہ دیکھیں۔",
+    "saveProgressError": "آپ کی پیشرفت محفوظ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔",
+    "saveFeedbackError": "آپ کا فیڈبیک محفوظ نہیں ہو سکا، لیکن آپ کی پیشرفت پھر بھی ریکارڈ ہو گئی ہے۔",
+    "premiumGate": {
+      "title": "گائیڈڈ ٹریکس ایک پریمیم فیچر ہیں",
+      "description": "آپ کو دیرپا مہارتیں بنانے میں مدد دینے کے لیے منظم ماڈیولز کے ساتھ تمام گائیڈڈ خود مدد ٹریکس اَن لاک کریں۔",
+      "features": [
+        "6+ منظم لرننگ ٹریکس",
+        "ماہرین کے ڈیزائن کردہ ماڈیولز",
+        "پیشرفت ٹریکنگ اور سنگِ میل",
+        "ذاتی نوعیت کی رفتار"
+      ]
+    }
+  }
+}

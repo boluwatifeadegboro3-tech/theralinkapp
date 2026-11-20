@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Jerin masu ba da shawarwarin kwantar da hankali a duniya",
+    "subtitle": "Rijistoci da kundayen adireshi na jama'a da aka amince da su, bisa yankuna.",
+    "footer": "Idan ka samu mai ba da shawarwarin kwantar da hankali ta hanyar wani daga cikin waɗannan kundayen adireshi, za ka iya gayyatar shi zuwa Theralink domin ya iya taimaka maka tsakanin zaman nan ma.",
+    "regions": {
+      "uk": {
+        "label": "Birtaniya",
+        "bacp": "Babbar ƴar ƙungiyar ƙwararru na masu shawarwari da masu kwantar da hankali a Birtaniya.",
+        "ukcp": "Nemo mai kwantar da hankali ko mai shawarwarin kwantar da hankali wanda aka yi wa rijista.",
+        "babcp": "Ƴar ƙungiyar ƙwararru don masu ba da CBT a Birtaniya.",
+        "hcpc": "Hukumar kula da doka don masana ilimin hankali na asibiti da na shawarwari."
+      },
+      "us": {
+        "label": "Amurka",
+        "psychologyToday": "Kundin adireshi mafi yawan amfani a Amurka. Za ka iya tace ta inshora, ƙwarewa, da asali.",
+        "apaLocator": "Nemo masanin ilimin hankali mai lasisi kusa da kai a Amurka.",
+        "goodTherapy": "Masu ba da shawarwarin kwantar da hankali a Amurka waɗanda aka bincika, masu kula da ɗabi'a da haɗin kai.",
+        "inclusiveTherapists": "Kulawa mai la'akari da al'ada, mai mayar da hankali kan adalci na zamantakewa."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Nemo Mai Shawarwari Takamaimen Kanada (CCC) kusa da kai.",
+        "crpo": "Rijistar jama'a ta masu shawarwarin kwantar da hankali waɗanda aka tsara a Ontario."
+      },
+      "au": {
+        "label": "Ostareliya & New Zealand",
+        "aps": "Nemo masanin ilimin hankali wanda aka yi wa rijista a ko'ina a Ostareliya.",
+        "pacfa": "Masu shawarwari da masu kwantar da hankali waɗanda aka yi wa rijista a Ostareliya.",
+        "nzac": "Nemo mai shawarwari wanda aka yi wa rijista a Aotearoa New Zealand."
+      },
+      "ie": {
+        "label": "Ireland",
+        "iacp": "Babbar ƴar ƙungiyar ƙwararru na masu shawarwari da masu kwantar da hankali a Ireland.",
+        "psi": "Nemo masanin ilimin hankali mai takardar shaida wanda aka yi wa rijista da PSI."
+      },
+      "eu": {
+        "label": "Turai",
+        "efpa": "Ƴan ƙungiyoyin ilimin hankali na ƙasa a fadin Turai.",
+        "bptk": "Ɗakin tarayya na Jamus na masu kwantar da hankali. Masu aikin da aka yi wa rijista.",
+        "ffpp": "Kundin adireshin ƴar ƙungiyar Faransa na masana ilimin hankali waɗanda aka yi wa rijista.",
+        "itsComplicated": "Masu ba da shawarwarin kwantar da hankali na Turai waɗanda aka bincika, suna ba da zaman kan layi a harsuna da yawa."
+      },
+      "global": {
+        "label": "Duniya baki ɗaya & kan layi",
+        "therapyRoute": "Bincika masu ba da shawarwarin kwantar da hankali a fiye da ƙasashe 150. Da kansu da kan layi.",
+        "inclusiveTherapistsGlobal": "Kulawa mai la'akari da al'ada akwai a yankuna da yawa.",
+        "psychologyTodayWorldwide": "Zaɓin yankuna na Birtaniya, Amurka, Kanada, Ostareliya, Ireland, da sauransu.",
+        "findAHelpline": "Layukan tallafi na kyauta da na sirri a fiye da ƙasashe 130."
+      }
+    }
+  }
+}

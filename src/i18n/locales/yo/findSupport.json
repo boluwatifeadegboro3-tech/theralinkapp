@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Àwọn àkójọ onímọ̀-ìtọ́jú lágbàáyé",
+    "subtitle": "Àwọn àkójọ àti ìforúkọsílẹ̀ gbogbogbò tí a gbẹ́kẹ̀lé, ní agbègbè kọ̀ọ̀kan.",
+    "footer": "Tí o bá rí onímọ̀-ìtọ́jú nípasẹ̀ ọ̀kan nínú àwọn àkójọ wọ̀nyí, o lè pè é sí Theralink kí ó lè máa ràn ọ́ lọ́wọ́ láàrin àwọn ìpàdé pẹ̀lú níbí náà.",
+    "regions": {
+      "uk": {
+        "label": "United Kingdom",
+        "bacp": "Ẹgbẹ́ aláṣẹ tí ó tóbi jùlọ ní UK fún àwọn adánilẹ́kọ̀ọ́ àti onímọ̀-ìtọ́jú ọpọlọ.",
+        "ukcp": "Wá onímọ̀-ìtọ́jú ọpọlọ tàbí adánilẹ́kọ̀ọ́ onímọ̀-ìtọ́jú tí a forúkọsílẹ̀.",
+        "babcp": "Ẹgbẹ́ aláṣẹ fún àwọn onímọ̀-ìtọ́jú CBT ní UK.",
+        "hcpc": "Olùṣàkóso àṣẹ fún àwọn onímọ̀ọ́gbọ́n-orí ìṣègùn àti onímọ̀ọ́gbọ́n-orí adánilẹ́kọ̀ọ́."
+      },
+      "us": {
+        "label": "United States",
+        "psychologyToday": "Àkójọ tí a máa ń lò jùlọ ní US. Ṣàyẹ̀wò nípa ìdánimọ̀ ìṣúná, ọ̀gá-iṣẹ́, àti ìdánimọ̀.",
+        "apaLocator": "Wá onímọ̀ọ́gbọ́n-orí tí a fúnni láṣẹ ní tòsí rẹ ní US.",
+        "goodTherapy": "Àwọn onímọ̀-ìtọ́jú US tí a ti yẹ̀wò, tí wọ́n sì ti fi ara wọn fún ìtọ́jú tó dá lórí ìbáṣepọ̀ àti ìwà rere.",
+        "inclusiveTherapists": "Ìtọ́jú tí ó bá àṣà mu, tí ó sì fọkàn balẹ̀ nípa ìdájọ́ òdodo láwùjọ."
+      },
+      "ca": {
+        "label": "Canada",
+        "ccpa": "Wá Olùdánilẹ́kọ̀ọ́ Kánádà tí a fọwọ́ sí (CCC) ní tòsí rẹ.",
+        "crpo": "Àkójọ gbogbogbò ti àwọn onímọ̀-ìtọ́jú ọpọlọ tí a ṣàkóso ní Ontario."
+      },
+      "au": {
+        "label": "Australia & New Zealand",
+        "aps": "Wá onímọ̀ọ́gbọ́n-orí tí a forúkọsílẹ̀ ní ibi gbogbo ní Australia.",
+        "pacfa": "Àwọn adánilẹ́kọ̀ọ́ àti onímọ̀-ìtọ́jú ọpọlọ tí a forúkọsílẹ̀ ní Australia.",
+        "nzac": "Wá adánilẹ́kọ̀ọ́ tí a forúkọsílẹ̀ ní Aotearoa New Zealand."
+      },
+      "ie": {
+        "label": "Ireland",
+        "iacp": "Ẹgbẹ́ aláṣẹ tí ó tóbi jùlọ ní Ireland fún àwọn adánilẹ́kọ̀ọ́ àti onímọ̀-ìtọ́jú ọpọlọ.",
+        "psi": "Wá onímọ̀ọ́gbọ́n-orí tí a fúnni ní ẹ̀rí tí a forúkọsílẹ̀ pẹ̀lú PSI."
+      },
+      "eu": {
+        "label": "Europe",
+        "efpa": "Àwọn ẹgbẹ́ ìmọ̀ọ́gbọ́n-orí orílẹ̀-èdè jákèjádò Europe.",
+        "bptk": "Ìgbìmọ̀ ìjọba àpapọ̀ ti àwọn onímọ̀-ìtọ́jú ọpọlọ ní Germany. Àwọn oníṣẹ́ tí a forúkọsílẹ̀.",
+        "ffpp": "Àkójọ àjọ ìparapọ̀ France ti àwọn onímọ̀ọ́gbọ́n-orí tí a forúkọsílẹ̀.",
+        "itsComplicated": "Àwọn onímọ̀-ìtọ́jú Europe tí a ti yẹ̀wò, tí wọ́n ń fúnni ní ìpàdé lórí ẹ̀rọ ní ọ̀pọ̀lọpọ̀ èdè."
+      },
+      "global": {
+        "label": "Worldwide & online",
+        "therapyRoute": "Wá àwọn onímọ̀-ìtọ́jú ní orílẹ̀-èdè tí ó ju 150 lọ. lójú ẹsẹ̀ àti lórí ẹ̀rọ.",
+        "inclusiveTherapistsGlobal": "Ìtọ́jú tí ó bá àṣà mu wà ní onírúurú agbègbè.",
+        "psychologyTodayWorldwide": "Àwọn yàn-àgbègbè fún UK, US, Canada, Australia, Ireland, àti síwájú sí.",
+        "findAHelpline": "Ìrànlọ́wọ́ tẹlifóònù ọ̀fẹ́, tí a kò sọ orúkọ rẹ̀, ní orílẹ̀-èdè tó ju 130 lọ."
+      }
+    }
+  }
+}

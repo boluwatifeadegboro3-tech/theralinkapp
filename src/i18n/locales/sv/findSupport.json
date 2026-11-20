@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Terapeutkataloger i världen",
+    "subtitle": "Pålitliga offentliga register och kataloger, per region.",
+    "footer": "Om du hittar en terapeut via någon av dessa kataloger kan du bjuda in dem till Theralink så att de kan stödja dig mellan sessionerna här också.",
+    "regions": {
+      "uk": {
+        "label": "Storbritannien",
+        "bacp": "Storbritanniens största branschorganisation för rådgivare och psykoterapeuter.",
+        "ukcp": "Hitta en registrerad psykoterapeut eller psykoterapeutisk rådgivare.",
+        "babcp": "Branschorganisationen för KBT-terapeuter i Storbritannien.",
+        "hcpc": "Lagstadgad tillsynsmyndighet för kliniska psykologer och rådgivningspsykologer."
+      },
+      "us": {
+        "label": "USA",
+        "psychologyToday": "Den mest använda katalogen i USA. Filtrera efter försäkring, specialitet och identitet.",
+        "apaLocator": "Hitta en legitimerad psykolog nära dig i USA.",
+        "goodTherapy": "Granskade amerikanska terapeuter engagerade i etisk, samarbetsinriktad vård.",
+        "inclusiveTherapists": "Kulturellt lyhörd, social rättvisa-orienterad vård."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Hitta en kanadensiskt certifierad rådgivare (CCC) nära dig.",
+        "crpo": "Offentligt register över reglerade psykoterapeuter i Ontario."
+      },
+      "au": {
+        "label": "Australien och Nya Zeeland",
+        "aps": "Hitta en registrerad psykolog var som helst i Australien.",
+        "pacfa": "Registrerade rådgivare och psykoterapeuter i Australien.",
+        "nzac": "Hitta en registrerad rådgivare i Aotearoa Nya Zeeland."
+      },
+      "ie": {
+        "label": "Irland",
+        "iacp": "Irlands största branschorganisation för rådgivare och psykoterapeuter.",
+        "psi": "Hitta en legitimerad psykolog registrerad hos PSI."
+      },
+      "eu": {
+        "label": "Europa",
+        "efpa": "Nationella psykologföreningar i hela Europa.",
+        "bptk": "Tysk federal kammare för psykoterapeuter. Registrerade yrkesutövare.",
+        "ffpp": "Fransk federationskatalog över registrerade psykologer.",
+        "itsComplicated": "Granskade europeiska terapeuter som erbjuder onlinesessioner på många språk."
+      },
+      "global": {
+        "label": "Hela världen och online",
+        "therapyRoute": "Sök terapeuter i över 150 länder, på plats och online.",
+        "inclusiveTherapistsGlobal": "Kulturellt lyhörd vård tillgänglig i flera regioner.",
+        "psychologyTodayWorldwide": "Regionväljare för Storbritannien, USA, Kanada, Australien, Irland och fler.",
+        "findAHelpline": "Gratis, konfidentiella stödlinjer i över 130 länder."
+      }
+    }
+  }
+}

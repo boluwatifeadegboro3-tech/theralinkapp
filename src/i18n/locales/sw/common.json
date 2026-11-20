@@ -1,0 +1,833 @@
+{
+  "nav": {
+    "home": "Nyumbani",
+    "dashboard": "Dashibodi",
+    "tracks": "Njia",
+    "circles": "Vikundi",
+    "skills": "Ujuzi",
+    "getHelp": "Pata Msaada",
+    "thera": "Thera AI",
+    "profile": "Wasifu",
+    "logout": "Toka",
+    "login": "Ingia",
+    "signup": "Jisajili",
+    "findTherapist": "Pata Mtaalamu wa Tiba",
+    "therapistPortal": "Mlango wa Mtaalamu",
+    "moderation": "Usimamizi",
+    "admin": "Msimamizi Mkuu",
+    "enterprise": "Biashara",
+    "checkIn": "Kujisajili",
+    "clients": "Wateja",
+    "org": "Shirika",
+    "moderate": "Simamia",
+    "back": "Rudi",
+    "crisis": "Dharura",
+    "resources": "Rasilimali",
+    "console": "Dashibodi",
+    "applyTherapist": "Omba Kuwa Mtaalamu wa Tiba",
+    "growth": "Maendeleo Yangu",
+    "reflections": "Tafakari",
+    "progress": "Maendeleo",
+    "history": "Historia",
+    "getHelpNow": "Pata msaada sasa"
+  },
+  "myTherapist": {
+    "toggleDetailsAriaLabel": "Badilisha maelezo ya mtaalamu",
+    "title": "Mtaalamu Wangu",
+    "connected": "Umeunganika",
+    "invitePending": "Mwaliko Unasubiri",
+    "connectionRequest": "Ombi la Muunganiko wa Mtaalamu",
+    "wantsToConnect": "{{name}} anataka kuunganika nawe",
+    "aTherapist": "Mtaalamu wa tiba",
+    "accept": "Kubali",
+    "decline": "Kataa",
+    "acceptInvite": "Kubali Mwaliko",
+    "connectionAccepted": "Muunganiko wa mtaalamu umekubaliwa!",
+    "inviteDeclined": "Mwaliko umekataliwa",
+    "acceptFailedDescription": "Imeshindwa kukubali mwaliko.",
+    "declineFailedDescription": "Imeshindwa kukataa mwaliko.",
+    "inviteReceived": "Mwaliko wa mtaalamu umepokelewa",
+    "inviteDesc": "{{name}} amekukaribisha kuunganika. Kubali kuanzisha safari yako ya tiba.",
+    "viewDashboard": "Tazama Dashibodi ya Mtaalamu",
+    "messageBtn": "Tuma Ujumbe kwa Mtaalamu",
+    "exercises": "Mazoezi Yangu",
+    "sessions": "Vipindi",
+    "noExercises": "Hakuna mazoezi yaliyopangiwa bado",
+    "noSessions": "Hakuna vipindi vya video vilivyopangwa",
+    "backToDashboard": "Rudi kwa Dashibodi",
+    "noConnection": "Hakuna Mtaalamu Aliyeunganika",
+    "noConnectionDesc": "Hauna muunganiko hai wa mtaalamu. Kubali mwaliko kutoka dashibodi yako.",
+    "defaultName": "Mtaalamu Wako",
+    "connectedSince": "Umeunganika tangu {{date}}",
+    "dueDate": "Inatakiwa {{date}}",
+    "statusCompleted": "Imekamilika",
+    "statusInProgress": "Inaendelea",
+    "statusPending": "Inasubiri",
+    "invitationPending": "Mwaliko unasubiri",
+    "invitationPendingDesc": "Ombi lako la kuunganika na {{name}} linasubiri wao kukubali. Utaweza kutuma ujumbe na kupanga vipindi hapa watakapokubali.",
+    "myTherapists": "Watibabu wangu",
+    "disconnect": "Katisha Muunganiko",
+    "disconnecting": "Inakatisha…",
+    "disconnectConfirmTitle": "Katisha muunganiko na {{name}}?",
+    "disconnectConfirmDesc": "Hautashiriki tena kujisajili, kazi, au ujumbe na mtaalamu huyu. Unaweza kuunganika tena baadaye kwa mwaliko. Hii haifuti akaunti au data yako.",
+    "keepConnection": "Dumisha muunganiko",
+    "couldNotDisconnect": "Imeshindwa kukatisha muunganiko",
+    "disconnected": "Umekatisha muunganiko",
+    "disconnectedDesc": "Haujaunganika tena na mtaalamu huyu.",
+    "yourPendingRequests": "Maombi yako yanayosubiri",
+    "awaitingTherapist": "Yanasubiri mtaalamu",
+    "cancelling": "Inaghairi…",
+    "requestCancelled": "Ombi limeghairiwa",
+    "couldNotCancelRequest": "Imeshindwa kughairi ombi.",
+    "availability": "Upatikanaji",
+    "start": "Anza",
+    "markComplete": "Weka Alama Imekamilika",
+    "useAvailabilityTab": "Tumia kichupo cha Upatikanaji kuomba kipindi.",
+    "selectSlotDesc": "Chagua nafasi inayopatikana hapa chini kuomba kipindi na {{name}}.",
+    "noAvailability": "Hakuna upatikanaji uliowekwa bado. Mwombe mtaalamu wako kusasisha ratiba yake.",
+    "request": "Omba",
+    "requestSession": "Omba Kipindi",
+    "proposedTime": "Muda uliopendekezwa:",
+    "addNotePlaceholder": "Ongeza maelezo kwa mtaalamu wako (si lazima)…",
+    "sendRequest": "Tuma Ombi",
+    "completeAssignment": "Kamilisha Kazi",
+    "completionNotePlaceholder": "Shiriki tafakari au maelezo yoyote (si lazima)…",
+    "requestConfirmSoon": "Mtaalamu wako atathibitisha hivi karibuni.",
+    "assignmentCompleted": "Kazi imekamilika!",
+    "couldNotCompleteAssignment": "Imeshindwa kukamilisha kazi.",
+    "couldNotSubmitRequest": "Imeshindwa kuwasilisha ombi.",
+    "genericError": "Hitilafu",
+    "messageTherapist": "Tuma ujumbe kwa mtaalamu wako",
+    "requestReschedule": "Omba kupanga upya",
+    "reschedulingSession": "Inapanga upya kipindi chako cha {{date}}. Chagua muda mpya hapa chini.",
+    "cancelReschedule": "Ghairi",
+    "loadErrorDescription": "Kuna hitilafu imetokea kupakia muunganiko wako wa mtaalamu. Tafadhali jaribu tena."
+  },
+  "actions": {
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "continue": "Endelea",
+    "back": "Rudi",
+    "next": "Inayofuata",
+    "submit": "Wasilisha",
+    "close": "Funga",
+    "edit": "Hariri",
+    "delete": "Futa",
+    "loading": "Inapakia...",
+    "tryAgain": "Jaribu Tena"
+  },
+  "errors": {
+    "generic": "Kuna hitilafu imetokea",
+    "networkError": "Hitilafu ya mtandao. Tafadhali kagua muunganisho wako.",
+    "unauthorized": "Hauna ruhusa ya kufanya kitendo hiki.",
+    "completionNotSaved": "Hilo halikuhifadhiwa kwenye historia yako ya ustawi. Maendeleo yako kwenye hatua hii bado yamerekodiwa.",
+    "feedbackNotSaved": "Maoni hayo hayakuhifadhiwa. Tafadhali jaribu tena."
+  },
+  "time": {
+    "today": "Leo",
+    "yesterday": "Jana",
+    "daysAgo": "siku {{count}} zilizopita",
+    "weeksAgo": "wiki {{count}} zilizopita",
+    "monthsAgo": "miezi {{count}} iliyopita"
+  },
+  "disclaimer": {
+    "title": "Taarifa Muhimu",
+    "text": "Theralink si mbadala wa matibabu ya kitaalamu ya afya ya akili. Ikiwa unakabiliwa na dharura, tafadhali tafuta msaada wa haraka."
+  },
+  "footer": {
+    "brandTagline": "Msaada kati ya vipindi",
+    "colClients": "Kwa Wateja",
+    "colTherapists": "Kwa Watibabu",
+    "colLegal": "Kisheria",
+    "linkHowItWorks": "Jinsi inavyofanya kazi",
+    "linkFaq": "Maswali",
+    "linkGetStarted": "Anza",
+    "linkTherapistPage": "Kuwa mtaalamu wa tiba",
+    "linkTherapistHowItWorks": "Jinsi inavyofanya kazi",
+    "linkTherapistPricing": "Bei",
+    "linkEarlyAccess": "Ufikiaji wa mapema",
+    "linkTrustCentre": "Kituo cha Uaminifu",
+    "linkOfficialTheralink": "Theralink Rasmi",
+    "linkSecurityPrivacy": "Usalama na Faragha",
+    "linkClinicalEvidence": "Ushahidi wa Kliniki",
+    "linkAiTransparency": "Uwazi wa AI",
+    "linkPrivacyPolicy": "Sera ya Faragha",
+    "linkTerms": "Vigezo vya Matumizi",
+    "linkGdpr": "Taarifa ya GDPR",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "Mwitikio wa Matukio",
+    "builtFor": "Imejengwa kwa watibabu na wateja wao · Uingereza",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
+  },
+  "questionnaire": {
+    "somethingElse": "Kitu kingine...",
+    "tellUsMore": "Tuambie zaidi...",
+    "selectAllThatApply": "Chagua zote zinazohusika",
+    "continueToSignUp": "Endelea Kujisajili",
+    "applyAsTherapist": "Omba Kama Mtaalamu wa Tiba",
+    "continue": "Endelea",
+    "skip": "Ruka",
+    "stepOf": "{{current}} ya {{total}}",
+    "professionalPath": "🌿 Uko kwenye njia ya kitaalamu. tutakuandaa kama mtaalamu wa tiba",
+    "alreadyHaveAccount": "Una akaunti tayari? Ingia",
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Hatua iliyopita"
+  },
+  "aria": {
+    "sendFeedback": "Tuma maoni",
+    "dismissInstallPrompt": "Ondoa ombi la kufunga",
+    "mainNavigation": "Uelekezaji mkuu",
+    "circleActions": "Vitendo vya kikundi",
+    "reportCircle": "Ripoti tatizo na kikundi hiki",
+    "theralinkHome": "Nyumbani kwa Theralink",
+    "userActions": "Vitendo vya mtumiaji",
+    "settings": "Mipangilio",
+    "dashboardInsights": "Ufahamu wa dashibodi",
+    "dismiss": "Ondoa",
+    "dismissBanner": "Ondoa bango",
+    "notificationList": "Orodha ya arifa",
+    "toggleMenu": "Badilisha menyu",
+    "featureInfo": "Taarifa ya kipengele",
+    "toggleSidebar": "Badilisha Upau wa Pembeni",
+    "pagination": "kurasa",
+    "previousPage": "Enda kwenye ukurasa uliopita",
+    "nextPage": "Enda kwenye ukurasa unaofuata",
+    "breadcrumb": "mwelekeo",
+    "closeNotification": "Funga arifa"
+  },
+  "pagination": {
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "morePages": "Kurasa zaidi"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Hauko sawa sasa hivi?",
+    "therapistConsoleAriaLabel": "Dashibodi ya mtaalamu",
+    "adminConsoleAriaLabel": "Dashibodi ya msimamizi mkuu",
+    "openMenuAriaLabel": "Fungua menyu",
+    "settings": "Mipangilio",
+    "signOut": "Toka"
+  },
+  "installPrompt": {
+    "inlineTitle": "Weka programu kwenye simu yako",
+    "iosInstructions": "Gusa <1>Share</1> kisha <2>\"Add to Home Screen\"</2> kwa ufikiaji wa haraka, hata bila mtandao.",
+    "androidInstruction": "Weka programu kwenye kifaa chako kwa ufikiaji wa haraka. Inafanya kazi bila mtandao pia.",
+    "floatingTitle": "Ongeza Theralink kwenye simu yako",
+    "floatingDescription": "Weka programu kwenye skrini yako ya nyumbani kwa ufikiaji wa haraka. Inafanya kazi bila mtandao pia.",
+    "install": "Weka",
+    "notNow": "Sivyo sasa"
+  },
+  "seo": {
+    "landing": {
+      "title": "Mfumo wa uendeshaji kwa huduma za afya ya akili za kisasa",
+      "description": "Kimbilio la faragha kwa watu binafsi na mfumo wa usimamizi wa wateja wa utendaji wa juu kwa watibabu, ulioungana kwenye jukwaa moja lenye nguvu."
+    },
+    "auth": {
+      "title": "Ingia au Fungua Akaunti",
+      "description": "Ingia kwenye akaunti yako ya Theralink au fungua mpya kuanza safari yako kuelekea udhibiti wa hisia na uwazi wa akili."
+    },
+    "dashboard": {
+      "title": "Dashibodi Yako",
+      "description": "Nyumbani kwako kwa zana za matibabu, programu zilizoelekezwa, msaada wa kitaalamu na hatua zinazofuata za kibinafsi."
+    },
+    "checkIn": {
+      "title": "Kujisajili kwa Siku",
+      "description": "Kipindi kifupi cha kutambua jinsi ulivyo, ili Theralink ipendekeze zana, programu au msaada sahihi kwako."
+    },
+    "tracks": {
+      "title": "Njia Zilizoelekezwa",
+      "description": "Chunguza njia 12 za kujisaidia zilizopangwa zinazohusu wasiwasi, msongo wa mawazo, uchovu wa kupindukia, mahusiano, na udhibiti wa hisia."
+    },
+    "circles": {
+      "title": "Vikundi vya Msaada wa Wenzako",
+      "description": "Jiunge na vikundi vya msaada wa wenzako vilivyosimamiwa kuunganika na wengine wanaopitia safari zinazofanana. Salama, vilivyopangwa, na vinavyosaidia."
+    },
+    "skillLibrary": {
+      "title": "Maktaba ya Ujuzi",
+      "description": "Vinjari na fanya mazoezi ya ujuzi wa kukabiliana wa kupumua, kutuliza, udhibiti wa hisia, na kurekebisha mawazo."
+    },
+    "getHelp": {
+      "title": "Pata Msaada Sasa",
+      "description": "Fikia rasilimali za dharura, mawasiliano ya dharura, na mbinu za kutuliza za haraka unapohitaji msaada mara moja."
+    },
+    "emergencyCalm": {
+      "title": "Utulivu wa Dharura",
+      "description": "Mazoezi yaliyoelekezwa ya kupumua, kutuliza, na ukaguzi wa mwili kukusaidia kudhibiti wakati wa dhiki."
+    },
+    "supportChat": {
+      "title": "Mazungumzo ya Msaada wa AI",
+      "description": "Zungumza kuhusu kilicho akilini mwako na msaidizi wetu wa AI unaosaidia. Pata mwongozo wa kibinafsi na mbinu za kukabiliana."
+    },
+    "profile": {
+      "title": "Wasifu Wako na Mipangilio",
+      "description": "Simamia mipangilio ya akaunti yako, mapendeleo, malengo, na chaguo za faragha."
+    },
+    "questionnaire": {
+      "title": "Kukujua Vizuri Zaidi",
+      "description": "Jibu maswali machache kutusaidia kubinafsisha uzoefu wako wa Theralink."
+    },
+    "onboarding": {
+      "title": "Karibu Theralink",
+      "description": "Kamilisha uwekaji wako kuanza safari yako ya kibinafsi ya ustawi wa kihisia."
+    },
+    "journal": {
+      "title": "Jarida Lako",
+      "description": "Nafasi ya faragha ya maelezo na tafakari za kibinafsi zinazosaidia kazi yako pana ya ustawi."
+    },
+    "reflections": {
+      "title": "Tafakari Zangu",
+      "description": "Tazama na uandike tafakari za kibinafsi kutoka kujisajili kwako kwa siku. Nafasi ya ufahamu wa nafsi na ukuaji."
+    },
+    "activity": {
+      "title": "Shughuli na Mfululizo",
+      "description": "Tazama historia yako kamili ya shughuli na fuatilia mfululizo wako wa kila siku katika kujisajili, ujuzi, tafakari, na zaidi."
+    },
+    "notFound": {
+      "title": "Ukurasa Haujapatikana",
+      "description": "Ukurasa unaoutafuta haupo. Rudi kwenye ukurasa wa nyumbani kuendelea."
+    },
+    "dpa": {
+      "title": "Mkataba wa Uchakataji wa Data",
+      "description": "Jinsi Theralink inavyochakata data za kibinafsi kwa niaba ya watibabu, kuzingatia UK GDPR na Sheria ya Ulinzi wa Data ya 2018."
+    },
+    "safeguarding": {
+      "title": "Sera ya Ulinzi",
+      "description": "Mbinu ya Theralink ya kulinda watumiaji walio katika hatari ya madhara, ikiwemo utambuzi wa dharura, taratibu za kupandisha, na wajibu wa utunzaji."
+    },
+    "therapistAgreement": {
+      "title": "Mkataba wa Mtaalamu",
+      "description": "Vigezo vinavyosimamia uhusiano wa kitaalamu kati ya watibabu na jukwaa la Theralink."
+    },
+    "acceptableUse": {
+      "title": "Sera ya Matumizi Yanayokubalika",
+      "description": "Kanuni za jukwaa na matarajio kwa watumiaji wote wa Theralink, ikiwemo tabia zilizozuiliwa na utekelezaji."
+    },
+    "progress": {
+      "title": "Maendeleo na Ufahamu",
+      "description": "Tazama mielekeo ya hisia, uthabiti wa kujisajili, na ufahamu wa kibinafsi kutoka tafakari zako za kila siku. maendeleo yako ya faragha ya ustawi kwa muda."
+    }
+  },
+  "contactPage": {
+    "title": "Wasiliana nasi",
+    "subtitle": "Una swali au unataka kujifunza zaidi? Wasiliana na timu yetu.",
+    "sendEmail": "Tutumie barua pepe",
+    "backToHome": "Rudi nyumbani",
+    "meta": {
+      "title": "Wasiliana Nasi",
+      "description": "Una swali kuhusu Theralink? Wasiliana na timu yetu. Kwa kawaida tunajibu ndani ya siku moja ya kazi."
+    },
+    "openTicket": "Fungua tiketi ya msaada"
+  },
+  "unsubscribePage": {
+    "title": "Jitoe kwenye barua pepe za Theralink",
+    "subtitle": "Simamia mapendeleo yako ya barua pepe",
+    "noToken": "Hakuna msimbo wa kujitoa uliotolewa.",
+    "invalidToken": "Msimbo si sahihi.",
+    "invalidOrExpired": "Kiungo si sahihi au kimepitwa na wakati.",
+    "couldNotValidate": "Imeshindwa kuthibitisha kiungo.",
+    "somethingWentWrong": "Kuna hitilafu imetokea.",
+    "validatingLink": "Inathibitisha kiungo…",
+    "confirmPrompt": "Bonyeza hapa chini kuthibitisha hautaki tena kupokea barua pepe hizi.",
+    "confirmButton": "Thibitisha kujitoa",
+    "processing": "Inachakata…",
+    "successMessage": "Umejitoa. Hatutakutumia barua pepe tena.",
+    "alreadyMessage": "Umejitoa tayari."
+  },
+  "appGuidePage": {
+    "title": "Chunguza Theralink",
+    "subtitle": "Kila kitu kinachopatikana kukusaidia",
+    "everythingAvailable": "Kila Kitu Kinachopatikana Kwako",
+    "notSureWhereToStart": "Hauna hakika pa kuanzia?",
+    "goByHowYouFeel": "Fuata jinsi unavyojihisi sasa hivi.",
+    "tailoredForGoals": "Imebuniwa kwa Malengo Yako",
+    "tipsTitle": "Vidokezo kwa Safari Yako",
+    "tips": {
+      "consistency": "<strong>Uthabiti kuliko ukali</strong>. Kujisajili kwa dakika 2 kila siku kuna thamani zaidi kuliko saa moja mara moja kwa mwezi.",
+      "startSmall": "<strong>Anza kidogo</strong>. Chagua njia moja au ujuzi mmoja na ujaribu vizuri kabla ya kuchunguza wengine.",
+      "beHonest": "<strong>Kuwa wa kweli</strong>. Kujisajili kwako ni ya faragha. Data yako ya kweli zaidi, ufahamu bora zaidi utakaopokea.",
+      "askForHelp": "<strong>Omba msaada</strong>. Tumia zana za utulivu wa dharura wakati wowote unapohitaji. Hakuna kiwango cha \"kibaya cha kutosha\"."
+    },
+    "tags": {
+      "core": "Msingi",
+      "ai": "AI",
+      "tools": "Zana",
+      "community": "Jamii",
+      "crisis": "Dharura",
+      "reflect": "Tafakari",
+      "insights": "Ufahamu",
+      "professional": "Kitaalamu",
+      "programme": "Programu"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Kujisajili kwa Siku",
+        "description": "Rekodi hisia zako na msongo chini ya dakika moja. Fuatilia mielekeo yako ya kihisia kwa muda."
+      },
+      "talkToThera": {
+        "title": "Ongea na Thera",
+        "description": "Msaidizi wako wa AI unaopatikana saa 24/7 kwa msaada wa kihisia, tafakari, na mwongozo."
+      },
+      "skillLibrary": {
+        "title": "Maktaba ya Ujuzi",
+        "description": "Mazoezi ya kutuliza, kupumua, na kurekebisha mawazo yenye msingi wa ushahidi. wakati wowote."
+      },
+      "guidedTracks": {
+        "title": "Njia Zilizoelekezwa",
+        "description": "Moduli za matibabu hatua kwa hatua kuhusu wasiwasi, uchovu wa kupindukia, uwezo wa kustahimili, na zaidi."
+      },
+      "peerCircles": {
+        "title": "Vikundi vya Wenzako",
+        "description": "Jiunge na vikundi vidogo vya msaada vilivyosimamiwa na wengine wanaopitia safari zinazofanana."
+      },
+      "emergencyCalm": {
+        "title": "Utulivu wa Dharura",
+        "description": "Zana za kutuliza za haraka na rasilimali za dharura kwa wakati wa kuzidiwa."
+      },
+      "journal": {
+        "title": "Jarida",
+        "description": "Andika kwa uhuru na kwa faragha. Maelekezo yaliyoelekezwa kukusaidia kuchakata na kutafakari."
+      },
+      "myProgress": {
+        "title": "Maendeleo Yangu",
+        "description": "Onyesha safari yako ya kihisia. mfululizo, mielekeo ya hisia, na alama za mafanikio."
+      },
+      "reflections": {
+        "title": "Tafakari",
+        "description": "Kagua tafakari zako za zamani na tambua mada zinazojirudia kwenye mawazo yako."
+      },
+      "findTherapist": {
+        "title": "Pata Mtaalamu wa Tiba",
+        "description": "Unganika na mtaalamu aliyethibitishwa kwa msaada wa kitaalamu, unaoendelea."
+      },
+      "stabilitySprint": {
+        "title": "Mbio za Uthabiti",
+        "description": "Programu yenye lengo ya siku 7 kujenga upya uthabiti na tabia njema za kila siku."
+      },
+      "getHelp": {
+        "title": "Pata Msaada",
+        "description": "Rasilimali za dharura, simu za msaada, na mawasiliano ya dharura yanayopatikana duniani kote."
+      },
+      "breathingExercises": {
+        "title": "Mazoezi ya Kupumua",
+        "description": "Mifumo ya kupumua iliyoelekezwa kupunguza wasiwasi na kudhibiti mfumo wako wa neva."
+      },
+      "moodInsights": {
+        "title": "Ufahamu wa Hisia",
+        "description": "Ufahamu unaotumia AI kulingana na mielekeo yako ya kujisajili na data ya kihisia."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Fanya kazi kupitia visababishi vya wasiwasi, jenga ujuzi wa kutuliza, na panua hatua kwa hatua eneo lako la starehe.",
+      "reduceStress": "Jifunze kutambua dalili za msongo mapema na ujenge mazoea ya kupona endelevu.",
+      "improveMood": "Fuatilia mielekeo ya kihisia, jenga tabia chanya, na kuza dakika za kila siku za ustawi.",
+      "buildResilience": "Imarisha uwezo wako wa kurejea baada ya changamoto kwa mbinu zenye msingi wa ushahidi.",
+      "betterSleep": "Jenga taratibu za kutuliza na shughulikia mawazo yanayokufanya uwe macho usiku.",
+      "handleBurnout": "Tambua mielekeo ya uchovu wa kupindukia, linda nguvu zako, na jenga upya ushirikiano wa maana.",
+      "processEmotions": "Jifunze kukaa na hisia ngumu, kuzitaja, na kupita kati yake kwa urahisi zaidi.",
+      "connectWithOthers": "Pata hali ya kuwa mali ya jamii salama ambapo udhaifu ni nguvu."
+    },
+    "meta": {
+      "title": "Mwongozo wa Programu",
+      "description": "Mwongozo kamili wa kila kitu Theralink inachotoa. Zana za matibabu, programu zilizoelekezwa, Thera AI, msaada wa kitaalamu, maendeleo na zaidi."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Ingia",
+    "dashboard": "Dashibodi",
+    "heroBadge": "Jiunge na Mtandao Wetu wa Watibabu Walioishitibitishwa",
+    "heroTitle": "Saidia watu kupona. kwa masharti yako.",
+    "heroSubtitle": "Jiunge na mtandao wa kitaalamu wa Theralink na usaidie wateja kati ya vipindi kwa zana zenye msingi wa ushahidi, maandalizi ya kipindi yanayotumia AI, na ufahamu wa hisia wa wakati halisi.",
+    "joinedByTherapists": "Imejiunga na watibabu kutoka nchi zaidi ya 30",
+    "applicationUnderReview": "Ombi Linakaguliwa",
+    "reviewingCredentials": "Tunakagua sifa zako. Utasikia kutoka kwetu kwa kawaida ndani ya dakika, hadi masaa 24 kwa barua pepe.",
+    "keepEyeOnInbox": "Angalia sanduku lako la barua pepe. tutakujulisha mara uamuzi utakapofanywa.",
+    "continueAsUser": "Endelea kutumia Theralink kama mtumiaji",
+    "applicationApproved": "Ombi Limekubaliwa",
+    "welcomeToNetwork": "Karibu kwenye mtandao! 🎉",
+    "consoleReady": "Dashibodi yako ya mtaalamu iko tayari. Anza kukaribisha wateja, kuandaa vipindi, na kufuatilia maendeleo.",
+    "openConsole": "Fungua Dashibodi ya Mtaalamu",
+    "applicationNotApproved": "Ombi halijakubaliwa",
+    "thankYouForApplying": "Asante kwa kuomba kujiunga na Theralink.",
+    "notApprovedExplanation": "Baada ya kukagua ombi lako, hatuwezi kulikubali kwa sasa. Hii inaweza kuwa kwa sababu ya taarifa zinazokosekana, mahitaji ya uthibitisho, au vigezo vyetu vya sasa vya ustahiki.",
+    "feedback": "Maoni",
+    "updateAndReapply": "Sasisha ombi na uombe tena",
+    "believeErrorContact": "Ikiwa unafikiri uamuzi huu ulifanywa kimakosa, <link>wasiliana na timu ya Theralink</link>.",
+    "contactTheralinkTeam": "wasiliana na timu ya Theralink",
+    "applicationRevoked": "Ufikiaji wa mtaalamu umeondolewa",
+    "accessRemovedTitle": "Ufikiaji wako wa mtaalamu umeondolewa",
+    "accessRemovedExplanation": "Ufikiaji wako wa dashibodi ya mtaalamu umeondolewa. Unaweza bado kutumia Theralink kama mteja, au kuwasiliana nasi ikiwa una maswali.",
+    "statusCheckFailed": "Kuna hitilafu imetokea kukagua ombi lako. Muunganisho wako au upande wetu huenda ulikuwa na hitilafu.",
+    "tryAgain": "Jaribu tena",
+    "startApplication": "Anza Ombi Lako",
+    "freeToApply": "Bure kuomba · Hakuna ahadi",
+    "whyJoinTitle": "Kwa nini kujiunga na Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "Fikia Wateja Zaidi",
+        "description": "Unganika na watu wanaotafuta msaada wa afya ya akili kwa bidii."
+      },
+      "flexiblePractice": {
+        "title": "Taaluma Inayobadilika",
+        "description": "Fanya kazi kwa ratiba yako mwenyewe na chaguo za vipindi vya mbali."
+      },
+      "competitiveRates": {
+        "title": "Bei Zinazoshindana",
+        "description": "Weka bei zako mwenyewe na uhifadhi mapato yako yote."
+      },
+      "verifiedPlatform": {
+        "title": "Jukwaa Lililothibitishwa",
+        "description": "Jiunge na jamii inayotegemewa yenye uthibitisho kamili wa sifa."
+      }
+    },
+    "howItWorksTitle": "Jinsi inavyofanya kazi",
+    "howItWorksSubtitle": "Hatua nne kutoka ombi hadi mteja wako wa kwanza.",
+    "steps": {
+      "apply": {
+        "title": "Omba",
+        "description": "Wasilisha sifa zako na historia yako ya kitaalamu"
+      },
+      "review": {
+        "title": "Ukaguzi",
+        "description": "Timu yetu inakagua ombi lako (kwa kawaida ndani ya dakika, hadi masaa 24)"
+      },
+      "verify": {
+        "title": "Thibitisha",
+        "description": "Kamilisha simu fupi ya uthibitisho wa sifa"
+      },
+      "start": {
+        "title": "Anza",
+        "description": "Fikia dashibodi yako na anza kuunganika na wateja"
+      }
+    },
+    "requirementsTitle": "Mahitaji",
+    "requirements": [
+      "Mtaalamu wa afya ya akili aliye na leseni (Mtaalamu wa Tiba, Mshauri, Mwanasaikolojia)",
+      "Sifa halali kutoka taasisi inayotambuliwa",
+      "Angalau miaka 2 ya uzoefu wa kliniki",
+      "Ahadi kwa mazoezi ya kimaadili na usalama wa mteja",
+      "Uwezo wa kutoa vipindi vya mbali"
+    ],
+    "readyToMakeDifference": "Tayari kuleta mabadiliko?",
+    "joinNetworkDesc": "Jiunge na mtandao wetu wa watibabu walioithibitishwa na usaidie watu katika safari yao kuelekea ustawi wa kihisia.",
+    "applyNow": "Omba Sasa",
+    "pricingTitle": "Bei rahisi, wazi",
+    "pricingSubtitle": "Anza bure. Pandisha tu utakapozidi kikomo chako cha wateja.",
+    "billedAnnually": "inalipwa kila mwaka",
+    "pricingFootnote": "Bei katika GBP. Wateja daima wanatumia Theralink bure. Hautalipishwa kamwe kwa niaba yao. Ghairi wakati wowote.",
+    "meta": {
+      "title": "Kwa Watibabu",
+      "description": "Jiunge na mtandao wa watibabu wa Theralink. Saidia wateja kati ya vipindi kwa maandalizi ya kipindi yanayotumia AI, zana zinazopangwa, na ufahamu wa wakati halisi. Bure kuomba."
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "Nini kinakuelezea vizuri zaidi?",
+      "therapist": "Mimi ni mtaalamu wa tiba au daktari",
+      "counsellor": "Mimi ni mshauri au mwanasaikolojia",
+      "coach": "Mimi ni mkocha au mtaalamu wa ustawi",
+      "client": "Mimi ni mteja ninayetafuta msaada",
+      "organisation": "Ninawakilisha kliniki au shirika",
+      "exploring": "Ninachunguza tu Theralink"
+    },
+    "clientGoals": {
+      "question": "Nini kinakuleta kwenye Theralink?",
+      "anxiety": "Wasiwasi na mahangaiko",
+      "stress": "Msongo na uchovu wa kupindukia",
+      "depression": "Hisia ya chini au msongo wa mawazo",
+      "relationships": "Changamoto za mahusiano",
+      "self_worth": "Thamani ya nafsi na kujiamini",
+      "trauma": "Majeraha na matukio ya zamani",
+      "life_change": "Mabadiliko na mpito wa maisha",
+      "general": "Ustawi wa jumla wa akili"
+    },
+    "clientPreference": {
+      "question": "Unatafuta aina gani ya msaada?",
+      "therapist": "Kufanya kazi na mtaalamu wa tiba au mshauri",
+      "self_guided": "Zana na mazoezi ya kujiongoza mwenyewe",
+      "peer_support": "Msaada wa wenzako na vikundi",
+      "ai_companion": "Kujisajili na msaada wa mazungumzo unaotumia AI",
+      "not_sure": "Sijui bado. Ninachunguza"
+    },
+    "therapistGoals": {
+      "question": "Unatumai Theralink itasaidia na nini?",
+      "client_engagement": "Kuboresha ushirikiano na matokeo ya wateja",
+      "session_prep": "Maandalizi ya kipindi na maelezo ya haraka zaidi",
+      "emotional_support": "Kutoa zana za udhibiti wa hisia kwa wateja",
+      "between_sessions": "Kusaidia wateja kati ya vipindi",
+      "group_work": "Kuendesha tiba ya kikundi au vikundi",
+      "marketplace": "Kufikia wateja wapya kupitia soko"
+    },
+    "therapistPreference": {
+      "question": "Unafanya kazi vipi hasa?",
+      "solo": "Taaluma binafsi ya pekee",
+      "clinic": "Kliniki au taaluma ya kikundi",
+      "organisation": "Shirika au ustawi wa wafanyakazi",
+      "remote": "Mbali kabisa / huduma za mbali"
+    },
+    "context": {
+      "question": "Kuna kitu chochote ungependa tujue kabla ya kuanza?",
+      "placeholder": "Si lazima. shiriki chochote kinachoweza kutusaidia kubinafsisha uzoefu wako.",
+      "therapistPlaceholder": "Si lazima. tuambie kuhusu taaluma yako, wateja wako, au malengo yako."
+    }
+  },
+  "lensToggle": {
+    "ariaLabel": "Chuja kwa unachozingatia",
+    "focused": "Umezingatia",
+    "all": "Vyote"
+  },
+  "privacyNote": {
+    "short": "Faragha kwako.",
+    "full": "Theralink ni ya faragha kwako."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Nini kimekuwa",
+      "headingEmphasis": "akilini mwako?",
+      "subtitle": "Chagua angalau kitu kimoja kinachohisi cha kweli sasa hivi. Hii inaunda lengo lako la kila siku, na unaweza kukibadilisha wakati wowote.",
+      "customPlaceholder": "Ongeza yako mwenyewe…",
+      "addButton": "Ongeza"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Samahani! Ukurasa haujapatikana",
+    "returnHome": "Rudi Nyumbani"
+  },
+  "notificationsPage": {
+    "pageTitle": "Arifa · Theralink",
+    "pageDescription": "Kila kitu kinachohitaji umakini wako, mahali pamoja.",
+    "back": "Rudi",
+    "markAllRead": "Weka zote zimesomwa",
+    "heading": "Arifa",
+    "subheading": "Matukio halisi pekee. Hatuwahi kukutumia ujumbe kuhusu kutokuwepo.",
+    "catchingUp": "Inakusasisha…",
+    "allCaughtUp": "Umesasishwa kabisa.",
+    "willLetYouKnow": "Tutakujulisha mara kitu kinachokuhitaji kinapotokea.",
+    "today": "Leo",
+    "thisWeek": "Wiki hii",
+    "earlier": "Mapema",
+    "dismiss": "Ondoa",
+    "notificationSettings": "Mipangilio ya arifa"
+  },
+  "oauthCallback": {
+    "completing": "Inakamilisha muunganiko…",
+    "unknownProvider": "Mtoa huduma wa muunganisho haujulikani.",
+    "providerError": "Hitilafu ya mtoa huduma: {{error}}",
+    "missingCode": "Msimbo wa uthibitisho au hali haupo. Tafadhali jaribu tena.",
+    "connectFailed": "Imeshindwa kuunganisha muunganiko. Tafadhali jaribu tena au tuma barua pepe info@theralinkapp.me.",
+    "connected": "Umeunganika",
+    "connectedDescription": "Umeunganika kwa mafanikio.",
+    "connecting": "Inaunganisha…",
+    "connectionFailed": "Muunganiko umeshindwa"
+  },
+  "unsubscribe": {
+    "processingTitle": "Inachakata...",
+    "processingBody": "Dakika moja.",
+    "successTitle": "Umejitoa",
+    "successBody": "Hautapokea barua pepe za vikumbusho kutoka Theralink tena. Unaweza kurudi wakati wowote utakapokuwa tayari.",
+    "goToTheralink": "Enda Theralink",
+    "errorTitle": "Kiungo si sahihi",
+    "errorBody": "Kiungo hiki cha kujitoa si sahihi au kimepitwa na wakati. Tafadhali wasiliana nasi kwa info@theralinkapp.me ikiwa unahitaji msaada."
+  },
+  "feelingPathways": {
+    "heading": "Ninajihisi...",
+    "subheading": "Hauna hakika pa kuanzia? Chagua kinacholingana na jinsi unavyojihisi sasa hivi.",
+    "thenExplore": "Kisha chunguza: {{action}}",
+    "anxious": {
+      "feeling": "Wasiwasi au mahangaiko",
+      "primaryAction": "Kutuliza 5-4-3-2-1",
+      "secondaryAction": "Njia ya Kurejesha Wasiwasi"
+    },
+    "overwhelmed": {
+      "feeling": "Kuzidiwa au msongo",
+      "primaryAction": "Zoezi la kupumua",
+      "secondaryAction": "Njia ya Kupona Uchovu wa Kupindukia"
+    },
+    "sad": {
+      "feeling": "Huzuni au chini",
+      "primaryAction": "Ongea na Thera",
+      "secondaryAction": "Njia ya Hisia na Msongo wa Mawazo"
+    },
+    "lonely": {
+      "feeling": "Mpweke au umekatika",
+      "primaryAction": "Jiunge na Kikundi cha Wenzako",
+      "secondaryAction": "Njia ya Muunganiko"
+    },
+    "stuck": {
+      "feeling": "Umekwama au kufikiria kupita kiasi",
+      "primaryAction": "Kurejesha Mawazo",
+      "secondaryAction": "Ujuzi wa Kifikra"
+    },
+    "crisis": {
+      "feeling": "Katika dharura",
+      "primaryAction": "Zana za Utulivu wa Dharura",
+      "secondaryAction": "Rasilimali za Pata Msaada"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Kiungo cha mwaliko au msimbo",
+    "helper": "Mtaalamu wako anaweza kushiriki kiungo cha mwaliko au msimbo mfupi kutoka ndani ya akaunti yake ya Theralink.",
+    "skipForNow": "Ruka kwa sasa",
+    "placeholder": "Bandika kiungo au msimbo wa herufi 8",
+    "connect": "Unganika",
+    "connected": "Umeunganika",
+    "connectedTo": "Sasa umeunganika na {{name}}.",
+    "defaultTherapistName": "mtaalamu wako",
+    "tryAgain": "Jaribu tena",
+    "reasons": {
+      "expired": "Mwaliko huo umepitwa na wakati. Mwombe mtaalamu wako kutuma mwingine mpya.",
+      "email_mismatch": "Mwaliko huo ulitumwa kwa anwani tofauti ya barua pepe. Mwombe mtaalamu wako kuutuma tena kwa hii.",
+      "accepted": "Mwaliko huo umetumika tayari. Ikiwa haujaunganika bado, omba mpya.",
+      "declined": "Mwaliko huo ulikataliwa. Mwombe mtaalamu wako kutuma mpya.",
+      "cancelled": "Mwaliko huo uliondolewa. Mwombe mtaalamu wako kutuma mpya.",
+      "revoked": "Mwaliko huo uliondolewa. Mwombe mtaalamu wako kutuma mpya.",
+      "inviter_not_verified_therapist": "Mtaalamu huyo bado anakaguliwa. Unaweza kuunganika akaunti yake itakapokubaliwa.",
+      "unauthenticated": "Tafadhali ingia tena, kisha ongeza msimbo.",
+      "empty": "Ongeza msimbo au kiungo kwanza.",
+      "already_used": "Msimbo huo umetumika tayari na mtu mwingine. Mwombe mtaalamu wako kushiriki mpya."
+    },
+    "fallbackError": "Msimbo huo haukulingana. Ukague, au mwombe mtaalamu wako kuutuma tena. Unaweza pia kuuongeza baadaye kwenye Mipangilio."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Unachobeba",
+    "pickAnything": "Chagua chochote kinachohisi cha kweli. Unaweza kubadilisha hii wakati wowote.",
+    "selectedCount": "{{count}} zimechaguliwa",
+    "clearAll": "Futa zote",
+    "cancel": "Ghairi",
+    "saving": "Inahifadhi…",
+    "save": "Hifadhi",
+    "saveErrorTitle": "Imeshindwa kuhifadhi",
+    "savedTitle": "Imehifadhiwa",
+    "savedDescription": "Inasasisha lengo la leo kulingana na unachobeba."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Ongeza Theralink kwenye skrini yako ya nyumbani",
+    "title": "Ongeza Theralink kwenye skrini yako ya nyumbani",
+    "iosHintBefore": "Gusa",
+    "iosHintAfter": "kisha \"Add to Home Screen\" kwa uzoefu kamili.",
+    "tagline": "Ufikiaji wa haraka. Inahisi kama programu halisi.",
+    "addToHomeScreen": "Ongeza kwenye Skrini ya Nyumbani",
+    "dismiss": "Ondoa",
+    "tapToAdd": "Gusa hapa kuongeza Theralink kwenye Skrini yako ya Nyumbani kwa uzoefu bora zaidi.",
+    "iosSteps": "Gusa Share, kisha Add to Home Screen."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Enda kwa Dashibodi",
+      "goToHome": "Enda Nyumbani",
+      "title": "Kuna hitilafu imetokea",
+      "body": "Tunasikitika, lakini kitu kisichotarajiwa kimetokea. Jaribu ukurasa huu tena au urudi nyumbani.",
+      "tryAgain": "Jaribu Tena"
+    },
+    "pageBoundary": {
+      "body": "Sehemu hii haikuweza kupakia.",
+      "retry": "Jaribu Tena"
+    },
+    "offlineIndicator": {
+      "offline": "Hauko mtandaoni. Vipengele vingine vinaweza kuwa vidogo.",
+      "pendingSync_one": "kujisajili {{count}} kinasubiri kusawazishwa",
+      "pendingSync_other": "kujisajili {{count}} vinasubiri kusawazishwa",
+      "syncNow": "Sawazisha sasa"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Kupunguza dalili za kimwili za msongo",
+      "calm_body": "Kutuliza mwili wangu",
+      "make_sense": "Kueleweka na mawazo yangu",
+      "be_heard": "Kutaka kusikilizwa",
+      "overwhelmed": "Kujihisi nimezidiwa",
+      "relationships": "Msongo wa mahusiano",
+      "self_worth": "Thamani ya nafsi",
+      "work": "Msongo wa kazi",
+      "sleep": "Changamoto za usingizi",
+      "anxious": "Wasiwasi",
+      "anger": "Hasira",
+      "grief": "Majonzi na hasara",
+      "hopeful": "Natumaini",
+      "grateful": "Nina shukrani",
+      "lonely": "Mpweke",
+      "numb": "Sina hisia / Nimekatika",
+      "evening_ritual": "Taratibu ya jioni",
+      "head": "Kichwa",
+      "throat_chest": "Koo / kifua",
+      "stomach": "Tumbo",
+      "shoulders": "Mabega / mgongo wa juu",
+      "hands": "Mikono",
+      "legs": "Miguu / vidole vya miguu"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "Toleo jipya la Theralink liko tayari.",
+    "refresh": "Onyesha upya",
+    "offlineReady": "Theralink iko tayari kufanya kazi bila mtandao."
+  },
+  "idleLogout": {
+    "warningTitle": "Bado upo?",
+    "warningBody": "Hujafanya kitu kwa muda. Kwa faragha yako, tutakutoa baada ya sekunde {{count}}.",
+    "stayButton": "Baki umeingia",
+    "signOutButton": "Toka sasa",
+    "signedOutToast": "Umetolewa baada ya kipindi cha kutofanya kitu."
+  },
+  "supportTickets": {
+    "title": "Tiketi za msaada",
+    "description": "Fungua tiketi kuhusu hitilafu, malipo, au tatizo la akaunti na ufuatilie majibu hapa.",
+    "newTicket": "Tiketi mpya",
+    "subjectLabel": "Mada",
+    "categoryLabel": "Aina",
+    "messageLabel": "Elezea tatizo",
+    "creating": "Inatengeneza…",
+    "create": "Tengeneza tiketi",
+    "createdTitle": "Tiketi imetengenezwa",
+    "createError": "Imeshindwa kutengeneza tiketi. Tafadhali jaribu tena.",
+    "empty": "Hujafungua tiketi yoyote ya msaada bado.",
+    "backToList": "Rudi kwenye tiketi",
+    "supportTeam": "Msaada",
+    "you": "Wewe",
+    "replyPlaceholder": "Andika jibu…",
+    "send": "Tuma",
+    "sending": "Inatuma…",
+    "sendError": "Imeshindwa kutuma jibu lako. Tafadhali jaribu tena.",
+    "category": {
+      "bug": "Ripoti ya hitilafu",
+      "billing": "Malipo",
+      "account": "Akaunti",
+      "therapist": "Muunganiko wa mtaalamu",
+      "other": "Nyingine"
+    },
+    "status": {
+      "open": "Wazi",
+      "in_progress": "Inaendelea",
+      "resolved": "Imetatuliwa"
+    }
+  },
+  "reset": {
+    "urgentHelp": "Katika hatari? Pata msaada wa haraka",
+    "introTitle": "Tupunguze kasi ya mambo",
+    "introBody": "Dakika moja. Pumzi tatu za polepole kutuliza mwili wako, kisha hatua fupi ya kutuliza. Bure, hakuna kujisajili.",
+    "start": "Anza urejeshaji",
+    "breathCount": "Pumzi {{current}} ya {{total}}",
+    "breatheIn": "Vuta pumzi kupitia pua yako",
+    "secondSip": "Funda la pili, fupi zaidi la hewa",
+    "breatheOut": "Pumzi ndefu, ya polepole kutoa kupitia mdomo wako",
+    "skip": "Ruka hadi kutuliza",
+    "stepCount": "Hatua {{current}} ya {{total}}",
+    "groundSteps": [
+      "Taja vitu 5 unavyoweza kuviona",
+      "Tambua vitu 4 unavyoweza kuvihisi, kama miguu yako sakafuni",
+      "Sikiliza sauti 3 unazoweza kusikia",
+      "Tafuta vitu 2 unavyoweza kunusa",
+      "Tambua kitu 1 unachoweza kuonja"
+    ],
+    "takeTime": "Chukua muda wako. Gusa ukiwa tayari.",
+    "next": "Inayofuata",
+    "done": "Imekamilika",
+    "afterTitle": "Vizuri kwa kusimamisha",
+    "afterBody": "Theralink ni bure kwa watu binafsi. Hifadhi jinsi ulivyojisikia, dumisha zana kama hii karibu, na uone kinachokusaidia kwa muda.",
+    "createAccount": "Fungua akaunti yako ya bure",
+    "again": "Fanya tena",
+    "disclaimer": "Theralink si huduma ya dharura. Ikiwa unaweza kujidhuru au kudhuru mtu mwingine,",
+    "disclaimerLink": "pata msaada wa haraka sasa"
+  }
+}

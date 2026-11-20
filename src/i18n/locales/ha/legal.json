@@ -1,0 +1,1117 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Manufar Sirri",
+    "pageDescription": "Koyi yadda Theralink take tattara, amfani da, da kiyaye bayaninka na kai bisa UK GDPR da Dokar Kariyar Bayani 2018.",
+    "backToHome": "Koma Gida",
+    "title": "Manufar Sirri",
+    "effectiveDate": "Ranar Fara Aiki: {{date}}",
+    "lastUpdated": "An Sabunta Na Ƴarshe: {{date}}",
+    "introWelcome": "Barka da zuwa Theralink (\"mu\", \"namu\", \"mu\").",
+    "introNotMedical": "Theralink dandali ne na daidaita kai da tallafin motsin rai. <1>Ba hidimar likitanci ko jiyya ba ne.</1>",
+    "introExplains": "Wannan Manufar Sirri na bayyana yadda muke tattara, amfani da, ajiye, da kiyaye bayaninka na kai bisa <1>UK GDPR</1> da <3>Dokar Kariyar Bayani 2018</3>.",
+    "section1Title": "1. Wanene Mu",
+    "section1Intro": "Theralink tana gudana ta:",
+    "section1Email": "Imel: <1>info@theralinkapp.me</1>",
+    "section1Location": "Wuri: Birtaniya",
+    "section1Controller": "Mu ne <1>mai sarrafa bayani</1> don bayaninka na kai.",
+    "section2Title": "2. Bayanin Da Muke Tattarawa",
+    "section2Intro": "Za mu iya tattarawa da sarrafa bayanin masu zuwa:",
+    "section2AccountTitle": "A. Bayanin Asusu",
+    "section2AccountName": "Suna (idan an bayar)",
+    "section2AccountEmail": "Adireshin imel",
+    "section2AccountPassword": "Kalmar sirri (an rufe ta da shaida)",
+    "section2ContentTitle": "B. Abun Ciki Da Mai Amfani Ya Ƴirƴira",
+    "section2ContentReflections": "Tunani",
+    "section2ContentRatings": "Ƴimar motsin rai",
+    "section2ContentJournals": "Diary",
+    "section2ContentCheckIns": "Amsoshin rajista",
+    "section2UsageTitle": "C. Bayanin Amfani",
+    "section2UsageTimestamps": "Lokutan zaman",
+    "section2UsageFeature": "Amfani da fasali",
+    "section2UsageDevice": "Nau'in na'ura/burauza",
+    "section2UsageIp": "Adireshin IP (don aminci)",
+    "section2CommunicationTitle": "D. Bayanin Sadarwa",
+    "section2CommunicationSupport": "Saƴonnin da aka aika zuwa tallafi",
+    "section3Title": "3. Yadda Muke Amfani da Bayaninka",
+    "section3Intro": "Muna amfani da bayaninka don:",
+    "section3Provide": "Bayarwa da riƴe dandalin Theralink",
+    "section3Enable": "Baiwa kayan aikin daidaita motsin rai dama",
+    "section3Improve": "Inganta gogewar mai amfani",
+    "section3Monitor": "Bibiyar aiki da aminci",
+    "section3Respond": "Amsa buƴatun tallafi",
+    "section3Prevent": "Hana cin zarafi ko lalata dandalin",
+    "section3NoSell": "Ba mu sayar da bayaninka ba.",
+    "section4Title": "4. Tushen Shari'a Don Sarrafawa (UK GDPR)",
+    "section4Intro": "Muna sarrafa bayaninka ƴarƴashin:",
+    "section4Consent": "<1>Izini</1> , Lokacin da ka ƴirƴiri asusu kuma ka yi amfani da dandalin",
+    "section4LegitimateInterest": "<1>Sha'awa Mai Inganci</1> , Don inganta aiki da tabbatar da aminci",
+    "section4LegalObligation": "<1>Wajibin Shari'a</1> , Inda doka ta buƴata",
+    "section4Withdraw": "Za ka iya janye izinin a kowane lokaci ta sharewa asusunka.",
+    "section5Title": "5. Ajiye & Aminci na Bayani",
+    "section5Intro": "Muna ɗaukar matakan fasaha da na ƴungiya masu dacewa don kiyaye bayaninka.",
+    "section5Encrypted": "Dukkan bayani ana tura shi ta hanyar haɗuwa da aka rufe da shaida (HTTPS).",
+    "section5Stored": "Ana ajiye bayani a cikin tsare-tsaren tsarin mai aminci, da aka sarrafa.",
+    "section5Restricted": "An iyakance samun damar shiga tsarin gudanarwa.",
+    "section5Safeguards": "Muna aiwatar da matakan kariya daga shiga ba tare da izini ba.",
+    "section5NoSystem": "Yayin da muke aiwatar da matakan aminci masu ƴarfi, babu tsari da yake aminci 100%.",
+    "section6Title": "6. Ajiyewar Bayani",
+    "section6Intro": "Muna ajiye bayaninka:",
+    "section6Active": "Muddin asusunka yana aiki",
+    "section6Deletion": "Har sai ka buƴaci sharewa",
+    "section6Legal": "Ko kamar yadda wajibin shari'a ya buƴata",
+    "section6Inactive": "Asusun da ba su aiki ba za a iya share su bayan lokacin rashin aiki.",
+    "section7Title": "7. Hakkinka (UK GDPR)",
+    "section7Intro": "Kana da hakkin:",
+    "section7Access": "Samun bayaninka na kai",
+    "section7Correct": "Gyara bayani mara daidai",
+    "section7Deletion": "Buƴatar sharewa (Hakkin Sharewa)",
+    "section7Restrict": "Iyakance sarrafawa",
+    "section7Portability": "Buƴatar ɗaukar bayani",
+    "section7Object": "Ƴi sarrafawa",
+    "section7ExerciseContact": "Don amfani da hakkokinka, tuntuɴi:",
+    "section7RespondWithin": "Za mu amsa cikin wata ɗaya.",
+    "section8Title": "8. Raba Bayani",
+    "section8NoSellRent": "Ba mu sayar ko yin haya da bayaninka ba.",
+    "section8Intro": "Za mu iya raba bayani ne kawai da:",
+    "section8Hosting": "Masu bayar da hidimar tsare-tsaren asali",
+    "section8Analytics": "Masu bayar da bincike (idan ya shafi)",
+    "section8Ai": "Mai bayar da sarrafa AI (a yanzu Lovable AI Gateway), da ake amfani dashi don ƴirƴiri tambayoyin rajista, tunani, da amsoshin hirar Thera - ana aika abun cikin rajistarka da hirarka zuwa wannan mai bayarwa don samar da waɗancan amsoshin, bisa yarjejeniyar sarrafa bayani, kuma ba a amfani dashi don horar da samfurorinsa ba",
+    "section8Legal": "Hukumomin shari'a idan doka ta buƴata",
+    "section8ThirdParties": "Dukkan kamfanonin mutum na uku ana buƴatar su riƴe ƴa'idojin aminci na bayani.",
+    "section9Title": "9. Canja Wurin Ƴasa da Ƴasa",
+    "section9Body": "Idan an ajiye bayani a waje da Birtaniya, muna tabbatar da matakan kariya masu dacewa suna nan, kamar Daidaitattun Ƴa'idojin Yarjejeniya.",
+    "section10Title": "10. Sirri na Yara",
+    "section10Body": "Theralink ba don masu amfani ƴasa da shekaru 18 ba ne. Ba mu da gangan tattara bayani daga ƴanana ba.",
+    "section11Title": "11. Sanarwar Likitanci",
+    "section11NotMedical": "Theralink <1>ba hidimar likitanci ba ne</1> kuma bata bayar da jiyya, gano cuta, ko magani.",
+    "section11Crisis": "Idan kana fuskantar matsalar lafiyar hankali mai tsanani, tuntuɴi hidimomin gaggawa ko ƴwararre mai lasisi.",
+    "section12Title": "12. Canje-canjen Wannan Manufar",
+    "section12Body": "Za mu iya sabunta wannan Manufar Sirri lokaci zuwa lokaci. Za a sanya canje-canje a wannan shafin tare da sabon ranar fara aiki.",
+    "section13Title": "13. Tuntuɴa",
+    "section13Intro": "Idan kana da tambayoyi game da wannan manufar ko bayaninka:",
+    "section13Email": "Imel: <1>info@theralinkapp.me</1>",
+    "section13Location": "Wuri: Birtaniya"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Sharuɗɗan Hidima",
+    "pageTitle": "Sharuɗɗan Hidima",
+    "effectiveBadge": "Mai aiki nan take",
+    "lastUpdatedLine": "An sabunta na ƴarshe: <1>26 Maris 2026</1> · Waɗannan Sharuɗɗa suna tafiyar da amfaninka da Theralink wanda Theralink Ltd ke gudanarwa.",
+    "disclaimerBanner": "Theralink kayan aikin tallafi ne, <1>BA</1> hidimar gaggawa ko maganin asibiti ba. Idan kana cikin haɗari na nan take, kira hidimomin gaggawa yanzu.",
+    "contentsLabel": "Abubuwan Ciki",
+    "introParagraph": "Waɗannan Sharuɗɗan Hidima (\"Sharuɗɗa\") suna tafiyar da amfaninka da dandalin Theralink. Ta ƴirƴirar asusu ko amfani da hidimominmu, ka amince ka kasance ƴarƴashin waɗannan Sharuɗɗa. Don Allah ka karanta su a hankali.",
+    "contactHeading": "Tambayoyi game da waɗannan Sharuɗɗa?",
+    "contactSubheading": "Ƴungiyoyinmu na shari'a da sirri suna farin cikin taimakawa.",
+    "contactLegalLabel": "Tambayoyin shari'a:",
+    "contactDataLabel": "Buƴatun bayani:",
+    "contactGeneralLabel": "Gaba Ɗaya:",
+    "footerPrivacyPolicy": "Manufar Sirri",
+    "footerCrisisResources": "Albarkatun Gaggawa",
+    "footerBackToApp": "Koma zuwa Manhaja",
+    "section1": {
+      "title": "1. Girman Dandali",
+      "intro": "Theralink kayan aikin tallafin lafiyar rai na dijital ne da aka tsara don taimaka wa mutane da daidaita motsin rai, tunani, da atisayen taimakon kai da aka ja-goranta tsakanin zamuna na jiyya. Theralink BA hidimar jiyya ba, magani na asibiti, hidimar likitanci, ko dandalin tsoma baki na gaggawa ba ne.",
+      "para1": "Ta amfani da Theralink ka amince cewa:",
+      "bullet1": "Dandalin na ƴara wa, amma bai maye gurbin jiyya ta ƴwararru, shawarwari, ko kula ta likitanci ba.",
+      "bullet2": "Theralink an tsara shi don mutanen da suke da wahalhalu na motsin rai ko na hankali masu sauƴi zuwa matsakaici.",
+      "bullet3": "Idan kana fuskantar matsalolin lafiyar hankali masu tsanani ko mai hadaddi, ya kamata ka nemi tallafin ƴwararru mai cancanta."
+    },
+    "section2": {
+      "title": "2. Nauyin Asibiti & Sanarwar Gaggawa",
+      "intro": "Theralink bata ɗauke nauyin asibiti don kowane mai amfani ba. Dandalin bai bayar da gano cuta, rubutattun magani, ko kimantawa na asibiti ba.",
+      "sub1Heading": "A cikin gaggawar lafiyar hankali ko yanayin matsala:",
+      "sub1Bullet1": "Kira hidimomin gaggawa (misali, 999 a Birtaniya, 911 a Amurka).",
+      "sub1Bullet2": "Tuntuɴi layin gaggawa kamar Samaritans (116 123, Birtaniya) ko irinsa na gida.",
+      "sub1Bullet3": "Ziyarci A&E / sashin gaggawa da ya fi kusa dakai.",
+      "sub2Heading": "Iyakoki masu mahimmanci:",
+      "sub2Bullet1": "Idan ka bayyana tunanin kashe kai, cutar kai, ko haɗari na nan take ga kanka ko wasu, Theralink za ta nuna maka albarkatun gaggawa. Wannan fasalin aminci ne, ba tsoma baki na asibiti ba ne.",
+      "sub2Bullet2": "Theralink ba za ta iya tuntuɴar hidimomin gaggawa a madadinka ba.",
+      "sub2Bullet3": "Masu ba da shawarwarin kwantar da hankali a dandalin ƴwararru ne masu zaman kansu. Theralink bata ɗauki masu ba da shawarwarin kwantar da hankali aiki ba kuma bata karɴar alhakin shawara, hali, ko yanke shawarar asibiti na kowane mai ba da shawarwarin kwantar da hankali da yake amfani da dandalin ba."
+    },
+    "section3": {
+      "title": "3. Kariyar Bayani & Sirri",
+      "intro": "Ana ɗaukar sirrinka da kariyarsa da mahimmanci sosai. Bayanin lafiyar hankali an rarraba shi a matsayin bayani na Rukuni Na Musamman ƴarƴashin UK GDPR.",
+      "sub1Heading": "Yadda muke kiyaye bayaninka:",
+      "sub1Bullet1": "Dukkan bayani an rufe shi da shaida yayin ajiyewa (AES-256) da yayin tafiya (TLS 1.3).",
+      "sub1Bullet2": "Tsananin Aminci na Matakin Layi (RLS) na tabbatar kai kaɴai da mai ba ka shawarwarin kwantar da hankali da aka haɗa dakai za su iya samun damar bayaninka.",
+      "sub1Bullet3": "Ba mu sayar, yin haya, ko raba bayaninka na kai da kamfanonin mutum na uku don talla ba.",
+      "sub1Bullet4": "Rajistocin bincike na rubuta dukkan shiga zuwa bayani mai mahimmanci don lissafin alhaki.",
+      "sub2Heading": "Ajiyewar bayani:",
+      "sub2Bullet1": "Za ka iya buƴatar sharewar asusunka da bayaninka a kowane lokaci ta Saitunan Bayanin Kai.",
+      "sub2Bullet2": "Wasu bayanan bincike ba tare da suna ba za a iya ajiye su don inganta dandalin.",
+      "sub2Bullet3": "Don cikakkun bayanai, duba Manufar Sirrinmu a theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Nauyin Mai Amfani",
+      "intro": "Ta amfani da Theralink ka amince da:",
+      "bullet1": "Amfani da dandalin ne kawai don tallafin lafiyar hankali na kanka kuma ba don kowane manufa mara shari'a ba.",
+      "bullet2": "Bayar da bayani daidai yayin shigarwa da saitin asusu.",
+      "bullet3": "Kada ka raba takardun shigarka da wasu.",
+      "bullet4": "Kada ka gwada samun damar bayanin wasu masu amfani.",
+      "bullet5": "Nemi tallafin ƴwararru na gaggawa idan aminci naka yana cikin haɗari.",
+      "bullet6": "Girmama sauran membobin al'umma a Circles na Takwarori.",
+      "bullet7": "Kada ka yi amfani da dandalin don cin zarafi, barazana, ko cutar wasu.",
+      "para1": "Keta waɗannan sharuɗɗa na iya haifar da dakatar ko ƴarewar asusu."
+    },
+    "section5": {
+      "title": "5. Mahimmancin Bayanin Lafiyar Hankali",
+      "intro": "Kana fahimtar kuma ka amince cewa:",
+      "bullet1": "Bayanin da kake raba akan Theralink (rajistoci, shigarwar diary, hirar hira, bincike) bayani ne mai mahimmanci na lafiyar hankali.",
+      "bullet2": "Ana sarrafa wannan bayani don bayar da fasalolin tallafi na musamman.",
+      "bullet3": "Mai ba ka shawarwarin kwantar da hankali da aka haɗa (idan akwai) na iya samun bayanin da ka raba dasu a matsayin bangare na alaƴar jiyya naka.",
+      "bullet4": "Fahimtar da AI ta ƴirƴira ba binciken asibiti ba ne kuma bai kamata a dogara da shi haka ba.",
+      "bullet5": "Theralink na amfani da samfurin AI mai kiyaye sirri. Tattaunawarka da Thera (abokin tafiyar AI) ana amfani dasu ne kawai don bayar da amsoshi a cikin zaman."
+    },
+    "section6": {
+      "title": "6. Iyakancewar Alhaki",
+      "intro": "Zuwa iyaka mafi girma da doka ta yarda:",
+      "bullet1": "Theralink na bayar da dandalin \"kamar yadda yake\" ba tare da wata tabbatarwa ba.",
+      "bullet2": "Theralink bata da alhaki don duk damuwar motsin rai, cutarwa, ko sakamakon mara kyau da suka fito daga amfani da dandalin.",
+      "bullet3": "Theralink bata da alhakin hali ko shawarar masu ba da shawarwarin kwantar da hankali masu zaman kansu a dandalin.",
+      "bullet4": "Jimlar alhakin Theralink gareka don duk da'awa bazai wuce adadin da ka biya don hidimar a cikin watanni 12 na baya ba.",
+      "para1": "Waɗannan iyakoki basu shafi inda doka mai aiki ta hana ba (misali, a yanayin rashin kulawa mai girma ko zamba)."
+    },
+    "section7": {
+      "title": "7. Dokar Gudanarwa",
+      "intro": "Waɗannan Sharuɗɗa ana gudanar su ta dokokin Ingila da Wales. Duk wata takaddama da ta fito daga ko tare da waɗannan Sharuɗɗa za ta kasance ƴarƴashin ikon shari'a na musamman na kotunan Ingila da Wales.",
+      "bullet1": "Idan an sami wata tanadi na waɗannan Sharuɗɗa mara aiki, sauran tanade-tanaden za su ci gaba da aiki gaba ɗaya.",
+      "bullet2": "Rashin tilasta hakki ko tanadi na waɗannan Sharuɗɗa bazai ƴidaya a matsayin yafewar waɗannan hakkoki ba.",
+      "bullet3": "Waɗannan Sharuɗɗa sune cikakken yarjejeniya tsakaninku da Theralink game da amfaninka da dandalin."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Kimantawa na Tasirin Kariyar Bayani",
+    "pageDescription": "DPIA na Theralink. jerin bayani, tushen shari'a, haɗari, da magance su don sarrafa bayanin tallafin lafiyar hankali ƴarƴashin UK GDPR.",
+    "backToTrust": "Koma zuwa Amincewa & Aminci",
+    "title": "Kimantawa na Tasirin Kariyar Bayani",
+    "lastReviewed": "An bita na ƴarshe: {{date}}",
+    "intro": "Saboda Theralink tana sarrafa bayani da ya shafi tallafin lafiyar hankali, muna riƴe Kimantawa na Tasirin Kariyar Bayani bisa ƴa'idojin Mataki na 35 na UK GDPR daga ICO. Wannan shafin taƴaitaccen bayani ne na jama'a; cikakken takarda ta cikin gida ana bita aƴalla kowace shekara.",
+    "section1": {
+      "title": "1. Girman Sarrafawa",
+      "body": "Theralink dandalin tallafi mai tsari ne na daidaita kai da tsakanin zamuna wanda abokan ciniki suke amfani dashi tare, kuma da izinin, mai ba su shawarwarin kwantar da hankali. Ba hidimar likitanci ba ne. Nauyin asibiti na rage da mai ba da shawarwarin kwantar da hankali mai lasisi."
+    },
+    "section2": {
+      "title": "2. Jerin Bayani",
+      "headerCategory": "Rukunin Bayani",
+      "headerPurpose": "Manufa",
+      "headerRetention": "Ajiyewa",
+      "row1Category": "Asusu (imel, laƴabi)",
+      "row1Purpose": "Tabbatarwa",
+      "row1Retention": "Har sai an share asusu",
+      "row2Category": "Rajistocin yanayin rai / matsin lamba",
+      "row2Purpose": "Bin diddigin daidaita kai",
+      "row2Retention": "Har sai an share asusu",
+      "row3Category": "Tunani, diary",
+      "row3Purpose": "Abun ciki mallakar mai amfani",
+      "row3Retention": "Har sai an share asusu",
+      "row4Category": "Saƴonnin mai ba da shawarwarin kwantar da hankali, abokin ciniki",
+      "row4Purpose": "Sadarwa tsakanin zamuna",
+      "row4Retention": "Har sai wani bangare ya share",
+      "row5Category": "Bincike na asibiti (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Bin diddigin sakamako da izini",
+      "row5Retention": "Har sai an share asusu",
+      "row6Category": "Rajistocin bincike na samun damar mai ba da shawarwarin kwantar da hankali",
+      "row6Purpose": "Lissafin alhaki",
+      "row6Retention": "Watanni 24",
+      "row7Category": "Biyan kuɗi (masu ba da shawarwarin kwantar da hankali kawai)",
+      "row7Purpose": "Sarrafa rajista",
+      "row7Retention": "Kamar yadda dokar haraji ta buƴata"
+    },
+    "section3": {
+      "title": "3. Tushen Shari'a",
+      "bullet1": "<1>Izini (Mataki 6(1)(a) da Mataki 9(2)(a)):</1> Don ƴirƴirar asusu, abun ciki da ya shafi lafiyar hankali, da raba bayani da mai ba da shawarwarin kwantar da hankali.",
+      "bullet2": "<1>Kwangila (Mataki 6(1)(b)):</1> Don bayar da hidimar da mai amfani ya yi rajista don ita.",
+      "bullet3": "<1>Sha'awa mai inganci (Mataki 6(1)(f)):</1> Aminci na dandali, hana zagi, da rubutar bincike.",
+      "bullet4": "<1>Wajibin shari'a (Mataki 6(1)(c)):</1> Amsa buƴatun doka da sanarwar keta bayani."
+    },
+    "section4": {
+      "title": "4. Jerin Haɗari & Magance Su",
+      "likelihoodImpactLine": "Yiwuwa: {{likelihood}} · Tasiri: {{impact}}",
+      "risk1": {
+        "risk": "Samun damar asusun abokin ciniki ko abun ciki ba tare da izini ba",
+        "likelihood": "Ƴasa",
+        "impact": "Babba",
+        "mitigation1": "Aminci na Matakin Layi akan kowace tebur na bayanin mai amfani",
+        "mitigation2": "An tilasta kariya daga kalmomin sirri da suka ɓullo (HIBP)",
+        "mitigation3": "Tabbatarwa ta mataki biyu akwai don asusun masu ba da shawarwarin kwantar da hankali",
+        "mitigation4": "Babu rajista ba tare da suna ba; tabbatarwa bayyananne na alamar zaman"
+      },
+      "risk2": {
+        "risk": "Mai ba da shawarwarin kwantar da hankali yana ganin bayanin abokin ciniki mara daidai",
+        "likelihood": "Ƴasa ƴwarai",
+        "impact": "Babba",
+        "mitigation1": "Samun damar mai ba da shawarwarin kwantar da hankali ta hanyar tebur na alaƴa `therapist_clients`",
+        "mitigation2": "Ayyukan `SECURITY DEFINER` na sabar suna tilasta dubawar samun dama",
+        "mitigation3": "Kowane karatu mai mahimmanci na rubuta zuwa rajistar bincike wanda ba za a canza ba"
+      },
+      "risk3": {
+        "risk": "Keta bayani na mai bayarwa",
+        "likelihood": "Ƴasa",
+        "impact": "Babba",
+        "mitigation1": "Jerin masu sarrafa mataimaki iyakantacce, da aka bincika tare da SCC inda ya dace",
+        "mitigation2": "AES-256 yayin ajiyewa, TLS 1.3 yayin tafiya",
+        "mitigation3": "Tsarin amsa lamura da aka rubuta tare da sanarwar ICO na awa 72"
+      },
+      "risk4": {
+        "risk": "Sarrafa AI na abun ciki mai mahimmanci",
+        "likelihood": "Matsakaici",
+        "impact": "Matsakaici",
+        "mitigation1": "Babu horarwa akan bayanin mai amfani",
+        "mitigation2": "Buƴatu suna tafiya ta Lovable AI Gateway ƴarƴashin SCC",
+        "mitigation3": "Fasalolin AI suna buƴatar shigawa kuma an bayyana su a yare mai sauƴi"
+      },
+      "risk5": {
+        "risk": "Amfani da dandali ba daidai ba don tallafin gaggawa",
+        "likelihood": "Matsakaici",
+        "impact": "Babba",
+        "mitigation1": "Sanarwar koyaushe cewa Theralink ba hidimar gaggawa ba ne",
+        "mitigation2": "Gano kalma na kai masu amfani zuwa albarkatun gaggawa na gida a /get-help",
+        "mitigation3": "Ƴofar izinin aminci wajibi yayin shigarwa"
+      }
+    },
+    "section5": {
+      "title": "5. Haɗarin Da Ya Rage",
+      "body": "Bayan matakan da ke sama, an kimanta haɗarin da ya rage a matsayin <1>ƴasa</1>. Mafi girman gibi da ya rage shine rashin rahoton gwajin shiga mai zaman kansa; magance wannan yana cikin tsarin mu na aminci."
+    },
+    "section6": {
+      "title": "6. Bita",
+      "body": "Ana bitar wannan DPIA aƴalla kowace shekara, kuma duk lokacin da aka yi babban canji ga sarrafawa (misali, sabon mai sarrafa mataimaki, sabon rukunin bayani, sabon fasali wanda yake canza tushen shari'a)."
+    },
+    "section7": {
+      "title": "7. Tuntuɴa",
+      "contactLabel": "Mai tuntuɴa kariyar bayani:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Manufar Amsa Lamuran",
+    "pageDescription": "Yadda Theralink take gano, amsa, da sanar da masu amfani game da lamuran aminci ko bayani, bisa wajibin sanarwa na awa 72 na UK GDPR.",
+    "backToTrust": "Koma zuwa Amincewa & Aminci",
+    "title": "Manufar Amsa Lamuran",
+    "lastReviewed": "An bita na ƴarshe: {{date}}",
+    "section1": {
+      "title": "1. Manufa",
+      "body": "Wannan manufa na bayyana yadda Theralink take gano, iyakancewa, bincika, kuma sanar da masu ruwa da tsaki game da lamuran aminci ko bayanin kai. Yana akwai don masu ba da shawarwarin kwantar da hankali da abokan ciniki su san daidai abin da za a sa ran idan wani abu bai yi daidai ba."
+    },
+    "section2": {
+      "title": "2. Abin Da Ake Kiran Lamuran",
+      "bullet1": "Samun dama, bayyanawa, canzawa, ko rashin bayani na kai ba tare da izini ba.",
+      "bullet2": "Rushewar tsarin tabbatarwa ko asusun masu ba da shawarwarin kwantar da hankali.",
+      "bullet3": "Fadowar hidimar da yafi minti 30.",
+      "bullet4": "Gano rauni a manhaja wanda zai iya kai ga duk abubuwan da ke sama."
+    },
+    "section3": {
+      "title": "3. Gano",
+      "intro": "Ana gano lamuran ta hanyar:",
+      "bullet1": "Bibiyar dandalin ta atomatik da bin diddigin kuskure.",
+      "bullet2": "Bincikar aminci na lokaci-lokaci da bincikar bayanan bayani.",
+      "bullet3": "Bitar rajistar bincike don ayyuka masu mahimmanci (samun damar bayanin mai ba da shawarwarin kwantar da hankali, sharewar asusu, canjin matsayi).",
+      "bullet4": "Rahotanni daga masu amfani ko masu bincike na waje ta <1>info@theralinkapp.me</1> ko <2>shafinmu na bayyanawa mai alhaki</2>."
+    },
+    "section4": {
+      "title": "4. Jerin Lokacin Amsawa",
+      "bullet1": "<1>Cikin awa 1 na gano:</1> Tace rahoton, rarraba tsananin, kuma fara iyakancewa.",
+      "bullet2": "<1>Cikin awa 24:</1> Gano girma, masu amfani da suka shafa, da tushen matsalar.",
+      "bullet3": "<1>Cikin awa 72 na sanin keta bayani da ya cancanta:</1> Sanar da Ofishin Kwamishinan Bayani na Birtaniya (ICO) inda UK GDPR Mataki na 33 ya buƴata.",
+      "bullet4": "<1>Ba tare da jinkiri mara dalili ba:</1> Sanar da masu amfani da suka shafa kai tsaye (imel da a cikin manhaja) inda lamuran yake iya haifar da haɗari mai girma ga hakkoki da ƴanci (Mataki 34)."
+    },
+    "section5": {
+      "title": "5. Iyakancewa & Dawowa",
+      "bullet1": "Soke takardun shigar da suka samu matsala kuma canza duk wata lamba ko alamar da ta shafa.",
+      "bullet2": "Gyara raunin da ke ƴarƴashin matsalar kuma tabbatar da sake gwadawa.",
+      "bullet3": "Mayar da hidimar daga madadin bayani mai tsabta idan ingancin bayani ya shiga shakka. Ana riƴe madadin bayani kowace rana tare da dawowa a lokacin da ake buƴata akan tsarin da aka sarrafa.",
+      "bullet4": "Riƴe shaida don bitar bayan lamuran."
+    },
+    "section6": {
+      "title": "6. Sadarwa",
+      "body": "Sadarwa ga masu amfani za ta bayyana, da yare mai sauƴi: me ya faru, wane bayani ya shafa, me muka yi, me muke neman mai amfani ya yi, da yadda za a tuntuɴe mu da tambayoyi. Ba za mu ƴananta ba. Ba za mu jinkirta bayyanawa don kula da suna ba."
+    },
+    "section7": {
+      "title": "7. Bitar Bayan Lamuran",
+      "body": "Cikin kwana 14 na warwarewa muna yin bita ba tare da zargi ba kuma mu sabunta ikonmu, code, bibiya, ko wannan manufar don hana sake faruwa. Ana ƴara taƴaitaccen bayani da an rufe wasu bangarorinsa zuwa rajistar lamuranmu ta cikin gida."
+    },
+    "section8": {
+      "title": "8. Tuntuɴa",
+      "body": "Damuwar aminci ko sirri: <1>info@theralinkapp.me</1>. Bayanin bayyanawa mai alhaki a <2>shafinmu na bayyanawa mai alhaki</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Sauke PDF",
+    "title": "Manufar Kariya",
+    "effectiveDate": "Ranar Fara Aiki: {{date}}",
+    "section1": {
+      "title": "1. Manufa",
+      "body": "Wannan manufa na bayyana hanyar Theralink don kiyaye masu amfani waɗanda suke iya kasancewa cikin haɗarin cutarwa. Theralink kayan aikin tallafi mai tsari ne. <1>ba hidimar gaggawa ba ne</1>. amma muna ɗaukar hakkin kulawar mu da mahimmanci."
+    },
+    "crisisResources": {
+      "title": "Albarkatun gaggawa don ƴasarka",
+      "body": "Zaɴi ƴasarka don ganin layukan gaggawa da suka shafa ka. Theralink bata taɴa tattara madaidaicin wurinka ba; zaɴin na hannu ne kuma za ka iya canza shi a kowane lokaci."
+    },
+    "section2": {
+      "title": "2. Girma",
+      "body": "Wannan manufa na shafar dukkan masu amfani, masu ba da shawarwarin kwantar da hankali, masu kulawa, da ma'aikata da suke mu'amala da dandalin Theralink."
+    },
+    "section3": {
+      "title": "3. Gano Gaggawa Na Atomatik",
+      "intro": "Theralink na aiwatar da bibiya ta atomatik don gano alamun matsala mai tsanani:",
+      "bullet1": "Kalmomi da jimloli masu alaƴa da cutar kai ko tunanin kashe kai a rajistoci da shigarwar diary",
+      "bullet2": "Maki na yanayin rai mara ƴasa na dindindin (yanayin rai ≤ 2 na kwana 3+ a jere)",
+      "bullet3": "Alamomin ji na gaggawa bayyananne da aka zaɴa yayin rajistoci",
+      "whenDetected": "Lokacin da aka gano, dandalin nan take:",
+      "detectedBullet1": "Na nuna albarkatun gaggawa don ƴasar da mai amfani ya zaɴa (Theralink bata taɴa tattara madaidaicin wuri ba). Ana nuna layukan ƴasa da aka tabbatar inda muke dasu, da hanya zuwa kundin layukan taimako na ƴasa da ƴasa a duk sauran wurare",
+      "detectedBullet2": "Na ƴirƴirar tutar haɗari da take bayyana ga mai ba da shawarwarin kwantar da hankali da aka haɗa da mai amfani, idan suna dashi. Wannan gayyata ce ta ƴoƴarin mafi kyau don mai ba da shawarwarin kwantar da hankali ya bita, ba bibiya a lokaci na gaskiya ba, kuma za a iya gan ta awowi ko kwanaki daga baya",
+      "detectedBullet3": "Na bayar da damar shiga kayan aikin kwantar da hankali na Emergency Calm"
+    },
+    "section4": {
+      "title": "4. Nauyin Masu Ba da Shawarwarin Kwantar da Hankali",
+      "intro": "Masu ba da shawarwarin kwantar da hankali da suke amfani da Theralink suna riƴe <1>cikakken nauyin asibiti</1> don abokan cinikinsu:",
+      "bullet1": "Bita tutocin haɗari nan take lokacin da aka sanar",
+      "bullet2": "Riƴe tsarin kariyar kansu bisa hukumar ƴwararru da mai kula da doka da ya shafi inda suke aiki",
+      "bullet3": "Ƴaukaka damuwa ta tsarin gudanarwar asibiti na kansu",
+      "bullet4": "Rubuta ayyukan kariya a cikin rajistocinsu na ƴwararru"
+    },
+    "section5": {
+      "title": "5. Nauyin Masu Kulawa",
+      "intro": "Masu kulawa na Circle na Takwarori dole su:",
+      "bullet1": "Kammala horon sanin kariya kafin kulawa",
+      "bullet2": "Shiga tsakani idan mahalarci ya bayyana haɗarin cutarwa yayin zaman",
+      "bullet3": "Juya mahalarta zuwa albarkatun gaggawa kuma bayar da rahoton lamura ta rajistar kulawa",
+      "bullet4": "Kada su taɴa ƴoƴarin bayar da jiyya ko shawarar asibiti a cikin circles"
+    },
+    "section6": {
+      "title": "6. Iyakokin Dandali",
+      "intro": "Theralink <1>ba hidimar gaggawa ba ne</1>. Dandalin:",
+      "bullet1": "Bai bibiyi abun cikin mai amfani a lokaci na gaskiya ba. Ana bitar tutocin haɗari da masu ba da shawarwarin kwantar da hankali lokacin da suka sake yin aiki, ba nan take ba",
+      "bullet2": "Bai maye gurbin hukuncin asibiti na ƴwararru ba",
+      "bullet3": "Bazai iya aika mai amfani zuwa hidimomin gaggawa a madadinsu ba",
+      "bullet4": "Na dogara akan gano ta atomatik wanda bazai iya kama dukkan yanayi ba"
+    },
+    "section7": {
+      "title": "7. Bayani da Sirri",
+      "intro": "Ana sarrafa damuwar kariya cikin tsanani na sirri. Ana raba bayani ne kawai:",
+      "bullet1": "Tare da mai ba da shawarwarin kwantar da hankali da aka haɗa da mai amfani",
+      "bullet2": "Tare da hidimomin gaggawa idan akwai barazana na nan take ga rai (kamar yadda doka take buƴata)",
+      "bullet3": "Kamar yadda wajibin shari'a ko mai kula da doka ya buƴata"
+    },
+    "section8": {
+      "title": "8. Yara da Matasa",
+      "body": "Theralink ba don masu amfani ƴasa da shekaru 18 ba ne. Idan mun gane mai amfani ƴasa da shekaru 18 ne, za a dakatar da asusunsu kuma za a ɗauki matakan da suka dace bisa dokar kariya da ta shafi ƴasar mai amfani."
+    },
+    "section9": {
+      "title": "9. Birtaniya",
+      "body": "Wannan sashe na shafar masu amfani da masu ba da shawarwarin kwantar da hankali a Birtaniya. A duk sauran wurare, sassan gaba ɗaya da ke sama suna aiki kuma hidimominku na ƴasa, masu kula da doka da dokokinku suka maye gurbinsu.",
+      "bullet1": "Hidimomin gaggawa: 999. Taimakon likitanci na NHS mara gaggawa: 111.",
+      "bullet2": "Samaritans: kira 116 123, kyauta, awa 24 kowace rana, kowace rana.",
+      "bullet3": "Shout: aika rubutu SHOUT zuwa 85258 don tallafi ta rubutu kyauta, awa 24.",
+      "bullet4": "Ana tsammanin masu ba da shawarwarin kwantar da hankali na Birtaniya su bi buƴatun kariya na hukumar ƴwararrunsu, kamar BACP, UKCP ko BPS.",
+      "bullet5": "Dokar kariya ta Birtaniya, wanda ya haɗa da Dokar Yara 1989 da 2004 da Dokar Kulawa 2014, na shafar damuwar da aka ƴirƴira game da masu amfani a Birtaniya.",
+      "bullet6": "Za a iya ƴirƴirar damuwar kariyar bayani a Birtaniya da Ofishin Kwamishinan Bayani (ICO).",
+      "outsideUk": "Idan kana waje da Birtaniya, yi amfani da zaɴin ƴasa a sama don ganin layukan gaggawa da suka shafa inda kake."
+    },
+    "section10": {
+      "title": "10. Bita",
+      "body": "Ana bitar wannan manufa kowace shekara kuma an sabunta ta kamar yadda ake buƴata don nuna canje-canje a dokoki, ikon dandali, ko jagororin aiki mafi kyau daga masu kula da doka da hukumomin ƴwararru da suka dace."
+    },
+    "section11": {
+      "title": "11. Tuntuɴa",
+      "email": "Imel: <1>info@theralinkapp.me</1>",
+      "location": "Wuri: Birtaniya"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Manufar Kariya",
+      "effectiveDateLine": "Ranar Fara Aiki: {{date}}",
+      "section1Title": "1. Manufa",
+      "section1Body": "Wannan manufa na bayyana hanyar Theralink don kiyaye masu amfani waɗanda suke iya kasancewa cikin haɗarin cutarwa. Theralink kayan aikin tallafi mai tsari ne. ba hidimar gaggawa ba ne. amma muna ɗaukar hakkin kulawar mu da mahimmanci.",
+      "section2Title": "2. Girma",
+      "section2Body": "Wannan manufa na shafar dukkan masu amfani, masu ba da shawarwarin kwantar da hankali, masu kulawa, da ma'aikata da suke mu'amala da dandalin Theralink.",
+      "section3Title": "3. Gano Gaggawa Na Atomatik",
+      "section3Intro": "Theralink na aiwatar da bibiya ta atomatik don gano alamun matsala mai tsanani:",
+      "section3Bullet1": "• Kalmomi da jimloli masu alaƴa da cutar kai ko tunanin kashe kai a rajistoci da shigarwar diary",
+      "section3Bullet2": "• Maki na yanayin rai mara ƴasa na dindindin (yanayin rai ≤ 2 na kwana 3+ a jere)",
+      "section3Bullet3": "• Alamomin ji na gaggawa bayyananne da aka zaɴa yayin rajistoci",
+      "section3WhenDetected": "Lokacin da aka gano, dandalin nan take:",
+      "section3DetectedBullet1": "• Na nuna albarkatun gaggawa don ƴasar da mai amfani ya zaɴa, ko kundin layukan taimako na ƴasa da ƴasa",
+      "section3DetectedBullet2": "• Na ƴirƴirar tutar haɗari da take bayyana ga mai ba da shawarwarin kwantar da hankali da aka haɗa (ƴoƴarin mafi kyau, ba bibiya a lokaci na gaskiya ba)",
+      "section3DetectedBullet3": "• Na bayar da damar shiga kayan aikin kwantar da hankali na Emergency Calm",
+      "section4Title": "4. Nauyin Masu Ba da Shawarwarin Kwantar da Hankali",
+      "section4Intro": "Masu ba da shawarwarin kwantar da hankali da suke amfani da Theralink suna riƴe cikakken nauyin asibiti don abokan cinikinsu. Musamman:",
+      "section4Bullet1": "• Bita tutocin haɗari nan take lokacin da aka sanar",
+      "section4Bullet2": "• Riƴe tsarin kariyar kansu bisa hukumar ƴwararru da mai kula da doka da ya shafi inda suke aiki",
+      "section4Bullet3": "• Ƴaukaka damuwa ta tsarin gudanarwar asibiti na kansu",
+      "section4Bullet4": "• Rubuta ayyukan kariya a cikin rajistocinsu na ƴwararru",
+      "section5Title": "5. Nauyin Masu Kulawa",
+      "section5Intro": "Masu kulawa na Circle na Takwarori dole su:",
+      "section5Bullet1": "• Kammala horon sanin kariya kafin kulawa",
+      "section5Bullet2": "• Shiga tsakani idan mahalarci ya bayyana haɗarin cutarwa yayin zaman",
+      "section5Bullet3": "• Juya mahalarta zuwa albarkatun gaggawa kuma bayar da rahoton lamura ta rajistar kulawa",
+      "section5Bullet4": "• Kada su taɴa ƴoƴarin bayar da jiyya ko shawarar asibiti a cikin circles",
+      "section6Title": "6. Iyakokin Dandali",
+      "section6Intro": "Theralink ba hidimar gaggawa ba ne. Dandalin:",
+      "section6Bullet1": "• Bazai iya tabbatar bibiya a lokaci na gaskiya na duk abun cikin mai amfani ba",
+      "section6Bullet2": "• Bai maye gurbin hukuncin asibiti na ƴwararru ba",
+      "section6Bullet3": "• Bazai iya aika mai amfani zuwa hidimomin gaggawa a madadinsu ba",
+      "section6Bullet4": "• Na dogara akan gano ta atomatik wanda bazai iya kama dukkan yanayi ba",
+      "section7Title": "7. Bayani da Sirri",
+      "section7Intro": "Ana sarrafa damuwar kariya cikin tsanani na sirri. Ana raba bayani ne kawai:",
+      "section7Bullet1": "• Tare da mai ba da shawarwarin kwantar da hankali da aka haɗa da mai amfani",
+      "section7Bullet2": "• Tare da hidimomin gaggawa idan akwai barazana na nan take ga rai (kamar yadda doka take buƴata)",
+      "section7Bullet3": "• Kamar yadda wajibin shari'a ko mai kula da doka ya buƴata",
+      "section8Title": "8. Yara da Matasa",
+      "section8Body": "Theralink ba don masu amfani ƴasa da shekaru 18 ba ne. Idan mun gane mai amfani ƴasa da shekaru 18 ne, za a dakatar da asusunsu kuma za a ɗauki matakan da suka dace bisa dokar kariya da ta shafi ƴasar mai amfani.",
+      "section9Title": "9. Birtaniya",
+      "section9Intro": "Wannan sashe na shafar masu amfani da masu ba da shawarwarin kwantar da hankali a Birtaniya. A duk sauran wurare, sassan gaba ɗaya da ke sama suna aiki kuma hidimominku na ƴasa, masu kula da doka da dokokinku suka maye gurbinsu.",
+      "section9Bullet1": "• Hidimomin gaggawa: 999. Taimakon likitanci na NHS mara gaggawa: 111.",
+      "section9Bullet2": "• Samaritans: kira 116 123, kyauta, awa 24 kowace rana, kowace rana.",
+      "section9Bullet3": "• Shout: aika rubutu SHOUT zuwa 85258 don tallafi ta rubutu kyauta, awa 24.",
+      "section9Bullet4": "• Ana tsammanin masu ba da shawarwarin kwantar da hankali na Birtaniya su bi buƴatun kariya na hukumar ƴwararrunsu, kamar BACP, UKCP ko BPS.",
+      "section9Bullet5": "• Dokar kariya ta Birtaniya, wanda ya haɗa da Dokar Yara 1989 da 2004 da Dokar Kulawa 2014, na shafar damuwar da aka ƴirƴira game da masu amfani a Birtaniya.",
+      "section9Bullet6": "• Za a iya ƴirƴirar damuwar kariyar bayani a Birtaniya da Ofishin Kwamishinan Bayani (ICO).",
+      "section10Title": "10. Bita",
+      "section10Body": "Ana bitar wannan manufa kowace shekara kuma an sabunta ta kamar yadda ake buƴata don nuna canje-canje a dokoki, ikon dandali, ko jagororin aiki mafi kyau daga masu kula da doka da hukumomin ƴwararru da suka dace.",
+      "section11Title": "11. Tuntuɴa",
+      "section11Line1": "Damuwar kariya: info@theralinkapp.me",
+      "section11Line2": "Wuri: Birtaniya",
+      "footerLine": "Theralink. Manufar Kariya. Shafi {{page}} na {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Bayyanawa Mai Alhaki",
+    "pageDescription": "Yadda za a bayar da rahoton rauni na aminci a Theralink, abin da za a sa ran, da ƴa'idojin gwajin mafakar aminci.",
+    "backToTrust": "Koma zuwa Amincewa & Aminci",
+    "title": "Bayyanawa Mai Alhaki",
+    "lastReviewed": "An bita na ƴarshe: {{date}}",
+    "section1": {
+      "title": "Yadda Za A Bayar Da Rahoto",
+      "body": "Aika imel zuwa <1>info@theralinkapp.me</1> tare da cikakkun bayanin duk wata rauni ta aminci da ka samu. Haɗa da URL ko hanyar da ta shafa, matakan sake maimaitawa, da tasirin da kake ganin tana dashi. Hotunan allo ko gajeren rikodi na taimakawa."
+    },
+    "section2": {
+      "title": "Abin Da Za A Sa Ran",
+      "bullet1": "Muna tabbatar da karɴar kowane rahoto cikin awa 72.",
+      "bullet2": "Muna bincika da gaskiya kuma muna sabunta ka yayin da muke aiki akan gyara.",
+      "bullet3": "Za mu ba ka yabo a fili idan kana so, da zarar an warware matsalar."
+    },
+    "section3": {
+      "title": "Ƴa'idojin Gwaji",
+      "body": "Theralink na riƴe bayanin lafiyar hankali mai mahimmanci, don haka don Allah kada ka yi gwaje-gwaje da za su iya ragewa hidimar ga masu amfani na gaskiya. Wannan na nufin babu bincike ta atomatik na hanyoyin da aka tabbatar, babu gwajin hana hidima, babu yaudarar zamantakewa na ma'aikata ko masu ba da shawarwarin kwantar da hankali, da babu samun dama, canzawa, ko riƴe bayanin wani mutum dabam. Yi amfani da asusun gwajin kanka inda zai yiwu."
+    },
+    "section4": {
+      "title": "Manufar Da Za A Iya Karantawa Da Na'ura",
+      "body": "An buga adireshin tuntuɴa guda a fayilin aminci na mu da za a iya karantawa da na'ura a <1>/.well-known/security.txt</1>. Cikakken tsarinmu na sarrafa lamuran yana cikin <2>Manufar Amsa Lamuran</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Sauke PDF",
+    "title": "Manufar Amfani Mai Dacewa",
+    "effectiveDate": "Ranar Fara Aiki: {{date}}",
+    "section1": {
+      "title": "1. Manufa",
+      "body": "Wannan Manufar Amfani Mai Dacewa (\"AUP\") na bayyana dokoki da tsammani ga dukkan masu amfani da dandalin Theralink. Yana akwai don riƴe yanayi mai aminci, mai tallafi, da ƴwararru ga kowa."
+    },
+    "section2": {
+      "title": "2. Girma",
+      "body": "Wannan manufa na shafar dukkan masu amfani wanda ya haɗa da mutane, masu ba da shawarwarin kwantar da hankali, masu kulawa, da admin na ƴungiya."
+    },
+    "section3": {
+      "title": "3. Amfani Mai Dacewa",
+      "intro": "Za ka iya amfani da Theralink don:",
+      "bullet1": "Kammala rajistoci, tunani, da shigarwar diary don daidaita motsin rai na kanka",
+      "bullet2": "Shiga Circles na Tallafin Takwarori ta hanya mai girmamawa",
+      "bullet3": "Yi amfani da hanyoyin da aka ja-goranta da albarkatun laburaren fasaha don girman kai",
+      "bullet4": "Yi sadarwa da mai ba ka shawarwarin kwantar da hankali ta dandalin",
+      "bullet5": "Sarrafa aikin jiyyar ka (masu ba da shawarwarin kwantar da hankali)"
+    },
+    "section4": {
+      "title": "4. Hali Da Aka Haramta",
+      "intro": "Dole ne kada ka:",
+      "bullet1": "Yi amfani da dandalin don cin zarafi, zalunta, barazanta, ko tsoratar da wasu masu amfani",
+      "bullet2": "Raba bayanin kai na wani mai amfani ba tare da izini ba",
+      "bullet3": "Rubuta abun ciki da ya ƴarfafa cutar kai, tashin hankali, ko ayyuka ba na shari'a ba",
+      "bullet4": "Nuna asalinka ko takardun shaidarku na ƴwararru ta ƴarya",
+      "bullet5": "Yi amfani da dandalin don neman kuɗi na kasuwanci wanda ba ya shafi hidimomin jiyya",
+      "bullet6": "Gwada samun damar bayanin wasu masu amfani ko wucewa matakan aminci",
+      "bullet7": "Yi amfani da rubutattun atomatik, bots, ko masu zazzage bayani akan dandalin",
+      "bullet8": "Ɗora fayiloli ko code mai cutarwa",
+      "bullet9": "Yi amfani da fasalolin AI don ƴirƴiri abun ciki mai cutarwa, yaudara, ko mai haɗari ta asibiti"
+    },
+    "section5": {
+      "title": "5. Halin Circle na Takwarori",
+      "intro": "A cikin Circles na Tallafin Takwarori, ƴarin dokoki suna aiki:",
+      "bullet1": "Girmama sirri. kada ka raba abin da wasu suka bayyana waje da circle",
+      "bullet2": "Kada ka bayar da shawarar asibiti idan ba ƴwararre mai cancanta kaba",
+      "bullet3": "Bi umarnin mai kulawa",
+      "bullet4": "Yi amfani da jimlolin \"Ni\" kuma guji yare mai gaba-da-gaba"
+    },
+    "section6": {
+      "title": "6. Ma'aunin Abun Ciki",
+      "intro": "Dukkan abun cikin da ka ƴirƴira bai kamata ya ƴunshi:",
+      "bullet1": "Maganar ƴiyayya ko abun ciki mai wariya",
+      "bullet2": "Abun ciki na jima'i bayyananne",
+      "bullet3": "Abun ciki da ya keta hakkin mallakar ilimi",
+      "bullet4": "Shara ko abun ciki mai maimaitawa mai ɗyagude"
+    },
+    "section7": {
+      "title": "7. Aiwatarwa",
+      "intro": "Keta wannan manufa na iya haifar da:",
+      "bullet1": "Gargaɗi na hukuma",
+      "bullet2": "Dakatar na wani lokaci na fasalolin asusu",
+      "bullet3": "Cirewa daga Circles na Tallafin Takwarori",
+      "bullet4": "Ƴarewar asusu har abada",
+      "bullet5": "Bayar da rahoto ga hukumomin da suka dace idan doka ta buƴata",
+      "closing": "Theralink na aiki da <1>tsarin gargaɗi uku</1> don keta da ba su da tsanani sosai. Keta masu tsanani (misali, barazanar tashin hankali, zamba na takardar shaida) na iya haifar da ƴarewa nan take."
+    },
+    "section8": {
+      "title": "8. Bayar da Rahoton Keta",
+      "body": "Idan ka ga keta, bayar da rahoto zuwa <1>info@theralinkapp.me</1> ko ta tsarin bayar da rahoton kulawa a cikin manhaja. Ana bitar dukkan rahotanni cikin sirri."
+    },
+    "section9": {
+      "title": "9. Canje-canjen Wannan Manufar",
+      "body": "Za mu iya sabunta wannan AUP lokaci zuwa lokaci. Za a sanar da canje-canje masu mahimmanci ta dandalin. Ci gaba da amfani na nufin amincewa da sabuwar manufar."
+    },
+    "section10": {
+      "title": "10. Tuntuɴa",
+      "email": "Imel: <1>info@theralinkapp.me</1>",
+      "location": "Wuri: Birtaniya"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Manufar Amfani Mai Dacewa",
+      "effectiveDateLine": "Ranar Fara Aiki: {{date}}",
+      "section1Title": "1. Manufa",
+      "section1Body": "Wannan Manufar Amfani Mai Dacewa (\"AUP\") na bayyana dokoki da tsammani ga dukkan masu amfani da dandalin Theralink. Yana akwai don riƴe yanayi mai aminci, mai tallafi, da ƴwararru ga kowa.",
+      "section2Title": "2. Girma",
+      "section2Body": "Wannan manufa na shafar dukkan masu amfani wanda ya haɗa da mutane, masu ba da shawarwarin kwantar da hankali, masu kulawa, da admin na ƴungiya.",
+      "section3Title": "3. Amfani Mai Dacewa",
+      "section3Intro": "Za ka iya amfani da Theralink don:",
+      "section3Bullet1": "• Kammala rajistoci, tunani, da shigarwar diary don daidaita motsin rai na kanka",
+      "section3Bullet2": "• Shiga Circles na Tallafin Takwarori ta hanya mai girmamawa",
+      "section3Bullet3": "• Yi amfani da hanyoyin da aka ja-goranta da albarkatun laburaren fasaha don girman kai",
+      "section3Bullet4": "• Yi sadarwa da mai ba ka shawarwarin kwantar da hankali ta dandalin",
+      "section3Bullet5": "• Sarrafa aikin jiyyar ka (masu ba da shawarwarin kwantar da hankali)",
+      "section4Title": "4. Hali Da Aka Haramta",
+      "section4Intro": "Dole ne kada ka:",
+      "section4Bullet1": "• Yi amfani da dandalin don cin zarafi, zalunta, barazanta, ko tsoratar da wasu masu amfani",
+      "section4Bullet2": "• Raba bayanin kai na wani mai amfani ba tare da izini ba",
+      "section4Bullet3": "• Rubuta abun ciki da ya ƴarfafa cutar kai, tashin hankali, ko ayyuka ba na shari'a ba",
+      "section4Bullet4": "• Nuna asalinka ko takardun shaidarku na ƴwararru ta ƴarya",
+      "section4Bullet5": "• Yi amfani da dandalin don neman kuɗi na kasuwanci wanda ba ya shafi hidimomin jiyya",
+      "section4Bullet6": "• Gwada samun damar bayanin wasu masu amfani ko wucewa matakan aminci",
+      "section4Bullet7": "• Yi amfani da rubutattun atomatik, bots, ko masu zazzage bayani akan dandalin",
+      "section4Bullet8": "• Ɗora fayiloli ko code mai cutarwa",
+      "section4Bullet9": "• Yi amfani da fasalolin AI don ƴirƴiri abun ciki mai cutarwa, yaudara, ko mai haɗari ta asibiti",
+      "section5Title": "5. Halin Circle na Takwarori",
+      "section5Intro": "A cikin Circles na Tallafin Takwarori, ƴarin dokoki suna aiki:",
+      "section5Bullet1": "• Girmama sirri. kada ka raba abin da wasu suka bayyana waje da circle",
+      "section5Bullet2": "• Kada ka bayar da shawarar asibiti idan ba ƴwararre mai cancanta kaba",
+      "section5Bullet3": "• Bi umarnin mai kulawa",
+      "section5Bullet4": "• Yi amfani da jimlolin \"Ni\" kuma guji yare mai gaba-da-gaba",
+      "section6Title": "6. Ma'aunin Abun Ciki",
+      "section6Intro": "Dukkan abun cikin da ka ƴirƴira (shigarwar diary, tunani, saƴonnin circle) bai kamata ya ƴunshi:",
+      "section6Bullet1": "• Maganar ƴiyayya ko abun ciki mai wariya",
+      "section6Bullet2": "• Abun ciki na jima'i bayyananne",
+      "section6Bullet3": "• Abun ciki da ya keta hakkin mallakar ilimi",
+      "section6Bullet4": "• Shara ko abun ciki mai maimaitawa mai ɗyagude",
+      "section7Title": "7. Aiwatarwa",
+      "section7Intro": "Keta wannan manufa na iya haifar da:",
+      "section7Bullet1": "• Gargaɗi na hukuma",
+      "section7Bullet2": "• Dakatar na wani lokaci na fasalolin asusu",
+      "section7Bullet3": "• Cirewa daga Circles na Tallafin Takwarori",
+      "section7Bullet4": "• Ƴarewar asusu har abada",
+      "section7Bullet5": "• Bayar da rahoto ga hukumomin da suka dace idan doka ta buƴata",
+      "section7Closing": "Theralink na aiki da tsarin gargaɗi uku don keta da ba su da tsanani sosai. Keta masu tsanani (misali, barazanar tashin hankali, zamba na takardar shaida) na iya haifar da ƴarewa nan take.",
+      "section8Title": "8. Bayar da Rahoton Keta",
+      "section8Body": "Idan ka ga keta wannan manufa, bayar da rahoto zuwa info@theralinkapp.me ko ta tsarin bayar da rahoton kulawa a cikin manhaja. Ana bitar dukkan rahotanni cikin sirri.",
+      "section9Title": "9. Canje-canjen Wannan Manufar",
+      "section9Body": "Za mu iya sabunta wannan AUP lokaci zuwa lokaci. Za a sanar da canje-canje masu mahimmanci ta dandalin. Ci gaba da amfani na nufin amincewa da sabuwar manufar.",
+      "section10Title": "10. Tuntuɴa",
+      "section10Line1": "Imel: info@theralinkapp.me",
+      "section10Line2": "Wuri: Birtaniya",
+      "footerLine": "Theralink. Manufar Amfani Mai Dacewa. Shafi {{page}} na {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Sauke PDF",
+    "title": "Yarjejeniyar Sarrafa Bayani",
+    "effectiveDate": "Ranar Fara Aiki: {{date}}",
+    "section1": {
+      "title": "1. Bangarorin",
+      "intro": "Wannan Yarjejeniyar Sarrafa Bayani (\"DPA\") an shiga ta tsakanin:",
+      "bullet1": "<1>Mai Ba da Shawarwarin Kwantar da Hankali</1> (\"Mai Sarrafa Bayani\"). ƴwararren da aka yi rajista wanda yake amfani da Theralink don sarrafa alaƴoƴin abokan ciniki.",
+      "bullet2": "<1>Theralink</1> (\"Mai Sarrafa\"). dandalin da aka gudanar daga Birtaniya wanda yake sarrafa bayanin kai bisa madadin Mai Sarrafarsa."
+    },
+    "section2": {
+      "title": "2. Ma'anoni",
+      "body": "\"Bayanin Kai\", \"Sarrafawa\", \"Batun Bayani\", \"Ƴaramin Mai Sarrafa\", da \"Hukumar Kula\" suna da ma'anonin da aka bayar a <1>UK GDPR</1> da <3>Dokar Kariyar Bayani 2018</3>."
+    },
+    "section3": {
+      "title": "3. Girma da Manufa",
+      "body1": "Theralink na sarrafa bayanin kai ne kawai don manufar bayar da taron mai ba da shawarwarin kwantar da hankali, wanda ya haɗa da: sarrafa alaƴar abokin ciniki, bayanan zaman, tsara lokaci, bin diddigin sakamako, da shirin zaman da AI ke taimakawa.",
+      "body2": "<1>Batutuwan bayani:</1> Abokan cinikin mai ba da shawarwarin kwantar da hankali da aka yi rajista a dandalin Theralink.",
+      "body3": "<1>Rukunonin bayani:</1> Suna, imel, bayanin rajistar yanayin rai, shigarwar diary, bayanan zaman, makin bincike, da sadarwar mai ba da shawarwarin kwantar da hankali-abokin ciniki."
+    },
+    "section4": {
+      "title": "4. Nauyin Mai Sarrafa",
+      "intro": "Theralink za ta:",
+      "bullet1": "Sarrafa bayanin kai ne kawai bisa umarnin da aka rubuta daga Mai Sarrafa.",
+      "bullet2": "Tabbatar mutanen da aka ba izinin sarrafa bayanin kai suna ƴarƴashin wajibin sirri.",
+      "bullet3Intro": "Aiwatar da matakan fasaha da ƴungiya masu dacewa bisa Mataki 32 UK GDPR:",
+      "bullet3Sub1": "Rufuffin shaida AES-256 yayin ajiyewa da TLS 1.3 yayin tafiya",
+      "bullet3Sub2": "Aminci na Matakin Layi wanda yake tabbatar rabuwar bayani tsakanin masu ba da shawarwarin kwantar da hankali da abokan ciniki",
+      "bullet3Sub3": "Kimantawar aminci na yau da kullum da bincikar samun dama",
+      "bullet4": "Kada ta shiga da wani mai sarrafa dabam ba tare da izinin rubutu na farko ba.",
+      "bullet5": "Taimaka wa Mai Sarrafa amsa buƴatun batun bayani (samun dama, gyara, sharewa, ɗaukar bayani).",
+      "bullet6": "Share ko mayar da dukkan bayanin kai bayan ƴarewa, sai dai doka ta buƴaci ajiyewa.",
+      "bullet7": "Baiwa dukkan bayanin da ake buƴata don nuna bin doka kuma baiwa damar bincike."
+    },
+    "section5": {
+      "title": "5. Ƴanana Masu Sarrafa",
+      "intro": "Theralink na amfani da waɗannan rukunonin ƴanana masu sarrafa:",
+      "bullet1": "Tsarin ajiyar gajimare (ajiyar bayani da lissafi)",
+      "bullet2": "Hidimomin tabbatarwa (tabbatar asali)",
+      "bullet3": "Masu bayar da samfurin AI (shirin zaman. babu bayani da aka riƴe daga mai bayarwa)",
+      "notice": "Za a sanar da Mai Sarrafa game da duk canje-canje zuwa ƴanana masu sarrafa tare da <1>sanarwar kwana 30</1>."
+    },
+    "section6": {
+      "title": "6. Sanarwar Keta Bayani",
+      "intro": "Theralink za ta sanar da Mai Sarrafa <1>ba tare da jinkiri mara dalili ba</1> (kuma cikin awa 72) bayan ta gane keta bayani na kai, tana bayar da:",
+      "bullet1": "Nau'in keta wanda ya haɗa da rukunoni da adadin batutuwan bayani da suka shafa kusan",
+      "bullet2": "Bayanin tuntuɴa na mai tuntuɴa kariyar bayani",
+      "bullet3": "Sakamakon mai yiwuwa na keta",
+      "bullet4": "Matakan da aka ɗauka ko aka shawarta don magance keta"
+    },
+    "section7": {
+      "title": "7. Canja Wurin Ƴasa da Ƴasa",
+      "body": "Inda bayanin kai aka canza shi waje da Birtaniya, Theralink na tabbatar matakan kariya masu dacewa suna nan, wanda ya haɗa da Yarjejeniyar Canja Wurin Bayani ta Ƴasa da Ƴasa ta Birtaniya ko Daidaitattun Ƴa'idojin Yarjejeniya kamar yadda ya dace."
+    },
+    "section8": {
+      "title": "8. Ajiyewar Bayani",
+      "body": "Ana ajiye bayanin kai na tsawon lokacin da asusun mai ba da shawarwarin kwantar da hankali yake aiki. Bayan rufe asusu ko rabuwar abokin ciniki, an share bayani cikin <1>kwana 90</1> sai dai wajibin shari'a ya buƴata."
+    },
+    "section9": {
+      "title": "9. Dokar Gudanarwa",
+      "body": "Wannan DPA an gudanar da ita ta dokokin Ingila da Wales. Duk wata takaddama za ta kasance ƴarƴashin ikon shari'a na musamman na kotunan Ingila da Wales."
+    },
+    "section10": {
+      "title": "10. Tuntuɴa",
+      "email": "Imel: <1>info@theralinkapp.me</1>",
+      "location": "Wuri: Birtaniya"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Yarjejeniyar Sarrafa Bayani. SIRRI",
+      "effectiveDateLine": "Ranar Fara Aiki: {{date}}",
+      "section1Title": "1. Bangarorin",
+      "section1Intro": "Wannan Yarjejeniyar Sarrafa Bayani (\"DPA\") an shiga ta tsakanin:",
+      "section1Bullet1": "• Mai Ba da Shawarwarin Kwantar da Hankali (\"Mai Sarrafa Bayani\"). ƴwararren da aka yi rajista wanda yake amfani da Theralink don sarrafa alaƴoƴin abokan ciniki.",
+      "section1Bullet2": "• Theralink (\"Mai Sarrafa\"). dandalin da aka gudanar daga Birtaniya wanda yake sarrafa bayanin kai bisa madadin Mai Sarrafarsa.",
+      "section2Title": "2. Ma'anoni",
+      "section2Body": "\"Bayanin Kai\", \"Sarrafawa\", \"Batun Bayani\", \"Ƴaramin Mai Sarrafa\", da \"Hukumar Kula\" suna da ma'anonin da aka bayar a UK GDPR da Dokar Kariyar Bayani 2018.",
+      "section3Title": "3. Girma da Manufa",
+      "section3Body1": "Theralink na sarrafa bayanin kai ne kawai don manufar bayar da taron mai ba da shawarwarin kwantar da hankali, wanda ya haɗa da: sarrafa alaƴar abokin ciniki, bayanan zaman, tsara lokaci, bin diddigin sakamako, da shirin zaman da AI ke taimakawa.",
+      "section3Body2": "Batutuwan bayani sun haɗa da: abokan cinikin mai ba da shawarwarin kwantar da hankali waɗanda aka yi rajista a dandalin Theralink.",
+      "section3Body3": "Rukunonin bayanin da ake sarrafa: suna, imel, bayanin rajistar yanayin rai, shigarwar diary, bayanan zaman, makin bincike, da sadarwar mai ba da shawarwarin kwantar da hankali-abokin ciniki.",
+      "section4Title": "4. Nauyin Mai Sarrafa",
+      "section4Intro": "Theralink za ta:",
+      "section4A": "a) Sarrafa bayanin kai ne kawai bisa umarnin da aka rubuta daga Mai Sarrafa, wanda ya haɗa da canja wuri zuwa ƴasashe na uku.",
+      "section4B": "b) Tabbatar mutanen da aka ba izinin sarrafa bayanin kai suna ƴarƴashin wajibin sirri.",
+      "section4C": "c) Aiwatar da matakan fasaha da ƴungiya masu dacewa bisa Mataki 32 UK GDPR, wanda ya haɗa da:",
+      "section4CBullet1": "   • Rufuffin shaida AES-256 yayin ajiyewa da TLS 1.3 yayin tafiya",
+      "section4CBullet2": "   • Aminci na Matakin Layi wanda yake tabbatar rabuwar bayani tsakanin masu ba da shawarwarin kwantar da hankali da abokan ciniki",
+      "section4CBullet3": "   • Kimantawar aminci na yau da kullum da bincikar samun dama",
+      "section4D": "d) Kada ta shiga da wani mai sarrafa dabam ba tare da izinin rubutu na farko na Mai Sarrafa ba.",
+      "section4E": "e) Taimaka wa Mai Sarrafa amsa buƴatun batun bayani (samun dama, gyara, sharewa, ɗaukar bayani).",
+      "section4F": "f) Share ko mayar da dukkan bayanin kai bayan ƴarewa, sai dai doka ta buƴaci ajiyewa.",
+      "section4G": "g) Baiwa dukkan bayanin da ake buƴata don nuna bin doka kuma baiwa damar bincike.",
+      "section5Title": "5. Ƴanana Masu Sarrafa",
+      "section5Intro": "Theralink na amfani da waɗannan rukunonin ƴanana masu sarrafa:",
+      "section5Bullet1": "• Tsarin ajiyar gajimare (ajiyar bayani da lissafi)",
+      "section5Bullet2": "• Hidimomin tabbatarwa (tabbatar asali)",
+      "section5Bullet3": "• Masu bayar da samfurin AI (shirin zaman. babu bayani da aka riƴe daga mai bayarwa)",
+      "section5Notice": "Za a sanar da Mai Sarrafa game da duk canje-canje zuwa ƴanana masu sarrafa tare da sanarwar kwana 30.",
+      "section6Title": "6. Sanarwar Keta Bayani",
+      "section6Intro": "Theralink za ta sanar da Mai Sarrafa ba tare da jinkiri mara dalili ba (kuma a kowane hali cikin awa 72) bayan ta gane keta bayani na kai, tana bayar da:",
+      "section6Bullet1": "• Nau'in keta wanda ya haɗa da rukunoni da adadin batutuwan bayani da suka shafa kusan",
+      "section6Bullet2": "• Suna da bayanin tuntuɴa na mai tuntuɴa kariyar bayani",
+      "section6Bullet3": "• Sakamakon mai yiwuwa na keta",
+      "section6Bullet4": "• Matakan da aka ɗauka ko aka shawarta don magance keta",
+      "section7Title": "7. Canja Wurin Ƴasa da Ƴasa",
+      "section7Body": "Inda bayanin kai aka canza shi waje da Birtaniya, Theralink na tabbatar matakan kariya masu dacewa suna nan, wanda ya haɗa da Yarjejeniyar Canja Wurin Bayani ta Ƴasa da Ƴasa ta Birtaniya ko Daidaitattun Ƴa'idojin Yarjejeniya kamar yadda ya dace.",
+      "section8Title": "8. Ajiyewar Bayani",
+      "section8Body": "Ana ajiye bayanin kai na tsawon lokacin da asusun mai ba da shawarwarin kwantar da hankali yake aiki. Bayan rufe asusu ko rabuwar abokin ciniki, an share bayani cikin kwana 90 sai dai wajibin shari'a ya buƴata.",
+      "section9Title": "9. Dokar Gudanarwa",
+      "section9Body": "Wannan DPA an gudanar da ita ta dokokin Ingila da Wales. Duk wata takaddama za ta kasance ƴarƴashin ikon shari'a na musamman na kotunan Ingila da Wales.",
+      "section10Title": "10. Tuntuɴa",
+      "section10Line1": "Tambayoyin kariyar bayani: info@theralinkapp.me",
+      "section10Line2": "Wuri: Birtaniya",
+      "footerLine": "Theralink. Yarjejeniyar Sarrafa Bayani. Shafi {{page}} na {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Sauke PDF",
+    "title": "Yarjejeniyar Mai Ba da Shawarwarin Kwantar da Hankali",
+    "effectiveDate": "Ranar Fara Aiki: {{date}}",
+    "section1": {
+      "title": "1. Gabatarwa",
+      "body": "Wannan Yarjejeniyar Mai Ba da Shawarwarin Kwantar da Hankali (\"Yarjejeniya\") na tafiyar da alaƴar tsakanin Theralink da masu ba da shawarwarin kwantar da hankali (\"kai\", \"Mai Ba da Shawarwarin Kwantar da Hankali\") da suke amfani da dandalin don sarrafa alaƴoƴin abokan ciniki da bayar da tallafin jiyya."
+    },
+    "section2": {
+      "title": "2. Cancanta da Takardun Shaida",
+      "intro": "Ta rajista a matsayin Mai Ba da Shawarwarin Kwantar da Hankali a Theralink, ka tabbatar cewa:",
+      "bullet1": "Kana da cancantar da aka sani a shawarwari, jiyyar hankali, ko ilimin hankali na asibiti",
+      "bullet2": "Kai memba ne na hukumar ƴwararru da ta dace (misali BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Kana riƴe inshorar nauyin ƴwararru",
+      "bullet4": "Kana bin tsarin ɗabi'a na hukumar ƴwararrunku",
+      "bullet5": "An ba ka izinin shari'a yin aiki a ikon shari'arka",
+      "closing": "Theralink na riƴe hakkin neman shaidar takardun shaida da dakatar asusu har sai an tabbatar."
+    },
+    "section3": {
+      "title": "3. Halin Ƴwararru",
+      "intro": "Ka amince da:",
+      "bullet1": "Riƴe iyakokin ƴwararru masu dacewa da abokan ciniki a kowane lokaci",
+      "bullet2": "Bayar da hidimomi a cikin girman cancantarka",
+      "bullet3": "Amsa tutocin haɗari da damuwar kariya nan take",
+      "bullet4": "Riƴe sirri bisa tsarin ɗabi'arku da UK GDPR",
+      "bullet5": "Kada ka yi amfani da Theralink don neman abokan ciniki don hidimomin waje da dandalin bisa keta waɗannan sharuɗɗa",
+      "bullet6": "Bin Manufar Kariya da Manufar Amfani Mai Dacewa na Theralink"
+    },
+    "section4": {
+      "title": "4. Nauyin Bayani",
+      "intro": "A matsayin Mai Sarrafa Bayani don bayanin abokan cinikinku (bisa <1>Yarjejeniyar Sarrafa Bayani</1>):",
+      "bullet1": "Kana da alhakin samun izini mai dacewa daga abokan ciniki",
+      "bullet2": "Dole ne ka riƴe rajistocin kanka kamar yadda hukumar ƴwararrunku take buƴata",
+      "bullet3": "Kada ka fitar ko ajiye bayanin abokin ciniki a wurare mara aminci",
+      "bullet4": "Dole ne ka sanar da Theralink idan ka gano keta bayani da ya shafi abokan cinikinku"
+    },
+    "section5": {
+      "title": "5. Nauyin Asibiti",
+      "intro": "Theralink kayan aikin sarrafa aiki da tallafin abokin ciniki ne. <1>Nauyin asibiti don kula da abokin ciniki na rage gaba ɗaya a kanku.</1> Theralink bata:",
+      "bullet1": "Bayar da kula ta asibiti",
+      "bullet2": "Yanke shawarar asibiti a madadinku",
+      "bullet3": "Tabbatar daidaiton abun cikin shirin zaman da AI ta ƴirƴira",
+      "bullet4": "Karɴar alhakin sakamakon asibiti ba"
+    },
+    "section6": {
+      "title": "6. Fasalolin Da AI Take Taimakawa",
+      "intro": "Theralink na bayar da shirin zaman da fahimta da AI take taimakawa. Ka amince cewa:",
+      "bullet1": "Fitowar AI shawarwari ne kawai kuma dole an bita su da hukuncin ƴwararru",
+      "bullet2": "Abun ciki da AI ta ƴirƴira bai zama shawarar asibiti ba",
+      "bullet3": "Kana da alhakin duk yanke shawarar asibiti da aka yi ta amfani da bayanin da AI ke taimakawa"
+    },
+    "section7": {
+      "title": "7. Kulawar Circle na Takwarori",
+      "intro": "Idan kana kula da Circles na Tallafin Takwarori, ka amince da:",
+      "bullet1": "Kammala horon kariya da ake buƴata",
+      "bullet2": "Bin jagororin kulawar Circle",
+      "bullet3": "Bayar da rahoton lamuran kariya ta rajistar kulawa",
+      "bullet4": "Riƴe iyakokin ƴwararru a cikin yanayin rukuni"
+    },
+    "section8": {
+      "title": "8. Kuɗi da Biya",
+      "body": "Fasalolin mai ba da shawarwarin kwantar da hankali a Theralink na iya kasancewa ƴarƴashin kuɗin rajista ko kuɗi na kowane abokin ciniki kamar yadda aka bayyana a jerin farashi na yanzu. Theralink na riƴe hakkin canza farashi tare da sanarwar kwana 30."
+    },
+    "section9": {
+      "title": "9. Ƴarewa",
+      "intro": "Kowane bangare na iya ƴarewa wannan Yarjejeniya tare da sanarwar rubutu na kwana 30. Bayan ƴarewa:",
+      "bullet1": "Za a rage alaƴoƴin abokan ciniki a hanya mai tsari",
+      "bullet2": "Za a ajiye bayanin abokin ciniki na kwana 90 sannan a share shi (sai dai wajibin shari'a ya buƴaci akasin haka)",
+      "bullet3": "Dole ne ka sanar da abokan cinikinka game da canjin"
+    },
+    "section10": {
+      "title": "10. Iyakancewar Alhaki",
+      "intro": "Theralink na bayar da dandalin \"kamar yadda yake\" kuma zuwa iyaka mafi girma da doka ta yarda ta ware alhaki don:",
+      "bullet1": "Sakamakon asibiti sakamakon amfaninku da dandalin",
+      "bullet2": "Rashin bayani fiye da matakan kariya ta fasaha masu dacewa",
+      "bullet3": "Ayyuka ko rashin ayyuka na abokan ciniki",
+      "bullet4": "Rushewar hidimar mutum na uku"
+    },
+    "section11": {
+      "title": "11. Dokar Gudanarwa",
+      "body": "Wannan Yarjejeniya an gudanar da ita ta dokokin Ingila da Wales."
+    },
+    "section12": {
+      "title": "12. Tuntuɴa",
+      "email": "Imel: <1>info@theralinkapp.me</1>",
+      "location": "Wuri: Birtaniya"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Yarjejeniyar Mai Ba da Shawarwarin Kwantar da Hankali",
+      "effectiveDateLine": "Ranar Fara Aiki: {{date}}",
+      "section1Title": "1. Gabatarwa",
+      "section1Body": "Wannan Yarjejeniyar Mai Ba da Shawarwarin Kwantar da Hankali (\"Yarjejeniya\") na tafiyar da alaƴar tsakanin Theralink da masu ba da shawarwarin kwantar da hankali (\"kai\", \"Mai Ba da Shawarwarin Kwantar da Hankali\") da suke amfani da dandalin don sarrafa alaƴoƴin abokan ciniki da bayar da tallafin jiyya.",
+      "section2Title": "2. Cancanta da Takardun Shaida",
+      "section2Intro": "Ta rajista a matsayin Mai Ba da Shawarwarin Kwantar da Hankali a Theralink, ka tabbatar cewa:",
+      "section2Bullet1": "• Kana da cancantar da aka sani a shawarwari, jiyyar hankali, ko ilimin hankali na asibiti",
+      "section2Bullet2": "• Kai memba ne na hukumar ƴwararru da ta dace (misali BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Kana riƴe inshorar nauyin ƴwararru",
+      "section2Bullet4": "• Kana bin tsarin ɗabi'a na hukumar ƴwararrunku",
+      "section2Bullet5": "• An ba ka izinin shari'a yin aiki a ikon shari'arka",
+      "section2Closing": "Theralink na riƴe hakkin neman shaidar takardun shaida da dakatar asusu har sai an tabbatar.",
+      "section3Title": "3. Halin Ƴwararru",
+      "section3Intro": "Ka amince da:",
+      "section3Bullet1": "• Riƴe iyakokin ƴwararru masu dacewa da abokan ciniki a kowane lokaci",
+      "section3Bullet2": "• Bayar da hidimomi a cikin girman cancantarka",
+      "section3Bullet3": "• Amsa tutocin haɗari da damuwar kariya nan take",
+      "section3Bullet4": "• Riƴe sirri bisa tsarin ɗabi'arku da UK GDPR",
+      "section3Bullet5": "• Kada ka yi amfani da Theralink don neman abokan ciniki don hidimomin waje da dandalin bisa keta waɗannan sharuɗɗa",
+      "section3Bullet6": "• Bin Manufar Kariya da Manufar Amfani Mai Dacewa na Theralink",
+      "section4Title": "4. Nauyin Bayani",
+      "section4Intro": "A matsayin Mai Sarrafa Bayani don bayanin abokan cinikinku (bisa Yarjejeniyar Sarrafa Bayani):",
+      "section4Bullet1": "• Kana da alhakin samun izini mai dacewa daga abokan ciniki",
+      "section4Bullet2": "• Dole ne ka riƴe rajistocin kanka kamar yadda hukumar ƴwararrunku take buƴata",
+      "section4Bullet3": "• Kada ka fitar ko ajiye bayanin abokin ciniki a wurare mara aminci",
+      "section4Bullet4": "• Dole ne ka sanar da Theralink idan ka gano keta bayani da ya shafi abokan cinikinku",
+      "section5Title": "5. Nauyin Asibiti",
+      "section5Intro": "Theralink kayan aikin sarrafa aiki da tallafin abokin ciniki ne. Nauyin asibiti don kula da abokin ciniki na rage gaba ɗaya a kanku. Theralink bata:",
+      "section5Bullet1": "• Bayar da kula ta asibiti",
+      "section5Bullet2": "• Yanke shawarar asibiti a madadinku",
+      "section5Bullet3": "• Tabbatar daidaiton abun cikin shirin zaman da AI ta ƴirƴira",
+      "section5Bullet4": "• Karɴar alhakin sakamakon asibiti ba",
+      "section6Title": "6. Fasalolin Da AI Take Taimakawa",
+      "section6Intro": "Theralink na bayar da shirin zaman da fahimta da AI take taimakawa. Ka amince cewa:",
+      "section6Bullet1": "• Fitowar AI shawarwari ne kawai kuma dole an bita su da hukuncin ƴwararru",
+      "section6Bullet2": "• Abun ciki da AI ta ƴirƴira bai zama shawarar asibiti ba",
+      "section6Bullet3": "• Kana da alhakin duk yanke shawarar asibiti da aka yi ta amfani da bayanin da AI ke taimakawa",
+      "section7Title": "7. Kulawar Circle na Takwarori",
+      "section7Intro": "Idan kana kula da Circles na Tallafin Takwarori, ka amince da:",
+      "section7Bullet1": "• Kammala horon kariya da ake buƴata",
+      "section7Bullet2": "• Bin jagororin kulawar Circle",
+      "section7Bullet3": "• Bayar da rahoton lamuran kariya ta rajistar kulawa",
+      "section7Bullet4": "• Riƴe iyakokin ƴwararru a cikin yanayin rukuni",
+      "section8Title": "8. Kuɗi da Biya",
+      "section8Body": "Fasalolin mai ba da shawarwarin kwantar da hankali a Theralink na iya kasancewa ƴarƴashin kuɗin rajista ko kuɗi na kowane abokin ciniki kamar yadda aka bayyana a jerin farashi na yanzu. Theralink na riƴe hakkin canza farashi tare da sanarwar kwana 30.",
+      "section9Title": "9. Ƴarewa",
+      "section9Intro": "Kowane bangare na iya ƴarewa wannan Yarjejeniya tare da sanarwar rubutu na kwana 30. Bayan ƴarewa:",
+      "section9Bullet1": "• Za a rage alaƴoƴin abokan ciniki a hanya mai tsari",
+      "section9Bullet2": "• Za a ajiye bayanin abokin ciniki na kwana 90 sannan a share shi (sai dai wajibin shari'a ya buƴaci akasin haka)",
+      "section9Bullet3": "• Dole ne ka sanar da abokan cinikinka game da canjin",
+      "section10Title": "10. Iyakancewar Alhaki",
+      "section10Intro": "Theralink na bayar da dandalin \"kamar yadda yake\" kuma zuwa iyaka mafi girma da doka ta yarda ta ware alhaki don:",
+      "section10Bullet1": "• Sakamakon asibiti sakamakon amfaninku da dandalin",
+      "section10Bullet2": "• Rashin bayani fiye da matakan kariya ta fasaha masu dacewa",
+      "section10Bullet3": "• Ayyuka ko rashin ayyuka na abokan ciniki",
+      "section10Bullet4": "• Rushewar hidimar mutum na uku",
+      "section11Title": "11. Dokar Gudanarwa",
+      "section11Body": "Wannan Yarjejeniya an gudanar da ita ta dokokin Ingila da Wales.",
+      "section12Title": "12. Tuntuɴa",
+      "section12Body": "Tallafin mai ba da shawarwarin kwantar da hankali: info@theralinkapp.me",
+      "footerLine": "Theralink. Yarjejeniyar Mai Ba da Shawarwarin Kwantar da Hankali. Shafi {{page}} na {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Tambayoyin Aminci",
+    "pageDescription": "Amsoshi ga tambayoyi na yau da kullum game da yadda Theralink take ajiye, rufe da shaida kuma kiyaye bayaninka.",
+    "backToTrust": "Koma zuwa Cibiyar Amincewa",
+    "title": "Tambayoyin Aminci",
+    "subtitle": "Amsoshi kai tsaye ga tambayoyin da abokan ciniki, masu ba da shawarwarin kwantar da hankali da ƴungiyoyi suke yawan yi.",
+    "faq1": {
+      "q": "Ina ake ajiye bayanina?",
+      "a": "Ana ajiye bayaninka akan tsarin gajimare da aka sarrafa (Supabase, ta hanyar Lovable Cloud), tare da bayani na asali da ake riƴe shi a Birtaniya da EU. Inda ƴaramin mai sarrafa yake aiki waje da Birtaniya, muna dogara akan Daidaitattun Ƴa'idojin Yarjejeniya."
+    },
+    "faq2": {
+      "q": "Bayanina an rufe shi da shaida?",
+      "a": "Eh. Dukkan zirga-zirga an rufe su da shaida yayin tafiya ta amfani da TLS, kuma bayani an rufe shi da shaida yayin ajiyewa akan tsarin da aka sarrafa. Madadin bayani na riƴe irin wannan rufuffin shaida. Ba mu amfani da rufuffin shaida daga karshe zuwa karshe ba, saboda hakan zai hana fasalolin raba da tallafi da kake zaɴar amfani dasu."
+    },
+    "faq3": {
+      "q": "Wa zai iya samun bayanina?",
+      "a": "Kai kaɴai, da duk mai ba da shawarwarin kwantar da hankali da ka zaɴa raba dashi a fili. Ana tilasta dokokin samun dama a matakin bayanai, don haka mai ba da shawarwarin kwantar da hankali ɗaya bazai iya ganin abokan cinikin wani dabam ba. Ayyukan mai ba da shawarwarin kwantar da hankali masu mahimmanci ana rubuta su zuwa rajistar bincike."
+    },
+    "faq4": {
+      "q": "Theralink na sayar da bayanin mai amfani?",
+      "a": "A'a. Ba mu taɴa sayar ko yin haya da bayanin kai ba, kuma ba mu raba bayani da masu talla ko masu sayar bayani don gina bayanan mutum ba."
+    },
+    "faq5": {
+      "q": "AI na iya karanta bayanina?",
+      "a": "Fasalolin AI suna sarrafa abun ciki ne kawai da ake buƴata don ƴirƴiri abin da ka tambaya, kamar tunani ko taƴaitawa. Abun cikin lafiyar hankalinka ba a taɴa amfani dashi don horar da samfurin AI ba, kuma masu bayar da samfurin basu riƴe shi don horarwa ba."
+    },
+    "faq6": {
+      "q": "Yaya ake kiyaye asusuna?",
+      "a": "Asusun suna amfani da tabbatarwa mai aminci tare da dubawa na kalmomin sirri da suka ɓullo, tabbatarwa ta mataki biyu na zaɴi, da ikon fita daga wasu na'urori a kowane lokaci."
+    },
+    "faq7": {
+      "q": "Masu ba da shawarwarin kwantar da hankali za su iya fitar da bayaninsu?",
+      "a": "Eh. Masu ba da shawarwarin kwantar da hankali za su iya fitar da rahotannin ci gaban abokin ciniki da takardun zaman a matsayin PDF, kuma za su iya buƴatar cikakken fitarwa na bayanin asusunsu ta aika mana imel."
+    },
+    "faq8": {
+      "q": "Me zai faru idan akwai lamura na aminci?",
+      "a": "Muna bin tsarin amsa lamura da aka rubuta. Inda keta bayani na kai ya shafi masu amfani, muna sanar da UK ICO cikin awa 72 inda ake buƴata kuma muna sanar da masu amfani da suka shafa kai tsaye."
+    },
+    "faq9": {
+      "q": "Yaya zan tuntuɴi ƴungiyar game da sirri?",
+      "a": "Aika imel zuwa info@theralinkapp.me. Muna amsa buƴatun kariyar bayani cikin wata ɗaya."
+    },
+    "footerLine": "Har yanzu kana da tambaya? Aika imel zuwa <1>info@theralinkapp.me</1> ko karanta shafin <2>Aminci & Sirri</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Baya",
+    "headerTitle": "Yadda Theralink take amfani da AI",
+    "introBanner": "Taƴaitaccen bayani da yare mai sauƴi na inda AI take a cikin Theralink, me take yi, me bata yi, da inda rubutun abokin ciniki yake je da gaske.",
+    "section1": {
+      "title": "Me AI take yi",
+      "item1": "<1>Taƴaitawa kafin zamanka don masu ba da shawarwarin kwantar da hankali.</1> Idan kawai ka bar taƴaitawar AI na mai ba da shawarwarin kwantar da hankali a kunne a Saituna. Kusan awa 24 kafin kowane zaman da aka tsara, aiki ta atomatik na haɗa kwanaki 14 na ƴarshe na rajistocin abokin ciniki (yanayin rai, matsin lamba, barci, ƴarfi, alamomin ji, tunani cikin rubutu) tare da batutuwan da suke maimaitawa, alamomin gogewar rayuwa, da duk tutocin kariya zuwa labari na jimloli 4-7 don mai ba da shawarwarin kwantar da hankali.",
+      "item2": "<1>Masu taimaka na zaɴi a cikin manhaja.</1> Tunani bayan rajista, shawarwarin daidaitawa, fahimtar mayar hankali, hirar abokin tafiyar \"Thera\", da mataimaki na ƴirƴirar zane na bayanin zaman don masu ba da shawarwarin kwantar da hankali. Kowanne yana aiki ne kawai lokacin da mai amfani ya kunna shi kansa."
+    },
+    "section2": {
+      "title": "Binciken Haɗari Ba AI Take Yi Ba",
+      "para1": "Gano harshen gaggawa bincike ne tsayayye na kalmomi wanda yake aiki a cikin burauza (misali \"ina son mutuwa\", \"zan kashe kaina\", \"zan cutar kaina\"). Bai taɴa aika abun ciki zuwa samfurin AI don yin wannan hukuncin ba. Lokacin da ya dace, Theralink na nuna wa abokin ciniki albarkatun gaggawa don ƴasarsu. Idan abokin ciniki na da mai ba da shawarwarin kwantar da hankali da aka haɗa, dacewar kuma na ƴirƴirar tutar haɗari da take bayyana ga mai ba da shawarwarin kwantar da hankali a cikin taronsu.",
+      "para2": "<1>Abin da tutar haɗari take da abin da bata ba.</1> Ana ƴirƴirar tuta lokacin da bincikan kalma ya dace, lokacin da rajista ta rubuta yanayin rai mai ƴasa sosai na kwanaki da yawa a jere, ko lokacin da abokin ciniki ya zaɴi alamar ji na gaggawa bayyananne. Tutar na bayyana a cikin taron mai ba da shawarwarin kwantar da hankali kuma, inda mai ba da shawarwarin kwantar da hankali ya kunna sanarwar imel, a cikin imel na sanarwa. Gayyata ce ta ƴoƴarin mafi kyau don dubawa, ba bibiya a lokaci na gaskiya ba: babu wanda yake kallon shigarwarka yayin da kake rubutawa, ana iya ganin tutoci awowi ko kwanaki daga baya bisa lokacin da mai ba da shawarwarin kwantar da hankali ya sake yin aiki, kuma Theralink bata taɴa tuntuɴar hidimomin gaggawa dakai ba.",
+      "para3": "Nauyin asibiti don haɗari koyaushe na rage da mai ba da shawarwarin kwantar da hankali. Theralink ba hidimar gaggawa ba ne. Idan kana iya kasancewa cikin haɗari na nan take, yi amfani da lambar gaggawa ta gida ko layin gaggawa na ƴasarka."
+    },
+    "section3": {
+      "title": "Inda Rubutun Abokin Ciniki Yake Je",
+      "item1": "Buƴatun AI suna tafiya ta <1>Lovable AI Gateway</1>, wakili na gefen sabar. Daga can, buƴatu ana aika su zuwa <3>Google Gemini</3> (samfurorin Gemini). Ba a aika abun ciki zuwa wani mai bayar da AI ba.",
+      "item2": "Ba mu amfani da abun cikinka don horar da wani samfuri ba, kuma ba mu baiwa mai bayar da AI namu izinin yin hakan ba ƴarƴashin sharuɗɗan API na kamfani da muke dogara dasu. Muna buga sharuɗɗan mai bayarwa na yanzu idan an buƴata.",
+      "item3": "Ana ajiye rajistar asali, diary, da abun cikin tunani a cikin ma'ajin bayanin Theralink, an rufe shi da shaida yayin ajiyewa, tare da aminci na matakin layi don mai amfani kaɴai (da mai ba shawarwarin kwantar da hankali inda aka haɗa bayyananne) za su iya karanta shi.",
+      "item4": "<1>Saƴonnin kai tsaye</1> tsakanin abokin ciniki da mai ba da shawarwarin kwantar da hankali <3>ba a aika su zuwa AI ba</3>. Ana ajiye su, ana bincika su a cikin na'ura don kalmomin gaggawa, kuma ana nuna su ga mai ba da shawarwarin kwantar da hankali.",
+      "item5": "<1>Shigarwar diary da tunani na sirri</1> ana aika su zuwa AI ne kawai lokacin da mai amfani ya kunna fasalin AI akansu da kansa. Ba a taɴa aika su a sirrance don bincike ba."
+    },
+    "section4": {
+      "title": "Abin Da AI Bata Yi"
+    },
+    "doesNotDo": {
+      "item1": "Gano cutar hankali",
+      "item2": "Maye gurbin masu ba da shawarwarin kwantar da hankali",
+      "item3": "Yanke shawarar asibiti",
+      "item4": "Rubuta magani",
+      "item5": "Maye gurbin hidimomin gaggawa",
+      "item6": "Raba bayanin sirri da wasu masu amfani",
+      "item7": "Kimanta ko tantance haɗarin kashe kai ko cutar kai",
+      "item8": "Aika saƴo zuwa abokin ciniki a madadin mai ba da shawarwarin kwantar da hankali",
+      "item9": "Koyo daga bayaninka a cikin lokaci. Kowace buƴata ba ta riƴe matsayi"
+    },
+    "section5": {
+      "title": "Kulawar Mutum",
+      "body": "Masu ba da shawarwarin kwantar da hankali suna riƴe nauyi don kowane yanke shawarar asibiti. AI na yin zane, taƴaitawa kuma yana bayar da shawarwari; mutum na bita, gyara kuma yanke shawara. Babu abin da AI ta ƴirƴira da ake aika zuwa abokin ciniki ko ƴara zuwa rikodin asibiti ba tare da mai ba da shawarwarin kwantar da hankali ya zaɴi yin hakan ba. AI mataimaki ne, ba likita ba."
+    },
+    "section6": {
+      "title": "Ƴa'idojin AI Mai Alhaki"
+    },
+    "principles": {
+      "transparencyTitle": "Buɗewa",
+      "transparencyBody": "Muna faɗi a fili inda ake amfani da AI da abin da take gani.",
+      "privacyTitle": "Sirri",
+      "privacyBody": "Ba mu amfani da abun cikin lafiyar hankali don horar da samfurori ba, kuma za ka iya kashe fasalolin AI gaba ɗaya a Saituna.",
+      "oversightTitle": "Kulawar Mutum",
+      "oversightBody": "Hukuncin asibiti koyaushe na rage tare da mai ba da shawarwarin kwantar da hankali.",
+      "fairnessTitle": "Adalci",
+      "fairnessBody": "Ana bita harshe da shawarwari don guje wa ra'ayi ko kebewa.",
+      "improvementTitle": "Ci Gaba Mai Dawwama",
+      "improvementBody": "Ana bita fitarwa kuma ana inganta tambayoyi yayin da muke koyo.",
+      "safetyTitle": "Aminci",
+      "safetyBody": "Gano haɗari tsayayye ne, kuma albarkatun gaggawa koyaushe taɴawa guda ne nesa."
+    },
+    "footerLine": "Tambayoyi game da wannan? Aika imel zuwa info@theralinkapp.me. Cikakken sharuɗɗan bayani suna cikin Manufar Sirrinmu da DPA. Duba kuma <1>Cibiyar Amincewa</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Koma zuwa Cibiyar Amincewa",
+    "pageTitle": "Aminci & Sirri",
+    "pageDescription": "Yadda Theralink take ajiye, rufe da shaida kuma kiyaye bayanin lafiyar hankali, wa zai iya samun dama, da yadda AI ke amfani cikin alhaki.",
+    "title": "Aminci & Sirri",
+    "lastReviewed": "An bita na ƴarshe: {{date}}",
+    "intro": "Bayanin lafiyar hankali na cancanci matakin kariya mafi girma. An tsara Theralink tare da aminci da sirri a tsakiyar duk abin da muke ginawa, don bayanin da mutane suke amincewa da mu dashi ya kasance na sirri, a ƴarƴashin iko, kuma mai aminci. Ƴungiyar Theralink ce ke kula da wannan shafin kuma yana bayyana ikon da muke gudanarwa a yau.",
+    "section1": {
+      "title": "Yadda Ake Ajiye Bayaninka",
+      "body": "Ana ajiye bayanin abokin ciniki akan tsarin gajimare da aka sarrafa (Supabase, ta Lovable Cloud), an kiyaye shi da rufuffin shaida yayin tafiya, rufuffin shaida yayin ajiyewa, tabbatarwa mai aminci, dokokin samun dama a matakin bayanai da ayyukan gudanarwa na daidaitacce na masana'antu."
+    },
+    "section2": {
+      "title": "Bayaninka",
+      "bullet1": "Ba mu taɴa sayar da bayanin kai ba.",
+      "bullet2": "Bayaninka ana amfani dashi ne kawai don bayar da hidimar Theralink.",
+      "bullet3": "Masu amfani da aka ba izini ne kawai za su iya samun bayaninsu.",
+      "bullet4": "Kana riƴe iko akan bayaninka na kai, wanda ya haɗa da sharewa."
+    },
+    "section3": {
+      "title": "AI da Bayaninka",
+      "body": "AI na taimakawa da tunani na musamman, atisayen lafiyar rai, taimakon ofis da ingancin aiki na mai ba da shawarwarin kwantar da hankali. AI bata taɴa gano cutar hankali, maye gurbin mai ba da shawarwarin kwantar da hankali, yanke shawarar asibiti, rubuta magani, ko gudana ba tare da kulawar mutum ba. Hukuncin asibiti koyaushe na rage tare da mai ba da shawarwarin kwantar da hankali.",
+      "readMore": "Karanta cikakken shafin <1>Buɗewar AI</1>."
+    },
+    "section4": {
+      "title": "Rufuffin Shaida",
+      "transit": "<1>Yayin Tafiya:</1> Dukkan zirga-zirga ana bayar da su ta HTTPS tare da HSTS a kunne. Babu hanyoyin rubutu bayyananne.",
+      "atRest": "<1>Yayin Ajiyewa:</1> An rufe bayani da shaida da AES-256 akan tsarin da aka sarrafa. Madadin bayani na riƴe irin wannan rufuffin shaida.",
+      "e2eeNote": "<1>Bayani game da rufuffin shaida daga karshe zuwa karshe:</1> Ba mu amfani da rufuffin shaida na gaskiya daga karshe zuwa karshe ba, saboda yin hakan zai hana mai ba ka shawarwarin kwantar da hankali karanta abin da ka zaɴa raba dasu, kuma zai karya fasalolin AI da suke taimaka maka daidaitawa tsakanin zamuna. Maimakon haka, muna riƴe bayani da dandalin zai iya karantawa ƴarƴashin tsananin ikon samun dama (duba ƴasa)."
+    },
+    "section5": {
+      "title": "Ikon Samun Dama",
+      "bullet1": "Ana tilasta Aminci na Matakin Layi akan kowace tebur da take riƴe bayanin mai amfani, a matakin bayanai. Mai ba da shawarwarin kwantar da hankali bazai iya tambayar abokan cinikin wani mai ba da shawarwarin kwantar da hankali dabam ba, ko da akwai wata matsala a code na manhajarmu.",
+      "bullet2": "Matsayi suna zama a tebur dabam daga bayanin kai na mai amfani don hana alamun ƴara iko mafi yawa.",
+      "bullet3": "Ayyuka masu mahimmanci na mai ba da shawarwarin kwantar da hankali (kallon rajistocin abokin ciniki, buɗe taƴaitawa kafin zamanka) na rubuta shigarwa zuwa rajistar bincike.",
+      "bullet4": "Ayyukan gefe suna tabbatar alamomin zaman a fili. Babu amincewa ba bayyane ba na duk wata alama da mai amfani ya bayar.",
+      "bullet5": "Takardun shaidar mai ba da shawarwarin kwantar da hankali da takardun da aka ɗora suna zama a buckets na ajiyar sirri tare da ƴa'idojin ɗorawa bayyananne da suka haɗu da jerin tabbatarwa."
+    },
+    "section6": {
+      "title": "Aminci na Asusu",
+      "bullet1": "<1>Kariya daga kalmomin sirri da suka ɓullo:</1> Sabbin kalmomin sirri ana dubawa dasu akan ma'ajin Have I Been Pwned. Kalmomin sirri da aka sake amfani dasu ko suka ɓullo an ƴi su yayin rajista da yayin canjin kalmar sirri.",
+      "bullet2": "<1>Tabbatarwa ta mataki biyu (TOTP):</1> Akwai ga kowane asusu daga sashen aminci na shafin Bayanin Kai. An shawarta sosai don duk asusun da yake riƴe bayanin abokin ciniki.",
+      "bullet3": "<1>Babu rajista ba tare da suna ba.</1> Imel da kalmar sirri, ko shiga da Google.",
+      "bullet4": "<1>Sarrafa Zaman:</1> Za ka iya fita daga dukkan wasu na'urori a kowane lokaci daga sashen aminci na shafin Bayanin Kai naka.",
+      "bullet5": "<1>Raba da mai ba da shawarwarin kwantar da hankali:</1> Duk abin da ka rubuta na sirri ne gare ka har sai ka haɗa mai ba da shawarwarin kwantar da hankali. Lokacin da ka karɴi mai ba da shawarwarin kwantar da hankali, rajistocinka na bayyana ga wannan mai ba da shawarwarin kwantar da hankali don su samu mahalli tun farko. Shigarwar diary da tunani suna rage na sirri sai dai ka raba su ɗaya bayan ɗaya, kuma ƴarewar haɗi na tsaida raba.",
+      "bullet6": "<1>Ajiyewar asusun mara aiki:</1> Asusun da basu aiki ba na watanni 24 ana share su a hankali, tare da lokacin alheri na kwana 30 kafin cire su har abada. Ana aika wa abokan ciniki imel kafin ko dayan matakan."
+    },
+    "section7": {
+      "title": "Wurin Ajiyar Bayani",
+      "body": "Theralink akwai a duk duniya. Mai bayar da tsarin mu na ajiye babban ma'ajin bayani da fayiloli a Ƴungiyar Turai / Birtaniya, kuma za a iya bayar da tallafi daga wasu wurare. Inda ƴaramin mai sarrafa yake sarrafa bayani waje da wannan yankin, muna dogara akan Daidaitattun Ƴa'idojin Yarjejeniya. Idan kana buƴatar tabbatarwa a rubutu na yankin ajiya na yanzu don wani ajiya na musamman, tuntuɴe mu kuma za mu bayar da shi."
+    },
+    "section8": {
+      "title": "Abin Da Ba Mu Taɴa Yi Ba",
+      "bullet1": "Ba mu sayar ko yin haya da wani bayanin kai ba.",
+      "bullet2": "Ba mu amfani da abun cikin lafiyar hankali (tunani, diary, hira) don horar da samfurin AI ba. Tattaunawowin da aka aika zuwa abokin tafiyar AI ba a riƴe su daga mai bayar da samfuri don horarwa ba.",
+      "bullet3": "Ba mu raba bayani da masu talla ko masu sayar bincike wanda suke gina bayanan mai amfani ba."
+    },
+    "section9": {
+      "title": "Hakkinka",
+      "intro": "A duk inda kake zama, za ka iya tambaya mana mu (waɗannan hakkoki an tabbatar su ƴarƴashin UK/EU GDPR kuma muna aiwatar dasu ga dukkan masu amfani):",
+      "bullet1": "Samun kwafin bayaninka.",
+      "bullet2": "Gyara duk wani abu da ba daidai ba.",
+      "bullet3": "Share asusunka. wannan na haifar da cirewar rajistocinka, tunani, saƴonni, ayyuka da tarihin bincike a duk dandalin.",
+      "bullet4": "Iyakance ko ƴin sarrafawa.",
+      "bullet5": "Ɗauki bayaninka zuwa wata hidima dabam.",
+      "contactLine": "Tuntuɴi <1>info@theralinkapp.me</1>. Muna amsawa cikin wata ɗaya."
+    },
+    "section10": {
+      "title": "Ƴanana Masu Sarrafa",
+      "intro": "Waɗannan sune kawai kamfanonin mutum na uku da suke taɴa bayanin mai amfani, kuma don manufofi ƴanana ƴasa da aka jera."
+    },
+    "subprocessors": {
+      "headerProvider": "Mai Bayarwa",
+      "headerPurpose": "Manufa",
+      "headerRegion": "Yanki",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Ma'ajin bayani, tabbatarwa, ajiyar fayil, ayyukan gefe",
+      "row1Region": "EU / UK",
+      "row2Name": "Resend",
+      "row2Purpose": "Isar da imel na aiki da tabbatarwa",
+      "row2Region": "EU / US (SCC suna nan)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Biyan rajista na mai ba da shawarwarin kwantar da hankali (babu bayanin abokin ciniki)",
+      "row3Region": "EU / US (SCC suna nan)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Amsoshin abokin tafiyar AI. Babu horarwa akan bayanin mai amfani.",
+      "row4Region": "EU / US (SCC suna nan)"
+    },
+    "section11": {
+      "title": "Idan Wani Abu Bai Yi Daidai Ba",
+      "body": "Muna bin tsarin amsa lamura da aka rubuta. A yayin keta bayanin kai wanda ya shafi masu amfani, za mu sanar da hukumar kula da ta dace (UK ICO don rajistarmu ta Birtaniya, da duk wata hukumar kula da doka mai aiki) cikin awa 72 inda ake buƴata kuma mu sanar da masu amfani da suka shafa kai tsaye.",
+      "linksLine": "Karanta cikakken <1>manufar amsa lamura</1>. Don bayar da rahoton rauni, duba <2>shafinmu na bayyanawa mai alhaki</2>."
+    },
+    "section12": {
+      "title": "Bin Doka & Takardu",
+      "linkPrivacyPolicy": "Manufar Sirri",
+      "linkDpa": "Yarjejeniyar Sarrafa Bayani",
+      "linkDpia": "Kimantawa na Tasirin Kariyar Bayani (DPIA)",
+      "linkSafeguarding": "Manufar Kariya",
+      "linkAcceptableUse": "Manufar Amfani Mai Dacewa",
+      "linkTerms": "Sharuɗɗan Amfani",
+      "icoLine": "Rajistar mai sarrafa bayani na UK ICO: <1>{{number}}</1>",
+      "contactLabel": "Mai tuntuɴa kariyar bayani:"
+    },
+    "section13": {
+      "title": "Iyakoki Na Gaskiya",
+      "body": "A yanzu ba mu riƴe takardar shaida ta SOC 2 ko ISO 27001 ba, kuma ba mu taɴa ba da umarnin gwajin shiga mai zaman kansa ba tukuna. Muna dogara akan matsayin bin doka na mai bayar da tsarinmu da aka sarrafa da matakan aminci da aka bayyana a wannan shafin. Yayin da muke girma, za mu ƴara waɗancan shaidu na waje kuma mu buga su a nan."
+    },
+    "section14": {
+      "title": "Kana Buƴatar Taimako?",
+      "body": "Tambayoyi game da sirri ko aminci? Tuntuɴe mu a <1>info@theralinkapp.me</1>. Za ka iya kuma karanta <2>Tambayoyin Aminci</2>."
+    }
+  }
+}

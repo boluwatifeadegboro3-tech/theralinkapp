@@ -1,0 +1,56 @@
+{
+  "title": "Mmezu",
+  "subtitle": "Soro ọganihu gị ma nweta mkpado",
+  "unlocked": "Emepere!",
+  "locked": "Mkpọchi",
+  "unlockedAt": "Emepere na {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Emepere Mmezu!",
+    "congratulations": "Ekele!",
+    "youEarned": "Ị nwetala",
+    "badge": "mkpado",
+    "continue": "Gaa n'ihu",
+    "awesome": "Ọ dị ezigbo mma!"
+  },
+  "categories": {
+    "checkins": "Ntinye aka",
+    "tracks": "Ụzọ",
+    "circles": "Circles",
+    "skills": "Nka",
+    "streaks": "Usoro oge",
+    "special": "Pụrụ iche"
+  },
+  "badges": {
+    "first_checkin": "Ntinye Aka Mbụ",
+    "checkin_streak_7": "Dike Izu",
+    "checkin_streak_30": "Nna Ukwu Ọnwa",
+    "morning_checkin": "Nnụnụ Ụtụtụ",
+    "evening_checkin": "Ikwikwi Abalị",
+    "first_track": "Onye Mbido Ụzọ",
+    "track_complete": "Onye Mezuru Ụzọ",
+    "all_tracks": "Mmeri Ụzọ",
+    "first_circle": "Onye Sonyere Circle",
+    "skill_master": "Nka Mastam",
+    "first_skill": "Omume Mbụ"
+  },
+  "descriptions": {
+    "first_checkin": "Mezuo ntinye aka ụbọchị mbụ gị",
+    "checkin_streak_7": "Tinye aka ụbọchị 7 n'usoro",
+    "checkin_streak_30": "Tinye aka ụbọchị 30 n'usoro",
+    "morning_checkin": "Tinye aka tupu elekere 9 n'ụtụtụ",
+    "evening_checkin": "Tinye aka mgbe elekere 8 abalị gasịrị",
+    "first_track": "Malite ụzọ ndu mbụ gị",
+    "track_complete": "Mezuo otu ụzọ ndu",
+    "all_tracks": "Mezuo ụzọ ndu niile",
+    "first_circle": "Sonye na circle ndị ibe gị mbụ",
+    "skill_master": "Mee nka iri dị iche iche",
+    "first_skill": "Mee nka mbụ gị"
+  },
+  "list": {
+    "loading": "Na-ebubata mmezu...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Ọ nweghị mmezu emepere ugbu a.",
+    "keepGoing": "Gaa n'ihu ka ị nweta mkpado mbụ gị!"
+  }
+}

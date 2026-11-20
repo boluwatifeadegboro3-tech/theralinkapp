@@ -1,0 +1,3543 @@
+{
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Det krævede mod at logge det. Vær blid ved dig selv i dag.",
+        "At sætte ord på, hvordan du har det, er det første skridt. Jeg er her.",
+        "Svære dage er en del af rejsen. Du mødte op. det betyder noget."
+      ],
+      "high_stress_checkin": [
+        "Du bærer på meget lige nu. Prøv vejrtrækningsnulstillingen. den hjælper.",
+        "Stress noteret. Selv et enkelt langsomt åndedrag kan ændre noget. Du kan godt.",
+        "Tak, fordi du tjekkede ærligt ind. Hvil dig, når du kan."
+      ],
+      "good_checkin": [
+        "Dejligt at se. Øjeblikke som dette er værd at nyde.",
+        "Du gør arbejdet. og det kan ses.",
+        "En god dag logget. Byg videre på den."
+      ],
+      "module_completed": [
+        "Du bliver ved med at møde op. Det betyder mere, end du ved.",
+        "Endnu et modul klaret. Fremskridtene er ægte, selv når de er små.",
+        "Godt arbejde i dag. Det her er virkelig svært at lære. godt gået."
+      ],
+      "streak_3": [
+        "3 dage i træk. Der er et mønster ved at tage form.",
+        "Konsistens er den stilleste superkraft."
+      ],
+      "streak_7": [
+        "En hel uge. Ikke fordi du skulle. men fordi du valgte det.",
+        "Syv dage. Det er ægte engagement. Vær stolt af det."
+      ],
+      "streak_14": [
+        "To uger, hvor du har mødt op for dig selv. Det er noget.",
+        "14 dage. Vanen er din nu."
+      ],
+      "streak_30": [
+        "30 dage. Hvad end der bragte dig hertil. du blev. Det er alt.",
+        "En måned, hvor du har valgt dig selv. Det er ikke en serie, det er en livsforandring."
+      ],
+      "challenge_completed": [
+        "Udfordring gennemført. Små sejre bliver til store skift.",
+        "Færdig. Du mødte op hele vejen."
+      ],
+      "first_checkin": [
+        "Dit første tjek-ind. Velkommen. Jeg er glad for, at du er her.",
+        "Det første skridt er ofte det sværeste. Du gjorde det."
+      ],
+      "trauma_checkin": [
+        "Du er tryg lige nu. Ét åndedrag ad gangen.",
+        "Det var modigt at sætte ord på. Du behøver ikke bære det hele i dag.",
+        "Det kræver ægte mod at sætte ord på svære ting. Jeg er her med dig.",
+        "Du mødte op, selv med denne tyngde på dig. Det betyder noget."
+      ]
+    }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "Åbner din dagbog…",
+    "backAriaLabel": "Tilbage",
+    "newJournalEntry": "Nyt dagbogsnotat",
+    "saving": "Gemmer…",
+    "save": "Gem",
+    "titlePlaceholder": "Titel (valgfrit)",
+    "pickedUpWhereYouLeftOff": "Fortsat, hvor du slap.",
+    "discard": "Kassér",
+    "bodyPlaceholder": "Skriv, hvad der end fylder dine tanker…",
+    "nothingToSave": "Intet at gemme",
+    "writeSomethingFirst": "Skriv noget først.",
+    "untitledEntry": "Notat uden titel",
+    "putDownWellDone": "✨ Lagt fra dig. Godt gået.",
+    "niceStart": "✨ God start.",
+    "couldNotSave": "Kunne ikke gemme",
+    "preferGuidedReflection": "Foretrækker du i stedet to guidede spørgsmål?"
+  },
+  "journalEntryPage": {
+    "backToHistory": "Historik",
+    "conversationAriaLabel": "Tjek-ind-samtale",
+    "deleteEntryAriaLabel": "Slet notat",
+    "deleteThisEntry": "Slet dette notat?",
+    "cannotBeUndone": "Dette kan ikke fortrydes.",
+    "cancel": "Annullér",
+    "delete": "Slet",
+    "couldNotDelete": "Kunne ikke slette",
+    "entryDeleted": "Notat slettet",
+    "opening": "Åbner…",
+    "entryGone": "Dette notat findes ikke længere.",
+    "journalEntryDefaultTitle": "Dagbogsnotat",
+    "nothingWritten": "Der blev ikke skrevet noget i dette notat.",
+    "yourCheckIn": "Dit tjek-ind",
+    "conversationAsItHappened": "Samtalen, som den forløb.",
+    "morningCheckIn": "Morgentjek-ind",
+    "afternoonCheckIn": "Eftermiddagstjek-ind",
+    "eveningCheckIn": "Aftentjek-ind",
+    "nightCheckIn": "Sent tjek-ind om natten",
+    "noConversationSaved": "Der blev ikke gemt nogen samtale for dette ældre tjek-ind.",
+    "whatIHeard": "Hvad jeg hørte",
+    "howItFelt": "Hvordan det føltes",
+    "mood": "Humør",
+    "stress": "Stress",
+    "outOf10": "ud af 10",
+    "moodLow": "lavt",
+    "moodMixed": "blandet",
+    "moodSteady": "stabilt",
+    "stressLow": "lav",
+    "stressNoticeable": "mærkbar",
+    "stressHigh": "høj",
+    "whatWasSuggested": "Hvad der blev foreslået",
+    "markedHelpful": "Du markerede dette som {{outcome}}.",
+    "helpfulOutcome": "nyttigt",
+    "notDifferentOutcome": "ingen forskel",
+    "aLittleHelpfulOutcome": "lidt nyttigt",
+    "whatYouDid": "Hvad du gjorde",
+    "saidThisHelped": "Du sagde, at dette hjalp.",
+    "saidNotMuchChange": "Du sagde, at dette ikke ændrede meget.",
+    "completed": "Gennemført.",
+    "closingTheDay": "Afslutning af dagen",
+    "noAnswersSaved": "Der blev ikke gemt nogen svar for dette ældre ritual.",
+    "savedFromTool": "Gemt fra et Theralink-værktøj",
+    "momentYouChose": "Et øjeblik, du valgte at gemme",
+    "reflectionDefaultTitle": "Reflektion",
+    "nothingWrittenReflection": "Der blev ikke skrevet noget i denne reflektion.",
+    "moodSummary": "Humøret var {{word}} ({{score}}/10)",
+    "stressSummary": "Stressen føltes {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Kom også op",
+    "noticedInBody": "Bemærket i kroppen"
+  },
+  "reflectionsPage": {
+    "writeReflection": "Skriv reflektion",
+    "purpose": "Længere noter, der hjælper dig med at forstå, hvad du går igennem.",
+    "heading": "Mine reflektioner",
+    "reflectionCount": "{{count}} reflektion skrevet",
+    "reflectionCount_plural": "{{count}} reflektioner skrevet",
+    "privacyDefaultTitle": "Dine reflektioner er private som standard",
+    "privacyDefaultBody": "Tryk på låsen på et notat for at dele det med din terapeut. Låste notater forbliver kun hos dig.",
+    "gotIt": "Forstået",
+    "searchPlaceholder": "Søg reflektioner...",
+    "last7Days": "Sidste 7 dage",
+    "last30Days": "Sidste 30 dage",
+    "last90Days": "Sidste 90 dage",
+    "allTime": "Hele perioden",
+    "noMatch": "Intet matcher den søgning endnu.",
+    "emptyHeading": "Forstå, hvad i dag forsøger at fortælle dig.",
+    "tryShorter": "Prøv en kortere sætning eller en anden følelse.",
+    "emptyDescription": "En reflektion er en kort note til dig selv efter et tjek-ind. Hvad du lagde mærke til, hvad der ændrede sig.",
+    "writeFirstReflection": "Skriv din første reflektion",
+    "clearSearch": "Ryd søgning",
+    "makePrivate": "Gør privat",
+    "shareWithTherapist": "Del med terapeut",
+    "sharedTapToMakePrivate": "Delt med terapeut. tryk for at gøre privat",
+    "privateTapToShare": "Privat. tryk for at dele med terapeut",
+    "shared": "Delt",
+    "private": "Privat",
+    "couldNotUpdateSharing": "Kunne ikke opdatere deling",
+    "sharedTitle": "Delt med din terapeut",
+    "madePrivateTitle": "Gjort privat",
+    "sharedDescription": "Din terapeut kan nu se denne reflektion.",
+    "madePrivateDescription": "Denne reflektion er igen privat for dig."
+  },
+  "reflectPage": {
+    "backAriaLabel": "Tilbage",
+    "defaultQ1": "Hvad har fyldt hos dig i dag?",
+    "defaultQ2": "Hvilken del af det føles mest levende lige nu?",
+    "placeholder1": "Skriv så meget eller så lidt, du vil…",
+    "placeholder2": "Tag dig god tid…",
+    "done": "Færdig",
+    "saveReflection": "Gem reflektion",
+    "savedTitle": "Gemt",
+    "savedDescription": "Din reflektion ligger i din historik.",
+    "couldNotSaveTitle": "Kunne ikke gemme",
+    "couldNotSaveDescription": "Prøv venligst igen.",
+    "defaultTitle": "En reflektion"
+  },
+  "memoryPage": {
+    "heading": "Din <1>hukommelse</1>",
+    "backAriaLabel": "Tilbage",
+    "intro": "En stille oversigt over, hvad du har båret på: de temaer, du bliver ved med at vende tilbage til, de ting, du har skrevet ned, og formen på de sidste par uger.",
+    "whereYouAre": "Hvor du er",
+    "thingsCaptured": "Ting, du har gemt",
+    "captureEmpty": "Alt, hvad du trykker \"gem\" på fra dashboardet, havner her. Intet pres om at skrive meget.",
+    "empty": "(tom)",
+    "deleteAriaLabel": "Slet",
+    "couldNotDelete": "Kunne ikke slette",
+    "whatYoureHereFor": "Hvad du er her for",
+    "update": "Opdater",
+    "recurringThemes": "Tilbagevendende temaer",
+    "themesEmpty": "Efter nogle flere tjek-ind begynder mønstre at dukke op her.",
+    "thingsWritten": "Ting, du har skrevet",
+    "writtenEmpty": "Intet her endnu. Dine skrevne reflektioner samles her, efterhånden som du tjekker ind.",
+    "situations": {
+      "heading": "Hvordan tingene udspillede sig",
+      "notRelated": "Ikke den samme situation"
+    },
+    "facts": {
+      "heading": "Hvad Theralink husker",
+      "empty": "Intet husket endnu. Det samles, efterhånden som du skriver og taler.",
+      "pinAriaLabel": "Fastgør som vigtigt",
+      "unpinAriaLabel": "Frigør",
+      "forgetAriaLabel": "Glem dette",
+      "editAriaLabel": "Rediger formulering",
+      "saveEdit": "Gem",
+      "cancelEdit": "Annullér",
+      "forgetConfirmTitle": "Glem dette?",
+      "forgetConfirmBody": "Theralink vil ikke bringe dette op igen, medmindre du selv nævner det."
+    }
+  },
+  "insightsPage": {
+    "pageTitle": "Dine indsigter | Theralink",
+    "pageDescription": "Mønstre, Theralink har bemærket i dine egne tjek-ind.",
+    "heading": "Dine indsigter",
+    "whatWeCanSee": "Hvad vi kan se",
+    "intro": "Alt her kommer fra dine egne tjek-ind. Intet er gættet, og vi drager aldrig medicinske konklusioner. Dette er mønstre, ikke diagnoser.",
+    "basedOn": "Baseret på {{count}} tjek-ind",
+    "basedOn_plural": "Baseret på {{count}} tjek-ind",
+    "howWeKnow": "Hvordan vi ved det",
+    "notEnoughYet": "Ikke nok at gå ud fra endnu",
+    "notEnoughDescription": "Du har {{count}} tjek-ind indtil videre. Efter nogle flere kan vi begynde at beskrive, hvad vi ser. Og efter et par uger, egentlige mønstre.",
+    "notEnoughDescription_plural": "Du har {{count}} tjek-ind indtil videre. Efter nogle flere kan vi begynde at beskrive, hvad vi ser. Og efter et par uger, egentlige mønstre.",
+    "checkInNow": "Tjek ind nu",
+    "nothingNewTitle": "Intet nyt at rapportere",
+    "nothingNewDescription": "Intet skilte sig ud denne gang, og det er et fint resultat. Vi vil hellere sige ingenting end finde på noget.",
+    "earlyDays": "Det er tidligt. Dette er simple beskrivelser snarere end mønstre. Mønstre begynder at vise sig efter omkring syv tjek-ind.",
+    "seeChanges": "Se, hvordan du ændrer dig over tid",
+    "confidence": {
+      "early": "Tidligt mønster",
+      "emerging": "Spirende mønster",
+      "consistent": "Konsistent mønster",
+      "description": "Beskrivelse"
+    },
+    "weekdays": {
+      "0": "søndag",
+      "1": "mandag",
+      "2": "tirsdag",
+      "3": "onsdag",
+      "4": "torsdag",
+      "5": "fredag",
+      "6": "lørdag"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Dit udgangspunkt",
+        "blurb": "Hvor tingene normalt ligger for dig."
+      },
+      "change": {
+        "label": "Hvad der har ændret sig",
+        "blurb": "Bevægelse, der er stor nok til at være værd at bemærke."
+      },
+      "pattern": {
+        "label": "Mønstre",
+        "blurb": "Ting, der har det med at optræde sammen."
+      },
+      "context": {
+        "label": "Hvad der ofte er til stede",
+        "blurb": "Temaerne, der går igen i dine tjek-ind."
+      },
+      "helps": {
+        "label": "Hvad der hjælper",
+        "blurb": "Lært ud fra det, du fortalte os bagefter."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Dit sædvanlige humør",
+        "body": "På tværs af dine tjek-ind ligger dit humør typisk omkring {{value}} ud af 10.",
+        "evidence": "Gennemsnittet af de {{count}} humørvurderinger, du har registreret."
+      },
+      "baselineStress": {
+        "title": "Din sædvanlige stress",
+        "body": "Din stress ligger typisk omkring {{value}} ud af 10.",
+        "evidence": "Gennemsnittet af de {{count}} stressvurderinger, du har registreret."
+      },
+      "baselineSleep": {
+        "title": "Din sædvanlige søvn",
+        "body": "Du vurderer typisk din søvn til omkring {{value}} ud af 5.",
+        "evidence": "Gennemsnittet af de {{count}} søvnsvar, du har registreret."
+      },
+      "change": {
+        "evidence": "Sammenligning af dine seneste {{recentCount}} tjek-ind med de {{earlierCount}} før dem.",
+        "mood": {
+          "title": "Humøret har ændret sig",
+          "better": "Dit humør har været bedre for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point.",
+          "harder": "Dit humør har været sværere for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point."
+        },
+        "stress": {
+          "title": "Stressen har ændret sig",
+          "better": "Din stress har været bedre for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point.",
+          "harder": "Din stress har været sværere for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point."
+        },
+        "sleep": {
+          "title": "Søvnen har ændret sig",
+          "better": "Din søvn har været bedre for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point.",
+          "harder": "Din søvn har været sværere for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point."
+        },
+        "energy": {
+          "title": "Energien har ændret sig",
+          "better": "Din energi har været bedre for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point.",
+          "harder": "Din energi har været sværere for nylig end tidligere. {{amount}} points bevægelse på en skala med {{scale}} point."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "Når det er {{day}}, er det ofte tungere",
+        "weekdayBody": "Din stress har tendens til at være højere, når det er {{day}} (omkring {{value}}), end på en typisk dag (omkring {{base}}).",
+        "weekdayEvidence": "Baseret på {{count}} tjek-ind om {{day}}en sammenlignet med dit samlede gennemsnit.",
+        "sleepMoodTitle": "Bedre søvn optræder sammen med bedre dage",
+        "sleepMoodBody": "På dage, hvor du vurderer din søvn højere, har dit humør også tendens til at være højere.",
+        "sleepMoodEvidence": "Baseret på {{count}} tjek-ind, hvor du registrerede både søvn og humør.",
+        "stressEnergyTitle": "Højere stress optræder sammen med lavere energi",
+        "stressEnergyBody": "Når din stress er højere, har din energi tendens til at være lavere samme dag.",
+        "stressEnergyEvidence": "Baseret på {{count}} tjek-ind, hvor du registrerede både stress og energi."
+      },
+      "context": {
+        "feelingsTitle": "Hvad der oftest dukker op",
+        "feelingsBodySingle": "Dette dukker oftest op i dine tjek-ind: {{list}}.",
+        "feelingsBodyMultiple": "Disse dukker oftest op i dine tjek-ind: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} i {{count}} af {{total}} tjek-ind",
+        "askTitle": "Hvad du oftest beder om",
+        "askBody": "Når du tjekker ind, siger du oftest, at det, der ville hjælpe, er: {{answer}}.",
+        "askEvidence": "Du valgte dette i {{count}} af dine tjek-ind."
+      },
+      "helps": {
+        "feedbackTitle": "Hvordan de foreslåede skridt virker",
+        "feedbackBodyPositive": "Du sagde, at et foreslået skridt hjalp {{helpful}} af de {{answered}} gange, du fortalte os det.",
+        "feedbackBodyMixed": "Foreslåede skridt har hjulpet {{helpful}} af de {{answered}} gange, du fortalte os det. Værd at prøve nogle andre.",
+        "feedbackEvidence": "Baseret på dine svar på \"hvordan har du det nu?\" efter et tjek-ind.",
+        "categoryTitle": "Den slags skridt, du faktisk gennemfører",
+        "categoryBody": "Du har tendens til at gennemføre flest {{category}}-skridt.",
+        "categoryEvidence": "Du gennemførte {{done}} af {{total}} {{category}}-skridt i dit daglige fokus."
+      }
+    }
+  },
+  "featureInfo": {
+    "checkIn": "Brug 30 sekunder på at logge, hvordan du har det. Det hjælper med at følge mønstre over tid og tilpasser din oplevelse.",
+    "thera": "Tal med din AI-ledsager når som helst. Thera lytter uden at dømme og giver mild vejledning, når du har brug for det.",
+    "tracks": "Strukturerede læringsforløb designet af eksperter i psykisk sundhed. Arbejd med emner som angst, udbrændthed eller relationer i dit eget tempo.",
+    "circles": "Deltag i modererede gruppesessioner med andre, der står over for lignende udfordringer. Del oplevelser, og lær af hinanden i et trygt rum.",
+    "assessments": "Evidensbaserede spørgeskemaer (PHQ-9, GAD-7, WHO-5) til at måle depression, angst og velvære over tid.",
+    "skillPractice": "Korte øvelser som vejrtrækningsteknikker og jordforbindelse. Øvelse opbygger din værktøjskasse til psykisk sundhed.",
+    "trends": "Se, hvordan dit humør og din stress ændrer sig over tid. Mønstre hjælper dig med at forstå, hvad der påvirker din velvære.",
+    "focusAreas": "AI-genererede indsigter om dine fremskridt og områder at prioritere baseret på dine mål og tjek-ind.",
+    "dailyQuote": "Personligt motiverende indhold baseret på det, du arbejder med.",
+    "favorites": "Hurtig adgang til færdigheder, moduler eller værktøjer, du har markeret som favoritter.",
+    "upcomingSession": "Din næste planlagte peer-circle-session. Deltag live for gruppestøtte.",
+    "weeklyProgress": "Et øjebliksbillede af din uge: gennemsnitligt humør, stressniveauer og gennemførte moduler sammenlignet med sidste uge.",
+    "continueTrack": "Fortsæt, hvor du slap, i dit nuværende læringsforløb.",
+    "referral": "Del din henvisningskode med venner. I får begge gratis premium-dage.",
+    "therapistConnection": "Få kontakt med en autoriseret terapeut for professionel vejledning sideløbende med din selvhjælpsrejse.",
+    "therapistAssignments": "Opgaver og øvelser tildelt af din terapeut til øvelse mellem sessioner.",
+    "therapistChat": "Send sikre beskeder til din forbundne terapeut.",
+    "spiral": "Øjeblikkeligt krisestøtteværktøj. Guider dig gennem vejrtrækning, afgrænsning af tanker og jordforbindelse på under 7 minutter.",
+    "insights": "AI-genererede mønstre fra dine tjek-ind, der identificerer tendenser og foreslår fokusområder."
+  },
+  "greeting": {
+    "morning": "Godmorgen",
+    "afternoon": "God eftermiddag",
+    "evening": "Godaften",
+    "hello": "Hej"
+  },
+  "status": {
+    "checkedIn": "Du kan tjekke ind igen når som helst i dag. humøret skifter.",
+    "notCheckedIn": "Start din dag med et hurtigt tjek-ind."
+  },
+  "riskWarning": {
+    "title": "Vi bekymrer os om dig",
+    "message": "Ud fra dine seneste svar vil vi gerne sikre os, at du har støtte. Se venligst vores ressourcer, eller tal med en, du har tillid til."
+  },
+  "checkIn": {
+    "title": "Dagligt tjek-ind",
+    "description": "Hvordan har du det i dag?",
+    "button": "Tjek ind nu",
+    "buttonAgain": "Tilføj endnu en reflektion",
+    "complete": "Afslut tjek-ind",
+    "saving": "Gemmer...",
+    "moodQuestion": "Hvordan er dit humør?",
+    "stressQuestion": "Hvor stresset er du?",
+    "feelingsQuestion": "Hvilke følelser er til stede?",
+    "feelingsOptional": "(valgfrit)",
+    "reflectionPlaceholder": "Tag et øjeblik til at reflektere...",
+    "characters": "{{current}}/{{max}} tegn",
+    "privacyNotice": "Medtag venligst ikke navne, adresser eller identificerende oplysninger.",
+    "alreadyCheckedIn": "Du har allerede tjekket ind i dag",
+    "alreadyCheckedInDesc": "Godt gået med at tage tid til dig selv! Kom tilbage i morgen til dit næste tjek-ind.",
+    "nextCheckIn": "Næste tjek-ind tilgængeligt om {{time}}",
+    "checkInComplete": "Tjek-ind gennemført!",
+    "checkInCompleteDesc": "Godt gået med at tage tid til at reflektere i dag. Konsistens opbygger selvindsigt.",
+    "toastComplete": "Tjek-ind gennemført",
+    "toastCompleteDesc": "Godt gået med at tage tid til at reflektere i dag."
+  },
+  "prompts": {
+    "morning": "Hvordan har du det, nu hvor du starter din dag?",
+    "evening": "Hvordan var din dag generelt?",
+    "default": "Hvordan har du det lige nu?",
+    "sunday": "Hvad er én ting, du gerne vil give slip på før den nye uge?",
+    "monday": "Hvad er én lille ting, du gerne vil nå denne uge?",
+    "tuesday": "Hvad har fyldt dine tanker for nylig?",
+    "wednesday": "Hvad har for nylig givet dig et øjebliks ro?",
+    "thursday": "Hvordan har du det med ugen indtil videre?",
+    "friday": "Hvad er én ting, du ser frem til?",
+    "saturday": "Hvordan har du passet på dig selv denne uge?"
+  },
+  "mood": {
+    "veryLow": "Meget lavt",
+    "low": "Lavt",
+    "neutral": "Neutralt",
+    "good": "Godt",
+    "great": "Rigtig godt"
+  },
+  "stress": {
+    "veryCalm": "Meget rolig",
+    "calm": "Rolig",
+    "neutral": "Neutral",
+    "stressed": "Stresset",
+    "veryStressed": "Meget stresset"
+  },
+  "feelings": {
+    "anxious": "Anspændt",
+    "tired": "Træt",
+    "hopeful": "Fortrøstningsfuld",
+    "overwhelmed": "Overvældet",
+    "grateful": "Taknemmelig",
+    "frustrated": "Frustreret",
+    "calm": "Rolig",
+    "lonely": "Ensom",
+    "sad": "Ked af det",
+    "focused": "Fokuseret"
+  },
+  "quickActions": {
+    "title": "Hvad har du brug for lige nu?",
+    "anxious": "Jeg er anspændt",
+    "anxiousDesc": "Jordforbindelse og ro",
+    "stressed": "Jeg er stresset",
+    "stressedDesc": "Vejrtrækningsnulstilling",
+    "sad": "Jeg er ked af det",
+    "sadDesc": "Tal med Thera",
+    "spiraling": "Jeg spiralerer",
+    "spiralingDesc": "Øjeblikkelig støtte",
+    "exploreAll": "Udforsk alle funktioner",
+    "dismiss": "Jeg er okay"
+  },
+  "walkthrough": {
+    "step1Title": "Start med et tjek-ind",
+    "step1Desc": "Brug 30 sekunder på at logge, hvordan du har det. Det hjælper med at følge mønstre og tilpasser din oplevelse.",
+    "step2Title": "Få støtte når som helst",
+    "step2Desc": "Chat med Thera for øjeblikkelig vejledning, eller prøv en færdighed fra biblioteket, når du har brug for en hurtig nulstilling.",
+    "step3Title": "Gå i dybden med forløb",
+    "step3Desc": "Start et guidet forløb for at opbygge varige færdigheder. Hvert forløb har korte, ekspertdesignede moduler, du kan tage i dit eget tempo.",
+    "next": "Næste",
+    "getStarted": "Kom i gang"
+  },
+  "suggestions": {
+    "title": "Baseret på, hvordan du har det",
+    "talkToThera": {
+      "title": "Tal med Thera",
+      "description": "Nogle gange hjælper det at dele, hvad du føler, med en, der lytter uden at dømme.",
+      "whyHelps": "At udtrykke følelser mindsker deres intensitet.",
+      "action": "Start en samtale"
+    },
+    "breathing": {
+      "title": "Hurtig vejrtrækningsøvelse",
+      "description": "Din stress er forhøjet. En 60-sekunders vejrtrækningsnulstilling kan hjælpe med at aktivere din beroligende reaktion.",
+      "whyHelps": "Langsom vejrtrækning aktiverer dit parasympatiske nervesystem.",
+      "action": "Prøv nu"
+    },
+    "bodyScan": {
+      "title": "Mild kropsscanning",
+      "description": "Når humøret er lavt, kan det hjælpe at genforbinde med din krop. Det tager under 2 minutter.",
+      "whyHelps": "Kropsbevidsthed afbryder grublerier.",
+      "action": "Start scanning"
+    },
+    "grounding": {
+      "title": "5-4-3-2-1-jordforbindelse",
+      "description": "Dit sind virker travlt. Denne sanseøvelse afbryder anspændte tankemønstre.",
+      "whyHelps": "At bruge dine sanser trækker fokus væk fra bekymring.",
+      "action": "Find jordforbindelse"
+    },
+    "thoughtReset": {
+      "title": "Tankenulstilling",
+      "description": "Når tankerne spiralerer, kan en struktureret vejrtrækningsøvelse hjælpe med at skabe mentalt rum.",
+      "whyHelps": "At skabe rum mellem tankerne mindsker overvældelse.",
+      "action": "Nulstil"
+    },
+    "peerCircle": {
+      "title": "Få kontakt med andre",
+      "description": "Du behøver ikke gå igennem dette alene. Deltag i en modereret gruppe med andre, der forstår.",
+      "whyHelps": "Social forbindelse er en stærk buffer mod ensomhed.",
+      "action": "Se circles"
+    },
+    "guidedTrack": {
+      "title": "Start et guidet forløb",
+      "description": "Opbyg varige færdigheder med strukturerede, ekspertdesignede moduler i dit eget tempo.",
+      "whyHelps": "Konsekvent øvelse opbygger følelsesmæssig modstandskraft over tid.",
+      "action": "Gennemse forløb"
+    },
+    "exploreTracks": "Udforsk guidede forløb",
+    "continueDashboard": "Fortsæt til dashboard"
+  },
+  "supportModal": {
+    "title": "Vi har bemærket, at du har det svært",
+    "description": "Høj stress og lavt humør er signaler, der er værd at være opmærksom på. Her er nogle måder, vi kan hjælpe på:",
+    "talkToThera": "Tal med Thera",
+    "talkToTheraDesc": "Del, hvad du føler, med en, der lytter uden at dømme",
+    "exploreTracks": "Udforsk guidede forløb",
+    "exploreTracksDesc": "Lær praktiske færdigheder til at håndtere stress og humør",
+    "talkToSomeone": "Tal med nogen, få hjælp",
+    "talkToSomeoneDesc": "Få kontakt med krisestøtte, hvis du har brug for det",
+    "continueDashboard": "Fortsæt til dashboard"
+  },
+  "crisisModal": {
+    "title": "Vi er her for dig",
+    "description": "Vi har bemærket, at noget af det, du har delt, virker virkelig svært. Din sikkerhed betyder mest.",
+    "recommendation": "Vi opfordrer dig til at kontakte en, der kan hjælpe lige nu:",
+    "crisisResources": "Kriseressourcer",
+    "close": "Jeg forstår"
+  },
+  "continueTrack": {
+    "title": "Fortsæt din rejse",
+    "progress": "{{percent}}% gennemført",
+    "nextModule": "Næste: {{title}}",
+    "button": "Fortsæt"
+  },
+  "aiSupport": {
+    "title": "Chat med Thera",
+    "description": "Få personlig vejledning når som helst",
+    "button": "Chat nu"
+  },
+  "weeklyProgress": {
+    "title": "Ugentlige fremskridt",
+    "checkIns": "Tjek-ind",
+    "modules": "Moduler",
+    "skills": "Færdigheder"
+  },
+  "trends": {
+    "title": "Dine tendenser",
+    "mood": "Humør",
+    "stress": "Stress",
+    "noData": "Gennemfør tjek-ind for at se dine tendenser"
+  },
+  "tracks": {
+    "title": "Guidede forløb",
+    "viewAll": "Se alle",
+    "recommended": "Anbefalet til dig"
+  },
+  "circles": {
+    "title": "Peer-circles",
+    "description": "Få kontakt med støttende fællesskaber",
+    "viewAll": "Se circles"
+  },
+  "achievements": {
+    "title": "Dine bedrifter",
+    "viewAll": "Se alle"
+  },
+  "todaysPractice": {
+    "title": "Dagens øvelse",
+    "tryNow": "Prøv nu",
+    "from": "Fra: {{title}}",
+    "suggestedPractice": "Foreslået øvelse",
+    "forStress": "Mod stress",
+    "forMood": "Til dit humør",
+    "perfectTiming": "Perfekt timing",
+    "buildingPractice": "Bygger videre på øvelsen",
+    "trySomethingNew": "Prøv noget nyt"
+  },
+  "welcomeBack": {
+    "titleShort": "Velkommen tilbage! 👋",
+    "bodyShort": "Vi er glade for, at du er her. Fortsæt lige der, hvor du slap.",
+    "titleMedium": "Godt at se dig 💚",
+    "bodyMedium": "Livet bliver travlt. ingen dømmen. Et lille skridt i dag kan gøre en forskel.",
+    "titleLong": "Vi har savnet dig 🌱",
+    "bodyLong": "Det første skridt tilbage er det sværeste. og det har du lige taget. Lad os starte stille og roligt.",
+    "daysSince": "Det er <1>{{days}} dage</1> siden dit sidste tjek-ind. Hvad føles rigtigt i dag?",
+    "quickCheckIn": "Hurtigt tjek-ind",
+    "breathingExercise": "Vejrtrækningsøvelse",
+    "continueTrack": "Fortsæt et forløb",
+    "maybeLater": "Måske senere"
+  },
+  "tour": {
+    "welcome": "Velkommen til Theralink 👋",
+    "welcomeBody": "Din personlige ledsager til psykisk velvære. Lad os tage en hurtig rundvisning, så du kan finde rundt.",
+    "letsGo": "Lad os gå i gang",
+    "dashboard": "Dit dashboard",
+    "dashboardBody": "Din base. Se dit daglige fokus, din serie og hurtig adgang til alt, hvad du har brug for. samlet ét sted.",
+    "checkIn": "Dagligt tjek-ind",
+    "checkInBody": "Vurdér dit humør og din stress hver dag. Bare nogle få tryk. Over tid opbygger det mønstre, som din terapeut også kan se.",
+    "support": "Støtte mellem sessioner",
+    "supportBody": "Skriv dagbog, chat med Thera, tag kliniske vurderinger, og brug evidensbaserede terapeutiske værktøjer. alt sammen mellem dine terapisessioner.",
+    "insights": "Indsigt i fremskridt",
+    "insightsBody": "Se, hvad der hjælper, hvad der ændrer sig, og hvad der bliver ved med at dukke op i dit liv. Godt at tage med til din næste session.",
+    "thera": "Chat med Thera",
+    "theraBody": "Din AI-ledsager, tilgængelig 24/7. Spørg om hvad som helst, udforsk dine følelser, luft ud frit. Thera er her, når du har brug for det.",
+    "allSet": "Du er klar!",
+    "allSetBody": "Udforsk i dit eget tempo. Vi er her, når du har brug for os. Din terapeut kan også tildele dig øvelser direkte gennem appen.",
+    "startExploring": "Begynd at udforske",
+    "next": "Næste",
+    "skipTour": "Spring rundvisning over",
+    "closeTour": "Luk rundvisning"
+  },
+  "gettingStarted": {
+    "welcomeTitle": "Velkommen til Theralink 👋",
+    "welcomeBody": "Du er klar! Theralink har alt, hvad du har brug for til at støtte din følelsesmæssige velvære. Lad os vise dig rundt.",
+    "exploreFeatures": "Udforsk funktioner",
+    "exploreLater": "Jeg udforsker senere",
+    "exploreTheralink": "Udforsk Theralink"
+  },
+  "therapistTour": {
+    "welcomeTitle": "Velkommen til dit kontrolcenter",
+    "welcomeBody": "Alt, hvad du har brug for, er organiseret i sidepanelet. Denne hurtige rundvisning viser dig de vigtigste områder.",
+    "letsGo": "Lad os gå i gang",
+    "dashboardTitle": "Dit dashboard med et blik",
+    "dashboardBody": "Se aktive klienter, hvem der kræver opmærksomhed, afventende reflektioner og kommende sessioner. alt farvekodet efter hastegrad.",
+    "clientTitle": "Klientarbejdsområde",
+    "clientBody": "Vælg en klient for at se deres overblik, sessionsforberedelse, notater og aktivitet mellem sessioner. alt samlet ét sted.",
+    "activityTitle": "Sporing mellem sessioner",
+    "activityBody": "I hver klients arbejdsområde viser fanen Aktivitet tjek-ind, reflektioner og engagementsmålinger med et blik.",
+    "prepTitle": "Sessionsforberedelse og notater",
+    "prepBody": "Generér AI-resuméer til sessionsforberedelse, og administrer notater direkte fra klientens arbejdsområde. Ingen skift mellem visninger.",
+    "allSetTitle": "Du er klar",
+    "allSetBody": "Brug Opgaver til opfølgning, Administration til kvalifikationer og fakturering, og Indstillinger til tilgængelighed. Dine klienter er i gode hænder.",
+    "startConsole": "Begynd at bruge konsollen",
+    "next": "Næste",
+    "skipTour": "Spring rundvisning over",
+    "closeTour": "Luk rundvisning"
+  },
+  "howFeeling": "Hvordan har du det lige nu?",
+  "tools": {
+    "selfSoothing": {
+      "title": "Selvberoligelsessæt",
+      "description": "Byg et personligt værktøjssæt, der bruger alle fem sanser. Brug det, når du har brug for jordforbindelse i svære øjeblikke.",
+      "sight": "Syn",
+      "sound": "Lyd",
+      "touch": "Berøring",
+      "taste": "Smag",
+      "smell": "Lugt",
+      "addPlaceholder": "Tilføj dit eget punkt for {{sense}}...",
+      "saveKit": "Gem mit sæt",
+      "kitSaved": "Sæt gemt",
+      "kitSavedDesc": "Dit selvberoligelsessæt er klar, når du har brug for det.",
+      "sightDefault1": "Kig på billeder af dine kære",
+      "sightDefault2": "Se på en stearinlysflamme",
+      "sightDefault3": "Kig på naturen udenfor",
+      "soundDefault1": "Lyt til beroligende musik",
+      "soundDefault2": "Lyden af regn",
+      "soundDefault3": "En yndlingspodcast",
+      "touchDefault1": "Hold om en varm drik",
+      "touchDefault2": "Pak dig ind i et blødt tæppe",
+      "touchDefault3": "Klem en stressbold",
+      "tasteDefault1": "Drik urtete i små slurke",
+      "tasteDefault2": "Spis et stykke chokolade langsomt",
+      "tasteDefault3": "Sut på en mintpastil",
+      "smellDefault1": "Tænd et duftlys",
+      "smellDefault2": "Æteriske olier (lavendel)",
+      "smellDefault3": "Frisk kaffe",
+      "howToSteps": [
+        "Tilføj ting, der beroliger hver af dine fem sanser.",
+        "Brug de foreslåede standardpunkter, hvis du mangler idéer.",
+        "Gem dit sæt, så det er klar, når du har brug for jordforbindelse."
+      ]
+    },
+    "safePlace": {
+      "title": "Tryg plads-visualisering",
+      "yourSafePlace": "Dit trygge sted",
+      "introText": "Byg et mentalt trygt sted, du kan vende tilbage til, når du føler dig overvældet. Denne guidede øvelse tager omkring 5 minutter.",
+      "begin": "Begynd",
+      "stepOf": "Trin {{step}} af 4",
+      "review": "Gennemgå",
+      "yourPlace": "Dit trygge sted",
+      "savePlace": "Gem mit trygge sted",
+      "placeSaved": "Trygt sted gemt",
+      "placeSavedDesc": "Du kan vende tilbage til det når som helst.",
+      "createNew": "Opret et nyt trygt sted",
+      "closeEyes": "Luk øjnene, og forestil dig dette sted. Træk vejret langsomt. Du er tryg her.",
+      "see": "Se",
+      "seeQ": "Hvad ser du på dit trygge sted?",
+      "seePlaceholder": "fx varmt sollys mellem træerne, en rolig sø, bløde farver...",
+      "hear": "Høre",
+      "hearQ": "Hvad hører du?",
+      "hearPlaceholder": "fx fugle der synger, en mild vind, rindende vand...",
+      "feel": "Mærke",
+      "feelQ": "Hvad mærker du på din hud?",
+      "feelPlaceholder": "fx en varm brise, blødt græs under fødderne, et hyggeligt tæppe...",
+      "smell": "Lugte",
+      "smellQ": "Hvad lugter du?",
+      "smellPlaceholder": "fx frisk regn, blomster, havet...",
+      "howToSteps": [
+        "Forestil dig et sted, der føles roligt og trygt. Virkeligt eller forestillet.",
+        "Gå igennem, hvad du ville se, høre, mærke og lugte der.",
+        "Gem det, så du kan vende tilbage til det, når du føler dig overvældet."
+      ]
+    }
+  },
+  "moodGoal.hitTitle": "Du nåede dit humørmål! 🎉",
+  "moodGoal.hitDescription": "Dit gennemsnit var <strong>{{avgMood}}</strong> denne uge. det er på eller over dit mål på {{goalTarget}}.",
+  "moodGoal.keepGoal": "Behold mit mål",
+  "moodGoal.raiseGoal": "Hæv det til {{value}}",
+  "moodGoal.progressTitle": "Fremskridt er ikke altid lineære",
+  "moodGoal.progressSubtitle": "Og det er okay. hver uge er forskellig.",
+  "moodGoal.averaged": "Dit gennemsnit var <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", kun <strong>{{gap}}</strong> fra dit mål på {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "{{count}} tjek-ind denne uge",
+  "moodGoal.breathe": "Tag et øjeblik til at trække vejret",
+  "moodGoal.startBreaths": "Start 3 åndedrag",
+  "moodGoal.breathOf": "Åndedrag {{current}} af {{total}}",
+  "moodGoal.whatFeltHard": "Hvad føltes svært denne uge?",
+  "moodGoal.optional": "(valgfrit)",
+  "moodGoal.noJudgment": "Ingen dømmen. bare læg mærke til det...",
+  "moodGoal.whatHelped": "Hvad er én lille ting, der hjalp?",
+  "moodGoal.smallestThing": "Selv den mindste ting tæller...",
+  "moodGoal.keepTrying": "Jeg fortsætter. Jeg kan godt",
+  "moodGoal.adjustTo": "Justér til {{value}}",
+  "moodGoal.removeGoal": "Fjern målet for nu",
+  "reflection.editTitle": "Rediger reflektion",
+  "reflection.writeTitle": "Skriv en reflektion",
+  "reflection.description": "Tag et øjeblik til at reflektere over din dag. Hvad fylder dine tanker?",
+  "reflection.loading": "Indlæser...",
+  "reflection.needCheckIn": "Du skal gennemføre et tjek-ind, før du skriver en reflektion.",
+  "reflection.goToCheckIn": "Gå til tjek-ind",
+  "reflection.placeholder": "Hvordan har du det? Hvad skete der i dag? Hvad er du taknemmelig for?",
+  "reflection.words": "{{count}} ord",
+  "reflection.startWriting": "Begynd at skrive...",
+  "reflection.cancel": "Annullér",
+  "reflection.save": "Gem",
+  "reflection.saved": "Reflektion gemt",
+  "reflection.viewAll": "Se alle",
+  "reflection.saveFailed": "Kunne ikke gemme reflektionen",
+  "promo.unlockPremium": "Lås Premium op",
+  "promo.premiumDescription": "Få adgang til guidede forløb, peer-circles, AI-indsigter og mere.",
+  "promo.viewPlans": "Se abonnementer",
+  "promo.chatThera": "Chat med Thera",
+  "promo.theraDescription": "Din AI-støtteledsager er klar til at lytte når som helst.",
+  "promo.startChat": "Start chat",
+  "promo.inviteFriend": "Invitér en ven",
+  "promo.inviteDescription": "Del Theralink, og optjen gratis Premium-dage sammen.",
+  "promo.shareLink": "Del link",
+  "therapistBanner.title": "Din terapeutkonsol er klar",
+  "therapistBanner.description": "Administrer klienter, forbered sessioner, og følg fremskridt. alt samlet ét sted.",
+  "therapistBanner.openConsole": "Åbn terapeutkonsol",
+  "weekly.title": "Denne uge med et blik",
+  "weekly.checkIns": "{{count}} tjek-ind",
+  "weekly.avgMood": "Gns. humør",
+  "weekly.avgStress": "Gns. stress",
+  "weekly.bestDay": "Bedste dag",
+  "weekly.highestMood": "højeste humør",
+  "weekly.vsLastWeek": "vs. sidste uge",
+  "insights.aiInsights": "AI-indsigter",
+  "insights.premiumFeature": "Premium-funktion",
+  "insights.upgrade": "Opgrader",
+  "feedback.sendFeedback": "Send feedback",
+  "feedback.helpImprove": "Hjælp os med at forbedre Theralink",
+  "feedback.bugReport": "🐛 Fejlrapport",
+  "feedback.featureSuggestion": "💡 Funktionsforslag",
+  "feedback.other": "💬 Andet",
+  "feedback.yourMessage": "Din besked",
+  "feedback.placeholder": "Fortæl os, hvad du tænker på...",
+  "feedback.submitting": "Indsender...",
+  "feedback.submitFeedback": "Indsend feedback",
+  "feedback.thankYou": "Tak!",
+  "feedback.submitted": "Din feedback er blevet indsendt.",
+  "feedback.error": "Fejl",
+  "feedback.errorDescription": "Kunne ikke indsende feedback.",
+  "feedback.shareFeedback": "Del din feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Velkommen til Theralink",
+      "heading": "Hvad <1>bærer du på?</1>",
+      "subtitle": "Vælg alt, der fylder dine tanker i dag. Vi bygger resten af dagen op omkring det.",
+      "chips": {
+        "anxiety": "Angst",
+        "stress": "Stress",
+        "burnout": "Udbrændthed",
+        "relationship": "Parforhold",
+        "grief": "Sorg",
+        "work": "Arbejde",
+        "family": "Familie",
+        "loneliness": "Ensomhed",
+        "other": "Noget andet"
+      },
+      "customPlaceholder": "Med dine egne ord…",
+      "continue": "Fortsæt",
+      "saving": "Gemmer…",
+      "saveErrorTitle": "Kunne ikke gemme",
+      "pleaseTryAgain": "Prøv venligst igen."
+    },
+    "path": {
+      "eyebrow": "Dagens fokus",
+      "explainerTitle": "Dagens fokus",
+      "explainerWhat": "Din personlige plan for i dag.",
+      "explainerDoes": "En kort liste over skridt formet omkring det, du bærer på i dag, med en blanding af det virkelige liv og Theralink-værktøjer.",
+      "explainerWhen": "Åbn den hver morgen, og sæt flueben ved handlingerne.",
+      "shaping": "Former dagen for dig…",
+      "defaultTitle": "At vende tilbage til dig selv i dag",
+      "safetyMessage": "Tak, fordi du delte noget så tungt. I dag handler om sikkerhed og støtte, intet andet.",
+      "carryingLabel": "Bærer på",
+      "manyFocusAreasNote": "Der vises skridt for {{count}} ting ad gangen. Vælg dine {{count}} mest presserende under Se alle.",
+      "progressLabel": "Fremskridt",
+      "actionsLabel": "handlinger",
+      "goalStepsNoteOne": "1 af dagens skridt tæller også med i dit fokus: {{label}}. Se dine fremskridt →",
+      "goalStepsNoteOther": "{{count}} af dagens skridt tæller også med i dit fokus: {{label}}. Se dine fremskridt →",
+      "completedCopy": "Du har gennemført dagens plan. Vi ses i morgen.",
+      "completedCopyWithConcerns": "Du arbejdede med {{concerns}} i dag. Vi ses i morgen.",
+      "completedConcernsTwo": "{{first}} og {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} og {{count}} andre ting",
+      "done": "Færdig",
+      "open": "Åbn",
+      "completed": "Gennemført",
+      "didThatHelp": "Hjalp det?",
+      "yes": "Ja",
+      "notReally": "Ikke rigtig",
+      "helpedSuffix": " · hjalp",
+      "notedSuffix": " · noteret",
+      "doneForToday": "Færdig for i dag.",
+      "whatNext": "Hvad vil du gerne gøre nu?",
+      "continueFocus": "Fortsæt med mit fokus",
+      "shapingNewSteps": "Former nye skridt…",
+      "getOtherRecommendations": "Få andre anbefalinger",
+      "comeBackTomorrow": "Kom tilbage i morgen",
+      "talkToThera": "Tal med Thera",
+      "talkToTherapist": "Tal med din terapeut",
+      "findTherapist": "Find en terapeut",
+      "needUrgentHelp": "Brug for akut hjælp?",
+      "manageTodaysFocus": "Administrer dagens fokus",
+      "manageFocusAreas": "Administrer fokusområder",
+      "talkThroughSomething": "Tal noget specifikt igennem",
+      "setLongerGoal": "Sæt et mere langsigtet mål",
+      "forMorning": "Til i formiddag",
+      "forAfternoon": "Til i eftermiddag",
+      "forEvening": "Til i aften"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "afklaret",
+      "heavy": "tung",
+      "anxious": "anspændt",
+      "flat": "flad",
+      "okay": "okay",
+      "tired": "træt",
+      "lighter": "lettere",
+      "raw": "sårbar",
+      "restless": "rastløs",
+      "grateful": "taknemmelig",
+      "tense": "spændt",
+      "onEdge": "på kanten",
+      "wired": "opkørt",
+      "low": "nedtrykt",
+      "numb": "følelsesløs",
+      "angry": "vred",
+      "frustrated": "frustreret",
+      "irritable": "irritabel",
+      "exhausted": "udmattet",
+      "drained": "drænet",
+      "content": "tilfreds",
+      "hopeful": "fortrøstningsfuld",
+      "mixed": "blandet",
+      "unsure": "usikker"
+    },
+    "optionLabels": {
+      "somethingHappened": "Noget, der skete",
+      "somethingWorried": "Noget, jeg er bekymret for",
+      "workOrStudy": "Arbejde eller studier",
+      "relationships": "Relationer",
+      "myThoughts": "Mine tanker",
+      "notSureContext": "Jeg er ikke sikker",
+      "restOrSleep": "Hvile eller søvn",
+      "peopleAroundMe": "Mennesker omkring mig",
+      "somethingIDid": "Noget, jeg gjorde",
+      "movementOutside": "Bevægelse eller at være udenfor",
+      "workWentWell": "Arbejdet gik godt",
+      "justToday": "Kun i dag",
+      "aFewDays": "Et par dage",
+      "coupleWeeks": "Et par uger",
+      "longerThanThat": "Længere end det",
+      "notManageable": "Ikke til at håndtere",
+      "hardToManage": "Svært at håndtere",
+      "manageable": "Til at håndtere",
+      "fineRightNow": "Fint lige nu",
+      "calmMeDown": "Noget, der kan berolige mig",
+      "thinkThrough": "Hjælp til at tænke det igennem",
+      "smallStep": "Et lille skridt, jeg kan tage",
+      "feelLessAlone": "At føle mig mindre alene",
+      "restNothing": "Hvile, intet krævende",
+      "dontKnowYet": "Det ved jeg ikke endnu",
+      "everydayTasks": "Daglige gøremål",
+      "lookingAfterYourself": "At passe på dig selv",
+      "beingAroundPeople": "At være sammen med andre",
+      "thingsYouEnjoy": "Ting, du nyder",
+      "pushedThrough": "Kæmpede mig igennem det",
+      "tookStepBack": "Tog et skridt tilbage",
+      "talkedToSomeone": "Talte med nogen",
+      "movedBody": "Bevægede kroppen / gik udenfor",
+      "triedRelax": "Prøvede at slappe af eller hvile",
+      "avoidedForNow": "Undgik det for nu",
+      "usedSubstance": "Brugte alkohol eller andet for at klare det",
+      "notSureYet": "Ikke sikker endnu",
+      "noneOfTheseRight": "Ingen af disse føles rigtige",
+      "helpful": "Nyttigt",
+      "aLittleHelpful": "Lidt nyttigt",
+      "noDifferent": "Ingen forskel",
+      "difficult": "Svært",
+      "notSureFeeling": "Ikke sikker"
+    },
+    "openingQuestions": {
+      "griefMorning": "Hvordan går du ind i dagen i dag, med alt det, du bærer på?",
+      "griefAfternoon": "Hvad har fulgt dig gennem dagen indtil nu?",
+      "griefLateNight": "Hvad fylder hos dig i nat?",
+      "griefDefault": "Hvad har fyldt hos dig i dag?",
+      "burnoutMorning": "Hvordan går du ind i dagen i dag?",
+      "burnoutEveningLateNight": "Hvor tung føltes dagen i dag?",
+      "burnoutDefault": "Hvor meget af dagen føles allerede som meget?",
+      "anxietyLateNight": "Hvilken tanke bliver ved med at komme tilbage i nat?",
+      "anxietyMorning": "Hvad går du ind i dagen med?",
+      "anxietyDefault": "Hvad trækker i dig lige nu?",
+      "relationshipAfternoonEvening": "Hvordan har du haft det sammen med andre i dag?",
+      "relationshipDefault": "Hvad tænker du på angående menneskene i dit liv?",
+      "workMorning": "Hvordan går du på arbejde i dag?",
+      "workDefault": "Hvordan sad arbejdet i dig i dag?",
+      "noneMorning": "Hvordan går du ind i dagen i dag?",
+      "noneLateNight": "Hvad fylder dine tanker i nat?",
+      "noneEvening": "Hvordan landede dagen i dag for dig?",
+      "noneDefault": "Hvad fylder dine tanker lige nu?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Afslut sætningen: den tanke, der bliver ved med at kredse, er…",
+      "tiredTone": "Afslut sætningen: det, min krop beder om, er…",
+      "angryTone": "Afslut sætningen: den del, der føles uretfærdig, er…",
+      "lowTone": "Afslut sætningen: det, der føles tungest, er…",
+      "heavyOrRaw": "Afslut sætningen: det, der fylder mest i mine tanker lige nu, er…",
+      "lighterOrGrateful": "Afslut sætningen: det, der har føltes anderledes i dag, er…",
+      "anxiousOrRestless": "Afslut sætningen: det, jeg er mest bekymret for, er…",
+      "default": "Afslut sætningen: i dag føler jeg mig…"
+    },
+    "fallbackReflection": {
+      "heavy": "Du kom med en tyngde i dag. At sætte ord på den er allerede en lille omsorgshandling. Lad denne aften være lidt blidere.",
+      "lighter": "Noget ændrede sig i dag. Det er værd at bemærke. Prøv at blive i lettheden et øjeblik længere.",
+      "small": "Tak, fordi du mødte op til dette. Selv et lille tjek-ind tæller. Din dag er blevet set."
+    },
+    "toasts": {
+      "saveFailedTitle": "Kunne ikke gemme",
+      "saveFailedDesc": "Prøv venligst igen.",
+      "continueFailedTitle": "Kunne ikke fortsætte",
+      "continueFailedDesc": "Dine svar er her stadig. Prøv venligst igen.",
+      "savedToHistory": "Gemt i din historik"
+    },
+    "vitals": {
+      "heading": "Hvordan har du det i dag?",
+      "overallLabel": "Hvordan har du det overordnet i dag?",
+      "overallOptions": [
+        "Rigtig svært",
+        "Svært",
+        "Okay",
+        "Ganske godt",
+        "Godt"
+      ],
+      "energyLabel": "Energi lige nu",
+      "energyOptions": [
+        "Meget lav",
+        "Lav",
+        "Middel",
+        "Høj",
+        "Meget høj"
+      ],
+      "stressLabel": "Hvor stresset føler du dig?",
+      "stressOptions": [
+        "Slet ikke",
+        "Lidt",
+        "Moderat",
+        "Høj",
+        "Meget høj"
+      ],
+      "sleepLabel": "Hvordan sov du?",
+      "sleepOptions": [
+        "Meget dårligt",
+        "Dårligt",
+        "Okay",
+        "Godt",
+        "Rigtig godt"
+      ],
+      "needOverall": "Vælg, hvordan du har det, for at fortsætte.",
+      "eyebrow": "Dagligt tjek-ind",
+      "honest": "Vær ærlig over for dig selv. Der er intet rigtigt eller forkert svar."
+    },
+    "skipLink": "Spring denne over",
+    "notFound": {
+      "heading": "Dette tjek-ind kunne ikke findes",
+      "body": "Linket kan være forældet, eller det hører til et andet tjek-ind. Intet er gået tabt. Du kan starte et nyt.",
+      "startNew": "Start et nyt tjek-ind"
+    },
+    "patternNote": "Du har nævnt lav energi og dårlig søvn flere gange for nylig. Det er værd at holde øje med, hvordan de hænger sammen for dig.",
+    "recurringMoodNote": "Du har nævnt, at du føler dig {{words}}, flere gange for nylig.",
+    "result": {
+      "whatWeHeard": "Hvad vi hørte",
+      "oneMoment": "et øjeblik…",
+      "durationMin": "{{minutes}} min",
+      "whatWeNoticed": "Her er, hvad vi lagde mærke til",
+      "patternWorthNaming": "Et mønster, der er værd at nævne",
+      "validatedTitle": "Et valideret velværetjek",
+      "validatedBody": "Det er et par uger siden. Vil du tage WHO-5, et kort, valideret mål for velvære? Det er adskilt fra dagens tjek-ind.",
+      "takeWho5": "Tag WHO-5 (5 spørgsmål)",
+      "doingOkay": "Du har det okay i dag. Bliv ved med at tjekke ind.",
+      "shapingNextSteps": "Former dine næste skridt…",
+      "findingDifferent": "Finder noget andet…",
+      "whatMightHelpNext": "Hvad der kan hjælpe nu",
+      "done": "Færdig",
+      "doItAgain": "Gør det igen",
+      "doneForTodayEyebrow": "Færdig for i dag.",
+      "howDidThatFeel": "Hvordan føltes det?",
+      "notShiftingHeading": "Tingene ser ikke ud til at ændre sig",
+      "notShiftingBody": "Du har prøvet et par ting og har det stadig på samme måde eller værre. Du fortjener støtte, der kan nå dig hurtigt. Overvej venligst at kontakte en krisetelefon eller en, du har tillid til.",
+      "seeSupportOptions": "Se støttemuligheder",
+      "talkToTheraAboutThis": "Tal med Thera om dette",
+      "viewMyWellbeing": "Dette er dit udgangspunkt → Se min velvære",
+      "doneForTodayButton": "Færdig for i dag",
+      "exitWithoutActionButton": "Spring over for nu",
+      "whatIHeard": "Hvad jeg hørte",
+      "chosenForWhatYouShared": "Valgt ud fra det, du delte",
+      "forConcern": "Til {{concern}}",
+      "whyThisFits": "Hvorfor dette passer: det støtter den del, der handler om {{concern}}.",
+      "talkWithTherapist": "Tal med en terapeut",
+      "when": {
+        "rightNow": "Lige nu",
+        "today": "I dag",
+        "tonight": "I aften",
+        "whenReady": "Når du er klar"
+      },
+      "differentThemeFallback": "Et par forskellige ting at prøve",
+      "whatNext": "Hvad vil du gerne gøre nu?",
+      "continueWithFocus": "Fortsæt med mit fokus",
+      "getOtherRecommendation": "Få en anden anbefaling",
+      "comeBackTomorrow": "Kom tilbage i morgen"
+    },
+    "noticedLabels": {
+      "overall": "Overordnet",
+      "feelings": "Følelser",
+      "stress": "Stress",
+      "energy": "Energi",
+      "sleep": "Søvn",
+      "manageability": "Håndterbarhed",
+      "goingOnFor": "Har stået på i",
+      "onYourMind": "I dine tanker",
+      "whatMightHelp": "Hvad der kan hjælpe",
+      "energyLow": "Lav",
+      "energyMedium": "Middel",
+      "energyHigh": "Høj",
+      "sleepPoor": "Dårlig",
+      "sleepOkay": "Okay",
+      "sleepWell": "God"
+    },
+    "wellbeingScale": [
+      "Rigtig svært",
+      "Svært",
+      "Okay",
+      "Ganske godt",
+      "Godt"
+    ],
+    "stressScale": [
+      "Slet ikke",
+      "Lidt",
+      "Moderat",
+      "Høj",
+      "Meget høj"
+    ],
+    "header": {
+      "closeCheckIn": "Luk tjek-ind",
+      "previousStep": "Forrige trin"
+    },
+    "voice": {
+      "micUnsupported": "Optagelse er ikke tilgængelig i denne browser.",
+      "emptyRecording": "Jeg kunne ikke høre noget. Prøv en gang til.",
+      "tooShort": "Det var for kort til at transskribere. Tryk, tal, og tryk så igen.",
+      "transcriptionFailed": "Jeg kunne ikke transskribere det. Du kan prøve igen eller skrive det.",
+      "permissionDenied": "Adgang til mikrofonen blev blokeret. Tillad mikrofonen, eller skriv i stedet.",
+      "startRecording": "Start optagelse",
+      "stopRecording": "Stop optagelse",
+      "transcribing": "transskriberer…",
+      "recordingCaption": "optager… tryk på firkanten, når du er færdig"
+    },
+    "continueButton": "Fortsæt",
+    "gate": {
+      "eyebrow": "Før vi begynder",
+      "heading": "Hvad vil du gerne have, at Thera forstår om dig lige nu?",
+      "subtitle": "Vælg de områder, du arbejder med, eller start med det, der fylder dine tanker i dag.",
+      "chooseFocusAreas": "Vælg fokusområder",
+      "writeWhatsOnMind": "Skriv, hvad der fylder mine tanker"
+    },
+    "closing": {
+      "eyebrow": "Jeg hører dig",
+      "defaultSummary": "Tak, fordi du blev ved det. Jeg har modtaget det, du delte, og jeg gemmer det hele.",
+      "feltMostlyAbout": "Det føltes mest som om, det handlede om",
+      "notSureWhichArea": "Ikke sikker på, hvilket område dette hører til.",
+      "change": "Skift",
+      "chooseOne": "Vælg et",
+      "noneOfThese": "Ingen af disse",
+      "twoQuickOnesLeft": "To hurtige spørgsmål tilbage, så foreslår jeg, hvad der kan hjælpe lige nu."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Et øjeblik for dig",
+        "settleBody": "Få ro i kroppen først",
+        "stepOutOfLoop": "Træd ud af løkken",
+        "letHeatMove": "Lad heden bevæge sig igennem",
+        "holdingWeight": "At holde tyngden blidt",
+        "comeBackHere": "Kom tilbage hertil",
+        "softerPace": "Et blidere tempo i dag",
+        "restoringCapacity": "At genopbygge lidt overskud",
+        "holdingOnToWorking": "At holde fast i det, der virker"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "To minutters langsom vejrtrækning",
+          "detail": "Din krop holder på spænding. En kort nulstilling kan blødgøre den næste time.",
+          "cta": "Start vejrtrækning"
+        },
+        "spiral_tool": {
+          "title": "Træd ud af spiralen",
+          "detail": "Navngiv løkken, og tag så én lille handling for at bryde den.",
+          "cta": "Åbn værktøjet"
+        },
+        "cold_reset": {
+          "title": "En kold nulstilling",
+          "detail": "Et 30-sekunders koldt plask kan tage toppen af, før du handler.",
+          "cta": "Prøv kold nulstilling"
+        },
+        "grief_moment": {
+          "title": "Et sorgøjeblik",
+          "detail": "Et stille ritual for det, du bærer på. intet skal fikses.",
+          "cta": "Åbn sorgøjeblik"
+        },
+        "far_away": {
+          "title": "Kom tilbage hertil",
+          "detail": "En kort jordforbindelsessekvens, der bringer dig tilbage ind i rummet.",
+          "cta": "Åbn jordforbindelse"
+        },
+        "ground_now": {
+          "title": "Et jordforbindelsesøjeblik",
+          "detail": "Tre langsomme åndedrag og et blidt sanseankerpunkt for at lette tyngden.",
+          "detailPrefersCalm": "Du sagde, at noget, der kunne berolige dig, ville hjælpe. Nogle få langsomme åndedrag er et godt sted at starte.",
+          "detailNotManageable": "Det har været svært at håndtere. Et kort jordforbindelsesøjeblik er et sted at starte.",
+          "cta": "Find jordforbindelse et minut"
+        },
+        "journal_heavy": {
+          "title": "Skriv det, der er tungest",
+          "detail": "Sæt ord på det. Selv nogle få linjer kan lette noget af presset.",
+          "titlePrefersThinking": "Tænk det igennem på papir",
+          "detailPrefersThinking": "Du sagde, at du ville have hjælp til at tænke det igennem. At skrive det ned kan rede trådene ud.",
+          "cta": "Åbn dagbog"
+        },
+        "evening_ritual": {
+          "title": "Et kort aftenritual",
+          "detail": "Afslut dagen blidt, så morgendagen har et sted at lande.",
+          "titlePrefersRest": "Giv dig selv lov til at hvile",
+          "detailPrefersRest": "Hvile tæller som at gøre noget ved det. En blid afslutning på dagen.",
+          "cta": "Åbn aftenritual"
+        },
+        "capture_win": {
+          "title": "Gem det, der virker",
+          "detail": "Notér, hvad der hjalp i dag, så du kan vende tilbage til det på sværere dage.",
+          "cta": "Skriv en kort note"
+        },
+        "talk_to_thera": {
+          "title": "Tal det igennem med Thera",
+          "detail": "Jeg har alt det, du lige har delt. Vi kan fortsætte herfra.",
+          "cta": "Åbn Thera"
+        },
+        "ground_fallback": {
+          "title": "Et minut til at falde til ro",
+          "detail": "Et kort jordforbindelsesøjeblik er et godt sted at starte.",
+          "cta": "Find jordforbindelse et minut"
+        },
+        "journal_fallback": {
+          "title": "En kort dagbogsnote",
+          "detail": "Sæt nogle få ord på det, der fylder dine tanker.",
+          "cta": "Åbn dagbog"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "Et øjeblik…",
+      "placeholder": "Sig så meget eller så lidt, du vil…",
+      "finish": "Det er alt for nu"
+    }
+  },
+  "progress": {
+    "header": "Din velvære",
+    "subtitle": "Et letforståeligt overblik over, hvordan du har haft det, hvad der har ændret sig, og hvad der kan påvirke din velvære.",
+    "whereYouAreNow": "Hvor du er nu",
+    "amIGettingBetter": "Får jeg det bedre?",
+    "verdict": {
+      "easier": "Tingene er lettere, end de var",
+      "harder": "Det har været sværere på det seneste",
+      "same": "Nogenlunde det samme",
+      "unknown": "Ikke nok tjek-ind endnu til at sammenligne"
+    },
+    "comparedWithFirst": "Sammenlignet med dine første tjek-ind i {{month}}.",
+    "needMoreCheckIns": "Der kræves fire tjek-ind, heraf mindst to tidligere tjek-ind, før vi kan sammenligne forandring.",
+    "whoYoureBecoming": "Hvem du er ved at blive",
+    "whatsChanging": "Hvad der ændrer sig",
+    "seeTheNumbers": "Se tallene",
+    "somethingWorthNoticing": "Noget, der er værd at bemærke",
+    "yourMonths": "Dine måneder",
+    "deeperDetail": "Flere detaljer",
+    "seeTheDetail": "Se detaljerne",
+    "actionsTaken": "Handlinger, du har taget, og hvad der har hjulpet",
+    "wheelCaption": "Hvordan hver del af livet føles lige nu, sammenlignet med hvor du startede.",
+    "biggestGrowth": "Største vækst: {{areas}}.",
+    "wheelFillsIn": "Dette udfyldes, når du har en håndfuld tjek-ind.",
+    "momentsWorthKeeping": "Øjeblikke, der er værd at gemme",
+    "eachPartOfWellbeing": "Hver del af din velvære",
+    "nextLinks": {
+      "patternsTitle": "Mønstre",
+      "patternsDesc": "Hvad der har det med at optræde sammen.",
+      "focusTitle": "Dit fokus",
+      "focusDesc": "Ét område, ét udgangspunkt.",
+      "supportTitle": "Støtte",
+      "checkInTitle": "Tjek ind",
+      "checkInDesc": "Føj i dag til din oversigt."
+    },
+    "supportDesc": {
+      "notEnough": "Skridt til lige nu og akut hjælp.",
+      "harder": "Stabiliserende skridt til lige nu og akut hjælp.",
+      "same": "Målrettede skridt til det, der stadig føles svært.",
+      "easier": "Måder at holde fast i, hvor du er."
+    },
+    "moodSignal": {
+      "title": "Humør, de sidste to uger",
+      "subtitle": "Ét signal blandt flere, ikke en score. Hver søjle er en dag, hvor du vurderede dit humør fra 1 til 10."
+    },
+    "recentActions": {
+      "empty": "Når du gennemfører en handling fra Dagens fokus, et øjeblik eller et guidet forløb, vises den her. Sammen med, om den hjalp.",
+      "helped": "Hjalp",
+      "didntHelp": "Hjalp ikke"
+    },
+    "emptyState": {
+      "title": "Dine fremskridt starter med ét tjek-ind",
+      "body": "Der er intet at vise endnu, og det er helt i orden. Når du har nogle få tjek-ind, fylder denne side sig selv ud: hvordan dit humør og din stress bevæger sig, hvad der har tendens til at hjælpe dig, og hvor langt du er kommet.",
+      "cta": "Tag dit første tjek-ind"
+    },
+    "recovery": {
+      "title": "Restitutionstid",
+      "subtitle": "Hvor lang tid det tager dig at falde til ro efter et svært øjeblik.",
+      "whenStarted": "Da du startede",
+      "now": "Nu",
+      "minutes": "{{count}} min",
+      "faster": "Du falder til ro omkring {{percent}}% hurtigere, end da du startede.",
+      "longer": "Svære øjeblikke tager lidt længere tid at falde til ro efter på det seneste. Det sker i tungere perioder.",
+      "steady": "Din restitutionstid holder sig nogenlunde stabil."
+    },
+    "wins": {
+      "title": "Sejre, der er værd at tælle"
+    },
+    "tracks": {
+      "title": "Dine guidede forløb",
+      "active": "Aktiv",
+      "lessonsDone": "{{completed}} af {{total}} lektioner gennemført"
+    },
+    "share": {
+      "title": "Del med din terapeut",
+      "body": "Send et kort resumé af, hvor du er lige nu, så din næste session starter det rigtige sted.",
+      "sentToast": "Sendt til din terapeut",
+      "errorToast": "Det blev ikke sendt. Prøv venligst igen om et øjeblik.",
+      "shared": "Delt",
+      "sending": "Sender…",
+      "shareButton": "Del dette øjebliksbillede",
+      "messageContent": "Et øjebliksbillede af mine fremskridt, som jeg gerne ville dele:\n\n{{summary}}"
+    },
+    "monthInReview": {
+      "title": "Din måned i tilbageblik",
+      "subtitle": "Til dig at se tilbage på. Intet her forlader appen, medmindre du vælger at dele det.",
+      "checkIns": "Gemte tjek-ind",
+      "longestStreak": "Længste serie",
+      "day": "{{count}} dag",
+      "days": "{{count}} dage",
+      "wellbeingScore": "Din score for {{month}}",
+      "scoreInfo": "Ud fra dit loggede humør, søvn, energi og stress denne måned, gennemsnitsberegnet og skaleret til 100.",
+      "steadierDays": "Mere stabile dage",
+      "harderDays": "Sværere dage",
+      "mostPresent": "Mest til stede denne måned",
+      "searchCta": "Søg på theralinkapp.me",
+      "downloaded": "Downloadet",
+      "downloadedDesc": "Din måned i tilbageblik blev gemt på din enhed.",
+      "couldNotShare": "Kunne ikke dele",
+      "tryScreenshot": "Prøv at tage et skærmbillede i stedet.",
+      "preparing": "Forbereder…",
+      "shareMonth": "Del denne måned",
+      "downloadImage": "Download som billede",
+      "seeSection": "Se din måned i tilbageblik",
+      "notEnoughData": "Ingen tjek-ind logget denne eller sidste måned endnu. Dit tilbageblik udfyldes, så snart du tjekker ind."
+    },
+    "weeklyFeedback": {
+      "thanks": "Tak. Det hjælper os med at gøre Theralink bedre.",
+      "question": "Hjalp Theralink dig denne uge?",
+      "saveFailedTitle": "Kunne ikke gemme",
+      "saveFailedDesc": "Prøv venligst igen.",
+      "ariaLabel": "Ugentlig feedback",
+      "dismissAria": "Afvis",
+      "responses": {
+        "yes": "Ja",
+        "somewhat": "Til en vis grad",
+        "no": "Nej"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Velværehjul",
+      "today": "I dag",
+      "whenYouStarted": "Da du startede",
+      "caption": "Midten = har det svært (0). Yderkanten = trives (100). En bredere form betyder, at flere områder føles støttede."
+    },
+    "journeyMonths": {
+      "title": "Din historie indtil nu"
+    },
+    "themes": {
+      "title": "Temaer, du arbejder med",
+      "time": "{{count}} gang",
+      "times": "{{count}} gange",
+      "recently": "{{count}} for nylig"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Samlet velvære",
+      "basedOn": "Baseret på {{count}} tjek-ind inden for de sidste {{label}}.",
+      "basedOnWithPrevious": "Baseret på {{count}} tjek-ind inden for de sidste {{label}}, sammenlignet med {{previousCount}} før det.",
+      "lowDataNote": "Baseret på {{count}} tjek-ind. Dette viser muligvis endnu ikke en pålidelig tendens.",
+      "improving": "Forbedres",
+      "needsAttention": "Kræver opmærksomhed",
+      "stable": "Stabil",
+      "footNote": "Dage uden tjek-ind vises som \"Intet tjek-ind registreret\". Aldrig som nul. Alle områder bruger den samme skala fra 0-10, hvor højere er bedre, også stress.",
+      "comparing": "Sammenligner de sidste {{label}} med {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Tingene bevæger sig i en bedre retning end {{previousLabel}}.",
+        "needsAttention": "Nogle områder har været sværere end {{previousLabel}}.",
+        "mixed": "Nogle områder er gået op, andre ned.",
+        "stable": "Holder sig stabilt sammenlignet med {{previousLabel}}.",
+        "default": "Bliv ved med at tjekke ind. Nogle få dage mere, og vi kan vise dig en egentlig sammenligning."
+      }
+    },
+    "timeframes": {
+      "choose": "Vælg en tidsramme",
+      "7d": {
+        "label": "7 dage",
+        "job": "Hvad sker der nu",
+        "previousLabel": "de 7 dage før"
+      },
+      "30d": {
+        "label": "30 dage",
+        "job": "Gør jeg fremskridt",
+        "previousLabel": "de 30 dage før"
+      },
+      "90d": {
+        "label": "90 dage",
+        "job": "Varer forandringen ved",
+        "previousLabel": "de 90 dage før"
+      },
+      "6m": {
+        "label": "6 måneder",
+        "job": "Hvad har jeg lært",
+        "previousLabel": "de 6 måneder før"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Samlet velvære",
+        "meaning": "Hvordan hele dit billede bevæger sig, når alle områder tages med.",
+        "source": "Gennemsnittet af alle områder, du loggede hver dag, sammenlignet med perioden før."
+      },
+      "mood": {
+        "label": "Humør",
+        "meaning": "Hvordan du har haft det med dig selv fra dag til dag.",
+        "source": "Det humør, du registrerer i hvert tjek-ind, på en skala fra 1-10."
+      },
+      "stress": {
+        "label": "Stress",
+        "meaning": "Hvor meget pres du har båret på.",
+        "source": "Din stressvurdering, vendt om, så en højere score altid betyder mindre stress."
+      },
+      "energy": {
+        "label": "Energi",
+        "meaning": "Hvor meget du havde i tanken.",
+        "source": "Energisvaret fra 1-5 i dit tjek-ind, skaleret til 0-10."
+      },
+      "sleep": {
+        "label": "Søvn",
+        "meaning": "Hvor godt du har sovet.",
+        "source": "Søvnsvaret fra 1-5 i dit tjek-ind, skaleret til 0-10."
+      },
+      "manageability": {
+        "label": "Håndterbarhed",
+        "meaning": "Om det, du bærer på, føles til at klare.",
+        "source": "Dit svar på \"hvor håndterbart føles det?\" i tjek-indet."
+      },
+      "emotional": {
+        "label": "Følelsesmæssig velvære",
+        "meaning": "Balancen i de følelser, du navngav.",
+        "source": "Blandingen af stabiliserende og svære følelser, du valgte i dine tjek-ind."
+      },
+      "connection": {
+        "label": "Forbundethed",
+        "meaning": "Hvor forbundet eller alene du har følt dig.",
+        "source": "Følelser, du navngav, der relaterer sig til at blive støttet, eller til at være ensom eller lukket af."
+      }
+    },
+    "direction": {
+      "improving": "Forbedres",
+      "stable": "Stabil",
+      "mixed": "Blandet",
+      "needsAttention": "Kræver opmærksomhed",
+      "stillLearning": "Lærer stadig"
+    },
+    "changeSentence": {
+      "notEnough": "Ikke nok tjek-ind endnu til at sammenligne.",
+      "firstPeriod": "Første periode registreret for {{area}}. Intet at sammenligne med endnu.",
+      "aboutTheSame": "Nogenlunde det samme som {{previousLabel}}.",
+      "better": "{{amount}} bedre end {{previousLabel}}.",
+      "harder": "{{amount}} sværere end {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Angst",
+        "stress": "Stress",
+        "mood": "Humør",
+        "calm": "Ro",
+        "confidence": "Selvtillid",
+        "selfEsteem": "Selvværd",
+        "motivation": "Motivation",
+        "energy": "Energi",
+        "sleep": "Søvn",
+        "social": "Socialt",
+        "burnout": "Udbrændthed",
+        "overthinking": "Overtænkning",
+        "relationships": "Relationer",
+        "workStudy": "Arbejde / studier",
+        "recovery": "Restitution",
+        "copingTools": "Mestringsværktøjer",
+        "reflection": "Reflektion"
+      },
+      "wheelLabels": {
+        "consistency": "Konsistens"
+      },
+      "guidedTrackFallback": "Guidet forløb",
+      "trends": {
+        "mood": {
+          "label": "Humør",
+          "better": "Humøret forbedres",
+          "worse": "Humøret dykker",
+          "flat": "Humøret holder sig stabilt",
+          "detail": "Hvordan du vurderer dine dage, sammenlignet med dine første to uger"
+        },
+        "stress": {
+          "label": "Stress",
+          "better": "Stressen mindskes",
+          "worse": "Stressen stiger",
+          "flat": "Stressen holder sig stabil",
+          "detail": "Hvor meget pres du rapporterer, sammenlignet med dine første to uger"
+        },
+        "reflection": {
+          "label": "Reflektion",
+          "better": "Reflektion bliver mere konsekvent",
+          "worse": "Reflekterer sjældnere",
+          "flat": "Reflektion holder sig stabil",
+          "detail": "Hvor ofte du skriver ting ned, de sidste 14 dage vs. dine første to uger"
+        },
+        "coping": {
+          "label": "Mestringsværktøjer",
+          "better": "Mestringsfærdigheder øges",
+          "worse": "Bruger værktøjer sjældnere",
+          "flat": "Brug af værktøjer holder sig stabil",
+          "detail": "Hvor ofte du griber efter et værktøj, når tingene bliver svære"
+        },
+        "dim": {
+          "improving": "{{label}} forbedres",
+          "needsAttention": "{{label}} kræver opmærksomhed",
+          "steady": "{{label}} holder sig stabil",
+          "detail": "Baseret på det, du har delt"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Du blev en del af Theralink",
+          "body": "Det første skridt. Du besluttede at være opmærksom på, hvordan du har det."
+        },
+        "firstCheckin": {
+          "title": "Dit første tjek-ind",
+          "body": "Du sagde, hvordan du havde det, for første gang. Humør {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Du satte ord på dine tanker",
+          "body": "Din første reflektion. Du navngav noget i stedet for at bære det alene."
+        },
+        "firstTool": {
+          "title": "Du søgte støtte",
+          "body": "Et svært øjeblik, og du valgte noget, der hjælper."
+        },
+        "streak7": {
+          "title": "Syv dage i træk",
+          "body": "At møde op blev en vane, ikke en anstrengelse."
+        },
+        "therapist": {
+          "title": "Du forbandt dig med en terapeut",
+          "body": "Dine reflektioner følger nu med dig ind i dine sessioner."
+        },
+        "moodUp": {
+          "title": "Dit humør løfter sig",
+          "body": "Din gennemsnitlige dag gik fra {{base}} til {{now}} ud af 10."
+        },
+        "stressDown": {
+          "title": "Stressen letter",
+          "body": "Fra {{base}} ned til {{now}} ud af 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Du fandt ordene",
+          "body": "Du satte dine tanker på skrift for første gang."
+        },
+        "firstWeek": {
+          "title": "En hel uge, hvor du mødte op",
+          "body": "Syv dage i træk, hvor du var opmærksom på dig selv."
+        },
+        "fiftyCheckins": {
+          "title": "Halvtreds ærlige øjeblikke",
+          "body": "Halvtreds gange fortalte du sandheden om, hvordan du havde det."
+        },
+        "hundredReflections": {
+          "title": "Hundrede reflektioner",
+          "body": "Hundrede gange valgte du at tænke det igennem."
+        },
+        "therapist": {
+          "title": "Du lukkede nogen ind",
+          "body": "Du forbandt din rejse med en terapeut."
+        },
+        "toolUser": {
+          "title": "Ti øjeblikke af egenomsorg",
+          "body": "Ti gange valgte du at passe på dig selv."
+        },
+        "calmest": {
+          "title": "Lettere end før",
+          "body": "Din stress er lavere nu, end da du startede."
+        },
+        "happiest": {
+          "title": "Lysere end før",
+          "body": "Dit humør er højere nu, end da du startede."
+        }
+      },
+      "comparisons": {
+        "noData": "ingen data",
+        "notEnough": "Ikke nok tjek-ind endnu til at sammenligne {{measure}}.",
+        "same": "{{measure}} er nogenlunde det samme som {{thenLabel}}.",
+        "changed": "{{measure}} gik fra {{then}} {{thenLabel}} til {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "Det er den retning, du ønsker.",
+        "worthNoticing": "{{direction}} end før, hvilket er værd at bemærke.",
+        "lower": "Lavere",
+        "higher": "Højere",
+        "measures": {
+          "mood": "Humør",
+          "stress": "Stress",
+          "checkins": "Tjek-ind",
+          "reflections": "Skrevne reflektioner"
+        },
+        "scales": {
+          "outOf10Higher": "ud af 10, højere er bedre",
+          "outOf10Lower": "ud af 10, lavere er bedre",
+          "daysShowedUp": "dage, du mødte op",
+          "entriesInPeriod": "notater i perioden"
+        },
+        "labels": {
+          "whenJoined": "da du startede",
+          "now": "nu",
+          "earlierThisMonth": "tidligere denne måned",
+          "last7Days": "inden for de sidste 7 dage",
+          "first2Weeks": "i dine første to uger",
+          "last14Days": "inden for de sidste 14 dage"
+        }
+      },
+      "becoming": {
+        "selfAware": "Du bliver mere selvbevidst.",
+        "pauseAndReach": "Du holder pause og griber efter noget, der hjælper, før tingene eskalerer.",
+        "askForHelp": "Du beder hurtigere om hjælp.",
+        "recoveringFaster": "Du kommer dig hurtigere efter svære dage.",
+        "buildingHabits": "Du opbygger vaner, der støtter din velvære.",
+        "puttingIntoWords": "Du sætter ord på følelser i stedet for at bære dem i stilhed.",
+        "lessPressure": "Du bærer på mindre pres, end du plejede."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Mønster registreret",
+          "body": "Dit humør har tendens til at løfte sig, efter du har skrevet en reflektion. På de dage vurderer du dit humør til omkring {{a}}, sammenlignet med {{b}} ellers.",
+          "basis": "Baseret på dine reflektioner og tjek-ind omkring dem."
+        },
+        "toolStress": {
+          "title": "Hvad der normalt hjælper dig",
+          "body": "Dagen efter du har brugt et jordforbindelses- eller beroligende værktøj, er din stress normalt lavere. Det er et pålideligt træk for dig.",
+          "basis": "Baseret på din brug af værktøjer og tjek-indet dagen efter."
+        },
+        "strengthTools": {
+          "title": "Din største styrke",
+          "body": "Du bliver ved med at bruge mestringsværktøjer, selv i stressede uger. De fleste stopper præcis, når de har mest brug for dem.",
+          "basis": "Baseret på din brug af værktøjer på dine dage med højere stress."
+        },
+        "consistency": {
+          "title": "Du møder op",
+          "body": "Du tjekkede ind på {{count}} forskellige dage den sidste måned. Den konsistens er det, der overhovedet gør mønstre synlige.",
+          "basis": "Baseret på dine tjek-ind inden for de sidste 30 dage."
+        },
+        "therapist": {
+          "title": "Du gør ikke dette alene",
+          "body": "Din terapeut ser det, du vælger at dele, så sessionerne starter, hvor du faktisk er.",
+          "basis": "Baseret på din terapeutforbindelse."
+        },
+        "early": {
+          "title": "Din historie er stadig ved at tage form",
+          "body": "Der er endnu ikke nok historik til at se et mønster. Nogle få tjek-ind mere, og denne sektion begynder at fylde sig selv ud.",
+          "basis": "Baseret på de data, du har delt indtil nu."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Du tjekkede ind på {{count}} dag denne måned.",
+        "showedUp_other": "Du tjekkede ind på {{count}} dage denne måned.",
+        "reflected_one": "Du skrev {{count}} reflektion inden for de sidste to uger.",
+        "reflected_other": "Du skrev {{count}} reflektioner inden for de sidste to uger.",
+        "tools_one": "Du greb efter et værktøj {{count}} gang for nylig i stedet for at kæmpe dig igennem alene.",
+        "tools_other": "Du greb efter et værktøj {{count}} gange for nylig i stedet for at kæmpe dig igennem alene.",
+        "modules_one": "Du har gennemført {{count}} lektion i et guidet forløb.",
+        "modules_other": "Du har gennemført {{count}} lektioner i guidede forløb.",
+        "settled": "Du fik dig selv ned igen efter et svært øjeblik.",
+        "run": "Din længste periode, hvor du mødte op, er {{count}} dage i træk."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Velvære",
+      "metaDescriptionFallback": "Hvordan denne del af din velvære ændrer sig.",
+      "rightNow": "Lige nu",
+      "trend": "Tendens",
+      "higherIsBetter": "Højere er altid bedre",
+      "avg": "gns.",
+      "needTwoOrMore": "To eller flere tjek-ind i denne periode tegner linjen her.",
+      "noCheckInRecorded": "Intet tjek-ind registreret",
+      "daysRecorded_one": "{{count}} dag registreret ud af {{total}}. Huller betyder \"Intet tjek-ind registreret\", ikke nul.",
+      "daysRecorded_other": "{{count}} dage registreret ud af {{total}}. Huller betyder \"Intet tjek-ind registreret\", ikke nul.",
+      "whatChanged": "Hvad der ændrede sig",
+      "nowLine": "Nu: {{value}} i gennemsnit over de sidste {{label}}.",
+      "beforeLine": "Før: {{value}} over {{label}}.",
+      "notEnoughData": "ikke nok data",
+      "noRecord": "ingen registrering",
+      "yourDays": "Dine dage",
+      "betterDays": "Bedre dage",
+      "inBetween": "Midt imellem",
+      "difficultDays": "Svære dage",
+      "howWeCalculated": "Sådan har vi beregnet dette",
+      "scaleExplainer": "Alt er placeret på en skala fra 0-10, hvor højere er bedre, så stress er vendt om, og svarene fra 1-5 er fordoblet. Flere tjek-ind på samme dag gennemsnitsberegnes til ét punkt.",
+      "directionExplainer": "Retningen sammenligner de sidste {{label}} med {{previousLabel}}. En ændring på et halvt point eller mere tæller som bevægelse; alt mindre behandles som stabilt. Færre end tre registrerede dage viser \"Lærer stadig\" i stedet for et gæt.",
+      "dayScoreExplainer": "Bedre dage scorer 7 eller derover, svære dage scorer under 4."
+    }
+  },
+  "appTour": {
+    "chrome": {
+      "stepOf": "Trin {{current}} af {{total}}",
+      "closeTour": "Luk rundvisning",
+      "previousStep": "Forrige trin",
+      "continueTour": "Fortsæt rundvisningen",
+      "skipTour": "Spring rundvisning over",
+      "newStep": "Ny"
+    },
+    "client": {
+      "next": "Næste",
+      "welcome": {
+        "title": "Velkommen til Theralink",
+        "body": "En hurtig rundvisning, så du ved, hvor alt findes. Du kan forlade den når som helst.",
+        "cta": "Vis mig"
+      },
+      "quickCheckIn": {
+        "title": "Start med et tjek-ind",
+        "body": "Fortæl Thera, hvordan du har det, med dine egne ord. Thera lytter og foreslår derefter én lille ting, der passer til det, du sagde.",
+        "actionLabel": "Åbn tjek-ind"
+      },
+      "todaysFocus": {
+        "title": "Dagens fokus",
+        "body": "Det, du bærer på lige nu, og skridtene for i dag. Det opdateres, når du tjekker ind.",
+        "actionLabel": "Vis mig mit fokus"
+      },
+      "toolkit": {
+        "title": "Din værktøjskasse",
+        "body": "Anderledes end Moments: vælg en øvelse efter færdighed eller teknik. Jordforbindelse, udfordring af tanker, vejrtrækning og mere. Beskriv, hvad du har brug for, så finder den den rette.",
+        "actionLabel": "Åbn værktøjskassen"
+      },
+      "progress": {
+        "title": "Dine fremskridt",
+        "body": "Hvordan du har haft det, hvad der bliver ved med at komme igen, og hvad du har sagt hjælper. Bygget udelukkende på det, du har gemt.",
+        "actionLabel": "Se mine fremskridt"
+      },
+      "youreReady": {
+        "title": "Det var det",
+        "body": "Jo mere du tjekker ind, desto bedre forstår Theralink, hvad der hjælper dig.",
+        "cta": "Tag mit første tjek-ind"
+      },
+      "getHelp": {
+        "title": "Brug for hjælp lige nu?",
+        "body": "Denne knap er altid kun et tryk væk, uanset hvor du er i Theralink, og åbner straks rigtige støttemuligheder.",
+        "actionLabel": "Vis mig"
+      },
+      "rightNow": {
+        "title": "Moments",
+        "body": "Moments er korte guidede forløb til en bestemt følelse eller situation, lige her på dit dashboard. Vejrtrækning, jordforbindelse og mere.",
+        "actionLabel": "Vis mig"
+      },
+      "savedWork": {
+        "title": "Dit gemte arbejde",
+        "body": "Alt, hvad du har påbegyndt i værktøjskassen eller gemt fra et tjek-ind, ligger her, så du kan tage det op igen.",
+        "actionLabel": "Åbn gemt arbejde"
+      },
+      "journal": {
+        "title": "Dagbog",
+        "body": "Et privat rum til at skrive frit, når du har brug for at få noget ud af hovedet.",
+        "actionLabel": "Skriv et notat"
+      },
+      "history": {
+        "title": "Historik",
+        "body": "Alle tjek-ind og gemte notater i rækkefølge, så du kan se tilbage på, hvordan det er gået.",
+        "actionLabel": "Åbn historik"
+      },
+      "thera": {
+        "title": "Tal med Thera",
+        "body": "En AI-ledsager, du kan tale med når som helst, bygget til at forstå din situation og svare med omsorg.",
+        "actionLabel": "Åbn Thera"
+      },
+      "myTherapist": {
+        "title": "Din terapeut",
+        "body": "Forbind dig med en rigtig terapeut, skriv til dem mellem sessionerne, og del det, du vælger, fra dine tjek-ind.",
+        "actionLabel": "Vis mig"
+      },
+      "profile": {
+        "title": "Profil og indstillinger",
+        "body": "Din konto, dine notifikationspræferencer og alt om, hvordan Theralink fungerer for dig.",
+        "actionLabel": "Åbn profil"
+      },
+      "exploreMore": {
+        "title": "Flere måder at føle sig støttet på",
+        "body": "Circles til gruppestøtte, et bibliotek med guidede kurser, værktøjer til jordforbindelse eller nulstilling og en måde at finde en rigtig terapeut på, hvis du ikke har en endnu. Alt sammen her, når du vil."
+      },
+      "reminders": {
+        "title": "Påmindelser er slået fra",
+        "body": "Påmindelser om tjek-ind er slået fra fra start. Hvis du gerne vil have et mildt dagligt skub, kan du åbne dine notifikationsindstillinger og slå påmindelser til på et tidspunkt, der passer dig.",
+        "actionLabel": "Åbn notifikationsindstillinger"
+      }
+    },
+    "therapist": {
+      "next": "Næste",
+      "welcome": {
+        "title": "Velkommen til Theralink",
+        "body": "En hurtig rundvisning i din konsol. Du kan forlade den når som helst.",
+        "cta": "Vis mig"
+      },
+      "clients": {
+        "title": "Klienter",
+        "body": "Alle forbundne klienter på én liste, sorteret efter hvem der har mest brug for dig. Åbn en for at se deres tidslinje, tjek-ind, notater og opgaver.",
+        "actionLabel": "Åbn mine klienter"
+      },
+      "requests": {
+        "title": "Anmodninger",
+        "body": "Forbindelses- og sessionsanmodninger lander her. Accepter eller afvis, så får klienten besked uanset hvad.",
+        "actionLabel": "Åbn anmodninger"
+      },
+      "sessions": {
+        "title": "Sessioner",
+        "body": "I dag, kommende og tidligere ét sted, med sikker video direkte i Theralink.",
+        "actionLabel": "Åbn mine sessioner"
+      },
+      "publicProfile": {
+        "title": "Din offentlige profil",
+        "body": "Hvordan du arbejder, dine specialer, honorarer og tilgængelighed. Det er det, klienter ser, når de leder efter en terapeut.",
+        "actionLabel": "Rediger min profil"
+      },
+      "youreSetUp": {
+        "title": "Du er sat op",
+        "body": "Gør din profil færdig, og angiv din tilgængelighed, så klienter kan finde og booke dig.",
+        "cta": "Gør min profil færdig"
+      },
+      "messages": {
+        "title": "Beskeder",
+        "body": "Én indbakke til alle klientsamtaler, så intet går tabt på tværs af din klientportefølje.",
+        "actionLabel": "Åbn beskeder"
+      },
+      "dashboard": {
+        "title": "Dit dashboard",
+        "body": "Et hurtigt overblik over din dag. Hvem der har brug for dig, hvad der er på vej, og hvad der har ændret sig, siden du sidst kiggede.",
+        "actionLabel": "Vis mig"
+      },
+      "tasks": {
+        "title": "Opgaver",
+        "body": "Opfølgninger og gøremål på tværs af din klientportefølje, så intet glipper mellem sessionerne.",
+        "actionLabel": "Åbn opgaver"
+      },
+      "workspace": {
+        "title": "Arbejdsområde",
+        "body": "Skriv udkast til sessionsnotater, forbered kommende sessioner, og hav dine egne arbejdsdokumenter.",
+        "actionLabel": "Åbn arbejdsområde"
+      },
+      "insights": {
+        "title": "Indsigter",
+        "body": "Mønstre på tværs af din klientportefølje. Hvem der er i fremgang, og hvem der kræver opmærksomhed, bygget på det, klienter har delt.",
+        "actionLabel": "Åbn indsigter"
+      },
+      "notifications": {
+        "title": "Notifikationer",
+        "body": "Vælg, hvad du hører om, og hvordan. Nye anmodninger, beskeder og klientaktivitet.",
+        "actionLabel": "Åbn notifikationer"
+      },
+      "analytics": {
+        "title": "Analyser",
+        "body": "Hvordan din praksis udvikler sig over tid. Sessioner, klientvækst og engagement.",
+        "actionLabel": "Åbn analyser"
+      },
+      "billing": {
+        "title": "Fakturering",
+        "body": "Dit abonnement, dine betalingsoplysninger og fakturaer, samlet ét sted.",
+        "actionLabel": "Åbn fakturering"
+      },
+      "settings": {
+        "title": "Indstillinger",
+        "body": "Tilgængelighed, kontooplysninger og hvordan din konsol fungerer.",
+        "actionLabel": "Åbn indstillinger"
+      }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Føle mig mere stabil fra dag til dag",
+      "fewerDifficultDays": "Have færre svære dage",
+      "handleBetter": "Håndtere det bedre, når det rammer",
+      "understandTrigger": "Forstå, hvad der udløser det"
+    },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Have flere dage, der føles okay eller bedre",
+        "noticeMoodsEarly": "Opdage lavt humør tidligere og reagere på det",
+        "enjoyableThing": "Gøre én ting, jeg nyder, de fleste dage",
+        "lessFlatEvenings": "Føle mig mindre flad om aftenen"
+      },
+      "stress": {
+        "catchOverwhelm": "Fange overvældelse, før den spiralerer",
+        "switchOffAfterWork": "Koble fra efter arbejde eller studier",
+        "lessTenseBody": "Føle mindre spænding i kroppen",
+        "handleBusyDays": "Klare travle dage uden at lukke ned"
+      },
+      "energy": {
+        "throughAfternoon": "Komme gennem eftermiddagen uden at gå ned",
+        "wakeWithMore": "Vågne med lidt mere i tanken",
+        "paceMyDay": "Fordele kræfterne over dagen, så jeg ikke kører på reserverne",
+        "moveBodyABit": "Bevæge kroppen lidt de fleste dage"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Falde i søvn uden kappeløbende tanker",
+        "wakeMoreRested": "Vågne mere udhvilet",
+        "steadierBedtime": "Have en mere stabil sengetid",
+        "backToSleep": "Falde i søvn igen, når jeg vågner om natten"
+      },
+      "emotional": {
+        "calmDownFaster": "Falde hurtigere til ro, når følelserne rammer hårdt",
+        "nameMyFeelings": "Sætte ord på, hvad jeg føler, i stedet for at blive revet med",
+        "reactLessChoice": "Reagere mindre og vælge min respons mere",
+        "feelSteadierDayToDay": "Føle mig mere stabil fra dag til dag"
+      }
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 dage",
+        "blurb": "Et kort eksperiment"
+      },
+      "days30": {
+        "label": "30 dage",
+        "blurb": "Tid nok til at se en reel forandring"
+      },
+      "days90": {
+        "label": "90 dage",
+        "blurb": "Til noget, der ændrer sig langsomt"
+      }
+    },
+    "suggestStatementTemplate": "Inden for {{area}} vil jeg gerne {{outcome}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, i de kommende uger.",
+    "new": {
+      "title": "Vælg dit fokus",
+      "description": "Vælg ét område af din velvære at arbejde med, med en tidsramme og et udgangspunkt.",
+      "saved": "Dit fokus er sat",
+      "saveFailed": "Vi kunne ikke gemme det. Prøv venligst igen.",
+      "intro": "Ét område ad gangen. Vi registrerer, hvor du starter fra i dag, så du til sidst kan se, hvad der faktisk ændrede sig.",
+      "step1": "1. Hvad vil du arbejde med?",
+      "suggestedFromCheckIns": "Foreslået ud fra dine seneste tjek-ind.",
+      "suggested": "foreslået",
+      "step2": "2. Hvordan ville bedre se ud?",
+      "step3": "3. Dit mål med dine egne ord",
+      "leaveBlank": "Skriv det selv. Rediger det, som du vil, eller lad det stå tomt for at bruge forslaget nedenfor.",
+      "step3b": "Fortæl os om din hverdag",
+      "contextWhy": "Det er det, vi faktisk bygger dine daglige skridt op omkring. Jo flere virkelige detaljer, desto mere nyttige bliver de.",
+      "contextPlaceholder": "Hvordan ser en typisk dag ud for dig? Din rutine, hvad der er svært ved den, noget du allerede prøver...",
+      "step4": "4. Hvor længe?",
+      "startingPoint": "Dit udgangspunkt",
+      "baselineKnown": "Over dine sidste 30 dage ligger {{area}} i gennemsnit på {{value}} ud af 10. På denne skala er højere altid bedre, uanset område. Det er det, vi sammenligner med.",
+      "baselineUnknown": "Vi har ikke nok tjek-ind til at fastsætte et udgangspunkt for {{area}} endnu. Vi registrerer et, så snart du tjekker ind.",
+      "settingFocus": "Sætter dit fokus…",
+      "startFocus": "Start dette fokus",
+      "customDuration": "Brugerdefineret",
+      "customDurationBlurb": "Vælg dit eget antal dage",
+      "customDurationHelp": "Mellem 7 og 365 dage",
+      "writeYourOwnOutcome": "Skriv dit eget",
+      "customOutcomePlaceholder": "Hvordan ville bedre faktisk se ud for dig?"
+    },
+    "active": {
+      "title": "Dit fokus",
+      "description": "Følg det ene velværeområde, du valgte at arbejde med.",
+      "extended": "Fokus forlænget",
+      "closed": "Fokus afsluttet. Du kan vælge et nyt, når du vil.",
+      "nothingInFocus": "Intet i fokus lige nu",
+      "nothingInFocusBody": "Vælg ét område af din velvære at arbejde med. Vi registrerer, hvor du starter fra, og viser dig derefter, hvad der ændrer sig.",
+      "chooseYourFocus": "Vælg dit fokus",
+      "dayOf": "Dag {{day}} af {{total}}",
+      "timeframeUp": "Din tidsramme er udløbet. Tid til at se tilbage.",
+      "daysToGo_one": "{{count}} dag tilbage.",
+      "daysToGo_other": "{{count}} dage tilbage.",
+      "againstStartingPoint": "I forhold til dit udgangspunkt",
+      "scaleExplainer": "Alle områder scores fra 0-10, hvor højere altid er bedre. Også stress, hvor det at føle sig roligere hæver tallet.",
+      "notEnoughToCompare": "Ikke nok tjek-ind endnu til at sammenligne. Bliv ved med at tjekke ind, så udfyldes dette af sig selv.",
+      "nowVsStarted": "{{area}}: {{now}} nu, {{started}} da du startede",
+      "aboutTheSame": "Nogenlunde det samme indtil videre. Det er normalt i starten.",
+      "better": "{{amount}} bedre end da du startede.",
+      "harder": "{{amount}} sværere end da du startede.",
+      "sinceStartedCount_one": "Baseret på {{count}} tjek-ind, siden du startede.",
+      "sinceStartedCount_other": "Baseret på {{count}} tjek-ind, siden du startede.",
+      "seeTheDetail": "Se detaljerne",
+      "whatWeAreLearning": "Hvad vi lærer",
+      "allYourInsights": "Se mere under Fremskridt",
+      "todaysSupport": "Dagens støtte",
+      "todaysSupportBody": "Dit daglige fokus vælger allerede skridt ud fra, hvordan du har haft det. Alt, hvad du gennemfører her, tæller med i dette mål.",
+      "goToTodaysFocus": "Gå til dagens fokus",
+      "yourReview": "Din evaluering",
+      "endThisEarly": "Afslut dette før tid",
+      "howDidItGo": "Hvordan gik det? Alt, hvad du skriver her, forbliver privat for dig.",
+      "reviewPlaceholder": "Hvad ændrede sig? Hvad hjalp?",
+      "keepGoing": "Fortsæt",
+      "newFocus": "Nyt fokus",
+      "takeABreak": "Hold en pause",
+      "earlierFocuses": "Tidligere fokusområder",
+      "earlierFocusesCount_one": "Tidligere fokusområder ({{count}})",
+      "earlierFocusesCount_other": "Tidligere fokusområder ({{count}})",
+      "earlierFocusMeta": "{{area}} · {{started}} til {{ended}}",
+      "deleteFocus": "Slet dette fokus",
+      "confirmDelete": "Slet dette tidligere fokus? Det kan ikke fortrydes.",
+      "deleteFailed": "Vi kunne ikke slette det. Prøv venligst igen.",
+      "pastAim": "Mål: {{outcome}}",
+      "pastLength": "Længde: {{count}} dage",
+      "pastStartingPoint": "Udgangspunkt: {{value}}/10",
+      "pastStartingPointUnknown": "Udgangspunkt: ikke registreret",
+      "pastReview": "Din evaluering: {{note}}",
+      "yourSchedule": "Din tidsplan",
+      "checkpoints": {
+        "checkin": "Tjek ind",
+        "midpoint": "Halvvejs",
+        "review": "Evaluering"
+      },
+      "checkpointBlurbs": {
+        "checkin": "Et hurtigt øjeblik til at mærke efter, hvordan det går indtil nu.",
+        "midpoint": "Du er halvvejs. Et godt tidspunkt at se på din udvikling indtil nu.",
+        "review": "Din tidsramme slutter her. Tid til et ærligt tilbageblik."
+      },
+      "youAreHere": "Du er her",
+      "checkpointDay": "Dag {{count}}",
+      "resumed": "Velkommen tilbage. Dit fokus kører igen.",
+      "pausedToast": "Dit fokus er sat på pause. Genoptag, når du er klar.",
+      "todaysSteps": "Dagens skridt",
+      "stepsAlsoOnDashboard": "Se alle dagens skridt i Dagens fokus →",
+      "fallbackStepsNote": "Dette er forslag, mens din fulgte plan indlæses. De kan ikke afkrydses her.",
+      "yourRoadmap": "Din køreplan",
+      "start": "Start",
+      "markDone": "Markér som udført",
+      "dayLabel": "Dag {{day}}",
+      "slots": {
+        "rightNow": "Lige nu",
+        "laterToday": "Senere i dag",
+        "thisAfternoon": "I eftermiddag",
+        "tonight": "I aften",
+        "alsoToday": "Også i dag"
+      }
+    }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "Din terapeut",
+    "suggestedForYou": "har foreslået dette til dig",
+    "open": "Åbn",
+    "markDone": "Markér som udført"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "Du har en terapeutinvitation",
+    "title_other": "{{count}} terapeutinvitationer",
+    "subtitle": "Gennemgå, og accepter eller afvis.",
+    "defaultTherapistName": "En terapeut",
+    "invitedYouToConnect": "Har inviteret dig til at forbinde",
+    "expires": "Udløber {{time}}",
+    "review": "Gennemgå"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "Kunne ikke gemme din bedømmelse",
+    "saveErrorDescription": "Prøv venligst igen, eller send en e-mail til info@theralinkapp.me, hvis det bliver ved med at ske.",
+    "ratingUpdated": "Bedømmelse opdateret",
+    "thankYou": "Tak for din bedømmelse",
+    "yourRating": "Din bedømmelse",
+    "rateName": "Bedøm {{name}}",
+    "ratingAriaLabel": "Bedømmelse ud af fem",
+    "star_one": "{{count}} stjerne",
+    "star_other": "{{count}} stjerner",
+    "commentPlaceholder": "Er der noget, du gerne vil have, at andre ved? (valgfrit)",
+    "anonymousNote": "Dit navn vises aldrig ved siden af din bedømmelse.",
+    "saving": "Gemmer…",
+    "updateRating": "Opdater bedømmelse",
+    "submitRating": "Indsend bedømmelse"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "En note fra {{name}}",
+    "defaultTherapistName": "din terapeut",
+    "gotIt": "Forstået"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "Hverdagsstøtte",
+    "focusTile": {
+      "myFocus": "Mit fokus: {{area}}",
+      "setFocus": "Sæt et fokus",
+      "dayProgress": "Dag {{day}} af {{total}} · dagens skridt",
+      "pickArea": "Vælg ét område, og få en plan med en tidsplan."
+    },
+    "tiles": {
+      "check-in": {
+        "label": "Tjek ind",
+        "description": "Log, hvordan du har det lige nu"
+      },
+      "check-in-history": {
+        "label": "Historik",
+        "description": "Se tilbage på tidligere tjek-ind"
+      },
+      "journal": {
+        "label": "Dagbog",
+        "description": "Skriv, hvad der end fylder dine tanker"
+      },
+      "evening-ritual": {
+        "label": "Afslut dagen",
+        "description": "2-minutters aftenritual"
+      },
+      "regulate": {
+        "label": "Regulér følelser",
+        "description": "Vejrtrækning og jordforbindelse"
+      },
+      "cold-reset": {
+        "label": "Kold nulstilling",
+        "description": "30-sekunders fysiologisk nulstilling"
+      },
+      "thera": {
+        "label": "Chat med Thera",
+        "description": "AI-ledsager døgnet rundt"
+      },
+      "toolkit": {
+        "label": "Værktøjskasse",
+        "description": "Evidensbaserede øvelser og mestringsfærdigheder"
+      },
+      "find-therapist": {
+        "label": "Find en terapeut",
+        "description": "Gennemse godkendte fagpersoner"
+      },
+      "circles": {
+        "label": "Støttecircles",
+        "description": "Få kontakt med andre, der går igennem det samme"
+      },
+      "library": {
+        "label": "Bibliotek",
+        "description": "Læsestof og længere programmer efter behov."
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "Hvad du bærer på",
+    "description": "Alt, hvad du har valgt eller skrevet. Dagens skridt formes omkring denne liste.",
+    "emptyState": "Intet her endnu. Tilføj det, der har fyldt dine tanker.",
+    "removeLabel": "Fjern {{label}}",
+    "addPlaceholder": "Tilføj noget med dine egne ord",
+    "addAriaLabel": "Tilføj",
+    "browseAllFocusAreas": "Gennemse alle fokusområder",
+    "update": "Opdater",
+    "saveErrorTitle": "Kunne ikke gemme",
+    "saveErrorFallback": "Prøv venligst igen."
+  },
+  "connectionsCard": {
+    "waitingOn_one": "Venter på en terapeut",
+    "waitingOn_other": "Venter på terapeuter",
+    "requestsSent_one": "Du har sendt 1 anmodning, der endnu ikke er besvaret.",
+    "requestsSent_other": "Du har sendt {{count}} anmodninger, der endnu ikke er besvaret."
+  },
+  "day14RecheckModal": {
+    "eyebrow": "To uger inde",
+    "title": "Hvad har ændret sig de sidste to uger?",
+    "description": "Dine fokusområder former den støtte, du ser i hele Theralink. En justering på 30 sekunder holder den relevant.",
+    "notNow": "Ikke nu",
+    "retune": "Justér mit fokus"
+  },
+  "firstJourneyCard": {
+    "checklist": {
+      "focusToday": {
+        "label": "Sæt dagens fokus",
+        "description": "Praktiske skridt til at håndtere det, du fortalte os fylder dine tanker. Start øverst, og arbejd dig nedad."
+      },
+      "tone": {
+        "label": "Vælg, hvordan Thera taler til dig",
+        "description": "Vælg den tone, der føles rigtig. Mild, direkte eller et sted midt imellem."
+      },
+      "checkIn": {
+        "label": "Tag dit første tjek-ind",
+        "description": "Et minut om, hvordan dagen i dag sidder i dig. Det er her, din sporing og dine fremskridt begynder."
+      },
+      "everyday": {
+        "label": "Gennemgå Hverdagsstøtte",
+        "description": "Korte, guidede elementer til øjeblikkene mellem tjek-ind."
+      }
+    }
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "Tag det stille og roligt i dag.",
+      "pregnancy_loss": "Tag det stille og roligt i dag.",
+      "parent_ageing_or_dying": "Tag det stille og roligt i dag.",
+      "burnt_out": "Vi behøver ikke gøre meget i dag.",
+      "everything_heavier": "Uanset hvordan dagen lander, tæller det bare at være her.",
+      "anger_dont_know": "Uanset hvordan dagen lander, behøver du ikke presse dig selv.",
+      "mind_wont_switch_off": "Vi kan lade tingene gå lidt langsommere her.",
+      "not_feeling_like_myself": "Hvad end i dag er, har du lov til at være her.",
+      "sleep_stopped_working": "Tag det blidt. hvile tæller også.",
+      "caring_for_someone": "Selv fem stille minutter i dag er nok.",
+      "new_baby": "Selv fem stille minutter i dag er nok.",
+      "breakup_or_divorce": "Tag det stille og roligt i dag.",
+      "toxic_workplace": "Uanset hvordan arbejdet føles i dag, kan du lægge det fra dig her.",
+      "childhood_still_affects": "Du har lov til at tage det blidt.",
+      "specific_event_unhealed": "Du har lov til at tage det blidt."
+    },
+    "noCheckInsYet": "Vi møder dig, hvor end du er i dag.",
+    "fewDaysSince": "Det er et par dage siden. Intet pres. Bare glad for, at du er her.",
+    "moodLow": "I dag lyder tung. Vær blid ved dig selv.",
+    "moodMidLow": "En mere vaklende dag. Vi holder tingene små.",
+    "moodMid": "En stabil slags dag.",
+    "moodHigh": "En lettere dag. værd at bemærke.",
+    "goodMorning": "Godmorgen",
+    "goodAfternoon": "God eftermiddag",
+    "goodEvening": "Godaften",
+    "srDashboard": "Dit velværedashboard. ",
+    "checkedInPrefix": "Du har tjekket ind",
+    "timeUnit_one": "gang",
+    "timeUnit_other": "gange",
+    "thisWeek": "denne uge",
+    "dayLabels": [
+      "M",
+      "T",
+      "O",
+      "T",
+      "F",
+      "L",
+      "S"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "Afvis påmindelsesforslag",
+    "enabledToastTitle": "Påmindelser slået til",
+    "enabledToastDescription": "Ét mildt skub om dagen, på et tidspunkt du kan ændre i indstillingerne.",
+    "title": "Vil du have en daglig påmindelse?",
+    "description": "Du har tjekket ind regelmæssigt. Vi kan sende ét stille skub om dagen. Og intet andet, medmindre du beder om det.",
+    "turnOn": "Slå påmindelser til",
+    "notNow": "Ikke nu"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "Hurtigt tjek-ind",
+    "faces": {
+      "rough": "Hårdt",
+      "low": "Lavt",
+      "okay": "Okay",
+      "good": "Godt",
+      "great": "Rigtig godt"
+    },
+    "topics": {
+      "work": "Arbejde",
+      "sleep": "Søvn",
+      "people": "Mennesker",
+      "money": "Penge",
+      "health": "Helbred",
+      "nothingSpecific": "Intet bestemt"
+    },
+    "moodPrompt": "Hvordan har du det lige nu?",
+    "mindPrompt": "Hvad fylder dine tanker?",
+    "chooseAtLeastOne": "Vælg mindst én",
+    "removeTopic": "Fjern {{tag}}",
+    "addYourOwn": "Tilføj din egen",
+    "addYourOwnTopicAriaLabel": "Tilføj dit eget emne",
+    "sleepQuestion": "Hvordan sov du?",
+    "sleepHint": "Højere = bedre søvn",
+    "sleepOptions": [
+      "Meget dårligt",
+      "Dårligt",
+      "Okay",
+      "Godt",
+      "Rigtig godt"
+    ],
+    "energyQuestion": "Energi lige nu",
+    "energyHint": "Højere = mere energi",
+    "energyOptions": [
+      "Tom",
+      "Lav",
+      "Stabil",
+      "Høj",
+      "Fuld"
+    ],
+    "saving": "Gemmer…",
+    "logIt": "Log det",
+    "exploreFurther": "Vil du udforske dette nærmere?",
+    "exploreFurtherBody": "Et fuldt tjek-ind samler flere detaljer og giver dine Fremskridt et klarere billede over tid.",
+    "startFullCheckIn": "Start fuldt tjek-ind",
+    "loggedToast": "Logget. Tak, fordi du tjekkede ind.",
+    "sessionExpiredToast": "Din session skal opdateres. Log venligst ind igen.",
+    "saveFailedToast": "Det blev ikke gemt. Dine svar er her stadig. Prøv venligst igen.",
+    "collapse": "Fold sammen"
+  },
+  "savedWorkCard": {
+    "title": "Dit gemte arbejde",
+    "itemsWaiting_one": "{{count}} element venter",
+    "itemsWaiting_other": "{{count}} elementer venter",
+    "mostRecent": "Senest: {{label}}",
+    "done": "Færdig",
+    "removeAriaLabel": "Fjern {{label}} fra gemt arbejde",
+    "removeTitle": "Fjern fra gemt arbejde",
+    "seeAll": "Se alle"
+  },
+  "savedWorkPage": {
+    "backToDashboard": "Tilbage til dashboard",
+    "heading": "Dit gemte arbejde",
+    "subtitle": "Kun ting, du har påbegyndt og ikke afsluttet, så du kan fortsætte, hvor du slap. Afsluttet arbejde flyttes til Historik.",
+    "loading": "Indlæser dit gemte arbejde...",
+    "emptyState": "Intet gemt endnu. Når du starter et værktøj, et forløb eller et dagbogsnotat, vises det her, så du kan tage det op igen.",
+    "done": "Færdig",
+    "removeAriaLabel": "Fjern {{label}}",
+    "removeTitle": "Fjern fra gemt arbejde",
+    "groups": {
+      "writing": "Skrivning",
+      "exercises": "Øvelser",
+      "guidedTracks": "Guidede forløb"
+    },
+    "meta": {
+      "title": "Gemt arbejde",
+      "description": "Alt, hvad du har påbegyndt og gemt. Fortsæt, hvor du slap."
+    }
+  },
+  "sectionHeader": {
+    "showLess": "Vis mindre",
+    "all": "Alle"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "Fra Thera",
+    "dismissAriaLabel": "Ikke nu"
+  },
+  "theraPulseCard": {
+    "label": "Thera Pulse",
+    "dismissAriaLabel": "Afvis pulse",
+    "scaleLow": "Lav",
+    "scaleHigh": "Høj",
+    "somethingElse": "Noget andet",
+    "customPlaceholder": "Sig det med dine egne ord…",
+    "send": "Send",
+    "thinking": "Tænker med dig…",
+    "notNow": "Ikke nu",
+    "talkToThera": "Tal med Thera",
+    "talkToTheraCopy": "Vil du tale det igennem?",
+    "thanksToastTitle": "Tak, noteret.",
+    "thanksToastDescription": "Dette indgår i dagens billede.",
+    "templates": {
+      "mood_now": {
+        "text": "Hvordan er dit humør lige nu?",
+        "low": "Lavt",
+        "high": "Lyst"
+      },
+      "stress_now": {
+        "text": "Hvor intens føles stressen lige nu?",
+        "low": "Rolig",
+        "high": "Overvældende"
+      },
+      "energy_now": {
+        "text": "Hvordan er din energi i dette øjeblik?",
+        "low": "Udtømt",
+        "high": "Energisk"
+      },
+      "sleep_last": {
+        "text": "Hvor genopbyggende føltes sidste nat?",
+        "low": "Urolig",
+        "high": "Dyb"
+      },
+      "connection_today": {
+        "text": "Hvor forbundet føler du dig med andre i dag?",
+        "low": "Isoleret",
+        "high": "Forbundet"
+      },
+      "focus_now": {
+        "text": "Hvor fokuseret føler du dig lige nu?",
+        "low": "Spredt",
+        "high": "Skarp"
+      },
+      "breath_now": {
+        "text": "Hvordan føles din vejrtrækning lige nu?",
+        "low": "Trang",
+        "high": "Åben"
+      },
+      "self_kindness": {
+        "text": "Hvor venlig er du over for dig selv i dette øjeblik?",
+        "low": "Hård",
+        "high": "Blid"
+      }
+    }
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Theralink-observation",
+    "noticedSomething": "Jeg har bemærket noget",
+    "meanings": {
+      "sittingWith": "Den slags skift er nogle gange værd at dvæle ved.",
+      "compoundQuietly": "Vaner som denne har det med stille og roligt at vokse sig større.",
+      "worthNoticing": "Det er værd at bemærke."
+    },
+    "fallbackCta": {
+      "exploreWithThera": "Udforsk dette med Thera",
+      "openMoment": "Åbn dette øjeblik",
+      "reflectOnThis": "Reflektér over dette",
+      "writeAboutThis": "Skriv om dette"
+    },
+    "notNow": "Ikke nu"
+  },
+  "checkinCard": {
+    "eveningRitual": "AFTENRITUAL",
+    "journal": "DAGBOG",
+    "checkIn": "TJEK-IND",
+    "howAreYouDoing": "Hvordan har du det?",
+    "inOneSentence": "Med én sætning",
+    "nothingWrittenDown": "Der blev ikke skrevet noget ned i dette.",
+    "moreAnswers_one": "{{count}} svar mere",
+    "moreAnswers_other": "{{count}} svar mere",
+    "stepsGiven": "GIVNE SKRIDT",
+    "moment": "Moment",
+    "momentTrigger": "Hvad der kan have udløst dette",
+    "momentHelped": {
+      "better": "Havde det bedre bagefter",
+      "same": "Havde det nogenlunde ens",
+      "worse": "Havde det værre"
+    }
+  },
+  "journalCard": {
+    "guidedJournal": "GUIDET DAGBOG",
+    "reflect": "REFLEKTÉR",
+    "journal": "DAGBOG",
+    "untitledEntry": "Notat uden titel",
+    "wordCount_one": "{{count}} ord",
+    "wordCount_other": "{{count}} ord"
+  },
+  "entryDetailDialog": {
+    "logged": "Logget",
+    "joyful": "Glad",
+    "calm": "Rolig",
+    "hopeful": "Fortrøstningsfuld",
+    "steady": "Stabil",
+    "neutral": "Neutral",
+    "frustrated": "Frustreret",
+    "overwhelmed": "Overvældet",
+    "low": "Nedtrykt",
+    "heavy": "Tung",
+    "bodyZones": {
+      "head": "Hoved",
+      "throatChest": "Hals / bryst",
+      "stomach": "Mave",
+      "shoulders": "Skuldre / øvre ryg",
+      "hands": "Hænder",
+      "legs": "Ben / fødder"
+    },
+    "entryDeletedTitle": "Notat slettet",
+    "entryDeletedDesc": "Dette notat er blevet fjernet.",
+    "couldNotDeleteTitle": "Kunne ikke slette",
+    "tryAgain": "Prøv igen.",
+    "mood": "Humør",
+    "stress": "Stress",
+    "whatsGoingOn": "HVAD DER SKER",
+    "body": "Krop",
+    "voiceRecordingUsed": "Stemmeoptagelse brugt",
+    "input": "Input",
+    "time": "Tid",
+    "themes": "Temaer",
+    "whatWasOnYourMind": "Hvad der fyldte dine tanker",
+    "yourSentence": "Din sætning",
+    "yourNote": "DIN NOTE",
+    "noNote": "Ingen note på dette notat.",
+    "deleteEntry": "Slet notat",
+    "deleteThisEntry": "Slet dette notat?",
+    "deleteConfirmBody": "Dette vil permanent fjerne tjek-indet og eventuel reflektionstekst. Denne handling kan ikke fortrydes.",
+    "cancel": "Annullér",
+    "deleting": "Sletter…",
+    "delete": "Slet",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "Ingen skrevet reflektion på dette notat.",
+    "sharedWithTherapist": "Delt med terapeut. tryk for at gøre privat",
+    "privateShareToggle": "Privat. tryk for at dele med terapeut"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera foreslår",
+    "timePrompts": {
+      "morning1": "Hvordan vil du gerne have, at i dag skal føles?",
+      "morning2": "Hvad er den ene ting, der ville gøre i dag lettere?",
+      "midday1": "Hvordan er dagen landet indtil nu?",
+      "midday2": "Hvad har taget mest ud af dig i dag?",
+      "evening1": "Hvad bærer du stadig på fra i dag?",
+      "evening2": "Hvad gik bedre, end du forventede i dag?",
+      "lateNight1": "Hvad holder dit sind travlt lige nu?",
+      "lateNight2": "Hvad kan vente til i morgen?"
+    },
+    "focusPrompts": {
+      "anxiety": "Hvad er bekymringen bag bekymringen?",
+      "burnout": "Hvor gik din energi egentlig hen i dag?",
+      "sleep": "Skriv alt ned, som dit sind holder fast i.",
+      "mood": "Hvad føltes bare en smule lettere i dag?",
+      "relationships": "Hvem har fyldt dine tanker, og hvorfor?",
+      "work": "Hvilken del af arbejdet tager mest fra dig lige nu?",
+      "confidence": "Hvad har du klaret i dag, som du ikke ville have klaret for et år siden?",
+      "grief": "Hvad vil du gerne huske om dem i dag?"
+    },
+    "factPrompts": {
+      "person": "Hvad er det nyeste med {{subject}}?",
+      "event": "Når du tænker tilbage på {{subject}}. hvad har sat sig fast hos dig?",
+      "worry": "Fylder {{subject}} stadig dine tanker i dag?",
+      "win": "{{subject}} betød noget. Hvad lærte det dig?",
+      "trigger": "{{subject}} er dukket op før. Hvordan føltes det i dag?",
+      "routine": "Hvordan føles {{subject}} på det seneste?",
+      "value": "Hvor viste {{subject}} sig denne uge?",
+      "default": "Noget nyt med {{subject}}?"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera foreslår",
+    "readingWhatYouWrote": "Læser det, du skrev…",
+    "openingQuestion": "Hvad fylder dine tanker i dag?"
+  },
+  "focusStepsPage": {
+    "back": "Tilbage",
+    "title": "Dagens skridt",
+    "subtitle": "Alt på din plan i dag, grupperet efter hvad det er til.",
+    "whatYouToldUs": "Hvad du fortalte os",
+    "changeFocusAreas": "Skift fokusområder",
+    "loading": "Indlæser dine skridt…",
+    "noSteps": "Ingen skridt endnu for i dag.",
+    "done": "Færdig",
+    "open": "Åbn",
+    "completed": "Gennemført",
+    "steadySteps": "Stabile skridt",
+    "yourFocus": "Dit fokus (din længere plan): {{label}}",
+    "seeGoalProgress": "Se fremskridt for dit mål →"
+  },
+  "activityPage": {
+    "title": "Aktivitet og serie",
+    "back": "Tilbage",
+    "dayStreak": "dages serie",
+    "milestone": "{{milestone}}-milepæl",
+    "filters": {
+      "all": "Alle",
+      "checkIn": "Tjek-ind",
+      "reflection": "Reflektioner",
+      "skill": "Færdigheder",
+      "spiral": "Spiraler",
+      "module": "Moduler",
+      "thoughtChallenge": "Udfordringer"
+    },
+    "dateRanges": {
+      "7d": "7 d",
+      "30d": "30 d",
+      "90d": "90 d",
+      "all": "Alle"
+    },
+    "noActivities": "Ingen aktiviteter fundet for denne periode.",
+    "moodStress": "Humør {{mood}}/10",
+    "stressLabel": "Stress {{stress}}/10",
+    "stabilised": "✅ Stabiliseret",
+    "inProgress": "🔄 I gang"
+  },
+  "growthPage": {
+    "title": "Et klarere billede af, hvordan du har haft det",
+    "eyebrow": "Din psykiske velvære",
+    "intro": "Bygget på det, du gemmer, det, du prøver, og det, du siger har hjulpet. Aldrig sammenlignet med nogen andre.",
+    "timeRangeAriaLabel": "Tidsinterval",
+    "ranges": {
+      "7d": "7 dage",
+      "30d": "30 dage",
+      "90d": "90 dage",
+      "1y": "1 år"
+    },
+    "rhythmLabels": {
+      "steady": "god dag",
+      "mixed": "blandet dag",
+      "hard": "sværere dag",
+      "activity": "gemt aktivitet",
+      "empty": "intet gemt"
+    },
+    "rhythmAriaLabel": "Din gemte velværerytme, fra {{start}} til i dag",
+    "legend": {
+      "goodDay": "God dag",
+      "mixedDay": "Blandet dag",
+      "hardDay": "Svær dag",
+      "savedNoMood": "Gemt, intet humør logget",
+      "worthNoticing": "Værd at bemærke",
+      "recurring": "Tilbagevendende",
+      "earlyWatching": "Tidligt, holder stadig øje",
+      "goingWellShowingUp": "Bliver ved med at dukke op"
+    },
+    "lastPeriod": "Sidste {{range}}",
+    "savedEntries": "{{count}} gemte notater i denne periode",
+    "savedEntry": "{{count}} gemt notat i denne periode",
+    "mentionedOn": "Nævnt den",
+    "timesCount": "{{count}} gange",
+    "seeMorePatterns_one": "{{count}} ting mere dukkede op mindst to gange: {{labels}}",
+    "seeMorePatterns_other": "{{count}} ting mere dukkede op mindst to gange: {{labels}}",
+    "sections": {
+      "changesTitle": "Hvad der ændrer sig",
+      "changesSubtitle": "Hvad der er anderledes nu sammenlignet med før: virkelige situationer, relationer, bekymringer, beslutninger og hvordan du reagerer.",
+      "patternsTitle": "Mønstre",
+      "patternsSubtitle": "Hvad bliver ved med at ske? De mennesker, situationer, begivenheder, bekymringer og vaner, der bliver ved med at dukke op i det, du skriver.",
+      "goingWellTitle": "Hvad der går godt",
+      "goingWellSubtitle": "Hvad der er gået godt i dit virkelige liv: opgaver, du har afsluttet, svære samtaler, præstationer og gode udviklinger.",
+      "helpsTitle": "Hvad der hjælper",
+      "helpsSubtitle": "Hvad du har oplevet som hjælpsomt: virkelige handlinger, samtaler, beslutninger og oplevelser, plus Theralink-værktøjer, du har sagt hjalp.",
+      "combinedPatternsTitle": "Hvad der bliver ved med at dukke op",
+      "comparedTitle": "Sammenlignet med sidste periode",
+      "focusTitle": "Dit fokus"
+    },
+    "tabs": {
+      "patterns": "Mønstre",
+      "goingWell": "Går godt",
+      "changing": "Ændrer sig",
+      "helps": "Hjælper"
+    },
+    "changeStatus": {
+      "flat": "Holder sig stabilt",
+      "good": "Bevæger sig stille og roligt",
+      "worth": "Værd at bemærke"
+    },
+    "learning": {
+      "changes": "Nogle flere tjek-ind med humør, søvn, stress eller energi vil gøre ændringer synlige her.",
+      "patterns": "Tilbagevendende temaer vises, når det samme dukker op mere end én gang.",
+      "goingWell": "Roligere, mere stabile øjeblikke vises her, når det samme dukker op mere end én gang.",
+      "helps": "Gennemfør en handling, og sig, hvordan det føltes. Theralink kalder kun noget hjælpsomt, når din feedback understøtter det.",
+      "carrying": "Når du har logget nogle tjek-ind om den samme ting, du bærer på, viser dette, hvordan det har ændret sig.",
+      "changingEmpty": "Intet at vise endnu. Når du har tjekket ind nogle gange på tværs af to perioder, eller har holdt en vane i gang i et par uger, vises det, der ændrer sig for dig, her."
+    },
+    "carrying": {
+      "title": "Hvad der har ændret sig for det, du bærer på"
+    },
+    "habitImpact": {
+      "title": "Siden du begyndte at følge dette"
+    },
+    "doItNow": "Gør det nu",
+    "tryIt": "Prøv det",
+    "helpsGroups": {
+      "proven": "Bevist for dig",
+      "exploring": "Finder stadig ud af det"
+    },
+    "rhythmTruncatedNote": "Viser de seneste {{shown}} af {{total}} dage i dette interval.",
+    "atAGlance": {
+      "whatsHappening": "Hvad der sker",
+      "whatHelpsYou": "Hvad der hjælper dig",
+      "whatToDoNext": "Hvad du kan gøre nu",
+      "doItAgain": "Gør \"{{label}}\" igen",
+      "tryItAgain": "Prøv \"{{label}}\" igen",
+      "doACheckIn": "Tag et tjek-ind",
+      "notEnoughYet": "Ikke nok endnu til at sige noget. Vurdér, hvordan tingene føltes efter en øvelse, så udfyldes dette.",
+      "nothingStandsOut": "Intet skiller sig ud endnu ud fra det, du har vurderet."
+    },
+    "scoreCard": {
+      "title": "Velværescore",
+      "notEnoughData": "Ikke nok tjek-ind i dette interval endnu til at vise en score. Der kræves mindst 3 med en vurdering af humør, søvn, stress eller energi.",
+      "vsPrevious": "vs. de foregående {{range}}",
+      "description": "En aflæsning fra 0-100 af humør, stress, søvn og energi, gennemsnitsberegnet over dette interval."
+    },
+    "moodTrend": {
+      "title": "Humør over tid",
+      "notEnoughData": "Ikke nok humør-tjek-ind endnu til at tegne en tendens.",
+      "tooltip": "Humør: {{score}}/10",
+      "sessionDay": "Markerede dage havde en terapisession"
+    },
+    "streak": {
+      "none": "Tjek ind i dag for at starte en serie.",
+      "days": "{{count}} dages serie",
+      "nextMilestone": "{{count}} mere til en milepæl på {{milestone}} dage"
+    },
+    "focus": {
+      "noneTitle": "Sæt et fokus for at følge reelle fremskridt",
+      "noneBody": "Vælg ét område at arbejde med, så følger vi din udvikling i forhold til, hvor du startede."
+    },
+    "goalProgress": {
+      "sinceArea": "siden du startede med {{area}}",
+      "checkpointToday": "Dit næste checkpoint er i dag.",
+      "checkpointIn_one": "Næste checkpoint om {{count}} dag.",
+      "checkpointIn_other": "Næste checkpoint om {{count}} dage."
+    },
+    "showMoreExploring_one": "Vis {{count}} mere",
+    "showMoreExploring_other": "Vis {{count}} mere",
+    "oftenComesUpWith": "Dukker ofte op sammen med: {{labels}}",
+    "dismissAriaLabel": "Ikke relevant, stop med at vise dette",
+    "dismissConfirmTitle": "Ikke relevant?",
+    "dismissConfirmBody": "Theralink vil ikke bringe dette op igen, medmindre du selv nævner det.",
+    "dismissCancel": "Annullér",
+    "dismissConfirmAction": "Ikke relevant"
+  },
+  "historyPage": {
+    "eyebrow": "Historik",
+    "title": "En stille oversigt over det, du lagde mærke til.",
+    "back": "Tilbage",
+    "filterAria": "Filtrér notater",
+    "filters": {
+      "all": "Alle",
+      "checkins": "Tjek-ind",
+      "journal": "Dagbog",
+      "ritual": "Aftenritual",
+      "toolkit": "Gemt",
+      "moments": "Moments"
+    },
+    "gathering": "Samler dine tjek-ind…",
+    "emptyState": "Din historie starter med et enkelt tjek-ind. Tag et øjeblik, når du er klar.",
+    "loadingMore": "Indlæser…",
+    "viewAllEntries": "Se alle notater",
+    "today": "I DAG",
+    "yesterday": "I GÅR",
+    "savedFromToolkit": {
+      "title": "Gemt fra værktøjskassen",
+      "seeAll": "Se alle"
+    }
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "En reflektion",
+    "defaultWhy": "Denne reflektion blev åbnet fra en Theralink-observation.",
+    "defaultQuestions": [
+      "Hvad dukker op i dig, når du læser dette?",
+      "Hvornår bemærkede du første gang dette mønster i dig selv?",
+      "Hvad ville føles støttende at prøve som det næste?"
+    ],
+    "emotional": {
+      "title": "Hvad dette vejer",
+      "why": "Theralink bemærkede, at dette tema vendte tilbage på tværs af de seneste tjek-ind. At sidde med det et øjeblik kan hjælpe med at sætte ord på, hvad der ligger under.",
+      "q1": "Når du læser \"{{body}}\". Hvad gør din krop så først?",
+      "q2": "Hvad har næret dette i din hverdag på det seneste?",
+      "q3": "Hvis en nær ven fortalte dig det samme, hvad ville du så gerne have, at de hørte?"
+    },
+    "moment": {
+      "title": "At være i dette øjeblik",
+      "why": "Dette kom fra et nyligt øjeblik, du bevægede dig igennem. Reflektion kan forvandle en forbigående følelse til indsigt.",
+      "q1": "Hvad skete der omkring dig, da denne følelse var stærkest?",
+      "q2": "Hvad gjorde du, der hjalp, bare en lille smule?",
+      "q3": "Hvad kunne du tænke dig at prøve anderledes, næste gang det dukker op?"
+    },
+    "positive": {
+      "title": "At lægge mærke til det, der virker",
+      "why": "Theralink fangede et reelt skift i dine notater. At sætte ord på en positiv forandring gør det lettere at holde fast i den.",
+      "q1": "\"{{body}}\". Hvad tror du har bidraget til det?",
+      "q2": "Hvad har været anderledes i din rutine, søvn eller dine relationer på det seneste?",
+      "q3": "Hvad er én lille ting, du gerne vil beskytte fremover?"
+    },
+    "consistency": {
+      "title": "Din rytme",
+      "why": "Du har mødt mere konsekvent op. Den slags stille stabilitet er værd at markere.",
+      "q1": "Hvad har gjort det lettere at tjekke ind denne uge?",
+      "q2": "Hvordan føles det i din krop, når du gør det regelmæssigt, sammenlignet med når du springer over?",
+      "q3": "Hvad ville gøre det let at fortsætte næste uge?"
+    },
+    "journaling": {
+      "title": "Hvad der kommer nu",
+      "why": "Theralink bemærkede noget, der er værd at sætte ord på. At skrive om det, selv kort, hjælper med at forankre skiftet.",
+      "q1": "\"{{body}}\". Hvad gør det sandt for dig lige nu?",
+      "q2": "Hvad har du fortalt dig selv om det?",
+      "q3": "Hvad er én ærlig sætning, du gerne vil have, at dit fremtidige jeg læser?"
+    },
+    "back": "Tilbage",
+    "noticedLabel": "Jeg har bemærket noget",
+    "defaultObservation": "Denne reflektion er her for at hjælpe dig med at sidde med en nylig Theralink-observation.",
+    "whyThisWasNoticed": "Hvorfor dette blev bemærket. ",
+    "answerPlaceholder": "Tag dig god tid…",
+    "notNow": "Ikke nu",
+    "saving": "Gemmer",
+    "saveReflection": "Gem reflektion",
+    "couldNotSave": "Kunne ikke gemme",
+    "pleaseTryAgain": "Prøv venligst igen.",
+    "success": {
+      "title": "Reflektion gemt",
+      "timeline": "Tilføjet til din <strong>tidslinje mellem sessioner</strong>.",
+      "thera": "Thera vil bruge dette til bedre at forstå dine mønstre.",
+      "progress": "Synlig under dine <strong>Fremskridt</strong> og i reflektionshistorikken.",
+      "therapist": "Din terapeut vil se dette i dit ugentlige resumé.",
+      "viewTimeline": "Se din historik",
+      "continueHome": "Fortsæt til forsiden"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "Trin 1 af 3 · omkring et minut",
+        "title": "Hvad landede hos dig i dag?",
+        "helper": "Én ting. lille eller stor. som du bærer med dig ud af i dag.",
+        "placeholder": "Et møde, der drænede mig. Et grin, jeg havde brug for. Noget, en ven sagde…"
+      },
+      "soft": {
+        "eyebrow": "Trin 2 af 3",
+        "title": "Hvor kan du være en smule blidere ved dig selv i aften?",
+        "helper": "Ikke en løsning. Bare en lille venlighed.",
+        "placeholder": "Spring opvasken over. Telefonen i et andet rum. Tidligere i seng."
+      },
+      "tomorrow": {
+        "eyebrow": "Trin 3 af 3",
+        "title": "Hvad er den mindste næste ting i morgen?",
+        "helper": "Én sætning. Ikke hele listen.",
+        "placeholder": "Svar på den ene e-mail. Drik vand før kaffen."
+      }
+    },
+    "labels": {
+      "arrived": "Hvad der landede",
+      "soft": "At være blidere",
+      "tomorrow": "I morgen"
+    },
+    "saveFailed": "Kunne ikke gemme aftenens reflektion",
+    "saved": "Gemt i din historik",
+    "back": "Tilbage",
+    "skip": "Spring over",
+    "closing": "Afslutter…",
+    "closeTheDay": "Afslut dagen",
+    "next": "Næste",
+    "doneTitle": "Det er nok for i aften.",
+    "doneBody": "Du afsluttede dagen. Sov, når du kan.",
+    "seeInHistory": "Se det i din historik",
+    "backToDashboard": "Tilbage til dashboard"
+  },
+  "focusAreasCard": {
+    "title": "Dine fokusområder",
+    "edit": "Rediger",
+    "emptyMessage": "Vi ved endnu ikke, hvad du arbejder med. Sæt dine mål for at få personlige anbefalinger.",
+    "setGoals": "Sæt dine mål",
+    "weeklyCheckIns": "Ugentlige tjek-ind",
+    "daysProgress": "{{count}}/7 dage",
+    "streakDays": "{{count}} dages serie",
+    "practices": "{{count}} øvelser",
+    "modules": "{{count}} moduler",
+    "upFromLastWeek": "Op fra sidste uge",
+    "trendImproving": "Humøret forbedres",
+    "trendDeclining": "Kræver opmærksomhed",
+    "trendStable": "Stabilt humør",
+    "topSkillWorking": "<1>{{skillName}}</1> virker godt for dig ({{count}} øvelser)",
+    "personalizedInsights": "Personlige indsigter",
+    "suggestedFocus": "Foreslået fokus",
+    "explore": "Udforsk",
+    "insights": {
+      "streakObservation": "{{count}} dages tjek-ind-serie! Du opbygger momentum.",
+      "streakSuggestion": "Konsistens er din superkraft. Bliv ved med at møde op for dig selv.",
+      "skillWorksWell": "{{skillName}} ser ud til at virke godt for dig.",
+      "moreCheckInsObservation": "Du har tjekket ind {{count}} gange denne uge. Mere end sidste uge!",
+      "engagementSuggestion": "Dit engagement vokser. Prøv at tilføje en færdighedsøvelse til din rutine.",
+      "practiceMoreSuggestion": "Overvej at øve {{skillName}} mere.",
+      "moodImprovingObservation": "Dit humør har været i fremgang på det seneste.",
+      "keepJournalingSuggestion": "Bliv ved med det, der virker. Overvej at skrive dagbog om det, der hjælper.",
+      "mightBeContributing": "{{skillName}} bidrager måske til dette.",
+      "moodDippedObservation": "Dit humør er dykket på det seneste. Det er et godt tidspunkt for ekstra egenomsorg.",
+      "tryRegulationSuggestion": "Prøv en hurtig reguleringsøvelse, eller søg støtte.",
+      "hasHelpedBefore": "{{skillName}} har hjulpet dig før.",
+      "practicedSkillsObservation": "Du har øvet færdigheder {{count}} gange denne uge.",
+      "commitmentSuggestion": "Flot engagement! Færdigheder bliver stærkere med gentagelse.",
+      "mostImprovement": "{{skillName}} viser den største forbedring.",
+      "focusedOnObservation": "Du er fokuseret på {{goal}}.",
+      "smallActionsSuggestion": "Små daglige handlinger tæller. Hvad er én ting, du kan gøre i dag?",
+      "buildingAwarenessObservation": "Du opbygger bevidsthed gennem regelmæssige tjek-ind.",
+      "setGoalSuggestion": "Sæt et mål for at give din øvelse mere retning."
+    }
+  },
+  "focusAreasPage": {
+    "back": "Tilbage",
+    "title": "Fokusområder",
+    "subtitle": "Dette er ikke en diagnose. Det er bare, så Theralink ved, hvor du starter fra. Du kan ændre det når som helst.",
+    "loading": "Indlæser…",
+    "somethingElse": "Noget andet",
+    "customPlaceholder": "Skriv dit eget…",
+    "add": "Tilføj",
+    "remove": "Fjern",
+    "addDetailHint": "+ Tilføj detaljer nedenfor",
+    "done": "Færdig",
+    "selectedCount": "{{count}} valgt",
+    "saving": "Gemmer…",
+    "savedAutomatically": "Gemt automatisk",
+    "saveFailed": "Kunne ikke gemme",
+    "saveSuccessTitle": "Gemt",
+    "saveSuccessDesc": "Theralink vil bruge dette til at forme det, du ser.",
+    "myDayTitle": "Din sædvanlige dag",
+    "myDayHint": "Hvornår du står op, arbejder eller studerer, hvem du er sammen med, dine aftener, og hvornår du sover. Dagens skridt tilpasses omkring dette.",
+    "myDayPlaceholder": "fx op kl. 7, transport 8 til 9, arbejde til kl. 17, træning om tirsdagen, børnene i seng kl. 20, sover omkring kl. 23",
+    "notRightNow": "Det vil jeg helst ikke sige lige nu"
+  },
+  "dashboardPage": {
+    "spiraling": "Spiralerer du?",
+    "dailyReflection": "Daglig reflektion",
+    "rightNow": "Moments",
+    "rightNowSubtitle": "Et kort guidet forløb til præcis, hvordan du har det lige nu. Anderledes end værktøjskassens øvelser, der vælges efter færdighed.",
+    "today": "I dag",
+    "yourSupport": "Din støtte",
+    "explore": "Udforsk",
+    "crisisTileDesc": "Øjeblikkelig støtte"
+  },
+  "supportPage": {
+    "meta": {
+      "title": "Støtte | Theralink",
+      "description": "Støtte, der passer til, hvor du er lige nu. Ting, du selv kan gøre, professionel støtte og akut hjælp, hvis du har brug for det."
+    },
+    "heading": "Støtte",
+    "routes": {
+      "ground": {
+        "title": "Find fodfæste nu",
+        "body": "En kort guidet nulstilling til, når alt føles som for meget.",
+        "reason": "Til øjeblikke med høj stress"
+      },
+      "journal": {
+        "title": "Skriv det ud",
+        "body": "Sæt ord på, hvad der sker, privat, med et spørgsmål til at komme i gang.",
+        "reason": "Hjælper, når tankerne kører i ring",
+        "reasonSteady": "Læg mærke til, hvad der har virket, så du kan gentage det"
+      },
+      "thera": {
+        "title": "Tal det igennem med Thera",
+        "body": "En privat samtale, der husker, hvad du har arbejdet med.",
+        "reason": "Til at tænke højt"
+      },
+      "tools": {
+        "title": "Praktiske værktøjer",
+        "body": "Jordforbindelse, vejrtrækning, tankeudfordringer og mere. Vælg det, der passer.",
+        "reason": "Færdigheder, du kan bruge når som helst"
+      },
+      "tracks": {
+        "title": "Guidede forløb",
+        "body": "Korte lektioner, der opbygger én færdighed ad gangen over nogle uger.",
+        "reason": "Til stabil, mere langsigtet forandring",
+        "reasonSteady": "Et godt tidspunkt at opbygge en færdighed, mens du har overskud"
+      },
+      "checkin": {
+        "title": "Tjek ind",
+        "body": "To minutter til at registrere, hvordan dagen har været, så din støtte kan tilpasse sig.",
+        "reason": "Vi lærer af hvert tjek-ind",
+        "reasonSteady": "Holder billedet præcist, mens tingene går godt"
+      },
+      "focus": {
+        "title": "Dagens fokus",
+        "body": "De små skridt, der er valgt til dig i dag, baseret på det, du fortalte os.",
+        "reason": "Bygget på dine seneste tjek-ind",
+        "reasonMixed": "Valgt omkring dit fokus på {{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "Lige nu",
+        "title": "At skabe ro i dag",
+        "intro": "Dine seneste tjek-ind har været tunge, så disse starter med at få ro i kroppen før alt andet."
+      },
+      "mixed": {
+        "eyebrow": "Lige nu",
+        "title": "Løft, hvor det trækker ned",
+        "intro": "Nogle dele virker, og andre gør ikke. Disse sigter mod de områder, der trækker din score ned."
+      },
+      "steady": {
+        "eyebrow": "Lige nu",
+        "title": "At holde fast i, hvor du er",
+        "intro": "Tingene ser rimeligt stabile ud. Disse hjælper dig med at holde det sådan og bygge lidt videre."
+      },
+      "unknown": {
+        "eyebrow": "Lige nu",
+        "title": "Ting, du selv kan gøre",
+        "intro": "Nogle få tjek-ind vil lade Theralink forme dette omkring dig."
+      }
+    },
+    "urgentBanner": {
+      "title": "Tingene har set tunge ud denne uge",
+      "body": "Dine seneste tjek-ind har konsekvent været lave. Du behøver ikke bære det alene. Akut støtte er tilgængelig på alle tider af døgnet.",
+      "cta": "Få akut hjælp nu"
+    },
+    "professional": {
+      "eyebrow": "Sammen med nogen",
+      "title": "At arbejde med en fagperson",
+      "yourTherapist": {
+        "title": "Din terapeut",
+        "body": "Send en besked, del, hvordan du har haft det, eller se, hvad der er på vej.",
+        "cta": "Gå til din terapeut"
+      },
+      "findTherapist": {
+        "title": "Find en terapeut",
+        "body": "Gennemse verificerede terapeuter på Theralink, eller søg i de britiske faglige registre. Terapi er stadig valgfrit. Theralink virker uanset hvad.",
+        "browseCta": "Gennemse terapeuter",
+        "otherCta": "Andre måder at finde støtte på"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "Hvis det bliver akut",
+      "title": "Hvis du har brug for akut hjælp",
+      "body": "Theralink er ikke en nødtjeneste. Hvis du er i krise, tænker på at skade dig selv, eller nogen er i overhængende fare, er der mennesker til rådighed lige nu.",
+      "cta": "Se muligheder for akut støtte"
+    }
+  },
+  "savedWork": {
+    "categoryPrefix": "Terapeutiske værktøjer",
+    "categories": {
+      "patterns": "Mønstre",
+      "behaviourChange": "Adfærdsændring",
+      "emotions": "Følelser",
+      "thinking": "Tanker",
+      "safetyPlanning": "Sikkerhedsplanlægning",
+      "transitions": "Overgange",
+      "relationships": "Relationer",
+      "social": "Socialt",
+      "focus": "Fokus",
+      "burnout": "Udbrændthed"
+    },
+    "sections": {
+      "moments": "Moments",
+      "home": "Hjem",
+      "toolkit": "Din værktøjskasse"
+    },
+    "items": {
+      "momentGround": "Jordforbindelsesøvelse",
+      "momentOverwhelmed": "Nulstilling ved overvældelse",
+      "momentSpiralling": "Spiralnulstilling",
+      "momentGrief": "Sorgøjeblik",
+      "momentFaraway": "At føle sig fjern",
+      "safePlace": "Trygt sted",
+      "selfSoothing": "Selvberoligelsessæt",
+      "beliefExamination": "Overbevisningsundersøgelse",
+      "oppositeAction": "Modsat handling",
+      "valuesCompass": "Værdikompas",
+      "joyMenu": "Glædemenu",
+      "leavesOnStream": "Blade på en flod",
+      "focusPath": "Dagens fokus",
+      "savedRecommendation": "Gemt anbefaling",
+      "exercise": "Øvelse",
+      "overthinkingReset": "Nulstilling ved overtænkning",
+      "momentAngerVent": "Vrede: skrevet ned",
+      "momentAnxiousWrite": "Anspændt: skrevet ned",
+      "momentCantSleepWrite": "Kan ikke sove: skrevet ned",
+      "momentNumbWrite": "Følelsesløs: skrevet ned"
+    },
+    "preview": {
+      "moodBetter": "Havde det lidt bedre bagefter",
+      "moodSame": "Havde det nogenlunde ens bagefter",
+      "moodWorse": "Føltes stadig tungt bagefter",
+      "chosenFor": "Valgt til: {{need}}",
+      "savedToTryLater": "Gemt til at prøve senere",
+      "completedGrounding": "Gennemførte jordforbindelsessekvensen",
+      "activityLogged": "Aktivitet logget",
+      "noGoalsYet": "Ingen mål endnu",
+      "goalCountOne": "{{count}} mål",
+      "goalCountOther": "{{count}} mål",
+      "savedEntry": "Gemt notat",
+      "burnoutType": "Udbrændthedstype: {{type}}"
+    },
+    "continueModule": "Fortsæt: {{module}}",
+    "continueWhereLeftOff": "Fortsæt, hvor du slap",
+    "fromSection": "Fra: {{section}}",
+    "fromTracks": "Fra: Forløb",
+    "fromJournal": "Fra: Dagbog",
+    "journalDraft": "Dagbogsudkast",
+    "trackFallback": "Forløb",
+    "fromSkills": "Fra: Værktøjskasse > Færdigheder",
+    "practiceAgainPreview": "Øv dette igen"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "Tjek-ind",
+      "reflection": "Reflektion",
+      "tool": "Værktøj",
+      "moment": "Moment",
+      "chat": "Thera",
+      "milestone": "Milepæl"
+    },
+    "filters": {
+      "all": "Alle",
+      "check_in": "Tjek-ind",
+      "reflection": "Reflektioner",
+      "tool": "Værktøjer",
+      "moment": "Moments",
+      "chat": "Thera",
+      "milestone": "Milepæle",
+      "positive": "Gode dage",
+      "negative": "Svære dage"
+    },
+    "moodWord": {
+      "default": "Tjek-ind",
+      "light": "Let",
+      "steady": "Stabil",
+      "tender": "Sårbar",
+      "heavy": "Tung"
+    },
+    "today": "I dag",
+    "yesterday": "I går",
+    "moodMeta": "Humør {{value}}/10",
+    "stressMeta": "Stress {{value}}/10",
+    "reflectionFallback": "Reflektion",
+    "fromInsight": "Fra indsigten \"{{name}}\"",
+    "toolUsedFallback": "Værktøj brugt",
+    "toolCompleted": "Gennemført",
+    "momentFallback": "Moment",
+    "talkedWithThera": "Talte med Thera",
+    "backAriaLabel": "Tilbage",
+    "heading": "Tidslinje mellem sessioner",
+    "subtitle": "Alt, der skete mellem sessionerne (tjek-ind, reflektioner, værktøjer, Moments og Thera), samlet i én historie.",
+    "emptyState": {
+      "body": "Intet på din tidslinje endnu. Tjek ind, reflektér, eller brug et værktøj. Alt, hvad du gør, havner her.",
+      "cta": "Start med et tjek-ind"
+    },
+    "noFilterResults": "Intet matcher dette filter endnu."
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Thera foreslår",
+    "hide": "Skjul",
+    "dismissAria": "Afvis forslag",
+    "themePrompt": "Du har kredset om {{theme}} på det seneste. hvad ligger under?",
+    "factPrompt": "Hvad er levende for dig omkring {{subject}} i dag?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Humør",
+      "stress": "Stress",
+      "sleep": "Søvn",
+      "energy": "Energi"
+    },
+    "period": {
+      "7d": "ugen før",
+      "30d": "måneden før",
+      "90d": "de tre måneder før",
+      "1y": "året før"
+    },
+    "summary": {
+      "savedEntry": "Du har {{count}} gemt notat her. Et klarere billede vokser frem, efterhånden som du bliver ved med at tjekke ind.",
+      "savedEntries": "Du har {{count}} gemte notater her. Et klarere billede vokser frem, efterhånden som du bliver ved med at tjekke ind.",
+      "nothingSaved": "Der er endnu intet gemt i denne periode.",
+      "moodUnknown": "Du gemte {{count}} øjeblikke i denne periode.",
+      "openerSteady": "Tingene har mest føltes stabile",
+      "openerMixed": "Dine dage har vekslet mellem lettere og sværere øjeblikke",
+      "openerHeavy": "Dette har været en tungere periode",
+      "closerNone": ".",
+      "closerEasing": ", med en vis lettelse sammenlignet med før.",
+      "closerHeavier": ", og det har føltes tungere end før.",
+      "closerSimilar": ", stort set som før."
+    },
+    "change": {
+      "phraseFlat": "har holdt sig på niveau med",
+      "phraseEasing": "er lettet sammenlignet med",
+      "phraseHarder": "har føltes sværere end",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} er ikke dukket op i det, du har gemt i denne periode, efter at være nævnt {{count}} gange før. Værd at bemærke, hvis det er ved at lette.",
+      "topicLess": "{{topic}} er dukket mindre op end før. {{prevCount}} omtaler før denne periode, {{curCount}} nu.",
+      "topicMore": "{{topic}} er dukket mere op end før. {{count}} gange i denne periode, værd at bemærke."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "om morgenen",
+        "afternoons": "om eftermiddagen",
+        "evenings": "om aftenen",
+        "lateAtNight": "sent om natten"
+      },
+      "whyEarly": "Nævnt {{count}} gang indtil videre. Det er stadig tidligt, så Theralink holder øje, før det kaldes et mønster.",
+      "whyEarlyPlural": "Nævnt {{count}} gange indtil videre. Det er stadig tidligt, så Theralink holder øje, før det kaldes et mønster.",
+      "whyEarlyWhen": "Nævnt {{count}} gang indtil videre, {{when}}. Det er stadig tidligt, så Theralink holder øje, før det kaldes et mønster.",
+      "whyEarlyWhenPlural": "Nævnt {{count}} gange indtil videre, {{when}}. Det er stadig tidligt, så Theralink holder øje, før det kaldes et mønster.",
+      "whyNoticeHardDay": "Nævnt i {{count}} af dine {{total}} notater i denne periode. Og {{hardDay}} af dem var også markeret som en sværere dag. Ofte et tidligt tegn på, at en dag er ved at vende.",
+      "whyNoticeStress": "Nævnt {{count}} gang, oftest sammen med dine højeste stressvurderinger.",
+      "whyNoticeStressPlural": "Nævnt {{count}} gange, oftest sammen med dine højeste stressvurderinger.",
+      "whySteady": "Nævnt {{count}} gang i denne periode.",
+      "whySteadyPlural": "Nævnt {{count}} gange i denne periode.",
+      "whySteadyWhen": "Nævnt {{count}} gang i denne periode, mest {{when}}.",
+      "whySteadyWhenPlural": "Nævnt {{count}} gange i denne periode, mest {{when}}.",
+      "contextNote": "Sidst sagde du: “{{note}}”.",
+      "contextRelated": "Dukker ofte op sammen med {{related}}.",
+      "whyMemory": "Bliver ved med at dukke op i dine tjek-ind, din dagbog og dine samtaler med Thera. {{count}} gange indtil videre."
+    },
+    "help": {
+      "defaultActionLabel": "En handling",
+      "helpedBefore": "Hjalp {{helpful}} af de sidste {{total}} gange, du prøvede det.",
+      "triedOnceHelped": "Hjalp den ene gang, du prøvede det.",
+      "triedMultipleHelped": "Hjalp {{helpful}} af de {{total}} gange, du prøvede det.",
+      "triedOnceNotEnough": "Prøvet én gang indtil videre. Theralink er stadig ved at lære, hvordan dette passer til dig.",
+      "triedMultipleNotEnough": "Prøvet {{total}} gange indtil videre. Theralink er stadig ved at lære, hvordan dette passer til dig.",
+      "worthTrying": "{{label}} hjalp mindst én gang.",
+      "notEnoughEvidence": "Du prøvede {{label}}; Theralink er stadig ved at lære, hvordan det passer.",
+      "momentWorthTrying": "At arbejde sig igennem \"{{label}}\" hjalp mindst én gang.",
+      "momentNotEnoughEvidence": "Du arbejdede dig igennem \"{{label}}\"; Theralink er stadig ved at lære, hvordan det passer."
+    },
+    "action": {
+      "markedHelpful": "Markeret som nyttig",
+      "notDifferent": "Føltes ikke anderledes",
+      "completed": "Gennemført"
+    },
+    "historyKind": {
+      "checkIn": "Tjek-ind",
+      "journal": "Dagbog",
+      "reflection": "Reflektion",
+      "eveningRitual": "Aftenritual",
+      "moment": "Moment"
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} tjek-ind logget for \"{{label}}\" i denne periode.",
+      "sentenceEasing": "{{count}} tjek-ind logget for \"{{label}}\" i denne periode. Humøret er lettet sammenlignet med før.",
+      "sentenceHarder": "{{count}} tjek-ind logget for \"{{label}}\" i denne periode. Det har føltes sværere end før.",
+      "sentenceFlat": "{{count}} tjek-ind logget for \"{{label}}\" i denne periode. Stort set som før."
+    },
+    "habit": {
+      "sentenceBanded": "Du har haft det bedre {{when}}, siden du begyndte at følge \"{{habit}}\".",
+      "sentenceOverall": "Dit humør har været bedre, siden du begyndte at følge \"{{habit}}\"."
+    },
+    "dayPart": {
+      "work": "arbejde",
+      "study": "studier",
+      "commute": "din transport",
+      "kids": "børnene",
+      "gym": "motion",
+      "sleep": "søvn",
+      "partner": "din partner",
+      "mentioned": "{{label}} kom op i {{count}} tjek-ind.",
+      "better": "I de {{count}} tjek-ind, der nævnte {{label}}, var dit humør højere end normalt.",
+      "harder": "I de {{count}} tjek-ind, der nævnte {{label}}, var dit humør lavere end normalt."
+    }
+  },
+  "notices": {
+    "themeWeighing": "Du har nævnt {{tag}} meget på det seneste.",
+    "weekHeavier": "Denne uge har føltes tungere end sidste uge.",
+    "nightShift": "Du har oftere tjekket ind sent om natten på det seneste.",
+    "calmerAfterJournaling": "Du har tendens til at føle dig roligere på dage, hvor du skriver.",
+    "consistencyUptick": "Du har tjekket meget mere konsekvent ind denne uge.",
+    "lighterLanguage": "Måden, du har beskrevet tingene på, har føltes lettere på det seneste.",
+    "themeFading": "Du har nævnt {{tag}} mindre, end du plejede.",
+    "memoryPerson": "{{subject}} er dukket op et par gange på det seneste.",
+    "memoryPlace": "{{subject}} er dukket op et par gange på det seneste.",
+    "memoryOther": "{{subject}} er dukket op et par gange på det seneste.",
+    "tagPhrases": {
+      "beHeard": "at blive hørt",
+      "beSeen": "at blive set",
+      "letGo": "at give slip",
+      "slowDown": "at sænke tempoet",
+      "reachOut": "at række ud"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "hyppige jordforbindelsessessioner denne uge",
+      "twoGroundingSessions": "to jordforbindelsessessioner denne uge",
+      "moodTrendingLower": "humøret er nedadgående",
+      "stressTrendingUp": "stressen er stigende",
+      "sleepLighter": "søvnen har været lettere",
+      "lastCheckInTender": "sidste tjek-ind var sårbart",
+      "stressHighLastCheckIn": "stressen var høj ved sidste tjek-ind",
+      "harderWindow": "dette er normalt et sværere tidspunkt for dig"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera har bemærket et mønster",
+      "elevatedBody": "{{reasons}}. En kort nulstilling nu har det med at gøre resten af dagen blidere.",
+      "watchTitle": "Et blidt tjek-ind",
+      "watchBodyWithReason": "Thera har bemærket {{reason}}. Intet pres. Bare her.",
+      "watchBodyDefault": "Thera er her, hvis du vil lande et øjeblik.",
+      "ctaBreathing": "To minutters vejrtrækning",
+      "ctaCalm": "Åbn et øjebliks ro",
+      "ctaWrite": "Skriv én linje",
+      "ctaCheckIn": "Hurtigt tjek-ind"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Dagens inspiration",
+    "quotes": {
+      "anxiety": [
+        "Angst er frihedens svimmelhed.",
+        "Du behøver ikke kontrollere dine tanker. Du skal bare holde op med at lade dem kontrollere dig.",
+        "Intet mindsker angst hurtigere end handling.",
+        "Bekymring er som en gyngestol: den giver dig noget at lave, men den bringer dig ingen steder hen.",
+        "Vores stærkeste våben mod stress er evnen til at vælge én tanke frem for en anden.",
+        "Du er ikke din angst. Du er bevidstheden, der lægger mærke til angsten.",
+        "Træk vejret. Det er bare en dårlig dag, ikke et dårligt liv.",
+        "Denne følelse går over. Frygten er ægte, men faren er det ikke."
+      ],
+      "low_mood": [
+        "Selv den mørkeste nat ender, og solen står op.",
+        "Stjerner kan ikke skinne uden mørke.",
+        "Den eneste vej ud er igennem.",
+        "Du må gerne være både et mesterværk og et igangværende arbejde.",
+        "Der er håb, selv når din hjerne siger, at der ikke er.",
+        "Nogle gange er det modigste, du kan gøre, bare at blive ved.",
+        "Heling er ikke lineær. Hvert lille skridt tæller.",
+        "Du har overlevet 100% af dine værste dage. Du klarer dig bedre, end du tror."
+      ],
+      "burnout": [
+        "Hvile er ikke lediggang... det er nogle gange nødvendigt for at blive ved.",
+        "Du kan ikke skænke fra en tom kop. Pas på dig selv først.",
+        "Næsten alt virker igen, hvis du tager stikket ud i et par minutter, også dig.",
+        "Det er okay at holde en pause. Du er ikke en maskine.",
+        "Egenomsorg er ikke egoisme. Du kan ikke give af et tomt kar.",
+        "Udbrændthed er naturens måde at fortælle dig, at du har kørt på autopilot.",
+        "Tiden til at slappe af er, når du ikke har tid til det.",
+        "Din værdi måles ikke på din produktivitet."
+      ],
+      "relationships": [
+        "Det største, du nogensinde vil lære, er blot at elske og blive elsket til gengæld.",
+        "Vi er mest levende, når vi er forelskede.",
+        "Kvaliteten af dit liv er kvaliteten af dine relationer.",
+        "Forbindelse er grunden til, at vi er her; den giver vores liv formål og mening.",
+        "Folk har ikke altid brug for råd. Nogle gange har de bare brug for en hånd at holde i.",
+        "Sunde grænser er ikke mure. De er låger.",
+        "De bedste relationer er dem, hvor du kan være dig selv.",
+        "Ikke alle storme kommer for at forstyrre dit liv, nogle kommer for at rydde din vej."
+      ],
+      "self_worth": [
+        "Du er nok, præcis som du er.",
+        "Det, der ligger bag os, og det, der ligger foran os, er småting sammenlignet med det, der ligger i os.",
+        "Du selv fortjener lige så meget som nogen anden i hele universet din kærlighed og hengivenhed.",
+        "At være dig selv i en verden, der konstant forsøger at gøre dig til noget andet, er den største bedrift.",
+        "Du er ikke en dråbe i havet. Du er hele havet i en dråbe.",
+        "At tage ejerskab over vores historie og elske os selv gennem den proces er det modigste, vi nogensinde vil gøre.",
+        "Din værdi bliver ikke mindre, fordi nogen ikke kan se den.",
+        "Du behøver ikke være perfekt for at være værdig til kærlighed og tilhørsforhold."
+      ],
+      "clarity": [
+        "Sindet er alt. Det, du tænker, bliver du.",
+        "Klarhed kommer af handling, ikke af tanker.",
+        "Midt i vanskeligheder ligger muligheder.",
+        "Jo klarere du er, desto hurtigere når du frem.",
+        "Nogle gange må du give slip for at se klart.",
+        "Forståelse er det første skridt mod accept.",
+        "Når du ikke kan kontrollere, hvad der sker, så kontrollér, hvordan du reagerer.",
+        "De svar, du søger, kommer aldrig, når sindet er travlt."
+      ],
+      "general": [
+        "Hver dag er en ny begyndelse. Tag en dyb indånding, og start igen.",
+        "Vær blid ved dig selv. Du gør dit bedste.",
+        "Fremskridt, ikke perfektion.",
+        "Små skridt hver dag fører til store forandringer.",
+        "Du er modigere, end du tror, stærkere, end du ser ud, og klogere, end du tænker.",
+        "En rejse på tusind mil begynder med et enkelt skridt.",
+        "Det betyder ikke noget, hvor langsomt du går, så længe du ikke stopper.",
+        "Dine nuværende omstændigheder bestemmer ikke, hvor du kan nå hen; de bestemmer kun, hvor du starter."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "det, du bærer på",
+    "back": "Tilbage",
+    "loading": "Indlæser…",
+    "continue": "Fortsæt",
+    "toasts": {
+      "buildFailedTitle": "Kunne ikke bygge din vej",
+      "buildFailedDescription": "Vi viser dig en generel en.",
+      "gladShiftedTitle": "Godt, at noget har flyttet sig.",
+      "gladShiftedDescription": "Din vej er her, når du har brug for den.",
+      "savedTitle": "Gemt på dit dashboard",
+      "savedDescription": "Din vej venter på dig, når du kommer tilbage."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Tak, fordi du satte ord på det.",
+      "insight": "At sætte ord på det, du bærer på, er det første, der gør det lettere.",
+      "resetTitle": "5-4-3-2-1 jordforbindelse",
+      "resetWhy": "En kort nulstilling, der starter i kroppen.",
+      "journalPrompt": "Hvad føles mest larmende lige nu, og hvad vil det have, at du skal vide?",
+      "gentleNextStep": "Kom tilbage i morgen med én sætning om, hvordan det har flyttet sig."
+    },
+    "emptyState": {
+      "message": "Intet valgt endnu. Fortæl først Theralink, hvad du bærer på.",
+      "openFocusAreas": "Åbn fokusområder"
+    },
+    "theraSeedMessage": "Jeg har lige nævnt \"{{label}}\" som det, der fylder mest. Jeg vil gerne tale det igennem.",
+    "acknowledge": {
+      "messages": [
+        "Tak, fordi du satte ord på det.",
+        "Det krævede noget at sætte ord på.",
+        "At sætte ord på det er det første skridt."
+      ],
+      "oneMoment": "Et øjeblik…"
+    },
+    "stepLoudest": {
+      "heading": "Hvilken af dem fylder mest lige nu?",
+      "subheading": "Vælg den, der er mest levende i din krop i dag.",
+      "skip": "Spring dette trin over"
+    },
+    "stepIntensityNeed": {
+      "heading": "Hvor tungt føles det?",
+      "subheading": "Der er intet forkert svar. Det former, hvad der kommer bagefter.",
+      "justNoticing": "Lægger bare mærke til det",
+      "cantCarryIt": "Jeg kan ikke bære det",
+      "whatWouldHelp": "Hvad ville hjælpe mest lige nu?",
+      "buildMyPath": "Byg min vej",
+      "needs": {
+        "calmBody": {
+          "label": "Berolig min krop",
+          "sub": "Skru først ned for lyden."
+        },
+        "makeSense": {
+          "label": "Forstå det",
+          "sub": "Hjælp mig med at forstå, hvad der sker."
+        },
+        "beHeard": {
+          "label": "Bare blive hørt",
+          "sub": "Jeg har brug for at få det ud af hovedet."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Bygger noget specielt til det, du satte ord på…",
+      "resetEyebrow": "2-minutters nulstilling",
+      "journalEyebrow": "Dagbogsspørgsmål",
+      "circleEyebrow": "Et rum til dette",
+      "circleTitle": "En circle af ligesindede mødes om dette",
+      "circleBody": "Rigtige mennesker, der sidder med lignende ting. Du behøver ikke sige noget.",
+      "findACircle": "Find en circle",
+      "theraEyebrow": "Tal det igennem",
+      "theraTitle": "Tal det igennem med Thera",
+      "theraBody": "Tag det med ind i en samtale. Udfyldt på forhånd med det, du satte ord på.",
+      "openThera": "Åbn Thera",
+      "start": "Start",
+      "write": "Skriv",
+      "unsafeNotice": "Hvis det ikke er trygt lige nu, så tryk her for krisestøtte.",
+      "heading": "Din vej for de næste par minutter",
+      "youChose": "Du valgte \"{{label}}\". Vi tager ét skridt ad gangen. Hold pause, når du har brug for det.",
+      "insight": "Indsigt",
+      "attemptCount": "Forsøg {{count}}/3",
+      "triedSoFar": "Du har prøvet {{count}} ting indtil videre.",
+      "triedSoFar_plural": "Du har prøvet {{count}} ting indtil videre.",
+      "saveForLater": "Gem min vej til senere"
+    },
+    "escalation": {
+      "heavy": "Vi har prøvet et par ting, og det er stadig tungt. Det fortjener mere, end jeg kan rumme.",
+      "reachOut": "Ræk venligst ud til nogen, der kan være hos dig på en måde, jeg ikke kan.",
+      "talkToTherapist": "Tal med din terapeut",
+      "findSupport": "Find støtte",
+      "getCrisisHelp": "Få krisehjælp nu"
+    },
+    "feelCheck": {
+      "heading": "Hvordan har du det nu?",
+      "subheading": "Der er intet rigtigt svar. Vi fortsætter, hvis du har brug for det.",
+      "better": "Bedre",
+      "same": "Det samme",
+      "worse": "Værre"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Data synkroniseret",
+    "dataSyncedDescription": "{{count}} tjek-ind blev synkroniseret.",
+    "dataSyncedDescription_plural": "{{count}} tjek-ind blev synkroniseret."
+  },
+  "sprintDayContent": {
+    "dayLabel": "Dag {{day}}",
+    "intensityLow": "Lav",
+    "intensityMedium": "Middel",
+    "intensityHigh": "Høj",
+    "day1": {
+      "instructions": "Skriv op til 3 ting, der virkelig stresser dig lige nu. Markér hver med dens intensitet.",
+      "placeholder": "Hvad stresser dig?",
+      "add": "Tilføj"
+    },
+    "day2": {
+      "instructions": "Øv 4-7-8-vejrtrækning: Indånd i 4 sekunder, hold vejret i 7, udånd i 8. Gennemfør 4 runder.",
+      "startBreathing": "Start vejrtrækning",
+      "continue": "Fortsæt",
+      "completedCycles": "✓ Flot klaret, du gennemførte alle 4 runder!"
+    },
+    "day3": {
+      "instructions": "Hvilken negativ tanke bliver ved med at komme tilbage? Skriv den automatiske tanke, der kører på repeat.",
+      "placeholder": "f.eks. 'Jeg er ikke god nok' eller 'Intet lykkes nogensinde'",
+      "followUp": "Du arbejder videre med denne tanke i morgen."
+    },
+    "day4": {
+      "instructions": "Tag den negative tanke, du identificerede i går, og byg et afbalanceret alternativ.",
+      "originalThoughtLabel": "Oprindelig tanke",
+      "originalThoughtPlaceholder": "Den automatiske negative tanke...",
+      "balancedAlternativeLabel": "Afbalanceret alternativ",
+      "balancedAlternativePlaceholder": "En mere realistisk, afbalanceret måde at se det på..."
+    },
+    "day5": {
+      "instructions": "Identificér dine personlige triggere. Hvilke situationer, personer eller begivenheder aktiverer din stressreaktion?",
+      "placeholder": "Tilføj en trigger...",
+      "add": "Tilføj"
+    },
+    "day6": {
+      "instructions": "Skriv ned, hvad din indre kritiker siger, og omskriv det derefter med medfølelse.",
+      "innerCriticLabel": "Den indre kritiker siger...",
+      "innerCriticPlaceholder": "f.eks. 'Du ødelægger altid alting'",
+      "compassionateRewriteLabel": "Medfølende omskrivning",
+      "compassionateRewritePlaceholder": "f.eks. 'Du gør dit bedste i en svær situation'"
+    },
+    "day7": {
+      "instructions": "Du er kommet igennem ugen! Lad os reflektere over, hvad der har ændret sig.",
+      "questions": [
+        "Hvad overraskede dig denne uge?",
+        "Hvilken øvelse hjalp mest?",
+        "Hvad vil du blive ved med at gøre?"
+      ]
+    },
+    "finalReflectionLabel": "Afsluttende reflektion",
+    "optionalThoughtsLabel": "Nogen tanker? (valgfrit)",
+    "reflectionPlaceholder": "Skriv alt, hvad du gerne vil huske...",
+    "saving": "Gemmer...",
+    "completeSprint": "Fuldfør sprint 🎉",
+    "completeDay": "Fuldfør dag",
+    "thoughtPrefix": "Tanke: {{thought}}",
+    "reframedPrefix": "Oprindelig: {{original}} → Omformuleret: {{reframed}}",
+    "triggersPrefix": "Triggere: {{triggers}}",
+    "criticCompassionPrefix": "Kritiker: {{critic}} → Medfølelse: {{compassion}}"
+  },
+  "focusContext": {
+    "title": "Hurtigt spørgsmål",
+    "subtitle": "Det hjælper mig med at give dig trin, der faktisk passer. Helt valgfrit.",
+    "placeholder": "Skriv så meget eller så lidt, du har lyst til...",
+    "skip": "Spring over",
+    "next": "Næste",
+    "done": "Færdig",
+    "progress": "Spørgsmål {{current}} af {{total}}",
+    "prompts": {
+      "relationships": "Hvad sker der med {{label}}? En sætning eller to hjælper mig med at pege dig mod de rigtige trin.",
+      "loss_and_change": "Vil du fortælle lidt om {{label}}? Selv få ord hjælper mig med at tilpasse dette.",
+      "identity_and_meaning": "Hvad dukker op omkring {{label}} for dig lige nu?",
+      "work_and_money": "Hvad sker der med {{label}}? Jo mere specifik du er, desto mere nyttige bliver dine trin.",
+      "trauma_and_past": "Vil du dele noget om {{label}}? Kun det, der føles okay. Det hjælper mig med at svare på en måde, der faktisk passer.",
+      "parenthood": "Hvad sker der med {{label}}?",
+      "big_life_moments": "Fortæl mig lidt om {{label}}. Hvordan ser det ud for dig?",
+      "hidden_struggles": "Hvis du har det okay med det, er der så noget om dette, du gerne vil have, at jeg ved? Du behøver ikke dele detaljer. Selv en generel fornemmelse hjælper."
+    }
+  },
+  "billingReceiptsCard": {
+    "heading": "Fakturering og kvitteringer",
+    "empty": "Ingen opkrævninger fra din terapeut endnu.",
+    "fetchError": "Kunne ikke indlæse dine kvitteringer. Prøv venligst igen.",
+    "download": "Download kvittering",
+    "statusUnpaid": "Ubetalt",
+    "statusPaid": "Betalt",
+    "statusWaived": "Frafaldet",
+    "pdf": {
+      "title": "Sessionskvittering",
+      "generatedOn": "Oprettet den {{date}}",
+      "therapist": "Terapeut",
+      "client": "Klient",
+      "sessionDate": "Sessionsdato",
+      "cptCode": "CPT-kode",
+      "diagnosisCode": "Diagnosekode",
+      "amount": "Beløb",
+      "paymentStatus": "Betalingsstatus",
+      "disclaimer": "Denne kvittering udleveres til din egen ansøgning om refusion fra dit forsikringsselskab. Theralink indsender ikke krav og garanterer ikke refusion."
+    }
+  },
+  "wellbeingBand": {
+    "struggling": "Har det svært",
+    "gettingBy": "Klarer mig",
+    "doingWell": "Har det godt",
+    "legend100": "På denne skala fra 0–100: 0–39 har det svært · 40–69 klarer sig · 70–100 har det godt.",
+    "legend10": "På denne skala fra 0–10: under 4 har det svært · 4–6 klarer sig · 7 og derover har det godt."
+  },
+  "intakeForm": {
+    "title": "Indledende skema",
+    "description": "Del dine aktuelle bekymringer, din baggrund og dine mål med din terapeut.",
+    "intro": "Det hjælper {{name}} med at forstå, hvad du bringer med ind i terapien før din første session.",
+    "yourTherapist": "din terapeut",
+    "notFound": "Vi kunne ikke finde den forbindelse.",
+    "back": "Tilbage til Min terapeut",
+    "presentingConcerns": {
+      "label": "Hvad får dig til at søge terapi?",
+      "hint": "De bekymringer, symptomer eller situationer, du gerne vil have hjælp til.",
+      "placeholder": "f.eks. angst, der har bygget sig op over et par måneder, søvnproblemer..."
+    },
+    "relevantHistory": {
+      "label": "Relevant baggrund",
+      "hint": "Tidligere terapi, diagnoser, store livsbegivenheder. Hvad end der føles relevant.",
+      "placeholder": "f.eks. gik til terapeut i 2022 på grund af sorg, ingen tidligere diagnoser..."
+    },
+    "medications": {
+      "label": "Nuværende medicin",
+      "hint": "Eventuel medicin, du tager i øjeblikket, hvis det er relevant.",
+      "placeholder": "f.eks. ingen, eller angiv medicin og doser"
+    },
+    "safety": {
+      "label": "Sikkerhedshensyn",
+      "hint": "Alt, hvad din terapeut bør vide for at holde dig i sikkerhed. Lad feltet stå tomt, hvis der ikke er noget.",
+      "placeholder": "f.eks. intet lige nu"
+    },
+    "goals": {
+      "label": "Dine mål med terapien",
+      "hint": "Hvordan ville fremskridt se ud for dig?",
+      "placeholder": "f.eks. føle mig mindre overvældet i hverdagen, forstå mine mønstre bedre..."
+    },
+    "consentLabel": "Jeg giver samtykke til at modtage terapi fra {{name}} gennem Theralink og forstår, at disse oplysninger vil blive delt med dem.",
+    "consentRequired": "Bekræft venligst dit samtykke, før du indsender.",
+    "submit": "Indsend indledende skema",
+    "saving": "Indsender…",
+    "submittedTitle": "Indledende skema indsendt",
+    "submittedDesc": "Din terapeut kan nu se dette før jeres næste session.",
+    "saveError": "Kunne ikke gemme dit indledende skema. Prøv venligst igen."
+  },
+  "intakeFormCard": {
+    "title": "Hjælp din terapeut med at lære dig at kende",
+    "description": "Udfyld et kort indledende skema med dine aktuelle bekymringer, din baggrund og dine mål til {{name}}.",
+    "start": "Start indledende skema",
+    "submittedOn": "Indledende skema indsendt {{date}}",
+    "edit": "Redigér"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Noget nyt at prøve",
+    "dismiss": "Afvis",
+    "features": {
+      "library": {
+        "title": "Udforsk biblioteket",
+        "description": "Guidede lektioner om humør, søvn, selvværd og meget mere. Vælg et forløb, der passer til det, du arbejder med.",
+        "cta": "Gennemse biblioteket"
+      },
+      "circles": {
+        "title": "Deltag i en circle",
+        "description": "Sessioner i små grupper med mennesker, der navigerer i lignende ting, ledet af en moderator.",
+        "cta": "Se åbne circles"
+      },
+      "toolkit": {
+        "title": "Prøv værktøjskassen",
+        "description": "Korte, praktiske øvelser til angst, overtænkning og svære øjeblikke. Vælg en, og prøv den nu.",
+        "cta": "Åbn værktøjskassen"
+      },
+      "thera": {
+        "title": "Tal med Thera",
+        "description": "Theralinks AI-ledsager er der, når som helst du vil tænke noget igennem.",
+        "cta": "Start en samtale"
+      },
+      "wellbeing_goal": {
+        "title": "Sæt et fokusmål",
+        "description": "Vælg ét område at arbejde med, og følg reel bevægelse i forhold til dit eget udgangspunkt.",
+        "cta": "Sæt et fokusmål"
+      },
+      "assessments": {
+        "title": "Tag en hurtig vurdering",
+        "description": "PHQ-9, GAD-7 og andre giver dig et klarere udgangspunkt at følge forandring i forhold til over tid.",
+        "cta": "Tag en vurdering"
+      },
+      "journal": {
+        "title": "Skriv en reflektion",
+        "description": "Et længere dagbogsnotat med to spørgsmål. Anderledes end et hurtigt tjek-ind, til når noget har brug for mere plads.",
+        "cta": "Skriv en reflektion"
+      }
+    }
+  },
+  "launch": {
+    "paused": "På pause",
+    "pausedBody": "Du holder en pause. Dagene tælles ikke, og intet er afsluttet.",
+    "resume": "Genoptag fokus",
+    "writing": "Skrivning",
+    "exercises": "Øvelser",
+    "skills": "Færdigheder",
+    "tracks": "Guidede forløb",
+    "pickUp": "Fortsæt, hvor du slap",
+    "resumeBtn": "Genoptag"
+  }
+}

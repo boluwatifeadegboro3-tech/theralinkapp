@@ -1,0 +1,1117 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Sera ya Faragha",
+    "pageDescription": "Jifunze jinsi Theralink inavyokusanya, kutumia, na kulinda data yako ya kibinafsi kulingana na UK GDPR na Sheria ya Ulinzi wa Data ya 2018.",
+    "backToHome": "Rudi Nyumbani",
+    "title": "Sera ya Faragha",
+    "effectiveDate": "Tarehe ya Kutekelezwa: {{date}}",
+    "lastUpdated": "Ilisasishwa Mwisho: {{date}}",
+    "introWelcome": "Karibu Theralink (\"sisi\", \"yetu\", \"wetu\").",
+    "introNotMedical": "Theralink ni jukwaa la kujidhibiti na msaada wa kihisia. <1>Si huduma ya kitiba au ya matibabu.</1>",
+    "introExplains": "Sera hii ya Faragha inaelezea jinsi tunavyokusanya, kutumia, kuhifadhi, na kulinda data yako ya kibinafsi kulingana na <1>UK GDPR</1> na <3>Sheria ya Ulinzi wa Data ya 2018</3>.",
+    "section1Title": "1. Sisi Ni Nani",
+    "section1Intro": "Theralink inaendeshwa na:",
+    "section1Email": "Barua pepe: <1>info@theralinkapp.me</1>",
+    "section1Location": "Eneo: Uingereza",
+    "section1Controller": "Sisi ni <1>mdhibiti wa data</1> kwa data yako ya kibinafsi.",
+    "section2Title": "2. Data Tunayoikusanya",
+    "section2Intro": "Tunaweza kukusanya na kuchakata data ifuatayo:",
+    "section2AccountTitle": "A. Taarifa za Akaunti",
+    "section2AccountName": "Jina (ikiwa limetolewa)",
+    "section2AccountEmail": "Anwani ya barua pepe",
+    "section2AccountPassword": "Nenosiri (lililosimbwa)",
+    "section2ContentTitle": "B. Maudhui Yaliyotengenezwa na Mtumiaji",
+    "section2ContentReflections": "Tafakari",
+    "section2ContentRatings": "Alama za kihisia",
+    "section2ContentJournals": "Jarida",
+    "section2ContentCheckIns": "Majibu ya kujisajili",
+    "section2UsageTitle": "C. Data ya Matumizi",
+    "section2UsageTimestamps": "Muda wa vipindi",
+    "section2UsageFeature": "Matumizi ya kipengele",
+    "section2UsageDevice": "Aina ya kifaa/kivinjari",
+    "section2UsageIp": "Anwani ya IP (kwa usalama)",
+    "section2CommunicationTitle": "D. Data ya Mawasiliano",
+    "section2CommunicationSupport": "Ujumbe uliotumwa kwa msaada",
+    "section3Title": "3. Jinsi Tunavyotumia Data Yako",
+    "section3Intro": "Tunatumia data yako ili:",
+    "section3Provide": "Kutoa na kudumisha jukwaa la Theralink",
+    "section3Enable": "Kuwezesha zana za udhibiti wa hisia",
+    "section3Improve": "Kuboresha uzoefu wa mtumiaji",
+    "section3Monitor": "Kufuatilia utendaji na usalama",
+    "section3Respond": "Kujibu maombi ya msaada",
+    "section3Prevent": "Kuzuia matumizi mabaya au unyanyasaji wa jukwaa",
+    "section3NoSell": "Hatuuzi data yako.",
+    "section4Title": "4. Msingi wa Kisheria wa Uchakataji (UK GDPR)",
+    "section4Intro": "Tunachakata data yako chini ya:",
+    "section4Consent": "<1>Idhini</1>, Unapofungua akaunti na kutumia jukwaa",
+    "section4LegitimateInterest": "<1>Maslahi Halali</1>, Kuboresha utendaji na kuhakikisha usalama",
+    "section4LegalObligation": "<1>Wajibu wa Kisheria</1>, Pale inapohitajika kisheria",
+    "section4Withdraw": "Unaweza kujitoa kwenye idhini wakati wowote kwa kufuta akaunti yako.",
+    "section5Title": "5. Uhifadhi wa Data na Usalama",
+    "section5Intro": "Tunachukua hatua za busara za kiufundi na za kitaasisi kulinda data yako.",
+    "section5Encrypted": "Data zote zinawasilishwa kwa kutumia muunganisho uliosimbwa (HTTPS).",
+    "section5Stored": "Data inahifadhiwa kwenye mazingira ya miundombinu salama, iliyosimamiwa.",
+    "section5Restricted": "Ufikiaji wa mifumo ya utawala umezuiliwa.",
+    "section5Safeguards": "Tunatekeleza ulinzi dhidi ya ufikiaji usioidhinishwa.",
+    "section5NoSystem": "Ingawa tunatekeleza hatua kali za usalama, hakuna mfumo ulio salama kwa 100%.",
+    "section6Title": "6. Uhifadhi wa Data",
+    "section6Intro": "Tunahifadhi data yako:",
+    "section6Active": "Kwa muda akaunti yako inabaki hai",
+    "section6Deletion": "Hadi uombe kufutwa",
+    "section6Legal": "Au kama inahitajika na wajibu wa kisheria",
+    "section6Inactive": "Akaunti zisizotumika zinaweza kufutwa baada ya kipindi cha kutokuwa hai.",
+    "section7Title": "7. Haki Zako (UK GDPR)",
+    "section7Intro": "Una haki ya:",
+    "section7Access": "Kufikia data yako ya kibinafsi",
+    "section7Correct": "Kurekebisha data isiyo sahihi",
+    "section7Deletion": "Kuomba kufutwa (Haki ya Kufutwa)",
+    "section7Restrict": "Kuzuia uchakataji",
+    "section7Portability": "Kuomba uhamishaji wa data",
+    "section7Object": "Kupinga uchakataji",
+    "section7ExerciseContact": "Kutekeleza haki zako, wasiliana na:",
+    "section7RespondWithin": "Tutajibu ndani ya mwezi mmoja.",
+    "section8Title": "8. Kushiriki Data",
+    "section8NoSellRent": "Hatuuzi au kukodisha data yako.",
+    "section8Intro": "Tunaweza kushiriki data tu na:",
+    "section8Hosting": "Watoa huduma wa upangishaji wa miundombinu",
+    "section8Analytics": "Watoa huduma wa uchambuzi (ikihusika)",
+    "section8Ai": "Mtoa huduma wa uchakataji wa AI (kwa sasa Lovable AI Gateway), unaotumika kutengeneza maswali ya kujisajili, tafakari, na majibu ya mazungumzo ya Thera - maudhui yako ya kujisajili na mazungumzo yanatumwa kwa mtoa huduma huyu kutengeneza majibu hayo, chini ya mkataba wa uchakataji wa data, na hayatumiki kufundisha miundo yake",
+    "section8Legal": "Mamlaka za kisheria ikiwa inahitajika na sheria",
+    "section8ThirdParties": "Wahusika wote wa tatu wanahitajika kudumisha viwango vya usalama wa data.",
+    "section9Title": "9. Uhamishaji wa Kimataifa",
+    "section9Body": "Ikiwa data imehifadhiwa nje ya Uingereza, tunahakikisha ulinzi unaofaa upo, kama Vifungu vya Kawaida vya Mkataba.",
+    "section10Title": "10. Faragha ya Watoto",
+    "section10Body": "Theralink haikusudiwa kwa watumiaji walio chini ya miaka 18. Hatukusanyi data kutoka kwa watoto kwa makusudi.",
+    "section11Title": "11. Tahadhari ya Kitiba",
+    "section11NotMedical": "Theralink <1>si huduma ya kitiba</1> na haitoi tiba, utambuzi, au matibabu.",
+    "section11Crisis": "Ikiwa unakabiliwa na dharura ya afya ya akili, wasiliana na huduma za dharura au mtaalamu aliye na leseni.",
+    "section12Title": "12. Mabadiliko ya Sera Hii",
+    "section12Body": "Tunaweza kusasisha Sera hii ya Faragha mara kwa mara. Mabadiliko yatawekwa kwenye ukurasa huu na tarehe iliyosasishwa ya kutekelezwa.",
+    "section13Title": "13. Mawasiliano",
+    "section13Intro": "Ikiwa una maswali kuhusu sera hii au data yako:",
+    "section13Email": "Barua pepe: <1>info@theralinkapp.me</1>",
+    "section13Location": "Eneo: Uingereza"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Vigezo vya Huduma",
+    "pageTitle": "Vigezo vya Huduma",
+    "effectiveBadge": "Inatekelezwa mara moja",
+    "lastUpdatedLine": "Ilisasishwa mwisho: <1>26 Machi 2026</1> · Vigezo hivi vinasimamia matumizi yako ya Theralink inayoendeshwa na Theralink Ltd.",
+    "disclaimerBanner": "Theralink ni zana ya msaada, <1>SI</1> huduma ya dharura au matibabu ya kliniki. Ikiwa uko katika hatari ya haraka, piga huduma za dharura sasa.",
+    "contentsLabel": "Yaliyomo",
+    "introParagraph": "Vigezo hivi vya Huduma (\"Vigezo\") vinasimamia matumizi yako ya jukwaa la Theralink. Kwa kufungua akaunti au kutumia huduma zetu, unakubali kufungwa na Vigezo hivi. Tafadhali visome kwa makini.",
+    "contactHeading": "Una maswali kuhusu Vigezo hivi?",
+    "contactSubheading": "Timu zetu za kisheria na faragha zinafurahi kusaidia.",
+    "contactLegalLabel": "Maswali ya kisheria:",
+    "contactDataLabel": "Maombi ya data:",
+    "contactGeneralLabel": "Kwa Jumla:",
+    "footerPrivacyPolicy": "Sera ya Faragha",
+    "footerCrisisResources": "Rasilimali za Dharura",
+    "footerBackToApp": "Rudi kwa Programu",
+    "section1": {
+      "title": "1. Wigo wa Jukwaa",
+      "intro": "Theralink ni zana ya kidijitali ya msaada wa ustawi iliyobuniwa kuwasaidia watu binafsi na udhibiti wa hisia, tafakari, na mazoezi ya kujisaidia yaliyoelekezwa kati ya vipindi vya tiba. Theralink SI huduma ya tiba, matibabu ya kliniki, huduma ya kitiba, au jukwaa la kuingilia kati dharura.",
+      "para1": "Kwa kutumia Theralink unakubali kwamba:",
+      "bullet1": "Jukwaa hili linasaidia lakini halibadilishi tiba ya kitaalamu, ushauri, au utunzaji wa kisaikolojia.",
+      "bullet2": "Theralink imekusudiwa kwa watu wenye changamoto za hisia au kisaikolojia za wastani hadi kidogo.",
+      "bullet3": "Ikiwa unapitia matatizo makubwa au magumu ya afya ya akili, unapaswa kutafuta msaada wa kitaalamu uliohitimu."
+    },
+    "section2": {
+      "title": "2. Uwajibikaji wa Kliniki na Tahadhari ya Dharura",
+      "intro": "Theralink haishikilii uwajibikaji wa kliniki kwa mtumiaji yeyote. Jukwaa hili halitoi utambuzi, maagizo ya dawa, au tathmini za kliniki.",
+      "sub1Heading": "Katika dharura ya afya ya akili au hali ya dharura:",
+      "sub1Bullet1": "Piga simu huduma za dharura (mfano, 999 Uingereza, 911 Marekani).",
+      "sub1Bullet2": "Wasiliana na simu ya dharura kama Samaritans (116 123, Uingereza) au sawa nayo kwa eneo lako.",
+      "sub1Bullet3": "Tembelea idara ya dharura (A&E) ya karibu nawe.",
+      "sub2Heading": "Vikomo muhimu:",
+      "sub2Bullet1": "Ikiwa unaeleza mawazo ya kujidhuru, kujidhuru, au hatari ya karibu kwako au kwa wengine, Theralink itakuelekeza kwenye rasilimali za dharura. Hii ni kipengele cha usalama, si kuingilia kati kwa kliniki.",
+      "sub2Bullet2": "Theralink haiwezi kuwasiliana na huduma za dharura kwa niaba yako.",
+      "sub2Bullet3": "Watibabu kwenye jukwaa hili ni wataalamu wa kujitegemea. Theralink haiwaajiri watibabu na hakubali dhima yoyote kwa ushauri, tabia, au maamuzi ya kitaalamu ya mtaalamu yeyote anayetumia jukwaa."
+    },
+    "section3": {
+      "title": "3. Ulinzi wa Data na Usiri",
+      "intro": "Faragha na usiri wako unachukuliwa kwa umakini. Data ya afya ya akili inaainishwa kama Data ya Aina Maalum chini ya UK GDPR.",
+      "sub1Heading": "Jinsi tunavyolinda data yako:",
+      "sub1Bullet1": "Data zote zimesimbwa zikiwa zimehifadhiwa (AES-256) na wakati wa usafirishaji (TLS 1.3).",
+      "sub1Bullet2": "Usalama Mkali wa Kiwango cha Safu (RLS) unahakikisha wewe na mtaalamu wako aliyeunganika pekee mnaweza kufikia data yako.",
+      "sub1Bullet3": "Hatuuzi, kukodisha, au kushiriki data yako ya kibinafsi na wahusika wa tatu kwa uuzaji.",
+      "sub1Bullet4": "Kumbukumbu za ukaguzi zinarekodi ufikiaji wote wa data nyeti kwa uwajibikaji.",
+      "sub2Heading": "Uhifadhi wa data:",
+      "sub2Bullet1": "Unaweza kuomba kufutwa kwa akaunti yako na data wakati wowote kupitia Mipangilio ya Wasifu.",
+      "sub2Bullet2": "Data fulani za uchambuzi zisizo na utambulisho zinaweza kudumishwa kwa uboreshaji wa jukwaa.",
+      "sub2Bullet3": "Kwa maelezo kamili, tazama Sera yetu ya Faragha katika theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Majukumu ya Mtumiaji",
+      "intro": "Kwa kutumia Theralink unakubali:",
+      "bullet1": "Kutumia jukwaa kwa msaada wa afya ya akili binafsi pekee na si kwa madhumuni yoyote yasiyo ya kisheria.",
+      "bullet2": "Kutoa taarifa sahihi wakati wa uanzishaji na kuweka akaunti.",
+      "bullet3": "Kutoshiriki sifa zako za kuingia na wengine.",
+      "bullet4": "Kutojaribu kufikia data ya watumiaji wengine.",
+      "bullet5": "Kutafuta msaada wa kitaalamu wa dharura ikiwa usalama wako uko hatarini.",
+      "bullet6": "Kuwatendea wanachama wengine wa jamii kwa heshima kwenye Vikundi vya Wenzako.",
+      "bullet7": "Kutotumia jukwaa kunyanyasa, kutishia, au kudhuru wengine.",
+      "para1": "Ukiukaji wa vigezo hivi unaweza kusababisha kusimamishwa au kukomeshwa kwa akaunti."
+    },
+    "section5": {
+      "title": "5. Unyeti wa Data ya Afya ya Akili",
+      "intro": "Unaelewa na kukubali kwamba:",
+      "bullet1": "Taarifa unazoshiriki kwenye Theralink (kujisajili, maandishi ya jarida, mazungumzo, tathmini) ni data nyeti za afya ya akili.",
+      "bullet2": "Data hii inachakatwa kutoa vipengele vya msaada vya kibinafsi.",
+      "bullet3": "Mtaalamu wako aliyeunganika (ikiwa yupo) anaweza kufikia data unayoshiriki naye kama sehemu ya uhusiano wako wa matibabu.",
+      "bullet4": "Ufahamu uliotengenezwa na AI si tathmini za kliniki na hazipaswi kutegemewa kama hizo.",
+      "bullet5": "Theralink inatumia miundo ya AI inayolinda faragha. Mazungumzo yako na Thera (msaidizi wa AI) yanatumika kutoa majibu ya ndani ya kipindi pekee."
+    },
+    "section6": {
+      "title": "6. Ukomo wa Dhima",
+      "intro": "Kwa kiwango cha juu zaidi kinachoruhusiwa na sheria:",
+      "bullet1": "Theralink inatoa jukwaa \"kama lilivyo\" bila dhamana ya aina yoyote.",
+      "bullet2": "Theralink haina dhima kwa dhiki yoyote ya kihisia, madhara, au matokeo mabaya yanayotokana na matumizi ya jukwaa.",
+      "bullet3": "Theralink haiwajibiki kwa tabia au ushauri wa watibabu wa kujitegemea kwenye jukwaa.",
+      "bullet4": "Dhima ya jumla ya Theralink kwako kwa madai yoyote haitazidi kiasi ulicholipia huduma katika miezi 12 iliyopita.",
+      "para1": "Vikomo hivi havitumiki pale vinapokatazwa na sheria inayotumika (mfano, katika kesi za uzembe mkubwa au udanganyifu)."
+    },
+    "section7": {
+      "title": "7. Sheria Inayotumika",
+      "intro": "Vigezo hivi vinasimamiwa na sheria za England na Wales. Migogoro yoyote inayotokana na au kuhusiana na Vigezo hivi itakuwa chini ya mamlaka ya pekee ya mahakama za England na Wales.",
+      "bullet1": "Ikiwa kipengele chochote cha Vigezo hivi kitapatikana hakitekelezeki, vipengele vilivyobaki vitaendelea kutumika kikamilifu.",
+      "bullet2": "Kushindwa kwetu kutekeleza haki au kipengele chochote cha Vigezo hivi hakutaonwa kama kuacha haki hizo.",
+      "bullet3": "Vigezo hivi vinaunda mkataba kamili kati yako na Theralink kuhusiana na matumizi yako ya jukwaa."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Tathmini ya Athari ya Ulinzi wa Data",
+    "pageDescription": "DPIA ya Theralink. orodha ya data, msingi wa kisheria, hatari, na njia za kupunguza kwa uchakataji wa data ya msaada wa afya ya akili chini ya UK GDPR.",
+    "backToTrust": "Rudi kwa Uaminifu na Usalama",
+    "title": "Tathmini ya Athari ya Ulinzi wa Data",
+    "lastReviewed": "Ilikaguliwa mwisho: {{date}}",
+    "intro": "Kwa sababu Theralink inachakata taarifa zinazohusiana na msaada wa afya ya akili, tunadumisha Tathmini ya Athari ya Ulinzi wa Data kulingana na mwongozo wa Kifungu 35 cha UK GDPR kutoka ICO. Ukurasa huu ni muhtasari wa umma; hati kamili ya ndani inakaguliwa angalau kila mwaka.",
+    "section1": {
+      "title": "1. Wigo wa uchakataji",
+      "body": "Theralink ni jukwaa la msaada wa kudhibiti nafsi na kati ya vipindi lililopangwa linalotumika na wateja pamoja na, na kwa idhini ya, mtaalamu wao. Si huduma ya kitiba. Uwajibikaji wa kliniki unabaki kwa mtaalamu aliye na leseni."
+    },
+    "section2": {
+      "title": "2. Orodha ya data",
+      "headerCategory": "Aina ya data",
+      "headerPurpose": "Lengo",
+      "headerRetention": "Uhifadhi",
+      "row1Category": "Akaunti (barua pepe, jina la utani)",
+      "row1Purpose": "Uthibitisho",
+      "row1Retention": "Hadi kufutwa kwa akaunti",
+      "row2Category": "Kujisajili kwa hisia / msongo",
+      "row2Purpose": "Ufuatiliaji wa kudhibiti nafsi",
+      "row2Retention": "Hadi kufutwa kwa akaunti",
+      "row3Category": "Tafakari, jarida",
+      "row3Purpose": "Maudhui yanayomilikiwa na mtumiaji",
+      "row3Retention": "Hadi kufutwa kwa akaunti",
+      "row4Category": "Ujumbe wa mtaalamu, mteja",
+      "row4Purpose": "Mawasiliano kati ya vipindi",
+      "row4Retention": "Hadi upande mmoja autoe",
+      "row5Category": "Tathmini za kliniki (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Ufuatiliaji wa matokeo kwa idhini",
+      "row5Retention": "Hadi kufutwa kwa akaunti",
+      "row6Category": "Kumbukumbu za ukaguzi wa ufikiaji wa mtaalamu",
+      "row6Purpose": "Uwajibikaji",
+      "row6Retention": "Miezi 24",
+      "row7Category": "Malipo (watibabu pekee)",
+      "row7Purpose": "Usimamizi wa usajili",
+      "row7Retention": "Kama inahitajika na sheria za kodi"
+    },
+    "section3": {
+      "title": "3. Msingi wa kisheria",
+      "bullet1": "<1>Idhini (Kifungu 6(1)(a) na Kifungu 9(2)(a)):</1> Kwa kufungua akaunti, maudhui yanayohusiana na afya ya akili, na kushiriki data na mtaalamu.",
+      "bullet2": "<1>Mkataba (Kifungu 6(1)(b)):</1> Kutoa huduma mtumiaji alijisajili kwayo.",
+      "bullet3": "<1>Maslahi halali (Kifungu 6(1)(f)):</1> Usalama wa jukwaa, kuzuia unyanyasaji, na kurekodi ukaguzi.",
+      "bullet4": "<1>Wajibu wa kisheria (Kifungu 6(1)(c)):</1> Kujibu maombi ya kisheria na taarifa za ukiukaji."
+    },
+    "section4": {
+      "title": "4. Orodha ya hatari na njia za kupunguza",
+      "likelihoodImpactLine": "Uwezekano: {{likelihood}} · Athari: {{impact}}",
+      "risk1": {
+        "risk": "Ufikiaji usioidhinishwa kwa akaunti au maudhui ya mteja",
+        "likelihood": "Chini",
+        "impact": "Juu",
+        "mitigation1": "Usalama wa Kiwango cha Safu kwenye kila jedwali la data ya mtumiaji",
+        "mitigation2": "Ulinzi wa nenosiri lililovuja (HIBP) unatekelezwa",
+        "mitigation3": "Uthibitisho wa hatua mbili unapatikana kwa akaunti za watibabu",
+        "mitigation4": "Hakuna kujisajili bila utambulisho; uthibitisho wazi wa msimbo wa kipindi"
+      },
+      "risk2": {
+        "risk": "Mtaalamu kutazama data ya mteja asiyekuwa wake",
+        "likelihood": "Chini sana",
+        "impact": "Juu",
+        "mitigation1": "Ufikiaji wa mtaalamu unadhibitiwa na jedwali la uhusiano wa `therapist_clients`",
+        "mitigation2": "Kazi za `SECURITY DEFINER` upande wa seva zinatekeleza ukaguzi wa ufikiaji",
+        "mitigation3": "Kila usomaji nyeti unaandika kwenye kumbukumbu ya ukaguzi isiyobadilika"
+      },
+      "risk3": {
+        "risk": "Uvujaji wa data wa mtoa huduma",
+        "likelihood": "Chini",
+        "impact": "Juu",
+        "mitigation1": "Orodha ndogo, iliyochunguzwa ya wasindikaji wadogo na SCCs inapohitajika",
+        "mitigation2": "AES-256 wakati imehifadhiwa, TLS 1.3 wakati wa usafirishaji",
+        "mitigation3": "Mwitikio wa tukio uliorekodiwa na taarifa ya ICO ndani ya masaa 72"
+      },
+      "risk4": {
+        "risk": "Uchakataji wa AI wa maudhui nyeti",
+        "likelihood": "Kati",
+        "impact": "Kati",
+        "mitigation1": "Hakuna mafunzo kwenye data ya mtumiaji",
+        "mitigation2": "Maombi yanapitishwa kupitia Lovable AI Gateway chini ya SCCs",
+        "mitigation3": "Vipengele vya AI ni vya kuchagua na vimeelezwa kwa lugha rahisi"
+      },
+      "risk5": {
+        "risk": "Matumizi mabaya ya jukwaa kwa msaada wa dharura",
+        "likelihood": "Kati",
+        "impact": "Juu",
+        "mitigation1": "Tahadhari ya kudumu kwamba Theralink si huduma ya dharura",
+        "mitigation2": "Utambuzi wa maneno maalum unaelekeza watumiaji kwa rasilimali za dharura za eneo kwenye /get-help",
+        "mitigation3": "Lango la idhini ya usalama la lazima wakati wa uanzishaji"
+      }
+    },
+    "section5": {
+      "title": "5. Hatari iliyobaki",
+      "body": "Baada ya njia za kupunguza hapo juu, hatari iliyobaki inatathminiwa kama <1>chini</1>. Pengo kubwa zaidi lililobaki ni kukosekana kwa ripoti ya uchunguzi wa kujiingiza huru; kushughulikia hili kipo kwenye ratiba yetu ya usalama."
+    },
+    "section6": {
+      "title": "6. Ukaguzi",
+      "body": "DPIA hii inakaguliwa angalau kila mwaka, na wakati wowote mabadiliko muhimu yanapofanywa kwenye uchakataji (mfano, mwasindikaji mdogo mpya, aina mpya ya data, kipengele kipya kinachobadilisha msingi wa kisheria)."
+    },
+    "section7": {
+      "title": "7. Mawasiliano",
+      "contactLabel": "Mawasiliano ya Ulinzi wa Data:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Sera ya Mwitikio wa Tukio",
+    "pageDescription": "Jinsi Theralink inavyogundua, kujibu, na kujulisha watumiaji kuhusu matukio ya usalama au data, kulingana na wajibu wa taarifa wa saa 72 wa UK GDPR.",
+    "backToTrust": "Rudi kwa Uaminifu na Usalama",
+    "title": "Sera ya Mwitikio wa Tukio",
+    "lastReviewed": "Ilikaguliwa mwisho: {{date}}",
+    "section1": {
+      "title": "1. Lengo",
+      "body": "Sera hii inaelezea jinsi Theralink inavyogundua, kuzuia, kuchunguza, na kujulisha wahusika kuhusu matukio ya usalama au data za kibinafsi. Inapo ili watibabu na wateja wajue hasa watarajie nini ikiwa jambo litaharibika."
+    },
+    "section2": {
+      "title": "2. Kinachohesabika kama tukio",
+      "bullet1": "Ufikiaji usioidhinishwa, ufichuzi, mabadiliko, au upotevu wa data ya kibinafsi.",
+      "bullet2": "Kuvamiwa kwa mifumo ya uthibitisho au akaunti za watibabu.",
+      "bullet3": "Kusimama kwa huduma kunakoathiri kwa zaidi ya dakika 30.",
+      "bullet4": "Kugundua udhaifu wa programu unaoweza kusababisha yoyote ya hapo juu."
+    },
+    "section3": {
+      "title": "3. Ugunduzi",
+      "intro": "Matukio yanagunduliwa kupitia:",
+      "bullet1": "Ufuatiliaji wa kiotomatiki wa jukwaa na ufuatiliaji wa hitilafu.",
+      "bullet2": "Ukaguzi wa mara kwa mara wa usalama na ukaguzi wa hifadhidata.",
+      "bullet3": "Ukaguzi wa kumbukumbu za ukaguzi kwa shughuli nyeti (ufikiaji wa data ya mtaalamu, kufuta akaunti, mabadiliko ya jukumu).",
+      "bullet4": "Ripoti kutoka watumiaji au watafiti wa nje kupitia <1>info@theralinkapp.me</1> au <2>ukurasa wetu wa ufichuzi wa kiwajibikaji</2>."
+    },
+    "section4": {
+      "title": "4. Ratiba ya Mwitikio",
+      "bullet1": "<1>Ndani ya saa 1 ya ugunduzi:</1> Panga ripoti, ainisha ukali, na uanze kuzuia.",
+      "bullet2": "<1>Ndani ya saa 24:</1> Tambua wigo, watumiaji walioathirika, na chanzo cha mzizi.",
+      "bullet3": "<1>Ndani ya saa 72 za kutambua ukiukaji wa data ya kibinafsi unaostahili:</1> Julisha Ofisi ya Kamishna wa Taarifa ya Uingereza (ICO) pale inapohitajika chini ya Kifungu 33 cha UK GDPR.",
+      "bullet4": "<1>Bila kuchelewa bila sababu:</1> Julisha watumiaji walioathirika moja kwa moja (barua pepe na ndani ya programu) pale tukio linapoweza kusababisha hatari kubwa kwa haki na uhuru wao (Kifungu 34)."
+    },
+    "section5": {
+      "title": "5. Kuzuia na Kupona",
+      "bullet1": "Batilisha sifa zilizovamiwa na badilisha funguo au misimbo yoyote iliyoathirika.",
+      "bullet2": "Rekebisha udhaifu wa msingi na uthibitishe kwa ukaguzi tena.",
+      "bullet3": "Rejesha huduma kutoka hifadhi nakala safi ikiwa uthabiti wa data unahojiwa. Hifadhi nakala za kila siku zinadumishwa na urejeshaji wa wakati halisi kwenye miundombinu iliyosimamiwa.",
+      "bullet4": "Hifadhi ushahidi kwa ukaguzi wa baada ya tukio."
+    },
+    "section6": {
+      "title": "6. Mawasiliano",
+      "body": "Mawasiliano yanayoelekezwa kwa watumiaji yataeleza, kwa lugha rahisi: kilichotokea, data gani ilihusika, tulichofanya, tunachomwomba mtumiaji kufanya, na jinsi ya kuwasiliana nasi kwa maswali. Hatutapunguza uzito. Hatutachelewesha ufichuzi kudhibiti sifa."
+    },
+    "section7": {
+      "title": "7. Ukaguzi wa Baada ya Tukio",
+      "body": "Ndani ya siku 14 za utatuzi tunafanya ukaguzi usio na lawama na kusasisha udhibiti, msimbo, ufuatiliaji, au sera hii kuzuia kurudia. Muhtasari uliofichwa unaongezwa kwenye sajili yetu ya ndani ya matukio."
+    },
+    "section8": {
+      "title": "8. Mawasiliano",
+      "body": "Wasiwasi wa usalama au faragha: <1>info@theralinkapp.me</1>. Maelezo ya ufichuzi wa kiwajibikaji kwenye <2>ukurasa wetu wa ufichuzi wa kiwajibikaji</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Pakua PDF",
+    "title": "Sera ya Ulinzi",
+    "effectiveDate": "Tarehe ya Kutekelezwa: {{date}}",
+    "section1": {
+      "title": "1. Lengo",
+      "body": "Sera hii inaeleza mbinu ya Theralink ya kulinda watumiaji ambao huenda wako katika hatari ya madhara. Theralink ni zana ya msaada iliyopangwa. <1>si huduma ya dharura</1>. lakini tunachukua wajibu wetu wa utunzaji kwa umakini."
+    },
+    "crisisResources": {
+      "title": "Rasilimali za dharura kwa nchi yako",
+      "body": "Chagua nchi yako kuona simu za dharura zinazokuhusu. Theralink haikusanyi eneo lako hasa kamwe; chaguo linafanywa na mkono na unaweza kulibadilisha wakati wowote."
+    },
+    "section2": {
+      "title": "2. Wigo",
+      "body": "Sera hii inatumika kwa watumiaji wote, watibabu, wasimamizi, na wafanyakazi wanaoshiriki na jukwaa la Theralink."
+    },
+    "section3": {
+      "title": "3. Utambuzi wa Dharura wa Kiotomatiki",
+      "intro": "Theralink inatekeleza ufuatiliaji wa kiotomatiki kugundua viashiria vya dharura:",
+      "bullet1": "Maneno na misemo inayohusiana na kujidhuru au mawazo ya kujiua kwenye kujisajili na maandishi ya jarida",
+      "bullet2": "Alama za hisia za chini zinazoendelea (hisia ≤ 2 kwa siku 3+ mfululizo)",
+      "bullet3": "Lebo za hisia za dharura wazi zilizochaguliwa wakati wa kujisajili",
+      "whenDetected": "Inapotambuliwa, jukwaa mara moja:",
+      "detectedBullet1": "Linaonyesha rasilimali za dharura kwa nchi mtumiaji anayochagua (Theralink haikusanyi eneo hasa kamwe). Simu za kitaifa zilizothibitishwa zinaonyeshwa pale tunazo, na kiungo cha orodha ya simu za kimataifa kila mahali kwingine",
+      "detectedBullet2": "Linaweka alama ya hatari inayoonekana kwa mtaalamu aliyeunganika wa mtumiaji, ikiwa wanaye. Hii ni ishara ya juhudi bora kwa mtaalamu kukagua, si ufuatiliaji wa wakati halisi, na inaweza kuonekana masaa au siku baadaye",
+      "detectedBullet3": "Linatoa ufikiaji wa zana za kutuliza za Utulivu wa Dharura"
+    },
+    "section4": {
+      "title": "4. Majukumu ya Mtaalamu",
+      "intro": "Watibabu wanaotumia Theralink wanabaki na <1>uwajibikaji kamili wa kliniki</1> kwa wateja wao:",
+      "bullet1": "Kagua alama za hatari mara moja wanapojulishwa",
+      "bullet2": "Dumisha taratibu zao za ulinzi kulingana na chama cha kitaalamu na msimamizi anayetumika mahali wanapofanya kazi",
+      "bullet3": "Peleka wasiwasi kupitia mfumo wao wa usimamizi wa kliniki",
+      "bullet4": "Rekodi hatua za ulinzi kwenye rekodi zao za kitaalamu"
+    },
+    "section5": {
+      "title": "5. Majukumu ya Msimamizi",
+      "intro": "Wasimamizi wa Kikundi cha Wenzako wanapaswa:",
+      "bullet1": "Kukamilisha mafunzo ya ufahamu wa ulinzi kabla ya kusimamia",
+      "bullet2": "Kuingilia kati ikiwa mshiriki anafichua hatari ya madhara wakati wa kipindi",
+      "bullet3": "Kuwaelekeza washiriki kwenye rasilimali za dharura na kuripoti matukio kupitia kumbukumbu ya usimamizi",
+      "bullet4": "Kamwe kutojaribu kutoa tiba au ushauri wa kliniki ndani ya vikundi"
+    },
+    "section6": {
+      "title": "6. Vikomo vya Jukwaa",
+      "intro": "Theralink <1>si huduma ya dharura</1>. Jukwaa:",
+      "bullet1": "Halifuatilii maudhui ya mtumiaji kwa wakati halisi. Alama za hatari zinakaguliwa na watibabu wakati wa kazi yao inayofuata, si mara moja",
+      "bullet2": "Halibadilishi hukumu ya kitaalamu ya kliniki",
+      "bullet3": "Haliwezi kufanya mapendekezo kwa huduma za dharura kwa niaba ya watumiaji",
+      "bullet4": "Linategemea utambuzi wa kiotomatiki ambao huenda usishike hali zote"
+    },
+    "section7": {
+      "title": "7. Data na Usiri",
+      "intro": "Wasiwasi wa ulinzi unashughulikiwa kwa usiri mkali. Taarifa zinashirikwa tu:",
+      "bullet1": "Na mtaalamu aliyeunganika wa mtumiaji",
+      "bullet2": "Na huduma za dharura ikiwa kuna tishio la haraka kwa maisha (kama inahitajika na sheria)",
+      "bullet3": "Kama inahitajika na wajibu wa kisheria au wa usimamizi"
+    },
+    "section8": {
+      "title": "8. Watoto na Vijana",
+      "body": "Theralink haikusudiwa kwa watumiaji walio chini ya miaka 18. Tukigundua mtumiaji ni chini ya miaka 18, akaunti yao itasimamishwa na hatua zinazofaa zitachukuliwa kulingana na sheria ya ulinzi inayotumika kwenye nchi ya mtumiaji."
+    },
+    "section9": {
+      "title": "9. Uingereza",
+      "body": "Sehemu hii inatumika kwa watumiaji na watibabu nchini Uingereza. Kila mahali kwingine, sehemu za jumla hapo juu zinatumika na huduma zako za kitaifa, wasimamizi na sheria vinachukua nafasi yake.",
+      "bullet1": "Huduma za dharura: 999. Msaada wa kitiba usio wa dharura wa NHS: 111.",
+      "bullet2": "Samaritans: piga 116 123, bure, saa 24 kwa siku, kila siku.",
+      "bullet3": "Shout: tuma SHOUT kwa 85258 kwa msaada wa ujumbe wa bure, saa 24.",
+      "bullet4": "Watibabu wa Uingereza wanatarajiwa kufuata mahitaji ya ulinzi ya chama chao cha kitaalamu, kama BACP, UKCP au BPS.",
+      "bullet5": "Sheria za ulinzi za Uingereza, ikiwemo Sheria ya Watoto ya 1989 na 2004 na Sheria ya Utunzaji ya 2014, zinatumika kwa wasiwasi ulioletwa kuhusu watumiaji nchini Uingereza.",
+      "bullet6": "Wasiwasi wa ulinzi wa data nchini Uingereza unaweza kuletwa kwa Ofisi ya Kamishna wa Taarifa (ICO).",
+      "outsideUk": "Ikiwa uko nje ya Uingereza, tumia kichaguzi cha nchi hapo juu kuona simu za dharura zinazotumika ulipo."
+    },
+    "section10": {
+      "title": "10. Ukaguzi",
+      "body": "Sera hii inakaguliwa kila mwaka na kusasishwa inapohitajika kuonyesha mabadiliko ya sheria, uwezo wa jukwaa, au mwongozo wa mazoea bora kutoka wasimamizi na vyama vya kitaalamu vinavyohusika."
+    },
+    "section11": {
+      "title": "11. Mawasiliano",
+      "email": "Barua pepe: <1>info@theralinkapp.me</1>",
+      "location": "Eneo: Uingereza"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Sera ya Ulinzi",
+      "effectiveDateLine": "Tarehe ya Kutekelezwa: {{date}}",
+      "section1Title": "1. Lengo",
+      "section1Body": "Sera hii inaeleza mbinu ya Theralink ya kulinda watumiaji ambao huenda wako katika hatari ya madhara. Theralink ni zana ya msaada iliyopangwa. si huduma ya dharura. lakini tunachukua wajibu wetu wa utunzaji kwa umakini.",
+      "section2Title": "2. Wigo",
+      "section2Body": "Sera hii inatumika kwa watumiaji wote, watibabu, wasimamizi, na wafanyakazi wanaoshiriki na jukwaa la Theralink.",
+      "section3Title": "3. Utambuzi wa Dharura wa Kiotomatiki",
+      "section3Intro": "Theralink inatekeleza ufuatiliaji wa kiotomatiki kugundua viashiria vya dharura:",
+      "section3Bullet1": "• Maneno na misemo inayohusiana na kujidhuru au mawazo ya kujiua kwenye kujisajili na maandishi ya jarida",
+      "section3Bullet2": "• Alama za hisia za chini zinazoendelea (hisia ≤ 2 kwa siku 3+ mfululizo)",
+      "section3Bullet3": "• Lebo za hisia za dharura wazi zilizochaguliwa wakati wa kujisajili",
+      "section3WhenDetected": "Inapotambuliwa, jukwaa mara moja:",
+      "section3DetectedBullet1": "• Linaonyesha rasilimali za dharura kwa nchi mtumiaji anayochagua, au orodha ya simu za kimataifa",
+      "section3DetectedBullet2": "• Linaweka alama ya hatari inayoonekana kwa mtaalamu aliyeunganika (juhudi bora, si ufuatiliaji wa wakati halisi)",
+      "section3DetectedBullet3": "• Linatoa ufikiaji wa zana za kutuliza za Utulivu wa Dharura",
+      "section4Title": "4. Majukumu ya Mtaalamu",
+      "section4Intro": "Watibabu wanaotumia Theralink wanabaki na uwajibikaji kamili wa kliniki kwa wateja wao. Hasa:",
+      "section4Bullet1": "• Kagua alama za hatari mara moja wanapojulishwa",
+      "section4Bullet2": "• Dumisha taratibu zao za ulinzi kulingana na chama cha kitaalamu na msimamizi anayetumika mahali wanapofanya kazi",
+      "section4Bullet3": "• Peleka wasiwasi kupitia mfumo wao wa usimamizi wa kliniki",
+      "section4Bullet4": "• Rekodi hatua za ulinzi kwenye rekodi zao za kitaalamu",
+      "section5Title": "5. Majukumu ya Msimamizi",
+      "section5Intro": "Wasimamizi wa Kikundi cha Wenzako wanapaswa:",
+      "section5Bullet1": "• Kukamilisha mafunzo ya ufahamu wa ulinzi kabla ya kusimamia",
+      "section5Bullet2": "• Kuingilia kati ikiwa mshiriki anafichua hatari ya madhara wakati wa kipindi",
+      "section5Bullet3": "• Kuwaelekeza washiriki kwenye rasilimali za dharura na kuripoti matukio kupitia kumbukumbu ya usimamizi",
+      "section5Bullet4": "• Kamwe kutojaribu kutoa tiba au ushauri wa kliniki ndani ya vikundi",
+      "section6Title": "6. Vikomo vya Jukwaa",
+      "section6Intro": "Theralink si huduma ya dharura. Jukwaa:",
+      "section6Bullet1": "• Haliwezi kuhakikisha ufuatiliaji wa wakati halisi wa maudhui yote ya mtumiaji",
+      "section6Bullet2": "• Halibadilishi hukumu ya kitaalamu ya kliniki",
+      "section6Bullet3": "• Haliwezi kufanya mapendekezo kwa huduma za dharura kwa niaba ya watumiaji",
+      "section6Bullet4": "• Linategemea utambuzi wa kiotomatiki ambao huenda usishike hali zote",
+      "section7Title": "7. Data na Usiri",
+      "section7Intro": "Wasiwasi wa ulinzi unashughulikiwa kwa usiri mkali. Taarifa zinashirikwa tu:",
+      "section7Bullet1": "• Na mtaalamu aliyeunganika wa mtumiaji",
+      "section7Bullet2": "• Na huduma za dharura ikiwa kuna tishio la haraka kwa maisha (kama inahitajika na sheria)",
+      "section7Bullet3": "• Kama inahitajika na wajibu wa kisheria au wa usimamizi",
+      "section8Title": "8. Watoto na Vijana",
+      "section8Body": "Theralink haikusudiwa kwa watumiaji walio chini ya miaka 18. Tukigundua mtumiaji ni chini ya miaka 18, akaunti yao itasimamishwa na hatua zinazofaa zitachukuliwa kulingana na sheria ya ulinzi inayotumika kwenye nchi ya mtumiaji.",
+      "section9Title": "9. Uingereza",
+      "section9Intro": "Sehemu hii inatumika kwa watumiaji na watibabu nchini Uingereza. Kila mahali kwingine, sehemu za jumla hapo juu zinatumika na huduma zako za kitaifa, wasimamizi na sheria vinachukua nafasi yake.",
+      "section9Bullet1": "• Huduma za dharura: 999. Msaada wa kitiba usio wa dharura wa NHS: 111.",
+      "section9Bullet2": "• Samaritans: piga 116 123, bure, saa 24 kwa siku, kila siku.",
+      "section9Bullet3": "• Shout: tuma SHOUT kwa 85258 kwa msaada wa ujumbe wa bure, saa 24.",
+      "section9Bullet4": "• Watibabu wa Uingereza wanatarajiwa kufuata mahitaji ya ulinzi ya chama chao cha kitaalamu, kama BACP, UKCP au BPS.",
+      "section9Bullet5": "• Sheria za ulinzi za Uingereza, ikiwemo Sheria ya Watoto ya 1989 na 2004 na Sheria ya Utunzaji ya 2014, zinatumika kwa wasiwasi ulioletwa kuhusu watumiaji nchini Uingereza.",
+      "section9Bullet6": "• Wasiwasi wa ulinzi wa data nchini Uingereza unaweza kuletwa kwa Ofisi ya Kamishna wa Taarifa (ICO).",
+      "section10Title": "10. Ukaguzi",
+      "section10Body": "Sera hii inakaguliwa kila mwaka na kusasishwa inapohitajika kuonyesha mabadiliko ya sheria, uwezo wa jukwaa, au mwongozo wa mazoea bora kutoka wasimamizi na vyama vya kitaalamu vinavyohusika.",
+      "section11Title": "11. Mawasiliano",
+      "section11Line1": "Wasiwasi wa ulinzi: info@theralinkapp.me",
+      "section11Line2": "Eneo: Uingereza",
+      "footerLine": "Theralink. Sera ya Ulinzi. Ukurasa {{page}} wa {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Ufichuzi wa Kiwajibikaji",
+    "pageDescription": "Jinsi ya kuripoti udhaifu wa usalama kwenye Theralink, utakachotarajia, na kanuni zetu za upimaji salama.",
+    "backToTrust": "Rudi kwa Uaminifu na Usalama",
+    "title": "Ufichuzi wa Kiwajibikaji",
+    "lastReviewed": "Ilikaguliwa mwisho: {{date}}",
+    "section1": {
+      "title": "Jinsi ya kuripoti",
+      "body": "Tuma barua pepe <1>info@theralinkapp.me</1> na maelezo ya udhaifu wowote wa usalama unaougundua. Jumuisha URL au mahali kilichoathirika, hatua za kuonyesha tena, na athari unayoamini inayo. Picha za skrini au rekodi fupi zinasaidia."
+    },
+    "section2": {
+      "title": "Utakachotarajia",
+      "bullet1": "Tunathibitisha kila ripoti ndani ya saa 72.",
+      "bullet2": "Tunachunguza kwa nia njema na kukujulisha tunapofanyia kazi suluhisho.",
+      "bullet3": "Tutakupatia hadhi hadharani ukitaka, pindi tatizo litakapotatuliwa."
+    },
+    "section3": {
+      "title": "Kanuni za Upimaji",
+      "body": "Theralink inashikilia data nyeti za afya ya akili, hivyo tafadhali usifanye vipimo vinavyoweza kudhoofisha huduma kwa watumiaji halisi. Hii inamaanisha hakuna uchunguzi wa kiotomatiki wa sehemu zilizoingiliwa, hakuna upimaji wa kunyima huduma, hakuna uhandisi wa kijamii wa wafanyakazi au watibabu, na hakuna kufikia, kubadilisha, au kuhifadhi data ya mtu mwingine. Tumia akaunti yako ya mtihani popote inapowezekana."
+    },
+    "section4": {
+      "title": "Sera inayosomwa na mashine",
+      "body": "Maelezo sawa ya mawasiliano yanachapishwa kwenye faili yetu ya usalama inayosomwa na mashine katika <1>/.well-known/security.txt</1>. Mchakato wetu kamili wa kushughulikia matukio upo kwenye <2>Sera ya Mwitikio wa Tukio</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Pakua PDF",
+    "title": "Sera ya Matumizi Yanayokubalika",
+    "effectiveDate": "Tarehe ya Kutekelezwa: {{date}}",
+    "section1": {
+      "title": "1. Lengo",
+      "body": "Sera hii ya Matumizi Yanayokubalika (\"AUP\") inafafanua kanuni na matarajio kwa watumiaji wote wa jukwaa la Theralink. Ipo kudumisha mazingira salama, yenye msaada, na ya kitaalamu kwa kila mtu."
+    },
+    "section2": {
+      "title": "2. Wigo",
+      "body": "Sera hii inatumika kwa watumiaji wote ikiwemo watu binafsi, watibabu, wasimamizi, na wasimamizi wa shirika."
+    },
+    "section3": {
+      "title": "3. Matumizi Yanayokubalika",
+      "intro": "Unaweza kutumia Theralink kwa:",
+      "bullet1": "Kukamilisha kujisajili, tafakari, na maandishi ya jarida kwa udhibiti wa hisia binafsi",
+      "bullet2": "Kushiriki katika Vikundi vya Msaada wa Wenzako kwa namna ya heshima",
+      "bullet3": "Kutumia njia zilizoelekezwa na rasilimali za maktaba ya ujuzi kwa maendeleo ya kibinafsi",
+      "bullet4": "Kuwasiliana na mtaalamu wako kupitia jukwaa",
+      "bullet5": "Kusimamia taaluma yako ya tiba (watibabu)"
+    },
+    "section4": {
+      "title": "4. Tabia Zilizozuiliwa",
+      "intro": "Haupaswi:",
+      "bullet1": "Kutumia jukwaa kunyanyasa, kudhalilisha, kutishia, au kutisha watumiaji wengine",
+      "bullet2": "Kushiriki taarifa za kibinafsi za mtumiaji mwingine bila idhini",
+      "bullet3": "Kuchapisha maudhui yanayohamasisha kujidhuru, vurugu, au shughuli zisizo za kisheria",
+      "bullet4": "Kujifanya utambulisho wako au sifa zako za kitaalamu",
+      "bullet5": "Kutumia jukwaa kwa uombaji wa kibiashara usiohusiana na huduma za matibabu",
+      "bullet6": "Kujaribu kufikia data ya watumiaji wengine au kupita hatua za usalama",
+      "bullet7": "Kutumia hati za kiotomatiki, roboti, au wachakataji kwenye jukwaa",
+      "bullet8": "Kupakia faili au msimbo hatarishi",
+      "bullet9": "Kutumia vipengele vya AI kutengeneza maudhui yenye madhara, yanayopotosha, au hatarishi kiafya"
+    },
+    "section5": {
+      "title": "5. Tabia kwenye Kikundi cha Wenzako",
+      "intro": "Ndani ya Vikundi vya Msaada wa Wenzako, kanuni za ziada zinatumika:",
+      "bullet1": "Heshimu usiri. usishiriki wengine wanachofichua nje ya kikundi",
+      "bullet2": "Usitoe ushauri wa kliniki ikiwa si mtaalamu aliyehitimu",
+      "bullet3": "Fuata maelekezo ya msimamizi",
+      "bullet4": "Tumia kauli za \"Mimi\" na epuka lugha ya mabishano"
+    },
+    "section6": {
+      "title": "6. Viwango vya Maudhui",
+      "intro": "Maudhui yote unayotengeneza hayapaswi kuwa na:",
+      "bullet1": "Lugha ya chuki au maudhui ya kibaguzi",
+      "bullet2": "Maudhui ya ngono yaliyo wazi",
+      "bullet3": "Maudhui yanayokiuka haki za mali ya kiakili",
+      "bullet4": "Taka au maudhui yanayosumbua yanayojirudia"
+    },
+    "section7": {
+      "title": "7. Utekelezaji",
+      "intro": "Ukiukaji wa sera hii unaweza kusababisha:",
+      "bullet1": "Onyo rasmi",
+      "bullet2": "Kusimamishwa kwa muda kwa vipengele vya akaunti",
+      "bullet3": "Kuondolewa kutoka Vikundi vya Msaada wa Wenzako",
+      "bullet4": "Kukomeshwa kabisa kwa akaunti",
+      "bullet5": "Kuripoti kwa mamlaka zinazohusika pale inapohitajika kisheria",
+      "closing": "Theralink inaendesha <1>mfumo wa onyo tatu</1> kwa ukiukaji usio mkubwa. Ukiukaji mkubwa (mfano, vitisho vya vurugu, udanganyifu wa sifa) unaweza kusababisha kukomeshwa mara moja."
+    },
+    "section8": {
+      "title": "8. Kuripoti Ukiukaji",
+      "body": "Ukiona ukiukaji, uripoti kwa <1>info@theralinkapp.me</1> au kupitia mfumo wa kuripoti usimamizi ndani ya programu. Ripoti zote zinakaguliwa kwa usiri."
+    },
+    "section9": {
+      "title": "9. Mabadiliko ya Sera Hii",
+      "body": "Tunaweza kusasisha AUP hii mara kwa mara. Mabadiliko muhimu yatawasilishwa kupitia jukwaa. Kuendelea kutumia kunaonyesha kukubali sera iliyosasishwa."
+    },
+    "section10": {
+      "title": "10. Mawasiliano",
+      "email": "Barua pepe: <1>info@theralinkapp.me</1>",
+      "location": "Eneo: Uingereza"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Sera ya Matumizi Yanayokubalika",
+      "effectiveDateLine": "Tarehe ya Kutekelezwa: {{date}}",
+      "section1Title": "1. Lengo",
+      "section1Body": "Sera hii ya Matumizi Yanayokubalika (\"AUP\") inafafanua kanuni na matarajio kwa watumiaji wote wa jukwaa la Theralink. Ipo kudumisha mazingira salama, yenye msaada, na ya kitaalamu kwa kila mtu.",
+      "section2Title": "2. Wigo",
+      "section2Body": "Sera hii inatumika kwa watumiaji wote ikiwemo watu binafsi, watibabu, wasimamizi, na wasimamizi wa shirika.",
+      "section3Title": "3. Matumizi Yanayokubalika",
+      "section3Intro": "Unaweza kutumia Theralink kwa:",
+      "section3Bullet1": "• Kukamilisha kujisajili, tafakari, na maandishi ya jarida kwa udhibiti wa hisia binafsi",
+      "section3Bullet2": "• Kushiriki katika Vikundi vya Msaada wa Wenzako kwa namna ya heshima",
+      "section3Bullet3": "• Kutumia njia zilizoelekezwa na rasilimali za maktaba ya ujuzi kwa maendeleo ya kibinafsi",
+      "section3Bullet4": "• Kuwasiliana na mtaalamu wako kupitia jukwaa",
+      "section3Bullet5": "• Kusimamia taaluma yako ya tiba (watibabu)",
+      "section4Title": "4. Tabia Zilizozuiliwa",
+      "section4Intro": "Haupaswi:",
+      "section4Bullet1": "• Kutumia jukwaa kunyanyasa, kudhalilisha, kutishia, au kutisha watumiaji wengine",
+      "section4Bullet2": "• Kushiriki taarifa za kibinafsi za mtumiaji mwingine bila idhini",
+      "section4Bullet3": "• Kuchapisha maudhui yanayohamasisha kujidhuru, vurugu, au shughuli zisizo za kisheria",
+      "section4Bullet4": "• Kujifanya utambulisho wako au sifa zako za kitaalamu",
+      "section4Bullet5": "• Kutumia jukwaa kwa uombaji wa kibiashara usiohusiana na huduma za matibabu",
+      "section4Bullet6": "• Kujaribu kufikia data ya watumiaji wengine au kupita hatua za usalama",
+      "section4Bullet7": "• Kutumia hati za kiotomatiki, roboti, au wachakataji kwenye jukwaa",
+      "section4Bullet8": "• Kupakia faili au msimbo hatarishi",
+      "section4Bullet9": "• Kutumia vipengele vya AI kutengeneza maudhui yenye madhara, yanayopotosha, au hatarishi kiafya",
+      "section5Title": "5. Tabia kwenye Kikundi cha Wenzako",
+      "section5Intro": "Ndani ya Vikundi vya Msaada wa Wenzako, kanuni za ziada zinatumika:",
+      "section5Bullet1": "• Heshimu usiri. usishiriki wengine wanachofichua nje ya kikundi",
+      "section5Bullet2": "• Usitoe ushauri wa kliniki ikiwa si mtaalamu aliyehitimu",
+      "section5Bullet3": "• Fuata maelekezo ya msimamizi",
+      "section5Bullet4": "• Tumia kauli za \"Mimi\" na epuka lugha ya mabishano",
+      "section6Title": "6. Viwango vya Maudhui",
+      "section6Intro": "Maudhui yote unayotengeneza (maandishi ya jarida, tafakari, ujumbe wa kikundi) hayapaswi kuwa na:",
+      "section6Bullet1": "• Lugha ya chuki au maudhui ya kibaguzi",
+      "section6Bullet2": "• Maudhui ya ngono yaliyo wazi",
+      "section6Bullet3": "• Maudhui yanayokiuka haki za mali ya kiakili",
+      "section6Bullet4": "• Taka au maudhui yanayosumbua yanayojirudia",
+      "section7Title": "7. Utekelezaji",
+      "section7Intro": "Ukiukaji wa sera hii unaweza kusababisha:",
+      "section7Bullet1": "• Onyo rasmi",
+      "section7Bullet2": "• Kusimamishwa kwa muda kwa vipengele vya akaunti",
+      "section7Bullet3": "• Kuondolewa kutoka Vikundi vya Msaada wa Wenzako",
+      "section7Bullet4": "• Kukomeshwa kabisa kwa akaunti",
+      "section7Bullet5": "• Kuripoti kwa mamlaka zinazohusika pale inapohitajika kisheria",
+      "section7Closing": "Theralink inaendesha mfumo wa onyo tatu kwa ukiukaji usio mkubwa. Ukiukaji mkubwa (mfano, vitisho vya vurugu, udanganyifu wa sifa) unaweza kusababisha kukomeshwa mara moja.",
+      "section8Title": "8. Kuripoti Ukiukaji",
+      "section8Body": "Ukiona ukiukaji wa sera hii, uripoti kwa info@theralinkapp.me au kupitia mfumo wa kuripoti usimamizi ndani ya programu. Ripoti zote zinakaguliwa kwa usiri.",
+      "section9Title": "9. Mabadiliko ya Sera Hii",
+      "section9Body": "Tunaweza kusasisha AUP hii mara kwa mara. Mabadiliko muhimu yatawasilishwa kupitia jukwaa. Kuendelea kutumia kunaonyesha kukubali sera iliyosasishwa.",
+      "section10Title": "10. Mawasiliano",
+      "section10Line1": "Barua pepe: info@theralinkapp.me",
+      "section10Line2": "Eneo: Uingereza",
+      "footerLine": "Theralink. Sera ya Matumizi Yanayokubalika. Ukurasa {{page}} wa {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Pakua PDF",
+    "title": "Mkataba wa Uchakataji wa Data",
+    "effectiveDate": "Tarehe ya Kutekelezwa: {{date}}",
+    "section1": {
+      "title": "1. Wahusika",
+      "intro": "Mkataba huu wa Uchakataji wa Data (\"DPA\") unafungwa kati ya:",
+      "bullet1": "<1>Mtaalamu</1> (\"Mdhibiti wa Data\"). mtaalamu aliyesajiliwa anayetumia Theralink kusimamia mahusiano ya wateja.",
+      "bullet2": "<1>Theralink</1> (\"Msindikaji wa Data\"). jukwaa linaloendeshwa kutoka Uingereza linalochakata data ya kibinafsi kwa niaba ya Mdhibiti."
+    },
+    "section2": {
+      "title": "2. Ufafanuzi",
+      "body": "\"Data ya Kibinafsi\", \"Uchakataji\", \"Mhusika wa Data\", \"Msindikaji Mdogo\", na \"Mamlaka ya Usimamizi\" yana maana zilizotolewa katika <1>UK GDPR</1> na <3>Sheria ya Ulinzi wa Data ya 2018</3>."
+    },
+    "section3": {
+      "title": "3. Wigo na Lengo",
+      "body1": "Theralink inachakata data ya kibinafsi kwa lengo la kutoa mlango wa mtaalamu pekee, ikiwemo: usimamizi wa uhusiano wa mteja, maelezo ya kipindi, uratibu, ufuatiliaji wa matokeo, na maandalizi ya kipindi yanayosaidiwa na AI.",
+      "body2": "<1>Wahusika wa data:</1> Wateja wa mtaalamu waliosajiliwa kwenye jukwaa la Theralink.",
+      "body3": "<1>Aina za data:</1> Jina, barua pepe, data ya kujisajili kwa hisia, maandishi ya jarida, maelezo ya kipindi, alama za tathmini, na mawasiliano ya mtaalamu-mteja."
+    },
+    "section4": {
+      "title": "4. Majukumu ya Msindikaji",
+      "intro": "Theralink itafanya:",
+      "bullet1": "Kuchakata data ya kibinafsi tu kwa maelekezo yaliyorekodiwa kutoka kwa Mdhibiti.",
+      "bullet2": "Kuhakikisha watu walioidhinishwa kuchakata data ya kibinafsi wamefungwa na wajibu wa usiri.",
+      "bullet3Intro": "Kutekeleza hatua zinazofaa za kiufundi na za kitaasisi kulingana na Kifungu 32 cha UK GDPR:",
+      "bullet3Sub1": "Usimbaji wa AES-256 wakati imehifadhiwa na TLS 1.3 wakati wa usafirishaji",
+      "bullet3Sub2": "Usalama wa Kiwango cha Safu unaohakikisha kutengwa kwa data kati ya watibabu na wateja",
+      "bullet3Sub3": "Tathmini za usalama za mara kwa mara na ukaguzi wa ufikiaji",
+      "bullet4": "Kutoshiriki msindikaji mwingine bila idhini ya maandishi ya awali.",
+      "bullet5": "Kumsaidia Mdhibiti kujibu maombi ya wahusika wa data (ufikiaji, urekebishaji, kufutwa, uhamishaji).",
+      "bullet6": "Kufuta au kurejesha data zote za kibinafsi baada ya kukomeshwa, isipokuwa uhifadhi unahitajika kisheria.",
+      "bullet7": "Kuweka wazi taarifa zote zinazohitajika kuonyesha kuzingatia na kuruhusu ukaguzi."
+    },
+    "section5": {
+      "title": "5. Wasindikaji Wadogo",
+      "intro": "Theralink inatumia aina zifuatazo za wasindikaji wadogo:",
+      "bullet1": "Miundombinu ya upangishaji wa wingu (uhifadhi wa data na uchakataji)",
+      "bullet2": "Huduma za uthibitisho (uthibitisho wa utambulisho)",
+      "bullet3": "Watoa huduma wa miundo ya AI (maandalizi ya kipindi. hakuna data inayodumishwa na mtoa huduma)",
+      "notice": "Mdhibiti atajulishwa kuhusu mabadiliko yoyote kwa wasindikaji wadogo kwa <1>taarifa ya siku 30</1>."
+    },
+    "section6": {
+      "title": "6. Taarifa ya Uvujaji wa Data",
+      "intro": "Theralink itamjulisha Mdhibiti <1>bila kuchelewa bila sababu</1> (na ndani ya saa 72) baada ya kutambua uvujaji wa data ya kibinafsi, ikitoa:",
+      "bullet1": "Asili ya uvujaji ikiwemo aina na idadi ya karibu ya wahusika wa data walioathirika",
+      "bullet2": "Maelezo ya mawasiliano ya mhusika wa ulinzi wa data",
+      "bullet3": "Matokeo yanayoweza kutokana na uvujaji",
+      "bullet4": "Hatua zilizochukuliwa au zinazopendekezwa kushughulikia uvujaji"
+    },
+    "section7": {
+      "title": "7. Uhamishaji wa Kimataifa",
+      "body": "Pale data ya kibinafsi inapohamishwa nje ya Uingereza, Theralink inahakikisha ulinzi unaofaa upo, ikiwemo Mikataba ya Uhamishaji wa Data ya Kimataifa ya Uingereza au Vifungu vya Kawaida vya Mkataba kama inavyofaa."
+    },
+    "section8": {
+      "title": "8. Uhifadhi wa Data",
+      "body": "Data ya kibinafsi inahifadhiwa kwa muda akaunti hai ya mtaalamu. Baada ya kufungwa kwa akaunti au kukatika kwa mteja, data inafutwa ndani ya <1>siku 90</1> isipokuwa wajibu wa kisheria wa kuhifadhi unatumika."
+    },
+    "section9": {
+      "title": "9. Sheria Inayotumika",
+      "body": "DPA hii inasimamiwa na sheria za England na Wales. Migogoro yoyote itakuwa chini ya mamlaka ya pekee ya mahakama za England na Wales."
+    },
+    "section10": {
+      "title": "10. Mawasiliano",
+      "email": "Barua pepe: <1>info@theralinkapp.me</1>",
+      "location": "Eneo: Uingereza"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Mkataba wa Uchakataji wa Data. SIRI",
+      "effectiveDateLine": "Tarehe ya Kutekelezwa: {{date}}",
+      "section1Title": "1. Wahusika",
+      "section1Intro": "Mkataba huu wa Uchakataji wa Data (\"DPA\") unafungwa kati ya:",
+      "section1Bullet1": "• Mtaalamu (\"Mdhibiti wa Data\"). mtaalamu aliyesajiliwa anayetumia Theralink kusimamia mahusiano ya wateja.",
+      "section1Bullet2": "• Theralink (\"Msindikaji wa Data\"). jukwaa linaloendeshwa kutoka Uingereza linalochakata data ya kibinafsi kwa niaba ya Mdhibiti.",
+      "section2Title": "2. Ufafanuzi",
+      "section2Body": "\"Data ya Kibinafsi\", \"Uchakataji\", \"Mhusika wa Data\", \"Msindikaji Mdogo\", na \"Mamlaka ya Usimamizi\" yana maana zilizotolewa katika UK GDPR na Sheria ya Ulinzi wa Data ya 2018.",
+      "section3Title": "3. Wigo na Lengo",
+      "section3Body1": "Theralink inachakata data ya kibinafsi kwa lengo la kutoa mlango wa mtaalamu pekee, ikiwemo: usimamizi wa uhusiano wa mteja, maelezo ya kipindi, uratibu, ufuatiliaji wa matokeo, na maandalizi ya kipindi yanayosaidiwa na AI.",
+      "section3Body2": "Wahusika wa data wanajumuisha: wateja wa mtaalamu ambao wamesajiliwa kwenye jukwaa la Theralink.",
+      "section3Body3": "Aina za data zinazochakatwa: jina, barua pepe, data ya kujisajili kwa hisia, maandishi ya jarida, maelezo ya kipindi, alama za tathmini, na mawasiliano ya mtaalamu-mteja.",
+      "section4Title": "4. Majukumu ya Msindikaji",
+      "section4Intro": "Theralink itafanya:",
+      "section4A": "a) Kuchakata data ya kibinafsi tu kwa maelekezo yaliyorekodiwa kutoka kwa Mdhibiti, ikiwemo uhamishaji kwenda nchi za tatu.",
+      "section4B": "b) Kuhakikisha watu walioidhinishwa kuchakata data ya kibinafsi wamefungwa na wajibu wa usiri.",
+      "section4C": "c) Kutekeleza hatua zinazofaa za kiufundi na za kitaasisi kulingana na Kifungu 32 cha UK GDPR, ikiwemo:",
+      "section4CBullet1": "   • Usimbaji wa AES-256 wakati imehifadhiwa na TLS 1.3 wakati wa usafirishaji",
+      "section4CBullet2": "   • Usalama wa Kiwango cha Safu unaohakikisha kutengwa kwa data kati ya watibabu na wateja",
+      "section4CBullet3": "   • Tathmini za usalama za mara kwa mara na ukaguzi wa ufikiaji",
+      "section4D": "d) Kutoshiriki msindikaji mwingine bila idhini ya maandishi ya awali ya Mdhibiti.",
+      "section4E": "e) Kumsaidia Mdhibiti kujibu maombi ya wahusika wa data (ufikiaji, urekebishaji, kufutwa, uhamishaji).",
+      "section4F": "f) Kufuta au kurejesha data zote za kibinafsi baada ya kukomeshwa, isipokuwa uhifadhi unahitajika kisheria.",
+      "section4G": "g) Kuweka wazi taarifa zote zinazohitajika kuonyesha kuzingatia na kuruhusu ukaguzi.",
+      "section5Title": "5. Wasindikaji Wadogo",
+      "section5Intro": "Theralink inatumia aina zifuatazo za wasindikaji wadogo:",
+      "section5Bullet1": "• Miundombinu ya upangishaji wa wingu (uhifadhi wa data na uchakataji)",
+      "section5Bullet2": "• Huduma za uthibitisho (uthibitisho wa utambulisho)",
+      "section5Bullet3": "• Watoa huduma wa miundo ya AI (maandalizi ya kipindi. hakuna data inayodumishwa na mtoa huduma)",
+      "section5Notice": "Mdhibiti atajulishwa kuhusu mabadiliko yoyote kwa wasindikaji wadogo kwa taarifa ya siku 30.",
+      "section6Title": "6. Taarifa ya Uvujaji wa Data",
+      "section6Intro": "Theralink itamjulisha Mdhibiti bila kuchelewa bila sababu (na kwa hali yoyote ndani ya saa 72) baada ya kutambua uvujaji wa data ya kibinafsi, ikitoa:",
+      "section6Bullet1": "• Asili ya uvujaji ikiwemo aina na idadi ya karibu ya wahusika wa data walioathirika",
+      "section6Bullet2": "• Jina na maelezo ya mawasiliano ya mhusika wa ulinzi wa data",
+      "section6Bullet3": "• Matokeo yanayoweza kutokana na uvujaji",
+      "section6Bullet4": "• Hatua zilizochukuliwa au zinazopendekezwa kushughulikia uvujaji",
+      "section7Title": "7. Uhamishaji wa Kimataifa",
+      "section7Body": "Pale data ya kibinafsi inapohamishwa nje ya Uingereza, Theralink inahakikisha ulinzi unaofaa upo, ikiwemo Mikataba ya Uhamishaji wa Data ya Kimataifa ya Uingereza au Vifungu vya Kawaida vya Mkataba kama inavyofaa.",
+      "section8Title": "8. Uhifadhi wa Data",
+      "section8Body": "Data ya kibinafsi inahifadhiwa kwa muda akaunti hai ya mtaalamu. Baada ya kufungwa kwa akaunti au kukatika kwa mteja, data inafutwa ndani ya siku 90 isipokuwa wajibu wa kisheria wa kuhifadhi unatumika.",
+      "section9Title": "9. Sheria Inayotumika",
+      "section9Body": "DPA hii inasimamiwa na sheria za England na Wales. Migogoro yoyote itakuwa chini ya mamlaka ya pekee ya mahakama za England na Wales.",
+      "section10Title": "10. Mawasiliano",
+      "section10Line1": "Maswali ya Ulinzi wa Data: info@theralinkapp.me",
+      "section10Line2": "Eneo: Uingereza",
+      "footerLine": "Theralink. Mkataba wa Uchakataji wa Data. Ukurasa {{page}} wa {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Pakua PDF",
+    "title": "Mkataba wa Mtaalamu",
+    "effectiveDate": "Tarehe ya Kutekelezwa: {{date}}",
+    "section1": {
+      "title": "1. Utangulizi",
+      "body": "Mkataba huu wa Mtaalamu (\"Mkataba\") unasimamia uhusiano kati ya Theralink na watibabu (\"wewe\", \"Mtaalamu\") wanaotumia jukwaa kusimamia mahusiano ya wateja na kutoa msaada wa matibabu."
+    },
+    "section2": {
+      "title": "2. Ustahiki na Sifa",
+      "intro": "Kwa kujisajili kama Mtaalamu kwenye Theralink, unathibitisha kwamba:",
+      "bullet1": "Unamiliki sifa inayotambulika katika ushauri, tiba ya kisaikolojia, au saikolojia ya kliniki",
+      "bullet2": "Wewe ni mwanachama wa chama cha kitaalamu kinachofaa (mfano BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Unadumisha bima ya makosa ya kitaaluma",
+      "bullet4": "Unazingatia mfumo wa kimaadili wa chama chako cha kitaalamu",
+      "bullet5": "Unaruhusiwa kisheria kufanya taaluma katika eneo lako la kisheria",
+      "closing": "Theralink inahifadhi haki ya kuomba ushahidi wa sifa na kusimamisha akaunti zinazosubiri uthibitisho."
+    },
+    "section3": {
+      "title": "3. Tabia ya Kitaalamu",
+      "intro": "Unakubali:",
+      "bullet1": "Kudumisha mipaka inayofaa ya kitaalamu na wateja kila wakati",
+      "bullet2": "Kutoa huduma ndani ya wigo wako wa umahiri",
+      "bullet3": "Kujibu alama za hatari na wasiwasi wa ulinzi mara moja",
+      "bullet4": "Kudumisha usiri kulingana na kanuni yako ya kitaalamu na UK GDPR",
+      "bullet5": "Kutotumia Theralink kuomba wateja kwa huduma nje ya jukwaa kwa kukiuka vigezo hivi",
+      "bullet6": "Kuzingatia Sera ya Ulinzi ya Theralink na Sera ya Matumizi Yanayokubalika"
+    },
+    "section4": {
+      "title": "4. Majukumu ya Data",
+      "intro": "Kama Mdhibiti wa Data kwa data ya wateja wako (kulingana na <1>Mkataba wa Uchakataji wa Data</1>):",
+      "bullet1": "Una jukumu la kupata idhini inayofaa kutoka wateja",
+      "bullet2": "Unapaswa kudumisha rekodi zako mwenyewe kama inahitajika na chama chako cha kitaalamu",
+      "bullet3": "Haupaswi kuhamisha au kuhifadhi data ya mteja mahali pasipo salama",
+      "bullet4": "Unapaswa kumjulisha Theralink ikiwa unagundua uvujaji wa data unaoathiri wateja wako"
+    },
+    "section5": {
+      "title": "5. Uwajibikaji wa Kliniki",
+      "intro": "Theralink ni zana ya usimamizi wa taaluma na msaada wa mteja. <1>Uwajibikaji wa kliniki kwa utunzaji wa mteja unabaki kabisa kwako.</1> Theralink haitoi:",
+      "bullet1": "Usimamizi wa kliniki",
+      "bullet2": "Maamuzi ya kliniki kwa niaba yako",
+      "bullet3": "Dhamana ya usahihi wa maudhui ya maandalizi ya kipindi yaliyotengenezwa na AI",
+      "bullet4": "Dhima kwa matokeo ya kliniki"
+    },
+    "section6": {
+      "title": "6. Vipengele Vinavyosaidiwa na AI",
+      "intro": "Theralink inatoa maandalizi ya kipindi na ufahamu unaosaidiwa na AI. Unakubali kwamba:",
+      "bullet1": "Matokeo ya AI ni mapendekezo tu na yanapaswa kukaguliwa na hukumu ya kitaalamu",
+      "bullet2": "Maudhui yaliyotengenezwa na AI hayaundi ushauri wa kliniki",
+      "bullet3": "Una jukumu la maamuzi yoyote ya kliniki yaliyofanywa kwa kutumia taarifa zilizosaidiwa na AI"
+    },
+    "section7": {
+      "title": "7. Usimamizi wa Kikundi cha Wenzako",
+      "intro": "Ikiwa unasimamia Vikundi vya Msaada wa Wenzako, unakubali:",
+      "bullet1": "Kukamilisha mafunzo ya ulinzi yanayohitajika",
+      "bullet2": "Kufuata miongozo ya usimamizi wa Kikundi",
+      "bullet3": "Kuripoti matukio ya ulinzi kupitia kumbukumbu ya usimamizi",
+      "bullet4": "Kudumisha mipaka ya kitaalamu ndani ya mazingira ya kikundi"
+    },
+    "section8": {
+      "title": "8. Ada na Malipo",
+      "body": "Vipengele vya mtaalamu kwenye Theralink vinaweza kuwa chini ya ada za usajili au malipo kwa mteja kama ilivyoelezwa kwenye ratiba ya sasa ya bei. Theralink inahifadhi haki ya kubadilisha bei kwa taarifa ya siku 30."
+    },
+    "section9": {
+      "title": "9. Kukomeshwa",
+      "intro": "Upande wowote unaweza kukomesha Mkataba huu kwa taarifa ya maandishi ya siku 30. Baada ya kukomeshwa:",
+      "bullet1": "Mahusiano ya mteja yatakomeshwa kwa namna iliyopangwa",
+      "bullet2": "Data ya mteja itadumishwa kwa siku 90 kisha kufutwa (isipokuwa wajibu wa kisheria unahitaji vinginevyo)",
+      "bullet3": "Unapaswa kuwajulisha wateja wako kuhusu mabadiliko"
+    },
+    "section10": {
+      "title": "10. Ukomo wa Dhima",
+      "intro": "Theralink inatoa jukwaa \"kama lilivyo\" na kwa kiwango cha juu zaidi kinachoruhusiwa na sheria inazuia dhima kwa:",
+      "bullet1": "Matokeo ya kliniki yanayotokana na matumizi yako ya jukwaa",
+      "bullet2": "Upotevu wa data zaidi ya ulinzi wa kiufundi wa busara",
+      "bullet3": "Vitendo au ukosefu wa vitendo vya wateja",
+      "bullet4": "Usumbufu wa huduma za wahusika wa tatu"
+    },
+    "section11": {
+      "title": "11. Sheria Inayotumika",
+      "body": "Mkataba huu unasimamiwa na sheria za England na Wales."
+    },
+    "section12": {
+      "title": "12. Mawasiliano",
+      "email": "Barua pepe: <1>info@theralinkapp.me</1>",
+      "location": "Eneo: Uingereza"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Mkataba wa Mtaalamu",
+      "effectiveDateLine": "Tarehe ya Kutekelezwa: {{date}}",
+      "section1Title": "1. Utangulizi",
+      "section1Body": "Mkataba huu wa Mtaalamu (\"Mkataba\") unasimamia uhusiano kati ya Theralink na watibabu (\"wewe\", \"Mtaalamu\") wanaotumia jukwaa kusimamia mahusiano ya wateja na kutoa msaada wa matibabu.",
+      "section2Title": "2. Ustahiki na Sifa",
+      "section2Intro": "Kwa kujisajili kama Mtaalamu kwenye Theralink, unathibitisha kwamba:",
+      "section2Bullet1": "• Unamiliki sifa inayotambulika katika ushauri, tiba ya kisaikolojia, au saikolojia ya kliniki",
+      "section2Bullet2": "• Wewe ni mwanachama wa chama cha kitaalamu kinachofaa (mfano BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Unadumisha bima ya makosa ya kitaaluma",
+      "section2Bullet4": "• Unazingatia mfumo wa kimaadili wa chama chako cha kitaalamu",
+      "section2Bullet5": "• Unaruhusiwa kisheria kufanya taaluma katika eneo lako la kisheria",
+      "section2Closing": "Theralink inahifadhi haki ya kuomba ushahidi wa sifa na kusimamisha akaunti zinazosubiri uthibitisho.",
+      "section3Title": "3. Tabia ya Kitaalamu",
+      "section3Intro": "Unakubali:",
+      "section3Bullet1": "• Kudumisha mipaka inayofaa ya kitaalamu na wateja kila wakati",
+      "section3Bullet2": "• Kutoa huduma ndani ya wigo wako wa umahiri",
+      "section3Bullet3": "• Kujibu alama za hatari na wasiwasi wa ulinzi mara moja",
+      "section3Bullet4": "• Kudumisha usiri kulingana na kanuni yako ya kitaalamu na UK GDPR",
+      "section3Bullet5": "• Kutotumia Theralink kuomba wateja kwa huduma nje ya jukwaa kwa kukiuka vigezo hivi",
+      "section3Bullet6": "• Kuzingatia Sera ya Ulinzi ya Theralink na Sera ya Matumizi Yanayokubalika",
+      "section4Title": "4. Majukumu ya Data",
+      "section4Intro": "Kama Mdhibiti wa Data kwa data ya wateja wako (kulingana na Mkataba wa Uchakataji wa Data):",
+      "section4Bullet1": "• Una jukumu la kupata idhini inayofaa kutoka wateja",
+      "section4Bullet2": "• Unapaswa kudumisha rekodi zako mwenyewe kama inahitajika na chama chako cha kitaalamu",
+      "section4Bullet3": "• Haupaswi kuhamisha au kuhifadhi data ya mteja mahali pasipo salama",
+      "section4Bullet4": "• Unapaswa kumjulisha Theralink ikiwa unagundua uvujaji wa data unaoathiri wateja wako",
+      "section5Title": "5. Uwajibikaji wa Kliniki",
+      "section5Intro": "Theralink ni zana ya usimamizi wa taaluma na msaada wa mteja. Uwajibikaji wa kliniki kwa utunzaji wa mteja unabaki kabisa kwako. Theralink haitoi:",
+      "section5Bullet1": "• Usimamizi wa kliniki",
+      "section5Bullet2": "• Maamuzi ya kliniki kwa niaba yako",
+      "section5Bullet3": "• Dhamana ya usahihi wa maudhui ya maandalizi ya kipindi yaliyotengenezwa na AI",
+      "section5Bullet4": "• Dhima kwa matokeo ya kliniki",
+      "section6Title": "6. Vipengele Vinavyosaidiwa na AI",
+      "section6Intro": "Theralink inatoa maandalizi ya kipindi na ufahamu unaosaidiwa na AI. Unakubali kwamba:",
+      "section6Bullet1": "• Matokeo ya AI ni mapendekezo tu na yanapaswa kukaguliwa na hukumu ya kitaalamu",
+      "section6Bullet2": "• Maudhui yaliyotengenezwa na AI hayaundi ushauri wa kliniki",
+      "section6Bullet3": "• Una jukumu la maamuzi yoyote ya kliniki yaliyofanywa kwa kutumia taarifa zilizosaidiwa na AI",
+      "section7Title": "7. Usimamizi wa Kikundi cha Wenzako",
+      "section7Intro": "Ikiwa unasimamia Vikundi vya Msaada wa Wenzako, unakubali:",
+      "section7Bullet1": "• Kukamilisha mafunzo ya ulinzi yanayohitajika",
+      "section7Bullet2": "• Kufuata miongozo ya usimamizi wa Kikundi",
+      "section7Bullet3": "• Kuripoti matukio ya ulinzi kupitia kumbukumbu ya usimamizi",
+      "section7Bullet4": "• Kudumisha mipaka ya kitaalamu ndani ya mazingira ya kikundi",
+      "section8Title": "8. Ada na Malipo",
+      "section8Body": "Vipengele vya mtaalamu kwenye Theralink vinaweza kuwa chini ya ada za usajili au malipo kwa mteja kama ilivyoelezwa kwenye ratiba ya sasa ya bei. Theralink inahifadhi haki ya kubadilisha bei kwa taarifa ya siku 30.",
+      "section9Title": "9. Kukomeshwa",
+      "section9Intro": "Upande wowote unaweza kukomesha Mkataba huu kwa taarifa ya maandishi ya siku 30. Baada ya kukomeshwa:",
+      "section9Bullet1": "• Mahusiano ya mteja yatakomeshwa kwa namna iliyopangwa",
+      "section9Bullet2": "• Data ya mteja itadumishwa kwa siku 90 kisha kufutwa (isipokuwa wajibu wa kisheria unahitaji vinginevyo)",
+      "section9Bullet3": "• Unapaswa kuwajulisha wateja wako kuhusu mabadiliko",
+      "section10Title": "10. Ukomo wa Dhima",
+      "section10Intro": "Theralink inatoa jukwaa \"kama lilivyo\" na kwa kiwango cha juu zaidi kinachoruhusiwa na sheria inazuia dhima kwa:",
+      "section10Bullet1": "• Matokeo ya kliniki yanayotokana na matumizi yako ya jukwaa",
+      "section10Bullet2": "• Upotevu wa data zaidi ya ulinzi wa kiufundi wa busara",
+      "section10Bullet3": "• Vitendo au ukosefu wa vitendo vya wateja",
+      "section10Bullet4": "• Usumbufu wa huduma za wahusika wa tatu",
+      "section11Title": "11. Sheria Inayotumika",
+      "section11Body": "Mkataba huu unasimamiwa na sheria za England na Wales.",
+      "section12Title": "12. Mawasiliano",
+      "section12Body": "Msaada wa mtaalamu: info@theralinkapp.me",
+      "footerLine": "Theralink. Mkataba wa Mtaalamu. Ukurasa {{page}} wa {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Maswali ya Usalama",
+    "pageDescription": "Majibu ya maswali ya kawaida kuhusu jinsi Theralink inavyohifadhi, kusimba na kulinda taarifa yako.",
+    "backToTrust": "Rudi kwa Kituo cha Uaminifu",
+    "title": "Maswali ya Usalama",
+    "subtitle": "Majibu ya moja kwa moja kwa maswali wateja, watibabu na mashirika wanayouliza mara nyingi zaidi.",
+    "faq1": {
+      "q": "Data yangu imehifadhiwa wapi?",
+      "a": "Taarifa yako imehifadhiwa kwenye miundombinu ya wingu iliyosimamiwa (Supabase, inayotolewa kupitia Lovable Cloud), na data kuu ikiwekwa Uingereza na Umoja wa Ulaya. Pale msindikaji mdogo anapoendesha nje ya Uingereza, tunategemea Vifungu vya Kawaida vya Mkataba."
+    },
+    "faq2": {
+      "q": "Je, taarifa yangu imesimbwa?",
+      "a": "Ndiyo. Trafiki zote zimesimbwa wakati wa usafirishaji kwa kutumia TLS, na data imesimbwa wakati imehifadhiwa kwenye miundombinu iliyosimamiwa. Hifadhi nakala zinarithi usimbaji sawa. Hatutumii usimbaji wa mwanzo-hadi-mwisho, kwa sababu hiyo ingezuia vipengele vya kushiriki na msaada unaochagua kutumia."
+    },
+    "faq3": {
+      "q": "Nani anaweza kufikia taarifa yangu?",
+      "a": "Wewe pekee, na mtaalamu yeyote unayemchagua wazi kushiriki naye. Kanuni za ufikiaji zinatekelezwa kwenye kiwango cha hifadhidata, hivyo mtaalamu mmoja hawezi kuona wateja wa mtaalamu mwingine. Vitendo nyeti vya mtaalamu vinaandikwa kwenye kumbukumbu ya ukaguzi."
+    },
+    "faq4": {
+      "q": "Je, Theralink inauza data ya mtumiaji?",
+      "a": "Hapana. Hatuwahi kuuza au kukodisha taarifa za kibinafsi, na hatushiriki data na watangazaji au wauzaji wa uundaji wa wasifu."
+    },
+    "faq5": {
+      "q": "Je, AI inaweza kusoma taarifa yangu?",
+      "a": "Vipengele vya AI vinachakata tu maudhui yanayohitajika kutengeneza ulichoomba, kama tafakari au muhtasari. Maudhui yako ya afya ya akili hayatumiwi kamwe kufundisha miundo ya AI, na watoa huduma za miundo hawaidumishi kwa mafunzo."
+    },
+    "faq6": {
+      "q": "Akaunti yangu inalindwaje?",
+      "a": "Akaunti zinatumia uthibitisho salama na ukaguzi wa nenosiri lililovuja, uthibitisho wa hatua mbili wa kuchagua, na uwezo wa kutoka kwenye vifaa vingine wakati wowote."
+    },
+    "faq7": {
+      "q": "Je, watibabu wanaweza kuhamisha data yao?",
+      "a": "Ndiyo. Watibabu wanaweza kuhamisha ripoti za maendeleo ya mteja na nyaraka za kipindi kama PDF, na wanaweza kuomba uhamishaji kamili wa data ya akaunti yao kwa kutuma barua pepe kwetu."
+    },
+    "faq8": {
+      "q": "Nini kinatokea ikiwa kuna tukio la usalama?",
+      "a": "Tunafuata mchakato wa mwitikio wa tukio uliorekodiwa. Pale uvujaji wa data ya kibinafsi unapoathiri watumiaji, tunajulisha UK ICO ndani ya saa 72 pale inapohitajika na kujulisha watumiaji walioathirika moja kwa moja."
+    },
+    "faq9": {
+      "q": "Ninawezaje kuwasiliana na timu kuhusu faragha?",
+      "a": "Tuma barua pepe info@theralinkapp.me. Tunajibu maombi ya ulinzi wa data ndani ya mwezi mmoja."
+    },
+    "footerLine": "Bado una swali? Tuma barua pepe <1>info@theralinkapp.me</1> au soma ukurasa wa <2>Usalama na Faragha</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Rudi",
+    "headerTitle": "Jinsi Theralink inavyotumia AI",
+    "introBanner": "Muhtasari wa lugha rahisi wa mahali AI ipo kwenye Theralink, inafanya nini, haifanyi nini, na maudhui ya mteja yanapoenda hasa.",
+    "section1": {
+      "title": "AI inafanya nini",
+      "item1": "<1>Kabla ya ripoti ya kipindi chako kwa watibabu.</1> Tu ikiwa unaacha muhtasari wa AI za mtaalamu zikiwa zimewashwa kwenye Mipangilio. Karibu masaa 24 kabla ya kila kipindi kilichopangwa, kazi ya kiotomatiki inaunganisha siku 14 za mwisho za kujisajili za mteja (hisia, msongo, usingizi, nguvu, lebo za hisia, tafakari za maandishi ya bure), mada zinazojirudia, lebo za uzoefu wa maisha, na alama zozote za ulinzi kuwa simulizi ya sentensi 4-7 kwa mtaalamu.",
+      "item2": "<1>Wasaidizi wa ndani ya programu wa kuchagua.</1> Tafakari za baada ya kujisajili, mapendekezo ya udhibiti, ufahamu wa lengo, mazungumzo ya msaidizi wa \"Thera\", na msaidizi wa rasimu ya maelezo ya kipindi kwa watibabu. Kila moja inafanya kazi tu mtumiaji anapoiamsha wazi."
+    },
+    "section2": {
+      "title": "Uchunguzi wa hatari haufanywi na AI",
+      "para1": "Utambuzi wa lugha ya dharura ni uchunguzi wa maneno maalum uliokubalika unaoendesha ndani ya kivinjari (mfano \"nataka kufa\", \"nijiue\", \"nijidhuru\"). Kamwe haiutumi maudhui kwa modeli ya AI kufanya uamuzi huo. Linapolingana, Theralink inaonyesha mteja rasilimali za dharura za nchi yao. Ikiwa mteja ana mtaalamu aliyeunganika, ulinganifu huo pia unaunda alama ya hatari inayoonyeshwa kwa mtaalamu huyo ndani ya dashibodi yao.",
+      "para2": "<1>Alama ya hatari ni nini na si nini.</1> Alama inaundwa pale uchunguzi wa maneno unapolingana, wakati kujisajili kunarekodi hisia ya chini sana kwa siku kadhaa mfululizo, au mteja anachagua lebo ya hisia ya dharura wazi. Alama inaonekana kwenye dashibodi ya mtaalamu na, pale mtaalamu ana arifa za barua pepe zimewashwa, kwenye barua pepe ya arifa. Ni ishara ya juhudi bora kutazama, si ufuatiliaji wa wakati halisi: hakuna anayeangalia maandishi yako unapoyaandika, alama zinaweza kuonekana masaa au siku baadaye kulingana na wakati mtaalamu anafanya kazi tena, na Theralink kamwe haiwasiliana na huduma za dharura kwa niaba yako.",
+      "para3": "Uwajibikaji wa kliniki kwa hatari daima unabaki na mtaalamu. Theralink si huduma ya dharura. Ikiwa unaweza kuwa katika hatari ya haraka, tumia nambari yako ya dharura ya eneo lako au simu ya dharura kwa nchi yako."
+    },
+    "section3": {
+      "title": "Maudhui ya mteja yanaenda wapi",
+      "item1": "Maombi ya AI yanapitishwa kupitia <1>Lovable AI Gateway</1>, mchakataji upande wa seva. Kutoka hapo, maombi yanatumwa kwa <3>Google Gemini</3> (miundo ya Gemini). Maudhui hayatumwi kwa mtoa huduma mwingine wa AI.",
+      "item2": "Hatutumii maudhui yako kufundisha modeli yoyote, na hatumruhusu mtoa huduma wetu wa AI kufanya hivyo chini ya vigezo vya API vya biashara tunavyotegemea. Tunachapisha vigezo vya sasa vya mtoa huduma kwa ombi.",
+      "item3": "Maudhui ya kujisajili, jarida, na tafakari ya awali yanahifadhiwa kwenye hifadhidata ya Theralink, yamesimbwa yakiwa yamehifadhiwa, na usalama wa kiwango cha safu ili mtumiaji pekee (na mtaalamu wake pale aliunganika wazi) anaweza kuyasoma.",
+      "item4": "<1>Ujumbe wa moja kwa moja</1> kati ya mteja na mtaalamu <3>hautumwi kwa AI</3>. Unahifadhiwa, kuchunguzwa kwa maneno ya dharura ndani ya kivinjari, na kuonyeshwa kwa mtaalamu.",
+      "item5": "<1>Maandishi ya jarida na tafakari za faragha</1> yanatumwa kwa AI tu mtumiaji anapoamsha wazi kipengele cha AI juu yake. Kamwe hayatumwi kimya kwa uchambuzi."
+    },
+    "section4": {
+      "title": "AI haifanyi nini"
+    },
+    "doesNotDo": {
+      "item1": "Kutambua ugonjwa wa akili",
+      "item2": "Kubadilisha watibabu",
+      "item3": "Kufanya maamuzi ya kliniki",
+      "item4": "Kuagiza matibabu",
+      "item5": "Kubadilisha huduma za dharura",
+      "item6": "Kushiriki taarifa za faragha na watumiaji wengine",
+      "item7": "Kutathmini au kupima hatari ya kujiua au kujidhuru",
+      "item8": "Kutuma ujumbe kwa wateja kwa niaba ya mtaalamu",
+      "item9": "Kujifunza kutoka data yako kwa muda. Kila ombi halina kumbukumbu"
+    },
+    "section5": {
+      "title": "Uangalizi wa binadamu",
+      "body": "Watibabu wanabaki na jukumu la kila maamuzi ya kliniki. AI inaandika rasimu, kufupisha na kupendekeza; mtu anakagua, kuhariri na kuamua. Hakuna kilichotengenezwa na AI kinachotumwa kwa mteja au kuongezwa kwenye rekodi ya kliniki bila mtaalamu kuchagua kufanya hivyo. AI ni msaidizi, si daktari wa kliniki."
+    },
+    "section6": {
+      "title": "Kanuni za AI zinazowajibika"
+    },
+    "principles": {
+      "transparencyTitle": "Uwazi",
+      "transparencyBody": "Tunasema wazi mahali AI inapotumika na kinachokiona.",
+      "privacyTitle": "Faragha",
+      "privacyBody": "Hatutumii maudhui ya afya ya akili kufundisha miundo, na unaweza kuzima vipengele vya AI kabisa kwenye Mipangilio.",
+      "oversightTitle": "Uangalizi wa binadamu",
+      "oversightBody": "Hukumu ya kliniki daima inabaki na mtaalamu.",
+      "fairnessTitle": "Haki",
+      "fairnessBody": "Lugha na mapendekezo yanakaguliwa kuzuia ubaguzi au kutengwa.",
+      "improvementTitle": "Uboreshaji wa kudumu",
+      "improvementBody": "Matokeo yanakaguliwa na maagizo yanarekebishwa tunapojifunza.",
+      "safetyTitle": "Usalama",
+      "safetyBody": "Utambuzi wa hatari ni wa kukubalika, na rasilimali za dharura daima ni mgusso mmoja mbali."
+    },
+    "footerLine": "Una maswali kuhusu hii? Tuma barua pepe info@theralinkapp.me. Vigezo kamili vya data vipo kwenye Sera yetu ya Faragha na DPA. Tazama pia <1>Kituo cha Uaminifu</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Rudi kwa Kituo cha Uaminifu",
+    "pageTitle": "Usalama na Faragha",
+    "pageDescription": "Jinsi Theralink inavyohifadhi, kusimba na kulinda taarifa za afya ya akili, nani anaweza kuzifikia, na jinsi AI inavyotumika kwa uwajibikaji.",
+    "title": "Usalama na Faragha",
+    "lastReviewed": "Ilikaguliwa mwisho: {{date}}",
+    "intro": "Taarifa za afya ya akili zinastahili kiwango cha juu zaidi cha ulinzi. Theralink imebuniwa na usalama na faragha kiini chake, ili taarifa watu wanazotuamini zibaki za faragha, zinazodhibitiwa na salama. Ukurasa huu unasimamiwa na timu ya Theralink na unaelezea udhibiti tunaotekeleza leo.",
+    "section1": {
+      "title": "Jinsi data yako inavyohifadhiwa",
+      "body": "Taarifa za mteja zinahifadhiwa kwenye miundombinu ya wingu iliyosimamiwa (Supabase, kupitia Lovable Cloud), ikilindwa na usimbaji wakati wa usafirishaji, usimbaji wakati imehifadhiwa, uthibitisho salama, kanuni za ufikiaji za kiwango cha hifadhidata na mazoea ya kawaida ya kiutendaji ya kiwango cha sekta."
+    },
+    "section2": {
+      "title": "Taarifa yako",
+      "bullet1": "Hatuuzi kamwe taarifa za kibinafsi.",
+      "bullet2": "Taarifa yako inatumika tu kutoa huduma ya Theralink.",
+      "bullet3": "Watumiaji walioidhinishwa pekee wanaweza kufikia taarifa yao wenyewe.",
+      "bullet4": "Unabaki na udhibiti wa data yako ya kibinafsi, ikiwemo kufutwa."
+    },
+    "section3": {
+      "title": "AI na data yako",
+      "body": "AI inasaidia na tafakari za kibinafsi, mazoezi ya ustawi, msaada wa utawala na uzalishaji wa mtaalamu. AI kamwe haitambua ugonjwa wa akili, kubadilisha mtaalamu, kufanya maamuzi ya kliniki, kuagiza matibabu, au kufanya kazi bila uangalizi wa binadamu. Hukumu ya kliniki daima inabaki na mtaalamu.",
+      "readMore": "Soma ukurasa kamili wa <1>Uwazi wa AI</1>."
+    },
+    "section4": {
+      "title": "Usimbaji",
+      "transit": "<1>Wakati wa usafirishaji:</1> Trafiki zote zinatumika kupitia HTTPS na HSTS imewashwa. Hakuna sehemu za maandishi wazi.",
+      "atRest": "<1>Wakati imehifadhiwa:</1> Data imesimbwa na AES-256 kwenye miundombinu iliyosimamiwa. Hifadhi nakala zinarithi usimbaji sawa.",
+      "e2eeNote": "<1>Dokezo kuhusu usimbaji wa mwanzo-hadi-mwisho:</1> Hatutumii usimbaji wa kweli wa mwanzo-hadi-mwisho, kwa sababu kufanya hivyo kutamzuia mtaalamu wako kusoma unachochagua kushiriki naye, na kutavunja vipengele vya AI vinavyokusaidia kudhibiti kati ya vipindi. Badala yake, tunaweka data inayosomeka na jukwaa chini ya udhibiti mkali wa ufikiaji (tazama hapa chini)."
+    },
+    "section5": {
+      "title": "Udhibiti wa ufikiaji",
+      "bullet1": "Usalama wa Kiwango cha Safu unatekelezwa kwenye kila jedwali linaloshikilia data ya mtumiaji, kwenye kiwango cha hifadhidata. Mtaalamu hawezi kihalisi kuuliza data ya wateja wa mtaalamu mwingine, hata ikiwa kungekuwa na hitilafu kwenye msimbo wetu wa programu.",
+      "bullet2": "Majukumu yanaishi kwenye jedwali tofauti kutoka wasifu wa mtumiaji kuzuia mifumo ya kawaida ya kupandisha haki.",
+      "bullet3": "Vitendo nyeti vya mtaalamu (kutazama kujisajili kwa mteja, kufungua ripoti ya kabla ya kipindi chako) vinaandika kwenye kumbukumbu ya ukaguzi.",
+      "bullet4": "Kazi za edge zinathibitisha misimbo ya kipindi wazi. Hakuna uaminifu wa moja kwa moja wa kitambulisho chochote kilichotolewa na mtumiaji.",
+      "bullet5": "Sifa za mtaalamu na nyaraka zilizopakiwa zinaishi kwenye vyombo vya hifadhi vya faragha na kanuni wazi za kupakia zilizounganishwa na mnyororo wa uthibitisho."
+    },
+    "section6": {
+      "title": "Usalama wa akaunti",
+      "bullet1": "<1>Ulinzi wa nenosiri lililovuja:</1> Manenosiri mapya yanakaguliwa dhidi ya hifadhidata ya Have I Been Pwned. Manenosiri yaliyotumika tena au yaliyovuja yanakataliwa wakati wa kujisajili na wakati wa kubadilisha nenosiri.",
+      "bullet2": "<1>Uthibitisho wa hatua mbili (TOTP):</1> Unapatikana kwa kila akaunti kutoka sehemu ya usalama ya ukurasa wa Wasifu. Inapendekezwa sana kwa akaunti yoyote inayoshikilia data ya mteja.",
+      "bullet3": "<1>Hakuna kujisajili bila utambulisho.</1> Barua pepe na nenosiri, au kuingia kwa Google.",
+      "bullet4": "<1>Udhibiti wa kipindi:</1> Unaweza kutoka kwenye vifaa vingine vyote wakati wowote kutoka sehemu ya usalama ya ukurasa wako wa Wasifu.",
+      "bullet5": "<1>Kushiriki na mtaalamu:</1> Kila kitu unachoandika ni cha faragha kwako hadi uunganishe mtaalamu. Unapokubali mtaalamu, kujisajili kwako kunaonekana kwa mtaalamu huyo ili wawe na muktadha tangu mwanzo. Maandishi ya jarida na tafakari zinabaki za faragha isipokuwa uzishiriki moja baada ya nyingine, na kusimamisha muunganiko kunasimamisha kushiriki.",
+      "bullet6": "<1>Uhifadhi wa akaunti isiyo hai:</1> Akaunti zisizo hai kwa miezi 24 zinafutwa kwa upole, na kipindi cha neema cha siku 30 kabla ya kuondolewa kabisa. Wateja wanatumwa barua pepe kabla ya hatua zote mbili."
+    },
+    "section7": {
+      "title": "Makazi ya data",
+      "body": "Theralink inapatikana kimataifa. Mtoa huduma wetu wa miundombinu anapangisha hifadhidata kuu na uhifadhi wa faili katika Umoja wa Ulaya / Uingereza, na msaada unaweza kutolewa kutoka maeneo mengine. Pale msindikaji mdogo anapochakata data nje ya eneo hilo, tunategemea Vifungu vya Kawaida vya Mkataba. Ikiwa unahitaji uthibitisho wa maandishi wa eneo la sasa la upangishaji kwa mfumo maalum, wasiliana nasi na tutautoa."
+    },
+    "section8": {
+      "title": "Tusiyofanya kamwe",
+      "bullet1": "Hatuuzi au kukodisha data yoyote ya kibinafsi.",
+      "bullet2": "Hatutumii maudhui ya afya ya akili (tafakari, jarida, mazungumzo) kufundisha miundo ya AI. Mazungumzo yaliyotumwa kwa msaidizi wa AI hayadumishwi na mtoa huduma wa modeli kwa mafunzo.",
+      "bullet3": "Hatushiriki data na watangazaji au wauzaji wa uchambuzi wanaojenga wasifu za mtumiaji."
+    },
+    "section9": {
+      "title": "Haki zako",
+      "intro": "Popote unapoishi, unaweza kutuomba (haki hizi zinahakikishwa chini ya UK/EU GDPR na tunazitumia kwa watumiaji wote):",
+      "bullet1": "Kufikia nakala ya data yako.",
+      "bullet2": "Kurekebisha chochote kilicho kibaya.",
+      "bullet3": "Kufuta akaunti yako. hii inaondoa kujisajili kwako, tafakari, ujumbe, kazi na historia ya ukaguzi kote kwenye jukwaa.",
+      "bullet4": "Kuzuia au kupinga uchakataji.",
+      "bullet5": "Kuhamisha data yako kwenye huduma nyingine.",
+      "contactLine": "Wasiliana <1>info@theralinkapp.me</1>. Tunajibu ndani ya mwezi mmoja."
+    },
+    "section10": {
+      "title": "Wasindikaji wadogo",
+      "intro": "Hawa ni wahusika wa tatu pekee wanaogusa kamwe data ya mtumiaji, na tu kwa malengo machache yaliyoorodheshwa hapa chini."
+    },
+    "subprocessors": {
+      "headerProvider": "Mtoa Huduma",
+      "headerPurpose": "Lengo",
+      "headerRegion": "Eneo",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Hifadhidata, uthibitisho, uhifadhi wa faili, kazi za edge",
+      "row1Region": "EU / UK",
+      "row2Name": "Resend",
+      "row2Purpose": "Utoaji wa barua pepe za shughuli na uthibitisho",
+      "row2Region": "EU / US (SCCs zipo)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Malipo ya usajili wa mtaalamu (hakuna data ya mteja)",
+      "row3Region": "EU / US (SCCs zipo)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Majibu ya msaidizi wa AI. Hakuna mafunzo kwenye data ya mtumiaji.",
+      "row4Region": "EU / US (SCCs zipo)"
+    },
+    "section11": {
+      "title": "Ikiwa jambo litaharibika",
+      "body": "Tunafuata mchakato wa mwitikio wa tukio uliorekodiwa. Katika tukio la uvujaji wa data ya kibinafsi unaoathiri watumiaji, tutajulisha mamlaka inayofaa ya usimamizi (UK ICO kwa usajili wetu wa Uingereza, na msimamizi mwingine wowote unaotumika) ndani ya saa 72 pale inapohitajika na kujulisha watumiaji walioathirika moja kwa moja.",
+      "linksLine": "Soma sera kamili ya <1>mwitikio wa tukio</1>. Kuripoti udhaifu, tazama <2>ukurasa wetu wa ufichuzi wa kiwajibikaji</2>."
+    },
+    "section12": {
+      "title": "Kuzingatia sheria na nyaraka",
+      "linkPrivacyPolicy": "Sera ya Faragha",
+      "linkDpa": "Mkataba wa Uchakataji wa Data",
+      "linkDpia": "Tathmini ya Athari ya Ulinzi wa Data (DPIA)",
+      "linkSafeguarding": "Sera ya Ulinzi",
+      "linkAcceptableUse": "Sera ya Matumizi Yanayokubalika",
+      "linkTerms": "Vigezo vya Matumizi",
+      "icoLine": "Usajili wa mdhibiti wa data wa UK ICO: <1>{{number}}</1>",
+      "contactLabel": "Mawasiliano ya Ulinzi wa Data:"
+    },
+    "section13": {
+      "title": "Vikomo vya kweli",
+      "body": "Kwa sasa hatuna vyeti vya SOC 2 au ISO 27001, na bado hatujaamuru ripoti huru ya uchunguzi wa kujiingiza. Tunategemea hali ya kuzingatia ya mtoa huduma wetu wa miundombinu iliyosimamiwa na udhibiti wa usalama ulioelezwa kwenye ukurasa huu. Tutakapokua, tutaongeza uthibitisho huo wa nje na kuuchapisha hapa."
+    },
+    "section14": {
+      "title": "Unahitaji msaada?",
+      "body": "Una maswali kuhusu faragha au usalama? Wasiliana nasi kwa <1>info@theralinkapp.me</1>. Unaweza pia kusoma <2>Maswali ya Usalama</2>."
+    }
+  }
+}

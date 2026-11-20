@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Dashibodi ya Usimamizi",
+    "backToDashboard": "Dashibodi"
+  },
+  "moderatorPage": {
+    "heading": "Dashibodi ya Msimamizi",
+    "description": "Simamia vikundi, kagua alama, na linda usalama wa jamii.",
+    "flagsFull": "Alama za Hatari",
+    "flagsShort": "Alama",
+    "circles": "Vikundi",
+    "strikes": "Onyo",
+    "logs": "Kumbukumbu",
+    "couldNotLoad": "Imeshindwa kupakia {{what}}",
+    "tryAgain": "Tafadhali jaribu tena.",
+    "flagResolved": "Alama imetatuliwa",
+    "flagResolvedDescription": "Alama ya hatari imewekwa alama kuwa imetatuliwa.",
+    "genericError": "Hitilafu",
+    "failedToResolveFlag": "Imeshindwa kutatua alama.",
+    "strikeAdded": "Onyo limeongezwa",
+    "strikeCount": "Mtumiaji sasa ana onyo {{count}}.",
+    "failedToAddStrike": "Imeshindwa kuongeza onyo.",
+    "alreadyObserving": "Unatazama tayari",
+    "alreadyObservingDescription": "Wewe tayari ni mtazamaji kwenye kikundi hiki.",
+    "joinedAsObserver": "Umejiunga kama mtazamaji",
+    "joinedAsObserverDescription": "Sasa unaweza kufikia kiungo cha mkutano wa kikundi hiki.",
+    "failedToJoinObserver": "Imeshindwa kujiunga kama mtazamaji.",
+    "leftCircle": "Umeondoka kikundi",
+    "leftCircleDescription": "Haufuatilii tena kikundi hiki.",
+    "failedToLeaveCircle": "Imeshindwa kuondoka kikundi.",
+    "noMeetingLink": "Hakuna kiungo cha mkutano",
+    "noMeetingLinkDescription": "Kiungo cha mkutano hakipatikani kwa kikundi hiki.",
+    "riskFlagsLoadLabel": "alama za hatari",
+    "moderationLogsLoadLabel": "kumbukumbu za usimamizi",
+    "circlesLoadLabel": "vikundi"
+  },
+  "tabs": {
+    "flags": "Alama za Hatari",
+    "circles": "Vikundi Vyangu",
+    "strikes": "Onyo",
+    "logs": "Kumbukumbu"
+  },
+  "stats": {
+    "openFlags": "Alama Zilizo Wazi",
+    "assignedCircles": "Vikundi Vilivyopangiwa",
+    "totalStrikes": "Jumla ya Onyo",
+    "resolvedToday": "Zilizotatuliwa Leo"
+  },
+  "flags": {
+    "title": "Foleni ya Alama za Hatari",
+    "noFlags": "Hakuna alama zilizo wazi",
+    "priority": "Kipaumbele",
+    "high": "Juu",
+    "medium": "Kati",
+    "low": "Chini",
+    "review": "Kagua",
+    "resolve": "Tatua",
+    "escalate": "Peleka kwa Msimamizi Mkuu",
+    "user": "Mtumiaji",
+    "reason": "Sababu",
+    "createdAt": "Iliwekwa Alama",
+    "cardLabel": "Alama ya Hatari",
+    "active": "Inatumika",
+    "userMeta": "Mtumiaji: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Tatua Alama ya Hatari",
+    "resolveDialogDescription": "Ongeza maelezo kuhusu jinsi alama hii ilivyotatuliwa.",
+    "notesPlaceholder": "Maelezo ya utatuzi (si lazima)...",
+    "cancel": "Ghairi",
+    "resolving": "Inatatua...",
+    "markResolved": "Weka Alama Imetatuliwa"
+  },
+  "circles": {
+    "title": "Vikundi Vilivyopangiwa",
+    "noCircles": "Hakuna vikundi vilivyopangiwa",
+    "nextSession": "Kipindi Kijacho",
+    "members": "Wanachama",
+    "observe": "Tazama",
+    "notes": "Maelezo ya Kipindi"
+  },
+  "strikes": {
+    "title": "Onyo za Watumiaji",
+    "issueStrike": "Toa Onyo",
+    "reason": "Sababu",
+    "violationType": "Aina ya Ukiukaji",
+    "user": "Mtumiaji",
+    "issuedBy": "Imetolewa Na",
+    "issuedAt": "Imetolewa Tarehe",
+    "noStrikes": "Hakuna onyo zilizotolewa"
+  },
+  "logs": {
+    "title": "Kumbukumbu za Usimamizi",
+    "noLogs": "Hakuna kumbukumbu",
+    "action": "Kitendo",
+    "moderator": "Msimamizi",
+    "timestamp": "Muda",
+    "details": "Maelezo"
+  },
+  "violations": {
+    "harassment": "Unyanyasaji",
+    "spam": "Taka",
+    "inappropriateContent": "Maudhui Yasiyofaa",
+    "privacyViolation": "Ukiukaji wa Faragha",
+    "other": "Nyingine"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Msimamizi",
+    "roleShort": "Msim.",
+    "dashboard": "Dashibodi"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Alama za Hatari Zinazotumika",
+    "activeCircles": "Vikundi Vinavyotumika",
+    "recentLogs": "Kumbukumbu za Hivi Karibuni",
+    "usersWithStrikes": "Watumiaji Wenye Onyo"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Hakuna kumbukumbu za usimamizi bado."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Hakuna vikundi vinavyopatikana."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Hakuna alama za hatari zinazotumika. Kazi nzuri!"
+  },
+  "observableCircleCard": {
+    "observing": "Inatazamwa",
+    "members": "{{count}}/10",
+    "joinMeeting": "Jiunge na Mkutano",
+    "leaving": "Inaondoka...",
+    "leave": "Ondoka",
+    "joining": "Inajiunga...",
+    "observe": "Tazama"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Mtumiaji",
+    "strikeCount_one": "onyo {{count}}",
+    "strikeCount_other": "onyo {{count}}",
+    "addStrike": "Ongeza Onyo",
+    "confirmTitle": "Ongeza Onyo",
+    "confirmDescription": "Una hakika unataka kuongeza onyo kwa {{name}}? Kwa sasa wana onyo {{count}}.",
+    "defaultUserLower": "mtumiaji huyu",
+    "cancel": "Ghairi",
+    "adding": "Inaongeza..."
+  },
+  "strikesTab": {
+    "noStrikes": "Hakuna watumiaji wenye onyo."
+  }
+}

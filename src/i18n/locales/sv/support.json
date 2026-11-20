@@ -1,0 +1,281 @@
+{
+  "officialPage": {
+    "pageTitle": "Officiell Theralink | Verifiera vår domän och kontakter",
+    "pageDescription": "Hur du bekräftar att du använder den officiella Theralink-webbplatsen och kontaktar en äkta Theralink-adress.",
+    "trustCentre": "← Förtroendecenter",
+    "heading": "Officiell Theralink",
+    "intro": "Theralink är en produkt för mentalt välmående mellan sessioner. Människor kan använda den på egen hand för att checka in, reflektera och upptäcka mönster, och kan välja att dela utvald information med en terapeut om en anslutning finns.",
+    "officialDomainTitle": "Officiell domän",
+    "officialDomainBody": "Vår enda officiella webbplats är <1>{{domain}}</1> (inklusive <3>www.{{domain}}</3>). Kontrollera adressfältet innan du loggar in eller delar något personligt.",
+    "confirmedEmailsTitle": "Bekräftade e-postadresser",
+    "notFromUs": "Alla e-postmeddelanden som inte slutar med <1>@{{domain}}</1> kommer inte från oss.",
+    "neverAskTitle": "Vad vi aldrig kommer att be om",
+    "neverAskBody": "Theralink kommer aldrig att be om ditt lösenord eller en engångsautentiseringskod via e-post, meddelande eller telefon. Om du får en sådan begäran, svara inte och rapportera den till <1>{{email}}</1>.",
+    "beforeSharingTitle": "Innan du delar något känsligt",
+    "beforeSharingBody": "Bekräfta domänen, bekräfta avsändaradressen och öppna Theralink direkt istället för via en länk du har fått skickad. Officiella sociala konton kommer att listas här när de har bekräftats.",
+    "footerDisclaimer": "Theralink är inte en akut- eller krisjourtjänst och övervakas inte kontinuerligt.",
+    "findCrisisSupport": "Hitta krisstöd"
+  },
+  "header": {
+    "title": "Chatta med Thera",
+    "backToDashboard": "Instrumentpanel"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Fel vid röstinmatning",
+    "voiceErrors": {
+      "notAllowed": "Mikrofonåtkomst nekad. Aktivera den i din webbläsares inställningar.",
+      "noSpeech": "Inget tal upptäcktes. Försök igen.",
+      "audioCapture": "Ingen mikrofon hittades. Kontrollera din enhet.",
+      "network": "Nätverksfel. Kontrollera din anslutning.",
+      "default": "Röstinmatningen misslyckades. Försök igen."
+    },
+    "transcribing": "Transkriberar...",
+    "listeningSpeakNow": "Lyssnar... prata nu",
+    "aiDisclaimer": "Theralink kan göra fel. Inte ett substitut för professionell vård."
+  },
+  "chat": {
+    "placeholder": "Meddelande till Thera...",
+    "limitReachedPlaceholder": "Daglig gräns nådd - uppgradera för att fortsätta",
+    "send": "Skicka",
+    "typing": "Thera skriver...",
+    "newConversation": "Nytt samtal",
+    "conversations": "Samtal",
+    "noConversations": "Inga samtal än",
+    "startChat": "Starta ett samtal",
+    "welcomeTitle": "Hur kan jag hjälpa dig idag?",
+    "defaultGreeting": "Hej. Vad tänker du på?"
+  },
+  "messages": {
+    "welcome": "Hej! Jag är Thera, och jag är här för dig. Hur känner du dig idag?",
+    "error": "Förlåt, något gick fel. Försök igen.",
+    "limit": "Du har nått din dagliga meddelandegräns.",
+    "limitReached": "Daglig gräns nådd",
+    "upgradePrompt": "Uppgradera till Premium för obegränsade samtal med mig.",
+    "loadError": "Fel vid inläsning av samtal",
+    "tryAgain": "Försök igen",
+    "signInRequired": "Logga in för att chatta med Thera",
+    "signInRequiredDesc": "Dina samtal är privata för ditt konto.",
+    "rateLimited": "För många förfrågningar. Vänta en stund och försök igen.",
+    "paymentRequired": "Tjänsten är tillfälligt otillgänglig. Försök igen senare.",
+    "serviceUnavailable": "Thera är tillfälligt otillgänglig. Försök igen om en stund.",
+    "connectionFailed": "Det gick inte att ansluta",
+    "emptyResponse": "Thera tar en stund. Försök skicka det igen.",
+    "timeoutTitle": "Thera tar en stund",
+    "timeoutDesc": "Inget svar än. Försök igen.",
+    "retryHint": "Det meddelandet gick inte igenom. Försök igen.",
+    "connectionIssue": "Anslutningsproblem",
+    "deleteError": "Fel vid borttagning av samtal"
+  },
+  "suggestions": {
+    "title": "Föreslagna ämnen",
+    "anxiety": "Jag känner mig ängslig över en kommande situation",
+    "moodPatterns": "Hjälp mig förstå mina stämningsmönster",
+    "groundingTechniques": "Vilka jordningstekniker finns det?",
+    "stressManagement": "Hur kan jag hantera stress bättre?",
+    "stress": "Jag är stressad över jobbet",
+    "sleep": "Jag kan inte sova bra",
+    "mood": "Mitt humör har varit lågt",
+    "relationships": "Jag har relationsproblem"
+  },
+  "disclaimer": {
+    "title": "Friskrivning för AI-stöd",
+    "text": "Thera erbjuder stödjande samtal men är inte en ersättning för professionell psykiatrisk vård. Om du befinner dig i en krissituation, vänd dig till en vårdprofessional eller räddningstjänsten."
+  },
+  "feedback": {
+    "helpful": "Var detta till hjälp?",
+    "yes": "Ja",
+    "no": "Nej",
+    "thankYou": "Tack för din feedback"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink är inte en akut- eller krisjourtjänst och övervakas inte kontinuerligt. Om du kan vara i omedelbar fara, kontakta räddningstjänsten nu.",
+    "ariaLabel": "Krisstöd",
+    "chooseCountry": "Välj ditt land för att se relevant stöd",
+    "searchCountries": "Sök länder",
+    "noCountryFound": "Inget land hittades.",
+    "showingSupportFor": "Visar stöd för {{country}}.",
+    "browserSuggests": "Din webbläsare föreslår {{country}}.",
+    "useCountry": "Använd {{country}}",
+    "immediateDangerTitle": "Om du kan vara i omedelbar fara",
+    "callNumber": "Ring {{number}} ({{label}})",
+    "callLine": "Ring {{number}}",
+    "textLine": "SMS {{number}}",
+    "chatOnline": "Chatta online (öppnar {{hostname}})",
+    "sourceLine": "Källa: {{source}} · Senast verifierad {{lastVerified}} · Nästa granskning {{nextReview}}",
+    "verifiedElsewhere": "Verifierade hjälplinjer för {{country}} finns listade i vår partnerkatalog.",
+    "contactLocalEmergency": "Kontakta ditt lokala larmnummer om du kan vara i omedelbar fara, eller öppna katalogen nedan för hjälplinjer i {{country}}.",
+    "openDirectory": "Öppna {{name}} (lämnar Theralink)",
+    "directoryDescription": "En gratis katalog med verifierade hjälplinjer i över 130 länder.",
+    "emergencyLabel": "Räddningstjänst",
+    "hours24_7": "24 timmar om dygnet, alla dagar",
+    "lines": {
+      "lifeline988": {
+        "description": "Gratis, konfidentiellt stöd för personer i nöd."
+      },
+      "samaritans": {
+        "description": "Någon att prata med, oavsett vad du går igenom."
+      },
+      "shout": {
+        "description": "Textbaserat stöd om det känns för mycket att prata högt."
+      },
+      "nhs111": {
+        "description": "Akut medicinsk hjälp och hjälp för psykisk hälsa som inte är livshotande."
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Behöver du akut hjälp?",
+    "dialogTitle": "Akut stöd"
+  },
+  "supportLink": {
+    "defaultLabel": "kontakta Theralink-teamet"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Jag märkte att du uppdaterade vad du bär på. Berätta mer om vad som har hänt.",
+      "chips": [
+        "Var ska jag börja?",
+        "Något har förändrats",
+        "Sitt med mig"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Du öppnade dagens fokus. Vad känns mest levande för dig i det just nu?",
+      "chips": [
+        "Prata igenom det",
+        "Jag känner mig fast",
+        "Hjälp mig börja"
+      ]
+    },
+    "rightNow": {
+      "content": "Du kom hit från Just nu. Vad händer i din kropp eller ditt sinne just nu?",
+      "chips": [
+        "Jag behöver lugna ner mig",
+        "Jag känner mig överväldigad",
+        "Låt oss sakta ner"
+      ]
+    },
+    "laterToday": {
+      "content": "Du öppnade Senare idag. Hur vill du att resten av dagen ska kännas?",
+      "chips": [
+        "Jag behöver en plan",
+        "Jag är orolig för senare",
+        "Hjälp mig hålla takten"
+      ]
+    },
+    "tonight": {
+      "content": "Du öppnade kvällens steg. Vad kändes tyngst idag?",
+      "chips": [
+        "Hjälp mig varva ner",
+        "Jag kan inte sova",
+        "Reflektera med mig"
+      ]
+    },
+    "reflection": {
+      "content": "Du är på väg in i reflektion. Vad skulle hjälpa mest, att bena ut något eller bara bli hörd?",
+      "chips": [
+        "Bara lyssna",
+        "Hjälp mig bena ut det",
+        "Namnge vad jag känner"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Du kom från en dagboksfråga. Vill du prata igenom det som kommer upp innan du skriver?",
+      "chips": [
+        "Låt oss prata om det",
+        "Hjälp mig hitta ord",
+        "Hoppa över och skriv"
+      ]
+    },
+    "notification": {
+      "content": "Du kom hit från en avisering. Vad fick dig att trycka vidare?",
+      "chips": [
+        "En känsla",
+        "Något hände",
+        "Bara checkar in"
+      ]
+    },
+    "moodInsight": {
+      "content": "Du öppnade detta från en humörinsikt. Har något förändrats sedan din senaste incheckning?",
+      "chips": [
+        "Ja, mycket",
+        "Lite",
+        "Inte direkt"
+      ]
+    },
+    "moment": {
+      "content": "Du kom precis från: ”{{label}}”. Vill du stanna kvar med det, eller gå vidare genom det som finns under?",
+      "chips": [
+        "Stanna kvar med det",
+        "Vad finns under?",
+        "Jorda mig"
+      ]
+    },
+    "focusComplete": {
+      "content": "Du arbetade igenom dagens plan. Hur känner du dig egentligen nu när det är klart?",
+      "chips": [
+        "Lättare",
+        "Fortfarande tungt",
+        "Någonstans mitt emellan"
+      ]
+    },
+    "pulse": {
+      "content": "Du checkade precis in med en snabb puls. Vad finns under det just nu?",
+      "chips": [
+        "Prata igenom det",
+        "Jag behöver en hand",
+        "Bara checkar in"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Du kom hit från en jordningsövning. Oavsett om det hjälpte eller inte, jag är här, berätta vad som pågår.",
+      "chips": [
+        "Fortfarande kämpar",
+        "Det hjälpte lite",
+        "Jag behöver prata"
+      ]
+    },
+    "carryingUpdateWithLabel": "Jag namngav precis \"{{label}}\" som det som skriker högst. Jag skulle vilja prata igenom det.",
+    "withRef": {
+      "content": "Jag kan se vad du precis höll på att arbeta igenom: \"{{ref}}\". Låt oss fortsätta därifrån.",
+      "chips": [
+        "Låt oss fortsätta",
+        "Något har förändrats",
+        "Börja om istället"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Privat för dig",
+    "newChatLabel": "Ny chatt",
+    "historyLabel": "Historik",
+    "history": {
+      "subtitle": "Här för dig, alltid."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Prata igenom det. Jag lyssnar.",
+      "adjustTone": "Justera tonläge och pronomen"
+    },
+    "crisisDialog": {
+      "title": "Din säkerhet är viktigast",
+      "description": "Det låter som att du kan gå igenom något allvarligt. Thera är inte utrustad för krisstöd. vänd dig till omedelbar professionell hjälp.",
+      "resourcesLabel": "Krisresurser:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (gratis, dygnet runt)",
+      "shout": "📱 Shout: SMS HELLO till 85258",
+      "international": "🌍 Internationellt: besök /get-help",
+      "viewAllResources": "Visa alla krisresurser",
+      "continueAnyway": "Fortsätt chatta med Thera trots allt"
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Tack för att du checkade in. Jag kan se din incheckning, så vi kan fortsätta därifrån. Vad känns mest värt att prata om just nu?",
+    "noTopic": "Tack för att du checkade in. Jag kan se din incheckning, så vi kan fortsätta därifrån. Vad känns mest värt att prata om just nu?",
+    "chips": [
+      "Det finns mer till det",
+      "Jag behöver bara ventilera",
+      "Sitt med mig en stund"
+    ]
+  }
+}

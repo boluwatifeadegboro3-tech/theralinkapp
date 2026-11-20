@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "رازداری",
+    "terms": "شرائط",
+    "contact": "رابطہ",
+    "getHelp": "مدد حاصل کریں"
+  },
+  "backToHome": "ہوم پیج پر واپس جائیں",
+  "secondaryContent": "ثانوی مواد",
+  "featureExplainer": {
+    "whatIsX": "{{title}} کیا ہے؟",
+    "whatItIs": "یہ کیا ہے",
+    "whatItDoes": "یہ کیا کرتا ہے",
+    "whenToUseIt": "اسے کب استعمال کریں"
+  },
+  "nextStep": {
+    "eyebrow": "اگلا مرحلہ",
+    "defaultPrompt": "آپ اگلا کام کیا کرنا چاہیں گے؟",
+    "checkIn": "چیک ان کریں",
+    "journal": "اس کے بارے میں جرنل لکھیں",
+    "skill": "ایک مہارت آزمائیں",
+    "circle": "ایک سرکل دیکھیں",
+    "dashboard": "ڈیش بورڈ پر واپس جائیں"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "یہ کس لیے ہے"
+  }
+}

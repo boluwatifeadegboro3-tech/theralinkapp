@@ -1,0 +1,281 @@
+{
+  "officialPage": {
+    "pageTitle": "Theralink Nkeonwe | Chọpụta ngalaba na kọntaktị anyị",
+    "pageDescription": "Otu esi akwado na ị na-eji webụsaịtị Theralink nkeonwe ma na-akpọtụrụ adreesị Theralink dị n'ezie.",
+    "trustCentre": "← Ebe Ntụkwasị Obi",
+    "heading": "Theralink Nkeonwe",
+    "intro": "Theralink bụ ngwaahịa ahụike uche n'etiti nnọkọ. Ndị mmadụ nwere ike iji ya n'onwe ha itinye aka, tụgharịa uche na ịmata usoro, ma nwee ike ịhọrọ ikekọrịta ozi ụfọdụ na ọgụgụ isi ebe njikọ dị.",
+    "officialDomainTitle": "Ngalaba nkeonwe",
+    "officialDomainBody": "Naanị webụsaịtị nkeonwe anyị bụ <1>{{domain}}</1> (gụnyere <3>www.{{domain}}</3>). Lelee ahịrị adreesị tupu ị banye ma ọ bụ kesaa ihe ọ bụla banyere onwe gị.",
+    "confirmedEmailsTitle": "Adreesị email akwadoro",
+    "notFromUs": "Email ọ bụla na-adịghị ejedebe na <1>@{{domain}}</1> esighị n'aka anyị.",
+    "neverAskTitle": "Ihe anyị na-agaghị arịọ",
+    "neverAskBody": "Theralink agaghị arịọ paswọọdụ gị ma ọ bụ koodu nkwenye otu oge site na email, ozi, ma ọ bụ ekwentị. Ọ bụrụ na ị natara arịrịọ dị otú ahụ, azaghachila, kọọ ya na <1>{{email}}</1>.",
+    "beforeSharingTitle": "Tupu ị kesaa ihe ọ bụla dị oke mkpa",
+    "beforeSharingBody": "Kwado ngalaba ahụ, kwado adreesị onye zipụrụ, ma meghee Theralink kpọmkwem karịa site na njikọ e zigara gị. A ga-edepụta akaụntụ mmekọrịta ọha nkeonwe ebe a ozugbo akwadoro ha.",
+    "footerDisclaimer": "Theralink abụghị ọrụ mberede ma ọ bụ ọrụ mberede uche, a naghị enyocha ya mgbe niile.",
+    "findCrisisSupport": "Chọta nkwado mberede"
+  },
+  "header": {
+    "title": "Kparịta Ụka na Thera",
+    "backToDashboard": "Dashboard"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Njehie ntinye olu",
+    "voiceErrors": {
+      "notAllowed": "Ajụrụ ohere mikrophon. Biko gbanye ya na ntọala njem ịntanetị gị.",
+      "noSpeech": "Achọpụtaghị okwu ọ bụla. Biko nwaa ọzọ.",
+      "audioCapture": "Achọtaghị mikrophon. Biko lelee ngwaọrụ gị.",
+      "network": "Njehie netwọk. Biko lelee njikọ gị.",
+      "default": "Ntinye olu dara. Biko nwaa ọzọ."
+    },
+    "transcribing": "Na-edeghachi ya n'ederede...",
+    "listeningSpeakNow": "Na-ege ntị... kwuo okwu ugbu a",
+    "aiDisclaimer": "Theralink nwere ike ịmehie. Ọ bụghị ihe na-anọchi anya nlekọta ọkachamara."
+  },
+  "chat": {
+    "placeholder": "Zipu ozi na Thera...",
+    "limitReachedPlaceholder": "Erutela oke ụbọchị - gbagoo iji gaa n'ihu",
+    "send": "Zipu",
+    "typing": "Thera na-ede ozi...",
+    "newConversation": "Mkparịta Ụka Ọhụrụ",
+    "conversations": "Mkparịta Ụka",
+    "noConversations": "Ọ nweghị mkparịta ụka ugbu a",
+    "startChat": "Malite mkparịta ụka",
+    "welcomeTitle": "Kedu ka m ga-esi nyere gị aka taa?",
+    "defaultGreeting": "Ndewo. Gịnị dị n'uche gị?"
+  },
+  "messages": {
+    "welcome": "Ndewo! Abụ m Thera, anọkwa m ebe a maka gị. Kedu ka ị na-adị taa?",
+    "error": "Ndo, ihe gara ezighị ezi. Biko nwaa ọzọ.",
+    "limit": "Erutela oke ozi ụbọchị gị.",
+    "limitReached": "Erutela oke ụbọchị",
+    "upgradePrompt": "Gbagoo na Premium maka mkparịta ụka na-enweghị oke na m.",
+    "loadError": "Njehie ibubata mkparịta ụka",
+    "tryAgain": "Biko nwaa ọzọ",
+    "signInRequired": "Banye iji kparịta ụka na Thera",
+    "signInRequiredDesc": "Mkparịta ụka gị bụ nzuzo nye akaụntụ gị.",
+    "rateLimited": "Arịrịọ ka ukwuu. Biko chere ntakịrị oge ma nwaa ọzọ.",
+    "paymentRequired": "Ọrụ adịghị ugbu a nwa oge. Biko nwaa ọzọ ma emechaa.",
+    "serviceUnavailable": "Thera adịghị ugbu a nwa oge. Biko nwaa ọzọ n'oge na-adịghị anya.",
+    "connectionFailed": "Enweghị ike ijikọ",
+    "emptyResponse": "Thera na-ewe ntakịrị oge. Biko nwaa izipu ya ọzọ.",
+    "timeoutTitle": "Thera na-ewe ntakịrị oge",
+    "timeoutDesc": "Enwebeghị nzaghachi. Biko nwaa ọzọ.",
+    "retryHint": "Ozi ahụ agabigaghị. Biko nwaa ọzọ.",
+    "connectionIssue": "Nsogbu njikọ",
+    "deleteError": "Njehie ihichapụ mkparịta ụka"
+  },
+  "suggestions": {
+    "title": "Isiokwu A Tụrụ Aro",
+    "anxiety": "Enwere m nchegbu banyere ọnọdụ na-abịa",
+    "moodPatterns": "Nyere m aka ghọta usoro mmụọ m",
+    "groundingTechniques": "Gịnị bụ ụfọdụ usoro idozi onwe?",
+    "stressManagement": "Kedu ka m ga-esi jikwaa nrụgide nke ọma karịa?",
+    "stress": "Enwere m nrụgide banyere ọrụ",
+    "sleep": "Enweghị m ike ihi ụra nke ọma",
+    "mood": "Mmụọ m adịla ala",
+    "relationships": "Enwere m nsogbu mmekọrịta"
+  },
+  "disclaimer": {
+    "title": "Nkwuputa Nkwado AI",
+    "text": "Thera na-enye mkparịta ụka na-akwado mana ọ bụghị ihe na-anọchi anya nlekọta ahụike uche ọkachamara. Ọ bụrụ na ị nọ n'ihe mberede, biko kpọtụrụ ọkachamara ahụike uche ma ọ bụ ọrụ mberede."
+  },
+  "feedback": {
+    "helpful": "Nke a baara gị uru?",
+    "yes": "Ee",
+    "no": "Mba",
+    "thankYou": "Daalụ maka nzaghachi gị"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink abụghị ọrụ mberede ma ọ bụ ọrụ mberede uche, a naghị enyocha ya mgbe niile. Ọ bụrụ na ị nwere ike ịnọ n'ihe egwu ozugbo, kpọtụrụ ọrụ mberede mpaghara gị ugbu a.",
+    "ariaLabel": "Nkwado mberede",
+    "chooseCountry": "Họrọ mba gị iji hụ nkwado dabara adaba",
+    "searchCountries": "Chọọ mba",
+    "noCountryFound": "Ahụghị mba ọ bụla.",
+    "showingSupportFor": "Na-egosi nkwado maka {{country}}.",
+    "browserSuggests": "Njem ịntanetị gị na-atụ aro {{country}}.",
+    "useCountry": "Jiri {{country}}",
+    "immediateDangerTitle": "Ọ bụrụ na ị nwere ike ịnọ n'ihe egwu ozugbo",
+    "callNumber": "Kpọọ {{number}} ({{label}})",
+    "callLine": "Kpọọ {{number}}",
+    "textLine": "Zipu text {{number}}",
+    "chatOnline": "Kparịta ụka n'ịntanetị (na-emeghe {{hostname}})",
+    "sourceLine": "Isi mmalite: {{source}} · Enyochara ikpeazụ {{lastVerified}} · Nleba anya na-esote {{nextReview}}",
+    "verifiedElsewhere": "Ahịrị enyemaka akwadoro maka {{country}} dị na ndepụta ndị mmekọ anyị.",
+    "contactLocalEmergency": "Kpọtụrụ nọmba mberede mpaghara gị ọ bụrụ na ị nwere ike ịnọ n'ihe egwu ozugbo, ma ọ bụ meghee ndepụta dị n'okpuru maka ahịrị enyemaka na {{country}}.",
+    "openDirectory": "Meghee {{name}} (ọ na-ahapụ Theralink)",
+    "directoryDescription": "Ndepụta n'efu nke ahịrị enyemaka akwadoro na mba karịrị 130.",
+    "emergencyLabel": "Ọrụ mberede",
+    "hours24_7": "Awa 24, kwa ụbọchị",
+    "lines": {
+      "lifeline988": {
+        "description": "Nkwado n'efu, nzuzo maka ndị nọ n'ihe mgbu."
+      },
+      "samaritans": {
+        "description": "Onye ị ga-agwa okwu, n'agbanyeghị ihe ị na-agafe."
+      },
+      "shout": {
+        "description": "Nkwado dabere na text ma ọ bụrụ na ikwu okwu dara ụda yiri ka ọ dị oke ukwuu."
+      },
+      "nhs111": {
+        "description": "Enyemaka dọkịta na ahụike uche mberede nke na-abụghị ihe yiri ndụ n'ihe egwu."
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Ị chọrọ enyemaka ngwa ngwa?",
+    "dialogTitle": "Nkwado ngwa ngwa"
+  },
+  "supportLink": {
+    "defaultLabel": "kpọtụrụ ndị otu Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Achọpụtara m na ị melitere ihe ị na-ebu. Gwa m ihe ọzọ banyere ihe na-emekarị.",
+      "chips": [
+        "Ebee ka m ga-amalite?",
+        "Otu ihe gbanwere",
+        "Nọnyere m"
+      ]
+    },
+    "todaysFocus": {
+      "content": "I meghere ihe ị lekwasịrị anya taa. Gịnị kacha dị ndụ nye gị n'ime ya ugbu a?",
+      "chips": [
+        "Kwuo okwu banyere ya",
+        "Ọ na-adị m ka m kwụsịrị n'otu ebe",
+        "Nyere m aka malite"
+      ]
+    },
+    "rightNow": {
+      "content": "Ị si na Right Now bịa ebe a. Gịnị na-eme n'ahụ́ gị ma ọ bụ uche gị ugbu a?",
+      "chips": [
+        "Achọrọ m idajụ onwe m",
+        "Ihe na-eju m",
+        "Ka anyị dajụọ"
+      ]
+    },
+    "laterToday": {
+      "content": "I meghere Later Today. Kedu ka ị chọrọ ka ụbọchị fọdụrụ dị?",
+      "chips": [
+        "Achọrọ m atụmatụ",
+        "Enwere m nchegbu banyere emesịa",
+        "Nyere m aka ejide ọsọ m"
+      ]
+    },
+    "tonight": {
+      "content": "I meghere nzọụkwụ nke abalị a. Gịnị dị arọ karịa taa?",
+      "chips": [
+        "Nyere m aka dajụ",
+        "Enweghị m ike ihi ụra",
+        "Tụgharịa uche ya na m"
+      ]
+    },
+    "reflection": {
+      "content": "Ị na-aga n'ịtụgharị uche. Gịnị ga-enyere gị aka karịa, ikewapụta ihe ma ọ bụ naanị ka a nụrụ gị?",
+      "chips": [
+        "Naanị gee m ntị",
+        "Nyere m aka kewaa ya",
+        "Kpọọ aha ihe m na-enwe mmetụta ya"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Ị si na ihe akwadoro akwụkwọ ndekọ bịa. Ị chọrọ ikwu okwu banyere ihe na-abịa tupu ị dee ya?",
+      "chips": [
+        "Ka anyị kwuo ya",
+        "Nyere m aka chọta okwu",
+        "Wụlie ma dee"
+      ]
+    },
+    "notification": {
+      "content": "Ị si n'ọkwa bịa ebe a. Gịnị mere ka ị pịa ya?",
+      "chips": [
+        "Otu mmetụta",
+        "Otu ihe mere",
+        "Naanị na-eleba anya"
+      ]
+    },
+    "moodInsight": {
+      "content": "I meghere nke a site n'nghọta mmụọ. O nwere ihe gbanwere kemgbe ntinye aka gị ikpeazụ?",
+      "chips": [
+        "Ee, ọtụtụ",
+        "Ntakịrị",
+        "Ọ dịghị n'ezie"
+      ]
+    },
+    "moment": {
+      "content": "Ị ka si: “{{label}}” bịa. Ị chọrọ ịnọnyere ya, ka ọ bụ ịgafe ihe dị n'okpuru ya?",
+      "chips": [
+        "Nọnyere ya",
+        "Gịnị dị n'okpuru ya?",
+        "Dozie m"
+      ]
+    },
+    "focusComplete": {
+      "content": "Ị gbasorola atụmatụ taa. Kedu ka ị na-adị n'ezie ugbu a ka emechaa?",
+      "chips": [
+        "Dị mfe",
+        "Ka na-adị arọ",
+        "N'etiti ha abụọ"
+      ]
+    },
+    "pulse": {
+      "content": "Ị ka tinyere aka ngwa ngwa. Gịnị dị n'okpuru nke ahụ ugbu a?",
+      "chips": [
+        "Kwuo okwu banyere ya",
+        "Achọrọ m enyemaka",
+        "Naanị na-eleba anya"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Ị si na mmega ahụ idozi onwe bịa ebe a. Ma ọ bara uru ma ọ bụghị, anọ m ebe a, gwa m ihe na-emekarị.",
+      "chips": [
+        "Ka na-ata ahụhụ",
+        "O nyeere m aka ntakịrị",
+        "Achọrọ m ikwu okwu"
+      ]
+    },
+    "carryingUpdateWithLabel": "Aka m kpọrọ \"{{label}}\" dịka ihe kasị dara ụda. Ọ ga-amasị m ikwu okwu banyere ya.",
+    "withRef": {
+      "content": "Ana m ahụ ihe ị na-arụ ọrụ na ya: \"{{ref}}\". Ka anyị malitegharịa ebe ahụ.",
+      "chips": [
+        "Ka anyị gaa n'ihu",
+        "Otu ihe gbanwere",
+        "Malitegharịa ọzọ kama"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Nzuzo nye gị",
+    "newChatLabel": "Mkparịta ụka ọhụrụ",
+    "historyLabel": "Akụkọ",
+    "history": {
+      "subtitle": "Ebe a maka gị, mgbe niile."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Kwuo okwu banyere ya. Aga m ege gị ntị.",
+      "adjustTone": "Gbanwee ụda olu na nnọchi aha"
+    },
+    "crisisDialog": {
+      "title": "Nchekwa gị kacha mkpa",
+      "description": "Ọ dị ka ị na-agafe ihe siri ike. Thera ekwadoghị maka nkwado mberede. biko kpọtụrụ enyemaka ọkachamara ngwa ngwa.",
+      "resourcesLabel": "Akụrụngwa mberede:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (n'efu, awa 24/7)",
+      "shout": "📱 Shout: Zipu text HELLO na 85258",
+      "international": "🌍 Mba ụwa: gaa na /get-help",
+      "viewAllResources": "Hụ Akụrụngwa Mberede Niile",
+      "continueAnyway": "Gaa n'ihu kparịta ụka na Thera na agbanyeghị"
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Daalụ maka ịtinye aka. Ana m ahụ ntinye aka gị, ya mere anyị nwere ike malite ebe ahụ. Gịnị dị mkpa karịa ikwu okwu banyere ya ugbu a?",
+    "noTopic": "Daalụ maka ịtinye aka. Ana m ahụ ntinye aka gị, ya mere anyị nwere ike malite ebe ahụ. Gịnị dị mkpa karịa ikwu okwu banyere ya ugbu a?",
+    "chips": [
+      "Enwere ihe ọzọ na ya",
+      "Achọrọ m naanị ikwupụta obi m",
+      "Nọnyere m obere oge"
+    ]
+  }
+}

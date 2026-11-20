@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Veiledede løp",
+    "backToDashboard": "Oversikt"
+  },
+  "libraryPage": {
+    "pageTitle": "Bibliotek · Theralink",
+    "pageDescription": "Lesestoff og lengre programmer du kan bruke når du trenger det. Ikke noe kurspress. Trykk på det som hjelper akkurat nå.",
+    "heading": "Bibliotek",
+    "backAriaLabel": "Tilbake",
+    "description": "Et sted å komme tilbake til, ikke en fagplan. Ingenting her behøver å bli fullført. Trykk på det som hjelper akkurat nå.",
+    "programsTitle": "Programmer",
+    "programsDescription": "Lengre forløp gjennom angst, nedstemthet, følelsesregulering og mer. Les i hvilken som helst rekkefølge. Ingen rekke å miste.",
+    "footer": "Du har lov til å hoppe over i dag.",
+    "recentlyViewed": "Nylig sett",
+    "allCategories": "Alle",
+    "bookmarkAdd": "Lagre",
+    "bookmarkRemove": "Lagret",
+    "categories": {
+      "anxiety": "Angst",
+      "thinking": "Tenkning",
+      "acceptance": "Akseptasjon",
+      "emotions": "Følelser",
+      "mood": "Humør",
+      "burnout": "Utbrenthet",
+      "sleep": "Søvn",
+      "self-compassion": "Selvmedfølelse",
+      "relationships": "Relasjoner",
+      "self-esteem": "Selvfølelse",
+      "boundaries": "Grenser",
+      "grief": "Sorg",
+      "healthy-habits": "Sunne vaner",
+      "trauma-informed": "Traumeinformert støtte",
+      "loneliness": "Ensomhet",
+      "life-transitions": "Livsoverganger",
+      "work-and-money": "Arbeid og økonomi",
+      "identity-and-meaning": "Identitet og mening",
+      "parenting": "Foreldreskap"
+    }
+  },
+  "list": {
+    "recommended": "Anbefalt for deg",
+    "allTracks": "Alle løp",
+    "progress": "{{percent}}% fullført",
+    "modules": "{{count}} moduler",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Fullfør modul",
+    "markComplete": "Marker som fullført",
+    "next": "Neste modul",
+    "previous": "Forrige",
+    "practice": "Øv nå",
+    "exercise": "Øvelse",
+    "content": "Innhold",
+    "bookmark": "Bokmerke",
+    "bookmarked": "Bokmerket",
+    "silentMode": "Stille modus",
+    "lowEnergy": "Alternativ med lite energi",
+    "minimumAction": "Minste gjennomførbare handling"
+  },
+  "premium": {
+    "locked": "Premium-innhold",
+    "upgrade": "Oppgrader for å få tilgang",
+    "unlockAll": "Lås opp alle løp"
+  },
+  "completion": {
+    "congratulations": "Gratulerer!",
+    "trackComplete": "Du har fullført dette løpet",
+    "nextSteps": "Hva nå?",
+    "exploreMore": "Utforsk flere løp",
+    "returnToDashboard": "Tilbake til oversikten"
+  },
+  "intro": {
+    "startTrack": "Start løp",
+    "continueTrack": "Fortsett løp",
+    "about": "Om dette løpet",
+    "whatYouWillLearn": "Hva du vil lære",
+    "duration": "Varighet",
+    "difficulty": "Vanskelighetsgrad"
+  },
+  "feedback": {
+    "howWasIt": "Hvordan var denne modulen?",
+    "helpful": "Nyttig",
+    "notHelpful": "Ikke nyttig",
+    "neutral": "Nøytral",
+    "thankYou": "Takk for tilbakemeldingen din!"
+  },
+  "pacing": {
+    "adaptive": "Adaptivt tempo",
+    "adjustedForYou": "Justert basert på energinivået ditt",
+    "capacity": "Nåværende kapasitet"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "La oss stabilisere oss før vi går videre.",
+    "slowMessage": "Vi tar det litt saktere. Det er helt greit.",
+    "lowDaysCount": "Lave dager teller. Dette er nok for i dag."
+  },
+  "trackDetailView": {
+    "backToTracks": "Tilbake til løp",
+    "importantSafetyNoteTitle": "Viktig sikkerhetsmerknad",
+    "crisisNoteBody": "Hvis du er i en krise eller tenker på å skade deg selv, vennligst bruk siden <1>Få hjelp nå</1> for umiddelbar støtte.",
+    "importantNoteTitle": "Viktig merknad",
+    "addictionNoteBody": "Dette løpet støtter selvhjelp sammen med behandling, ikke som en erstatning for profesjonell behandling. Noen avhengigheter krever medisinsk tilsyn for trygg avvenning. Hvis du trenger spesialisert støtte, vennligst søk hjelp fra en kvalifisert fagperson eller besøk siden <1>Få hjelp</1>.",
+    "timeAnchorSuffix": "{{anchor}}-forankring"
+  },
+  "names": {
+    "managing-anxiety": "Håndtere angst",
+    "overcoming-depression": "Overvinne depresjon",
+    "building-self-worth": "Bygge egenverd",
+    "healing-relationships": "Hele relasjoner",
+    "beating-burnout": "Beseire utbrenthet",
+    "stopping-overthinking": "Stoppe overtenkning"
+  },
+  "bookmarkButton": {
+    "removedToast": "Fjernet fra favoritter",
+    "addedToast": "Lagt til i favoritter",
+    "errorTitle": "Feil",
+    "errorDescription": "Noe gikk galt. Vennligst prøv igjen.",
+    "saved": "Lagret",
+    "ariaRemove": "Fjern fra favoritter",
+    "ariaAdd": "Legg til i favoritter"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Finn en behagelig posisjon. La skuldrene falle ned.",
+      "t15": "Begynn å legge merke til pusten din. Ingen grunn til å endre den.",
+      "t30": "Med hvert utpust, slipp litt mer.",
+      "t45": "Du gjør det bra. Bare vær her.",
+      "t60": "Halvveis. Legg merke til hvordan kroppen din føles nå.",
+      "t75": "La tanker passere som skyer.",
+      "t90": "Bringer oppmerksomheten tilbake til dette øyeblikket.",
+      "t105": "Nesten der. Du holdt ut."
+    },
+    "practiceComplete": "Øvelse fullført",
+    "stayedPresent": "Du var til stede i {{minutes}} minutter. Det krever styrke.",
+    "breatheIn": "Pust inn...",
+    "hold": "Hold...",
+    "breatheOut": "Pust ut...",
+    "noPressure": "Ikke noe press. Avslutt når som helst."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Problem med lydavspilling",
+    "srLessonNumber": "Lekse {{number}}: ",
+    "ttsLessonIntro": "Lekse {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Øvelse: {{name}}. ",
+    "ttsPurposePrefix": "Formål: {{purpose}}. ",
+    "ariaLoadingAudio": "Laster lyd",
+    "ariaPauseAudio": "Pause lyd",
+    "ariaPlayAudio": "Spill lyd for denne leksen",
+    "exerciseLabel": "Øvelse",
+    "purposeLabel": "Formål: {{purpose}}",
+    "instructionsLabel": "Instruksjoner"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Morgen",
+      "midday": "Midt på dagen",
+      "evening": "Kveld",
+      "anytime": "Når som helst"
+    },
+    "audioIssueTitle": "Problem med lydavspilling",
+    "lessonFallbackTitle": "Lekse {{number}}",
+    "lessonProgress": "Lekse {{current}} av {{total}}",
+    "goToLesson": "Gå til lekse {{number}}",
+    "previous": "Forrige",
+    "next": "Neste",
+    "takeYourTime": "Ta deg tid med hver lekse.",
+    "whyThisHappens": "Hvorfor dette skjer",
+    "whatToDo": "Hva du skal gjøre",
+    "suggestedTime": "Foreslått tid: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "Dagens handling",
+    "lowEnergyPrefix": "Hvis dagen i dag føles tung, teller dette fortsatt:",
+    "buildingPattern": "Hver gang du øver på dette, bygger du et mønster sinnet ditt kan stole på.",
+    "enoughForNow": "Dette er nok for nå.",
+    "pause": "Pause",
+    "listen": "Hør",
+    "ttsWhyThisHappens": "Hvorfor dette skjer.",
+    "ttsWhatToDo": "Hva du skal gjøre.",
+    "ttsLowEnergyPrefix": "Hvis dagen i dag føles tung, teller dette fortsatt: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Hjalp dette i dag?",
+    "subtitle": "Ditt ærlige svar hjelper oss å støtte deg bedre.",
+    "yes": "Ja",
+    "somewhat": "Litt",
+    "no": "Nei",
+    "skip": "Hopp over for nå"
+  },
+  "moduleView": {
+    "backToTrack": "Tilbake til {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Lekse {{current}} av {{total}}",
+    "practiceWithGuidance": "Øv med veiledning (2 min)",
+    "completed": "Fullført",
+    "markAsComplete": "Marker som fullført"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Hva dette løpet hjelper med",
+      "midpoint": "Halvveis der. husk hvorfor du begynte",
+      "completion": "Du gjorde det. her er hva du jobbet mot"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Da dette var vanskelig før, hjalp dette"
+  },
+  "timeAnchorBadge": {
+    "morning": "Morgenforankring",
+    "midday": "Nullstilling midt på dagen",
+    "evening": "Kveldsavrunding",
+    "anytime": "Når som helst"
+  },
+  "trackCompletionScreen": {
+    "title": "Du fullførte dette løpet",
+    "showingUpCounts": "Å vise opp teller. Du gjorde jobben.",
+    "whatNext": "Hva nå?",
+    "repeatLater": "Gjenta dette løpet senere",
+    "repeatLaterDesc": "Kom tilbake når du trenger det",
+    "startNext": "Start: {{trackName}}",
+    "recommendedNextStep": "Anbefalt neste steg",
+    "joinCircle": "Bli med i {{circleName}}",
+    "circleLabel": "Sirkel {{label}}",
+    "circleTime": "{{day}}er kl. {{time}}",
+    "spotsAvailable_one": "{{count}} plass tilgjengelig",
+    "spotsAvailable_other": "{{count}} plasser tilgjengelig",
+    "joinWaitlist": "Bli med på venteliste",
+    "joinRelatedCircle": "Bli med i en relatert likepersonssirkel",
+    "connectWithOthers": "Få kontakt med andre (valgfritt)",
+    "returnToDashboard": "Tilbake til oversikten",
+    "days": {
+      "sunday": "Søndag",
+      "monday": "Mandag",
+      "tuesday": "Tirsdag",
+      "wednesday": "Onsdag",
+      "thursday": "Torsdag",
+      "friday": "Fredag",
+      "saturday": "Lørdag"
+    }
+  },
+  "trackFinder": {
+    "heading": "Fortell oss hva du går gjennom akkurat nå",
+    "placeholder": "For eksempel: Jeg våkner stadig med gru til jobben",
+    "emptyText": "Ingenting matchet disse ordene ennå. Prøv å navngi følelsen, som engstelig, sørgende eller utbrent.",
+    "openLabel": "Åpne dette løpet"
+  },
+  "trackIntro": {
+    "helpsWith": "Hva dette løpet hjelper med",
+    "forLabel": "For:",
+    "disclaimer": "Dette er selvhjelpsinnhold, ikke terapi eller medisinsk behandling. Det diagnostiserer eller behandler ikke tilstander. Hvis du trenger profesjonell støtte, vennligst søk hjelp fra en kvalifisert fagperson.",
+    "defaultOutcome": "Dette løpet hjelper deg å forstå hva som skjer og ta små steg for å mestre bedre i dagliglivet.",
+    "whoItsFor": {
+      "anxiety": "Alle som opplever hyppig bekymring eller engstelige tanker",
+      "depression": "Alle som går gjennom nedstemthet eller føler seg frakoblet",
+      "stress": "Alle som føler seg overveldet eller strukket for tynt",
+      "transition": "Alle som navigerer store livsendringer eller usikkerhet",
+      "relationships": "Alle som jobber med sunnere relasjoner til andre",
+      "grief": "Alle som bearbeider tap eller betydelige avslutninger",
+      "selfWorth": "Alle som jobber med forholdet til seg selv",
+      "sleep": "Alle som sliter med ro eller søvnmønstre",
+      "addiction": "Alle som jobber med å gjenvinne kontroll over avhengighetsmønstre eller tvangsmessige mønstre",
+      "default": "Alle som søker mild, praktisk støtte"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} av {{total}} moduler"
+  },
+  "trackToolsSection": {
+    "title": "Løpsverktøy",
+    "availableCount": "({{count}} tilgjengelig)",
+    "backToTools": "← Tilbake til verktøy",
+    "intro": "Spesialiserte verktøy som støtter reisen din gjennom dette løpet.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Eksponeringsstige",
+          "description": "Konfronter gradvis frykt steg for steg med registrert fremgang"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Undersøk og omformuler engstelige tanker med CBT"
+        },
+        "worryTime": {
+          "name": "Bekymringstidsplanlegger",
+          "description": "Begrens bekymring til et fast tidsvindu så det ikke tar over dagen din"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Utbrenthetsdiagnose",
+          "description": "Mål utbrentheten din på tvers av 3 kliniske dimensjoner"
+        },
+        "energyAudit": {
+          "name": "Energikartlegging",
+          "description": "Kartlegg hva som tapper og gjenoppbygger energien din hver dag"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Logg for atferdsaktivering",
+          "description": "Planlegg aktiviteter som gir glede og mestring"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Utfordre negative automatiske tanker med bevis"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Bekymringstre",
+          "description": "Avgjør om en bekymring kan handles på eller må legges bak deg"
+        },
+        "ruminationTimer": {
+          "name": "Grubletidtaker",
+          "description": "Begrens grubling til et 10-minutters tidsvindu, deretter omdiriger"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Bryt løkken ved å undersøke bevisene for tankene dine"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Omformuler katastrofale eller uhjelpsomme stressdrevne tanker"
+        },
+        "worryTime": {
+          "name": "Bekymringstidsplanlegger",
+          "description": "Begrens stresstenkning til et bestemt tidsvindu"
+        },
+        "energyAudit": {
+          "name": "Energikartlegging",
+          "description": "Identifiser hva som tapper energien din og gjenopprett balanse"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Kommunikasjonsmaler",
+          "description": "Ferdige manus for vanskelige samtaler"
+        },
+        "boundaryBuilder": {
+          "name": "Grensebygger",
+          "description": "Definer, øv på og følg med på dine personlige grenser"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Innerkritiker-tolk",
+          "description": "Omsett hard selvkritikk til selvmedfølende språk"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Utfordre antagelsene din innerkritiker bruker mot deg"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP-ferdighet",
+          "description": "DBT fysiologisk teknikk. reduser overveldende følelser raskt"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Undersøk tankene som driver følelsesmessig dysregulering"
+        },
+        "ruminationTimer": {
+          "name": "Grubletidtaker",
+          "description": "Begrens løpende følelsesmessige tanker til et tidsbegrenset vindu"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Sosial trygghetssporing",
+          "description": "Sett og følg med på små sosiale eksponeringsutfordringer for å bygge trygghet"
+        },
+        "innerCriticTranslator": {
+          "name": "Innerkritiker-tolk",
+          "description": "Adresser den selvkritiske stemmen som gjør sosiale situasjoner vanskeligere"
+        },
+        "communicationTemplates": {
+          "name": "Kommunikasjonsmaler",
+          "description": "Manus for å starte og holde samtaler gående"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Fokusblokk-planlegger",
+          "description": "Pomodoro-stil blokker med en distraksjonslogg for å beskytte fordypningsarbeid"
+        },
+        "ruminationTimer": {
+          "name": "Grubletidtaker",
+          "description": "Forhindre mentale løkker fra å avspore konsentrasjonen din"
+        },
+        "worryTime": {
+          "name": "Bekymringstidsplanlegger",
+          "description": "Parker påtrengende bekymringer så de ikke avbryter fokus"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Arbeidsark for endringsberedskap",
+          "description": "Identifiser hvilket endringsstadium du er i og hva du trenger for å komme videre"
+        },
+        "worryTree": {
+          "name": "Bekymringstre",
+          "description": "Skill handlingsbar usikkerhet fra ting utenfor din kontroll"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Utfordre katastrofetenkning om hva endringen betyr"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Impulssurfingtidtaker",
+          "description": "15-minutters veiledet teknikk for å ri ut sug uten å handle på dem"
+        },
+        "behavioralActivation": {
+          "name": "Logg for atferdsaktivering",
+          "description": "Erstatt sugdrevet atferd med positive aktiviteter"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutfordrer",
+          "description": "Utfordre de rasjonaliserende tankene som går forut for et tilbakefall"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Strukturerte selvhjelpsprogrammer med ekspertutviklede moduler.",
+    "riskFlagNotice": "Tilgang til løp er midlertidig begrenset. Vennligst besøk Få hjelp-siden.",
+    "saveProgressError": "Kunne ikke lagre fremgangen din. Vennligst prøv igjen.",
+    "saveFeedbackError": "Kunne ikke lagre tilbakemeldingen din, men fremgangen din er fortsatt registrert.",
+    "premiumGate": {
+      "title": "Veiledede løp er en Premium-funksjon",
+      "description": "Lås opp alle veiledede selvhjelpsløp med strukturerte moduler for å hjelpe deg med å bygge varige ferdigheter.",
+      "features": [
+        "6+ strukturerte læringsløp",
+        "Ekspertutviklede moduler",
+        "Fremgangssporing og milepæler",
+        "Personlig tilpasset tempo"
+      ]
+    }
+  }
+}

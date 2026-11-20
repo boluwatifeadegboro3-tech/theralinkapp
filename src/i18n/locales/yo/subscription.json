@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Ọ̀fẹ́",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Ọdọọdún"
+  },
+  "features": {
+    "basicCheckins": "Àyẹ̀wò-ìpò Thera 3 lójúmọ́",
+    "basicGrounding": "Àwọn ohun èlò ìdúróṣinṣin & mímí pàtàkì",
+    "breathPacing": "Àwọn eré ìdárayá ìyára mímí",
+    "readOnlyContent": "Ilé-ìkówèésí ohun èlò ìlera ọpọlọ",
+    "limitedSpiral": "Ìdáwọ́dúró Spiral kan lójúmọ́",
+    "limitedCalmNow": "Ìpàdé Calm-Now méjì lójúmọ́",
+    "unlimitedAI": "Thera láìlópin. olùbá rẹ AI tí ó rántí ọ",
+    "fullSpiral": "Ìdáwọ́dúró Spiral lójúkanná. nígbàkigbà, láìlópin",
+    "unlimitedCalmNow": "Calm-Now nígbàkigbà. kò sí ìdíwọ́n ojoojúmọ́",
+    "personalizedRegulation": "Ìdarí tí a ṣe fún ọ. tí a tò gẹ́gẹ́ bí ohun tí ó ń ṣiṣẹ́ fún ọ",
+    "contextAware": "Àwọn ìdáhùn tí ó mọ ipò tí ó sì ń kọ́ ẹ̀kọ́ láti ọ̀dọ̀ rẹ",
+    "nightMode": "Ìrànlọ́wọ́ alẹ́. ó máa ń wà níbẹ̀ nígbà tí ó bá le jùlọ",
+    "humanCoaching": "Ààyè sí ìtọ́ni ẹnìkan-sí-ẹnìkan",
+    "prioritySupport": "Ìrànlọ́wọ́ àkọ́kọ́ & ààyè kíákíá sí àwọn ẹ̀yà tuntun",
+    "fourMonthsFree": "Oṣù mẹ́rin ọ̀fẹ́. iye tí ó dára jùlọ"
+  },
+  "upgrade": {
+    "title": "Gòkè Lọ Sí Premium",
+    "subtitle": "Ṣí gbogbo àkójọ ohun èlò ìlera ọpọlọ rẹ sílẹ̀",
+    "monthly": "Oṣooṣù",
+    "yearly": "Ọdọọdún",
+    "save": "Fi {{percent}}% pamọ́",
+    "perMonth": "/oṣù",
+    "perYear": "/ọdún",
+    "subscribe": "Forúkọsílẹ̀",
+    "currentPlan": "Ètò Lọ́wọ́lọ́wọ́",
+    "earlyBird": "Owó àkọ́kọ́ ẹyẹ"
+  },
+  "gate": {
+    "title": "Ẹ̀yà Premium",
+    "description": "Ẹ̀yà yìí nílò ìforúkọsílẹ̀ Premium",
+    "unlock": "Ṣí Sílẹ̀ Pẹ̀lú Premium",
+    "learnMore": "Kẹ́kọ̀ọ́ Síi"
+  },
+  "limit": {
+    "title": "Ìdíwọ́n Ìlò Ti Dé",
+    "aiMessages": "O ti lo gbogbo àyẹ̀wò-ìpò Thera rẹ fún òní",
+    "spiral": "O ti dé ìdíwọ́n ojoojúmọ́ rẹ fún Ìdáwọ́dúró Spiral",
+    "calmNow": "O ti dé ìdíwọ́n ojoojúmọ́ rẹ fún Calm-Now",
+    "upgradePrompt": "Gòkè lọ fún ààyè láìlópin"
+  },
+  "manage": {
+    "title": "Ṣàkóso Ìforúkọsílẹ̀",
+    "currentPlan": "Ètò Lọ́wọ́lọ́wọ́",
+    "nextBilling": "Ọjọ́ Ìsanwó Tókàn",
+    "cancel": "Fagilé Ìforúkọsílẹ̀",
+    "resume": "Tẹ̀síwájú Ìforúkọsílẹ̀",
+    "updatePayment": "Ṣe Ìmúdójúiwọ̀n Ọ̀nà Ìsanwó"
+  },
+  "referral": {
+    "title": "Pe Ọ̀rẹ́ Kan",
+    "description": "Gba ọjọ́ {{days}} ọ̀fẹ́ fún ọ̀rẹ́ kọ̀ọ̀kan tí ó forúkọsílẹ̀",
+    "yourCode": "Àmì Ìtọ́kasí Rẹ",
+    "copy": "Dàkọ Àmì",
+    "copied": "Ti Dàkọ!",
+    "share": "Pín",
+    "referrals": "Àwọn Ìtọ́kasí Rẹ",
+    "pending": "Ní Ìdúró",
+    "converted": "Ti Yípadà"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Ìdáwọ́dúró Spiral",
+        "benefit": "Ìrànlọ́wọ́ ìdààmú láìlópin nígbà tí o nílò rẹ jùlọ"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Àwọn ìlànà ìbalẹ̀ tí a ṣe fún ọ láìlópin"
+      },
+      "aiChat": {
+        "title": "Àwọn Àyẹ̀wò-Ìpò AI",
+        "benefit": "Ìfọ̀rọ̀wérọ̀ láìlópin pẹ̀lú olùbá rẹ AI"
+      }
+    },
+    "dailyLimitReached": "Ìdíwọ́n Ojoojúmọ́ Ti Dé",
+    "usedAllowance": "O ti lo ìwọ̀n ojoojúmọ́ rẹ fún {{feature}}.",
+    "resetsIn_one": "Yóò bẹ̀rẹ̀ padà ní wákàtí {{count}}",
+    "resetsIn_other": "Yóò bẹ̀rẹ̀ padà ní wákàtí {{count}}",
+    "upgradeToPremium": "Gòkè Lọ Sí Premium",
+    "monthly": "Oṣooṣù",
+    "annual": "Ọdọọdún",
+    "perYear": "/ọd",
+    "maybeLater": "Bóyá Lẹ́yìn"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Àṣìṣe",
+    "checkoutErrorDesc": "Kò lè bẹ̀rẹ̀ ìsanwó. Jọ̀wọ́ gbìyànjú padà.",
+    "manageErrorDesc": "Kò lè ṣí ìṣàkóso ìforúkọsílẹ̀.",
+    "premiumActive": "Premium Ń Ṣiṣẹ́",
+    "renewsOn": "Yóò tún bẹ̀rẹ̀ ní {{date}}",
+    "manageSubscription": "Ṣàkóso Ìforúkọsílẹ̀",
+    "upgradeToPremium": "Gòkè Lọ Sí Premium",
+    "unlimitedAiChat": "Ìfọ̀rọ̀wérọ̀ AI láìlópin & síi",
+    "upgrade": "Gòkè Lọ",
+    "premium": "Premium",
+    "monthly": "Oṣooṣù",
+    "annual": "Ọdọọdún",
+    "perMonth": "/oṣù",
+    "perYear": "/ọdún",
+    "subscribeMonthly": "Forúkọsílẹ̀ Oṣooṣù",
+    "subscribeAnnually": "Forúkọsílẹ̀ Ọdọọdún"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Ìtọ́ni AI láìlópin pẹ̀lú ìrántí",
+      "unlimitedSpiralCalmNow": "Ìdáwọ́dúró Spiral & Calm-Now láìlópin",
+      "contextAware": "Àwọn ìdáhùn tí a ṣe fún ọ tí ó mọ ipò",
+      "nightMode": "Ipò alẹ́",
+      "priorityAccess": "Ààyè àkọ́kọ́ sí àwọn ẹ̀yà tuntun"
+    },
+    "welcomeTitle": "Káàbọ̀ sí Premium! 🎉",
+    "thankYou": "A dúpẹ́ pé o forúkọsílẹ̀! O ní ààyè báyìí sí gbogbo àwọn ẹ̀yà premium.",
+    "unlockedFeatures": "Àwọn ẹ̀yà rẹ tí a ti ṣí sílẹ̀:",
+    "receiptNotice": "A ti fi ìwé ẹ̀rí ránṣẹ́ sí í-méèlì rẹ láti ọ̀dọ̀ Stripe.",
+    "tryAiCoaching": "Gbìyànjú Ìtọ́ni AI Báyìí",
+    "continueToDashboard": "Tẹ̀síwájú Sí Dáṣíbodù"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Ìdíwọ́n ojoojúmọ́ ti dé",
+    "usedAllMessages": "O ti lo gbogbo ìránṣẹ́ AI ọ̀fẹ́ {{limit}} rẹ fún òní. Gòkè lọ sí Premium fún ìfọ̀rọ̀wérọ̀ láìlópin.",
+    "upgradeToPremium": "Gòkè Lọ Sí Premium",
+    "messagesLeft_one": "Ìránṣẹ́ {{count}} tí ó kù fún òní",
+    "messagesLeft_other": "Àwọn ìránṣẹ́ {{count}} tí ó kù fún òní",
+    "upgrade": "Gòkè Lọ"
+  },
+  "page": {
+    "meta": {
+      "title": "Ìforúkọsílẹ̀ | Theralink",
+      "description": "Ṣàkóso ìforúkọsílẹ̀ Theralink rẹ."
+    },
+    "backToDashboard": "Padà sí dáṣíbodù",
+    "heading": "Ìforúkọsílẹ̀"
+  }
+}

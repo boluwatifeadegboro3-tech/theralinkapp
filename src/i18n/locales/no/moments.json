@@ -1,0 +1,736 @@
+{
+  "labels": {
+    "spiralling": "Spiral",
+    "overwhelmed": "Overveldet",
+    "ground": "Jording",
+    "faraway": "Fjern",
+    "anger": "Sinne",
+    "grief": "Sorg",
+    "cant_sleep": "Kan ikke sove",
+    "numb": "Nummen",
+    "anxious": "Engstelig",
+    "overthinking": "Overtenkning",
+    "low": "Nedfor",
+    "lonely": "Ensom",
+    "panicky": "Panikk"
+  },
+  "grid": {
+    "eyebrow": "Akkurat nå",
+    "subtitle": "Det er greit å bare trykke.",
+    "tileSpiralling": "Jeg spiraler ut",
+    "tileOverwhelmed": "Jeg er overveldet",
+    "tileGround": "Jeg trenger å jorde meg selv",
+    "tileFaraway": "Jeg føler meg fjern",
+    "tileAngry": "Jeg er sint",
+    "tileGrieving": "Jeg sørger",
+    "tileAnxious": "Jeg føler meg engstelig",
+    "tileOverthinking": "Jeg overtenker",
+    "tileCantSleep": "Jeg kan ikke sove",
+    "tileLow": "Jeg føler meg nedfor",
+    "tileNumb": "Jeg føler meg nummen",
+    "tileLonely": "Jeg er ensom",
+    "tilePanicky": "Kroppen min føler panikk",
+    "desc": {
+      "spiralling": "En kort veiledet nullstilling for å sakke ned raske tanker",
+      "overwhelmed": "Bryt ned det som hoper seg opp til ett lite steg",
+      "ground": "En rask sensorisk øvelse for å bringe deg tilbake til nå",
+      "far-away": "Milde impulser for å koble deg til hvor du er",
+      "angry": "En trygg måte å få det ut før det flyter over",
+      "grieving": "Rom til å sitte med tapet, i ditt eget tempo",
+      "anxious": "Åndedrett og jording for å roe kroppen din",
+      "overthinking": "Skriv det ned, bryt deretter sløyfen",
+      "cant-sleep": "Roe sinnet ned i stedet for å ligge der med det",
+      "low": "En mild innsjekking og én liten ting som kan hjelpe",
+      "numb": "Enkle måter å føle noe igjen, sakte",
+      "lonely": "Noe å gjøre med følelsen, akkurat der du er",
+      "panicky": "Raske måter å roe nervesystemet ditt"
+    }
+  },
+  "chrome": {
+    "label": "Akkurat nå",
+    "closeAria": "Lukk",
+    "crisisLink": "I krise. få hjelp nå",
+    "stepOf": "Steg {{n}} av {{total}}",
+    "quoteLine1": "Et roligere sinn",
+    "quoteLine2": "bygger en lysere morgendag.",
+    "backAria": "Tilbake"
+  },
+  "reflection": {
+    "howAreYouNow": "Hvordan har du det nå?",
+    "triggerLabel": "Hva kan ha utløst dette? (valgfritt)",
+    "triggerPlaceholder": "Ikke noe press. Hopp over hvis du heller ikke vil si det",
+    "better": "bedre",
+    "same": "samme",
+    "worse": "verre",
+    "skip": "hopp over",
+    "justClose": "bare lukk dette",
+    "tryAgainPrompt": "Jeg prøvde det. hvordan har jeg det nå?",
+    "notSomethingToClick": "noe å gjøre, ikke noe å klikke på",
+    "toolkitRecommendationBody": "Et verktøy som matcher det du skrev.",
+    "libraryGuideBody": "En kort lesning som matcher det du skrev.",
+    "betterTitle": "Bra. Den endringen er verdt å legge merke til.",
+    "betterBody": "Kroppen din roet seg litt. Ta det med deg videre i resten av dagen, og kom tilbake når du trenger det.",
+    "saveAsReflection": "Lagre som en reflektasjon",
+    "saving": "Lagrer…",
+    "backToDashboard": "Tilbake til oversikten",
+    "worseTitle": "Takk for at du var ærlig.",
+    "sameTitle": "Ok. Noen ganger tar det mer enn en runde.",
+    "reflectionSaved": "Lagret i historikken din",
+    "view": "Se",
+    "reflectionSaveFailed": "Kunne ikke lagre den reflektasjonen",
+    "reflectionBody": "Dette hjalp {{phrase}}. Jeg hadde det bedre etterpå.",
+    "phrases": {
+      "spiralling": "da jeg spiralte ut",
+      "overwhelmed": "da jeg følte meg overveldet",
+      "ground": "å jorde meg selv",
+      "faraway": "da jeg følte meg fjern",
+      "anger": "da jeg følte meg sint",
+      "grief": "å sitte med sorg",
+      "cant_sleep": "da jeg ikke kunne sove",
+      "numb": "da jeg følte meg nummen",
+      "anxious": "da jeg følte meg engstelig",
+      "overthinking": "da jeg overtenkte",
+      "low": "da jeg følte meg nedfor",
+      "lonely": "da jeg følte meg ensom",
+      "panicky": "da jeg fikk panikk"
+    }
+  },
+  "actions": {
+    "spiralling": {
+      "coldWater": {
+        "label": "Skyll kaldt vann i ansiktet",
+        "body": "Sjokkerer nervesystemet ut av sløyfen. 10 sekunder er nok."
+      },
+      "stepOutside": {
+        "label": "Gå ut et minutt",
+        "body": "Endring av luft, endring av lys. Selv en døråpning teller."
+      },
+      "coldReset": {
+        "label": "Prøv en 30-sekunders kald nullstilling",
+        "body": "En veiledet nullstilling for når pusten alene ikke når gjennom."
+      },
+      "callSomeone": {
+        "label": "Ring eller send melding til noen",
+        "body": "Behøver ikke handle om dette. Bare å høre en stemme kan jorde deg."
+      },
+      "tryGrounding": {
+        "label": "Prøv jording i stedet",
+        "body": "5-4-3-2-1 gjennom sansene dine, én om gangen."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Si hva som løper i sløyfe, høyt eller skrevet. Å navngi det sakker det ned."
+      }
+    },
+    "overwhelmed": {
+      "stepOutside": {
+        "label": "Gå ut et minutt",
+        "body": "Forlat rommet listen er i, selv kort."
+      },
+      "drinkWater": {
+        "label": "Drikk et fullt glass vann",
+        "body": "Lite, gjennomførbart, gjort. Det teller som en seier akkurat nå."
+      },
+      "stretch": {
+        "label": "Strekk armene over hodet",
+        "body": "20 sekunder. Skuldrene ned, pust ut på vei ned."
+      },
+      "tryGrounding": {
+        "label": "Prøv jording i stedet",
+        "body": "Kom tilbake til kroppen din før du kommer tilbake til listen."
+      },
+      "writeLine": {
+        "label": "Skriv bare én linje",
+        "body": "Ikke planen. Bare det som er høyest akkurat nå."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "La noen andre hjelpe med å sortere bunken."
+      }
+    },
+    "ground": {
+      "holdCold": {
+        "label": "Hold noe kaldt",
+        "body": "Is, en kald drikk, kaldt vann på håndleddene."
+      },
+      "pressFeet": {
+        "label": "Press føttene dine ned i gulvet",
+        "body": "Legg merke til den faktiske kontakten. Skyv ned i noen sekunder."
+      },
+      "nameSounds": {
+        "label": "Navngi tre lyder du kan høre",
+        "body": "Nær, fjern, nær igjen. Ingen grunn til å identifisere dem."
+      },
+      "coldWaterTool": {
+        "label": "Kaldt vann",
+        "body": "En skylling i ansiktet nullstiller raskere enn de fleste verktøy."
+      },
+      "slowerBreathing": {
+        "label": "Prøv et saktere pustemønster",
+        "body": "Lengre utpust enn innpust, noen runder."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Si høyt hvor du er og hva som er rundt deg."
+      }
+    },
+    "faraway": {
+      "holdTexture": {
+        "label": "Hold noe med tekstur",
+        "body": "Et stoff, en vegg, dine egne hender. Legg merke til detaljen."
+      },
+      "sayNameDate": {
+        "label": "Si navnet ditt og dagens dato høyt",
+        "body": "Små fakta trekker deg tilbake inn i rommet."
+      },
+      "splashWater": {
+        "label": "Skyll kaldt vann i ansiktet",
+        "body": "Et skarpt, fysisk anker tilbake inn i kroppen din."
+      },
+      "slowBodyScan": {
+        "label": "Sakte kroppsskanning",
+        "body": "Beveg oppmerksomheten gjennom kroppen din, del for del."
+      },
+      "stepOutside": {
+        "label": "Gå ut et minutt",
+        "body": "Frisk luft og et scenebytte kan trekke deg tilbake."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Beskriv hvordan fjernheten føles akkurat nå."
+      }
+    },
+    "anger": {
+      "shakeHands": {
+        "label": "Skak hendene dine hardt",
+        "body": "15 sekunder. La spenningen forlate gjennom hendene dine."
+      },
+      "stepOutside": {
+        "label": "Gå ut eller inn i et annet rom",
+        "body": "Avstand fra utløseren, selv et minutt, hjelper."
+      },
+      "moveBody": {
+        "label": "Beveg det gjennom kroppen din",
+        "body": "90 sekunder med knyttede never, åndedrett, bevegelse."
+      },
+      "drinkWater": {
+        "label": "Drikk litt kaldt vann",
+        "body": "En liten fysisk nullstilling mens hetheten legger seg."
+      },
+      "writeCantSay": {
+        "label": "Skriv det du ikke kan si",
+        "body": "Privat. Ingen ser det. La det ut på siden."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Si hva som gikk over grensen, uten noe publikum."
+      }
+    },
+    "grief": {
+      "sitWithPhoto": {
+        "label": "Sitt med et bilde eller en gjenstand av dem",
+        "body": "Ingen oppgave tilknyttet. Bare vær med det et minutt."
+      },
+      "stepOutside": {
+        "label": "Gå ut et minutt",
+        "body": "Luft i ansiktet mens bølgen passerer."
+      },
+      "breatheWave": {
+        "label": "Pust gjennom denne bølgen",
+        "body": "90 sekunder med sakte, bevitnet åndedrett."
+      },
+      "writeToThem": {
+        "label": "Skriv noe til dem",
+        "body": "Et usendt brev. Forblir privat for deg."
+      },
+      "callSomeone": {
+        "label": "Ring noen som kjente dem",
+        "body": "Du behøver ikke forklare bølgen. De kjenner den kanskje også."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "La noen holde denne bølgen med deg."
+      }
+    },
+    "cant_sleep": {
+      "letThoughtsOut": {
+        "label": "Få tankene ut på papir",
+        "body": "Hva som enn fortsatt er vakent i hodet ditt. Det kan vente til morgenen."
+      },
+      "scanBody": {
+        "label": "Ligg stille og skann kroppen din",
+        "body": "Topp til tå, sakte. Ingen mål, bare å legge merke til."
+      },
+      "getUp": {
+        "label": "Stå opp i fem minutter",
+        "body": "Dempet lys, ingen skjerm. Gå deretter tilbake til sengen."
+      },
+      "breathe478": {
+        "label": "Pust 4-7-8 for seks runder",
+        "body": "Rytmen som signalerer hvile."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Si hva som holder deg oppe. Ingen andre er vakne til å høre det."
+      }
+    },
+    "numb": {
+      "holdColdTextured": {
+        "label": "Hold noe kaldt eller med tekstur",
+        "body": "Sansning før følelse. Ikke noe press om å føle mer."
+      },
+      "nameSound": {
+        "label": "Navngi én ting du kan høre",
+        "body": "La det være nok."
+      },
+      "moveSlowly": {
+        "label": "Beveg kroppen din sakte et minutt",
+        "body": "Strekk, gå rundt i rommet. Mildt, ikke energigivende."
+      },
+      "writeLine": {
+        "label": "Skriv én linje om nummenheten",
+        "body": "Selv «jeg føler ingenting» teller."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Beskriv flatheten uten å måtte fikse den."
+      }
+    },
+    "anxious": {
+      "askNowOrLater": {
+        "label": "Spør: nå, eller kan-skje?",
+        "body": "Spørsmålet som avbryter sløyfen."
+      },
+      "fourBreaths": {
+        "label": "Fire sakte åndedrett, lengre ut enn inn",
+        "body": "Signaliserer trygghet til kroppen."
+      },
+      "writeWorry": {
+        "label": "Skriv bekymringen ned i én setning",
+        "body": "På siden stopper den å vokse."
+      },
+      "stepOutside": {
+        "label": "Gå ut eller åpne et vindu",
+        "body": "Kjøligere luft endrer tilstanden raskere enn tenking gjør."
+      },
+      "tryGrounding": {
+        "label": "Prøv jording i stedet",
+        "body": "Kom inn i sansene dine før tankene."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Navngi hva som driver det, høyt."
+      }
+    },
+    "overthinking": {
+      "circuitBreak": {
+        "label": "Kretsbrudd. 60 sekunder",
+        "body": "Stå opp, skak det ut, se bortover i rommet."
+      },
+      "writeLoop": {
+        "label": "Skriv ned den løpende tanken",
+        "body": "Eksternaliser før du prøver å avbryte."
+      },
+      "setTimeSlot": {
+        "label": "Gi tanken et tidsrom",
+        "body": "«Jeg skal tenke på dette klokken 18.» Legg det deretter bort."
+      },
+      "doTask": {
+        "label": "Gjør én fysisk, liten oppgave",
+        "body": "Oppvask, rydding, en kort tur. Kroppen bryter sløyfen."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Se hva som ligger under sløyfen."
+      }
+    },
+    "low": {
+      "oneActOfCare": {
+        "label": "Én liten omsorgshandling",
+        "body": "Vann, varme, en kort tur. Bare én."
+      },
+      "nameWeight": {
+        "label": "Navngi dagens tyngde med ett ord",
+        "body": "Du behøver ikke forklare det."
+      },
+      "messagePerson": {
+        "label": "Send melding til én person, to linjer",
+        "body": "Ingen grunn til å si at du har det tøft. Kontakt er poenget."
+      },
+      "writeWhatHelps": {
+        "label": "Skriv hva som ville hjulpet akkurat nå",
+        "body": "Selv om det er «jeg vet ikke»."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Et sted å legge tyngden."
+      }
+    },
+    "lonely": {
+      "writeLetter": {
+        "label": "Skriv det usendte brevet",
+        "body": "Til den du faktisk savner."
+      },
+      "sendMessage": {
+        "label": "Send én melding, ingen agenda",
+        "body": "Noen du ikke har snakket med på en stund."
+      },
+      "beAroundPeople": {
+        "label": "Vær rundt folk uten å snakke",
+        "body": "En kafé, en parkbenk, en butikk. Nærhet teller."
+      },
+      "sitInCircle": {
+        "label": "Sitt i en sirkel",
+        "body": "Andre mennesker, samme type uke."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Ikke en erstatning for reell kontakt. Bare en tilstedeværelse akkurat nå."
+      }
+    },
+    "panicky": {
+      "coldWater": {
+        "label": "Kaldt vann i ansiktet eller på håndleddene",
+        "body": "Aktiverer dykkerrefleksen. Den raskeste kroppsnullstillingen som finnes."
+      },
+      "pressFeet": {
+        "label": "Press føttene dine hardt ned i gulvet",
+        "body": "Føl jorden. Du er fysisk trygg akkurat nå."
+      },
+      "breatheOut": {
+        "label": "Pust ut lengre enn du puster inn",
+        "body": "Inn i 4. Ut i 8. Til bølgen passerer."
+      },
+      "tryGrounding": {
+        "label": "Prøv jording i stedet",
+        "body": "Sanser, én om gangen."
+      },
+      "talkToThera": {
+        "label": "Snakk med Thera",
+        "body": "Hold ut med noen til det passerer."
+      }
+    }
+  },
+  "anxious": {
+    "headingPlain": "Angst prøver å beskytte deg.",
+    "headingEmphasis": "La oss sakke det ned.",
+    "subtitle": "Ett steg om gangen. Du behøver ikke roe alt på en gang.",
+    "quote": "Følelsen er reell. Det som driver den kan være mindre enn det ser ut nå.",
+    "stepLabel": "steg {{step}} av 3",
+    "step0Prompt": "Navngi hva du er engstelig for. Én setning. Bare tingen.",
+    "step0Placeholder": "Jeg er engstelig for…",
+    "next": "Neste",
+    "step1Prompt": "Skjer det akkurat nå, eller er det en bekymring for hva som kan skje?",
+    "optionNow": "Det skjer akkurat nå",
+    "optionLater": "Det er en bekymring for hva som kan skje",
+    "step2PromptLater": "Da er det ikke her enda. Ta fire sakte åndedrett, kom så tilbake til det.",
+    "step2PromptNow": "Da møter vi det med en saktere kropp. Fire sakte åndedrett.",
+    "breatheIn": "pust inn",
+    "breatheOut": "pust ut",
+    "breathCount": "åndedrett {{current}} av {{total}}",
+    "thatsEnough": "det er nok",
+    "tryGrounding": "Prøv jording",
+    "talkToThera": "Snakk med Thera",
+    "done": "Du sakket det ned et hakk.",
+    "howItWorks": "Navngi hva som sirkler, avgjør om det trenger deg akkurat nå eller kan vente, pust deretter saktere i noen runder. Angst letter ofte når tanken har et sted å gå."
+  },
+  "numb": {
+    "headingPlain": "Nummenhet er beskyttelse.",
+    "headingEmphasis": "La oss være med den mildt.",
+    "subtitle": "Du behøver ikke føle mer. Bare legg merke til hva som er her.",
+    "quote": "Nummen er ikke ingenting. Det er sinnet som ber om en pause. Det er tillatt.",
+    "promptSee": "Legg merke til én ting du kan se",
+    "promptSeeBody": "Bare navngi den høyt. Hva som helst.",
+    "promptTouch": "Kjenn noe med hendene dine",
+    "promptTouchBody": "Tekstur, temperatur, vekt.",
+    "promptHear": "Én lyd du kan høre akkurat nå",
+    "promptHearBody": "La det være nok.",
+    "skippable": "Hver kan hoppes over.",
+    "noteLabel": "Hvordan føles nummenhet i kroppen din i dag?",
+    "notePlaceholder": "Ikke noe press. Et ord er fint.",
+    "talkToThera": "Snakk med Thera",
+    "thatsEnough": "Det er nok",
+    "done": "Du var med den. Det teller.",
+    "howItWorks": "Nummenhet er beskyttende, ikke et problem å fikse raskt. Disse er små, presssfrie impulser mot å føle noe igjen. Legg merke til én ting, tving ingenting."
+  },
+  "low": {
+    "headingPlain": "Nedfor er tillatt.",
+    "headingEmphasis": "La oss bare være her et øyeblikk.",
+    "subtitle": "Du behøver ikke ha det bedre akkurat nå. Bare litt mindre alene.",
+    "quote": "Nedfor betyr ikke feil. Det betyr at noe har vært tungt og kroppen din vet det.",
+    "weightLabel": "Navngi dagens tyngde",
+    "weightHint": "Ett ord. Du behøver ikke forklare.",
+    "weightPlaceholder": "ett ord",
+    "careLabel": "Én liten omsorgshandling",
+    "careHint": "Vann, varme, en kort tur. Bare én.",
+    "careWater": "Et glass vann",
+    "careWarm": "Noe varmt",
+    "careWalk": "En kort tur",
+    "careLieDown": "Legg deg ned i ti minutter",
+    "helpsLabel": "Skriv hva som ville hjulpet akkurat nå",
+    "helpsHint": "Selv om det bare er «jeg vet ikke».",
+    "closingQuote": "Nedfor-dager går over. Du behøver ikke skynde dem.",
+    "talkToThera": "Snakk med Thera",
+    "saveAndSit": "Lagre og sitt her",
+    "saving": "Lagrer…",
+    "whatYouSaid": "Hva du sa",
+    "todayFelt": "I dag føltes {{weight}}. Det har blitt båret, og nå er det skrevet ned.",
+    "careSaid": "Din ene omsorgshandling: {{care}}. Lite teller i dag.",
+    "savedNote": "Lagret i dagboken din, så denne dagen er en del av det Theralink følger for deg.",
+    "twoMinuteReset": "En to-minutters nullstilling",
+    "seeJournal": "Se dagboken din",
+    "howItWorks": "Å navngi tyngden, velge én liten omsorgshandling, og notere hva som har hjulpet før. Ikke for å heve humøret ditt umiddelbart, bare for å bli bevitnet av deg selv i dag."
+  },
+  "overthinking": {
+    "headingPlain": "Hjernen din går i sløyfe.",
+    "headingEmphasis": "La oss avbryte sirkelen.",
+    "subtitle": "Få tankene ut. Deretter bryter vi sløyfen.",
+    "quote": "Hva er tanken som fortsetter å komme tilbake? Skriv den her. Få den ut av hodet ditt og på siden.",
+    "placeholder": "Jeg fortsetter å tenke på…",
+    "circuitBreak": "Kretsbrudd. 60 sekunder",
+    "circuitBreakBody": "Fysisk mønsteravbrudd. Stå opp, skak det ut.",
+    "talkToThera": "Snakk med Thera",
+    "whatsUnderneath": "Hva ligger under?",
+    "breakStep1": "Stå opp.",
+    "breakStep2": "Skak hendene dine, hardt.",
+    "breakStep3": "Rull skuldrene bakover, to ganger.",
+    "breakStep4": "Se på noe tvers over rommet.",
+    "breakStep5": "Ett langt utpust. Sett deg ned igjen.",
+    "circuitBreakLabel": "kretsbrudd",
+    "thatsEnough": "det er nok",
+    "done": "Sløyfen er brutt for nå.",
+    "doneBody": "Hvis den starter igjen, er det normalt. Du vet hvordan du avbryter den.",
+    "writtenLabel": "Hva du skrev",
+    "saveForLater": "Bare lagre dette",
+    "savedToast": "Lagret. Du finner det i Lagret arbeid.",
+    "tryExerciseNow": "Prøv den roende øvelsen",
+    "savedHeading": "Det er skrevet ned.",
+    "savedBody": "Det behøver ikke forbli i hodet ditt akkurat nå. Kom tilbake til det når du er klar.",
+    "underneathHeading": "Takk for at du gikk dypere.",
+    "underneathBody": "Hva du enn fant, er det lagret. Du kan ta det opp igjen når som helst.",
+    "howItWorks": "Skriv det ned for å få det ut av hodet ditt. Deretter, hvis du vil, gir det 60-sekunders kretsbruddet kroppen din noe fysisk å gjøre i stedet for å gå i sløyfe. Både skriving og øvelsen er fortsatt tilgjengelige; ingen utelukker den andre."
+  },
+  "overwhelmed": {
+    "settleHeading": "La oss sakke ned pusten først.",
+    "offloadHeadingPlain": "Legg noen",
+    "offloadHeadingEmphasis": "ting",
+    "offloadHeadingTail": "ned her",
+    "planHeading": "Start her.",
+    "parkedHeading": "Det er lagt ned.",
+    "settleSubtitle": "Ingenting å bestemme. Bare følg sirkelen.",
+    "offloadSubtitle": "Skriv hva som ligger på deg. Theralink velger hva vi skal starte med.",
+    "breatheInLabel": "Pust inn…",
+    "hold": "Hold",
+    "breatheOutLabel": "Pust ut…",
+    "skipAhead": "Hopp forover",
+    "placeholder": "én ting på egen linje…",
+    "addAnother": "Legg til en til…",
+    "tellMeWhereToStart": "Fortell meg hvor jeg skal starte",
+    "orLeaveItDone": "Eller bare la det ligge her og vær ferdig",
+    "thinkingLabel": "Finner ut den ene tingen som betyr mest…",
+    "theOneToHold": "Den å holde i dag",
+    "yourNextStep": "Ditt neste steg",
+    "okayStartThere": "Ok, jeg starter der",
+    "somethingElseWrite": "Noe annet i stedet. skriv om det",
+    "backToList": "Tilbake til listen",
+    "parkedBody": "Du behøver ikke ta opp noe av det igjen i kveld.",
+    "pageMeta": {
+      "title": "Legg noen ting ned. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Gi fem minutter til den første lille delen av «{{pick}}». Ingenting annet i dag.",
+      "stepDefault": "Drikk et glass vann, gjør deretter den ene tingen som allerede er foran deg.",
+      "why": "Lite er nok akkurat nå."
+    },
+    "howItWorks": "Et sakte, rolig åndedrett først, i takt med at sirkelen vokser og krymper. Ingen tenking nødvendig. Deretter avlaster du det som tynger deg og vi hjelper deg å velge bare én ting å starte med."
+  },
+  "spiralling": {
+    "heading": "La oss sakke dette ned sammen",
+    "breatheIn": "pust inn",
+    "hold": "hold",
+    "breatheOut": "pust ut",
+    "extendAria": "Utvid med fire runder",
+    "roundLabel": "runde {{round}} av {{target}}. trykk sirkel for mer",
+    "tryGrounding": "Prøv jording i stedet",
+    "talkToThera": "Snakk med Thera",
+    "done": "Det er {{target}} runder.",
+    "doneBody": "Legg merke til skuldrene dine. Legg merke til kjeven din.",
+    "howItWorks": "Dette er 4-7-8-pusting. Pust inn i 4, hold i 7, pust ut i 8. Det lange utpustet senker hjertefrekvensen din og forteller kroppen din at det er trygt å stoppe å spirale."
+  },
+  "grief": {
+    "heading": "Sorg kommer i bølger, ikke stadier",
+    "subtitle": "i dag kan være tyngre, eller lettere, eller merkelig. alt dette er tillatt.",
+    "quote": "Du behøver ikke gjøre noe her. Men hvis du vil, er det tre små ting som venter.",
+    "memoryTitle": "Vær med et minne",
+    "memoryBody": "Et bilde, en lukt, et øyeblikk de ville ha lett av.",
+    "letterTitle": "Skriv noe til dem",
+    "letterBody": "Et usendt brev. Forblir privat for deg.",
+    "breatheTitle": "Pust gjennom denne bølgen",
+    "breatheBody": "90 sekunder med sakte, bevitnet åndedrett.",
+    "talkToThera": "Snakk med Thera",
+    "footer": "eller sitt her. lyset er nok.",
+    "howItWorks": "Det er ingen måte å fikse sorg, bare å bevege seg gjennom den. Velg hva som føles mulig akkurat nå. Å sitte med et minne, å skrive det du ikke fikk sagt, eller bare å puste et minutt.",
+    "checkInCta": "Hvordan har jeg det nå?"
+  },
+  "cant_sleep": {
+    "headingPlain": "Natten blir lang.",
+    "headingEmphasis": "La oss gjøre den mildere.",
+    "subtitle": "Du behøver ikke tvinge søvn. La oss lette mot den.",
+    "quote": "Legg tankene ned her. Natten trenger ikke at du løser noe.",
+    "progressNote": "Det er {{count}} av {{total}}. Neste: {{next}}.",
+    "toolBreathLabel": "4-7-8 søvnpust",
+    "toolBreathBody": "Rytmen som signalerer hvile",
+    "toolDumpLabel": "Hjerneavlastning før leggetid",
+    "toolDumpBody": "Tøm sinnet på siden",
+    "toolScanLabel": "Kroppsskanning, sakte",
+    "toolScanBody": "Topp til tå. La hver del hvile.",
+    "doneSuffix": " · gjort",
+    "talkToThera": "Snakk med Thera",
+    "justBreathe": "Bare pust",
+    "breatheIn": "pust inn",
+    "hold": "hold",
+    "breatheOut": "pust ut",
+    "roundOf6": "runde {{round}} av 6",
+    "thatsEnough": "det er nok",
+    "brainDumpHeading": "Legg tankene ned her.",
+    "brainDumpBody": "Natten trenger ikke at du løser noe. Dette forblir på denne skjermen.",
+    "brainDumpPlaceholder": "Hva som enn fortsatt er vakent i hodet ditt…",
+    "leaveItHere": "La det ligge her for natten",
+    "bodyScanLabel": "kroppsskanning",
+    "letPartRest": "La {{part}} hvile.",
+    "scanProgress": "{{current}} av {{total}} · ingenting å gjøre enn å legge merke til",
+    "scanPart1": "pannen din",
+    "scanPart2": "kjeven din",
+    "scanPart3": "skuldrene dine",
+    "scanPart4": "armene og hendene dine",
+    "scanPart5": "brystet ditt",
+    "scanPart6": "magen din",
+    "scanPart7": "hoftene dine",
+    "scanPart8": "bena dine",
+    "scanPart9": "føttene dine",
+    "done": "Det er nok for i kveld.",
+    "doneBody": "La øynene dine lukke seg når de vil.",
+    "howItWorks": "Tre sakte verktøy for et sinn som ikke vil slå seg av: rolig pusting, å skrive ned hva som går i sløyfe, eller en kroppsskanning som fører oppmerksomheten din gjennom hver del av deg til den er tung nok til å hvile."
+  },
+  "ground": {
+    "sense5Name": "ting du kan se",
+    "sense5Hint": "navngi dem høyt hvis du kan",
+    "sense4Name": "ting du kan ta på",
+    "sense4Hint": "kjenn på hver sakte",
+    "sense3Name": "ting du kan høre",
+    "sense3Hint": "nære lyder, fjerne lyder",
+    "sense2Name": "ting du kan lukte",
+    "sense2Hint": "eller husk en lukt",
+    "sense1Name": "ting du kan smake",
+    "sense1Hint": "ett åndedrett, én smak",
+    "headingPlain": "Kom tilbake til din",
+    "headingEmphasis": "kropp",
+    "countdown": "5. 4. 3. 2. 1. sakte som du trenger.",
+    "tapWhenReady": "Trykk når klar ›",
+    "tapToContinue": "trykk på det markerte kortet for å fortsette",
+    "done": "Du er her.",
+    "coldWater": "Kaldt vann",
+    "talkToThera": "Snakk med Thera",
+    "howItWorks": "5-4-3-2-1-teknikken: navngi 5 ting du kan se, 4 du kan ta på, 3 du kan høre, 2 du kan lukte, 1 du kan smake. I den rekkefølgen. Å gå gjennom sansene trekker oppmerksomheten din ut av hodet og tilbake til rommet."
+  },
+  "faraway": {
+    "heading": "La oss finne veien tilbake, sakte",
+    "subtitle": "ingen hast. du er her. ett anker om gangen.",
+    "anchor01Label": "Anker 01",
+    "anchor01Prompt": "Navngi hvor du er.",
+    "anchor01Placeholder": "Jeg er i…",
+    "anchor02Label": "Anker 02",
+    "anchor02Prompt": "Finn en sterk sansning.",
+    "anchor02Body": "Kaldt vann. Sterk smak. Press føttene dine ned i gulvet.",
+    "anchor02Placeholder": "Hva la du merke til?",
+    "anchor03Label": "Anker 03",
+    "anchor03Prompt": "Én setning som er sann akkurat nå.",
+    "anchor03Placeholder": "Jeg er her. Dette er nå.",
+    "slowBodyScan": "Sakte kroppsskanning",
+    "talkToThera": "Snakk med Thera",
+    "stepProgress": "Steg {{current}} av {{total}}",
+    "skipStep": "Hopp over dette steget",
+    "continueStep": "Fortsett",
+    "howItWorks": "Tre små anker tilbake til rommet: navngi hvor du er, legg merke til én ting som fortsatt er sant, og skriv det ned. Dissosiasjon letter når sansene dine har noe reelt å holde."
+  },
+  "anger": {
+    "menuHeadingPlain": "Sinne er",
+    "menuHeadingStrong": "informasjon",
+    "menuHeadingTail": ". La oss bevege det.",
+    "menuSubtitle": "du behøver ikke være rolig. du må være trygg.",
+    "menuQuote": "Noe gikk over en grense. Kroppen din sier deg at det betydde noe.",
+    "moveTitle": "Beveg det gjennom kroppen din",
+    "moveBody": "90 sekunder. knyttede never, åndedrett, bevegelse.",
+    "writeTitle": "Skriv det du ikke kan si",
+    "writeBody": "privat. ingen ser dette.",
+    "underneathTitle": "Hva ligger under?",
+    "underneathBody": "etter hetheten. smerte, frykt, hjelpeløshet.",
+    "talkToThera": "Snakk med Thera",
+    "needSpace": "Jeg bare trenger rom",
+    "movePrompt1": "knyttede never, stramme",
+    "movePrompt2": "slipp. pust kraftig ut",
+    "movePrompt3": "skak hendene dine",
+    "movePrompt4": "press føttene ned i gulvet",
+    "movePrompt5": "ett stort åndedrett",
+    "restBreathe": "hvile. pust.",
+    "stop": "Stopp",
+    "writeDisclaimer": "dette forlater aldri enheten din. ingenting lagres.",
+    "writePlaceholder": "si alt. ingen er her.",
+    "clearAndClose": "fjern og lukk",
+    "whatsUnderneathArrow": "hva ligger under? →",
+    "stepProgress": "Steg {{current}} av {{total}}",
+    "skipStep": "Hopp over dette steget",
+    "underneathHeading": "Under hetheten. hva annet er der?",
+    "underneathWord1": "smerte",
+    "underneathWord2": "frykt",
+    "underneathWord3": "hjelpeløshet",
+    "underneathWord4": "sorg",
+    "underneathWord5": "skam",
+    "underneathWord6": "udekket behov",
+    "namingEnough": "å navngi er nok. ingen svar nødvendig.",
+    "howItWorks": "Sinne trenger et sted å gå før det kan tale. Beveg kroppen din i 90 sekunder, skriv uten å filtrere, eller navngi hva som ligger under det. Hva som enn føles mest sant akkurat nå.",
+    "imDone": "Jeg er ferdig"
+  },
+  "lonely": {
+    "headingPlain": "Ensomhet er en reell smerte.",
+    "headingEmphasis": "La oss ikke late som den ikke er der.",
+    "subtitle": "Å savne noen betyr at tilkoblingen betydde noe.",
+    "quote": "Du behøver ikke et rom fullt av mennesker. Bare én ærlig ting sagt høyt.",
+    "writeLetterTitle": "Skriv det usendte brevet",
+    "writeLetterBody": "Til den du faktisk savner. Det behøver aldri bli sendt.",
+    "dearPrefix": "Kjære…",
+    "letterPlaceholder": "Hva du ville sagt hvis det ikke var konsekvenser.",
+    "keepItUnsent": "Hold det her, usendt",
+    "connectionTitle": "Én liten tilkobling, i det virkelige liv",
+    "connectionBody": "Send én melding til noen du ikke har snakket med på en stund. Ingen agenda. To linjer er mer enn nok.",
+    "sitInCircle": "Eller sitt med andre mennesker i en sirkel",
+    "talkToThera": "Snakk med Thera",
+    "talkToTheraBody": "Ikke en erstatning for reell kontakt. Bare en tilstedeværelse akkurat nå.",
+    "enoughForNow": "det er nok for nå",
+    "done": "Du sa det et sted. Det er ikke ingenting.",
+    "howItWorks": "Tre steg, tatt ett om gangen: skriv hva du ville sagt til noen, selv om du aldri sender det; søk deretter en liten tilkobling i det virkelige liv; snakk det deretter gjennom med Thera, alltid her etterpå. Hopp forover når du trenger det.",
+    "stepProgress": "Steg {{current}} av {{total}}",
+    "skipStep": "Hopp over dette steget"
+  },
+  "panicky": {
+    "headingPlain": "Kroppen din slår alarm.",
+    "headingEmphasis": "La oss bringe den ned igjen.",
+    "subtitle": "Dette er fysisk. Vi behandler det fysisk først.",
+    "quote": "Panikk er en falsk alarm. Men kroppen vet ikke det ennå. Hjelp den å føle seg trygg.",
+    "anchor1Label": "Kaldt vann i ansiktet eller på håndleddene",
+    "anchor1Body": "Aktiverer dykkerrefleksen. Senker hjertefrekvensen. Gjør dette først.",
+    "anchor2Label": "Press føttene dine hardt ned i gulvet",
+    "anchor2Body": "Føl jorden. Du er fysisk trygg akkurat nå.",
+    "anchor3Label": "Pust ut lengre enn du puster inn",
+    "anchor3Body": "Inn i 4. Ut i 8. Gjenta til bølgen passerer.",
+    "breathInCount": "inn… 4",
+    "breathOutCount": "ut… 8",
+    "doneNext": "Gjort, neste",
+    "waveIsPassing": "Bølgen passerer",
+    "closingQuote": "Bølgen vil passere. Det gjør den alltid.",
+    "talkToThera": "Snakk med Thera",
+    "needGrounding": "Jeg trenger jording",
+    "done": "Bølgen vil passere. Det gjør den alltid.",
+    "howItWorks": "Panikk er en kroppstilstand, ikke et tankeproblem. Disse tre jobber direkte med kroppen: kjøl ned, føl føttene dine på jorden, pust deretter saktere, i den rekkefølgen."
+  }
+}

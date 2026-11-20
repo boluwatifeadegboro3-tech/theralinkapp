@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Få hjelp nå",
+    "backToDashboard": "Oversikt"
+  },
+  "emergency": {
+    "title": "Nødtjenester",
+    "description": "Ring ditt lokale nødnummer for umiddelbar hjelp ved livstruende situasjoner.",
+    "call": "Ring",
+    "police": "Politi",
+    "ambulance": "Ambulanse",
+    "fire": "Brannvesen",
+    "crisis": "Krisetelefon",
+    "international": "Internasjonalt",
+    "usCanada": "USA og Canada",
+    "uk": "Storbritannia",
+    "australia": "Australia",
+    "worksInEU": "Fungerer i EU og mange andre land",
+    "policeFireMedical": "Politi, brannvesen, medisinsk",
+    "emergencyServices": "Nødtjenester",
+    "tapToCall": "Trykk på et nummer for å ringe. Hvis du er usikker på hvilket du skal bruke, prøv 112 (fungerer i mange land)."
+  },
+  "crisis": {
+    "title": "Krisestøtte",
+    "subtitle": "Hvis du er i umiddelbar fare, ring nødtjenester",
+    "hotlines": "Krisetelefoner",
+    "text": "SMS-støtte",
+    "chat": "Nettchat",
+    "emergencyNotice": "Hvis du føler deg utrygg, tenker på å skade deg selv, eller kan skade noen andre, kontakt ditt lokale nødnummer umiddelbart. Theralink kan ikke tilby nødtjenester."
+  },
+  "grounding": {
+    "title": "Jordingsteknikker",
+    "subtitle": "Prøv disse enkle teknikkene for å hjelpe med å roe nervesystemet ditt akkurat nå.",
+    "tip1": "Pust sakte: pust inn i 4 sekunder, pust ut i 6 sekunder (gjenta 5 ganger).",
+    "tip2": "Nevn 5 ting du ser, 4 du kjenner, 3 du hører.",
+    "tip3": "Flytt til et tryggere, lysere sted hvis mulig.",
+    "breathing": "Boksåndedrett",
+    "breathingDesc": "Pust inn i 4 sek, hold i 4 sek, pust ut i 4 sek, hold i 4 sek",
+    "fiveSenses": "5-4-3-2-1-teknikken",
+    "fiveSensesDesc": "Legg merke til 5 ting du ser, 4 du hører, 3 du kjenner, 2 du lukter, 1 du smaker",
+    "coldWater": "Kaldt vann",
+    "coldWaterDesc": "Skyll kaldt vann i ansiktet eller hold en isbit"
+  },
+  "resources": {
+    "title": "Nyttige ressurser",
+    "articles": "Artikler",
+    "videos": "Videoer",
+    "apps": "Anbefalte apper",
+    "findSupportHeading": "Finn støtte der du er",
+    "inCountry": "Ressurser i {{country}}",
+    "globalResources": "Globale ressurser",
+    "byCountry": "Ressurser etter land",
+    "visitWebsite": "Besøk nettsiden",
+    "varyByCountry": "Nødtjenester varierer etter land.",
+    "noResourcesNotice": "Hvis du er i umiddelbar fare, kontakt ditt lokale nødnummer. Vi har ikke spesifikke kriseressurser for {{country}} oppført ennå.",
+    "howToFind": "Hvordan finne lokal hjelp:",
+    "searchTip": "Søk etter «[ditt land] krisetelefon» eller «hjelpetelefon for psykisk helse»",
+    "hospitalTip": "Kontakt lokale sykehus eller helsetjenester for akutt psykisk helsehjelp",
+    "generalEmergencyTip": "I mange land kan generelle nødtjenester (som 911, 999 eller 112) hjelpe",
+    "findHelpline": "Finn en hjelpetelefon (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Ro ned nå",
+    "subtitle": "Verktøy for akutt regulering",
+    "startExercise": "Start øvelsen",
+    "breathe": "Pust med meg",
+    "youAreSafe": "Du er trygg"
+  },
+  "professional": {
+    "title": "Fagfolk",
+    "findTherapist": "Finn en terapeut",
+    "talkToSomeone": "Snakk med noen",
+    "scheduleSession": "Planlegg en samtale"
+  },
+  "safety": {
+    "title": "Sikkerhetsplanlegging",
+    "warningSigns": "Varselstegn",
+    "copingStrategies": "Mestringsstrategier",
+    "supportContacts": "Støttekontakter"
+  }
+}

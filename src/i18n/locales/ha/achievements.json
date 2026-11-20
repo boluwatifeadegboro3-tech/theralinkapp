@@ -1,0 +1,56 @@
+{
+  "title": "Nasarori",
+  "subtitle": "Bi ci gabanka kuma samu bajojin lambar yabo",
+  "unlocked": "An Buɗe!",
+  "locked": "An Kulle",
+  "unlockedAt": "An buɗe a {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "An Buɗe Nasara!",
+    "congratulations": "Taya murna!",
+    "youEarned": "Ka samu",
+    "badge": "baji",
+    "continue": "Ci gaba",
+    "awesome": "Mai kyau!"
+  },
+  "categories": {
+    "checkins": "Rajistoci",
+    "tracks": "Hanyoyi",
+    "circles": "Circles",
+    "skills": "Fasahohi",
+    "streaks": "Jerin kwanaki",
+    "special": "Na musamman"
+  },
+  "badges": {
+    "first_checkin": "Rajista ta Farko",
+    "checkin_streak_7": "Jarumin Mako",
+    "checkin_streak_30": "Gwanin Wata",
+    "morning_checkin": "Mai Tashi da Wuri",
+    "evening_checkin": "Mujiyar Dare",
+    "first_track": "Mai Fara Hanya",
+    "track_complete": "Mai Kammala Hanya",
+    "all_tracks": "Zakaran Hanyoyi",
+    "first_circle": "Mai Shiga Circle",
+    "skill_master": "Gwanin Fasaha",
+    "first_skill": "Atisaye na Farko"
+  },
+  "descriptions": {
+    "first_checkin": "Kammala rajistar yau da kullum ta farko",
+    "checkin_streak_7": "Yi rajista kwana 7 a jere",
+    "checkin_streak_30": "Yi rajista kwana 30 a jere",
+    "morning_checkin": "Yi rajista kafin ƙarfe 9 na safe",
+    "evening_checkin": "Yi rajista bayan ƙarfe 8 na dare",
+    "first_track": "Fara hanyar da aka ja-goranta ta farko",
+    "track_complete": "Kammala hanyar da aka ja-goranta",
+    "all_tracks": "Kammala duk hanyoyin da aka ja-goranta",
+    "first_circle": "Shiga cikin kungiyar tallafi ta farko",
+    "skill_master": "Yi atisaye da fasahohi 10 daban-daban",
+    "first_skill": "Yi atisaye da fasaha ta farko"
+  },
+  "list": {
+    "loading": "Ana loda nasarori...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Babu nasarorin da aka buɗe tukuna.",
+    "keepGoing": "Ci gaba domin samun baji na farko!"
+  }
+}

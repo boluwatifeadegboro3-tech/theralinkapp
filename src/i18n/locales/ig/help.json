@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Nweta Enyemaka Ugbu A",
+    "backToDashboard": "Dashboard"
+  },
+  "emergency": {
+    "title": "Ọrụ Mberede",
+    "description": "Kpọọ nọmba mberede mpaghara gị maka enyemaka ngwa ngwa n'ọnọdụ yiri ndụ n'ihe egwu.",
+    "call": "Kpọọ",
+    "police": "Ndị uwe ojii",
+    "ambulance": "Ụgbọ ndị ọrịa",
+    "fire": "Ọkụ",
+    "crisis": "Ahịrị Mberede",
+    "international": "Mba ụwa",
+    "usCanada": "United States na Canada",
+    "uk": "United Kingdom",
+    "australia": "Australia",
+    "worksInEU": "Ọ na-arụ ọrụ na EU, na mba ndị ọzọ dị ọtụtụ",
+    "policeFireMedical": "Ndị uwe ojii, Ọkụ, Ahụike",
+    "emergencyServices": "Ọrụ mberede",
+    "tapToCall": "Pịa nọmba ka ị kpọọ. Ọ bụrụ na ị amaghị nke ị ga-eji, nwaa 112 (ọ na-arụ ọrụ na mba ọtụtụ)."
+  },
+  "crisis": {
+    "title": "Nkwado Mberede",
+    "subtitle": "Ọ bụrụ na ị nọ n'ihe egwu ozugbo, kpọọ ọrụ mberede",
+    "hotlines": "Ahịrị Ekwentị Mberede",
+    "text": "Nkwado Site na Text",
+    "chat": "Mkparịta ụka n'ịntanetị",
+    "emergencyNotice": "Ọ bụrụ na ọ dị gị ka ị nọghị na nchekwa, na-eche echiche imerụ onwe gị ahụ́, ma ọ bụ nwere ike imerụ onye ọzọ ahụ́, kpọtụrụ nọmba mberede mpaghara gị ozugbo. Theralink enweghị ike inye ọrụ mberede."
+  },
+  "grounding": {
+    "title": "Usoro Idozi Onwe",
+    "subtitle": "Nwaa usoro ndị dị mfe ndị a iji nyere akwara ahụ gị aka dajụọ ugbu a.",
+    "tip1": "Kuo ume nwayọọ: kuru ume nkeji 4, kupụ ya na nkeji 6 (mezuo ya ugboro 5).",
+    "tip2": "Kpọọ aha ihe ise ị na-ahụ, ihe anọ ị na-enwe mmetụta, ihe atọ ị na-anụ.",
+    "tip3": "Gaa n'ebe dị nchekwa karịa, nke ihe na-enwu ma ọ bụrụ na o kwere omume.",
+    "breathing": "Iku Ume n'Igbe",
+    "breathingDesc": "Kuru ume sekọnd 4, jide ya sekọnd 4, kupụ ya sekọnd 4, jide ya sekọnd 4",
+    "fiveSenses": "Usoro 5-4-3-2-1",
+    "fiveSensesDesc": "Chọpụta ihe ise ị na-ahụ, ihe anọ ị na-anụ, ihe atọ ị na-enwe mmetụta, ihe abụọ ị na-esi ísì, ihe otu ị na-atọ ụtọ",
+    "coldWater": "Mmiri Oyi",
+    "coldWaterDesc": "Fesaa mmiri oyi n'ihu gị ma ọ bụ jide ice"
+  },
+  "resources": {
+    "title": "Akụrụngwa Bara Uru",
+    "articles": "Edemede",
+    "videos": "Vidiyo",
+    "apps": "Ngwa A Na-akwado",
+    "findSupportHeading": "Chọta nkwado ebe ị nọ",
+    "inCountry": "Akụrụngwa na {{country}}",
+    "globalResources": "Akụrụngwa Ụwa Niile",
+    "byCountry": "Akụrụngwa Dịka Mba Si Dị",
+    "visitWebsite": "Gaa na Weebụsaịtị",
+    "varyByCountry": "Ọrụ mberede dị iche dịka mba si dị.",
+    "noResourcesNotice": "Ọ bụrụ na ị nọ n'ihe egwu ozugbo, kpọtụrụ nọmba mberede mpaghara gị. Anyị enwetubeghị akụrụngwa mberede akọwapụtara maka {{country}}.",
+    "howToFind": "Otu esi achọta enyemaka mpaghara:",
+    "searchTip": "Chọọ \"[mba gị] crisis hotline\" ma ọ bụ \"mental health helpline\"",
+    "hospitalTip": "Kpọtụrụ ụlọ ọgwụ mpaghara ma ọ bụ ọrụ ahụike maka nkwado uche mberede",
+    "generalEmergencyTip": "N'ọtụtụ mba, ọrụ mberede ọzọ (dịka 911, 999, ma ọ bụ 112) nwere ike inyere aka",
+    "findHelpline": "Chọta Ahịrị Enyemaka (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Dajụọ Ugbu A",
+    "subtitle": "Akụrụngwa ndozi mberede",
+    "startExercise": "Malite Mmega Ahụ",
+    "breathe": "Kuo ume ya na m",
+    "youAreSafe": "Ị nọ na nchekwa"
+  },
+  "professional": {
+    "title": "Enyemaka Ọkachamara",
+    "findTherapist": "Chọta Ọgụgụ Isi",
+    "talkToSomeone": "Gwa Onye Ọzọ Okwu",
+    "scheduleSession": "Hazie Nnọkọ"
+  },
+  "safety": {
+    "title": "Mmezube Nchekwa",
+    "warningSigns": "Ihe Ngosi Ịdọ Aka Ná Ntị",
+    "copingStrategies": "Atụmatụ Iju Ihe",
+    "supportContacts": "Ndị Nkwado A Ga-akpọtụrụ"
+  }
+}

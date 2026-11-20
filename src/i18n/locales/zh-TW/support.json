@@ -1,0 +1,281 @@
+{
+  "officialPage": {
+    "pageTitle": "Theralink 官方資訊 | 驗證我們的域名與聯絡方式",
+    "pageDescription": "如何確認您正在使用 Theralink 官方網站，並聯絡到真正的 Theralink 官方地址。",
+    "trustCentre": "← 信任中心",
+    "heading": "Theralink 官方資訊",
+    "intro": "Theralink 是一款用於療程之間的心理健康輔助產品。使用者可以獨立使用它來簽到、反思和觀察自身模式，並可以選擇在與治療師建立連線後，與其分享部分資訊。",
+    "officialDomainTitle": "官方域名",
+    "officialDomainBody": "我們唯一的官方網站是 <1>{{domain}}</1>（包括 <3>www.{{domain}}</3>）。登入或分享任何個人資訊前，請核對位址列。",
+    "confirmedEmailsTitle": "已確認的郵箱地址",
+    "notFromUs": "任何不以 <1>@{{domain}}</1> 結尾的郵箱地址都不是來自我們的。",
+    "neverAskTitle": "我們絕不會索取的資訊",
+    "neverAskBody": "Theralink 絕不會透過郵件、訊息或電話索取您的密碼或一次性驗證碼。如果您收到此類請求，請不要回應，並將其舉報至 <1>{{email}}</1>。",
+    "beforeSharingTitle": "在分享任何敏感資訊之前",
+    "beforeSharingBody": "請核實域名、核實發件人地址，並直接開啟 Theralink，而不是透過他人傳送的連結進入。官方社交帳號一經確認將在此處列出。",
+    "footerDisclaimer": "Theralink 不是緊急或危機服務，也不會進行持續監測。",
+    "findCrisisSupport": "查詢危機支援"
+  },
+  "header": {
+    "title": "與Thera聊天",
+    "backToDashboard": "儀表盤"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "語音輸入錯誤",
+    "voiceErrors": {
+      "notAllowed": "麥克風訪問被拒絕。請在瀏覽器設定中啟用。",
+      "noSpeech": "未檢測到語音。請重試。",
+      "audioCapture": "未找到麥克風。請檢查你的裝置。",
+      "network": "網路錯誤。請檢查你的連線。",
+      "default": "語音輸入失敗。請重試。"
+    },
+    "transcribing": "轉錄中...",
+    "listeningSpeakNow": "正在聆聽……現在說話",
+    "aiDisclaimer": "Theralink 可能會出錯，不能替代專業護理。"
+  },
+  "chat": {
+    "placeholder": "給Thera發訊息...",
+    "limitReachedPlaceholder": "已達到每日上限 - 升級以繼續",
+    "send": "傳送",
+    "typing": "Thera正在輸入...",
+    "newConversation": "新對話",
+    "conversations": "對話",
+    "noConversations": "暫無對話",
+    "startChat": "開始對話",
+    "welcomeTitle": "我今天能幫您什麼？",
+    "defaultGreeting": "嘿，您在想什麼呢？"
+  },
+  "messages": {
+    "welcome": "嘿！我是Thera，我在這裡為您服務。您今天感覺如何？",
+    "error": "抱歉，出現了一些問題。請再試一次。",
+    "limit": "您已達到每日訊息限制。",
+    "limitReached": "已達到每日上限",
+    "upgradePrompt": "升級到高階版，即可與我進行無限對話。",
+    "loadError": "載入對話失敗",
+    "tryAgain": "請重試",
+    "signInRequired": "請登入以與Thera聊天",
+    "signInRequiredDesc": "你的對話僅對你的帳戶私密可見。",
+    "rateLimited": "請求過多，請稍等片刻後重試。",
+    "paymentRequired": "服務暫時不可用，請稍後重試。",
+    "serviceUnavailable": "Thera暫時不可用，請稍後再試。",
+    "connectionFailed": "連線失敗",
+    "emptyResponse": "Thera正在思考，請重新傳送試試。",
+    "timeoutTitle": "Thera正在思考",
+    "timeoutDesc": "尚未收到回覆，請重試。",
+    "retryHint": "該訊息未能傳送，請重試。",
+    "connectionIssue": "連線出現問題",
+    "deleteError": "刪除對話失敗"
+  },
+  "suggestions": {
+    "title": "建議的主題",
+    "anxiety": "我對即將到來的情況感到焦慮",
+    "moodPatterns": "幫我瞭解我的情緒模式",
+    "groundingTechniques": "有哪些接地氣的方法？",
+    "stressManagement": "我如何更好地管理壓力？",
+    "stress": "我為工作感到壓力",
+    "sleep": "我睡不好",
+    "mood": "我的情緒一直很低落",
+    "relationships": "我遇到了人際關係問題"
+  },
+  "disclaimer": {
+    "title": "AI支援免責宣告",
+    "text": "Thera提供支援性對話，但不能替代專業的心理健康護理。如果您遇到危機，請聯絡心理健康專業人士或緊急服務機構。"
+  },
+  "feedback": {
+    "helpful": "這有幫助嗎？",
+    "yes": "是",
+    "no": "否",
+    "thankYou": "感謝您的反饋"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink 不是緊急或危機服務，也不會進行持續監測。如果您可能處於即時危險中，請立即聯絡當地緊急服務。",
+    "ariaLabel": "危機支援",
+    "chooseCountry": "選擇您所在的國家/地區，以檢視相關支援資訊",
+    "searchCountries": "搜尋國家/地區",
+    "noCountryFound": "未找到匹配的國家/地區。",
+    "showingSupportFor": "正在顯示 {{country}} 的支援資訊。",
+    "browserSuggests": "您的瀏覽器建議使用 {{country}}。",
+    "useCountry": "使用 {{country}}",
+    "immediateDangerTitle": "如果您可能處於即時危險中",
+    "callNumber": "撥打 {{number}} — {{label}}",
+    "callLine": "撥打 {{number}}",
+    "textLine": "傳送簡訊至 {{number}}",
+    "chatOnline": "線上聊天（將開啟 {{hostname}}）",
+    "sourceLine": "來源：{{source}} · 最近核實於 {{lastVerified}} · 下次稽核 {{nextReview}}",
+    "verifiedElsewhere": "{{country}} 的已核實求助熱線列在我們的合作機構名錄中。",
+    "contactLocalEmergency": "如果您可能處於即時危險中，請聯絡當地緊急電話，或開啟下方的名錄檢視 {{country}} 的求助熱線。",
+    "openDirectory": "開啟 {{name}}（將離開 Theralink）",
+    "directoryDescription": "覆蓋130多個國家的免費認證求助熱線名錄。",
+    "emergencyLabel": "緊急服務",
+    "hours24_7": "全天24小時",
+    "lines": {
+      "lifeline988": {
+        "description": "為身處困境的人提供免費、保密的支援。"
+      },
+      "samaritans": {
+        "description": "無論你正在經歷什麼，都有人願意傾聽。"
+      },
+      "shout": {
+        "description": "如果大聲說出來讓你覺得太難，可以透過簡訊獲得支援。"
+      },
+      "nhs111": {
+        "description": "針對非致命但緊急的醫療和心理健康問題的幫助。"
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "需要緊急幫助？",
+    "dialogTitle": "緊急支援"
+  },
+  "supportLink": {
+    "defaultLabel": "聯絡 Theralink 團隊"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "我注意到你更新了正在承受的事情。多告訴我一些最近發生了什麼。",
+      "chips": [
+        "Where do I start?",
+        "Something changed",
+        "Sit with me"
+      ]
+    },
+    "todaysFocus": {
+      "content": "你開啟了今天的重點。現在什麼對你來說最重要？",
+      "chips": [
+        "Talk it through",
+        "I feel stuck",
+        "Help me start"
+      ]
+    },
+    "rightNow": {
+      "content": "你是從「此刻」過來的。此刻你的身體或內心正在發生什麼？",
+      "chips": [
+        "I need to calm down",
+        "I feel overwhelmed",
+        "Let's slow down"
+      ]
+    },
+    "laterToday": {
+      "content": "你開啟了「稍後」。你希望這一天剩下的時間是什麼感覺？",
+      "chips": [
+        "I need a plan",
+        "I'm anxious about later",
+        "Help me pace myself"
+      ]
+    },
+    "tonight": {
+      "content": "你開啟了今晚的步驟。今天什麼感覺最沉重？",
+      "chips": [
+        "Wind me down",
+        "I can't sleep",
+        "Reflect with me"
+      ]
+    },
+    "reflection": {
+      "content": "你正準備進行反思。什麼會更有幫助，梳理一下，還是單純被傾聽？",
+      "chips": [
+        "Just listen",
+        "Help me unpack",
+        "Name what I feel"
+      ]
+    },
+    "journalPrompt": {
+      "content": "你是從日記提示過來的。想在寫之前先聊聊心裡浮現的想法嗎？",
+      "chips": [
+        "Let's talk it out",
+        "Help me find words",
+        "Skip and write"
+      ]
+    },
+    "notification": {
+      "content": "你是從一條通知過來的。是什麼讓你點進來的？",
+      "chips": [
+        "A feeling",
+        "Something happened",
+        "Just checking in"
+      ]
+    },
+    "moodInsight": {
+      "content": "你是從一條情緒洞察過來的。自上次打卡以來有什麼變化嗎？",
+      "chips": [
+        "Yes, a lot",
+        "A little",
+        "Not really"
+      ]
+    },
+    "moment": {
+      "content": "你剛從「{{label}}」過來。你想繼續停留在這種感覺裡，還是想深入看看背後是什麼？",
+      "chips": [
+        "Stay with it",
+        "What's underneath?",
+        "Ground me"
+      ]
+    },
+    "focusComplete": {
+      "content": "你完成了今天的計畫。現在完成了，你真實的感受是什麼？",
+      "chips": [
+        "Lighter",
+        "Still heavy",
+        "Somewhere in between"
+      ]
+    },
+    "pulse": {
+      "content": "你剛剛做了一次快速脈搏簽到。現在這背後真正的感受是什麼？",
+      "chips": [
+        "Talk it through",
+        "I need a hand",
+        "Just checking in"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "你是從一個著地練習過來的。不管它有沒有幫助，我都在這裡，告訴我發生了什麼。",
+      "chips": [
+        "Still struggling",
+        "It helped a little",
+        "I need to talk"
+      ]
+    },
+    "carryingUpdateWithLabel": "你剛剛把「{{label}}」標記為最突出的事情。我想和你聊聊這個。",
+    "withRef": {
+      "content": "我看到你剛才在處理的事情：「{{ref}}」。我們從那裡繼續吧。",
+      "chips": [
+        "Let's continue",
+        "Something's changed",
+        "Start fresh instead"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "僅您私享",
+    "newChatLabel": "新對話",
+    "historyLabel": "歷史",
+    "history": {
+      "subtitle": "一直都在，陪伴著您。"
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "說出來吧，我在聽。",
+      "adjustTone": "調整語氣和稱呼方式"
+    },
+    "crisisDialog": {
+      "title": "您的安全最重要",
+      "description": "聽起來您可能正在經歷一些嚴重的事情。Thera 並不具備危機干預的能力，請立即尋求專業幫助。",
+      "resourcesLabel": "危機資源：",
+      "samaritans": "🇬🇧 Samaritans: 116 123（免費，24/7）",
+      "shout": "📱 Shout：傳送 HELLO 至 85258",
+      "international": "🌍 國際：訪問 /get-help",
+      "viewAllResources": "檢視所有危機資源",
+      "continueAnyway": "仍然繼續與 Thera 聊天"
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "我就在這裡。我已經知道你分享過的關於{{topic}}的事，所以不用再解釋一遍。想說多少就說多少——我在聽。",
+    "noTopic": "我就在這裡。我已經知道你分享過的事，所以不用再解釋一遍。想說多少就說多少——我在聽。",
+    "chips": [
+      "There's more to it",
+      "I just need to vent",
+      "Sit with me for a bit"
+    ]
+  }
+}

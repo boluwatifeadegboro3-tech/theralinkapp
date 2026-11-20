@@ -1,0 +1,120 @@
+{
+  "description": "Mkusanyiko wako binafsi wa ujuzi {{count}} wa matibabu. Kila ujuzi ni zoezi la vitendo unaloweza kutumia wakati wowote kudhibiti msongo, kudhibiti hisia, na kujenga uwezo wa kustahimili. Gusa ujuzi wowote kujifunza zaidi na kuanza kufanya mazoezi.",
+  "header": {
+    "title": "Maktaba Yako ya Ujuzi",
+    "backToDashboard": "Dashibodi"
+  },
+  "search": {
+    "placeholder": "Tafuta kwa jina la ujuzi, aina, au unachohitaji msaada nacho...",
+    "noResults": "Hatukupata ujuzi wowote unaolingana na utafutaji wako. Jaribu neno tofauti au vinjari kwa aina hapo juu.",
+    "clearSearch": "Futa utafutaji"
+  },
+  "list": {
+    "allSkills": "Ujuzi Wote",
+    "favorites": "Vipendwa",
+    "practiced": "Vilivyofanyiwa Mazoezi Hivi Karibuni",
+    "recommended": "Vinavyopendekezwa"
+  },
+  "card": {
+    "practice": "Anza Mazoezi",
+    "duration": "dakika {{minutes}}",
+    "practiced": "Umefanya mazoezi ya hii mara {{count}}",
+    "lastPracticed": "Mazoezi ya mwisho {{date}}",
+    "confidence": "Kujiamini: {{level}}/5"
+  },
+  "practice": {
+    "start": "Anza Mazoezi",
+    "pause": "Simamisha",
+    "resume": "Endelea",
+    "complete": "Kamilisha",
+    "skip": "Pita",
+    "instructions": "Maelekezo ya Hatua kwa Hatua",
+    "listenAloud": "Sikiliza kwa Sauti",
+    "stopAudio": "Simamisha Sauti",
+    "beginPractice": "Niko Tayari. Anza Mazoezi",
+    "quickReference": "Mwongozo wa Hatua kwa Hatua (fuata pamoja)",
+    "donePracticing": "Nimekamilisha. Maliza Mazoezi",
+    "niceWork": "Kazi nzuri kukamilisha mazoezi yako!",
+    "practicedFor": "Ulitumia {{time}} kwenye ujuzi huu. kila dakika inachangia kujenga uwezo wa kustahimili.",
+    "confidenceQuestion": "Kwa kiwango cha 1 hadi 5, unajiamini kiasi gani kutumia ujuzi huu mwenyewe mara nyingine?",
+    "reflectionsQuestion": "Chukua muda kutafakari. umegundua nini wakati wa mazoezi haya?",
+    "reflectionsPlaceholder": "Kwa mfano: Mwili wako ulijisikiaje? Je, mawazo yoyote yalikujia? Je, kulikuwa na kitu cha kushangaza au kigumu?",
+    "logPractice": "Hifadhi na Rekodi Mazoezi Haya",
+    "introHint": "Soma maelekezo hapa chini, kisha gusa anza ukiwa tayari. Hakuna haraka. fanya kwa kasi yako mwenyewe.",
+    "timerHint": "Kipima muda ni kwa ajili ya kufuatilia pekee. chukua muda unaohitaji. Simamisha wakati wowote.",
+    "hearAgain": "Sikiliza maelekezo tena",
+    "doItAgain": "Fanya tena"
+  },
+  "confidence": {
+    "title": "Unajiamini kiasi gani?",
+    "notConfident": "Sijiamini",
+    "somewhat": "Kidogo",
+    "confident": "Ninajiamini",
+    "veryConfident": "Ninajiamini sana"
+  },
+  "streak": {
+    "title": "Mfululizo wa Mazoezi",
+    "days": "siku {{count}}",
+    "day": "mfululizo wa siku",
+    "keepGoing": "Unaendelea vizuri. endelea na mfululizo wako!",
+    "startStreak": "Fanya mazoezi ya ujuzi leo kuanzisha mfululizo wako!"
+  },
+  "categories": {
+    "breathing": "Kupumua",
+    "grounding": "Kutuliza",
+    "mindfulness": "Uwepo wa Akili",
+    "relaxation": "Kustarehe",
+    "cognitive": "Kifikra",
+    "emotional": "Udhibiti wa Hisia",
+    "behavioral": "Kitabia",
+    "social": "Kijamii",
+    "all": "Aina Zote",
+    "description": "Chuja ujuzi kwa aina kupata kinachofanya kazi vizuri kwa mahitaji yako ya sasa"
+  },
+  "difficulty": {
+    "beginner": "Mwanzilishi",
+    "intermediate": "Kati",
+    "advanced": "Juu"
+  },
+  "daily": {
+    "title": "Ujuzi Unaopendekezwa wa Leo",
+    "basedOn": "Kulingana na kujisajili kwako hivi karibuni",
+    "tryThis": "Jaribu Hii"
+  },
+  "skillsPanel": {
+    "description": "Ujuzi unaoufanyia mazoezi zaidi ya mara moja. Kila mmoja unakuwa rahisi zaidi kadri unavyourudia, na mazoezi yako yanahifadhiwa kwenye historia yako.",
+    "searchPlaceholder": "Tafuta ujuzi",
+    "searchAriaLabel": "Tafuta ujuzi",
+    "categories": {
+      "all": "Vyote",
+      "breathing": "Kupumua",
+      "grounding": "Kutuliza",
+      "cognitive": "Kufikiri",
+      "behavioral": "Kutenda",
+      "emotional": "Hisia",
+      "social": "Watu"
+    },
+    "noMatch": "Hakuna ujuzi unaolingana bado.",
+    "clearSearch": "Futa utafutaji"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Mazoezi yamerekodiwa!",
+    "practiceLoggedDescription": "Endelea na kazi nzuri.",
+    "logErrorTitle": "Hitilafu",
+    "logErrorDescription": "Imeshindwa kurekodi mazoezi. Tafadhali jaribu tena."
+  },
+  "guidedSteps": {
+    "stepOf": "Hatua {{current}} ya {{total}}",
+    "paceLabel": "Kasi",
+    "paceSlow": "Pole pole",
+    "paceGentle": "Laini",
+    "paceSteady": "Thabiti",
+    "previousStep": "Hatua iliyopita",
+    "pauseGuide": "Simamisha mwongozo",
+    "resumeGuide": "Endelea na mwongozo",
+    "replayStep": "Rudia hatua hii",
+    "turnVoiceOff": "Zima sauti",
+    "turnVoiceOn": "Washa sauti",
+    "nextStep": "Hatua inayofuata"
+  }
+}

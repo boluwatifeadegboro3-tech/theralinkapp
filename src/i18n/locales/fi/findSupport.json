@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Terapeuttihakemistot maailmanlaajuisesti",
+    "subtitle": "Luotettavat julkiset rekisterit ja hakemistot alueittain.",
+    "footer": "Jos löydät terapeutin jostakin näistä hakemistoista, voit kutsua hänet Theralinkiin, jotta hän voi tukea sinua myös istuntojen välillä täällä.",
+    "regions": {
+      "uk": {
+        "label": "Yhdistynyt kuningaskunta",
+        "bacp": "Yhdistyneen kuningaskunnan suurin terapeuttien ja psykoterapeuttien ammattijärjestö.",
+        "ukcp": "Löydä rekisteröity psykoterapeutti tai psykoterapeuttinen neuvonantaja.",
+        "babcp": "Yhdistyneen kuningaskunnan kognitiivis-behavioraalisten terapeuttien ammattijärjestö.",
+        "hcpc": "Kliinisten ja neuvontapsykologien lakisääteinen valvontaviranomainen."
+      },
+      "us": {
+        "label": "Yhdysvallat",
+        "psychologyToday": "Yhdysvaltojen käytetyin hakemisto. Suodata vakuutuksen, erikoisalan ja identiteetin mukaan.",
+        "apaLocator": "Löydä lisensoitu psykologi lähellesi Yhdysvalloissa.",
+        "goodTherapy": "Tarkastettuja yhdysvaltalaisia terapeutteja, jotka sitoutuvat eettiseen ja yhteistyöhön perustuvaan hoitoon.",
+        "inclusiveTherapists": "Kulttuurisesti sensitiivistä, sosiaaliseen oikeudenmukaisuuteen suuntautunutta hoitoa."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Löydä kanadalainen sertifioitu neuvonantaja (CCC) lähellesi.",
+        "crpo": "Ontarion säänneltyjen psykoterapeuttien julkinen rekisteri."
+      },
+      "au": {
+        "label": "Australia ja Uusi-Seelanti",
+        "aps": "Löydä rekisteröity psykologi mistä tahansa Australiasta.",
+        "pacfa": "Rekisteröityjä neuvonantajia ja psykoterapeutteja Australiassa.",
+        "nzac": "Löydä rekisteröity neuvonantaja Aotearoa Uudesta-Seelannista."
+      },
+      "ie": {
+        "label": "Irlanti",
+        "iacp": "Irlannin suurin terapeuttien ja psykoterapeuttien ammattijärjestö.",
+        "psi": "Löydä PSI:hin rekisteröity auktorisoitu psykologi."
+      },
+      "eu": {
+        "label": "Eurooppa",
+        "efpa": "Kansalliset psykologiyhdistykset ympäri Eurooppaa.",
+        "bptk": "Saksan liittovaltion psykoterapeuttikamari. Rekisteröityjä ammatinharjoittajia.",
+        "ffpp": "Ranskan rekisteröityjen psykologien liiton hakemisto.",
+        "itsComplicated": "Tarkastettuja eurooppalaisia terapeutteja, jotka tarjoavat verkkoistuntoja monilla kielillä."
+      },
+      "global": {
+        "label": "Maailmanlaajuisesti ja verkossa",
+        "therapyRoute": "Hae terapeutteja yli 150 maasta. Kasvokkain ja verkossa.",
+        "inclusiveTherapistsGlobal": "Kulttuurisesti sensitiivistä hoitoa saatavilla useilla alueilla.",
+        "psychologyTodayWorldwide": "Aluevalitsimet Yhdistyneelle kuningaskunnalle, Yhdysvalloille, Kanadalle, Australialle, Irlannille ja muille.",
+        "findAHelpline": "Maksuttomia, luottamuksellisia tukipuhelimia yli 130 maassa."
+      }
+    }
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Nipo nawe.",
+      "Tupunguze kasi hii pamoja.",
+      "Uko salama hapa."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Mawazo yangu hayataki kusimama",
+    "emotionally-overwhelmed": "Ninajihisi nimezidiwa kihisia",
+    "panicky-body": "Ninajihisi hofu kubwa mwilini mwangu",
+    "numb-detached": "Ninajihisi sina hisia au nimekatika",
+    "everything-wrong": "Sina hakika. kila kitu kinahisi vibaya"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Tupunguze kasi ya mawazo yako.",
+      "regulation": "Sasa hivi, tambua tu ulipo. Hisi mikono yako. Hewa inayokuzunguka. Mawazo yako yanasogea kwa kasi, lakini hauhitaji kuyafuata."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Ni sawa kujihisi hivi sana.",
+      "regulation": "Hauhitaji kuelewa yote sasa hivi. Unahitaji tu kuyaruhusu kuwepo hapa. Pumua. Wimbi hili litafikia kilele na kupita."
+    },
+    "panicky-body": {
+      "title": "Mwili wako unazungumza kwa sauti kubwa.",
+      "regulation": "Bonyeza miguu yako chini. Sukuma chini. Hisi msukumo huo. Sasa, pumzi moja ndefu ya kutoa. Mwambie mwili wako uko salama.",
+      "cue": "Toa pumzi pole pole sasa..."
+    },
+    "numb-detached": {
+      "title": "Bado upo hapa.",
+      "regulation": "Gusa kitu karibu nawe. Tambua umbile lake. Joto lake. Unarudi. Pole pole. Hakuna haraka."
+    },
+    "everything-wrong": {
+      "title": "Hiyo ni sawa.",
+      "regulation": "Wakati kila kitu kinahisi vibaya, anza hapa: pumzi moja ya kuvuta, pumzi moja ya kutoa. Hiyo inatosha kwa wakati huu.",
+      "cue": "Pumua nami..."
+    }
+  },
+  "orientation": {
+    "title": "Kuna nini kinachoendelea sasa hivi?",
+    "subtitle": "Hauhitaji kuelezea kila kitu. Chagua tu kinachohisi karibu zaidi."
+  },
+  "deceleration": {
+    "breatheIn": "Vuta pumzi...",
+    "holdBreath": "Shikilia...",
+    "breatheOut": "Iachilie...",
+    "instruction": "Fuata pumzi. Hakuna kingine kinachojalisha sasa hivi."
+  },
+  "stabilization": {
+    "title": "Umefanikiwa kupitia hili.",
+    "message": "Hilo lilihitaji ujasiri. Chochote ulichokuwa unahisi kilikuwa cha kweli, na ulidumu nalo.",
+    "talkToThera": "Ongea na Thera",
+    "returnToDashboard": "Rudi kwa Dashibodi",
+    "practiceSkill": "Fanya Mazoezi ya Ujuzi"
+  },
+  "calmNow.title": "Unajisikiaje?",
+  "calmNow.personalizedGuide": "Mwongozo Wako wa Kibinafsi",
+  "calmNow.dailyLimit": "Kikomo cha Kila Siku Kimefikiwa",
+  "calmNow.remainingUses": "matumizi {{count}} yamebaki leo",
+  "calmNow.tapFeeling": "Gusa jinsi unavyojihisi, au elezea hapa chini:",
+  "calmNow.orDescribe": "au elezea",
+  "calmNow.placeholder": "mfano, Siwezi kusimamisha kuwa na wasiwasi kuhusu kesho...",
+  "calmNow.getHelp": "Pata Msaada wa Kibinafsi",
+  "calmNow.findingTechnique": "Inatafuta mbinu sahihi kwako...",
+  "calmNow.tryDifferent": "Jaribu Tofauti",
+  "calmNow.startExercise": "Anza Zoezi Lililoelekezwa",
+  "calmNow.unableToProcess": "Imeshindwa kuchakata ombi lako. Tafadhali jaribu tena.",
+  "calmNow.panicking": "Hofu Kubwa",
+  "calmNow.overwhelmed": "Nimezidiwa",
+  "calmNow.anxious": "Wasiwasi",
+  "calmNow.sad": "Huzuni",
+  "calmNow.angry": "Hasira",
+  "calmNow.cantFocus": "Siwezi kuzingatia",
+  "cognitive.stuckOn": "Akili yako imekwama kwenye nini?",
+  "cognitive.oneSentence": "Sentensi moja tu. Hii inasaidia kuikwepesha.",
+  "cognitive.placeholder": "Msongo wa kazi, mazungumzo, kutokuwa na uhakika kuhusu...",
+  "cognitive.charsLeft": "herufi {{count}} zimebaki",
+  "cognitive.shareWithAI": "Shiriki na AI",
+  "cognitive.skipStep": "Ruka hatua hii",
+  "cognitive.justForYou": "Hii ni kwako pekee. Inasaidia akili yako kuacha.",
+  "spiraling.button": "Ninazunguka Kimawazo",
+  "dump.writeDown": "Andika kilichotokea.",
+  "dump.getItOut": "Kitoe kichwani mwako. Kiweke cha faragha, au kishiriki na Thera kukizungumzia.",
+  "dump.contained": "Kimewekwa",
+  "dump.justStartTyping": "Anza tu kuandika...",
+  "dump.lockAway": "Kifunge mbali",
+  "dump.shareWithThera": "Shiriki na Thera",
+  "dump.nothingToSay": "Hakuna la kusema",
+  "analysis.talkWithThera": "Ongea na Thera",
+  "analysis.connectionIssues": "Matatizo ya muunganisho. majibu yanaweza kuwa machache",
+  "analysis.feelingBetter": "Ninajisikia vizuri zaidi sasa",
+  "analysis.typePlaceholder": "Andika ujumbe...",
+  "situational.whatsHappening": "Kuna nini kinachoendelea sasa hivi?",
+  "situational.helpsGuide": "Hii inatusaidia kukuongoza kupitia hatua sahihi.",
+  "situational.describePlaceholder": "Elezea kinachoendelea...",
+  "situational.back": "Rudi",
+  "situational.continue": "Endelea",
+  "situational.describeOwn": "Elezea hali yako kwa maneno yako mwenyewe",
+  "tagExit.whatTriggered": "Nini kilichosababisha hili?",
+  "tagExit.selectAny": "Chagua yoyote yanayohusika, au elezea kwa maneno yako mwenyewe.",
+  "tagExit.describeTrigger": "Au elezea kilichosababisha hili...",
+  "tagExit.continue": "Endelea",
+  "spiralChat.okayForNow": "Niko sawa kwa sasa",
+  "spiralChat.shareMind": "Shiriki kilicho akilini mwako...",
+  "crisisEscalation": {
+    "notAlone": "Hauko peke yako",
+    "message": "Unachojihisi ni muhimu. Tafadhali zungumza na mtu anayeweza kusaidia. sasa hivi.",
+    "viewAllResources": "Tazama rasilimali zote za dharura",
+    "continueWithTools": "Endelea na zana za msaada",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Bure, saa 24/7, siri",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Simu ya Ujumbe ya Dharura",
+        "description": "Msaada wa ujumbe, saa 24/7",
+        "display": "Tuma SHOUT kwa 85258"
+      },
+      "emergencyServices": {
+        "name": "Huduma za Dharura",
+        "description": "Hatari ya haraka",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Inachambua hali yako...",
+    "hereIsWhatISee": "Hiki ndicho ninachokiona",
+    "talkToThera": "Zungumza kuhusu hilo sasa",
+    "continue": "Endelea",
+    "fallbackAnalysis": "Ninaona unapitia jambo gumu. Hiki ndicho kinachoweza kusaidia sasa hivi:\n\n1. **Tuliza mwenyewe**. Weka miguu yote miwili sakafuni, vuta pumzi tatu za polepole\n2. **Taja unachohisi**. Sema kwa sauti: \"Ninahisi...\"\n3. **Hatua moja ndogo**. Kunywa maji, toka nje, au tuma ujumbe kwa mtu unayemwamini\n\nHauhitaji kuelewa yote sasa hivi."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Jisajili baadaye?",
+    "description": "Tunaweza kukutumia kikumbusho laini baada ya masaa 2 kuona unajisikiaje.",
+    "yesRemindMe": "Ndiyo, nikumbushe",
+    "scheduling": "Inapanga...",
+    "skip": "Ruka",
+    "confirmed": "Tutajisajili nawe baada ya masaa 2"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Huu ni mzunguko.",
+    "youAreHere": "Upo hapa."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Tafakari ya haraka",
+    "whatDidYouLearn": "Umejifunza nini?",
+    "almostDone": "Karibu kukamilika",
+    "whatHelpedMost": "Nini kilisaidia zaidi?",
+    "learningOptions": {
+      "handle": "Ninaweza kuishughulikia",
+      "support": "Ninahitaji msaada",
+      "rest": "Ninahitaji kupumzika",
+      "pass": "Itapita"
+    },
+    "helpfulOptions": {
+      "breathing": "Kupumua",
+      "naming": "Kuitaja",
+      "reframing": "Kuirekebisha",
+      "action": "Hatua ya kutenda",
+      "thera": "Kuongea na Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Vuta pumzi",
+    "hold": "Shikilia",
+    "breatheOut": "Toa pumzi"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Hatua {{current}}/{{total}}",
+    "ready": "Tayari",
+    "next": "Inayofuata →",
+    "continue": "Endelea"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Kuzuia Mzunguko"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Vuta pumzi pole pole...",
+      "hold": "Shikilia...",
+      "breatheOut": "Toa pumzi pole pole...",
+      "safeHere": "Uko salama. Upo hapa."
+    },
+    "grounding": {
+      "see": "Tazama kote. Taja vitu 5 unavyoweza kuviona.",
+      "touch": "Gusa kitu karibu nawe. Tambua umbile 4.",
+      "listen": "Sikiliza. Tambua sauti 3 kuzunguka.",
+      "smell": "Tambua vitu 2 unavyoweza kuvinusa.",
+      "taste": "Tambua kitu 1 unachoweza kukionja.",
+      "groundedPresent": "Umetulia. Upo hapa."
+    },
+    "bodyScan": {
+      "feet": "Hisi miguu yako sakafuni.",
+      "legs": "Legeza miguu yako. Iache iwe nzito.",
+      "belly": "Legeza tumbo lako. Achilia mkazo.",
+      "shoulders": "Shusha mabega yako chini.",
+      "jaw": "Legeza taya lako.",
+      "forehead": "Legeza paji la uso wako.",
+      "settling": "Mwili wako unatulia."
+    },
+    "exitCalmingExercise": "Toka kwenye zoezi la kutuliza",
+    "safeHereTitle": "Uko salama hapa",
+    "chooseWhatFeelsRight": "Chagua kinachohisi sahihi kwako sasa.",
+    "startBreathingAria": "Anza Urejeshaji wa Kupumua: sekunde 60 za kupumua kwa kasi inayoratibiwa",
+    "breathingResetTitle": "Urejeshaji wa Kupumua",
+    "breathingResetDesc": "Sekunde 60 za kupumua kwa kasi inayoratibiwa",
+    "startGroundingAria": "Anza Kutuliza 5-4-3-2-1: zoezi la ufahamu wa hisia",
+    "groundingTitle": "Kutuliza 5-4-3-2-1",
+    "groundingDesc": "Zoezi la ufahamu wa hisia",
+    "startBodyScanAria": "Anza Ukaguzi wa Haraka wa Mwili: achilia mkazo kwa sekunde 45",
+    "bodyScanTitle": "Ukaguzi wa Haraka wa Mwili",
+    "bodyScanDesc": "Achilia mkazo kwa sekunde 45",
+    "breathingHowToSummary": "Mfumo wa kupumua kwa kasi inayoratibiwa unaopunguza mapigo ya moyo wako: vuta pumzi, shikilia, toa pumzi, kwa mizunguko mitatu.",
+    "breathingHowToSteps": [
+      "Fuata duara na maelekezo kwenye skrini: vuta pumzi, shikilia, kisha toa pumzi.",
+      "Rudia kwa mizunguko mitatu. Inaendelea yenyewe, hakuna haja ya kugusa chochote.",
+      "Zoezi linaisha lenyewe baada ya mzunguko wa mwisho."
+    ],
+    "groundingHowToSummary": "Mbinu ya 5-4-3-2-1: tambua kitu kupitia kila hisia yako kwa mpangilio kurudisha umakini wako kwenye chumba.",
+    "groundingHowToSteps": [
+      "Fuata kila maelekezo yanapoonekana. Tazama, gusa, sikiliza, nusa, kisha onja.",
+      "Tambua tu kilichopo kwa kweli; hakuna la kuandika au kugusa.",
+      "Inahamia hisia inayofuata yenyewe baada ya kipima muda kifupi cha kila maelekezo."
+    ],
+    "bodyScanHowToSummary": "Ukaguzi wa haraka wa mwili: hamisha umakini wako kupitia kila sehemu ya mwili wako kwa mpangilio, ukiachilia mkazo unapoendelea.",
+    "bodyScanHowToSteps": [
+      "Fuata kila maelekezo yanapoonekana, kuanzia miguu yako hadi paji la uso wako.",
+      "Tambua na achilia mkazo pale unapoelekezwa. Hakuna la kuandika au kugusa.",
+      "Inahamia yenyewe baada ya kipima muda kifupi kila mara."
+    ],
+    "wantToTalkInstead": "Unataka kuzungumza kuhusu hilo badala yake?",
+    "youDidIt": "Umefanikiwa",
+    "takeAMoment": "Chukua dakika. Upo hapa. Uko sawa.",
+    "tryAnotherExercise": "Jaribu Zoezi Lingine",
+    "feelingBetter": "Ninajisikia Vizuri Zaidi",
+    "stillStrugglingTalk": "Bado unapambana? Zungumza kuhusu hilo"
+  },
+  "analysis.fallbackOpening": "Nakusikia. Kunahitaji ujasiri kushiriki kinachoendelea ndani. Tufanye kazi kupitia hili pamoja. ni nini kinachohisi kigumu zaidi kwa sasa?",
+  "analysis.fallbackReply1": "Hilo linasikika kuwa kizito kweli. Utakapokuwa tayari, ningependa kusikia zaidi kuhusu hilo.",
+  "analysis.fallbackReply2": "Nakusikia. Sehemu gani ya hilo inahisi ngumu zaidi sasa?",
+  "analysis.fallbackReply3": "Asante kwa kushiriki hilo. Nini kingehisi kuwa cha msaada zaidi. kusikilizwa tu, au mawazo fulani?",
+  "analysis.fallbackReply4": "Hilo linahitaji ujasiri kulisema kwa sauti. Nini kinakaa nawe zaidi sasa?",
+  "situations": {
+    "panic": {
+      "label": "Shambulio la hofu kubwa"
+    },
+    "relationship": {
+      "label": "Wasiwasi wa mahusiano"
+    },
+    "work": {
+      "label": "Msongo wa kazi"
+    },
+    "overthinking": {
+      "label": "Kufikiria kupita kiasi"
+    },
+    "shame": {
+      "label": "Aibu"
+    },
+    "anger": {
+      "label": "Hasira"
+    },
+    "loneliness": {
+      "label": "Upweke / Kutengwa"
+    },
+    "grief": {
+      "label": "Majonzi / Hasara"
+    },
+    "health": {
+      "label": "Wasiwasi wa afya"
+    },
+    "financial": {
+      "label": "Msongo wa fedha"
+    },
+    "suicidal": {
+      "label": "Mawazo ya kujidhuru"
+    },
+    "custom": {
+      "label": "Kitu kingine..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Kushindwa",
+    "rejection": "Kukataliwa",
+    "control": "Udhibiti",
+    "uncertainty": "Kutokuwa na uhakika",
+    "shame": "Aibu",
+    "other": "Nyingine"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Tembea",
+      "affirmation": "Hewa safi ni urejeshaji mzuri. Hata dakika 2 zinaweza kubadilisha mtazamo wako."
+    },
+    "water": {
+      "label": "Maji",
+      "affirmation": "Kunywa maji ni kitendo kidogo cha kujitunza. Unastahili hilo."
+    },
+    "pause": {
+      "label": "Simamisha",
+      "affirmation": "Kujipatia ruhusa ya kusimamisha kunahitaji nguvu halisi."
+    },
+    "message": {
+      "label": "Tuma Ujumbe kwa Mtu",
+      "affirmation": "Kumfikia mtu ni mojawapo ya mambo ya ujasiri zaidi unayoweza kufanya."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Dakika 10 zinazokuja.",
+    "whatCanYouDo": "Ni kitu kimoja gani unachoweza kufanya sasa hivi?",
+    "defaultAffirmation": "Hiyo ni chaguo zuri. Unaweza."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Mfumo wa Kutuliza",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Weka mikono yote miwili chini ya maji baridi au shikilia kitu baridi. Zingatia joto dhidi ya ngozi yako."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Jisemee: \"Ninapitia shambulio la hofu kubwa. Litapita. Mwili wangu uko salama.\""
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "5-4-3-2-1: Taja vitu 5 unavyoviona, 4 unavyosikia, 3 unavyoweza kugusa, 2 unavyonusa, 1 unachoonja."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Kunywa glasi ya maji baridi pole pole. Hisi kila funda."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umefanikiwa kupitia hili. Mwili wako unatulia. Panga kujisajili baadaye."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Ukaguzi wa Hadithi",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Weka mkono mmoja kifuani. Pumua pole pole. Hisi mapigo ya moyo wako yakitulia."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Hadithi gani akili yako inakwambia? Itaje: \"Hadithi ninayojiambia ni...\""
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Rafiki angesemaje kuhusu hali hii? Kuna njia nyingine ya kusoma kilichotokea?"
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Andika sentensi moja kuhusu unachojua kwa kweli dhidi ya unachofikiria."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umetenganisha ukweli na hofu. Hilo linahitaji ujasiri. Jisajili na nafsi yako baadaye."
+        }
+      ]
+    },
+    "work": {
+      "name": "Urejeshaji wa Mipaka",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Shusha mabega yako mbali na masikio yako. Legeza taya lako. Legeza mikono yako."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Ni nini hasa kinachokuzidi? Taja kitu kimoja tu. si kila kitu."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Nini kiko ndani ya udhibiti wako sasa hivi? Nini hakiko? Achilia kisichokuwako."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Chagua hatua ndogo inayofuata zaidi. Moja tu. Iandike au iseme kwa sauti."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Hauhitaji kutatua yote. Hatua moja inatosha. Jisajili baadaye."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Msaada wa Dharura",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Upo hapa. Unapumua. Weka miguu yote miwili sakafuni na uhisi ardhi."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Unachohisi ni cha kweli na ni muhimu. Hauhitaji kukabiliana na hili peke yako."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Wakati huu wa maumivu si wa kudumu. Umeshawahi kupitia wakati mgumu kabla."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Tafadhali wasiliana sasa. piga simu Samaritans (116 123), tuma SHOUT kwa 85258, au piga 999."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Wewe ni muhimu. Kuwasiliana ni nguvu, si udhaifu."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Kutenganisha Mawazo",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Funga macho yako. Vuta pumzi tatu za polepole. Hisi uzito wa mwili wako kwenye kiti."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Tambua mzunguko wa wazo. Liweke lebo: \"Ninawazo kwamba...\" Usipigane nalo."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Fikiria kuweka kila wazo kwenye jani linaloelea kwenye mkondo wa maji. Liangalie likisogea mbali."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Weka kipima muda cha dakika 10. Jipatie ruhusa ya kulifikiria baadaye. si sasa."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umevunja mzunguko. Hilo ni nguvu kubwa. Jisajili na nafsi yako baada ya masaa machache."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Huruma kwa Nafsi",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Jizungushe mikono yako wewe mwenyewe kwa upole. Hii inaitwa \"kujishikilia.\" Pumua."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Ni sauti ya nani inayokufanya uone aibu? Ni yako, au ya mtu mwingine? Itaje."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Ungemsemea hivi mtu unayempenda? Jisemee kwa namna ungewasemea wao."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Andika kitu kimoja ulichofanya vizuri leo. hata kidogo kiasi gani. Kikubali."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Aibu inapoteza nguvu unapoitaja. Umefanya kitu cha ujasiri."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Urejeshaji wa Mwili",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Kaza kila misuli ya mwili wako kwa sekunde 5. Kisha achilia kabisa. Rudia mara mbili."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Nini kipo chini ya hasira? Maumivu? Hofu? Kukatishwa tamaa? Taja kilichopo kwa kweli."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Hesabu kinyume kutoka 10. Kwa kila namba, fikiria ukali ukishuka kwa 10%."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Sogeza mwili wako. tembea, nyoosha, au tikisa mikono yako. Achilia nguvu kimwili."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umechagua kusimamisha badala ya kuitikia. Hiyo ni nguvu halisi. Jisajili baadaye."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Mfumo wa Muunganiko",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Weka mkono kifuani. Hisi joto lake. Upo hapa, na wewe ni muhimu."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Iseme: \"Ninajihisi mpweke sasa hivi.\" Kuitaja kunaondoa baadhi ya nguvu yake."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Upweke ni hisia, si ukweli. Fikiria mtu mmoja ambaye angefurahi kusikia kutoka kwako."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Tuma ujumbe rahisi kwa mtu. hata tu \"Habari, ninakufikiria.\" Muunganiko unaanza kidogo."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umewasiliana. Hilo linahitaji ujasiri. Jisajili na nafsi yako baadaye."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Kushikilia Majonzi",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Acha mwili wako utulie. Weka mikono yote miwili mapajani. Hakuna haraka hapa."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Unaombolezea nini sasa hivi? Itaje kwa upole. mtu, wakati, toleo la nafsi yako."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Majonzi ni upendo usio na mahali pa kwenda. Yanamaanisha kitu kilikuwa na maana kubwa kwako."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Fanya kitu kimoja laini kwa nafsi yako sasa hivi. kinywaji cha moto, blanketi, dakika ya utulivu."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umeheshimu unachohisi. Hiyo inatosha kwa sasa. Kuwa laini na nafsi yako leo."
+        }
+      ]
+    },
+    "health": {
+      "name": "Imani kwa Mwili",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Weka miguu yako sakafuni. Hisi uthabiti chini yako. Mwili wako upo hapa, sasa hivi."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Dalili au hofu gani akili yako inaizingatia? Taja wasiwasi, si utambuzi wa ugonjwa."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Wasiwasi unakuza hisia. Jiulize: \"Ninachokijua kwa kweli sasa ni nini dhidi ya ninachokifikiria?\""
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Andika ukweli mmoja kuhusu afya yako ulio wa kweli sasa hivi. Tuliza nafsi yako kwa kilicho halisi."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umetenganisha hofu na ukweli. Uwazi huo ni nguvu kubwa. Jisajili baadaye."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Ukaguzi wa Udhibiti",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Legeza mikono yako. Shusha mabega yako. Vuta pumzi tatu za polepole. Msongo wa fedha unakaa mwilini pia."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Hofu hasa ni nini? Taja wasiwasi maalum. si \"kila kitu,\" ni kitu kimoja tu."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Nini kiko ndani ya udhibiti wako leo? Nini hakiko? Zingatia tu unachoweza kuathiri sasa hivi."
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Tambua hatua ndogo zaidi inayofuata. kagua salio, piga simu moja, andika namba moja."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umekabiliana nalo badala ya kukwepa. Hiyo ni maendeleo halisi. Hatua moja kwa wakati."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Msaada wa Jumla",
+      "stages": [
+        {
+          "title": "Tuliza Mwili",
+          "instruction": "Simamisha. Weka miguu yote miwili sakafuni. Vuta pumzi tatu za kina. kupitia pua, toa kupitia mdomo."
+        },
+        {
+          "title": "Taja Hisia",
+          "instruction": "Unahisi nini sasa hivi? Jaribu kulitaja kwa neno moja. Hakuna jibu lisilo sahihi."
+        },
+        {
+          "title": "Rekebisha Mawazo",
+          "instruction": "Hisia hii ni ya muda. Ungemwambia nini rafiki wa karibu anayepitia kitu sawa?"
+        },
+        {
+          "title": "Hatua ya Haraka",
+          "instruction": "Chagua kitu kimoja kidogo unachoweza kufanya sasa hivi kujitunza. sogea, kunywa maji, toka nje."
+        },
+        {
+          "title": "Ufuatiliaji",
+          "instruction": "Umesimamisha na kuchagua nafsi yako. Hilo ni muhimu. Jisajili na nafsi yako baada ya masaa machache."
+        }
+      ]
+    }
+  }
+}

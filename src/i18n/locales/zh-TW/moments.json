@@ -1,0 +1,736 @@
+{
+  "labels": {
+    "spiralling": "失控",
+    "overwhelmed": "不堪重負",
+    "ground": "穩定",
+    "faraway": "抽離",
+    "anger": "憤怒",
+    "grief": "悲傷",
+    "cant_sleep": "睡不著",
+    "numb": "麻木",
+    "anxious": "焦慮",
+    "overthinking": "想太多",
+    "low": "低落",
+    "lonely": "孤獨",
+    "panicky": "驚慌"
+  },
+  "grid": {
+    "eyebrow": "此刻",
+    "subtitle": "只需輕觸，也沒關係。",
+    "tileSpiralling": "我要失控了",
+    "tileOverwhelmed": "我不堪重負",
+    "tileGround": "我需要讓自己穩定下來",
+    "tileFaraway": "我感覺很抽離",
+    "tileAngry": "我很憤怒",
+    "tileGrieving": "我在經歷悲傷",
+    "tileAnxious": "我感到焦慮",
+    "tileOverthinking": "我在胡思亂想",
+    "tileCantSleep": "我睡不著",
+    "tileLow": "我情緒低落",
+    "tileNumb": "我感覺麻木",
+    "tileLonely": "我很孤獨",
+    "tilePanicky": "我的身體在恐慌",
+    "desc": {
+      "spiralling": "一個簡短的引導式重置，幫你放慢飛轉的思緒",
+      "overwhelmed": "把堆積如山的事拆成一小步",
+      "ground": "一個快速的感官練習，把你帶回當下",
+      "far-away": "溫和的提示，幫你重新連線所在之處",
+      "angry": "在情緒溢位之前安全地釋放它",
+      "grieving": "按自己的節奏，留出空間面對失去",
+      "anxious": "呼吸與著地練習，讓身體平靜下來",
+      "overthinking": "先寫下來，再打破這個迴圈",
+      "cant-sleep": "讓思緒安靜下來，而不是帶著它躺著",
+      "low": "一次溫和的自我關懷，和一件可能有幫助的小事",
+      "numb": "慢慢重新感受一些東西的簡單方法",
+      "lonely": "就在你所在之處，可以陪伴這種感覺的一件事",
+      "panicky": "快速平靜神經系統的方法"
+    }
+  },
+  "chrome": {
+    "label": "此刻",
+    "closeAria": "關閉",
+    "crisisLink": "處於危機中？立即獲取幫助",
+    "stepOf": "第 {{n}} 步，共 {{total}} 步",
+    "quoteLine1": "更平靜的心",
+    "quoteLine2": "成就更明亮的明天。",
+    "backAria": "返回"
+  },
+  "reflection": {
+    "howAreYouNow": "你現在感覺怎麼樣？",
+    "triggerLabel": "是什麼可能引發了這種感覺？(可選)",
+    "triggerPlaceholder": "不強求——如果不想說可以跳過",
+    "better": "好一些",
+    "same": "差不多",
+    "worse": "更糟",
+    "skip": "跳過",
+    "justClose": "直接關閉",
+    "tryAgainPrompt": "我試過了，現在感覺如何？",
+    "notSomethingToClick": "這是需要去做的事，而不是點一下就好",
+    "toolkitRecommendationBody": "一個與你寫的內容相符的工具。",
+    "libraryGuideBody": "一篇與你寫的內容相符的簡短閱讀。",
+    "betterTitle": "很好，這值得被注意到。",
+    "betterBody": "微小的進步會留在神經系統裡。要記錄下來嗎？",
+    "saveAsReflection": "儲存為反思",
+    "saving": "儲存中…",
+    "backToDashboard": "返回儀表板",
+    "worseTitle": "謝謝你說出真實的感受。",
+    "sameTitle": "沒關係，有時需要不止一次嘗試。",
+    "reflectionSaved": "已儲存到你的記錄",
+    "view": "檢視",
+    "reflectionSaveFailed": "無法儲存這條反思",
+    "reflectionBody": "這在{{phrase}}的時候幫到了我，之後我感覺好多了。",
+    "phrases": {
+      "spiralling": "快要失控的時候",
+      "overwhelmed": "感到不堪重負的時候",
+      "ground": "讓自己穩定下來",
+      "faraway": "感覺很抽離的時候",
+      "anger": "感到憤怒的時候",
+      "grief": "與悲傷共處",
+      "cant_sleep": "睡不著的時候",
+      "numb": "感覺麻木的時候",
+      "anxious": "感到焦慮的時候",
+      "overthinking": "胡思亂想的時候",
+      "low": "情緒低落的時候",
+      "lonely": "感到孤獨的時候",
+      "panicky": "感到驚慌的時候"
+    }
+  },
+  "actions": {
+    "spiralling": {
+      "coldWater": {
+        "label": "用冷水潑臉",
+        "body": "讓神經系統從迴圈中猛然清醒。10秒就夠了。"
+      },
+      "stepOutside": {
+        "label": "出門待一分鐘",
+        "body": "換換空氣，換換光線。哪怕只是站在門口也算數。"
+      },
+      "coldReset": {
+        "label": "試試30秒冷刺激重置",
+        "body": "當呼吸不夠用時，用一個引導式的重置。"
+      },
+      "callSomeone": {
+        "label": "打電話或發訊息給某人",
+        "body": "不必聊這件事，聽到一個聲音就能讓你安定下來。"
+      },
+      "tryGrounding": {
+        "label": "試試穩定練習",
+        "body": "透過感官做5-4-3-2-1，一次一樣。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "把腦海裡打轉的說出來，說出口或打出來，命名它能讓它慢下來。"
+      }
+    },
+    "overwhelmed": {
+      "stepOutside": {
+        "label": "出門待一分鐘",
+        "body": "離開清單所在的房間，哪怕只是片刻。"
+      },
+      "drinkWater": {
+        "label": "喝一整杯水",
+        "body": "小小的、可以做到的事，此刻這就算一次小勝利。"
+      },
+      "stretch": {
+        "label": "把手臂伸展過頭頂",
+        "body": "20秒。放鬆肩膀，吐氣的同時。"
+      },
+      "tryGrounding": {
+        "label": "試試穩定練習",
+        "body": "先回到你的身體裡，再回到清單上。"
+      },
+      "writeLine": {
+        "label": "只寫一行字",
+        "body": "不是計畫，只是此刻最響的那個念頭。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "讓別人幫你一起整理這一堆事。"
+      }
+    },
+    "ground": {
+      "holdCold": {
+        "label": "握住一件冰涼的東西",
+        "body": "冰塊、冷飲，或者讓冷水流過手腕。"
+      },
+      "pressFeet": {
+        "label": "把腳踩實在地板上",
+        "body": "感受真實的接觸，用力踩幾秒鐘。"
+      },
+      "nameSounds": {
+        "label": "說出你能聽到的三種聲音",
+        "body": "近的，遠的，再近一點，不需要認出它們是什麼。"
+      },
+      "coldWaterTool": {
+        "label": "冷水",
+        "body": "潑一下臉，比大多數方法重置得更快。"
+      },
+      "slowerBreathing": {
+        "label": "試試放慢呼吸節奏",
+        "body": "呼氣比吸氣更長，重複幾輪。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "大聲說出你在哪裡，周圍有什麼。"
+      }
+    },
+    "faraway": {
+      "holdTexture": {
+        "label": "觸控有質感的東西",
+        "body": "布料、牆壁，或者你自己的雙手，留意細節。"
+      },
+      "sayNameDate": {
+        "label": "大聲說出你的名字和今天的日期",
+        "body": "微小的事實能把你拉回房間裡。"
+      },
+      "splashWater": {
+        "label": "用冷水潑臉",
+        "body": "一個鮮明的、身體上的錨點，把你帶回身體裡。"
+      },
+      "slowBodyScan": {
+        "label": "緩慢的身體掃描",
+        "body": "讓注意力慢慢掃過全身，一處一處來。"
+      },
+      "stepOutside": {
+        "label": "出門待一分鐘",
+        "body": "新鮮空氣和換個場景能把你拉回來。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "描述一下此刻「很遠」的感覺是什麼樣的。"
+      }
+    },
+    "anger": {
+      "shakeHands": {
+        "label": "用力甩甩雙手",
+        "body": "15秒，讓緊繃從手上釋放出去。"
+      },
+      "stepOutside": {
+        "label": "走出房間或換個空間",
+        "body": "哪怕只是離開觸發源一分鐘，也會有幫助。"
+      },
+      "moveBody": {
+        "label": "讓身體動起來把它釋放掉",
+        "body": "90秒的握拳、呼吸、動作。"
+      },
+      "drinkWater": {
+        "label": "喝點冷水",
+        "body": "在情緒降溫時，一個小小的身體重置。"
+      },
+      "writeCantSay": {
+        "label": "寫下你說不出口的話",
+        "body": "私密的，沒有人會看到，讓它在紙上宣洩出來。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "說出那條被越過的界限，不需要有觀眾。"
+      }
+    },
+    "grief": {
+      "sitWithPhoto": {
+        "label": "拿出一張照片或一件屬於TA的物品，靜靜陪伴",
+        "body": "不帶任何任務，只是和它待在一起一分鐘。"
+      },
+      "stepOutside": {
+        "label": "出門待一分鐘",
+        "body": "讓風吹在臉上，等這波情緒過去。"
+      },
+      "breatheWave": {
+        "label": "呼吸，度過這一波情緒",
+        "body": "90秒緩慢的、被見證的呼吸。"
+      },
+      "writeToThem": {
+        "label": "寫一些話給TA",
+        "body": "一封不寄出的信，只屬於你自己。"
+      },
+      "callSomeone": {
+        "label": "打給一個認識TA的人",
+        "body": "你不必解釋這波情緒，TA可能也感受到了。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "讓某人陪你一起承接這波情緒。"
+      }
+    },
+    "cant_sleep": {
+      "letThoughtsOut": {
+        "label": "把想法寫在紙上",
+        "body": "腦海裡還醒著的一切，都可以等到早上再說。"
+      },
+      "scanBody": {
+        "label": "靜靜躺著，掃描你的身體",
+        "body": "從頭到腳，慢慢來，不為別的，只是留意。"
+      },
+      "getUp": {
+        "label": "起來五分鐘",
+        "body": "昏暗的燈光，不看螢幕，然後再回到床上。"
+      },
+      "breathe478": {
+        "label": "用4-7-8呼吸法做六輪",
+        "body": "這個節奏在告訴身體：可以休息了。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "說出讓你睡不著的事，此刻沒有別人醒著聽。"
+      }
+    },
+    "numb": {
+      "holdColdTextured": {
+        "label": "握住一件冰涼或有質感的東西",
+        "body": "先有感覺，再談情緒，不必勉強自己去感受更多。"
+      },
+      "nameSound": {
+        "label": "說出你能聽到的一件事",
+        "body": "這樣就夠了。"
+      },
+      "moveSlowly": {
+        "label": "緩慢地活動身體一分鐘",
+        "body": "伸展、在房間裡走走，溫和就好，不求提神。"
+      },
+      "writeLine": {
+        "label": "寫一句關於麻木感的話",
+        "body": "哪怕只是「我什麼都感覺不到」，也算數。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "描述這種空白感，不必急著去修復它。"
+      }
+    },
+    "anxious": {
+      "askNowOrLater": {
+        "label": "問問自己：是現在，還是可能發生？",
+        "body": "這個問題能打斷迴圈。"
+      },
+      "fourBreaths": {
+        "label": "四次緩慢呼吸，呼氣比吸氣長",
+        "body": "向身體發出安全的訊號。"
+      },
+      "writeWorry": {
+        "label": "用一句話寫下這份擔憂",
+        "body": "寫在紙上，它就不再繼續膨脹。"
+      },
+      "stepOutside": {
+        "label": "出門或開啟一扇窗",
+        "body": "更涼的空氣比思考更快地改變狀態。"
+      },
+      "tryGrounding": {
+        "label": "試試穩定練習",
+        "body": "在唸頭之前，先進入你的感官。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "大聲說出是什麼在驅動它。"
+      }
+    },
+    "overthinking": {
+      "circuitBreak": {
+        "label": "打斷迴圈——60秒",
+        "body": "站起來，甩甩身體，看看房間對面。"
+      },
+      "writeLoop": {
+        "label": "把反覆出現的念頭寫下來",
+        "body": "先把它說出來，再試著打斷它。"
+      },
+      "setTimeSlot": {
+        "label": "給這個念頭安排一個時間",
+        "body": "「我會在晚上6點想這件事。」然後把它放在那裡。"
+      },
+      "doTask": {
+        "label": "做一件小小的實際的事",
+        "body": "洗碗、整理房間、散個小步，身體能打破迴圈。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "看看這個迴圈底下藏著什麼。"
+      }
+    },
+    "low": {
+      "oneActOfCare": {
+        "label": "做一件小小的關懷自己的事",
+        "body": "喝水、保暖、散個小步，一件就好。"
+      },
+      "nameWeight": {
+        "label": "用一個詞描述今天的重量",
+        "body": "你不必解釋它。"
+      },
+      "messagePerson": {
+        "label": "給一個人發兩行訊息",
+        "body": "不必說你情緒低落，聯絡本身就是重點。"
+      },
+      "writeWhatHelps": {
+        "label": "寫下此刻什麼可能有幫助",
+        "body": "哪怕是「我不知道」也可以。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "找個地方安放這份沉重。"
+      }
+    },
+    "lonely": {
+      "writeLetter": {
+        "label": "寫一封不寄出的信",
+        "body": "寫給你真正想念的那個人。"
+      },
+      "sendMessage": {
+        "label": "發一條沒有目的的訊息",
+        "body": "給一個你很久沒聯絡的人。"
+      },
+      "beAroundPeople": {
+        "label": "待在人群中，不必說話",
+        "body": "咖啡館、公園長椅、商店，靠近就算數。"
+      },
+      "sitInCircle": {
+        "label": "加入一個「圈子」",
+        "body": "其他人，也在經歷相似的一週。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "不能替代真實的聯結，但此刻可以是一種陪伴。"
+      }
+    },
+    "panicky": {
+      "coldWater": {
+        "label": "冷水潑在臉上或手腕上",
+        "body": "啟用潛水反射，是最快的身體重置方式。"
+      },
+      "pressFeet": {
+        "label": "用力把腳踩在地板上",
+        "body": "感受地面，你現在的身體是安全的。"
+      },
+      "breatheOut": {
+        "label": "呼氣比吸氣更長",
+        "body": "吸氣4秒，呼氣8秒，直到這波情緒過去。"
+      },
+      "tryGrounding": {
+        "label": "試試穩定練習",
+        "body": "一次一種感官。"
+      },
+      "talkToThera": {
+        "label": "和Thera聊聊",
+        "body": "有人陪著你，直到它過去。"
+      }
+    }
+  },
+  "anxious": {
+    "headingPlain": "焦慮正在試圖保護你。",
+    "headingEmphasis": "讓我們把它慢下來。",
+    "subtitle": "一步一步來，你不必一下子就平靜下來。",
+    "quote": "這種感覺是真實的，但引發它的原因，可能比此刻看起來要小。",
+    "stepLabel": "第 {{step}} 步，共 3 步",
+    "step0Prompt": "說出你在焦慮什麼，一句話，只說那件事。",
+    "step0Placeholder": "我在擔心…",
+    "next": "下一步",
+    "step1Prompt": "這件事正在發生，還是你在擔心它可能會發生？",
+    "optionNow": "它正在發生",
+    "optionLater": "這是對可能發生的事的擔憂",
+    "step2PromptLater": "那麼它還沒有發生。做四次緩慢的呼吸，再回來面對它。",
+    "step2PromptNow": "那我們就用更平穩的身體去面對它。四次緩慢的呼吸。",
+    "breatheIn": "吸氣",
+    "breatheOut": "呼氣",
+    "breathCount": "第 {{current}} 次呼吸，共 {{total}} 次",
+    "thatsEnough": "這樣就夠了",
+    "tryGrounding": "試試穩定練習",
+    "talkToThera": "和Thera聊聊",
+    "done": "你把它稍微慢下來了。",
+    "howItWorks": "說出腦中盤旋的東西，決定它是需要你現在關注還是可以等等，然後放慢呼吸幾輪。焦慮往往在唸頭有地方可去之後就會緩解。"
+  },
+  "numb": {
+    "headingPlain": "麻木是一種保護。",
+    "headingEmphasis": "讓我們溫柔地陪著它。",
+    "subtitle": "你不必感受更多，只需留意此刻存在的東西。",
+    "quote": "麻木不是什麼都沒有，它是心靈在請求一次暫停，這是被允許的。",
+    "promptSee": "留意一件你能看到的東西",
+    "promptSeeBody": "大聲說出它的名字就好，任何東西都可以。",
+    "promptTouch": "用手感受一件東西",
+    "promptTouchBody": "質感、溫度、重量。",
+    "promptHear": "此刻你能聽到的一種聲音",
+    "promptHearBody": "這樣就夠了。",
+    "skippable": "每一步都可以跳過。",
+    "noteLabel": "今天，麻木在你身體裡是什麼感覺？",
+    "notePlaceholder": "不必有壓力，一個詞也可以。",
+    "talkToThera": "和Thera聊聊",
+    "thatsEnough": "這樣就夠了",
+    "done": "你陪著它待了一會兒，這很重要。",
+    "howItWorks": "麻木是一種保護，不是需要快速解決的問題。這些是重新開始感受的小小、無壓力的推動——留意一件事，不要強迫任何事。"
+  },
+  "low": {
+    "headingPlain": "低落是被允許的。",
+    "headingEmphasis": "讓我們在這裡陪一會兒。",
+    "subtitle": "你不必立刻好起來，只是少一點孤單。",
+    "quote": "低落不代表出錯了，它意味著有些事情一直很沉重，而你的身體知道這一點。",
+    "weightLabel": "說出今天的重量",
+    "weightHint": "一個詞就好，你不必解釋。",
+    "weightPlaceholder": "一個詞",
+    "careLabel": "一件小小的關懷自己的事",
+    "careHint": "喝水、保暖、散個小步，一件就好。",
+    "careWater": "一杯水",
+    "careWarm": "一些溫暖的東西",
+    "careWalk": "散個小步",
+    "careLieDown": "躺下十分鐘",
+    "helpsLabel": "寫下此刻什麼可能有幫助",
+    "helpsHint": "哪怕只是「我不知道」。",
+    "closingQuote": "低落的日子會過去，你不必催促它。",
+    "talkToThera": "和Thera聊聊",
+    "saveAndSit": "儲存，並在這裡坐一會兒",
+    "saving": "儲存中…",
+    "whatYouSaid": "你說的",
+    "todayFelt": "今天感覺{{weight}}，這份重量已經被承載過了，現在也被寫下來了。",
+    "careSaid": "你的一件關懷自己的事：{{care}}。今天，小小的也算數。",
+    "savedNote": "已儲存到你的日記，這一天會成為Theralink為你記錄的一部分。",
+    "twoMinuteReset": "兩分鐘重置",
+    "seeJournal": "檢視你的日記",
+    "howItWorks": "說出沉重感，選一個小小的照顧自己的行動，並記下以前有幫助的東西——不是為了立刻提升心情，只是為了今天見證自己。"
+  },
+  "overthinking": {
+    "headingPlain": "你的大腦在打轉。",
+    "headingEmphasis": "讓我們打斷這個迴圈。",
+    "subtitle": "先把想法說出來，然後我們再打破迴圈。",
+    "quote": "一直回來的那個念頭是什麼？寫在這裡，把它從腦子裡搬到紙上。",
+    "placeholder": "我一直在想…",
+    "circuitBreak": "打斷迴圈——60秒",
+    "circuitBreakBody": "身體上的模式打斷，站起來，甩甩身體。",
+    "talkToThera": "和Thera聊聊",
+    "whatsUnderneath": "底下藏著什麼？",
+    "breakStep1": "站起來。",
+    "breakStep2": "用力甩甩雙手。",
+    "breakStep3": "把肩膀往後轉兩圈。",
+    "breakStep4": "看向房間的另一頭。",
+    "breakStep5": "深深吐一口氣，坐回去。",
+    "circuitBreakLabel": "打斷迴圈",
+    "thatsEnough": "這樣就夠了",
+    "done": "迴圈暫時被打破了。",
+    "doneBody": "如果它又開始了，那很正常，你已經知道怎麼打斷它。",
+    "writtenLabel": "你寫下的內容",
+    "saveForLater": "只儲存這個",
+    "savedToast": "已儲存。你可以在「已儲存的內容」中找到它。",
+    "tryExerciseNow": "試試平靜練習",
+    "savedHeading": "這已經寫下來了。",
+    "savedBody": "現在它不必一直留在你的腦海裡了。準備好了隨時回來看看。",
+    "underneathHeading": "謝謝你願意深入探索。",
+    "underneathBody": "無論你發現了什麼，它都已儲存。你可以隨時回來繼續。",
+    "howItWorks": "寫下來，把它從腦中取出——然後，如果你願意，60秒的斷路練習會給身體一件實際可做的事，而不是在腦中打轉。寫字和這個練習都可以用；用其中一個不代表排除另一個。"
+  },
+  "overwhelmed": {
+    "settleHeading": "先讓呼吸慢下來。",
+    "offloadHeadingPlain": "把一些",
+    "offloadHeadingEmphasis": "事情",
+    "offloadHeadingTail": "放在這裡",
+    "planHeading": "從這裡開始。",
+    "parkedHeading": "已經放下了。",
+    "settleSubtitle": "不用做任何決定，只需跟著圓圈走。",
+    "offloadSubtitle": "把壓在你心上的事打出來，Theralink會幫你選出從哪裡開始。",
+    "breatheInLabel": "吸氣…",
+    "hold": "屏住",
+    "breatheOutLabel": "呼氣…",
+    "skipAhead": "跳過",
+    "placeholder": "一件事單獨寫一行…",
+    "addAnother": "再新增一件…",
+    "tellMeWhereToStart": "告訴我從哪裡開始",
+    "orLeaveItDone": "或者就放在這裡，到此為止",
+    "thinkingLabel": "正在想清楚今天最重要的一件事…",
+    "theOneToHold": "今天要握住的那一件事",
+    "yourNextStep": "你的下一步",
+    "okayStartThere": "好的，我就從那裡開始",
+    "somethingElseWrite": "換成別的事，寫一寫",
+    "backToList": "回到清單",
+    "parkedBody": "你今晚不必把這些事再重新拿起來。",
+    "pageMeta": {
+      "title": "先放下一些事情。Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "花五分鐘處理「{{pick}}」最開始的一小部分。今天不做別的了。",
+      "stepDefault": "喝一杯水，然後做眼前唯一的一件事。",
+      "why": "現在從小事做起就夠了。"
+    },
+    "howItWorks": "先隨著圓圈的擴大和縮小，進行緩慢而有節奏的呼吸——不需要思考。然後你會把壓在心頭的事情傾倒出來，我們會幫你選出一件事作為開始。"
+  },
+  "spiralling": {
+    "heading": "讓我們一起慢慢來",
+    "breatheIn": "吸氣",
+    "hold": "屏住",
+    "breatheOut": "呼氣",
+    "extendAria": "再延長四輪",
+    "roundLabel": "第 {{round}} 輪，共 {{target}} 輪，點選圓圈可以繼續",
+    "tryGrounding": "試試穩定練習",
+    "talkToThera": "和Thera聊聊",
+    "done": "已經完成 {{target}} 輪了。",
+    "doneBody": "留意你的肩膀，留意你的下頜。",
+    "howItWorks": "這是4-7-8呼吸法：吸氣4秒，屏息7秒，呼氣8秒。長長的呼氣能放慢心跳，告訴身體停止打轉是安全的。"
+  },
+  "grief": {
+    "heading": "悲傷是一波一波的，不是分階段的",
+    "subtitle": "今天可能更沉重，也可能更輕一些，或者很奇怪，這些都是被允許的。",
+    "quote": "你在這裡不必做任何事，但如果你願意，有三件小事在等著你。",
+    "memoryTitle": "與一段回憶待在一起",
+    "memoryBody": "一張照片、一種氣味、一個TA會笑出來的瞬間。",
+    "letterTitle": "寫一些話給TA",
+    "letterBody": "一封不寄出的信，只屬於你自己。",
+    "breatheTitle": "呼吸，度過這一波情緒",
+    "breatheBody": "90秒緩慢的、被見證的呼吸。",
+    "talkToThera": "和Thera聊聊",
+    "footer": "或者就坐在這裡，這支蠟燭就足夠了。",
+    "howItWorks": "悲傷無法被修復，只能被穿越。選一個此刻感覺可行的方式——陪著一段記憶坐一會兒，寫下沒能說出的話，或者只是呼吸一分鐘。",
+    "checkInCta": "我現在感覺如何？"
+  },
+  "cant_sleep": {
+    "headingPlain": "這個夜晚正變得漫長。",
+    "headingEmphasis": "讓我們讓它柔和一些。",
+    "subtitle": "你不必強迫自己入睡，讓我們慢慢靠近它。",
+    "quote": "把想法放在這裡，這個夜晚不需要你解決任何事。",
+    "progressNote": "這是第 {{count}} 項，共 {{total}} 項。接下來：{{next}}。",
+    "toolBreathLabel": "4-7-8 睡眠呼吸法",
+    "toolBreathBody": "這個節奏在告訴身體：可以休息了",
+    "toolDumpLabel": "睡前把想法倒出來",
+    "toolDumpBody": "把腦海清空，寫在紙上",
+    "toolScanLabel": "緩慢的身體掃描",
+    "toolScanBody": "從頭到腳，讓每個部位都休息。",
+    "doneSuffix": " · 已完成",
+    "talkToThera": "和Thera聊聊",
+    "justBreathe": "只是呼吸",
+    "breatheIn": "吸氣",
+    "hold": "屏住",
+    "breatheOut": "呼氣",
+    "roundOf6": "第 {{round}} 輪，共 6 輪",
+    "thatsEnough": "這樣就夠了",
+    "brainDumpHeading": "把想法放在這裡。",
+    "brainDumpBody": "這個夜晚不需要你解決任何事，這些內容只留在這個螢幕上。",
+    "brainDumpPlaceholder": "腦海裡還醒著的一切…",
+    "leaveItHere": "今晚就把它留在這裡",
+    "bodyScanLabel": "身體掃描",
+    "letPartRest": "讓{{part}}休息。",
+    "scanProgress": "第 {{current}} 項，共 {{total}} 項 · 不必做什麼，只是留意",
+    "scanPart1": "你的額頭",
+    "scanPart2": "你的下頜",
+    "scanPart3": "你的肩膀",
+    "scanPart4": "你的手臂和雙手",
+    "scanPart5": "你的胸口",
+    "scanPart6": "你的胃部",
+    "scanPart7": "你的髖部",
+    "scanPart8": "你的雙腿",
+    "scanPart9": "你的雙腳",
+    "done": "今晚這樣就夠了。",
+    "doneBody": "讓你的眼睛想閉上就閉上。",
+    "howItWorks": "三個舒緩的方法，給一個停不下來的大腦：有節奏的呼吸、寫下反覆出現的想法，或是讓注意力依次掃過身體每個部位，直到它足夠沉重可以休息的身體掃描。"
+  },
+  "ground": {
+    "sense5Name": "你能看到的東西",
+    "sense5Hint": "如果可以，大聲說出它們的名字",
+    "sense4Name": "你能觸控到的東西",
+    "sense4Hint": "慢慢地感受每一個",
+    "sense3Name": "你能聽到的聲音",
+    "sense3Hint": "近處的聲音，遠處的聲音",
+    "sense2Name": "你能聞到的氣味",
+    "sense2Hint": "或者回憶一種氣味",
+    "sense1Name": "你能嚐到的味道",
+    "sense1Hint": "一次呼吸，一種味道",
+    "headingPlain": "回到你的",
+    "headingEmphasis": "身體",
+    "countdown": "5。4。3。2。1。需要多慢都可以。",
+    "tapWhenReady": "準備好了就點選 ›",
+    "tapToContinue": "點選高亮的卡片繼續",
+    "done": "你回來了。",
+    "coldWater": "冷水",
+    "talkToThera": "和Thera聊聊",
+    "howItWorks": "5-4-3-2-1技巧：按順序說出你能看到的5件東西、能觸控到的4件、能聽到的3件、能聞到的2件、能品嚐到的1件。依次過一遍感官，能把注意力從腦中拉回房間。"
+  },
+  "faraway": {
+    "heading": "讓我們慢慢找到回來的路",
+    "subtitle": "不用急，你在這裡，一次一個錨點。",
+    "anchor01Label": "錨點 01",
+    "anchor01Prompt": "說出你在哪裡。",
+    "anchor01Placeholder": "我在…",
+    "anchor02Label": "錨點 02",
+    "anchor02Prompt": "找到一種強烈的感覺。",
+    "anchor02Body": "冷水、強烈的味道、把腳踩實在地板上。",
+    "anchor02Placeholder": "你注意到了什麼？",
+    "anchor03Label": "錨點 03",
+    "anchor03Prompt": "一句此刻真實的話。",
+    "anchor03Placeholder": "我在這裡，此刻就是現在。",
+    "slowBodyScan": "緩慢的身體掃描",
+    "talkToThera": "和Thera聊聊",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳過此步驟",
+    "continueStep": "繼續",
+    "howItWorks": "三個回到房間的小錨點：說出你在哪裡，注意一件仍然真實的事情，並把它寫下來。當感官找到真實的東西可以依附時，解離感會減輕。"
+  },
+  "anger": {
+    "menuHeadingPlain": "憤怒是",
+    "menuHeadingStrong": "一種資訊",
+    "menuHeadingTail": "。讓我們把它釋放出去。",
+    "menuSubtitle": "你不必平靜下來，你需要的是安全。",
+    "menuQuote": "有些事情越過了界限，你的身體在告訴你，這件事很重要。",
+    "moveTitle": "讓身體動起來把它釋放掉",
+    "moveBody": "90秒。握拳、呼吸、動作。",
+    "writeTitle": "寫下你說不出口的話",
+    "writeBody": "私密的，沒有人會看到這些。",
+    "underneathTitle": "底下藏著什麼？",
+    "underneathBody": "在這股熱度之下，是傷痛、恐懼、無力感。",
+    "talkToThera": "和Thera聊聊",
+    "needSpace": "我只是需要一些空間",
+    "movePrompt1": "握緊拳頭，用力握",
+    "movePrompt2": "鬆開，用力吐氣",
+    "movePrompt3": "甩甩你的雙手",
+    "movePrompt4": "把腳踩在地板上",
+    "movePrompt5": "深深吸一口氣",
+    "restBreathe": "休息，呼吸。",
+    "stop": "停止",
+    "writeDisclaimer": "這些內容不會離開你的裝置，不會被儲存。",
+    "writePlaceholder": "都說出來吧，這裡沒有別人。",
+    "clearAndClose": "清空並關閉",
+    "whatsUnderneathArrow": "底下藏著什麼？→",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳過此步驟",
+    "underneathHeading": "在這股熱度之下，還有什麼？",
+    "underneathWord1": "傷痛",
+    "underneathWord2": "恐懼",
+    "underneathWord3": "無力感",
+    "underneathWord4": "悲傷",
+    "underneathWord5": "羞恥",
+    "underneathWord6": "未被滿足的需要",
+    "namingEnough": "說出它的名字就夠了，不需要給出答案。",
+    "howItWorks": "憤怒在能說出來之前需要一個去處。動一動身體90秒，不加篩選地寫下來，或說出它底下藏著什麼——此刻最真實的那個。",
+    "imDone": "我完成了"
+  },
+  "lonely": {
+    "headingPlain": "孤獨是一種真實的痛。",
+    "headingEmphasis": "讓我們不要假裝它不存在。",
+    "subtitle": "想念一個人，說明這段聯結曾經很重要。",
+    "quote": "你不需要滿屋子的人，只需要一句誠實的話，說出口。",
+    "writeLetterTitle": "寫一封不寄出的信",
+    "writeLetterBody": "寫給你真正想念的那個人，它永遠都不必被寄出。",
+    "dearPrefix": "親愛的…",
+    "letterPlaceholder": "如果沒有任何後果，你會說什麼。",
+    "keepItUnsent": "留在這裡，不寄出",
+    "connectionTitle": "一次小小的聯結，在真實生活中",
+    "connectionBody": "給一個你很久沒聯絡的人發一條訊息，不用有目的，兩行字就夠了。",
+    "sitInCircle": "或者加入一個「圈子」，和其他人待在一起",
+    "talkToThera": "和Thera聊聊",
+    "talkToTheraBody": "不能替代真實的聯結，但此刻可以是一種陪伴。",
+    "enoughForNow": "現在這樣就夠了",
+    "done": "你把它說了出來，這不是沒有意義的。",
+    "howItWorks": "三個步驟，一次一個：寫下你想對某人說的話，哪怕永遠不會發出去；接著在現實生活中嘗試一次小小的聯絡；然後和 Thera 聊聊，她一直都在。需要時隨時可以跳過某個步驟。",
+    "stepProgress": "第 {{current}} 步，共 {{total}} 步",
+    "skipStep": "跳過此步驟"
+  },
+  "panicky": {
+    "headingPlain": "你的身體正在拉響警報。",
+    "headingEmphasis": "讓我們把它帶回來。",
+    "subtitle": "這是身體的反應，我們先從身體入手來應對。",
+    "quote": "驚恐是一種誤報，但身體還不知道，幫它感受到安全。",
+    "anchor1Label": "冷水潑在臉上或手腕上",
+    "anchor1Body": "啟用潛水反射，讓心率慢下來，先做這個。",
+    "anchor2Label": "用力把腳踩在地板上",
+    "anchor2Body": "感受地面，你現在的身體是安全的。",
+    "anchor3Label": "呼氣比吸氣更長",
+    "anchor3Body": "吸氣4秒，呼氣8秒，重複直到這波情緒過去。",
+    "breathInCount": "吸氣… 4",
+    "breathOutCount": "呼氣… 8",
+    "doneNext": "完成——下一個",
+    "waveIsPassing": "這波情緒正在過去",
+    "closingQuote": "這波情緒會過去，它一直都會過去。",
+    "talkToThera": "和Thera聊聊",
+    "needGrounding": "我需要穩定練習",
+    "done": "這波情緒會過去，它一直都會過去。",
+    "howItWorks": "恐慌是一種身體狀態，不是思維問題——這三件事直接作用於身體：先降溫，感受腳踩在地上，然後放慢呼吸，按這個順序。"
+  }
+}

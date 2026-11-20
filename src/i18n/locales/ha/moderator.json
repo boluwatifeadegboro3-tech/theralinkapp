@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Dashboard na Kulawa",
+    "backToDashboard": "Dashboard"
+  },
+  "moderatorPage": {
+    "heading": "Taron Mai Kulawa",
+    "description": "Sarrafa circles, bincika tutoci, kuma kiyaye amintar al'umma.",
+    "flagsFull": "Tutocin Haɗari",
+    "flagsShort": "Tutoci",
+    "circles": "Circles",
+    "strikes": "Gargaɗi",
+    "logs": "Rajistoci",
+    "couldNotLoad": "An kasa loda {{what}}",
+    "tryAgain": "Don Allah a sake gwadawa.",
+    "flagResolved": "An warware tuta",
+    "flagResolvedDescription": "An yiwa tutar haɗari alama a matsayin an warware ta.",
+    "genericError": "Kuskure",
+    "failedToResolveFlag": "An kasa warware tuta.",
+    "strikeAdded": "An ƴara gargaɗi",
+    "strikeCount": "Mai amfani yanzu yana da gargaɗi {{count}}.",
+    "failedToAddStrike": "An kasa ƴara gargaɗi.",
+    "alreadyObserving": "Kana kallo tuni",
+    "alreadyObservingDescription": "Kai mai kallo ne tuni a cikin wannan circle.",
+    "joinedAsObserver": "An shiga a matsayin mai kallo",
+    "joinedAsObserverDescription": "Yanzu za ka iya samun hanyar haɗin taron wannan circle.",
+    "failedToJoinObserver": "An kasa shiga a matsayin mai kallo.",
+    "leftCircle": "An bar circle",
+    "leftCircleDescription": "Ba kai mai kallon wannan circle ba kuma.",
+    "failedToLeaveCircle": "An kasa barin circle.",
+    "noMeetingLink": "Babu hanyar haɗin taro",
+    "noMeetingLinkDescription": "Hanyar haɗin taro ba ta samuwa ga wannan circle ba.",
+    "riskFlagsLoadLabel": "tutocin haɗari",
+    "moderationLogsLoadLabel": "rajistocin kulawa",
+    "circlesLoadLabel": "circles"
+  },
+  "tabs": {
+    "flags": "Tutocin Haɗari",
+    "circles": "Circles Na",
+    "strikes": "Gargaɗi",
+    "logs": "Rajistoci"
+  },
+  "stats": {
+    "openFlags": "Tutoci da Suke Buɗe",
+    "assignedCircles": "Circles da Aka Ba Ni",
+    "totalStrikes": "Jimlar Gargaɗi",
+    "resolvedToday": "An Warware Yau"
+  },
+  "flags": {
+    "title": "Jerin Tutocin Haɗari",
+    "noFlags": "Babu tutocin da suke buɗe",
+    "priority": "Fifiko",
+    "high": "Mai Girma",
+    "medium": "Matsakaici",
+    "low": "Ƴaramin",
+    "review": "Bincika",
+    "resolve": "Warware",
+    "escalate": "Ƴaukaka zuwa Admin",
+    "user": "Mai amfani",
+    "reason": "Dalili",
+    "createdAt": "An Yiwa Tuta A",
+    "cardLabel": "Tutar Haɗari",
+    "active": "Mai Aiki",
+    "userMeta": "Mai amfani: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Warware Tutar Haɗari",
+    "resolveDialogDescription": "Ƴara bayanai game da yadda aka warware wannan tuta.",
+    "notesPlaceholder": "Bayanan warwarewa (na zaɓi)...",
+    "cancel": "Soke",
+    "resolving": "Ana warwarewa...",
+    "markResolved": "Yiwa Alama A Matsayin An Warware"
+  },
+  "circles": {
+    "title": "Circles da Aka Ba Ni",
+    "noCircles": "Babu circles da aka ba ni",
+    "nextSession": "Zaman Gaba",
+    "members": "Membobi",
+    "observe": "Kalli",
+    "notes": "Bayanan Zaman"
+  },
+  "strikes": {
+    "title": "Gargaɗin Masu Amfani",
+    "issueStrike": "Ƴara Gargaɗi",
+    "reason": "Dalili",
+    "violationType": "Nau'in Keta Doka",
+    "user": "Mai amfani",
+    "issuedBy": "An Bashi Ta",
+    "issuedAt": "An Bashi A",
+    "noStrikes": "Babu gargaɗin da aka bayar"
+  },
+  "logs": {
+    "title": "Rajistocin Kulawa",
+    "noLogs": "Babu rajistoci",
+    "action": "Aiki",
+    "moderator": "Mai Kulawa",
+    "timestamp": "Lokaci",
+    "details": "Bayanai"
+  },
+  "violations": {
+    "harassment": "Cin Zarafi",
+    "spam": "Shara",
+    "inappropriateContent": "Abun Ciki Mara Dacewa",
+    "privacyViolation": "Keta Sirri",
+    "other": "Wani"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Mai Kulawa",
+    "roleShort": "Mod",
+    "dashboard": "Dashboard"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Tutocin Haɗari Masu Aiki",
+    "activeCircles": "Circles Masu Aiki",
+    "recentLogs": "Rajistoci na Kwanan Nan",
+    "usersWithStrikes": "Masu Amfani da Gargaɗi"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Babu rajistocin kulawa tukuna."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Babu circles da ake da su."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Babu tutocin haɗari masu aiki. Kyakkyawan aiki!"
+  },
+  "observableCircleCard": {
+    "observing": "Ana kallo",
+    "members": "{{count}}/10",
+    "joinMeeting": "Shiga Taro",
+    "leaving": "Ana barin...",
+    "leave": "Bar",
+    "joining": "Ana shiga...",
+    "observe": "Kalli"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Mai amfani",
+    "strikeCount_one": "Gargaɗi {{count}}",
+    "strikeCount_other": "Gargaɗi {{count}}",
+    "addStrike": "Ƴara Gargaɗi",
+    "confirmTitle": "Ƴara Gargaɗi",
+    "confirmDescription": "Ka tabbata kana son ƴara gargaɗi ga {{name}}? A yanzu yana da gargaɗi {{count}}.",
+    "defaultUserLower": "wannan mai amfani",
+    "cancel": "Soke",
+    "adding": "Ana ƴarawa..."
+  },
+  "strikesTab": {
+    "noStrikes": "Babu masu amfani da gargaɗi."
+  }
+}

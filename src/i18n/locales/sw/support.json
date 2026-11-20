@@ -1,0 +1,281 @@
+{
+  "officialPage": {
+    "pageTitle": "Theralink Rasmi | Thibitisha kikoa chetu na mawasiliano",
+    "pageDescription": "Jinsi ya kuthibitisha kuwa unatumia tovuti rasmi ya Theralink na kuwasiliana na anwani halisi ya Theralink.",
+    "trustCentre": "← Kituo cha Uaminifu",
+    "heading": "Theralink Rasmi",
+    "intro": "Theralink ni bidhaa ya ustawi wa akili kati ya vipindi. Watu wanaweza kuitumia peke yao kujisajili, kutafakari na kugundua mielekeo, na wanaweza kuchagua kushiriki taarifa fulani na mtaalamu wa tiba pale muunganisho upo.",
+    "officialDomainTitle": "Kikoa rasmi",
+    "officialDomainBody": "Tovuti yetu rasmi pekee ni <1>{{domain}}</1> (ikiwemo <3>www.{{domain}}</3>). Angalia upau wa anwani kabla ya kuingia au kushiriki jambo lolote la kibinafsi.",
+    "confirmedEmailsTitle": "Anwani za barua pepe zilizothibitishwa",
+    "notFromUs": "Barua pepe yoyote isiyomalizikia kwa <1>@{{domain}}</1> haitoki kwetu.",
+    "neverAskTitle": "Hatutaomba kamwe",
+    "neverAskBody": "Theralink hatawahi kuomba nenosiri lako au msimbo wa uthibitisho wa mara moja kwa barua pepe, ujumbe au simu. Ukipokea ombi kama hilo, usijibu, na uripoti kwa <1>{{email}}</1>.",
+    "beforeSharingTitle": "Kabla ya kushiriki jambo lolote nyeti",
+    "beforeSharingBody": "Thibitisha kikoa, thibitisha anwani ya mtumaji, na fungua Theralink moja kwa moja badala ya kupitia kiungo ulichotumwa. Akaunti rasmi za mitandao ya kijamii zitaorodheshwa hapa pindi zitakapothibitishwa.",
+    "footerDisclaimer": "Theralink si huduma ya dharura au ya hali ngumu na haifuatiliwi kwa mfululizo.",
+    "findCrisisSupport": "Pata msaada wa dharura"
+  },
+  "header": {
+    "title": "Ongea na Thera",
+    "backToDashboard": "Dashibodi"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Hitilafu ya uchangiaji wa sauti",
+    "voiceErrors": {
+      "notAllowed": "Ufikiaji wa kipaza sauti umekataliwa. Tafadhali kiwashe kwenye mipangilio ya kivinjari chako.",
+      "noSpeech": "Hakuna sauti iliyotambuliwa. Tafadhali jaribu tena.",
+      "audioCapture": "Hakuna kipaza sauti kilichopatikana. Tafadhali kagua kifaa chako.",
+      "network": "Hitilafu ya mtandao. Tafadhali kagua muunganisho wako.",
+      "default": "Uchangiaji wa sauti umeshindwa. Tafadhali jaribu tena."
+    },
+    "transcribing": "Inaandika...",
+    "listeningSpeakNow": "Inasikiliza... zungumza sasa",
+    "aiDisclaimer": "Theralink inaweza kufanya makosa. Si mbadala wa utunzaji wa kitaalamu."
+  },
+  "chat": {
+    "placeholder": "Tuma ujumbe kwa Thera...",
+    "limitReachedPlaceholder": "Kikomo cha kila siku kimefikiwa - pandisha kuendelea",
+    "send": "Tuma",
+    "typing": "Thera anaandika...",
+    "newConversation": "Mazungumzo Mapya",
+    "conversations": "Mazungumzo",
+    "noConversations": "Hakuna mazungumzo bado",
+    "startChat": "Anzisha mazungumzo",
+    "welcomeTitle": "Ninaweza kukusaidiaje leo?",
+    "defaultGreeting": "Habari. Kuna nini akilini mwako?"
+  },
+  "messages": {
+    "welcome": "Habari! Mimi ni Thera, na nipo kwa ajili yako. Unajisikiaje leo?",
+    "error": "Samahani, kuna hitilafu imetokea. Tafadhali jaribu tena.",
+    "limit": "Umefikia kikomo chako cha ujumbe cha kila siku.",
+    "limitReached": "Kikomo cha kila siku kimefikiwa",
+    "upgradePrompt": "Pandisha hadi Premium kwa mazungumzo bila kikomo nami.",
+    "loadError": "Hitilafu ya kupakia mazungumzo",
+    "tryAgain": "Tafadhali jaribu tena",
+    "signInRequired": "Ingia kuongea na Thera",
+    "signInRequiredDesc": "Mazungumzo yako ni ya faragha kwa akaunti yako.",
+    "rateLimited": "Maombi mengi sana. Tafadhali subiri kidogo na ujaribu tena.",
+    "paymentRequired": "Huduma haipatikani kwa muda. Tafadhali jaribu tena baadaye.",
+    "serviceUnavailable": "Thera hapatikani kwa muda. Tafadhali jaribu tena baada ya muda kidogo.",
+    "connectionFailed": "Imeshindwa kuunganisha",
+    "emptyResponse": "Thera anachukua muda kidogo. Tafadhali jaribu kutuma hilo tena.",
+    "timeoutTitle": "Thera anachukua muda kidogo",
+    "timeoutDesc": "Hakuna jibu bado. Tafadhali jaribu tena.",
+    "retryHint": "Ujumbe huo haukufika. Tafadhali jaribu tena.",
+    "connectionIssue": "Tatizo la muunganisho",
+    "deleteError": "Hitilafu ya kufuta mazungumzo"
+  },
+  "suggestions": {
+    "title": "Mada Zinazopendekezwa",
+    "anxiety": "Ninahisi wasiwasi kuhusu hali inayokuja",
+    "moodPatterns": "Nisaidie kuelewa mielekeo ya hisia zangu",
+    "groundingTechniques": "Kuna mbinu gani za kutuliza?",
+    "stressManagement": "Ninawezaje kudhibiti msongo vizuri zaidi?",
+    "stress": "Nina msongo kuhusu kazi",
+    "sleep": "Siwezi kulala vizuri",
+    "mood": "Hisia zangu zimekuwa chini",
+    "relationships": "Nina matatizo ya mahusiano"
+  },
+  "disclaimer": {
+    "title": "Tahadhari ya Msaada wa AI",
+    "text": "Thera hutoa mazungumzo ya msaada lakini si mbadala wa utunzaji wa kitaalamu wa afya ya akili. Ikiwa unakabiliwa na dharura, tafadhali wasiliana na mtaalamu wa afya ya akili au huduma za dharura."
+  },
+  "feedback": {
+    "helpful": "Je, hii ilikuwa ya msaada?",
+    "yes": "Ndiyo",
+    "no": "Hapana",
+    "thankYou": "Asante kwa maoni yako"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink si huduma ya dharura au ya hali ngumu na haifuatiliwi kwa mfululizo. Ikiwa unaweza kuwa katika hatari ya haraka, wasiliana na huduma zako za dharura za eneo lako sasa.",
+    "ariaLabel": "Msaada wa dharura",
+    "chooseCountry": "Chagua nchi yako kuona msaada unaofaa",
+    "searchCountries": "Tafuta nchi",
+    "noCountryFound": "Hakuna nchi iliyopatikana.",
+    "showingSupportFor": "Inaonyesha msaada kwa {{country}}.",
+    "browserSuggests": "Kivinjari chako kinapendekeza {{country}}.",
+    "useCountry": "Tumia {{country}}",
+    "immediateDangerTitle": "Ikiwa unaweza kuwa katika hatari ya haraka",
+    "callNumber": "Piga {{number}} ({{label}})",
+    "callLine": "Piga {{number}}",
+    "textLine": "Tuma ujumbe {{number}}",
+    "chatOnline": "Ongea mtandaoni (inafungua {{hostname}})",
+    "sourceLine": "Chanzo: {{source}} · Ilithibitishwa mwisho {{lastVerified}} · Ukaguzi unaofuata {{nextReview}}",
+    "verifiedElsewhere": "Simu za msaada zilizothibitishwa kwa {{country}} zimeorodheshwa kwenye orodha yetu ya washirika.",
+    "contactLocalEmergency": "Wasiliana na nambari yako ya dharura ya eneo lako ikiwa unaweza kuwa katika hatari ya haraka, au fungua orodha hapa chini kwa simu za msaada kwa {{country}}.",
+    "openDirectory": "Fungua {{name}} (inaacha Theralink)",
+    "directoryDescription": "Orodha ya bure ya simu za msaada zilizothibitishwa katika nchi zaidi ya 130.",
+    "emergencyLabel": "Huduma za dharura",
+    "hours24_7": "Saa 24, kila siku",
+    "lines": {
+      "lifeline988": {
+        "description": "Msaada wa bure na wa siri kwa watu walioko katika shida."
+      },
+      "samaritans": {
+        "description": "Mtu wa kuzungumza naye, chochote unachopitia."
+      },
+      "shout": {
+        "description": "Msaada wa ujumbe wa maandishi ikiwa kuzungumza kwa sauti kunahisi kuwa ni kingi sana."
+      },
+      "nhs111": {
+        "description": "Msaada wa haraka wa kitiba na afya ya akili usio hatarishi maisha."
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Unahitaji msaada wa dharura?",
+    "dialogTitle": "Msaada wa dharura"
+  },
+  "supportLink": {
+    "defaultLabel": "wasiliana na timu ya Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Nimegundua umesasisha unachobeba. Niambie zaidi kuhusu kinachoendelea.",
+      "chips": [
+        "Nianzie wapi?",
+        "Kitu kimebadilika",
+        "Kuwa nami"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Umefungua lengo la leo. Ni nini kinachoonekana zaidi kwako ndani yake sasa hivi?",
+      "chips": [
+        "Zungumza kuhusu hilo",
+        "Ninajihisi nimekwama",
+        "Nisaidie kuanza"
+      ]
+    },
+    "rightNow": {
+      "content": "Umekuja hapa kutoka Sasa Hivi. Kuna nini kinachoendelea mwilini au akilini mwako kwa sasa?",
+      "chips": [
+        "Ninahitaji kutulia",
+        "Ninahisi nimezidiwa",
+        "Tupunguze kasi"
+      ]
+    },
+    "laterToday": {
+      "content": "Umefungua Baadaye Leo. Unataka sehemu iliyobaki ya siku ijisikie vipi?",
+      "chips": [
+        "Ninahitaji mpango",
+        "Nina wasiwasi kuhusu baadaye",
+        "Nisaidie kudhibiti kasi yangu"
+      ]
+    },
+    "tonight": {
+      "content": "Umefungua hatua ya usiku huu. Ni nini kilichohisi kizito zaidi leo?",
+      "chips": [
+        "Nipumzishe",
+        "Siwezi kulala",
+        "Tafakari nami"
+      ]
+    },
+    "reflection": {
+      "content": "Unakwenda kwenye tafakari. Ni nini kingekusaidia zaidi, kufungua kitu au kusikilizwa tu?",
+      "chips": [
+        "Nisikilize tu",
+        "Nisaidie kufungua",
+        "Taja ninachohisi"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Umekuja kutoka kwa swali la jarida. Unataka kuzungumza kuhusu kinachokuja kabla ya kuandika?",
+      "chips": [
+        "Tuzungumze",
+        "Nisaidie kupata maneno",
+        "Ruka na uandike"
+      ]
+    },
+    "notification": {
+      "content": "Umekuja hapa kutoka kwa arifa. Ni nini kilichokufanya ubonyeze?",
+      "chips": [
+        "Hisia",
+        "Kitu kimetokea",
+        "Ninajisajili tu"
+      ]
+    },
+    "moodInsight": {
+      "content": "Umefungua hili kutoka kwa ufahamu wa hisia. Kuna kilichobadilika tangu kujisajili kwako kwa mwisho?",
+      "chips": [
+        "Ndiyo, mengi",
+        "Kidogo",
+        "Hapana sana"
+      ]
+    },
+    "moment": {
+      "content": "Umetoka kwenye: \"{{label}}\". Unataka kukaa na hilo, au kupitia kinachofichwa ndani yake?",
+      "chips": [
+        "Kaa nalo",
+        "Kuna nini ndani yake?",
+        "Nitulize"
+      ]
+    },
+    "focusComplete": {
+      "content": "Umepitia mpango wa leo. Unajisikiaje sasa kwa kweli baada ya kuukamilisha?",
+      "chips": [
+        "Nahisi nyepesi",
+        "Bado nzito",
+        "Kati kati"
+      ]
+    },
+    "pulse": {
+      "content": "Umejisajili kwa mapigo ya haraka. Kuna nini chini ya hilo sasa hivi?",
+      "chips": [
+        "Zungumza kuhusu hilo",
+        "Ninahitaji msaada",
+        "Ninajisajili tu"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Umekuja hapa kutoka kwa zoezi la kutuliza. Lilisaidia au halikusaidia, nipo hapa, niambie kinachoendelea.",
+      "chips": [
+        "Bado ninapambana",
+        "Lilinisaidia kidogo",
+        "Ninahitaji kuzungumza"
+      ]
+    },
+    "carryingUpdateWithLabel": "Nimetaja \"{{label}}\" kama kinachosikika zaidi. Ningependa kuzungumza kuhusu hilo.",
+    "withRef": {
+      "content": "Ninaweza kuona ulichokuwa unafanyia kazi: \"{{ref}}\". Tuendelee kutoka hapo.",
+      "chips": [
+        "Tuendelee",
+        "Kitu kimebadilika",
+        "Anza upya badala yake"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Ya faragha kwako",
+    "newChatLabel": "Mazungumzo mapya",
+    "historyLabel": "Historia",
+    "history": {
+      "subtitle": "Hapa kwa ajili yako, kila wakati."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Zungumza kuhusu hilo. Nitasikiliza.",
+      "adjustTone": "Rekebisha sauti na matamshi"
+    },
+    "crisisDialog": {
+      "title": "Usalama wako ni muhimu zaidi",
+      "description": "Inaonekana unaweza kuwa unapitia jambo kubwa. Thera hajawekewa vifaa vya msaada wa dharura. tafadhali tafuta msaada wa kitaalamu wa haraka.",
+      "resourcesLabel": "Rasilimali za dharura:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (bure, saa 24/7)",
+      "shout": "📱 Shout: Tuma HELLO kwa 85258",
+      "international": "🌍 Kimataifa: tembelea /get-help",
+      "viewAllResources": "Tazama Rasilimali Zote za Dharura",
+      "continueAnyway": "Endelea kuongea na Thera hata hivyo"
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Asante kwa kujisajili. Ninaweza kuona kujisajili kwako, hivyo tunaweza kuendelea kutoka hapo. Ni nini kinachostahili zaidi kuzungumza kwa sasa?",
+    "noTopic": "Asante kwa kujisajili. Ninaweza kuona kujisajili kwako, hivyo tunaweza kuendelea kutoka hapo. Ni nini kinachostahili zaidi kuzungumza kwa sasa?",
+    "chips": [
+      "Kuna zaidi ya hilo",
+      "Nahitaji tu kutoa hisia",
+      "Kaa nami kidogo"
+    ]
+  }
+}

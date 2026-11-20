@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Moderasjonsoversikt",
+    "backToDashboard": "Oversikt"
+  },
+  "moderatorPage": {
+    "heading": "Moderatorkonsoll",
+    "description": "Administrer sirkler, gjennomgå flagg, og hold fellesskapet trygt.",
+    "flagsFull": "Risikoflagg",
+    "flagsShort": "Flagg",
+    "circles": "Sirkler",
+    "strikes": "Advarsler",
+    "logs": "Logger",
+    "couldNotLoad": "Kunne ikke laste {{what}}",
+    "tryAgain": "Vennligst prøv igjen.",
+    "flagResolved": "Flagg løst",
+    "flagResolvedDescription": "Risikoflagget har blitt markert som løst.",
+    "genericError": "Feil",
+    "failedToResolveFlag": "Kunne ikke løse flagget.",
+    "strikeAdded": "Advarsel lagt til",
+    "strikeCount": "Brukeren har nå {{count}} advarsel(er).",
+    "failedToAddStrike": "Kunne ikke legge til advarsel.",
+    "alreadyObserving": "Observerer allerede",
+    "alreadyObservingDescription": "Du er allerede en observatør i denne sirkelen.",
+    "joinedAsObserver": "Ble med som observatør",
+    "joinedAsObserverDescription": "Du har nå tilgang til denne sirkelens møtelenke.",
+    "failedToJoinObserver": "Kunne ikke bli med som observatør.",
+    "leftCircle": "Forlot sirkelen",
+    "leftCircleDescription": "Du observerer ikke lenger denne sirkelen.",
+    "failedToLeaveCircle": "Kunne ikke forlate sirkelen.",
+    "noMeetingLink": "Ingen møtelenke",
+    "noMeetingLinkDescription": "Møtelenke er ikke tilgjengelig for denne sirkelen.",
+    "riskFlagsLoadLabel": "risikoflagg",
+    "moderationLogsLoadLabel": "moderasjonslogger",
+    "circlesLoadLabel": "sirkler"
+  },
+  "tabs": {
+    "flags": "Risikoflagg",
+    "circles": "Mine sirkler",
+    "strikes": "Advarsler",
+    "logs": "Logger"
+  },
+  "stats": {
+    "openFlags": "Åpne flagg",
+    "assignedCircles": "Tildelte sirkler",
+    "totalStrikes": "Totalt antall advarsler",
+    "resolvedToday": "Løst i dag"
+  },
+  "flags": {
+    "title": "Risikoflaggkø",
+    "noFlags": "Ingen åpne flagg",
+    "priority": "Prioritet",
+    "high": "Høy",
+    "medium": "Middels",
+    "low": "Lav",
+    "review": "Gjennomgå",
+    "resolve": "Løs",
+    "escalate": "Eskaler til admin",
+    "user": "Bruker",
+    "reason": "Grunn",
+    "createdAt": "Flagget",
+    "cardLabel": "Risikoflagg",
+    "active": "Aktiv",
+    "userMeta": "Bruker: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Løs risikoflagg",
+    "resolveDialogDescription": "Legg til notater om hvordan dette flagget ble løst.",
+    "notesPlaceholder": "Løsningsnotater (valgfritt)...",
+    "cancel": "Avbryt",
+    "resolving": "Løser...",
+    "markResolved": "Marker som løst"
+  },
+  "circles": {
+    "title": "Tildelte sirkler",
+    "noCircles": "Ingen tildelte sirkler",
+    "nextSession": "Neste samling",
+    "members": "Medlemmer",
+    "observe": "Observer",
+    "notes": "Samlingsnotater"
+  },
+  "strikes": {
+    "title": "Brukeradvarsler",
+    "issueStrike": "Gi advarsel",
+    "reason": "Grunn",
+    "violationType": "Type overtredelse",
+    "user": "Bruker",
+    "issuedBy": "Gitt av",
+    "issuedAt": "Gitt",
+    "noStrikes": "Ingen advarsler gitt"
+  },
+  "logs": {
+    "title": "Moderasjonslogger",
+    "noLogs": "Ingen logger",
+    "action": "Handling",
+    "moderator": "Moderator",
+    "timestamp": "Tidspunkt",
+    "details": "Detaljer"
+  },
+  "violations": {
+    "harassment": "Trakassering",
+    "spam": "Spam",
+    "inappropriateContent": "Upassende innhold",
+    "privacyViolation": "Personvernbrudd",
+    "other": "Annet"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Oversikt"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Aktive risikoflagg",
+    "activeCircles": "Aktive sirkler",
+    "recentLogs": "Nylige logger",
+    "usersWithStrikes": "Brukere med advarsler"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Ingen moderasjonslogger ennå."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Ingen sirkler tilgjengelig."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Ingen aktive risikoflagg. Bra jobbet!"
+  },
+  "observableCircleCard": {
+    "observing": "Observerer",
+    "members": "{{count}}/10",
+    "joinMeeting": "Bli med i møtet",
+    "leaving": "Forlater...",
+    "leave": "Forlat",
+    "joining": "Blir med...",
+    "observe": "Observer"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Bruker",
+    "strikeCount_one": "{{count}} advarsel",
+    "strikeCount_other": "{{count}} advarsler",
+    "addStrike": "Legg til advarsel",
+    "confirmTitle": "Legg til advarsel",
+    "confirmDescription": "Er du sikker på at du vil legge til en advarsel for {{name}}? De har for øyeblikket {{count}} advarsel(er).",
+    "defaultUserLower": "denne brukeren",
+    "cancel": "Avbryt",
+    "adding": "Legger til..."
+  },
+  "strikesTab": {
+    "noStrikes": "Ingen brukere med advarsler."
+  }
+}

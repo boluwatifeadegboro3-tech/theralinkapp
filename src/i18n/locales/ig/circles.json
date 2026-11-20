@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Circles Nkwado Ndị Ibe",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "myCircles": "Circles M",
+    "availableCircles": "Circles Dị",
+    "noCircles": "Ọ nweghị circles dị",
+    "joinWaitlist": "Sonye na Ndepụta Ndị Na-eche"
+  },
+  "card": {
+    "members": "Ndị otu {{count}}",
+    "maxSize": "Kachasị {{count}}",
+    "spotsLeft": "Oghere {{count}} fọdụrụ",
+    "full": "Juru eju",
+    "join": "Sonye na Circle",
+    "leave": "Hapụ Circle",
+    "joined": "Esonyere",
+    "waitlisted": "Na Ndepụta Ndị Na-eche",
+    "nextSession": "Nnọkọ Na-esote",
+    "schedule": "Nhazi Oge"
+  },
+  "session": {
+    "notes": "Ndetu Nnọkọ",
+    "keyTakeaways": "Isi Ihe E Mụtara",
+    "actionItems": "Ihe A Ga-eme",
+    "saveNotes": "Chekwaa Ndetu",
+    "noNotes": "Ọ nweghị ndetu ugbu a"
+  },
+  "agenda": {
+    "title": "Usoro Nnọkọ",
+    "objective": "Ebumnuche",
+    "steps": "Nzọụkwụ Mkparịta Ụka",
+    "exercise": "Mmega Ahụ Nduzi"
+  },
+  "rules": {
+    "title": "Usoro Obodo",
+    "respectful": "Na-asọpụrụ ma na-akwado",
+    "confidential": "Debe mkparịta ụka nzuzo",
+    "noAdvice": "Kekọrịta ahụmahụ, ọ bụghị ndụmọdụ",
+    "safeSpace": "Nke a bụ ebe nchekwa"
+  },
+  "waitlist": {
+    "invited": "A Kpọrọ Gị Ọnụ!",
+    "spotAvailable": "Oghere dị",
+    "acceptInvite": "Nabata Ọkpụkpọ Ọnụ",
+    "declineInvite": "Jụ",
+    "expiresIn": "Ọ na-agafe oge n'ime awa {{hours}}"
+  },
+  "topics": {
+    "anxiety": "Nchegbu",
+    "depression": "Mgbu Mkpu",
+    "burnout": "Ike Ọgwụgwụ",
+    "relationships": "Mmekọrịta",
+    "self-worth": "Uru Onwe",
+    "overthinking": "Iche Echiche Karịa",
+    "general": "Nkwado Izugbe"
+  },
+  "circlesPage": {
+    "title": "Circles Ndị Ibe",
+    "subtitle": "Nnọkọ nkwado otu e nyere nchịkwa. Enweghị izipu ozi nzuzo. Oke nchekwa.",
+    "pagePurpose": "Chọpụta ahụmahụ yiri nke gị n'obere otu e nyere nchịkwa.",
+    "explainer": "Circles bụ nnọkọ otu dị ndụ nke onye nchịkwa na-edu. Onye nchịkwa a zụrụ azụ na-amalite ma na-eduzi nnọkọ ọ bụla. Ị ga-ahụ njikọ isonye mgbe ị ghọrọ onye otu.",
+    "riskFlagNotice": "A gbochiela ohere ịnweta circles nwa oge. Biko gaa na <link>Peeji Nweta Enyemaka</link>.",
+    "couldNotLoadCircles": "Anyị enweghị ike ibubata circles ugbu a. Njikọ gị ma ọ bụ anyị nwere ike inwe nsogbu.",
+    "noCirclesAvailable": "Ọ nweghị circles mepere emepe ị ga-esonye ugbu a. Lelee ọzọ n'oge na-adịghị anya.",
+    "tryAgain": "Nwaa ọzọ",
+    "allSessionsFull": "Nnọkọ niile juru eju",
+    "allCirclesFullNotice": "Circles niile maka isiokwu a juru eju ugbu a. Sonye na ndepụta ndị na-eche ka a mara gị mgbe oghere mepere ma ọ bụ e mepụta circle ọhụrụ.",
+    "anotherCircle": "circle ọzọ",
+    "premiumGate": {
+      "title": "Circles Ndị Ibe Bụ Njirimara Premium",
+      "description": "Jikọọ na ndị ọzọ nọ n'ije yiri nke gị n'ime nnọkọ otu nwere nchịkwa na nchekwa.",
+      "features": [
+        "Otu nkwado 11 dabere n'isiokwu",
+        "Nnọkọ ndụ kwa izu",
+        "Nchịkwa ọkachamara",
+        "Usoro ndozi"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Enweghị ike ibubata circles",
+      "couldNotLoadDesc": "Dọrọ ka ọ melite ma ọ bụ nwaa ọzọ ma emechaa.",
+      "errorTitle": "Njehie",
+      "somethingWentWrong": "Ihe gara ezighị ezi.",
+      "onWaitlistTitle": "Ị nọ na ndepụta ndị na-eche",
+      "onWaitlistDesc": "Anyị ga-amara gị mgbe oghere mepere ma ọ bụ e debe nnọkọ ọzọ.",
+      "alreadyInCircleTitle": "Ị nọ na circle ugbu a",
+      "alreadyInCircleDesc": "Ị bụ onye otu {{circle}}. Hapụ ya ụzọ tutu isonye na nke ọzọ.",
+      "oneCircleAtATime": "Ị nwere ike ịnọ naanị n'otu circle n'otu oge. Hapụ circle gị ugbu a ụzọ.",
+      "alreadyMemberTitle": "Ị bụrịị onye otu",
+      "alreadyMemberDesc": "Ị bụrịị onye otu na-arụ ọrụ na circle a.",
+      "joinedCircleTitle": "Esonyere circle",
+      "joinedCircleDesc": "Nnọọ na circle! Lelee nhazi oge maka nnọkọ na-abịa.",
+      "leftCircleTitle": "Ahapụrụ circle",
+      "leftCircleDesc": "Ị hapụla circle ahụ.",
+      "welcomeToCircleTitle": "Nnọọ na circle!",
+      "welcomeToCircleDesc": "Ugbu a ị bụ onye otu na-arụ ọrụ. Lelee nhazi oge maka nnọkọ na-abịa.",
+      "inviteDeclinedTitle": "Ajụrụ ọkpụkpọ ọnụ",
+      "inviteDeclinedDesc": "A wepụla gị na ndepụta ndị na-eche.",
+      "reportSubmittedTitle": "Ebunyere akụkọ",
+      "reportSubmittedDesc": "Daalụ maka inyere aka debe obodo anyị nchekwa."
+    }
+  },
+  "days": {
+    "sunday": "Sọndee",
+    "monday": "Mọnde",
+    "tuesday": "Tuzdee",
+    "wednesday": "Wenzdee",
+    "thursday": "Tọzdee",
+    "friday": "Fraịdee",
+    "saturday": "Satọdee"
+  },
+  "communityRulesCard": {
+    "title": "Iwu Obodo",
+    "rules": [
+      "Enweghị ntụziaka imerụ onwe ahụ́ ma ọ bụ nkọwa egwu egwu.",
+      "Enweghị nchọpụta ọrịa ma ọ bụ ndụmọdụ dọkịta.",
+      "Nwee nsọpụrụ: enweghị mkpagbu, iyi egwu, ịkpọasị, ma ọ bụ mmanye.",
+      "Enweghị arịrịọ, spam, ma ọ bụ ịnakọta ndị na-abụghị n'elu platform.",
+      "Soro usoro nnọkọ na oke oge.",
+      "Sọpụrụ nzuzo. ekekọrịtaghị nkọwa onwe gị."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Usoro Nnọkọ: {{title}}",
+    "objective": "Ebumnuche",
+    "sessionSteps": "Nzọụkwụ Nnọkọ",
+    "guidedExercise": "Mmega Ahụ Nduzi"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Oghere emepela!",
+    "spotAvailableFor": "{{circleTitle}} nwere oghere dị gị.",
+    "defaultCircleName": "Otu circle",
+    "acceptJoin": "Nabata & Sonye",
+    "decline": "Jụ",
+    "expired": "Agafeela oge",
+    "remainingHoursMinutes": "Awa {{hours}} na nkeji {{minutes}} fọdụrụ",
+    "remainingMinutes": "Nkeji {{minutes}} fọdụrụ"
+  },
+  "circleCard": {
+    "full": "Juru eju",
+    "spotsLeft_one": "Oghere {{count}} fọdụrụ",
+    "spotsLeft_other": "Oghere {{count}} fọdụrụ",
+    "moderatorLed": "Onye nchịkwa na-edu",
+    "member": "Onye otu",
+    "joinMeeting": "Sonye na Nnọkọ",
+    "leave": "Hapụ",
+    "reportDialogTitle": "Kọọ Nsogbu",
+    "reportDialogDescription": "Nyere anyị aka debe obodo nchekwa site n'ịkọ nsogbu ọ bụla.",
+    "issueTypeLabel": "Ụdị Nsogbu",
+    "selectIssueTypePlaceholder": "Họrọ ụdị nsogbu",
+    "issueHarassment": "Mkpagbu",
+    "issueInappropriateContent": "Ọdịnaya Ezighị Ezi",
+    "issueCrisisBehavior": "Omume mberede / okwu imerụ onwe ahụ́",
+    "issueMedicalAdvice": "Ndụmọdụ dọkịta na-adịghị nchekwa ma ọ bụ enweghị ikike",
+    "issueRuleViolation": "Mmebi iwu ma ọ bụ oke",
+    "issueSpam": "Spam",
+    "issueOther": "Ihe Ọzọ",
+    "additionalNotesLabel": "Ndetu Ọzọ (Nke Ọ Bụla)",
+    "additionalNotesPlaceholder": "Nye ozi ọ bụla ọzọ gbasara ya...",
+    "submitReport": "Bunye Akụkọ",
+    "onWaitlist": "Na Ndepụta Ndị Na-eche",
+    "fullTryAnother": "Juru eju. nwaa nnọkọ ọzọ",
+    "joinWaitlist": "Sonye na Ndepụta Ndị Na-eche",
+    "join": "Sonye"
+  },
+  "myCirclesSection": {
+    "heading": "Circle M",
+    "activeMember": "Onye Otu Na-arụ Ọrụ",
+    "scheduleTBC": "A Ka Na-ekpebi Oge",
+    "dayPlural": "{{day}} niile",
+    "joinSession": "Sonye na Nnọkọ",
+    "noLinkYet": "Ọ nweghị njikọ ugbu a",
+    "leave": "Hapụ"
+  }
+}
