@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "N'efu",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Kwa Afọ"
+  },
+  "features": {
+    "basicCheckins": "Ntinye aka Thera 3 kwa ụbọchị",
+    "basicGrounding": "Akụrụngwa idozi onwe & iku ume bụ isi",
+    "breathPacing": "Mmega ahụ nhazi iku ume",
+    "readOnlyContent": "Ọbá akwụkwọ akụrụngwa ahụike uche",
+    "limitedSpiral": "Spiral Interruption 1 kwa ụbọchị",
+    "limitedCalmNow": "Nnọkọ Calm-Now 2 kwa ụbọchị",
+    "unlimitedAI": "Thera na-enweghị oke. onye enyi gị AI na-echeta gị",
+    "fullSpiral": "Spiral Interruption ozugbo. oge ọ bụla, na-enweghị oke",
+    "unlimitedCalmNow": "Calm-Now mgbe ọ bụla ị chọrọ. enweghị oke kwa ụbọchị",
+    "personalizedRegulation": "Nhazi gbadoro ụkwụ na gị. emere ka ọ dabara na ihe na-abara gị uru",
+    "contextAware": "Nzaghachi mata ọnọdụ nke na-amụta site na gị",
+    "nightMode": "Nkwado abalị. ọ na-anọ mgbe ọ siri ike karịa",
+    "humanCoaching": "Ohere ịnweta onye nkuzi mmadụ n'onwe ya",
+    "prioritySupport": "Nkwado kacha mkpa & ohere mbụ iji nweta ihe ọhụrụ",
+    "fourMonthsFree": "Ọnwa anọ n'efu. ọnụ ahịa kacha mma"
+  },
+  "upgrade": {
+    "title": "Gbagoo na Premium",
+    "subtitle": "Mepee akpa akụrụngwa ahụike uche gị zuru oke",
+    "monthly": "Kwa ọnwa",
+    "yearly": "Kwa afọ",
+    "save": "Chekwaa {{percent}}%",
+    "perMonth": "/ọnwa",
+    "perYear": "/afọ",
+    "subscribe": "Debanye aha",
+    "currentPlan": "Atụmatụ Ugbu A",
+    "earlyBird": "Ọnụ ahịa mbụ"
+  },
+  "gate": {
+    "title": "Njirimara Premium",
+    "description": "Njirimara a chọrọ debanye aha Premium",
+    "unlock": "Mepee ya na Premium",
+    "learnMore": "Mụtakwuo"
+  },
+  "limit": {
+    "title": "Erutela Oke Ojiji",
+    "aiMessages": "Ejiriwo m ntinye aka Thera gị maka taa",
+    "spiral": "Erutela oke Spiral Interruption gị kwa ụbọchị",
+    "calmNow": "Erutela oke Calm-Now gị kwa ụbọchị",
+    "upgradePrompt": "Gbagoo iji nweta ohere na-enweghị oke"
+  },
+  "manage": {
+    "title": "Jikwaa Ndebanye Aha",
+    "currentPlan": "Atụmatụ Ugbu A",
+    "nextBilling": "Ụbọchị Ego Na-esote",
+    "cancel": "Kagbuo Ndebanye Aha",
+    "resume": "Malitegharịa Ndebanye Aha",
+    "updatePayment": "Melite Ụzọ Ịkwụ Ụgwọ"
+  },
+  "referral": {
+    "title": "Kpọtụrụ Enyi",
+    "description": "Nweta ụbọchị {{days}} n'efu maka enyi ọ bụla debanyere aha",
+    "yourCode": "Koodu Nnyefe Gị",
+    "copy": "Depụta Koodu",
+    "copied": "Edepụtala!",
+    "share": "Kekọrịta",
+    "referrals": "Ndị Ị Nyefere",
+    "pending": "Na-eche",
+    "converted": "Gbanwere"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiral Interruption",
+        "benefit": "Nkwado mberede na-enweghị oke mgbe ị chọrọ ya kacha mkpa"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Usoro ịdajụ gbadoro ụkwụ na gị na-enweghị oke"
+      },
+      "aiChat": {
+        "title": "Ntinye Aka AI",
+        "benefit": "Mkparịta ụka na-enweghị oke na onye enyi gị AI"
+      }
+    },
+    "dailyLimitReached": "Erutela Oke Ụbọchị",
+    "usedAllowance": "Ejiriwo m oke {{feature}} kwa ụbọchị gị.",
+    "resetsIn_one": "Ọ na-amalitegharị n'ime awa {{count}}",
+    "resetsIn_other": "Ọ na-amalitegharị n'ime awa {{count}}",
+    "upgradeToPremium": "Gbagoo na Premium",
+    "monthly": "Kwa ọnwa",
+    "annual": "Kwa afọ",
+    "perYear": "/afọ",
+    "maybeLater": "Ikekwe mgbe ọzọ"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Njehie",
+    "checkoutErrorDesc": "Enweghị ike ịmalite nlele ụgwọ. Biko nwaa ọzọ.",
+    "manageErrorDesc": "Enweghị ike imepe njikwa ndebanye aha.",
+    "premiumActive": "Premium Na-arụ Ọrụ",
+    "renewsOn": "Ọ na-emeghari na {{date}}",
+    "manageSubscription": "Jikwaa Ndebanye Aha",
+    "upgradeToPremium": "Gbagoo na Premium",
+    "unlimitedAiChat": "Mkparịta ụka AI na-enweghị oke & ihe ọzọ",
+    "upgrade": "Gbagoo",
+    "premium": "Premium",
+    "monthly": "Kwa ọnwa",
+    "annual": "Kwa afọ",
+    "perMonth": "/ọnwa",
+    "perYear": "/afọ",
+    "subscribeMonthly": "Debanye Aha Kwa Ọnwa",
+    "subscribeAnnually": "Debanye Aha Kwa Afọ"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Nkuzi AI na-enweghị oke nke nwere ncheta",
+      "unlimitedSpiralCalmNow": "Spiral Interruption & Calm-Now na-enweghị oke",
+      "contextAware": "Nzaghachi gbadoro ụkwụ na gị mata ọnọdụ",
+      "nightMode": "Ọnọdụ abalị",
+      "priorityAccess": "Ohere mbụ iji nweta ihe ọhụrụ"
+    },
+    "welcomeTitle": "Nnọọ na Premium! 🎉",
+    "thankYou": "Daalụ maka ịdebanye aha! Ugbu a ị nwere ohere ịnweta njirimara premium niile.",
+    "unlockedFeatures": "Njirimara emepere gị:",
+    "receiptNotice": "E zigala akwụkwọ gosi ịkwụ ụgwọ na email gị site na Stripe.",
+    "tryAiCoaching": "Nwaa Nkuzi AI Ugbu A",
+    "continueToDashboard": "Gaa n'ihu na Dashboard"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Erutela oke ụbọchị",
+    "usedAllMessages": "Ejiriwo m ozi AI n'efu {{limit}} niile maka taa. Gbagoo na Premium maka mkparịta ụka na-enweghị oke.",
+    "upgradeToPremium": "Gbagoo na Premium",
+    "messagesLeft_one": "Ozi {{count}} fọdụrụ taa",
+    "messagesLeft_other": "Ozi {{count}} fọdụrụ taa",
+    "upgrade": "Gbagoo"
+  },
+  "page": {
+    "meta": {
+      "title": "Ndebanye Aha | Theralink",
+      "description": "Jikwaa ndebanye aha Theralink gị."
+    },
+    "backToDashboard": "Laghachi na dashboard",
+    "heading": "Ndebanye Aha"
+  }
+}

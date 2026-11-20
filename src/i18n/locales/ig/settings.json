@@ -1,0 +1,583 @@
+{
+  "title": "Ntọala",
+  "save": "Chekwaa Mgbanwe",
+  "saving": "Na-echekwa...",
+  "saved": "Echekwara mgbanwe nke ọma",
+  "securitySettings": {
+    "title": "Nchekwa",
+    "description": "Jikwaa ntọala nchekwa akaụntụ gị.",
+    "otherDevices": "Ngwaọrụ ndị ọzọ",
+    "otherDevicesDescription": "Pụọ na nnọkọ ọ bụla ma e wezụga nke a",
+    "signingOut": "Na-apụ…",
+    "signOutOthers": "Mee ka ndị ọzọ pụọ",
+    "password": "Paswọọdụ",
+    "passwordDescription": "Gbanwee paswọọdụ akaụntụ gị",
+    "change": "Gbanwee",
+    "changePasswordTitle": "Gbanwee Paswọọdụ",
+    "changePasswordDescription": "Tinye paswọọdụ ọhụrụ maka akaụntụ gị.",
+    "newPassword": "Paswọọdụ Ọhụrụ",
+    "newPasswordPlaceholder": "Tinye paswọọdụ ọhụrụ",
+    "showPasswordAria": "Gosi paswọọdụ",
+    "hidePasswordAria": "Zoo paswọọdụ",
+    "confirmPassword": "Kwado Paswọọdụ",
+    "confirmPasswordPlaceholder": "Kwado paswọọdụ ọhụrụ",
+    "cancel": "Kagbuo",
+    "updating": "Na-emelite...",
+    "updatePassword": "Melite Paswọọdụ",
+    "error": "Njehie",
+    "toastSignedOutOthersTitle": "Ngwaọrụ ndị ọzọ apụọla",
+    "toastSignedOutOthersDescription": "Emechiela nnọkọ ọ bụla ọzọ. Ngwaọrụ a nọgidere banyere.",
+    "toastSignOutFailedDescription": "Enweghị ike ime ka ngwaọrụ ndị ọzọ pụọ. Biko nwaa ọzọ.",
+    "toastPasswordTooShortTitle": "Paswọọdụ dị mkpụmkpụ",
+    "toastPasswordTooShortDescription": "Paswọọdụ aghaghị ịdị opekata mpe mkpụrụedemede 6.",
+    "toastPasswordsDontMatchTitle": "Paswọọdụ abụọ ahụ adabaghị",
+    "toastPasswordsDontMatchDescription": "Biko gosi na paswọọdụ abụọ ahụ dabara.",
+    "toastPasswordUpdatedTitle": "Emelitere paswọọdụ",
+    "toastPasswordUpdatedDescription": "Agbanweela paswọọdụ gị nke ọma.",
+    "toastUpdateFailedDescription": "Enweghị ike imelite paswọọdụ. Biko nwaa ọzọ."
+  },
+  "profile": {
+    "title": "Profaịlụ Gị",
+    "description": "Jikwaa akaụntụ gị na mmasị gị.",
+    "email": "Email",
+    "nickname": "Aha Nkenke",
+    "nicknameLabel": "Aha Nkenke (nke ọ bụla)",
+    "nicknamePlaceholder": "Kedu ka anyị ga-esi kele gị?",
+    "memberSince": "Onye otu kemgbe {{date}}",
+    "unknownDate": "Amaghị",
+    "stats": {
+      "checkIns": "Ntinye Aka",
+      "modules": "Ngalaba",
+      "circles": "Circles"
+    }
+  },
+  "profilePage": {
+    "title": "Profaịlụ",
+    "description": "Njirimara Theralink gị na ọganihu gị.",
+    "focusAreas": "Mpaghara Ilekwasị Anya",
+    "focusAreasSelected": "{{count}} ahọrọ. Pịa iji melite.",
+    "focusAreasEmpty": "Gwa Theralink ihe ị na-ebu ugbu a.",
+    "settingsLinkTitle": "Ntọala",
+    "settingsLinkDescription": "Mmasị, ọkwa, nzuzo, nchekwa na ndị ọzọ.",
+    "connectTherapist": "Jikọọ na ọgụgụ isi",
+    "theraTone": "Otu Thera si agwa gị okwu",
+    "founderView": "Nlele onye guzobere →",
+    "couldNotSaveNickname": "Enweghị ike ichekwa aha nkenke",
+    "couldNotSaveLocation": "Enweghị ike ichekwa ebe ị nọ",
+    "couldNotSave": "Enweghị ike ichekwa",
+    "invalidNickname": "Aha nkenke ezighị ezi",
+    "invalidNicknameDescription": "Aha nkenke nwere ike ịnwe naanị mkpụrụedemede, ọnụọgụgụ, oghere, ihe njikọ na underscore.",
+    "settingsSaved": "Echekwara ntọala",
+    "settingsSavedDescription": "Echekwara mgbanwe gị.",
+    "genericError": "Njehie",
+    "genericErrorDescription": "Ihe gara ezighị ezi."
+  },
+  "subscription": {
+    "title": "Ndebanye Aha",
+    "description": "Jikwaa ndebanye aha Theralink gị"
+  },
+  "goals": {
+    "title": "Ntọala Ebumnuche",
+    "description": "Melite mpaghara ilekwasị anya na ebumnuche gị"
+  },
+  "location": {
+    "title": "Ebe Ị Nọ & Oge Mpaghara",
+    "country": "Mba",
+    "timezone": "Oge Mpaghara",
+    "cardTitle": "Ebe Ị Nọ",
+    "cardDescription": "A na-eji ya gosi akụrụngwa mberede dabara na oge nnọkọ.",
+    "countryPlaceholder": "Họrọ mba gị",
+    "timezonePlaceholder": "Họrọ oge mpaghara gị",
+    "timezoneHint": "A ga-egosi oge nnọkọ circle ndị ibe n'oge mpaghara gị."
+  },
+  "notifications": {
+    "title": "Ọkwa",
+    "description": "Jikwaa otu na mgbe ị na-anata ọkwa",
+    "checkInReminder": "Ncheta ntinye aka kwa ụbọchị",
+    "checkInTime": "Oge ncheta",
+    "circleReminders": "Ncheta nnọkọ circle",
+    "weeklySummary": "Nchịkọta ọganihu kwa izu",
+    "milestones": "Ọkwa mmezu"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Ntọala ọkwa · Theralink",
+    "pageDescription": "Jikwaa mmasị ọkwa gị.",
+    "heading": "Ntọala ọkwa",
+    "subheading": "Chịkwaa ncheta, mkpali na email Theralink na-ezipu gị.",
+    "couldNotSave": "Enweghị ike ichekwa"
+  },
+  "appearance": {
+    "title": "Ọdịdị",
+    "description": "Mee ka Theralink dị otu ị chọrọ",
+    "theme": "Ọdịdị",
+    "themeLight": "Ọkụ",
+    "themeDark": "Ọchịchịrị",
+    "themeSystem": "Sistemu",
+    "voice": "Olu",
+    "voiceDescription": "Họrọ olu maka ọdịnaya a na-agụ n'olu dara ụda"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Ọdịdị",
+    "themeCardDescription": "Ọkụ, ọchịchịrị, ma ọ bụ soro ntọala ngwaọrụ gị.",
+    "themeLight": "Ọkụ",
+    "themeDark": "Ọchịchịrị",
+    "themeSystem": "Sistemu",
+    "voiceCardTitle": "Olu",
+    "voiceCardDescription": "Họrọ olu maka ọdịnaya a na-agụ n'olu dara ụda.",
+    "voiceSamplePhrase": "Nke a bụ ihe atụ otu m si ada ụda. Anọ m ebe a iji duzie gị n'ime njem ahụike gị.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Olu nwanyị dị ọkụ, dị jụụ",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Olu nwoke dị nwayọọ",
+    "loading": "Na-ebubata...",
+    "stop": "Kwụsị",
+    "preview": "Lelee Ya",
+    "voiceDisclaimer": "Olu AI site na ElevenLabs. Ọ ga-eji olu njem ịntanetị ma ọ bụrụ na ọ adịghị.",
+    "textSizeCardTitle": "Ogo Ederede",
+    "textSizeCardDescription": "Mee ka ederede gafere ngwa dị obere ma ọ bụ buru ibu, na-adabereghị na mgbanwe zoom njem ịntanetị gị.",
+    "textSizeSmall": "Obere",
+    "textSizeMedium": "Etiti",
+    "textSizeLarge": "Ukwu",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Asụsụ",
+    "description": "Họrọ asụsụ ị kachasị mmasị",
+    "current": "Asụsụ ugbu a",
+    "select": "Họrọ asụsụ"
+  },
+  "tone": {
+    "title": "Otu Thera si agwa gị okwu",
+    "description": "Thera na atụmatụ gị kwa ụbọchị na-agbaso ihe ndị a. Gbanwee ha mgbe ọ bụla.",
+    "saving": "Na-echekwa",
+    "saved": "Echekwara",
+    "nameLabel": "Gịnị ka anyị ga-akpọ gị?",
+    "namePlaceholder": "Aha gị, aha nkenke, ihe ọ bụla",
+    "pronounsLabel": "Nnọchi aha gị",
+    "pronounsCustomPlaceholder": "Ma ọ bụ pịnye nke gị",
+    "preferNotToSay": "Ọ masịghị m ikwu",
+    "languagePrefsLabel": "Mmasị asụsụ",
+    "languagePrefsHint": "Họrọ ihe ruo 2. Thera ga-agbaso ha mgbe niile. Hapụ ya oghere ma ọ bụrụ na ị nweghị mmasị pụrụ iche.",
+    "options": {
+      "plain_language": {
+        "label": "Asụsụ dị mfe",
+        "hint": "Enweghị okwu dọkịta ma ọ bụ ọgwụgwọ siri ike."
+      },
+      "gender_neutral": {
+        "label": "Okwu na-apụtaghị nwoke/nwaanyị",
+        "hint": "Zere okwu ndị gosiri nwoke ma ọ bụ nwaanyị kpamkpam."
+      },
+      "no_toxic_positivity": {
+        "label": "Wụlie ike mkpalite",
+        "hint": "Enweghị \"ị ga-eme ya\" ma ọ bụ obi ụtọ amanyere."
+      },
+      "direct": {
+        "label": "Gwa m okwu kpọmkwem",
+        "hint": "Kwuo ihe ahụ. Oghere nwayọọ dị ole na ole."
+      },
+      "no_diagnosis_language": {
+        "label": "Zere okwu nchọpụta ọrịa",
+        "hint": "Kọwaa ahụmahụ, ọ bụghị akara."
+      },
+      "shorter_replies": {
+        "label": "Debe nzaghachi mkpụmkpụ",
+        "hint": "Ahịrịokwu ole na ole, ọ bụghị paragraf."
+      },
+      "tough_love": {
+        "label": "Adị m mma na ịba aka siri ike",
+        "hint": "Thera nwere ike ikwu okwu doro anya mgbe ịkpọ aha usoro ga-abara uru karịa nkasi obi. Ọ gaghị eme nke a n'oge mkparịta ụka gbasara nchekwa."
+      }
+    },
+    "saveFailedTitle": "Ichekwa dara"
+  },
+  "circles": {
+    "title": "Circles M",
+    "description": "Jikwaa onye otu circle gị"
+  },
+  "privacy": {
+    "title": "Nzuzo & Data",
+    "description": "Chịkwaa data na ntọala nzuzo gị"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Budata data m",
+    "description": "Nweta ihe oyiyi nke ihe niile ị chekwara na Theralink - ntinye aka, nyocha, akụkọ Today's Focus, omume emezuru na ndekọ akụrụngwa - dịka PDF.",
+    "downloadPdf": "Budata dịka PDF",
+    "preparing": "Na-akwado...",
+    "exportReadyTitle": "Data gị adịla njikere",
+    "exportReadyDesc": "Ibudata ga-amalite na-akpaghị aka.",
+    "exportFailedTitle": "Enweghị ike ikwado data gị",
+    "exportFailedDesc": "Ihe gara ezighị ezi. Biko nwaa ọzọ.",
+    "pdf": {
+      "title": "Data Theralink Gị",
+      "exported": "Ewepụtara: {{date}}",
+      "account": "Akaụntụ: {{account}}",
+      "noRecords": "Ọ nweghị ndekọ.",
+      "sections": {
+        "profile": "Profaịlụ",
+        "checkIns": "Ntinye Aka",
+        "assessments": "Nyocha Dọkịta",
+        "focusRecommendations": "Akụkọ Today's Focus",
+        "actionCompletions": "Omume Emezuru",
+        "toolEntries": "Ndekọ Akụrụngwa"
+      }
+    }
+  },
+  "security": {
+    "title": "Nchekwa",
+    "description": "Paswọọdụ na nchekwa akaụntụ",
+    "changePassword": "Gbanwee Paswọọdụ"
+  },
+  "moreFeatures": {
+    "title": "Njirimara Ndị Ọzọ",
+    "description": "Chọpụta nhọrọ nkwado ndị ọzọ",
+    "findTherapist": "Chọta Ọgụgụ Isi",
+    "enterprisePortal": "Ọnụ Ụzọ Ụlọ Ọrụ"
+  },
+  "consoleAccess": {
+    "title": "Ohere Console",
+    "description": "Ị nwere ohere ọkachamara na platform a.",
+    "therapistPortal": "Ọnụ Ụzọ Ọgụgụ Isi",
+    "moderatorConsole": "Console Onye Nchịkwa",
+    "adminConsole": "Console Onye Nchịkwa Isi"
+  },
+  "dangerZone": {
+    "title": "Mpaghara Ihe Egwu",
+    "description": "Omume akaụntụ na-agaghị agbanwe",
+    "deleteAccount": "Hichapụ Akaụntụ",
+    "deleteWarning": "Enweghị ike ịgbanwe omume a mgbe emechaa. A ga-ehichapụ data gị niile ruo mgbe ebighị ebi."
+  },
+  "aiConsentSettings": {
+    "intro": "Ị na-ahọrọ ihe AI Theralink nwere ike ime. A na-amanye ntọala ndị a na sava anyị, ọ bụghị naanị n'ime ngwa. A naghị eji ọdịnaya gị azụ ụzọ AI ọ bụla.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Nkwado AI (Thera)",
+        "description": "Gbanyụọ ya iji kwụsị njirimara AI niile. A naghị ezipu ihe ọ bụla ị dere na ihe nchụpụ AI mgbe nke a gbanyụrụ."
+      },
+      "personalization": {
+        "title": "Aro emere adaba onwe gị",
+        "description": "Na-ekwe Thera iji ntinye aka na echiche gị hazie Today's Focus na nghọta."
+      },
+      "memory": {
+        "title": "Cheta ihe n'etiti nnọkọ",
+        "description": "Na-echekwa ndetu mkpụmkpụ gbasara ihe dị gị mkpa ka ị ghara ikwughachi onwe gị."
+      },
+      "therapistSharing": {
+        "title": "Kekọrịta nchịkọta na ọgụgụ isi m",
+        "description": "Ọ dabara naanị ma ị jikọrọ na ọgụgụ isi. Na-achịkwa nchịkọta nnọkọ na-akpaghị aka."
+      },
+      "toolkitSharing": {
+        "title": "Kekọrịta omume Toolkit & Moments m na ọgụgụ isi m",
+        "description": "Ọ dabara naanị ma ị jikọrọ na ọgụgụ isi na ikekọrịta agbanyela n'elu. Ọ na-agbanyụ site na mbụ. Agaghị etinye mmega ahụ Toolkit ọhụrụ na Moments n'ime nkwado nnọkọ ruo mgbe ị gbanyere nke a."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Kọọ njehie",
+    "description": "Gwa anyị ihe gara ezighị ezi. Akụkọ gị na-aga kpọmkwem na otu Theralink.",
+    "placeholder": "Gịnị merenụ? Peeji ole? Gịnị ka ị tụrụ anya ya?",
+    "emailLink": "Ma ọ bụ ziga anyị email nwere ihe nrapara",
+    "sending": "Na-ezipu…",
+    "submit": "Zipu akụkọ",
+    "errors": {
+      "tooShort": "Biko kọwaa nsogbu ahụ nke ọma karịa.",
+      "notSignedIn": "Ị ga-abanyerịrị iji kọọ njehie."
+    },
+    "toasts": {
+      "sendFailed": "Enweghị ike izipu akụkọ. Biko ziga email na info@theralinkapp.me kama.",
+      "sent": "Daalụ. Ezipula akụkọ gị na otu ahụ."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Enyemaka & nkwado",
+    "emailSupport": "Email nkwado",
+    "emailSupportDesc": "info@theralinkapp.me. anyị na-azaghachi n'ime otu ụbọchị ọrụ",
+    "contactForm": "Fọm ịkpọtụrụ",
+    "contactFormDesc": "Zipu anyị ozi nwere ihe nrapara."
+  },
+  "circleMemberships": {
+    "title": "Circles M",
+    "description": "Circles nkwado ndị ibe ị sonyere.",
+    "loading": "Na-ebubata...",
+    "emptyState": "Ị sonyebeghị na circle ndị ibe ọ bụla.",
+    "browseCircles": "Chọgharịa Circles",
+    "browseMoreCircles": "Chọgharịa Circles Ọzọ",
+    "waitlistBadge": "Ndepụta Ndị Na-eche",
+    "leaveCircleAria": "Hapụ {{title}}",
+    "leaveDialog": {
+      "title": "Hapụ Circle?",
+      "description": "Ị ji n'ezie hapụ \"{{title}}\"? Ị nwere ike isonyeghachi mgbe ọ bụla, mana enwere ike itinye gị na ndepụta ndị na-eche.",
+      "leaving": "Na-ahapụ...",
+      "confirm": "Hapụ Circle"
+    },
+    "toasts": {
+      "errorTitle": "Njehie",
+      "leaveFailed": "Enweghị ike ịhapụ circle. Biko nwaa ọzọ.",
+      "leftTitle": "Ahapụrụ circle",
+      "leftDescription": "Ị hapụrụ \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Jikọọ na ọgụgụ isi",
+    "descriptionConnected": "Ejikọọla gị. Ihe niile ị họọrọ ikekọrịta na-aga nye ha.",
+    "descriptionNotConnected": "Ị nwere ọkpụkpọ ọnụ si n'aka ọgụgụ isi gị? Tinye njikọ ma ọ bụ koodu ebe a.",
+    "connectedWithPrefix": "Ejikọọla na",
+    "defaultTherapistName": "ọgụgụ isi gị",
+    "view": "Hụ",
+    "findTherapist": "Ma ọ bụ chọta ọgụgụ isi"
+  },
+  "dangerZoneCard": {
+    "title": "Mpaghara Ihe Egwu",
+    "description": "Ihichapụ akaụntụ gị ga-eme ka data gị zoro aha. Enwere ike ịnọgide na ndekọ metụtara nchekwa.",
+    "deleteAccount": "Hichapụ Akaụntụ",
+    "notAuthenticatedError": "Akwadoghị",
+    "genericError": "Ihe gara ezighị ezi.",
+    "dialog": {
+      "title": "Hichapụ Akaụntụ?",
+      "description": "Enweghị ike ịgbanwe omume a mgbe emechaa. A ga-eme ka data profaịlụ gị zoro aha, mana enwere ike ịnọgide na ndekọ metụtara nchekwa maka nrubeama.",
+      "deleting": "Na-ehichapụ...",
+      "confirm": "Ee, Hichapụ Akaụntụ M"
+    },
+    "toasts": {
+      "deletedTitle": "Ehichapụrụ akaụntụ",
+      "deletedDescription": "Ehichapụla akaụntụ gị ruo mgbe ebighị ebi.",
+      "errorTitle": "Njehie"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Nchọpụta",
+    "sectionHeading": "Mee ka ndị ahịa ọhụrụ chọta gị",
+    "sectionDescription": "Theralink nwere ike depụta gị na peeji 'Chọta ọgụgụ isi' ọha anyị. Ị na-achịkwa ma a ga-edepụta gị. Mgbanwe na-amalite ozugbo.",
+    "listMeLabel": "Depụta m na peeji Chọta Ọgụgụ Isi Theralink",
+    "liveBadge": "Na-arụ Ọrụ",
+    "allFieldsRequired": "Achọrọ ebe niile tupu ọ malite. Mgbanwe na-echekwa ma bipụtagharịa ozugbo.",
+    "displayNameLabel": "Aha a na-egosi ọha",
+    "photoLabel": "Foto",
+    "modalityLabel": "Modality",
+    "modalityPlaceholder": "dịka Integrative",
+    "regionLabel": "Mpaghara ma ọ bụ obodo (UK)",
+    "regionPlaceholder": "dịka London, Manchester",
+    "bioLabel": "Nkọwa ọha (ahịrịokwu abụọ, mkpụrụedemede 280 kachasị)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Asụsụ ị na-asụ",
+    "accreditationBodyLabel": "Ụlọ ọrụ nyere ikike",
+    "accreditationBodyPlaceholder": "dịka BACP",
+    "accreditationNumberLabel": "Nọmba Ndebanye Aha",
+    "showAccreditationLabel": "Gosi ikike m ọha",
+    "focusAreasLabel": "Ihe m na-enyere aka na ya",
+    "focusAreasPlaceholder": "Tinye nke gị (dịka nchegbu mgbe amụchara nwa). Pịa Enter",
+    "sessionFormatLabel": "Ụdị nnọkọ",
+    "acceptingClientsLabel": "Na-anabata ndị ahịa ọhụrụ ugbu a",
+    "saving": "Na-echekwa…",
+    "saveChanges": "Chekwaa mgbanwe",
+    "saveAndGoLive": "Chekwaa ma malite",
+    "deleteProfileButton": "Hichapụ profaịlụ ọha m",
+    "deleteProfileHint": "Na-ewepụ gị na Chọta Ọgụgụ Isi ma hichapụ nkọwa ndepụta ọha gị. Akaụntụ gị ka dị.",
+    "confirmDeleteProfile": "Hichapụ profaịlụ ọha gị?\n\nNke a na-ewepụ gị na Chọta Ọgụgụ Isi ma hichapụ nkọwa ndepụta ọha gị (foto, nkọwa, mpaghara ilekwasị anya, wdg). Akaụntụ gị na data nzuzo gị adịghị emetụta ya. Ị nwere ike imegharị ndepụta gị mgbe ọ bụla.",
+    "modalitySuggestions": [
+      "Integrative",
+      "CBT",
+      "Psychodynamic",
+      "Person-centred",
+      "Humanistic",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "Bekee",
+      "Spanish",
+      "French",
+      "German",
+      "Italian",
+      "Portuguese",
+      "Polish",
+      "Arabic",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Cantonese"
+    ],
+    "sessionFormats": {
+      "in_person": "N'ahụ Onwe",
+      "online": "N'Ịntanetị",
+      "both": "Ha Abụọ"
+    },
+    "toasts": {
+      "updateFailedTitle": "Enweghị ike imelite ndepụta gị",
+      "notChangedTitle": "Ndepụta gị agbanwebeghị",
+      "notChangedDescription": "Biko nwaa ọzọ, ma ọ bụ kpọtụrụ nkwado na info@theralinkapp.me ma ọ bụrụ na ọ na-aga n'ihu ime.",
+      "liveTitle": "Ị na-arụ ọrụ na Chọta Ọgụgụ Isi",
+      "liveAddDetails": "Tinye nkọwa gị n'okpuru ka ndị ahịa hụ profaịlụ zuru ezu.",
+      "removedTitle": "Ewepụrụ na peeji ọha",
+      "removedDescription": "Ị gaghị apụta na Chọta Ọgụgụ Isi.",
+      "uploadFailedTitle": "Ibulite dara",
+      "allFieldsRequiredTitle": "Achọrọ ebe niile",
+      "allFieldsRequiredDescription": "Biko mezuo ebe ọ bụla tupu ọ malite.",
+      "bioTooLongTitle": "Nkọwa dị ogologo",
+      "bioTooLongDescription": "Biko debe nkọwa gị n'okpuru mkpụrụedemede 280.",
+      "errorTitle": "Njehie",
+      "savedNotListedTitle": "Echekwara, mana edepụtaghị",
+      "liveClientsDescription": "Ndị ahịa nwere ike ịchọpụta ma zipu gị ozi ugbu a.",
+      "profileDeletedTitle": "Ehichapụrụ profaịlụ ọha",
+      "profileDeletedDescription": "Edepụtaghịzi gị na Chọta Ọgụgụ Isi.",
+      "savedTitle": "Echekwara mgbanwe",
+      "savedDescription": "Emelitere profaịlụ ọha gị."
+    },
+    "saved": "Echekwara"
+  },
+  "notificationSettingsCard": {
+    "title": "Ọkwa",
+    "description": "Họrọ mmelite ị chọrọ ịnata.",
+    "dailyQuote": {
+      "label": "Oge maka taa",
+      "description": "Echiche mkpụmkpụ na ọkpụkpọ ọnụ nwayọọ itinye aka, n'oge ị họọrọ n'okpuru"
+    },
+    "circleReminders": {
+      "label": "Ncheta Nnọkọ Circle",
+      "description": "Nata ọkwa tupu nnọkọ circle ndị ibe gị"
+    },
+    "weeklySummary": {
+      "label": "Nchịkọta Ọganihu Kwa Izu",
+      "description": "Nchịkọta kwa izu nke njem ahụike gị, Sọndee n'oge ị họọrọ n'okpuru"
+    },
+    "milestones": {
+      "label": "Mmezu Ihe Ngosi",
+      "description": "Mee mmemme mgbe ị ruru ihe ngosi ọhụrụ"
+    },
+    "checkinReminder": {
+      "label": "Ncheta Ntinye Aka Kwa Ụbọchị",
+      "description": "Mkpali nwayọọ imezu ntinye aka gị kwa ụbọchị, n'oge ị họọrọ n'okpuru"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Mgbe anyị kwesịrị iru gị?",
+    "description": "Họrọ oge kpọmkwem maka ncheta ntinye aka gị kwa ụbọchị, oge nke ụbọchị, na nchịkọta ọganihu kwa izu. Mkpali nwayọọ, dabere na usoro gị, ọ bụghị nke anyị.",
+    "sendLabel": "Zipu ncheta m na",
+    "helperText": "N'oge mpaghara gị ({{timezone}}). Gbanye ma ọ bụ gbanyụọ ncheta ọ bụla n'elu.",
+    "toasts": {
+      "saveFailedTitle": "Enweghị ike ichekwa",
+      "saved": "Echekwara"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Hichapụ Akụkọ Ntinye Aka",
+    "clearHistoryDescription": "Hichapụ ruo mgbe ebighị ebi ntinye aka mmụọ gị niile",
+    "clearButton": "Hichapụ",
+    "retentionNotice": "Enwere ike ịnọgide na data ụfọdụ metụtara nchekwa dịka iwu platform si dị.",
+    "dialog": {
+      "title": "Hichapụ Akụkọ Ntinye Aka?",
+      "description": "Nke a ga-ehichapụ ruo mgbe ebighị ebi ntinye aka mmụọ gị niile. Enweghị ike ịgbanwe omume a mgbe emechaa. A ga-eweghachi data usoro gị na nghọta gị.",
+      "clearing": "Na-ehichapụ...",
+      "confirm": "Ee, Hichapụ Akụkọ"
+    },
+    "toasts": {
+      "clearedTitle": "Ehichapụrụ ntinye aka",
+      "clearedDescription": "Ehichapụla akụkọ ntinye aka gị.",
+      "errorTitle": "Njehie",
+      "errorDescription": "Enweghị ike ihichapụ ntinye aka. Biko nwaa ọzọ."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Ncheta",
+    "unsupportedDescription": "Ngwaọrụ a ma ọ bụ njem ịntanetị a anaghị akwado ọkwa. Ị ka nwere ike iji Theralink nke ọma. Ọ nweghị ihe dabere na ncheta.",
+    "supportedDescription": "Mkpali nwayọọ na ngwaọrụ a. Ị na-ahọrọ oge ahụ, ị nwekwara ike gbanyụọ ihe niile n'otu mgbanwụ.",
+    "master": {
+      "label": "Ọkwa",
+      "blockedDescription": "Njem ịntanetị gị gbochiri ya. Kwenye ọkwa maka Theralink na ntọala njem ịntanetị gị iji gbanye ha.",
+      "enabledDescription": "Gbanye ncheta maka ngwaọrụ a."
+    },
+    "dailyReminder": {
+      "label": "Ncheta ntinye aka kwa ụbọchị",
+      "description": "A na-ezipu ya naanị ma ọ bụrụ na ị tinyebeghị aka."
+    },
+    "reminderTime": {
+      "label": "Oge ncheta",
+      "description": "A na-ezipu ya n'oge mpaghara gị."
+    },
+    "weeklyProgress": {
+      "label": "Ọganihu kwa izu",
+      "description": "Nlele ụtụtụ Sọndee banyere otu izu gị siri aga."
+    },
+    "focusReminders": {
+      "label": "Ncheta ilekwasị anya",
+      "description": "Mgbe ilekwasị anya ị họọrọ rutere ọgwụgwụ oge ya."
+    },
+    "toasts": {
+      "notEnabledTitle": "Agbanyeghị ọkwa",
+      "blockedDescription": "Njem ịntanetị gị na-egbochi ọkwa maka Theralink. Ị nwere ike ikwenye ha na ntọala njem ịntanetị gị.",
+      "genericFailDescription": "Anyị enweghị ike igbanye ọkwa ugbu a.",
+      "onTitle": "Ọkwa agbanyere",
+      "onDescription": "Anyị ga-ezipu naanị ihe ị họọrọ n'okpuru.",
+      "offTitle": "Ọkwa agbanyụrụ"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Ahụike nchekwa",
+    "descriptionAllClear": "Ihe niile dị mma. Anyị ga-amara gị ma ọ bụrụ na ihe ọ bụla chọrọ nlebara anya.",
+    "descriptionIssues": "Ihe ole na ole ị nwere ike idozi n'otu pịa iji debe akaụntụ gị nchekwa.",
+    "checking": "Na-enyocha akaụntụ gị…",
+    "allClear": "Ihe niile dị mma",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Akwadoghị email",
+        "detail": "Kwado email gị iji nweghachi akaụntụ gị ma ọ bụrụ na ị furu ohere ịnweta ya mgbe ọ bụla."
+      },
+      "resendLink": "Zipughachi njikọ",
+      "sending": "Na-ezipu…",
+      "twoStepOff": {
+        "title": "Nkwenye nzọụkwụ abụọ agbanyụrụ",
+        "detail": "Tinye koodu si na ngwa nkwenye na nbanye ọ bụla."
+      },
+      "turnOn": "Gbanye",
+      "staleSignIn": {
+        "title": "Ogologo oge kemgbe ị banyere",
+        "detail": "Ọ bụla ihe karịrị ụbọchị 30. Banyegharịa iji melite nnọkọ gị."
+      },
+      "reauthenticate": "Kwadoghachi",
+      "changePassword": {
+        "title": "Melite paswọọdụ gị",
+        "detail": "Omume mma kwa ọnwa ole na ole. Họrọ ihe dị ogologo na pụrụ iche."
+      },
+      "change": "Gbanwee"
+    },
+    "toasts": {
+      "verificationSentTitle": "Ezipula nkwenye",
+      "verificationSentDescription": "Lelee {{email}} maka njikọ ahụ.",
+      "resendFailedTitle": "Enweghị ike izipughachi"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Njem ngwaahịa",
+    "therapistDescription": "Nduzi gafere console gị: ndị ahịa, arịrịọ, nnọkọ, ndetu, ọrụ e nyere na ịchọpụta gị.",
+    "clientDescription": "Nduzi gafere Theralink: ntinye aka, Thera, akụrụngwa gị, ụzọ nduzi na ọganihu.",
+    "cta": "Megharịa njem ahụ ọzọ"
+  },
+  "twoStepVerificationCard": {
+    "title": "Nkwenye nzọụkwụ abụọ",
+    "description": "Tinye koodu ọzọ si na ngwa nkwenye na nbanye ọ bụla. A na-akwado ya ike maka akaụntụ ọgụgụ isi.",
+    "checking": "Na-enyocha…",
+    "enabledLabel": "Agbanyere",
+    "turnOff": "Gbanyụọ",
+    "notEnabledLabel": "Agbanyeghị",
+    "setUp": "Dozie",
+    "confirmDisable": "Gbanyụọ nkwenye nzọụkwụ abụọ? Nke a na-ebelata nchekwa akaụntụ gị.",
+    "qrAlt": "Koodu QR nkwenye nzọụkwụ abụọ",
+    "manualCodeLabel": "Ma ọ bụ tinye koodu a n'aka:",
+    "codeLabel": "Koodu mkpụrụ isii",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Kwenye & gbanye",
+    "dialog": {
+      "title": "Dozie nkwenye nzọụkwụ abụọ",
+      "description": "Jiri ngwa nkwenye (1Password, Authy, Google Authenticator) nyochaa koodu QR, mgbe ahụ tinye koodu mkpụrụ isii ọ na-egosi."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Agbanyerịị",
+      "alreadyEnabledDescription": "Nkwenye nzọụkwụ abụọ agbanyerịị maka akaụntụ a.",
+      "enrollFailedTitle": "Enweghị ike ịmalite ndebanye aha",
+      "enabledTitle": "Agbanyere nkwenye nzọụkwụ abụọ",
+      "enabledDescription": "A ga-ajụ gị koodu na nbanye na-esote.",
+      "verificationFailedTitle": "Nkwenye dara",
+      "disableFailedTitle": "Enweghị ike ịgbanyụ",
+      "disabledTitle": "Agbanyụọla nkwenye nzọụkwụ abụọ"
+    }
+  }
+}
