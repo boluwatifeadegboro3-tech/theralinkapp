@@ -1,0 +1,82 @@
+{
+  "header": {
+    "title": "Humingi ng Tulong Ngayon",
+    "backToDashboard": "Dashboard"
+  },
+  "emergency": {
+    "title": "Mga Serbisyong Pang-emergency",
+    "description": "Tawagan ang iyong lokal na emergency number para sa agarang tulong sa mga sitwasyong nagbabanta sa buhay.",
+    "call": "Tumawag",
+    "police": "Pulis",
+    "ambulance": "Ambulansya",
+    "fire": "Bumbero",
+    "crisis": "Crisis Line",
+    "international": "Pandaigdigan",
+    "usCanada": "Estados Unidos at Canada",
+    "uk": "United Kingdom",
+    "australia": "Australia",
+    "worksInEU": "Gumagana sa EU at sa maraming iba pang bansa",
+    "policeFireMedical": "Pulis, Bumbero, Medikal",
+    "emergencyServices": "Mga serbisyong pang-emergency",
+    "tapToCall": "Pindutin ang isang numero para tumawag. Kung hindi ka sigurado kung alin ang gagamitin, subukan ang 112 (gumagana sa maraming bansa)."
+  },
+  "crisis": {
+    "title": "Suporta sa Krisis",
+    "subtitle": "Kung ikaw ay nasa agarang panganib, tumawag sa mga serbisyong pang-emergency",
+    "hotlines": "Mga Crisis Hotline",
+    "text": "Suporta sa Text",
+    "chat": "Online na Chat",
+    "emergencyNotice": "Kung pakiramdam mo ay hindi ka ligtas, iniisip mong saktan ang iyong sarili, o maaari kang makasakit ng ibang tao, makipag-ugnayan kaagad sa iyong lokal na emergency number. Hindi makapagbibigay ang Theralink ng mga serbisyong pang-emergency."
+  },
+  "grounding": {
+    "title": "Mga Grounding Technique",
+    "subtitle": "Subukan ang mga simpleng technique na ito para tulungang pakalmahin ang iyong nervous system ngayon din.",
+    "tip1": "Huminga nang dahan-dahan: lumanghap nang 4 na segundo, bumuga nang 6 na segundo (ulitin nang 5 beses).",
+    "tip2": "Pangalanan ang 5 bagay na nakikita mo, 4 na nararamdaman mo, 3 na naririnig mo.",
+    "tip3": "Lumipat sa mas ligtas at mas maliwanag na lugar kung maaari.",
+    "breathing": "Box Breathing",
+    "breathingDesc": "Lumanghap nang 4s, pigilan nang 4s, bumuga nang 4s, pigilan nang 4s",
+    "fiveSenses": "5-4-3-2-1 na Technique",
+    "fiveSensesDesc": "Pansinin ang 5 bagay na nakikita mo, 4 na naririnig mo, 3 na nararamdaman mo, 2 na naaamoy mo, 1 na nalalasahan mo",
+    "coldWater": "Malamig na Tubig",
+    "coldWaterDesc": "Magwisik ng malamig na tubig sa iyong mukha o humawak ng yelo",
+    "resetCta": "Subukan ang 60-segundong reset"
+  },
+  "resources": {
+    "title": "Mga Kapaki-pakinabang na Resource",
+    "articles": "Mga Artikulo",
+    "videos": "Mga Video",
+    "apps": "Mga Inirerekomendang App",
+    "findSupportHeading": "Maghanap ng suporta kung nasaan ka",
+    "inCountry": "Mga resource sa {{country}}",
+    "globalResources": "Mga Pandaigdigang Resource",
+    "byCountry": "Mga Resource ayon sa Bansa",
+    "visitWebsite": "Bisitahin ang Website",
+    "varyByCountry": "Nag-iiba-iba ang mga serbisyong pang-emergency sa bawat bansa.",
+    "noResourcesNotice": "Kung ikaw ay nasa agarang panganib, makipag-ugnayan sa iyong lokal na emergency number. Wala pa kaming nakalistang partikular na crisis resource para sa {{country}}.",
+    "howToFind": "Paano maghanap ng lokal na tulong:",
+    "searchTip": "Hanapin ang \"[iyong bansa] crisis hotline\" o \"mental health helpline\"",
+    "hospitalTip": "Makipag-ugnayan sa mga lokal na ospital o serbisyong pangkalusugan para sa emergency na suporta sa mental health",
+    "generalEmergencyTip": "Sa maraming bansa, makatutulong ang mga pangkalahatang serbisyong pang-emergency (gaya ng 911, 999, o 112)",
+    "findHelpline": "Maghanap ng Helpline (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Kumalma Ngayon",
+    "subtitle": "Mga tool para sa emergency na pagpapakalma",
+    "startExercise": "Simulan ang Ehersisyo",
+    "breathe": "Huminga kasabay ko",
+    "youAreSafe": "Ligtas ka"
+  },
+  "professional": {
+    "title": "Propesyonal na Tulong",
+    "findTherapist": "Maghanap ng Therapist",
+    "talkToSomeone": "Makipag-usap sa Isang Tao",
+    "scheduleSession": "Mag-iskedyul ng Session"
+  },
+  "safety": {
+    "title": "Pagpaplano para sa Kaligtasan",
+    "warningSigns": "Mga Babalang Senyales",
+    "copingStrategies": "Mga Estratehiya sa Pagharap",
+    "supportContacts": "Mga Contact para sa Suporta"
+  }
+}
