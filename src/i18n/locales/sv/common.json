@@ -1,0 +1,833 @@
+{
+  "nav": {
+    "home": "Hem",
+    "dashboard": "Instrumentpanel",
+    "tracks": "Spår",
+    "circles": "Cirklar",
+    "skills": "Övningar",
+    "getHelp": "Få hjälp",
+    "thera": "Thera AI",
+    "profile": "Profil",
+    "logout": "Logga ut",
+    "login": "Logga in",
+    "signup": "Registrera dig",
+    "findTherapist": "Hitta en terapeut",
+    "therapistPortal": "Terapeutportal",
+    "moderation": "Moderering",
+    "admin": "Administration",
+    "enterprise": "Enterprise",
+    "checkIn": "Incheckning",
+    "clients": "Klienter",
+    "org": "Org",
+    "moderate": "Moderera",
+    "back": "Tillbaka",
+    "crisis": "Kris",
+    "resources": "Resurser",
+    "console": "Konsol",
+    "applyTherapist": "Ansök om att bli terapeut",
+    "growth": "Mina framsteg",
+    "reflections": "Reflektioner",
+    "progress": "Framsteg",
+    "history": "Historik",
+    "getHelpNow": "Få hjälp nu"
+  },
+  "myTherapist": {
+    "toggleDetailsAriaLabel": "Växla terapeutdetaljer",
+    "title": "Min terapeut",
+    "connected": "Ansluten",
+    "invitePending": "Inbjudan väntar",
+    "connectionRequest": "Förfrågan om terapeutanslutning",
+    "wantsToConnect": "{{name}} vill ansluta till dig",
+    "aTherapist": "En terapeut",
+    "accept": "Acceptera",
+    "decline": "Avböj",
+    "acceptInvite": "Acceptera inbjudan",
+    "connectionAccepted": "Terapeutanslutning accepterad!",
+    "inviteDeclined": "Inbjudan avböjd",
+    "acceptFailedDescription": "Det gick inte att acceptera inbjudan.",
+    "declineFailedDescription": "Det gick inte att avböja inbjudan.",
+    "inviteReceived": "Terapeutinbjudan mottagen",
+    "inviteDesc": "{{name}} har bjudit in dig att ansluta. Acceptera för att starta din terapiresa.",
+    "viewDashboard": "Visa terapeutpanel",
+    "messageBtn": "Meddela terapeut",
+    "exercises": "Mina övningar",
+    "sessions": "Sessioner",
+    "noExercises": "Inga övningar tilldelade än",
+    "noSessions": "Inga videosessioner schemalagda",
+    "backToDashboard": "Tillbaka till instrumentpanelen",
+    "noConnection": "Ingen terapeut ansluten",
+    "noConnectionDesc": "Du har ingen aktiv terapeutanslutning. Acceptera en inbjudan från din instrumentpanel.",
+    "defaultName": "Din terapeut",
+    "connectedSince": "Ansluten sedan {{date}}",
+    "dueDate": "Förfaller {{date}}",
+    "statusCompleted": "Slutförd",
+    "statusInProgress": "Pågår",
+    "statusPending": "Väntar",
+    "invitationPending": "Inbjudan väntar",
+    "invitationPendingDesc": "Din förfrågan om att ansluta till {{name}} väntar på att de accepterar. Du kan skicka meddelanden och boka sessioner här när de gör det.",
+    "myTherapists": "Mina terapeuter",
+    "disconnect": "Koppla bort",
+    "disconnecting": "Kopplar bort…",
+    "disconnectConfirmTitle": "Koppla bort från {{name}}?",
+    "disconnectConfirmDesc": "Du delar inte längre incheckningar, uppgifter eller meddelanden med denna terapeut. Du kan ansluta igen senare via inbjudan. Detta raderar inte ditt konto eller dina uppgifter.",
+    "keepConnection": "Behåll anslutningen",
+    "couldNotDisconnect": "Det gick inte att koppla bort",
+    "disconnected": "Bortkopplad",
+    "disconnectedDesc": "Du är inte längre ansluten till denna terapeut.",
+    "yourPendingRequests": "Dina väntande förfrågningar",
+    "awaitingTherapist": "Väntar på terapeut",
+    "cancelling": "Avbryter…",
+    "requestCancelled": "Förfrågan avbruten",
+    "couldNotCancelRequest": "Det gick inte att avbryta förfrågan.",
+    "availability": "Tillgänglighet",
+    "start": "Starta",
+    "markComplete": "Markera som klar",
+    "useAvailabilityTab": "Använd fliken Tillgänglighet för att begära en session.",
+    "selectSlotDesc": "Välj en tillgänglig tid nedan för att begära en session med {{name}}.",
+    "noAvailability": "Ingen tillgänglighet inställd än. Be din terapeut uppdatera sitt schema.",
+    "request": "Begär",
+    "requestSession": "Begär session",
+    "proposedTime": "Föreslagen tid:",
+    "addNotePlaceholder": "Lägg till en anteckning för din terapeut (valfritt)…",
+    "sendRequest": "Skicka förfrågan",
+    "completeAssignment": "Slutför uppgift",
+    "completionNotePlaceholder": "Dela reflektioner eller anteckningar (valfritt)…",
+    "requestConfirmSoon": "Din terapeut bekräftar snart.",
+    "assignmentCompleted": "Uppgift slutförd!",
+    "couldNotCompleteAssignment": "Det gick inte att slutföra uppgiften.",
+    "couldNotSubmitRequest": "Det gick inte att skicka förfrågan.",
+    "genericError": "Fel",
+    "messageTherapist": "Meddela din terapeut",
+    "requestReschedule": "Begär ombokning",
+    "reschedulingSession": "Ombokar din session den {{date}}. Välj en ny tid nedan.",
+    "cancelReschedule": "Avbryt",
+    "loadErrorDescription": "Något gick fel när din terapeutanslutning laddades. Försök igen."
+  },
+  "actions": {
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "continue": "Fortsätt",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "submit": "Skicka",
+    "close": "Stäng",
+    "edit": "Redigera",
+    "delete": "Radera",
+    "loading": "Läser in...",
+    "tryAgain": "Försök igen"
+  },
+  "errors": {
+    "generic": "Något gick fel",
+    "networkError": "Nätverksfel. Kontrollera din anslutning.",
+    "unauthorized": "Du har inte behörighet att utföra denna åtgärd.",
+    "completionNotSaved": "Det sparades inte i din välmåendehistorik. Dina framsteg med denna åtgärd är fortfarande registrerade.",
+    "feedbackNotSaved": "Den feedbacken sparades inte. Försök igen."
+  },
+  "time": {
+    "today": "Idag",
+    "yesterday": "Igår",
+    "daysAgo": "{{count}} dagar sedan",
+    "weeksAgo": "{{count}} veckor sedan",
+    "monthsAgo": "{{count}} månader sedan"
+  },
+  "disclaimer": {
+    "title": "Viktigt meddelande",
+    "text": "Theralink är inte en ersättning för professionell vård för psykisk hälsa. Om du befinner dig i en krissituation, sök omedelbar hjälp."
+  },
+  "footer": {
+    "brandTagline": "Stöd mellan sessioner",
+    "colClients": "För klienter",
+    "colTherapists": "För terapeuter",
+    "colLegal": "Juridiskt",
+    "linkHowItWorks": "Så fungerar det",
+    "linkFaq": "Vanliga frågor",
+    "linkGetStarted": "Kom igång",
+    "linkTherapistPage": "Bli terapeut",
+    "linkTherapistHowItWorks": "Så fungerar det",
+    "linkTherapistPricing": "Prissättning",
+    "linkEarlyAccess": "Tidig åtkomst",
+    "linkTrustCentre": "Förtroendecenter",
+    "linkOfficialTheralink": "Officiell Theralink",
+    "linkSecurityPrivacy": "Säkerhet och integritet",
+    "linkClinicalEvidence": "Klinisk evidens",
+    "linkAiTransparency": "AI-transparens",
+    "linkPrivacyPolicy": "Integritetspolicy",
+    "linkTerms": "Användarvillkor",
+    "linkGdpr": "GDPR-redogörelse",
+    "linkDpia": "Konsekvensbedömning (DPIA)",
+    "linkIncidentResponse": "Incidenthantering",
+    "builtFor": "Byggt för terapeuter och deras klienter · Storbritannien",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
+  },
+  "questionnaire": {
+    "somethingElse": "Något annat...",
+    "tellUsMore": "Berätta mer...",
+    "selectAllThatApply": "Välj alla som stämmer",
+    "continueToSignUp": "Fortsätt till registrering",
+    "applyAsTherapist": "Ansök som terapeut",
+    "continue": "Fortsätt",
+    "skip": "Hoppa över",
+    "stepOf": "{{current}} av {{total}}",
+    "professionalPath": "🌿 Du är på den professionella vägen. vi ställer in dig som terapeut",
+    "alreadyHaveAccount": "Har du redan ett konto? Logga in",
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Föregående steg"
+  },
+  "aria": {
+    "sendFeedback": "Skicka feedback",
+    "dismissInstallPrompt": "Avvisa installationsuppmaning",
+    "mainNavigation": "Huvudnavigering",
+    "circleActions": "Cirkelåtgärder",
+    "reportCircle": "Rapportera ett problem med denna cirkel",
+    "theralinkHome": "Theralink hem",
+    "userActions": "Användaråtgärder",
+    "settings": "Inställningar",
+    "dashboardInsights": "Insikter för instrumentpanel",
+    "dismiss": "Avvisa",
+    "dismissBanner": "Avvisa banner",
+    "notificationList": "Aviseringslista",
+    "toggleMenu": "Växla meny",
+    "featureInfo": "Funktionsinformation",
+    "toggleSidebar": "Växla sidofält",
+    "pagination": "sidnumrering",
+    "previousPage": "Gå till föregående sida",
+    "nextPage": "Gå till nästa sida",
+    "breadcrumb": "brödsmulespår",
+    "closeNotification": "Stäng avisering"
+  },
+  "pagination": {
+    "previous": "Föregående",
+    "next": "Nästa",
+    "morePages": "Fler sidor"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Mår du inte bra just nu?",
+    "therapistConsoleAriaLabel": "Terapeutkonsol",
+    "adminConsoleAriaLabel": "Administratörskonsol",
+    "openMenuAriaLabel": "Öppna meny",
+    "settings": "Inställningar",
+    "signOut": "Logga ut"
+  },
+  "installPrompt": {
+    "inlineTitle": "Installera appen på din telefon",
+    "iosInstructions": "Tryck på <1>Dela</1> och sedan <2>\"Lägg till på hemskärmen\"</2> för snabb åtkomst, även offline.",
+    "androidInstruction": "Installera appen på din enhet för snabb åtkomst. Fungerar offline också.",
+    "floatingTitle": "Lägg till Theralink på din telefon",
+    "floatingDescription": "Installera appen på din hemskärm för snabb åtkomst. Fungerar offline också.",
+    "install": "Installera",
+    "notNow": "Inte nu"
+  },
+  "seo": {
+    "landing": {
+      "title": "Operativsystemet för modern psykisk hälsovård",
+      "description": "En privat tillflyktsort för individer och ett högpresterande klienthanteringssystem för terapeuter, förenat i en kraftfull plattform."
+    },
+    "auth": {
+      "title": "Logga in eller skapa konto",
+      "description": "Logga in på ditt Theralink-konto eller skapa ett nytt för att starta din resa mot känsloreglering och mental klarhet."
+    },
+    "dashboard": {
+      "title": "Din instrumentpanel",
+      "description": "Ditt hem för terapeutiska verktyg, guidade program, professionellt stöd och personliga nästa steg."
+    },
+    "checkIn": {
+      "title": "Daglig incheckning",
+      "description": "En kort paus för att lägga märke till hur du mår, så att Theralink kan föreslå rätt verktyg, program eller stöd för dig."
+    },
+    "tracks": {
+      "title": "Guidade spår",
+      "description": "Utforska 12 strukturerade egenhjälpsspår om ångest, depression, utbrändhet, relationer och känsloreglering."
+    },
+    "circles": {
+      "title": "Kamratstödscirklar",
+      "description": "Gå med i modererade kamratstödsgrupper för att få kontakt med andra på liknande resor. Säkert, strukturerat och stödjande."
+    },
+    "skillLibrary": {
+      "title": "Övningsbibliotek",
+      "description": "Bläddra bland och öva hanteringsövningar för andning, jordning, känsloreglering och kognitiv omformulering."
+    },
+    "getHelp": {
+      "title": "Få hjälp nu",
+      "description": "Få åtkomst till krisresurser, akutkontakter och omedelbara jordningstekniker när du behöver stöd direkt."
+    },
+    "emergencyCalm": {
+      "title": "Akut lugn",
+      "description": "Guidade övningar för andning, jordning och kroppsskanning för att hjälpa dig reglera dig under svåra stunder."
+    },
+    "supportChat": {
+      "title": "AI-stödchatt",
+      "description": "Prata igenom vad du tänker på med vår stödjande AI-följeslagare. Få personlig vägledning och hanteringsstrategier."
+    },
+    "profile": {
+      "title": "Din profil och dina inställningar",
+      "description": "Hantera dina kontoinställningar, preferenser, mål och integritetsalternativ."
+    },
+    "questionnaire": {
+      "title": "Vi vill lära känna dig",
+      "description": "Svara på några frågor för att hjälpa oss anpassa din Theralink-upplevelse."
+    },
+    "onboarding": {
+      "title": "Välkommen till Theralink",
+      "description": "Slutför din inställning för att starta din personliga resa mot emotionellt välmående."
+    },
+    "journal": {
+      "title": "Din dagbok",
+      "description": "Ett privat utrymme för personliga anteckningar och reflektioner som stödjer ditt bredare välmåendearbete."
+    },
+    "reflections": {
+      "title": "Mina reflektioner",
+      "description": "Visa och skriv personliga reflektioner från dina dagliga incheckningar. Ett utrymme för självinsikt och utveckling."
+    },
+    "activity": {
+      "title": "Aktivitet och serie",
+      "description": "Visa din fullständiga aktivitetshistorik och följ din dagliga serie av incheckningar, övningar, reflektioner och mer."
+    },
+    "notFound": {
+      "title": "Sidan hittades inte",
+      "description": "Sidan du letar efter finns inte. Gå tillbaka till startsidan för att fortsätta."
+    },
+    "dpa": {
+      "title": "Databehandlingsavtal",
+      "description": "Hur Theralink behandlar personuppgifter på uppdrag av terapeuter, i enlighet med den brittiska GDPR-lagstiftningen och Data Protection Act 2018."
+    },
+    "safeguarding": {
+      "title": "Skyddspolicy",
+      "description": "Theralinks tillvägagångssätt för att skydda användare i riskzonen, inklusive krisdetektering, eskaleringsrutiner och omsorgsplikt."
+    },
+    "therapistAgreement": {
+      "title": "Terapeutavtal",
+      "description": "Villkor som styr den professionella relationen mellan terapeuter och Theralink-plattformen."
+    },
+    "acceptableUse": {
+      "title": "Policy för godtagbar användning",
+      "description": "Plattformsregler och förväntningar för alla Theralink-användare, inklusive förbjudet beteende och efterlevnad."
+    },
+    "progress": {
+      "title": "Framsteg och insikter",
+      "description": "Visa humörtrender, incheckningskonsistens och personliga insikter från dina dagliga reflektioner. dina privata välmåendeframsteg över tid."
+    }
+  },
+  "contactPage": {
+    "title": "Kontakta oss",
+    "subtitle": "Har du en fråga eller vill veta mer? Kontakta vårt team.",
+    "sendEmail": "Skicka oss ett mejl",
+    "backToHome": "Tillbaka till startsidan",
+    "meta": {
+      "title": "Kontakta oss",
+      "description": "Har du en fråga om Theralink? Kontakta vårt team. Vi svarar vanligtvis inom en arbetsdag."
+    },
+    "openTicket": "Öppna ett supportärende"
+  },
+  "unsubscribePage": {
+    "title": "Avprenumerera på Theralink-e-post",
+    "subtitle": "Hantera dina e-postinställningar",
+    "noToken": "Ingen avprenumerationstoken angiven.",
+    "invalidToken": "Ogiltig token.",
+    "invalidOrExpired": "Ogiltig eller utgången länk.",
+    "couldNotValidate": "Det gick inte att validera länken.",
+    "somethingWentWrong": "Något gick fel.",
+    "validatingLink": "Validerar länk…",
+    "confirmPrompt": "Klicka nedan för att bekräfta att du inte längre vill ta emot dessa e-postmeddelanden.",
+    "confirmButton": "Bekräfta avprenumeration",
+    "processing": "Bearbetar…",
+    "successMessage": "Du har avprenumererat. Vi mejlar dig inte igen.",
+    "alreadyMessage": "Du har redan avprenumererat."
+  },
+  "appGuidePage": {
+    "title": "Utforska Theralink",
+    "subtitle": "Allt som finns tillgängligt för att stödja dig",
+    "everythingAvailable": "Allt som är tillgängligt för dig",
+    "notSureWhereToStart": "Osäker på var du ska börja?",
+    "goByHowYouFeel": "Utgå från hur du känner dig just nu.",
+    "tailoredForGoals": "Anpassat för dina mål",
+    "tipsTitle": "Tips för din resa",
+    "tips": {
+      "consistency": "<strong>Konsekvens framför intensitet</strong>. En 2-minuters daglig incheckning är mer värdefull än en timme en gång i månaden.",
+      "startSmall": "<strong>Börja smått</strong>. Välj ett spår eller en övning och ge det ett ordentligt försök innan du utforskar andra.",
+      "beHonest": "<strong>Var ärlig</strong>. Dina incheckningar är privata. Ju mer autentisk din data är, desto bättre insikter får du.",
+      "askForHelp": "<strong>Be om hjälp</strong>. Använd de akuta lugnande verktygen när du behöver dem. Det finns ingen tröskel för \"illa nog\"."
+    },
+    "tags": {
+      "core": "Kärna",
+      "ai": "AI",
+      "tools": "Verktyg",
+      "community": "Community",
+      "crisis": "Kris",
+      "reflect": "Reflektera",
+      "insights": "Insikter",
+      "professional": "Professionellt",
+      "programme": "Program"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Daglig incheckning",
+        "description": "Logga ditt humör och din stress på under en minut. Följ dina emotionella mönster över tid."
+      },
+      "talkToThera": {
+        "title": "Prata med Thera",
+        "description": "Din AI-följeslagare tillgänglig dygnet runt för emotionellt stöd, reflektion och vägledning."
+      },
+      "skillLibrary": {
+        "title": "Övningsbibliotek",
+        "description": "Evidensbaserade övningar för jordning, andning och kognitiv omformulering. när som helst."
+      },
+      "guidedTracks": {
+        "title": "Guidade spår",
+        "description": "Steg-för-steg-terapeutiska moduler om ångest, utbrändhet, motståndskraft och mer."
+      },
+      "peerCircles": {
+        "title": "Kamratcirklar",
+        "description": "Gå med i små, modererade stödgrupper med andra på en liknande resa."
+      },
+      "emergencyCalm": {
+        "title": "Akut lugn",
+        "description": "Omedelbara jordningsverktyg och krisresurser för överväldigande stunder."
+      },
+      "journal": {
+        "title": "Dagbok",
+        "description": "Skriv fritt och privat. Guidade frågor för att hjälpa dig bearbeta och reflektera."
+      },
+      "myProgress": {
+        "title": "Mina framsteg",
+        "description": "Visualisera din emotionella resa. serier, humörtrender och milstolpar."
+      },
+      "reflections": {
+        "title": "Reflektioner",
+        "description": "Granska dina tidigare reflektioner och identifiera återkommande teman i ditt tänkande."
+      },
+      "findTherapist": {
+        "title": "Hitta en terapeut",
+        "description": "Få kontakt med en verifierad terapeut för professionellt, löpande stöd."
+      },
+      "stabilitySprint": {
+        "title": "Stabilitetssprint",
+        "description": "Ett fokuserat 7-dagarsprogram för att återbygga stabilitet och dagliga hälsosamma vanor."
+      },
+      "getHelp": {
+        "title": "Få hjälp",
+        "description": "Krisresurser, hjälplinjer och akutkontakter tillgängliga i hela världen."
+      },
+      "breathingExercises": {
+        "title": "Andningsövningar",
+        "description": "Guidade andningsmönster för att minska ångest och reglera ditt nervsystem."
+      },
+      "moodInsights": {
+        "title": "Humörinsikter",
+        "description": "AI-drivna insikter baserade på dina incheckningsmönster och emotionella data."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Arbeta igenom ångestutlösare, bygg jordningsövningar och utöka gradvis din komfortzon.",
+      "reduceStress": "Lär dig identifiera stressignaler tidigt och utveckla hållbara återhämtningsrutiner.",
+      "improveMood": "Följ emotionella mönster, bygg positiva vanor och odla dagliga ögonblick av välmående.",
+      "buildResilience": "Stärk din förmåga att återhämta dig från motgångar med evidensbaserade tekniker.",
+      "betterSleep": "Utveckla lugnande rutiner och hantera tankarna som håller dig vaken på natten.",
+      "handleBurnout": "Känn igen utbrändhetsmönster, skydda din energi och återbygg meningsfullt engagemang.",
+      "processEmotions": "Lär dig sitta med svåra känslor, namnge dem och ta dig igenom dem med mer lätthet.",
+      "connectWithOthers": "Hitta tillhörighet i en trygg community där sårbarhet är styrka."
+    },
+    "meta": {
+      "title": "Appguide",
+      "description": "En fullständig genomgång av allt Theralink erbjuder. Terapeutiska verktyg, guidade program, Thera AI, professionellt stöd, framsteg och mer."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Logga in",
+    "dashboard": "Instrumentpanel",
+    "heroBadge": "Gå med i vårt nätverk av verifierade terapeuter",
+    "heroTitle": "Hjälp människor läka. på dina villkor.",
+    "heroSubtitle": "Gå med i Theralinks professionella nätverk och stöd klienter mellan sessioner med evidensbaserade verktyg, AI-driven sessionsförberedelse och insikter i realtid.",
+    "joinedByTherapists": "Används av terapeuter i över 30 länder",
+    "applicationUnderReview": "Ansökan under granskning",
+    "reviewingCredentials": "Vi granskar dina referenser. Du hör från oss vanligtvis inom minuter, upp till 24 timmar via e-post.",
+    "keepEyeOnInbox": "Håll ett öga på din inkorg. vi meddelar dig så snart ett beslut har fattats.",
+    "continueAsUser": "Fortsätt använda Theralink som användare",
+    "applicationApproved": "Ansökan godkänd",
+    "welcomeToNetwork": "Välkommen till nätverket! 🎉",
+    "consoleReady": "Din terapeutkonsol är redo. Börja bjuda in klienter, förbereda sessioner och följa framsteg.",
+    "openConsole": "Öppna terapeutkonsol",
+    "applicationNotApproved": "Ansökan inte godkänd",
+    "thankYouForApplying": "Tack för att du ansökte till Theralink.",
+    "notApprovedExplanation": "Efter att ha granskat din ansökan kan vi inte godkänna den just nu. Detta kan bero på saknad information, verifieringskrav eller våra nuvarande behörighetskriterier.",
+    "feedback": "Feedback",
+    "updateAndReapply": "Uppdatera ansökan och ansök igen",
+    "believeErrorContact": "Om du tror att detta beslut fattades av misstag, <link>kontakta Theralink-teamet</link>.",
+    "contactTheralinkTeam": "kontakta Theralink-teamet",
+    "applicationRevoked": "Terapeutåtkomst borttagen",
+    "accessRemovedTitle": "Din terapeutåtkomst togs bort",
+    "accessRemovedExplanation": "Din åtkomst till terapeutkonsolen har tagits bort. Du kan fortfarande använda Theralink som klient, eller kontakta oss om du har frågor.",
+    "statusCheckFailed": "Något gick fel när vi kontrollerade din ansökan. Din anslutning eller vår sida kan ha haft ett hack.",
+    "tryAgain": "Försök igen",
+    "startApplication": "Starta din ansökan",
+    "freeToApply": "Gratis att ansöka · Inget åtagande",
+    "whyJoinTitle": "Varför gå med i Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "Nå fler klienter",
+        "description": "Få kontakt med personer som aktivt söker stöd för psykisk hälsa."
+      },
+      "flexiblePractice": {
+        "title": "Flexibel praktik",
+        "description": "Arbeta efter ditt eget schema med alternativ för distanssessioner."
+      },
+      "competitiveRates": {
+        "title": "Konkurrenskraftiga priser",
+        "description": "Sätt dina egna priser och behåll alla dina intäkter."
+      },
+      "verifiedPlatform": {
+        "title": "Verifierad plattform",
+        "description": "Gå med i en pålitlig community med fullständig referensverifiering."
+      }
+    },
+    "howItWorksTitle": "Så fungerar det",
+    "howItWorksSubtitle": "Fyra steg från ansökan till din första klient.",
+    "steps": {
+      "apply": {
+        "title": "Ansök",
+        "description": "Skicka in dina referenser och din professionella bakgrund"
+      },
+      "review": {
+        "title": "Granskning",
+        "description": "Vårt team granskar din ansökan (vanligtvis inom minuter, upp till 24 timmar)"
+      },
+      "verify": {
+        "title": "Verifiering",
+        "description": "Slutför ett kort verifieringssamtal om dina referenser"
+      },
+      "start": {
+        "title": "Starta",
+        "description": "Få åtkomst till din konsol och börja ansluta till klienter"
+      }
+    },
+    "requirementsTitle": "Krav",
+    "requirements": [
+      "Legitimerad vårdprofessional för psykisk hälsa (terapeut, rådgivare, psykolog)",
+      "Giltiga referenser från en erkänd institution",
+      "Minst 2 års klinisk erfarenhet",
+      "Åtagande till etisk praxis och klientsäkerhet",
+      "Förmåga att erbjuda distanssessioner"
+    ],
+    "readyToMakeDifference": "Redo att göra skillnad?",
+    "joinNetworkDesc": "Gå med i vårt nätverk av verifierade terapeuter och hjälp människor på deras resa mot emotionellt välmående.",
+    "applyNow": "Ansök nu",
+    "pricingTitle": "Enkel, transparent prissättning",
+    "pricingSubtitle": "Starta gratis. Uppgradera bara när du växer ur din klientgräns.",
+    "billedAnnually": "faktureras årligen",
+    "pricingFootnote": "Priser i GBP. Klienter använder alltid Theralink gratis. Du debiteras aldrig för deras räkning. Avsluta när du vill.",
+    "meta": {
+      "title": "För terapeuter",
+      "description": "Gå med i Theralinks terapeutnätverk. Stöd klienter mellan sessioner med AI-driven sessionsförberedelse, tilldelningsbara verktyg och realtidsinsikter. Gratis att ansöka."
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "Vad beskriver dig bäst?",
+      "therapist": "Jag är terapeut eller kliniker",
+      "counsellor": "Jag är rådgivare eller psykolog",
+      "coach": "Jag är coach eller välmåendeprofessional",
+      "client": "Jag är en klient som söker stöd",
+      "organisation": "Jag representerar en klinik eller organisation",
+      "exploring": "Bara utforskar Theralink"
+    },
+    "clientGoals": {
+      "question": "Vad för dig till Theralink?",
+      "anxiety": "Ångest och oro",
+      "stress": "Stress och utbrändhet",
+      "depression": "Nedstämdhet eller depression",
+      "relationships": "Relationsutmaningar",
+      "self_worth": "Självvärde och självförtroende",
+      "trauma": "Trauma och tidigare händelser",
+      "life_change": "Livsövergångar och förändring",
+      "general": "Allmän psykisk hälsa"
+    },
+    "clientPreference": {
+      "question": "Vilken typ av stöd söker du?",
+      "therapist": "Arbeta med en terapeut eller rådgivare",
+      "self_guided": "Egenstyrda verktyg och övningar",
+      "peer_support": "Kamratstöd och gruppcirklar",
+      "ai_companion": "AI-drivna incheckningar och chattstöd",
+      "not_sure": "Inte säker ännu. Jag utforskar"
+    },
+    "therapistGoals": {
+      "question": "Vad hoppas du att Theralink hjälper med?",
+      "client_engagement": "Förbättra klientengagemang och resultat",
+      "session_prep": "Snabbare sessionsförberedelse och anteckningar",
+      "emotional_support": "Tillhandahålla verktyg för känsloreglering till klienter",
+      "between_sessions": "Stödja klienter mellan sessioner",
+      "group_work": "Driva grupperapi eller cirklar",
+      "marketplace": "Nå nya klienter genom marknadsplatsen"
+    },
+    "therapistPreference": {
+      "question": "Hur arbetar du huvudsakligen?",
+      "solo": "Enskild privatpraktik",
+      "clinic": "Klinik eller grupppraktik",
+      "organisation": "Organisation eller medarbetarvälmående",
+      "remote": "Helt på distans / telehälsa"
+    },
+    "context": {
+      "question": "Något du vill att vi ska veta innan du börjar?",
+      "placeholder": "Valfritt. dela något som hjälper oss att anpassa din upplevelse.",
+      "therapistPlaceholder": "Valfritt. berätta om din praktik, klientbas eller mål."
+    }
+  },
+  "lensToggle": {
+    "ariaLabel": "Filtrera efter vad du är fokuserad på",
+    "focused": "Fokuserad",
+    "all": "Alla"
+  },
+  "privacyNote": {
+    "short": "Privat för dig.",
+    "full": "Theralink är privat för dig."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Vad har varit",
+      "headingEmphasis": "på ditt sinne?",
+      "subtitle": "Välj minst en sak som känns sann just nu. Detta formar ditt dagliga fokus, och du kan ändra det när du vill.",
+      "customPlaceholder": "Lägg till din egen…",
+      "addButton": "Lägg till"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Hoppsan! Sidan hittades inte",
+    "returnHome": "Gå tillbaka till startsidan"
+  },
+  "notificationsPage": {
+    "pageTitle": "Aviseringar · Theralink",
+    "pageDescription": "Allt som behöver din uppmärksamhet, på ett ställe.",
+    "back": "Tillbaka",
+    "markAllRead": "Markera alla som lästa",
+    "heading": "Aviseringar",
+    "subheading": "Endast verkliga händelser. Vi meddelar dig aldrig om frånvaro.",
+    "catchingUp": "Hämtar information…",
+    "allCaughtUp": "Du är helt uppdaterad.",
+    "willLetYouKnow": "Vi meddelar dig i det ögonblick något behöver dig.",
+    "today": "Idag",
+    "thisWeek": "Denna vecka",
+    "earlier": "Tidigare",
+    "dismiss": "Avvisa",
+    "notificationSettings": "Aviseringsinställningar"
+  },
+  "oauthCallback": {
+    "completing": "Slutför anslutning…",
+    "unknownProvider": "Okänd integrationsleverantör.",
+    "providerError": "Leverantörsfel: {{error}}",
+    "missingCode": "Auktoriseringskod eller tillstånd saknas. Försök igen.",
+    "connectFailed": "Det gick inte att ansluta integrationen. Försök igen eller mejla info@theralinkapp.me.",
+    "connected": "Ansluten",
+    "connectedDescription": "Ansluten.",
+    "connecting": "Ansluter…",
+    "connectionFailed": "Anslutningen misslyckades"
+  },
+  "unsubscribe": {
+    "processingTitle": "Bearbetar...",
+    "processingBody": "Bara ett ögonblick.",
+    "successTitle": "Du är avprenumererad",
+    "successBody": "Du får inte fler påminnelsemejl från Theralink. Du kan alltid komma tillbaka när du är redo.",
+    "goToTheralink": "Gå till Theralink",
+    "errorTitle": "Ogiltig länk",
+    "errorBody": "Denna avprenumerationslänk är ogiltig eller har gått ut. Kontakta oss på info@theralinkapp.me om du behöver hjälp."
+  },
+  "feelingPathways": {
+    "heading": "Jag känner mig...",
+    "subheading": "Osäker på var du ska börja? Välj det som matchar hur du känner dig just nu.",
+    "thenExplore": "Utforska sedan: {{action}}",
+    "anxious": {
+      "feeling": "Ängslig eller orolig",
+      "primaryAction": "5-4-3-2-1-jordning",
+      "secondaryAction": "Spåret Ångeståterställning"
+    },
+    "overwhelmed": {
+      "feeling": "Överväldigad eller stressad",
+      "primaryAction": "Andningsövning",
+      "secondaryAction": "Spåret Återhämtning från utbrändhet"
+    },
+    "sad": {
+      "feeling": "Ledsen eller nedstämd",
+      "primaryAction": "Chatta med Thera",
+      "secondaryAction": "Spåret Humör och depression"
+    },
+    "lonely": {
+      "feeling": "Ensam eller frånkopplad",
+      "primaryAction": "Gå med i en kamratcirkel",
+      "secondaryAction": "Spåret Anknytning"
+    },
+    "stuck": {
+      "feeling": "Fast eller överanalyserande",
+      "primaryAction": "Tankeåterställning",
+      "secondaryAction": "Kognitiva övningar"
+    },
+    "crisis": {
+      "feeling": "I en krissituation",
+      "primaryAction": "Akuta lugnande verktyg",
+      "secondaryAction": "Resurser för Få hjälp"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Inbjudningslänk eller kod",
+    "helper": "Din terapeut kan dela en inbjudningslänk eller kort kod från sitt Theralink-konto.",
+    "skipForNow": "Hoppa över för nu",
+    "placeholder": "Klistra in länken eller den 8-siffriga koden",
+    "connect": "Anslut",
+    "connected": "Ansluten",
+    "connectedTo": "Du är nu ansluten till {{name}}.",
+    "defaultTherapistName": "din terapeut",
+    "tryAgain": "Försök igen",
+    "reasons": {
+      "expired": "Den inbjudan har gått ut. Be din terapeut skicka en ny.",
+      "email_mismatch": "Den inbjudan skickades till en annan e-postadress. Be din terapeut skicka den igen till den här.",
+      "accepted": "Den inbjudan har redan använts. Om du inte är ansluten än, be om en ny.",
+      "declined": "Den inbjudan avböjdes. Be din terapeut skicka en ny.",
+      "cancelled": "Den inbjudan återkallades. Be din terapeut skicka en ny.",
+      "revoked": "Den inbjudan återkallades. Be din terapeut skicka en ny.",
+      "inviter_not_verified_therapist": "Den terapeuten granskas fortfarande. Du kan ansluta när deras konto har godkänts.",
+      "unauthenticated": "Logga in igen och lägg sedan till koden.",
+      "empty": "Lägg till koden eller länken först.",
+      "already_used": "Den koden har redan använts av någon annan. Be din terapeut dela en ny."
+    },
+    "fallbackError": "Den koden matchade inte. Kontrollera den, eller be din terapeut skicka den igen. Du kan också lägga till den senare i Inställningar."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Vad du bär på",
+    "pickAnything": "Välj allt som känns sant. Du kan ändra detta när du vill.",
+    "selectedCount": "{{count}} valda",
+    "clearAll": "Rensa alla",
+    "cancel": "Avbryt",
+    "saving": "Sparar…",
+    "save": "Spara",
+    "saveErrorTitle": "Det gick inte att spara",
+    "savedTitle": "Sparad",
+    "savedDescription": "Uppdaterar dagens fokus för att matcha vad du bär på."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Lägg till Theralink på din hemskärm",
+    "title": "Lägg till Theralink på din hemskärm",
+    "iosHintBefore": "Tryck på",
+    "iosHintAfter": "och sedan \"Lägg till på hemskärmen\" för den fullständiga upplevelsen.",
+    "tagline": "Snabbare åtkomst. Känns som en riktig app.",
+    "addToHomeScreen": "Lägg till på hemskärmen",
+    "dismiss": "Avvisa",
+    "tapToAdd": "Tryck här för att lägga till Theralink på din hemskärm för bästa upplevelse.",
+    "iosSteps": "Tryck på Dela, sedan Lägg till på hemskärmen."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Gå till instrumentpanelen",
+      "goToHome": "Gå till hemsidan",
+      "title": "Något gick fel",
+      "body": "Vi ber om ursäkt, men något oväntat hände. Försök denna sida igen eller gå tillbaka hem.",
+      "tryAgain": "Försök igen"
+    },
+    "pageBoundary": {
+      "body": "Denna sektion kunde inte läsas in.",
+      "retry": "Försök igen"
+    },
+    "offlineIndicator": {
+      "offline": "Du är offline. Vissa funktioner kan vara begränsade.",
+      "pendingSync_one": "{{count}} incheckning väntar på att synkroniseras",
+      "pendingSync_other": "{{count}} incheckningar väntar på att synkroniseras",
+      "syncNow": "Synkronisera nu"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Minska fysiska stressymtom",
+      "calm_body": "Lugna min kropp",
+      "make_sense": "Förstå mina tankar",
+      "be_heard": "Vill bli hörd",
+      "overwhelmed": "Känner mig överväldigad",
+      "relationships": "Relationsstress",
+      "self_worth": "Självvärde",
+      "work": "Arbetsstress",
+      "sleep": "Sömnsvårigheter",
+      "anxious": "Ångest",
+      "anger": "Ilska",
+      "grief": "Sorg och förlust",
+      "hopeful": "Hoppfull",
+      "grateful": "Tacksam",
+      "lonely": "Ensam",
+      "numb": "Avstängd/frånkopplad",
+      "evening_ritual": "Kvällsritual",
+      "head": "Huvud",
+      "throat_chest": "Hals/bröst",
+      "stomach": "Mage",
+      "shoulders": "Axlar/övre rygg",
+      "hands": "Händer",
+      "legs": "Ben/fötter"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "En ny version av Theralink är redo.",
+    "refresh": "Uppdatera",
+    "offlineReady": "Theralink är redo att fungera offline."
+  },
+  "idleLogout": {
+    "warningTitle": "Fortfarande där?",
+    "warningBody": "Du har varit inaktiv en stund. För din integritet loggar vi dig ut om {{count}} sekunder.",
+    "stayButton": "Förbli inloggad",
+    "signOutButton": "Logga ut nu",
+    "signedOutToast": "Du loggades ut efter en period av inaktivitet."
+  },
+  "supportTickets": {
+    "title": "Supportärenden",
+    "description": "Öppna ett ärende om ett fel, fakturering eller kontoproblem och följ svar här.",
+    "newTicket": "Nytt ärende",
+    "subjectLabel": "Ämne",
+    "categoryLabel": "Kategori",
+    "messageLabel": "Beskriv problemet",
+    "creating": "Skapar…",
+    "create": "Skapa ärende",
+    "createdTitle": "Ärende skapat",
+    "createError": "Det gick inte att skapa ärendet. Försök igen.",
+    "empty": "Du har inte öppnat några supportärenden än.",
+    "backToList": "Tillbaka till ärenden",
+    "supportTeam": "Support",
+    "you": "Du",
+    "replyPlaceholder": "Skriv ett svar…",
+    "send": "Skicka",
+    "sending": "Skickar…",
+    "sendError": "Det gick inte att skicka ditt svar. Försök igen.",
+    "category": {
+      "bug": "Felrapport",
+      "billing": "Fakturering",
+      "account": "Konto",
+      "therapist": "Terapeutanslutning",
+      "other": "Annat"
+    },
+    "status": {
+      "open": "Öppen",
+      "in_progress": "Pågår",
+      "resolved": "Löst"
+    }
+  },
+  "reset": {
+    "urgentHelp": "I fara? Få akut hjälp",
+    "introTitle": "Låt oss sakta ner",
+    "introBody": "En minut. Tre långsamma andetag för att lugna kroppen, sedan ett kort jordningssteg. Gratis, ingen registrering.",
+    "start": "Starta återställningen",
+    "breathCount": "Andetag {{current}} av {{total}}",
+    "breatheIn": "Andas in genom näsan",
+    "secondSip": "En andra, kortare klunk av luft",
+    "breatheOut": "Lång, långsam andning ut genom munnen",
+    "skip": "Hoppa till jordning",
+    "stepCount": "Steg {{current}} av {{total}}",
+    "groundSteps": [
+      "Namnge 5 saker du kan se",
+      "Lägg märke till 4 saker du kan känna, som fötterna på golvet",
+      "Lyssna efter 3 saker du kan höra",
+      "Hitta 2 saker du kan lukta",
+      "Lägg märke till 1 sak du kan smaka"
+    ],
+    "takeTime": "Ta din tid. Tryck när du är redo.",
+    "next": "Nästa",
+    "done": "Klar",
+    "afterTitle": "Bra jobbat att pausa",
+    "afterBody": "Theralink är gratis för privatpersoner. Spara hur du kände dig, håll verktyg som detta nära till hands och se vad som hjälper dig över tid.",
+    "createAccount": "Skapa ditt gratis konto",
+    "again": "Gör det igen",
+    "disclaimer": "Theralink är inte en akutjourtjänst. Om du kan komma att skada dig själv eller någon annan,",
+    "disclaimerLink": "hitta akut hjälp nu"
+  }
+}

@@ -1,0 +1,1980 @@
+{
+  "allToolsHub": {
+    "back": "Tillbaka",
+    "allExercises": "Alla övningar",
+    "fromYourTherapist": "Från din terapeut",
+    "savedExercises": "Sparade övningar",
+    "evidenceBasedSubtitle": "Evidensbaserade övningar som används mellan sessioner",
+    "feedback": {
+      "question": "Var detta hjälpsamt?",
+      "yes": "Ja",
+      "somewhat": "Något",
+      "no": "Nej",
+      "thanks": "Tack för att du berättade för oss."
+    },
+    "sections": {
+      "thinking": {
+        "label": "Tänkande",
+        "subtitle": "KBT-baserat tankearbete",
+        "info": "KBT-baserade verktyg för att identifiera och omformulera ohjälpsamma tankar, grundläggande föreställningar och oromönster.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Tankeutmaning",
+            "description": "Identifiera och omformulera negativa tankemönster",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Granskning av föreställningar",
+            "description": "Utmana hård inre kritik och grundläggande föreställningar",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Orosträdet",
+            "description": "Avgör om en oro går att agera på eller behöver släppas",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Exponeringstrappa",
+            "description": "Möt rädslor steg för steg med spårning",
+            "time": "10 min"
+          },
+          "leaves-stream": {
+            "title": "Löv på en bäck",
+            "description": "Se tankar flyta förbi istället för att argumentera med dem",
+            "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Omformulering av avvisning",
+            "description": "Skilj på vad som hände och berättelsen du berättar för dig själv",
+            "time": "5 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Känslor",
+        "subtitle": "Reglering och stabilisering",
+        "info": "DBT- och kroppsbaserade verktyg för att reglera intensiva känslor, minska stress och lugna nervsystemet.",
+        "tools": {
+          "breathing": {
+            "title": "Andningsreglering",
+            "description": "Guidad andning för att lugna nervsystemet",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Jordningsövning",
+            "description": "5-4-3-2-1-metoden för sensorisk jordning",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "TIPP-övningen",
+            "description": "DBT:s fysiologiska teknik. minska intensiva känslor snabbt",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Surfa på suget",
+            "description": "Rid ut begär utan att agera på dem",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Visualisering av trygg plats",
+            "description": "Bygg en mental trygg plats för stunder av överväldigande känslor",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Självlugnande kit",
+            "description": "Personlig meny med fem sinnen för stresshantering",
+            "time": "5 min"
+          },
+          "opposite-action": {
+            "title": "Motsatt handling",
+            "description": "Planera ett litet steg mot en ohjälpsam impuls",
+            "time": "4 min"
+          },
+          "vagus-reset": {
+            "title": "Kroppsåterställning",
+            "description": "Långsamma utandningar, nynnande och orientering för att lugna ditt nervsystem",
+            "time": "3 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Mönster",
+        "subtitle": "Beteendemedvetenhet",
+        "info": "Spåra utlösare, beteenden och dagliga mönster för att förstå vad som driver dina emotionella reaktioner.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Beteendelogg",
+            "description": "Schemalägg aktiviteter som ger glädje och kompetenskänsla",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Ruminationstimer",
+            "description": "Begränsa överanalysering till ett fokuserat fönster, och omdirigera därefter",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Utlösarspårare",
+            "description": "Logga utlösare, känslor och reaktioner. upptäck mönster över tid",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Energirevision",
+            "description": "Kartlägg vad som dränerar och återställer din energi varje dag",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Gränsbyggaren",
+            "description": "Definiera, öva på och följ upp dina personliga gränser",
+            "time": "8 min"
+          },
+          "joy-menu": {
+            "title": "Glädjemeny",
+            "description": "En kort lista med saker som lyfter dig, redo för nedstämda dagar",
+            "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Nedvarvning för sömn",
+            "description": "En kort kvällschecklista som hjälper kroppen slå sig till ro",
+            "time": "3 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psykoedukation",
+        "subtitle": "Förstå ditt sinne och din kropp",
+        "info": "Visuella förklaringar som hjälper dig förstå ångestcykler, kognitiva distorsioner, stressreaktioner, anknytningsstilar och toleransfönstret.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Ångestcykeln",
+            "description": "Förstå loopen utlösare → undvikande → förstärkning",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Kognitiva distorsioner",
+            "description": "10 vanliga tankefällor med exempel och lösningar",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "Stressreaktionen",
+            "description": "Fäkta, fly, frys och fjäska förklarat",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Anknytningsstilar",
+            "description": "Trygga, otrygga, undvikande och desorganiserade mönster",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Toleransfönstret",
+            "description": "Hyper-/hypoaktiveringszoner och hur man förblir reglerad",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Beteendeförändring",
+        "subtitle": "Bygg vanor och följ upp mål",
+        "info": "Verktyg för att bygga dagliga vanor, sätta mikromål och följa dina framsteg mot meningsfull beteendeförändring.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Vanespårare",
+            "description": "Följ dagliga vanor med ett veckovis genomförandeschema",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Mikrouppgiftsmål",
+            "description": "Bryt ner mål i små steg. följ dina framsteg",
+            "time": "5 min"
+          },
+          "values-compass": {
+            "title": "Värdekompassen",
+            "description": "Jämför idag med vad som är viktigt och välj ett steg",
+            "time": "5 min"
+          },
+          "task-deescalator": {
+            "title": "Komma loss",
+            "description": "Krymp en uppgift du fortsätter undvika till ett tvåminuters första steg",
+            "time": "3 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Säkerhetsplanering",
+        "subtitle": "Krisstöd och förebyggande",
+        "info": "Strukturerade säkerhetsplaner för krisstunder och återfallsprevention. görs ideellt tillsammans med din terapeut.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Krishanteringsplan",
+            "description": "Stanley-Brown-säkerhetsplan. strukturerat krisstöd",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Återfallspreventionsplan",
+            "description": "Identifiera utlösare, varningstecken och hanteringsstrategier",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Förberedelse",
+        "subtitle": "Medvetenhet mellan sessioner",
+        "info": "Förbered dig för dina terapisessioner och reflektera över din vecka. din terapeut kan se dina sessionsförberedande anteckningar.",
+        "tools": {
+          "session-prep": {
+            "title": "Sessionsförberedelse",
+            "description": "Förbered anteckningar för din nästa terapisession. terapeuten kan se dessa",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Veckoreflektion",
+            "description": "Tre frågor för att avsluta veckan med avsikt",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Schemaläggare för orostid",
+            "description": "Begränsa oro till ett bestämt tidsfönster så att det inte tar över",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Förändringsberedskap",
+            "description": "Identifiera ditt förändringsstadium och vad som för dig framåt",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Kommunikationsmanus",
+            "description": "Färdiga manus för svåra samtal",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Spårning av socialt självförtroende",
+            "description": "Sätt upp och följ små sociala exponeringsutmaningar",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Snabbt stöd",
+        "subtitle": "Under 5 minuter",
+        "info": "Snabbtillgängliga verktyg för stunder när du behöver omedelbart stöd. andningsåterställningar, fokustimrar och utbrändhetskontroller.",
+        "tools": {
+          "reset": {
+            "title": "2-minuters återställning",
+            "description": "Snabb lugnande effekt. andning och jordning kombinerat",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Fokusblock",
+            "description": "Pomodoro-liknande djupt arbete med en distraktionslogg",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Utbrändhetsdiagnos",
+            "description": "Mät utbrändhet över 3 kliniska dimensioner",
+            "time": "5 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Kliniska bedömningar",
+        "subtitle": "Validerade screeningar för psykisk hälsa",
+        "info": "Standardiserade, kliniskt validerade bedömningar (PHQ-9, GAD-7, CORE-10 och mer) för att mäta din psykiska hälsa över tid.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depression",
+            "description": "Kontrollerar nedstämdhet, trötthet och minskat intresse under de senaste två veckorna. Använd den för att se om tunga perioder lättar.",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Ångest",
+            "description": "Kontrollerar oro, spänning och att känna sig på helspänn under de senaste två veckorna. Använd den för att följa ångest över tid.",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Välmående",
+            "description": "Fem snabba frågor om lugn, energi och intresse för vardagen. En bra regelbunden kontroll. Högre är bättre.",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depression, ångest och stress",
+            "description": "En djupare titt när stress, nedstämdhet och spänning är blandade. Ger ett separat resultat för varje.",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Psykologisk stress",
+            "description": "Kontrollerar allmän stress och hur du hanterar dagen. Används flitigt inom brittisk terapi.",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Outcome Rating Scale",
+            "description": "Hur ditt personliga liv, dina relationer och rutiner går. Görs bäst före en terapisession.",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Session Rating Scale",
+            "description": "Hur din senaste terapisession kändes: att bli hörd, mål och tillvägagångssätt. Görs bäst direkt efter en session.",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Visa bedömningshistorik",
+            "description": "Se dina tidigare resultat sida vid sida för att lägga märke till hur saker förändrats.",
+            "time": ""
+          }
+        }
+      }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Ängslig just nu",
+        "subtitle": "Lugna din kropp och ditt sinne",
+        "info": "Andnings-, jordnings- och regleringsverktyg för när ångest eller panik slår till i stunden."
+      },
+      "thought-loop": {
+        "label": "Fast i en tanke",
+        "subtitle": "Undersök och omformulera den",
+        "info": "KBT-baserade verktyg för att fånga, utmana och arbeta igenom ohjälpsamma eller upprepande tankar."
+      },
+      "running-empty": {
+        "label": "Går på tomgång",
+        "subtitle": "Lägg märke till och återbygg din energi",
+        "info": "Verktyg för att upptäcka utbrändhet, spåra vad som dränerar och återställer dig, och skydda fokuserad tid."
+      },
+      "new-habit": {
+        "label": "Bygger en ny vana",
+        "subtitle": "Små, stadiga förändringar",
+        "info": "Spåra vanor och mål, och kontrollera hur redo du känner dig för en förändring du arbetar med."
+      },
+      "relationships": {
+        "label": "Relationer och att säga sin mening",
+        "subtitle": "Gränser och kommunikation",
+        "info": "Verktyg för att sätta gränser, förbereda sig för svåra samtal och bygga socialt självförtroende."
+      },
+      "therapy-prep": {
+        "label": "Förbereda sig för terapi",
+        "subtitle": "Medvetenhet mellan sessioner",
+        "info": "Förbered dig för sessioner, reflektera över din vecka, och spåra utlösare och oro mellan besök."
+      },
+      "safety-planning": {
+        "label": "Säkerhetsplanering",
+        "subtitle": "För svårare stunder",
+        "info": "En hanteringsplan och en återfallspreventionsplan att ha redo innan saker blir svåra."
+      },
+      "check-in-self": {
+        "label": "Checka in med dig själv",
+        "subtitle": "Korta frågeuppsättningar som används inom psykisk hälsovård. Varje en sätter ett tal på en del av hur du mår, så att du kan jämföra över tid. Resultaten förblir privata för dig, och din terapeut om du är ansluten.",
+        "info": "Dessa är standardfrågeformulär, inte en diagnos. Välj det som matchar vad du vill hålla ett öga på, och upprepa det varannan vecka för att se förändring."
+      },
+      "sleep-difficulties": {
+        "label": "Sömnsvårigheter",
+        "subtitle": "Lugna kropp och sinne för natten",
+        "info": "En kort nedvarvningschecklista baserad på vanorna bakom det mest effektiva icke-medicinska tillvägagångssättet mot dålig sömn."
+      },
+      "rejection": {
+        "label": "Hantera avvisning",
+        "subtitle": "Smärtan är äkta, berättelsen är inte alltid sann",
+        "info": "Skilj på vad som faktiskt hände och berättelsen ditt sinne berättar för dig om vad det betyder."
+      }
+    }
+  },
+  "habitTracker": {
+    "title": "Vanespårare",
+    "description": "Bygg konsekventa dagliga vanor. Markera varje dag för att se dina veckovisa framsteg.",
+    "addPlaceholder": "t.ex. Ta medicin, gå 15 min...",
+    "emptyState": "Lägg till din första vana ovan för att börja spåra",
+    "habitColumn": "Vana",
+    "habitAdded": "Vana tillagd",
+    "habitRemoved": "Vana borttagen",
+    "toastSaveFailedTitle": "Det gick inte att spara den ändringen",
+    "howToSummary": "Spåra små dagliga vanor och se din konsekvens byggas upp under veckan. Schemat gör din serie synlig så att det blir lättare att fortsätta.",
+    "howToSteps": [
+      "Lägg till en vana du vill bygga. Håll den liten och specifik.",
+      "Tryck på rutan för idag varje gång du gör det.",
+      "Titta tillbaka på veckan för att se ditt mönster, inte bara idag.",
+      "Ta bort en vana när den inte längre passar vad du behöver."
+    ]
+  },
+  "microTaskGoals": {
+    "title": "Mikrouppgiftsmål",
+    "description": "Sätt ett mål, bryt det ner i små steg. Små vinster bygger momentum.",
+    "goalPlaceholder": "t.ex. Förbättra sömnrutin",
+    "taskPlaceholder": "Lägg till en mikrouppgift...",
+    "emptyState": "Skapa ditt första mål för att komma igång",
+    "goalCompleted": "🎉 Mål uppnått!",
+    "howToSummary": "Bryt ner ett större mål i små uppgifter du faktiskt kan markera som klara. Momentum kommer från att slutföra små saker, inte från målets storlek.",
+    "howToSteps": [
+      "Namnge ett mål du arbetar mot.",
+      "Bryt det ner i några små, konkreta uppgifter. Tillräckligt små för att slutföra på en gång.",
+      "Markera uppgifter som klara när du slutför dem och se framstegsstapeln fyllas.",
+      "Lägg till fler uppgifter när målet utvecklas; det är okej att justera allteftersom."
+    ]
+  },
+  "exposureLadder": {
+    "title": "Exponeringstrappa",
+    "description": "Möt fruktade situationer gradvis, från den minst till den mest ångestframkallande.",
+    "addStep": "Lägg till steg",
+    "placeholder": "Beskriv den fruktade situationen...",
+    "intensityLabel": "Intensitet",
+    "markSuccess": "Markera som lyckat försök",
+    "recordAttempt": "Registrera försök",
+    "emptyState": "Inga punkter än. Lägg till din första rädsla för att börja.",
+    "overallProgress": "Övergripande framsteg",
+    "leastScary": "Minst skrämmande",
+    "mostScary": "Mest skrämmande",
+    "howToUse": "Så använder du den:",
+    "howToSummary": "Bygg din rädslohierarki från lättast till svårast, och öva sedan på att arbeta dig uppåt.",
+    "howToSteps": [
+      "Lägg till situationer som utlöser ångest, graderade 1–10.",
+      "Börja öva med punkterna med lägst intensitet.",
+      "Registrera varje försök, oavsett om det lyckades eller inte.",
+      "Flytta dig uppåt i trappan när du bygger självförtroende."
+    ],
+    "added": "Tillagd i din trappa",
+    "greatProgress": "Bra framsteg! 🎉",
+    "everyAttempt": "Varje försök bygger styrka",
+    "cancel": "Avbryt",
+    "toastAddFailedTitle": "Det gick inte att lägga till punkten",
+    "toastRecordFailedTitle": "Det gick inte att registrera försöket",
+    "toastDeleteFailedTitle": "Det gick inte att radera"
+  },
+  "thoughtChallenger": {
+    "title": "Tankeutmanaren",
+    "description": "Utmana ohjälpsamma tankemönster med KBT-tekniker.",
+    "toastSaveFailedTitle": "Det gick inte att spara",
+    "emotionPlaceholder": "Eller skriv din egen känsla...",
+    "evidenceForPlaceholder": "Vilka fakta eller erfarenheter stödjer denna tanke? Var ärlig...",
+    "evidenceAgainstPlaceholder": "Vilka bevis motsäger denna tanke? Tänk på...",
+    "balancedPlaceholder": "Skriv en mer balanserad, realistisk version av tanken...",
+    "prev": "Föregående",
+    "next": "Nästa",
+    "back": "Tillbaka",
+    "cancel": "Avbryt",
+    "cancelConfirmTitle": "Förkasta denna tankeutmaning?",
+    "cancelConfirmDescription": "Det du skrivit hittills (situationen, tanken, eventuella bevis) kommer att gå förlorat. Detta kan inte ångras.",
+    "cancelConfirmKeepGoing": "Fortsätt",
+    "cancelConfirmDiscard": "Förkasta",
+    "history": "Tidigare utmaningar",
+    "guidingQuestions": "Vägledande frågor",
+    "saved": "Tankeutmaning sparad!",
+    "newChallenge": "Ny utmaning",
+    "saveComplete": "Spara och slutför",
+    "howItWorks": "Så fungerar det",
+    "howToSummary": "När en ängslig tanke känns överväldigande guidar detta verktyg dig genom att undersöka den objektivt (hitta bevis för och emot den) för att utveckla ett mer balanserat perspektiv.",
+    "howToSteps": [
+      "Skriv ner situationen och den automatiska tanken exakt som den kom till dig.",
+      "Namnge känslan och hur intensiv den kändes.",
+      "Lista bevis som stödjer tanken, sedan bevis mot den.",
+      "Skriv en mer balanserad, realistisk version av tanken.",
+      "Gradera hur intensiv känslan är nu, efter att ha utmanat den."
+    ],
+    "intensityLabel": "Intensitet",
+    "guidingQuestionsList": [
+      "Vad skulle jag säga till en vän i denna situation?",
+      "Har jag hanterat liknande situationer förut?",
+      "Tänker jag i allt-eller-inget-termer?",
+      "Vad är det värsta som realistiskt kan hända?"
+    ],
+    "feelNowLabel": "Hur känner du dig nu?",
+    "reducedIntensity": "Du har minskat din emotionella intensitet med {{points}} poäng!",
+    "thoughtLabel": "Tanke:",
+    "balancedLabel": "Balanserad:",
+    "steps": [
+      {
+        "title": "Situationen",
+        "prompt": "Vad hände? Beskriv situationen kort."
+      },
+      {
+        "title": "Automatisk tanke",
+        "prompt": "Vilken tanke dök upp i ditt huvud?"
+      },
+      {
+        "title": "Känslan",
+        "prompt": "Vilken känsla kände du? Hur intensiv var den?"
+      },
+      {
+        "title": "Bevis för",
+        "prompt": "Vilka bevis stödjer denna tanke?"
+      },
+      {
+        "title": "Bevis mot",
+        "prompt": "Vilka bevis motsäger denna tanke?"
+      },
+      {
+        "title": "Balanserad tanke",
+        "prompt": "Vad är ett mer balanserat sätt att se detta?"
+      }
+    ],
+    "commonEmotions": [
+      "Ängslig",
+      "Ledsen",
+      "Arg",
+      "Frustrerad",
+      "Överväldigad",
+      "Hopplös",
+      "Skuldtyngd",
+      "Skamfull",
+      "Ensam",
+      "Rädd"
+    ]
+  },
+  "worryTimeScheduler": {
+    "title": "Schemaläggare för orostid",
+    "description": "Parkera din oro här och bearbeta den under din schemalagda orostid.",
+    "worryPlaceholder": "Vad oroar dig?",
+    "processPlaceholder": "Går denna oro att agera på? Vad kan du göra åt det?",
+    "worryParked": "Oro parkerad!",
+    "worryParkedDesc": "Du kan bearbeta den under din schemalagda orostid.",
+    "worryProcessed": "Oro bearbetad!",
+    "worryProcessedDesc": "Bra jobbat att arbeta igenom det.",
+    "parkedWorries": "Parkerade orosmoln",
+    "scheduleTime": "Schemalägg orostid",
+    "process": "Bearbeta",
+    "park": "Parkera denna oro",
+    "addWorry": "Lägg till en oro att bearbeta senare",
+    "processTitle": "Bearbeta denna oro",
+    "whatDecided": "Vad bestämde/insåg du?",
+    "markProcessed": "Markera som bearbetad",
+    "cancel": "Avbryt",
+    "parkWorryBtn": "Parkera oro",
+    "pendingCount": "Väntande ({{count}})",
+    "addedOn": "Tillagd {{date}}",
+    "processedCount": "Bearbetade ({{count}})",
+    "revisitLabel": "När vill du återkomma till detta?",
+    "revisitOption": {
+      "in1Hour": "Om 1 timme",
+      "in2Hours": "Om 2 timmar",
+      "thisEvening": "I kväll",
+      "tomorrowMorning": "Imorgon morgon"
+    },
+    "revisitAt": "Återkom {{date}}",
+    "notUntil": "Inte förrän {{date}}. Du kan fortfarande bearbeta den tidigare om du behöver.",
+    "toastSaveFailedTitle": "Det gick inte att spara det",
+    "howToSummary": "Istället för att trycka undan en oro eller fastna i den, parkera den för en specifik tid. Detta ger ditt sinne tillåtelse att sluta just nu, i vetskap om att du kommer tillbaka till den.",
+    "howToSteps": [
+      "Skriv ner oron och välj när du ska återkomma till den.",
+      "Släpp den tills den tiden kommer. Du har redan schemalagt den.",
+      "När tiden kommer, öppna den och bestäm vad du ska göra, om något.",
+      "Markera den som bearbetad när du tänkt igenom den."
+    ]
+  },
+  "energyAudit": {
+    "title": "Energirevision",
+    "description": "Spåra vad som dränerar och fyller på din energi under dagen.",
+    "drains": "Energidränerare",
+    "gains": "Energivinster",
+    "customDrainPlaceholder": "Egen dränerare...",
+    "customGainPlaceholder": "Egen vinst...",
+    "saved": "Energirevision sparad!",
+    "savedDesc": "Kontrollera dina mönster över tid.",
+    "cognitiveLoad": "Kognitiv belastning",
+    "decisions": "Fattade beslut",
+    "toastSaveFailedTitle": "Det gick inte att spara din revision",
+    "howToSummary": "Ett snabbt sätt att se vad som dränerar din energi idag och vad som ger den tillbaka.",
+    "howToSteps": [
+      "Lista vad som dränerar din energi just nu, stort eller litet.",
+      "Lista vad som återställer eller ger dig energi.",
+      "Spara dagens revision för att se din energibalans.",
+      "Kom tillbaka dagligen för att lägga märke till mönster i vad som dränerar eller hjälper dig."
+    ],
+    "energyBalance": "Energibalans"
+  },
+  "behavioralActivation": {
+    "title": "Logg för beteendeaktivering",
+    "description": "Schemalägg och spåra humörhöjande aktiviteter för att bekämpa depression.",
+    "activityPlaceholder": "Eller lägg till din egen...",
+    "activityAdded": "Aktivitet tillagd!",
+    "activityAddedDesc": "Slutför den och gradera hur det kändes.",
+    "niceWork": "Bra jobbat!",
+    "activityLogged": "Aktivitet loggad.",
+    "pleasureRating": "Glädje",
+    "masteryRating": "Kompetenskänsla",
+    "suggested": "Föreslagna aktiviteter",
+    "cardTitle": "Beteendeaktivering",
+    "cardDescription": "Schemalägg meningsfulla aktiviteter och spåra hur de påverkar ditt humör.",
+    "suggestedActivitiesList": [
+      "Ta en kort promenad",
+      "Ring en vän",
+      "Laga en måltid",
+      "Läs i 10 min",
+      "Lyssna på musik",
+      "Sträck ut dig/yoga",
+      "Städa ett område",
+      "Ta en dusch",
+      "Sitt utomhus",
+      "Skriv dagbok"
+    ],
+    "quickPicksLabel": "Snabbval:",
+    "addBtn": "Lägg till",
+    "planActivityBtn": "Planera en aktivitet",
+    "plannedActivitiesHeading": "Planerade aktiviteter",
+    "addedOn": "Tillagd {{date}}",
+    "doneBtn": "Klar",
+    "completedCount": "Slutförda ({{count}})",
+    "pleasureScore": "Glädje: {{score}}/10",
+    "masteryScore": "Kompetenskänsla: {{score}}/10",
+    "rateActivityHeading": "Gradera: {{activity}}",
+    "howDidItGo": "Hur gick det?",
+    "pleasureHint": "Hur njutbart var det?",
+    "masteryHint": "Hur nöjd känner du dig?",
+    "toastSaveFailedTitle": "Det gick inte att spara det",
+    "howToSummary": "Beteendeaktivering bekämpar nedstämdhet genom att schemalägga aktiviteter som ger glädje eller en känsla av prestation. Även innan du känner motivation att göra dem.",
+    "howToSteps": [
+      "Välj en aktivitet från snabbvalen, eller lägg till din egen. Något litet räknas fortfarande.",
+      "Gör aktiviteten även utan motivation. Handling kommer vanligtvis före motivation, inte efter.",
+      "Efteråt, gradera hur mycket glädje och kompetenskänsla den gav dig. Detta bygger verkliga bevis för vad som hjälper.",
+      "Kolla din lista med slutförda aktiviteter när du saknar idéer för vad du ska prova härnäst."
+    ]
+  },
+  "focusBlock": {
+    "title": "Schemaläggare för fokusblock",
+    "description": "Strukturera fokussessioner med inbyggda pauser för att hantera uppmärksamhet.",
+    "completedPlaceholder": "Beskriv vad du slutförde…",
+    "distractionPlaceholder": "Vad distraherar dig?",
+    "start": "Starta fokus",
+    "pause": "Pausa",
+    "resume": "Återuppta",
+    "reset": "Återställ",
+    "focusTime": "Fokustid",
+    "breakTime": "Paustid",
+    "distractions": "Distraktioner",
+    "toastSavedTitle": "Fokusblock sparat",
+    "toastSaveFailedTitle": "Det gick inte att spara",
+    "howToSummary": "Välj en uppgift och ett tidsblock, och skydda sedan den tiden. Distraktioner loggas istället för att agera på dem, så att de inte drar dig ur flow.",
+    "howToSteps": [
+      "Namnge den enda uppgift du ska fokusera på och välj en längd.",
+      "Starta blocket och arbeta bara med den uppgiften.",
+      "När något distraherar dig, logga det i fångaren istället för att stanna och hantera det.",
+      "I slutet, gradera ditt fokus och notera vad du fick gjort."
+    ],
+    "durationLabel": "Längd"
+  },
+  "ruminationTimer": {
+    "title": "Ruminationstimer",
+    "description": "Sätt en tidsgräns för oro, och öva sedan på att släppa.",
+    "timesUp": "Tiden är ute!",
+    "timesUpDesc": "Din avsatta orostid har tagit slut.",
+    "addTopic": "Lägg till ett ämne",
+    "addTopicDesc": "Vad vill du tänka på under denna tid?",
+    "sessionSaved": "Session sparad!",
+    "sessionSavedDesc": "Du bygger hälsosammare tankemönster.",
+    "insightPlaceholder": "Fick du några insikter? Går denna oro att agera på?",
+    "thoughtPlaceholder": "Skriv ner vad som är på ditt sinne...",
+    "howToSummary": "Ge dig själv tillåtelse att tänka igenom en oro. Men bara för en bestämd tid. Detta begränsar ruminering istället för att låta den ta över hela din dag.",
+    "howToSteps": [
+      "Namnge den specifika tanken eller oron du vill fokusera på.",
+      "Starta timern och låt dig tänka igenom den fullt ut. Ingen dömning, ingen lösning, bara tänkande.",
+      "När tiden är ute, stanna och skriv ner eventuella insikter innan du går vidare.",
+      "Om oron kommer tillbaka senare, påminn dig själv att du redan gett den dess tid."
+    ],
+    "youThoughtAbout": "Du tänkte på:",
+    "focusingOn": "Fokuserar på:"
+  },
+  "worryTree": {
+    "title": "Orosträdet",
+    "description": "Ett beslutsträd som hjälper dig bearbeta oro effektivt.",
+    "worryPlaceholder": "Jag är orolig för...",
+    "actionableMessage": "Du har gjort en plan. Ta nu det första lilla steget.",
+    "releaseMessage": "Du har valt att släppa det du inte kan kontrollera. Det kräver styrka.",
+    "isActionable": "Går detta att agera på?",
+    "yes": "Ja",
+    "no": "Nej",
+    "whatCanYouDo": "Vad kan du göra åt det?",
+    "startOver": "Börja om",
+    "identifyHeading": "Vad är på ditt sinne?",
+    "identifySubheading": "Skriv ner oron som tar upp mentalt utrymme",
+    "continueBtn": "Fortsätt",
+    "actionableHeading": "Kan du göra något åt det?",
+    "actionableSubheading": "Finns det någon åtgärd inom din kontroll?",
+    "yesICanAct": "Ja, jag kan agera",
+    "planConcreteSteps": "Planera konkreta steg",
+    "noICant": "Nej, jag kan inte",
+    "practiceLettingGo": "Öva på att släppa",
+    "back": "Tillbaka",
+    "actionPlanHeading": "Vad kan du göra?",
+    "actionPlanSubheading": "Skriv specifika åtgärder du kan vidta, och när",
+    "actionPlanPlaceholder": "1. Jag kommer att...\n2. Senast:\n3. Första lilla steg:",
+    "complete": "Slutför",
+    "letGoHeading": "Välj en strategi för att släppa",
+    "letGoSubheading": "Eftersom du inte kan kontrollera detta, hur kommer du att släppa det?",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Acceptera osäkerhet",
+        "description": "Erkänn att vissa saker är bortom din kontroll"
+      },
+      "distract": {
+        "label": "Hälsosam distraktion",
+        "description": "Rikta om uppmärksamheten till något engagerande"
+      },
+      "ground": {
+        "label": "Återgå till nuet",
+        "description": "Använd jordning för att komma tillbaka till nu"
+      },
+      "schedule": {
+        "label": "Schemalägg orostid",
+        "description": "Sätt en specifik tid att återkomma till denna oro"
+      }
+    },
+    "wellDone": "Bra jobbat!",
+    "workThroughAnother": "Arbeta igenom en annan oro",
+    "toastSavedTitle": "Session sparad",
+    "toastSavedDescription": "Din orosträdsreflektion har sparats.",
+    "howToSummary": "Sortera en oro i något du kan agera på eller något du behöver släppa, med den klassiska orosträdsmetoden.",
+    "howToSteps": [
+      "Namnge oron du fastnat i.",
+      "Fråga dig själv: finns det något jag faktiskt kan göra åt detta?",
+      "Om ja, gör en liten handlingsplan. Om nej, öva på att släppa den.",
+      "Lägg märke till hur det känns att ha sorterat den, oavsett utfall."
+    ],
+    "scheduleThisWorry": "Schemalägg denna oro"
+  },
+  "rejectionReframe": {
+    "title": "Omformulering av avvisning",
+    "description": "Skilj på vad som hände och berättelsen du berättar för dig själv, och testa sedan den berättelsen.",
+    "whatHappenedHeading": "Vad hände?",
+    "whatHappenedSubheading": "Bara fakta, utan betydelsen du ger det ännu.",
+    "whatHappenedPlaceholder": "t.ex. De svarade inte på mitt meddelande / Jag fick inte jobbet / De sa nej när jag frågade",
+    "howToSummary": "Avvisning kommer ofta med en berättelse som går längre än fakta. \"ingen vill ha mig\", \"jag kommer alltid vara ensam\". Detta skiljer vad som hände från den berättelsen, och testar den sedan.",
+    "howToSteps": [
+      "Beskriv vad som faktiskt hände, utan att tolka det än.",
+      "Lägg märke till berättelsen ditt sinne berättar för dig om vad detta betyder.",
+      "Testa den berättelsen: vad skulle du säga till en vän i denna situation? Finns det en gång den inte visade sig vara sann?"
+    ],
+    "continueBtn": "Fortsätt",
+    "back": "Tillbaka",
+    "theStoryHeading": "Vilken berättelse berättar du för dig själv?",
+    "theStorySubheading": "Vad betyder detta, i ditt sinne, om dig eller din framtid?",
+    "theStoryPlaceholder": "t.ex. Detta betyder att jag inte är tillräckligt bra / Ingen kommer någonsin vilja ha mig / Jag gör alltid fel på detta",
+    "whatsTrueHeading": "Vad är faktiskt sant?",
+    "whatsTrueSubheading": "Vad skulle du säga till en vän i exakt denna situation? Finns det en gång denna berättelse inte höll?",
+    "whatsTruePlaceholder": "t.ex. En avvisning förutsäger inte varje framtida en. Detta gör ont, och det gör inte berättelsen sann.",
+    "complete": "Klar",
+    "wellDone": "Det krävde mod.",
+    "completeMessage": "Avvisning gör ont eftersom det betyder något för dig, inte eftersom berättelsen är sann. Var lika vänlig mot dig själv just nu som du skulle vara mot någon du älskar.",
+    "workThroughAnother": "Arbeta igenom en annan",
+    "toastSavedTitle": "Omformulering sparad"
+  },
+  "sleepWindDown": {
+    "title": "Nedvarvning för sömn",
+    "description": "En kort kvällschecklista baserad på vanorna bakom det mest effektiva icke-medicinska tillvägagångssättet mot dålig sömn.",
+    "howToSummary": "Dessa steg löser inte en dålig natt på egen hand, men att göra dem konsekvent, de flesta nätter, är det som faktiskt hjälper din kropp lära sig när den ska varva ner.",
+    "howToSteps": [
+      "Arbeta igenom kvällens checklista innan du försöker sova.",
+      "Markera vad du faktiskt lyckades med. Delvis räknas.",
+      "Spara den, och kom tillbaka imorgon kväll. Konsekvens spelar mer roll än någon enskild natt."
+    ],
+    "lastNightLabel": "Förra natten",
+    "stepsFollowed": "steg följda",
+    "stillAwakeTip": "Fortfarande vaken efter vad som känns som 20 minuter? Gå upp, gör något lugnt i dämpat ljus, och kom tillbaka när du känner dig sömnig. Att ligga och försöka tvinga fram sömn tenderar att få motsatt effekt.",
+    "doneRatio": "{{done}}/{{total}} ikväll",
+    "saveBtn": "Spara ikväll",
+    "toastSavedTitle": "Sparad",
+    "items": {
+      "wakeTime": {
+        "label": "Samma väckningstid imorgon",
+        "detail": "Även efter en jobbig natt. Detta är en av de starkaste hävstängerna på din kroppsklocka."
+      },
+      "screensAway": {
+        "label": "Skärmar undan de senaste 30 minuterna",
+        "detail": "Lägre ljus och färre skärmar hjälper din kropp skifta mot sömn."
+      },
+      "dimLights": {
+        "label": "Dämpat ljus den senaste timmen",
+        "detail": "Starkt ljus på kvällen skjuter din kroppsklocka senare."
+      },
+      "worriesWritten": {
+        "label": "Morgondagens bekymmer skrivna ner",
+        "detail": "Att få dem ut ur huvudet tidigare på kvällen lugnar sinnet på natten."
+      },
+      "onlyWhenSleepy": {
+        "label": "Lägger dig bara i sängen när du är sömnig",
+        "detail": "Inte bara trött. Detta håller sängen kopplad till sömn, inte frustration."
+      }
+    }
+  },
+  "anxietyCycle": {
+    "title": "Ångestcykeln",
+    "description": "Ångest föder sig själv genom en loop. Att förstå denna cykel är det första steget mot att bryta den.",
+    "steps": {
+      "trigger": {
+        "label": "Utlösare",
+        "description": "Något händer. en händelse, tanke eller minne"
+      },
+      "anxiousThought": {
+        "label": "Ängslig tanke",
+        "description": "\"Vad om något dåligt händer?\". katastroftolkning"
+      },
+      "physicalResponse": {
+        "label": "Fysisk reaktion",
+        "description": "Hjärtklappning, svettning, tryck i bröstet, ytlig andning"
+      },
+      "avoidance": {
+        "label": "Undvikande",
+        "description": "Fly situationen för att känna tillfällig lättnad"
+      },
+      "reinforcement": {
+        "label": "Förstärkning",
+        "description": "Hjärnan lär sig: \"Undvikande = säkerhet\". ångesten blir starkare"
+      }
+    },
+    "breakCycle": "Bryt cykeln",
+    "tryTool": "Prova ett verktyg",
+    "cycleRepeatsNote": "↻ Cykeln upprepas och intensifieras över tid",
+    "keyTakeawayLabel": "Viktig slutsats",
+    "keyTakeawayText": "Undvikande ger kortsiktig lättnad men långsiktig skada. Att bryta cykeln innebär att gradvis möta rädslor istället för att undvika dem. detta är grunden för exponeringsterapi.",
+    "tryThoughtChallengerBtn": "Prova Tankeutmanaren →",
+    "howToSummary": "Ångest föder sig själv genom en loop. Tryck på varje steg för att se vad som händer och varför den fortsätter.",
+    "howToSteps": [
+      "Tryck på varje steg i cykeln för att läsa vad som händer vid den punkten.",
+      "Lägg märke till var i loopen du oftast fastnar.",
+      "Använd det relaterade verktyget nedan för att öva på att avbryta cykeln."
+    ]
+  },
+  "cognitiveDistortions": {
+    "title": "Guide till kognitiva distorsioner",
+    "description": "Lär dig känna igen vanliga tankefällor.",
+    "distortions": [
+      {
+        "name": "Allt-eller-inget-tänkande",
+        "example": "\"Om jag inte är perfekt är jag ett totalt misslyckande.\"",
+        "fix": "Leta efter mellanvägen. de flesta saker finns på ett spektrum."
+      },
+      {
+        "name": "Katastroftänkande",
+        "example": "\"Jag gjorde ett misstag på jobbet. Jag kommer definitivt bli av med jobbet.\"",
+        "fix": "Fråga: \"Vad är det mest troliga utfallet?\" inte det värsta."
+      },
+      {
+        "name": "Tankeläsning",
+        "example": "\"De tycker jag är tråkig och konstig.\"",
+        "fix": "Du kan inte läsa tankar. Kontrollera bevisen."
+      },
+      {
+        "name": "Spådom",
+        "example": "\"Detta kommer definitivt gå fel.\"",
+        "fix": "Förutsägelser är inte fakta. Vad har hänt i liknande situationer förut?"
+      },
+      {
+        "name": "Emotionellt resonerande",
+        "example": "\"Jag känner mig ängslig, så något måste vara farligt.\"",
+        "fix": "Känslor är inte fakta. Ångest kan utlösas utan verklig fara."
+      },
+      {
+        "name": "Bör-påståenden",
+        "example": "\"Jag borde vara över detta nu.\"",
+        "fix": "Ersätt \"borde\" med \"jag skulle vilja\". det är mildare och mer realistiskt."
+      },
+      {
+        "name": "Etikettering",
+        "example": "\"Jag är en sådan idiot.\"",
+        "fix": "Beskriv beteendet, inte personen: \"Jag gjorde ett misstag.\""
+      },
+      {
+        "name": "Nedvärdera det positiva",
+        "example": "\"Den komplimangen räknas inte. de var bara trevliga.\"",
+        "fix": "Skulle du avfärda en väns prestation på samma sätt?"
+      },
+      {
+        "name": "Personifiering",
+        "example": "\"Min vän avbokade. det måste vara på grund av mig.\"",
+        "fix": "Överväg alla möjliga förklaringar, inte bara självskuld."
+      }
+    ],
+    "howToSummary": "Tankefällor gör situationer kännas värre än de egentligen är. Tryck på varje för att se ett exempel och ett sätt att motverka det.",
+    "howToSteps": [
+      "Tryck på en distorsion för att se ett verkligt exempel på hur det låter i ditt huvud.",
+      "Läs den föreslagna omformuleringen bredvid den.",
+      "Lägg märke till vilka som dyker upp mest för dig. Det är där du ska fokusera först."
+    ],
+    "keyTakeaway": "Viktig slutsats"
+  },
+  "boundaryBuilder": {
+    "title": "Gränsbyggaren",
+    "description": "Definiera och öva på hälsosamma gränser i relationer.",
+    "examples": [
+      {
+        "area": "Arbete",
+        "boundary": "Inga arbetsmejl efter 19:00",
+        "response": "Jag hör av mig i morgon bitti."
+      },
+      {
+        "area": "Familj",
+        "boundary": "Behöver varsel för besök",
+        "response": "Jag skulle älska att ses! Kan vi schemalägga för nästa vecka?"
+      },
+      {
+        "area": "Egenvård",
+        "boundary": "Skyddad morgonrutin",
+        "response": "Jag har ett åtagande till klockan 9. Kan vi träffas efter det?"
+      }
+    ],
+    "boundaryPlaceholder": "Vilken gräns sätter du?",
+    "responsePlaceholder": "Vad säger du när denna gräns testas?",
+    "boundaryAdded": "Gräns tillagd!",
+    "boundaryAddedDesc": "Du bygger hälsosammare gränser.",
+    "enforced": "Bra jobbat!",
+    "enforcedDesc": "Gräns upprätthållen.",
+    "area": "Område",
+    "addBoundary": "Lägg till gräns",
+    "subtitle": "Definiera dina gränser och förbered manus för att kommunicera dem.",
+    "myBoundaryLabel": "Min gräns",
+    "responseScriptLabel": "Svarsmanus",
+    "saveBoundaryBtn": "Spara gräns",
+    "examplesLabel": "Exempel:",
+    "defineNewBoundaryBtn": "Definiera en ny gräns",
+    "yourBoundariesHeading": "Dina gränser",
+    "usedCount": "Använd {{count}}x",
+    "usedBtn": "Använd",
+    "emptyTitle": "Inga gränser definierade än.",
+    "emptySubtitle": "Börja med att identifiera en gräns du vill sätta.",
+    "areas": {
+      "work": "Arbete",
+      "family": "Familj",
+      "friends": "Vänner",
+      "partner": "Partner",
+      "selfCare": "Egenvård",
+      "time": "Tid",
+      "money": "Pengar",
+      "emotional": "Emotionellt",
+      "physical": "Fysiskt",
+      "digital": "Digitalt"
+    },
+    "howToSummary": "En gräns fungerar bara om du har orden redo innan du behöver dem. Skriv gränsen och ett svarsmanus nu, medan du är lugn.",
+    "howToSteps": [
+      "Välj det livsområde där du behöver en gräns.",
+      "Skriv själva gränsen i enkla, tydliga termer.",
+      "Formulera ett kort svarsmanus du kan säga högt i stunden.",
+      "Markera den \"använd\" varje gång du säger den. Det bygger förtroende att det blir lättare."
+    ]
+  },
+  "communicationTemplates": {
+    "title": "Kommunikationsmallar",
+    "description": "Färdiga manus för svåra samtal.",
+    "customizePlaceholder": "Anpassa ditt manus...",
+    "copied": "Kopierad till urklipp!",
+    "customize": "Anpassa",
+    "toastCopiedTitle": "Kopierad!",
+    "toastCopiedDescription": "Manus kopierat till urklipp.",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Att sätta en gräns",
+        "script": "Jag bryr mig om vår relation, och jag måste vara ärlig med dig. När [situation], känner jag [känsla]. Framöver behöver jag [specifik gräns]. Jag hoppas du förstår att detta handlar om att ta hand om mig själv, inte att avvisa dig.",
+        "placeholders": [
+          "situation",
+          "känsla",
+          "specifik gräns"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Att säga nej på ett vänligt sätt",
+        "script": "Tack för att du tänkte på mig. Jag kan inte [begäran] just nu. Jag uppskattar att du förstår.",
+        "placeholders": [
+          "begäran"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Att be om hjälp",
+        "script": "Jag kämpar med [situation] och skulle verkligen behöva stöd. Skulle du kunna hjälpa mig med [specifik begäran]? Det skulle betyda mycket för mig.",
+        "placeholders": [
+          "situation",
+          "specifik begäran"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Att uttrycka besvikelse",
+        "script": "Jag vill dela något som varit på mitt sinne. När [händelse inträffade], kände jag mig besviken eftersom jag hoppades på [förväntning]. Jag anklagar inte dig. Jag ville bara att du skulle veta hur det påverkade mig.",
+        "placeholders": [
+          "händelse inträffade",
+          "förväntning"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Att ge konstruktiv feedback",
+        "script": "Jag har lagt märke till [specifikt beteende] och ville dela mitt perspektiv. Jag tror [observation/påverkan]. Vad tycker du om detta? Jag är öppen för att höra din sida.",
+        "placeholders": [
+          "specifikt beteende",
+          "observation/påverkan"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "Att be om ursäkt på allvar",
+        "script": "Jag vill be om ursäkt för [specifik handling]. Jag kan se hur det påverkade dig, och jag tar ansvar för min del. Jag förbinder mig till [specifik förändring]. Kan vi prata om hur vi går vidare?",
+        "placeholders": [
+          "specifik handling",
+          "specifik förändring"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Att inleda ett svårt samtal",
+        "script": "Det är något jag har tänkt ta upp. Jag har känt mig [känsla] eftersom jag behöver mer [behov]. Skulle du vara öppen för [specifik begäran]?",
+        "placeholders": [
+          "känsla",
+          "behov",
+          "specifik begäran"
+        ]
+      }
+    ],
+    "howToSummary": "Förskrivna manus för svåra samtal. Välj ett, fyll i tomrummen för din situation, och använd det som det är eller som en utgångspunkt.",
+    "howToSteps": [
+      "Bläddra efter kategori eller titta igenom alla mallar för det samtal du behöver.",
+      "Tryck på en mall för att öppna den och fylla i de parentesmärkta delarna med dina egna detaljer.",
+      "Redigera formuleringen fritt tills det låter som något du faktiskt skulle säga.",
+      "Kopiera den för att använda direkt, eller spara den som favorit för nästa gång."
+    ],
+    "fillInParts": "Fyll i dessa delar:",
+    "categories": {
+      "boundaries": "Gränser",
+      "help": "Be om hjälp",
+      "feelings": "Uttrycka känslor",
+      "feedback": "Ge feedback",
+      "repair": "Reparera och ursäkta",
+      "needs": "Uttrycka behov"
+    },
+    "allCategoriesFilter": "Alla",
+    "yourFavorites": "Dina favoriter ({{count}})",
+    "saveButtonLabel": "Spara",
+    "savedButtonLabel": "Sparad",
+    "copiedButtonLabel": "Kopierad!",
+    "copyToClipboardButtonLabel": "Kopiera till urklipp"
+  },
+  "crisisCopingPlan": {
+    "title": "Krishanteringsplan",
+    "description": "Skapa en personlig säkerhetsplan för svåra stunder.",
+    "introText": "En strukturerad säkerhetsplan baserad på Stanley-Brown-modellen. Slutför denna tillsammans med din terapeut eller på egen hand.",
+    "warningSigns": "Varningstecken",
+    "copingStrategies": "Hanteringsstrategier",
+    "trustedContacts": "Pålitliga kontakter",
+    "professionals": "Yrkesutövare",
+    "safeEnvironment": "Trygg miljö",
+    "reasonsToLive": "Anledningar att leva",
+    "namePlaceholder": "Namn",
+    "phonePlaceholder": "Telefon",
+    "serviceNamePlaceholder": "Namn/tjänst",
+    "safeEnvironmentPlaceholder": "Steg du kan ta för att göra din miljö säkrare...",
+    "reasonsPlaceholder": "Vad som betyder mest för dig. människor, mål, värderingar...",
+    "saved": "Plan sparad!",
+    "savedDesc": "Din krishanteringsplan har uppdaterats.",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Varningstecken",
+        "subtitle": "Vilka tankar, känslor eller situationer berättar för dig att en kris kan vara på väg?",
+        "placeholder": "t.ex. Svårt att sova, dra sig undan från vänner..."
+      },
+      "internalCoping": {
+        "title": "2. Interna hanteringsstrategier",
+        "subtitle": "Saker du kan göra på egen hand för att få tankarna bort från problem",
+        "placeholder": "t.ex. Gå en promenad, lyssna på musik, ta en dusch..."
+      },
+      "distractionPeople": {
+        "title": "3. Personer som kan distrahera",
+        "subtitle": "Personer och sociala miljöer som ger distraktion",
+        "placeholder": "t.ex. Ring min syster, besök ett kafé..."
+      },
+      "distractionPlaces": {
+        "title": "4. Trygga platser",
+        "subtitle": "Platser du kan gå till för att känna dig säkrare",
+        "placeholder": "t.ex. Biblioteket, en väns hus..."
+      }
+    },
+    "supportContactsTitle": "5. Personer jag kan kontakta för hjälp",
+    "supportContactsSubtitle": "Personer du kan vända dig till när du behöver stöd",
+    "professionalsTitle": "6. Yrkesutövare och krislinjer",
+    "professionalsSubtitle": "Terapeuter, läkare, krislinjer (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Att göra miljön trygg",
+    "reasonsForLivingTitle": "8. Mina anledningar att leva",
+    "saveSafetyPlanBtn": "Spara säkerhetsplan",
+    "toastSavedTitle": "Säkerhetsplan sparad",
+    "howToSummary": "Bygg din säkerhetsplan nu, medan du är lugn, så att den är redo exakt när du behöver den som mest.",
+    "howToSteps": [
+      "Fyll i dina varningstecken och hanteringsstrategier ärligt. Denna plan är bara för dig.",
+      "Lägg till personer och platser som hjälper dig känna dig distraherad eller jordad.",
+      "Lista stödkontakter och yrkesutövare så att numren redan finns på ett ställe.",
+      "Spara den, och kom tillbaka för att uppdatera den när din situation ändras."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "Inre kritiker-översättaren",
+    "description": "Omvandla hårt självprat till medkännande språk.",
+    "criticPlaceholder": "Skriv det hårda du säger till dig själv...",
+    "compassionatePlaceholder": "Skriv om med vänlighet och förståelse...",
+    "guidingPrompts": [
+      "Vad skulle du säga till en vän i denna situation?",
+      "Vilken rädsla eller behov finns bakom denna kritik?",
+      "Kan du lägga till sammanhang eller erkänna svårigheten?"
+    ],
+    "examples": [
+      {
+        "critic": "Du är så lat.",
+        "compassionate": "Du känner dig trött och kämpar med motivationen. Det är okej. alla har dagar med låg energi."
+      },
+      {
+        "critic": "Du är ett misslyckande.",
+        "compassionate": "Du möter utmaningar just nu. Att kämpa definierar inte ditt värde."
+      },
+      {
+        "critic": "Ingen gillar dig.",
+        "compassionate": "Du känner dig ensam och frånkopplad. Att höra av sig kräver mod."
+      }
+    ],
+    "saved": "Översättning sparad!",
+    "journal": "Dagbok",
+    "innerCriticSays": "Inre kritikern säger:",
+    "compassionateTranslationLabel": "Medkännande översättning:",
+    "tryThis": "Prova detta:",
+    "nextTip": "Nästa tips",
+    "saveToLibrary": "Spara till biblioteket",
+    "needInspiration": "Behöver du inspiration? Prova ett exempel:",
+    "yourKinderVocabulary": "Ditt vänligare ordval",
+    "backToTranslator": "Tillbaka till översättaren",
+    "noTranslationsSaved": "Inga översättningar sparade än",
+    "startTranslating": "Börja översätta",
+    "toastSavedTitle": "Översättning sparad",
+    "toastSavedDescription": "Tillagd i ditt bibliotek med vänligare ordval.",
+    "toastDeletedTitle": "Raderad",
+    "toastDeletedDescription": "Översättning borttagen.",
+    "howToSummary": "När din inre kritiker blir högljudd hjälper detta verktyg dig fånga den hårda tanken och skriva om den med en vänligare, mer ärlig röst.",
+    "howToSteps": [
+      "Skriv ner exakt vad din inre kritiker säger.",
+      "Använd en vägledande fråga om du fastnar på hur du ska svara.",
+      "Skriv en medkännande, mer balanserad översättning av den tanken.",
+      "Spara den i ditt bibliotek så att du kan återkomma till den senare."
+    ]
+  },
+  "sessionPrep": {
+    "title": "Sessionsförberedelse",
+    "description": "Förbered dig för din terapisession med guidade frågor.",
+    "weekHighlights": "Veckans höjdpunkter",
+    "weekHighlightsPlaceholder": "Viktiga händelser, situationer eller stunder som stack ut…",
+    "emotionalTone": "Emotionell ton",
+    "emotionalTonePlaceholder": "Veckans emotionella ton. t.ex. ängslig, mer hoppfull, utsliten…",
+    "topicToExplore": "Ämne att utforska",
+    "topicToExplorePlaceholder": "Ämnet, temat eller känslan du mest vill utforska…",
+    "questionsForTherapist": "Frågor till terapeuten",
+    "questionsPlaceholder": "Något du undrat över eller vill fråga…",
+    "save": "Spara",
+    "saved": "Sessionsförberedelse sparad!",
+    "digestHeading": "Sammanfattning inför sessionen",
+    "digestSubheading": "Förbered dig för din terapisession. din terapeut kan se dessa anteckningar",
+    "lastSaved": "Senast sparad {{time}}",
+    "weekEventsLabel": "Vad hände denna vecka?",
+    "howFeltLabel": "Hur kände du dig överlag?",
+    "bringToSessionLabel": "Vad vill du ta med till din session?",
+    "questionsForTherapistLabel": "Frågor till din terapeut",
+    "savingBtn": "Sparar…",
+    "saveNotesBtn": "Spara förberedelseanteckningar",
+    "hidePreviousNotes": "Dölj tidigare anteckningar ({{count}} sparade)",
+    "showPreviousNotes": "Visa tidigare anteckningar ({{count}} sparade)",
+    "nothingSavedYet": "Inget sparat än.",
+    "fillInPrompt": "Fyll i vad som är på ditt sinne innan din nästa session.",
+    "toastSavedTitle": "Sessionsförberedelse sparad",
+    "toastSavedDescription": "Dina anteckningar är redo för din nästa session.",
+    "toastSaveFailedTitle": "Det gick inte att spara dina anteckningar",
+    "howToSummary": "Skriv ner vad som hände denna vecka och vad du vill ta upp, så att du går in i din nästa session redo istället för att försöka minnas allt på plats.",
+    "howToSteps": [
+      "Notera veckans händelser och hur de kändes medan de fortfarande är färska.",
+      "Skriv ner den enda sak du mest vill ta upp.",
+      "Lägg till eventuella frågor du vill ställa till din terapeut.",
+      "Spara den, och ta fram den precis innan din session börjar."
+    ]
+  },
+  "triggerTracker": {
+    "title": "Utlösarspårare",
+    "description": "Identifiera mönster i vad som utlöser starka känslor.",
+    "emotionPlaceholder": "Eller skriv din egen känsla...",
+    "addTrigger": "Lägg till utlösare",
+    "situation": "Situation",
+    "emotion": "Känsla",
+    "intensity": "Intensitet",
+    "copingUsed": "Hantering använd",
+    "emptyState": "Inga utlösare spårade än",
+    "subtitle": "Logga situationer som utlöser svåra känslor. hjälper identifiera mönster över tid",
+    "logTriggerBtn": "Logga en utlösare",
+    "situationLabel": "Vad hände? (situationen)",
+    "situationPlaceholder": "t.ex. Min chef gav kritisk feedback framför teamet",
+    "feelingLabel": "Hur kände du dig?",
+    "emotionOptions": [
+      "Ängslig",
+      "Arg",
+      "Ledsen",
+      "Överväldigad",
+      "Frustrerad",
+      "Rädd",
+      "Ensam",
+      "Skamfull",
+      "Lättretad",
+      "Avstängd"
+    ],
+    "intensityLow": "Låg",
+    "intensityModerate": "Måttlig",
+    "intensityVeryHigh": "Mycket hög",
+    "responseLabel": "Hur reagerade du? (valfritt)",
+    "responsePlaceholder": "t.ex. Jag blev tyst och undvek ögonkontakt, och oroade mig sedan hela kvällen",
+    "savingBtn": "Sparar…",
+    "saveEntryBtn": "Spara inlägg",
+    "recentTriggersHeading": "Senaste utlösare",
+    "entryIntensity": "{{emotion}} · Intensitet {{intensity}}/10",
+    "emptyTitle": "Inga utlösare loggade än.",
+    "emptySubtitle": "Att spåra mönster hjälper dig och din terapeut.",
+    "howToSummary": "Spåra vad som utlöser starka känslor, hur intensiva de var, och hur du reagerade. Mönster blir synliga när du jämför några inlägg.",
+    "howToSteps": [
+      "Logga situationen så snart du kan efteråt, medan detaljerna är färska.",
+      "Välj känslan den väckte och gradera hur intensiv den var.",
+      "Notera hur du faktiskt reagerade. Inte hur du önskar att du hade gjort.",
+      "Granska tidigare inlägg ibland för att upptäcka återkommande utlösare eller hjälpsamma reaktioner."
+    ]
+  },
+  "weeklyReflection": {
+    "title": "Veckoreflektion",
+    "description": "Reflektera över din vecka för att bygga självinsikt.",
+    "winsLabel": "Vinster och framsteg",
+    "winsPlaceholder": "Även små vinster räknas. en bra konversation, att hålla fast vid en vana, att känna sig stolt…",
+    "challengesLabel": "Utmaningar",
+    "challengesPlaceholder": "Situationer, känslor eller mönster som var svåra…",
+    "learningLabel": "Viktig lärdom",
+    "learningPlaceholder": "Inte självkritik. bara en ärlig lärdom…",
+    "save": "Spara",
+    "saved": "Reflektion sparad!",
+    "subheading": "Tre frågor för att avsluta veckan med avsikt",
+    "lastReflection": "Senaste reflektion {{time}}",
+    "wentWellLabel": "✅ Vad gick bra denna vecka?",
+    "challengedLabel": "🌊 Vad utmanade dig?",
+    "doOverLabel": "🔄 En sak du skulle göra annorlunda",
+    "savingBtn": "Sparar…",
+    "saveReflectionBtn": "Spara reflektion",
+    "noReflectionsYet": "Inga reflektioner än.",
+    "habitHint": "En 5-minuters veckovis vana som snabbt ger utdelning.",
+    "toastSavedTitle": "Reflektion sparad",
+    "toastSavedDescription": "Bra jobbat att reflektera över din vecka.",
+    "howToSummary": "En kort veckovis incheckning med dig själv (vad gick bra, vad var svårt, och vad du skulle göra annorlunda) bygger självinsikt över tid.",
+    "howToSteps": [
+      "Skriv en eller två saker som gick bra denna vecka.",
+      "Notera vad som kändes utmanande eller svårt.",
+      "Tänk på en sak du skulle göra annorlunda nästa gång.",
+      "Spara den och kom tillbaka nästa vecka för att bygga vanan."
+    ]
+  },
+  "socialConfidence": {
+    "title": "Spårning av socialt självförtroende",
+    "description": "Spåra och bygg självförtroende i sociala situationer.",
+    "challengePlaceholder": "Beskriv din sociala utmaning…",
+    "reflectionPlaceholder": "Vad hände? Vad lade du märke till?",
+    "addChallenge": "Lägg till utmaning",
+    "completed": "Slutförd",
+    "skipped": "Hoppad över",
+    "pending": "Väntande",
+    "emptyState": "Inga utmaningar spårade än",
+    "toastAddedTitle": "Utmaning tillagd",
+    "toastAddFailedTitle": "Det gick inte att spara utmaningen",
+    "toastRemovedTitle": "Utmaning borttagen",
+    "howToSummary": "Sätt små sociala utmaningar, spåra dina försök, och bygg självförtroende steg för steg. Målet är övning, inte perfektion.",
+    "howToSteps": [
+      "Lägg till en liten social utmaning. Välj ett exempel eller skriv din egen.",
+      "Gradera hur svårt det känns innan du försöker.",
+      "Efter att ha försökt, logga om du gjorde det, gjorde det delvis, eller undvek det, och varför.",
+      "Börja med lättare utmaningar och arbeta dig upp till svårare när ditt självförtroende byggs."
+    ],
+    "exampleChallenges": [
+      "Få ögonkontakt och le mot en främling",
+      "Ställ en fråga i en grupp",
+      "Starta en konversation med en kollega jag sällan pratar med",
+      "Acceptera en inbjudan istället för att avböja",
+      "Dela min åsikt i en diskussion"
+    ],
+    "difficultyLabel": "Svårighetsgrad: {{value}}/10",
+    "difficultyLow": "😌 Låg",
+    "difficultyMedium": "😐 Medel",
+    "difficultyHigh": "😰 Hög",
+    "saving": "Sparar…",
+    "cancel": "Avbryt",
+    "orPickExample": "Eller välj ett exempel:",
+    "loadingChallenges": "Läser in dina utmaningar…",
+    "difficultyShort": "Svårighetsgrad {{value}}/10",
+    "howDidItGo": "Hur gick det?",
+    "reflectionLabel": "Reflektion (valfritt)",
+    "removeChallenge": "Ta bort utmaning",
+    "outcomeDone": "Gjorde det",
+    "outcomePartial": "Delvis",
+    "outcomeAvoided": "Undvek",
+    "doneRatio": "{{done}}/{{total}} klara"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Loggad",
+    "toastLogFailedTitle": "Det gick inte att logga detta. Din återställning räknas fortfarande, men vi kunde inte spara den",
+    "howToSummary": "Kallt saktar ner din hjärtfrekvens inom sekunder genom att utlösa kroppens dykreflex. Arbeta igenom alla tre steg i ordning, eller hoppa framåt med \"Nästa steg\" när du är redo att gå vidare.",
+    "howToSteps": [
+      "Skvätt eller håll något kallt mot ditt ansikte eller handled under steget hela tid.",
+      "Använd \"Nästa steg\" för att gå vidare tidigt, eller låt timern räkna ner. Båda sätten för dig vidare.",
+      "Efter det sista steget, lägg märke till din andning innan du trycker \"Jag är klar\"."
+    ]
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Det gick inte att spara detta. Det räknas fortfarande, men vi kunde inte registrera det",
+    "oneWordPlaceholder": "Ett ord",
+    "howToSummary": "Att sätta ett enda ord på en känsla lugnar den del av hjärnan som driver den. Välj ett ord, sitt med det en kort stund, och säg sedan hur det känns.",
+    "howToSteps": [
+      "Tryck på ett av de föreslagna orden, eller skriv ditt eget.",
+      "Säg meningen till dig själv och låt ordet vara där utan att försöka fixa det.",
+      "Vänta ut den korta pausen, eller tryck på \"Hoppa över pausen\" om du är redo tidigare.",
+      "Tryck på \"Jag är klar\" för att avsluta, eller \"Namnge något annat\" för att prova ett annat ord."
+    ]
+  },
+  "changeReadiness": {
+    "title": "Arbetsblad för förändringsberedskap",
+    "description": "Bedöm var du befinner dig i förändringsprocessen.",
+    "toastSavedTitle": "Arbetsblad sparat",
+    "toastSaveFailedTitle": "Det gick inte att spara",
+    "stages": {
+      "precontemplation": {
+        "name": "Föröverväganden",
+        "description": "Inte ännu tänker på att förändras. eller känner att förändring inte är möjlig."
+      },
+      "contemplation": {
+        "name": "Övervägande",
+        "description": "Medveten om att förändring kan behövas. men ambivalent eller inte ännu engagerad."
+      },
+      "preparation": {
+        "name": "Förberedelse",
+        "description": "Gör sig redo. bygger motivation och planerar första steg."
+      },
+      "action": {
+        "name": "Handling",
+        "description": "Gör aktivt förändringar. ansträngningen är hög, stöd är avgörande."
+      },
+      "maintenance": {
+        "name": "Vidmakthållande",
+        "description": "Upprätthåller framsteg. hanterar bakslag och förstärker nya mönster."
+      }
+    },
+    "save": "Spara",
+    "saved": "Arbetsblad sparat!",
+    "history": "Historik",
+    "howToSummary": "Baserat på modellen för förändringsstadier hjälper detta arbetsblad dig att räkna ut exakt var du är med en övergång, så att du kan ta nästa realistiska steg istället för att pressa mot ett som är för långt framåt.",
+    "howToSteps": [
+      "Beskriv den specifika förändring eller övergång du navigerar.",
+      "Välj det stadium som ärligt matchar var du är just nu. Inte där du önskar att du var.",
+      "Besvara reflektionsfrågorna för det stadiet.",
+      "Spara den och återbesök senare för att se hur ditt stadium har förändrats över tid."
+    ]
+  },
+  "common": {
+    "cancel": "Avbryt",
+    "save": "Spara",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "delete": "Radera",
+    "howItWorks": "Så fungerar det"
+  },
+  "burnoutDiagnostic": {
+    "title": "Utbrändhetsdiagnos",
+    "description": "En 2–3 minuters bedömning för att förstå din nuvarande utbrändhetsrisk.",
+    "introListLabel": "Denna bedömning utvärderar tre utbrändhetsdimensioner:",
+    "dimensions": {
+      "overload": {
+        "label": "Överbelastning",
+        "desc": "För mycket krav, för lite kapacitet"
+      },
+      "underRecovery": {
+        "label": "Underåterhämtning",
+        "desc": "Otillräcklig vila och återhämtning"
+      },
+      "meaningErosion": {
+        "label": "Meningsurholkning",
+        "desc": "Frånkoppling från syfte"
+      }
+    },
+    "historyMeaningShort": "Mening",
+    "startAssessment": "Starta bedömning",
+    "historyTitle": "Bedömningshistorik",
+    "noPreviousAssessments": "Inga tidigare bedömningar.",
+    "resultsTitle": "Dina resultat",
+    "overallRisk": "Övergripande utbrändhetsrisk",
+    "recommendedNextSteps": "Rekommenderade nästa steg",
+    "takeAgain": "Gör om",
+    "questionProgress": "Fråga {{current}} av {{total}}",
+    "saving": "Sparar...",
+    "seeResults": "Se resultat",
+    "saveFailed": "Det gick inte att spara bedömningen",
+    "questions": {
+      "q1": {
+        "text": "Jag känner att jag har för många ansvarsområden just nu."
+      },
+      "q2": {
+        "text": "Jag har svårt att slutföra uppgifter som tidigare kändes hanterbara."
+      },
+      "q3": {
+        "text": "Jag känner mig överväldigad av min att-göra-lista."
+      },
+      "q4": {
+        "text": "Jag har inte tillräckligt med tid för vila eller hobbyer."
+      },
+      "q5": {
+        "text": "Även efter att ha sovit känner jag mig fortfarande trött."
+      },
+      "q6": {
+        "text": "Jag kan inte minnas när jag senast kände mig verkligen avslappnad."
+      },
+      "q7": {
+        "text": "Mitt arbete känns meningslöst eller poänglöst."
+      },
+      "q8": {
+        "text": "Jag känner mig frånkopplad från varför jag började göra det jag gör."
+      },
+      "q9": {
+        "text": "Jag går igenom rörelserna utan att känna mig engagerad."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Inte alls",
+      "rarely": "Sällan",
+      "sometimes": "Ibland",
+      "often": "Ofta",
+      "always": "Alltid"
+    },
+    "riskLevels": {
+      "low": "Låg risk",
+      "moderate": "Måttlig risk",
+      "high": "Hög risk",
+      "critical": "Kritisk",
+      "lowDesc": "Dina svar tyder på att saker är mestadels hanterbara just nu.",
+      "moderateDesc": "Viss verklig påfrestning visar sig. Värt några små förändringar innan det bygger vidare.",
+      "highDesc": "Detta är mycket att bära. Stegen nedan är värda att agera på, inte bara läsa.",
+      "criticalDesc": "Dina svar beskriver en nivå av påfrestning som är svår att hålla ut. Överväg också att prata med din terapeut eller en annan yrkesutövare om detta."
+    },
+    "recommendations": {
+      "overload": [
+        "Granska dina åtaganden och identifiera 1-2 saker att delegera eller släppa",
+        "Sätt hårda gränser för arbetstimmar denna vecka",
+        "Öva på att säga \"inte just nu\" till nya förfrågningar"
+      ],
+      "underRecovery": [
+        "Schemalägg 2 \"återhämtningsblock\" på minst 30 minuter denna vecka",
+        "Förbättra sömnhygien: samma läggtid, inga skärmar 1 timme innan",
+        "Lägg till en njutbar aktivitet som inte är produktiv"
+      ],
+      "meaningErosion": [
+        "Återanslut till din ursprungliga motivation. skriv dagbok om varför du började",
+        "Hitta ett litet sätt att lägga till kreativitet eller autonomi i din rutin",
+        "Schemalägg tid med personer som ger dig energi"
+      ],
+      "highScore": [
+        "Överväg att prata med en vårdprofessional för psykisk hälsa",
+        "Detta är en signal att göra betydande förändringar. tvinga dig inte igenom det ensam"
+      ]
+    },
+    "howToSummary": "Denna bedömning mäter utbrändhet över tre dimensioner så att du kan se vad som faktiskt driver den, inte bara att du känner dig utbränd.",
+    "howToSteps": [
+      "Svara ärligt baserat på hur du har känt dig på senare tid, inte hur du tycker att du borde känna.",
+      "Gå igenom alla nio frågor. Varje en bidrar till en av de tre dimensionerna nedan.",
+      "Granska dina resultat och de rekommenderade nästa stegen för din primära dimension.",
+      "Gör om den periodvis och kontrollera din historik för att se om saker förbättras."
+    ],
+    "recommendationsBasedOn": "Baserat huvudsakligen på din {{dimension}}-poäng. Det är där dessa hjälper mest.",
+    "recommendationsBalanced": "Dina tre områden är ganska balanserade, så dessa täcker lite av allt."
+  },
+  "tippSkillTool": {
+    "title": "TIPP-övningen. DBT-reglering",
+    "description": "TIPP riktar sig mot kroppens fysiologi för att snabbt minska överväldigande känslor. Välj en teknik.",
+    "techniques": {
+      "temperature": {
+        "label": "Temperatur",
+        "tagline": "Kyl ner ditt nervsystem snabbt",
+        "steps": [
+          "Fyll en skål med kallt vatten eller håll en ispåse.",
+          "Ta ett djupt andetag och håll det (om det känns bekvämt).",
+          "Doppa ditt ansikte i kallt vatten i 30 sekunder, ELLER håll ispåsen mot ditt ansikte/handleder.",
+          "Fokusera på den fysiska förnimmelsen. kyla överröstar emotionell intensitet.",
+          "Upprepa 2–3 gånger vid behov."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Intensiv träning",
+        "tagline": "Bränn av emotionell energi",
+        "steps": [
+          "Välj en intensiv rörelse: jumping jacks, springa på stället, armhävningar, eller springa i trappor snabbt.",
+          "Ta i så hårt du kan i 20 minuter. eller minst 5 minuter om 20 inte är möjligt.",
+          "Fokusera på din andning och kropp, inte känslan.",
+          "Efteråt: sakta ner gradvis, sträck ut dig, drick vatten.",
+          "Lägg märke till hur din emotionella intensitet har förändrats."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Taktfylld andning",
+        "tagline": "Aktivera ditt lugnande system",
+        "steps": [
+          "Sitt eller ligg i en bekväm position.",
+          "Andas in långsamt genom näsan i 4 räkningar.",
+          "Håll i 1 räkning.",
+          "Andas ut långsamt genom munnen i 6 räkningar.",
+          "Utandningen måste vara längre än inandningen. detta aktiverar ditt parasympatiska system.",
+          "Upprepa i minst 2 minuter."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Progressiv muskelavslappning",
+        "tagline": "Släpp lagrad spänning grupp för grupp",
+        "steps": [
+          "Börja vid fötterna. spänn dem så hårt som möjligt i 10 sekunder.",
+          "Släpp plötsligt och lägg märke till avslappningen. Andas.",
+          "Fortsätt till vaderna, sedan låren, sedan magen.",
+          "Fortsätt: händer → underarmar → axlar → ansikte.",
+          "Avsluta med att spänna hela kroppen samtidigt, släpp sedan helt.",
+          "Vila i avslappningen 1–2 minuter."
+        ]
+      }
+    },
+    "preRateTitle": "Innan du börjar: Gradera din stress",
+    "helpsMeasure": "Detta hjälper dig mäta om tekniken {{label}} fungerade för dig.",
+    "scaleNone": "0. Ingen",
+    "scaleUnbearable": "10. Outhärdlig",
+    "begin": "Börja {{label}}",
+    "pause": "Pausa",
+    "start": "Starta",
+    "nextStep": "Nästa steg",
+    "doneRate": "Klar. gradera hur du känner dig",
+    "postRateTitle": "Efter: Hur intensiv är din stress nu?",
+    "saveFinish": "Spara och avsluta",
+    "saving": "Sparar…",
+    "sessionRecorded": "Session registrerad",
+    "distressDropped": "Din stress minskade med {{points}} poäng. det är verklig reglering.",
+    "savedGeneric": "Sparad. Konsekvent övning bygger regleringsförmåga över tid.",
+    "useAnotherTechnique": "Använd en annan teknik",
+    "toastSaved": "TIPP-session sparad",
+    "toastSaveFailed": "Det gick inte att spara. försök igen",
+    "howToSummary": "TIPP använder kroppens fysiologi för att snabbt minska överväldigande känslor. Välj en teknik och följ den igenom.",
+    "howToSteps": [
+      "Välj den teknik som passar vad du har tillgängligt just nu.",
+      "Gradera hur intensiv känslan är innan du börjar.",
+      "Följ stegen för den tekniken.",
+      "Gradera intensiteten igen efteråt för att se vad som förändrades."
+    ]
+  },
+  "attachmentStylesGuide": {
+    "title": "Anknytningsstilar",
+    "description": "Hur du lärde dig att knyta an tidigt i livet formar dina relationsmönster idag. Medvetenhet är det första steget mot förändring.",
+    "keyTakeawayLabel": "Viktig slutsats",
+    "keyTakeaway": "Anknytningsstilar är inte fasta. Med medvetenhet och övning. ofta i terapi. kan du utveckla \"förvärvad trygg\" anknytning över tid. De flesta människor visar en blandning av stilar beroende på sammanhang.",
+    "styles": {
+      "secure": {
+        "name": "Trygg",
+        "core": "Bekväm med närhet och självständighet",
+        "traits": [
+          "Litar på andra och sig själv",
+          "Kommunicerar behov öppet",
+          "Hanterar konflikt konstruktivt",
+          "Kan vara ensam utan ångest"
+        ]
+      },
+      "anxious": {
+        "name": "Otrygg-ängslig",
+        "core": "Längtar efter närhet men fruktar avvisning",
+        "traits": [
+          "Behöver ofta bekräftelse",
+          "Extra medveten om partnerns humör",
+          "Rädsla för övergivande",
+          "Kan bli klängig under stress"
+        ]
+      },
+      "avoidant": {
+        "name": "Otrygg-undvikande",
+        "core": "Värdesätter självständighet, obekväm med sårbarhet",
+        "traits": [
+          "Drar sig undan när saker blir nära",
+          "Svårt att uttrycka känslor",
+          "Värdesätter självständighet högt",
+          "Kan verka distanserad eller avvisande"
+        ]
+      },
+      "disorganised": {
+        "name": "Desorganiserad",
+        "core": "Vill ha närhet men fruktar den. dra-och-skjuta-dynamik",
+        "traits": [
+          "Oförutsägbar i relationer",
+          "Svårt att lita på andra",
+          "Kan växla mellan ängslig och undvikande",
+          "Ofta kopplad till tidigt trauma"
+        ]
+      }
+    },
+    "howToSummary": "Hur du lärde dig att knyta an tidigt i livet formar dina relationsmönster nu. Tryck på varje stil för att se dess drag.",
+    "howToSteps": [
+      "Tryck på varje anknytningsstil för att läsa dess kärnmönster och drag.",
+      "Lägg märke till vilken stil (eller stilar) som låter mest som dig. De flesta människor är en blandning beroende på relationen.",
+      "Använd detta som en utgångspunkt för självförståelse, inte en fast etikett."
+    ]
+  },
+  "stressResponseExplainer": {
+    "title": "Stressreaktionen",
+    "description": "Ditt nervsystem har fyra automatiska reaktioner på upplevt hot. Inga är \"fel\". de är överlevnadsstrategier.",
+    "signsOf": "Tecken på {{name}}-reaktion:",
+    "keyTakeawayLabel": "Viktig slutsats",
+    "keyTakeaway": "Dessa reaktioner är automatiska. din kropp försöker skydda dig. Att lära sig känna igen vilken reaktion du har som standard hjälper dig välja en mer avsiktlig respons.",
+    "tryTipp": "Prova TIPP-övningen för reglering →",
+    "responses": {
+      "fight": {
+        "name": "Fäkta",
+        "description": "Konfrontation, ilska, aggression, känner behov av att kontrollera",
+        "signs": [
+          "Spänd käke eller knutna händer",
+          "Höjd röst",
+          "Impuls att argumentera",
+          "Känner sig \"på helspänn\""
+        ]
+      },
+      "flight": {
+        "name": "Fly",
+        "description": "Flykt, undvikande, rastlöshet, impuls att lämna",
+        "signs": [
+          "Rastlösa ben",
+          "Svårt att sitta still",
+          "Impuls att springa iväg",
+          "Undviker situationer"
+        ]
+      },
+      "freeze": {
+        "name": "Frys",
+        "description": "Avstängning, avstängdhet, dissociation, känner sig fast",
+        "signs": [
+          "Känner sig \"tom\"",
+          "Kan inte röra sig eller tala",
+          "Tankarna vandrar bort",
+          "Känner sig frånkopplad"
+        ]
+      },
+      "fawn": {
+        "name": "Fjäska",
+        "description": "Vill göra andra nöjda, överanpassar, trycker undan egna behov",
+        "signs": [
+          "Håller med för att undvika konflikt",
+          "Svårt att säga nej",
+          "Prioriterar andras känslor",
+          "Förlorar känslan av sig själv"
+        ]
+      }
+    },
+    "howToSummary": "Ditt nervsystem har fyra automatiska reaktioner på upplevt hot. Tryck på varje en för att se dess tecken och lära dig vilken du har som standard.",
+    "howToSteps": [
+      "Tryck på varje reaktion för att se dess tecken.",
+      "Lägg märke till vilken som känns mest bekant för dig under stress.",
+      "Prova den föreslagna regleringstekniken när du märker att den reaktionen inträffar."
+    ]
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Toleransfönstret",
+    "description": "Ditt nervsystem har ett \"fönster\" där du kan hantera stress. Utanför detta fönster blir du dysreglerad.",
+    "keyTakeawayLabel": "Viktig slutsats",
+    "keyTakeaway": "Trauma, stress och sömnbrist förminskar alla ditt fönster. Terapi, regleringsövningar och egenvård utökar det. Målet är inte att aldrig lämna ditt fönster. det är att komma tillbaka snabbare.",
+    "tryBreathing": "Prova andnings- och jordningsövningar →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hyperaktivering",
+        "position": "Över fönstret",
+        "description": "För aktiverad. fäkta/fly-läge",
+        "signs": [
+          "Ångest, panik, raseri",
+          "Rusande tankar",
+          "Hypervigilans",
+          "Svårt att sova"
+        ],
+        "regulation": "Jordning, långsam andning, kallt vatten (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Toleransfönstret",
+        "position": "Optimal zon",
+        "description": "Reglerad. kan tänka, känna och fungera",
+        "signs": [
+          "Kan bearbeta känslor",
+          "Tänker klart",
+          "Ansluten till kroppen",
+          "Närvarande i stunden"
+        ],
+        "regulation": "Detta är där du vill vara. målet med regleringsövningar"
+      },
+      "hypoarousal": {
+        "name": "Hypoaktivering",
+        "position": "Under fönstret",
+        "description": "Avstängning. frys/kollapsläge",
+        "signs": [
+          "Avstängdhet, känslomässig platthet",
+          "Frånkoppling, dissociation",
+          "Känner sig \"dimmig\"",
+          "Brist på energi eller motivation"
+        ],
+        "regulation": "Rörelse, sensorisk stimulering, temperaturändring"
+      }
+    },
+    "howToSummary": "Ditt nervsystem har en zon där du kan hantera stress bra. Läs varje zon för att känna igen när du lämnat den och vad som hjälper dig återvända.",
+    "howToSteps": [
+      "Läs igenom alla tre zoner för att förstå hela omfånget.",
+      "Lägg märke till vilken zon du är i just nu.",
+      "Prova den föreslagna regleringstekniken för den zonen för att hjälpa dig återvända till ditt fönster."
+    ]
+  },
+  "urgeSurfingTimer": {
+    "title": "Timer för suget att surfa på",
+    "activeTitle": "Surfar på suget",
+    "description": "Begär toppar och går över inom 15–20 minuter. Detta verktyg guidar dig genom att surfa på vågen istället för att agera på den.",
+    "whatUrge": "Vilket begär upplever du?",
+    "urgePlaceholder": "t.ex. Begär att dricka, begär att scrolla, begär att isolera mig…",
+    "howIntenseNow": "Hur intensivt är det just nu? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Knappt märkbart",
+    "overwhelming": "10. Överväldigande",
+    "howItWorksLabel": "Så fungerar att surfa på suget:",
+    "howItWorksDesc": "Du observerar begäret som en våg. utan att bekämpa det eller ge efter. Guidade uppmaningar visas var 3 minuter för att hjälpa dig stanna närvarande. De flesta begär förlorar sin topp inom 15 minuter.",
+    "startSurf": "Starta 15-minuters surf på suget",
+    "pause": "Pausa",
+    "resume": "Återuppta",
+    "endEarly": "Avsluta tidigt",
+    "postRateTitle": "Efter vågen. hur intensivt är begäret nu?",
+    "surfedFor": "Du surfade i {{time}}. Gradera din begärsintensitet nu.",
+    "gone": "0. Borta",
+    "moveSlider": "Flytta reglaget för att gradera hur det känns nu.",
+    "saveFinish": "Spara och avsluta",
+    "saving": "Sparar…",
+    "surfedTheWave": "Du surfade på vågen.",
+    "intensityDropped": "Begärsintensiteten minskade {{points}} poäng. Det är ditt nervsystem som bevisar att det kan rida ut det.",
+    "stayedWithDiscomfort": "Du stannade med obekvämligheten utan att agera på den. Det är övningen.",
+    "startNewSession": "Starta en ny session",
+    "toastSaved": "Session sparad. bra jobbat",
+    "toastSaveFailed": "Det gick inte att spara",
+    "prompts": {
+      "p0": "Begäret har börjat. Ta ett långsamt andetag. Du behöver inte agera på det.",
+      "p1": "Lägg märke till var du känner detta i kroppen. Är det spänning? Hetta? Rastlöshet? Bara observera.",
+      "p2": "Begär är som vågor. de bygger upp, toppar och går över. Du är stranden, inte vågen.",
+      "p3": "Observera begäret utan att döma det. Det är information, inte en befallning.",
+      "p4": "Du är förbi halvvägs. Många begär toppar mellan 5–10 minuter. Lägg märke till om det förändras.",
+      "p5": "Du är inte ditt begär. Det finns utrymme mellan känslan och handlingen. Du är i det utrymmet."
+    },
+    "howToSteps": [
+      "Lägg märke till begäret utan att agera på det.",
+      "Se det stiga, toppa och gå över som en våg.",
+      "Stanna närvarande. De flesta begär förlorar sin topp inom cirka 15 minuter."
+    ]
+  },
+  "relapsePreventionPlan": {
+    "title": "Återfallspreventionsplan",
+    "description": "Identifiera dina risker och bygg en plan för att hålla dig på rätt spår. Granska denna regelbundet med din terapeut.",
+    "commitmentsLabel": "Mina åtaganden",
+    "commitmentsSubtitle": "Vad åtar du dig? Skriv det med dina egna ord.",
+    "commitmentsPlaceholder": "t.ex. Jag åtar mig att höra av mig innan saker blir värre...",
+    "saveButton": "Spara preventionsplan",
+    "toastSavedTitle": "Plan sparad",
+    "toastSavedDesc": "Din återfallspreventionsplan har uppdaterats.",
+    "sections": {
+      "triggers": {
+        "title": "Mina utlösare",
+        "subtitle": "Situationer, personer eller känslor som kan leda till ett bakslag",
+        "placeholder": "t.ex. Stress på jobbet, att vara ensam på helger..."
+      },
+      "earlyWarningSignals": {
+        "title": "Tidiga varningstecken",
+        "subtitle": "Hur skulle du veta att du börjar glida?",
+        "placeholder": "t.ex. Hoppar över måltider, isolerar mig från vänner..."
+      },
+      "copingStrategies": {
+        "title": "Mina hanteringsstrategier",
+        "subtitle": "Vad har hjälpt dig förut? Vad gör du istället?",
+        "placeholder": "t.ex. Ring en vän, gå en promenad, använd andningsövningar..."
+      },
+      "supportContacts": {
+        "title": "Mitt stödnätverk",
+        "subtitle": "Personer som kan hjälpa när det blir tufft",
+        "placeholder": "t.ex. Min terapeut, min bästa vän Sara..."
+      }
+    },
+    "howToSummary": "Identifiera dina risker innan de blir ett bakslag, och ha en plan redo för stunden du behöver den.",
+    "howToSteps": [
+      "Lista dina utlösare och tidiga varningstecken ärligt, även de små.",
+      "Skriv hanteringsstrategier du faktiskt kan använda i stunden, inte bara i teorin.",
+      "Lägg till personer du kan vända dig till, och åta dig att göra det innan saker blir värre.",
+      "Granska denna plan regelbundet med din terapeut och uppdatera den när du lär dig mer om dig själv."
+    ]
+  },
+  "needFinder": {
+    "showMe": "Visa mig",
+    "basedOnWhatYouWrote": "Baserat på vad du skrev. Dessa stannar här medan du arbetar igenom dem.",
+    "openAgain": "Öppnad, börja om",
+    "open": "Öppna"
+  },
+  "sit": {
+    "meta": {
+      "title": "Sitt med detta · Theralink",
+      "description": "Ett hållet utrymme för stunder som ännu inte har ord."
+    },
+    "back": "Tillbaka",
+    "mainLine1": "Du behöver inte göra något.",
+    "mainLine2": "Jag är bara här.",
+    "subtitle": "Stanna så länge du behöver. Det finns ingen timer.",
+    "returnToDashboard": "När du är redo, gå tillbaka till instrumentpanelen."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7-dagars stabilitetssprint",
+      "description": "Bygg din grund för psykisk hälsa på 7 dagar"
+    },
+    "dashboard": "Instrumentpanel",
+    "back": "Tillbaka",
+    "complete": {
+      "title": "Sprint slutförd!",
+      "body": "Du har slutfört din 7-dagars stabilitetssprint. Dessa färdigheter är nu en del av din verktygslåda.",
+      "viewGrowth": "Visa dina framsteg"
+    },
+    "intro": {
+      "title": "7-dagars stabilitetssprint",
+      "body": "Bygg din grund för psykisk hälsa på 7 dagar. Varje dag tar 3–5 minuter.",
+      "begin": "Börja dag 1"
+    },
+    "dayOf": "Dag {{day}} av {{total}}",
+    "cooldown": {
+      "dayComplete": "Dag {{day}} slutförd ✓",
+      "comeBackTomorrow": "Kom tillbaka imorgon för dag {{day}}. Varje dag låses upp 24 timmar efter att föregående slutförts.",
+      "backToDashboard": "Tillbaka till instrumentpanelen"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint slutförd!",
+      "sprintCompleteDesc": "Du klarade det! Kolla din framstegssida för att se dina resultat.",
+      "dayCompleteTitle": "Dag {{day}} slutförd!",
+      "dayCompleteDesc": "Kom tillbaka imorgon för dag {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Vad stressar dig egentligen?",
+        "subtitle": "Lista dina tre främsta stressfaktorer och tagga deras intensitet"
+      },
+      "2": {
+        "title": "Andningskontroll under press",
+        "subtitle": "Guidad 4-7-8-andning med timer"
+      },
+      "3": {
+        "title": "Fånga tanken",
+        "subtitle": "Identifiera automatiska negativa tankar"
+      },
+      "4": {
+        "title": "Omformulera den",
+        "subtitle": "Bygg en balanserad alternativ tanke"
+      },
+      "5": {
+        "title": "Utlösarmedvetenhet",
+        "subtitle": "Koppla utlösare till kroppsförnimmelser"
+      },
+      "6": {
+        "title": "Omskrivning av självprat",
+        "subtitle": "Ersätt inre kritiker med medkänsla"
+      },
+      "7": {
+        "title": "Framstegsreflektion",
+        "subtitle": "Granska din vecka och fira"
+      }
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Din verktygslåda | Theralink",
+      "description": "Evidensbaserade övningar för svåra stunder och färdigheter du kan öva igen."
+    },
+    "backAriaLabel": "Tillbaka",
+    "heading": "Verktygslåda",
+    "intro": "Allt praktiskt på ett ställe. Beskriv vad du går igenom och vi öppnar den rätta.",
+    "finder": {
+      "heading": "Berätta kort vad du går igenom",
+      "placeholder": "En eller två meningar räcker, t.ex. rusande tankar innan sömn, eller fruktan för jobbet imorgon",
+      "emptyText": "Inget matchade dessa ord än. Prova att beskriva själva känslan, som överväldigad, arg eller kan inte sova.",
+      "openLabel": "Starta"
+    },
+    "sectionsAriaLabel": "Verktygslådesektioner",
+    "tabs": {
+      "exercises": "Övningar",
+      "skills": "Övningar att återkomma till"
+    },
+    "exercisesHeading": "Övningar",
+    "exercisesIntro": "Engångsövningar för en stund som är svår just nu. Du öppnar en, gör den, och känner skillnaden på några minuter.",
+    "skillsHeading": "Övningar att återkomma till",
+    "skillsIntro": "Saker du övar på mer än en gång. De kräver upprepning snarare än ett enda försök, och de blir lättare varje gång du återkommer.",
+    "mainAriaLabel": "Verktygslåda",
+    "skillMeta": "{{duration}} min · öva igen"
+  },
+  "saveAsMoment": {
+    "button": "Omvandla till en Moments-reflektion",
+    "saved": "Sparad som en Moment"
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "En kort kroppsbaserad sekvens som signalerar säkerhet till ditt nervsystem: långsamma utandningar, nynnande, titta runt i rummet och en mild halssträckning.",
+      "howTo": [
+        "Andas in genom näsan, ta sedan en andra liten klunk av luft, andas sedan ut långsamt genom munnen. Upprepa tre gånger.",
+        "Nynna en låg, stadig ton under en lång utandning. Känn vibrationen i bröstet och halsen.",
+        "Vrid sakta huvudet och låt ögonen vila på fem saker runt dig. Lägg märke till att du är här, nu.",
+        "Fläta fingrarna bakom huvudet och titta åt en sida med bara ögonen i 30 sekunder, sedan den andra sidan."
+      ],
+      "fields": {
+        "before": {
+          "label": "Hur spänd kändes din kropp innan?",
+          "options": ["Mycket spänd", "Något spänd", "Lite spänd"]
+        },
+        "helped": {
+          "label": "Vilken del hjälpte mest?",
+          "options": ["Långsamma utandningar", "Nynnande", "Titta runt", "Halssträckning", "Inte säker ännu"]
+        },
+        "after": {
+          "label": "Hur känns din kropp nu?",
+          "options": ["Lugnare", "Ungefär samma", "Mer spänd"]
+        },
+        "note": {
+          "label": "Något du lade märke till?",
+          "hint": "Till exempel: mina axlar sänktes, min käke slappnade av."
+        }
+      }
+    },
+    "taskDeescalator": {
+      "summary": "När en uppgift känns för stor för att börja, krymp den tills det första steget tar två minuter eller mindre. Hjälpsamt för ADHD, nedstämdhet och överväldigande känslor.",
+      "howTo": [
+        "Namnge uppgiften du fortsätter undvika.",
+        "Lägg märke till vad som gör den svår att börja med.",
+        "Krymp den till ett första steg som tar två minuter eller mindre.",
+        "Gör bara det steget. Att stanna efter det räknas fortfarande."
+      ],
+      "fields": {
+        "task": {
+          "label": "Vilken uppgift fastnar du på?"
+        },
+        "blocker": {
+          "label": "Vad gör den svår att börja med?",
+          "options": ["För stor", "Tråkig", "Inte säker på var jag ska börja", "Orolig att det går dåligt", "Låg energi"]
+        },
+        "step": {
+          "label": "Vad är ett första steg som tar två minuter eller mindre?",
+          "hint": "Till exempel: öppna dokumentet, lägg den första disken i diskhon, skriv en mening."
+        },
+        "support": {
+          "label": "Vad skulle göra det lättare att börja?",
+          "options": ["En timer", "Musik", "Någon i närheten", "En belöning efteråt", "Inget extra"]
+        }
+      }
+    }
+  },
+  "toolkitTopics": {
+    "heading": "Bläddra efter vad du går igenom",
+    "intro": "Välj ett ämne för att se var du ska börja och vilka övningar som passar.",
+    "startNow": "Börja med den guidade stunden",
+    "alsoHelps": "Övningar som passar",
+    "topics": {
+      "anxiety": "Ångest och stress",
+      "low": "Nedstämdhet",
+      "overthinking": "Överanalysering",
+      "grounding": "Jordning efter trauma",
+      "grief": "Sorg och förlust",
+      "sleep": "Sömn",
+      "burnout": "Arbetsrelaterad utbrändhet"
+    }
+  }
+}

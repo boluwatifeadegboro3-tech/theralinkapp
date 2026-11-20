@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Guidade spår",
+    "backToDashboard": "Instrumentpanel"
+  },
+  "libraryPage": {
+    "pageTitle": "Bibliotek · Theralink",
+    "pageDescription": "Läsning och längre program på begäran. Inget kurstryck. Tryck på det som hjälper just nu.",
+    "heading": "Bibliotek",
+    "backAriaLabel": "Tillbaka",
+    "description": "En plats att återvända till, inte en läroplan. Inget här behöver bli klart. Tryck på det som hjälper just nu.",
+    "programsTitle": "Program",
+    "programsDescription": "Längre förlopp genom ångest, nedstämdhet, känsloreglering och mer. Läs i valfri ordning. Ingen serie att förlora.",
+    "footer": "Du får hoppa över idag.",
+    "recentlyViewed": "Senast visade",
+    "allCategories": "Alla",
+    "bookmarkAdd": "Spara",
+    "bookmarkRemove": "Sparad",
+    "categories": {
+      "anxiety": "Ångest",
+      "thinking": "Tänkande",
+      "acceptance": "Acceptans",
+      "emotions": "Känslor",
+      "mood": "Humör",
+      "burnout": "Utbrändhet",
+      "sleep": "Sömn",
+      "self-compassion": "Självmedkänsla",
+      "relationships": "Relationer",
+      "self-esteem": "Självkänsla",
+      "boundaries": "Gränser",
+      "grief": "Sorg",
+      "healthy-habits": "Hälsosamma vanor",
+      "trauma-informed": "Traumamedvetet stöd",
+      "loneliness": "Ensamhet",
+      "life-transitions": "Livsövergångar",
+      "work-and-money": "Arbete och pengar",
+      "identity-and-meaning": "Identitet och mening",
+      "parenting": "Föräldraskap"
+    }
+  },
+  "list": {
+    "recommended": "Rekommenderat för dig",
+    "allTracks": "Alla spår",
+    "progress": "{{percent}}% klart",
+    "modules": "{{count}} moduler",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Slutför modul",
+    "markComplete": "Markera som klar",
+    "next": "Nästa modul",
+    "previous": "Föregående",
+    "practice": "Öva nu",
+    "exercise": "Övning",
+    "content": "Innehåll",
+    "bookmark": "Bokmärk",
+    "bookmarked": "Bokmärkt",
+    "silentMode": "Tyst läge",
+    "lowEnergy": "Alternativ med låg energi",
+    "minimumAction": "Minsta möjliga åtgärd"
+  },
+  "premium": {
+    "locked": "Premiuminnehåll",
+    "upgrade": "Uppgradera för åtkomst",
+    "unlockAll": "Lås upp alla spår"
+  },
+  "completion": {
+    "congratulations": "Grattis!",
+    "trackComplete": "Du har slutfört detta spår",
+    "nextSteps": "Vad händer nu?",
+    "exploreMore": "Utforska fler spår",
+    "returnToDashboard": "Tillbaka till instrumentpanelen"
+  },
+  "intro": {
+    "startTrack": "Starta spår",
+    "continueTrack": "Fortsätt spår",
+    "about": "Om detta spår",
+    "whatYouWillLearn": "Vad du kommer att lära dig",
+    "duration": "Längd",
+    "difficulty": "Svårighetsgrad"
+  },
+  "feedback": {
+    "howWasIt": "Hur var denna modul?",
+    "helpful": "Hjälpsam",
+    "notHelpful": "Inte hjälpsam",
+    "neutral": "Neutral",
+    "thankYou": "Tack för din feedback!"
+  },
+  "pacing": {
+    "adaptive": "Anpassat tempo",
+    "adjustedForYou": "Anpassat utifrån din energinivå",
+    "capacity": "Nuvarande kapacitet"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Låt oss stabilisera innan vi går vidare.",
+    "slowMessage": "Vi tar det långsammare. Det är okej.",
+    "lowDaysCount": "Låga dagar räknas. Detta räcker för idag."
+  },
+  "trackDetailView": {
+    "backToTracks": "Tillbaka till spår",
+    "importantSafetyNoteTitle": "Viktig säkerhetsanmärkning",
+    "crisisNoteBody": "Om du befinner dig i en krissituation eller tänker på att skada dig själv, använd sidan <1>Få hjälp nu</1> för omedelbart stöd.",
+    "importantNoteTitle": "Viktig anmärkning",
+    "addictionNoteBody": "Detta spår stödjer egenhjälp vid sidan av återhämtning, inte som en ersättning för professionell behandling. Vissa beroenden kräver medicinsk övervakning för säker avvänjning. Om du behöver specialiserat stöd, sök hjälp från en kvalificerad vårdgivare eller besök sidan <1>Få hjälp</1>.",
+    "timeAnchorSuffix": "{{anchor}}-ankare"
+  },
+  "names": {
+    "managing-anxiety": "Hantera ångest",
+    "overcoming-depression": "Övervinna depression",
+    "building-self-worth": "Bygga självvärde",
+    "healing-relationships": "Läka relationer",
+    "beating-burnout": "Besegra utbrändhet",
+    "stopping-overthinking": "Sluta överanalysera"
+  },
+  "bookmarkButton": {
+    "removedToast": "Borttagen från favoriter",
+    "addedToast": "Tillagd i favoriter",
+    "errorTitle": "Fel",
+    "errorDescription": "Något gick fel. Försök igen.",
+    "saved": "Sparad",
+    "ariaRemove": "Ta bort från favoriter",
+    "ariaAdd": "Lägg till i favoriter"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Hitta en bekväm position. Låt dina axlar sjunka ner.",
+      "t15": "Börja lägga märke till din andning. Inget behov av att ändra den.",
+      "t30": "Vid varje utandning, släpp lite mer.",
+      "t45": "Du gör ett bra jobb. Var bara här.",
+      "t60": "Halvvägs dit. Lägg märke till hur din kropp känns nu.",
+      "t75": "Låt alla tankar passera som moln.",
+      "t90": "Återför din uppmärksamhet till detta ögonblick.",
+      "t105": "Nästan framme. Du stannade kvar med det."
+    },
+    "practiceComplete": "Övning slutförd",
+    "stayedPresent": "Du stannade närvarande i {{minutes}} minuter. Det kräver styrka.",
+    "breatheIn": "Andas in...",
+    "hold": "Håll...",
+    "breatheOut": "Andas ut...",
+    "noPressure": "Ingen press. Stäng när som helst."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Problem med ljuduppspelning",
+    "srLessonNumber": "Lektion {{number}}: ",
+    "ttsLessonIntro": "Lektion {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Övning: {{name}}. ",
+    "ttsPurposePrefix": "Syfte: {{purpose}}. ",
+    "ariaLoadingAudio": "Läser in ljud",
+    "ariaPauseAudio": "Pausa ljud",
+    "ariaPlayAudio": "Spela ljud för denna lektion",
+    "exerciseLabel": "Övning",
+    "purposeLabel": "Syfte: {{purpose}}",
+    "instructionsLabel": "Instruktioner"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Morgon",
+      "midday": "Mitt på dagen",
+      "evening": "Kväll",
+      "anytime": "När som helst"
+    },
+    "audioIssueTitle": "Problem med ljuduppspelning",
+    "lessonFallbackTitle": "Lektion {{number}}",
+    "lessonProgress": "Lektion {{current}} av {{total}}",
+    "goToLesson": "Gå till lektion {{number}}",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "takeYourTime": "Ta din tid med varje lektion.",
+    "whyThisHappens": "Varför detta händer",
+    "whatToDo": "Vad du ska göra",
+    "suggestedTime": "Föreslagen tid: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "Dagens åtgärd",
+    "lowEnergyPrefix": "Om idag känns tungt räknas detta fortfarande:",
+    "buildingPattern": "Varje gång du övar på detta bygger du ett mönster ditt sinne kan lita på.",
+    "enoughForNow": "Detta räcker för nu.",
+    "pause": "Pausa",
+    "listen": "Lyssna",
+    "ttsWhyThisHappens": "Varför detta händer.",
+    "ttsWhatToDo": "Vad du ska göra.",
+    "ttsLowEnergyPrefix": "Om idag känns tungt räknas detta fortfarande: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Hjälpte detta idag?",
+    "subtitle": "Ditt ärliga svar hjälper oss att stödja dig bättre.",
+    "yes": "Ja",
+    "somewhat": "Något",
+    "no": "Nej",
+    "skip": "Hoppa över för nu"
+  },
+  "moduleView": {
+    "backToTrack": "Tillbaka till {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Lektion {{current}} av {{total}}",
+    "practiceWithGuidance": "Öva med vägledning (2 min)",
+    "completed": "Slutförd",
+    "markAsComplete": "Markera som klar"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Vad detta spår hjälper med",
+      "midpoint": "Halvvägs dit. kom ihåg varför du började",
+      "completion": "Du gjorde det. här är vad du arbetade mot"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "När detta var svårt förr, hjälpte detta"
+  },
+  "timeAnchorBadge": {
+    "morning": "Morgonankare",
+    "midday": "Återställning mitt på dagen",
+    "evening": "Nedvarvning på kvällen",
+    "anytime": "När som helst"
+  },
+  "trackCompletionScreen": {
+    "title": "Du slutförde detta spår",
+    "showingUpCounts": "Att dyka upp räknas. Du gjorde jobbet.",
+    "whatNext": "Vad nu?",
+    "repeatLater": "Upprepa detta spår senare",
+    "repeatLaterDesc": "Kom tillbaka när du behöver det",
+    "startNext": "Starta: {{trackName}}",
+    "recommendedNextStep": "Rekommenderat nästa steg",
+    "joinCircle": "Gå med i {{circleName}}",
+    "circleLabel": "Cirkel {{label}}",
+    "circleTime": "{{day}}ar kl. {{time}}",
+    "spotsAvailable_one": "{{count}} plats tillgänglig",
+    "spotsAvailable_other": "{{count}} platser tillgängliga",
+    "joinWaitlist": "Gå med i väntelistan",
+    "joinRelatedCircle": "Gå med i en relaterad kamratcirkel",
+    "connectWithOthers": "Få kontakt med andra (valfritt)",
+    "returnToDashboard": "Tillbaka till instrumentpanelen",
+    "days": {
+      "sunday": "Söndag",
+      "monday": "Måndag",
+      "tuesday": "Tisdag",
+      "wednesday": "Onsdag",
+      "thursday": "Torsdag",
+      "friday": "Fredag",
+      "saturday": "Lördag"
+    }
+  },
+  "trackFinder": {
+    "heading": "Berätta vad du går igenom just nu",
+    "placeholder": "Till exempel: Jag vaknar ständigt med fruktan för jobbet",
+    "emptyText": "Inget matchade dessa ord än. Prova att namnge känslan, som ängslig, sörjande eller utbränd.",
+    "openLabel": "Öppna detta spår"
+  },
+  "trackIntro": {
+    "helpsWith": "Vad detta spår hjälper med",
+    "forLabel": "För:",
+    "disclaimer": "Detta är egenhjälpsinnehåll, inte terapi eller medicinsk vård. Det diagnostiserar eller behandlar inte tillstånd. Om du behöver professionellt stöd, sök hjälp från en kvalificerad vårdgivare.",
+    "defaultOutcome": "Detta spår hjälper dig förstå vad som händer och ta små steg för att hantera vardagen bättre.",
+    "whoItsFor": {
+      "anxiety": "Alla som upplever frekvent oro eller ängsliga tankar",
+      "depression": "Alla som går igenom nedstämdhet eller känner sig frånkopplade",
+      "stress": "Alla som känner sig överväldigade eller uttänjda",
+      "transition": "Alla som navigerar stora livsförändringar eller osäkerhet",
+      "relationships": "Alla som arbetar med hälsosammare kontakter med andra",
+      "grief": "Alla som bearbetar förlust eller betydande avslut",
+      "selfWorth": "Alla som arbetar med sin relation till sig själva",
+      "sleep": "Alla som kämpar med vila eller sömnmönster",
+      "addiction": "Alla som arbetar för att återta kontrollen över beroendeframkallande eller tvångsmässiga mönster",
+      "default": "Alla som söker mjukt, praktiskt stöd"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} av {{total}} moduler"
+  },
+  "trackToolsSection": {
+    "title": "Spårverktyg",
+    "availableCount": "({{count}} tillgängliga)",
+    "backToTools": "← Tillbaka till verktyg",
+    "intro": "Specialiserade verktyg för att stödja din resa genom detta spår.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Exponeringstrappa",
+          "description": "Möt rädslor steg för steg med spårade framsteg"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Undersök och omformulera ängsliga tankar med KBT"
+        },
+        "worryTime": {
+          "name": "Schemaläggare för orostid",
+          "description": "Begränsa oro till ett bestämt tidsfönster så att det inte tar över din dag"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Utbrändhetsdiagnos",
+          "description": "Mät din utbrändhet över 3 kliniska dimensioner"
+        },
+        "energyAudit": {
+          "name": "Energirevision",
+          "description": "Kartlägg vad som dränerar och återställer din energi varje dag"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Logg för beteendeaktivering",
+          "description": "Schemalägg aktiviteter som ger glädje och kompetenskänsla"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Utmana negativa automatiska tankar med bevis"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Orosträdet",
+          "description": "Avgör om en oro går att agera på eller behöver släppas"
+        },
+        "ruminationTimer": {
+          "name": "Ruminationstimer",
+          "description": "Begränsa ruminering till ett 10-minuters fönster, och omdirigera därefter"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Bryt loopen genom att undersöka bevisen för dina tankar"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Omformulera katastroftänkande eller ohjälpsamma stressdrivna tankar"
+        },
+        "worryTime": {
+          "name": "Schemaläggare för orostid",
+          "description": "Begränsa stresstänkande till ett avsett tidsfönster"
+        },
+        "energyAudit": {
+          "name": "Energirevision",
+          "description": "Identifiera vad som dränerar din energi och återställ balansen"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Kommunikationsmallar",
+          "description": "Färdiga manus för svåra samtal"
+        },
+        "boundaryBuilder": {
+          "name": "Gränsbyggaren",
+          "description": "Definiera, öva på och följ upp dina personliga gränser"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Inre kritiker-översättaren",
+          "description": "Översätt hård självkritik till självmedkännande språk"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Utmana de föreställningar din inre kritiker använder mot dig"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP-övningen",
+          "description": "DBT:s fysiologiska teknik. minska överväldigande känslor snabbt"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Undersök tankar som driver känslomässig dysreglering"
+        },
+        "ruminationTimer": {
+          "name": "Ruminationstimer",
+          "description": "Begränsa upprepande känslotankar till ett tidsbegränsat fönster"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Spårning av socialt självförtroende",
+          "description": "Sätt upp och följ små sociala exponeringsutmaningar för att bygga självförtroende"
+        },
+        "innerCriticTranslator": {
+          "name": "Inre kritiker-översättaren",
+          "description": "Hantera den självkritiska rösten som gör sociala situationer svårare"
+        },
+        "communicationTemplates": {
+          "name": "Kommunikationsmallar",
+          "description": "Manus för att starta och upprätthålla samtal"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Schemaläggare för fokusblock",
+          "description": "Pomodoro-liknande block med en distraktionslogg för att skydda djupt arbete"
+        },
+        "ruminationTimer": {
+          "name": "Ruminationstimer",
+          "description": "Förhindra att tankeloopar spårar ur din koncentration"
+        },
+        "worryTime": {
+          "name": "Schemaläggare för orostid",
+          "description": "Parkera påträngande oro så att den inte stör fokus"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Arbetsblad för förändringsberedskap",
+          "description": "Identifiera ditt förändringsstadium och vad du behöver för att gå vidare"
+        },
+        "worryTree": {
+          "name": "Orosträdet",
+          "description": "Skilj på hanterbar osäkerhet och saker utanför din kontroll"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Utmana katastroftänkande om vad förändringen innebär"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Timer för suget att surfa på",
+          "description": "15-minuters guidad teknik för att rida ut begär utan att agera på dem"
+        },
+        "behavioralActivation": {
+          "name": "Logg för beteendeaktivering",
+          "description": "Ersätt begärsdrivet beteende med positiva aktiviteter"
+        },
+        "thoughtChallenger": {
+          "name": "Tankeutmanaren",
+          "description": "Utmana de rationaliserande tankarna som föregår ett återfall"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Strukturerade egenhjälpsprogram med expertutformade moduler.",
+    "riskFlagNotice": "Åtkomst till spår är tillfälligt begränsad. Besök sidan Få hjälp.",
+    "saveProgressError": "Det gick inte att spara dina framsteg. Försök igen.",
+    "saveFeedbackError": "Det gick inte att spara din feedback, men dina framsteg är fortfarande registrerade.",
+    "premiumGate": {
+      "title": "Guidade spår är en premiumfunktion",
+      "description": "Lås upp alla guidade egenhjälpsspår med strukturerade moduler för att hjälpa dig bygga bestående färdigheter.",
+      "features": [
+        "6+ strukturerade inlärningsspår",
+        "Expertutformade moduler",
+        "Spårning av framsteg och milstolpar",
+        "Personligt anpassat tempo"
+      ]
+    }
+  }
+}

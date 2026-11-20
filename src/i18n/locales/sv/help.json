@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Få hjälp nu",
+    "backToDashboard": "Instrumentpanel"
+  },
+  "emergency": {
+    "title": "Räddningstjänst",
+    "description": "Ring ditt lokala larmnummer för omedelbar hjälp vid livshotande situationer.",
+    "call": "Ring",
+    "police": "Polis",
+    "ambulance": "Ambulans",
+    "fire": "Brandkår",
+    "crisis": "Krislinje",
+    "international": "Internationellt",
+    "usCanada": "USA och Kanada",
+    "uk": "Storbritannien",
+    "australia": "Australien",
+    "worksInEU": "Fungerar i EU och många andra länder",
+    "policeFireMedical": "Polis, brandkår, sjukvård",
+    "emergencyServices": "Räddningstjänst",
+    "tapToCall": "Tryck på ett nummer för att ringa. Om du är osäker på vilket du ska använda, försök med 112 (fungerar i många länder)."
+  },
+  "crisis": {
+    "title": "Krisstöd",
+    "subtitle": "Om du är i omedelbar fara, ring räddningstjänsten",
+    "hotlines": "Krislinjer",
+    "text": "SMS-stöd",
+    "chat": "Onlinechatt",
+    "emergencyNotice": "Om du känner dig otrygg, tänker på att skada dig själv eller kan komma att skada någon annan, kontakta ditt lokala larmnummer omedelbart. Theralink kan inte tillhandahålla akut räddningstjänst."
+  },
+  "grounding": {
+    "title": "Jordningstekniker",
+    "subtitle": "Prova dessa enkla tekniker för att hjälpa till att lugna ditt nervsystem just nu.",
+    "tip1": "Andas långsamt: andas in i 4 sekunder, andas ut i 6 sekunder (upprepa 5 gånger).",
+    "tip2": "Namnge 5 saker du ser, 4 du känner, 3 du hör.",
+    "tip3": "Flytta till en säkrare, ljusare plats om möjligt.",
+    "breathing": "Fyrkantsandning",
+    "breathingDesc": "Andas in 4 sek, håll 4 sek, andas ut 4 sek, håll 4 sek",
+    "fiveSenses": "5-4-3-2-1-tekniken",
+    "fiveSensesDesc": "Lägg märke till 5 saker du ser, 4 du hör, 3 du känner, 2 du luktar, 1 du smakar",
+    "coldWater": "Kallt vatten",
+    "coldWaterDesc": "Skvätt kallt vatten i ansiktet eller håll i is"
+  },
+  "resources": {
+    "title": "Hjälpsamma resurser",
+    "articles": "Artiklar",
+    "videos": "Videor",
+    "apps": "Rekommenderade appar",
+    "findSupportHeading": "Hitta stöd där du är",
+    "inCountry": "Resurser i {{country}}",
+    "globalResources": "Globala resurser",
+    "byCountry": "Resurser per land",
+    "visitWebsite": "Besök webbplats",
+    "varyByCountry": "Räddningstjänsten varierar beroende på land.",
+    "noResourcesNotice": "Om du är i omedelbar fara, kontakta ditt lokala larmnummer. Vi har ännu inte specifika krisresurser listade för {{country}}.",
+    "howToFind": "Så hittar du lokal hjälp:",
+    "searchTip": "Sök på \"[ditt land] krislinje\" eller \"stödlinje för psykisk hälsa\"",
+    "hospitalTip": "Kontakta lokala sjukhus eller vårdtjänster för akut stöd vid psykisk ohälsa",
+    "generalEmergencyTip": "I många länder kan allmän räddningstjänst (som 911, 999 eller 112) hjälpa",
+    "findHelpline": "Hitta en hjälplinje (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Lugna dig nu",
+    "subtitle": "Akuta regleringsverktyg",
+    "startExercise": "Starta övning",
+    "breathe": "Andas med mig",
+    "youAreSafe": "Du är trygg"
+  },
+  "professional": {
+    "title": "Professionell hjälp",
+    "findTherapist": "Hitta en terapeut",
+    "talkToSomeone": "Prata med någon",
+    "scheduleSession": "Boka en session"
+  },
+  "safety": {
+    "title": "Säkerhetsplanering",
+    "warningSigns": "Varningstecken",
+    "copingStrategies": "Hanteringsstrategier",
+    "supportContacts": "Stödkontakter"
+  }
+}
