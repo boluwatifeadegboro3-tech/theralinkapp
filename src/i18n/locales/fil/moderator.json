@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Dashboard ng Moderasyon",
+    "backToDashboard": "Dashboard"
+  },
+  "moderatorPage": {
+    "heading": "Console ng Moderator",
+    "description": "Pamahalaan ang mga circle, suriin ang mga flag, at panatilihing ligtas ang komunidad.",
+    "flagsFull": "Mga Risk Flag",
+    "flagsShort": "Mga Flag",
+    "circles": "Mga Circle",
+    "strikes": "Mga Strike",
+    "logs": "Mga Log",
+    "couldNotLoad": "Hindi ma-load ang {{what}}",
+    "tryAgain": "Pakisubukang muli.",
+    "flagResolved": "Naresolba ang flag",
+    "flagResolvedDescription": "Minarkahang naresolba ang risk flag.",
+    "genericError": "Error",
+    "failedToResolveFlag": "Hindi naresolba ang flag.",
+    "strikeAdded": "Naidagdag ang strike",
+    "strikeCount": "May {{count}} strike na ngayon ang user.",
+    "failedToAddStrike": "Hindi naidagdag ang strike.",
+    "alreadyObserving": "Nag-o-obserba na",
+    "alreadyObservingDescription": "Isa ka nang observer sa circle na ito.",
+    "joinedAsObserver": "Sumali bilang observer",
+    "joinedAsObserverDescription": "Maa-access mo na ngayon ang meeting link ng circle na ito.",
+    "failedToJoinObserver": "Hindi nakasali bilang observer.",
+    "leftCircle": "Umalis sa circle",
+    "leftCircleDescription": "Hindi mo na ino-obserbahan ang circle na ito.",
+    "failedToLeaveCircle": "Hindi nakaalis sa circle.",
+    "noMeetingLink": "Walang meeting link",
+    "noMeetingLinkDescription": "Hindi available ang meeting link para sa circle na ito.",
+    "riskFlagsLoadLabel": "mga risk flag",
+    "moderationLogsLoadLabel": "mga log ng moderasyon",
+    "circlesLoadLabel": "mga circle"
+  },
+  "tabs": {
+    "flags": "Mga Risk Flag",
+    "circles": "Aking mga Circle",
+    "strikes": "Mga Strike",
+    "logs": "Mga Log"
+  },
+  "stats": {
+    "openFlags": "Mga Bukas na Flag",
+    "assignedCircles": "Mga Nakatalagang Circle",
+    "totalStrikes": "Kabuuang Strike",
+    "resolvedToday": "Naresolba Ngayon"
+  },
+  "flags": {
+    "title": "Pila ng mga Risk Flag",
+    "noFlags": "Walang bukas na flag",
+    "priority": "Priyoridad",
+    "high": "Mataas",
+    "medium": "Katamtaman",
+    "low": "Mababa",
+    "review": "Suriin",
+    "resolve": "Resolbahin",
+    "escalate": "I-escalate sa Admin",
+    "user": "User",
+    "reason": "Dahilan",
+    "createdAt": "Na-flag Noong",
+    "cardLabel": "Risk Flag",
+    "active": "Aktibo",
+    "userMeta": "User: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Resolbahin ang Risk Flag",
+    "resolveDialogDescription": "Magdagdag ng mga tala kung paano naresolba ang flag na ito.",
+    "notesPlaceholder": "Mga tala sa resolusyon (opsyonal)...",
+    "cancel": "Kanselahin",
+    "resolving": "Nireresolba...",
+    "markResolved": "Markahang Naresolba"
+  },
+  "circles": {
+    "title": "Mga Nakatalagang Circle",
+    "noCircles": "Walang nakatalagang circle",
+    "nextSession": "Susunod na Session",
+    "members": "Mga Miyembro",
+    "observe": "Obserbahan",
+    "notes": "Mga Tala ng Session"
+  },
+  "strikes": {
+    "title": "Mga Strike ng User",
+    "issueStrike": "Magbigay ng Strike",
+    "reason": "Dahilan",
+    "violationType": "Uri ng Paglabag",
+    "user": "User",
+    "issuedBy": "Ibinigay Ni",
+    "issuedAt": "Ibinigay Noong",
+    "noStrikes": "Walang ibinigay na strike"
+  },
+  "logs": {
+    "title": "Mga Log ng Moderasyon",
+    "noLogs": "Walang log",
+    "action": "Aksyon",
+    "moderator": "Moderator",
+    "timestamp": "Timestamp",
+    "details": "Mga Detalye"
+  },
+  "violations": {
+    "harassment": "Panliligalig",
+    "spam": "Spam",
+    "inappropriateContent": "Hindi Angkop na Nilalaman",
+    "privacyViolation": "Paglabag sa Privacy",
+    "other": "Iba pa"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Dashboard"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Mga Aktibong Risk Flag",
+    "activeCircles": "Mga Aktibong Circle",
+    "recentLogs": "Mga Kamakailang Log",
+    "usersWithStrikes": "Mga User na may Strike"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Wala pang log ng moderasyon."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Walang available na circle."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Walang aktibong risk flag. Magaling!"
+  },
+  "observableCircleCard": {
+    "observing": "Nag-o-obserba",
+    "members": "{{count}}/10",
+    "joinMeeting": "Sumali sa Meeting",
+    "leaving": "Umaalis...",
+    "leave": "Umalis",
+    "joining": "Sumasali...",
+    "observe": "Obserbahan"
+  },
+  "strikeUserCard": {
+    "defaultUser": "User",
+    "strikeCount_one": "{{count}} strike",
+    "strikeCount_other": "{{count}} strike",
+    "addStrike": "Magdagdag ng Strike",
+    "confirmTitle": "Magdagdag ng Strike",
+    "confirmDescription": "Sigurado ka bang gusto mong magdagdag ng strike kay {{name}}? Sa kasalukuyan ay may {{count}} strike sila.",
+    "defaultUserLower": "ang user na ito",
+    "cancel": "Kanselahin",
+    "adding": "Idinadagdag..."
+  },
+  "strikesTab": {
+    "noStrikes": "Walang user na may strike."
+  }
+}
