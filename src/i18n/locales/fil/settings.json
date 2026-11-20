@@ -1,0 +1,583 @@
+{
+  "title": "Settings",
+  "save": "I-save ang mga Pagbabago",
+  "saving": "Sine-save...",
+  "saved": "Matagumpay na na-save ang mga pagbabago",
+  "securitySettings": {
+    "title": "Seguridad",
+    "description": "Pamahalaan ang mga setting ng seguridad ng iyong account.",
+    "otherDevices": "Ibang mga device",
+    "otherDevicesDescription": "Mag-sign out sa bawat session maliban sa isang ito",
+    "signingOut": "Nagsa-sign out…",
+    "signOutOthers": "I-sign out ang iba",
+    "password": "Password",
+    "passwordDescription": "Palitan ang password ng iyong account",
+    "change": "Palitan",
+    "changePasswordTitle": "Palitan ang Password",
+    "changePasswordDescription": "Maglagay ng bagong password para sa iyong account.",
+    "newPassword": "Bagong Password",
+    "newPasswordPlaceholder": "Ilagay ang bagong password",
+    "showPasswordAria": "Ipakita ang password",
+    "hidePasswordAria": "Itago ang password",
+    "confirmPassword": "Kumpirmahin ang Password",
+    "confirmPasswordPlaceholder": "Kumpirmahin ang bagong password",
+    "cancel": "Kanselahin",
+    "updating": "Ina-update...",
+    "updatePassword": "I-update ang Password",
+    "error": "Error",
+    "toastSignedOutOthersTitle": "Na-sign out ang ibang mga device",
+    "toastSignedOutOthersDescription": "Tinapos na ang lahat ng ibang session. Mananatiling naka-sign in ang device na ito.",
+    "toastSignOutFailedDescription": "Hindi ma-sign out ang ibang mga device. Pakisubukang muli.",
+    "toastPasswordTooShortTitle": "Masyadong maikli ang password",
+    "toastPasswordTooShortDescription": "Dapat ay hindi bababa sa 6 na character ang password.",
+    "toastPasswordsDontMatchTitle": "Hindi magkatugma ang mga password",
+    "toastPasswordsDontMatchDescription": "Pakitiyak na magkatugma ang dalawang password.",
+    "toastPasswordUpdatedTitle": "Na-update ang password",
+    "toastPasswordUpdatedDescription": "Matagumpay na napalitan ang iyong password.",
+    "toastUpdateFailedDescription": "Hindi ma-update ang password. Pakisubukang muli."
+  },
+  "profile": {
+    "title": "Ang Iyong Profile",
+    "description": "Pamahalaan ang iyong account at mga kagustuhan.",
+    "email": "Email",
+    "nickname": "Palayaw",
+    "nicknameLabel": "Palayaw (opsyonal)",
+    "nicknamePlaceholder": "Paano ka namin dapat batiin?",
+    "memberSince": "Miyembro mula noong {{date}}",
+    "unknownDate": "Hindi alam",
+    "stats": {
+      "checkIns": "Mga Check-in",
+      "modules": "Mga Module",
+      "circles": "Mga Circle"
+    }
+  },
+  "profilePage": {
+    "title": "Profile",
+    "description": "Ang iyong pagkakakilanlan at progreso sa Theralink.",
+    "focusAreas": "Mga Focus Area",
+    "focusAreasSelected": "{{count}} ang napili. Pindutin para i-update.",
+    "focusAreasEmpty": "Sabihin sa Theralink kung ano ang dinadala mo ngayon.",
+    "settingsLinkTitle": "Settings",
+    "settingsLinkDescription": "Mga kagustuhan, notification, privacy, seguridad at iba pa.",
+    "connectTherapist": "Kumonekta sa isang therapist",
+    "theraTone": "Paano ka kinakausap ni Thera",
+    "founderView": "Founder view →",
+    "couldNotSaveNickname": "Hindi ma-save ang palayaw",
+    "couldNotSaveLocation": "Hindi ma-save ang lokasyon",
+    "couldNotSave": "Hindi ma-save",
+    "invalidNickname": "Hindi wastong palayaw",
+    "invalidNicknameDescription": "Maaari lamang maglaman ang palayaw ng mga titik, numero, espasyo, gitling, at underscore.",
+    "settingsSaved": "Na-save ang mga setting",
+    "settingsSavedDescription": "Na-save na ang iyong mga pagbabago.",
+    "genericError": "Error",
+    "genericErrorDescription": "May nangyaring mali."
+  },
+  "subscription": {
+    "title": "Subscription",
+    "description": "Pamahalaan ang iyong Theralink subscription"
+  },
+  "goals": {
+    "title": "Mga Setting ng Layunin",
+    "description": "I-update ang iyong mga focus area at layunin"
+  },
+  "location": {
+    "title": "Lokasyon at Timezone",
+    "country": "Bansa",
+    "timezone": "Timezone",
+    "cardTitle": "Lokasyon",
+    "cardDescription": "Ginagamit para ipakita ang mga kaugnay na resource para sa krisis at oras ng session.",
+    "countryPlaceholder": "Piliin ang iyong bansa",
+    "timezonePlaceholder": "Piliin ang iyong timezone",
+    "timezoneHint": "Ipapakita ang oras ng mga peer circle session sa iyong timezone."
+  },
+  "notifications": {
+    "title": "Mga Notification",
+    "description": "Pamahalaan kung paano at kailan ka makatatanggap ng mga notification",
+    "checkInReminder": "Pang-araw-araw na paalala sa check-in",
+    "checkInTime": "Oras ng paalala",
+    "circleReminders": "Mga paalala sa circle session",
+    "weeklySummary": "Lingguhang buod ng progreso",
+    "milestones": "Mga notification sa nakamit"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Mga setting ng notification · Theralink",
+    "pageDescription": "Pamahalaan ang iyong mga kagustuhan sa notification.",
+    "heading": "Mga setting ng notification",
+    "subheading": "Kontrolin ang mga paalala, nudge, at email na ipinapadala sa iyo ng Theralink.",
+    "couldNotSave": "Hindi ma-save"
+  },
+  "appearance": {
+    "title": "Hitsura",
+    "description": "I-customize kung ano ang hitsura ng Theralink",
+    "theme": "Tema",
+    "themeLight": "Maliwanag",
+    "themeDark": "Madilim",
+    "themeSystem": "System",
+    "voice": "Boses",
+    "voiceDescription": "Pumili ng boses para sa nilalamang binabasa nang malakas"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Tema",
+    "themeCardDescription": "Maliwanag, madilim, o sundin ang setting ng iyong device.",
+    "themeLight": "Maliwanag",
+    "themeDark": "Madilim",
+    "themeSystem": "System",
+    "voiceCardTitle": "Boses",
+    "voiceCardDescription": "Pumili ng boses para sa nilalamang binabasa nang malakas.",
+    "voiceSamplePhrase": "Ito ay halimbawa ng tunog ng boses ko. Narito ako para gabayan ka sa iyong paglalakbay sa kagalingan.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Mainit at kalmadong boses ng babae",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Banayad na boses ng lalaki",
+    "loading": "Naglo-load...",
+    "stop": "Ihinto",
+    "preview": "I-preview",
+    "voiceDisclaimer": "Mga AI voice na pinapagana ng ElevenLabs. Gagamitin ang boses ng browser kung hindi ito available.",
+    "textSizeCardTitle": "Laki ng teksto",
+    "textSizeCardDescription": "Gawing mas maliit o mas malaki ang teksto sa buong app, hiwalay sa zoom ng iyong browser.",
+    "textSizeSmall": "Maliit",
+    "textSizeMedium": "Katamtaman",
+    "textSizeLarge": "Malaki",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Wika",
+    "description": "Piliin ang gusto mong wika",
+    "current": "Kasalukuyang wika",
+    "select": "Pumili ng wika"
+  },
+  "tone": {
+    "title": "Paano ka kinakausap ni Thera",
+    "description": "Sinusunod ito ni Thera at ng iyong mga pang-araw-araw na plano. Palitan anumang oras.",
+    "saving": "Sine-save",
+    "saved": "Na-save",
+    "nameLabel": "Ano ang itatawag namin sa iyo?",
+    "namePlaceholder": "Ang iyong pangalan, palayaw, kahit ano",
+    "pronounsLabel": "Ang iyong mga panghalip",
+    "pronounsCustomPlaceholder": "O i-type ang sarili mo",
+    "preferNotToSay": "Mas gusto kong hindi sabihin",
+    "languagePrefsLabel": "Mga kagustuhan sa wika",
+    "languagePrefsHint": "Pumili ng hanggang 2. Laging susundin ito ni Thera. Iwanang blangko kung wala kang kagustuhan.",
+    "options": {
+      "plain_language": {
+        "label": "Simpleng pananalita",
+        "hint": "Walang klinikal o teknikal na termino ng therapy."
+      },
+      "gender_neutral": {
+        "label": "Neutral na pananalita sa kasarian",
+        "hint": "Iwasan nang lubusan ang mga salitang may kasarian."
+      },
+      "no_toxic_positivity": {
+        "label": "Walang labis na pagpapalakas-loob",
+        "hint": "Walang \"kaya mo 'yan\" o pilit na kasiglahan."
+      },
+      "direct": {
+        "label": "Maging direkta sa akin",
+        "hint": "Sabihin nang diretso. Mas kaunting malambot na pambungad."
+      },
+      "no_diagnosis_language": {
+        "label": "Iwasan ang mga salitang pang-diagnosis",
+        "hint": "Ilarawan ang mga karanasan, hindi ang mga label."
+      },
+      "shorter_replies": {
+        "label": "Panatilihing maikli ang mga sagot",
+        "hint": "Ilang pangungusap, hindi mga talata."
+      },
+      "tough_love": {
+        "label": "Okay lang sa akin ang tough love",
+        "hint": "Maaaring maging prangka si Thera kapag mas makatutulong ang pagtukoy sa isang pattern kaysa sa pag-alo. Hindi kailanman sa usapan tungkol sa kaligtasan."
+      }
+    },
+    "saveFailedTitle": "Hindi na-save"
+  },
+  "circles": {
+    "title": "Aking mga Circle",
+    "description": "Pamahalaan ang iyong mga membership sa circle"
+  },
+  "privacy": {
+    "title": "Privacy at Data",
+    "description": "Kontrolin ang iyong data at mga setting ng privacy"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "I-download ang aking data",
+    "description": "Kumuha ng kopya ng lahat ng na-save mo sa Theralink - mga check-in, pagtatasa, kasaysayan ng Today's Focus, mga natapos na aksyon at mga entry sa tool - bilang PDF.",
+    "downloadPdf": "I-download bilang PDF",
+    "preparing": "Inihahanda...",
+    "exportReadyTitle": "Handa na ang iyong data",
+    "exportReadyDesc": "Dapat ay awtomatikong magsimula ang pag-download.",
+    "exportFailedTitle": "Hindi maihanda ang iyong data",
+    "exportFailedDesc": "May nangyaring mali. Pakisubukang muli.",
+    "pdf": {
+      "title": "Ang Iyong Theralink Data",
+      "exported": "Na-export: {{date}}",
+      "account": "Account: {{account}}",
+      "noRecords": "Walang record.",
+      "sections": {
+        "profile": "Profile",
+        "checkIns": "Mga Check-in",
+        "assessments": "Mga Klinikal na Pagtatasa",
+        "focusRecommendations": "Kasaysayan ng Today's Focus",
+        "actionCompletions": "Mga Natapos na Aksyon",
+        "toolEntries": "Mga Entry sa Tool"
+      }
+    }
+  },
+  "security": {
+    "title": "Seguridad",
+    "description": "Password at seguridad ng account",
+    "changePassword": "Palitan ang Password"
+  },
+  "moreFeatures": {
+    "title": "Iba Pang Feature",
+    "description": "Tumuklas ng karagdagang opsyon para sa suporta",
+    "findTherapist": "Maghanap ng Therapist",
+    "enterprisePortal": "Enterprise Portal"
+  },
+  "consoleAccess": {
+    "title": "Access sa Console",
+    "description": "May propesyonal kang access sa platform na ito.",
+    "therapistPortal": "Therapist Portal",
+    "moderatorConsole": "Console ng Moderator",
+    "adminConsole": "Console ng Admin"
+  },
+  "dangerZone": {
+    "title": "Danger Zone",
+    "description": "Mga aksyon sa account na hindi na maibabalik",
+    "deleteAccount": "Burahin ang Account",
+    "deleteWarning": "Hindi na ito maaaring bawiin. Permanenteng mabubura ang lahat ng iyong data."
+  },
+  "aiConsentSettings": {
+    "intro": "Ikaw ang pumipili kung ano ang magagawa ng AI ng Theralink. Ipinapatupad ang mga setting na ito sa aming mga server, hindi lang sa app. Hindi kailanman ginagamit ang iyong nilalaman para i-train ang mga AI model.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Suporta ng AI (Thera)",
+        "description": "I-off para ihinto ang lahat ng AI feature. Walang anumang isinulat mo ang ipinapadala sa isang AI model habang naka-off ito."
+      },
+      "personalization": {
+        "title": "Mga personalized na mungkahi",
+        "description": "Pinapayagan si Thera na gamitin ang iyong mga check-in at pagninilay para hubugin ang Today's Focus at mga insight."
+      },
+      "memory": {
+        "title": "Tandaan ang mga bagay sa pagitan ng mga session",
+        "description": "Nagse-save ng maiikling tala tungkol sa mahalaga sa iyo para hindi mo na kailangang ulitin ang sarili mo."
+      },
+      "therapistSharing": {
+        "title": "Ibahagi ang mga buod sa aking therapist",
+        "description": "Naaangkop lamang kung nakakonekta ka sa isang therapist. Kinokontrol ang mga awtomatikong buod at digest ng session."
+      },
+      "toolkitSharing": {
+        "title": "Ibahagi ang aking aktibidad sa Toolkit at Moments sa aking therapist",
+        "description": "Naaangkop lamang kung nakakonekta ka sa isang therapist at naka-on ang pagbabahagi sa itaas. Naka-off bilang default. Hindi isasama sa paghahanda ng session ang mga bagong ehersisyo sa Toolkit at Moments hanggang i-on mo ito."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Mag-ulat ng bug",
+    "description": "Sabihin sa amin kung ano ang nagkamali. Direktang mapupunta sa Theralink team ang iyong ulat.",
+    "placeholder": "Ano ang nangyari? Aling screen? Ano ang inaasahan mo?",
+    "emailLink": "O mag-email sa amin na may attachment",
+    "sending": "Ipinapadala…",
+    "submit": "Ipadala ang ulat",
+    "errors": {
+      "tooShort": "Pakilarawan ang isyu nang mas detalyado.",
+      "notSignedIn": "Kailangan mong naka-sign in para mag-ulat ng bug."
+    },
+    "toasts": {
+      "sendFailed": "Hindi maipadala ang ulat. Mag-email na lang sa info@theralinkapp.me.",
+      "sent": "Salamat. Naipadala ang iyong ulat sa team."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Tulong at suporta",
+    "emailSupport": "Suporta sa email",
+    "emailSupportDesc": "info@theralinkapp.me. Sumasagot kami sa loob ng isang araw ng trabaho",
+    "contactForm": "Contact form",
+    "contactFormDesc": "Padalhan kami ng mensahe na may mga attachment."
+  },
+  "circleMemberships": {
+    "title": "Aking mga Circle",
+    "description": "Mga peer support circle na sinalihan mo.",
+    "loading": "Naglo-load...",
+    "emptyState": "Hindi ka pa sumasali sa anumang peer circle.",
+    "browseCircles": "Mag-browse ng mga Circle",
+    "browseMoreCircles": "Mag-browse ng Higit pang Circle",
+    "waitlistBadge": "Waitlist",
+    "leaveCircleAria": "Umalis sa {{title}}",
+    "leaveDialog": {
+      "title": "Umalis sa Circle?",
+      "description": "Sigurado ka bang gusto mong umalis sa \"{{title}}\"? Maaari kang sumali muli anumang oras, pero maaari kang mailagay sa waitlist.",
+      "leaving": "Umaalis...",
+      "confirm": "Umalis sa Circle"
+    },
+    "toasts": {
+      "errorTitle": "Error",
+      "leaveFailed": "Hindi makaalis sa circle. Pakisubukang muli.",
+      "leftTitle": "Umalis sa circle",
+      "leftDescription": "Umalis ka na sa \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Kumonekta sa isang therapist",
+    "descriptionConnected": "Nakakonekta ka. Mapupunta sa kanila ang lahat ng pipiliin mong ibahagi.",
+    "descriptionNotConnected": "May imbitasyon ka ba mula sa iyong therapist? Idagdag ang link o code dito.",
+    "connectedWithPrefix": "Nakakonekta kay",
+    "defaultTherapistName": "ang iyong therapist",
+    "view": "Tingnan",
+    "findTherapist": "O maghanap ng therapist"
+  },
+  "dangerZoneCard": {
+    "title": "Danger Zone",
+    "description": "Ang pagbura sa iyong account ay gagawing anonymous ang iyong data. Maaaring panatilihin ang mga log na may kaugnayan sa kaligtasan.",
+    "deleteAccount": "Burahin ang Account",
+    "notAuthenticatedError": "Hindi naka-authenticate",
+    "genericError": "May nangyaring mali.",
+    "dialog": {
+      "title": "Burahin ang Account?",
+      "description": "Hindi na ito maaaring bawiin. Gagawing anonymous ang iyong profile data, pero maaaring panatilihin ang mga log na may kaugnayan sa kaligtasan para sa pagsunod sa regulasyon.",
+      "deleting": "Binubura...",
+      "confirm": "Oo, Burahin ang Aking Account"
+    },
+    "toasts": {
+      "deletedTitle": "Nabura ang account",
+      "deletedDescription": "Permanenteng nabura ang iyong account.",
+      "errorTitle": "Error"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Pagiging Nahahanap",
+    "sectionHeading": "Maging nahahanap ng mga bagong client",
+    "sectionDescription": "Maaari kang ilista ng Theralink sa aming pampublikong pahina na 'Maghanap ng therapist'. Ikaw ang magpapasya kung ililista ka. Agad na nagiging live ang mga pagbabago.",
+    "listMeLabel": "Ilista ako sa pahina ng Maghanap ng therapist ng Theralink",
+    "liveBadge": "Live",
+    "allFieldsRequired": "Kailangan ang lahat ng field para maging live. Agad na nase-save at muling nailalathala ang mga pagbabago.",
+    "displayNameLabel": "Pampublikong display name",
+    "photoLabel": "Larawan",
+    "modalityLabel": "Modality",
+    "modalityPlaceholder": "hal. Integrative",
+    "regionLabel": "Rehiyon o lungsod (UK)",
+    "regionPlaceholder": "hal. London, Manchester",
+    "bioLabel": "Pampublikong bio (2 pangungusap, hanggang 280 character)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Mga wikang sinasalita",
+    "accreditationBodyLabel": "Accreditation body",
+    "accreditationBodyPlaceholder": "hal. BACP",
+    "accreditationNumberLabel": "Registration number",
+    "showAccreditationLabel": "Ipakita ang aking accreditation sa publiko",
+    "focusAreasLabel": "Ang mga natutulungan ko",
+    "focusAreasPlaceholder": "Magdagdag ng sarili mo (hal. Postnatal anxiety). Pindutin ang Enter",
+    "sessionFormatLabel": "Format ng session",
+    "acceptingClientsLabel": "Kasalukuyang tumatanggap ng mga bagong client",
+    "saving": "Sine-save…",
+    "saveChanges": "I-save ang mga pagbabago",
+    "saveAndGoLive": "I-save at maging live",
+    "deleteProfileButton": "Burahin ang aking pampublikong profile",
+    "deleteProfileHint": "Aalisin ka sa Maghanap ng Therapist at buburahin ang mga detalye ng iyong pampublikong listing. Mananatiling buo ang iyong account.",
+    "confirmDeleteProfile": "Burahin ang iyong pampublikong profile?\n\nAalisin ka nito sa Maghanap ng Therapist at buburahin ang mga detalye ng iyong pampublikong listing (larawan, bio, focus area, atbp.). Hindi maaapektuhan ang iyong account at pribadong data. Maaari mong muling gawin ang iyong listing anumang oras.",
+    "modalitySuggestions": [
+      "Integrative",
+      "CBT",
+      "Psychodynamic",
+      "Person-centred",
+      "Humanistic",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "Ingles",
+      "Espanyol",
+      "Pranses",
+      "Aleman",
+      "Italyano",
+      "Portuges",
+      "Polish",
+      "Arabe",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Cantonese"
+    ],
+    "sessionFormats": {
+      "in_person": "Harapan",
+      "online": "Online",
+      "both": "Pareho"
+    },
+    "toasts": {
+      "updateFailedTitle": "Hindi ma-update ang iyong listing",
+      "notChangedTitle": "Hindi nagbago ang iyong listing",
+      "notChangedDescription": "Pakisubukang muli, o makipag-ugnayan sa support sa info@theralinkapp.me kung patuloy itong nangyayari.",
+      "liveTitle": "Live ka na sa Maghanap ng therapist",
+      "liveAddDetails": "Idagdag ang iyong mga detalye sa ibaba para makita ng mga client ang buong profile.",
+      "removedTitle": "Inalis sa pampublikong pahina",
+      "removedDescription": "Hindi ka lalabas sa Maghanap ng therapist.",
+      "uploadFailedTitle": "Nabigo ang pag-upload",
+      "allFieldsRequiredTitle": "Kailangan ang lahat ng field",
+      "allFieldsRequiredDescription": "Pakikumpleto ang bawat field bago maging live.",
+      "bioTooLongTitle": "Masyadong mahaba ang bio",
+      "bioTooLongDescription": "Panatilihin ang iyong bio sa ilalim ng 280 character.",
+      "errorTitle": "Error",
+      "savedNotListedTitle": "Na-save, pero hindi nakalista",
+      "liveClientsDescription": "Maaari ka nang mahanap at ma-message ng mga client.",
+      "profileDeletedTitle": "Nabura ang pampublikong profile",
+      "profileDeletedDescription": "Hindi ka na nakalista sa Maghanap ng Therapist.",
+      "savedTitle": "Na-save ang mga pagbabago",
+      "savedDescription": "Na-update ang iyong pampublikong profile."
+    },
+    "saved": "Na-save"
+  },
+  "notificationSettingsCard": {
+    "title": "Mga Notification",
+    "description": "Piliin kung anong mga update ang gusto mong matanggap.",
+    "dailyQuote": {
+      "label": "Isang sandali para ngayong araw",
+      "description": "Isang maikling pagninilay at banayad na paanyaya na mag-check in, sa oras na pipiliin mo sa ibaba"
+    },
+    "circleReminders": {
+      "label": "Mga Paalala sa Circle Session",
+      "description": "Maabisuhan bago ang iyong mga peer circle session"
+    },
+    "weeklySummary": {
+      "label": "Lingguhang Buod ng Progreso",
+      "description": "Isang lingguhang buod ng iyong paglalakbay sa kagalingan, tuwing Linggo sa oras na pipiliin mo sa ibaba"
+    },
+    "milestones": {
+      "label": "Mga Nakamit na Milestone",
+      "description": "Ipagdiwang kapag nakaabot ka ng mga bagong milestone"
+    },
+    "checkinReminder": {
+      "label": "Pang-araw-araw na Paalala sa Check-in",
+      "description": "Isang banayad na paalala na kumpletuhin ang iyong pang-araw-araw na check-in, sa oras na pipiliin mo sa ibaba"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Kailan ka namin dapat abutin?",
+    "description": "Piliin ang eksaktong oras para sa iyong pang-araw-araw na paalala sa check-in, pang-araw-araw na sandali, at lingguhang buod ng progreso. Isang banayad na paalala, ayon sa iskedyul mo, hindi sa amin.",
+    "sendLabel": "Ipadala ang aking mga paalala nang",
+    "helperText": "Sa iyong lokal na oras ({{timezone}}). I-on o i-off ang bawat paalala sa itaas.",
+    "toasts": {
+      "saveFailedTitle": "Hindi ma-save",
+      "saved": "Na-save"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "I-clear ang Kasaysayan ng Check-in",
+    "clearHistoryDescription": "Permanenteng burahin ang lahat ng iyong mood check-in",
+    "clearButton": "I-clear",
+    "retentionNotice": "Maaaring panatilihin ang ilang data na may kaugnayan sa kaligtasan alinsunod sa mga patakaran ng platform.",
+    "dialog": {
+      "title": "I-clear ang Kasaysayan ng Check-in?",
+      "description": "Permanente nitong buburahin ang lahat ng iyong mood check-in. Hindi na ito maaaring bawiin. Mare-reset ang iyong trend data at mga insight.",
+      "clearing": "Kini-clear...",
+      "confirm": "Oo, I-clear ang Kasaysayan"
+    },
+    "toasts": {
+      "clearedTitle": "Na-clear ang mga check-in",
+      "clearedDescription": "Nabura na ang iyong kasaysayan ng check-in.",
+      "errorTitle": "Error",
+      "errorDescription": "Hindi ma-clear ang mga check-in. Pakisubukang muli."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Mga Paalala",
+    "unsupportedDescription": "Hindi sinusuportahan ng device o browser na ito ang mga notification. Magagamit mo pa rin ang Theralink nang normal. Walang nakadepende sa mga paalala.",
+    "supportedDescription": "Mga banayad na paalala sa device na ito. Ikaw ang pipili ng oras, at maaari mong i-off ang lahat sa iisang switch.",
+    "master": {
+      "label": "Mga Notification",
+      "blockedDescription": "Hinarangan ng iyong browser. Payagan ang mga notification para sa Theralink sa settings ng iyong browser para i-on ang mga ito.",
+      "enabledDescription": "I-on ang mga paalala para sa device na ito."
+    },
+    "dailyReminder": {
+      "label": "Pang-araw-araw na paalala sa check-in",
+      "description": "Ipinapadala lamang kung hindi ka pa nakapag-check in."
+    },
+    "reminderTime": {
+      "label": "Oras ng paalala",
+      "description": "Ipinapadala sa iyong lokal na oras."
+    },
+    "weeklyProgress": {
+      "label": "Lingguhang progreso",
+      "description": "Isang pagtingin tuwing Linggo ng umaga kung kumusta ang iyong linggo."
+    },
+    "focusReminders": {
+      "label": "Mga paalala sa focus",
+      "description": "Kapag umabot sa dulo ng takdang panahon nito ang focus na pinili mo."
+    },
+    "toasts": {
+      "notEnabledTitle": "Hindi pinagana ang mga notification",
+      "blockedDescription": "Hinaharangan ng iyong browser ang mga notification para sa Theralink. Maaari mo itong payagan sa settings ng iyong browser.",
+      "genericFailDescription": "Hindi namin ma-on ang mga notification sa ngayon.",
+      "onTitle": "Naka-on ang mga notification",
+      "onDescription": "Ipapadala lamang namin ang pipiliin mo sa ibaba.",
+      "offTitle": "Naka-off ang mga notification"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Kalusugan ng seguridad",
+    "descriptionAllClear": "Maayos ang lahat. Ipapaalam namin sa iyo kung may kailangang bigyang-pansin.",
+    "descriptionIssues": "Ilang bagay na maaayos mo sa isang pindot para mapanatiling ligtas ang iyong account.",
+    "checking": "Sinusuri ang iyong account…",
+    "allClear": "Maayos ang lahat",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Hindi pa na-verify ang email",
+        "detail": "I-verify ang iyong email para mabawi ang iyong account kung sakaling mawalan ka ng access."
+      },
+      "resendLink": "Ipadala muli ang link",
+      "sending": "Ipinapadala…",
+      "twoStepOff": {
+        "title": "Naka-off ang two-step verification",
+        "detail": "Magdagdag ng code mula sa isang authenticator app sa bawat pag-sign in."
+      },
+      "turnOn": "I-on",
+      "staleSignIn": {
+        "title": "Matagal na mula noong huli kang nag-sign in",
+        "detail": "Mahigit 30 araw na. Mag-sign in muli para i-refresh ang iyong session."
+      },
+      "reauthenticate": "Mag-authenticate muli",
+      "changePassword": {
+        "title": "I-update ang iyong password",
+        "detail": "Magandang gawi tuwing ilang buwan. Pumili ng mahaba at natatangi."
+      },
+      "change": "Palitan"
+    },
+    "toasts": {
+      "verificationSentTitle": "Naipadala ang verification",
+      "verificationSentDescription": "Tingnan ang {{email}} para sa link.",
+      "resendFailedTitle": "Hindi maipadala muli"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Product tour",
+    "therapistDescription": "Isang paglilibot sa iyong console: mga client, kahilingan, session, tala, assignment at pagiging nahahanap.",
+    "clientDescription": "Isang paglilibot sa Theralink: mga check-in, Thera, iyong mga tool, mga guided track at progreso.",
+    "cta": "Ulitin ang tour"
+  },
+  "twoStepVerificationCard": {
+    "title": "Two-step verification",
+    "description": "Magdagdag ng karagdagang code mula sa isang authenticator app sa bawat pag-sign in. Mariing inirerekomenda para sa mga therapist account.",
+    "checking": "Sinusuri…",
+    "enabledLabel": "Naka-enable",
+    "turnOff": "I-off",
+    "notEnabledLabel": "Hindi naka-enable",
+    "setUp": "I-set up",
+    "confirmDisable": "I-off ang two-step verification? Mababawasan nito ang seguridad ng iyong account.",
+    "qrAlt": "QR code para sa two-step verification",
+    "manualCodeLabel": "O ilagay nang manu-mano ang code na ito:",
+    "codeLabel": "6-digit na code",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "I-verify at i-enable",
+    "dialog": {
+      "title": "I-set up ang two-step verification",
+      "description": "I-scan ang QR code gamit ang isang authenticator app (1Password, Authy, Google Authenticator), pagkatapos ay ilagay ang 6-digit na code na ipinapakita nito."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Naka-enable na",
+      "alreadyEnabledDescription": "Naka-on na ang two-step verification para sa account na ito.",
+      "enrollFailedTitle": "Hindi masimulan ang enrolment",
+      "enabledTitle": "Na-enable ang two-step verification",
+      "enabledDescription": "Hihingan ka ng code sa susunod mong pag-sign in.",
+      "verificationFailedTitle": "Nabigo ang verification",
+      "disableFailedTitle": "Hindi ma-disable",
+      "disabledTitle": "Na-off ang two-step verification"
+    }
+  }
+}
