@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "隱私",
+    "terms": "條款",
+    "contact": "聯絡我們",
+    "getHelp": "獲取幫助"
+  },
+  "backToHome": "返回首頁",
+  "secondaryContent": "次要內容",
+  "featureExplainer": {
+    "whatIsX": "{{title}}是什麼？",
+    "whatItIs": "這是什麼",
+    "whatItDoes": "它能做什麼",
+    "whenToUseIt": "何時使用"
+  },
+  "nextStep": {
+    "eyebrow": "下一步",
+    "defaultPrompt": "接下來你想做什麼？",
+    "checkIn": "簽到",
+    "journal": "寫下這件事",
+    "skill": "嘗試一項技巧",
+    "circle": "探索一個圈子",
+    "dashboard": "返回儀表盤"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "此頁面的用途"
+  }
+}

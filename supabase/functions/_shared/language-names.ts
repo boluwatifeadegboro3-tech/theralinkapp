@@ -13,6 +13,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   de: "German",
   ar: "Arabic",
   zh: "Chinese",
+  "zh-TW": "Chinese (Traditional)",
   hi: "Hindi",
   ja: "Japanese",
   ko: "Korean",

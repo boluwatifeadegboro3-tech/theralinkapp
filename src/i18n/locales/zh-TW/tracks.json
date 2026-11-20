@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "引導式課程",
+    "backToDashboard": "儀表盤"
+  },
+  "libraryPage": {
+    "pageTitle": "資料庫 · Theralink",
+    "pageDescription": "隨時可讀的文章和更長的課程。沒有課程壓力，點選當下能幫到你的內容即可。",
+    "heading": "資料庫",
+    "backAriaLabel": "返回",
+    "description": "一個可以隨時回來的地方，而不是一份教學大綱。這裡的內容不需要「完成」，點選當下能幫到你的內容即可。",
+    "programsTitle": "課程",
+    "programsDescription": "關於焦慮、情緒低落、情緒調節等主題的深度課程系列，可任意順序閱讀，不必擔心打斷連續記錄。",
+    "footer": "今天跳過也沒關係。",
+    "recentlyViewed": "最近檢視",
+    "allCategories": "全部",
+    "bookmarkAdd": "儲存",
+    "bookmarkRemove": "已儲存",
+    "categories": {
+      "anxiety": "焦慮",
+      "thinking": "思維",
+      "acceptance": "接納",
+      "emotions": "情緒",
+      "mood": "情緒狀態",
+      "burnout": "倦怠",
+      "sleep": "睡眠",
+      "self-compassion": "自我關懷",
+      "relationships": "人際關係",
+      "self-esteem": "自尊",
+      "boundaries": "界限",
+      "grief": "悲傷",
+      "healthy-habits": "健康習慣",
+      "trauma-informed": "創傷知情支援",
+      "loneliness": "孤獨感",
+      "life-transitions": "人生轉折",
+      "work-and-money": "工作與金錢",
+      "identity-and-meaning": "自我認同與生命意義",
+      "parenting": "親職教養"
+    }
+  },
+  "list": {
+    "recommended": "為您推薦",
+    "allTracks": "所有課程",
+    "progress": "{{percent}}% 完成",
+    "modules": "{{count}} 個單元",
+    "estimatedTime": "{{minutes}} 分鐘"
+  },
+  "module": {
+    "complete": "完成單元",
+    "markComplete": "標記為已完成",
+    "next": "下一單元",
+    "previous": "上一單元",
+    "practice": "立即練習",
+    "exercise": "練習",
+    "content": "內容",
+    "bookmark": "書籤",
+    "bookmarked": "已收藏",
+    "silentMode": "靜音模式",
+    "lowEnergy": "低能量選項",
+    "minimumAction": "最低限度可行行動"
+  },
+  "premium": {
+    "locked": "高階內容",
+    "upgrade": "升級以訪問",
+    "unlockAll": "解鎖所有課程"
+  },
+  "completion": {
+    "congratulations": "恭喜！",
+    "trackComplete": "您已完成此課程",
+    "nextSteps": "下一步是什麼？",
+    "exploreMore": "探索更多課程",
+    "returnToDashboard": "返回儀表盤"
+  },
+  "intro": {
+    "startTrack": "開始課程",
+    "continueTrack": "繼續課程",
+    "about": "關於此課程",
+    "whatYouWillLearn": "您將學到什麼",
+    "duration": "時長",
+    "difficulty": "難度"
+  },
+  "feedback": {
+    "howWasIt": "這個單元怎麼樣？",
+    "helpful": "有幫助",
+    "notHelpful": "沒有幫助",
+    "neutral": "一般",
+    "thankYou": "感謝您的反饋！"
+  },
+  "pacing": {
+    "adaptive": "自適應節奏",
+    "adjustedForYou": "根據您的精力水平進行調整",
+    "capacity": "當前能力"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "讓我們先穩定下來，再繼續前進。",
+    "slowMessage": "我們正在放慢節奏，這沒關係。",
+    "lowDaysCount": "狀態不佳的日子也算數，今天做到這樣就足夠了。"
+  },
+  "trackDetailView": {
+    "backToTracks": "返回課程列表",
+    "importantSafetyNoteTitle": "重要安全提示",
+    "crisisNoteBody": "如果您正處於危機中或有自我傷害的想法，請前往<1>立即獲取幫助</1>頁面獲取即時支援。",
+    "importantNoteTitle": "重要提示",
+    "addictionNoteBody": "本課程用於配合康復過程中的自助支援，並非專業治療的替代方案。某些成癮問題需要醫療監督以確保安全戒斷。如果您需要專業支援，請尋求合格從業者的幫助，或訪問<1>獲取幫助</1>頁面。",
+    "timeAnchorSuffix": "{{anchor}}錨點"
+  },
+  "names": {
+    "managing-anxiety": "管理焦慮",
+    "overcoming-depression": "克服抑鬱",
+    "building-self-worth": "建立自我價值",
+    "healing-relationships": "修復人際關係",
+    "beating-burnout": "戰勝倦怠",
+    "stopping-overthinking": "停止過度思考"
+  },
+  "bookmarkButton": {
+    "removedToast": "已從收藏中移除",
+    "addedToast": "已新增到收藏",
+    "errorTitle": "出錯了",
+    "errorDescription": "出現了一些問題，請重試。",
+    "saved": "已儲存",
+    "ariaRemove": "從收藏中移除",
+    "ariaAdd": "新增到收藏"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "找一個舒適的姿勢，讓肩膀放鬆下沉。",
+      "t15": "開始留意你的呼吸，無需刻意改變它。",
+      "t30": "每一次呼氣，都讓自己再多放鬆一點。",
+      "t45": "你做得很好，只需安住於此刻。",
+      "t60": "已經過半了，留意一下你身體現在的感覺。",
+      "t75": "讓任何念頭像雲一樣飄過。",
+      "t90": "把注意力帶回到這一刻。",
+      "t105": "快到了，你一直堅持了下來。"
+    },
+    "practiceComplete": "練習完成",
+    "stayedPresent": "你保持專注了 {{minutes}} 分鐘，這需要力量。",
+    "breatheIn": "吸氣...",
+    "hold": "屏息...",
+    "breatheOut": "呼氣...",
+    "noPressure": "沒有壓力，隨時可以關閉。"
+  },
+  "lessonCard": {
+    "audioIssueTitle": "音訊播放出現問題",
+    "srLessonNumber": "第 {{number}} 課：",
+    "ttsLessonIntro": "第 {{number}} 課。{{title}}。{{content}}。",
+    "ttsExercisePrefix": " 練習：{{name}}。",
+    "ttsPurposePrefix": "目的：{{purpose}}。",
+    "ariaLoadingAudio": "正在載入音訊",
+    "ariaPauseAudio": "暫停音訊",
+    "ariaPlayAudio": "播放本課音訊",
+    "exerciseLabel": "練習",
+    "purposeLabel": "目的：{{purpose}}",
+    "instructionsLabel": "操作說明"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "早晨",
+      "midday": "中午",
+      "evening": "傍晚",
+      "anytime": "任意時間"
+    },
+    "audioIssueTitle": "音訊播放出現問題",
+    "lessonFallbackTitle": "第 {{number}} 課",
+    "lessonProgress": "第 {{current}} 課，共 {{total}} 課",
+    "goToLesson": "前往第 {{number}} 課",
+    "previous": "上一課",
+    "next": "下一課",
+    "takeYourTime": "每一課都請慢慢來。",
+    "whyThisHappens": "為什麼會這樣",
+    "whatToDo": "該怎麼做",
+    "suggestedTime": "建議時間：{{time}}",
+    "estimatedDuration": "約 5 分鐘",
+    "todaysAction": "今日行動",
+    "lowEnergyPrefix": "如果今天感覺特別沉重，做到這一點也算數：",
+    "buildingPattern": "每次練習，你都在為自己的心智建立一種可以依靠的模式。",
+    "enoughForNow": "現在做到這些就足夠了。",
+    "pause": "暫停",
+    "listen": "收聽",
+    "ttsWhyThisHappens": "為什麼會這樣。",
+    "ttsWhatToDo": "該怎麼做。",
+    "ttsLowEnergyPrefix": "如果今天感覺特別沉重，做到這一點也算數：{{option}}"
+  },
+  "moduleFeedback": {
+    "question": "今天這個對你有幫助嗎？",
+    "subtitle": "您的真實反饋能幫助我們更好地支援您。",
+    "yes": "有幫助",
+    "somewhat": "有一點幫助",
+    "no": "沒有幫助",
+    "skip": "暫時跳過"
+  },
+  "moduleView": {
+    "backToTrack": "返回{{trackName}}",
+    "trackLessonProgress": "{{trackName}} · 第 {{current}} 課，共 {{total}} 課",
+    "practiceWithGuidance": "引導練習（2 分鐘）",
+    "completed": "已完成",
+    "markAsComplete": "標記為完成"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "這門課程能幫你解決什麼",
+      "midpoint": "已經過半了——記住你為什麼開始",
+      "completion": "你做到了——這就是你一直努力的方向"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "上次遇到困難時，這個方法幫助過你"
+  },
+  "timeAnchorBadge": {
+    "morning": "晨間錨點",
+    "midday": "午間重置",
+    "evening": "夜間放鬆",
+    "anytime": "任意時間"
+  },
+  "trackCompletionScreen": {
+    "title": "你完成了這門課程",
+    "showingUpCounts": "出現本身就很重要，你已經付出了努力。",
+    "whatNext": "接下來呢？",
+    "repeatLater": "以後再重複這門課程",
+    "repeatLaterDesc": "需要時隨時回來",
+    "startNext": "開始：{{trackName}}",
+    "recommendedNextStep": "推薦的下一步",
+    "joinCircle": "加入 {{circleName}}",
+    "circleLabel": "圈子 {{label}}",
+    "circleTime": "每{{day}} {{time}}",
+    "spotsAvailable_one": "還剩 {{count}} 個名額",
+    "spotsAvailable_other": "還剩 {{count}} 個名額",
+    "joinWaitlist": "加入候補名單",
+    "joinRelatedCircle": "加入相關同伴圈子",
+    "connectWithOthers": "與他人建立連線（可選）",
+    "returnToDashboard": "返回儀表板",
+    "days": {
+      "sunday": "週日",
+      "monday": "週一",
+      "tuesday": "週二",
+      "wednesday": "週三",
+      "thursday": "週四",
+      "friday": "週五",
+      "saturday": "週六"
+    }
+  },
+  "trackFinder": {
+    "heading": "告訴我們你現在正經歷什麼",
+    "placeholder": "例如：我總是一醒來就對上班感到恐懼",
+    "emptyText": "暫時沒有匹配的結果，試著直接說出你的感受，比如焦慮、悲傷或身心俱疲。",
+    "openLabel": "開啟這門課程"
+  },
+  "trackIntro": {
+    "helpsWith": "這門課程能幫你解決什麼",
+    "forLabel": "適合：",
+    "disclaimer": "這是自助內容，不是治療或醫療護理，也不能診斷或治療任何病症。如果您需要專業支援，請尋求合格提供者的幫助。",
+    "defaultOutcome": "這門課程能幫助你理解正在發生的事情，並在日常生活中邁出更好應對的一小步。",
+    "whoItsFor": {
+      "anxiety": "適合經常感到擔憂或有焦慮想法的人",
+      "depression": "適合正經歷情緒低落或感到與外界脫節的人",
+      "stress": "適合感到不堪重負或身心俱疲的人",
+      "transition": "適合正經歷重大人生變化或不確定性的人",
+      "relationships": "適合希望改善與他人關係的人",
+      "grief": "適合正處理失落或重大結束的人",
+      "selfWorth": "適合正在處理與自己關係的人",
+      "sleep": "適合休息或睡眠模式有困擾的人",
+      "addiction": "適合正努力重新掌控成癮或強迫行為模式的人",
+      "default": "適合尋求溫和、實用支援的任何人"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}}/{{total}} 個模組"
+  },
+  "trackToolsSection": {
+    "title": "課程工具",
+    "availableCount": "（{{count}} 個可用）",
+    "backToTools": "← 返回工具",
+    "intro": "支援你完成這門課程旅程的專項工具。",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "暴露階梯",
+          "description": "循序漸進地面對恐懼，並追蹤進展"
+        },
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "使用 CBT 方法審視並重新看待焦慮想法"
+        },
+        "worryTime": {
+          "name": "焦慮時段規劃器",
+          "description": "將擔憂限制在固定時間段內，避免它佔據你的一整天"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "職業倦怠自評",
+          "description": "從 3 個臨床維度衡量你的職業倦怠程度"
+        },
+        "energyAudit": {
+          "name": "精力審查",
+          "description": "梳理每天消耗和恢復你精力的因素"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "行為啟用記錄",
+          "description": "安排能帶來愉悅感和成就感的活動"
+        },
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "用證據挑戰消極的自動化思維"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "憂慮決策樹",
+          "description": "判斷一個擔憂是可採取行動的，還是需要放下的"
+        },
+        "ruminationTimer": {
+          "name": "反芻思維計時器",
+          "description": "將反芻思維限制在 10 分鐘內，然後轉移注意力"
+        },
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "透過審視想法背後的證據，打破思維迴圈"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "重新看待災難化或無益的壓力想法"
+        },
+        "worryTime": {
+          "name": "焦慮時段規劃器",
+          "description": "將壓力性思維限制在指定的時間段內"
+        },
+        "energyAudit": {
+          "name": "精力審查",
+          "description": "識別消耗你精力的因素，並恢復平衡"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "溝通模板",
+          "description": "針對困難對話的現成話術模板"
+        },
+        "boundaryBuilder": {
+          "name": "邊界建立工具",
+          "description": "定義、練習並追蹤你的個人邊界"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "內在批評者轉譯器",
+          "description": "將嚴苛的自我批評轉化為自我關懷的語言"
+        },
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "挑戰內在批評者用來攻擊你的那些信念"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP 技能",
+          "description": "DBT 生理調節技巧——快速緩解難以承受的情緒"
+        },
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "審視導致情緒失調的想法"
+        },
+        "ruminationTimer": {
+          "name": "反芻思維計時器",
+          "description": "將迴圈往復的情緒化想法限制在一段固定時間內"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "社交自信追蹤器",
+          "description": "設定並追蹤小型社交挑戰，逐步建立自信"
+        },
+        "innerCriticTranslator": {
+          "name": "內在批評者轉譯器",
+          "description": "應對讓社交場合更難應付的自我批評聲音"
+        },
+        "communicationTemplates": {
+          "name": "溝通模板",
+          "description": "用於開啟和維持對話的話術模板"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "專注時段規劃器",
+          "description": "番茄工作法式的專注時段，配合分心記錄以保護深度工作"
+        },
+        "ruminationTimer": {
+          "name": "反芻思維計時器",
+          "description": "防止思維迴圈打斷你的專注力"
+        },
+        "worryTime": {
+          "name": "焦慮時段規劃器",
+          "description": "將侵入性的擔憂暫放一邊，以免打斷專注"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "改變準備度評估表",
+          "description": "識別你所處的改變階段，以及推進所需的條件"
+        },
+        "worryTree": {
+          "name": "憂慮決策樹",
+          "description": "區分可採取行動的不確定性和超出你掌控範圍的事情"
+        },
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "挑戰關於這次變化意味著什麼的災難化想法"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "衝動衝浪計時器",
+          "description": "15 分鐘引導式技巧，幫助你渡過渴望而不付諸行動"
+        },
+        "behavioralActivation": {
+          "name": "行為啟用記錄",
+          "description": "用積極的活動取代衝動驅使的行為"
+        },
+        "thoughtChallenger": {
+          "name": "思維挑戰器",
+          "description": "挑戰導致復發前出現的自我合理化想法"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "由專家設計模組組成的結構化自助課程。",
+    "riskFlagNotice": "課程的訪問許可權暫時受限，請前往獲取幫助頁面。",
+    "saveProgressError": "無法儲存您的進度，請重試。",
+    "saveFeedbackError": "無法儲存您的反饋，但您的進度仍已被記錄。",
+    "premiumGate": {
+      "title": "引導課程是高階版功能",
+      "description": "解鎖所有引導式自助課程，透過結構化模組幫助你建立持久的技能。",
+      "features": [
+        "6+ structured learning tracks",
+        "Expert-designed modules",
+        "Progress tracking & milestones",
+        "Personalized pacing"
+      ]
+    }
+  }
+}

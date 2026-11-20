@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "立即尋求幫助",
+    "backToDashboard": "儀表盤"
+  },
+  "emergency": {
+    "title": "緊急服務",
+    "description": "如遇危及生命的情況，請撥打當地緊急電話尋求即時幫助。",
+    "call": "呼叫",
+    "police": "警察",
+    "ambulance": "救護車",
+    "fire": "消防",
+    "crisis": "危機熱線",
+    "international": "國際",
+    "usCanada": "美國和加拿大",
+    "uk": "英國",
+    "australia": "澳大利亞",
+    "worksInEU": "適用於歐盟及許多其他國家",
+    "policeFireMedical": "警察、消防、醫療",
+    "emergencyServices": "緊急服務",
+    "tapToCall": "點選號碼撥打電話。如果您不確定要使用哪個，請嘗試撥打112（在許多國家/地區適用）。"
+  },
+  "crisis": {
+    "title": "危機支援",
+    "subtitle": "如果您處於即時危險中，請致電緊急服務部門",
+    "hotlines": "危機熱線",
+    "text": "簡訊支援",
+    "chat": "線上聊天",
+    "emergencyNotice": "如果您感到不安全、有自殘念頭或可能傷害他人，請立即聯絡當地緊急電話。Theralink 無法提供緊急服務。"
+  },
+  "grounding": {
+    "title": "穩定情緒技巧",
+    "subtitle": "嘗試這些簡單的技巧，幫助您立即平靜神經系統。",
+    "tip1": "緩慢呼吸：吸氣4秒，呼氣6秒（重複5次）。",
+    "tip2": "說出你看到的5樣東西，感覺到的4樣東西，聽到的3樣東西。",
+    "tip3": "如果可能，移動到更安全、更明亮的地方。",
+    "breathing": "盒式呼吸法",
+    "breathingDesc": "吸氣4秒，屏氣4秒，呼氣4秒，屏氣4秒",
+    "fiveSenses": "5-4-3-2-1 感官技巧",
+    "fiveSensesDesc": "注意你看到的5樣東西，聽到的4樣東西，感覺到的3樣東西，聞到的2樣東西，嚐到的1樣東西",
+    "coldWater": "冷水",
+    "coldWaterDesc": "用冷水拍打臉部或手握冰塊"
+  },
+  "resources": {
+    "title": "有用資源",
+    "articles": "文章",
+    "videos": "影片",
+    "apps": "推薦應用",
+    "findSupportHeading": "在您所在的地方尋找支援",
+    "inCountry": "{{country}}的資源",
+    "globalResources": "全球資源",
+    "byCountry": "按國家/地區劃分的資源",
+    "visitWebsite": "訪問網站",
+    "varyByCountry": "緊急服務因國家/地區而異。",
+    "noResourcesNotice": "如果您處於即時危險中，請聯絡當地緊急電話。我們尚未列出{{country}}的特定危機資源。",
+    "howToFind": "如何尋求當地幫助：",
+    "searchTip": "搜尋「【您的國家】危機熱線」或「心理健康熱線」",
+    "hospitalTip": "聯絡當地醫院或醫療服務機構獲取緊急心理健康支援",
+    "generalEmergencyTip": "在許多國家/地區，通用緊急服務（如911、999或112）可以提供幫助",
+    "findHelpline": "查詢熱線 (findahelpline.com)"
+  },
+  "calm": {
+    "title": "立即平靜",
+    "subtitle": "緊急調節工具",
+    "startExercise": "開始練習",
+    "breathe": "與我一起呼吸",
+    "youAreSafe": "你是安全的"
+  },
+  "professional": {
+    "title": "專業幫助",
+    "findTherapist": "尋找治療師",
+    "talkToSomeone": "與某人交談",
+    "scheduleSession": "安排會話"
+  },
+  "safety": {
+    "title": "安全計畫",
+    "warningSigns": "警示跡象",
+    "copingStrategies": "應對策略",
+    "supportContacts": "支援聯絡人"
+  }
+}

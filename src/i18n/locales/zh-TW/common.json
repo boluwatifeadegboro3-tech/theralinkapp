@@ -1,0 +1,833 @@
+{
+  "nav": {
+    "home": "首頁",
+    "dashboard": "儀表板",
+    "tracks": "課程",
+    "circles": "圈子",
+    "skills": "技能",
+    "getHelp": "獲取幫助",
+    "thera": "Thera AI",
+    "profile": "個人資料",
+    "logout": "登出",
+    "login": "登入",
+    "signup": "註冊",
+    "findTherapist": "尋找治療師",
+    "therapistPortal": "治療師門戶",
+    "moderation": "管理",
+    "admin": "管理員",
+    "enterprise": "企業",
+    "checkIn": "簽到",
+    "clients": "客戶",
+    "org": "組織",
+    "moderate": "管理",
+    "back": "返回",
+    "crisis": "危機",
+    "resources": "資源",
+    "console": "控制檯",
+    "applyTherapist": "申請成為治療師",
+    "growth": "我的進步",
+    "reflections": "Reflections",
+    "progress": "進展",
+    "history": "歷史",
+    "getHelpNow": "立即獲取幫助"
+  },
+  "myTherapist": {
+    "toggleDetailsAriaLabel": "切換治療師詳情",
+    "title": "我的治療師",
+    "connected": "Connected",
+    "invitePending": "邀請待處理",
+    "connectionRequest": "治療師連線請求",
+    "wantsToConnect": "{{name}}想要與你建立聯絡",
+    "aTherapist": "一位治療師",
+    "accept": "Accept",
+    "decline": "Decline",
+    "acceptInvite": "接受邀請",
+    "connectionAccepted": "已接受治療師連線！",
+    "inviteDeclined": "已拒絕邀請",
+    "acceptFailedDescription": "接受邀請失敗。",
+    "declineFailedDescription": "拒絕邀請失敗。",
+    "inviteReceived": "收到治療師邀請",
+    "inviteDesc": "{{name}}邀請你建立聯絡。接受邀請，開始你的治療之旅。",
+    "viewDashboard": "檢視治療師儀表盤",
+    "messageBtn": "給治療師發訊息",
+    "exercises": "我的練習",
+    "sessions": "Sessions",
+    "noExercises": "尚未分配任何練習",
+    "noSessions": "沒有安排影片會談",
+    "backToDashboard": "返回儀表盤",
+    "noConnection": "未連線治療師",
+    "noConnectionDesc": "你目前沒有有效的治療師連線。請在儀表盤中接受邀請。",
+    "defaultName": "你的治療師",
+    "connectedSince": "自{{date}}起已連線",
+    "dueDate": "截止日期：{{date}}",
+    "statusCompleted": "Completed",
+    "statusInProgress": "進行中",
+    "statusPending": "Pending",
+    "invitationPending": "邀請待處理",
+    "invitationPendingDesc": "您與 {{name}} 建立連線的請求正等待對方接受。一旦對方接受，您就可以在此處傳送訊息和預約療程。",
+    "myTherapists": "我的治療師",
+    "disconnect": "斷開連線",
+    "disconnecting": "正在斷開連線…",
+    "disconnectConfirmTitle": "與 {{name}} 斷開連線？",
+    "disconnectConfirmDesc": "您將不再與該治療師共享簽到、任務或訊息。您可以之後透過邀請重新連線，此操作不會刪除您的帳戶或資料。",
+    "keepConnection": "保留連線",
+    "couldNotDisconnect": "無法斷開連線",
+    "disconnected": "已斷開連線",
+    "disconnectedDesc": "您已不再與該治療師連線。",
+    "yourPendingRequests": "您待處理的請求",
+    "awaitingTherapist": "等待治療師回應",
+    "cancelling": "正在取消…",
+    "requestCancelled": "請求已取消",
+    "couldNotCancelRequest": "無法取消請求。",
+    "availability": "可預約時間",
+    "start": "開始",
+    "markComplete": "標記為完成",
+    "useAvailabilityTab": "使用「可預約時間」標籤頁申請療程。",
+    "selectSlotDesc": "在下方選擇一個可用時段，向 {{name}} 申請療程。",
+    "noAvailability": "尚未設定可預約時間，請讓您的治療師更新其日程安排。",
+    "request": "申請",
+    "requestSession": "申請療程",
+    "proposedTime": "建議時間：",
+    "addNotePlaceholder": "為您的治療師新增留言（可選）…",
+    "sendRequest": "傳送申請",
+    "completeAssignment": "完成任務",
+    "completionNotePlaceholder": "分享您的反思或留言（可選）…",
+    "requestConfirmSoon": "您的治療師會盡快確認。",
+    "assignmentCompleted": "任務已完成！",
+    "couldNotCompleteAssignment": "無法完成任務。",
+    "couldNotSubmitRequest": "無法提交申請。",
+    "genericError": "出錯了",
+    "messageTherapist": "給你的治療師發訊息",
+    "requestReschedule": "請求改期",
+    "reschedulingSession": "正在為您 {{date}} 的會談改期——請在下方選擇新時間。",
+    "cancelReschedule": "取消",
+    "loadErrorDescription": "載入您與治療師的連線資訊時出現問題。請重試。"
+  },
+  "actions": {
+    "save": "儲存",
+    "cancel": "取消",
+    "continue": "繼續",
+    "back": "返回",
+    "next": "下一步",
+    "submit": "提交",
+    "close": "關閉",
+    "edit": "編輯",
+    "delete": "刪除",
+    "loading": "載入中...",
+    "tryAgain": "重試"
+  },
+  "errors": {
+    "generic": "出現問題",
+    "networkError": "網路錯誤。請檢查您的連線。",
+    "unauthorized": "您無權執行此操作。",
+    "completionNotSaved": "未能儲存到你的健康記錄——但此操作的進度仍已記錄。",
+    "feedbackNotSaved": "該反饋未能儲存——請重試。"
+  },
+  "time": {
+    "today": "今天",
+    "yesterday": "昨天",
+    "daysAgo": "{{count}}天前",
+    "weeksAgo": "{{count}}周前",
+    "monthsAgo": "{{count}}月前"
+  },
+  "disclaimer": {
+    "title": "重要提示",
+    "text": "Theralink不能替代專業心理健康治療。如果您處於危機中，請立即尋求幫助。"
+  },
+  "footer": {
+    "brandTagline": "療程之間的支援",
+    "colClients": "面向客戶",
+    "colTherapists": "面向治療師",
+    "colLegal": "法律資訊",
+    "linkHowItWorks": "使用方式",
+    "linkFaq": "常見問題",
+    "linkGetStarted": "開始使用",
+    "linkTherapistPage": "成為治療師",
+    "linkTherapistHowItWorks": "使用方式",
+    "linkTherapistPricing": "價格",
+    "linkEarlyAccess": "搶先體驗",
+    "linkTrustCentre": "信任中心",
+    "linkOfficialTheralink": "官方 Theralink",
+    "linkSecurityPrivacy": "安全與隱私",
+    "linkClinicalEvidence": "臨床證據",
+    "linkAiTransparency": "AI 透明度",
+    "linkPrivacyPolicy": "隱私政策",
+    "linkTerms": "使用條款",
+    "linkGdpr": "GDPR 宣告",
+    "linkDpia": "資料保護影響評估",
+    "linkIncidentResponse": "事件響應",
+    "builtFor": "為治療師及其客戶打造 · 英國",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "英國"
+  },
+  "questionnaire": {
+    "somethingElse": "其他...",
+    "tellUsMore": "請告訴我們更多...",
+    "selectAllThatApply": "選擇所有適用項",
+    "continueToSignUp": "繼續註冊",
+    "applyAsTherapist": "申請成為治療師",
+    "continue": "Continue",
+    "skip": "Skip",
+    "stepOf": "{{current}} / {{total}}",
+    "professionalPath": "🌿 你選擇了專業人士的路徑，我們會為你設定治療師帳戶",
+    "alreadyHaveAccount": "已經有帳戶了？登入",
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "上一步"
+  },
+  "aria": {
+    "sendFeedback": "傳送反饋",
+    "dismissInstallPrompt": "關閉安裝提示",
+    "mainNavigation": "主導航",
+    "circleActions": "小組操作",
+    "reportCircle": "舉報此小組的問題",
+    "theralinkHome": "Theralink 主頁",
+    "userActions": "使用者操作",
+    "settings": "Settings",
+    "dashboardInsights": "儀表盤洞察",
+    "dismiss": "Dismiss",
+    "dismissBanner": "關閉橫幅",
+    "notificationList": "通知列表",
+    "toggleMenu": "切換選單",
+    "featureInfo": "功能資訊",
+    "toggleSidebar": "切換側邊欄",
+    "pagination": "pagination",
+    "previousPage": "轉到上一頁",
+    "nextPage": "轉到下一頁",
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "關閉通知"
+  },
+  "pagination": {
+    "previous": "上一頁",
+    "next": "下一頁",
+    "morePages": "更多頁面"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "現在感覺不太好？",
+    "therapistConsoleAriaLabel": "治療師控制檯",
+    "adminConsoleAriaLabel": "管理員控制檯",
+    "openMenuAriaLabel": "開啟選單",
+    "settings": "設定",
+    "signOut": "登出"
+  },
+  "installPrompt": {
+    "inlineTitle": "在手機上安裝應用",
+    "iosInstructions": "點選<1>分享</1>，然後選擇<2>「新增到主螢幕」</2>，即可快速訪問，離線也能用。",
+    "androidInstruction": "將應用安裝到裝置上，快速訪問，離線也能使用。",
+    "floatingTitle": "將 Theralink 新增到手機主螢幕",
+    "floatingDescription": "將應用安裝到主螢幕，快速訪問，離線也能使用。",
+    "install": "安裝",
+    "notNow": "暫不安裝"
+  },
+  "seo": {
+    "landing": {
+      "title": "Theralink——現代治療的作業系統",
+      "description": "一個統一的強大平台，既是個人的私密庇護所，也是治療師的高效能客戶管理系統。"
+    },
+    "auth": {
+      "title": "登入或建立帳戶",
+      "description": "登入你的Theralink帳戶，或建立一個新帳戶，開啟通往情緒調節與心理清晰的旅程。"
+    },
+    "dashboard": {
+      "title": "你的儀表盤",
+      "description": "你的治療工具、引導式課程、專業支援和個人化下一步的空間。"
+    },
+    "checkIn": {
+      "title": "Daily Check-In",
+      "description": "短暫停下來留意自己的狀態，讓 Theralink 推薦合適的工具、課程或支援。"
+    },
+    "tracks": {
+      "title": "引導式學習路徑",
+      "description": "探索12條涵蓋焦慮、抑鬱、倦怠、人際關係和情緒調節的系統化自助路徑。"
+    },
+    "circles": {
+      "title": "同伴支援小組",
+      "description": "加入有主持引導的同伴支援小組，與經歷相似旅程的人建立聯絡。安全、系統、充滿支援。"
+    },
+    "skillLibrary": {
+      "title": "技能庫",
+      "description": "瀏覽並練習呼吸、著地、情緒調節和認知重構等應對技能。"
+    },
+    "getHelp": {
+      "title": "立即獲得幫助",
+      "description": "在你需要時，立即獲取危機資源、緊急聯絡人和即時著地技巧。"
+    },
+    "emergencyCalm": {
+      "title": "緊急平靜",
+      "description": "透過引導式呼吸、著地和身體掃描練習，幫助你在痛苦時刻恢復平靜。"
+    },
+    "supportChat": {
+      "title": "AI支援聊天",
+      "description": "與我們富有支援性的AI夥伴聊聊你心中所想，獲得個人化指導和應對策略。"
+    },
+    "profile": {
+      "title": "你的個人資料與設定",
+      "description": "管理你的帳戶設定、偏好、目標和隱私選項。"
+    },
+    "questionnaire": {
+      "title": "瞭解你",
+      "description": "回答幾個問題，幫助我們為你個人化Theralink的體驗。"
+    },
+    "onboarding": {
+      "title": "歡迎來到Theralink",
+      "description": "完成設定，開啟你的個人化情緒健康之旅。"
+    },
+    "journal": {
+      "title": "你的日誌",
+      "description": "一個私密空間，用於記錄支援你身心健康的個人筆記和反思。"
+    },
+    "reflections": {
+      "title": "我的反思",
+      "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
+    },
+    "activity": {
+      "title": "活動與連續記錄",
+      "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
+    },
+    "notFound": {
+      "title": "頁面未找到",
+      "description": "你要查詢的頁面不存在。返回主頁繼續瀏覽。"
+    },
+    "dpa": {
+      "title": "資料處理協議",
+      "description": "Theralink如何代表治療師處理個人資料，並符合英國GDPR及2018年資料保護法。"
+    },
+    "safeguarding": {
+      "title": "保護政策",
+      "description": "Theralink對面臨傷害風險使用者的保護方式，包括危機識別、升級流程和照護責任。"
+    },
+    "therapistAgreement": {
+      "title": "治療師協議",
+      "description": "規範治療師與Theralink平台之間專業關係的條款。"
+    },
+    "acceptableUse": {
+      "title": "可接受使用政策",
+      "description": "適用於所有Theralink使用者的平台規則和期望，包括禁止行為和執行措施。"
+    },
+    "progress": {
+      "title": "進展與洞察",
+      "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+    }
+  },
+  "contactPage": {
+    "title": "聯絡我們",
+    "subtitle": "有問題或想進一步瞭解？歡迎聯絡我們的團隊。",
+    "sendEmail": "給我們發郵件",
+    "backToHome": "返回首頁",
+    "meta": {
+      "title": "聯絡我們",
+      "description": "對 Theralink 有疑問嗎？聯絡我們的團隊——我們通常會在一個工作日內回覆。"
+    },
+    "openTicket": "提交支援工單"
+  },
+  "unsubscribePage": {
+    "title": "取消訂閱 Theralink 郵件",
+    "subtitle": "管理您的郵件偏好設定",
+    "noToken": "未提供取消訂閱令牌。",
+    "invalidToken": "令牌無效。",
+    "invalidOrExpired": "連結無效或已過期。",
+    "couldNotValidate": "無法驗證連結。",
+    "somethingWentWrong": "出現了一些問題。",
+    "validatingLink": "正在驗證連結…",
+    "confirmPrompt": "點選下方按鈕確認您不再希望接收這些郵件。",
+    "confirmButton": "確認取消訂閱",
+    "processing": "正在處理…",
+    "successMessage": "您已取消訂閱，我們不會再發郵件給您。",
+    "alreadyMessage": "您已經取消訂閱了。"
+  },
+  "appGuidePage": {
+    "title": "探索 Theralink",
+    "subtitle": "所有能為您提供支援的功能",
+    "everythingAvailable": "所有可供您使用的功能",
+    "notSureWhereToStart": "不確定從哪裡開始？",
+    "goByHowYouFeel": "根據您此刻的感受來選擇。",
+    "tailoredForGoals": "為您的目標量身定製",
+    "tipsTitle": "旅程小貼士",
+    "tips": {
+      "consistency": "<strong>堅持勝於強度</strong>。每天 2 分鐘的簽到比每月一次一小時更有價值。",
+      "startSmall": "<strong>從小處開始</strong>。選擇一個課程或一項技能，好好嘗試後再探索其他內容。",
+      "beHonest": "<strong>如實記錄</strong>。您的簽到內容是私密的，資料越真實，您獲得的洞察就越有價值。",
+      "askForHelp": "<strong>尋求幫助</strong>。隨時使用緊急平靜工具，沒有所謂「夠糟糕才能用」的門檻。"
+    },
+    "tags": {
+      "core": "核心功能",
+      "ai": "AI",
+      "tools": "工具",
+      "community": "社群",
+      "crisis": "危機",
+      "reflect": "反思",
+      "insights": "洞察",
+      "professional": "專業支援",
+      "programme": "課程"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "每日簽到",
+        "description": "不到一分鐘即可記錄您的心情和壓力，長期追蹤您的情緒模式。"
+      },
+      "talkToThera": {
+        "title": "與 Thera 交談",
+        "description": "您的 AI 夥伴全天候提供情緒支援、反思引導。"
+      },
+      "skillLibrary": {
+        "title": "技能庫",
+        "description": "循證的紮根、呼吸和認知重構練習，隨時可用。"
+      },
+      "guidedTracks": {
+        "title": "引導課程",
+        "description": "關於焦慮、職業倦怠、韌性等主題的分步治療模組。"
+      },
+      "peerCircles": {
+        "title": "同伴圈子",
+        "description": "加入小型的、有人管理的支援小組，與經歷相似的人同行。"
+      },
+      "emergencyCalm": {
+        "title": "緊急平靜",
+        "description": "在感到不堪重負的時刻，即刻獲得紮根工具和危機資源。"
+      },
+      "journal": {
+        "title": "日記",
+        "description": "自由、私密地書寫。引導式提示幫助您處理和反思。"
+      },
+      "myProgress": {
+        "title": "我的進展",
+        "description": "視覺化您的情緒旅程——連續記錄、心情趨勢和里程碑。"
+      },
+      "reflections": {
+        "title": "反思",
+        "description": "回顧您過往的反思，發現思維中反覆出現的主題。"
+      },
+      "findTherapist": {
+        "title": "尋找治療師",
+        "description": "與經過驗證的治療師建立連線，獲得專業、持續的支援。"
+      },
+      "stabilitySprint": {
+        "title": "穩定衝刺計畫",
+        "description": "為期 7 天的專注計畫，重建穩定性和健康的日常習慣。"
+      },
+      "getHelp": {
+        "title": "獲取幫助",
+        "description": "全球範圍內可用的危機資源、求助熱線和緊急聯絡方式。"
+      },
+      "breathingExercises": {
+        "title": "呼吸練習",
+        "description": "引導式呼吸模式，幫助減輕焦慮並調節神經系統。"
+      },
+      "moodInsights": {
+        "title": "心情洞察",
+        "description": "基於您的簽到模式和情緒資料生成的 AI 洞察。"
+      }
+    },
+    "goals": {
+      "manageAnxiety": "應對焦慮誘因，建立扎根技能，並逐步拓展您的舒適圈。",
+      "reduceStress": "學會及早識別壓力訊號，建立可持續的恢復習慣。",
+      "improveMood": "追蹤情緒模式，建立積極習慣，培養每日的幸福時刻。",
+      "buildResilience": "透過循證技巧，增強從挫折中恢復的能力。",
+      "betterSleep": "建立平靜的日常習慣，處理夜裡讓您難以入睡的想法。",
+      "handleBurnout": "識別職業倦怠的模式，保護自己的精力，重建有意義的投入感。",
+      "processEmotions": "學會與困難的感受共處、為其命名，並更從容地度過它們。",
+      "connectWithOthers": "在一個脆弱即是力量的安全社群中找到歸屬感。"
+    },
+    "meta": {
+      "title": "應用指南",
+      "description": "Theralink 全部功能的完整指南：治療工具、引導式課程、Thera AI、專業支援、進展等。"
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "登入",
+    "dashboard": "儀表板",
+    "heroBadge": "加入我們經過認證的治療師網路",
+    "heroTitle": "以你自己的方式，幫助他人療愈。",
+    "heroSubtitle": "加入 Theralink 的專業網路，透過循證工具、AI 輔助的療程準備以及實時情緒洞察，在療程之間為客戶提供支援。",
+    "joinedByTherapists": "已有來自 30 多個國家的治療師加入",
+    "applicationUnderReview": "申請稽核中",
+    "reviewingCredentials": "我們正在稽核您的資質，通常會在幾分鐘內、最長不超過 24 小時內透過郵件回覆您。",
+    "keepEyeOnInbox": "請留意您的收件箱，一旦做出決定，我們會立即通知您。",
+    "continueAsUser": "以普通使用者身份繼續使用 Theralink",
+    "applicationApproved": "申請已透過",
+    "welcomeToNetwork": "歡迎加入我們的網路！🎉",
+    "consoleReady": "您的治療師控制檯已準備就緒。開始邀請客戶、準備療程並追蹤進展吧。",
+    "openConsole": "開啟治療師控制檯",
+    "applicationNotApproved": "申請未透過",
+    "thankYouForApplying": "感謝您申請加入 Theralink。",
+    "notApprovedExplanation": "在稽核您的申請後，我們目前暫時無法批准。這可能是由於資訊缺失、驗證要求未滿足，或不符合我們目前的資格標準。",
+    "feedback": "反饋意見",
+    "updateAndReapply": "更新申請並重新提交",
+    "believeErrorContact": "如果您認為此決定有誤，請<link>聯絡 Theralink 團隊</link>。",
+    "contactTheralinkTeam": "聯絡 Theralink 團隊",
+    "applicationRevoked": "治療師許可權已被移除",
+    "accessRemovedTitle": "你的治療師許可權已被移除",
+    "accessRemovedExplanation": "你的治療師控制檯許可權已被移除。你仍可以作為客戶使用 Theralink，如有疑問請聯絡我們。",
+    "statusCheckFailed": "檢查你的申請時出了點問題。可能是你的網路連線，也可能是我們這邊的問題。",
+    "tryAgain": "重試",
+    "startApplication": "開始申請",
+    "freeToApply": "免費申請 · 無需承諾",
+    "whyJoinTitle": "為什麼加入 Theralink？",
+    "benefits": {
+      "reachClients": {
+        "title": "觸達更多客戶",
+        "description": "與正在積極尋求心理健康支援的人們建立聯絡。"
+      },
+      "flexiblePractice": {
+        "title": "靈活執業",
+        "description": "按自己的日程安排工作，可選擇遠端療程。"
+      },
+      "competitiveRates": {
+        "title": "有競爭力的收費",
+        "description": "自行設定收費標準，保留全部收入。"
+      },
+      "verifiedPlatform": {
+        "title": "經過驗證的平台",
+        "description": "加入一個經過完整資質驗證的可信社群。"
+      }
+    },
+    "howItWorksTitle": "使用方式",
+    "howItWorksSubtitle": "從申請到第一位來訪者，共四個步驟。",
+    "steps": {
+      "apply": {
+        "title": "申請",
+        "description": "提交您的資質證明和專業背景"
+      },
+      "review": {
+        "title": "稽核",
+        "description": "我們的團隊稽核您的申請（通常在幾分鐘內，最長不超過 24 小時）"
+      },
+      "verify": {
+        "title": "驗證",
+        "description": "完成一次簡短的資質驗證通話"
+      },
+      "start": {
+        "title": "開始",
+        "description": "訪問您的控制檯並開始與客戶建立聯絡"
+      }
+    },
+    "requirementsTitle": "要求條件",
+    "requirements": [
+      "Licensed mental health professional (Therapist, Counselor, Psychologist)",
+      "Valid credentials from a recognised institution",
+      "Minimum 2 years of clinical experience",
+      "Commitment to ethical practice and client safety",
+      "Ability to provide remote sessions"
+    ],
+    "readyToMakeDifference": "準備好帶來改變了嗎？",
+    "joinNetworkDesc": "加入我們經過驗證的治療師網路，幫助人們走上情緒健康的旅程。",
+    "applyNow": "立即申請",
+    "pricingTitle": "簡單透明的定價",
+    "pricingSubtitle": "免費開始使用。僅當您的客戶數量超出限制時才需要升級。",
+    "billedAnnually": "按年計費",
+    "pricingFootnote": "價格以英鎊計。客戶始終免費使用 Theralink——您永遠不會代他們被收費。隨時可取消。",
+    "meta": {
+      "title": "治療師專區",
+      "description": "加入 Theralink 治療師網路——透過 AI 驅動的療程準備、可分配的工具和實時洞察，在療程之間持續支援您的客戶。申請完全免費。"
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "以下哪項最能描述你？",
+      "therapist": "我是治療師或臨床工作者",
+      "counsellor": "我是心理諮詢師或心理學家",
+      "coach": "我是教練或健康顧問",
+      "client": "我是正在尋求支援的客戶",
+      "organisation": "我代表一家診所或機構",
+      "exploring": "只是來了解一下Theralink"
+    },
+    "clientGoals": {
+      "question": "是什麼讓你來到Theralink？",
+      "anxiety": "焦慮與擔憂",
+      "stress": "壓力與倦怠",
+      "depression": "情緒低落或抑鬱",
+      "relationships": "人際關係困擾",
+      "self_worth": "自我價值與自信",
+      "trauma": "創傷與過往經歷",
+      "life_change": "人生轉變與變化",
+      "general": "整體心理健康"
+    },
+    "clientPreference": {
+      "question": "你在尋找哪種支援？",
+      "therapist": "與治療師或諮詢師合作",
+      "self_guided": "自助工具與練習",
+      "peer_support": "同伴支援與小組活動",
+      "ai_companion": "AI-powered check-ins & chat support",
+      "not_sure": "還不確定，正在瞭解中"
+    },
+    "therapistGoals": {
+      "question": "你希望Theralink幫你解決什麼問題？",
+      "client_engagement": "提升客戶參與度與治療效果",
+      "session_prep": "更快地準備會談",
+      "emotional_support": "為客戶提供情緒調節工具",
+      "between_sessions": "在會談之間支援客戶",
+      "group_work": "開展團體治療或小組活動",
+      "marketplace": "透過市場平台獲得新客戶"
+    },
+    "therapistPreference": {
+      "question": "你主要以什麼方式執業？",
+      "solo": "獨立私人執業",
+      "clinic": "診所或團體執業",
+      "organisation": "機構或員工健康專案",
+      "remote": "完全遠端／遠端醫療"
+    },
+    "context": {
+      "question": "在開始之前，還有什麼想讓我們知道的嗎？",
+      "placeholder": "可選填寫。分享任何有助於我們為你個人化體驗的資訊。",
+      "therapistPlaceholder": "可選填寫。介紹一下你的執業情況、客戶群體或目標。"
+    }
+  },
+  "lensToggle": {
+    "ariaLabel": "按您當前關注的內容篩選",
+    "focused": "已聚焦",
+    "all": "全部"
+  },
+  "privacyNote": {
+    "short": "僅對您可見。",
+    "full": "Theralink 內容僅對您本人可見。"
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "最近",
+      "headingEmphasis": "在想什麼？",
+      "subtitle": "選擇至少一項此刻真實感受到的內容。這將影響您的每日關注重點，您可以隨時更改。",
+      "customPlaceholder": "新增您自己的內容…",
+      "addButton": "新增"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "抱歉！頁面未找到",
+    "returnHome": "返回首頁"
+  },
+  "notificationsPage": {
+    "pageTitle": "通知 · Theralink",
+    "pageDescription": "所有需要您關注的內容，一目瞭然。",
+    "back": "返回",
+    "markAllRead": "全部標記為已讀",
+    "heading": "通知",
+    "subheading": "只有真實的事件，我們絕不會因您「不活躍」而打擾您。",
+    "catchingUp": "正在為您載入最新內容…",
+    "allCaughtUp": "您已檢視全部內容。",
+    "willLetYouKnow": "一旦有需要您關注的事情，我們會立即通知您。",
+    "today": "今天",
+    "thisWeek": "本週",
+    "earlier": "更早",
+    "dismiss": "關閉",
+    "notificationSettings": "通知設定"
+  },
+  "oauthCallback": {
+    "completing": "正在完成連線…",
+    "unknownProvider": "未知的整合服務提供商。",
+    "providerError": "服務提供商錯誤：{{error}}",
+    "missingCode": "缺少授權程式碼或狀態引數，請重試。",
+    "connectFailed": "無法連線該整合，請重試或發郵件至 info@theralinkapp.me。",
+    "connected": "已連線",
+    "connectedDescription": "連線成功。",
+    "connecting": "正在連線…",
+    "connectionFailed": "連線失敗"
+  },
+  "unsubscribe": {
+    "processingTitle": "正在處理...",
+    "processingBody": "請稍候。",
+    "successTitle": "您已取消訂閱",
+    "successBody": "您將不再收到 Theralink 的提醒郵件。歡迎您隨時回來。",
+    "goToTheralink": "前往 Theralink",
+    "errorTitle": "連結無效",
+    "errorBody": "該取消訂閱連結無效或已過期。如需幫助，請聯絡 info@theralinkapp.me。"
+  },
+  "feelingPathways": {
+    "heading": "我現在感覺……",
+    "subheading": "不確定從哪裡開始？選擇最符合您當下感受的選項。",
+    "thenExplore": "接下來可以嘗試：{{action}}",
+    "anxious": {
+      "feeling": "焦慮或擔憂",
+      "primaryAction": "5-4-3-2-1 紮根練習",
+      "secondaryAction": "焦慮重置課程"
+    },
+    "overwhelmed": {
+      "feeling": "不堪重負或有壓力",
+      "primaryAction": "呼吸練習",
+      "secondaryAction": "職業倦怠恢復課程"
+    },
+    "sad": {
+      "feeling": "悲傷或低落",
+      "primaryAction": "與 Thera 聊聊",
+      "secondaryAction": "心情與抑鬱課程"
+    },
+    "lonely": {
+      "feeling": "孤獨或與人疏離",
+      "primaryAction": "加入同伴圈子",
+      "secondaryAction": "連線課程"
+    },
+    "stuck": {
+      "feeling": "陷入困境或過度思慮",
+      "primaryAction": "思維重置",
+      "secondaryAction": "認知技能"
+    },
+    "crisis": {
+      "feeling": "正處於危機中",
+      "primaryAction": "緊急平靜工具",
+      "secondaryAction": "獲取幫助資源"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "邀請連結或程式碼",
+    "helper": "您的治療師可以在自己的 Theralink 帳戶中分享邀請連結或短程式碼。",
+    "skipForNow": "暫時跳過",
+    "placeholder": "貼上連結或輸入 8 位程式碼",
+    "connect": "連線",
+    "connected": "已連線",
+    "connectedTo": "您現在已與 {{name}} 建立連線。",
+    "defaultTherapistName": "您的治療師",
+    "tryAgain": "重試",
+    "reasons": {
+      "expired": "該邀請已過期，請讓您的治療師傳送一個新邀請。",
+      "email_mismatch": "該邀請是發給另一個郵箱地址的，請讓您的治療師重新傳送到此郵箱。",
+      "accepted": "該邀請已被使用。如果您尚未建立連線，請申請一個新邀請。",
+      "declined": "該邀請已被拒絕，請讓您的治療師傳送一個新邀請。",
+      "cancelled": "該邀請已被撤回，請讓您的治療師傳送一個新邀請。",
+      "revoked": "該邀請已被撤回，請讓您的治療師傳送一個新邀請。",
+      "inviter_not_verified_therapist": "該治療師的資質仍在稽核中，其帳戶獲批後您即可建立連線。",
+      "unauthenticated": "請重新登入後再新增程式碼。",
+      "empty": "請先輸入程式碼或連結。",
+      "already_used": "該程式碼已被其他人使用。請讓你的治療師分享一個新的程式碼。"
+    },
+    "fallbackError": "該程式碼不匹配。請檢查後重試，或讓您的治療師重新傳送。您也可以之後在設定中新增。"
+  },
+  "lifeExperiencesSheet": {
+    "title": "您正在經歷的事情",
+    "pickAnything": "選擇任何符合您真實感受的內容，您可以隨時更改。",
+    "selectedCount": "已選擇 {{count}} 項",
+    "clearAll": "全部清除",
+    "cancel": "取消",
+    "saving": "正在儲存…",
+    "save": "儲存",
+    "saveErrorTitle": "儲存失敗",
+    "savedTitle": "已儲存",
+    "savedDescription": "正在根據您正在經歷的事情重新整理今日關注重點。"
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "將 Theralink 新增到主螢幕",
+    "title": "將 Theralink 新增到主螢幕",
+    "iosHintBefore": "點選",
+    "iosHintAfter": "然後選擇「新增到主螢幕」以獲得完整體驗。",
+    "tagline": "更快捷的訪問，就像使用真正的應用一樣。",
+    "addToHomeScreen": "新增到主螢幕",
+    "dismiss": "關閉",
+    "tapToAdd": "點選此處將 Theralink 新增到主螢幕，獲得最佳體驗。",
+    "iosSteps": "點選「分享」，然後選擇「新增到主螢幕」。"
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "前往儀表板",
+      "goToHome": "前往首頁",
+      "title": "出現了一些問題",
+      "body": "抱歉，出現了意外情況。請重新載入此頁面或返回首頁。",
+      "tryAgain": "重試"
+    },
+    "pageBoundary": {
+      "body": "此部分內容無法載入。",
+      "retry": "重試"
+    },
+    "offlineIndicator": {
+      "offline": "您當前處於離線狀態，部分功能可能受限。",
+      "pendingSync_one": "{{count}} 條簽到記錄等待同步",
+      "pendingSync_other": "{{count}} 條簽到記錄等待同步",
+      "syncNow": "立即同步"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "緩解身體的壓力反應",
+      "calm_body": "讓身體平靜下來",
+      "make_sense": "理清我的想法",
+      "be_heard": "希望被傾聽",
+      "overwhelmed": "感到不知所措",
+      "relationships": "人際關係壓力",
+      "self_worth": "自我價值",
+      "work": "工作壓力",
+      "sleep": "睡眠困擾",
+      "anxious": "焦慮",
+      "anger": "憤怒",
+      "grief": "悲傷與失去",
+      "hopeful": "充滿希望",
+      "grateful": "感恩",
+      "lonely": "孤獨",
+      "numb": "麻木 / 脫節",
+      "evening_ritual": "晚間儀式",
+      "head": "頭部",
+      "throat_chest": "喉嚨 / 胸口",
+      "stomach": "胃部",
+      "shoulders": "肩膀 / 上背部",
+      "hands": "手部",
+      "legs": "腿部 / 腳部"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "Theralink 有新版本可用。",
+    "refresh": "重新整理",
+    "offlineReady": "Theralink 現已可離線使用。"
+  },
+  "idleLogout": {
+    "warningTitle": "您還在嗎？",
+    "warningBody": "您已有一段時間沒有操作。為保護您的隱私，我們將在 {{count}} 秒後為您登出。",
+    "stayButton": "保持登入",
+    "signOutButton": "立即登出",
+    "signedOutToast": "由於長時間未操作，您已被登出。"
+  },
+  "supportTickets": {
+    "title": "支援工單",
+    "description": "提交關於錯誤、帳單或帳戶問題的工單，並在此處跟蹤回覆。",
+    "newTicket": "新建工單",
+    "subjectLabel": "主題",
+    "categoryLabel": "類別",
+    "messageLabel": "描述問題",
+    "creating": "建立中…",
+    "create": "建立工單",
+    "createdTitle": "工單已建立",
+    "createError": "無法建立工單，請重試。",
+    "empty": "您還沒有提交任何支援工單。",
+    "backToList": "返回工單列表",
+    "supportTeam": "支援團隊",
+    "you": "您",
+    "replyPlaceholder": "輸入回覆…",
+    "send": "傳送",
+    "sending": "傳送中…",
+    "sendError": "無法傳送您的回覆，請重試。",
+    "category": {
+      "bug": "錯誤報告",
+      "billing": "帳單",
+      "account": "帳戶",
+      "therapist": "治療師連線",
+      "other": "其他"
+    },
+    "status": {
+      "open": "待處理",
+      "in_progress": "處理中",
+      "resolved": "已解決"
+    }
+  },
+  "reset": {
+    "urgentHelp": "身處危險？立即獲得緊急幫助",
+    "introTitle": "讓我們慢下來",
+    "introBody": "一分鐘。三次緩慢呼吸讓身體安定，再做一個簡短的著陸練習。免費，無需註冊。",
+    "start": "開始",
+    "breathCount": "第 {{current}} / {{total}} 次呼吸",
+    "breatheIn": "用鼻子吸氣",
+    "secondSip": "再短短吸一口",
+    "breatheOut": "用嘴長而緩慢地呼氣",
+    "skip": "跳到著陸練習",
+    "stepCount": "第 {{current}} / {{total}} 步",
+    "groundSteps": [
+      "Name 5 things you can see",
+      "Notice 4 things you can feel, like your feet on the floor",
+      "Listen for 3 things you can hear",
+      "Find 2 things you can smell",
+      "Notice 1 thing you can taste"
+    ],
+    "takeTime": "慢慢來。準備好了就點一下。",
+    "next": "下一步",
+    "done": "完成",
+    "afterTitle": "你停下來了，做得很好",
+    "afterBody": "Theralink 對個人免費。記錄你的感受，把這樣的工具留在身邊，慢慢看清什麼對你有幫助。",
+    "createAccount": "建立免費帳戶",
+    "again": "再做一次",
+    "disclaimer": "Theralink 不是緊急服務。如果你可能傷害自己或他人，",
+    "disclaimerLink": "請立即尋求緊急幫助"
+  }
+}

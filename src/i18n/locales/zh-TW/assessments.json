@@ -1,0 +1,318 @@
+{
+  "title": "臨床評估",
+  "subtitle": "循證心理健康篩查",
+  "backToDashboard": "儀表盤",
+  "types": {
+    "phq9": "PHQ-9 抑鬱症",
+    "gad7": "GAD-7 焦慮症",
+    "burnout": "職業倦怠評估"
+  },
+  "start": "開始評估",
+  "continue": "繼續評估",
+  "retake": "重新評估",
+  "lastTaken": "上次測量於 {{date}}",
+  "questions": {
+    "instructions": "在過去的2周裡，您多久會被以下事情困擾一次？",
+    "previous": "上一個",
+    "next": "下一個",
+    "submit": "提交",
+    "questionOf": "問題 {{current}} 共 {{total}}"
+  },
+  "options": {
+    "notAtAll": "完全沒有",
+    "severalDays": "幾天",
+    "moreThanHalf": "超過一半時間",
+    "nearlyEveryDay": "幾乎每天"
+  },
+  "results": {
+    "title": "您的結果",
+    "score": "分數",
+    "severity": "嚴重程度",
+    "minimal": "輕微",
+    "mild": "輕度",
+    "moderate": "中度",
+    "moderatelySevere": "中度偏重",
+    "severe": "重度",
+    "recommendations": "建議",
+    "history": "評估歷史",
+    "trends": "隨時間變化趨勢",
+    "improvement": "改善",
+    "decline": "惡化",
+    "noChange": "無變化",
+    "yourScore": "你的得分",
+    "zoneHealthy": "健康",
+    "trendImproving": "正在改善",
+    "trendNeedsAttention": "需要關注",
+    "trendStable": "穩定",
+    "subscaleScores": "子量表得分",
+    "dass21Norm": "分數已翻倍以匹配DASS-42常模（應用×2倍數）",
+    "subscaleDepression": "抑鬱",
+    "subscaleAnxiety": "焦慮",
+    "subscaleStress": "壓力",
+    "yourResponses": "你的回答",
+    "notAvailable": "無資料",
+    "disclaimerLabel": "免責宣告：",
+    "disclaimerText": "此篩查工具不是診斷工具。應與合格的醫療專業人員討論結果，以進行適當的評估和獲取治療建議。"
+  },
+  "reminder": {
+    "title": "評估提醒",
+    "message": "距離您上次評估已有 {{days}} 天",
+    "takeNow": "立即評估",
+    "later": "稍後提醒我",
+    "disable": "禁用提醒"
+  },
+  "disclaimer": {
+    "title": "重要提示",
+    "text": "這些評估僅用於篩查目的，不構成醫學診斷。請諮詢醫療保健專業人員以獲得正確評估。"
+  },
+  "history": {
+    "cardTitle": "評估歷史",
+    "countLabel": "{{count}} 次{{name}}評估",
+    "noneYet": "還沒有{{name}}評估記錄",
+    "takeFirst": "進行您的第一次評估",
+    "scoreLabel": "得分：{{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "在過去兩週中，以下情況出現的時間比例是……",
+    "introDass21": "在過去一週中，請評估每項描述與您的符合程度：",
+    "introCore10": "在過去一週中，以下描述對您來說有多真實？",
+    "introDefault": "在過去兩週中，您有多經常受到以下困擾：",
+    "importantQuestion": "重要問題",
+    "selfHarmNotice": "如果你有自我傷害的想法，請立即尋求幫助。點選下方查詢適用於你所在國家/地區的危機資源，或聯絡當地的緊急服務。",
+    "point_one": "{{count}} 分",
+    "point_other": "{{count}} 分",
+    "submitting": "正在提交...",
+    "completeAssessment": "完成評估",
+    "saveErrorTitle": "無法儲存您的答案",
+    "saveErrorDescription": "儲存此次評估時出現問題，請重試。",
+    "cancelConfirmTitle": "要停止此次評估嗎？",
+    "cancelConfirmDescription": "到目前為止的回答將不會被儲存。",
+    "cancelConfirmKeepGoing": "繼續",
+    "cancelConfirmDiscard": "停止並放棄",
+    "eyebrow": "自查"
+  },
+  "trend": {
+    "trendTitle": "{{name}}趨勢",
+    "needMoreData": "完成至少 2 次評估以檢視您的趨勢",
+    "notEnoughData": "資料不足，無法顯示趨勢",
+    "scoresOverTime": "您的{{name}}得分變化趨勢",
+    "pointsChange": "{{arrow}} {{amount}} 分",
+    "scoreTooltip": "得分：{{score}} / {{max}}",
+    "zoneMinimal": "輕微",
+    "zoneMild": "輕度",
+    "zoneModerate": "中度",
+    "zoneModSevere": "中重度",
+    "zoneSevere": "重度",
+    "zoneLow": "偏低",
+    "zoneGood": "良好"
+  },
+  "assessmentsPage": {
+    "historyTitle": "評估歷史",
+    "assessmentMetaTitle": "{{name}}評估",
+    "metaDescription": "使用經過驗證的臨床篩查工具追蹤您的心理健康狀況",
+    "intro": "循證篩查工具。結果完全保密，僅與您連線的治療師共享。",
+    "lastScore": "最近得分：",
+    "viewAllHistory": "檢視全部歷史",
+    "viewAllHistoryDesc": "回顧過往評估，追蹤您的進展變化",
+    "viewHistory": "檢視歷史",
+    "takesAbout": "本次評估大約需要 {{minutes}} 分鐘。",
+    "questionsCount": "{{count}} 道題目",
+    "scoredRange": "每題評分 0–{{max}}，滿分 {{maxScore}}。",
+    "higherScoresBetter": "得分越高代表健康狀態越好。",
+    "threeSubscales": "包含三個子量表：抑鬱、焦慮和壓力。",
+    "core10Range": "平均分 ≤1.0 屬於健康範圍。",
+    "privacyNote": "您的答案完全保密，僅您本人及與您連線的治療師可見。",
+    "previousResult": "上次結果",
+    "cancel": "取消",
+    "badges": {
+      "depression": "抑鬱",
+      "anxiety": "焦慮",
+      "wellbeing": "幸福感",
+      "dass21": "抑鬱 · 焦慮 · 壓力",
+      "core10": "心理困擾",
+      "ors": "療程結果",
+      "srs": "治療聯盟"
+    },
+    "descriptions": {
+      "phq9": "患者健康問卷-9（PHQ-9）。抑鬱症篩查的黃金標準",
+      "gad7": "廣泛性焦慮障礙量表-7（GAD-7）。經過驗證的焦慮嚴重程度測量工具",
+      "who5": "世界衛生組織幸福感指數（WHO-5）。衡量積極心理幸福感",
+      "dass21": "DASS-21。三個經過驗證的子量表整合於一次綜合評估",
+      "core10": "CORE-10。與 BACP 標準一致、在英國治療中廣泛使用的心理困擾測量工具",
+      "ors": "ORS。用於每次療程開始時的簡短 4 項結果測量",
+      "srs": "SRS。用於每次療程結束時的簡短 4 項聯盟測量"
+    }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "患者健康問卷-9",
+      "description": "用於評估抑鬱嚴重程度的經過驗證的篩查工具"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "廣泛性焦慮障礙量表-7",
+      "description": "用於評估焦慮嚴重程度的經過驗證的篩查工具"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "世界衛生組織幸福感指數",
+      "description": "用於衡量積極心理幸福感的經過驗證的量表"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "抑鬱焦慮壓力量表（21項）",
+      "description": "透過三個經過驗證的子量表衡量抑鬱、焦慮和壓力"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "常規評估臨床結果量表（10項）",
+      "description": "與英國BACP接軌的一般心理困擾量表，在英國心理治療中廣泛使用"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "結果評定量表",
+      "description": "一種簡短的4項視覺模擬量表，用於評估來訪者的功能狀態。用於每次會談開始時"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "會談評定量表",
+      "description": "一種簡短的4項視覺模擬量表，用於評估治療聯盟。用於每次會談結束時"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "做事時提不起勁或沒有興趣",
+      "2": "感到心情低落、沮喪或絕望",
+      "3": "入睡困難、睡不安穩或睡眠過多",
+      "4": "感覺疲倦或沒有活力",
+      "5": "食慾不振或吃太多",
+      "6": "覺得自己很糟。或覺得自己是個失敗者，或讓自己/家人失望",
+      "7": "對事物專注有困難，例如閱讀報紙或看電視時",
+      "8": "動作或說話速度緩慢到別人已經察覺？或正好相反。煩躁或坐立不安、動來動去的情況超過平常",
+      "9": "有不如死掉或用某種方式傷害自己的念頭"
+    },
+    "gad7": {
+      "1": "感覺緊張、焦慮或急躁",
+      "2": "不能停止或控制擔憂",
+      "3": "對各種各樣的事情擔憂過多",
+      "4": "很難放鬆下來",
+      "5": "煩躁不安，坐立不安到難以靜坐",
+      "6": "容易生氣或煩躁",
+      "7": "感到害怕，好像有可怕的事即將發生"
+    },
+    "who5": {
+      "1": "我感覺開朗愉快",
+      "2": "我感覺平靜而放鬆",
+      "3": "我感覺積極而有活力",
+      "4": "我醒來時感覺清醒而休息充分",
+      "5": "我的日常生活充滿了讓我感興趣的事情"
+    },
+    "dass21": {
+      "1": "我很難讓自己平靜下來",
+      "2": "我感到口乾",
+      "3": "我完全無法體驗到任何積極的感受",
+      "4": "我感到呼吸困難（例如呼吸急促，或在沒有體力消耗時感到氣短）",
+      "5": "我很難鼓起幹勁去做事情",
+      "6": "我傾向於對情況反應過度",
+      "7": "我感到顫抖（例如手部）",
+      "8": "我感到自己消耗了很多緊張的精力",
+      "9": "我擔心自己會在某些場合恐慌並出醜",
+      "10": "我感到沒有什麼值得期待的",
+      "11": "我發現自己變得煩躁",
+      "12": "我很難放鬆下來",
+      "13": "我感到沮喪和憂鬱",
+      "14": "任何妨礙我繼續做手頭事情的事都讓我難以忍受",
+      "15": "我感到自己接近恐慌",
+      "16": "我無法對任何事情產生熱情",
+      "17": "我覺得自己作為一個人沒有什麼價值",
+      "18": "我感到自己相當敏感易怒",
+      "19": "在沒有體力消耗的情況下，我能感覺到心跳（例如心跳加速或漏跳）",
+      "20": "我無緣無故地感到害怕",
+      "21": "我感到生活毫無意義"
+    },
+    "core10": {
+      "1": "我對自己感覺還不錯",
+      "2": "我感到無法停止悲傷的情緒",
+      "3": "我被身體上的疼痛困擾",
+      "4": "我感到害怕或充滿恐懼",
+      "5": "事情出錯時我感覺自己能夠應對",
+      "6": "我被不想要的想法、感受或記憶困擾",
+      "7": "我感覺不被任何人需要",
+      "8": "我有過傷害自己的念頭",
+      "9": "我感覺很想尖叫或哭泣",
+      "10": "我感覺事情毫無希望"
+    },
+    "ors": {
+      "1": "個人方面。個人幸福感",
+      "2": "人際方面。親密關係的狀況如何",
+      "3": "社交方面。對工作、學業、友誼的滿意度",
+      "4": "總體方面。總體幸福感"
+    },
+    "srs": {
+      "1": "關係。我感到被傾聽、被理解和被尊重",
+      "2": "目標與話題。我們討論並處理了我想要的內容",
+      "3": "方式或方法。治療師的方式很適合我",
+      "4": "總體。總的來說，今天的會談對我是合適的"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "完全沒有",
+      "someOfTime": "部分時間",
+      "lessThanHalf": "不到一半的時間",
+      "moreThanHalf": "超過一半的時間",
+      "mostOfTime": "大部分時間",
+      "allOfTime": "所有時間"
+    },
+    "dass21": {
+      "didNotApply": "完全不符合",
+      "someDegree": "在某種程度上符合，或部分時間符合",
+      "considerableDegree": "在相當程度上符合，或較多時間符合",
+      "veryMuch": "非常符合，或大部分時間符合"
+    },
+    "core10": {
+      "notAtAll": "完全沒有",
+      "onlyOccasionally": "僅偶爾",
+      "sometimes": "有時",
+      "often": "經常",
+      "mostOrAll": "大部分或全部時間"
+    },
+    "vasMin": "完全沒有",
+    "vasMax": "非常嚴重"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "良好",
+      "mild": "中等",
+      "moderate": "較低",
+      "moderately_severe": "較低",
+      "severe": "非常低"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "評估已完成",
+    "assessmentCompletedDescription": "你的{{name}}得分為{{score}}（{{severity}}）"
+  },
+  "recommendations": {
+    "who5Good": "你的幸福感很好！繼續保持積極的習慣和自我照顧的做法。",
+    "who5ModerateA": "可以考慮增加更多能帶給你快樂和滿足感的活動。",
+    "who5ModerateB": "關注睡眠品質並維持社交聯絡。",
+    "who5LowA": "檢測到較低的幸福感。可以考慮進行PHQ-9抑鬱篩查。",
+    "who5LowB": "與心理健康專業人士交流可能會有幫助。",
+    "dass21DepressionElevated": "抑鬱子量表為{{severity}}。可以考慮與你的治療師或專業人士討論此事。",
+    "dass21AnxietyElevated": "焦慮子量表為{{severity}}。呼吸和著地練習工具可能有助於管理症狀。",
+    "dass21StressElevated": "壓力子量表為{{severity}}。可以嘗試能量審視和邊界設立工具。",
+    "dass21AllNormal": "三個子量表均在正常範圍內。請繼續隨時間監測。",
+    "core10Healthy": "你的困擾程度處於健康範圍內。繼續保持自我照顧和目前的支援。",
+    "core10Moderate": "檢測到中等程度的困擾。治療工具和定期跟進可能有幫助。",
+    "core10SevereA": "你的分數表明存在明顯的困擾。我們強烈建議與治療師交流。",
+    "crisisLineNotice": "如果你有自我傷害的想法，請立即聯絡危機熱線尋求幫助。",
+    "phqGadMinimal": "你的症狀很輕微。繼續保持目前的自我照顧做法。",
+    "phqGadMildA": "可以考慮每天練習正念或放鬆技巧。",
+    "phqGadMildB": "規律的鍛鍊和良好的睡眠習慣可能有助於管理症狀。",
+    "phqGadModerateA": "可以考慮與心理健康專業人士交流。",
+    "phqGadModerateB": "繼續參與治療課程和同伴支援小組。",
+    "phqGadSevereA": "我們強烈建議諮詢心理健康專業人士。"
+  }
+}

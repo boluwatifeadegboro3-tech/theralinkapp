@@ -1,0 +1,2006 @@
+{
+  "allToolsHub": {
+    "back": "返回",
+    "allExercises": "所有練習",
+    "fromYourTherapist": "來自你的治療師",
+    "savedExercises": "已儲存的練習",
+    "evidenceBasedSubtitle": "基於循證的練習，供兩次諮詢之間使用",
+    "feedback": {
+      "question": "這對你有幫助嗎？",
+      "yes": "有幫助",
+      "somewhat": "有一點",
+      "no": "沒有幫助",
+      "thanks": "感謝你的反饋。"
+    },
+    "sections": {
+      "thinking": {
+        "label": "思維",
+        "subtitle": "基於CBT的思維練習",
+        "info": "基於認知行為療法（CBT）的工具，幫助你識別並重新構建無益的想法、核心信念和擔憂模式。",
+        "tools": {
+          "thought-challenge": {
+            "title": "思維挑戰",
+            "description": "識別並重新構建消極思維模式",
+            "time": "3–5分鐘"
+          },
+          "belief-examination": {
+            "title": "信念審視",
+            "description": "質疑苛刻的自我批評和核心信念",
+            "time": "5分鐘"
+          },
+          "worry-tree": {
+            "title": "擔憂決策樹",
+            "description": "判斷某個擔憂是否需要行動，還是應該放下",
+            "time": "3分鐘"
+          },
+          "exposure-ladder": {
+            "title": "暴露階梯",
+            "description": "循序漸進地面對恐懼，並追蹤進展",
+            "time": "10分鐘"
+          },
+          "leaves-stream": {
+            "title": "溪流落葉",
+            "description": "看著思緒飄過，而不是與它們爭辯",
+            "time": "3 分鐘"
+          },
+          "rejection-reframe": {
+            "title": "拒絕重構",
+            "description": "把發生的事和你告訴自己的那個故事分開來看",
+            "time": "5分鐘"
+          }
+        }
+      },
+      "emotions": {
+        "label": "情緒",
+        "subtitle": "調節與穩定",
+        "info": "基於DBT和身體感受的工具，幫助你調節強烈情緒、減輕痛苦並安撫神經系統。",
+        "tools": {
+          "breathing": {
+            "title": "呼吸調節",
+            "description": "引導式呼吸，安撫神經系統",
+            "time": "2–5分鐘"
+          },
+          "grounding": {
+            "title": "著陸練習",
+            "description": "5-4-3-2-1感官著陸法",
+            "time": "3分鐘"
+          },
+          "tipp": {
+            "title": "TIPP技巧",
+            "description": "DBT生理調節技術，快速緩解強烈情緒",
+            "time": "5分鐘"
+          },
+          "urge-surfing": {
+            "title": "衝動衝浪",
+            "description": "順其自然地度過渴望，而不付諸行動",
+            "time": "15分鐘"
+          },
+          "safe-place": {
+            "title": "安全空間想象",
+            "description": "為不堪重負的時刻構建一個心理上的安全空間",
+            "time": "5分鐘"
+          },
+          "self-soothing": {
+            "title": "自我安撫工具包",
+            "description": "個人化的五感應對清單，用於緩解痛苦",
+            "time": "5分鐘"
+          },
+          "opposite-action": {
+            "title": "反向行動",
+            "description": "針對一個沒有幫助的衝動，計畫一個小步驟來對抗它",
+            "time": "4 分鐘"
+          },
+          "vagus-reset": {
+            "title": "身體重啟",
+            "description": "緩慢呼氣、哼鳴和環顧四周，讓神經系統平靜下來",
+            "time": "3 分鐘"
+          }
+        }
+      },
+      "patterns": {
+        "label": "模式",
+        "subtitle": "行為覺察",
+        "info": "追蹤觸發因素、行為和日常模式，瞭解是什麼驅動了你的情緒反應。",
+        "tools": {
+          "behaviour-log": {
+            "title": "行為日誌",
+            "description": "安排能帶來愉悅感和成就感的活動",
+            "time": "5分鐘"
+          },
+          "rumination-timer": {
+            "title": "反芻思維計時器",
+            "description": "將過度思考限制在一個固定時段內，之後轉移注意力",
+            "time": "10分鐘"
+          },
+          "trigger-tracker": {
+            "title": "觸發因素追蹤器",
+            "description": "記錄觸發因素、情緒和反應，發現長期的規律",
+            "time": "3分鐘"
+          },
+          "energy-audit": {
+            "title": "精力審查",
+            "description": "找出每天消耗和恢復你精力的因素",
+            "time": "5分鐘"
+          },
+          "boundary-builder": {
+            "title": "邊界建立",
+            "description": "定義、練習並追蹤你的個人邊界",
+            "time": "8分鐘"
+          },
+          "joy-menu": {
+            "title": "快樂清單",
+            "description": "一份能讓你振作起來的簡短清單，為低落的日子準備好",
+            "time": "6 分鐘"
+          },
+          "sleep-wind-down": {
+            "title": "睡前放鬆",
+            "description": "一份簡短的晚間清單，幫助你的身體為睡眠做好準備",
+            "time": "3分鐘"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "心理教育",
+        "subtitle": "瞭解你的身心",
+        "info": "透過視覺化講解幫助你理解焦慮迴圈、認知扭曲、壓力反應、依戀型別和耐受視窗。",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "焦慮迴圈",
+            "description": "理解觸發→迴避→強化的迴圈",
+            "time": "3分鐘"
+          },
+          "cognitive-distortions": {
+            "title": "認知扭曲",
+            "description": "10種常見思維陷阱，附舉例和糾正方法",
+            "time": "5分鐘"
+          },
+          "stress-response": {
+            "title": "壓力反應",
+            "description": "戰鬥、逃跑、僵住與討好反應解析",
+            "time": "3分鐘"
+          },
+          "attachment-styles": {
+            "title": "依戀型別",
+            "description": "安全型、焦慮型、迴避型與混亂型模式",
+            "time": "4分鐘"
+          },
+          "window-of-tolerance": {
+            "title": "耐受視窗",
+            "description": "過度和低度喚起區域，以及如何保持調節狀態",
+            "time": "3分鐘"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "行為改變",
+        "subtitle": "養成習慣並追蹤目標",
+        "info": "幫助你養成日常習慣、設定微目標，並追蹤你在有意義的行為改變上的進展。",
+        "tools": {
+          "habit-tracker": {
+            "title": "習慣追蹤器",
+            "description": "用每週完成情況表追蹤日常習慣",
+            "time": "2分鐘"
+          },
+          "micro-goals": {
+            "title": "微任務目標",
+            "description": "將目標拆解為小步驟，追蹤你的進展",
+            "time": "5分鐘"
+          },
+          "values-compass": {
+            "title": "價值觀指南針",
+            "description": "對照今天與真正重要的事情，選出一個步驟",
+            "time": "5 分鐘"
+          },
+          "task-deescalator": {
+            "title": "擺脫卡住的狀態",
+            "description": "把你一直迴避的事縮小成兩分鐘的第一步",
+            "time": "3 分鐘"
+          }
+        }
+      },
+      "safety": {
+        "label": "安全計畫",
+        "subtitle": "危機支援與預防",
+        "info": "為危機時刻和復發預防制定的結構化安全計畫，最好與你的治療師一起完成。",
+        "tools": {
+          "crisis-plan": {
+            "title": "危機應對計畫",
+            "description": "Stanley-Brown安全計畫，提供結構化的危機支援",
+            "time": "15分鐘"
+          },
+          "relapse-prevention": {
+            "title": "復發預防計畫",
+            "description": "識別觸發因素、預警訊號和應對策略",
+            "time": "10分鐘"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "準備",
+        "subtitle": "諮詢之間的覺察",
+        "info": "為你的心理諮詢做準備，反思你的一週。你的治療師可以看到你的諮詢準備筆記。",
+        "tools": {
+          "session-prep": {
+            "title": "諮詢準備",
+            "description": "為下一次諮詢準備筆記，治療師可以看到這些內容",
+            "time": "5分鐘"
+          },
+          "weekly-reflection": {
+            "title": "每週反思",
+            "description": "三個問題，帶著意圖結束這一週",
+            "time": "5分鐘"
+          },
+          "worry-time": {
+            "title": "擔憂時間安排",
+            "description": "將擔憂限制在一個固定時段內，避免它佔據你的一天",
+            "time": "5分鐘"
+          },
+          "change-readiness": {
+            "title": "改變準備度",
+            "description": "識別你所處的改變階段，以及推動你前進的因素",
+            "time": "10分鐘"
+          },
+          "communication-templates": {
+            "title": "溝通話術模板",
+            "description": "現成的話術模板，用於應對困難對話",
+            "time": "5分鐘"
+          },
+          "social-confidence": {
+            "title": "社交自信追蹤器",
+            "description": "設定並追蹤小型社交暴露挑戰",
+            "time": "5分鐘"
+          }
+        }
+      },
+      "quick": {
+        "label": "快速支援",
+        "subtitle": "5分鐘以內",
+        "info": "在你需要即時支援的時刻，快速獲取的工具，包括呼吸重置、專注計時器和倦怠自查。",
+        "tools": {
+          "reset": {
+            "title": "2分鐘重置",
+            "description": "快速平靜，呼吸與著陸相結合",
+            "time": "2分鐘"
+          },
+          "focus-block": {
+            "title": "專注時段",
+            "description": "番茄工作法式的深度工作，並記錄分心情況",
+            "time": "番茄鍾"
+          },
+          "burnout-check": {
+            "title": "倦怠自評",
+            "description": "從3個臨床維度衡量職業倦怠程度",
+            "time": "5分鐘"
+          }
+        }
+      },
+      "assessments": {
+        "label": "臨床評估",
+        "subtitle": "經驗證的心理健康篩查",
+        "info": "標準化、經臨床驗證的評估工具（PHQ-9、GAD-7、CORE-10等），幫助你長期追蹤心理健康狀況。",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9。抑鬱症",
+            "description": "9項黃金標準抑鬱嚴重程度篩查量表",
+            "time": "2–3分鐘"
+          },
+          "gad7": {
+            "title": "GAD-7。焦慮症",
+            "description": "經驗證的7項焦慮嚴重程度測量量表",
+            "time": "2分鐘"
+          },
+          "who5": {
+            "title": "WHO-5。幸福感",
+            "description": "積極幸福感指數，分數越高越好",
+            "time": "2分鐘"
+          },
+          "dass21": {
+            "title": "DASS-21。抑鬱、焦慮與壓力",
+            "description": "一份綜合評估中包含三個子量表",
+            "time": "5分鐘"
+          },
+          "core10": {
+            "title": "CORE-10。心理困擾",
+            "description": "與BACP標準接軌的困擾測量量表，在英國心理治療中廣泛使用",
+            "time": "3分鐘"
+          },
+          "ors": {
+            "title": "ORS。結果評定量表",
+            "description": "快速的4項諮詢效果測量（諮詢開始時使用）",
+            "time": "1分鐘"
+          },
+          "srs": {
+            "title": "SRS。諮詢評定量表",
+            "description": "快速的4項治療聯盟測量（諮詢結束時使用）",
+            "time": "1分鐘"
+          },
+          "assessment-history": {
+            "title": "檢視評估歷史",
+            "description": "回顧過往分數，長期追蹤你的進展",
+            "time": ""
+          }
+        }
+      }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "現在很焦慮",
+        "subtitle": "讓身心平靜下來",
+        "info": "在焦慮或恐慌來襲時使用的呼吸、著地和調節工具。"
+      },
+      "thought-loop": {
+        "label": "陷入某個想法",
+        "subtitle": "審視並重新看待它",
+        "info": "基於CBT的工具，用於發現並挑戰無益或反覆出現的想法。"
+      },
+      "running-empty": {
+        "label": "精力耗盡",
+        "subtitle": "察覺並重建你的精力",
+        "info": "用於識別倦怠、追蹤消耗與恢復精力的因素，並保護專注時間的工具。"
+      },
+      "new-habit": {
+        "label": "養成新習慣",
+        "subtitle": "小而穩定的改變",
+        "info": "追蹤習慣和目標，並檢視你為正在進行的改變做好了多少準備。"
+      },
+      "relationships": {
+        "label": "人際關係與表達自己",
+        "subtitle": "界限與溝通",
+        "info": "用於設立界限、為困難對話做準備、建立社交自信的工具。"
+      },
+      "therapy-prep": {
+        "label": "為治療做準備",
+        "subtitle": "療程之間的覺察",
+        "info": "為療程做準備，回顧這一週，並在兩次就診之間追蹤誘因和擔憂。"
+      },
+      "safety-planning": {
+        "label": "安全計畫",
+        "subtitle": "應對更艱難的時刻",
+        "info": "在情況變得困難之前準備好的應對計畫和預防復發計畫。"
+      },
+      "check-in-self": {
+        "label": "檢查自己的狀態",
+        "subtitle": "簡短且經過驗證的評估",
+        "info": "PHQ-9和GAD-7等快速臨床評估，用於隨時間追蹤你的狀態。"
+      },
+      "sleep-difficulties": {
+        "label": "睡眠困難",
+        "subtitle": "讓身心為夜晚安定下來",
+        "info": "一份簡短的晚間清單，基於針對睡眠問題最有效的非藥物方法背後的習慣。"
+      },
+      "rejection": {
+        "label": "應對被拒絕",
+        "subtitle": "傷痛是真實的，但故事未必是真的",
+        "info": "把實際發生的事和你腦海中關於它意味著什麼的那個故事分開來看。"
+      }
+    }
+  },
+  "habitTracker": {
+    "title": "習慣追蹤器",
+    "description": "養成穩定的日常習慣。每天打勾，檢視每週的進展。",
+    "addPlaceholder": "例如：按時服藥、步行15分鐘...",
+    "emptyState": "在上方新增你的第一個習慣，開始追蹤",
+    "habitColumn": "Habit",
+    "habitAdded": "已新增習慣",
+    "habitRemoved": "已移除習慣",
+    "toastSaveFailedTitle": "無法儲存該更改",
+    "howToSummary": "追蹤小的日常習慣，看看你的一致性在一週內逐漸積累起來——表格讓你的連續記錄變得可見，這樣更容易堅持下去。",
+    "howToSteps": [
+      "Add a habit you want to build. Keep it small and specific.",
+      "Tap the box for today each time you do it.",
+      "Look back at the week to see your pattern, not just today.",
+      "Remove a habit anytime it no longer fits what you need."
+    ]
+  },
+  "microTaskGoals": {
+    "title": "微任務目標",
+    "description": "設定一個目標，把它拆解成小步驟。小小的成功會積累成動力。",
+    "goalPlaceholder": "例如：改善睡眠習慣",
+    "taskPlaceholder": "新增一個微任務...",
+    "emptyState": "建立你的第一個目標，開始行動",
+    "goalCompleted": "🎉 目標已完成！",
+    "howToSummary": "把一個更大的目標拆分成你真正能勾選完成的小任務——動力來自完成小事，而不是目標的大小。",
+    "howToSteps": [
+      "Name a goal you are working toward.",
+      "Break it into a few small, concrete tasks. Small enough to finish in one sitting.",
+      "Check off tasks as you complete them and watch the progress bar fill.",
+      "Add more tasks as the goal evolves; it is fine to adjust as you go."
+    ]
+  },
+  "exposureLadder": {
+    "title": "暴露階梯",
+    "description": "從最不焦慮到最焦慮，逐步面對你所害怕的情境。",
+    "addStep": "新增一級",
+    "placeholder": "描述你害怕的情境...",
+    "intensityLabel": "Intensity",
+    "markSuccess": "標記為成功嘗試",
+    "recordAttempt": "記錄一次嘗試",
+    "emptyState": "還沒有專案。新增你的第一個恐懼，開始使用。",
+    "overallProgress": "整體進展",
+    "leastScary": "最不可怕",
+    "mostScary": "最可怕",
+    "howToUse": "使用方法：",
+    "howToSummary": "從最容易到最難，建立你的恐懼層級，然後練習一級一級往上爬。",
+    "howToSteps": [
+      "Add situations that trigger anxiety, rated 1-10.",
+      "Start practicing with the lowest-intensity items.",
+      "Record each attempt, whether successful or not.",
+      "Move up the ladder as you build confidence."
+    ],
+    "added": "已新增到你的階梯",
+    "greatProgress": "很棒的進展！🎉",
+    "everyAttempt": "每一次嘗試都在積累力量",
+    "cancel": "Cancel",
+    "toastAddFailedTitle": "新增專案失敗",
+    "toastRecordFailedTitle": "記錄嘗試失敗",
+    "toastDeleteFailedTitle": "刪除失敗"
+  },
+  "thoughtChallenger": {
+    "title": "思維挑戰者",
+    "description": "運用CBT（認知行為療法）技巧，挑戰無益的思維模式。",
+    "toastSaveFailedTitle": "儲存失敗",
+    "emotionPlaceholder": "或輸入你自己的情緒...",
+    "evidenceForPlaceholder": "有哪些事實或經歷支援這個想法？請誠實作答...",
+    "evidenceAgainstPlaceholder": "有哪些證據與這個想法相矛盾？想一想...",
+    "balancedPlaceholder": "寫下一個更平衡、更符合現實的表述...",
+    "prev": "Previous",
+    "next": "Next",
+    "back": "返回",
+    "cancel": "取消",
+    "cancelConfirmTitle": "要放棄這次思維挑戰嗎？",
+    "cancelConfirmDescription": "你目前寫下的內容——情境、想法以及任何證據——都將丟失，且無法撤銷。",
+    "cancelConfirmKeepGoing": "繼續",
+    "cancelConfirmDiscard": "放棄",
+    "history": "以往的挑戰記錄",
+    "guidingQuestions": "引導性問題",
+    "saved": "思維挑戰已儲存！",
+    "newChallenge": "新的挑戰",
+    "saveComplete": "儲存並完成",
+    "howItWorks": "使用原理",
+    "howToSummary": "當一個焦慮的想法讓你感到不堪重負時，這個工具會引導你客觀地審視它——尋找支援和反對的證據——以形成更平衡的看法。",
+    "howToSteps": [
+      "Write down the situation and the automatic thought exactly as it came to you.",
+      "Name the emotion and how intense it felt.",
+      "List evidence that supports the thought, then evidence against it.",
+      "Write a more balanced, realistic version of the thought.",
+      "Rate how intense the feeling is now, after challenging it."
+    ],
+    "intensityLabel": "強度",
+    "guidingQuestionsList": [
+      "What would I tell a friend in this situation?",
+      "Have I handled similar situations before?",
+      "Am I thinking in all-or-nothing terms?",
+      "What's the worst that could realistically happen?"
+    ],
+    "feelNowLabel": "您現在感覺如何？",
+    "reducedIntensity": "您已將情緒強度降低了{{points}}點！",
+    "thoughtLabel": "想法：",
+    "balancedLabel": "平衡想法：",
+    "steps": [
+      {
+        "title": "The Situation",
+        "prompt": "What happened? Describe the situation briefly."
+      },
+      {
+        "title": "Automatic Thought",
+        "prompt": "What thought popped into your head?"
+      },
+      {
+        "title": "The Emotion",
+        "prompt": "What emotion did you feel? How intense was it?"
+      },
+      {
+        "title": "Evidence For",
+        "prompt": "What evidence supports this thought?"
+      },
+      {
+        "title": "Evidence Against",
+        "prompt": "What evidence contradicts this thought?"
+      },
+      {
+        "title": "Balanced Thought",
+        "prompt": "What's a more balanced way to see this?"
+      }
+    ],
+    "commonEmotions": [
+      "Anxious",
+      "Sad",
+      "Angry",
+      "Frustrated",
+      "Overwhelmed",
+      "Hopeless",
+      "Guilty",
+      "Ashamed",
+      "Lonely",
+      "Scared"
+    ]
+  },
+  "worryTimeScheduler": {
+    "title": "憂慮時間安排器",
+    "description": "把你的擔憂記在這裡，留到安排好的擔憂時間再處理。",
+    "worryPlaceholder": "什麼讓你擔憂？",
+    "processPlaceholder": "這個擔憂是可以採取行動解決的嗎？你能做些什麼？",
+    "worryParked": "擔憂已擱置！",
+    "worryParkedDesc": "你可以在安排好的擔憂時間處理它。",
+    "worryProcessed": "擔憂已處理！",
+    "worryProcessedDesc": "很棒，你認真面對了它。",
+    "parkedWorries": "已擱置的擔憂",
+    "scheduleTime": "安排擔憂時間",
+    "process": "處理",
+    "park": "擱置這個擔憂",
+    "addWorry": "新增一個擔憂，稍後處理",
+    "processTitle": "處理這個擔憂",
+    "whatDecided": "你決定了什麼/意識到了什麼？",
+    "markProcessed": "標記為已處理",
+    "cancel": "取消",
+    "parkWorryBtn": "先擱置",
+    "pendingCount": "待處理（{{count}}）",
+    "addedOn": "新增於 {{date}}",
+    "processedCount": "已處理（{{count}}）",
+    "revisitLabel": "您想什麼時候回來處理這個？",
+    "revisitOption": {
+      "in1Hour": "1小時後",
+      "in2Hours": "2小時後",
+      "thisEvening": "今晚",
+      "tomorrowMorning": "明天早上"
+    },
+    "revisitAt": "於{{date}}重新檢視",
+    "notUntil": "要到{{date}}才到時間——如果需要，您仍可以提前處理。",
+    "toastSaveFailedTitle": "無法儲存",
+    "howToSummary": "與其把擔憂推開或陷在其中，不如把它留到specific的時間再處理。這讓你的大腦可以安心地現在停下來，因為你知道自己會回頭再想它。",
+    "howToSteps": [
+      "Write down the worry and pick when you'll revisit it.",
+      "Let it go until that time comes. You've already scheduled it.",
+      "When the time arrives, open it and decide what to do, if anything.",
+      "Mark it processed once you've thought it through."
+    ]
+  },
+  "energyAudit": {
+    "title": "精力審查",
+    "description": "記錄一天中什麼在消耗你的精力，什麼在補充你的精力。",
+    "drains": "精力消耗",
+    "gains": "精力補充",
+    "customDrainPlaceholder": "自定義消耗因素...",
+    "customGainPlaceholder": "自定義補充因素...",
+    "saved": "精力審查已儲存！",
+    "savedDesc": "隨時間關注你的模式變化。",
+    "cognitiveLoad": "認知負荷",
+    "decisions": "做出的決定數",
+    "toastSaveFailedTitle": "無法儲存您的能量審計",
+    "howToSummary": "一個快速瞭解今天什麼在消耗你的精力、什麼又在補充精力的方法。",
+    "howToSteps": [
+      "List what's draining your energy right now, big or small.",
+      "List what's restoring or giving you energy.",
+      "Save today's audit to see your energy balance.",
+      "Come back daily to notice patterns in what drains or helps you."
+    ],
+    "energyBalance": "能量平衡"
+  },
+  "behavioralActivation": {
+    "title": "行為啟用記錄",
+    "description": "安排並追蹤能提升情緒的活動，對抗抑鬱。",
+    "activityPlaceholder": "或新增你自己的活動…",
+    "activityAdded": "活動已新增！",
+    "activityAddedDesc": "完成它，並評價一下感覺如何。",
+    "niceWork": "做得好！",
+    "activityLogged": "活動已記錄。",
+    "pleasureRating": "愉悅度",
+    "masteryRating": "成就感",
+    "suggested": "推薦活動",
+    "cardTitle": "行為啟用",
+    "cardDescription": "安排有意義的活動，並追蹤它們如何影響你的情緒。",
+    "suggestedActivitiesList": [
+      "Take a short walk",
+      "Call a friend",
+      "Cook a meal",
+      "Read for 10 min",
+      "Listen to music",
+      "Stretch/yoga",
+      "Tidy one area",
+      "Take a shower",
+      "Sit outside",
+      "Write in journal"
+    ],
+    "quickPicksLabel": "快速選擇：",
+    "addBtn": "新增",
+    "planActivityBtn": "計畫一項活動",
+    "plannedActivitiesHeading": "已計畫的活動",
+    "addedOn": "新增於 {{date}}",
+    "doneBtn": "完成",
+    "completedCount": "已完成（{{count}}）",
+    "pleasureScore": "愉悅度：{{score}}/10",
+    "masteryScore": "成就感：{{score}}/10",
+    "rateActivityHeading": "評價：{{activity}}",
+    "howDidItGo": "感覺怎麼樣？",
+    "pleasureHint": "這件事有多讓你感到愉悅？",
+    "masteryHint": "你覺得自己有多大的成就感？",
+    "toastSaveFailedTitle": "無法儲存",
+    "howToSummary": "行為啟用透過安排帶來愉悅感或成就感的活動來對抗低落情緒——即使在你感到有動力去做之前也可以開始。",
+    "howToSteps": [
+      "Pick an activity from the quick picks, or add your own. Something small still counts.",
+      "Do the activity even without motivation. Action usually comes before motivation, not after.",
+      "Afterward, rate how much pleasure and mastery it gave you. This builds real evidence of what helps.",
+      "Check your completed list when you're stuck for ideas on what to try next."
+    ]
+  },
+  "focusBlock": {
+    "title": "專注時段規劃器",
+    "description": "透過內建休息的專注時段，管理你的注意力。",
+    "completedPlaceholder": "描述你完成的內容…",
+    "distractionPlaceholder": "是什麼讓你分心？",
+    "start": "開始專注",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset",
+    "focusTime": "專注時間",
+    "breakTime": "休息時間",
+    "distractions": "Distractions",
+    "toastSavedTitle": "專注時段已儲存",
+    "toastSaveFailedTitle": "無法儲存",
+    "howToSummary": "選擇一項任務和一個時間段，然後保護好這段時間。干擾會被記錄下來而不是立即處理，這樣它們就不會把你拉出專注狀態。",
+    "howToSteps": [
+      "Name the single task you'll focus on and choose a duration.",
+      "Start the block and work only on that task.",
+      "When something distracts you, log it in the catcher instead of stopping to deal with it.",
+      "At the end, rate your focus and note what you got done."
+    ],
+    "durationLabel": "時長"
+  },
+  "ruminationTimer": {
+    "title": "反芻思維計時器",
+    "description": "為擔憂設定一個時間限制，然後練習放下它。",
+    "timesUp": "時間到！",
+    "timesUpDesc": "你專屬的擔憂時間已經結束。",
+    "addTopic": "新增一個主題",
+    "addTopicDesc": "在這段時間裡，你想思考什麼？",
+    "sessionSaved": "記錄已儲存！",
+    "sessionSavedDesc": "你正在建立更健康的思維模式。",
+    "insightPlaceholder": "你有什麼新的領悟嗎？這個擔憂是可以採取行動的嗎？",
+    "thoughtPlaceholder": "寫下你心中所想...",
+    "howToSummary": "允許自己思考一個擔憂——但只在設定的時間內。這樣可以把反覆思慮限制在一定範圍內，而不是讓它佔據你一整天。",
+    "howToSteps": [
+      "Name the specific thought or worry you want to focus on.",
+      "Start the timer and let yourself fully think it through. No judging, no solving, just thinking.",
+      "When time's up, stop and jot down any insight before moving on.",
+      "If the worry comes back later, remind yourself you already gave it its time."
+    ],
+    "youThoughtAbout": "您想到的是：",
+    "focusingOn": "正在關注："
+  },
+  "worryTree": {
+    "title": "憂慮決策樹",
+    "description": "一個幫助你有效處理擔憂的決策樹。",
+    "worryPlaceholder": "我擔心的是...",
+    "actionableMessage": "你已經制定了計畫。現在邁出第一小步吧。",
+    "releaseMessage": "你選擇了放下無法掌控的事情，這需要勇氣。",
+    "isActionable": "這件事可以採取行動嗎？",
+    "yes": "Yes",
+    "no": "No",
+    "whatCanYouDo": "你能做些什麼？",
+    "startOver": "重新開始",
+    "identifyHeading": "你在想什麼？",
+    "identifySubheading": "寫下佔據你心思的那個擔憂",
+    "continueBtn": "繼續",
+    "actionableHeading": "你能為此做些什麼嗎？",
+    "actionableSubheading": "有沒有你能控制的行動？",
+    "yesICanAct": "是的，我能採取行動",
+    "planConcreteSteps": "制定具體步驟",
+    "noICant": "不，我不能",
+    "practiceLettingGo": "練習放手",
+    "back": "返回",
+    "actionPlanHeading": "你能做什麼？",
+    "actionPlanSubheading": "寫下你可以採取的具體行動，以及時間",
+    "actionPlanPlaceholder": "1. 我會...\n2. 截止時間：\n3. 第一步：",
+    "complete": "完成",
+    "letGoHeading": "選擇一個放手的策略",
+    "letGoSubheading": "既然你無法控制這件事，你將如何釋懷？",
+    "letGoStrategies": {
+      "accept": {
+        "label": "接受不確定性",
+        "description": "承認有些事情超出你的控制範圍"
+      },
+      "distract": {
+        "label": "健康的分心",
+        "description": "把注意力轉向有吸引力的事物"
+      },
+      "ground": {
+        "label": "回到當下",
+        "description": "用紮根練習回到此時此刻"
+      },
+      "schedule": {
+        "label": "安排擔憂時間",
+        "description": "設定一個特定時間來重新面對這個擔憂"
+      }
+    },
+    "wellDone": "做得好！",
+    "workThroughAnother": "處理另一個擔憂",
+    "toastSavedTitle": "已儲存記錄",
+    "toastSavedDescription": "你的擔憂樹反思已儲存。",
+    "howToSummary": "使用經典的憂慮樹方法，把一個擔憂分類為你可以採取行動的事，或者你需要放下的事。",
+    "howToSteps": [
+      "Name the worry you're stuck on.",
+      "Ask yourself: is there anything I can actually do about this?",
+      "If yes, make a small action plan. If no, practice letting it go.",
+      "Notice how it feels to have sorted it either way."
+    ],
+    "scheduleThisWorry": "為這個擔憂安排時間"
+  },
+  "rejectionReframe": {
+    "title": "拒絕重構",
+    "description": "把發生的事和你告訴自己的那個故事分開來看，然後檢驗那個故事。",
+    "whatHappenedHeading": "發生了什麼？",
+    "whatHappenedSubheading": "只說事實，先不加上你給它的意義。",
+    "whatHappenedPlaceholder": "例如：他們沒有回覆我的訊息 / 我沒有得到那份工作 / 我問的時候他們說不",
+    "howToSummary": "被拒絕常常伴隨著超出事實本身的故事——「沒有人想要我」「我會永遠孤單一人」。這個練習把發生的事從那個故事中分開，然後檢驗它。",
+    "howToSteps": [
+      "Describe what actually happened, without interpreting it yet.",
+      "Notice the story your mind is telling you about what this means.",
+      "Test that story: what would you tell a friend in this position? Is there a time it didn't turn out to be true?"
+    ],
+    "continueBtn": "繼續",
+    "back": "返回",
+    "theStoryHeading": "你在對自己講什麼故事？",
+    "theStorySubheading": "在你腦海中，這對你或你的未來意味著什麼？",
+    "theStoryPlaceholder": "例如：這意味著我不夠好 / 永遠不會有人想要我 / 我總是把這件事做錯",
+    "whatsTrueHeading": "什麼才是真正的事實？",
+    "whatsTrueSubheading": "在完全相同的情況下你會對朋友說什麼？有沒有一次這個故事並不成立？",
+    "whatsTruePlaceholder": "例如：一次拒絕不能預測未來的每一次拒絕。這很痛，但這不代表那個故事是真的。",
+    "complete": "完成",
+    "wellDone": "這需要勇氣。",
+    "completeMessage": "被拒絕之所以痛，是因為這件事對你很重要，不是因為那個故事是真的。現在請像對待你愛的人一樣，善待自己。",
+    "workThroughAnother": "再做一次",
+    "toastSavedTitle": "重構內容已儲存"
+  },
+  "sleepWindDown": {
+    "title": "睡前放鬆",
+    "description": "一份簡短的晚間清單，基於針對睡眠問題最有效的非藥物方法背後的習慣。",
+    "howToSummary": "這些步驟本身不會解決某一個糟糕的夜晚，但在大多數晚上堅持做，才是真正幫助你的身體學會何時該放鬆下來的方法。",
+    "howToSteps": [
+      "Work through tonight's checklist before you try to sleep.",
+      "Check off whatever you actually managed. Partial counts.",
+      "Save it, and come back tomorrow night. Consistency matters more than any single night."
+    ],
+    "lastNightLabel": "昨晚",
+    "stepsFollowed": "項步驟已完成",
+    "stillAwakeTip": "感覺過了20分鐘還醒著嗎？起身，在昏暗的燈光下做些平靜的事，感到困了再回去。躺著強迫自己入睡往往會適得其反。",
+    "doneRatio": "今晚 {{done}}/{{total}}",
+    "saveBtn": "儲存今晚",
+    "toastSavedTitle": "已儲存",
+    "items": {
+      "wakeTime": {
+        "label": "明天保持同樣的起床時間",
+        "detail": "即使經歷了糟糕的一晚——這是影響你生物鐘最有力的方法之一。"
+      },
+      "screensAway": {
+        "label": "最後30分鐘遠離螢幕",
+        "detail": "減少光線和螢幕能幫助你的身體轉向睡眠。"
+      },
+      "dimLights": {
+        "label": "最後一小時調暗燈光",
+        "detail": "晚上強光會使你的生物鐘推遲。"
+      },
+      "worriesWritten": {
+        "label": "寫下了明天的煩惱",
+        "detail": "晚上早些時候把它們從腦中清出去，能在夜裡讓心安靜下來。"
+      },
+      "onlyWhenSleepy": {
+        "label": "只在感到困的時候才上床",
+        "detail": "不只是累——這能讓床與睡眠聯絡在一起，而不是與煩躁聯絡在一起。"
+      }
+    }
+  },
+  "anxietyCycle": {
+    "title": "焦慮迴圈",
+    "description": "焦慮透過一個迴圈自我維持。理解這個迴圈是打破它的第一步。",
+    "steps": {
+      "trigger": {
+        "label": "觸發因素",
+        "description": "某件事發生了。一個事件、想法或記憶"
+      },
+      "anxiousThought": {
+        "label": "焦慮的想法",
+        "description": "「萬一發生不好的事怎麼辦？」。災難化的解讀"
+      },
+      "physicalResponse": {
+        "label": "身體反應",
+        "description": "心跳加速、出汗、胸口發緊、呼吸變淺"
+      },
+      "avoidance": {
+        "label": "迴避",
+        "description": "逃離情境以獲得暫時的緩解"
+      },
+      "reinforcement": {
+        "label": "強化",
+        "description": "大腦學到：「迴避=安全」。焦慮變得更強"
+      }
+    },
+    "breakCycle": "打破這個迴圈",
+    "tryTool": "嘗試一個工具",
+    "cycleRepeatsNote": "↻ 這個迴圈會隨著時間不斷重複並加劇",
+    "keyTakeawayLabel": "關鍵要點",
+    "keyTakeawayText": "迴避帶來的是短期緩解，卻會造成長期傷害。打破這個迴圈意味著逐步面對恐懼，而不是迴避它。這正是暴露療法的基礎。",
+    "tryThoughtChallengerBtn": "試試思維挑戰工具 →",
+    "howToSummary": "焦慮透過一個迴圈不斷自我強化。點選每個階段，瞭解發生了什麼以及為什麼會持續下去。",
+    "howToSteps": [
+      "Tap each stage of the cycle to read what happens at that point.",
+      "Notice where in the loop you usually get caught.",
+      "Use the related tool below to practice interrupting the cycle."
+    ]
+  },
+  "cognitiveDistortions": {
+    "title": "認知扭曲指南",
+    "description": "學會識別常見的思維陷阱。",
+    "distortions": [
+      {
+        "name": "All-or-nothing thinking",
+        "example": "\"If I'm not perfect, I'm a total failure.\"",
+        "fix": "Look for the middle ground. most things exist on a spectrum."
+      },
+      {
+        "name": "Catastrophising",
+        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
+        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+      },
+      {
+        "name": "Mind reading",
+        "example": "\"They think I'm boring and weird.\"",
+        "fix": "You can't read minds. Check the evidence."
+      },
+      {
+        "name": "Fortune telling",
+        "example": "\"This will definitely go wrong.\"",
+        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+      },
+      {
+        "name": "Emotional reasoning",
+        "example": "\"I feel anxious, so something must be dangerous.\"",
+        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+      },
+      {
+        "name": "Should statements",
+        "example": "\"I should be over this by now.\"",
+        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+      },
+      {
+        "name": "Labelling",
+        "example": "\"I'm such an idiot.\"",
+        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+      },
+      {
+        "name": "Discounting the positive",
+        "example": "\"That compliment doesn't count. they were just being nice.\"",
+        "fix": "Would you dismiss a friend's achievement the same way?"
+      },
+      {
+        "name": "Personalisation",
+        "example": "\"My friend cancelled. it must be because of me.\"",
+        "fix": "Consider all possible explanations, not just self-blame."
+      }
+    ],
+    "howToSummary": "思維陷阱會讓情況感覺比實際更糟。點選每一項，檢視例子和應對方式。",
+    "howToSteps": [
+      "Tap a distortion to see a real-world example of how it sounds in your head.",
+      "Read the suggested reframe next to it.",
+      "Notice which ones show up most for you. That's where to focus first."
+    ],
+    "keyTakeaway": "關鍵要點"
+  },
+  "boundaryBuilder": {
+    "title": "邊界構建器",
+    "description": "在關係中定義並練習健康的邊界。",
+    "examples": [
+      {
+        "area": "Work",
+        "boundary": "No work emails after 7pm",
+        "response": "I'll get back to you first thing tomorrow."
+      },
+      {
+        "area": "Family",
+        "boundary": "Need notice for visits",
+        "response": "I'd love to see you! Can we schedule for next week?"
+      },
+      {
+        "area": "Self-care",
+        "boundary": "Protected morning routine",
+        "response": "I have a commitment until 9am. Can we meet after?"
+      }
+    ],
+    "boundaryPlaceholder": "你要設定什麼界限？",
+    "responsePlaceholder": "當這個邊界受到挑戰時，你會怎麼說？",
+    "boundaryAdded": "邊界已新增！",
+    "boundaryAddedDesc": "你正在建立更健康的界限。",
+    "enforced": "做得好！",
+    "enforcedDesc": "邊界已執行。",
+    "area": "領域",
+    "addBoundary": "新增邊界",
+    "subtitle": "定義你的邊界，並準備好用來溝通它們的話術。",
+    "myBoundaryLabel": "我的邊界",
+    "responseScriptLabel": "回應話術",
+    "saveBoundaryBtn": "儲存邊界",
+    "examplesLabel": "示例：",
+    "defineNewBoundaryBtn": "定義一個新邊界",
+    "yourBoundariesHeading": "你的邊界",
+    "usedCount": "已使用 {{count}} 次",
+    "usedBtn": "已使用",
+    "emptyTitle": "還沒有設定任何邊界。",
+    "emptySubtitle": "從識別一個你想設定的邊界開始。",
+    "areas": {
+      "work": "工作",
+      "family": "家庭",
+      "friends": "朋友",
+      "partner": "伴侶",
+      "selfCare": "自我照顧",
+      "time": "時間",
+      "money": "金錢",
+      "emotional": "情感",
+      "physical": "身體",
+      "digital": "數字生活"
+    },
+    "howToSummary": "一個界限只有在你需要之前就準備好話語時才有效。現在，在你平靜的時候，寫下這個界限和一段回應話術。",
+    "howToSteps": [
+      "Pick the area of life where you need a boundary.",
+      "Write the boundary itself in plain, simple terms.",
+      "Draft a short response script you can say out loud in the moment.",
+      "Mark it \"used\" each time you say it. That builds confidence it gets easier."
+    ]
+  },
+  "communicationTemplates": {
+    "title": "溝通模板",
+    "description": "為困難對話準備的即用指令碼。",
+    "customizePlaceholder": "自定義你的話術...",
+    "copied": "已複製到剪貼簿！",
+    "customize": "Customize",
+    "toastCopiedTitle": "已複製！",
+    "toastCopiedDescription": "指令碼已複製到剪貼簿。",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Setting a Boundary",
+        "script": "I care about our relationship, and I need to be honest with you. When [situation], I feel [emotion]. Going forward, I need [specific boundary]. I hope you can understand this is about taking care of myself, not rejecting you.",
+        "placeholders": [
+          "situation",
+          "emotion",
+          "specific boundary"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Saying No Gracefully",
+        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding.",
+        "placeholders": [
+          "request"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Asking for Help",
+        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me.",
+        "placeholders": [
+          "situation",
+          "specific ask"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Expressing Disappointment",
+        "script": "I want to share something that's been on my mind. When [event happened], I felt disappointed because I was hoping for [expectation]. I'm not blaming you. I just wanted you to know how it affected me.",
+        "placeholders": [
+          "event happened",
+          "expectation"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Giving Constructive Feedback",
+        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side.",
+        "placeholders": [
+          "specific behavior",
+          "observation/impact"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "Apologizing Sincerely",
+        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?",
+        "placeholders": [
+          "specific action",
+          "specific change"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Starting a Difficult Conversation",
+        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?",
+        "placeholders": [
+          "emotion",
+          "need",
+          "specific request"
+        ]
+      }
+    ],
+    "howToSummary": "為困難對話預先寫好的話術——選一個，根據你的情況填空，然後原樣使用或作為起點。",
+    "howToSteps": [
+      "Browse by category or look through all templates for the conversation you need.",
+      "Tap a template to open it and fill in the bracketed parts with your own details.",
+      "Edit the wording freely until it sounds like something you would actually say.",
+      "Copy it to use right away, or save it as a favorite for next time."
+    ],
+    "fillInParts": "填寫這些部分：",
+    "categories": {
+      "boundaries": "界限",
+      "help": "尋求幫助",
+      "feelings": "表達感受",
+      "feedback": "給予反饋",
+      "repair": "修復與道歉",
+      "needs": "表達需求"
+    },
+    "allCategoriesFilter": "全部",
+    "yourFavorites": "你的收藏 ({{count}})",
+    "saveButtonLabel": "儲存",
+    "savedButtonLabel": "已儲存",
+    "copiedButtonLabel": "已複製！",
+    "copyToClipboardButtonLabel": "複製到剪貼簿"
+  },
+  "crisisCopingPlan": {
+    "title": "危機應對計畫",
+    "description": "為艱難時刻制定一份屬於你自己的安全計畫。",
+    "introText": "基於斯坦利-布朗模型的結構化安全計畫。請與你的治療師一起完成，或自行完成。",
+    "warningSigns": "預警訊號",
+    "copingStrategies": "應對策略",
+    "trustedContacts": "可信賴的聯絡人",
+    "professionals": "Professionals",
+    "safeEnvironment": "安全的環境",
+    "reasonsToLive": "活下去的理由",
+    "namePlaceholder": "Name",
+    "phonePlaceholder": "Phone",
+    "serviceNamePlaceholder": "姓名／服務機構",
+    "safeEnvironmentPlaceholder": "讓你的環境更安全的具體步驟...",
+    "reasonsPlaceholder": "對你來說最重要的東西。人、目標、價值觀...",
+    "saved": "計畫已儲存！",
+    "savedDesc": "你的危機應對計畫已更新。",
+    "sections": {
+      "warningSignals": {
+        "title": "1. 預警訊號",
+        "subtitle": "什麼想法、感受或情境提示你危機可能正在發展？",
+        "placeholder": "例如：難以入睡、遠離朋友……"
+      },
+      "internalCoping": {
+        "title": "2. 內在應對策略",
+        "subtitle": "你可以獨自做的、讓自己不去想問題的事情",
+        "placeholder": "例如：散步、聽音樂、洗澡……"
+      },
+      "distractionPeople": {
+        "title": "3. 可以幫你分散注意力的人",
+        "subtitle": "能提供分散注意力機會的人和社交場合",
+        "placeholder": "例如：給姐姐打電話、去咖啡館……"
+      },
+      "distractionPlaces": {
+        "title": "4. 安全的地方",
+        "subtitle": "能讓你感覺更安全的地方",
+        "placeholder": "例如：圖書館、朋友家……"
+      }
+    },
+    "supportContactsTitle": "5. 我可以聯絡求助的人",
+    "supportContactsSubtitle": "在需要支援時可以聯絡的人",
+    "professionalsTitle": "6. 專業人士與危機熱線",
+    "professionalsSubtitle": "治療師、醫生、危機熱線（Samaritans：116 123）",
+    "environmentSafetyTitle": "7. 讓環境更安全",
+    "reasonsForLivingTitle": "8. 我活下去的理由",
+    "saveSafetyPlanBtn": "儲存安全計畫",
+    "toastSavedTitle": "安全計畫已儲存",
+    "howToSummary": "現在，在你平靜的時候，制定你的安全計畫，這樣它就能在你最需要的時候恰好準備好。",
+    "howToSteps": [
+      "Fill in your warning signs and coping strategies honestly. This plan is just for you.",
+      "Add people and places that help you feel distracted or grounded.",
+      "List support contacts and professionals so the numbers are already in one place.",
+      "Save it, and come back to update it any time your situation changes."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "內在批評者轉譯器",
+    "description": "把苛刻的自我評判轉化為富有同理心的語言。",
+    "criticPlaceholder": "寫下你對自己說的苛刻的話...",
+    "compassionatePlaceholder": "用善意和理解重新表達...",
+    "guidingPrompts": [
+      "What would you say to a friend in this situation?",
+      "What's the fear or need behind this criticism?",
+      "Can you add context or acknowledge difficulty?"
+    ],
+    "examples": [
+      {
+        "critic": "You're so lazy.",
+        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+      },
+      {
+        "critic": "You're a failure.",
+        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+      },
+      {
+        "critic": "Nobody likes you.",
+        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+      }
+    ],
+    "saved": "轉譯已儲存！",
+    "journal": "Journal",
+    "innerCriticSays": "內在批評者說：",
+    "compassionateTranslationLabel": "慈悲的轉譯：",
+    "tryThis": "試試這個：",
+    "nextTip": "下一個提示",
+    "saveToLibrary": "儲存到詞庫",
+    "needInspiration": "需要靈感？試試一個例子：",
+    "yourKinderVocabulary": "你的溫柔詞彙庫",
+    "backToTranslator": "返回翻譯工具",
+    "noTranslationsSaved": "尚未儲存任何轉譯",
+    "startTranslating": "開始轉譯",
+    "toastSavedTitle": "轉譯已儲存",
+    "toastSavedDescription": "已新增到你的溫柔詞彙庫。",
+    "toastDeletedTitle": "已刪除",
+    "toastDeletedDescription": "轉譯已移除。",
+    "howToSummary": "當你的內在批評者變得強烈時，這個工具會幫助你察覺那個苛刻的想法，並用更溫和、更真實的聲音重新表達它。",
+    "howToSteps": [
+      "Write down exactly what your inner critic is saying.",
+      "Use a guiding prompt if you're stuck on how to respond.",
+      "Write a compassionate, more balanced translation of that thought.",
+      "Save it to your library so you can return to it later."
+    ]
+  },
+  "sessionPrep": {
+    "title": "會談準備",
+    "description": "透過引導性提示，為你的治療會談做好準備。",
+    "weekHighlights": "本週要點",
+    "weekHighlightsPlaceholder": "讓你印象深刻的關鍵事件、情境或時刻…",
+    "emotionalTone": "情緒基調",
+    "emotionalTonePlaceholder": "這周整體的情緒基調。例如：焦慮、更有希望、筋疲力盡…",
+    "topicToExplore": "想探討的主題",
+    "topicToExplorePlaceholder": "你最想探討的主題、話題或感受…",
+    "questionsForTherapist": "想問治療師的問題",
+    "questionsPlaceholder": "任何你一直在想或想問的事情…",
+    "save": "Save",
+    "saved": "會談準備已儲存！",
+    "digestHeading": "會前摘要",
+    "digestSubheading": "為你的治療會話做好準備。你的治療師可以看到這些筆記",
+    "lastSaved": "上次儲存於 {{time}}",
+    "weekEventsLabel": "這周發生了什麼？",
+    "howFeltLabel": "你總體感覺如何？",
+    "bringToSessionLabel": "你想在會話中討論什麼？",
+    "questionsForTherapistLabel": "給治療師的問題",
+    "savingBtn": "儲存中…",
+    "saveNotesBtn": "儲存預備筆記",
+    "hidePreviousNotes": "隱藏以往筆記（已儲存 {{count}} 條）",
+    "showPreviousNotes": "顯示以往筆記（已儲存 {{count}} 條）",
+    "nothingSavedYet": "尚未儲存任何內容。",
+    "fillInPrompt": "在下次會話前，寫下你心中所想。",
+    "toastSavedTitle": "會前準備已儲存",
+    "toastSavedDescription": "你的筆記已為下次會話做好準備。",
+    "toastSaveFailedTitle": "無法儲存您的筆記",
+    "howToSummary": "記下本週發生的事情以及你想提出的話題，這樣你進入下一次治療時是有準備的，而不是當場努力回憶一切。",
+    "howToSteps": [
+      "Note the week's events and how they felt while they're still fresh.",
+      "Write down the one thing you most want to bring up.",
+      "Add any questions you want to ask your therapist.",
+      "Save it, and pull it up right before your session starts."
+    ]
+  },
+  "triggerTracker": {
+    "title": "觸發因素追蹤器",
+    "description": "找出引發強烈情緒的規律。",
+    "emotionPlaceholder": "或輸入你自己的情緒…",
+    "addTrigger": "新增觸發因素",
+    "situation": "情境",
+    "emotion": "情緒",
+    "intensity": "強度",
+    "copingUsed": "使用的應對方式",
+    "emptyState": "還沒有記錄任何觸發因素",
+    "subtitle": "記錄引發困難情緒的情境，有助於隨時間發現規律",
+    "logTriggerBtn": "記錄一個觸發因素",
+    "situationLabel": "發生了什麼？（情境）",
+    "situationPlaceholder": "例如：我的經理在團隊面前給了我批評性的反饋",
+    "feelingLabel": "你感覺怎麼樣？",
+    "emotionOptions": [
+      "Anxious",
+      "Angry",
+      "Sad",
+      "Overwhelmed",
+      "Frustrated",
+      "Fearful",
+      "Lonely",
+      "Ashamed",
+      "Irritable",
+      "Numb"
+    ],
+    "intensityLow": "低",
+    "intensityModerate": "中等",
+    "intensityVeryHigh": "非常高",
+    "responseLabel": "你是如何回應的？（可選）",
+    "responsePlaceholder": "例如：我沉默了下來，避免眼神接觸，然後整晚都在擔心這件事",
+    "savingBtn": "正在儲存…",
+    "saveEntryBtn": "儲存記錄",
+    "recentTriggersHeading": "最近的觸發因素",
+    "entryIntensity": "{{emotion}} · 強度 {{intensity}}/10",
+    "emptyTitle": "還沒有記錄任何觸發因素。",
+    "emptySubtitle": "追蹤規律有助於你和你的治療師。",
+    "howToSummary": "記錄是什麼引發了強烈情緒、強度如何、以及你是如何反應的——比較幾條記錄後，模式就會變得清晰。",
+    "howToSteps": [
+      "Log the situation as soon as you can afterward, while details are fresh.",
+      "Pick the feeling it brought up and rate how intense it was.",
+      "Note how you actually responded. Not how you wish you had.",
+      "Review past entries every so often to spot recurring triggers or useful responses."
+    ]
+  },
+  "weeklyReflection": {
+    "title": "每週反思",
+    "description": "回顧這一週，培養自我覺察。",
+    "winsLabel": "收穫與進步",
+    "winsPlaceholder": "再小的收穫也值得記錄。一次好的對話、堅持了一個習慣、感到驕傲的時刻…",
+    "challengesLabel": "Challenges",
+    "challengesPlaceholder": "讓你感到困難的情境、情緒或模式…",
+    "learningLabel": "關鍵收穫",
+    "learningPlaceholder": "不是自我批評，只是一個真實的收穫…",
+    "save": "Save",
+    "saved": "反思已儲存！",
+    "subheading": "三個問題，帶著意圖結束這一週",
+    "lastReflection": "上次反思於 {{time}}",
+    "wentWellLabel": "✅ 這周什麼進展順利？",
+    "challengedLabel": "🌊 什麼讓你感到挑戰？",
+    "doOverLabel": "🔄 一件你會做得不同的事",
+    "savingBtn": "儲存中…",
+    "saveReflectionBtn": "儲存反思",
+    "noReflectionsYet": "尚無反思記錄。",
+    "habitHint": "一個每週5分鐘的習慣，效果會迅速累積。",
+    "toastSavedTitle": "反思已儲存",
+    "toastSavedDescription": "很棒，你反思了這一週。",
+    "howToSummary": "每週與自己進行一次簡短的回顧——什麼順利、什麼困難、下次會怎麼做不同——隨著時間推移建立自我意識。",
+    "howToSteps": [
+      "Write one or two things that went well this week.",
+      "Note what felt challenging or difficult.",
+      "Think of one thing you'd do differently next time.",
+      "Save it and come back next week to build the habit."
+    ]
+  },
+  "socialConfidence": {
+    "title": "社交自信追蹤器",
+    "description": "記錄並建立你在社交場合中的自信。",
+    "challengePlaceholder": "描述你面臨的社交挑戰…",
+    "reflectionPlaceholder": "發生了什麼？你注意到了什麼？",
+    "addChallenge": "新增挑戰",
+    "completed": "Completed",
+    "skipped": "Skipped",
+    "pending": "Pending",
+    "emptyState": "還沒有記錄任何挑戰",
+    "toastAddedTitle": "挑戰已新增",
+    "toastAddFailedTitle": "無法儲存挑戰",
+    "toastRemovedTitle": "挑戰已移除",
+    "howToSummary": "設定小的社交挑戰，追蹤你的嘗試，一步步建立自信——目標是練習，不是完美。",
+    "howToSteps": [
+      "Add a small social challenge. Pick an example or write your own.",
+      "Rate how difficult it feels before you attempt it.",
+      "After trying, log whether you did it, did it partially, or avoided it, and why.",
+      "Start with easier challenges and work up to harder ones as your confidence builds."
+    ],
+    "exampleChallenges": [
+      "Make eye contact and smile at a stranger",
+      "Ask a question in a group setting",
+      "Start a conversation with a colleague I rarely speak to",
+      "Accept an invitation instead of declining",
+      "Share my opinion in a discussion"
+    ],
+    "difficultyLabel": "難度：{{value}}/10",
+    "difficultyLow": "😌 低",
+    "difficultyMedium": "😐 中",
+    "difficultyHigh": "😰 高",
+    "saving": "儲存中…",
+    "cancel": "取消",
+    "orPickExample": "或選擇一個示例：",
+    "loadingChallenges": "正在載入您的挑戰…",
+    "difficultyShort": "難度 {{value}}/10",
+    "howDidItGo": "結果如何？",
+    "reflectionLabel": "反思（可選）",
+    "removeChallenge": "刪除挑戰",
+    "outcomeDone": "已完成",
+    "outcomePartial": "部分完成",
+    "outcomeAvoided": "已迴避",
+    "doneRatio": "{{done}}/{{total}} 已完成"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "已記錄",
+    "toastLogFailedTitle": "無法記錄此內容——你的重置仍然計數，但我們無法儲存它",
+    "howToSummary": "寒冷會在幾秒內透過觸發身體的潛水反射來減慢你的心率。按順序完成這三個步驟，或準備好後點選「Next step」直接跳到下一步。",
+    "howToSteps": [
+      "Splash or hold something cold against your face or wrist for the step's full time.",
+      "Use \"Next step\" to move on early, or let the timer run out. Either way advances you.",
+      "After the last step, notice your breath before tapping \"I'm done\"."
+    ]
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "無法儲存此內容——仍然計數，但我們無法記錄它",
+    "oneWordPlaceholder": "一個詞",
+    "howToSummary": "給一種感覺起一個名字，能安撫大腦中驅動這種感覺的部分。選一個詞，靜靜感受片刻，然後說出感覺如何。",
+    "howToSteps": [
+      "Tap one of the suggested words, or type your own.",
+      "Say the sentence to yourself and let the word be there without trying to fix it.",
+      "Wait out the short pause, or tap \"Skip the pause\" if you're ready sooner.",
+      "Tap \"I'm done\" to finish, or \"Name something else\" to try another word."
+    ]
+  },
+  "changeReadiness": {
+    "title": "改變準備度工作表",
+    "description": "評估你在改變過程中所處的階段。",
+    "toastSavedTitle": "工作表已儲存",
+    "toastSaveFailedTitle": "無法儲存",
+    "stages": {
+      "precontemplation": {
+        "name": "Pre-contemplation",
+        "description": "還沒有考慮改變，或者覺得改變是不可能的。"
+      },
+      "contemplation": {
+        "name": "Contemplation",
+        "description": "意識到可能需要改變，但仍然猶豫，尚未下定決心。"
+      },
+      "preparation": {
+        "name": "Preparation",
+        "description": "正在準備階段：建立動力，規劃最初的步驟。"
+      },
+      "action": {
+        "name": "Action",
+        "description": "正在積極做出改變：需要投入大量努力，支援至關重要。"
+      },
+      "maintenance": {
+        "name": "Maintenance",
+        "description": "維持已取得的進展：應對反覆，鞏固新的模式。"
+      }
+    },
+    "save": "Save",
+    "saved": "工作表已儲存！",
+    "history": "History",
+    "howToSummary": "基於改變階段模型，這份工作表幫助你準確瞭解自己在某個轉變中的實際位置，這樣你就能邁出切合實際的下一步，而不是強行邁向一個太遙遠的階段。",
+    "howToSteps": [
+      "Describe the specific change or transition you are navigating.",
+      "Pick the stage that honestly matches where you are right now. Not where you wish you were.",
+      "Answer the reflection prompts for that stage.",
+      "Save it and revisit later to see how your stage has shifted over time."
+    ]
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "delete": "Delete",
+    "howItWorks": "使用原理"
+  },
+  "burnoutDiagnostic": {
+    "title": "職業倦怠自評",
+    "description": "一個 2-3 分鐘的評估，幫助您瞭解當前的職業倦怠風險。",
+    "introListLabel": "此評估從三個維度評估職業倦怠：",
+    "dimensions": {
+      "overload": {
+        "label": "過度負荷",
+        "desc": "需求過多，能力不足以應對"
+      },
+      "underRecovery": {
+        "label": "恢復不足",
+        "desc": "休息和恢復不足"
+      },
+      "meaningErosion": {
+        "label": "意義感流失",
+        "desc": "與目標感的脫節"
+      }
+    },
+    "historyMeaningShort": "意義感",
+    "startAssessment": "開始評估",
+    "historyTitle": "評估歷史",
+    "noPreviousAssessments": "暫無既往評估記錄。",
+    "resultsTitle": "您的結果",
+    "overallRisk": "總體職業倦怠風險",
+    "recommendedNextSteps": "建議的下一步",
+    "takeAgain": "重新評估",
+    "questionProgress": "第 {{current}} 題，共 {{total}} 題",
+    "saving": "正在儲存...",
+    "seeResults": "檢視結果",
+    "saveFailed": "儲存評估失敗",
+    "questions": {
+      "q1": {
+        "text": "我覺得自己現在承擔了太多責任。"
+      },
+      "q2": {
+        "text": "我很難完成以前覺得輕鬆可控的任務。"
+      },
+      "q3": {
+        "text": "我的待辦事項讓我感到不堪重負。"
+      },
+      "q4": {
+        "text": "我沒有足夠的時間休息或做喜歡的事。"
+      },
+      "q5": {
+        "text": "即使睡了覺，我仍然感到疲憊。"
+      },
+      "q6": {
+        "text": "我已經記不起上次真正放鬆是什麼時候了。"
+      },
+      "q7": {
+        "text": "我覺得我的工作毫無意義。"
+      },
+      "q8": {
+        "text": "我感覺與當初開始做這件事的初心脫節了。"
+      },
+      "q9": {
+        "text": "我只是機械地完成事情，沒有真正投入其中。"
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "完全沒有",
+      "rarely": "很少",
+      "sometimes": "有時",
+      "often": "經常",
+      "always": "總是"
+    },
+    "riskLevels": {
+      "low": "低風險",
+      "moderate": "中等風險",
+      "high": "高風險",
+      "critical": "嚴重",
+      "lowDesc": "你的回答表明目前情況大體上是可控的。",
+      "moderateDesc": "已經顯現出真實的壓力。在它進一步加重之前，值得做一些小的調整。",
+      "highDesc": "這是不小的負擔。下面的步驟值得付諸行動，而不只是閱讀。",
+      "criticalDesc": "你的回答描述了一種難以長期承受的壓力水平。也請考慮就此與你的治療師或其他專業人士談談。"
+    },
+    "recommendations": {
+      "overload": [
+        "Audit your commitments and identify 1-2 things to delegate or drop",
+        "Set hard boundaries on work hours this week",
+        "Practice saying \"not right now\" to new requests"
+      ],
+      "underRecovery": [
+        "Schedule 2 \"recovery blocks\" of at least 30 minutes this week",
+        "Improve sleep hygiene: same bedtime, no screens 1hr before",
+        "Add one enjoyable activity that isn't productive"
+      ],
+      "meaningErosion": [
+        "Reconnect with your original motivation.journal about why you started",
+        "Find one small way to add creativity or autonomy to your routine",
+        "Schedule time with people who energize you"
+      ],
+      "highScore": [
+        "Consider speaking with a mental health professional",
+        "This is a signal to make significant changes.don't push through alone"
+      ]
+    },
+    "howToSummary": "這項評估從三個維度衡量職業倦怠，讓你看到真正導致它的原因，而不僅僅是感覺倦怠。",
+    "howToSteps": [
+      "Answer honestly based on how you have felt recently, not how you think you should feel.",
+      "Go through all nine questions. Each one feeds into one of the three dimensions below.",
+      "Review your results and the recommended next steps for your primary dimension.",
+      "Retake it periodically and check your history to see whether things are improving."
+    ],
+    "recommendationsBasedOn": "主要基於你的{{dimension}}得分——那是這些建議最能幫上忙的地方。",
+    "recommendationsBalanced": "你的三個方面相當均衡，因此這些建議各方面都有涉及。"
+  },
+  "tippSkillTool": {
+    "title": "TIPP 技能 · DBT 情緒調節",
+    "description": "TIPP 透過作用於身體生理機制，快速緩解難以承受的情緒。請選擇一種技巧。",
+    "techniques": {
+      "temperature": {
+        "label": "溫度調節",
+        "tagline": "快速冷卻你的神經系統",
+        "steps": [
+          "Fill a bowl with cold water or hold an ice pack.",
+          "Take a deep breath and hold it (if comfortable).",
+          "Submerge your face in cold water for 30 seconds, OR hold the ice pack to your face/wrists.",
+          "Focus on the physical sensation. cold overrides emotional intensity.",
+          "Repeat 2–3 times as needed."
+        ]
+      },
+      "intense-exercise": {
+        "label": "劇烈運動",
+        "tagline": "燃燒掉情緒能量",
+        "steps": [
+          "Choose an intense movement: jumping jacks, running in place, push-ups, or climbing stairs fast.",
+          "Go as hard as you can for 20 minutes. or at least 5 minutes if 20 is not possible.",
+          "Focus on your breath and body, not the emotion.",
+          "After: slow down gradually, stretch, drink water.",
+          "Notice how your emotional intensity has shifted."
+        ]
+      },
+      "paced-breathing": {
+        "label": "節奏呼吸",
+        "tagline": "啟用你的平靜系統",
+        "steps": [
+          "Sit or lie in a comfortable position.",
+          "Inhale slowly through your nose for 4 counts.",
+          "Hold for 1 count.",
+          "Exhale slowly through your mouth for 6 counts.",
+          "The exhale must be longer than the inhale. this activates your parasympathetic system.",
+          "Repeat for at least 2 minutes."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "漸進式肌肉放鬆",
+        "tagline": "逐組釋放積累的緊張",
+        "steps": [
+          "Start at your feet. tense them as tight as possible for 10 seconds.",
+          "Release suddenly and notice the relaxation. Breathe.",
+          "Move to your calves, then thighs, then abdomen.",
+          "Continue: hands → forearms → shoulders → face.",
+          "End by tensing your whole body at once, then releasing completely.",
+          "Rest in the relaxation for 1–2 minutes."
+        ]
+      }
+    },
+    "preRateTitle": "開始前：為你的痛苦程度打分",
+    "helpsMeasure": "這有助於衡量「{{label}}」技巧對你是否有效。",
+    "scaleNone": "0：完全沒有",
+    "scaleUnbearable": "10：難以忍受",
+    "begin": "開始「{{label}}」",
+    "pause": "暫停",
+    "start": "開始",
+    "nextStep": "下一步",
+    "doneRate": "完成——為你現在的感受打分",
+    "postRateTitle": "之後：你現在的痛苦程度有多強烈？",
+    "saveFinish": "儲存並完成",
+    "saving": "正在儲存…",
+    "sessionRecorded": "本次練習已記錄",
+    "distressDropped": "你的痛苦程度下降了 {{points}} 分——這是真實的自我調節效果。",
+    "savedGeneric": "已儲存。持續練習會隨著時間增強你的調節能力。",
+    "useAnotherTechnique": "嘗試另一種技巧",
+    "toastSaved": "TIPP 練習記錄已儲存",
+    "toastSaveFailed": "儲存失敗，請重試",
+    "howToSummary": "TIPP利用你身體的生理反應快速平息壓倒性的情緒——選擇一種技巧並堅持完成。",
+    "howToSteps": [
+      "Choose the technique that fits what you have available right now.",
+      "Rate how intense the feeling is before you start.",
+      "Follow the steps for that technique.",
+      "Rate the intensity again afterward to see what shifted."
+    ]
+  },
+  "attachmentStylesGuide": {
+    "title": "依戀型別",
+    "description": "你在早期生活中學會的連線方式，塑造了你今天的人際關係模式。覺察是改變的第一步。",
+    "keyTakeawayLabel": "關鍵要點",
+    "keyTakeaway": "依戀型別並非一成不變。透過覺察和練習——往往在治療中——你可以逐漸發展出「後天習得的安全型依戀」。大多數人會根據不同情境表現出多種依戀型別的混合。",
+    "styles": {
+      "secure": {
+        "name": "安全型",
+        "core": "既能自在地親密，也能自在地獨立",
+        "traits": [
+          "Trusts others and themselves",
+          "Communicates needs openly",
+          "Handles conflict constructively",
+          "Can be alone without anxiety"
+        ]
+      },
+      "anxious": {
+        "name": "焦慮型",
+        "core": "渴望親密，卻害怕被拒絕",
+        "traits": [
+          "Needs frequent reassurance",
+          "Hyper-aware of partner's mood",
+          "Fear of abandonment",
+          "May become clingy under stress"
+        ]
+      },
+      "avoidant": {
+        "name": "迴避型",
+        "core": "重視獨立，對脆弱感到不自在",
+        "traits": [
+          "Withdraws when things get close",
+          "Difficulty expressing emotions",
+          "Values self-reliance highly",
+          "May seem distant or dismissive"
+        ]
+      },
+      "disorganised": {
+        "name": "混亂型",
+        "core": "渴望親密卻又害怕它——呈現一種推拉動態",
+        "traits": [
+          "Unpredictable in relationships",
+          "Difficulty trusting others",
+          "May swing between anxious and avoidant",
+          "Often linked to early trauma"
+        ]
+      }
+    },
+    "howToSummary": "你在生命早期學會建立聯絡的方式塑造了你現在的關係模式。點選每種型別，檢視它的特徵。",
+    "howToSteps": [
+      "Tap each attachment style to read its core pattern and traits.",
+      "Notice which style(s) sound most like you. Most people are a mix depending on the relationship.",
+      "Use this as a starting point for self-understanding, not a fixed label."
+    ]
+  },
+  "stressResponseExplainer": {
+    "title": "壓力反應",
+    "description": "你的神經系統對感知到的威脅有四種自動反應，它們都不是「錯誤的」——都是求生策略。",
+    "signsOf": "「{{name}}」反應的表現：",
+    "keyTakeawayLabel": "關鍵要點",
+    "keyTakeaway": "這些反應是自動產生的——你的身體正在努力保護你。學會識別自己預設的反應型別，有助於你做出更有意識的選擇。",
+    "tryTipp": "嘗試 TIPP 技能進行調節 →",
+    "responses": {
+      "fight": {
+        "name": "戰鬥",
+        "description": "對抗、憤怒、攻擊性，感到需要掌控局面",
+        "signs": [
+          "Clenched jaw or fists",
+          "Raised voice",
+          "Urge to argue",
+          "Feeling \"fired up\""
+        ]
+      },
+      "flight": {
+        "name": "逃跑",
+        "description": "逃避、迴避、坐立不安、想要離開的衝動",
+        "signs": [
+          "Restless legs",
+          "Difficulty sitting still",
+          "Urge to run away",
+          "Avoiding situations"
+        ]
+      },
+      "freeze": {
+        "name": "僵住",
+        "description": "關閉反應、麻木、解離、感到動彈不得",
+        "signs": [
+          "Feeling \"blank\"",
+          "Unable to move or speak",
+          "Zoning out",
+          "Feeling detached"
+        ]
+      },
+      "fawn": {
+        "name": "討好",
+        "description": "取悅他人、過度遷就、壓抑自身需求",
+        "signs": [
+          "Agreeing to avoid conflict",
+          "Difficulty saying no",
+          "Prioritising others' feelings",
+          "Losing sense of self"
+        ]
+      }
+    },
+    "howToSummary": "你的神經系統對感知到的威脅有四種自動反應。點選每一種，瞭解它的表現並知道你通常預設使用哪一種。",
+    "howToSteps": [
+      "Tap each response to see its signs.",
+      "Notice which one feels most familiar to you under stress.",
+      "Try the suggested regulation technique when you notice that response happening."
+    ]
+  },
+  "windowOfToleranceExplainer": {
+    "title": "耐受視窗",
+    "description": "你的神經系統有一個可以應對壓力的「視窗」。超出這個視窗，你就會進入失調狀態。",
+    "keyTakeawayLabel": "關鍵要點",
+    "keyTakeaway": "創傷、壓力和睡眠不足都會縮小你的耐受視窗，而治療、調節技巧和自我照顧則能拓寬它。目標不是永遠不離開這個視窗，而是能更快地回到其中。",
+    "tryBreathing": "嘗試呼吸與紮根練習 →",
+    "zones": {
+      "hyperarousal": {
+        "name": "過度喚起",
+        "position": "視窗之上",
+        "description": "過度啟用——戰鬥/逃跑模式",
+        "signs": [
+          "Anxiety, panic, rage",
+          "Racing thoughts",
+          "Hypervigilance",
+          "Difficulty sleeping"
+        ],
+        "regulation": "紮根練習、緩慢呼吸、冷水刺激（TIPP）"
+      },
+      "windowOfTolerance": {
+        "name": "耐受視窗",
+        "position": "最佳區域",
+        "description": "調節良好——能夠思考、感受並正常運作",
+        "signs": [
+          "Can process emotions",
+          "Thinking clearly",
+          "Connected to body",
+          "Present in the moment"
+        ],
+        "regulation": "這正是你想要達到的狀態——也是調節技巧的目標"
+      },
+      "hypoarousal": {
+        "name": "低度喚起",
+        "position": "視窗之下",
+        "description": "關閉反應——僵住/癱軟模式",
+        "signs": [
+          "Numbness, flatness",
+          "Disconnection, dissociation",
+          "Feeling \"foggy\"",
+          "Lack of energy or motivation"
+        ],
+        "regulation": "運動、感官刺激、改變體溫"
+      }
+    },
+    "howToSummary": "你的神經系統有一個你能很好應對壓力的區域。閱讀每個區域，識別你何時離開了它，以及什麼能幫你回來。",
+    "howToSteps": [
+      "Read through all three zones to understand the full range.",
+      "Notice which zone you're in right now.",
+      "Try the suggested regulation technique for that zone to help you return to your window."
+    ]
+  },
+  "urgeSurfingTimer": {
+    "title": "衝動衝浪計時器",
+    "activeTitle": "衝動衝浪中",
+    "description": "衝動通常會在 15-20 分鐘內達到頂峰並逐漸消退。這個工具引導你「衝浪」渡過這股衝動，而不是付諸行動。",
+    "whatUrge": "你正在經歷什麼樣的衝動？",
+    "urgePlaceholder": "例如：想喝酒的衝動、想刷手機的衝動、想自我隔離的衝動……",
+    "howIntenseNow": "它現在有多強烈？（{{intensity}}/10）",
+    "barelyNoticeable": "0：幾乎察覺不到",
+    "overwhelming": "10：難以承受",
+    "howItWorksLabel": "衝動衝浪的原理：",
+    "howItWorksDesc": "你像觀察一道波浪一樣觀察這股衝動——不去對抗它，也不向它屈服。每隔 3 分鐘會出現引導提示，幫助你保持專注於當下。大多數衝動會在 15 分鐘內失去其巔峰強度。",
+    "startSurf": "開始 15 分鐘的衝動衝浪",
+    "pause": "暫停",
+    "resume": "繼續",
+    "endEarly": "提前結束",
+    "postRateTitle": "浪過之後——這股衝動現在有多強烈？",
+    "surfedFor": "你堅持了 {{time}}，現在為你的衝動強度打分。",
+    "gone": "0：已經消失",
+    "moveSlider": "拖動滑塊，為你現在的感受打分。",
+    "saveFinish": "儲存並完成",
+    "saving": "正在儲存…",
+    "surfedTheWave": "你成功渡過了這股浪潮。",
+    "intensityDropped": "衝動強度下降了 {{points}} 分——這證明你的神經系統能夠安然渡過它。",
+    "stayedWithDiscomfort": "你與這份不適共處，而沒有付諸行動，這正是這項練習的核心。",
+    "startNewSession": "開始新的練習",
+    "toastSaved": "練習已儲存，做得很好",
+    "toastSaveFailed": "儲存失敗",
+    "prompts": {
+      "p0": "衝動已經開始。深吸一口氣，你不必對它採取行動。",
+      "p1": "留意你身體中感受到它的位置——是緊繃？發熱？還是坐立不安？只需觀察即可。",
+      "p2": "衝動就像波浪——它們會累積、達到頂峰，然後消退。你是海岸，而不是波浪本身。",
+      "p3": "不加評判地觀察這股衝動，它只是一條資訊，不是一道命令。",
+      "p4": "你已經過了一半時間。許多衝動會在 5-10 分鐘之間達到頂峰，留意它是否正在發生變化。",
+      "p5": "你不等於你的衝動。感受與行動之間存在空間，而你正處在這個空間之中。"
+    },
+    "howToSteps": [
+      "Notice the urge without acting on it.",
+      "Watch it rise, peak, and pass like a wave.",
+      "Stay present. Most urges lose their peak intensity within about 15 minutes."
+    ]
+  },
+  "relapsePreventionPlan": {
+    "title": "復發預防計畫",
+    "description": "識別你的風險因素，制定計畫以保持在正軌上。請定期與你的治療師一起回顧這份計畫。",
+    "commitmentsLabel": "我的承諾",
+    "commitmentsSubtitle": "你要承諾做到什麼？用你自己的話寫下來。",
+    "commitmentsPlaceholder": "例如：我承諾在情況惡化之前主動尋求幫助……",
+    "saveButton": "儲存預防計畫",
+    "toastSavedTitle": "計畫已儲存",
+    "toastSavedDesc": "你的復發預防計畫已更新。",
+    "sections": {
+      "triggers": {
+        "title": "我的誘因",
+        "subtitle": "可能導致情況惡化的情境、人物或感受",
+        "placeholder": "例如：工作壓力、週末獨自一人……"
+      },
+      "earlyWarningSignals": {
+        "title": "早期預警訊號",
+        "subtitle": "你會如何察覺自己開始退步？",
+        "placeholder": "例如：不吃飯、疏遠朋友……"
+      },
+      "copingStrategies": {
+        "title": "我的應對策略",
+        "subtitle": "以前什麼方法對你有幫助？你打算用什麼來代替？",
+        "placeholder": "例如：打電話給朋友、去散步、做呼吸練習……"
+      },
+      "supportContacts": {
+        "title": "我的支援網路",
+        "subtitle": "情況艱難時能夠幫助你的人",
+        "placeholder": "例如：我的治療師、我最好的朋友 Sarah……"
+      }
+    },
+    "howToSummary": "在風險演變成倒退之前識別出它們，並在需要的時刻準備好計畫。",
+    "howToSteps": [
+      "List your triggers and early warning signs honestly, even the small ones.",
+      "Write coping strategies you can actually use in the moment, not just in theory.",
+      "Add people you can reach out to, and commit to doing it before things get worse.",
+      "Review this plan regularly with your therapist and update it as you learn more about yourself."
+    ]
+  },
+  "needFinder": {
+    "showMe": "為我展示",
+    "basedOnWhatYouWrote": "根據你寫下的內容，這些內容會一直保留在這裡，供你逐步處理。",
+    "openAgain": "已開啟 — 重新開始",
+    "open": "開啟"
+  },
+  "sit": {
+    "meta": {
+      "title": "靜靜坐一會兒 · Theralink",
+      "description": "為尚無言語可以形容的時刻，提供一個被承託的空間。"
+    },
+    "back": "返回",
+    "mainLine1": "你什麼都不需要做。",
+    "mainLine2": "我就在這裡。",
+    "subtitle": "想待多久就待多久，這裡沒有計時器。",
+    "returnToDashboard": "準備好後，回到儀表板即可。"
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7 天穩定衝刺計畫",
+      "description": "用 7 天時間打好你的心理健康基礎"
+    },
+    "dashboard": "儀表板",
+    "back": "返回",
+    "complete": {
+      "title": "衝刺完成！",
+      "body": "你已完成 7 天穩定衝刺計畫，這些技能現已成為你工具箱的一部分。",
+      "viewGrowth": "檢視你的成長"
+    },
+    "intro": {
+      "title": "7 天穩定衝刺計畫",
+      "body": "用 7 天時間打好你的心理健康基礎，每天只需 3-5 分鐘。",
+      "begin": "開始第 1 天"
+    },
+    "dayOf": "第 {{day}} 天，共 {{total}} 天",
+    "cooldown": {
+      "dayComplete": "第 {{day}} 天已完成 ✓",
+      "comeBackTomorrow": "明天回來完成第 {{day}} 天。每完成一天後，需等待 24 小時才能解鎖下一天。",
+      "backToDashboard": "返回儀表板"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 衝刺完成！",
+      "sprintCompleteDesc": "你做到了！前往成長頁面檢視你的進展。",
+      "dayCompleteTitle": "第 {{day}} 天已完成！",
+      "dayCompleteDesc": "明天回來完成第 {{day}} 天。"
+    },
+    "days": {
+      "1": {
+        "title": "到底是什麼在困擾你？",
+        "subtitle": "列出你最大的3個壓力源並標記其強度"
+      },
+      "2": {
+        "title": "壓力下的呼吸控制",
+        "subtitle": "帶計時器的引導式4-7-8呼吸法"
+      },
+      "3": {
+        "title": "捕捉想法",
+        "subtitle": "識別自動出現的消極想法"
+      },
+      "4": {
+        "title": "重新構建",
+        "subtitle": "建立一個平衡的替代想法"
+      },
+      "5": {
+        "title": "觸發因素覺察",
+        "subtitle": "將觸發因素與身體感覺對應起來"
+      },
+      "6": {
+        "title": "重寫內心對話",
+        "subtitle": "用自我關懷取代內心的批評者"
+      },
+      "7": {
+        "title": "進展反思",
+        "subtitle": "回顧這一週並慶祝成果"
+      }
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "你的工具箱 | Theralink",
+      "description": "為艱難時刻提供的循證練習，以及可以反覆練習的技能。"
+    },
+    "backAriaLabel": "返回",
+    "heading": "工具箱",
+    "intro": "所有實用工具盡在一處。描述你正在經歷的事情，我們會為你開啟合適的工具。",
+    "finder": {
+      "heading": "告訴我們你正在經歷什麼",
+      "placeholder": "例如：我總是忍不住想工作的事",
+      "emptyText": "暫時沒有匹配的結果。試著直接描述你的感受，比如不堪重負、憤怒或睡不著。",
+      "openLabel": "開始"
+    },
+    "sectionsAriaLabel": "工具箱分類",
+    "tabs": {
+      "exercises": "練習",
+      "skills": "技能"
+    },
+    "exercisesHeading": "練習",
+    "exercisesIntro": "針對此刻艱難時刻的單次練習。開啟一個、完成它，幾分鐘內就能感受到變化。",
+    "skillsHeading": "技能",
+    "skillsIntro": "需要反覆練習的內容，它們不是一次就能掌握的，而是每次回顧都會變得更容易。",
+    "mainAriaLabel": "工具箱",
+    "skillMeta": "{{duration}} 分鐘 · 可反覆練習"
+  },
+  "saveAsMoment": {
+    "button": "轉化為一次瞬間反思",
+    "saved": "已儲存為瞬間"
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "一段簡短的身體練習，向神經系統傳遞安全訊號：緩慢呼氣、哼鳴、環顧房間和輕柔的頸部伸展。",
+      "howTo": [
+        "Breathe in through your nose, then take a second small sip of air, then breathe out slowly through your mouth. Repeat three times.",
+        "Hum a low, steady note for one long out-breath. Feel the buzz in your chest and throat.",
+        "Slowly turn your head and let your eyes rest on five things around you. Notice that you are here, now.",
+        "Lace your fingers behind your head and look to one side with your eyes only for 30 seconds, then the other side."
+      ],
+      "fields": {
+        "before": {
+          "label": "之前你的身體有多緊張？",
+          "options": [
+            "Very tense",
+            "Somewhat tense",
+            "A little tense"
+          ]
+        },
+        "helped": {
+          "label": "哪個部分幫助最大？",
+          "options": [
+            "Slow out-breaths",
+            "Humming",
+            "Looking around",
+            "Neck stretch",
+            "Not sure yet"
+          ]
+        },
+        "after": {
+          "label": "現在你的身體感覺如何？",
+          "options": [
+            "Calmer",
+            "About the same",
+            "More tense"
+          ]
+        },
+        "note": {
+          "label": "你注意到什麼了嗎？",
+          "hint": "例如：我的肩膀放鬆了，下巴也鬆開了。"
+        }
+      }
+    },
+    "taskDeescalator": {
+      "summary": "當一件事大到難以開始時，把它縮小，直到第一步只需兩分鐘或更少。適合 ADHD、情緒低落和不堪重負時使用。",
+      "howTo": [
+        "Name the task you keep avoiding.",
+        "Notice what makes it feel hard to start.",
+        "Shrink it to a first step that takes two minutes or less.",
+        "Do just that step. Stopping after it still counts."
+      ],
+      "fields": {
+        "task": {
+          "label": "你卡在哪件事上了？"
+        },
+        "blocker": {
+          "label": "是什麼讓開始變得困難？",
+          "options": [
+            "Too big",
+            "Boring",
+            "Not sure where to begin",
+            "Worried it will go badly",
+            "Low energy"
+          ]
+        },
+        "step": {
+          "label": "兩分鐘或更短時間能完成的第一步是什麼？",
+          "hint": "例如：開啟文件，把第一個盤子放進水槽，寫一句話。"
+        },
+        "support": {
+          "label": "什麼能讓開始變得更容易？",
+          "options": [
+            "A timer",
+            "Music",
+            "Someone nearby",
+            "A reward after",
+            "Nothing extra"
+          ]
+        }
+      }
+    }
+  },
+  "toolkitTopics": {
+    "heading": "按你正在經歷的瀏覽",
+    "intro": "選擇一個主題，看看從哪裡開始、哪些練習合適。",
+    "startNow": "從引導時刻開始",
+    "alsoHelps": "合適的練習",
+    "topics": {
+      "anxiety": "焦慮與壓力",
+      "low": "情緒低落",
+      "overthinking": "想太多",
+      "grounding": "創傷後的穩定練習",
+      "grief": "悲傷與失去",
+      "sleep": "睡眠",
+      "burnout": "工作倦怠"
+    }
+  }
+}

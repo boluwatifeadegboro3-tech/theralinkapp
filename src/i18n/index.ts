@@ -25,6 +25,7 @@ const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
   de: () => import('./resources/de'),
   pt: () => import('./resources/pt'),
   zh: () => import('./resources/zh'),
+  'zh-TW': () => import('./resources/zh-TW'),
   hi: () => import('./resources/hi'),
   ja: () => import('./resources/ja'),
   ko: () => import('./resources/ko'),

@@ -1,0 +1,27 @@
+import common from '../locales/zh-TW/common.json';
+import landing from '../locales/zh-TW/landing.json';
+import auth from '../locales/zh-TW/auth.json';
+import dashboard from '../locales/zh-TW/dashboard.json';
+import settings from '../locales/zh-TW/settings.json';
+import tracks from '../locales/zh-TW/tracks.json';
+import circles from '../locales/zh-TW/circles.json';
+import skills from '../locales/zh-TW/skills.json';
+import help from '../locales/zh-TW/help.json';
+import therapist from '../locales/zh-TW/therapist.json';
+import admin from '../locales/zh-TW/admin.json';
+import moderator from '../locales/zh-TW/moderator.json';
+import enterprise from '../locales/zh-TW/enterprise.json';
+import subscription from '../locales/zh-TW/subscription.json';
+import achievements from '../locales/zh-TW/achievements.json';
+import assessments from '../locales/zh-TW/assessments.json';
+import emergency from '../locales/zh-TW/emergency.json';
+import tools from '../locales/zh-TW/tools.json';
+import support from '../locales/zh-TW/support.json';
+import moments from '../locales/zh-TW/moments.json';
+import layout from '../locales/zh-TW/layout.json';
+import communication from '../locales/zh-TW/communication.json';
+import findSupport from '../locales/zh-TW/findSupport.json';
+import lifeExperiences from '../locales/zh-TW/lifeExperiences.json';
+import legal from '../locales/zh-TW/legal.json';
+
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport, lifeExperiences, legal };

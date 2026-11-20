@@ -1,0 +1,120 @@
+{
+  "description": "您的個人工具包，包含{{count}}種治療技巧。每項技巧都是一項實用的練習，您可以隨時使用它來管理壓力、調節情緒和培養韌性。點選任何技巧即可瞭解更多並開始練習。",
+  "header": {
+    "title": "您的技能庫",
+    "backToDashboard": "儀表盤"
+  },
+  "search": {
+    "placeholder": "按技能名稱、類別或您需要的幫助進行搜尋...",
+    "noResults": "我們找不到與您的搜尋匹配的任何技能。請嘗試其他關鍵詞或按上方類別瀏覽。",
+    "clearSearch": "清除搜尋"
+  },
+  "list": {
+    "allSkills": "所有技能",
+    "favorites": "收藏夾",
+    "practiced": "最近練習",
+    "recommended": "推薦"
+  },
+  "card": {
+    "practice": "開始練習",
+    "duration": "{{minutes}}分鐘",
+    "practiced": "您已練習此技能{{count}}次",
+    "lastPracticed": "上次練習時間：{{date}}",
+    "confidence": "信心：{{level}}/5"
+  },
+  "practice": {
+    "start": "開始練習",
+    "pause": "暫停",
+    "resume": "恢復",
+    "complete": "完成",
+    "skip": "跳過",
+    "instructions": "分步說明",
+    "listenAloud": "朗讀",
+    "stopAudio": "停止音訊",
+    "beginPractice": "我準備好了。 開始練習",
+    "quickReference": "分步指南（跟隨）",
+    "donePracticing": "我完成了。 結束練習",
+    "niceWork": "恭喜您完成練習！",
+    "practicedFor": "您在該技能上花費了{{time}}時間。 每一點時間都有助於培養韌性。",
+    "confidenceQuestion": "從1到5分，您覺得下次自己使用這項技能的信心如何？",
+    "reflectionsQuestion": "花點時間反思一下。 在這次練習中您注意到了什麼？",
+    "reflectionsPlaceholder": "例如：您的身體感覺如何？有什麼想法出現嗎？有什麼令人驚訝或具有挑戰性的嗎？",
+    "logPractice": "儲存並記錄此次練習",
+    "introHint": "請閱讀下面的說明，準備好後點選開始。不用著急。 按您自己的節奏進行。",
+    "timerHint": "計時器僅供追蹤。 您需要多久都可以。隨時可以暫停。",
+    "hearAgain": "再次收聽說明",
+    "doItAgain": "再做一次"
+  },
+  "confidence": {
+    "title": "您覺得有多自信？",
+    "notConfident": "不自信",
+    "somewhat": "有些",
+    "confident": "自信",
+    "veryConfident": "非常自信"
+  },
+  "streak": {
+    "title": "練習連勝",
+    "days": "{{count}}天",
+    "day": "天連勝",
+    "keepGoing": "您狀態正佳。 保持住您的連勝紀錄！",
+    "startStreak": "今天練習一項技能，開始您的連勝紀錄！"
+  },
+  "categories": {
+    "breathing": "呼吸",
+    "grounding": "安定",
+    "mindfulness": "正念",
+    "relaxation": "放鬆",
+    "cognitive": "認知",
+    "emotional": "情緒調節",
+    "behavioral": "行為",
+    "social": "社交",
+    "all": "所有類別",
+    "description": "按類別篩選技能，找到最適合您當前需求的技能"
+  },
+  "difficulty": {
+    "beginner": "初級",
+    "intermediate": "中級",
+    "advanced": "高階"
+  },
+  "daily": {
+    "title": "今日推薦技能",
+    "basedOn": "根據您最近的簽到",
+    "tryThis": "試試這個"
+  },
+  "skillsPanel": {
+    "description": "這些是你反覆練習的技能。每次回顧都會讓它變得更容易掌握，你的練習記錄也會被儲存到歷史中。",
+    "searchPlaceholder": "搜尋技能",
+    "searchAriaLabel": "搜尋技能",
+    "categories": {
+      "all": "全部",
+      "breathing": "呼吸",
+      "grounding": "紮根練習",
+      "cognitive": "思維",
+      "behavioral": "行動",
+      "emotional": "情緒",
+      "social": "人際"
+    },
+    "noMatch": "暫時沒有匹配的技能。",
+    "clearSearch": "清除搜尋"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "練習已記錄！",
+    "practiceLoggedDescription": "繼續保持出色的表現。",
+    "logErrorTitle": "錯誤",
+    "logErrorDescription": "記錄練習失敗，請重試。"
+  },
+  "guidedSteps": {
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "paceLabel": "節奏",
+    "paceSlow": "慢速",
+    "paceGentle": "舒緩",
+    "paceSteady": "平穩",
+    "previousStep": "上一步",
+    "pauseGuide": "暫停引導",
+    "resumeGuide": "繼續引導",
+    "replayStep": "重播此步驟",
+    "turnVoiceOff": "關閉語音",
+    "turnVoiceOn": "開啟語音",
+    "nextStep": "下一步"
+  }
+}
