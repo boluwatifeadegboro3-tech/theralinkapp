@@ -9,7 +9,7 @@ vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock('@/hooks/useSmartBack', () => ({ useSmartBack: () => ({ goBack: vi.fn() }) }));
 vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({ invalidateQueries: async () => {} }) }));
 vi.mock('@/lib/invokeFn', () => ({ invokeFn: mocks.invoke }));
-vi.mock('@/lib/focusPlanDirty', () => ({ markFocusPlanDirty: vi.fn() }));
+vi.mock('@/lib/focusPlanDirty', () => ({ markFocusPlanDirty: vi.fn(), clearFocusPlanDirty: vi.fn(), setFocusRegenInFlight: vi.fn() }));
 vi.mock('@/components/transitions/SoftTransition', () => ({ SoftTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: () => ({
   select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { life_experiences: [], custom_focus_areas: ['Work stress'], focus_area_context: {} } }) }) }),
