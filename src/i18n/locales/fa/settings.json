@@ -1,0 +1,583 @@
+{
+  "title": "تنظیمات",
+  "save": "ذخیرهٔ تغییرات",
+  "saving": "در حال ذخیره...",
+  "saved": "تغییرات با موفقیت ذخیره شد",
+  "securitySettings": {
+    "title": "امنیت",
+    "description": "تنظیمات امنیتی حساب خود را مدیریت کنید.",
+    "otherDevices": "دستگاه‌های دیگر",
+    "otherDevicesDescription": "خروج از همهٔ نشست‌ها به‌جز همین یکی",
+    "signingOut": "در حال خروج…",
+    "signOutOthers": "خروج از دستگاه‌های دیگر",
+    "password": "رمز عبور",
+    "passwordDescription": "تغییر رمز عبور حساب",
+    "change": "تغییر",
+    "changePasswordTitle": "تغییر رمز عبور",
+    "changePasswordDescription": "یک رمز عبور جدید برای حساب خود وارد کنید.",
+    "newPassword": "رمز عبور جدید",
+    "newPasswordPlaceholder": "رمز عبور جدید را وارد کنید",
+    "showPasswordAria": "نمایش رمز عبور",
+    "hidePasswordAria": "پنهان کردن رمز عبور",
+    "confirmPassword": "تأیید رمز عبور",
+    "confirmPasswordPlaceholder": "رمز عبور جدید را تأیید کنید",
+    "cancel": "انصراف",
+    "updating": "در حال به‌روزرسانی...",
+    "updatePassword": "به‌روزرسانی رمز عبور",
+    "error": "خطا",
+    "toastSignedOutOthersTitle": "از دستگاه‌های دیگر خارج شدید",
+    "toastSignedOutOthersDescription": "همهٔ نشست‌های دیگر پایان یافت. این دستگاه همچنان وارد شده باقی می‌ماند.",
+    "toastSignOutFailedDescription": "خروج از دستگاه‌های دیگر ممکن نشد. لطفاً دوباره تلاش کنید.",
+    "toastPasswordTooShortTitle": "رمز عبور خیلی کوتاه است",
+    "toastPasswordTooShortDescription": "رمز عبور باید دست‌کم ۶ نویسه باشد.",
+    "toastPasswordsDontMatchTitle": "رمزهای عبور مطابقت ندارند",
+    "toastPasswordsDontMatchDescription": "لطفاً مطمئن شوید هر دو رمز عبور یکسان هستند.",
+    "toastPasswordUpdatedTitle": "رمز عبور به‌روز شد",
+    "toastPasswordUpdatedDescription": "رمز عبور شما با موفقیت تغییر کرد.",
+    "toastUpdateFailedDescription": "به‌روزرسانی رمز عبور ممکن نشد. لطفاً دوباره تلاش کنید."
+  },
+  "profile": {
+    "title": "نمایهٔ شما",
+    "description": "حساب و ترجیحات خود را مدیریت کنید.",
+    "email": "ایمیل",
+    "nickname": "نام مستعار",
+    "nicknameLabel": "نام مستعار (اختیاری)",
+    "nicknamePlaceholder": "چطور به شما سلام کنیم؟",
+    "memberSince": "عضو از {{date}}",
+    "unknownDate": "نامشخص",
+    "stats": {
+      "checkIns": "ثبت حال‌ها",
+      "modules": "بخش‌ها",
+      "circles": "حلقه‌ها"
+    }
+  },
+  "profilePage": {
+    "title": "نمایه",
+    "description": "هویت و پیشرفت شما در Theralink.",
+    "focusAreas": "حوزه‌های تمرکز",
+    "focusAreasSelected": "{{count}} مورد انتخاب شده. برای به‌روزرسانی بزنید.",
+    "focusAreasEmpty": "به Theralink بگویید همین حالا چه چیزی با خود حمل می‌کنید.",
+    "settingsLinkTitle": "تنظیمات",
+    "settingsLinkDescription": "ترجیحات، اعلان‌ها، حریم خصوصی، امنیت و موارد دیگر.",
+    "connectTherapist": "اتصال به درمانگر",
+    "theraTone": "Thera چگونه با شما صحبت کند",
+    "founderView": "نمای بنیان‌گذار ←",
+    "couldNotSaveNickname": "ذخیرهٔ نام مستعار ممکن نشد",
+    "couldNotSaveLocation": "ذخیرهٔ موقعیت ممکن نشد",
+    "couldNotSave": "ذخیره ممکن نشد",
+    "invalidNickname": "نام مستعار نامعتبر است",
+    "invalidNicknameDescription": "نام مستعار فقط می‌تواند شامل حروف، اعداد، فاصله، خط تیره و زیرخط باشد.",
+    "settingsSaved": "تنظیمات ذخیره شد",
+    "settingsSavedDescription": "تغییرات شما ذخیره شد.",
+    "genericError": "خطا",
+    "genericErrorDescription": "مشکلی پیش آمد."
+  },
+  "subscription": {
+    "title": "اشتراک",
+    "description": "اشتراک Theralink خود را مدیریت کنید"
+  },
+  "goals": {
+    "title": "تنظیمات اهداف",
+    "description": "حوزه‌های تمرکز و اهداف خود را به‌روز کنید"
+  },
+  "location": {
+    "title": "موقعیت و منطقهٔ زمانی",
+    "country": "کشور",
+    "timezone": "منطقهٔ زمانی",
+    "cardTitle": "موقعیت",
+    "cardDescription": "برای نمایش منابع بحران مرتبط و زمان جلسات استفاده می‌شود.",
+    "countryPlaceholder": "کشور خود را انتخاب کنید",
+    "timezonePlaceholder": "منطقهٔ زمانی خود را انتخاب کنید",
+    "timezoneHint": "زمان جلسات حلقه‌های همتایان به وقت منطقهٔ زمانی شما نمایش داده می‌شود."
+  },
+  "notifications": {
+    "title": "اعلان‌ها",
+    "description": "مدیریت نحوه و زمان دریافت اعلان‌ها",
+    "checkInReminder": "یادآوری ثبت حال روزانه",
+    "checkInTime": "زمان یادآوری",
+    "circleReminders": "یادآوری جلسات حلقه",
+    "weeklySummary": "خلاصهٔ هفتگی پیشرفت",
+    "milestones": "اعلان‌های دستاورد"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "تنظیمات اعلان · Theralink",
+    "pageDescription": "ترجیحات اعلان خود را مدیریت کنید.",
+    "heading": "تنظیمات اعلان",
+    "subheading": "یادآوری‌ها، تلنگرها و ایمیل‌هایی را که Theralink برایتان می‌فرستد کنترل کنید.",
+    "couldNotSave": "ذخیره ممکن نشد"
+  },
+  "appearance": {
+    "title": "ظاهر",
+    "description": "ظاهر Theralink را سفارشی کنید",
+    "theme": "پوسته",
+    "themeLight": "روشن",
+    "themeDark": "تیره",
+    "themeSystem": "سیستم",
+    "voice": "صدا",
+    "voiceDescription": "یک صدا برای محتوای بلندخوانی انتخاب کنید"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "پوسته",
+    "themeCardDescription": "روشن، تیره یا پیروی از تنظیمات دستگاه.",
+    "themeLight": "روشن",
+    "themeDark": "تیره",
+    "themeSystem": "سیستم",
+    "voiceCardTitle": "صدا",
+    "voiceCardDescription": "یک صدا برای محتوای بلندخوانی انتخاب کنید.",
+    "voiceSamplePhrase": "این نمونه‌ای از صدای من است. اینجا هستم تا شما را در مسیر سلامتتان همراهی کنم.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "صدای زنانهٔ گرم و آرام",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "صدای مردانهٔ ملایم",
+    "loading": "در حال بارگذاری...",
+    "stop": "توقف",
+    "preview": "پیش‌نمایش",
+    "voiceDisclaimer": "صداهای هوش مصنوعی با پشتیبانی ElevenLabs. در صورت در دسترس نبودن، از صدای مرورگر استفاده می‌شود.",
+    "textSizeCardTitle": "اندازهٔ متن",
+    "textSizeCardDescription": "متن سراسر اپلیکیشن را کوچک‌تر یا بزرگ‌تر کنید، مستقل از بزرگ‌نمایی مرورگر.",
+    "textSizeSmall": "کوچک",
+    "textSizeMedium": "متوسط",
+    "textSizeLarge": "بزرگ",
+    "textSizeSample": "آ"
+  },
+  "language": {
+    "title": "زبان",
+    "description": "زبان دلخواه خود را انتخاب کنید",
+    "current": "زبان فعلی",
+    "select": "انتخاب زبان"
+  },
+  "tone": {
+    "title": "Thera چگونه با شما صحبت کند",
+    "description": "Thera و برنامه‌های روزانهٔ شما از این‌ها پیروی می‌کنند. هر زمان خواستید تغییرشان دهید.",
+    "saving": "در حال ذخیره",
+    "saved": "ذخیره شد",
+    "nameLabel": "چه صدایتان کنیم؟",
+    "namePlaceholder": "نامتان، نام مستعار، هر چیزی",
+    "pronounsLabel": "ضمایر شما",
+    "pronounsCustomPlaceholder": "یا ضمیر دلخواهتان را بنویسید",
+    "preferNotToSay": "ترجیح می‌دهم نگویم",
+    "languagePrefsLabel": "ترجیحات زبانی",
+    "languagePrefsHint": "حداکثر ۲ مورد انتخاب کنید. Thera همیشه از آن‌ها پیروی می‌کند. اگر ترجیحی ندارید خالی بگذارید.",
+    "options": {
+      "plain_language": {
+        "label": "زبان ساده",
+        "hint": "بدون اصطلاحات بالینی یا درمانی."
+      },
+      "gender_neutral": {
+        "label": "واژه‌گزینی بی‌طرف از نظر جنسیت",
+        "hint": "کاملاً از کلمات جنسیتی پرهیز شود."
+      },
+      "no_toxic_positivity": {
+        "label": "بدون تشویق‌های اغراق‌آمیز",
+        "hint": "بدون «از پسش برمی‌آیی» یا شادی تصنعی."
+      },
+      "direct": {
+        "label": "با من رک باش",
+        "hint": "حرف را بزن. با مقدمه‌چینی کمتر."
+      },
+      "no_diagnosis_language": {
+        "label": "پرهیز از واژه‌های تشخیصی",
+        "hint": "تجربه‌ها را توصیف کن، نه برچسب‌ها را."
+      },
+      "shorter_replies": {
+        "label": "پاسخ‌ها کوتاه باشند",
+        "hint": "چند جمله، نه چند پاراگراف."
+      },
+      "tough_love": {
+        "label": "با سخت‌گیری دلسوزانه مشکلی ندارم",
+        "hint": "وقتی اشاره به یک الگو بیشتر از دلداری کمک می‌کند، Thera می‌تواند رک باشد. هرگز در طول گفت‌وگوی مربوط به ایمنی."
+      }
+    },
+    "saveFailedTitle": "ذخیره ناموفق بود"
+  },
+  "circles": {
+    "title": "حلقه‌های من",
+    "description": "عضویت‌های حلقهٔ خود را مدیریت کنید"
+  },
+  "privacy": {
+    "title": "حریم خصوصی و داده‌ها",
+    "description": "تنظیمات داده و حریم خصوصی خود را کنترل کنید"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "دانلود داده‌های من",
+    "description": "یک نسخه از همهٔ چیزهایی که در Theralink ذخیره کرده‌اید - ثبت حال‌ها، ارزیابی‌ها، سابقهٔ تمرکز امروز، اقدامات انجام‌شده و ورودی‌های ابزارها - را به‌صورت PDF دریافت کنید.",
+    "downloadPdf": "دانلود به‌صورت PDF",
+    "preparing": "در حال آماده‌سازی...",
+    "exportReadyTitle": "داده‌های شما آماده است",
+    "exportReadyDesc": "دانلود باید به‌طور خودکار شروع شود.",
+    "exportFailedTitle": "آماده‌سازی داده‌های شما ممکن نشد",
+    "exportFailedDesc": "مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+    "pdf": {
+      "title": "داده‌های Theralink شما",
+      "exported": "تاریخ خروجی: {{date}}",
+      "account": "حساب: {{account}}",
+      "noRecords": "رکوردی وجود ندارد.",
+      "sections": {
+        "profile": "نمایه",
+        "checkIns": "ثبت حال‌ها",
+        "assessments": "ارزیابی‌های بالینی",
+        "focusRecommendations": "سابقهٔ تمرکز امروز",
+        "actionCompletions": "اقدامات انجام‌شده",
+        "toolEntries": "ورودی‌های ابزارها"
+      }
+    }
+  },
+  "security": {
+    "title": "امنیت",
+    "description": "رمز عبور و امنیت حساب",
+    "changePassword": "تغییر رمز عبور"
+  },
+  "moreFeatures": {
+    "title": "ویژگی‌های بیشتر",
+    "description": "گزینه‌های حمایتی بیشتر را کاوش کنید",
+    "findTherapist": "یافتن درمانگر",
+    "enterprisePortal": "پورتال سازمانی"
+  },
+  "consoleAccess": {
+    "title": "دسترسی به کنسول",
+    "description": "شما در این پلتفرم دسترسی حرفه‌ای دارید.",
+    "therapistPortal": "پورتال درمانگر",
+    "moderatorConsole": "کنسول ناظر",
+    "adminConsole": "کنسول مدیر"
+  },
+  "dangerZone": {
+    "title": "منطقهٔ خطر",
+    "description": "اقدامات برگشت‌ناپذیر حساب",
+    "deleteAccount": "حذف حساب",
+    "deleteWarning": "این عمل قابل بازگشت نیست. همهٔ داده‌های شما برای همیشه حذف خواهند شد."
+  },
+  "aiConsentSettings": {
+    "intro": "شما انتخاب می‌کنید که هوش مصنوعی Theralink چه کاری می‌تواند انجام دهد. این تنظیمات روی سرورهای ما اعمال می‌شوند، نه فقط در اپلیکیشن. محتوای شما هرگز برای آموزش مدل‌های هوش مصنوعی استفاده نمی‌شود.",
+    "rows": {
+      "aiFeatures": {
+        "title": "حمایت هوش مصنوعی (Thera)",
+        "description": "برای توقف همهٔ ویژگی‌های هوش مصنوعی خاموش کنید. تا زمانی که خاموش است، هیچ چیزی که می‌نویسید به مدل هوش مصنوعی ارسال نمی‌شود."
+      },
+      "personalization": {
+        "title": "پیشنهادهای شخصی‌سازی‌شده",
+        "description": "به Thera اجازه می‌دهد از ثبت حال‌ها و تأملات شما برای شکل دادن به تمرکز امروز و بینش‌ها استفاده کند."
+      },
+      "memory": {
+        "title": "به خاطر سپردن چیزها بین جلسات",
+        "description": "یادداشت‌های کوتاهی دربارهٔ آنچه برایتان مهم است ذخیره می‌کند تا مجبور نباشید حرفتان را تکرار کنید."
+      },
+      "therapistSharing": {
+        "title": "اشتراک خلاصه‌ها با درمانگرم",
+        "description": "فقط در صورتی اعمال می‌شود که به یک درمانگر متصل باشید. خلاصه‌ها و چکیده‌های خودکار جلسه را کنترل می‌کند."
+      },
+      "toolkitSharing": {
+        "title": "اشتراک فعالیت جعبه‌ابزار و Moments با درمانگرم",
+        "description": "فقط در صورتی اعمال می‌شود که به یک درمانگر متصل باشید و اشتراک‌گذاری بالا را روشن کرده باشید. به‌طور پیش‌فرض خاموش است. تا زمانی که این را روشن نکنید، تمرین‌های جدید جعبه‌ابزار و Moments در آماده‌سازی جلسه گنجانده نمی‌شوند."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "گزارش اشکال",
+    "description": "به ما بگویید چه مشکلی پیش آمد. گزارش شما مستقیماً به تیم Theralink می‌رسد.",
+    "placeholder": "چه اتفاقی افتاد؟ کدام صفحه؟ انتظار چه چیزی را داشتید؟",
+    "emailLink": "یا با پیوست برای ما ایمیل بفرستید",
+    "sending": "در حال ارسال…",
+    "submit": "ارسال گزارش",
+    "errors": {
+      "tooShort": "لطفاً مشکل را کمی دقیق‌تر توضیح دهید.",
+      "notSignedIn": "برای گزارش اشکال باید وارد شده باشید."
+    },
+    "toasts": {
+      "sendFailed": "ارسال گزارش ممکن نشد. لطفاً به‌جای آن به info@theralinkapp.me ایمیل بزنید.",
+      "sent": "متشکریم. گزارش شما برای تیم ارسال شد."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "راهنما و پشتیبانی",
+    "emailSupport": "پشتیبانی ایمیلی",
+    "emailSupportDesc": "info@theralinkapp.me. ظرف یک روز کاری پاسخ می‌دهیم",
+    "contactForm": "فرم تماس",
+    "contactFormDesc": "پیامی همراه با پیوست برای ما بفرستید."
+  },
+  "circleMemberships": {
+    "title": "حلقه‌های من",
+    "description": "حلقه‌های حمایت همتایانی که به آن‌ها پیوسته‌اید.",
+    "loading": "در حال بارگذاری...",
+    "emptyState": "هنوز به هیچ حلقهٔ همتایانی نپیوسته‌اید.",
+    "browseCircles": "مرور حلقه‌ها",
+    "browseMoreCircles": "مرور حلقه‌های بیشتر",
+    "waitlistBadge": "فهرست انتظار",
+    "leaveCircleAria": "ترک {{title}}",
+    "leaveDialog": {
+      "title": "حلقه را ترک می‌کنید؟",
+      "description": "آیا مطمئن هستید که می‌خواهید «{{title}}» را ترک کنید؟ همیشه می‌توانید بعداً دوباره بپیوندید، اما ممکن است در فهرست انتظار قرار بگیرید.",
+      "leaving": "در حال ترک...",
+      "confirm": "ترک حلقه"
+    },
+    "toasts": {
+      "errorTitle": "خطا",
+      "leaveFailed": "ترک حلقه ممکن نشد. لطفاً دوباره تلاش کنید.",
+      "leftTitle": "حلقه را ترک کردید",
+      "leftDescription": "«{{title}}» را ترک کردید"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "اتصال به درمانگر",
+    "descriptionConnected": "شما متصل هستید. هر چه انتخاب کنید به اشتراک بگذارید به او می‌رسد.",
+    "descriptionNotConnected": "دعوتی از درمانگرتان دارید؟ لینک یا کد را اینجا اضافه کنید.",
+    "connectedWithPrefix": "متصل به",
+    "defaultTherapistName": "درمانگر شما",
+    "view": "مشاهده",
+    "findTherapist": "یا یک درمانگر پیدا کنید"
+  },
+  "dangerZoneCard": {
+    "title": "منطقهٔ خطر",
+    "description": "حذف حساب، داده‌های شما را ناشناس می‌کند. ممکن است گزارش‌های مرتبط با ایمنی نگهداری شوند.",
+    "deleteAccount": "حذف حساب",
+    "notAuthenticatedError": "احراز هویت نشده است",
+    "genericError": "مشکلی پیش آمد.",
+    "dialog": {
+      "title": "حساب حذف شود؟",
+      "description": "این عمل قابل بازگشت نیست. داده‌های نمایهٔ شما ناشناس می‌شوند، اما ممکن است گزارش‌های مرتبط با ایمنی برای رعایت الزامات نگهداری شوند.",
+      "deleting": "در حال حذف...",
+      "confirm": "بله، حساب من را حذف کن"
+    },
+    "toasts": {
+      "deletedTitle": "حساب حذف شد",
+      "deletedDescription": "حساب شما برای همیشه حذف شد.",
+      "errorTitle": "خطا"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "قابلیت یافته شدن",
+    "sectionHeading": "برای مراجعان جدید قابل یافتن باشید",
+    "sectionDescription": "Theralink می‌تواند شما را در صفحهٔ عمومی «یافتن درمانگر» فهرست کند. شما کنترل می‌کنید که فهرست شوید یا نه. تغییرات فوراً اعمال می‌شوند.",
+    "listMeLabel": "مرا در صفحهٔ یافتن درمانگر Theralink فهرست کن",
+    "liveBadge": "فعال",
+    "allFieldsRequired": "برای فعال شدن، همهٔ فیلدها الزامی هستند. ویرایش‌ها فوراً ذخیره و دوباره منتشر می‌شوند.",
+    "displayNameLabel": "نام نمایشی عمومی",
+    "photoLabel": "عکس",
+    "modalityLabel": "رویکرد درمانی",
+    "modalityPlaceholder": "مثلاً تلفیقی",
+    "regionLabel": "منطقه یا شهر (بریتانیا)",
+    "regionPlaceholder": "مثلاً لندن، منچستر",
+    "bioLabel": "زندگی‌نامهٔ عمومی (۲ جمله، حداکثر ۲۸۰ نویسه)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "زبان‌های گفتاری",
+    "accreditationBodyLabel": "نهاد اعتباربخشی",
+    "accreditationBodyPlaceholder": "مثلاً BACP",
+    "accreditationNumberLabel": "شمارهٔ ثبت",
+    "showAccreditationLabel": "اعتبارنامه‌ام را به‌صورت عمومی نمایش بده",
+    "focusAreasLabel": "در چه زمینه‌هایی کمک می‌کنم",
+    "focusAreasPlaceholder": "مورد خودتان را اضافه کنید (مثلاً اضطراب پس از زایمان). Enter را بزنید",
+    "sessionFormatLabel": "شیوهٔ جلسه",
+    "acceptingClientsLabel": "در حال حاضر مراجع جدید می‌پذیرم",
+    "saving": "در حال ذخیره…",
+    "saveChanges": "ذخیرهٔ تغییرات",
+    "saveAndGoLive": "ذخیره و فعال‌سازی",
+    "deleteProfileButton": "حذف نمایهٔ عمومی من",
+    "deleteProfileHint": "شما را از یافتن درمانگر حذف می‌کند و جزئیات فهرست عمومی‌تان را پاک می‌کند. حساب شما دست‌نخورده باقی می‌ماند.",
+    "confirmDeleteProfile": "نمایهٔ عمومی شما حذف شود؟\n\nاین کار شما را از یافتن درمانگر حذف می‌کند و جزئیات فهرست عمومی‌تان (عکس، زندگی‌نامه، حوزه‌های تمرکز و غیره) را پاک می‌کند. حساب و داده‌های خصوصی شما تحت تأثیر قرار نمی‌گیرند. هر زمان می‌توانید فهرست خود را دوباره بسازید.",
+    "modalitySuggestions": [
+      "تلفیقی",
+      "CBT",
+      "روان‌پویشی",
+      "فردمحور",
+      "انسان‌گرا",
+      "EMDR",
+      "طرحواره‌درمانی"
+    ],
+    "languageOptions": [
+      "انگلیسی",
+      "اسپانیایی",
+      "فرانسوی",
+      "آلمانی",
+      "ایتالیایی",
+      "پرتغالی",
+      "لهستانی",
+      "عربی",
+      "اردو",
+      "هندی",
+      "ماندارین",
+      "کانتونی"
+    ],
+    "sessionFormats": {
+      "in_person": "حضوری",
+      "online": "آنلاین",
+      "both": "هر دو"
+    },
+    "toasts": {
+      "updateFailedTitle": "به‌روزرسانی فهرست شما ممکن نشد",
+      "notChangedTitle": "فهرست شما تغییر نکرد",
+      "notChangedDescription": "لطفاً دوباره تلاش کنید، یا اگر ادامه داشت با پشتیبانی به نشانی info@theralinkapp.me تماس بگیرید.",
+      "liveTitle": "شما در یافتن درمانگر فعال هستید",
+      "liveAddDetails": "جزئیات خود را در زیر اضافه کنید تا مراجعان نمایهٔ کاملی ببینند.",
+      "removedTitle": "از صفحهٔ عمومی حذف شد",
+      "removedDescription": "شما در یافتن درمانگر نمایش داده نمی‌شوید.",
+      "uploadFailedTitle": "بارگذاری ناموفق بود",
+      "allFieldsRequiredTitle": "همهٔ فیلدها الزامی هستند",
+      "allFieldsRequiredDescription": "لطفاً پیش از فعال‌سازی همهٔ فیلدها را تکمیل کنید.",
+      "bioTooLongTitle": "زندگی‌نامه خیلی طولانی است",
+      "bioTooLongDescription": "لطفاً زندگی‌نامهٔ خود را کمتر از ۲۸۰ نویسه نگه دارید.",
+      "errorTitle": "خطا",
+      "savedNotListedTitle": "ذخیره شد، اما فهرست نشد",
+      "liveClientsDescription": "اکنون مراجعان می‌توانند شما را پیدا کنند و به شما پیام دهند.",
+      "profileDeletedTitle": "نمایهٔ عمومی حذف شد",
+      "profileDeletedDescription": "دیگر در یافتن درمانگر فهرست نمی‌شوید.",
+      "savedTitle": "تغییرات ذخیره شد",
+      "savedDescription": "نمایهٔ عمومی شما به‌روز شد."
+    },
+    "saved": "ذخیره شد"
+  },
+  "notificationSettingsCard": {
+    "title": "اعلان‌ها",
+    "description": "انتخاب کنید چه به‌روزرسانی‌هایی دریافت کنید.",
+    "dailyQuote": {
+      "label": "لحظه‌ای برای امروز",
+      "description": "یک تأمل کوتاه و دعوتی ملایم به ثبت حال، در زمانی که در زیر انتخاب می‌کنید"
+    },
+    "circleReminders": {
+      "label": "یادآوری جلسات حلقه",
+      "description": "پیش از جلسات حلقهٔ همتایان مطلع شوید"
+    },
+    "weeklySummary": {
+      "label": "خلاصهٔ هفتگی پیشرفت",
+      "description": "خلاصه‌ای هفتگی از مسیر سلامت شما، یکشنبه‌ها در زمانی که در زیر انتخاب می‌کنید"
+    },
+    "milestones": {
+      "label": "دستاوردهای نقاط عطف",
+      "description": "وقتی به نقاط عطف جدید می‌رسید جشن بگیرید"
+    },
+    "checkinReminder": {
+      "label": "یادآوری ثبت حال روزانه",
+      "description": "تلنگری ملایم برای تکمیل ثبت حال روزانه، در زمانی که در زیر انتخاب می‌کنید"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "کی با شما تماس بگیریم؟",
+    "description": "زمان دقیق یادآوری ثبت حال روزانه، لحظهٔ روزانه و خلاصهٔ هفتگی پیشرفت را انتخاب کنید. تلنگری ملایم، طبق برنامهٔ شما، نه ما.",
+    "sendLabel": "یادآوری‌هایم را در این ساعت بفرست",
+    "helperText": "به وقت محلی شما ({{timezone}}). یادآوری‌ها را جداگانه در بالا روشن یا خاموش کنید.",
+    "toasts": {
+      "saveFailedTitle": "ذخیره ممکن نشد",
+      "saved": "ذخیره شد"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "پاک کردن سابقهٔ ثبت حال",
+    "clearHistoryDescription": "همهٔ ثبت حال‌های خلق خود را برای همیشه حذف کنید",
+    "clearButton": "پاک کردن",
+    "retentionNotice": "ممکن است برخی داده‌های مرتبط با ایمنی طبق سیاست‌های پلتفرم نگهداری شوند.",
+    "dialog": {
+      "title": "سابقهٔ ثبت حال پاک شود؟",
+      "description": "این کار همهٔ ثبت حال‌های خلق شما را برای همیشه حذف می‌کند. این عمل قابل بازگشت نیست. داده‌های روند و بینش‌های شما بازنشانی می‌شوند.",
+      "clearing": "در حال پاک کردن...",
+      "confirm": "بله، سابقه را پاک کن"
+    },
+    "toasts": {
+      "clearedTitle": "ثبت حال‌ها پاک شدند",
+      "clearedDescription": "سابقهٔ ثبت حال شما حذف شد.",
+      "errorTitle": "خطا",
+      "errorDescription": "پاک کردن ثبت حال‌ها ممکن نشد. لطفاً دوباره تلاش کنید."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "یادآوری‌ها",
+    "unsupportedDescription": "این دستگاه یا مرورگر از اعلان‌ها پشتیبانی نمی‌کند. همچنان می‌توانید به‌طور عادی از Theralink استفاده کنید. هیچ چیز به یادآوری‌ها وابسته نیست.",
+    "supportedDescription": "تلنگرهای ملایم روی این دستگاه. شما زمان را انتخاب می‌کنید و می‌توانید همه‌چیز را با یک کلید خاموش کنید.",
+    "master": {
+      "label": "اعلان‌ها",
+      "blockedDescription": "توسط مرورگر شما مسدود شده است. برای روشن کردن این‌ها، اعلان‌های Theralink را در تنظیمات مرورگر مجاز کنید.",
+      "enabledDescription": "یادآوری‌ها را برای این دستگاه روشن کنید."
+    },
+    "dailyReminder": {
+      "label": "یادآوری ثبت حال روزانه",
+      "description": "فقط در صورتی ارسال می‌شود که هنوز حالتان را ثبت نکرده باشید."
+    },
+    "reminderTime": {
+      "label": "زمان یادآوری",
+      "description": "به وقت محلی شما ارسال می‌شود."
+    },
+    "weeklyProgress": {
+      "label": "پیشرفت هفتگی",
+      "description": "نگاهی صبح یکشنبه به اینکه هفته‌تان چطور گذشت."
+    },
+    "focusReminders": {
+      "label": "یادآوری‌های تمرکز",
+      "description": "وقتی تمرکزی که انتخاب کرده‌اید به پایان بازهٔ زمانی‌اش می‌رسد."
+    },
+    "toasts": {
+      "notEnabledTitle": "اعلان‌ها فعال نیستند",
+      "blockedDescription": "مرورگر شما اعلان‌های Theralink را مسدود کرده است. می‌توانید آن‌ها را در تنظیمات مرورگر مجاز کنید.",
+      "genericFailDescription": "همین حالا نتوانستیم اعلان‌ها را روشن کنیم.",
+      "onTitle": "اعلان‌ها روشن شد",
+      "onDescription": "فقط آنچه را که در زیر انتخاب کنید می‌فرستیم.",
+      "offTitle": "اعلان‌ها خاموش شد"
+    }
+  },
+  "securityHealthCard": {
+    "title": "سلامت امنیتی",
+    "descriptionAllClear": "همه‌چیز خوب به نظر می‌رسد. اگر چیزی نیاز به توجه داشت به شما خبر می‌دهیم.",
+    "descriptionIssues": "چند مورد که می‌توانید با یک ضربه برطرف کنید تا حسابتان امن بماند.",
+    "checking": "در حال بررسی حساب شما…",
+    "allClear": "همه‌چیز مرتب است",
+    "checks": {
+      "emailNotVerified": {
+        "title": "ایمیل تأیید نشده است",
+        "detail": "ایمیل خود را تأیید کنید تا اگر روزی دسترسی را از دست دادید بتوانید حسابتان را بازیابی کنید."
+      },
+      "resendLink": "ارسال دوبارهٔ لینک",
+      "sending": "در حال ارسال…",
+      "twoStepOff": {
+        "title": "تأیید دومرحله‌ای خاموش است",
+        "detail": "برای هر ورود، کدی از اپلیکیشن احراز هویت اضافه کنید."
+      },
+      "turnOn": "روشن کردن",
+      "staleSignIn": {
+        "title": "مدت زیادی است وارد نشده‌اید",
+        "detail": "بیش از ۳۰ روز گذشته است. برای تازه کردن نشست خود دوباره وارد شوید."
+      },
+      "reauthenticate": "احراز هویت دوباره",
+      "changePassword": {
+        "title": "رمز عبور خود را به‌روز کنید",
+        "detail": "عادتی خوب برای هر چند ماه یک بار. رمزی طولانی و منحصربه‌فرد انتخاب کنید."
+      },
+      "change": "تغییر"
+    },
+    "toasts": {
+      "verificationSentTitle": "تأییدیه ارسال شد",
+      "verificationSentDescription": "{{email}} را برای لینک بررسی کنید.",
+      "resendFailedTitle": "ارسال دوباره ممکن نشد"
+    }
+  },
+  "tourReplayCard": {
+    "title": "تور محصول",
+    "therapistDescription": "راهنمای گام‌به‌گام کنسول شما: مراجعان، درخواست‌ها، جلسات، یادداشت‌ها، تکالیف و دیده شدن.",
+    "clientDescription": "راهنمای گام‌به‌گام Theralink: ثبت حال‌ها، Thera، ابزارهای شما، مسیرهای راهنما و پیشرفت.",
+    "cta": "دوباره تور را ببینید"
+  },
+  "twoStepVerificationCard": {
+    "title": "تأیید دومرحله‌ای",
+    "description": "برای هر ورود، یک کد اضافه از اپلیکیشن احراز هویت اضافه کنید. برای حساب‌های درمانگران اکیداً توصیه می‌شود.",
+    "checking": "در حال بررسی…",
+    "enabledLabel": "فعال",
+    "turnOff": "خاموش کردن",
+    "notEnabledLabel": "فعال نیست",
+    "setUp": "راه‌اندازی",
+    "confirmDisable": "تأیید دومرحله‌ای خاموش شود؟ این کار امنیت حساب شما را کاهش می‌دهد.",
+    "qrAlt": "کد QR تأیید دومرحله‌ای",
+    "manualCodeLabel": "یا این کد را به‌صورت دستی وارد کنید:",
+    "codeLabel": "کد ۶ رقمی",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "تأیید و فعال‌سازی",
+    "dialog": {
+      "title": "راه‌اندازی تأیید دومرحله‌ای",
+      "description": "کد QR را با یک اپلیکیشن احراز هویت (1Password، Authy، Google Authenticator) اسکن کنید، سپس کد ۶ رقمی‌ای را که نشان می‌دهد وارد کنید."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "از قبل فعال است",
+      "alreadyEnabledDescription": "تأیید دومرحله‌ای از قبل برای این حساب روشن است.",
+      "enrollFailedTitle": "شروع ثبت‌نام ممکن نشد",
+      "enabledTitle": "تأیید دومرحله‌ای فعال شد",
+      "enabledDescription": "در ورود بعدی از شما کد خواسته می‌شود.",
+      "verificationFailedTitle": "تأیید ناموفق بود",
+      "disableFailedTitle": "غیرفعال کردن ممکن نشد",
+      "disabledTitle": "تأیید دومرحله‌ای خاموش شد"
+    }
+  }
+}
