@@ -184,6 +184,7 @@ export default function Library() {
     })
     .filter((x): x is { id: string; name: string; description: string | null; photo: string } => Boolean(x));
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (tracks); LIBRARY_GUIDES is a module-level constant
   const finderItems = useMemo<FinderItem[]>(() => [
     ...LIBRARY_GUIDES.map((g) => ({ id: `guide:${g.id}`, title: g.title, detail: g.summary, kind: 'Short read', meta: `${g.minutes} min`, text: `${g.title} ${g.summary} ${g.category}` })),
     ...tracks.map((tr) => ({ id: `track:${tr.id}`, title: tr.name, detail: tr.description ?? '', kind: 'Programme', text: `${tr.name} ${tr.description ?? ''}` })),

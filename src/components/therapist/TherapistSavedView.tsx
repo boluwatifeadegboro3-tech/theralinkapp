@@ -124,6 +124,7 @@ export function TherapistSavedView({
     }
   }, [user, t]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; the data setState calls run after the awaited Supabase queries resolve
   useEffect(() => { void load(); }, [load]);
 
   const visible = useMemo(() => filterSavedItems(items, filter, query, nameFor), [items, filter, query, nameFor]);
