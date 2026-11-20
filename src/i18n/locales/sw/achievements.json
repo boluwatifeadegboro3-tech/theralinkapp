@@ -1,0 +1,56 @@
+{
+  "title": "Mafanikio",
+  "subtitle": "Fuatilia maendeleo yako na upate beji",
+  "unlocked": "Imefunguliwa!",
+  "locked": "Imefungwa",
+  "unlockedAt": "Imefunguliwa tarehe {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Umefungua Mafanikio!",
+    "congratulations": "Hongera!",
+    "youEarned": "Umepata beji ya",
+    "badge": "beji",
+    "continue": "Endelea",
+    "awesome": "Vizuri sana!"
+  },
+  "categories": {
+    "checkins": "Kujisajili",
+    "tracks": "Njia",
+    "circles": "Vikundi",
+    "skills": "Ujuzi",
+    "streaks": "Mfululizo",
+    "special": "Maalum"
+  },
+  "badges": {
+    "first_checkin": "Kujisajili kwa Mara ya Kwanza",
+    "checkin_streak_7": "Shujaa wa Wiki",
+    "checkin_streak_30": "Bingwa wa Mwezi",
+    "morning_checkin": "Ndege wa Asubuhi",
+    "evening_checkin": "Bundi wa Usiku",
+    "first_track": "Mwanzilishi wa Njia",
+    "track_complete": "Mkamilishaji wa Njia",
+    "all_tracks": "Bingwa wa Njia",
+    "first_circle": "Mshiriki wa Kikundi",
+    "skill_master": "Bingwa wa Ujuzi",
+    "first_skill": "Mazoezi ya Kwanza"
+  },
+  "descriptions": {
+    "first_checkin": "Kamilisha kujisajili kwako kwa siku kwa mara ya kwanza",
+    "checkin_streak_7": "Jisajili kwa siku 7 mfululizo",
+    "checkin_streak_30": "Jisajili kwa siku 30 mfululizo",
+    "morning_checkin": "Jisajili kabla ya saa 9 asubuhi",
+    "evening_checkin": "Jisajili baada ya saa 8 jioni",
+    "first_track": "Anzisha njia yako ya kwanza iliyoelekezwa",
+    "track_complete": "Kamilisha njia iliyoelekezwa",
+    "all_tracks": "Kamilisha njia zote zilizoelekezwa",
+    "first_circle": "Jiunge na kikundi chako cha kwanza cha wenzako",
+    "skill_master": "Fanya mazoezi ya ujuzi tofauti 10",
+    "first_skill": "Fanya mazoezi ya ujuzi wako wa kwanza"
+  },
+  "list": {
+    "loading": "Inapakia mafanikio...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Hakuna mafanikio yaliyofunguliwa bado.",
+    "keepGoing": "Endelea ili upate beji yako ya kwanza!"
+  }
+}

@@ -1,0 +1,3543 @@
+{
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Hilo lilihitaji ujasiri kurekodi. Kuwa laini na nafsi yako leo.",
+        "Kutaja jinsi unavyojihisi ni hatua ya kwanza. Nipo hapa.",
+        "Siku ngumu ni sehemu ya safari. Umejitokeza. hilo lina maana."
+      ],
+      "high_stress_checkin": [
+        "Unabeba mengi sasa hivi. Jaribu urejeshaji wa kupumua. unasaidia.",
+        "Msongo umerekodiwa. Hata pumzi moja ya polepole inaweza kubadilisha mambo. Unaweza.",
+        "Asante kwa kujisajili kwa ukweli. Pumzika unapoweza."
+      ],
+      "good_checkin": [
+        "Ninapenda kuona hili. Nyakati kama hizi zinastahili kufurahiwa.",
+        "Unafanya kazi. na inaonekana.",
+        "Siku nzuri imerekodiwa. Endelea kujenga juu yake."
+      ],
+      "module_completed": [
+        "Unaendelea kujitokeza. Hilo lina maana zaidi ya unavyojua.",
+        "Moduli nyingine imekamilika. Maendeleo ni ya kweli, hata yakiwa madogo.",
+        "Kazi nzuri leo. Kujifunza mambo haya ni vigumu kwa kweli. vizuri sana."
+      ],
+      "streak_3": [
+        "Siku 3 mfululizo. Hiyo ni mfumo unaojengwa.",
+        "Uthabiti ni nguvu kubwa iliyo kimya zaidi."
+      ],
+      "streak_7": [
+        "Wiki kamili. Si kwa sababu ulilazimika. kwa sababu ulichagua.",
+        "Siku saba. Hiyo ni ahadi ya kweli. Jivunie hilo."
+      ],
+      "streak_14": [
+        "Wiki mbili za kujitokeza kwa nafsi yako. Hiyo ni jambo.",
+        "Siku 14. Tabia ni yako sasa."
+      ],
+      "streak_30": [
+        "Siku 30. Chochote kilichokuleta hapa. ulidumu. Hilo ni kila kitu.",
+        "Mwezi mmoja wa kujichagua. Hiyo si mfululizo, ni mabadiliko ya maisha."
+      ],
+      "challenge_completed": [
+        "Changamoto imekamilika. Ushindi mdogo unajumlika kuwa mabadiliko makubwa.",
+        "Imekamilika. Umejitokeza kila hatua."
+      ],
+      "first_checkin": [
+        "Kujisajili kwako cha kwanza. Karibu. Nina furaha upo hapa.",
+        "Hatua hiyo ya kwanza mara nyingi ndiyo ngumu zaidi. Umeifanya."
+      ],
+      "trauma_checkin": [
+        "Uko salama sasa hivi. Pumzi moja kwa wakati.",
+        "Hilo lilihitaji ujasiri kulitaja. Hauhitaji kulibeba lote leo.",
+        "Kutaja mambo magumu kunahitaji ujasiri wa kweli. Nipo hapa nawe.",
+        "Umejitokeza hata na uzito huu juu yako. Hilo lina maana."
+      ]
+    }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "Inafungua jarida lako…",
+    "backAriaLabel": "Rudi",
+    "newJournalEntry": "Maandishi mapya ya jarida",
+    "saving": "Inahifadhi…",
+    "save": "Hifadhi",
+    "titlePlaceholder": "Kichwa (si lazima)",
+    "pickedUpWhereYouLeftOff": "Umeendelea pale ulipoacha.",
+    "discard": "Futa",
+    "bodyPlaceholder": "Andika chochote kilicho akilini mwako…",
+    "nothingToSave": "Hakuna cha kuhifadhi",
+    "writeSomethingFirst": "Andika kitu kwanza.",
+    "untitledEntry": "Maandishi bila kichwa",
+    "putDownWellDone": "✨ Umeweka chini. Vizuri sana.",
+    "niceStart": "✨ Mwanzo mzuri.",
+    "couldNotSave": "Imeshindwa kuhifadhi",
+    "preferGuidedReflection": "Unapendelea maswali mawili yaliyoelekezwa badala yake?"
+  },
+  "journalEntryPage": {
+    "backToHistory": "Historia",
+    "conversationAriaLabel": "Mazungumzo ya kujisajili",
+    "deleteEntryAriaLabel": "Futa maandishi",
+    "deleteThisEntry": "Futa maandishi haya?",
+    "cannotBeUndone": "Hii haiwezi kutenduliwa.",
+    "cancel": "Ghairi",
+    "delete": "Futa",
+    "couldNotDelete": "Imeshindwa kufuta",
+    "entryDeleted": "Maandishi yamefutwa",
+    "opening": "Inafungua…",
+    "entryGone": "Maandishi haya hayapo tena hapa.",
+    "journalEntryDefaultTitle": "Maandishi ya jarida",
+    "nothingWritten": "Hakuna kilichoandikwa kwenye maandishi haya.",
+    "yourCheckIn": "Kujisajili kwako",
+    "conversationAsItHappened": "Mazungumzo jinsi yalivyotokea.",
+    "morningCheckIn": "Kujisajili kwa asubuhi",
+    "afternoonCheckIn": "Kujisajili kwa mchana",
+    "eveningCheckIn": "Kujisajili kwa jioni",
+    "nightCheckIn": "Kujisajili kwa usiku wa manane",
+    "noConversationSaved": "Hakuna mazungumzo yaliyohifadhiwa kwa kujisajili hiki cha zamani.",
+    "whatIHeard": "Nilichosikia",
+    "howItFelt": "Jinsi ilihisi",
+    "mood": "Hisia",
+    "stress": "Msongo",
+    "outOf10": "kati ya 10",
+    "moodLow": "chini",
+    "moodMixed": "mchanganyiko",
+    "moodSteady": "thabiti",
+    "stressLow": "chini",
+    "stressNoticeable": "inayoonekana",
+    "stressHigh": "juu",
+    "whatWasSuggested": "Kilichopendekezwa",
+    "markedHelpful": "Umeweka alama hii kama {{outcome}}.",
+    "helpfulOutcome": "ya msaada",
+    "notDifferentOutcome": "haikubadilika",
+    "aLittleHelpfulOutcome": "ya msaada kidogo",
+    "whatYouDid": "Ulichofanya",
+    "saidThisHelped": "Umesema hii ilisaidia.",
+    "saidNotMuchChange": "Umesema hii haikubadilisha mengi.",
+    "completed": "Imekamilika.",
+    "closingTheDay": "Kufunga siku",
+    "noAnswersSaved": "Hakuna majibu yaliyohifadhiwa kwa taratibu hii ya zamani.",
+    "savedFromTool": "Imehifadhiwa kutoka zana ya Theralink",
+    "momentYouChose": "Wakati ulichagua kuuhifadhi",
+    "reflectionDefaultTitle": "Tafakari",
+    "nothingWrittenReflection": "Hakuna kilichoandikwa kwenye tafakari hii.",
+    "moodSummary": "Hisia ilikuwa {{word}} ({{score}}/10)",
+    "stressSummary": "Msongo ulihisi {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Pia kuliibuka",
+    "noticedInBody": "Imetambuliwa mwilini"
+  },
+  "reflectionsPage": {
+    "writeReflection": "Andika tafakari",
+    "purpose": "Maelezo marefu zaidi kueleweka na kinachoendelea.",
+    "heading": "Tafakari Zangu",
+    "reflectionCount": "tafakari {{count}} iliyoandikwa",
+    "reflectionCount_plural": "tafakari {{count}} zilizoandikwa",
+    "privacyDefaultTitle": "Tafakari zako ni za faragha kwa default",
+    "privacyDefaultBody": "Gusa kufuli kwenye maandishi yoyote kuyashiriki na mtaalamu wako. Maandishi yaliyofungwa yanabaki tu kwako.",
+    "gotIt": "Nimeelewa",
+    "searchPlaceholder": "Tafuta tafakari...",
+    "last7Days": "Siku 7 zilizopita",
+    "last30Days": "Siku 30 zilizopita",
+    "last90Days": "Siku 90 zilizopita",
+    "allTime": "Wakati wote",
+    "noMatch": "Hakuna kinacholingana na utafutaji huo bado.",
+    "emptyHeading": "Elewa leo inakwambia nini.",
+    "tryShorter": "Jaribu kifungu kifupi zaidi au hisia tofauti.",
+    "emptyDescription": "Tafakari ni maelezo mafupi kwako mwenyewe baada ya kujisajili. Ulichotambua, kilichobadilika.",
+    "writeFirstReflection": "Andika tafakari yako ya kwanza",
+    "clearSearch": "Futa utafutaji",
+    "makePrivate": "Weka ya faragha",
+    "shareWithTherapist": "Shiriki na mtaalamu",
+    "sharedTapToMakePrivate": "Imeshirikiwa na mtaalamu. gusa kuweka ya faragha",
+    "privateTapToShare": "Ya faragha. gusa kushiriki na mtaalamu",
+    "shared": "Imeshirikiwa",
+    "private": "Ya Faragha",
+    "couldNotUpdateSharing": "Imeshindwa kusasisha kushiriki",
+    "sharedTitle": "Imeshirikiwa na mtaalamu wako",
+    "madePrivateTitle": "Imewekwa ya faragha",
+    "sharedDescription": "Mtaalamu wako anaweza sasa kuona tafakari hii.",
+    "madePrivateDescription": "Tafakari hii ni ya faragha kwako tena."
+  },
+  "reflectPage": {
+    "backAriaLabel": "Rudi",
+    "defaultQ1": "Nini kimekuwa nawe leo?",
+    "defaultQ2": "Sehemu gani ya hilo inahisi hai zaidi sasa hivi?",
+    "placeholder1": "Andika kiasi unachotaka…",
+    "placeholder2": "Chukua muda wako…",
+    "done": "Imekamilika",
+    "saveReflection": "Hifadhi tafakari",
+    "savedTitle": "Imehifadhiwa",
+    "savedDescription": "Tafakari yako ipo kwenye historia yako.",
+    "couldNotSaveTitle": "Haikuweza kuhifadhiwa",
+    "couldNotSaveDescription": "Tafadhali jaribu tena.",
+    "defaultTitle": "Tafakari"
+  },
+  "memoryPage": {
+    "heading": "<1>Kumbukumbu</1> yako",
+    "backAriaLabel": "Rudi",
+    "intro": "Rekodi tulivu ya ulichokuwa unabeba: mada unazozirudia, mambo uliyoyaandika, umbo la wiki chache zilizopita.",
+    "whereYouAre": "Ulipo",
+    "thingsCaptured": "Mambo uliyorekodi",
+    "captureEmpty": "Chochote unachogusa \"rekodi\" kutoka dashibodi kitatua hapa. Hakuna shinikizo la kuandika mengi.",
+    "empty": "(tupu)",
+    "deleteAriaLabel": "Futa",
+    "couldNotDelete": "Imeshindwa kufuta",
+    "whatYoureHereFor": "Ulipo kwa ajili ya nini",
+    "update": "Sasisha",
+    "recurringThemes": "Mada zinazojirudia",
+    "themesEmpty": "Kujisajili zaidi kidogo na mielekeo itaanza kuonekana hapa.",
+    "thingsWritten": "Mambo uliyoyaandika",
+    "writtenEmpty": "Hakuna hapa bado. Tafakari zako zilizoandikwa zitakusanyika hapa unapojisajili.",
+    "situations": {
+      "heading": "Jinsi mambo yalivyotokea",
+      "notRelated": "Si hali sawa"
+    },
+    "facts": {
+      "heading": "Theralink inachokumbuka",
+      "empty": "Hakuna kilichokumbukwa bado. Kinakusanywa unapoandika na kuzungumza.",
+      "pinAriaLabel": "Bandika kama muhimu",
+      "unpinAriaLabel": "Ondoa bandiko",
+      "forgetAriaLabel": "Sahau hii",
+      "editAriaLabel": "Hariri maneno",
+      "saveEdit": "Hifadhi",
+      "cancelEdit": "Ghairi",
+      "forgetConfirmTitle": "Sahau hii?",
+      "forgetConfirmBody": "Theralink haitalitaja hili tena isipokuwa utalitaja wewe mwenyewe."
+    }
+  },
+  "insightsPage": {
+    "pageTitle": "Ufahamu Wako | Theralink",
+    "pageDescription": "Mielekeo Theralink imegundua kwenye kujisajili kwako mwenyewe.",
+    "heading": "Ufahamu wako",
+    "whatWeCanSee": "Tunachoweza kuona",
+    "intro": "Kila kitu hapa kinatoka kwenye kujisajili kwako mwenyewe. Hakuna kinachobahatishwa, na hatutoi kamwe hitimisho la kitiba. Hizi ni mielekeo, si utambuzi wa ugonjwa.",
+    "basedOn": "Kulingana na kujisajili {{count}}",
+    "basedOn_plural": "Kulingana na kujisajili {{count}}",
+    "howWeKnow": "Jinsi tunavyojua",
+    "notEnoughYet": "Haitoshi kuendelea bado",
+    "notEnoughDescription": "Una kujisajili {{count}} hadi sasa. Baada ya zaidi kidogo, tunaweza kuanza kuelezea tunachokiona. Na baada ya wiki mbili, mielekeo halisi.",
+    "notEnoughDescription_plural": "Una kujisajili {{count}} hadi sasa. Baada ya zaidi kidogo, tunaweza kuanza kuelezea tunachokiona. Na baada ya wiki mbili, mielekeo halisi.",
+    "checkInNow": "Jisajili sasa",
+    "nothingNewTitle": "Hakuna kipya cha kuripoti",
+    "nothingNewDescription": "Hakuna kilichojitokeza mara hii, na hilo ni matokeo mazuri. Tungependelea kusema hakuna kitu kuliko kubuni kitu.",
+    "earlyDays": "Siku za mapema. Hizi ni maelezo rahisi badala ya mielekeo. Mielekeo yanaanza kuonekana baada ya kujisajili kama saba.",
+    "seeChanges": "Tazama jinsi unavyobadilika kwa muda",
+    "confidence": {
+      "early": "Mwelekeo wa mapema",
+      "emerging": "Mwelekeo unaojitokeza",
+      "consistent": "Mwelekeo thabiti",
+      "description": "Maelezo"
+    },
+    "weekdays": {
+      "0": "Jumapili",
+      "1": "Jumatatu",
+      "2": "Jumanne",
+      "3": "Jumatano",
+      "4": "Alhamisi",
+      "5": "Ijumaa",
+      "6": "Jumamosi"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Msingi wako",
+        "blurb": "Mambo kwa kawaida yanakuwa wapi kwako."
+      },
+      "change": {
+        "label": "Kilichobadilika",
+        "blurb": "Mwendo mkubwa vya kutosha kustahili kutambuliwa."
+      },
+      "pattern": {
+        "label": "Mielekeo",
+        "blurb": "Mambo yanayoonekana kuwa pamoja."
+      },
+      "context": {
+        "label": "Kinachokuwepo mara nyingi",
+        "blurb": "Mada zinazopita kwenye kujisajili kwako."
+      },
+      "helps": {
+        "label": "Kinachosaidia",
+        "blurb": "Imejifunza kutoka ulichotuambia baadaye."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Hisia yako ya kawaida",
+        "body": "Katika kujisajili kwako, hisia yako kwa kawaida inakuwa karibu na {{value}} kati ya 10.",
+        "evidence": "Wastani wa alama {{count}} za hisia ulizorekodi."
+      },
+      "baselineStress": {
+        "title": "Msongo wako wa kawaida",
+        "body": "Msongo wako kwa kawaida unakuwa karibu na {{value}} kati ya 10.",
+        "evidence": "Wastani wa alama {{count}} za msongo ulizorekodi."
+      },
+      "baselineSleep": {
+        "title": "Usingizi wako wa kawaida",
+        "body": "Kwa kawaida unapima usingizi wako karibu na {{value}} kati ya 5.",
+        "evidence": "Wastani wa majibu {{count}} ya usingizi uliyorekodi."
+      },
+      "change": {
+        "evidence": "Kulinganisha kujisajili {{recentCount}} kya hivi karibuni na {{earlierCount}} kabla yake.",
+        "mood": {
+          "title": "Hisia imebadilika",
+          "better": "Hisia yako imekuwa bora zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
+          "harder": "Hisia yako imekuwa ngumu zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
+        },
+        "stress": {
+          "title": "Msongo umebadilika",
+          "better": "Msongo wako umekuwa bora zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
+          "harder": "Msongo wako umekuwa mgumu zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
+        },
+        "sleep": {
+          "title": "Usingizi umebadilika",
+          "better": "Usingizi wako umekuwa bora zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
+          "harder": "Usingizi wako umekuwa mgumu zaidi hivi karibuni kuliko ulivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
+        },
+        "energy": {
+          "title": "Nguvu imebadilika",
+          "better": "Nguvu yako imekuwa bora zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}.",
+          "harder": "Nguvu yako imekuwa ngumu zaidi hivi karibuni kuliko ilivyokuwa mapema. alama {{amount}} za mwendo kwenye kiwango cha pointi {{scale}}."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} huwa nzito zaidi",
+        "weekdayBody": "Msongo wako kwa kawaida unapanda juu zaidi siku za {{day}} (karibu na {{value}}) kuliko siku ya kawaida (karibu na {{base}}).",
+        "weekdayEvidence": "Kulingana na kujisajili {{count}} za {{day}} kulinganisha na wastani wako wa jumla.",
+        "sleepMoodTitle": "Usingizi bora unaonekana pamoja na siku bora",
+        "sleepMoodBody": "Siku unazopima usingizi wako juu zaidi, hisia yako pia huwa juu zaidi.",
+        "sleepMoodEvidence": "Kulingana na kujisajili {{count}} ulirekodi usingizi na hisia zote mbili.",
+        "stressEnergyTitle": "Msongo wa juu zaidi unaonekana pamoja na nguvu ya chini",
+        "stressEnergyBody": "Msongo wako unapokuwa juu, nguvu yako kwa kawaida inakuwa chini siku hiyo hiyo.",
+        "stressEnergyEvidence": "Kulingana na kujisajili {{count}} ulirekodi msongo na nguvu zote mbili."
+      },
+      "context": {
+        "feelingsTitle": "Kinachojitokeza zaidi",
+        "feelingsBodySingle": "Hii inajitokeza zaidi kwenye kujisajili kwako: {{list}}.",
+        "feelingsBodyMultiple": "Hizi zinajitokeza zaidi kwenye kujisajili kwako: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} katika {{count}} ya kujisajili {{total}}",
+        "askTitle": "Unachoomba mara nyingi zaidi",
+        "askBody": "Unapojisajili, mara nyingi unasema kingesaidia ni: {{answer}}.",
+        "askEvidence": "Umechagua hii katika {{count}} ya kujisajili kwako."
+      },
+      "helps": {
+        "feedbackTitle": "Jinsi hatua zilizopendekezwa zinavyofanya kazi",
+        "feedbackBodyPositive": "Umesema hatua iliyopendekezwa ilisaidia katika {{helpful}} ya mara {{answered}} ulizotuambia.",
+        "feedbackBodyMixed": "Hatua zilizopendekezwa zimesaidia {{helpful}} ya mara {{answered}} ulizotuambia. Inastahili kujaribu zingine.",
+        "feedbackEvidence": "Kulingana na majibu yako ya \"unajisikiaje sasa?\" baada ya kujisajili.",
+        "categoryTitle": "Aina ya hatua unayokamilisha kwa kweli",
+        "categoryBody": "Unatekeleza zaidi hatua za {{category}}.",
+        "categoryEvidence": "Umekamilisha {{done}} ya hatua {{total}} za {{category}} kwenye lengo lako la kila siku."
+      }
+    }
+  },
+  "featureInfo": {
+    "checkIn": "Chukua sekunde 30 kurekodi jinsi unavyojihisi. Hii inasaidia kufuatilia mielekeo kwa muda na kubinafsisha uzoefu wako.",
+    "thera": "Ongea na msaidizi wako wa AI wakati wowote. Thera anasikiliza bila hukumu na kutoa mwongozo laini unapouhitaji.",
+    "tracks": "Njia zilizopangwa na wataalamu wa afya ya akili. Shughulikia mada kama wasiwasi, uchovu wa kupindukia, au mahusiano kwa kasi yako mwenyewe.",
+    "circles": "Jiunge na vipindi vya kikundi vilivyosimamiwa na wengine wanaopitia changamoto zinazofanana. Shiriki uzoefu na jifunze kutoka kwa wengine mahali salama.",
+    "assessments": "Dodoso zenye msingi wa ushahidi (PHQ-9, GAD-7, WHO-5) kupima msongo wa mawazo, wasiwasi, na ustawi kwa muda.",
+    "skillPractice": "Mazoezi mafupi kama mbinu za kupumua na kutuliza. Mazoezi yanajenga zana zako za afya ya akili.",
+    "trends": "Ona jinsi hisia yako na msongo vinavyobadilika kwa muda. Mielekeo inakusaidia kuelewa kinachoathiri ustawi wako.",
+    "focusAreas": "Ufahamu uliotengenezwa na AI kuhusu maendeleo yako na maeneo ya kutanguliza kulingana na malengo na kujisajili kwako.",
+    "dailyQuote": "Maudhui ya kibinafsi ya kuhamasisha kulingana na unachopitia.",
+    "favorites": "Ufikiaji wa haraka wa ujuzi, moduli, au zana ulizoweka alama kama vipendwa.",
+    "upcomingSession": "Kipindi chako kijacho kilichopangwa cha kikundi cha wenzako. Jiunge moja kwa moja kwa msaada wa kikundi.",
+    "weeklyProgress": "Picha ya wiki yako: wastani wa hisia, viwango vya msongo, na moduli zilizokamilika kulinganisha na wiki iliyopita.",
+    "continueTrack": "Endelea pale ulipoacha kwenye njia yako ya sasa ya kujifunza.",
+    "referral": "Shiriki msimbo wako wa marejeleo na marafiki. Nyote wawili mnapata siku za premium za bure.",
+    "therapistConnection": "Unganika na mtaalamu wa tiba aliye na leseni kwa mwongozo wa kitaalamu pamoja na safari yako ya kujisaidia.",
+    "therapistAssignments": "Kazi na mazoezi yaliyopangiwa na mtaalamu wako kwa mazoezi kati ya vipindi.",
+    "therapistChat": "Tuma ujumbe salama kwa mtaalamu wako aliyeunganika.",
+    "spiral": "Zana ya msaada wa dharura wa mara moja. Inakuongoza kupitia kupumua, kuzuia mawazo, na kutuliza chini ya dakika 7.",
+    "insights": "Mielekeo iliyotengenezwa na AI kutoka kujisajili kwako, kutambua mielekeo na kupendekeza maeneo ya lengo."
+  },
+  "greeting": {
+    "morning": "Habari za asubuhi",
+    "afternoon": "Habari za mchana",
+    "evening": "Habari za jioni",
+    "hello": "Habari"
+  },
+  "status": {
+    "checkedIn": "Unaweza kujisajili tena wakati wowote leo. hisia zinabadilika.",
+    "notCheckedIn": "Anza siku yako na kujisajili kwa haraka."
+  },
+  "riskWarning": {
+    "title": "Tunajali Kuhusu Wewe",
+    "message": "Kulingana na majibu yako ya hivi karibuni, tunataka kuhakikisha una msaada. Tafadhali kagua rasilimali zetu au zungumza na mtu unayemwamini."
+  },
+  "checkIn": {
+    "title": "Kujisajili kwa Siku",
+    "description": "Unajisikiaje leo?",
+    "button": "Jisajili Sasa",
+    "buttonAgain": "Ongeza tafakari nyingine",
+    "complete": "Kamilisha Kujisajili",
+    "saving": "Inahifadhi...",
+    "moodQuestion": "Hisia yako ni ipi?",
+    "stressQuestion": "Una msongo kiasi gani?",
+    "feelingsQuestion": "Hisia gani zipo?",
+    "feelingsOptional": "(si lazima)",
+    "reflectionPlaceholder": "Chukua dakika kutafakari...",
+    "characters": "herufi {{current}}/{{max}}",
+    "privacyNotice": "Tafadhali usijumuishe majina, anwani, au maelezo yanayotambulisha.",
+    "alreadyCheckedIn": "Umejisajili tayari leo",
+    "alreadyCheckedInDesc": "Kazi nzuri kuchukua muda kwa nafsi yako! Rudi kesho kwa kujisajili kwako kijacho.",
+    "nextCheckIn": "Kujisajili kijacho kinapatikana baada ya {{time}}",
+    "checkInComplete": "Kujisajili Kumekamilika!",
+    "checkInCompleteDesc": "Kazi nzuri kuchukua muda kutafakari leo. Uthabiti unajenga ufahamu wa nafsi.",
+    "toastComplete": "Kujisajili kumekamilika",
+    "toastCompleteDesc": "Kazi nzuri kuchukua muda kutafakari leo."
+  },
+  "prompts": {
+    "morning": "Unajisikiaje unapoanza siku yako?",
+    "evening": "Siku yako ilikuwaje kwa jumla?",
+    "default": "Unajisikiaje sasa hivi?",
+    "sunday": "Kuna kitu kimoja ungependa kukiachilia kabla ya wiki mpya?",
+    "monday": "Kuna kitu kimoja kidogo ungependa kukikamilisha wiki hii?",
+    "tuesday": "Kuna nini kilicho akilini mwako hivi karibuni?",
+    "wednesday": "Kuna kitu kilichokupatia dakika ya amani hivi karibuni?",
+    "thursday": "Unajisikiaje kuhusu wiki hadi sasa?",
+    "friday": "Kuna kitu kimoja unachotarajia?",
+    "saturday": "Ulijitunzaje wiki hii?"
+  },
+  "mood": {
+    "veryLow": "Chini Sana",
+    "low": "Chini",
+    "neutral": "Wastani",
+    "good": "Nzuri",
+    "great": "Nzuri Sana"
+  },
+  "stress": {
+    "veryCalm": "Mtulivu Sana",
+    "calm": "Mtulivu",
+    "neutral": "Wastani",
+    "stressed": "Nina Msongo",
+    "veryStressed": "Nina Msongo Sana"
+  },
+  "feelings": {
+    "anxious": "Wasiwasi",
+    "tired": "Mchovu",
+    "hopeful": "Natumaini",
+    "overwhelmed": "Nimezidiwa",
+    "grateful": "Nina Shukrani",
+    "frustrated": "Nimekatishwa Tamaa",
+    "calm": "Mtulivu",
+    "lonely": "Mpweke",
+    "sad": "Huzuni",
+    "focused": "Nimezingatia"
+  },
+  "quickActions": {
+    "title": "Unahitaji nini sasa hivi?",
+    "anxious": "Nina wasiwasi",
+    "anxiousDesc": "Kutuliza na kudhibiti",
+    "stressed": "Nina msongo",
+    "stressedDesc": "Urejeshaji wa kupumua",
+    "sad": "Nina huzuni",
+    "sadDesc": "Ongea na Thera",
+    "spiraling": "Ninazunguka kimawazo",
+    "spiralingDesc": "Msaada wa mara moja",
+    "exploreAll": "Chunguza vipengele vyote",
+    "dismiss": "Niko sawa"
+  },
+  "walkthrough": {
+    "step1Title": "Anza na Kujisajili",
+    "step1Desc": "Chukua sekunde 30 kurekodi jinsi unavyojihisi. Hii inasaidia kufuatilia mielekeo na kubinafsisha uzoefu wako.",
+    "step2Title": "Pata Msaada Wakati Wowote",
+    "step2Desc": "Zungumza na Thera kwa mwongozo wa mara moja, au jaribu ujuzi kutoka maktaba unapohitaji urejeshaji wa haraka.",
+    "step3Title": "Endelea Zaidi na Njia",
+    "step3Desc": "Anzisha njia iliyoelekezwa kujenga ujuzi wa kudumu. Kila njia ina moduli fupi zilizobuniwa na wataalamu unazoweza kuzifanya kwa kasi yako.",
+    "next": "Inayofuata",
+    "getStarted": "Anza"
+  },
+  "suggestions": {
+    "title": "Kulingana na jinsi unavyojihisi",
+    "talkToThera": {
+      "title": "Ongea na Thera",
+      "description": "Wakati mwingine inasaidia kushiriki unachohisi na mtu anayesikiliza bila hukumu.",
+      "whyHelps": "Kueleza hisia hupunguza ukali wake.",
+      "action": "Anzisha mazungumzo"
+    },
+    "breathing": {
+      "title": "Zoezi la Kupumua la Haraka",
+      "description": "Msongo wako umepanda. Urejeshaji wa sekunde 60 wa kupumua unaweza kusaidia kuamsha mwitikio wako wa utulivu.",
+      "whyHelps": "Kupumua kwa polepole kunaamsha mfumo wako wa parasympathetic.",
+      "action": "Jaribu Sasa"
+    },
+    "bodyScan": {
+      "title": "Ukaguzi Laini wa Mwili",
+      "description": "Hisia ikiwa chini, kuunganika tena na mwili wako kunaweza kusaidia. Hii inachukua chini ya dakika 2.",
+      "whyHelps": "Ufahamu wa mwili unasimamisha mizunguko ya kuwazawaza.",
+      "action": "Anza Ukaguzi"
+    },
+    "grounding": {
+      "title": "Kutuliza 5-4-3-2-1",
+      "description": "Akili yako inaonekana imezidiwa. Zoezi hili la hisia linasimamisha mifumo ya mawazo ya wasiwasi.",
+      "whyHelps": "Kushirikisha hisia zako kunavuta umakini mbali na wasiwasi.",
+      "action": "Tuliza Nafsi Yako"
+    },
+    "thoughtReset": {
+      "title": "Kurejesha Mawazo",
+      "description": "Mawazo yanapozunguka, zoezi la kupumua lililopangwa linaweza kusaidia kutengeneza nafasi ya akili.",
+      "whyHelps": "Kutengeneza nafasi kati ya mawazo kunapunguza kuzidiwa.",
+      "action": "Rejesha"
+    },
+    "peerCircle": {
+      "title": "Unganika na Wengine",
+      "description": "Hauhitaji kupitia hii peke yako. Jiunge na kikundi kilichosimamiwa na wengine wanaoelewa.",
+      "whyHelps": "Muunganiko wa kijamii ni kinga kubwa dhidi ya upweke.",
+      "action": "Tazama Vikundi"
+    },
+    "guidedTrack": {
+      "title": "Anzisha Njia Iliyoelekezwa",
+      "description": "Jenga ujuzi wa kudumu na moduli zilizopangwa, zilizobuniwa na wataalamu kwa kasi yako mwenyewe.",
+      "whyHelps": "Mazoezi thabiti yanajenga uwezo wa kustahimili kwa muda.",
+      "action": "Vinjari Njia"
+    },
+    "exploreTracks": "Chunguza Njia Zilizoelekezwa",
+    "continueDashboard": "Endelea hadi Dashibodi"
+  },
+  "supportModal": {
+    "title": "Tumegundua unapitia wakati mgumu",
+    "description": "Msongo wa juu na hisia ya chini ni viashiria vinavyostahili umakini. Hapa kuna njia tunazoweza kusaidia:",
+    "talkToThera": "Ongea na Thera",
+    "talkToTheraDesc": "Shiriki unachohisi na mtu anayesikiliza bila hukumu",
+    "exploreTracks": "Chunguza Njia Zilizoelekezwa",
+    "exploreTracksDesc": "Jifunze ujuzi wa vitendo kudhibiti msongo na hisia",
+    "talkToSomeone": "Ongea na Mtu, Pata Msaada",
+    "talkToSomeoneDesc": "Unganika na msaada wa dharura ikiwa unauhitaji",
+    "continueDashboard": "Endelea hadi Dashibodi"
+  },
+  "crisisModal": {
+    "title": "Tupo Hapa Kwa Ajili Yako",
+    "description": "Tumegundua baadhi ya ulichoshiriki linaonekana gumu kweli. Usalama wako ni muhimu zaidi.",
+    "recommendation": "Tunakuhamasisha kuwasiliana na mtu anayeweza kusaidia sasa hivi:",
+    "crisisResources": "Rasilimali za Dharura",
+    "close": "Naelewa"
+  },
+  "continueTrack": {
+    "title": "Endelea na Safari Yako",
+    "progress": "{{percent}}% imekamilika",
+    "nextModule": "Inayofuata: {{title}}",
+    "button": "Endelea"
+  },
+  "aiSupport": {
+    "title": "Ongea na Thera",
+    "description": "Pata mwongozo wa kibinafsi wakati wowote",
+    "button": "Ongea Sasa"
+  },
+  "weeklyProgress": {
+    "title": "Maendeleo ya Wiki",
+    "checkIns": "Kujisajili",
+    "modules": "Moduli",
+    "skills": "Ujuzi"
+  },
+  "trends": {
+    "title": "Mielekeo Yako",
+    "mood": "Hisia",
+    "stress": "Msongo",
+    "noData": "Kamilisha kujisajili kuona mielekeo yako"
+  },
+  "tracks": {
+    "title": "Njia Zilizoelekezwa",
+    "viewAll": "Tazama Zote",
+    "recommended": "Inapendekezwa kwako"
+  },
+  "circles": {
+    "title": "Vikundi vya Wenzako",
+    "description": "Unganika na jamii zinazosaidia",
+    "viewAll": "Tazama Vikundi"
+  },
+  "achievements": {
+    "title": "Mafanikio Yako",
+    "viewAll": "Tazama Zote"
+  },
+  "todaysPractice": {
+    "title": "Mazoezi ya Leo",
+    "tryNow": "Jaribu Sasa",
+    "from": "Kutoka: {{title}}",
+    "suggestedPractice": "Mazoezi yanayopendekezwa",
+    "forStress": "Kwa kupunguza msongo",
+    "forMood": "Kwa hisia yako",
+    "perfectTiming": "Muda mzuri kabisa",
+    "buildingPractice": "Kujenga juu ya mazoezi",
+    "trySomethingNew": "Jaribu kitu kipya"
+  },
+  "welcomeBack": {
+    "titleShort": "Karibu tena! 👋",
+    "bodyShort": "Tunafurahi upo hapa. Endelea pale ulipoacha.",
+    "titleMedium": "Ni vizuri kukuona 💚",
+    "bodyMedium": "Maisha yanajaa shughuli. hakuna hukumu. Hatua moja ndogo leo inaweza kufanya tofauti.",
+    "titleLong": "Tumekukosa 🌱",
+    "bodyLong": "Kuchukua hatua ya kwanza ya kurudi ni sehemu ngumu zaidi. na umeifanya tu. Tuingie kwa upole.",
+    "daysSince": "Zimepita <1>siku {{days}}</1> tangu kujisajili kwako kwa mwisho. Nini kinahisi sahihi leo?",
+    "quickCheckIn": "Kujisajili kwa haraka",
+    "breathingExercise": "Zoezi la kupumua",
+    "continueTrack": "Endelea na njia",
+    "maybeLater": "Labda baadaye"
+  },
+  "tour": {
+    "welcome": "Karibu Theralink 👋",
+    "welcomeBody": "Msaidizi wako wa kibinafsi wa ustawi wa akili. Tufanye ziara ya haraka ili ujue mahali kila kitu kipo.",
+    "letsGo": "Twende",
+    "dashboard": "Dashibodi Yako",
+    "dashboardBody": "Msingi wako wa nyumbani. Tazama swali lako la lengo la kila siku, mfululizo, na ufikiaji wa haraka wa kila kitu unachohitaji. yote mahali pamoja.",
+    "checkIn": "Kujisajili kwa Siku",
+    "checkInBody": "Pima hisia yako na msongo kila siku. Migusso michache tu. Kwa muda, hii inajenga mielekeo mtaalamu wako anaweza kuona pia.",
+    "support": "Msaada Kati ya Vipindi",
+    "supportBody": "Andika jarida, zungumza na Thera, fanya tathmini za kliniki, na tumia zana za matibabu zenye msingi wa ushahidi. yote kati ya vipindi vyako vya tiba.",
+    "insights": "Ufahamu wa Maendeleo",
+    "insightsBody": "Tazama kinachosaidia, kinachobadilika na kinachojirudia kwenye maisha yako. Jambo zuri la kuleta kwenye kipindi chako kijacho.",
+    "thera": "Ongea na Thera",
+    "theraBody": "Msaidizi wako wa AI, anayepatikana saa 24/7. Uliza chochote, chunguza hisia zako, toa hisia kwa uhuru. Thera yupo pale unapomhitaji.",
+    "allSet": "Umekamilisha!",
+    "allSetBody": "Chunguza kwa kasi yako mwenyewe. Tupo hapa wakati wowote unapotuhitaji. Mtaalamu wako anaweza pia kukupangia mazoezi moja kwa moja kupitia programu.",
+    "startExploring": "Anza kuchunguza",
+    "next": "Inayofuata",
+    "skipTour": "Ruka ziara",
+    "closeTour": "Funga ziara"
+  },
+  "gettingStarted": {
+    "welcomeTitle": "Karibu Theralink 👋",
+    "welcomeBody": "Umekamilisha! Theralink ina kila kitu unachohitaji kusaidia ustawi wako wa kihisia. Tukuonyeshe mazingira.",
+    "exploreFeatures": "Chunguza Vipengele",
+    "exploreLater": "Nitachunguza baadaye",
+    "exploreTheralink": "Chunguza Theralink"
+  },
+  "therapistTour": {
+    "welcomeTitle": "Karibu Kituo Chako cha Amri",
+    "welcomeBody": "Kila kitu unachohitaji kimepangwa kwenye upau wa pembeni. Ziara hii ya haraka inaonyesha maeneo muhimu.",
+    "letsGo": "Twende",
+    "dashboardTitle": "Dashibodi Yako kwa Mtazamo",
+    "dashboardBody": "Tazama wateja hai, nani anahitaji umakini, tafakari zinazosubiri, na vipindi vijavyo. yote yamewekwa rangi kwa dharura.",
+    "clientTitle": "Nafasi ya Kazi ya Mteja",
+    "clientBody": "Chagua mteja yeyote kuona muhtasari wao, maandalizi ya kipindi, maelezo, na shughuli kati ya vipindi. yote mahali pamoja.",
+    "activityTitle": "Ufuatiliaji Kati ya Vipindi",
+    "activityBody": "Ndani ya nafasi ya kazi ya mteja kila mmoja, kichupo cha Shughuli kinaonyesha kujisajili, tafakari, na vipimo vya ushirikiano kwa mtazamo.",
+    "prepTitle": "Maandalizi ya Kipindi na Maelezo",
+    "prepBody": "Tengeneza muhtasari wa maandalizi ya kipindi ya AI na usimamie maelezo moja kwa moja kutoka nafasi ya kazi ya mteja. Hakuna kubadilisha mtazamo.",
+    "allSetTitle": "Umekamilisha",
+    "allSetBody": "Tumia Kazi kwa ufuatiliaji, Msimamizi Mkuu kwa sifa na malipo, na Mipangilio kwa upatikanaji. Wateja wako wako mikononi salama.",
+    "startConsole": "Anza kutumia dashibodi",
+    "next": "Inayofuata",
+    "skipTour": "Ruka ziara",
+    "closeTour": "Funga ziara"
+  },
+  "howFeeling": "Unajisikiaje sasa hivi?",
+  "tools": {
+    "selfSoothing": {
+      "title": "Kifurushi cha Kujituliza",
+      "description": "Jenga zana za kibinafsi kwa kutumia hisia zote tano. Tumia hii unapohitaji kutuliza nafsi yako wakati wa dhiki.",
+      "sight": "Macho",
+      "sound": "Sauti",
+      "touch": "Kugusa",
+      "taste": "Kuonja",
+      "smell": "Kunusa",
+      "addPlaceholder": "Ongeza kipengele chako cha {{sense}}...",
+      "saveKit": "Hifadhi kifurushi changu",
+      "kitSaved": "Kifurushi kimehifadhiwa",
+      "kitSavedDesc": "Kifurushi chako cha kujituliza ni tayari kwa wakati unapohitaji.",
+      "sightDefault1": "Tazama picha za wapendwa",
+      "sightDefault2": "Tazama mwali wa mshumaa",
+      "sightDefault3": "Tazama asili nje",
+      "soundDefault1": "Sikiliza muziki wa kutuliza",
+      "soundDefault2": "Sauti za mvua",
+      "soundDefault3": "Podikasti unayopendelea",
+      "touchDefault1": "Shikilia kinywaji cha moto",
+      "touchDefault2": "Jifunge blanketi laini",
+      "touchDefault3": "Bonyeza mpira wa kupunguza msongo",
+      "tasteDefault1": "Funda chai ya mimea",
+      "tasteDefault2": "Kula kipande cha chokoleti pole pole",
+      "tasteDefault3": "Nyonya peremende",
+      "smellDefault1": "Washa mshumaa wa harufu",
+      "smellDefault2": "Mafuta muhimu (lavender)",
+      "smellDefault3": "Kahawa safi",
+      "howToSteps": [
+        "Ongeza mambo yanayotuliza kila mojawapo ya hisia zako tano.",
+        "Tumia chaguo-msingi zilizopendekezwa ukiwa umekwama kwa mawazo.",
+        "Hifadhi kifurushi chako ili kiwe tayari wakati wowote unapohitaji kutuliza."
+      ]
+    },
+    "safePlace": {
+      "title": "Mwonekano wa Mahali Salama",
+      "yourSafePlace": "Mahali Pako Salama",
+      "introText": "Jenga mahali salama la akili unaweza kurudi kwake wakati wowote unapojihisi umezidiwa. Zoezi hili lililoelekezwa linachukua kama dakika 5.",
+      "begin": "Anza",
+      "stepOf": "Hatua {{step}} ya 4",
+      "review": "Kagua",
+      "yourPlace": "Mahali pako salama",
+      "savePlace": "Hifadhi mahali pangu salama",
+      "placeSaved": "Mahali salama limehifadhiwa",
+      "placeSavedDesc": "Unaweza kurejea hapa wakati wowote.",
+      "createNew": "Tengeneza mahali salama jipya",
+      "closeEyes": "Funga macho yako na uwazie mahali hili. Pumua pole pole. Uko salama hapa.",
+      "see": "Tazama",
+      "seeQ": "Unaona nini mahali pako salama?",
+      "seePlaceholder": "mfano, Mwanga wa jua wa joto kupitia miti, ziwa tulivu, rangi laini...",
+      "hear": "Sikia",
+      "hearQ": "Unasikia nini?",
+      "hearPlaceholder": "mfano, Ndege wakiimba, upepo laini, maji yakitiririka...",
+      "feel": "Hisi",
+      "feelQ": "Unahisi nini kwenye ngozi yako?",
+      "feelPlaceholder": "mfano, Upepo wa joto, nyasi laini chini ya miguu yangu, blanketi la starehe...",
+      "smell": "Nusa",
+      "smellQ": "Unanusa nini?",
+      "smellPlaceholder": "mfano, Mvua safi, maua, bahari...",
+      "howToSteps": [
+        "Wazia mahali linalohisi tulivu na salama. Halisi au la kuwaziwa.",
+        "Pita kupitia utakachokiona, kusikia, kuhisi, na kunusa hapo.",
+        "Lihifadhi ili uweze kurudi kwake wakati wowote unapojihisi umezidiwa."
+      ]
+    }
+  },
+  "moodGoal.hitTitle": "Umefikia lengo lako la hisia! 🎉",
+  "moodGoal.hitDescription": "Wastani wako ulikuwa <strong>{{avgMood}}</strong> wiki hii. hilo ni sawa au juu ya lengo lako la {{goalTarget}}.",
+  "moodGoal.keepGoal": "Dumisha lengo langu",
+  "moodGoal.raiseGoal": "Lipandishe hadi {{value}}",
+  "moodGoal.progressTitle": "Maendeleo si ya mstari kila wakati",
+  "moodGoal.progressSubtitle": "Na hiyo ni sawa. kila wiki ni tofauti.",
+  "moodGoal.averaged": "Wastani wako ulikuwa <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", tu <strong>{{gap}}</strong> mbali na lengo lako la {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "kujisajili {{count}} wiki hii",
+  "moodGoal.breathe": "Chukua dakika kupumua",
+  "moodGoal.startBreaths": "Anza pumzi 3",
+  "moodGoal.breathOf": "Pumzi {{current}} ya {{total}}",
+  "moodGoal.whatFeltHard": "Nini kilichokuwa kigumu wiki hii?",
+  "moodGoal.optional": "(si lazima)",
+  "moodGoal.noJudgment": "Hakuna hukumu. tambua tu...",
+  "moodGoal.whatHelped": "Kuna kitu kimoja kidogo kilichosaidia?",
+  "moodGoal.smallestThing": "Hata kitu kidogo zaidi kinahesabika...",
+  "moodGoal.keepTrying": "Endelea kujaribu. Ninaweza",
+  "moodGoal.adjustTo": "Rekebisha hadi {{value}}",
+  "moodGoal.removeGoal": "Ondoa lengo kwa sasa",
+  "reflection.editTitle": "Hariri Tafakari",
+  "reflection.writeTitle": "Andika Tafakari",
+  "reflection.description": "Chukua dakika kutafakari juu ya siku yako. Kuna nini akilini mwako?",
+  "reflection.loading": "Inapakia...",
+  "reflection.needCheckIn": "Unahitaji kukamilisha kujisajili kabla ya kuandika tafakari.",
+  "reflection.goToCheckIn": "Enda kujisajili",
+  "reflection.placeholder": "Unajisikiaje? Nini kilitokea leo? Una shukrani kwa nini?",
+  "reflection.words": "maneno {{count}}",
+  "reflection.startWriting": "Anza kuandika...",
+  "reflection.cancel": "Ghairi",
+  "reflection.save": "Hifadhi",
+  "reflection.saved": "Tafakari imehifadhiwa",
+  "reflection.viewAll": "Tazama zote",
+  "reflection.saveFailed": "Imeshindwa kuhifadhi tafakari",
+  "promo.unlockPremium": "Fungua Premium",
+  "promo.premiumDescription": "Fikia njia zilizoelekezwa, vikundi vya wenzako, ufahamu wa AI na zaidi.",
+  "promo.viewPlans": "Tazama Mipango",
+  "promo.chatThera": "Ongea na Thera",
+  "promo.theraDescription": "Msaidizi wako wa msaada wa AI ni tayari kusikiliza wakati wowote.",
+  "promo.startChat": "Anza Mazungumzo",
+  "promo.inviteFriend": "Karibisha Rafiki",
+  "promo.inviteDescription": "Shiriki Theralink na upate siku za Premium za bure pamoja.",
+  "promo.shareLink": "Shiriki Kiungo",
+  "therapistBanner.title": "Dashibodi Yako ya Mtaalamu iko Tayari",
+  "therapistBanner.description": "Simamia wateja, andaa vipindi, na fuatilia maendeleo. yote mahali pamoja.",
+  "therapistBanner.openConsole": "Fungua Dashibodi ya Mtaalamu",
+  "weekly.title": "Wiki hii kwa mtazamo",
+  "weekly.checkIns": "kujisajili {{count}}",
+  "weekly.avgMood": "Wastani wa hisia",
+  "weekly.avgStress": "Wastani wa msongo",
+  "weekly.bestDay": "Siku bora zaidi",
+  "weekly.highestMood": "hisia ya juu zaidi",
+  "weekly.vsLastWeek": "kulinganisha na wiki iliyopita",
+  "insights.aiInsights": "Ufahamu wa AI",
+  "insights.premiumFeature": "Kipengele cha Premium",
+  "insights.upgrade": "Pandisha",
+  "feedback.sendFeedback": "Tuma Maoni",
+  "feedback.helpImprove": "Tusaidie kuboresha Theralink",
+  "feedback.bugReport": "🐛 Ripoti ya Hitilafu",
+  "feedback.featureSuggestion": "💡 Pendekezo la Kipengele",
+  "feedback.other": "💬 Nyingine",
+  "feedback.yourMessage": "Ujumbe wako",
+  "feedback.placeholder": "Tuambie kilicho akilini mwako...",
+  "feedback.submitting": "Inawasilisha...",
+  "feedback.submitFeedback": "Wasilisha Maoni",
+  "feedback.thankYou": "Asante!",
+  "feedback.submitted": "Maoni yako yamewasilishwa.",
+  "feedback.error": "Hitilafu",
+  "feedback.errorDescription": "Imeshindwa kuwasilisha maoni.",
+  "feedback.shareFeedback": "Shiriki maoni yako",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Karibu Theralink",
+      "heading": "Unabeba <1>nini?</1>",
+      "subtitle": "Chagua chochote kilicho akilini mwako leo. Tutajenga sehemu iliyobaki ya siku kuzunguka hilo.",
+      "chips": {
+        "anxiety": "Wasiwasi",
+        "stress": "Msongo",
+        "burnout": "Uchovu wa Kupindukia",
+        "relationship": "Uhusiano",
+        "grief": "Majonzi",
+        "work": "Kazi",
+        "family": "Familia",
+        "loneliness": "Upweke",
+        "other": "Kitu kingine"
+      },
+      "customPlaceholder": "Kwa maneno yako mwenyewe…",
+      "continue": "Endelea",
+      "saving": "Inahifadhi…",
+      "saveErrorTitle": "Imeshindwa kuhifadhi",
+      "pleaseTryAgain": "Tafadhali jaribu tena."
+    },
+    "path": {
+      "eyebrow": "Lengo la Leo",
+      "explainerTitle": "Lengo la Leo",
+      "explainerWhat": "Mpango wako wa kibinafsi kwa leo.",
+      "explainerDoes": "Orodha fupi ya hatua zilizobuniwa kuzunguka unachobeba leo, zikichanganya maisha halisi na zana za Theralink.",
+      "explainerWhen": "Fungua kila asubuhi na uweke alama kwenye vitendo.",
+      "shaping": "Inabuni leo kwako…",
+      "defaultTitle": "Kurudi kwa nafsi yako leo",
+      "safetyMessage": "Asante kwa kushiriki kitu kizito kama hiki. Leo ni kuhusu usalama na msaada, hakuna kingine.",
+      "carryingLabel": "Unabeba",
+      "manyFocusAreasNote": "Hatua zinaonyeshwa kwa mambo {{count}} kwa wakati mmoja. Chagua {{count}} ya kwako ya kushinikiza zaidi kwenye Tazama zote.",
+      "progressLabel": "Maendeleo",
+      "actionsLabel": "vitendo",
+      "goalStepsNoteOne": "1 ya hatua za leo pia inahesabika kwenye lengo lako: {{label}}. Tazama maendeleo yako →",
+      "goalStepsNoteOther": "{{count}} ya hatua za leo pia zinahesabika kwenye lengo lako: {{label}}. Tazama maendeleo yako →",
+      "completedCopy": "Umekamilisha mpango wa leo. Kwa heri mpaka kesho.",
+      "completedCopyWithConcerns": "Umeshughulikia {{concerns}} leo. Kwa heri mpaka kesho.",
+      "completedConcernsTwo": "{{first}} na {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} na mambo mengine {{count}}",
+      "done": "Imekamilika",
+      "open": "Fungua",
+      "completed": "Imekamilika",
+      "didThatHelp": "Je, hilo lilisaidia?",
+      "yes": "Ndiyo",
+      "notReally": "Si sana",
+      "helpedSuffix": " · ilisaidia",
+      "notedSuffix": " · imerekodiwa",
+      "doneForToday": "Imekamilika kwa leo.",
+      "whatNext": "Ungependa kufanya nini sasa?",
+      "continueFocus": "Endelea na lengo langu",
+      "shapingNewSteps": "Inabuni hatua mpya…",
+      "getOtherRecommendations": "Pata mapendekezo mengine",
+      "comeBackTomorrow": "Rudi kesho",
+      "talkToThera": "Ongea na Thera",
+      "talkToTherapist": "Ongea na mtaalamu wako",
+      "findTherapist": "Pata mtaalamu wa tiba",
+      "needUrgentHelp": "Unahitaji msaada wa dharura?",
+      "manageTodaysFocus": "Simamia Lengo la Leo",
+      "manageFocusAreas": "Simamia maeneo ya lengo",
+      "talkThroughSomething": "Zungumza kuhusu kitu maalum",
+      "setLongerGoal": "Weka lengo la muda mrefu zaidi",
+      "forMorning": "Kwa asubuhi hii",
+      "forAfternoon": "Kwa mchana huu",
+      "forEvening": "Kwa jioni hii"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "nimetulia",
+      "heavy": "nzito",
+      "anxious": "wasiwasi",
+      "flat": "tambarare",
+      "okay": "sawa",
+      "tired": "mchovu",
+      "lighter": "nyepesi",
+      "raw": "mkali",
+      "restless": "sina utulivu",
+      "grateful": "nina shukrani",
+      "tense": "nina mkazo",
+      "onEdge": "nina mkazo",
+      "wired": "nimesisimka",
+      "low": "chini",
+      "numb": "sijihisi",
+      "angry": "nina hasira",
+      "frustrated": "nimekatishwa tamaa",
+      "irritable": "nimeudhika",
+      "exhausted": "nimechoka sana",
+      "drained": "nimekwisha nguvu",
+      "content": "niko radhi",
+      "hopeful": "natumaini",
+      "mixed": "mchanganyiko",
+      "unsure": "sina hakika"
+    },
+    "optionLabels": {
+      "somethingHappened": "Kitu kilichotokea",
+      "somethingWorried": "Kitu ninachohangaika kuhusu",
+      "workOrStudy": "Kazi au masomo",
+      "relationships": "Mahusiano",
+      "myThoughts": "Mawazo yangu",
+      "notSureContext": "Sina hakika",
+      "restOrSleep": "Mapumziko au usingizi",
+      "peopleAroundMe": "Watu wanaonizunguka",
+      "somethingIDid": "Kitu nilichofanya",
+      "movementOutside": "Mwendo au kuwa nje",
+      "workWentWell": "Kazi ilikwenda vizuri",
+      "justToday": "Leo tu",
+      "aFewDays": "Siku chache",
+      "coupleWeeks": "Wiki mbili",
+      "longerThanThat": "Zaidi ya hilo",
+      "notManageable": "Haiwezi kudhibitiwa",
+      "hardToManage": "Ngumu kudhibiti",
+      "manageable": "Inaweza kudhibitiwa",
+      "fineRightNow": "Sawa sasa hivi",
+      "calmMeDown": "Kitu cha kunituliza",
+      "thinkThrough": "Msaada wa kuifikiria",
+      "smallStep": "Hatua ndogo ninayoweza kufanya",
+      "feelLessAlone": "Kujihisi mpweke kidogo",
+      "restNothing": "Mapumziko, hakuna kinachotaka nguvu",
+      "dontKnowYet": "Sijui bado",
+      "everydayTasks": "Kazi za kila siku",
+      "lookingAfterYourself": "Kujitunza",
+      "beingAroundPeople": "Kuwa karibu na watu",
+      "thingsYouEnjoy": "Mambo unayofurahia",
+      "pushedThrough": "Nilijisukuma kupitia",
+      "tookStepBack": "Nilichukua hatua ya kurudi",
+      "talkedToSomeone": "Niliongea na mtu",
+      "movedBody": "Nilisogeza mwili wangu / nilitoka nje",
+      "triedRelax": "Nilijaribu kustarehe au kupumzika",
+      "avoidedForNow": "Nilikwepa kwa sasa",
+      "usedSubstance": "Nilitumia pombe au kitu kingine kukabiliana",
+      "notSureYet": "Sina hakika bado",
+      "noneOfTheseRight": "Hakuna hizi zinazohisi sahihi",
+      "helpful": "Ya Msaada",
+      "aLittleHelpful": "Ya Msaada Kidogo",
+      "noDifferent": "Haikubadilika",
+      "difficult": "Ngumu",
+      "notSureFeeling": "Sina Hakika"
+    },
+    "openingQuestions": {
+      "griefMorning": "Unafikaje kwenye leo, na kila kitu unachobeba?",
+      "griefAfternoon": "Nini kimedumu nawe kupitia leo hadi sasa?",
+      "griefLateNight": "Nini kinakaa nawe usiku huu?",
+      "griefDefault": "Nini kimekuwa nawe leo?",
+      "burnoutMorning": "Unafikaje kwenye leo?",
+      "burnoutEveningLateNight": "Leo ilihisi nzito kiasi gani?",
+      "burnoutDefault": "Kiasi gani cha leo kinahisi kingi tayari?",
+      "anxietyLateNight": "Wazo gani linaendelea kurudi usiku huu?",
+      "anxietyMorning": "Unaingia kwenye leo na nini?",
+      "anxietyDefault": "Nini kinakuvuta sasa hivi?",
+      "relationshipAfternoonEvening": "Umekuwaje karibu na watu leo?",
+      "relationshipDefault": "Kuna nini akilini mwako kuhusu watu katika maisha yako?",
+      "workMorning": "Unaingiaje kazini leo?",
+      "workDefault": "Kazi ilikaaje nawe leo?",
+      "noneMorning": "Unafikaje kwenye leo?",
+      "noneLateNight": "Kuna nini akilini mwako usiku huu?",
+      "noneEvening": "Leo ilitokeaje kwako?",
+      "noneDefault": "Kuna nini akilini mwako sasa hivi?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Kamilisha hili: wazo linalozunguka ni…",
+      "tiredTone": "Kamilisha hili: mwili wangu unaomba…",
+      "angryTone": "Kamilisha hili: sehemu inayohisi si ya haki ni…",
+      "lowTone": "Kamilisha hili: kinachohisi kizito zaidi ni…",
+      "heavyOrRaw": "Kamilisha hili: kilicho akilini mwangu zaidi sasa hivi ni…",
+      "lighterOrGrateful": "Kamilisha hili: kilichohisi tofauti leo ni…",
+      "anxiousOrRestless": "Kamilisha hili: kinachonihangaisha zaidi ni…",
+      "default": "Kamilisha hili: leo ninahisi…"
+    },
+    "fallbackReflection": {
+      "heavy": "Umefika na uzito leo. Kuutaja ni kitendo kidogo cha kujitunza tayari. Acha jioni hii iwe laini zaidi kidogo.",
+      "lighter": "Kitu kimebadilika leo. Hilo linastahili kutambuliwa. Jaribu kukaa na unyepesi huo kwa dakika zaidi.",
+      "small": "Asante kwa kujitokeza kwa hili. Hata kujisajili kidogo kunahesabika. Siku yako imeonwa."
+    },
+    "toasts": {
+      "saveFailedTitle": "Imeshindwa kuhifadhi",
+      "saveFailedDesc": "Tafadhali jaribu tena.",
+      "continueFailedTitle": "Imeshindwa kuendelea",
+      "continueFailedDesc": "Majibu yako bado yapo hapa. Tafadhali jaribu tena.",
+      "savedToHistory": "Imehifadhiwa kwenye historia yako"
+    },
+    "vitals": {
+      "heading": "Unajisikiaje leo?",
+      "overallLabel": "Kwa jumla, unaendeleaje leo?",
+      "overallOptions": [
+        "Ninapambana sana",
+        "Ninapambana",
+        "Sawa",
+        "Vizuri kabisa",
+        "Vizuri"
+      ],
+      "energyLabel": "Nguvu sasa hivi",
+      "energyOptions": [
+        "Chini Sana",
+        "Chini",
+        "Kati",
+        "Juu",
+        "Juu Sana"
+      ],
+      "stressLabel": "Una msongo kiasi gani?",
+      "stressOptions": [
+        "Hata Kidogo",
+        "Kidogo",
+        "Wastani",
+        "Juu",
+        "Juu Sana"
+      ],
+      "sleepLabel": "Ulilalaje?",
+      "sleepOptions": [
+        "Vibaya Sana",
+        "Vibaya",
+        "Sawa",
+        "Vizuri",
+        "Vizuri Sana"
+      ],
+      "needOverall": "Chagua jinsi unavyoendelea kuendelea.",
+      "eyebrow": "Kujisajili kwa siku",
+      "honest": "Kuwa wa kweli na nafsi yako. Hakuna jibu sahihi au lisilo sahihi."
+    },
+    "skipLink": "Ruka hii",
+    "notFound": {
+      "heading": "Kujisajili hiki hakikuweza kupatikana",
+      "body": "Kiungo huenda kimepitwa na wakati, au ni cha kujisajili kingine. Hakuna kilichopotea. Unaweza kuanza kipya.",
+      "startNew": "Anza kujisajili kipya"
+    },
+    "patternNote": "Umetaja nguvu ya chini na usingizi mbaya mara kadhaa hivi karibuni. Inastahili kufuatilia jinsi vinavyounganika kwako.",
+    "recurringMoodNote": "Umetaja kujihisi {{words}} mara kadhaa hivi karibuni.",
+    "result": {
+      "whatWeHeard": "Tulichosikia",
+      "oneMoment": "dakika moja…",
+      "durationMin": "dakika {{minutes}}",
+      "whatWeNoticed": "Hiki ndicho tulichotambua",
+      "patternWorthNaming": "Mwelekeo unaostahili kutajwa",
+      "validatedTitle": "Ukaguzi wa ustawi uliothibitishwa",
+      "validatedBody": "Zimepita wiki mbili. Unataka kufanya WHO-5, kipimo kifupi, kilichothibitishwa cha ustawi? Kiko tofauti na kujisajili cha leo.",
+      "takeWho5": "Fanya WHO-5 (maswali 5)",
+      "doingOkay": "Unaendelea sawa leo. Endelea kujisajili.",
+      "shapingNextSteps": "Inabuni hatua zako zinazofuata…",
+      "findingDifferent": "Inatafuta kitu tofauti…",
+      "whatMightHelpNext": "Kinachoweza kusaidia baadaye",
+      "done": "Imekamilika",
+      "doItAgain": "Fanya tena",
+      "doneForTodayEyebrow": "Imekamilika kwa leo.",
+      "howDidThatFeel": "Hilo lilihisi vipi?",
+      "notShiftingHeading": "Mambo hayaonekani kubadilika",
+      "notShiftingBody": "Umejaribu mambo machache na bado unajihisi sawa au vibaya zaidi. Unastahili msaada unaoweza kukufikia haraka. Tafadhali zingatia kuwasiliana na simu ya dharura au mtu unayemwamini.",
+      "seeSupportOptions": "Tazama chaguo za msaada",
+      "talkToTheraAboutThis": "Ongea na Thera kuhusu hili",
+      "viewMyWellbeing": "Hii ni mahali pako pa kuanzia → Tazama ustawi wangu",
+      "doneForTodayButton": "Imekamilika kwa leo",
+      "exitWithoutActionButton": "Ruka kwa sasa",
+      "whatIHeard": "Nilichosikia",
+      "chosenForWhatYouShared": "Imechaguliwa kwa ulichoshiriki",
+      "forConcern": "Kwa {{concern}}",
+      "whyThisFits": "Kwa nini hii inafaa: inasaidia sehemu kuhusu {{concern}}.",
+      "talkWithTherapist": "Ongea na mtaalamu",
+      "when": {
+        "rightNow": "Sasa hivi",
+        "today": "Leo",
+        "tonight": "Usiku huu",
+        "whenReady": "Utakapokuwa tayari"
+      },
+      "differentThemeFallback": "Mambo machache tofauti kujaribu",
+      "whatNext": "Ungependa kufanya nini sasa?",
+      "continueWithFocus": "Endelea na lengo langu",
+      "getOtherRecommendation": "Pata pendekezo lingine",
+      "comeBackTomorrow": "Rudi kesho"
+    },
+    "noticedLabels": {
+      "overall": "Kwa Jumla",
+      "feelings": "Hisia",
+      "stress": "Msongo",
+      "energy": "Nguvu",
+      "sleep": "Usingizi",
+      "manageability": "Udhibitikaji",
+      "goingOnFor": "Linaendelea kwa",
+      "onYourMind": "Akilini mwako",
+      "whatMightHelp": "Kinachoweza kusaidia",
+      "energyLow": "Chini",
+      "energyMedium": "Kati",
+      "energyHigh": "Juu",
+      "sleepPoor": "Mbaya",
+      "sleepOkay": "Sawa",
+      "sleepWell": "Vizuri"
+    },
+    "wellbeingScale": [
+      "Ninapambana sana",
+      "Ninapambana",
+      "Sawa",
+      "Vizuri kabisa",
+      "Vizuri"
+    ],
+    "stressScale": [
+      "Hata Kidogo",
+      "Kidogo",
+      "Wastani",
+      "Juu",
+      "Juu Sana"
+    ],
+    "header": {
+      "closeCheckIn": "Funga kujisajili",
+      "previousStep": "Hatua iliyopita"
+    },
+    "voice": {
+      "micUnsupported": "Kurekodi hakupatikani kwenye kivinjari hiki.",
+      "emptyRecording": "Sikuweza kusikia chochote. Jaribu tena.",
+      "tooShort": "Hilo lilikuwa fupi sana kuandika. Gusa, zungumza, kisha gusa tena.",
+      "transcriptionFailed": "Sikuweza kuandika hilo. Unaweza kujaribu tena au kuliandika.",
+      "permissionDenied": "Ufikiaji wa kipaza sauti umezuiwa. Ruhusu kipaza sauti au andika badala yake.",
+      "startRecording": "Anza kurekodi",
+      "stopRecording": "Simamisha kurekodi",
+      "transcribing": "inaandika…",
+      "recordingCaption": "inarekodi… gusa mraba ukiwa umekamilisha"
+    },
+    "continueButton": "Endelea",
+    "gate": {
+      "eyebrow": "Kabla tuanze",
+      "heading": "Ungependa Thera aelewe nini kuhusu wewe sasa hivi?",
+      "subtitle": "Chagua maeneo unayoyafanyia kazi, au anza na kilicho akilini mwako leo.",
+      "chooseFocusAreas": "Chagua maeneo ya lengo",
+      "writeWhatsOnMind": "Andika kilicho akilini mwangu"
+    },
+    "closing": {
+      "eyebrow": "Nakusikia",
+      "defaultSummary": "Asante kwa kukaa na hilo. Nina ulichoshiriki, na ninakihifadhi kote.",
+      "feltMostlyAbout": "Hili lilihisi zaidi kuhusu",
+      "notSureWhichArea": "Sina hakika eneo hili linafaa wapi.",
+      "change": "Badilisha",
+      "chooseOne": "Chagua moja",
+      "noneOfThese": "Hakuna hizi",
+      "twoQuickOnesLeft": "Mawili ya haraka yamebaki, kisha nitapendekeza kinachoweza kusaidia sasa hivi."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Dakika kwa ajili yako",
+        "settleBody": "Tuliza mwili kwanza",
+        "stepOutOfLoop": "Toka kwenye mzunguko",
+        "letHeatMove": "Acha joto lipite",
+        "holdingWeight": "Kushika uzito kwa upole",
+        "comeBackHere": "Rudi hapa",
+        "softerPace": "Kasi laini zaidi leo",
+        "restoringCapacity": "Kurejesha uwezo fulani",
+        "holdingOnToWorking": "Kushika kinachofanya kazi"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Dakika mbili za kupumua pole pole",
+          "detail": "Mwili wako unashikilia mkazo. Urejeshaji mfupi unaweza kulainisha saa inayofuata.",
+          "cta": "Anza kupumua"
+        },
+        "spiral_tool": {
+          "title": "Toka kwenye mzunguko",
+          "detail": "Taja mzunguko, kisha chukua hatua moja ndogo kuuvunja.",
+          "cta": "Fungua zana"
+        },
+        "cold_reset": {
+          "title": "Urejeshaji baridi",
+          "detail": "Mwago wa baridi wa sekunde 30 unaweza kupunguza ukali kabla ya kutenda.",
+          "cta": "Jaribu urejeshaji baridi"
+        },
+        "grief_moment": {
+          "title": "Dakika ya majonzi",
+          "detail": "Taratibu tulivu kwa unachobeba. hakuna kurekebisha kunahitajika.",
+          "cta": "Fungua dakika ya majonzi"
+        },
+        "far_away": {
+          "title": "Rudi hapa",
+          "detail": "Mfuatano mfupi wa kutuliza kukurejesha chumbani tena.",
+          "cta": "Fungua kutuliza"
+        },
+        "ground_now": {
+          "title": "Dakika ya kutuliza",
+          "detail": "Pumzi tatu za polepole na nukta laini ya hisia kupunguza uzito.",
+          "detailPrefersCalm": "Umesema kitu cha kukutuliza kingesaidia. Pumzi chache za polepole ni mahali mzuri wa kuanzia.",
+          "detailNotManageable": "Hili limekuwa gumu kudhibiti. Dakika fupi ya kutuliza ni mahali pa kuanzia.",
+          "cta": "Tuliza kwa dakika moja"
+        },
+        "journal_heavy": {
+          "title": "Andika kinachokuzito zaidi",
+          "detail": "Weka maneno kwayo. Hata mistari michache inaweza kupunguza shinikizo fulani.",
+          "titlePrefersThinking": "Lifikirie kwenye karatasi",
+          "detailPrefersThinking": "Umesema ulitaka msaada wa kulifikiria. Kuliandika kunaweza kulifungua.",
+          "cta": "Fungua jarida"
+        },
+        "evening_ritual": {
+          "title": "Taratibu fupi ya jioni",
+          "detail": "Funga siku kwa upole ili kesho iwe na mahali pa kutua.",
+          "titlePrefersRest": "Jipatie ruhusa ya kupumzika",
+          "detailPrefersRest": "Mapumziko yanahesabika kama kufanya kitu kuhusu hilo. Kufunga laini kwa siku.",
+          "cta": "Fungua taratibu ya jioni"
+        },
+        "capture_win": {
+          "title": "Rekodi kinachofanya kazi",
+          "detail": "Andika kilichosaidia leo ili uweze kurudi kwake siku ngumu zaidi.",
+          "cta": "Andika maelezo mafupi"
+        },
+        "talk_to_thera": {
+          "title": "Lifikirie na Thera",
+          "detail": "Nina kila kitu ulichokiandika tu. Tunaweza kuendelea kutoka hapa.",
+          "cta": "Fungua Thera"
+        },
+        "ground_fallback": {
+          "title": "Dakika moja ya kutuliza",
+          "detail": "Dakika fupi ya kutuliza ni mahali pazuri pa kuanzia.",
+          "cta": "Tuliza kwa dakika moja"
+        },
+        "journal_fallback": {
+          "title": "Maelezo mafupi ya jarida",
+          "detail": "Weka maneno machache kwa kilicho akilini mwako.",
+          "cta": "Fungua jarida"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "Dakika moja…",
+      "placeholder": "Sema kiasi unachotaka…",
+      "finish": "Hiyo ni yote kwa sasa"
+    }
+  },
+  "progress": {
+    "header": "Ustawi Wako",
+    "subtitle": "Mtazamo wa lugha rahisi wa jinsi ulivyojihisi, nini kimebadilika, na nini kinaweza kuwa kinachochangia ustawi wako.",
+    "whereYouAreNow": "Ulipo sasa",
+    "amIGettingBetter": "Je, ninaendelea vizuri zaidi?",
+    "verdict": {
+      "easier": "Mambo ni rahisi zaidi kuliko yalivyokuwa",
+      "harder": "Imekuwa ngumu zaidi hivi karibuni",
+      "same": "Karibu sawa",
+      "unknown": "Hakuna kujisajili cha kutosha bado kulinganisha"
+    },
+    "comparedWithFirst": "Kulinganisha na kujisajili kwako kwa kwanza {{month}}.",
+    "needMoreCheckIns": "Kujisajili nne, zikiwemo angalau mbili za mapema, zinahitajika kabla tulinganishe mabadiliko.",
+    "whoYoureBecoming": "Unayekuwa",
+    "whatsChanging": "Kinachobadilika",
+    "seeTheNumbers": "Tazama nambari",
+    "somethingWorthNoticing": "Kitu kinachostahili kutambuliwa",
+    "yourMonths": "Miezi yako",
+    "deeperDetail": "Maelezo zaidi",
+    "seeTheDetail": "Tazama maelezo",
+    "actionsTaken": "Hatua ulizochukua, na nini kilichosaidia",
+    "wheelCaption": "Jinsi kila sehemu ya maisha inahisi sasa hivi, kulinganisha na ulipoanzia.",
+    "biggestGrowth": "Ukuaji mkubwa zaidi: {{areas}}.",
+    "wheelFillsIn": "Hii inajaa unapokuwa na kujisajili kadhaa.",
+    "momentsWorthKeeping": "Dakika zinazostahili kuwekwa",
+    "eachPartOfWellbeing": "Kila sehemu ya ustawi wako",
+    "nextLinks": {
+      "patternsTitle": "Mielekeo",
+      "patternsDesc": "Kinachopenda kujitokeza pamoja.",
+      "focusTitle": "Lengo lako",
+      "focusDesc": "Eneo moja, mahali pa kuanzia.",
+      "supportTitle": "Msaada",
+      "checkInTitle": "Jisajili",
+      "checkInDesc": "Ongeza leo kwenye rekodi yako."
+    },
+    "supportDesc": {
+      "notEnough": "Hatua za sasa hivi, na msaada wa dharura.",
+      "harder": "Hatua za kutuliza kwa sasa hivi, na msaada wa dharura.",
+      "same": "Hatua zilizolengwa kwa kinachobaki kigumu.",
+      "easier": "Njia za kushikilia ulipo."
+    },
+    "moodSignal": {
+      "title": "Hisia, wiki mbili zilizopita",
+      "subtitle": "Kiashiria kimoja kati ya vingine, si alama. Kila mstari ni siku uliyopima hisia yako, 1 hadi 10."
+    },
+    "recentActions": {
+      "empty": "Mara utakapokamilisha kitendo kutoka Lengo la Leo, dakika, au njia iliyoelekezwa, kitaonekana hapa. Pamoja na kama kilisaidia.",
+      "helped": "Ilisaidia",
+      "didntHelp": "Haikusaidia"
+    },
+    "emptyState": {
+      "title": "Maendeleo yako yanaanza na kujisajili moja",
+      "body": "Hakuna cha kuonyesha bado, na hiyo ni sawa kabisa. Mara utakapokuwa na kujisajili chache, ukurasa huu unajaa peke yake: jinsi hisia yako na msongo vinavyobadilika, kinachokusaidia, na umbali ulioufikia.",
+      "cta": "Fanya kujisajili chako cha kwanza"
+    },
+    "recovery": {
+      "title": "Muda wa kupona",
+      "subtitle": "Inachukua muda gani kutulia baada ya wakati mgumu.",
+      "whenStarted": "Ulipoanza",
+      "now": "Sasa",
+      "minutes": "dakika {{count}}",
+      "faster": "Unatulia karibu {{percent}}% kwa kasi zaidi kuliko ulipoanza.",
+      "longer": "Nyakati ngumu zinachukua muda mrefu kidogo kutulia hivi karibuni. Hilo linatokea kwenye vipindi vigumu zaidi.",
+      "steady": "Muda wako wa kupona unabaki thabiti kwa kiasi."
+    },
+    "wins": {
+      "title": "Ushindi unaostahili kuhesabiwa"
+    },
+    "tracks": {
+      "title": "Njia zako zilizoelekezwa",
+      "active": "Hai",
+      "lessonsDone": "masomo {{completed}} ya {{total}} yamekamilika"
+    },
+    "share": {
+      "title": "Shiriki na mtaalamu wako",
+      "body": "Tuma muhtasari mfupi wa ulipo sasa, ili kipindi chako kijacho kianze mahali sahihi.",
+      "sentToast": "Imetumwa kwa mtaalamu wako",
+      "errorToast": "Hiyo haikutumwa. Tafadhali jaribu tena baada ya kidogo.",
+      "shared": "Imeshirikiwa",
+      "sending": "Inatuma…",
+      "shareButton": "Shiriki picha hii",
+      "messageContent": "Picha ya maendeleo ninayotaka kushiriki:\n\n{{summary}}"
+    },
+    "monthInReview": {
+      "title": "Mwezi wako kwa mtazamo",
+      "subtitle": "Yako kwa kutazama nyuma. Hakuna kinachotoka kwenye programu isipokuwa uchague kushiriki.",
+      "checkIns": "Kujisajili kumehifadhiwa",
+      "longestStreak": "Mfululizo mrefu zaidi",
+      "day": "siku {{count}}",
+      "days": "siku {{count}}",
+      "wellbeingScore": "Alama yako ya {{month}}",
+      "scoreInfo": "Kutoka hisia, usingizi, nguvu na msongo uliorekodi mwezi huu, wastani na kupimwa hadi 100.",
+      "steadierDays": "Siku thabiti zaidi",
+      "harderDays": "Siku ngumu zaidi",
+      "mostPresent": "Mara nyingi iliyopo mwezi huu",
+      "searchCta": "Tafuta theralinkapp.me",
+      "downloaded": "Imepakuliwa",
+      "downloadedDesc": "Mwezi wako kwa mtazamo umehifadhiwa kwenye kifaa chako.",
+      "couldNotShare": "Haikuweza kushirikiwa",
+      "tryScreenshot": "Jaribu kupiga picha ya skrini badala yake.",
+      "preparing": "Inatayarisha…",
+      "shareMonth": "Shiriki mwezi huu",
+      "downloadImage": "Pakua kama picha",
+      "seeSection": "Tazama mwezi wako kwa mtazamo",
+      "notEnoughData": "Hakuna kujisajili kulikorekodiwa mwezi huu au uliopita bado. Mtazamo wako unajaa mara utakapojisajili."
+    },
+    "weeklyFeedback": {
+      "thanks": "Asante. Hilo linatusaidia kufanya Theralink bora zaidi.",
+      "question": "Je, Theralink ilikusaidia wiki hii?",
+      "saveFailedTitle": "Haikuweza kuhifadhiwa",
+      "saveFailedDesc": "Tafadhali jaribu tena.",
+      "ariaLabel": "Maoni ya kila wiki",
+      "dismissAria": "Ondoa",
+      "responses": {
+        "yes": "Ndiyo",
+        "somewhat": "Kiasi",
+        "no": "Hapana"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Gurudumu la ustawi",
+      "today": "Leo",
+      "whenYouStarted": "Ulipoanza",
+      "caption": "Katikati = unapambana (0). Ukingo wa nje = unastawi (100). Umbo pana zaidi linamaanisha maeneo zaidi yanahisi yamesaidiwa."
+    },
+    "journeyMonths": {
+      "title": "Hadithi yako hadi sasa"
+    },
+    "themes": {
+      "title": "Mada unazozifanyia kazi",
+      "time": "mara {{count}}",
+      "times": "mara {{count}}",
+      "recently": "{{count}} hivi karibuni"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Ustawi kwa jumla",
+      "basedOn": "Kulingana na kujisajili {{count}} katika {{label}} iliyopita.",
+      "basedOnWithPrevious": "Kulingana na kujisajili {{count}} katika {{label}} iliyopita, kulinganisha na {{previousCount}} kabla ya hapo.",
+      "lowDataNote": "Kulingana na kujisajili {{count}}. Hii inaweza kuwa bado haionyeshi mwelekeo wa kuaminika.",
+      "improving": "Inaboreka",
+      "needsAttention": "Inahitaji umakini",
+      "stable": "Thabiti",
+      "footNote": "Siku bila kujisajili zinaonyeshwa kama \"Hakuna kujisajili kulikorekodiwa\". Kamwe kama sifuri. Eneo kila moja linatumia kiwango sawa cha pointi 0-10 ambapo juu zaidi ni bora, ikiwemo msongo.",
+      "comparing": "Kulinganisha {{label}} iliyopita na {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Mambo yanasogea kwenye mwelekeo bora zaidi kuliko {{previousLabel}}.",
+        "needsAttention": "Baadhi ya maeneo yamekuwa magumu zaidi kuliko {{previousLabel}}.",
+        "mixed": "Baadhi ya maeneo yanapanda, mengine yanashuka.",
+        "stable": "Yanabaki thabiti kulinganisha na {{previousLabel}}.",
+        "default": "Endelea kujisajili. Siku chache zaidi na tunaweza kukuonyesha ulinganisho wa kweli."
+      }
+    },
+    "timeframes": {
+      "choose": "Chagua kipindi cha muda",
+      "7d": {
+        "label": "siku 7",
+        "job": "Kinachotokea sasa",
+        "previousLabel": "siku 7 kabla"
+      },
+      "30d": {
+        "label": "siku 30",
+        "job": "Je ninaendelea",
+        "previousLabel": "siku 30 kabla"
+      },
+      "90d": {
+        "label": "siku 90",
+        "job": "Je mabadiliko yanadumu",
+        "previousLabel": "siku 90 kabla"
+      },
+      "6m": {
+        "label": "miezi 6",
+        "job": "Nimejifunza nini",
+        "previousLabel": "miezi 6 kabla"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Ustawi kwa jumla",
+        "meaning": "Jinsi picha yako nzima inavyosogea, ukichukua maeneo yote pamoja.",
+        "source": "Wastani wa eneo kila moja ulilorekodi kila siku, kulinganisha na kipindi kilichotangulia."
+      },
+      "mood": {
+        "label": "Hisia",
+        "meaning": "Jinsi ulivyojihisi siku kwa siku.",
+        "source": "Hisia unayorekodi kwenye kujisajili kila kimoja, kwenye kiwango cha 1-10."
+      },
+      "stress": {
+        "label": "Msongo",
+        "meaning": "Shinikizo kiasi gani ulikuwa unabeba.",
+        "source": "Alama yako ya msongo, imegeuzwa ili alama ya juu zaidi iwe na maana ya msongo kidogo zaidi."
+      },
+      "energy": {
+        "label": "Nguvu",
+        "meaning": "Kiasi gani ulikuwa na akiba.",
+        "source": "Jibu la nguvu la 1-5 kwenye kujisajili kwako, likipimwa hadi 0-10."
+      },
+      "sleep": {
+        "label": "Usingizi",
+        "meaning": "Jinsi ulivyokuwa unalala vizuri.",
+        "source": "Jibu la usingizi la 1-5 kwenye kujisajili kwako, likipimwa hadi 0-10."
+      },
+      "manageability": {
+        "label": "Udhibitikaji",
+        "meaning": "Je, unachobeba kinahisi kuwa ni cha kuweza kudhibitiwa.",
+        "source": "Jibu lako kwa \"inahisi kudhibitika kiasi gani?\" kwenye kujisajili."
+      },
+      "emotional": {
+        "label": "Ustawi wa kihisia",
+        "meaning": "Mlingano wa hisia ulizozitaja.",
+        "source": "Mchanganyiko wa hisia za kutuliza na ngumu ulizochagua kwenye kujisajili kwako."
+      },
+      "connection": {
+        "label": "Muunganiko",
+        "meaning": "Jinsi ulivyojihisi umeunganika au mpweke.",
+        "source": "Hisia ulizozitaja zinazohusiana na kuwa umesaidiwa, au kuwa mpweke au umefungwa."
+      }
+    },
+    "direction": {
+      "improving": "Inaboreka",
+      "stable": "Thabiti",
+      "mixed": "Mchanganyiko",
+      "needsAttention": "Inahitaji umakini",
+      "stillLearning": "Bado inajifunza"
+    },
+    "changeSentence": {
+      "notEnough": "Hakuna kujisajili cha kutosha bado kulinganisha.",
+      "firstPeriod": "Kipindi cha kwanza kilirekodiwa kwa {{area}}. Hakuna cha kulinganisha nacho bado.",
+      "aboutTheSame": "Karibu sawa na {{previousLabel}}.",
+      "better": "{{amount}} bora zaidi kuliko {{previousLabel}}.",
+      "harder": "{{amount}} ngumu zaidi kuliko {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Wasiwasi",
+        "stress": "Msongo",
+        "mood": "Hisia",
+        "calm": "Utulivu",
+        "confidence": "Kujiamini",
+        "selfEsteem": "Kujithamini",
+        "motivation": "Hamasa",
+        "energy": "Nguvu",
+        "sleep": "Usingizi",
+        "social": "Kijamii",
+        "burnout": "Uchovu wa Kupindukia",
+        "overthinking": "Kufikiria Kupindukia",
+        "relationships": "Mahusiano",
+        "workStudy": "Kazi / masomo",
+        "recovery": "Kupona",
+        "copingTools": "Zana za kukabiliana",
+        "reflection": "Tafakari"
+      },
+      "wheelLabels": {
+        "consistency": "Uthabiti"
+      },
+      "guidedTrackFallback": "Njia iliyoelekezwa",
+      "trends": {
+        "mood": {
+          "label": "Hisia",
+          "better": "Hisia inaboreka",
+          "worse": "Hisia inashuka",
+          "flat": "Hisia inabaki thabiti",
+          "detail": "Jinsi unavyopima siku zako, kulinganisha na wiki mbili zako za kwanza"
+        },
+        "stress": {
+          "label": "Msongo",
+          "better": "Msongo unapungua",
+          "worse": "Msongo unapanda",
+          "flat": "Msongo unabaki thabiti",
+          "detail": "Shinikizo kiasi gani unaripoti, kulinganisha na wiki mbili zako za kwanza"
+        },
+        "reflection": {
+          "label": "Tafakari",
+          "better": "Tafakari inakuwa thabiti zaidi",
+          "worse": "Kutafakari mara chache zaidi",
+          "flat": "Tafakari inabaki thabiti",
+          "detail": "Mara ngapi unaandika mambo chini, siku 14 zilizopita kulinganisha na wiki mbili zako za kwanza"
+        },
+        "coping": {
+          "label": "Zana za kukabiliana",
+          "better": "Ujuzi wa kukabiliana unaongezeka",
+          "worse": "Kutumia zana mara chache zaidi",
+          "flat": "Matumizi ya zana yanabaki thabiti",
+          "detail": "Mara ngapi unafikia zana mambo yanapokuwa magumu"
+        },
+        "dim": {
+          "improving": "{{label}} inaboreka",
+          "needsAttention": "{{label}} inahitaji umakini",
+          "steady": "{{label}} inabaki thabiti",
+          "detail": "Kulingana na ulichoshiriki"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Umejiunga na Theralink",
+          "body": "Hatua ya kwanza. Umeamua kuzingatia jinsi unavyojihisi."
+        },
+        "firstCheckin": {
+          "title": "Kujisajili chako cha kwanza",
+          "body": "Umesema jinsi ulivyojihisi kwa mara ya kwanza. Hisia {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Umeweka mawazo yako kwa maneno",
+          "body": "Tafakari yako ya kwanza. Umetaja kitu badala ya kukibeba peke yako."
+        },
+        "firstTool": {
+          "title": "Ulifikia msaada",
+          "body": "Wakati mgumu, na ulichagua kitu kinachosaidia."
+        },
+        "streak7": {
+          "title": "Siku saba mfululizo",
+          "body": "Kujitokeza kumekuwa tabia, si juhudi."
+        },
+        "therapist": {
+          "title": "Umeunganika na mtaalamu",
+          "body": "Tafakari zako sasa zinasafiri nawe kwenye vipindi vyako."
+        },
+        "moodUp": {
+          "title": "Hisia yako inapanda",
+          "body": "Siku yako ya kawaida ilibadilika kutoka {{base}} hadi {{now}} kati ya 10."
+        },
+        "stressDown": {
+          "title": "Msongo unapunguzwa",
+          "body": "Kutoka {{base}} hadi {{now}} kati ya 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Umepata maneno",
+          "body": "Uliweka mawazo yako kwa maandishi kwa mara ya kwanza."
+        },
+        "firstWeek": {
+          "title": "Wiki kamili ya kujitokeza",
+          "body": "Siku saba mfululizo za kujizingatia."
+        },
+        "fiftyCheckins": {
+          "title": "Nyakati hamsini za ukweli",
+          "body": "Mara hamsini ulisema ukweli kuhusu jinsi ulivyojihisi."
+        },
+        "hundredReflections": {
+          "title": "Tafakari mia moja",
+          "body": "Mara mia moja ulichagua kufikiria kwa makini."
+        },
+        "therapist": {
+          "title": "Umemruhusu mtu kuingia",
+          "body": "Umeunganisha safari yako na mtaalamu."
+        },
+        "toolUser": {
+          "title": "Nyakati kumi za kujitunza",
+          "body": "Mara kumi ulichagua kujitunza."
+        },
+        "calmest": {
+          "title": "Nyepesi zaidi kuliko kabla",
+          "body": "Msongo wako ni chini sasa kuliko ulipoanza."
+        },
+        "happiest": {
+          "title": "Mkali zaidi kuliko kabla",
+          "body": "Hisia yako ni juu zaidi sasa kuliko ulipoanza."
+        }
+      },
+      "comparisons": {
+        "noData": "hakuna data",
+        "notEnough": "Hakuna kujisajili cha kutosha bado kulinganisha {{measure}}.",
+        "same": "{{measure}} ni karibu sawa na {{thenLabel}}.",
+        "changed": "{{measure}} ilibadilika kutoka {{then}} {{thenLabel}} hadi {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "Huo ndio mwelekeo unaoutaka.",
+        "worthNoticing": "{{direction}} kuliko kabla, jambo linalostahili kutambuliwa.",
+        "lower": "Chini",
+        "higher": "Juu",
+        "measures": {
+          "mood": "Hisia",
+          "stress": "Msongo",
+          "checkins": "Kujisajili",
+          "reflections": "Tafakari zilizoandikwa"
+        },
+        "scales": {
+          "outOf10Higher": "kati ya 10, juu zaidi ni bora",
+          "outOf10Lower": "kati ya 10, chini zaidi ni bora",
+          "daysShowedUp": "siku ulizojitokeza",
+          "entriesInPeriod": "maandishi kwenye kipindi"
+        },
+        "labels": {
+          "whenJoined": "ulipojiunga",
+          "now": "sasa",
+          "earlierThisMonth": "mapema mwezi huu",
+          "last7Days": "siku 7 zilizopita",
+          "first2Weeks": "wiki mbili zako za kwanza",
+          "last14Days": "siku 14 zilizopita"
+        }
+      },
+      "becoming": {
+        "selfAware": "Unakuwa makini zaidi na nafsi yako.",
+        "pauseAndReach": "Unasimama na kufikia kitu kinachosaidia kabla mambo yazidi.",
+        "askForHelp": "Unauliza msaada mapema zaidi.",
+        "recoveringFaster": "Unapona kutoka siku ngumu kwa kasi zaidi.",
+        "buildingHabits": "Unajenga tabia zinazosaidia ustawi wako.",
+        "puttingIntoWords": "Unaweka hisia kwa maneno badala ya kuzibeba kimya.",
+        "lessPressure": "Unabeba shinikizo kidogo kuliko hapo awali."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Mwelekeo umetambuliwa",
+          "body": "Hisia yako huwa inapanda baada ya kuandika tafakari. Siku hizo unapima hisia yako karibu na {{a}}, kulinganisha na {{b}} vinginevyo.",
+          "basis": "Kulingana na tafakari zako na kujisajili kinachozunguka."
+        },
+        "toolStress": {
+          "title": "Kinachokusaidia kwa kawaida",
+          "body": "Siku inayofuata kutumia zana ya kutuliza au kutuliza chini, msongo wako huwa chini zaidi. Ni hatua ya kuaminika kwako.",
+          "basis": "Kulingana na matumizi yako ya zana na kujisajili cha siku inayofuata."
+        },
+        "strengthTools": {
+          "title": "Nguvu yako kubwa zaidi",
+          "body": "Unaendelea kutumia zana za kukabiliana hata wakati wa wiki za msongo. Watu wengi wanasimamisha hasa wanapozihitaji zaidi.",
+          "basis": "Kulingana na matumizi yako ya zana kwenye siku zako za msongo wa juu zaidi."
+        },
+        "consistency": {
+          "title": "Unajitokeza",
+          "body": "Umejisajili siku {{count}} tofauti mwezi uliopita. Uthabiti huo ndio unaofanya mielekeo kuonekana kwanza.",
+          "basis": "Kulingana na kujisajili chako siku 30 zilizopita."
+        },
+        "therapist": {
+          "title": "Hauko peke yako kwenye hili",
+          "body": "Mtaalamu wako anaona unachochagua kushiriki, ili vipindi vianze mahali ulipo kwa kweli.",
+          "basis": "Kulingana na muunganiko wako na mtaalamu."
+        },
+        "early": {
+          "title": "Hadithi yako bado inaundwa",
+          "body": "Hakuna historia ya kutosha bado kuona mwelekeo. Kujisajili chache zaidi na sehemu hii inaanza kujaa peke yake.",
+          "basis": "Kulingana na data uliyoshiriki hadi sasa."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Umejisajili siku {{count}} mwezi huu.",
+        "showedUp_other": "Umejisajili siku {{count}} mwezi huu.",
+        "reflected_one": "Umeandika tafakari {{count}} wiki mbili zilizopita.",
+        "reflected_other": "Umeandika tafakari {{count}} wiki mbili zilizopita.",
+        "tools_one": "Umefikia zana mara {{count}} hivi karibuni badala ya kujisukuma peke yako.",
+        "tools_other": "Umefikia zana mara {{count}} hivi karibuni badala ya kujisukuma peke yako.",
+        "modules_one": "Umekamilisha somo {{count}} la njia iliyoelekezwa.",
+        "modules_other": "Umekamilisha masomo {{count}} ya njia iliyoelekezwa.",
+        "settled": "Umejirejesha kutulia kutoka wakati mgumu.",
+        "run": "Mfululizo wako mrefu zaidi wa kujitokeza ni siku {{count}} mfululizo."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Ustawi",
+      "metaDescriptionFallback": "Jinsi sehemu hii ya ustawi wako inavyobadilika.",
+      "rightNow": "Sasa hivi",
+      "trend": "Mwelekeo",
+      "higherIsBetter": "Juu zaidi ni bora kila wakati",
+      "avg": "wastani",
+      "needTwoOrMore": "Kujisajili mbili au zaidi kwenye kipindi hiki kutachora mstari hapa.",
+      "noCheckInRecorded": "Hakuna kujisajili kulikorekodiwa",
+      "daysRecorded_one": "siku {{count}} imerekodiwa kati ya {{total}}. Mapengo yana maana ya \"Hakuna kujisajili kulikorekodiwa\", si sifuri.",
+      "daysRecorded_other": "siku {{count}} zimerekodiwa kati ya {{total}}. Mapengo yana maana ya \"Hakuna kujisajili kulikorekodiwa\", si sifuri.",
+      "whatChanged": "Nini kilichobadilika",
+      "nowLine": "Sasa: wastani wa {{value}} katika {{label}} iliyopita.",
+      "beforeLine": "Kabla: {{value}} katika {{label}}.",
+      "notEnoughData": "data haitoshi",
+      "noRecord": "hakuna rekodi",
+      "yourDays": "Siku zako",
+      "betterDays": "Siku bora zaidi",
+      "inBetween": "Katikati",
+      "difficultDays": "Siku ngumu",
+      "howWeCalculated": "Jinsi tulivyokokotoa hili",
+      "scaleExplainer": "Kila kitu kimewekwa kwenye kiwango cha 0-10 ambapo juu zaidi ni bora, hivyo msongo umegeuzwa na majibu ya 1-5 yameongezwa mara mbili. Kujisajili kadhaa siku moja zinapatanishwa kwenye nukta moja.",
+      "directionExplainer": "Mwelekeo unalinganisha {{label}} iliyopita na {{previousLabel}}. Mabadiliko ya nusu pointi au zaidi yanahesabika kama mwendo; kinachopungua kinatazamwa kama thabiti. Siku chini ya tatu zilizorekodiwa zinaonyesha \"Bado inajifunza\" badala ya kukisia.",
+      "dayScoreExplainer": "Siku bora zinapata alama 7 au zaidi, siku ngumu zinapata chini ya 4."
+    }
+  },
+  "appTour": {
+    "chrome": {
+      "stepOf": "Hatua {{current}} ya {{total}}",
+      "closeTour": "Funga ziara",
+      "previousStep": "Hatua iliyopita",
+      "continueTour": "Endelea na ziara",
+      "skipTour": "Ruka ziara",
+      "newStep": "Mpya"
+    },
+    "client": {
+      "next": "Inayofuata",
+      "welcome": {
+        "title": "Karibu Theralink",
+        "body": "Ziara ya haraka ili ujue mahali kila kitu kipo. Unaweza kuondoka wakati wowote.",
+        "cta": "Nionyeshe"
+      },
+      "quickCheckIn": {
+        "title": "Anza na kujisajili",
+        "body": "Mwambie Thera unaendeleaje kwa maneno yako mwenyewe. Inasikiliza, kisha inapendekeza kitu kimoja kidogo kinachofaa ulichosema.",
+        "actionLabel": "Fungua kujisajili"
+      },
+      "todaysFocus": {
+        "title": "Lengo la leo",
+        "body": "Unabeba nini sasa hivi, na hatua za leo. Inasasisha unapojisajili.",
+        "actionLabel": "Nionyeshe lengo langu"
+      },
+      "toolkit": {
+        "title": "Kifurushi chako cha zana",
+        "body": "Tofauti na Moments: chagua zoezi kwa ujuzi au mbinu. Kutuliza, kupinga mawazo, kupumua, na zaidi. Eleza unachohitaji na itatafuta sahihi.",
+        "actionLabel": "Fungua kifurushi cha zana"
+      },
+      "progress": {
+        "title": "Maendeleo yako",
+        "body": "Jinsi ulivyokuwa, kinachorudi mara kwa mara, na kinachosaidia kulingana na ulichosema. Imejengwa tu kutoka ulichohifadhi.",
+        "actionLabel": "Tazama maendeleo yangu"
+      },
+      "youreReady": {
+        "title": "Hiyo ndiyo yote",
+        "body": "Kadri unavyojisajili zaidi, Theralink inaelewa zaidi kinachokusaidia.",
+        "cta": "Fanya kujisajili changu cha kwanza"
+      },
+      "getHelp": {
+        "title": "Unahitaji msaada sasa hivi?",
+        "body": "Kitufe hiki kiko karibu kwa mgusso mmoja kila wakati, popote ulipo kwenye Theralink, na kinafungua chaguo za msaada halisi mara moja.",
+        "actionLabel": "Nionyeshe"
+      },
+      "rightNow": {
+        "title": "Moments",
+        "body": "Moments ni taratibu fupi zilizoelekezwa kwa hisia au hali maalum, hapa kwenye dashibodi yako. Kupumua, kutuliza, na zaidi.",
+        "actionLabel": "Nionyeshe"
+      },
+      "savedWork": {
+        "title": "Kazi yako iliyohifadhiwa",
+        "body": "Chochote ulichoanza kwenye kifurushi cha zana au ulichohifadhi kutoka kujisajili kinaishi hapa, ili uweze kuendelea nacho.",
+        "actionLabel": "Fungua kazi iliyohifadhiwa"
+      },
+      "journal": {
+        "title": "Jarida",
+        "body": "Nafasi ya faragha ya kuandika kwa uhuru, wakati wowote unapohitaji kuachilia kitu kutoka kichwani mwako.",
+        "actionLabel": "Andika maandishi"
+      },
+      "history": {
+        "title": "Historia",
+        "body": "Kujisajili kila kimoja na maandishi yaliyohifadhiwa, kwa mpangilio, ili uweze kutazama nyuma jinsi mambo yamekuwa.",
+        "actionLabel": "Fungua historia"
+      },
+      "thera": {
+        "title": "Ongea na Thera",
+        "body": "Mwenzi wa AI unaoweza kuzungumza naye wakati wowote, umejengwa kuelewa hali yako na kujibu kwa huruma.",
+        "actionLabel": "Fungua Thera"
+      },
+      "myTherapist": {
+        "title": "Mtaalamu wako",
+        "body": "Unganika na mtaalamu halisi, mtumie ujumbe kati ya vipindi, na shiriki unachochagua kutoka kujisajili kwako.",
+        "actionLabel": "Nionyeshe"
+      },
+      "profile": {
+        "title": "Wasifu na mipangilio",
+        "body": "Akaunti yako, mapendeleo ya arifa, na kila kitu kuhusu jinsi Theralink inavyofanya kazi kwako.",
+        "actionLabel": "Fungua wasifu"
+      },
+      "exploreMore": {
+        "title": "Njia zaidi za kuhisi kusaidiwa",
+        "body": "Vikundi vya msaada wa kundi, maktaba ya kozi zilizoelekezwa, zana za kutuliza au kurejesha, na njia ya kupata mtaalamu halisi ikiwa hauna bado. Yote hapa wakati wowote unapoyataka."
+      },
+      "reminders": {
+        "title": "Vikumbusho vimezimwa",
+        "body": "Vikumbusho vya kujisajili vinaanza vimezimwa. Ikiwa ungependa ukumbusho laini wa kila siku, fungua mipangilio yako ya arifa na washa vikumbusho kwa muda unaokufaa.",
+        "actionLabel": "Fungua mipangilio ya arifa"
+      }
+    },
+    "therapist": {
+      "next": "Inayofuata",
+      "welcome": {
+        "title": "Karibu Theralink",
+        "body": "Ziara ya haraka kuzunguka dashibodi yako. Unaweza kuondoka wakati wowote.",
+        "cta": "Nionyeshe"
+      },
+      "clients": {
+        "title": "Wateja",
+        "body": "Mteja kila mmoja aliyeunganika kwenye orodha moja, kwa mpangilio wa nani anayekuhitaji zaidi. Fungua mmoja kwa ratiba yao, kujisajili, maelezo na kazi.",
+        "actionLabel": "Fungua wateja wangu"
+      },
+      "requests": {
+        "title": "Maombi",
+        "body": "Maombi ya muunganiko na vipindi yanatua hapa. Kubali au kataa, na mteja anaarifiwa kwa njia yoyote.",
+        "actionLabel": "Fungua maombi"
+      },
+      "sessions": {
+        "title": "Vipindi",
+        "body": "Leo, vijavyo na vilivyopita mahali pamoja, na video salama kutoka ndani ya Theralink.",
+        "actionLabel": "Fungua vipindi vyangu"
+      },
+      "publicProfile": {
+        "title": "Wasifu wako wa umma",
+        "body": "Jinsi unavyofanya kazi, utaalamu wako, ada na upatikanaji. Hii ndiyo wateja wanayoona wanapotafuta mtaalamu wa tiba.",
+        "actionLabel": "Hariri wasifu wangu"
+      },
+      "youreSetUp": {
+        "title": "Umejipanga",
+        "body": "Kamilisha wasifu wako na uweke upatikanaji wako ili wateja wakupate na kukuratibu.",
+        "cta": "Kamilisha wasifu wangu"
+      },
+      "messages": {
+        "title": "Ujumbe",
+        "body": "Sanduku moja la mazungumzo ya mteja kila mmoja, ili hakuna kinachokosekana kwenye orodha yako ya wateja.",
+        "actionLabel": "Fungua ujumbe"
+      },
+      "dashboard": {
+        "title": "Dashibodi yako",
+        "body": "Mtazamo wa haraka wa siku yako. Nani anayekuhitaji, kinachokuja, na kilichobadilika tangu ulipotazama mwisho.",
+        "actionLabel": "Nionyeshe"
+      },
+      "tasks": {
+        "title": "Kazi",
+        "body": "Ufuatiliaji na mambo ya kufanya kwenye orodha yako ya wateja, ili hakuna kinachopita kati ya vipindi.",
+        "actionLabel": "Fungua kazi"
+      },
+      "workspace": {
+        "title": "Nafasi ya kazi",
+        "body": "Andika rasimu ya maelezo ya kipindi, jiandae kwa vipindi vijavyo, na shikilia maandiko yako ya kazi.",
+        "actionLabel": "Fungua nafasi ya kazi"
+      },
+      "insights": {
+        "title": "Ufahamu",
+        "body": "Mielekeo kwenye orodha yako ya wateja. Nani anayepanda, nani anayehitaji umakini, imejengwa kutoka ulichoshiriki na wateja.",
+        "actionLabel": "Fungua ufahamu"
+      },
+      "notifications": {
+        "title": "Arifa",
+        "body": "Chagua unachosikia kuhusu na jinsi. Maombi mapya, ujumbe, na shughuli za mteja.",
+        "actionLabel": "Fungua arifa"
+      },
+      "analytics": {
+        "title": "Uchambuzi",
+        "body": "Jinsi mazoezi yako yanavyokwenda kwa muda. Vipindi, ukuaji wa wateja, na ushirikiano.",
+        "actionLabel": "Fungua uchambuzi"
+      },
+      "billing": {
+        "title": "Malipo",
+        "body": "Mpango wako, maelezo ya malipo, na ankara, yote mahali pamoja.",
+        "actionLabel": "Fungua malipo"
+      },
+      "settings": {
+        "title": "Mipangilio",
+        "body": "Upatikanaji, maelezo ya akaunti, na jinsi dashibodi yako inavyofanya kazi.",
+        "actionLabel": "Fungua mipangilio"
+      }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Kujihisi thabiti zaidi siku kwa siku",
+      "fewerDifficultDays": "Kuwa na siku chache ngumu",
+      "handleBetter": "Kushughulikia vizuri zaidi inapotokea",
+      "understandTrigger": "Kuelewa kinachoianzisha"
+    },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Kuwa na siku zaidi zinazohisi sawa au bora",
+        "noticeMoodsEarly": "Kutambua hisia za chini mapema na kuzijibu",
+        "enjoyableThing": "Kufanya kitu kimoja ninachofurahia siku nyingi",
+        "lessFlatEvenings": "Kuhisi tambarare kidogo zaidi jioni"
+      },
+      "stress": {
+        "catchOverwhelm": "Kugundua kuzidiwa kabla kuanza kuzunguka",
+        "switchOffAfterWork": "Kuzima baada ya kazi au masomo",
+        "lessTenseBody": "Kuhisi mkazo kidogo zaidi mwilini mwangu",
+        "handleBusyDays": "Kushughulikia siku za shughuli nyingi bila kufungwa"
+      },
+      "energy": {
+        "throughAfternoon": "Kupita mchana bila kuishiwa nguvu",
+        "wakeWithMore": "Kuamka na kidogo zaidi kwenye akiba",
+        "paceMyDay": "Kupanga mwendo wa siku yangu ili nisiwe ninakimbia bila nguvu",
+        "moveBodyABit": "Kusogeza mwili wangu kidogo siku nyingi"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Kulala bila mawazo yanayokimbia",
+        "wakeMoreRested": "Kuamka nikihisi nimepumzika zaidi",
+        "steadierBedtime": "Kudumisha wakati thabiti zaidi wa kulala",
+        "backToSleep": "Kurudi kulala ninapoamka usiku"
+      },
+      "emotional": {
+        "calmDownFaster": "Kutulia kwa kasi zaidi hisia zinapokuwa kali",
+        "nameMyFeelings": "Kutaja ninachohisi badala ya kuchukuliwa nacho",
+        "reactLessChoice": "Kujibu kidogo zaidi na kuchagua mwitikio wangu zaidi",
+        "feelSteadierDayToDay": "Kujihisi thabiti zaidi siku kwa siku"
+      }
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "siku 14",
+        "blurb": "Jaribio fupi"
+      },
+      "days30": {
+        "label": "siku 30",
+        "blurb": "Muda wa kutosha kuona mabadiliko ya kweli"
+      },
+      "days90": {
+        "label": "siku 90",
+        "blurb": "Kwa kitu kinachosogea pole pole"
+      }
+    },
+    "suggestStatementTemplate": "Nataka {{outcome}} kuhusu {{area}} yangu.",
+    "suggestStatementCustomTemplate": "{{outcome}}, kwenye wiki zinazokuja.",
+    "new": {
+      "title": "Chagua lengo lako",
+      "description": "Chagua eneo moja la ustawi kufanyia kazi, na muda na mahali pa kuanzia.",
+      "saved": "Lengo lako limewekwa",
+      "saveFailed": "Hatukuweza kuhifadhi hilo. Tafadhali jaribu tena.",
+      "intro": "Eneo moja kwa wakati mmoja. Tunarekodi ulipoanzia leo ili, mwishoni, uweze kuona kilichobadilika kwa kweli.",
+      "step1": "1. Unataka kufanyia kazi nini?",
+      "suggestedFromCheckIns": "Imependekezwa kutoka kujisajili kwako cha hivi karibuni.",
+      "suggested": "inapendekezwa",
+      "step2": "2. Bora ingekuwa inaonekanaje?",
+      "step3": "3. Lengo lako, kwa maneno yako",
+      "leaveBlank": "Andika hili wewe mwenyewe. Lihariri vyovyote unavyotaka, au liache tupu kutumia pendekezo hapa chini.",
+      "step3b": "Tuambie kuhusu siku zako za kawaida",
+      "contextWhy": "Hii ndiyo tutakayojenga hatua zako za kila siku kuzunguka. Maelezo halisi zaidi, ndivyo yatakavyokuwa ya msaada zaidi.",
+      "contextPlaceholder": "Siku ya kawaida inaonekanaje kwako? Taratibu zako, nini kigumu kuhusu hiyo, chochote unachokijaribu tayari...",
+      "step4": "4. Kwa muda gani?",
+      "startingPoint": "Mahali pako pa kuanzia",
+      "baselineKnown": "Kwenye siku 30 zako zilizopita, {{area}} ina wastani wa {{value}} kati ya 10. Kwenye kiwango hiki, juu zaidi ni bora kila wakati, eneo lolote. Hii ndiyo tutakayolinganisha nayo.",
+      "baselineUnknown": "Hatuna kujisajili cha kutosha kuweka mahali pa kuanzia kwa {{area}} bado. Tutarekodi mojawapo mara utakapojisajili.",
+      "settingFocus": "Inaweka lengo lako…",
+      "startFocus": "Anza lengo hili",
+      "customDuration": "Maalum",
+      "customDurationBlurb": "Chagua idadi yako ya siku",
+      "customDurationHelp": "Kati ya siku 7 na 365",
+      "writeYourOwnOutcome": "Andika yako mwenyewe",
+      "customOutcomePlaceholder": "Bora ingeonekanaje kwa kweli kwako?"
+    },
+    "active": {
+      "title": "Lengo lako",
+      "description": "Fuatilia eneo moja la ustawi ulilochagua kufanyia kazi.",
+      "extended": "Lengo limeongezwa",
+      "closed": "Lengo limefungwa. Unaweza kuchagua jipya wakati wowote unapotaka.",
+      "nothingInFocus": "Hakuna lengo sasa hivi",
+      "nothingInFocusBody": "Chagua eneo moja la ustawi wako kufanyia kazi. Tutarekodi ulipoanzia, kisha tukuonyeshe kinachobadilika.",
+      "chooseYourFocus": "Chagua lengo lako",
+      "dayOf": "Siku {{day}} ya {{total}}",
+      "timeframeUp": "Muda wako umefikia mwisho. Wakati wa kutazama nyuma.",
+      "daysToGo_one": "Siku {{count}} imebaki.",
+      "daysToGo_other": "Siku {{count}} zimebaki.",
+      "againstStartingPoint": "Kulinganisha na mahali pako pa kuanzia",
+      "scaleExplainer": "Eneo kila moja linapimwa 0-10 ambapo juu zaidi ni bora kila wakati. Hata msongo, ambapo kujihisi mtulivu zaidi kunapandisha nambari.",
+      "notEnoughToCompare": "Hakuna kujisajili cha kutosha bado kulinganisha. Endelea kujisajili na hii inajaa yenyewe.",
+      "nowVsStarted": "{{area}}: {{now}} sasa, {{started}} ulipoanza",
+      "aboutTheSame": "Karibu sawa hadi sasa. Hiyo ni kawaida mapema.",
+      "better": "{{amount}} bora zaidi kuliko ulipoanza.",
+      "harder": "{{amount}} ngumu zaidi kuliko ulipoanza.",
+      "sinceStartedCount_one": "Kulingana na kujisajili {{count}} tangu ulipoanza.",
+      "sinceStartedCount_other": "Kulingana na kujisajili {{count}} tangu ulipoanza.",
+      "seeTheDetail": "Tazama maelezo",
+      "whatWeAreLearning": "Tunachojifunza",
+      "allYourInsights": "Tazama zaidi kwenye Maendeleo yako",
+      "todaysSupport": "Msaada wa leo",
+      "todaysSupportBody": "Lengo lako la kila siku tayari linachagua hatua kulingana na jinsi ulivyokuwa. Chochote unachokamilisha hapa kinahesabika kwenye lengo hili.",
+      "goToTodaysFocus": "Enda kwenye lengo la leo",
+      "yourReview": "Mapitio yako",
+      "endThisEarly": "Funga hii mapema",
+      "howDidItGo": "Ilikwendaje? Chochote unachoandika hapa kinabaki cha faragha kwako.",
+      "reviewPlaceholder": "Nini kilichobadilika? Nini kilichosaidia?",
+      "keepGoing": "Endelea",
+      "newFocus": "Lengo jipya",
+      "takeABreak": "Pumzika kidogo",
+      "earlierFocuses": "Malengo ya awali",
+      "earlierFocusesCount_one": "Malengo ya awali ({{count}})",
+      "earlierFocusesCount_other": "Malengo ya awali ({{count}})",
+      "earlierFocusMeta": "{{area}} · {{started}} hadi {{ended}}",
+      "deleteFocus": "Futa lengo hili",
+      "confirmDelete": "Futa lengo hili la awali? Hili haliwezi kutenduliwa.",
+      "deleteFailed": "Hatukuweza kufuta hilo. Tafadhali jaribu tena.",
+      "pastAim": "Lengo: {{outcome}}",
+      "pastLength": "Muda: siku {{count}}",
+      "pastStartingPoint": "Mahali pa kuanzia: {{value}}/10",
+      "pastStartingPointUnknown": "Mahali pa kuanzia: halikurekodiwa",
+      "pastReview": "Mapitio yako: {{note}}",
+      "yourSchedule": "Ratiba yako",
+      "checkpoints": {
+        "checkin": "Jisajili",
+        "midpoint": "Katikati",
+        "review": "Mapitio"
+      },
+      "checkpointBlurbs": {
+        "checkin": "Dakika ya haraka ya kutambua jinsi inavyoendelea hadi sasa.",
+        "midpoint": "Umefikia katikati. Nukta nzuri ya kutazama mwendo wako hadi sasa.",
+        "review": "Muda wako unafikia mwisho hapa. Wakati wa kutazama nyuma kwa ukweli."
+      },
+      "youAreHere": "Upo hapa",
+      "checkpointDay": "Siku {{count}}",
+      "resumed": "Karibu tena. Lengo lako linaendelea tena.",
+      "pausedToast": "Lengo lako limesimamishwa. Endelea wakati wowote utakapokuwa tayari.",
+      "todaysSteps": "Hatua za leo",
+      "stepsAlsoOnDashboard": "Tazama hatua zote za leo kwenye Lengo la Leo →",
+      "fallbackStepsNote": "Haya ni mapendekezo wakati mpango wako uliofuatiliwa unapakia. Hayataweka alama hapa.",
+      "yourRoadmap": "Ramani yako",
+      "start": "Anza",
+      "markDone": "Weka alama imekamilika",
+      "dayLabel": "Siku {{day}}",
+      "slots": {
+        "rightNow": "Sasa hivi",
+        "laterToday": "Baadaye leo",
+        "thisAfternoon": "Mchana huu",
+        "tonight": "Usiku huu",
+        "alsoToday": "Pia leo"
+      }
+    }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "Mtaalamu wako",
+    "suggestedForYou": "alipendekeza hili kwako",
+    "open": "Fungua",
+    "markDone": "Weka alama imekamilika"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "Una mwaliko wa mtaalamu",
+    "title_other": "Mialiko {{count}} ya wataalamu",
+    "subtitle": "Kagua, kisha kubali au kataa.",
+    "defaultTherapistName": "Mtaalamu",
+    "invitedYouToConnect": "Amekukaribisha kuunganika",
+    "expires": "Inafikia mwisho {{time}}",
+    "review": "Kagua"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "Haikuweza kuhifadhi kadirio lako",
+    "saveErrorDescription": "Tafadhali jaribu tena, au tuma barua pepe info@theralinkapp.me ikiwa linaendelea kutokea.",
+    "ratingUpdated": "Kadirio limesasishwa",
+    "thankYou": "Asante kwa kadirio lako",
+    "yourRating": "Kadirio lako",
+    "rateName": "Kadiria {{name}}",
+    "ratingAriaLabel": "Kadirio kati ya tano",
+    "star_one": "nyota {{count}}",
+    "star_other": "nyota {{count}}",
+    "commentPlaceholder": "Kuna chochote ungependa wengine wajue? (si lazima)",
+    "anonymousNote": "Jina lako kamwe halionyeshwi kando ya kadirio lako.",
+    "saving": "Inahifadhi…",
+    "updateRating": "Sasisha kadirio",
+    "submitRating": "Wasilisha kadirio"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "Maelezo kutoka {{name}}",
+    "defaultTherapistName": "mtaalamu wako",
+    "gotIt": "Nimeelewa"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "Msaada wa kila siku",
+    "focusTile": {
+      "myFocus": "Lengo langu: {{area}}",
+      "setFocus": "Weka lengo",
+      "dayProgress": "Siku {{day}} ya {{total}} · hatua za leo",
+      "pickArea": "Chagua eneo moja na upate mpango na ratiba."
+    },
+    "tiles": {
+      "check-in": {
+        "label": "Jisajili",
+        "description": "Rekodi jinsi unavyoendelea sasa hivi"
+      },
+      "check-in-history": {
+        "label": "Historia",
+        "description": "Tazama nyuma kujisajili za zamani"
+      },
+      "journal": {
+        "label": "Jarida",
+        "description": "Andika chochote kilicho akilini mwako"
+      },
+      "evening-ritual": {
+        "label": "Funga siku",
+        "description": "Taratibu ya jioni ya dakika 2"
+      },
+      "regulate": {
+        "label": "Dhibiti hisia",
+        "description": "Kupumua na kutuliza"
+      },
+      "cold-reset": {
+        "label": "Urejeshaji baridi",
+        "description": "Urejeshaji wa kifiziolojia wa sekunde 30"
+      },
+      "thera": {
+        "label": "Ongea na Thera",
+        "description": "Mwenzi wa AI wa saa 24/7"
+      },
+      "toolkit": {
+        "label": "Kifurushi cha zana",
+        "description": "Mazoezi na ujuzi wa kukabiliana wenye msingi wa ushahidi"
+      },
+      "find-therapist": {
+        "label": "Pata Mtaalamu wa Tiba",
+        "description": "Vinjari wataalamu waliohakikiwa"
+      },
+      "circles": {
+        "label": "Vikundi vya Msaada",
+        "description": "Unganika na wengine wanaopitia jambo linalofanana"
+      },
+      "library": {
+        "label": "Maktaba",
+        "description": "Masomo na programu ndefu zaidi, unapotaka."
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "Unachobeba",
+    "description": "Kila kitu ulichochagua au kuandika. Hatua za leo zimebuniwa kuzunguka orodha hii.",
+    "emptyState": "Hakuna hapa bado. Ongeza kilicho akilini mwako.",
+    "removeLabel": "Ondoa {{label}}",
+    "addPlaceholder": "Ongeza kitu kwa maneno yako mwenyewe",
+    "addAriaLabel": "Ongeza",
+    "browseAllFocusAreas": "Vinjari maeneo yote ya lengo",
+    "update": "Sasisha",
+    "saveErrorTitle": "Haikuweza kuhifadhiwa",
+    "saveErrorFallback": "Tafadhali jaribu tena."
+  },
+  "connectionsCard": {
+    "waitingOn_one": "Inasubiri mtaalamu",
+    "waitingOn_other": "Inasubiri wataalamu",
+    "requestsSent_one": "Umetuma ombi 1 ambalo halijajibiwa bado.",
+    "requestsSent_other": "Umetuma maombi {{count}} ambayo hayajajibiwa bado."
+  },
+  "day14RecheckModal": {
+    "eyebrow": "Wiki mbili baadaye",
+    "title": "Nini kimebadilika kwenye wiki mbili zilizopita?",
+    "description": "Maeneo yako ya lengo yanabuni msaada unaouona kote kwenye Theralink. Urekebishaji wa sekunde 30 unaudumisha wa manufaa.",
+    "notNow": "Si sasa",
+    "retune": "Rekebisha lengo langu"
+  },
+  "firstJourneyCard": {
+    "checklist": {
+      "focusToday": {
+        "label": "Weka lengo la leo",
+        "description": "Hatua za vitendo kutuliza kile ulichotuambia kiko akilini mwako. Anza juu na uendelee chini."
+      },
+      "tone": {
+        "label": "Weka jinsi Thera anavyozungumza nawe",
+        "description": "Chagua sauti inayohisi sahihi. Laini, ya moja kwa moja, au katikati."
+      },
+      "checkIn": {
+        "label": "Fanya kujisajili chako cha kwanza",
+        "description": "Dakika moja juu ya jinsi leo inakaa nawe. Hapa ndipo ufuatiliaji na maendeleo yako yanaanza."
+      },
+      "everyday": {
+        "label": "Pita kwenye Msaada wa Kila Siku",
+        "description": "Vipande vifupi, vilivyoelekezwa kwa nyakati kati ya kujisajili."
+      }
+    }
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "Chukua hili pole pole leo.",
+      "pregnancy_loss": "Chukua hili pole pole leo.",
+      "parent_ageing_or_dying": "Chukua hili pole pole leo.",
+      "burnt_out": "Hatuhitaji kufanya mengi leo.",
+      "everything_heavier": "Hata hivyo leo inavyotua, kuwa hapa tu kunahesabika.",
+      "anger_dont_know": "Hata hivyo leo inavyotua, hauhitaji kujisukuma.",
+      "mind_wont_switch_off": "Tunaweza kuacha mambo yapunguze mwendo hapa.",
+      "not_feeling_like_myself": "Chochote leo ilivyo, unaruhusiwa kuwa hapa.",
+      "sleep_stopped_working": "Enda polepole. mapumziko yanahesabika pia.",
+      "caring_for_someone": "Hata dakika tano za utulivu leo zinatosha.",
+      "new_baby": "Hata dakika tano za utulivu leo zinatosha.",
+      "breakup_or_divorce": "Chukua hili pole pole leo.",
+      "toxic_workplace": "Hata hivyo kazi inavyohisi leo, unaweza kuiweka chini hapa.",
+      "childhood_still_affects": "Unaruhusiwa kuchukua hili kwa upole.",
+      "specific_event_unhealed": "Unaruhusiwa kuchukua hili kwa upole."
+    },
+    "noCheckInsYet": "Tutakukutana popote leo ilipo.",
+    "fewDaysSince": "Zimepita siku chache. Hakuna shinikizo. Tu furaha upo hapa.",
+    "moodLow": "Leo inasikika nzito. Enda pole pole na nafsi yako.",
+    "moodMidLow": "Siku yenye kutetereka zaidi. Tutaweka mambo madogo.",
+    "moodMid": "Siku ya aina thabiti.",
+    "moodHigh": "Siku nyepesi zaidi. inastahili kutambuliwa.",
+    "goodMorning": "Habari za asubuhi",
+    "goodAfternoon": "Habari za mchana",
+    "goodEvening": "Habari za jioni",
+    "srDashboard": "Dashibodi yako ya ustawi. ",
+    "checkedInPrefix": "Umejisajili",
+    "timeUnit_one": "mara",
+    "timeUnit_other": "mara",
+    "thisWeek": "wiki hii",
+    "dayLabels": [
+      "J2",
+      "J3",
+      "J4",
+      "Al",
+      "Ij",
+      "J1",
+      "Jp"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "Ondoa ombi la ukumbusho",
+    "enabledToastTitle": "Vikumbusho vimewashwa",
+    "enabledToastDescription": "Ukumbusho mmoja laini kwa siku, kwa muda unaoweza kubadilisha kwenye mipangilio.",
+    "title": "Unataka ukumbusho wa kila siku?",
+    "description": "Umekuwa unajisajili mara kwa mara. Tunaweza kutuma ukumbusho mmoja laini kwa siku. Na hakuna kingine isipokuwa uombe.",
+    "turnOn": "Washa vikumbusho",
+    "notNow": "Si sasa"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "Kujisajili kwa haraka",
+    "faces": {
+      "rough": "Kigumu",
+      "low": "Chini",
+      "okay": "Sawa",
+      "good": "Nzuri",
+      "great": "Nzuri Sana"
+    },
+    "topics": {
+      "work": "Kazi",
+      "sleep": "Usingizi",
+      "people": "Watu",
+      "money": "Fedha",
+      "health": "Afya",
+      "nothingSpecific": "Hakuna maalum"
+    },
+    "moodPrompt": "Unaendeleaje sasa hivi?",
+    "mindPrompt": "Kuna nini akilini mwako?",
+    "chooseAtLeastOne": "Chagua angalau moja",
+    "removeTopic": "Ondoa {{tag}}",
+    "addYourOwn": "Ongeza yako mwenyewe",
+    "addYourOwnTopicAriaLabel": "Ongeza mada yako mwenyewe",
+    "sleepQuestion": "Ulilalaje?",
+    "sleepHint": "Juu zaidi = usingizi bora",
+    "sleepOptions": [
+      "Mbaya Sana",
+      "Mbaya",
+      "Sawa",
+      "Nzuri",
+      "Nzuri Sana"
+    ],
+    "energyQuestion": "Nguvu sasa hivi",
+    "energyHint": "Juu zaidi = nguvu zaidi",
+    "energyOptions": [
+      "Tupu",
+      "Chini",
+      "Thabiti",
+      "Juu",
+      "Imejaa"
+    ],
+    "saving": "Inahifadhi…",
+    "logIt": "Rekodi",
+    "exploreFurther": "Ungependa kuchunguza hili zaidi?",
+    "exploreFurtherBody": "Kujisajili kamili kunakusanya maelezo zaidi na kunapatia Maendeleo yako picha wazi zaidi kwa muda.",
+    "startFullCheckIn": "Anza kujisajili kamili",
+    "loggedToast": "Imerekodiwa. Asante kwa kujisajili.",
+    "sessionExpiredToast": "Kipindi chako kinahitaji kuburudishwa. Tafadhali ingia tena.",
+    "saveFailedToast": "Hiyo haikuhifadhiwa. Majibu yako bado yapo hapa. Tafadhali jaribu tena.",
+    "collapse": "Kunja"
+  },
+  "savedWorkCard": {
+    "title": "Kazi yako iliyohifadhiwa",
+    "itemsWaiting_one": "Kipengele {{count}} kinasubiri",
+    "itemsWaiting_other": "Vipengele {{count}} vinasubiri",
+    "mostRecent": "Cha hivi karibuni: {{label}}",
+    "done": "Imekamilika",
+    "removeAriaLabel": "Ondoa {{label}} kutoka kazi iliyohifadhiwa",
+    "removeTitle": "Ondoa kutoka kazi iliyohifadhiwa",
+    "seeAll": "Tazama zote"
+  },
+  "savedWorkPage": {
+    "backToDashboard": "Rudi dashibodi",
+    "heading": "Kazi yako iliyohifadhiwa",
+    "subtitle": "Mambo tu uliyoanza na hayajakamilika, ili uweze kuendelea pale ulipoacha. Kazi iliyokamilika inahamia kwenye Historia.",
+    "loading": "Inapakia kazi yako iliyohifadhiwa...",
+    "emptyState": "Hakuna kilichohifadhiwa bado. Unapoanzisha zana, njia, au maandishi ya jarida, kitaonekana hapa ili uweze kuendelea nacho.",
+    "done": "Imekamilika",
+    "removeAriaLabel": "Ondoa {{label}}",
+    "removeTitle": "Ondoa kutoka kazi iliyohifadhiwa",
+    "groups": {
+      "writing": "Kuandika",
+      "exercises": "Mazoezi",
+      "guidedTracks": "Njia zilizoelekezwa"
+    },
+    "meta": {
+      "title": "Kazi iliyohifadhiwa",
+      "description": "Kila kitu ulichoanza na kuhifadhi. Endelea pale ulipoacha."
+    }
+  },
+  "sectionHeader": {
+    "showLess": "Onyesha kidogo",
+    "all": "Zote"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "Kutoka Thera",
+    "dismissAriaLabel": "Si sasa"
+  },
+  "theraPulseCard": {
+    "label": "Mapigo ya Thera",
+    "dismissAriaLabel": "Ondoa mapigo",
+    "scaleLow": "Chini",
+    "scaleHigh": "Juu",
+    "somethingElse": "Kitu kingine",
+    "customPlaceholder": "Sema kwa maneno yako mwenyewe…",
+    "send": "Tuma",
+    "thinking": "Inafikiria nawe…",
+    "notNow": "Si sasa",
+    "talkToThera": "Ongea na Thera",
+    "talkToTheraCopy": "Ungependa kulifikiria hili pamoja?",
+    "thanksToastTitle": "Asante, imerekodiwa.",
+    "thanksToastDescription": "Hii inaingia kwenye picha ya leo.",
+    "templates": {
+      "mood_now": {
+        "text": "Hisia yako ikoje sasa hivi?",
+        "low": "Chini",
+        "high": "Angavu"
+      },
+      "stress_now": {
+        "text": "Msongo unahisi mkali kiasi gani sasa hivi?",
+        "low": "Mtulivu",
+        "high": "Wa kuzidiwa"
+      },
+      "energy_now": {
+        "text": "Nguvu yako ikoje wakati huu?",
+        "low": "Imeishiwa",
+        "high": "Imechanganuliwa"
+      },
+      "sleep_last": {
+        "text": "Usiku uliopita ulihisi unarejesha nguvu kiasi gani?",
+        "low": "Mgumu",
+        "high": "Mzito wa Kina"
+      },
+      "connection_today": {
+        "text": "Unahisi umeunganika kiasi gani na watu leo?",
+        "low": "Umetengwa",
+        "high": "Umeunganika"
+      },
+      "focus_now": {
+        "text": "Unahisi umezingatia kiasi gani sasa hivi?",
+        "low": "Umetawanyika",
+        "high": "Mkali"
+      },
+      "breath_now": {
+        "text": "Pumzi yako inahisi vipi sasa hivi?",
+        "low": "Iliyobana",
+        "high": "Wazi"
+      },
+      "self_kindness": {
+        "text": "Unajihurumia kiasi gani wakati huu?",
+        "low": "Mkali",
+        "high": "Laini"
+      }
+    }
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Uchunguzi wa Theralink",
+    "noticedSomething": "Nimegundua kitu",
+    "meanings": {
+      "sittingWith": "Mabadiliko ya aina hiyo wakati mwingine yanastahili kukaa nayo.",
+      "compoundQuietly": "Tabia kama hii zinapenda kuongezeka kimya kimya.",
+      "worthNoticing": "Hilo linastahili kutambuliwa."
+    },
+    "fallbackCta": {
+      "exploreWithThera": "Chunguza hili na Thera",
+      "openMoment": "Fungua dakika hii",
+      "reflectOnThis": "Tafakari hili",
+      "writeAboutThis": "Andika kuhusu hili"
+    },
+    "notNow": "Si sasa"
+  },
+  "checkinCard": {
+    "eveningRitual": "TARATIBU YA JIONI",
+    "journal": "JARIDA",
+    "checkIn": "KUJISAJILI",
+    "howAreYouDoing": "Unaendeleaje?",
+    "inOneSentence": "Kwa sentensi moja",
+    "nothingWrittenDown": "Hakuna kilichoandikwa kwenye hii.",
+    "moreAnswers_one": "Jibu {{count}} zaidi",
+    "moreAnswers_other": "Majibu {{count}} zaidi",
+    "stepsGiven": "HATUA ZILIZOTOLEWA",
+    "moment": "Dakika",
+    "momentTrigger": "Kinachoweza kuwa kilichochanganya hili",
+    "momentHelped": {
+      "better": "Nilijisikia vizuri zaidi baadaye",
+      "same": "Nilijisikia sawa kiasi",
+      "worse": "Nilijisikia vibaya zaidi"
+    }
+  },
+  "journalCard": {
+    "guidedJournal": "JARIDA LILILOELEKEZWA",
+    "reflect": "TAFAKARI",
+    "journal": "JARIDA",
+    "untitledEntry": "Maandishi bila kichwa",
+    "wordCount_one": "neno {{count}}",
+    "wordCount_other": "maneno {{count}}"
+  },
+  "entryDetailDialog": {
+    "logged": "Imerekodiwa",
+    "joyful": "Mwenye Furaha",
+    "calm": "Mtulivu",
+    "hopeful": "Natumaini",
+    "steady": "Thabiti",
+    "neutral": "Wastani",
+    "frustrated": "Nimekatishwa Tamaa",
+    "overwhelmed": "Nimezidiwa",
+    "low": "Chini",
+    "heavy": "Mzito",
+    "bodyZones": {
+      "head": "Kichwa",
+      "throatChest": "Koo / kifua",
+      "stomach": "Tumbo",
+      "shoulders": "Mabega / mgongo wa juu",
+      "hands": "Mikono",
+      "legs": "Miguu / nyayo"
+    },
+    "entryDeletedTitle": "Maandishi yamefutwa",
+    "entryDeletedDesc": "Maandishi haya yameondolewa.",
+    "couldNotDeleteTitle": "Haikuweza kufutwa",
+    "tryAgain": "Jaribu tena.",
+    "mood": "Hisia",
+    "stress": "Msongo",
+    "whatsGoingOn": "KINACHOENDELEA",
+    "body": "Mwili",
+    "voiceRecordingUsed": "Rekodi ya sauti imetumika",
+    "input": "Ingizo",
+    "time": "Muda",
+    "themes": "Mada",
+    "whatWasOnYourMind": "Kilicho akilini mwako",
+    "yourSentence": "Sentensi yako",
+    "yourNote": "MAELEZO YAKO",
+    "noNote": "Hakuna maelezo kwenye maandishi haya.",
+    "deleteEntry": "Futa maandishi",
+    "deleteThisEntry": "Futa maandishi haya?",
+    "deleteConfirmBody": "Hii itaondoa kabisa kujisajili na maandishi yoyote ya tafakari. Kitendo hiki hakiwezi kutenduliwa.",
+    "cancel": "Ghairi",
+    "deleting": "Inafuta…",
+    "delete": "Futa",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "Hakuna tafakari iliyoandikwa kwenye maandishi haya.",
+    "sharedWithTherapist": "Imeshirikiwa na mtaalamu. gusa kuweka ya faragha",
+    "privateShareToggle": "Ya faragha. gusa kushiriki na mtaalamu"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera anapendekeza",
+    "timePrompts": {
+      "morning1": "Unataka leo ihisi vipi?",
+      "morning2": "Kitu kimoja kingekufanyia leo kuwa rahisi zaidi ni kipi?",
+      "midday1": "Siku imetua vipi hadi sasa?",
+      "midday2": "Nini kilichokutoa nguvu zaidi leo?",
+      "evening1": "Unabeba nini bado kutoka leo?",
+      "evening2": "Nini kilichokwenda vizuri zaidi kuliko ulivyotarajia leo?",
+      "lateNight1": "Kinachofanya akili yako iwe na shughuli sasa hivi ni kipi?",
+      "lateNight2": "Kinaweza kusubiri hadi kesho ni kipi?"
+    },
+    "focusPrompts": {
+      "anxiety": "Wasiwasi gani ulio chini ya wasiwasi?",
+      "burnout": "Nguvu yako iliishia wapi kwa kweli leo?",
+      "sleep": "Andika kila kitu akili yako inakishikilia.",
+      "mood": "Kiliihisi nyepesi kidogo leo ni kipi?",
+      "relationships": "Nani aliyekuwa akilini mwako, na kwa nini?",
+      "work": "Sehemu gani ya kazi inayokutoa zaidi sasa hivi?",
+      "confidence": "Ulishughulikia nini leo ambacho usingeweza mwaka mmoja uliopita?",
+      "grief": "Unataka kukumbuka nini kuwahusu leo?"
+    },
+    "factPrompts": {
+      "person": "Nini kipya na {{subject}}?",
+      "event": "Natafakari {{subject}}. kimekaa nawe nini?",
+      "worry": "Je, {{subject}} bado iko akilini mwako leo?",
+      "win": "{{subject}} ilikuwa na maana. Ilikufundisha nini?",
+      "trigger": "{{subject}} imetokea hapo kabla. Ilihisi vipi leo?",
+      "routine": "{{subject}} inahisi vipi hivi karibuni?",
+      "value": "{{subject}} ilijitokeza wapi wiki hii?",
+      "default": "Kuna kipya chochote na {{subject}}?"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera anapendekeza",
+    "readingWhatYouWrote": "Inasoma ulichoandika…",
+    "openingQuestion": "Kuna nini akilini mwako leo?"
+  },
+  "focusStepsPage": {
+    "back": "Rudi",
+    "title": "Hatua za leo",
+    "subtitle": "Kila kitu kwenye mpango wako leo, kimewekwa pamoja chini ya kinachotumika.",
+    "whatYouToldUs": "Ulichotuambia",
+    "changeFocusAreas": "Badilisha maeneo ya lengo",
+    "loading": "Inapakia hatua zako…",
+    "noSteps": "Hakuna hatua bado kwa leo.",
+    "done": "Imekamilika",
+    "open": "Fungua",
+    "completed": "Imekamilika",
+    "steadySteps": "Hatua thabiti",
+    "yourFocus": "Lengo lako (mpango wako mrefu zaidi): {{label}}",
+    "seeGoalProgress": "Tazama maendeleo ya lengo lako →"
+  },
+  "activityPage": {
+    "title": "Shughuli na Mfululizo",
+    "back": "Rudi",
+    "dayStreak": "mfululizo wa siku",
+    "milestone": "hatua muhimu ya {{milestone}}",
+    "filters": {
+      "all": "Zote",
+      "checkIn": "Kujisajili",
+      "reflection": "Tafakari",
+      "skill": "Ujuzi",
+      "spiral": "Mizunguko",
+      "module": "Moduli",
+      "thoughtChallenge": "Changamoto"
+    },
+    "dateRanges": {
+      "7d": "siku 7",
+      "30d": "siku 30",
+      "90d": "siku 90",
+      "all": "Zote"
+    },
+    "noActivities": "Hakuna shughuli zilizopatikana kwa kipindi hiki.",
+    "moodStress": "Hisia {{mood}}/10",
+    "stressLabel": "Msongo {{stress}}/10",
+    "stabilised": "✅ Imetulia",
+    "inProgress": "🔄 Inaendelea"
+  },
+  "growthPage": {
+    "title": "Mtazamo wazi zaidi wa jinsi ulivyokuwa",
+    "eyebrow": "Ustawi wako wa akili",
+    "intro": "Imejengwa kutoka unachohifadhi, unachojaribu, na unachosema kilichokusaidia. Kamwe halilinganishwi na mtu mwingine.",
+    "timeRangeAriaLabel": "Kipindi cha muda",
+    "ranges": {
+      "7d": "siku 7",
+      "30d": "siku 30",
+      "90d": "siku 90",
+      "1y": "mwaka 1"
+    },
+    "rhythmLabels": {
+      "steady": "siku nzuri",
+      "mixed": "siku ya mchanganyiko",
+      "hard": "siku ngumu zaidi",
+      "activity": "shughuli iliyohifadhiwa",
+      "empty": "hakuna kilichohifadhiwa"
+    },
+    "rhythmAriaLabel": "Mwendo wako wa ustawi uliohifadhiwa, kutoka {{start}} hadi leo",
+    "legend": {
+      "goodDay": "Siku nzuri",
+      "mixedDay": "Siku ya mchanganyiko",
+      "hardDay": "Siku ngumu",
+      "savedNoMood": "Imehifadhiwa, hisia hazikurekodiwa",
+      "worthNoticing": "Inastahili kutambuliwa",
+      "recurring": "Inajirudia",
+      "earlyWatching": "Mapema, bado inafuatiliwa",
+      "goingWellShowingUp": "Inaendelea kujitokeza"
+    },
+    "lastPeriod": "{{range}} zilizopita",
+    "savedEntries": "maandishi {{count}} yaliyohifadhiwa kwenye kipindi hiki",
+    "savedEntry": "maandishi {{count}} yaliyohifadhiwa kwenye kipindi hiki",
+    "mentionedOn": "Yametajwa",
+    "timesCount": "mara {{count}}",
+    "seeMorePatterns_one": "jambo {{count}} zaidi lilitokea angalau mara mbili: {{labels}}",
+    "seeMorePatterns_other": "mambo {{count}} zaidi yalitokea angalau mara mbili: {{labels}}",
+    "sections": {
+      "changesTitle": "Kinachobadilika",
+      "changesSubtitle": "Kilicho tofauti sasa kulinganisha na kabla: hali halisi, mahusiano, mahangaiko, maamuzi na jinsi unavyojibu.",
+      "patternsTitle": "Mielekeo",
+      "patternsSubtitle": "Nini kinachoendelea kutokea? Watu, hali, matukio, mahangaiko na tabia zinazoendelea kujitokeza kwenye unachoandika.",
+      "goingWellTitle": "Kinachokwenda vizuri",
+      "goingWellSubtitle": "Nini kilichokwenda vizuri kwenye maisha yako halisi: kazi ulizokamilisha, mazungumzo magumu, mafanikio na maendeleo mazuri.",
+      "helpsTitle": "Kinachosaidia",
+      "helpsSubtitle": "Ulichokuta ni cha msaada: vitendo halisi, mazungumzo, maamuzi na uzoefu, pamoja na zana za Theralink ulizosema zilisaidia.",
+      "combinedPatternsTitle": "Kinachoendelea kujitokeza",
+      "comparedTitle": "Kulinganisha na kipindi kilichopita",
+      "focusTitle": "Lengo lako"
+    },
+    "tabs": {
+      "patterns": "Mielekeo",
+      "goingWell": "Vinavyokwenda vizuri",
+      "changing": "Kinachobadilika",
+      "helps": "Kinachosaidia"
+    },
+    "changeStatus": {
+      "flat": "Linabaki thabiti",
+      "good": "Linasogea kwa upole",
+      "worth": "Linastahili kutambuliwa"
+    },
+    "learning": {
+      "changes": "Kujisajili zaidi kidogo kwa hisia, usingizi, msongo au nguvu kutafanya mabadiliko yaonekane hapa.",
+      "patterns": "Mada zinazojirudia zitaonekana baada ya kitu kimoja kutokea zaidi ya mara moja.",
+      "goingWell": "Nyakati tulivu na thabiti zaidi zitaonekana hapa mara kitu kimoja kikitokea zaidi ya mara moja.",
+      "helps": "Kamilisha kitendo na useme jinsi kilivyohisi. Theralink itakihesabu kuwa cha msaada tu wakati maoni yako yanakithibitisha.",
+      "carrying": "Mara utakaporekodi kujisajili chache kuhusu kitu kimoja unachobeba, hii itaonyesha jinsi kimekuwa kikibadilika.",
+      "changingEmpty": "Hakuna cha kuonyesha bado. Mara utakapojisajili mara kadhaa katika vipindi viwili, au kudumisha tabia kwa wiki chache, kinachobadilika kwako kitaonekana hapa."
+    },
+    "carrying": {
+      "title": "Nini kimebadilika kwa unachobeba"
+    },
+    "habitImpact": {
+      "title": "Tangu ulipoanza kufuatilia hili"
+    },
+    "doItNow": "Fanya sasa",
+    "tryIt": "Jaribu",
+    "helpsGroups": {
+      "proven": "Imethibitishwa kwako",
+      "exploring": "Bado inachunguzwa"
+    },
+    "rhythmTruncatedNote": "Inaonyesha siku {{shown}} za hivi karibuni kati ya {{total}} kwenye kipindi hiki.",
+    "atAGlance": {
+      "whatsHappening": "Kinachoendelea",
+      "whatHelpsYou": "Kinachokusaidia",
+      "whatToDoNext": "Nini kufanya baadaye",
+      "doItAgain": "Fanya \"{{label}}\" tena",
+      "tryItAgain": "Jaribu \"{{label}}\" tena",
+      "doACheckIn": "Fanya kujisajili",
+      "notEnoughYet": "Haitoshi bado kusema. Kadiria jinsi mambo yalihisi baada ya zoezi na hii itajaa.",
+      "nothingStandsOut": "Hakuna kinachojitokeza bado kutoka ulichokadiria."
+    },
+    "scoreCard": {
+      "title": "Alama ya ustawi",
+      "notEnoughData": "Hakuna kujisajili cha kutosha kwenye kipindi hiki bado kuonyesha alama. Inahitaji angalau 3 na kadirio la hisia, usingizi, msongo au nguvu.",
+      "vsPrevious": "kulinganisha na {{range}} iliyopita",
+      "description": "Usomaji wa 0-100 wa hisia, msongo, usingizi na nguvu, wastani kwenye kipindi hiki."
+    },
+    "moodTrend": {
+      "title": "Hisia kwa muda",
+      "notEnoughData": "Hakuna kujisajili cha kutosha cha hisia bado kuchora mwelekeo.",
+      "tooltip": "Hisia: {{score}}/10",
+      "sessionDay": "Siku zilizowekwa alama zilikuwa na kipindi cha tiba"
+    },
+    "streak": {
+      "none": "Jisajili leo kuanza mfululizo.",
+      "days": "mfululizo wa siku {{count}}",
+      "nextMilestone": "{{count}} zaidi hadi hatua muhimu ya siku {{milestone}}"
+    },
+    "focus": {
+      "noneTitle": "Weka lengo kufuatilia maendeleo halisi",
+      "noneBody": "Chagua eneo moja kufanyia kazi na tutafuatilia mwendo wako kulinganisha na ulipoanzia."
+    },
+    "goalProgress": {
+      "sinceArea": "tangu ulipoanza kwenye {{area}}",
+      "checkpointToday": "Nukta yako inayofuata ni leo.",
+      "checkpointIn_one": "Nukta inayofuata baada ya siku {{count}}.",
+      "checkpointIn_other": "Nukta inayofuata baada ya siku {{count}}."
+    },
+    "showMoreExploring_one": "Onyesha {{count}} zaidi",
+    "showMoreExploring_other": "Onyesha {{count}} zaidi",
+    "oftenComesUpWith": "Mara nyingi hutokea na: {{labels}}",
+    "dismissAriaLabel": "Si muhimu, acha kuonyesha hii",
+    "dismissConfirmTitle": "Si muhimu?",
+    "dismissConfirmBody": "Theralink haitalitaja hili tena isipokuwa utalitaja wewe mwenyewe.",
+    "dismissCancel": "Ghairi",
+    "dismissConfirmAction": "Si muhimu"
+  },
+  "historyPage": {
+    "eyebrow": "Historia",
+    "title": "Rekodi tulivu ya ulichotambua.",
+    "back": "Rudi",
+    "filterAria": "Chuja maandishi",
+    "filters": {
+      "all": "Zote",
+      "checkins": "Kujisajili",
+      "journal": "Jarida",
+      "ritual": "Taratibu ya jioni",
+      "toolkit": "Iliyohifadhiwa",
+      "moments": "Moments"
+    },
+    "gathering": "Inakusanya kujisajili chako…",
+    "emptyState": "Hadithi yako inaanza na kujisajili kimoja. Chukua dakika utakapokuwa tayari.",
+    "loadingMore": "Inapakia…",
+    "viewAllEntries": "Tazama maandishi yote",
+    "today": "LEO",
+    "yesterday": "JANA",
+    "savedFromToolkit": {
+      "title": "Imehifadhiwa kutoka Kifurushi cha Zana",
+      "seeAll": "Tazama zote"
+    }
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "Tafakari",
+    "defaultWhy": "Tafakari hii ilifunguliwa kutoka uchunguzi wa Theralink.",
+    "defaultQuestions": [
+      "Nini kinajitokeza kwako unaposoma hili?",
+      "Ulitambua lini kwanza mwelekeo huu ndani yako?",
+      "Nini kingehisi cha msaada kujaribu baadaye?"
+    ],
+    "emotional": {
+      "title": "Kinachouzito hii",
+      "why": "Theralink imegundua mada hii inarudi kwenye kujisajili za hivi karibuni. Kukaa nayo kwa dakika kunaweza kusaidia kutaja kilicho chini.",
+      "q1": "Unaposoma \"{{body}}\". Mwili wako unafanya nini kwanza?",
+      "q2": "Nini kimekuwa kikilisha hili kwenye maisha yako ya kila siku hivi karibuni?",
+      "q3": "Ikiwa rafiki wa karibu angekwambia kitu sawa, ungependa asikie nini?"
+    },
+    "moment": {
+      "title": "Kuwa na dakika hii",
+      "why": "Hii ilitokea kutoka dakika ya hivi karibuni uliyopitia. Kutafakari kunaweza kugeuza hisia ya kupita kuwa ufahamu.",
+      "q1": "Nini kilikuwa kikiendelea kuzunguka kwako hisia hii ilipokuwa kali zaidi?",
+      "q2": "Ulifanya nini kilichosaidia, hata kidogo?",
+      "q3": "Ungependa kujaribu nini tofauti mara inayofuata itokee?"
+    },
+    "positive": {
+      "title": "Kutambua kinachofanya kazi",
+      "why": "Theralink imetambua mabadiliko halisi kwenye maandishi yako. Kutaja mabadiliko chanya kunafanya iwe rahisi kuyadumisha.",
+      "q1": "\"{{body}}\". Unafikiri nini kimekuwa kikichangia hilo?",
+      "q2": "Nini kilichokuwa tofauti kwenye taratibu zako, usingizi au mahusiano hivi karibuni?",
+      "q3": "Kitu kimoja kidogo ungependa kulinda kuendelea mbele ni kipi?"
+    },
+    "consistency": {
+      "title": "Mwendo wako",
+      "why": "Umekuwa unajitokeza kwa uthabiti zaidi. Aina hiyo ya uthabiti tulivu inastahili kutambuliwa.",
+      "q1": "Nini kilichofanya kujisajili kuwa rahisi zaidi wiki hii?",
+      "q2": "Inahisi vipi mwilini mwako unapofanya kwa uthabiti kulinganisha na unapokosa?",
+      "q3": "Nini kingefanya iwe rahisi kuendelea wiki ijayo?"
+    },
+    "journaling": {
+      "title": "Kinachofuata",
+      "why": "Theralink imegundua kitu kinachostahili kuwekwa kwa maneno. Kuandika kuhusu hilo, hata kwa ufupi, kunasaidia kudumisha mabadiliko.",
+      "q1": "\"{{body}}\". Nini kinachofanya hilo liwe la kweli kwako sasa hivi?",
+      "q2": "Umekuwa ukijisemea nini kuhusu hilo?",
+      "q3": "Sentensi moja ya kweli ungependa wewe wa baadaye aisome ni ipi?"
+    },
+    "back": "Rudi",
+    "noticedLabel": "Nimegundua kitu",
+    "defaultObservation": "Tafakari hii ipo kukusaidia kukaa na uchunguzi wa hivi karibuni wa Theralink.",
+    "whyThisWasNoticed": "Kwa nini hili lilitambuliwa. ",
+    "answerPlaceholder": "Chukua muda wako…",
+    "notNow": "Si sasa",
+    "saving": "Inahifadhi",
+    "saveReflection": "Hifadhi tafakari",
+    "couldNotSave": "Haikuweza kuhifadhiwa",
+    "pleaseTryAgain": "Tafadhali jaribu tena.",
+    "success": {
+      "title": "Tafakari imehifadhiwa",
+      "timeline": "Imeongezwa kwenye <strong>Ratiba yako ya Kati ya Vipindi</strong>.",
+      "thera": "Thera atatumia hii kuelewa vizuri zaidi mielekeo yako.",
+      "progress": "Inaonekana kwenye <strong>Maendeleo</strong> yako na historia ya Tafakari.",
+      "therapist": "Mtaalamu wako ataona hii kwenye muhtasari wako wa kila wiki.",
+      "viewTimeline": "Tazama Historia yako",
+      "continueHome": "Endelea nyumbani"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "Hatua 1 ya 3 · kama dakika moja",
+        "title": "Nini kiligusa leo?",
+        "helper": "Kitu kimoja. kidogo au kikubwa. unachobeba kutoka leo.",
+        "placeholder": "Mkutano uliomnyonya nguvu. Kicheko nilichohitaji. Kitu rafiki aliyosema…"
+      },
+      "soft": {
+        "eyebrow": "Hatua 2 ya 3",
+        "title": "Unaweza kuwa laini zaidi na nafsi yako wapi usiku huu?",
+        "helper": "Si urekebishaji. Fadhili ndogo tu.",
+        "placeholder": "Ruka vyombo. Simu chumba kingine. Kulala mapema."
+      },
+      "tomorrow": {
+        "eyebrow": "Hatua 3 ya 3",
+        "title": "Kitu kidogo zaidi kinachofuata kesho ni kipi?",
+        "helper": "Sentensi moja. Si orodha nzima.",
+        "placeholder": "Jibu barua pepe hiyo moja. Kunywa maji kabla ya kahawa."
+      }
+    },
+    "labels": {
+      "arrived": "Kilichogusa",
+      "soft": "Kuwa laini zaidi",
+      "tomorrow": "Kesho"
+    },
+    "saveFailed": "Haikuweza kuhifadhi tafakari ya usiku huu",
+    "saved": "Imehifadhiwa kwenye historia yako",
+    "back": "Rudi",
+    "skip": "Ruka",
+    "closing": "Inafunga…",
+    "closeTheDay": "Funga siku",
+    "next": "Inayofuata",
+    "doneTitle": "Hiyo ni ya kutosha kwa usiku huu.",
+    "doneBody": "Umefunga siku. Lala utakapoweza.",
+    "seeInHistory": "Tazama kwenye historia yako",
+    "backToDashboard": "Rudi dashibodi"
+  },
+  "focusAreasCard": {
+    "title": "Maeneo Yako ya Lengo",
+    "edit": "Hariri",
+    "emptyMessage": "Hatujui unachofanyia kazi bado. Weka malengo yako kupata mapendekezo ya kibinafsi.",
+    "setGoals": "Weka Malengo Yako",
+    "weeklyCheckIns": "Kujisajili kwa wiki",
+    "daysProgress": "siku {{count}}/7",
+    "streakDays": "mfululizo wa siku {{count}}",
+    "practices": "mazoezi {{count}}",
+    "modules": "moduli {{count}}",
+    "upFromLastWeek": "Imepanda kutoka wiki iliyopita",
+    "trendImproving": "Hisia inaboreka",
+    "trendDeclining": "Inahitaji umakini",
+    "trendStable": "Hisia thabiti",
+    "topSkillWorking": "<1>{{skillName}}</1> inafanya kazi vizuri kwako (mazoezi {{count}})",
+    "personalizedInsights": "Ufahamu wa kibinafsi",
+    "suggestedFocus": "Lengo linalopendekezwa",
+    "explore": "Chunguza",
+    "insights": {
+      "streakObservation": "Mfululizo wa siku {{count}} wa kujisajili! Unajenga kasi.",
+      "streakSuggestion": "Uthabiti ni nguvu yako kubwa. Endelea kujitokeza kwa nafsi yako.",
+      "skillWorksWell": "{{skillName}} inaonekana kufanya kazi vizuri kwako.",
+      "moreCheckInsObservation": "Umejisajili mara {{count}} wiki hii. Zaidi kuliko wiki iliyopita!",
+      "engagementSuggestion": "Ushirikiano wako unakua. Jaribu kuongeza mazoezi ya ujuzi kwenye taratibu zako.",
+      "practiceMoreSuggestion": "Zingatia kufanya mazoezi ya {{skillName}} zaidi.",
+      "moodImprovingObservation": "Hisia yako imekuwa ikipanda hivi karibuni.",
+      "keepJournalingSuggestion": "Endelea kufanya kinachofanya kazi. Zingatia kuandika kinachokusaidia.",
+      "mightBeContributing": "{{skillName}} inaweza kuwa inachangia hili.",
+      "moodDippedObservation": "Hisia yako imeshuka hivi karibuni. Huu ni muda mzuri wa kujitunza zaidi.",
+      "tryRegulationSuggestion": "Jaribu zoezi la haraka la kudhibiti au fikia msaada.",
+      "hasHelpedBefore": "{{skillName}} imekusaidia hapo kabla.",
+      "practicedSkillsObservation": "Umefanya mazoezi ya ujuzi mara {{count}} wiki hii.",
+      "commitmentSuggestion": "Ahadi nzuri! Ujuzi unakuwa na nguvu zaidi kwa kurudia.",
+      "mostImprovement": "{{skillName}} inaonyesha uboreshaji mkubwa zaidi.",
+      "focusedOnObservation": "Umezingatia {{goal}}.",
+      "smallActionsSuggestion": "Vitendo vidogo vya kila siku vinajumlika. Kitu kimoja unachoweza kufanya leo ni kipi?",
+      "buildingAwarenessObservation": "Unajenga ufahamu kupitia kujisajili mara kwa mara.",
+      "setGoalSuggestion": "Weka lengo kupatia mazoezi yako mwelekeo zaidi."
+    }
+  },
+  "focusAreasPage": {
+    "back": "Rudi",
+    "title": "Maeneo ya Lengo",
+    "subtitle": "Hii si utambuzi wa ugonjwa. Ni tu ili Theralink ijue unapoanzia. Unaweza kubadilisha hili wakati wowote.",
+    "loading": "Inapakia…",
+    "somethingElse": "Kitu kingine",
+    "customPlaceholder": "Andika yako mwenyewe…",
+    "add": "Ongeza",
+    "remove": "Ondoa",
+    "addDetailHint": "+ Ongeza maelezo chini",
+    "done": "Imekamilika",
+    "selectedCount": "{{count}} zimechaguliwa",
+    "saving": "Inahifadhi…",
+    "savedAutomatically": "Imehifadhiwa kiotomatiki",
+    "saveFailed": "Haikuweza kuhifadhiwa",
+    "saveSuccessTitle": "Imehifadhiwa",
+    "saveSuccessDesc": "Theralink itatumia hii kubuni unachokiona.",
+    "myDayTitle": "Siku yako ya kawaida",
+    "myDayHint": "Unapoamka, kufanya kazi au kusoma, uliye nao, jioni zako na unapolala. Hatua za leo zimefaa kuzunguka hili.",
+    "myDayPlaceholder": "mfano, Ninaamka saa 7, safari ya saa 8 hadi 9, kazi hadi saa 5, mazoezi Jumanne, watoto kitandani saa 8, kulala karibu saa 11",
+    "notRightNow": "Napendelea kutosema sasa hivi"
+  },
+  "dashboardPage": {
+    "spiraling": "Unazunguka kimawazo?",
+    "dailyReflection": "Tafakari ya kila siku",
+    "rightNow": "Moments",
+    "rightNowSubtitle": "Taratibu fupi iliyoelekezwa kwa jinsi unavyojihisi sasa hivi. Tofauti na mazoezi ya kuchagua-kwa-ujuzi ya Kifurushi cha Zana.",
+    "today": "Leo",
+    "yourSupport": "Msaada wako",
+    "explore": "Chunguza",
+    "crisisTileDesc": "Msaada wa haraka"
+  },
+  "supportPage": {
+    "meta": {
+      "title": "Msaada | Theralink",
+      "description": "Msaada unaofaa ulipo sasa hivi. Mambo unayoweza kujifanyia, msaada wa kitaalamu, na msaada wa dharura ikiwa unauhitaji."
+    },
+    "heading": "Msaada",
+    "routes": {
+      "ground": {
+        "title": "Tuliza nafsi yako sasa",
+        "body": "Urejeshaji mfupi ulioelekezwa kwa wakati kila kitu kinahisi kingi sana.",
+        "reason": "Kwa nyakati za msongo wa juu"
+      },
+      "journal": {
+        "title": "Andika hilo",
+        "body": "Weka kinachoendelea kwa maneno, kwa faragha, na swali la kuanzisha.",
+        "reason": "Inasaidia mawazo yanapoendelea kuzunguka",
+        "reasonSteady": "Tambua kinachofanya kazi, ili uweze kukirudia"
+      },
+      "thera": {
+        "title": "Lifikirie na Thera",
+        "body": "Mazungumzo ya faragha yanayokumbuka unachofanyia kazi.",
+        "reason": "Kwa kufikiria kwa sauti"
+      },
+      "tools": {
+        "title": "Zana za vitendo",
+        "body": "Kutuliza, kupumua, kupinga mawazo na zaidi. Chagua kinachofaa.",
+        "reason": "Ujuzi unaoweza kutumia wakati wowote"
+      },
+      "tracks": {
+        "title": "Njia zilizoelekezwa",
+        "body": "Masomo mafupi yanayojenga ujuzi mmoja kwa wakati kwa wiki chache.",
+        "reason": "Kwa mabadiliko thabiti, ya muda mrefu zaidi",
+        "reasonSteady": "Muda mzuri wa kujenga ujuzi wakati una uwezo"
+      },
+      "checkin": {
+        "title": "Jisajili",
+        "body": "Dakika mbili kurekodi jinsi leo ilivyokuwa, ili msaada wako uweze kurekebisha.",
+        "reason": "Tunajifunza kutoka kila kujisajili",
+        "reasonSteady": "Inashikilia picha sahihi wakati mambo ni mazuri"
+      },
+      "focus": {
+        "title": "Lengo la leo",
+        "body": "Hatua ndogo zilizochaguliwa kwako leo, kulingana na ulichotuambia.",
+        "reason": "Imejengwa kutoka kujisajili chako cha hivi karibuni",
+        "reasonMixed": "Imechaguliwa kuzunguka lengo lako la {{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "Sasa hivi",
+        "title": "Kutuliza mambo leo",
+        "intro": "Kujisajili chako cha hivi karibuni kimekuwa kizito, hivyo hizi zinaanza na kutuliza mwili wako kabla ya kingine chochote."
+      },
+      "mixed": {
+        "eyebrow": "Sasa hivi",
+        "title": "Kupandisha pale inakokorodwa",
+        "intro": "Sehemu fulani zinafanya kazi na nyingine hazifanyi. Hizi zinalenga maeneo yanayopunguza alama yako."
+      },
+      "steady": {
+        "eyebrow": "Sasa hivi",
+        "title": "Kushikilia ulipo",
+        "intro": "Mambo yanaonekana thabiti kwa kiasi. Hizi zinakusaidia kudumisha hilo na kujenga zaidi kidogo."
+      },
+      "unknown": {
+        "eyebrow": "Sasa hivi",
+        "title": "Mambo unayoweza kujifanyia",
+        "intro": "Kujisajili chache zitamwezesha Theralink kubuni hii kuzunguka wewe."
+      }
+    },
+    "urgentBanner": {
+      "title": "Mambo yamekuwa magumu wiki hii",
+      "body": "Kujisajili chako cha hivi karibuni kimekuwa chini mara kwa mara. Hauhitaji kubeba hilo peke yako. Msaada wa dharura unapatikana wakati wowote wa siku.",
+      "cta": "Pata msaada wa dharura sasa"
+    },
+    "professional": {
+      "eyebrow": "Na mtu",
+      "title": "Kufanya kazi na mtaalamu",
+      "yourTherapist": {
+        "title": "Mtaalamu wako",
+        "body": "Tuma ujumbe, shiriki jinsi ulivyokuwa, au tazama kinachokuja baadaye.",
+        "cta": "Enda kwa mtaalamu wako"
+      },
+      "findTherapist": {
+        "title": "Pata mtaalamu",
+        "body": "Vinjari wataalamu waliohakikiwa kwenye Theralink, au tafuta kwenye rejista za kitaalamu za Uingereza. Tiba inabaki si lazima. Theralink inafanya kazi kwa njia yoyote.",
+        "browseCta": "Vinjari wataalamu",
+        "otherCta": "Njia nyingine za kupata msaada"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "Ikiwa inakuwa ya dharura",
+      "title": "Ikiwa unahitaji msaada wa dharura",
+      "body": "Theralink si huduma ya dharura. Ikiwa unapitia dharura, unafikiria kujidhuru, au mtu yupo kwenye hatari ya haraka, kuna watu wanaopatikana sasa hivi.",
+      "cta": "Tazama chaguo za msaada wa dharura"
+    }
+  },
+  "savedWork": {
+    "categoryPrefix": "Zana za matibabu",
+    "categories": {
+      "patterns": "Mielekeo",
+      "behaviourChange": "Mabadiliko ya tabia",
+      "emotions": "Hisia",
+      "thinking": "Mawazo",
+      "safetyPlanning": "Mipango ya usalama",
+      "transitions": "Mabadiliko ya maisha",
+      "relationships": "Mahusiano",
+      "social": "Kijamii",
+      "focus": "Lengo",
+      "burnout": "Uchovu wa Kupindukia"
+    },
+    "sections": {
+      "moments": "Moments",
+      "home": "Nyumbani",
+      "toolkit": "Kifurushi chako cha zana"
+    },
+    "items": {
+      "momentGround": "Zoezi la kutuliza",
+      "momentOverwhelmed": "Urejeshaji wa kuzidiwa",
+      "momentSpiralling": "Urejeshaji wa mzunguko",
+      "momentGrief": "Dakika ya majonzi",
+      "momentFaraway": "Kujihisi mbali",
+      "safePlace": "Mahali salama",
+      "selfSoothing": "Kifurushi cha kujituliza",
+      "beliefExamination": "Uchunguzi wa imani",
+      "oppositeAction": "Kitendo kinyume",
+      "valuesCompass": "Dira ya thamani",
+      "joyMenu": "Menyu ya furaha",
+      "leavesOnStream": "Majani kwenye mkondo",
+      "focusPath": "Lengo la leo",
+      "savedRecommendation": "Pendekezo lililohifadhiwa",
+      "exercise": "Zoezi",
+      "overthinkingReset": "Urejeshaji wa kufikiria kupindukia",
+      "momentAngerVent": "Hasira: imeandikwa",
+      "momentAnxiousWrite": "Wasiwasi: imeandikwa",
+      "momentCantSleepWrite": "Siwezi kulala: imeandikwa",
+      "momentNumbWrite": "Sijihisi: imeandikwa"
+    },
+    "preview": {
+      "moodBetter": "Nilijisikia vizuri kidogo baadaye",
+      "moodSame": "Nilijisikia sawa kiasi baadaye",
+      "moodWorse": "Bado nilijisikia mzito baadaye",
+      "chosenFor": "Imechaguliwa kwa: {{need}}",
+      "savedToTryLater": "Imehifadhiwa kujaribu baadaye",
+      "completedGrounding": "Imekamilisha mfuatano wa kutuliza",
+      "activityLogged": "Shughuli imerekodiwa",
+      "noGoalsYet": "Hakuna malengo bado",
+      "goalCountOne": "lengo {{count}}",
+      "goalCountOther": "malengo {{count}}",
+      "savedEntry": "Maandishi yaliyohifadhiwa",
+      "burnoutType": "Aina ya uchovu wa kupindukia: {{type}}"
+    },
+    "continueModule": "Endelea: {{module}}",
+    "continueWhereLeftOff": "Endelea pale ulipoacha",
+    "fromSection": "Kutoka: {{section}}",
+    "fromTracks": "Kutoka: Njia",
+    "fromJournal": "Kutoka: Jarida",
+    "journalDraft": "Rasimu ya jarida",
+    "trackFallback": "Njia",
+    "fromSkills": "Kutoka: Kifurushi cha Zana > Ujuzi",
+    "practiceAgainPreview": "Fanya mazoezi tena"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "Kujisajili",
+      "reflection": "Tafakari",
+      "tool": "Zana",
+      "moment": "Dakika",
+      "chat": "Thera",
+      "milestone": "Hatua Muhimu"
+    },
+    "filters": {
+      "all": "Zote",
+      "check_in": "Kujisajili",
+      "reflection": "Tafakari",
+      "tool": "Zana",
+      "moment": "Moments",
+      "chat": "Thera",
+      "milestone": "Hatua Muhimu",
+      "positive": "Siku nzuri",
+      "negative": "Siku ngumu"
+    },
+    "moodWord": {
+      "default": "Kujisajili",
+      "light": "Nyepesi",
+      "steady": "Thabiti",
+      "tender": "Laini",
+      "heavy": "Mzito"
+    },
+    "today": "Leo",
+    "yesterday": "Jana",
+    "moodMeta": "Hisia {{value}}/10",
+    "stressMeta": "Msongo {{value}}/10",
+    "reflectionFallback": "Tafakari",
+    "fromInsight": "Kutoka ufahamu wa \"{{name}}\"",
+    "toolUsedFallback": "Zana iliyotumika",
+    "toolCompleted": "Imekamilika",
+    "momentFallback": "Dakika",
+    "talkedWithThera": "Alizungumza na Thera",
+    "backAriaLabel": "Rudi",
+    "heading": "Ratiba ya kati ya vipindi",
+    "subtitle": "Kila kitu kilichotokea kati ya vipindi (kujisajili, tafakari, zana, dakika na Thera) kwenye hadithi moja.",
+    "emptyState": {
+      "body": "Hakuna kwenye ratiba yako bado. Jisajili, tafakari, au tumia zana. Kila kitu unachofanya kitatua hapa.",
+      "cta": "Anza na kujisajili"
+    },
+    "noFilterResults": "Hakuna kinacholingana na kichujio hiki bado."
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Thera anapendekeza",
+    "hide": "Ficha",
+    "dismissAria": "Ondoa mapendekezo",
+    "themePrompt": "Umekuwa unazunguka {{theme}} hivi karibuni. kuna nini chini yake?",
+    "factPrompt": "Nini kilicho hai kwako kuhusu {{subject}} leo?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Hisia",
+      "stress": "Msongo",
+      "sleep": "Usingizi",
+      "energy": "Nguvu"
+    },
+    "period": {
+      "7d": "wiki iliyopita",
+      "30d": "mwezi uliopita",
+      "90d": "miezi mitatu iliyopita",
+      "1y": "mwaka uliopita"
+    },
+    "summary": {
+      "savedEntry": "Una maandishi {{count}} yaliyohifadhiwa hapa. Picha wazi zaidi itakua unapoendelea kujisajili.",
+      "savedEntries": "Una maandishi {{count}} yaliyohifadhiwa hapa. Picha wazi zaidi itakua unapoendelea kujisajili.",
+      "nothingSaved": "Hakuna kilichohifadhiwa kwenye kipindi hiki bado.",
+      "moodUnknown": "Umehifadhi dakika {{count}} kwenye kipindi hiki.",
+      "openerSteady": "Mambo yamehisi thabiti kwa kiasi kikubwa",
+      "openerMixed": "Siku zako zimesogea kati ya nyakati nyepesi na ngumu zaidi",
+      "openerHeavy": "Hii imekuwa kipindi kizito zaidi",
+      "closerNone": ".",
+      "closerEasing": ", na kupunguzwa kidogo kulinganisha na kabla.",
+      "closerHeavier": ", na imehisi mzito zaidi kuliko kabla.",
+      "closerSimilar": ", kwa jumla sawa na kabla."
+    },
+    "change": {
+      "phraseFlat": "imebaki sawa na",
+      "phraseEasing": "imekuwa ikipunguzwa kulinganisha na",
+      "phraseHarder": "imehisi ngumu zaidi kuliko",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} haijajitokeza kwenye ulichohifadhi kipindi hiki, baada ya kutajwa mara {{count}} kabla. Inastahili kutambuliwa ikiwa hilo linapunguzwa.",
+      "topicLess": "{{topic}} imejitokeza kidogo kuliko kabla. Kutajwa {{prevCount}} kabla ya kipindi hiki, {{curCount}} sasa.",
+      "topicMore": "{{topic}} imejitokeza zaidi kuliko kabla. mara {{count}} kipindi hiki, inastahili kutambuliwa."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "asubuhi",
+        "afternoons": "mchana",
+        "evenings": "jioni",
+        "lateAtNight": "usiku wa manane"
+      },
+      "whyEarly": "Imetajwa mara {{count}} hadi sasa. Bado ni mapema, hivyo Theralink itaendelea kufuatilia kabla ya kuliita mwelekeo.",
+      "whyEarlyPlural": "Imetajwa mara {{count}} hadi sasa. Bado ni mapema, hivyo Theralink itaendelea kufuatilia kabla ya kuliita mwelekeo.",
+      "whyEarlyWhen": "Imetajwa mara {{count}} hadi sasa, {{when}}. Bado ni mapema, hivyo Theralink itaendelea kufuatilia kabla ya kuliita mwelekeo.",
+      "whyEarlyWhenPlural": "Imetajwa mara {{count}} hadi sasa, {{when}}. Bado ni mapema, hivyo Theralink itaendelea kufuatilia kabla ya kuliita mwelekeo.",
+      "whyNoticeHardDay": "Imetajwa kwenye {{count}} ya maandishi {{total}} kipindi hiki. Na {{hardDay}} ya hayo pia yaliwekwa alama ya siku ngumu zaidi. Mara nyingi ishara ya mapema siku inabadilika.",
+      "whyNoticeStress": "Imetajwa mara {{count}}, mara nyingi pamoja na alama zako za msongo wa juu zaidi.",
+      "whyNoticeStressPlural": "Imetajwa mara {{count}}, mara nyingi pamoja na alama zako za msongo wa juu zaidi.",
+      "whySteady": "Imetajwa mara {{count}} kipindi hiki.",
+      "whySteadyPlural": "Imetajwa mara {{count}} kipindi hiki.",
+      "whySteadyWhen": "Imetajwa mara {{count}} kipindi hiki, mara nyingi {{when}}.",
+      "whySteadyWhenPlural": "Imetajwa mara {{count}} kipindi hiki, mara nyingi {{when}}.",
+      "contextNote": "Mara ya mwisho ulisema: \"{{note}}\".",
+      "contextRelated": "Mara nyingi hutokea pamoja na {{related}}.",
+      "whyMemory": "Inaendelea kujitokeza kwenye kujisajili chako, kuandika jarida na mazungumzo na Thera. mara {{count}} hadi sasa."
+    },
+    "help": {
+      "defaultActionLabel": "Kitendo",
+      "helpedBefore": "Ilisaidia mara {{helpful}} ya {{total}} za mwisho ulizojaribu.",
+      "triedOnceHelped": "Ilisaidia mara moja uliyojaribu.",
+      "triedMultipleHelped": "Ilisaidia mara {{helpful}} ya {{total}} ulizojaribu.",
+      "triedOnceNotEnough": "Umejaribu mara moja hadi sasa. Theralink bado inajifunza jinsi hii inakufaa.",
+      "triedMultipleNotEnough": "Umejaribu mara {{total}} hadi sasa. Theralink bado inajifunza jinsi hii inakufaa.",
+      "worthTrying": "{{label}} ilisaidia angalau mara moja.",
+      "notEnoughEvidence": "Umejaribu {{label}}; Theralink bado inajifunza jinsi inafaa.",
+      "momentWorthTrying": "Kushughulikia \"{{label}}\" kulisaidia angalau mara moja.",
+      "momentNotEnoughEvidence": "Umeshughulikia \"{{label}}\"; Theralink bado inajifunza jinsi inafaa."
+    },
+    "action": {
+      "markedHelpful": "Imewekwa alama ya msaada",
+      "notDifferent": "Haikuhisi tofauti",
+      "completed": "Imekamilika"
+    },
+    "historyKind": {
+      "checkIn": "Kujisajili",
+      "journal": "Jarida",
+      "reflection": "Tafakari",
+      "eveningRitual": "Taratibu ya jioni",
+      "moment": "Dakika"
+    },
+    "carrying": {
+      "sentenceCount": "Kujisajili {{count}} kumerekodiwa kwa \"{{label}}\" kipindi hiki.",
+      "sentenceEasing": "Kujisajili {{count}} kumerekodiwa kwa \"{{label}}\" kipindi hiki. Hisia imekuwa ikipunguzwa kulinganisha na kabla.",
+      "sentenceHarder": "Kujisajili {{count}} kumerekodiwa kwa \"{{label}}\" kipindi hiki. Imehisi ngumu zaidi kuliko kabla.",
+      "sentenceFlat": "Kujisajili {{count}} kumerekodiwa kwa \"{{label}}\" kipindi hiki. Kwa jumla sawa na kabla."
+    },
+    "habit": {
+      "sentenceBanded": "Umekuwa na {{when}} bora zaidi tangu ulipoanza kufuatilia \"{{habit}}\".",
+      "sentenceOverall": "Hisia yako imekuwa bora zaidi tangu ulipoanza kufuatilia \"{{habit}}\"."
+    },
+    "dayPart": {
+      "work": "kazi",
+      "study": "masomo",
+      "commute": "safari yako",
+      "kids": "watoto",
+      "gym": "mazoezi ya mwili",
+      "sleep": "usingizi",
+      "partner": "mpenzi wako",
+      "mentioned": "{{label}} imejitokeza kwenye kujisajili {{count}}.",
+      "better": "Kwenye kujisajili {{count}} zilizotaja {{label}}, hisia yako ilikuwa juu zaidi kuliko kawaida yako.",
+      "harder": "Kwenye kujisajili {{count}} zilizotaja {{label}}, hisia yako ilikuwa chini zaidi kuliko kawaida yako."
+    }
+  },
+  "notices": {
+    "themeWeighing": "Umetaja {{tag}} mara nyingi hivi karibuni.",
+    "weekHeavier": "Wiki hii imehisi nzito zaidi kuliko wiki iliyopita.",
+    "nightShift": "Umekuwa unajisajili usiku wa manane mara nyingi zaidi hivi karibuni.",
+    "calmerAfterJournaling": "Unapenda kujihisi mtulivu zaidi siku unapoandika.",
+    "consistencyUptick": "Umekuwa unajisajili kwa uthabiti zaidi wiki hii.",
+    "lighterLanguage": "Jinsi umekuwa ukielezea mambo imehisi nyepesi zaidi hivi karibuni.",
+    "themeFading": "Umekuwa unataja {{tag}} kidogo kuliko hapo kabla.",
+    "memoryPerson": "{{subject}} imejitokeza mara chache hivi karibuni.",
+    "memoryPlace": "{{subject}} imejitokeza mara chache hivi karibuni.",
+    "memoryOther": "{{subject}} imejitokeza mara chache hivi karibuni.",
+    "tagPhrases": {
+      "beHeard": "kusikilizwa",
+      "beSeen": "kuonekana",
+      "letGo": "kuachilia",
+      "slowDown": "kupunguza mwendo",
+      "reachOut": "kufikia mkono"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "vipindi vya kutuliza mara nyingi wiki hii",
+      "twoGroundingSessions": "vipindi viwili vya kutuliza wiki hii",
+      "moodTrendingLower": "hisia inashuka",
+      "stressTrendingUp": "msongo unapanda",
+      "sleepLighter": "usingizi umekuwa mdogo zaidi",
+      "lastCheckInTender": "kujisajili cha mwisho kilikuwa laini",
+      "stressHighLastCheckIn": "msongo ulikuwa juu kwenye kujisajili cha mwisho",
+      "harderWindow": "hii kwa kawaida ni kipindi kigumu zaidi kwako"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera imegundua mwelekeo",
+      "elevatedBody": "{{reasons}}. Urejeshaji mfupi sasa hupenda kudumisha sehemu iliyobaki ya siku iwe laini zaidi.",
+      "watchTitle": "Kujisajili kwa upole",
+      "watchBodyWithReason": "Thera imegundua {{reason}}. Hakuna shinikizo. Nipo hapa tu.",
+      "watchBodyDefault": "Thera yupo hapa ikiwa unataka kutua kwa dakika.",
+      "ctaBreathing": "Dakika mbili za kupumua",
+      "ctaCalm": "Fungua dakika ya utulivu",
+      "ctaWrite": "Andika mstari mmoja",
+      "ctaCheckIn": "Kujisajili kwa haraka"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Hamasa ya Kila Siku",
+    "quotes": {
+      "anxiety": [
+        "Wasiwasi ni kizunguzungu cha uhuru.",
+        "Hauhitaji kudhibiti mawazo yako. Unahitaji tu kuacha kuyaruhusu yakudhibiti.",
+        "Hakuna kinachopunguza wasiwasi kwa kasi zaidi kuliko kitendo.",
+        "Kuhangaika ni kama kiti cha kutikisika: kinakupatia kitu cha kufanya lakini kamwe hakikufikishi popote.",
+        "Silaha kubwa zaidi dhidi ya msongo ni uwezo wetu wa kuchagua wazo moja juu ya lingine.",
+        "Wewe si wasiwasi wako. Wewe ni ufahamu unaotambua wasiwasi.",
+        "Pumua. Ni siku mbaya tu, si maisha mabaya.",
+        "Hisia hii itapita. Hofu ni ya kweli lakini hatari si ya kweli."
+      ],
+      "low_mood": [
+        "Hata usiku wa giza zaidi utafika mwisho na jua litachomoza.",
+        "Nyota haziwezi kuangaza bila giza.",
+        "Njia pekee ya kutoka ni kupitia.",
+        "Unaruhusiwa kuwa kito na kazi inayoendelea kwa wakati mmoja.",
+        "Kuna tumaini, hata wakati ubongo wako unakwambia hakuna.",
+        "Wakati mwingine jambo la ujasiri zaidi unaweza kufanya ni kuendelea tu.",
+        "Kupona si mstari ulionyooka. Hatua ndogo kila moja ina maana.",
+        "Umepitia 100% ya siku zako mbaya zaidi. Unafanya vizuri zaidi kuliko unavyofikiri."
+      ],
+      "burnout": [
+        "Mapumziko si uvivu... wakati mwingine yanahitajika kuendelea.",
+        "Hauwezi kumwaga kutoka kikombe tupu. Jitunze kwanza.",
+        "Karibu kila kitu kitafanya kazi tena ukikiachia dakika chache, wewe ukiwemo.",
+        "Ni sawa kupumzika. Wewe si mashine.",
+        "Kujitunza si ubinafsi. Hauwezi kuhudumia kutoka chombo tupu.",
+        "Uchovu wa kupindukia ni njia ya asili ya kukwambia umekuwa unapitia tu harakati.",
+        "Wakati wa kustarehe ni wakati hauna muda wa hilo.",
+        "Thamani yako haipimwi na uzalishaji wako."
+      ],
+      "relationships": [
+        "Jambo kubwa zaidi utakalojifunza ni tu kupenda na kupendwa kwa kurejea.",
+        "Tunakuwa hai zaidi tunapokuwa kwenye mapenzi.",
+        "Ubora wa maisha yako ni ubora wa mahusiano yako.",
+        "Muunganiko ndiyo sababu tupo hapa; unapatia maana na kusudi kwenye maisha yetu.",
+        "Watu hawahitaji ushauri kila wakati. Wakati mwingine wanahitaji tu mkono kushika.",
+        "Mipaka ya afya si kuta. Ni milango.",
+        "Mahusiano bora zaidi ni yale unapoweza kuwa nafsi yako.",
+        "Si dhoruba zote zinakuja kuvuruga maisha yako, nyingine zinakuja kusafisha njia yako."
+      ],
+      "self_worth": [
+        "Unatosha jinsi ulivyo.",
+        "Kilicho nyuma yetu na kilicho mbele yetu ni mambo madogo kulinganisha na kilicho ndani yetu.",
+        "Wewe mwenyewe, kama mtu yeyote kwenye ulimwengu wote, unastahili upendo wako na mapenzi yako.",
+        "Kuwa nafsi yako kwenye ulimwengu unaojaribu kukufanya kitu kingine ni mafanikio makubwa zaidi.",
+        "Wewe si tone kwenye bahari. Wewe ni bahari yote kwenye tone.",
+        "Kumiliki hadithi yetu na kujipenda kupitia mchakato huo ni jambo la ujasiri zaidi tutakalofanya.",
+        "Thamani yako haipungui kwa sababu mtu hawezi kuona thamani yako.",
+        "Hauhitaji kuwa kamili ili kustahili upendo na kuhusika."
+      ],
+      "clarity": [
+        "Akili ni kila kitu. Unachofikiria unakuwa.",
+        "Uwazi unatoka kwa ushirikiano, si fikra.",
+        "Katikati ya ugumu kuna fursa.",
+        "Kadri unavyokuwa wazi zaidi, kasi zaidi utafika hapo.",
+        "Wakati mwingine unahitaji kuachilia ili kuona vizuri.",
+        "Kuelewa ni hatua ya kwanza kwa kukubali.",
+        "Usipoweza kudhibiti kinachoendelea, dhibiti jinsi unavyojibu.",
+        "Majibu unayoyatafuta kamwe hayaji akili ikiwa na shughuli."
+      ],
+      "general": [
+        "Siku kila moja ni mwanzo mpya. Vuta pumzi kubwa na uanze tena.",
+        "Kuwa laini na nafsi yako. Unafanya bora unavyoweza.",
+        "Maendeleo, si ukamilifu.",
+        "Hatua ndogo kila siku zinaleta mabadiliko makubwa.",
+        "Wewe ni mjasiri zaidi kuliko unavyoamini, mwenye nguvu zaidi kuliko unavyoonekana, na mwerevu zaidi kuliko unavyofikiri.",
+        "Safari ya maili elfu inaanza na hatua moja.",
+        "Haijalishi unavyoenda pole pole kadri hauachi.",
+        "Hali yako ya sasa haiamui unakoweza kufika; inaamua tu unapoanzia."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "unachobeba",
+    "back": "Rudi",
+    "loading": "Inapakia…",
+    "continue": "Endelea",
+    "toasts": {
+      "buildFailedTitle": "Haikuweza kujenga njia yako",
+      "buildFailedDescription": "Tutaonyesha moja ya jumla.",
+      "gladShiftedTitle": "Furaha kitu kimebadilika.",
+      "gladShiftedDescription": "Njia yako ipo hapa wakati wowote unapoihitaji.",
+      "savedTitle": "Imehifadhiwa kwenye dashibodi yako",
+      "savedDescription": "Njia yako itakuwa hapo utakaporudi."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Asante kwa kutaja hili.",
+      "insight": "Kutaja unachobeba ndilo jambo la kwanza linalolipunguza uzito.",
+      "resetTitle": "Kutuliza 5-4-3-2-1",
+      "resetWhy": "Urejeshaji mfupi wa mwili kwanza.",
+      "journalPrompt": "Nini kinachohisi kikubwa zaidi sasa hivi, na kinataka ukijue nini?",
+      "gentleNextStep": "Rudi kesho na sentensi moja kuhusu jinsi hili lilivyobadilika."
+    },
+    "emptyState": {
+      "message": "Hakuna kilichochaguliwa bado. Mwambie Theralink unachobeba kwanza.",
+      "openFocusAreas": "Fungua Maeneo ya Lengo"
+    },
+    "theraSeedMessage": "Nimetaja tu \"{{label}}\" kama kinachohisi kikubwa zaidi. Ningependa kulifikiria pamoja nawe.",
+    "acknowledge": {
+      "messages": [
+        "Asante kwa kutaja hili.",
+        "Hilo lilihitaji kitu kulitaja.",
+        "Kulitaja ni hatua ya kwanza."
+      ],
+      "oneMoment": "Dakika moja…"
+    },
+    "stepLoudest": {
+      "heading": "Lipi linahisi kikubwa zaidi sasa hivi?",
+      "subheading": "Chagua lililo hai zaidi mwilini mwako leo.",
+      "skip": "Ruka hatua hii"
+    },
+    "stepIntensityNeed": {
+      "heading": "Linahisi uzito kiasi gani?",
+      "subheading": "Hakuna jibu baya. Hili linabuni kinachokuja baadaye.",
+      "justNoticing": "Natambua tu",
+      "cantCarryIt": "Siwezi kulibeba",
+      "whatWouldHelp": "Nini kingesaidia zaidi sasa hivi?",
+      "buildMyPath": "Jenga njia yangu",
+      "needs": {
+        "calmBody": {
+          "label": "Tuliza mwili wangu",
+          "sub": "Punguza sauti kwanza."
+        },
+        "makeSense": {
+          "label": "Nielewe hilo",
+          "sub": "Nisaidie kuelewa kinachoendelea."
+        },
+        "beHeard": {
+          "label": "Nisikilizwe tu",
+          "sub": "Ninahitaji kuliachilia kutoka kichwani mwangu."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Inajenga kitu kwa ajili ya ulichotaja tu…",
+      "resetEyebrow": "Urejeshaji wa dakika 2",
+      "journalEyebrow": "Swali la jarida",
+      "circleEyebrow": "Chumba cha hili",
+      "circleTitle": "Kikundi cha wenzako kinakutana kuzunguka hili",
+      "circleBody": "Watu halisi, wakikaa na mambo yanayofanana. Hauhitaji kuzungumza.",
+      "findACircle": "Pata kikundi",
+      "theraEyebrow": "Lifikirie pamoja",
+      "theraTitle": "Lifikirie na Thera",
+      "theraBody": "Leta hili kwenye mazungumzo. Limejazwa tayari na ulichotaja.",
+      "openThera": "Fungua Thera",
+      "start": "Anza",
+      "write": "Andika",
+      "unsafeNotice": "Ikiwa hii si salama sasa hivi, gusa hapa kwa msaada wa dharura.",
+      "heading": "Njia yako kwa dakika chache zinazokuja",
+      "youChose": "Umechagua \"{{label}}\". Tutaendelea hatua moja kwa wakati. Simama wakati wowote unapohitaji.",
+      "insight": "Ufahamu",
+      "attemptCount": "Jaribio {{count}}/3",
+      "triedSoFar": "Umejaribu kitu {{count}} hadi sasa.",
+      "triedSoFar_plural": "Umejaribu vitu {{count}} hadi sasa.",
+      "saveForLater": "Hifadhi njia yangu kwa baadaye"
+    },
+    "escalation": {
+      "heavy": "Tumejaribu mambo machache na bado ni mzito. Hilo linastahili zaidi ya ninavyoweza kushika.",
+      "reachOut": "Tafadhali fikia mtu anayeweza kukaa nawe kwa njia nisiyoweza mimi.",
+      "talkToTherapist": "Ongea na mtaalamu wako",
+      "findSupport": "Pata msaada",
+      "getCrisisHelp": "Pata msaada wa dharura sasa"
+    },
+    "feelCheck": {
+      "heading": "Unajisikiaje sasa?",
+      "subheading": "Hakuna jibu sahihi. Tutaendelea ikiwa unahitaji.",
+      "better": "Bora",
+      "same": "Sawa",
+      "worse": "Mbaya zaidi"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Data imesawazishwa",
+    "dataSyncedDescription": "Kujisajili {{count}} kumesawazishwa kwa mafanikio.",
+    "dataSyncedDescription_plural": "Kujisajili {{count}} kumesawazishwa kwa mafanikio."
+  },
+  "sprintDayContent": {
+    "dayLabel": "Siku {{day}}",
+    "intensityLow": "Chini",
+    "intensityMedium": "Wastani",
+    "intensityHigh": "Juu",
+    "day1": {
+      "instructions": "Orodhesha mambo hadi 3 yanayokusumbua kwa kweli sasa hivi. Weka alama ya ukali kwa kila moja.",
+      "placeholder": "Kinachokusumbua ni nini?",
+      "add": "Ongeza"
+    },
+    "day2": {
+      "instructions": "Fanya mazoezi ya kupumua 4-7-8: Vuta hewa sekunde 4, shikilia sekunde 7, toa hewa sekunde 8. Kamilisha mizunguko 4.",
+      "startBreathing": "Anza Kupumua",
+      "continue": "Endelea",
+      "completedCycles": "✓ Kazi nzuri kukamilisha mizunguko yote 4!"
+    },
+    "day3": {
+      "instructions": "Wazo gani hasi linaendelea kurudi? Andika wazo la kiotomatiki linalocheza mara kwa mara.",
+      "placeholder": "mfano, 'Sitoshi' au 'Hakuna kinachofanikiwa kamwe'",
+      "followUp": "Utafanya kazi na wazo hili tena kesho."
+    },
+    "day4": {
+      "instructions": "Chukua wazo hasi ulilotambua jana na ujenge mbadala uliosawazishwa.",
+      "originalThoughtLabel": "Wazo la asili",
+      "originalThoughtPlaceholder": "Wazo hasi la kiotomatiki...",
+      "balancedAlternativeLabel": "Mbadala uliosawazishwa",
+      "balancedAlternativePlaceholder": "Njia ya kuona hili iliyo halisi zaidi, iliyosawazishwa..."
+    },
+    "day5": {
+      "instructions": "Tambua vichochezi vyako binafsi. Hali gani, watu gani, au matukio gani vinaamsha mwitikio wako wa msongo?",
+      "placeholder": "Ongeza kichochezi...",
+      "add": "Ongeza"
+    },
+    "day6": {
+      "instructions": "Andika kinachosema mkosoaji wako wa ndani, kisha kiandike tena kwa huruma.",
+      "innerCriticLabel": "Mkosoaji wa ndani anasema...",
+      "innerCriticPlaceholder": "mfano, 'Wewe daima unaharibu mambo'",
+      "compassionateRewriteLabel": "Uandikaji upya wa huruma",
+      "compassionateRewritePlaceholder": "mfano, 'Unafanya bora yako kwenye hali ngumu'"
+    },
+    "day7": {
+      "instructions": "Umefanikiwa kupitia wiki! Tutafakari kinachobadilika.",
+      "questions": [
+        "Nini kilichokushangaza wiki hii?",
+        "Zoezi lipi lilisaidia zaidi?",
+        "Utaendelea kufanya nini?"
+      ]
+    },
+    "finalReflectionLabel": "Tafakari ya mwisho",
+    "optionalThoughtsLabel": "Mawazo yoyote? (si lazima)",
+    "reflectionPlaceholder": "Andika chochote ungependa kukumbuka...",
+    "saving": "Inahifadhi...",
+    "completeSprint": "Kamilisha Sprint 🎉",
+    "completeDay": "Kamilisha Siku",
+    "thoughtPrefix": "Wazo: {{thought}}",
+    "reframedPrefix": "Asili: {{original}} → Limerekebishwa: {{reframed}}",
+    "triggersPrefix": "Vichochezi: {{triggers}}",
+    "criticCompassionPrefix": "Mkosoaji: {{critic}} → Huruma: {{compassion}}"
+  },
+  "focusContext": {
+    "title": "Swali la haraka",
+    "subtitle": "Hii inanisaidia kukupatia hatua zinazofaa kwa kweli. Si lazima kabisa.",
+    "placeholder": "Andika kiasi unachotaka...",
+    "skip": "Ruka",
+    "next": "Inayofuata",
+    "done": "Imekamilika",
+    "progress": "Swali {{current}} la {{total}}",
+    "prompts": {
+      "relationships": "Kuna nini kinachoendelea na {{label}}? Sentensi moja au mbili zinanisaidia kukuelekeza kwenye hatua sahihi.",
+      "loss_and_change": "Unaweza kushiriki kidogo kuhusu {{label}}? Hata maneno machache yanasaidia kubuni hii kwako.",
+      "identity_and_meaning": "Nini kinajitokeza kuhusu {{label}} kwako sasa hivi?",
+      "work_and_money": "Nini kinachoendelea na {{label}}? Kadri unavyokuwa maalum zaidi, hatua zako zitakuwa za manufaa zaidi.",
+      "trauma_and_past": "Ungependa kushiriki chochote kuhusu {{label}}? Tu kinachohisi sawa. Hii inanisaidia kujibu kwa njia inayofaa kwa kweli.",
+      "parenthood": "Kuna nini kinachoendelea na {{label}}?",
+      "big_life_moments": "Niambie kidogo kuhusu {{label}}. Inaonekana vipi kwako?",
+      "hidden_struggles": "Ikiwa unajihisi huru, kuna chochote kuhusu hili ungependa nijue? Hauhitaji kushiriki maelezo. Hata hisia ya jumla inasaidia."
+    }
+  },
+  "billingReceiptsCard": {
+    "heading": "Malipo na risiti",
+    "empty": "Hakuna malipo kutoka mtaalamu wako bado.",
+    "fetchError": "Haikuweza kupakia risiti zako za malipo. Tafadhali jaribu tena.",
+    "download": "Pakua risiti",
+    "statusUnpaid": "Haijalipwa",
+    "statusPaid": "Imelipwa",
+    "statusWaived": "Imesamehewa",
+    "pdf": {
+      "title": "Risiti ya Kipindi",
+      "generatedOn": "Imetengenezwa tarehe {{date}}",
+      "therapist": "Mtaalamu",
+      "client": "Mteja",
+      "sessionDate": "Tarehe ya kipindi",
+      "cptCode": "Msimbo wa CPT",
+      "diagnosisCode": "Msimbo wa utambuzi",
+      "amount": "Kiasi",
+      "paymentStatus": "Hali ya malipo",
+      "disclaimer": "Risiti hii inatolewa kwa ajili ya uwasilishaji wako wa marejesho ya bima. Theralink haiwasilishi madai au kuhakikisha marejesho."
+    }
+  },
+  "wellbeingBand": {
+    "struggling": "Anapambana",
+    "gettingBy": "Anaendelea",
+    "doingWell": "Anafanya vizuri",
+    "legend100": "Kwenye kiwango hiki cha 0-100: 0-39 anapambana · 40-69 anaendelea · 70-100 anafanya vizuri.",
+    "legend10": "Kwenye kiwango hiki cha 0-10: chini ya 4 anapambana · 4-6 anaendelea · 7 na zaidi anafanya vizuri."
+  },
+  "intakeForm": {
+    "title": "Fomu ya ujio",
+    "description": "Shiriki mahangaiko yanayojitokeza, historia, na malengo na mtaalamu wako.",
+    "intro": "Hii inamsaidia {{name}} kuelewa unaloileta kwenye tiba kabla ya kipindi chako cha kwanza.",
+    "yourTherapist": "mtaalamu wako",
+    "notFound": "Hatukuweza kupata muunganiko huo.",
+    "back": "Rudi kwa Mtaalamu Wangu",
+    "presentingConcerns": {
+      "label": "Kinachokuleta kwenye tiba ni nini?",
+      "hint": "Mahangaiko, dalili, au hali unayotaka msaada kwayo.",
+      "placeholder": "mfano, wasiwasi unaojijenga kwa miezi michache, matatizo ya usingizi..."
+    },
+    "relevantHistory": {
+      "label": "Historia inayofaa",
+      "hint": "Tiba ya zamani, utambuzi, matukio makubwa ya maisha. Chochote kinachofaa.",
+      "placeholder": "mfano, nilimwona mtaalamu mwaka 2022 kwa majonzi, hakuna utambuzi wa awali..."
+    },
+    "medications": {
+      "label": "Dawa za sasa",
+      "hint": "Dawa zozote unazotumia sasa, ikiwa zinafaa.",
+      "placeholder": "mfano, hakuna, au orodhesha dawa na kipimo"
+    },
+    "safety": {
+      "label": "Mazingatio ya usalama",
+      "hint": "Chochote mtaalamu wako anapaswa kujua kukuweka salama. Acha tupu ikiwa hakuna.",
+      "placeholder": "mfano, hakuna kwa sasa"
+    },
+    "goals": {
+      "label": "Malengo yako kwa tiba",
+      "hint": "Maendeleo yangeonekana vipi kwako?",
+      "placeholder": "mfano, kujihisi nimezidiwa kidogo siku kwa siku, kuelewa vizuri zaidi mielekeo yangu..."
+    },
+    "consentLabel": "Ninakubali kupokea tiba kutoka {{name}} kupitia Theralink na kuelewa taarifa hii itashirikiwa nao.",
+    "consentRequired": "Tafadhali thibitisha idhini yako kabla ya kuwasilisha.",
+    "submit": "Wasilisha fomu ya ujio",
+    "saving": "Inawasilisha…",
+    "submittedTitle": "Fomu ya ujio imewasilishwa",
+    "submittedDesc": "Mtaalamu wako anaweza sasa kuona hii kabla ya kipindi chako kijacho.",
+    "saveError": "Haikuweza kuhifadhi fomu yako ya ujio. Tafadhali jaribu tena."
+  },
+  "intakeFormCard": {
+    "title": "Msaidie mtaalamu wako kukufahamu",
+    "description": "Jaza fomu fupi ya ujio na mahangaiko yako yanayojitokeza, historia, na malengo kwa {{name}}.",
+    "start": "Anza fomu ya ujio",
+    "submittedOn": "Fomu ya ujio imewasilishwa {{date}}",
+    "edit": "Hariri"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Kitu kipya kujaribu",
+    "dismiss": "Ondoa",
+    "features": {
+      "library": {
+        "title": "Chunguza Maktaba",
+        "description": "Masomo yaliyoelekezwa kuhusu hisia, usingizi, kujithamini na zaidi. Chagua njia inayofaa unachofanyia kazi.",
+        "cta": "Vinjari Maktaba"
+      },
+      "circles": {
+        "title": "Jiunge na Kikundi",
+        "description": "Vipindi vya kikundi kidogo na watu wanaopitia mambo yanayofanana, vikiongozwa na msimamizi.",
+        "cta": "Tazama Vikundi vilivyo wazi"
+      },
+      "toolkit": {
+        "title": "Jaribu Kifurushi cha Zana",
+        "description": "Mazoezi mafupi, ya vitendo kwa wasiwasi, kufikiria kupindukia, na nyakati ngumu. Chagua moja na ujaribu sasa.",
+        "cta": "Fungua Kifurushi cha Zana"
+      },
+      "thera": {
+        "title": "Ongea na Thera",
+        "description": "Mwenzi wa AI wa Theralink yupo wakati wowote unapotaka kulifikiria kitu.",
+        "cta": "Anza mazungumzo"
+      },
+      "wellbeing_goal": {
+        "title": "Weka lengo la kuzingatia",
+        "description": "Chagua eneo moja kufanyia kazi na ufuatilie mwendo halisi kulinganisha na mahali pako pa kuanzia.",
+        "cta": "Weka lengo la kuzingatia"
+      },
+      "assessments": {
+        "title": "Fanya tathmini ya haraka",
+        "description": "PHQ-9, GAD-7 na nyingine zinakupatia msingi wazi zaidi kufuatilia mabadiliko kwa muda.",
+        "cta": "Fanya tathmini"
+      },
+      "journal": {
+        "title": "Andika tafakari",
+        "description": "Maandishi ya jarida marefu zaidi, ya maswali mawili. Tofauti na kujisajili kwa haraka, kwa wakati kitu kinahitaji nafasi zaidi.",
+        "cta": "Andika tafakari"
+      }
+    }
+  },
+  "launch": {
+    "paused": "Imesimamishwa",
+    "pausedBody": "Upo kwenye mapumziko. Siku hazihesabwi, na hakuna kilichofikia mwisho.",
+    "resume": "Endelea na lengo",
+    "writing": "Kuandika",
+    "exercises": "Mazoezi",
+    "skills": "Ujuzi",
+    "tracks": "Njia zilizoelekezwa",
+    "pickUp": "Endelea pale ulipoacha",
+    "resumeBtn": "Endelea"
+  }
+}

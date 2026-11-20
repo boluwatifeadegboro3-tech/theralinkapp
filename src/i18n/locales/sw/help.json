@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Pata Msaada Sasa",
+    "backToDashboard": "Dashibodi"
+  },
+  "emergency": {
+    "title": "Huduma za Dharura",
+    "description": "Piga simu nambari yako ya dharura ya eneo lako kwa msaada wa haraka wa hali zinazohatarisha maisha.",
+    "call": "Piga simu",
+    "police": "Polisi",
+    "ambulance": "Gari la wagonjwa",
+    "fire": "Zimamoto",
+    "crisis": "Simu ya Dharura",
+    "international": "Kimataifa",
+    "usCanada": "Marekani na Kanada",
+    "uk": "Uingereza",
+    "australia": "Australia",
+    "worksInEU": "Inafanya kazi Ulaya, na nchi nyingine nyingi",
+    "policeFireMedical": "Polisi, Zimamoto, Matibabu",
+    "emergencyServices": "Huduma za dharura",
+    "tapToCall": "Gusa nambari ili kupiga simu. Ikiwa hauhakika ni nambari gani kutumia, jaribu 112 (inafanya kazi katika nchi nyingi)."
+  },
+  "crisis": {
+    "title": "Msaada wa Dharura",
+    "subtitle": "Ikiwa unakabiliwa na hatari ya haraka, piga simu huduma za dharura",
+    "hotlines": "Simu za Dharura",
+    "text": "Msaada wa Ujumbe",
+    "chat": "Mazungumzo Mtandaoni",
+    "emergencyNotice": "Ikiwa unajisikia hauna usalama, unafikiria kujidhuru, au unaweza kumdhuru mtu mwingine, wasiliana na nambari yako ya dharura ya eneo lako mara moja. Theralink hawezi kutoa huduma za dharura."
+  },
+  "grounding": {
+    "title": "Mbinu za Kutuliza",
+    "subtitle": "Jaribu mbinu hizi rahisi kukusaidia kutuliza mfumo wako wa neva hivi sasa.",
+    "tip1": "Pumua kwa polepole: vuta pumzi kwa sekunde 4, toa pumzi kwa sekunde 6 (rudia mara 5).",
+    "tip2": "Taja vitu 5 unavyoviona, 4 unavyohisi, 3 unavyosikia.",
+    "tip3": "Hamia mahali salama zaidi, penye mwanga zaidi ikiwezekana.",
+    "breathing": "Kupumua kwa Sanduku",
+    "breathingDesc": "Vuta pumzi sekunde 4, shikilia sekunde 4, toa sekunde 4, shikilia sekunde 4",
+    "fiveSenses": "Mbinu ya 5-4-3-2-1",
+    "fiveSensesDesc": "Tambua vitu 5 unavyoviona, 4 unavyosikia, 3 unavyohisi, 2 unavyonusa, 1 unavyoonja",
+    "coldWater": "Maji Baridi",
+    "coldWaterDesc": "Mwagia maji baridi usoni mwako au shikilia barafu"
+  },
+  "resources": {
+    "title": "Rasilimali za Msaada",
+    "articles": "Makala",
+    "videos": "Video",
+    "apps": "Programu Zinazopendekezwa",
+    "findSupportHeading": "Pata msaada ulipo",
+    "inCountry": "Rasilimali katika {{country}}",
+    "globalResources": "Rasilimali za Kimataifa",
+    "byCountry": "Rasilimali kwa Nchi",
+    "visitWebsite": "Tembelea Tovuti",
+    "varyByCountry": "Huduma za dharura hutofautiana kwa nchi.",
+    "noResourcesNotice": "Ikiwa uko katika hatari ya haraka, wasiliana na nambari yako ya dharura ya eneo lako. Hatuna rasilimali maalum za dharura kwa {{country}} zilizoorodheshwa bado.",
+    "howToFind": "Jinsi ya kupata msaada wa karibu:",
+    "searchTip": "Tafuta \"[nchi yako] simu ya dharura\" au \"huduma ya simu ya afya ya akili\"",
+    "hospitalTip": "Wasiliana na hospitali za karibu au huduma za afya kwa msaada wa dharura wa afya ya akili",
+    "generalEmergencyTip": "Katika nchi nyingi, huduma za dharura za jumla (kama 911, 999, au 112) zinaweza kusaidia",
+    "findHelpline": "Pata Simu ya Msaada (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Tulia Sasa",
+    "subtitle": "Zana za udhibiti wa dharura",
+    "startExercise": "Anzisha Zoezi",
+    "breathe": "Pumua nami",
+    "youAreSafe": "Uko salama"
+  },
+  "professional": {
+    "title": "Msaada wa Kitaalamu",
+    "findTherapist": "Pata Mtaalamu",
+    "talkToSomeone": "Ongea na Mtu",
+    "scheduleSession": "Panga Kipindi"
+  },
+  "safety": {
+    "title": "Upangaji wa Usalama",
+    "warningSigns": "Dalili za Onyo",
+    "copingStrategies": "Mbinu za Kukabiliana",
+    "supportContacts": "Mawasiliano ya Msaada"
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Njia Zilizoelekezwa",
+    "backToDashboard": "Dashibodi"
+  },
+  "libraryPage": {
+    "pageTitle": "Maktaba · Theralink",
+    "pageDescription": "Masomo ya papo hapo na programu ndefu zaidi. Hakuna shinikizo la kozi. Gusa kinachosaidia sasa hivi.",
+    "heading": "Maktaba",
+    "backAriaLabel": "Rudi",
+    "description": "Mahali pa kurudi, si ratiba ya masomo. Hakuna chochote hapa kinachohitaji kukamilika. Gusa kinachosaidia sasa hivi.",
+    "programsTitle": "Programu",
+    "programsDescription": "Safari ndefu zaidi kupitia wasiwasi, hisia ya chini, udhibiti wa hisia, na zaidi. Soma kwa mpangilio wowote. Hakuna mfululizo wa kupoteza.",
+    "footer": "Unaruhusiwa kupita leo.",
+    "recentlyViewed": "Iliyotazamwa hivi karibuni",
+    "allCategories": "Vyote",
+    "bookmarkAdd": "Hifadhi",
+    "bookmarkRemove": "Imehifadhiwa",
+    "categories": {
+      "anxiety": "Wasiwasi",
+      "thinking": "Kufikiri",
+      "acceptance": "Kukubali",
+      "emotions": "Hisia",
+      "mood": "Hali ya Hisia",
+      "burnout": "Uchovu wa Kupindukia",
+      "sleep": "Usingizi",
+      "self-compassion": "Huruma kwa Nafsi",
+      "relationships": "Mahusiano",
+      "self-esteem": "Kujithamini",
+      "boundaries": "Mipaka",
+      "grief": "Majonzi",
+      "healthy-habits": "Tabia Njema",
+      "trauma-informed": "Msaada wenye Ufahamu wa Majeraha",
+      "loneliness": "Upweke",
+      "life-transitions": "Mabadiliko ya Maisha",
+      "work-and-money": "Kazi na Fedha",
+      "identity-and-meaning": "Utambulisho na Maana",
+      "parenting": "Ulezi"
+    }
+  },
+  "list": {
+    "recommended": "Inayopendekezwa kwako",
+    "allTracks": "Njia Zote",
+    "progress": "{{percent}}% imekamilika",
+    "modules": "moduli {{count}}",
+    "estimatedTime": "dakika {{minutes}}"
+  },
+  "module": {
+    "complete": "Kamilisha Moduli",
+    "markComplete": "Weka Alama Imekamilika",
+    "next": "Moduli Inayofuata",
+    "previous": "Iliyotangulia",
+    "practice": "Fanya Mazoezi Sasa",
+    "exercise": "Zoezi",
+    "content": "Maudhui",
+    "bookmark": "Weka Alama",
+    "bookmarked": "Ina Alama",
+    "silentMode": "Hali ya Kimya",
+    "lowEnergy": "Chaguo la Nguvu Kidogo",
+    "minimumAction": "Hatua Ndogo Inayofanyika"
+  },
+  "premium": {
+    "locked": "Maudhui ya Premium",
+    "upgrade": "Pandisha Kupata Ufikiaji",
+    "unlockAll": "Fungua Njia Zote"
+  },
+  "completion": {
+    "congratulations": "Hongera!",
+    "trackComplete": "Umekamilisha njia hii",
+    "nextSteps": "Nini Kinachofuata?",
+    "exploreMore": "Chunguza Njia Zaidi",
+    "returnToDashboard": "Rudi kwa Dashibodi"
+  },
+  "intro": {
+    "startTrack": "Anza Njia",
+    "continueTrack": "Endelea na Njia",
+    "about": "Kuhusu Njia Hii",
+    "whatYouWillLearn": "Utakachojifunza",
+    "duration": "Muda",
+    "difficulty": "Ugumu"
+  },
+  "feedback": {
+    "howWasIt": "Moduli hii ilikuwaje?",
+    "helpful": "Ya Msaada",
+    "notHelpful": "Haikuwa ya Msaada",
+    "neutral": "Haitofautiani",
+    "thankYou": "Asante kwa maoni yako!"
+  },
+  "pacing": {
+    "adaptive": "Kasi Inayobadilika",
+    "adjustedForYou": "Imerekebishwa kulingana na kiwango chako cha nguvu",
+    "capacity": "Uwezo wa Sasa"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Tutulie kabla ya kuendelea mbele.",
+    "slowMessage": "Tunachukua hatua pole pole. Hiyo ni sawa.",
+    "lowDaysCount": "Siku za nguvu kidogo zinahesabika. Hii inatosha kwa leo."
+  },
+  "trackDetailView": {
+    "backToTracks": "Rudi kwa Njia",
+    "importantSafetyNoteTitle": "Dokezo Muhimu la Usalama",
+    "crisisNoteBody": "Ikiwa uko katika dharura au unafikiria kujidhuru, tafadhali tumia ukurasa wa <1>Pata Msaada Sasa</1> kwa msaada wa haraka.",
+    "importantNoteTitle": "Dokezo Muhimu",
+    "addictionNoteBody": "Njia hii inasaidia kujitunza wewe mwenyewe pamoja na kupona, si badala ya matibabu ya kitaalamu. Baadhi ya uraibu unahitaji usimamizi wa kitiba kwa kuacha salama. Ikiwa unahitaji msaada maalum, tafadhali tafuta msaada kutoka mtoa huduma aliyehitimu au tembelea ukurasa wa <1>Pata Msaada</1>.",
+    "timeAnchorSuffix": "nukta ya {{anchor}}"
+  },
+  "names": {
+    "managing-anxiety": "Kudhibiti Wasiwasi",
+    "overcoming-depression": "Kushinda Msongo wa Mawazo",
+    "building-self-worth": "Kujenga Thamani ya Nafsi",
+    "healing-relationships": "Kuponya Mahusiano",
+    "beating-burnout": "Kushinda Uchovu wa Kupindukia",
+    "stopping-overthinking": "Kusimamisha Kufikiria Kupita Kiasi"
+  },
+  "bookmarkButton": {
+    "removedToast": "Imeondolewa kwenye vipendwa",
+    "addedToast": "Imeongezwa kwenye vipendwa",
+    "errorTitle": "Hitilafu",
+    "errorDescription": "Kuna hitilafu imetokea. Tafadhali jaribu tena.",
+    "saved": "Imehifadhiwa",
+    "ariaRemove": "Ondoa kwenye vipendwa",
+    "ariaAdd": "Ongeza kwenye vipendwa"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Tafuta nafasi ya kustarehe. Acha mabega yako yalegee.",
+      "t15": "Anza kuangalia upumuaji wako. Hakuna haja ya kuubadilisha.",
+      "t30": "Kwa kila pumzi unayotoa, legea kidogo zaidi.",
+      "t45": "Unafanya vizuri sana. Kuwa hapa tu.",
+      "t60": "Umefika katikati. Angalia jinsi mwili wako unavyojisikia sasa.",
+      "t75": "Acha mawazo yoyote yapite kama mawingu.",
+      "t90": "Rudisha umakini wako kwenye wakati huu.",
+      "t105": "Karibu kufika. Umedumu nalo."
+    },
+    "practiceComplete": "Mazoezi Yamekamilika",
+    "stayedPresent": "Umedumu ukiwa hapa kwa dakika {{minutes}}. Hilo linahitaji nguvu.",
+    "breatheIn": "Vuta pumzi...",
+    "hold": "Shikilia...",
+    "breatheOut": "Toa pumzi...",
+    "noPressure": "Hakuna shinikizo. Funga wakati wowote."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Tatizo la kucheza sauti",
+    "srLessonNumber": "Somo {{number}}: ",
+    "ttsLessonIntro": "Somo {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Zoezi: {{name}}. ",
+    "ttsPurposePrefix": "Lengo: {{purpose}}. ",
+    "ariaLoadingAudio": "Inapakia sauti",
+    "ariaPauseAudio": "Simamisha sauti",
+    "ariaPlayAudio": "Cheza sauti kwa somo hili",
+    "exerciseLabel": "Zoezi",
+    "purposeLabel": "Lengo: {{purpose}}",
+    "instructionsLabel": "Maelekezo"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Asubuhi",
+      "midday": "Mchana",
+      "evening": "Jioni",
+      "anytime": "Wakati Wowote"
+    },
+    "audioIssueTitle": "Tatizo la kucheza sauti",
+    "lessonFallbackTitle": "Somo {{number}}",
+    "lessonProgress": "Somo {{current}} la {{total}}",
+    "goToLesson": "Enda kwenye somo {{number}}",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "takeYourTime": "Chukua muda wako na kila somo.",
+    "whyThisHappens": "Kwa nini hii hutokea",
+    "whatToDo": "Nini cha kufanya",
+    "suggestedTime": "Muda unaopendekezwa: {{time}}",
+    "estimatedDuration": "~dakika 5",
+    "todaysAction": "Hatua ya leo",
+    "lowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika:",
+    "buildingPattern": "Kila wakati unapofanya mazoezi ya hili, unajenga mfumo akili yako inaweza kuutegemea.",
+    "enoughForNow": "Hii inatosha kwa sasa.",
+    "pause": "Simamisha",
+    "listen": "Sikiliza",
+    "ttsWhyThisHappens": "Kwa nini hii hutokea.",
+    "ttsWhatToDo": "Nini cha kufanya.",
+    "ttsLowEnergyPrefix": "Ikiwa leo inahisi nzito, hii bado inahesabika: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Je, hii ilisaidia leo?",
+    "subtitle": "Jibu lako la kweli linatusaidia kukusaidia vizuri zaidi.",
+    "yes": "Ndiyo",
+    "somewhat": "Kidogo",
+    "no": "Hapana",
+    "skip": "Ruka kwa sasa"
+  },
+  "moduleView": {
+    "backToTrack": "Rudi kwa {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Somo {{current}} la {{total}}",
+    "practiceWithGuidance": "Fanya Mazoezi na Mwongozo (dakika 2)",
+    "completed": "Imekamilika",
+    "markAsComplete": "Weka Alama Imekamilika"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Njia hii inasaidia na nini",
+      "midpoint": "Umefika katikati. kumbuka kwa nini ulianza",
+      "completion": "Umefanya. hapa ndio ulichokuwa unafanyia kazi"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Hili lilisaidia hapo awali ilipokuwa ngumu"
+  },
+  "timeAnchorBadge": {
+    "morning": "Nukta ya asubuhi",
+    "midday": "Urejeshaji wa mchana",
+    "evening": "Upumzishaji wa jioni",
+    "anytime": "Wakati wowote"
+  },
+  "trackCompletionScreen": {
+    "title": "Umekamilisha njia hii",
+    "showingUpCounts": "Kujitokeza kunahesabika. Umefanya kazi.",
+    "whatNext": "Nini kinachofuata?",
+    "repeatLater": "Rudia njia hii baadaye",
+    "repeatLaterDesc": "Rudi unapoihitaji",
+    "startNext": "Anza: {{trackName}}",
+    "recommendedNextStep": "Hatua inayopendekezwa inayofuata",
+    "joinCircle": "Jiunge na {{circleName}}",
+    "circleLabel": "Kikundi {{label}}",
+    "circleTime": "{{day}} saa {{time}}",
+    "spotsAvailable_one": "nafasi {{count}} inapatikana",
+    "spotsAvailable_other": "nafasi {{count}} zinapatikana",
+    "joinWaitlist": "Jiunge na orodha ya kusubiri",
+    "joinRelatedCircle": "Jiunge na kikundi cha wenzako kinachohusiana",
+    "connectWithOthers": "Ungana na wengine (si lazima)",
+    "returnToDashboard": "Rudi kwa dashibodi",
+    "days": {
+      "sunday": "Jumapili",
+      "monday": "Jumatatu",
+      "tuesday": "Jumanne",
+      "wednesday": "Jumatano",
+      "thursday": "Alhamisi",
+      "friday": "Ijumaa",
+      "saturday": "Jumamosi"
+    }
+  },
+  "trackFinder": {
+    "heading": "Tuambie unachopitia sasa hivi",
+    "placeholder": "Kwa mfano: Ninaendelea kuamka nikiwa na wasiwasi wa kazi",
+    "emptyText": "Hakuna kilicholingana na maneno hayo bado. Jaribu kutaja hisia, kama wasiwasi, maombolezo au uchovu wa kupindukia.",
+    "openLabel": "Fungua njia hii"
+  },
+  "trackIntro": {
+    "helpsWith": "Njia hii inasaidia na nini",
+    "forLabel": "Kwa:",
+    "disclaimer": "Hii ni maudhui ya kujisaidia, si tiba au huduma ya kitiba. Haifanyi utambuzi au matibabu ya hali. Ikiwa unahitaji msaada wa kitaalamu, tafadhali tafuta msaada kutoka mtoa huduma aliyehitimu.",
+    "defaultOutcome": "Njia hii inakusaidia kuelewa kinachoendelea na kuchukua hatua ndogo kukabiliana vizuri zaidi na maisha ya kila siku.",
+    "whoItsFor": {
+      "anxiety": "Mtu yeyote anayepata wasiwasi au mawazo ya hofu mara kwa mara",
+      "depression": "Mtu yeyote anayepitia hisia ya chini au kujihisi hakuunganika",
+      "stress": "Mtu yeyote anayejihisi amezidiwa au ananyanyuliwa",
+      "transition": "Mtu yeyote anayepitia mabadiliko makubwa ya maisha au kutokuwa na uhakika",
+      "relationships": "Mtu yeyote anayefanya kazi kwenye mahusiano bora na wengine",
+      "grief": "Mtu yeyote anayeshughulikia hasara au mwisho muhimu",
+      "selfWorth": "Mtu yeyote anayefanya kazi kwenye uhusiano wake na nafsi yake",
+      "sleep": "Mtu yeyote anayepambana na kupumzika au mifumo ya usingizi",
+      "addiction": "Mtu yeyote anayefanya kazi kurejesha udhibiti juu ya mifumo ya uraibu au ya kulazimika",
+      "default": "Mtu yeyote anayetafuta msaada laini na wa vitendo"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "moduli {{completed}} za {{total}}"
+  },
+  "trackToolsSection": {
+    "title": "Zana za Njia",
+    "availableCount": "(zinapatikana {{count}})",
+    "backToTools": "← Rudi kwa zana",
+    "intro": "Zana maalum kusaidia safari yako kupitia njia hii.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Ngazi ya Kukabiliana",
+          "description": "Kabiliana na hofu hatua kwa hatua kwa maendeleo yanayofuatiliwa"
+        },
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Chunguza na urekebishe mawazo ya wasiwasi kwa kutumia CBT"
+        },
+        "worryTime": {
+          "name": "Mratibu wa Muda wa Wasiwasi",
+          "description": "Weka wasiwasi kwenye kipindi maalum ili usidhibiti siku yako yote"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Uchunguzi wa Uchovu wa Kupindukia",
+          "description": "Pima uchovu wako wa kupindukia kwa vipimo 3 vya kliniki"
+        },
+        "energyAudit": {
+          "name": "Ukaguzi wa Nguvu",
+          "description": "Ramani kinachokunyonya na kinachorejesha nguvu zako kila siku"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Rekodi ya Uamsho wa Tabia",
+          "description": "Panga shughuli zinazoleta furaha na umilisi"
+        },
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Pinga mawazo hasi ya kiotomatiki kwa ushahidi"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Mti wa Wasiwasi",
+          "description": "Amua kama wasiwasi unaweza kutekelezwa au unahitaji kuachwa"
+        },
+        "ruminationTimer": {
+          "name": "Kipima Muda cha Kuwazawaza",
+          "description": "Weka kuwazawaza kwenye kipindi cha dakika 10, kisha ubadilishe mwelekeo"
+        },
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Vunja mzunguko kwa kuchunguza ushahidi wa mawazo yako"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Rekebisha mawazo ya msongo yasiyo ya msaada au ya kusababisha hofu kubwa"
+        },
+        "worryTime": {
+          "name": "Mratibu wa Muda wa Wasiwasi",
+          "description": "Weka kufikiri kwa msongo kwenye kipindi maalum"
+        },
+        "energyAudit": {
+          "name": "Ukaguzi wa Nguvu",
+          "description": "Tambua kinachokunyonya nguvu na urejeshe uwiano"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Mifano ya Mawasiliano",
+          "description": "Maandishi yaliyotayarishwa kwa mazungumzo magumu"
+        },
+        "boundaryBuilder": {
+          "name": "Mjenzi wa Mipaka",
+          "description": "Fafanua, fanya mazoezi, na fuatilia mipaka yako ya kibinafsi"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Mtafsiri wa Mkosoaji wa Ndani",
+          "description": "Badilisha ukosoaji mkali wa nafsi kuwa lugha ya huruma kwa nafsi"
+        },
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Pinga imani ambazo mkosoaji wako wa ndani anazitumia dhidi yako"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "Ujuzi wa TIPP",
+          "description": "Mbinu ya kifiziolojia ya DBT. punguza hisia zinazozidi kwa haraka"
+        },
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Chunguza mawazo yanayosababisha kutokuwa na udhibiti wa hisia"
+        },
+        "ruminationTimer": {
+          "name": "Kipima Muda cha Kuwazawaza",
+          "description": "Weka mawazo ya hisia yanayozunguka kwenye kipindi chenye kikomo cha muda"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Kifuatiliaji cha Kujiamini Kijamii",
+          "description": "Weka na fuatilia changamoto ndogo za kijamii kujenga kujiamini"
+        },
+        "innerCriticTranslator": {
+          "name": "Mtafsiri wa Mkosoaji wa Ndani",
+          "description": "Shughulikia sauti ya kujikosoa inayofanya hali za kijamii kuwa ngumu zaidi"
+        },
+        "communicationTemplates": {
+          "name": "Mifano ya Mawasiliano",
+          "description": "Maandishi ya kuanzisha na kudumisha mazungumzo"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Mratibu wa Vipindi vya Umakini",
+          "description": "Vipindi vya mtindo wa Pomodoro na rekodi ya usumbufu kulinda kazi ya kina"
+        },
+        "ruminationTimer": {
+          "name": "Kipima Muda cha Kuwazawaza",
+          "description": "Zuia mizunguko ya akili kutoharibu umakini wako"
+        },
+        "worryTime": {
+          "name": "Mratibu wa Muda wa Wasiwasi",
+          "description": "Weka wasiwasi unaovuruga pembeni usiingilie umakini"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Karatasi ya Utayari wa Mabadiliko",
+          "description": "Tambua hatua yako ya mabadiliko na unachohitaji kuendelea mbele"
+        },
+        "worryTree": {
+          "name": "Mti wa Wasiwasi",
+          "description": "Tenganisha kutokuwa na uhakika kunakoweza kutekelezwa na mambo nje ya udhibiti wako"
+        },
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Pinga kufikiri kwa hofu kubwa kuhusu maana ya mabadiliko"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Kipima Muda cha Kuelea na Hamu",
+          "description": "Mbinu iliyoelekezwa ya dakika 15 kupita hamu kali bila kutenda juu yake"
+        },
+        "behavioralActivation": {
+          "name": "Rekodi ya Uamsho wa Tabia",
+          "description": "Badilisha tabia zinazochochewa na hamu na shughuli chanya"
+        },
+        "thoughtChallenger": {
+          "name": "Mchunguzi wa Mawazo",
+          "description": "Pinga mawazo ya kujihalalishia yanayotangulia kurudi nyuma"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Programu za kujisaidia zilizopangwa na moduli zilizobuniwa na wataalamu.",
+    "riskFlagNotice": "Ufikiaji wa njia umezuiwa kwa muda. Tafadhali tembelea ukurasa wa Pata Msaada.",
+    "saveProgressError": "Imeshindwa kuhifadhi maendeleo yako. Tafadhali jaribu tena.",
+    "saveFeedbackError": "Imeshindwa kuhifadhi maoni yako, lakini maendeleo yako bado yamerekodiwa.",
+    "premiumGate": {
+      "title": "Njia Zilizoelekezwa ni Kipengele cha Premium",
+      "description": "Fungua njia zote za kujisaidia zilizoelekezwa na moduli zilizopangwa kukusaidia kujenga ujuzi wa kudumu.",
+      "features": [
+        "Njia 6+ za mafunzo zilizopangwa",
+        "Moduli zilizobuniwa na wataalamu",
+        "Ufuatiliaji wa maendeleo na alama za mafanikio",
+        "Kasi ya kibinafsi"
+      ]
+    }
+  }
+}
