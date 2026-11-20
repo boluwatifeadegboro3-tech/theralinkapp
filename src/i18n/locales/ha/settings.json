@@ -1,0 +1,584 @@
+{
+  "title": "Saituna",
+  "save": "Ajiye Canje-canje",
+  "saving": "Ana ajiyewa...",
+  "saved": "An ajiye canje-canje cikin nasara",
+  "securitySettings": {
+    "title": "Aminci",
+    "description": "Sarrafa saitunan aminci na asusunka.",
+    "otherDevices": "Wasu na'urori",
+    "otherDevicesDescription": "Fita daga duk zaman sai wannan",
+    "signingOut": "Ana fitawa…",
+    "signOutOthers": "Fita daga wasu",
+    "password": "Kalmar Sirri",
+    "passwordDescription": "Canza kalmar sirrin asusunka",
+    "change": "Canza",
+    "changePasswordTitle": "Canza Kalmar Sirri",
+    "changePasswordDescription": "Shigar da sabuwar kalmar sirri don asusunka.",
+    "newPassword": "Sabuwar Kalmar Sirri",
+    "newPasswordPlaceholder": "Shigar da sabuwar kalmar sirri",
+    "showPasswordAria": "Nuna kalmar sirri",
+    "hidePasswordAria": "Ɓoye kalmar sirri",
+    "confirmPassword": "Tabbatar Kalmar Sirri",
+    "confirmPasswordPlaceholder": "Tabbatar sabuwar kalmar sirri",
+    "cancel": "Soke",
+    "updating": "Ana sabuntawa...",
+    "updatePassword": "Sabunta Kalmar Sirri",
+    "error": "Kuskure",
+    "toastSignedOutOthersTitle": "An fita daga wasu na'urori",
+    "toastSignedOutOthersDescription": "An ƴare kowane zaman dabam. Wannan na'urar na nan an shiga.",
+    "toastSignOutFailedDescription": "Ba a iya fita daga wasu na'urori ba. Don Allah a sake gwadawa.",
+    "toastPasswordTooShortTitle": "Kalmar sirri gajarta ƴwarai",
+    "toastPasswordTooShortDescription": "Kalmar sirri dole ta kasance aƴalla haruffa 6.",
+    "toastPasswordsDontMatchTitle": "Kalmomin sirri ba daidai suke ba",
+    "toastPasswordsDontMatchDescription": "Don Allah a tabbatar dukkan kalmomin sirri biyu daidai suke.",
+    "toastPasswordUpdatedTitle": "An sabunta kalmar sirri",
+    "toastPasswordUpdatedDescription": "An canza kalmar sirrinka cikin nasara.",
+    "toastUpdateFailedDescription": "Ba a iya sabunta kalmar sirri ba. Don Allah a sake gwadawa."
+  },
+  "profile": {
+    "title": "Bayanin Kanka",
+    "description": "Sarrafa asusunka da zaɴukanka.",
+    "email": "Imel",
+    "nickname": "Laƴabi",
+    "nicknameLabel": "Laƴabi (na zaɴi)",
+    "nicknamePlaceholder": "Ta yaya za mu yi maka maraba?",
+    "memberSince": "Memba tun {{date}}",
+    "unknownDate": "Ba a sani ba",
+    "stats": {
+      "checkIns": "Rajistoci",
+      "modules": "Sassa",
+      "circles": "Circles"
+    }
+  },
+  "profilePage": {
+    "title": "Bayanin Kai",
+    "description": "Asalin Theralink naka da ci gabanka.",
+    "focusAreas": "Wuraren Mayar Hankali",
+    "focusAreasSelected": "{{count}} an zaɴa. Taɴa don sabuntawa.",
+    "focusAreasEmpty": "Gaya wa Theralink abin da kake ɗauke dashi yanzu.",
+    "settingsLinkTitle": "Saituna",
+    "settingsLinkDescription": "Zaɴuka, sanarwa, sirri, aminci da ƴari.",
+    "connectTherapist": "Haɗu da mai ba da shawarwarin kwantar da hankali",
+    "theraTone": "Yadda Thera take yin magana dakai",
+    "founderView": "Kallon wanda ya kafa →",
+    "couldNotSaveNickname": "Ba a iya ajiye laƴabi ba",
+    "couldNotSaveLocation": "Ba a iya ajiye wuri ba",
+    "couldNotSave": "Ba a iya ajiyewa ba",
+    "invalidNickname": "Laƴabi mara inganci",
+    "invalidNicknameDescription": "Laƴabi na iya ƴunshe da haruffa, lambobi, tazara, alamun ɗan gajeren layi, da layukan ƴasa kawai.",
+    "settingsSaved": "An ajiye saituna",
+    "settingsSavedDescription": "An ajiye canje-canjenka.",
+    "genericError": "Kuskure",
+    "genericErrorDescription": "Wani abu bai yi daidai ba."
+  },
+  "subscription": {
+    "title": "Rajista",
+    "description": "Sarrafa rajistar Theralink naka"
+  },
+  "goals": {
+    "title": "Saitunan Manufa",
+    "description": "Sabunta wuraren mayar hankali da manufofinka"
+  },
+  "location": {
+    "title": "Wuri & Yankin Lokaci",
+    "country": "Ƴasa",
+    "timezone": "Yankin Lokaci",
+    "cardTitle": "Wuri",
+    "cardDescription": "An yi amfani dashi don nuna albarkatun gaggawa masu dacewa da lokutan zaman.",
+    "countryPlaceholder": "Zaɴi ƴasarka",
+    "timezonePlaceholder": "Zaɴi yankin lokacinka",
+    "timezoneHint": "Lokutan zaman circle na takwarori za a nuna su a yankin lokacinka."
+  },
+  "notifications": {
+    "title": "Sanarwa",
+    "description": "Sarrafa yadda da lokacin da kake karɴar sanarwa",
+    "checkInReminder": "Tunatarwar rajista ta yau da kullum",
+    "checkInTime": "Lokacin tunatarwa",
+    "circleReminders": "Tunatarwar zaman circle",
+    "weeklySummary": "Taƴaitaccen ci gaban mako-mako",
+    "milestones": "Sanarwar nasarori"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Saitunan sanarwa · Theralink",
+    "pageDescription": "Sarrafa zaɴukan sanarwarka.",
+    "heading": "Saitunan sanarwa",
+    "subheading": "Sarrafa tunatarwa, zuga, da imel da Theralink take aika maka.",
+    "couldNotSave": "Ba a iya ajiyewa ba"
+  },
+  "appearance": {
+    "title": "Kamanni",
+    "description": "Daidaita yadda Theralink take kama",
+    "theme": "Jigo",
+    "themeLight": "Haske",
+    "themeDark": "Duhu",
+    "themeSystem": "Tsarin Na'ura",
+    "voice": "Murya",
+    "voiceDescription": "Zaɴi murya don karantawa da ƴarfi"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Jigo",
+    "themeCardDescription": "Haske, duhu, ko bi saitin na'urarka.",
+    "themeLight": "Haske",
+    "themeDark": "Duhu",
+    "themeSystem": "Tsarin Na'ura",
+    "voiceCardTitle": "Murya",
+    "voiceCardDescription": "Zaɴi murya don karantawa da ƴarfi.",
+    "voiceSamplePhrase": "Wannan misali ne na yadda nake sauti. Ina nan don jagoranta ka a tafiyar lafiyar raini.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Muryar mace mai dumi, mai natsuwa",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Muryar namiji mai taushi",
+    "loading": "Ana loda...",
+    "stop": "Tsaida",
+    "preview": "Kallon Gaba",
+    "voiceDisclaimer": "Muryoyin AI ta hanyar ElevenLabs. Yana komawa zuwa muryar burauza idan bata samuwa.",
+    "textSizeCardTitle": "Girman Rubutu",
+    "textSizeCardDescription": "Mayar da rubutu a dukkan manhajar ƴanana ko babba, ba tare da ya shafi girman burauzarka ba.",
+    "textSizeSmall": "Ƴarami",
+    "textSizeMedium": "Matsakaici",
+    "textSizeLarge": "Babba",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Harshe",
+    "description": "Zaɴi harshen da kake so",
+    "current": "Harshen yanzu",
+    "select": "Zaɴi harshe"
+  },
+  "tone": {
+    "title": "Yadda Thera take yin magana dakai",
+    "description": "Thera da tsare-tsarenka na yau da kullum na bin waɗannan. Canza su a kowane lokaci.",
+    "saving": "Ana ajiyewa",
+    "saved": "An Ajiye",
+    "nameLabel": "Me za mu kira ka?",
+    "namePlaceholder": "Sunanka, laƴabi, komai",
+    "pronounsLabel": "Kalmomin jinsinka",
+    "pronounsCustomPlaceholder": "Ko rubuta naka",
+    "preferNotToSay": "Ina zaɴar kada na faɗa",
+    "languagePrefsLabel": "Zaɴukan harshe",
+    "languagePrefsHint": "Zaɴi har zuwa 2. Thera za ta bi su koyaushe. Bari a fili idan babu zaɴi.",
+    "options": {
+      "plain_language": {
+        "label": "Harshen sauƴi",
+        "hint": "Babu kalmomin asibiti ko jiyya na musamman."
+      },
+      "gender_neutral": {
+        "label": "Kalmomin da ba su nuna jinsi ba",
+        "hint": "Guji kalmomin jinsi gaba ɗaya."
+      },
+      "no_toxic_positivity": {
+        "label": "Tsallake ƴarfafawa da ƴarfi",
+        "hint": "Babu \"za ka iya\" ko farin ciki da aka tilasta."
+      },
+      "direct": {
+        "label": "Yi magana kai tsaye dani",
+        "hint": "Faɗi abin. Ƴasan budewa mai taushi."
+      },
+      "no_diagnosis_language": {
+        "label": "Guji kalmomin gano cuta",
+        "hint": "Bayyana gogewa, ba sunaye ba."
+      },
+      "shorter_replies": {
+        "label": "Riƴe amsoshi gajeru",
+        "hint": "Ƴan jimloli, ba sakin layi ba."
+      },
+      "tough_love": {
+        "label": "Na yarda da ƴauna ƴauri",
+        "hint": "Thera na iya zama mai gaskiya kai tsaye lokacin da nuna alama zai taimaka fiye da ta'aziyya. Ba a lokacin tattaunawar aminci koyaushe ba."
+      }
+    },
+    "saveFailedTitle": "Ajiyewa ta kasa"
+  },
+  "circles": {
+    "title": "Circles Na",
+    "description": "Sarrafa membobin circle naka"
+  },
+  "privacy": {
+    "title": "Sirri & Bayani",
+    "description": "Sarrafa bayaninka da saitunan sirri"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Sauke bayanaina",
+    "description": "Samu kwafin duk abin da ka ajiye a Theralink - rajistoci, bincike, tarihin Mayar Hankali na Yau, ayyukan da aka kammala da shigarwar kayan aiki - a matsayin PDF.",
+    "downloadPdf": "Sauke a matsayin PDF",
+    "preparing": "Ana shiryawa...",
+    "exportReadyTitle": "Bayaninka a shirye yake",
+    "exportReadyDesc": "Saukarwa zai fara kai tsaye.",
+    "exportFailedTitle": "Ba a iya shirya bayaninka ba",
+    "exportFailedDesc": "Wani abu bai yi daidai ba. Don Allah a sake gwadawa.",
+    "pdf": {
+      "title": "Bayanan Theralink Naka",
+      "exported": "An fitar: {{date}}",
+      "account": "Asusu: {{account}}",
+      "noRecords": "Babu rikodin.",
+      "sections": {
+        "profile": "Bayanin Kai",
+        "checkIns": "Rajistoci",
+        "assessments": "Bincike na Asibiti",
+        "focusRecommendations": "Tarihin Mayar Hankali na Yau",
+        "actionCompletions": "Ayyukan Da Aka Kammala",
+        "toolEntries": "Shigarwar Kayan Aiki"
+      }
+    }
+  },
+  "security": {
+    "title": "Aminci",
+    "description": "Kalmar sirri da aminci na asusu",
+    "changePassword": "Canza Kalmar Sirri"
+  },
+  "moreFeatures": {
+    "title": "Ƴarin Fasaloli",
+    "description": "Bincika ƴarin zaɴuƴan tallafi",
+    "findTherapist": "Nemo Mai Ba da Shawarwarin Kwantar da Hankali",
+    "enterprisePortal": "Taron Kamfani"
+  },
+  "consoleAccess": {
+    "title": "Samun Dama Zuwa Taro",
+    "description": "Kana da damar ƴwararru akan wannan dandali.",
+    "therapistPortal": "Taron Mai Ba da Shawarwarin Kwantar da Hankali",
+    "moderatorConsole": "Taron Mai Kulawa",
+    "adminConsole": "Taron Admin"
+  },
+  "dangerZone": {
+    "title": "Yankin Haɗari",
+    "description": "Ayyukan asusu da ba za a mayar baya ba",
+    "deleteAccount": "Share Asusu",
+    "deleteWarning": "Ba za a iya mayar da wannan aiki baya ba. Dukkan bayaninka za a share su har abada."
+  },
+  "aiConsentSettings": {
+    "intro": "Kai ne ka zaɴi me AI na Theralink zai iya yi. Waɗannan saitunan an tilasta su akan sabobinmu, ba a cikin manhajar kawai ba. Ba a taɴa amfani da abun cikinka don horar da samfurin AI ba.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Tallafin AI (Thera)",
+        "description": "Kashe don tsaida dukkan fasalolin AI. Babu abin da ka rubuta da za a aika zuwa samfurin AI yayin da wannan yake kashe."
+      },
+      "personalization": {
+        "title": "Shawarwari na musamman",
+        "description": "Yana baiwa Thera damar amfani da rajistocinka da tunaninka don tsara Mayar Hankali na Yau da fahimta."
+      },
+      "memory": {
+        "title": "Tuna abubuwa tsakanin zamuna",
+        "description": "Yana ajiye gajerun bayanai game da abin da yake da mahimmanci dakai don kada ka maimaita kanka."
+      },
+      "therapistSharing": {
+        "title": "Raba taƴaitawa da mai ba ni shawarwarin kwantar da hankali",
+        "description": "Yana aiki ne kawai idan an haɗa ka da mai ba da shawarwarin kwantar da hankali. Yana sarrafa taƴaitawar zaman ta atomatik."
+      },
+      "toolkitSharing": {
+        "title": "Raba ayyukan Kayan Aiki & Moments dani tare da mai ba ni shawarwarin kwantar da hankali",
+        "description": "Yana aiki ne kawai idan an haɗa ka da mai ba da shawarwarin kwantar da hankali kuma an kunna raba a sama. An kashe shi tun farko. Sabbin atisayen Kayan Aiki da Moments ba za su kasance a shirin zaman ba sai ka kunna wannan."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Bayar da rahoton kwaro",
+    "description": "Gaya mana me bai yi daidai ba. Rahotonka na zuwa kai tsaye ga ƴungiyar Theralink.",
+    "placeholder": "Me ya faru? Wane shafi? Me kake tsammani?",
+    "emailLink": "Ko aika mana imel tare da abin haɗawa",
+    "sending": "Ana aikawa…",
+    "submit": "Aika rahoto",
+    "errors": {
+      "tooShort": "Don Allah a bayyana matsalar da ƴari.",
+      "notSignedIn": "Dole ne ka shiga don bayar da rahoton kwaro."
+    },
+    "toasts": {
+      "sendFailed": "Ba a iya aika rahoto ba. Don Allah aika imel zuwa info@theralinkapp.me maimakon.",
+      "sent": "Na gode. An aika rahotonka zuwa ƴungiyar."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Taimako & tallafi",
+    "emailSupport": "Tallafi ta imel",
+    "emailSupportDesc": "info@theralinkapp.me. muna amsawa cikin yini ɗaya na kasuwanci",
+    "contactForm": "Fom na tuntuɴa",
+    "contactFormDesc": "Aika mana saƴo tare da abubuwan haɗawa."
+  },
+  "circleMemberships": {
+    "title": "Circles Na",
+    "description": "Circles na tallafin takwarori da ka shiga.",
+    "loading": "Ana loda...",
+    "emptyState": "Ba ka shiga wani circle na takwarori tukuna.",
+    "browseCircles": "Bincika Circles",
+    "browseMoreCircles": "Bincika Ƴarin Circles",
+    "waitlistBadge": "Jerin Jira",
+    "leaveCircleAria": "Bar {{title}}",
+    "leaveDialog": {
+      "title": "Bar Circle?",
+      "description": "Ka tabbata kana son barin \"{{title}}\"? Za ka iya sake shiga daga baya, amma za ka iya kasancewa a jerin jira.",
+      "leaving": "Ana barin...",
+      "confirm": "Bar Circle"
+    },
+    "toasts": {
+      "errorTitle": "Kuskure",
+      "leaveFailed": "Ba a iya barin circle ba. Don Allah a sake gwadawa.",
+      "leftTitle": "An bar circle",
+      "leftDescription": "Ka bar \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Haɗu da mai ba da shawarwarin kwantar da hankali",
+    "descriptionConnected": "Ka haɗu tuni. Duk abin da ka zaɴa raba na zuwa gare su.",
+    "descriptionNotConnected": "Kana da gayyata daga mai ba ka shawarwarin kwantar da hankali? Ƴara hanya ko lamba a nan.",
+    "connectedWithPrefix": "An haɗu da",
+    "defaultTherapistName": "mai ba ka shawarwarin kwantar da hankali",
+    "view": "Duba",
+    "findTherapist": "Ko nemo mai ba da shawarwarin kwantar da hankali"
+  },
+  "dangerZoneCard": {
+    "title": "Yankin Haɗari",
+    "description": "Share asusunka zai mayar da bayaninka ba tare da suna ba. Ana iya riƴe rajistocin da suka shafi aminci.",
+    "deleteAccount": "Share Asusu",
+    "notAuthenticatedError": "Ba a tabbatar ba",
+    "genericError": "Wani abu bai yi daidai ba.",
+    "dialog": {
+      "title": "Share Asusu?",
+      "description": "Ba za a iya mayar da wannan aiki baya ba. Bayanin bayanin kanka za a mayar dashi ba tare da suna ba, amma ana iya riƴe rajistocin da suka shafi aminci don bin doka.",
+      "deleting": "Ana sharewa...",
+      "confirm": "Eh, Share Asusuna"
+    },
+    "toasts": {
+      "deletedTitle": "An share asusu",
+      "deletedDescription": "An share asusunka har abada.",
+      "errorTitle": "Kuskure"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Samuwa",
+    "sectionHeading": "A iya samunka ga sababbin abokan ciniki",
+    "sectionDescription": "Theralink na iya jera ka a shafinmu na jama'a na 'Nemo mai ba da shawarwarin kwantar da hankali'. Kai ne ka sarrafa ko za a jera ka. Canje-canje na aiki nan take.",
+    "listMeLabel": "Jera ni a shafin Nemo Mai Ba da Shawarwarin Kwantar da Hankali na Theralink",
+    "liveBadge": "Mai Aiki",
+    "allFieldsRequired": "Dukkan filayen suna buƴata don zama mai aiki. Gyare-gyare suna ajiyewa kuma suna sake fitowa nan take.",
+    "displayNameLabel": "Sunan jama'a",
+    "photoLabel": "Hoto",
+    "modalityLabel": "Hanya",
+    "modalityPlaceholder": "misali Integrative",
+    "regionLabel": "Yanki ko birni (Birtaniya)",
+    "regionPlaceholder": "misali London, Manchester",
+    "bioLabel": "Bayani na jama'a (jimloli 2, haruffa 280 mafi yawa)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Harsunan da ake magana dasu",
+    "accreditationBodyLabel": "Hukumar tabbatarwa",
+    "accreditationBodyPlaceholder": "misali BACP",
+    "accreditationNumberLabel": "Lambar rijista",
+    "showAccreditationLabel": "Nuna tabbatarwa ta a fili",
+    "focusAreasLabel": "Abin da nake taimakawa dashi",
+    "focusAreasPlaceholder": "Ƴara naka (misali Damuwa bayan haihuwa). Danna Enter",
+    "sessionFormatLabel": "Tsarin zaman",
+    "acceptingClientsLabel": "A yanzu ina karɴar sababbin abokan ciniki",
+    "saving": "Ana ajiyewa…",
+    "saveChanges": "Ajiye canje-canje",
+    "saveAndGoLive": "Ajiye kuma fara aiki",
+    "deleteProfileButton": "Share bayanina na jama'a",
+    "deleteProfileHint": "Yana cire ka daga Nemo Mai Ba da Shawarwarin Kwantar da Hankali kuma yana share bayanin jama'arka. Asusunka ya rage ba a canza ba.",
+    "confirmDeleteProfile": "Share bayaninka na jama'a?\n\nWannan zai cire ka daga Nemo Mai Ba da Shawarwarin Kwantar da Hankali kuma ya share bayanin jama'arka (hoto, bayani, wuraren mayar hankali, da ƴari). Asusunka da bayanin sirri ba a shafa su ba. Za ka iya sake ƴirƴirar jerinka a kowane lokaci."
+    ,
+    "modalitySuggestions": [
+      "Integrative",
+      "CBT",
+      "Psychodynamic",
+      "Mai mayar hankali kan mutum",
+      "Humanistic",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "Turanci",
+      "Mutanen Espanya",
+      "Faransanci",
+      "Jamusanci",
+      "Italiyanci",
+      "Fotigal",
+      "Yaren Poland",
+      "Larabci",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Cantonese"
+    ],
+    "sessionFormats": {
+      "in_person": "Da kansa",
+      "online": "Kan Layi",
+      "both": "Dukansu"
+    },
+    "toasts": {
+      "updateFailedTitle": "Ba a iya sabunta jerinka ba",
+      "notChangedTitle": "Jerinka bai canza ba",
+      "notChangedDescription": "Don Allah a sake gwadawa, ko tuntuɴi tallafi a info@theralinkapp.me idan yana ci gaba da faruwa.",
+      "liveTitle": "Kana aiki a Nemo Mai Ba da Shawarwarin Kwantar da Hankali",
+      "liveAddDetails": "Ƴara bayaninka a ƴasa domin abokan ciniki su ga cikakken bayani.",
+      "removedTitle": "An cire daga shafin jama'a",
+      "removedDescription": "Ba za ka bayyana a Nemo Mai Ba da Shawarwarin Kwantar da Hankali ba.",
+      "uploadFailedTitle": "Ɗorawa ta kasa",
+      "allFieldsRequiredTitle": "Dukkan filaye suna buƴata",
+      "allFieldsRequiredDescription": "Don Allah a kammala kowane filin kafin fara aiki.",
+      "bioTooLongTitle": "Bayani dogo ƴwarai",
+      "bioTooLongDescription": "Don Allah a riƴe bayaninka ƴasa da haruffa 280.",
+      "errorTitle": "Kuskure",
+      "savedNotListedTitle": "An ajiye, amma ba a jera ba",
+      "liveClientsDescription": "Abokan ciniki za su iya samunka kuma su aika maka saƴo yanzu.",
+      "profileDeletedTitle": "An share bayanin jama'a",
+      "profileDeletedDescription": "Ba ka cikin jerin Nemo Mai Ba da Shawarwarin Kwantar da Hankali kuma.",
+      "savedTitle": "An ajiye canje-canje",
+      "savedDescription": "An sabunta bayanin jama'arka."
+    },
+    "saved": "An Ajiye"
+  },
+  "notificationSettingsCard": {
+    "title": "Sanarwa",
+    "description": "Zaɴi sabuntawar da kake son karɴa.",
+    "dailyQuote": {
+      "label": "Lokaci don yau",
+      "description": "Gajeren tunani da gayyata mai taushi don yin rajista, a lokacin da ka zaɴa a ƴasa"
+    },
+    "circleReminders": {
+      "label": "Tunatarwar Zaman Circle",
+      "description": "Samu sanarwa kafin zaman circle na takwarorinka"
+    },
+    "weeklySummary": {
+      "label": "Taƴaitaccen Ci Gaba na Mako-mako",
+      "description": "Taƴaitaccen tafiyar lafiyar raini na mako-mako, ranar Lahadi a lokacin da ka zaɴa a ƴasa"
+    },
+    "milestones": {
+      "label": "Nasarorin Matakai",
+      "description": "Yi murna lokacin da ka kai sabon matakin"
+    },
+    "checkinReminder": {
+      "label": "Tunatarwar Rajista ta Yau da Kullum",
+      "description": "Zuga mai taushi don kammala rajistarka ta yau da kullum, a lokacin da ka zaɴa a ƴasa"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Yaushe za mu tuntuɴe ka?",
+    "description": "Zaɴi daidai lokacin don tunatarwar rajistarka ta yau da kullum, lokacin yau, da taƴaitaccen ci gaba na mako-mako. Zuga mai taushi, bisa jadawalinka, ba namu ba.",
+    "sendLabel": "Aika tunatarwata a",
+    "helperText": "A lokacinka na gida ({{timezone}}). Kunna ko kashe tunatarwa daban-daban a sama.",
+    "toasts": {
+      "saveFailedTitle": "Ba a iya ajiyewa ba",
+      "saved": "An Ajiye"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Share Tarihin Rajista",
+    "clearHistoryDescription": "Share dukkan rajistocin yanayin raini har abada",
+    "clearButton": "Share",
+    "retentionNotice": "Ana iya riƴe wasu bayanai da suka shafi aminci don bin ƴa'idojin dandali.",
+    "dialog": {
+      "title": "Share Tarihin Rajista?",
+      "description": "Wannan zai share dukkan rajistocin yanayin raini naka har abada. Ba za a iya mayar da wannan aiki baya ba. Bayanin yanayinka da fahimta za a sake saita su.",
+      "clearing": "Ana sharewa...",
+      "confirm": "Eh, Share Tarihi"
+    },
+    "toasts": {
+      "clearedTitle": "An share rajistoci",
+      "clearedDescription": "An share tarihin rajistarka.",
+      "errorTitle": "Kuskure",
+      "errorDescription": "Ba a iya share rajistoci ba. Don Allah a sake gwadawa."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Tunatarwa",
+    "unsupportedDescription": "Wannan na'ura ko burauza bata tallafawa sanarwa ba. Har yanzu za ka iya amfani da Theralink kamar yadda aka saba. Babu wani abu da ya dogara akan tunatarwa.",
+    "supportedDescription": "Zuga mai taushi akan wannan na'ura. Kai ne ka zaɴi lokaci, kuma za ka iya kashe komai da sauyi guda.",
+    "master": {
+      "label": "Sanarwa",
+      "blockedDescription": "Burauzarka ta toshe shi. Ba da izinin sanarwa don Theralink a saitunan burauzarka domin kunna waɗannan.",
+      "enabledDescription": "Kunna tunatarwa don wannan na'ura."
+    },
+    "dailyReminder": {
+      "label": "Tunatarwar rajista ta yau da kullum",
+      "description": "Ana aikawa ne kawai idan baka yi rajista tukuna ba."
+    },
+    "reminderTime": {
+      "label": "Lokacin tunatarwa",
+      "description": "Ana aikawa a lokacinka na gida."
+    },
+    "weeklyProgress": {
+      "label": "Ci gaban mako-mako",
+      "description": "Kallo na safiyar Lahadi na yadda makonka ya tafi."
+    },
+    "focusReminders": {
+      "label": "Tunatarwar mayar hankali",
+      "description": "Lokacin da mayar hankalin da ka zaɴa ya kai ƴarshen lokacinsa."
+    },
+    "toasts": {
+      "notEnabledTitle": "Ba a kunna sanarwa ba",
+      "blockedDescription": "Burauzarka na toshe sanarwa don Theralink. Za ka iya ba su izini a saitunan burauzarka.",
+      "genericFailDescription": "Ba mu iya kunna sanarwa a yanzu ba.",
+      "onTitle": "An kunna sanarwa",
+      "onDescription": "Za mu aika ne kawai abin da ka zaɴa a ƴasa.",
+      "offTitle": "An kashe sanarwa"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Lafiyar aminci",
+    "descriptionAllClear": "Komai yana kama mai kyau. Za mu sanar da kai idan akwai wani abu da yake buƴatar kulawa.",
+    "descriptionIssues": "Ƴan abubuwa da za ka iya gyara da taɴawa guda domin riƴe asusunka cikin aminci.",
+    "checking": "Ana duba asusunka…",
+    "allClear": "Komai Mai Kyau",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Ba a tabbatar da imel ba",
+        "detail": "Tabbatar da imel ɗinka domin dawo da asusunka idan ka taɴa rasa damar shiga."
+      },
+      "resendLink": "Sake aika hanya",
+      "sending": "Ana aikawa…",
+      "twoStepOff": {
+        "title": "Tabbatarwa ta mataki biyu a kashe take",
+        "detail": "Ƴara lamba daga manhajar tabbatarwa a kowane lokacin shiga."
+      },
+      "turnOn": "Kunna",
+      "staleSignIn": {
+        "title": "Lokaci mai tsawo tun lokacin da ka shiga",
+        "detail": "Ya zarce kwanaki 30. Sake shiga domin sabunta zamanka."
+      },
+      "reauthenticate": "Sake Tabbatarwa",
+      "changePassword": {
+        "title": "Sabunta kalmar sirrinka",
+        "detail": "Halin kyau kowane watanni ƴan kaɗan. Zaɴi wani abu mai tsayi kuma na musamman."
+      },
+      "change": "Canza"
+    },
+    "toasts": {
+      "verificationSentTitle": "An aika tabbatarwa",
+      "verificationSentDescription": "Duba {{email}} don hanyar.",
+      "resendFailedTitle": "Ba a iya sake aikawa ba"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Yawon shakatawar samfur",
+    "therapistDescription": "Bitar taronka: abokan ciniki, buƴatu, zamuna, bayanai, ayyuka da yadda za a samu ka.",
+    "clientDescription": "Bitar Theralink: rajistoci, Thera, kayan aikinka, hanyoyin da aka ja-goranta da ci gaba.",
+    "cta": "Sake yawon shakatawa"
+  },
+  "twoStepVerificationCard": {
+    "title": "Tabbatarwa ta mataki biyu",
+    "description": "Ƴara ƴarin lamba daga manhajar tabbatarwa a kowane lokacin shiga. An shawarta sosai don asusun masu ba da shawarwarin kwantar da hankali.",
+    "checking": "Ana dubawa…",
+    "enabledLabel": "An Kunna",
+    "turnOff": "Kashe",
+    "notEnabledLabel": "Ba A Kunna Ba",
+    "setUp": "Saita",
+    "confirmDisable": "Kashe tabbatarwa ta mataki biyu? Wannan yana rage aminci na asusunka.",
+    "qrAlt": "Lambar QR ta tabbatarwa ta mataki biyu",
+    "manualCodeLabel": "Ko shigar da wannan lamba da kanka:",
+    "codeLabel": "Lamba mai lamba 6",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Tabbatar & kunna",
+    "dialog": {
+      "title": "Saita tabbatarwa ta mataki biyu",
+      "description": "Scan lambar QR da manhajar tabbatarwa (1Password, Authy, Google Authenticator), sannan shigar da lambar mai lamba 6 da take nunawa."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "An kunna tuni",
+      "alreadyEnabledDescription": "Tabbatarwa ta mataki biyu a kunne take tuni don wannan asusu.",
+      "enrollFailedTitle": "Ba a iya fara rajista ba",
+      "enabledTitle": "An kunna tabbatarwa ta mataki biyu",
+      "enabledDescription": "Za a tambaye ka lamba lokacin shiga na gaba.",
+      "verificationFailedTitle": "Tabbatarwa ta kasa",
+      "disableFailedTitle": "Ba a iya kashewa ba",
+      "disabledTitle": "An kashe tabbatarwa ta mataki biyu"
+    }
+  }
+}

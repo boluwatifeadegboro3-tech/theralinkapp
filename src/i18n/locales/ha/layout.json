@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Sirri",
+    "terms": "Sharuɗɗa",
+    "contact": "Tuntuɓe mu",
+    "getHelp": "Nemi taimako"
+  },
+  "backToHome": "Koma Gida",
+  "secondaryContent": "Ƴan abubuwan ƙari",
+  "featureExplainer": {
+    "whatIsX": "Me ake nufi da {{title}}?",
+    "whatItIs": "Abin da yake",
+    "whatItDoes": "Abin da yake yi",
+    "whenToUseIt": "Lokacin da za a yi amfani da shi"
+  },
+  "nextStep": {
+    "eyebrow": "Mataki na gaba",
+    "defaultPrompt": "Me kake so ka yi na gaba?",
+    "checkIn": "Yi rajista",
+    "journal": "Rubuta game da wannan a diary",
+    "skill": "Gwada wata fasaha",
+    "circle": "Bincika Circle",
+    "dashboard": "Koma dashboard"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Dalilin wannan shafin"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Kyauta",
+    "premium": "Premium",
+    "premiumAnnual": "Premium na Shekara"
+  },
+  "features": {
+    "basicCheckins": "Rajistocin Thera 3 kowace rana",
+    "basicGrounding": "Kayan aikin kwantar da hankali & numfashi na asali",
+    "breathPacing": "Atisayen saurin numfashi",
+    "readOnlyContent": "Laburaren albarkatun lafiyar hankali",
+    "limitedSpiral": "Katsewar Spiral 1 kowace rana",
+    "limitedCalmNow": "Zaman Calm-Now 2 kowace rana",
+    "unlimitedAI": "Thera mara iyaka. abokin tafiyar AI naka yana tunawa da kai",
+    "fullSpiral": "Katsewar Spiral nan take. kowane lokaci, mara iyaka",
+    "unlimitedCalmNow": "Calm-Now a duk lokacin da kake buƙata. babu iyaka na yau da kullum",
+    "personalizedRegulation": "Daidaita motsin rai na musamman. an keɓance don abin da yake aiki da kai",
+    "contextAware": "Amsoshin da suka san mahallin kuma suke koyo daga kai",
+    "nightMode": "Tallafin dare. kullum yana nan lokacin da yafi wahala",
+    "humanCoaching": "Samun koci mutum ɗaya-da-ɗaya",
+    "prioritySupport": "Tallafi na farko & samun sabbin fasaloli da wuri",
+    "fourMonthsFree": "Watanni 4 kyauta. mafi kyawun daraja"
+  },
+  "upgrade": {
+    "title": "Haɓaka zuwa Premium",
+    "subtitle": "Buɗe cikakken kayan aikin lafiyar hankalinka",
+    "monthly": "Kowane Wata",
+    "yearly": "Kowace Shekara",
+    "save": "Ajiye {{percent}}%",
+    "perMonth": "/wata",
+    "perYear": "/shekara",
+    "subscribe": "Yi Rajista",
+    "currentPlan": "Tsarin Yanzu",
+    "earlyBird": "Farashin masu farkon shiga"
+  },
+  "gate": {
+    "title": "Fasalin Premium",
+    "description": "Wannan fasalin yana buƙatar rajistar Premium",
+    "unlock": "Buɗe da Premium",
+    "learnMore": "Ƙara Koyo"
+  },
+  "limit": {
+    "title": "An Kai Iyakar Amfani",
+    "aiMessages": "Ka yi amfani da rajistocin Thera naka na yau",
+    "spiral": "Ka kai iyakar Katsewar Spiral ta yau da kullum",
+    "calmNow": "Ka kai iyakar Calm-Now ta yau da kullum",
+    "upgradePrompt": "Haɓaka don samun dama mara iyaka"
+  },
+  "manage": {
+    "title": "Sarrafa Rajista",
+    "currentPlan": "Tsarin Yanzu",
+    "nextBilling": "Ranar Biyan Kuɗi na Gaba",
+    "cancel": "Soke Rajista",
+    "resume": "Sake Kunna Rajista",
+    "updatePayment": "Sabunta Hanyar Biyan Kuɗi"
+  },
+  "referral": {
+    "title": "Gayyaci Aboki",
+    "description": "Samu kwanaki {{days}} kyauta don kowane aboki da ya yi rajista",
+    "yourCode": "Lambar Gayyatarka",
+    "copy": "Kwafa Lamba",
+    "copied": "An Kwafa!",
+    "share": "Raba",
+    "referrals": "Gayyatocinka",
+    "pending": "A Jira",
+    "converted": "An Canza"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Katsewar Spiral",
+        "benefit": "Tallafin matsala mai tsanani mara iyaka lokacin da kake buƙatarsa sosai"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Dabarun kwantar da hankali na musamman mara iyaka"
+      },
+      "aiChat": {
+        "title": "Rajistocin AI",
+        "benefit": "Tattaunawa mara iyaka da abokin tafiyar AI naka"
+      }
+    },
+    "dailyLimitReached": "An Kai Iyakar Yau da Kullum",
+    "usedAllowance": "Ka yi amfani da iyakar {{feature}} ta yau da kullum.",
+    "resetsIn_one": "Zai sake farawa cikin awa {{count}}",
+    "resetsIn_other": "Zai sake farawa cikin awowi {{count}}",
+    "upgradeToPremium": "Haɓaka zuwa Premium",
+    "monthly": "Kowane Wata",
+    "annual": "Kowace Shekara",
+    "perYear": "/shekara",
+    "maybeLater": "Watakila daga baya"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Kuskure",
+    "checkoutErrorDesc": "An kasa fara biyan kuɗi. Don Allah a sake gwadawa.",
+    "manageErrorDesc": "An kasa buɗe sarrafa rajista.",
+    "premiumActive": "Premium Yana Aiki",
+    "renewsOn": "Zai sabunta a {{date}}",
+    "manageSubscription": "Sarrafa Rajista",
+    "upgradeToPremium": "Haɓaka zuwa Premium",
+    "unlimitedAiChat": "Hirar AI mara iyaka & ƴari",
+    "upgrade": "Haɓaka",
+    "premium": "Premium",
+    "monthly": "Kowane Wata",
+    "annual": "Kowace Shekara",
+    "perMonth": "/wata",
+    "perYear": "/shekara",
+    "subscribeMonthly": "Yi Rajista Kowane Wata",
+    "subscribeAnnually": "Yi Rajista Kowace Shekara"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Koci AI mara iyaka mai tunawa",
+      "unlimitedSpiralCalmNow": "Katsewar Spiral & Calm-Now mara iyaka",
+      "contextAware": "Amsoshi na musamman da suka san mahallin",
+      "nightMode": "Yanayin dare",
+      "priorityAccess": "Samun sabbin fasaloli da farko"
+    },
+    "welcomeTitle": "Barka da zuwa Premium! 🎉",
+    "thankYou": "Na gode da yin rajista! Yanzu kana da dama ga dukkan fasalolin premium.",
+    "unlockedFeatures": "Fasalolinka da aka buɗe:",
+    "receiptNotice": "An aika rasit zuwa imel ɗinka daga Stripe.",
+    "tryAiCoaching": "Gwada Koci AI Yanzu",
+    "continueToDashboard": "Ci gaba zuwa Dashboard"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "An kai iyakar yau da kullum",
+    "usedAllMessages": "Ka yi amfani da duk saƙonnin AI kyauta {{limit}} na yau. Haɓaka zuwa Premium don tattaunawa mara iyaka.",
+    "upgradeToPremium": "Haɓaka zuwa Premium",
+    "messagesLeft_one": "Saƙo {{count}} ya rage yau",
+    "messagesLeft_other": "Saƙonni {{count}} sun rage yau",
+    "upgrade": "Haɓaka"
+  },
+  "page": {
+    "meta": {
+      "title": "Rajista | Theralink",
+      "description": "Sarrafa rajistar Theralink naka."
+    },
+    "backToDashboard": "Koma dashboard",
+    "heading": "Rajista"
+  }
+}

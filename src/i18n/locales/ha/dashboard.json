@@ -1,0 +1,3545 @@
+{
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "Hakan na buƴatar ƴarfin hali don rubutawa. Ka kasance mai taushi da kanka yau.",
+        "Ambaci yadda kake ji shine mataki na farko. Ina nan.",
+        "Kwanaki masu wahala bangare ne na tafiya. Ka zo. hakan na da mahimmanci."
+      ],
+      "high_stress_checkin": [
+        "Kana ɗauke da abubuwa masu yawa yanzu. Gwada sake saita numfashi. yana taimakawa.",
+        "An lura da matsin lamba. Ko numfashi guda a hankali na iya canza abubuwa. Za ka iya yi shi.",
+        "Na gode da yin rajista da gaskiya. Huta lokacin da za ka iya."
+      ],
+      "good_checkin": [
+        "Ina son ganin wannan. Lokutan kamar haka na ƴima jin daɗinsu.",
+        "Kana yin aikin. kuma yana bayyana.",
+        "An rubuta rana mai kyau. Ci gaba da ginawa akai."
+      ],
+      "module_completed": [
+        "Kana ci gaba da zuwa. Hakan na da mahimmanci fiye da yadda kake tunani.",
+        "Sashe guda ƴari a baya. Ci gaban na gaskiya ne, ko da yake ƴanana.",
+        "Aiki mai kyau yau. Koyon wannan abu yana da wahala da gaske. kyakkyawan aiki."
+      ],
+      "streak_3": [
+        "Kwana 3 a jere. Wannan alama ce tana ginawa.",
+        "Tsayawa shine ikon sirri mafi shiru."
+      ],
+      "streak_7": [
+        "Mako guda cikakke. Ba saboda dole ba. saboda ka zaɴa.",
+        "Kwana bakwai. Wannan alƴawari na gaskiya ne. Ka yi fariya da hakan."
+      ],
+      "streak_14": [
+        "Makonni biyu na zuwa don kanka. Wannan wani abu ne.",
+        "Kwana 14. Hali yanzu naka ne."
+      ],
+      "streak_30": [
+        "Kwana 30. Duk abin da ya kawo ka nan. ka tsaya. Wannan shine komai.",
+        "Wata guda na zaɴar kanka. Ba jeri ba, canjin rayuwa ne."
+      ],
+      "challenge_completed": [
+        "An kammala ƴalubale. Ƴananan nasarori na haɗuwa zuwa babban canji.",
+        "An kammala. Ka zo a kowane mataki."
+      ],
+      "first_checkin": [
+        "Rajistarka ta farko. Barka da zuwa. Ina farin ciki kana nan.",
+        "Wannan mataki na farko yawanci shine mafi wahala. Ka yi shi."
+      ],
+      "trauma_checkin": [
+        "Kana cikin aminci yanzu. Numfashi guda a lokaci.",
+        "Hakan ƴarfin hali ne don ambatawa. Ba sai ka ɗauke dashi duka yau ba.",
+        "Ambatan abubuwa masu wahala na buƴatar ƴarfin hali na gaskiya. Ina nan tare dakai.",
+        "Ka zo duk da wannan nauyi akanka. Hakan na da mahimmanci."
+      ]
+    }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "Ana buɗe diary ɴinka…",
+    "backAriaLabel": "Baya",
+    "newJournalEntry": "Sabuwar shigarwar diary",
+    "saving": "Ana ajiyewa…",
+    "save": "Ajiye",
+    "titlePlaceholder": "Taken (na zaɴi)",
+    "pickedUpWhereYouLeftOff": "An ci gaba daga inda ka tsaya.",
+    "discard": "Watsar",
+    "bodyPlaceholder": "Rubuta duk abin da ke zuga hankalinka…",
+    "nothingToSave": "Babu abin ajiyewa",
+    "writeSomethingFirst": "Rubuta wani abu tukuna.",
+    "untitledEntry": "Shigarwa ba tare da taken ba",
+    "putDownWellDone": "✨ An sauke. Aiki mai kyau.",
+    "niceStart": "✨ Farawa mai kyau.",
+    "couldNotSave": "Ba a iya ajiyewa ba",
+    "preferGuidedReflection": "Kana son tambayoyi biyu da aka ja-goranta maimakon?"
+  },
+  "journalEntryPage": {
+    "backToHistory": "Tarihi",
+    "conversationAriaLabel": "Tattaunawar rajista",
+    "deleteEntryAriaLabel": "Share shigarwa",
+    "deleteThisEntry": "Share wannan shigarwa?",
+    "cannotBeUndone": "Ba za a iya mayar da wannan baya ba.",
+    "cancel": "Soke",
+    "delete": "Share",
+    "couldNotDelete": "Ba a iya sharewa ba",
+    "entryDeleted": "An share shigarwa",
+    "opening": "Ana buɗewa…",
+    "entryGone": "Wannan shigarwar ba ta nan kuma ba.",
+    "journalEntryDefaultTitle": "Shigarwar diary",
+    "nothingWritten": "Babu abin da aka rubuta a wannan shigarwa.",
+    "yourCheckIn": "Rajistarka",
+    "conversationAsItHappened": "Tattaunawar yadda ta faru.",
+    "morningCheckIn": "Rajista ta safe",
+    "afternoonCheckIn": "Rajista ta rana",
+    "eveningCheckIn": "Rajista ta yamma",
+    "nightCheckIn": "Rajista ta dare mai zurfi",
+    "noConversationSaved": "Babu tattaunawar da aka ajiye don wannan rajistar tsohuwa.",
+    "whatIHeard": "Abin da na ji",
+    "howItFelt": "Yadda ya ji",
+    "mood": "Yanayin Rai",
+    "stress": "Matsin Lamba",
+    "outOf10": "daga 10",
+    "moodLow": "ƴasa",
+    "moodMixed": "gauraye",
+    "moodSteady": "tsayayye",
+    "stressLow": "ƴasa",
+    "stressNoticeable": "mai bayyana",
+    "stressHigh": "babba",
+    "whatWasSuggested": "Abin da aka shawarta",
+    "markedHelpful": "Ka yiwa wannan alama a matsayin {{outcome}}.",
+    "helpfulOutcome": "mai amfani",
+    "notDifferentOutcome": "mara bambanci",
+    "aLittleHelpfulOutcome": "ƴan amfani",
+    "whatYouDid": "Abin da ka yi",
+    "saidThisHelped": "Ka ce wannan ya taimaka.",
+    "saidNotMuchChange": "Ka ce wannan bai canza da yawa ba.",
+    "completed": "An Kammala.",
+    "closingTheDay": "Rufe ranar",
+    "noAnswersSaved": "Babu amsoshin da aka ajiye don wannan aikin tsohuwa.",
+    "savedFromTool": "An ajiye daga kayan aikin Theralink",
+    "momentYouChose": "Lokaci da ka zaɴa riƴewa",
+    "reflectionDefaultTitle": "Tunani",
+    "nothingWrittenReflection": "Babu abin da aka rubuta a wannan tunani.",
+    "moodSummary": "Yanayin rai ya kasance {{word}} ({{score}}/10)",
+    "stressSummary": "Matsin lamba ya ji {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "Haka kuma ya zo",
+    "noticedInBody": "An lura dashi a jiki"
+  },
+  "reflectionsPage": {
+    "writeReflection": "Rubuta tunani",
+    "purpose": "Bayanin tsayi don fahimtar abin da kake fuskanta.",
+    "heading": "Tunanina",
+    "reflectionCount": "Tunani {{count}} an rubuta",
+    "reflectionCount_plural": "Tunani {{count}} an rubuta",
+    "privacyDefaultTitle": "Tunaninka na sirri ne tun farko",
+    "privacyDefaultBody": "Taɴa kullin akan duk shigarwa don raba ta da mai ba ka shawarwarin kwantar da hankali. Shigarwar da aka kulle na rage dakai kawai.",
+    "gotIt": "Na gane",
+    "searchPlaceholder": "Bincika tunani...",
+    "last7Days": "Kwana 7 na baya",
+    "last30Days": "Kwana 30 na baya",
+    "last90Days": "Kwana 90 na baya",
+    "allTime": "Dukkan Lokaci",
+    "noMatch": "Babu abin da ya dace da wannan bincike tukuna.",
+    "emptyHeading": "Fahimci abin da yau take ƴoƴarin gaya maka.",
+    "tryShorter": "Gwada gajeren magana ko wani ji dabam.",
+    "emptyDescription": "Tunani gajeren bayani ne don kanka bayan rajista. Abin da ka lura, abin da ya canza.",
+    "writeFirstReflection": "Rubuta tunaninka na farko",
+    "clearSearch": "Share bincike",
+    "makePrivate": "Mayar da sirri",
+    "shareWithTherapist": "Raba da mai ba da shawarwarin kwantar da hankali",
+    "sharedTapToMakePrivate": "An raba da mai ba da shawarwarin kwantar da hankali. taɴa don mayar da sirri",
+    "privateTapToShare": "Na sirri. taɴa don raba da mai ba da shawarwarin kwantar da hankali",
+    "shared": "An Raba",
+    "private": "Na Sirri",
+    "couldNotUpdateSharing": "Ba a iya sabunta raba ba",
+    "sharedTitle": "An raba da mai ba ka shawarwarin kwantar da hankali",
+    "madePrivateTitle": "An Mayar Zuwa Sirri",
+    "sharedDescription": "Mai ba ka shawarwarin kwantar da hankali yanzu na iya ganin wannan tunani.",
+    "madePrivateDescription": "Wannan tunani na sirri gareka kuma."
+  },
+  "reflectPage": {
+    "backAriaLabel": "Baya",
+    "defaultQ1": "Me ya kasance a zuciyarka yau?",
+    "defaultQ2": "Wane sashe na wannan yake jin raye fiye yanzu?",
+    "placeholder1": "Rubuta da yawa ko ƴasa kamar yadda kake so…",
+    "placeholder2": "Ɗauki lokacinka…",
+    "done": "An Kammala",
+    "saveReflection": "Ajiye tunani",
+    "savedTitle": "An Ajiye",
+    "savedDescription": "Tunaninka na cikin tarihinka.",
+    "couldNotSaveTitle": "Ba a iya ajiyewa ba",
+    "couldNotSaveDescription": "Don Allah a sake gwadawa.",
+    "defaultTitle": "Tunani"
+  },
+  "memoryPage": {
+    "heading": "<1>Tunawarka</1>",
+    "backAriaLabel": "Baya",
+    "intro": "Rikodi shiru na abin da kake ɗauke dashi: batutuwan da kake kullum dawowa gare su, abubuwan da ka rubuta, siffar makonnin da suka gabata.",
+    "whereYouAre": "Ina kake",
+    "thingsCaptured": "Abubuwan da ka kama",
+    "captureEmpty": "Duk abin da ka taɴa \"kama\" akai daga dashboard zai zo nan. Babu matsin lamba na rubuta da yawa.",
+    "empty": "(fanko)",
+    "deleteAriaLabel": "Share",
+    "couldNotDelete": "Ba a iya sharewa ba",
+    "whatYoureHereFor": "Abin da kake nan dominsa",
+    "update": "Sabunta",
+    "recurringThemes": "Batutuwan Da Suke Maimaitawa",
+    "themesEmpty": "Ƴan rajistoci ƴari kuma alamu za su fara bayyana a nan.",
+    "thingsWritten": "Abubuwan Da Ka Rubuta",
+    "writtenEmpty": "Babu komai a nan tukuna. Tunaninka da ka rubuta za su tattaru a nan yayin da kake yin rajista.",
+    "situations": {
+      "heading": "Yadda abubuwa suka tafi",
+      "notRelated": "Ba yanayin ɗaya ba"
+    },
+    "facts": {
+      "heading": "Abin da Theralink take tunawa",
+      "empty": "Babu abin da ake tunawa tukuna. Yana tattaruwa yayin da kake rubutawa da magana.",
+      "pinAriaLabel": "Danna a matsayin mai mahimmanci",
+      "unpinAriaLabel": "Cire dannawa",
+      "forgetAriaLabel": "Manta wannan",
+      "editAriaLabel": "Gyara kalmomi",
+      "saveEdit": "Ajiye",
+      "cancelEdit": "Soke",
+      "forgetConfirmTitle": "Manta wannan?",
+      "forgetConfirmBody": "Theralink bazai ƴara ambata wannan ba sai dai kayi kanka."
+    }
+  },
+  "insightsPage": {
+    "pageTitle": "Fahimtarka | Theralink",
+    "pageDescription": "Alamun da Theralink take lura dasu a rajistocinka naka.",
+    "heading": "Fahimtarka",
+    "whatWeCanSee": "Abin da za mu iya gani",
+    "intro": "Duk abin da ke nan daga rajistocinka naka ne. Babu abin da aka ƴima, kuma ba mu taɴa yanke hukuncin likitanci ba. Waɗannan alamu ne, ba gano cuta ba.",
+    "basedOn": "Bisa rajista {{count}}",
+    "basedOn_plural": "Bisa rajistoci {{count}}",
+    "howWeKnow": "Yadda muka sani",
+    "notEnoughYet": "Babu isashen bayani tukuna",
+    "notEnoughDescription": "Kana da rajista {{count}} har zuwa yanzu. Bayan ƴan ƴari, za mu iya fara bayyana abin da muke gani. Kuma bayan ƴan makonni, alamu na gaskiya.",
+    "notEnoughDescription_plural": "Kana da rajistoci {{count}} har zuwa yanzu. Bayan ƴan ƴari, za mu iya fara bayyana abin da muke gani. Kuma bayan ƴan makonni, alamu na gaskiya.",
+    "checkInNow": "Yi rajista yanzu",
+    "nothingNewTitle": "Babu sabo don bayar da rahoto",
+    "nothingNewDescription": "Babu abin da ya fito a wannan karon, kuma hakan sakamako ne mai kyau. Mun fi son faɗin babu kome fiye da ƴirƴirar wani abu.",
+    "earlyDays": "Kwanakin farko. Waɗannan bayani ne mai sauƴi maimakon alamu. Alamu na farawa bayyana bayan kusan rajistoci bakwai.",
+    "seeChanges": "Duba yadda kake canzawa cikin lokaci",
+    "confidence": {
+      "early": "Alama ta farko",
+      "emerging": "Alama mai tasowa",
+      "consistent": "Alama Tsayayye",
+      "description": "Bayani"
+    },
+    "weekdays": {
+      "0": "Lahadi",
+      "1": "Litinin",
+      "2": "Talata",
+      "3": "Laraba",
+      "4": "Alhamis",
+      "5": "Jumma'a",
+      "6": "Asabar"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Matakanka na asali",
+        "blurb": "Inda abubuwa yawanci suke zama a gareka."
+      },
+      "change": {
+        "label": "Abin da ya canza",
+        "blurb": "Motsi mai girman cancanci lura."
+      },
+      "pattern": {
+        "label": "Alamu",
+        "blurb": "Abubuwan da yawanci suke bayyana tare."
+      },
+      "context": {
+        "label": "Abin da yake sau da yawa nan",
+        "blurb": "Batutuwan da suke tafiya ta rajistocinka."
+      },
+      "helps": {
+        "label": "Abin da yake taimakawa",
+        "blurb": "An koya daga abin da ka gaya mana bayan haka."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Yanayin raini na yau da kullum",
+        "body": "A fadin rajistocinka, yanayin raini na zama kusa da {{value}} daga 10.",
+        "evidence": "Matsakaicin makin yanayin rai {{count}} da ka rubuta."
+      },
+      "baselineStress": {
+        "title": "Matsin lambarka na yau da kullum",
+        "body": "Matsin lambarka na zama kusa da {{value}} daga 10.",
+        "evidence": "Matsakaicin makin matsin lamba {{count}} da ka rubuta."
+      },
+      "baselineSleep": {
+        "title": "Barcinka na yau da kullum",
+        "body": "Kana yawan ƴimanta barcinka kusa da {{value}} daga 5.",
+        "evidence": "Matsakaicin amsoshin barci {{count}} da ka rubuta."
+      },
+      "change": {
+        "evidence": "Kwatanta rajistocinka {{recentCount}} na kwanan nan da {{earlierCount}} kafin su.",
+        "mood": {
+          "title": "Yanayin rai ya canza",
+          "better": "Yanayin rainka ya kasance mai kyau fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}.",
+          "harder": "Yanayin rainka ya kasance mai wahala fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}."
+        },
+        "stress": {
+          "title": "Matsin lamba ya canza",
+          "better": "Matsin lambarka ya kasance mai kyau fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}.",
+          "harder": "Matsin lambarka ya kasance mai wahala fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}."
+        },
+        "sleep": {
+          "title": "Barci ya canza",
+          "better": "Barcinka ya kasance mai kyau fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}.",
+          "harder": "Barcinka ya kasance mai wahala fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}."
+        },
+        "energy": {
+          "title": "Ƴarfi ya canza",
+          "better": "Ƴarfinka ya kasance mai kyau fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}.",
+          "harder": "Ƴarfinka ya kasance mai wahala fiye kwanan nan fiye da baya. Maki {{amount}} na motsi akan sikeli na maki {{scale}}."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} yawanci suna nauyi fiye",
+        "weekdayBody": "Matsin lambarka yakan zama babba a {{day}} (kusa da {{value}}) fiye da rana ta yau da kullum (kusa da {{base}}).",
+        "weekdayEvidence": "Bisa rajistocin {{day}} {{count}} idan aka kwatanta da matsakaicinka gaba ɗaya.",
+        "sleepMoodTitle": "Barci mafi kyau na bayyana tare da kwanaki mafi kyau",
+        "sleepMoodBody": "A kwanakin da kake ƴimanta barcinka mafi girma, yanayin rainka yakan kasance mafi girma ma.",
+        "sleepMoodEvidence": "Bisa rajistoci {{count}} inda ka rubuta barci da yanayin rai duka.",
+        "stressEnergyTitle": "Matsin lamba mafi girma na bayyana tare da ƴarfi mafi ƴasa",
+        "stressEnergyBody": "Lokacin da matsin lambarka yake babba, ƴarfinka yakan zama ƴasa a ranar ɗaya.",
+        "stressEnergyEvidence": "Bisa rajistoci {{count}} inda ka rubuta matsin lamba da ƴarfi duka."
+      },
+      "context": {
+        "feelingsTitle": "Abin da yake zuwa fiye akai-akai",
+        "feelingsBodySingle": "Wannan na zuwa fiye a rajistocinka: {{list}}.",
+        "feelingsBodyMultiple": "Waɗannan na zuwa fiye a rajistocinka: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} a {{count}} na {{total}} rajistoci",
+        "askTitle": "Abin da kake yawan tambaya game dashi",
+        "askBody": "Lokacin da kake yin rajista, kana yawan cewa abin da zai taimaka shine: {{answer}}.",
+        "askEvidence": "Ka zaɴi wannan a {{count}} na rajistocinka."
+      },
+      "helps": {
+        "feedbackTitle": "Yadda matakan da aka shawarta suke tasiri",
+        "feedbackBodyPositive": "Ka ce mataki da aka shawarta ya taimaka a {{helpful}} na lokutan {{answered}} da ka gaya mana.",
+        "feedbackBodyMixed": "Matakan da aka shawarta sun taimaka {{helpful}} na lokutan {{answered}} da ka gaya mana. Ya cancanci gwada wasu dabam.",
+        "feedbackEvidence": "Bisa amsoshinka na \"yaya kake ji yanzu?\" bayan rajista.",
+        "categoryTitle": "Irin matakin da kake kammalawa da gaske",
+        "categoryBody": "Kana yawan bin matakan {{category}} fiye.",
+        "categoryEvidence": "Ka kammala {{done}} na {{total}} matakan {{category}} a mayar hankalinka na yau da kullum."
+      }
+    }
+  },
+  "featureInfo": {
+    "checkIn": "Ɗauki daƴiƴoƴi 30 don rubuta yadda kake ji. Wannan na taimaka bin diddigin alamu cikin lokaci da keɴance gogewarka.",
+    "thera": "Yi magana da abokin tafiyar AI naka a kowane lokaci. Thera na saurara ba tare da hukunci ba kuma na bayar da jagora mai taushi lokacin da kake buƴatarsa.",
+    "tracks": "Hanyoyin koyo da aka tsara wanda ƴwararrun lafiyar hankali suka tsara. Yi aiki ta batutuwa kamar damuwa, gajiyar kai, ko alaƴoƴi a saurin da ya dace dakai.",
+    "circles": "Shiga zaman rukuni da aka kula dashi tare da wasu da suke fuskantar ƴalubale kamanta. Raba gogewa da koyi daga juna a wuri mai aminci.",
+    "assessments": "Tambayoyi da aka tabbatar da shaida (PHQ-9, GAD-7, WHO-5) don auna baƴin ciki, damuwa, da lafiyar rai cikin lokaci.",
+    "skillPractice": "Ƴanana atisaye kamar dabarun numfashi da kwantar da hankali. Atisaye na gina kayan aikin lafiyar hankalinka.",
+    "trends": "Duba yadda yanayin raini da matsin lambarka suke canzawa cikin lokaci. Alamu na taimaka maka fahimtar abin da yake shafar lafiyar raini.",
+    "focusAreas": "Fahimta da AI ta ƴirƴira game da ci gabanka da wuraren da za a fifita bisa manufofinka da rajistocinka.",
+    "dailyQuote": "Abun ciki mai ƴarfafawa na musamman bisa abin da kake aiki ta cikinsa.",
+    "favorites": "Samun sauƴin shiga zuwa fasahohi, sassa, ko kayan aiki da ka yiwa alama a matsayin abokin zama.",
+    "upcomingSession": "Zamanka na gaba na circle na takwarori da aka tsara. Shiga kai tsaye don tallafin rukuni.",
+    "weeklyProgress": "Hoton makonka: matsakaicin yanayin rai, matakan matsin lamba, da sassan da aka kammala idan aka kwatanta da makon da ya gabata.",
+    "continueTrack": "Ci gaba daga inda ka tsaya a hanyar koyo naka na yanzu.",
+    "referral": "Raba lambar gayyatarka da abokai. Ku biyu za ku samu kwanakin premium kyauta.",
+    "therapistConnection": "Haɗu da mai ba da shawarwarin kwantar da hankali mai lasisi don jagora ta ƴwararru tare da tafiyar taimakon kai naka.",
+    "therapistAssignments": "Ayyuka da atisaye da mai ba ka shawarwarin kwantar da hankali ya bayar don atisaye tsakanin zamuna.",
+    "therapistChat": "Aika saƴonni masu aminci zuwa mai ba ka shawarwarin kwantar da hankali da aka haɗa.",
+    "spiral": "Kayan aikin tallafin gaggawa na nan take. Na jagoranta ka ta numfashi, sarrafa tunani, da kwantar da hankali cikin ƴasa da minti 7.",
+    "insights": "Alamu da AI ta ƴirƴira daga rajistocinka, gano yanayi kuma bayar da shawarar wuraren mayar hankali."
+  },
+  "greeting": {
+    "morning": "Barka da safiya",
+    "afternoon": "Barka da rana",
+    "evening": "Barka da yamma",
+    "hello": "Sannu"
+  },
+  "status": {
+    "checkedIn": "Za ka iya yin rajista kuma a kowane lokaci yau. yanayin rai na canzawa.",
+    "notCheckedIn": "Fara ranarka da rajista mai sauri."
+  },
+  "riskWarning": {
+    "title": "Muna Kula Dakai",
+    "message": "Bisa amsoshinka na kwanan nan, muna son tabbata kana da tallafi. Don Allah duba albarkatunmu ko yi magana da wanda ka amince dashi."
+  },
+  "checkIn": {
+    "title": "Rajista Ta Yau da Kullum",
+    "description": "Yaya kake ji yau?",
+    "button": "Yi Rajista Yanzu",
+    "buttonAgain": "Ƴara wani tunani",
+    "complete": "Kammala Rajista",
+    "saving": "Ana ajiyewa...",
+    "moodQuestion": "Yaya yanayin rainka yake?",
+    "stressQuestion": "Yaya matsin lambarka yake?",
+    "feelingsQuestion": "Wadanne ji suka kasance?",
+    "feelingsOptional": "(na zaɴi)",
+    "reflectionPlaceholder": "Ɗauki ɗan lokaci don yin tunani...",
+    "characters": "{{current}}/{{max}} haruffa",
+    "privacyNotice": "Don Allah kada ka haɗa da sunaye, adiresoshi, ko bayanan gane asali.",
+    "alreadyCheckedIn": "Ka yi rajista tuni yau",
+    "alreadyCheckedInDesc": "Aiki mai kyau na ɗaukar lokaci don kanka! Koma gobe don rajistarka na gaba.",
+    "nextCheckIn": "Rajista ta gaba za ta samu cikin {{time}}",
+    "checkInComplete": "An Kammala Rajista!",
+    "checkInCompleteDesc": "Aiki mai kyau na ɗaukar lokaci don yin tunani yau. Tsayawa na gina sanin kai.",
+    "toastComplete": "An kammala rajista",
+    "toastCompleteDesc": "Aiki mai kyau na ɗaukar lokaci don yin tunani yau."
+  },
+  "prompts": {
+    "morning": "Yaya kake ji yayin da kake fara ranarka?",
+    "evening": "Yaya ranarka ta kasance gaba ɗaya?",
+    "default": "Yaya kake ji yanzu?",
+    "sunday": "Mene ne abu guda da kake son barin kafin sabon mako?",
+    "monday": "Mene ne ƴanana abu guda da kake son cimma wannan mako?",
+    "tuesday": "Me ya kasance a hankalinka kwanan nan?",
+    "wednesday": "Mene ne wani abu da ya kawo maka lokacin natsuwa kwanan nan?",
+    "thursday": "Yaya kake ji game da makon har zuwa yanzu?",
+    "friday": "Mene ne abu guda da kake marmari?",
+    "saturday": "Ta yaya ka kula da kanka wannan mako?"
+  },
+  "mood": {
+    "veryLow": "Ƴasa Sosai",
+    "low": "Ƴasa",
+    "neutral": "Daidai",
+    "good": "Mai Kyau",
+    "great": "Mai Kyau Sosai"
+  },
+  "stress": {
+    "veryCalm": "Natsu Sosai",
+    "calm": "Natsu",
+    "neutral": "Daidai",
+    "stressed": "Matsin Lamba",
+    "veryStressed": "Matsin Lamba Sosai"
+  },
+  "feelings": {
+    "anxious": "Damuwa",
+    "tired": "Gajiya",
+    "hopeful": "Fatan Alheri",
+    "overwhelmed": "An Mamaye",
+    "grateful": "Godiya",
+    "frustrated": "Takaici",
+    "calm": "Natsu",
+    "lonely": "Kaɗaici",
+    "sad": "Baƴin Ciki",
+    "focused": "Mayar Hankali"
+  },
+  "quickActions": {
+    "title": "Me kake buƴata yanzu?",
+    "anxious": "Ina damuwa",
+    "anxiousDesc": "Kwantar da hankali & natsuwa",
+    "stressed": "Ina matsin lamba",
+    "stressedDesc": "Sake saita numfashi",
+    "sad": "Ina baƴin ciki",
+    "sadDesc": "Yi magana da Thera",
+    "spiraling": "Ina faɗawa cikin zagayowa",
+    "spiralingDesc": "Tallafi na nan take",
+    "exploreAll": "Bincika dukkan fasaloli",
+    "dismiss": "Ina lafiya"
+  },
+  "walkthrough": {
+    "step1Title": "Fara Da Rajista",
+    "step1Desc": "Ɗauki daƴiƴoƴi 30 don rubuta yadda kake ji. Wannan na taimaka bin diddigin alamu kuma keɴance gogewarka.",
+    "step2Title": "Samu Tallafi A Kowane Lokaci",
+    "step2Desc": "Yi hira da Thera don jagora na nan take, ko gwada fasaha daga laburaren lokacin da kake buƴatar sake saita cikin sauri.",
+    "step3Title": "Zurfafa Da Hanyoyi",
+    "step3Desc": "Fara hanya da aka ja-goranta don gina fasahohi na dindindin. Kowace hanya na da gajerun sassa da ƴwararru suka tsara da za ka yi a saurin da ya dace dakai.",
+    "next": "Na Gaba",
+    "getStarted": "Fara"
+  },
+  "suggestions": {
+    "title": "Bisa Yadda Kake Ji",
+    "talkToThera": {
+      "title": "Yi Magana da Thera",
+      "description": "Wani lokaci yana taimakawa raba abin da kake ji da wani wanda yake saurara ba tare da hukunci ba.",
+      "whyHelps": "Bayyana motsin rai na ragewa ƴarfinsa.",
+      "action": "Fara tattaunawa"
+    },
+    "breathing": {
+      "title": "Atisayen Numfashi Mai Sauri",
+      "description": "Matsin lambarka ya ƴaru. Sake saita numfashi na daƴiƴoƴi 60 na iya taimakawa kunna amsarka ta natsuwa.",
+      "whyHelps": "Numfashi a hankali na kunna tsarin jijiyoyinka na parasympathetic.",
+      "action": "Gwada Yanzu"
+    },
+    "bodyScan": {
+      "title": "Bincikar Jiki Mai Taushi",
+      "description": "Lokacin da yanayin rai yake ƴasa, sake haɗuwa da jikinka na iya taimakawa. Wannan na ɗaukar ƴasa da minti 2.",
+      "whyHelps": "Saninsa jiki na katse zagayowar tunani.",
+      "action": "Fara Bincike"
+    },
+    "grounding": {
+      "title": "Kwantar da Hankali 5-4-3-2-1",
+      "description": "Hankalinka na kama cikewa. Wannan atisayen azanci na katse alamun tunanin damuwa.",
+      "whyHelps": "Kunna azancinka na jawo hankali daga damuwa.",
+      "action": "Natsar da Kanka"
+    },
+    "thoughtReset": {
+      "title": "Sake Saita Tunani",
+      "description": "Lokacin da tunani ya faɗa cikin zagayowa, atisayen numfashi mai tsari na iya taimakawa ƴirƴirar wuri a hankali.",
+      "whyHelps": "Ƴirƴirar wuri tsakanin tunani na ragewa mamayewa.",
+      "action": "Sake Saita"
+    },
+    "peerCircle": {
+      "title": "Haɗu da Wasu",
+      "description": "Ba sai ka tafiya ta wannan kaɴai ba. Shiga rukuni da aka kula dashi tare da wasu da suke fahimta.",
+      "whyHelps": "Haɗin zamantakewa ƴarfi ne mai girma akan kaɗaici.",
+      "action": "Duba Circles"
+    },
+    "guidedTrack": {
+      "title": "Fara Hanya Da Aka Ja-Goranta",
+      "description": "Gina fasahohi na dindindin da sassa da aka tsara da ƴwararru a saurin da ya dace dakai.",
+      "whyHelps": "Atisaye tsayayye na gina ƴancin jurewa cikin lokaci.",
+      "action": "Bincika Hanyoyi"
+    },
+    "exploreTracks": "Bincika Hanyoyin Da Aka Ja-Goranta",
+    "continueDashboard": "Ci gaba zuwa Dashboard"
+  },
+  "supportModal": {
+    "title": "Mun lura kana fuskantar lokaci mai wahala",
+    "description": "Matsin lamba babba da yanayin rai ƴasa alamu ne masu cancanci kulawa. Ga wasu hanyoyin da za mu iya taimakawa:",
+    "talkToThera": "Yi Magana da Thera",
+    "talkToTheraDesc": "Raba abin da kake ji da wani wanda yake saurara ba tare da hukunci ba",
+    "exploreTracks": "Bincika Hanyoyin Da Aka Ja-Goranta",
+    "exploreTracksDesc": "Koyi fasahohi mai amfani don sarrafa matsin lamba da yanayin rai",
+    "talkToSomeone": "Yi Magana da Wani, Nemi Taimako",
+    "talkToSomeoneDesc": "Haɗu da tallafin gaggawa idan kana buƴatarsa",
+    "continueDashboard": "Ci gaba zuwa Dashboard"
+  },
+  "crisisModal": {
+    "title": "Muna Nan Dominka",
+    "description": "Mun lura wasu daga cikin abin da ka raba na jin wahala sosai. Aminci naka ya fi mahimmanci.",
+    "recommendation": "Muna ƴarfafa ka ka tuntuɴi wanda zai iya taimaka yanzu haka:",
+    "crisisResources": "Albarkatun Gaggawa",
+    "close": "Na fahimta"
+  },
+  "continueTrack": {
+    "title": "Ci Gaba Da Tafiyarka",
+    "progress": "Kashi {{percent}}% an kammala",
+    "nextModule": "Na gaba: {{title}}",
+    "button": "Ci gaba"
+  },
+  "aiSupport": {
+    "title": "Yi Hira da Thera",
+    "description": "Samu jagora na musamman a kowane lokaci",
+    "button": "Yi Hira Yanzu"
+  },
+  "weeklyProgress": {
+    "title": "Ci Gaban Mako-mako",
+    "checkIns": "Rajistoci",
+    "modules": "Sassa",
+    "skills": "Fasahohi"
+  },
+  "trends": {
+    "title": "Yanayinka",
+    "mood": "Yanayin Rai",
+    "stress": "Matsin Lamba",
+    "noData": "Kammala rajistoci don ganin yanayinka"
+  },
+  "tracks": {
+    "title": "Hanyoyi Da Aka Ja-Goranta",
+    "viewAll": "Duba Duka",
+    "recommended": "An Shawarta Gareka"
+  },
+  "circles": {
+    "title": "Circles na Takwarori",
+    "description": "Haɗu da al'ummomi masu tallafi",
+    "viewAll": "Duba Circles"
+  },
+  "achievements": {
+    "title": "Nasarorinka",
+    "viewAll": "Duba Duka"
+  },
+  "todaysPractice": {
+    "title": "Atisayen Yau",
+    "tryNow": "Gwada Yanzu",
+    "from": "Daga: {{title}}",
+    "suggestedPractice": "Atisayen da aka shawarta",
+    "forStress": "Don saukin matsin lamba",
+    "forMood": "Don yanayin rainka",
+    "perfectTiming": "Lokaci madaidaici",
+    "buildingPractice": "Gina akan atisaye",
+    "trySomethingNew": "Gwada wani abu sabo"
+  },
+  "welcomeBack": {
+    "titleShort": "Barka da dawowa! 👋",
+    "bodyShort": "Muna farin ciki kana nan. Ci gaba daidai daga inda ka tsaya.",
+    "titleMedium": "Yana da kyau ganinka 💚",
+    "bodyMedium": "Rayuwa na yin wahala. babu hukunci. Ƴanana mataki yau na iya canza abu.",
+    "titleLong": "Mun rasa ka 🌱",
+    "bodyLong": "Ɗaukar mataki na farko na dawowa shine mafi wahala. kuma ka yi shi kawai. Bari mu shiga a hankali.",
+    "daysSince": "Kwanaki <1>{{days}}</1> sun shude tun rajistarka na ƴarshe. Me yake jin daidai yau?",
+    "quickCheckIn": "Rajista mai sauri",
+    "breathingExercise": "Atisayen numfashi",
+    "continueTrack": "Ci gaba da hanya",
+    "maybeLater": "Watakila daga baya"
+  },
+  "tour": {
+    "welcome": "Barka da zuwa Theralink 👋",
+    "welcomeBody": "Abokin tafiyar lafiyar hankalinka na musamman. Bari mu yi gajeren yawon shakatawa don ka san inda abubuwa suke.",
+    "letsGo": "Bari mu tafi",
+    "dashboard": "Dashboard Naka",
+    "dashboardBody": "Tushen gidanka. Duba gayyatar mayar hankali ta yau, jerin kwanaki, da samun sauri zuwa duk abin da kake buƴata. duka a wuri guda.",
+    "checkIn": "Rajista Ta Yau da Kullum",
+    "checkInBody": "Ƴimanta yanayin rainka da matsin lamba kowace rana. Ƴan taɴawa kawai. Cikin lokaci, wannan na gina alamu da mai ba ka shawarwarin kwantar da hankali zai iya ganin su ma.",
+    "support": "Tallafi Tsakanin Zamuna",
+    "supportBody": "Diary, yi hira da Thera, gudanar da bincike na asibiti, kuma yi amfani da kayan aikin jiyya da aka tabbatar da shaida. duk tsakanin zamunan jiyyarka.",
+    "insights": "Fahimtar Ci Gaba",
+    "insightsBody": "Duba abin da yake taimakawa, abin da yake canzawa da abin da yake kullum bayyana a rayuwarka. Abu mai kyau don kawowa a zamanka na gaba.",
+    "thera": "Yi Hira da Thera",
+    "theraBody": "Abokin tafiyar AI naka, akwai awa 24/7. Tambaya komai, bincika motsin raininka, fitar ciki cikin yanci. Thera na nan duk lokacin da kake buƴatarta.",
+    "allSet": "Ka Shirya!",
+    "allSetBody": "Bincika a saurin da ya dace dakai. Muna nan duk lokacin da kake buƴatarmu. Mai ba ka shawarwarin kwantar da hankali na iya baka atisaye kai tsaye ta manhajar ma.",
+    "startExploring": "Fara bincike",
+    "next": "Na Gaba",
+    "skipTour": "Tsallake yawon shakatawa",
+    "closeTour": "Rufe yawon shakatawa"
+  },
+  "gettingStarted": {
+    "welcomeTitle": "Barka da zuwa Theralink 👋",
+    "welcomeBody": "Ka shirya! Theralink na da duk abin da kake buƴata don tallafawa lafiyar motsin raininka. Bari mu nuna maka inda abubuwa suke.",
+    "exploreFeatures": "Bincika Fasaloli",
+    "exploreLater": "Zan bincika daga baya",
+    "exploreTheralink": "Bincika Theralink"
+  },
+  "therapistTour": {
+    "welcomeTitle": "Barka da zuwa Cibiyar Umarninku",
+    "welcomeBody": "Duk abin da kuke buƴata an tsara shi a gefen jagora. Wannan gajeren yawon shakatawa na nuna muku manyan wuraren.",
+    "letsGo": "Bari mu tafi",
+    "dashboardTitle": "Dashboard Naku Da Kallo Guda",
+    "dashboardBody": "Duba abokan ciniki masu aiki, wanda ke buƴatar kulawa, tunani a jira, da zamuna masu zuwa. duka an yiwa launi bisa gaggawa.",
+    "clientTitle": "Wurin Aikin Abokin Ciniki",
+    "clientBody": "Zaɴi duk wani abokin ciniki don ganin bayyaninsa, shirin zaman, bayanai, da ayyukan tsakanin zamuna. duka a wuri guda.",
+    "activityTitle": "Bin Diddigin Tsakanin Zamuna",
+    "activityBody": "A cikin wurin aikin kowane abokin ciniki, tab na Ayyuka na nuna rajistoci, tunani, da ma'aunin shigowa da kallo guda.",
+    "prepTitle": "Shirin Zaman & Bayanai",
+    "prepBody": "Ƴirƴiri taƴaitawar shirin zaman da AI kuma sarrafa bayanai kai tsaye daga wurin aikin abokin ciniki. Babu canza kallo.",
+    "allSetTitle": "Kun Shirya",
+    "allSetBody": "Yi amfani da Ayyuka don bibiya, Admin don takardun shaida da biya, da Saituna don samuwa. Abokan cinikinku suna cikin hannaye masu kyau.",
+    "startConsole": "Fara amfani da taro",
+    "next": "Na Gaba",
+    "skipTour": "Tsallake yawon shakatawa",
+    "closeTour": "Rufe yawon shakatawa"
+  },
+  "howFeeling": "Yaya kake ji yanzu?",
+  "tools": {
+    "selfSoothing": {
+      "title": "Kit na Natsar da Kai",
+      "description": "Gina kayan aikin naka na musamman ta amfani da dukkan azanci biyar. Yi amfani da wannan lokacin da kake buƴatar natsuwa yayin damuwa.",
+      "sight": "Gani",
+      "sound": "Sauti",
+      "touch": "Taɴawa",
+      "taste": "Ɗandanawa",
+      "smell": "Ƴamshi",
+      "addPlaceholder": "Ƴara abin {{sense}} naka...",
+      "saveKit": "Ajiye kit naina",
+      "kitSaved": "An ajiye kit",
+      "kitSavedDesc": "Kit naka na natsar da kai a shirye yake don lokacin da kake buƴatarsa.",
+      "sightDefault1": "Duba hotunan masoyanka",
+      "sightDefault2": "Kalli harshen wuta na kyandir",
+      "sightDefault3": "Duba yanayi a waje",
+      "soundDefault1": "Saurari kiɗa mai natsar da hankali",
+      "soundDefault2": "Sautin ruwan sama",
+      "soundDefault3": "Podcast mai so",
+      "touchDefault1": "Riƴe abin sha mai dumi",
+      "touchDefault2": "Naɴe cikin bargo mai taushi",
+      "touchDefault3": "Matsa ƴwallon matsin lamba",
+      "tasteDefault1": "Sha shayin ganyaye",
+      "tasteDefault2": "Ci cakulan a hankali",
+      "tasteDefault3": "Tsotse mint",
+      "smellDefault1": "Kunna kyandir mai ƴamshi",
+      "smellDefault2": "Man da ake tace (lavender)",
+      "smellDefault3": "Kofi sabo",
+      "howToSteps": [
+        "Ƴara abubuwa da suke natsar da kowanne daga cikin azanci biyar naka.",
+        "Yi amfani da tsohuwar shawartattu idan ka makale akan tunani.",
+        "Ajiye kit naka don ya kasance a shirye duk lokacin da kake buƴatar natsuwa."
+      ]
+    },
+    "safePlace": {
+      "title": "Hoton Wuri Mai Aminci",
+      "yourSafePlace": "Wurinka Mai Aminci",
+      "introText": "Gina wuri mai aminci na hankali da za ka iya komawa zuwa gareshi duk lokacin da kake jin an mamaye ka. Wannan atisaye da aka ja-goranta na ɗaukar kusan minti 5.",
+      "begin": "Fara",
+      "stepOf": "Mataki {{step}} na 4",
+      "review": "Bita",
+      "yourPlace": "Wurinka mai aminci",
+      "savePlace": "Ajiye wurina mai aminci",
+      "placeSaved": "An ajiye wuri mai aminci",
+      "placeSavedDesc": "Za ka iya sake ziyara wannan a kowane lokaci.",
+      "createNew": "Ƴirƴiri sabon wuri mai aminci",
+      "closeEyes": "Rufe idanunka kuma kalli wannan wuri. Yi numfashi a hankali. Kana cikin aminci a nan.",
+      "see": "Gani",
+      "seeQ": "Me kake gani a wurinka mai aminci?",
+      "seePlaceholder": "misali, Haskensararrun rana ta cikin bishiyoyi, tafki mai natsuwa, launuka masu taushi...",
+      "hear": "Ji Da Kunne",
+      "hearQ": "Me kake ji da kunne?",
+      "hearPlaceholder": "misali, Tsuntsaye suna waka, iska mai taushi, ruwan gudu...",
+      "feel": "Ji",
+      "feelQ": "Me kake ji akan fatarka?",
+      "feelPlaceholder": "misali, Iska mai dumi, ciyawa mai taushi ƴarƴashin ƴafafuna, bargo mai dadi...",
+      "smell": "Ƴamshi",
+      "smellQ": "Me kake jin ƴamshinsa?",
+      "smellPlaceholder": "misali, Ruwan sama sabo, furanni, teku...",
+      "howToSteps": [
+        "Yi hoton wuri wanda yake jin natsuwa da aminci. Na gaskiya ko na tunani.",
+        "Tafiya ta cikin abin da za ka gani, ji da kunne, ji, da jin ƴamshinsa a can.",
+        "Ajiye shi don ka iya komawa zuwa gareshi duk lokacin da kake jin an mamaye ka."
+      ]
+    }
+  },
+  "moodGoal.hitTitle": "Ka kai manufar yanayin rainka! 🎉",
+  "moodGoal.hitDescription": "Matsakaicinka ya kasance <strong>{{avgMood}}</strong> wannan mako. wannan daidai ko sama da buƴatarka na {{goalTarget}}.",
+  "moodGoal.keepGoal": "Riƴe manufata",
+  "moodGoal.raiseGoal": "Ƴara shi zuwa {{value}}",
+  "moodGoal.progressTitle": "Ci gaba bai kullum madaidaici ba",
+  "moodGoal.progressSubtitle": "Kuma hakan ba laifi ba ne. kowane mako dabam yake.",
+  "moodGoal.averaged": "Matsakaicinka ya kasance <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", kawai <strong>{{gap}}</strong> nesa da buƴatarka na {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "Rajistoci {{count}} wannan mako",
+  "moodGoal.breathe": "Ɗauki ɗan lokaci don yin numfashi",
+  "moodGoal.startBreaths": "Fara numfashi 3",
+  "moodGoal.breathOf": "Numfashi {{current}} na {{total}}",
+  "moodGoal.whatFeltHard": "Me ya ji wahala wannan mako?",
+  "moodGoal.optional": "(na zaɴi)",
+  "moodGoal.noJudgment": "Babu hukunci. kawai lura...",
+  "moodGoal.whatHelped": "Mene ne abu ƴanana guda da ya taimaka?",
+  "moodGoal.smallestThing": "Ko mafi ƴasan abu na da ƴima...",
+  "moodGoal.keepTrying": "Ci gaba da ƴoƴari. Zan iya yi shi",
+  "moodGoal.adjustTo": "Daidaita zuwa {{value}}",
+  "moodGoal.removeGoal": "Cire manufa a yanzu",
+  "reflection.editTitle": "Gyara Tunani",
+  "reflection.writeTitle": "Rubuta Tunani",
+  "reflection.description": "Ɗauki ɗan lokaci don yin tunani akan ranarka. Me ke zuga hankalinka?",
+  "reflection.loading": "Ana loda...",
+  "reflection.needCheckIn": "Kana buƴatar kammala rajista kafin rubuta tunani.",
+  "reflection.goToCheckIn": "Je zuwa rajista",
+  "reflection.placeholder": "Yaya kake ji? Me ya faru yau? Me kake godiya akai?",
+  "reflection.words": "Kalmomi {{count}}",
+  "reflection.startWriting": "Fara rubutawa...",
+  "reflection.cancel": "Soke",
+  "reflection.save": "Ajiye",
+  "reflection.saved": "An ajiye tunani",
+  "reflection.viewAll": "Duba duka",
+  "reflection.saveFailed": "An kasa ajiye tunani",
+  "promo.unlockPremium": "Buɗe Premium",
+  "promo.premiumDescription": "Samu hanyoyin da aka ja-goranta, circles na takwarori, fahimtar AI & ƴari.",
+  "promo.viewPlans": "Duba Tsare-tsare",
+  "promo.chatThera": "Yi Hira da Thera",
+  "promo.theraDescription": "Abokin tafiyar tallafin AI naka a shirye yake don saurara a kowane lokaci.",
+  "promo.startChat": "Fara Hira",
+  "promo.inviteFriend": "Gayyaci Aboki",
+  "promo.inviteDescription": "Raba Theralink kuma samu kwanakin Premium kyauta tare.",
+  "promo.shareLink": "Raba Hanya",
+  "therapistBanner.title": "Taron Mai Ba ka Shawarwarin Kwantar da Hankali a shirye yake",
+  "therapistBanner.description": "Sarrafa abokan ciniki, shirya zamuna, kuma bi diddigin ci gaba. duka a wuri guda.",
+  "therapistBanner.openConsole": "Buɗe Taron Mai Ba da Shawarwarin Kwantar da Hankali",
+  "weekly.title": "Wannan mako da kallo guda",
+  "weekly.checkIns": "Rajistoci {{count}}",
+  "weekly.avgMood": "Matsakaicin yanayin rai",
+  "weekly.avgStress": "Matsakaicin matsin lamba",
+  "weekly.bestDay": "Rana mafi kyau",
+  "weekly.highestMood": "yanayin rai mafi girma",
+  "weekly.vsLastWeek": "idan aka kwatanta da makon da ya gabata",
+  "insights.aiInsights": "Fahimtar AI",
+  "insights.premiumFeature": "Fasalin Premium",
+  "insights.upgrade": "Haɴaka",
+  "feedback.sendFeedback": "Aika Ra'ayi",
+  "feedback.helpImprove": "Taimaka mana inganta Theralink",
+  "feedback.bugReport": "🐛 Rahoton Kwaro",
+  "feedback.featureSuggestion": "💡 Shawarar Fasali",
+  "feedback.other": "💬 Wani",
+  "feedback.yourMessage": "Saƴonka",
+  "feedback.placeholder": "Gaya mana abin da ke zuga hankalinka...",
+  "feedback.submitting": "Ana miƴawa...",
+  "feedback.submitFeedback": "Miƴa Ra'ayi",
+  "feedback.thankYou": "Na gode!",
+  "feedback.submitted": "An miƴa ra'ayinka.",
+  "feedback.error": "Kuskure",
+  "feedback.errorDescription": "Ba a iya miƴa ra'ayi ba.",
+  "feedback.shareFeedback": "Raba ra'ayinka",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Barka da zuwa Theralink",
+      "heading": "Me kake <1>ɗauke dashi?</1>",
+      "subtitle": "Zaɴi duk abin da ke zuga hankalinka yau. Za mu gina sauran ranar akai.",
+      "chips": {
+        "anxiety": "Damuwa",
+        "stress": "Matsin Lamba",
+        "burnout": "Gajiyar Kai",
+        "relationship": "Alaƴa",
+        "grief": "Baƴin Ciki na Rashi",
+        "work": "Aiki",
+        "family": "Iyali",
+        "loneliness": "Kaɗaici",
+        "other": "Wani abu dabam"
+      },
+      "customPlaceholder": "Da kalmominka…",
+      "continue": "Ci gaba",
+      "saving": "Ana ajiyewa…",
+      "saveErrorTitle": "Ba a iya ajiyewa ba",
+      "pleaseTryAgain": "Don Allah a sake gwadawa."
+    },
+    "path": {
+      "eyebrow": "Mayar Hankali na Yau",
+      "explainerTitle": "Mayar Hankali na Yau",
+      "explainerWhat": "Shirinka na musamman don yau.",
+      "explainerDoes": "Gajeren jerin matakai da aka tsara bisa abin da kake ɗauke dashi yau, wanda yake haɗa rayuwar gaskiya da kayan aikin Theralink.",
+      "explainerWhen": "Buɗe shi kowace safe kuma danna ayyuka.",
+      "shaping": "Ana tsara yau gareka…",
+      "defaultTitle": "Komawa zuwa kanka yau",
+      "safetyMessage": "Na gode da raba wani abu mai nauyi haka. Yau game da aminci da tallafi ne, babu komai dabam.",
+      "carryingLabel": "Ɗauke da",
+      "manyFocusAreasNote": "Matakai suna nunawa don abubuwa {{count}} a lokaci guda. Zaɴi {{count}} da suka fi matsawa a Duba duka.",
+      "progressLabel": "Ci Gaba",
+      "actionsLabel": "ayyuka",
+      "goalStepsNoteOne": "Mataki 1 na yau na kuma ƴima zuwa mayar hankalinka: {{label}}. Duba ci gabanka →",
+      "goalStepsNoteOther": "Matakai {{count}} na yau na kuma ƴima zuwa mayar hankalinka: {{label}}. Duba ci gabanka →",
+      "completedCopy": "Ka kammala shirin yau. Sai gobe.",
+      "completedCopyWithConcerns": "Ka magance {{concerns}} yau. Sai gobe.",
+      "completedConcernsTwo": "{{first}} da {{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} da sauran abubuwa {{count}}",
+      "done": "An Kammala",
+      "open": "Buɗe",
+      "completed": "An Kammala",
+      "didThatHelp": "Wannan ya taimaka?",
+      "yes": "Eh",
+      "notReally": "Ba Haka Ba",
+      "helpedSuffix": " · ya taimaka",
+      "notedSuffix": " · an rubuta",
+      "doneForToday": "An kammala don yau.",
+      "whatNext": "Me kake son yi na gaba?",
+      "continueFocus": "Ci gaba da mayar hankalina",
+      "shapingNewSteps": "Ana tsara sabbin matakai…",
+      "getOtherRecommendations": "Samu wasu shawarwari",
+      "comeBackTomorrow": "Koma gobe",
+      "talkToThera": "Yi magana da Thera",
+      "talkToTherapist": "Yi magana da mai ba ka shawarwarin kwantar da hankali",
+      "findTherapist": "Nemo mai ba da shawarwarin kwantar da hankali",
+      "needUrgentHelp": "Kana buƴatar taimako na gaggawa?",
+      "manageTodaysFocus": "Sarrafa Mayar Hankali na Yau",
+      "manageFocusAreas": "Sarrafa wuraren mayar hankali",
+      "talkThroughSomething": "Yi magana akan wani abu na musamman",
+      "setLongerGoal": "Saita manufa ta tsawon lokaci",
+      "forMorning": "Don wannan safiya",
+      "forAfternoon": "Don wannan rana",
+      "forEvening": "Don wannan yamma"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "natsu",
+      "heavy": "nauyi",
+      "anxious": "damuwa",
+      "flat": "fanko",
+      "okay": "lafiya",
+      "tired": "gajiya",
+      "lighter": "sauƴi",
+      "raw": "mai raunana",
+      "restless": "rashin natsuwa",
+      "grateful": "godiya",
+      "tense": "tsauri",
+      "onEdge": "a gaɴaɴan hankali",
+      "wired": "ƴarfafa",
+      "low": "ƴasa",
+      "numb": "sanyaye",
+      "angry": "fushi",
+      "frustrated": "takaici",
+      "irritable": "saurin haushi",
+      "exhausted": "gajiya sosai",
+      "drained": "ƴarfi ya ƴare",
+      "content": "gamsuwa",
+      "hopeful": "fatan alheri",
+      "mixed": "gauraye",
+      "unsure": "rashin tabbas"
+    },
+    "optionLabels": {
+      "somethingHappened": "Wani abu da ya faru",
+      "somethingWorried": "Wani abu da nake damuwa akai",
+      "workOrStudy": "Aiki ko karatu",
+      "relationships": "Alaƴoƴi",
+      "myThoughts": "Tunanina",
+      "notSureContext": "Ban tabbata ba",
+      "restOrSleep": "Hutawa ko barci",
+      "peopleAroundMe": "Mutanen da suke kewaye dani",
+      "somethingIDid": "Wani abu da na yi",
+      "movementOutside": "Motsi ko kasancewa a waje",
+      "workWentWell": "Aiki ya tafi daidai",
+      "justToday": "Yau kawai",
+      "aFewDays": "Ƴan kwanaki",
+      "coupleWeeks": "Ƴan makonni",
+      "longerThanThat": "Fiye da hakan",
+      "notManageable": "Ba za a iya sarrafawa ba",
+      "hardToManage": "Wahalar sarrafawa",
+      "manageable": "Za a iya sarrafawa",
+      "fineRightNow": "Lafiya yanzu",
+      "calmMeDown": "Wani abu da zai natsar dani",
+      "thinkThrough": "Taimako wajen tunani",
+      "smallStep": "Ƴanana mataki da zan iya ɗauka",
+      "feelLessAlone": "Don jin ƴasa ƴaɗaici",
+      "restNothing": "Hutawa, babu buƴatar wani abu",
+      "dontKnowYet": "Ban sani tukuna ba",
+      "everydayTasks": "Ayyukan yau da kullum",
+      "lookingAfterYourself": "Kula da kanka",
+      "beingAroundPeople": "Kasancewa tare da mutane",
+      "thingsYouEnjoy": "Abubuwan da kake jin daɗinsu",
+      "pushedThrough": "Na ƴoƴari wuce ta ciki",
+      "tookStepBack": "Na ɗauki mataki na baya",
+      "talkedToSomeone": "Na yi magana da wani",
+      "movedBody": "Na motsa jiki na / na fita waje",
+      "triedRelax": "Na ƴoƴari huta ko natsuwa",
+      "avoidedForNow": "Na guje masa na yanzu",
+      "usedSubstance": "Na yi amfani da giya ko wani abu don jurewa",
+      "notSureYet": "Ban tabbata tukuna ba",
+      "noneOfTheseRight": "Babu guda daya daga cikin waɗannan da ya dace",
+      "helpful": "Mai Amfani",
+      "aLittleHelpful": "Ƴan Amfani",
+      "noDifferent": "Babu Bambanci",
+      "difficult": "Mai Wahala",
+      "notSureFeeling": "Ban tabbata ba"
+    },
+    "openingQuestions": {
+      "griefMorning": "Yaya kake isa ga yau, da duk abin da kake ɗauke dashi?",
+      "griefAfternoon": "Me ya tsaya tare dakai cikin yau har zuwa yanzu?",
+      "griefLateNight": "Me ke tare dakai da dare yau?",
+      "griefDefault": "Me ya kasance tare dakai yau?",
+      "burnoutMorning": "Yaya kake isa ga yau?",
+      "burnoutEveningLateNight": "Yaya nauyin yau ya ji?",
+      "burnoutDefault": "Nawa na yau ya rigaya jin kamar da yawa?",
+      "anxietyLateNight": "Mene ne tunanin da yake sake dawowa da daren yau?",
+      "anxietyMorning": "Me kake shiga ciki yau dashi?",
+      "anxietyDefault": "Me ke jawo hankalinka yanzu?",
+      "relationshipAfternoonEvening": "Yaya kake kasance tare da mutane yau?",
+      "relationshipDefault": "Me ke zuga hankalinka game da mutanen rayuwarka?",
+      "workMorning": "Yaya kake shiga aiki yau?",
+      "workDefault": "Yaya aiki ya zauna tare dakai yau?",
+      "noneMorning": "Yaya kake isa ga yau?",
+      "noneLateNight": "Me ke zuga hankalinka da daren yau?",
+      "noneEvening": "Yaya yau ya sauka gareka?",
+      "noneDefault": "Me ke zuga hankalinka yanzu?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Kammala wannan: tunanin da yake sake zagayowa shine…",
+      "tiredTone": "Kammala wannan: abin da jikina yake buƴata shine…",
+      "angryTone": "Kammala wannan: sashen da yake jin rashin adalci shine…",
+      "lowTone": "Kammala wannan: abin da yake jin mafi nauyi shine…",
+      "heavyOrRaw": "Kammala wannan: abin da ya fi zuga hankalina yanzu shine…",
+      "lighterOrGrateful": "Kammala wannan: abin da ya ji dabam yau shine…",
+      "anxiousOrRestless": "Kammala wannan: abin da nake damuwa dashi fiye shine…",
+      "default": "Kammala wannan: yau ina ji…"
+    },
+    "fallbackReflection": {
+      "heavy": "Ka iso da nauyi yau. Ambatawarsa kyautatuwa ce ƴanana ga kanka. Bari wannan yamma ta zama mai sauƴi kaɗan.",
+      "lighter": "Wani abu ya canza yau. Hakan na cancanci lura. Ƴoƴari zauna da sauƴin dan lokaci ƴari.",
+      "small": "Na gode da zuwa don wannan. Ko da ƴanana rajista na da ƴima. An ga ranarka."
+    },
+    "toasts": {
+      "saveFailedTitle": "Ba a iya ajiyewa ba",
+      "saveFailedDesc": "Don Allah a sake gwadawa.",
+      "continueFailedTitle": "Ba a iya ci gaba ba",
+      "continueFailedDesc": "Amsoshinka na nan tukuna. Don Allah a sake gwadawa.",
+      "savedToHistory": "An ajiye zuwa tarihinka"
+    },
+    "vitals": {
+      "heading": "Yaya kake ji yau?",
+      "overallLabel": "Gaba ɗaya, yaya kake yi yau?",
+      "overallOptions": [
+        "Ina fama da gaske",
+        "Ina fama",
+        "Lafiya",
+        "Da kyau",
+        "Da kyau sosai"
+      ],
+      "energyLabel": "Ƴarfi yanzu",
+      "energyOptions": [
+        "Ƴasa sosai",
+        "Ƴasa",
+        "Matsakaici",
+        "Babba",
+        "Babba sosai"
+      ],
+      "stressLabel": "Nawa matsin lambar ka yake?",
+      "stressOptions": [
+        "Babu komai",
+        "Ƴan ƴasa",
+        "Matsakaici",
+        "Babba",
+        "Babba sosai"
+      ],
+      "sleepLabel": "Yaya kake barci?",
+      "sleepOptions": [
+        "Mara kyau sosai",
+        "Mara kyau",
+        "Lafiya",
+        "Da kyau",
+        "Da kyau sosai"
+      ],
+      "needOverall": "Zaɴi yadda kake yi don ci gaba.",
+      "eyebrow": "Rajista ta yau da kullum",
+      "honest": "Ka kasance da gaskiya da kanka. Babu amsa daidai ko kuskure."
+    },
+    "skipLink": "Tsallake wannan",
+    "notFound": {
+      "heading": "Ba a iya samun wannan rajista ba",
+      "body": "Hanyar na iya kasancewa tsohuwa, ko na wata rajista dabam. Babu abin da ya ɓace. Za ka iya fara sabo.",
+      "startNew": "Fara sabuwar rajista"
+    },
+    "patternNote": "Ka ambaci ƴarfi ƴasa da rashin barci sosai sau da yawa kwanan nan. Ya cancanci kula da yadda suke haɗuwa gareka.",
+    "recurringMoodNote": "Ka ambaci jin {{words}} sau da yawa kwanan nan.",
+    "result": {
+      "whatWeHeard": "Abin da muka ji",
+      "oneMoment": "ɗan lokaci…",
+      "durationMin": "minti {{minutes}}",
+      "whatWeNoticed": "Ga abin da muka lura dashi",
+      "patternWorthNaming": "Alama wacce ta cancanci ambatawa",
+      "validatedTitle": "Rajistar lafiyar rai da aka tabbatar",
+      "validatedBody": "Makonni biyu sun shude. Kana son yin WHO-5, gajeren auna lafiyar rai da aka tabbatar? Ya dabam da rajistar yau.",
+      "takeWho5": "Yi WHO-5 (tambayoyi 5)",
+      "doingOkay": "Kana yi lafiya yau. Ci gaba da yin rajista.",
+      "shapingNextSteps": "Ana tsara matakanka na gaba…",
+      "findingDifferent": "Ana neman wani abu dabam…",
+      "whatMightHelpNext": "Abin da zai iya taimakawa na gaba",
+      "done": "An Kammala",
+      "doItAgain": "Yi shi kuma",
+      "doneForTodayEyebrow": "An kammala don yau.",
+      "howDidThatFeel": "Yaya hakan ya ji?",
+      "notShiftingHeading": "Abubuwa ba su yi kamar suna canzawa ba",
+      "notShiftingBody": "Ka gwada ƴan abubuwa kuma har yanzu kake jin daidai ko mafi muni. Ka cancanci tallafin da zai iya kaiwa gareka da sauri. Don Allah ka yi la'akari da tuntuɴar layin gaggawa ko wanda ka amince dashi.",
+      "seeSupportOptions": "Duba zaɴuƴƴukan tallafi",
+      "talkToTheraAboutThis": "Yi magana da Thera akan wannan",
+      "viewMyWellbeing": "Wannan shine farawarka → Duba lafiyar raini",
+      "doneForTodayButton": "An kammala don yau",
+      "exitWithoutActionButton": "Tsallake na yanzu",
+      "whatIHeard": "Abin da na ji",
+      "chosenForWhatYouShared": "An zaɴa don abin da ka raba",
+      "forConcern": "Don {{concern}}",
+      "whyThisFits": "Dalilin da ya dace: na tallafawa sashen game da {{concern}}.",
+      "talkWithTherapist": "Yi magana da mai ba da shawarwarin kwantar da hankali",
+      "when": {
+        "rightNow": "Yanzu Haka",
+        "today": "Yau",
+        "tonight": "Yau da dare",
+        "whenReady": "Lokacin da ka shirya"
+      },
+      "differentThemeFallback": "Ƴan abubuwa dabam don gwadawa",
+      "whatNext": "Me kake son yi na gaba?",
+      "continueWithFocus": "Ci gaba da mayar hankalina",
+      "getOtherRecommendation": "Samu wata shawara",
+      "comeBackTomorrow": "Koma gobe"
+    },
+    "noticedLabels": {
+      "overall": "Gaba Ɗaya",
+      "feelings": "Ji",
+      "stress": "Matsin Lamba",
+      "energy": "Ƴarfi",
+      "sleep": "Barci",
+      "manageability": "Sarrafawa",
+      "goingOnFor": "Yana faruwa tsawon",
+      "onYourMind": "A Hankalinka",
+      "whatMightHelp": "Abin da zai iya taimakawa",
+      "energyLow": "Ƴasa",
+      "energyMedium": "Matsakaici",
+      "energyHigh": "Babba",
+      "sleepPoor": "Mara Kyau",
+      "sleepOkay": "Lafiya",
+      "sleepWell": "Da Kyau"
+    },
+    "wellbeingScale": [
+      "Ina fama da gaske",
+      "Ina fama",
+      "Lafiya",
+      "Da kyau",
+      "Da kyau sosai"
+    ],
+    "stressScale": [
+      "Babu komai",
+      "Ƴan ƴasa",
+      "Matsakaici",
+      "Babba",
+      "Babba sosai"
+    ],
+    "header": {
+      "closeCheckIn": "Rufe rajista",
+      "previousStep": "Mataki na baya"
+    },
+    "voice": {
+      "micUnsupported": "Rikodin bashi da amfani a wannan browser.",
+      "emptyRecording": "Ban ji komai ba. Gwada sake.",
+      "tooShort": "Hakan ya yi gajarta don rubutawa. Taɴa, yi magana, sai ka taɴa kuma.",
+      "transcriptionFailed": "Ban iya rubuta hakan ba. Za ka iya sake gwadawa ko rubuta shi.",
+      "permissionDenied": "An toshe shigar makirufo. Ka yarda da makirufo ko rubuta maimakon.",
+      "startRecording": "Fara rikodi",
+      "stopRecording": "Tsaida rikodi",
+      "transcribing": "ana rubutawa…",
+      "recordingCaption": "ana rikodi… taɴa akan murabba'i lokacin da ka gama"
+    },
+    "continueButton": "Ci Gaba",
+    "gate": {
+      "eyebrow": "Kafin mu fara",
+      "heading": "Me kake son Thera ta fahimta game dakai yanzu?",
+      "subtitle": "Zaɴi wuraren da kake aiki akansu, ko fara da abin da ke zuga hankalinka yau.",
+      "chooseFocusAreas": "Zaɴi wuraren mayar hankali",
+      "writeWhatsOnMind": "Rubuta abin da ke zuga hankalina"
+    },
+    "closing": {
+      "eyebrow": "Ina jinka",
+      "defaultSummary": "Na gode da zama tare da hakan. Na samu abin da ka raba, kuma zan riƴe duka.",
+      "feltMostlyAbout": "Wannan ya kasance galibi game da",
+      "notSureWhichArea": "Ban tabbata wane sashe wannan yake dashi ba.",
+      "change": "Canza",
+      "chooseOne": "Zaɴi guda daya",
+      "noneOfThese": "Babu guda daga cikin waɗannan",
+      "twoQuickOnesLeft": "Biyu masu sauri sun rage, sai in shawarta abin da zai iya taimakawa yanzu."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Lokaci dominka",
+        "settleBody": "Natsar da jiki da farko",
+        "stepOutOfLoop": "Fita daga zagayowa",
+        "letHeatMove": "Bari zafin ya wuce",
+        "holdingWeight": "Riƴe nauyin a hankali",
+        "comeBackHere": "Koma nan",
+        "softerPace": "Sauƴin saurin gudu yau",
+        "restoringCapacity": "Mayar da ikonka",
+        "holdingOnToWorking": "Riƴe abin da yake aiki"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Minti biyu na numfashi a hankali",
+          "detail": "Jikinka na riƴe tsauri. Gajeren sake saita na iya sauƴaƴa awa ta gaba.",
+          "cta": "Fara numfashi"
+        },
+        "spiral_tool": {
+          "title": "Fita daga zagayowa",
+          "detail": "Ambaci zagayowar, sai ka ɗauki ƴanana mataki don karya shi.",
+          "cta": "Buɗe kayan aiki"
+        },
+        "cold_reset": {
+          "title": "Sake saita mai sanyi",
+          "detail": "Ɗan daƴiƴa 30 na ruwan sanyi na iya cire tsananin kafin ka yi aiki.",
+          "cta": "Gwada sake saita mai sanyi"
+        },
+        "grief_moment": {
+          "title": "Lokacin baƴin ciki na rashi",
+          "detail": "Shirin shiru don abin da kake ɗauke dashi. babu buƴatar gyara shi.",
+          "cta": "Buɗe lokacin baƴin ciki na rashi"
+        },
+        "far_away": {
+          "title": "Koma nan",
+          "detail": "Gajeren jerin kwantar da hankali don kawo ka cikin wurin kuma.",
+          "cta": "Buɗe kwantar da hankali"
+        },
+        "ground_now": {
+          "title": "Lokacin kwantar da hankali",
+          "detail": "Numfashi uku a hankali da wata alamar azanci mai taushi don sauƴaƴa nauyin.",
+          "detailPrefersCalm": "Ka ce wani abu don natsar dakai zai taimaka. Ƴan numfashi a hankali wuri ne mai kyau don farawa.",
+          "detailNotManageable": "Wannan ya kasance wahalar sarrafawa. Gajeren lokacin kwantar da hankali wuri ne na farawa.",
+          "cta": "Kwantar da hankali na minti ɗaya"
+        },
+        "journal_heavy": {
+          "title": "Rubuta abin da ya fi nauyi",
+          "detail": "Sa kalmomi akai. Ko layuka ƴan kaɗan na iya rage matsin lamba.",
+          "titlePrefersThinking": "Yi tunani akai akan takarda",
+          "detailPrefersThinking": "Ka ce kana son taimako wajen tunani. Rubuta shi na iya warware shi.",
+          "cta": "Buɗe diary"
+        },
+        "evening_ritual": {
+          "title": "Gajeren shirin yamma",
+          "detail": "Rufe ranar a hankali don gobe ta samu inda za ta sauka.",
+          "titlePrefersRest": "Ba kanka izinin hutawa",
+          "detailPrefersRest": "Hutawa na ƴima a matsayin yin wani abu akai. Rufewar rana mai taushi.",
+          "cta": "Buɗe shirin yamma"
+        },
+        "capture_win": {
+          "title": "Kama abin da yake aiki",
+          "detail": "Rubuta abin da ya taimaka yau don ka iya komawa zuwa gareshi a kwanaki masu wahala.",
+          "cta": "Rubuta gajeren rajista"
+        },
+        "talk_to_thera": {
+          "title": "Yi magana akai da Thera",
+          "detail": "Ina da duk abin da ka raba. Za mu iya ci gaba daga nan.",
+          "cta": "Buɗe Thera"
+        },
+        "ground_fallback": {
+          "title": "Minti ɗaya don natsuwa",
+          "detail": "Gajeren lokacin kwantar da hankali wuri ne mai kyau don farawa.",
+          "cta": "Kwantar da hankali na minti ɗaya"
+        },
+        "journal_fallback": {
+          "title": "Gajeren rajistar diary",
+          "detail": "Sa ƴan kalmomi akan abin da ke zuga hankalinka.",
+          "cta": "Buɗe diary"
+        }
+      }
+    },
+    "conversation": {
+      "thinking": "Ɗan lokaci…",
+      "placeholder": "Faɗi da yawa ko ƴasa kamar yadda kake so…",
+      "finish": "Hakan duka ne na yanzu"
+    }
+  },
+  "progress": {
+    "header": "Lafiyar Raini",
+    "subtitle": "Kallo mai sauƴin fahimta na yadda kake ji, abin da ya canza, da abin da zai iya tsara lafiyar raini.",
+    "whereYouAreNow": "Ina kake yanzu",
+    "amIGettingBetter": "Ina ƴaruwa?",
+    "verdict": {
+      "easier": "Abubuwa sun fi sauƴi fiye da yadda suke",
+      "harder": "Ya kasance mai wahala kwanan nan",
+      "same": "Kusan Daidai",
+      "unknown": "Babu isashen rajista tukuna don kwatantawa"
+    },
+    "comparedWithFirst": "An kwatanta da rajistocinka na farko a {{month}}.",
+    "needMoreCheckIns": "Rajistoci huɗu, wanda ya haɗa da aƴalla rajistoci biyu na farko, ana buƴatarsu kafin mu kwatanta canji.",
+    "whoYoureBecoming": "Wane ne kake zama",
+    "whatsChanging": "Me ke canzawa",
+    "seeTheNumbers": "Duba lambobin",
+    "somethingWorthNoticing": "Wani abu wanda ya cancanci lura",
+    "yourMonths": "Watanninka",
+    "deeperDetail": "Zurfin bayani",
+    "seeTheDetail": "Duba bayanin",
+    "actionsTaken": "Ayyukan da ka ɗauka, da abin da ya taimaka",
+    "wheelCaption": "Yadda kowane sashe na rayuwa yake ji yanzu, an kwatanta da inda ka fara.",
+    "biggestGrowth": "Mafi girman ci gaba: {{areas}}.",
+    "wheelFillsIn": "Wannan na cika da zarar kana da ƴan rajistoci.",
+    "momentsWorthKeeping": "Lokutan da suka cancanci riƴewa",
+    "eachPartOfWellbeing": "Kowane sashe na lafiyar raini",
+    "nextLinks": {
+      "patternsTitle": "Alamu",
+      "patternsDesc": "Abin da yakan bayyana tare.",
+      "focusTitle": "Mayar Hankalinka",
+      "focusDesc": "Sashe guda, farawa guda.",
+      "supportTitle": "Tallafi",
+      "checkInTitle": "Yi Rajista",
+      "checkInDesc": "Ƴara yau zuwa rajistarka."
+    },
+    "supportDesc": {
+      "notEnough": "Matakai don yanzu, da taimakon gaggawa.",
+      "harder": "Matakan natsuwa don yanzu, da taimakon gaggawa.",
+      "same": "Matakai na musamman don abin da har yanzu yake jin wahala.",
+      "easier": "Hanyoyin riƴe inda kake."
+    },
+    "moodSignal": {
+      "title": "Yanayin rai, makonni biyu na ƴarshe",
+      "subtitle": "Alama guda daga cikin dayawa, ba maki ba. Kowane sanda rana ce da ka ƴimanta yanayin rainka, 1 zuwa 10."
+    },
+    "recentActions": {
+      "empty": "Da zarar ka kammala mataki daga Mayar Hankali na Yau, lokaci, ko hanya da aka ja-goranta, zai bayyana a nan. Tare da ko ya taimaka.",
+      "helped": "Ya Taimaka",
+      "didntHelp": "Bai Taimaka Ba"
+    },
+    "emptyState": {
+      "title": "Ci gabanka na farawa da rajista guda",
+      "body": "Babu abin da za a nuna tukuna, kuma hakan daidai ne. Da zarar kana da ƴan rajistoci, wannan shafin zai cika akansa: yadda yanayin rainka da matsin lambarka suke motsawa, abin da yakan taimaka maka, da nisan da ka kai.",
+      "cta": "Yi rajistar ka ta farko"
+    },
+    "recovery": {
+      "title": "Lokacin Dawowa",
+      "subtitle": "Tsawon lokacin da yake ɗauke ka don natsuwa bayan lokaci mai wahala.",
+      "whenStarted": "Lokacin da ka fara",
+      "now": "Yanzu",
+      "minutes": "minti {{count}}",
+      "faster": "Kana natsuwa kusan kashi {{percent}}% da sauri fiye da lokacin da ka fara.",
+      "longer": "Lokuta masu wahala suna ɗaukar ƴan lokaci fiye don natsuwa kwanan nan. Hakan na faruwa a lokutan nauyi fiye.",
+      "steady": "Lokacin dawowarka na riƴe kusan tsayayye."
+    },
+    "wins": {
+      "title": "Nasarori masu cancanci ƴidayawa"
+    },
+    "tracks": {
+      "title": "Hanyoyinka Da Aka Ja-Goranta",
+      "active": "Mai Aiki",
+      "lessonsDone": "{{completed}} daga {{total}} darussa an kammala"
+    },
+    "share": {
+      "title": "Raba da mai ba ka shawarwarin kwantar da hankali",
+      "body": "Aika gajeren taƴaitawa na inda kake yanzu, don zamanka na gaba ya fara daidai wurin.",
+      "sentToast": "An aika zuwa mai ba ka shawarwarin kwantar da hankali",
+      "errorToast": "Hakan bai aika ba. Don Allah a sake gwadawa a ɗan lokaci.",
+      "shared": "An Raba",
+      "sending": "Ana aikawa…",
+      "shareButton": "Raba wannan hoton",
+      "messageContent": "Hoton ci gaba da nake son raba:\n\n{{summary}}"
+    },
+    "monthInReview": {
+      "title": "Watanka cikin bita",
+      "subtitle": "Naka don kallon baya. Babu komai da yake fita daga manhajar sai dai ka zaɴi raba shi.",
+      "checkIns": "Rajistoci an ajiye",
+      "longestStreak": "Jeri Mafi Tsawo",
+      "day": "rana {{count}}",
+      "days": "ranaku {{count}}",
+      "wellbeingScore": "Makinka na {{month}}",
+      "scoreInfo": "Daga yanayin rai, barci, ƴarfi da matsin lambarka da aka rubuta wannan wata, an ƴimanta kuma an auna zuwa 100.",
+      "steadierDays": "Ranaku masu natsuwa fiye",
+      "harderDays": "Ranaku masu wahala fiye",
+      "mostPresent": "Mafi bayyana wannan wata",
+      "searchCta": "Bincika theralinkapp.me",
+      "downloaded": "An Sauke",
+      "downloadedDesc": "An ajiye watanka cikin bita zuwa na'urarka.",
+      "couldNotShare": "Ba a iya raba ba",
+      "tryScreenshot": "Gwada ɗaukar hoton allo maimakon.",
+      "preparing": "Ana shiryawa…",
+      "shareMonth": "Raba wannan wata",
+      "downloadImage": "Sauke a matsayin hoto",
+      "seeSection": "Duba watanka cikin bita",
+      "notEnoughData": "Babu rajistocin da aka rubuta wannan wata ko wanda ya gabata tukuna. Bitar ka na cika da zarar ka yi rajista."
+    },
+    "weeklyFeedback": {
+      "thanks": "Na gode. Hakan na taimaka mana inganta Theralink.",
+      "question": "Theralink ta taimaka maka wannan mako?",
+      "saveFailedTitle": "Ba a iya ajiyewa ba",
+      "saveFailedDesc": "Don Allah a sake gwadawa.",
+      "ariaLabel": "Ra'ayin mako-mako",
+      "dismissAria": "Yi Watsi",
+      "responses": {
+        "yes": "Eh",
+        "somewhat": "Ƴan Kaɗan",
+        "no": "A'a"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Keken lafiyar rai",
+      "today": "Yau",
+      "whenYouStarted": "Lokacin da ka fara",
+      "caption": "Tsakiya = fama (0). Gefen waje = bunƴasa (100). Siffa mafi fadi na nufin wurare da yawa suna jin tallafi."
+    },
+    "journeyMonths": {
+      "title": "Tarihinka har zuwa yanzu"
+    },
+    "themes": {
+      "title": "Batutuwan da kake aiki ta cikinsu",
+      "time": "lokaci {{count}}",
+      "times": "lokutta {{count}}",
+      "recently": "{{count}} kwanan nan"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Lafiyar Rai Gaba Ɗaya",
+      "basedOn": "Bisa rajistoci {{count}} a {{label}} na ƴarshe.",
+      "basedOnWithPrevious": "Bisa rajistoci {{count}} a {{label}} na ƴarshe, an kwatanta da {{previousCount}} kafin hakan.",
+      "lowDataNote": "Bisa rajistoci {{count}}. Wannan bazai riga ya nuna alama mai dogaro ba.",
+      "improving": "Ana Ƴaruwa",
+      "needsAttention": "Na Buƴatar Kulawa",
+      "stable": "Tsayayye",
+      "footNote": "Ranakun da babu rajista ana nuna su a matsayin \"Babu rajistar da aka rubuta\". Ba kamar sifiri ba kuma. Kowane sashe na amfani da sikeli daya na 0-10 inda mafi girma yafi kyau, haɗa da matsin lamba.",
+      "comparing": "Ana kwatanta {{label}} na ƴarshe da {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Abubuwa suna motsawa zuwa wata hanya mafi kyau fiye da {{previousLabel}}.",
+        "needsAttention": "Wasu wurare sun fi wahala fiye da {{previousLabel}}.",
+        "mixed": "Wasu wurare suna hauhawa, wasu suna sauka.",
+        "stable": "Ana riƴewa daidai idan an kwatanta da {{previousLabel}}.",
+        "default": "Ci gaba da yin rajista. Ƴan kwanaki fiye kuma za mu nuna maka kwatanta na gaskiya."
+      }
+    },
+    "timeframes": {
+      "choose": "Zaɴi lokacin",
+      "7d": {
+        "label": "Kwana 7",
+        "job": "Abin da yake faruwa yanzu",
+        "previousLabel": "kwanaki 7 kafin"
+      },
+      "30d": {
+        "label": "Kwana 30",
+        "job": "Ina ci gaba?",
+        "previousLabel": "kwanaki 30 kafin"
+      },
+      "90d": {
+        "label": "Kwana 90",
+        "job": "Canjin yana dawwama?",
+        "previousLabel": "kwanaki 90 kafin"
+      },
+      "6m": {
+        "label": "Watanni 6",
+        "job": "Me na koya?",
+        "previousLabel": "watanni 6 kafin"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Lafiyar Rai Gaba Ɗaya",
+        "meaning": "Yadda duk hoton yake motsawa, an haɗa dukkan wurare tare.",
+        "source": "Matsakaicin kowane sashe da ka rubuta kowace rana, an kwatanta da lokacin kafin."
+      },
+      "mood": {
+        "label": "Yanayin Rai",
+        "meaning": "Yadda kake ji a cikin kanka rana zuwa rana.",
+        "source": "Yanayin raini da ka rubuta a kowace rajista, akan sikeli na 1-10."
+      },
+      "stress": {
+        "label": "Matsin Lamba",
+        "meaning": "Nawa matsin lamba kake ɗauke dashi.",
+        "source": "Makin matsin lambarka, an juya don mafi girma koyaushe na nufin ƴasa matsin lamba."
+      },
+      "energy": {
+        "label": "Ƴarfi",
+        "meaning": "Nawa kana da shi.",
+        "source": "Amsar ƴarfi na 1-5 a rajistarka, an auna zuwa 0-10."
+      },
+      "sleep": {
+        "label": "Barci",
+        "meaning": "Yadda kake barci.",
+        "source": "Amsar barci na 1-5 a rajistarka, an auna zuwa 0-10."
+      },
+      "manageability": {
+        "label": "Sarrafawa",
+        "meaning": "Ko abin da kake ɗauke dashi yana jin za a iya yi.",
+        "source": "Amsarka ga \"nawa zai iya sarrafawa yake ji?\" a rajista."
+      },
+      "emotional": {
+        "label": "Lafiyar Motsin Rai",
+        "meaning": "Daidaitowar jin da ka ambata.",
+        "source": "Gaurayowar jin natsuwa da wahala da ka zaɴa a rajistocinka."
+      },
+      "connection": {
+        "label": "Haɗin Kai",
+        "meaning": "Nawa kake jin haɗin kai ko kaɗaici.",
+        "source": "Jin da ka ambata game da samun tallafi, ko kaɗaici ko kebewa."
+      }
+    },
+    "direction": {
+      "improving": "Ana Ƴaruwa",
+      "stable": "Tsayayye",
+      "mixed": "Gauraye",
+      "needsAttention": "Na Buƴatar Kulawa",
+      "stillLearning": "Har Yanzu Ana Koyo"
+    },
+    "changeSentence": {
+      "notEnough": "Babu isashen rajista tukuna don kwatantawa.",
+      "firstPeriod": "An rubuta zangon farko don {{area}}. Babu abin da za a kwatanta dashi tukuna.",
+      "aboutTheSame": "Kusan daidai da {{previousLabel}}.",
+      "better": "{{amount}} mafi kyau fiye da {{previousLabel}}.",
+      "harder": "{{amount}} mafi wahala fiye da {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Damuwa",
+        "stress": "Matsin Lamba",
+        "mood": "Yanayin Rai",
+        "calm": "Natsuwa",
+        "confidence": "Ƴarin Gwiwa",
+        "selfEsteem": "Girman Kai",
+        "motivation": "Ƴarfafawa",
+        "energy": "Ƴarfi",
+        "sleep": "Barci",
+        "social": "Zamantakewa",
+        "burnout": "Gajiyar Kai",
+        "overthinking": "Yawan Tunani",
+        "relationships": "Alaƴoƴi",
+        "workStudy": "Aiki / Karatu",
+        "recovery": "Dawowa",
+        "copingTools": "Kayan Aikin Jurewa",
+        "reflection": "Tunani"
+      },
+      "wheelLabels": {
+        "consistency": "Tsayawa"
+      },
+      "guidedTrackFallback": "Hanya da aka ja-goranta",
+      "trends": {
+        "mood": {
+          "label": "Yanayin Rai",
+          "better": "Yanayin rai yana ƴaruwa",
+          "worse": "Yanayin rai yana sauka",
+          "flat": "Yanayin rai na riƴe tsayayye",
+          "detail": "Yadda kake ƴimanta ranakunka, an kwatanta da makonni biyu na farkonka"
+        },
+        "stress": {
+          "label": "Matsin Lamba",
+          "better": "Matsin lamba yana ragewa",
+          "worse": "Matsin lamba yana hauhawa",
+          "flat": "Matsin lamba na riƴe tsayayye",
+          "detail": "Nawa matsin lamba kake bayar da rahoto, an kwatanta da makonni biyu na farkonka"
+        },
+        "reflection": {
+          "label": "Tunani",
+          "better": "Tunani na zama mai tsayawa fiye",
+          "worse": "Yin tunani ƴasa fiye",
+          "flat": "Tunani na riƴe tsayayye",
+          "detail": "Sau da yawa kake rubuta abubuwa, kwana 14 na ƴarshe idan aka kwatanta da makonni biyu na farkonka"
+        },
+        "coping": {
+          "label": "Kayan Aikin Jurewa",
+          "better": "Fasahohin jurewa suna ƴaruwa",
+          "worse": "Yin amfani da kayan aiki ƴasa fiye",
+          "flat": "Amfani da kayan aiki na riƴe tsayayye",
+          "detail": "Sau da yawa kake neman kayan aiki lokacin da abubuwa suke wahala"
+        },
+        "dim": {
+          "improving": "{{label}} yana ƴaruwa",
+          "needsAttention": "{{label}} na buƴatar kulawa",
+          "steady": "{{label}} na riƴe tsayayye",
+          "detail": "Bisa abin da ka raba"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Ka shiga Theralink",
+          "body": "Mataki na farko. Ka yanke shawara ka kula da yadda kake ji."
+        },
+        "firstCheckin": {
+          "title": "Rajistarka ta farko",
+          "body": "Ka faɗi yadda kake ji don karo na farko. Yanayin rai {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Ka sa tunaninka cikin kalmomi",
+          "body": "Tunaninka na farko. Ka ambaci wani abu maimakon ɗauke shi kaɴai."
+        },
+        "firstTool": {
+          "title": "Ka nemi tallafi",
+          "body": "Lokaci mai wahala, kuma ka zaɴi wani abu da yake taimakawa."
+        },
+        "streak7": {
+          "title": "Kwana bakwai a jere",
+          "body": "Zuwa ya zama hali, ba ƴoƴari ba."
+        },
+        "therapist": {
+          "title": "Ka haɗu da mai ba ka shawarwarin kwantar da hankali",
+          "body": "Tunaninka yanzu na tafiya tare dakai zuwa zamunanka."
+        },
+        "moodUp": {
+          "title": "Yanayin rainka na hauhawa",
+          "body": "Matsakaicin ranarka ya tafi daga {{base}} zuwa {{now}} daga 10."
+        },
+        "stressDown": {
+          "title": "Matsin lamba na ragewa",
+          "body": "Daga {{base}} zuwa {{now}} daga 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Ka samu kalmomin",
+          "body": "Ka sa tunaninka cikin rubutu don karo na farko."
+        },
+        "firstWeek": {
+          "title": "Mako guda cikakke na zuwa",
+          "body": "Kwana bakwai a jere na kula da kanka."
+        },
+        "fiftyCheckins": {
+          "title": "Lokutan gaskiya hamsin",
+          "body": "Lokuta hamsin da ka faɗi gaskiya game da yadda kake ji."
+        },
+        "hundredReflections": {
+          "title": "Tunani ɗari",
+          "body": "Lokuta ɗari da ka zaɴi yin tunani akan hakan."
+        },
+        "therapist": {
+          "title": "Ka bar wani ya shigo",
+          "body": "Ka haɗa tafiyarka da mai ba ka shawarwarin kwantar da hankali."
+        },
+        "toolUser": {
+          "title": "Lokuta goma na kula da kai",
+          "body": "Lokuta goma da ka zaɴi kula da kanka."
+        },
+        "calmest": {
+          "title": "Mai sauƴi fiye da baya",
+          "body": "Matsin lambarka ya fi ƴasa yanzu fiye da lokacin da ka fara."
+        },
+        "happiest": {
+          "title": "Mai haske fiye da baya",
+          "body": "Yanayin rainka ya fi girma yanzu fiye da lokacin da ka fara."
+        }
+      },
+      "comparisons": {
+        "noData": "babu bayani",
+        "notEnough": "Babu isashen rajista tukuna don kwatanta {{measure}}.",
+        "same": "{{measure}} kusan daidai yake da {{thenLabel}}.",
+        "changed": "{{measure}} ya tafi daga {{then}} {{thenLabel}} zuwa {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "Wannan shine hanyar da kake so.",
+        "worthNoticing": "{{direction}} fiye da baya, wanda ya cancanci lura.",
+        "lower": "Ƴasa",
+        "higher": "Babba",
+        "measures": {
+          "mood": "Yanayin Rai",
+          "stress": "Matsin Lamba",
+          "checkins": "Rajistoci",
+          "reflections": "Tunani An Rubuta"
+        },
+        "scales": {
+          "outOf10Higher": "daga 10, mafi girma yafi kyau",
+          "outOf10Lower": "daga 10, mafi ƴasa yafi kyau",
+          "daysShowedUp": "ranakun da ka zo",
+          "entriesInPeriod": "shigarwa a zangon"
+        },
+        "labels": {
+          "whenJoined": "lokacin da ka shiga",
+          "now": "yanzu",
+          "earlierThisMonth": "kafin a wannan wata",
+          "last7Days": "a kwana 7 na ƴarshe",
+          "first2Weeks": "a makonni biyu na farkonka",
+          "last14Days": "a kwana 14 na ƴarshe"
+        }
+      },
+      "becoming": {
+        "selfAware": "Kana zama mai sanin kai fiye.",
+        "pauseAndReach": "Kana tsayawa kuma neman wani abu da yake taimakawa kafin abubuwa su ta’azzara.",
+        "askForHelp": "Kana neman taimako da wuri.",
+        "recoveringFaster": "Kana dawowa daga kwanaki masu wahala da sauri fiye.",
+        "buildingHabits": "Kana gina halayen da suke tallafawa lafiyar raini.",
+        "puttingIntoWords": "Kana sa jin cikin kalmomi maimakon ɗauke su shiru.",
+        "lessPressure": "Kana ɗauke da matsin lamba ƴasa fiye da yadda ka saba."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "An Gano Alama",
+          "body": "Yanayin rainka yakan hau bayan ka rubuta tunani. A waɗannan ranakun kana ƴimanta yanayin rainka kusa da {{a}}, idan aka kwatanta da {{b}} ba haka ba.",
+          "basis": "Bisa tunaninka da rajistocin kewayensu."
+        },
+        "toolStress": {
+          "title": "Abin da yakan taimaka maka",
+          "body": "Ranar bayan ka yi amfani da kayan aikin kwantar da hankali ko natsuwa, matsin lambarka yakan zama ƴasa. Mataki ne mai dogaro gareka.",
+          "basis": "Bisa amfanin kayan aikinka da rajistar ranar gaba."
+        },
+        "strengthTools": {
+          "title": "Ƴarfinka Mafi Girma",
+          "body": "Kana ci gaba da amfani da kayan aikin jurewa ko da a makonnin matsin lamba. Mutane da yawa suna tsayawa daidai lokacin da suke buƴatarsu fiye.",
+          "basis": "Bisa amfanin kayan aikinka a ranakunka na matsin lamba mai girma."
+        },
+        "consistency": {
+          "title": "Kana Zuwa",
+          "body": "Ka yi rajista a kwanaki {{count}} dabam a watan ƴarshe. Wannan tsayawa ne yake sanya alamu su bayyana tun farko.",
+          "basis": "Bisa rajistocinka a kwana 30 na ƴarshe."
+        },
+        "therapist": {
+          "title": "Ba Kai Kaɴai Kake Yin Wannan Ba",
+          "body": "Mai ba ka shawarwarin kwantar da hankali na ganin abin da ka zaɴi raba, don zamuna su fara daidai inda kake da gaske.",
+          "basis": "Bisa haɗin ka da mai ba ka shawarwarin kwantar da hankali."
+        },
+        "early": {
+          "title": "Tarihinka Yana Har Yanzu Yana Ƴirƴira",
+          "body": "Babu isashen tarihi tukuna don ganin alama. Ƴan rajistoci fiye kuma wannan sashe zai fara cika da kansa.",
+          "basis": "Bisa bayanin da ka raba har zuwa yanzu."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Ka yi rajista a rana {{count}} wannan wata.",
+        "showedUp_other": "Ka yi rajista a ranaku {{count}} wannan wata.",
+        "reflected_one": "Ka rubuta tunani {{count}} a makonni biyu na ƴarshe.",
+        "reflected_other": "Ka rubuta tunani {{count}} a makonni biyu na ƴarshe.",
+        "tools_one": "Ka nemi kayan aiki lokaci {{count}} kwanan nan maimakon tura ta hanya kaɴai.",
+        "tools_other": "Ka nemi kayan aiki lokuta {{count}} kwanan nan maimakon tura ta hanya kaɴai.",
+        "modules_one": "Ka kammala darasi {{count}} na hanya da aka ja-goranta.",
+        "modules_other": "Ka kammala darussa {{count}} na hanya da aka ja-goranta.",
+        "settled": "Ka komo daga lokaci mai wahala.",
+        "run": "Jerinka mafi tsawo na zuwa shine kwana {{count}} a jere."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Lafiyar Rai",
+      "metaDescriptionFallback": "Yadda wannan sashe na lafiyar raini yake canzawa.",
+      "rightNow": "Yanzu Haka",
+      "trend": "Yanayi",
+      "higherIsBetter": "Mafi girma koyaushe yafi kyau",
+      "avg": "matsakaici",
+      "needTwoOrMore": "Rajistoci biyu ko fiye a wannan zangon za su zana layin a nan.",
+      "noCheckInRecorded": "Babu Rajistar Da Aka Rubuta",
+      "daysRecorded_one": "An rubuta rana {{count}} daga {{total}}. Gibin na nufin \"Babu rajistar da aka rubuta\", ba sifiri ba.",
+      "daysRecorded_other": "An rubuta ranaku {{count}} daga {{total}}. Gibin na nufin \"Babu rajistar da aka rubuta\", ba sifiri ba.",
+      "whatChanged": "Me Ya Canza",
+      "nowLine": "Yanzu: matsakaicin {{value}} a {{label}} na ƴarshe.",
+      "beforeLine": "Kafin: {{value}} a fadin {{label}}.",
+      "notEnoughData": "babu isashen bayani",
+      "noRecord": "babu rikodi",
+      "yourDays": "Ranakunka",
+      "betterDays": "Ranaku Masu Kyau",
+      "inBetween": "A Tsakani",
+      "difficultDays": "Ranaku Masu Wahala",
+      "howWeCalculated": "Yadda muka ƴididdige wannan",
+      "scaleExplainer": "Duk abu ana saka shi akan sikeli na 0-10 inda mafi girma yafi kyau, saboda haka matsin lamba an juya shi kuma amsoshin 1-5 an ninka su. Rajistoci da yawa a rana guda ana ƴimantawa zuwa maki guda.",
+      "directionExplainer": "Yanayin na kwatanta {{label}} na ƴarshe da {{previousLabel}}. Canji na rabin maki ko fiye yana ƴidaya a matsayin motsi; ƴanana fiye ana ɗaukarsa tsayayye. Ƴasa da kwana uku da aka rubuta na nuna \"Har Yanzu Ana Koyo\" maimakon ƴoƴarin ƴirƴira.",
+      "dayScoreExplainer": "Ranaku masu kyau suna samun maki 7 ko fiye, ranaku masu wahala suna samun maki ƴasa da 4."
+    }
+  },
+  "appTour": {
+    "chrome": {
+      "stepOf": "Mataki {{current}} na {{total}}",
+      "closeTour": "Rufe yawon shakatawa",
+      "previousStep": "Mataki na baya",
+      "continueTour": "Ci gaba da yawon shakatawa",
+      "skipTour": "Tsallake yawon shakatawa",
+      "newStep": "Sabo"
+    },
+    "client": {
+      "next": "Na Gaba",
+      "welcome": {
+        "title": "Barka da zuwa Theralink",
+        "body": "Gajeren yawon shakatawa don ka san inda duka abubuwa suke. Za ka iya barin a kowane lokaci.",
+        "cta": "Nuna Mini"
+      },
+      "quickCheckIn": {
+        "title": "Fara da rajista",
+        "body": "Gaya wa Thera yadda kake da kalmominka. Tana saurara, sai ta shawarta ƴanana abu guda da yake dacewa da abin da ka faɗi.",
+        "actionLabel": "Buɗe rajistar"
+      },
+      "todaysFocus": {
+        "title": "Mayar Hankali Na Yau",
+        "body": "Abin da kake ɗauke dashi yanzu, da matakan yau. Yana sabuntawa yayin da kake yin rajista.",
+        "actionLabel": "Nuna mini mayar hankalina"
+      },
+      "toolkit": {
+        "title": "Kayan Aikinka",
+        "body": "Dabam daga Moments: zaɴi atisaye ta fasaha ko dabara. Kwantar da hankali, ƴalubalanta tunani, numfashi, da ƴari. Bayyana abin da kake buƴata kuma zai samu daidai.",
+        "actionLabel": "Buɗe kayan aiki"
+      },
+      "progress": {
+        "title": "Ci Gabanka",
+        "body": "Yadda kake, abin da yake kullum dawowa, da abin da ka ce yake taimakawa. An gina shi daga abin da ka ajiye kawai.",
+        "actionLabel": "Duba ci gabana"
+      },
+      "youreReady": {
+        "title": "Hakan ne",
+        "body": "Yawan rajistarka, mafi fahimtar Theralink ga abin da yake taimaka maka.",
+        "cta": "Yi rajistar ka ta farko"
+      },
+      "getHelp": {
+        "title": "Kana buƴatar taimako yanzu?",
+        "body": "Wannan maɴallin koyaushe taɴawa guda ne nesa, ko'ina kake a Theralink, kuma na buɗe zaɴuƴƴukan tallafi na gaskiya nan take.",
+        "actionLabel": "Nuna mini"
+      },
+      "rightNow": {
+        "title": "Moments",
+        "body": "Moments gajerun jerin da aka ja-goranta ne don ji ko yanayi na musamman, nan a dashboard naka. Numfashi, kwantar da hankali, da ƴari.",
+        "actionLabel": "Nuna mini"
+      },
+      "savedWork": {
+        "title": "Aikinka Da Aka Ajiye",
+        "body": "Duk abin da ka fara a kayan aiki ko aka ajiye daga rajista na zama a nan, don ka iya ci gaba dashi.",
+        "actionLabel": "Buɗe aiki da aka ajiye"
+      },
+      "journal": {
+        "title": "Diary",
+        "body": "Wuri na sirri don rubutawa a yanci, duk lokacin da kake buƴatar fitar wani abu daga hankalinka.",
+        "actionLabel": "Rubuta shigarwa"
+      },
+      "history": {
+        "title": "Tarihi",
+        "body": "Kowace rajista da shigarwa da aka ajiye, bisa tsari, don ka iya kallon yadda abubuwa suka tafi.",
+        "actionLabel": "Buɗe tarihi"
+      },
+      "thera": {
+        "title": "Yi Magana da Thera",
+        "body": "Abokin tafiya na AI da za ka iya yi magana dashi a kowane lokaci, an gina shi don fahimtar yanayinka da amsawa da kulawa.",
+        "actionLabel": "Buɗe Thera"
+      },
+      "myTherapist": {
+        "title": "Mai Ba Ka Shawarwarin Kwantar da Hankali",
+        "body": "Haɗu da mai ba da shawarwarin kwantar da hankali na gaskiya, aika masa saƴo tsakanin zamuna, kuma raba abin da ka zaɴa daga rajistocinka.",
+        "actionLabel": "Nuna mini"
+      },
+      "profile": {
+        "title": "Bayani & Saituna",
+        "body": "Asusunka, zaɴuƴƴukan sanarwa, da duk abin da ke game da yadda Theralink take aiki gareka.",
+        "actionLabel": "Buɗe bayani"
+      },
+      "exploreMore": {
+        "title": "Ƴarin hanyoyin jin tallafi",
+        "body": "Circles don tallafin rukuni, laburaren darussan da aka ja-goranta, kayan aiki don kwantar da hankali ko sake saita, da hanyar nemo mai ba da shawarwarin kwantar da hankali na gaskiya idan har yanzu ba ka da guda ba. Duka a nan duk lokacin da kake son su."
+      },
+      "reminders": {
+        "title": "Tunatarwa An Kashe",
+        "body": "Tunatarwar rajista na farawa a kashe. Idan kana son tunatarwa ta yau da kullum mai taushi, buɗe zaɴuƴƴukan sanarwarka kuma kunna tunatarwa a lokacin da ya dace dakai.",
+        "actionLabel": "Buɗe zaɴuƴƴukan sanarwa"
+      }
+    },
+    "therapist": {
+      "next": "Na Gaba",
+      "welcome": {
+        "title": "Barka da zuwa Theralink",
+        "body": "Gajeren yawon shakatawa kewayen taronku. Za ku iya barin a kowane lokaci.",
+        "cta": "Nuna Mini"
+      },
+      "clients": {
+        "title": "Abokan Ciniki",
+        "body": "Duk wani abokin ciniki da aka haɗa a jeri guda, an jera su bisa wanda yake buƴatar ku fiye. Buɗe guda don tarihinsa, rajistoci, bayanai da ayyuka.",
+        "actionLabel": "Buɗe abokan cinikina"
+      },
+      "requests": {
+        "title": "Buƴatu",
+        "body": "Buƴatun haɗi da zaman suna zuwa nan. Yarda ko ƴi, kuma za a sanar da abokin ciniki a kowane hali.",
+        "actionLabel": "Buɗe buƴatu"
+      },
+      "sessions": {
+        "title": "Zamuna",
+        "body": "Yau, na gaba da na baya a wuri guda, tare da bidiyo mai aminci daga cikin Theralink.",
+        "actionLabel": "Buɗe zamunana"
+      },
+      "publicProfile": {
+        "title": "Bayaninku na Jama'a",
+        "body": "Yadda kuke aiki, fasahohinku, kuɗaɗenku da samuwa. Wannan shine abin da abokan ciniki suke ganin lokacin da suke neman mai ba da shawarwarin kwantar da hankali.",
+        "actionLabel": "Gyara bayanina"
+      },
+      "youreSetUp": {
+        "title": "An Shirya Ku",
+        "body": "Kammala bayaninku kuma saita samuwarku don abokan ciniki su iya samunku su yi rijistar.",
+        "cta": "Kammala bayanina"
+      },
+      "messages": {
+        "title": "Saƴonni",
+        "body": "Akwatin saƴo guda don kowace tattaunawar abokin ciniki, don babu abin da ya rasa a cikin abokan cinikinku.",
+        "actionLabel": "Buɗe saƴonni"
+      },
+      "dashboard": {
+        "title": "Dashboard Naku",
+        "body": "Gajeren karatu akan ranarku. Wanda yake buƴatar ku, abin da yake zuwa, da abin da ya canza tun lokacin ƴarshe da kuka duba.",
+        "actionLabel": "Nuna Mini"
+      },
+      "tasks": {
+        "title": "Ayyuka",
+        "body": "Bibiya da ayyukan da za a yi a kowane abokin ciniki, don babu abin da ya zame tsakanin zamuna.",
+        "actionLabel": "Buɗe ayyuka"
+      },
+      "workspace": {
+        "title": "Wurin Aiki",
+        "body": "Rubuta zayyanar bayanan zaman, shirya zamuna masu zuwa, kuma riƴe takardunku na aiki.",
+        "actionLabel": "Buɗe wurin aiki"
+      },
+      "insights": {
+        "title": "Fahimta",
+        "body": "Alamu a cikin abokan cinikinku. Wanda ke hauhawa, wanda ke buƴatar kulawa, an gina shi daga abin da abokan ciniki suka raba.",
+        "actionLabel": "Buɗe fahimta"
+      },
+      "notifications": {
+        "title": "Sanarwa",
+        "body": "Zaɴi abin da kake son ji game dashi da yadda. Sabbin buƴatu, saƴonni, da ayyukan abokin ciniki.",
+        "actionLabel": "Buɗe sanarwa"
+      },
+      "analytics": {
+        "title": "Nazari",
+        "body": "Yadda aikinku yake tafiya cikin lokaci. Zamuna, ci gaban abokin ciniki, da shigowa.",
+        "actionLabel": "Buɗe nazari"
+      },
+      "billing": {
+        "title": "Biya",
+        "body": "Tsarinku, bayanan biya, da takardun kuɗi, duka a wuri guda.",
+        "actionLabel": "Buɗe biya"
+      },
+      "settings": {
+        "title": "Saituna",
+        "body": "Samuwa, bayanan asusu, da yadda taronku yake aiki.",
+        "actionLabel": "Buɗe saituna"
+      }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Jin natsuwa rana zuwa rana",
+      "fewerDifficultDays": "Samun ƴasa ranakun wahala",
+      "handleBetter": "Sarrafa shi mafi kyau lokacin da ya auku",
+      "understandTrigger": "Fahimci abin da ke jawo shi"
+    },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "Samun ƴarin ranakun da suke jin lafiya ko mafi kyau",
+        "noticeMoodsEarly": "Lura da yanayin rai ƴasa da wuri kuma amsa masu",
+        "enjoyableThing": "Yi abu guda da nake jin daɗinsa yawancin ranakuna",
+        "lessFlatEvenings": "Jin ƴasa fanko da yamma"
+      },
+      "stress": {
+        "catchOverwhelm": "Kama mamayewa kafin ya ta’azzara",
+        "switchOffAfterWork": "Kashe hankali bayan aiki ko karatu",
+        "lessTenseBody": "Jin ƴasa tsauri a jikina",
+        "handleBusyDays": "Sarrafa ranakun aiki mai yawa ba tare da rufewa ba"
+      },
+      "energy": {
+        "throughAfternoon": "Wuce rana ba tare da fadowa ba",
+        "wakeWithMore": "Tashi da ƴarin ƴarfi",
+        "paceMyDay": "Saurin ranata don kada na gudu daga babu komai",
+        "moveBodyABit": "Motsa jikina ƴanana yawancin ranakuna"
+      },
+      "sleep": {
+        "fallAsleepEasier": "Yin barci ba tare da tunani mai gudu ba",
+        "wakeMoreRested": "Tashi da jin ƴarin huta",
+        "steadierBedtime": "Riƴe lokacin kwanciya mai tsayawa",
+        "backToSleep": "Komawa barci lokacin da na tashi da dare"
+      },
+      "emotional": {
+        "calmDownFaster": "Natsuwa da sauri lokacin da ji suka buga ƴarfi",
+        "nameMyFeelings": "Ambaci abin da nake ji maimakon a kwashe ni",
+        "reactLessChoice": "Amsawa ƴasa kuma zaɴa amsarta fiye",
+        "feelSteadierDayToDay": "Jin natsuwa rana zuwa rana"
+      }
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "Kwana 14",
+        "blurb": "Gajeren gwaji"
+      },
+      "days30": {
+        "label": "Kwana 30",
+        "blurb": "Isashen lokaci don ganin canji na gaskiya"
+      },
+      "days90": {
+        "label": "Kwana 90",
+        "blurb": "Don wani abu da yake motsawa a hankali"
+      }
+    },
+    "suggestStatementTemplate": "Ina son {{outcome}} da {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, a cikin makonni masu zuwa.",
+    "new": {
+      "title": "Zaɴi Mayar Hankalinka",
+      "description": "Zaɴi sashe guda na lafiyar rai don aiki akai, tare da lokaci da wuri na farawa.",
+      "saved": "An saita mayar hankalinka",
+      "saveFailed": "Ba mu iya ajiye hakan ba. Don Allah a sake gwadawa.",
+      "intro": "Sashe guda a lokaci. Muna rubuta inda kake farawa yau don, a ƴarshe, ka iya ganin abin da ya canza da gaske.",
+      "step1": "1. Me kake son aiki akai?",
+      "suggestedFromCheckIns": "An shawarta daga rajistocinka na kwanan nan.",
+      "suggested": "an shawarta",
+      "step2": "2. Mene zai zama kama da mafi kyau?",
+      "step3": "3. Manufarka, da kalmominka",
+      "leaveBlank": "Rubuta wannan da kanka. Gyara shi yadda kake so, ko bar shi fanko don amfani da shawarar da ke ƴasa.",
+      "step3b": "Gaya mana game da yau da kullumin ka",
+      "contextWhy": "Wannan shine abin da za mu gina matakan yau da kullum akai da gaske. Da yawan bayani na gaskiya, mafi amfaninsu za su kasance.",
+      "contextPlaceholder": "Yaya rana ta yau da kullum take kama gareka? Tsarin ka, abin da ke da wahala akai, duk wani abu da kake ƴoƴari yanzu…",
+      "step4": "4. Nawa tsawo?",
+      "startingPoint": "Wurin Farawarka",
+      "baselineKnown": "A cikin kwana 30 na ƴarshe, {{area}} na matsakaita {{value}} daga 10. Akan wannan sikeli, mafi girma koyaushe yafi kyau, duk wani sashe da ya kasance. Wannan shine abin da za mu kwatanta da shi.",
+      "baselineUnknown": "Ba mu da isashen rajista don saita wurin farawa don {{area}} tukuna. Za mu rubuta guda da zarar ka yi rajista.",
+      "settingFocus": "Ana saita mayar hankalinka…",
+      "startFocus": "Fara wannan mayar hankali",
+      "customDuration": "Na Musamman",
+      "customDurationBlurb": "Zaɴi yawan kwanakin naka",
+      "customDurationHelp": "Tsakanin kwana 7 zuwa 365",
+      "writeYourOwnOutcome": "Rubuta naka",
+      "customOutcomePlaceholder": "Mene zai zama kama da mafi kyau gareka da gaske?"
+    },
+    "active": {
+      "title": "Mayar Hankalinka",
+      "description": "Bibiyar sashen lafiyar rai guda da ka zaɴa aiki akai.",
+      "extended": "An tsawaita mayar hankali",
+      "closed": "An rufe mayar hankali. Za ka iya zaɴar sabo duk lokacin da kake so.",
+      "nothingInFocus": "Babu komai akan mayar hankali yanzu",
+      "nothingInFocusBody": "Zaɴi sashe guda na lafiyar raini don aiki akai. Za mu rubuta inda kake farawa, sai mu nuna maka abin da ya canza.",
+      "chooseYourFocus": "Zaɴi Mayar Hankalinka",
+      "dayOf": "Rana {{day}} na {{total}}",
+      "timeframeUp": "Lokacinka ya ƴare. Lokacin kallon baya.",
+      "daysToGo_one": "Rana {{count}} ta rage.",
+      "daysToGo_other": "Ranaku {{count}} sun rage.",
+      "againstStartingPoint": "Idan an kwatanta da wurin farawarka",
+      "scaleExplainer": "Kowane sashe na samun maki 0-10 inda mafi girma koyaushe yafi kyau. Har da matsin lamba, inda jin natsuwa fiye yake ƴara lambar.",
+      "notEnoughToCompare": "Babu isashen rajista tukuna don kwatantawa. Ci gaba da yin rajista kuma wannan na cika kansa.",
+      "nowVsStarted": "{{area}}: {{now}} yanzu, {{started}} lokacin da ka fara",
+      "aboutTheSame": "Kusan daidai har zuwa yanzu. Hakan al'ada ne da farko.",
+      "better": "{{amount}} mafi kyau fiye da lokacin da ka fara.",
+      "harder": "{{amount}} mafi wahala fiye da lokacin da ka fara.",
+      "sinceStartedCount_one": "Bisa rajista {{count}} tun lokacin da ka fara.",
+      "sinceStartedCount_other": "Bisa rajistoci {{count}} tun lokacin da ka fara.",
+      "seeTheDetail": "Duba bayanin",
+      "whatWeAreLearning": "Abin da muke koya",
+      "allYourInsights": "Duba fiye a Ci Gabanka",
+      "todaysSupport": "Tallafin Yau",
+      "todaysSupportBody": "Mayar hankalinka na yau da kullum tuni na zaɴar matakai bisa yadda kake. Duk abin da ka kammala a nan na ƴidaya zuwa wannan manufa.",
+      "goToTodaysFocus": "Je zuwa mayar hankali na yau",
+      "yourReview": "Bitarsa",
+      "endThisEarly": "Kare wannan da wuri",
+      "howDidItGo": "Yaya ya tafi? Duk abin da ka rubuta a nan na zama sirri gareka.",
+      "reviewPlaceholder": "Me ya canza? Me ya taimaka?",
+      "keepGoing": "Ci Gaba",
+      "newFocus": "Sabon Mayar Hankali",
+      "takeABreak": "Huta",
+      "earlierFocuses": "Mayar Hankali Na Baya",
+      "earlierFocusesCount_one": "Mayar hankali na baya ({{count}})",
+      "earlierFocusesCount_other": "Mayar hankali na baya ({{count}})",
+      "earlierFocusMeta": "{{area}} · {{started}} zuwa {{ended}}",
+      "deleteFocus": "Share wannan mayar hankali",
+      "confirmDelete": "Share wannan mayar hankali na baya? Ba za a iya mayar da wannan baya ba.",
+      "deleteFailed": "Ba mu iya share hakan ba. Don Allah a sake gwadawa.",
+      "pastAim": "Buƴata: {{outcome}}",
+      "pastLength": "Tsawo: ranaku {{count}}",
+      "pastStartingPoint": "Wurin farawa: {{value}}/10",
+      "pastStartingPointUnknown": "Wurin farawa: ba a rubuta ba",
+      "pastReview": "Bitarka: {{note}}",
+      "yourSchedule": "Jadawalinka",
+      "checkpoints": {
+        "checkin": "Yi Rajista",
+        "midpoint": "Tsakiya",
+        "review": "Bita"
+      },
+      "checkpointBlurbs": {
+        "checkin": "Ɗan lokaci don lura da yadda abubuwa suke tafiya har zuwa yanzu.",
+        "midpoint": "Kana tsakiyar hanya. Wuri mai kyau don duba motsinka har zuwa yanzu.",
+        "review": "Lokacinka na ƴarewa nan. Lokacin kallon baya da gaskiya."
+      },
+      "youAreHere": "Kana Nan",
+      "checkpointDay": "Rana {{count}}",
+      "resumed": "Barka da dawowa. Mayar hankalinka na gudu kuma.",
+      "pausedToast": "Mayar hankalinka an tsayar. Ci gaba duk lokacin da ka shirya.",
+      "todaysSteps": "Matakan Yau",
+      "stepsAlsoOnDashboard": "Duba duk matakan yau a Mayar Hankali na Yau →",
+      "fallbackStepsNote": "Waɗannan shawarwari ne yayin da shirin bibiyarka yake loda. Ba za su yiwa alama a nan ba.",
+      "yourRoadmap": "Shirinka",
+      "start": "Fara",
+      "markDone": "Yi Alamar An Kammala",
+      "dayLabel": "Rana {{day}}",
+      "slots": {
+        "rightNow": "Yanzu Haka",
+        "laterToday": "Daga baya yau",
+        "thisAfternoon": "Wannan rana",
+        "tonight": "Yau Da Dare",
+        "alsoToday": "Haka kuma yau"
+      }
+    }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "Mai ba ka shawarwarin kwantar da hankali",
+    "suggestedForYou": "ta shawarci wannan gareka",
+    "open": "Buɗe",
+    "markDone": "Yi Alamar An Kammala"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "Kana da gayyatar mai ba da shawarwarin kwantar da hankali",
+    "title_other": "Gayyatun mai ba da shawarwarin kwantar da hankali {{count}}",
+    "subtitle": "Bita, sai ka yarda ko ka ƴi.",
+    "defaultTherapistName": "Wani mai ba da shawarwarin kwantar da hankali",
+    "invitedYouToConnect": "Ya gayyace ka don haɗuwa",
+    "expires": "Na ƴare {{time}}",
+    "review": "Bita"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "Ba a iya ajiye ƴimar kai ba",
+    "saveErrorDescription": "Don Allah a sake gwadawa, ko aika imel zuwa info@theralinkapp.me idan yana ci gaba da faruwa.",
+    "ratingUpdated": "An sabunta ƴima",
+    "thankYou": "Na gode da ƴimar kai",
+    "yourRating": "Ƴimar Kai Naka",
+    "rateName": "Ƴimanta {{name}}",
+    "ratingAriaLabel": "Ƴima daga biyar",
+    "star_one": "tauraro {{count}}",
+    "star_other": "taurari {{count}}",
+    "commentPlaceholder": "Wani abu kake son wasu su sani? (na zaɴi)",
+    "anonymousNote": "Sunanka ba a nuna shi kusa da ƴimar kaiƴa ba.",
+    "saving": "Ana ajiyewa…",
+    "updateRating": "Sabunta ƴima",
+    "submitRating": "Miƴa Ƴima"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "Saƴo daga {{name}}",
+    "defaultTherapistName": "mai ba ka shawarwarin kwantar da hankali",
+    "gotIt": "Na Gane"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "Tallafin Yau da Kullum",
+    "focusTile": {
+      "myFocus": "Mayar hankalina: {{area}}",
+      "setFocus": "Saita mayar hankali",
+      "dayProgress": "Rana {{day}} na {{total}} · matakan yau",
+      "pickArea": "Zaɴi sashe guda kuma samu shiri tare da jadawali."
+    },
+    "tiles": {
+      "check-in": {
+        "label": "Yi Rajista",
+        "description": "Rubuta yadda kake yanzu"
+      },
+      "check-in-history": {
+        "label": "Tarihi",
+        "description": "Duba rajistocin baya"
+      },
+      "journal": {
+        "label": "Diary",
+        "description": "Rubuta duk abin da ke zuga hankalinka"
+      },
+      "evening-ritual": {
+        "label": "Rufe Ranar",
+        "description": "Shirin yamma na minti 2"
+      },
+      "regulate": {
+        "label": "Daidaita Motsin Rai",
+        "description": "Numfashi & kwantar da hankali"
+      },
+      "cold-reset": {
+        "label": "Sake Saita Mai Sanyi",
+        "description": "Sake saita jiki na daƴiƴa 30"
+      },
+      "thera": {
+        "label": "Yi Hira da Thera",
+        "description": "Abokin tafiyar AI na awa 24/7"
+      },
+      "toolkit": {
+        "label": "Kayan Aiki",
+        "description": "Atisaye da aka tabbatar da shaida da fasahohin jurewa"
+      },
+      "find-therapist": {
+        "label": "Nemo Mai Ba da Shawarwarin Kwantar da Hankali",
+        "description": "Bincika ƴwararru da aka tabbatar"
+      },
+      "circles": {
+        "label": "Circles na Tallafi",
+        "description": "Haɗu da wasu da suke fuskantar abu iri daya"
+      },
+      "library": {
+        "label": "Laburare",
+        "description": "Karantawa & shirye-shirye masu tsayi, lokacin da kake buƴata."
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "Abin da kake ɗauke dashi",
+    "description": "Duk abin da ka zaɴa ko ka rubuta. Matakan yau an tsara su kewayen wannan jerin.",
+    "emptyState": "Babu komai a nan tukuna. Ƴara abin da ke zuga hankalinka.",
+    "removeLabel": "Cire {{label}}",
+    "addPlaceholder": "Ƴara wani abu da kalmominka",
+    "addAriaLabel": "Ƴara",
+    "browseAllFocusAreas": "Bincika duk wuraren mayar hankali",
+    "update": "Sabunta",
+    "saveErrorTitle": "Ba a iya ajiyewa ba",
+    "saveErrorFallback": "Don Allah a sake gwadawa."
+  },
+  "connectionsCard": {
+    "waitingOn_one": "Ana jiran mai ba da shawarwarin kwantar da hankali",
+    "waitingOn_other": "Ana jiran masu ba da shawarwarin kwantar da hankali",
+    "requestsSent_one": "Ka aika buƴata 1 wacce har yanzu ba a amsa ba.",
+    "requestsSent_other": "Ka aika buƴatu {{count}} waɗanda har yanzu ba a amsa ba."
+  },
+  "day14RecheckModal": {
+    "eyebrow": "Makonni Biyu A Ciki",
+    "title": "Me ya canza a makonni biyu na ƴarshe?",
+    "description": "Wuraren mayar hankalinka suna tsara tallafin da kake gani a fadin Theralink. Daidaitawa na daƴiƴoƴi 30 na riƴe shi mai dacewa.",
+    "notNow": "Ba Yanzu Ba",
+    "retune": "Sake daidaita mayar hankalina"
+  },
+  "firstJourneyCard": {
+    "checklist": {
+      "focusToday": {
+        "label": "Saita mayar hankali na yau",
+        "description": "Matakai na gaskiya don magance abin da ka gaya mana yake zuga hankalinka. Fara daga saman kuma aiki zuwa ƴasa."
+      },
+      "tone": {
+        "label": "Saita yadda Thera take yi maka magana",
+        "description": "Zaɴi sautin da yake jin daidai. Mai taushi, kai tsaye, ko tsakanin."
+      },
+      "checkIn": {
+        "label": "Yi rajistar ka ta farko",
+        "description": "Minti guda akan yadda yau yake zauna tare dakai. Nan ne bibiyarka da ci gabanka suke farawa."
+      },
+      "everyday": {
+        "label": "Bi ta Tallafin Yau da Kullum",
+        "description": "Gajerun sassa da aka ja-goranta don lokutan tsakanin rajista."
+      }
+    }
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "Ɗauki wannan a hankali yau.",
+      "pregnancy_loss": "Ɗauki wannan a hankali yau.",
+      "parent_ageing_or_dying": "Ɗauki wannan a hankali yau.",
+      "burnt_out": "Ba sai mu yi da yawa yau ba.",
+      "everything_heavier": "Duk yadda yau ya sauka, zama nan kawai na da ƴima.",
+      "anger_dont_know": "Duk yadda yau ya sauka, ba sai ka tura ba.",
+      "mind_wont_switch_off": "Za mu bar abubuwa su yi hankali a nan.",
+      "not_feeling_like_myself": "Duk abin da yau yake, an yarda ka kasance nan.",
+      "sleep_stopped_working": "Tafi a hankali. hutawa ma na da ƴima.",
+      "caring_for_someone": "Ko minti biyar na shiru yau sun ishe.",
+      "new_baby": "Ko minti biyar na shiru yau sun ishe.",
+      "breakup_or_divorce": "Ɗauki wannan a hankali yau.",
+      "toxic_workplace": "Duk yadda aiki yake ji yau, za ka iya ajiye shi a nan.",
+      "childhood_still_affects": "An yarda ka ɗauki wannan a hankali.",
+      "specific_event_unhealed": "An yarda ka ɗauki wannan a hankali."
+    },
+    "noCheckInsYet": "Za mu tarye ka duk inda yau yake.",
+    "fewDaysSince": "Ƴan kwanaki sun shude. Babu matsin lamba. Kawai farin ciki kana nan.",
+    "moodLow": "Yau yana jin nauyi. Ka tafi a hankali da kanka.",
+    "moodMidLow": "Rana mai girgiza fiye. Za mu riƴe abubuwa ƴanana.",
+    "moodMid": "Irin ranar tsayawa.",
+    "moodHigh": "Rana mai sauƴi. ya cancanci lura.",
+    "goodMorning": "Barka da safiya",
+    "goodAfternoon": "Barka da rana",
+    "goodEvening": "Barka da yamma",
+    "srDashboard": "Dashboard na lafiyarka. ",
+    "checkedInPrefix": "Ka yi rajista",
+    "timeUnit_one": "lokaci",
+    "timeUnit_other": "lokutta",
+    "thisWeek": "wannan mako",
+    "dayLabels": [
+      "L",
+      "T",
+      "L",
+      "A",
+      "J",
+      "A",
+      "L"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "Yi watsi da gayyatar tunatarwa",
+    "enabledToastTitle": "An kunna tunatarwa",
+    "enabledToastDescription": "Taɴawa guda mai taushi a rana, a lokacin da za ka iya canzawa a saituna.",
+    "title": "Kana son tunatarwa ta yau da kullum?",
+    "description": "Ka kasance kana yin rajista akai-akai. Za mu iya aika taɴawa guda mai shiru a rana. Kuma babu komai dabam sai dai ka buƴaci shi.",
+    "turnOn": "Kunna tunatarwa",
+    "notNow": "Ba Yanzu Ba"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "Rajista Mai Sauri",
+    "faces": {
+      "rough": "Mai Wahala",
+      "low": "Ƴasa",
+      "okay": "Lafiya",
+      "good": "Da Kyau",
+      "great": "Da Kyau Sosai"
+    },
+    "topics": {
+      "work": "Aiki",
+      "sleep": "Barci",
+      "people": "Mutane",
+      "money": "Kuɗi",
+      "health": "Lafiya",
+      "nothingSpecific": "Babu Wani Abu Na Musamman"
+    },
+    "moodPrompt": "Yaya kake yanzu?",
+    "mindPrompt": "Me ke zuga hankalinka?",
+    "chooseAtLeastOne": "Zaɴi aƴalla guda",
+    "removeTopic": "Cire {{tag}}",
+    "addYourOwn": "Ƴara naka",
+    "addYourOwnTopicAriaLabel": "Ƴara batun naka",
+    "sleepQuestion": "Yaya kake barci?",
+    "sleepHint": "Mafi girma = barci mafi kyau",
+    "sleepOptions": [
+      "Mara Kyau Sosai",
+      "Mara Kyau",
+      "Lafiya",
+      "Da Kyau",
+      "Da Kyau Sosai"
+    ],
+    "energyQuestion": "Ƴarfi Yanzu",
+    "energyHint": "Mafi girma = ƴarin ƴarfi",
+    "energyOptions": [
+      "Fanko",
+      "Ƴasa",
+      "Tsayayye",
+      "Babba",
+      "Cikakke"
+    ],
+    "saving": "Ana ajiyewa…",
+    "logIt": "Rubuta shi",
+    "exploreFurther": "Kana son bincika wannan fiye?",
+    "exploreFurtherBody": "Cikakkiyar rajista na tattara ƴarin bayani kuma ta ba Ci Gabanka hoto mai tsabta fiye cikin lokaci.",
+    "startFullCheckIn": "Fara cikakkiyar rajista",
+    "loggedToast": "An rubuta. Na gode da yin rajista.",
+    "sessionExpiredToast": "Zamanka na buƴatar sabuntawa. Don Allah a sake shiga.",
+    "saveFailedToast": "Hakan bai ajiye ba. Amsoshinka na nan tukuna. Don Allah a sake gwadawa.",
+    "collapse": "Ragewa"
+  },
+  "savedWorkCard": {
+    "title": "Aikinka Da Aka Ajiye",
+    "itemsWaiting_one": "Abu {{count}} na jira",
+    "itemsWaiting_other": "Abubuwa {{count}} na jira",
+    "mostRecent": "Mafi kwanan nan: {{label}}",
+    "done": "An Kammala",
+    "removeAriaLabel": "Cire {{label}} daga aiki da aka ajiye",
+    "removeTitle": "Cire daga aiki da aka ajiye",
+    "seeAll": "Duba Duka"
+  },
+  "savedWorkPage": {
+    "backToDashboard": "Koma zuwa dashboard",
+    "heading": "Aikinka Da Aka Ajiye",
+    "subtitle": "Abubuwan da ka fara kawai kuma ba ka kammala ba, don ka iya ci gaba dasu daga inda ka tsaya. Aikin da aka kammala na tafiya zuwa Tarihi.",
+    "loading": "Ana loda aikinka da aka ajiye...",
+    "emptyState": "Babu komai da aka ajiye tukuna. Lokacin da ka fara kayan aiki, hanya, ko shigarwar diary, zai bayyana a nan don ka iya ci gaba dashi.",
+    "done": "An Kammala",
+    "removeAriaLabel": "Cire {{label}}",
+    "removeTitle": "Cire daga aiki da aka ajiye",
+    "groups": {
+      "writing": "Rubutawa",
+      "exercises": "Atisaye",
+      "guidedTracks": "Hanyoyi Da Aka Ja-Goranta"
+    },
+    "meta": {
+      "title": "Aikin Da Aka Ajiye",
+      "description": "Duk abin da ka fara kuma ka ajiye. Ci gaba daga inda ka tsaya."
+    }
+  },
+  "sectionHeader": {
+    "showLess": "Nuna Ƴasa",
+    "all": "Duka"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "Daga Thera",
+    "dismissAriaLabel": "Ba Yanzu Ba"
+  },
+  "theraPulseCard": {
+    "label": "Thera Pulse",
+    "dismissAriaLabel": "Yi watsi da pulse",
+    "scaleLow": "Ƴasa",
+    "scaleHigh": "Babba",
+    "somethingElse": "Wani Abu Dabam",
+    "customPlaceholder": "Faɗi da kalmominka…",
+    "send": "Aika",
+    "thinking": "Ana tunani tare dakai…",
+    "notNow": "Ba Yanzu Ba",
+    "talkToThera": "Yi Magana da Thera",
+    "talkToTheraCopy": "Kana son yin magana akan wannan?",
+    "thanksToastTitle": "Na gode, an rubuta.",
+    "thanksToastDescription": "Wannan na shiga hoton yau.",
+    "templates": {
+      "mood_now": {
+        "text": "Yaya yanayin rainka yake yanzu?",
+        "low": "Ƴasa",
+        "high": "Haske"
+      },
+      "stress_now": {
+        "text": "Nawa ƴarfin matsin lamba yake yanzu?",
+        "low": "Natsu",
+        "high": "Mamayewa"
+      },
+      "energy_now": {
+        "text": "Yaya ƴarfinka yake a wannan lokacin?",
+        "low": "Ya ƴare",
+        "high": "Cike da ƴarfi"
+      },
+      "sleep_last": {
+        "text": "Nawa dare na jiya ya ji mai dawowa?",
+        "low": "Wahala",
+        "high": "Zurfi"
+      },
+      "connection_today": {
+        "text": "Nawa kake jin haɗin kai da mutane yau?",
+        "low": "Kebe",
+        "high": "Haɗe"
+      },
+      "focus_now": {
+        "text": "Nawa kake jin mayar hankali yanzu?",
+        "low": "Watsare",
+        "high": "Mai Kaifi"
+      },
+      "breath_now": {
+        "text": "Yaya numfashinka yake yanzu?",
+        "low": "Matsattsi",
+        "high": "Buɗe"
+      },
+      "self_kindness": {
+        "text": "Nawa kake taushi gareka da kanka a wannan lokacin?",
+        "low": "Tsauri",
+        "high": "Mai Taushi"
+      }
+    }
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Lura na Theralink",
+    "noticedSomething": "Na lura da wani abu",
+    "meanings": {
+      "sittingWith": "Irin wannan canji wani lokaci ya cancanci zama tare dashi.",
+      "compoundQuietly": "Halaye kamar wannan sukan haɗu a hankali.",
+      "worthNoticing": "Hakan ya cancanci lura."
+    },
+    "fallbackCta": {
+      "exploreWithThera": "Bincika wannan tare da Thera",
+      "openMoment": "Buɗe wannan lokaci",
+      "reflectOnThis": "Yi tunani akan wannan",
+      "writeAboutThis": "Rubuta akan wannan"
+    },
+    "notNow": "Ba Yanzu Ba"
+  },
+  "checkinCard": {
+    "eveningRitual": "SHIRIN YAMMA",
+    "journal": "DIARY",
+    "checkIn": "RAJISTA",
+    "howAreYouDoing": "Yaya kake yi?",
+    "inOneSentence": "A jimla guda",
+    "nothingWrittenDown": "Babu abin da aka rubuta a wannan.",
+    "moreAnswers_one": "Amsa {{count}} fiye",
+    "moreAnswers_other": "Amsoshi {{count}} fiye",
+    "stepsGiven": "MATAKAN DA AKA BAYAR",
+    "moment": "Lokaci",
+    "momentTrigger": "Abin da zai iya jawo wannan",
+    "momentHelped": {
+      "better": "An ji mafi kyau bayan haka",
+      "same": "An ji kusan daidai",
+      "worse": "An ji mafi muni"
+    }
+  },
+  "journalCard": {
+    "guidedJournal": "DIARY DA AKA JA-GORANTA",
+    "reflect": "YI TUNANI",
+    "journal": "DIARY",
+    "untitledEntry": "Shigarwa ba tare da taken ba",
+    "wordCount_one": "Kalma {{count}}",
+    "wordCount_other": "Kalmomi {{count}}"
+  },
+  "entryDetailDialog": {
+    "logged": "An Rubuta",
+    "joyful": "Farin Ciki",
+    "calm": "Natsu",
+    "hopeful": "Fatan Alheri",
+    "steady": "Tsayayye",
+    "neutral": "Daidai",
+    "frustrated": "Takaici",
+    "overwhelmed": "An Mamaye",
+    "low": "Ƴasa",
+    "heavy": "Nauyi",
+    "bodyZones": {
+      "head": "Kai",
+      "throatChest": "Maƴogwaro / ƴirji",
+      "stomach": "Ciki",
+      "shoulders": "Kafaɗu / baya na sama",
+      "hands": "Hannaye",
+      "legs": "Ƴafafu / ƴafafu"
+    },
+    "entryDeletedTitle": "An share shigarwa",
+    "entryDeletedDesc": "An cire wannan shigarwa.",
+    "couldNotDeleteTitle": "Ba a iya sharewa ba",
+    "tryAgain": "Sake gwadawa.",
+    "mood": "Yanayin Rai",
+    "stress": "Matsin Lamba",
+    "whatsGoingOn": "ABIN DA KE FARUWA",
+    "body": "Jiki",
+    "voiceRecordingUsed": "An yi amfani da rikodin murya",
+    "input": "Shigarwa",
+    "time": "Lokaci",
+    "themes": "Batutuwa",
+    "whatWasOnYourMind": "Abin da ke zuga hankalinka",
+    "yourSentence": "Jimlarka",
+    "yourNote": "RUBUTUNKA",
+    "noNote": "Babu rubutu akan wannan shigarwa.",
+    "deleteEntry": "Share shigarwa",
+    "deleteThisEntry": "Share wannan shigarwa?",
+    "deleteConfirmBody": "Wannan zai cire rajista da duk wani tunanin da aka rubuta har abada. Ba za a iya mayar da wannan baya ba.",
+    "cancel": "Soke",
+    "deleting": "Ana sharewa…",
+    "delete": "Share",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "Babu tunanin da aka rubuta akan wannan shigarwa.",
+    "sharedWithTherapist": "An raba da mai ba da shawarwarin kwantar da hankali. taɴa don mayar da sirri",
+    "privateShareToggle": "Na sirri. taɴa don raba da mai ba da shawarwarin kwantar da hankali"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera na shawarta",
+    "timePrompts": {
+      "morning1": "Yaya kake son yau ta ji?",
+      "morning2": "Mene ne abu guda da zai sauƴaƴa yau?",
+      "midday1": "Yaya ranar ta sauka har zuwa yanzu?",
+      "midday2": "Mene ne ya ɗauke fiye dakai yau?",
+      "evening1": "Me kake har yanzu ɗauke dashi daga yau?",
+      "evening2": "Me ya tafi mafi kyau fiye da yadda kake tunani yau?",
+      "lateNight1": "Me ke riƴe hankalinka mai aiki yanzu?",
+      "lateNight2": "Me zai iya jira zuwa gobe?"
+    },
+    "focusPrompts": {
+      "anxiety": "Mene ne damuwar da take ƴarƴashin damuwar?",
+      "burnout": "Ina ƴarfinka da gaske ya tafi yau?",
+      "sleep": "Rubuta duk abin da hankalinka yake riƴe akai.",
+      "mood": "Me ya ji sauƴi ko kaɗan yau?",
+      "relationships": "Wane ne ya kasance a hankalinka, kuma me yasa?",
+      "work": "Wane sashe na aiki ne yake ɗauka fiye dakai yanzu?",
+      "confidence": "Me ka sarrafa yau wanda ba za ka yi shekara daya baya ba?",
+      "grief": "Me kake son tunawa gareshi game dasu yau?"
+    },
+    "factPrompts": {
+      "person": "Mene ne sabon abu da {{subject}}?",
+      "event": "Ana tunani akan {{subject}}. me ya tsaya tare dakai?",
+      "worry": "{{subject}} har yanzu yana a hankalinka yau?",
+      "win": "{{subject}} ya kasance da ƴima. Me ya koyar maka?",
+      "trigger": "{{subject}} ya zo a baya. Yaya ya ji yau?",
+      "routine": "Yaya {{subject}} yake ji kwanan nan?",
+      "value": "Ina {{subject}} ya bayyana wannan mako?",
+      "default": "Wani sabo tare da {{subject}}?"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera na shawarta",
+    "readingWhatYouWrote": "Ana karanta abin da ka rubuta…",
+    "openingQuestion": "Me ke zuga hankalinka yau?"
+  },
+  "focusStepsPage": {
+    "back": "Baya",
+    "title": "Matakan Yau",
+    "subtitle": "Duk abin da ke shirinka yau, an haɗa su bisa dalilinsu.",
+    "whatYouToldUs": "Abin da ka gaya mana",
+    "changeFocusAreas": "Canza wuraren mayar hankali",
+    "loading": "Ana loda matakanka…",
+    "noSteps": "Babu matakai tukuna don yau.",
+    "done": "An Kammala",
+    "open": "Buɗe",
+    "completed": "An Kammala",
+    "steadySteps": "Matakai Masu Tsayawa",
+    "yourFocus": "Mayar hankalinka (shirinka mai tsawo): {{label}}",
+    "seeGoalProgress": "Duba ci gaban manufarka →"
+  },
+  "activityPage": {
+    "title": "Ayyuka & Jeri",
+    "back": "Baya",
+    "dayStreak": "jerin kwanaki",
+    "milestone": "alamar {{milestone}}",
+    "filters": {
+      "all": "Duka",
+      "checkIn": "Rajistoci",
+      "reflection": "Tunani",
+      "skill": "Fasahohi",
+      "spiral": "Zagayowa",
+      "module": "Sassa",
+      "thoughtChallenge": "Ƴalubale"
+    },
+    "dateRanges": {
+      "7d": "kwana 7",
+      "30d": "kwana 30",
+      "90d": "kwana 90",
+      "all": "Duka"
+    },
+    "noActivities": "Babu ayyukan da aka samu don wannan zangon.",
+    "moodStress": "Yanayin Rai {{mood}}/10",
+    "stressLabel": "Matsin Lamba {{stress}}/10",
+    "stabilised": "✅ An Tsayar",
+    "inProgress": "🔄 Ana Ci Gaba"
+  },
+  "growthPage": {
+    "title": "Hoto mai tsabta na yadda kake",
+    "eyebrow": "Lafiyar Raini",
+    "intro": "An gina shi daga abin da ka ajiye, abin da ka gwada, da abin da ka ce ya taimaka. Ba a taɴa kwatanta da wani dabam ba.",
+    "timeRangeAriaLabel": "Zangon lokaci",
+    "ranges": {
+      "7d": "Kwana 7",
+      "30d": "Kwana 30",
+      "90d": "Kwana 90",
+      "1y": "Shekara 1"
+    },
+    "rhythmLabels": {
+      "steady": "rana mai kyau",
+      "mixed": "rana gauraye",
+      "hard": "rana mai wahala",
+      "activity": "aiki da aka ajiye",
+      "empty": "babu komai da aka ajiye"
+    },
+    "rhythmAriaLabel": "Yanayin lafiyar raini da aka ajiye, daga {{start}} zuwa yau",
+    "legend": {
+      "goodDay": "Rana Mai Kyau",
+      "mixedDay": "Rana Gauraye",
+      "hardDay": "Rana Mai Wahala",
+      "savedNoMood": "An ajiye, babu yanayin rai da aka rubuta",
+      "worthNoticing": "Ya Cancanci Lura",
+      "recurring": "Yana Maimaitawa",
+      "earlyWatching": "Da Wuri, Har Yanzu Ana Kallo",
+      "goingWellShowingUp": "Ci Gaba Da Zuwa"
+    },
+    "lastPeriod": "{{range}} na ƴarshe",
+    "savedEntries": "Shigarwoyi {{count}} da aka ajiye a wannan zangon",
+    "savedEntry": "Shigarwa {{count}} da aka ajiye a wannan zangon",
+    "mentionedOn": "An ambata a",
+    "timesCount": "Lokuta {{count}}",
+    "seeMorePatterns_one": "Abu {{count}} fiye ya zo aƴalla sau biyu: {{labels}}",
+    "seeMorePatterns_other": "Abubuwa {{count}} fiye sun zo aƴalla sau biyu: {{labels}}",
+    "sections": {
+      "changesTitle": "Me Ke Canzawa",
+      "changesSubtitle": "Abin da ya dabam yanzu idan an kwatanta da baya: yanayi na gaskiya, alaƴoƴi, damuwa, shawarwari da yadda kake amsawa.",
+      "patternsTitle": "Alamu",
+      "patternsSubtitle": "Me ke ci gaba da faruwa? Mutane, yanayi, abubuwan da suka faru, damuwa da halaye da suke ci gaba da zuwa a abin da kake rubutawa.",
+      "goingWellTitle": "Me Ke Tafiya Daidai",
+      "goingWellSubtitle": "Abin da ya tafi daidai a rayuwarka ta gaskiya: ayyukan da ka kammala, tattaunawa mai wahala, nasarori da ci gaba mai kyau.",
+      "helpsTitle": "Abin Da Yake Taimakawa",
+      "helpsSubtitle": "Abin da ka samu yana da amfani: ayyuka na gaskiya, tattaunawa, shawarwari da gogewa, da kayan aikin Theralink da ka ce ya taimaka.",
+      "combinedPatternsTitle": "Me Ke Ci Gaba Da Bayyana",
+      "comparedTitle": "An Kwatanta Da Zangon Da Ya Gabata",
+      "focusTitle": "Mayar Hankalinka"
+    },
+    "tabs": {
+      "patterns": "Alamu",
+      "goingWell": "Tafiya Daidai",
+      "changing": "Ana Canzawa",
+      "helps": "Taimako"
+    },
+    "changeStatus": {
+      "flat": "Ana Riƴewa Daidai",
+      "good": "Ana Motsawa A Hankali",
+      "worth": "Ya Cancanci Lura"
+    },
+    "learning": {
+      "changes": "Ƴan rajistoci fiye tare da yanayin rai, barci, matsin lamba ko ƴarfi za su bayyana canje-canje a nan.",
+      "patterns": "Batutuwan da suke maimaitawa za su bayyana bayan abu guda ya zo fiye da sau daya.",
+      "goingWell": "Lokuta masu natsuwa fiye, masu tsayawa fiye za su bayyana a nan da zarar guda daya ya zo fiye da sau daya.",
+      "helps": "Kammala mataki kuma faɗi yadda ya ji. Theralink za ta kira wani abu mai amfani ne kawai idan ra'ayinka ya goyi bayansa.",
+      "carrying": "Da zarar ka rubuta ƴan rajistoci game da abu guda da kake ɗauke dashi, wannan zai nuna yadda yake canzawa.",
+      "changingEmpty": "Babu abin da za a nuna tukuna. Da zarar ka yi rajista ƴan lokuta a fadin zango biyu, ko ka riƴe hali na ci gaba na makonni biyu, abin da ke canzawa gareka zai bayyana a nan."
+    },
+    "carrying": {
+      "title": "Abin da ya canza don abin da kake ɗauke dashi"
+    },
+    "habitImpact": {
+      "title": "Tun lokacin da ka fara bibiyar wannan"
+    },
+    "doItNow": "Yi Shi Yanzu",
+    "tryIt": "Gwada Shi",
+    "helpsGroups": {
+      "proven": "An Tabbatar Gareka",
+      "exploring": "Har Yanzu Ana Gano"
+    },
+    "rhythmTruncatedNote": "Ana nuna ranaku {{shown}} na kwanan nan daga {{total}} a wannan zangon.",
+    "atAGlance": {
+      "whatsHappening": "Abin da yake faruwa",
+      "whatHelpsYou": "Abin da yake taimaka maka",
+      "whatToDoNext": "Abin da zai yi na gaba",
+      "doItAgain": "Yi \"{{label}}\" kuma",
+      "tryItAgain": "Gwada \"{{label}}\" kuma",
+      "doACheckIn": "Yi Rajista",
+      "notEnoughYet": "Babu isashen bayani tukuna don faɗi. Ƴimanta yadda abubuwa suka ji bayan atisaye kuma wannan zai cika.",
+      "nothingStandsOut": "Babu abin da ya fito tukuna daga abin da ka ƴimanta."
+    },
+    "scoreCard": {
+      "title": "Makin Lafiyar Rai",
+      "notEnoughData": "Babu isashen rajista a wannan zangon tukuna don nuna maki. Ana buƴatar aƴalla 3 tare da ƴimar yanayin rai, barci, matsin lamba ko ƴarfi.",
+      "vsPrevious": "idan an kwatanta da {{range}} na baya",
+      "description": "Karatu na 0-100 na yanayin rai, matsin lamba, barci da ƴarfi, an ƴimanta akan wannan zangon."
+    },
+    "moodTrend": {
+      "title": "Yanayin Rai Cikin Lokaci",
+      "notEnoughData": "Babu isashen rajistar yanayin rai tukuna don zana yanayi.",
+      "tooltip": "Yanayin Rai: {{score}}/10",
+      "sessionDay": "Ranaku da aka yiwa alama suna da zaman jiyya"
+    },
+    "streak": {
+      "none": "Yi rajista yau don fara jeri.",
+      "days": "jeri na kwana {{count}}",
+      "nextMilestone": "{{count}} fiye zuwa alamar kwana {{milestone}}"
+    },
+    "focus": {
+      "noneTitle": "Saita mayar hankali don bibiyar ci gaba na gaskiya",
+      "noneBody": "Zaɴi sashe guda don aiki akai kuma za mu bibiyi motsinka idan an kwatanta da inda ka fara."
+    },
+    "goalProgress": {
+      "sinceArea": "tun lokacin da ka fara akan {{area}}",
+      "checkpointToday": "Alamarka ta gaba ita ce yau.",
+      "checkpointIn_one": "Alamar gaba a cikin rana {{count}}.",
+      "checkpointIn_other": "Alamar gaba a cikin ranaku {{count}}."
+    },
+    "showMoreExploring_one": "Nuna {{count}} fiye",
+    "showMoreExploring_other": "Nuna {{count}} fiye",
+    "oftenComesUpWith": "Sau da yawa yana zuwa tare da: {{labels}}",
+    "dismissAriaLabel": "Ba shi da dangantaka, tsayar da nuna wannan",
+    "dismissConfirmTitle": "Ba shi da dangantaka?",
+    "dismissConfirmBody": "Theralink bazai ƴara kawo wannan ba sai dai ka ambace shi kanka.",
+    "dismissCancel": "Soke",
+    "dismissConfirmAction": "Ba shi da dangantaka"
+  },
+  "historyPage": {
+    "eyebrow": "Tarihi",
+    "title": "Rikodin shiru na abin da ka lura dashi.",
+    "back": "Baya",
+    "filterAria": "Tace shigarwa",
+    "filters": {
+      "all": "Duka",
+      "checkins": "Rajistoci",
+      "journal": "Diary",
+      "ritual": "Shirin Yamma",
+      "toolkit": "An Ajiye",
+      "moments": "Moments"
+    },
+    "gathering": "Ana tattara rajistocinka…",
+    "emptyState": "Tarihinka na farawa da rajista guda. Ɗauki lokaci lokacin da ka shirya.",
+    "loadingMore": "Ana loda…",
+    "viewAllEntries": "Duba Duk Shigarwa",
+    "today": "YAU",
+    "yesterday": "JIYA",
+    "savedFromToolkit": {
+      "title": "An Ajiye Daga Kayan Aiki",
+      "seeAll": "Duba Duka"
+    }
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "Tunani",
+    "defaultWhy": "An buɗe wannan tunani daga lurar Theralink.",
+    "defaultQuestions": [
+      "Me ke zuwa gareka yayin da kake karanta wannan?",
+      "Yaushe ka fara lura da wannan alama a cikin kanka?",
+      "Me zai ji mai tallafi don gwadawa na gaba?"
+    ],
+    "emotional": {
+      "title": "Abin da wannan yake nauyaya",
+      "why": "Theralink ta lura da wannan batu na dawowa a fadin rajistocinka na kwanan nan. Zama tare dashi na ɗan lokaci na iya taimakawa ambaci abin da yake ƴarƴashinsa.",
+      "q1": "Lokacin da ka karanta \"{{body}}\". Me jikinka yake yi na farko?",
+      "q2": "Me ke ciyar da wannan a rayuwarka ta yau da kullum kwanan nan?",
+      "q3": "Idan aboki na kusa ya gaya maka abu guda, me kake son su ji?"
+    },
+    "moment": {
+      "title": "Zama tare da wannan lokaci",
+      "why": "Wannan ya zo daga lokaci na kwanan nan da ka wuce ta ciki. Yin tunani na iya canza ji mai wucewa zuwa fahimta.",
+      "q1": "Me ke faruwa kewaye dakai lokacin da wannan ji ya fi ƴarfi?",
+      "q2": "Me ka yi wanda ya taimaka, ko da ƴanana?",
+      "q3": "Me kake son gwada dabam karo na gaba da ya bayyana?"
+    },
+    "positive": {
+      "title": "Lura da abin da yake aiki",
+      "why": "Theralink ta lura da canji na gaskiya a shigarwarka. Ambatan canji mai kyau na sauƴaƴa riƴe shi.",
+      "q1": "\"{{body}}\". Me kake tunani ya ba da gudummawa ga hakan?",
+      "q2": "Me ya dabam a tsarinka, barci ko alaƴoƴinka kwanan nan?",
+      "q3": "Mene ne ƴanana abu guda da kake son kare shi gaba?"
+    },
+    "consistency": {
+      "title": "Yanayinka",
+      "why": "Ka kasance kana zuwa daidai fiye. Irin natsuwa shiru hakan ya cancanci ambatawa.",
+      "q1": "Me ya sauƴaƴa rajista wannan mako?",
+      "q2": "Yaya yake ji a jikinka lokacin da kake yi akai-akai idan aka kwatanta da lokacin da kake tsallake?",
+      "q3": "Me zai sauƴaƴa ci gaba mako na gaba?"
+    },
+    "journaling": {
+      "title": "Me ke zuwa na gaba",
+      "why": "Theralink ta lura da wani abu wanda ya cancanci sa cikin kalmomi. Rubuta akai, ko da kaɗan, na taimaka tabbatar da canji.",
+      "q1": "\"{{body}}\". Me yake sa hakan na gaskiya gareka yanzu?",
+      "q2": "Me kake gaya wa kanka game dashi?",
+      "q3": "Mene ne jimla guda ta gaskiya da kake son kai nan gaba ya karanta?"
+    },
+    "back": "Baya",
+    "noticedLabel": "Na lura da wani abu",
+    "defaultObservation": "Wannan tunani na nan don taimaka maka zama tare da lurar Theralink ta kwanan nan.",
+    "whyThisWasNoticed": "Dalilin da aka lura da wannan. ",
+    "answerPlaceholder": "Ɗauki lokacinka…",
+    "notNow": "Ba Yanzu Ba",
+    "saving": "Ana Ajiyewa",
+    "saveReflection": "Ajiye Tunani",
+    "couldNotSave": "Ba a iya ajiyewa ba",
+    "pleaseTryAgain": "Don Allah a sake gwadawa.",
+    "success": {
+      "title": "An Ajiye Tunani",
+      "timeline": "An ƴara zuwa <strong>Tarihin Tsakanin Zamuna</strong>.",
+      "thera": "Thera za ta yi amfani da wannan don fahimtar alamunka fiye.",
+      "progress": "Ana gani a <strong>Ci Gabanka</strong> da tarihin Tunani.",
+      "therapist": "Mai ba ka shawarwarin kwantar da hankali zai gani wannan a taƴaitawar makonsa.",
+      "viewTimeline": "Duba Tarihinka",
+      "continueHome": "Ci gaba zuwa gida"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "Mataki 1 na 3 · kusan minti ɗaya",
+        "title": "Me ya sauka yau?",
+        "helper": "Abu guda. ƴanana ko babba. wanda kake ɗauke dashi daga yau.",
+        "placeholder": "Taron da ya gajiyar dani. Dariyar da nake buƴata. Wani abu da aboki ya faɗa…"
+      },
+      "soft": {
+        "eyebrow": "Mataki 2 na 3",
+        "title": "Ina za ka iya zama da ƴan taushi fiye da kanka yau da dare?",
+        "helper": "Ba gyara ba. Kawai ƴanana kyautatuwa.",
+        "placeholder": "Tsallake wankan kwanon. Waya a wani ɗaki dabam. Kwanciya da wuri."
+      },
+      "tomorrow": {
+        "eyebrow": "Mataki 3 na 3",
+        "title": "Mene ne mafi ƴasan abu na gaba gobe?",
+        "helper": "Jimla guda. Ba duk jerin ba.",
+        "placeholder": "Amsa wannan imel guda. Sha ruwa kafin kofi."
+      }
+    },
+    "labels": {
+      "arrived": "Me Ya Sauka",
+      "soft": "Zama Mai Taushi Fiye",
+      "tomorrow": "Gobe"
+    },
+    "saveFailed": "Ba a iya ajiye tunanin yau da dare ba",
+    "saved": "An ajiye zuwa tarihinka",
+    "back": "Baya",
+    "skip": "Tsallake",
+    "closing": "Ana rufewa…",
+    "closeTheDay": "Rufe Ranar",
+    "next": "Na Gaba",
+    "doneTitle": "Hakan ya ishe don yau da dare.",
+    "doneBody": "Ka rufe ranar. Yi barci lokacin da za ka iya.",
+    "seeInHistory": "Duba shi a tarihinka",
+    "backToDashboard": "Koma zuwa dashboard"
+  },
+  "focusAreasCard": {
+    "title": "Wuraren Mayar Hankalinka",
+    "edit": "Gyara",
+    "emptyMessage": "Ba mu san abin da kake aiki akai tukuna ba. Saita manufofinka don samun shawarwari na musamman.",
+    "setGoals": "Saita Manufofinka",
+    "weeklyCheckIns": "Rajistoci na mako-mako",
+    "daysProgress": "kwana {{count}}/7",
+    "streakDays": "jeri na kwana {{count}}",
+    "practices": "atisaye {{count}}",
+    "modules": "sassa {{count}}",
+    "upFromLastWeek": "Haɴaka daga makon da ya gabata",
+    "trendImproving": "Yanayin rai yana ƴaruwa",
+    "trendDeclining": "Na buƴatar kulawa",
+    "trendStable": "Yanayin rai tsayayye",
+    "topSkillWorking": "<1>{{skillName}}</1> na aiki da kyau gareka (atisaye {{count}})",
+    "personalizedInsights": "Fahimtar musamman",
+    "suggestedFocus": "Mayar hankalin da aka shawarta",
+    "explore": "Bincika",
+    "insights": {
+      "streakObservation": "Jeri na rajista na kwana {{count}}! Kana gina ƴarfi.",
+      "streakSuggestion": "Tsayawa shine ikonka na sirri. Ci gaba da zuwa don kanka.",
+      "skillWorksWell": "{{skillName}} na yi kamar na aiki da kyau gareka.",
+      "moreCheckInsObservation": "Ka yi rajista lokuta {{count}} wannan mako. Fiye da makon da ya gabata!",
+      "engagementSuggestion": "Shigowarka na girma. Gwada ƴara atisayen fasaha zuwa tsarinka.",
+      "practiceMoreSuggestion": "Ka yi la'akari da yin atisayen {{skillName}} fiye.",
+      "moodImprovingObservation": "Yanayin rainka na hauhawa kwanan nan.",
+      "keepJournalingSuggestion": "Ci gaba da yin abin da yake aiki. Ka yi la'akari da rubuta abin da yake taimakawa a diary.",
+      "mightBeContributing": "{{skillName}} na iya bayar da gudummawa ga wannan.",
+      "moodDippedObservation": "Yanayin rainka ya sauka kwanan nan. Wannan lokaci ne mai kyau don ƴarin kula da kai.",
+      "tryRegulationSuggestion": "Gwada gajeren atisayen daidaita motsin rai ko nemi tallafi.",
+      "hasHelpedBefore": "{{skillName}} ya taimaka maka a baya.",
+      "practicedSkillsObservation": "Ka yi atisayen fasahohi lokuta {{count}} wannan mako.",
+      "commitmentSuggestion": "Himma mai kyau! Fasahohi suna ƴarfafa da maimaitawa.",
+      "mostImprovement": "{{skillName}} na nuna mafi girman ci gaba.",
+      "focusedOnObservation": "Kana mayar hankali akan {{goal}}.",
+      "smallActionsSuggestion": "Ƴanana ayyuka na yau da kullum suna haɗuwa. Mene ne abu guda da za ka iya yi yau?",
+      "buildingAwarenessObservation": "Kana gina sanin kai ta rajistoci na yau da kullum.",
+      "setGoalSuggestion": "Saita manufa don bai wa atisayenka ƴarin jagora."
+    }
+  },
+  "focusAreasPage": {
+    "back": "Baya",
+    "title": "Wuraren Mayar Hankali",
+    "subtitle": "Wannan ba ganewar cuta ba ce. Kawai don Theralink ta san inda kake farawa. Za ka iya canza wannan a kowane lokaci.",
+    "loading": "Ana loda…",
+    "somethingElse": "Wani Abu Dabam",
+    "customPlaceholder": "Rubuta naka…",
+    "add": "Ƴara",
+    "remove": "Cire",
+    "addDetailHint": "+ Ƴara bayani a ƴasa",
+    "done": "An Kammala",
+    "selectedCount": "{{count}} an zaɴa",
+    "saving": "Ana ajiyewa…",
+    "savedAutomatically": "An ajiye ta kanta",
+    "saveFailed": "Ba a iya ajiyewa ba",
+    "saveSuccessTitle": "An Ajiye",
+    "saveSuccessDesc": "Theralink za ta yi amfani da wannan don tsara abin da kake gani.",
+    "myDayTitle": "Yau da Kullumin Ka Na Yau da Kullum",
+    "myDayHint": "Lokacin da ka tashi, aiki ko karatu, wane ne kake tare dashi, yammanka da lokacin da kake barci. Matakan yau an dace su kewayen wannan.",
+    "myDayPlaceholder": "misali, Tashi da 7, tafiya 8 zuwa 9, aiki har 5, motsa jiki Talata, yara a gado da 8, barci kusa da 11",
+    "notRightNow": "Zan fi so kada in faɗa yanzu"
+  },
+  "dashboardPage": {
+    "spiraling": "Ana Faɗawa Cikin Zagayowa?",
+    "dailyReflection": "Tunani na yau da kullum",
+    "rightNow": "Moments",
+    "rightNowSubtitle": "Gajeren jerin da aka ja-goranta don daidai yadda kake ji yanzu. Dabam daga atisayen zaɴi-ta-fasaha na Kayan Aiki.",
+    "today": "Yau",
+    "yourSupport": "Tallafinka",
+    "explore": "Bincika",
+    "crisisTileDesc": "Tallafi Na Nan Take"
+  },
+  "supportPage": {
+    "meta": {
+      "title": "Tallafi | Theralink",
+      "description": "Tallafi wanda ya dace da inda kake yanzu. Abubuwan da za ka iya yi da kanka, tallafin ƴwararru, da taimakon gaggawa idan kana buƴatarsa."
+    },
+    "heading": "Tallafi",
+    "routes": {
+      "ground": {
+        "title": "Natsar da Kanka Yanzu",
+        "body": "Gajeren sake saita da aka ja-goranta don lokacin da komai yake jin da yawa.",
+        "reason": "Don lokutan matsin lamba mai girma"
+      },
+      "journal": {
+        "title": "Rubuta Shi",
+        "body": "Sa abin da yake faruwa cikin kalmomi, a sirri, tare da shawara don fara maka.",
+        "reason": "Na taimaka lokacin da tunani yake ci gaba da zagayowa",
+        "reasonSteady": "Lura da abin da yake aiki, don ka iya maimaita shi"
+      },
+      "thera": {
+        "title": "Yi Magana Akai Da Thera",
+        "body": "Tattaunawa ta sirri wacce take tunawa da abin da kake aiki akai.",
+        "reason": "Don tunani da ƴarfi"
+      },
+      "tools": {
+        "title": "Kayan Aiki Na Gaskiya",
+        "body": "Kwantar da hankali, numfashi, ƴalubalanta tunani da ƴari. Zaɴi abin da ya dace.",
+        "reason": "Fasahohin da za ka yi amfani dasu a kowane lokaci"
+      },
+      "tracks": {
+        "title": "Hanyoyi Da Aka Ja-Goranta",
+        "body": "Gajerun darussa da suke gina fasaha guda a lokaci akan ƴan makonni.",
+        "reason": "Don canji mai tsayawa, na dogon lokaci",
+        "reasonSteady": "Lokaci mai kyau don gina fasaha yayin da kake da ikon yi"
+      },
+      "checkin": {
+        "title": "Yi Rajista",
+        "body": "Minti biyu don rubuta yadda yau ya kasance, don tallafinka ya daidaita.",
+        "reason": "Muna koya daga kowace rajista",
+        "reasonSteady": "Na riƴe hoton daidai yayin da abubuwa suke lafiya"
+      },
+      "focus": {
+        "title": "Mayar Hankali Na Yau",
+        "body": "Ƴananan matakan da aka zaɴa maka yau, bisa abin da ka gaya mana.",
+        "reason": "An gina shi daga rajistocinka na kwanan nan",
+        "reasonMixed": "An zaɴa kewayen mayar hankalinka akan {{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "Yanzu Haka",
+        "title": "Natsar da Abubuwa Yau",
+        "intro": "Rajistocinka na kwanan nan sun kasance masu nauyi, saboda haka waɗannan suna farawa da natsar da jikinka kafin wani abu dabam."
+      },
+      "mixed": {
+        "eyebrow": "Yanzu Haka",
+        "title": "Haɴaka Inda Yake Jawowa",
+        "intro": "Wasu sassa suna aiki kuma wasu ba sa aiki. Waɗannan suna hari wuraren da suke jawo makinka ƴasa."
+      },
+      "steady": {
+        "eyebrow": "Yanzu Haka",
+        "title": "Riƴe Inda Kake",
+        "intro": "Abubuwa suna kama da tsayawa cikin hankali. Waɗannan suna taimaka maka riƴe hakan kuma gina ƴanana fiye."
+      },
+      "unknown": {
+        "eyebrow": "Yanzu Haka",
+        "title": "Abubuwan Da Za Ka Iya Yi Da Kanka",
+        "intro": "Ƴan rajistoci za su bar Theralink ta tsara wannan kewayenka."
+      }
+    },
+    "urgentBanner": {
+      "title": "Abubuwa Sun Yi Nauyi Wannan Mako",
+      "body": "Rajistocinka na kwanan nan sun kasance ƴasa daidai. Ba sai ka riƴe hakan kaɴai ba. Tallafin gaggawa na samuwa a kowane lokaci na rana.",
+      "cta": "Samu Taimakon Gaggawa Yanzu"
+    },
+    "professional": {
+      "eyebrow": "Tare Da Wani",
+      "title": "Aiki Da ƴwararru",
+      "yourTherapist": {
+        "title": "Mai Ba Ka Shawarwarin Kwantar da Hankali",
+        "body": "Aika saƴo, raba yadda kake, ko duba abin da ke zuwa na gaba.",
+        "cta": "Je zuwa mai ba ka shawarwarin kwantar da hankali"
+      },
+      "findTherapist": {
+        "title": "Nemo Mai Ba da Shawarwarin Kwantar da Hankali",
+        "body": "Bincika masu ba da shawarwarin kwantar da hankali da aka tabbatar akan Theralink, ko bincika rajistar ƴwararrun UK. Jiyya na riƴe zaɴi na zaɴi. Theralink na aiki a kowane hali.",
+        "browseCta": "Bincika masu ba da shawarwarin kwantar da hankali",
+        "otherCta": "Wasu hanyoyin samun tallafi"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "Idan Ya Zama Gaggawa",
+      "title": "Idan Kana Buƴatar Taimako Na Gaggawa",
+      "body": "Theralink ba sabis na gaggawa ba ne. Idan kana cikin matsala, kana tunanin cutar da kanka, ko wani na cikin haɗari na nan take, akwai mutane masu samuwa yanzu haka.",
+      "cta": "Duba zaɴuƴƴukan tallafin gaggawa"
+    }
+  },
+  "savedWork": {
+    "categoryPrefix": "Kayan Aikin Jiyya",
+    "categories": {
+      "patterns": "Alamu",
+      "behaviourChange": "Canjin Hali",
+      "emotions": "Motsin Rai",
+      "thinking": "Tunani",
+      "safetyPlanning": "Shirin Aminci",
+      "transitions": "Sauyawa",
+      "relationships": "Alaƴoƴi",
+      "social": "Zamantakewa",
+      "focus": "Mayar Hankali",
+      "burnout": "Gajiyar Kai"
+    },
+    "sections": {
+      "moments": "Moments",
+      "home": "Gida",
+      "toolkit": "Kayan Aikinka"
+    },
+    "items": {
+      "momentGround": "Atisayen Kwantar da Hankali",
+      "momentOverwhelmed": "Sake Saita Mamayewa",
+      "momentSpiralling": "Sake Saita Zagayowa",
+      "momentGrief": "Lokacin Baƴin Ciki Na Rashi",
+      "momentFaraway": "Jin Nesa",
+      "safePlace": "Wuri Mai Aminci",
+      "selfSoothing": "Kit Na Natsar Da Kai",
+      "beliefExamination": "Bincikar Imani",
+      "oppositeAction": "Aiki Mai Akasi",
+      "valuesCompass": "Kamfas Na Daraja",
+      "joyMenu": "Jerin Farin Ciki",
+      "leavesOnStream": "Ganyaye A Kan Rafi",
+      "focusPath": "Mayar Hankali Na Yau",
+      "savedRecommendation": "Shawarar Da Aka Ajiye",
+      "exercise": "Atisaye",
+      "overthinkingReset": "Sake Saita Yawan Tunani",
+      "momentAngerVent": "Fushi: An Rubuta",
+      "momentAnxiousWrite": "Damuwa: An Rubuta",
+      "momentCantSleepWrite": "Ba Zan Iya Barci: An Rubuta",
+      "momentNumbWrite": "Sanyaye: An Rubuta"
+    },
+    "preview": {
+      "moodBetter": "An ji ƴan kyau fiye bayan haka",
+      "moodSame": "An ji kusan daidai bayan haka",
+      "moodWorse": "Har yanzu an ji nauyi bayan haka",
+      "chosenFor": "An zaɴa don: {{need}}",
+      "savedToTryLater": "An ajiye don gwadawa daga baya",
+      "completedGrounding": "An kammala jerin kwantar da hankali",
+      "activityLogged": "An rubuta aiki",
+      "noGoalsYet": "Babu manufa tukuna",
+      "goalCountOne": "manufa {{count}}",
+      "goalCountOther": "manufofi {{count}}",
+      "savedEntry": "Shigarwa Da Aka Ajiye",
+      "burnoutType": "Irin gajiyar kai: {{type}}"
+    },
+    "continueModule": "Ci Gaba: {{module}}",
+    "continueWhereLeftOff": "Ci Gaba Daga Inda Ka Tsaya",
+    "fromSection": "Daga: {{section}}",
+    "fromTracks": "Daga: Hanyoyi",
+    "fromJournal": "Daga: Diary",
+    "journalDraft": "Zayyanar Diary",
+    "trackFallback": "Hanya",
+    "fromSkills": "Daga: Kayan Aiki > Fasahohi",
+    "practiceAgainPreview": "Yi Atisayen Wannan Kuma"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "Rajista",
+      "reflection": "Tunani",
+      "tool": "Kayan Aiki",
+      "moment": "Lokaci",
+      "chat": "Thera",
+      "milestone": "Alama"
+    },
+    "filters": {
+      "all": "Duka",
+      "check_in": "Rajistoci",
+      "reflection": "Tunani",
+      "tool": "Kayan Aiki",
+      "moment": "Moments",
+      "chat": "Thera",
+      "milestone": "Alamu",
+      "positive": "Ranaku Masu Kyau",
+      "negative": "Ranaku Masu Wahala"
+    },
+    "moodWord": {
+      "default": "Rajista",
+      "light": "Mai Sauƴi",
+      "steady": "Tsayayye",
+      "tender": "Mai Taushi",
+      "heavy": "Nauyi"
+    },
+    "today": "Yau",
+    "yesterday": "Jiya",
+    "moodMeta": "Yanayin Rai {{value}}/10",
+    "stressMeta": "Matsin Lamba {{value}}/10",
+    "reflectionFallback": "Tunani",
+    "fromInsight": "Daga fahimtar \"{{name}}\"",
+    "toolUsedFallback": "An Yi Amfani Da Kayan Aiki",
+    "toolCompleted": "An Kammala",
+    "momentFallback": "Lokaci",
+    "talkedWithThera": "Ya Yi Magana Da Thera",
+    "backAriaLabel": "Baya",
+    "heading": "Tarihin Tsakanin Zamuna",
+    "subtitle": "Duk abin da ya faru tsakanin zamuna (rajistoci, tunani, kayan aiki, moments da Thera) a labari guda.",
+    "emptyState": {
+      "body": "Babu komai akan tarihinka tukuna. Yi rajista, yi tunani, ko yi amfani da kayan aiki. Duk abin da ka yi zai zo nan.",
+      "cta": "Fara da rajista"
+    },
+    "noFilterResults": "Babu abin da ya dace da wannan tacewa tukuna."
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Thera na shawarta",
+    "hide": "Boye",
+    "dismissAria": "Yi watsi da shawarwari",
+    "themePrompt": "Kana zagaye {{theme}} kwanan nan. me ke ƴarƴashinsa?",
+    "factPrompt": "Me ke raye gareka game da {{subject}} yau?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Yanayin Rai",
+      "stress": "Matsin Lamba",
+      "sleep": "Barci",
+      "energy": "Ƴarfi"
+    },
+    "period": {
+      "7d": "makon kafin",
+      "30d": "watan kafin",
+      "90d": "watanni uku kafin",
+      "1y": "shekarar kafin"
+    },
+    "summary": {
+      "savedEntry": "Kana da shigarwa {{count}} da aka ajiye a nan. Hoto mai tsabta fiye zai girma yayin da kake ci gaba da yin rajista.",
+      "savedEntries": "Kana da shigarwoyi {{count}} da aka ajiye a nan. Hoto mai tsabta fiye zai girma yayin da kake ci gaba da yin rajista.",
+      "nothingSaved": "Babu komai da aka ajiye a wannan zangon tukuna.",
+      "moodUnknown": "Ka ajiye lokuta {{count}} a wannan zangon.",
+      "openerSteady": "Abubuwa sun ji galibi tsayayye",
+      "openerMixed": "Ranakunka sun motsa tsakanin lokuta masu sauƴi da masu wahala",
+      "openerHeavy": "Wannan ya kasance zangon nauyi fiye",
+      "closerNone": ".",
+      "closerEasing": ", tare da ƴan sauƴi idan an kwatanta da baya.",
+      "closerHeavier": ", kuma ya ji nauyi fiye da baya.",
+      "closerSimilar": ", gaba ɗaya kamanta da baya."
+    },
+    "change": {
+      "phraseFlat": "ya kasance kamanta da",
+      "phraseEasing": "yana sauƴaƴa idan an kwatanta da",
+      "phraseHarder": "ya ji wahala fiye da",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} bai zo a abin da ka ajiye wannan zangon ba, bayan an ambace shi lokuta {{count}} kafin. Ya cancanci lura idan hakan yana sauƴaƴa.",
+      "topicLess": "{{topic}} ya zo ƴasa fiye da baya. Ambaton {{prevCount}} kafin wannan zangon, {{curCount}} yanzu.",
+      "topicMore": "{{topic}} ya zo fiye da baya. Lokuta {{count}} wannan zangon, ya cancanci lura."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "safiya",
+        "afternoons": "rana",
+        "evenings": "yamma",
+        "lateAtNight": "dare mai zurfi"
+      },
+      "whyEarly": "An ambata lokaci {{count}} har zuwa yanzu. Har yanzu da wuri, saboda haka Theralink za ta ci gaba da kallo kafin kiran shi alama.",
+      "whyEarlyPlural": "An ambata lokuta {{count}} har zuwa yanzu. Har yanzu da wuri, saboda haka Theralink za ta ci gaba da kallo kafin kiran shi alama.",
+      "whyEarlyWhen": "An ambata lokaci {{count}} har zuwa yanzu, {{when}}. Har yanzu da wuri, saboda haka Theralink za ta ci gaba da kallo kafin kiran shi alama.",
+      "whyEarlyWhenPlural": "An ambata lokuta {{count}} har zuwa yanzu, {{when}}. Har yanzu da wuri, saboda haka Theralink za ta ci gaba da kallo kafin kiran shi alama.",
+      "whyNoticeHardDay": "An ambata a {{count}} na shigarwoyinka {{total}} wannan zangon. Kuma {{hardDay}} daga cikin waɗannan an yiwa alama a matsayin rana mai wahala. Sau da yawa alama ta farko cewa rana tana canzawa.",
+      "whyNoticeStress": "An ambata lokaci {{count}}, galibi tare da ƴimar matsin lambarka mafi girma.",
+      "whyNoticeStressPlural": "An ambata lokuta {{count}}, galibi tare da ƴimar matsin lambarka mafi girma.",
+      "whySteady": "An ambata lokaci {{count}} wannan zangon.",
+      "whySteadyPlural": "An ambata lokuta {{count}} wannan zangon.",
+      "whySteadyWhen": "An ambata lokaci {{count}} wannan zangon, galibi {{when}}.",
+      "whySteadyWhenPlural": "An ambata lokuta {{count}} wannan zangon, galibi {{when}}.",
+      "contextNote": "Lokacin ƴarshe ka ce: “{{note}}”.",
+      "contextRelated": "Sau da yawa yana zuwa tare da {{related}}.",
+      "whyMemory": "Yana ci gaba da zuwa a fadin rajistocinka, rubutun diary da tattaunawa da Thera. Lokuta {{count}} har zuwa yanzu."
+    },
+    "help": {
+      "defaultActionLabel": "Mataki",
+      "helpedBefore": "Ya taimaka {{helpful}} na lokuta {{total}} na ƴarshe da ka gwada shi.",
+      "triedOnceHelped": "Ya taimaka lokaci guda da ka gwada shi.",
+      "triedMultipleHelped": "Ya taimaka {{helpful}} na lokuta {{total}} da ka gwada shi.",
+      "triedOnceNotEnough": "An gwada sau guda har zuwa yanzu. Theralink har yanzu tana koya yadda wannan ya dace gareka.",
+      "triedMultipleNotEnough": "An gwada lokuta {{total}} har zuwa yanzu. Theralink har yanzu tana koya yadda wannan ya dace gareka.",
+      "worthTrying": "{{label}} ya taimaka aƴalla sau daya.",
+      "notEnoughEvidence": "Ka gwada {{label}}; Theralink har yanzu tana koya yadda ya dace.",
+      "momentWorthTrying": "Wucewa ta \"{{label}}\" ya taimaka aƴalla sau daya.",
+      "momentNotEnoughEvidence": "Ka wuce ta \"{{label}}\"; Theralink har yanzu tana koya yadda ya dace."
+    },
+    "action": {
+      "markedHelpful": "An Yiwa Alama Mai Amfani",
+      "notDifferent": "Bai Ji Daban Ba",
+      "completed": "An Kammala"
+    },
+    "historyKind": {
+      "checkIn": "Rajista",
+      "journal": "Diary",
+      "reflection": "Tunani",
+      "eveningRitual": "Shirin Yamma",
+      "moment": "Lokaci"
+    },
+    "carrying": {
+      "sentenceCount": "Rajistoci {{count}} an rubuta don \"{{label}}\" wannan zangon.",
+      "sentenceEasing": "Rajistoci {{count}} an rubuta don \"{{label}}\" wannan zangon. Yanayin rai yana sauƴaƴa idan an kwatanta da baya.",
+      "sentenceHarder": "Rajistoci {{count}} an rubuta don \"{{label}}\" wannan zangon. Ya ji wahala fiye da baya.",
+      "sentenceFlat": "Rajistoci {{count}} an rubuta don \"{{label}}\" wannan zangon. Gaba ɗaya kamanta da baya."
+    },
+    "habit": {
+      "sentenceBanded": "Ka samu {{when}} mafi kyau tun lokacin da ka fara bibiyar \"{{habit}}\".",
+      "sentenceOverall": "Yanayin rainka ya fi kyau tun lokacin da ka fara bibiyar \"{{habit}}\"."
+    },
+    "dayPart": {
+      "work": "aiki",
+      "study": "karatu",
+      "commute": "tafiyarka",
+      "kids": "yaran",
+      "gym": "motsa jiki",
+      "sleep": "barci",
+      "partner": "abokin zamanka",
+      "mentioned": "{{label}} ya zo a rajistoci {{count}}.",
+      "better": "A rajistoci {{count}} da suka ambaci {{label}}, yanayin rainka ya fi girma fiye da yadda ka saba.",
+      "harder": "A rajistoci {{count}} da suka ambaci {{label}}, yanayin rainka ya fi ƴasa fiye da yadda ka saba."
+    }
+  },
+  "notices": {
+    "themeWeighing": "Ka ambaci {{tag}} sosai kwanan nan.",
+    "weekHeavier": "Wannan mako ya ji nauyi fiye da makon da ya gabata.",
+    "nightShift": "Kana yin rajista da daren dare fiye akai-akai kwanan nan.",
+    "calmerAfterJournaling": "Kana jin natsuwa fiye a ranakun da kake rubutawa.",
+    "consistencyUptick": "Kana yin rajista da tsayawa fiye wannan mako.",
+    "lighterLanguage": "Yadda kake bayyana abubuwa ya ji sauƴi fiye kwanan nan.",
+    "themeFading": "Kana ambatar {{tag}} ƴasa fiye da yadda ka saba.",
+    "memoryPerson": "{{subject}} ya zo ƴan lokuta kwanan nan.",
+    "memoryPlace": "{{subject}} ya zo ƴan lokuta kwanan nan.",
+    "memoryOther": "{{subject}} ya zo ƴan lokuta kwanan nan.",
+    "tagPhrases": {
+      "beHeard": "jin shi",
+      "beSeen": "a gan shi",
+      "letGo": "barin shi",
+      "slowDown": "sauƴaƴa gudu",
+      "reachOut": "nemi tallafi"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "zaman kwantar da hankali akai-akai wannan mako",
+      "twoGroundingSessions": "zaman kwantar da hankali biyu wannan mako",
+      "moodTrendingLower": "yanayin rai yana sauka",
+      "stressTrendingUp": "matsin lamba yana hauhawa",
+      "sleepLighter": "barci ya zama ƴasa",
+      "lastCheckInTender": "rajista ta ƴarshe ta kasance mai taushi",
+      "stressHighLastCheckIn": "matsin lamba ya kasance babba a rajista ta ƴarshe",
+      "harderWindow": "wannan yawanci lokaci mai wahala ne gareka"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera ta lura da alama",
+      "elevatedBody": "{{reasons}}. Gajeren sake saita yanzu yakan riƴe sauran ranar mai sauƴi fiye.",
+      "watchTitle": "Ana Yin Rajista A Hankali",
+      "watchBodyWithReason": "Thera ta lura da {{reason}}. Babu matsin lamba. Kawai nan.",
+      "watchBodyDefault": "Thera na nan idan kana son sauka na minti guda.",
+      "ctaBreathing": "Minti Biyu Na Numfashi",
+      "ctaCalm": "Buɗe Lokacin Natsuwa",
+      "ctaWrite": "Rubuta Layi Guda",
+      "ctaCheckIn": "Rajista Mai Sauri"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Ƴarfafawa Ta Yau da Kullum",
+    "quotes": {
+      "anxiety": [
+        "Damuwa ita ce jiri na yanci.",
+        "Ba sai ka sarrafa tunaninka ba. Kawai kada ka bar su suke sarrafa ka.",
+        "Babu abin da yake rage damuwa da sauri fiye da aiki.",
+        "Damuwa kamar kujerar girgiza ne: na ba ka wani abu da za ka yi amma ba ya kai ka ko'ina.",
+        "Mafi girman makamin dakile matsin lamba shine ikonmu na zaɴar tunani guda akan wani.",
+        "Ba kai ba ne damuwar ka. Kai ne sanin da yake lura da damuwar.",
+        "Yi numfashi. Kawai rana mai wahala ce, ba rayuwa mai wahala ba.",
+        "Wannan ji zai wuce. Tsoro na gaskiya ne amma haɗari ba."
+      ],
+      "low_mood": [
+        "Ko dare mafi duhu zai ƴare kuma rana za ta fito.",
+        "Taurari ba za su iya haske ba tare da duhu ba.",
+        "Hanya guda ta fita ta cikin ne.",
+        "An yarda ka kasance aiki na ban mamaki da aiki da ake ci gaba akai.",
+        "Akwai bege, ko da hankalinka ya gaya maka babu.",
+        "Wani lokaci abu mafi ƴarfin hali da za ka iya yi shine kawai ci gaba.",
+        "Warkarwa ba layi ɗaya ba ce. Kowane ƴanana mataki yana da ƴima.",
+        "Ka tsira daga kashi 100% na ranakunka mafi wahala. Kana yi mafi kyau fiye da yadda kake tunani."
+      ],
+      "burnout": [
+        "Hutawa ba rashin aiki ba ne... wani lokaci yana da buƴata don ci gaba.",
+        "Ba za ka iya zubawa daga kofi fanko ba. Kula da kanka da farko.",
+        "Kusan komai zai sake aiki idan ka cire shi na ƴan daƴiƴoƴi, haɗa da kai.",
+        "Lafiya ne a huta. Ba injin ba kai ne.",
+        "Kula da kai ba son kai ba ne. Ba za ka iya bayarwa daga kwantena fanko ba.",
+        "Gajiyar kai hanyar yanayi ce ta gaya maka kana wucewa ta motsi ba jin dadi.",
+        "Lokacin natsuwa shine lokacin da ba ka da lokaci dominsa.",
+        "Daraƴarka ba a auna ta ta yawan aikin da kake yi ba."
+      ],
+      "relationships": [
+        "Mafi girman abu da za ka taɴa koya shine kawai ƴauna da a ƴaunace a mayarwa.",
+        "Mun fi raye lokacin da muke cikin ƴauna.",
+        "Ingancin rayuwarka shine ingancin alaƴoƴinka.",
+        "Haɗin kai shine dalilin da muke nan; na ba da manufa da ma'ana ga rayuwarmu.",
+        "Mutane ba koyaushe suke buƴatar shawara ba. Wani lokaci kawai suna buƴatar hannu don riƴewa.",
+        "Iyakoki masu lafiya ba bango ba ne. Ƴoƴuwa ne.",
+        "Mafi kyawun alaƴoƴi su ne waɗanda za ka iya zama kanka a cikinsu.",
+        "Ba duk guguwa suke zuwa don ɓata rayuwarka ba, wasu suna zuwa don tsarkake hanyarka."
+      ],
+      "self_worth": [
+        "Ka ishe kamar yadda kake.",
+        "Abin da yake bayanmu da abin da yake gabanmu ƴanana abu ne idan an kwatanta da abin da yake cikinmu.",
+        "Kai da kanka, kamar yadda duk wani a sararin samaniya, kana cancanci ƴaunarka da kulawarka.",
+        "Zama kanka a cikin duniya wacce koyaushe take ƴoƴarin mayar da kai zuwa wani abu dabam shine mafi girman nasara.",
+        "Ba digo a teku ba ne kai. Kai ne dukkan tekun a digo.",
+        "Riƴe labarinmu da ƴauna kanmu ta cikin wannan tsari shine mafi ƴarfin hali abu da za mu taɴa yi.",
+        "Daraƴarka ba ya raguwa bisa rashin iyawar wani ya gani daraƴarka.",
+        "Ba sai ka zama cikakke don ka cancanci ƴauna da zama."
+      ],
+      "clarity": [
+        "Hankali shine komai. Abin da kake tunani ne kake zama.",
+        "Tsabta na zuwa daga shigowa, ba tunani ba.",
+        "A tsakiyar wahala akwai dama.",
+        "Yadda kake da tsabta fiye, da sauri za ka kai can.",
+        "Wani lokaci dole ne ka bari don ganewa da tsabta.",
+        "Fahimta shine mataki na farko zuwa karɴuwa.",
+        "Lokacin da ba za ka iya sarrafa abin da yake faruwa ba, sarrafa yadda kake amsawa.",
+        "Amsoshin da kake nema ba su zo lokacin da hankali yake aiki ba."
+      ],
+      "general": [
+        "Kowace rana sabon farawa ne. Yi numfashi mai zurfi kuma fara kuma.",
+        "Ka kasance mai taushi da kanka. Kana yin mafi kyau da za ka iya.",
+        "Ci gaba, ba cikakke ba.",
+        "Ƴananan matakai kowace rana suna kaiwa zuwa manyan canje-canje.",
+        "Kana da ƴarfin hali fiye da yadda kake imani, ƴarfi fiye da yadda kake kama, kuma mai hankali fiye da yadda kake tunani.",
+        "Tafiyar mil dubu na farawa da mataki guda.",
+        "Ba laifi ba ko nawa a hankali kake tafiya matuƴar ba ka tsaya ba.",
+        "Yanayinka na yanzu bai ƴayyade inda za ka iya zuwa ba; kawai yana ƴayyade inda kake farawa."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "abin da kake ɗauke dashi",
+    "back": "Baya",
+    "loading": "Ana loda…",
+    "continue": "Ci Gaba",
+    "toasts": {
+      "buildFailedTitle": "Ba a iya gina hanyarka ba",
+      "buildFailedDescription": "Za mu nuna ɗaya gaba ɗaya.",
+      "gladShiftedTitle": "Farin ciki wani abu ya canza.",
+      "gladShiftedDescription": "Hanyarka na nan duk lokacin da kake buƴatarta.",
+      "savedTitle": "An ajiye zuwa dashboard naka",
+      "savedDescription": "Hanyarka za ta kasance nan lokacin da ka dawo."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Na gode da ambatar wannan.",
+      "insight": "Ambatar abin da kake ɗauke dashi shine abu na farko da yake sauƴaƴa shi.",
+      "resetTitle": "Kwantar da hankali 5-4-3-2-1",
+      "resetWhy": "Gajeren sake saita jiki da farko.",
+      "journalPrompt": "Me yake jin mafi ƴarfi yanzu, kuma me yake son ka sani?",
+      "gentleNextStep": "Koma gobe da jimla guda akan yadda wannan ya canza."
+    },
+    "emptyState": {
+      "message": "Babu abin da aka zaɴa tukuna. Gaya wa Theralink abin da kake ɗauke dashi tukuna.",
+      "openFocusAreas": "Buɗe Wuraren Mayar Hankali"
+    },
+    "theraSeedMessage": "Na kawai ambaci \"{{label}}\" a matsayin mafi ƴarfin ƴoƴari. Ina son yin magana akai.",
+    "acknowledge": {
+      "messages": [
+        "Na gode da ambatar wannan.",
+        "Hakan ya ɗauki wani abu don ambatawa.",
+        "Ambatawa shine mataki na farko."
+      ],
+      "oneMoment": "Ɗan lokaci…"
+    },
+    "stepLoudest": {
+      "heading": "Wanne yake jin mafi ƴarfi yanzu?",
+      "subheading": "Zaɴi guda mafi raye a jikinka yau.",
+      "skip": "Tsallake wannan mataki"
+    },
+    "stepIntensityNeed": {
+      "heading": "Nawa yake jin nauyi?",
+      "subheading": "Babu amsa kuskure. Wannan na tsara abin da yake zuwa na gaba.",
+      "justNoticing": "Kawai Ina Lura",
+      "cantCarryIt": "Ba Zan Iya Ɗauke Shi Ba",
+      "whatWouldHelp": "Me zai taimaka fiye yanzu?",
+      "buildMyPath": "Gina hanyata",
+      "needs": {
+        "calmBody": {
+          "label": "Natsar da jikina",
+          "sub": "Rage ƴarfin da farko."
+        },
+        "makeSense": {
+          "label": "Fahimci shi",
+          "sub": "Taimaka mini fahimci abin da yake faruwa."
+        },
+        "beHeard": {
+          "label": "Kawai A Ji Ni",
+          "sub": "Ina buƴatar fitar da shi daga hankalina."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Ana gina wani abu kawai don abin da ka ambata…",
+      "resetEyebrow": "Sake Saita Na Minti 2",
+      "journalEyebrow": "Shawarar Diary",
+      "circleEyebrow": "Ɗaki Don Wannan",
+      "circleTitle": "Circle na takwarori na haɗuwa kewayen wannan",
+      "circleBody": "Mutane na gaskiya, zaune da abubuwa kamanta. Ba sai ka yi magana ba.",
+      "findACircle": "Nemo circle",
+      "theraEyebrow": "Yi Magana Akai",
+      "theraTitle": "Yi Magana Akai Da Thera",
+      "theraBody": "Kawo wannan cikin tattaunawa. An cika da abin da ka ambata.",
+      "openThera": "Buɗe Thera",
+      "start": "Fara",
+      "write": "Rubuta",
+      "unsafeNotice": "Idan wannan bashi da aminci yanzu, taɴa nan don tallafin gaggawa.",
+      "heading": "Hanyarka don ƴan daƴiƴoƴi na gaba",
+      "youChose": "Ka zaɴi \"{{label}}\". Za mu tafi mataki daya a lokaci. Tsaya duk lokacin da kake buƴata.",
+      "insight": "Fahimta",
+      "attemptCount": "Ƴoƴari {{count}}/3",
+      "triedSoFar": "Ka gwada abu {{count}} har zuwa yanzu.",
+      "triedSoFar_plural": "Ka gwada abubuwa {{count}} har zuwa yanzu.",
+      "saveForLater": "Ajiye hanyata don daga baya"
+    },
+    "escalation": {
+      "heavy": "Mun gwada ƴan abubuwa kuma har yanzu yana nauyi. Hakan ya cancanci fiye da abin da na iya riƴewa.",
+      "reachOut": "Don Allah nemi wani wanda zai iya zama tare dakai ta hanyar da ni ba zan iya ba.",
+      "talkToTherapist": "Yi magana da mai ba ka shawarwarin kwantar da hankali",
+      "findSupport": "Nemo tallafi",
+      "getCrisisHelp": "Samu taimakon gaggawa yanzu"
+    },
+    "feelCheck": {
+      "heading": "Yaya kake ji yanzu?",
+      "subheading": "Babu amsa daidai. Za mu ci gaba idan kana buƴata.",
+      "better": "Mafi Kyau",
+      "same": "Daidai",
+      "worse": "Mafi Muni"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "An Daidaita Bayani",
+    "dataSyncedDescription": "Rajista {{count}} an daidaita cikin nasara.",
+    "dataSyncedDescription_plural": "Rajistoci {{count}} an daidaita cikin nasara."
+  },
+  "sprintDayContent": {
+    "dayLabel": "Rana {{day}}",
+    "intensityLow": "Ƴasa",
+    "intensityMedium": "Matsakaici",
+    "intensityHigh": "Babba",
+    "day1": {
+      "instructions": "Jera har zuwa abubuwa 3 wanda da gaske suke matsa maka lamba yanzu. Yi alama kowanne da ƴarfinsa.",
+      "placeholder": "Me ke matsa maka lamba?",
+      "add": "Ƴara"
+    },
+    "day2": {
+      "instructions": "Yi atisayen numfashi 4-7-8: Sha iska na daƴiƴoƴi 4, riƴe na 7, fitar na 8. Kammala zagaye 4.",
+      "startBreathing": "Fara Numfashi",
+      "continue": "Ci Gaba",
+      "completedCycles": "✓ Aiki mai kyau na kammala duk zagaye 4!"
+    },
+    "day3": {
+      "instructions": "Wane tunani mara kyau yake ci gaba da dawowa? Rubuta tunanin na kai tsaye wanda yake maimaitawa.",
+      "placeholder": "misali, 'Ban isa ba' ko 'Babu komai da yake aiki'",
+      "followUp": "Za ka yi aiki da wannan tunani kuma gobe."
+    },
+    "day4": {
+      "instructions": "Ɗauki tunanin mara kyau da ka gano jiya kuma gina madadin daidaitacce.",
+      "originalThoughtLabel": "Tunanin Asali",
+      "originalThoughtPlaceholder": "Tunanin mara kyau na kai tsaye...",
+      "balancedAlternativeLabel": "Madadin Daidaitacce",
+      "balancedAlternativePlaceholder": "Hanya mafi gaskiya da daidaitacce ta ganin wannan..."
+    },
+    "day5": {
+      "instructions": "Gano abin da ke jawo maka na musamman. Wane yanayi, mutane, ko abubuwa suke kunna amsar matsin lambarka?",
+      "placeholder": "Ƴara abin jawo...",
+      "add": "Ƴara"
+    },
+    "day6": {
+      "instructions": "Rubuta abin da mai sukar cikinka yake faɗa, sai ka sake rubuta shi da tausayi.",
+      "innerCriticLabel": "Mai sukar cikinka na cewa...",
+      "innerCriticPlaceholder": "misali, 'Koyaushe kana ɓata abubuwa'",
+      "compassionateRewriteLabel": "Sake Rubutawa Da Tausayi",
+      "compassionateRewritePlaceholder": "misali, 'Kana yin mafi kyau da za ka yi a yanayi mai wahala'"
+    },
+    "day7": {
+      "instructions": "Ka wuce ta mako! Mu yi tunani akan abin da ya canza.",
+      "questions": [
+        "Me ya ba ka mamaki wannan mako?",
+        "Wane atisaye ya taimaka fiye?",
+        "Me za ka ci gaba da yi?"
+      ]
+    },
+    "finalReflectionLabel": "Tunani Na Ƴarshe",
+    "optionalThoughtsLabel": "Wani tunani? (na zaɴi)",
+    "reflectionPlaceholder": "Rubuta duk abin da kake son tunawa…",
+    "saving": "Ana ajiyewa...",
+    "completeSprint": "Kammala Sprint 🎉",
+    "completeDay": "Kammala Rana",
+    "thoughtPrefix": "Tunani: {{thought}}",
+    "reframedPrefix": "Asali: {{original}} → An Sake Tsara: {{reframed}}",
+    "triggersPrefix": "Abubuwan Jawo: {{triggers}}",
+    "criticCompassionPrefix": "Mai Suka: {{critic}} → Tausayi: {{compassion}}"
+  },
+  "focusContext": {
+    "title": "Gajeren Tambaya",
+    "subtitle": "Wannan na taimaka mini bai wa matakai da suka dace da gaske. Na zaɴi gaba ɗaya.",
+    "placeholder": "Rubuta da yawa ko ƴasa kamar yadda kake so...",
+    "skip": "Tsallake",
+    "next": "Na Gaba",
+    "done": "An Kammala",
+    "progress": "Tambaya {{current}} na {{total}}",
+    "prompts": {
+      "relationships": "Me ke faruwa da {{label}}? Jimla ko biyu na taimaka mini kaiwa ka matakan daidai.",
+      "loss_and_change": "Za ka iya raba ƴan abu game da {{label}}? Ko ƴan kalmomi na taimaka mini dace wannan.",
+      "identity_and_meaning": "Me ke zuwa kewayen {{label}} gareka yanzu?",
+      "work_and_money": "Me ke faruwa da {{label}}? Da yawan bayani na musamman, da yawan amfanin matakanka.",
+      "trauma_and_past": "Kana son raba wani abu game da {{label}}? Kawai abin da ya ji lafiya. Wannan na taimaka mini amsawa ta hanyar da ta dace da gaske.",
+      "parenthood": "Me ke faruwa da {{label}}?",
+      "big_life_moments": "Gaya mini ƴan abu game da {{label}}. Yaya yake kama gareka?",
+      "hidden_struggles": "Idan kana jin dadi, akwai wani abu game da wannan da kake son in sani? Ba sai ka raba bayanai ba. Ko ma'anar gaba ɗaya na taimakawa."
+    }
+  },
+  "billingReceiptsCard": {
+    "heading": "Biya & Rasidi",
+    "empty": "Babu caji daga mai ba ka shawarwarin kwantar da hankali tukuna.",
+    "fetchError": "Ba a iya loda rasitin biyarka ba. Don Allah a sake gwadawa.",
+    "download": "Sauke Rasidi",
+    "statusUnpaid": "Ba A Biya Ba",
+    "statusPaid": "An Biya",
+    "statusWaived": "An Yafe",
+    "pdf": {
+      "title": "Rasidin Zaman",
+      "generatedOn": "An ƴirƴira a {{date}}",
+      "therapist": "Mai Ba Da Shawarwarin Kwantar Da Hankali",
+      "client": "Abokin Ciniki",
+      "sessionDate": "Ranar Zaman",
+      "cptCode": "Lambar CPT",
+      "diagnosisCode": "Lambar Ganewar Cuta",
+      "amount": "Adadin Kuɗi",
+      "paymentStatus": "Matsayin Biya",
+      "disclaimer": "An bayar da wannan rasidin don miƴawar inshorarka ta kanka. Theralink baya miƴa buƴatu ko tabbatar da mayar da kuɗi."
+    }
+  },
+  "wellbeingBand": {
+    "struggling": "Ana Fama",
+    "gettingBy": "Ana Zuwa Ta",
+    "doingWell": "Ana Yi Daidai",
+    "legend100": "Akan wannan sikeli na 0-100: 0-39 ana fama · 40-69 ana zuwa ta · 70-100 ana yi daidai.",
+    "legend10": "Akan wannan sikeli na 0-10: ƴasa da 4 ana fama · 4-6 ana zuwa ta · 7 da fiye ana yi daidai."
+  },
+  "intakeForm": {
+    "title": "Fom na Shiga",
+    "description": "Raba damuwa, tarihi, da manufofi tare da mai ba ka shawarwarin kwantar da hankali.",
+    "intro": "Wannan na taimaka wa {{name}} fahimci abin da kake kawo wa jiyya kafin zaman farko.",
+    "yourTherapist": "mai ba ka shawarwarin kwantar da hankali",
+    "notFound": "Ba mu iya samun wannan haɗin ba.",
+    "back": "Koma Zuwa Mai Ba Ka Shawarwarin Kwantar da Hankali",
+    "presentingConcerns": {
+      "label": "Me ke kawo ka jiyya?",
+      "hint": "Damuwa, alamomi, ko yanayi da kake son taimako akai.",
+      "placeholder": "misali, damuwa wacce take ginawa na watanni, matsalar barci..."
+    },
+    "relevantHistory": {
+      "label": "Bayanan Baya Masu Dangantaka",
+      "hint": "Jiyya ta baya, ganewar cuta, manyan abubuwan rayuwa. Duk abin da yake da dangantaka.",
+      "placeholder": "misali, na ga mai ba da shawarwarin kwantar da hankali a 2022 don baƴin ciki na rashi, babu ganewar cuta ta baya..."
+    },
+    "medications": {
+      "label": "Magungunan Yanzu",
+      "hint": "Duk wani magani da kake sha yanzu, idan yana da dangantaka.",
+      "placeholder": "misali, babu, ko jera magunguna da adadi"
+    },
+    "safety": {
+      "label": "Abubuwan Aminci",
+      "hint": "Duk abin da mai ba ka shawarwarin kwantar da hankali ya kamata ya sani don riƴe ka cikin aminci. Bar fanko idan babu.",
+      "placeholder": "misali, babu a yanzu"
+    },
+    "goals": {
+      "label": "Manufofinka Don Jiyya",
+      "hint": "Me ci gaba zai kama gareka?",
+      "placeholder": "misali, jin ƴasa mamaye rana zuwa rana, fahimci alamuna fiye..."
+    },
+    "consentLabel": "Ina yarda da samun jiyya daga {{name}} ta cikin Theralink kuma na fahimci wannan bayani za a raba shi dasu.",
+    "consentRequired": "Don Allah tabbatar da yardarka kafin miƴawa.",
+    "submit": "Miƴa Fom Na Shiga",
+    "saving": "Ana Miƴawa…",
+    "submittedTitle": "An Miƴa Fom Na Shiga",
+    "submittedDesc": "Mai ba ka shawarwarin kwantar da hankali zai iya ganin wannan kafin zamanka na gaba.",
+    "saveError": "Ba a iya ajiye fom na shigarka ba. Don Allah a sake gwadawa."
+  },
+  "intakeFormCard": {
+    "title": "Taimaka wa mai ba ka shawarwarin kwantar da hankali ya san ka",
+    "description": "Cika gajeren fom na shiga tare da damuwarka, tarihi, da manufofi don {{name}}.",
+    "start": "Fara Fom Na Shiga",
+    "submittedOn": "An miƴa fom na shiga {{date}}",
+    "edit": "Gyara"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "Wani Sabon Abu Don Gwadawa",
+    "dismiss": "Yi Watsi",
+    "features": {
+      "library": {
+        "title": "Bincika Laburaren",
+        "description": "Darussa da aka ja-goranta akan yanayin rai, barci, girman kai da ƴari. Zaɴi hanya wacce ta dace da abin da kake aiki ta cikinsa.",
+        "cta": "Bincika Laburaren"
+      },
+      "circles": {
+        "title": "Shiga Circle",
+        "description": "Zaman rukuni ƴanana tare da mutanen da suke bi ta abubuwa kamanta, wanda mai kula yake jagoranta.",
+        "cta": "Duba Circles Da Suke Buɗe"
+      },
+      "toolkit": {
+        "title": "Gwada Kayan Aiki",
+        "description": "Gajerun atisaye na gaskiya don damuwa, yawan tunani, da lokuta masu wahala. Zaɴi guda kuma gwada shi yanzu.",
+        "cta": "Buɗe Kayan Aiki"
+      },
+      "thera": {
+        "title": "Yi Magana da Thera",
+        "description": "Abokin tafiyar AI na Theralink na nan a kowane lokaci da kake son yin tunani akan wani abu.",
+        "cta": "Fara Tattaunawa"
+      },
+      "wellbeing_goal": {
+        "title": "Saita Manufar Mayar Hankali",
+        "description": "Zaɴi sashe guda don aiki akai kuma bibiyi motsi na gaskiya idan an kwatanta da wurin farawarka.",
+        "cta": "Saita Manufar Mayar Hankali"
+      },
+      "assessments": {
+        "title": "Yi Gajeren Bincike",
+        "description": "PHQ-9, GAD-7 da wasu suna baka asali mai tsabta fiye don bibiyar canji cikin lokaci.",
+        "cta": "Yi Bincike"
+      },
+      "journal": {
+        "title": "Rubuta Tunani",
+        "description": "Shigarwar diary mai tsayi fiye, tambayoyi biyu. Dabam daga rajista mai sauri, don lokacin da wani abu yake buƴatar ƴarin wuri.",
+        "cta": "Rubuta Tunani"
+      }
+    }
+  },
+  "launch": {
+    "paused": "An Tsayar",
+    "pausedBody": "Kana hutawa. Ranaku ba a ƴidaya su ba, kuma babu abin da ya ƴare.",
+    "resume": "Ci Gaba Da Mayar Hankali",
+    "writing": "Rubutawa",
+    "exercises": "Atisaye",
+    "skills": "Fasahohi",
+    "tracks": "Hanyoyi Da Aka Ja-Goranta",
+    "pickUp": "Ci Gaba Daga Inda Ka Tsaya",
+    "resumeBtn": "Ci Gaba"
+  }
+}
+
+

@@ -1,0 +1,120 @@
+{
+  "description": "Kayan aikin ka na fasahohin kwantar da hankali {{count}}. Kowace fasaha atisaye ne mai amfani da za ka iya amfani dashi a kowane lokaci don sarrafa damuwa, daidaita motsin rai, da gina ƴancin kai. Taɓa duk wata fasaha don ƙarin koyo da fara aiki da ita.",
+  "header": {
+    "title": "Laburaren Fasahohinka",
+    "backToDashboard": "Dashboard"
+  },
+  "search": {
+    "placeholder": "Bincika ta sunan fasaha, rukuni, ko abin da kake buƙatar taimako akai...",
+    "noResults": "Ba mu samu wata fasaha da ta dace da binikenka ba. Gwada wata kalma dabam ko duba ta rukuni a sama.",
+    "clearSearch": "Share bincike"
+  },
+  "list": {
+    "allSkills": "Dukkan Fasahohi",
+    "favorites": "Abokan Zama",
+    "practiced": "Waɗanda Aka Yi Atisaye Kwanan Nan",
+    "recommended": "Da Aka Shawarta"
+  },
+  "card": {
+    "practice": "Fara Atisaye",
+    "duration": "minti {{minutes}}",
+    "practiced": "Ka yi atisaye da wannan sau {{count}}",
+    "lastPracticed": "An yi atisaye na ƙarshe {{date}}",
+    "confidence": "Ƴancin kai: {{level}}/5"
+  },
+  "practice": {
+    "start": "Fara Atisaye",
+    "pause": "Dakata",
+    "resume": "Ci gaba",
+    "complete": "Kammala",
+    "skip": "Tsallake",
+    "instructions": "Umarni Mataki-Mataki",
+    "listenAloud": "Saurara da Ƙarfi",
+    "stopAudio": "Tsai da Sauti",
+    "beginPractice": "Na Shirya. Fara Atisaye",
+    "quickReference": "Jagora Mataki-Mataki (bi tare)",
+    "donePracticing": "Na Kammala. Ƙare Atisaye",
+    "niceWork": "Kyakkyawan aiki na kammala atisayenka!",
+    "practicedFor": "Ka ɗauki {{time}} akan wannan fasaha. kowane lokaci yana taimakawa gina ƴancin kai.",
+    "confidenceQuestion": "A sikelin 1 zuwa 5, yadda kake jin ƴancin kai game da amfani da wannan fasaha da kanka lokaci na gaba?",
+    "reflectionsQuestion": "Ɗauki ƴan lokaci don yin tunani. me ka lura dashi yayin wannan atisaye?",
+    "reflectionsPlaceholder": "Misali: Yadda jikinka ya ji? Akwai wani tunani da ya zo? Akwai wani abu mai ban mamaki ko wahala?",
+    "logPractice": "Ajiye kuma Rubuta Wannan Atisaye",
+    "introHint": "Karanta umarnin da ke ƙasa, sannan taɓa fara idan ka shirya. Babu gaggawa. ci gaba a saurin da ya dace da kai.",
+    "timerHint": "Agogon lokaci don bin diddigi ne kawai. ɗauki lokacin da kake buƙata. Dakata a kowane lokaci.",
+    "hearAgain": "Saurari umarnin kuma",
+    "doItAgain": "Sake yi"
+  },
+  "confidence": {
+    "title": "Yadda kake jin ƴancin kai?",
+    "notConfident": "Ba ni da ƴancin kai",
+    "somewhat": "Kaɗan",
+    "confident": "Ina da ƴancin kai",
+    "veryConfident": "Ina da ƴancin kai sosai"
+  },
+  "streak": {
+    "title": "Jerin Atisaye",
+    "days": "kwanaki {{count}}",
+    "day": "jerin kwana",
+    "keepGoing": "Kana kan hanya mai kyau. ci gaba da jerin naka!",
+    "startStreak": "Yi atisaye da fasaha yau don fara jerinka!"
+  },
+  "categories": {
+    "breathing": "Numfashi",
+    "grounding": "Kwantar da Hankali",
+    "mindfulness": "Sanin Hankali",
+    "relaxation": "Shakatawa",
+    "cognitive": "Tunani",
+    "emotional": "Daidaita Motsin Rai",
+    "behavioral": "Hali",
+    "social": "Zamantakewa",
+    "all": "Dukkan Rukunoni",
+    "description": "Tace fasahohi bisa rukuni don samun abin da yafi dacewa da buƙatarka ta yanzu"
+  },
+  "difficulty": {
+    "beginner": "Mai Farawa",
+    "intermediate": "Matsakaici",
+    "advanced": "Ƙwararre"
+  },
+  "daily": {
+    "title": "Fasahar da Aka Shawarta Yau",
+    "basedOn": "Bisa rajistocinka na kwanan nan",
+    "tryThis": "Gwada Wannan"
+  },
+  "skillsPanel": {
+    "description": "Fasahohin da kake yin atisaye dasu fiye da sau ɗaya. Kowace tana sauƙaƙewa yayin da kake komawa zuwa gareta, kuma atisayenka yana ajiyewa a tarihinka.",
+    "searchPlaceholder": "Bincika fasahohi",
+    "searchAriaLabel": "Bincika fasahohi",
+    "categories": {
+      "all": "Duka",
+      "breathing": "Numfashi",
+      "grounding": "Kwantar da Hankali",
+      "cognitive": "Tunani",
+      "behavioral": "Aiki",
+      "emotional": "Motsin Rai",
+      "social": "Mutane"
+    },
+    "noMatch": "Babu fasahar da ta dace da wannan tukuna.",
+    "clearSearch": "Share bincike"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "An rubuta atisaye!",
+    "practiceLoggedDescription": "Ci gaba da aiki mai kyau.",
+    "logErrorTitle": "Kuskure",
+    "logErrorDescription": "An kasa rubuta atisaye. Don Allah a sake gwadawa."
+  },
+  "guidedSteps": {
+    "stepOf": "Mataki {{current}} na {{total}}",
+    "paceLabel": "Saurin Gudu",
+    "paceSlow": "A Hankali",
+    "paceGentle": "Mai Taushi",
+    "paceSteady": "Daidai",
+    "previousStep": "Mataki na baya",
+    "pauseGuide": "Dakata jagora",
+    "resumeGuide": "Ci gaba da jagora",
+    "replayStep": "Sake wannan mataki",
+    "turnVoiceOff": "Kashe murya",
+    "turnVoiceOn": "Kunna murya",
+    "nextStep": "Mataki na gaba"
+  }
+}
