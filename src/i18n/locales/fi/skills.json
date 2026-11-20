@@ -1,0 +1,120 @@
+{
+  "description": "Henkilökohtainen työkalupakkisi, jossa on {{count}} terapeuttista taitoa. Jokainen taito on käytännön harjoitus, jota voit käyttää milloin tahansa stressin hallintaan, tunteiden säätelyyn ja selviytymiskyvyn rakentamiseen. Napauta mitä tahansa taitoa saadaksesi lisätietoa ja aloittaaksesi harjoittelun.",
+  "header": {
+    "title": "Taitokirjastosi",
+    "backToDashboard": "Kojelauta"
+  },
+  "search": {
+    "placeholder": "Hae taidon nimen, luokan tai tarvitsemasi avun mukaan...",
+    "noResults": "Hakuasi vastaavia taitoja ei löytynyt. Kokeile eri hakusanaa tai selaa luokkia yllä.",
+    "clearSearch": "Tyhjennä haku"
+  },
+  "list": {
+    "allSkills": "Kaikki taidot",
+    "favorites": "Suosikit",
+    "practiced": "Viimeksi harjoitellut",
+    "recommended": "Suositellut"
+  },
+  "card": {
+    "practice": "Aloita harjoittelu",
+    "duration": "{{minutes}} min",
+    "practiced": "Olet harjoitellut tätä {{count}} kertaa",
+    "lastPracticed": "Viimeksi harjoiteltu {{date}}",
+    "confidence": "Luottamus: {{level}}/5"
+  },
+  "practice": {
+    "start": "Aloita harjoitus",
+    "pause": "Keskeytä",
+    "resume": "Jatka",
+    "complete": "Valmis",
+    "skip": "Ohita",
+    "instructions": "Vaiheittaiset ohjeet",
+    "listenAloud": "Kuuntele ääneen",
+    "stopAudio": "Pysäytä äänentoisto",
+    "beginPractice": "Olen valmis. Aloita harjoitus",
+    "quickReference": "Vaiheittainen opas (seuraa mukana)",
+    "donePracticing": "Olen valmis. Lopeta harjoitus",
+    "niceWork": "Hienoa työtä harjoituksen suorittamisesta!",
+    "practicedFor": "Käytit tähän taitoon {{time}}. Jokainen hetki vahvistaa selviytymiskykyäsi.",
+    "confidenceQuestion": "Asteikolla 1–5, kuinka luottavaisin olo sinulla on käyttää tätä taitoa itsenäisesti seuraavalla kerralla?",
+    "reflectionsQuestion": "Ota hetki aikaa pysähtyä. Mitä huomasit tämän harjoituksen aikana?",
+    "reflectionsPlaceholder": "Esimerkiksi: Miltä kehossasi tuntui? Nousiko mieleen ajatuksia? Oliko mikään yllättävää tai haastavaa?",
+    "logPractice": "Tallenna ja kirjaa tämä harjoitus",
+    "introHint": "Lue alla olevat ohjeet läpi ja napauta aloita, kun olet valmis. Ei ole kiire, etene omaan tahtiisi.",
+    "timerHint": "Ajastin on vain seurantaa varten. Käytä aikaa niin paljon kuin tarvitset. Voit keskeyttää milloin tahansa.",
+    "hearAgain": "Kuuntele ohjeet uudelleen",
+    "doItAgain": "Tee se uudelleen"
+  },
+  "confidence": {
+    "title": "Kuinka luottavaisin olo sinulla on?",
+    "notConfident": "Ei luottavainen",
+    "somewhat": "Jonkin verran",
+    "confident": "Luottavainen",
+    "veryConfident": "Erittäin luottavainen"
+  },
+  "streak": {
+    "title": "Harjoittelusarja",
+    "days": "{{count}} päivää",
+    "day": "päivän sarja",
+    "keepGoing": "Olet hyvässä vauhdissa. Jatka sarjaasi!",
+    "startStreak": "Harjoittele taitoa tänään aloittaaksesi sarjasi!"
+  },
+  "categories": {
+    "breathing": "Hengitys",
+    "grounding": "Maadoitus",
+    "mindfulness": "Mindfulness",
+    "relaxation": "Rentoutuminen",
+    "cognitive": "Kognitiivinen",
+    "emotional": "Tunteiden säätely",
+    "behavioral": "Käyttäytyminen",
+    "social": "Sosiaalinen",
+    "all": "Kaikki luokat",
+    "description": "Suodata taitoja luokan mukaan löytääksesi parhaiten nykyisiin tarpeisiisi sopivat"
+  },
+  "difficulty": {
+    "beginner": "Aloittelija",
+    "intermediate": "Keskitaso",
+    "advanced": "Edistynyt"
+  },
+  "daily": {
+    "title": "Tämän päivän ehdotettu taito",
+    "basedOn": "Viimeisimpien tilannekatsaustesi perusteella",
+    "tryThis": "Kokeile tätä"
+  },
+  "skillsPanel": {
+    "description": "Taidot, joita harjoittelet useammin kuin kerran. Jokainen helpottuu, mitä enemmän palaat siihen, ja harjoittelusi tallentuu historiaasi.",
+    "searchPlaceholder": "Hae taitoja",
+    "searchAriaLabel": "Hae taitoja",
+    "categories": {
+      "all": "Kaikki",
+      "breathing": "Hengitys",
+      "grounding": "Maadoitus",
+      "cognitive": "Ajattelu",
+      "behavioral": "Tekeminen",
+      "emotional": "Tunteet",
+      "social": "Ihmiset"
+    },
+    "noMatch": "Hakuasi vastaavaa taitoa ei löytynyt.",
+    "clearSearch": "Tyhjennä haku"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Harjoitus kirjattu!",
+    "practiceLoggedDescription": "Jatka samaan malliin.",
+    "logErrorTitle": "Virhe",
+    "logErrorDescription": "Harjoituksen kirjaaminen epäonnistui. Yritä uudelleen."
+  },
+  "guidedSteps": {
+    "stepOf": "Vaihe {{current}}/{{total}}",
+    "paceLabel": "Tahti",
+    "paceSlow": "Hidas",
+    "paceGentle": "Lempeä",
+    "paceSteady": "Tasainen",
+    "previousStep": "Edellinen vaihe",
+    "pauseGuide": "Keskeytä opas",
+    "resumeGuide": "Jatka opasta",
+    "replayStep": "Toista tämä vaihe",
+    "turnVoiceOff": "Poista äänentoisto käytöstä",
+    "turnVoiceOn": "Ota äänentoisto käyttöön",
+    "nextStep": "Seuraava vaihe"
+  }
+}

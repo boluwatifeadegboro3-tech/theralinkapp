@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Valvontanäkymä",
+    "backToDashboard": "Kojelauta"
+  },
+  "moderatorPage": {
+    "heading": "Valvojan konsoli",
+    "description": "Hallinnoi piirejä, tarkista liput ja pidä yhteisö turvallisena.",
+    "flagsFull": "Riskiliput",
+    "flagsShort": "Liput",
+    "circles": "Piirit",
+    "strikes": "Varoitukset",
+    "logs": "Lokit",
+    "couldNotLoad": "Kohteen {{what}} lataaminen epäonnistui",
+    "tryAgain": "Yritä uudelleen.",
+    "flagResolved": "Lippu ratkaistu",
+    "flagResolvedDescription": "Riskilippu on merkitty ratkaistuksi.",
+    "genericError": "Virhe",
+    "failedToResolveFlag": "Lipun ratkaiseminen epäonnistui.",
+    "strikeAdded": "Varoitus lisätty",
+    "strikeCount": "Käyttäjällä on nyt {{count}} varoitus(ta).",
+    "failedToAddStrike": "Varoituksen lisääminen epäonnistui.",
+    "alreadyObserving": "Tarkkailet jo",
+    "alreadyObservingDescription": "Olet jo tarkkailijana tässä piirissä.",
+    "joinedAsObserver": "Liityit tarkkailijaksi",
+    "joinedAsObserverDescription": "Voit nyt käyttää tämän piirin kokouslinkkiä.",
+    "failedToJoinObserver": "Tarkkailijaksi liittyminen epäonnistui.",
+    "leftCircle": "Poistuit piiristä",
+    "leftCircleDescription": "Et enää tarkkaile tätä piiriä.",
+    "failedToLeaveCircle": "Piiristä poistuminen epäonnistui.",
+    "noMeetingLink": "Ei kokouslinkkiä",
+    "noMeetingLinkDescription": "Kokouslinkki ei ole saatavilla tälle piirille.",
+    "riskFlagsLoadLabel": "riskiliput",
+    "moderationLogsLoadLabel": "valvontalokit",
+    "circlesLoadLabel": "piirit"
+  },
+  "tabs": {
+    "flags": "Riskiliput",
+    "circles": "Omat piirit",
+    "strikes": "Varoitukset",
+    "logs": "Lokit"
+  },
+  "stats": {
+    "openFlags": "Avoimet liput",
+    "assignedCircles": "Osoitetut piirit",
+    "totalStrikes": "Varoituksia yhteensä",
+    "resolvedToday": "Ratkaistu tänään"
+  },
+  "flags": {
+    "title": "Riskilippujono",
+    "noFlags": "Ei avoimia lippuja",
+    "priority": "Prioriteetti",
+    "high": "Korkea",
+    "medium": "Keskitaso",
+    "low": "Matala",
+    "review": "Tarkista",
+    "resolve": "Ratkaise",
+    "escalate": "Siirrä ylläpitäjälle",
+    "user": "Käyttäjä",
+    "reason": "Syy",
+    "createdAt": "Liputettu",
+    "cardLabel": "Riskilippu",
+    "active": "Aktiivinen",
+    "userMeta": "Käyttäjä: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Ratkaise riskilippu",
+    "resolveDialogDescription": "Lisää muistiinpanoja siitä, miten tämä lippu ratkaistiin.",
+    "notesPlaceholder": "Ratkaisun muistiinpanot (valinnainen)...",
+    "cancel": "Peruuta",
+    "resolving": "Ratkaistaan...",
+    "markResolved": "Merkitse ratkaistuksi"
+  },
+  "circles": {
+    "title": "Osoitetut piirit",
+    "noCircles": "Ei osoitettuja piirejä",
+    "nextSession": "Seuraava istunto",
+    "members": "Jäsenet",
+    "observe": "Tarkkaile",
+    "notes": "Istunnon muistiinpanot"
+  },
+  "strikes": {
+    "title": "Käyttäjien varoitukset",
+    "issueStrike": "Anna varoitus",
+    "reason": "Syy",
+    "violationType": "Rikkomuksen tyyppi",
+    "user": "Käyttäjä",
+    "issuedBy": "Antanut",
+    "issuedAt": "Annettu",
+    "noStrikes": "Ei annettuja varoituksia"
+  },
+  "logs": {
+    "title": "Valvontalokit",
+    "noLogs": "Ei lokeja",
+    "action": "Toiminto",
+    "moderator": "Valvoja",
+    "timestamp": "Aikaleima",
+    "details": "Tiedot"
+  },
+  "violations": {
+    "harassment": "Häirintä",
+    "spam": "Roskaposti",
+    "inappropriateContent": "Sopimaton sisältö",
+    "privacyViolation": "Tietosuojaloukkaus",
+    "other": "Muu"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Valvoja",
+    "roleShort": "Valv.",
+    "dashboard": "Kojelauta"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Aktiiviset riskiliput",
+    "activeCircles": "Aktiiviset piirit",
+    "recentLogs": "Viimeisimmät lokit",
+    "usersWithStrikes": "Käyttäjät, joilla on varoituksia"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Ei valvontalokeja vielä."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Ei piirejä saatavilla."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Ei aktiivisia riskilippuja. Hienoa työtä!"
+  },
+  "observableCircleCard": {
+    "observing": "Tarkkailet",
+    "members": "{{count}}/10",
+    "joinMeeting": "Liity kokoukseen",
+    "leaving": "Poistutaan...",
+    "leave": "Poistu",
+    "joining": "Liitytään...",
+    "observe": "Tarkkaile"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Käyttäjä",
+    "strikeCount_one": "{{count}} varoitus",
+    "strikeCount_other": "{{count}} varoitusta",
+    "addStrike": "Anna varoitus",
+    "confirmTitle": "Anna varoitus",
+    "confirmDescription": "Haluatko varmasti antaa varoituksen käyttäjälle {{name}}? Hänellä on tällä hetkellä {{count}} varoitus(ta).",
+    "defaultUserLower": "tälle käyttäjälle",
+    "cancel": "Peruuta",
+    "adding": "Lisätään..."
+  },
+  "strikesTab": {
+    "noStrikes": "Ei käyttäjiä, joilla on varoituksia."
+  }
+}

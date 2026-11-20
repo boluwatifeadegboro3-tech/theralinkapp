@@ -1,0 +1,585 @@
+{
+  "editorialHero": {
+    "sectionHeading": "Mikä tuo sinut Theralinkiin?",
+    "audienceAriaLabel": "Valitse kohderyhmä. napauta välilehteä vaihtaaksesi",
+    "audienceTherapist": "Olen terapeutti",
+    "audienceClient": "Haluan parantaa hyvinvointiani",
+    "headlineClient": "Mielen hyvinvoinnin tukea, <1>aina ulottuvillasi</1>.",
+    "headlineTherapist": "<1>Tue</1> asiakkaitasi. <2>Yksinkertaista</2> käytäntöäsi. <3>Kasvata</3> tavoittavuuttasi.",
+    "sublineClient": "Käytännöllisiä terapeuttisia työkaluja, ohjattuja ohjelmia, itseapuresursseja ja pääsy ammattilaistukeen, kaikki yhdessä yksityisessä paikassa.",
+    "sublineTherapist": "Pysy yhteydessä asiakkaisiisi istuntojen välillä, vähennä hallinnollista työtä ja helpota uusien asiakkaiden löytämistä sinut.",
+    "ctaTherapist": "Luo terapeuttitilisi →",
+    "ctaClient": "Aloita hyvinvointimatkani →",
+    "findProfessionalSupport": "Löydä ammattilaistuki",
+    "signInToAccount": "Kirjaudu tilille",
+    "trustPrivate": "Yksityinen ja turvallinen",
+    "trustFree": "Maksuton, ei luottokorttia",
+    "trustAvailable": "Saatavilla maailmanlaajuisesti"
+  },
+  "nav": {
+    "howItWorks": "Miten se toimii",
+    "features": "Ominaisuudet",
+    "faq": "UKK",
+    "signIn": "Kirjaudu sisään",
+    "signUp": "Rekisteröidy"
+  },
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "Käyttöjärjestelmä nykyaikaiselle mielenterveydenhuollolle",
+    "toggleTherapist": "Olen terapeutti",
+    "toggleClient": "Olen asiakas",
+    "headline": "Käyttöjärjestelmä nykyaikaiselle mielenterveydenhuollolle",
+    "subheadline": "Vähennä hallinnollista työtä, hallitse asiakaskuntaasi, tue asiakkaita istuntojen välillä ja kasvata käytäntöäsi. kaikki yhdellä alustalla.",
+    "cta": "Aloita Theralinkin käyttö",
+    "loginCta": "Kirjaudu sisään",
+    "trustLine": "Rakennettu terapeuttien palautteen pohjalta."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Tänään · 4 istuntoa",
+      "row1Name": "Amara O.",
+      "row1Time": "14:00",
+      "row2Name": "James K.",
+      "row2Time": "15:30",
+      "row3Name": "Priya S.",
+      "row3Time": "17:00",
+      "prepEyebrow": "Istunnon valmistelu · Amara O.",
+      "checkinsLabel": "tilannekatsausta viime istunnon jälkeen",
+      "reflectionsLine": "Pohdintoja kirjattu · 3 mielialamerkintää",
+      "flag": "Korkea stressi liputettu tiistaina"
+    },
+    "client": {
+      "heading": "Miltä sinusta tuntuu juuri nyt?",
+      "tag1": "ahdistunut",
+      "tag2": "väsynyt",
+      "tag3": "toiveikas",
+      "note": "Tallennettu yksityisesti. Terapeuttisi näkee tämän ennen seuraavaa istuntoasi."
+    }
+  },
+  "problem": {
+    "title": "Terapia ei lopu, kun istunto päättyy.",
+    "subtitle": "Suurin osa terapeuttisista haasteista tapahtuu istuntojen välillä:",
+    "painPoints": {
+      "regulation": "Asiakkailla on vaikeuksia tunteiden säätelyn kanssa",
+      "insights": "Tärkeät havainnot unohtuvat istuntojen välillä",
+      "homework": "Kotitehtäviä ei aina tehdä loppuun",
+      "context": "Istunnot alkavat vaille kontekstia",
+      "visibility": "Terapeuteilta puuttuu näkyvyys tapaamisten välillä"
+    },
+    "closing": "Theralink auttaa kuromaan tämän kuilun umpeen."
+  },
+  "solution": {
+    "title": "Suunniteltu tukemaan todellista terapeuttista työtä",
+    "blocks": {
+      "emotional": {
+        "title": "Tunteiden säätelyn tuki",
+        "description": "Asiakkailla on käytössään jäsenneltyjä työkaluja, jotka auttavat heitä hallitsemaan vaikeita hetkiä istuntojen välillä."
+      },
+      "insights": {
+        "title": "Terapeutin näkemystyökalut",
+        "description": "Terapeutit voivat nähdä sitoutumiskaavoja ja pohdintoja ymmärtääkseen edistymistä paremmin."
+      },
+      "sessions": {
+        "title": "Paremmin valmistellut istunnot",
+        "description": "Asiakkaat saapuvat tietoisempina ja sitoutuneempina, mikä mahdollistaa syvemmän terapeuttisen työn."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Miten terapeutit käyttävät Theralinkia",
+    "steps": {
+      "invite": {
+        "title": "Kutsu asiakkaita",
+        "description": "Terapeutit valitsevat sopivat asiakkaat, jotka voisivat hyötyä tuesta istuntojen välillä."
+      },
+      "engage": {
+        "title": "Asiakkaat osallistuvat istuntojen välillä",
+        "description": "Asiakkaat käyttävät tunteiden säätelyn työkaluja ja ohjattuja pohdintoja."
+      },
+      "prepare": {
+        "title": "Valmistaudu tehokkaammin",
+        "description": "Terapeutit tarkastelevat yksinkertaisia näkemyksiä ennen istuntoja."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Rakennettu tukemaan kliinistä työtäsi",
+    "subtitle": "Theralink auttaa terapeutteja:",
+    "items": [
+      "Parantamaan asiakkaiden sitoutumista istuntojen välillä",
+      "Tukemaan tunteiden säätelyä istuntojen välillä",
+      "Vähentämään istuntojen tilannekatsausaikaa",
+      "Vahvistamaan terapian jatkuvuutta",
+      "Tukemaan terapeuttista edistymistä istuntojen ulkopuolella"
+    ]
+  },
+  "trust": {
+    "title": "Suunniteltu kliininen vastuu mielessä pitäen",
+    "items": [
+      "Asiakkaat hallitsevat, mitä he jakavat",
+      "Ei terapiaistuntojen tallenteita",
+      "Ei korvaa terapiaa",
+      "Tietosuojaan keskittyvä suunnittelu",
+      "GDPR-tietoinen kehitys"
+    ]
+  },
+  "socialProof": {
+    "counter": "Liity {{count}}+ terapeutin joukkoon, jotka tutustuvat Theralinkiin",
+    "quotesHeading": "Mitä varhaiset testaajat sanovat"
+  },
+  "finalCta": {
+    "title": "Tee terapiasta tehokkaampaa istuntojen välillä.",
+    "subtitle": "Theralink on rakennettu auttamaan terapeutteja laajentamaan vaikutustaan terapiahuoneen ulkopuolelle.",
+    "button": "Aloita Theralinkin kanssa",
+    "secondary": "Tutustu terapeutin työkaluihin",
+    "trustLine": "Terapeuteille, jotka tukevat todellista muutosta."
+  },
+  "founder": {
+    "title": "Miksi rakensin Theralinkin",
+    "text": "Rakensin Theralinkin huomattuani, kuinka paljon terapeuttista työtä tapahtuu terapiahuoneen ulkopuolella. Tavoitteeni on yksinkertainen: auttaa terapeutteja tukemaan asiakkaita istuntojen välillä lisäämättä työmäärää.",
+    "attribution": "Sam Tife, perustaja"
+  },
+  "emailCapture": {
+    "placeholder": "Sähköpostiosoitteesi",
+    "button": "Hanki varhainen pääsy",
+    "success": "Olet listalla. olemme sinuun yhteydessä.",
+    "duplicate": "Olet jo listalla. kiitos!",
+    "error": "Jokin meni pieleen. Yritä uudelleen."
+  },
+  "faq": {
+    "heading": "Usein kysytyt kysymykset",
+    "subheading": "Kaikki, mitä terapeutit kysyvät ennen aloittamista.",
+    "q1": {
+      "question": "Noudattaako Theralink GDPR:ää ja Yhdistyneen kuningaskunnan tietosuojalakia?",
+      "answer": "Asiakastiedot on suojattu salauksella siirron ja säilytyksen aikana, ja käyttöoikeuksien hallinta rajoittaa, kuka niitä voi nähdä. Lue koko <privacy>tietosuojakäytäntömme</privacy> saadaksesi tietoa sijainnista ja säilytyksestä."
+    },
+    "q2": {
+      "question": "Onko Theralink HIPAA-yhdenmukainen?",
+      "answer": "Theralink on suunniteltu HIPAA-yhdenmukaisten standardien mukaisesti (salaus, käyttöoikeuksien hallinta, tarkastusloki). Emme toistaiseksi allekirjoita Business Associate -sopimuksia, joten yhdysvaltalaisten katettujen tahojen tulisi tarkistaa omat vaatimustenmukaisuustarpeensa ennen kliinistä käyttöä."
+    },
+    "q3": {
+      "question": "Miten kutsun asiakkaitani?",
+      "answer": "Terapeuttikonsolistasi lähetät henkilökohtaisen sähköpostikutsun. Asiakkaasi rekisteröityy alle minuutissa ja liittyy asiakaskuntaasi. täysin maksutta hänelle."
+    },
+    "q4": {
+      "question": "Onko se todella maksuton asiakkaillani?",
+      "answer": "Kyllä. Theralink käyttää mallia, jossa terapeutti maksaa. asiakkaasi eivät koskaan maksa penniäkään. Katso <pricing>terapeutin hinnoittelu</pricing>."
+    },
+    "q5": {
+      "question": "Mitä tapahtuu asiakastiedoille, jos peruutan tilaukseni?",
+      "answer": "Asiakkaasi säilyttävät henkilökohtaisen tilinsä ja historiansa. Sinä menetät pääsyn terapeutin kojelautaan. Tietojen säilytys noudattaa tietojenkäsittelysopimustamme. asiakkaat voivat viedä tai poistaa tietonsa milloin tahansa."
+    },
+    "q6": {
+      "question": "Onko Theralink kriisipalvelu?",
+      "answer": "Ei. Theralink tukee asiakkaita istuntojen välillä, mutta ei korvaa terapiaa tai hätähoitoa. Jos sinä tai asiakkaasi olette kriisissä, käytä <help>paikallisia hätäresursseja</help>."
+    },
+    "client": {
+      "subheading": "Kaikki, mitä saatat ihmetellä ennen aloittamista.",
+      "q1": {
+        "question": "Täytyykö minun olla jo terapiassa käyttääkseni Theralinkia?",
+        "answer": "Ei. Theralink toimii, käytkö tällä hetkellä terapeutin luona vai et. Se on yksityinen tila tehdä tilannekatsauksia itsestäsi ja saada tukea elämän vaikeampina hetkinä."
+      },
+      "q2": {
+        "question": "Onko se todella maksuton?",
+        "answer": "Kyllä. Theralink on sinulle maksuton käyttää. Terapeutit maksavat alustasta, ei asiakkaat."
+      },
+      "q3": {
+        "question": "Ovatko tietoni yksityisiä?",
+        "answer": "Tilannekatsauksesi ja päiväkirjamerkintäsi ovat salattuja ja yksityisiä oletuksena. Valitset itse, mitä, jos mitään, jaat yhdistetyn terapeuttisi kanssa. Lue koko <privacy>tietosuojakäytäntömme</privacy> saadaksesi lisätietoja."
+      },
+      "q4": {
+        "question": "Voinko yhdistyä omaan terapeuttiini?",
+        "answer": "Jos terapeuttisi käyttää Theralinkia, voit yhdistää tilinne, jotta hän näkee, mitä valitset jakaa. Jos ei, voit yhä käyttää Theralinkia täysin itsenäisesti."
+      },
+      "q5": {
+        "question": "Mitä jos minun täytyy puhua jonkun kanssa juuri nyt?",
+        "answer": "Theralink ei ole kriisipalvelu. Jos sinä tai joku muu on välittömässä vaarassa, käytä <help>paikallisia hätäresursseja</help>. Theralink voi auttaa löytämään ne maassasi."
+      },
+      "q6": {
+        "question": "Voinko poistaa tietoni?",
+        "answer": "Kyllä, milloin tahansa asetuksista. Lue koko <privacy>tietosuojakäytäntömme</privacy> saadaksesi lisätietoja siitä, miten tietojasi säilytetään."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Käyttöjärjestelmä nykyaikaiselle mielenterveydenhuollolle."
+  },
+  "clientHero": {
+    "headlineA": "Sinun ei tarvitse",
+    "headlineEm": "odottaa",
+    "headlineB": "ensi viikkoon",
+    "sub": "Theralink on lempeä tila tehdä tilannekatsauksia, pohtia ja tuntea itsensä tuetuksi istuntojen välillä. riippumatta siitä, onko sinulla terapeuttia juuri nyt.",
+    "cta": "Aloita →"
+  },
+  "whatItIs": {
+    "eyebrow": "Mikä Theralink on",
+    "headline": "Rauhallinen tila istuntojen välillä.",
+    "body1": "Theralink on pieni, rauhallinen tila tehdä tilannekatsaus itsestäsi. kun jokin painaa, kun olet huomannut muutoksen, tai kun vain tarvitset hetken laskeutua.",
+    "body2": "Se ei ole kriisipalvelu, eikä se korvaa terapiaa. Se on se väliin jäävä osa. torstai-ilta, pitkä viikonloppu, aika ennen seuraavaa tapaamistasi.",
+    "body3": "Se toimii, onko sinulla terapeuttia Theralinkissa vai ei. Jos on, se mitä kirjoitat voi antaa hänelle lempeää kontekstia. Jos ei, se on yksinkertaisesti sinun. yksityinen paikka laskea asiat alas."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Miten se toimii",
+    "headline": "Pieniä askelia, niinä päivinä kun tarvitset niitä.",
+    "steps": {
+      "1": {
+        "title": "Seuraa",
+        "body": "Kun mielessä on meteli, kaksi minuuttia, yksi napautus, ja se on poissa päästäsi sen sijaan, että jäisi jumiin siihen. Ei kirjoittamista vaadita."
+      },
+      "2": {
+        "title": "Hallitse",
+        "body": "Theralink muuttaa sen, mitä juuri nimesit, muutamaksi pieneksi askeleeksi, mitoitettuna sen päivän mukaan, mikä sinulla todella on, ei sen, jonka suunnittelit."
+      },
+      "3": {
+        "title": "Kehitä",
+        "body": "Kaavoja, joita et nähnyt yksittäisen päivän sisältä. Edistymistä, ja vihdoin, sanoja sille. Sinun pidettäväksi, sinun jaettavaksi vain jos valitset."
+      },
+      "4": {
+        "title": "Tunne olosi paremmaksi",
+        "body": "Ei yön yli, ei joka päivä. Mutta vakaasti, se, mitä kannat, muuttuu helpommaksi kantaa, joinain päivinä, kokonaan kevyemmäksi."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Yksityinen suunnittelultaan",
+    "headlineA": "Se, mitä kirjoitat,",
+    "headlineB": "pysyy sinun omanasi.",
+    "items": {
+      "1": "Suojattu salauksella ja käyttöoikeuksien hallinnalla.",
+      "2": "Yksityinen oletuksena. Valitset itse, mitä jaat yhdistetyn terapeuttisi kanssa.",
+      "3": "Hallitse, vie ja poista tietosi asetuksista. Katso säilytystietoja tietosuojakäytännöstämme."
+    }
+  },
+  "quoteBandClient": {
+    "text": "\"Paikka laskea se alas. silloinkin, kun kukaan ei ole vielä kuuntelemassa.\"",
+    "attr": "Mitä asiakkaat kertovat meille"
+  },
+  "finalCtaClient": {
+    "headlineA": "Sinun ei tarvitse",
+    "headlineB": "kantaa kaikkea yksin.",
+    "sub": "Aloita yksityinen tilasi. se kestää alle kaksi minuuttia.",
+    "cta": "Aloita →",
+    "trustLine": "Maksuton asiakkaille · Ei luottokorttia · Yhdistyneessä kuningaskunnassa toimiva"
+  },
+  "featuresGrid": {
+    "headingLead": "Mikä muuttuu, kun käytät",
+    "headingEmphasis": "Theralinkia",
+    "subheading": "Parempia tuloksia asiakkaillesi, lisäämättä hallinnollista työmäärääsi.",
+    "items": {
+      "keepWorking": {
+        "title": "Asiakkaat jatkavat työtä istuntojen välillä",
+        "body": "Pohdinnat, päiväkirjan kirjoittaminen ja ohjatut työkalut tarkoittavat, että edistyminen jatkuu niinä kuutena päivänä, kun et näe heitä."
+      },
+      "walkInKnowing": {
+        "title": "Saavut paikalle tietäen jo",
+        "body": "Lyhyt, helposti luettava kuva siitä, miten kaksi viikkoa todella menivät, ei arvailua, ei kymmenen minuutin tilannekatsausta."
+      },
+      "fewerAdminHours": {
+        "title": "Vähemmän tunteja hallintotyössä",
+        "body": "Muistiinpanot, tehtävät, aikataulutus ja asiakastietueet yhdessä paikassa, jotta illat pysyvät sinun omina."
+      },
+      "fewerClientsDrift": {
+        "title": "Vähemmän asiakkaita ajautuu pois",
+        "body": "Lempeä yhteys tapaamisten välillä pitää ihmiset sitoutuneina, mikä näkyy vakaampana osallistumisena."
+      },
+      "newClientsFindYou": {
+        "title": "Uudet asiakkaat löytävät sinut",
+        "body": "Ammattimainen profiili tuo sinut ihmisten eteen, jotka aktiivisesti etsivät terapeuttia, omilla ehdoillasi."
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "Liity terapeutteihin, jotka tarjoavat",
+    "headingEmphasis": "yhteen liitetympää hoitoa.",
+    "body": "Theralink on rakennettu terapeuttien kanssa, terapeuteille, ja sitä kehitetään jatkuvasti todellisen kliinisen käytännön pohjalta. Liity alustaan, joka on suunniteltu auttamaan sinua vahvistamaan asiakassuhteita, vähentämään hallinnollista taakkaa ja helpottamaan terapiaa etsivien ihmisten löytämistä ja yhteydenottoa sinuun.",
+    "cta": "Luo terapeuttitilisi →",
+    "trustLine": "Maksuton aloittaa · Ei luottokorttia vaadita"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Theralinkin terapeuttikojelaudan esikatselu, joka näyttää asiakasluettelon, tämän päivän istunnot ja hälytyksen",
+      "dateEyebrow": "TÄNÄÄN · TI 4.6.",
+      "greeting": "Hyvää iltapäivää,",
+      "name": "Tri Reeves",
+      "sessionsAlertLine": "2 istuntoa tänään · 1 hälytys",
+      "statActiveLabel": "Aktiiviset",
+      "statActiveSub": "kaikki sitoutuneet",
+      "statTodayLabel": "Tänään",
+      "statTodaySub": "seuraava 14:00",
+      "statCheckInsLabel": "Tilannekatsaukset",
+      "statCheckInsSub": "tällä viikolla",
+      "statAvgMoodLabel": "Keskim. mieliala",
+      "statAvgMoodSub": "↓ edellisestä",
+      "clientName": "Amara Osei",
+      "stressFlag": "Korkea stressi liputettu tiistaina"
+    },
+    "client": {
+      "ariaLabel": "Theralink-sovelluksen esikatselu, joka näyttää aamutervehdyksen, viikoittaisen tilannekatsaussarjan ja nopean tilannekatsauksen mielialavalitsimen",
+      "dateEyebrow": "SUNNUNTAI · 30. ELOKUUTA",
+      "greeting": "Hyvää huomenta",
+      "slowDownLine": "Voimme antaa asioiden hiljentyä tässä.",
+      "checkedInPrefix": "Olet tehnyt tilannekatsauksen",
+      "checkedInSuffix": "kertaa tällä viikolla",
+      "quickCheckInEyebrow": "NOPEA TILANNEKATSAUS",
+      "quickCheckInQuestion": "Miltä sinusta tuntuu juuri nyt?",
+      "privacyNote": "Tallennettu yksityisesti. Sinun pidettäväksi, sinun jaettavaksi vain jos valitset.",
+      "faceRough": "Erittäin vaikeaa",
+      "faceLow": "Vaikeaa",
+      "faceOkay": "Ihan ok",
+      "faceGood": "Melko hyvä",
+      "faceGreat": "Hyvä"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "Jatka olemassa olevien",
+    "headingEmphasis": "asiakkaidesi tukemista",
+    "body1": "Terapia ei lopu, kun istunto päättyy, mutta suuri osa tapaamisten välillä tapahtuvasta jää usein näkymättömiin.",
+    "body2": "Theralink auttaa terapiaa jatkumaan istuntojen välillä, mahdollistaen asiakkaiden pysymisen sitoutuneina, tuettuina ja vastuullisina koko matkansa ajan. Terapeuttina saat merkityksellistä näkemystä asiakkaidesi edistymisestä ennen jokaista istuntoa, mikä auttaa sinua tarjoamaan tietoisempaa, henkilökohtaisempaa hoitoa vähentäen samalla tilannekatsaukseen käytettyä aikaa.",
+    "benefits": {
+      "reflectionsJournaling": "Turvalliset asiakkaan pohdinnat ja päiväkirjamerkinnät",
+      "aiSupportedCare": "Tekoälyavusteinen hoito istuntojen välillä",
+      "sessionPrep": "Paremmat istunnon valmistelut",
+      "lessAdmin": "Vähemmän hallinnollista työtä",
+      "moreInformedSessions": "Tietoisempia terapiaistuntoja"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "Tule löydetyksi",
+    "headingEmphasis": "terapiaa etsivien ihmisten keskuudessa",
+    "body": "Luo ammattimainen terapeuttiprofiili, jonka avulla terapiaa etsivät ihmiset voivat löytää sinut, oppia lähestymistavastasi ja olla sinuun suoraan yhteydessä Theralinkin kautta.",
+    "controlLead": "Pysyt täysin hallinnassa valitsemalla:",
+    "controlItems": {
+      "countries": "Mistä maista hyväksyt asiakkaita",
+      "therapyMode": "Tarjoatko verkko-, kasvokkais- tai hybriditerapiaa",
+      "availability": "Saatavuutesi",
+      "fees": "Hintasi"
+    },
+    "closing": "Theralink auttaa kuromaan umpeen kuilun tukea etsivien ihmisten ja auttamaan valmiiden terapeuttien välillä."
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "Miten se toimii",
+    "headingLead": "Viisi askelta",
+    "headingEmphasis": "yhteen liitettyyn hoitoon",
+    "steps": {
+      "createProfile": "Luo terapeuttiprofiilisi.",
+      "inviteClients": "Kutsu olemassa olevat asiakkaasi yhdistymään.",
+      "receiveUpdates": "Vastaanota turvallisia päivityksiä ja pohdintoja istuntojen välillä.",
+      "beDiscovered": "Tule löydetyksi terapiaa etsivien ihmisten keskuudessa.",
+      "deliverCare": "Tarjoa tietoisempaa, jatkuvaa hoitoa."
+    }
+  },
+  "internationalBand": {
+    "heading": "Saatavilla kansainvälisesti",
+    "body": "Theralink on saatavilla terapeuteille ja asiakkaille maailmanlaajuisesti. Päätät itse, mistä maista olet valmis työskentelemään, tarjoatko verkko- tai kasvokkaisterapiaa, ja ketä valitset hyväksyä asiakkaaksesi."
+  },
+  "trustGovernance": {
+    "eyebrow": "Luottamus ja kliininen hallinto",
+    "headingLead": "Rakennettu kestämään",
+    "headingEmphasis": "ammatillista tarkastelua",
+    "items": {
+      "evidenceInformed": {
+        "title": "Näyttöön perustuva suunnittelultaan",
+        "body": "Työkalut perustuvat KBT:hen, hyväksymis- ja omistautumisterapiaan, DBT:hen ja mindfulness-harjoitteisiin sekä validoituihin mittareihin, kuten PHQ-9, GAD-7 ja WHO-5.",
+        "cta": "Lue kliininen näyttö"
+      },
+      "aiAssists": {
+        "title": "Tekoäly, joka auttaa, ei koskaan päätä",
+        "body": "Tekoäly tiivistää ja ehdottaa. Se ei diagnosoi, hoida tai tee kliinisiä päätöksiä. Kliininen vastuu pysyy sinulla.",
+        "cta": "Katso, miten tekoälyä käytetään"
+      },
+      "security": {
+        "title": "Turvallisuus ja luottamuksellisuus",
+        "body": "Salaus siirron ja säilytyksen aikana, rivitason käyttöoikeuksien hallinta ja selkeä tietojen omistajuus joka asiakastietueelle.",
+        "cta": "Tarkastele turvallisuutta ja tietosuojaa"
+      }
+    },
+    "disclaimer": "Theralink tukee terapiaa. Se ei korvaa kliinistä harkintaa, eikä se ole hätä- tai kriisipalvelu.",
+    "visitTrustCentre": "Käy luottamuskeskuksessa"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "Rauhallisempi paikka päiville",
+    "headingEmphasis": "siinä välissä",
+    "sub": "Aloita yksityinen tilasi. se kestää alle kaksi minuuttia.",
+    "cta": "Aloita Theralinkin kanssa →",
+    "signInLink": "Onko sinulla jo tili? Kirjaudu sisään",
+    "trustLine": "Maksuton aloittaa · Ei luottokorttia vaadita · Käytä itsenäisesti tai yhdistä terapeuttiin, missä saatavilla"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "Minulle",
+    "headingLead": "Tarvitsen",
+    "headingEmphasis": "tukea",
+    "subheading": "Sinun ei tarvitse olla terapiassa käyttääksesi Theralinkia. Sinun täytyy vain olla ihminen, joka kantaa jotain. ja haluaa paikan, joka on rauhallisempi kuin omassa päässäsi laskea se alas.",
+    "quote": "\"Jos sinulla on terapeutti, voit yhdistää hänet. Jos ei, se on myös ok.\"",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "Käytännön työkaluja todellisiin hetkiin",
+        "body": "ohjattuja harjoituksia KBT:stä, hyväksymis- ja omistautumisterapiasta ja DBT:stä ahdistukseen, kuormitukseen, alavireisyyteen ja stressiin."
+      },
+      "noticePatterns": {
+        "title": "Ohjattuja ohjelmia ja resursseja",
+        "body": "jäsenneltyjä polkuja ja lukemista, jotka rakentavat taitoja askel askeleelta, omaan tahtiisi."
+      },
+      "hardMomentsSomewhere": {
+        "title": "Vaikeilla hetkillä on paikka mennä",
+        "body": "pieniä ohjattuja rauhoittumisia kierteelle, kuormitukselle, vihalle, surulle, turtumukselle tai maadoittamisen tarpeelle."
+      },
+      "notAlone": {
+        "title": "Ammattilaistukea, kun haluat sitä",
+        "body": "löydä terapeutti, tai yhdistä se, jonka luona jo käyt, jotta hoito jatkuu istuntojen välillä."
+      },
+      "startToFeelBetter": {
+        "title": "Alat tuntea olosi paremmaksi",
+        "body": "ei välittömästi, ei joka päivä, mutta vakaammin, ja hiukan enemmän omaksi itseksesi ajan myötä."
+      },
+      "supportTapAway": {
+        "title": "Tuki ei ole koskaan kauempana kuin napautuksen päässä",
+        "body": "Kriisiresurssit maallesi, valmiina jos ikinä tarvitset niitä."
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Luottamuskeskus",
+      "description": "Theralinkin luottamuskeskus: turvallisuus, tietosuoja, kliininen näyttö, tekoälyn läpinäkyvyys ja GDPR-vaatimustenmukaisuus yhdessä paikassa."
+    },
+    "backToHome": "Takaisin etusivulle",
+    "heading": "Luottamuskeskus",
+    "tagline": "Yksityisyytesi, turvallisuutesi ja luottamuksesi ovat kaiken rakentamisemme ytimessä.",
+    "intro": "Theralinkissa ymmärrämme, että mielenterveystiedot ovat joukossa herkimpiä tietoja, joita ihminen voi jakaa. Näiden tietojen suojaaminen on yksi tärkeimmistä prioriteeteistamme. Kaikkea, mitä rakennamme, ohjaa tietosuoja, läpinäkyvyys, turvallisuus ja teknologian vastuullinen käyttö.",
+    "cards": {
+      "security": {
+        "title": "Turvallisuus ja tietosuoja",
+        "body": "Opi, miten suojaamme henkilötietojasi, suojaamme infrastruktuuriamme ja turvaamme tietosi.",
+        "cta": "Lue lisää"
+      },
+      "clinical": {
+        "title": "Kliininen näyttö",
+        "body": "Opi tutkimuksesta, näyttöön perustuvista lähestymistavoista ja validoiduista arviointityökaluista, jotka ohjaavat Theralinkia.",
+        "cta": "Katso näyttö"
+      },
+      "ai": {
+        "title": "Tekoälyn läpinäkyvyys",
+        "body": "Ymmärrä tarkalleen, miten tekoälyä käytetään Theralinkissa, missä ihmisvalvonta on läsnä ja mitä tekoäly ei koskaan tee.",
+        "cta": "Lue lisää"
+      },
+      "compliance": {
+        "title": "Tietosuoja ja vaatimustenmukaisuus",
+        "body": "Miten käsittelemme tietosuojaa ja tietojen suojaamista, alueellisin tarkennuksin siellä, missä se pätee.",
+        "cta": "Katso vaatimustenmukaisuus"
+      }
+    },
+    "moreDocs": "Lisää dokumentaatiota",
+    "links": {
+      "officialTheralink": "Virallinen Theralink",
+      "securityFaq": "Turvallisuuden UKK",
+      "privacyPolicy": "Tietosuojakäytäntö",
+      "dpa": "Tietojenkäsittelysopimus",
+      "incidentResponse": "Häiriötilanteiden hallinta",
+      "safeguarding": "Suojelukäytäntö",
+      "terms": "Käyttöehdot"
+    },
+    "questionsPrefix": "Kysymyksiä tietosuojasta tai turvallisuudesta? Lähetä sähköpostia",
+    "disclaimer": "Tätä sivua ylläpitää Theralink-tiimi vastaamaan alustaa koskeviin yleisiin turvallisuus- ja tietosuojakysymyksiin. Se kuvaa omia käytäntöjämme ja ei ole riippumaton sertifiointi tai tarkastus."
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink organisaatioille",
+    "metaDescription": "Yksityistä, jäsenneltyä mielen hyvinvoinnin tukea yliopistoille ja työpaikoille, yhdistettynä ammattilaishoitoon.",
+    "navForIndividuals": "Yksityishenkilöille ja terapeuteille",
+    "navGetStarted": "Aloita",
+    "eyebrow": "Organisaatioille",
+    "heading": "Jäsenneltyä hyvinvoinnin tukea koko yhteisöllesi.",
+    "subheading": "Theralink auttaa yliopistoja ja yrityksiä tarjoamaan jatkuvaa, saavutettavaa mielen hyvinvoinnin tukea, yhdistettynä ammattilaishoitoon tarvittaessa.",
+    "ctaPrimary": "Ota organisaatiosi käyttöön",
+    "ctaSecondary": "Keskustele kanssamme",
+    "audiences": {
+      "universities": {
+        "title": "Yliopistot",
+        "body": "Anna opiskelijoille yksityistä, käytännöllistä tukea, joka on läsnä tapaamisten välillä ja toimiston aukioloaikojen ulkopuolella."
+      },
+      "workplaces": {
+        "title": "Työpaikat",
+        "body": "Tarjoa tiimeille terapeuttisia työkaluja, ohjattuja ohjelmia ja selkeä reitti ammattilaishoitoon."
+      },
+      "private": {
+        "title": "Yksityinen suunnittelultaan",
+        "body": "Johtajat näkevät vain anonymisoituja, kokonaistason hyvinvointitrendejä. Eivät koskaan yksittäisiä merkintöjä."
+      }
+    },
+    "featuresHeading": "Kaikki, mitä ihmisesi tarvitsevat, yhdessä yksityisessä paikassa",
+    "features": {
+      "trends": {
+        "title": "Kokonaistason hyvinvointitrendit",
+        "body": "Näe, miten yhteisösi voi kokonaisuutena, pienten ryhmien pysyessä piilossa identiteetin suojaamiseksi."
+      },
+      "care": {
+        "title": "Yhdistetty todelliseen hoitoon",
+        "body": "Jäsenet voivat siirtyä itseaputyökaluista lisensoituun terapeuttiin, kun he tarvitsevat enemmän."
+      },
+      "seats": {
+        "title": "Yksinkertainen paikkojen hallinta",
+        "body": "Kutsu jäseniä koodilla, järjestä osastoja ja seuraa paikkoja yhdessä paikassa."
+      },
+      "tools": {
+        "title": "Työkaluja jokaiseen päivään",
+        "body": "Ohjattuja Juuri nyt -harjoituksia, tilannekatsauksia, ohjelmia ja yksityinen päiväkirja."
+      }
+    },
+    "howItWorksHeading": "Miten se toimii",
+    "steps": {
+      "step1": {
+        "title": "Ota organisaatiosi käyttöön",
+        "body": "Luo työtilasi ja valitse, montako paikkaa tarvitset."
+      },
+      "step2": {
+        "title": "Kutsu ihmisesi",
+        "body": "Jaa kutsukoodi. Jäsenet liittyvät yksityisesti omalla tilillään."
+      },
+      "step3": {
+        "title": "Tukea, tietosuojan kera",
+        "body": "Jäsenet käyttävät Theralinkia vapaasti. Näet vain anonymisoituja, yhdistettyjä trendejä."
+      }
+    },
+    "finalHeading": "Tuo Theralink organisaatioosi",
+    "finalBody": "Theralink ei ole hätäpalvelu. Jäsenille näytetään aina paikalliset kiireellisen avun reitit."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Tukea sille, mitä kohtaat",
+      "title": "Aloita siitä, mikä on sinulle tärkeää tänään"
+    },
+    "therapist": {
+      "eyebrow": "Rakennettu käytäntösi ympärille",
+      "title": "Vähemmän hallintoa. Enemmän sitä työtä, johon koulutuit."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Ahdistus ja paniikki",
+        "body": "Ohjattuja askelia hengityksen ja kehon rauhoittamiseksi."
+      },
+      "sleep": {
+        "title": "Uni",
+        "body": "Rauhoitu, kun mielesi ei suostu sammumaan."
+      },
+      "lowMood": {
+        "title": "Alavireisyys",
+        "body": "Pieniä, käytännöllisiä tekoja raskaille päiville."
+      },
+      "burnout": {
+        "title": "Stressi ja loppuunpalaminen",
+        "body": "Ohjelmia, jotka auttavat palauttamaan energiaasi."
+      },
+      "between": {
+        "title": "Tuki istuntojen välillä",
+        "body": "Anna kotitehtäviä ja näe, mitä asiakkaat suorittavat."
+      },
+      "prep": {
+        "title": "Saavu paikalle tietäen",
+        "body": "Tilannekatsaukset ja muistiinpanot, tiivistettynä ennen jokaista istuntoa."
+      },
+      "discover": {
+        "title": "Tule löydetyksi",
+        "body": "Julkinen profiili, jotta uudet asiakkaat löytävät sinut."
+      }
+    }
+  }
+}

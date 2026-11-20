@@ -35,6 +35,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   sv: "Swedish",
   no: "Norwegian",
   da: "Danish",
+  fi: "Finnish",
 };
 
 /**

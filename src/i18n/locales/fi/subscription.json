@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Ilmainen",
+    "premium": "Premium",
+    "premiumAnnual": "Premium vuosittainen"
+  },
+  "features": {
+    "basicCheckins": "3 Thera-tilannekatsausta päivässä",
+    "basicGrounding": "Keskeiset maadoitus- ja hengitystyökalut",
+    "breathPacing": "Hengitysrytmiharjoitukset",
+    "readOnlyContent": "Mielenterveyden resurssikirjasto",
+    "limitedSpiral": "1 kierrekatkaisu päivässä",
+    "limitedCalmNow": "2 Rauhoitu nyt -istuntoa päivässä",
+    "unlimitedAI": "Rajoittamaton Thera. tekoälykumppanisi muistaa sinut",
+    "fullSpiral": "Välitön kierrekatkaisu. milloin tahansa, rajoituksetta",
+    "unlimitedCalmNow": "Rauhoitu nyt -toiminto tarpeen mukaan. ei päivärajoja",
+    "personalizedRegulation": "Henkilökohtainen säätely. räätälöity sinulle toimivaksi",
+    "contextAware": "Kontekstitietoiset vastaukset, jotka oppivat sinusta",
+    "nightMode": "Yöaikainen tuki. aina läsnä, kun se on vaikeinta",
+    "humanCoaching": "Henkilökohtainen ihmisvalmennus",
+    "prioritySupport": "Ensisijainen tuki ja aikainen pääsy uusiin ominaisuuksiin",
+    "fourMonthsFree": "4 kuukautta ilmaiseksi. parhaalla hinta-laatusuhteella"
+  },
+  "upgrade": {
+    "title": "Päivitä Premiumiin",
+    "subtitle": "Avaa koko mielen hyvinvoinnin työkalupakkisi",
+    "monthly": "Kuukausittainen",
+    "yearly": "Vuosittainen",
+    "save": "Säästä {{percent}} %",
+    "perMonth": "/kk",
+    "perYear": "/vuosi",
+    "subscribe": "Tilaa",
+    "currentPlan": "Nykyinen tilaus",
+    "earlyBird": "Ennakkohinta"
+  },
+  "gate": {
+    "title": "Premium-ominaisuus",
+    "description": "Tämä ominaisuus vaatii Premium-tilauksen",
+    "unlock": "Avaa Premiumilla",
+    "learnMore": "Lue lisää"
+  },
+  "limit": {
+    "title": "Käyttörajoitus saavutettu",
+    "aiMessages": "Olet käyttänyt tämän päivän Thera-tilannekatsauksesi",
+    "spiral": "Olet saavuttanut päivittäisen kierrekatkaisurajasi",
+    "calmNow": "Olet saavuttanut päivittäisen Rauhoitu nyt -rajasi",
+    "upgradePrompt": "Päivitä saadaksesi rajoittamattoman käytön"
+  },
+  "manage": {
+    "title": "Hallinnoi tilausta",
+    "currentPlan": "Nykyinen tilaus",
+    "nextBilling": "Seuraava laskutuspäivä",
+    "cancel": "Peruuta tilaus",
+    "resume": "Jatka tilausta",
+    "updatePayment": "Päivitä maksutapa"
+  },
+  "referral": {
+    "title": "Suosittele ystävälle",
+    "description": "Saat {{days}} päivää ilmaiseksi jokaisesta ystävästä, joka rekisteröityy",
+    "yourCode": "Suosittelukoodisi",
+    "copy": "Kopioi koodi",
+    "copied": "Kopioitu!",
+    "share": "Jaa",
+    "referrals": "Suosituksesi",
+    "pending": "Odottaa",
+    "converted": "Toteutunut"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Kierrekatkaisu",
+        "benefit": "Rajoittamaton kriisituki silloin, kun tarvitset sitä kaikkein eniten"
+      },
+      "calmNow": {
+        "title": "Rauhoitu nyt",
+        "benefit": "Rajoittamattomat henkilökohtaiset rauhoittumistekniikat"
+      },
+      "aiChat": {
+        "title": "Tekoälytilannekatsaukset",
+        "benefit": "Rajoittamattomat keskustelut tekoälykumppanisi kanssa"
+      }
+    },
+    "dailyLimitReached": "Päivittäinen raja saavutettu",
+    "usedAllowance": "Olet käyttänyt päivittäisen {{feature}}-kiintiösi.",
+    "resetsIn_one": "Palautuu {{count}} tunnin kuluttua",
+    "resetsIn_other": "Palautuu {{count}} tunnin kuluttua",
+    "upgradeToPremium": "Päivitä Premiumiin",
+    "monthly": "Kuukausittainen",
+    "annual": "Vuosittainen",
+    "perYear": "/vuosi",
+    "maybeLater": "Myöhemmin"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Virhe",
+    "checkoutErrorDesc": "Kassalle siirtyminen epäonnistui. Yritä uudelleen.",
+    "manageErrorDesc": "Tilauksen hallinnan avaaminen epäonnistui.",
+    "premiumActive": "Premium aktiivinen",
+    "renewsOn": "Uudistuu {{date}}",
+    "manageSubscription": "Hallinnoi tilausta",
+    "upgradeToPremium": "Päivitä Premiumiin",
+    "unlimitedAiChat": "Rajoittamaton tekoälychat ja muuta",
+    "upgrade": "Päivitä",
+    "premium": "Premium",
+    "monthly": "Kuukausittainen",
+    "annual": "Vuosittainen",
+    "perMonth": "/kk",
+    "perYear": "/vuosi",
+    "subscribeMonthly": "Tilaa kuukausittain",
+    "subscribeAnnually": "Tilaa vuosittain"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Rajoittamaton tekoälyvalmennus muistitoiminnolla",
+      "unlimitedSpiralCalmNow": "Rajoittamaton kierrekatkaisu ja Rauhoitu nyt",
+      "contextAware": "Kontekstitietoiset, henkilökohtaiset vastaukset",
+      "nightMode": "Yötila",
+      "priorityAccess": "Ensisijainen pääsy uusiin ominaisuuksiin"
+    },
+    "welcomeTitle": "Tervetuloa Premiumiin! 🎉",
+    "thankYou": "Kiitos tilauksestasi! Sinulla on nyt käytössäsi kaikki premium-ominaisuudet.",
+    "unlockedFeatures": "Avaamasi ominaisuudet:",
+    "receiptNotice": "Kuitti on lähetetty sähköpostiisi Stripeltä.",
+    "tryAiCoaching": "Kokeile tekoälyvalmennusta nyt",
+    "continueToDashboard": "Jatka kojelautaan"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Päivittäinen raja saavutettu",
+    "usedAllMessages": "Olet käyttänyt kaikki {{limit}} ilmaista tekoälyviestiä tältä päivältä. Päivitä Premiumiin rajoittamattomia keskusteluja varten.",
+    "upgradeToPremium": "Päivitä Premiumiin",
+    "messagesLeft_one": "{{count}} viesti jäljellä tänään",
+    "messagesLeft_other": "{{count}} viestiä jäljellä tänään",
+    "upgrade": "Päivitä"
+  },
+  "page": {
+    "meta": {
+      "title": "Tilaus | Theralink",
+      "description": "Hallinnoi Theralink-tilaustasi."
+    },
+    "backToDashboard": "Takaisin kojelautaan",
+    "heading": "Tilaus"
+  }
+}

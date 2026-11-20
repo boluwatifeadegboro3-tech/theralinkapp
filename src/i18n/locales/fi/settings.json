@@ -1,0 +1,583 @@
+{
+  "title": "Asetukset",
+  "save": "Tallenna muutokset",
+  "saving": "Tallennetaan...",
+  "saved": "Muutokset tallennettu onnistuneesti",
+  "securitySettings": {
+    "title": "Turvallisuus",
+    "description": "Hallinnoi tilisi turvallisuusasetuksia.",
+    "otherDevices": "Muut laitteet",
+    "otherDevicesDescription": "Kirjaudu ulos kaikista istunnoista paitsi tästä",
+    "signingOut": "Kirjaudutaan ulos…",
+    "signOutOthers": "Kirjaa muut ulos",
+    "password": "Salasana",
+    "passwordDescription": "Vaihda tilisi salasana",
+    "change": "Vaihda",
+    "changePasswordTitle": "Vaihda salasana",
+    "changePasswordDescription": "Syötä tilillesi uusi salasana.",
+    "newPassword": "Uusi salasana",
+    "newPasswordPlaceholder": "Syötä uusi salasana",
+    "showPasswordAria": "Näytä salasana",
+    "hidePasswordAria": "Piilota salasana",
+    "confirmPassword": "Vahvista salasana",
+    "confirmPasswordPlaceholder": "Vahvista uusi salasana",
+    "cancel": "Peruuta",
+    "updating": "Päivitetään...",
+    "updatePassword": "Päivitä salasana",
+    "error": "Virhe",
+    "toastSignedOutOthersTitle": "Muut laitteet kirjattu ulos",
+    "toastSignedOutOthersDescription": "Kaikki muut istunnot on lopetettu. Tämä laite pysyy kirjautuneena sisään.",
+    "toastSignOutFailedDescription": "Muiden laitteiden uloskirjaus epäonnistui. Yritä uudelleen.",
+    "toastPasswordTooShortTitle": "Salasana on liian lyhyt",
+    "toastPasswordTooShortDescription": "Salasanassa on oltava vähintään 6 merkkiä.",
+    "toastPasswordsDontMatchTitle": "Salasanat eivät täsmää",
+    "toastPasswordsDontMatchDescription": "Varmista, että molemmat salasanat täsmäävät.",
+    "toastPasswordUpdatedTitle": "Salasana päivitetty",
+    "toastPasswordUpdatedDescription": "Salasanasi on vaihdettu onnistuneesti.",
+    "toastUpdateFailedDescription": "Salasanan päivittäminen epäonnistui. Yritä uudelleen."
+  },
+  "profile": {
+    "title": "Profiilisi",
+    "description": "Hallinnoi tiliäsi ja asetuksiasi.",
+    "email": "Sähköposti",
+    "nickname": "Lempinimi",
+    "nicknameLabel": "Lempinimi (valinnainen)",
+    "nicknamePlaceholder": "Miten meidän tulisi tervehtiä sinua?",
+    "memberSince": "Jäsen alkaen {{date}}",
+    "unknownDate": "Tuntematon",
+    "stats": {
+      "checkIns": "Tilannekatsaukset",
+      "modules": "Osiot",
+      "circles": "Piirit"
+    }
+  },
+  "profilePage": {
+    "title": "Profiili",
+    "description": "Theralink-identiteettisi ja edistymisesi.",
+    "focusAreas": "Painopistealueet",
+    "focusAreasSelected": "{{count}} valittu. Napauta päivittääksesi.",
+    "focusAreasEmpty": "Kerro Theralinkille, mitä kannat mukanasi juuri nyt.",
+    "settingsLinkTitle": "Asetukset",
+    "settingsLinkDescription": "Mieltymykset, ilmoitukset, tietosuoja, turvallisuus ja muuta.",
+    "connectTherapist": "Yhdisty terapeuttiin",
+    "theraTone": "Miten Thera puhuu sinulle",
+    "founderView": "Perustajan näkymä →",
+    "couldNotSaveNickname": "Lempinimen tallentaminen epäonnistui",
+    "couldNotSaveLocation": "Sijainnin tallentaminen epäonnistui",
+    "couldNotSave": "Tallentaminen epäonnistui",
+    "invalidNickname": "Virheellinen lempinimi",
+    "invalidNicknameDescription": "Lempinimi voi sisältää vain kirjaimia, numeroita, välilyöntejä, yhdysviivoja ja alaviivoja.",
+    "settingsSaved": "Asetukset tallennettu",
+    "settingsSavedDescription": "Muutoksesi on tallennettu.",
+    "genericError": "Virhe",
+    "genericErrorDescription": "Jokin meni pieleen."
+  },
+  "subscription": {
+    "title": "Tilaus",
+    "description": "Hallinnoi Theralink-tilaustasi"
+  },
+  "goals": {
+    "title": "Tavoiteasetukset",
+    "description": "Päivitä painopistealueesi ja tavoitteesi"
+  },
+  "location": {
+    "title": "Sijainti ja aikavyöhyke",
+    "country": "Maa",
+    "timezone": "Aikavyöhyke",
+    "cardTitle": "Sijainti",
+    "cardDescription": "Käytetään asiaankuuluvien kriisiresurssien ja istuntoaikojen näyttämiseen.",
+    "countryPlaceholder": "Valitse maasi",
+    "timezonePlaceholder": "Valitse aikavyöhykkeesi",
+    "timezoneHint": "Vertaispiirin istuntoajat näytetään aikavyöhykkeessäsi."
+  },
+  "notifications": {
+    "title": "Ilmoitukset",
+    "description": "Hallinnoi, miten ja milloin saat ilmoituksia",
+    "checkInReminder": "Päivittäinen tilannekatsausmuistutus",
+    "checkInTime": "Muistutusaika",
+    "circleReminders": "Piiri-istuntojen muistutukset",
+    "weeklySummary": "Viikoittainen edistymisyhteenveto",
+    "milestones": "Saavutusilmoitukset"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Ilmoitusasetukset · Theralink",
+    "pageDescription": "Hallinnoi ilmoitusmieltymyksiäsi.",
+    "heading": "Ilmoitusasetukset",
+    "subheading": "Hallitse muistutuksia, kannustuksia ja sähköposteja, joita Theralink lähettää sinulle.",
+    "couldNotSave": "Tallentaminen epäonnistui"
+  },
+  "appearance": {
+    "title": "Ulkoasu",
+    "description": "Mukauta, miltä Theralink näyttää",
+    "theme": "Teema",
+    "themeLight": "Vaalea",
+    "themeDark": "Tumma",
+    "themeSystem": "Järjestelmä",
+    "voice": "Ääni",
+    "voiceDescription": "Valitse ääni ääneen luetulle sisällölle"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Teema",
+    "themeCardDescription": "Vaalea, tumma tai laitteesi asetuksen mukaan.",
+    "themeLight": "Vaalea",
+    "themeDark": "Tumma",
+    "themeSystem": "Järjestelmä",
+    "voiceCardTitle": "Ääni",
+    "voiceCardDescription": "Valitse ääni ääneen luetulle sisällölle.",
+    "voiceSamplePhrase": "Tämä on esimerkki siitä, miltä kuulostan. Olen tässä opastamassa sinua hyvinvointimatkallasi.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Lämmin, rauhallinen naisääni",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Lempeä miesääni",
+    "loading": "Ladataan...",
+    "stop": "Pysäytä",
+    "preview": "Esikatselu",
+    "voiceDisclaimer": "Tekoälyäänet toimivat ElevenLabsin voimin. Palaa selaimen ääneen, jos ei saatavilla.",
+    "textSizeCardTitle": "Tekstin koko",
+    "textSizeCardDescription": "Tee sovelluksen tekstistä pienempää tai suurempaa, selaimen zoomauksesta riippumatta.",
+    "textSizeSmall": "Pieni",
+    "textSizeMedium": "Keskikoko",
+    "textSizeLarge": "Suuri",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Kieli",
+    "description": "Valitse haluamasi kieli",
+    "current": "Nykyinen kieli",
+    "select": "Valitse kieli"
+  },
+  "tone": {
+    "title": "Miten Thera puhuu sinulle",
+    "description": "Thera ja päivittäiset suunnitelmasi noudattavat näitä. Voit muuttaa niitä milloin tahansa.",
+    "saving": "Tallennetaan",
+    "saved": "Tallennettu",
+    "nameLabel": "Millä nimellä meidän tulisi kutsua sinua?",
+    "namePlaceholder": "Nimesi, lempinimi, mikä tahansa",
+    "pronounsLabel": "Pronominisi",
+    "pronounsCustomPlaceholder": "Tai kirjoita omasi",
+    "preferNotToSay": "En halua kertoa",
+    "languagePrefsLabel": "Kielimieltymykset",
+    "languagePrefsHint": "Valitse enintään 2. Thera noudattaa näitä aina. Jätä tyhjäksi, jos et halua tätä.",
+    "options": {
+      "plain_language": {
+        "label": "Selkeä kieli",
+        "hint": "Ei kliinistä tai terapia-alan ammattikieltä."
+      },
+      "gender_neutral": {
+        "label": "Sukupuolineutraali ilmaisu",
+        "hint": "Vältä sukupuolittuneita sanoja kokonaan."
+      },
+      "no_toxic_positivity": {
+        "label": "Ei kannustushokemia",
+        "hint": "Ei \"kyllä sinä pystyt tähän\" -lauseita tai pakotettua iloisuutta."
+      },
+      "direct": {
+        "label": "Ole suora kanssani",
+        "hint": "Sano asia suoraan. Vähemmän pehmeitä aloituksia."
+      },
+      "no_diagnosis_language": {
+        "label": "Vältä diagnoosisanoja",
+        "hint": "Kuvaile kokemuksia, ei leimoja."
+      },
+      "shorter_replies": {
+        "label": "Pidä vastaukset lyhyinä",
+        "hint": "Muutama lause, ei kappaleita."
+      },
+      "tough_love": {
+        "label": "Minulle sopii napakka ote",
+        "hint": "Thera voi olla suorasukainen, kun kaavan esiin nostaminen auttaa enemmän kuin lohdutus. Ei koskaan turvallisuuskeskustelun aikana."
+      }
+    },
+    "saveFailedTitle": "Tallentaminen epäonnistui"
+  },
+  "circles": {
+    "title": "Omat piirit",
+    "description": "Hallinnoi piirijäsenyyksiäsi"
+  },
+  "privacy": {
+    "title": "Tietosuoja ja tiedot",
+    "description": "Hallitse tietojasi ja tietosuoja-asetuksiasi"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Lataa tietoni",
+    "description": "Saat kopion kaikesta, mitä olet tallentanut Theralinkiin - tilannekatsaukset, arvioinnit, Tämän päivän painopisteen historia, suoritetut toimet ja työkalumerkinnät - PDF-tiedostona.",
+    "downloadPdf": "Lataa PDF-tiedostona",
+    "preparing": "Valmistellaan...",
+    "exportReadyTitle": "Tietosi ovat valmiina",
+    "exportReadyDesc": "Latauksen pitäisi käynnistyä automaattisesti.",
+    "exportFailedTitle": "Tietojesi valmistelu epäonnistui",
+    "exportFailedDesc": "Jokin meni pieleen. Yritä uudelleen.",
+    "pdf": {
+      "title": "Theralink-tietosi",
+      "exported": "Viety: {{date}}",
+      "account": "Tili: {{account}}",
+      "noRecords": "Ei tietueita.",
+      "sections": {
+        "profile": "Profiili",
+        "checkIns": "Tilannekatsaukset",
+        "assessments": "Kliiniset arvioinnit",
+        "focusRecommendations": "Tämän päivän painopisteen historia",
+        "actionCompletions": "Suoritetut toimet",
+        "toolEntries": "Työkalumerkinnät"
+      }
+    }
+  },
+  "security": {
+    "title": "Turvallisuus",
+    "description": "Salasana ja tilin turvallisuus",
+    "changePassword": "Vaihda salasana"
+  },
+  "moreFeatures": {
+    "title": "Lisää ominaisuuksia",
+    "description": "Tutustu lisätukivaihtoehtoihin",
+    "findTherapist": "Löydä terapeutti",
+    "enterprisePortal": "Yrityksen portaali"
+  },
+  "consoleAccess": {
+    "title": "Konsolin käyttöoikeus",
+    "description": "Sinulla on ammattilaiskäyttöoikeus tälle alustalle.",
+    "therapistPortal": "Terapeutin portaali",
+    "moderatorConsole": "Valvojan konsoli",
+    "adminConsole": "Ylläpitäjän konsoli"
+  },
+  "dangerZone": {
+    "title": "Vaaravyöhyke",
+    "description": "Peruuttamattomat tilitoimet",
+    "deleteAccount": "Poista tili",
+    "deleteWarning": "Tätä toimintoa ei voi kumota. Kaikki tietosi poistetaan pysyvästi."
+  },
+  "aiConsentSettings": {
+    "intro": "Sinä valitset, mitä Theralinkin tekoäly voi tehdä. Näitä asetuksia valvotaan palvelimillamme, ei vain sovelluksessa. Sisältöäsi ei koskaan käytetä tekoälymallien kouluttamiseen.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Tekoälytuki (Thera)",
+        "description": "Poista käytöstä pysäyttääksesi kaikki tekoälyominaisuudet. Mitään kirjoittamaasi ei lähetetä tekoälymallille tämän ollessa pois käytöstä."
+      },
+      "personalization": {
+        "title": "Henkilökohtaiset ehdotukset",
+        "description": "Antaa Theran käyttää tilannekatsauksiasi ja pohdintojasi muokkaamaan Tämän päivän painopistettä ja näkemyksiä."
+      },
+      "memory": {
+        "title": "Muista asioita istuntojen välillä",
+        "description": "Tallentaa lyhyitä muistiinpanoja siitä, mikä sinulle on tärkeää, jotta et joudu toistamaan itseäsi."
+      },
+      "therapistSharing": {
+        "title": "Jaa yhteenvedot terapeutilleni",
+        "description": "Koskee vain, jos olet yhteydessä terapeuttiin. Hallitsee automaattisia istuntoyhteenvetoja ja kooste-ilmoituksia."
+      },
+      "toolkitSharing": {
+        "title": "Jaa työkalupakki- ja Hetket-toimintani terapeutilleni",
+        "description": "Koskee vain, jos olet yhteydessä terapeuttiin ja jakaminen on päällä yllä. Pois käytöstä oletuksena. Uudet työkalupakin harjoitukset ja Hetket eivät sisälly istunnon valmisteluun, ennen kuin otat tämän käyttöön."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Ilmoita virheestä",
+    "description": "Kerro meille, mikä meni pieleen. Ilmoituksesi menee suoraan Theralink-tiimille.",
+    "placeholder": "Mitä tapahtui? Millä näytöllä? Mitä odotit?",
+    "emailLink": "Tai lähetä meille sähköpostia liitteen kanssa",
+    "sending": "Lähetetään…",
+    "submit": "Lähetä ilmoitus",
+    "errors": {
+      "tooShort": "Kuvaile ongelmaa hieman tarkemmin.",
+      "notSignedIn": "Sinun on oltava kirjautuneena sisään ilmoittaaksesi virheestä."
+    },
+    "toasts": {
+      "sendFailed": "Ilmoituksen lähettäminen epäonnistui. Lähetä sähköpostia osoitteeseen info@theralinkapp.me sen sijaan.",
+      "sent": "Kiitos. Ilmoituksesi lähetettiin tiimille."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Apu ja tuki",
+    "emailSupport": "Sähköpostituki",
+    "emailSupportDesc": "info@theralinkapp.me. vastaamme yhden arkipäivän kuluessa",
+    "contactForm": "Yhteydenottolomake",
+    "contactFormDesc": "Lähetä meille viesti liitteineen."
+  },
+  "circleMemberships": {
+    "title": "Omat piirit",
+    "description": "Vertaistukipiirit, joihin olet liittynyt.",
+    "loading": "Ladataan...",
+    "emptyState": "Et ole liittynyt vielä yhteenkään vertaispiiriin.",
+    "browseCircles": "Selaa piirejä",
+    "browseMoreCircles": "Selaa lisää piirejä",
+    "waitlistBadge": "Jonotuslista",
+    "leaveCircleAria": "Poistu piiristä {{title}}",
+    "leaveDialog": {
+      "title": "Poistutaanko piiristä?",
+      "description": "Haluatko varmasti poistua piiristä \"{{title}}\"? Voit aina liittyä takaisin myöhemmin, mutta saatat joutua jonotuslistalle.",
+      "leaving": "Poistutaan...",
+      "confirm": "Poistu piiristä"
+    },
+    "toasts": {
+      "errorTitle": "Virhe",
+      "leaveFailed": "Piiristä poistuminen epäonnistui. Yritä uudelleen.",
+      "leftTitle": "Poistuit piiristä",
+      "leftDescription": "Olet poistunut piiristä \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Yhdisty terapeuttiin",
+    "descriptionConnected": "Olet yhteydessä. Kaikki, mitä valitset jakaa, menee hänelle.",
+    "descriptionNotConnected": "Onko sinulla kutsu terapeutiltasi? Lisää linkki tai koodi tähän.",
+    "connectedWithPrefix": "Yhteydessä henkilöön",
+    "defaultTherapistName": "terapeuttisi",
+    "view": "Näytä",
+    "findTherapist": "Tai löydä terapeutti"
+  },
+  "dangerZoneCard": {
+    "title": "Vaaravyöhyke",
+    "description": "Tilisi poistaminen anonymisoi tietosi. Turvallisuuteen liittyviä lokeja voidaan säilyttää.",
+    "deleteAccount": "Poista tili",
+    "notAuthenticatedError": "Ei todennettu",
+    "genericError": "Jokin meni pieleen.",
+    "dialog": {
+      "title": "Poistetaanko tili?",
+      "description": "Tätä toimintoa ei voi kumota. Profiilitietosi anonymisoidaan, mutta turvallisuuteen liittyviä lokeja voidaan säilyttää vaatimustenmukaisuuden vuoksi.",
+      "deleting": "Poistetaan...",
+      "confirm": "Kyllä, poista tilini"
+    },
+    "toasts": {
+      "deletedTitle": "Tili poistettu",
+      "deletedDescription": "Tilisi on poistettu pysyvästi.",
+      "errorTitle": "Virhe"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Löydettävyys",
+    "sectionHeading": "Ole löydettävissä uusille asiakkaille",
+    "sectionDescription": "Theralink voi listata sinut julkisella \"Löydä terapeutti\" -sivullamme. Sinä päätät, listataanko sinut. Muutokset tulevat voimaan välittömästi.",
+    "listMeLabel": "Listaa minut Theralinkin Löydä terapeutti -sivulle",
+    "liveBadge": "Live",
+    "allFieldsRequired": "Kaikki kentät vaaditaan, jotta profiili julkaistaan. Muutokset tallentuvat ja julkaistaan uudelleen välittömästi.",
+    "displayNameLabel": "Julkinen näyttönimi",
+    "photoLabel": "Valokuva",
+    "modalityLabel": "Lähestymistapa",
+    "modalityPlaceholder": "esim. Integratiivinen",
+    "regionLabel": "Alue tai kaupunki (Yhdistynyt kuningaskunta)",
+    "regionPlaceholder": "esim. Lontoo, Manchester",
+    "bioLabel": "Julkinen esittely (2 lausetta, enintään 280 merkkiä)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Puhutut kielet",
+    "accreditationBodyLabel": "Akkreditointielin",
+    "accreditationBodyPlaceholder": "esim. BACP",
+    "accreditationNumberLabel": "Rekisterinumero",
+    "showAccreditationLabel": "Näytä akkreditointini julkisesti",
+    "focusAreasLabel": "Mihin autan",
+    "focusAreasPlaceholder": "Lisää omasi (esim. Synnytyksen jälkeinen ahdistus). Paina Enter",
+    "sessionFormatLabel": "Istunnon muoto",
+    "acceptingClientsLabel": "Otan tällä hetkellä uusia asiakkaita",
+    "saving": "Tallennetaan…",
+    "saveChanges": "Tallenna muutokset",
+    "saveAndGoLive": "Tallenna ja julkaise",
+    "deleteProfileButton": "Poista julkinen profiilini",
+    "deleteProfileHint": "Poistaa sinut Löydä terapeutti -sivulta ja tyhjentää julkiset listaustietosi. Tilisi pysyy ennallaan.",
+    "confirmDeleteProfile": "Poistetaanko julkinen profiilisi?\n\nTämä poistaa sinut Löydä terapeutti -sivulta ja tyhjentää julkiset listaustietosi (valokuva, esittely, painopistealueet jne.). Tilisi ja yksityiset tietosi eivät vaikutu. Voit luoda listauksesi uudelleen milloin tahansa.",
+    "modalitySuggestions": [
+      "Integratiivinen",
+      "KBT",
+      "Psykodynaaminen",
+      "Asiakaskeskeinen",
+      "Humanistinen",
+      "EMDR",
+      "Skeematerapia"
+    ],
+    "languageOptions": [
+      "Englanti",
+      "Espanja",
+      "Ranska",
+      "Saksa",
+      "Italia",
+      "Portugali",
+      "Puola",
+      "Arabia",
+      "Urdu",
+      "Hindi",
+      "Mandariinikiina",
+      "Kantoninkiina"
+    ],
+    "sessionFormats": {
+      "in_person": "Kasvokkain",
+      "online": "Verkossa",
+      "both": "Molemmat"
+    },
+    "toasts": {
+      "updateFailedTitle": "Listauksesi päivittäminen epäonnistui",
+      "notChangedTitle": "Listauksesi ei muuttunut",
+      "notChangedDescription": "Yritä uudelleen, tai ota yhteyttä tukeen osoitteessa info@theralinkapp.me, jos tämä jatkuu.",
+      "liveTitle": "Olet julkaistu Löydä terapeutti -sivulla",
+      "liveAddDetails": "Lisää tietosi alla, jotta asiakkaat näkevät täyden profiilin.",
+      "removedTitle": "Poistettu julkiselta sivulta",
+      "removedDescription": "Et näy Löydä terapeutti -sivulla.",
+      "uploadFailedTitle": "Lataus epäonnistui",
+      "allFieldsRequiredTitle": "Kaikki kentät vaaditaan",
+      "allFieldsRequiredDescription": "Täytä kaikki kentät ennen julkaisua.",
+      "bioTooLongTitle": "Esittely on liian pitkä",
+      "bioTooLongDescription": "Pidä esittelysi alle 280 merkissä.",
+      "errorTitle": "Virhe",
+      "savedNotListedTitle": "Tallennettu, mutta ei listattu",
+      "liveClientsDescription": "Asiakkaat voivat nyt löytää ja viestiä sinulle.",
+      "profileDeletedTitle": "Julkinen profiili poistettu",
+      "profileDeletedDescription": "Et ole enää listattuna Löydä terapeutti -sivulla.",
+      "savedTitle": "Muutokset tallennettu",
+      "savedDescription": "Julkinen profiilisi on päivitetty."
+    },
+    "saved": "Tallennettu"
+  },
+  "notificationSettingsCard": {
+    "title": "Ilmoitukset",
+    "description": "Valitse, mitä päivityksiä haluat vastaanottaa.",
+    "dailyQuote": {
+      "label": "Hetki tälle päivälle",
+      "description": "Lyhyt pohdinta ja lempeä kutsu tehdä tilannekatsaus, alla valitsemaanasi ajankohtana"
+    },
+    "circleReminders": {
+      "label": "Piiri-istuntojen muistutukset",
+      "description": "Saa ilmoitus ennen vertaispiiri-istuntojasi"
+    },
+    "weeklySummary": {
+      "label": "Viikoittainen edistymisyhteenveto",
+      "description": "Viikoittainen yhteenveto hyvinvointimatkastasi, sunnuntaisin alla valitsemanasi ajankohtana"
+    },
+    "milestones": {
+      "label": "Virstanpylväiden saavutukset",
+      "description": "Juhli, kun saavutat uusia virstanpylväitä"
+    },
+    "checkinReminder": {
+      "label": "Päivittäinen tilannekatsausmuistutus",
+      "description": "Lempeä kannustus tehdä päivittäinen tilannekatsaus, alla valitsemanasi ajankohtana"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Milloin meidän pitäisi tavoittaa sinut?",
+    "description": "Valitse tarkka ajankohta päivittäiselle tilannekatsausmuistutukselle, päivittäiselle hetkelle ja viikoittaiselle edistymisyhteenvedolle. Lempeä kannustus, sinun aikataulullasi, ei meidän.",
+    "sendLabel": "Lähetä muistutukseni klo",
+    "helperText": "Paikallisessa ajassasi ({{timezone}}). Ota yksittäiset muistutukset käyttöön tai pois käytöstä yllä.",
+    "toasts": {
+      "saveFailedTitle": "Tallentaminen epäonnistui",
+      "saved": "Tallennettu"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Tyhjennä tilannekatsaushistoria",
+    "clearHistoryDescription": "Poista pysyvästi kaikki mielialatilannekatsauksesi",
+    "clearButton": "Tyhjennä",
+    "retentionNotice": "Joitakin turvallisuuteen liittyviä tietoja voidaan säilyttää alustan käytäntöjen mukaisesti.",
+    "dialog": {
+      "title": "Tyhjennetäänkö tilannekatsaushistoria?",
+      "description": "Tämä poistaa pysyvästi kaikki mielialatilannekatsauksesi. Tätä toimintoa ei voi kumota. Kehitystietosi ja näkemyksesi nollataan.",
+      "clearing": "Tyhjennetään...",
+      "confirm": "Kyllä, tyhjennä historia"
+    },
+    "toasts": {
+      "clearedTitle": "Tilannekatsaukset tyhjennetty",
+      "clearedDescription": "Tilannekatsaushistoriasi on poistettu.",
+      "errorTitle": "Virhe",
+      "errorDescription": "Tilannekatsausten tyhjentäminen epäonnistui. Yritä uudelleen."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Muistutukset",
+    "unsupportedDescription": "Tämä laite tai selain ei tue ilmoituksia. Voit yhä käyttää Theralinkia normaalisti. Mikään ei riipu muistutuksista.",
+    "supportedDescription": "Lempeitä kannustuksia tälle laitteelle. Valitset ajankohdan, ja voit sulkea kaiken yhdellä kytkimellä.",
+    "master": {
+      "label": "Ilmoitukset",
+      "blockedDescription": "Selaimesi estää tämän. Salli ilmoitukset Theralinkille selaimesi asetuksista ottaaksesi tämän käyttöön.",
+      "enabledDescription": "Ota muistutukset käyttöön tälle laitteelle."
+    },
+    "dailyReminder": {
+      "label": "Päivittäinen tilannekatsausmuistutus",
+      "description": "Lähetetään vain, jos et ole jo tehnyt tilannekatsausta."
+    },
+    "reminderTime": {
+      "label": "Muistutusaika",
+      "description": "Lähetetään paikallisessa ajassasi."
+    },
+    "weeklyProgress": {
+      "label": "Viikoittainen edistyminen",
+      "description": "Sunnuntaiaamun katsaus siihen, miten viikkosi meni."
+    },
+    "focusReminders": {
+      "label": "Painopistemuistutukset",
+      "description": "Kun valitsemasi painopiste saavuttaa aikarajansa lopun."
+    },
+    "toasts": {
+      "notEnabledTitle": "Ilmoituksia ei otettu käyttöön",
+      "blockedDescription": "Selaimesi estää ilmoitukset Theralinkille. Voit sallia ne selaimesi asetuksista.",
+      "genericFailDescription": "Ilmoituksia ei voitu ottaa käyttöön juuri nyt.",
+      "onTitle": "Ilmoitukset käytössä",
+      "onDescription": "Lähetämme vain sen, mitä valitset alla.",
+      "offTitle": "Ilmoitukset pois käytöstä"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Turvallisuuden tila",
+    "descriptionAllClear": "Kaikki näyttää hyvältä. Ilmoitamme, jos jokin vaatii huomiota.",
+    "descriptionIssues": "Muutama asia, jotka voit korjata yhdellä napautuksella pitäen tilisi turvassa.",
+    "checking": "Tarkistetaan tiliäsi…",
+    "allClear": "Kaikki kunnossa",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Sähköpostia ei vahvistettu",
+        "detail": "Vahvista sähköpostisi, jotta voit palauttaa tilisi, jos koskaan menetät pääsyn siihen."
+      },
+      "resendLink": "Lähetä linkki uudelleen",
+      "sending": "Lähetetään…",
+      "twoStepOff": {
+        "title": "Kaksivaiheinen todennus on pois käytöstä",
+        "detail": "Lisää koodi todentajasovelluksesta joka kirjautumiseen."
+      },
+      "turnOn": "Ota käyttöön",
+      "staleSignIn": {
+        "title": "Pitkä aika edellisestä kirjautumisesta",
+        "detail": "On kulunut yli 30 päivää. Kirjaudu sisään uudelleen päivittääksesi istuntosi."
+      },
+      "reauthenticate": "Todenna uudelleen",
+      "changePassword": {
+        "title": "Päivitä salasanasi",
+        "detail": "Hyvä tapa muutaman kuukauden välein. Valitse jotain pitkää ja yksilöllistä."
+      },
+      "change": "Vaihda"
+    },
+    "toasts": {
+      "verificationSentTitle": "Vahvistus lähetetty",
+      "verificationSentDescription": "Tarkista osoitteesta {{email}} saamasi linkki.",
+      "resendFailedTitle": "Uudelleenlähetys epäonnistui"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Tuotekierros",
+    "therapistDescription": "Läpikäynti konsolistasi: asiakkaat, pyynnöt, istunnot, muistiinpanot, tehtävät ja löydettävyys.",
+    "clientDescription": "Läpikäynti Theralinkista: tilannekatsaukset, Thera, työkalusi, ohjatut polut ja edistyminen.",
+    "cta": "Käy kierros uudelleen"
+  },
+  "twoStepVerificationCard": {
+    "title": "Kaksivaiheinen todennus",
+    "description": "Lisää ylimääräinen koodi todentajasovelluksesta joka kirjautumiseen. Vahvasti suositeltu terapeuttitileille.",
+    "checking": "Tarkistetaan…",
+    "enabledLabel": "Käytössä",
+    "turnOff": "Poista käytöstä",
+    "notEnabledLabel": "Ei käytössä",
+    "setUp": "Ota käyttöön",
+    "confirmDisable": "Poistetaanko kaksivaiheinen todennus käytöstä? Tämä heikentää tilisi turvallisuutta.",
+    "qrAlt": "Kaksivaiheisen todennuksen QR-koodi",
+    "manualCodeLabel": "Tai syötä tämä koodi manuaalisesti:",
+    "codeLabel": "6-numeroinen koodi",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Vahvista ja ota käyttöön",
+    "dialog": {
+      "title": "Ota kaksivaiheinen todennus käyttöön",
+      "description": "Skannaa QR-koodi todentajasovelluksella (1Password, Authy, Google Authenticator) ja syötä sen näyttämä 6-numeroinen koodi."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Jo käytössä",
+      "alreadyEnabledDescription": "Kaksivaiheinen todennus on jo käytössä tälle tilille.",
+      "enrollFailedTitle": "Käyttöönoton aloittaminen epäonnistui",
+      "enabledTitle": "Kaksivaiheinen todennus käytössä",
+      "enabledDescription": "Sinulta kysytään koodia seuraavalla kirjautumiskerralla.",
+      "verificationFailedTitle": "Vahvistus epäonnistui",
+      "disableFailedTitle": "Käytöstä poistaminen epäonnistui",
+      "disabledTitle": "Kaksivaiheinen todennus poistettu käytöstä"
+    }
+  }
+}
