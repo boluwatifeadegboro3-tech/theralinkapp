@@ -7,12 +7,14 @@ import { buildWeekSnapshot, prettyToolName } from '@/lib/weekSnapshot';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 const dayName = (iso: string) => new Date(iso).toLocaleDateString(undefined, { weekday: 'long' });
 
 /** "Before your next session": the client's own week, built only from what they logged. */
 export function WeekSnapshotCard() {
   const { user } = useAuth();
+  const { hasTherapist } = useLinkedTherapist();
   const qc = useQueryClient();
   const { toast } = useToast();
   const [topic, setTopic] = useState('');
@@ -21,7 +23,7 @@ export function WeekSnapshotCard() {
 
   const { data } = useQuery({
     queryKey: key,
-    enabled: !!user,
+    enabled: !!user && hasTherapist,
     queryFn: async () => {
       const since = new Date(Date.now() - 7 * 864e5).toISOString();
       const [c, t] = await Promise.all([
@@ -31,7 +33,7 @@ export function WeekSnapshotCard() {
       return { checkIns: c.data ?? [], tools: t.data ?? [] };
     },
   });
-  if (!user) return null;
+  if (!user || !hasTherapist) return null;
   const snap = buildWeekSnapshot(data?.checkIns ?? [], data?.tools ?? []);
   const topics = (data?.tools ?? []).filter((t) => t.tool_type === 'session_topic');
 
@@ -81,7 +83,7 @@ export function WeekSnapshotCard() {
           <Input id="session-topic" value={topic} maxLength={200} onChange={(e) => setTopic(e.target.value)} placeholder="Something you don't want to forget" />
           <Button type="submit" disabled={saving || !topic.trim()}>Add</Button>
         </form>
-        <p className="mt-1.5 text-xs text-muted-foreground">If you're connected to a therapist, they can see these.</p>
+        <p className="mt-1.5 text-xs text-muted-foreground">Your therapist can see these.</p>
       </div>
     </section>
   );
