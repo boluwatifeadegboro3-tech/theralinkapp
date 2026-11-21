@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "గోప్యత",
+    "terms": "నిబంధనలు",
+    "contact": "సంప్రదించండి",
+    "getHelp": "సహాయం పొందండి"
+  },
+  "backToHome": "హోమ్‌కు తిరిగి వెళ్ళండి",
+  "secondaryContent": "ద్వితీయ కంటెంట్",
+  "featureExplainer": {
+    "whatIsX": "{{title}} అంటే ఏమిటి?",
+    "whatItIs": "ఇది ఏమిటి",
+    "whatItDoes": "ఇది ఏమి చేస్తుంది",
+    "whenToUseIt": "దీన్ని ఎప్పుడు ఉపయోగించాలి"
+  },
+  "nextStep": {
+    "eyebrow": "తదుపరి దశ",
+    "defaultPrompt": "తర్వాత మీరు ఏమి చేయాలనుకుంటున్నారు?",
+    "checkIn": "చెక్ ఇన్ చేయండి",
+    "journal": "దీని గురించి జర్నల్ రాయండి",
+    "skill": "ఒక నైపుణ్యాన్ని ప్రయత్నించండి",
+    "circle": "ఒక సర్కిల్‌ను అన్వేషించండి",
+    "dashboard": "డాష్‌బోర్డ్‌కు తిరిగి వెళ్ళండి"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "ఇది దేని కోసం"
+  }
+}
