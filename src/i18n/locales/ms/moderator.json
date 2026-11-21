@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Papan Pemuka Moderasi",
+    "backToDashboard": "Papan Pemuka"
+  },
+  "moderatorPage": {
+    "heading": "Konsol Moderator",
+    "description": "Urus bulatan, semak bendera dan pastikan komuniti kekal selamat.",
+    "flagsFull": "Bendera Risiko",
+    "flagsShort": "Bendera",
+    "circles": "Bulatan",
+    "strikes": "Amaran",
+    "logs": "Log",
+    "couldNotLoad": "Tidak dapat memuatkan {{what}}",
+    "tryAgain": "Sila cuba lagi.",
+    "flagResolved": "Bendera diselesaikan",
+    "flagResolvedDescription": "Bendera risiko telah ditandakan sebagai selesai.",
+    "genericError": "Ralat",
+    "failedToResolveFlag": "Gagal menyelesaikan bendera.",
+    "strikeAdded": "Amaran ditambah",
+    "strikeCount": "Pengguna kini mempunyai {{count}} amaran.",
+    "failedToAddStrike": "Gagal menambah amaran.",
+    "alreadyObserving": "Sudah memerhati",
+    "alreadyObservingDescription": "Anda sudah menjadi pemerhati dalam bulatan ini.",
+    "joinedAsObserver": "Menyertai sebagai pemerhati",
+    "joinedAsObserverDescription": "Anda kini boleh mengakses pautan mesyuarat bulatan ini.",
+    "failedToJoinObserver": "Gagal menyertai sebagai pemerhati.",
+    "leftCircle": "Meninggalkan bulatan",
+    "leftCircleDescription": "Anda tidak lagi memerhati bulatan ini.",
+    "failedToLeaveCircle": "Gagal meninggalkan bulatan.",
+    "noMeetingLink": "Tiada pautan mesyuarat",
+    "noMeetingLinkDescription": "Pautan mesyuarat tidak tersedia untuk bulatan ini.",
+    "riskFlagsLoadLabel": "bendera risiko",
+    "moderationLogsLoadLabel": "log moderasi",
+    "circlesLoadLabel": "bulatan"
+  },
+  "tabs": {
+    "flags": "Bendera Risiko",
+    "circles": "Bulatan Saya",
+    "strikes": "Amaran",
+    "logs": "Log"
+  },
+  "stats": {
+    "openFlags": "Bendera Terbuka",
+    "assignedCircles": "Bulatan Ditugaskan",
+    "totalStrikes": "Jumlah Amaran",
+    "resolvedToday": "Diselesaikan Hari Ini"
+  },
+  "flags": {
+    "title": "Baris Gilir Bendera Risiko",
+    "noFlags": "Tiada bendera terbuka",
+    "priority": "Keutamaan",
+    "high": "Tinggi",
+    "medium": "Sederhana",
+    "low": "Rendah",
+    "review": "Semak",
+    "resolve": "Selesaikan",
+    "escalate": "Tingkatkan kepada Pentadbir",
+    "user": "Pengguna",
+    "reason": "Sebab",
+    "createdAt": "Dibenderakan Pada",
+    "cardLabel": "Bendera Risiko",
+    "active": "Aktif",
+    "userMeta": "Pengguna: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Selesaikan Bendera Risiko",
+    "resolveDialogDescription": "Tambah nota tentang cara bendera ini diselesaikan.",
+    "notesPlaceholder": "Nota penyelesaian (pilihan)...",
+    "cancel": "Batal",
+    "resolving": "Menyelesaikan...",
+    "markResolved": "Tandakan sebagai Selesai"
+  },
+  "circles": {
+    "title": "Bulatan Ditugaskan",
+    "noCircles": "Tiada bulatan ditugaskan",
+    "nextSession": "Sesi Seterusnya",
+    "members": "Ahli",
+    "observe": "Perhati",
+    "notes": "Nota Sesi"
+  },
+  "strikes": {
+    "title": "Amaran Pengguna",
+    "issueStrike": "Keluarkan Amaran",
+    "reason": "Sebab",
+    "violationType": "Jenis Pelanggaran",
+    "user": "Pengguna",
+    "issuedBy": "Dikeluarkan Oleh",
+    "issuedAt": "Dikeluarkan Pada",
+    "noStrikes": "Tiada amaran dikeluarkan"
+  },
+  "logs": {
+    "title": "Log Moderasi",
+    "noLogs": "Tiada log",
+    "action": "Tindakan",
+    "moderator": "Moderator",
+    "timestamp": "Cap Masa",
+    "details": "Butiran"
+  },
+  "violations": {
+    "harassment": "Gangguan",
+    "spam": "Spam",
+    "inappropriateContent": "Kandungan Tidak Sesuai",
+    "privacyViolation": "Pelanggaran Privasi",
+    "other": "Lain-lain"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Papan Pemuka"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Bendera Risiko Aktif",
+    "activeCircles": "Bulatan Aktif",
+    "recentLogs": "Log Terkini",
+    "usersWithStrikes": "Pengguna dengan Amaran"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Belum ada log moderasi."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Tiada bulatan tersedia."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Tiada bendera risiko aktif. Syabas!"
+  },
+  "observableCircleCard": {
+    "observing": "Sedang Memerhati",
+    "members": "{{count}}/10",
+    "joinMeeting": "Sertai Mesyuarat",
+    "leaving": "Sedang keluar...",
+    "leave": "Keluar",
+    "joining": "Sedang menyertai...",
+    "observe": "Perhati"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Pengguna",
+    "strikeCount_one": "{{count}} amaran",
+    "strikeCount_other": "{{count}} amaran",
+    "addStrike": "Tambah Amaran",
+    "confirmTitle": "Tambah Amaran",
+    "confirmDescription": "Adakah anda pasti mahu menambah amaran kepada {{name}}? Mereka kini mempunyai {{count}} amaran.",
+    "defaultUserLower": "pengguna ini",
+    "cancel": "Batal",
+    "adding": "Sedang menambah..."
+  },
+  "strikesTab": {
+    "noStrikes": "Tiada pengguna dengan amaran."
+  }
+}

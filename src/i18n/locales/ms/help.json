@@ -1,0 +1,82 @@
+{
+  "header": {
+    "title": "Dapatkan Bantuan Sekarang",
+    "backToDashboard": "Papan Pemuka"
+  },
+  "emergency": {
+    "title": "Perkhidmatan Kecemasan",
+    "description": "Hubungi nombor kecemasan tempatan anda untuk bantuan segera dalam situasi yang mengancam nyawa.",
+    "call": "Hubungi",
+    "police": "Polis",
+    "ambulance": "Ambulans",
+    "fire": "Bomba",
+    "crisis": "Talian Krisis",
+    "international": "Antarabangsa",
+    "usCanada": "Amerika Syarikat & Kanada",
+    "uk": "United Kingdom",
+    "australia": "Australia",
+    "worksInEU": "Berfungsi di EU dan banyak negara lain",
+    "policeFireMedical": "Polis, Bomba, Perubatan",
+    "emergencyServices": "Perkhidmatan kecemasan",
+    "tapToCall": "Ketik nombor untuk membuat panggilan. Jika anda tidak pasti nombor mana yang hendak digunakan, cuba 112 (berfungsi di banyak negara)."
+  },
+  "crisis": {
+    "title": "Sokongan Krisis",
+    "subtitle": "Jika anda dalam bahaya segera, hubungi perkhidmatan kecemasan",
+    "hotlines": "Talian Hotline Krisis",
+    "text": "Sokongan Melalui Teks",
+    "chat": "Sembang Dalam Talian",
+    "emergencyNotice": "Jika anda berasa tidak selamat, sedang berfikir untuk mencederakan diri, atau mungkin mencederakan orang lain, hubungi nombor kecemasan tempatan anda dengan segera. Theralink tidak dapat menyediakan perkhidmatan kecemasan."
+  },
+  "grounding": {
+    "title": "Teknik Membumikan Diri",
+    "subtitle": "Cuba teknik mudah ini untuk membantu menenangkan sistem saraf anda sekarang.",
+    "tip1": "Bernafas perlahan-lahan: tarik nafas 4 saat, hembus 6 saat (ulang 5 kali).",
+    "tip2": "Namakan 5 perkara yang anda lihat, 4 yang anda rasa, 3 yang anda dengar.",
+    "tip3": "Pindah ke tempat yang lebih selamat dan terang jika boleh.",
+    "breathing": "Pernafasan Kotak",
+    "breathingDesc": "Tarik nafas 4s, tahan 4s, hembus 4s, tahan 4s",
+    "fiveSenses": "Teknik 5-4-3-2-1",
+    "fiveSensesDesc": "Perhatikan 5 perkara yang anda lihat, 4 yang anda dengar, 3 yang anda rasa, 2 yang anda hidu, 1 yang anda kecap",
+    "coldWater": "Air Sejuk",
+    "coldWaterDesc": "Percikkan air sejuk ke muka anda atau pegang ais",
+    "resetCta": "Cuba set semula 60 saat"
+  },
+  "resources": {
+    "title": "Sumber Berguna",
+    "articles": "Artikel",
+    "videos": "Video",
+    "apps": "Aplikasi Disyorkan",
+    "findSupportHeading": "Dapatkan sokongan di tempat anda",
+    "inCountry": "Sumber di {{country}}",
+    "globalResources": "Sumber Global",
+    "byCountry": "Sumber Mengikut Negara",
+    "visitWebsite": "Lawati Laman Web",
+    "varyByCountry": "Perkhidmatan kecemasan berbeza mengikut negara.",
+    "noResourcesNotice": "Jika anda dalam bahaya segera, hubungi nombor kecemasan tempatan anda. Kami belum menyenaraikan sumber krisis khusus untuk {{country}}.",
+    "howToFind": "Cara mencari bantuan tempatan:",
+    "searchTip": "Cari \"talian hotline krisis [negara anda]\" atau \"talian bantuan kesihatan mental\"",
+    "hospitalTip": "Hubungi hospital atau perkhidmatan kesihatan tempatan untuk sokongan kesihatan mental kecemasan",
+    "generalEmergencyTip": "Di banyak negara, perkhidmatan kecemasan umum (seperti 911, 999 atau 112) boleh membantu",
+    "findHelpline": "Cari Talian Bantuan (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Tenang Sekarang",
+    "subtitle": "Alat pengawalan kecemasan",
+    "startExercise": "Mulakan Latihan",
+    "breathe": "Bernafas bersama saya",
+    "youAreSafe": "Anda selamat"
+  },
+  "professional": {
+    "title": "Bantuan Profesional",
+    "findTherapist": "Cari Ahli Terapi",
+    "talkToSomeone": "Bercakap dengan Seseorang",
+    "scheduleSession": "Jadualkan Sesi"
+  },
+  "safety": {
+    "title": "Perancangan Keselamatan",
+    "warningSigns": "Tanda Amaran",
+    "copingStrategies": "Strategi Mengatasi",
+    "supportContacts": "Kenalan Sokongan"
+  }
+}
