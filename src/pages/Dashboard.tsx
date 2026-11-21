@@ -39,6 +39,7 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
+import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
@@ -351,6 +352,10 @@ export default function Dashboard() {
                     </div>
                   </PageErrorBoundary>
                 </div>
+              </FadeInSection>
+
+              <FadeInSection index={3}>
+                <PageErrorBoundary><WeekSnapshotCard /></PageErrorBoundary>
               </FadeInSection>
 
               {/* Full list of today's steps (done/open/manage) */}
