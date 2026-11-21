@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Απόρρητο",
+    "terms": "Όροι",
+    "contact": "Επικοινωνία",
+    "getHelp": "Λάβετε βοήθεια"
+  },
+  "backToHome": "Επιστροφή στην αρχική",
+  "secondaryContent": "Δευτερεύον περιεχόμενο",
+  "featureExplainer": {
+    "whatIsX": "Τι είναι {{title}};",
+    "whatItIs": "Τι είναι",
+    "whatItDoes": "Τι κάνει",
+    "whenToUseIt": "Πότε να το χρησιμοποιήσετε"
+  },
+  "nextStep": {
+    "eyebrow": "Επόμενο βήμα",
+    "defaultPrompt": "Τι θα θέλατε να κάνετε στη συνέχεια;",
+    "checkIn": "Κάντε check-in",
+    "journal": "Γράψτε στο ημερολόγιο για αυτό",
+    "skill": "Δοκιμάστε μια δεξιότητα",
+    "circle": "Εξερευνήστε έναν Κύκλο",
+    "dashboard": "Επιστροφή στον πίνακα ελέγχου"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Σε τι χρησιμεύει αυτό"
+  }
+}
