@@ -11,6 +11,8 @@ import { useAuth } from '@/lib/auth';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { duration as motionDuration, easeCalm } from '@/lib/motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { BringToSessionButton } from '@/components/session/BringToSessionButton';
+import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { nextStepsAfterCheckIn, readNextSteps, writeNextSteps, markNextStepStarted, type NextStep } from '@/lib/checkInNextSteps';
 
 const FOREST = 'hsl(var(--sage))';
@@ -240,6 +242,7 @@ export function QuickCheckInCard() {
   const topicLabel = (topic: string) =>
     TOPIC_LABEL_KEYS[topic] ? t(`quickCheckInCard.topics.${TOPIC_LABEL_KEYS[topic]}`) : topic;
   const canSave = mood !== null && !saving;
+  const lowDayTags = todayTags.filter((tag) => tag !== 'nothing_specific').map((tag) => tag.replace(/_/g, ' ')).join(', ');
 
   const toggleTag = (tag: string) => {
     setTags((prev) => {
@@ -407,6 +410,16 @@ export function QuickCheckInCard() {
               </motion.li>
             ))}
           </ol>
+          {isLowMoodForTopic(todayMood) && (
+            <div className="mt-4 rounded-2xl border border-card-border/70 p-4">
+              <p className="text-label font-medium" style={{ color: INK }}>Want to remember this for your next session?</p>
+              <BringToSessionButton
+                className="mt-2"
+                source="check_in"
+                text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
+              />
+            </div>
+          )}
         </motion.section>
       )}
       {!saved && (

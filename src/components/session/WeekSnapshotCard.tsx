@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bookmark, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
+import { addSessionTopic, SESSION_TOPICS_CHANGED, SESSION_TOPIC_MAX } from '@/lib/sessionTopics';
 
 const dayName = (iso: string) => new Date(iso).toLocaleDateString(undefined, { weekday: 'long' });
 
@@ -33,17 +34,21 @@ export function WeekSnapshotCard() {
       return { checkIns: c.data ?? [], tools: t.data ?? [] };
     },
   });
+  useEffect(() => {
+    const refresh = () => qc.invalidateQueries({ queryKey: ['week-snapshot', user?.id] });
+    window.addEventListener(SESSION_TOPICS_CHANGED, refresh);
+    return () => window.removeEventListener(SESSION_TOPICS_CHANGED, refresh);
+  }, [qc, user?.id]);
   if (!user || !hasTherapist) return null;
   const snap = buildWeekSnapshot(data?.checkIns ?? [], data?.tools ?? []);
   const topics = (data?.tools ?? []).filter((t) => t.tool_type === 'session_topic');
 
   const add = async () => {
-    const text = topic.trim().slice(0, 200);
-    if (!text) return;
+    if (!topic.trim()) return;
     setSaving(true);
-    const { error } = await supabase.from('user_tool_entries').insert({ user_id: user.id, tool_type: 'session_topic', entry_data: { text }, completed_at: new Date().toISOString(), is_shared_with_therapist: true });
+    const ok = await addSessionTopic(user.id, topic, 'manual');
     setSaving(false);
-    if (error) { toast({ title: "Couldn't save that", description: 'Please try again.', variant: 'destructive' }); return; }
+    if (!ok) { toast({ title: "Couldn't save that", description: 'Please try again.', variant: 'destructive' }); return; }
     setTopic('');
     qc.invalidateQueries({ queryKey: key });
   };
@@ -80,7 +85,7 @@ export function WeekSnapshotCard() {
         )}
         <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
           <label htmlFor="session-topic" className="sr-only">Something to bring to your next session</label>
-          <Input id="session-topic" value={topic} maxLength={200} onChange={(e) => setTopic(e.target.value)} placeholder="Something you don't want to forget" />
+          <Input id="session-topic" value={topic} maxLength={SESSION_TOPIC_MAX} onChange={(e) => setTopic(e.target.value)} placeholder="Something you don't want to forget" />
           <Button type="submit" disabled={saving || !topic.trim()}>Add</Button>
         </form>
         <p className="mt-1.5 text-xs text-muted-foreground">Your therapist can see these.</p>

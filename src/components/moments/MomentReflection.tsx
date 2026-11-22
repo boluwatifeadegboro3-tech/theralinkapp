@@ -18,6 +18,7 @@ import { completeFocusRecommendation } from '@/lib/focusActionPlan';
 import { advanceRightNowSequence } from '@/lib/rightNowSequence';
 import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
 import { SettleBreath } from './SettleBreath';
+import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -265,6 +266,12 @@ export function MomentReflection({
 
   const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
+  // What goes to "To bring up": their own words when they wrote any,
+  // otherwise just which moment it was and how it left them.
+  const ownWords = [theraRef, triggerText].map((v) => v?.trim()).find(Boolean);
+  const sessionTopic = ownWords
+    ? `${momentLabel}: ${ownWords}`
+    : `${momentLabel}: felt ${answered === 'better' ? 'better after' : answered === 'worse' ? 'worse after' : 'the same after'}`;
 
   const pickNextAction = (exclude: string[]): NextAction => {
     // A concrete trigger gets a content-driven suggestion first, ahead of
@@ -420,6 +427,7 @@ export function MomentReflection({
               {t('reflection.justClose')}
             </button>
           </div>
+          <BringToSessionButton text={sessionTopic} source="moment" className="mt-4" />
         </div>
       </div>
     );
@@ -523,6 +531,7 @@ export function MomentReflection({
               {t('reflection.justClose')}
             </button>
           </div>
+          <BringToSessionButton text={sessionTopic} source="moment" className="mt-4" />
         </div>
       </div>
     );

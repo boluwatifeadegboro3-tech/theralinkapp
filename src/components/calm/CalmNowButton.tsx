@@ -1,11 +1,18 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Wind, Droplets, Hand, LifeBuoy } from 'lucide-react';
+import { Wind, Droplets, Hand, LifeBuoy, Waves } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
+/**
+ * The one calm entry point: a two-minute body reset, or the longer guided
+ * help for spiralling thoughts. Replaces the separate "I'm spiraling" tile.
+ */
 /** Pages where a one-tap calm button helps; exercise pages already are calm tools. */
 const SHOW_ON = [/^\/dashboard/, /^\/library/, /^\/toolkit/, /^\/tools$/, /^\/progress/, /^\/history/, /^\/my-therapist/, /^\/journal/, /^\/profile/];
+
+// The guided spiral help is large, so it only loads once someone picks it.
+const SpiralSessionModal = lazy(() => import('@/components/emergency/spiral-v2/SpiralSessionModal').then((m) => ({ default: m.SpiralSessionModal })));
 
 const RESETS = [
   { to: '/sit', label: 'Breathe with me', hint: 'Follow the circle', Icon: Wind },
@@ -18,6 +25,7 @@ export function CalmNowButton() {
   const location = useLocation();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [spiralOpen, setSpiralOpen] = useState(false);
   if (!user || !SHOW_ON.some((re) => re.test(location.pathname))) return null;
   const back = encodeURIComponent(location.pathname + location.search);
 
@@ -34,7 +42,7 @@ export function CalmNowButton() {
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-2xl">Pick one. Start now.</DialogTitle>
-            <DialogDescription>Each takes about two minutes.</DialogDescription>
+            <DialogDescription>Calm your body first. Each takes about two minutes.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-3">
             {RESETS.map(({ to, label, hint, Icon }) => (
@@ -49,11 +57,27 @@ export function CalmNowButton() {
               </button>
             ))}
           </div>
+          <div className="mt-1 border-t border-border pt-3">
+            <p className="mb-2 text-sm text-muted-foreground">Thoughts going round and round?</p>
+            <button
+              type="button"
+              onClick={() => { setOpen(false); setSpiralOpen(true); }}
+              className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Waves className="h-6 w-6" aria-hidden="true" /></span>
+              <span><span className="block text-lg font-semibold text-foreground">Untangle my thoughts</span><span className="block text-sm text-muted-foreground">Guided help when you're spiralling. A few minutes.</span></span>
+            </button>
+          </div>
           <Link to="/get-help" onClick={() => setOpen(false)} className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-destructive/40 p-3 text-sm font-semibold text-destructive">
             <LifeBuoy className="h-4 w-4" aria-hidden="true" /> In danger? Get urgent help
           </Link>
         </DialogContent>
       </Dialog>
+      {spiralOpen && (
+        <Suspense fallback={null}>
+          <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
+        </Suspense>
+      )}
     </>
   );
 }
