@@ -26,3 +26,4 @@
 - Therapist homework/suggestions may carry an outside `resource_url` (http/https only, DB-checked); `external_link` items open that link in a new tab via `opensExternally`, never a Theralink route.
 - Today's Focus steps for a day stay fixed once generated; only a focus-area change (force=true) regenerates them, so steps never shift by themselves.
 - Public pages' link-preview title/description live in `src/lib/shareMeta.ts`; the build writes a per-route HTML copy from it because social crawlers never run JavaScript. Add new public pages there.
+- Session card payments use Stripe Connect Express destination charges (pay-session-charge, stripe-connect-account); payment status is only marked paid after the server verifies the Checkout session, so clients cannot self-mark charges.

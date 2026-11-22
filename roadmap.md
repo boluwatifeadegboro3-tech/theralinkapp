@@ -168,3 +168,6 @@
 - [x] Stop failed notification emails retrying every hour forever
 - [ ] Phone alert held back for a non-admin (unverified: no phone alerts were due since the change)
 - [x] Today's Focus: top card updates instantly after focus-area changes; steps follow time of day; keep "View more steps"
+
+- [ ] Session card payments straight to therapists (built; blocked until Stripe Connect is switched on for the Theralink Stripe account)
+- [ ] Translate newest billing/calendar/payment wording
