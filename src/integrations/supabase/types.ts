@@ -5369,6 +5369,45 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_billing_profiles: {
+        Row: {
+          created_at: string
+          license_number: string | null
+          license_state: string | null
+          npi: string | null
+          practice_address: string | null
+          practice_name: string | null
+          practice_phone: string | null
+          taxonomy_code: string | null
+          therapist_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          license_number?: string | null
+          license_state?: string | null
+          npi?: string | null
+          practice_address?: string | null
+          practice_name?: string | null
+          practice_phone?: string | null
+          taxonomy_code?: string | null
+          therapist_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          license_number?: string | null
+          license_state?: string | null
+          npi?: string | null
+          practice_address?: string | null
+          practice_name?: string | null
+          practice_phone?: string | null
+          taxonomy_code?: string | null
+          therapist_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       therapist_client_messages: {
         Row: {
           content: string

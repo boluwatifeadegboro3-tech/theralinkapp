@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { VideoSession } from '@/hooks/useVideoSessions';
+import { AddToCalendarMenu } from './AddToCalendarMenu';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -113,6 +114,16 @@ export function VideoSessionCard({
                 <ExternalLink className="h-4 w-4" />
                 {t('videoSessionCard.joinInBrowser')}
               </Button>
+            )}
+            {session.status === 'scheduled' && isUpcoming && (
+              <AddToCalendarMenu
+                session={{
+                  id: session.id,
+                  start: sessionDate,
+                  durationMinutes: session.duration_minutes,
+                  joinPageUrl: `${window.location.origin}/session/${session.id}`,
+                }}
+              />
             )}
             {showCancelButton &&
               session.status === 'scheduled' &&

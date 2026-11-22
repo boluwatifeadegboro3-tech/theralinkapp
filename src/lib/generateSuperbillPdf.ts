@@ -7,6 +7,8 @@ interface SuperbillInput {
   cptCode: string | null;
   diagnosisCode: string | null;
   paidStatus: string;
+  /** Practitioner credentials rows, e.g. [['NPI','123…']]. */
+  practitionerRows?: Array<[string, string]>;
   copy: {
     title: string;
     generatedOn: (date: string) => string;
@@ -71,6 +73,11 @@ export async function generateSuperbillPdf(input: SuperbillInput) {
 
   writeHeading(input.copy.therapist);
   writeRow(input.copy.therapist, input.therapistName);
+  for (const [label, value] of input.practitionerRows ?? []) {
+    for (const [i, line] of (doc.splitTextToSize(value, usableW - 55) as string[]).entries()) {
+      writeRow(i === 0 ? label : '', line);
+    }
+  }
   writeRow(input.copy.client, input.clientName);
   y += 2;
 

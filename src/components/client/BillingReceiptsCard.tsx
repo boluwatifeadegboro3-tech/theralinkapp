@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
+import { billingProfileRows, type BillingProfile } from '@/lib/billingProfile';
 
 interface SessionCharge {
   id: string;
@@ -76,11 +77,20 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
         ? t('billingReceiptsCard.statusWaived')
         : t('billingReceiptsCard.statusUnpaid');
 
-  const handleDownload = (charge: SessionCharge) => {
+  const handleDownload = async (charge: SessionCharge) => {
     if (!user) return;
+    const [{ data: billing }, { data: me }] = await Promise.all([
+      supabase
+        .from('therapist_billing_profiles' as any)
+        .select('practice_name, npi, license_number, license_state, taxonomy_code, practice_address, practice_phone')
+        .eq('therapist_id', therapistUserId)
+        .maybeSingle(),
+      supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle(),
+    ]);
     generateSuperbillPdf({
       therapistName,
-      clientName: user.email ?? '',
+      clientName: ((me as { full_name?: string | null } | null)?.full_name || user.email) ?? '',
+      practitionerRows: billingProfileRows(billing as unknown as BillingProfile | null),
       sessionDate: charge.session_date,
       amount: charge.amount,
       currency: charge.currency,
