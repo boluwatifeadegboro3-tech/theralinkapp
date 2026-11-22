@@ -142,7 +142,6 @@ const Connections = lazyWithRetry(() => import("./pages/Connections"));
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
 import AppShell from "./components/AppShell";
 import { FocusStepFinishBar } from "./components/focus/FocusStepFinishBar";
-import { CalmNowButton } from "./components/calm/CalmNowButton";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -305,7 +304,6 @@ const RootLayout = () => {
               can live on any page, not just the one the tour started on. */}
           <AppTour />
           <FocusStepFinishBar />
-          <CalmNowButton />
         </AppShell>
       </Suspense>
     </ErrorBoundary>

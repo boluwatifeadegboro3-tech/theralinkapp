@@ -28,6 +28,7 @@ import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
+import { CalmNowButton } from '@/components/calm/CalmNowButton';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
 import { ResumeActivityCard } from '@/components/dashboard/ResumeActivityCard';
@@ -302,6 +303,7 @@ export default function Dashboard() {
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
+              <CalmNowButton />
 
               {/* After 8 PM the evening wind-down takes the focus spot instead of stacking a second card. */}
               <PageErrorBoundary>

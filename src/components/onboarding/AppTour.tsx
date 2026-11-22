@@ -110,7 +110,7 @@ export function AppTour() {
   useEffect(() => {
     pathRef.current = location.pathname;
   }, [location.pathname]);
-  const isTherapist = userRole === 'therapist' || userRole === 'admin';
+  const isTherapist = (userRole === 'therapist' || userRole === 'admin') && !location.pathname.startsWith('/dashboard');
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
 
   // Short on purpose. One step at a time, each one opening the real screen
@@ -655,8 +655,7 @@ function CenteredStep({ children, onDismiss }: { children: ReactNode; onDismiss:
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-foreground/30 z-[60]"
-        onClick={onDismiss}
+        className="fixed inset-0 bg-foreground/30 z-[60] pointer-events-none"
       />
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 24 }}
@@ -749,7 +748,8 @@ function SpotlightStep({
         type="button"
         aria-label={t('appTour.chrome.closeTour')}
         onClick={onDismiss}
-        className="fixed inset-0 z-[60] cursor-default bg-transparent"
+        className="fixed inset-0 z-[60] cursor-default bg-transparent pointer-events-none"
+        tabIndex={-1}
       />
       <motion.div
         data-testid="tour-spotlight-highlight"
