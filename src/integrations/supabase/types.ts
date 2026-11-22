@@ -4249,9 +4249,12 @@ export type Database = {
           diagnosis_code: string | null
           id: string
           notes: string | null
+          paid_at: string | null
           paid_status: string
+          paid_via: string | null
           session_date: string
           session_request_id: string | null
+          stripe_checkout_session_id: string | null
           therapist_id: string
           updated_at: string
         }
@@ -4264,9 +4267,12 @@ export type Database = {
           diagnosis_code?: string | null
           id?: string
           notes?: string | null
+          paid_at?: string | null
           paid_status?: string
+          paid_via?: string | null
           session_date: string
           session_request_id?: string | null
+          stripe_checkout_session_id?: string | null
           therapist_id: string
           updated_at?: string
         }
@@ -4279,9 +4285,12 @@ export type Database = {
           diagnosis_code?: string | null
           id?: string
           notes?: string | null
+          paid_at?: string | null
           paid_status?: string
+          paid_via?: string | null
           session_date?: string
           session_request_id?: string | null
+          stripe_checkout_session_id?: string | null
           therapist_id?: string
           updated_at?: string
         }
@@ -5771,6 +5780,33 @@ export type Database = {
           refresh_token?: string | null
           scope?: string | null
           therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      therapist_payment_accounts: {
+        Row: {
+          charges_enabled: boolean
+          created_at: string
+          details_submitted: boolean
+          stripe_account_id: string
+          therapist_id: string
+          updated_at: string
+        }
+        Insert: {
+          charges_enabled?: boolean
+          created_at?: string
+          details_submitted?: boolean
+          stripe_account_id: string
+          therapist_id: string
+          updated_at?: string
+        }
+        Update: {
+          charges_enabled?: boolean
+          created_at?: string
+          details_submitted?: boolean
+          stripe_account_id?: string
+          therapist_id?: string
           updated_at?: string
         }
         Relationships: []
@@ -8169,6 +8205,10 @@ export type Database = {
           _therapist_user_id: string
         }
         Returns: string
+      }
+      therapist_accepts_card_payments: {
+        Args: { _therapist_id: string }
+        Returns: boolean
       }
       therapist_can_view_client: {
         Args: { client_uuid: string; therapist_uuid: string }

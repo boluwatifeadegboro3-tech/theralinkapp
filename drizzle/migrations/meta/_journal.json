@@ -316,6 +316,13 @@
       "when": 1795387102430,
       "tag": "0044_therapist_billing_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1795388284431,
+      "tag": "0045_therapist_card_payments",
+      "breakpoints": true
     }
   ]
 }

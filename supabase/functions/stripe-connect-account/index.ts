@@ -1,0 +1,98 @@
+// @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
+// Lets a therapist link their own Stripe account so client card payments go
+// straight to them. Actions: "onboard" (create/reuse account + setup link),
+// "status" (refresh readiness), "dashboard" (Stripe Express login link).
+import Stripe from "https://esm.sh/stripe@18.5.0";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@3.23.8";
+import { verifyJwt } from "../_shared/auth.ts";
+import { checkRateLimit } from "../_shared/rate-limit.ts";
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+const Body = z.object({
+  action: z.enum(["onboard", "status", "dashboard"]),
+  origin: z.string().url().optional(),
+});
+
+const ALLOWED_ORIGIN = /^https:\/\/(([a-z0-9-]+\.)*theralinkapp\.me|[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)$|^http:\/\/localhost:\d+$/;
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  try {
+    const { data: auth, error: authErr } = await verifyJwt(req.headers.get("Authorization"));
+    const user = auth.user;
+    if (authErr || !user) return json({ error: "Please sign in again." }, 401);
+
+    const rl = await checkRateLimit(`stripe-connect-account:${user.id}`, 10, 60);
+    if (!rl.allowed) return json({ error: "Too many requests" }, 429);
+
+    const parsed = Body.safeParse(await req.json().catch(() => ({})));
+    if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
+    const { action } = parsed.data;
+    const origin = parsed.data.origin && ALLOWED_ORIGIN.test(new URL(parsed.data.origin).origin)
+      ? new URL(parsed.data.origin).origin
+      : "https://theralinkapp.me";
+
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+
+    // Only approved therapists may take payments.
+    const { data: role } = await admin.from("user_roles").select("role").eq("user_id", user.id).eq("role", "therapist").maybeSingle();
+    if (!role) return json({ error: "Only therapists can set up card payments." }, 403);
+
+    const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2025-08-27.basil" });
+    const { data: existing } = await admin.from("therapist_payment_accounts").select("*").eq("therapist_id", user.id).maybeSingle();
+
+    const sync = async (accountId: string) => {
+      const acct = await stripe.accounts.retrieve(accountId);
+      const row = {
+        therapist_id: user.id,
+        stripe_account_id: accountId,
+        charges_enabled: !!acct.charges_enabled,
+        details_submitted: !!acct.details_submitted,
+        updated_at: new Date().toISOString(),
+      };
+      await admin.from("therapist_payment_accounts").upsert(row, { onConflict: "therapist_id" });
+      return row;
+    };
+
+    if (action === "status") {
+      if (!existing) return json({ connected: false, charges_enabled: false, details_submitted: false });
+      const row = await sync(existing.stripe_account_id);
+      return json({ connected: true, charges_enabled: row.charges_enabled, details_submitted: row.details_submitted });
+    }
+
+    if (action === "dashboard") {
+      if (!existing) return json({ error: "No payment account yet." }, 400);
+      const link = await stripe.accounts.createLoginLink(existing.stripe_account_id);
+      return json({ url: link.url });
+    }
+
+    // onboard
+    let accountId = existing?.stripe_account_id;
+    if (!accountId) {
+      const acct = await stripe.accounts.create({
+        type: "express",
+        email: user.email ?? undefined,
+        business_type: "individual",
+        capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
+        business_profile: { mcc: "8099", product_description: "Therapy sessions" },
+        metadata: { theralink_user_id: user.id },
+      });
+      accountId = acct.id;
+      await admin.from("therapist_payment_accounts").insert({ therapist_id: user.id, stripe_account_id: accountId });
+    }
+    const link = await stripe.accountLinks.create({
+      account: accountId,
+      type: "account_onboarding",
+      refresh_url: `${origin}/therapist?tab=settings&payments=refresh`,
+      return_url: `${origin}/therapist?tab=settings&payments=return`,
+    });
+    return json({ url: link.url });
+  } catch (e) {
+    console.error("[stripe-connect-account]", e instanceof Error ? e.message : e);
+    return json({ error: "Card payment setup isn't available right now. Please try again." }, 500);
+  }
+});

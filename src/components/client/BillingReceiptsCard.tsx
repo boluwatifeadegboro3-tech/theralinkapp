@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Receipt, Download } from 'lucide-react';
+import { Receipt, Download, CreditCard } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { useToast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,7 +31,8 @@ interface BillingReceiptsCardProps {
 /**
  * Lets a connected client see what their therapist charged them and
  * download a receipt they can submit to their own insurance. Self-reported
- * record-keeping only — no payment is collected through the platform.
+ * When the therapist has linked Stripe, unpaid charges can be paid by card
+ * and the money goes straight to the therapist.
  */
 export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingReceiptsCardProps) {
   const { t } = useTranslation('dashboard');
@@ -37,6 +40,47 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
   const [charges, setCharges] = useState<SessionCharge[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
+  const [acceptsCard, setAcceptsCard] = useState(false);
+  const [paying, setPaying] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { toast } = useToast();
+
+  // Can this therapist take card payments? (yes/no only, checked server-side)
+  useEffect(() => {
+    if (!user) return;
+    supabase
+      .rpc('therapist_accepts_card_payments', { _therapist_id: therapistUserId })
+      .then(({ data }) => setAcceptsCard(data === true));
+  }, [user, therapistUserId, reloadKey]);
+
+  // Back from Stripe: confirm the payment with the server, then refresh.
+  const paidParam = searchParams.get('paid');
+  useEffect(() => {
+    if (!user || !paidParam) return;
+    (async () => {
+      const { data } = await supabase.functions.invoke('pay-session-charge', { body: { action: 'verify', charge_id: paidParam } });
+      if (data?.paid) toast({ title: 'Payment received', description: 'Thank you. Your receipt now shows it as paid.' });
+      const next = new URLSearchParams(searchParams);
+      next.delete('paid');
+      setSearchParams(next, { replace: true });
+      setReloadKey((k) => k + 1);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, paidParam]);
+
+  const payByCard = async (charge: SessionCharge) => {
+    setPaying(charge.id);
+    const { data, error } = await supabase.functions.invoke('pay-session-charge', {
+      body: { action: 'checkout', charge_id: charge.id, origin: window.location.origin },
+    });
+    setPaying(null);
+    if (error || !data?.url) {
+      toast({ title: "Couldn't start the payment", description: (data as { error?: string } | null)?.error ?? 'Please try again.', variant: 'destructive' });
+      return;
+    }
+    window.location.href = data.url as string;
+  };
 
   useEffect(() => {
     if (!user) return;
@@ -66,7 +110,7 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
         setLoading(false);
       }
     })();
-  }, [user, therapistUserId]);
+  }, [user, therapistUserId, reloadKey]);
 
   if (!loading && !fetchError && charges.length === 0) return null;
 
@@ -137,10 +181,18 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
                     {statusLabel(charge.paid_status)}
                   </Badge>
                 </div>
-                <Button size="sm" variant="outline" className="h-7 gap-1 text-xs shrink-0" onClick={() => handleDownload(charge)}>
-                  <Download className="h-3.5 w-3.5" />
-                  {t('billingReceiptsCard.download')}
-                </Button>
+                <div className="flex shrink-0 gap-2">
+                  {acceptsCard && charge.paid_status === 'unpaid' && (
+                    <Button size="sm" className="h-7 gap-1 text-xs" onClick={() => payByCard(charge)} disabled={paying === charge.id}>
+                      <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
+                      {paying === charge.id ? 'Opening…' : 'Pay by card'}
+                    </Button>
+                  )}
+                  <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => handleDownload(charge)}>
+                    <Download className="h-3.5 w-3.5" />
+                    {t('billingReceiptsCard.download')}
+                  </Button>
+                </div>
               </div>
             ))}
           </div>
