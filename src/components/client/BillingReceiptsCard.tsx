@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Receipt, Download, CreditCard } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
+import { readFunctionError } from '@/lib/functionError';
 import { format } from '@/lib/dateFormat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -76,7 +77,9 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
     });
     setPaying(null);
     if (error || !data?.url) {
-      toast({ title: "Couldn't start the payment", description: (data as { error?: string } | null)?.error ?? 'Please try again.', variant: 'destructive' });
+      const body = await readFunctionError(error, data);
+      const message = typeof body?.error === 'string' ? body.error : 'Please try again.';
+      toast({ title: "Couldn't start the payment", description: message, variant: 'destructive' });
       return;
     }
     window.location.href = data.url as string;

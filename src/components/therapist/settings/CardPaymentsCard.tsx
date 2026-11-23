@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { readFunctionError } from '@/lib/functionError';
 
 type Status = { eligible?: boolean; connected: boolean; charges_enabled: boolean; details_submitted: boolean };
 
@@ -37,18 +38,14 @@ export function CardPaymentsCard() {
     setBusy(false);
     if (error || !data?.url) {
       // Read the function's own explanation so the therapist sees the real reason.
-      let body: { code?: string; error?: string } | null = null;
-      try {
-        const ctx = (error as { context?: Response } | null)?.context;
-        if (ctx && typeof ctx.json === 'function') body = await ctx.json();
-      } catch { /* keep generic message */ }
+      const body = await readFunctionError(error, data);
       if (body?.code === 'connect_not_enabled') {
         setNotEnabled(true);
         return;
       }
       toast({
         title: "Couldn't open Stripe",
-        description: body?.error ?? 'Please try again.',
+        description: typeof body?.error === 'string' ? body.error : 'Please try again.',
         variant: 'destructive',
       });
       return;

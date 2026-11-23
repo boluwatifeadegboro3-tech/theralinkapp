@@ -183,3 +183,5 @@
 - [x] Therapist console checked at phone, tablet and computer sizes: no sideways scrolling or errors; repeated titles removed
 - [x] Phone top bar: stays fixed (confirmed by you)
 - [x] Newest wording stays in English (your choice)
+
+- [ ] Guide the user through turning on Stripe Connect (waits on the user completing it in Stripe)
