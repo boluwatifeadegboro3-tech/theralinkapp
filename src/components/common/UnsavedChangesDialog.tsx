@@ -11,19 +11,19 @@ import {
 } from '@/components/ui/alert-dialog';
 import type { UnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 
-interface UnsavedChangesDialogProps {
-  guard: UnsavedChangesGuard;
+interface DiscardChangesDialogProps {
+  open: boolean;
+  onKeepEditing: () => void;
+  onDiscard: () => void;
   /** What will be lost, in plain words, e.g. "your answers to tonight's questions". */
   whatIsLost?: string;
 }
 
-/** "Leave without saving?" prompt shown when a guarded screen is left mid-edit. */
-export function UnsavedChangesDialog({ guard, whatIsLost }: UnsavedChangesDialogProps) {
+/** "Leave without saving?" prompt, for leaving a task inside the same screen. */
+export function DiscardChangesDialog({ open, onKeepEditing, onDiscard, whatIsLost }: DiscardChangesDialogProps) {
   const { t } = useTranslation('common');
-  const { blocker } = guard;
-  const open = blocker.state === 'blocked';
   return (
-    <AlertDialog open={open} onOpenChange={(next) => { if (!next && blocker.state === 'blocked') blocker.reset(); }}>
+    <AlertDialog open={open} onOpenChange={(next) => { if (!next && open) onKeepEditing(); }}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('unsaved.title', 'Leave without saving?')}</AlertDialogTitle>
@@ -34,11 +34,9 @@ export function UnsavedChangesDialog({ guard, whatIsLost }: UnsavedChangesDialog
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={() => blocker.state === 'blocked' && blocker.reset()}>
-            {t('unsaved.keepEditing', 'Keep editing')}
-          </AlertDialogCancel>
+          <AlertDialogCancel onClick={onKeepEditing}>{t('unsaved.keepEditing', 'Keep editing')}</AlertDialogCancel>
           <AlertDialogAction
-            onClick={() => blocker.state === 'blocked' && blocker.proceed()}
+            onClick={onDiscard}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {t('unsaved.discard', 'Discard and leave')}
@@ -46,5 +44,23 @@ export function UnsavedChangesDialog({ guard, whatIsLost }: UnsavedChangesDialog
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
+  );
+}
+
+interface UnsavedChangesDialogProps {
+  guard: UnsavedChangesGuard;
+  whatIsLost?: string;
+}
+
+/** "Leave without saving?" prompt shown when a guarded screen is left mid-edit. */
+export function UnsavedChangesDialog({ guard, whatIsLost }: UnsavedChangesDialogProps) {
+  const { blocker } = guard;
+  return (
+    <DiscardChangesDialog
+      open={blocker.state === 'blocked'}
+      whatIsLost={whatIsLost}
+      onKeepEditing={() => blocker.state === 'blocked' && blocker.reset()}
+      onDiscard={() => blocker.state === 'blocked' && blocker.proceed()}
+    />
   );
 }

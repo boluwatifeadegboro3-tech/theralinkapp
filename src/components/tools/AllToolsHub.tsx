@@ -1,5 +1,5 @@
 import { sectionPhoto } from './sectionPhotos';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ChevronRight, ArrowLeft, Star, Bookmark, BookOpen } from 'lucide-react';
 import { FeatureInfo } from '@/components/ui/feature-info';
@@ -16,6 +16,9 @@ import { BookmarkButton } from '@/components/tracks/BookmarkButton';
 import { ExerciseFeedback, type FeedbackResponse } from './ExerciseFeedback';
 import { findGuideForTool } from '@/config/libraryGuides';
 import { toolWhenToUse } from '@/lib/toolkitGuidance';
+import { useTypedWorkTracker } from '@/hooks/useTypedWorkTracker';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { DiscardChangesDialog, UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
 interface Assignment {
@@ -178,6 +181,25 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   // Opened straight into a tool from elsewhere: back leaves to where the person came from.
   const [openedDirectly, setOpenedDirectly] = useState(false);
   const { goBack } = useSmartBack('/toolkit');
+  // Each exercise keeps its own typed state, so the hub watches typing inside
+  // the open exercise and asks before anything would throw it away.
+  const { onInputCapture, hasUnsavedWork, reset: resetTypedWork } = useTypedWorkTracker();
+  const toolGuard = useUnsavedChangesGuard(hasUnsavedWork);
+  const [pendingLeave, setPendingLeave] = useState<(() => void) | null>(null);
+  const leaveTool = useCallback((action: () => void) => {
+    if (hasUnsavedWork()) {
+      setPendingLeave(() => action);
+      return;
+    }
+    resetTypedWork();
+    action();
+  }, [hasUnsavedWork, resetTypedWork]);
+  const discardAndLeave = () => {
+    const action = pendingLeave;
+    setPendingLeave(null);
+    resetTypedWork();
+    action?.();
+  };
   const [bookmarkedTools, setBookmarkedTools] = useState<Set<string>>(new Set());
 
   useEffect(() => {
@@ -256,7 +278,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   useEffect(() => {
     if (!onNavChange) return;
     if (therapistAssignment) onNavChange({ title: therapistAssignment.title, back: () => setTherapistAssignment(null) });
-    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => { if (openedDirectly) { setOpenedDirectly(false); goBack(); } else setActiveToolId(null); } });
+    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => leaveTool(() => { if (openedDirectly) { setOpenedDirectly(false); goBack(); } else setActiveToolId(null); }) });
     else if (activeSection) onNavChange({ title: activeSection.label, back: () => setActiveSectionId(null) });
     else onNavChange(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -303,7 +325,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => setActiveToolId(null)}
+          onClick={() => leaveTool(() => setActiveToolId(null))}
           className="text-muted-foreground -ml-1"
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
@@ -344,7 +366,14 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
             </Link>
           )}
         </section>
-        {activeTool.component}
+        <div onInputCapture={onInputCapture}>{activeTool.component}</div>
+        <UnsavedChangesDialog guard={toolGuard} whatIsLost={t('allToolsHub.unsavedWhat', "what you've written in this exercise")} />
+        <DiscardChangesDialog
+          open={pendingLeave !== null}
+          whatIsLost={t('allToolsHub.unsavedWhat', "what you've written in this exercise")}
+          onKeepEditing={() => setPendingLeave(null)}
+          onDiscard={discardAndLeave}
+        />
       </div>
     );
   }
