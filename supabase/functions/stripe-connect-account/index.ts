@@ -38,8 +38,8 @@ Deno.serve(async (req) => {
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
-    // Only approved therapists may take payments.
-    const { data: role } = await admin.from("user_roles").select("role").eq("user_id", user.id).eq("role", "therapist").maybeSingle();
+    // Only approved therapists (and admins, who run the therapist console) may take payments.
+    const { data: role } = await admin.from("user_roles").select("role").eq("user_id", user.id).in("role", ["therapist", "admin"]).limit(1).maybeSingle();
     // Admins can open the therapist console too; a status check from them is a
     // normal "not eligible" answer, not an error, so the settings screen stays calm.
     if (!role) {

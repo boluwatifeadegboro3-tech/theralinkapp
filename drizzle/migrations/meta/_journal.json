@@ -330,6 +330,13 @@
       "when": 1795447475342,
       "tag": "0046_rotate_invite_token_allow_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1795447992294,
+      "tag": "0047_rotate_invite_token_approved_only",
+      "breakpoints": true
     }
   ]
 }
