@@ -16,6 +16,7 @@ export function CardPaymentsCard() {
   const { toast } = useToast();
   const [status, setStatus] = useState<Status | null>(null);
   const [busy, setBusy] = useState(false);
+  const [notEnabled, setNotEnabled] = useState(false);
 
   const refresh = useCallback(async () => {
     const { data, error } = await supabase.functions.invoke('stripe-connect-account', { body: { action: 'status' } });
@@ -35,7 +36,21 @@ export function CardPaymentsCard() {
     });
     setBusy(false);
     if (error || !data?.url) {
-      toast({ title: "Couldn't open Stripe", description: 'Please try again.', variant: 'destructive' });
+      // Read the function's own explanation so the therapist sees the real reason.
+      let body: { code?: string; error?: string } | null = null;
+      try {
+        const ctx = (error as { context?: Response } | null)?.context;
+        if (ctx && typeof ctx.json === 'function') body = await ctx.json();
+      } catch { /* keep generic message */ }
+      if (body?.code === 'connect_not_enabled') {
+        setNotEnabled(true);
+        return;
+      }
+      toast({
+        title: "Couldn't open Stripe",
+        description: body?.error ?? 'Please try again.',
+        variant: 'destructive',
+      });
       return;
     }
     window.location.href = data.url as string;
@@ -55,7 +70,9 @@ export function CardPaymentsCard() {
             {ready && <Badge variant="secondary" className="text-[10px]">Ready</Badge>}
           </p>
           <p className="text-xs text-muted-foreground">
-            {ineligible
+            {notEnabled
+              ? "Card payments aren't switched on for Theralink yet. Stripe Connect needs to be turned on in the Theralink Stripe account first."
+              : ineligible
               ? 'Only approved therapist accounts can link Stripe. Sign in with your therapist account to set this up.'
               : ready
               ? 'Clients can pay the sessions you log by card. Money goes straight to your Stripe account.'

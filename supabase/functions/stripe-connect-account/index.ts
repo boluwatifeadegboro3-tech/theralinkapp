@@ -97,7 +97,16 @@ Deno.serve(async (req) => {
     });
     return json({ url: link.url });
   } catch (e) {
-    console.error("[stripe-connect-account]", e instanceof Error ? e.message : e);
+    const message = e instanceof Error ? e.message : String(e);
+    console.error("[stripe-connect-account]", message);
+    // The platform's Stripe account must have Connect switched on before any
+    // therapist account can be created. Say so plainly instead of a vague 500.
+    if (/signed up for Connect/i.test(message)) {
+      return json({
+        code: "connect_not_enabled",
+        error: "Card payments aren't switched on for Theralink yet. The Theralink Stripe account needs Stripe Connect turned on first.",
+      }, 409);
+    }
     return json({ error: "Card payment setup isn't available right now. Please try again." }, 500);
   }
 });
