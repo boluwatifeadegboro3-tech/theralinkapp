@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, LifeBuoy, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
@@ -291,7 +291,7 @@ export default function Dashboard() {
       <AppScrollContainer id="main-content" className="pt-16 md:pt-0">
         <AddToHomeBanner />
         <DesktopShell>
-          <PageContainer size="console" insetFromShell className="pt-2 pb-28 md:pb-12">
+          <PageContainer size="console" insetFromShell className="pt-2 pb-28 md:pb-12 2xl:max-w-[1520px]">
             <div className="min-w-0">
               <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
 
@@ -300,24 +300,10 @@ export default function Dashboard() {
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
                 <PrivacyNote className="mt-3 px-1" />
               </PageErrorBoundary>
-              {/* The two actions people need most, sized for a thumb. */}
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:max-w-md [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
-                <Link
-                  to="/check-in"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-[15px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
-                  <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                  {tCommon('dashboardPage.fullCheckInPill', { ns: 'dashboard', defaultValue: 'Full check-in' })}
-                </Link>
+              {/* One calm, thumb-sized action; check-in lives in the card below and the navigation. */}
+              <div className="mt-5 sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
                 <CalmNowButton variant="pill" />
               </div>
-              <p className="mt-2 px-1 text-xs leading-relaxed text-muted-foreground">
-                {tCommon('dashboardPage.notEmergency', { ns: 'dashboard', defaultValue: 'Theralink isn’t monitored and isn’t an emergency service. If you’re in danger, call your local emergency number.' })}{' '}
-                <Link to="/get-help" data-tour="nav-get-help" className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline">
-                  <LifeBuoy className="h-3.5 w-3.5" aria-hidden="true" />
-                  {tCommon('nav.getSupportNow', 'Get support now')}
-                </Link>
-              </p>
 
               <div className="mt-4 space-y-3 empty:hidden">
                 {!isTherapistRole && (
@@ -332,7 +318,7 @@ export default function Dashboard() {
               </div>
 
               {/* Two plain columns that simply stack on phones, so cards can never overlap. */}
-              <div className="mt-6 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(260px,300px)] lg:grid-cols-[minmax(0,1fr)_340px] md:gap-6 md:items-start">
+              <div className="mt-6 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(260px,300px)] lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_440px] md:gap-6 xl:gap-8 md:items-start">
                 {/* YOUR DAY */}
                 <div className="min-w-0 space-y-5">
                   <FadeInSection index={1}>
@@ -373,6 +359,7 @@ export default function Dashboard() {
                           <TherapistSuggestionCard />
                         </PageErrorBoundary>
                       )}
+                      <PageErrorBoundary><WeekSnapshotCard /></PageErrorBoundary>
                     </section>
                   ) : !therapistLinkLoading ? (
                     <Link
@@ -397,9 +384,6 @@ export default function Dashboard() {
                       <RightNowDeck />
                     </PageErrorBoundary>
                   </FadeInSection>
-                  {hasTherapist && (
-                    <PageErrorBoundary><WeekSnapshotCard /></PageErrorBoundary>
-                  )}
                 </div>
               </div>
             </div>

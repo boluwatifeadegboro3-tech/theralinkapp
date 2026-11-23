@@ -57,36 +57,58 @@ export function WeekSnapshotCard() {
     qc.invalidateQueries({ queryKey: key });
   };
 
+  const empty = snap.checkInCount === 0 && snap.topTools.length === 0;
+  const stat = (label: string, value: string) => (
+    <div className="rounded-xl bg-muted/60 px-3 py-2.5">
+      <dt className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 text-sm font-medium text-foreground">{value}</dd>
+    </div>
+  );
+
   return (
     <section aria-labelledby="week-snapshot-title" className="rounded-2xl border border-border bg-card p-5">
-      <h2 id="week-snapshot-title" className="text-lg font-semibold text-foreground">Before your next session</h2>
-      <p className="text-sm text-muted-foreground">Your last 7 days, from what you logged.</p>
-      {snap.checkInCount === 0 && snap.topTools.length === 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">Nothing logged this week yet. Check-ins and exercises will show here.</p>
-      ) : (
-        <ul className="mt-3 space-y-1.5 text-sm text-foreground">
-          <li>{snap.checkInCount} check-in{snap.checkInCount === 1 ? '' : 's'}</li>
-          {snap.lowest?.created_at && <li>Hardest day: {dayName(snap.lowest.created_at)} (mood {snap.lowest.mood_int}/10)</li>}
-          {snap.highest?.created_at && <li>Best day: {dayName(snap.highest.created_at)} (mood {snap.highest.mood_int}/10)</li>}
-          {snap.topTools.length > 0 && <li>You used: {snap.topTools.map((t) => `${prettyToolName(t.type)} (${t.count})`).join(', ')}</li>}
-        </ul>
-      )}
+      <header>
+        <h2 id="week-snapshot-title" className="text-lg font-semibold text-foreground">Before your next session</h2>
+        <p className="text-sm text-muted-foreground">Your last 7 days, only from what you logged.</p>
+      </header>
+
       <div className="mt-4">
-        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-foreground"><Bookmark className="h-4 w-4" aria-hidden="true" /> To bring up</h3>
-        {topics.length > 0 && (
+        <h3 className="text-sm font-semibold text-foreground">This week at a glance</h3>
+        {empty ? (
+          <p className="mt-2 text-sm text-muted-foreground">Nothing logged this week yet. Check-ins and exercises will show here.</p>
+        ) : (
+          <dl className="mt-2 grid grid-cols-2 gap-2">
+            {stat('Check-ins', String(snap.checkInCount))}
+            {snap.lowest?.created_at && stat('Hardest day', `${dayName(snap.lowest.created_at)} · ${snap.lowest.mood_int}/10`)}
+            {snap.highest?.created_at && stat('Best day', `${dayName(snap.highest.created_at)} · ${snap.highest.mood_int}/10`)}
+            {snap.topTools.length > 0 && (
+              <div className="col-span-2 rounded-xl bg-muted/60 px-3 py-2.5">
+                <dt className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground">What you used</dt>
+                <dd className="mt-0.5 text-sm text-foreground">{snap.topTools.map((t) => `${prettyToolName(t.type)} (${t.count})`).join(', ')}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+      </div>
+
+      <div className="mt-5 border-t border-border pt-4">
+        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-foreground"><Bookmark className="h-4 w-4" aria-hidden="true" /> What you'd like to bring</h3>
+        {topics.length > 0 ? (
           <ul className="mt-2 space-y-1.5">
             {topics.map((t) => (
               <li key={t.id} className="flex items-start justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-sm">
-                <span>{String((t.entry_data as { text?: string })?.text ?? '')}</span>
-                <button type="button" onClick={() => remove(t.id)} aria-label="Remove this topic" className="text-muted-foreground hover:text-foreground"><X className="h-4 w-4" /></button>
+                <span className="min-w-0 break-words">{String((t.entry_data as { text?: string })?.text ?? '')}</span>
+                <button type="button" onClick={() => remove(t.id)} aria-label="Remove this topic" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><X className="h-4 w-4" /></button>
               </li>
             ))}
           </ul>
+        ) : (
+          <p className="mt-1 text-sm text-muted-foreground">Nothing saved yet.</p>
         )}
-        <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
+        <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
           <label htmlFor="session-topic" className="sr-only">Something to bring to your next session</label>
-          <Input id="session-topic" value={topic} maxLength={SESSION_TOPIC_MAX} onChange={(e) => setTopic(e.target.value)} placeholder="Something you don't want to forget" />
-          <Button type="submit" disabled={saving || !topic.trim()}>Add</Button>
+          <Input id="session-topic" enterKeyHint="done" value={topic} maxLength={SESSION_TOPIC_MAX} onChange={(e) => setTopic(e.target.value)} placeholder="Something you don't want to forget" />
+          <Button type="submit" disabled={saving || !topic.trim()}>{saving ? 'Adding…' : 'Add'}</Button>
         </form>
         <p className="mt-1.5 text-xs text-muted-foreground">Your therapist can see these.</p>
       </div>
