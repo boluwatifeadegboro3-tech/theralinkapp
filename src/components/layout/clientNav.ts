@@ -1,10 +1,9 @@
-import { Home, BarChart2, Library, History, MessageCircle, Heart, NotebookPen, Compass, Settings, Users, CheckCircle2, User, GitBranch, Route } from 'lucide-react';
+import { Home, BarChart2, Library, History, MessageCircle, Heart, NotebookPen, Compass, Settings, Users, CheckCircle2, User, Route, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
 
 export type ClientNavItem = {
   to: string;
-  icon: LucideIcon | typeof TheralinkMark;
+  icon: LucideIcon;
   labelKey: string;
   fallback: string;
   tourId?: string;
@@ -15,7 +14,7 @@ export type ClientNavItem = {
 export const PRIMARY_NAV: ClientNavItem[] = [
   { to: '/dashboard', icon: Home, labelKey: 'nav.home', fallback: 'Home', tourId: 'nav-home', end: true },
   { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn', fallback: 'Check-in' },
-  { to: '/toolkit', icon: TheralinkMark, labelKey: 'nav.toolkit', fallback: 'Tools', tourId: 'toolkit' },
+  { to: '/toolkit', icon: Wrench, labelKey: 'nav.toolkit', fallback: 'Tools', tourId: 'toolkit' },
   { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
   { to: '/library', icon: Library, labelKey: 'nav.library', fallback: 'Library' },
 ];
@@ -25,10 +24,8 @@ export type ClientNavGroup = { id: string; labelKey: string; fallback: string; i
 /** Everything that isn't on the home screen, grouped for the menu drawer and computer sidebar. */
 export const MENU_GROUPS: ClientNavGroup[] = [
   { id: 'tools', labelKey: 'nav.group.tools', fallback: 'Tools', items: [
-    { to: '/toolkit', icon: TheralinkMark, labelKey: 'nav.toolkit', fallback: 'Toolkit' },
+    { to: '/toolkit', icon: Wrench, labelKey: 'nav.toolkit', fallback: 'Toolkit' },
     { to: '/journal/new', icon: NotebookPen, labelKey: 'nav.journal', fallback: 'Journal', tourId: 'nav-journal' },
-    { to: '/tools?tool=worry-tree', icon: GitBranch, labelKey: 'nav.worryTree', fallback: 'Worry Tree' },
-    { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.fullCheckIn', fallback: 'Full check-in' },
   ] },
   { id: 'learn', labelKey: 'nav.group.learn', fallback: 'Programmes & learning', items: [
     { to: '/tracks', icon: Route, labelKey: 'nav.guidedTracks', fallback: 'Guided tracks' },

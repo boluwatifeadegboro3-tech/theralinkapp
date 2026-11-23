@@ -433,7 +433,6 @@ export function QuickCheckInCard() {
         >
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="rounded-full bg-forest/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-forest">{t('quickCheckInCard.badge', { defaultValue: 'Quick check-in · 30 sec' })}</span>
-        <Link to="/check-in" className="text-[13px] font-medium text-forest underline-offset-4 hover:underline">{t('quickCheckInCard.fullLink', { defaultValue: 'Full check-in' })}</Link>
       </div>
       <h2 className="font-display text-[24px] leading-tight" style={{ color: INK }}>{t('quickCheckInCard.moodPrompt')}</h2>
       <p className="mt-1 text-[14px]" style={{ color: INK_SOFT }}>{t('checkInFlow.vitals.honest')}</p>

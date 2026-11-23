@@ -298,18 +298,17 @@ export default function Dashboard() {
               {/* Greeting + the two one-tap actions, like an app home screen. */}
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
-                <PrivacyNote className="mt-1 px-1" />
+                <PrivacyNote className="mt-3 px-1" />
               </PageErrorBoundary>
               {/* The two actions people need most, sized for a thumb. */}
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:max-w-md [&>button]:w-full [&>button]:min-h-[52px] [&>button]:rounded-2xl">
-                <button
-                  type="button"
-                  onClick={() => document.getElementById('quick-check-in')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:max-w-md [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
+                <Link
+                  to="/check-in"
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-[15px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                  {tCommon('dashboardPage.quickCheckInPill', { ns: 'dashboard', defaultValue: 'Quick check-in' })}
-                </button>
+                  {tCommon('dashboardPage.fullCheckInPill', { ns: 'dashboard', defaultValue: 'Full check-in' })}
+                </Link>
                 <CalmNowButton variant="pill" />
               </div>
               <p className="mt-2 px-1 text-xs leading-relaxed text-muted-foreground">

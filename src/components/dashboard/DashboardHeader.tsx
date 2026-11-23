@@ -2,18 +2,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { LifeBuoy, Search, Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
+import { Search, Shield, Stethoscope } from 'lucide-react';
 import { NotificationBell } from '@/components/notifications';
 import { fade } from '@/lib/motion';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 
 interface DashboardHeaderProps {
   userRole: string | null;
@@ -24,7 +15,6 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({
   userRole,
-  onSignOut,
 }: DashboardHeaderProps) {
   const { t } = useTranslation('common');
   const reduceMotion = useReducedMotion();
@@ -51,13 +41,6 @@ export function DashboardHeader({
 
 
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
-          <Link
-            to="/get-help"
-            aria-label={t('nav.getSupportNow', 'Get support now')}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <LifeBuoy className="h-5 w-5" aria-hidden="true" />
-          </Link>
           <NotificationBell />
 
           {userRole === 'therapist' && (
@@ -82,81 +65,6 @@ export function DashboardHeader({
             </Link>
           )}
 
-          {/* modal=false: Radix's default modal behavior scroll-locks the
-              body while open, which can leave the page's scroll position
-              visually stuck if the lock/unlock cycle races a route's own
-              scroll restoration (see useScrollRestoration). This menu has
-              no reason to trap scroll. */}
-          <DropdownMenu modal={false}>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={t('dashboardHeader.openMenuAriaLabel')}
-                className="h-9 w-9 rounded-full bg-muted border border-card-border text-primary hover:bg-muted hover:text-primary"
-              >
-                <Menu className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              {userRole !== 'therapist' && (
-                <DropdownMenuItem asChild>
-                  <Link to="/become-therapist" className="cursor-pointer">
-                    <UserPlus className="mr-2 h-4 w-4" />
-                    {t('nav.applyTherapist')}
-                  </Link>
-                </DropdownMenuItem>
-              )}
-
-              {/* Therapist/Admin consoles already have their own pill button
-                  in the header above, so this section only adds entries
-                  that pill doesn't already cover — never a second link to
-                  the same console. */}
-              {(userRole === 'admin' || userRole === 'moderator') && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
-                    {t('nav.console')}
-                  </DropdownMenuLabel>
-                  {userRole === 'admin' && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/therapist" className="cursor-pointer">
-                        <Stethoscope className="mr-2 h-4 w-4" />
-                        {t('nav.therapistPortal')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                  {(userRole === 'moderator' || userRole === 'admin') && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/moderator" className="cursor-pointer">
-                        <Shield className="mr-2 h-4 w-4" />
-                        {t('nav.moderation')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                </>
-              )}
-
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link to="/profile" className="cursor-pointer">
-                  <UserIcon className="mr-2 h-4 w-4" />
-                  {t('nav.profile')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link to="/settings" className="cursor-pointer">
-                  <Settings className="mr-2 h-4 w-4" />
-                  {t('dashboardHeader.settings')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={onSignOut} className="cursor-pointer">
-                <LogOut className="mr-2 h-4 w-4" />
-                {t('dashboardHeader.signOut')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </div>
     </motion.header>

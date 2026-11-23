@@ -15,7 +15,7 @@ describe('ClientMenuDrawer', () => {
         <ClientMenuDrawer open onOpenChange={() => {}} hidePrimary={['/dashboard', '/check-in', '/toolkit']} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: /Get support now/ })).toHaveAttribute('href', '/get-help');
+    expect(screen.queryByRole('link', { name: /Worry Tree/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'History' })).toHaveAttribute('href', '/history');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     expect(screen.queryByRole('link', { name: 'Home' })).toBeNull();
