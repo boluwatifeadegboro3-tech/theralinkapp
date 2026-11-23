@@ -179,4 +179,7 @@
 - [x] Thera chat: labelled mic/send buttons, typing allowed while a reply loads
 - [x] Page titles on Journal, Thera, Reflect, My therapist; Journal uses the app font
 - [x] Checked 17 main screens at phone, tablet and computer sizes: no sideways scrolling or errors
-- [ ] Same warning inside individual Toolkit exercises (each keeps its own typed state)
+- [x] Same warning inside every Toolkit exercise (header Back, browser Back, bottom bar); clears after a save
+- [x] Therapist console checked at phone, tablet and computer sizes: no sideways scrolling or errors; repeated titles removed
+- [x] Phone top bar: stays fixed (confirmed by you)
+- [x] Newest wording stays in English (your choice)
