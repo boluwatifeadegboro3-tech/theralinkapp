@@ -323,6 +323,13 @@
       "when": 1795388284431,
       "tag": "0045_therapist_card_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1795447475342,
+      "tag": "0046_rotate_invite_token_allow_admin",
+      "breakpoints": true
     }
   ]
 }
