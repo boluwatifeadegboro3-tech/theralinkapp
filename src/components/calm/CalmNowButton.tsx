@@ -38,7 +38,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
           className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Wind className="h-4 w-4" aria-hidden="true" />
-          Calm reset
+          Calm now
         </button>
       ) : (
       <button

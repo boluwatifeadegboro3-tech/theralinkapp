@@ -4,7 +4,7 @@ import { LifeBuoy, Shield, Stethoscope, Building2 } from 'lucide-react';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
-import { PRIMARY_NAV, SECONDARY_NAV, type ClientNavItem } from './clientNav';
+import { MENU_GROUPS } from './clientNav';
 
 interface Props {
   open: boolean;
@@ -21,10 +21,7 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
   const { userRole, profile } = useAuth();
   const close = () => onOpenChange(false);
 
-  const items: ClientNavItem[] = [
-    ...PRIMARY_NAV.filter((i) => !hidePrimary.includes(i.to)),
-    ...SECONDARY_NAV,
-  ];
+  void hidePrimary;
   const portals: { to: string; label: string; Icon: typeof Shield }[] = [];
   if (userRole === 'therapist' || userRole === 'admin') portals.push({ to: '/therapist', label: t('nav.therapistConsole', 'Therapist console'), Icon: Stethoscope });
   if (userRole === 'admin') portals.push({ to: '/admin', label: t('nav.admin', 'Admin'), Icon: Shield });
@@ -57,21 +54,28 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
           </span>
         </NavLink>
 
-        <nav className="mt-4 grid grid-cols-2 gap-2" aria-label={t('nav.menu', 'Menu')}>
-          {items.map(({ to, icon: Icon, labelKey, fallback }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/dashboard' || to === '/profile'}
-              onClick={close}
-              className={({ isActive }) => cn(
-                'flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                isActive ? 'bg-primary/10 font-medium text-primary' : 'text-foreground hover:bg-muted',
-              )}
-            >
-              <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.6} aria-hidden="true" />
-              <span className="min-w-0 truncate">{t(labelKey, fallback)}</span>
-            </NavLink>
+        <nav className="mt-4 space-y-4" aria-label={t('nav.menu', 'Menu')}>
+          {MENU_GROUPS.map((group) => (
+            <div key={group.id}>
+              <p className="px-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t(group.labelKey, group.fallback)}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {group.items.map(({ to, icon: Icon, labelKey, fallback }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={to === '/profile'}
+                    onClick={close}
+                    className={({ isActive }) => cn(
+                      'flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      isActive ? 'bg-primary/10 font-medium text-primary' : 'text-foreground hover:bg-muted',
+                    )}
+                  >
+                    <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.6} aria-hidden="true" />
+                    <span className="min-w-0 truncate">{t(labelKey, fallback)}</span>
+                  </NavLink>
+                ))}
+              </div>
+            </div>
           ))}
         </nav>
 

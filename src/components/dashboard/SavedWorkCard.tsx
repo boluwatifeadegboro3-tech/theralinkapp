@@ -20,6 +20,7 @@ export function SavedWorkCard() {
   const reduceMotion = useReducedMotion();
 
   if (loading) return <DashboardCardSkeleton lines={2} />;
+  if (items.length === 0) return null;
   const [lead, ...rest] = items;
 
   return (
