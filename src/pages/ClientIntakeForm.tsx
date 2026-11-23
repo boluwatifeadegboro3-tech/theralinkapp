@@ -13,6 +13,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -52,6 +54,9 @@ export default function ClientIntakeForm() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notFound, setNotFound] = useState(false);
+  // What was last loaded or saved; leaving with different answers asks first.
+  const [baseline, setBaseline] = useState(() => JSON.stringify(BLANK));
+  const guard = useUnsavedChangesGuard(!loading && !saving && JSON.stringify(form) !== baseline);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -83,7 +88,10 @@ export default function ClientIntakeForm() {
         .eq('therapist_client_id', connectionId)
         .eq('client_user_id', user.id)
         .maybeSingle();
-      if (existing) setForm(existing as IntakeFormRow);
+      if (existing) {
+        setForm(existing as IntakeFormRow);
+        setBaseline(JSON.stringify(existing));
+      }
       setLoading(false);
     })();
   }, [user, connectionId, t]);
@@ -163,6 +171,7 @@ export default function ClientIntakeForm() {
   return (
     <div className="min-h-dvh flex flex-col pb-28 md:pb-0">
       <PageHeader title={t('intakeForm.title')} fallback="/my-therapist" />
+      <UnsavedChangesDialog guard={guard} whatIsLost={t('intakeForm.unsavedWhat', 'the answers you changed on this form')} />
       <DesktopShell>
         <main className="w-full px-4 py-6 max-w-2xl mx-auto space-y-4">
           <div>

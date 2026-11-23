@@ -144,13 +144,10 @@ export default function JournalNewEntry() {
         background: CREAM,
         minHeight: '100vh',
         paddingBottom: 120,
-        fontFamily: "'DM Sans', sans-serif",
+        fontFamily: 'var(--font-sans)',
         color: INK,
       }}
     >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
-      `}</style>
 
       {/* Header */}
       <header
@@ -228,6 +225,7 @@ export default function JournalNewEntry() {
       </div>
 
       <main className="max-w-2xl mx-auto md:mx-0" style={{ padding: '24px 20px 0' }}>
+        <h1 className="sr-only">{t('journalNewEntry.pageTitle', 'New journal entry')}</h1>
         <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>
           {today}
         </p>
@@ -298,7 +296,7 @@ export default function JournalNewEntry() {
             border: 'none',
             outline: 'none',
             resize: 'none',
-            fontFamily: "'DM Sans', sans-serif",
+            fontFamily: 'var(--font-sans)',
             fontSize: 16,
             lineHeight: 1.65,
             color: INK,

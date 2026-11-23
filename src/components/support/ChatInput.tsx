@@ -166,6 +166,8 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
                 size="icon"
                 onClick={toggleVoice}
                 disabled={isLoading}
+                aria-pressed={isListening}
+                aria-label={isListening ? t('chatInput.stopVoice', 'Stop voice input') : t('chatInput.startVoice', 'Speak instead of typing')}
                 className={cn(
                   "h-8 w-8 rounded-full transition-all",
                   isListening && "text-primary bg-primary/10"
@@ -192,19 +194,22 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={placeholder || "Message Theralink..."}
+            aria-label={placeholder || t('chatInput.messageLabel', 'Message')}
+            enterKeyHint="send"
             className={cn(
               "flex-1 min-h-[24px] max-h-[200px] resize-none border-0 bg-transparent p-0 text-sm",
               "focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/70",
               isTranscribing && "text-muted-foreground italic"
             )}
-            disabled={isLoading}
             rows={1}
           />
 
           {/* Send button */}
           <Button
+            type="button"
             size="icon"
             onClick={handleSubmit}
+            aria-label={t('chatInput.send', 'Send message')}
             disabled={!input.trim() || isLoading}
             className={cn(
               "shrink-0 rounded-full h-8 w-8 transition-all",
@@ -213,7 +218,7 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
                 : "bg-muted-foreground/20 text-muted-foreground"
             )}
           >
-            <ArrowUp className="w-4 h-4" />
+            <ArrowUp className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>
 

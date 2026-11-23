@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
 import { useAppScroll } from '@/hooks/useAppScroll';
 import { useStandalone } from '@/hooks/useStandalone';
+import { useKeyboardOpen } from '@/hooks/useKeyboardOpen';
 import { PRIMARY_NAV, subscribeClientRail } from '@/components/layout/clientNav';
 import { ClientMenuDrawer } from '@/components/layout/ClientMenuDrawer';
 
@@ -34,6 +35,8 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   const { loading } = useAuth();
   const { t } = useTranslation('common');
   useStandalone(); // keeps html[data-standalone] in sync
+  // While typing, the bar steps aside so it never covers a field or its buttons.
+  const keyboardOpen = useKeyboardOpen();
   const [isVisible, setIsVisible] = useState(true);
   const [isMounted, setIsMounted] = useState(true); // controls visibility:hidden after fade
   const lastScrollTop = useRef(0);
@@ -159,7 +162,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   if (typeof document === 'undefined') return null;
   return (
     <>
-      {createPortal(navMarkup, document.body)}
+      {!keyboardOpen && createPortal(navMarkup, document.body)}
       <ClientMenuDrawer open={menuOpen} onOpenChange={setMenuOpen} side="bottom" hidePrimary={BAR_ITEMS.map((i) => i.to)} />
     </>
   );

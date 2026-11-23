@@ -171,3 +171,12 @@
 
 - [ ] Session card payments straight to therapists (built; blocked until Stripe Connect is switched on for the Theralink Stripe account)
 - [ ] Translate newest billing/calendar/payment wording
+
+## 2026-11-23 Polish and stabilise
+- [x] Home screen fixes (safety line, one check-in, auto-finish focus steps, session card, wide desktop)
+- [x] "Leave without saving?" warning on evening wind-down, reflection, guided reflection, new goal and intake form; Back steps back inside multi-step screens
+- [x] Phone keyboard: bottom bar steps aside while typing, field scrolls into view
+- [x] Thera chat: labelled mic/send buttons, typing allowed while a reply loads
+- [x] Page titles on Journal, Thera, Reflect, My therapist; Journal uses the app font
+- [x] Checked 17 main screens at phone, tablet and computer sizes: no sideways scrolling or errors
+- [ ] Same warning inside individual Toolkit exercises (each keeps its own typed state)
