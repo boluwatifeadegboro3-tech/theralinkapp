@@ -77,18 +77,18 @@ export function HeroGreeting({ nickname, checkIns, loading }: HeroGreetingProps)
       initial={reduceMotion ? false : riseIn.initial}
       animate={riseIn.animate}
       transition={riseIn.transition}
-      className="w-full px-1 pt-4 pb-2 md:pt-6"
+      className="w-full px-1 pt-3 pb-1 md:pt-6"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <p className="text-[15px] text-muted-foreground">{format(today, 'EEEE, d MMMM')}</p>
+          <p className="text-[13px] md:text-[15px] text-muted-foreground">{format(today, 'EEEE, d MMMM')}</p>
 
-          <h1 className="mt-2 font-display text-[36px] md:text-[56px] leading-[1.08] tracking-tight text-foreground">
+          <h1 className="mt-1 font-display text-[28px] sm:text-[34px] lg:text-[48px] leading-[1.08] tracking-tight text-foreground">
             <span className="sr-only">{t('heroGreeting.srDashboard')}</span>
             {greetingFor(t)}{nickname ? <>, <span className="text-forest">{nickname}</span></> : null}
           </h1>
 
-          {sub && <p className="mt-3 text-[17px] text-muted-foreground">{sub}</p>}
+          {sub && <p className="mt-2 text-[15px] md:text-[17px] text-muted-foreground">{sub}</p>}
         </div>
         <p className="hidden lg:block max-w-[220px] pb-2 font-display italic text-[17px] leading-snug text-muted-foreground">
           {t('dashboardPage.bannerLine', { defaultValue: 'A healthier mind is a kinder tomorrow.' })}

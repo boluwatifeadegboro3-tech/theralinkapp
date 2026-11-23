@@ -20,7 +20,7 @@ const RESETS = [
   { to: '/moments/ground', label: '5-4-3-2-1 grounding', hint: 'Come back to the room', Icon: Hand },
 ];
 
-export function CalmNowButton() {
+export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' } = {}) {
   const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -31,6 +31,16 @@ export function CalmNowButton() {
 
   return (
     <>
+      {variant === 'pill' ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <Wind className="h-4 w-4" aria-hidden="true" />
+          Calm reset
+        </button>
+      ) : (
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -39,6 +49,7 @@ export function CalmNowButton() {
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Wind className="h-4 w-4" aria-hidden="true" /></span>
         <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">Calm now</span><span className="block text-xs text-muted-foreground">Two-minute body reset or untangle your thoughts</span></span>
       </button>
+      )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
