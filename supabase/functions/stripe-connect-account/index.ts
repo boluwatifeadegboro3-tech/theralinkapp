@@ -40,7 +40,12 @@ Deno.serve(async (req) => {
 
     // Only approved therapists may take payments.
     const { data: role } = await admin.from("user_roles").select("role").eq("user_id", user.id).eq("role", "therapist").maybeSingle();
-    if (!role) return json({ error: "Only therapists can set up card payments." }, 403);
+    // Admins can open the therapist console too; a status check from them is a
+    // normal "not eligible" answer, not an error, so the settings screen stays calm.
+    if (!role) {
+      if (action === "status") return json({ eligible: false, connected: false, charges_enabled: false, details_submitted: false });
+      return json({ error: "Only therapists can set up card payments." }, 403);
+    }
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2025-08-27.basil" });
     const { data: existing } = await admin.from("therapist_payment_accounts").select("*").eq("therapist_id", user.id).maybeSingle();
@@ -59,9 +64,9 @@ Deno.serve(async (req) => {
     };
 
     if (action === "status") {
-      if (!existing) return json({ connected: false, charges_enabled: false, details_submitted: false });
+      if (!existing) return json({ eligible: true, connected: false, charges_enabled: false, details_submitted: false });
       const row = await sync(existing.stripe_account_id);
-      return json({ connected: true, charges_enabled: row.charges_enabled, details_submitted: row.details_submitted });
+      return json({ eligible: true, connected: true, charges_enabled: row.charges_enabled, details_submitted: row.details_submitted });
     }
 
     if (action === "dashboard") {

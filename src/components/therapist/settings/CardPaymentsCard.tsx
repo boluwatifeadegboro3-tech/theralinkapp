@@ -6,7 +6,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
-type Status = { connected: boolean; charges_enabled: boolean; details_submitted: boolean };
+type Status = { eligible?: boolean; connected: boolean; charges_enabled: boolean; details_submitted: boolean };
 
 /**
  * Therapist links their own Stripe account once; clients' card payments for
@@ -41,6 +41,7 @@ export function CardPaymentsCard() {
     window.location.href = data.url as string;
   };
 
+  const ineligible = status?.eligible === false;
   const ready = status?.charges_enabled;
   const started = status?.connected && !ready;
 
@@ -54,7 +55,9 @@ export function CardPaymentsCard() {
             {ready && <Badge variant="secondary" className="text-[10px]">Ready</Badge>}
           </p>
           <p className="text-xs text-muted-foreground">
-            {ready
+            {ineligible
+              ? 'Only approved therapist accounts can link Stripe. Sign in with your therapist account to set this up.'
+              : ready
               ? 'Clients can pay the sessions you log by card. Money goes straight to your Stripe account.'
               : started
                 ? 'Finish your Stripe setup so clients can pay you by card.'
@@ -64,7 +67,7 @@ export function CardPaymentsCard() {
       </div>
       {status === null ? (
         <BrandLoader className="h-4 w-4" />
-      ) : ready ? (
+      ) : ineligible ? null : ready ? (
         <Button variant="outline" size="sm" onClick={() => open('dashboard')} disabled={busy}>Open Stripe</Button>
       ) : (
         <Button size="sm" onClick={() => open('onboard')} disabled={busy}>
