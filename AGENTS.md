@@ -27,3 +27,4 @@
 - Today's Focus steps for a day stay fixed once generated; only a focus-area change (force=true) regenerates them, so steps never shift by themselves.
 - Public pages' link-preview title/description live in `src/lib/shareMeta.ts`; the build writes a per-route HTML copy from it because social crawlers never run JavaScript. Add new public pages there.
 - Session card payments use Stripe Connect Express destination charges (pay-session-charge, stripe-connect-account); payment status is only marked paid after the server verifies the Checkout session, so clients cannot self-mark charges.
+- Client navigation items live once in `src/components/layout/clientNav.ts` and feed the phone bottom bar, tablet rail, computer sidebar and `ClientMenuDrawer`, so every screen size shows the same areas; the phone bar steps aside on tablets only when a client rail is mounted.

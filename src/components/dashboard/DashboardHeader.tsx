@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Search, Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
+import { LifeBuoy, Search, Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
 import { NotificationBell } from '@/components/notifications';
 import { fade } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
@@ -34,7 +34,7 @@ export function DashboardHeader({
       initial={reduceMotion ? false : fade.initial}
       animate={fade.animate}
       transition={fade.transition}
-      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] lg:hidden"
+      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] md:hidden"
       role="banner"
     >
       <div className="w-full h-full max-w-screen-2xl mx-auto px-5 flex items-center justify-between">
@@ -53,9 +53,10 @@ export function DashboardHeader({
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
           <Link
             to="/get-help"
-            className="hidden sm:inline text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline transition-colors"
+            aria-label={t('nav.getSupportNow', 'Get support now')}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {t('dashboardHeader.notOkayRightNow')}
+            <LifeBuoy className="h-5 w-5" aria-hidden="true" />
           </Link>
           <NotificationBell />
 
@@ -186,7 +187,7 @@ export function DesktopTopBar({ nickname, userRole }: { nickname?: string | null
   const initial = (nickname?.trim()?.[0] || 'T').toUpperCase();
 
   return (
-    <div className="hidden lg:flex items-center gap-4 pt-6 pb-2">
+    <div className="hidden md:flex items-center gap-4 pt-6 pb-2">
       <form onSubmit={onSearch} role="search" className="flex flex-1 max-w-xl">
           <label className="relative w-full">
             <span className="sr-only">{t('dashboardHeader.searchLabel', 'Search tools and resources')}</span>

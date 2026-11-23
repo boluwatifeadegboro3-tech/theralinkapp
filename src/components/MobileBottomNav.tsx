@@ -1,34 +1,17 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
-import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2, MessageCircle } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
-import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
 import { useAppScroll } from '@/hooks/useAppScroll';
 import { useStandalone } from '@/hooks/useStandalone';
-import type { LucideIcon } from 'lucide-react';
+import { PRIMARY_NAV, subscribeClientRail } from '@/components/layout/clientNav';
+import { ClientMenuDrawer } from '@/components/layout/ClientMenuDrawer';
 
-interface NavItem {
-  to: string;
-  icon: LucideIcon;
-  labelKey: string;
-  navId?: string;
-  /** Anchor for the app tour's spotlight (see TourSpotlight). */
-  tourId?: string;
-}
-
-// Index 3 (Get Help) is swapped out for a role-specific portal link below for
-// admin/org/moderator/therapist users — keep that index stable if reordering.
-const baseNavItems: NavItem[] = [
-  { to: '/dashboard', icon: Home, labelKey: 'nav.home', tourId: 'nav-home' },
-  { to: '/history', icon: BookOpen, labelKey: 'nav.history', tourId: 'nav-history' },
-  { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', tourId: 'nav-progress' },
-  { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp', tourId: 'nav-get-help' },
-  { to: '/support-chat', icon: MessageCircle, labelKey: 'nav.thera', tourId: 'nav-thera' },
-  { to: '/profile', icon: User, labelKey: 'nav.profile', tourId: 'nav-profile' },
-];
+// Phone bar: the three most-used areas plus a Menu drawer for everything else.
+const BAR_ITEMS = PRIMARY_NAV.slice(0, 3);
 
 const THRESHOLD = 32;
 const IDLE_MS = 900;
@@ -37,20 +20,18 @@ const FADE_MS = 900;
 const FADE_EASING = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
-  // Show on phones AND tablets in portrait. anything below the lg breakpoint (1024px),
-  // since the ClientSidebar only mounts from lg upwards.
-  const [isBelowLg, setIsBelowLg] = useState<boolean>(() =>
-    typeof window === 'undefined' ? true : window.innerWidth < 1024,
-  );
+  // Phones always; tablets only when the page has no client rail (e.g. admin pages).
+  const [width, setWidth] = useState<number>(() => (typeof window === 'undefined' ? 0 : window.innerWidth));
+  const [railMounted, setRailMounted] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mql = window.matchMedia('(max-width: 1023.98px)');
-    const onChange = () => setIsBelowLg(window.innerWidth < 1024);
-    mql.addEventListener?.('change', onChange);
-    return () => mql.removeEventListener?.('change', onChange);
+    const onResize = () => setWidth(window.innerWidth);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, []);
-  const isMobile = isBelowLg;
-  const { userRole, profile, loading } = useAuth();
+  useEffect(() => subscribeClientRail((n) => setRailMounted(n > 0)), []);
+  const isMobile = width < 768 || (width < 1024 && !railMounted);
+  const { loading } = useAuth();
   const { t } = useTranslation('common');
   useStandalone(); // keeps html[data-standalone] in sync
   const [isVisible, setIsVisible] = useState(true);
@@ -115,29 +96,6 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
 
   if (!isMobile || loading) return null;
 
-  // A dual-role (therapist/admin/moderator) user browsing the client-facing
-  // pages — whether via the explicit "Client dashboard" preview link or
-  // just because that's where Dashboard.tsx lands them after their one
-  // console auto-open each session (see its own isPreviewingAsClient
-  // check) — must still see the crisis "Get Help" tab like any other
-  // client. Swapping it for a role-specific shortcut here hid it from them
-  // for the entire time they're using the app as a client.
-  const getPortalItem = (): NavItem | null => {
-    if (isPreviewingAsClient(userRole)) return null;
-    if (userRole === 'admin') return { to: '/admin', icon: Shield, labelKey: 'nav.admin' };
-    if (profile?.organization_id) return { to: '/enterprise', icon: Building2, labelKey: 'nav.org' };
-    if (userRole === 'therapist') return { to: '/therapist', icon: Stethoscope, labelKey: 'nav.clients' };
-    if (userRole === 'moderator') return { to: '/moderator', icon: Shield, labelKey: 'nav.moderate' };
-    return null;
-  };
-
-  const portalItem = getPortalItem();
-  // Only the Get Help slot (index 3) is swapped for the role portal link;
-  // Thera AI and Profile after it stay put either way.
-  const navItems = portalItem
-    ? [...baseNavItems.slice(0, 3), portalItem, ...baseNavItems.slice(4)]
-    : baseNavItems;
-
   const navMarkup = (
     <nav
       ref={ref}
@@ -155,37 +113,43 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       }}
       aria-hidden={!isVisible}
       aria-label={t('aria.mainNavigation')}
-      role="navigation"
     >
-      <div className="flex items-stretch justify-around py-2 px-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] w-full overflow-hidden" role="menubar">
-        {navItems.map(({ to, icon: Icon, labelKey, navId, tourId }) => (
+      <div className="mx-auto flex w-full max-w-md items-stretch justify-around py-1.5 px-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))]">
+        {BAR_ITEMS.map(({ to, icon: Icon, labelKey, fallback, tourId, end }) => (
           <NavLink
             key={to}
             to={to}
-            id={navId}
+            end={end}
             data-tour={tourId}
-            aria-label={`Navigate to ${t(labelKey)}`}
-            role="menuitem"
             className={({ isActive }) =>
-              `relative flex-1 min-w-0 flex flex-col items-center gap-1 min-h-[52px] px-0.5 py-1 transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-xl ${
+              `relative flex-1 min-w-0 flex flex-col items-center gap-1 min-h-[56px] px-0.5 py-1 transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-xl ${
                 isActive ? 'text-forest' : 'text-ink-muted hover:text-foreground'
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <span
-                  className={`flex h-8 w-12 items-center justify-center rounded-full transition-colors duration-300 ${
-                    isActive ? 'bg-forest text-forest-foreground' : ''
-                  }`}
-                >
-                  <Icon className="h-[19px] w-[19px] shrink-0" aria-hidden="true" strokeWidth={isActive ? 1.9 : 1.6} />
+                <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-300 ${isActive ? 'bg-forest text-forest-foreground' : ''}`}>
+                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" strokeWidth={isActive ? 1.9 : 1.6} />
                 </span>
-                <span className={`text-[10px] font-sans tracking-wide truncate max-w-full ${isActive ? 'font-semibold' : 'font-medium'}`}>{t(labelKey)}</span>
+                <span className={`text-[11px] font-sans truncate max-w-full ${isActive ? 'font-semibold' : 'font-medium'}`}>{t(labelKey, fallback)}</span>
               </>
             )}
           </NavLink>
         ))}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          data-tour="nav-more"
+          className="relative flex-1 min-w-0 flex flex-col items-center gap-1 min-h-[56px] px-0.5 py-1 rounded-xl text-ink-muted hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="flex h-8 w-14 items-center justify-center rounded-full">
+            <Menu className="h-5 w-5 shrink-0" aria-hidden="true" strokeWidth={1.6} />
+          </span>
+          <span className="text-[11px] font-medium font-sans">{t('nav.menu', 'Menu')}</span>
+        </button>
       </div>
     </nav>
   );
@@ -193,7 +157,12 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   // Portal to document.body so `position: fixed` is anchored to the viewport,
   // not to any transformed ancestor (e.g. the framer-motion route wrapper).
   if (typeof document === 'undefined') return null;
-  return createPortal(navMarkup, document.body);
+  return (
+    <>
+      {createPortal(navMarkup, document.body)}
+      <ClientMenuDrawer open={menuOpen} onOpenChange={setMenuOpen} side="bottom" hidePrimary={BAR_ITEMS.map((i) => i.to)} />
+    </>
+  );
 });
 
 

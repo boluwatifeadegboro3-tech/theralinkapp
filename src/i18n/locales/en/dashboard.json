@@ -2839,7 +2839,8 @@
     "today": "Today",
     "yourSupport": "Your support",
     "explore": "Explore",
-    "crisisTileDesc": "Immediate support"
+    "crisisTileDesc": "Immediate support",
+    "notEmergency": "Theralink isn’t monitored and isn’t an emergency service. If you’re in danger, call your local emergency number."
   },
   "supportPage": {
     "meta": {

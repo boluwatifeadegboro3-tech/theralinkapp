@@ -1,8 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle } from 'lucide-react';
+import { CheckCircle2, LifeBuoy } from 'lucide-react';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { SplashScreen } from '@/components/SplashScreen';
@@ -292,7 +292,7 @@ export default function Dashboard() {
         nickname={profile?.nickname}
       />
 
-      <AppScrollContainer id="main-content" className="pt-16 lg:pt-0">
+      <AppScrollContainer id="main-content" className="pt-16 md:pt-0">
         <AddToHomeBanner />
         <DesktopShell>
           <PageContainer size="console" insetFromShell className="pt-2 pb-28 md:pb-12">
@@ -304,17 +304,28 @@ export default function Dashboard() {
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
                 <PrivacyNote className="mt-1 px-1" />
               </PageErrorBoundary>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-                <CalmNowButton variant="pill" />
+              {/* The two actions people need most, sized for a thumb. */}
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:max-w-md">
                 <button
                   type="button"
                   onClick={() => document.getElementById('quick-check-in')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-muted px-6 text-[15px] font-medium text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-[15px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                   {tCommon('dashboardPage.checkInPill', { ns: 'dashboard', defaultValue: 'Check in' })}
                 </button>
+                <Link
+                  to="/get-help"
+                  data-tour="nav-get-help"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-card-border bg-card px-3 text-[14px] sm:text-[15px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <LifeBuoy className="h-5 w-5 text-primary" aria-hidden="true" />
+                  {tCommon('nav.getSupportNow', 'Get support now')}
+                </Link>
               </div>
+              <p className="mt-2 px-1 text-xs leading-relaxed text-muted-foreground">
+                {tCommon('dashboardPage.notEmergency', { ns: 'dashboard', defaultValue: 'Theralink isn’t monitored and isn’t an emergency service. If you’re in danger, call your local emergency number.' })}
+              </p>
 
               <div className="mt-4 space-y-3 empty:hidden">
                 {!isTherapistRole && (
@@ -328,10 +339,26 @@ export default function Dashboard() {
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
               </div>
 
-              {/* Phone: one column. Tablet and computer: your day on the left, your care on the right. */}
-              <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px] md:items-start">
+              {/* Phone: one column, care first. Tablet and computer: your day on the left, your care on the right. */}
+              <div className="mt-6 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(260px,300px)] lg:grid-cols-[minmax(0,1fr)_340px] md:gap-6 md:grid-rows-[auto_1fr] md:items-start">
+                {/* YOUR CARE: next appointment + what the therapist asked */}
+                <section
+                  className="min-w-0 space-y-4 empty:hidden md:col-start-2 md:row-start-1"
+                  aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}
+                >
+                  <NextVideoCallCard />
+                  <PageErrorBoundary>
+                    <FromTherapistCard />
+                  </PageErrorBoundary>
+                  {hasSuggestionRail && (
+                    <PageErrorBoundary>
+                      <TherapistSuggestionCard />
+                    </PageErrorBoundary>
+                  )}
+                </section>
+
                 {/* YOUR DAY */}
-                <div className="min-w-0 space-y-5">
+                <div className="min-w-0 space-y-5 md:col-start-1 md:row-start-1 md:row-span-2">
                   <PageErrorBoundary>
                     {isEveningHour(new Date().getHours()) ? (
                       <EveningWindDownCard userId={user?.id} nickname={profile?.nickname} todayCheckIn={getTodayCheckIn(checkIns)} />
@@ -339,6 +366,8 @@ export default function Dashboard() {
                       <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
                     )}
                   </PageErrorBoundary>
+
+                  <CalmNowButton />
 
                   <FadeInSection index={1}>
                     <div id="quick-check-in" data-tour="checkin-quick" className="scroll-mt-24">
@@ -363,17 +392,8 @@ export default function Dashboard() {
                   </FadeInSection>
                 </div>
 
-                {/* YOUR CARE */}
-                <aside className="min-w-0 space-y-4 md:sticky md:top-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
-                  <div className="empty:hidden"><NextVideoCallCard /></div>
-                  <PageErrorBoundary>
-                    <FromTherapistCard />
-                  </PageErrorBoundary>
-                  {hasSuggestionRail && (
-                    <PageErrorBoundary>
-                      <TherapistSuggestionCard />
-                    </PageErrorBoundary>
-                  )}
+                {/* THIS WEEK + saved work */}
+                <div className="min-w-0 space-y-4 md:col-start-2 md:row-start-2">
                   <YourSupportSection user={user} />
                   <WeekDotsCard checkIns={checkIns} loading={dashboardLoading} />
                   <PageErrorBoundary><WeekSnapshotCard /></PageErrorBoundary>
@@ -385,7 +405,7 @@ export default function Dashboard() {
                   <div className="hidden lg:block">
                     <HomeSideRail nickname={profile?.nickname} />
                   </div>
-                </aside>
+                </div>
               </div>
 
               {/* EXPLORE — quieter, at the end of the page. */}
