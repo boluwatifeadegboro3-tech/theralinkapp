@@ -32,11 +32,14 @@ export function CardPaymentsCard() {
 
   const open = async (action: 'onboard' | 'dashboard') => {
     setBusy(true);
+    // Open the tab during the click so popup blockers allow it; Stripe can't load inside frames.
+    const tab = window.open('', '_blank');
     const { data, error } = await supabase.functions.invoke('stripe-connect-account', {
       body: { action, origin: window.location.origin },
     });
     setBusy(false);
     if (error || !data?.url) {
+      tab?.close();
       // Read the function's own explanation so the therapist sees the real reason.
       const body = await readFunctionError(error, data);
       if (body?.code === 'connect_not_enabled') {
@@ -50,7 +53,12 @@ export function CardPaymentsCard() {
       });
       return;
     }
-    window.location.href = data.url as string;
+    if (tab && !tab.closed) {
+      tab.opener = null;
+      tab.location.href = data.url as string;
+    } else {
+      window.location.href = data.url as string;
+    }
   };
 
   const ineligible = status?.eligible === false;
