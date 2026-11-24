@@ -169,7 +169,7 @@
 - [ ] Phone alert held back for a non-admin (unverified: no phone alerts were due since the change)
 - [x] Today's Focus: top card updates instantly after focus-area changes; steps follow time of day; keep "View more steps"
 
-- [ ] Session card payments straight to therapists (built; blocked until Stripe Connect is switched on for the Theralink Stripe account)
+- [x] Session card payments straight to therapists (built; blocked until Stripe Connect is switched on for the Theralink Stripe account)
 - [ ] Translate newest billing/calendar/payment wording
 
 ## 2026-11-23 Polish and stabilise
@@ -184,4 +184,4 @@
 - [x] Phone top bar: stays fixed (confirmed by you)
 - [x] Newest wording stays in English (your choice)
 
-- [ ] Guide the user through turning on Stripe Connect (waits on the user completing it in Stripe)
+- [x] Guide the user through turning on Stripe Connect (waits on the user completing it in Stripe)

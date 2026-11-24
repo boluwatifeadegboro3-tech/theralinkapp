@@ -1,7 +1,8 @@
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 // A client pays one of their own unpaid session charges by card. The money
-// goes straight to the therapist's linked Stripe account (destination charge,
-// therapist shown as the merchant). Actions: "checkout" | "verify".
+// goes straight to the therapist's linked Stripe account as a direct charge
+// (the therapist is the merchant; Stripe carries loss liability, matching the
+// Theralink Connect setup). Actions: "checkout" | "verify".
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
@@ -54,10 +55,18 @@ Deno.serve(async (req) => {
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2025-08-27.basil" });
 
+    const { data: acct } = await admin.from("therapist_payment_accounts")
+      .select("stripe_account_id, charges_enabled").eq("therapist_id", charge.therapist_id).maybeSingle();
+
     if (action === "verify") {
       if (charge.paid_status === "paid") return json({ paid: true });
-      if (!charge.stripe_checkout_session_id) return json({ paid: false });
-      const session = await stripe.checkout.sessions.retrieve(charge.stripe_checkout_session_id);
+      if (!charge.stripe_checkout_session_id || !acct?.stripe_account_id) return json({ paid: false });
+      // Direct charges live on the therapist's own Stripe account.
+      const session = await stripe.checkout.sessions.retrieve(
+        charge.stripe_checkout_session_id,
+        {},
+        { stripeAccount: acct.stripe_account_id },
+      );
       if (session.payment_status === "paid" && session.metadata?.charge_id === charge.id) {
         await admin.from("session_charges")
           .update({ paid_status: "paid", paid_via: "card", paid_at: new Date().toISOString() })
@@ -71,8 +80,6 @@ Deno.serve(async (req) => {
     const amountMinor = toMinorUnits(Number(charge.amount), charge.currency);
     if (amountMinor < 50) return json({ error: "This amount is too small to pay by card." }, 400);
 
-    const { data: acct } = await admin.from("therapist_payment_accounts")
-      .select("stripe_account_id, charges_enabled").eq("therapist_id", charge.therapist_id).maybeSingle();
     if (!acct?.charges_enabled) return json({ error: "Your therapist doesn't take card payments yet." }, 409);
 
     const fee = Math.floor((amountMinor * PLATFORM_FEE_PERCENT) / 100);
@@ -88,15 +95,13 @@ Deno.serve(async (req) => {
         },
       }],
       payment_intent_data: {
-        on_behalf_of: acct.stripe_account_id,
-        transfer_data: { destination: acct.stripe_account_id },
         ...(fee > 0 ? { application_fee_amount: fee } : {}),
         metadata: { charge_id: charge.id },
       },
       metadata: { charge_id: charge.id },
       success_url: `${origin}/my-therapist?paid=${charge.id}`,
       cancel_url: `${origin}/my-therapist`,
-    });
+    }, { stripeAccount: acct.stripe_account_id });
     await admin.from("session_charges").update({ stripe_checkout_session_id: session.id }).eq("id", charge.id);
     return json({ url: session.url });
   } catch (e) {

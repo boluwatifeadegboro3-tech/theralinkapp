@@ -1,7 +1,11 @@
 // @ts-nocheck -- runtime-verified; upstream type definitions drift between Deno releases
 // Lets a therapist link their own Stripe account so client card payments go
 // straight to them. Actions: "onboard" (create/reuse account + setup link),
-// "status" (refresh readiness), "dashboard" (Stripe Express login link).
+// "status" (refresh readiness), "dashboard" (open the therapist's Stripe).
+// Accounts match the Theralink Connect setup: Stripe carries loss liability,
+// each therapist has the full Stripe Dashboard and collects payments directly
+// (direct charges), so accounts are created with controller properties, not
+// the legacy `type` field that Stripe rejects for this setup.
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
@@ -71,18 +75,27 @@ Deno.serve(async (req) => {
 
     if (action === "dashboard") {
       if (!existing) return json({ error: "No payment account yet." }, 400);
-      const link = await stripe.accounts.createLoginLink(existing.stripe_account_id);
-      return json({ url: link.url });
+      const acct = await stripe.accounts.retrieve(existing.stripe_account_id);
+      // Express-style accounts use a one-time login link; full-Dashboard
+      // accounts sign in to Stripe directly.
+      if (acct.controller?.stripe_dashboard?.type === "express") {
+        const link = await stripe.accounts.createLoginLink(existing.stripe_account_id);
+        return json({ url: link.url });
+      }
+      return json({ url: "https://dashboard.stripe.com/" });
     }
 
     // onboard
     let accountId = existing?.stripe_account_id;
     if (!accountId) {
       const acct = await stripe.accounts.create({
-        type: "express",
+        controller: {
+          losses: { payments: "stripe" },
+          fees: { payer: "account" },
+          requirement_collection: "stripe",
+          stripe_dashboard: { type: "full" },
+        },
         email: user.email ?? undefined,
-        business_type: "individual",
-        capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
         business_profile: { mcc: "8099", product_description: "Therapy sessions" },
         metadata: { theralink_user_id: user.id },
       });
