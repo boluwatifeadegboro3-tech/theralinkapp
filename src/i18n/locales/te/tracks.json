@@ -141,10 +141,10 @@
   },
   "lessonCard": {
     "audioIssueTitle": "ఆడియో ప్లేబ్యాక్ సమస్య",
-    "srLessonNumber": "పాఠం {{number}}:",
+    "srLessonNumber": "పాఠం {{number}}: ",
     "ttsLessonIntro": "పాఠం {{number}}. {{title}}. {{content}}.",
-    "ttsExercisePrefix": " వ్యాయామం: {{name}}.",
-    "ttsPurposePrefix": "ఉద్దేశ్యం: {{purpose}}.",
+    "ttsExercisePrefix": " వ్యాయామం: {{name}}. ",
+    "ttsPurposePrefix": "ఉద్దేశ్యం: {{purpose}}. ",
     "ariaLoadingAudio": "ఆడియో లోడ్ అవుతోంది",
     "ariaPauseAudio": "ఆడియోను పాజ్ చేయండి",
     "ariaPlayAudio": "ఈ పాఠం కోసం ఆడియోను ప్లే చేయండి",
