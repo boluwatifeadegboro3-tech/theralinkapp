@@ -379,11 +379,13 @@ export default function Dashboard() {
                       <SavedWorkCard />
                     </div>
                   </PageErrorBoundary>
-                  <FadeInSection index={3} className="md:col-span-2">
+                  <div className="md:col-span-2">
+                  <FadeInSection index={3}>
                     <PageErrorBoundary>
                       <RightNowDeck />
                     </PageErrorBoundary>
                   </FadeInSection>
+                  </div>
                 </div>
               </div>
             </div>
