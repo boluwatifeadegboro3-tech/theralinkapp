@@ -968,7 +968,9 @@
     "riskSignals": "Risikosignaler",
     "mentions": "{{count}} omtaler",
     "protectiveFactors": "Beskyttende faktorer",
-    "basedOn": "Baseret på {{count}} delte tjek-ind inden for de sidste {{range}} dage."
+    "basedOn": "Baseret på {{count}} delte tjek-ind inden for de sidste {{range}} dage.",
+    "basedOn_one": "Baseret på {{count}} delt tjek-ind inden for de sidste {{range}} dage.",
+    "basedOn_other": "Baseret på {{count}} delte tjek-ind inden for de sidste {{range}} dage."
   },
   "clientPatternDetection": {
     "title": "Registrerede mønstre",
@@ -1183,6 +1185,8 @@
     "sessionLabel": "Session",
     "requestSuffix": "anmodning",
     "timesProposed": "Foreslåede tidspunkter: {{count}}",
+    "timesProposed_one": "Foreslåede tidspunkter: {{count}}",
+    "timesProposed_other": "Foreslåede tidspunkter: {{count}}",
     "viewRequest": "Se anmodning",
     "accept": "Accepter",
     "decline": "Afvis",

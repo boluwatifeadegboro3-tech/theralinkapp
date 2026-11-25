@@ -954,7 +954,9 @@
     "riskSignals": "אותות סיכון",
     "mentions": "{{count}} אזכורים",
     "protectiveFactors": "גורמי הגנה",
-    "basedOn": "מבוסס על {{count}} צ'ק-אינים משותפים ב-{{range}} הימים האחרונים."
+    "basedOn": "מבוסס על {{count}} צ'ק-אינים משותפים ב-{{range}} הימים האחרונים.",
+    "basedOn_one": "מבוסס על {{count}} צ'ק-אין משותף ב-{{range}} הימים האחרונים.",
+    "basedOn_other": "מבוסס על {{count}} צ'ק-אינים משותפים ב-{{range}} הימים האחרונים."
   },
   "clientPatternDetection": {
     "title": "דפוסים שזוהו",
@@ -1183,6 +1185,8 @@
     "sessionLabel": "פגישה",
     "requestSuffix": "בקשה",
     "timesProposed": "הוצעו {{count}} מועדים",
+    "timesProposed_one": "הוצע {{count}} מועד",
+    "timesProposed_other": "הוצעו {{count}} מועדים",
     "viewRequest": "צפייה בבקשה",
     "accept": "אישור",
     "decline": "דחייה",

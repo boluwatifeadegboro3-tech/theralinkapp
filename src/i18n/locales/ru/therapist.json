@@ -950,7 +950,9 @@
     "riskSignals": "Сигналы риска",
     "mentions": "упоминаний: {{count}}",
     "protectiveFactors": "Защитные факторы",
-    "basedOn": "На основе {{count}} совместных отметок{{plural}} за последние {{range}} дней."
+    "basedOn": "На основе {{count}} совместных отметок за последние {{range}} дней.",
+    "basedOn_one": "На основе {{count}} совместной отметки за последние {{range}} дней.",
+    "basedOn_other": "На основе {{count}} совместных отметок за последние {{range}} дней."
   },
   "clientPatternDetection": {
     "title": "Обнаруженные закономерности",
@@ -1182,7 +1184,9 @@
     "message": "Написать",
     "copyLink": "Скопировать ссылку",
     "cancelProposal": "Отменить предложение",
-    "timesProposed": "Предложено время{{plural}}: {{count}}"
+    "timesProposed": "Предложено время: {{count}}",
+    "timesProposed_one": "Предложено время: {{count}}",
+    "timesProposed_other": "Предложено время: {{count}}"
   },
   "sessionSnapshotStrip": {
     "avgMood": "Среднее настроение",

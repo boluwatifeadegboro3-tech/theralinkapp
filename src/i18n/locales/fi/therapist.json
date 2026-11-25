@@ -968,7 +968,9 @@
     "riskSignals": "Riskisignaalit",
     "mentions": "{{count}} mainintaa",
     "protectiveFactors": "Suojaavat tekijät",
-    "basedOn": "Perustuu {{count}} jaettuun tilannekatsaukseen viimeisten {{range}} päivän ajalta."
+    "basedOn": "Perustuu {{count}} jaettuun tilannekatsaukseen viimeisten {{range}} päivän ajalta.",
+    "basedOn_one": "Perustuu {{count}} jaettuun tilannekatsaukseen viimeisten {{range}} päivän ajalta.",
+    "basedOn_other": "Perustuu {{count}} jaettuun tilannekatsaukseen viimeisten {{range}} päivän ajalta."
   },
   "clientPatternDetection": {
     "title": "Havaitut kaavat",
@@ -1183,6 +1185,8 @@
     "sessionLabel": "Istunto",
     "requestSuffix": "-pyyntö",
     "timesProposed": "Ehdotettuja aikoja: {{count}}",
+    "timesProposed_one": "Ehdotettuja aikoja: {{count}}",
+    "timesProposed_other": "Ehdotettuja aikoja: {{count}}",
     "viewRequest": "Näytä pyyntö",
     "accept": "Hyväksy",
     "decline": "Hylkää",

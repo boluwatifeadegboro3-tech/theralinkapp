@@ -978,7 +978,9 @@
     "riskSignals": "Isyarat risiko",
     "mentions": "{{count}} sebutan",
     "protectiveFactors": "Faktor pelindung",
-    "basedOn": "Berdasarkan {{count}} semakan yang dikongsi{{plural}} dalam {{range}} hari yang lalu."
+    "basedOn": "Berdasarkan {{count}} semakan yang dikongsi dalam {{range}} hari yang lalu.",
+    "basedOn_one": "Berdasarkan {{count}} semakan yang dikongsi dalam {{range}} hari yang lalu.",
+    "basedOn_other": "Berdasarkan {{count}} semakan yang dikongsi dalam {{range}} hari yang lalu."
   },
   "clientPatternDetection": {
     "title": "Corak Dikesan",
@@ -1206,7 +1208,9 @@
     "connectionLabel": "Sambungan",
     "sessionLabel": "Sesi",
     "requestSuffix": "permintaan",
-    "timesProposed": "{{count}} masa{{plural}} dicadangkan",
+    "timesProposed": "{{count}} masa dicadangkan",
+    "timesProposed_one": "{{count}} masa dicadangkan",
+    "timesProposed_other": "{{count}} masa dicadangkan",
     "viewRequest": "Lihat permintaan",
     "accept": "Terima",
     "decline": "Tolak",

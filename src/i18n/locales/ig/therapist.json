@@ -968,7 +968,9 @@
     "riskSignals": "Ngosi ihe egwu",
     "mentions": "{{count}} ekwuru",
     "protectiveFactors": "Ihe na-echebe",
-    "basedOn": "Dabere na ntinye aka {{count}} ekekọrịtara{{plural}} n'ime ụbọchị {{range}} gara aga."
+    "basedOn": "Dabere na ntinye aka {{count}} ekekọrịtara n'ime ụbọchị {{range}} gara aga.",
+    "basedOn_one": "Dabere na ntinye aka {{count}} ekekọrịtara n'ime ụbọchị {{range}} gara aga.",
+    "basedOn_other": "Dabere na ntinye aka {{count}} ekekọrịtara n'ime ụbọchị {{range}} gara aga."
   },
   "clientPatternDetection": {
     "title": "Usoro Achọpụtara",
@@ -1182,7 +1184,9 @@
     "connectionLabel": "Njikọ",
     "sessionLabel": "Nnọkọ",
     "requestSuffix": "arịrịọ",
-    "timesProposed": "{{count}} oge{{plural}} atụrụ aro",
+    "timesProposed": "{{count}} oge atụrụ aro",
+    "timesProposed_one": "{{count}} oge atụrụ aro",
+    "timesProposed_other": "{{count}} oge atụrụ aro",
     "viewRequest": "Hụ arịrịọ",
     "accept": "Nabata",
     "decline": "Jụ",

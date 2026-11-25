@@ -254,7 +254,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
             </div>
 
             <p className="text-[10px] text-muted-foreground">
-              {t('clientOverviewInsights.basedOn', { count: data.count, plural: data.count === 1 ? '' : 's', range })}
+              {t('clientOverviewInsights.basedOn', { count: data.count, range })}
             </p>
           </>
         )}
