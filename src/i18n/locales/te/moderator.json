@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "మోడరేషన్ డాష్‌బోర్డ్",
+    "backToDashboard": "డాష్‌బోర్డ్"
+  },
+  "moderatorPage": {
+    "heading": "మోడరేటర్ కన్సోల్",
+    "description": "సర్కిల్‌లను నిర్వహించండి, హెచ్చరికలను సమీక్షించండి మరియు కమ్యూనిటీని సురక్షితంగా ఉంచండి.",
+    "flagsFull": "ప్రమాద హెచ్చరికలు",
+    "flagsShort": "హెచ్చరికలు",
+    "circles": "సర్కిల్‌లు",
+    "strikes": "స్ట్రైక్‌లు",
+    "logs": "లాగ్‌లు",
+    "couldNotLoad": "{{what}} లోడ్ చేయలేకపోయాము",
+    "tryAgain": "దయచేసి మళ్ళీ ప్రయత్నించండి.",
+    "flagResolved": "హెచ్చరిక పరిష్కరించబడింది",
+    "flagResolvedDescription": "ప్రమాద హెచ్చరిక పరిష్కరించబడినట్లు గుర్తించబడింది.",
+    "genericError": "లోపం",
+    "failedToResolveFlag": "హెచ్చరికను పరిష్కరించడం విఫలమైంది.",
+    "strikeAdded": "స్ట్రైక్ జోడించబడింది",
+    "strikeCount": "వినియోగదారునికి ఇప్పుడు {{count}} స్ట్రైక్(లు) ఉన్నాయి.",
+    "failedToAddStrike": "స్ట్రైక్ జోడించడం విఫలమైంది.",
+    "alreadyObserving": "ఇప్పటికే పరిశీలిస్తున్నారు",
+    "alreadyObservingDescription": "మీరు ఇప్పటికే ఈ సర్కిల్‌లో పరిశీలకులుగా ఉన్నారు.",
+    "joinedAsObserver": "పరిశీలకులుగా చేరారు",
+    "joinedAsObserverDescription": "ఇప్పుడు మీరు ఈ సర్కిల్ మీటింగ్ లింక్‌ను యాక్సెస్ చేయవచ్చు.",
+    "failedToJoinObserver": "పరిశీలకులుగా చేరడం విఫలమైంది.",
+    "leftCircle": "సర్కిల్ నుండి నిష్క్రమించారు",
+    "leftCircleDescription": "మీరు ఇకపై ఈ సర్కిల్‌ను పరిశీలించడం లేదు.",
+    "failedToLeaveCircle": "సర్కిల్ నుండి నిష్క్రమించడం విఫలమైంది.",
+    "noMeetingLink": "మీటింగ్ లింక్ లేదు",
+    "noMeetingLinkDescription": "ఈ సర్కిల్‌కు మీటింగ్ లింక్ అందుబాటులో లేదు.",
+    "riskFlagsLoadLabel": "ప్రమాద హెచ్చరికలు",
+    "moderationLogsLoadLabel": "మోడరేషన్ లాగ్‌లు",
+    "circlesLoadLabel": "సర్కిల్‌లు"
+  },
+  "tabs": {
+    "flags": "ప్రమాద హెచ్చరికలు",
+    "circles": "నా సర్కిల్‌లు",
+    "strikes": "స్ట్రైక్‌లు",
+    "logs": "లాగ్‌లు"
+  },
+  "stats": {
+    "openFlags": "తెరిచి ఉన్న హెచ్చరికలు",
+    "assignedCircles": "కేటాయించిన సర్కిల్‌లు",
+    "totalStrikes": "మొత్తం స్ట్రైక్‌లు",
+    "resolvedToday": "ఈరోజు పరిష్కరించినవి"
+  },
+  "flags": {
+    "title": "ప్రమాద హెచ్చరికల క్యూ",
+    "noFlags": "తెరిచి ఉన్న హెచ్చరికలు లేవు",
+    "priority": "ప్రాధాన్యత",
+    "high": "అధికం",
+    "medium": "మధ్యస్థం",
+    "low": "తక్కువ",
+    "review": "సమీక్షించండి",
+    "resolve": "పరిష్కరించండి",
+    "escalate": "అడ్మిన్‌కు పంపండి",
+    "user": "వినియోగదారు",
+    "reason": "కారణం",
+    "createdAt": "హెచ్చరించిన సమయం",
+    "cardLabel": "ప్రమాద హెచ్చరిక",
+    "active": "సక్రియం",
+    "userMeta": "వినియోగదారు: {{id}}... • {{date}}",
+    "resolveDialogTitle": "ప్రమాద హెచ్చరికను పరిష్కరించండి",
+    "resolveDialogDescription": "ఈ హెచ్చరిక ఎలా పరిష్కరించబడిందో గమనికలు జోడించండి.",
+    "notesPlaceholder": "పరిష్కార గమనికలు (ఐచ్ఛికం)...",
+    "cancel": "రద్దు చేయండి",
+    "resolving": "పరిష్కరిస్తోంది...",
+    "markResolved": "పరిష్కరించబడినట్లు గుర్తించండి"
+  },
+  "circles": {
+    "title": "కేటాయించిన సర్కిల్‌లు",
+    "noCircles": "కేటాయించిన సర్కిల్‌లు లేవు",
+    "nextSession": "తదుపరి సెషన్",
+    "members": "సభ్యులు",
+    "observe": "పరిశీలించండి",
+    "notes": "సెషన్ గమనికలు"
+  },
+  "strikes": {
+    "title": "వినియోగదారు స్ట్రైక్‌లు",
+    "issueStrike": "స్ట్రైక్ ఇవ్వండి",
+    "reason": "కారణం",
+    "violationType": "ఉల్లంఘన రకం",
+    "user": "వినియోగదారు",
+    "issuedBy": "ఇచ్చినవారు",
+    "issuedAt": "ఇచ్చిన సమయం",
+    "noStrikes": "ఏ స్ట్రైక్‌లూ ఇవ్వబడలేదు"
+  },
+  "logs": {
+    "title": "మోడరేషన్ లాగ్‌లు",
+    "noLogs": "లాగ్‌లు లేవు",
+    "action": "చర్య",
+    "moderator": "మోడరేటర్",
+    "timestamp": "సమయముద్ర",
+    "details": "వివరాలు"
+  },
+  "violations": {
+    "harassment": "వేధింపు",
+    "spam": "స్పామ్",
+    "inappropriateContent": "అనుచితమైన కంటెంట్",
+    "privacyViolation": "గోప్యతా ఉల్లంఘన",
+    "other": "ఇతర"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "మోడరేటర్",
+    "roleShort": "మోడ్",
+    "dashboard": "డాష్‌బోర్డ్"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "సక్రియ ప్రమాద హెచ్చరికలు",
+    "activeCircles": "సక్రియ సర్కిల్‌లు",
+    "recentLogs": "ఇటీవలి లాగ్‌లు",
+    "usersWithStrikes": "స్ట్రైక్‌లు ఉన్న వినియోగదారులు"
+  },
+  "moderationLogsTab": {
+    "noLogs": "ఇంకా మోడరేషన్ లాగ్‌లు లేవు."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "సర్కిల్‌లు అందుబాటులో లేవు."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "సక్రియ ప్రమాద హెచ్చరికలు లేవు. చాలా బాగుంది!"
+  },
+  "observableCircleCard": {
+    "observing": "పరిశీలిస్తున్నారు",
+    "members": "{{count}}/10",
+    "joinMeeting": "మీటింగ్‌లో చేరండి",
+    "leaving": "నిష్క్రమిస్తోంది...",
+    "leave": "నిష్క్రమించండి",
+    "joining": "చేరుతోంది...",
+    "observe": "పరిశీలించండి"
+  },
+  "strikeUserCard": {
+    "defaultUser": "వినియోగదారు",
+    "strikeCount_one": "{{count}} స్ట్రైక్",
+    "strikeCount_other": "{{count}} స్ట్రైక్‌లు",
+    "addStrike": "స్ట్రైక్ జోడించండి",
+    "confirmTitle": "స్ట్రైక్ జోడించండి",
+    "confirmDescription": "మీరు ఖచ్చితంగా {{name}}కు స్ట్రైక్ జోడించాలనుకుంటున్నారా? వారికి ప్రస్తుతం {{count}} స్ట్రైక్(లు) ఉన్నాయి.",
+    "defaultUserLower": "ఈ వినియోగదారు",
+    "cancel": "రద్దు చేయండి",
+    "adding": "జోడిస్తోంది..."
+  },
+  "strikesTab": {
+    "noStrikes": "స్ట్రైక్‌లు ఉన్న వినియోగదారులు లేరు."
+  }
+}
