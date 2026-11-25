@@ -2,18 +2,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Search, Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
+import { Search, Shield, Stethoscope } from 'lucide-react';
 import { NotificationBell } from '@/components/notifications';
 import { fade } from '@/lib/motion';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 
 interface DashboardHeaderProps {
   userRole: string | null;
@@ -24,7 +15,6 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({
   userRole,
-  onSignOut,
 }: DashboardHeaderProps) {
   const { t } = useTranslation('common');
   const reduceMotion = useReducedMotion();
@@ -34,7 +24,7 @@ export function DashboardHeader({
       initial={reduceMotion ? false : fade.initial}
       animate={fade.animate}
       transition={fade.transition}
-      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] lg:hidden"
+      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] md:hidden"
       role="banner"
     >
       <div className="w-full h-full max-w-screen-2xl mx-auto px-5 flex items-center justify-between">
@@ -51,12 +41,6 @@ export function DashboardHeader({
 
 
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
-          <Link
-            to="/get-help"
-            className="hidden sm:inline text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline transition-colors"
-          >
-            {t('dashboardHeader.notOkayRightNow')}
-          </Link>
           <NotificationBell />
 
           {userRole === 'therapist' && (
@@ -81,81 +65,6 @@ export function DashboardHeader({
             </Link>
           )}
 
-          {/* modal=false: Radix's default modal behavior scroll-locks the
-              body while open, which can leave the page's scroll position
-              visually stuck if the lock/unlock cycle races a route's own
-              scroll restoration (see useScrollRestoration). This menu has
-              no reason to trap scroll. */}
-          <DropdownMenu modal={false}>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={t('dashboardHeader.openMenuAriaLabel')}
-                className="h-9 w-9 rounded-full bg-muted border border-card-border text-primary hover:bg-muted hover:text-primary"
-              >
-                <Menu className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              {userRole !== 'therapist' && (
-                <DropdownMenuItem asChild>
-                  <Link to="/become-therapist" className="cursor-pointer">
-                    <UserPlus className="mr-2 h-4 w-4" />
-                    {t('nav.applyTherapist')}
-                  </Link>
-                </DropdownMenuItem>
-              )}
-
-              {/* Therapist/Admin consoles already have their own pill button
-                  in the header above, so this section only adds entries
-                  that pill doesn't already cover — never a second link to
-                  the same console. */}
-              {(userRole === 'admin' || userRole === 'moderator') && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
-                    {t('nav.console')}
-                  </DropdownMenuLabel>
-                  {userRole === 'admin' && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/therapist" className="cursor-pointer">
-                        <Stethoscope className="mr-2 h-4 w-4" />
-                        {t('nav.therapistPortal')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                  {(userRole === 'moderator' || userRole === 'admin') && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/moderator" className="cursor-pointer">
-                        <Shield className="mr-2 h-4 w-4" />
-                        {t('nav.moderation')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                </>
-              )}
-
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link to="/profile" className="cursor-pointer">
-                  <UserIcon className="mr-2 h-4 w-4" />
-                  {t('nav.profile')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link to="/settings" className="cursor-pointer">
-                  <Settings className="mr-2 h-4 w-4" />
-                  {t('dashboardHeader.settings')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={onSignOut} className="cursor-pointer">
-                <LogOut className="mr-2 h-4 w-4" />
-                {t('dashboardHeader.signOut')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </div>
     </motion.header>
@@ -186,7 +95,7 @@ export function DesktopTopBar({ nickname, userRole }: { nickname?: string | null
   const initial = (nickname?.trim()?.[0] || 'T').toUpperCase();
 
   return (
-    <div className="hidden lg:flex items-center gap-4 pt-6 pb-2">
+    <div className="hidden md:flex items-center gap-4 pt-6 pb-2">
       <form onSubmit={onSearch} role="search" className="flex flex-1 max-w-xl">
           <label className="relative w-full">
             <span className="sr-only">{t('dashboardHeader.searchLabel', 'Search tools and resources')}</span>

@@ -12,6 +12,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   pt: "Portuguese",
   de: "German",
   ar: "Arabic",
+  he: "Hebrew",
   zh: "Chinese",
   "zh-TW": "Chinese (Traditional)",
   hi: "Hindi",
@@ -36,6 +37,9 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   no: "Norwegian",
   da: "Danish",
   fi: "Finnish",
+  el: "Greek",
+  fa: "Persian",
+  ms: "Malay",
 };
 
 /**

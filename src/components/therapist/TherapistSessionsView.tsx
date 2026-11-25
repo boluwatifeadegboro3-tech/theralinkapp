@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { channelId } from '@/lib/realtime';
-import { CalendarDays, Inbox, Clock3, CheckCircle2, Pencil, UserX } from 'lucide-react';
+import { Inbox, Clock3, CheckCircle2, Pencil, UserX } from 'lucide-react';
 import { addMinutes, isSameDay, parseISO } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
@@ -174,10 +174,8 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full space-y-4">
       <header>
-        <h1 className="text-xl font-semibold text-foreground flex items-center gap-2">
-          <CalendarDays className="h-5 w-5 text-primary" /> {t('therapistSessionsView.title')}
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <h2 className="sr-only">{t('therapistSessionsView.title')}</h2>
+        <p className="text-sm text-muted-foreground">
           {t('therapistSessionsView.subtitle')}
         </p>
         {onNavigate && (

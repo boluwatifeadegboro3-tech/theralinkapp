@@ -10,6 +10,8 @@ import { fireMilestone } from '@/lib/milestones';
 import { toast } from '@/hooks/use-toast';
 import { ReflectPromptSuggestions } from '@/components/reflect/ReflectPromptSuggestions';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 
 const CREAM = 'hsl(var(--cream))';
 const FOREST = 'hsl(var(--forest))';
@@ -31,6 +33,9 @@ export default function Reflect() {
   const [loadingQ2, setLoadingQ2] = useState(false);
   const [saving, setSaving] = useState(false);
   const fetchedRef = useRef(false);
+  const guard = useUnsavedChangesGuard(!saving && (a1.trim().length > 0 || a2.trim().length > 0));
+  // Back from the second question returns to the first, keeping both answers.
+  const back = () => (step === 2 ? setStep(1) : goBack());
 
   useEffect(() => {
     if (fetchedRef.current || !user) return;
@@ -52,6 +57,8 @@ export default function Reflect() {
 
   const handleDoneQ1 = async () => {
     if (!a1.trim()) return;
+    // Returning from the second question keeps its prompt and answer.
+    if (q2) { setStep(2); return; }
     setLoadingQ2(true);
     try {
       const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
@@ -109,11 +116,12 @@ export default function Reflect() {
         padding: '24px 20px 32px',
       }}
     >
+      <UnsavedChangesDialog guard={guard} whatIsLost={t('reflectPage.unsavedWhat', 'this reflection')} />
+      <h1 className="sr-only">{t('reflectPage.pageTitle', 'Reflect')}</h1>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
         <button
           type="button"
-          onClick={() => goBack()}
-          aria-label={t('reflectPage.backAriaLabel')}
+          onClick={back}
           style={{
             background: 'none',
             border: 'none',
@@ -126,7 +134,7 @@ export default function Reflect() {
             fontFamily: 'var(--font-sans)',
           }}
         >
-          <ArrowLeft className="h-4 w-4" /> {t('reflectPage.backAriaLabel')}
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t('reflectPage.backAriaLabel')}
         </button>
         <div style={{ display: 'flex', gap: 6 }}>
           <span
@@ -179,6 +187,7 @@ export default function Reflect() {
                   <textarea
                     value={a1}
                     onChange={(e) => setA1(e.target.value)}
+                    aria-label={q1}
                     autoFocus
                     rows={8}
                     placeholder={t('reflectPage.placeholder1')}
@@ -240,6 +249,7 @@ export default function Reflect() {
               <textarea
                 value={a2}
                 onChange={(e) => setA2(e.target.value)}
+                aria-label={q2}
                 autoFocus
                 rows={8}
                 placeholder={t('reflectPage.placeholder2')}

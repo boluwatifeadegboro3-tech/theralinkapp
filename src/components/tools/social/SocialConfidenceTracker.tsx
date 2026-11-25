@@ -194,7 +194,7 @@ export function SocialConfidenceTracker() {
               <Button size="sm" onClick={addChallenge} disabled={saving || !newDesc.trim()} className="flex-1">
                 {saving ? t('socialConfidence.saving') : t('socialConfidence.addChallenge')}
               </Button>
-              <Button size="sm" variant="outline" onClick={() => setAddingNew(false)}>{t('socialConfidence.cancel')}</Button>
+              <Button size="sm" variant="outline" onClick={() => setAddingNew(false)}>{t('common.back', 'Back')}</Button>
             </div>
             {/* Example prompts */}
             <div className="pt-1">

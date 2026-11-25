@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Libre",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Taunan"
+  },
+  "features": {
+    "basicCheckins": "3 Thera check-in bawat araw",
+    "basicGrounding": "Mga pangunahing tool sa grounding at paghinga",
+    "breathPacing": "Mga ehersisyo sa bilis ng paghinga",
+    "readOnlyContent": "Library ng mga resource sa mental health",
+    "limitedSpiral": "1 Spiral Interruption bawat araw",
+    "limitedCalmNow": "2 Calm-Now na session bawat araw",
+    "unlimitedAI": "Walang limitasyong Thera. Naaalala ka ng iyong AI companion",
+    "fullSpiral": "Agarang Spiral Interruption. Anumang oras, walang limitasyon",
+    "unlimitedCalmNow": "Calm-Now kapag kailangan. Walang pang-araw-araw na limitasyon",
+    "personalizedRegulation": "Personalized na pag-regulate. Iniangkop sa kung ano ang epektibo para sa iyo",
+    "contextAware": "Mga sagot na may kamalayan sa konteksto at natututo mula sa iyo",
+    "nightMode": "Suporta sa gabi. Laging nariyan kapag pinakamahirap",
+    "humanCoaching": "Access sa 1-on-1 na human coaching",
+    "prioritySupport": "Priority support at maagang access sa mga bagong feature",
+    "fourMonthsFree": "4 na buwang libre. Pinakasulit"
+  },
+  "upgrade": {
+    "title": "Mag-upgrade sa Premium",
+    "subtitle": "I-unlock ang iyong buong toolkit para sa mental wellness",
+    "monthly": "Buwanan",
+    "yearly": "Taunan",
+    "save": "Makatipid ng {{percent}}%",
+    "perMonth": "/buwan",
+    "perYear": "/taon",
+    "subscribe": "Mag-subscribe",
+    "currentPlan": "Kasalukuyang Plan",
+    "earlyBird": "Presyo para sa maagang sumali"
+  },
+  "gate": {
+    "title": "Premium na Feature",
+    "description": "Kailangan ng Premium subscription para sa feature na ito",
+    "unlock": "I-unlock gamit ang Premium",
+    "learnMore": "Matuto Pa"
+  },
+  "limit": {
+    "title": "Naabot na ang Limitasyon sa Paggamit",
+    "aiMessages": "Nagamit mo na ang iyong mga Thera check-in para sa araw na ito",
+    "spiral": "Naabot mo na ang iyong pang-araw-araw na limitasyon sa Spiral Interruption",
+    "calmNow": "Naabot mo na ang iyong pang-araw-araw na limitasyon sa Calm-Now",
+    "upgradePrompt": "Mag-upgrade para sa walang limitasyong access"
+  },
+  "manage": {
+    "title": "Pamahalaan ang Subscription",
+    "currentPlan": "Kasalukuyang Plan",
+    "nextBilling": "Susunod na Petsa ng Billing",
+    "cancel": "Kanselahin ang Subscription",
+    "resume": "Ituloy ang Subscription",
+    "updatePayment": "I-update ang Paraan ng Pagbabayad"
+  },
+  "referral": {
+    "title": "Mag-refer ng Kaibigan",
+    "description": "Makakuha ng {{days}} araw na libre para sa bawat kaibigang mag-sign up",
+    "yourCode": "Ang Iyong Referral Code",
+    "copy": "Kopyahin ang Code",
+    "copied": "Nakopya!",
+    "share": "Ibahagi",
+    "referrals": "Ang Iyong mga Referral",
+    "pending": "Nakabinbin",
+    "converted": "Na-convert"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiral Interruption",
+        "benefit": "Walang limitasyong suporta sa krisis kapag pinakakailangan mo ito"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Walang limitasyong personalized na technique para kumalma"
+      },
+      "aiChat": {
+        "title": "Mga AI Check-in",
+        "benefit": "Walang limitasyong pakikipag-usap sa iyong AI companion"
+      }
+    },
+    "dailyLimitReached": "Naabot na ang Pang-araw-araw na Limitasyon",
+    "usedAllowance": "Nagamit mo na ang iyong pang-araw-araw na allowance sa {{feature}}.",
+    "resetsIn_one": "Magre-reset sa loob ng {{count}} oras",
+    "resetsIn_other": "Magre-reset sa loob ng {{count}} oras",
+    "upgradeToPremium": "Mag-upgrade sa Premium",
+    "monthly": "Buwanan",
+    "annual": "Taunan",
+    "perYear": "/taon",
+    "maybeLater": "Saka na lang"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Error",
+    "checkoutErrorDesc": "Hindi masimulan ang checkout. Pakisubukang muli.",
+    "manageErrorDesc": "Hindi mabuksan ang pamamahala ng subscription.",
+    "premiumActive": "Aktibo ang Premium",
+    "renewsOn": "Magre-renew sa {{date}}",
+    "manageSubscription": "Pamahalaan ang Subscription",
+    "upgradeToPremium": "Mag-upgrade sa Premium",
+    "unlimitedAiChat": "Walang limitasyong AI chat at iba pa",
+    "upgrade": "Mag-upgrade",
+    "premium": "Premium",
+    "monthly": "Buwanan",
+    "annual": "Taunan",
+    "perMonth": "/buwan",
+    "perYear": "/taon",
+    "subscribeMonthly": "Mag-subscribe Buwan-buwan",
+    "subscribeAnnually": "Mag-subscribe Taon-taon"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Walang limitasyong AI coaching na may memorya",
+      "unlimitedSpiralCalmNow": "Walang limitasyong Spiral Interruption at Calm-Now",
+      "contextAware": "Mga personalized na sagot na may kamalayan sa konteksto",
+      "nightMode": "Night-time mode",
+      "priorityAccess": "Priority na access sa mga bagong feature"
+    },
+    "welcomeTitle": "Maligayang pagdating sa Premium! 🎉",
+    "thankYou": "Salamat sa pag-subscribe! May access ka na ngayon sa lahat ng premium na feature.",
+    "unlockedFeatures": "Ang iyong mga na-unlock na feature:",
+    "receiptNotice": "Nagpadala ang Stripe ng resibo sa iyong email.",
+    "tryAiCoaching": "Subukan ang AI Coaching Ngayon",
+    "continueToDashboard": "Magpatuloy sa Dashboard"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Naabot na ang pang-araw-araw na limitasyon",
+    "usedAllMessages": "Nagamit mo na ang lahat ng {{limit}} libreng AI message para sa araw na ito. Mag-upgrade sa Premium para sa walang limitasyong pag-uusap.",
+    "upgradeToPremium": "Mag-upgrade sa Premium",
+    "messagesLeft_one": "{{count}} mensahe na lang ang natitira ngayong araw",
+    "messagesLeft_other": "{{count}} mensahe na lang ang natitira ngayong araw",
+    "upgrade": "Mag-upgrade"
+  },
+  "page": {
+    "meta": {
+      "title": "Subscription | Theralink",
+      "description": "Pamahalaan ang iyong Theralink subscription."
+    },
+    "backToDashboard": "Bumalik sa dashboard",
+    "heading": "Subscription"
+  }
+}

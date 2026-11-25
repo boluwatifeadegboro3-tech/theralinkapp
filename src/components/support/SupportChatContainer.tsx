@@ -349,17 +349,17 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
                   </>
                 )}
 
-                <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-safety/25 bg-safety/5 p-4 sm:flex-row sm:items-center">
-                  <AlertTriangle className="h-5 w-5 shrink-0 text-safety" aria-hidden="true" />
-                  <div className="flex-1">
-                    <h2 className="font-display text-base text-foreground">
+                <div className="mt-6 flex items-center gap-2.5 rounded-xl border border-safety/25 bg-safety/5 px-3 py-2">
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-safety" aria-hidden="true" />
+                  <div className="flex-1 min-w-0">
+                    <h2 className="text-sm font-medium text-foreground">
                       {t('support:chatConcept.urgentTitle', 'Need urgent support?')}
                     </h2>
-                    <p className="mt-0.5 text-sm text-muted-foreground">
+                    <p className="sr-only">
                       {t('support:chatConcept.urgentDescription', "If you're in crisis or feeling unsafe, please reach out for immediate help.")}
                     </p>
                   </div>
-                  <Button asChild variant="outline" className="min-h-11 rounded-full border-safety/40 text-foreground">
+                  <Button asChild variant="outline" size="sm" className="min-h-11 shrink-0 rounded-full border-safety/40 text-foreground">
                     <Link to="/get-help">
                       {t('support:chatConcept.getHelp', 'Get Help Now')}
                       <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />

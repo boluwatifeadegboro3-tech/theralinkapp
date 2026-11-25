@@ -15,8 +15,9 @@ interface DesktopShellProps {
  * Authenticated client layout shell.
  *
  * Layout:
- *   - <lg : children only; the existing MobileBottomNav handles nav.
- *   - lg+ : [Sidebar 220px] [Main 1fr] [RightRail 320px optional]
+ *   - <md : children only; MobileBottomNav handles nav.
+ *   - md  : [Rail 80px] [Main]
+ *   - lg+ : [Sidebar 232px] [Main 1fr] [RightRail 320px optional]
  *
  * Design tokens (colors, spacing, fonts, radii) are inherited; this shell only changes
  * the page composition for large viewports per the full-width desktop layout spec.
@@ -24,8 +25,9 @@ interface DesktopShellProps {
 export function DesktopShell({ children, rightRail, className }: DesktopShellProps) {
   const { t } = useTranslation('layout');
   return (
-    <div className="lg:flex lg:items-start lg:gap-8 lg:pr-6 xl:gap-10 xl:pr-8">
+    <>
       <ClientSidebar />
+      <div className="md:flex md:items-start lg:gap-8 lg:px-6 xl:gap-10 xl:px-8">
       <div
         className={cn(
           'flex-1 min-w-0 w-full',
@@ -42,6 +44,7 @@ export function DesktopShell({ children, rightRail, className }: DesktopShellPro
           {rightRail}
         </aside>
       )}
-    </div>
+      </div>
+    </>
   );
 }

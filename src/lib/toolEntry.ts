@@ -1,5 +1,6 @@
 import type { Json } from "@/integrations/supabase/types";
 import { supabase } from "@/integrations/supabase/client";
+import { markToolWorkSaved } from "@/lib/toolWorkSaved";
 
 /**
  * Single write path for user_tool_entries, used by every Toolkit exercise
@@ -56,11 +57,19 @@ export interface SaveToolEntryParams {
  * call did, so call sites can migrate with a minimal diff. */
 export async function saveToolEntry({ userId, toolType, entryData, completedAt }: SaveToolEntryParams) {
   const isSharedWithTherapist = await getToolkitSharingPref(userId);
-  return supabase.from("user_tool_entries").insert({
+  const result = await supabase.from("user_tool_entries").insert({
     user_id: userId,
     tool_type: toolType,
     entry_data: entryData as Json,
     is_shared_with_therapist: isSharedWithTherapist,
     ...(completedAt ? { completed_at: completedAt } : {}),
   });
+  if (!result.error && typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(TOOL_ENTRY_SAVED, { detail: { toolType } }));
+    markToolWorkSaved();
+  }
+  return result;
 }
+
+/** Fired after any Toolkit/Moment save succeeds; Today's Focus uses it to finish the open step. */
+export const TOOL_ENTRY_SAVED = "theralink:tool-entry-saved";

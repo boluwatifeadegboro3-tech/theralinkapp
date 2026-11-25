@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "לוח בקרה למודרציה",
+    "backToDashboard": "לוח הבקרה"
+  },
+  "moderatorPage": {
+    "heading": "מסוף מנחים",
+    "description": "נהלו מעגלים, בדקו סימונים ושמרו על בטיחות הקהילה.",
+    "flagsFull": "סימוני סיכון",
+    "flagsShort": "סימונים",
+    "circles": "מעגלים",
+    "strikes": "אזהרות",
+    "logs": "יומנים",
+    "couldNotLoad": "לא ניתן היה לטעון {{what}}",
+    "tryAgain": "נסו שוב.",
+    "flagResolved": "הסימון טופל",
+    "flagResolvedDescription": "סימון הסיכון סומן כמטופל.",
+    "genericError": "שגיאה",
+    "failedToResolveFlag": "טיפול בסימון נכשל.",
+    "strikeAdded": "נוספה אזהרה",
+    "strikeCount": "למשתמש יש כעת {{count}} אזהרות.",
+    "failedToAddStrike": "הוספת האזהרה נכשלה.",
+    "alreadyObserving": "כבר צופים",
+    "alreadyObservingDescription": "אתם כבר צופים במעגל הזה.",
+    "joinedAsObserver": "הצטרפתם כצופים",
+    "joinedAsObserverDescription": "כעת יש לכם גישה לקישור המפגש של המעגל הזה.",
+    "failedToJoinObserver": "ההצטרפות כצופים נכשלה.",
+    "leftCircle": "עזבתם את המעגל",
+    "leftCircleDescription": "אתם כבר לא צופים במעגל הזה.",
+    "failedToLeaveCircle": "עזיבת המעגל נכשלה.",
+    "noMeetingLink": "אין קישור למפגש",
+    "noMeetingLinkDescription": "קישור המפגש אינו זמין עבור המעגל הזה.",
+    "riskFlagsLoadLabel": "סימוני סיכון",
+    "moderationLogsLoadLabel": "יומני מודרציה",
+    "circlesLoadLabel": "מעגלים"
+  },
+  "tabs": {
+    "flags": "סימוני סיכון",
+    "circles": "המעגלים שלי",
+    "strikes": "אזהרות",
+    "logs": "יומנים"
+  },
+  "stats": {
+    "openFlags": "סימונים פתוחים",
+    "assignedCircles": "מעגלים מוקצים",
+    "totalStrikes": "סך האזהרות",
+    "resolvedToday": "טופלו היום"
+  },
+  "flags": {
+    "title": "תור סימוני סיכון",
+    "noFlags": "אין סימונים פתוחים",
+    "priority": "עדיפות",
+    "high": "גבוהה",
+    "medium": "בינונית",
+    "low": "נמוכה",
+    "review": "בדיקה",
+    "resolve": "טיפול",
+    "escalate": "העברה למנהל/ת",
+    "user": "משתמש/ת",
+    "reason": "סיבה",
+    "createdAt": "סומן בתאריך",
+    "cardLabel": "סימון סיכון",
+    "active": "פעיל",
+    "userMeta": "משתמש/ת: {{id}}... • {{date}}",
+    "resolveDialogTitle": "טיפול בסימון סיכון",
+    "resolveDialogDescription": "הוסיפו הערות על האופן שבו טופל הסימון.",
+    "notesPlaceholder": "הערות טיפול (אופציונלי)...",
+    "cancel": "ביטול",
+    "resolving": "מטפל...",
+    "markResolved": "סימון כמטופל"
+  },
+  "circles": {
+    "title": "מעגלים מוקצים",
+    "noCircles": "אין מעגלים מוקצים",
+    "nextSession": "המפגש הבא",
+    "members": "חברים",
+    "observe": "צפייה",
+    "notes": "הערות מפגש"
+  },
+  "strikes": {
+    "title": "אזהרות משתמשים",
+    "issueStrike": "מתן אזהרה",
+    "reason": "סיבה",
+    "violationType": "סוג ההפרה",
+    "user": "משתמש/ת",
+    "issuedBy": "ניתנה על ידי",
+    "issuedAt": "ניתנה בתאריך",
+    "noStrikes": "לא ניתנו אזהרות"
+  },
+  "logs": {
+    "title": "יומני מודרציה",
+    "noLogs": "אין יומנים",
+    "action": "פעולה",
+    "moderator": "מנחה",
+    "timestamp": "חותמת זמן",
+    "details": "פרטים"
+  },
+  "violations": {
+    "harassment": "הטרדה",
+    "spam": "ספאם",
+    "inappropriateContent": "תוכן לא הולם",
+    "privacyViolation": "הפרת פרטיות",
+    "other": "אחר"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "מנחה",
+    "roleShort": "מנחה",
+    "dashboard": "לוח הבקרה"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "סימוני סיכון פעילים",
+    "activeCircles": "מעגלים פעילים",
+    "recentLogs": "יומנים אחרונים",
+    "usersWithStrikes": "משתמשים עם אזהרות"
+  },
+  "moderationLogsTab": {
+    "noLogs": "עדיין אין יומני מודרציה."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "אין מעגלים זמינים."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "אין סימוני סיכון פעילים. עבודה מצוינת!"
+  },
+  "observableCircleCard": {
+    "observing": "צופים",
+    "members": "{{count}}/10",
+    "joinMeeting": "הצטרפות למפגש",
+    "leaving": "עוזבים...",
+    "leave": "עזיבה",
+    "joining": "מצטרפים...",
+    "observe": "צפייה"
+  },
+  "strikeUserCard": {
+    "defaultUser": "משתמש/ת",
+    "strikeCount_one": "{{count}} אזהרה",
+    "strikeCount_other": "{{count}} אזהרות",
+    "addStrike": "הוספת אזהרה",
+    "confirmTitle": "הוספת אזהרה",
+    "confirmDescription": "האם אתם בטוחים שברצונכם להוסיף אזהרה ל{{name}}? כרגע יש להם {{count}} אזהרות.",
+    "defaultUserLower": "משתמש/ת זה/ו",
+    "cancel": "ביטול",
+    "adding": "מוסיף..."
+  },
+  "strikesTab": {
+    "noStrikes": "אין משתמשים עם אזהרות."
+  }
+}

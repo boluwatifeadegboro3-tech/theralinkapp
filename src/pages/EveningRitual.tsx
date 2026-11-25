@@ -9,6 +9,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 
 const getSteps = (t: TFunction) => [
   {
@@ -46,6 +48,7 @@ export default function EveningRitual() {
   const [done, setDone] = useState(false);
   const [savedToHistory, setSavedToHistory] = useState(false);
   const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const guard = useUnsavedChangesGuard(!done && !saving && answers.some((a) => a.trim().length > 0));
   useEffect(() => () => { if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current); }, []);
 
   const update = (v: string) => {
@@ -156,9 +159,11 @@ export default function EveningRitual() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <UnsavedChangesDialog guard={guard} whatIsLost={t('eveningRitualPage.unsavedWhat', "your answers to tonight's questions")} />
       <header className="px-4 h-14 flex items-center">
-        <Button variant="ghost" size="icon" onClick={back} aria-label={t('eveningRitualPage.back')}>
-          <ArrowLeft className="h-4 w-4" />
+        <Button variant="ghost" size="sm" onClick={back} className="gap-1.5 text-muted-foreground">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {t('eveningRitualPage.back')}
         </Button>
       </header>
       <main className="flex-1 flex items-center justify-center px-5">
@@ -176,6 +181,7 @@ export default function EveningRitual() {
             autoCorrect="off"
             data-form-type="other"
             autoFocus
+            aria-label={s.title}
             value={answers[step] ?? ''}
             onChange={(e) => update(e.target.value)}
             placeholder={s.placeholder}
@@ -185,6 +191,7 @@ export default function EveningRitual() {
 
           <div className="flex items-center justify-between pt-2">
             <button
+              type="button"
               onClick={next}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               disabled={saving}

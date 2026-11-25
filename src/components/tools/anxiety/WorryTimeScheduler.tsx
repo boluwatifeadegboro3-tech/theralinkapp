@@ -242,12 +242,10 @@ export function WorryTimeScheduler() {
               <Button
                 size="sm"
                 variant="ghost"
-                onClick={() => {
-                  setIsAddingWorry(false);
-                  setNewWorry('');
-                }}
+                // Back keeps what was typed, so reopening picks up where they left off.
+                onClick={() => setIsAddingWorry(false)}
               >
-                {t('common.cancel')}
+                {t('common.back', 'Back')}
               </Button>
             </div>
           </div>

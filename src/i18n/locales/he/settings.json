@@ -1,0 +1,583 @@
+{
+  "title": "הגדרות",
+  "save": "שמירת השינויים",
+  "saving": "שומר...",
+  "saved": "השינויים נשמרו בהצלחה",
+  "securitySettings": {
+    "title": "אבטחה",
+    "description": "נהלו את הגדרות האבטחה של החשבון שלכם.",
+    "otherDevices": "מכשירים אחרים",
+    "otherDevicesDescription": "התנתקות מכל ההפעלות מלבד זו",
+    "signingOut": "מתנתק…",
+    "signOutOthers": "ניתוק האחרים",
+    "password": "סיסמה",
+    "passwordDescription": "שינוי סיסמת החשבון שלכם",
+    "change": "שינוי",
+    "changePasswordTitle": "שינוי סיסמה",
+    "changePasswordDescription": "הזינו סיסמה חדשה לחשבון שלכם.",
+    "newPassword": "סיסמה חדשה",
+    "newPasswordPlaceholder": "הזינו סיסמה חדשה",
+    "showPasswordAria": "הצגת הסיסמה",
+    "hidePasswordAria": "הסתרת הסיסמה",
+    "confirmPassword": "אימות סיסמה",
+    "confirmPasswordPlaceholder": "הזינו שוב את הסיסמה החדשה",
+    "cancel": "ביטול",
+    "updating": "מעדכן...",
+    "updatePassword": "עדכון סיסמה",
+    "error": "שגיאה",
+    "toastSignedOutOthersTitle": "המכשירים האחרים נותקו",
+    "toastSignedOutOthersDescription": "כל ההפעלות האחרות הסתיימו. המכשיר הזה נשאר מחובר.",
+    "toastSignOutFailedDescription": "לא ניתן היה לנתק את המכשירים האחרים. נסו שוב.",
+    "toastPasswordTooShortTitle": "הסיסמה קצרה מדי",
+    "toastPasswordTooShortDescription": "הסיסמה חייבת להכיל לפחות 6 תווים.",
+    "toastPasswordsDontMatchTitle": "הסיסמאות אינן תואמות",
+    "toastPasswordsDontMatchDescription": "ודאו ששתי הסיסמאות תואמות.",
+    "toastPasswordUpdatedTitle": "הסיסמה עודכנה",
+    "toastPasswordUpdatedDescription": "הסיסמה שלכם שונתה בהצלחה.",
+    "toastUpdateFailedDescription": "לא ניתן היה לעדכן את הסיסמה. נסו שוב."
+  },
+  "profile": {
+    "title": "הפרופיל שלכם",
+    "description": "נהלו את החשבון וההעדפות שלכם.",
+    "email": "דוא\"ל",
+    "nickname": "כינוי",
+    "nicknameLabel": "כינוי (אופציונלי)",
+    "nicknamePlaceholder": "איך נפנה אליכם?",
+    "memberSince": "חברים מאז {{date}}",
+    "unknownDate": "לא ידוע",
+    "stats": {
+      "checkIns": "צ'ק-אינים",
+      "modules": "יחידות",
+      "circles": "מעגלים"
+    }
+  },
+  "profilePage": {
+    "title": "פרופיל",
+    "description": "הזהות וההתקדמות שלכם ב-Theralink.",
+    "focusAreas": "תחומי מיקוד",
+    "focusAreasSelected": "נבחרו {{count}}. הקישו כדי לעדכן.",
+    "focusAreasEmpty": "ספרו ל-Theralink מה אתם נושאים עכשיו.",
+    "settingsLinkTitle": "הגדרות",
+    "settingsLinkDescription": "העדפות, התראות, פרטיות, אבטחה ועוד.",
+    "connectTherapist": "התחברות למטפל/ת",
+    "theraTone": "איך Thera מדברת אליכם",
+    "founderView": "תצוגת מייסדים ←",
+    "couldNotSaveNickname": "לא ניתן היה לשמור את הכינוי",
+    "couldNotSaveLocation": "לא ניתן היה לשמור את המיקום",
+    "couldNotSave": "לא ניתן היה לשמור",
+    "invalidNickname": "כינוי לא תקין",
+    "invalidNicknameDescription": "הכינוי יכול להכיל רק אותיות, ספרות, רווחים, מקפים וקווים תחתונים.",
+    "settingsSaved": "ההגדרות נשמרו",
+    "settingsSavedDescription": "השינויים שלכם נשמרו.",
+    "genericError": "שגיאה",
+    "genericErrorDescription": "משהו השתבש."
+  },
+  "subscription": {
+    "title": "מינוי",
+    "description": "נהלו את המינוי שלכם ב-Theralink"
+  },
+  "goals": {
+    "title": "הגדרות מטרות",
+    "description": "עדכנו את תחומי המיקוד והמטרות שלכם"
+  },
+  "location": {
+    "title": "מיקום ואזור זמן",
+    "country": "מדינה",
+    "timezone": "אזור זמן",
+    "cardTitle": "מיקום",
+    "cardDescription": "משמש להצגת משאבי משבר רלוונטיים ושעות מפגשים.",
+    "countryPlaceholder": "בחרו את המדינה שלכם",
+    "timezonePlaceholder": "בחרו את אזור הזמן שלכם",
+    "timezoneHint": "שעות מפגשי מעגלי העמיתים יוצגו לפי אזור הזמן שלכם."
+  },
+  "notifications": {
+    "title": "התראות",
+    "description": "נהלו איך ומתי תקבלו התראות",
+    "checkInReminder": "תזכורת יומית לצ'ק-אין",
+    "checkInTime": "שעת התזכורת",
+    "circleReminders": "תזכורות למפגשי מעגלים",
+    "weeklySummary": "סיכום התקדמות שבועי",
+    "milestones": "התראות על הישגים"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "הגדרות התראות · Theralink",
+    "pageDescription": "נהלו את העדפות ההתראות שלכם.",
+    "heading": "הגדרות התראות",
+    "subheading": "שלטו בתזכורות, בדחיפות העדינות ובהודעות הדוא\"ל ש-Theralink שולחת לכם.",
+    "couldNotSave": "לא ניתן היה לשמור"
+  },
+  "appearance": {
+    "title": "מראה",
+    "description": "התאימו את המראה של Theralink",
+    "theme": "ערכת נושא",
+    "themeLight": "בהירה",
+    "themeDark": "כהה",
+    "themeSystem": "מערכת",
+    "voice": "קול",
+    "voiceDescription": "בחרו קול לתוכן המוקרא"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "ערכת נושא",
+    "themeCardDescription": "בהירה, כהה, או לפי הגדרות המכשיר שלכם.",
+    "themeLight": "בהירה",
+    "themeDark": "כהה",
+    "themeSystem": "מערכת",
+    "voiceCardTitle": "קול",
+    "voiceCardDescription": "בחרו קול לתוכן המוקרא.",
+    "voiceSamplePhrase": "זו דוגמה לאיך שאני נשמעת. אני כאן כדי להדריך אתכם במסע הרווחה שלכם.",
+    "voiceLaura": "לורה",
+    "voiceLauraDescription": "קול נשי חם ורגוע",
+    "voiceBrian": "בריאן",
+    "voiceBrianDescription": "קול גברי עדין",
+    "loading": "טוען...",
+    "stop": "עצירה",
+    "preview": "תצוגה מקדימה",
+    "voiceDisclaimer": "קולות AI מופעלים על ידי ElevenLabs. אם אינם זמינים, ייעשה שימוש בקול הדפדפן.",
+    "textSizeCardTitle": "גודל טקסט",
+    "textSizeCardDescription": "הקטינו או הגדילו את הטקסט בכל האפליקציה, ללא תלות בזום של הדפדפן.",
+    "textSizeSmall": "קטן",
+    "textSizeMedium": "בינוני",
+    "textSizeLarge": "גדול",
+    "textSizeSample": "אב"
+  },
+  "language": {
+    "title": "שפה",
+    "description": "בחרו את השפה המועדפת עליכם",
+    "current": "השפה הנוכחית",
+    "select": "בחירת שפה"
+  },
+  "tone": {
+    "title": "איך Thera מדברת אליכם",
+    "description": "Thera והתוכניות היומיות שלכם פועלות לפי ההעדפות האלה. אפשר לשנות אותן בכל עת.",
+    "saving": "שומר",
+    "saved": "נשמר",
+    "nameLabel": "איך לקרוא לכם?",
+    "namePlaceholder": "השם שלכם, כינוי, כל דבר",
+    "pronounsLabel": "לשון הפנייה שלכם",
+    "pronounsCustomPlaceholder": "או כתבו משלכם",
+    "preferNotToSay": "מעדיפים לא לומר",
+    "languagePrefsLabel": "העדפות שפה",
+    "languagePrefsHint": "בחרו עד 2. Thera תמיד תפעל לפיהן. השאירו ריק אם אין לכם העדפה.",
+    "options": {
+      "plain_language": {
+        "label": "שפה פשוטה",
+        "hint": "בלי ז'רגון קליני או טיפולי."
+      },
+      "gender_neutral": {
+        "label": "ניסוח נייטרלי מגדרית",
+        "hint": "הימנעות מוחלטת ממילים ממוגדרות."
+      },
+      "no_toxic_positivity": {
+        "label": "בלי עידוד מוגזם",
+        "hint": "בלי \"אתם מסוגלים\" או אופטימיות מאולצת."
+      },
+      "direct": {
+        "label": "תהיי ישירה איתי",
+        "hint": "תגידי את הדבר. פחות פתיחות רכות."
+      },
+      "no_diagnosis_language": {
+        "label": "הימנעות ממילים של אבחנות",
+        "hint": "תיאור חוויות, לא תוויות."
+      },
+      "shorter_replies": {
+        "label": "תשובות קצרות",
+        "hint": "כמה משפטים, לא פסקאות."
+      },
+      "tough_love": {
+        "label": "אני בסדר עם אהבה קשוחה",
+        "hint": "Thera יכולה להיות בוטה כשהצבעה על דפוס תעזור יותר מנחמה. לעולם לא במהלך שיחה על בטיחות."
+      }
+    },
+    "saveFailedTitle": "השמירה נכשלה"
+  },
+  "circles": {
+    "title": "המעגלים שלי",
+    "description": "נהלו את החברות שלכם במעגלים"
+  },
+  "privacy": {
+    "title": "פרטיות ומידע",
+    "description": "שלטו בהגדרות המידע והפרטיות שלכם"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "הורדת המידע שלי",
+    "description": "קבלו עותק של כל מה ששמרתם ב-Theralink - צ'ק-אינים, הערכות, היסטוריית המיקוד של היום, פעולות שהושלמו ורשומות כלים - כקובץ PDF.",
+    "downloadPdf": "הורדה כ-PDF",
+    "preparing": "מכין...",
+    "exportReadyTitle": "המידע שלכם מוכן",
+    "exportReadyDesc": "ההורדה אמורה להתחיל אוטומטית.",
+    "exportFailedTitle": "לא הצלחנו להכין את המידע שלכם",
+    "exportFailedDesc": "משהו השתבש. נסו שוב.",
+    "pdf": {
+      "title": "המידע שלכם ב-Theralink",
+      "exported": "יוצא: {{date}}",
+      "account": "חשבון: {{account}}",
+      "noRecords": "אין רשומות.",
+      "sections": {
+        "profile": "פרופיל",
+        "checkIns": "צ'ק-אינים",
+        "assessments": "הערכות קליניות",
+        "focusRecommendations": "היסטוריית המיקוד של היום",
+        "actionCompletions": "פעולות שהושלמו",
+        "toolEntries": "רשומות כלים"
+      }
+    }
+  },
+  "security": {
+    "title": "אבטחה",
+    "description": "סיסמה ואבטחת החשבון",
+    "changePassword": "שינוי סיסמה"
+  },
+  "moreFeatures": {
+    "title": "תכונות נוספות",
+    "description": "גלו אפשרויות תמיכה נוספות",
+    "findTherapist": "מציאת מטפל/ת",
+    "enterprisePortal": "פורטל ארגונים"
+  },
+  "consoleAccess": {
+    "title": "גישה למסוף",
+    "description": "יש לכם גישה מקצועית בפלטפורמה הזו.",
+    "therapistPortal": "פורטל מטפלים",
+    "moderatorConsole": "מסוף מנחים",
+    "adminConsole": "מסוף ניהול"
+  },
+  "dangerZone": {
+    "title": "אזור מסוכן",
+    "description": "פעולות חשבון בלתי הפיכות",
+    "deleteAccount": "מחיקת החשבון",
+    "deleteWarning": "לא ניתן לבטל פעולה זו. כל המידע שלכם יימחק לצמיתות."
+  },
+  "aiConsentSettings": {
+    "intro": "אתם בוחרים מה ה-AI של Theralink יכול לעשות. ההגדרות האלה נאכפות בשרתים שלנו, לא רק באפליקציה. התוכן שלכם לעולם אינו משמש לאימון מודלי AI.",
+    "rows": {
+      "aiFeatures": {
+        "title": "תמיכת AI (Thera)",
+        "description": "כבו כדי לעצור את כל תכונות ה-AI. שום דבר שאתם כותבים לא נשלח למודל AI כל עוד זה כבוי."
+      },
+      "personalization": {
+        "title": "הצעות מותאמות אישית",
+        "description": "מאפשר ל-Thera להשתמש בצ'ק-אינים ובהתבוננויות שלכם כדי לעצב את המיקוד של היום ואת התובנות."
+      },
+      "memory": {
+        "title": "זכירת דברים בין מפגשים",
+        "description": "שומר הערות קצרות על מה שחשוב לכם, כדי שלא תצטרכו לחזור על עצמכם."
+      },
+      "therapistSharing": {
+        "title": "שיתוף סיכומים עם המטפל/ת שלי",
+        "description": "חל רק אם אתם מחוברים למטפל/ת. שולט בסיכומי פגישות ותקצירים אוטומטיים."
+      },
+      "toolkitSharing": {
+        "title": "שיתוף הפעילות שלי בערכת הכלים וב-Moments עם המטפל/ת שלי",
+        "description": "חל רק אם אתם מחוברים למטפל/ת והשיתוף שלמעלה מופעל. כבוי כברירת מחדל. תרגילים חדשים מערכת הכלים ו-Moments לא ייכללו בהכנה לפגישה עד שתפעילו את זה."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "דיווח על באג",
+    "description": "ספרו לנו מה השתבש. הדיווח שלכם מגיע ישירות לצוות Theralink.",
+    "placeholder": "מה קרה? באיזה מסך? מה ציפיתם שיקרה?",
+    "emailLink": "או שלחו לנו דוא\"ל עם קובץ מצורף",
+    "sending": "שולח…",
+    "submit": "שליחת הדיווח",
+    "errors": {
+      "tooShort": "אנא תארו את הבעיה בקצת יותר פירוט.",
+      "notSignedIn": "עליכם להיות מחוברים כדי לדווח על באג."
+    },
+    "toasts": {
+      "sendFailed": "לא ניתן היה לשלוח את הדיווח. אנא שלחו דוא\"ל אל info@theralinkapp.me במקום זאת.",
+      "sent": "תודה. הדיווח שלכם נשלח לצוות."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "עזרה ותמיכה",
+    "emailSupport": "תמיכה בדוא\"ל",
+    "emailSupportDesc": "info@theralinkapp.me. אנו משיבים תוך יום עסקים אחד",
+    "contactForm": "טופס יצירת קשר",
+    "contactFormDesc": "שלחו לנו הודעה עם קבצים מצורפים."
+  },
+  "circleMemberships": {
+    "title": "המעגלים שלי",
+    "description": "מעגלי תמיכת עמיתים שהצטרפתם אליהם.",
+    "loading": "טוען...",
+    "emptyState": "עדיין לא הצטרפתם לאף מעגל עמיתים.",
+    "browseCircles": "עיון במעגלים",
+    "browseMoreCircles": "עיון במעגלים נוספים",
+    "waitlistBadge": "רשימת המתנה",
+    "leaveCircleAria": "עזיבת {{title}}",
+    "leaveDialog": {
+      "title": "לעזוב את המעגל?",
+      "description": "האם אתם בטוחים שברצונכם לעזוב את \"{{title}}\"? תמיד תוכלו להצטרף שוב מאוחר יותר, אבל ייתכן שתועברו לרשימת ההמתנה.",
+      "leaving": "עוזבים...",
+      "confirm": "עזיבת המעגל"
+    },
+    "toasts": {
+      "errorTitle": "שגיאה",
+      "leaveFailed": "לא ניתן היה לעזוב את המעגל. נסו שוב.",
+      "leftTitle": "עזבתם את המעגל",
+      "leftDescription": "עזבתם את \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "התחברות למטפל/ת",
+    "descriptionConnected": "אתם מחוברים. כל מה שתבחרו לשתף יגיע אליהם.",
+    "descriptionNotConnected": "קיבלתם הזמנה מהמטפל/ת שלכם? הוסיפו כאן את הקישור או הקוד.",
+    "connectedWithPrefix": "מחוברים אל",
+    "defaultTherapistName": "המטפל/ת שלכם",
+    "view": "צפייה",
+    "findTherapist": "או מצאו מטפל/ת"
+  },
+  "dangerZoneCard": {
+    "title": "אזור מסוכן",
+    "description": "מחיקת החשבון תהפוך את המידע שלכם לאנונימי. ייתכן שיומנים הקשורים לבטיחות יישמרו.",
+    "deleteAccount": "מחיקת החשבון",
+    "notAuthenticatedError": "לא מאומת",
+    "genericError": "משהו השתבש.",
+    "dialog": {
+      "title": "למחוק את החשבון?",
+      "description": "לא ניתן לבטל פעולה זו. נתוני הפרופיל שלכם יהפכו לאנונימיים, אבל ייתכן שיומנים הקשורים לבטיחות יישמרו לצורכי ציות.",
+      "deleting": "מוחק...",
+      "confirm": "כן, למחוק את החשבון שלי"
+    },
+    "toasts": {
+      "deletedTitle": "החשבון נמחק",
+      "deletedDescription": "החשבון שלכם נמחק לצמיתות.",
+      "errorTitle": "שגיאה"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "נראות",
+    "sectionHeading": "אפשרו ללקוחות חדשים למצוא אתכם",
+    "sectionDescription": "Theralink יכולה להציג אתכם בדף הציבורי 'מצאו מטפל/ת'. אתם שולטים אם להופיע. השינויים נכנסים לתוקף מיד.",
+    "listMeLabel": "הציגו אותי בדף 'מצאו מטפל/ת' של Theralink",
+    "liveBadge": "פעיל",
+    "allFieldsRequired": "כל השדות נדרשים כדי להתפרסם. עריכות נשמרות ומתפרסמות מחדש מיד.",
+    "displayNameLabel": "שם תצוגה ציבורי",
+    "photoLabel": "תמונה",
+    "modalityLabel": "גישה טיפולית",
+    "modalityPlaceholder": "לדוגמה: אינטגרטיבית",
+    "regionLabel": "אזור או עיר (בריטניה)",
+    "regionPlaceholder": "לדוגמה: לונדון, מנצ'סטר",
+    "bioLabel": "ביוגרפיה ציבורית (2 משפטים, עד 280 תווים)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "שפות מדוברות",
+    "accreditationBodyLabel": "גוף הסמכה",
+    "accreditationBodyPlaceholder": "לדוגמה: BACP",
+    "accreditationNumberLabel": "מספר רישום",
+    "showAccreditationLabel": "הצגת ההסמכה שלי באופן ציבורי",
+    "focusAreasLabel": "במה אני עוזר/ת",
+    "focusAreasPlaceholder": "הוסיפו משלכם (לדוגמה: חרדה לאחר לידה). הקישו Enter",
+    "sessionFormatLabel": "פורמט הפגישות",
+    "acceptingClientsLabel": "מקבל/ת כעת לקוחות חדשים",
+    "saving": "שומר…",
+    "saveChanges": "שמירת השינויים",
+    "saveAndGoLive": "שמירה ופרסום",
+    "deleteProfileButton": "מחיקת הפרופיל הציבורי שלי",
+    "deleteProfileHint": "מסיר אתכם מ'מצאו מטפל/ת' ומנקה את פרטי הרישום הציבוריים שלכם. החשבון שלכם נשאר שלם.",
+    "confirmDeleteProfile": "למחוק את הפרופיל הציבורי שלכם?\n\nפעולה זו מסירה אתכם מ'מצאו מטפל/ת' ומנקה את פרטי הרישום הציבוריים שלכם (תמונה, ביוגרפיה, תחומי מיקוד וכו'). החשבון והמידע הפרטי שלכם לא יושפעו. תוכלו ליצור את הרישום מחדש בכל עת.",
+    "modalitySuggestions": [
+      "אינטגרטיבית",
+      "CBT",
+      "פסיכודינמית",
+      "ממוקדת אדם",
+      "הומניסטית",
+      "EMDR",
+      "סכמה תרפיה"
+    ],
+    "languageOptions": [
+      "אנגלית",
+      "ספרדית",
+      "צרפתית",
+      "גרמנית",
+      "איטלקית",
+      "פורטוגזית",
+      "פולנית",
+      "ערבית",
+      "אורדו",
+      "הינדי",
+      "מנדרינית",
+      "קנטונזית"
+    ],
+    "sessionFormats": {
+      "in_person": "פנים אל פנים",
+      "online": "מקוון",
+      "both": "שניהם"
+    },
+    "toasts": {
+      "updateFailedTitle": "לא הצלחנו לעדכן את הרישום שלכם",
+      "notChangedTitle": "הרישום שלכם לא השתנה",
+      "notChangedDescription": "נסו שוב, או פנו לתמיכה בכתובת info@theralinkapp.me אם זה ממשיך לקרות.",
+      "liveTitle": "אתם מופיעים כעת ב'מצאו מטפל/ת'",
+      "liveAddDetails": "הוסיפו את הפרטים שלכם למטה כדי שלקוחות יראו פרופיל מלא.",
+      "removedTitle": "הוסרתם מהדף הציבורי",
+      "removedDescription": "לא תופיעו ב'מצאו מטפל/ת'.",
+      "uploadFailedTitle": "ההעלאה נכשלה",
+      "allFieldsRequiredTitle": "כל השדות נדרשים",
+      "allFieldsRequiredDescription": "אנא מלאו את כל השדות לפני הפרסום.",
+      "bioTooLongTitle": "הביוגרפיה ארוכה מדי",
+      "bioTooLongDescription": "אנא שמרו את הביוגרפיה מתחת ל-280 תווים.",
+      "errorTitle": "שגיאה",
+      "savedNotListedTitle": "נשמר, אך לא מוצג",
+      "liveClientsDescription": "לקוחות יכולים כעת למצוא אתכם ולשלוח לכם הודעה.",
+      "profileDeletedTitle": "הפרופיל הציבורי נמחק",
+      "profileDeletedDescription": "אתם כבר לא מופיעים ב'מצאו מטפל/ת'.",
+      "savedTitle": "השינויים נשמרו",
+      "savedDescription": "הפרופיל הציבורי שלכם עודכן."
+    },
+    "saved": "נשמר"
+  },
+  "notificationSettingsCard": {
+    "title": "התראות",
+    "description": "בחרו אילו עדכונים תרצו לקבל.",
+    "dailyQuote": {
+      "label": "רגע להיום",
+      "description": "התבוננות קצרה והזמנה עדינה לצ'ק-אין, בשעה שתבחרו למטה"
+    },
+    "circleReminders": {
+      "label": "תזכורות למפגשי מעגלים",
+      "description": "קבלו התראה לפני מפגשי מעגל העמיתים שלכם"
+    },
+    "weeklySummary": {
+      "label": "סיכום התקדמות שבועי",
+      "description": "סיכום שבועי של מסע הרווחה שלכם, בימי ראשון בשעה שתבחרו למטה"
+    },
+    "milestones": {
+      "label": "הישגים ואבני דרך",
+      "description": "חגגו כשאתם מגיעים לאבני דרך חדשות"
+    },
+    "checkinReminder": {
+      "label": "תזכורת יומית לצ'ק-אין",
+      "description": "דחיפה עדינה להשלים את הצ'ק-אין היומי שלכם, בשעה שתבחרו למטה"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "מתי ליצור איתכם קשר?",
+    "description": "בחרו את השעה המדויקת לתזכורת הצ'ק-אין היומית, לרגע היומי ולסיכום ההתקדמות השבועי. דחיפה עדינה, לפי לוח הזמנים שלכם, לא שלנו.",
+    "sendLabel": "שלחו את התזכורות שלי בשעה",
+    "helperText": "לפי השעה המקומית שלכם ({{timezone}}). הפעילו או כבו תזכורות בודדות למעלה.",
+    "toasts": {
+      "saveFailedTitle": "לא ניתן היה לשמור",
+      "saved": "נשמר"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "ניקוי היסטוריית הצ'ק-אינים",
+    "clearHistoryDescription": "מחיקה לצמיתות של כל הצ'ק-אינים של מצב הרוח שלכם",
+    "clearButton": "ניקוי",
+    "retentionNotice": "ייתכן שחלק מהמידע הקשור לבטיחות יישמר בהתאם למדיניות הפלטפורמה.",
+    "dialog": {
+      "title": "לנקות את היסטוריית הצ'ק-אינים?",
+      "description": "פעולה זו תמחק לצמיתות את כל הצ'ק-אינים של מצב הרוח שלכם. לא ניתן לבטל פעולה זו. נתוני המגמות והתובנות שלכם יאופסו.",
+      "clearing": "מנקה...",
+      "confirm": "כן, לנקות את ההיסטוריה"
+    },
+    "toasts": {
+      "clearedTitle": "הצ'ק-אינים נוקו",
+      "clearedDescription": "היסטוריית הצ'ק-אינים שלכם נמחקה.",
+      "errorTitle": "שגיאה",
+      "errorDescription": "לא ניתן היה לנקות את הצ'ק-אינים. נסו שוב."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "תזכורות",
+    "unsupportedDescription": "המכשיר או הדפדפן הזה אינם תומכים בהתראות. עדיין תוכלו להשתמש ב-Theralink כרגיל. שום דבר לא תלוי בתזכורות.",
+    "supportedDescription": "דחיפות עדינות במכשיר הזה. אתם בוחרים את השעה, ואפשר לכבות הכול במתג אחד.",
+    "master": {
+      "label": "התראות",
+      "blockedDescription": "חסום על ידי הדפדפן שלכם. אפשרו התראות עבור Theralink בהגדרות הדפדפן כדי להפעיל אותן.",
+      "enabledDescription": "הפעלת תזכורות במכשיר הזה."
+    },
+    "dailyReminder": {
+      "label": "תזכורת יומית לצ'ק-אין",
+      "description": "נשלחת רק אם עדיין לא ביצעתם צ'ק-אין."
+    },
+    "reminderTime": {
+      "label": "שעת התזכורת",
+      "description": "נשלחת לפי השעה המקומית שלכם."
+    },
+    "weeklyProgress": {
+      "label": "התקדמות שבועית",
+      "description": "מבט של בוקר יום ראשון על איך עבר השבוע שלכם."
+    },
+    "focusReminders": {
+      "label": "תזכורות מיקוד",
+      "description": "כשהמיקוד שבחרתם מגיע לסוף מסגרת הזמן שלו."
+    },
+    "toasts": {
+      "notEnabledTitle": "ההתראות לא הופעלו",
+      "blockedDescription": "הדפדפן שלכם חוסם התראות עבור Theralink. תוכלו לאפשר אותן בהגדרות הדפדפן.",
+      "genericFailDescription": "לא הצלחנו להפעיל התראות כרגע.",
+      "onTitle": "ההתראות מופעלות",
+      "onDescription": "נשלח רק את מה שתבחרו למטה.",
+      "offTitle": "ההתראות כבויות"
+    }
+  },
+  "securityHealthCard": {
+    "title": "מצב האבטחה",
+    "descriptionAllClear": "הכול נראה טוב. נודיע לכם אם משהו ידרוש תשומת לב.",
+    "descriptionIssues": "כמה דברים שתוכלו לתקן בהקשה אחת כדי לשמור על בטיחות החשבון.",
+    "checking": "בודקים את החשבון שלכם…",
+    "allClear": "הכול תקין",
+    "checks": {
+      "emailNotVerified": {
+        "title": "הדוא\"ל לא אומת",
+        "detail": "אמתו את הדוא\"ל שלכם כדי שתוכלו לשחזר את החשבון אם תאבדו גישה."
+      },
+      "resendLink": "שליחת הקישור שוב",
+      "sending": "שולח…",
+      "twoStepOff": {
+        "title": "אימות דו-שלבי כבוי",
+        "detail": "הוסיפו קוד מאפליקציית אימות לכל התחברות."
+      },
+      "turnOn": "הפעלה",
+      "staleSignIn": {
+        "title": "עבר זמן רב מאז שהתחברתם",
+        "detail": "עברו יותר מ-30 יום. התחברו שוב כדי לרענן את ההפעלה."
+      },
+      "reauthenticate": "אימות מחדש",
+      "changePassword": {
+        "title": "עדכנו את הסיסמה שלכם",
+        "detail": "הרגל טוב כל כמה חודשים. בחרו משהו ארוך וייחודי."
+      },
+      "change": "שינוי"
+    },
+    "toasts": {
+      "verificationSentTitle": "האימות נשלח",
+      "verificationSentDescription": "בדקו את {{email}} כדי למצוא את הקישור.",
+      "resendFailedTitle": "לא ניתן היה לשלוח שוב"
+    }
+  },
+  "tourReplayCard": {
+    "title": "סיור במוצר",
+    "therapistDescription": "סיור במסוף שלכם: לקוחות, בקשות, פגישות, הערות, משימות והגעה ללקוחות חדשים.",
+    "clientDescription": "סיור ב-Theralink: צ'ק-אינים, Thera, הכלים שלכם, מסלולים מודרכים והתקדמות.",
+    "cta": "לעשות את הסיור שוב"
+  },
+  "twoStepVerificationCard": {
+    "title": "אימות דו-שלבי",
+    "description": "הוסיפו קוד נוסף מאפליקציית אימות בכל התחברות. מומלץ מאוד לחשבונות מטפלים.",
+    "checking": "בודק…",
+    "enabledLabel": "מופעל",
+    "turnOff": "כיבוי",
+    "notEnabledLabel": "לא מופעל",
+    "setUp": "הגדרה",
+    "confirmDisable": "לכבות את האימות הדו-שלבי? פעולה זו מפחיתה את אבטחת החשבון שלכם.",
+    "qrAlt": "קוד QR לאימות דו-שלבי",
+    "manualCodeLabel": "או הזינו את הקוד הזה ידנית:",
+    "codeLabel": "קוד בן 6 ספרות",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "אימות והפעלה",
+    "dialog": {
+      "title": "הגדרת אימות דו-שלבי",
+      "description": "סרקו את קוד ה-QR באפליקציית אימות (1Password, Authy, Google Authenticator), ואז הזינו את הקוד בן 6 הספרות שהיא מציגה."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "כבר מופעל",
+      "alreadyEnabledDescription": "אימות דו-שלבי כבר מופעל בחשבון הזה.",
+      "enrollFailedTitle": "לא ניתן היה להתחיל את ההרשמה",
+      "enabledTitle": "האימות הדו-שלבי הופעל",
+      "enabledDescription": "בהתחברות הבאה תתבקשו להזין קוד.",
+      "verificationFailedTitle": "האימות נכשל",
+      "disableFailedTitle": "לא ניתן היה לכבות",
+      "disabledTitle": "האימות הדו-שלבי כובה"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "description": "Ang iyong personal na toolkit ng {{count}} therapeutic na kasanayan. Ang bawat kasanayan ay praktikal na ehersisyong magagamit mo anumang oras para harapin ang stress, i-regulate ang emosyon, at palakasin ang katatagan. Pindutin ang anumang kasanayan para matuto pa at magsimulang magsanay.",
+  "header": {
+    "title": "Ang Iyong Library ng Kasanayan",
+    "backToDashboard": "Dashboard"
+  },
+  "search": {
+    "placeholder": "Maghanap ayon sa pangalan ng kasanayan, kategorya, o kung saan mo kailangan ng tulong...",
+    "noResults": "Wala kaming nakitang kasanayang tugma sa iyong hinanap. Subukan ang ibang keyword o mag-browse ayon sa kategorya sa itaas.",
+    "clearSearch": "I-clear ang paghahanap"
+  },
+  "list": {
+    "allSkills": "Lahat ng Kasanayan",
+    "favorites": "Mga Paborito",
+    "practiced": "Kamakailang Naisanay",
+    "recommended": "Inirerekomenda"
+  },
+  "card": {
+    "practice": "Simulang Magsanay",
+    "duration": "{{minutes}} min",
+    "practiced": "Naisanay mo na ito nang {{count}} beses",
+    "lastPracticed": "Huling naisanay {{date}}",
+    "confidence": "Kumpiyansa: {{level}}/5"
+  },
+  "practice": {
+    "start": "Simulan ang Pagsasanay",
+    "pause": "I-pause",
+    "resume": "Ituloy",
+    "complete": "Kumpletuhin",
+    "skip": "Laktawan",
+    "instructions": "Mga Tagubilin nang Hakbang-hakbang",
+    "listenAloud": "Pakinggan nang Malakas",
+    "stopAudio": "Ihinto ang Audio",
+    "beginPractice": "Handa na Ako. Simulan ang Pagsasanay",
+    "quickReference": "Gabay nang Hakbang-hakbang (sumabay)",
+    "donePracticing": "Tapos na Ako. Tapusin ang Pagsasanay",
+    "niceWork": "Magaling ang pagkumpleto mo sa iyong pagsasanay!",
+    "practicedFor": "Gumugol ka ng {{time}} sa kasanayang ito. Mahalaga ang bawat sandali sa pagbuo ng katatagan.",
+    "confidenceQuestion": "Sa iskala na 1 hanggang 5, gaano ka kakumpiyansa sa paggamit ng kasanayang ito nang mag-isa sa susunod?",
+    "reflectionsQuestion": "Maglaan ng sandali para magnilay. Ano ang napansin mo sa pagsasanay na ito?",
+    "reflectionsPlaceholder": "Halimbawa: Ano ang naramdaman ng iyong katawan? May mga pumasok bang isip? May nakagulat o naging mahirap ba?",
+    "logPractice": "I-save at I-log ang Pagsasanay na Ito",
+    "introHint": "Basahin ang mga tagubilin sa ibaba, pagkatapos ay pindutin ang simulan kapag handa ka na. Walang pagmamadali. Sundin ang sarili mong bilis.",
+    "timerHint": "Para lang sa pagsubaybay ang timer. Gamitin ang oras na kailangan mo. Mag-pause anumang oras.",
+    "hearAgain": "Pakinggan muli ang mga tagubilin",
+    "doItAgain": "Gawin itong muli"
+  },
+  "confidence": {
+    "title": "Gaano ka kakumpiyansa?",
+    "notConfident": "Hindi kumpiyansa",
+    "somewhat": "Medyo",
+    "confident": "Kumpiyansa",
+    "veryConfident": "Napakakumpiyansa"
+  },
+  "streak": {
+    "title": "Sunod-sunod na Pagsasanay",
+    "days": "{{count}} araw",
+    "day": "araw na sunod-sunod",
+    "keepGoing": "Tuloy-tuloy ka. Panatilihin ang iyong sunod-sunod!",
+    "startStreak": "Magsanay ng isang kasanayan ngayon para simulan ang iyong sunod-sunod!"
+  },
+  "categories": {
+    "breathing": "Paghinga",
+    "grounding": "Grounding",
+    "mindfulness": "Mindfulness",
+    "relaxation": "Pagpapahinga",
+    "cognitive": "Kognitibo",
+    "emotional": "Pag-regulate ng Emosyon",
+    "behavioral": "Pag-uugali",
+    "social": "Panlipunan",
+    "all": "Lahat ng Kategorya",
+    "description": "I-filter ang mga kasanayan ayon sa kategorya para mahanap ang pinakaangkop sa iyong kasalukuyang pangangailangan"
+  },
+  "difficulty": {
+    "beginner": "Baguhan",
+    "intermediate": "Katamtaman",
+    "advanced": "Abante"
+  },
+  "daily": {
+    "title": "Iminumungkahing Kasanayan Ngayon",
+    "basedOn": "Batay sa iyong mga kamakailang check-in",
+    "tryThis": "Subukan Ito"
+  },
+  "skillsPanel": {
+    "description": "Mga kasanayang paulit-ulit mong sinasanay. Mas nagiging madali ang bawat isa habang binabalikan mo ito, at nase-save ang iyong pagsasanay sa iyong kasaysayan.",
+    "searchPlaceholder": "Maghanap ng kasanayan",
+    "searchAriaLabel": "Maghanap ng kasanayan",
+    "categories": {
+      "all": "Lahat",
+      "breathing": "Paghinga",
+      "grounding": "Grounding",
+      "cognitive": "Pag-iisip",
+      "behavioral": "Paggawa",
+      "emotional": "Emosyon",
+      "social": "Kapwa"
+    },
+    "noMatch": "Wala pang kasanayang tugma riyan.",
+    "clearSearch": "I-clear ang paghahanap"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Na-log ang pagsasanay!",
+    "practiceLoggedDescription": "Ipagpatuloy ang mahusay na gawain.",
+    "logErrorTitle": "Error",
+    "logErrorDescription": "Hindi na-log ang pagsasanay. Pakisubukang muli."
+  },
+  "guidedSteps": {
+    "stepOf": "Hakbang {{current}} sa {{total}}",
+    "paceLabel": "Bilis",
+    "paceSlow": "Mabagal",
+    "paceGentle": "Banayad",
+    "paceSteady": "Katamtaman",
+    "previousStep": "Nakaraang hakbang",
+    "pauseGuide": "I-pause ang gabay",
+    "resumeGuide": "Ituloy ang gabay",
+    "replayStep": "Ulitin ang hakbang na ito",
+    "turnVoiceOff": "I-off ang boses",
+    "turnVoiceOn": "I-on ang boses",
+    "nextStep": "Susunod na hakbang"
+  }
+}

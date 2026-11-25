@@ -1,7 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Heart } from 'lucide-react';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { SplashScreen } from '@/components/SplashScreen';
@@ -9,7 +11,6 @@ import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, getTodayCheckIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
-import { WeekDotsCard } from '@/components/dashboard/DashboardRail';
 import { FocusHeroCard } from '@/components/dashboard/premium/FocusHeroCard';
 import { isEveningHour } from '@/lib/checkInNextSteps';
 import { EveningWindDownCard } from '@/components/dashboard/premium/EveningWindDownCard';
@@ -28,6 +29,7 @@ import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
+import { CalmNowButton } from '@/components/calm/CalmNowButton';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
 import { ResumeActivityCard } from '@/components/dashboard/ResumeActivityCard';
@@ -37,8 +39,8 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
-import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
+import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
@@ -46,10 +48,6 @@ import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
-import { HomeSideRail } from '@/components/dashboard/HomeSideRail';
-import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
-import { FeatureDiscoveryCard } from '@/components/dashboard/FeatureDiscoveryCard';
-import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
 
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
@@ -108,6 +106,7 @@ export default function Dashboard() {
   // pending therapist suggestions (the common case).
   const { suggestions: therapistSuggestions, loading: therapistSuggestionsLoading } = useTherapistSuggestions(user?.id);
   const hasSuggestionRail = therapistSuggestionsLoading || therapistSuggestions.length > 0;
+  const { hasTherapist, loading: therapistLinkLoading } = useLinkedTherapist();
   const checkIns = dashboardData?.checkIns || [];
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
@@ -289,126 +288,106 @@ export default function Dashboard() {
         nickname={profile?.nickname}
       />
 
-      <AppScrollContainer id="main-content" className="pt-16 lg:pt-0">
+      <AppScrollContainer id="main-content" className="pt-16 md:pt-0">
         <AddToHomeBanner />
-        <DesktopShell
-          rightRail={<div className="space-y-4"><HomeSideRail nickname={profile?.nickname} />{hasSuggestionRail && <TherapistSuggestionCard />}</div>}
-        >
-          <PageContainer size="default" insetFromShell className="pt-4 pb-8 md:pb-12">
-            <div className="space-y-6 min-w-0">
+        <DesktopShell>
+          <PageContainer size="console" insetFromShell className="pt-2 pb-28 md:pb-12 2xl:max-w-[1520px]">
+            <div className="min-w-0">
               <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
+
+              {/* Greeting + the two one-tap actions, like an app home screen. */}
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
-                <PrivacyNote className="mt-2" />
+                <PrivacyNote className="mt-3 px-1" />
               </PageErrorBoundary>
+              {/* One calm, thumb-sized action; check-in lives in the card below and the navigation. */}
+              <div className="mt-5 sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
+                <CalmNowButton variant="pill" />
+              </div>
 
-              {/* After 8 PM the evening wind-down takes the focus spot instead of stacking a second card. */}
-              <PageErrorBoundary>
-                {isEveningHour(new Date().getHours()) ? (
-                  <EveningWindDownCard userId={user?.id} nickname={profile?.nickname} todayCheckIn={getTodayCheckIn(checkIns)} />
-                ) : (
-                  <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+              <div className="mt-4 space-y-3 empty:hidden">
+                {!isTherapistRole && (
+                  <PageErrorBoundary>
+                    <PushPermissionPrompt />
+                  </PageErrorBoundary>
                 )}
-              </PageErrorBoundary>
-
-              {/* Reminders are a client-only choice; therapists previewing the
-                  client dashboard should never be asked to turn them on. */}
-              {!isTherapistRole && (
                 <PageErrorBoundary>
-                  <PushPermissionPrompt />
+                  <ResumeActivityCard />
                 </PageErrorBoundary>
-              )}
+                <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+              </div>
 
-              <PageErrorBoundary>
-                <ResumeActivityCard />
-              </PageErrorBoundary>
-              <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-
-              {/* Bento: check-in + Right Now, then therapist homework, week, saved work. */}
-              <FadeInSection index={1}>
-                <div className="grid gap-4 xl:grid-cols-2">
-                  <PageErrorBoundary>
-                    <div data-tour="checkin-quick" className="h-full">
-                      <QuickCheckInCard />
+              {/* Two plain columns that simply stack on phones, so cards can never overlap. */}
+              <div className="mt-6 space-y-6 xl:space-y-8">
+                {/* YOUR DAY */}
+                <div className="min-w-0 grid gap-5 lg:grid-cols-2 lg:items-start">
+                  <FadeInSection index={1}>
+                    <div id="quick-check-in" data-tour="checkin-quick" className="scroll-mt-24">
+                      <PageErrorBoundary>
+                        <QuickCheckInCard />
+                      </PageErrorBoundary>
                     </div>
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <RightNowDeck />
-                  </PageErrorBoundary>
-                </div>
-              </FadeInSection>
+                  </FadeInSection>
 
-              <FadeInSection index={2}>
-                <div className="mb-4 empty:hidden"><NextVideoCallCard /></div>
-                <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
                   <PageErrorBoundary>
-                    <FromTherapistCard />
+                    {isEveningHour(new Date().getHours()) ? (
+                      <EveningWindDownCard userId={user?.id} nickname={profile?.nickname} todayCheckIn={getTodayCheckIn(checkIns)} />
+                    ) : (
+                      <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+                    )}
                   </PageErrorBoundary>
-                  <WeekDotsCard checkIns={checkIns} loading={dashboardLoading} />
+
+                  <FadeInSection index={2}>
+                    <div id="todays-steps" className="scroll-mt-24 lg:col-span-2">
+                      <PageErrorBoundary>
+                        <YourPathTodayCard />
+                      </PageErrorBoundary>
+                    </div>
+                  </FadeInSection>
+                </div>
+
+                {/* YOUR CARE + continue, below the day on every screen */}
+                <div className="min-w-0 grid gap-4 md:grid-cols-2 md:items-start">
+                  {hasTherapist ? (
+                    <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
+                      <NextVideoCallCard />
+                      <PageErrorBoundary>
+                        <FromTherapistCard />
+                      </PageErrorBoundary>
+                      {hasSuggestionRail && (
+                        <PageErrorBoundary>
+                          <TherapistSuggestionCard />
+                        </PageErrorBoundary>
+                      )}
+                      <PageErrorBoundary><WeekSnapshotCard /></PageErrorBoundary>
+                    </section>
+                  ) : !therapistLinkLoading ? (
+                    <Link
+                      to="/find-support"
+                      className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-[14px] text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Heart className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-medium">{tCommon('dashboardPage.findTherapistTitle', { ns: 'dashboard', defaultValue: 'Want support from a therapist?' })}</span>
+                        <span className="block text-xs text-muted-foreground">{tCommon('dashboardPage.findTherapistHint', { ns: 'dashboard', defaultValue: 'Find a therapist, or connect with yours using their code.' })}</span>
+                      </span>
+                    </Link>
+                  ) : null}
+                  <YourSupportSection user={user} />
                   <PageErrorBoundary>
-                    <div data-tour="saved-work" className="h-full md:col-span-2 2xl:col-span-1">
+                    <div data-tour="saved-work" className="empty:hidden">
                       <SavedWorkCard />
                     </div>
                   </PageErrorBoundary>
-                </div>
-              </FadeInSection>
-
-              {/* Full list of today's steps (done/open/manage) */}
-              <FadeInSection index={3}>
-                <div id="todays-steps" className="scroll-mt-24">
-                  <PageErrorBoundary>
-                    <YourPathTodayCard />
-                  </PageErrorBoundary>
-                </div>
-              </FadeInSection>
-
-              {/* YOUR SUPPORT — everything about the therapist relationship
-                  (session, connection status, notes, nudges) under one
-                  heading instead of five separate unlabeled cards. The
-                  section itself disappears once every card inside it has
-                  reported nothing to show, rather than leaving a bare
-                  "Your support" label with empty space under it. */}
-              <FadeInSection index={3}>
-                <YourSupportSection user={user} />
-              </FadeInSection>
-
-              {/* EXPLORE — self-directed browsing: saved work, the toolkit
-                  and other between-session content, plus the lower-priority
-                  notice cards that used to sit in the main stack. */}
-              <FadeInSection index={3}>
-                <div>
-                  <SectionHeader label={tCommon('dashboardPage.explore', { ns: 'dashboard' })} />
-                  <div className="space-y-3">
+                  <div className="md:col-span-2">
+                  <FadeInSection index={3}>
                     <PageErrorBoundary>
-                      <TheraProactiveNudge />
+                      <RightNowDeck />
                     </PageErrorBoundary>
-                    <PageErrorBoundary>
-                      <TheralinkNoticeCard />
-                    </PageErrorBoundary>
-                    <PageErrorBoundary>
-                      <FeatureDiscoveryCard />
-                    </PageErrorBoundary>
-                    <PageErrorBoundary>
-                      <BetweenSessionGrid hideHeader />
-                    </PageErrorBoundary>
-                    <button
-                      type="button"
-                      onClick={() => navigate('/support')}
-                      className="w-full text-left text-sm text-muted-foreground hover:text-foreground underline-offset-2 hover:underline px-1"
-                    >
-                      {tCommon('dashboardPage.notSureWhatMightHelp', { ns: 'dashboard', defaultValue: 'Not sure what might help right now?' })}
-                    </button>
+                  </FadeInSection>
                   </div>
                 </div>
-              </FadeInSection>
-
-              {/* Secondary content shown inline on viewports without the right rail (<xl) */}
-              <div className="xl:hidden space-y-3">
-                <PageErrorBoundary>
-                  <TherapistSuggestionCard />
-                </PageErrorBoundary>
               </div>
-
             </div>
           </PageContainer>
         </DesktopShell>

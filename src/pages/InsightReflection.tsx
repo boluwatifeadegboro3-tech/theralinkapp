@@ -13,6 +13,8 @@ import { fireActivation } from '@/lib/activationAnalytics';
 import { toast } from '@/hooks/use-toast';
 import type { TheralinkNotice } from '@/hooks/useTheralinkNotices';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 
 /**
  * Contextual reflection page opened from a Theralink notice card.
@@ -118,6 +120,7 @@ export default function InsightReflection() {
   }>(null);
 
   const canSave = answers.some((a) => a.trim().length >= 3);
+  const guard = useUnsavedChangesGuard(!saved && !saving && answers.some((a) => a.trim().length > 0));
 
   const handleSave = async () => {
     if (!user || !canSave || saving) return;
@@ -299,6 +302,7 @@ export default function InsightReflection() {
         padding: '20px 16px 40px',
       }}
     >
+      <UnsavedChangesDialog guard={guard} whatIsLost={t('insightReflectionPage.unsavedWhat', 'your answers to these questions')} />
       <div style={{ maxWidth: 640, margin: '0 auto' }}>
         <button
           type="button"

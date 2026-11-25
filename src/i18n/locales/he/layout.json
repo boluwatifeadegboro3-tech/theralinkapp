@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "פרטיות",
+    "terms": "תנאים",
+    "contact": "צרו קשר",
+    "getHelp": "קבלת עזרה"
+  },
+  "backToHome": "חזרה לדף הבית",
+  "secondaryContent": "תוכן משני",
+  "featureExplainer": {
+    "whatIsX": "מה זה {{title}}?",
+    "whatItIs": "מה זה",
+    "whatItDoes": "מה זה עושה",
+    "whenToUseIt": "מתי להשתמש בזה"
+  },
+  "nextStep": {
+    "eyebrow": "הצעד הבא",
+    "defaultPrompt": "מה תרצו לעשות עכשיו?",
+    "checkIn": "צ'ק-אין",
+    "journal": "כתבו על זה ביומן",
+    "skill": "נסו מיומנות",
+    "circle": "גלו מעגל",
+    "dashboard": "חזרה ללוח הבקרה"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "למה זה נועד"
+  }
+}

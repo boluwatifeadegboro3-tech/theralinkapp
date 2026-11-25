@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "חינם",
+    "premium": "פרימיום",
+    "premiumAnnual": "פרימיום שנתי"
+  },
+  "features": {
+    "basicCheckins": "3 צ'ק-אינים עם Thera ביום",
+    "basicGrounding": "כלי קרקוע ונשימה בסיסיים",
+    "breathPacing": "תרגילי קצב נשימה",
+    "readOnlyContent": "ספריית משאבים בבריאות הנפש",
+    "limitedSpiral": "עצירת ספירלה אחת ביום",
+    "limitedCalmNow": "2 מפגשי Calm-Now ביום",
+    "unlimitedAI": "Thera ללא הגבלה. בן הלוויה מבוסס ה-AI שלכם זוכר אתכם",
+    "fullSpiral": "עצירת ספירלה מיידית. בכל עת, ללא הגבלה",
+    "unlimitedCalmNow": "Calm-Now לפי דרישה. ללא מגבלה יומית",
+    "personalizedRegulation": "ויסות מותאם אישית. מותאם למה שעובד עבורכם",
+    "contextAware": "תגובות מודעות הקשר שלומדות מכם",
+    "nightMode": "תמיכה בשעות הלילה. תמיד שם כשהכי קשה",
+    "humanCoaching": "גישה לאימון אישי אחד על אחד עם אדם",
+    "prioritySupport": "תמיכה בעדיפות וגישה מוקדמת לתכונות חדשות",
+    "fourMonthsFree": "4 חודשים חינם. התמורה הטובה ביותר"
+  },
+  "upgrade": {
+    "title": "שדרגו לפרימיום",
+    "subtitle": "פתחו את ערכת הכלים המלאה שלכם לרווחה נפשית",
+    "monthly": "חודשי",
+    "yearly": "שנתי",
+    "save": "חסכו {{percent}}%",
+    "perMonth": "/חודש",
+    "perYear": "/שנה",
+    "subscribe": "הרשמה למינוי",
+    "currentPlan": "התוכנית הנוכחית",
+    "earlyBird": "מחיר הרשמה מוקדמת"
+  },
+  "gate": {
+    "title": "תכונת פרימיום",
+    "description": "תכונה זו דורשת מינוי פרימיום",
+    "unlock": "פתיחה עם פרימיום",
+    "learnMore": "מידע נוסף"
+  },
+  "limit": {
+    "title": "הגעתם למגבלת השימוש",
+    "aiMessages": "ניצלתם את הצ'ק-אינים עם Thera להיום",
+    "spiral": "הגעתם למגבלה היומית של עצירת ספירלה",
+    "calmNow": "הגעתם למגבלה היומית של Calm-Now",
+    "upgradePrompt": "שדרגו לגישה ללא הגבלה"
+  },
+  "manage": {
+    "title": "ניהול המינוי",
+    "currentPlan": "התוכנית הנוכחית",
+    "nextBilling": "תאריך החיוב הבא",
+    "cancel": "ביטול המינוי",
+    "resume": "חידוש המינוי",
+    "updatePayment": "עדכון אמצעי התשלום"
+  },
+  "referral": {
+    "title": "הזמינו חבר או חברה",
+    "description": "קבלו {{days}} ימים חינם על כל חבר שנרשם",
+    "yourCode": "קוד ההפניה שלכם",
+    "copy": "העתקת הקוד",
+    "copied": "הועתק!",
+    "share": "שיתוף",
+    "referrals": "ההפניות שלכם",
+    "pending": "ממתינות",
+    "converted": "הומרו"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "עצירת ספירלה",
+        "benefit": "תמיכה במשבר ללא הגבלה כשאתם הכי צריכים אותה"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "טכניקות הרגעה מותאמות אישית ללא הגבלה"
+      },
+      "aiChat": {
+        "title": "צ'ק-אינים עם AI",
+        "benefit": "שיחות ללא הגבלה עם בן הלוויה מבוסס ה-AI שלכם"
+      }
+    },
+    "dailyLimitReached": "הגעתם למגבלה היומית",
+    "usedAllowance": "ניצלתם את המכסה היומית שלכם של {{feature}}.",
+    "resetsIn_one": "מתאפס בעוד {{count}} שעה",
+    "resetsIn_other": "מתאפס בעוד {{count}} שעות",
+    "upgradeToPremium": "שדרגו לפרימיום",
+    "monthly": "חודשי",
+    "annual": "שנתי",
+    "perYear": "/שנה",
+    "maybeLater": "אולי מאוחר יותר"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "שגיאה",
+    "checkoutErrorDesc": "התחלת התשלום נכשלה. נסו שוב.",
+    "manageErrorDesc": "פתיחת ניהול המינוי נכשלה.",
+    "premiumActive": "פרימיום פעיל",
+    "renewsOn": "מתחדש בתאריך {{date}}",
+    "manageSubscription": "ניהול המינוי",
+    "upgradeToPremium": "שדרגו לפרימיום",
+    "unlimitedAiChat": "צ'אט AI ללא הגבלה ועוד",
+    "upgrade": "שדרוג",
+    "premium": "פרימיום",
+    "monthly": "חודשי",
+    "annual": "שנתי",
+    "perMonth": "/חודש",
+    "perYear": "/שנה",
+    "subscribeMonthly": "מינוי חודשי",
+    "subscribeAnnually": "מינוי שנתי"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "אימון AI ללא הגבלה עם זיכרון",
+      "unlimitedSpiralCalmNow": "עצירת ספירלה ו-Calm-Now ללא הגבלה",
+      "contextAware": "תגובות מותאמות אישית ומודעות הקשר",
+      "nightMode": "מצב לילה",
+      "priorityAccess": "גישה מועדפת לתכונות חדשות"
+    },
+    "welcomeTitle": "ברוכים הבאים לפרימיום! 🎉",
+    "thankYou": "תודה שנרשמתם! כעת יש לכם גישה לכל תכונות הפרימיום.",
+    "unlockedFeatures": "התכונות שנפתחו לכם:",
+    "receiptNotice": "קבלה נשלחה לדוא\"ל שלכם מ-Stripe.",
+    "tryAiCoaching": "נסו אימון AI עכשיו",
+    "continueToDashboard": "המשך ללוח הבקרה"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "הגעתם למגבלה היומית",
+    "usedAllMessages": "ניצלתם את כל {{limit}} הודעות ה-AI החינמיות להיום. שדרגו לפרימיום לשיחות ללא הגבלה.",
+    "upgradeToPremium": "שדרגו לפרימיום",
+    "messagesLeft_one": "נותרה {{count}} הודעה היום",
+    "messagesLeft_other": "נותרו {{count}} הודעות היום",
+    "upgrade": "שדרוג"
+  },
+  "page": {
+    "meta": {
+      "title": "מינוי | Theralink",
+      "description": "נהלו את המינוי שלכם ב-Theralink."
+    },
+    "backToDashboard": "חזרה ללוח הבקרה",
+    "heading": "מינוי"
+  }
+}
