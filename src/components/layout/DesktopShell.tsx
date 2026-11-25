@@ -25,8 +25,9 @@ interface DesktopShellProps {
 export function DesktopShell({ children, rightRail, className }: DesktopShellProps) {
   const { t } = useTranslation('layout');
   return (
-    <div className="md:flex md:items-start lg:gap-8 lg:pr-6 xl:gap-10 xl:pr-8">
+    <>
       <ClientSidebar />
+      <div className="md:flex md:items-start lg:gap-8 lg:px-6 xl:gap-10 xl:px-8">
       <div
         className={cn(
           'flex-1 min-w-0 w-full',
@@ -43,6 +44,7 @@ export function DesktopShell({ children, rightRail, className }: DesktopShellPro
           {rightRail}
         </aside>
       )}
-    </div>
+      </div>
+    </>
   );
 }

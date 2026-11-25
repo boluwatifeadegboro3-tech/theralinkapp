@@ -318,9 +318,9 @@ export default function Dashboard() {
               </div>
 
               {/* Two plain columns that simply stack on phones, so cards can never overlap. */}
-              <div className="mt-6 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(260px,300px)] lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_440px] md:gap-6 xl:gap-8 md:items-start">
+              <div className="mt-6 space-y-6 xl:space-y-8">
                 {/* YOUR DAY */}
-                <div className="min-w-0 space-y-5">
+                <div className="min-w-0 grid gap-5 lg:grid-cols-2 lg:items-start">
                   <FadeInSection index={1}>
                     <div id="quick-check-in" data-tour="checkin-quick" className="scroll-mt-24">
                       <PageErrorBoundary>
@@ -338,7 +338,7 @@ export default function Dashboard() {
                   </PageErrorBoundary>
 
                   <FadeInSection index={2}>
-                    <div id="todays-steps" className="scroll-mt-24">
+                    <div id="todays-steps" className="scroll-mt-24 lg:col-span-2">
                       <PageErrorBoundary>
                         <YourPathTodayCard />
                       </PageErrorBoundary>
@@ -346,8 +346,8 @@ export default function Dashboard() {
                   </FadeInSection>
                 </div>
 
-                {/* YOUR CARE + continue */}
-                <div className="min-w-0 space-y-4">
+                {/* YOUR CARE + continue, below the day on every screen */}
+                <div className="min-w-0 grid gap-4 md:grid-cols-2 md:items-start">
                   {hasTherapist ? (
                     <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
                       <NextVideoCallCard />
@@ -379,7 +379,7 @@ export default function Dashboard() {
                       <SavedWorkCard />
                     </div>
                   </PageErrorBoundary>
-                  <FadeInSection index={3}>
+                  <FadeInSection index={3} className="md:col-span-2">
                     <PageErrorBoundary>
                       <RightNowDeck />
                     </PageErrorBoundary>
