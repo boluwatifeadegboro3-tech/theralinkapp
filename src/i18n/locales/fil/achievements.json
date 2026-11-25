@@ -1,0 +1,56 @@
+{
+  "title": "Mga Nakamit",
+  "subtitle": "Subaybayan ang iyong pag-unlad at makakuha ng mga badge",
+  "unlocked": "Na-unlock na!",
+  "locked": "Naka-lock",
+  "unlockedAt": "Na-unlock noong {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Na-unlock ang Nakamit!",
+    "congratulations": "Binabati kita!",
+    "youEarned": "Nakuha mo ang",
+    "badge": "badge",
+    "continue": "Magpatuloy",
+    "awesome": "Ang galing!"
+  },
+  "categories": {
+    "checkins": "Mga Check-in",
+    "tracks": "Mga Track",
+    "circles": "Mga Circle",
+    "skills": "Mga Kasanayan",
+    "streaks": "Mga Sunod-sunod",
+    "special": "Espesyal"
+  },
+  "badges": {
+    "first_checkin": "Unang Check-in",
+    "checkin_streak_7": "Mandirigma ng Linggo",
+    "checkin_streak_30": "Dalubhasa ng Buwan",
+    "morning_checkin": "Maagang Gising",
+    "evening_checkin": "Kuwago sa Gabi",
+    "first_track": "Panimulang Track",
+    "track_complete": "Tagatapos ng Track",
+    "all_tracks": "Kampeon ng Track",
+    "first_circle": "Bagong Kasapi ng Circle",
+    "skill_master": "Dalubhasa sa Kasanayan",
+    "first_skill": "Unang Pagsasanay"
+  },
+  "descriptions": {
+    "first_checkin": "Kumpletuhin ang iyong unang pang-araw-araw na check-in",
+    "checkin_streak_7": "Mag-check in nang 7 sunod-sunod na araw",
+    "checkin_streak_30": "Mag-check in nang 30 sunod-sunod na araw",
+    "morning_checkin": "Mag-check in bago mag-9 AM",
+    "evening_checkin": "Mag-check in pagkalipas ng 8 PM",
+    "first_track": "Simulan ang iyong unang guided track",
+    "track_complete": "Kumpletuhin ang isang guided track",
+    "all_tracks": "Kumpletuhin ang lahat ng guided track",
+    "first_circle": "Sumali sa iyong unang peer circle",
+    "skill_master": "Magsanay ng 10 iba't ibang kasanayan",
+    "first_skill": "Sanayin ang iyong unang kasanayan"
+  },
+  "list": {
+    "loading": "Nilo-load ang mga nakamit...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Wala pang na-unlock na nakamit.",
+    "keepGoing": "Magpatuloy para makuha ang iyong unang badge!"
+  }
+}

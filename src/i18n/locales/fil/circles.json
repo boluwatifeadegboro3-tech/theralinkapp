@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Mga Peer Support Circle",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "myCircles": "Aking mga Circle",
+    "availableCircles": "Mga Available na Circle",
+    "noCircles": "Walang available na circle",
+    "joinWaitlist": "Sumali sa Waitlist"
+  },
+  "card": {
+    "members": "{{count}} miyembro",
+    "maxSize": "Hanggang {{count}}",
+    "spotsLeft": "{{count}} puwesto na lang",
+    "full": "Puno na",
+    "join": "Sumali sa Circle",
+    "leave": "Umalis sa Circle",
+    "joined": "Nakasali na",
+    "waitlisted": "Nasa Waitlist",
+    "nextSession": "Susunod na Session",
+    "schedule": "Iskedyul"
+  },
+  "session": {
+    "notes": "Mga Tala ng Session",
+    "keyTakeaways": "Mahahalagang Aral",
+    "actionItems": "Mga Gagawin",
+    "saveNotes": "I-save ang mga Tala",
+    "noNotes": "Wala pang tala"
+  },
+  "agenda": {
+    "title": "Agenda ng Session",
+    "objective": "Layunin",
+    "steps": "Mga Hakbang sa Talakayan",
+    "exercise": "Guided na Ehersisyo"
+  },
+  "rules": {
+    "title": "Mga Alituntunin ng Komunidad",
+    "respectful": "Maging magalang at mapagsuporta",
+    "confidential": "Panatilihing kumpidensyal ang mga talakayan",
+    "noAdvice": "Magbahagi ng karanasan, hindi ng payo",
+    "safeSpace": "Ito ay isang ligtas na espasyo"
+  },
+  "waitlist": {
+    "invited": "Inimbitahan Ka!",
+    "spotAvailable": "May available na puwesto",
+    "acceptInvite": "Tanggapin ang Imbitasyon",
+    "declineInvite": "Tanggihan",
+    "expiresIn": "Mag-e-expire sa loob ng {{hours}} oras"
+  },
+  "topics": {
+    "anxiety": "Pagkabalisa",
+    "depression": "Depresyon",
+    "burnout": "Burnout",
+    "relationships": "Mga Relasyon",
+    "self-worth": "Pagpapahalaga sa Sarili",
+    "overthinking": "Labis na Pag-iisip",
+    "general": "Pangkalahatang Suporta"
+  },
+  "circlesPage": {
+    "title": "Mga Peer Circle",
+    "subtitle": "Mga session ng suporta sa grupo na may moderator. Walang pribadong pagmemensahe. Ligtas na hangganan.",
+    "pagePurpose": "Tuklasin ang mga karanasang katulad ng sa iyo sa maliliit na peer group na may moderator.",
+    "explainer": "Ang mga Circle ay mga live na session ng grupo na pinamumunuan ng moderator. Isang sinanay na moderator ang nagsisimula at gumagabay sa bawat pagpupulong. Makikita mo ang link para sumali kapag miyembro ka na.",
+    "riskFlagNotice": "Pansamantalang limitado ang access sa mga circle. Pakibisita ang <link>pahina ng Humingi ng Tulong</link>.",
+    "couldNotLoadCircles": "Hindi namin ma-load ang mga circle sa ngayon. Maaaring nagkaproblema ang iyong koneksyon o ang sa amin.",
+    "noCirclesAvailable": "Walang bukas na circle na masasalihan sa ngayon. Bumalik ulit sa lalong madaling panahon.",
+    "tryAgain": "Subukang muli",
+    "allSessionsFull": "Puno na ang lahat ng session",
+    "allCirclesFullNotice": "Puno na ang lahat ng circle para sa paksang ito. Sumali sa waitlist para maabisuhan kapag may nabakanteng puwesto o may nalikhang bagong circle.",
+    "anotherCircle": "ibang circle",
+    "premiumGate": {
+      "title": "Premium na Feature ang mga Peer Circle",
+      "description": "Makipag-ugnayan sa iba na may katulad na paglalakbay sa mga ligtas na session ng grupo na may moderator.",
+      "features": [
+        "11 support group batay sa paksa",
+        "Lingguhang live na session",
+        "Propesyonal na moderasyon",
+        "Organisadong agenda"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Hindi ma-load ang mga circle",
+      "couldNotLoadDesc": "Hilahin pababa para mag-refresh o subukang muli mamaya.",
+      "errorTitle": "Error",
+      "somethingWentWrong": "May nangyaring mali.",
+      "onWaitlistTitle": "Nasa waitlist ka na",
+      "onWaitlistDesc": "Aabisuhan ka namin kapag may nabakanteng puwesto o may naka-iskedyul na ibang session.",
+      "alreadyInCircleTitle": "Nasa isang circle ka na",
+      "alreadyInCircleDesc": "Miyembro ka ng {{circle}}. Umalis muna rito para makasali sa iba.",
+      "oneCircleAtATime": "Maaari ka lang maging aktibo sa isang circle sa isang pagkakataon. Umalis muna sa iyong kasalukuyang circle.",
+      "alreadyMemberTitle": "Miyembro ka na",
+      "alreadyMemberDesc": "Aktibong miyembro ka na ng circle na ito.",
+      "joinedCircleTitle": "Nakasali sa circle",
+      "joinedCircleDesc": "Maligayang pagdating sa circle! Tingnan ang iskedyul para sa mga paparating na session.",
+      "leftCircleTitle": "Umalis sa circle",
+      "leftCircleDesc": "Umalis ka na sa circle.",
+      "welcomeToCircleTitle": "Maligayang pagdating sa circle!",
+      "welcomeToCircleDesc": "Aktibong miyembro ka na ngayon. Tingnan ang iskedyul para sa mga paparating na session.",
+      "inviteDeclinedTitle": "Tinanggihan ang imbitasyon",
+      "inviteDeclinedDesc": "Inalis ka na sa waitlist.",
+      "reportSubmittedTitle": "Naipadala ang ulat",
+      "reportSubmittedDesc": "Salamat sa pagtulong na panatilihing ligtas ang aming komunidad."
+    }
+  },
+  "days": {
+    "sunday": "Linggo",
+    "monday": "Lunes",
+    "tuesday": "Martes",
+    "wednesday": "Miyerkoles",
+    "thursday": "Huwebes",
+    "friday": "Biyernes",
+    "saturday": "Sabado"
+  },
+  "communityRulesCard": {
+    "title": "Mga Patakaran ng Komunidad",
+    "rules": [
+      "Bawal ang mga tagubilin sa pananakit sa sarili o mga detalyadong paglalarawan nito.",
+      "Bawal ang pag-diagnose o pagbibigay ng medikal na payo.",
+      "Maging magalang: bawal ang panliligalig, pagbabanta, pagkapoot, o pamimilit.",
+      "Bawal ang panghihingi, spam, o pag-recruit sa labas ng platform.",
+      "Sundin ang mga agenda ng session at mga limitasyon sa oras.",
+      "Igalang ang privacy. Huwag magbahagi ng mga personal na detalye."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Agenda ng Session: {{title}}",
+    "objective": "Layunin",
+    "sessionSteps": "Mga Hakbang sa Session",
+    "guidedExercise": "Guided na Ehersisyo"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "May nabakanteng puwesto!",
+    "spotAvailableFor": "May available na puwesto para sa iyo sa {{circleTitle}}.",
+    "defaultCircleName": "Isang circle",
+    "acceptJoin": "Tanggapin at Sumali",
+    "decline": "Tanggihan",
+    "expired": "Nag-expire",
+    "remainingHoursMinutes": "{{hours}}h {{minutes}}m ang natitira",
+    "remainingMinutes": "{{minutes}}m ang natitira"
+  },
+  "circleCard": {
+    "full": "Puno na",
+    "spotsLeft_one": "{{count}} puwesto na lang",
+    "spotsLeft_other": "{{count}} puwesto na lang",
+    "moderatorLed": "Pinamumunuan ng moderator",
+    "member": "Miyembro",
+    "joinMeeting": "Sumali sa Meeting",
+    "leave": "Umalis",
+    "reportDialogTitle": "Mag-ulat ng Isyu",
+    "reportDialogDescription": "Tulungan kaming panatilihing ligtas ang komunidad sa pamamagitan ng pag-uulat ng anumang alalahanin.",
+    "issueTypeLabel": "Uri ng Isyu",
+    "selectIssueTypePlaceholder": "Pumili ng uri ng isyu",
+    "issueHarassment": "Panliligalig",
+    "issueInappropriateContent": "Hindi Angkop na Nilalaman",
+    "issueCrisisBehavior": "Asal ng krisis / pananalita tungkol sa pananakit sa sarili",
+    "issueMedicalAdvice": "Hindi ligtas o hindi kwalipikadong medikal na payo",
+    "issueRuleViolation": "Paglabag sa patakaran o hangganan",
+    "issueSpam": "Spam",
+    "issueOther": "Iba pa",
+    "additionalNotesLabel": "Karagdagang Tala (Opsyonal)",
+    "additionalNotesPlaceholder": "Magbigay ng anumang karagdagang konteksto...",
+    "submitReport": "Ipadala ang Ulat",
+    "onWaitlist": "Nasa Waitlist",
+    "fullTryAnother": "Puno na. Sumubok ng ibang session",
+    "joinWaitlist": "Sumali sa Waitlist",
+    "join": "Sumali"
+  },
+  "myCirclesSection": {
+    "heading": "Aking Circle",
+    "activeMember": "Aktibong Miyembro",
+    "scheduleTBC": "Iskedyul: kukumpirmahin pa",
+    "dayPlural": "Tuwing {{day}}",
+    "joinSession": "Sumali sa Session",
+    "noLinkYet": "Wala pang link",
+    "leave": "Umalis"
+  }
+}

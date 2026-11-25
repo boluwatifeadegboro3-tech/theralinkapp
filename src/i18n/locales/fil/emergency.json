@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Nandito ako para sa iyo.",
+      "Bagalan natin ito nang magkasama.",
+      "Ligtas ka rito."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Hindi tumitigil ang mga iniisip ko",
+    "emotionally-overwhelmed": "Nalulula ang damdamin ko",
+    "panicky-body": "Nararamdaman ko ang panic sa aking katawan",
+    "numb-detached": "Wala akong maramdaman o pakiramdam ko ay hiwalay ako",
+    "everything-wrong": "Hindi ako sigurado. Parang mali ang lahat"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Bagalan natin ang iyong mga iniisip.",
+      "regulation": "Sa ngayon, pansinin lang kung nasaan ka. Damhin ang iyong mga kamay. Ang hangin sa paligid mo. Mabilis ang takbo ng iyong mga iniisip, pero hindi mo kailangang sundan ang mga ito."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Okay lang na makaramdam nang ganito katindi.",
+      "regulation": "Hindi mo kailangang maunawaan ang lahat ngayon. Hayaan mo lang itong naririto. Huminga. Aabot ito sa rurok at lilipas din ang alon na ito."
+    },
+    "panicky-body": {
+      "title": "Malakas ang sinasabi ng iyong katawan.",
+      "regulation": "Idiin ang iyong mga paa sa sahig. Itulak pababa. Damhin ang diin. Ngayon, isang mahabang pagbuga. Ipaalam sa iyong katawan na ligtas ka.",
+      "cue": "Bumuga nang dahan-dahan ngayon..."
+    },
+    "numb-detached": {
+      "title": "Narito ka pa rin.",
+      "regulation": "Hawakan ang isang bagay na malapit sa iyo. Pansinin ang tekstura. Ang temperatura. Bumabalik ka na. Dahan-dahan. Walang pagmamadali."
+    },
+    "everything-wrong": {
+      "title": "Okay lang iyan.",
+      "regulation": "Kapag parang mali ang lahat, magsimula rito: isang paglanghap, isang pagbuga. Sapat na iyon para sa sandaling ito.",
+      "cue": "Huminga kasabay ko..."
+    }
+  },
+  "orientation": {
+    "title": "Ano ang nangyayari ngayon?",
+    "subtitle": "Hindi mo kailangang ipaliwanag ang lahat. Piliin lang ang pinakamalapit sa nararamdaman mo."
+  },
+  "deceleration": {
+    "breatheIn": "Lumanghap...",
+    "holdBreath": "Pigilan...",
+    "breatheOut": "Bitawan...",
+    "instruction": "Sundan ang paghinga. Wala nang ibang mahalaga ngayon."
+  },
+  "stabilization": {
+    "title": "Nalampasan mo ito.",
+    "message": "Nangailangan iyon ng tapang. Anuman ang naramdaman mo ay totoo, at nanatili ka rito.",
+    "talkToThera": "Makipag-usap kay Thera",
+    "returnToDashboard": "Bumalik sa Dashboard",
+    "practiceSkill": "Magsanay ng Kasanayan"
+  },
+  "calmNow.title": "Kumusta ang pakiramdam mo?",
+  "calmNow.personalizedGuide": "Ang Iyong Personalized na Gabay",
+  "calmNow.dailyLimit": "Naabot na ang Pang-araw-araw na Limitasyon",
+  "calmNow.remainingUses": "{{count}} paggamit pa ang natitira ngayong araw",
+  "calmNow.tapFeeling": "Pindutin ang nararamdaman mo, o ilarawan ito sa ibaba:",
+  "calmNow.orDescribe": "o ilarawan ito",
+  "calmNow.placeholder": "hal., Hindi ako tumitigil sa pag-aalala tungkol sa bukas...",
+  "calmNow.getHelp": "Kumuha ng Personalized na Tulong",
+  "calmNow.findingTechnique": "Hinahanap ang tamang technique para sa iyo...",
+  "calmNow.tryDifferent": "Sumubok ng Iba",
+  "calmNow.startExercise": "Simulan ang Guided na Ehersisyo",
+  "calmNow.unableToProcess": "Hindi maproseso ang iyong kahilingan. Pakisubukang muli.",
+  "calmNow.panicking": "Nagpa-panic",
+  "calmNow.overwhelmed": "Nalulula",
+  "calmNow.anxious": "Balisa",
+  "calmNow.sad": "Malungkot",
+  "calmNow.angry": "Galit",
+  "calmNow.cantFocus": "Hindi makapag-focus",
+  "cognitive.stuckOn": "Saan nakatigil ang iyong isip?",
+  "cognitive.oneSentence": "Isang pangungusap lang. Nakatutulong ito para mabitawan ito.",
+  "cognitive.placeholder": "Stress sa trabaho, isang usapan, kawalang-katiyakan tungkol sa...",
+  "cognitive.charsLeft": "{{count}} character na lang ang natitira",
+  "cognitive.shareWithAI": "Ibahagi sa AI",
+  "cognitive.skipStep": "Laktawan ang hakbang na ito",
+  "cognitive.justForYou": "Para sa iyo lamang ito. Tinutulungan nito ang iyong utak na bumitaw.",
+  "spiraling.button": "Nagi-spiral Ako",
+  "dump.writeDown": "Isulat ang nangyari.",
+  "dump.getItOut": "Ilabas ito sa iyong isip. Panatilihin itong pribado, o ibahagi kay Thera para pag-usapan.",
+  "dump.contained": "Naitabi na",
+  "dump.justStartTyping": "Magsimula lang mag-type...",
+  "dump.lockAway": "Itago ito",
+  "dump.shareWithThera": "Ibahagi kay Thera",
+  "dump.nothingToSay": "Walang masabi",
+  "analysis.talkWithThera": "Makipag-usap kay Thera",
+  "analysis.connectionIssues": "Problema sa koneksyon. Maaaring limitado ang mga sagot",
+  "analysis.feelingBetter": "Mas mabuti na ang pakiramdam ko ngayon",
+  "analysis.typePlaceholder": "Mag-type ng mensahe...",
+  "situational.whatsHappening": "Ano ang nangyayari ngayon?",
+  "situational.helpsGuide": "Nakatutulong ito para magabayan ka namin sa mga tamang hakbang.",
+  "situational.describePlaceholder": "Ilarawan ang nangyayari...",
+  "situational.back": "Bumalik",
+  "situational.continue": "Magpatuloy",
+  "situational.describeOwn": "Ilarawan ang iyong sitwasyon sa sarili mong salita",
+  "tagExit.whatTriggered": "Ano ang nag-trigger nito?",
+  "tagExit.selectAny": "Piliin ang anumang naaangkop, o ilarawan sa sarili mong salita.",
+  "tagExit.describeTrigger": "O ilarawan kung ano ang nag-trigger nito...",
+  "tagExit.continue": "Magpatuloy",
+  "spiralChat.okayForNow": "Okay na ako sa ngayon",
+  "spiralChat.shareMind": "Ibahagi ang nasa isip mo...",
+  "crisisEscalation": {
+    "notAlone": "Hindi ka nag-iisa",
+    "message": "Mahalaga ang nararamdaman mo. Pakiusap na makipag-usap sa isang taong makatutulong. Ngayon din.",
+    "viewAllResources": "Tingnan ang lahat ng resource para sa krisis",
+    "continueWithTools": "Magpatuloy gamit ang mga tool para sa suporta",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Libre, 24/7, kumpidensyal",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Suporta sa text, 24/7",
+        "display": "Mag-text ng SHOUT sa 85258"
+      },
+      "emergencyServices": {
+        "name": "Mga Serbisyong Pang-emergency",
+        "description": "Agarang panganib",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Sinusuri ang iyong sitwasyon...",
+    "hereIsWhatISee": "Ito ang nakikita ko",
+    "talkToThera": "Pag-usapan na natin ngayon",
+    "continue": "Magpatuloy",
+    "fallbackAnalysis": "Nakikita kong may pinagdaraanan kang mahirap. Narito ang maaaring makatulong ngayon:\n\n1. **I-ground ang sarili**. Ilapat ang dalawang paa sa sahig, huminga nang tatlong beses nang dahan-dahan\n2. **Pangalanan ang nararamdaman mo**. Sabihin ito nang malakas: \"Nararamdaman ko ang...\"\n3. **Isang maliit na aksyon**. Uminom ng tubig, lumabas sandali, o mag-text sa isang taong pinagkakatiwalaan mo\n\nHindi mo kailangang malaman ang lahat ngayon."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Mag-check in mamaya?",
+    "description": "Maaari ka naming padalhan ng banayad na paalala sa loob ng 2 oras para tingnan kung kumusta ang pakiramdam mo.",
+    "yesRemindMe": "Oo, paalalahanan ako",
+    "scheduling": "Ini-iskedyul...",
+    "skip": "Laktawan",
+    "confirmed": "Magche-check in kami sa iyo sa loob ng 2 oras"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Isa itong spiral.",
+    "youAreHere": "Narito ka."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Mabilis na pagninilay",
+    "whatDidYouLearn": "Ano ang natutunan mo?",
+    "almostDone": "Malapit nang matapos",
+    "whatHelpedMost": "Ano ang pinakanakatulong?",
+    "learningOptions": {
+      "handle": "Kaya ko ito",
+      "support": "Kailangan ko ng suporta",
+      "rest": "Kailangan ko ng pahinga",
+      "pass": "Lilipas din ito"
+    },
+    "helpfulOptions": {
+      "breathing": "Paghinga",
+      "naming": "Pagpapangalan dito",
+      "reframing": "Pagbabago ng pananaw",
+      "action": "Ang hakbang na aksyon",
+      "thera": "Pakikipag-usap kay Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Lumanghap",
+    "hold": "Pigilan",
+    "breatheOut": "Bumuga"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Yugto {{current}}/{{total}}",
+    "ready": "Handa na",
+    "next": "Susunod →",
+    "continue": "Magpatuloy"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Spiral Interruption"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Lumanghap nang dahan-dahan...",
+      "hold": "Pigilan...",
+      "breatheOut": "Bumuga nang dahan-dahan...",
+      "safeHere": "Ligtas ka. Narito ka."
+    },
+    "grounding": {
+      "see": "Tumingin sa paligid. Pangalanan ang 5 bagay na nakikita mo.",
+      "touch": "Hawakan ang isang bagay na malapit sa iyo. Pansinin ang 4 na tekstura.",
+      "listen": "Makinig. Pansinin ang 3 tunog sa paligid mo.",
+      "smell": "Pansinin ang 2 bagay na naaamoy mo.",
+      "taste": "Pansinin ang 1 bagay na nalalasahan mo.",
+      "groundedPresent": "Naka-ground ka. Presente ka."
+    },
+    "bodyScan": {
+      "feet": "Damhin ang iyong mga paa sa sahig.",
+      "legs": "I-relax ang iyong mga binti. Hayaan silang bumigat.",
+      "belly": "Palambutin ang iyong tiyan. Bitawan ang tensyon.",
+      "shoulders": "Ibaba ang iyong mga balikat.",
+      "jaw": "Iluwag ang iyong panga.",
+      "forehead": "I-relax ang iyong noo.",
+      "settling": "Kumakalma na ang iyong katawan."
+    },
+    "exitCalmingExercise": "Lumabas sa ehersisyong pampakalma",
+    "safeHereTitle": "Ligtas ka rito",
+    "chooseWhatFeelsRight": "Piliin kung ano ang tama para sa iyo ngayon.",
+    "startBreathingAria": "Simulan ang Breathing Reset: 60 segundo ng paghingang may takdang bilis",
+    "breathingResetTitle": "Breathing Reset",
+    "breathingResetDesc": "60 segundo ng paghingang may takdang bilis",
+    "startGroundingAria": "Simulan ang 5-4-3-2-1 Grounding: ehersisyo sa kamalayan ng pandama",
+    "groundingTitle": "5-4-3-2-1 Grounding",
+    "groundingDesc": "Ehersisyo sa kamalayan ng pandama",
+    "startBodyScanAria": "Simulan ang Mabilis na Body Scan: bitawan ang tensyon sa loob ng 45 segundo",
+    "bodyScanTitle": "Mabilis na Body Scan",
+    "bodyScanDesc": "Bitawan ang tensyon sa loob ng 45 segundo",
+    "breathingHowToSummary": "Isang pattern ng paghingang may takdang bilis na nagpapabagal sa tibok ng iyong puso: lumanghap, pigilan, bumuga, nang paulit-ulit sa tatlong round.",
+    "breathingHowToSteps": [
+      "Sundan ang bilog at ang tagubilin sa screen: lumanghap, pigilan, pagkatapos ay bumuga.",
+      "Ulitin nang tatlong round. Tuloy-tuloy ito nang kusa, hindi mo kailangang pumindot ng kahit ano.",
+      "Kusang matatapos ang ehersisyo pagkatapos ng huling round."
+    ],
+    "groundingHowToSummary": "Ang 5-4-3-2-1 na technique: pansinin ang isang bagay sa bawat pandama mo nang sunod-sunod para maibalik ang iyong atensyon sa silid.",
+    "groundingHowToSteps": [
+      "Sundan ang bawat prompt habang lumalabas ito. Tingnan, hawakan, pakinggan, amuyin, pagkatapos ay lasahan.",
+      "Pansinin lang kung ano talaga ang naroon; walang kailangang i-type o pindutin.",
+      "Kusa itong lilipat sa susunod na pandama pagkatapos ng maikling timer ng bawat prompt."
+    ],
+    "bodyScanHowToSummary": "Isang mabilis na body scan: ilipat ang iyong atensyon sa bawat bahagi ng iyong katawan nang sunod-sunod, habang binibitawan ang tensyon.",
+    "bodyScanHowToSteps": [
+      "Sundan ang bawat prompt habang lumalabas ito, mula sa iyong mga paa pataas hanggang sa iyong noo.",
+      "Pansinin lang at bitawan ang tensyon kung saan sinasabi. Walang kailangang i-type o pindutin.",
+      "Kusa itong magpapatuloy pagkatapos ng bawat maikling timer."
+    ],
+    "wantToTalkInstead": "Gusto mo bang pag-usapan na lang ito?",
+    "youDidIt": "Nagawa mo",
+    "takeAMoment": "Maglaan ng sandali. Narito ka. Okay ka.",
+    "tryAnotherExercise": "Sumubok ng Ibang Ehersisyo",
+    "feelingBetter": "Mas Mabuti na ang Pakiramdam Ko",
+    "stillStrugglingTalk": "Nahihirapan pa rin? Pag-usapan natin"
+  },
+  "analysis.fallbackOpening": "Naririnig kita. Nangangailangan ng tapang ang pagbabahagi ng nangyayari sa loob mo. Harapin natin ito nang magkasama. Ano ang pinakanakalulula sa iyo ngayon?",
+  "analysis.fallbackReply1": "Parang napakabigat niyan. Kapag handa ka na, gusto kong marinig pa ang tungkol diyan.",
+  "analysis.fallbackReply2": "Naririnig kita. Aling bahagi niyan ang pinakamahirap ngayon?",
+  "analysis.fallbackReply3": "Salamat sa pagbabahagi niyan. Ano ang pinakamakatutulong: mapakinggan lang, o ilang ideya?",
+  "analysis.fallbackReply4": "Nangangailangan ng tapang ang pagsasabi niyan nang malakas. Ano ang pinakadinadala mo ngayon?",
+  "situations": {
+    "panic": {
+      "label": "Panic attack"
+    },
+    "relationship": {
+      "label": "Pagkabalisa sa relasyon"
+    },
+    "work": {
+      "label": "Stress sa trabaho"
+    },
+    "overthinking": {
+      "label": "Labis na pag-iisip"
+    },
+    "shame": {
+      "label": "Hiya"
+    },
+    "anger": {
+      "label": "Galit"
+    },
+    "loneliness": {
+      "label": "Pag-iisa / Paghihiwalay"
+    },
+    "grief": {
+      "label": "Pagdadalamhati / Pagkawala"
+    },
+    "health": {
+      "label": "Pagkabalisa tungkol sa kalusugan"
+    },
+    "financial": {
+      "label": "Stress sa pinansyal"
+    },
+    "suicidal": {
+      "label": "Mga pag-iisip ng pagpapakamatay"
+    },
+    "custom": {
+      "label": "Iba pa..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Kabiguan",
+    "rejection": "Pagtanggi",
+    "control": "Kontrol",
+    "uncertainty": "Kawalang-katiyakan",
+    "shame": "Hiya",
+    "other": "Iba pa"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Maglakad",
+      "affirmation": "Magandang reset ang sariwang hangin. Kahit 2 minuto ay maaaring magbago ng iyong pananaw."
+    },
+    "water": {
+      "label": "Tubig",
+      "affirmation": "Ang pag-inom ng tubig ay maliit na paraan ng pag-aalaga sa sarili. Karapat-dapat ka roon."
+    },
+    "pause": {
+      "label": "Huminto",
+      "affirmation": "Nangangailangan ng tunay na lakas ang pagbibigay sa sarili ng pahintulot na huminto."
+    },
+    "message": {
+      "label": "Mag-message sa Isang Tao",
+      "affirmation": "Ang pakikipag-ugnayan sa isang tao ay isa sa pinakamatapang na bagay na magagawa mo."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Ang susunod na 10 minuto.",
+    "whatCanYouDo": "Ano ang isang bagay na magagawa mo ngayon?",
+    "defaultAffirmation": "Magandang pagpili iyan. Kaya mo ito."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protocol sa Grounding",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Ilagay ang dalawang kamay sa ilalim ng malamig na tubig o humawak ng isang bagay na malamig. Tumuon sa temperatura sa iyong balat."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Sabihin sa sarili: \"Nagkakaroon ako ng panic attack. Lilipas ito. Ligtas ang aking katawan.\""
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "5-4-3-2-1: Pangalanan ang 5 bagay na nakikita mo, 4 na naririnig mo, 3 na nahahawakan mo, 2 na naaamoy mo, 1 na nalalasahan mo."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Uminom ng isang basong malamig na tubig nang dahan-dahan. Damhin ang bawat higop."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Nalampasan mo ito. Kumakalma na ang iyong katawan. Mag-iskedyul ng check-in para mamaya."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Pagsusuri sa Kuwento",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Ilagay ang isang kamay sa iyong dibdib. Huminga nang dahan-dahan. Damhin ang pagkalma ng tibok ng iyong puso."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Anong kuwento ang sinasabi sa iyo ng iyong isip? Pangalanan ito: \"Ang kuwentong sinasabi ko sa sarili ko ay...\""
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Ano ang sasabihin ng isang kaibigan tungkol sa sitwasyong ito? May iba pa bang paraan para tingnan ang nangyari?"
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Sumulat ng isang pangungusap tungkol sa talagang alam mo kumpara sa inaakala mo."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Pinaghiwalay mo ang katotohanan at ang takot. Nangangailangan iyon ng tapang. Kumustahin ang sarili mamaya."
+        }
+      ]
+    },
+    "work": {
+      "name": "Reset ng Hangganan",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Ibaba ang iyong mga balikat palayo sa iyong tainga. Iluwag ang iyong panga. I-relax ang iyong mga kamay."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Ano mismo ang nakalulula sa iyo? Pangalanan ang isang bagay lang. Hindi lahat."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Ano ang nasa iyong kontrol ngayon? Ano ang hindi? Bitawan ang wala sa iyong kontrol."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Piliin ang pinakamaliit na posibleng susunod na hakbang. Isa lang. Isulat ito o sabihin nang malakas."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hindi mo kailangang lutasin ang lahat. Sapat na ang isang hakbang. Mag-check in mamaya."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Suporta sa Krisis",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Narito ka. Humihinga ka. Ilapat ang dalawang paa sa sahig at damhin ang lupa."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Totoo at mahalaga ang nararamdaman mo. Hindi mo kailangang harapin ito nang mag-isa."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Hindi permanente ang sandaling ito ng sakit. Nalampasan mo na ang mahihirap na sandali noon."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Pakiusap na humingi ng tulong ngayon. Tumawag sa Samaritans (116 123), mag-text ng SHOUT sa 85258, o tumawag sa 999."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Mahalaga ka. Lakas ang paghingi ng tulong, hindi kahinaan."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Thought Defusion",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Ipikit ang iyong mga mata. Huminga nang tatlong beses nang dahan-dahan. Damhin ang bigat ng iyong katawan sa upuan."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Pansinin ang paikot-ikot na pag-iisip. Lagyan ito ng label: \"Naiisip ko na...\" Huwag itong labanan."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Isipin na inilalagay mo ang bawat iniisip sa isang dahong lumulutang sa batis. Panoorin ang mga ito habang inaanod palayo."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Magtakda ng 10-minutong timer. Bigyan ang sarili ng pahintulot na isipin ito mamaya. Hindi ngayon."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Naputol mo ang paikot-ikot. Makapangyarihan iyon. Kumustahin ang sarili pagkalipas ng ilang oras."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Habag sa Sarili",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Yakapin nang marahan ang iyong sarili. Tinatawag itong \"self-hold.\" Huminga."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Kaninong boses ang nagpapahiya sa iyo? Sa iyo ba, o sa iba? Pangalanan ito."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Sasabihin mo ba ito sa isang taong mahal mo? Kausapin ang sarili gaya ng pagkausap mo sa kanila."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Isulat ang isang bagay na nagawa mo nang mabuti ngayong araw. Gaano man kaliit. Angkinin ito."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Nawawalan ng kapangyarihan ang hiya kapag pinangalanan mo ito. Gumawa ka ng isang matapang na bagay."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Somatic na Pagpapalaya",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Higpitan ang bawat kalamnan sa iyong katawan nang 5 segundo. Pagkatapos ay bitawan nang lubusan. Ulitin nang dalawang beses."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Ano ang nasa ilalim ng galit? Sakit? Takot? Pagkadismaya? Pangalanan kung ano talaga ang naroon."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Magbilang pabalik mula 10. Sa bawat numero, isiping bumababa nang 10% ang tindi."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Igalaw ang iyong katawan. Maglakad, mag-stretch, o ipagpag ang iyong mga kamay. Ilabas ang enerhiya sa pisikal na paraan."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Pinili mong huminto sa halip na mag-react. Tunay na lakas iyon. Mag-check in mamaya."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protocol sa Pakikipag-ugnayan",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Ilagay ang isang kamay sa iyong puso. Damhin ang init nito. Narito ka, at mahalaga ka."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Sabihin ito: \"Nalulungkot ako at pakiramdam ko ay nag-iisa ako ngayon.\" Nababawasan ang kapangyarihan nito kapag pinangalanan mo."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Ang pag-iisa ay isang damdamin, hindi isang katotohanan. Mag-isip ng isang taong matutuwang makarinig mula sa iyo."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Magpadala ng simpleng mensahe sa isang tao. Kahit \"Hi, naaalala kita.\" Nagsisimula sa maliit ang koneksyon."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Nakipag-ugnayan ka. Nangangailangan iyon ng tapang. Kumustahin ang sarili mamaya."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Pagyakap sa Pagdadalamhati",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Hayaang manatiling tahimik ang iyong katawan. Ilagay ang dalawang kamay sa iyong kandungan. Walang pagmamadali rito."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Ano ang ipinagdadalamhati mo ngayon? Pangalanan ito nang marahan. Isang tao, isang panahon, isang bersyon ng iyong sarili."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Ang pagdadalamhati ay pagmamahal na walang mapuntahan. Nangangahulugan ito na may bagay na lubos na mahalaga sa iyo."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Gumawa ng isang banayad na bagay para sa sarili ngayon. Isang mainit na inumin, isang kumot, isang sandali ng katahimikan."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Iginalang mo ang nararamdaman mo. Sapat na iyon sa ngayon. Maging mabait sa sarili ngayong araw."
+        }
+      ]
+    },
+    "health": {
+      "name": "Pagtitiwala sa Katawan",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Ilapat ang iyong mga paa sa sahig. Damhin ang tibay sa ilalim mo. Narito ang iyong katawan, ngayon din."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Anong sintomas o takot ang pinagtutuunan ng iyong isip? Pangalanan ang pag-aalala, hindi ang diagnosis."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Pinalalakas ng pagkabalisa ang mga pakiramdam. Itanong: \"Ano ang talagang alam ko ngayon kumpara sa iniisip ko lang?\""
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Isulat ang isang katotohanan tungkol sa iyong kalusugan na totoo ngayon. I-ground ang sarili sa kung ano ang totoo."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Pinaghiwalay mo ang takot at ang katotohanan. Makapangyarihan ang linaw na iyon. Mag-check in mamaya."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Audit ng Kontrol",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Iluwag ang iyong mga kamay. Ibaba ang iyong mga balikat. Huminga nang tatlong beses nang dahan-dahan. Nananahan din sa katawan ang stress sa pera."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Ano mismo ang takot? Pangalanan ang partikular na pag-aalala. Hindi \"lahat,\" isang bagay lang."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Ano ang nasa iyong kontrol ngayong araw? Ano ang hindi? Tumuon lamang sa kaya mong impluwensyahan ngayon."
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Tukuyin ang pinakamaliit na susunod na hakbang. Tingnan ang balanse, tumawag nang isang beses, isulat ang isang numero."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Hinarap mo ito sa halip na iwasan. Tunay na pag-unlad iyon. Isang hakbang sa bawat pagkakataon."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Pangkalahatang Suporta",
+      "stages": [
+        {
+          "title": "Pabagalin ang Katawan",
+          "instruction": "Huminto. Ilapat ang dalawang paa sa sahig. Huminga nang malalim nang tatlong beses. Lumanghap sa ilong, bumuga sa bibig."
+        },
+        {
+          "title": "Pangalanan ang Emosyon",
+          "instruction": "Ano ang nararamdaman mo ngayon? Subukang pangalanan ito sa isang salita. Walang maling sagot."
+        },
+        {
+          "title": "Pagbabago ng Pananaw",
+          "instruction": "Pansamantala lamang ang damdaming ito. Ano ang sasabihin mo sa isang malapit na kaibigang dumaranas ng ganito rin?"
+        },
+        {
+          "title": "Agarang Aksyon",
+          "instruction": "Pumili ng isang maliit na bagay na magagawa mo ngayon para alagaan ang sarili. Gumalaw, uminom ng tubig, lumabas sandali."
+        },
+        {
+          "title": "Follow-Up",
+          "instruction": "Huminto ka at pinili mo ang sarili mo. Mahalaga iyon. Kumustahin ang sarili pagkalipas ng ilang oras."
+        }
+      ]
+    }
+  }
+}

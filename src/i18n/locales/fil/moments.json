@@ -1,0 +1,918 @@
+{
+  "labels": {
+    "spiralling": "Nagi-spiral",
+    "overwhelmed": "Nalulula",
+    "ground": "Grounding",
+    "faraway": "Malayo",
+    "anger": "Galit",
+    "grief": "Pagdadalamhati",
+    "cant_sleep": "Hindi makatulog",
+    "numb": "Manhid",
+    "anxious": "Balisa",
+    "overthinking": "Labis na pag-iisip",
+    "low": "Malungkot",
+    "lonely": "Nag-iisa",
+    "panicky": "Nagpa-panic",
+    "racing_heart": "Mabilis ang tibok ng puso",
+    "restless": "Hindi mapakali",
+    "self_doubt": "Pagdududa sa sarili",
+    "sensory_overload": "Sobra sa pandama"
+  },
+  "grid": {
+    "eyebrow": "Ngayon din",
+    "subtitle": "Okay lang na pindutin lang.",
+    "tileSpiralling": "Nagi-spiral ako",
+    "tileOverwhelmed": "Nalulula ako",
+    "tileGround": "Kailangan kong i-ground ang sarili ko",
+    "tileFaraway": "Pakiramdam ko ay malayo ako",
+    "tileAngry": "Galit ako",
+    "tileGrieving": "Nagdadalamhati ako",
+    "tileAnxious": "Balisa ako",
+    "tileOverthinking": "Sobra akong nag-iisip",
+    "tileCantSleep": "Hindi ako makatulog",
+    "tileLow": "Malungkot ako",
+    "tileNumb": "Wala akong maramdaman",
+    "tileLonely": "Nag-iisa ako",
+    "tilePanicky": "Parang nagpa-panic ang katawan ko",
+    "desc": {
+      "spiralling": "Isang maikling guided na reset para pabagalin ang mabilis na pag-iisip",
+      "overwhelmed": "Hatiin ang mga nagpapatong-patong sa isang maliit na hakbang",
+      "ground": "Isang mabilis na ehersisyo sa pandama para maibalik ka sa ngayon",
+      "far-away": "Mga banayad na prompt para muling makakonekta sa kung nasaan ka",
+      "angry": "Isang ligtas na paraan para ilabas ito bago pa ito umapaw",
+      "grieving": "Espasyo para samahan ang pagkawala, sa sarili mong bilis",
+      "anxious": "Paghinga at grounding para pakalmahin ang iyong katawan",
+      "overthinking": "Isulat ito, pagkatapos ay putulin ang paikot-ikot",
+      "cant-sleep": "Pakalmahin ang iyong isip sa halip na humiga lang kasama nito",
+      "low": "Isang banayad na check-in at isang maliit na bagay na maaaring makatulong",
+      "numb": "Mga simpleng paraan para muling makaramdam, nang dahan-dahan",
+      "lonely": "Isang bagay na magagawa sa damdamin, kung nasaan ka man",
+      "panicky": "Mabilis na paraan para pakalmahin ang iyong nervous system",
+      "racing-heart": "Pabagalin ang iyong puso sa mahahaba at magagaan na pagbuga",
+      "restless": "Ilabas ang hindi mapakaling enerhiya, pagkatapos ay pumili ng isang susunod na hakbang",
+      "self-doubt": "Isulat ang pagdududa, pagkatapos ay tingnan ito nang mas mabait",
+      "sensory-overload": "Hinaan ang mga bagay at bigyan ng pahinga ang iyong pandama"
+    },
+    "tileRacingHeart": "Mabilis ang tibok ng puso ko",
+    "tileRestless": "Hindi ako mapakali",
+    "tileSelfDoubt": "Pinagdududahan ko ang sarili ko",
+    "tileSensoryOverload": "Sobrang ingay o liwanag"
+  },
+  "chrome": {
+    "label": "Ngayon din",
+    "closeAria": "Isara",
+    "crisisLink": "Nasa krisis. Humingi ng tulong ngayon",
+    "stepOf": "Hakbang {{n}} sa {{total}}",
+    "quoteLine1": "Ang mas kalmadong isip",
+    "quoteLine2": "ay bumubuo ng mas maliwanag na bukas.",
+    "backAria": "Bumalik"
+  },
+  "reflection": {
+    "howAreYouNow": "Kumusta ka na ngayon?",
+    "triggerLabel": "Ano kaya ang nag-trigger nito? (opsyonal)",
+    "triggerPlaceholder": "Walang pressure. Laktawan kung ayaw mong sabihin",
+    "better": "mas mabuti",
+    "same": "pareho",
+    "worse": "mas malala",
+    "skip": "laktawan",
+    "justClose": "isara na lang ito",
+    "tryAgainPrompt": "Sinubukan ko na. Kumusta na ang pakiramdam ko ngayon?",
+    "notSomethingToClick": "isang bagay na gagawin, hindi lugar na pipindutin",
+    "toolkitRecommendationBody": "Isang tool na tugma sa isinulat mo.",
+    "libraryGuideBody": "Isang maikling babasahin na tugma sa isinulat mo.",
+    "betterTitle": "Mabuti. Sulit pansinin ang pagbabagong iyan.",
+    "betterBody": "Kumalma nang kaunti ang iyong katawan. Dalhin iyan sa natitirang bahagi ng iyong araw, at bumalik kahit kailan mo kailangan.",
+    "saveAsReflection": "I-save bilang pagninilay",
+    "saving": "Sine-save…",
+    "backToDashboard": "Bumalik sa dashboard",
+    "worseTitle": "Salamat sa pagsasabi ng totoo.",
+    "sameTitle": "Okay. Minsan, kailangan ng higit sa isang beses.",
+    "reflectionSaved": "Na-save sa iyong kasaysayan",
+    "view": "Tingnan",
+    "reflectionSaveFailed": "Hindi ma-save ang pagninilay na iyon",
+    "reflectionBody": "Nakatulong ito {{phrase}}. Gumaan ang pakiramdam ko pagkatapos.",
+    "phrases": {
+      "spiralling": "noong nagi-spiral ako",
+      "overwhelmed": "noong nalulula ako",
+      "ground": "sa pag-ground sa sarili ko",
+      "faraway": "noong pakiramdam ko ay malayo ako",
+      "anger": "noong galit ako",
+      "grief": "sa pagsama sa aking pagdadalamhati",
+      "cant_sleep": "noong hindi ako makatulog",
+      "numb": "noong wala akong maramdaman",
+      "anxious": "noong balisa ako",
+      "overthinking": "noong sobra akong nag-iisip",
+      "low": "noong malungkot ako",
+      "lonely": "noong nag-iisa ako",
+      "panicky": "noong nagpa-panic ako"
+    }
+  },
+  "actions": {
+    "spiralling": {
+      "coldWater": {
+        "label": "Magwisik ng malamig na tubig sa iyong mukha",
+        "body": "Ginugulat ang nervous system palabas sa paikot-ikot. Sapat na ang 10 segundo."
+      },
+      "stepOutside": {
+        "label": "Lumabas sandali nang isang minuto",
+        "body": "Ibang hangin, ibang liwanag. Kahit sa pintuan ay pwede na."
+      },
+      "coldReset": {
+        "label": "Subukan ang 30-segundong cold reset",
+        "body": "Isang guided na reset para kapag hindi sapat ang paghinga lang."
+      },
+      "callSomeone": {
+        "label": "Tumawag o mag-text sa isang tao",
+        "body": "Hindi kailangang tungkol dito. Ang marinig lang ang isang boses ay makapag-ground sa iyo."
+      },
+      "tryGrounding": {
+        "label": "Subukan na lang ang grounding",
+        "body": "5-4-3-2-1 gamit ang iyong pandama, isa-isa."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Sabihin kung ano ang paikot-ikot, nang malakas o i-type. Bumabagal ito kapag pinangalanan."
+      }
+    },
+    "overwhelmed": {
+      "stepOutside": {
+        "label": "Lumabas sandali nang isang minuto",
+        "body": "Umalis sa silid kung nasaan ang listahan, kahit saglit."
+      },
+      "drinkWater": {
+        "label": "Uminom ng isang buong baso ng tubig",
+        "body": "Maliit, kaya, tapos. Panalo na iyon sa ngayon."
+      },
+      "stretch": {
+        "label": "I-stretch ang iyong mga braso sa itaas ng ulo",
+        "body": "20 segundo. Ibaba ang mga balikat, bumuga habang ibinababa."
+      },
+      "tryGrounding": {
+        "label": "Subukan na lang ang grounding",
+        "body": "Bumalik sa iyong katawan bago ka bumalik sa listahan."
+      },
+      "writeLine": {
+        "label": "Sumulat ng isang linya lang",
+        "body": "Hindi ang plano. Ang pinakamaingay lang ngayon."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Hayaang may ibang tumulong mag-ayos ng tambak."
+      }
+    },
+    "ground": {
+      "holdCold": {
+        "label": "Humawak ng isang bagay na malamig",
+        "body": "Yelo, malamig na inumin, malamig na tubig sa iyong pulso."
+      },
+      "pressFeet": {
+        "label": "Idiin ang iyong mga paa sa sahig",
+        "body": "Pansinin ang aktuwal na pagdikit. Itulak pababa nang ilang segundo."
+      },
+      "nameSounds": {
+        "label": "Pangalanan ang tatlong tunog na naririnig mo",
+        "body": "Malapit, malayo, malapit muli. Hindi kailangang tukuyin ang mga ito."
+      },
+      "coldWaterTool": {
+        "label": "Malamig na tubig",
+        "body": "Mas mabilis mag-reset ang isang wisik sa mukha kaysa sa karamihan ng tool."
+      },
+      "slowerBreathing": {
+        "label": "Sumubok ng mas mabagal na pattern ng paghinga",
+        "body": "Mas mahabang pagbuga kaysa sa paglanghap, ilang round."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Sabihin nang malakas kung nasaan ka at kung ano ang nasa paligid mo."
+      }
+    },
+    "faraway": {
+      "holdTexture": {
+        "label": "Humawak ng isang bagay na may tekstura",
+        "body": "Isang tela, isang pader, ang sarili mong mga kamay. Pansinin ang detalye."
+      },
+      "sayNameDate": {
+        "label": "Sabihin nang malakas ang iyong pangalan at ang petsa ngayon",
+        "body": "Hinihila ka pabalik sa silid ng maliliit na katotohanan."
+      },
+      "splashWater": {
+        "label": "Magwisik ng malamig na tubig sa iyong mukha",
+        "body": "Isang matalas at pisikal na angkla pabalik sa iyong katawan."
+      },
+      "slowBodyScan": {
+        "label": "Mabagal na body scan",
+        "body": "Ilipat ang atensyon sa iyong katawan, bahagi por bahagi."
+      },
+      "stepOutside": {
+        "label": "Lumabas sandali nang isang minuto",
+        "body": "Mahihila ka pabalik ng sariwang hangin at bagong tanawin."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Ilarawan kung ano ang pakiramdam ng pagiging malayo ngayon."
+      }
+    },
+    "anger": {
+      "shakeHands": {
+        "label": "Ipagpag nang malakas ang iyong mga kamay",
+        "body": "15 segundo. Hayaang lumabas ang tensyon sa iyong mga kamay."
+      },
+      "stepOutside": {
+        "label": "Lumabas o pumunta sa ibang silid",
+        "body": "Nakatutulong ang paglayo sa trigger, kahit isang minuto lang."
+      },
+      "moveBody": {
+        "label": "Ilabas ito sa iyong katawan",
+        "body": "90 segundo ng kamao, paghinga, paggalaw."
+      },
+      "drinkWater": {
+        "label": "Uminom ng malamig na tubig",
+        "body": "Isang maliit na pisikal na reset habang humuhupa ang init."
+      },
+      "writeCantSay": {
+        "label": "Isulat ang hindi mo masabi",
+        "body": "Pribado. Walang makakakita. Ilabas ito sa pahina."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Sabihin kung ano ang lumampas sa hangganan, nang walang nanonood."
+      }
+    },
+    "grief": {
+      "sitWithPhoto": {
+        "label": "Umupo kasama ang isang larawan o bagay nila",
+        "body": "Walang gawaing kasama. Samahan lang ito nang isang minuto."
+      },
+      "stepOutside": {
+        "label": "Lumabas sandali nang isang minuto",
+        "body": "Hangin sa iyong mukha habang lumilipas ang alon."
+      },
+      "breatheWave": {
+        "label": "Huminga habang dumaraan ang alon na ito",
+        "body": "90 segundo ng mabagal at sinasaksihang paghinga."
+      },
+      "writeToThem": {
+        "label": "Sumulat ng isang bagay para sa kanila",
+        "body": "Isang liham na hindi ipapadala. Mananatiling pribado sa iyo."
+      },
+      "callSomeone": {
+        "label": "Tawagan ang isang taong nakakilala sa kanila",
+        "body": "Hindi mo kailangang ipaliwanag ang alon. Maaaring nararamdaman din nila ito."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Hayaang may kasama kang humawak sa alon na ito."
+      }
+    },
+    "cant_sleep": {
+      "letThoughtsOut": {
+        "label": "Ilabas ang mga iniisip sa papel",
+        "body": "Anumang gising pa sa isip mo. Maaari itong maghintay hanggang umaga."
+      },
+      "scanBody": {
+        "label": "Humiga nang tahimik at i-scan ang iyong katawan",
+        "body": "Mula ulo hanggang paa, dahan-dahan. Walang layunin kundi ang pumansin."
+      },
+      "getUp": {
+        "label": "Bumangon nang limang minuto",
+        "body": "Malamlam na ilaw, walang screen. Pagkatapos ay bumalik sa kama."
+      },
+      "breathe478": {
+        "label": "Huminga nang 4-7-8 nang anim na round",
+        "body": "Ang ritmong nagpapahiwatig ng pahinga."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Sabihin kung ano ang nagpupuyat sa iyo. Walang ibang gising para makarinig nito."
+      }
+    },
+    "numb": {
+      "holdColdTextured": {
+        "label": "Humawak ng isang bagay na malamig o may tekstura",
+        "body": "Pandama bago damdamin. Walang pressure na makaramdam ng higit pa."
+      },
+      "nameSound": {
+        "label": "Pangalanan ang isang bagay na naririnig mo",
+        "body": "Hayaang sapat na iyon."
+      },
+      "moveSlowly": {
+        "label": "Igalaw nang dahan-dahan ang iyong katawan nang isang minuto",
+        "body": "Mag-stretch, maglakad sa silid. Banayad, hindi nakapagpapasigla."
+      },
+      "writeLine": {
+        "label": "Sumulat ng isang linya tungkol sa pamamanhid",
+        "body": "Kahit ang \"Wala akong nararamdaman\" ay pwede."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Ilarawan ang pagkablangko nang hindi kailangang ayusin ito."
+      }
+    },
+    "anxious": {
+      "askNowOrLater": {
+        "label": "Itanong: ngayon ba, o baka mangyari?",
+        "body": "Ang tanong na pumuputol sa paikot-ikot."
+      },
+      "fourBreaths": {
+        "label": "Apat na mabagal na paghinga, mas mahaba ang pagbuga kaysa paglanghap",
+        "body": "Nagpapahiwatig ng kaligtasan sa katawan."
+      },
+      "writeWorry": {
+        "label": "Isulat ang pag-aalala sa isang pangungusap",
+        "body": "Sa pahina, tumitigil ito sa paglaki."
+      },
+      "stepOutside": {
+        "label": "Lumabas o magbukas ng bintana",
+        "body": "Mas mabilis binabago ng mas malamig na hangin ang estado kaysa sa pag-iisip."
+      },
+      "tryGrounding": {
+        "label": "Subukan na lang ang grounding",
+        "body": "Pumasok sa iyong pandama bago sa mga iniisip."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Pangalanan nang malakas kung ano ang nagtutulak dito."
+      }
+    },
+    "overthinking": {
+      "circuitBreak": {
+        "label": "Circuit break. 60 segundo",
+        "body": "Tumayo, ipagpag, tumingin sa kabilang dulo ng silid."
+      },
+      "writeLoop": {
+        "label": "Isulat ang paikot-ikot na iniisip",
+        "body": "Ilabas muna bago mo subukang putulin."
+      },
+      "setTimeSlot": {
+        "label": "Bigyan ng takdang oras ang iniisip",
+        "body": "\"Iisipin ko ito nang 6pm.\" Pagkatapos ay iwan ito roon."
+      },
+      "doTask": {
+        "label": "Gumawa ng isang maliit at pisikal na gawain",
+        "body": "Paghuhugas ng pinggan, pag-aayos, maikling paglalakad. Pinuputol ng katawan ang paikot-ikot."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Tingnan kung ano ang nasa ilalim ng paikot-ikot."
+      }
+    },
+    "low": {
+      "oneActOfCare": {
+        "label": "Isang maliit na paraan ng pag-aalaga",
+        "body": "Tubig, init, maikling paglalakad. Isa lang."
+      },
+      "nameWeight": {
+        "label": "Pangalanan ang bigat ngayong araw sa isang salita",
+        "body": "Hindi mo kailangang ipaliwanag ito."
+      },
+      "messagePerson": {
+        "label": "Mag-message sa isang tao, dalawang linya",
+        "body": "Hindi kailangang sabihing malungkot ka. Ang pakikipag-ugnayan ang mahalaga."
+      },
+      "writeWhatHelps": {
+        "label": "Isulat kung ano ang makatutulong ngayon",
+        "body": "Kahit \"Hindi ko alam.\""
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Isang lugar para ilagay ang bigat."
+      }
+    },
+    "lonely": {
+      "writeLetter": {
+        "label": "Isulat ang liham na hindi ipapadala",
+        "body": "Para sa kung sino talaga ang nami-miss mo."
+      },
+      "sendMessage": {
+        "label": "Magpadala ng isang mensahe, walang ibang pakay",
+        "body": "Sa isang taong matagal mo nang hindi nakakausap."
+      },
+      "beAroundPeople": {
+        "label": "Makisama sa mga tao nang hindi nag-uusap",
+        "body": "Isang café, isang upuan sa parke, isang tindahan. Mahalaga ang pagiging malapit."
+      },
+      "sitInCircle": {
+        "label": "Umupo sa isang Circle",
+        "body": "Ibang tao, parehong uri ng linggo."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Hindi kapalit ng tunay na koneksyon. Isang presensya lang sa ngayon."
+      }
+    },
+    "panicky": {
+      "coldWater": {
+        "label": "Malamig na tubig sa iyong mukha o pulso",
+        "body": "Pinapagana ang dive reflex. Pinakamabilis na reset ng katawan."
+      },
+      "pressFeet": {
+        "label": "Idiin nang malakas ang iyong mga paa sa sahig",
+        "body": "Damhin ang lupa. Pisikal kang ligtas ngayon."
+      },
+      "breatheOut": {
+        "label": "Bumuga nang mas matagal kaysa sa paglanghap",
+        "body": "Lumanghap nang 4. Bumuga nang 8. Hanggang lumipas ang alon."
+      },
+      "tryGrounding": {
+        "label": "Subukan na lang ang grounding",
+        "body": "Mga pandama, isa-isa."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Samahan ang isang tao habang lumilipas ito."
+      }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Bumuga nang mas matagal",
+        "body": "Lumanghap nang 4, bumuga nang 6. Ilang round pa."
+      },
+      "coldWater": {
+        "label": "Malamig na tubig sa iyong mukha o pulso",
+        "body": "Nakatutulong ang pagpapalamig na pabagalin ang puso."
+      },
+      "sitDown": {
+        "label": "Umupo at sumandal",
+        "body": "Hayaang ang upuan ang humawak sa iyong bigat."
+      },
+      "tryGrounding": {
+        "label": "Subukan ang grounding",
+        "body": "Mga pandama, isa-isa."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Samahan ang isang tao habang humuhupa ito."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Maglakad nang mabilis nang limang minuto",
+        "body": "Kahit pataas-pababa sa hagdan ay pwede na."
+      },
+      "wallPush": {
+        "label": "Itulak muli ang pader",
+        "body": "Sampung segundo, tatlong beses."
+      },
+      "doNextStep": {
+        "label": "Simulan ang maliit na bagay na pinili mo",
+        "body": "Ang unang minuto lang nito."
+      },
+      "tryGrounding": {
+        "label": "Subukan ang grounding",
+        "body": "Mga pandama, isa-isa."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Pag-usapan kung ano ang nagpapabalisa sa iyo."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Hamunin nang maayos ang iniisip",
+        "body": "Isang pagsusuri sa iniisip nang hakbang-hakbang."
+      },
+      "askSomeone": {
+        "label": "Magtanong sa isang taong pinagkakatiwalaan mo",
+        "body": "\"Sa tingin mo, saan ako magaling?\""
+      },
+      "writeWins": {
+        "label": "Isulat ang tatlong bagay na nagawa mo",
+        "body": "Kahit anong laki. Itago ang listahan."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Pag-usapan ang pagdududa kasama ang isang tao."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Manatili sa tahimik na lugar nang mas matagal",
+        "body": "Walang pagmamadaling bumalik."
+      },
+      "headphones": {
+        "label": "Headphones o earplugs",
+        "body": "Katahimikan, o isang kalmadong tunog nang paulit-ulit."
+      },
+      "dimLights": {
+        "label": "Padilimin ang ilaw o screen",
+        "body": "Hinaan nang husto ang liwanag."
+      },
+      "tryGrounding": {
+        "label": "Subukan ang grounding",
+        "body": "Mga pandama, isa-isa."
+      },
+      "talkToThera": {
+        "label": "Makipag-usap kay Thera",
+        "body": "Isang kalmadong lugar para pag-usapan ito."
+      }
+    }
+  },
+  "anxious": {
+    "headingPlain": "Sinusubukan kang protektahan ng pagkabalisa.",
+    "headingEmphasis": "Bagalan natin ito.",
+    "subtitle": "Isang hakbang sa bawat pagkakataon. Hindi mo kailangang pakalmahin ang lahat nang sabay-sabay.",
+    "quote": "Totoo ang damdamin. Maaaring mas maliit ang nagtutulak dito kaysa sa nakikita ngayon.",
+    "stepLabel": "hakbang {{step}} sa 3",
+    "step0Prompt": "Pangalanan kung ano ang ikinababalisa mo. Isang pangungusap. Ang bagay lang.",
+    "step0Placeholder": "Balisa ako tungkol sa…",
+    "next": "Susunod",
+    "step1Prompt": "Nangyayari ba ito ngayon, o pag-aalala ito tungkol sa maaaring mangyari?",
+    "optionNow": "Nangyayari ito ngayon",
+    "optionLater": "Pag-aalala ito tungkol sa maaaring mangyari",
+    "step2PromptLater": "Kung gayon, wala pa ito rito. Huminga nang apat na beses nang dahan-dahan, pagkatapos ay balikan ito.",
+    "step2PromptNow": "Kung gayon, harapin natin ito nang may mas mabagal na katawan. Apat na mabagal na paghinga.",
+    "breatheIn": "lumanghap",
+    "breatheOut": "bumuga",
+    "breathCount": "paghinga {{current}} sa {{total}}",
+    "thatsEnough": "sapat na iyon",
+    "tryGrounding": "Subukan ang grounding",
+    "talkToThera": "Makipag-usap kay Thera",
+    "done": "Napabagal mo ito nang kaunti.",
+    "howItWorks": "Pangalanan kung ano ang umiikot, pagpasyahan kung kailangan ka nito ngayon o maaaring maghintay, pagkatapos ay pabagalin ang iyong paghinga nang ilang round. Madalas humuhupa ang pagkabalisa kapag may mapupuntahan na ang iniisip."
+  },
+  "numb": {
+    "headingPlain": "Proteksyon ang pamamanhid.",
+    "headingEmphasis": "Samahan natin ito nang marahan.",
+    "subtitle": "Hindi mo kailangang makaramdam ng higit pa. Pansinin lang kung ano ang naririto.",
+    "quote": "Hindi kawalan ang pamamanhid. Ito ang isip na humihingi ng pahinga. Pinapayagan iyon.",
+    "promptSee": "Pansinin ang isang bagay na nakikita mo",
+    "promptSeeBody": "Pangalanan lang ito nang malakas. Kahit ano.",
+    "promptTouch": "Damhin ang isang bagay gamit ang iyong mga kamay",
+    "promptTouchBody": "Tekstura, temperatura, bigat.",
+    "promptHear": "Isang tunog na naririnig mo ngayon",
+    "promptHearBody": "Hayaang sapat na iyon.",
+    "skippable": "Maaaring laktawan ang bawat isa.",
+    "noteLabel": "Ano ang pakiramdam ng pamamanhid sa iyong katawan ngayong araw?",
+    "notePlaceholder": "Walang pressure. Pwede na ang isang salita.",
+    "talkToThera": "Makipag-usap kay Thera",
+    "thatsEnough": "Sapat na iyon",
+    "done": "Nanatili ka rito. Mahalaga iyon.",
+    "howItWorks": "Proteksyon ang pamamanhid, hindi problemang kailangang ayusin agad. Maliliit at walang-pressure na paghikayat ito tungo sa muling pagkaramdam. Pansinin ang isang bagay, huwag pilitin ang anuman."
+  },
+  "low": {
+    "headingPlain": "Pinapayagan ang lungkot.",
+    "headingEmphasis": "Narito lang tayo sandali.",
+    "subtitle": "Hindi mo kailangang gumaan ang pakiramdam ngayon. Kaunting hindi pag-iisa lang.",
+    "quote": "Hindi nangangahulugang mali ang lungkot. Nangangahulugan ito na may mabigat at alam iyon ng iyong katawan.",
+    "weightLabel": "Pangalanan ang bigat ngayong araw",
+    "weightHint": "Isang salita. Hindi mo kailangang ipaliwanag.",
+    "weightPlaceholder": "isang salita",
+    "careLabel": "Isang maliit na paraan ng pag-aalaga",
+    "careHint": "Tubig, init, maikling paglalakad. Isa lang.",
+    "careWater": "Isang basong tubig",
+    "careWarm": "Isang bagay na mainit",
+    "careWalk": "Maikling paglalakad",
+    "careLieDown": "Humiga nang sampung minuto",
+    "helpsLabel": "Isulat kung ano ang makatutulong ngayon",
+    "helpsHint": "Kahit \"Hindi ko alam\" lang.",
+    "closingQuote": "Lumilipas ang malulungkot na araw. Hindi mo kailangang madaliin ang mga ito.",
+    "talkToThera": "Makipag-usap kay Thera",
+    "saveAndSit": "I-save at manatili rito",
+    "saving": "Sine-save…",
+    "whatYouSaid": "Ang sinabi mo",
+    "todayFelt": "Pakiramdam ngayong araw ay {{weight}}. Nadala na iyon, at nakasulat na ngayon.",
+    "careSaid": "Ang iyong isang paraan ng pag-aalaga: {{care}}. Mahalaga ang maliit ngayong araw.",
+    "savedNote": "Na-save sa iyong journal, kaya bahagi ang araw na ito ng sinusubaybayan ng Theralink para sa iyo.",
+    "twoMinuteReset": "Isang dalawang minutong reset",
+    "seeJournal": "Tingnan ang iyong journal",
+    "howItWorks": "Pagpapangalan sa bigat, pagpili ng isang maliit na paraan ng pag-aalaga, at pagtatala ng nakatulong dati. Hindi para agad pagaanin ang iyong mood, kundi para masaksihan ka ng sarili mo ngayong araw."
+  },
+  "overthinking": {
+    "headingPlain": "Paikot-ikot ang iyong utak.",
+    "headingEmphasis": "Putulin natin ang siklo.",
+    "subtitle": "Ilabas ang mga iniisip. Pagkatapos ay puputulin natin ang paikot-ikot.",
+    "quote": "Ano ang iniisip na paulit-ulit na bumabalik? Isulat ito rito. Ilabas ito sa iyong isip at ilagay sa pahina.",
+    "placeholder": "Paulit-ulit kong iniisip ang…",
+    "circuitBreak": "Circuit break. 60 segundo",
+    "circuitBreakBody": "Pisikal na pagputol ng pattern. Tumayo, ipagpag ito.",
+    "talkToThera": "Makipag-usap kay Thera",
+    "whatsUnderneath": "Ano ang nasa ilalim?",
+    "breakStep1": "Tumayo.",
+    "breakStep2": "Ipagpag nang malakas ang iyong mga kamay.",
+    "breakStep3": "Iikot paatras ang iyong mga balikat, dalawang beses.",
+    "breakStep4": "Tumingin sa isang bagay sa kabilang dulo ng silid.",
+    "breakStep5": "Isang mahabang pagbuga. Umupo muli.",
+    "circuitBreakLabel": "circuit break",
+    "thatsEnough": "sapat na iyon",
+    "done": "Naputol na ang paikot-ikot sa ngayon.",
+    "doneBody": "Kung magsimula itong muli, normal iyon. Alam mo na kung paano ito putulin.",
+    "writtenLabel": "Ang isinulat mo",
+    "saveForLater": "I-save lang ito",
+    "savedToast": "Na-save. Makikita mo ito sa iyong Saved Work.",
+    "tryExerciseNow": "Subukan ang ehersisyong pampakalma",
+    "savedHeading": "Nakasulat na iyan.",
+    "savedBody": "Hindi ito kailangang manatili sa isip mo ngayon. Balikan ito kahit kailan ka handa.",
+    "underneathHeading": "Salamat sa paglalim pa.",
+    "underneathBody": "Anuman ang nahanap mo, naka-save ito. Maaari mo itong ituloy anumang oras.",
+    "howItWorks": "Isulat ito para mailabas sa iyong isip. Pagkatapos, kung gusto mo, ang 60-segundong circuit break ay nagbibigay sa iyong katawan ng pisikal na gagawin sa halip na paikot-ikot. Parehong available ang pagsusulat at ang ehersisyo; hindi hadlang ang isa sa isa."
+  },
+  "overwhelmed": {
+    "settleHeading": "Bagalan muna natin ang paghinga.",
+    "offloadHeadingPlain": "Ilapag ang ilang",
+    "offloadHeadingEmphasis": "bagay",
+    "offloadHeadingTail": "dito",
+    "planHeading": "Magsimula rito.",
+    "parkedHeading": "Nailapag na ito.",
+    "settleSubtitle": "Walang kailangang pagpasyahan. Sundan lang ang bilog.",
+    "offloadSubtitle": "I-type ang dinadala mo. Pipiliin ng Theralink kung saan magsisimula.",
+    "breatheInLabel": "Lumanghap…",
+    "hold": "Pigilan",
+    "breatheOutLabel": "Bumuga…",
+    "skipAhead": "Lumaktaw",
+    "placeholder": "isang bagay sa bawat linya…",
+    "addAnother": "Magdagdag pa…",
+    "tellMeWhereToStart": "Sabihin sa akin kung saan magsisimula",
+    "orLeaveItDone": "O iwan na lang ito rito at tapos na",
+    "thinkingLabel": "Inaalam ang isang bagay na pinakamahalaga…",
+    "theOneToHold": "Ang hahawakan ngayong araw",
+    "yourNextStep": "Ang iyong susunod na hakbang",
+    "okayStartThere": "Sige, doon ako magsisimula",
+    "somethingElseWrite": "Iba na lang. Isulat ito",
+    "backToList": "Bumalik sa listahan",
+    "parkedBody": "Hindi mo kailangang balikan ang alinman dito ngayong gabi.",
+    "pageMeta": {
+      "title": "Ilapag ang ilang bagay. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Maglaan ng limang minuto sa unang maliit na bahagi ng \"{{pick}}\". Wala nang iba ngayong araw.",
+      "stepDefault": "Uminom ng isang basong tubig, pagkatapos ay gawin ang isang bagay na nasa harap mo na.",
+      "why": "Sapat na ang maliit sa ngayon."
+    },
+    "howItWorks": "Isang mabagal na paghinga muna, kasabay ng paglaki at pagliit ng bilog. Walang kailangang isipin. Pagkatapos ay ilalabas mo ang bumibigat sa iyo at tutulungan ka naming pumili ng isang bagay lang na sisimulan."
+  },
+  "spiralling": {
+    "heading": "Bagalan natin ito nang magkasama",
+    "breatheIn": "lumanghap",
+    "hold": "pigilan",
+    "breatheOut": "bumuga",
+    "extendAria": "Dagdagan ng apat na round",
+    "roundLabel": "round {{round}} sa {{target}}. Pindutin ang bilog para sa higit pa",
+    "tryGrounding": "Subukan na lang ang grounding",
+    "talkToThera": "Makipag-usap kay Thera",
+    "done": "Iyan ang {{target}} na round.",
+    "doneBody": "Pansinin ang iyong mga balikat. Pansinin ang iyong panga.",
+    "howItWorks": "Ito ang 4-7-8 na paghinga. Lumanghap nang 4, pigilan nang 7, bumuga nang 8. Pinababagal ng mahabang pagbuga ang tibok ng iyong puso at sinasabi sa iyong katawan na ligtas nang tumigil sa pag-spiral."
+  },
+  "grief": {
+    "heading": "Dumarating ang pagdadalamhati nang paalon-alon, hindi nang paisa-isang yugto",
+    "subtitle": "maaaring mas mabigat ngayong araw, o mas magaan, o kakaiba. Pinapayagan ang lahat ng ito.",
+    "quote": "Hindi mo kailangang gumawa ng kahit ano rito. Pero kung gusto mo, may tatlong maliliit na bagay na naghihintay.",
+    "memoryTitle": "Samahan ang isang alaala",
+    "memoryBody": "Isang larawan, isang amoy, isang sandaling ikatatawa sana nila.",
+    "letterTitle": "Sumulat ng isang bagay para sa kanila",
+    "letterBody": "Isang liham na hindi ipapadala. Mananatiling pribado sa iyo.",
+    "breatheTitle": "Huminga habang dumaraan ang alon na ito",
+    "breatheBody": "90 segundo ng mabagal at sinasaksihang paghinga.",
+    "talkToThera": "Makipag-usap kay Thera",
+    "footer": "o umupo lang dito. Sapat na ang kandila.",
+    "howItWorks": "Walang pag-aayos sa pagdadalamhati, pagdaan lamang dito. Piliin ang anumang kaya mo ngayon. Pagsama sa isang alaala, pagsulat ng hindi mo nasabi, o paghinga lang nang isang minuto.",
+    "checkInCta": "Kumusta na ang pakiramdam ko ngayon?"
+  },
+  "cant_sleep": {
+    "headingPlain": "Mahaba ang gabi.",
+    "headingEmphasis": "Gawin natin itong mas malambot.",
+    "subtitle": "Hindi mo kailangang pilitin ang pagtulog. Dahan-dahan nating lapitan ito.",
+    "quote": "Ilapag ang mga iniisip dito. Hindi kailangan ng gabi na lutasin mo ang anuman.",
+    "progressNote": "{{count}} sa {{total}} na iyan. Susunod: {{next}}.",
+    "toolBreathLabel": "4-7-8 na paghinga para sa tulog",
+    "toolBreathBody": "Ang ritmong nagpapahiwatig ng pahinga",
+    "toolDumpLabel": "Ilabas ang laman ng isip bago matulog",
+    "toolDumpBody": "Ibuhos ang isip sa pahina",
+    "toolScanLabel": "Body scan, dahan-dahan",
+    "toolScanBody": "Mula ulo hanggang paa. Hayaang magpahinga ang bawat bahagi.",
+    "doneSuffix": " · tapos",
+    "talkToThera": "Makipag-usap kay Thera",
+    "justBreathe": "Huminga lang",
+    "breatheIn": "lumanghap",
+    "hold": "pigilan",
+    "breatheOut": "bumuga",
+    "roundOf6": "round {{round}} sa 6",
+    "thatsEnough": "sapat na iyon",
+    "brainDumpHeading": "Ilapag ang mga iniisip dito.",
+    "brainDumpBody": "Hindi kailangan ng gabi na lutasin mo ang anuman. Mananatili ito sa screen na ito.",
+    "brainDumpPlaceholder": "Anumang gising pa sa isip mo…",
+    "leaveItHere": "Iwan ito rito ngayong gabi",
+    "bodyScanLabel": "body scan",
+    "letPartRest": "Hayaang magpahinga ang {{part}}.",
+    "scanProgress": "{{current}} sa {{total}} · walang gagawin kundi pumansin",
+    "scanPart1": "iyong noo",
+    "scanPart2": "iyong panga",
+    "scanPart3": "iyong mga balikat",
+    "scanPart4": "iyong mga braso at kamay",
+    "scanPart5": "iyong dibdib",
+    "scanPart6": "iyong tiyan",
+    "scanPart7": "iyong balakang",
+    "scanPart8": "iyong mga binti",
+    "scanPart9": "iyong mga paa",
+    "done": "Sapat na iyan para ngayong gabi.",
+    "doneBody": "Hayaang pumikit ang iyong mga mata kapag gusto na nila.",
+    "howItWorks": "Tatlong mabagal na tool para sa isip na hindi tumitigil: paghingang may takdang bilis, pagsusulat ng paikot-ikot, o isang body scan na naglalakad sa iyong atensyon sa bawat bahagi mo hanggang sapat na itong bumigat para magpahinga."
+  },
+  "ground": {
+    "sense5Name": "bagay na nakikita mo",
+    "sense5Hint": "pangalanan ang mga ito nang malakas kung kaya mo",
+    "sense4Name": "bagay na nahahawakan mo",
+    "sense4Hint": "damhin ang bawat isa nang dahan-dahan",
+    "sense3Name": "bagay na naririnig mo",
+    "sense3Hint": "malalapit na tunog, malalayong tunog",
+    "sense2Name": "bagay na naaamoy mo",
+    "sense2Hint": "o alalahanin ang isang amoy",
+    "sense1Name": "bagay na nalalasahan mo",
+    "sense1Hint": "isang paghinga, isang lasa",
+    "headingPlain": "Bumalik sa iyong",
+    "headingEmphasis": "katawan",
+    "countdown": "5. 4. 3. 2. 1. Kasimbagal ng kailangan mo.",
+    "tapWhenReady": "Pindutin kapag handa ›",
+    "tapToContinue": "pindutin ang naka-highlight na card para magpatuloy",
+    "done": "Narito ka.",
+    "coldWater": "Malamig na tubig",
+    "talkToThera": "Makipag-usap kay Thera",
+    "howItWorks": "Ang 5-4-3-2-1 na technique: pangalanan ang 5 bagay na nakikita mo, 4 na nahahawakan mo, 3 na naririnig mo, 2 na naaamoy mo, 1 na nalalasahan mo. Sa ganoong pagkakasunod-sunod. Hinihila ng pagdaan sa mga pandama ang iyong atensyon palabas sa iyong isip at pabalik sa silid."
+  },
+  "faraway": {
+    "heading": "Hanapin natin ang daan pabalik, nang dahan-dahan",
+    "subtitle": "walang pagmamadali. Narito ka. Isang angkla sa bawat pagkakataon.",
+    "anchor01Label": "Angkla 01",
+    "anchor01Prompt": "Pangalanan kung nasaan ka.",
+    "anchor01Placeholder": "Nasa…",
+    "anchor02Label": "Angkla 02",
+    "anchor02Prompt": "Humanap ng matinding pandama.",
+    "anchor02Body": "Malamig na tubig. Matapang na lasa. Idiin ang iyong mga paa sa sahig.",
+    "anchor02Placeholder": "Ano ang napansin mo?",
+    "anchor03Label": "Angkla 03",
+    "anchor03Prompt": "Isang pangungusap na totoo ngayon.",
+    "anchor03Placeholder": "Narito ako. Ito ang ngayon.",
+    "slowBodyScan": "Mabagal na body scan",
+    "talkToThera": "Makipag-usap kay Thera",
+    "stepProgress": "Hakbang {{current}} sa {{total}}",
+    "skipStep": "Laktawan ang hakbang na ito",
+    "continueStep": "Magpatuloy",
+    "howItWorks": "Tatlong maliliit na angkla pabalik sa silid: pangalanan kung nasaan ka, pansinin ang isang bagay na totoo pa rin, at isulat ito. Humuhupa ang dissociation kapag may totoong mahahawakan ang iyong pandama."
+  },
+  "anger": {
+    "menuHeadingPlain": "Ang galit ay",
+    "menuHeadingStrong": "impormasyon",
+    "menuHeadingTail": ". Ilabas natin ito.",
+    "menuSubtitle": "hindi mo kailangang maging kalmado. Kailangan mong maging ligtas.",
+    "menuQuote": "May lumampas sa hangganan. Sinasabi sa iyo ng iyong katawan na mahalaga iyon.",
+    "moveTitle": "Ilabas ito sa iyong katawan",
+    "moveBody": "90 segundo. Kamao, paghinga, paggalaw.",
+    "writeTitle": "Isulat ang hindi mo masabi",
+    "writeBody": "pribado. Walang makakakita nito.",
+    "underneathTitle": "Ano ang nasa ilalim?",
+    "underneathBody": "pagkatapos ng init. Sakit, takot, kawalan ng magawa.",
+    "talkToThera": "Makipag-usap kay Thera",
+    "needSpace": "Kailangan ko lang ng espasyo",
+    "movePrompt1": "higpitan ang kamao. Pigain",
+    "movePrompt2": "bitawan. Bumuga nang malakas",
+    "movePrompt3": "ipagpag ang iyong mga kamay",
+    "movePrompt4": "idiin ang mga paa sa sahig",
+    "movePrompt5": "isang malalim na paghinga",
+    "restBreathe": "magpahinga. Huminga.",
+    "stop": "Ihinto",
+    "writeDisclaimer": "hindi ito kailanman aalis sa iyong device. Walang nase-save.",
+    "writePlaceholder": "sabihin mo ang lahat. Walang tao rito.",
+    "clearAndClose": "i-clear at isara",
+    "whatsUnderneathArrow": "ano ang nasa ilalim? →",
+    "stepProgress": "Hakbang {{current}} sa {{total}}",
+    "skipStep": "Laktawan ang hakbang na ito",
+    "underneathHeading": "Sa ilalim ng init. Ano pa ang naroon?",
+    "underneathWord1": "sakit",
+    "underneathWord2": "takot",
+    "underneathWord3": "kawalan ng magawa",
+    "underneathWord4": "pagdadalamhati",
+    "underneathWord5": "hiya",
+    "underneathWord6": "hindi natugunang pangangailangan",
+    "namingEnough": "sapat na ang pagpapangalan. Walang kailangang sagot.",
+    "howItWorks": "Kailangan ng galit ng mapupuntahan bago ito makapagsalita. Igalaw ang iyong katawan nang 90 segundo, magsulat nang walang sinasala, o pangalanan ang nasa ilalim nito. Alinman ang pinakatotoo ngayon.",
+    "imDone": "Tapos na ako"
+  },
+  "lonely": {
+    "headingPlain": "Tunay na kirot ang pag-iisa.",
+    "headingEmphasis": "Huwag nating ikunwaring wala ito.",
+    "subtitle": "Ang pag-miss sa isang tao ay nangangahulugang mahalaga ang koneksyon.",
+    "quote": "Hindi mo kailangan ng silid na puno ng tao. Isang tapat na bagay lang na sinabi nang malakas.",
+    "writeLetterTitle": "Isulat ang liham na hindi ipapadala",
+    "writeLetterBody": "Para sa kung sino talaga ang nami-miss mo. Hindi ito kailangang ipadala kailanman.",
+    "dearPrefix": "Mahal kong…",
+    "letterPlaceholder": "Ang sasabihin mo kung walang magiging kahihinatnan.",
+    "keepItUnsent": "Itago ito rito, hindi ipinadala",
+    "connectionTitle": "Isang maliit na koneksyon, sa totoong buhay",
+    "connectionBody": "Magpadala ng isang mensahe sa isang taong matagal mo nang hindi nakakausap. Walang ibang pakay. Sapat na ang dalawang linya.",
+    "sitInCircle": "O makisama sa ibang tao sa isang Circle",
+    "talkToThera": "Makipag-usap kay Thera",
+    "talkToTheraBody": "Hindi kapalit ng tunay na koneksyon. Isang presensya lang sa ngayon.",
+    "enoughForNow": "sapat na iyan sa ngayon",
+    "done": "Nasabi mo ito sa isang lugar. Hindi iyon walang halaga.",
+    "howItWorks": "Tatlong hakbang, isa-isa: isulat ang sasabihin mo sa isang tao, kahit hindi mo ito ipadala; pagkatapos ay abutin ang isang maliit na koneksyon sa totoong buhay; pagkatapos ay pag-usapan ito kasama si Thera, laging narito pagkatapos. Lumaktaw kahit kailan mo kailangan.",
+    "stepProgress": "Hakbang {{current}} sa {{total}}",
+    "skipStep": "Laktawan ang hakbang na ito"
+  },
+  "panicky": {
+    "headingPlain": "Nag-aalarma ang iyong katawan.",
+    "headingEmphasis": "Ibaba natin ito.",
+    "subtitle": "Pisikal ito. Uunahin natin itong harapin sa pisikal na paraan.",
+    "quote": "Maling alarma ang panic. Pero hindi pa iyon alam ng katawan. Tulungan itong maramdamang ligtas.",
+    "anchor1Label": "Malamig na tubig sa iyong mukha o pulso",
+    "anchor1Body": "Pinapagana ang dive reflex. Pinababagal ang tibok ng puso. Gawin muna ito.",
+    "anchor2Label": "Idiin nang malakas ang iyong mga paa sa sahig",
+    "anchor2Body": "Damhin ang lupa. Pisikal kang ligtas ngayon.",
+    "anchor3Label": "Bumuga nang mas matagal kaysa sa paglanghap",
+    "anchor3Body": "Lumanghap nang 4. Bumuga nang 8. Ulitin hanggang lumipas ang alon.",
+    "breathInCount": "lumanghap… 4",
+    "breathOutCount": "bumuga… 8",
+    "doneNext": "Tapos, susunod",
+    "waveIsPassing": "Lumilipas na ang alon",
+    "closingQuote": "Lilipas ang alon. Palagi itong lumilipas.",
+    "talkToThera": "Makipag-usap kay Thera",
+    "needGrounding": "Kailangan ko ng grounding",
+    "done": "Lilipas ang alon. Palagi itong lumilipas.",
+    "howItWorks": "Ang panic ay isang estado ng katawan, hindi problema sa pag-iisip. Direktang kumikilos sa katawan ang tatlong ito: magpalamig, damhin ang iyong mga paa sa lupa, pagkatapos ay pabagalin ang iyong paghinga, sa ganoong pagkakasunod-sunod."
+  },
+  "newMoments": {
+    "doneNext": "Tapos, susunod",
+    "skipStep": "Laktawan ang hakbang na ito",
+    "breatheIn": "Lumanghap",
+    "breatheOut": "Bumuga",
+    "privateNote": "Ikaw lamang ang makakakita nito maliban kung piliin mong ibahagi ito."
+  },
+  "racing_heart": {
+    "headingPlain": "Mabilis ang tibok ng iyong puso.",
+    "headingEmphasis": "Pabagalin natin ito nang magkasama.",
+    "subtitle": "Apat na maiikling hakbang. Mga dalawang minuto.",
+    "safety": "Kung may sakit o diin ka sa dibdib, hindi ka makahinga, o pakiramdam mo ay hihimatayin ka, tumawag kaagad sa mga serbisyong pang-emergency.",
+    "safetyLink": "Humingi ng agarang tulong",
+    "howItWorks": "Karaniwang tugon sa stress ang mabilis na tibok ng puso. Ang pagbuga nang mas matagal kaysa sa paglanghap ay nagsasabi sa iyong katawan na ligtas ito, at kadalasang bumabagal ang puso sa loob ng ilang minuto.",
+    "step1Label": "Ilagay ang isang kamay sa iyong dibdib",
+    "step1Body": "Damhin ang pagtibok nito. Hindi mo pa ito kailangang baguhin, pansinin lang.",
+    "step2Label": "Bumuga nang dahan-dahan, na parang sa isang straw",
+    "step2Body": "Lumanghap sa ilong nang 4. Bumuga sa labi nang 6. Sundan ang bilog nang ilang round.",
+    "step3Label": "Ibaba ang iyong mga balikat at iluwag ang iyong panga",
+    "step3Body": "Hayaang bumagsak ang iyong mga balikat. Iluwag ang pagkakakagat ng ngipin. Buksan ang iyong mga kamay.",
+    "step4Label": "Pansinin ang pagkalma nito",
+    "step4Body": "Hindi kailangang kalmado ang iyong puso, bahagyang mas mabagal lang. Ituloy ang mahabang pagbuga hangga't kailangan mo.",
+    "finish": "Bumabagal na ito",
+    "done": "Kumakalma na ang iyong katawan. Magaling sa pananatili rito."
+  },
+  "restless": {
+    "headingPlain": "Hindi ka mapakali.",
+    "headingEmphasis": "Bigyan natin ng mapupuntahan ang enerhiyang iyan.",
+    "subtitle": "Gumalaw muna, pagkatapos ay pumili ng isang maliit na bagay na gagawin.",
+    "howItWorks": "Ang pagkabalisang hindi mapakali ay enerhiyang walang mapuntahan. Nagagamit ng kaunting sinasadyang paggalaw ang bahagi nito, at ang pagpapangalan sa isang susunod na hakbang ay nagbibigay ng direksyon sa natitira.",
+    "step1Label": "Ipagpag ang iyong mga kamay at braso",
+    "step1Body": "Ipagpag ang mga ito nang maluwag nang mga 20 segundo. Talagang medyo nakakatawa ang pakiramdam nito.",
+    "step2Label": "Itulak ang isang pader",
+    "step2Body": "Idiin ang dalawang palad sa pader nang pinakamalakas na kaya mo nang 10 segundo, pagkatapos ay bitawan. Gawin ito nang tatlong beses.",
+    "step3Label": "Gumawa ng sampung mabagal na hakbang",
+    "step3Body": "Maglakad nang dahan-dahan, nang sinasadya. Damhin ang iyong sakong, pagkatapos ang iyong mga daliri sa paa, sa bawat hakbang.",
+    "step4Label": "Pumili ng isang maliit na bagay na susunod na gagawin",
+    "step4Body": "Isang bagay na masisimulan mo sa susunod na limang minuto. Panatilihin itong maliit.",
+    "step4Placeholder": "Susunod, gagawin ko ang…",
+    "finish": "Handa na ako",
+    "done": "May mapupuntahan na ngayon ang bahagi ng enerhiyang iyon."
+  },
+  "self_doubt": {
+    "headingPlain": "Pinagdududahan mo ang iyong sarili.",
+    "headingEmphasis": "Tingnan natin nang mas malapit ang iniisip.",
+    "subtitle": "Isulat ito, suriin ito, pagkatapos ay sagutin ito nang mabait.",
+    "howItWorks": "Parang sigurado ang pagdududa sa sarili, pero ito ay isang iniisip, hindi katotohanan. Ang pagsusulat nito ay naglalagay ng kaunting distansya sa pagitan mo at nito, para masuri mo ito gaya ng gagawin mo para sa isang taong mahalaga sa iyo.",
+    "step1Label": "Ano ang sinasabi ng pagdududa?",
+    "step1Body": "Isulat ito nang eksakto kung paano ito tumutunog sa iyong isip.",
+    "step1Placeholder": "Hindi ako sapat para…",
+    "step2Label": "Katotohanan ba ito o damdamin?",
+    "step2Body": "Totoo at masakit ang pakiramdam na hindi ka sapat. Hindi ito patunay na hindi ka sapat. Basahin muli ang iyong mga salita bilang damdamin.",
+    "step3Label": "Ano ang sasabihin mo sa isang kaibigan?",
+    "step3Body": "Kung sinabi ito sa iyo ng isang kaibigan tungkol sa kanilang sarili, paano mo sila sasagutin?",
+    "step3Placeholder": "Sasabihin ko sa kanila na…",
+    "step4Label": "Isang bagay na nagawa mo na mahalaga",
+    "step4Body": "Isang bagay na nakaya mo, natutunan o nalampasan, gaano man kaliit.",
+    "step4Placeholder": "Nagawa ko na ang…",
+    "finish": "Sapat na iyan sa ngayon",
+    "done": "Iniisip pa rin ang pagdududa. Nasagot mo na ito."
+  },
+  "sensory_overload": {
+    "headingPlain": "Sobrang ingay at sobrang liwanag ng lahat.",
+    "headingEmphasis": "Hinaan natin ang mga bagay.",
+    "subtitle": "Bawasan ang pumapasok, pagkatapos ay hayaang kumalma ang iyong katawan.",
+    "howItWorks": "Kapag mas maraming tunog, liwanag o galaw kaysa sa kayang ayusin ng iyong utak, itinuturing nito itong banta. Ang pagbabawas sa pumapasok, at ang mabagal na paghinga pagkatapos, ay nagpapakalma sa iyong nervous system.",
+    "step1Label": "Hinaan ang mga bagay",
+    "step1Body": "Hinaan ang tunog, padilimin ang screen o ang mga ilaw, o magsuot ng headphones kung mayroon ka.",
+    "step2Label": "Humanap ng mas tahimik na lugar",
+    "step2Body": "Ibang silid, banyo o sa labas. Kung hindi ka makaalis, humarap sa pader o sa isang payak na ibabaw.",
+    "step3Label": "Ipahinga ang iyong mga mata",
+    "step3Body": "Ipikit ang mga ito, o tumingin sa isang bagay na hindi gumagalaw. Hayaang lumabo ang lahat ng iba pa.",
+    "step4Label": "Mabagal at tahimik na paghinga",
+    "step4Body": "Lumanghap nang 4, bumuga nang 6. Sundan ang bilog hanggang medyo hindi na gaanong matalas ang pakiramdam ng mga bagay.",
+    "finish": "Mas tahimik na ang pakiramdam",
+    "done": "Mas kaunti na ang pumapasok. Mas maluwag nang kaunti para huminga."
+  },
+  "settle": {
+    "after": "Pansinin iyan. Medyo mas mabagal na ang iyong katawan ngayon.",
+    "intro": "Bago ka umalis, tatlong mabagal na paghinga kasabay ng bilog.",
+    "in": "Lumanghap…",
+    "out": "at dahan-dahang bumuga",
+    "count": "Paghinga {{n}} sa {{total}}",
+    "continue": "Magpatuloy",
+    "skip": "Laktawan ang paghinga"
+  }
+}
