@@ -201,14 +201,10 @@ export function BoundaryBuilder() {
               </Button>
               <Button
                 variant="ghost"
-                onClick={() => {
-                  setIsAdding(false);
-                  setSelectedArea('');
-                  setBoundary('');
-                  setResponseScript('');
-                }}
+                // Back keeps what was typed, so reopening picks up where they left off.
+                onClick={() => setIsAdding(false)}
               >
-                {t('common.cancel')}
+                {t('common.back', 'Back')}
               </Button>
             </div>
 

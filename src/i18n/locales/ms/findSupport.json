@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Direktori ahli terapi di seluruh dunia",
+    "subtitle": "Daftar dan direktori awam yang dipercayai, mengikut rantau.",
+    "footer": "Jika anda menemui ahli terapi melalui salah satu direktori ini, anda boleh menjemput mereka ke Theralink supaya mereka juga dapat menyokong anda di sini antara sesi.",
+    "regions": {
+      "uk": {
+        "label": "United Kingdom",
+        "bacp": "Badan profesional terbesar di UK untuk kaunselor dan ahli psikoterapi.",
+        "ukcp": "Cari ahli psikoterapi atau kaunselor psikoterapeutik berdaftar.",
+        "babcp": "Badan profesional untuk ahli terapi CBT di UK.",
+        "hcpc": "Pengawal selia berkanun bagi ahli psikologi klinikal dan kaunseling."
+      },
+      "us": {
+        "label": "Amerika Syarikat",
+        "psychologyToday": "Direktori paling banyak digunakan di AS. Tapis mengikut insurans, kepakaran dan identiti.",
+        "apaLocator": "Cari ahli psikologi berlesen berhampiran anda di AS.",
+        "goodTherapy": "Ahli terapi AS yang ditapis dan komited kepada penjagaan yang beretika dan kolaboratif.",
+        "inclusiveTherapists": "Penjagaan yang responsif budaya dan berorientasikan keadilan sosial."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Cari Kaunselor Bertauliah Kanada (CCC) berhampiran anda.",
+        "crpo": "Daftar awam ahli psikoterapi yang dikawal selia di Ontario."
+      },
+      "au": {
+        "label": "Australia & New Zealand",
+        "aps": "Cari ahli psikologi berdaftar di mana-mana di Australia.",
+        "pacfa": "Kaunselor dan ahli psikoterapi berdaftar di Australia.",
+        "nzac": "Cari kaunselor berdaftar di Aotearoa New Zealand."
+      },
+      "ie": {
+        "label": "Ireland",
+        "iacp": "Badan profesional terbesar di Ireland untuk kaunselor dan ahli psikoterapi.",
+        "psi": "Cari ahli psikologi bertauliah yang berdaftar dengan PSI."
+      },
+      "eu": {
+        "label": "Eropah",
+        "efpa": "Persatuan psikologi kebangsaan di seluruh Eropah.",
+        "bptk": "Dewan persekutuan ahli psikoterapi Jerman. Pengamal berdaftar.",
+        "ffpp": "Direktori persekutuan Perancis bagi ahli psikologi berdaftar.",
+        "itsComplicated": "Ahli terapi Eropah yang ditapis dan menawarkan sesi dalam talian dalam pelbagai bahasa."
+      },
+      "global": {
+        "label": "Seluruh dunia & dalam talian",
+        "therapyRoute": "Cari ahli terapi di lebih 150 negara. Secara bersemuka dan dalam talian.",
+        "inclusiveTherapistsGlobal": "Penjagaan responsif budaya yang tersedia di pelbagai rantau.",
+        "psychologyTodayWorldwide": "Pemilih rantau untuk UK, AS, Kanada, Australia, Ireland dan banyak lagi.",
+        "findAHelpline": "Talian bantuan sokongan percuma dan sulit di lebih 130 negara."
+      }
+    }
+  }
+}

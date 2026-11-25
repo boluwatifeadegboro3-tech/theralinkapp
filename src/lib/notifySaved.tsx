@@ -1,5 +1,6 @@
 import { toast } from '@/hooks/use-toast';
 import i18n from '@/i18n';
+import { markToolWorkSaved } from '@/lib/toolWorkSaved';
 
 export const SAVED_NAV_EVENT = 'theralink:navigate';
 
@@ -15,6 +16,7 @@ export const SAVED_NAV_EVENT = 'theralink:navigate';
  * behind the normal lazy-loaded screens.
  */
 export function notifySaved(title?: string, route = '/saved') {
+  markToolWorkSaved();
   const t = i18n.t.bind(i18n);
   const openLabel = t('tools:savedNotice.open', 'Open');
   import('@/components/ui/toast').then(({ ToastAction }) => {

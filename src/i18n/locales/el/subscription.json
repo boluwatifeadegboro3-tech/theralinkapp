@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "Δωρεάν",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Ετήσιο"
+  },
+  "features": {
+    "basicCheckins": "3 check-in Thera την ημέρα",
+    "basicGrounding": "Βασικά εργαλεία γειωματισμού & αναπνοής",
+    "breathPacing": "Ασκήσεις ρυθμού αναπνοής",
+    "readOnlyContent": "Βιβλιοθήκη πόρων ψυχικής υγείας",
+    "limitedSpiral": "1 Διακοπή Σπείρας την ημέρα",
+    "limitedCalmNow": "2 συνεδρίες Calm-Now την ημέρα",
+    "unlimitedAI": "Απεριόριστος Thera. ο σύντροφος AI σας θυμάται",
+    "fullSpiral": "Άμεση Διακοπή Σπείρας. οποτεδήποτε, απεριόριστα",
+    "unlimitedCalmNow": "Calm-Now κατά παραγγελία. χωρίς ημερήσια όρια",
+    "personalizedRegulation": "Εξατομικευμένη ρύθμιση. προσαρμοσμένη σε ό,τι λειτουργεί για εσάς",
+    "contextAware": "Απαντήσεις ευαίσθητες στο πλαίσιο που μαθαίνουν από εσάς",
+    "nightMode": "Υποστήριξη τη νύχτα. πάντα εκεί όταν είναι πιο δύσκολα",
+    "humanCoaching": "Πρόσβαση σε 1-προς-1 ανθρώπινη καθοδήγηση",
+    "prioritySupport": "Προνομιακή υποστήριξη & πρώιμη πρόσβαση σε νέες λειτουργίες",
+    "fourMonthsFree": "4 μήνες δωρεάν. η καλύτερη αξία"
+  },
+  "upgrade": {
+    "title": "Αναβάθμιση σε Premium",
+    "subtitle": "Ξεκλειδώστε το πλήρες σύνολο εργαλείων ευεξίας σας",
+    "monthly": "Μηνιαίως",
+    "yearly": "Ετησίως",
+    "save": "Εξοικονομήστε {{percent}}%",
+    "perMonth": "/μήνα",
+    "perYear": "/έτος",
+    "subscribe": "Εγγραφή",
+    "currentPlan": "Τρέχον Πλάνο",
+    "earlyBird": "Τιμή πρώιμης εγγραφής"
+  },
+  "gate": {
+    "title": "Λειτουργία Premium",
+    "description": "Αυτή η λειτουργία απαιτεί συνδρομή Premium",
+    "unlock": "Ξεκλείδωμα με Premium",
+    "learnMore": "Μάθετε Περισσότερα"
+  },
+  "limit": {
+    "title": "Το Όριο Χρήσης Έχει Συμπληρωθεί",
+    "aiMessages": "Έχετε χρησιμοποιήσει τα check-in Thera σας για σήμερα",
+    "spiral": "Έχετε φτάσει το ημερήσιο όριο Διακοπής Σπείρας",
+    "calmNow": "Έχετε φτάσει το ημερήσιο όριο Calm-Now",
+    "upgradePrompt": "Αναβαθμίστε για απεριόριστη πρόσβαση"
+  },
+  "manage": {
+    "title": "Διαχείριση Συνδρομής",
+    "currentPlan": "Τρέχον Πλάνο",
+    "nextBilling": "Επόμενη Ημερομηνία Χρέωσης",
+    "cancel": "Ακύρωση Συνδρομής",
+    "resume": "Επανενεργοποίηση Συνδρομής",
+    "updatePayment": "Ενημέρωση Μεθόδου Πληρωμής"
+  },
+  "referral": {
+    "title": "Συστήστε έναν Φίλο",
+    "description": "Κερδίστε {{days}} ημέρες δωρεάν για κάθε φίλο που εγγράφεται",
+    "yourCode": "Ο Κωδικός Παραπομπής σας",
+    "copy": "Αντιγραφή Κωδικού",
+    "copied": "Αντιγράφηκε!",
+    "share": "Κοινοποίηση",
+    "referrals": "Οι Παραπομπές σας",
+    "pending": "Σε Εκκρεμότητα",
+    "converted": "Μετατράπηκε"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Διακοπή Σπείρας",
+        "benefit": "Απεριόριστη υποστήριξη κρίσης όταν τη χρειάζεστε περισσότερο"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Απεριόριστες εξατομικευμένες τεχνικές ηρεμίας"
+      },
+      "aiChat": {
+        "title": "Check-in με AI",
+        "benefit": "Απεριόριστες συνομιλίες με τον σύντροφο AI σας"
+      }
+    },
+    "dailyLimitReached": "Το Ημερήσιο Όριο Έχει Συμπληρωθεί",
+    "usedAllowance": "Έχετε χρησιμοποιήσει το ημερήσιο όριό σας για {{feature}}.",
+    "resetsIn_one": "Επαναφέρεται σε {{count}} ώρα",
+    "resetsIn_other": "Επαναφέρεται σε {{count}} ώρες",
+    "upgradeToPremium": "Αναβάθμιση σε Premium",
+    "monthly": "Μηνιαίως",
+    "annual": "Ετησίως",
+    "perYear": "/έτος",
+    "maybeLater": "Ίσως αργότερα"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Σφάλμα",
+    "checkoutErrorDesc": "Αποτυχία έναρξης ολοκλήρωσης αγοράς. Δοκιμάστε ξανά.",
+    "manageErrorDesc": "Αποτυχία ανοίγματος διαχείρισης συνδρομής.",
+    "premiumActive": "Premium Ενεργό",
+    "renewsOn": "Ανανεώνεται στις {{date}}",
+    "manageSubscription": "Διαχείριση Συνδρομής",
+    "upgradeToPremium": "Αναβάθμιση σε Premium",
+    "unlimitedAiChat": "Απεριόριστη συνομιλία AI & περισσότερα",
+    "upgrade": "Αναβάθμιση",
+    "premium": "Premium",
+    "monthly": "Μηνιαίως",
+    "annual": "Ετησίως",
+    "perMonth": "/μήνα",
+    "perYear": "/έτος",
+    "subscribeMonthly": "Εγγραφή Μηνιαίως",
+    "subscribeAnnually": "Εγγραφή Ετησίως"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Απεριόριστη καθοδήγηση AI με μνήμη",
+      "unlimitedSpiralCalmNow": "Απεριόριστη Διακοπή Σπείρας & Calm-Now",
+      "contextAware": "Εξατομικευμένες απαντήσεις ευαίσθητες στο πλαίσιο",
+      "nightMode": "Νυχτερινή λειτουργία",
+      "priorityAccess": "Προνομιακή πρόσβαση σε νέες λειτουργίες"
+    },
+    "welcomeTitle": "Καλώς ήρθατε στο Premium! 🎉",
+    "thankYou": "Σας ευχαριστούμε για την εγγραφή! Τώρα έχετε πρόσβαση σε όλες τις λειτουργίες premium.",
+    "unlockedFeatures": "Οι λειτουργίες που ξεκλειδώσατε:",
+    "receiptNotice": "Μια απόδειξη έχει σταλεί στο email σας από το Stripe.",
+    "tryAiCoaching": "Δοκιμάστε την Καθοδήγηση AI Τώρα",
+    "continueToDashboard": "Συνέχεια στον Πίνακα Ελέγχου"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Το ημερήσιο όριο έχει συμπληρωθεί",
+    "usedAllMessages": "Έχετε χρησιμοποιήσει όλα τα {{limit}} δωρεάν μηνύματα AI για σήμερα. Αναβαθμίστε σε Premium για απεριόριστες συνομιλίες.",
+    "upgradeToPremium": "Αναβάθμιση σε Premium",
+    "messagesLeft_one": "{{count}} μήνυμα απομένει σήμερα",
+    "messagesLeft_other": "{{count}} μηνύματα απομένουν σήμερα",
+    "upgrade": "Αναβάθμιση"
+  },
+  "page": {
+    "meta": {
+      "title": "Συνδρομή | Theralink",
+      "description": "Διαχειριστείτε τη συνδρομή σας στο Theralink."
+    },
+    "backToDashboard": "Επιστροφή στον πίνακα ελέγχου",
+    "heading": "Συνδρομή"
+  }
+}

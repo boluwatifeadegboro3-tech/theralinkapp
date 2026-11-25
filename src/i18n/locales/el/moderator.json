@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Πίνακας Μετριασμού",
+    "backToDashboard": "Πίνακας Ελέγχου"
+  },
+  "moderatorPage": {
+    "heading": "Κονσόλα Συντονιστή",
+    "description": "Διαχειριστείτε κύκλους, εξετάστε σημάνσεις και διατηρήστε την κοινότητα ασφαλή.",
+    "flagsFull": "Σημάνσεις Κινδύνου",
+    "flagsShort": "Σημάνσεις",
+    "circles": "Κύκλοι",
+    "strikes": "Προειδοποιήσεις",
+    "logs": "Αρχεία Καταγραφής",
+    "couldNotLoad": "Δεν ήταν δυνατή η φόρτωση {{what}}",
+    "tryAgain": "Δοκιμάστε ξανά.",
+    "flagResolved": "Η σήμανση επιλύθηκε",
+    "flagResolvedDescription": "Η σήμανση κινδύνου επισημάνθηκε ως επιλυμένη.",
+    "genericError": "Σφάλμα",
+    "failedToResolveFlag": "Αποτυχία επίλυσης σήμανσης.",
+    "strikeAdded": "Η προειδοποίηση προστέθηκε",
+    "strikeCount": "Ο χρήστης έχει τώρα {{count}} προειδοποίηση/εις.",
+    "failedToAddStrike": "Αποτυχία προσθήκης προειδοποίησης.",
+    "alreadyObserving": "Ήδη σε παρατήρηση",
+    "alreadyObservingDescription": "Είστε ήδη παρατηρητής σε αυτόν τον κύκλο.",
+    "joinedAsObserver": "Συμμετοχή ως παρατηρητής",
+    "joinedAsObserverDescription": "Τώρα μπορείτε να έχετε πρόσβαση στον σύνδεσμο συνάντησης αυτού του κύκλου.",
+    "failedToJoinObserver": "Αποτυχία συμμετοχής ως παρατηρητής.",
+    "leftCircle": "Αποχώρηση από τον κύκλο",
+    "leftCircleDescription": "Δεν παρατηρείτε πλέον αυτόν τον κύκλο.",
+    "failedToLeaveCircle": "Αποτυχία αποχώρησης από τον κύκλο.",
+    "noMeetingLink": "Δεν υπάρχει σύνδεσμος συνάντησης",
+    "noMeetingLinkDescription": "Ο σύνδεσμος συνάντησης δεν είναι διαθέσιμος για αυτόν τον κύκλο.",
+    "riskFlagsLoadLabel": "σημάνσεις κινδύνου",
+    "moderationLogsLoadLabel": "αρχεία καταγραφής μετριασμού",
+    "circlesLoadLabel": "κύκλοι"
+  },
+  "tabs": {
+    "flags": "Σημάνσεις Κινδύνου",
+    "circles": "Οι Κύκλοι μου",
+    "strikes": "Προειδοποιήσεις",
+    "logs": "Αρχεία Καταγραφής"
+  },
+  "stats": {
+    "openFlags": "Ανοιχτές Σημάνσεις",
+    "assignedCircles": "Ανατεθειμένοι Κύκλοι",
+    "totalStrikes": "Σύνολο Προειδοποιήσεων",
+    "resolvedToday": "Επιλύθηκαν Σήμερα"
+  },
+  "flags": {
+    "title": "Ουρά Σημάνσεων Κινδύνου",
+    "noFlags": "Δεν υπάρχουν ανοιχτές σημάνσεις",
+    "priority": "Προτεραιότητα",
+    "high": "Υψηλή",
+    "medium": "Μεσαία",
+    "low": "Χαμηλή",
+    "review": "Επισκόπηση",
+    "resolve": "Επίλυση",
+    "escalate": "Κλιμάκωση σε Διαχειριστή",
+    "user": "Χρήστης",
+    "reason": "Αιτία",
+    "createdAt": "Σημάνθηκε Στις",
+    "cardLabel": "Σήμανση Κινδύνου",
+    "active": "Ενεργή",
+    "userMeta": "Χρήστης: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Επίλυση Σήμανσης Κινδύνου",
+    "resolveDialogDescription": "Προσθέστε σημειώσεις σχετικά με τον τρόπο επίλυσης αυτής της σήμανσης.",
+    "notesPlaceholder": "Σημειώσεις επίλυσης (προαιρετικό)...",
+    "cancel": "Ακύρωση",
+    "resolving": "Επίλυση...",
+    "markResolved": "Επισήμανση ως Επιλυμένη"
+  },
+  "circles": {
+    "title": "Ανατεθειμένοι Κύκλοι",
+    "noCircles": "Δεν υπάρχουν ανατεθειμένοι κύκλοι",
+    "nextSession": "Επόμενη Συνεδρία",
+    "members": "Μέλη",
+    "observe": "Παρατήρηση",
+    "notes": "Σημειώσεις Συνεδρίας"
+  },
+  "strikes": {
+    "title": "Προειδοποιήσεις Χρηστών",
+    "issueStrike": "Έκδοση Προειδοποίησης",
+    "reason": "Αιτία",
+    "violationType": "Τύπος Παράβασης",
+    "user": "Χρήστης",
+    "issuedBy": "Εκδόθηκε Από",
+    "issuedAt": "Εκδόθηκε Στις",
+    "noStrikes": "Δεν έχουν εκδοθεί προειδοποιήσεις"
+  },
+  "logs": {
+    "title": "Αρχεία Καταγραφής Μετριασμού",
+    "noLogs": "Δεν υπάρχουν αρχεία καταγραφής",
+    "action": "Ενέργεια",
+    "moderator": "Συντονιστής",
+    "timestamp": "Χρονική Σήμανση",
+    "details": "Λεπτομέρειες"
+  },
+  "violations": {
+    "harassment": "Παρενόχληση",
+    "spam": "Ανεπιθύμητο Περιεχόμενο",
+    "inappropriateContent": "Ακατάλληλο Περιεχόμενο",
+    "privacyViolation": "Παραβίαση Απορρήτου",
+    "other": "Άλλο"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Συντονιστής",
+    "roleShort": "Συντ.",
+    "dashboard": "Πίνακας Ελέγχου"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Ενεργές Σημάνσεις Κινδύνου",
+    "activeCircles": "Ενεργοί Κύκλοι",
+    "recentLogs": "Πρόσφατα Αρχεία Καταγραφής",
+    "usersWithStrikes": "Χρήστες με Προειδοποιήσεις"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Δεν υπάρχουν ακόμη αρχεία καταγραφής μετριασμού."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Δεν υπάρχουν διαθέσιμοι κύκλοι."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Δεν υπάρχουν ενεργές σημάνσεις κινδύνου. Εξαιρετική δουλειά!"
+  },
+  "observableCircleCard": {
+    "observing": "Παρατήρηση",
+    "members": "{{count}}/10",
+    "joinMeeting": "Συμμετοχή στη Συνάντηση",
+    "leaving": "Αποχώρηση...",
+    "leave": "Αποχώρηση",
+    "joining": "Συμμετοχή...",
+    "observe": "Παρατήρηση"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Χρήστης",
+    "strikeCount_one": "{{count}} προειδοποίηση",
+    "strikeCount_other": "{{count}} προειδοποιήσεις",
+    "addStrike": "Προσθήκη Προειδοποίησης",
+    "confirmTitle": "Προσθήκη Προειδοποίησης",
+    "confirmDescription": "Είστε σίγουροι ότι θέλετε να προσθέσετε μια προειδοποίηση στον/στην {{name}}; Αυτή τη στιγμή έχει {{count}} προειδοποίηση/εις.",
+    "defaultUserLower": "αυτόν τον χρήστη",
+    "cancel": "Ακύρωση",
+    "adding": "Προσθήκη..."
+  },
+  "strikesTab": {
+    "noStrikes": "Δεν υπάρχουν χρήστες με προειδοποιήσεις."
+  }
+}

@@ -18,6 +18,7 @@ import { completeFocusRecommendation } from '@/lib/focusActionPlan';
 import { advanceRightNowSequence } from '@/lib/rightNowSequence';
 import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
 import { SettleBreath } from './SettleBreath';
+import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -229,7 +230,7 @@ export function MomentReflection({
   const [offeredKeys, setOfferedKeys] = useState<string[]>([]);
   const [currentAction, setCurrentAction] = useState<NextAction | null>(null);
   const [rounds, setRounds] = useState(0);
-  const [triggerText, setTriggerText] = useState('');
+  const [triggerText] = useState('');
   const [settled, setSettled] = useState(!settleFirst);
 
   // This step was opened from a Right Now sequence (see rightNowSequence.ts)
@@ -265,6 +266,12 @@ export function MomentReflection({
 
   const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
+  // What goes to "To bring up": their own words when they wrote any,
+  // otherwise just which moment it was and how it left them.
+  const ownWords = [theraRef, triggerText].map((v) => v?.trim()).find(Boolean);
+  const sessionTopic = ownWords
+    ? `${momentLabel}: ${ownWords}`
+    : `${momentLabel}: felt ${answered === 'better' ? 'better after' : answered === 'worse' ? 'worse after' : 'the same after'}`;
 
   const pickNextAction = (exclude: string[]): NextAction => {
     // A concrete trigger gets a content-driven suggestion first, ahead of
@@ -420,6 +427,7 @@ export function MomentReflection({
               {t('reflection.justClose')}
             </button>
           </div>
+          <BringToSessionButton text={sessionTopic} source="moment" className="mt-4" />
         </div>
       </div>
     );
@@ -523,6 +531,7 @@ export function MomentReflection({
               {t('reflection.justClose')}
             </button>
           </div>
+          <BringToSessionButton text={sessionTopic} source="moment" className="mt-4" />
         </div>
       </div>
     );
@@ -536,21 +545,6 @@ export function MomentReflection({
       >
         {t('reflection.howAreYouNow')}
       </p>
-      <div className="max-w-xs mx-auto mb-4 px-4">
-        <label className="block">
-          <span className="sr-only">{t('reflection.triggerLabel')}</span>
-          <input
-            type="text"
-            value={triggerText}
-            onChange={(e) => setTriggerText(e.target.value)}
-            placeholder={t('reflection.triggerLabel')}
-            title={t('reflection.triggerPlaceholder')}
-            disabled={submitting}
-            className="w-full rounded-full px-4 py-2 text-[13px] text-center bg-transparent outline-none disabled:opacity-50"
-            style={{ border: `1px solid ${pillBorder}`, color: pillText }}
-          />
-        </label>
-      </div>
       <div className="flex items-center justify-center gap-2 mb-3">
         {(['better', 'same', 'worse'] as Answer[]).map((a) => (
           <button

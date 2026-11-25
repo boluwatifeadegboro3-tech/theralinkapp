@@ -33,7 +33,7 @@ export function RightNowDeck() {
         </button>
       </div>
       {all ? (
-        <div className="mt-4"><MomentsGrid hideHeader exclude={['spiralling']} showCrisisTile /></div>
+        <div className="mt-4"><MomentsGrid hideHeader /></div>
       ) : (
         <div className="mt-4 grid grid-cols-2 gap-3">
           {DECK.map((m) => {

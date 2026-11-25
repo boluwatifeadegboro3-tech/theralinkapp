@@ -2,7 +2,6 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, X, StickyNote } from 'lucide-react';
-import { TheralinkMark } from '@/components/TheralinkMark';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -101,10 +100,8 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
   return (
     <div className="p-4 sm:p-6 max-w-[1280px] mx-auto w-full space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold text-foreground flex items-center gap-2">
-          <TheralinkMark className="h-5 w-5 text-primary" /> {t('therapistInsightsView.title')}
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <h2 className="sr-only">{t('therapistInsightsView.title')}</h2>
+        <p className="text-sm text-muted-foreground">
           {t('therapistInsightsView.subtitle')}
         </p>
       </header>

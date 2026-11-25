@@ -16,6 +16,7 @@ import { SecuritySettings } from '@/components/settings/SecuritySettings';
 import { TherapistNotificationPreferencesCard } from './settings/TherapistNotificationPreferencesCard';
 import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
 import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
+import { CardPaymentsCard } from './settings/CardPaymentsCard';
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 import { BugReportCard } from '@/components/settings/BugReportCard';
@@ -146,6 +147,7 @@ export function TherapistSettingsView({
 
         <SettingsSection value="integrations" icon={Puzzle} title={t('therapistSettingsView.sections.integrations')}>
           <TherapistIntegrationsCard />
+          <div className="mt-3"><CardPaymentsCard /></div>
         </SettingsSection>
 
         <SettingsSection value="security" icon={Lock} title={t('therapistSettingsView.sections.security')}>

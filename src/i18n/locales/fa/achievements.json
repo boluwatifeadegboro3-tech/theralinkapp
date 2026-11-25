@@ -1,0 +1,56 @@
+{
+  "title": "دستاوردها",
+  "subtitle": "پیشرفت خود را دنبال کنید و نشان کسب کنید",
+  "unlocked": "باز شد!",
+  "locked": "قفل",
+  "unlockedAt": "باز شده در {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "دستاورد باز شد!",
+    "congratulations": "تبریک!",
+    "youEarned": "شما نشان",
+    "badge": "را به دست آوردید",
+    "continue": "ادامه",
+    "awesome": "عالیه!"
+  },
+  "categories": {
+    "checkins": "ثبت حال",
+    "tracks": "مسیرها",
+    "circles": "حلقه‌ها",
+    "skills": "مهارت‌ها",
+    "streaks": "پیوستگی‌ها",
+    "special": "ویژه"
+  },
+  "badges": {
+    "first_checkin": "اولین ثبت حال",
+    "checkin_streak_7": "قهرمان هفته",
+    "checkin_streak_30": "استاد ماه",
+    "morning_checkin": "سحرخیز",
+    "evening_checkin": "شب‌زنده‌دار",
+    "first_track": "آغازگر مسیر",
+    "track_complete": "تمام‌کنندهٔ مسیر",
+    "all_tracks": "قهرمان مسیرها",
+    "first_circle": "عضو حلقه",
+    "skill_master": "استاد مهارت",
+    "first_skill": "اولین تمرین"
+  },
+  "descriptions": {
+    "first_checkin": "اولین ثبت حال روزانهٔ خود را انجام دهید",
+    "checkin_streak_7": "۷ روز پشت سر هم حال خود را ثبت کنید",
+    "checkin_streak_30": "۳۰ روز پشت سر هم حال خود را ثبت کنید",
+    "morning_checkin": "پیش از ساعت ۹ صبح حال خود را ثبت کنید",
+    "evening_checkin": "پس از ساعت ۸ شب حال خود را ثبت کنید",
+    "first_track": "اولین مسیر راهنمای خود را شروع کنید",
+    "track_complete": "یک مسیر راهنما را کامل کنید",
+    "all_tracks": "همهٔ مسیرهای راهنما را کامل کنید",
+    "first_circle": "به اولین حلقهٔ همتایان خود بپیوندید",
+    "skill_master": "۱۰ مهارت مختلف را تمرین کنید",
+    "first_skill": "اولین مهارت خود را تمرین کنید"
+  },
+  "list": {
+    "loading": "در حال بارگذاری دستاوردها...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "هنوز هیچ دستاوردی باز نشده است.",
+    "keepGoing": "ادامه دهید تا اولین نشان خود را کسب کنید!"
+  }
+}

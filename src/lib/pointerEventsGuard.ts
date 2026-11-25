@@ -8,9 +8,15 @@ const OPEN_LAYER = '[role="dialog"][data-state="open"], [role="alertdialog"][dat
 
 export function releaseStalePointerLock(doc: Document = document): boolean {
   const body = doc.body;
-  if (!body || body.style.pointerEvents !== 'none') return false;
+  if (!body) return false;
+  const pointerLocked = body.style.pointerEvents === 'none';
+  const scrollLocked = body.hasAttribute('data-scroll-locked') || body.style.overflow === 'hidden';
+  if (!pointerLocked && !scrollLocked) return false;
   if (doc.querySelector(OPEN_LAYER)) return false;
   body.style.removeProperty('pointer-events');
+  // A closed pop-up can also leave the page unable to scroll.
+  body.removeAttribute('data-scroll-locked');
+  if (body.style.overflow === 'hidden') body.style.removeProperty('overflow');
   return true;
 }
 

@@ -1,0 +1,283 @@
+{
+  "officialPage": {
+    "pageTitle": "Theralink Rasmi | Sahkan domain dan kenalan kami",
+    "pageDescription": "Cara mengesahkan bahawa anda menggunakan laman web rasmi Theralink dan menghubungi alamat Theralink yang sebenar.",
+    "trustCentre": "← Pusat Kepercayaan",
+    "heading": "Theralink Rasmi",
+    "intro": "Theralink ialah produk kesejahteraan mental untuk digunakan antara sesi. Orang ramai boleh menggunakannya sendiri untuk membuat semakan, merenung dan mengenal pasti corak, dan boleh memilih untuk berkongsi maklumat terpilih dengan ahli terapi apabila terdapat hubungan.",
+    "officialDomainTitle": "Domain rasmi",
+    "officialDomainBody": "Satu-satunya laman web rasmi kami ialah <1>{{domain}}</1> (termasuk <3>www.{{domain}}</3>). Semak bar alamat sebelum log masuk atau berkongsi apa-apa maklumat peribadi.",
+    "confirmedEmailsTitle": "Alamat e-mel yang disahkan",
+    "notFromUs": "Sebarang e-mel yang tidak berakhir dengan <1>@{{domain}}</1> bukan daripada kami.",
+    "neverAskTitle": "Perkara yang kami tidak akan sekali-kali minta",
+    "neverAskBody": "Theralink tidak akan sekali-kali meminta kata laluan anda atau kod pengesahan sekali guna melalui e-mel, mesej atau telefon. Jika anda menerima permintaan seperti itu, jangan balas, dan laporkannya kepada <1>{{email}}</1>.",
+    "beforeSharingTitle": "Sebelum anda berkongsi apa-apa yang sensitif",
+    "beforeSharingBody": "Sahkan domain, sahkan alamat pengirim, dan buka Theralink secara terus dan bukan melalui pautan yang dihantar kepada anda. Akaun media sosial rasmi akan disenaraikan di sini sebaik sahaja ia disahkan.",
+    "footerDisclaimer": "Theralink bukan perkhidmatan kecemasan atau krisis dan tidak dipantau secara berterusan.",
+    "findCrisisSupport": "Cari sokongan krisis"
+  },
+  "header": {
+    "title": "Bersembang dengan Thera",
+    "backToDashboard": "Papan Pemuka"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Ralat input suara",
+    "voiceErrors": {
+      "notAllowed": "Akses mikrofon ditolak. Sila dayakannya dalam tetapan pelayar anda.",
+      "noSpeech": "Tiada pertuturan dikesan. Sila cuba lagi.",
+      "audioCapture": "Tiada mikrofon ditemui. Sila semak peranti anda.",
+      "network": "Ralat rangkaian. Sila semak sambungan anda.",
+      "default": "Input suara gagal. Sila cuba lagi."
+    },
+    "transcribing": "Sedang mentranskripsi...",
+    "listeningSpeakNow": "Sedang mendengar... bercakap sekarang",
+    "aiDisclaimer": "Theralink boleh melakukan kesilapan. Bukan pengganti penjagaan profesional."
+  },
+  "chat": {
+    "placeholder": "Hantar mesej kepada Thera...",
+    "limitReachedPlaceholder": "Had harian dicapai - naik taraf untuk meneruskan",
+    "send": "Hantar",
+    "typing": "Thera sedang menaip...",
+    "newConversation": "Perbualan Baharu",
+    "conversations": "Perbualan",
+    "noConversations": "Belum ada perbualan",
+    "startChat": "Mulakan perbualan",
+    "welcomeTitle": "Bagaimana saya boleh membantu anda hari ini?",
+    "defaultGreeting": "Hai. Apa yang ada dalam fikiran anda?"
+  },
+  "messages": {
+    "welcome": "Hai! Saya Thera, dan saya ada di sini untuk anda. Bagaimana perasaan anda hari ini?",
+    "error": "Maaf, sesuatu telah berlaku. Sila cuba lagi.",
+    "limit": "Anda telah mencapai had mesej harian anda.",
+    "limitReached": "Had harian dicapai",
+    "upgradePrompt": "Naik taraf ke Premium untuk perbualan tanpa had dengan saya.",
+    "loadError": "Ralat memuatkan perbualan",
+    "tryAgain": "Sila cuba lagi",
+    "signInRequired": "Log masuk untuk bersembang dengan Thera",
+    "signInRequiredDesc": "Perbualan anda adalah peribadi untuk akaun anda.",
+    "rateLimited": "Terlalu banyak permintaan. Sila tunggu sebentar dan cuba lagi.",
+    "paymentRequired": "Perkhidmatan tidak tersedia buat sementara waktu. Sila cuba lagi kemudian.",
+    "serviceUnavailable": "Thera tidak tersedia buat sementara waktu. Sila cuba lagi sebentar lagi.",
+    "connectionFailed": "Gagal menyambung",
+    "emptyResponse": "Thera memerlukan sedikit masa. Sila cuba hantar semula.",
+    "timeoutTitle": "Thera memerlukan sedikit masa",
+    "timeoutDesc": "Belum ada respons. Sila cuba lagi.",
+    "retryHint": "Mesej itu tidak berjaya dihantar. Sila cuba lagi.",
+    "connectionIssue": "Masalah sambungan",
+    "deleteError": "Ralat memadamkan perbualan"
+  },
+  "suggestions": {
+    "title": "Topik Dicadangkan",
+    "anxiety": "Saya berasa cemas tentang situasi yang akan datang",
+    "moodPatterns": "Bantu saya memahami corak mood saya",
+    "groundingTechniques": "Apakah beberapa teknik membumikan diri?",
+    "stressManagement": "Bagaimanakah saya boleh mengurus tekanan dengan lebih baik?",
+    "stress": "Saya tertekan tentang kerja",
+    "sleep": "Saya tidak dapat tidur dengan lena",
+    "mood": "Mood saya rendah kebelakangan ini",
+    "relationships": "Saya menghadapi masalah hubungan"
+  },
+  "disclaimer": {
+    "title": "Penafian Sokongan AI",
+    "text": "Thera menyediakan perbualan yang menyokong tetapi bukan pengganti penjagaan kesihatan mental profesional. Jika anda dalam krisis, sila hubungi profesional kesihatan mental atau perkhidmatan kecemasan."
+  },
+  "feedback": {
+    "helpful": "Adakah ini membantu?",
+    "yes": "Ya",
+    "no": "Tidak",
+    "thankYou": "Terima kasih atas maklum balas anda"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink bukan perkhidmatan kecemasan atau krisis dan tidak dipantau secara berterusan. Jika anda mungkin dalam bahaya segera, hubungi perkhidmatan kecemasan tempatan anda sekarang.",
+    "ariaLabel": "Sokongan krisis",
+    "chooseCountry": "Pilih negara anda untuk melihat sokongan yang berkaitan",
+    "searchCountries": "Cari negara",
+    "noCountryFound": "Tiada negara ditemui.",
+    "showingSupportFor": "Menunjukkan sokongan untuk {{country}}.",
+    "browserSuggests": "Pelayar anda mencadangkan {{country}}.",
+    "useCountry": "Gunakan {{country}}",
+    "immediateDangerTitle": "Jika anda mungkin dalam bahaya segera",
+    "callNumber": "Hubungi {{number}} ({{label}})",
+    "callLine": "Hubungi {{number}}",
+    "textLine": "Hantar teks ke {{number}}",
+    "chatOnline": "Bersembang dalam talian (membuka {{hostname}})",
+    "sourceLine": "Sumber: {{source}} · Kali terakhir disahkan {{lastVerified}} · Semakan seterusnya {{nextReview}}",
+    "verifiedElsewhere": "Talian bantuan yang disahkan untuk {{country}} disenaraikan dalam direktori rakan kongsi kami.",
+    "contactLocalEmergency": "Hubungi nombor kecemasan tempatan anda jika anda mungkin dalam bahaya segera, atau buka direktori di bawah untuk talian bantuan di {{country}}.",
+    "openDirectory": "Buka {{name}} (keluar dari Theralink)",
+    "directoryDescription": "Direktori percuma talian bantuan yang disahkan di lebih 130 negara.",
+    "emergencyLabel": "Perkhidmatan kecemasan",
+    "hours24_7": "24 jam, setiap hari",
+    "lines": {
+      "lifeline988": {
+        "description": "Sokongan percuma dan sulit untuk orang yang dalam kesusahan."
+      },
+      "samaritans": {
+        "description": "Seseorang untuk diajak bercakap, apa pun yang anda sedang lalui."
+      },
+      "shout": {
+        "description": "Sokongan berasaskan teks jika bercakap dengan kuat terasa terlalu berat."
+      },
+      "nhs111": {
+        "description": "Bantuan perubatan dan kesihatan mental segera yang tidak mengancam nyawa."
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Perlukan bantuan segera?",
+    "dialogTitle": "Sokongan segera"
+  },
+  "supportLink": {
+    "defaultLabel": "hubungi pasukan Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Saya perasan anda telah mengemas kini apa yang anda pikul. Ceritakan lebih lanjut tentang apa yang telah berlaku.",
+      "chips": [
+        "Dari mana saya patut mula?",
+        "Sesuatu telah berubah",
+        "Temani saya"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Anda telah membuka fokus hari ini. Apakah yang paling terasa bagi anda di dalamnya sekarang?",
+      "chips": [
+        "Bincangkannya",
+        "Saya berasa tersekat",
+        "Bantu saya bermula"
+      ]
+    },
+    "rightNow": {
+      "content": "Anda datang ke sini dari Sekarang Ini. Apa yang sedang berlaku dalam badan atau fikiran anda pada saat ini?",
+      "chips": [
+        "Saya perlu bertenang",
+        "Saya berasa terbeban",
+        "Mari perlahankan rentak"
+      ]
+    },
+    "laterToday": {
+      "content": "Anda telah membuka Kemudian Hari Ini. Bagaimana anda mahu baki hari ini terasa?",
+      "chips": [
+        "Saya perlukan pelan",
+        "Saya cemas tentang nanti",
+        "Bantu saya mengatur rentak"
+      ]
+    },
+    "tonight": {
+      "content": "Anda telah membuka langkah malam ini. Apakah yang paling berat hari ini?",
+      "chips": [
+        "Bantu saya bertenang",
+        "Saya tidak dapat tidur",
+        "Renung bersama saya"
+      ]
+    },
+    "reflection": {
+      "content": "Anda sedang menuju ke renungan. Apakah yang paling membantu, meleraikan sesuatu atau sekadar didengari?",
+      "chips": [
+        "Dengar sahaja",
+        "Bantu saya meleraikannya",
+        "Namakan apa yang saya rasa"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Anda datang dari gesaan jurnal. Mahu bincangkan apa yang timbul sebelum anda menulis?",
+      "chips": [
+        "Mari kita bincangkan",
+        "Bantu saya mencari kata-kata",
+        "Langkau dan tulis"
+      ]
+    },
+    "notification": {
+      "content": "Anda datang ke sini dari pemberitahuan. Apa yang membuatkan anda mengetiknya?",
+      "chips": [
+        "Satu perasaan",
+        "Sesuatu telah berlaku",
+        "Sekadar menjenguk"
+      ]
+    },
+    "moodInsight": {
+      "content": "Anda membuka ini dari cerapan mood. Adakah apa-apa telah berubah sejak semakan terakhir anda?",
+      "chips": [
+        "Ya, banyak",
+        "Sedikit",
+        "Tidak sangat"
+      ]
+    },
+    "moment": {
+      "content": "Anda baru datang dari: “{{label}}”. Adakah anda mahu kekal dengannya, atau meneroka apa yang ada di sebaliknya?",
+      "chips": [
+        "Kekal dengannya",
+        "Apa di sebaliknya?",
+        "Bumikan saya"
+      ]
+    },
+    "focusComplete": {
+      "content": "Anda telah melalui pelan hari ini. Bagaimana perasaan anda sebenarnya sekarang setelah ia selesai?",
+      "chips": [
+        "Lebih ringan",
+        "Masih berat",
+        "Di antara keduanya"
+      ]
+    },
+    "pulse": {
+      "content": "Anda baru sahaja membuat semakan pantas. Apa yang ada di sebaliknya sekarang?",
+      "chips": [
+        "Bincangkannya",
+        "Saya perlukan bantuan",
+        "Sekadar menjenguk"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Anda datang ke sini dari latihan membumikan diri. Sama ada ia membantu atau tidak, saya ada di sini, ceritakan apa yang sedang berlaku.",
+      "chips": [
+        "Masih bergelut",
+        "Ia membantu sedikit",
+        "Saya perlu bercakap"
+      ]
+    },
+    "carryingUpdateWithLabel": "Saya baru menamakan \"{{label}}\" sebagai perkara yang paling kuat. Saya ingin membincangkannya.",
+    "withRef": {
+      "content": "Saya dapat melihat apa yang anda sedang usahakan tadi: \"{{ref}}\". Mari kita sambung dari situ.",
+      "chips": [
+        "Mari teruskan",
+        "Ada yang berubah",
+        "Mula semula sahaja"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Peribadi untuk anda",
+    "newChatLabel": "Sembang baharu",
+    "historyLabel": "Sejarah",
+    "history": {
+      "subtitle": "Sentiasa ada untuk anda."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Ceritakan. Saya akan mendengar.",
+      "adjustTone": "Laraskan nada dan kata ganti nama"
+    },
+    "crisisDialog": {
+      "title": "Keselamatan anda paling penting",
+      "description": "Nampaknya anda mungkin sedang melalui sesuatu yang serius. Thera tidak dilengkapi untuk sokongan krisis. Sila dapatkan bantuan profesional dengan segera.",
+      "resourcesLabel": "Sumber krisis:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (percuma, 24/7)",
+      "shout": "📱 Shout: Hantar teks HELLO ke 85258",
+      "international": "🌍 Antarabangsa: lawati /get-help",
+      "viewAllResources": "Lihat Semua Sumber Krisis",
+      "continueAnyway": "Teruskan bersembang dengan Thera juga"
+    },
+    "notCrisisNote": "Thera bukan perkhidmatan krisis.",
+    "getHelpLink": "Dapatkan bantuan sekarang"
+  },
+  "checkInPrime": {
+    "withTopic": "Terima kasih kerana membuat semakan. Saya dapat melihat semakan anda, jadi kita boleh sambung dari situ. Apakah yang paling wajar dibincangkan sekarang?",
+    "noTopic": "Terima kasih kerana membuat semakan. Saya dapat melihat semakan anda, jadi kita boleh sambung dari situ. Apakah yang paling wajar dibincangkan sekarang?",
+    "chips": [
+      "Ada lagi yang lebih",
+      "Saya cuma perlu meluahkan",
+      "Temani saya sebentar"
+    ]
+  }
+}

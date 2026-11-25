@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, ChevronUp, Plus, X, ArrowRight, Wind } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,6 +11,8 @@ import { useAuth } from '@/lib/auth';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { duration as motionDuration, easeCalm } from '@/lib/motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { BringToSessionButton } from '@/components/session/BringToSessionButton';
+import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { nextStepsAfterCheckIn, readNextSteps, writeNextSteps, markNextStepStarted, type NextStep } from '@/lib/checkInNextSteps';
 
 const FOREST = 'hsl(var(--sage))';
@@ -240,6 +242,7 @@ export function QuickCheckInCard() {
   const topicLabel = (topic: string) =>
     TOPIC_LABEL_KEYS[topic] ? t(`quickCheckInCard.topics.${TOPIC_LABEL_KEYS[topic]}`) : topic;
   const canSave = mood !== null && !saving;
+  const lowDayTags = todayTags.filter((tag) => tag !== 'nothing_specific').map((tag) => tag.replace(/_/g, ' ')).join(', ');
 
   const toggleTag = (tag: string) => {
     setTags((prev) => {
@@ -407,6 +410,16 @@ export function QuickCheckInCard() {
               </motion.li>
             ))}
           </ol>
+          {isLowMoodForTopic(todayMood) && (
+            <div className="mt-4 rounded-2xl border border-card-border/70 p-4">
+              <p className="text-label font-medium" style={{ color: INK }}>Want to remember this for your next session?</p>
+              <BringToSessionButton
+                className="mt-2"
+                source="check_in"
+                text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, mood ${todayMood}/10${lowDayTags ? ` (${lowDayTags})` : ''}`}
+              />
+            </div>
+          )}
         </motion.section>
       )}
       {!saved && (
@@ -418,6 +431,9 @@ export function QuickCheckInCard() {
           transition={{ duration: motionDuration.base, ease: easeCalm }}
           className="h-full rounded-3xl p-6 bg-card border border-card-border/70 overflow-hidden"
         >
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="rounded-full bg-forest/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-forest">{t('quickCheckInCard.badge', { defaultValue: 'Quick check-in · 30 sec' })}</span>
+      </div>
       <h2 className="font-display text-[24px] leading-tight" style={{ color: INK }}>{t('quickCheckInCard.moodPrompt')}</h2>
       <p className="mt-1 text-[14px]" style={{ color: INK_SOFT }}>{t('checkInFlow.vitals.honest')}</p>
       <div className="mt-5 grid grid-cols-5 gap-1">

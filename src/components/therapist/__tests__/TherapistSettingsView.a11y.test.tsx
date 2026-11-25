@@ -25,6 +25,7 @@ vi.mock("../settings/TherapistNotificationPreferencesCard", () => ({
 }));
 vi.mock("../settings/TherapistDataExportCard", () => ({ TherapistDataExportCard: () => <div data-testid="data-export" /> }));
 vi.mock("../settings/TherapistIntegrationsCard", () => ({ TherapistIntegrationsCard: () => <div data-testid="integrations" /> }));
+vi.mock("../settings/CardPaymentsCard", () => ({ CardPaymentsCard: () => <div data-testid="card-payments" /> }));
 vi.mock("../settings/TherapistHelpSupportCard", () => ({ TherapistHelpSupportCard: () => <div data-testid="help-support" /> }));
 vi.mock("../settings/TherapistDeleteAccountCard", () => ({ TherapistDeleteAccountCard: () => <div data-testid="delete-account" /> }));
 

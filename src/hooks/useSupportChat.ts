@@ -215,7 +215,16 @@ export function useSupportChat() {
     let opening: { content: string; chips?: string[] } | undefined;
     let hiddenContext: string | undefined;
 
-    if (source === 'carrying_update' && ref) {
+    if (source === 'focus_step' && ref) {
+      // A Today's Focus step that asked them to talk to Thera: name the step
+      // and ask about it straight away, so they never start from a blank chat.
+      const step = ref.slice(0, 300);
+      opening = {
+        content: `Your focus step for today was: "${step}". Want to talk it through? What's on your mind about it right now?`,
+        chips: ['Help me get started', "It's been hard today", 'I already tried it'],
+      };
+      hiddenContext = `I opened this from my Today's Focus step: "${step}". Please help me with it, asking me about it first.`;
+    } else if (source === 'carrying_update' && ref) {
       // Carries the actual named concern through, instead of a generic
       // "you updated what you're carrying" line with no specifics.
       opening = {

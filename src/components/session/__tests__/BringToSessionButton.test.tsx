@@ -1,0 +1,42 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { axe } from "jest-axe";
+import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
+
+const mockUser = vi.hoisted(() => ({ id: "client-1" }));
+vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, loading: false }) }));
+
+const link = vi.hoisted(() => ({ hasTherapist: true }));
+vi.mock("@/hooks/useLinkedTherapist", () => ({
+  useLinkedTherapist: () => ({ hasTherapist: link.hasTherapist, loading: false, therapists: [] }),
+}));
+
+const insert = vi.hoisted(() => vi.fn(async () => ({ error: null })));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: { from: () => ({ insert }) },
+}));
+
+import { BringToSessionButton } from "../BringToSessionButton";
+
+describe("BringToSessionButton", () => {
+  beforeEach(() => { insert.mockClear(); link.hasTherapist = true; });
+
+  it("is hidden for people without a connected therapist", () => {
+    link.hasTherapist = false;
+    render(<BringToSessionButton text="My worry" source="worry_tree" />);
+    expect(screen.queryByRole("button", { name: /next session/i })).toBeNull();
+  });
+
+  it("saves a shared note with its source for connected people", async () => {
+    const { container } = render(<BringToSessionButton text="  Exams   next week " source="worry_tree" />);
+    const button = screen.getByRole("button", { name: "Bring to my next session" });
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(button);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Added for your next session" })).toBeDisabled());
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({
+      user_id: "client-1",
+      tool_type: "session_topic",
+      entry_data: { text: "Exams next week", source: "worry_tree" },
+      is_shared_with_therapist: true,
+    }));
+  });
+});

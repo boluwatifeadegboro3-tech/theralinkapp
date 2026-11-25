@@ -203,7 +203,7 @@ export function TriggerTracker() {
               {saving ? t('triggerTracker.savingBtn') : t('triggerTracker.saveEntryBtn')}
             </Button>
             <Button variant="ghost" onClick={() => setAdding(false)}>
-              {t('common.cancel')}
+              {t('common.back', 'Back')}
             </Button>
           </div>
         </div>

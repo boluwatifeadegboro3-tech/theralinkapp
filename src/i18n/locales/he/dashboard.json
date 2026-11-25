@@ -1,0 +1,3177 @@
+{
+  "theraMoment": {
+    "messages": {
+      "low_mood_checkin": [
+        "נדרש אומץ כדי לתעד את זה. היו עדינים עם עצמכם היום.",
+        "לתת שם למה שאתם מרגישים זה הצעד הראשון. אני כאן.",
+        "ימים קשים הם חלק מהמסע. הגעתם. זה חשוב."
+      ],
+      "high_stress_checkin": [
+        "אתם נושאים הרבה עכשיו. נסו את איפוס הנשימה. זה עוזר.",
+        "הלחץ נרשם. אפילו נשימה איטית אחת יכולה לשנות משהו. אתם מסוגלים.",
+        "תודה שעשיתם צ'ק-אין בכנות. נוחו כשאתם יכולים."
+      ],
+      "good_checkin": [
+        "כיף לראות. כדאי להתענג על רגעים כאלה.",
+        "אתם עושים את העבודה. וזה ניכר.",
+        "יום טוב תועד. המשיכו לבנות עליו."
+      ],
+      "module_completed": [
+        "אתם ממשיכים להגיע. זה חשוב יותר ממה שאתם יודעים.",
+        "עוד יחידה מאחוריכם. ההתקדמות אמיתית, גם כשהיא עדינה.",
+        "עבודה טובה היום. ללמוד את הדברים האלה זה באמת קשה. כל הכבוד."
+      ],
+      "streak_3": [
+        "3 ימים ברציפות. דפוס מתחיל להיווצר.",
+        "עקביות היא כוח העל השקט ביותר."
+      ],
+      "streak_7": [
+        "שבוע שלם. לא כי הייתם חייבים. כי בחרתם בזה.",
+        "שבעה ימים. זו מחויבות אמיתית. היו גאים בזה."
+      ],
+      "streak_14": [
+        "שבועיים שבהם הגעתם בשביל עצמכם. זה משהו.",
+        "14 ימים. ההרגל שלכם עכשיו."
+      ],
+      "streak_30": [
+        "30 ימים. מה שלא הביא אתכם לכאן. נשארתם. זה הכול.",
+        "חודש של בחירה בעצמכם. זה לא רצף, זה שינוי בחיים."
+      ],
+      "challenge_completed": [
+        "האתגר הושלם. ניצחונות קטנים מצטברים לשינויים גדולים.",
+        "סיימתם. הגעתם בכל צעד בדרך."
+      ],
+      "first_checkin": [
+        "הצ'ק-אין הראשון שלכם. ברוכים הבאים. אני שמחה שאתם כאן.",
+        "הצעד הראשון הוא לעיתים קרובות הקשה ביותר. עשיתם אותו."
+      ],
+      "trauma_checkin": [
+        "אתם בטוחים עכשיו. נשימה אחת בכל פעם.",
+        "היה אמיץ לתת לזה שם. אתם לא חייבים לשאת את הכול היום.",
+        "לתת שם לדברים קשים דורש אומץ אמיתי. אני כאן איתכם.",
+        "הגעתם גם עם המשקל הזה עליכם. זה חשוב."
+      ]
+    }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "פותחים את היומן שלכם…",
+    "backAriaLabel": "חזרה",
+    "newJournalEntry": "רשומת יומן חדשה",
+    "saving": "שומר…",
+    "save": "שמירה",
+    "titlePlaceholder": "כותרת (אופציונלי)",
+    "pickedUpWhereYouLeftOff": "ממשיכים מאיפה שהפסקתם.",
+    "discard": "מחיקה",
+    "bodyPlaceholder": "כתבו כל מה שעובר עליכם…",
+    "nothingToSave": "אין מה לשמור",
+    "writeSomethingFirst": "כתבו משהו קודם.",
+    "untitledEntry": "רשומה ללא כותרת",
+    "putDownWellDone": "✨ הונח. כל הכבוד.",
+    "niceStart": "✨ התחלה יפה.",
+    "couldNotSave": "לא ניתן היה לשמור",
+    "preferGuidedReflection": "מעדיפים שתי שאלות מנחות במקום?"
+  },
+  "journalEntryPage": {
+    "backToHistory": "היסטוריה",
+    "conversationAriaLabel": "שיחת צ'ק-אין",
+    "deleteEntryAriaLabel": "מחיקת הרשומה",
+    "deleteThisEntry": "למחוק את הרשומה הזו?",
+    "cannotBeUndone": "לא ניתן לבטל זאת.",
+    "cancel": "ביטול",
+    "delete": "מחיקה",
+    "couldNotDelete": "לא ניתן היה למחוק",
+    "entryDeleted": "הרשומה נמחקה",
+    "opening": "פותח…",
+    "entryGone": "הרשומה הזו כבר לא כאן.",
+    "journalEntryDefaultTitle": "רשומת יומן",
+    "nothingWritten": "לא נכתב דבר ברשומה הזו.",
+    "yourCheckIn": "הצ'ק-אין שלכם",
+    "conversationAsItHappened": "השיחה כפי שהתנהלה.",
+    "morningCheckIn": "צ'ק-אין של בוקר",
+    "afternoonCheckIn": "צ'ק-אין של צהריים",
+    "eveningCheckIn": "צ'ק-אין של ערב",
+    "nightCheckIn": "צ'ק-אין של שעות הלילה",
+    "noConversationSaved": "לא נשמרה שיחה עבור הצ'ק-אין הישן הזה.",
+    "whatIHeard": "מה ששמעתי",
+    "howItFelt": "איך זה הרגיש",
+    "mood": "מצב רוח",
+    "stress": "לחץ",
+    "outOf10": "מתוך 10",
+    "moodLow": "ירוד",
+    "moodMixed": "מעורב",
+    "moodSteady": "יציב",
+    "stressLow": "נמוך",
+    "stressNoticeable": "מורגש",
+    "stressHigh": "גבוה",
+    "whatWasSuggested": "מה הוצע",
+    "markedHelpful": "סימנתם את זה כ{{outcome}}.",
+    "helpfulOutcome": "מועיל",
+    "notDifferentOutcome": "ללא שינוי",
+    "aLittleHelpfulOutcome": "מועיל במידה מסוימת",
+    "whatYouDid": "מה עשיתם",
+    "saidThisHelped": "אמרתם שזה עזר.",
+    "saidNotMuchChange": "אמרתם שזה לא שינה הרבה.",
+    "completed": "הושלם.",
+    "closingTheDay": "סגירת היום",
+    "noAnswersSaved": "לא נשמרו תשובות עבור הטקס הישן הזה.",
+    "savedFromTool": "נשמר מכלי של Theralink",
+    "momentYouChose": "רגע שבחרתם לשמור",
+    "reflectionDefaultTitle": "התבוננות",
+    "nothingWrittenReflection": "לא נכתב דבר בהתבוננות הזו.",
+    "moodSummary": "מצב הרוח היה {{word}} ({{score}}/10)",
+    "stressSummary": "הלחץ הורגש {{word}} ({{score}}/10)",
+    "summarySeparator": "; ",
+    "alsoCameUp": "עלה גם",
+    "noticedInBody": "הורגש בגוף"
+  },
+  "reflectionsPage": {
+    "writeReflection": "כתיבת התבוננות",
+    "purpose": "הערות ארוכות יותר כדי להבין את מה שאתם עוברים.",
+    "heading": "ההתבוננויות שלי",
+    "reflectionCount": "נכתבה {{count}} התבוננות",
+    "reflectionCount_plural": "נכתבו {{count}} התבוננויות",
+    "privacyDefaultTitle": "ההתבוננויות שלכם פרטיות כברירת מחדל",
+    "privacyDefaultBody": "הקישו על המנעול בכל רשומה כדי לשתף אותה עם המטפל/ת שלכם. רשומות נעולות נשארות רק אצלכם.",
+    "gotIt": "הבנתי",
+    "searchPlaceholder": "חיפוש התבוננויות...",
+    "last7Days": "7 הימים האחרונים",
+    "last30Days": "30 הימים האחרונים",
+    "last90Days": "90 הימים האחרונים",
+    "allTime": "כל הזמן",
+    "noMatch": "עדיין אין התאמה לחיפוש הזה.",
+    "emptyHeading": "הבינו מה היום מנסה לומר לכם.",
+    "tryShorter": "נסו ביטוי קצר יותר או רגש אחר.",
+    "emptyDescription": "התבוננות היא הערה קצרה לעצמכם אחרי צ'ק-אין. למה שמתם לב, מה השתנה.",
+    "writeFirstReflection": "כתבו את ההתבוננות הראשונה שלכם",
+    "clearSearch": "ניקוי החיפוש",
+    "makePrivate": "הפיכה לפרטי",
+    "shareWithTherapist": "שיתוף עם המטפל/ת",
+    "sharedTapToMakePrivate": "משותף עם המטפל/ת. הקישו כדי להפוך לפרטי",
+    "privateTapToShare": "פרטי. הקישו כדי לשתף עם המטפל/ת",
+    "shared": "משותף",
+    "private": "פרטי",
+    "couldNotUpdateSharing": "לא ניתן היה לעדכן את השיתוף",
+    "sharedTitle": "שותף עם המטפל/ת שלכם",
+    "madePrivateTitle": "הפך לפרטי",
+    "sharedDescription": "המטפל/ת שלכם יכולים כעת לראות את ההתבוננות הזו.",
+    "madePrivateDescription": "ההתבוננות הזו שוב פרטית לכם."
+  },
+  "reflectPage": {
+    "backAriaLabel": "חזרה",
+    "defaultQ1": "מה ליווה אתכם היום?",
+    "defaultQ2": "איזה חלק מזה מרגיש הכי חי עכשיו?",
+    "placeholder1": "כתבו כמה שתרצו, הרבה או מעט…",
+    "placeholder2": "קחו את הזמן…",
+    "done": "סיום",
+    "saveReflection": "שמירת ההתבוננות",
+    "savedTitle": "נשמר",
+    "savedDescription": "ההתבוננות שלכם נמצאת בהיסטוריה.",
+    "couldNotSaveTitle": "לא ניתן היה לשמור",
+    "couldNotSaveDescription": "נסו שוב.",
+    "defaultTitle": "התבוננות"
+  },
+  "memoryPage": {
+    "heading": "<1>הזיכרון</1> שלכם",
+    "backAriaLabel": "חזרה",
+    "intro": "תיעוד שקט של מה שנשאתם: הנושאים שאתם חוזרים אליהם, הדברים שכתבתם, צורת השבועות האחרונים.",
+    "whereYouAre": "איפה אתם נמצאים",
+    "thingsCaptured": "דברים ששמרתם",
+    "captureEmpty": "כל מה שתקישו עליו \"שמירה\" מלוח הבקרה יגיע לכאן. בלי לחץ לכתוב הרבה.",
+    "empty": "(ריק)",
+    "deleteAriaLabel": "מחיקה",
+    "couldNotDelete": "לא ניתן היה למחוק",
+    "whatYoureHereFor": "בשביל מה אתם כאן",
+    "update": "עדכון",
+    "recurringThemes": "נושאים חוזרים",
+    "themesEmpty": "עוד כמה צ'ק-אינים ודפוסים יתחילו להופיע כאן.",
+    "thingsWritten": "דברים שכתבתם",
+    "writtenEmpty": "עדיין אין כאן כלום. ההתבוננויות הכתובות שלכם יצטברו כאן ככל שתבצעו צ'ק-אין.",
+    "situations": {
+      "heading": "איך הדברים התנהלו",
+      "notRelated": "לא אותו מצב"
+    },
+    "facts": {
+      "heading": "מה Theralink זוכרת",
+      "empty": "עדיין לא נזכר דבר. זה מצטבר ככל שאתם כותבים ומדברים.",
+      "pinAriaLabel": "הצמדה כחשוב",
+      "unpinAriaLabel": "ביטול הצמדה",
+      "forgetAriaLabel": "לשכוח את זה",
+      "editAriaLabel": "עריכת הניסוח",
+      "saveEdit": "שמירה",
+      "cancelEdit": "ביטול",
+      "forgetConfirmTitle": "לשכוח את זה?",
+      "forgetConfirmBody": "Theralink לא תעלה את זה שוב אלא אם תזכירו זאת בעצמכם."
+    }
+  },
+  "insightsPage": {
+    "pageTitle": "התובנות שלכם | Theralink",
+    "pageDescription": "דפוסים ש-Theralink שמה לב אליהם בצ'ק-אינים שלכם.",
+    "heading": "התובנות שלכם",
+    "whatWeCanSee": "מה אנחנו יכולים לראות",
+    "intro": "כל מה שכאן מגיע מהצ'ק-אינים שלכם. שום דבר אינו ניחוש, ואנחנו לעולם לא מסיקים מסקנות רפואיות. אלה דפוסים, לא אבחנות.",
+    "basedOn": "מבוסס על {{count}} צ'ק-אין",
+    "basedOn_plural": "מבוסס על {{count}} צ'ק-אינים",
+    "howWeKnow": "איך אנחנו יודעים",
+    "notEnoughYet": "עדיין אין מספיק מידע",
+    "notEnoughDescription": "יש לכם עד כה {{count}} צ'ק-אין. אחרי עוד כמה, נוכל להתחיל לתאר את מה שאנחנו רואים. ואחרי כמה שבועות, דפוסים אמיתיים.",
+    "notEnoughDescription_plural": "יש לכם עד כה {{count}} צ'ק-אינים. אחרי עוד כמה, נוכל להתחיל לתאר את מה שאנחנו רואים. ואחרי כמה שבועות, דפוסים אמיתיים.",
+    "checkInNow": "צ'ק-אין עכשיו",
+    "nothingNewTitle": "אין חדש לדווח",
+    "nothingNewDescription": "שום דבר לא בלט הפעם, וזו תוצאה בסדר גמור. אנחנו מעדיפים לא לומר כלום מאשר להמציא משהו.",
+    "earlyDays": "ימים ראשונים. אלה תיאורים פשוטים ולא דפוסים. דפוסים מתחילים להופיע אחרי כשבעה צ'ק-אינים.",
+    "seeChanges": "ראו איך אתם משתנים לאורך זמן",
+    "confidence": {
+      "early": "דפוס מוקדם",
+      "emerging": "דפוס מתהווה",
+      "consistent": "דפוס עקבי",
+      "description": "תיאור"
+    },
+    "weekdays": {
+      "0": "יום ראשון",
+      "1": "יום שני",
+      "2": "יום שלישי",
+      "3": "יום רביעי",
+      "4": "יום חמישי",
+      "5": "יום שישי",
+      "6": "שבת"
+    },
+    "groups": {
+      "baseline": { "label": "קו הבסיס שלכם", "blurb": "איפה הדברים נמצאים אצלכם בדרך כלל." },
+      "change": { "label": "מה השתנה", "blurb": "תזוזה גדולה מספיק כדי שיהיה שווה לשים לב אליה." },
+      "pattern": { "label": "דפוסים", "blurb": "דברים שנוטים להופיע יחד." },
+      "context": { "label": "מה נוכח לעיתים קרובות", "blurb": "הנושאים שעוברים לאורך הצ'ק-אינים שלכם." },
+      "helps": { "label": "מה עוזר", "blurb": "נלמד ממה שסיפרתם לנו אחר כך." }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "מצב הרוח הרגיל שלכם",
+        "body": "לאורך הצ'ק-אינים שלכם, מצב הרוח שלכם נוטה לעמוד סביב {{value}} מתוך 10.",
+        "evidence": "הממוצע של {{count}} דירוגי מצב הרוח שתיעדתם."
+      },
+      "baselineStress": {
+        "title": "הלחץ הרגיל שלכם",
+        "body": "הלחץ שלכם נוטה לעמוד סביב {{value}} מתוך 10.",
+        "evidence": "הממוצע של {{count}} דירוגי הלחץ שתיעדתם."
+      },
+      "baselineSleep": {
+        "title": "השינה הרגילה שלכם",
+        "body": "אתם נוטים לדרג את השינה שלכם סביב {{value}} מתוך 5.",
+        "evidence": "הממוצע של {{count}} תשובות השינה שתיעדתם."
+      },
+      "change": {
+        "evidence": "השוואה בין {{recentCount}} הצ'ק-אינים האחרונים שלכם לבין {{earlierCount}} שלפניהם.",
+        "mood": {
+          "title": "מצב הרוח השתנה",
+          "better": "מצב הרוח שלכם היה טוב יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות.",
+          "harder": "מצב הרוח שלכם היה קשה יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות."
+        },
+        "stress": {
+          "title": "הלחץ השתנה",
+          "better": "הלחץ שלכם היה טוב יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות.",
+          "harder": "הלחץ שלכם היה קשה יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות."
+        },
+        "sleep": {
+          "title": "השינה השתנתה",
+          "better": "השינה שלכם הייתה טובה יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות.",
+          "harder": "השינה שלכם הייתה קשה יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות."
+        },
+        "energy": {
+          "title": "האנרגיה השתנתה",
+          "better": "האנרגיה שלכם הייתה טובה יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות.",
+          "harder": "האנרגיה שלכם הייתה קשה יותר לאחרונה מאשר קודם לכן. תזוזה של {{amount}} נקודות בסולם של {{scale}} נקודות."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} נוטה להיות כבד יותר",
+        "weekdayBody": "הלחץ שלכם נוטה להיות גבוה יותר ב{{day}} (סביב {{value}}) מאשר ביום רגיל (סביב {{base}}).",
+        "weekdayEvidence": "מבוסס על {{count}} צ'ק-אינים ב{{day}} בהשוואה לממוצע הכללי שלכם.",
+        "sleepMoodTitle": "שינה טובה יותר מופיעה לצד ימים טובים יותר",
+        "sleepMoodBody": "בימים שבהם אתם מדרגים את השינה שלכם גבוה יותר, גם מצב הרוח שלכם נוטה להיות גבוה יותר.",
+        "sleepMoodEvidence": "מבוסס על {{count}} צ'ק-אינים שבהם תיעדתם גם שינה וגם מצב רוח.",
+        "stressEnergyTitle": "לחץ גבוה יותר מופיע לצד אנרגיה נמוכה יותר",
+        "stressEnergyBody": "כשהלחץ שלכם גבוה יותר, האנרגיה שלכם נוטה להיות נמוכה יותר באותו יום.",
+        "stressEnergyEvidence": "מבוסס על {{count}} צ'ק-אינים שבהם תיעדתם גם לחץ וגם אנרגיה."
+      },
+      "context": {
+        "feelingsTitle": "מה עולה הכי הרבה",
+        "feelingsBodySingle": "זה עולה הכי הרבה בצ'ק-אינים שלכם: {{list}}.",
+        "feelingsBodyMultiple": "אלה עולים הכי הרבה בצ'ק-אינים שלכם: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} ב-{{count}} מתוך {{total}} צ'ק-אינים",
+        "askTitle": "מה אתם מבקשים הכי הרבה",
+        "askBody": "כשאתם מבצעים צ'ק-אין, אתם אומרים לרוב שמה שיעזור הוא: {{answer}}.",
+        "askEvidence": "בחרתם בזה ב-{{count}} מהצ'ק-אינים שלכם."
+      },
+      "helps": {
+        "feedbackTitle": "איך הצעדים המוצעים מתקבלים",
+        "feedbackBodyPositive": "אמרתם שצעד מוצע עזר ב-{{helpful}} מתוך {{answered}} הפעמים שסיפרתם לנו.",
+        "feedbackBodyMixed": "צעדים מוצעים עזרו ב-{{helpful}} מתוך {{answered}} הפעמים שסיפרתם לנו. כדאי לנסות צעדים אחרים.",
+        "feedbackEvidence": "מבוסס על התשובות שלכם ל\"איך אתם מרגישים עכשיו?\" אחרי צ'ק-אין.",
+        "categoryTitle": "סוג הצעד שאתם באמת משלימים",
+        "categoryBody": "אתם נוטים לבצע עד הסוף בעיקר צעדים מסוג {{category}}.",
+        "categoryEvidence": "השלמתם {{done}} מתוך {{total}} צעדי {{category}} במיקוד היומי שלכם."
+      }
+    }
+  },
+  "featureInfo": {
+    "checkIn": "הקדישו 30 שניות כדי לתעד איך אתם מרגישים. זה עוזר לעקוב אחר דפוסים לאורך זמן ומתאים אישית את החוויה שלכם.",
+    "thera": "דברו עם בת הלוויה מבוססת ה-AI שלכם בכל עת. Thera מקשיבה בלי שיפוטיות ומציעה הכוונה עדינה כשאתם צריכים.",
+    "tracks": "מסלולי למידה מובנים שעוצבו על ידי מומחים לבריאות הנפש. עבדו על נושאים כמו חרדה, שחיקה או מערכות יחסים בקצב שלכם.",
+    "circles": "הצטרפו למפגשים קבוצתיים מונחים עם אחרים שמתמודדים עם אתגרים דומים. שתפו חוויות ולמדו זה מזה במרחב בטוח.",
+    "assessments": "שאלונים מבוססי ראיות (PHQ-9, GAD-7, WHO-5) למדידת דיכאון, חרדה ורווחה לאורך זמן.",
+    "skillPractice": "תרגילים קצרים כמו טכניקות נשימה וקרקוע. התרגול בונה את ערכת הכלים שלכם לבריאות הנפש.",
+    "trends": "ראו איך מצב הרוח והלחץ שלכם משתנים לאורך זמן. דפוסים עוזרים לכם להבין מה משפיע על הרווחה שלכם.",
+    "focusAreas": "תובנות שנוצרו על ידי AI על ההתקדמות שלכם ועל תחומים לתעדוף בהתאם למטרות ולצ'ק-אינים שלכם.",
+    "dailyQuote": "תוכן מעורר השראה מותאם אישית לפי מה שאתם עוברים.",
+    "favorites": "גישה מהירה למיומנויות, יחידות או כלים שסימנתם כמועדפים.",
+    "upcomingSession": "מפגש מעגל העמיתים הבא שלכם. הצטרפו בשידור חי לתמיכה קבוצתית.",
+    "weeklyProgress": "תמונת מצב של השבוע שלכם: ממוצעי מצב רוח, רמות לחץ ויחידות שהושלמו בהשוואה לשבוע שעבר.",
+    "continueTrack": "המשיכו מאיפה שהפסקתם במסלול הלמידה הנוכחי שלכם.",
+    "referral": "שתפו את קוד ההפניה שלכם עם חברים. שניכם תקבלו ימי פרימיום חינם.",
+    "therapistConnection": "התחברו למטפל/ת מורשים להכוונה מקצועית לצד מסע העזרה העצמית שלכם.",
+    "therapistAssignments": "משימות ותרגילים שהמטפל/ת שלכם הקצו לתרגול בין הפגישות.",
+    "therapistChat": "שלחו הודעות מאובטחות למטפל/ת המחוברים אליכם.",
+    "spiral": "כלי תמיכה מיידי במשבר. מדריך אתכם בנשימה, הכלת מחשבות וקרקוע בפחות מ-7 דקות.",
+    "insights": "דפוסים שנוצרו על ידי AI מהצ'ק-אינים שלכם, המזהים מגמות ומציעים תחומי מיקוד."
+  },
+  "greeting": {
+    "morning": "בוקר טוב",
+    "afternoon": "צהריים טובים",
+    "evening": "ערב טוב",
+    "hello": "שלום"
+  },
+  "status": {
+    "checkedIn": "תוכלו לבצע צ'ק-אין שוב בכל עת היום. מצבי רוח משתנים.",
+    "notCheckedIn": "התחילו את היום שלכם עם צ'ק-אין מהיר."
+  },
+  "riskWarning": {
+    "title": "אכפת לנו מכם",
+    "message": "על סמך התשובות האחרונות שלכם, אנחנו רוצים לוודא שיש לכם תמיכה. אנא עיינו במשאבים שלנו או דברו עם מישהו שאתם סומכים עליו."
+  },
+  "checkIn": {
+    "title": "צ'ק-אין יומי",
+    "description": "איך אתם מרגישים היום?",
+    "button": "צ'ק-אין עכשיו",
+    "buttonAgain": "הוספת התבוננות נוספת",
+    "complete": "סיום הצ'ק-אין",
+    "saving": "שומר...",
+    "moodQuestion": "מה מצב הרוח שלכם?",
+    "stressQuestion": "כמה אתם לחוצים?",
+    "feelingsQuestion": "אילו רגשות נוכחים?",
+    "feelingsOptional": "(אופציונלי)",
+    "reflectionPlaceholder": "קחו רגע להתבונן...",
+    "characters": "{{current}}/{{max}} תווים",
+    "privacyNotice": "אנא אל תכללו שמות, כתובות או פרטים מזהים.",
+    "alreadyCheckedIn": "כבר ביצעתם צ'ק-אין היום",
+    "alreadyCheckedInDesc": "כל הכבוד שהקדשתם זמן לעצמכם! חזרו מחר לצ'ק-אין הבא.",
+    "nextCheckIn": "הצ'ק-אין הבא יהיה זמין בעוד {{time}}",
+    "checkInComplete": "הצ'ק-אין הושלם!",
+    "checkInCompleteDesc": "כל הכבוד שהקדשתם זמן להתבוננות היום. עקביות בונה מודעות עצמית.",
+    "toastComplete": "הצ'ק-אין הושלם",
+    "toastCompleteDesc": "כל הכבוד שהקדשתם זמן להתבוננות היום."
+  },
+  "prompts": {
+    "morning": "איך אתם מרגישים כשאתם מתחילים את היום?",
+    "evening": "איך היה היום שלכם באופן כללי?",
+    "default": "איך אתם מרגישים עכשיו?",
+    "sunday": "מהו דבר אחד שהייתם רוצים לשחרר לפני השבוע החדש?",
+    "monday": "מהו דבר קטן אחד שהייתם רוצים להשיג השבוע?",
+    "tuesday": "מה העסיק אתכם לאחרונה?",
+    "wednesday": "מה הביא לכם רגע של שלווה לאחרונה?",
+    "thursday": "איך אתם מרגישים לגבי השבוע עד כה?",
+    "friday": "למה אתם מצפים?",
+    "saturday": "איך דאגתם לעצמכם השבוע?"
+  },
+  "mood": {
+    "veryLow": "ירוד מאוד",
+    "low": "ירוד",
+    "neutral": "ניטרלי",
+    "good": "טוב",
+    "great": "מצוין"
+  },
+  "stress": {
+    "veryCalm": "רגוע מאוד",
+    "calm": "רגוע",
+    "neutral": "ניטרלי",
+    "stressed": "לחוץ",
+    "veryStressed": "לחוץ מאוד"
+  },
+  "feelings": {
+    "anxious": "חרדה",
+    "tired": "עייפות",
+    "hopeful": "תקווה",
+    "overwhelmed": "הצפה",
+    "grateful": "הכרת תודה",
+    "frustrated": "תסכול",
+    "calm": "רוגע",
+    "lonely": "בדידות",
+    "sad": "עצב",
+    "focused": "מיקוד"
+  },
+  "quickActions": {
+    "title": "מה אתם צריכים עכשיו?",
+    "anxious": "אני חרד/ה",
+    "anxiousDesc": "קרקוע והרגעה",
+    "stressed": "אני לחוץ/ה",
+    "stressedDesc": "איפוס נשימה",
+    "sad": "אני עצוב/ה",
+    "sadDesc": "דברו עם Thera",
+    "spiraling": "אני בספירלה",
+    "spiralingDesc": "תמיכה מיידית",
+    "exploreAll": "גלו את כל התכונות",
+    "dismiss": "אני בסדר"
+  },
+  "walkthrough": {
+    "step1Title": "התחילו בצ'ק-אין",
+    "step1Desc": "הקדישו 30 שניות כדי לתעד איך אתם מרגישים. זה עוזר לעקוב אחר דפוסים ומתאים אישית את החוויה שלכם.",
+    "step2Title": "קבלו תמיכה בכל עת",
+    "step2Desc": "שוחחו עם Thera להכוונה מיידית, או נסו מיומנות מהספרייה כשאתם צריכים איפוס מהיר.",
+    "step3Title": "העמיקו עם מסלולים",
+    "step3Desc": "התחילו מסלול מודרך כדי לבנות מיומנויות לאורך זמן. לכל מסלול יש יחידות קצרות שעוצבו על ידי מומחים, שאפשר לעבור בקצב שלכם.",
+    "next": "הבא",
+    "getStarted": "בואו נתחיל"
+  },
+  "suggestions": {
+    "title": "על סמך איך שאתם מרגישים",
+    "talkToThera": {
+      "title": "דברו עם Thera",
+      "description": "לפעמים עוזר לשתף את מה שאתם מרגישים עם מישהו שמקשיב בלי שיפוטיות.",
+      "whyHelps": "הבעת רגשות מפחיתה את עוצמתם.",
+      "action": "התחילו שיחה"
+    },
+    "breathing": {
+      "title": "תרגיל נשימה מהיר",
+      "description": "הלחץ שלכם מוגבר. איפוס נשימה של 60 שניות יכול לעזור להפעיל את תגובת הרוגע שלכם.",
+      "whyHelps": "נשימה איטית מפעילה את מערכת העצבים הפאראסימפתטית.",
+      "action": "נסו עכשיו"
+    },
+    "bodyScan": {
+      "title": "סריקת גוף עדינה",
+      "description": "כשמצב הרוח ירוד, התחברות מחדש לגוף יכולה לעזור. זה לוקח פחות מ-2 דקות.",
+      "whyHelps": "מודעות גופנית קוטעת לולאות הרהור.",
+      "action": "התחלת סריקה"
+    },
+    "grounding": {
+      "title": "קרקוע 5-4-3-2-1",
+      "description": "הראש שלכם נראה עמוס. התרגיל החושי הזה קוטע דפוסי מחשבה חרדתיים.",
+      "whyHelps": "הפעלת החושים מסיטה את תשומת הלב מהדאגה.",
+      "action": "התקרקעו"
+    },
+    "thoughtReset": {
+      "title": "איפוס מחשבות",
+      "description": "כשמחשבות מסתחררות, תרגיל נשימה מובנה יכול לעזור ליצור מרחב מחשבתי.",
+      "whyHelps": "יצירת מרחב בין מחשבות מפחיתה הצפה.",
+      "action": "איפוס"
+    },
+    "peerCircle": {
+      "title": "התחברו לאחרים",
+      "description": "אתם לא חייבים לעבור את זה לבד. הצטרפו לקבוצה מונחית עם אחרים שמבינים.",
+      "whyHelps": "קשר חברתי הוא חיץ חזק מפני בדידות.",
+      "action": "צפייה במעגלים"
+    },
+    "guidedTrack": {
+      "title": "התחילו מסלול מודרך",
+      "description": "בנו מיומנויות לאורך זמן עם יחידות מובנות שעוצבו על ידי מומחים, בקצב שלכם.",
+      "whyHelps": "תרגול עקבי בונה חוסן רגשי לאורך זמן.",
+      "action": "עיון במסלולים"
+    },
+    "exploreTracks": "גלו מסלולים מודרכים",
+    "continueDashboard": "המשך ללוח הבקרה"
+  },
+  "supportModal": {
+    "title": "שמנו לב שאתם עוברים תקופה קשה",
+    "description": "לחץ גבוה ומצב רוח ירוד הם אותות שכדאי לשים אליהם לב. הנה כמה דרכים שבהן נוכל לעזור:",
+    "talkToThera": "דברו עם Thera",
+    "talkToTheraDesc": "שתפו את מה שאתם מרגישים עם מישהו שמקשיב בלי שיפוטיות",
+    "exploreTracks": "גלו מסלולים מודרכים",
+    "exploreTracksDesc": "למדו מיומנויות מעשיות להתמודדות עם לחץ ומצב רוח",
+    "talkToSomeone": "דברו עם מישהו, קבלו עזרה",
+    "talkToSomeoneDesc": "התחברו לתמיכה במשבר אם אתם צריכים",
+    "continueDashboard": "המשך ללוח הבקרה"
+  },
+  "crisisModal": {
+    "title": "אנחנו כאן בשבילכם",
+    "description": "שמנו לב שחלק ממה ששיתפתם נראה קשה מאוד. הבטיחות שלכם חשובה מכול.",
+    "recommendation": "אנו מעודדים אתכם לפנות עכשיו למישהו שיכול לעזור:",
+    "crisisResources": "משאבי משבר",
+    "close": "הבנתי"
+  },
+  "continueTrack": {
+    "title": "המשיכו את המסע שלכם",
+    "progress": "{{percent}}% הושלמו",
+    "nextModule": "הבא: {{title}}",
+    "button": "המשך"
+  },
+  "aiSupport": {
+    "title": "צ'אט עם Thera",
+    "description": "קבלו הכוונה מותאמת אישית בכל עת",
+    "button": "צ'אט עכשיו"
+  },
+  "weeklyProgress": {
+    "title": "התקדמות שבועית",
+    "checkIns": "צ'ק-אינים",
+    "modules": "יחידות",
+    "skills": "מיומנויות"
+  },
+  "trends": {
+    "title": "המגמות שלכם",
+    "mood": "מצב רוח",
+    "stress": "לחץ",
+    "noData": "השלימו צ'ק-אינים כדי לראות את המגמות שלכם"
+  },
+  "tracks": {
+    "title": "מסלולים מודרכים",
+    "viewAll": "צפייה בהכול",
+    "recommended": "מומלץ עבורכם"
+  },
+  "circles": {
+    "title": "מעגלי עמיתים",
+    "description": "התחברו לקהילות תומכות",
+    "viewAll": "צפייה במעגלים"
+  },
+  "achievements": {
+    "title": "ההישגים שלכם",
+    "viewAll": "צפייה בהכול"
+  },
+  "todaysPractice": {
+    "title": "התרגול של היום",
+    "tryNow": "נסו עכשיו",
+    "from": "מתוך: {{title}}",
+    "suggestedPractice": "תרגול מוצע",
+    "forStress": "להקלה על לחץ",
+    "forMood": "למצב הרוח שלכם",
+    "perfectTiming": "תזמון מושלם",
+    "buildingPractice": "בונים על התרגול",
+    "trySomethingNew": "נסו משהו חדש"
+  },
+  "welcomeBack": {
+    "titleShort": "ברוכים השבים! 👋",
+    "bodyShort": "אנחנו שמחים שאתם כאן. המשיכו בדיוק מאיפה שהפסקתם.",
+    "titleMedium": "טוב לראות אתכם 💚",
+    "bodyMedium": "החיים עמוסים. בלי שיפוטיות. צעד קטן היום יכול לעשות הבדל.",
+    "titleLong": "התגעגענו אליכם 🌱",
+    "bodyLong": "הצעד הראשון בחזרה הוא החלק הקשה ביותר. ועשיתם אותו עכשיו. בואו נתחיל בעדינות.",
+    "daysSince": "עברו <1>{{days}} ימים</1> מאז הצ'ק-אין האחרון שלכם. מה מרגיש נכון היום?",
+    "quickCheckIn": "צ'ק-אין מהיר",
+    "breathingExercise": "תרגיל נשימה",
+    "continueTrack": "המשך מסלול",
+    "maybeLater": "אולי מאוחר יותר"
+  },
+  "tour": {
+    "welcome": "ברוכים הבאים ל-Theralink 👋",
+    "welcomeBody": "בן הלוויה האישי שלכם לרווחה נפשית. בואו נעשה סיור קצר כדי שתכירו את הדרך.",
+    "letsGo": "יוצאים לדרך",
+    "dashboard": "לוח הבקרה שלכם",
+    "dashboardBody": "הבסיס שלכם. ראו את הנחיית המיקוד היומית, את הרצף וגישה מהירה לכל מה שאתם צריכים. הכול במקום אחד.",
+    "checkIn": "צ'ק-אין יומי",
+    "checkInBody": "דרגו את מצב הרוח והלחץ שלכם בכל יום. רק כמה הקשות. עם הזמן, זה בונה דפוסים שגם המטפל/ת שלכם יכולים לראות.",
+    "support": "תמיכה בין הפגישות",
+    "supportBody": "כתבו ביומן, שוחחו עם Thera, בצעו הערכות קליניות והשתמשו בכלים טיפוליים מבוססי ראיות. הכול בין פגישות הטיפול שלכם.",
+    "insights": "תובנות התקדמות",
+    "insightsBody": "ראו מה עוזר, מה משתנה ומה ממשיך לעלות בחיים שלכם. נושא מצוין להעלות בפגישה הבאה.",
+    "thera": "צ'אט עם Thera",
+    "theraBody": "בת הלוויה מבוססת ה-AI שלכם, זמינה 24/7. שאלו כל דבר, חקרו את הרגשות שלכם, פרקו בחופשיות. Thera כאן בכל פעם שתצטרכו.",
+    "allSet": "הכול מוכן!",
+    "allSetBody": "גלו בקצב שלכם. אנחנו כאן בכל פעם שתצטרכו. המטפל/ת שלכם יכולים גם להקצות לכם תרגילים ישירות דרך האפליקציה.",
+    "startExploring": "התחילו לגלות",
+    "next": "הבא",
+    "skipTour": "דילוג על הסיור",
+    "closeTour": "סגירת הסיור"
+  },
+  "gettingStarted": {
+    "welcomeTitle": "ברוכים הבאים ל-Theralink 👋",
+    "welcomeBody": "הכול מוכן! ב-Theralink יש כל מה שאתם צריכים כדי לתמוך ברווחה הרגשית שלכם. בואו נראה לכם את הדרך.",
+    "exploreFeatures": "גלו את התכונות",
+    "exploreLater": "אגלה מאוחר יותר",
+    "exploreTheralink": "גלו את Theralink"
+  },
+  "therapistTour": {
+    "welcomeTitle": "ברוכים הבאים למרכז הבקרה שלכם",
+    "welcomeBody": "כל מה שאתם צריכים מאורגן בסרגל הצד. הסיור הקצר הזה מראה לכם את האזורים המרכזיים.",
+    "letsGo": "יוצאים לדרך",
+    "dashboardTitle": "לוח הבקרה שלכם במבט אחד",
+    "dashboardBody": "ראו לקוחות פעילים, מי דורש תשומת לב, התבוננויות ממתינות ופגישות קרובות. הכול מסומן בצבעים לפי דחיפות.",
+    "clientTitle": "סביבת העבודה של הלקוח/ה",
+    "clientBody": "בחרו כל לקוח/ה כדי לראות סקירה, הכנה לפגישה, הערות ופעילות בין הפגישות. הכול במקום אחד.",
+    "activityTitle": "מעקב בין הפגישות",
+    "activityBody": "בתוך סביבת העבודה של כל לקוח/ה, לשונית הפעילות מציגה צ'ק-אינים, התבוננויות ומדדי מעורבות במבט אחד.",
+    "prepTitle": "הכנה לפגישה והערות",
+    "prepBody": "צרו סיכומי הכנה לפגישה בעזרת AI ונהלו הערות ישירות מסביבת העבודה של הלקוח/ה. בלי להחליף תצוגות.",
+    "allSetTitle": "הכול מוכן",
+    "allSetBody": "השתמשו במשימות למעקבים, בניהול להסמכות ולחיוב, ובהגדרות לזמינות. הלקוחות שלכם בידיים טובות.",
+    "startConsole": "התחילו להשתמש במסוף",
+    "next": "הבא",
+    "skipTour": "דילוג על הסיור",
+    "closeTour": "סגירת הסיור"
+  },
+  "howFeeling": "איך אתם מרגישים עכשיו?",
+  "tools": {
+    "selfSoothing": {
+      "title": "ערכת הרגעה עצמית",
+      "description": "בנו ערכת כלים אישית בעזרת כל חמשת החושים. השתמשו בה כשאתם צריכים להתקרקע בזמן מצוקה.",
+      "sight": "ראייה",
+      "sound": "שמיעה",
+      "touch": "מגע",
+      "taste": "טעם",
+      "smell": "ריח",
+      "addPlaceholder": "הוסיפו פריט {{sense}} משלכם...",
+      "saveKit": "שמירת הערכה שלי",
+      "kitSaved": "הערכה נשמרה",
+      "kitSavedDesc": "ערכת ההרגעה העצמית שלכם מוכנה לרגע שתצטרכו אותה.",
+      "sightDefault1": "להסתכל בתמונות של אהובים",
+      "sightDefault2": "לצפות בלהבת נר",
+      "sightDefault3": "להסתכל על הטבע בחוץ",
+      "soundDefault1": "להאזין למוזיקה מרגיעה",
+      "soundDefault2": "צלילי גשם",
+      "soundDefault3": "פודקאסט אהוב",
+      "touchDefault1": "להחזיק משקה חם",
+      "touchDefault2": "להתעטף בשמיכה רכה",
+      "touchDefault3": "ללחוץ כדור לחץ",
+      "tasteDefault1": "ללגום תה צמחים",
+      "tasteDefault2": "לאכול לאט חתיכת שוקולד",
+      "tasteDefault3": "למצוץ סוכריית מנטה",
+      "smellDefault1": "להדליק נר ריחני",
+      "smellDefault2": "שמנים אתריים (לבנדר)",
+      "smellDefault3": "קפה טרי",
+      "howToSteps": [
+        "הוסיפו דברים שמרגיעים כל אחד מחמשת החושים שלכם.",
+        "השתמשו בברירות המחדל המוצעות אם אין לכם רעיונות.",
+        "שמרו את הערכה כדי שתהיה מוכנה בכל פעם שתצטרכו להתקרקע."
+      ]
+    },
+    "safePlace": {
+      "title": "דמיון מקום בטוח",
+      "yourSafePlace": "המקום הבטוח שלכם",
+      "introText": "בנו מקום בטוח בדמיון שתוכלו לחזור אליו בכל פעם שאתם מרגישים מוצפים. התרגיל המודרך הזה לוקח כ-5 דקות.",
+      "begin": "התחלה",
+      "stepOf": "שלב {{step}} מתוך 4",
+      "review": "סקירה",
+      "yourPlace": "המקום הבטוח שלכם",
+      "savePlace": "שמירת המקום הבטוח שלי",
+      "placeSaved": "המקום הבטוח נשמר",
+      "placeSavedDesc": "תוכלו לחזור אליו בכל עת.",
+      "createNew": "יצירת מקום בטוח חדש",
+      "closeEyes": "עצמו עיניים ודמיינו את המקום הזה. נשמו לאט. אתם בטוחים כאן.",
+      "see": "ראייה",
+      "seeQ": "מה אתם רואים במקום הבטוח שלכם?",
+      "seePlaceholder": "לדוגמה: אור שמש חם בין העצים, אגם שקט, צבעים רכים...",
+      "hear": "שמיעה",
+      "hearQ": "מה אתם שומעים?",
+      "hearPlaceholder": "לדוגמה: ציפורים שרות, רוח עדינה, מים זורמים...",
+      "feel": "מגע",
+      "feelQ": "מה אתם מרגישים על העור?",
+      "feelPlaceholder": "לדוגמה: בריזה חמה, דשא רך מתחת לרגליים, שמיכה נעימה...",
+      "smell": "ריח",
+      "smellQ": "מה אתם מריחים?",
+      "smellPlaceholder": "לדוגמה: גשם טרי, פרחים, האוקיינוס...",
+      "howToSteps": [
+        "דמיינו מקום שמרגיש רגוע ובטוח. אמיתי או מדומיין.",
+        "עברו על מה שהייתם רואים, שומעים, מרגישים ומריחים שם.",
+        "שמרו אותו כדי שתוכלו לחזור אליו בכל פעם שאתם מרגישים מוצפים."
+      ]
+    }
+  },
+  "moodGoal.hitTitle": "הגעתם ליעד מצב הרוח שלכם! 🎉",
+  "moodGoal.hitDescription": "הממוצע שלכם השבוע היה <strong>{{avgMood}}</strong>. זה ביעד שלכם של {{goalTarget}} או מעליו.",
+  "moodGoal.keepGoal": "להשאיר את היעד שלי",
+  "moodGoal.raiseGoal": "להעלות ל-{{value}}",
+  "moodGoal.progressTitle": "התקדמות היא לא תמיד קו ישר",
+  "moodGoal.progressSubtitle": "וזה בסדר. כל שבוע שונה.",
+  "moodGoal.averaged": "הממוצע שלכם היה <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", רק <strong>{{gap}}</strong> מהיעד שלכם של {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "{{count}} צ'ק-אינים השבוע",
+  "moodGoal.breathe": "קחו רגע לנשום",
+  "moodGoal.startBreaths": "התחלת 3 נשימות",
+  "moodGoal.breathOf": "נשימה {{current}} מתוך {{total}}",
+  "moodGoal.whatFeltHard": "מה הרגיש קשה השבוע?",
+  "moodGoal.optional": "(אופציונלי)",
+  "moodGoal.noJudgment": "בלי שיפוטיות. רק לשים לב...",
+  "moodGoal.whatHelped": "מהו דבר קטן אחד שעזר?",
+  "moodGoal.smallestThing": "גם הדבר הקטן ביותר נחשב...",
+  "moodGoal.keepTrying": "להמשיך לנסות. אני מסוגל/ת",
+  "moodGoal.adjustTo": "התאמה ל-{{value}}",
+  "moodGoal.removeGoal": "הסרת היעד בינתיים",
+  "reflection.editTitle": "עריכת התבוננות",
+  "reflection.writeTitle": "כתיבת התבוננות",
+  "reflection.description": "קחו רגע להתבונן ביום שלכם. מה עובר עליכם?",
+  "reflection.loading": "טוען...",
+  "reflection.needCheckIn": "עליכם להשלים צ'ק-אין לפני כתיבת התבוננות.",
+  "reflection.goToCheckIn": "מעבר לצ'ק-אין",
+  "reflection.placeholder": "איך אתם מרגישים? מה קרה היום? על מה אתם אסירי תודה?",
+  "reflection.words": "{{count}} מילים",
+  "reflection.startWriting": "התחילו לכתוב...",
+  "reflection.cancel": "ביטול",
+  "reflection.save": "שמירה",
+  "reflection.saved": "ההתבוננות נשמרה",
+  "reflection.viewAll": "צפייה בהכול",
+  "reflection.saveFailed": "שמירת ההתבוננות נכשלה",
+  "promo.unlockPremium": "פתחו את פרימיום",
+  "promo.premiumDescription": "גישה למסלולים מודרכים, מעגלי עמיתים, תובנות AI ועוד.",
+  "promo.viewPlans": "צפייה בתוכניות",
+  "promo.chatThera": "צ'אט עם Thera",
+  "promo.theraDescription": "בת הלוויה התומכת מבוססת ה-AI שלכם מוכנה להקשיב בכל עת.",
+  "promo.startChat": "התחלת צ'אט",
+  "promo.inviteFriend": "הזמינו חבר/ה",
+  "promo.inviteDescription": "שתפו את Theralink וצברו יחד ימי פרימיום חינם.",
+  "promo.shareLink": "שיתוף קישור",
+  "therapistBanner.title": "מסוף המטפלים שלכם מוכן",
+  "therapistBanner.description": "נהלו לקוחות, התכוננו לפגישות ועקבו אחר ההתקדמות. הכול במקום אחד.",
+  "therapistBanner.openConsole": "פתיחת מסוף המטפלים",
+  "weekly.title": "השבוע במבט אחד",
+  "weekly.checkIns": "{{count}} צ'ק-אינים",
+  "weekly.avgMood": "מצב רוח ממוצע",
+  "weekly.avgStress": "לחץ ממוצע",
+  "weekly.bestDay": "היום הטוב ביותר",
+  "weekly.highestMood": "מצב הרוח הגבוה ביותר",
+  "weekly.vsLastWeek": "לעומת השבוע שעבר",
+  "insights.aiInsights": "תובנות AI",
+  "insights.premiumFeature": "תכונת פרימיום",
+  "insights.upgrade": "שדרוג",
+  "feedback.sendFeedback": "שליחת משוב",
+  "feedback.helpImprove": "עזרו לנו לשפר את Theralink",
+  "feedback.bugReport": "🐛 דיווח על באג",
+  "feedback.featureSuggestion": "💡 הצעה לתכונה",
+  "feedback.other": "💬 אחר",
+  "feedback.yourMessage": "ההודעה שלכם",
+  "feedback.placeholder": "ספרו לנו מה עובר עליכם...",
+  "feedback.submitting": "שולח...",
+  "feedback.submitFeedback": "שליחת המשוב",
+  "feedback.thankYou": "תודה!",
+  "feedback.submitted": "המשוב שלכם נשלח.",
+  "feedback.error": "שגיאה",
+  "feedback.errorDescription": "לא ניתן היה לשלוח את המשוב.",
+  "feedback.shareFeedback": "שתפו את המשוב שלכם",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "ברוכים הבאים ל-Theralink",
+      "heading": "מה אתם <1>נושאים?</1>",
+      "subtitle": "בחרו כל דבר שמעסיק אתכם היום. נבנה את שאר היום סביבו.",
+      "chips": {
+        "anxiety": "חרדה",
+        "stress": "לחץ",
+        "burnout": "שחיקה",
+        "relationship": "מערכת יחסים",
+        "grief": "אבל",
+        "work": "עבודה",
+        "family": "משפחה",
+        "loneliness": "בדידות",
+        "other": "משהו אחר"
+      },
+      "customPlaceholder": "במילים שלכם…",
+      "continue": "המשך",
+      "saving": "שומר…",
+      "saveErrorTitle": "לא ניתן היה לשמור",
+      "pleaseTryAgain": "נסו שוב."
+    },
+    "path": {
+      "eyebrow": "המיקוד של היום",
+      "explainerTitle": "המיקוד של היום",
+      "explainerWhat": "התוכנית המותאמת אישית שלכם להיום.",
+      "explainerDoes": "רשימה קצרה של צעדים שמעוצבת סביב מה שאתם נושאים היום, המשלבת את החיים האמיתיים עם כלי Theralink.",
+      "explainerWhen": "פתחו אותה כל בוקר וסמנו פעולות שביצעתם.",
+      "shaping": "מעצבים את היום עבורכם…",
+      "defaultTitle": "לחזור לעצמכם היום",
+      "safetyMessage": "תודה ששיתפתם משהו כל כך כבד. היום הוא על בטיחות ותמיכה, שום דבר אחר.",
+      "carryingLabel": "נושאים",
+      "manyFocusAreasNote": "הצעדים מוצגים עבור {{count}} דברים בכל פעם. בחרו את {{count}} הדחופים ביותר ב'צפייה בהכול'.",
+      "progressLabel": "התקדמות",
+      "actionsLabel": "פעולות",
+      "goalStepsNoteOne": "צעד אחד מצעדי היום נחשב גם למיקוד שלכם: {{label}}. ראו את ההתקדמות ←",
+      "goalStepsNoteOther": "{{count}} מצעדי היום נחשבים גם למיקוד שלכם: {{label}}. ראו את ההתקדמות ←",
+      "completedCopy": "סיימתם את התוכנית של היום. נתראה מחר.",
+      "completedCopyWithConcerns": "עבדתם היום על {{concerns}}. נתראה מחר.",
+      "completedConcernsTwo": "{{first}} ו{{second}}",
+      "completedConcernsMany": "{{first}}, {{second}} ועוד {{count}} דברים",
+      "done": "בוצע",
+      "open": "פתיחה",
+      "completed": "הושלם",
+      "didThatHelp": "זה עזר?",
+      "yes": "כן",
+      "notReally": "לא ממש",
+      "helpedSuffix": " · עזר",
+      "notedSuffix": " · נרשם",
+      "doneForToday": "סיימנו להיום.",
+      "whatNext": "מה תרצו לעשות עכשיו?",
+      "continueFocus": "המשך עם המיקוד שלי",
+      "shapingNewSteps": "מעצבים צעדים חדשים…",
+      "getOtherRecommendations": "קבלת המלצות אחרות",
+      "comeBackTomorrow": "לחזור מחר",
+      "talkToThera": "דברו עם Thera",
+      "talkToTherapist": "דברו עם המטפל/ת שלכם",
+      "findTherapist": "מציאת מטפל/ת",
+      "needUrgentHelp": "צריכים עזרה דחופה?",
+      "manageTodaysFocus": "ניהול המיקוד של היום",
+      "manageFocusAreas": "ניהול תחומי המיקוד",
+      "talkThroughSomething": "לדבר על משהו ספציפי",
+      "setLongerGoal": "הצבת מטרה לטווח ארוך יותר",
+      "forMorning": "לבוקר הזה",
+      "forAfternoon": "לצהריים האלה",
+      "forEvening": "לערב הזה"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "רגוע",
+      "heavy": "כבד",
+      "anxious": "חרד",
+      "flat": "שטוח",
+      "okay": "בסדר",
+      "tired": "עייף",
+      "lighter": "קל יותר",
+      "raw": "חשוף",
+      "restless": "חסר מנוחה",
+      "grateful": "אסיר תודה",
+      "tense": "מתוח",
+      "onEdge": "דרוך",
+      "wired": "מתוח מדי",
+      "low": "ירוד",
+      "numb": "קהה",
+      "angry": "כועס",
+      "frustrated": "מתוסכל",
+      "irritable": "עצבני",
+      "exhausted": "מותש",
+      "drained": "מרוקן",
+      "content": "מרוצה",
+      "hopeful": "מלא תקווה",
+      "mixed": "מעורב",
+      "unsure": "לא בטוח"
+    },
+    "optionLabels": {
+      "somethingHappened": "משהו שקרה",
+      "somethingWorried": "משהו שמדאיג אותי",
+      "workOrStudy": "עבודה או לימודים",
+      "relationships": "מערכות יחסים",
+      "myThoughts": "המחשבות שלי",
+      "notSureContext": "אני לא בטוח/ה",
+      "restOrSleep": "מנוחה או שינה",
+      "peopleAroundMe": "האנשים סביבי",
+      "somethingIDid": "משהו שעשיתי",
+      "movementOutside": "תנועה או שהייה בחוץ",
+      "workWentWell": "העבודה הלכה טוב",
+      "justToday": "רק היום",
+      "aFewDays": "כמה ימים",
+      "coupleWeeks": "כמה שבועות",
+      "longerThanThat": "יותר מזה",
+      "notManageable": "לא ניתן להתמודד",
+      "hardToManage": "קשה להתמודד",
+      "manageable": "ניתן להתמודד",
+      "fineRightNow": "בסדר כרגע",
+      "calmMeDown": "משהו שירגיע אותי",
+      "thinkThrough": "עזרה לחשוב על זה",
+      "smallStep": "צעד קטן שאני יכול/ה לעשות",
+      "feelLessAlone": "להרגיש פחות לבד",
+      "restNothing": "מנוחה, שום דבר תובעני",
+      "dontKnowYet": "עדיין לא יודע/ת",
+      "everydayTasks": "משימות יומיומיות",
+      "lookingAfterYourself": "לדאוג לעצמכם",
+      "beingAroundPeople": "להיות ליד אנשים",
+      "thingsYouEnjoy": "דברים שאתם נהנים מהם",
+      "pushedThrough": "דחפתי קדימה",
+      "tookStepBack": "לקחתי צעד אחורה",
+      "talkedToSomeone": "דיברתי עם מישהו",
+      "movedBody": "הזזתי את הגוף / יצאתי החוצה",
+      "triedRelax": "ניסיתי להירגע או לנוח",
+      "avoidedForNow": "נמנעתי מזה בינתיים",
+      "usedSubstance": "השתמשתי באלכוהול או במשהו אחר כדי להתמודד",
+      "notSureYet": "עדיין לא בטוח/ה",
+      "noneOfTheseRight": "אף אחד מאלה לא מרגיש נכון",
+      "helpful": "מועיל",
+      "aLittleHelpful": "מועיל במידה מסוימת",
+      "noDifferent": "ללא שינוי",
+      "difficult": "קשה",
+      "notSureFeeling": "לא בטוח/ה"
+    },
+    "openingQuestions": {
+      "griefMorning": "איך אתם מגיעים להיום, עם כל מה שאתם נושאים?",
+      "griefAfternoon": "מה נשאר איתכם לאורך היום עד כה?",
+      "griefLateNight": "מה מלווה אתכם הלילה?",
+      "griefDefault": "מה ליווה אתכם היום?",
+      "burnoutMorning": "איך אתם מגיעים להיום?",
+      "burnoutEveningLateNight": "כמה כבד הרגיש היום?",
+      "burnoutDefault": "כמה מהיום כבר מרגיש כמו הרבה?",
+      "anxietyLateNight": "מהי המחשבה שחוזרת שוב ושוב הלילה?",
+      "anxietyMorning": "עם מה אתם נכנסים להיום?",
+      "anxietyDefault": "מה מושך אתכם עכשיו?",
+      "relationshipAfternoonEvening": "איך הייתם ליד אנשים היום?",
+      "relationshipDefault": "מה מעסיק אתכם לגבי האנשים בחיים שלכם?",
+      "workMorning": "איך אתם נכנסים לעבודה היום?",
+      "workDefault": "איך העבודה ישבה עליכם היום?",
+      "noneMorning": "איך אתם מגיעים להיום?",
+      "noneLateNight": "מה מעסיק אתכם הלילה?",
+      "noneEvening": "איך היום נחת עליכם?",
+      "noneDefault": "מה מעסיק אתכם עכשיו?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "השלימו: המחשבה שממשיכה להסתובב היא…",
+      "tiredTone": "השלימו: מה שהגוף שלי מבקש הוא…",
+      "angryTone": "השלימו: החלק שמרגיש לא הוגן הוא…",
+      "lowTone": "השלימו: מה שמרגיש הכי כבד הוא…",
+      "heavyOrRaw": "השלימו: הדבר שהכי מעסיק אותי עכשיו הוא…",
+      "lighterOrGrateful": "השלימו: מה שהרגיש אחרת היום הוא…",
+      "anxiousOrRestless": "השלימו: מה שהכי מדאיג אותי הוא…",
+      "default": "השלימו: היום אני מרגיש/ה…"
+    },
+    "fallbackReflection": {
+      "heavy": "הגעתם היום עם משקל. לתת לו שם זה כבר מעשה קטן של דאגה. תנו לערב הזה להיות קצת רך יותר.",
+      "lighter": "משהו השתנה היום. כדאי לשים לב לזה. נסו להישאר עם הקלילות עוד רגע.",
+      "small": "תודה שהגעתם לזה. גם צ'ק-אין קטן נחשב. היום שלכם נראה."
+    },
+    "toasts": {
+      "saveFailedTitle": "לא ניתן היה לשמור",
+      "saveFailedDesc": "נסו שוב.",
+      "continueFailedTitle": "לא ניתן היה להמשיך",
+      "continueFailedDesc": "התשובות שלכם עדיין כאן. נסו שוב.",
+      "savedToHistory": "נשמר בהיסטוריה שלכם"
+    },
+    "vitals": {
+      "heading": "איך אתם מרגישים היום?",
+      "overallLabel": "באופן כללי, מה שלומכם היום?",
+      "overallOptions": [
+        "ממש קשה לי",
+        "קשה לי",
+        "בסדר",
+        "די טוב",
+        "טוב"
+      ],
+      "energyLabel": "אנרגיה עכשיו",
+      "energyOptions": [
+        "נמוכה מאוד",
+        "נמוכה",
+        "בינונית",
+        "גבוהה",
+        "גבוהה מאוד"
+      ],
+      "stressLabel": "כמה לחוצים אתם מרגישים?",
+      "stressOptions": [
+        "בכלל לא",
+        "קצת",
+        "בינוני",
+        "גבוה",
+        "גבוה מאוד"
+      ],
+      "sleepLabel": "איך ישנתם?",
+      "sleepOptions": [
+        "גרוע מאוד",
+        "גרוע",
+        "בסדר",
+        "טוב",
+        "טוב מאוד"
+      ],
+      "needOverall": "בחרו מה שלומכם כדי להמשיך.",
+      "eyebrow": "צ'ק-אין יומי",
+      "honest": "היו כנים עם עצמכם. אין תשובה נכונה או לא נכונה."
+    },
+    "skipLink": "דילוג על השאלה הזו",
+    "notFound": {
+      "heading": "לא ניתן היה למצוא את הצ'ק-אין הזה",
+      "body": "ייתכן שהקישור אינו עדכני, או שהוא שייך לצ'ק-אין אחר. שום דבר לא אבד. תוכלו להתחיל צ'ק-אין חדש.",
+      "startNew": "התחלת צ'ק-אין חדש"
+    },
+    "patternNote": "הזכרתם לאחרונה כמה פעמים אנרגיה נמוכה ושינה גרועה. כדאי לשים לב איך הם קשורים אצלכם.",
+    "recurringMoodNote": "הזכרתם לאחרונה כמה פעמים שאתם מרגישים {{words}}.",
+    "result": {
+      "whatWeHeard": "מה ששמענו",
+      "oneMoment": "רק רגע…",
+      "durationMin": "{{minutes}} דק'",
+      "whatWeNoticed": "הנה מה ששמנו לב אליו",
+      "patternWorthNaming": "דפוס שכדאי לתת לו שם",
+      "validatedTitle": "בדיקת רווחה מתוקפת",
+      "validatedBody": "עברו כמה שבועות. רוצים לבצע את WHO-5, מדד רווחה קצר ומתוקף? הוא נפרד מהצ'ק-אין של היום.",
+      "takeWho5": "ביצוע WHO-5 (5 שאלות)",
+      "doingOkay": "אתם בסדר היום. המשיכו לבצע צ'ק-אין.",
+      "shapingNextSteps": "מעצבים את הצעדים הבאים שלכם…",
+      "findingDifferent": "מחפשים משהו אחר…",
+      "whatMightHelpNext": "מה עשוי לעזור עכשיו",
+      "done": "סיום",
+      "doItAgain": "לעשות שוב",
+      "doneForTodayEyebrow": "סיימנו להיום.",
+      "howDidThatFeel": "איך זה הרגיש?",
+      "notShiftingHeading": "נראה שהדברים לא זזים",
+      "notShiftingBody": "ניסיתם כמה דברים ועדיין מרגישים אותו דבר או גרוע יותר. מגיעה לכם תמיכה שיכולה להגיע אליכם מהר. אנא שקלו לפנות לקו משבר או למישהו שאתם סומכים עליו.",
+      "seeSupportOptions": "צפייה באפשרויות תמיכה",
+      "talkToTheraAboutThis": "דברו עם Thera על זה",
+      "viewMyWellbeing": "זו נקודת ההתחלה שלכם ← צפייה ברווחה שלי",
+      "doneForTodayButton": "סיימנו להיום",
+      "exitWithoutActionButton": "דילוג בינתיים",
+      "whatIHeard": "מה ששמעתי",
+      "chosenForWhatYouShared": "נבחר לפי מה ששיתפתם",
+      "forConcern": "עבור {{concern}}",
+      "whyThisFits": "למה זה מתאים: זה תומך בחלק של {{concern}}.",
+      "talkWithTherapist": "דברו עם מטפל/ת",
+      "when": {
+        "rightNow": "עכשיו",
+        "today": "היום",
+        "tonight": "הלילה",
+        "whenReady": "כשתהיו מוכנים"
+      },
+      "differentThemeFallback": "כמה דברים שונים לנסות",
+      "whatNext": "מה תרצו לעשות עכשיו?",
+      "continueWithFocus": "המשך עם המיקוד שלי",
+      "getOtherRecommendation": "קבלת המלצה אחרת",
+      "comeBackTomorrow": "לחזור מחר"
+    },
+    "noticedLabels": {
+      "overall": "באופן כללי",
+      "feelings": "רגשות",
+      "stress": "לחץ",
+      "energy": "אנרגיה",
+      "sleep": "שינה",
+      "manageability": "יכולת התמודדות",
+      "goingOnFor": "נמשך כבר",
+      "onYourMind": "מעסיק אתכם",
+      "whatMightHelp": "מה עשוי לעזור",
+      "energyLow": "נמוכה",
+      "energyMedium": "בינונית",
+      "energyHigh": "גבוהה",
+      "sleepPoor": "גרועה",
+      "sleepOkay": "בסדר",
+      "sleepWell": "טובה"
+    },
+    "wellbeingScale": [
+      "ממש קשה לי",
+      "קשה לי",
+      "בסדר",
+      "די טוב",
+      "טוב"
+    ],
+    "stressScale": [
+      "בכלל לא",
+      "קצת",
+      "בינוני",
+      "גבוה",
+      "גבוה מאוד"
+    ],
+    "header": {
+      "closeCheckIn": "סגירת הצ'ק-אין",
+      "previousStep": "השלב הקודם"
+    },
+    "voice": {
+      "micUnsupported": "הקלטה אינה זמינה בדפדפן הזה.",
+      "emptyRecording": "לא שמעתי כלום. נסו שוב.",
+      "tooShort": "זה היה קצר מדי לתמלול. הקישו, דברו, ואז הקישו שוב.",
+      "transcriptionFailed": "לא הצלחתי לתמלל את זה. תוכלו לנסות שוב או להקליד.",
+      "permissionDenied": "הגישה למיקרופון נחסמה. אפשרו את המיקרופון או הקלידו במקום.",
+      "startRecording": "התחלת הקלטה",
+      "stopRecording": "עצירת ההקלטה",
+      "transcribing": "מתמלל…",
+      "recordingCaption": "מקליט… הקישו על הריבוע כשתסיימו"
+    },
+    "continueButton": "המשך",
+    "gate": {
+      "eyebrow": "לפני שמתחילים",
+      "heading": "מה הייתם רוצים ש-Thera תבין עליכם עכשיו?",
+      "subtitle": "בחרו את התחומים שאתם עובדים עליהם, או התחילו במה שמעסיק אתכם היום.",
+      "chooseFocusAreas": "בחירת תחומי מיקוד",
+      "writeWhatsOnMind": "לכתוב מה מעסיק אותי"
+    },
+    "closing": {
+      "eyebrow": "אני שומעת אתכם",
+      "defaultSummary": "תודה שנשארתם עם זה. קיבלתי את מה ששיתפתם, ואני שומרת את כל זה.",
+      "feltMostlyAbout": "זה הרגיש בעיקר כמו",
+      "notSureWhichArea": "לא בטוח לאיזה תחום זה שייך.",
+      "change": "שינוי",
+      "chooseOne": "בחרו אחד",
+      "noneOfThese": "אף אחד מאלה",
+      "twoQuickOnesLeft": "נשארו עוד שתי שאלות קצרות, ואז אציע מה עשוי לעזור עכשיו."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "רגע בשבילכם",
+        "settleBody": "קודם להרגיע את הגוף",
+        "stepOutOfLoop": "לצאת מהלולאה",
+        "letHeatMove": "לתת לחום לעבור",
+        "holdingWeight": "להחזיק את המשקל בעדינות",
+        "comeBackHere": "לחזור לכאן",
+        "softerPace": "קצב רך יותר היום",
+        "restoringCapacity": "להחזיר קצת כוחות",
+        "holdingOnToWorking": "להיאחז במה שעובד"
+      },
+      "candidates": {
+        "breathe_now": { "title": "שתי דקות של נשימה איטית", "detail": "הגוף שלכם מחזיק מתח. איפוס קצר יכול לרכך את השעה הבאה.", "cta": "התחלת נשימה" },
+        "spiral_tool": { "title": "לצאת מהספירלה", "detail": "תנו שם ללולאה, ואז עשו פעולה קטנה אחת כדי לשבור אותה.", "cta": "פתיחת הכלי" },
+        "cold_reset": { "title": "איפוס קור", "detail": "התזה קרה של 30 שניות יכולה להוריד את העוקץ לפני שאתם פועלים.", "cta": "נסו איפוס קור" },
+        "grief_moment": { "title": "רגע של אבל", "detail": "טקס שקט למה שאתם נושאים. אין צורך לתקן.", "cta": "פתיחת רגע האבל" },
+        "far_away": { "title": "לחזור לכאן", "detail": "רצף קרקוע קצר שמחזיר אתכם לחדר.", "cta": "פתיחת הקרקוע" },
+        "ground_now": {
+          "title": "רגע של קרקוע",
+          "detail": "שלוש נשימות איטיות ועוגן חושי רך כדי להקל על המשקל.",
+          "detailPrefersCalm": "אמרתם שמשהו שירגיע אתכם יעזור. כמה נשימות איטיות הן מקום טוב להתחיל.",
+          "detailNotManageable": "היה קשה להתמודד עם זה. רגע קרקוע קצר הוא מקום להתחיל.",
+          "cta": "התקרקעות לדקה"
+        },
+        "journal_heavy": {
+          "title": "כתבו מה הכי כבד",
+          "detail": "תנו לזה מילים. אפילו כמה שורות יכולות להוריד חלק מהלחץ.",
+          "titlePrefersThinking": "לחשוב על זה על הנייר",
+          "detailPrefersThinking": "אמרתם שאתם רוצים עזרה לחשוב על זה. כתיבה יכולה להתיר את הסבך.",
+          "cta": "פתיחת היומן"
+        },
+        "evening_ritual": {
+          "title": "טקס ערב קצר",
+          "detail": "סגרו את היום ברכות כדי שלמחר יהיה איפה לנחות.",
+          "titlePrefersRest": "תנו לעצמכם רשות לנוח",
+          "detailPrefersRest": "מנוחה נחשבת כעשייה. סגירה עדינה של היום.",
+          "cta": "פתיחת טקס הערב"
+        },
+        "capture_win": { "title": "תעדו מה עובד", "detail": "רשמו מה עזר היום כדי שתוכלו לחזור לזה בימים קשים יותר.", "cta": "כתיבת הערה קצרה" },
+        "talk_to_thera": { "title": "דברו על זה עם Thera", "detail": "יש לי את כל מה ששיתפתם עכשיו. נוכל להמשיך מכאן.", "cta": "פתיחת Thera" },
+        "ground_fallback": { "title": "דקה אחת להירגע", "detail": "רגע קרקוע קצר הוא מקום טוב להתחיל.", "cta": "התקרקעות לדקה" },
+        "journal_fallback": { "title": "הערת יומן קצרה", "detail": "תנו כמה מילים למה שמעסיק אתכם.", "cta": "פתיחת היומן" }
+      }
+    },
+    "conversation": {
+      "thinking": "רק רגע…",
+      "placeholder": "אמרו כמה שתרצו, הרבה או מעט…",
+      "finish": "זה הכול לעכשיו"
+    }
+  },
+  "progress": {
+    "header": "הרווחה שלכם",
+    "subtitle": "מבט בשפה פשוטה על איך הרגשתם, מה השתנה ומה עשוי לעצב את הרווחה שלכם.",
+    "whereYouAreNow": "איפה אתם עכשיו",
+    "amIGettingBetter": "האם אני משתפר/ת?",
+    "verdict": {
+      "easier": "הדברים קלים יותר ממה שהיו",
+      "harder": "היה קשה יותר לאחרונה",
+      "same": "בערך אותו דבר",
+      "unknown": "עדיין אין מספיק צ'ק-אינים להשוואה"
+    },
+    "comparedWithFirst": "בהשוואה לצ'ק-אינים הראשונים שלכם ב{{month}}.",
+    "needMoreCheckIns": "נדרשים ארבעה צ'ק-אינים, כולל לפחות שניים מוקדמים יותר, לפני שנשווה שינוי.",
+    "whoYoureBecoming": "מי שאתם הופכים להיות",
+    "whatsChanging": "מה משתנה",
+    "seeTheNumbers": "צפייה במספרים",
+    "somethingWorthNoticing": "משהו ששווה לשים לב אליו",
+    "yourMonths": "החודשים שלכם",
+    "deeperDetail": "פירוט מעמיק יותר",
+    "seeTheDetail": "צפייה בפירוט",
+    "actionsTaken": "פעולות שעשיתם, ומה עזר",
+    "wheelCaption": "איך מרגיש כל תחום בחיים עכשיו, בהשוואה לנקודת ההתחלה.",
+    "biggestGrowth": "הצמיחה הגדולה ביותר: {{areas}}.",
+    "wheelFillsIn": "זה יתמלא ברגע שיהיו לכם כמה צ'ק-אינים.",
+    "momentsWorthKeeping": "רגעים ששווה לשמור",
+    "eachPartOfWellbeing": "כל חלק ברווחה שלכם",
+    "nextLinks": {
+      "patternsTitle": "דפוסים",
+      "patternsDesc": "מה נוטה להופיע יחד.",
+      "focusTitle": "המיקוד שלכם",
+      "focusDesc": "תחום אחד, נקודת התחלה אחת.",
+      "supportTitle": "תמיכה",
+      "checkInTitle": "צ'ק-אין",
+      "checkInDesc": "הוסיפו את היום לתיעוד שלכם."
+    },
+    "supportDesc": {
+      "notEnough": "צעדים לעכשיו, ועזרה דחופה.",
+      "harder": "צעדים מייצבים לעכשיו, ועזרה דחופה.",
+      "same": "צעדים ממוקדים למה שעדיין מרגיש קשה.",
+      "easier": "דרכים להיאחז במקום שבו אתם נמצאים."
+    },
+    "moodSignal": {
+      "title": "מצב רוח, השבועיים האחרונים",
+      "subtitle": "אות אחד מתוך כמה, לא ציון. כל עמודה היא יום שבו דירגתם את מצב הרוח, 1 עד 10."
+    },
+    "recentActions": {
+      "empty": "ברגע שתשלימו פעולה מהמיקוד של היום, מ-Moment או ממסלול מודרך, היא תופיע כאן. יחד עם האם היא עזרה.",
+      "helped": "עזר",
+      "didntHelp": "לא עזר"
+    },
+    "emptyState": {
+      "title": "ההתקדמות שלכם מתחילה בצ'ק-אין אחד",
+      "body": "עדיין אין מה להציג, וזה בסדר גמור. ברגע שיהיו לכם כמה צ'ק-אינים, הדף הזה יתמלא מעצמו: איך מצב הרוח והלחץ שלכם זזים, מה נוטה לעזור לכם, וכמה רחוק הגעתם.",
+      "cta": "בצעו את הצ'ק-אין הראשון שלכם"
+    },
+    "recovery": {
+      "title": "זמן התאוששות",
+      "subtitle": "כמה זמן לוקח לכם להירגע אחרי רגע קשה.",
+      "whenStarted": "כשהתחלתם",
+      "now": "עכשיו",
+      "minutes": "{{count}} דק'",
+      "faster": "אתם נרגעים כ-{{percent}}% מהר יותר מאשר כשהתחלתם.",
+      "longer": "לרגעים קשים לוקח קצת יותר זמן להירגע לאחרונה. זה קורה בתקופות כבדות יותר.",
+      "steady": "זמן ההתאוששות שלכם נשאר יציב בערך."
+    },
+    "wins": {
+      "title": "ניצחונות ששווה לספור"
+    },
+    "tracks": {
+      "title": "המסלולים המודרכים שלכם",
+      "active": "פעיל",
+      "lessonsDone": "{{completed}} מתוך {{total}} שיעורים הושלמו"
+    },
+    "share": {
+      "title": "שיתוף עם המטפל/ת שלכם",
+      "body": "שלחו סיכום קצר של איפה אתם עכשיו, כדי שהפגישה הבאה תתחיל במקום הנכון.",
+      "sentToast": "נשלח למטפל/ת שלכם",
+      "errorToast": "זה לא נשלח. נסו שוב בעוד רגע.",
+      "shared": "שותף",
+      "sending": "שולח…",
+      "shareButton": "שיתוף תמונת המצב הזו",
+      "messageContent": "תמונת מצב של ההתקדמות שרציתי לשתף:\n\n{{summary}}"
+    },
+    "monthInReview": {
+      "title": "החודש שלכם בסקירה",
+      "subtitle": "שלכם להביט לאחור. שום דבר כאן לא יוצא מהאפליקציה אלא אם תבחרו לשתף.",
+      "checkIns": "צ'ק-אינים שנשמרו",
+      "longestStreak": "הרצף הארוך ביותר",
+      "day": "{{count}} יום",
+      "days": "{{count}} ימים",
+      "wellbeingScore": "הציון שלכם ל{{month}}",
+      "scoreInfo": "מתוך מצב הרוח, השינה, האנרגיה והלחץ שתיעדתם החודש, בממוצע ומותאם לסולם של 100.",
+      "steadierDays": "ימים יציבים יותר",
+      "harderDays": "ימים קשים יותר",
+      "mostPresent": "הכי נוכח החודש",
+      "searchCta": "חפשו theralinkapp.me",
+      "downloaded": "הורד",
+      "downloadedDesc": "סקירת החודש שלכם נשמרה במכשיר.",
+      "couldNotShare": "לא ניתן היה לשתף",
+      "tryScreenshot": "נסו לצלם מסך במקום.",
+      "preparing": "מכין…",
+      "shareMonth": "שיתוף החודש הזה",
+      "downloadImage": "הורדה כתמונה",
+      "seeSection": "צפייה בסקירת החודש שלכם",
+      "notEnoughData": "עדיין לא תועדו צ'ק-אינים החודש או בחודש שעבר. הסקירה שלכם תתמלא ברגע שתבצעו צ'ק-אין."
+    },
+    "weeklyFeedback": {
+      "thanks": "תודה. זה עוזר לנו לשפר את Theralink.",
+      "question": "האם Theralink עזרה לכם השבוע?",
+      "saveFailedTitle": "לא ניתן היה לשמור",
+      "saveFailedDesc": "נסו שוב.",
+      "ariaLabel": "משוב שבועי",
+      "dismissAria": "סגירה",
+      "responses": {
+        "yes": "כן",
+        "somewhat": "במידה מסוימת",
+        "no": "לא"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "גלגל הרווחה",
+      "today": "היום",
+      "whenYouStarted": "כשהתחלתם",
+      "caption": "מרכז = קושי (0). קצה חיצוני = שגשוג (100). צורה רחבה יותר פירושה שיותר תחומים מרגישים נתמכים."
+    },
+    "journeyMonths": {
+      "title": "הסיפור שלכם עד כה"
+    },
+    "themes": {
+      "title": "נושאים שאתם עובדים עליהם",
+      "time": "פעם {{count}}",
+      "times": "{{count}} פעמים",
+      "recently": "{{count}} לאחרונה"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "רווחה כללית",
+      "basedOn": "מבוסס על {{count}} צ'ק-אינים ב-{{label}} האחרונים.",
+      "basedOnWithPrevious": "מבוסס על {{count}} צ'ק-אינים ב-{{label}} האחרונים, בהשוואה ל-{{previousCount}} לפני כן.",
+      "lowDataNote": "מבוסס על {{count}} צ'ק-אינים. ייתכן שזה עדיין לא מראה מגמה אמינה.",
+      "improving": "משתפר",
+      "needsAttention": "דורש תשומת לב",
+      "stable": "יציב",
+      "footNote": "ימים ללא צ'ק-אין מוצגים כ\"לא תועד צ'ק-אין\". לעולם לא כאפס. כל תחום משתמש באותו סולם 0-10 שבו גבוה יותר עדיף, כולל לחץ.",
+      "comparing": "השוואה בין {{label}} האחרונים לבין {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "הדברים נעים בכיוון טוב יותר מאשר ב{{previousLabel}}.",
+        "needsAttention": "חלק מהתחומים היו קשים יותר מאשר ב{{previousLabel}}.",
+        "mixed": "חלק מהתחומים עלו, אחרים ירדו.",
+        "stable": "יציב בהשוואה ל{{previousLabel}}.",
+        "default": "המשיכו לבצע צ'ק-אין. עוד כמה ימים ונוכל להראות לכם השוואה אמיתית."
+      }
+    },
+    "timeframes": {
+      "choose": "בחרו מסגרת זמן",
+      "7d": { "label": "7 ימים", "job": "מה קורה עכשיו", "previousLabel": "7 הימים שלפני כן" },
+      "30d": { "label": "30 ימים", "job": "האם אני מתקדם/ת", "previousLabel": "30 הימים שלפני כן" },
+      "90d": { "label": "90 ימים", "job": "האם השינוי מחזיק", "previousLabel": "90 הימים שלפני כן" },
+      "6m": { "label": "6 חודשים", "job": "מה למדתי", "previousLabel": "6 החודשים שלפני כן" }
+    },
+    "areaMeta": {
+      "overall": { "label": "רווחה כללית", "meaning": "איך התמונה הכוללת שלכם נעה, כשכל התחומים יחד.", "source": "הממוצע של כל התחומים שתיעדתם בכל יום, בהשוואה לתקופה הקודמת." },
+      "mood": { "label": "מצב רוח", "meaning": "איך הרגשתם עם עצמכם מיום ליום.", "source": "מצב הרוח שאתם מתעדים בכל צ'ק-אין, בסולם 1-10." },
+      "stress": { "label": "לחץ", "meaning": "כמה לחץ נשאתם.", "source": "דירוג הלחץ שלכם, הפוך כך שציון גבוה יותר תמיד פירושו פחות לחץ." },
+      "energy": { "label": "אנרגיה", "meaning": "כמה היה לכם במיכל.", "source": "תשובת האנרגיה 1-5 בצ'ק-אין שלכם, מותאמת לסולם 0-10." },
+      "sleep": { "label": "שינה", "meaning": "כמה טוב ישנתם.", "source": "תשובת השינה 1-5 בצ'ק-אין שלכם, מותאמת לסולם 0-10." },
+      "manageability": { "label": "יכולת התמודדות", "meaning": "האם מה שאתם נושאים מרגיש אפשרי.", "source": "התשובה שלכם לשאלה \"עד כמה אפשר להתמודד עם זה?\" בצ'ק-אין." },
+      "emotional": { "label": "רווחה רגשית", "meaning": "האיזון בין הרגשות שציינתם.", "source": "השילוב של רגשות מייצבים וקשים שבחרתם בצ'ק-אינים שלכם." },
+      "connection": { "label": "חיבור", "meaning": "עד כמה הרגשתם מחוברים או לבד.", "source": "רגשות שציינתם שקשורים לתחושת תמיכה, או לבדידות או לניתוק." }
+    },
+    "direction": {
+      "improving": "משתפר",
+      "stable": "יציב",
+      "mixed": "מעורב",
+      "needsAttention": "דורש תשומת לב",
+      "stillLearning": "עדיין לומדים"
+    },
+    "changeSentence": {
+      "notEnough": "עדיין אין מספיק צ'ק-אינים להשוואה.",
+      "firstPeriod": "תקופה ראשונה שתועדה עבור {{area}}. עדיין אין עם מה להשוות.",
+      "aboutTheSame": "בערך כמו ב{{previousLabel}}.",
+      "better": "{{amount}} טוב יותר מאשר ב{{previousLabel}}.",
+      "harder": "{{amount}} קשה יותר מאשר ב{{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "חרדה",
+        "stress": "לחץ",
+        "mood": "מצב רוח",
+        "calm": "רוגע",
+        "confidence": "ביטחון",
+        "selfEsteem": "הערכה עצמית",
+        "motivation": "מוטיבציה",
+        "energy": "אנרגיה",
+        "sleep": "שינה",
+        "social": "חברתי",
+        "burnout": "שחיקה",
+        "overthinking": "חשיבת יתר",
+        "relationships": "מערכות יחסים",
+        "workStudy": "עבודה / לימודים",
+        "recovery": "התאוששות",
+        "copingTools": "כלי התמודדות",
+        "reflection": "התבוננות"
+      },
+      "wheelLabels": {
+        "consistency": "עקביות"
+      },
+      "guidedTrackFallback": "מסלול מודרך",
+      "trends": {
+        "mood": { "label": "מצב רוח", "better": "מצב הרוח משתפר", "worse": "מצב הרוח יורד", "flat": "מצב הרוח יציב", "detail": "איך אתם מדרגים את הימים שלכם, בהשוואה לשבועיים הראשונים" },
+        "stress": { "label": "לחץ", "better": "הלחץ פוחת", "worse": "הלחץ עולה", "flat": "הלחץ יציב", "detail": "כמה לחץ אתם מדווחים, בהשוואה לשבועיים הראשונים" },
+        "reflection": { "label": "התבוננות", "better": "ההתבוננות נעשית עקבית יותר", "worse": "מתבוננים לעיתים רחוקות יותר", "flat": "ההתבוננות יציבה", "detail": "כמה פעמים אתם כותבים, 14 הימים האחרונים לעומת השבועיים הראשונים" },
+        "coping": { "label": "כלי התמודדות", "better": "מיומנויות ההתמודדות גדלות", "worse": "משתמשים בכלים לעיתים רחוקות יותר", "flat": "השימוש בכלים יציב", "detail": "כמה פעמים אתם פונים לכלי כשקשה" },
+        "dim": {
+          "improving": "{{label}} משתפר",
+          "needsAttention": "{{label}} דורש תשומת לב",
+          "steady": "{{label}} יציב",
+          "detail": "על סמך מה ששיתפתם"
+        }
+      },
+      "timeline": {
+        "join": { "title": "הצטרפתם ל-Theralink", "body": "הצעד הראשון. החלטתם לשים לב לאיך שאתם מרגישים." },
+        "firstCheckin": { "title": "הצ'ק-אין הראשון שלכם", "body": "אמרתם איך אתם מרגישים בפעם הראשונה. מצב רוח {{mood}}/10." },
+        "firstReflection": { "title": "נתתם למחשבות שלכם מילים", "body": "ההתבוננות הראשונה שלכם. נתתם שם למשהו במקום לשאת אותו לבד." },
+        "firstTool": { "title": "פניתם לתמיכה", "body": "רגע קשה, ובחרתם במשהו שעוזר." },
+        "streak7": { "title": "שבעה ימים ברציפות", "body": "להגיע הפך להרגל, לא למאמץ." },
+        "therapist": { "title": "התחברתם למטפל/ת", "body": "ההתבוננויות שלכם מלוות אתכם עכשיו לפגישות." },
+        "moodUp": { "title": "מצב הרוח שלכם עולה", "body": "היום הממוצע שלכם עלה מ-{{base}} ל-{{now}} מתוך 10." },
+        "stressDown": { "title": "הלחץ מתרכך", "body": "מ-{{base}} ירד ל-{{now}} מתוך 10." }
+      },
+      "milestones": {
+        "firstReflection": { "title": "מצאתם את המילים", "body": "כתבתם את המחשבות שלכם בפעם הראשונה." },
+        "firstWeek": { "title": "שבוע שלם של הגעה", "body": "שבעה ימים ברציפות של תשומת לב לעצמכם." },
+        "fiftyCheckins": { "title": "חמישים רגעים כנים", "body": "חמישים פעמים אמרתם את האמת על איך שהרגשתם." },
+        "hundredReflections": { "title": "מאה התבוננויות", "body": "מאה פעמים בחרתם לחשוב על זה." },
+        "therapist": { "title": "נתתם למישהו להיכנס", "body": "חיברתם את המסע שלכם למטפל/ת." },
+        "toolUser": { "title": "עשרה רגעים של טיפול עצמי", "body": "עשר פעמים בחרתם לדאוג לעצמכם." },
+        "calmest": { "title": "קלים יותר מבעבר", "body": "הלחץ שלכם נמוך עכשיו יותר מאשר כשהתחלתם." },
+        "happiest": { "title": "בהירים יותר מבעבר", "body": "מצב הרוח שלכם גבוה עכשיו יותר מאשר כשהתחלתם." }
+      },
+      "comparisons": {
+        "noData": "אין נתונים",
+        "notEnough": "עדיין אין מספיק צ'ק-אינים להשוואת {{measure}}.",
+        "same": "{{measure}} בערך כמו {{thenLabel}}.",
+        "changed": "{{measure}} השתנה מ-{{then}} {{thenLabel}} ל-{{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "זה הכיוון שאתם רוצים.",
+        "worthNoticing": "{{direction}} מבעבר, וכדאי לשים לב לזה.",
+        "lower": "נמוך יותר",
+        "higher": "גבוה יותר",
+        "measures": {
+          "mood": "מצב רוח",
+          "stress": "לחץ",
+          "checkins": "צ'ק-אינים",
+          "reflections": "התבוננויות שנכתבו"
+        },
+        "scales": {
+          "outOf10Higher": "מתוך 10, גבוה יותר עדיף",
+          "outOf10Lower": "מתוך 10, נמוך יותר עדיף",
+          "daysShowedUp": "ימים שבהם הגעתם",
+          "entriesInPeriod": "רשומות בתקופה"
+        },
+        "labels": {
+          "whenJoined": "כשהצטרפתם",
+          "now": "עכשיו",
+          "earlierThisMonth": "מוקדם יותר החודש",
+          "last7Days": "ב-7 הימים האחרונים",
+          "first2Weeks": "בשבועיים הראשונים שלכם",
+          "last14Days": "ב-14 הימים האחרונים"
+        }
+      },
+      "becoming": {
+        "selfAware": "אתם הופכים מודעים יותר לעצמכם.",
+        "pauseAndReach": "אתם עוצרים ופונים למשהו שעוזר לפני שהדברים מסלימים.",
+        "askForHelp": "אתם מבקשים עזרה מוקדם יותר.",
+        "recoveringFaster": "אתם מתאוששים מימים קשים מהר יותר.",
+        "buildingHabits": "אתם בונים הרגלים שתומכים ברווחה שלכם.",
+        "puttingIntoWords": "אתם נותנים לרגשות מילים במקום לשאת אותם בשקט.",
+        "lessPressure": "אתם נושאים פחות לחץ ממה שנשאתם בעבר."
+      },
+      "notices": {
+        "reflectionMood": { "title": "זוהה דפוס", "body": "מצב הרוח שלכם נוטה לעלות אחרי שאתם כותבים התבוננות. בימים האלה אתם מדרגים את מצב הרוח סביב {{a}}, לעומת {{b}} בימים אחרים.", "basis": "על סמך ההתבוננויות שלכם והצ'ק-אינים סביבן." },
+        "toolStress": { "title": "מה בדרך כלל עוזר לכם", "body": "ביום שאחרי שימוש בכלי קרקוע או הרגעה, הלחץ שלכם בדרך כלל נמוך יותר. זה צעד אמין עבורכם.", "basis": "על סמך השימוש שלכם בכלים והצ'ק-אין של היום שלמחרת." },
+        "strengthTools": { "title": "החוזקה הגדולה ביותר שלכם", "body": "אתם ממשיכים להשתמש בכלי התמודדות גם בשבועות לחוצים. רוב האנשים מפסיקים בדיוק כשהם הכי צריכים אותם.", "basis": "על סמך השימוש שלכם בכלים בימים הלחוצים יותר." },
+        "consistency": { "title": "אתם מגיעים", "body": "ביצעתם צ'ק-אין ב-{{count}} ימים שונים בחודש האחרון. העקביות הזו היא מה שהופך דפוסים לגלויים מלכתחילה.", "basis": "על סמך הצ'ק-אינים שלכם ב-30 הימים האחרונים." },
+        "therapist": { "title": "אתם לא עושים את זה לבד", "body": "המטפל/ת שלכם רואים את מה שאתם בוחרים לשתף, כך שהפגישות מתחילות במקום שבו אתם באמת נמצאים.", "basis": "על סמך החיבור שלכם למטפל/ת." },
+        "early": { "title": "הסיפור שלכם עדיין מתגבש", "body": "עדיין אין מספיק היסטוריה כדי לראות דפוס. עוד כמה צ'ק-אינים והחלק הזה יתחיל להתמלא מעצמו.", "basis": "על סמך הנתונים ששיתפתם עד כה." }
+      },
+      "wins": {
+        "showedUp_one": "ביצעתם צ'ק-אין ב-{{count}} יום החודש.",
+        "showedUp_other": "ביצעתם צ'ק-אין ב-{{count}} ימים החודש.",
+        "reflected_one": "כתבתם {{count}} התבוננות בשבועיים האחרונים.",
+        "reflected_other": "כתבתם {{count}} התבוננויות בשבועיים האחרונים.",
+        "tools_one": "פניתם לכלי {{count}} פעם לאחרונה במקום להתמודד לבד.",
+        "tools_other": "פניתם לכלי {{count}} פעמים לאחרונה במקום להתמודד לבד.",
+        "modules_one": "סיימתם {{count}} שיעור במסלול מודרך.",
+        "modules_other": "סיימתם {{count}} שיעורים במסלולים מודרכים.",
+        "settled": "הורדתם את עצמכם בחזרה מרגע קשה.",
+        "run": "הרצף הארוך ביותר שלכם הוא {{count}} ימים ברציפות."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "רווחה",
+      "metaDescriptionFallback": "איך החלק הזה ברווחה שלכם משתנה.",
+      "rightNow": "עכשיו",
+      "trend": "מגמה",
+      "higherIsBetter": "גבוה יותר תמיד עדיף",
+      "avg": "ממוצע",
+      "needTwoOrMore": "שני צ'ק-אינים או יותר בתקופה הזו ישרטטו כאן את הקו.",
+      "noCheckInRecorded": "לא תועד צ'ק-אין",
+      "daysRecorded_one": "תועד {{count}} יום מתוך {{total}}. פערים פירושם \"לא תועד צ'ק-אין\", לא אפס.",
+      "daysRecorded_other": "תועדו {{count}} ימים מתוך {{total}}. פערים פירושם \"לא תועד צ'ק-אין\", לא אפס.",
+      "whatChanged": "מה השתנה",
+      "nowLine": "עכשיו: ממוצע {{value}} ב-{{label}} האחרונים.",
+      "beforeLine": "לפני כן: {{value}} לאורך {{label}}.",
+      "notEnoughData": "אין מספיק נתונים",
+      "noRecord": "אין תיעוד",
+      "yourDays": "הימים שלכם",
+      "betterDays": "ימים טובים יותר",
+      "inBetween": "באמצע",
+      "difficultDays": "ימים קשים",
+      "howWeCalculated": "איך חישבנו את זה",
+      "scaleExplainer": "הכול ממוקם על סולם 0-10 שבו גבוה יותר עדיף, ולכן הלחץ הפוך והתשובות בסולם 1-5 מוכפלות. כמה צ'ק-אינים באותו יום ממוצעים לנקודה אחת.",
+      "directionExplainer": "הכיוון משווה בין {{label}} האחרונים לבין {{previousLabel}}. שינוי של חצי נקודה או יותר נחשב תזוזה; כל דבר קטן יותר נחשב יציב. פחות משלושה ימים מתועדים מציג \"עדיין לומדים\" במקום ניחוש.",
+      "dayScoreExplainer": "ימים טובים יותר מקבלים 7 ומעלה, ימים קשים מקבלים פחות מ-4."
+    }
+  },
+  "appTour": {
+    "chrome": {
+      "stepOf": "שלב {{current}} מתוך {{total}}",
+      "closeTour": "סגירת הסיור",
+      "previousStep": "השלב הקודם",
+      "continueTour": "המשך הסיור",
+      "skipTour": "דילוג על הסיור",
+      "newStep": "חדש"
+    },
+    "client": {
+      "next": "הבא",
+      "welcome": { "title": "ברוכים הבאים ל-Theralink", "body": "סיור קצר כדי שתדעו איפה הכול נמצא. אפשר לצאת בכל שלב.", "cta": "הראו לי" },
+      "quickCheckIn": { "title": "התחילו בצ'ק-אין", "body": "ספרו ל-Thera מה שלומכם במילים שלכם. היא מקשיבה, ואז מציעה דבר קטן אחד שמתאים למה שאמרתם.", "actionLabel": "פתיחת הצ'ק-אין" },
+      "todaysFocus": { "title": "המיקוד של היום", "body": "מה שאתם נושאים עכשיו, והצעדים להיום. מתעדכן ככל שאתם מבצעים צ'ק-אין.", "actionLabel": "הראו לי את המיקוד שלי" },
+      "toolkit": { "title": "ערכת הכלים שלכם", "body": "שונה מ-Moments: בחרו תרגיל לפי מיומנות או טכניקה. קרקוע, אתגור מחשבות, נשימה ועוד. תארו מה אתם צריכים והיא תמצא את המתאים.", "actionLabel": "פתיחת ערכת הכלים" },
+      "progress": { "title": "ההתקדמות שלכם", "body": "איך הייתם, מה חוזר שוב ושוב ומה אמרתם שעוזר. נבנה רק ממה ששמרתם.", "actionLabel": "צפייה בהתקדמות שלי" },
+      "youreReady": { "title": "זהו", "body": "ככל שתבצעו יותר צ'ק-אינים, Theralink תבין טוב יותר מה עוזר לכם.", "cta": "ביצוע הצ'ק-אין הראשון שלי" },
+      "getHelp": { "title": "צריכים עזרה עכשיו?", "body": "הכפתור הזה תמיד במרחק הקשה אחת, בכל מקום ב-Theralink, ופותח מיד אפשרויות תמיכה אמיתיות.", "actionLabel": "הראו לי" },
+      "rightNow": { "title": "Moments", "body": "Moments הם תהליכים מודרכים קצרים לתחושה או למצב מסוים, ממש כאן בלוח הבקרה שלכם. נשימה, קרקוע ועוד.", "actionLabel": "הראו לי" },
+      "savedWork": { "title": "העבודות השמורות שלכם", "body": "כל מה שהתחלתם בערכת הכלים או ששמרתם מצ'ק-אין נמצא כאן, כדי שתוכלו להמשיך.", "actionLabel": "פתיחת העבודות השמורות" },
+      "journal": { "title": "יומן", "body": "מרחב פרטי לכתוב בחופשיות, בכל פעם שאתם צריכים להוציא משהו מהראש.", "actionLabel": "כתיבת רשומה" },
+      "history": { "title": "היסטוריה", "body": "כל צ'ק-אין ורשומה שמורה, לפי הסדר, כדי שתוכלו להביט לאחור על איך הדברים התנהלו.", "actionLabel": "פתיחת ההיסטוריה" },
+      "thera": { "title": "דברו עם Thera", "body": "בת לוויה מבוססת AI שאפשר לדבר איתה בכל עת, שנבנתה כדי להבין את המצב שלכם ולהגיב באכפתיות.", "actionLabel": "פתיחת Thera" },
+      "myTherapist": { "title": "המטפל/ת שלכם", "body": "התחברו למטפל/ת אמיתי/ת, שלחו להם הודעות בין הפגישות ושתפו את מה שתבחרו מהצ'ק-אינים שלכם.", "actionLabel": "הראו לי" },
+      "profile": { "title": "פרופיל והגדרות", "body": "החשבון שלכם, העדפות ההתראות וכל מה שקשור לאופן שבו Theralink עובדת עבורכם.", "actionLabel": "פתיחת הפרופיל" },
+      "exploreMore": { "title": "עוד דרכים להרגיש נתמכים", "body": "מעגלים לתמיכה קבוצתית, ספרייה של קורסים מודרכים, כלים להתקרקעות או לאיפוס, ודרך למצוא מטפל/ת אמיתי/ת אם עדיין אין לכם. הכול כאן בכל פעם שתרצו." },
+      "reminders": { "title": "התזכורות כבויות", "body": "תזכורות הצ'ק-אין כבויות בהתחלה. אם תרצו דחיפה יומית עדינה, פתחו את הגדרות ההתראות והפעילו תזכורות בשעה שנוחה לכם.", "actionLabel": "פתיחת הגדרות ההתראות" },
+      "betweenSessions": { "title": "בין הפגישות", "body": "משימות בית שהמטפל/ת שלכם משתפים והפגישה הבאה שלכם מופיעות כאן, כדי ששום דבר לא יאבד בין הפגישות.", "actionLabel": "פתיחת המטפל/ת שלי" }
+    },
+    "therapist": {
+      "next": "הבא",
+      "welcome": { "title": "ברוכים הבאים ל-Theralink", "body": "סיור קצר במסוף שלכם. אפשר לצאת בכל שלב.", "cta": "הראו לי" },
+      "clients": { "title": "לקוחות", "body": "כל לקוח/ה מחובר/ת ברשימה אחת, לפי מי שהכי צריך אתכם. פתחו אחד/ת כדי לראות ציר זמן, צ'ק-אינים, הערות ומשימות.", "actionLabel": "פתיחת הלקוחות שלי" },
+      "requests": { "title": "בקשות", "body": "בקשות חיבור ופגישה מגיעות לכאן. אשרו או דחו, והלקוח/ה יעודכנו בכל מקרה.", "actionLabel": "פתיחת הבקשות" },
+      "sessions": { "title": "פגישות", "body": "היום, הקרובות והקודמות במקום אחד, עם וידאו מאובטח מתוך Theralink.", "actionLabel": "פתיחת הפגישות שלי" },
+      "publicProfile": { "title": "הפרופיל הציבורי שלכם", "body": "איך אתם עובדים, ההתמחויות, התעריפים והזמינות שלכם. זה מה שלקוחות רואים כשהם מחפשים מטפל/ת.", "actionLabel": "עריכת הפרופיל שלי" },
+      "youreSetUp": { "title": "הכול מוגדר", "body": "השלימו את הפרופיל והגדירו את הזמינות שלכם כדי שלקוחות יוכלו למצוא אתכם ולקבוע פגישה.", "cta": "השלמת הפרופיל שלי" },
+      "messages": { "title": "הודעות", "body": "תיבה אחת לכל שיחה עם לקוחות, כך ששום דבר לא מתפספס ברשימת הלקוחות שלכם.", "actionLabel": "פתיחת ההודעות" },
+      "dashboard": { "title": "לוח הבקרה שלכם", "body": "מבט מהיר על היום שלכם. מי צריך אתכם, מה מתקרב ומה השתנה מאז שהסתכלתם לאחרונה.", "actionLabel": "הראו לי" },
+      "tasks": { "title": "משימות", "body": "מעקבים ומשימות בכל רשימת הלקוחות שלכם, כך ששום דבר לא נופל בין הפגישות.", "actionLabel": "פתיחת המשימות" },
+      "workspace": { "title": "סביבת עבודה", "body": "נסחו הערות פגישה, התכוננו לפגישות קרובות ושמרו מסמכי עבודה משלכם.", "actionLabel": "פתיחת סביבת העבודה" },
+      "insights": { "title": "תובנות", "body": "דפוסים בכל רשימת הלקוחות שלכם. מי במגמת עלייה, מי דורש תשומת לב, על סמך מה שלקוחות שיתפו.", "actionLabel": "פתיחת התובנות" },
+      "notifications": { "title": "התראות", "body": "בחרו על מה ואיך תקבלו עדכונים. בקשות חדשות, הודעות ופעילות לקוחות.", "actionLabel": "פתיחת ההתראות" },
+      "analytics": { "title": "ניתוחים", "body": "איך הפרקטיקה שלכם מתקדמת לאורך זמן. פגישות, צמיחת לקוחות ומעורבות.", "actionLabel": "פתיחת הניתוחים" },
+      "billing": { "title": "חיוב", "body": "התוכנית, פרטי התשלום והחשבוניות שלכם, הכול במקום אחד.", "actionLabel": "פתיחת החיוב" },
+      "settings": { "title": "הגדרות", "body": "זמינות, פרטי חשבון ואופן פעולת המסוף שלכם.", "actionLabel": "פתיחת ההגדרות" }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "להרגיש יציבים יותר מיום ליום",
+      "fewerDifficultDays": "שיהיו פחות ימים קשים",
+      "handleBetter": "להתמודד טוב יותר כשזה מכה",
+      "understandTrigger": "להבין מה מעורר את זה"
+    },
+    "areaOutcomes": {
+      "mood": {
+        "moreOkayDays": "שיהיו יותר ימים שמרגישים בסדר או טוב יותר",
+        "noticeMoodsEarly": "לשים לב למצבי רוח ירודים מוקדם יותר ולהגיב אליהם",
+        "enjoyableThing": "לעשות ברוב הימים דבר אחד שאני נהנה/ית ממנו",
+        "lessFlatEvenings": "להרגיש פחות שטוחים בערבים"
+      },
+      "stress": {
+        "catchOverwhelm": "לתפוס הצפה לפני שהיא מסתחררת",
+        "switchOffAfterWork": "לכבות אחרי העבודה או הלימודים",
+        "lessTenseBody": "להרגיש פחות מתח בגוף",
+        "handleBusyDays": "להתמודד עם ימים עמוסים בלי להיסגר"
+      },
+      "energy": {
+        "throughAfternoon": "לעבור את אחר הצהריים בלי לקרוס",
+        "wakeWithMore": "להתעורר עם קצת יותר במיכל",
+        "paceMyDay": "לווסת את הקצב של היום כדי לא לרוץ על ריק",
+        "moveBodyABit": "להזיז את הגוף קצת ברוב הימים"
+      },
+      "sleep": {
+        "fallAsleepEasier": "להירדם בלי מחשבות דוהרות",
+        "wakeMoreRested": "להתעורר רעננים יותר",
+        "steadierBedtime": "לשמור על שעת שינה יציבה יותר",
+        "backToSleep": "לחזור לישון כשאני מתעורר/ת בלילה"
+      },
+      "emotional": {
+        "calmDownFaster": "להירגע מהר יותר כשרגשות מכים חזק",
+        "nameMyFeelings": "לתת שם למה שאני מרגיש/ה במקום להיסחף",
+        "reactLessChoice": "להגיב פחות ולבחור את התגובה שלי יותר",
+        "feelSteadierDayToDay": "להרגיש יציבים יותר מיום ליום"
+      }
+    },
+    "timeframeOptions": {
+      "days14": { "label": "14 ימים", "blurb": "ניסוי קצר" },
+      "days30": { "label": "30 ימים", "blurb": "מספיק זמן לראות שינוי אמיתי" },
+      "days90": { "label": "90 ימים", "blurb": "למשהו שזז לאט" }
+    },
+    "suggestStatementTemplate": "אני רוצה {{outcome}} בתחום {{area}}.",
+    "suggestStatementCustomTemplate": "{{outcome}}, בשבועות הקרובים.",
+    "new": {
+      "title": "בחרו את המיקוד שלכם",
+      "description": "בחרו תחום רווחה אחד לעבוד עליו, עם מסגרת זמן ונקודת התחלה.",
+      "saved": "המיקוד שלכם הוגדר",
+      "saveFailed": "לא הצלחנו לשמור את זה. נסו שוב.",
+      "intro": "תחום אחד בכל פעם. אנחנו מתעדים מאיפה אתם מתחילים היום כדי שבסוף תוכלו לראות מה באמת השתנה.",
+      "step1": "1. על מה תרצו לעבוד?",
+      "suggestedFromCheckIns": "מוצע על סמך הצ'ק-אינים האחרונים שלכם.",
+      "suggested": "מוצע",
+      "step2": "2. איך ייראה \"טוב יותר\"?",
+      "step3": "3. המטרה שלכם, במילים שלכם",
+      "leaveBlank": "כתבו את זה בעצמכם. ערכו כרצונכם, או השאירו ריק כדי להשתמש בהצעה שלמטה.",
+      "step3b": "ספרו לנו על היומיום שלכם",
+      "contextWhy": "סביב זה נבנה בפועל את הצעדים היומיים שלכם. ככל שיהיו יותר פרטים אמיתיים, כך הם יהיו מועילים יותר.",
+      "contextPlaceholder": "איך נראה יום טיפוסי שלכם? השגרה שלכם, מה קשה בה, כל דבר שאתם כבר מנסים...",
+      "step4": "4. לכמה זמן?",
+      "startingPoint": "נקודת ההתחלה שלכם",
+      "baselineKnown": "ב-30 הימים האחרונים, הממוצע של {{area}} הוא {{value}} מתוך 10. בסולם הזה, גבוה יותר תמיד עדיף, יהיה התחום אשר יהיה. מול זה נשווה.",
+      "baselineUnknown": "עדיין אין לנו מספיק צ'ק-אינים כדי לקבוע נקודת התחלה עבור {{area}}. נתעד אחת ברגע שתבצעו צ'ק-אין.",
+      "settingFocus": "מגדירים את המיקוד שלכם…",
+      "startFocus": "התחלת המיקוד הזה",
+      "customDuration": "מותאם",
+      "customDurationBlurb": "בחרו מספר ימים משלכם",
+      "customDurationHelp": "בין 7 ל-365 ימים",
+      "writeYourOwnOutcome": "כתבו משלכם",
+      "customOutcomePlaceholder": "איך באמת ייראה \"טוב יותר\" עבורכם?"
+    },
+    "active": {
+      "title": "המיקוד שלכם",
+      "description": "עקבו אחר תחום הרווחה האחד שבחרתם לעבוד עליו.",
+      "extended": "המיקוד הוארך",
+      "closed": "המיקוד נסגר. תוכלו לבחור מיקוד חדש בכל פעם שתרצו.",
+      "nothingInFocus": "אין כרגע שום דבר במיקוד",
+      "nothingInFocusBody": "בחרו תחום אחד ברווחה שלכם לעבוד עליו. נתעד מאיפה אתם מתחילים, ואז נראה לכם מה משתנה.",
+      "chooseYourFocus": "בחרו את המיקוד שלכם",
+      "dayOf": "יום {{day}} מתוך {{total}}",
+      "timeframeUp": "מסגרת הזמן שלכם הסתיימה. זה הזמן להביט לאחור.",
+      "daysToGo_one": "נותר {{count}} יום.",
+      "daysToGo_other": "נותרו {{count}} ימים.",
+      "againstStartingPoint": "לעומת נקודת ההתחלה שלכם",
+      "scaleExplainer": "כל תחום מקבל ציון 0-10 שבו גבוה יותר תמיד עדיף. גם לחץ, שבו הרגשה רגועה יותר מעלה את המספר.",
+      "notEnoughToCompare": "עדיין אין מספיק צ'ק-אינים להשוואה. המשיכו לבצע צ'ק-אין וזה יתמלא מעצמו.",
+      "nowVsStarted": "{{area}}: {{now}} עכשיו, {{started}} כשהתחלתם",
+      "aboutTheSame": "בערך אותו דבר עד כה. זה נורמלי בהתחלה.",
+      "better": "{{amount}} טוב יותר מאשר כשהתחלתם.",
+      "harder": "{{amount}} קשה יותר מאשר כשהתחלתם.",
+      "sinceStartedCount_one": "מבוסס על {{count}} צ'ק-אין מאז שהתחלתם.",
+      "sinceStartedCount_other": "מבוסס על {{count}} צ'ק-אינים מאז שהתחלתם.",
+      "seeTheDetail": "צפייה בפירוט",
+      "whatWeAreLearning": "מה אנחנו לומדים",
+      "allYourInsights": "ראו עוד בהתקדמות שלכם",
+      "todaysSupport": "התמיכה של היום",
+      "todaysSupportBody": "המיקוד היומי שלכם כבר בוחר צעדים לפי איך שהייתם. כל מה שתסיימו כאן נחשב למטרה הזו.",
+      "goToTodaysFocus": "מעבר למיקוד של היום",
+      "yourReview": "הסקירה שלכם",
+      "endThisEarly": "לסיים מוקדם",
+      "howDidItGo": "איך זה הלך? כל מה שתכתבו כאן נשאר פרטי לכם.",
+      "reviewPlaceholder": "מה השתנה? מה עזר?",
+      "keepGoing": "להמשיך",
+      "newFocus": "מיקוד חדש",
+      "takeABreak": "לקחת הפסקה",
+      "earlierFocuses": "מיקודים קודמים",
+      "earlierFocusesCount_one": "מיקודים קודמים ({{count}})",
+      "earlierFocusesCount_other": "מיקודים קודמים ({{count}})",
+      "earlierFocusMeta": "{{area}} · {{started}} עד {{ended}}",
+      "deleteFocus": "מחיקת המיקוד הזה",
+      "confirmDelete": "למחוק את המיקוד הקודם הזה? לא ניתן לבטל זאת.",
+      "deleteFailed": "לא הצלחנו למחוק את זה. נסו שוב.",
+      "pastAim": "מטרה: {{outcome}}",
+      "pastLength": "משך: {{count}} ימים",
+      "pastStartingPoint": "נקודת התחלה: {{value}}/10",
+      "pastStartingPointUnknown": "נקודת התחלה: לא תועדה",
+      "pastReview": "הסקירה שלכם: {{note}}",
+      "yourSchedule": "לוח הזמנים שלכם",
+      "checkpoints": {
+        "checkin": "צ'ק-אין",
+        "midpoint": "אמצע הדרך",
+        "review": "סקירה"
+      },
+      "checkpointBlurbs": {
+        "checkin": "רגע קצר לשים לב איך זה הולך עד כה.",
+        "midpoint": "עברתם חצי דרך. נקודה טובה להסתכל על התזוזה עד כה.",
+        "review": "מסגרת הזמן שלכם מסתיימת כאן. הזמן למבט כן לאחור."
+      },
+      "youAreHere": "אתם כאן",
+      "checkpointDay": "יום {{count}}",
+      "resumed": "ברוכים השבים. המיקוד שלכם פועל שוב.",
+      "pausedToast": "המיקוד שלכם מושהה. חדשו בכל פעם שתהיו מוכנים.",
+      "todaysSteps": "הצעדים של היום",
+      "stepsAlsoOnDashboard": "ראו את כל הצעדים של היום במיקוד של היום ←",
+      "fallbackStepsNote": "אלה הצעות בזמן שהתוכנית שלכם נטענת. הן לא יסומנו כאן.",
+      "yourRoadmap": "מפת הדרכים שלכם",
+      "start": "התחלה",
+      "markDone": "סימון כבוצע",
+      "dayLabel": "יום {{day}}",
+      "slots": {
+        "rightNow": "עכשיו",
+        "laterToday": "בהמשך היום",
+        "thisAfternoon": "אחר הצהריים",
+        "tonight": "הערב",
+        "alsoToday": "גם היום"
+      }
+    }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "המטפל/ת שלכם",
+    "suggestedForYou": "הציעו לכם את זה",
+    "open": "פתיחה",
+    "markDone": "סימון כבוצע"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "יש לכם הזמנה ממטפל/ת",
+    "title_other": "{{count}} הזמנות ממטפלים",
+    "subtitle": "עיינו, ואז אשרו או דחו.",
+    "defaultTherapistName": "מטפל/ת",
+    "invitedYouToConnect": "הזמינו אתכם להתחבר",
+    "expires": "בתוקף עד {{time}}",
+    "review": "עיון"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "לא ניתן היה לשמור את הדירוג שלכם",
+    "saveErrorDescription": "נסו שוב, או כתבו אל info@theralinkapp.me אם זה ממשיך לקרות.",
+    "ratingUpdated": "הדירוג עודכן",
+    "thankYou": "תודה על הדירוג שלכם",
+    "yourRating": "הדירוג שלכם",
+    "rateName": "דרגו את {{name}}",
+    "ratingAriaLabel": "דירוג מתוך חמישה",
+    "star_one": "{{count}} כוכב",
+    "star_other": "{{count}} כוכבים",
+    "commentPlaceholder": "משהו שתרצו שאחרים יידעו? (אופציונלי)",
+    "anonymousNote": "השם שלכם לעולם לא מוצג ליד הדירוג.",
+    "saving": "שומר…",
+    "updateRating": "עדכון הדירוג",
+    "submitRating": "שליחת הדירוג"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "הערה מאת {{name}}",
+    "defaultTherapistName": "המטפל/ת שלכם",
+    "gotIt": "הבנתי"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "תמיכה יומיומית",
+    "focusTile": {
+      "myFocus": "המיקוד שלי: {{area}}",
+      "setFocus": "הגדרת מיקוד",
+      "dayProgress": "יום {{day}} מתוך {{total}} · הצעדים של היום",
+      "pickArea": "בחרו תחום אחד וקבלו תוכנית עם לוח זמנים."
+    },
+    "tiles": {
+      "check-in": { "label": "צ'ק-אין", "description": "תעדו מה שלומכם עכשיו" },
+      "check-in-history": { "label": "היסטוריה", "description": "הביטו לאחור על צ'ק-אינים קודמים" },
+      "journal": { "label": "יומן", "description": "כתבו כל מה שעובר עליכם" },
+      "evening-ritual": { "label": "סגירת היום", "description": "טקס ערב של 2 דקות" },
+      "regulate": { "label": "ויסות רגשות", "description": "נשימה וקרקוע" },
+      "cold-reset": { "label": "איפוס קור", "description": "איפוס פיזיולוגי של 30 שניות" },
+      "thera": { "label": "צ'אט עם Thera", "description": "בת לוויה מבוססת AI זמינה 24/7" },
+      "toolkit": { "label": "ערכת כלים", "description": "תרגילים ומיומנויות התמודדות מבוססי ראיות" },
+      "find-therapist": { "label": "מציאת מטפל/ת", "description": "עיינו באנשי מקצוע שנבדקו" },
+      "circles": { "label": "מעגלי תמיכה", "description": "התחברו לאחרים שעוברים את אותו הדבר" },
+      "library": { "label": "ספרייה", "description": "קריאות ותוכניות ארוכות יותר, לפי דרישה." }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "מה שאתם נושאים",
+    "description": "כל מה שבחרתם או כתבתם. הצעדים של היום מעוצבים סביב הרשימה הזו.",
+    "emptyState": "עדיין אין כאן כלום. הוסיפו את מה שמעסיק אתכם.",
+    "removeLabel": "הסרת {{label}}",
+    "addPlaceholder": "הוסיפו משהו במילים שלכם",
+    "addAriaLabel": "הוספה",
+    "browseAllFocusAreas": "עיון בכל תחומי המיקוד",
+    "update": "עדכון",
+    "saveErrorTitle": "לא ניתן היה לשמור",
+    "saveErrorFallback": "נסו שוב."
+  },
+  "connectionsCard": {
+    "waitingOn_one": "ממתינים למטפל/ת",
+    "waitingOn_other": "ממתינים למטפלים",
+    "requestsSent_one": "שלחתם בקשה אחת שעדיין לא נענתה.",
+    "requestsSent_other": "שלחתם {{count}} בקשות שעדיין לא נענו."
+  },
+  "day14RecheckModal": {
+    "eyebrow": "שבועיים פנימה",
+    "title": "מה השתנה בשבועיים האחרונים?",
+    "description": "תחומי המיקוד שלכם מעצבים את התמיכה שאתם רואים ב-Theralink. כיוונון של 30 שניות שומר על הרלוונטיות.",
+    "notNow": "לא עכשיו",
+    "retune": "כיוונון מחדש של המיקוד שלי"
+  },
+  "firstJourneyCard": {
+    "checklist": {
+      "focusToday": { "label": "הגדרת המיקוד של היום", "description": "צעדים מעשיים כדי להרגיע את מה שסיפרתם לנו שמעסיק אתכם. התחילו מלמעלה והתקדמו למטה." },
+      "tone": { "label": "קבעו איך Thera מדברת אליכם", "description": "בחרו את הטון שמרגיש נכון. עדין, ישיר, או משהו באמצע." },
+      "checkIn": { "label": "בצעו את הצ'ק-אין הראשון שלכם", "description": "דקה על איך היום יושב עליכם. כאן מתחילים המעקב וההתקדמות שלכם." },
+      "everyday": { "label": "עברו על התמיכה היומיומית", "description": "חלקים קצרים ומודרכים לרגעים שבין הצ'ק-אינים." }
+    }
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "קחו את זה לאט היום.",
+      "pregnancy_loss": "קחו את זה לאט היום.",
+      "parent_ageing_or_dying": "קחו את זה לאט היום.",
+      "burnt_out": "אנחנו לא חייבים לעשות הרבה היום.",
+      "everything_heavier": "איך שלא ינחת היום, עצם זה שאתם כאן נחשב.",
+      "anger_dont_know": "איך שלא ינחת היום, אתם לא חייבים לדחוף.",
+      "mind_wont_switch_off": "כאן אפשר לתת לדברים להאט.",
+      "not_feeling_like_myself": "מה שלא יהיה היום, מותר לכם להיות כאן.",
+      "sleep_stopped_working": "לאט ובעדינות. גם מנוחה נחשבת.",
+      "caring_for_someone": "אפילו חמש דקות שקטות היום מספיקות.",
+      "new_baby": "אפילו חמש דקות שקטות היום מספיקות.",
+      "breakup_or_divorce": "קחו את זה לאט היום.",
+      "toxic_workplace": "איך שלא תרגיש העבודה היום, אפשר להניח אותה כאן.",
+      "childhood_still_affects": "מותר לכם לקחת את זה בעדינות.",
+      "specific_event_unhealed": "מותר לכם לקחת את זה בעדינות."
+    },
+    "noCheckInsYet": "נפגוש אתכם בכל מקום שבו היום נמצא.",
+    "fewDaysSince": "עברו כמה ימים. בלי לחץ. פשוט שמחים שאתם כאן.",
+    "moodLow": "היום נשמע כבד. היו עדינים עם עצמכם.",
+    "moodMidLow": "יום מעט רעוע. נשמור על דברים קטנים.",
+    "moodMid": "יום יציב.",
+    "moodHigh": "יום קליל יותר. ששווה לשים לב אליו.",
+    "goodMorning": "בוקר טוב",
+    "goodAfternoon": "צהריים טובים",
+    "goodEvening": "ערב טוב",
+    "srDashboard": "לוח הבקרה לרווחה שלכם. ",
+    "checkedInPrefix": "ביצעתם צ'ק-אין",
+    "timeUnit_one": "פעם",
+    "timeUnit_other": "פעמים",
+    "thisWeek": "השבוע",
+    "dayLabels": [
+      "ב'",
+      "ג'",
+      "ד'",
+      "ה'",
+      "ו'",
+      "ש'",
+      "א'"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "סגירת הצעת התזכורת",
+    "enabledToastTitle": "התזכורות מופעלות",
+    "enabledToastDescription": "דחיפה עדינה אחת ביום, בשעה שתוכלו לשנות בהגדרות.",
+    "title": "רוצים תזכורת יומית?",
+    "description": "ביצעתם צ'ק-אין באופן קבוע. נוכל לשלוח דחיפה שקטה אחת ביום. ושום דבר אחר אלא אם תבקשו.",
+    "turnOn": "הפעלת תזכורות",
+    "notNow": "לא עכשיו"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "צ'ק-אין מהיר",
+    "faces": {
+      "rough": "קשה",
+      "low": "ירוד",
+      "okay": "בסדר",
+      "good": "טוב",
+      "great": "מצוין"
+    },
+    "topics": {
+      "work": "עבודה",
+      "sleep": "שינה",
+      "people": "אנשים",
+      "money": "כסף",
+      "health": "בריאות",
+      "nothingSpecific": "שום דבר מסוים"
+    },
+    "moodPrompt": "מה שלומכם עכשיו?",
+    "mindPrompt": "מה מעסיק אתכם?",
+    "chooseAtLeastOne": "בחרו לפחות אחד",
+    "removeTopic": "הסרת {{tag}}",
+    "addYourOwn": "הוסיפו משלכם",
+    "addYourOwnTopicAriaLabel": "הוספת נושא משלכם",
+    "sleepQuestion": "איך ישנתם?",
+    "sleepHint": "גבוה יותר = שינה טובה יותר",
+    "sleepOptions": [
+      "גרועה מאוד",
+      "גרועה",
+      "בסדר",
+      "טובה",
+      "מצוינת"
+    ],
+    "energyQuestion": "אנרגיה עכשיו",
+    "energyHint": "גבוה יותר = יותר אנרגיה",
+    "energyOptions": [
+      "ריק",
+      "נמוכה",
+      "יציבה",
+      "גבוהה",
+      "מלא"
+    ],
+    "saving": "שומר…",
+    "logIt": "תיעוד",
+    "exploreFurther": "רוצים לחקור את זה עוד?",
+    "exploreFurtherBody": "צ'ק-אין מלא אוסף יותר פרטים ונותן לדף ההתקדמות שלכם תמונה ברורה יותר לאורך זמן.",
+    "startFullCheckIn": "התחלת צ'ק-אין מלא",
+    "loggedToast": "תועד. תודה שביצעתם צ'ק-אין.",
+    "sessionExpiredToast": "ההתחברות שלכם צריכה רענון. אנא התחברו שוב.",
+    "saveFailedToast": "זה לא נשמר. התשובות שלכם עדיין כאן. נסו שוב.",
+    "collapse": "כיווץ",
+    "addSleepEnergy": "הוספת שינה ואנרגיה (אופציונלי)",
+    "nextEyebrow": "תועד. עכשיו רגע בשבילכם",
+    "nextTitle": "הרגישו קצת יותר יציבים בתוך כשתי דקות",
+    "nextDismiss": "לא עכשיו",
+    "minutes_one": "{{count}} דק'",
+    "minutes_other": "{{count}} דק'",
+    "steps": {
+      "breathe": { "title": "האטו את הנשימה", "body": "שתי שאיפות קצרות, נשיפה ארוכה אחת" },
+      "ground": { "title": "חזרו לחדר", "body": "שיימו מה אתם רואים, שומעים ומרגישים" },
+      "low": { "title": "הרמת מצב רוח כבד", "body": "צעד קטן ואדיב אחד לעכשיו" },
+      "sleep": { "title": "התכוננות לשינה", "body": "השקיטו ראש עמוס לפני השינה" },
+      "overwhelmed": { "title": "כווצו את הערימה", "body": "בחרו דבר אחד והניחו את השאר בצד" },
+      "lonely": { "title": "להרגיש פחות לבד", "body": "דרך עדינה לפנות לחיבור" },
+      "body": { "title": "בדיקה עם הגוף", "body": "שימו לב למקומות שבהם אתם מחזיקים מתח ורככו אותם" },
+      "savour": { "title": "רשמו מה עזר", "body": "שורה אחת כדי שתוכלו לחזור אליה" }
+    }
+  },
+  "savedWorkCard": {
+    "title": "העבודות השמורות שלכם",
+    "itemsWaiting_one": "{{count}} פריט ממתין",
+    "itemsWaiting_other": "{{count}} פריטים ממתינים",
+    "mostRecent": "האחרון: {{label}}",
+    "done": "בוצע",
+    "removeAriaLabel": "הסרת {{label}} מהעבודות השמורות",
+    "removeTitle": "הסרה מהעבודות השמורות",
+    "seeAll": "צפייה בהכול"
+  },
+  "savedWorkPage": {
+    "backToDashboard": "חזרה ללוח הבקרה",
+    "heading": "העבודות השמורות שלכם",
+    "subtitle": "רק דברים שהתחלתם ולא סיימתם, כדי שתוכלו להמשיך מאיפה שהפסקתם. עבודה שהסתיימה עוברת להיסטוריה.",
+    "loading": "טוען את העבודות השמורות שלכם...",
+    "emptyState": "עדיין לא נשמר דבר. כשתתחילו כלי, מסלול או רשומת יומן, הם יופיעו כאן כדי שתוכלו להמשיך.",
+    "done": "בוצע",
+    "removeAriaLabel": "הסרת {{label}}",
+    "removeTitle": "הסרה מהעבודות השמורות",
+    "groups": {
+      "writing": "כתיבה",
+      "exercises": "תרגילים",
+      "guidedTracks": "מסלולים מודרכים"
+    },
+    "meta": {
+      "title": "עבודות שמורות",
+      "description": "כל מה שהתחלתם ושמרתם. המשיכו מאיפה שהפסקתם."
+    }
+  },
+  "sectionHeader": {
+    "showLess": "הצגת פחות",
+    "all": "הכול"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "מ-Thera",
+    "dismissAriaLabel": "לא עכשיו"
+  },
+  "theraPulseCard": {
+    "label": "הדופק של Thera",
+    "dismissAriaLabel": "סגירת הדופק",
+    "scaleLow": "נמוך",
+    "scaleHigh": "גבוה",
+    "somethingElse": "משהו אחר",
+    "customPlaceholder": "אמרו את זה במילים שלכם…",
+    "send": "שליחה",
+    "thinking": "חושבת איתכם…",
+    "notNow": "לא עכשיו",
+    "talkToThera": "דברו עם Thera",
+    "talkToTheraCopy": "רוצים לדבר על זה?",
+    "thanksToastTitle": "תודה, נרשם.",
+    "thanksToastDescription": "זה נכנס לתמונה של היום.",
+    "templates": {
+      "mood_now": { "text": "מה מצב הרוח שלכם עכשיו?", "low": "ירוד", "high": "בהיר" },
+      "stress_now": { "text": "עד כמה עז הלחץ מרגיש עכשיו?", "low": "רגוע", "high": "מציף" },
+      "energy_now": { "text": "מה האנרגיה שלכם ברגע זה?", "low": "מרוקנת", "high": "מלאת מרץ" },
+      "sleep_last": { "text": "עד כמה הלילה האחרון היה מחדש כוחות?", "low": "קשה", "high": "עמוק" },
+      "connection_today": { "text": "עד כמה אתם מרגישים מחוברים לאנשים היום?", "low": "מבודדים", "high": "מחוברים" },
+      "focus_now": { "text": "עד כמה אתם מרגישים ממוקדים עכשיו?", "low": "מפוזרים", "high": "חדים" },
+      "breath_now": { "text": "איך הנשימה שלכם מרגישה עכשיו?", "low": "צרה", "high": "פתוחה" },
+      "self_kindness": { "text": "עד כמה אתם אדיבים כלפי עצמכם ברגע זה?", "low": "קשים", "high": "עדינים" }
+    }
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "תצפית של Theralink",
+    "noticedSomething": "שמתי לב למשהו",
+    "meanings": {
+      "sittingWith": "שינוי כזה לפעמים שווה לשבת איתו.",
+      "compoundQuietly": "הרגלים כאלה נוטים להצטבר בשקט.",
+      "worthNoticing": "ששווה לשים לב לזה."
+    },
+    "fallbackCta": {
+      "exploreWithThera": "חקרו את זה עם Thera",
+      "openMoment": "פתיחת ה-Moment הזה",
+      "reflectOnThis": "התבוננו בזה",
+      "writeAboutThis": "כתבו על זה"
+    },
+    "notNow": "לא עכשיו"
+  },
+  "checkinCard": {
+    "eveningRitual": "טקס ערב",
+    "journal": "יומן",
+    "checkIn": "צ'ק-אין",
+    "howAreYouDoing": "מה שלומכם?",
+    "inOneSentence": "במשפט אחד",
+    "nothingWrittenDown": "לא נכתב דבר ברשומה הזו.",
+    "moreAnswers_one": "עוד {{count}} תשובה",
+    "moreAnswers_other": "עוד {{count}} תשובות",
+    "stepsGiven": "צעדים שניתנו",
+    "moment": "Moment",
+    "momentTrigger": "מה אולי עורר את זה",
+    "momentHelped": {
+      "better": "הרגשתי טוב יותר אחר כך",
+      "same": "הרגשתי בערך אותו דבר",
+      "worse": "הרגשתי גרוע יותר"
+    }
+  },
+  "journalCard": {
+    "guidedJournal": "יומן מודרך",
+    "reflect": "התבוננות",
+    "journal": "יומן",
+    "untitledEntry": "רשומה ללא כותרת",
+    "wordCount_one": "{{count}} מילה",
+    "wordCount_other": "{{count}} מילים"
+  },
+  "entryDetailDialog": {
+    "logged": "תועד",
+    "joyful": "שמח/ה",
+    "calm": "רגוע/ה",
+    "hopeful": "מלא/ת תקווה",
+    "steady": "יציב/ה",
+    "neutral": "ניטרלי",
+    "frustrated": "מתוסכל/ת",
+    "overwhelmed": "מוצף/ת",
+    "low": "ירוד/ה",
+    "heavy": "כבד/ה",
+    "bodyZones": {
+      "head": "ראש",
+      "throatChest": "גרון / חזה",
+      "stomach": "בטן",
+      "shoulders": "כתפיים / גב עליון",
+      "hands": "ידיים",
+      "legs": "רגליים / כפות רגליים"
+    },
+    "entryDeletedTitle": "הרשומה נמחקה",
+    "entryDeletedDesc": "הרשומה הזו הוסרה.",
+    "couldNotDeleteTitle": "לא ניתן היה למחוק",
+    "tryAgain": "נסו שוב.",
+    "mood": "מצב רוח",
+    "stress": "לחץ",
+    "whatsGoingOn": "מה קורה",
+    "body": "גוף",
+    "voiceRecordingUsed": "נעשה שימוש בהקלטה קולית",
+    "input": "קלט",
+    "time": "שעה",
+    "themes": "נושאים",
+    "whatWasOnYourMind": "מה העסיק אתכם",
+    "yourSentence": "המשפט שלכם",
+    "yourNote": "ההערה שלכם",
+    "noNote": "אין הערה ברשומה הזו.",
+    "deleteEntry": "מחיקת רשומה",
+    "deleteThisEntry": "למחוק את הרשומה הזו?",
+    "deleteConfirmBody": "פעולה זו תסיר לצמיתות את הצ'ק-אין ואת כל טקסט ההתבוננות. לא ניתן לבטל פעולה זו.",
+    "cancel": "ביטול",
+    "deleting": "מוחק…",
+    "delete": "מחיקה",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "אין התבוננות כתובה ברשומה הזו.",
+    "sharedWithTherapist": "משותף עם המטפל/ת. הקישו כדי להפוך לפרטי",
+    "privateShareToggle": "פרטי. הקישו כדי לשתף עם המטפל/ת"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera מציעה",
+    "timePrompts": {
+      "morning1": "איך אתם רוצים שהיום ירגיש?",
+      "morning2": "מהו הדבר האחד שיקל על היום?",
+      "midday1": "איך היום נוחת עד עכשיו?",
+      "midday2": "מה הכי שאב מכם היום?",
+      "evening1": "מה אתם עדיין נושאים מהיום?",
+      "evening2": "מה הלך טוב יותר ממה שציפיתם היום?",
+      "lateNight1": "מה מעסיק את הראש שלכם עכשיו?",
+      "lateNight2": "מה יכול לחכות למחר?"
+    },
+    "focusPrompts": {
+      "anxiety": "מהי הדאגה שמתחת לדאגה?",
+      "burnout": "לאן האנרגיה שלכם באמת הלכה היום?",
+      "sleep": "כתבו את כל מה שהראש שלכם מחזיק בו.",
+      "mood": "מה הרגיש אפילו קצת יותר קל היום?",
+      "relationships": "מי העסיק את מחשבותיכם, ולמה?",
+      "work": "איזה חלק בעבודה לוקח מכם הכי הרבה עכשיו?",
+      "confidence": "במה התמודדתם היום שלא הייתם מתמודדים איתו לפני שנה?",
+      "grief": "מה אתם רוצים לזכור עליהם היום?"
+    },
+    "factPrompts": {
+      "person": "מה חדש עם {{subject}}?",
+      "event": "חושבים על {{subject}}. מה נשאר איתכם?",
+      "worry": "האם {{subject}} עדיין מעסיק אתכם היום?",
+      "win": "{{subject}} היה חשוב. מה זה לימד אתכם?",
+      "trigger": "{{subject}} עלה בעבר. איך זה הרגיש היום?",
+      "routine": "איך {{subject}} מרגיש לאחרונה?",
+      "value": "איפה {{subject}} הופיע השבוע?",
+      "default": "משהו חדש עם {{subject}}?"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera מציעה",
+    "readingWhatYouWrote": "קוראת את מה שכתבתם…",
+    "openingQuestion": "מה מעסיק אתכם היום?"
+  },
+  "focusStepsPage": {
+    "back": "חזרה",
+    "title": "הצעדים של היום",
+    "subtitle": "כל מה שבתוכנית שלכם היום, מקובץ לפי המטרה שלו.",
+    "whatYouToldUs": "מה שסיפרתם לנו",
+    "changeFocusAreas": "שינוי תחומי מיקוד",
+    "loading": "טוען את הצעדים שלכם…",
+    "noSteps": "עדיין אין צעדים להיום.",
+    "done": "בוצע",
+    "open": "פתיחה",
+    "completed": "הושלם",
+    "steadySteps": "צעדים יציבים",
+    "yourFocus": "המיקוד שלכם (התוכנית הארוכה שלכם): {{label}}",
+    "seeGoalProgress": "צפו בהתקדמות המטרה שלכם ←"
+  },
+  "activityPage": {
+    "title": "פעילות ורצף",
+    "back": "חזרה",
+    "dayStreak": "ימי רצף",
+    "milestone": "אבן דרך {{milestone}}",
+    "filters": {
+      "all": "הכול",
+      "checkIn": "צ'ק-אינים",
+      "reflection": "התבוננויות",
+      "skill": "מיומנויות",
+      "spiral": "סחרורים",
+      "module": "מודולים",
+      "thoughtChallenge": "אתגרים"
+    },
+    "dateRanges": {
+      "7d": "7 ימ'",
+      "30d": "30 ימ'",
+      "90d": "90 ימ'",
+      "all": "הכול"
+    },
+    "noActivities": "לא נמצאו פעילויות לתקופה זו.",
+    "moodStress": "מצב רוח {{mood}}/10",
+    "stressLabel": "לחץ {{stress}}/10",
+    "stabilised": "✅ התייצב",
+    "inProgress": "🔄 בתהליך"
+  },
+  "growthPage": {
+    "title": "מבט ברור יותר על איך הייתם",
+    "eyebrow": "הרווחה הנפשית שלכם",
+    "intro": "נבנה ממה שאתם שומרים, ממה שאתם מנסים, וממה שאתם אומרים שעזר. אף פעם לא בהשוואה לאף אחד אחר.",
+    "timeRangeAriaLabel": "טווח זמן",
+    "ranges": {
+      "7d": "7 ימים",
+      "30d": "30 ימים",
+      "90d": "90 ימים",
+      "1y": "שנה"
+    },
+    "rhythmLabels": {
+      "steady": "יום טוב",
+      "mixed": "יום מעורב",
+      "hard": "יום קשה יותר",
+      "activity": "פעילות שמורה",
+      "empty": "לא נשמר דבר"
+    },
+    "rhythmAriaLabel": "קצב הרווחה השמור שלכם, מ-{{start}} ועד היום",
+    "legend": {
+      "goodDay": "יום טוב",
+      "mixedDay": "יום מעורב",
+      "hardDay": "יום קשה",
+      "savedNoMood": "נשמר, ללא תיעוד מצב רוח",
+      "worthNoticing": "ששווה לשים לב",
+      "recurring": "חוזר",
+      "earlyWatching": "מוקדם, עדיין במעקב",
+      "goingWellShowingUp": "ממשיך להופיע"
+    },
+    "lastPeriod": "{{range}} אחרונים",
+    "savedEntries": "{{count}} רשומות שמורות בתקופה זו",
+    "savedEntry": "{{count}} רשומה שמורה בתקופה זו",
+    "mentionedOn": "הוזכר ב",
+    "timesCount": "{{count}} פעמים",
+    "seeMorePatterns_one": "עוד {{count}} דבר עלה לפחות פעמיים: {{labels}}",
+    "seeMorePatterns_other": "עוד {{count}} דברים עלו לפחות פעמיים: {{labels}}",
+    "sections": {
+      "changesTitle": "מה משתנה",
+      "changesSubtitle": "מה שונה עכשיו לעומת קודם: מצבים אמיתיים, מערכות יחסים, דאגות, החלטות ואיך אתם מגיבים.",
+      "patternsTitle": "דפוסים",
+      "patternsSubtitle": "מה ממשיך לקרות? האנשים, המצבים, האירועים, הדאגות וההרגלים שחוזרים במה שאתם כותבים.",
+      "goingWellTitle": "מה הולך טוב",
+      "goingWellSubtitle": "מה הלך טוב בחיים האמיתיים שלכם: משימות שסיימתם, שיחות קשות, הישגים והתפתחויות טובות.",
+      "helpsTitle": "מה עוזר",
+      "helpsSubtitle": "מה מצאתם כמועיל: פעולות, שיחות, החלטות וחוויות אמיתיות, וגם כלים של Theralink שאמרתם שעזרו.",
+      "combinedPatternsTitle": "מה ממשיך להופיע",
+      "comparedTitle": "בהשוואה לתקופה הקודמת",
+      "focusTitle": "המיקוד שלכם"
+    },
+    "tabs": {
+      "patterns": "דפוסים",
+      "goingWell": "הולך טוב",
+      "changing": "משתנה",
+      "helps": "עוזר"
+    },
+    "changeStatus": {
+      "flat": "נשאר יציב",
+      "good": "מתקדם בעדינות",
+      "worth": "ששווה לשים לב"
+    },
+    "learning": {
+      "changes": "עוד כמה צ'ק-אינים עם מצב רוח, שינה, לחץ או אנרגיה יהפכו את השינויים לגלויים כאן.",
+      "patterns": "נושאים חוזרים יופיעו אחרי שאותו דבר יופיע יותר מפעם אחת.",
+      "goingWell": "רגעים רגועים ויציבים יותר יופיעו כאן ברגע שאותו רגע יופיע יותר מפעם אחת.",
+      "helps": "השלימו פעולה וספרו איך היא הרגישה. Theralink תגדיר משהו כמועיל רק כשהמשוב שלכם תומך בכך.",
+      "carrying": "אחרי שתתעדו כמה צ'ק-אינים על אותו דבר שאתם נושאים, כאן יוצג איך הוא השתנה.",
+      "changingEmpty": "עדיין אין מה להציג. אחרי שתבצעו כמה צ'ק-אינים לאורך שתי תקופות, או תשמרו על הרגל במשך שבועיים, מה שמשתנה אצלכם יופיע כאן."
+    },
+    "carrying": {
+      "title": "מה השתנה במה שאתם נושאים"
+    },
+    "habitImpact": {
+      "title": "מאז שהתחלתם לעקוב אחרי זה"
+    },
+    "doItNow": "עשו את זה עכשיו",
+    "tryIt": "נסו את זה",
+    "helpsGroups": {
+      "proven": "הוכח אצלכם",
+      "exploring": "עדיין בבדיקה"
+    },
+    "rhythmTruncatedNote": "מוצגים {{shown}} הימים האחרונים מתוך {{total}} בטווח זה.",
+    "atAGlance": {
+      "whatsHappening": "מה קורה",
+      "whatHelpsYou": "מה עוזר לכם",
+      "whatToDoNext": "מה לעשות הלאה",
+      "doItAgain": "עשו שוב את \"{{label}}\"",
+      "tryItAgain": "נסו שוב את \"{{label}}\"",
+      "doACheckIn": "בצעו צ'ק-אין",
+      "notEnoughYet": "עדיין אין מספיק כדי לומר. דרגו איך הרגשתם אחרי תרגיל וזה יתמלא.",
+      "nothingStandsOut": "עדיין שום דבר לא בולט ממה שדירגתם."
+    },
+    "scoreCard": {
+      "title": "ציון רווחה",
+      "notEnoughData": "עדיין אין מספיק צ'ק-אינים בטווח זה כדי להציג ציון. נדרשים לפחות 3 עם דירוג של מצב רוח, שינה, לחץ או אנרגיה.",
+      "vsPrevious": "לעומת {{range}} הקודמים",
+      "description": "קריאה בסולם 0–100 של מצב רוח, לחץ, שינה ואנרגיה, בממוצע לאורך הטווח."
+    },
+    "moodTrend": {
+      "title": "מצב רוח לאורך זמן",
+      "notEnoughData": "עדיין אין מספיק צ'ק-אינים של מצב רוח כדי לשרטט מגמה.",
+      "tooltip": "מצב רוח: {{score}}/10",
+      "sessionDay": "בימים המסומנים התקיים מפגש טיפולי"
+    },
+    "streak": {
+      "none": "בצעו צ'ק-אין היום כדי להתחיל רצף.",
+      "days": "רצף של {{count}} ימים",
+      "nextMilestone": "עוד {{count}} עד אבן דרך של {{milestone}} ימים"
+    },
+    "focus": {
+      "noneTitle": "הגדירו מיקוד כדי לעקוב אחר התקדמות אמיתית",
+      "noneBody": "בחרו תחום אחד לעבוד עליו ונעקוב אחר ההתקדמות שלכם ביחס לנקודת ההתחלה."
+    },
+    "goalProgress": {
+      "sinceArea": "מאז שהתחלתם לעבוד על {{area}}",
+      "checkpointToday": "נקודת הביקורת הבאה שלכם היא היום.",
+      "checkpointIn_one": "נקודת הביקורת הבאה בעוד יום אחד ({{count}}).",
+      "checkpointIn_other": "נקודת הביקורת הבאה בעוד {{count}} ימים."
+    },
+    "showMoreExploring_one": "הצגת עוד {{count}}",
+    "showMoreExploring_other": "הצגת עוד {{count}}",
+    "oftenComesUpWith": "עולה לעתים קרובות יחד עם: {{labels}}",
+    "dismissAriaLabel": "לא רלוונטי, הפסיקו להציג את זה",
+    "dismissConfirmTitle": "לא רלוונטי?",
+    "dismissConfirmBody": "Theralink לא תעלה את זה שוב אלא אם תזכירו את זה בעצמכם.",
+    "dismissCancel": "ביטול",
+    "dismissConfirmAction": "לא רלוונטי"
+  },
+  "historyPage": {
+    "eyebrow": "היסטוריה",
+    "title": "תיעוד שקט של מה ששמתם לב אליו.",
+    "back": "חזרה",
+    "filterAria": "סינון רשומות",
+    "filters": {
+      "all": "הכול",
+      "checkins": "צ'ק-אינים",
+      "journal": "יומן",
+      "ritual": "טקס ערב",
+      "toolkit": "שמורים",
+      "moments": "Moments"
+    },
+    "gathering": "אוסף את הצ'ק-אינים שלכם…",
+    "emptyState": "הסיפור שלכם מתחיל בצ'ק-אין אחד. קחו רגע כשתהיו מוכנים.",
+    "loadingMore": "טוען…",
+    "viewAllEntries": "צפייה בכל הרשומות",
+    "today": "היום",
+    "yesterday": "אתמול",
+    "savedFromToolkit": {
+      "title": "נשמר מארגז הכלים",
+      "seeAll": "צפייה בהכול"
+    }
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "התבוננות",
+    "defaultWhy": "ההתבוננות הזו נפתחה מתוך תצפית של Theralink.",
+    "defaultQuestions": [
+      "מה עולה בכם כשאתם קוראים את זה?",
+      "מתי שמתם לב לראשונה לדפוס הזה אצלכם?",
+      "מה ירגיש תומך לנסות בהמשך?"
+    ],
+    "emotional": {
+      "title": "מה זה מכביד",
+      "why": "Theralink שמה לב שהנושא הזה חוזר בצ'ק-אינים האחרונים. לשבת איתו לרגע יכול לעזור לתת שם למה שמתחת.",
+      "q1": "כשאתם קוראים \"{{body}}\". מה הגוף שלכם עושה קודם?",
+      "q2": "מה הזין את זה בחיי היומיום שלכם לאחרונה?",
+      "q3": "אם חבר/ה קרוב/ה היה אומר/ת לכם את אותו דבר, מה הייתם רוצים שישמע/תשמע?"
+    },
+    "moment": {
+      "title": "להיות עם הרגע הזה",
+      "why": "זה הגיע מרגע שעברתם לאחרונה. התבוננות יכולה להפוך תחושה חולפת לתובנה.",
+      "q1": "מה קרה סביבכם כשהתחושה הזו הייתה הכי חזקה?",
+      "q2": "מה עשיתם שעזר, אפילו קצת?",
+      "q3": "מה אולי תרצו לנסות אחרת בפעם הבאה שזה יופיע?"
+    },
+    "positive": {
+      "title": "לשים לב למה שעובד",
+      "why": "Theralink זיהתה שינוי ממשי ברשומות שלכם. מתן שם לשינוי חיובי מקל לשמר אותו.",
+      "q1": "\"{{body}}\". מה לדעתכם תרם לזה?",
+      "q2": "מה היה שונה בשגרה, בשינה או במערכות היחסים שלכם לאחרונה?",
+      "q3": "מהו דבר קטן אחד שאתם רוצים לשמור עליו מעכשיו והלאה?"
+    },
+    "consistency": {
+      "title": "הקצב שלכם",
+      "why": "אתם מופיעים בעקביות רבה יותר. יציבות שקטה כזו ראויה לציון.",
+      "q1": "מה הקל על ביצוע הצ'ק-אין השבוע?",
+      "q2": "איך זה מרגיש בגוף כשאתם עושים את זה באופן קבוע לעומת כשאתם מדלגים?",
+      "q3": "מה יקל עליכם להמשיך בשבוע הבא?"
+    },
+    "journaling": {
+      "title": "מה הלאה",
+      "why": "Theralink שמה לב למשהו ששווה לשים במילים. לכתוב על זה, אפילו בקצרה, עוזר לבסס את השינוי.",
+      "q1": "\"{{body}}\". מה הופך את זה לנכון עבורכם עכשיו?",
+      "q2": "מה אמרתם לעצמכם על זה?",
+      "q3": "מהו משפט כן אחד שהייתם רוצים שאתם של העתיד תקראו?"
+    },
+    "back": "חזרה",
+    "noticedLabel": "שמתי לב למשהו",
+    "defaultObservation": "ההתבוננות הזו כאן כדי לעזור לכם לשבת עם תצפית אחרונה של Theralink.",
+    "whyThisWasNoticed": "למה שמנו לב לזה. ",
+    "answerPlaceholder": "קחו את הזמן…",
+    "notNow": "לא עכשיו",
+    "saving": "שומר",
+    "saveReflection": "שמירת ההתבוננות",
+    "couldNotSave": "לא ניתן היה לשמור",
+    "pleaseTryAgain": "אנא נסו שוב.",
+    "success": {
+      "title": "ההתבוננות נשמרה",
+      "timeline": "נוספה ל<strong>ציר הזמן שבין המפגשים</strong> שלכם.",
+      "thera": "Thera תשתמש בזה כדי להבין טוב יותר את הדפוסים שלכם.",
+      "progress": "גלויה ב<strong>התקדמות</strong> ובהיסטוריית ההתבוננויות שלכם.",
+      "therapist": "המטפל/ת שלכם יראה/תראה את זה בסיכום השבועי.",
+      "viewTimeline": "צפייה בהיסטוריה שלכם",
+      "continueHome": "המשך לדף הבית"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "שלב 1 מתוך 3 · כדקה",
+        "title": "מה נחת היום?",
+        "helper": "דבר אחד. קטן או גדול. שאתם לוקחים איתכם מהיום.",
+        "placeholder": "פגישה שרוקנה אותי. צחוק שהייתי צריך/ה. משהו שחבר/ה אמר/ה…"
+      },
+      "soft": {
+        "eyebrow": "שלב 2 מתוך 3",
+        "title": "איפה תוכלו להיות קצת יותר רכים עם עצמכם הלילה?",
+        "helper": "לא תיקון. רק חסד קטן.",
+        "placeholder": "לוותר על הכלים. הטלפון בחדר אחר. ללכת לישון מוקדם יותר."
+      },
+      "tomorrow": {
+        "eyebrow": "שלב 3 מתוך 3",
+        "title": "מהו הדבר הקטן ביותר הבא מחר?",
+        "helper": "משפט אחד. לא כל הרשימה.",
+        "placeholder": "לענות לאימייל ההוא. לשתות מים לפני הקפה."
+      }
+    },
+    "labels": {
+      "arrived": "מה נחת",
+      "soft": "להיות רכים יותר",
+      "tomorrow": "מחר"
+    },
+    "saveFailed": "לא ניתן היה לשמור את ההתבוננות של הלילה",
+    "saved": "נשמר בהיסטוריה שלכם",
+    "back": "חזרה",
+    "skip": "דילוג",
+    "closing": "סוגר…",
+    "closeTheDay": "סגירת היום",
+    "next": "הבא",
+    "doneTitle": "זה מספיק להלילה.",
+    "doneBody": "סגרתם את היום. לכו לישון כשתוכלו.",
+    "seeInHistory": "צפו בזה בהיסטוריה שלכם",
+    "backToDashboard": "חזרה ללוח הבקרה"
+  },
+  "focusAreasCard": {
+    "title": "תחומי המיקוד שלכם",
+    "edit": "עריכה",
+    "emptyMessage": "אנחנו עדיין לא יודעים על מה אתם עובדים. הגדירו את המטרות שלכם כדי לקבל המלצות מותאמות אישית.",
+    "setGoals": "הגדרת המטרות שלכם",
+    "weeklyCheckIns": "צ'ק-אינים שבועיים",
+    "daysProgress": "{{count}}/7 ימים",
+    "streakDays": "רצף של {{count}} ימים",
+    "practices": "{{count}} תרגולים",
+    "modules": "{{count}} מודולים",
+    "upFromLastWeek": "עלייה מהשבוע שעבר",
+    "trendImproving": "מצב הרוח משתפר",
+    "trendDeclining": "דורש תשומת לב",
+    "trendStable": "מצב הרוח יציב",
+    "topSkillWorking": "<1>{{skillName}}</1> עובד/ת טוב בשבילכם ({{count}} תרגולים)",
+    "personalizedInsights": "תובנות מותאמות אישית",
+    "suggestedFocus": "מיקוד מוצע",
+    "explore": "גילוי",
+    "insights": {
+      "streakObservation": "רצף צ'ק-אין של {{count}} ימים! אתם בונים תנופה.",
+      "streakSuggestion": "עקביות היא כוח העל שלכם. המשיכו להופיע בשביל עצמכם.",
+      "skillWorksWell": "נראה ש-{{skillName}} עובד טוב בשבילכם.",
+      "moreCheckInsObservation": "ביצעתם צ'ק-אין {{count}} פעמים השבוע. יותר מבשבוע שעבר!",
+      "engagementSuggestion": "המעורבות שלכם גדלה. נסו להוסיף תרגול מיומנות לשגרה שלכם.",
+      "practiceMoreSuggestion": "שקלו לתרגל יותר את {{skillName}}.",
+      "moodImprovingObservation": "מצב הרוח שלכם נמצא במגמת עלייה לאחרונה.",
+      "keepJournalingSuggestion": "המשיכו במה שעובד. שקלו לכתוב ביומן מה עוזר.",
+      "mightBeContributing": "ייתכן ש-{{skillName}} תורם לכך.",
+      "moodDippedObservation": "מצב הרוח שלכם ירד לאחרונה. זה זמן טוב לטיפול עצמי נוסף.",
+      "tryRegulationSuggestion": "נסו תרגיל ויסות קצר או פנו לתמיכה.",
+      "hasHelpedBefore": "{{skillName}} עזר לכם בעבר.",
+      "practicedSkillsObservation": "תרגלתם מיומנויות {{count}} פעמים השבוע.",
+      "commitmentSuggestion": "מחויבות נהדרת! מיומנויות מתחזקות עם חזרה.",
+      "mostImprovement": "{{skillName}} מראה את השיפור הגדול ביותר.",
+      "focusedOnObservation": "אתם ממוקדים ב{{goal}}.",
+      "smallActionsSuggestion": "פעולות יומיות קטנות מצטברות. מהו דבר אחד שתוכלו לעשות היום?",
+      "buildingAwarenessObservation": "אתם בונים מודעות דרך צ'ק-אינים קבועים.",
+      "setGoalSuggestion": "הגדירו מטרה כדי לתת לתרגול שלכם יותר כיוון."
+    }
+  },
+  "focusAreasPage": {
+    "back": "חזרה",
+    "title": "תחומי מיקוד",
+    "subtitle": "זו לא אבחנה. זה רק כדי ש-Theralink תדע מאיפה אתם מתחילים. אפשר לשנות את זה בכל עת.",
+    "loading": "טוען…",
+    "somethingElse": "משהו אחר",
+    "customPlaceholder": "הקלידו משלכם…",
+    "add": "הוספה",
+    "remove": "הסרה",
+    "addDetailHint": "+ הוסיפו פרט למטה",
+    "done": "סיום",
+    "selectedCount": "{{count}} נבחרו",
+    "saving": "שומר…",
+    "savedAutomatically": "נשמר אוטומטית",
+    "saveFailed": "לא ניתן היה לשמור",
+    "saveSuccessTitle": "נשמר",
+    "saveSuccessDesc": "Theralink תשתמש בזה כדי לעצב את מה שאתם רואים.",
+    "myDayTitle": "היום הרגיל שלכם",
+    "myDayHint": "מתי אתם מתעוררים, עובדים או לומדים, עם מי אתם, הערבים שלכם ומתי אתם ישנים. הצעדים של היום מותאמים לזה.",
+    "myDayPlaceholder": "למשל: קם/ה ב-7, נסיעה 8 עד 9, עבודה עד 5, חדר כושר בימי שלישי, הילדים במיטה עד 8, שינה בסביבות 11",
+    "notRightNow": "אני מעדיף/ה לא לומר כרגע"
+  },
+  "dashboardPage": {
+    "spiraling": "בסחרור?",
+    "dailyReflection": "התבוננות יומית",
+    "rightNow": "Moments",
+    "rightNowSubtitle": "רצף מודרך קצר בדיוק לאיך שאתם מרגישים עכשיו. שונה מהתרגילים בארגז הכלים, שנבחרים לפי מיומנות.",
+    "today": "היום",
+    "yourSupport": "התמיכה שלכם",
+    "explore": "גילוי",
+    "crisisTileDesc": "תמיכה מיידית"
+  },
+  "supportPage": {
+    "meta": {
+      "title": "תמיכה | Theralink",
+      "description": "תמיכה שמתאימה למקום שבו אתם נמצאים עכשיו. דברים שתוכלו לעשות בעצמכם, תמיכה מקצועית, ועזרה דחופה אם תצטרכו."
+    },
+    "heading": "תמיכה",
+    "routes": {
+      "ground": {
+        "title": "התייצבו עכשיו",
+        "body": "איפוס מודרך קצר לרגעים שבהם הכול מרגיש יותר מדי.",
+        "reason": "לרגעים של לחץ גבוה"
+      },
+      "journal": {
+        "title": "כתבו את זה",
+        "body": "שימו במילים את מה שקורה, באופן פרטי, עם שאלה מנחה שתעזור לכם להתחיל.",
+        "reason": "עוזר כשמחשבות ממשיכות להסתובב במעגל",
+        "reasonSteady": "שימו לב למה שעבד, כדי שתוכלו לחזור עליו"
+      },
+      "thera": {
+        "title": "דברו על זה עם Thera",
+        "body": "שיחה פרטית שזוכרת על מה עבדתם.",
+        "reason": "לחשיבה בקול רם"
+      },
+      "tools": {
+        "title": "כלים מעשיים",
+        "body": "קרקוע, נשימה, אתגור מחשבות ועוד. בחרו מה שמתאים.",
+        "reason": "מיומנויות שאפשר להשתמש בהן בכל עת"
+      },
+      "tracks": {
+        "title": "מסלולים מודרכים",
+        "body": "שיעורים קצרים שבונים מיומנות אחת בכל פעם לאורך כמה שבועות.",
+        "reason": "לשינוי יציב וארוך טווח",
+        "reasonSteady": "זמן טוב לבנות מיומנות כשיש לכם פניות"
+      },
+      "checkin": {
+        "title": "צ'ק-אין",
+        "body": "שתי דקות כדי לתעד איך היה היום, כדי שהתמיכה שלכם תוכל להתאים את עצמה.",
+        "reason": "אנחנו לומדים מכל צ'ק-אין",
+        "reasonSteady": "שומר על תמונה מדויקת כשהדברים טובים"
+      },
+      "focus": {
+        "title": "המיקוד של היום",
+        "body": "הצעדים הקטנים שנבחרו עבורכם היום, על סמך מה שסיפרתם לנו.",
+        "reason": "נבנה מהצ'ק-אינים האחרונים שלכם",
+        "reasonMixed": "נבחר סביב המיקוד שלכם ב{{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "עכשיו",
+        "title": "לייצב את הדברים היום",
+        "intro": "הצ'ק-אינים האחרונים שלכם היו כבדים, ולכן אלה מתחילים בהרגעת הגוף לפני כל דבר אחר."
+      },
+      "mixed": {
+        "eyebrow": "עכשיו",
+        "title": "להרים איפה שזה נגרר",
+        "intro": "חלקים מסוימים עובדים וחלקים לא. אלה מכוונים לתחומים שמורידים את הציון שלכם."
+      },
+      "steady": {
+        "eyebrow": "עכשיו",
+        "title": "לשמור על המקום שבו אתם נמצאים",
+        "intro": "הדברים נראים יציבים למדי. אלה עוזרים לכם לשמור על כך ולבנות עוד קצת."
+      },
+      "unknown": {
+        "eyebrow": "עכשיו",
+        "title": "דברים שתוכלו לעשות בעצמכם",
+        "intro": "כמה צ'ק-אינים יאפשרו ל-Theralink להתאים את זה אליכם."
+      }
+    },
+    "urgentBanner": {
+      "title": "הדברים נראו כבדים השבוע",
+      "body": "הצ'ק-אינים האחרונים שלכם היו נמוכים באופן עקבי. אתם לא חייבים לשאת את זה לבד. תמיכה דחופה זמינה בכל שעה ביום.",
+      "cta": "קבלו עזרה דחופה עכשיו"
+    },
+    "professional": {
+      "eyebrow": "עם מישהו",
+      "title": "עבודה עם איש/אשת מקצוע",
+      "yourTherapist": {
+        "title": "המטפל/ת שלכם",
+        "body": "שלחו הודעה, שתפו איך הייתם, או בדקו מה מתוכנן בהמשך.",
+        "cta": "מעבר למטפל/ת שלכם"
+      },
+      "findTherapist": {
+        "title": "מציאת מטפל/ת",
+        "body": "עיינו במטפלים מאומתים ב-Theralink, או חפשו במרשמים המקצועיים בבריטניה. טיפול נשאר אופציונלי. Theralink עובדת כך או כך.",
+        "browseCta": "עיון במטפלים",
+        "otherCta": "דרכים נוספות למצוא תמיכה"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "אם זה נעשה דחוף",
+      "title": "אם אתם זקוקים לעזרה דחופה",
+      "body": "Theralink אינה שירות חירום. אם אתם במשבר, חושבים לפגוע בעצמכם, או שמישהו נמצא בסכנה מיידית, יש אנשים זמינים עכשיו.",
+      "cta": "צפייה באפשרויות תמיכה דחופה"
+    }
+  },
+  "savedWork": {
+    "categoryPrefix": "כלים טיפוליים",
+    "categories": {
+      "patterns": "דפוסים",
+      "behaviourChange": "שינוי התנהגות",
+      "emotions": "רגשות",
+      "thinking": "חשיבה",
+      "safetyPlanning": "תכנון בטיחות",
+      "transitions": "מעברים",
+      "relationships": "מערכות יחסים",
+      "social": "חברתי",
+      "focus": "מיקוד",
+      "burnout": "שחיקה"
+    },
+    "sections": {
+      "moments": "Moments",
+      "home": "בית",
+      "toolkit": "ארגז הכלים שלכם"
+    },
+    "items": {
+      "momentGround": "תרגיל קרקוע",
+      "momentOverwhelmed": "איפוס הצפה",
+      "momentSpiralling": "איפוס סחרור",
+      "momentGrief": "רגע של אבל",
+      "momentFaraway": "תחושת ריחוק",
+      "safePlace": "מקום בטוח",
+      "selfSoothing": "ערכת הרגעה עצמית",
+      "beliefExamination": "בחינת אמונות",
+      "oppositeAction": "פעולה הפוכה",
+      "valuesCompass": "מצפן ערכים",
+      "joyMenu": "תפריט שמחה",
+      "leavesOnStream": "עלים על הנחל",
+      "focusPath": "המיקוד של היום",
+      "savedRecommendation": "המלצה שמורה",
+      "exercise": "תרגיל",
+      "overthinkingReset": "איפוס חשיבת יתר",
+      "momentAngerVent": "כעס: על הכתב",
+      "momentAnxiousWrite": "חרדה: על הכתב",
+      "momentCantSleepWrite": "לא מצליחים לישון: על הכתב",
+      "momentNumbWrite": "קהות: על הכתב",
+      "momentRestlessWrite": "חוסר מנוחה: הצעד הבא",
+      "momentSelfDoubtWrite": "ספק עצמי: על הכתב",
+      "libraryGuideReflection": "התבוננות מהספרייה"
+    },
+    "preview": {
+      "moodBetter": "הרגשתי קצת יותר טוב אחר כך",
+      "moodSame": "הרגשתי בערך אותו דבר אחר כך",
+      "moodWorse": "עדיין הרגשתי כבד אחר כך",
+      "chosenFor": "נבחר עבור: {{need}}",
+      "savedToTryLater": "נשמר לניסיון מאוחר יותר",
+      "completedGrounding": "רצף הקרקוע הושלם",
+      "activityLogged": "הפעילות תועדה",
+      "noGoalsYet": "עדיין אין מטרות",
+      "goalCountOne": "מטרה {{count}}",
+      "goalCountOther": "{{count}} מטרות",
+      "savedEntry": "רשומה שמורה",
+      "burnoutType": "סוג שחיקה: {{type}}"
+    },
+    "continueModule": "המשך: {{module}}",
+    "continueWhereLeftOff": "המשיכו מאיפה שהפסקתם",
+    "fromSection": "מתוך: {{section}}",
+    "fromTracks": "מתוך: מסלולים",
+    "fromJournal": "מתוך: יומן",
+    "journalDraft": "טיוטת יומן",
+    "trackFallback": "מסלול",
+    "fromSkills": "מתוך: ארגז הכלים > מיומנויות",
+    "practiceAgainPreview": "תרגלו את זה שוב"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "צ'ק-אין",
+      "reflection": "התבוננות",
+      "tool": "כלי",
+      "moment": "Moment",
+      "chat": "Thera",
+      "milestone": "אבן דרך"
+    },
+    "filters": {
+      "all": "הכול",
+      "check_in": "צ'ק-אינים",
+      "reflection": "התבוננויות",
+      "tool": "כלים",
+      "moment": "Moments",
+      "chat": "Thera",
+      "milestone": "אבני דרך",
+      "positive": "ימים חיוביים",
+      "negative": "ימים קשים"
+    },
+    "moodWord": {
+      "default": "צ'ק-אין",
+      "light": "קליל",
+      "steady": "יציב",
+      "tender": "רגיש",
+      "heavy": "כבד"
+    },
+    "today": "היום",
+    "yesterday": "אתמול",
+    "moodMeta": "מצב רוח {{value}}/10",
+    "stressMeta": "לחץ {{value}}/10",
+    "reflectionFallback": "התבוננות",
+    "fromInsight": "מתוך התובנה \"{{name}}\"",
+    "toolUsedFallback": "נעשה שימוש בכלי",
+    "toolCompleted": "הושלם",
+    "momentFallback": "Moment",
+    "talkedWithThera": "שוחחתם עם Thera",
+    "backAriaLabel": "חזרה",
+    "heading": "ציר הזמן שבין המפגשים",
+    "subtitle": "כל מה שקרה בין המפגשים (צ'ק-אינים, התבוננויות, כלים, Moments ו-Thera) בסיפור אחד.",
+    "emptyState": {
+      "body": "עדיין אין דבר בציר הזמן שלכם. בצעו צ'ק-אין, התבוננו, או השתמשו בכלי. כל מה שתעשו ינחת כאן.",
+      "cta": "התחילו בצ'ק-אין"
+    },
+    "noFilterResults": "עדיין שום דבר לא תואם את הסינון הזה."
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Thera מציעה",
+    "hide": "הסתרה",
+    "dismissAria": "סגירת ההצעות",
+    "themePrompt": "חזרתם לאחרונה שוב ושוב אל {{theme}}. מה מתחת לזה?",
+    "factPrompt": "מה חי בכם סביב {{subject}} היום?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "מצב הרוח",
+      "stress": "הלחץ",
+      "sleep": "השינה",
+      "energy": "האנרגיה"
+    },
+    "period": {
+      "7d": "השבוע שלפני",
+      "30d": "החודש שלפני",
+      "90d": "שלושת החודשים שלפני",
+      "1y": "השנה שלפני"
+    },
+    "summary": {
+      "savedEntry": "יש לכם כאן רשומה שמורה אחת ({{count}}). תמונה ברורה יותר תצמח ככל שתמשיכו לבצע צ'ק-אין.",
+      "savedEntries": "יש לכם כאן {{count}} רשומות שמורות. תמונה ברורה יותר תצמח ככל שתמשיכו לבצע צ'ק-אין.",
+      "nothingSaved": "עדיין לא נשמר דבר בתקופה זו.",
+      "moodUnknown": "שמרתם {{count}} רגעים בתקופה זו.",
+      "openerSteady": "הדברים הרגישו ברובם יציבים",
+      "openerMixed": "הימים שלכם נעו בין רגעים קלים יותר לקשים יותר",
+      "openerHeavy": "זו הייתה תקופה כבדה יותר",
+      "closerNone": ".",
+      "closerEasing": ", עם הקלה מסוימת לעומת קודם.",
+      "closerHeavier": ", וזה הרגיש כבד יותר מקודם.",
+      "closerSimilar": ", בדומה באופן כללי לקודם."
+    },
+    "change": {
+      "phraseFlat": "נשאר/ה דומה ל",
+      "phraseEasing": "הוקל/ה בהשוואה ל",
+      "phraseHarder": "הרגיש/ה קשה יותר מ",
+      "sentence": "{{measure}} {{phrase}}{{period}}.",
+      "topicGone": "{{topic}} לא עלה במה ששמרתם בתקופה זו, אחרי שהוזכר {{count}} פעמים קודם. ששווה לשים לב אם זה מקל.",
+      "topicLess": "{{topic}} עלה פחות מקודם. {{prevCount}} אזכורים לפני תקופה זו, {{curCount}} עכשיו.",
+      "topicMore": "{{topic}} עלה יותר מקודם. {{count}} פעמים בתקופה זו, ששווה לשים לב."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "בבקרים",
+        "afternoons": "אחר הצהריים",
+        "evenings": "בערבים",
+        "lateAtNight": "בשעות הלילה המאוחרות"
+      },
+      "whyEarly": "הוזכר {{count}} פעם עד כה. עדיין מוקדם, אז Theralink תמשיך לעקוב לפני שתקרא לזה דפוס.",
+      "whyEarlyPlural": "הוזכר {{count}} פעמים עד כה. עדיין מוקדם, אז Theralink תמשיך לעקוב לפני שתקרא לזה דפוס.",
+      "whyEarlyWhen": "הוזכר {{count}} פעם עד כה, {{when}}. עדיין מוקדם, אז Theralink תמשיך לעקוב לפני שתקרא לזה דפוס.",
+      "whyEarlyWhenPlural": "הוזכר {{count}} פעמים עד כה, {{when}}. עדיין מוקדם, אז Theralink תמשיך לעקוב לפני שתקרא לזה דפוס.",
+      "whyNoticeHardDay": "הוזכר ב-{{count}} מתוך {{total}} הרשומות שלכם בתקופה זו. ו-{{hardDay}} מהן סומנו גם כיום קשה יותר. לעתים קרובות סימן מוקדם לכך שיום מתהפך.",
+      "whyNoticeStress": "הוזכר {{count}} פעם, לרוב לצד דירוגי הלחץ הגבוהים ביותר שלכם.",
+      "whyNoticeStressPlural": "הוזכר {{count}} פעמים, לרוב לצד דירוגי הלחץ הגבוהים ביותר שלכם.",
+      "whySteady": "הוזכר {{count}} פעם בתקופה זו.",
+      "whySteadyPlural": "הוזכר {{count}} פעמים בתקופה זו.",
+      "whySteadyWhen": "הוזכר {{count}} פעם בתקופה זו, בעיקר {{when}}.",
+      "whySteadyWhenPlural": "הוזכר {{count}} פעמים בתקופה זו, בעיקר {{when}}.",
+      "contextNote": "בפעם האחרונה אמרתם: \"{{note}}\".",
+      "contextRelated": "עולה לעתים קרובות לצד {{related}}.",
+      "whyMemory": "ממשיך לעלות בצ'ק-אינים, ביומן ובשיחות שלכם עם Thera. {{count}} פעמים עד כה."
+    },
+    "help": {
+      "defaultActionLabel": "פעולה",
+      "helpedBefore": "עזר {{helpful}} מתוך {{total}} הפעמים האחרונות שניסיתם.",
+      "triedOnceHelped": "עזר בפעם האחת שניסיתם.",
+      "triedMultipleHelped": "עזר {{helpful}} מתוך {{total}} הפעמים שניסיתם.",
+      "triedOnceNotEnough": "נוסה פעם אחת עד כה. Theralink עדיין לומדת איך זה מתאים לכם.",
+      "triedMultipleNotEnough": "נוסה {{total}} פעמים עד כה. Theralink עדיין לומדת איך זה מתאים לכם.",
+      "worthTrying": "{{label}} עזר לפחות פעם אחת.",
+      "notEnoughEvidence": "ניסיתם את {{label}}; Theralink עדיין לומדת איך זה מתאים.",
+      "momentWorthTrying": "המעבר דרך \"{{label}}\" עזר לפחות פעם אחת.",
+      "momentNotEnoughEvidence": "עברתם דרך \"{{label}}\"; Theralink עדיין לומדת איך זה מתאים."
+    },
+    "action": {
+      "markedHelpful": "סומן כמועיל",
+      "notDifferent": "לא הרגיש שונה",
+      "completed": "הושלם"
+    },
+    "historyKind": {
+      "checkIn": "צ'ק-אין",
+      "journal": "יומן",
+      "reflection": "התבוננות",
+      "eveningRitual": "טקס ערב",
+      "moment": "Moment"
+    },
+    "carrying": {
+      "sentenceCount": "{{count}} צ'ק-אינים תועדו עבור \"{{label}}\" בתקופה זו.",
+      "sentenceEasing": "{{count}} צ'ק-אינים תועדו עבור \"{{label}}\" בתקופה זו. מצב הרוח הוקל לעומת קודם.",
+      "sentenceHarder": "{{count}} צ'ק-אינים תועדו עבור \"{{label}}\" בתקופה זו. זה הרגיש קשה יותר מקודם.",
+      "sentenceFlat": "{{count}} צ'ק-אינים תועדו עבור \"{{label}}\" בתקופה זו. בדומה באופן כללי לקודם."
+    },
+    "habit": {
+      "sentenceBanded": "היו לכם {{when}} טובים יותר מאז שהתחלתם לעקוב אחרי \"{{habit}}\".",
+      "sentenceOverall": "מצב הרוח שלכם השתפר מאז שהתחלתם לעקוב אחרי \"{{habit}}\"."
+    },
+    "dayPart": {
+      "work": "עבודה",
+      "study": "לימודים",
+      "commute": "הנסיעה שלכם",
+      "kids": "הילדים",
+      "gym": "פעילות גופנית",
+      "sleep": "שינה",
+      "partner": "בן/בת הזוג שלכם",
+      "mentioned": "{{label}} עלה ב-{{count}} צ'ק-אינים.",
+      "better": "ב-{{count}} הצ'ק-אינים שהזכירו את {{label}}, מצב הרוח שלכם היה גבוה מהרגיל.",
+      "harder": "ב-{{count}} הצ'ק-אינים שהזכירו את {{label}}, מצב הרוח שלכם היה נמוך מהרגיל."
+    }
+  },
+  "notices": {
+    "themeWeighing": "הזכרתם את {{tag}} הרבה לאחרונה.",
+    "weekHeavier": "השבוע הרגיש כבד יותר מהשבוע שעבר.",
+    "nightShift": "לאחרונה אתם מבצעים צ'ק-אין בשעות הלילה המאוחרות לעתים קרובות יותר.",
+    "calmerAfterJournaling": "אתם נוטים להרגיש רגועים יותר בימים שבהם אתם כותבים.",
+    "consistencyUptick": "השבוע ביצעתם צ'ק-אין בעקביות רבה הרבה יותר.",
+    "lighterLanguage": "הדרך שבה תיארתם דברים הרגישה קלילה יותר לאחרונה.",
+    "themeFading": "אתם מזכירים את {{tag}} פחות מבעבר.",
+    "memoryPerson": "{{subject}} עלה כמה פעמים לאחרונה.",
+    "memoryPlace": "{{subject}} עלה כמה פעמים לאחרונה.",
+    "memoryOther": "{{subject}} עלה כמה פעמים לאחרונה.",
+    "tagPhrases": {
+      "beHeard": "להישמע",
+      "beSeen": "להיראות",
+      "letGo": "לשחרר",
+      "slowDown": "להאט",
+      "reachOut": "לפנות לאחרים"
+    }
+  },
+  "spiralRisk": {
+    "reasons": {
+      "frequentGroundingSessions": "מפגשי קרקוע תכופים השבוע",
+      "twoGroundingSessions": "שני מפגשי קרקוע השבוע",
+      "moodTrendingLower": "מצב הרוח במגמת ירידה",
+      "stressTrendingUp": "הלחץ במגמת עלייה",
+      "sleepLighter": "השינה הייתה קלה יותר",
+      "lastCheckInTender": "הצ'ק-אין האחרון היה רגיש",
+      "stressHighLastCheckIn": "הלחץ היה גבוה בצ'ק-אין האחרון",
+      "harderWindow": "זה בדרך כלל זמן קשה יותר עבורכם"
+    },
+    "suggestion": {
+      "elevatedTitle": "Thera שמה לב לדפוס",
+      "elevatedBody": "{{reasons}}. איפוס קצר עכשיו נוטה לשמור על שאר היום רך יותר.",
+      "watchTitle": "בודקת בעדינות",
+      "watchBodyWithReason": "Thera שמה לב ש{{reason}}. בלי לחץ. פשוט כאן.",
+      "watchBodyDefault": "Thera כאן אם תרצו לנחות לדקה.",
+      "ctaBreathing": "שתי דקות של נשימה",
+      "ctaCalm": "פתחו רגע של רוגע",
+      "ctaWrite": "כתבו שורה אחת",
+      "ctaCheckIn": "צ'ק-אין מהיר"
+    }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "השראה יומית",
+    "quotes": {
+      "anxiety": [
+        "חרדה היא סחרחורת החירות.",
+        "אתם לא חייבים לשלוט במחשבות שלכם. אתם רק צריכים להפסיק לתת להן לשלוט בכם.",
+        "שום דבר לא מפחית חרדה מהר יותר מעשייה.",
+        "דאגה היא כמו כיסא נדנדה: היא נותנת לכם משהו לעשות אבל אף פעם לא מביאה אתכם לשום מקום.",
+        "הנשק הגדול ביותר נגד לחץ הוא היכולת שלנו לבחור מחשבה אחת על פני אחרת.",
+        "אתם לא החרדה שלכם. אתם המודעות ששמה לב לחרדה.",
+        "נשמו. זה רק יום רע, לא חיים רעים.",
+        "התחושה הזו תחלוף. הפחד אמיתי אבל הסכנה לא."
+      ],
+      "low_mood": [
+        "גם הלילה החשוך ביותר ייגמר והשמש תזרח.",
+        "כוכבים לא יכולים לזרוח בלי חושך.",
+        "הדרך היחידה החוצה היא דרך זה.",
+        "מותר לכם להיות גם יצירת מופת וגם עבודה בתהליך.",
+        "יש תקווה, גם כשהמוח שלכם אומר לכם שאין.",
+        "לפעמים הדבר האמיץ ביותר שאפשר לעשות הוא פשוט להמשיך.",
+        "ריפוי אינו קווי. כל צעד קטן חשוב.",
+        "שרדתם 100% מהימים הגרועים ביותר שלכם. אתם מסתדרים טוב יותר ממה שאתם חושבים."
+      ],
+      "burnout": [
+        "מנוחה אינה בטלה... לפעמים היא הכרחית כדי להמשיך.",
+        "אי אפשר למזוג מכוס ריקה. דאגו קודם לעצמכם.",
+        "כמעט כל דבר יעבוד שוב אם תנתקו אותו לכמה דקות, כולל אתכם.",
+        "זה בסדר לקחת הפסקה. אתם לא מכונה.",
+        "טיפול עצמי אינו אנוכיות. אי אפשר לתת מכלי ריק.",
+        "שחיקה היא הדרך של הטבע לומר לכם שאתם פועלים על טייס אוטומטי.",
+        "הזמן להירגע הוא דווקא כשאין לכם זמן לזה.",
+        "הערך שלכם לא נמדד בפרודוקטיביות שלכם."
+      ],
+      "relationships": [
+        "הדבר הגדול ביותר שתלמדו אי פעם הוא פשוט לאהוב ולהיות נאהבים בחזרה.",
+        "אנחנו הכי חיים כשאנחנו מאוהבים.",
+        "איכות החיים שלכם היא איכות מערכות היחסים שלכם.",
+        "חיבור הוא הסיבה שאנחנו כאן; הוא נותן מטרה ומשמעות לחיינו.",
+        "אנשים לא תמיד צריכים עצה. לפעמים הם רק צריכים יד להחזיק.",
+        "גבולות בריאים אינם חומות. הם שערים.",
+        "מערכות היחסים הטובות ביותר הן אלה שבהן אפשר להיות עצמכם.",
+        "לא כל הסערות באות לשבש את חייכם, יש כאלה שבאות לפנות לכם את הדרך."
+      ],
+      "self_worth": [
+        "אתם מספיקים בדיוק כפי שאתם.",
+        "מה שמאחורינו ומה שלפנינו הם עניינים זעירים לעומת מה שבתוכנו.",
+        "אתם עצמכם, כמו כל אחד ביקום כולו, ראויים לאהבה ולחיבה שלכם.",
+        "להיות עצמכם בעולם שמנסה כל הזמן להפוך אתכם למשהו אחר הוא ההישג הגדול ביותר.",
+        "אתם לא טיפה באוקיינוס. אתם האוקיינוס כולו בטיפה.",
+        "לקחת בעלות על הסיפור שלנו ולאהוב את עצמנו לאורך התהליך הזה הוא הדבר האמיץ ביותר שנעשה אי פעם.",
+        "הערך שלכם לא פוחת בגלל שמישהו לא מסוגל לראות אותו.",
+        "אתם לא צריכים להיות מושלמים כדי להיות ראויים לאהבה ולשייכות."
+      ],
+      "clarity": [
+        "התודעה היא הכול. מה שאתם חושבים, זה מה שאתם הופכים להיות.",
+        "בהירות מגיעה מעשייה, לא ממחשבה.",
+        "בלב הקושי טמונה הזדמנות.",
+        "ככל שתהיו ברורים יותר, כך תגיעו לשם מהר יותר.",
+        "לפעמים צריך לשחרר כדי לראות בבהירות.",
+        "הבנה היא הצעד הראשון לקבלה.",
+        "כשאי אפשר לשלוט במה שקורה, שלטו באופן שבו אתם מגיבים.",
+        "התשובות שאתם מחפשים אף פעם לא מגיעות כשהראש עסוק."
+      ],
+      "general": [
+        "כל יום הוא התחלה חדשה. קחו נשימה עמוקה והתחילו מחדש.",
+        "היו עדינים עם עצמכם. אתם עושים כמיטב יכולתכם.",
+        "התקדמות, לא שלמות.",
+        "צעדים קטנים בכל יום מובילים לשינויים גדולים.",
+        "אתם אמיצים יותר ממה שאתם מאמינים, חזקים יותר ממה שאתם נראים, וחכמים יותר ממה שאתם חושבים.",
+        "מסע של אלף מילין מתחיל בצעד אחד.",
+        "לא משנה כמה לאט תתקדמו, כל עוד לא תעצרו.",
+        "הנסיבות הנוכחיות שלכם לא קובעות לאן תוכלו להגיע; הן רק קובעות מאיפה תתחילו."
+      ]
+    }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "מה שאתם נושאים",
+    "back": "חזרה",
+    "loading": "טוען…",
+    "continue": "המשך",
+    "toasts": {
+      "buildFailedTitle": "לא הצלחנו לבנות את המסלול שלכם",
+      "buildFailedDescription": "נציג מסלול כללי.",
+      "gladShiftedTitle": "שמחים שמשהו זז.",
+      "gladShiftedDescription": "המסלול שלכם כאן בכל פעם שתצטרכו.",
+      "savedTitle": "נשמר בלוח הבקרה שלכם",
+      "savedDescription": "המסלול שלכם יחכה לכם כשתחזרו."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "תודה שנתתם לזה שם.",
+      "insight": "לתת שם למה שאתם נושאים הוא הדבר הראשון שמקל עליו.",
+      "resetTitle": "קרקוע 5-4-3-2-1",
+      "resetWhy": "איפוס קצר שמתחיל בגוף.",
+      "journalPrompt": "מה מרגיש הכי רועש עכשיו, ומה הוא רוצה שתדעו?",
+      "gentleNextStep": "חזרו מחר עם משפט אחד על איך זה השתנה."
+    },
+    "emptyState": {
+      "message": "עדיין לא נבחר דבר. ספרו קודם ל-Theralink מה אתם נושאים.",
+      "openFocusAreas": "פתיחת תחומי המיקוד"
+    },
+    "theraSeedMessage": "הרגע ציינתי את \"{{label}}\" כדבר הכי רועש. הייתי רוצה לדבר על זה.",
+    "acknowledge": {
+      "messages": [
+        "תודה שנתתם לזה שם.",
+        "נדרש משהו כדי לתת לזה שם.",
+        "לתת לזה שם הוא הצעד הראשון."
+      ],
+      "oneMoment": "רגע אחד…"
+    },
+    "stepLoudest": {
+      "heading": "מה מרגיש הכי רועש עכשיו?",
+      "subheading": "בחרו את מה שהכי חי בגוף שלכם היום.",
+      "skip": "דילוג על שלב זה"
+    },
+    "stepIntensityNeed": {
+      "heading": "כמה כבד זה מרגיש?",
+      "subheading": "אין תשובה שגויה. זה מעצב את מה שיבוא אחר כך.",
+      "justNoticing": "רק שם/ה לב",
+      "cantCarryIt": "אני לא מסוגל/ת לשאת את זה",
+      "whatWouldHelp": "מה הכי יעזור עכשיו?",
+      "buildMyPath": "בניית המסלול שלי",
+      "needs": {
+        "calmBody": {
+          "label": "להרגיע את הגוף",
+          "sub": "קודם להנמיך את הווליום."
+        },
+        "makeSense": {
+          "label": "להבין את זה",
+          "sub": "עזרו לי להבין מה קורה."
+        },
+        "beHeard": {
+          "label": "פשוט להישמע",
+          "sub": "אני צריך/ה להוציא את זה מהראש."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "בונים משהו במיוחד בשביל מה שציינתם…",
+      "resetEyebrow": "איפוס של 2 דקות",
+      "journalEyebrow": "שאלה מנחה ליומן",
+      "circleEyebrow": "מקום בשביל זה",
+      "circleTitle": "מעגל עמיתים נפגש סביב הנושא הזה",
+      "circleBody": "אנשים אמיתיים, שמתמודדים עם דברים דומים. אתם לא חייבים לדבר.",
+      "findACircle": "מציאת מעגל",
+      "theraEyebrow": "לדבר על זה",
+      "theraTitle": "דברו על זה עם Thera",
+      "theraBody": "הביאו את זה לשיחה. ממולא מראש במה שציינתם.",
+      "openThera": "פתיחת Thera",
+      "start": "התחלה",
+      "write": "כתיבה",
+      "unsafeNotice": "אם זה לא בטוח עכשיו, הקישו כאן לתמיכה במשבר.",
+      "heading": "המסלול שלכם לדקות הקרובות",
+      "youChose": "בחרתם ב\"{{label}}\". נתקדם צעד אחד בכל פעם. עצרו בכל פעם שתצטרכו.",
+      "insight": "תובנה",
+      "attemptCount": "ניסיון {{count}}/3",
+      "triedSoFar": "ניסיתם דבר אחד עד כה ({{count}}).",
+      "triedSoFar_plural": "ניסיתם {{count}} דברים עד כה.",
+      "saveForLater": "שמירת המסלול שלי להמשך"
+    },
+    "escalation": {
+      "heavy": "ניסינו כמה דברים וזה עדיין כבד. זה שווה יותר ממה שאני יכולה להחזיק.",
+      "reachOut": "אנא פנו למישהו שיכול לשבת איתכם בדרך שאני לא יכולה.",
+      "talkToTherapist": "דברו עם המטפל/ת שלכם",
+      "findSupport": "מציאת תמיכה",
+      "getCrisisHelp": "קבלו עזרה במשבר עכשיו"
+    },
+    "feelCheck": {
+      "heading": "איך אתם מרגישים עכשיו?",
+      "subheading": "אין תשובה נכונה. נמשיך אם תצטרכו.",
+      "better": "טוב יותר",
+      "same": "אותו דבר",
+      "worse": "גרוע יותר"
+    }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "הנתונים סונכרנו",
+    "dataSyncedDescription": "צ'ק-אין {{count}} סונכרן בהצלחה.",
+    "dataSyncedDescription_plural": "{{count}} צ'ק-אינים סונכרנו בהצלחה."
+  },
+  "sprintDayContent": {
+    "dayLabel": "יום {{day}}",
+    "intensityLow": "נמוכה",
+    "intensityMedium": "בינונית",
+    "intensityHigh": "גבוהה",
+    "day1": {
+      "instructions": "רשמו עד 3 דברים שבאמת מלחיצים אתכם עכשיו. סמנו לכל אחד את העוצמה שלו.",
+      "placeholder": "מה מלחיץ אתכם?",
+      "add": "הוספה"
+    },
+    "day2": {
+      "instructions": "תרגלו נשימת 4-7-8: שאפו 4 שניות, החזיקו 7, נשפו 8. השלימו 4 מחזורים.",
+      "startBreathing": "התחלת נשימה",
+      "continue": "המשך",
+      "completedCycles": "✓ כל הכבוד על השלמת כל 4 המחזורים!"
+    },
+    "day3": {
+      "instructions": "איזו מחשבה שלילית ממשיכה לחזור? כתבו את המחשבה האוטומטית שמתנגנת שוב ושוב.",
+      "placeholder": "למשל: 'אני לא מספיק/ה טוב/ה' או 'שום דבר אף פעם לא מסתדר'",
+      "followUp": "תעבדו שוב עם המחשבה הזו מחר."
+    },
+    "day4": {
+      "instructions": "קחו את המחשבה השלילית שזיהיתם אתמול ובנו חלופה מאוזנת.",
+      "originalThoughtLabel": "המחשבה המקורית",
+      "originalThoughtPlaceholder": "המחשבה השלילית האוטומטית...",
+      "balancedAlternativeLabel": "חלופה מאוזנת",
+      "balancedAlternativePlaceholder": "דרך מציאותית ומאוזנת יותר לראות את זה..."
+    },
+    "day5": {
+      "instructions": "זהו את הטריגרים האישיים שלכם. אילו מצבים, אנשים או אירועים מפעילים את תגובת הלחץ שלכם?",
+      "placeholder": "הוספת טריגר...",
+      "add": "הוספה"
+    },
+    "day6": {
+      "instructions": "כתבו מה המבקר הפנימי שלכם אומר, ואז כתבו את זה מחדש בחמלה.",
+      "innerCriticLabel": "המבקר הפנימי אומר...",
+      "innerCriticPlaceholder": "למשל: 'אתה תמיד הורס הכול'",
+      "compassionateRewriteLabel": "ניסוח מחדש בחמלה",
+      "compassionateRewritePlaceholder": "למשל: 'את/ה עושה כמיטב יכולתך במצב קשה'"
+    },
+    "day7": {
+      "instructions": "עברתם את השבוע! בואו נתבונן במה שהשתנה.",
+      "questions": [
+        "מה הפתיע אתכם השבוע?",
+        "איזה תרגיל עזר הכי הרבה?",
+        "במה תמשיכו?"
+      ]
+    },
+    "finalReflectionLabel": "התבוננות מסכמת",
+    "optionalThoughtsLabel": "מחשבות? (אופציונלי)",
+    "reflectionPlaceholder": "כתבו כל דבר שתרצו לזכור...",
+    "saving": "שומר...",
+    "completeSprint": "סיום הספרינט 🎉",
+    "completeDay": "סיום היום",
+    "thoughtPrefix": "מחשבה: {{thought}}",
+    "reframedPrefix": "מקור: {{original}} ← ניסוח מחדש: {{reframed}}",
+    "triggersPrefix": "טריגרים: {{triggers}}",
+    "criticCompassionPrefix": "מבקר: {{critic}} ← חמלה: {{compassion}}"
+  },
+  "focusContext": {
+    "title": "שאלה קצרה",
+    "subtitle": "זה עוזר לי לתת לכם צעדים שבאמת מתאימים. לגמרי אופציונלי.",
+    "placeholder": "כתבו כמה שתרצו, הרבה או מעט...",
+    "skip": "דילוג",
+    "next": "הבא",
+    "done": "סיום",
+    "progress": "שאלה {{current}} מתוך {{total}}",
+    "prompts": {
+      "relationships": "מה קורה עם {{label}}? משפט או שניים עוזרים לי לכוון אתכם לצעדים הנכונים.",
+      "loss_and_change": "תוכלו לשתף קצת על {{label}}? אפילו כמה מילים עוזרות לי להתאים את זה.",
+      "identity_and_meaning": "מה עולה אצלכם סביב {{label}} עכשיו?",
+      "work_and_money": "מה קורה עם {{label}}? ככל שתהיו ספציפיים יותר, הצעדים שלכם יהיו מועילים יותר.",
+      "trauma_and_past": "תרצו לשתף משהו על {{label}}? רק מה שמרגיש בסדר. זה עוזר לי להגיב בדרך שבאמת מתאימה.",
+      "parenthood": "מה קורה עם {{label}}?",
+      "big_life_moments": "ספרו לי קצת על {{label}}. איך זה נראה אצלכם?",
+      "hidden_struggles": "אם נוח לכם, יש משהו בנושא הזה שתרצו שאדע? אתם לא חייבים לשתף פרטים. אפילו תחושה כללית עוזרת."
+    }
+  },
+  "billingReceiptsCard": {
+    "heading": "חיובים וקבלות",
+    "empty": "עדיין אין חיובים מהמטפל/ת שלכם.",
+    "fetchError": "לא הצלחנו לטעון את קבלות החיוב שלכם. אנא נסו שוב.",
+    "download": "הורדת קבלה",
+    "statusUnpaid": "לא שולם",
+    "statusPaid": "שולם",
+    "statusWaived": "בוטל החיוב",
+    "pdf": {
+      "title": "קבלה על מפגש",
+      "generatedOn": "הופק בתאריך {{date}}",
+      "therapist": "מטפל/ת",
+      "client": "לקוח/ה",
+      "sessionDate": "תאריך המפגש",
+      "cptCode": "קוד CPT",
+      "diagnosisCode": "קוד אבחנה",
+      "amount": "סכום",
+      "paymentStatus": "סטטוס תשלום",
+      "disclaimer": "קבלה זו מסופקת לצורך הגשת בקשת החזר לביטוח שלכם. Theralink אינה מגישה תביעות ואינה מבטיחה החזר."
+    }
+  },
+  "wellbeingBand": {
+    "struggling": "מתקשים",
+    "gettingBy": "מסתדרים",
+    "doingWell": "במצב טוב",
+    "legend100": "בסולם 0–100 זה: 0–39 מתקשים · 40–69 מסתדרים · 70–100 במצב טוב.",
+    "legend10": "בסולם 0–10 זה: מתחת ל-4 מתקשים · 4–6 מסתדרים · 7 ומעלה במצב טוב."
+  },
+  "intakeForm": {
+    "title": "טופס קליטה",
+    "description": "שתפו עם המטפל/ת שלכם את הקשיים הנוכחיים, הרקע והמטרות.",
+    "intro": "זה עוזר ל{{name}} להבין מה אתם מביאים לטיפול לפני המפגש הראשון.",
+    "yourTherapist": "המטפל/ת שלכם",
+    "notFound": "לא מצאנו את החיבור הזה.",
+    "back": "חזרה למטפל/ת שלי",
+    "presentingConcerns": {
+      "label": "מה מביא אתכם לטיפול?",
+      "hint": "הקשיים, התסמינים או המצבים שאתם רוצים עזרה בהם.",
+      "placeholder": "למשל: חרדה שמצטברת כבר כמה חודשים, קשיי שינה..."
+    },
+    "relevantHistory": {
+      "label": "רקע רלוונטי",
+      "hint": "טיפול קודם, אבחנות, אירועי חיים משמעותיים. כל מה שמרגיש רלוונטי.",
+      "placeholder": "למשל: פגשתי מטפל/ת ב-2022 בעקבות אבל, ללא אבחנות קודמות..."
+    },
+    "medications": {
+      "label": "תרופות נוכחיות",
+      "hint": "תרופות שאתם נוטלים כעת, אם רלוונטי.",
+      "placeholder": "למשל: אין, או פרטו תרופות ומינונים"
+    },
+    "safety": {
+      "label": "שיקולי בטיחות",
+      "hint": "כל דבר שהמטפל/ת שלכם צריך/ה לדעת כדי לשמור על בטיחותכם. השאירו ריק אם אין.",
+      "placeholder": "למשל: אין כרגע"
+    },
+    "goals": {
+      "label": "המטרות שלכם לטיפול",
+      "hint": "איך התקדמות הייתה נראית בעיניכם?",
+      "placeholder": "למשל: להרגיש פחות מוצף/ת ביום-יום, להבין טוב יותר את הדפוסים שלי..."
+    },
+    "consentLabel": "אני מסכים/ה לקבל טיפול מ{{name}} דרך Theralink ומבין/ה שמידע זה ישותף עמו/עמה.",
+    "consentRequired": "אנא אשרו את הסכמתכם לפני השליחה.",
+    "submit": "שליחת טופס הקליטה",
+    "saving": "שולח…",
+    "submittedTitle": "טופס הקליטה נשלח",
+    "submittedDesc": "המטפל/ת שלכם יכול/ה כעת לראות את זה לפני המפגש הבא.",
+    "saveError": "לא הצלחנו לשמור את טופס הקליטה שלכם. אנא נסו שוב."
+  },
+  "intakeFormCard": {
+    "title": "עזרו למטפל/ת שלכם להכיר אתכם",
+    "description": "מלאו טופס קליטה קצר עם הקשיים הנוכחיים, הרקע והמטרות שלכם עבור {{name}}.",
+    "start": "התחלת טופס הקליטה",
+    "submittedOn": "טופס הקליטה נשלח {{date}}",
+    "edit": "עריכה"
+  },
+  "featureDiscoveryCard": {
+    "eyebrow": "משהו חדש לנסות",
+    "dismiss": "סגירה",
+    "features": {
+      "library": {
+        "title": "גלו את הספרייה",
+        "description": "שיעורים מודרכים על מצב רוח, שינה, הערכה עצמית ועוד. בחרו מסלול שמתאים למה שאתם עוברים.",
+        "cta": "עיון בספרייה"
+      },
+      "circles": {
+        "title": "הצטרפו למעגל",
+        "description": "מפגשים בקבוצות קטנות עם אנשים שמתמודדים עם דברים דומים, בהנחיית מנחה.",
+        "cta": "צפייה במעגלים פתוחים"
+      },
+      "toolkit": {
+        "title": "נסו את ארגז הכלים",
+        "description": "תרגילים קצרים ומעשיים לחרדה, לחשיבת יתר ולרגעים קשים. בחרו אחד ונסו אותו עכשיו.",
+        "cta": "פתיחת ארגז הכלים"
+      },
+      "thera": {
+        "title": "דברו עם Thera",
+        "description": "המלווה מבוססת ה-AI של Theralink זמינה בכל פעם שתרצו לחשוב משהו לעומק.",
+        "cta": "התחלת שיחה"
+      },
+      "wellbeing_goal": {
+        "title": "הגדירו מטרת מיקוד",
+        "description": "בחרו תחום אחד לעבוד עליו ועקבו אחר התקדמות אמיתית ביחס לנקודת ההתחלה שלכם.",
+        "cta": "הגדרת מטרת מיקוד"
+      },
+      "assessments": {
+        "title": "בצעו הערכה קצרה",
+        "description": "PHQ-9, GAD-7 ואחרים נותנים לכם קו בסיס ברור יותר למעקב אחר שינוי לאורך זמן.",
+        "cta": "ביצוע הערכה"
+      },
+      "journal": {
+        "title": "כתבו התבוננות",
+        "description": "רשומת יומן ארוכה יותר עם שתי שאלות. שונה מצ'ק-אין מהיר, לרגעים שבהם משהו צריך יותר מקום.",
+        "cta": "כתיבת התבוננות"
+      }
+    }
+  },
+  "launch": {
+    "paused": "מושהה",
+    "pausedBody": "אתם בהפסקה. הימים לא נספרים, ושום דבר לא הסתיים.",
+    "resume": "חידוש המיקוד",
+    "writing": "כתיבה",
+    "exercises": "תרגילים",
+    "skills": "מיומנויות",
+    "tracks": "מסלולים מודרכים",
+    "pickUp": "המשיכו מאיפה שהפסקתם",
+    "resumeBtn": "המשך"
+  },
+  "rail": {
+    "quoteSteady": "צעדים קטנים ויציבים נחשבים. חזרו בכל פעם שתצטרכו."
+  },
+  "premiumHome": {
+    "focusEyebrow": "המיקוד של היום",
+    "focusEmptyTitle": "צעד קטן אחד היום",
+    "focusEmptyBody": "ספרו לנו מה אתם נושאים ו-Theralink תציע כמה צעדים עדינים.",
+    "start": "התחלה",
+    "allSteps": "צפייה בכל הצעדים",
+    "rightNowSub": "רגעים נפוצים. אתם לא לבד.",
+    "allMoments": "כל ה-Moments",
+    "showLess": "הצגת פחות",
+    "fromTherapist": "מהמטפל/ת שלכם",
+    "viewAll": "צפייה בהכול",
+    "noHomework": "אין כרגע שיעורי בית. כשהמטפל/ת שלכם ישתף/תשתף משהו, הוא יופיע כאן.",
+    "findTherapist": "מציאת מטפל/ת",
+    "homework": "שיעורי בית"
+  }
+}

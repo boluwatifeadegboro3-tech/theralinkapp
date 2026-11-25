@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "गोपनीयता",
+    "terms": "सर्तहरू",
+    "contact": "सम्पर्क",
+    "getHelp": "सहायता लिनुहोस्"
+  },
+  "backToHome": "गृहपृष्ठमा फर्कनुहोस्",
+  "secondaryContent": "सहायक सामग्री",
+  "featureExplainer": {
+    "whatIsX": "{{title}} के हो?",
+    "whatItIs": "यो के हो",
+    "whatItDoes": "यसले के गर्छ",
+    "whenToUseIt": "यसलाई कहिले प्रयोग गर्ने"
+  },
+  "nextStep": {
+    "eyebrow": "अर्को कदम",
+    "defaultPrompt": "अब तपाईं के गर्न चाहनुहुन्छ?",
+    "checkIn": "चेक-इन गर्नुहोस्",
+    "journal": "यसबारे डायरी लेख्नुहोस्",
+    "skill": "एउटा सीप प्रयास गर्नुहोस्",
+    "circle": "एउटा सर्कल हेर्नुहोस्",
+    "dashboard": "ड्यासबोर्डमा फर्कनुहोस्"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "यो केका लागि हो"
+  }
+}

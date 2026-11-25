@@ -492,7 +492,7 @@ export default function MyTherapist() {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center">
         <Clock className="h-12 w-12 text-muted-foreground" />
-        <h2 className="text-xl font-semibold">{t('myTherapist.invitationPending')}</h2>
+        <h1 className="text-xl font-semibold">{t('myTherapist.invitationPending')}</h1>
         <p className="text-muted-foreground max-w-sm">
           {t('myTherapist.invitationPendingDesc', { name: pendingInvite.therapistName })}
         </p>
@@ -508,7 +508,7 @@ export default function MyTherapist() {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center">
         <UserCheck className="h-12 w-12 text-muted-foreground" />
-        <h2 className="text-xl font-semibold">{t('myTherapist.noConnection')}</h2>
+        <h1 className="text-xl font-semibold">{t('myTherapist.noConnection')}</h1>
         <p className="text-muted-foreground max-w-sm">{t('myTherapist.noConnectionDesc')}</p>
         <Button onClick={() => goBack()} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />

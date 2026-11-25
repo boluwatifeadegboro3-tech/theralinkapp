@@ -127,6 +127,8 @@ export default function TherapistOnboarding() {
 
   const MILESTONES = useMemo(() => getMilestones(tr), [tr]);
   const CHALLENGES = useMemo(() => getChallenges(tr), [tr]);
+  // The free-text "Other" option is the last entry in every locale's list, so match it by position, not by its English label.
+  const CHALLENGE_OTHER = CHALLENGES[CHALLENGES.length - 1];
   const REFERRAL_SOURCES = useMemo(() => getReferralSources(tr), [tr]);
   const SESSION_FORMATS = useMemo(() => getSessionFormats(tr), [tr]);
   const AVAILABILITY_SLOTS = useMemo(() => getAvailabilitySlots(tr), [tr]);
@@ -252,7 +254,7 @@ export default function TherapistOnboarding() {
       const known = p.between_session_challenges.filter((c: string) => CHALLENGES.includes(c));
       const other = p.between_session_challenges.find((c: string) => !CHALLENGES.includes(c));
       const next = [...known];
-      if (other) { next.push('Other'); setChallengeOther(other); }
+      if (other) { next.push(CHALLENGE_OTHER); setChallengeOther(other); }
       setChallenges(next);
     }
     if (p.referral_source) setReferral(p.referral_source);
@@ -302,7 +304,7 @@ export default function TherapistOnboarding() {
     if (p.faith_based != null) setFaithBased(p.faith_based);
     if (p.cultural_expertise) setCulturalExpertise(Array.isArray(p.cultural_expertise) ? p.cultural_expertise.join('\n') : String(p.cultural_expertise));
     setHydrated(true);
-  }, [profile, hydrated, CHALLENGES]);
+  }, [profile, hydrated, CHALLENGES, CHALLENGE_OTHER]);
 
   // Prefill practice profile from step 1 answers when reaching step 3.
   useEffect(() => {
@@ -352,7 +354,7 @@ export default function TherapistOnboarding() {
     !!title && name.trim().length > 0 &&
     !!modality && (modality !== 'Other' || modalityOther.trim().length > 0) &&
     clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200 &&
-    (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
+    (!challenges.includes(CHALLENGE_OTHER) || challengeOther.trim().length > 0) &&
     !!referral;
 
   // Mirrors the admin approval checklist (src/lib/applicationReview.ts):
@@ -401,7 +403,7 @@ export default function TherapistOnboarding() {
       need(!!title, 'Title'); need(name.trim().length > 0, 'Name');
       need(!!modality && (modality !== 'Other' || modalityOther.trim().length > 0), 'How you practise');
       need(clientCount !== '', 'Current number of clients');
-      need(!challenges.includes('Other') || challengeOther.trim().length > 0, 'Describe "Other" challenge');
+      need(!challenges.includes(CHALLENGE_OTHER) || challengeOther.trim().length > 0, 'Describe "Other" challenge');
       need(!!referral, 'How you heard about Theralink');
     } else if (step === 2) {
       need(accreditationBody.trim().length > 0, 'Registering body');
@@ -482,7 +484,7 @@ export default function TherapistOnboarding() {
       practice_modality: finalModality || undefined,
       current_client_count: clientCount !== '' ? Number(clientCount) : undefined,
       between_session_challenges: challenges.length
-        ? challenges.map((c) => (c === 'Other' ? t(challengeOther) : c))
+        ? challenges.map((c) => (c === CHALLENGE_OTHER ? t(challengeOther) : c))
         : undefined,
       referral_source: referral || undefined,
     });
@@ -637,7 +639,7 @@ export default function TherapistOnboarding() {
         professional_title: title,
         practice_modality: finalModality,
         current_client_count: Number(clientCount),
-        between_session_challenges: challenges.map((c) => (c === 'Other' ? t(challengeOther) : c)),
+        between_session_challenges: challenges.map((c) => (c === CHALLENGE_OTHER ? t(challengeOther) : c)),
         referral_source: referral,
         between_session_model: betweenSessionModel || null,
         review_cadence: reviewCadence || null,
@@ -912,7 +914,7 @@ export default function TherapistOnboarding() {
                         );
                       })}
                     </div>
-                    {challenges.includes('Other') && (
+                    {challenges.includes(CHALLENGE_OTHER) && (
                       <Input className="mt-2" value={challengeOther} onChange={(e) => setChallengeOther(e.target.value)} placeholder={tr('onboarding.step1.challengeOtherPlaceholder')} maxLength={80} />
                     )}
                   </Field>

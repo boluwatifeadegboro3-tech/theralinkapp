@@ -45,10 +45,8 @@ export function TherapistAnalyticsView({ activeClients, assignments, sessionsThi
   return (
     <div className="p-4 sm:p-6 max-w-[1280px] mx-auto w-full space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground flex items-center gap-2">
-          <Activity className="h-5 w-5 text-primary" /> {t('therapistAnalyticsView.title')}
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <h2 className="sr-only">{t('therapistAnalyticsView.title')}</h2>
+        <p className="text-sm text-muted-foreground">
           {t('therapistAnalyticsView.description')}
         </p>
       </div>

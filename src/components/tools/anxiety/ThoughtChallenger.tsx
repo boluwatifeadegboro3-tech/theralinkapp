@@ -418,7 +418,7 @@ export function ThoughtChallenger() {
               size="sm"
               className="w-full text-muted-foreground"
             >
-              {t('thoughtChallenger.cancel')}
+              {t('thoughtChallenger.startOver', 'Start over')}
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>

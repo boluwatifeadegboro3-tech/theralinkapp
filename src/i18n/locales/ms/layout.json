@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Privasi",
+    "terms": "Terma",
+    "contact": "Hubungi",
+    "getHelp": "Dapatkan bantuan"
+  },
+  "backToHome": "Kembali ke Laman Utama",
+  "secondaryContent": "Kandungan sekunder",
+  "featureExplainer": {
+    "whatIsX": "Apakah {{title}}?",
+    "whatItIs": "Apakah ia",
+    "whatItDoes": "Apa fungsinya",
+    "whenToUseIt": "Bila menggunakannya"
+  },
+  "nextStep": {
+    "eyebrow": "Langkah seterusnya",
+    "defaultPrompt": "Apa yang anda ingin lakukan seterusnya?",
+    "checkIn": "Buat semakan",
+    "journal": "Tulis jurnal tentang ini",
+    "skill": "Cuba satu kemahiran",
+    "circle": "Terokai Bulatan",
+    "dashboard": "Kembali ke papan pemuka"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Kegunaan halaman ini"
+  }
+}
