@@ -106,7 +106,7 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
             disabled={loading}
             onClick={() => {
               if (reset && user) { markNextStepStarted(user.id, reset.id); navigate(reset.route); return; }
-              if (!hasFocusAreas && !next) { navigate('/focus-areas?from=dashboard'); return; }
+              if (!hasFocusAreas) { navigate('/profile/focus-areas?from=dashboard'); return; }
               if (allDone) { onShowSteps(); return; }
               // Start runs every unfinished step in order; finishing one opens
               // the next, and the last one returns here.
@@ -120,9 +120,9 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
             }}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest-foreground px-6 text-[15px] font-medium text-forest transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground/70 disabled:opacity-60"
           >
-            {allDone ? t('premiumHome.seeCompleted', { defaultValue: 'See completed steps' }) : t('premiumHome.start', { defaultValue: 'Start' })} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {!hasFocusAreas ? t('premiumHome.chooseFocusAreas', { defaultValue: 'Choose your focus areas' }) : allDone ? t('premiumHome.seeCompleted', { defaultValue: 'See completed steps' }) : t('premiumHome.start', { defaultValue: 'Start' })} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
-          {!allDone && <button type="button" onClick={onShowSteps}
+          {!allDone && hasFocusAreas && <button type="button" onClick={onShowSteps}
             className="text-[14px] underline-offset-4 opacity-90 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-foreground/70 rounded">
             {t('premiumHome.allSteps', { defaultValue: 'See all steps' })}
           </button>}
