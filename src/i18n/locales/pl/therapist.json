@@ -950,7 +950,9 @@
     "riskSignals": "Sygnały ryzyka",
     "mentions": "{{count}} wzmianek",
     "protectiveFactors": "Czynniki chroniące",
-    "basedOn": "Na podstawie {{count}} udostępnionych check-in{{plural}} w ciągu ostatnich {{range}} dni."
+    "basedOn": "Na podstawie {{count}} udostępnionych check-inów z ostatnich {{range}} dni.",
+    "basedOn_one": "Na podstawie {{count}} udostępnionego check-inu z ostatnich {{range}} dni.",
+    "basedOn_other": "Na podstawie {{count}} udostępnionych check-inów z ostatnich {{range}} dni."
   },
   "clientPatternDetection": {
     "title": "Wykryte wzorce",
@@ -1583,7 +1585,9 @@
     "connectionLabel": "Połączenie",
     "sessionLabel": "Sesja",
     "requestSuffix": "prośba",
-    "timesProposed": "Zaproponowano {{count}} raz{{plural}}",
+    "timesProposed": "Proponowane terminy: {{count}}",
+    "timesProposed_one": "Proponowane terminy: {{count}}",
+    "timesProposed_other": "Proponowane terminy: {{count}}",
     "viewRequest": "Zobacz prośbę",
     "accept": "Zaakceptuj",
     "decline": "Odrzuć",

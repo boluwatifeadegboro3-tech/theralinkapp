@@ -950,7 +950,9 @@
     "riskSignals": "Sinyal risiko",
     "mentions": "{{count}} penyebutan",
     "protectiveFactors": "Faktor pelindung",
-    "basedOn": "Berdasarkan {{count}} check-in{{plural}} yang dibagikan dalam {{range}} hari terakhir."
+    "basedOn": "Berdasarkan {{count}} check-in yang dibagikan dalam {{range}} hari terakhir.",
+    "basedOn_one": "Berdasarkan {{count}} check-in yang dibagikan dalam {{range}} hari terakhir.",
+    "basedOn_other": "Berdasarkan {{count}} check-in yang dibagikan dalam {{range}} hari terakhir."
   },
   "clientPatternDetection": {
     "title": "Pola Terdeteksi",
@@ -1174,7 +1176,9 @@
     "connectionLabel": "Koneksi",
     "sessionLabel": "Sesi",
     "requestSuffix": "permintaan",
-    "timesProposed": "{{count}} waktu{{plural}} diusulkan",
+    "timesProposed": "{{count}} waktu diusulkan",
+    "timesProposed_one": "{{count}} waktu diusulkan",
+    "timesProposed_other": "{{count}} waktu diusulkan",
     "viewRequest": "Lihat permintaan",
     "accept": "Terima",
     "decline": "Tolak",

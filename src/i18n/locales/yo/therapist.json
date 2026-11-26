@@ -968,7 +968,9 @@
     "riskSignals": "Àwọn Àmì Ewu",
     "mentions": "{{count}} ìmẹ́nukàn",
     "protectiveFactors": "Àwọn Ohun Ìdáàbòbò",
-    "basedOn": "Tí ó dá lórí ìyẹ̀wò-ìpò {{count}} tí a pín ní ọjọ́ {{range}} tí ó kọjá{{plural}}."
+    "basedOn": "Tí ó dá lórí ìyẹ̀wò-ìpò {{count}} tí a pín ní ọjọ́ {{range}} tí ó kọjá.",
+    "basedOn_one": "Tí ó dá lórí ìyẹ̀wò-ìpò {{count}} tí a pín ní ọjọ́ {{range}} tí ó kọjá.",
+    "basedOn_other": "Tí ó dá lórí ìyẹ̀wò-ìpò {{count}} tí a pín ní ọjọ́ {{range}} tí ó kọjá."
   },
   "clientPatternDetection": {
     "title": "Àwọn Àṣà Tí A Rí",
@@ -1182,7 +1184,9 @@
     "connectionLabel": "Ìsopọ̀",
     "sessionLabel": "Ìpàdé",
     "requestSuffix": "ìbéèrè",
-    "timesProposed": "{{count}} ìgbà{{plural}} tí a dámọ̀ràn",
+    "timesProposed": "{{count}} ìgbà tí a dámọ̀ràn",
+    "timesProposed_one": "{{count}} ìgbà tí a dámọ̀ràn",
+    "timesProposed_other": "{{count}} ìgbà tí a dámọ̀ràn",
     "viewRequest": "Wo Ìbéèrè",
     "accept": "Gba",
     "decline": "Kọ̀",

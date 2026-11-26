@@ -978,7 +978,9 @@
     "riskSignals": "ঝুঁকির সংকেত",
     "mentions": "{{count}}টি উল্লেখ",
     "protectiveFactors": "প্রতিরক্ষামূলক কারণ",
-    "basedOn": "সর্বশেষ {{range}} দিনে {{count}}টি শেয়ার করা চেক-ইন{{plural}}-এর উপর ভিত্তি করে।"
+    "basedOn": "সর্বশেষ {{range}} দিনে {{count}}টি শেয়ার করা চেক-ইন-এর উপর ভিত্তি করে।",
+    "basedOn_one": "সর্বশেষ {{range}} দিনে {{count}}টি শেয়ার করা চেক-ইন-এর উপর ভিত্তি করে।",
+    "basedOn_other": "সর্বশেষ {{range}} দিনে {{count}}টি শেয়ার করা চেক-ইন-এর উপর ভিত্তি করে।"
   },
   "clientPatternDetection": {
     "title": "সনাক্তকৃত প্যাটার্ন",
@@ -1206,7 +1208,9 @@
     "connectionLabel": "সংযোগ",
     "sessionLabel": "সেশন",
     "requestSuffix": "অনুরোধ",
-    "timesProposed": "{{count}}টি সময় প্রস্তাবিত{{plural}}",
+    "timesProposed": "{{count}}টি সময় প্রস্তাবিত",
+    "timesProposed_one": "{{count}}টি সময় প্রস্তাবিত",
+    "timesProposed_other": "{{count}}টি সময় প্রস্তাবিত",
     "viewRequest": "অনুরোধ দেখুন",
     "accept": "গ্রহণ করুন",
     "decline": "প্রত্যাখ্যান করুন",

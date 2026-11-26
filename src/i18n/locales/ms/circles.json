@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "Bulatan Sokongan Rakan Sebaya",
+    "backToDashboard": "Papan Pemuka"
+  },
+  "list": {
+    "myCircles": "Bulatan Saya",
+    "availableCircles": "Bulatan Tersedia",
+    "noCircles": "Tiada bulatan tersedia",
+    "joinWaitlist": "Sertai Senarai Menunggu"
+  },
+  "card": {
+    "members": "{{count}} ahli",
+    "maxSize": "Maksimum {{count}}",
+    "spotsLeft": "{{count}} tempat lagi",
+    "full": "Penuh",
+    "join": "Sertai Bulatan",
+    "leave": "Tinggalkan Bulatan",
+    "joined": "Telah Disertai",
+    "waitlisted": "Dalam Senarai Menunggu",
+    "nextSession": "Sesi Seterusnya",
+    "schedule": "Jadual"
+  },
+  "session": {
+    "notes": "Nota Sesi",
+    "keyTakeaways": "Pengajaran Utama",
+    "actionItems": "Item Tindakan",
+    "saveNotes": "Simpan Nota",
+    "noNotes": "Belum ada nota"
+  },
+  "agenda": {
+    "title": "Agenda Sesi",
+    "objective": "Objektif",
+    "steps": "Langkah Perbincangan",
+    "exercise": "Latihan Berpandu"
+  },
+  "rules": {
+    "title": "Garis Panduan Komuniti",
+    "respectful": "Bersikap hormat dan menyokong",
+    "confidential": "Rahsiakan perbincangan",
+    "noAdvice": "Kongsi pengalaman, bukan nasihat",
+    "safeSpace": "Ini ialah ruang yang selamat"
+  },
+  "waitlist": {
+    "invited": "Anda Dijemput!",
+    "spotAvailable": "Ada tempat yang tersedia",
+    "acceptInvite": "Terima Jemputan",
+    "declineInvite": "Tolak",
+    "expiresIn": "Tamat tempoh dalam {{hours}} jam"
+  },
+  "topics": {
+    "anxiety": "Kebimbangan",
+    "depression": "Kemurungan",
+    "burnout": "Keletihan Melampau",
+    "relationships": "Hubungan",
+    "self-worth": "Harga Diri",
+    "overthinking": "Terlalu Berfikir",
+    "general": "Sokongan Umum"
+  },
+  "circlesPage": {
+    "title": "Bulatan Rakan Sebaya",
+    "subtitle": "Sesi sokongan kumpulan yang dimoderasi. Tiada pemesejan peribadi. Batasan yang selamat.",
+    "pagePurpose": "Terokai pengalaman yang serupa dengan pengalaman anda dalam kumpulan rakan sebaya kecil yang dimoderasi.",
+    "explainer": "Bulatan ialah sesi kumpulan secara langsung yang dipimpin oleh moderator. Seorang moderator terlatih memulakan dan membimbing setiap pertemuan. Anda akan melihat pautan untuk menyertai sebaik sahaja anda menjadi ahli.",
+    "riskFlagNotice": "Akses kepada bulatan dihadkan buat sementara waktu. Sila lawati <link>halaman Dapatkan Bantuan</link>.",
+    "couldNotLoadCircles": "Kami tidak dapat memuatkan bulatan sebentar tadi. Mungkin ada gangguan pada sambungan anda atau di pihak kami.",
+    "noCirclesAvailable": "Tiada bulatan yang dibuka untuk disertai buat masa ini. Sila semak semula tidak lama lagi.",
+    "tryAgain": "Cuba lagi",
+    "allSessionsFull": "Semua sesi penuh",
+    "allCirclesFullNotice": "Semua bulatan untuk topik ini kini penuh. Sertai senarai menunggu untuk dimaklumkan apabila ada tempat kosong atau bulatan baharu diwujudkan.",
+    "anotherCircle": "bulatan lain",
+    "premiumGate": {
+      "title": "Bulatan Rakan Sebaya ialah Ciri Premium",
+      "description": "Berhubung dengan orang lain yang melalui perjalanan serupa dalam sesi kumpulan yang selamat dan dimoderasi.",
+      "features": [
+        "11 kumpulan sokongan berasaskan topik",
+        "Sesi langsung mingguan",
+        "Moderasi profesional",
+        "Agenda berstruktur"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Tidak dapat memuatkan bulatan",
+      "couldNotLoadDesc": "Tarik untuk muat semula atau cuba lagi kemudian.",
+      "errorTitle": "Ralat",
+      "somethingWentWrong": "Sesuatu telah berlaku.",
+      "onWaitlistTitle": "Anda dalam senarai menunggu",
+      "onWaitlistDesc": "Kami akan memaklumkan anda apabila ada tempat kosong atau sesi lain dijadualkan.",
+      "alreadyInCircleTitle": "Sudah berada dalam bulatan",
+      "alreadyInCircleDesc": "Anda ialah ahli {{circle}}. Tinggalkannya dahulu untuk menyertai bulatan lain.",
+      "oneCircleAtATime": "Anda hanya boleh aktif dalam satu bulatan pada satu masa. Tinggalkan bulatan semasa anda dahulu.",
+      "alreadyMemberTitle": "Sudah menjadi ahli",
+      "alreadyMemberDesc": "Anda sudah menjadi ahli aktif bulatan ini.",
+      "joinedCircleTitle": "Menyertai bulatan",
+      "joinedCircleDesc": "Selamat datang ke bulatan! Semak jadual untuk sesi akan datang.",
+      "leftCircleTitle": "Meninggalkan bulatan",
+      "leftCircleDesc": "Anda telah meninggalkan bulatan.",
+      "welcomeToCircleTitle": "Selamat datang ke bulatan!",
+      "welcomeToCircleDesc": "Anda kini ahli aktif. Semak jadual untuk sesi akan datang.",
+      "inviteDeclinedTitle": "Jemputan ditolak",
+      "inviteDeclinedDesc": "Anda telah dikeluarkan daripada senarai menunggu.",
+      "reportSubmittedTitle": "Laporan dihantar",
+      "reportSubmittedDesc": "Terima kasih kerana membantu memastikan komuniti kami selamat."
+    }
+  },
+  "days": {
+    "sunday": "Ahad",
+    "monday": "Isnin",
+    "tuesday": "Selasa",
+    "wednesday": "Rabu",
+    "thursday": "Khamis",
+    "friday": "Jumaat",
+    "saturday": "Sabtu"
+  },
+  "communityRulesCard": {
+    "title": "Peraturan Komuniti",
+    "rules": [
+      "Tiada arahan mencederakan diri atau penerangan yang grafik.",
+      "Tiada diagnosis atau nasihat perubatan.",
+      "Bersikap hormat: tiada gangguan, ugutan, kebencian atau paksaan.",
+      "Tiada permintaan, spam atau pengambilan ahli di luar platform.",
+      "Patuhi agenda sesi dan had masa.",
+      "Hormati privasi. Jangan kongsi butiran peribadi."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Agenda Sesi: {{title}}",
+    "objective": "Objektif",
+    "sessionSteps": "Langkah Sesi",
+    "guidedExercise": "Latihan Berpandu"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Ada tempat kosong!",
+    "spotAvailableFor": "{{circleTitle}} mempunyai tempat yang tersedia untuk anda.",
+    "defaultCircleName": "Sebuah bulatan",
+    "acceptJoin": "Terima & Sertai",
+    "decline": "Tolak",
+    "expired": "Tamat tempoh",
+    "remainingHoursMinutes": "{{hours}}j {{minutes}}m lagi",
+    "remainingMinutes": "{{minutes}}m lagi"
+  },
+  "circleCard": {
+    "full": "Penuh",
+    "spotsLeft_one": "{{count}} tempat lagi",
+    "spotsLeft_other": "{{count}} tempat lagi",
+    "moderatorLed": "Dipimpin moderator",
+    "member": "Ahli",
+    "joinMeeting": "Sertai Mesyuarat",
+    "leave": "Keluar",
+    "reportDialogTitle": "Laporkan Isu",
+    "reportDialogDescription": "Bantu kami memastikan komuniti selamat dengan melaporkan sebarang kebimbangan.",
+    "issueTypeLabel": "Jenis Isu",
+    "selectIssueTypePlaceholder": "Pilih jenis isu",
+    "issueHarassment": "Gangguan",
+    "issueInappropriateContent": "Kandungan Tidak Sesuai",
+    "issueCrisisBehavior": "Tingkah laku krisis / bahasa mencederakan diri",
+    "issueMedicalAdvice": "Nasihat perubatan yang tidak selamat atau tidak bertauliah",
+    "issueRuleViolation": "Pelanggaran peraturan atau batasan",
+    "issueSpam": "Spam",
+    "issueOther": "Lain-lain",
+    "additionalNotesLabel": "Nota Tambahan (Pilihan)",
+    "additionalNotesPlaceholder": "Berikan sebarang konteks tambahan...",
+    "submitReport": "Hantar Laporan",
+    "onWaitlist": "Dalam Senarai Menunggu",
+    "fullTryAnother": "Penuh. Cuba sesi lain",
+    "joinWaitlist": "Sertai Senarai Menunggu",
+    "join": "Sertai"
+  },
+  "myCirclesSection": {
+    "heading": "Bulatan Saya",
+    "activeMember": "Ahli Aktif",
+    "scheduleTBC": "Jadual Akan Dimaklumkan",
+    "dayPlural": "Setiap {{day}}",
+    "joinSession": "Sertai Sesi",
+    "noLinkYet": "Belum ada pautan",
+    "leave": "Keluar"
+  }
+}

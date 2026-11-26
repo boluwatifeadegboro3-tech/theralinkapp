@@ -1,0 +1,283 @@
+{
+  "officialPage": {
+    "pageTitle": "Opisyal na Theralink | I-verify ang aming domain at mga contact",
+    "pageDescription": "Paano makumpirma na ginagamit mo ang opisyal na website ng Theralink at nakikipag-ugnayan sa tunay na address ng Theralink.",
+    "trustCentre": "← Trust Centre",
+    "heading": "Opisyal na Theralink",
+    "intro": "Ang Theralink ay produkto para sa mental na kagalingan sa pagitan ng mga session. Maaari itong gamitin ng mga tao nang mag-isa para mag-check in, magnilay at mapansin ang mga pattern, at maaari nilang piliing ibahagi ang piling impormasyon sa isang therapist kung may koneksyon.",
+    "officialDomainTitle": "Opisyal na domain",
+    "officialDomainBody": "Ang tanging opisyal naming website ay <1>{{domain}}</1> (kasama ang <3>www.{{domain}}</3>). Tingnan ang address bar bago mag-sign in o magbahagi ng anumang personal.",
+    "confirmedEmailsTitle": "Mga kumpirmadong email address",
+    "notFromUs": "Ang anumang email na hindi nagtatapos sa <1>@{{domain}}</1> ay hindi mula sa amin.",
+    "neverAskTitle": "Ang hindi namin kailanman hihingin",
+    "neverAskBody": "Hindi kailanman hihingin ng Theralink ang iyong password o isang one-time authentication code sa email, mensahe o telepono. Kung makatanggap ka ng ganoong kahilingan, huwag sumagot, at iulat ito sa <1>{{email}}</1>.",
+    "beforeSharingTitle": "Bago ka magbahagi ng anumang sensitibo",
+    "beforeSharingBody": "Kumpirmahin ang domain, kumpirmahin ang address ng nagpadala, at direktang buksan ang Theralink sa halip na sa pamamagitan ng link na ipinadala sa iyo. Ililista rito ang mga opisyal na social account kapag nakumpirma na ang mga ito.",
+    "footerDisclaimer": "Ang Theralink ay hindi serbisyong pang-emergency o pang-krisis at hindi patuloy na binabantayan.",
+    "findCrisisSupport": "Maghanap ng suporta sa krisis"
+  },
+  "header": {
+    "title": "Makipag-chat kay Thera",
+    "backToDashboard": "Dashboard"
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Error sa voice input",
+    "voiceErrors": {
+      "notAllowed": "Tinanggihan ang access sa mikropono. Pakipagana ito sa settings ng iyong browser.",
+      "noSpeech": "Walang natukoy na pananalita. Pakisubukang muli.",
+      "audioCapture": "Walang nahanap na mikropono. Pakisuri ang iyong device.",
+      "network": "Error sa network. Pakisuri ang iyong koneksyon.",
+      "default": "Nabigo ang voice input. Pakisubukang muli."
+    },
+    "transcribing": "Isinasalin sa teksto...",
+    "listeningSpeakNow": "Nakikinig... magsalita na",
+    "aiDisclaimer": "Maaaring magkamali ang Theralink. Hindi ito kapalit ng propesyonal na pangangalaga."
+  },
+  "chat": {
+    "placeholder": "Mag-message kay Thera...",
+    "limitReachedPlaceholder": "Naabot na ang pang-araw-araw na limitasyon - mag-upgrade para magpatuloy",
+    "send": "Ipadala",
+    "typing": "Nagta-type si Thera...",
+    "newConversation": "Bagong Usapan",
+    "conversations": "Mga Usapan",
+    "noConversations": "Wala pang usapan",
+    "startChat": "Magsimula ng usapan",
+    "welcomeTitle": "Paano kita matutulungan ngayon?",
+    "defaultGreeting": "Hi. Ano ang nasa isip mo?"
+  },
+  "messages": {
+    "welcome": "Hi! Ako si Thera, at narito ako para sa iyo. Kumusta ang pakiramdam mo ngayon?",
+    "error": "Paumanhin, may nangyaring mali. Pakisubukang muli.",
+    "limit": "Naabot mo na ang iyong pang-araw-araw na limitasyon ng mensahe.",
+    "limitReached": "Naabot na ang pang-araw-araw na limitasyon",
+    "upgradePrompt": "Mag-upgrade sa Premium para sa walang limitasyong pakikipag-usap sa akin.",
+    "loadError": "Error sa pag-load ng usapan",
+    "tryAgain": "Pakisubukang muli",
+    "signInRequired": "Mag-sign in para makipag-chat kay Thera",
+    "signInRequiredDesc": "Pribado sa iyong account ang iyong mga usapan.",
+    "rateLimited": "Masyadong maraming kahilingan. Pakihintay sandali at subukang muli.",
+    "paymentRequired": "Pansamantalang hindi available ang serbisyo. Pakisubukang muli mamaya.",
+    "serviceUnavailable": "Pansamantalang hindi available si Thera. Pakisubukang muli sa ilang sandali.",
+    "connectionFailed": "Hindi makakonekta",
+    "emptyResponse": "Sandali lang si Thera. Pakisubukang ipadala iyon muli.",
+    "timeoutTitle": "Sandali lang si Thera",
+    "timeoutDesc": "Wala pang sagot. Pakisubukang muli.",
+    "retryHint": "Hindi naipadala ang mensaheng iyon. Pakisubukang muli.",
+    "connectionIssue": "Problema sa koneksyon",
+    "deleteError": "Error sa pagbura ng usapan"
+  },
+  "suggestions": {
+    "title": "Mga Iminumungkahing Paksa",
+    "anxiety": "Balisa ako tungkol sa isang paparating na sitwasyon",
+    "moodPatterns": "Tulungan akong maunawaan ang mga pattern ng aking mood",
+    "groundingTechniques": "Ano ang ilang grounding technique?",
+    "stressManagement": "Paano ko mas mahaharap ang stress?",
+    "stress": "Stressed ako sa trabaho",
+    "sleep": "Hindi ako makatulog nang maayos",
+    "mood": "Malungkot ang mood ko",
+    "relationships": "May problema ako sa relasyon"
+  },
+  "disclaimer": {
+    "title": "Paalala tungkol sa Suporta ng AI",
+    "text": "Nagbibigay si Thera ng mapagsuportang pakikipag-usap pero hindi kapalit ng propesyonal na pangangalaga sa mental health. Kung ikaw ay nasa krisis, pakiusap na makipag-ugnayan sa isang propesyonal sa mental health o sa mga serbisyong pang-emergency."
+  },
+  "feedback": {
+    "helpful": "Nakatulong ba ito?",
+    "yes": "Oo",
+    "no": "Hindi",
+    "thankYou": "Salamat sa iyong feedback"
+  },
+  "crisisSupport": {
+    "disclaimer": "Ang Theralink ay hindi serbisyong pang-emergency o pang-krisis at hindi patuloy na binabantayan. Kung maaaring ikaw ay nasa agarang panganib, makipag-ugnayan ngayon sa iyong lokal na serbisyong pang-emergency.",
+    "ariaLabel": "Suporta sa krisis",
+    "chooseCountry": "Piliin ang iyong bansa para makita ang kaugnay na suporta",
+    "searchCountries": "Maghanap ng bansa",
+    "noCountryFound": "Walang nahanap na bansa.",
+    "showingSupportFor": "Ipinapakita ang suporta para sa {{country}}.",
+    "browserSuggests": "Iminumungkahi ng iyong browser ang {{country}}.",
+    "useCountry": "Gamitin ang {{country}}",
+    "immediateDangerTitle": "Kung maaaring ikaw ay nasa agarang panganib",
+    "callNumber": "Tumawag sa {{number}} ({{label}})",
+    "callLine": "Tumawag sa {{number}}",
+    "textLine": "Mag-text sa {{number}}",
+    "chatOnline": "Mag-chat online (bubuksan ang {{hostname}})",
+    "sourceLine": "Pinagmulan: {{source}} · Huling na-verify {{lastVerified}} · Susunod na pagsusuri {{nextReview}}",
+    "verifiedElsewhere": "Nakalista sa aming partner na direktoryo ang mga beripikadong helpline para sa {{country}}.",
+    "contactLocalEmergency": "Makipag-ugnayan sa iyong lokal na emergency number kung maaaring ikaw ay nasa agarang panganib, o buksan ang direktoryo sa ibaba para sa mga helpline sa {{country}}.",
+    "openDirectory": "Buksan ang {{name}} (aalis sa Theralink)",
+    "directoryDescription": "Isang libreng direktoryo ng mga beripikadong helpline sa mahigit 130 bansa.",
+    "emergencyLabel": "Mga serbisyong pang-emergency",
+    "hours24_7": "24 na oras, araw-araw",
+    "lines": {
+      "lifeline988": {
+        "description": "Libre at kumpidensyal na suporta para sa mga taong nasa pagkabagabag."
+      },
+      "samaritans": {
+        "description": "May makakausap, anuman ang pinagdaraanan mo."
+      },
+      "shout": {
+        "description": "Suportang nakabatay sa text kung parang sobra ang magsalita nang malakas."
+      },
+      "nhs111": {
+        "description": "Agarang tulong medikal at sa mental health na hindi nagbabanta sa buhay."
+      }
+    }
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Kailangan ng agarang tulong?",
+    "dialogTitle": "Agarang suporta"
+  },
+  "supportLink": {
+    "defaultLabel": "makipag-ugnayan sa Theralink team"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Napansin kong in-update mo ang dinadala mo. Ikuwento mo pa ang nangyayari.",
+      "chips": [
+        "Saan ako magsisimula?",
+        "May nagbago",
+        "Samahan mo ako"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Binuksan mo ang focus ngayong araw. Ano ang pinakabuhay para sa iyo rito ngayon?",
+      "chips": [
+        "Pag-usapan natin",
+        "Pakiramdam ko ay naiipit ako",
+        "Tulungan akong magsimula"
+      ]
+    },
+    "rightNow": {
+      "content": "Galing ka sa Right Now. Ano ang nangyayari sa iyong katawan o isip sa sandaling ito?",
+      "chips": [
+        "Kailangan kong kumalma",
+        "Nalulula ako",
+        "Dahan-dahan tayo"
+      ]
+    },
+    "laterToday": {
+      "content": "Binuksan mo ang Mamaya Ngayong Araw. Paano mo gustong maramdaman ang natitirang bahagi ng araw?",
+      "chips": [
+        "Kailangan ko ng plano",
+        "Balisa ako tungkol sa mamaya",
+        "Tulungan akong hindi magmadali"
+      ]
+    },
+    "tonight": {
+      "content": "Binuksan mo ang hakbang ngayong gabi. Ano ang pinakamabigat ngayong araw?",
+      "chips": [
+        "Tulungan akong magpahinga",
+        "Hindi ako makatulog",
+        "Magnilay tayo"
+      ]
+    },
+    "reflection": {
+      "content": "Papunta ka na sa pagninilay. Ano ang pinakamakatutulong: suriin ang isang bagay o mapakinggan lang?",
+      "chips": [
+        "Makinig ka lang",
+        "Tulungan akong suriin ito",
+        "Pangalanan ang nararamdaman ko"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Galing ka sa isang journal prompt. Gusto mo bang pag-usapan muna ang lumilitaw bago ka magsulat?",
+      "chips": [
+        "Pag-usapan natin",
+        "Tulungan akong humanap ng salita",
+        "Laktawan at magsulat"
+      ]
+    },
+    "notification": {
+      "content": "Galing ka sa isang notification. Ano ang nagtulak sa iyong pindutin ito?",
+      "chips": [
+        "Isang damdamin",
+        "May nangyari",
+        "Nagche-check in lang"
+      ]
+    },
+    "moodInsight": {
+      "content": "Binuksan mo ito mula sa isang mood insight. May nagbago ba mula noong huli mong check-in?",
+      "chips": [
+        "Oo, marami",
+        "Kaunti",
+        "Hindi masyado"
+      ]
+    },
+    "moment": {
+      "content": "Galing ka sa: “{{label}}”. Gusto mo bang manatili rito, o harapin ang nasa ilalim nito?",
+      "chips": [
+        "Manatili rito",
+        "Ano ang nasa ilalim?",
+        "I-ground ako"
+      ]
+    },
+    "focusComplete": {
+      "content": "Natapos mo ang plano ngayong araw. Ano ba talaga ang nararamdaman mo ngayong tapos na ito?",
+      "chips": [
+        "Mas magaan",
+        "Mabigat pa rin",
+        "Nasa gitna"
+      ]
+    },
+    "pulse": {
+      "content": "Nag-check in ka gamit ang mabilis na pulse. Ano ang nasa ilalim niyan ngayon?",
+      "chips": [
+        "Pag-usapan natin",
+        "Kailangan ko ng tulong",
+        "Nagche-check in lang"
+      ]
+    },
+    "emergencyCalm": {
+      "content": "Galing ka sa isang grounding exercise. Nakatulong man ito o hindi, narito ako, sabihin mo sa akin ang nangyayari.",
+      "chips": [
+        "Nahihirapan pa rin",
+        "Medyo nakatulong",
+        "Kailangan kong makipag-usap"
+      ]
+    },
+    "carryingUpdateWithLabel": "Pinangalanan ko ang \"{{label}}\" bilang pinakamalakas. Gusto ko itong pag-usapan.",
+    "withRef": {
+      "content": "Nakikita ko ang pinagtutuunan mo kanina: \"{{ref}}\". Ituloy natin mula roon.",
+      "chips": [
+        "Ituloy natin",
+        "May nagbago",
+        "Magsimula na lang muli"
+      ]
+    }
+  },
+  "chatContainer": {
+    "brandName": "Thera",
+    "subtitle": "Pribado sa iyo",
+    "newChatLabel": "Bagong chat",
+    "historyLabel": "Kasaysayan",
+    "history": {
+      "subtitle": "Narito para sa iyo, palagi."
+    },
+    "emptyState": {
+      "logoAlt": "Theralink",
+      "title": "Pag-usapan natin. Makikinig ako.",
+      "adjustTone": "Ayusin ang tono at panghalip"
+    },
+    "crisisDialog": {
+      "title": "Pinakamahalaga ang iyong kaligtasan",
+      "description": "Mukhang may pinagdaraanan kang seryoso. Hindi handa si Thera para sa suporta sa krisis. Pakiusap na humingi ng agarang propesyonal na tulong.",
+      "resourcesLabel": "Mga resource para sa krisis:",
+      "samaritans": "🇬🇧 Samaritans: 116 123 (libre, 24/7)",
+      "shout": "📱 Shout: Mag-text ng HELLO sa 85258",
+      "international": "🌍 Pandaigdigan: bisitahin ang /get-help",
+      "viewAllResources": "Tingnan ang Lahat ng Resource para sa Krisis",
+      "continueAnyway": "Ituloy pa rin ang pakikipag-chat kay Thera"
+    },
+    "notCrisisNote": "Hindi serbisyo para sa krisis si Thera.",
+    "getHelpLink": "Humingi ng tulong ngayon"
+  },
+  "checkInPrime": {
+    "withTopic": "Salamat sa pag-check in. Nakikita ko ang iyong check-in, kaya maaari nating ituloy mula roon. Ano ang pinakamahalagang pag-usapan ngayon?",
+    "noTopic": "Salamat sa pag-check in. Nakikita ko ang iyong check-in, kaya maaari nating ituloy mula roon. Ano ang pinakamahalagang pag-usapan ngayon?",
+    "chips": [
+      "May higit pa rito",
+      "Kailangan ko lang maglabas ng saloobin",
+      "Samahan mo muna ako sandali"
+    ]
+  }
+}

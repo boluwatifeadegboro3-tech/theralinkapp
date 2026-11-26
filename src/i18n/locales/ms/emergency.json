@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Saya ada bersama anda.",
+      "Mari kita perlahankan ini bersama-sama.",
+      "Anda selamat di sini."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Fikiran saya tidak mahu berhenti",
+    "emotionally-overwhelmed": "Saya berasa terbeban dari segi emosi",
+    "panicky-body": "Saya berasa panik dalam badan saya",
+    "numb-detached": "Saya berasa kebas atau terasing",
+    "everything-wrong": "Saya tidak pasti. Segala-galanya terasa tidak kena"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Mari kita perlahankan fikiran anda.",
+      "regulation": "Sekarang, perhatikan sahaja di mana anda berada. Rasai tangan anda. Udara di sekeliling anda. Fikiran anda bergerak pantas, tetapi anda tidak perlu mengikutnya."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Tidak mengapa untuk berasa sebanyak ini.",
+      "regulation": "Anda tidak perlu memahami semuanya sekarang. Anda hanya perlu membiarkannya ada di sini. Bernafas. Gelombang ini akan memuncak dan berlalu."
+    },
+    "panicky-body": {
+      "title": "Badan anda sedang bersuara dengan kuat.",
+      "regulation": "Tekan kaki anda ke lantai. Tolak ke bawah. Rasai tekanan itu. Sekarang, satu hembusan nafas yang panjang. Biarkan badan anda tahu bahawa anda selamat.",
+      "cue": "Hembus nafas perlahan-lahan sekarang..."
+    },
+    "numb-detached": {
+      "title": "Anda masih di sini.",
+      "regulation": "Sentuh sesuatu berhampiran anda. Perhatikan teksturnya. Suhunya. Anda sedang kembali. Perlahan-lahan. Tidak perlu tergesa-gesa."
+    },
+    "everything-wrong": {
+      "title": "Itu tidak mengapa.",
+      "regulation": "Apabila segala-galanya terasa tidak kena, mulakan di sini: satu tarikan nafas, satu hembusan nafas. Itu sudah memadai untuk saat ini.",
+      "cue": "Bernafas bersama saya..."
+    }
+  },
+  "orientation": {
+    "title": "Apa yang sedang berlaku sekarang?",
+    "subtitle": "Anda tidak perlu menerangkan semuanya. Pilih sahaja yang terasa paling hampir."
+  },
+  "deceleration": {
+    "breatheIn": "Tarik nafas...",
+    "holdBreath": "Tahan...",
+    "breatheOut": "Lepaskan...",
+    "instruction": "Ikuti nafas. Tiada perkara lain yang penting sekarang."
+  },
+  "stabilization": {
+    "title": "Anda berjaya melaluinya.",
+    "message": "Itu memerlukan keberanian. Apa jua yang anda rasakan adalah nyata, dan anda kekal bersamanya.",
+    "talkToThera": "Bercakap dengan Thera",
+    "returnToDashboard": "Kembali ke Papan Pemuka",
+    "practiceSkill": "Amalkan Satu Kemahiran"
+  },
+  "calmNow.title": "Bagaimana perasaan anda?",
+  "calmNow.personalizedGuide": "Panduan Peribadi Anda",
+  "calmNow.dailyLimit": "Had Harian Dicapai",
+  "calmNow.remainingUses": "{{count}} baki penggunaan hari ini",
+  "calmNow.tapFeeling": "Ketik perasaan anda, atau terangkannya di bawah:",
+  "calmNow.orDescribe": "atau terangkannya",
+  "calmNow.placeholder": "cth., Saya tidak dapat berhenti bimbang tentang esok...",
+  "calmNow.getHelp": "Dapatkan Bantuan Peribadi",
+  "calmNow.findingTechnique": "Mencari teknik yang sesuai untuk anda...",
+  "calmNow.tryDifferent": "Cuba yang Lain",
+  "calmNow.startExercise": "Mulakan Latihan Berpandu",
+  "calmNow.unableToProcess": "Tidak dapat memproses permintaan anda. Sila cuba lagi.",
+  "calmNow.panicking": "Panik",
+  "calmNow.overwhelmed": "Terbeban",
+  "calmNow.anxious": "Cemas",
+  "calmNow.sad": "Sedih",
+  "calmNow.angry": "Marah",
+  "calmNow.cantFocus": "Tidak dapat fokus",
+  "cognitive.stuckOn": "Apakah yang tersekat dalam fikiran anda?",
+  "cognitive.oneSentence": "Satu ayat sahaja. Ini membantu melepaskannya.",
+  "cognitive.placeholder": "Tekanan kerja, satu perbualan, ketidakpastian tentang...",
+  "cognitive.charsLeft": "{{count}} aksara lagi",
+  "cognitive.shareWithAI": "Kongsi dengan AI",
+  "cognitive.skipStep": "Langkau langkah ini",
+  "cognitive.justForYou": "Ini hanya untuk anda. Ia membantu otak anda melepaskannya.",
+  "spiraling.button": "Fikiran Saya Berpusar",
+  "dump.writeDown": "Tuliskan apa yang berlaku.",
+  "dump.getItOut": "Keluarkannya dari kepala anda. Simpan secara peribadi, atau kongsi dengan Thera untuk dibincangkan.",
+  "dump.contained": "Disimpan",
+  "dump.justStartTyping": "Mula menaip sahaja...",
+  "dump.lockAway": "Kuncikannya",
+  "dump.shareWithThera": "Kongsi dengan Thera",
+  "dump.nothingToSay": "Tiada apa untuk dikatakan",
+  "analysis.talkWithThera": "Bercakap dengan Thera",
+  "analysis.connectionIssues": "Masalah sambungan. Respons mungkin terhad",
+  "analysis.feelingBetter": "Saya berasa lebih baik sekarang",
+  "analysis.typePlaceholder": "Taip mesej...",
+  "situational.whatsHappening": "Apa yang sedang berlaku sekarang?",
+  "situational.helpsGuide": "Ini membantu kami membimbing anda melalui langkah-langkah yang betul.",
+  "situational.describePlaceholder": "Terangkan apa yang sedang berlaku...",
+  "situational.back": "Kembali",
+  "situational.continue": "Teruskan",
+  "situational.describeOwn": "Terangkan situasi anda dengan kata-kata anda sendiri",
+  "tagExit.whatTriggered": "Apakah yang mencetuskan ini?",
+  "tagExit.selectAny": "Pilih mana-mana yang berkenaan, atau terangkan dengan kata-kata anda sendiri.",
+  "tagExit.describeTrigger": "Atau terangkan apa yang mencetuskan ini...",
+  "tagExit.continue": "Teruskan",
+  "spiralChat.okayForNow": "Saya okey buat masa ini",
+  "spiralChat.shareMind": "Kongsi apa yang ada dalam fikiran anda...",
+  "crisisEscalation": {
+    "notAlone": "Anda tidak keseorangan",
+    "message": "Apa yang anda rasakan adalah penting. Sila bercakap dengan seseorang yang boleh membantu. Sekarang juga.",
+    "viewAllResources": "Lihat semua sumber krisis",
+    "continueWithTools": "Teruskan dengan alat sokongan",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Percuma, 24/7, sulit",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Talian Teks Krisis",
+        "description": "Sokongan melalui teks, 24/7",
+        "display": "Hantar teks SHOUT ke 85258"
+      },
+      "emergencyServices": {
+        "name": "Perkhidmatan Kecemasan",
+        "description": "Bahaya segera",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Sedang menganalisis situasi anda...",
+    "hereIsWhatISee": "Inilah yang saya lihat",
+    "talkToThera": "Bincangkannya sekarang",
+    "continue": "Teruskan",
+    "fallbackAnalysis": "Saya dapat melihat anda sedang melalui sesuatu yang sukar. Inilah yang mungkin membantu sekarang:\n\n1. **Bumikan diri anda**. Letakkan kedua-dua kaki rata di lantai, tarik tiga nafas perlahan\n2. **Namakan apa yang anda rasa**. Sebutkannya dengan kuat: \"Saya sedang berasa...\"\n3. **Satu tindakan kecil**. Minum air, melangkah keluar, atau hantar teks kepada seseorang yang anda percayai\n\nAnda tidak perlu memikirkan semuanya sekarang."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Buat semakan kemudian?",
+    "description": "Kami boleh menghantar peringatan lembut kepada anda dalam 2 jam untuk melihat bagaimana perasaan anda.",
+    "yesRemindMe": "Ya, ingatkan saya",
+    "scheduling": "Sedang menjadualkan...",
+    "skip": "Langkau",
+    "confirmed": "Kami akan menghubungi anda dalam 2 jam"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Ini ialah fikiran yang berpusar.",
+    "youAreHere": "Anda berada di sini."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Renungan pantas",
+    "whatDidYouLearn": "Apakah yang anda pelajari?",
+    "almostDone": "Hampir selesai",
+    "whatHelpedMost": "Apakah yang paling membantu?",
+    "learningOptions": {
+      "handle": "Saya boleh menghadapinya",
+      "support": "Saya perlukan sokongan",
+      "rest": "Saya perlukan rehat",
+      "pass": "Ia akan berlalu"
+    },
+    "helpfulOptions": {
+      "breathing": "Pernafasan",
+      "naming": "Menamakannya",
+      "reframing": "Membingkai semula",
+      "action": "Langkah tindakan",
+      "thera": "Bercakap dengan Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Tarik nafas",
+    "hold": "Tahan",
+    "breatheOut": "Hembus nafas"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Peringkat {{current}}/{{total}}",
+    "ready": "Sedia",
+    "next": "Seterusnya →",
+    "continue": "Teruskan"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Pemutus Spiral"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Tarik nafas perlahan-lahan...",
+      "hold": "Tahan...",
+      "breatheOut": "Hembus nafas perlahan-lahan...",
+      "safeHere": "Anda selamat. Anda berada di sini."
+    },
+    "grounding": {
+      "see": "Lihat sekeliling. Namakan 5 perkara yang boleh anda lihat.",
+      "touch": "Sentuh sesuatu berhampiran anda. Perhatikan 4 tekstur.",
+      "listen": "Dengar. Perhatikan 3 bunyi di sekeliling anda.",
+      "smell": "Perhatikan 2 perkara yang boleh anda hidu.",
+      "taste": "Perhatikan 1 perkara yang boleh anda kecap.",
+      "groundedPresent": "Anda telah membumikan diri. Anda hadir di sini."
+    },
+    "bodyScan": {
+      "feet": "Rasai kaki anda di atas lantai.",
+      "legs": "Rehatkan kaki anda. Biarkan ia terasa berat.",
+      "belly": "Lembutkan perut anda. Lepaskan ketegangan.",
+      "shoulders": "Turunkan bahu anda.",
+      "jaw": "Longgarkan rahang anda.",
+      "forehead": "Rehatkan dahi anda.",
+      "settling": "Badan anda semakin tenang."
+    },
+    "exitCalmingExercise": "Keluar daripada latihan menenangkan diri",
+    "safeHereTitle": "Anda selamat di sini",
+    "chooseWhatFeelsRight": "Pilih apa yang terasa sesuai untuk anda sekarang.",
+    "startBreathingAria": "Mulakan Set Semula Pernafasan: 60 saat pernafasan berentak",
+    "breathingResetTitle": "Set Semula Pernafasan",
+    "breathingResetDesc": "60 saat pernafasan berentak",
+    "startGroundingAria": "Mulakan Membumikan Diri 5-4-3-2-1: latihan kesedaran deria",
+    "groundingTitle": "Membumikan Diri 5-4-3-2-1",
+    "groundingDesc": "Latihan kesedaran deria",
+    "startBodyScanAria": "Mulakan Imbasan Badan Pantas: lepaskan ketegangan dalam 45 saat",
+    "bodyScanTitle": "Imbasan Badan Pantas",
+    "bodyScanDesc": "Lepaskan ketegangan dalam 45 saat",
+    "breathingHowToSummary": "Corak pernafasan berentak yang memperlahankan kadar denyutan jantung anda: tarik nafas, tahan, hembus nafas, diulang selama tiga pusingan.",
+    "breathingHowToSteps": [
+      "Ikuti bulatan dan arahan di skrin: tarik nafas, tahan, kemudian hembus nafas.",
+      "Ulang selama tiga pusingan. Ia berterusan dengan sendirinya, tidak perlu mengetik apa-apa.",
+      "Latihan tamat dengan sendirinya selepas pusingan terakhir."
+    ],
+    "groundingHowToSummary": "Teknik 5-4-3-2-1: perhatikan sesuatu melalui setiap deria anda secara bergilir untuk membawa perhatian anda kembali ke bilik.",
+    "groundingHowToSteps": [
+      "Ikuti setiap gesaan apabila ia muncul. Lihat, sentuh, dengar, hidu, kemudian kecap.",
+      "Perhatikan sahaja apa yang benar-benar ada; tiada apa yang perlu ditaip atau diketik.",
+      "Ia beralih ke deria seterusnya dengan sendirinya selepas pemasa ringkas setiap gesaan."
+    ],
+    "bodyScanHowToSummary": "Imbasan badan pantas: alihkan perhatian anda melalui setiap bahagian badan secara bergilir, melepaskan ketegangan sambil anda melaluinya.",
+    "bodyScanHowToSteps": [
+      "Ikuti setiap gesaan apabila ia muncul, bergerak dari kaki anda hingga ke dahi.",
+      "Perhatikan dan lepaskan sahaja ketegangan di tempat yang diarahkan. Tiada apa yang perlu ditaip atau diketik.",
+      "Ia beralih dengan sendirinya selepas setiap pemasa ringkas."
+    ],
+    "wantToTalkInstead": "Mahu membincangkannya sebagai gantinya?",
+    "youDidIt": "Anda berjaya",
+    "takeAMoment": "Ambil sedikit masa. Anda berada di sini. Anda okey.",
+    "tryAnotherExercise": "Cuba Latihan Lain",
+    "feelingBetter": "Saya Berasa Lebih Baik",
+    "stillStrugglingTalk": "Masih bergelut? Bincangkannya"
+  },
+  "analysis.fallbackOpening": "Saya mendengar anda. Ia memerlukan keberanian untuk berkongsi apa yang sedang berlaku dalam diri anda. Mari kita hadapinya bersama-sama. Apakah yang paling membebankan sekarang?",
+  "analysis.fallbackReply1": "Itu kedengaran sangat berat. Apabila anda sudah bersedia, saya ingin mendengar lebih lanjut tentangnya.",
+  "analysis.fallbackReply2": "Saya mendengar anda. Bahagian mana yang terasa paling sukar sekarang?",
+  "analysis.fallbackReply3": "Terima kasih kerana berkongsi. Apakah yang paling membantu, sekadar didengari, atau beberapa idea?",
+  "analysis.fallbackReply4": "Ia memerlukan keberanian untuk menyuarakannya. Apakah yang paling membebani anda sekarang?",
+  "situations": {
+    "panic": {
+      "label": "Serangan panik"
+    },
+    "relationship": {
+      "label": "Kebimbangan dalam hubungan"
+    },
+    "work": {
+      "label": "Tekanan kerja"
+    },
+    "overthinking": {
+      "label": "Terlalu berfikir"
+    },
+    "shame": {
+      "label": "Rasa malu"
+    },
+    "anger": {
+      "label": "Kemarahan"
+    },
+    "loneliness": {
+      "label": "Kesunyian / Pengasingan"
+    },
+    "grief": {
+      "label": "Kedukaan / Kehilangan"
+    },
+    "health": {
+      "label": "Kebimbangan kesihatan"
+    },
+    "financial": {
+      "label": "Tekanan kewangan"
+    },
+    "suicidal": {
+      "label": "Fikiran untuk membunuh diri"
+    },
+    "custom": {
+      "label": "Perkara lain..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Kegagalan",
+    "rejection": "Penolakan",
+    "control": "Kawalan",
+    "uncertainty": "Ketidakpastian",
+    "shame": "Rasa malu",
+    "other": "Lain-lain"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Berjalan",
+      "affirmation": "Udara segar ialah cara yang baik untuk menyegarkan diri. Walaupun 2 minit boleh mengubah perspektif anda."
+    },
+    "water": {
+      "label": "Air",
+      "affirmation": "Minum air ialah satu tindakan kecil menjaga diri anda. Anda layak menerimanya."
+    },
+    "pause": {
+      "label": "Berhenti Seketika",
+      "affirmation": "Memberi kebenaran kepada diri sendiri untuk berhenti seketika memerlukan kekuatan sebenar."
+    },
+    "message": {
+      "label": "Hantar Mesej kepada Seseorang",
+      "affirmation": "Menghubungi seseorang ialah salah satu perkara paling berani yang boleh anda lakukan."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "10 minit seterusnya.",
+    "whatCanYouDo": "Apakah satu perkara yang boleh anda lakukan sekarang?",
+    "defaultAffirmation": "Itu pilihan yang bagus. Anda boleh melakukannya."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protokol Membumikan Diri",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Letakkan kedua-dua tangan di bawah air sejuk atau pegang sesuatu yang sejuk. Fokus pada suhu yang terasa pada kulit anda."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Katakan kepada diri sendiri: \"Saya sedang mengalami serangan panik. Ia akan berlalu. Badan saya selamat.\""
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "5-4-3-2-1: Namakan 5 perkara yang anda lihat, 4 yang anda dengar, 3 yang boleh anda sentuh, 2 yang anda hidu, 1 yang anda kecap."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Minum segelas air sejuk perlahan-lahan. Rasai setiap teguk."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda berjaya melaluinya. Badan anda semakin tenang. Jadualkan semakan untuk kemudian."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Semakan Naratif",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Letakkan sebelah tangan di dada anda. Bernafas perlahan-lahan. Rasai degupan jantung anda semakin tenang."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apakah cerita yang sedang diceritakan oleh fikiran anda? Namakannya: \"Cerita yang saya ceritakan kepada diri sendiri ialah...\""
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Apakah yang akan dikatakan oleh seorang kawan tentang situasi ini? Adakah cara lain untuk memahami apa yang berlaku?"
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tulis satu ayat tentang apa yang anda benar-benar tahu berbanding apa yang anda andaikan."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda telah memisahkan fakta daripada ketakutan. Itu memerlukan keberanian. Semak diri anda semula kemudian."
+        }
+      ]
+    },
+    "work": {
+      "name": "Set Semula Batasan",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Turunkan bahu anda menjauhi telinga. Longgarkan rahang anda. Rehatkan tangan anda."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apakah yang secara khusus membebankan anda? Namakan satu perkara sahaja, bukan semuanya."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Apakah yang berada dalam kawalan anda sekarang? Apakah yang tidak? Lepaskan apa yang tidak."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Pilih langkah seterusnya yang paling kecil. Satu sahaja. Tuliskannya atau sebutkannya dengan kuat."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda tidak perlu menyelesaikan semuanya. Satu langkah sudah memadai. Buat semakan kemudian."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Sokongan Krisis",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Anda berada di sini. Anda sedang bernafas. Letakkan kedua-dua kaki rata di lantai dan rasai tanah."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apa yang anda rasakan adalah nyata dan ia penting. Anda tidak perlu menghadapinya sendirian."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Saat kesakitan ini tidak kekal. Anda pernah bertahan melalui saat-saat sukar sebelum ini."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Sila hubungi seseorang sekarang. Hubungi Samaritans (116 123), hantar teks SHOUT ke 85258, atau hubungi 999."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda penting. Menghubungi seseorang ialah kekuatan, bukan kelemahan."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Defusi Fikiran",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Pejamkan mata anda. Tarik tiga nafas perlahan. Rasai berat badan anda di atas kerusi."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Perhatikan kitaran fikiran itu. Labelkannya: \"Saya sedang mempunyai fikiran bahawa...\" Jangan melawannya."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Bayangkan meletakkan setiap fikiran di atas sehelai daun yang terapung di sepanjang anak sungai. Perhatikan ia hanyut pergi."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tetapkan pemasa 10 minit. Beri kebenaran kepada diri sendiri untuk memikirkannya kemudian, bukan sekarang."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda telah memutuskan kitaran itu. Itu sangat bermakna. Semak diri anda semula dalam beberapa jam."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Belas Kasihan Diri",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Peluk diri anda dengan lembut. Ini dipanggil \"pelukan diri.\" Bernafas."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Suara siapakah yang memalukan anda? Suara anda sendiri, atau suara orang lain? Namakannya."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Adakah anda akan berkata begini kepada seseorang yang anda sayangi? Bercakaplah dengan diri sendiri seperti anda bercakap dengan mereka."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tulis satu perkara yang anda lakukan dengan baik hari ini, sekecil mana pun. Akuinya."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Rasa malu hilang kuasanya apabila anda menamakannya. Anda baru sahaja melakukan sesuatu yang berani."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Pelepasan Somatik",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Tegangkan setiap otot dalam badan anda selama 5 saat. Kemudian lepaskan sepenuhnya. Ulang dua kali."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apakah yang ada di sebalik kemarahan itu? Rasa terluka? Ketakutan? Kekecewaan? Namakan apa yang sebenarnya ada."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Kira mundur dari 10. Dengan setiap nombor, bayangkan intensitinya menurun sebanyak 10%."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Gerakkan badan anda. Berjalan, regangkan badan, atau goncangkan tangan anda. Lepaskan tenaga itu secara fizikal."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda memilih untuk berhenti seketika dan bukannya bertindak balas. Itu kekuatan sebenar. Buat semakan kemudian."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protokol Hubungan",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Letakkan tangan di jantung anda. Rasai kehangatannya. Anda berada di sini, dan anda penting."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Katakannya: \"Saya berasa sunyi sekarang.\" Menamakannya mengurangkan sebahagian kuasanya."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Kesunyian ialah perasaan, bukan fakta. Fikirkan seorang yang akan gembira mendengar khabar daripada anda."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Hantar mesej ringkas kepada seseorang. Walaupun hanya \"Hai, saya teringat kepada awak.\" Hubungan bermula dari perkara kecil."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda telah menghubungi seseorang. Itu memerlukan keberanian. Semak diri anda semula kemudian."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Menampung Kedukaan",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Biarkan badan anda diam. Letakkan kedua-dua tangan di atas riba. Tidak perlu tergesa-gesa di sini."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apakah yang anda dukakan sekarang? Namakannya dengan lembut. Seseorang, satu masa, satu versi diri anda."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Kedukaan ialah kasih sayang yang tiada tempat untuk dituju. Ia bermakna sesuatu itu sangat penting bagi anda."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Lakukan satu perkara yang lembut untuk diri anda sekarang. Minuman panas, selimut, seketika ketenangan."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda telah menghormati apa yang anda rasa. Itu sudah memadai buat masa ini. Berlembutlah dengan diri anda hari ini."
+        }
+      ]
+    },
+    "health": {
+      "name": "Kepercayaan pada Badan",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Letakkan kaki anda rata di lantai. Rasai kekukuhan di bawah anda. Badan anda berada di sini, sekarang."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apakah gejala atau ketakutan yang menjadi tumpuan fikiran anda? Namakan kebimbangan itu, bukan diagnosisnya."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Kebimbangan menguatkan sensasi. Tanya: \"Apakah yang saya benar-benar tahu sekarang berbanding apa yang saya bayangkan?\""
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Tuliskan satu fakta tentang kesihatan anda yang benar sekarang. Bumikan diri anda pada apa yang nyata."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda telah memisahkan ketakutan daripada fakta. Kejelasan itu sangat bermakna. Buat semakan kemudian."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Audit Kawalan",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Longgarkan genggaman tangan anda. Turunkan bahu anda. Tarik tiga nafas perlahan. Tekanan kewangan juga tersimpan dalam badan."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apakah sebenarnya ketakutan itu? Namakan kebimbangan yang khusus. Bukan \"segala-galanya\", hanya satu perkara."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Apakah yang berada dalam kawalan anda hari ini? Apakah yang tidak? Fokus hanya pada apa yang boleh anda pengaruhi sekarang."
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Kenal pasti langkah seterusnya yang paling kecil. Semak baki, buat satu panggilan, tuliskan satu nombor."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda menghadapinya dan bukannya mengelak. Itu kemajuan sebenar. Satu langkah pada satu masa."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Sokongan Umum",
+      "stages": [
+        {
+          "title": "Perlahankan Badan",
+          "instruction": "Berhenti seketika. Letakkan kedua-dua kaki di lantai. Tarik tiga nafas dalam. Masuk melalui hidung, keluar melalui mulut."
+        },
+        {
+          "title": "Namakan Emosi",
+          "instruction": "Apakah yang anda rasakan sekarang? Cuba namakannya dalam satu perkataan. Tiada jawapan yang salah."
+        },
+        {
+          "title": "Bingkai Semula Kognitif",
+          "instruction": "Perasaan ini hanya sementara. Apakah yang akan anda katakan kepada kawan rapat yang melalui perkara yang sama?"
+        },
+        {
+          "title": "Tindakan Segera",
+          "instruction": "Pilih satu perkara kecil yang boleh anda lakukan sekarang untuk menjaga diri anda. Bergerak, minum air, melangkah keluar."
+        },
+        {
+          "title": "Susulan",
+          "instruction": "Anda telah berhenti seketika dan memilih diri anda. Itu penting. Semak diri anda semula dalam beberapa jam."
+        }
+      ]
+    }
+  }
+}

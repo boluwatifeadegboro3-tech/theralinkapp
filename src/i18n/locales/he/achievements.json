@@ -1,0 +1,56 @@
+{
+  "title": "הישגים",
+  "subtitle": "עקבו אחר ההתקדמות שלכם וזכו בתגים",
+  "unlocked": "נפתח!",
+  "locked": "נעול",
+  "unlockedAt": "נפתח בתאריך {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "הישג חדש נפתח!",
+    "congratulations": "כל הכבוד!",
+    "youEarned": "זכיתם ב",
+    "badge": "תג",
+    "continue": "המשך",
+    "awesome": "מעולה!"
+  },
+  "categories": {
+    "checkins": "צ'ק-אינים",
+    "tracks": "מסלולים",
+    "circles": "מעגלים",
+    "skills": "מיומנויות",
+    "streaks": "רצפים",
+    "special": "מיוחדים"
+  },
+  "badges": {
+    "first_checkin": "צ'ק-אין ראשון",
+    "checkin_streak_7": "לוחמי השבוע",
+    "checkin_streak_30": "אלופי החודש",
+    "morning_checkin": "ציפור מוקדמת",
+    "evening_checkin": "ינשוף לילה",
+    "first_track": "יוצאים לדרך",
+    "track_complete": "משלימי מסלול",
+    "all_tracks": "אלופי המסלולים",
+    "first_circle": "מצטרפים למעגל",
+    "skill_master": "אמני המיומנויות",
+    "first_skill": "תרגול ראשון"
+  },
+  "descriptions": {
+    "first_checkin": "השלימו את הצ'ק-אין היומי הראשון שלכם",
+    "checkin_streak_7": "בצעו צ'ק-אין 7 ימים ברציפות",
+    "checkin_streak_30": "בצעו צ'ק-אין 30 ימים ברציפות",
+    "morning_checkin": "בצעו צ'ק-אין לפני 9:00 בבוקר",
+    "evening_checkin": "בצעו צ'ק-אין אחרי 20:00 בערב",
+    "first_track": "התחילו את המסלול המודרך הראשון שלכם",
+    "track_complete": "השלימו מסלול מודרך",
+    "all_tracks": "השלימו את כל המסלולים המודרכים",
+    "first_circle": "הצטרפו למעגל העמיתים הראשון שלכם",
+    "skill_master": "תרגלו 10 מיומנויות שונות",
+    "first_skill": "תרגלו את המיומנות הראשונה שלכם"
+  },
+  "list": {
+    "loading": "טוען הישגים...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "עדיין לא נפתחו הישגים.",
+    "keepGoing": "המשיכו כך כדי לזכות בתג הראשון שלכם!"
+  }
+}

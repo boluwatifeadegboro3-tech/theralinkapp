@@ -1,0 +1,178 @@
+{
+  "header": {
+    "title": "מעגלי תמיכת עמיתים",
+    "backToDashboard": "לוח הבקרה"
+  },
+  "list": {
+    "myCircles": "המעגלים שלי",
+    "availableCircles": "מעגלים זמינים",
+    "noCircles": "אין מעגלים זמינים",
+    "joinWaitlist": "הצטרפות לרשימת ההמתנה"
+  },
+  "card": {
+    "members": "{{count}} חברים",
+    "maxSize": "עד {{count}}",
+    "spotsLeft": "נותרו {{count}} מקומות",
+    "full": "מלא",
+    "join": "הצטרפות למעגל",
+    "leave": "עזיבת המעגל",
+    "joined": "הצטרפתם",
+    "waitlisted": "ברשימת ההמתנה",
+    "nextSession": "המפגש הבא",
+    "schedule": "לוח זמנים"
+  },
+  "session": {
+    "notes": "הערות מפגש",
+    "keyTakeaways": "תובנות מרכזיות",
+    "actionItems": "משימות להמשך",
+    "saveNotes": "שמירת ההערות",
+    "noNotes": "עדיין אין הערות"
+  },
+  "agenda": {
+    "title": "סדר היום של המפגש",
+    "objective": "מטרה",
+    "steps": "שלבי הדיון",
+    "exercise": "תרגיל מודרך"
+  },
+  "rules": {
+    "title": "הנחיות הקהילה",
+    "respectful": "היו מכבדים ותומכים",
+    "confidential": "שמרו על סודיות הדיונים",
+    "noAdvice": "שתפו חוויות, לא עצות",
+    "safeSpace": "זהו מרחב בטוח"
+  },
+  "waitlist": {
+    "invited": "הוזמנתם!",
+    "spotAvailable": "התפנה מקום",
+    "acceptInvite": "קבלת ההזמנה",
+    "declineInvite": "דחייה",
+    "expiresIn": "פג תוקף בעוד {{hours}} שעות"
+  },
+  "topics": {
+    "anxiety": "חרדה",
+    "depression": "דיכאון",
+    "burnout": "שחיקה",
+    "relationships": "מערכות יחסים",
+    "self-worth": "ערך עצמי",
+    "overthinking": "חשיבת יתר",
+    "general": "תמיכה כללית"
+  },
+  "circlesPage": {
+    "title": "מעגלי עמיתים",
+    "subtitle": "מפגשי תמיכה קבוצתיים בהנחיה. ללא הודעות פרטיות. גבולות בטוחים.",
+    "pagePurpose": "גלו חוויות דומות לשלכם בקבוצות עמיתים קטנות ומונחות.",
+    "explainer": "מעגלים הם מפגשים קבוצתיים חיים בהובלת מנחה. מנחה מיומן/ת פותח/ת ומנחה כל מפגש. תראו את קישור ההצטרפות ברגע שתהיו חברים.",
+    "riskFlagNotice": "הגישה למעגלים מוגבלת באופן זמני. אנא בקרו ב<link>דף קבלת העזרה</link>.",
+    "couldNotLoadCircles": "לא הצלחנו לטעון את המעגלים כרגע. ייתכן שהייתה תקלה בחיבור שלכם או אצלנו.",
+    "noCirclesAvailable": "אין כרגע מעגלים פתוחים להצטרפות. בדקו שוב בקרוב.",
+    "tryAgain": "נסו שוב",
+    "allSessionsFull": "כל המפגשים מלאים",
+    "allCirclesFullNotice": "כל המעגלים בנושא זה מלאים כרגע. הצטרפו לרשימת ההמתנה כדי לקבל הודעה כשיתפנה מקום או כשייפתח מעגל חדש.",
+    "anotherCircle": "מעגל אחר",
+    "premiumGate": {
+      "title": "מעגלי עמיתים הם תכונת פרימיום",
+      "description": "התחברו לאחרים שעוברים מסעות דומים במפגשים קבוצתיים בטוחים ומונחים.",
+      "features": [
+        "11 קבוצות תמיכה לפי נושא",
+        "מפגשים חיים שבועיים",
+        "הנחיה מקצועית",
+        "סדר יום מובנה"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "לא ניתן היה לטעון את המעגלים",
+      "couldNotLoadDesc": "משכו לרענון או נסו שוב מאוחר יותר.",
+      "errorTitle": "שגיאה",
+      "somethingWentWrong": "משהו השתבש.",
+      "onWaitlistTitle": "אתם ברשימת ההמתנה",
+      "onWaitlistDesc": "נודיע לכם כשיתפנה מקום או כשייקבע מפגש נוסף.",
+      "alreadyInCircleTitle": "אתם כבר במעגל",
+      "alreadyInCircleDesc": "אתם חברים ב{{circle}}. עזבו אותו קודם כדי להצטרף למעגל אחר.",
+      "oneCircleAtATime": "אפשר להיות פעילים רק במעגל אחד בכל פעם. עזבו קודם את המעגל הנוכחי.",
+      "alreadyMemberTitle": "כבר חברים",
+      "alreadyMemberDesc": "אתם כבר חברים פעילים במעגל הזה.",
+      "joinedCircleTitle": "הצטרפתם למעגל",
+      "joinedCircleDesc": "ברוכים הבאים למעגל! בדקו את לוח הזמנים למפגשים הקרובים.",
+      "leftCircleTitle": "עזבתם את המעגל",
+      "leftCircleDesc": "עזבתם את המעגל.",
+      "welcomeToCircleTitle": "ברוכים הבאים למעגל!",
+      "welcomeToCircleDesc": "כעת אתם חברים פעילים. בדקו את לוח הזמנים למפגשים הקרובים.",
+      "inviteDeclinedTitle": "ההזמנה נדחתה",
+      "inviteDeclinedDesc": "הוסרתם מרשימת ההמתנה.",
+      "reportSubmittedTitle": "הדיווח נשלח",
+      "reportSubmittedDesc": "תודה שאתם עוזרים לשמור על בטיחות הקהילה שלנו."
+    }
+  },
+  "days": {
+    "sunday": "יום ראשון",
+    "monday": "יום שני",
+    "tuesday": "יום שלישי",
+    "wednesday": "יום רביעי",
+    "thursday": "יום חמישי",
+    "friday": "יום שישי",
+    "saturday": "שבת"
+  },
+  "communityRulesCard": {
+    "title": "כללי הקהילה",
+    "rules": [
+      "אין להעביר הוראות לפגיעה עצמית או תיאורים גרפיים.",
+      "אין לתת אבחנות או ייעוץ רפואי.",
+      "היו מכבדים: ללא הטרדה, איומים, שנאה או כפייה.",
+      "ללא שידול, ספאם או גיוס מחוץ לפלטפורמה.",
+      "עקבו אחר סדר היום ומגבלות הזמן של המפגש.",
+      "כבדו את הפרטיות. אל תשתפו פרטים אישיים."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "סדר היום של המפגש: {{title}}",
+    "objective": "מטרה",
+    "sessionSteps": "שלבי המפגש",
+    "guidedExercise": "תרגיל מודרך"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "התפנה מקום!",
+    "spotAvailableFor": "ב{{circleTitle}} יש מקום פנוי עבורכם.",
+    "defaultCircleName": "מעגל",
+    "acceptJoin": "קבלה והצטרפות",
+    "decline": "דחייה",
+    "expired": "פג תוקף",
+    "remainingHoursMinutes": "נותרו {{hours}} שע' {{minutes}} דק'",
+    "remainingMinutes": "נותרו {{minutes}} דק'"
+  },
+  "circleCard": {
+    "full": "מלא",
+    "spotsLeft_one": "נותר {{count}} מקום",
+    "spotsLeft_other": "נותרו {{count}} מקומות",
+    "moderatorLed": "בהנחיית מנחה",
+    "member": "חבר/ה",
+    "joinMeeting": "הצטרפות למפגש",
+    "leave": "עזיבה",
+    "reportDialogTitle": "דיווח על בעיה",
+    "reportDialogDescription": "עזרו לנו לשמור על בטיחות הקהילה על ידי דיווח על כל חשש.",
+    "issueTypeLabel": "סוג הבעיה",
+    "selectIssueTypePlaceholder": "בחרו סוג בעיה",
+    "issueHarassment": "הטרדה",
+    "issueInappropriateContent": "תוכן לא הולם",
+    "issueCrisisBehavior": "התנהגות משברית / שפה של פגיעה עצמית",
+    "issueMedicalAdvice": "ייעוץ רפואי לא בטוח או לא מוסמך",
+    "issueRuleViolation": "הפרת כללים או גבולות",
+    "issueSpam": "ספאם",
+    "issueOther": "אחר",
+    "additionalNotesLabel": "הערות נוספות (אופציונלי)",
+    "additionalNotesPlaceholder": "ספקו הקשר נוסף...",
+    "submitReport": "שליחת הדיווח",
+    "onWaitlist": "ברשימת ההמתנה",
+    "fullTryAnother": "מלא. נסו מפגש אחר",
+    "joinWaitlist": "הצטרפות לרשימת ההמתנה",
+    "join": "הצטרפות"
+  },
+  "myCirclesSection": {
+    "heading": "המעגל שלי",
+    "activeMember": "חבר/ה פעיל/ה",
+    "scheduleTBC": "לוח הזמנים ייקבע בהמשך",
+    "dayPlural": "כל {{day}}",
+    "joinSession": "הצטרפות למפגש",
+    "noLinkYet": "עדיין אין קישור",
+    "leave": "עזיבה"
+  }
+}

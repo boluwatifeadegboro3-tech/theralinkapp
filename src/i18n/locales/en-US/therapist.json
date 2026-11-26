@@ -978,7 +978,9 @@
     "riskSignals": "Risk signals",
     "mentions": "{{count}} mentions",
     "protectiveFactors": "Protective factors",
-    "basedOn": "Based on {{count}} shared check-in{{plural}} in the last {{range}} days."
+    "basedOn": "Based on {{count}} shared check-ins in the last {{range}} days.",
+    "basedOn_one": "Based on {{count}} shared check-in in the last {{range}} days.",
+    "basedOn_other": "Based on {{count}} shared check-ins in the last {{range}} days."
   },
   "clientPatternDetection": {
     "title": "Detected Patterns",
@@ -1206,7 +1208,9 @@
     "connectionLabel": "Connection",
     "sessionLabel": "Session",
     "requestSuffix": "request",
-    "timesProposed": "{{count}} time{{plural}} proposed",
+    "timesProposed": "{{count}} times proposed",
+    "timesProposed_one": "{{count}} time proposed",
+    "timesProposed_other": "{{count}} times proposed",
     "viewRequest": "View request",
     "accept": "Accept",
     "decline": "Decline",

@@ -29,7 +29,12 @@
     "reflections": "Reflections",
     "progress": "Progress",
     "history": "History",
-    "getHelpNow": "Get help now"
+    "getHelpNow": "Get help now",
+    "menu": "Menu",
+    "getSupportNow": "Get support now",
+    "getSupportHint": "Helplines and calming tools",
+    "support": "Support",
+    "more": "More"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Toggle therapist details",

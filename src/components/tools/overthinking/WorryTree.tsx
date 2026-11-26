@@ -17,6 +17,7 @@ import { SaveAsMomentButton } from '@/components/tools/SaveAsMomentButton';
 import { ToolkitMomentSuggestionLink } from '@/components/tools/ToolkitMomentSuggestionLink';
 import { worryTreeIdeas, isStuckAnswer } from '@/lib/worryTreeIdeas';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
+import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
 
@@ -280,8 +281,9 @@ export function WorryTree() {
                 </Link>
               </Button>
             )}
-            <div className="flex justify-center mb-3">
+            <div className="flex flex-wrap justify-center gap-2 mb-3">
               <SaveAsMomentButton text={momentText} />
+              <BringToSessionButton text={`Worry: ${momentText}`} source="worry_tree" />
             </div>
             <Button onClick={handleReset} variant="outline">
               <RotateCcw className="w-4 h-4 mr-2" /> {t('worryTree.workThroughAnother')}

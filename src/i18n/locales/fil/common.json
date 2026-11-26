@@ -1,0 +1,851 @@
+{
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "tracks": "Mga Track",
+    "circles": "Mga Circle",
+    "skills": "Mga Kasanayan",
+    "getHelp": "Humingi ng Tulong",
+    "thera": "Thera AI",
+    "profile": "Profile",
+    "logout": "Mag-log out",
+    "login": "Mag-log In",
+    "signup": "Mag-sign Up",
+    "findTherapist": "Maghanap ng Therapist",
+    "therapistPortal": "Therapist Portal",
+    "moderation": "Moderasyon",
+    "admin": "Admin",
+    "enterprise": "Enterprise",
+    "checkIn": "Check-in",
+    "clients": "Mga Client",
+    "org": "Org",
+    "moderate": "Mag-moderate",
+    "back": "Bumalik",
+    "crisis": "Krisis",
+    "resources": "Mga Resource",
+    "console": "Console",
+    "applyTherapist": "Mag-apply bilang Therapist",
+    "growth": "Aking Progreso",
+    "reflections": "Mga Pagninilay",
+    "progress": "Progreso",
+    "history": "Kasaysayan",
+    "getHelpNow": "Humingi ng tulong ngayon",
+    "menu": "Menu",
+    "getSupportNow": "Humingi ng suporta ngayon",
+    "getSupportHint": "Mga helpline at mga tool na pampakalma",
+    "support": "Suporta",
+    "more": "Iba pa"
+  },
+  "myTherapist": {
+    "toggleDetailsAriaLabel": "I-toggle ang mga detalye ng therapist",
+    "title": "Aking Therapist",
+    "connected": "Nakakonekta",
+    "invitePending": "Nakabinbin ang Imbitasyon",
+    "connectionRequest": "Kahilingan ng Koneksyon mula sa Therapist",
+    "wantsToConnect": "Gustong kumonekta sa iyo ni {{name}}",
+    "aTherapist": "Isang therapist",
+    "accept": "Tanggapin",
+    "decline": "Tanggihan",
+    "acceptInvite": "Tanggapin ang Imbitasyon",
+    "connectionAccepted": "Tinanggap ang koneksyon sa therapist!",
+    "inviteDeclined": "Tinanggihan ang imbitasyon",
+    "acceptFailedDescription": "Hindi natanggap ang imbitasyon.",
+    "declineFailedDescription": "Hindi natanggihan ang imbitasyon.",
+    "inviteReceived": "Nakatanggap ng imbitasyon mula sa therapist",
+    "inviteDesc": "Inimbitahan ka ni {{name}} na kumonekta. Tanggapin para simulan ang iyong paglalakbay sa therapy.",
+    "viewDashboard": "Tingnan ang Therapist Dashboard",
+    "messageBtn": "I-message ang Therapist",
+    "exercises": "Aking mga Ehersisyo",
+    "sessions": "Mga Session",
+    "noExercises": "Wala pang itinalagang ehersisyo",
+    "noSessions": "Walang naka-iskedyul na video session",
+    "backToDashboard": "Bumalik sa Dashboard",
+    "noConnection": "Walang Nakakonektang Therapist",
+    "noConnectionDesc": "Wala kang aktibong koneksyon sa therapist. Tanggapin ang isang imbitasyon mula sa iyong dashboard.",
+    "defaultName": "Ang Iyong Therapist",
+    "connectedSince": "Nakakonekta mula noong {{date}}",
+    "dueDate": "Takdang petsa {{date}}",
+    "statusCompleted": "Tapos na",
+    "statusInProgress": "Isinasagawa",
+    "statusPending": "Nakabinbin",
+    "invitationPending": "Nakabinbin ang imbitasyon",
+    "invitationPendingDesc": "Naghihintay pang tanggapin ni {{name}} ang iyong kahilingang kumonekta. Makakapag-message at makakapag-book ka ng mga session dito kapag tinanggap na nila.",
+    "myTherapists": "Aking mga therapist",
+    "disconnect": "Idiskonekta",
+    "disconnecting": "Dinidiskonekta…",
+    "disconnectConfirmTitle": "Idiskonekta kay {{name}}?",
+    "disconnectConfirmDesc": "Hindi mo na ibabahagi ang mga check-in, assignment, o mensahe sa therapist na ito. Maaari kang kumonekta muli sa pamamagitan ng imbitasyon. Hindi nito buburahin ang iyong account o data.",
+    "keepConnection": "Panatilihin ang koneksyon",
+    "couldNotDisconnect": "Hindi madiskonekta",
+    "disconnected": "Nadiskonekta",
+    "disconnectedDesc": "Hindi ka na nakakonekta sa therapist na ito.",
+    "yourPendingRequests": "Ang iyong mga nakabinbing kahilingan",
+    "awaitingTherapist": "Naghihintay sa therapist",
+    "cancelling": "Kinakansela…",
+    "requestCancelled": "Kinansela ang kahilingan",
+    "couldNotCancelRequest": "Hindi makansela ang kahilingan.",
+    "availability": "Availability",
+    "start": "Simulan",
+    "markComplete": "Markahang Tapos",
+    "useAvailabilityTab": "Gamitin ang tab na Availability para humiling ng session.",
+    "selectSlotDesc": "Pumili ng available na slot sa ibaba para humiling ng session kay {{name}}.",
+    "noAvailability": "Wala pang naitakdang availability. Hilingin sa iyong therapist na i-update ang kanilang iskedyul.",
+    "request": "Humiling",
+    "requestSession": "Humiling ng Session",
+    "proposedTime": "Iminumungkahing oras:",
+    "addNotePlaceholder": "Magdagdag ng tala para sa iyong therapist (opsyonal)…",
+    "sendRequest": "Ipadala ang Kahilingan",
+    "completeAssignment": "Kumpletuhin ang Assignment",
+    "completionNotePlaceholder": "Magbahagi ng anumang pagninilay o tala (opsyonal)…",
+    "requestConfirmSoon": "Kukumpirmahin ito ng iyong therapist sa lalong madaling panahon.",
+    "assignmentCompleted": "Natapos ang assignment!",
+    "couldNotCompleteAssignment": "Hindi makumpleto ang assignment.",
+    "couldNotSubmitRequest": "Hindi maisumite ang kahilingan.",
+    "genericError": "Error",
+    "messageTherapist": "I-message ang iyong therapist",
+    "requestReschedule": "Humiling ng muling pag-iskedyul",
+    "reschedulingSession": "Inire-reschedule ang iyong session sa {{date}}. Pumili ng bagong oras sa ibaba.",
+    "cancelReschedule": "Kanselahin",
+    "loadErrorDescription": "May nangyaring mali sa pag-load ng koneksyon mo sa iyong therapist. Pakisubukang muli."
+  },
+  "actions": {
+    "save": "I-save",
+    "cancel": "Kanselahin",
+    "continue": "Magpatuloy",
+    "back": "Bumalik",
+    "next": "Susunod",
+    "submit": "Isumite",
+    "close": "Isara",
+    "edit": "I-edit",
+    "delete": "Burahin",
+    "loading": "Naglo-load...",
+    "tryAgain": "Subukang Muli"
+  },
+  "errors": {
+    "generic": "May nangyaring mali",
+    "networkError": "Error sa network. Pakisuri ang iyong koneksyon.",
+    "unauthorized": "Hindi ka awtorisadong gawin ang aksyong ito.",
+    "completionNotSaved": "Hindi iyon na-save sa iyong kasaysayan ng kagalingan. Nakatala pa rin ang iyong progreso sa aksyong ito.",
+    "feedbackNotSaved": "Hindi na-save ang feedback na iyon. Pakisubukang muli."
+  },
+  "time": {
+    "today": "Ngayong araw",
+    "yesterday": "Kahapon",
+    "daysAgo": "{{count}} araw na ang nakalipas",
+    "weeksAgo": "{{count}} linggo na ang nakalipas",
+    "monthsAgo": "{{count}} buwan na ang nakalipas"
+  },
+  "disclaimer": {
+    "title": "Mahalagang Abiso",
+    "text": "Hindi kapalit ng propesyonal na paggamot sa mental health ang Theralink. Kung ikaw ay nasa krisis, pakiusap na humingi kaagad ng tulong."
+  },
+  "footer": {
+    "brandTagline": "Suporta sa pagitan ng mga session",
+    "colClients": "Para sa mga Client",
+    "colTherapists": "Para sa mga Therapist",
+    "colLegal": "Legal",
+    "linkHowItWorks": "Paano ito gumagana",
+    "linkFaq": "FAQ",
+    "linkGetStarted": "Magsimula",
+    "linkTherapistPage": "Maging therapist",
+    "linkTherapistHowItWorks": "Paano ito gumagana",
+    "linkTherapistPricing": "Presyo",
+    "linkEarlyAccess": "Maagang access",
+    "linkTrustCentre": "Trust Centre",
+    "linkOfficialTheralink": "Opisyal na Theralink",
+    "linkSecurityPrivacy": "Seguridad at Privacy",
+    "linkClinicalEvidence": "Klinikal na Ebidensya",
+    "linkAiTransparency": "Transparency ng AI",
+    "linkPrivacyPolicy": "Patakaran sa Privacy",
+    "linkTerms": "Mga Tuntunin ng Paggamit",
+    "linkGdpr": "Pahayag sa GDPR",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "Pagtugon sa Insidente",
+    "builtFor": "Binuo para sa mga therapist at kanilang mga client · United Kingdom",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK",
+    "linkMentalHealthApp": "Tungkol sa app"
+  },
+  "questionnaire": {
+    "somethingElse": "Iba pa...",
+    "tellUsMore": "Ikuwento pa...",
+    "selectAllThatApply": "Piliin ang lahat ng naaangkop",
+    "continueToSignUp": "Magpatuloy sa Pag-sign Up",
+    "applyAsTherapist": "Mag-apply bilang Therapist",
+    "continue": "Magpatuloy",
+    "skip": "Laktawan",
+    "stepOf": "{{current}} sa {{total}}",
+    "professionalPath": "🌿 Nasa propesyonal na landas ka. Ihahanda ka namin bilang therapist",
+    "alreadyHaveAccount": "May account ka na? Mag-log in",
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Nakaraang hakbang"
+  },
+  "aria": {
+    "sendFeedback": "Magpadala ng feedback",
+    "dismissInstallPrompt": "Isara ang prompt sa pag-install",
+    "mainNavigation": "Pangunahing navigation",
+    "circleActions": "Mga aksyon sa circle",
+    "reportCircle": "Mag-ulat ng isyu sa circle na ito",
+    "theralinkHome": "Home ng Theralink",
+    "userActions": "Mga aksyon ng user",
+    "settings": "Settings",
+    "dashboardInsights": "Mga insight sa dashboard",
+    "dismiss": "Isara",
+    "dismissBanner": "Isara ang banner",
+    "notificationList": "Listahan ng notification",
+    "toggleMenu": "I-toggle ang menu",
+    "featureInfo": "Impormasyon tungkol sa feature",
+    "toggleSidebar": "I-toggle ang Sidebar",
+    "pagination": "pagination",
+    "previousPage": "Pumunta sa nakaraang pahina",
+    "nextPage": "Pumunta sa susunod na pahina",
+    "breadcrumb": "breadcrumb",
+    "closeNotification": "Isara ang notification"
+  },
+  "pagination": {
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "morePages": "Higit pang pahina"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Hindi okay ngayon?",
+    "therapistConsoleAriaLabel": "Therapist console",
+    "adminConsoleAriaLabel": "Admin console",
+    "openMenuAriaLabel": "Buksan ang menu",
+    "settings": "Settings",
+    "signOut": "Mag-sign out"
+  },
+  "installPrompt": {
+    "inlineTitle": "I-install ang app sa iyong telepono",
+    "iosInstructions": "Pindutin ang <1>Share</1> pagkatapos ay <2>\"Add to Home Screen\"</2> para sa mabilis na access, kahit offline.",
+    "androidInstruction": "I-install ang app sa iyong device para sa mabilis na access. Gumagana rin offline.",
+    "floatingTitle": "Idagdag ang Theralink sa iyong telepono",
+    "floatingDescription": "I-install ang app sa iyong home screen para sa mabilis na access. Gumagana rin offline.",
+    "install": "I-install",
+    "notNow": "Hindi ngayon"
+  },
+  "seo": {
+    "landing": {
+      "title": "Ang operating system para sa makabagong pangangalaga sa mental health",
+      "description": "Suporta sa mental na kagalingan para sa lahat. Mga libreng tool para kumalma at guided na programa para sa mga indibidwal, pangangalaga sa pagitan ng mga session para sa mga therapist, at organisadong suporta para sa mga organisasyon."
+    },
+    "auth": {
+      "title": "Mag-sign In o Gumawa ng Account",
+      "description": "Mag-sign in sa iyong Theralink account o gumawa ng bago para simulan ang iyong paglalakbay tungo sa pag-regulate ng emosyon at linaw ng isip."
+    },
+    "dashboard": {
+      "title": "Ang Iyong Dashboard",
+      "description": "Ang iyong tahanan para sa mga therapeutic na tool, guided na programa, propesyonal na suporta at personalized na susunod na hakbang."
+    },
+    "checkIn": {
+      "title": "Pang-araw-araw na Check-in",
+      "description": "Isang maikling paghinto para mapansin kung kumusta ka, para makapagmungkahi ang Theralink ng tamang tool, programa o suporta para sa iyo."
+    },
+    "tracks": {
+      "title": "Mga Guided Track",
+      "description": "Tuklasin ang 12 organisadong track para sa pagtulong sa sarili tungkol sa pagkabalisa, depresyon, burnout, relasyon, at pag-regulate ng emosyon."
+    },
+    "circles": {
+      "title": "Mga Peer Support Circle",
+      "description": "Sumali sa mga peer support group na may moderator para makipag-ugnayan sa iba na may katulad na paglalakbay. Ligtas, organisado, at mapagsuporta."
+    },
+    "skillLibrary": {
+      "title": "Library ng Kasanayan",
+      "description": "Mag-browse at magsanay ng mga kasanayan sa pagharap para sa paghinga, grounding, pag-regulate ng emosyon, at pagbabago ng pananaw."
+    },
+    "getHelp": {
+      "title": "Humingi ng Tulong Ngayon",
+      "description": "I-access ang mga resource para sa krisis, emergency contact, at agarang grounding technique kapag kailangan mo kaagad ng suporta."
+    },
+    "emergencyCalm": {
+      "title": "Emergency na Pagpapakalma",
+      "description": "Mga guided na ehersisyo sa paghinga, grounding, at body scan para tulungan kang mag-regulate sa mga sandali ng pagkabagabag."
+    },
+    "supportChat": {
+      "title": "AI Support Chat",
+      "description": "Pag-usapan ang nasa isip mo kasama ang aming mapagsuportang AI companion. Makakuha ng personalized na gabay at mga estratehiya sa pagharap."
+    },
+    "profile": {
+      "title": "Ang Iyong Profile at Settings",
+      "description": "Pamahalaan ang mga setting ng iyong account, kagustuhan, layunin, at opsyon sa privacy."
+    },
+    "questionnaire": {
+      "title": "Kinikilala Ka",
+      "description": "Sagutin ang ilang tanong para matulungan kaming i-personalize ang iyong karanasan sa Theralink."
+    },
+    "onboarding": {
+      "title": "Maligayang pagdating sa Theralink",
+      "description": "Kumpletuhin ang iyong setup para simulan ang iyong personalized na paglalakbay sa emosyonal na kagalingan."
+    },
+    "journal": {
+      "title": "Ang Iyong Journal",
+      "description": "Isang pribadong espasyo para sa mga personal na tala at pagninilay na sumusuporta sa mas malawak mong gawain para sa kagalingan."
+    },
+    "reflections": {
+      "title": "Aking mga Pagninilay",
+      "description": "Tingnan at isulat ang mga personal na pagninilay mula sa iyong pang-araw-araw na check-in. Isang espasyo para sa kamalayan sa sarili at paglago."
+    },
+    "activity": {
+      "title": "Aktibidad at Streak",
+      "description": "Tingnan ang buong kasaysayan ng iyong aktibidad at subaybayan ang iyong pang-araw-araw na streak sa mga check-in, kasanayan, pagninilay, at iba pa."
+    },
+    "notFound": {
+      "title": "Hindi Nahanap ang Pahina",
+      "description": "Hindi umiiral ang pahinang hinahanap mo. Bumalik sa homepage para magpatuloy."
+    },
+    "dpa": {
+      "title": "Kasunduan sa Pagproseso ng Data",
+      "description": "Kung paano pinoproseso ng Theralink ang personal na data sa ngalan ng mga therapist, alinsunod sa UK GDPR at sa Data Protection Act 2018."
+    },
+    "safeguarding": {
+      "title": "Patakaran sa Safeguarding",
+      "description": "Ang pamamaraan ng Theralink sa pag-iingat sa mga user na nasa panganib na mapinsala, kabilang ang pagtukoy ng krisis, mga pamamaraan ng escalation, at tungkulin sa pangangalaga."
+    },
+    "therapistAgreement": {
+      "title": "Kasunduan ng Therapist",
+      "description": "Mga tuntuning namamahala sa propesyonal na relasyon ng mga therapist at ng Theralink platform."
+    },
+    "acceptableUse": {
+      "title": "Patakaran sa Katanggap-tanggap na Paggamit",
+      "description": "Mga patakaran at inaasahan sa platform para sa lahat ng user ng Theralink, kabilang ang ipinagbabawal na asal at pagpapatupad."
+    },
+    "progress": {
+      "title": "Progreso at mga Insight",
+      "description": "Tingnan ang mga trend ng mood, pagiging tuloy-tuloy ng check-in, at mga personalized na insight mula sa iyong pang-araw-araw na pagninilay. Ang iyong pribadong progreso sa kagalingan sa paglipas ng panahon."
+    }
+  },
+  "contactPage": {
+    "title": "Makipag-ugnayan",
+    "subtitle": "May tanong o gustong matuto pa? Makipag-ugnayan sa aming team.",
+    "sendEmail": "Padalhan kami ng email",
+    "backToHome": "Bumalik sa home",
+    "meta": {
+      "title": "Makipag-ugnayan sa Amin",
+      "description": "May tanong tungkol sa Theralink? Makipag-ugnayan sa aming team. Karaniwan kaming sumasagot sa loob ng isang araw ng trabaho."
+    },
+    "openTicket": "Magbukas ng support ticket"
+  },
+  "unsubscribePage": {
+    "title": "Mag-unsubscribe sa mga email ng Theralink",
+    "subtitle": "Pamahalaan ang iyong mga kagustuhan sa email",
+    "noToken": "Walang ibinigay na unsubscribe token.",
+    "invalidToken": "Hindi wastong token.",
+    "invalidOrExpired": "Hindi wasto o nag-expire na link.",
+    "couldNotValidate": "Hindi ma-validate ang link.",
+    "somethingWentWrong": "May nangyaring mali.",
+    "validatingLink": "Vina-validate ang link…",
+    "confirmPrompt": "I-click sa ibaba para kumpirmahing hindi mo na gustong makatanggap ng mga email na ito.",
+    "confirmButton": "Kumpirmahin ang pag-unsubscribe",
+    "processing": "Pinoproseso…",
+    "successMessage": "Na-unsubscribe ka na. Hindi ka na namin padadalhan ng email.",
+    "alreadyMessage": "Naka-unsubscribe ka na."
+  },
+  "appGuidePage": {
+    "title": "Gabay sa paggamit ng Theralink",
+    "subtitle": "Paano gumagana ang Theralink at saan magsisimula",
+    "everythingAvailable": "Lahat ng Available para sa Iyo",
+    "notSureWhereToStart": "Hindi sigurado kung saan magsisimula?",
+    "goByHowYouFeel": "Batay sa nararamdaman mo ngayon.",
+    "tailoredForGoals": "Iniangkop para sa Iyong mga Layunin",
+    "tipsTitle": "Mga Tip para sa Iyong Paglalakbay",
+    "tips": {
+      "consistency": "<strong>Pagiging tuloy-tuloy higit sa tindi</strong>. Mas mahalaga ang 2-minutong pang-araw-araw na check-in kaysa sa isang oras isang beses sa isang buwan.",
+      "startSmall": "<strong>Magsimula sa maliit</strong>. Pumili ng isang track o isang kasanayan at subukan ito nang maayos bago tuklasin ang iba.",
+      "beHonest": "<strong>Maging tapat</strong>. Pribado ang iyong mga check-in. Habang mas totoo ang iyong data, mas mabubuting insight ang matatanggap mo.",
+      "askForHelp": "<strong>Humingi ng tulong</strong>. Gamitin ang mga tool sa emergency na pagpapakalma kahit kailan mo kailangan. Walang hangganan para sa \"sapat na kalubha.\""
+    },
+    "tags": {
+      "core": "Pangunahin",
+      "ai": "AI",
+      "tools": "Mga Tool",
+      "community": "Komunidad",
+      "crisis": "Krisis",
+      "reflect": "Magnilay",
+      "insights": "Mga Insight",
+      "professional": "Propesyonal",
+      "programme": "Programa"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Pang-araw-araw na Check-in",
+        "description": "I-log ang iyong mood at stress sa loob ng wala pang isang minuto. Subaybayan ang iyong mga emosyonal na pattern sa paglipas ng panahon."
+      },
+      "talkToThera": {
+        "title": "Makipag-usap kay Thera",
+        "description": "Ang iyong AI companion na available 24/7 para sa emosyonal na suporta, pagninilay, at gabay."
+      },
+      "skillLibrary": {
+        "title": "Library ng Kasanayan",
+        "description": "Mga ehersisyo sa grounding, paghinga, at pagbabago ng pananaw na batay sa ebidensya. Anumang oras."
+      },
+      "guidedTracks": {
+        "title": "Mga Guided Track",
+        "description": "Mga therapeutic na module nang hakbang-hakbang tungkol sa pagkabalisa, burnout, katatagan, at iba pa."
+      },
+      "peerCircles": {
+        "title": "Mga Peer Circle",
+        "description": "Sumali sa maliliit na support group na may moderator kasama ang iba na may katulad na paglalakbay."
+      },
+      "emergencyCalm": {
+        "title": "Emergency na Pagpapakalma",
+        "description": "Agarang grounding tool at mga resource para sa krisis para sa mga nakalulang sandali."
+      },
+      "journal": {
+        "title": "Journal",
+        "description": "Magsulat nang malaya at pribado. Mga guided na prompt para tulungan kang iproseso at pagnilayan."
+      },
+      "myProgress": {
+        "title": "Aking Progreso",
+        "description": "Makita ang iyong emosyonal na paglalakbay. Mga streak, trend ng mood, at milestone."
+      },
+      "reflections": {
+        "title": "Mga Pagninilay",
+        "description": "Balikan ang iyong mga nakaraang pagninilay at tukuyin ang mga paulit-ulit na tema sa iyong pag-iisip."
+      },
+      "findTherapist": {
+        "title": "Maghanap ng Therapist",
+        "description": "Kumonekta sa isang beripikadong therapist para sa propesyonal at tuloy-tuloy na suporta."
+      },
+      "stabilitySprint": {
+        "title": "Stability Sprint",
+        "description": "Isang nakatuong 7-araw na programa para muling buuin ang katatagan at malulusog na pang-araw-araw na gawi."
+      },
+      "getHelp": {
+        "title": "Humingi ng Tulong",
+        "description": "Mga resource para sa krisis, helpline, at emergency contact na available sa buong mundo."
+      },
+      "breathingExercises": {
+        "title": "Mga Ehersisyo sa Paghinga",
+        "description": "Mga guided na pattern ng paghinga para bawasan ang pagkabalisa at i-regulate ang iyong nervous system."
+      },
+      "moodInsights": {
+        "title": "Mga Insight sa Mood",
+        "description": "Mga insight na pinapagana ng AI batay sa mga pattern ng iyong check-in at emosyonal na data."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Harapin ang mga trigger ng pagkabalisa, bumuo ng mga kasanayan sa grounding, at unti-unting palawakin ang iyong comfort zone.",
+      "reduceStress": "Matutong tukuyin nang maaga ang mga senyales ng stress at bumuo ng mga napapanatiling gawi sa pagbawi.",
+      "improveMood": "Subaybayan ang mga emosyonal na pattern, bumuo ng mga positibong gawi, at linangin ang pang-araw-araw na sandali ng kagalingan.",
+      "buildResilience": "Palakasin ang iyong kakayahang bumangon mula sa mga kabiguan gamit ang mga technique na batay sa ebidensya.",
+      "betterSleep": "Bumuo ng mga nakapapakalmang routine at harapin ang mga iniisip na nagpupuyat sa iyo sa gabi.",
+      "handleBurnout": "Kilalanin ang mga pattern ng burnout, protektahan ang iyong enerhiya, at muling buuin ang makabuluhang pakikilahok.",
+      "processEmotions": "Matutong manatili sa mahihirap na damdamin, pangalanan ang mga ito, at malampasan ang mga ito nang mas magaan.",
+      "connectWithOthers": "Makahanap ng pakiramdam ng pagkakabilang sa isang ligtas na komunidad kung saan lakas ang pagiging bukas."
+    },
+    "meta": {
+      "title": "Gabay sa paggamit",
+      "description": "Isang kumpletong paglalakad sa lahat ng iniaalok ng Theralink. Mga therapeutic na tool, guided na programa, Thera AI, propesyonal na suporta, progreso at iba pa."
+    },
+    "intro": {
+      "heading": "Para saan ang Theralink",
+      "body": "Ang Theralink ay isang pribadong espasyo para sa iyong mental na kagalingan, at libre ito para sa mga client. Maaari mo itong gamitin nang mag-isa o kasabay ng therapy. Ipinapaliwanag ng gabay na ito kung ano ang ginagawa ng bawat bahagi ng app, para mapili mo ang angkop sa nararamdaman mo ngayong araw.",
+      "point1Title": "Pansinin kung kumusta ka",
+      "point1Body": "Mga isang minuto lang ang pang-araw-araw na check-in. Sa paglipas ng panahon, ipinapakita ng Progreso ang iyong mga na-log para makita mo kung ano ang nakatutulong.",
+      "point2Title": "Malampasan ang mahihirap na sandali",
+      "point2Body": "Ilang minuto lang ang maiikling guided na Moments, mga ehersisyo sa paghinga at mga grounding tool, at gumagana saanman ka naroroon.",
+      "point3Title": "Magpatuloy sa pagitan ng mga session",
+      "point3Body": "Tinutulungan ka ng mga guided na programa, journaling at pagninilay na bumuo ng mga kasanayan. Kung gusto mo, maaari kang kumonekta sa isang therapist at ibahagi ang gusto mong makita nila.",
+      "safety": "Hindi serbisyong pang-emergency ang Theralink. Kung ikaw ay nasa panganib o nag-iisip na saktan ang iyong sarili, buksan ang Humingi ng tulong ngayon.",
+      "safetyLink": "Buksan ang Humingi ng tulong"
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Mag-sign In",
+    "dashboard": "Dashboard",
+    "heroBadge": "Sumali sa Aming Network ng mga Beripikadong Therapist",
+    "heroTitle": "Tulungang maghilom ang mga tao. Ayon sa iyong mga kondisyon.",
+    "heroSubtitle": "Sumali sa propesyonal na network ng Theralink at suportahan ang mga client sa pagitan ng mga session gamit ang mga tool na batay sa ebidensya, paghahanda sa session na pinapagana ng AI, at real-time na emosyonal na insight.",
+    "joinedByTherapists": "Sinalihan ng mga therapist sa mahigit 30 bansa",
+    "applicationUnderReview": "Sinusuri ang Aplikasyon",
+    "reviewingCredentials": "Sinusuri namin ang iyong mga kredensyal. Makatatanggap ka ng balita mula sa amin, kadalasan sa loob ng ilang minuto, hanggang 24 na oras sa pamamagitan ng email.",
+    "keepEyeOnInbox": "Bantayan ang iyong inbox. Aabisuhan ka namin sa sandaling may desisyon na.",
+    "continueAsUser": "Ituloy ang paggamit ng Theralink bilang user",
+    "applicationApproved": "Naaprubahan ang Aplikasyon",
+    "welcomeToNetwork": "Maligayang pagdating sa network! 🎉",
+    "consoleReady": "Handa na ang iyong therapist console. Simulang mag-imbita ng mga client, maghanda ng mga session, at subaybayan ang progreso.",
+    "openConsole": "Buksan ang Therapist Console",
+    "applicationNotApproved": "Hindi naaprubahan ang aplikasyon",
+    "thankYouForApplying": "Salamat sa pag-apply sa Theralink.",
+    "notApprovedExplanation": "Matapos suriin ang iyong aplikasyon, hindi namin ito maaaprubahan sa ngayon. Maaaring dahil ito sa kulang na impormasyon, mga kinakailangan sa verification, o sa aming kasalukuyang pamantayan sa pagiging kwalipikado.",
+    "feedback": "Feedback",
+    "updateAndReapply": "I-update ang aplikasyon at mag-apply muli",
+    "believeErrorContact": "Kung naniniwala kang nagkamali ang desisyong ito, <link>makipag-ugnayan sa Theralink team</link>.",
+    "contactTheralinkTeam": "makipag-ugnayan sa Theralink team",
+    "applicationRevoked": "Inalis ang access bilang therapist",
+    "accessRemovedTitle": "Inalis ang iyong access bilang therapist",
+    "accessRemovedExplanation": "Inalis na ang iyong access sa therapist console. Magagamit mo pa rin ang Theralink bilang client, o makipag-ugnayan kung may mga tanong ka.",
+    "statusCheckFailed": "May nangyaring mali sa pagsuri sa iyong aplikasyon. Maaaring nagkaproblema ang iyong koneksyon o ang sa amin.",
+    "tryAgain": "Subukang muli",
+    "startApplication": "Simulan ang Iyong Aplikasyon",
+    "freeToApply": "Libreng mag-apply · Walang obligasyon",
+    "whyJoinTitle": "Bakit sumali sa Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "Abutin ang Mas Maraming Client",
+        "description": "Kumonekta sa mga taong aktibong naghahanap ng suporta sa mental health."
+      },
+      "flexiblePractice": {
+        "title": "Flexible na Practice",
+        "description": "Magtrabaho ayon sa sarili mong iskedyul na may opsyon para sa remote na session."
+      },
+      "competitiveRates": {
+        "title": "Mapagkumpitensyang Singil",
+        "description": "Itakda ang sarili mong singil at panatilihin ang lahat ng iyong kita."
+      },
+      "verifiedPlatform": {
+        "title": "Beripikadong Platform",
+        "description": "Sumali sa isang pinagkakatiwalaang komunidad na may buong verification ng kredensyal."
+      }
+    },
+    "howItWorksTitle": "Paano ito gumagana",
+    "howItWorksSubtitle": "Apat na hakbang mula sa aplikasyon hanggang sa iyong unang client.",
+    "steps": {
+      "apply": {
+        "title": "Mag-apply",
+        "description": "Isumite ang iyong mga kredensyal at propesyonal na background"
+      },
+      "review": {
+        "title": "Pagsusuri",
+        "description": "Sinusuri ng aming team ang iyong aplikasyon (kadalasan sa loob ng ilang minuto, hanggang 24 na oras)"
+      },
+      "verify": {
+        "title": "I-verify",
+        "description": "Kumpletuhin ang maikling tawag para sa verification ng kredensyal"
+      },
+      "start": {
+        "title": "Magsimula",
+        "description": "I-access ang iyong console at simulang kumonekta sa mga client"
+      }
+    },
+    "requirementsTitle": "Mga Kinakailangan",
+    "requirements": [
+      "Lisensiyadong propesyonal sa mental health (Therapist, Counselor, Psychologist)",
+      "Wastong kredensyal mula sa isang kinikilalang institusyon",
+      "Hindi bababa sa 2 taon ng klinikal na karanasan",
+      "Pangako sa etikal na practice at kaligtasan ng client",
+      "Kakayahang magbigay ng remote na session"
+    ],
+    "readyToMakeDifference": "Handa ka na bang gumawa ng pagbabago?",
+    "joinNetworkDesc": "Sumali sa aming network ng mga beripikadong therapist at tulungan ang mga tao sa kanilang paglalakbay tungo sa emosyonal na kagalingan.",
+    "applyNow": "Mag-apply Ngayon",
+    "pricingTitle": "Simple at malinaw na presyo",
+    "pricingSubtitle": "Magsimula nang libre. Mag-upgrade lamang kapag lumampas ka na sa iyong limitasyon ng client.",
+    "billedAnnually": "sinisingil taon-taon",
+    "pricingFootnote": "Mga presyo sa GBP. Laging libre ang paggamit ng mga client sa Theralink. Hindi ka kailanman sisingilin para sa kanila. Magkansela anumang oras.",
+    "meta": {
+      "title": "Para sa mga Therapist",
+      "description": "Sumali sa therapist network ng Theralink. Suportahan ang mga client sa pagitan ng mga session gamit ang paghahanda sa session na pinapagana ng AI, mga tool na maitatalaga, at real-time na insight. Libreng mag-apply."
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "Ano ang pinakamahusay na naglalarawan sa iyo?",
+      "therapist": "Isa akong therapist o clinician",
+      "counsellor": "Isa akong counsellor o psychologist",
+      "coach": "Isa akong coach o propesyonal sa wellness",
+      "client": "Isa akong client na naghahanap ng suporta",
+      "organisation": "Kinakatawan ko ang isang klinika o organisasyon",
+      "exploring": "Nagtitingin-tingin lang sa Theralink"
+    },
+    "clientGoals": {
+      "question": "Ano ang nagdala sa iyo sa Theralink?",
+      "anxiety": "Pagkabalisa at pag-aalala",
+      "stress": "Stress at burnout",
+      "depression": "Malungkot na mood o depresyon",
+      "relationships": "Mga hamon sa relasyon",
+      "self_worth": "Pagpapahalaga sa sarili at kumpiyansa",
+      "trauma": "Trauma at mga nakaraang pangyayari",
+      "life_change": "Mga pagbabago sa buhay",
+      "general": "Pangkalahatang mental wellness"
+    },
+    "clientPreference": {
+      "question": "Anong uri ng suporta ang hinahanap mo?",
+      "therapist": "Pakikipagtulungan sa isang therapist o counsellor",
+      "self_guided": "Mga tool at ehersisyo na sariling gabay",
+      "peer_support": "Suporta ng kapwa at mga group circle",
+      "ai_companion": "Mga check-in at chat support na pinapagana ng AI",
+      "not_sure": "Hindi pa sigurado. Nagtitingin-tingin ako"
+    },
+    "therapistGoals": {
+      "question": "Saan mo inaasahang makatutulong ang Theralink?",
+      "client_engagement": "Pagpapabuti ng pakikilahok at resulta ng client",
+      "session_prep": "Mas mabilis na paghahanda sa session at mga tala",
+      "emotional_support": "Pagbibigay sa mga client ng mga tool sa pag-regulate ng emosyon",
+      "between_sessions": "Pagsuporta sa mga client sa pagitan ng mga session",
+      "group_work": "Pagpapatakbo ng group therapy o mga circle",
+      "marketplace": "Pag-abot sa mga bagong client sa pamamagitan ng marketplace"
+    },
+    "therapistPreference": {
+      "question": "Paano ka pangunahing nagtatrabaho?",
+      "solo": "Solo na pribadong practice",
+      "clinic": "Klinika o group practice",
+      "organisation": "Organisasyon o wellness ng empleyado",
+      "remote": "Ganap na remote / telehealth"
+    },
+    "context": {
+      "question": "May gusto ka bang ipaalam sa amin bago ka magsimula?",
+      "placeholder": "Opsyonal. Ibahagi ang anumang makatutulong sa amin na i-personalize ang iyong karanasan.",
+      "therapistPlaceholder": "Opsyonal. Sabihin sa amin ang tungkol sa iyong practice, mga client, o layunin."
+    }
+  },
+  "lensToggle": {
+    "ariaLabel": "I-filter ayon sa pinagtutuunan mo",
+    "focused": "Nakatuon",
+    "all": "Lahat"
+  },
+  "privacyNote": {
+    "short": "Pribado sa iyo.",
+    "full": "Pribado sa iyo ang Theralink."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Ano ang",
+      "headingEmphasis": "nasa isip mo?",
+      "subtitle": "Pumili ng hindi bababa sa isang bagay na totoo para sa iyo ngayon. Hinuhubog nito ang iyong pang-araw-araw na focus, at maaari mo itong palitan anumang oras.",
+      "customPlaceholder": "Magdagdag ng sarili mo…",
+      "addButton": "Idagdag"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Naku! Hindi nahanap ang pahina",
+    "returnHome": "Bumalik sa Home"
+  },
+  "notificationsPage": {
+    "pageTitle": "Mga Notification · Theralink",
+    "pageDescription": "Lahat ng nangangailangan ng iyong pansin, sa iisang lugar.",
+    "back": "Bumalik",
+    "markAllRead": "Markahang nabasa lahat",
+    "heading": "Mga Notification",
+    "subheading": "Mga totoong pangyayari lamang. Hindi ka namin kailanman mime-message tungkol sa pagliban.",
+    "catchingUp": "Ina-update ka…",
+    "allCaughtUp": "Updated ka na sa lahat.",
+    "willLetYouKnow": "Ipapaalam namin sa iyo sa sandaling may nangangailangan sa iyo.",
+    "today": "Ngayong araw",
+    "thisWeek": "Ngayong linggo",
+    "earlier": "Mas maaga",
+    "dismiss": "Isara",
+    "notificationSettings": "Mga setting ng notification"
+  },
+  "oauthCallback": {
+    "completing": "Kinukumpleto ang koneksyon…",
+    "unknownProvider": "Hindi kilalang provider ng integration.",
+    "providerError": "Error ng provider: {{error}}",
+    "missingCode": "Kulang ang authorization code o state. Pakisubukang muli.",
+    "connectFailed": "Hindi maikonekta ang integration. Pakisubukang muli o mag-email sa info@theralinkapp.me.",
+    "connected": "Nakakonekta",
+    "connectedDescription": "Matagumpay na nakakonekta.",
+    "connecting": "Kumokonekta…",
+    "connectionFailed": "Nabigo ang koneksyon"
+  },
+  "unsubscribe": {
+    "processingTitle": "Pinoproseso...",
+    "processingBody": "Sandali lang.",
+    "successTitle": "Naka-unsubscribe ka na",
+    "successBody": "Hindi ka na makatatanggap ng mga email na paalala mula sa Theralink. Maaari kang bumalik kahit kailan ka handa.",
+    "goToTheralink": "Pumunta sa Theralink",
+    "errorTitle": "Hindi wastong link",
+    "errorBody": "Hindi wasto o nag-expire na ang link na ito para mag-unsubscribe. Makipag-ugnayan sa amin sa info@theralinkapp.me kung kailangan mo ng tulong."
+  },
+  "feelingPathways": {
+    "heading": "Ang Nararamdaman Ko ay...",
+    "subheading": "Hindi sigurado kung saan magsisimula? Piliin ang tugma sa nararamdaman mo ngayon.",
+    "thenExplore": "Pagkatapos ay tuklasin: {{action}}",
+    "anxious": {
+      "feeling": "Balisa o nag-aalala",
+      "primaryAction": "5-4-3-2-1 Grounding",
+      "secondaryAction": "Track na Anxiety Reset"
+    },
+    "overwhelmed": {
+      "feeling": "Nalulula o stressed",
+      "primaryAction": "Ehersisyo sa paghinga",
+      "secondaryAction": "Track na Burnout Recovery"
+    },
+    "sad": {
+      "feeling": "Malungkot o mahina ang loob",
+      "primaryAction": "Makipag-chat kay Thera",
+      "secondaryAction": "Track na Mood at Depresyon"
+    },
+    "lonely": {
+      "feeling": "Nag-iisa o hiwalay",
+      "primaryAction": "Sumali sa isang Peer Circle",
+      "secondaryAction": "Track na Koneksyon"
+    },
+    "stuck": {
+      "feeling": "Naiipit o labis na nag-iisip",
+      "primaryAction": "Thought Reset",
+      "secondaryAction": "Mga kognitibong kasanayan"
+    },
+    "crisis": {
+      "feeling": "Nasa krisis",
+      "primaryAction": "Mga tool sa Emergency na Pagpapakalma",
+      "secondaryAction": "Mga resource sa Humingi ng Tulong"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Invite link o code",
+    "helper": "Maaaring magbahagi ang iyong therapist ng invite link o maikling code mula sa kanilang Theralink account.",
+    "skipForNow": "Laktawan muna",
+    "placeholder": "I-paste ang link o ang 8-character na code",
+    "connect": "Kumonekta",
+    "connected": "Nakakonekta",
+    "connectedTo": "Nakakonekta ka na ngayon kay {{name}}.",
+    "defaultTherapistName": "ang iyong therapist",
+    "tryAgain": "Subukang muli",
+    "reasons": {
+      "expired": "Nag-expire na ang imbitasyong iyon. Hilingin sa iyong therapist na magpadala ng bago.",
+      "email_mismatch": "Ipinadala ang imbitasyong iyon sa ibang email address. Hilingin sa iyong therapist na ipadala ito muli sa email na ito.",
+      "accepted": "Nagamit na ang imbitasyong iyon. Kung hindi ka pa nakakonekta, humingi ng bago.",
+      "declined": "Tinanggihan ang imbitasyong iyon. Hilingin sa iyong therapist na magpadala ng bago.",
+      "cancelled": "Binawi ang imbitasyong iyon. Hilingin sa iyong therapist na magpadala ng bago.",
+      "revoked": "Binawi ang imbitasyong iyon. Hilingin sa iyong therapist na magpadala ng bago.",
+      "inviter_not_verified_therapist": "Sinusuri pa ang therapist na iyon. Makakakonekta ka kapag naaprubahan na ang kanilang account.",
+      "unauthenticated": "Pakimag-sign in muli, pagkatapos ay idagdag ang code.",
+      "empty": "Idagdag muna ang code o link.",
+      "already_used": "Nagamit na ng ibang tao ang code na iyon. Hilingin sa iyong therapist na magbahagi ng bago."
+    },
+    "fallbackError": "Hindi tumugma ang code na iyon. Suriin ito, o hilingin sa iyong therapist na ipadala ito muli. Maaari mo rin itong idagdag mamaya sa Settings."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Ang dinadala mo",
+    "pickAnything": "Pumili ng anumang totoo para sa iyo. Maaari mo itong palitan anumang oras.",
+    "selectedCount": "{{count}} ang napili",
+    "clearAll": "I-clear lahat",
+    "cancel": "Kanselahin",
+    "saving": "Sine-save…",
+    "save": "I-save",
+    "saveErrorTitle": "Hindi ma-save",
+    "savedTitle": "Na-save",
+    "savedDescription": "Nire-refresh ang focus ngayong araw para tumugma sa dinadala mo."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Idagdag ang Theralink sa iyong home screen",
+    "title": "Idagdag ang Theralink sa iyong home screen",
+    "iosHintBefore": "Pindutin ang",
+    "iosHintAfter": "pagkatapos ay ang “Add to Home Screen” para sa buong karanasan.",
+    "tagline": "Mas mabilis na access. Parang tunay na app.",
+    "addToHomeScreen": "Idagdag sa Home Screen",
+    "dismiss": "Isara",
+    "tapToAdd": "Pindutin dito para idagdag ang Theralink sa iyong Home Screen para sa pinakamahusay na karanasan.",
+    "iosSteps": "Pindutin ang Share, pagkatapos ay ang Add to Home Screen."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Pumunta sa Dashboard",
+      "goToHome": "Pumunta sa Home",
+      "title": "May nangyaring mali",
+      "body": "Paumanhin, pero may nangyaring hindi inaasahan. Subukang muli ang pahinang ito o bumalik sa home.",
+      "tryAgain": "Subukang Muli"
+    },
+    "pageBoundary": {
+      "body": "Hindi ma-load ang seksyong ito.",
+      "retry": "Subukang muli"
+    },
+    "offlineIndicator": {
+      "offline": "Offline ka. Maaaring limitado ang ilang feature.",
+      "pendingSync_one": "{{count}} check-in ang naghihintay na ma-sync",
+      "pendingSync_other": "{{count}} check-in ang naghihintay na ma-sync",
+      "syncNow": "I-sync ngayon"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Pagbawas ng mga pisikal na sintomas ng stress",
+      "calm_body": "Pagpapakalma sa aking katawan",
+      "make_sense": "Pag-unawa sa aking mga iniisip",
+      "be_heard": "Gustong mapakinggan",
+      "overwhelmed": "Nalulula",
+      "relationships": "Stress sa relasyon",
+      "self_worth": "Pagpapahalaga sa sarili",
+      "work": "Stress sa trabaho",
+      "sleep": "Hirap sa pagtulog",
+      "anxious": "Pagkabalisa",
+      "anger": "Galit",
+      "grief": "Pagdadalamhati at pagkawala",
+      "hopeful": "May pag-asa",
+      "grateful": "Nagpapasalamat",
+      "lonely": "Nag-iisa",
+      "numb": "Manhid / hiwalay",
+      "evening_ritual": "Ritwal sa gabi",
+      "head": "Ulo",
+      "throat_chest": "Lalamunan / dibdib",
+      "stomach": "Tiyan",
+      "shoulders": "Mga balikat / itaas na likod",
+      "hands": "Mga kamay",
+      "legs": "Mga binti / paa"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "Handa na ang bagong bersyon ng Theralink.",
+    "refresh": "I-refresh",
+    "offlineReady": "Handa nang gumana offline ang Theralink."
+  },
+  "idleLogout": {
+    "warningTitle": "Nariyan ka pa ba?",
+    "warningBody": "Matagal ka nang hindi aktibo. Para sa iyong privacy, isa-sign out ka namin sa loob ng {{count}} segundo.",
+    "stayButton": "Manatiling naka-sign in",
+    "signOutButton": "Mag-sign out ngayon",
+    "signedOutToast": "Na-sign out ka matapos ang ilang panahon ng hindi pagiging aktibo."
+  },
+  "supportTickets": {
+    "title": "Mga support ticket",
+    "description": "Magbukas ng ticket tungkol sa bug, billing, o isyu sa account at subaybayan ang mga sagot dito.",
+    "newTicket": "Bagong ticket",
+    "subjectLabel": "Paksa",
+    "categoryLabel": "Kategorya",
+    "messageLabel": "Ilarawan ang isyu",
+    "creating": "Ginagawa…",
+    "create": "Gumawa ng ticket",
+    "createdTitle": "Nagawa ang ticket",
+    "createError": "Hindi magawa ang ticket. Pakisubukang muli.",
+    "empty": "Wala ka pang binuksang support ticket.",
+    "backToList": "Bumalik sa mga ticket",
+    "supportTeam": "Support",
+    "you": "Ikaw",
+    "replyPlaceholder": "Sumulat ng sagot…",
+    "send": "Ipadala",
+    "sending": "Ipinapadala…",
+    "sendError": "Hindi maipadala ang iyong sagot. Pakisubukang muli.",
+    "category": {
+      "bug": "Ulat ng bug",
+      "billing": "Billing",
+      "account": "Account",
+      "therapist": "Koneksyon sa therapist",
+      "other": "Iba pa"
+    },
+    "status": {
+      "open": "Bukas",
+      "in_progress": "Isinasagawa",
+      "resolved": "Naresolba"
+    }
+  },
+  "reset": {
+    "urgentHelp": "Nasa panganib? Humingi ng agarang tulong",
+    "introTitle": "Bagalan natin ang mga bagay",
+    "introBody": "Isang minuto. Tatlong mabagal na paghinga para pakalmahin ang iyong katawan, pagkatapos ay isang maikling hakbang sa grounding. Libre, walang pag-sign up.",
+    "start": "Simulan ang reset",
+    "breathCount": "Paghinga {{current}} sa {{total}}",
+    "breatheIn": "Lumanghap sa iyong ilong",
+    "secondSip": "Isa pang mas maikling paglanghap",
+    "breatheOut": "Mahaba at mabagal na pagbuga sa iyong bibig",
+    "skip": "Lumaktaw sa grounding",
+    "stepCount": "Hakbang {{current}} sa {{total}}",
+    "groundSteps": [
+      "Pangalanan ang 5 bagay na nakikita mo",
+      "Pansinin ang 4 na bagay na nararamdaman mo, gaya ng iyong mga paa sa sahig",
+      "Pakinggan ang 3 bagay na naririnig mo",
+      "Humanap ng 2 bagay na naaamoy mo",
+      "Pansinin ang 1 bagay na nalalasahan mo"
+    ],
+    "takeTime": "Huwag magmadali. Pindutin kapag handa ka na.",
+    "next": "Susunod",
+    "done": "Tapos na",
+    "afterTitle": "Magaling sa paghinto",
+    "afterBody": "Libre ang Theralink para sa mga indibidwal. I-save kung ano ang naramdaman mo, panatilihing malapit ang mga tool na tulad nito, at tingnan kung ano ang nakatutulong sa iyo sa paglipas ng panahon.",
+    "createAccount": "Gumawa ng iyong libreng account",
+    "again": "Gawin itong muli",
+    "disclaimer": "Hindi serbisyong pang-emergency ang Theralink. Kung maaari mong saktan ang iyong sarili o ibang tao,",
+    "disclaimerLink": "humanap ng agarang tulong ngayon"
+  }
+}

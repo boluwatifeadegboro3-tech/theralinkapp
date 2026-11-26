@@ -1,0 +1,585 @@
+{
+  "editorialHero": {
+    "sectionHeading": "Sistem pengendalian untuk penjagaan kesihatan mental moden",
+    "audienceAriaLabel": "Pilih khalayak. Ketik tab untuk bertukar",
+    "audienceTherapist": "Saya seorang ahli terapi",
+    "audienceClient": "Saya mahu meningkatkan kesejahteraan saya",
+    "headlineClient": "Sokongan kesejahteraan mental, <1>sentiasa dalam jangkauan</1>.",
+    "headlineTherapist": "<1>Sokong</1> klien anda. <2>Permudahkan</2> amalan anda. <3>Luaskan</3> jangkauan anda.",
+    "sublineClient": "Alat terapeutik yang praktikal, program berpandu, sumber bantu diri dan akses kepada sokongan profesional, dihubungkan di satu tempat yang peribadi.",
+    "sublineTherapist": "Kekal berhubung dengan klien anda antara sesi, kurangkan kerja pentadbiran, dan permudahkan klien baharu untuk menemui anda.",
+    "ctaTherapist": "Cipta akaun ahli terapi anda →",
+    "ctaClient": "Mulakan perjalanan kesejahteraan saya →",
+    "findProfessionalSupport": "Cari sokongan profesional",
+    "signInToAccount": "Log masuk ke akaun anda",
+    "trustPrivate": "Peribadi dan selamat",
+    "trustFree": "Percuma, tiada kad kredit",
+    "trustAvailable": "Tersedia di seluruh dunia"
+  },
+  "nav": {
+    "howItWorks": "Cara ia berfungsi",
+    "features": "Ciri-ciri",
+    "faq": "Soalan Lazim",
+    "signIn": "Log masuk",
+    "signUp": "Daftar"
+  },
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "OS untuk penjagaan kesihatan mental moden",
+    "toggleTherapist": "Saya seorang ahli terapi",
+    "toggleClient": "Saya seorang klien",
+    "headline": "Sistem pengendalian untuk penjagaan kesihatan mental moden",
+    "subheadline": "Kurangkan kerja pentadbiran, urus beban kes anda, sokong klien antara sesi, dan kembangkan amalan anda. Semuanya dalam satu platform.",
+    "cta": "Mula menggunakan Theralink",
+    "loginCta": "Log masuk",
+    "trustLine": "Dibina berdasarkan maklum balas ahli terapi."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Hari ini · 4 sesi",
+      "row1Name": "Amara O.",
+      "row1Time": "2:00ptg",
+      "row2Name": "James K.",
+      "row2Time": "3:30ptg",
+      "row3Name": "Priya S.",
+      "row3Time": "5:00ptg",
+      "prepEyebrow": "Persediaan sesi · Amara O.",
+      "checkinsLabel": "semakan sejak sesi terakhir",
+      "reflectionsLine": "Renungan direkodkan · 3 entri mood",
+      "flag": "Tekanan tinggi dibenderakan pada hari Selasa"
+    },
+    "client": {
+      "heading": "Bagaimana perasaan anda sekarang?",
+      "tag1": "cemas",
+      "tag2": "letih",
+      "tag3": "penuh harapan",
+      "note": "Disimpan secara peribadi. Ahli terapi anda melihat ini sebelum sesi anda yang seterusnya."
+    }
+  },
+  "problem": {
+    "title": "Terapi tidak berhenti apabila sesi tamat.",
+    "subtitle": "Kebanyakan cabaran terapeutik berlaku antara sesi:",
+    "painPoints": {
+      "regulation": "Klien bergelut dengan pengawalan emosi",
+      "insights": "Cerapan penting dilupakan antara sesi",
+      "homework": "Kerja rumah tidak selalu dilaksanakan",
+      "context": "Sesi bermula tanpa konteks",
+      "visibility": "Ahli terapi kurang keterlihatan antara janji temu"
+    },
+    "closing": "Theralink membantu merapatkan jurang ini."
+  },
+  "solution": {
+    "title": "Direka untuk menyokong kerja terapeutik yang sebenar",
+    "blocks": {
+      "emotional": {
+        "title": "Sokongan pengawalan emosi",
+        "description": "Klien mengakses alat berstruktur untuk membantu mereka mengurus detik-detik sukar antara sesi."
+      },
+      "insights": {
+        "title": "Alat cerapan ahli terapi",
+        "description": "Ahli terapi boleh melihat corak penglibatan dan renungan untuk memahami kemajuan dengan lebih baik."
+      },
+      "sessions": {
+        "title": "Sesi yang lebih bersedia",
+        "description": "Klien tiba dengan lebih sedar dan terlibat, membolehkan kerja terapeutik yang lebih mendalam."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Cara ahli terapi menggunakan Theralink",
+    "steps": {
+      "invite": {
+        "title": "Jemput klien",
+        "description": "Ahli terapi memilih klien yang sesuai yang mungkin mendapat manfaat daripada sokongan antara sesi."
+      },
+      "engage": {
+        "title": "Klien terlibat antara sesi",
+        "description": "Klien menggunakan alat pengawalan emosi dan renungan berpandu."
+      },
+      "prepare": {
+        "title": "Bersedia dengan lebih berkesan",
+        "description": "Ahli terapi menyemak cerapan ringkas sebelum sesi."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Dibina untuk menyokong kerja klinikal anda",
+    "subtitle": "Theralink membantu ahli terapi:",
+    "items": [
+      "Meningkatkan penglibatan klien antara sesi",
+      "Menyokong pengawalan emosi antara sesi",
+      "Mengurangkan masa untuk mengejar perkembangan dalam sesi",
+      "Mengukuhkan kesinambungan terapi",
+      "Menyokong kemajuan terapeutik di luar sesi"
+    ]
+  },
+  "trust": {
+    "title": "Direka dengan tanggungjawab klinikal dalam fikiran",
+    "items": [
+      "Klien mengawal apa yang mereka kongsi",
+      "Tiada rakaman sesi terapi",
+      "Bukan pengganti terapi",
+      "Reka bentuk yang mengutamakan privasi",
+      "Pembangunan yang peka GDPR"
+    ]
+  },
+  "socialProof": {
+    "counter": "Sertai {{count}}+ ahli terapi yang sedang meneroka Theralink",
+    "quotesHeading": "Apa kata penguji awal"
+  },
+  "finalCta": {
+    "title": "Jadikan terapi lebih berkesan antara sesi.",
+    "subtitle": "Theralink dibina untuk membantu ahli terapi meluaskan impak mereka melangkaui bilik terapi.",
+    "button": "Mulakan dengan Theralink",
+    "secondary": "Terokai alat ahli terapi",
+    "trustLine": "Untuk ahli terapi yang menyokong perubahan sebenar."
+  },
+  "founder": {
+    "title": "Mengapa saya membina Theralink",
+    "text": "Saya membina Theralink setelah melihat betapa banyak kerja terapeutik berlaku di luar bilik terapi. Matlamat saya mudah: membantu ahli terapi menyokong klien antara sesi tanpa menambah beban kerja.",
+    "attribution": "Sam Tife, Pengasas"
+  },
+  "emailCapture": {
+    "placeholder": "Alamat e-mel anda",
+    "button": "Dapatkan akses awal",
+    "success": "Anda sudah dalam senarai. Kami akan menghubungi anda.",
+    "duplicate": "Anda sudah berada dalam senarai. Terima kasih!",
+    "error": "Sesuatu telah berlaku. Sila cuba lagi."
+  },
+  "faq": {
+    "heading": "Soalan lazim",
+    "subheading": "Semua yang ditanya oleh ahli terapi sebelum bermula.",
+    "q1": {
+      "question": "Adakah Theralink mematuhi GDPR dan UK-DPA?",
+      "answer": "Data klien dilindungi dengan penyulitan semasa transit dan semasa disimpan, dan kawalan akses mengehadkan siapa yang boleh melihatnya. Baca <privacy>dasar privasi</privacy> penuh kami untuk butiran lokasi dan penyimpanan data."
+    },
+    "q2": {
+      "question": "Adakah Theralink selaras dengan HIPAA?",
+      "answer": "Theralink direka mengikut piawaian yang selaras dengan HIPAA (penyulitan, kawalan akses, pengelogan audit). Kami tidak menandatangani Perjanjian Rakan Niaga (BAA) buat masa ini, jadi entiti yang dilindungi di AS perlu menyemak keperluan pematuhan mereka sendiri sebelum penggunaan klinikal."
+    },
+    "q3": {
+      "question": "Bagaimanakah cara saya menjemput klien saya?",
+      "answer": "Dari konsol ahli terapi anda, anda menghantar jemputan e-mel peribadi. Klien anda mendaftar dalam masa kurang daripada seminit dan menyertai beban kes anda. Percuma sepenuhnya untuk mereka."
+    },
+    "q4": {
+      "question": "Adakah ia benar-benar percuma untuk klien saya?",
+      "answer": "Ya. Theralink menggunakan model di mana ahli terapi yang membayar. Klien anda tidak perlu membayar walau satu sen pun. Lihat <pricing>harga untuk ahli terapi</pricing>."
+    },
+    "q5": {
+      "question": "Apakah yang berlaku kepada data klien jika saya membatalkan langganan?",
+      "answer": "Klien anda mengekalkan akaun peribadi dan sejarah mereka. Anda kehilangan akses kepada papan pemuka ahli terapi. Penyimpanan data mengikut DPA kami. Klien boleh mengeksport atau memadam data mereka pada bila-bila masa."
+    },
+    "q6": {
+      "question": "Adakah Theralink perkhidmatan krisis?",
+      "answer": "Tidak. Theralink menyokong klien antara sesi tetapi bukan pengganti terapi atau penjagaan kecemasan. Jika anda atau klien berada dalam krisis, sila gunakan <help>sumber kecemasan tempatan</help>."
+    },
+    "client": {
+      "subheading": "Semua yang mungkin anda tertanya-tanya sebelum bermula.",
+      "q1": {
+        "question": "Adakah saya perlu sudah menjalani terapi untuk menggunakan Theralink?",
+        "answer": "Tidak. Theralink berfungsi sama ada anda sedang berjumpa ahli terapi atau tidak. Ia ialah ruang peribadi untuk menyemak diri anda dan mendapatkan sokongan di antara detik-detik sukar dalam hidup."
+      },
+      "q2": {
+        "question": "Adakah ia benar-benar percuma?",
+        "answer": "Ya. Theralink percuma untuk anda gunakan. Ahli terapi yang membayar untuk platform ini, bukan klien."
+      },
+      "q3": {
+        "question": "Adakah maklumat saya peribadi?",
+        "answer": "Semakan dan catatan jurnal anda disulitkan dan peribadi secara lalai. Anda memilih apa yang hendak dikongsi, jika ada, dengan ahli terapi yang berhubung dengan anda. Baca <privacy>dasar privasi</privacy> penuh kami untuk butiran."
+      },
+      "q4": {
+        "question": "Bolehkah saya berhubung dengan ahli terapi saya sendiri?",
+        "answer": "Jika ahli terapi anda menggunakan Theralink, anda boleh menghubungkan akaun anda supaya mereka dapat melihat apa yang anda pilih untuk dikongsi. Jika tidak, anda masih boleh menggunakan Theralink sepenuhnya secara sendiri."
+      },
+      "q5": {
+        "question": "Bagaimana jika saya perlu bercakap dengan seseorang sekarang juga?",
+        "answer": "Theralink bukan perkhidmatan krisis. Jika anda atau orang lain berada dalam bahaya segera, sila gunakan <help>sumber kecemasan tempatan</help>. Theralink boleh membantu anda mencarinya untuk negara anda."
+      },
+      "q6": {
+        "question": "Bolehkah saya memadam data saya?",
+        "answer": "Ya, pada bila-bila masa daripada Tetapan. Baca <privacy>dasar privasi</privacy> penuh kami untuk butiran tentang cara data anda disimpan dan dikekalkan."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "OS untuk penjagaan kesihatan mental moden."
+  },
+  "clientHero": {
+    "headlineA": "Anda tidak perlu",
+    "headlineEm": "menunggu",
+    "headlineB": "sehingga minggu depan",
+    "sub": "Theralink ialah ruang yang lembut untuk membuat semakan, merenung dan berasa disokong antara sesi. Sama ada anda mempunyai ahli terapi sekarang atau tidak.",
+    "cta": "Mulakan →"
+  },
+  "whatItIs": {
+    "eyebrow": "Apakah Theralink",
+    "headline": "Ruang yang tenang antara sesi.",
+    "body1": "Theralink ialah ruang kecil yang tenang untuk menyemak diri anda. Apabila sesuatu terasa berat, apabila anda perasan ada perubahan, atau hanya apabila anda memerlukan seketika untuk bertenang.",
+    "body2": "Ia bukan perkhidmatan krisis, dan ia bukan pengganti terapi. Ia ialah bahagian di antaranya. Malam Khamis, hujung minggu yang panjang, jurang sebelum janji temu anda yang seterusnya.",
+    "body3": "Ia berfungsi sama ada anda mempunyai ahli terapi di Theralink atau tidak. Jika ada, apa yang anda tulis boleh memberikan mereka konteks yang lembut. Jika tiada, ia hanya milik anda. Tempat peribadi untuk meluahkan sesuatu."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Cara ia berfungsi",
+    "headline": "Langkah kecil, pada hari-hari anda memerlukannya.",
+    "steps": {
+      "1": {
+        "title": "Jejak",
+        "body": "Setiap kali keadaan menjadi bising, dua minit, satu ketikan, dan ia keluar dari kepala anda dan bukan lagi tersekat di situ. Tiada penulisan diperlukan."
+      },
+      "2": {
+        "title": "Urus",
+        "body": "Theralink menukar apa yang baru anda namakan kepada beberapa langkah kecil, sesuai dengan hari yang sebenarnya anda lalui, bukan hari yang anda rancang."
+      },
+      "3": {
+        "title": "Tingkatkan",
+        "body": "Corak yang tidak dapat anda lihat dari dalam mana-mana satu hari. Kemajuan, dan akhirnya, kata-kata untuknya. Milik anda untuk disimpan, milik anda untuk dikongsi hanya jika anda memilih."
+      },
+      "4": {
+        "title": "Berasa lebih baik",
+        "body": "Bukan dalam semalam, dan bukan setiap hari. Tetapi secara berterusan, apa yang anda pikul menjadi lebih mudah untuk ditanggung, dan ada hari-hari, lebih ringan sama sekali."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Peribadi melalui reka bentuk",
+    "headlineA": "Apa yang anda tulis",
+    "headlineB": "kekal milik anda.",
+    "items": {
+      "1": "Dilindungi dengan penyulitan dan kawalan akses.",
+      "2": "Peribadi secara lalai. Anda memilih apa yang hendak dikongsi dengan ahli terapi yang berhubung dengan anda.",
+      "3": "Urus, eksport dan padam maklumat anda daripada Tetapan. Lihat Dasar Privasi kami untuk butiran penyimpanan."
+    }
+  },
+  "quoteBandClient": {
+    "text": "“Tempat untuk meluahkannya. Walaupun belum ada sesiapa untuk mendengar.”",
+    "attr": "Apa kata klien kepada kami"
+  },
+  "finalCtaClient": {
+    "headlineA": "Anda tidak perlu",
+    "headlineB": "menanggung semuanya sendirian.",
+    "sub": "Mulakan ruang peribadi anda. Ia mengambil masa kurang daripada dua minit.",
+    "cta": "Mulakan →",
+    "trustLine": "Percuma untuk klien · Tiada kad kredit · Berpangkalan di UK"
+  },
+  "featuresGrid": {
+    "headingLead": "Apa yang berubah apabila anda menggunakan",
+    "headingEmphasis": "Theralink",
+    "subheading": "Hasil yang lebih baik untuk klien anda, tanpa menambah beban kerja pentadbiran anda.",
+    "items": {
+      "keepWorking": {
+        "title": "Klien terus berusaha antara sesi",
+        "body": "Renungan, penulisan jurnal dan alat berpandu bermakna kemajuan berterusan dalam enam hari anda tidak berjumpa mereka."
+      },
+      "walkInKnowing": {
+        "title": "Anda masuk dengan sudah mengetahui",
+        "body": "Gambaran ringkas dan mudah dibaca tentang bagaimana dua minggu itu sebenarnya berlalu, tanpa meneka, tanpa sepuluh minit mengejar perkembangan."
+      },
+      "fewerAdminHours": {
+        "title": "Kurang jam untuk kerja pentadbiran",
+        "body": "Nota, tugasan, penjadualan dan rekod klien di satu tempat, supaya waktu petang kekal milik anda."
+      },
+      "fewerClientsDrift": {
+        "title": "Kurang klien yang menjauh",
+        "body": "Hubungan lembut antara janji temu memastikan orang ramai terus terlibat, yang terserlah melalui kehadiran yang lebih konsisten."
+      },
+      "newClientsFindYou": {
+        "title": "Klien baharu menemui anda",
+        "body": "Profil profesional meletakkan anda di hadapan orang yang sedang aktif mencari ahli terapi, mengikut syarat anda."
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "Sertai ahli terapi yang memberikan",
+    "headingEmphasis": "penjagaan yang lebih berhubung.",
+    "body": "Theralink dibina bersama ahli terapi, untuk ahli terapi, dan sentiasa diperhalusi berdasarkan amalan klinikal sebenar. Sertai platform yang direka untuk membantu anda mengukuhkan hubungan dengan klien, mengurangkan beban pentadbiran, dan memudahkan orang yang mencari terapi untuk menemui dan berhubung dengan anda.",
+    "cta": "Cipta akaun ahli terapi anda →",
+    "trustLine": "Percuma untuk bermula · Tiada kad kredit diperlukan"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Pratonton papan pemuka ahli terapi Theralink yang menunjukkan senarai klien, sesi hari ini dan satu amaran",
+      "dateEyebrow": "HARI INI · SEL 4 JUN",
+      "greeting": "Selamat petang,",
+      "name": "Dr. Reeves",
+      "sessionsAlertLine": "2 sesi hari ini · 1 amaran",
+      "statActiveLabel": "Aktif",
+      "statActiveSub": "semua terlibat",
+      "statTodayLabel": "Hari ini",
+      "statTodaySub": "seterusnya 2:00 PTG",
+      "statCheckInsLabel": "Semakan",
+      "statCheckInsSub": "minggu ini",
+      "statAvgMoodLabel": "Purata mood",
+      "statAvgMoodSub": "↓ daripada sebelumnya",
+      "clientName": "Amara Osei",
+      "stressFlag": "Tekanan tinggi dibenderakan pada hari Selasa"
+    },
+    "client": {
+      "ariaLabel": "Pratonton aplikasi Theralink yang menunjukkan ucapan pagi, rentetan semakan mingguan dan pemilih mood semakan pantas",
+      "dateEyebrow": "AHAD · 30 OGOS",
+      "greeting": "Selamat pagi",
+      "slowDownLine": "Kita boleh perlahankan rentak di sini.",
+      "checkedInPrefix": "Anda telah membuat semakan",
+      "checkedInSuffix": "kali minggu ini",
+      "quickCheckInEyebrow": "SEMAKAN PANTAS",
+      "quickCheckInQuestion": "Bagaimana keadaan anda sekarang?",
+      "privacyNote": "Disimpan secara peribadi. Milik anda untuk disimpan, milik anda untuk dikongsi hanya jika anda memilih.",
+      "faceRough": "Sangat bergelut",
+      "faceLow": "Bergelut",
+      "faceOkay": "Okey",
+      "faceGood": "Agak baik",
+      "faceGreat": "Baik"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "Terus menyokong",
+    "headingEmphasis": "klien sedia ada anda",
+    "body1": "Terapi tidak berhenti apabila sesi tamat, namun kebanyakan perkara yang berlaku antara janji temu sering tidak dapat dilihat.",
+    "body2": "Theralink membantu terapi diteruskan antara sesi, membolehkan klien kekal terlibat, disokong dan bertanggungjawab sepanjang perjalanan mereka. Sebagai ahli terapi, anda menerima cerapan yang bermakna tentang kemajuan klien anda sebelum setiap sesi, membantu anda memberikan penjagaan yang lebih bermaklumat dan diperibadikan sambil mengurangkan masa yang diluangkan untuk mengejar perkembangan.",
+    "benefits": {
+      "reflectionsJournaling": "Renungan dan penulisan jurnal klien yang selamat",
+      "aiSupportedCare": "Penjagaan antara sesi yang disokong AI",
+      "sessionPrep": "Persediaan sesi yang lebih baik",
+      "lessAdmin": "Kurang kerja pentadbiran",
+      "moreInformedSessions": "Sesi terapi yang lebih bermaklumat"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "Ditemui oleh",
+    "headingEmphasis": "orang yang mencari terapi",
+    "body": "Cipta profil ahli terapi profesional yang membolehkan orang yang mencari terapi menemui anda, mengetahui tentang pendekatan anda, dan berhubung dengan anda secara terus melalui Theralink.",
+    "controlLead": "Anda kekal mengawal sepenuhnya dengan memilih:",
+    "controlItems": {
+      "countries": "Negara mana anda menerima klien",
+      "therapyMode": "Sama ada anda menawarkan terapi dalam talian, bersemuka atau hibrid",
+      "availability": "Ketersediaan anda",
+      "fees": "Yuran anda"
+    },
+    "closing": "Theralink membantu merapatkan jurang antara orang yang mencari sokongan dan ahli terapi yang bersedia untuk membantu."
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "Cara ia berfungsi",
+    "headingLead": "Lima langkah ke arah",
+    "headingEmphasis": "penjagaan yang berhubung",
+    "steps": {
+      "createProfile": "Cipta profil ahli terapi anda.",
+      "inviteClients": "Jemput klien sedia ada anda untuk berhubung.",
+      "receiveUpdates": "Terima kemas kini dan renungan secara selamat antara sesi.",
+      "beDiscovered": "Ditemui oleh orang yang mencari terapi.",
+      "deliverCare": "Berikan penjagaan yang lebih bermaklumat dan berterusan."
+    }
+  },
+  "internationalBand": {
+    "heading": "Tersedia di peringkat antarabangsa",
+    "body": "Theralink tersedia untuk ahli terapi dan klien di seluruh dunia. Anda menentukan negara mana anda bersedia untuk bekerja, sama ada anda menawarkan terapi dalam talian atau bersemuka, dan siapa yang anda pilih untuk diterima sebagai klien."
+  },
+  "trustGovernance": {
+    "eyebrow": "Kepercayaan & tadbir urus klinikal",
+    "headingLead": "Dibina untuk menghadapi",
+    "headingEmphasis": "penelitian profesional",
+    "items": {
+      "evidenceInformed": {
+        "title": "Bermaklumat bukti melalui reka bentuk",
+        "body": "Alat berasaskan amalan CBT, ACT, DBT dan kesedaran penuh, bersama ukuran yang disahkan seperti PHQ-9, GAD-7 dan WHO-5.",
+        "cta": "Baca bukti klinikal"
+      },
+      "aiAssists": {
+        "title": "AI yang membantu, tidak sekali-kali membuat keputusan",
+        "body": "AI meringkaskan dan memberi gesaan. Ia tidak mendiagnosis, merawat atau membuat keputusan klinikal. Tanggungjawab klinikal kekal pada anda.",
+        "cta": "Lihat cara AI digunakan"
+      },
+      "security": {
+        "title": "Keselamatan dan kerahsiaan",
+        "body": "Penyulitan semasa transit dan semasa disimpan, kawalan akses peringkat baris, dan pemilikan data yang jelas untuk setiap rekod klien.",
+        "cta": "Semak keselamatan & privasi"
+      }
+    },
+    "disclaimer": "Theralink menyokong terapi. Ia tidak menggantikan pertimbangan klinikal, dan ia bukan perkhidmatan kecemasan atau krisis.",
+    "visitTrustCentre": "Lawati Pusat Kepercayaan"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "Tempat yang lebih tenang untuk hari-hari",
+    "headingEmphasis": "di antaranya",
+    "sub": "Mulakan ruang peribadi anda. Ia mengambil masa kurang daripada dua minit.",
+    "cta": "Mulakan dengan Theralink →",
+    "signInLink": "Sudah mempunyai akaun? Log masuk",
+    "trustLine": "Percuma untuk bermula · Tiada kad kredit diperlukan · Gunakan secara bebas atau berhubung dengan ahli terapi jika tersedia"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "Untuk saya",
+    "headingLead": "Saya perlukan",
+    "headingEmphasis": "sokongan",
+    "subheading": "Anda tidak perlu menjalani terapi untuk menggunakan Theralink. Anda hanya perlu menjadi seseorang yang memikul sesuatu, dan mahukan tempat yang lebih tenang daripada kepala anda sendiri untuk meluahkannya.",
+    "quote": "“Jika anda mempunyai ahli terapi, anda boleh menghubungkan mereka. Jika tidak, itu juga tidak mengapa.”",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "Alat praktikal untuk detik sebenar",
+        "body": "latihan berpandu yang diambil daripada CBT, ACT dan DBT untuk kebimbangan, rasa terbeban, mood rendah dan tekanan."
+      },
+      "noticePatterns": {
+        "title": "Program dan sumber berpandu",
+        "body": "laluan dan bahan bacaan berstruktur yang membina kemahiran langkah demi langkah, mengikut rentak anda sendiri."
+      },
+      "hardMomentsSomewhere": {
+        "title": "Detik sukar ada tempat untuk dituju",
+        "body": "set semula berpandu yang ringkas untuk fikiran yang berpusar, rasa terbeban, kemarahan, kedukaan, rasa kebas, atau keperluan untuk membumikan diri."
+      },
+      "notAlone": {
+        "title": "Sokongan profesional apabila anda mahukannya",
+        "body": "cari ahli terapi, atau hubungkan ahli terapi yang sudah anda temui, supaya penjagaan berterusan antara sesi."
+      },
+      "startToFeelBetter": {
+        "title": "Anda mula berasa lebih baik",
+        "body": "bukan serta-merta, bukan setiap hari, tetapi lebih stabil, dan sedikit demi sedikit lebih seperti diri anda dari semasa ke semasa."
+      },
+      "supportTapAway": {
+        "title": "Sokongan tidak pernah lebih jauh daripada satu ketikan",
+        "body": "Sumber krisis untuk negara anda, sedia ada jika anda memerlukannya."
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Pusat Kepercayaan",
+      "description": "Pusat Kepercayaan Theralink: keselamatan, privasi, bukti klinikal, ketelusan AI dan pematuhan GDPR di satu tempat."
+    },
+    "backToHome": "Kembali ke Laman Utama",
+    "heading": "Pusat Kepercayaan",
+    "tagline": "Privasi, keselamatan dan kepercayaan anda adalah teras kepada semua yang kami bina.",
+    "intro": "Di Theralink, kami faham bahawa maklumat kesihatan mental adalah antara data paling sensitif yang boleh dikongsi oleh seseorang. Melindungi maklumat itu adalah salah satu keutamaan tertinggi kami. Semua yang kami bina berpandukan privasi, ketelusan, keselamatan dan penggunaan teknologi secara bertanggungjawab.",
+    "cards": {
+      "security": {
+        "title": "Keselamatan & Privasi",
+        "body": "Ketahui cara kami melindungi maklumat peribadi anda, menjamin keselamatan infrastruktur kami dan melindungi data anda.",
+        "cta": "Ketahui lebih lanjut"
+      },
+      "clinical": {
+        "title": "Bukti Klinikal",
+        "body": "Ketahui tentang penyelidikan, pendekatan berasaskan bukti dan alat penilaian yang disahkan yang mendasari Theralink.",
+        "cta": "Lihat bukti"
+      },
+      "ai": {
+        "title": "Ketelusan AI",
+        "body": "Fahami dengan tepat cara AI digunakan dalam Theralink, di mana pengawasan manusia wujud dan apa yang AI tidak sekali-kali lakukan.",
+        "cta": "Ketahui lebih lanjut"
+      },
+      "compliance": {
+        "title": "Privasi & Pematuhan",
+        "body": "Cara kami mengendalikan privasi dan perlindungan data, dengan butiran serantau jika berkenaan.",
+        "cta": "Lihat pematuhan"
+      }
+    },
+    "moreDocs": "Lebih banyak dokumentasi",
+    "links": {
+      "officialTheralink": "Theralink Rasmi",
+      "securityFaq": "Soalan Lazim Keselamatan",
+      "privacyPolicy": "Dasar Privasi",
+      "dpa": "Perjanjian Pemprosesan Data",
+      "incidentResponse": "Tindak Balas Insiden",
+      "safeguarding": "Dasar Perlindungan",
+      "terms": "Terma Penggunaan"
+    },
+    "questionsPrefix": "Ada soalan tentang privasi atau keselamatan? E-mel",
+    "disclaimer": "Halaman ini diselenggara oleh pasukan Theralink untuk menjawab soalan lazim tentang keselamatan dan privasi platform. Ia menerangkan amalan kami sendiri dan bukan pensijilan atau audit bebas."
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink untuk organisasi",
+    "metaDescription": "Sokongan kesejahteraan mental yang peribadi dan berstruktur untuk universiti dan tempat kerja, dihubungkan dengan penjagaan profesional.",
+    "navForIndividuals": "Untuk individu & ahli terapi",
+    "navGetStarted": "Mulakan",
+    "eyebrow": "Untuk organisasi",
+    "heading": "Sokongan kesejahteraan berstruktur untuk seluruh komuniti anda.",
+    "subheading": "Sokongan kesejahteraan mental yang berstruktur dan mudah diakses untuk komuniti pelajar dan tempat kerja, dengan laluan yang jelas kepada penjagaan profesional.",
+    "ctaPrimary": "Sediakan organisasi anda",
+    "ctaSecondary": "Bercakap dengan kami",
+    "audiences": {
+      "universities": {
+        "title": "Universiti",
+        "body": "Berikan pelajar sokongan praktikal yang peribadi, yang sedia ada antara janji temu dan di luar waktu pejabat."
+      },
+      "workplaces": {
+        "title": "Tempat kerja",
+        "body": "Tawarkan pasukan alat terapeutik, program berpandu dan laluan yang jelas kepada penjagaan profesional."
+      },
+      "private": {
+        "title": "Peribadi melalui reka bentuk",
+        "body": "Pemimpin hanya melihat trend kesejahteraan agregat tanpa nama. Tidak sekali-kali entri individu."
+      }
+    },
+    "featuresHeading": "Semua yang diperlukan oleh warga anda, di satu tempat yang peribadi",
+    "features": {
+      "trends": {
+        "title": "Trend kesejahteraan agregat",
+        "body": "Lihat keadaan komuniti anda secara keseluruhan, dengan kumpulan kecil disembunyikan untuk melindungi identiti."
+      },
+      "care": {
+        "title": "Dihubungkan dengan penjagaan sebenar",
+        "body": "Ahli boleh beralih daripada alat bantu diri kepada ahli terapi berlesen apabila mereka memerlukan lebih."
+      },
+      "seats": {
+        "title": "Pengurusan tempat yang mudah",
+        "body": "Jemput ahli dengan kod, susun jabatan dan jejaki tempat di satu tempat."
+      },
+      "tools": {
+        "title": "Alat untuk setiap hari",
+        "body": "Latihan berpandu Sekarang Ini, semakan, program dan jurnal peribadi."
+      }
+    },
+    "howItWorksHeading": "Cara ia berfungsi",
+    "steps": {
+      "step1": {
+        "title": "Sediakan organisasi anda",
+        "body": "Cipta ruang kerja anda dan pilih berapa banyak tempat yang anda perlukan."
+      },
+      "step2": {
+        "title": "Jemput warga anda",
+        "body": "Kongsi kod jemputan. Ahli menyertai secara peribadi dengan akaun mereka sendiri."
+      },
+      "step3": {
+        "title": "Sokongan, dengan privasi",
+        "body": "Ahli menggunakan Theralink dengan bebas. Anda hanya melihat trend gabungan tanpa nama."
+      }
+    },
+    "finalHeading": "Bawa Theralink ke organisasi anda",
+    "finalBody": "Theralink bukan perkhidmatan kecemasan. Ahli sentiasa ditunjukkan laluan bantuan segera tempatan."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Sokongan untuk apa yang anda hadapi",
+      "title": "Mulakan dengan perkara yang penting bagi anda hari ini"
+    },
+    "therapist": {
+      "eyebrow": "Dibina mengikut amalan anda",
+      "title": "Kurang kerja pentadbiran. Lebih banyak kerja yang anda dilatih untuk lakukan."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Kebimbangan dan panik",
+        "body": "Langkah berpandu untuk memperlahankan pernafasan dan badan anda."
+      },
+      "sleep": {
+        "title": "Tidur",
+        "body": "Bertenang apabila fikiran anda tidak mahu berhenti."
+      },
+      "lowMood": {
+        "title": "Mood rendah",
+        "body": "Tindakan kecil dan praktikal untuk hari-hari yang berat."
+      },
+      "burnout": {
+        "title": "Tekanan dan keletihan melampau",
+        "body": "Program yang membantu anda memulihkan tenaga anda."
+      },
+      "between": {
+        "title": "Sokongan antara sesi",
+        "body": "Berikan kerja rumah dan lihat apa yang dilengkapkan oleh klien."
+      },
+      "prep": {
+        "title": "Masuk dengan sudah mengetahui",
+        "body": "Semakan dan nota, diringkaskan sebelum setiap sesi."
+      },
+      "discover": {
+        "title": "Ditemui",
+        "body": "Profil awam supaya klien baharu dapat menemui anda."
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "رایگان",
+    "premium": "پریمیوم",
+    "premiumAnnual": "پریمیوم سالانه"
+  },
+  "features": {
+    "basicCheckins": "۳ ثبت حال با Thera در روز",
+    "basicGrounding": "ابزارهای اصلی زمین‌گیری و تنفس",
+    "breathPacing": "تمرین‌های تنظیم ریتم تنفس",
+    "readOnlyContent": "کتابخانهٔ منابع سلامت روان",
+    "limitedSpiral": "۱ قطع چرخهٔ افکار در روز",
+    "limitedCalmNow": "۲ جلسهٔ «همین حالا آرام شو» در روز",
+    "unlimitedAI": "Thera نامحدود. همراه هوش مصنوعی شما که شما را به خاطر می‌سپارد",
+    "fullSpiral": "قطع فوری چرخهٔ افکار. هر زمان، نامحدود",
+    "unlimitedCalmNow": "«همین حالا آرام شو» در هر زمان. بدون محدودیت روزانه",
+    "personalizedRegulation": "تنظیم هیجان شخصی‌سازی‌شده. متناسب با آنچه برای شما مؤثر است",
+    "contextAware": "پاسخ‌های آگاه از بافت که از شما یاد می‌گیرند",
+    "nightMode": "حمایت شبانه. همیشه در دسترس، وقتی همه‌چیز سخت‌تر است",
+    "humanCoaching": "دسترسی به مربیگری انسانی یک‌به‌یک",
+    "prioritySupport": "پشتیبانی اولویت‌دار و دسترسی زودهنگام به ویژگی‌های جدید",
+    "fourMonthsFree": "۴ ماه رایگان. بهترین ارزش"
+  },
+  "upgrade": {
+    "title": "ارتقا به پریمیوم",
+    "subtitle": "جعبه‌ابزار کامل سلامت روان خود را باز کنید",
+    "monthly": "ماهانه",
+    "yearly": "سالانه",
+    "save": "{{percent}}% صرفه‌جویی",
+    "perMonth": "/ماه",
+    "perYear": "/سال",
+    "subscribe": "اشتراک",
+    "currentPlan": "طرح فعلی",
+    "earlyBird": "قیمت ویژهٔ اولیه"
+  },
+  "gate": {
+    "title": "ویژگی پریمیوم",
+    "description": "این ویژگی به اشتراک پریمیوم نیاز دارد",
+    "unlock": "باز کردن با پریمیوم",
+    "learnMore": "بیشتر بدانید"
+  },
+  "limit": {
+    "title": "به سقف استفاده رسیدید",
+    "aiMessages": "ثبت حال‌های امروز خود با Thera را استفاده کرده‌اید",
+    "spiral": "به سقف روزانهٔ قطع چرخهٔ افکار رسیده‌اید",
+    "calmNow": "به سقف روزانهٔ «همین حالا آرام شو» رسیده‌اید",
+    "upgradePrompt": "برای دسترسی نامحدود ارتقا دهید"
+  },
+  "manage": {
+    "title": "مدیریت اشتراک",
+    "currentPlan": "طرح فعلی",
+    "nextBilling": "تاریخ صورت‌حساب بعدی",
+    "cancel": "لغو اشتراک",
+    "resume": "ازسرگیری اشتراک",
+    "updatePayment": "به‌روزرسانی روش پرداخت"
+  },
+  "referral": {
+    "title": "معرفی به دوستان",
+    "description": "به ازای هر دوستی که ثبت‌نام کند {{days}} روز رایگان بگیرید",
+    "yourCode": "کد معرفی شما",
+    "copy": "کپی کد",
+    "copied": "کپی شد!",
+    "share": "اشتراک‌گذاری",
+    "referrals": "معرفی‌های شما",
+    "pending": "در انتظار",
+    "converted": "تبدیل‌شده"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "قطع چرخهٔ افکار",
+        "benefit": "حمایت نامحدود در بحران، وقتی بیشتر از همه به آن نیاز دارید"
+      },
+      "calmNow": {
+        "title": "همین حالا آرام شو",
+        "benefit": "تکنیک‌های آرام‌سازی شخصی‌سازی‌شدهٔ نامحدود"
+      },
+      "aiChat": {
+        "title": "ثبت حال با هوش مصنوعی",
+        "benefit": "گفت‌وگوی نامحدود با همراه هوش مصنوعی شما"
+      }
+    },
+    "dailyLimitReached": "به سقف روزانه رسیدید",
+    "usedAllowance": "سهمیهٔ روزانهٔ {{feature}} خود را استفاده کرده‌اید.",
+    "resetsIn_one": "{{count}} ساعت دیگر بازنشانی می‌شود",
+    "resetsIn_other": "{{count}} ساعت دیگر بازنشانی می‌شود",
+    "upgradeToPremium": "ارتقا به پریمیوم",
+    "monthly": "ماهانه",
+    "annual": "سالانه",
+    "perYear": "/سال",
+    "maybeLater": "شاید بعداً"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "خطا",
+    "checkoutErrorDesc": "شروع پرداخت ناموفق بود. لطفاً دوباره تلاش کنید.",
+    "manageErrorDesc": "باز کردن مدیریت اشتراک ناموفق بود.",
+    "premiumActive": "پریمیوم فعال",
+    "renewsOn": "تمدید در {{date}}",
+    "manageSubscription": "مدیریت اشتراک",
+    "upgradeToPremium": "ارتقا به پریمیوم",
+    "unlimitedAiChat": "گفت‌وگوی نامحدود با هوش مصنوعی و امکانات بیشتر",
+    "upgrade": "ارتقا",
+    "premium": "پریمیوم",
+    "monthly": "ماهانه",
+    "annual": "سالانه",
+    "perMonth": "/ماه",
+    "perYear": "/سال",
+    "subscribeMonthly": "اشتراک ماهانه",
+    "subscribeAnnually": "اشتراک سالانه"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "مربیگری نامحدود هوش مصنوعی با حافظه",
+      "unlimitedSpiralCalmNow": "قطع چرخهٔ افکار و «همین حالا آرام شو» به‌صورت نامحدود",
+      "contextAware": "پاسخ‌های شخصی‌سازی‌شده و آگاه از بافت",
+      "nightMode": "حالت شبانه",
+      "priorityAccess": "دسترسی اولویت‌دار به ویژگی‌های جدید"
+    },
+    "welcomeTitle": "به پریمیوم خوش آمدید! 🎉",
+    "thankYou": "از اشتراک شما سپاسگزاریم! اکنون به همهٔ ویژگی‌های پریمیوم دسترسی دارید.",
+    "unlockedFeatures": "ویژگی‌های بازشدهٔ شما:",
+    "receiptNotice": "رسید پرداخت از طرف Stripe به ایمیل شما ارسال شده است.",
+    "tryAiCoaching": "همین حالا مربیگری هوش مصنوعی را امتحان کنید",
+    "continueToDashboard": "ادامه به داشبورد"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "به سقف روزانه رسیدید",
+    "usedAllMessages": "همهٔ {{limit}} پیام رایگان هوش مصنوعی امروز را استفاده کرده‌اید. برای گفت‌وگوی نامحدود به پریمیوم ارتقا دهید.",
+    "upgradeToPremium": "ارتقا به پریمیوم",
+    "messagesLeft_one": "{{count}} پیام برای امروز باقی مانده",
+    "messagesLeft_other": "{{count}} پیام برای امروز باقی مانده",
+    "upgrade": "ارتقا"
+  },
+  "page": {
+    "meta": {
+      "title": "اشتراک | Theralink",
+      "description": "اشتراک Theralink خود را مدیریت کنید."
+    },
+    "backToDashboard": "بازگشت به داشبورد",
+    "heading": "اشتراک"
+  }
+}

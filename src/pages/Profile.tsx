@@ -26,6 +26,7 @@ import {
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
 import { ConnectTherapistCard } from '@/components/settings/ConnectTherapistCard';
+import { JoinOrganisationSection } from '@/components/settings/JoinOrganisationSection';
 
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -414,6 +415,7 @@ export default function Profile() {
 
 
           <div className="space-y-4">
+            {isSettingsPage && <JoinOrganisationSection />}
             {/* Focus Areas. Profile only — this is identity, not a preference. */}
             {!isSettingsPage && (
               <button

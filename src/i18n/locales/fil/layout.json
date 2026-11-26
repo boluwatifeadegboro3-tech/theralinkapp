@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Mga Tuntunin",
+    "contact": "Makipag-ugnayan",
+    "getHelp": "Humingi ng tulong"
+  },
+  "backToHome": "Bumalik sa Home",
+  "secondaryContent": "Pangalawang nilalaman",
+  "featureExplainer": {
+    "whatIsX": "Ano ang {{title}}?",
+    "whatItIs": "Ano ito",
+    "whatItDoes": "Ano ang ginagawa nito",
+    "whenToUseIt": "Kailan ito gagamitin"
+  },
+  "nextStep": {
+    "eyebrow": "Susunod na hakbang",
+    "defaultPrompt": "Ano ang gusto mong gawin susunod?",
+    "checkIn": "Mag-check in",
+    "journal": "Isulat ito sa journal",
+    "skill": "Sumubok ng kasanayan",
+    "circle": "Tuklasin ang isang Circle",
+    "dashboard": "Bumalik sa dashboard"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Para saan ito"
+  }
+}

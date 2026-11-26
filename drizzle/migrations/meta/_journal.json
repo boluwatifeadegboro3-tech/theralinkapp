@@ -309,6 +309,34 @@
       "when": 1794798314756,
       "tag": "0043_assignments_external_links",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1795387102430,
+      "tag": "0044_therapist_billing_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1795388284431,
+      "tag": "0045_therapist_card_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1795447475342,
+      "tag": "0046_rotate_invite_token_allow_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1795447992294,
+      "tag": "0047_rotate_invite_token_approved_only",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "title": "Επιτεύγματα",
+  "subtitle": "Παρακολουθήστε την πρόοδό σας και κερδίστε παράσημα",
+  "unlocked": "Ξεκλειδώθηκε!",
+  "locked": "Κλειδωμένο",
+  "unlockedAt": "Ξεκλειδώθηκε στις {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Ξεκλειδώθηκε Επίτευγμα!",
+    "congratulations": "Συγχαρητήρια!",
+    "youEarned": "Κερδίσατε το παράσημο",
+    "badge": "παράσημο",
+    "continue": "Συνέχεια",
+    "awesome": "Τέλεια!"
+  },
+  "categories": {
+    "checkins": "Check-in",
+    "tracks": "Διαδρομές",
+    "circles": "Κύκλοι",
+    "skills": "Δεξιότητες",
+    "streaks": "Συνεχόμενες μέρες",
+    "special": "Ειδικά"
+  },
+  "badges": {
+    "first_checkin": "Πρώτο Check-in",
+    "checkin_streak_7": "Πολεμιστής της Εβδομάδας",
+    "checkin_streak_30": "Δάσκαλος του Μήνα",
+    "morning_checkin": "Πρωινό Πουλί",
+    "evening_checkin": "Νυχτοπούλι",
+    "first_track": "Έναρξη Διαδρομής",
+    "track_complete": "Ολοκλήρωση Διαδρομής",
+    "all_tracks": "Πρωταθλητής Διαδρομών",
+    "first_circle": "Συμμετοχή σε Κύκλο",
+    "skill_master": "Δάσκαλος Δεξιοτήτων",
+    "first_skill": "Πρώτη Εξάσκηση"
+  },
+  "descriptions": {
+    "first_checkin": "Ολοκληρώστε το πρώτο σας καθημερινό check-in",
+    "checkin_streak_7": "Κάντε check-in 7 συνεχόμενες ημέρες",
+    "checkin_streak_30": "Κάντε check-in 30 συνεχόμενες ημέρες",
+    "morning_checkin": "Κάντε check-in πριν τις 9 π.μ.",
+    "evening_checkin": "Κάντε check-in μετά τις 8 μ.μ.",
+    "first_track": "Ξεκινήστε την πρώτη σας καθοδηγούμενη διαδρομή",
+    "track_complete": "Ολοκληρώστε μια καθοδηγούμενη διαδρομή",
+    "all_tracks": "Ολοκληρώστε όλες τις καθοδηγούμενες διαδρομές",
+    "first_circle": "Συμμετάσχετε στον πρώτο σας κύκλο συνομηλίκων",
+    "skill_master": "Εξασκήστε 10 διαφορετικές δεξιότητες",
+    "first_skill": "Εξασκήστε την πρώτη σας δεξιότητα"
+  },
+  "list": {
+    "loading": "Φόρτωση επιτευγμάτων...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Δεν έχουν ξεκλειδωθεί ακόμη επιτεύγματα.",
+    "keepGoing": "Συνεχίστε για να κερδίσετε το πρώτο σας παράσημο!"
+  }
+}

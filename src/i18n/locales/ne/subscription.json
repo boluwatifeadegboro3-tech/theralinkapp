@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "निःशुल्क",
+    "premium": "प्रिमियम",
+    "premiumAnnual": "प्रिमियम वार्षिक"
+  },
+  "features": {
+    "basicCheckins": "दिनमा 3 पटक Thera चेक-इन",
+    "basicGrounding": "मुख्य ग्राउन्डिङ र श्वासप्रश्वास उपकरणहरू",
+    "breathPacing": "सास फेर्ने गतिका अभ्यासहरू",
+    "readOnlyContent": "मानसिक स्वास्थ्य स्रोत पुस्तकालय",
+    "limitedSpiral": "दिनमा 1 पटक Spiral Interruption",
+    "limitedCalmNow": "दिनमा 2 पटक Calm-Now सत्र",
+    "unlimitedAI": "असीमित Thera। तपाईंको AI साथीले तपाईंलाई सम्झन्छ",
+    "fullSpiral": "तत्काल Spiral Interruption। जुनसुकै बेला, असीमित",
+    "unlimitedCalmNow": "माग अनुसार Calm-Now। कुनै दैनिक सीमा छैन",
+    "personalizedRegulation": "व्यक्तिगत नियमन। तपाईंका लागि जे काम गर्छ त्यसअनुसार",
+    "contextAware": "तपाईंबाट सिक्ने सन्दर्भ-सचेत जवाफहरू",
+    "nightMode": "रातिको सहायता। सबैभन्दा गाह्रो बेला सधैं साथमा",
+    "humanCoaching": "मानव कोचसँग 1-मा-1 पहुँच",
+    "prioritySupport": "प्राथमिकता सहायता र नयाँ सुविधाहरूमा चाँडो पहुँच",
+    "fourMonthsFree": "4 महिना निःशुल्क। सबैभन्दा राम्रो मूल्य"
+  },
+  "upgrade": {
+    "title": "प्रिमियममा अपग्रेड गर्नुहोस्",
+    "subtitle": "आफ्नो पूर्ण मानसिक स्वास्थ्य टुलकिट अनलक गर्नुहोस्",
+    "monthly": "मासिक",
+    "yearly": "वार्षिक",
+    "save": "{{percent}}% बचत गर्नुहोस्",
+    "perMonth": "/महिना",
+    "perYear": "/वर्ष",
+    "subscribe": "सदस्यता लिनुहोस्",
+    "currentPlan": "हालको योजना",
+    "earlyBird": "प्रारम्भिक मूल्य"
+  },
+  "gate": {
+    "title": "प्रिमियम सुविधा",
+    "description": "यो सुविधाका लागि प्रिमियम सदस्यता आवश्यक छ",
+    "unlock": "प्रिमियमसँग अनलक गर्नुहोस्",
+    "learnMore": "थप जान्नुहोस्"
+  },
+  "limit": {
+    "title": "प्रयोग सीमा पुग्यो",
+    "aiMessages": "तपाईंले आजका लागि आफ्ना Thera चेक-इनहरू प्रयोग गरिसक्नुभयो",
+    "spiral": "तपाईं आफ्नो दैनिक Spiral Interruption सीमामा पुग्नुभयो",
+    "calmNow": "तपाईं आफ्नो दैनिक Calm-Now सीमामा पुग्नुभयो",
+    "upgradePrompt": "असीमित पहुँचका लागि अपग्रेड गर्नुहोस्"
+  },
+  "manage": {
+    "title": "सदस्यता व्यवस्थापन गर्नुहोस्",
+    "currentPlan": "हालको योजना",
+    "nextBilling": "अर्को बिलिङ मिति",
+    "cancel": "सदस्यता रद्द गर्नुहोस्",
+    "resume": "सदस्यता पुनः सुरु गर्नुहोस्",
+    "updatePayment": "भुक्तानी विधि अपडेट गर्नुहोस्"
+  },
+  "referral": {
+    "title": "साथीलाई सिफारिस गर्नुहोस्",
+    "description": "साइन अप गर्ने हरेक साथीका लागि {{days}} दिन निःशुल्क पाउनुहोस्",
+    "yourCode": "तपाईंको रेफरल कोड",
+    "copy": "कोड कपी गर्नुहोस्",
+    "copied": "कपी भयो!",
+    "share": "साझा गर्नुहोस्",
+    "referrals": "तपाईंका रेफरलहरू",
+    "pending": "बाँकी",
+    "converted": "रूपान्तरित"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiral Interruption",
+        "benefit": "तपाईंलाई सबैभन्दा बढी आवश्यक पर्दा असीमित संकट सहायता"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "असीमित व्यक्तिगत शान्त पार्ने प्रविधिहरू"
+      },
+      "aiChat": {
+        "title": "AI चेक-इनहरू",
+        "benefit": "तपाईंको AI साथीसँग असीमित कुराकानी"
+      }
+    },
+    "dailyLimitReached": "दैनिक सीमा पुग्यो",
+    "usedAllowance": "तपाईंले आफ्नो दैनिक {{feature}} कोटा प्रयोग गरिसक्नुभयो।",
+    "resetsIn_one": "{{count}} घण्टामा रिसेट हुन्छ",
+    "resetsIn_other": "{{count}} घण्टामा रिसेट हुन्छ",
+    "upgradeToPremium": "प्रिमियममा अपग्रेड गर्नुहोस्",
+    "monthly": "मासिक",
+    "annual": "वार्षिक",
+    "perYear": "/वर्ष",
+    "maybeLater": "पछि गर्छु"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "त्रुटि",
+    "checkoutErrorDesc": "चेकआउट सुरु गर्न असफल भयो। कृपया फेरि प्रयास गर्नुहोस्।",
+    "manageErrorDesc": "सदस्यता व्यवस्थापन खोल्न असफल भयो।",
+    "premiumActive": "प्रिमियम सक्रिय",
+    "renewsOn": "{{date}} मा नवीकरण हुन्छ",
+    "manageSubscription": "सदस्यता व्यवस्थापन गर्नुहोस्",
+    "upgradeToPremium": "प्रिमियममा अपग्रेड गर्नुहोस्",
+    "unlimitedAiChat": "असीमित AI च्याट र थप",
+    "upgrade": "अपग्रेड गर्नुहोस्",
+    "premium": "प्रिमियम",
+    "monthly": "मासिक",
+    "annual": "वार्षिक",
+    "perMonth": "/महिना",
+    "perYear": "/वर्ष",
+    "subscribeMonthly": "मासिक सदस्यता लिनुहोस्",
+    "subscribeAnnually": "वार्षिक सदस्यता लिनुहोस्"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "स्मृतिसहित असीमित AI कोचिङ",
+      "unlimitedSpiralCalmNow": "असीमित Spiral Interruption र Calm-Now",
+      "contextAware": "सन्दर्भ-सचेत व्यक्तिगत जवाफहरू",
+      "nightMode": "रात्रि मोड",
+      "priorityAccess": "नयाँ सुविधाहरूमा प्राथमिकता पहुँच"
+    },
+    "welcomeTitle": "प्रिमियममा स्वागत छ! 🎉",
+    "thankYou": "सदस्यता लिनुभएकोमा धन्यवाद! अब तपाईंसँग सबै प्रिमियम सुविधाहरूमा पहुँच छ।",
+    "unlockedFeatures": "तपाईंका अनलक भएका सुविधाहरू:",
+    "receiptNotice": "Stripe बाट तपाईंको इमेलमा रसिद पठाइएको छ।",
+    "tryAiCoaching": "अहिले AI कोचिङ प्रयास गर्नुहोस्",
+    "continueToDashboard": "ड्यासबोर्डमा जारी राख्नुहोस्"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "दैनिक सीमा पुग्यो",
+    "usedAllMessages": "तपाईंले आजका लागि सबै {{limit}} निःशुल्क AI सन्देशहरू प्रयोग गरिसक्नुभयो। असीमित कुराकानीका लागि प्रिमियममा अपग्रेड गर्नुहोस्।",
+    "upgradeToPremium": "प्रिमियममा अपग्रेड गर्नुहोस्",
+    "messagesLeft_one": "आज {{count}} सन्देश बाँकी",
+    "messagesLeft_other": "आज {{count}} सन्देशहरू बाँकी",
+    "upgrade": "अपग्रेड गर्नुहोस्"
+  },
+  "page": {
+    "meta": {
+      "title": "सदस्यता | Theralink",
+      "description": "आफ्नो Theralink सदस्यता व्यवस्थापन गर्नुहोस्।"
+    },
+    "backToDashboard": "ड्यासबोर्डमा फर्कनुहोस्",
+    "heading": "सदस्यता"
+  }
+}

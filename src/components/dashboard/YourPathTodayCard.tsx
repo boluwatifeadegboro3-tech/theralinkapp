@@ -383,8 +383,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     [completionIds, logOutcome],
   );
 
-  // When a check-in lands OR the user updates what they're carrying,
-  // re-shape today's plan around the freshest signals.
+  // Only explicit focus-area changes reshape the plan. Check-in steps are
+  // appended through acceptance, never by listening to check-in saves.
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent)?.detail ?? {};
@@ -395,10 +395,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         customEntries: Array.isArray(detail.customEntries) ? detail.customEntries : undefined,
       });
     };
-    window.addEventListener('theralink:check-in-saved', handler);
     window.addEventListener('theralink:life-context-saved', handler);
     return () => {
-      window.removeEventListener('theralink:check-in-saved', handler);
       window.removeEventListener('theralink:life-context-saved', handler);
     };
   }, [regeneratePlan]);

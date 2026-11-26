@@ -168,3 +168,28 @@
 - [x] Stop failed notification emails retrying every hour forever
 - [ ] Phone alert held back for a non-admin (unverified: no phone alerts were due since the change)
 - [x] Today's Focus: top card updates instantly after focus-area changes; steps follow time of day; keep "View more steps"
+
+- [x] Session card payments straight to therapists (built; blocked until Stripe Connect is switched on for the Theralink Stripe account)
+- [ ] Translate newest billing/calendar/payment wording
+
+## 2026-11-23 Polish and stabilise
+- [x] Home screen fixes (safety line, one check-in, auto-finish focus steps, session card, wide desktop)
+- [x] "Leave without saving?" warning on evening wind-down, reflection, guided reflection, new goal and intake form; Back steps back inside multi-step screens
+- [x] Phone keyboard: bottom bar steps aside while typing, field scrolls into view
+- [x] Thera chat: labelled mic/send buttons, typing allowed while a reply loads
+- [x] Page titles on Journal, Thera, Reflect, My therapist; Journal uses the app font
+- [x] Checked 17 main screens at phone, tablet and computer sizes: no sideways scrolling or errors
+- [x] Same warning inside every Toolkit exercise (header Back, browser Back, bottom bar); clears after a save
+- [x] Therapist console checked at phone, tablet and computer sizes: no sideways scrolling or errors; repeated titles removed
+- [x] Phone top bar: stays fixed (confirmed by you)
+- [x] Newest wording stays in English (your choice)
+
+- [x] Guide the user through turning on Stripe Connect (waits on the user completing it in Stripe)
+
+## Resumed foundation work
+- [ ] Feeling-first check-in: explicit add-to-focus or skip, without replacing today's existing steps
+- [ ] Verify focus recommendations retain the person's actual context
+- [ ] Tidy dashboard greeting and Moment tiles
+- [ ] Existing-account organisation joining from Settings
+- [ ] Saved exercises as a distinct History section
+- [ ] Run Moment, Toolkit, practice and Library checks and fix verified issues

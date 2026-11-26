@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
-import { MessageCircle, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -108,10 +108,8 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
   return (
     <div className="h-full flex flex-col p-4 sm:p-6 max-w-5xl mx-auto w-full">
       <header className="mb-4">
-        <h1 className="text-xl font-semibold text-foreground flex items-center gap-2">
-          <MessageCircle className="h-5 w-5 text-primary" /> {t('therapistMessagesView.title')}
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">{t('therapistMessagesView.subtitle')}</p>
+        <h2 className="sr-only">{t('therapistMessagesView.title')}</h2>
+        <p className="text-sm text-muted-foreground">{t('therapistMessagesView.subtitle')}</p>
       </header>
 
       <div className="flex-1 min-h-[420px] rounded-2xl border border-border bg-card overflow-hidden flex">

@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "मोडरेसन ड्यासबोर्ड",
+    "backToDashboard": "ड्यासबोर्ड"
+  },
+  "moderatorPage": {
+    "heading": "मोडरेटर कन्सोल",
+    "description": "सर्कलहरू व्यवस्थापन गर्नुहोस्, संकेतहरूको समीक्षा गर्नुहोस् र समुदायलाई सुरक्षित राख्नुहोस्।",
+    "flagsFull": "जोखिम संकेतहरू",
+    "flagsShort": "संकेतहरू",
+    "circles": "सर्कलहरू",
+    "strikes": "स्ट्राइकहरू",
+    "logs": "लगहरू",
+    "couldNotLoad": "{{what}} लोड गर्न सकिएन",
+    "tryAgain": "कृपया फेरि प्रयास गर्नुहोस्।",
+    "flagResolved": "संकेत समाधान भयो",
+    "flagResolvedDescription": "जोखिम संकेतलाई समाधान भएको भनी चिन्ह लगाइएको छ।",
+    "genericError": "त्रुटि",
+    "failedToResolveFlag": "संकेत समाधान गर्न असफल भयो।",
+    "strikeAdded": "स्ट्राइक थपियो",
+    "strikeCount": "प्रयोगकर्तासँग अब {{count}} स्ट्राइक छन्।",
+    "failedToAddStrike": "स्ट्राइक थप्न असफल भयो।",
+    "alreadyObserving": "पहिले नै अवलोकन गर्दै",
+    "alreadyObservingDescription": "तपाईं यो सर्कलमा पहिले नै पर्यवेक्षक हुनुहुन्छ।",
+    "joinedAsObserver": "पर्यवेक्षकको रूपमा सामेल भयो",
+    "joinedAsObserverDescription": "अब तपाईं यो सर्कलको बैठक लिङ्कमा पहुँच गर्न सक्नुहुन्छ।",
+    "failedToJoinObserver": "पर्यवेक्षकको रूपमा सामेल हुन असफल भयो।",
+    "leftCircle": "सर्कल छोडियो",
+    "leftCircleDescription": "तपाईं अब यो सर्कलको अवलोकन गर्दै हुनुहुन्न।",
+    "failedToLeaveCircle": "सर्कल छोड्न असफल भयो।",
+    "noMeetingLink": "बैठक लिङ्क छैन",
+    "noMeetingLinkDescription": "यो सर्कलका लागि बैठक लिङ्क उपलब्ध छैन।",
+    "riskFlagsLoadLabel": "जोखिम संकेतहरू",
+    "moderationLogsLoadLabel": "मोडरेसन लगहरू",
+    "circlesLoadLabel": "सर्कलहरू"
+  },
+  "tabs": {
+    "flags": "जोखिम संकेतहरू",
+    "circles": "मेरा सर्कलहरू",
+    "strikes": "स्ट्राइकहरू",
+    "logs": "लगहरू"
+  },
+  "stats": {
+    "openFlags": "खुला संकेतहरू",
+    "assignedCircles": "तोकिएका सर्कलहरू",
+    "totalStrikes": "जम्मा स्ट्राइकहरू",
+    "resolvedToday": "आज समाधान भएका"
+  },
+  "flags": {
+    "title": "जोखिम संकेत लाइन",
+    "noFlags": "कुनै खुला संकेत छैन",
+    "priority": "प्राथमिकता",
+    "high": "उच्च",
+    "medium": "मध्यम",
+    "low": "न्यून",
+    "review": "समीक्षा गर्नुहोस्",
+    "resolve": "समाधान गर्नुहोस्",
+    "escalate": "एडमिनसम्म पुर्‍याउनुहोस्",
+    "user": "प्रयोगकर्ता",
+    "reason": "कारण",
+    "createdAt": "संकेत गरिएको समय",
+    "cardLabel": "जोखिम संकेत",
+    "active": "सक्रिय",
+    "userMeta": "प्रयोगकर्ता: {{id}}... • {{date}}",
+    "resolveDialogTitle": "जोखिम संकेत समाधान गर्नुहोस्",
+    "resolveDialogDescription": "यो संकेत कसरी समाधान गरियो भन्नेबारे नोटहरू थप्नुहोस्।",
+    "notesPlaceholder": "समाधानका नोटहरू (ऐच्छिक)...",
+    "cancel": "रद्द गर्नुहोस्",
+    "resolving": "समाधान हुँदैछ...",
+    "markResolved": "समाधान भएको चिन्ह लगाउनुहोस्"
+  },
+  "circles": {
+    "title": "तोकिएका सर्कलहरू",
+    "noCircles": "कुनै तोकिएको सर्कल छैन",
+    "nextSession": "अर्को सत्र",
+    "members": "सदस्यहरू",
+    "observe": "अवलोकन गर्नुहोस्",
+    "notes": "सत्रका नोटहरू"
+  },
+  "strikes": {
+    "title": "प्रयोगकर्ता स्ट्राइकहरू",
+    "issueStrike": "स्ट्राइक जारी गर्नुहोस्",
+    "reason": "कारण",
+    "violationType": "उल्लङ्घनको प्रकार",
+    "user": "प्रयोगकर्ता",
+    "issuedBy": "जारी गर्ने",
+    "issuedAt": "जारी गरिएको समय",
+    "noStrikes": "कुनै स्ट्राइक जारी गरिएको छैन"
+  },
+  "logs": {
+    "title": "मोडरेसन लगहरू",
+    "noLogs": "कुनै लग छैन",
+    "action": "कार्य",
+    "moderator": "मोडरेटर",
+    "timestamp": "समय",
+    "details": "विवरण"
+  },
+  "violations": {
+    "harassment": "उत्पीडन",
+    "spam": "स्प्याम",
+    "inappropriateContent": "अनुचित सामग्री",
+    "privacyViolation": "गोपनीयता उल्लङ्घन",
+    "other": "अन्य"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "मोडरेटर",
+    "roleShort": "मोड",
+    "dashboard": "ड्यासबोर्ड"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "सक्रिय जोखिम संकेतहरू",
+    "activeCircles": "सक्रिय सर्कलहरू",
+    "recentLogs": "हालका लगहरू",
+    "usersWithStrikes": "स्ट्राइक भएका प्रयोगकर्ताहरू"
+  },
+  "moderationLogsTab": {
+    "noLogs": "अहिलेसम्म कुनै मोडरेसन लग छैन।"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "कुनै सर्कल उपलब्ध छैन।"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "कुनै सक्रिय जोखिम संकेत छैन। धेरै राम्रो!"
+  },
+  "observableCircleCard": {
+    "observing": "अवलोकन गर्दै",
+    "members": "{{count}}/10",
+    "joinMeeting": "बैठकमा सामेल हुनुहोस्",
+    "leaving": "छोड्दै...",
+    "leave": "छोड्नुहोस्",
+    "joining": "सामेल हुँदै...",
+    "observe": "अवलोकन गर्नुहोस्"
+  },
+  "strikeUserCard": {
+    "defaultUser": "प्रयोगकर्ता",
+    "strikeCount_one": "{{count}} स्ट्राइक",
+    "strikeCount_other": "{{count}} स्ट्राइकहरू",
+    "addStrike": "स्ट्राइक थप्नुहोस्",
+    "confirmTitle": "स्ट्राइक थप्नुहोस्",
+    "confirmDescription": "के तपाईं {{name}} लाई स्ट्राइक थप्न निश्चित हुनुहुन्छ? उहाँसँग हाल {{count}} स्ट्राइक छन्।",
+    "defaultUserLower": "यो प्रयोगकर्ता",
+    "cancel": "रद्द गर्नुहोस्",
+    "adding": "थप्दै..."
+  },
+  "strikesTab": {
+    "noStrikes": "स्ट्राइक भएका कुनै प्रयोगकर्ता छैनन्।"
+  }
+}
