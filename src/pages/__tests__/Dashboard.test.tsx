@@ -37,6 +37,7 @@ const mockUseDashboardData = vi.fn();
 vi.mock("@/hooks/useDashboardData", () => ({
   useDashboardData: () => mockUseDashboardData(),
   calculateTodayCheckedIn: vi.fn(() => false),
+  getTodayCheckIn: vi.fn(() => null),
   calculateLastCheckInDaysAgo: vi.fn(() => 2),
   calculateWeeklyModuleStats: vi.fn(() => ({ thisWeek: 3, lastWeek: 2 })),
 }));
