@@ -41,7 +41,7 @@ interface Row extends JournalEntryRow {
   trigger_text?: string | null;
 }
 
-type Filter = 'all' | 'checkins' | 'journal' | 'ritual' | 'toolkit' | 'moments';
+type Filter = 'all' | 'checkins' | 'journal' | 'ritual' | 'toolkit' | 'moments' | 'saved';
 
 /** Which group of the history an entry belongs to. Reflections saved from a
  * Toolkit tool or a chosen Moment get their own "Toolkit" group instead of
@@ -109,7 +109,7 @@ export default function History() {
 
   const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
-    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments'
+    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments' || tabParam === 'saved'
       ? tabParam
       : 'all';
 
@@ -205,7 +205,8 @@ export default function History() {
     { id: 'moments', label: t('historyPage.filters.moments') },
     { id: 'journal', label: t('historyPage.filters.journal') },
     { id: 'ritual', label: t('historyPage.filters.ritual') },
-    { id: 'toolkit', label: t('historyPage.filters.toolkit') },
+    { id: 'toolkit', label: 'Toolkit' },
+    { id: 'saved', label: 'Saved' },
   ];
 
   if (authLoading) {
@@ -269,10 +270,10 @@ export default function History() {
             })}
           </div>
 
-          {filter === 'toolkit' && <SavedExercisesList />}
+          {filter === 'saved' && <SavedExercisesList />}
 
           {/* Timeline */}
-          {loading ? (
+          {filter === 'saved' ? null : loading ? (
             <p className="font-display italic text-sm text-ink-muted text-center py-10">
               {t('historyPage.gathering')}
             </p>

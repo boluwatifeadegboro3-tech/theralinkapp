@@ -968,7 +968,9 @@
     "riskSignals": "Risksignaler",
     "mentions": "{{count}} omnämnanden",
     "protectiveFactors": "Skyddsfaktorer",
-    "basedOn": "Baserat på {{count}} delad(e) incheckning{{plural}} de senaste {{range}} dagarna."
+    "basedOn": "Baserat på {{count}} delade incheckningar de senaste {{range}} dagarna.",
+    "basedOn_one": "Baserat på {{count}} delad incheckning de senaste {{range}} dagarna.",
+    "basedOn_other": "Baserat på {{count}} delade incheckningar de senaste {{range}} dagarna."
   },
   "clientPatternDetection": {
     "title": "Upptäckta mönster",
@@ -1182,7 +1184,9 @@
     "connectionLabel": "Anslutning",
     "sessionLabel": "Session",
     "requestSuffix": "förfrågan",
-    "timesProposed": "{{count}} gång{{plural}} föreslagen",
+    "timesProposed": "{{count}} tider föreslagna",
+    "timesProposed_one": "{{count}} tid föreslagen",
+    "timesProposed_other": "{{count}} tider föreslagna",
     "viewRequest": "Visa förfrågan",
     "accept": "Acceptera",
     "decline": "Avböj",

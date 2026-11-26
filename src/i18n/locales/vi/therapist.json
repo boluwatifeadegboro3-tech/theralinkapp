@@ -950,7 +950,9 @@
     "riskSignals": "Tín hiệu rủi ro",
     "mentions": "{{count}} lần nhắc đến",
     "protectiveFactors": "Yếu tố bảo vệ",
-    "basedOn": "Dựa trên {{count}} lượt điểm danh được chia sẻ{{plural}} trong {{range}} ngày qua."
+    "basedOn": "Dựa trên {{count}} lượt điểm danh được chia sẻ trong {{range}} ngày qua.",
+    "basedOn_one": "Dựa trên {{count}} lượt điểm danh được chia sẻ trong {{range}} ngày qua.",
+    "basedOn_other": "Dựa trên {{count}} lượt điểm danh được chia sẻ trong {{range}} ngày qua."
   },
   "clientPatternDetection": {
     "title": "Khuôn mẫu đã phát hiện",
@@ -1175,6 +1177,8 @@
     "sessionLabel": "Buổi trị liệu",
     "requestSuffix": "yêu cầu",
     "timesProposed": "{{count}} lần được đề xuất",
+    "timesProposed_one": "{{count}} lần được đề xuất",
+    "timesProposed_other": "{{count}} lần được đề xuất",
     "viewRequest": "Xem yêu cầu",
     "accept": "Chấp nhận",
     "decline": "Từ chối",

@@ -968,7 +968,9 @@
     "riskSignals": "خطرے کے اشارے",
     "mentions": "{{count}} ذکر",
     "protectiveFactors": "حفاظتی عوامل",
-    "basedOn": "گزشتہ {{range}} دنوں میں شیئر کردہ {{count}} چیک ان{{plural}} کی بنیاد پر۔"
+    "basedOn": "گزشتہ {{range}} دنوں میں شیئر کردہ {{count}} چیک ان کی بنیاد پر۔",
+    "basedOn_one": "گزشتہ {{range}} دنوں میں شیئر کردہ {{count}} چیک ان کی بنیاد پر۔",
+    "basedOn_other": "گزشتہ {{range}} دنوں میں شیئر کردہ {{count}} چیک ان کی بنیاد پر۔"
   },
   "clientPatternDetection": {
     "title": "دریافت شدہ رویے",
@@ -1183,6 +1185,8 @@
     "sessionLabel": "سیشن",
     "requestSuffix": "درخواست",
     "timesProposed": "{{count}} بار تجویز کیا گیا",
+    "timesProposed_one": "{{count}} بار تجویز کیا گیا",
+    "timesProposed_other": "{{count}} بار تجویز کیا گیا",
     "viewRequest": "درخواست دیکھیں",
     "accept": "قبول کریں",
     "decline": "مسترد کریں",

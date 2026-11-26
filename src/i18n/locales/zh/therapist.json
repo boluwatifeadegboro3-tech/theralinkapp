@@ -950,7 +950,9 @@
     "riskSignals": "风险信号",
     "mentions": "提及 {{count}} 次",
     "protectiveFactors": "保护性因素",
-    "basedOn": "基于过去 {{range}} 天内共享的 {{count}} 次签到{{plural}}。"
+    "basedOn": "基于过去 {{range}} 天内共享的 {{count}} 次签到。",
+    "basedOn_one": "基于过去 {{range}} 天内共享的 {{count}} 次签到。",
+    "basedOn_other": "基于过去 {{range}} 天内共享的 {{count}} 次签到。"
   },
   "clientPatternDetection": {
     "title": "已发现的模式",
@@ -1174,7 +1176,9 @@
     "connectionLabel": "连接",
     "sessionLabel": "疗程",
     "requestSuffix": "请求",
-    "timesProposed": "提议了 {{count}} 个时间{{plural}}",
+    "timesProposed": "提议了 {{count}} 个时间",
+    "timesProposed_one": "提议了 {{count}} 个时间",
+    "timesProposed_other": "提议了 {{count}} 个时间",
     "viewRequest": "查看请求",
     "accept": "接受",
     "decline": "拒绝",

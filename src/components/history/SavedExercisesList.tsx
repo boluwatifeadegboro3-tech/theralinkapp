@@ -5,6 +5,8 @@ import { ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toolRouteInfo, toolEntryPreview } from '@/lib/toolRoutes';
+import { BrandLoader } from '@/components/BrandLoader';
+import { Button } from '@/components/ui/button';
 
 interface Entry { id: string; tool_type: string; entry_data: unknown; created_at: string | null; updated_at: string | null }
 
@@ -13,6 +15,8 @@ export function SavedExercisesList() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [rows, setRows] = useState<Entry[] | null>(null);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     if (!user) return;
@@ -21,16 +25,18 @@ export function SavedExercisesList() {
       .select('id, tool_type, entry_data, created_at, updated_at')
       .eq('user_id', user.id).is('dismissed_at', null)
       .order('updated_at', { ascending: false }).limit(50)
-      .then(({ data }) => { if (alive) setRows((data as Entry[]) ?? []); });
+      .then(({ data, error: fetchError }) => { if (alive) { setError(Boolean(fetchError)); setRows((data as Entry[]) ?? []); } });
     return () => { alive = false; };
-  }, [user]);
+  }, [user, retry]);
 
   const items = (rows ?? []).map((r) => ({ r, info: toolRouteInfo(t, r.tool_type) })).filter((x) => x.info.isTool);
-  if (!rows || items.length === 0) return null;
+  if (!rows) return <BrandLoader className="h-6 w-6" />;
+  if (error) return <div role="alert" className="space-y-3 py-5"><p className="text-sm text-muted-foreground">Unable to load your saved exercises.</p><Button variant="outline" onClick={() => { setRows(null); setRetry((v) => v + 1); }}>Try again</Button></div>;
+  if (items.length === 0) return <p className="py-6 text-sm text-muted-foreground">No saved exercises yet.</p>;
 
   return (
     <section className="mb-8" aria-labelledby="saved-exercises-heading">
-      <h2 id="saved-exercises-heading" className="mb-3 text-[10px] font-bold tracking-[0.22em] text-sage uppercase">
+      <h2 id="saved-exercises-heading" className="mb-3 text-base font-medium text-foreground">
         Saved exercises
       </h2>
       <ul className="space-y-2">
@@ -39,7 +45,7 @@ export function SavedExercisesList() {
           const when = r.updated_at || r.created_at;
           return (
             <li key={r.id}>
-              <Link to={info.route} className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link to={`${info.route}${info.route.includes('?') ? '&' : '?'}entryId=${encodeURIComponent(r.id)}`} className="flex items-center gap-3 rounded-lg border border-card-border bg-card px-4 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium text-foreground">{info.label}</span>
                   {preview && <span className="mt-0.5 block truncate text-sm text-muted-foreground">{preview}</span>}
