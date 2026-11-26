@@ -29,7 +29,12 @@
     "reflections": "சிந்தனைகள்",
     "progress": "முன்னேற்றம்",
     "history": "வரலாறு",
-    "getHelpNow": "இப்போதே உதவி பெறுங்கள்"
+    "getHelpNow": "இப்போதே உதவி பெறுங்கள்",
+    "menu": "பட்டி",
+    "getSupportNow": "இப்போதே ஆதரவு பெறுங்கள்",
+    "getSupportHint": "உதவி எண்களும் அமைதிப்படுத்தும் கருவிகளும்",
+    "support": "ஆதரவு",
+    "more": "மேலும்"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "சிகிச்சையாளர் விவரங்களைக் காட்டு/மறை",
