@@ -950,7 +950,9 @@
     "riskSignals": "Risk sinyalleri",
     "mentions": "{{count}} bahsedilme",
     "protectiveFactors": "Koruyucu faktörler",
-    "basedOn": "Son {{range}} gün içindeki {{count}} paylaşılan check-in{{plural}} temel alınarak."
+    "basedOn": "Son {{range}} gün içindeki {{count}} paylaşılan check-in temel alınarak.",
+    "basedOn_one": "Son {{range}} gün içindeki {{count}} paylaşılan check-in temel alınarak.",
+    "basedOn_other": "Son {{range}} gün içindeki {{count}} paylaşılan check-in temel alınarak."
   },
   "clientPatternDetection": {
     "title": "Tespit Edilen Örüntüler",
@@ -1174,7 +1176,9 @@
     "connectionLabel": "Bağlantı",
     "sessionLabel": "Seans",
     "requestSuffix": "isteği",
-    "timesProposed": "{{count}} zaman{{plural}} önerildi",
+    "timesProposed": "{{count}} zaman önerildi",
+    "timesProposed_one": "{{count}} zaman önerildi",
+    "timesProposed_other": "{{count}} zaman önerildi",
     "viewRequest": "İsteği görüntüle",
     "accept": "Kabul Et",
     "decline": "Reddet",

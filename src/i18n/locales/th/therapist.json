@@ -950,7 +950,9 @@
     "riskSignals": "สัญญาณความเสี่ยง",
     "mentions": "ถูกกล่าวถึง {{count}} ครั้ง",
     "protectiveFactors": "ปัจจัยปกป้อง",
-    "basedOn": "อิงจากการเช็กอินที่แชร์ไว้ {{count}} ครั้ง{{plural}} ใน {{range}} วันที่ผ่านมา"
+    "basedOn": "อิงจากการเช็กอินที่แชร์ไว้ {{count}} ครั้ง ใน {{range}} วันที่ผ่านมา",
+    "basedOn_one": "อิงจากการเช็กอินที่แชร์ไว้ {{count}} ครั้ง ใน {{range}} วันที่ผ่านมา",
+    "basedOn_other": "อิงจากการเช็กอินที่แชร์ไว้ {{count}} ครั้ง ใน {{range}} วันที่ผ่านมา"
   },
   "clientPatternDetection": {
     "title": "รูปแบบที่ตรวจพบ",
@@ -1174,7 +1176,9 @@
     "connectionLabel": "Connection",
     "sessionLabel": "Session",
     "requestSuffix": "request",
-    "timesProposed": "เสนอเวลาไว้ {{count}} ครั้ง{{plural}}",
+    "timesProposed": "เสนอเวลาไว้ {{count}} ครั้ง",
+    "timesProposed_one": "เสนอเวลาไว้ {{count}} ครั้ง",
+    "timesProposed_other": "เสนอเวลาไว้ {{count}} ครั้ง",
     "viewRequest": "ดูคำขอ",
     "accept": "Accept",
     "decline": "Decline",

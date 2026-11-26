@@ -950,7 +950,9 @@
     "riskSignals": "リスクのサイン",
     "mentions": "{{count}}回言及",
     "protectiveFactors": "保護要因",
-    "basedOn": "過去{{range}}日間に共有された{{count}}件のチェックインに基づいています。"
+    "basedOn": "過去{{range}}日間に共有された{{count}}件のチェックインに基づいています。",
+    "basedOn_one": "過去{{range}}日間に共有された{{count}}件のチェックインに基づいています。",
+    "basedOn_other": "過去{{range}}日間に共有された{{count}}件のチェックインに基づいています。"
   },
   "clientPatternDetection": {
     "title": "検出されたパターン",
@@ -1175,6 +1177,8 @@
     "sessionLabel": "セッション",
     "requestSuffix": "リクエスト",
     "timesProposed": "{{count}}件の日時を提案",
+    "timesProposed_one": "{{count}}件の日時を提案",
+    "timesProposed_other": "{{count}}件の日時を提案",
     "viewRequest": "リクエストを見る",
     "accept": "承諾",
     "decline": "辞退",

@@ -968,7 +968,9 @@
     "riskSignals": "Viashiria vya Hatari",
     "mentions": "kutajwa {{count}}",
     "protectiveFactors": "Vigezo vya Ulinzi",
-    "basedOn": "Kulingana na kujisajili {{count}} kilichoshirikiwa{{plural}} katika siku {{range}} zilizopita."
+    "basedOn": "Kulingana na kujisajili {{count}} kilichoshirikiwa katika siku {{range}} zilizopita.",
+    "basedOn_one": "Kulingana na kujisajili {{count}} kilichoshirikiwa katika siku {{range}} zilizopita.",
+    "basedOn_other": "Kulingana na kujisajili {{count}} kilichoshirikiwa katika siku {{range}} zilizopita."
   },
   "clientPatternDetection": {
     "title": "Mielekeo Iliyogundulika",
@@ -1182,7 +1184,9 @@
     "connectionLabel": "Muunganiko",
     "sessionLabel": "Kipindi",
     "requestSuffix": "ombi",
-    "timesProposed": "muda {{count}}{{plural}} ulipendekezwa",
+    "timesProposed": "muda {{count}} ulipendekezwa",
+    "timesProposed_one": "muda {{count}} ulipendekezwa",
+    "timesProposed_other": "muda {{count}} ulipendekezwa",
     "viewRequest": "Tazama ombi",
     "accept": "Kubali",
     "decline": "Kataa",

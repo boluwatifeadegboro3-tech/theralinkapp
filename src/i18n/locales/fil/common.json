@@ -29,7 +29,12 @@
     "reflections": "Mga Pagninilay",
     "progress": "Progreso",
     "history": "Kasaysayan",
-    "getHelpNow": "Humingi ng tulong ngayon"
+    "getHelpNow": "Humingi ng tulong ngayon",
+    "menu": "Menu",
+    "getSupportNow": "Humingi ng suporta ngayon",
+    "getSupportHint": "Mga helpline at mga tool na pampakalma",
+    "support": "Suporta",
+    "more": "Iba pa"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "I-toggle ang mga detalye ng therapist",

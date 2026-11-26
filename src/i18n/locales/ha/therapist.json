@@ -968,7 +968,9 @@
     "riskSignals": "Alamun haɗari",
     "mentions": "{{count}} ambato",
     "protectiveFactors": "Abubuwan kariya",
-    "basedOn": "Bisa rajistoci {{count}} da aka raba{{plural}} a kwanaki {{range}} da suka gabata."
+    "basedOn": "Bisa rajistoci {{count}} da aka raba a kwanaki {{range}} da suka gabata.",
+    "basedOn_one": "Bisa rajistoci {{count}} da aka raba a kwanaki {{range}} da suka gabata.",
+    "basedOn_other": "Bisa rajistoci {{count}} da aka raba a kwanaki {{range}} da suka gabata."
   },
   "clientPatternDetection": {
     "title": "Alamun Da Aka Gano",
@@ -1182,7 +1184,9 @@
     "connectionLabel": "Haɗi",
     "sessionLabel": "Zaman",
     "requestSuffix": "buƴata",
-    "timesProposed": "{{count}} lokaci{{plural}} an shawarta",
+    "timesProposed": "{{count}} lokaci an shawarta",
+    "timesProposed_one": "{{count}} lokaci an shawarta",
+    "timesProposed_other": "{{count}} lokaci an shawarta",
     "viewRequest": "Duba buƴata",
     "accept": "Karɴa",
     "decline": "Ƴi",

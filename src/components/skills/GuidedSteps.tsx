@@ -15,8 +15,15 @@ const PACES: Record<Pace, { rate: number; pauseMs: number }> = {
 
 function pickSoftVoice(): SpeechSynthesisVoice | undefined {
   const voices = window.speechSynthesis?.getVoices() ?? [];
-  const lang = document.documentElement.lang || 'en';
-  const same = voices.filter((v) => v.lang?.toLowerCase().startsWith(lang.slice(0, 2)));
+  // Compare base language subtags, not the first two letters: 3-letter codes
+  // such as 'fil' would otherwise match Finnish ('fi-FI') voices. Some
+  // platforms still label Filipino voices with the older 'tl' code.
+  const baseOf = (code: string) => {
+    const base = code.toLowerCase().split(/[-_]/)[0];
+    return base === 'tl' ? 'fil' : base;
+  };
+  const lang = baseOf(document.documentElement.lang || 'en');
+  const same = voices.filter((v) => v.lang && baseOf(v.lang) === lang);
   const pool = same.length ? same : voices;
   // Prefer the higher-quality "Natural"/"Neural"/"Online" voices Chrome and
   // Edge expose where available — they sound noticeably less robotic than

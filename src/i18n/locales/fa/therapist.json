@@ -978,7 +978,9 @@
     "riskSignals": "نشانه‌های خطر",
     "mentions": "{{count}} مورد اشاره",
     "protectiveFactors": "عوامل محافظتی",
-    "basedOn": "بر اساس {{count}} ثبت حال{{plural}} به اشتراک گذاشته‌شده در {{range}} روز گذشته."
+    "basedOn": "بر اساس {{count}} ثبت حال به اشتراک گذاشته‌شده در {{range}} روز گذشته.",
+    "basedOn_one": "بر اساس {{count}} ثبت حال به اشتراک گذاشته‌شده در {{range}} روز گذشته.",
+    "basedOn_other": "بر اساس {{count}} ثبت حال به اشتراک گذاشته‌شده در {{range}} روز گذشته."
   },
   "clientPatternDetection": {
     "title": "الگوهای شناسایی‌شده",
@@ -1206,7 +1208,9 @@
     "connectionLabel": "اتصال",
     "sessionLabel": "جلسه",
     "requestSuffix": "درخواست",
-    "timesProposed": "{{count}} زمان{{plural}} پیشنهادی",
+    "timesProposed": "{{count}} زمان پیشنهادی",
+    "timesProposed_one": "{{count}} زمان پیشنهادی",
+    "timesProposed_other": "{{count}} زمان پیشنهادی",
     "viewRequest": "مشاهدهٔ درخواست",
     "accept": "پذیرفتن",
     "decline": "رد کردن",

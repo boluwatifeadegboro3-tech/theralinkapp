@@ -2839,7 +2839,8 @@
     "today": "Ngayong araw",
     "yourSupport": "Ang iyong suporta",
     "explore": "Tuklasin",
-    "crisisTileDesc": "Agarang suporta"
+    "crisisTileDesc": "Agarang suporta",
+    "notEmergency": "Hindi binabantayan ang Theralink at hindi ito serbisyong pang-emergency. Kung nasa panganib ka, tumawag sa iyong lokal na numerong pang-emergency."
   },
   "supportPage": {
     "meta": {
