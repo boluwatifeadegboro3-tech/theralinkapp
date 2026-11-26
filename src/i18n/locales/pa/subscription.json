@@ -1,0 +1,142 @@
+{
+  "plans": {
+    "free": "ਮੁਫ਼ਤ",
+    "premium": "ਪ੍ਰੀਮੀਅਮ",
+    "premiumAnnual": "ਪ੍ਰੀਮੀਅਮ ਸਾਲਾਨਾ"
+  },
+  "features": {
+    "basicCheckins": "ਪ੍ਰਤੀ ਦਿਨ 3 Thera ਚੈੱਕ-ਇਨ",
+    "basicGrounding": "ਮੁੱਖ ਗਰਾਊਂਡਿੰਗ ਅਤੇ ਸਾਹ ਲੈਣ ਦੇ ਟੂਲ",
+    "breathPacing": "ਸਾਹ ਦੀ ਰਫ਼ਤਾਰ ਦੇ ਅਭਿਆਸ",
+    "readOnlyContent": "ਮਾਨਸਿਕ ਸਿਹਤ ਸਰੋਤ ਲਾਇਬ੍ਰੇਰੀ",
+    "limitedSpiral": "ਪ੍ਰਤੀ ਦਿਨ 1 Spiral Interruption",
+    "limitedCalmNow": "ਪ੍ਰਤੀ ਦਿਨ 2 Calm-Now ਸੈਸ਼ਨ",
+    "unlimitedAI": "ਅਸੀਮਤ Thera। ਤੁਹਾਡਾ AI ਸਾਥੀ ਤੁਹਾਨੂੰ ਯਾਦ ਰੱਖਦਾ ਹੈ",
+    "fullSpiral": "ਤੁਰੰਤ Spiral Interruption। ਕਦੇ ਵੀ, ਅਸੀਮਤ",
+    "unlimitedCalmNow": "ਮੰਗ 'ਤੇ Calm-Now। ਕੋਈ ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਨਹੀਂ",
+    "personalizedRegulation": "ਨਿੱਜੀ ਨਿਯੰਤਰਣ। ਜੋ ਤੁਹਾਡੇ ਲਈ ਕੰਮ ਕਰਦਾ ਹੈ ਉਸ ਅਨੁਸਾਰ ਤਿਆਰ",
+    "contextAware": "ਸੰਦਰਭ ਨੂੰ ਸਮਝਣ ਵਾਲੇ ਜਵਾਬ ਜੋ ਤੁਹਾਡੇ ਤੋਂ ਸਿੱਖਦੇ ਹਨ",
+    "nightMode": "ਰਾਤ ਵੇਲੇ ਸਹਾਇਤਾ। ਜਦੋਂ ਸਭ ਤੋਂ ਔਖਾ ਹੋਵੇ ਉਦੋਂ ਹਮੇਸ਼ਾ ਮੌਜੂਦ",
+    "humanCoaching": "ਇੱਕ-ਨਾਲ-ਇੱਕ ਮਨੁੱਖੀ ਕੋਚਿੰਗ ਤੱਕ ਪਹੁੰਚ",
+    "prioritySupport": "ਤਰਜੀਹੀ ਸਹਾਇਤਾ ਅਤੇ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਤੱਕ ਜਲਦੀ ਪਹੁੰਚ",
+    "fourMonthsFree": "4 ਮਹੀਨੇ ਮੁਫ਼ਤ। ਸਭ ਤੋਂ ਵਧੀਆ ਮੁੱਲ"
+  },
+  "upgrade": {
+    "title": "ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
+    "subtitle": "ਆਪਣੀ ਪੂਰੀ ਮਾਨਸਿਕ ਤੰਦਰੁਸਤੀ ਟੂਲਕਿੱਟ ਅਨਲੌਕ ਕਰੋ",
+    "monthly": "ਮਹੀਨਾਵਾਰ",
+    "yearly": "ਸਾਲਾਨਾ",
+    "save": "{{percent}}% ਬਚਾਓ",
+    "perMonth": "/ਮਹੀਨਾ",
+    "perYear": "/ਸਾਲ",
+    "subscribe": "ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ",
+    "currentPlan": "ਮੌਜੂਦਾ ਪਲਾਨ",
+    "earlyBird": "ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ"
+  },
+  "gate": {
+    "title": "ਪ੍ਰੀਮੀਅਮ ਵਿਸ਼ੇਸ਼ਤਾ",
+    "description": "ਇਸ ਵਿਸ਼ੇਸ਼ਤਾ ਲਈ ਪ੍ਰੀਮੀਅਮ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੀ ਲੋੜ ਹੈ",
+    "unlock": "ਪ੍ਰੀਮੀਅਮ ਨਾਲ ਅਨਲੌਕ ਕਰੋ",
+    "learnMore": "ਹੋਰ ਜਾਣੋ"
+  },
+  "limit": {
+    "title": "ਵਰਤੋਂ ਦੀ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ",
+    "aiMessages": "ਤੁਸੀਂ ਅੱਜ ਲਈ ਆਪਣੇ Thera ਚੈੱਕ-ਇਨ ਵਰਤ ਲਏ ਹਨ",
+    "spiral": "ਤੁਸੀਂ ਆਪਣੀ ਰੋਜ਼ਾਨਾ Spiral Interruption ਸੀਮਾ 'ਤੇ ਪਹੁੰਚ ਗਏ ਹੋ",
+    "calmNow": "ਤੁਸੀਂ ਆਪਣੀ ਰੋਜ਼ਾਨਾ Calm-Now ਸੀਮਾ 'ਤੇ ਪਹੁੰਚ ਗਏ ਹੋ",
+    "upgradePrompt": "ਅਸੀਮਤ ਪਹੁੰਚ ਲਈ ਅੱਪਗ੍ਰੇਡ ਕਰੋ"
+  },
+  "manage": {
+    "title": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ",
+    "currentPlan": "ਮੌਜੂਦਾ ਪਲਾਨ",
+    "nextBilling": "ਅਗਲੀ ਬਿਲਿੰਗ ਮਿਤੀ",
+    "cancel": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਰੱਦ ਕਰੋ",
+    "resume": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
+    "updatePayment": "ਭੁਗਤਾਨ ਵਿਧੀ ਅੱਪਡੇਟ ਕਰੋ"
+  },
+  "referral": {
+    "title": "ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਸੱਦਾ ਦਿਓ",
+    "description": "ਸਾਈਨ ਅੱਪ ਕਰਨ ਵਾਲੇ ਹਰ ਦੋਸਤ ਲਈ {{days}} ਦਿਨ ਮੁਫ਼ਤ ਪ੍ਰਾਪਤ ਕਰੋ",
+    "yourCode": "ਤੁਹਾਡਾ ਰੈਫ਼ਰਲ ਕੋਡ",
+    "copy": "ਕੋਡ ਕਾਪੀ ਕਰੋ",
+    "copied": "ਕਾਪੀ ਹੋ ਗਿਆ!",
+    "share": "ਸਾਂਝਾ ਕਰੋ",
+    "referrals": "ਤੁਹਾਡੇ ਰੈਫ਼ਰਲ",
+    "pending": "ਬਕਾਇਆ",
+    "converted": "ਬਦਲੇ ਗਏ"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiral Interruption",
+        "benefit": "ਜਦੋਂ ਤੁਹਾਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਲੋੜ ਹੋਵੇ ਉਦੋਂ ਅਸੀਮਤ ਸੰਕਟ ਸਹਾਇਤਾ"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "ਅਸੀਮਤ ਨਿੱਜੀ ਸ਼ਾਂਤ ਕਰਨ ਵਾਲੀਆਂ ਤਕਨੀਕਾਂ"
+      },
+      "aiChat": {
+        "title": "AI ਚੈੱਕ-ਇਨ",
+        "benefit": "ਤੁਹਾਡੇ AI ਸਾਥੀ ਨਾਲ ਅਸੀਮਤ ਗੱਲਬਾਤ"
+      }
+    },
+    "dailyLimitReached": "ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ",
+    "usedAllowance": "ਤੁਸੀਂ ਆਪਣਾ ਰੋਜ਼ਾਨਾ {{feature}} ਕੋਟਾ ਵਰਤ ਲਿਆ ਹੈ।",
+    "resetsIn_one": "{{count}} ਘੰਟੇ ਵਿੱਚ ਰੀਸੈੱਟ ਹੋਵੇਗਾ",
+    "resetsIn_other": "{{count}} ਘੰਟਿਆਂ ਵਿੱਚ ਰੀਸੈੱਟ ਹੋਵੇਗਾ",
+    "upgradeToPremium": "ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
+    "monthly": "ਮਹੀਨਾਵਾਰ",
+    "annual": "ਸਾਲਾਨਾ",
+    "perYear": "/ਸਾਲ",
+    "maybeLater": "ਸ਼ਾਇਦ ਬਾਅਦ ਵਿੱਚ"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "ਗਲਤੀ",
+    "checkoutErrorDesc": "ਚੈੱਕਆਊਟ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "manageErrorDesc": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਪ੍ਰਬੰਧਨ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ।",
+    "premiumActive": "ਪ੍ਰੀਮੀਅਮ ਸਰਗਰਮ ਹੈ",
+    "renewsOn": "{{date}} ਨੂੰ ਨਵਿਆਇਆ ਜਾਵੇਗਾ",
+    "manageSubscription": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ",
+    "upgradeToPremium": "ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
+    "unlimitedAiChat": "ਅਸੀਮਤ AI ਚੈਟ ਅਤੇ ਹੋਰ ਬਹੁਤ ਕੁਝ",
+    "upgrade": "ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
+    "premium": "ਪ੍ਰੀਮੀਅਮ",
+    "monthly": "ਮਹੀਨਾਵਾਰ",
+    "annual": "ਸਾਲਾਨਾ",
+    "perMonth": "/ਮਹੀਨਾ",
+    "perYear": "/ਸਾਲ",
+    "subscribeMonthly": "ਮਹੀਨਾਵਾਰ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ",
+    "subscribeAnnually": "ਸਾਲਾਨਾ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "ਯਾਦਦਾਸ਼ਤ ਵਾਲੀ ਅਸੀਮਤ AI ਕੋਚਿੰਗ",
+      "unlimitedSpiralCalmNow": "ਅਸੀਮਤ Spiral Interruption ਅਤੇ Calm-Now",
+      "contextAware": "ਸੰਦਰਭ ਨੂੰ ਸਮਝਣ ਵਾਲੇ ਨਿੱਜੀ ਜਵਾਬ",
+      "nightMode": "ਰਾਤ ਵਾਲਾ ਮੋਡ",
+      "priorityAccess": "ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਤੱਕ ਤਰਜੀਹੀ ਪਹੁੰਚ"
+    },
+    "welcomeTitle": "ਪ੍ਰੀਮੀਅਮ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ! 🎉",
+    "thankYou": "ਸਬਸਕ੍ਰਾਈਬ ਕਰਨ ਲਈ ਧੰਨਵਾਦ! ਹੁਣ ਤੁਹਾਡੇ ਕੋਲ ਸਾਰੀਆਂ ਪ੍ਰੀਮੀਅਮ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਤੱਕ ਪਹੁੰਚ ਹੈ।",
+    "unlockedFeatures": "ਤੁਹਾਡੀਆਂ ਅਨਲੌਕ ਹੋਈਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ:",
+    "receiptNotice": "Stripe ਵੱਲੋਂ ਤੁਹਾਡੀ ਈਮੇਲ 'ਤੇ ਰਸੀਦ ਭੇਜ ਦਿੱਤੀ ਗਈ ਹੈ।",
+    "tryAiCoaching": "ਹੁਣੇ AI ਕੋਚਿੰਗ ਅਜ਼ਮਾਓ",
+    "continueToDashboard": "ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਜਾਰੀ ਰੱਖੋ"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ",
+    "usedAllMessages": "ਤੁਸੀਂ ਅੱਜ ਲਈ ਸਾਰੇ {{limit}} ਮੁਫ਼ਤ AI ਸੁਨੇਹੇ ਵਰਤ ਲਏ ਹਨ। ਅਸੀਮਤ ਗੱਲਬਾਤ ਲਈ ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ।",
+    "upgradeToPremium": "ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
+    "messagesLeft_one": "ਅੱਜ {{count}} ਸੁਨੇਹਾ ਬਾਕੀ ਹੈ",
+    "messagesLeft_other": "ਅੱਜ {{count}} ਸੁਨੇਹੇ ਬਾਕੀ ਹਨ",
+    "upgrade": "ਅੱਪਗ੍ਰੇਡ ਕਰੋ"
+  },
+  "page": {
+    "meta": {
+      "title": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ | Theralink",
+      "description": "ਆਪਣੀ Theralink ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ।"
+    },
+    "backToDashboard": "ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਵਾਪਸ ਜਾਓ",
+    "heading": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ"
+  }
+}
