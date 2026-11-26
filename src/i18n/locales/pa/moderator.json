@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "ਮਾਡਰੇਸ਼ਨ ਡੈਸ਼ਬੋਰਡ",
+    "backToDashboard": "ਡੈਸ਼ਬੋਰਡ"
+  },
+  "moderatorPage": {
+    "heading": "ਮਾਡਰੇਟਰ ਕੰਸੋਲ",
+    "description": "ਸਰਕਲਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ, ਨਿਸ਼ਾਨਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ, ਅਤੇ ਭਾਈਚਾਰੇ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖੋ।",
+    "flagsFull": "ਜੋਖਮ ਨਿਸ਼ਾਨ",
+    "flagsShort": "ਨਿਸ਼ਾਨ",
+    "circles": "ਸਰਕਲ",
+    "strikes": "ਸਟ੍ਰਾਈਕ",
+    "logs": "ਲੌਗ",
+    "couldNotLoad": "{{what}} ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ",
+    "tryAgain": "ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "flagResolved": "ਨਿਸ਼ਾਨ ਹੱਲ ਹੋ ਗਿਆ",
+    "flagResolvedDescription": "ਜੋਖਮ ਨਿਸ਼ਾਨ ਨੂੰ ਹੱਲ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।",
+    "genericError": "ਗਲਤੀ",
+    "failedToResolveFlag": "ਨਿਸ਼ਾਨ ਹੱਲ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
+    "strikeAdded": "ਸਟ੍ਰਾਈਕ ਜੋੜੀ ਗਈ",
+    "strikeCount": "ਵਰਤੋਂਕਾਰ ਦੀਆਂ ਹੁਣ {{count}} ਸਟ੍ਰਾਈਕਾਂ ਹਨ।",
+    "failedToAddStrike": "ਸਟ੍ਰਾਈਕ ਨਹੀਂ ਜੋੜੀ ਜਾ ਸਕੀ।",
+    "alreadyObserving": "ਪਹਿਲਾਂ ਹੀ ਨਿਗਰਾਨੀ ਕਰ ਰਹੇ ਹੋ",
+    "alreadyObservingDescription": "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਸ ਸਰਕਲ ਵਿੱਚ ਨਿਗਰਾਨ ਹੋ।",
+    "joinedAsObserver": "ਨਿਗਰਾਨ ਵਜੋਂ ਸ਼ਾਮਲ ਹੋਏ",
+    "joinedAsObserverDescription": "ਹੁਣ ਤੁਸੀਂ ਇਸ ਸਰਕਲ ਦੇ ਮੀਟਿੰਗ ਲਿੰਕ ਤੱਕ ਪਹੁੰਚ ਸਕਦੇ ਹੋ।",
+    "failedToJoinObserver": "ਨਿਗਰਾਨ ਵਜੋਂ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋ ਸਕੇ।",
+    "leftCircle": "ਸਰਕਲ ਛੱਡ ਦਿੱਤਾ",
+    "leftCircleDescription": "ਤੁਸੀਂ ਹੁਣ ਇਸ ਸਰਕਲ ਦੀ ਨਿਗਰਾਨੀ ਨਹੀਂ ਕਰ ਰਹੇ।",
+    "failedToLeaveCircle": "ਸਰਕਲ ਛੱਡਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+    "noMeetingLink": "ਕੋਈ ਮੀਟਿੰਗ ਲਿੰਕ ਨਹੀਂ",
+    "noMeetingLinkDescription": "ਇਸ ਸਰਕਲ ਲਈ ਮੀਟਿੰਗ ਲਿੰਕ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+    "riskFlagsLoadLabel": "ਜੋਖਮ ਨਿਸ਼ਾਨ",
+    "moderationLogsLoadLabel": "ਮਾਡਰੇਸ਼ਨ ਲੌਗ",
+    "circlesLoadLabel": "ਸਰਕਲ"
+  },
+  "tabs": {
+    "flags": "ਜੋਖਮ ਨਿਸ਼ਾਨ",
+    "circles": "ਮੇਰੇ ਸਰਕਲ",
+    "strikes": "ਸਟ੍ਰਾਈਕ",
+    "logs": "ਲੌਗ"
+  },
+  "stats": {
+    "openFlags": "ਖੁੱਲ੍ਹੇ ਨਿਸ਼ਾਨ",
+    "assignedCircles": "ਸੌਂਪੇ ਗਏ ਸਰਕਲ",
+    "totalStrikes": "ਕੁੱਲ ਸਟ੍ਰਾਈਕ",
+    "resolvedToday": "ਅੱਜ ਹੱਲ ਕੀਤੇ"
+  },
+  "flags": {
+    "title": "ਜੋਖਮ ਨਿਸ਼ਾਨ ਕਤਾਰ",
+    "noFlags": "ਕੋਈ ਖੁੱਲ੍ਹਾ ਨਿਸ਼ਾਨ ਨਹੀਂ",
+    "priority": "ਤਰਜੀਹ",
+    "high": "ਉੱਚੀ",
+    "medium": "ਦਰਮਿਆਨੀ",
+    "low": "ਘੱਟ",
+    "review": "ਸਮੀਖਿਆ ਕਰੋ",
+    "resolve": "ਹੱਲ ਕਰੋ",
+    "escalate": "ਐਡਮਿਨ ਕੋਲ ਭੇਜੋ",
+    "user": "ਵਰਤੋਂਕਾਰ",
+    "reason": "ਕਾਰਨ",
+    "createdAt": "ਨਿਸ਼ਾਨ ਲਗਾਉਣ ਦਾ ਸਮਾਂ",
+    "cardLabel": "ਜੋਖਮ ਨਿਸ਼ਾਨ",
+    "active": "ਸਰਗਰਮ",
+    "userMeta": "ਵਰਤੋਂਕਾਰ: {{id}}... • {{date}}",
+    "resolveDialogTitle": "ਜੋਖਮ ਨਿਸ਼ਾਨ ਹੱਲ ਕਰੋ",
+    "resolveDialogDescription": "ਇਸ ਬਾਰੇ ਨੋਟ ਜੋੜੋ ਕਿ ਇਹ ਨਿਸ਼ਾਨ ਕਿਵੇਂ ਹੱਲ ਕੀਤਾ ਗਿਆ।",
+    "notesPlaceholder": "ਹੱਲ ਬਾਰੇ ਨੋਟ (ਵਿਕਲਪਿਕ)...",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "resolving": "ਹੱਲ ਹੋ ਰਿਹਾ ਹੈ...",
+    "markResolved": "ਹੱਲ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਕਰੋ"
+  },
+  "circles": {
+    "title": "ਸੌਂਪੇ ਗਏ ਸਰਕਲ",
+    "noCircles": "ਕੋਈ ਸੌਂਪਿਆ ਸਰਕਲ ਨਹੀਂ",
+    "nextSession": "ਅਗਲਾ ਸੈਸ਼ਨ",
+    "members": "ਮੈਂਬਰ",
+    "observe": "ਨਿਗਰਾਨੀ ਕਰੋ",
+    "notes": "ਸੈਸ਼ਨ ਨੋਟ"
+  },
+  "strikes": {
+    "title": "ਵਰਤੋਂਕਾਰ ਸਟ੍ਰਾਈਕ",
+    "issueStrike": "ਸਟ੍ਰਾਈਕ ਜਾਰੀ ਕਰੋ",
+    "reason": "ਕਾਰਨ",
+    "violationType": "ਉਲੰਘਣਾ ਦੀ ਕਿਸਮ",
+    "user": "ਵਰਤੋਂਕਾਰ",
+    "issuedBy": "ਜਾਰੀ ਕਰਨ ਵਾਲਾ",
+    "issuedAt": "ਜਾਰੀ ਕਰਨ ਦਾ ਸਮਾਂ",
+    "noStrikes": "ਕੋਈ ਸਟ੍ਰਾਈਕ ਜਾਰੀ ਨਹੀਂ ਕੀਤੀ ਗਈ"
+  },
+  "logs": {
+    "title": "ਮਾਡਰੇਸ਼ਨ ਲੌਗ",
+    "noLogs": "ਕੋਈ ਲੌਗ ਨਹੀਂ",
+    "action": "ਕਾਰਵਾਈ",
+    "moderator": "ਮਾਡਰੇਟਰ",
+    "timestamp": "ਸਮਾਂ",
+    "details": "ਵੇਰਵੇ"
+  },
+  "violations": {
+    "harassment": "ਪਰੇਸ਼ਾਨ ਕਰਨਾ",
+    "spam": "ਸਪੈਮ",
+    "inappropriateContent": "ਅਣਉਚਿਤ ਸਮੱਗਰੀ",
+    "privacyViolation": "ਪਰਦੇਦਾਰੀ ਦੀ ਉਲੰਘਣਾ",
+    "other": "ਹੋਰ"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "ਮਾਡਰੇਟਰ",
+    "roleShort": "ਮਾਡ",
+    "dashboard": "ਡੈਸ਼ਬੋਰਡ"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "ਸਰਗਰਮ ਜੋਖਮ ਨਿਸ਼ਾਨ",
+    "activeCircles": "ਸਰਗਰਮ ਸਰਕਲ",
+    "recentLogs": "ਹਾਲੀਆ ਲੌਗ",
+    "usersWithStrikes": "ਸਟ੍ਰਾਈਕਾਂ ਵਾਲੇ ਵਰਤੋਂਕਾਰ"
+  },
+  "moderationLogsTab": {
+    "noLogs": "ਹਾਲੇ ਕੋਈ ਮਾਡਰੇਸ਼ਨ ਲੌਗ ਨਹੀਂ।"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "ਕੋਈ ਸਰਕਲ ਉਪਲਬਧ ਨਹੀਂ।"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "ਕੋਈ ਸਰਗਰਮ ਜੋਖਮ ਨਿਸ਼ਾਨ ਨਹੀਂ। ਸ਼ਾਬਾਸ਼!"
+  },
+  "observableCircleCard": {
+    "observing": "ਨਿਗਰਾਨੀ ਕਰ ਰਹੇ ਹੋ",
+    "members": "{{count}}/10",
+    "joinMeeting": "ਮੀਟਿੰਗ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+    "leaving": "ਛੱਡ ਰਹੇ ਹੋ...",
+    "leave": "ਛੱਡੋ",
+    "joining": "ਸ਼ਾਮਲ ਹੋ ਰਹੇ ਹੋ...",
+    "observe": "ਨਿਗਰਾਨੀ ਕਰੋ"
+  },
+  "strikeUserCard": {
+    "defaultUser": "ਵਰਤੋਂਕਾਰ",
+    "strikeCount_one": "{{count}} ਸਟ੍ਰਾਈਕ",
+    "strikeCount_other": "{{count}} ਸਟ੍ਰਾਈਕਾਂ",
+    "addStrike": "ਸਟ੍ਰਾਈਕ ਜੋੜੋ",
+    "confirmTitle": "ਸਟ੍ਰਾਈਕ ਜੋੜੋ",
+    "confirmDescription": "ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ {{name}} ਨੂੰ ਇੱਕ ਸਟ੍ਰਾਈਕ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਉਹਨਾਂ ਕੋਲ ਇਸ ਵੇਲੇ {{count}} ਸਟ੍ਰਾਈਕਾਂ ਹਨ।",
+    "defaultUserLower": "ਇਸ ਵਰਤੋਂਕਾਰ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "adding": "ਜੋੜੀ ਜਾ ਰਹੀ ਹੈ..."
+  },
+  "strikesTab": {
+    "noStrikes": "ਸਟ੍ਰਾਈਕਾਂ ਵਾਲਾ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ।"
+  }
+}
