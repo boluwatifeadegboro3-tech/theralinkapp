@@ -40,6 +40,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   el: "Greek",
   fa: "Persian",
   ms: "Malay",
+  fil: "Filipino",
 };
 
 /**

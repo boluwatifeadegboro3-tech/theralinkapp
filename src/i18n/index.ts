@@ -52,24 +52,40 @@ const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
   el: () => import('./resources/el'),
   fa: () => import('./resources/fa'),
   ms: () => import('./resources/ms'),
+  fil: () => import('./resources/fil'),
 };
 
 const loadedLocales = new Set<string>(['en']);
 
+// Older platforms still report Filipino with the retired ISO 639-1 code 'tl'
+// (e.g. 'tl-PH'); treat it as our 'fil' locale.
+const toAppLanguageCode = (lng: string) => lng.replace(/^tl(?=$|-)/i, 'fil');
+
+// A detected browser language can carry a region we have no bundle for
+// (e.g. 'fil-PH', 'sv-SE'). i18next resolves those through their base code,
+// so load the base code's bundle. Split on '-' rather than slicing two
+// letters, so 3-letter codes such as 'fil' resolve correctly.
+function resolveLoaderCode(lng: string): string | null {
+  if (lazyLocaleLoaders[lng]) return lng;
+  const base = toAppLanguageCode(lng.split('-')[0].toLowerCase());
+  return lazyLocaleLoaders[base] ? base : null;
+}
+
 export async function ensureLocaleLoaded(lng: string) {
-  if (!lng || loadedLocales.has(lng)) return;
-  const loader = lazyLocaleLoaders[lng];
-  if (!loader) return;
+  if (!lng) return;
+  const code = resolveLoaderCode(lng);
+  if (!code || loadedLocales.has(code)) return;
+  const loader = lazyLocaleLoaders[code];
   try {
     const mod = await loader();
     const bundle = mod.default || mod;
     Object.entries(bundle).forEach(([ns, value]) => {
-      i18n.addResourceBundle(lng, ns, value as any, true, true);
+      i18n.addResourceBundle(code, ns, value as any, true, true);
     });
-    loadedLocales.add(lng);
+    loadedLocales.add(code);
     // Re-render the current screen straight away in the newly loaded
     // language, instead of waiting for the next navigation.
-    if (i18n.language === lng) {
+    if (i18n.language === code || i18n.languages?.includes(code)) {
       i18n.emit('languageChanged', i18n.language);
     }
   } catch {
@@ -107,6 +123,7 @@ i18n
       order: ['localStorage', 'navigator'],
       caches: [],
       lookupLocalStorage: 'theralink_language',
+      convertDetectedLanguage: toAppLanguageCode,
     },
     interpolation: {
       escapeValue: false,
