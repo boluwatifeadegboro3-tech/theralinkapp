@@ -32,6 +32,7 @@ import { Header } from './check-in-flow/components/shared';
 import { StepVitals } from './check-in-flow/components/Steps';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
 import { Step5 } from './check-in-flow/components/Step5';
+import { checkInFocusRows } from '@/lib/checkin/addToFocus';
 
 type Phase = 'chat' | 'closing' | 'scale' | 'result';
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
@@ -173,6 +174,29 @@ export default function CheckInFlow() {
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
   const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
   const [planPersonalizing, setPlanPersonalizing] = useState(false);
+  const [addingToFocus, setAddingToFocus] = useState(false);
+  const [addedToFocus, setAddedToFocus] = useState(false);
+
+  const addPlanToFocus = async () => {
+    const checkInId = savedRowId ?? resumeId;
+    if (!user || !checkInId || !nextPlan || addingToFocus) return;
+    setAddingToFocus(true);
+    try {
+      const date = new Date().toISOString().slice(0, 10);
+      const { data: existing, error: readError } = await supabase.from('focus_recommendations').select('slot, note').eq('user_id', user.id).eq('focus_date', date);
+      if (readError) throw readError;
+      const rows = checkInFocusRows(user.id, checkInId, nextPlan, existing ?? [], [...completedStepIds, ...doneRealLifeIds], i18n.language, date);
+      if (rows.length) {
+        const { error } = await supabase.from('focus_recommendations').insert(rows);
+        if (error) throw error;
+      }
+      setAddedToFocus(true);
+      window.dispatchEvent(new CustomEvent('theralink:focus-plan-ready'));
+      toast({ title: "Added to Today's Focus" });
+    } catch {
+      toast({ title: 'Unable to add steps', description: 'Your check-in is saved. Please try again.', variant: 'destructive' });
+    } finally { setAddingToFocus(false); }
+  };
 
   // Once every step in the plan has been done, the "Back to your check-in
   // plan" banner has nothing left to take you back to, so retire it.
@@ -463,7 +487,6 @@ export default function CheckInFlow() {
     toast({ title: t('checkInFlow.toasts.savedToHistory', 'Saved to your history') });
 
     if (typeof window !== 'undefined') {
-      localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
       window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
         detail: { id: data?.id, customText: transcriptText },
       }));
@@ -563,6 +586,7 @@ export default function CheckInFlow() {
       if (!error && (data as any)?.steps?.length) {
         const next: NextStepsPlan = { theme: (data as any).theme ?? plan.theme, steps: (data as any).steps };
         setNextPlan(next);
+        setAddedToFocus(false);
         if (rowId) await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
       }
     } catch (e) {
@@ -607,6 +631,7 @@ export default function CheckInFlow() {
           : current.theme;
         const next: NextStepsPlan = { theme: (data as any).theme ?? fallbackTheme, steps: (data as any).steps };
         setNextPlan(next);
+        setAddedToFocus(false);
         setActionFeedback(null);
         if (mode === 'continue') {
           setCompletedStepIds([]);
@@ -913,6 +938,9 @@ export default function CheckInFlow() {
 
               {phase === 'result' && !resumeNotFound && (
                 <Step5
+                  addingToFocus={addingToFocus}
+                  addedToFocus={addedToFocus}
+                  onAddToFocus={() => void addPlanToFocus()}
                   reflection={reflection}
                   loading={reflectionLoading}
                   plan={feelingOkay && !wantsStepsAnyway ? null : nextPlan}

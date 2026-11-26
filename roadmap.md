@@ -185,3 +185,11 @@
 - [x] Newest wording stays in English (your choice)
 
 - [x] Guide the user through turning on Stripe Connect (waits on the user completing it in Stripe)
+
+## Resumed foundation work
+- [ ] Feeling-first check-in: explicit add-to-focus or skip, without replacing today's existing steps
+- [ ] Verify focus recommendations retain the person's actual context
+- [ ] Tidy dashboard greeting and Moment tiles
+- [ ] Existing-account organisation joining from Settings
+- [ ] Saved exercises as a distinct History section
+- [ ] Run Moment, Toolkit, practice and Library checks and fix verified issues

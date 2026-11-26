@@ -109,12 +109,12 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
       aria-label={t('grid.eyebrow')}
     >
       {!hideHeader && (
-        <div className="mb-3 flex items-baseline justify-between">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('grid.eyebrow')}</p>
           <p className="text-xs text-muted-foreground">{t('grid.subtitle')}</p>
         </div>
       )}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-stretch">
         {showCrisisTile && (
           <button
             type="button"
@@ -144,11 +144,11 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
                 recordUse(m.id);
                 void fireMilestone('first_moment');
               }}
-              className="tap group relative flex min-h-[116px] flex-col rounded-[20px] bg-card border border-card-border p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lift overflow-hidden touch-manipulation"
+              className="tap group relative flex min-w-0 flex-col rounded-lg bg-card border border-card-border p-4 text-left transition-colors hover:border-primary/30 overflow-hidden touch-manipulation"
             >
               <span className="absolute inset-x-0 top-0 z-10 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
               {momentImageForPath(m.to) ? (
-                <div className="-mx-5 -mt-5 mb-3 h-20 overflow-hidden" aria-hidden="true">
+                <div className="-mx-4 -mt-4 mb-3 aspect-[3/2] overflow-hidden" aria-hidden="true">
                   <img
                     src={momentImageForPath(m.to)}
                     alt=""
@@ -164,7 +164,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
                   <Icon className="h-4 w-4" />
                 </div>
               )}
-              <p className="mt-auto font-display text-lg font-normal text-foreground leading-tight break-words">
+              <p className="font-sans text-base font-medium text-foreground leading-relaxed break-words">
                 {t(`grid.${m.labelKey}`)}
               </p>
               <p className="text-xs text-muted-foreground mt-1 leading-snug break-words">

@@ -25,6 +25,8 @@
 - App emails and Web Push go to everyone; every sending function imports `_shared/admin-only-delivery.ts`, a testing switch (ADMIN_ONLY_DELIVERY=on) that limits delivery to admins. Auth emails are unaffected.
 - Therapist homework/suggestions may carry an outside `resource_url` (http/https only, DB-checked); `external_link` items open that link in a new tab via `opensExternally`, never a Theralink route.
 - Today's Focus steps for a day stay fixed once generated; only a focus-area change (force=true) regenerates them, so steps never shift by themselves.
+- Check-in plans enter Today's Focus only through explicit append-only acceptance; source markers prevent duplicate additions and preserve earlier completion states.
+- Existing-account organisation joining reuses `join_organization_via_invite` and refreshes the profile; the server remains responsible for invite and seat validation.
 - Public pages' link-preview title/description live in `src/lib/shareMeta.ts`; the build writes a per-route HTML copy from it because social crawlers never run JavaScript. Add new public pages there.
 - Session card payments use Stripe Connect direct charges on therapist accounts created with controller properties (Stripe-liable losses, full Dashboard) to match the platform Connect setup; never the legacy `type` field (pay-session-charge, stripe-connect-account). Payment status is only marked paid after the server verifies the Checkout session, so clients cannot self-mark charges.
 - Client navigation items live once in `src/components/layout/clientNav.ts` and feed the phone bottom bar, tablet rail, computer sidebar and `ClientMenuDrawer`, so every screen size shows the same areas; the phone bar steps aside on tablets only when a client rail is mounted.
