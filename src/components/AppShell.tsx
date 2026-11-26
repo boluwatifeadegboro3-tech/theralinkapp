@@ -6,6 +6,7 @@ import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { applyTextSize, getStoredTextSize } from "@/hooks/useTextSize";
 import { useLanguageSync } from "@/hooks/useLanguageSync";
 import { installPointerEventsGuard } from "@/lib/pointerEventsGuard";
+import { installKeyboardAwareness } from "@/lib/keyboardAwareness";
 
 const AppShellAdornments = lazyWithRetry(() => import("./AppShellAdornments"));
 
@@ -39,6 +40,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
   }, []);
   // Buttons must never stay frozen by a pop-up that closed mid-navigation.
   useEffect(() => installPointerEventsGuard(), []);
+  // Phone keyboard: hide the bottom bar while typing and keep the field in view.
+  useEffect(() => installKeyboardAwareness(), []);
 
   return (
     <AuthProvider>

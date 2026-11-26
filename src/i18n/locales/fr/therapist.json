@@ -950,7 +950,9 @@
     "riskSignals": "Signaux de risque",
     "mentions": "{{count}} mentions",
     "protectiveFactors": "Facteurs de protection",
-    "basedOn": "Basé sur {{count}} bilan{{plural}} partagé{{plural}} au cours des {{range}} derniers jours."
+    "basedOn": "Basé sur {{count}} bilans partagés au cours des {{range}} derniers jours.",
+    "basedOn_one": "Basé sur {{count}} bilan partagé au cours des {{range}} derniers jours.",
+    "basedOn_other": "Basé sur {{count}} bilans partagés au cours des {{range}} derniers jours."
   },
   "clientPatternDetection": {
     "title": "Schémas Détectés",
@@ -1174,7 +1176,9 @@
     "connectionLabel": "Connexion",
     "sessionLabel": "Séance",
     "requestSuffix": "demande",
-    "timesProposed": "{{count}} horaire{{plural}} proposé{{plural}}",
+    "timesProposed": "{{count}} horaires proposés",
+    "timesProposed_one": "{{count}} horaire proposé",
+    "timesProposed_other": "{{count}} horaires proposés",
     "viewRequest": "Voir la demande",
     "accept": "Accepter",
     "decline": "Refuser",

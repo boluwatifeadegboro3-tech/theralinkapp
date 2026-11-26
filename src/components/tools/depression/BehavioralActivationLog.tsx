@@ -184,7 +184,7 @@ export function BehavioralActivationLog() {
               className="w-full"
               onClick={() => setIsAdding(false)}
             >
-              {t('common.cancel')}
+              {t('common.back', 'Back')}
             </Button>
           </div>
         ) : (

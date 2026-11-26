@@ -1,0 +1,1117 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Patakaran sa Privacy",
+    "pageDescription": "Alamin kung paano kinokolekta, ginagamit, at pinoprotektahan ng Theralink ang iyong personal na data alinsunod sa UK GDPR at sa Data Protection Act 2018.",
+    "backToHome": "Bumalik sa Home",
+    "title": "Patakaran sa Privacy",
+    "effectiveDate": "Petsa ng Bisa: {{date}}",
+    "lastUpdated": "Huling Na-update: {{date}}",
+    "introWelcome": "Maligayang pagdating sa Theralink (\"kami\", \"aming\", \"amin\").",
+    "introNotMedical": "Ang Theralink ay isang platform para sa self-regulation at emosyonal na suporta. <1>Hindi ito isang medikal o therapeutic na serbisyo.</1>",
+    "introExplains": "Ipinapaliwanag ng Patakaran sa Privacy na ito kung paano namin kinokolekta, ginagamit, iniimbak, at pinoprotektahan ang iyong personal na data alinsunod sa <1>UK GDPR</1> at sa <3>Data Protection Act 2018</3>.",
+    "section1Title": "1. Kung Sino Kami",
+    "section1Intro": "Ang Theralink ay pinapatakbo ng:",
+    "section1Email": "Email: <1>info@theralinkapp.me</1>",
+    "section1Location": "Lokasyon: United Kingdom",
+    "section1Controller": "Kami ang <1>data controller</1> ng iyong personal na data.",
+    "section2Title": "2. Anong Data ang Kinokolekta Namin",
+    "section2Intro": "Maaari naming kolektahin at iproseso ang sumusunod na data:",
+    "section2AccountTitle": "A. Impormasyon ng Account",
+    "section2AccountName": "Pangalan (kung ibinigay)",
+    "section2AccountEmail": "Email address",
+    "section2AccountPassword": "Password (naka-encrypt)",
+    "section2ContentTitle": "B. Nilalamang Ginawa ng User",
+    "section2ContentReflections": "Mga pagninilay",
+    "section2ContentRatings": "Mga emosyonal na rating",
+    "section2ContentJournals": "Mga journal",
+    "section2ContentCheckIns": "Mga sagot sa check-in",
+    "section2UsageTitle": "C. Data ng Paggamit",
+    "section2UsageTimestamps": "Mga timestamp ng session",
+    "section2UsageFeature": "Paggamit ng feature",
+    "section2UsageDevice": "Uri ng device/browser",
+    "section2UsageIp": "IP address (para sa seguridad)",
+    "section2CommunicationTitle": "D. Data ng Komunikasyon",
+    "section2CommunicationSupport": "Mga mensaheng ipinadala sa support",
+    "section3Title": "3. Paano Namin Ginagamit ang Iyong Data",
+    "section3Intro": "Ginagamit namin ang iyong data para:",
+    "section3Provide": "Ibigay at panatilihin ang Theralink platform",
+    "section3Enable": "Paganahin ang mga tool sa pag-regulate ng emosyon",
+    "section3Improve": "Pagbutihin ang karanasan ng user",
+    "section3Monitor": "Subaybayan ang performance at seguridad",
+    "section3Respond": "Tumugon sa mga kahilingan sa support",
+    "section3Prevent": "Pigilan ang maling paggamit o pang-aabuso sa platform",
+    "section3NoSell": "Hindi namin ibinebenta ang iyong data.",
+    "section4Title": "4. Legal na Batayan sa Pagproseso (UK GDPR)",
+    "section4Intro": "Pinoproseso namin ang iyong data batay sa:",
+    "section4Consent": "<1>Pahintulot</1> , Kapag gumawa ka ng account at ginamit ang platform",
+    "section4LegitimateInterest": "<1>Lehitimong Interes</1> , Para pagbutihin ang paggana at tiyakin ang seguridad",
+    "section4LegalObligation": "<1>Legal na Obligasyon</1> , Kung kinakailangan ng batas",
+    "section4Withdraw": "Maaari mong bawiin ang pahintulot anumang oras sa pamamagitan ng pagbura sa iyong account.",
+    "section5Title": "5. Pag-iimbak at Seguridad ng Data",
+    "section5Intro": "Gumagawa kami ng makatwirang teknikal at pang-organisasyong hakbang para protektahan ang iyong data.",
+    "section5Encrypted": "Ipinapadala ang lahat ng data gamit ang mga naka-encrypt na koneksyon (HTTPS).",
+    "section5Stored": "Iniimbak ang data sa mga ligtas at pinamamahalaang kapaligiran ng imprastraktura.",
+    "section5Restricted": "Pinaghihigpitan ang access sa mga administratibong sistema.",
+    "section5Safeguards": "Nagpapatupad kami ng mga pananggalang laban sa hindi awtorisadong access.",
+    "section5NoSystem": "Bagama't nagpapatupad kami ng matitibay na hakbang sa seguridad, walang sistemang 100% ligtas.",
+    "section6Title": "6. Pagpapanatili ng Data",
+    "section6Intro": "Pinapanatili namin ang iyong data:",
+    "section6Active": "Hangga't nananatiling aktibo ang iyong account",
+    "section6Deletion": "Hanggang humiling ka ng pagbura",
+    "section6Legal": "O ayon sa hinihingi ng mga legal na obligasyon",
+    "section6Inactive": "Maaaring burahin ang mga hindi aktibong account pagkatapos ng isang panahon ng hindi pagiging aktibo.",
+    "section7Title": "7. Ang Iyong mga Karapatan (UK GDPR)",
+    "section7Intro": "May karapatan kang:",
+    "section7Access": "I-access ang iyong personal na data",
+    "section7Correct": "Itama ang hindi tumpak na data",
+    "section7Deletion": "Humiling ng pagbura (Karapatan sa Pagbura)",
+    "section7Restrict": "Limitahan ang pagproseso",
+    "section7Portability": "Humiling ng data portability",
+    "section7Object": "Tumutol sa pagproseso",
+    "section7ExerciseContact": "Para gamitin ang iyong mga karapatan, makipag-ugnayan sa:",
+    "section7RespondWithin": "Tutugon kami sa loob ng isang buwan.",
+    "section8Title": "8. Pagbabahagi ng Data",
+    "section8NoSellRent": "Hindi namin ibinebenta o pinauupahan ang iyong data.",
+    "section8Intro": "Maaari lamang naming ibahagi ang data sa:",
+    "section8Hosting": "Mga provider ng hosting ng imprastraktura",
+    "section8Analytics": "Mga provider ng analytics (kung naaangkop)",
+    "section8Ai": "Isang provider ng pagproseso ng AI (kasalukuyang ang Lovable AI Gateway), na ginagamit para bumuo ng mga tanong sa check-in, mga pagninilay, at mga sagot ni Thera sa chat - ipinapadala sa provider na ito ang nilalaman ng iyong check-in at chat para mabuo ang mga sagot na iyon, sa ilalim ng isang kasunduan sa pagproseso ng data, at hindi ito ginagamit para i-train ang mga model nito",
+    "section8Legal": "Mga legal na awtoridad kung kinakailangan ng batas",
+    "section8ThirdParties": "Kinakailangan ang lahat ng third party na panatilihin ang mga pamantayan sa seguridad ng data.",
+    "section9Title": "9. Mga Internasyonal na Paglilipat",
+    "section9Body": "Kung iniimbak ang data sa labas ng UK, tinitiyak namin na may naaangkop na mga pananggalang, gaya ng Standard Contractual Clauses.",
+    "section10Title": "10. Privacy ng mga Bata",
+    "section10Body": "Hindi para sa mga user na wala pang 18 taong gulang ang Theralink. Hindi namin sinasadyang kolektahin ang data mula sa mga menor de edad.",
+    "section11Title": "11. Medikal na Paalala",
+    "section11NotMedical": "Ang Theralink ay <1>hindi isang medikal na serbisyo</1> at hindi nagbibigay ng therapy, diagnosis, o paggamot.",
+    "section11Crisis": "Kung nakararanas ka ng krisis sa mental health, makipag-ugnayan sa mga serbisyong pang-emergency o sa isang lisensiyadong propesyonal.",
+    "section12Title": "12. Mga Pagbabago sa Patakarang Ito",
+    "section12Body": "Maaari naming i-update ang Patakaran sa Privacy na ito paminsan-minsan. Ipo-post ang mga pagbabago sa pahinang ito kasama ang na-update na petsa ng bisa.",
+    "section13Title": "13. Makipag-ugnayan",
+    "section13Intro": "Kung may mga tanong ka tungkol sa patakarang ito o sa iyong data:",
+    "section13Email": "Email: <1>info@theralinkapp.me</1>",
+    "section13Location": "Lokasyon: United Kingdom"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Mga Tuntunin ng Serbisyo",
+    "pageTitle": "Mga Tuntunin ng Serbisyo",
+    "effectiveBadge": "May bisa kaagad",
+    "lastUpdatedLine": "Huling na-update: <1>26 Marso 2026</1> · Pinamamahalaan ng mga Tuntuning ito ang iyong paggamit ng Theralink na pinapatakbo ng Theralink Ltd.",
+    "disclaimerBanner": "Ang Theralink ay isang tool para sa suporta, <1>HINDI</1> isang serbisyo para sa krisis o klinikal na paggamot. Kung ikaw ay nasa agarang panganib, tumawag ngayon sa mga serbisyong pang-emergency.",
+    "contentsLabel": "Mga Nilalaman",
+    "introParagraph": "Pinamamahalaan ng mga Tuntunin ng Serbisyo na ito (\"Mga Tuntunin\") ang iyong paggamit ng Theralink platform. Sa paggawa ng account o paggamit ng aming mga serbisyo, sumasang-ayon kang sumunod sa mga Tuntuning ito. Pakibasa nang mabuti ang mga ito.",
+    "contactHeading": "May mga tanong tungkol sa mga Tuntuning ito?",
+    "contactSubheading": "Masaya kaming tutulong ng aming mga legal at privacy team.",
+    "contactLegalLabel": "Mga legal na katanungan:",
+    "contactDataLabel": "Mga kahilingan sa data:",
+    "contactGeneralLabel": "Pangkalahatan:",
+    "footerPrivacyPolicy": "Patakaran sa Privacy",
+    "footerCrisisResources": "Mga Resource para sa Krisis",
+    "footerBackToApp": "Bumalik sa App",
+    "section1": {
+      "title": "1. Saklaw ng Platform",
+      "intro": "Ang Theralink ay isang digital na tool para sa suporta sa kagalingan na dinisenyo para tulungan ang mga indibidwal sa pag-regulate ng emosyon, pagninilay, at mga guided na ehersisyo para sa pagtulong sa sarili sa pagitan ng mga therapy session. Ang Theralink ay HINDI serbisyo ng therapy, klinikal na paggamot, medikal na serbisyo, o platform para sa interbensyon sa krisis.",
+      "para1": "Sa paggamit ng Theralink, kinikilala mo na:",
+      "bullet1": "Dinadagdagan ng platform ngunit hindi pinapalitan ang propesyonal na therapy, counselling, o psychiatric na pangangalaga.",
+      "bullet2": "Ang Theralink ay para sa mga indibidwal na may banayad hanggang katamtamang emosyonal o sikolohikal na paghihirap.",
+      "bullet3": "Kung nakararanas ka ng malubha o masalimuot na isyu sa mental health, dapat kang humingi ng suporta mula sa isang kwalipikadong propesyonal."
+    },
+    "section2": {
+      "title": "2. Klinikal na Pananagutan at Paalala tungkol sa Krisis",
+      "intro": "Walang klinikal na pananagutan ang Theralink sa sinumang user. Hindi nagbibigay ang platform ng diagnosis, reseta, o klinikal na pagtatasa.",
+      "sub1Heading": "Sa isang emergency o sitwasyon ng krisis sa mental health:",
+      "sub1Bullet1": "Tumawag sa mga serbisyong pang-emergency (hal., 999 sa UK, 911 sa US).",
+      "sub1Bullet2": "Makipag-ugnayan sa isang crisis line gaya ng Samaritans (116 123 , UK) o isang lokal na katumbas.",
+      "sub1Bullet3": "Pumunta sa pinakamalapit na A&E / emergency department.",
+      "sub2Heading": "Mahahalagang limitasyon:",
+      "sub2Bullet1": "Kung ibubunyag mo ang mga pag-iisip ng pagpapakamatay, pananakit sa sarili, o napipintong panganib sa iyong sarili o sa iba, ididirekta ka ng Theralink sa mga resource para sa krisis. Isa itong feature para sa kaligtasan, hindi klinikal na interbensyon.",
+      "sub2Bullet2": "Hindi makatatawag ang Theralink sa mga serbisyong pang-emergency para sa iyo.",
+      "sub2Bullet3": "Ang mga therapist sa platform ay mga independiyenteng propesyonal. Hindi nag-eempleyo ng mga therapist ang Theralink at walang tinatanggap na pananagutan para sa payo, asal, o propesyonal na desisyon ng sinumang therapist na gumagamit ng platform."
+    },
+    "section3": {
+      "title": "3. Proteksyon ng Data at Pagiging Kumpidensyal",
+      "intro": "Sineseryoso namin ang iyong privacy at pagiging kumpidensyal. Inuuri ang data tungkol sa mental health bilang Special Category data sa ilalim ng UK GDPR.",
+      "sub1Heading": "Paano namin pinoprotektahan ang iyong data:",
+      "sub1Bullet1": "Naka-encrypt ang lahat ng data habang naka-imbak (AES-256) at habang ipinapadala (TLS 1.3).",
+      "sub1Bullet2": "Tinitiyak ng mahigpit na Row-Level Security (RLS) na ikaw lamang at ang iyong nakakonektang therapist ang makaa-access ng iyong data.",
+      "sub1Bullet3": "Hindi namin ibinebenta, pinauupahan, o ibinabahagi ang iyong personal na data sa mga third party para sa marketing.",
+      "sub1Bullet4": "Itinatala ng mga audit log ang lahat ng access sa sensitibong data para sa pananagutan.",
+      "sub2Heading": "Pagpapanatili ng data:",
+      "sub2Bullet1": "Maaari kang humiling ng pagbura ng iyong account at data anumang oras sa pamamagitan ng Profile Settings.",
+      "sub2Bullet2": "Maaaring panatilihin ang ilang anonymised na analytical data para sa pagpapabuti ng platform.",
+      "sub2Bullet3": "Para sa buong detalye, tingnan ang aming Patakaran sa Privacy sa theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Mga Responsibilidad ng User",
+      "intro": "Sa paggamit ng Theralink, sumasang-ayon kang:",
+      "bullet1": "Gamitin lamang ang platform para sa personal na suporta sa mental health at hindi para sa anumang labag sa batas na layunin.",
+      "bullet2": "Magbigay ng tumpak na impormasyon sa panahon ng onboarding at pag-set up ng account.",
+      "bullet3": "Huwag ibahagi sa iba ang iyong mga login credential.",
+      "bullet4": "Huwag tangkaing i-access ang data ng ibang mga user.",
+      "bullet5": "Humingi ng emergency na propesyonal na suporta kung nanganganib ang iyong kaligtasan.",
+      "bullet6": "Igalang ang ibang mga miyembro ng komunidad sa mga Peer Circle.",
+      "bullet7": "Huwag gamitin ang platform para manligalig, magbanta, o manakit ng iba.",
+      "para1": "Ang paglabag sa mga tuntuning ito ay maaaring magresulta sa pagsuspinde o pagwawakas ng account."
+    },
+    "section5": {
+      "title": "5. Pagiging Sensitibo ng Data sa Mental Health",
+      "intro": "Nauunawaan at pinapahintulutan mo na:",
+      "bullet1": "Ang impormasyong ibinabahagi mo sa Theralink (mga check-in, journal entry, chat, pagtatasa) ay sensitibong data sa mental health.",
+      "bullet2": "Pinoproseso ang data na ito para magbigay ng mga personalized na feature ng suporta.",
+      "bullet3": "Maaaring i-access ng iyong nakakonektang therapist (kung mayroon) ang data na ibinabahagi mo sa kanila bilang bahagi ng inyong therapeutic na relasyon.",
+      "bullet4": "Ang mga insight na binuo ng AI ay hindi klinikal na pagtatasa at hindi dapat asahan bilang ganoon.",
+      "bullet5": "Gumagamit ang Theralink ng mga AI model na nagpapanatili ng privacy. Ginagamit lamang ang iyong mga pag-uusap kay Thera (ang AI companion) para magbigay ng mga sagot sa loob ng session."
+    },
+    "section6": {
+      "title": "6. Limitasyon ng Pananagutan",
+      "intro": "Sa pinakamalawak na saklaw na pinapayagan ng batas:",
+      "bullet1": "Ibinibigay ng Theralink ang platform \"as is\" nang walang anumang uri ng warranty.",
+      "bullet2": "Walang pananagutan ang Theralink para sa anumang emosyonal na pagkabagabag, pinsala, o masamang kinalabasan mula sa paggamit ng platform.",
+      "bullet3": "Hindi responsable ang Theralink para sa asal o payo ng mga independiyenteng therapist sa platform.",
+      "bullet4": "Ang kabuuang pananagutan ng Theralink sa iyo para sa anumang paghahabol ay hindi lalampas sa halagang ibinayad mo para sa serbisyo sa nakaraang 12 buwan.",
+      "para1": "Hindi naaangkop ang mga limitasyong ito kung ipinagbabawal ng naaangkop na batas (hal., sa mga kaso ng matinding kapabayaan o pandaraya)."
+    },
+    "section7": {
+      "title": "7. Namamahalang Batas",
+      "intro": "Pinamamahalaan ang mga Tuntuning ito ng mga batas ng England at Wales. Ang anumang hindi pagkakaunawaan na magmumula sa o may kaugnayan sa mga Tuntuning ito ay sasailalim sa eksklusibong hurisdiksyon ng mga korte ng England at Wales.",
+      "bullet1": "Kung matuklasang hindi maipatutupad ang anumang probisyon ng mga Tuntuning ito, mananatiling may buong bisa ang natitirang mga probisyon.",
+      "bullet2": "Ang hindi namin pagpapatupad ng anumang karapatan o probisyon ng mga Tuntuning ito ay hindi ituturing na pagtalikod sa mga karapatang iyon.",
+      "bullet3": "Ang mga Tuntuning ito ang bumubuo sa buong kasunduan sa pagitan mo at ng Theralink kaugnay ng iyong paggamit ng platform."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Data Protection Impact Assessment",
+    "pageDescription": "Theralink DPIA. Imbentaryo ng data, legal na batayan, mga panganib, at mga mitigasyon para sa pagproseso ng data ng suporta sa mental health sa ilalim ng UK GDPR.",
+    "backToTrust": "Bumalik sa Tiwala at Seguridad",
+    "title": "Data Protection Impact Assessment",
+    "lastReviewed": "Huling nasuri: {{date}}",
+    "intro": "Dahil nagpoproseso ang Theralink ng impormasyong may kaugnayan sa suporta sa mental health, nagpapanatili kami ng Data Protection Impact Assessment alinsunod sa gabay ng ICO sa Artikulo 35 ng UK GDPR. Ang pahinang ito ay isang pampublikong buod; sinusuri ang buong internal na dokumento nang hindi bababa sa isang beses kada taon.",
+    "section1": {
+      "title": "1. Saklaw ng pagproseso",
+      "body": "Ang Theralink ay isang organisadong platform para sa self-regulation at suporta sa pagitan ng mga session na ginagamit ng mga client kasabay ng, at nang may pahintulot ng, kanilang therapist. Hindi ito medikal na serbisyo. Nananatili sa lisensiyadong therapist ang klinikal na pananagutan."
+    },
+    "section2": {
+      "title": "2. Imbentaryo ng data",
+      "headerCategory": "Kategorya ng data",
+      "headerPurpose": "Layunin",
+      "headerRetention": "Pagpapanatili",
+      "row1Category": "Account (email, palayaw)",
+      "row1Purpose": "Authentication",
+      "row1Retention": "Hanggang mabura ang account",
+      "row2Category": "Mga check-in ng mood / stress",
+      "row2Purpose": "Pagsubaybay sa self-regulation",
+      "row2Retention": "Hanggang mabura ang account",
+      "row3Category": "Mga pagninilay, journal",
+      "row3Purpose": "Nilalamang pagmamay-ari ng user",
+      "row3Retention": "Hanggang mabura ang account",
+      "row4Category": "Mga mensahe ng therapist at client",
+      "row4Purpose": "Komunikasyon sa pagitan ng mga session",
+      "row4Retention": "Hanggang burahin ng alinmang partido",
+      "row5Category": "Mga klinikal na pagtatasa (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Pagsubaybay sa kinalabasan nang may pahintulot",
+      "row5Retention": "Hanggang mabura ang account",
+      "row6Category": "Mga audit log ng access ng therapist",
+      "row6Purpose": "Pananagutan",
+      "row6Retention": "24 na buwan",
+      "row7Category": "Billing (para sa mga therapist lamang)",
+      "row7Purpose": "Pamamahala ng subscription",
+      "row7Retention": "Ayon sa hinihingi ng batas sa buwis"
+    },
+    "section3": {
+      "title": "3. Legal na batayan",
+      "bullet1": "<1>Pahintulot (Art. 6(1)(a) at Art. 9(2)(a)):</1> Para sa paggawa ng account, nilalamang may kaugnayan sa mental health, at pagbabahagi ng data sa isang therapist.",
+      "bullet2": "<1>Kontrata (Art. 6(1)(b)):</1> Para ibigay ang serbisyong sinalihan ng user.",
+      "bullet3": "<1>Lehitimong interes (Art. 6(1)(f)):</1> Seguridad ng platform, pag-iwas sa pang-aabuso, at audit logging.",
+      "bullet4": "<1>Legal na obligasyon (Art. 6(1)(c)):</1> Pagtugon sa mga legal na kahilingan at mga abiso tungkol sa paglabag."
+    },
+    "section4": {
+      "title": "4. Rehistro ng panganib at mga mitigasyon",
+      "likelihoodImpactLine": "Posibilidad: {{likelihood}} · Epekto: {{impact}}",
+      "risk1": {
+        "risk": "Hindi awtorisadong access sa account o nilalaman ng client",
+        "likelihood": "Mababa",
+        "impact": "Mataas",
+        "mitigation1": "Row-Level Security sa bawat table ng data ng user",
+        "mitigation2": "Ipinapatupad ang proteksyon laban sa na-leak na password (HIBP)",
+        "mitigation3": "May two-step verification na available para sa mga therapist account",
+        "mitigation4": "Walang anonymous na pag-sign up; tahasang pag-validate ng session token"
+      },
+      "risk2": {
+        "risk": "Pagtingin ng therapist sa data ng maling client",
+        "likelihood": "Napakababa",
+        "impact": "Mataas",
+        "mitigation1": "Ang access ng therapist ay dumaraan sa relationship table na `therapist_clients`",
+        "mitigation2": "Ipinapatupad ng mga server-side na `SECURITY DEFINER` function ang mga pagsusuri sa access",
+        "mitigation3": "Bawat sensitibong pagbasa ay isinusulat sa isang hindi nababagong audit log"
+      },
+      "risk3": {
+        "risk": "Paglabag sa data ng provider",
+        "likelihood": "Mababa",
+        "impact": "Mataas",
+        "mitigation1": "Limitado at sinuring listahan ng sub-processor na may SCC kung naaangkop",
+        "mitigation2": "AES-256 habang naka-imbak, TLS 1.3 habang ipinapadala",
+        "mitigation3": "Nakadokumentong pagtugon sa insidente na may 72-oras na abiso sa ICO"
+      },
+      "risk4": {
+        "risk": "Pagproseso ng AI sa sensitibong nilalaman",
+        "likelihood": "Katamtaman",
+        "impact": "Katamtaman",
+        "mitigation1": "Walang training gamit ang data ng user",
+        "mitigation2": "Dinadaan ang mga kahilingan sa Lovable AI Gateway sa ilalim ng mga SCC",
+        "mitigation3": "Opt-in ang mga AI feature at inilalarawan sa simpleng pananalita"
+      },
+      "risk5": {
+        "risk": "Maling paggamit ng platform para sa suporta sa krisis",
+        "likelihood": "Katamtaman",
+        "impact": "Mataas",
+        "mitigation1": "Patuloy na paalala na hindi serbisyo para sa krisis ang Theralink",
+        "mitigation2": "Idinidirekta ng pagtukoy ng keyword ang mga user sa mga lokal na resource para sa emergency sa /get-help",
+        "mitigation3": "Sapilitang gate ng pahintulot sa kaligtasan sa panahon ng onboarding"
+      }
+    },
+    "section5": {
+      "title": "5. Natitirang panganib",
+      "body": "Matapos ang mga mitigasyon sa itaas, tinatasa ang natitirang panganib bilang <1>mababa</1>. Ang pinakamalaking natitirang kakulangan ay ang kawalan ng ulat mula sa isang independiyenteng penetration test; kasama sa aming security roadmap ang pagtugon dito."
+    },
+    "section6": {
+      "title": "6. Pagsusuri",
+      "body": "Sinusuri ang DPIA na ito nang hindi bababa sa isang beses kada taon, at sa tuwing may materyal na pagbabago sa pagproseso (hal. bagong sub-processor, bagong kategorya ng data, bagong feature na nagbabago sa legal na batayan)."
+    },
+    "section7": {
+      "title": "7. Makipag-ugnayan",
+      "contactLabel": "Contact para sa Proteksyon ng Data:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Patakaran sa Pagtugon sa Insidente",
+    "pageDescription": "Kung paano tinutukoy, tinutugunan, at inaabisuhan ng Theralink ang mga user tungkol sa mga insidente sa seguridad o data, alinsunod sa 72-oras na tungkulin sa abiso ng UK GDPR.",
+    "backToTrust": "Bumalik sa Tiwala at Seguridad",
+    "title": "Patakaran sa Pagtugon sa Insidente",
+    "lastReviewed": "Huling nasuri: {{date}}",
+    "section1": {
+      "title": "1. Layunin",
+      "body": "Inilalarawan ng patakarang ito kung paano tinutukoy, pinipigilan, sinisiyasat, at inaabisuhan ng Theralink ang mga stakeholder tungkol sa mga insidente sa seguridad o personal na data. Umiiral ito para malaman ng mga therapist at client kung ano mismo ang aasahan kung may magkamali."
+    },
+    "section2": {
+      "title": "2. Ano ang itinuturing na insidente",
+      "bullet1": "Hindi awtorisadong access, pagbubunyag, pagbabago, o pagkawala ng personal na data.",
+      "bullet2": "Pagkompromiso ng mga sistema ng authentication o ng mga therapist account.",
+      "bullet3": "Mga outage na nakaaapekto sa serbisyo nang higit sa 30 minuto.",
+      "bullet4": "Pagkatuklas ng isang kahinaan sa software na maaaring humantong sa alinman sa nasa itaas."
+    },
+    "section3": {
+      "title": "3. Pagtukoy",
+      "intro": "Natutukoy ang mga insidente sa pamamagitan ng:",
+      "bullet1": "Awtomatikong pagsubaybay sa platform at pagsubaybay sa error.",
+      "bullet2": "Pana-panahong security scan at database linting.",
+      "bullet3": "Pagsusuri ng audit log para sa mga sensitibong operasyon (access sa data ng therapist, pagbura ng account, pagbabago ng tungkulin).",
+      "bullet4": "Mga ulat mula sa mga user o panlabas na mananaliksik sa pamamagitan ng <1>info@theralinkapp.me</1> o <2>ng aming pahina para sa responsableng pagbubunyag</2>."
+    },
+    "section4": {
+      "title": "4. Timeline ng pagtugon",
+      "bullet1": "<1>Sa loob ng 1 oras mula sa pagtukoy:</1> Suriin ang ulat, uriin ang kalubhaan, at simulan ang pagpigil.",
+      "bullet2": "<1>Sa loob ng 24 na oras:</1> Tukuyin ang saklaw, mga apektadong user, at ugat na sanhi.",
+      "bullet3": "<1>Sa loob ng 72 oras mula nang malaman ang isang kwalipikadong paglabag sa personal na data:</1> Abisuhan ang UK Information Commissioner's Office (ICO) kung kinakailangan sa ilalim ng Artikulo 33 ng UK GDPR.",
+      "bullet4": "<1>Nang walang hindi makatwirang pagkaantala:</1> Direktang abisuhan ang mga apektadong user (email at sa loob ng app) kung malamang na magdulot ang insidente ng mataas na panganib sa kanilang mga karapatan at kalayaan (Artikulo 34)."
+    },
+    "section5": {
+      "title": "5. Pagpigil at pagbawi",
+      "bullet1": "Bawiin ang mga nakompromisong credential at palitan ang anumang apektadong key o token.",
+      "bullet2": "I-patch ang pinagbabatayang kahinaan at i-verify sa muling pagsusuri.",
+      "bullet3": "Ibalik ang serbisyo mula sa malinis na backup kung pinagdududahan ang integridad ng data. Pinapanatili ang pang-araw-araw na backup na may point-in-time recovery sa pinamamahalaang imprastraktura.",
+      "bullet4": "Panatilihin ang ebidensya para sa pagsusuri pagkatapos ng insidente."
+    },
+    "section6": {
+      "title": "6. Komunikasyon",
+      "body": "Sasabihin ng mga komunikasyon sa user, sa simpleng pananalita: kung ano ang nangyari, anong data ang sangkot, ano ang aming ginawa, ano ang hinihiling naming gawin ng user, at paano makipag-ugnayan sa amin para sa mga tanong. Hindi namin ito babawasan. Hindi namin aantalahin ang pagbubunyag para pangalagaan ang reputasyon."
+    },
+    "section7": {
+      "title": "7. Pagsusuri pagkatapos ng insidente",
+      "body": "Sa loob ng 14 na araw mula sa resolusyon, nagsasagawa kami ng pagsusuring walang sinisisi at ina-update ang mga kontrol, code, pagsubaybay, o ang patakarang ito para maiwasang maulit. Idinadagdag ang isang redacted na buod sa aming internal na rehistro ng insidente."
+    },
+    "section8": {
+      "title": "8. Makipag-ugnayan",
+      "body": "Mga alalahanin sa seguridad o privacy: <1>info@theralinkapp.me</1>. Mga detalye ng responsableng pagbubunyag sa <2>aming pahina para sa responsableng pagbubunyag</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "I-download ang PDF",
+    "title": "Patakaran sa Safeguarding",
+    "effectiveDate": "Petsa ng Bisa: {{date}}",
+    "section1": {
+      "title": "1. Layunin",
+      "body": "Itinatakda ng patakarang ito ang pamamaraan ng Theralink sa pag-iingat sa mga user na maaaring nasa panganib na mapinsala. Ang Theralink ay isang organisadong tool para sa suporta. <1>Hindi isang serbisyo para sa krisis</1>. Ngunit sineseryoso namin ang aming tungkulin sa pangangalaga."
+    },
+    "crisisResources": {
+      "title": "Mga resource para sa krisis sa iyong bansa",
+      "body": "Piliin ang iyong bansa para makita ang mga crisis line na naaangkop sa iyo. Hindi kailanman kinokolekta ng Theralink ang iyong eksaktong lokasyon; manu-mano ang pagpili at maaari mo itong palitan anumang oras."
+    },
+    "section2": {
+      "title": "2. Saklaw",
+      "body": "Naaangkop ang patakarang ito sa lahat ng user, therapist, moderator, at staff na nakikipag-ugnayan sa Theralink platform."
+    },
+    "section3": {
+      "title": "3. Awtomatikong Pagtukoy ng Krisis",
+      "intro": "Nagpapatupad ang Theralink ng awtomatikong pagsubaybay para matukoy ang mga palatandaan ng krisis:",
+      "bullet1": "Mga keyword at parirala na nauugnay sa pananakit sa sarili o pag-iisip ng pagpapakamatay sa mga check-in at journal entry",
+      "bullet2": "Patuloy na mababang iskor ng mood (mood ≤ 2 nang 3+ sunod-sunod na araw)",
+      "bullet3": "Mga tahasang feeling tag na may kaugnayan sa krisis na pinili sa mga check-in",
+      "whenDetected": "Kapag natukoy, agad na ginagawa ng platform ang mga sumusunod:",
+      "detectedBullet1": "Ipinapakita ang mga resource para sa krisis para sa bansang pinili ng user (hindi kailanman kinokolekta ng Theralink ang eksaktong lokasyon). Ipinapakita ang mga beripikadong pambansang linya kung mayroon kami, at isang link sa internasyonal na direktoryo ng helpline sa lahat ng iba pang lugar",
+      "detectedBullet2": "Naglalabas ng risk flag na makikita ng nakakonektang therapist ng user, kung mayroon. Isa itong best-effort na paalala para suriin ng therapist, hindi real-time na pagsubaybay, at maaaring makita pagkalipas ng ilang oras o araw",
+      "detectedBullet3": "Nag-aalok ng access sa mga grounding tool ng Emergency Calm"
+    },
+    "section4": {
+      "title": "4. Mga Responsibilidad ng Therapist",
+      "intro": "Pinapanatili ng mga therapist na gumagamit ng Theralink ang <1>buong klinikal na pananagutan</1> para sa kanilang mga client:",
+      "bullet1": "Suriin kaagad ang mga risk flag kapag naabisuhan",
+      "bullet2": "Panatilihin ang sarili nilang mga pamamaraan sa safeguarding alinsunod sa propesyonal na samahan at tagapag-regulate na naaangkop kung saan sila nagpa-practice",
+      "bullet3": "I-escalate ang mga alalahanin sa pamamagitan ng sarili nilang balangkas ng klinikal na pamamahala",
+      "bullet4": "Idokumento ang mga aksyon sa safeguarding sa loob ng sarili nilang mga propesyonal na record"
+    },
+    "section5": {
+      "title": "5. Mga Responsibilidad ng Moderator",
+      "intro": "Dapat gawin ng mga moderator ng Peer Circle ang sumusunod:",
+      "bullet1": "Kumpletuhin ang pagsasanay sa kamalayan sa safeguarding bago mag-moderate",
+      "bullet2": "Mamagitan kung ibunyag ng isang kalahok ang panganib na mapinsala sa panahon ng session",
+      "bullet3": "Idirekta ang mga kalahok sa mga resource para sa krisis at iulat ang mga insidente sa pamamagitan ng moderation log",
+      "bullet4": "Huwag kailanman subukang magbigay ng therapy o klinikal na payo sa loob ng mga circle"
+    },
+    "section6": {
+      "title": "6. Mga Limitasyon ng Platform",
+      "intro": "Ang Theralink ay <1>hindi serbisyo para sa krisis</1>. Ang platform ay:",
+      "bullet1": "Hindi nagbabantay sa nilalaman ng user nang real time. Sinusuri ng mga therapist ang mga risk flag sa susunod nilang pagtatrabaho, hindi kaagad",
+      "bullet2": "Hindi pinapalitan ang propesyonal na klinikal na pagpapasya",
+      "bullet3": "Hindi makagagawa ng referral sa serbisyong pang-emergency sa ngalan ng mga user",
+      "bullet4": "Umaasa sa awtomatikong pagtukoy na maaaring hindi makahuli ng lahat ng sitwasyon"
+    },
+    "section7": {
+      "title": "7. Data at Pagiging Kumpidensyal",
+      "intro": "Pinangangasiwaan ang mga alalahanin sa safeguarding nang may mahigpit na pagiging kumpidensyal. Ibinabahagi lamang ang impormasyon:",
+      "bullet1": "Sa nakakonektang therapist ng user",
+      "bullet2": "Sa mga serbisyong pang-emergency kung may agarang banta sa buhay (ayon sa hinihingi ng batas)",
+      "bullet3": "Ayon sa hinihingi ng mga legal o regulatoryong obligasyon"
+    },
+    "section8": {
+      "title": "8. Mga Bata at Kabataan",
+      "body": "Hindi para sa mga user na wala pang 18 ang Theralink. Kung malaman namin na wala pang 18 ang isang user, sususpindihin ang kanilang account at gagawa ng naaangkop na mga hakbang alinsunod sa batas sa safeguarding na naaangkop sa bansa ng user."
+    },
+    "section9": {
+      "title": "9. United Kingdom",
+      "body": "Naaangkop ang seksyong ito sa mga user at therapist sa United Kingdom. Sa lahat ng iba pang lugar, naaangkop ang mga pangkalahatang seksyon sa itaas at ang sarili ninyong pambansang serbisyo, tagapag-regulate at batas ang papalit.",
+      "bullet1": "Mga serbisyong pang-emergency: 999. NHS na hindi pang-emergency na tulong medikal: 111.",
+      "bullet2": "Samaritans: tumawag sa 116 123, libre, 24 na oras sa isang araw, araw-araw.",
+      "bullet3": "Shout: mag-text ng SHOUT sa 85258 para sa libre at 24-oras na suporta sa text.",
+      "bullet4": "Inaasahang susundin ng mga therapist sa UK ang mga kinakailangan sa safeguarding ng kanilang propesyonal na samahan, gaya ng BACP, UKCP o BPS.",
+      "bullet5": "Ang batas sa safeguarding ng UK, kabilang ang Children Act 1989 at 2004 at ang Care Act 2014, ay naaangkop sa mga alalahaning itinaas tungkol sa mga user sa UK.",
+      "bullet6": "Maaaring iulat ang mga alalahanin sa proteksyon ng data sa UK sa Information Commissioner's Office (ICO).",
+      "outsideUk": "Kung nasa labas ka ng UK, gamitin ang pagpili ng bansa sa itaas para makita ang mga crisis line na naaangkop kung nasaan ka."
+    },
+    "section10": {
+      "title": "10. Pagsusuri",
+      "body": "Sinusuri taun-taon ang patakarang ito at ina-update kung kinakailangan para ipakita ang mga pagbabago sa batas, kakayahan ng platform, o gabay sa pinakamahusay na praktika mula sa mga kaugnay na tagapag-regulate at propesyonal na samahan."
+    },
+    "section11": {
+      "title": "11. Makipag-ugnayan",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Lokasyon: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Patakaran sa Safeguarding",
+      "effectiveDateLine": "Petsa ng Bisa: {{date}}",
+      "section1Title": "1. Layunin",
+      "section1Body": "Itinatakda ng patakarang ito ang pamamaraan ng Theralink sa pag-iingat sa mga user na maaaring nasa panganib na mapinsala. Ang Theralink ay isang organisadong tool para sa suporta. Hindi isang serbisyo para sa krisis. Ngunit sineseryoso namin ang aming tungkulin sa pangangalaga.",
+      "section2Title": "2. Saklaw",
+      "section2Body": "Naaangkop ang patakarang ito sa lahat ng user, therapist, moderator, at staff na nakikipag-ugnayan sa Theralink platform.",
+      "section3Title": "3. Awtomatikong Pagtukoy ng Krisis",
+      "section3Intro": "Nagpapatupad ang Theralink ng awtomatikong pagsubaybay para matukoy ang mga palatandaan ng krisis:",
+      "section3Bullet1": "• Mga keyword at parirala na nauugnay sa pananakit sa sarili o pag-iisip ng pagpapakamatay sa mga check-in at journal entry",
+      "section3Bullet2": "• Patuloy na mababang iskor ng mood (mood ≤ 2 nang 3+ sunod-sunod na araw)",
+      "section3Bullet3": "• Mga tahasang feeling tag na may kaugnayan sa krisis na pinili sa mga check-in",
+      "section3WhenDetected": "Kapag natukoy, agad na ginagawa ng platform ang mga sumusunod:",
+      "section3DetectedBullet1": "• Ipinapakita ang mga resource para sa krisis para sa bansang pinili ng user, o isang internasyonal na direktoryo ng helpline",
+      "section3DetectedBullet2": "• Naglalabas ng risk flag na makikita ng nakakonektang therapist (best effort, hindi real-time na pagsubaybay)",
+      "section3DetectedBullet3": "• Nag-aalok ng access sa mga grounding tool ng Emergency Calm",
+      "section4Title": "4. Mga Responsibilidad ng Therapist",
+      "section4Intro": "Pinapanatili ng mga therapist na gumagamit ng Theralink ang buong klinikal na pananagutan para sa kanilang mga client. Partikular na:",
+      "section4Bullet1": "• Suriin kaagad ang mga risk flag kapag naabisuhan",
+      "section4Bullet2": "• Panatilihin ang sarili nilang mga pamamaraan sa safeguarding alinsunod sa propesyonal na samahan at tagapag-regulate na naaangkop kung saan sila nagpa-practice",
+      "section4Bullet3": "• I-escalate ang mga alalahanin sa pamamagitan ng sarili nilang balangkas ng klinikal na pamamahala",
+      "section4Bullet4": "• Idokumento ang mga aksyon sa safeguarding sa loob ng sarili nilang mga propesyonal na record",
+      "section5Title": "5. Mga Responsibilidad ng Moderator",
+      "section5Intro": "Dapat gawin ng mga moderator ng Peer Circle ang sumusunod:",
+      "section5Bullet1": "• Kumpletuhin ang pagsasanay sa kamalayan sa safeguarding bago mag-moderate",
+      "section5Bullet2": "• Mamagitan kung ibunyag ng isang kalahok ang panganib na mapinsala sa panahon ng session",
+      "section5Bullet3": "• Idirekta ang mga kalahok sa mga resource para sa krisis at iulat ang mga insidente sa pamamagitan ng moderation log",
+      "section5Bullet4": "• Huwag kailanman subukang magbigay ng therapy o klinikal na payo sa loob ng mga circle",
+      "section6Title": "6. Mga Limitasyon ng Platform",
+      "section6Intro": "Ang Theralink ay hindi serbisyo para sa krisis. Ang platform ay:",
+      "section6Bullet1": "• Hindi makagagarantiya ng real-time na pagsubaybay sa lahat ng nilalaman ng user",
+      "section6Bullet2": "• Hindi pinapalitan ang propesyonal na klinikal na pagpapasya",
+      "section6Bullet3": "• Hindi makagagawa ng referral sa serbisyong pang-emergency sa ngalan ng mga user",
+      "section6Bullet4": "• Umaasa sa awtomatikong pagtukoy na maaaring hindi makahuli ng lahat ng sitwasyon",
+      "section7Title": "7. Data at Pagiging Kumpidensyal",
+      "section7Intro": "Pinangangasiwaan ang mga alalahanin sa safeguarding nang may mahigpit na pagiging kumpidensyal. Ibinabahagi lamang ang impormasyon:",
+      "section7Bullet1": "• Sa nakakonektang therapist ng user",
+      "section7Bullet2": "• Sa mga serbisyong pang-emergency kung may agarang banta sa buhay (ayon sa hinihingi ng batas)",
+      "section7Bullet3": "• Ayon sa hinihingi ng mga legal o regulatoryong obligasyon",
+      "section8Title": "8. Mga Bata at Kabataan",
+      "section8Body": "Hindi para sa mga user na wala pang 18 ang Theralink. Kung malaman namin na wala pang 18 ang isang user, sususpindihin ang kanilang account at gagawa ng naaangkop na mga hakbang alinsunod sa batas sa safeguarding na naaangkop sa bansa ng user.",
+      "section9Title": "9. United Kingdom",
+      "section9Intro": "Naaangkop ang seksyong ito sa mga user at therapist sa United Kingdom. Sa lahat ng iba pang lugar, naaangkop ang mga pangkalahatang seksyon sa itaas at ang sarili ninyong pambansang serbisyo, tagapag-regulate at batas ang papalit.",
+      "section9Bullet1": "• Mga serbisyong pang-emergency: 999. NHS na hindi pang-emergency na tulong medikal: 111.",
+      "section9Bullet2": "• Samaritans: tumawag sa 116 123, libre, 24 na oras sa isang araw, araw-araw.",
+      "section9Bullet3": "• Shout: mag-text ng SHOUT sa 85258 para sa libre at 24-oras na suporta sa text.",
+      "section9Bullet4": "• Inaasahang susundin ng mga therapist sa UK ang mga kinakailangan sa safeguarding ng kanilang propesyonal na samahan, gaya ng BACP, UKCP o BPS.",
+      "section9Bullet5": "• Ang batas sa safeguarding ng UK, kabilang ang Children Act 1989 at 2004 at ang Care Act 2014, ay naaangkop sa mga alalahaning itinaas tungkol sa mga user sa UK.",
+      "section9Bullet6": "• Maaaring iulat ang mga alalahanin sa proteksyon ng data sa UK sa Information Commissioner's Office (ICO).",
+      "section10Title": "10. Pagsusuri",
+      "section10Body": "Sinusuri taun-taon ang patakarang ito at ina-update kung kinakailangan para ipakita ang mga pagbabago sa batas, kakayahan ng platform, o gabay sa pinakamahusay na praktika mula sa mga kaugnay na tagapag-regulate at propesyonal na samahan.",
+      "section11Title": "11. Makipag-ugnayan",
+      "section11Line1": "Mga alalahanin sa safeguarding: info@theralinkapp.me",
+      "section11Line2": "Lokasyon: United Kingdom",
+      "footerLine": "Theralink. Patakaran sa Safeguarding. Pahina {{page}} sa {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Responsableng Pagbubunyag",
+    "pageDescription": "Paano mag-ulat ng kahinaan sa seguridad ng Theralink, ano ang aasahan, at ang aming mga patakaran sa safe-harbour na pagsusuri.",
+    "backToTrust": "Bumalik sa Tiwala at Seguridad",
+    "title": "Responsableng Pagbubunyag",
+    "lastReviewed": "Huling nasuri: {{date}}",
+    "section1": {
+      "title": "Paano mag-ulat",
+      "body": "Mag-email sa <1>info@theralinkapp.me</1> kasama ang mga detalye ng anumang kahinaan sa seguridad na nahanap mo. Isama ang apektadong URL o endpoint, ang mga hakbang para maulit ito, at ang epektong pinaniniwalaan mong mayroon ito. Nakatutulong ang mga screenshot o maikling recording."
+    },
+    "section2": {
+      "title": "Ano ang aasahan",
+      "bullet1": "Kinikilala namin ang bawat ulat sa loob ng 72 oras.",
+      "bullet2": "Nagsisiyasat kami nang may mabuting loob at pinapanatili kang updated habang inaayos namin ito.",
+      "bullet3": "Kikilalanin ka namin sa publiko kung gusto mo, kapag naresolba na ang isyu."
+    },
+    "section3": {
+      "title": "Mga patakaran sa pagsusuri",
+      "body": "May hawak na sensitibong data sa mental health ang Theralink, kaya pakiusap na huwag magsagawa ng mga pagsusuring maaaring magpababa sa kalidad ng serbisyo para sa mga totoong user. Ibig sabihin, walang awtomatikong pag-scan ng mga authenticated na endpoint, walang denial-of-service testing, walang social engineering sa staff o mga therapist, at walang pag-access, pagbabago, o pagpapanatili ng data ng ibang tao. Gamitin ang sarili mong test account hangga't maaari."
+    },
+    "section4": {
+      "title": "Patakarang nababasa ng makina",
+      "body": "Inilathala ang parehong mga detalye ng contact sa aming security file na nababasa ng makina sa <1>/.well-known/security.txt</1>. Nasa <2>Patakaran sa Pagtugon sa Insidente</2> ang aming buong proseso sa paghawak ng insidente."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "I-download ang PDF",
+    "title": "Patakaran sa Katanggap-tanggap na Paggamit",
+    "effectiveDate": "Petsa ng Bisa: {{date}}",
+    "section1": {
+      "title": "1. Layunin",
+      "body": "Tinutukoy ng Patakaran sa Katanggap-tanggap na Paggamit na ito (\"AUP\") ang mga patakaran at inaasahan para sa lahat ng user ng Theralink platform. Umiiral ito para mapanatili ang isang ligtas, mapagsuporta, at propesyonal na kapaligiran para sa lahat."
+    },
+    "section2": {
+      "title": "2. Saklaw",
+      "body": "Naaangkop ang patakarang ito sa lahat ng user kabilang ang mga indibidwal, therapist, moderator, at administrator ng organisasyon."
+    },
+    "section3": {
+      "title": "3. Katanggap-tanggap na Paggamit",
+      "intro": "Maaari mong gamitin ang Theralink para:",
+      "bullet1": "Kumpletuhin ang mga check-in, pagninilay, at journal entry para sa personal na pag-regulate ng emosyon",
+      "bullet2": "Makilahok sa mga Peer Support Circle sa magalang na paraan",
+      "bullet3": "Gamitin ang mga guided track at resource sa library ng kasanayan para sa pagpapaunlad ng sarili",
+      "bullet4": "Makipag-ugnayan sa iyong therapist sa pamamagitan ng platform",
+      "bullet5": "Pamahalaan ang iyong therapy practice (mga therapist)"
+    },
+    "section4": {
+      "title": "4. Ipinagbabawal na Asal",
+      "intro": "Hindi mo dapat:",
+      "bullet1": "Gamitin ang platform para manligalig, mang-api, magbanta, o manakot ng ibang mga user",
+      "bullet2": "Ibahagi ang personal na impormasyon ng ibang user nang walang pahintulot",
+      "bullet3": "Mag-post ng nilalamang nagtataguyod ng pananakit sa sarili, karahasan, o mga ilegal na gawain",
+      "bullet4": "Magpanggap tungkol sa iyong pagkakakilanlan o propesyonal na kredensyal",
+      "bullet5": "Gamitin ang platform para sa komersyal na panghihingi na walang kaugnayan sa mga therapeutic na serbisyo",
+      "bullet6": "Tangkaing i-access ang data ng ibang mga user o lampasan ang mga hakbang sa seguridad",
+      "bullet7": "Gumamit ng mga awtomatikong script, bot, o scraper sa platform",
+      "bullet8": "Mag-upload ng mga mapanganib na file o code",
+      "bullet9": "Gamitin ang mga AI feature para bumuo ng nakapipinsala, mapanlinlang, o klinikal na mapanganib na nilalaman"
+    },
+    "section5": {
+      "title": "5. Asal sa Peer Circle",
+      "intro": "Sa loob ng mga Peer Support Circle, may karagdagang mga patakaran:",
+      "bullet1": "Igalang ang pagiging kumpidensyal. Huwag ibahagi sa labas ng circle ang ibinubunyag ng iba",
+      "bullet2": "Huwag magbigay ng klinikal na payo kung hindi ka kwalipikadong propesyonal",
+      "bullet3": "Sundin ang mga tagubilin ng moderator",
+      "bullet4": "Gumamit ng mga pahayag na \"Ako\" at iwasan ang mapaghamong pananalita"
+    },
+    "section6": {
+      "title": "6. Mga Pamantayan sa Nilalaman",
+      "intro": "Ang lahat ng nilalamang gagawin mo ay hindi dapat maglaman ng:",
+      "bullet1": "Mapoot na pananalita o nilalamang may diskriminasyon",
+      "bullet2": "Tahasang sekswal na nilalaman",
+      "bullet3": "Nilalamang lumalabag sa mga karapatan sa intellectual property",
+      "bullet4": "Spam o paulit-ulit na nakagagambalang nilalaman"
+    },
+    "section7": {
+      "title": "7. Pagpapatupad",
+      "intro": "Ang paglabag sa patakarang ito ay maaaring magresulta sa:",
+      "bullet1": "Isang pormal na babala",
+      "bullet2": "Pansamantalang pagsuspinde ng mga feature ng account",
+      "bullet3": "Pag-alis sa mga Peer Support Circle",
+      "bullet4": "Permanenteng pagwawakas ng account",
+      "bullet5": "Pag-uulat sa mga kaugnay na awtoridad kung kinakailangan ng batas",
+      "closing": "Nagpapatupad ang Theralink ng <1>three-strike system</1> para sa mga hindi kritikal na paglabag. Ang mga seryosong paglabag (hal. pagbabanta ng karahasan, pandaraya sa kredensyal) ay maaaring magresulta sa agarang pagwawakas."
+    },
+    "section8": {
+      "title": "8. Pag-uulat ng mga Paglabag",
+      "body": "Kung makasaksi ka ng paglabag, iulat ito sa <1>info@theralinkapp.me</1> o sa pamamagitan ng sistema ng pag-uulat sa moderasyon sa loob ng app. Sinusuri nang kumpidensyal ang lahat ng ulat."
+    },
+    "section9": {
+      "title": "9. Mga Pagbabago sa Patakarang Ito",
+      "body": "Maaari naming i-update ang AUP na ito paminsan-minsan. Ipapaalam ang mga materyal na pagbabago sa pamamagitan ng platform. Ang patuloy na paggamit ay nangangahulugan ng pagtanggap sa na-update na patakaran."
+    },
+    "section10": {
+      "title": "10. Makipag-ugnayan",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Lokasyon: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Patakaran sa Katanggap-tanggap na Paggamit",
+      "effectiveDateLine": "Petsa ng Bisa: {{date}}",
+      "section1Title": "1. Layunin",
+      "section1Body": "Tinutukoy ng Patakaran sa Katanggap-tanggap na Paggamit na ito (\"AUP\") ang mga patakaran at inaasahan para sa lahat ng user ng Theralink platform. Umiiral ito para mapanatili ang isang ligtas, mapagsuporta, at propesyonal na kapaligiran para sa lahat.",
+      "section2Title": "2. Saklaw",
+      "section2Body": "Naaangkop ang patakarang ito sa lahat ng user kabilang ang mga indibidwal, therapist, moderator, at administrator ng organisasyon.",
+      "section3Title": "3. Katanggap-tanggap na Paggamit",
+      "section3Intro": "Maaari mong gamitin ang Theralink para:",
+      "section3Bullet1": "• Kumpletuhin ang mga check-in, pagninilay, at journal entry para sa personal na pag-regulate ng emosyon",
+      "section3Bullet2": "• Makilahok sa mga Peer Support Circle sa magalang na paraan",
+      "section3Bullet3": "• Gamitin ang mga guided track at resource sa library ng kasanayan para sa pagpapaunlad ng sarili",
+      "section3Bullet4": "• Makipag-ugnayan sa iyong therapist sa pamamagitan ng platform",
+      "section3Bullet5": "• Pamahalaan ang iyong therapy practice (mga therapist)",
+      "section4Title": "4. Ipinagbabawal na Asal",
+      "section4Intro": "Hindi mo dapat:",
+      "section4Bullet1": "• Gamitin ang platform para manligalig, mang-api, magbanta, o manakot ng ibang mga user",
+      "section4Bullet2": "• Ibahagi ang personal na impormasyon ng ibang user nang walang pahintulot",
+      "section4Bullet3": "• Mag-post ng nilalamang nagtataguyod ng pananakit sa sarili, karahasan, o mga ilegal na gawain",
+      "section4Bullet4": "• Magpanggap tungkol sa iyong pagkakakilanlan o propesyonal na kredensyal",
+      "section4Bullet5": "• Gamitin ang platform para sa komersyal na panghihingi na walang kaugnayan sa mga therapeutic na serbisyo",
+      "section4Bullet6": "• Tangkaing i-access ang data ng ibang mga user o lampasan ang mga hakbang sa seguridad",
+      "section4Bullet7": "• Gumamit ng mga awtomatikong script, bot, o scraper sa platform",
+      "section4Bullet8": "• Mag-upload ng mga mapanganib na file o code",
+      "section4Bullet9": "• Gamitin ang mga AI feature para bumuo ng nakapipinsala, mapanlinlang, o klinikal na mapanganib na nilalaman",
+      "section5Title": "5. Asal sa Peer Circle",
+      "section5Intro": "Sa loob ng mga Peer Support Circle, may karagdagang mga patakaran:",
+      "section5Bullet1": "• Igalang ang pagiging kumpidensyal. Huwag ibahagi sa labas ng circle ang ibinubunyag ng iba",
+      "section5Bullet2": "• Huwag magbigay ng klinikal na payo kung hindi ka kwalipikadong propesyonal",
+      "section5Bullet3": "• Sundin ang mga tagubilin ng moderator",
+      "section5Bullet4": "• Gumamit ng mga pahayag na \"Ako\" at iwasan ang mapaghamong pananalita",
+      "section6Title": "6. Mga Pamantayan sa Nilalaman",
+      "section6Intro": "Ang lahat ng nilalamang gagawin mo (mga journal entry, pagninilay, mensahe sa circle) ay hindi dapat maglaman ng:",
+      "section6Bullet1": "• Mapoot na pananalita o nilalamang may diskriminasyon",
+      "section6Bullet2": "• Tahasang sekswal na nilalaman",
+      "section6Bullet3": "• Nilalamang lumalabag sa mga karapatan sa intellectual property",
+      "section6Bullet4": "• Spam o paulit-ulit na nakagagambalang nilalaman",
+      "section7Title": "7. Pagpapatupad",
+      "section7Intro": "Ang paglabag sa patakarang ito ay maaaring magresulta sa:",
+      "section7Bullet1": "• Isang pormal na babala",
+      "section7Bullet2": "• Pansamantalang pagsuspinde ng mga feature ng account",
+      "section7Bullet3": "• Pag-alis sa mga Peer Support Circle",
+      "section7Bullet4": "• Permanenteng pagwawakas ng account",
+      "section7Bullet5": "• Pag-uulat sa mga kaugnay na awtoridad kung kinakailangan ng batas",
+      "section7Closing": "Nagpapatupad ang Theralink ng three-strike system para sa mga hindi kritikal na paglabag. Ang mga seryosong paglabag (hal. pagbabanta ng karahasan, pandaraya sa kredensyal) ay maaaring magresulta sa agarang pagwawakas.",
+      "section8Title": "8. Pag-uulat ng mga Paglabag",
+      "section8Body": "Kung makasaksi ka ng paglabag sa patakarang ito, iulat ito sa info@theralinkapp.me o sa pamamagitan ng sistema ng pag-uulat sa moderasyon sa loob ng app. Sinusuri nang kumpidensyal ang lahat ng ulat.",
+      "section9Title": "9. Mga Pagbabago sa Patakarang Ito",
+      "section9Body": "Maaari naming i-update ang AUP na ito paminsan-minsan. Ipapaalam ang mga materyal na pagbabago sa pamamagitan ng platform. Ang patuloy na paggamit ay nangangahulugan ng pagtanggap sa na-update na patakaran.",
+      "section10Title": "10. Makipag-ugnayan",
+      "section10Line1": "Email: info@theralinkapp.me",
+      "section10Line2": "Lokasyon: United Kingdom",
+      "footerLine": "Theralink. Patakaran sa Katanggap-tanggap na Paggamit. Pahina {{page}} sa {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "I-download ang PDF",
+    "title": "Kasunduan sa Pagproseso ng Data",
+    "effectiveDate": "Petsa ng Bisa: {{date}}",
+    "section1": {
+      "title": "1. Mga Partido",
+      "intro": "Ang Kasunduan sa Pagproseso ng Data na ito (\"DPA\") ay pinasok sa pagitan ng:",
+      "bullet1": "<1>Ang Therapist</1> (\"Data Controller\"). Ang rehistradong propesyonal na gumagamit ng Theralink para pamahalaan ang mga relasyon sa client.",
+      "bullet2": "<1>Theralink</1> (\"Data Processor\"). Ang platform na pinapatakbo mula sa United Kingdom na nagpoproseso ng personal na data sa ngalan ng Controller."
+    },
+    "section2": {
+      "title": "2. Mga Kahulugan",
+      "body": "Ang \"Personal na Data\", \"Pagproseso\", \"Data Subject\", \"Sub-processor\", at \"Supervisory Authority\" ay may mga kahulugang ibinigay sa <1>UK GDPR</1> at sa <3>Data Protection Act 2018</3>."
+    },
+    "section3": {
+      "title": "3. Saklaw at Layunin",
+      "body1": "Nagpoproseso ang Theralink ng personal na data para lamang sa layuning ibigay ang therapist portal, kabilang ang: pamamahala ng relasyon sa client, mga tala ng session, pag-iiskedyul, pagsubaybay sa kinalabasan, at paghahanda sa session na tinutulungan ng AI.",
+      "body2": "<1>Mga data subject:</1> Mga client ng therapist na nakarehistro sa Theralink platform.",
+      "body3": "<1>Mga kategorya ng data:</1> Pangalan, email, data ng mood check-in, journal entry, tala ng session, iskor sa pagtatasa, at mga komunikasyon ng therapist at client."
+    },
+    "section4": {
+      "title": "4. Mga Obligasyon ng Processor",
+      "intro": "Ang Theralink ay:",
+      "bullet1": "Magpoproseso lamang ng personal na data ayon sa nakadokumentong tagubilin mula sa Controller.",
+      "bullet2": "Titiyaking nakatali sa mga obligasyon sa pagiging kumpidensyal ang mga taong awtorisadong magproseso ng personal na data.",
+      "bullet3Intro": "Magpapatupad ng naaangkop na teknikal at pang-organisasyong hakbang ayon sa Artikulo 32 ng UK GDPR:",
+      "bullet3Sub1": "AES-256 na encryption habang naka-imbak at TLS 1.3 habang ipinapadala",
+      "bullet3Sub2": "Row-Level Security na tumitiyak sa paghihiwalay ng data sa pagitan ng mga therapist at client",
+      "bullet3Sub3": "Regular na pagtatasa sa seguridad at pag-audit ng access",
+      "bullet4": "Hindi kukuha ng ibang processor nang walang paunang nakasulat na awtorisasyon.",
+      "bullet5": "Tutulungan ang Controller sa pagtugon sa mga kahilingan ng data subject (access, pagtatama, pagbura, portability).",
+      "bullet6": "Buburahin o ibabalik ang lahat ng personal na data sa pagwawakas, maliban kung kinakailangan ng batas ang pag-iimbak.",
+      "bullet7": "Gagawing available ang lahat ng impormasyong kinakailangan para ipakita ang pagsunod at payagan ang mga audit."
+    },
+    "section5": {
+      "title": "5. Mga Sub-processor",
+      "intro": "Ginagamit ng Theralink ang mga sumusunod na kategorya ng sub-processor:",
+      "bullet1": "Cloud hosting na imprastraktura (pag-iimbak ng data at compute)",
+      "bullet2": "Mga serbisyo sa authentication (verification ng pagkakakilanlan)",
+      "bullet3": "Mga provider ng AI model (paghahanda sa session. Walang data na pinapanatili ng provider)",
+      "notice": "Aabisuhan ang Controller sa anumang pagbabago sa mga sub-processor nang may <1>30 araw na paunawa</1>."
+    },
+    "section6": {
+      "title": "6. Abiso sa Paglabag sa Data",
+      "intro": "Aabisuhan ng Theralink ang Controller <1>nang walang hindi makatwirang pagkaantala</1> (at sa loob ng 72 oras) matapos malaman ang isang paglabag sa personal na data, at ibibigay ang:",
+      "bullet1": "Uri ng paglabag kabilang ang mga kategorya at tinatayang bilang ng mga apektadong data subject",
+      "bullet2": "Mga detalye ng contact ng point of contact para sa proteksyon ng data",
+      "bullet3": "Malamang na mga kahihinatnan ng paglabag",
+      "bullet4": "Mga hakbang na ginawa o iminungkahi para tugunan ang paglabag"
+    },
+    "section7": {
+      "title": "7. Mga Internasyonal na Paglilipat",
+      "body": "Kung inililipat ang personal na data sa labas ng UK, tinitiyak ng Theralink na may sapat na mga pananggalang, kabilang ang UK International Data Transfer Agreements o Standard Contractual Clauses kung naaangkop."
+    },
+    "section8": {
+      "title": "8. Pagpapanatili ng Data",
+      "body": "Pinapanatili ang personal na data sa tagal ng aktibong account ng therapist. Sa pagsasara ng account o pagdiskonekta ng client, binubura ang data sa loob ng <1>90 araw</1> maliban kung may naaangkop na legal na obligasyon sa pagpapanatili."
+    },
+    "section9": {
+      "title": "9. Namamahalang Batas",
+      "body": "Pinamamahalaan ang DPA na ito ng mga batas ng England at Wales. Ang anumang hindi pagkakaunawaan ay sasailalim sa eksklusibong hurisdiksyon ng mga korte ng England at Wales."
+    },
+    "section10": {
+      "title": "10. Makipag-ugnayan",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Lokasyon: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Kasunduan sa Pagproseso ng Data. KUMPIDENSYAL",
+      "effectiveDateLine": "Petsa ng Bisa: {{date}}",
+      "section1Title": "1. Mga Partido",
+      "section1Intro": "Ang Kasunduan sa Pagproseso ng Data na ito (\"DPA\") ay pinasok sa pagitan ng:",
+      "section1Bullet1": "• Ang Therapist (\"Data Controller\"). Ang rehistradong propesyonal na gumagamit ng Theralink para pamahalaan ang mga relasyon sa client.",
+      "section1Bullet2": "• Theralink (\"Data Processor\"). Ang platform na pinapatakbo mula sa United Kingdom na nagpoproseso ng personal na data sa ngalan ng Controller.",
+      "section2Title": "2. Mga Kahulugan",
+      "section2Body": "Ang \"Personal na Data\", \"Pagproseso\", \"Data Subject\", \"Sub-processor\", at \"Supervisory Authority\" ay may mga kahulugang ibinigay sa UK GDPR at sa Data Protection Act 2018.",
+      "section3Title": "3. Saklaw at Layunin",
+      "section3Body1": "Nagpoproseso ang Theralink ng personal na data para lamang sa layuning ibigay ang therapist portal, kabilang ang: pamamahala ng relasyon sa client, mga tala ng session, pag-iiskedyul, pagsubaybay sa kinalabasan, at paghahanda sa session na tinutulungan ng AI.",
+      "section3Body2": "Kabilang sa mga data subject ang: mga client ng therapist na nakarehistro sa Theralink platform.",
+      "section3Body3": "Mga kategorya ng data na pinoproseso: pangalan, email, data ng mood check-in, journal entry, tala ng session, iskor sa pagtatasa, at mga komunikasyon ng therapist at client.",
+      "section4Title": "4. Mga Obligasyon ng Processor",
+      "section4Intro": "Ang Theralink ay:",
+      "section4A": "a) Magpoproseso lamang ng personal na data ayon sa nakadokumentong tagubilin mula sa Controller, kabilang ang mga paglilipat sa mga ikatlong bansa.",
+      "section4B": "b) Titiyaking nakatali sa mga obligasyon sa pagiging kumpidensyal ang mga taong awtorisadong magproseso ng personal na data.",
+      "section4C": "c) Magpapatupad ng naaangkop na teknikal at pang-organisasyong hakbang ayon sa Artikulo 32 ng UK GDPR, kabilang ang:",
+      "section4CBullet1": "   • AES-256 na encryption habang naka-imbak at TLS 1.3 habang ipinapadala",
+      "section4CBullet2": "   • Row-Level Security na tumitiyak sa paghihiwalay ng data sa pagitan ng mga therapist at client",
+      "section4CBullet3": "   • Regular na pagtatasa sa seguridad at pag-audit ng access",
+      "section4D": "d) Hindi kukuha ng ibang processor nang walang paunang nakasulat na awtorisasyon ng Controller.",
+      "section4E": "e) Tutulungan ang Controller sa pagtugon sa mga kahilingan ng data subject (access, pagtatama, pagbura, portability).",
+      "section4F": "f) Buburahin o ibabalik ang lahat ng personal na data sa pagwawakas, maliban kung kinakailangan ng batas ang pag-iimbak.",
+      "section4G": "g) Gagawing available ang lahat ng impormasyong kinakailangan para ipakita ang pagsunod at payagan ang mga audit.",
+      "section5Title": "5. Mga Sub-processor",
+      "section5Intro": "Ginagamit ng Theralink ang mga sumusunod na kategorya ng sub-processor:",
+      "section5Bullet1": "• Cloud hosting na imprastraktura (pag-iimbak ng data at compute)",
+      "section5Bullet2": "• Mga serbisyo sa authentication (verification ng pagkakakilanlan)",
+      "section5Bullet3": "• Mga provider ng AI model (paghahanda sa session. Walang data na pinapanatili ng provider)",
+      "section5Notice": "Aabisuhan ang Controller sa anumang pagbabago sa mga sub-processor nang may 30 araw na paunawa.",
+      "section6Title": "6. Abiso sa Paglabag sa Data",
+      "section6Intro": "Aabisuhan ng Theralink ang Controller nang walang hindi makatwirang pagkaantala (at sa anumang kaso sa loob ng 72 oras) matapos malaman ang isang paglabag sa personal na data, at ibibigay ang:",
+      "section6Bullet1": "• Uri ng paglabag kabilang ang mga kategorya at tinatayang bilang ng mga apektadong data subject",
+      "section6Bullet2": "• Pangalan at mga detalye ng contact ng point of contact para sa proteksyon ng data",
+      "section6Bullet3": "• Malamang na mga kahihinatnan ng paglabag",
+      "section6Bullet4": "• Mga hakbang na ginawa o iminungkahi para tugunan ang paglabag",
+      "section7Title": "7. Mga Internasyonal na Paglilipat",
+      "section7Body": "Kung inililipat ang personal na data sa labas ng UK, tinitiyak ng Theralink na may sapat na mga pananggalang, kabilang ang UK International Data Transfer Agreements o Standard Contractual Clauses kung naaangkop.",
+      "section8Title": "8. Pagpapanatili ng Data",
+      "section8Body": "Pinapanatili ang personal na data sa tagal ng aktibong account ng therapist. Sa pagsasara ng account o pagdiskonekta ng client, binubura ang data sa loob ng 90 araw maliban kung may naaangkop na legal na obligasyon sa pagpapanatili.",
+      "section9Title": "9. Namamahalang Batas",
+      "section9Body": "Pinamamahalaan ang DPA na ito ng mga batas ng England at Wales. Ang anumang hindi pagkakaunawaan ay sasailalim sa eksklusibong hurisdiksyon ng mga korte ng England at Wales.",
+      "section10Title": "10. Makipag-ugnayan",
+      "section10Line1": "Mga tanong tungkol sa Proteksyon ng Data: info@theralinkapp.me",
+      "section10Line2": "Lokasyon: United Kingdom",
+      "footerLine": "Theralink. Kasunduan sa Pagproseso ng Data. Pahina {{page}} sa {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "I-download ang PDF",
+    "title": "Kasunduan ng Therapist",
+    "effectiveDate": "Petsa ng Bisa: {{date}}",
+    "section1": {
+      "title": "1. Panimula",
+      "body": "Pinamamahalaan ng Kasunduan ng Therapist na ito (\"Kasunduan\") ang relasyon sa pagitan ng Theralink at ng mga therapist (\"ikaw\", \"Therapist\") na gumagamit ng platform para pamahalaan ang mga relasyon sa client at maghatid ng therapeutic na suporta."
+    },
+    "section2": {
+      "title": "2. Pagiging Kwalipikado at mga Kredensyal",
+      "intro": "Sa pagpaparehistro bilang Therapist sa Theralink, kinukumpirma mo na:",
+      "bullet1": "May hawak kang kinikilalang kwalipikasyon sa counselling, psychotherapy, o clinical psychology",
+      "bullet2": "Miyembro ka ng isang kaugnay na propesyonal na samahan (hal. BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Nagpapanatili ka ng professional indemnity insurance",
+      "bullet4": "Sumusunod ka sa etikal na balangkas ng iyong propesyonal na samahan",
+      "bullet5": "Legal kang pinapayagang mag-practice sa iyong hurisdiksyon",
+      "closing": "May karapatan ang Theralink na humingi ng ebidensya ng mga kredensyal at suspindihin ang mga account habang hinihintay ang verification."
+    },
+    "section3": {
+      "title": "3. Propesyonal na Asal",
+      "intro": "Sumasang-ayon kang:",
+      "bullet1": "Panatilihin ang naaangkop na propesyonal na hangganan sa mga client sa lahat ng oras",
+      "bullet2": "Magbigay ng mga serbisyo sa loob ng saklaw ng iyong kakayahan",
+      "bullet3": "Tumugon kaagad sa mga risk flag at alalahanin sa safeguarding",
+      "bullet4": "Panatilihin ang pagiging kumpidensyal alinsunod sa iyong propesyonal na code at sa UK GDPR",
+      "bullet5": "Huwag gamitin ang Theralink para manghikayat ng mga client para sa mga serbisyo sa labas ng platform nang labag sa mga tuntuning ito",
+      "bullet6": "Sumunod sa Patakaran sa Safeguarding at Patakaran sa Katanggap-tanggap na Paggamit ng Theralink"
+    },
+    "section4": {
+      "title": "4. Mga Responsibilidad sa Data",
+      "intro": "Bilang Data Controller ng data ng iyong client (ayon sa <1>Kasunduan sa Pagproseso ng Data</1>):",
+      "bullet1": "Responsable ka sa pagkuha ng naaangkop na pahintulot mula sa mga client",
+      "bullet2": "Dapat mong panatilihin ang sarili mong mga record ayon sa hinihingi ng iyong propesyonal na samahan",
+      "bullet3": "Hindi mo dapat i-export o iimbak ang data ng client sa mga hindi ligtas na lokasyon",
+      "bullet4": "Dapat mong abisuhan ang Theralink kung malaman mo ang isang paglabag sa data na nakaaapekto sa iyong mga client"
+    },
+    "section5": {
+      "title": "5. Klinikal na Pananagutan",
+      "intro": "Ang Theralink ay isang tool para sa pamamahala ng practice at suporta sa client. <1>Ganap na nasa iyo ang klinikal na pananagutan sa pangangalaga ng client.</1> Ang Theralink ay hindi:",
+      "bullet1": "Nagbibigay ng klinikal na superbisyon",
+      "bullet2": "Gumagawa ng klinikal na desisyon sa ngalan mo",
+      "bullet3": "Gumagarantiya sa katumpakan ng nilalaman sa paghahanda ng session na binuo ng AI",
+      "bullet4": "Tumatanggap ng pananagutan para sa mga klinikal na kinalabasan"
+    },
+    "section6": {
+      "title": "6. Mga Feature na Tinutulungan ng AI",
+      "intro": "Nag-aalok ang Theralink ng paghahanda sa session at mga insight na tinutulungan ng AI. Kinikilala mo na:",
+      "bullet1": "Mga mungkahi lamang ang mga output ng AI at dapat suriin gamit ang propesyonal na pagpapasya",
+      "bullet2": "Hindi bumubuo ng klinikal na payo ang nilalamang binuo ng AI",
+      "bullet3": "Responsable ka sa anumang klinikal na desisyong ginawa gamit ang impormasyong tinulungan ng AI"
+    },
+    "section7": {
+      "title": "7. Moderasyon ng Peer Circle",
+      "intro": "Kung nagmo-moderate ka ng mga Peer Support Circle, sumasang-ayon kang:",
+      "bullet1": "Kumpletuhin ang kinakailangang pagsasanay sa safeguarding",
+      "bullet2": "Sundin ang mga alituntunin sa moderasyon ng Circle",
+      "bullet3": "Iulat ang mga insidente sa safeguarding sa pamamagitan ng moderation log",
+      "bullet4": "Panatilihin ang propesyonal na hangganan sa mga setting ng grupo"
+    },
+    "section8": {
+      "title": "8. Mga Singil at Pagbabayad",
+      "body": "Ang mga feature para sa therapist sa Theralink ay maaaring sumailalim sa mga bayad sa subscription o singil kada client ayon sa kasalukuyang iskedyul ng presyo. May karapatan ang Theralink na baguhin ang presyo nang may 30 araw na paunawa."
+    },
+    "section9": {
+      "title": "9. Pagwawakas",
+      "intro": "Maaaring wakasan ng alinmang partido ang Kasunduang ito nang may 30 araw na nakasulat na paunawa. Sa pagwawakas:",
+      "bullet1": "Unti-unting tatapusin nang maayos ang mga relasyon sa client",
+      "bullet2": "Pananatilihin ang data ng client nang 90 araw pagkatapos ay buburahin (maliban kung iba ang hinihingi ng mga legal na obligasyon)",
+      "bullet3": "Dapat mong ipaalam sa iyong mga client ang paglipat"
+    },
+    "section10": {
+      "title": "10. Limitasyon ng Pananagutan",
+      "intro": "Ibinibigay ng Theralink ang platform \"as is\" at, sa pinakamalawak na saklaw na pinapayagan ng batas, hindi ito mananagot para sa:",
+      "bullet1": "Mga klinikal na kinalabasan mula sa iyong paggamit ng platform",
+      "bullet2": "Pagkawala ng data na lampas sa makatwirang teknikal na pananggalang",
+      "bullet3": "Mga aksyon o pagkukulang ng mga client",
+      "bullet4": "Mga pagkaantala sa serbisyo ng third party"
+    },
+    "section11": {
+      "title": "11. Namamahalang Batas",
+      "body": "Pinamamahalaan ang Kasunduang ito ng mga batas ng England at Wales."
+    },
+    "section12": {
+      "title": "12. Makipag-ugnayan",
+      "email": "Email: <1>info@theralinkapp.me</1>",
+      "location": "Lokasyon: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Kasunduan ng Therapist",
+      "effectiveDateLine": "Petsa ng Bisa: {{date}}",
+      "section1Title": "1. Panimula",
+      "section1Body": "Pinamamahalaan ng Kasunduan ng Therapist na ito (\"Kasunduan\") ang relasyon sa pagitan ng Theralink at ng mga therapist (\"ikaw\", \"Therapist\") na gumagamit ng platform para pamahalaan ang mga relasyon sa client at maghatid ng therapeutic na suporta.",
+      "section2Title": "2. Pagiging Kwalipikado at mga Kredensyal",
+      "section2Intro": "Sa pagpaparehistro bilang Therapist sa Theralink, kinukumpirma mo na:",
+      "section2Bullet1": "• May hawak kang kinikilalang kwalipikasyon sa counselling, psychotherapy, o clinical psychology",
+      "section2Bullet2": "• Miyembro ka ng isang kaugnay na propesyonal na samahan (hal. BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Nagpapanatili ka ng professional indemnity insurance",
+      "section2Bullet4": "• Sumusunod ka sa etikal na balangkas ng iyong propesyonal na samahan",
+      "section2Bullet5": "• Legal kang pinapayagang mag-practice sa iyong hurisdiksyon",
+      "section2Closing": "May karapatan ang Theralink na humingi ng ebidensya ng mga kredensyal at suspindihin ang mga account habang hinihintay ang verification.",
+      "section3Title": "3. Propesyonal na Asal",
+      "section3Intro": "Sumasang-ayon kang:",
+      "section3Bullet1": "• Panatilihin ang naaangkop na propesyonal na hangganan sa mga client sa lahat ng oras",
+      "section3Bullet2": "• Magbigay ng mga serbisyo sa loob ng saklaw ng iyong kakayahan",
+      "section3Bullet3": "• Tumugon kaagad sa mga risk flag at alalahanin sa safeguarding",
+      "section3Bullet4": "• Panatilihin ang pagiging kumpidensyal alinsunod sa iyong propesyonal na code at sa UK GDPR",
+      "section3Bullet5": "• Huwag gamitin ang Theralink para manghikayat ng mga client para sa mga serbisyo sa labas ng platform nang labag sa mga tuntuning ito",
+      "section3Bullet6": "• Sumunod sa Patakaran sa Safeguarding at Patakaran sa Katanggap-tanggap na Paggamit ng Theralink",
+      "section4Title": "4. Mga Responsibilidad sa Data",
+      "section4Intro": "Bilang Data Controller ng data ng iyong client (ayon sa Kasunduan sa Pagproseso ng Data):",
+      "section4Bullet1": "• Responsable ka sa pagkuha ng naaangkop na pahintulot mula sa mga client",
+      "section4Bullet2": "• Dapat mong panatilihin ang sarili mong mga record ayon sa hinihingi ng iyong propesyonal na samahan",
+      "section4Bullet3": "• Hindi mo dapat i-export o iimbak ang data ng client sa mga hindi ligtas na lokasyon",
+      "section4Bullet4": "• Dapat mong abisuhan ang Theralink kung malaman mo ang isang paglabag sa data na nakaaapekto sa iyong mga client",
+      "section5Title": "5. Klinikal na Pananagutan",
+      "section5Intro": "Ang Theralink ay isang tool para sa pamamahala ng practice at suporta sa client. Ganap na nasa iyo ang klinikal na pananagutan sa pangangalaga ng client. Ang Theralink ay hindi:",
+      "section5Bullet1": "• Nagbibigay ng klinikal na superbisyon",
+      "section5Bullet2": "• Gumagawa ng klinikal na desisyon sa ngalan mo",
+      "section5Bullet3": "• Gumagarantiya sa katumpakan ng nilalaman sa paghahanda ng session na binuo ng AI",
+      "section5Bullet4": "• Tumatanggap ng pananagutan para sa mga klinikal na kinalabasan",
+      "section6Title": "6. Mga Feature na Tinutulungan ng AI",
+      "section6Intro": "Nag-aalok ang Theralink ng paghahanda sa session at mga insight na tinutulungan ng AI. Kinikilala mo na:",
+      "section6Bullet1": "• Mga mungkahi lamang ang mga output ng AI at dapat suriin gamit ang propesyonal na pagpapasya",
+      "section6Bullet2": "• Hindi bumubuo ng klinikal na payo ang nilalamang binuo ng AI",
+      "section6Bullet3": "• Responsable ka sa anumang klinikal na desisyong ginawa gamit ang impormasyong tinulungan ng AI",
+      "section7Title": "7. Moderasyon ng Peer Circle",
+      "section7Intro": "Kung nagmo-moderate ka ng mga Peer Support Circle, sumasang-ayon kang:",
+      "section7Bullet1": "• Kumpletuhin ang kinakailangang pagsasanay sa safeguarding",
+      "section7Bullet2": "• Sundin ang mga alituntunin sa moderasyon ng Circle",
+      "section7Bullet3": "• Iulat ang mga insidente sa safeguarding sa pamamagitan ng moderation log",
+      "section7Bullet4": "• Panatilihin ang propesyonal na hangganan sa mga setting ng grupo",
+      "section8Title": "8. Mga Singil at Pagbabayad",
+      "section8Body": "Ang mga feature para sa therapist sa Theralink ay maaaring sumailalim sa mga bayad sa subscription o singil kada client ayon sa kasalukuyang iskedyul ng presyo. May karapatan ang Theralink na baguhin ang presyo nang may 30 araw na paunawa.",
+      "section9Title": "9. Pagwawakas",
+      "section9Intro": "Maaaring wakasan ng alinmang partido ang Kasunduang ito nang may 30 araw na nakasulat na paunawa. Sa pagwawakas:",
+      "section9Bullet1": "• Unti-unting tatapusin nang maayos ang mga relasyon sa client",
+      "section9Bullet2": "• Pananatilihin ang data ng client nang 90 araw pagkatapos ay buburahin (maliban kung iba ang hinihingi ng mga legal na obligasyon)",
+      "section9Bullet3": "• Dapat mong ipaalam sa iyong mga client ang paglipat",
+      "section10Title": "10. Limitasyon ng Pananagutan",
+      "section10Intro": "Ibinibigay ng Theralink ang platform \"as is\" at, sa pinakamalawak na saklaw na pinapayagan ng batas, hindi ito mananagot para sa:",
+      "section10Bullet1": "• Mga klinikal na kinalabasan mula sa iyong paggamit ng platform",
+      "section10Bullet2": "• Pagkawala ng data na lampas sa makatwirang teknikal na pananggalang",
+      "section10Bullet3": "• Mga aksyon o pagkukulang ng mga client",
+      "section10Bullet4": "• Mga pagkaantala sa serbisyo ng third party",
+      "section11Title": "11. Namamahalang Batas",
+      "section11Body": "Pinamamahalaan ang Kasunduang ito ng mga batas ng England at Wales.",
+      "section12Title": "12. Makipag-ugnayan",
+      "section12Body": "Suporta para sa therapist: info@theralinkapp.me",
+      "footerLine": "Theralink. Kasunduan ng Therapist. Pahina {{page}} sa {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "FAQ sa Seguridad",
+    "pageDescription": "Mga sagot sa mga karaniwang tanong tungkol sa kung paano iniimbak, ine-encrypt at pinoprotektahan ng Theralink ang iyong impormasyon.",
+    "backToTrust": "Bumalik sa Trust Centre",
+    "title": "FAQ sa Seguridad",
+    "subtitle": "Mga direktang sagot sa mga tanong na pinakamadalas itanong ng mga client, therapist at organisasyon.",
+    "faq1": {
+      "q": "Saan iniimbak ang aking data?",
+      "a": "Iniimbak ang iyong impormasyon sa pinamamahalaang cloud infrastructure (Supabase, ibinibigay sa pamamagitan ng Lovable Cloud), na ang pangunahing data ay nasa UK at EU. Kung ang isang sub-processor ay gumagana sa labas ng UK, umaasa kami sa Standard Contractual Clauses."
+    },
+    "faq2": {
+      "q": "Naka-encrypt ba ang aking impormasyon?",
+      "a": "Oo. Naka-encrypt ang lahat ng trapiko habang ipinapadala gamit ang TLS, at naka-encrypt ang data habang naka-imbak sa pinamamahalaang imprastraktura. Ganoon din ang encryption ng mga backup. Hindi kami gumagamit ng end-to-end encryption, dahil hahadlangan nito ang mga feature sa pagbabahagi at suporta na pinipili mong gamitin."
+    },
+    "faq3": {
+      "q": "Sino ang makaa-access ng aking impormasyon?",
+      "a": "Ikaw lamang, at sinumang therapist na tahasan mong piniling pagbahagian. Ipinapatupad ang mga patakaran sa access sa antas ng database, kaya hindi makikita ng isang therapist ang mga client ng ibang therapist. Isinusulat sa isang audit log ang mga sensitibong aksyon ng therapist."
+    },
+    "faq4": {
+      "q": "Nagbebenta ba ang Theralink ng data ng user?",
+      "a": "Hindi. Hindi kami kailanman nagbebenta o nagpapaupa ng personal na impormasyon, at hindi kami nagbabahagi ng data sa mga advertiser o vendor ng profiling."
+    },
+    "faq5": {
+      "q": "Mababasa ba ng AI ang aking impormasyon?",
+      "a": "Pinoproseso lamang ng mga AI feature ang nilalamang kailangan para buuin ang hiniling mo, gaya ng isang pagninilay o buod. Hindi kailanman ginagamit ang iyong nilalaman tungkol sa mental health para i-train ang mga AI model, at hindi ito pinapanatili ng mga provider ng model para sa training."
+    },
+    "faq6": {
+      "q": "Paano pinoprotektahan ang aking account?",
+      "a": "Gumagamit ang mga account ng ligtas na authentication na may pagsusuri sa na-leak na password, opsyonal na two-step verification, at kakayahang mag-sign out sa ibang mga device anumang oras."
+    },
+    "faq7": {
+      "q": "Maaari bang i-export ng mga therapist ang kanilang data?",
+      "a": "Oo. Maaaring i-export ng mga therapist ang mga ulat sa progreso ng client at dokumentasyon ng session bilang PDF, at maaaring humiling ng buong export ng data ng kanilang account sa pamamagitan ng pag-email sa amin."
+    },
+    "faq8": {
+      "q": "Ano ang mangyayari kung may insidente sa seguridad?",
+      "a": "Sinusunod namin ang isang nakadokumentong proseso sa pagtugon sa insidente. Kung ang isang paglabag sa personal na data ay nakaaapekto sa mga user, inaabisuhan namin ang UK ICO sa loob ng 72 oras kung kinakailangan at direktang ipinapaalam sa mga apektadong user."
+    },
+    "faq9": {
+      "q": "Paano ko makokontak ang team tungkol sa privacy?",
+      "a": "Mag-email sa info@theralinkapp.me. Tumutugon kami sa mga kahilingan sa proteksyon ng data sa loob ng isang buwan."
+    },
+    "footerLine": "May tanong ka pa ba? Mag-email sa <1>info@theralinkapp.me</1> o basahin ang pahinang <2>Seguridad at Privacy</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Bumalik",
+    "headerTitle": "Paano ginagamit ng Theralink ang AI",
+    "introBanner": "Simpleng buod kung saan nakalagay ang AI sa Theralink, kung ano ang ginagawa nito, kung ano ang hindi nito ginagawa, at kung saan talaga napupunta ang teksto ng client.",
+    "section1": {
+      "title": "Ang ginagawa ng AI",
+      "item1": "<1>Digest bago ang iyong session para sa mga therapist.</1> Kung iiwan mo lamang na naka-on ang mga AI summary para sa therapist sa Settings. Mga 24 na oras bago ang bawat naka-iskedyul na session, pinagsasama-sama ng isang awtomatikong proseso ang mga check-in ng client sa nakalipas na 14 na araw (mood, stress, tulog, enerhiya, feeling tag, malayang pagninilay), mga paulit-ulit na tema, mga tag ng karanasan sa buhay, at anumang safeguarding flag sa isang 4–7 pangungusap na salaysay para sa therapist.",
+      "item2": "<1>Mga opsyonal na helper sa loob ng app.</1> Mga pagninilay pagkatapos ng check-in, mungkahi sa pag-regulate, insight sa focus, ang companion chat na \"Thera\", at isang helper sa pagbalangkas ng session note para sa mga therapist. Gumagana lamang ang bawat isa kapag tahasang pinagana ito ng user."
+    },
+    "section2": {
+      "title": "Hindi AI ang gumagawa ng risk screening",
+      "para1": "Ang pagtukoy ng pananalitang pang-krisis ay isang deterministic na keyword scan na tumatakbo nang lokal sa browser (hal. \"want to die\", \"kill myself\", \"hurt myself\"). Hindi ito kailanman nagpapadala ng nilalaman sa isang AI model para gawin ang pagpapasyang iyon. Kapag tumugma ito, ipinapakita ng Theralink sa client ang mga resource para sa krisis para sa kanilang bansa. Kung may nakakonektang therapist ang client, lumilikha rin ang pagtutugma ng risk flag na ipinapakita sa therapist na iyon sa loob ng kanilang console.",
+      "para2": "<1>Ano ang risk flag at ano ang hindi.</1> Naglalabas ng flag kapag tumugma ang keyword scan, kapag nagtala ang isang check-in ng napakababang mood nang ilang sunod-sunod na araw, o kapag pumili ang isang client ng tahasang feeling tag na pang-krisis. Lumalabas ang flag sa therapist console at, kung naka-on ang mga email alert ng therapist, sa isang notification email. Isa itong best-effort na paalala para tumingin, hindi real-time na pagsubaybay: walang nagbabantay sa iyong mga entry habang isinusulat mo ang mga ito, maaaring makita ang mga flag pagkalipas ng ilang oras o araw depende sa kung kailan muling magtatrabaho ang therapist, at hindi kailanman tatawag ang Theralink sa mga serbisyong pang-emergency para sa iyo.",
+      "para3": "Laging nananatili sa therapist ang klinikal na pananagutan sa panganib. Ang Theralink ay hindi serbisyong pang-emergency o pang-krisis. Kung maaaring ikaw ay nasa agarang panganib, gamitin ang iyong lokal na emergency number o isang crisis line para sa iyong bansa."
+    },
+    "section3": {
+      "title": "Kung saan napupunta ang teksto ng client",
+      "item1": "Dinadaan ang mga kahilingan sa AI sa <1>Lovable AI Gateway</1>, isang server-side na proxy. Mula roon, ipinapadala ang mga kahilingan sa <3>Google Gemini</3> (mga Gemini model). Hindi ipinapadala ang nilalaman sa anumang ibang AI provider.",
+      "item2": "Hindi namin ginagamit ang iyong nilalaman para i-train ang anumang model, at hindi namin pinapayagan ang aming AI provider na gawin ito sa ilalim ng mga tuntunin ng enterprise API na aming sinusunod. Inilalathala namin ang kasalukuyang mga tuntunin ng provider kapag hiniling.",
+      "item3": "Iniimbak ang orihinal na nilalaman ng check-in, journal, at pagninilay sa database ng Theralink, naka-encrypt habang naka-imbak, na may row-level security kaya ang user lamang (at ang kanilang therapist kung tahasang nakakonekta) ang makababasa nito.",
+      "item4": "Ang <1>mga direktang mensahe</1> sa pagitan ng client at therapist ay <3>hindi ipinapadala sa AI</3>. Iniimbak ang mga ito, sinusuri nang lokal para sa mga keyword ng krisis, at ipinapakita sa therapist.",
+      "item5": "Ang <1>mga journal entry at pribadong pagninilay</1> ay ipinapadala lamang sa AI kapag aktibong pinagana ng user ang isang AI feature sa mga ito. Hindi kailanman tahimik na ipinapadala ang mga ito para suriin."
+    },
+    "section4": {
+      "title": "Ang hindi ginagawa ng AI"
+    },
+    "doesNotDo": {
+      "item1": "Mag-diagnose ng sakit sa pag-iisip",
+      "item2": "Palitan ang mga therapist",
+      "item3": "Gumawa ng klinikal na desisyon",
+      "item4": "Magreseta ng paggamot",
+      "item5": "Palitan ang mga serbisyong pang-emergency",
+      "item6": "Magbahagi ng pribadong impormasyon sa ibang mga user",
+      "item7": "Tasahin o markahan ang panganib ng pagpapakamatay o pananakit sa sarili",
+      "item8": "Mag-message sa mga client sa ngalan ng isang therapist",
+      "item9": "Matuto mula sa iyong data sa paglipas ng panahon. Stateless ang bawat kahilingan"
+    },
+    "section5": {
+      "title": "Pangangasiwa ng tao",
+      "body": "Nananatiling responsable ang mga therapist sa bawat klinikal na desisyon. Nagbabalangkas, nagbubuod at nagmumungkahi ang AI; isang tao ang nagsusuri, nag-e-edit at nagpapasya. Walang anumang binuo ng AI ang ipinapadala sa isang client o idinadagdag sa isang klinikal na record nang hindi pinipili ng therapist na gawin ito. Ang AI ay isang assistant, hindi isang clinician."
+    },
+    "section6": {
+      "title": "Mga prinsipyo ng responsableng AI"
+    },
+    "principles": {
+      "transparencyTitle": "Transparency",
+      "transparencyBody": "Malinaw naming sinasabi kung saan ginagamit ang AI at kung ano ang nakikita nito.",
+      "privacyTitle": "Privacy",
+      "privacyBody": "Hindi namin ginagamit ang nilalaman tungkol sa mental health para i-train ang mga model, at maaari mong i-off nang lubusan ang mga AI feature sa Settings.",
+      "oversightTitle": "Pangangasiwa ng tao",
+      "oversightBody": "Laging nananatili sa therapist ang klinikal na pagpapasya.",
+      "fairnessTitle": "Pagiging patas",
+      "fairnessBody": "Sinusuri ang pananalita at mga mungkahi para maiwasan ang stereotyping o pagbubukod.",
+      "improvementTitle": "Patuloy na pagpapabuti",
+      "improvementBody": "Sinusuri ang mga output at pinipino ang mga prompt habang natututo kami.",
+      "safetyTitle": "Kaligtasan",
+      "safetyBody": "Deterministic ang pagtukoy ng panganib, at laging isang pindot lang ang layo ng mga resource para sa krisis."
+    },
+    "footerLine": "May mga tanong tungkol dito? Mag-email sa info@theralinkapp.me. Nasa aming Patakaran sa Privacy at DPA ang buong tuntunin sa data. Tingnan din ang <1>Trust Centre</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Bumalik sa Trust Centre",
+    "pageTitle": "Seguridad at Privacy",
+    "pageDescription": "Kung paano iniimbak, ine-encrypt at pinoprotektahan ng Theralink ang impormasyon tungkol sa mental health, sino ang makaa-access nito, at kung paano responsableng ginagamit ang AI.",
+    "title": "Seguridad at Privacy",
+    "lastReviewed": "Huling nasuri: {{date}}",
+    "intro": "Karapat-dapat sa pinakamataas na antas ng proteksyon ang impormasyon tungkol sa mental health. Dinisenyo ang Theralink nang may seguridad at privacy sa ubod nito, para manatiling pribado, kontrolado at ligtas ang impormasyong ipinagkakatiwala sa amin ng mga tao. Pinapanatili ng Theralink team ang pahinang ito at inilalarawan nito ang mga kontrol na ipinapatupad namin ngayon.",
+    "section1": {
+      "title": "Paano iniimbak ang iyong data",
+      "body": "Iniimbak ang impormasyon ng client sa pinamamahalaang cloud infrastructure (Supabase, sa pamamagitan ng Lovable Cloud), na protektado ng encryption habang ipinapadala, encryption habang naka-imbak, ligtas na authentication, mga patakaran sa access sa antas ng database at mga operasyonal na gawing pamantayan ng industriya."
+    },
+    "section2": {
+      "title": "Ang iyong impormasyon",
+      "bullet1": "Hindi kami kailanman nagbebenta ng personal na impormasyon.",
+      "bullet2": "Ginagamit lamang ang iyong impormasyon para ibigay ang serbisyo ng Theralink.",
+      "bullet3": "Ang mga awtorisadong user lamang ang makaa-access ng sarili nilang impormasyon.",
+      "bullet4": "Nananatili kang may kontrol sa iyong personal na data, kabilang ang pagbura."
+    },
+    "section3": {
+      "title": "Ang AI at ang iyong data",
+      "body": "Tumutulong ang AI sa mga personalized na pagninilay, ehersisyo para sa kagalingan, administratibong tulong at pagiging produktibo ng therapist. Hindi kailanman nagdi-diagnose ang AI ng sakit sa pag-iisip, pumapalit sa therapist, gumagawa ng klinikal na desisyon, nagrereseta ng paggamot, o gumagana nang walang pangangasiwa ng tao. Laging nananatili sa therapist ang klinikal na pagpapasya.",
+      "readMore": "Basahin ang buong pahina ng <1>Transparency ng AI</1>."
+    },
+    "section4": {
+      "title": "Encryption",
+      "transit": "<1>Habang ipinapadala:</1> Inihahatid ang lahat ng trapiko sa HTTPS na naka-enable ang HSTS. Walang plaintext na endpoint.",
+      "atRest": "<1>Habang naka-imbak:</1> Naka-encrypt ang data gamit ang AES-256 sa pinamamahalaang imprastraktura. Ganoon din ang encryption ng mga backup.",
+      "e2eeNote": "<1>Paalala tungkol sa end-to-end encryption:</1> Hindi kami gumagamit ng tunay na end-to-end encryption, dahil hahadlangan nito ang iyong therapist na basahin ang pinipili mong ibahagi sa kanila, at masisira nito ang mga AI feature na tumutulong sa iyong mag-regulate sa pagitan ng mga session. Sa halip, pinananatili namin ang data na nababasa ng platform sa ilalim ng mahigpit na kontrol sa access (tingnan sa ibaba)."
+    },
+    "section5": {
+      "title": "Kontrol sa access",
+      "bullet1": "Ipinapatupad ang Row-Level Security sa bawat table na may hawak na data ng user, sa antas ng database. Literal na hindi makapag-query ang isang therapist sa mga client ng ibang therapist, kahit pa may bug sa code ng aming application.",
+      "bullet2": "Nasa hiwalay na table ang mga tungkulin mula sa mga profile ng user para maiwasan ang mga pinakakaraniwang pattern ng privilege escalation.",
+      "bullet3": "Ang mga sensitibong aksyon ng therapist (pagtingin sa mga check-in ng client, pagbubukas ng digest bago ang iyong session) ay nagsusulat ng entry sa isang audit log.",
+      "bullet4": "Tahasang vina-validate ng mga edge function ang mga session token. Walang implicit na pagtitiwala sa anumang identifier na ibinigay ng user.",
+      "bullet5": "Nasa mga pribadong storage bucket ang mga kredensyal ng therapist at mga na-upload na dokumento na may tahasang patakaran sa pag-upload na nakatali sa verification chain."
+    },
+    "section6": {
+      "title": "Seguridad ng account",
+      "bullet1": "<1>Proteksyon laban sa na-leak na password:</1> Sinusuri ang mga bagong password laban sa database ng Have I Been Pwned. Tinatanggihan ang mga muling ginamit o na-leak na password sa pag-sign up at sa pagpapalit ng password.",
+      "bullet2": "<1>Two-step verification (TOTP):</1> Available sa bawat account mula sa seksyon ng seguridad ng pahina ng Profile. Mariing inirerekomenda para sa anumang account na may hawak na data ng client.",
+      "bullet3": "<1>Walang anonymous na pag-sign up.</1> Email at password, o pag-sign in gamit ang Google.",
+      "bullet4": "<1>Kontrol sa session:</1> Maaari kang mag-sign out sa lahat ng iba pang device anumang oras mula sa seksyon ng seguridad ng iyong pahina ng Profile.",
+      "bullet5": "<1>Pagbabahagi sa isang therapist:</1> Pribado sa iyo ang lahat ng isinusulat mo hanggang ikonekta mo ang isang therapist. Kapag tinanggap mo ang isang therapist, makikita ng therapist na iyon ang iyong mga check-in para magkaroon sila ng konteksto mula sa simula. Nananatiling pribado ang mga journal entry at pagninilay maliban kung ibahagi mo ang mga ito isa-isa, at humihinto ang pagbabahagi kapag tinapos ang koneksyon.",
+      "bullet6": "<1>Pagpapanatili ng hindi aktibong account:</1> Ang mga account na hindi aktibo nang 24 na buwan ay soft-deleted, na may 30-araw na palugit bago ang permanenteng pag-alis. Pinapadalhan ng email ang mga client bago ang alinmang hakbang."
+    },
+    "section7": {
+      "title": "Lokasyon ng data",
+      "body": "Available ang Theralink sa buong mundo. Iniho-host ng aming provider ng imprastraktura ang pangunahing database at file storage sa European Union / United Kingdom, at maaaring magbigay ng suporta mula sa ibang mga lokasyon. Kung nagpoproseso ang isang sub-processor ng data sa labas ng rehiyong iyon, umaasa kami sa Standard Contractual Clauses. Kung kailangan mo ng nakasulat na kumpirmasyon ng kasalukuyang rehiyon ng hosting para sa isang partikular na deployment, makipag-ugnayan sa amin at ibibigay namin ito."
+    },
+    "section8": {
+      "title": "Ang hindi namin kailanman ginagawa",
+      "bullet1": "Hindi kami nagbebenta o nagpapaupa ng anumang personal na data.",
+      "bullet2": "Hindi namin ginagamit ang nilalaman tungkol sa mental health (mga pagninilay, journal, chat) para i-train ang mga AI model. Hindi pinapanatili ng provider ng model para sa training ang mga pag-uusap na ipinapadala sa AI companion.",
+      "bullet3": "Hindi kami nagbabahagi ng data sa mga advertiser o vendor ng analytics na bumubuo ng mga profile ng user."
+    },
+    "section9": {
+      "title": "Ang iyong mga karapatan",
+      "intro": "Saan ka man nakatira, maaari mong hilingin sa amin na (ginagarantiya ang mga karapatang ito sa ilalim ng UK/EU GDPR at inilalapat namin ang mga ito sa lahat ng user):",
+      "bullet1": "I-access ang isang kopya ng iyong data.",
+      "bullet2": "Itama ang anumang mali.",
+      "bullet3": "Burahin ang iyong account. Kasama nitong aalisin ang iyong mga check-in, pagninilay, mensahe, assignment at kasaysayan ng audit sa buong platform.",
+      "bullet4": "Limitahan o tutulan ang pagproseso.",
+      "bullet5": "Ilipat ang iyong data sa ibang serbisyo.",
+      "contactLine": "Makipag-ugnayan sa <1>info@theralinkapp.me</1>. Tumutugon kami sa loob ng isang buwan."
+    },
+    "section10": {
+      "title": "Mga Sub-processor",
+      "intro": "Ito lamang ang mga third party na humahawak sa data ng user, at para lamang sa makikitid na layuning nakalista sa ibaba."
+    },
+    "subprocessors": {
+      "headerProvider": "Provider",
+      "headerPurpose": "Layunin",
+      "headerRegion": "Rehiyon",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Database, authentication, file storage, edge function",
+      "row1Region": "EU / UK",
+      "row2Name": "Resend",
+      "row2Purpose": "Paghahatid ng transactional at authentication na email",
+      "row2Region": "EU / US (may SCC)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Billing ng subscription ng therapist (walang data ng client)",
+      "row3Region": "EU / US (may SCC)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Mga sagot ng AI companion. Walang training gamit ang data ng user.",
+      "row4Region": "EU / US (may SCC)"
+    },
+    "section11": {
+      "title": "Kung may magkamali",
+      "body": "Sinusunod namin ang isang nakadokumentong proseso sa pagtugon sa insidente. Kung magkaroon ng paglabag sa personal na data na nakaaapekto sa mga user, aabisuhan namin ang kaugnay na supervisory authority (ang UK ICO para sa aming rehistrasyon sa UK, at anumang iba pang naaangkop na tagapag-regulate) sa loob ng 72 oras kung kinakailangan at direktang ipapaalam sa mga apektadong user.",
+      "linksLine": "Basahin ang buong <1>patakaran sa pagtugon sa insidente</1>. Para mag-ulat ng kahinaan, tingnan ang <2>aming pahina para sa responsableng pagbubunyag</2>."
+    },
+    "section12": {
+      "title": "Pagsunod at dokumentasyon",
+      "linkPrivacyPolicy": "Patakaran sa Privacy",
+      "linkDpa": "Kasunduan sa Pagproseso ng Data",
+      "linkDpia": "Data Protection Impact Assessment (DPIA)",
+      "linkSafeguarding": "Patakaran sa Safeguarding",
+      "linkAcceptableUse": "Patakaran sa Katanggap-tanggap na Paggamit",
+      "linkTerms": "Mga Tuntunin ng Paggamit",
+      "icoLine": "Rehistrasyon bilang data controller sa UK ICO: <1>{{number}}</1>",
+      "contactLabel": "Contact para sa Proteksyon ng Data:"
+    },
+    "section13": {
+      "title": "Tapat na mga limitasyon",
+      "body": "Sa kasalukuyan ay wala kaming sertipikasyon sa SOC 2 o ISO 27001, at hindi pa kami nagpapagawa ng independiyenteng penetration test. Umaasa kami sa compliance posture ng aming provider ng pinamamahalaang imprastraktura at sa mga kontrol sa seguridad na inilarawan sa pahinang ito. Habang lumalaki kami, idaragdag namin ang mga panlabas na attestation na iyon at ilalathala ang mga ito rito."
+    },
+    "section14": {
+      "title": "Kailangan mo ng tulong?",
+      "body": "May mga tanong tungkol sa privacy o seguridad? Makipag-ugnayan sa amin sa <1>info@theralinkapp.me</1>. Maaari mo ring basahin ang <2>FAQ sa Seguridad</2>."
+    }
+  }
+}

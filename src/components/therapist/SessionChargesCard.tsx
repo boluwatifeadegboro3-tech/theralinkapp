@@ -35,6 +35,7 @@ interface SessionCharge {
   cpt_code: string | null;
   diagnosis_code: string | null;
   paid_status: PaidStatus;
+  paid_via?: 'card' | 'manual' | null;
 }
 
 interface SessionChargesCardProps {
@@ -63,7 +64,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
     setLoading(true);
     const { data, error } = await supabase
       .from('session_charges' as any)
-      .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
+      .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status, paid_via')
       .eq('therapist_id', therapistId)
       .eq('client_id', clientId)
       .order('session_date', { ascending: false })
@@ -120,10 +121,12 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
   };
 
   const togglePaid = async (charge: SessionCharge) => {
+    // A card payment really happened; it can't be switched back by hand.
+    if (charge.paid_via === 'card') return;
     const next: PaidStatus = charge.paid_status === 'paid' ? 'unpaid' : 'paid';
     const { error } = await supabase
       .from('session_charges' as any)
-      .update({ paid_status: next })
+      .update({ paid_status: next, paid_via: next === 'paid' ? 'manual' : null })
       .eq('id', charge.id);
     if (!error) {
       setCharges((prev) => prev.map((c) => (c.id === charge.id ? { ...c, paid_status: next } : c)));
@@ -176,6 +179,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
                       : charge.paid_status === 'waived'
                         ? t('sessionCharges.statusWaived')
                         : t('sessionCharges.statusUnpaid')}
+                    {charge.paid_via === 'card' && ' · card'}
                   </Badge>
                 </div>
               ))}

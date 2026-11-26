@@ -1,0 +1,56 @@
+{
+  "title": "Pencapaian",
+  "subtitle": "Jejaki kemajuan anda dan raih lencana",
+  "unlocked": "Dibuka!",
+  "locked": "Berkunci",
+  "unlockedAt": "Dibuka pada {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Pencapaian Dibuka!",
+    "congratulations": "Tahniah!",
+    "youEarned": "Anda telah meraih lencana",
+    "badge": "ini",
+    "continue": "Teruskan",
+    "awesome": "Hebat!"
+  },
+  "categories": {
+    "checkins": "Semakan",
+    "tracks": "Laluan",
+    "circles": "Bulatan",
+    "skills": "Kemahiran",
+    "streaks": "Rentetan",
+    "special": "Istimewa"
+  },
+  "badges": {
+    "first_checkin": "Semakan Pertama",
+    "checkin_streak_7": "Pahlawan Seminggu",
+    "checkin_streak_30": "Juara Sebulan",
+    "morning_checkin": "Burung Awal",
+    "evening_checkin": "Burung Hantu Malam",
+    "first_track": "Pemula Laluan",
+    "track_complete": "Penamat Laluan",
+    "all_tracks": "Juara Laluan",
+    "first_circle": "Penyertai Bulatan",
+    "skill_master": "Pakar Kemahiran",
+    "first_skill": "Latihan Pertama"
+  },
+  "descriptions": {
+    "first_checkin": "Lengkapkan semakan harian pertama anda",
+    "checkin_streak_7": "Buat semakan 7 hari berturut-turut",
+    "checkin_streak_30": "Buat semakan 30 hari berturut-turut",
+    "morning_checkin": "Buat semakan sebelum 9 pagi",
+    "evening_checkin": "Buat semakan selepas 8 malam",
+    "first_track": "Mulakan laluan berpandu pertama anda",
+    "track_complete": "Lengkapkan satu laluan berpandu",
+    "all_tracks": "Lengkapkan semua laluan berpandu",
+    "first_circle": "Sertai bulatan rakan sebaya pertama anda",
+    "skill_master": "Amalkan 10 kemahiran berbeza",
+    "first_skill": "Amalkan kemahiran pertama anda"
+  },
+  "list": {
+    "loading": "Memuatkan pencapaian...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Belum ada pencapaian yang dibuka.",
+    "keepGoing": "Teruskan usaha untuk meraih lencana pertama anda!"
+  }
+}

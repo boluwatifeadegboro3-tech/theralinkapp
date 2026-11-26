@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "داشبورد نظارت",
+    "backToDashboard": "داشبورد"
+  },
+  "moderatorPage": {
+    "heading": "کنسول ناظر",
+    "description": "حلقه‌ها را مدیریت کنید، گزارش‌ها را بررسی کنید و جامعه را امن نگه دارید.",
+    "flagsFull": "هشدارهای خطر",
+    "flagsShort": "گزارش‌ها",
+    "circles": "حلقه‌ها",
+    "strikes": "اخطارها",
+    "logs": "گزارش‌های فعالیت",
+    "couldNotLoad": "بارگذاری {{what}} ممکن نشد",
+    "tryAgain": "لطفاً دوباره تلاش کنید.",
+    "flagResolved": "هشدار برطرف شد",
+    "flagResolvedDescription": "هشدار خطر به‌عنوان برطرف‌شده علامت خورد.",
+    "genericError": "خطا",
+    "failedToResolveFlag": "برطرف کردن هشدار ناموفق بود.",
+    "strikeAdded": "اخطار اضافه شد",
+    "strikeCount": "این کاربر اکنون {{count}} اخطار دارد.",
+    "failedToAddStrike": "افزودن اخطار ناموفق بود.",
+    "alreadyObserving": "از قبل ناظر هستید",
+    "alreadyObservingDescription": "شما از قبل در این حلقه ناظر هستید.",
+    "joinedAsObserver": "به‌عنوان ناظر پیوستید",
+    "joinedAsObserverDescription": "اکنون می‌توانید به لینک جلسهٔ این حلقه دسترسی داشته باشید.",
+    "failedToJoinObserver": "پیوستن به‌عنوان ناظر ناموفق بود.",
+    "leftCircle": "حلقه را ترک کردید",
+    "leftCircleDescription": "دیگر ناظر این حلقه نیستید.",
+    "failedToLeaveCircle": "ترک حلقه ناموفق بود.",
+    "noMeetingLink": "لینک جلسه موجود نیست",
+    "noMeetingLinkDescription": "لینک جلسه برای این حلقه در دسترس نیست.",
+    "riskFlagsLoadLabel": "هشدارهای خطر",
+    "moderationLogsLoadLabel": "گزارش‌های نظارت",
+    "circlesLoadLabel": "حلقه‌ها"
+  },
+  "tabs": {
+    "flags": "هشدارهای خطر",
+    "circles": "حلقه‌های من",
+    "strikes": "اخطارها",
+    "logs": "گزارش‌های فعالیت"
+  },
+  "stats": {
+    "openFlags": "هشدارهای باز",
+    "assignedCircles": "حلقه‌های تخصیص‌یافته",
+    "totalStrikes": "مجموع اخطارها",
+    "resolvedToday": "برطرف‌شده امروز"
+  },
+  "flags": {
+    "title": "صف هشدارهای خطر",
+    "noFlags": "هشدار بازی وجود ندارد",
+    "priority": "اولویت",
+    "high": "بالا",
+    "medium": "متوسط",
+    "low": "پایین",
+    "review": "بررسی",
+    "resolve": "برطرف کردن",
+    "escalate": "ارجاع به مدیر",
+    "user": "کاربر",
+    "reason": "دلیل",
+    "createdAt": "زمان گزارش",
+    "cardLabel": "هشدار خطر",
+    "active": "فعال",
+    "userMeta": "کاربر: {{id}}... • {{date}}",
+    "resolveDialogTitle": "برطرف کردن هشدار خطر",
+    "resolveDialogDescription": "یادداشتی دربارهٔ نحوهٔ برطرف شدن این هشدار اضافه کنید.",
+    "notesPlaceholder": "یادداشت‌های رسیدگی (اختیاری)...",
+    "cancel": "انصراف",
+    "resolving": "در حال برطرف کردن...",
+    "markResolved": "علامت‌گذاری به‌عنوان برطرف‌شده"
+  },
+  "circles": {
+    "title": "حلقه‌های تخصیص‌یافته",
+    "noCircles": "حلقهٔ تخصیص‌یافته‌ای وجود ندارد",
+    "nextSession": "جلسهٔ بعدی",
+    "members": "اعضا",
+    "observe": "نظارت",
+    "notes": "یادداشت‌های جلسه"
+  },
+  "strikes": {
+    "title": "اخطارهای کاربران",
+    "issueStrike": "صدور اخطار",
+    "reason": "دلیل",
+    "violationType": "نوع تخلف",
+    "user": "کاربر",
+    "issuedBy": "صادرکننده",
+    "issuedAt": "زمان صدور",
+    "noStrikes": "هیچ اخطاری صادر نشده است"
+  },
+  "logs": {
+    "title": "گزارش‌های نظارت",
+    "noLogs": "گزارشی وجود ندارد",
+    "action": "اقدام",
+    "moderator": "ناظر",
+    "timestamp": "زمان",
+    "details": "جزئیات"
+  },
+  "violations": {
+    "harassment": "آزار و اذیت",
+    "spam": "هرزنامه",
+    "inappropriateContent": "محتوای نامناسب",
+    "privacyViolation": "نقض حریم خصوصی",
+    "other": "سایر"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "ناظر",
+    "roleShort": "ناظر",
+    "dashboard": "داشبورد"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "هشدارهای خطر فعال",
+    "activeCircles": "حلقه‌های فعال",
+    "recentLogs": "گزارش‌های اخیر",
+    "usersWithStrikes": "کاربران دارای اخطار"
+  },
+  "moderationLogsTab": {
+    "noLogs": "هنوز گزارش نظارتی وجود ندارد."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "حلقه‌ای در دسترس نیست."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "هیچ هشدار خطر فعالی وجود ندارد. عالی است!"
+  },
+  "observableCircleCard": {
+    "observing": "در حال نظارت",
+    "members": "{{count}}/10",
+    "joinMeeting": "پیوستن به جلسه",
+    "leaving": "در حال ترک...",
+    "leave": "ترک",
+    "joining": "در حال پیوستن...",
+    "observe": "نظارت"
+  },
+  "strikeUserCard": {
+    "defaultUser": "کاربر",
+    "strikeCount_one": "{{count}} اخطار",
+    "strikeCount_other": "{{count}} اخطار",
+    "addStrike": "افزودن اخطار",
+    "confirmTitle": "افزودن اخطار",
+    "confirmDescription": "آیا مطمئن هستید که می‌خواهید به {{name}} اخطار بدهید؟ او در حال حاضر {{count}} اخطار دارد.",
+    "defaultUserLower": "این کاربر",
+    "cancel": "انصراف",
+    "adding": "در حال افزودن..."
+  },
+  "strikesTab": {
+    "noStrikes": "هیچ کاربری اخطار ندارد."
+  }
+}

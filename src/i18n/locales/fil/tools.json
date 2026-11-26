@@ -1,0 +1,2071 @@
+{
+  "allToolsHub": {
+    "back": "Bumalik",
+    "allExercises": "Lahat ng ehersisyo",
+    "fromYourTherapist": "Mula sa iyong therapist",
+    "savedExercises": "Mga naka-save na ehersisyo",
+    "evidenceBasedSubtitle": "Mga ehersisyong batay sa ebidensya na ginagamit sa pagitan ng mga session",
+    "feedback": {
+      "question": "Nakatulong ba ito?",
+      "yes": "Oo",
+      "somewhat": "Medyo",
+      "no": "Hindi",
+      "thanks": "Salamat sa pagpapaalam sa amin."
+    },
+    "sections": {
+      "thinking": {
+        "label": "Pag-iisip",
+        "subtitle": "Gawaing pang-isip na batay sa CBT",
+        "info": "Mga tool na batay sa CBT para tukuyin at baguhin ang pananaw sa mga hindi nakatutulong na pag-iisip, pangunahing paniniwala, at pattern ng pag-aalala.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Thought challenge",
+            "description": "Tukuyin at baguhin ang mga negatibong pattern ng pag-iisip",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Pagsusuri sa paniniwala",
+            "description": "Hamunin ang malupit na panloob na pagpuna at mga pangunahing paniniwala",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Puno ng pag-aalala",
+            "description": "Pagpasyahan kung ang isang pag-aalala ay may magagawa o kailangang bitawan",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Hagdan ng exposure",
+            "description": "Unti-unting harapin ang mga takot nang hakbang-hakbang habang sinusubaybayan",
+            "time": "10 min"
+          },
+          "leaves-stream": {
+            "title": "Mga dahon sa batis",
+            "description": "Panoorin ang mga iniisip na dumaraan sa halip na makipagtalo sa mga ito",
+            "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Bagong pananaw sa pagtanggi",
+            "description": "Ihiwalay ang nangyari sa kuwentong sinasabi mo sa sarili",
+            "time": "5 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emosyon",
+        "subtitle": "Pag-regulate at pagpapatatag",
+        "info": "Mga tool na batay sa DBT at somatic para i-regulate ang matitinding emosyon, bawasan ang pagkabagabag, at pakalmahin ang nervous system.",
+        "tools": {
+          "breathing": {
+            "title": "Pag-regulate ng paghinga",
+            "description": "Guided na paghinga para pakalmahin ang nervous system",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Ehersisyo sa grounding",
+            "description": "5-4-3-2-1 na paraan ng grounding gamit ang pandama",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "TIPP skill",
+            "description": "Pisyolohikal na technique ng DBT. Mabilis na bawasan ang matitinding emosyon",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Urge surfing",
+            "description": "Malampasan ang matinding pagnanasa nang hindi ito sinusunod",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Visualization ng ligtas na lugar",
+            "description": "Bumuo ng ligtas na lugar sa isip para sa mga sandali ng pagkalula",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Kit para sa pagpapakalma sa sarili",
+            "description": "Personalized na menu ng pagharap gamit ang 5 pandama para sa pagkabagabag",
+            "time": "5 min"
+          },
+          "opposite-action": {
+            "title": "Opposite action",
+            "description": "Magplano ng isang maliit na hakbang laban sa isang hindi nakatutulong na udyok",
+            "time": "4 min"
+          },
+          "vagus-reset": {
+            "title": "Reset ng katawan",
+            "description": "Mabagal na pagbuga, paghuni at pag-orient para pakalmahin ang iyong nervous system",
+            "time": "3 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Mga Pattern",
+        "subtitle": "Kamalayan sa pag-uugali",
+        "info": "Subaybayan ang mga trigger, pag-uugali, at pang-araw-araw na pattern para maunawaan kung ano ang nagtutulak sa iyong mga emosyonal na tugon.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Log ng pag-uugali",
+            "description": "Mag-iskedyul ng mga gawaing nagdudulot ng kasiyahan at kahusayan",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Timer ng rumination",
+            "description": "Ilagay ang labis na pag-iisip sa isang nakatuong window, saka ibaling ang atensyon",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Trigger tracker",
+            "description": "I-log ang mga trigger, emosyon at tugon. Makita ang mga pattern sa paglipas ng panahon",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Audit ng enerhiya",
+            "description": "Imapa kung ano ang umuubos at nagpapanumbalik ng iyong enerhiya araw-araw",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Tagabuo ng hangganan",
+            "description": "Tukuyin, sanayin, at subaybayan ang iyong mga personal na hangganan",
+            "time": "8 min"
+          },
+          "joy-menu": {
+            "title": "Menu ng saya",
+            "description": "Isang maikling listahan ng mga bagay na nagpapagaan sa iyo, handa para sa malulungkot na araw",
+            "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Paghahanda sa pagtulog",
+            "description": "Isang maikling checklist sa gabi para tulungang kumalma ang iyong katawan para matulog",
+            "time": "3 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psychoeducation",
+        "subtitle": "Pag-unawa sa iyong isip at katawan",
+        "info": "Mga visual na paliwanag para tulungan kang maunawaan ang siklo ng pagkabalisa, cognitive distortion, tugon sa stress, attachment style, at ang window of tolerance.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Ang siklo ng pagkabalisa",
+            "description": "Unawain ang loop ng trigger → pag-iwas → pagpapatibay",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Mga cognitive distortion",
+            "description": "10 karaniwang bitag ng pag-iisip na may mga halimbawa at solusyon",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "Ang tugon sa stress",
+            "description": "Ipinaliwanag ang fight, flight, freeze, at fawn",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Mga attachment style",
+            "description": "Secure, anxious, avoidant, at disorganised na mga pattern",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Window of tolerance",
+            "description": "Mga zone ng hyper/hypoarousal at kung paano manatiling regulated",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Pagbabago ng pag-uugali",
+        "subtitle": "Bumuo ng mga gawi at subaybayan ang mga layunin",
+        "info": "Mga tool para bumuo ng pang-araw-araw na gawi, magtakda ng maliliit na layunin, at subaybayan ang iyong progreso tungo sa makabuluhang pagbabago ng pag-uugali.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Habit tracker",
+            "description": "Subaybayan ang pang-araw-araw na gawi gamit ang lingguhang grid ng pagkumpleto",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Mga layuning micro-task",
+            "description": "Hatiin ang mga layunin sa maliliit na hakbang. Subaybayan ang iyong progreso",
+            "time": "5 min"
+          },
+          "values-compass": {
+            "title": "Compass ng mga pinahahalagahan",
+            "description": "Ihambing ang araw na ito sa kung ano ang mahalaga at pumili ng isang hakbang",
+            "time": "5 min"
+          },
+          "task-deescalator": {
+            "title": "Pag-alis sa pagkaipit",
+            "description": "Paliitin ang isang gawaing paulit-ulit mong iniiwasan sa isang dalawang-minutong unang hakbang",
+            "time": "3 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Pagpaplano para sa kaligtasan",
+        "subtitle": "Suporta at pag-iwas sa krisis",
+        "info": "Mga organisadong plano sa kaligtasan para sa mga sandali ng krisis at pag-iwas sa pagbabalik sa dating kalagayan. Mas mainam kung kinukumpleto kasama ng iyong therapist.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Plano sa pagharap sa krisis",
+            "description": "Stanley-Brown safety plan. Organisadong suporta sa krisis",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Plano sa pag-iwas sa relapse",
+            "description": "Tukuyin ang mga trigger, babalang senyales, at estratehiya sa pagharap",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Paghahanda",
+        "subtitle": "Kamalayan sa pagitan ng mga session",
+        "info": "Maghanda para sa iyong mga therapy session at pagnilayan ang iyong linggo. Makikita ng iyong therapist ang iyong mga tala sa paghahanda sa session.",
+        "tools": {
+          "session-prep": {
+            "title": "Paghahanda sa session",
+            "description": "Maghanda ng mga tala para sa susunod mong therapy session. Makikita ito ng therapist",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Lingguhang pagninilay",
+            "description": "Tatlong prompt para tapusin ang linggo nang may layunin",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Scheduler ng oras ng pag-aalala",
+            "description": "Ilagay ang pag-aalala sa isang takdang window para hindi ito mangibabaw",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Kahandaan sa pagbabago",
+            "description": "Tukuyin ang iyong yugto ng pagbabago at kung ano ang nagpapausad sa iyo",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Mga script sa komunikasyon",
+            "description": "Mga handang script para sa mahihirap na usapan",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Tracker ng kumpiyansa sa pakikisalamuha",
+            "description": "Magtakda at subaybayan ang maliliit na hamon sa pakikisalamuha",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Mabilis na suporta",
+        "subtitle": "Wala pang 5 minuto",
+        "info": "Mabilis na ma-access na mga tool para sa mga sandaling kailangan mo ng agarang suporta. Mga reset sa paghinga, timer sa focus, at pagsusuri sa burnout.",
+        "tools": {
+          "reset": {
+            "title": "2-minutong reset",
+            "description": "Mabilis na pagkalma. Pinagsamang paghinga at grounding",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Focus block",
+            "description": "Malalim na trabaho na istilong Pomodoro na may log ng distraksyon",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnostic ng burnout",
+            "description": "Sukatin ang burnout sa 3 klinikal na dimensyon",
+            "time": "5 min"
+          },
+          "panic-reset": {
+            "title": "Reset sa panic",
+            "description": "Pabagalin ang alon ng panic gamit ang paghingang may takdang bilis at matatag na mga salita",
+            "time": "3 min"
+          },
+          "racing-heart-reset": {
+            "title": "Reset sa mabilis na tibok ng puso",
+            "description": "Ibaba nang hakbang-hakbang ang malakas na kabog ng puso",
+            "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Sobrang ingay o liwanag",
+            "description": "Bawasan ang pumapasok at kumalma kapag parang maingay ang lahat",
+            "time": "3 min"
+          },
+          "anger-cool-down": {
+            "title": "Palamigin ang galit",
+            "description": "Hayaang lumipas ang biglang galit bago ka kumilos dahil dito",
+            "time": "90 seg"
+          },
+          "restless-release": {
+            "title": "Pagpapalabas ng hindi mapakaling katawan",
+            "description": "Ligtas na ilabas sa iyong katawan ang hindi mapakaling enerhiya",
+            "time": "3 min"
+          },
+          "cant-sleep-settle": {
+            "title": "Kumalma para matulog",
+            "description": "Patahimikin ang abalang isip kapag hindi ka makatulog",
+            "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Sobra nang sabay-sabay",
+            "description": "Paliitin ang tambak ng pressure sa isang susunod na hakbang",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Bumalik sa silid",
+            "description": "Muling maramdamang presente kapag parang malayo ang lahat",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Walang nararamdaman",
+            "description": "Marahang gisingin ang iyong pandama kapag pakiramdam mo ay matamlay o manhid",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Putulin ang paikot-ikot na iniisip",
+            "description": "Lumabas sa labis na pag-iisip at bumalik sa iyong araw",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Patatagin ang pagdududa sa sarili",
+            "description": "Sagutin ang malupit na panloob na boses ng isang bagay na mas patas",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Pagaanin ang mabigat na mood",
+            "description": "Isang maliit at mabait na hakbang kapag mabigat ang lahat",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Pagaanin ang pag-iisa",
+            "description": "Isang banayad na paraan para muling maramdamang konektado",
+            "time": "3 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Mga klinikal na pagtatasa",
+        "subtitle": "Mga validated na screening sa mental health",
+        "info": "Mga standardised at klinikal na validated na pagtatasa (PHQ-9, GAD-7, CORE-10 at iba pa) para sukatin ang iyong mental health sa paglipas ng panahon.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Depresyon",
+            "description": "Sinusuri ang malungkot na mood, pagod at pagkawala ng interes sa nakalipas na dalawang linggo. Gamitin ito para makita kung gumagaan ang mabibigat na panahon.",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7. Pagkabalisa",
+            "description": "Sinusuri ang pag-aalala, tensyon at pakiramdam na tensiyonado sa nakalipas na dalawang linggo. Gamitin ito para subaybayan ang pagkabalisa sa paglipas ng panahon.",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5. Kagalingan",
+            "description": "Limang mabilis na tanong tungkol sa kalmado, enerhiya at interes sa pang-araw-araw na buhay. Magandang regular na pagsusuri. Mas mataas, mas mabuti.",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21. Depresyon, Pagkabalisa at Stress",
+            "description": "Mas malalim na pagtingin kapag magkakahalo ang stress, malungkot na mood at tensyon. Nagbibigay ng hiwalay na resulta para sa bawat isa.",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10. Sikolohikal na pagkabagabag",
+            "description": "Sinusuri ang pangkalahatang pagkabagabag at kung paano ka humaharap araw-araw. Malawakang ginagamit sa therapy sa UK.",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS. Outcome Rating Scale",
+            "description": "Kumusta ang iyong personal na buhay, mga relasyon at routine. Pinakamainam sagutan bago ang isang therapy session.",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS. Session Rating Scale",
+            "description": "Ano ang pakiramdam ng huli mong therapy session: pagiging napakinggan, mga layunin at pamamaraan. Pinakamainam sagutan pagkatapos ng session.",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Tingnan ang kasaysayan ng pagtatasa",
+            "description": "Tingnan nang magkakatabi ang iyong mga nakaraang resulta para mapansin kung paano nagbago ang mga bagay.",
+            "time": ""
+          }
+        }
+      }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Balisa ngayon",
+        "subtitle": "Pakalmahin ang iyong katawan at isip",
+        "info": "Mga tool sa paghinga, grounding, at pag-regulate para sa sandaling tumama ang pagkabalisa o panic."
+      },
+      "thought-loop": {
+        "label": "Naiipit sa isang iniisip",
+        "subtitle": "Suriin at baguhin ang pananaw dito",
+        "info": "Mga tool na batay sa CBT para mahuli, hamunin, at harapin ang mga hindi nakatutulong o paulit-ulit na iniisip."
+      },
+      "running-empty": {
+        "label": "Ubos na ang lakas",
+        "subtitle": "Pansinin at muling buuin ang iyong enerhiya",
+        "info": "Mga tool para makita ang burnout, subaybayan kung ano ang umuubos at nagpapanumbalik sa iyo, at protektahan ang nakatuong oras."
+      },
+      "new-habit": {
+        "label": "Pagbuo ng bagong gawi",
+        "subtitle": "Maliliit at tuloy-tuloy na pagbabago",
+        "info": "Subaybayan ang mga gawi at layunin, at tingnan kung gaano ka kahanda para sa pagbabagong pinagtatrabahuhan mo."
+      },
+      "relationships": {
+        "label": "Mga relasyon at pagsasalita",
+        "subtitle": "Mga hangganan at komunikasyon",
+        "info": "Mga tool para magtakda ng hangganan, maghanda para sa mahihirap na usapan, at bumuo ng kumpiyansa sa pakikisalamuha."
+      },
+      "therapy-prep": {
+        "label": "Paghahanda para sa therapy",
+        "subtitle": "Kamalayan sa pagitan ng mga session",
+        "info": "Maghanda para sa mga session, pagnilayan ang iyong linggo, at subaybayan ang mga trigger at pag-aalala sa pagitan ng mga pagbisita."
+      },
+      "safety-planning": {
+        "label": "Pagpaplano para sa kaligtasan",
+        "subtitle": "Para sa mas mahihirap na sandali",
+        "info": "Isang plano sa pagharap at plano sa pag-iwas sa relapse na handa na bago maging mahirap ang mga bagay."
+      },
+      "check-in-self": {
+        "label": "Pagkumusta sa sarili",
+        "subtitle": "Maiikling set ng tanong na ginagamit sa pangangalaga sa mental health. Nagbibigay ang bawat isa ng numero sa isang bahagi ng kalagayan mo, para maihambing mo sa paglipas ng panahon. Nananatiling pribado sa iyo ang mga resulta, at sa iyong therapist kung nakakonekta ka.",
+        "info": "Ito ay mga standard na questionnaire, hindi diagnosis. Piliin ang tugma sa gusto mong bantayan, at ulitin ito tuwing ilang linggo para makita ang pagbabago."
+      },
+      "sleep-difficulties": {
+        "label": "Hirap sa pagtulog",
+        "subtitle": "Pakalmahin ang iyong katawan at isip para sa gabi",
+        "info": "Isang maikling checklist sa pagpapahinga batay sa mga gawi sa likod ng pinakaepektibong pamamaraang walang gamot para sa hindi magandang tulog."
+      },
+      "rejection": {
+        "label": "Pagharap sa pagtanggi",
+        "subtitle": "Totoo ang sakit, pero hindi laging totoo ang kuwento",
+        "info": "Ihiwalay kung ano talaga ang nangyari sa kuwentong sinasabi ng iyong isip tungkol sa kahulugan nito."
+      }
+    }
+  },
+  "habitTracker": {
+    "title": "Habit Tracker",
+    "description": "Bumuo ng tuloy-tuloy na pang-araw-araw na gawi. Markahan ang bawat araw para makita ang iyong lingguhang progreso.",
+    "addPlaceholder": "hal., Uminom ng gamot, Maglakad nang 15 min...",
+    "emptyState": "Magdagdag ng iyong unang gawi sa itaas para magsimulang magsubaybay",
+    "habitColumn": "Gawi",
+    "habitAdded": "Naidagdag ang gawi",
+    "habitRemoved": "Inalis ang gawi",
+    "toastSaveFailedTitle": "Hindi ma-save ang pagbabagong iyon",
+    "howToSummary": "Subaybayan ang maliliit na pang-araw-araw na gawi at panoorin ang paglago ng iyong pagiging tuloy-tuloy sa buong linggo. Ipinapakita ng grid ang iyong streak para mas madaling magpatuloy.",
+    "howToSteps": [
+      "Magdagdag ng gawing gusto mong buuin. Panatilihin itong maliit at tiyak.",
+      "Pindutin ang kahon para sa araw na ito sa tuwing gagawin mo ito.",
+      "Balikan ang linggo para makita ang iyong pattern, hindi lang ang araw na ito.",
+      "Alisin ang isang gawi anumang oras na hindi na ito angkop sa kailangan mo."
+    ]
+  },
+  "microTaskGoals": {
+    "title": "Mga Layuning Micro-Task",
+    "description": "Magtakda ng layunin, hatiin ito sa maliliit na hakbang. Bumubuo ng momentum ang maliliit na panalo.",
+    "goalPlaceholder": "hal., Pagbutihin ang routine sa pagtulog",
+    "taskPlaceholder": "Magdagdag ng micro-task...",
+    "emptyState": "Gumawa ng iyong unang layunin para makapagsimula",
+    "goalCompleted": "🎉 Natapos ang layunin!",
+    "howToSummary": "Hatiin ang mas malaking layunin sa maliliit na gawaing talagang matatapos mo. Nagmumula ang momentum sa pagtatapos ng maliliit na bagay, hindi sa laki ng layunin.",
+    "howToSteps": [
+      "Pangalanan ang isang layuning pinagsisikapan mo.",
+      "Hatiin ito sa ilang maliliit at kongkretong gawain. Sapat na maliit para matapos sa isang upuan.",
+      "Markahan ang mga gawain habang tinatapos mo ang mga ito at panoorin ang pagpuno ng progress bar.",
+      "Magdagdag ng higit pang gawain habang nagbabago ang layunin; okay lang na mag-adjust habang nagpapatuloy."
+    ]
+  },
+  "exposureLadder": {
+    "title": "Hagdan ng Exposure",
+    "description": "Unti-unting harapin ang mga sitwasyong kinatatakutan, simula sa pinakakaunti hanggang sa pinakanakababalisa.",
+    "addStep": "Magdagdag ng Hakbang",
+    "placeholder": "Ilarawan ang sitwasyong kinatatakutan...",
+    "intensityLabel": "Tindi",
+    "markSuccess": "Markahan bilang matagumpay na pagsubok",
+    "recordAttempt": "Itala ang pagsubok",
+    "emptyState": "Wala pang item. Idagdag ang iyong unang takot para magsimula.",
+    "overallProgress": "Kabuuang Progreso",
+    "leastScary": "Pinakakaunting nakakatakot",
+    "mostScary": "Pinakanakakatakot",
+    "howToUse": "Paano gamitin:",
+    "howToSummary": "Buuin ang iyong hierarchy ng takot mula sa pinakamadali hanggang sa pinakamahirap, pagkatapos ay magsanay paakyat dito.",
+    "howToSteps": [
+      "Magdagdag ng mga sitwasyong nag-trigger ng pagkabalisa, may rating na 1-10.",
+      "Magsimulang magsanay sa mga item na may pinakamababang tindi.",
+      "Itala ang bawat pagsubok, matagumpay man o hindi.",
+      "Umakyat sa hagdan habang bumubuo ka ng kumpiyansa."
+    ],
+    "added": "Naidagdag sa iyong hagdan",
+    "greatProgress": "Magandang progreso! 🎉",
+    "everyAttempt": "Bumubuo ng lakas ang bawat pagsubok",
+    "cancel": "Kanselahin",
+    "toastAddFailedTitle": "Hindi naidagdag ang item",
+    "toastRecordFailedTitle": "Hindi naitala ang pagsubok",
+    "toastDeleteFailedTitle": "Hindi nabura"
+  },
+  "thoughtChallenger": {
+    "title": "Thought Challenger",
+    "description": "Hamunin ang mga hindi nakatutulong na pattern ng pag-iisip gamit ang mga technique ng CBT.",
+    "toastSaveFailedTitle": "Hindi na-save",
+    "emotionPlaceholder": "O i-type ang sarili mong emosyon...",
+    "evidenceForPlaceholder": "Anong mga katotohanan o karanasan ang sumusuporta sa iniisip na ito? Maging tapat...",
+    "evidenceAgainstPlaceholder": "Anong ebidensya ang sumasalungat sa iniisip na ito? Isaalang-alang...",
+    "balancedPlaceholder": "Sumulat ng mas balanse at makatotohanang bersyon ng iniisip...",
+    "prev": "Nakaraan",
+    "next": "Susunod",
+    "back": "Bumalik",
+    "cancel": "Kanselahin",
+    "cancelConfirmTitle": "Itapon ang thought challenge na ito?",
+    "cancelConfirmDescription": "Mawawala ang naisulat mo sa ngayon (ang sitwasyon, ang iniisip, anumang ebidensya). Hindi na ito maaaring bawiin.",
+    "cancelConfirmKeepGoing": "Ituloy",
+    "cancelConfirmDiscard": "Itapon",
+    "history": "Mga Nakaraang Challenge",
+    "guidingQuestions": "Mga Gabay na Tanong",
+    "saved": "Na-save ang thought challenge!",
+    "newChallenge": "Bagong Challenge",
+    "saveComplete": "I-save at Kumpletuhin",
+    "howItWorks": "Paano ito gumagana",
+    "howToSummary": "Kapag parang sobra ang isang balisang iniisip, ginagabayan ka ng tool na ito na suriin ito nang obhetibo (paghahanap ng ebidensya para at laban dito) para makabuo ng mas balanseng pananaw.",
+    "howToSteps": [
+      "Isulat ang sitwasyon at ang awtomatikong iniisip nang eksakto kung paano ito dumating sa iyo.",
+      "Pangalanan ang emosyon at kung gaano ito katindi.",
+      "Ilista ang ebidensyang sumusuporta sa iniisip, pagkatapos ang ebidensyang laban dito.",
+      "Sumulat ng mas balanse at makatotohanang bersyon ng iniisip.",
+      "I-rate kung gaano katindi ang damdamin ngayon, pagkatapos itong hamunin."
+    ],
+    "intensityLabel": "Tindi",
+    "guidingQuestionsList": [
+      "Ano ang sasabihin ko sa isang kaibigan sa sitwasyong ito?",
+      "Nahawakan ko na ba ang mga katulad na sitwasyon dati?",
+      "Nag-iisip ba ako nang lahat-o-wala?",
+      "Ano ang pinakamasamang maaaring makatotohanang mangyari?"
+    ],
+    "feelNowLabel": "Ano ang pakiramdam mo ngayon?",
+    "reducedIntensity": "Nabawasan mo ang tindi ng iyong emosyon nang {{points}} puntos!",
+    "thoughtLabel": "Iniisip:",
+    "balancedLabel": "Balanse:",
+    "steps": [
+      {
+        "title": "Ang Sitwasyon",
+        "prompt": "Ano ang nangyari? Ilarawan nang maikli ang sitwasyon."
+      },
+      {
+        "title": "Awtomatikong Iniisip",
+        "prompt": "Anong iniisip ang biglang pumasok sa isip mo?"
+      },
+      {
+        "title": "Ang Emosyon",
+        "prompt": "Anong emosyon ang naramdaman mo? Gaano ito katindi?"
+      },
+      {
+        "title": "Ebidensyang Pabor",
+        "prompt": "Anong ebidensya ang sumusuporta sa iniisip na ito?"
+      },
+      {
+        "title": "Ebidensyang Laban",
+        "prompt": "Anong ebidensya ang sumasalungat sa iniisip na ito?"
+      },
+      {
+        "title": "Balanseng Iniisip",
+        "prompt": "Ano ang mas balanseng paraan ng pagtingin dito?"
+      }
+    ],
+    "commonEmotions": [
+      "Balisa",
+      "Malungkot",
+      "Galit",
+      "Dismayado",
+      "Nalulula",
+      "Walang pag-asa",
+      "Nagkasala",
+      "Nahihiya",
+      "Nag-iisa",
+      "Takot"
+    ]
+  },
+  "worryTimeScheduler": {
+    "title": "Scheduler ng Oras ng Pag-aalala",
+    "description": "Itabi muna rito ang iyong mga pag-aalala at harapin ang mga ito sa iyong naka-iskedyul na oras ng pag-aalala.",
+    "worryPlaceholder": "Ano ang ikinababahala mo?",
+    "processPlaceholder": "May magagawa ka ba sa pag-aalalang ito? Ano ang magagawa mo tungkol dito?",
+    "worryParked": "Naitabi ang pag-aalala!",
+    "worryParkedDesc": "Maaari mo itong harapin sa iyong naka-iskedyul na oras ng pag-aalala.",
+    "worryProcessed": "Naharap ang pag-aalala!",
+    "worryProcessedDesc": "Magaling sa pagharap dito.",
+    "parkedWorries": "Mga Naitabing Pag-aalala",
+    "scheduleTime": "Mag-iskedyul ng Oras ng Pag-aalala",
+    "process": "Harapin",
+    "park": "Itabi ang pag-aalalang ito",
+    "addWorry": "Magdagdag ng Pag-aalalang Haharapin Mamaya",
+    "processTitle": "Harapin ang Pag-aalalang Ito",
+    "whatDecided": "Ano ang napagpasyahan/napagtanto mo?",
+    "markProcessed": "Markahang Naharap",
+    "cancel": "Kanselahin",
+    "parkWorryBtn": "Itabi ang Pag-aalala",
+    "pendingCount": "Nakabinbin ({{count}})",
+    "addedOn": "Idinagdag {{date}}",
+    "processedCount": "Naharap ({{count}})",
+    "revisitLabel": "Kailan mo gustong balikan ito?",
+    "revisitOption": {
+      "in1Hour": "Sa loob ng 1 oras",
+      "in2Hours": "Sa loob ng 2 oras",
+      "thisEvening": "Ngayong gabi",
+      "tomorrowMorning": "Bukas ng umaga"
+    },
+    "revisitAt": "Balikan {{date}}",
+    "notUntil": "Hindi hanggang {{date}}. Maaari mo pa rin itong harapin nang mas maaga kung kailangan.",
+    "toastSaveFailedTitle": "Hindi ma-save iyon",
+    "howToSummary": "Sa halip na itulak palayo ang isang pag-aalala o maipit dito, itabi ito para sa isang tiyak na oras. Binibigyan nito ang iyong isip ng pahintulot na tumigil ngayon, alam na babalikan mo ito.",
+    "howToSteps": [
+      "Isulat ang pag-aalala at piliin kung kailan mo ito babalikan.",
+      "Bitawan ito hanggang dumating ang oras na iyon. Naka-iskedyul mo na ito.",
+      "Kapag dumating na ang oras, buksan ito at pagpasyahan kung ano ang gagawin, kung mayroon man.",
+      "Markahan itong naharap kapag napag-isipan mo na ito."
+    ]
+  },
+  "energyAudit": {
+    "title": "Audit ng Enerhiya",
+    "description": "Subaybayan kung ano ang umuubos at nagpapanumbalik ng iyong enerhiya sa buong araw.",
+    "drains": "Mga Umuubos ng Enerhiya",
+    "gains": "Mga Nagbibigay ng Enerhiya",
+    "customDrainPlaceholder": "Custom na umuubos...",
+    "customGainPlaceholder": "Custom na nagbibigay...",
+    "saved": "Na-save ang audit ng enerhiya!",
+    "savedDesc": "Tingnan ang iyong mga pattern sa paglipas ng panahon.",
+    "cognitiveLoad": "Bigat sa Isip",
+    "decisions": "Mga Desisyong Ginawa",
+    "toastSaveFailedTitle": "Hindi ma-save ang iyong audit",
+    "howToSummary": "Isang mabilis na paraan para makita kung ano ang umuubos ng iyong enerhiya ngayong araw at kung ano ang nagbabalik nito.",
+    "howToSteps": [
+      "Ilista kung ano ang umuubos ng iyong enerhiya ngayon, malaki man o maliit.",
+      "Ilista kung ano ang nagpapanumbalik o nagbibigay sa iyo ng enerhiya.",
+      "I-save ang audit ngayong araw para makita ang balanse ng iyong enerhiya.",
+      "Bumalik araw-araw para mapansin ang mga pattern sa kung ano ang umuubos o tumutulong sa iyo."
+    ],
+    "energyBalance": "Balanse ng Enerhiya"
+  },
+  "behavioralActivation": {
+    "title": "Log ng Behavioral Activation",
+    "description": "Mag-iskedyul at subaybayan ang mga gawaing nagpapasigla ng mood para labanan ang depresyon.",
+    "activityPlaceholder": "O idagdag ang sarili mo...",
+    "activityAdded": "Naidagdag ang gawain!",
+    "activityAddedDesc": "Kumpletuhin ito at i-rate kung ano ang naramdaman mo.",
+    "niceWork": "Magaling!",
+    "activityLogged": "Na-log ang gawain.",
+    "pleasureRating": "Kasiyahan",
+    "masteryRating": "Kahusayan",
+    "suggested": "Mga Iminumungkahing Gawain",
+    "cardTitle": "Behavioral Activation",
+    "cardDescription": "Mag-iskedyul ng makabuluhang gawain at subaybayan kung paano nito naaapektuhan ang iyong mood.",
+    "suggestedActivitiesList": [
+      "Maglakad nang sandali",
+      "Tawagan ang isang kaibigan",
+      "Magluto ng pagkain",
+      "Magbasa nang 10 min",
+      "Makinig ng musika",
+      "Mag-stretch/yoga",
+      "Ayusin ang isang lugar",
+      "Maligo",
+      "Umupo sa labas",
+      "Magsulat sa journal"
+    ],
+    "quickPicksLabel": "Mabilis na pagpili:",
+    "addBtn": "Idagdag",
+    "planActivityBtn": "Magplano ng Gawain",
+    "plannedActivitiesHeading": "Mga Planong Gawain",
+    "addedOn": "Idinagdag {{date}}",
+    "doneBtn": "Tapos",
+    "completedCount": "Natapos ({{count}})",
+    "pleasureScore": "Kasiyahan: {{score}}/10",
+    "masteryScore": "Kahusayan: {{score}}/10",
+    "rateActivityHeading": "I-rate: {{activity}}",
+    "howDidItGo": "Kumusta ito?",
+    "pleasureHint": "Gaano ito kasaya?",
+    "masteryHint": "Gaano ka nakaramdam ng tagumpay?",
+    "toastSaveFailedTitle": "Hindi ma-save iyon",
+    "howToSummary": "Nilalabanan ng behavioral activation ang malungkot na mood sa pamamagitan ng pag-iiskedyul ng mga gawaing nagdudulot ng kasiyahan o pakiramdam ng tagumpay. Kahit bago mo pa maramdamang may motibasyon kang gawin ang mga ito.",
+    "howToSteps": [
+      "Pumili ng gawain mula sa mabilis na pagpili, o idagdag ang sarili mo. Mahalaga pa rin ang maliit na bagay.",
+      "Gawin ang gawain kahit walang motibasyon. Karaniwang nauuna ang aksyon bago ang motibasyon, hindi pagkatapos.",
+      "Pagkatapos, i-rate kung gaano karaming kasiyahan at kahusayan ang ibinigay nito sa iyo. Bumubuo ito ng tunay na ebidensya ng nakatutulong.",
+      "Tingnan ang iyong listahan ng natapos kapag naubusan ka ng ideya kung ano ang susunod na susubukan."
+    ]
+  },
+  "focusBlock": {
+    "title": "Scheduler ng Focus Block",
+    "description": "Ayusin ang mga focus session na may kasamang pahinga para pamahalaan ang atensyon.",
+    "completedPlaceholder": "Ilarawan kung ano ang natapos mo…",
+    "distractionPlaceholder": "Ano ang nakagagambala sa iyo?",
+    "start": "Simulan ang Focus",
+    "pause": "I-pause",
+    "resume": "Ituloy",
+    "reset": "I-reset",
+    "focusTime": "Oras ng Focus",
+    "breakTime": "Oras ng Pahinga",
+    "distractions": "Mga Distraksyon",
+    "toastSavedTitle": "Na-save ang focus block",
+    "toastSaveFailedTitle": "Hindi ma-save",
+    "howToSummary": "Pumili ng isang gawain at isang time block, pagkatapos ay protektahan ang oras na iyon. Inila-log ang mga distraksyon sa halip na sundin, para hindi ka nila mahila palabas sa daloy.",
+    "howToSteps": [
+      "Pangalanan ang iisang gawaing pagtutuunan mo at pumili ng tagal.",
+      "Simulan ang block at magtrabaho lamang sa gawaing iyon.",
+      "Kapag may nakagambala sa iyo, i-log ito sa catcher sa halip na huminto para asikasuhin ito.",
+      "Sa dulo, i-rate ang iyong focus at itala kung ano ang natapos mo."
+    ],
+    "durationLabel": "Tagal"
+  },
+  "ruminationTimer": {
+    "title": "Timer ng Rumination",
+    "description": "Magtakda ng limitasyon sa oras para sa pag-aalala, pagkatapos ay magsanay na bumitaw.",
+    "timesUp": "Tapos na ang oras!",
+    "timesUpDesc": "Natapos na ang iyong nakalaang oras ng pag-aalala.",
+    "addTopic": "Magdagdag ng paksa",
+    "addTopicDesc": "Ano ang gusto mong pag-isipan sa oras na ito?",
+    "sessionSaved": "Na-save ang session!",
+    "sessionSavedDesc": "Bumubuo ka ng mas malusog na pattern ng pag-iisip.",
+    "insightPlaceholder": "May nakuha ka bang insight? May magagawa ka ba sa pag-aalalang ito?",
+    "thoughtPlaceholder": "Isulat kung ano ang nasa isip mo...",
+    "howToSummary": "Bigyan ang sarili ng pahintulot na pag-isipan ang isang pag-aalala. Pero para lamang sa takdang oras. Pinipigilan nito ang rumination sa halip na hayaan itong sakupin ang iyong buong araw.",
+    "howToSteps": [
+      "Pangalanan ang tiyak na iniisip o pag-aalalang gusto mong pagtuunan.",
+      "Simulan ang timer at hayaan ang sarili na pag-isipan ito nang buo. Walang paghuhusga, walang paglutas, pag-iisip lang.",
+      "Kapag tapos na ang oras, huminto at isulat ang anumang insight bago magpatuloy.",
+      "Kung bumalik ang pag-aalala mamaya, paalalahanan ang sarili na nabigyan mo na ito ng oras."
+    ],
+    "youThoughtAbout": "Pinag-isipan mo ang:",
+    "focusingOn": "Pinagtutuunan:"
+  },
+  "worryTree": {
+    "title": "Puno ng Pag-aalala",
+    "description": "Isang decision tree para tulungan kang harapin nang epektibo ang mga pag-aalala.",
+    "worryPlaceholder": "Nag-aalala ako tungkol sa...",
+    "actionableMessage": "Nakagawa ka na ng plano. Ngayon ay gawin ang unang maliit na hakbang.",
+    "releaseMessage": "Pinili mong bitawan ang hindi mo makontrol. Nangangailangan iyon ng lakas.",
+    "isActionable": "May magagawa ka ba rito?",
+    "yes": "Oo",
+    "no": "Hindi",
+    "whatCanYouDo": "Ano ang magagawa mo tungkol dito?",
+    "startOver": "Magsimulang Muli",
+    "identifyHeading": "Ano ang nasa isip mo?",
+    "identifySubheading": "Isulat ang pag-aalalang umuukupa ng espasyo sa isip mo",
+    "continueBtn": "Magpatuloy",
+    "actionableHeading": "May magagawa ka ba tungkol dito?",
+    "actionableSubheading": "May aksyon bang nasa iyong kontrol?",
+    "yesICanAct": "Oo, may magagawa ako",
+    "planConcreteSteps": "Magplano ng mga kongkretong hakbang",
+    "noICant": "Hindi, wala akong magagawa",
+    "practiceLettingGo": "Magsanay na bumitaw",
+    "back": "Bumalik",
+    "actionPlanHeading": "Ano ang magagawa mo?",
+    "actionPlanSubheading": "Isulat ang mga tiyak na aksyong magagawa mo, at kailan",
+    "actionPlanPlaceholder": "1. Gagawin ko ang...\n2. Kailan:\n3. Unang maliit na hakbang:",
+    "complete": "Kumpletuhin",
+    "letGoHeading": "Pumili ng estratehiya sa pagbitaw",
+    "letGoSubheading": "Dahil hindi mo ito makontrol, paano mo ito bibitawan?",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Tanggapin ang kawalang-katiyakan",
+        "description": "Kilalanin na may mga bagay na lampas sa iyong kontrol"
+      },
+      "distract": {
+        "label": "Malusog na pagbaling ng atensyon",
+        "description": "Ibaling ang atensyon sa isang bagay na nakaeengganyo"
+      },
+      "ground": {
+        "label": "Bumalik sa kasalukuyan",
+        "description": "Gumamit ng grounding para bumalik sa ngayon"
+      },
+      "schedule": {
+        "label": "Mag-iskedyul ng oras ng pag-aalala",
+        "description": "Magtakda ng tiyak na oras para balikan ang pag-aalalang ito"
+      }
+    },
+    "wellDone": "Magaling!",
+    "workThroughAnother": "Harapin ang isa pang pag-aalala",
+    "toastSavedTitle": "Na-save ang session",
+    "toastSavedDescription": "Na-save ang iyong pagninilay sa puno ng pag-aalala.",
+    "howToSummary": "Uriin ang isang pag-aalala bilang isang bagay na may magagawa ka o isang bagay na kailangan mong bitawan, gamit ang klasikong paraan ng puno ng pag-aalala.",
+    "howToSteps": [
+      "Pangalanan ang pag-aalalang kinaiipitan mo.",
+      "Tanungin ang sarili: may talagang magagawa ba ako tungkol dito?",
+      "Kung oo, gumawa ng maliit na plano ng aksyon. Kung hindi, magsanay na bitawan ito.",
+      "Pansinin ang pakiramdam ng naiuri mo na ito alinman ang kinalabasan."
+    ],
+    "scheduleThisWorry": "I-iskedyul ang pag-aalalang ito"
+  },
+  "rejectionReframe": {
+    "title": "Bagong Pananaw sa Pagtanggi",
+    "description": "Ihiwalay ang nangyari sa kuwentong sinasabi mo sa sarili, pagkatapos ay subukin ang kuwentong iyon.",
+    "whatHappenedHeading": "Ano ang nangyari?",
+    "whatHappenedSubheading": "Ang mga katotohanan lang, nang wala pa ang kahulugang ibinibigay mo rito.",
+    "whatHappenedPlaceholder": "hal. Hindi sila sumagot sa mensahe ko / Hindi ko nakuha ang trabaho / Tumanggi sila nang humiling ako",
+    "howToSummary": "Madalas may kasamang kuwento ang pagtanggi na lumalampas sa mga katotohanan. \"walang may gusto sa akin,\" \"lagi akong mag-iisa.\" Inihihiwalay nito ang nangyari sa kuwentong iyon, pagkatapos ay sinusubok ito.",
+    "howToSteps": [
+      "Ilarawan kung ano talaga ang nangyari, nang hindi pa ito binibigyang-kahulugan.",
+      "Pansinin ang kuwentong sinasabi ng iyong isip tungkol sa kahulugan nito.",
+      "Subukin ang kuwentong iyon: ano ang sasabihin mo sa isang kaibigan sa ganitong posisyon? May pagkakataon bang hindi ito naging totoo?"
+    ],
+    "continueBtn": "Magpatuloy",
+    "back": "Bumalik",
+    "theStoryHeading": "Anong kuwento ang sinasabi mo sa sarili?",
+    "theStorySubheading": "Ano ang ibig sabihin nito, sa isip mo, tungkol sa iyo o sa iyong kinabukasan?",
+    "theStoryPlaceholder": "hal. Ibig sabihin nito ay hindi ako sapat / Walang sinumang magkakagusto sa akin / Lagi akong nagkakamali rito",
+    "whatsTrueHeading": "Ano talaga ang totoo?",
+    "whatsTrueSubheading": "Ano ang sasabihin mo sa isang kaibigan sa eksaktong sitwasyong ito? May pagkakataon bang hindi tumayo ang kuwentong ito?",
+    "whatsTruePlaceholder": "hal. Hindi hinuhulaan ng isang pagtanggi ang bawat susunod. Masakit ito, at hindi iyon nagpapatotoo sa kuwento.",
+    "complete": "Tapos",
+    "wellDone": "Nangailangan iyon ng tapang.",
+    "completeMessage": "Masakit ang pagtanggi dahil mahalaga ito sa iyo, hindi dahil totoo ang kuwento. Maging kasimbait sa sarili mo ngayon gaya ng pagiging mabait mo sa isang taong mahal mo.",
+    "workThroughAnother": "Harapin ang isa pa",
+    "toastSavedTitle": "Na-save ang bagong pananaw"
+  },
+  "sleepWindDown": {
+    "title": "Paghahanda sa Pagtulog",
+    "description": "Isang maikling checklist sa gabi batay sa mga gawi sa likod ng pinakaepektibong pamamaraang walang gamot para sa hindi magandang tulog.",
+    "howToSummary": "Hindi maaayos ng mga hakbang na ito ang isang masamang gabi nang mag-isa, pero ang paggawa ng mga ito nang tuloy-tuloy, karamihan ng gabi, ang talagang tumutulong sa iyong katawan na matutunan kung kailan magpapahinga.",
+    "howToSteps": [
+      "Gawin ang checklist ngayong gabi bago ka subukang matulog.",
+      "Markahan ang anumang talagang nagawa mo. Mahalaga rin ang bahagya.",
+      "I-save ito, at bumalik bukas ng gabi. Mas mahalaga ang pagiging tuloy-tuloy kaysa sa anumang iisang gabi."
+    ],
+    "lastNightLabel": "Kagabi",
+    "stepsFollowed": "hakbang na nasunod",
+    "stillAwakeTip": "Gising pa rin matapos ang parang 20 minuto? Bumangon, gumawa ng kalmadong bagay sa malamlam na ilaw, at bumalik kapag inaantok ka na. Kadalasang bumabalik ang epekto ng paghiga habang pinipilit ang tulog.",
+    "doneRatio": "{{done}}/{{total}} ngayong gabi",
+    "saveBtn": "I-save ngayong gabi",
+    "toastSavedTitle": "Na-save",
+    "items": {
+      "wakeTime": {
+        "label": "Parehong oras ng paggising bukas",
+        "detail": "Kahit pagkatapos ng isang mahirap na gabi. Isa ito sa pinakamalakas na impluwensya sa orasan ng iyong katawan."
+      },
+      "screensAway": {
+        "label": "Walang screen sa huling 30 minuto",
+        "detail": "Nakatutulong ang mas mahinang liwanag at mas kaunting screen para lumipat ang iyong katawan patungo sa pagtulog."
+      },
+      "dimLights": {
+        "label": "Pinalamlam ang ilaw sa huling oras",
+        "detail": "Itinutulak ng maliwanag na ilaw sa gabi ang orasan ng iyong katawan para mahuli."
+      },
+      "worriesWritten": {
+        "label": "Naisulat na ang mga alalahanin para bukas",
+        "detail": "Napapatahimik ang isip sa gabi kapag nailabas mo na ang mga ito nang mas maaga sa gabi."
+      },
+      "onlyWhenSleepy": {
+        "label": "Humihiga lamang sa kama kapag inaantok",
+        "detail": "Hindi lang pagod. Pinananatili nitong nakaugnay ang kama sa tulog, hindi sa pagkadismaya."
+      }
+    }
+  },
+  "anxietyCycle": {
+    "title": "Ang Siklo ng Pagkabalisa",
+    "description": "Pinalalakas ng pagkabalisa ang sarili nito sa pamamagitan ng isang loop. Ang pag-unawa sa siklong ito ang unang hakbang para maputol ito.",
+    "steps": {
+      "trigger": {
+        "label": "Trigger",
+        "description": "May nangyari. Isang pangyayari, iniisip, o alaala"
+      },
+      "anxiousThought": {
+        "label": "Balisang iniisip",
+        "description": "\"Paano kung may masamang mangyari?\". Sakunang interpretasyon"
+      },
+      "physicalResponse": {
+        "label": "Pisikal na tugon",
+        "description": "Mabilis na tibok ng puso, pagpapawis, paninikip ng dibdib, mababaw na paghinga"
+      },
+      "avoidance": {
+        "label": "Pag-iwas",
+        "description": "Takasan ang sitwasyon para sa pansamantalang ginhawa"
+      },
+      "reinforcement": {
+        "label": "Pagpapatibay",
+        "description": "Natututunan ng utak: \"Pag-iwas = kaligtasan\". Lumalakas ang pagkabalisa"
+      }
+    },
+    "breakCycle": "Putulin ang siklo",
+    "tryTool": "Sumubok ng tool",
+    "cycleRepeatsNote": "↻ Umuulit at tumitindi ang siklo sa paglipas ng panahon",
+    "keyTakeawayLabel": "Mahalagang aral",
+    "keyTakeawayText": "Nagbibigay ang pag-iwas ng panandaliang ginhawa pero pangmatagalang pinsala. Ang pagputol sa siklo ay nangangahulugang unti-unting pagharap sa mga takot sa halip na iwasan ang mga ito. Ito ang batayan ng exposure therapy.",
+    "tryThoughtChallengerBtn": "Subukan ang Thought Challenger →",
+    "howToSummary": "Pinalalakas ng pagkabalisa ang sarili nito sa pamamagitan ng isang loop. Pindutin ang bawat yugto para makita kung ano ang nangyayari at kung bakit ito nagpapatuloy.",
+    "howToSteps": [
+      "Pindutin ang bawat yugto ng siklo para basahin kung ano ang nangyayari sa puntong iyon.",
+      "Pansinin kung saan ka kadalasang naiipit sa loop.",
+      "Gamitin ang kaugnay na tool sa ibaba para magsanay na putulin ang siklo."
+    ]
+  },
+  "cognitiveDistortions": {
+    "title": "Gabay sa mga Cognitive Distortion",
+    "description": "Matutong kilalanin ang mga karaniwang bitag ng pag-iisip.",
+    "distortions": [
+      {
+        "name": "Lahat-o-walang pag-iisip",
+        "example": "\"Kung hindi ako perpekto, lubos akong bigo.\"",
+        "fix": "Hanapin ang gitna. Karamihan ng bagay ay nasa isang spectrum."
+      },
+      {
+        "name": "Pagsasakuna",
+        "example": "\"Nagkamali ako sa trabaho. Siguradong matatanggal ako.\"",
+        "fix": "Itanong: \"Ano ang pinakamalamang na kahihinatnan?\" hindi ang pinakamasama."
+      },
+      {
+        "name": "Pagbasa ng isip",
+        "example": "\"Iniisip nilang nakababagot at kakaiba ako.\"",
+        "fix": "Hindi mo nababasa ang isip ng iba. Suriin ang ebidensya."
+      },
+      {
+        "name": "Panghuhula ng hinaharap",
+        "example": "\"Siguradong magkakamali ito.\"",
+        "fix": "Hindi katotohanan ang mga hula. Ano ang nangyari sa mga katulad na sitwasyon dati?"
+      },
+      {
+        "name": "Emosyonal na pangangatwiran",
+        "example": "\"Balisa ako, kaya siguradong may mapanganib.\"",
+        "fix": "Hindi katotohanan ang mga damdamin. Maaaring lumitaw ang pagkabalisa kahit walang tunay na panganib."
+      },
+      {
+        "name": "Mga pahayag na \"dapat\"",
+        "example": "\"Dapat ay nalampasan ko na ito ngayon.\"",
+        "fix": "Palitan ang \"dapat\" ng \"gusto kong\". Mas banayad at mas makatotohanan ito."
+      },
+      {
+        "name": "Pagbibigay ng label",
+        "example": "\"Ang tanga-tanga ko.\"",
+        "fix": "Ilarawan ang pag-uugali, hindi ang tao: \"Nagkamali ako.\""
+      },
+      {
+        "name": "Pagbalewala sa positibo",
+        "example": "\"Hindi mahalaga ang papuring iyon. Mabait lang sila.\"",
+        "fix": "Babalewalain mo rin ba nang ganoon ang tagumpay ng isang kaibigan?"
+      },
+      {
+        "name": "Personalisasyon",
+        "example": "\"Nagkansela ang kaibigan ko. Siguradong dahil sa akin.\"",
+        "fix": "Isaalang-alang ang lahat ng posibleng paliwanag, hindi lang ang pagsisi sa sarili."
+      }
+    ],
+    "howToSummary": "Pinalalala ng mga bitag ng pag-iisip ang mga sitwasyon kaysa sa totoo. Pindutin ang bawat isa para makita ang isang halimbawa at isang paraan para labanan ito.",
+    "howToSteps": [
+      "Pindutin ang isang distortion para makita ang isang totoong halimbawa kung paano ito tumutunog sa iyong isip.",
+      "Basahin ang iminumungkahing bagong pananaw sa tabi nito.",
+      "Pansinin kung alin ang pinakamadalas lumitaw sa iyo. Doon unang magtuon."
+    ],
+    "keyTakeaway": "Mahalagang aral"
+  },
+  "boundaryBuilder": {
+    "title": "Tagabuo ng Hangganan",
+    "description": "Tukuyin at sanayin ang malulusog na hangganan sa mga relasyon.",
+    "examples": [
+      {
+        "area": "Trabaho",
+        "boundary": "Walang work email pagkalipas ng 7pm",
+        "response": "Babalikan kita bukas na bukas ng umaga."
+      },
+      {
+        "area": "Pamilya",
+        "boundary": "Kailangan ng abiso bago bumisita",
+        "response": "Gusto kitang makita! Puwede ba nating i-iskedyul sa susunod na linggo?"
+      },
+      {
+        "area": "Pag-aalaga sa sarili",
+        "boundary": "Protektadong routine sa umaga",
+        "response": "May commitment ako hanggang 9am. Puwede ba tayong magkita pagkatapos?"
+      }
+    ],
+    "boundaryPlaceholder": "Anong limitasyon ang itinatakda mo?",
+    "responsePlaceholder": "Ano ang sasabihin mo kapag sinubok ang hangganang ito?",
+    "boundaryAdded": "Naidagdag ang hangganan!",
+    "boundaryAddedDesc": "Bumubuo ka ng mas malulusog na limitasyon.",
+    "enforced": "Magaling!",
+    "enforcedDesc": "Naipatupad ang hangganan.",
+    "area": "Bahagi ng buhay",
+    "addBoundary": "Magdagdag ng Hangganan",
+    "subtitle": "Tukuyin ang iyong mga limitasyon at maghanda ng mga script para ipahayag ang mga ito.",
+    "myBoundaryLabel": "Ang Aking Hangganan",
+    "responseScriptLabel": "Script ng Sagot",
+    "saveBoundaryBtn": "I-save ang Hangganan",
+    "examplesLabel": "Mga halimbawa:",
+    "defineNewBoundaryBtn": "Tukuyin ang Bagong Hangganan",
+    "yourBoundariesHeading": "Ang Iyong mga Hangganan",
+    "usedCount": "Nagamit nang {{count}}x",
+    "usedBtn": "Nagamit",
+    "emptyTitle": "Wala pang natukoy na hangganan.",
+    "emptySubtitle": "Magsimula sa pagtukoy ng isang limitasyong gusto mong itakda.",
+    "areas": {
+      "work": "Trabaho",
+      "family": "Pamilya",
+      "friends": "Mga kaibigan",
+      "partner": "Partner",
+      "selfCare": "Pag-aalaga sa sarili",
+      "time": "Oras",
+      "money": "Pera",
+      "emotional": "Emosyonal",
+      "physical": "Pisikal",
+      "digital": "Digital"
+    },
+    "howToSummary": "Gumagana lamang ang isang hangganan kung handa na ang mga salita mo bago mo pa kailanganin ang mga ito. Isulat ngayon ang hangganan at isang script ng sagot, habang kalmado ka.",
+    "howToSteps": [
+      "Piliin ang bahagi ng buhay kung saan mo kailangan ng hangganan.",
+      "Isulat ang hangganan mismo sa malinaw at simpleng pananalita.",
+      "Gumawa ng maikling script ng sagot na masasabi mo nang malakas sa mismong sandali.",
+      "Markahan itong \"nagamit\" sa tuwing sasabihin mo ito. Bumubuo iyon ng kumpiyansa na nagiging mas madali ito."
+    ]
+  },
+  "communicationTemplates": {
+    "title": "Mga Template sa Komunikasyon",
+    "description": "Mga handang gamiting script para sa mahihirap na usapan.",
+    "customizePlaceholder": "I-customize ang iyong script...",
+    "copied": "Nakopya sa clipboard!",
+    "customize": "I-customize",
+    "toastCopiedTitle": "Nakopya!",
+    "toastCopiedDescription": "Nakopya ang script sa clipboard.",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Pagtatakda ng Hangganan",
+        "script": "Mahalaga sa akin ang ating relasyon, at kailangan kong maging tapat sa iyo. Kapag [sitwasyon], nararamdaman kong [emosyon]. Mula ngayon, kailangan ko ng [tiyak na hangganan]. Sana maunawaan mo na tungkol ito sa pag-aalaga sa sarili ko, hindi sa pagtanggi sa iyo.",
+        "placeholders": [
+          "sitwasyon",
+          "emosyon",
+          "tiyak na hangganan"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Pagtanggi nang Magalang",
+        "script": "Salamat sa pag-alala sa akin. Hindi ko kayang [kahilingan] sa ngayon. Pinahahalagahan ko ang iyong pag-unawa.",
+        "placeholders": [
+          "kahilingan"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Paghingi ng Tulong",
+        "script": "Nahihirapan ako sa [sitwasyon] at talagang kailangan ko ng kaunting suporta. Matutulungan mo ba ako sa [tiyak na hiling]? Malaking bagay ito para sa akin.",
+        "placeholders": [
+          "sitwasyon",
+          "tiyak na hiling"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Pagpapahayag ng Pagkadismaya",
+        "script": "May gusto akong ibahagi na matagal ko nang iniisip. Noong [nangyari], nadismaya ako dahil umaasa ako sa [inaasahan]. Hindi kita sinisisi. Gusto ko lang malaman mo kung paano ito nakaapekto sa akin.",
+        "placeholders": [
+          "nangyari",
+          "inaasahan"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Pagbibigay ng Nakabubuting Feedback",
+        "script": "Napansin ko ang [tiyak na pag-uugali] at gusto kong ibahagi ang pananaw ko. Sa tingin ko, [obserbasyon/epekto]. Ano ang pananaw mo rito? Bukas akong marinig ang panig mo.",
+        "placeholders": [
+          "tiyak na pag-uugali",
+          "obserbasyon/epekto"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "Taos-pusong Paghingi ng Tawad",
+        "script": "Gusto kong humingi ng tawad para sa [tiyak na aksyon]. Nakikita ko kung paano ka naapektuhan nito, at inaako ko ang aking bahagi. Nangangako akong [tiyak na pagbabago]. Puwede ba nating pag-usapan kung paano tayo magpapatuloy?",
+        "placeholders": [
+          "tiyak na aksyon",
+          "tiyak na pagbabago"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Pagsisimula ng Mahirap na Usapan",
+        "script": "May matagal ko nang gustong banggitin. Nararamdaman kong [emosyon] dahil kailangan ko ng mas maraming [pangangailangan]. Bukas ka ba sa [tiyak na kahilingan]?",
+        "placeholders": [
+          "emosyon",
+          "pangangailangan",
+          "tiyak na kahilingan"
+        ]
+      }
+    ],
+    "howToSummary": "Mga nakasulat nang script para sa mahihirap na usapan. Pumili ng isa, punan ang mga patlang para sa iyong sitwasyon, at gamitin ito nang ganoon o bilang panimula.",
+    "howToSteps": [
+      "Mag-browse ayon sa kategorya o tingnan ang lahat ng template para sa usapang kailangan mo.",
+      "Pindutin ang isang template para buksan ito at punan ang mga bahaging nasa bracket ng sarili mong mga detalye.",
+      "Malayang i-edit ang pananalita hanggang tumunog itong parang talagang sasabihin mo.",
+      "Kopyahin ito para gamitin kaagad, o i-save bilang paborito para sa susunod."
+    ],
+    "fillInParts": "Punan ang mga bahaging ito:",
+    "categories": {
+      "boundaries": "Mga Hangganan",
+      "help": "Paghingi ng Tulong",
+      "feelings": "Pagpapahayag ng Damdamin",
+      "feedback": "Pagbibigay ng Feedback",
+      "repair": "Pag-aayos at Paghingi ng Tawad",
+      "needs": "Pagpapahayag ng Pangangailangan"
+    },
+    "allCategoriesFilter": "Lahat",
+    "yourFavorites": "Ang Iyong mga Paborito ({{count}})",
+    "saveButtonLabel": "I-save",
+    "savedButtonLabel": "Naka-save",
+    "copiedButtonLabel": "Nakopya!",
+    "copyToClipboardButtonLabel": "Kopyahin sa Clipboard"
+  },
+  "crisisCopingPlan": {
+    "title": "Plano sa Pagharap sa Krisis",
+    "description": "Gumawa ng personalized na plano sa kaligtasan para sa mahihirap na sandali.",
+    "introText": "Isang organisadong plano sa kaligtasan batay sa modelong Stanley-Brown. Kumpletuhin ito kasama ng iyong therapist o nang mag-isa.",
+    "warningSigns": "Mga Babalang Senyales",
+    "copingStrategies": "Mga Estratehiya sa Pagharap",
+    "trustedContacts": "Mga Pinagkakatiwalaang Contact",
+    "professionals": "Mga Propesyonal",
+    "safeEnvironment": "Ligtas na Kapaligiran",
+    "reasonsToLive": "Mga Dahilan para Mabuhay",
+    "namePlaceholder": "Pangalan",
+    "phonePlaceholder": "Telepono",
+    "serviceNamePlaceholder": "Pangalan / Serbisyo",
+    "safeEnvironmentPlaceholder": "Mga hakbang na magagawa mo para gawing mas ligtas ang iyong kapaligiran...",
+    "reasonsPlaceholder": "Ang pinakamahalaga sa iyo. Mga tao, layunin, pinahahalagahan...",
+    "saved": "Na-save ang plano!",
+    "savedDesc": "Na-update ang iyong plano sa pagharap sa krisis.",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Mga babalang senyales",
+        "subtitle": "Anong mga iniisip, damdamin, o sitwasyon ang nagsasabi sa iyo na maaaring may nabubuong krisis?",
+        "placeholder": "hal., Hirap matulog, paglayo sa mga kaibigan..."
+      },
+      "internalCoping": {
+        "title": "2. Mga panloob na estratehiya sa pagharap",
+        "subtitle": "Mga bagay na magagawa mo nang mag-isa para maalis ang isip mo sa mga problema",
+        "placeholder": "hal., Maglakad, makinig ng musika, maligo..."
+      },
+      "distractionPeople": {
+        "title": "3. Mga taong makapagbabaling ng atensyon",
+        "subtitle": "Mga tao at panlipunang lugar na nagbibigay ng pagbaling ng atensyon",
+        "placeholder": "hal., Tawagan ang kapatid ko, pumunta sa isang coffee shop..."
+      },
+      "distractionPlaces": {
+        "title": "4. Mga ligtas na lugar",
+        "subtitle": "Mga lugar na mapupuntahan mo para maramdamang mas ligtas",
+        "placeholder": "hal., Ang library, bahay ng isang kaibigan..."
+      }
+    },
+    "supportContactsTitle": "5. Mga taong makokontak ko para humingi ng tulong",
+    "supportContactsSubtitle": "Mga taong maaabot mo kapag kailangan mo ng suporta",
+    "professionalsTitle": "6. Mga propesyonal at crisis line",
+    "professionalsSubtitle": "Mga therapist, GP, crisis line (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Paggawang ligtas sa kapaligiran",
+    "reasonsForLivingTitle": "8. Ang aking mga dahilan para mabuhay",
+    "saveSafetyPlanBtn": "I-save ang plano sa kaligtasan",
+    "toastSavedTitle": "Na-save ang plano sa kaligtasan",
+    "howToSummary": "Buuin ngayon ang iyong plano sa kaligtasan, habang kalmado ka, para handa na ito eksakto kapag pinakakailangan mo.",
+    "howToSteps": [
+      "Punan nang tapat ang iyong mga babalang senyales at estratehiya sa pagharap. Para sa iyo lamang ang planong ito.",
+      "Magdagdag ng mga tao at lugar na tumutulong sa iyong mabaling ang atensyon o maging grounded.",
+      "Ilista ang mga support contact at propesyonal para nasa iisang lugar na ang mga numero.",
+      "I-save ito, at bumalik para i-update ito anumang oras na magbago ang iyong sitwasyon."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "Tagasalin ng Inner Critic",
+    "description": "Gawing mapagmalasakit na pananalita ang malupit na pakikipag-usap sa sarili.",
+    "criticPlaceholder": "Isulat ang malupit na bagay na sinasabi mo sa iyong sarili...",
+    "compassionatePlaceholder": "Isulat muli nang may kabaitan at pag-unawa...",
+    "guidingPrompts": [
+      "Ano ang sasabihin mo sa isang kaibigan sa sitwasyong ito?",
+      "Ano ang takot o pangangailangan sa likod ng pagpunang ito?",
+      "Maaari ka bang magdagdag ng konteksto o kilalanin ang hirap?"
+    ],
+    "examples": [
+      {
+        "critic": "Ang tamad mo.",
+        "compassionate": "Pagod ka at nahihirapan sa motibasyon. Okay lang iyan. Lahat ay may mga araw na mababa ang enerhiya."
+      },
+      {
+        "critic": "Bigo ka.",
+        "compassionate": "Humaharap ka sa mga hamon sa ngayon. Hindi nagtatakda ng iyong halaga ang paghihirap."
+      },
+      {
+        "critic": "Walang may gusto sa iyo.",
+        "compassionate": "Nalulungkot ka at pakiramdam mo ay hiwalay ka. Nangangailangan ng tapang ang pakikipag-ugnayan."
+      }
+    ],
+    "saved": "Na-save ang salin!",
+    "journal": "Journal",
+    "innerCriticSays": "Sabi ng Inner Critic:",
+    "compassionateTranslationLabel": "Mapagmalasakit na salin:",
+    "tryThis": "Subukan ito:",
+    "nextTip": "Susunod na tip",
+    "saveToLibrary": "I-save ang salin",
+    "needInspiration": "Kailangan ng inspirasyon? Subukan ang isang halimbawa:",
+    "yourKinderVocabulary": "Ang Iyong Mas Mabait na Bokabularyo",
+    "backToTranslator": "Bumalik sa tagasalin",
+    "noTranslationsSaved": "Wala pang naka-save na salin",
+    "startTranslating": "Magsimulang magsalin",
+    "toastSavedTitle": "Na-save ang salin",
+    "toastSavedDescription": "Idinagdag sa iyong library ng mas mabait na bokabularyo.",
+    "toastDeletedTitle": "Nabura",
+    "toastDeletedDescription": "Inalis ang salin.",
+    "howToSummary": "Kapag lumakas ang iyong inner critic, tinutulungan ka ng tool na ito na mahuli ang malupit na iniisip at isulat ito muli sa mas mabait at mas tapat na boses.",
+    "howToSteps": [
+      "Isulat nang eksakto kung ano ang sinasabi ng iyong inner critic.",
+      "Gumamit ng gabay na prompt kung naiipit ka kung paano sasagot.",
+      "Sumulat ng mapagmalasakit at mas balanseng salin ng iniisip na iyon.",
+      "I-save ito sa iyong library para mabalikan mo ito mamaya."
+    ]
+  },
+  "sessionPrep": {
+    "title": "Paghahanda sa Session",
+    "description": "Maghanda para sa iyong therapy session gamit ang mga guided na prompt.",
+    "weekHighlights": "Mga Highlight ng Linggo",
+    "weekHighlightsPlaceholder": "Mahahalagang pangyayari, sitwasyon, o sandaling namukod…",
+    "emotionalTone": "Emosyonal na Tono",
+    "emotionalTonePlaceholder": "Emosyonal na tono ng linggo. hal. balisa, mas may pag-asa, pagod na pagod…",
+    "topicToExplore": "Paksang Susuriin",
+    "topicToExplorePlaceholder": "Ang paksa, tema, o damdaming pinakagusto mong suriin…",
+    "questionsForTherapist": "Mga Tanong para sa Therapist",
+    "questionsPlaceholder": "Anumang iniisip mo o gustong itanong…",
+    "save": "I-save",
+    "saved": "Na-save ang paghahanda sa session!",
+    "digestHeading": "Digest Bago ang Session",
+    "digestSubheading": "Maghanda para sa iyong therapy session. Makikita ng iyong therapist ang mga talang ito",
+    "lastSaved": "Huling na-save {{time}}",
+    "weekEventsLabel": "Ano ang nangyari ngayong linggo?",
+    "howFeltLabel": "Ano ang pangkalahatang naramdaman mo?",
+    "bringToSessionLabel": "Ano ang gusto mong dalhin sa iyong session?",
+    "questionsForTherapistLabel": "Mga tanong para sa iyong therapist",
+    "savingBtn": "Sine-save…",
+    "saveNotesBtn": "I-save ang mga tala sa paghahanda",
+    "hidePreviousNotes": "Itago ang mga nakaraang tala ({{count}} naka-save)",
+    "showPreviousNotes": "Ipakita ang mga nakaraang tala ({{count}} naka-save)",
+    "nothingSavedYet": "Wala pang naka-save.",
+    "fillInPrompt": "Punan kung ano ang nasa isip mo bago ang susunod mong session.",
+    "toastSavedTitle": "Na-save ang paghahanda sa session",
+    "toastSavedDescription": "Handa na ang iyong mga tala para sa susunod mong session.",
+    "toastSaveFailedTitle": "Hindi ma-save ang iyong mga tala",
+    "howToSummary": "Isulat kung ano ang nangyari ngayong linggo at kung ano ang gusto mong banggitin, para pumasok ka sa susunod mong session nang handa sa halip na subukang alalahanin ang lahat sa mismong oras.",
+    "howToSteps": [
+      "Itala ang mga pangyayari sa linggo at kung ano ang naramdaman mo habang sariwa pa ang mga ito.",
+      "Isulat ang isang bagay na pinakagusto mong banggitin.",
+      "Magdagdag ng anumang tanong na gusto mong itanong sa iyong therapist.",
+      "I-save ito, at buksan ito bago magsimula ang iyong session."
+    ]
+  },
+  "triggerTracker": {
+    "title": "Trigger Tracker",
+    "description": "Tukuyin ang mga pattern sa kung ano ang nag-trigger ng matitinding emosyon.",
+    "emotionPlaceholder": "O i-type ang sarili mong emosyon...",
+    "addTrigger": "Magdagdag ng Trigger",
+    "situation": "Sitwasyon",
+    "emotion": "Emosyon",
+    "intensity": "Tindi",
+    "copingUsed": "Ginamit na Pagharap",
+    "emptyState": "Wala pang nasubaybayang trigger",
+    "subtitle": "I-log ang mga sitwasyong nag-trigger ng mahihirap na emosyon. Nakatutulong itong makita ang mga pattern sa paglipas ng panahon",
+    "logTriggerBtn": "Mag-log ng trigger",
+    "situationLabel": "Ano ang nangyari? (ang sitwasyon)",
+    "situationPlaceholder": "hal. Nagbigay ng mapanuring feedback ang manager ko sa harap ng team",
+    "feelingLabel": "Ano ang naramdaman mo?",
+    "emotionOptions": [
+      "Balisa",
+      "Galit",
+      "Malungkot",
+      "Nalulula",
+      "Dismayado",
+      "Natatakot",
+      "Nag-iisa",
+      "Nahihiya",
+      "Iritable",
+      "Manhid"
+    ],
+    "intensityLow": "Mababa",
+    "intensityModerate": "Katamtaman",
+    "intensityVeryHigh": "Napakataas",
+    "responseLabel": "Paano ka tumugon? (opsyonal)",
+    "responsePlaceholder": "hal. Tumahimik ako at umiwas sa tingin, pagkatapos ay inalala ko ito buong gabi",
+    "savingBtn": "Sine-save…",
+    "saveEntryBtn": "I-save ang entry",
+    "recentTriggersHeading": "Mga kamakailang trigger",
+    "entryIntensity": "{{emotion}} · Tindi {{intensity}}/10",
+    "emptyTitle": "Wala pang na-log na trigger.",
+    "emptySubtitle": "Nakatutulong sa iyo at sa iyong therapist ang pagsubaybay sa mga pattern.",
+    "howToSummary": "Subaybayan kung ano ang nagpapasiklab ng matitinding emosyon, gaano katindi ang mga ito, at paano ka tumugon. Nagiging malinaw ang mga pattern kapag naihambing mo ang ilang entry.",
+    "howToSteps": [
+      "I-log ang sitwasyon sa lalong madaling panahon pagkatapos, habang sariwa pa ang mga detalye.",
+      "Piliin ang damdaming idinulot nito at i-rate kung gaano ito katindi.",
+      "Itala kung paano ka talaga tumugon. Hindi kung paano mo sana gustong tumugon.",
+      "Balikan paminsan-minsan ang mga nakaraang entry para makita ang mga paulit-ulit na trigger o kapaki-pakinabang na tugon."
+    ]
+  },
+  "weeklyReflection": {
+    "title": "Lingguhang Pagninilay",
+    "description": "Pagnilayan ang iyong linggo para bumuo ng kamalayan sa sarili.",
+    "winsLabel": "Mga Panalo at Progreso",
+    "winsPlaceholder": "Mahalaga kahit ang maliliit na panalo. Isang magandang usapan, pagpapanatili ng gawi, pakiramdam na ipinagmamalaki ang sarili…",
+    "challengesLabel": "Mga Hamon",
+    "challengesPlaceholder": "Mga sitwasyon, emosyon, o pattern na naging mahirap…",
+    "learningLabel": "Mahalagang Natutunan",
+    "learningPlaceholder": "Hindi pagpuna sa sarili. Isang tapat na natutunan lang…",
+    "save": "I-save",
+    "saved": "Na-save ang pagninilay!",
+    "subheading": "Tatlong prompt para tapusin ang linggo nang may layunin",
+    "lastReflection": "Huling pagninilay {{time}}",
+    "wentWellLabel": "✅ Ano ang naging maayos ngayong linggo?",
+    "challengedLabel": "🌊 Ano ang humamon sa iyo?",
+    "doOverLabel": "🔄 Isang bagay na gagawin mo nang iba",
+    "savingBtn": "Sine-save…",
+    "saveReflectionBtn": "I-save ang pagninilay",
+    "noReflectionsYet": "Wala pang pagninilay.",
+    "habitHint": "Isang 5-minutong lingguhang gawi na mabilis lumago ang pakinabang.",
+    "toastSavedTitle": "Na-save ang pagninilay",
+    "toastSavedDescription": "Magaling sa pagninilay sa iyong linggo.",
+    "howToSummary": "Ang maikling lingguhang pagkumusta sa sarili (kung ano ang naging maayos, ano ang mahirap, at ano ang gagawin mo nang iba) ay bumubuo ng kamalayan sa sarili sa paglipas ng panahon.",
+    "howToSteps": [
+      "Isulat ang isa o dalawang bagay na naging maayos ngayong linggo.",
+      "Itala kung ano ang naging mapaghamon o mahirap.",
+      "Mag-isip ng isang bagay na gagawin mo nang iba sa susunod.",
+      "I-save ito at bumalik sa susunod na linggo para buuin ang gawi."
+    ]
+  },
+  "socialConfidence": {
+    "title": "Tracker ng Kumpiyansa sa Pakikisalamuha",
+    "description": "Subaybayan at buuin ang kumpiyansa sa mga sitwasyong panlipunan.",
+    "challengePlaceholder": "Ilarawan ang iyong hamon sa pakikisalamuha…",
+    "reflectionPlaceholder": "Ano ang nangyari? Ano ang napansin mo?",
+    "addChallenge": "Magdagdag ng Hamon",
+    "completed": "Natapos",
+    "skipped": "Nilaktawan",
+    "pending": "Nakabinbin",
+    "emptyState": "Wala pang nasubaybayang hamon",
+    "toastAddedTitle": "Naidagdag ang hamon",
+    "toastAddFailedTitle": "Hindi ma-save ang hamon",
+    "toastRemovedTitle": "Inalis ang hamon",
+    "howToSummary": "Magtakda ng maliliit na hamon sa pakikisalamuha, subaybayan ang iyong mga pagsubok, at bumuo ng kumpiyansa nang hakbang-hakbang. Pagsasanay ang layunin, hindi pagiging perpekto.",
+    "howToSteps": [
+      "Magdagdag ng maliit na hamon sa pakikisalamuha. Pumili ng halimbawa o isulat ang sarili mo.",
+      "I-rate kung gaano ito kahirap bago mo subukan.",
+      "Pagkatapos subukan, i-log kung nagawa mo ito, bahagyang nagawa, o iniwasan, at kung bakit.",
+      "Magsimula sa mas madadaling hamon at umakyat sa mas mahihirap habang lumalaki ang iyong kumpiyansa."
+    ],
+    "exampleChallenges": [
+      "Tumingin sa mata at ngumiti sa isang estranghero",
+      "Magtanong sa isang grupo",
+      "Magsimula ng usapan sa isang kasamahang bihira kong kausapin",
+      "Tanggapin ang isang imbitasyon sa halip na tumanggi",
+      "Ibahagi ang opinyon ko sa isang talakayan"
+    ],
+    "difficultyLabel": "Hirap: {{value}}/10",
+    "difficultyLow": "😌 Mababa",
+    "difficultyMedium": "😐 Katamtaman",
+    "difficultyHigh": "😰 Mataas",
+    "saving": "Sine-save…",
+    "cancel": "Kanselahin",
+    "orPickExample": "O pumili ng halimbawa:",
+    "loadingChallenges": "Nilo-load ang iyong mga hamon…",
+    "difficultyShort": "Hirap {{value}}/10",
+    "howDidItGo": "Kumusta ito?",
+    "reflectionLabel": "Pagninilay (opsyonal)",
+    "removeChallenge": "Alisin ang hamon",
+    "outcomeDone": "Nagawa",
+    "outcomePartial": "Bahagya",
+    "outcomeAvoided": "Iniwasan",
+    "doneRatio": "{{done}}/{{total}} tapos"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Na-log",
+    "toastLogFailedTitle": "Hindi ma-log ito. Mahalaga pa rin ang iyong reset, pero hindi namin ito na-save",
+    "howToSummary": "Pinababagal ng lamig ang tibok ng iyong puso sa loob ng ilang segundo sa pamamagitan ng pag-trigger sa dive reflex ng iyong katawan. Gawin ang lahat ng tatlong hakbang nang sunod-sunod, o lumaktaw gamit ang \"Susunod na hakbang\" kapag handa ka nang magpatuloy.",
+    "howToSteps": [
+      "Magwisik o humawak ng malamig na bagay sa iyong mukha o pulso sa buong oras ng hakbang.",
+      "Gamitin ang \"Susunod na hakbang\" para magpatuloy nang maaga, o hayaang maubos ang timer. Alinman ay magpapausad sa iyo.",
+      "Pagkatapos ng huling hakbang, pansinin ang iyong paghinga bago pindutin ang \"Tapos na ako\"."
+    ]
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Hindi ma-save ito. Mahalaga pa rin ito, pero hindi namin ito naitala",
+    "oneWordPlaceholder": "Isang salita",
+    "howToSummary": "Ang paglalagay ng isang salita sa isang damdamin ay nagpapakalma sa bahagi ng utak na nagtutulak dito. Pumili ng salita, samahan ito sa maikling paghinto, pagkatapos ay sabihin kung ano ang pakiramdam nito.",
+    "howToSteps": [
+      "Pindutin ang isa sa mga iminumungkahing salita, o i-type ang sarili mo.",
+      "Sabihin sa sarili ang pangungusap at hayaang naroon ang salita nang hindi sinusubukang ayusin ito.",
+      "Hintayin ang maikling paghinto, o pindutin ang \"Laktawan ang paghinto\" kung handa ka na nang mas maaga.",
+      "Pindutin ang \"Tapos na ako\" para matapos, o \"Pangalanan ang iba\" para sumubok ng ibang salita."
+    ]
+  },
+  "changeReadiness": {
+    "title": "Worksheet ng Kahandaan sa Pagbabago",
+    "description": "Tasahin kung nasaan ka sa proseso ng pagbabago.",
+    "toastSavedTitle": "Na-save ang worksheet",
+    "toastSaveFailedTitle": "Hindi ma-save",
+    "stages": {
+      "precontemplation": {
+        "name": "Pre-contemplation",
+        "description": "Hindi pa nag-iisip na magbago. O pakiramdam na hindi posible ang pagbabago."
+      },
+      "contemplation": {
+        "name": "Contemplation",
+        "description": "Alam na maaaring kailangan ng pagbabago. Pero alinlangan o hindi pa nakatuon."
+      },
+      "preparation": {
+        "name": "Paghahanda",
+        "description": "Naghahanda. Bumubuo ng motibasyon at nagpaplano ng mga unang hakbang."
+      },
+      "action": {
+        "name": "Aksyon",
+        "description": "Aktibong gumagawa ng mga pagbabago. Mataas ang pagsisikap, kritikal ang suporta."
+      },
+      "maintenance": {
+        "name": "Pagpapanatili",
+        "description": "Pinananatili ang progreso. Hinaharap ang mga kabiguan at pinatitibay ang mga bagong pattern."
+      }
+    },
+    "save": "I-save",
+    "saved": "Na-save ang worksheet!",
+    "history": "Kasaysayan",
+    "howToSummary": "Batay sa modelong Stages of Change, tinutulungan ka ng worksheet na ito na malaman kung nasaan ka eksakto sa isang pagbabago, para magawa mo ang susunod na makatotohanang hakbang sa halip na itulak ang sarili tungo sa isang masyadong malayo pa.",
+    "howToSteps": [
+      "Ilarawan ang tiyak na pagbabago o transisyong hinaharap mo.",
+      "Piliin ang yugtong tapat na tumutugma sa kung nasaan ka ngayon. Hindi kung saan mo gustong naroroon.",
+      "Sagutin ang mga prompt sa pagninilay para sa yugtong iyon.",
+      "I-save ito at balikan mamaya para makita kung paano nagbago ang iyong yugto sa paglipas ng panahon."
+    ]
+  },
+  "common": {
+    "cancel": "Kanselahin",
+    "save": "I-save",
+    "back": "Bumalik",
+    "next": "Susunod",
+    "delete": "Burahin",
+    "howItWorks": "Paano ito gumagana"
+  },
+  "burnoutDiagnostic": {
+    "title": "Diagnostic ng Burnout",
+    "description": "Isang 2-3 minutong pagtatasa para maunawaan ang kasalukuyan mong panganib ng burnout.",
+    "introListLabel": "Tinatasa ng pagtatasang ito ang tatlong dimensyon ng burnout:",
+    "dimensions": {
+      "overload": {
+        "label": "Labis na bigat",
+        "desc": "Sobrang hinihingi, kulang na kapasidad"
+      },
+      "underRecovery": {
+        "label": "Kulang na pagbawi",
+        "desc": "Hindi sapat na pahinga at pagpapanumbalik"
+      },
+      "meaningErosion": {
+        "label": "Pagkaubos ng kahulugan",
+        "desc": "Pagkahiwalay sa layunin"
+      }
+    },
+    "historyMeaningShort": "Kahulugan",
+    "startAssessment": "Simulan ang Pagtatasa",
+    "historyTitle": "Kasaysayan ng Pagtatasa",
+    "noPreviousAssessments": "Walang nakaraang pagtatasa.",
+    "resultsTitle": "Ang Iyong mga Resulta",
+    "overallRisk": "Pangkalahatang panganib ng burnout",
+    "recommendedNextSteps": "Mga Inirerekomendang Susunod na Hakbang",
+    "takeAgain": "Sagutan Muli",
+    "questionProgress": "Tanong {{current}} sa {{total}}",
+    "saving": "Sine-save...",
+    "seeResults": "Tingnan ang mga Resulta",
+    "saveFailed": "Hindi na-save ang pagtatasa",
+    "questions": {
+      "q1": {
+        "text": "Pakiramdam ko ay sobrang dami ng responsibilidad ko ngayon."
+      },
+      "q2": {
+        "text": "Nahihirapan akong tapusin ang mga gawaing dating kaya ko."
+      },
+      "q3": {
+        "text": "Nalulula ako sa listahan ng mga dapat kong gawin."
+      },
+      "q4": {
+        "text": "Wala akong sapat na oras para sa pahinga o mga libangan."
+      },
+      "q5": {
+        "text": "Kahit nakatulog na ako, pagod pa rin ako."
+      },
+      "q6": {
+        "text": "Hindi ko na maalala kung kailan ako huling talagang naka-relax."
+      },
+      "q7": {
+        "text": "Walang kahulugan o walang saysay ang trabaho ko."
+      },
+      "q8": {
+        "text": "Pakiramdam ko ay hiwalay na ako sa dahilan kung bakit ko sinimulan ang ginagawa ko."
+      },
+      "q9": {
+        "text": "Ginagawa ko lang ang mga bagay nang hindi talaga nakikilahok."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Hindi kailanman",
+      "rarely": "Bihira",
+      "sometimes": "Kung minsan",
+      "often": "Madalas",
+      "always": "Palagi"
+    },
+    "riskLevels": {
+      "low": "Mababang Panganib",
+      "moderate": "Katamtamang Panganib",
+      "high": "Mataas na Panganib",
+      "critical": "Kritikal",
+      "lowDesc": "Ipinapahiwatig ng iyong mga sagot na kaya pa namang harapin ang karamihan ng mga bagay sa ngayon.",
+      "moderateDesc": "May lumilitaw na tunay na bigat. Sulit gumawa ng ilang maliliit na pagbabago bago pa ito lumala.",
+      "highDesc": "Napakarami nitong dinadala. Sulit gawin ang mga hakbang sa ibaba, hindi lang basahin.",
+      "criticalDesc": "Inilalarawan ng iyong mga sagot ang antas ng bigat na mahirap panatilihin. Pakiusap na isaalang-alang din na pag-usapan ito kasama ng iyong therapist o ibang propesyonal."
+    },
+    "recommendations": {
+      "overload": [
+        "Suriin ang iyong mga commitment at tukuyin ang 1-2 bagay na maaaring ipasa o itigil",
+        "Magtakda ng mahigpit na hangganan sa oras ng trabaho ngayong linggo",
+        "Magsanay na magsabi ng \"hindi muna ngayon\" sa mga bagong kahilingan"
+      ],
+      "underRecovery": [
+        "Mag-iskedyul ng 2 \"recovery block\" na hindi bababa sa 30 minuto ngayong linggo",
+        "Pagbutihin ang gawi sa pagtulog: parehong oras ng pagtulog, walang screen 1 oras bago",
+        "Magdagdag ng isang masayang gawain na hindi para sa pagiging produktibo"
+      ],
+      "meaningErosion": [
+        "Muling kumonekta sa iyong orihinal na motibasyon. Mag-journal tungkol sa kung bakit ka nagsimula",
+        "Humanap ng isang maliit na paraan para magdagdag ng pagkamalikhain o kalayaan sa iyong routine",
+        "Mag-iskedyul ng oras kasama ng mga taong nagpapasigla sa iyo"
+      ],
+      "highScore": [
+        "Isaalang-alang ang pakikipag-usap sa isang propesyonal sa mental health",
+        "Senyales ito para gumawa ng malalaking pagbabago. Huwag itong pilitin nang mag-isa"
+      ]
+    },
+    "howToSummary": "Sinusukat ng pagtatasang ito ang burnout sa tatlong dimensyon para makita mo kung ano talaga ang nagtutulak dito, hindi lang na pakiramdam mo ay burnout ka.",
+    "howToSteps": [
+      "Sumagot nang tapat batay sa naramdaman mo kamakailan, hindi sa inaakala mong dapat mong maramdaman.",
+      "Sagutin ang lahat ng siyam na tanong. Napupunta ang bawat isa sa isa sa tatlong dimensyon sa ibaba.",
+      "Suriin ang iyong mga resulta at ang mga inirerekomendang susunod na hakbang para sa iyong pangunahing dimensyon.",
+      "Sagutan itong muli paminsan-minsan at tingnan ang iyong kasaysayan para makita kung bumubuti ang mga bagay."
+    ],
+    "recommendationsBasedOn": "Pangunahing batay sa iyong iskor sa {{dimension}}. Doon pinakamakatutulong ang mga ito.",
+    "recommendationsBalanced": "Medyo balanse ang tatlo mong bahagi, kaya sinasaklaw ng mga ito ang kaunti sa lahat."
+  },
+  "tippSkillTool": {
+    "title": "TIPP Skill. Pag-regulate ng DBT",
+    "description": "Tinatarget ng TIPP ang pisyolohiya ng iyong katawan para mabilis na mabawasan ang napakatinding emosyon. Pumili ng technique.",
+    "techniques": {
+      "temperature": {
+        "label": "Temperatura",
+        "tagline": "Mabilis na palamigin ang iyong nervous system",
+        "steps": [
+          "Punuin ng malamig na tubig ang isang mangkok o humawak ng ice pack.",
+          "Huminga nang malalim at pigilan ito (kung komportable).",
+          "Ilubog ang iyong mukha sa malamig na tubig nang 30 segundo, O idikit ang ice pack sa iyong mukha/pulso.",
+          "Tumuon sa pisikal na pakiramdam. Nangingibabaw ang lamig sa tindi ng emosyon.",
+          "Ulitin nang 2–3 beses kung kinakailangan."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Matinding Ehersisyo",
+        "tagline": "Ilabas ang emosyonal na enerhiya",
+        "steps": [
+          "Pumili ng matinding galaw: jumping jacks, pagtakbo sa puwesto, push-ups, o mabilis na pag-akyat sa hagdan.",
+          "Gawin ito nang pinakamalakas na kaya mo nang 20 minuto. O hindi bababa sa 5 minuto kung hindi posible ang 20.",
+          "Tumuon sa iyong paghinga at katawan, hindi sa emosyon.",
+          "Pagkatapos: unti-unting bumagal, mag-stretch, uminom ng tubig.",
+          "Pansinin kung paano nagbago ang tindi ng iyong emosyon."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Paghingang May Takdang Bilis",
+        "tagline": "Paganahin ang iyong sistemang pampakalma",
+        "steps": [
+          "Umupo o humiga sa komportableng posisyon.",
+          "Lumanghap nang dahan-dahan sa ilong nang 4 na bilang.",
+          "Pigilan nang 1 bilang.",
+          "Bumuga nang dahan-dahan sa bibig nang 6 na bilang.",
+          "Dapat mas mahaba ang pagbuga kaysa sa paglanghap. Pinapagana nito ang iyong parasympathetic system.",
+          "Ulitin nang hindi bababa sa 2 minuto."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Progressive Muscle Relaxation",
+        "tagline": "Bitawan ang naipong tensyon grupo por grupo",
+        "steps": [
+          "Magsimula sa iyong mga paa. Higpitan ang mga ito nang pinakamahigpit hangga't maaari nang 10 segundo.",
+          "Bitawan nang biglaan at pansinin ang pagre-relax. Huminga.",
+          "Lumipat sa iyong mga binti sa ibaba ng tuhod, pagkatapos sa mga hita, pagkatapos sa tiyan.",
+          "Ituloy: mga kamay → mga bisig → mga balikat → mukha.",
+          "Tapusin sa paghihigpit ng buong katawan nang sabay, pagkatapos ay bitawan nang lubusan.",
+          "Magpahinga sa pagre-relax nang 1–2 minuto."
+        ]
+      }
+    },
+    "preRateTitle": "Bago ka magsimula: I-rate ang iyong pagkabagabag",
+    "helpsMeasure": "Nakatutulong ito para masukat mo kung gumana sa iyo ang technique na {{label}}.",
+    "scaleNone": "0. Wala",
+    "scaleUnbearable": "10. Hindi makayanan",
+    "begin": "Simulan ang {{label}}",
+    "pause": "I-pause",
+    "start": "Simulan",
+    "nextStep": "Susunod na hakbang",
+    "doneRate": "Tapos na. I-rate ang pakiramdam mo",
+    "postRateTitle": "Pagkatapos: Gaano katindi ang iyong pagkabagabag ngayon?",
+    "saveFinish": "I-save at tapusin",
+    "saving": "Sine-save…",
+    "sessionRecorded": "Naitala ang session",
+    "distressDropped": "Bumaba ang iyong pagkabagabag nang {{points}} puntos. Iyan ay tunay na pag-regulate.",
+    "savedGeneric": "Na-save. Bumubuo ng kakayahang mag-regulate ang tuloy-tuloy na pagsasanay sa paglipas ng panahon.",
+    "useAnotherTechnique": "Gumamit ng ibang technique",
+    "toastSaved": "Na-save ang TIPP session",
+    "toastSaveFailed": "Hindi ma-save. Subukang muli",
+    "howToSummary": "Ginagamit ng TIPP ang pisyolohiya ng iyong katawan para mabilis na maibaba ang napakatinding emosyon. Pumili ng isang technique at sundin ito hanggang dulo.",
+    "howToSteps": [
+      "Piliin ang technique na angkop sa kung ano ang mayroon ka ngayon.",
+      "I-rate kung gaano katindi ang damdamin bago ka magsimula.",
+      "Sundin ang mga hakbang para sa technique na iyon.",
+      "I-rate muli ang tindi pagkatapos para makita kung ano ang nagbago."
+    ]
+  },
+  "attachmentStylesGuide": {
+    "title": "Mga Attachment Style",
+    "description": "Ang paraan ng pakikipag-ugnayan na natutunan mo sa maagang buhay ay humuhubog sa mga pattern ng iyong relasyon ngayon. Ang kamalayan ang unang hakbang tungo sa pagbabago.",
+    "keyTakeawayLabel": "Mahalagang aral",
+    "keyTakeaway": "Hindi permanente ang mga attachment style. Sa pamamagitan ng kamalayan at pagsasanay. Kadalasan sa therapy. Maaari kang bumuo ng \"earned secure\" na attachment sa paglipas ng panahon. Karamihan ng tao ay nagpapakita ng halo ng mga style depende sa konteksto.",
+    "styles": {
+      "secure": {
+        "name": "Secure",
+        "core": "Komportable sa pagiging malapit at sa pagiging independiyente",
+        "traits": [
+          "Nagtitiwala sa iba at sa sarili",
+          "Hayagang ipinapahayag ang mga pangangailangan",
+          "Hinaharap ang alitan sa nakabubuting paraan",
+          "Kayang mag-isa nang walang pagkabalisa"
+        ]
+      },
+      "anxious": {
+        "name": "Anxious",
+        "core": "Naghahangad ng pagiging malapit pero takot sa pagtanggi",
+        "traits": [
+          "Nangangailangan ng madalas na katiyakan",
+          "Labis na alerto sa mood ng partner",
+          "Takot na iwan",
+          "Maaaring maging sobrang kapit kapag stressed"
+        ]
+      },
+      "avoidant": {
+        "name": "Avoidant",
+        "core": "Pinahahalagahan ang pagiging independiyente, hindi komportable sa pagiging bukas",
+        "traits": [
+          "Lumalayo kapag nagiging malapit ang mga bagay",
+          "Hirap ipahayag ang emosyon",
+          "Lubos na pinahahalagahan ang pag-asa sa sarili",
+          "Maaaring mukhang malayo o walang pakialam"
+        ]
+      },
+      "disorganised": {
+        "name": "Disorganised",
+        "core": "Gusto ng pagiging malapit pero takot dito. Dinamikang tulak-hila",
+        "traits": [
+          "Hindi mahuhulaan sa mga relasyon",
+          "Hirap magtiwala sa iba",
+          "Maaaring magpabago-bago sa pagitan ng anxious at avoidant",
+          "Madalas na nauugnay sa maagang trauma"
+        ]
+      }
+    },
+    "howToSummary": "Ang paraan ng pakikipag-ugnayan na natutunan mo sa maagang buhay ay humuhubog sa mga pattern ng iyong relasyon ngayon. Pindutin ang bawat style para makita ang mga katangian nito.",
+    "howToSteps": [
+      "Pindutin ang bawat attachment style para basahin ang pangunahing pattern at mga katangian nito.",
+      "Pansinin kung aling style ang pinakakahawig mo. Karamihan ng tao ay halo depende sa relasyon.",
+      "Gamitin ito bilang panimula para maunawaan ang sarili, hindi bilang permanenteng label."
+    ]
+  },
+  "stressResponseExplainer": {
+    "title": "Ang Tugon sa Stress",
+    "description": "May apat na awtomatikong tugon ang iyong nervous system sa nadaramang banta. Walang \"mali\" sa mga ito. Mga estratehiya ito para mabuhay.",
+    "signsOf": "Mga senyales ng tugong {{name}}:",
+    "keyTakeawayLabel": "Mahalagang aral",
+    "keyTakeaway": "Awtomatiko ang mga tugong ito. Sinusubukan kang protektahan ng iyong katawan. Ang pagkilala kung aling tugon ang default mo ay tumutulong sa iyong pumili ng mas sinasadyang reaksyon.",
+    "tryTipp": "Subukan ang TIPP Skill para sa pag-regulate →",
+    "responses": {
+      "fight": {
+        "name": "Fight",
+        "description": "Komprontasyon, galit, agresyon, pakiramdam na kailangang kontrolin",
+        "signs": [
+          "Nakakuyom na panga o kamao",
+          "Tumataas na boses",
+          "Udyok na makipagtalo",
+          "Pakiramdam na \"nag-iinit\""
+        ]
+      },
+      "flight": {
+        "name": "Flight",
+        "description": "Pagtakas, pag-iwas, hindi mapakali, udyok na umalis",
+        "signs": [
+          "Hindi mapakaling binti",
+          "Hirap umupo nang tahimik",
+          "Udyok na tumakas",
+          "Pag-iwas sa mga sitwasyon"
+        ]
+      },
+      "freeze": {
+        "name": "Freeze",
+        "description": "Pagsasara, pamamanhid, dissociation, pakiramdam na naiipit",
+        "signs": [
+          "Pakiramdam na \"blangko\"",
+          "Hindi makagalaw o makapagsalita",
+          "Pagkatulala",
+          "Pakiramdam na hiwalay"
+        ]
+      },
+      "fawn": {
+        "name": "Fawn",
+        "description": "Pagpapalugod sa iba, labis na pag-aangkop, pagsupil sa sariling pangangailangan",
+        "signs": [
+          "Pagsang-ayon para maiwasan ang alitan",
+          "Hirap tumanggi",
+          "Pag-uuna sa damdamin ng iba",
+          "Pagkawala ng pakiramdam sa sarili"
+        ]
+      }
+    },
+    "howToSummary": "May apat na awtomatikong tugon ang iyong nervous system sa nadaramang banta. Pindutin ang bawat isa para makita ang mga senyales nito at malaman kung alin ang default mo.",
+    "howToSteps": [
+      "Pindutin ang bawat tugon para makita ang mga senyales nito.",
+      "Pansinin kung alin ang pinakapamilyar sa iyo kapag stressed.",
+      "Subukan ang iminumungkahing technique sa pag-regulate kapag napansin mong nangyayari ang tugong iyon."
+    ]
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Ang Window of Tolerance",
+    "description": "May \"window\" ang iyong nervous system kung saan kaya mong harapin ang stress. Sa labas ng window na ito, nagiging dysregulated ka.",
+    "keyTakeawayLabel": "Mahalagang aral",
+    "keyTakeaway": "Pinakikitid ng trauma, stress, at kakulangan sa tulog ang iyong window. Pinalalawak ito ng therapy, mga kasanayan sa pag-regulate, at pag-aalaga sa sarili. Ang layunin ay hindi ang hindi kailanman lumabas sa iyong window. Ito ay ang mas mabilis na pagbalik.",
+    "tryBreathing": "Subukan ang mga ehersisyo sa paghinga at grounding →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hyperarousal",
+        "position": "Sa itaas ng window",
+        "description": "Sobrang aktibo. Mode na fight/flight",
+        "signs": [
+          "Pagkabalisa, panic, matinding galit",
+          "Mabilis na pag-iisip",
+          "Labis na pagbabantay",
+          "Hirap matulog"
+        ],
+        "regulation": "Grounding, mabagal na paghinga, malamig na tubig (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Window of Tolerance",
+        "position": "Pinakamainam na zone",
+        "description": "Regulated. Kayang mag-isip, makaramdam, at gumana",
+        "signs": [
+          "Kayang iproseso ang emosyon",
+          "Malinaw na pag-iisip",
+          "Konektado sa katawan",
+          "Presente sa sandali"
+        ],
+        "regulation": "Dito mo gustong naroroon. Ang layunin ng mga kasanayan sa pag-regulate"
+      },
+      "hypoarousal": {
+        "name": "Hypoarousal",
+        "position": "Sa ibaba ng window",
+        "description": "Pagsasara. Mode na freeze/collapse",
+        "signs": [
+          "Pamamanhid, pagkablangko",
+          "Pagkahiwalay, dissociation",
+          "Pakiramdam na \"malabo ang isip\"",
+          "Kakulangan ng enerhiya o motibasyon"
+        ],
+        "regulation": "Paggalaw, pagpapasigla sa pandama, pagbabago ng temperatura"
+      }
+    },
+    "howToSummary": "May zone ang iyong nervous system kung saan mahusay mong kayang harapin ang stress. Basahin ang bawat zone para makilala kung kailan ka lumabas dito at kung ano ang tumutulong sa iyong bumalik.",
+    "howToSteps": [
+      "Basahin ang lahat ng tatlong zone para maunawaan ang buong saklaw.",
+      "Pansinin kung saang zone ka naroroon ngayon.",
+      "Subukan ang iminumungkahing technique sa pag-regulate para sa zone na iyon para tulungan kang bumalik sa iyong window."
+    ]
+  },
+  "urgeSurfingTimer": {
+    "title": "Timer ng Urge Surfing",
+    "activeTitle": "Urge Surfing",
+    "description": "Umaabot sa rurok at lumilipas ang mga udyok sa loob ng 15–20 minuto. Ginagabayan ka ng tool na ito na sakyan ang alon sa halip na sundin ito.",
+    "whatUrge": "Anong udyok ang nararanasan mo?",
+    "urgePlaceholder": "hal. Udyok na uminom, udyok na mag-scroll, udyok na mag-isa…",
+    "howIntenseNow": "Gaano ito katindi ngayon? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Halos hindi napapansin",
+    "overwhelming": "10. Napakatindi",
+    "howItWorksLabel": "Paano gumagana ang urge surfing:",
+    "howItWorksDesc": "Inoobserbahan mo ang udyok na parang alon. Nang hindi ito nilalabanan o sinusunod. Lumalabas ang mga guided na prompt tuwing 3 minuto para tulungan kang manatiling presente. Nawawala ang rurok na tindi ng karamihan ng udyok sa loob ng 15 minuto.",
+    "startSurf": "Simulan ang 15-min na urge surf",
+    "pause": "I-pause",
+    "resume": "Ituloy",
+    "endEarly": "Tapusin nang maaga",
+    "postRateTitle": "Pagkatapos ng alon. Gaano katindi ang udyok ngayon?",
+    "surfedFor": "Nag-surf ka nang {{time}}. I-rate ngayon ang tindi ng iyong udyok.",
+    "gone": "0. Wala na",
+    "moveSlider": "Igalaw ang slider para i-rate ang pakiramdam ngayon.",
+    "saveFinish": "I-save at tapusin",
+    "saving": "Sine-save…",
+    "surfedTheWave": "Nasakyan mo ang alon.",
+    "intensityDropped": "Bumaba ang tindi ng udyok nang {{points}} puntos. Iyan ang iyong nervous system na nagpapatunay na kaya nitong lampasan ito.",
+    "stayedWithDiscomfort": "Nanatili ka sa hindi komportableng pakiramdam nang hindi ito sinusunod. Iyan ang pagsasanay.",
+    "startNewSession": "Magsimula ng bagong session",
+    "toastSaved": "Na-save ang session. Magaling",
+    "toastSaveFailed": "Hindi ma-save",
+    "prompts": {
+      "p0": "Nagsimula na ang udyok. Huminga nang dahan-dahan. Hindi mo kailangang sundin ito.",
+      "p1": "Pansinin kung saan mo ito nararamdaman sa iyong katawan. Tensyon ba? Init? Hindi mapakali? Obserbahan lang.",
+      "p2": "Parang mga alon ang mga udyok. Lumalaki, umaabot sa rurok, at lumilipas. Ikaw ang dalampasigan, hindi ang alon.",
+      "p3": "Obserbahan ang udyok nang hindi ito hinuhusgahan. Impormasyon ito, hindi utos.",
+      "p4": "Lampas ka na sa kalahati. Maraming udyok ang umaabot sa rurok sa pagitan ng 5–10 minuto. Pansinin kung nagbabago ito.",
+      "p5": "Hindi ikaw ang iyong udyok. May espasyo sa pagitan ng damdamin at ng aksyon. Nasa espasyong iyon ka."
+    },
+    "howToSteps": [
+      "Pansinin ang udyok nang hindi ito sinusunod.",
+      "Panoorin itong tumaas, umabot sa rurok, at lumipas na parang alon.",
+      "Manatiling presente. Nawawala ang rurok na tindi ng karamihan ng udyok sa loob ng mga 15 minuto."
+    ]
+  },
+  "relapsePreventionPlan": {
+    "title": "Plano sa Pag-iwas sa Relapse",
+    "description": "Tukuyin ang iyong mga panganib at bumuo ng plano para manatili sa tamang landas. Regular itong balikan kasama ng iyong therapist.",
+    "commitmentsLabel": "Ang aking mga pangako",
+    "commitmentsSubtitle": "Ano ang ipinapangako mo? Isulat ito sa sarili mong salita.",
+    "commitmentsPlaceholder": "hal., Nangangako akong humingi ng tulong bago lumala ang mga bagay...",
+    "saveButton": "I-save ang plano sa pag-iwas",
+    "toastSavedTitle": "Na-save ang plano",
+    "toastSavedDesc": "Na-update ang iyong plano sa pag-iwas sa relapse.",
+    "sections": {
+      "triggers": {
+        "title": "Ang aking mga trigger",
+        "subtitle": "Mga sitwasyon, tao, o damdaming maaaring humantong sa pagbabalik sa dating kalagayan",
+        "placeholder": "hal., Stress sa trabaho, pag-iisa tuwing weekend..."
+      },
+      "earlyWarningSignals": {
+        "title": "Mga maagang babalang senyales",
+        "subtitle": "Paano mo malalaman na nagsisimula kang madulas?",
+        "placeholder": "hal., Paglaktaw ng pagkain, paglayo sa mga kaibigan..."
+      },
+      "copingStrategies": {
+        "title": "Ang aking mga estratehiya sa pagharap",
+        "subtitle": "Ano ang nakatulong sa iyo dati? Ano ang gagawin mo sa halip?",
+        "placeholder": "hal., Tawagan ang isang kaibigan, maglakad, gumamit ng mga ehersisyo sa paghinga..."
+      },
+      "supportContacts": {
+        "title": "Ang aking support network",
+        "subtitle": "Mga taong makatutulong kapag nagiging mahirap ang mga bagay",
+        "placeholder": "hal., Ang therapist ko, ang matalik kong kaibigang si Sarah..."
+      }
+    },
+    "howToSummary": "Tukuyin ang iyong mga panganib bago pa sila maging kabiguan, at magkaroon ng planong handa para sa sandaling kailangan mo ito.",
+    "howToSteps": [
+      "Ilista nang tapat ang iyong mga trigger at maagang babalang senyales, kahit ang maliliit.",
+      "Isulat ang mga estratehiya sa pagharap na talagang magagamit mo sa mismong sandali, hindi lang sa teorya.",
+      "Magdagdag ng mga taong maaabot mo, at mangakong gawin ito bago lumala ang mga bagay.",
+      "Regular na balikan ang planong ito kasama ng iyong therapist at i-update ito habang mas nakikilala mo ang iyong sarili."
+    ]
+  },
+  "needFinder": {
+    "showMe": "Ipakita sa akin",
+    "basedOnWhatYouWrote": "Batay sa isinulat mo. Mananatili ang mga ito rito habang ginagawa mo ang mga ito.",
+    "openAgain": "Nabuksan, magsimulang muli",
+    "open": "Buksan"
+  },
+  "sit": {
+    "meta": {
+      "title": "Samahan ito · Theralink",
+      "description": "Isang espasyong kumakalinga sa mga sandaling wala pang salita."
+    },
+    "back": "Bumalik",
+    "mainLine1": "Hindi mo kailangang gumawa ng kahit ano.",
+    "mainLine2": "Narito lang ako.",
+    "subtitle": "Manatili hangga't kailangan mo. Walang timer.",
+    "returnToDashboard": "Kapag handa ka na, bumalik sa dashboard."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7-Araw na Stability Sprint",
+      "description": "Buuin ang pundasyon ng iyong mental health sa loob ng 7 araw"
+    },
+    "dashboard": "Dashboard",
+    "back": "Bumalik",
+    "complete": {
+      "title": "Tapos na ang Sprint!",
+      "body": "Natapos mo ang iyong 7-Araw na Stability Sprint. Bahagi na ng iyong toolkit ang mga kasanayang ito.",
+      "viewGrowth": "Tingnan ang Iyong Paglago"
+    },
+    "intro": {
+      "title": "7-Araw na Stability Sprint",
+      "body": "Buuin ang pundasyon ng iyong mental health sa loob ng 7 araw. 3–5 minuto lang bawat araw.",
+      "begin": "Simulan ang Araw 1"
+    },
+    "dayOf": "Araw {{day}} sa {{total}}",
+    "cooldown": {
+      "dayComplete": "Tapos na ang Araw {{day}} ✓",
+      "comeBackTomorrow": "Bumalik bukas para sa Araw {{day}}. Nagbubukas ang bawat araw 24 na oras pagkatapos makumpleto ang nauna.",
+      "backToDashboard": "Bumalik sa Dashboard"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Tapos na ang Sprint!",
+      "sprintCompleteDesc": "Nagawa mo! Tingnan ang iyong pahina ng Paglago para makita ang iyong progreso.",
+      "dayCompleteTitle": "Tapos na ang Araw {{day}}!",
+      "dayCompleteDesc": "Bumalik bukas para sa Araw {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Ano talaga ang nagpapa-stress sa iyo?",
+        "subtitle": "Ilista ang iyong nangungunang 3 sanhi ng stress at markahan ang tindi ng mga ito"
+      },
+      "2": {
+        "title": "Kontrol sa paghinga kapag may pressure",
+        "subtitle": "Guided na 4-7-8 na paghinga na may timer"
+      },
+      "3": {
+        "title": "Hulihin ang iniisip",
+        "subtitle": "Tukuyin ang mga awtomatikong negatibong pag-iisip"
+      },
+      "4": {
+        "title": "Baguhin ang pananaw dito",
+        "subtitle": "Bumuo ng balanseng alternatibong iniisip"
+      },
+      "5": {
+        "title": "Kamalayan sa trigger",
+        "subtitle": "Imapa ang mga trigger sa mga pakiramdam ng katawan"
+      },
+      "6": {
+        "title": "Muling pagsulat ng pakikipag-usap sa sarili",
+        "subtitle": "Palitan ng malasakit ang inner critic"
+      },
+      "7": {
+        "title": "Pagninilay sa progreso",
+        "subtitle": "Balikan ang iyong linggo at magdiwang"
+      }
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Ang iyong toolkit | Theralink",
+      "description": "Mga ehersisyong batay sa ebidensya para sa mahihirap na sandali at mga kasanayang maaari mong sanayin muli."
+    },
+    "backAriaLabel": "Bumalik",
+    "heading": "Toolkit",
+    "intro": "Lahat ng praktikal sa iisang lugar. Ilarawan ang pinagdaraanan mo at bubuksan namin ang tamang tool.",
+    "finder": {
+      "heading": "Sabihin sa amin nang maikli ang pinagdaraanan mo",
+      "placeholder": "Sapat na ang isa o dalawang pangungusap, hal. mabilis na pag-iisip bago matulog, o kinakabahan sa trabaho bukas",
+      "emptyText": "Wala pang tumugma sa mga salitang iyon. Subukang ilarawan ang damdamin mismo, gaya ng nalulula, galit o hindi makatulog.",
+      "openLabel": "Simulan"
+    },
+    "sectionsAriaLabel": "Mga seksyon ng toolkit",
+    "tabs": {
+      "exercises": "Mga Ehersisyo",
+      "skills": "Mga Kasanayan"
+    },
+    "exercisesHeading": "Mga Ehersisyo",
+    "exercisesIntro": "Mga isahang ehersisyo para sa isang sandaling mahirap ngayon. Bubuksan mo ang isa, gagawin ito, at mararamdaman ang pagkakaiba sa loob ng ilang minuto.",
+    "skillsHeading": "Mga Kasanayan",
+    "skillsIntro": "Mga bagay na sinasanay mo nang higit sa isang beses. Nangangailangan ang mga ito ng pag-uulit sa halip na iisang subok, at nagiging mas madali sa bawat pagbalik mo.",
+    "mainAriaLabel": "Toolkit",
+    "skillMeta": "{{duration}} min · sanayin muli"
+  },
+  "saveAsMoment": {
+    "button": "Gawing pagninilay sa Moment",
+    "saved": "Na-save bilang Moment"
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Isang maikling sunod-sunod na gawaing nakabatay sa katawan na nagpapahiwatig ng kaligtasan sa iyong nervous system: mabagal na pagbuga, paghuni, pagtingin sa paligid ng silid at banayad na pag-stretch ng leeg.",
+      "howTo": [
+        "Lumanghap sa iyong ilong, pagkatapos ay humigop ng kaunti pang hangin, pagkatapos ay bumuga nang dahan-dahan sa iyong bibig. Ulitin nang tatlong beses.",
+        "Humuni ng mababa at matatag na nota sa isang mahabang pagbuga. Damhin ang ugong sa iyong dibdib at lalamunan.",
+        "Dahan-dahang iikot ang iyong ulo at hayaang dumapo ang iyong mga mata sa limang bagay sa paligid mo. Pansinin na narito ka, ngayon.",
+        "Pagsalikupin ang iyong mga daliri sa likod ng iyong ulo at tumingin sa isang gilid gamit ang iyong mga mata lamang nang 30 segundo, pagkatapos sa kabilang gilid."
+      ],
+      "fields": {
+        "before": {
+          "label": "Gaano katensiyonado ang iyong katawan bago?",
+          "options": [
+            "Napakatensiyonado",
+            "Medyo tensiyonado",
+            "Kaunting tensiyonado"
+          ]
+        },
+        "helped": {
+          "label": "Aling bahagi ang pinakanakatulong?",
+          "options": [
+            "Mabagal na pagbuga",
+            "Paghuni",
+            "Pagtingin sa paligid",
+            "Pag-stretch ng leeg",
+            "Hindi pa sigurado"
+          ]
+        },
+        "after": {
+          "label": "Ano ang pakiramdam ng iyong katawan ngayon?",
+          "options": [
+            "Mas kalmado",
+            "Halos pareho",
+            "Mas tensiyonado"
+          ]
+        },
+        "note": {
+          "label": "May napansin ka ba?",
+          "hint": "Halimbawa: bumaba ang mga balikat ko, lumuwag ang panga ko."
+        }
+      }
+    },
+    "taskDeescalator": {
+      "summary": "Kapag parang masyadong malaki ang isang gawain para simulan, paliitin ito hanggang ang unang hakbang ay tumagal nang dalawang minuto o mas maikli. Nakatutulong para sa ADHD, malungkot na mood at pagkalula.",
+      "howTo": [
+        "Pangalanan ang gawaing paulit-ulit mong iniiwasan.",
+        "Pansinin kung ano ang nagpapahirap na simulan ito.",
+        "Paliitin ito sa unang hakbang na tumatagal nang dalawang minuto o mas maikli.",
+        "Gawin lang ang hakbang na iyon. Mahalaga pa rin kahit huminto ka pagkatapos."
+      ],
+      "fields": {
+        "task": {
+          "label": "Anong gawain ang kinaiipitan mo?"
+        },
+        "blocker": {
+          "label": "Ano ang nagpapahirap na simulan ito?",
+          "options": [
+            "Masyadong malaki",
+            "Nakababagot",
+            "Hindi sigurado kung saan magsisimula",
+            "Nag-aalala na baka hindi maging maayos",
+            "Mababang enerhiya"
+          ]
+        },
+        "step": {
+          "label": "Ano ang unang hakbang na tumatagal nang dalawang minuto o mas maikli?",
+          "hint": "Halimbawa: buksan ang dokumento, ilagay ang unang pinggan sa lababo, sumulat ng isang pangungusap."
+        },
+        "support": {
+          "label": "Ano ang magpapadali sa pagsisimula?",
+          "options": [
+            "Isang timer",
+            "Musika",
+            "May taong malapit",
+            "Isang gantimpala pagkatapos",
+            "Wala nang iba"
+          ]
+        }
+      }
+    }
+  },
+  "toolkitTopics": {
+    "heading": "Mag-browse ayon sa pinagdaraanan mo",
+    "intro": "Pumili ng paksa para makita kung saan magsisimula at kung aling mga ehersisyo ang angkop dito.",
+    "startNow": "Magsimula sa guided na moment",
+    "alsoHelps": "Mga angkop na ehersisyo",
+    "topics": {
+      "anxiety": "Pagkabalisa at stress",
+      "low": "Malungkot na mood",
+      "overthinking": "Labis na pag-iisip",
+      "grounding": "Grounding pagkatapos ng trauma",
+      "grief": "Pagdadalamhati at pagkawala",
+      "sleep": "Tulog",
+      "burnout": "Burnout sa trabaho"
+    }
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Mga Guided Track",
+    "backToDashboard": "Dashboard"
+  },
+  "libraryPage": {
+    "pageTitle": "Library · Theralink",
+    "pageDescription": "Mga babasahin at mas mahahabang programa kahit kailan mo gusto. Walang pressure ng kurso. Pindutin ang nakatutulong ngayon.",
+    "heading": "Library",
+    "backAriaLabel": "Bumalik",
+    "description": "Isang lugar na mababalikan, hindi isang syllabus. Walang kailangang tapusin dito. Pindutin ang nakatutulong ngayon.",
+    "programsTitle": "Mga Programa",
+    "programsDescription": "Mas mahahabang paglalakbay sa pagkabalisa, malungkot na mood, pag-regulate ng emosyon, at iba pa. Basahin sa anumang pagkakasunod-sunod. Walang streak na mawawala.",
+    "footer": "Puwede kang lumaktaw ngayong araw.",
+    "recentlyViewed": "Kamakailang tiningnan",
+    "allCategories": "Lahat",
+    "bookmarkAdd": "I-save",
+    "bookmarkRemove": "Naka-save",
+    "categories": {
+      "anxiety": "Pagkabalisa",
+      "thinking": "Pag-iisip",
+      "acceptance": "Pagtanggap",
+      "emotions": "Emosyon",
+      "mood": "Mood",
+      "burnout": "Burnout",
+      "sleep": "Tulog",
+      "self-compassion": "Habag sa sarili",
+      "relationships": "Mga relasyon",
+      "self-esteem": "Pagpapahalaga sa sarili",
+      "boundaries": "Mga hangganan",
+      "grief": "Pagdadalamhati",
+      "healthy-habits": "Malulusog na gawi",
+      "trauma-informed": "Suportang may kamalayan sa trauma",
+      "loneliness": "Pag-iisa",
+      "life-transitions": "Mga pagbabago sa buhay",
+      "work-and-money": "Trabaho at pera",
+      "identity-and-meaning": "Pagkakakilanlan at kahulugan",
+      "parenting": "Pagiging magulang"
+    }
+  },
+  "list": {
+    "recommended": "Inirerekomenda para sa iyo",
+    "allTracks": "Lahat ng Track",
+    "progress": "{{percent}}% tapos na",
+    "modules": "{{count}} module",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Kumpletuhin ang Module",
+    "markComplete": "Markahang Tapos",
+    "next": "Susunod na Module",
+    "previous": "Nakaraan",
+    "practice": "Magsanay Ngayon",
+    "exercise": "Ehersisyo",
+    "content": "Nilalaman",
+    "bookmark": "I-bookmark",
+    "bookmarked": "Naka-bookmark",
+    "silentMode": "Silent Mode",
+    "lowEnergy": "Opsyon para sa Mababang Enerhiya",
+    "minimumAction": "Pinakamaliit na Hakbang"
+  },
+  "premium": {
+    "locked": "Premium na Nilalaman",
+    "upgrade": "Mag-upgrade para Ma-access",
+    "unlockAll": "I-unlock ang Lahat ng Track"
+  },
+  "completion": {
+    "congratulations": "Binabati kita!",
+    "trackComplete": "Natapos mo na ang track na ito",
+    "nextSteps": "Ano ang Susunod?",
+    "exploreMore": "Tumuklas ng Iba Pang Track",
+    "returnToDashboard": "Bumalik sa Dashboard"
+  },
+  "intro": {
+    "startTrack": "Simulan ang Track",
+    "continueTrack": "Ituloy ang Track",
+    "about": "Tungkol sa Track na Ito",
+    "whatYouWillLearn": "Ang Matututunan Mo",
+    "duration": "Tagal",
+    "difficulty": "Hirap"
+  },
+  "feedback": {
+    "howWasIt": "Kumusta ang module na ito?",
+    "helpful": "Nakatulong",
+    "notHelpful": "Hindi Nakatulong",
+    "neutral": "Neutral",
+    "thankYou": "Salamat sa iyong feedback!"
+  },
+  "pacing": {
+    "adaptive": "Adaptive na Bilis",
+    "adjustedForYou": "Inayos batay sa antas ng iyong enerhiya",
+    "capacity": "Kasalukuyang Kapasidad"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Magpakatatag muna tayo bago magpatuloy.",
+    "slowMessage": "Dahan-dahan muna tayo. Okay lang iyon.",
+    "lowDaysCount": "Mahalaga rin ang mabibigat na araw. Sapat na ito para ngayong araw."
+  },
+  "trackDetailView": {
+    "backToTracks": "Bumalik sa mga Track",
+    "importantSafetyNoteTitle": "Mahalagang Paalala sa Kaligtasan",
+    "crisisNoteBody": "Kung ikaw ay nasa krisis o nag-iisip na saktan ang iyong sarili, pakigamit ang pahinang <1>Humingi ng Tulong Ngayon</1> para sa agarang suporta.",
+    "importantNoteTitle": "Mahalagang Paalala",
+    "addictionNoteBody": "Sinusuportahan ng track na ito ang pagtulong sa sarili kasabay ng paggaling, hindi bilang kapalit ng propesyonal na paggamot. May mga adiksyong nangangailangan ng medikal na pangangasiwa para sa ligtas na withdrawal. Kung kailangan mo ng espesyalisadong suporta, pakihingi ng tulong mula sa isang kwalipikadong provider o bisitahin ang pahinang <1>Humingi ng Tulong</1>.",
+    "timeAnchorSuffix": "Angkla sa {{anchor}}"
+  },
+  "names": {
+    "managing-anxiety": "Pagharap sa Pagkabalisa",
+    "overcoming-depression": "Pagdaig sa Depresyon",
+    "building-self-worth": "Pagbuo ng Pagpapahalaga sa Sarili",
+    "healing-relationships": "Paghilom ng mga Relasyon",
+    "beating-burnout": "Pagdaig sa Burnout",
+    "stopping-overthinking": "Pagtigil sa Labis na Pag-iisip"
+  },
+  "bookmarkButton": {
+    "removedToast": "Inalis sa mga paborito",
+    "addedToast": "Idinagdag sa mga paborito",
+    "errorTitle": "Error",
+    "errorDescription": "May nangyaring mali. Pakisubukang muli.",
+    "saved": "Naka-save",
+    "ariaRemove": "Alisin sa mga paborito",
+    "ariaAdd": "Idagdag sa mga paborito"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Humanap ng komportableng posisyon. Hayaang bumaba ang iyong mga balikat.",
+      "t15": "Simulang pansinin ang iyong paghinga. Hindi kailangang baguhin ito.",
+      "t30": "Sa bawat pagbuga, bumitaw nang kaunti pa.",
+      "t45": "Ang galing mo. Narito ka lang.",
+      "t60": "Nasa kalahati ka na. Pansinin ang nararamdaman ng iyong katawan ngayon.",
+      "t75": "Hayaang dumaan ang anumang iniisip na parang mga ulap.",
+      "t90": "Ibinabalik ang iyong atensyon sa sandaling ito.",
+      "t105": "Malapit na. Nanatili ka rito."
+    },
+    "practiceComplete": "Tapos na ang Pagsasanay",
+    "stayedPresent": "Nanatili kang presente nang {{minutes}} minuto. Nangangailangan iyon ng lakas.",
+    "breatheIn": "Lumanghap...",
+    "hold": "Pigilan...",
+    "breatheOut": "Bumuga...",
+    "noPressure": "Walang pressure. Isara anumang oras."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Problema sa pag-play ng audio",
+    "srLessonNumber": "Aralin {{number}}:",
+    "ttsLessonIntro": "Aralin {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Ehersisyo: {{name}}.",
+    "ttsPurposePrefix": "Layunin: {{purpose}}.",
+    "ariaLoadingAudio": "Nilo-load ang audio",
+    "ariaPauseAudio": "I-pause ang audio",
+    "ariaPlayAudio": "I-play ang audio para sa araling ito",
+    "exerciseLabel": "Ehersisyo",
+    "purposeLabel": "Layunin: {{purpose}}",
+    "instructionsLabel": "Mga Tagubilin"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Umaga",
+      "midday": "Tanghali",
+      "evening": "Gabi",
+      "anytime": "Anumang oras"
+    },
+    "audioIssueTitle": "Problema sa pag-play ng audio",
+    "lessonFallbackTitle": "Aralin {{number}}",
+    "lessonProgress": "Aralin {{current}} sa {{total}}",
+    "goToLesson": "Pumunta sa aralin {{number}}",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "takeYourTime": "Huwag magmadali sa bawat aralin.",
+    "whyThisHappens": "Bakit ito nangyayari",
+    "whatToDo": "Ano ang gagawin",
+    "suggestedTime": "Iminumungkahing oras: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "Ang aksyon ngayong araw",
+    "lowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito:",
+    "buildingPattern": "Sa bawat pagsasanay mo nito, bumubuo ka ng pattern na maaasahan ng iyong isip.",
+    "enoughForNow": "Sapat na ito sa ngayon.",
+    "pause": "I-pause",
+    "listen": "Makinig",
+    "ttsWhyThisHappens": "Bakit ito nangyayari.",
+    "ttsWhatToDo": "Ano ang gagawin.",
+    "ttsLowEnergyPrefix": "Kung mabigat ang pakiramdam ngayong araw, mahalaga pa rin ito: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Nakatulong ba ito ngayong araw?",
+    "subtitle": "Nakatutulong ang tapat mong sagot para mas masuportahan ka namin.",
+    "yes": "Oo",
+    "somewhat": "Medyo",
+    "no": "Hindi",
+    "skip": "Laktawan muna"
+  },
+  "moduleView": {
+    "backToTrack": "Bumalik sa {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Aralin {{current}} sa {{total}}",
+    "practiceWithGuidance": "Magsanay nang may Gabay (2 min)",
+    "completed": "Tapos na",
+    "markAsComplete": "Markahang Tapos"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Ang naitutulong ng track na ito",
+      "midpoint": "Nasa kalahati ka na. Alalahanin kung bakit ka nagsimula",
+      "completion": "Nagawa mo. Narito ang pinaghirapan mo"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Noong naging mahirap ito dati, ito ang nakatulong"
+  },
+  "timeAnchorBadge": {
+    "morning": "Angkla sa umaga",
+    "midday": "Reset sa tanghali",
+    "evening": "Pagpapahinga sa gabi",
+    "anytime": "Anumang oras"
+  },
+  "trackCompletionScreen": {
+    "title": "Natapos mo ang track na ito",
+    "showingUpCounts": "Mahalaga ang pagdalo. Ginawa mo ang trabaho.",
+    "whatNext": "Ano ang susunod?",
+    "repeatLater": "Ulitin ang track na ito mamaya",
+    "repeatLaterDesc": "Bumalik kapag kailangan mo",
+    "startNext": "Simulan: {{trackName}}",
+    "recommendedNextStep": "Inirerekomendang susunod na hakbang",
+    "joinCircle": "Sumali sa {{circleName}}",
+    "circleLabel": "Circle {{label}}",
+    "circleTime": "Tuwing {{day}} nang {{time}}",
+    "spotsAvailable_one": "{{count}} puwesto ang available",
+    "spotsAvailable_other": "{{count}} puwesto ang available",
+    "joinWaitlist": "Sumali sa waitlist",
+    "joinRelatedCircle": "Sumali sa kaugnay na peer circle",
+    "connectWithOthers": "Makipag-ugnayan sa iba (opsyonal)",
+    "returnToDashboard": "Bumalik sa dashboard",
+    "days": {
+      "sunday": "Linggo",
+      "monday": "Lunes",
+      "tuesday": "Martes",
+      "wednesday": "Miyerkoles",
+      "thursday": "Huwebes",
+      "friday": "Biyernes",
+      "saturday": "Sabado"
+    }
+  },
+  "trackFinder": {
+    "heading": "Sabihin sa amin ang pinagdaraanan mo ngayon",
+    "placeholder": "Halimbawa: Palagi akong nagigising na kinakabahan sa trabaho",
+    "emptyText": "Wala pang tumugma sa mga salitang iyon. Subukang pangalanan ang damdamin, gaya ng balisa, nagdadalamhati o burnout.",
+    "openLabel": "Buksan ang track na ito"
+  },
+  "trackIntro": {
+    "helpsWith": "Ang naitutulong ng track na ito",
+    "forLabel": "Para sa:",
+    "disclaimer": "Ito ay nilalaman para sa pagtulong sa sarili, hindi therapy o medikal na pangangalaga. Hindi ito nagdi-diagnose o gumagamot ng mga kondisyon. Kung kailangan mo ng propesyonal na suporta, pakihingi ng tulong mula sa isang kwalipikadong provider.",
+    "defaultOutcome": "Tinutulungan ka ng track na ito na maunawaan ang nangyayari at gumawa ng maliliit na hakbang para mas makayanan ang pang-araw-araw na buhay.",
+    "whoItsFor": {
+      "anxiety": "Sinumang madalas mag-alala o may mga balisang pag-iisip",
+      "depression": "Sinumang dumaranas ng malungkot na mood o pakiramdam na hiwalay",
+      "stress": "Sinumang nalulula o napapagod nang husto",
+      "transition": "Sinumang humaharap sa malalaking pagbabago sa buhay o kawalang-katiyakan",
+      "relationships": "Sinumang nagsisikap bumuo ng mas malusog na ugnayan sa iba",
+      "grief": "Sinumang humaharap sa pagkawala o mahahalagang pagtatapos",
+      "selfWorth": "Sinumang nagsisikap ayusin ang relasyon sa sarili",
+      "sleep": "Sinumang nahihirapan sa pahinga o pattern ng pagtulog",
+      "addiction": "Sinumang nagsisikap mabawi ang kontrol sa mga nakaaadik o mapilit na pattern",
+      "default": "Sinumang naghahanap ng banayad at praktikal na suporta"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} sa {{total}} module"
+  },
+  "trackToolsSection": {
+    "title": "Mga Tool ng Track",
+    "availableCount": "({{count}} ang available)",
+    "backToTools": "← Bumalik sa mga tool",
+    "intro": "Mga espesyal na tool para suportahan ang iyong paglalakbay sa track na ito.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Hagdan ng Exposure",
+          "description": "Unti-unting harapin ang mga takot nang hakbang-hakbang habang sinusubaybayan ang pag-unlad"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Suriin at baguhin ang pananaw sa mga balisang pag-iisip gamit ang CBT"
+        },
+        "worryTime": {
+          "name": "Scheduler ng Oras ng Pag-aalala",
+          "description": "Ilagay ang pag-aalala sa isang takdang oras para hindi nito sakupin ang iyong araw"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Diagnostic ng Burnout",
+          "description": "Sukatin ang iyong burnout sa 3 klinikal na dimensyon"
+        },
+        "energyAudit": {
+          "name": "Audit ng Enerhiya",
+          "description": "Imapa kung ano ang umuubos at nagpapanumbalik ng iyong enerhiya araw-araw"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Log ng Behavioral Activation",
+          "description": "Mag-iskedyul ng mga gawaing nagdudulot ng kasiyahan at kahusayan"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Hamunin ang mga negatibong awtomatikong pag-iisip gamit ang ebidensya"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Puno ng Pag-aalala",
+          "description": "Pagpasyahan kung ang isang pag-aalala ay may magagawa o kailangang bitawan"
+        },
+        "ruminationTimer": {
+          "name": "Timer ng Rumination",
+          "description": "Ilagay ang rumination sa 10-minutong window, saka ibaling ang atensyon"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Putulin ang paikot-ikot sa pamamagitan ng pagsusuri sa ebidensya ng iyong mga iniisip"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Baguhin ang pananaw sa mga sakuna o hindi nakatutulong na pag-iisip na dulot ng stress"
+        },
+        "worryTime": {
+          "name": "Scheduler ng Oras ng Pag-aalala",
+          "description": "Ilagay ang pag-iisip na dulot ng stress sa isang takdang window"
+        },
+        "energyAudit": {
+          "name": "Audit ng Enerhiya",
+          "description": "Tukuyin kung ano ang umuubos ng iyong enerhiya at ibalik ang balanse"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Mga Template sa Komunikasyon",
+          "description": "Mga handang script para sa mahihirap na usapan"
+        },
+        "boundaryBuilder": {
+          "name": "Tagabuo ng Hangganan",
+          "description": "Tukuyin, sanayin, at subaybayan ang iyong mga personal na hangganan"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Tagasalin ng Inner Critic",
+          "description": "Isalin ang malupit na pagpuna sa sarili sa wikang may habag sa sarili"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Hamunin ang mga paniniwalang ginagamit ng iyong inner critic laban sa iyo"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP Skill",
+          "description": "Pisyolohikal na technique ng DBT. Mabilis na bawasan ang napakatinding emosyon"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Suriin ang mga pag-iisip na nagtutulak ng emosyonal na dysregulation"
+        },
+        "ruminationTimer": {
+          "name": "Timer ng Rumination",
+          "description": "Ilagay ang paikot-ikot na emosyonal na pag-iisip sa isang may-takdang window"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Tracker ng Kumpiyansa sa Pakikisalamuha",
+          "description": "Magtakda at subaybayan ang maliliit na hamon sa pakikisalamuha para bumuo ng kumpiyansa"
+        },
+        "innerCriticTranslator": {
+          "name": "Tagasalin ng Inner Critic",
+          "description": "Harapin ang mapamunang boses sa sarili na nagpapahirap sa mga sitwasyong panlipunan"
+        },
+        "communicationTemplates": {
+          "name": "Mga Template sa Komunikasyon",
+          "description": "Mga script para magsimula at magpanatili ng usapan"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Scheduler ng Focus Block",
+          "description": "Mga block na istilong Pomodoro na may log ng distraksyon para protektahan ang malalim na trabaho"
+        },
+        "ruminationTimer": {
+          "name": "Timer ng Rumination",
+          "description": "Pigilan ang paikot-ikot na isip na sirain ang iyong konsentrasyon"
+        },
+        "worryTime": {
+          "name": "Scheduler ng Oras ng Pag-aalala",
+          "description": "Itabi muna ang mga sumisingit na pag-aalala para hindi nila maabala ang iyong focus"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Worksheet ng Kahandaan sa Pagbabago",
+          "description": "Tukuyin ang iyong yugto ng pagbabago at kung ano ang kailangan mo para umusad"
+        },
+        "worryTree": {
+          "name": "Puno ng Pag-aalala",
+          "description": "Ihiwalay ang kawalang-katiyakang may magagawa ka mula sa mga bagay na wala sa iyong kontrol"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Hamunin ang sakunang pag-iisip tungkol sa kahulugan ng pagbabago"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Timer ng Urge Surfing",
+          "description": "15-minutong guided na technique para malampasan ang matinding pagnanasa nang hindi ito sinusunod"
+        },
+        "behavioralActivation": {
+          "name": "Log ng Behavioral Activation",
+          "description": "Palitan ang pag-uugaling dulot ng pagnanasa ng mga positibong gawain"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Hamunin ang mga nagbibigay-katwirang pag-iisip na nauuna sa isang pagbalik sa dating gawi"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Mga organisadong programa para sa pagtulong sa sarili na may mga module na dinisenyo ng eksperto.",
+    "riskFlagNotice": "Pansamantalang limitado ang access sa mga track. Pakibisita ang pahina ng Humingi ng Tulong.",
+    "saveProgressError": "Hindi ma-save ang iyong progreso. Pakisubukang muli.",
+    "saveFeedbackError": "Hindi ma-save ang iyong feedback, pero nakatala pa rin ang iyong progreso.",
+    "premiumGate": {
+      "title": "Premium na Feature ang mga Guided Track",
+      "description": "I-unlock ang lahat ng guided na track para sa pagtulong sa sarili na may mga organisadong module para makabuo ng pangmatagalang kasanayan.",
+      "features": [
+        "6+ na organisadong learning track",
+        "Mga module na dinisenyo ng eksperto",
+        "Pagsubaybay sa progreso at mga milestone",
+        "Personalized na bilis"
+      ]
+    }
+  }
+}

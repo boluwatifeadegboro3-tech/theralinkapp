@@ -6,6 +6,8 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { AREA_OUTCOMES } from '@/lib/focusGoalPlan';
 import { useWellbeingAreas, areaMeta, type AreaKey } from '@/hooks/useWellbeingAreas';
 import {
@@ -45,6 +47,7 @@ export default function WellbeingGoalNew() {
   const [timeframe, setTimeframe] = useState(30);
   const [isCustomTimeframe, setIsCustomTimeframe] = useState(false);
   const [isCustomOutcome, setIsCustomOutcome] = useState(false);
+  const guard = useUnsavedChangesGuard(!create.isPending && (areaKey !== null || statement.trim().length > 0 || context.trim().length > 0));
 
   // Recommended areas come from the last 30 days of check-ins, not a guess.
   const recommended = useMemo(() => {
@@ -73,6 +76,7 @@ export default function WellbeingGoalNew() {
         baseline,
       });
       toast({ title: t('focusGoal.new.saved') });
+      guard.allowNavigation();
       navigate('/focus/goal', { replace: true });
     } catch {
       toast({ title: t('focusGoal.new.saveFailed'), variant: 'destructive' });
@@ -85,6 +89,7 @@ export default function WellbeingGoalNew() {
       style={{ background: BG, color: INK, fontFamily: "var(--font-sans)" }}
     >
       <PageHeader title={t('focusGoal.new.title')} />
+      <UnsavedChangesDialog guard={guard} whatIsLost={t('focusGoal.new.unsavedWhat', 'the goal you started')} />
 
       <DesktopShell><main className="w-full px-4 py-6">
         <div className="w-full max-w-2xl mx-auto lg:mx-0 space-y-5">

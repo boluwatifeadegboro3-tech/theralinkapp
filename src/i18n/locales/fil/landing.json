@@ -1,0 +1,585 @@
+{
+  "editorialHero": {
+    "sectionHeading": "Ang operating system para sa makabagong pangangalaga sa mental health",
+    "audienceAriaLabel": "Piliin ang audience. Pindutin ang isang tab para lumipat",
+    "audienceTherapist": "Isa akong therapist",
+    "audienceClient": "Gusto kong mapabuti ang aking kagalingan",
+    "headlineClient": "Suporta sa mental na kagalingan, <1>laging abot-kamay</1>.",
+    "headlineTherapist": "<1>Suportahan</1> ang iyong mga client. <2>Pasimplehin</2> ang iyong practice. <3>Palawakin</3> ang iyong naaabot.",
+    "sublineClient": "Mga praktikal na therapeutic na tool, guided na programa, resource para sa pagtulong sa sarili at access sa propesyonal na suporta, magkakaugnay sa iisang pribadong lugar.",
+    "sublineTherapist": "Manatiling konektado sa iyong mga client sa pagitan ng mga session, bawasan ang admin, at gawing mas madali para sa mga bagong client na mahanap ka.",
+    "ctaTherapist": "Gumawa ng iyong therapist account →",
+    "ctaClient": "Simulan ang aking paglalakbay sa kagalingan →",
+    "findProfessionalSupport": "Maghanap ng propesyonal na suporta",
+    "signInToAccount": "Mag-sign in sa iyong account",
+    "trustPrivate": "Pribado at ligtas",
+    "trustFree": "Libre, walang credit card",
+    "trustAvailable": "Available sa buong mundo"
+  },
+  "nav": {
+    "howItWorks": "Paano ito gumagana",
+    "features": "Mga Feature",
+    "faq": "FAQ",
+    "signIn": "Mag-sign in",
+    "signUp": "Mag-sign up"
+  },
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "Ang OS para sa makabagong pangangalaga sa mental health",
+    "toggleTherapist": "Isa akong therapist",
+    "toggleClient": "Isa akong client",
+    "headline": "Ang operating system para sa makabagong pangangalaga sa mental health",
+    "subheadline": "Bawasan ang admin, pamahalaan ang iyong caseload, suportahan ang mga client sa pagitan ng mga session, at palaguin ang iyong practice. Lahat sa iisang platform.",
+    "cta": "Simulang gamitin ang Theralink",
+    "loginCta": "Mag-sign in",
+    "trustLine": "Binuo gamit ang feedback ng mga therapist."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Ngayong araw · 4 na session",
+      "row1Name": "Amara O.",
+      "row1Time": "2:00pm",
+      "row2Name": "James K.",
+      "row2Time": "3:30pm",
+      "row3Name": "Priya S.",
+      "row3Time": "5:00pm",
+      "prepEyebrow": "Paghahanda sa session · Amara O.",
+      "checkinsLabel": "check-in mula noong huling session",
+      "reflectionsLine": "Mga naitalang pagninilay · 3 mood entry",
+      "flag": "Na-flag ang mataas na stress noong Martes"
+    },
+    "client": {
+      "heading": "Kumusta ang pakiramdam mo ngayon?",
+      "tag1": "balisa",
+      "tag2": "pagod",
+      "tag3": "may pag-asa",
+      "note": "Naka-save nang pribado. Makikita ito ng iyong therapist bago ang susunod mong session."
+    }
+  },
+  "problem": {
+    "title": "Hindi humihinto ang therapy kapag natapos ang session.",
+    "subtitle": "Karamihan sa mga hamon sa therapy ay nangyayari sa pagitan ng mga session:",
+    "painPoints": {
+      "regulation": "Nahihirapan ang mga client sa pag-regulate ng emosyon",
+      "insights": "Nakakalimutan ang mahahalagang insight sa pagitan ng mga session",
+      "homework": "Hindi laging nasusunod ang homework",
+      "context": "Nagsisimula ang mga session nang walang konteksto",
+      "visibility": "Kulang ang nakikita ng mga therapist sa pagitan ng mga appointment"
+    },
+    "closing": "Tinutulungan ng Theralink na punan ang puwang na ito."
+  },
+  "solution": {
+    "title": "Dinisenyo para suportahan ang tunay na therapeutic na gawain",
+    "blocks": {
+      "emotional": {
+        "title": "Suporta sa pag-regulate ng emosyon",
+        "description": "May access ang mga client sa mga organisadong tool para tulungan silang harapin ang mahihirap na sandali sa pagitan ng mga session."
+      },
+      "insights": {
+        "title": "Mga tool para sa insight ng therapist",
+        "description": "Nakikita ng mga therapist ang mga pattern ng pakikilahok at mga pagninilay para mas maunawaan ang progreso."
+      },
+      "sessions": {
+        "title": "Mas handang mga session",
+        "description": "Dumarating ang mga client na mas may kamalayan at mas aktibo, kaya nagiging posible ang mas malalim na therapeutic na gawain."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Paano ginagamit ng mga therapist ang Theralink",
+    "steps": {
+      "invite": {
+        "title": "Imbitahan ang mga client",
+        "description": "Pumipili ang mga therapist ng mga angkop na client na maaaring makinabang sa suporta sa pagitan ng mga session."
+      },
+      "engage": {
+        "title": "Nakikilahok ang mga client sa pagitan ng mga session",
+        "description": "Gumagamit ang mga client ng mga tool sa pag-regulate ng emosyon at mga guided na pagninilay."
+      },
+      "prepare": {
+        "title": "Maghanda nang mas epektibo",
+        "description": "Sinusuri ng mga therapist ang mga simpleng insight bago ang mga session."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Binuo para suportahan ang iyong klinikal na gawain",
+    "subtitle": "Tinutulungan ng Theralink ang mga therapist na:",
+    "items": [
+      "Mapabuti ang pakikilahok ng client sa pagitan ng mga session",
+      "Suportahan ang pag-regulate ng emosyon sa pagitan ng mga session",
+      "Bawasan ang oras ng paghabol sa session",
+      "Patatagin ang tuloy-tuloy na therapy",
+      "Suportahan ang therapeutic na progreso sa labas ng mga session"
+    ]
+  },
+  "trust": {
+    "title": "Dinisenyo nang may klinikal na pananagutan",
+    "items": [
+      "Kinokontrol ng mga client ang kanilang ibinabahagi",
+      "Walang recording ng mga therapy session",
+      "Hindi kapalit ng therapy",
+      "Disenyong nakatuon sa privacy",
+      "Pag-develop na may kamalayan sa GDPR"
+    ]
+  },
+  "socialProof": {
+    "counter": "Sumali sa {{count}}+ therapist na sumusubok sa Theralink",
+    "quotesHeading": "Ang sinasabi ng mga naunang tester"
+  },
+  "finalCta": {
+    "title": "Gawing mas epektibo ang therapy sa pagitan ng mga session.",
+    "subtitle": "Binuo ang Theralink para tulungan ang mga therapist na palawakin ang kanilang epekto lampas sa therapy room.",
+    "button": "Magsimula sa Theralink",
+    "secondary": "Tuklasin ang mga tool para sa therapist",
+    "trustLine": "Para sa mga therapist na sumusuporta sa tunay na pagbabago."
+  },
+  "founder": {
+    "title": "Bakit ko binuo ang Theralink",
+    "text": "Binuo ko ang Theralink matapos makita kung gaano karaming therapeutic na gawain ang nangyayari sa labas ng therapy room. Simple lang ang layunin ko: tulungan ang mga therapist na suportahan ang mga client sa pagitan ng mga session nang hindi nadaragdagan ang trabaho.",
+    "attribution": "Sam Tife, Founder"
+  },
+  "emailCapture": {
+    "placeholder": "Ang iyong email address",
+    "button": "Kumuha ng maagang access",
+    "success": "Nasa listahan ka na. Makikipag-ugnayan kami.",
+    "duplicate": "Nasa listahan ka na. Salamat!",
+    "error": "May nangyaring mali. Pakisubukang muli."
+  },
+  "faq": {
+    "heading": "Mga madalas itanong",
+    "subheading": "Lahat ng itinatanong ng mga therapist bago magsimula.",
+    "q1": {
+      "question": "Sumusunod ba ang Theralink sa GDPR at UK-DPA?",
+      "answer": "Protektado ang data ng client gamit ang encryption habang ipinapadala at habang naka-imbak, at nililimitahan ng mga access control kung sino ang makakakita nito. Basahin ang aming buong <privacy>patakaran sa privacy</privacy> para sa mga detalye tungkol sa lokasyon at pagpapanatili ng data."
+    },
+    "q2": {
+      "question": "Nakaayon ba ang Theralink sa HIPAA?",
+      "answer": "Dinisenyo ang Theralink ayon sa mga pamantayang nakaayon sa HIPAA (encryption, access control, audit logging). Sa kasalukuyan ay hindi kami pumipirma ng Business Associate Agreement, kaya dapat suriin ng mga covered entity sa US ang sarili nilang pangangailangan sa pagsunod bago ito gamitin sa klinika."
+    },
+    "q3": {
+      "question": "Paano ko iimbitahan ang aking mga client?",
+      "answer": "Mula sa iyong therapist console, magpapadala ka ng personal na imbitasyon sa email. Magsa-sign up ang iyong client sa loob ng wala pang isang minuto at sasali sa iyong caseload. Ganap na libre para sa kanila."
+    },
+    "q4": {
+      "question": "Talaga bang libre ito para sa aking mga client?",
+      "answer": "Oo. Gumagamit ang Theralink ng modelong therapist ang nagbabayad. Hindi kailanman magbabayad ang iyong mga client. Tingnan ang <pricing>presyo para sa therapist</pricing>."
+    },
+    "q5": {
+      "question": "Ano ang mangyayari sa data ng client kung magkansela ako?",
+      "answer": "Mananatili sa iyong mga client ang kanilang personal na account at kasaysayan. Mawawalan ka ng access sa therapist dashboard. Sinusunod ng pagpapanatili ng data ang aming DPA. Maaaring i-export o burahin ng mga client ang kanilang data anumang oras."
+    },
+    "q6": {
+      "question": "Serbisyo ba para sa krisis ang Theralink?",
+      "answer": "Hindi. Sinusuportahan ng Theralink ang mga client sa pagitan ng mga session pero hindi ito kapalit ng therapy o emergency na pangangalaga. Kung ikaw o ang isang client ay nasa krisis, pakigamit ang <help>mga lokal na resource para sa emergency</help>."
+    },
+    "client": {
+      "subheading": "Lahat ng maaaring iniisip mo bago ka magsimula.",
+      "q1": {
+        "question": "Kailangan ko bang nasa therapy na para magamit ang Theralink?",
+        "answer": "Hindi. Gumagana ang Theralink may therapist ka man ngayon o wala. Isa itong pribadong espasyo para kumustahin ang sarili at makakuha ng suporta sa pagitan ng mas mahihirap na sandali ng buhay."
+      },
+      "q2": {
+        "question": "Talaga bang libre ito?",
+        "answer": "Oo. Libre para sa iyo ang paggamit ng Theralink. Ang mga therapist ang nagbabayad para sa platform, hindi ang mga client."
+      },
+      "q3": {
+        "question": "Pribado ba ang aking impormasyon?",
+        "answer": "Naka-encrypt at pribado bilang default ang iyong mga check-in at journal entry. Ikaw ang pipili kung ano, kung mayroon man, ang ibabahagi sa isang nakakonektang therapist. Basahin ang aming buong <privacy>patakaran sa privacy</privacy> para sa mga detalye."
+      },
+      "q4": {
+        "question": "Maaari ba akong kumonekta sa sarili kong therapist?",
+        "answer": "Kung gumagamit ng Theralink ang iyong therapist, maaari mong ikonekta ang inyong mga account para makita nila ang pipiliin mong ibahagi. Kung hindi, magagamit mo pa rin ang Theralink nang mag-isa."
+      },
+      "q5": {
+        "question": "Paano kung kailangan kong makipag-usap sa isang tao ngayon din?",
+        "answer": "Hindi serbisyo para sa krisis ang Theralink. Kung ikaw o ibang tao ay nasa agarang panganib, pakigamit ang <help>mga lokal na resource para sa emergency</help>. Matutulungan ka ng Theralink na mahanap ang mga ito para sa iyong bansa."
+      },
+      "q6": {
+        "question": "Maaari ko bang burahin ang aking data?",
+        "answer": "Oo, anumang oras mula sa Settings. Basahin ang aming buong <privacy>patakaran sa privacy</privacy> para sa mga detalye kung paano iniimbak at pinapanatili ang iyong data."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Ang OS para sa makabagong pangangalaga sa mental health."
+  },
+  "clientHero": {
+    "headlineA": "Hindi mo kailangang",
+    "headlineEm": "maghintay",
+    "headlineB": "hanggang sa susunod na linggo",
+    "sub": "Ang Theralink ay isang banayad na espasyo para mag-check in, magnilay at maramdamang suportado sa pagitan ng mga session. May therapist ka man ngayon o wala.",
+    "cta": "Magsimula →"
+  },
+  "whatItIs": {
+    "eyebrow": "Ano ang Theralink",
+    "headline": "Isang tahimik na espasyo sa pagitan ng mga session.",
+    "body1": "Ang Theralink ay isang maliit at kalmadong espasyo para kumustahin ang sarili. Kapag may mabigat, kapag may napansin kang pagbabago, o kapag kailangan mo lang ng sandali para huminto.",
+    "body2": "Hindi ito serbisyo para sa krisis, at hindi ito kapalit ng therapy. Ito ang bahaging nasa pagitan. Ang Huwebes ng gabi, ang mahabang weekend, ang puwang bago ang susunod mong appointment.",
+    "body3": "Gumagana ito may therapist ka man sa Theralink o wala. Kung mayroon, ang isinusulat mo ay maaaring magbigay sa kanila ng banayad na konteksto. Kung wala, sa iyo lang ito. Isang pribadong lugar para ilapag ang mga bagay."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Paano ito gumagana",
+    "headline": "Maliliit na hakbang, sa mga araw na kailangan mo ang mga ito.",
+    "steps": {
+      "1": {
+        "title": "Subaybayan",
+        "body": "Kapag lumalakas ito, dalawang minuto, isang pindot, at nailabas mo na ito sa isip mo sa halip na naiipit doon. Walang kailangang isulat."
+      },
+      "2": {
+        "title": "Harapin",
+        "body": "Ginagawa ng Theralink ang pinangalanan mo bilang ilang maliliit na hakbang, angkop sa araw na talagang nararanasan mo, hindi sa araw na pinlano mo."
+      },
+      "3": {
+        "title": "Umunlad",
+        "body": "Mga pattern na hindi mo makikita mula sa loob ng iisang araw. Progreso, at sa wakas, mga salita para dito. Sa iyo itatago, sa iyo ibabahagi kung pipiliin mo lang."
+      },
+      "4": {
+        "title": "Gumaan ang pakiramdam",
+        "body": "Hindi sa isang gabi, at hindi araw-araw. Pero unti-unti, mas nagiging madaling dalhin ang dinadala mo, at may mga araw na mas magaan nang lubusan."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Pribado ayon sa disenyo",
+    "headlineA": "Ang isinusulat mo",
+    "headlineB": "ay mananatiling sa iyo.",
+    "items": {
+      "1": "Protektado ng encryption at mga access control.",
+      "2": "Pribado bilang default. Ikaw ang pipili kung ano ang ibabahagi sa isang nakakonektang therapist.",
+      "3": "Pamahalaan, i-export at burahin ang iyong impormasyon mula sa Settings. Tingnan ang aming Patakaran sa Privacy para sa mga detalye ng pagpapanatili."
+    }
+  },
+  "quoteBandClient": {
+    "text": "“Isang lugar para ilapag ito. Kahit wala pang nakikinig.”",
+    "attr": "Ang sinasabi sa amin ng mga client"
+  },
+  "finalCtaClient": {
+    "headlineA": "Hindi mo kailangang",
+    "headlineB": "dalhin ang lahat nang mag-isa.",
+    "sub": "Simulan ang iyong pribadong espasyo. Wala pang dalawang minuto.",
+    "cta": "Magsimula →",
+    "trustLine": "Libre para sa mga client · Walang credit card · Nakabase sa UK"
+  },
+  "featuresGrid": {
+    "headingLead": "Ano ang nagbabago kapag ginamit mo ang",
+    "headingEmphasis": "Theralink",
+    "subheading": "Mas mabubuting resulta para sa iyong mga client, nang hindi nadaragdagan ang iyong administratibong trabaho.",
+    "items": {
+      "keepWorking": {
+        "title": "Patuloy na kumikilos ang mga client sa pagitan ng mga session",
+        "body": "Dahil sa mga pagninilay, journaling at guided na tool, nagpapatuloy ang progreso sa anim na araw na hindi mo sila nakikita."
+      },
+      "walkInKnowing": {
+        "title": "Papasok ka nang may alam na",
+        "body": "Isang maikli at madaling basahing larawan kung paano talaga nagdaan ang dalawang linggo, walang hula, walang sampung minutong paghahabol."
+      },
+      "fewerAdminHours": {
+        "title": "Mas kaunting oras sa admin",
+        "body": "Mga tala, assignment, iskedyul at record ng client sa iisang lugar, para manatiling sa iyo ang iyong mga gabi."
+      },
+      "fewerClientsDrift": {
+        "title": "Mas kaunting client ang lumalayo",
+        "body": "Pinananatiling aktibo ng banayad na ugnayan sa pagitan ng mga appointment ang mga tao, na makikita sa mas tuloy-tuloy na pagdalo."
+      },
+      "newClientsFindYou": {
+        "title": "Nahahanap ka ng mga bagong client",
+        "body": "Inilalagay ka ng isang propesyonal na profile sa harap ng mga taong aktibong naghahanap ng therapist, ayon sa iyong mga kondisyon."
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "Sumali sa mga therapist na naghahatid ng",
+    "headingEmphasis": "mas konektadong pangangalaga.",
+    "body": "Binuo ang Theralink kasama ng mga therapist, para sa mga therapist, at patuloy na pinapahusay batay sa tunay na klinikal na practice. Sumali sa isang platform na dinisenyo para tulungan kang patatagin ang relasyon sa client, bawasan ang administratibong pasanin, at gawing mas madali para sa mga naghahanap ng therapy na matuklasan at makakonekta sa iyo.",
+    "cta": "Gumawa ng iyong therapist account →",
+    "trustLine": "Libreng magsimula · Hindi kailangan ng credit card"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Preview ng therapist dashboard ng Theralink na nagpapakita ng listahan ng client, mga session ngayong araw, at isang alerto",
+      "dateEyebrow": "NGAYONG ARAW · MAR 4 HUN",
+      "greeting": "Magandang hapon,",
+      "name": "Dr. Reeves",
+      "sessionsAlertLine": "2 session ngayong araw · 1 alerto",
+      "statActiveLabel": "Aktibo",
+      "statActiveSub": "lahat ay aktibo",
+      "statTodayLabel": "Ngayong araw",
+      "statTodaySub": "susunod 2:00 PM",
+      "statCheckInsLabel": "Mga Check-in",
+      "statCheckInsSub": "ngayong linggo",
+      "statAvgMoodLabel": "Avg na mood",
+      "statAvgMoodSub": "↓ mula sa huli",
+      "clientName": "Amara Osei",
+      "stressFlag": "Na-flag ang mataas na stress noong Martes"
+    },
+    "client": {
+      "ariaLabel": "Preview ng Theralink app na nagpapakita ng pagbati sa umaga, lingguhang streak ng check-in, at ang mabilis na pagpili ng mood sa check-in",
+      "dateEyebrow": "LINGGO · AGOSTO 30",
+      "greeting": "Magandang umaga",
+      "slowDownLine": "Maaari nating hayaang bumagal ang mga bagay dito.",
+      "checkedInPrefix": "Nakapag-check in ka nang",
+      "checkedInSuffix": "beses ngayong linggo",
+      "quickCheckInEyebrow": "MABILIS NA CHECK-IN",
+      "quickCheckInQuestion": "Kumusta ka ngayon?",
+      "privacyNote": "Naka-save nang pribado. Sa iyo itatago, sa iyo ibabahagi kung pipiliin mo lang.",
+      "faceRough": "Talagang nahihirapan",
+      "faceLow": "Nahihirapan",
+      "faceOkay": "Okay lang",
+      "faceGood": "Medyo mabuti",
+      "faceGreat": "Mabuti"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "Patuloy na suportahan ang iyong",
+    "headingEmphasis": "kasalukuyang mga client",
+    "body1": "Hindi humihinto ang therapy kapag natapos ang session, pero kadalasang hindi nakikita ang karamihan sa nangyayari sa pagitan ng mga appointment.",
+    "body2": "Tinutulungan ng Theralink na magpatuloy ang therapy sa pagitan ng mga session, para manatiling aktibo, suportado, at may pananagutan ang mga client sa buong paglalakbay nila. Bilang therapist, makatatanggap ka ng makabuluhang insight sa progreso ng iyong mga client bago ang bawat session, para makapaghatid ka ng mas may-kaalaman at personalized na pangangalaga habang nababawasan ang oras ng paghahabol.",
+    "benefits": {
+      "reflectionsJournaling": "Ligtas na pagninilay at journaling ng client",
+      "aiSupportedCare": "Pangangalaga sa pagitan ng mga session na sinusuportahan ng AI",
+      "sessionPrep": "Mas mahusay na paghahanda sa session",
+      "lessAdmin": "Mas kaunting administratibong trabaho",
+      "moreInformedSessions": "Mas may-kaalamang mga therapy session"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "Matuklasan ng",
+    "headingEmphasis": "mga taong naghahanap ng therapy",
+    "body": "Gumawa ng propesyonal na therapist profile na nagbibigay-daan sa mga naghahanap ng therapy na matuklasan ka, malaman ang iyong pamamaraan, at direktang makakonekta sa iyo sa pamamagitan ng Theralink.",
+    "controlLead": "Nananatili sa iyo ang buong kontrol sa pagpili ng:",
+    "controlItems": {
+      "countries": "Kung saang mga bansa ka tumatanggap ng client",
+      "therapyMode": "Kung nag-aalok ka ng online, harapan, o hybrid na therapy",
+      "availability": "Ang iyong availability",
+      "fees": "Ang iyong singil"
+    },
+    "closing": "Tinutulungan ng Theralink na pagdugtungin ang mga taong naghahanap ng suporta at mga therapist na handang tumulong."
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "Paano ito gumagana",
+    "headingLead": "Limang hakbang tungo sa",
+    "headingEmphasis": "konektadong pangangalaga",
+    "steps": {
+      "createProfile": "Gumawa ng iyong therapist profile.",
+      "inviteClients": "Imbitahan ang iyong kasalukuyang mga client na kumonekta.",
+      "receiveUpdates": "Makatanggap ng ligtas na mga update at pagninilay sa pagitan ng mga session.",
+      "beDiscovered": "Matuklasan ng mga taong naghahanap ng therapy.",
+      "deliverCare": "Maghatid ng mas may-kaalaman at tuloy-tuloy na pangangalaga."
+    }
+  },
+  "internationalBand": {
+    "heading": "Available sa buong mundo",
+    "body": "Available ang Theralink sa mga therapist at client sa buong mundo. Ikaw ang magpapasya kung saang mga bansa ka available, kung nag-aalok ka ng online o harapang therapy, at kung sino ang tatanggapin mo bilang client."
+  },
+  "trustGovernance": {
+    "eyebrow": "Tiwala at klinikal na pamamahala",
+    "headingLead": "Binuo para makayanan ang",
+    "headingEmphasis": "propesyonal na pagsusuri",
+    "items": {
+      "evidenceInformed": {
+        "title": "May batayan sa ebidensya ayon sa disenyo",
+        "body": "Kumukuha ang mga tool mula sa CBT, ACT, DBT at mindfulness practice, kasama ang mga validated na sukatan gaya ng PHQ-9, GAD-7 at WHO-5.",
+        "cta": "Basahin ang klinikal na ebidensya"
+      },
+      "aiAssists": {
+        "title": "AI na tumutulong, hindi kailanman nagpapasya",
+        "body": "Nagbubuod at nagmumungkahi ang AI. Hindi ito nagdi-diagnose, gumagamot, o gumagawa ng klinikal na desisyon. Nananatili sa iyo ang klinikal na pananagutan.",
+        "cta": "Tingnan kung paano ginagamit ang AI"
+      },
+      "security": {
+        "title": "Seguridad at pagiging kumpidensyal",
+        "body": "Encryption habang ipinapadala at habang naka-imbak, row-level na access control, at malinaw na pagmamay-ari ng data para sa bawat record ng client.",
+        "cta": "Suriin ang seguridad at privacy"
+      }
+    },
+    "disclaimer": "Sinusuportahan ng Theralink ang therapy. Hindi nito pinapalitan ang klinikal na pagpapasya, at hindi ito serbisyong pang-emergency o pang-krisis.",
+    "visitTrustCentre": "Bisitahin ang Trust Centre"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "Isang mas tahimik na lugar para sa mga araw",
+    "headingEmphasis": "sa pagitan",
+    "sub": "Simulan ang iyong pribadong espasyo. Wala pang dalawang minuto.",
+    "cta": "Magsimula sa Theralink →",
+    "signInLink": "May account ka na? Mag-sign in",
+    "trustLine": "Libreng magsimula · Hindi kailangan ng credit card · Gamitin nang mag-isa o kumonekta sa isang therapist kung available"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "Para sa akin",
+    "headingLead": "Kailangan ko ng",
+    "headingEmphasis": "suporta",
+    "subheading": "Hindi mo kailangang nasa therapy para magamit ang Theralink. Kailangan mo lang maging isang taong may dinadala. At gusto ng lugar na mas tahimik kaysa sa sarili mong isip para ilapag ito.",
+    "quote": "“Kung may therapist ka, maaari mo silang ikonekta. Kung wala, okay lang din iyon.”",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "Mga praktikal na tool para sa totoong mga sandali",
+        "body": "mga guided na ehersisyo mula sa CBT, ACT at DBT para sa pagkabalisa, pagkalula, malungkot na mood at stress."
+      },
+      "noticePatterns": {
+        "title": "Mga guided na programa at resource",
+        "body": "mga organisadong track at babasahin na bumubuo ng kasanayan nang hakbang-hakbang, sa sarili mong bilis."
+      },
+      "hardMomentsSomewhere": {
+        "title": "May mapupuntahan ang mahihirap na sandali",
+        "body": "maliliit na guided na reset para sa pag-spiral, pagkalula, galit, pagdadalamhati, pamamanhid, o pangangailangang mag-ground."
+      },
+      "notAlone": {
+        "title": "Propesyonal na suporta kapag gusto mo",
+        "body": "maghanap ng therapist, o ikonekta ang therapist mo na, para magpatuloy ang pangangalaga sa pagitan ng mga session."
+      },
+      "startToFeelBetter": {
+        "title": "Nagsisimula kang gumaan ang pakiramdam",
+        "body": "hindi agad-agad, hindi araw-araw, pero mas matatag, at unti-unting mas nagiging ikaw."
+      },
+      "supportTapAway": {
+        "title": "Laging isang pindot lang ang layo ng suporta",
+        "body": "Mga resource para sa krisis sa iyong bansa, nariyan kung sakaling kailanganin mo."
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Trust Centre",
+      "description": "Theralink Trust Centre: seguridad, privacy, klinikal na ebidensya, transparency ng AI at pagsunod sa GDPR sa iisang lugar."
+    },
+    "backToHome": "Bumalik sa Home",
+    "heading": "Trust Centre",
+    "tagline": "Nasa puso ng lahat ng aming binubuo ang iyong privacy, seguridad at tiwala.",
+    "intro": "Sa Theralink, nauunawaan namin na ang impormasyon tungkol sa mental health ay kabilang sa pinakasensitibong data na maaaring ibahagi ng isang tao. Isa sa aming pinakamataas na priyoridad ang pagprotekta sa impormasyong iyon. Ginagabayan ng privacy, transparency, seguridad at responsableng paggamit ng teknolohiya ang lahat ng aming binubuo.",
+    "cards": {
+      "security": {
+        "title": "Seguridad at Privacy",
+        "body": "Alamin kung paano namin pinoprotektahan ang iyong personal na impormasyon, sinisiguro ang aming imprastraktura at iniingatan ang iyong data.",
+        "cta": "Matuto pa"
+      },
+      "clinical": {
+        "title": "Klinikal na Ebidensya",
+        "body": "Alamin ang tungkol sa pananaliksik, mga pamamaraang batay sa ebidensya at mga validated na tool sa pagtatasa na gumagabay sa Theralink.",
+        "cta": "Tingnan ang ebidensya"
+      },
+      "ai": {
+        "title": "Transparency ng AI",
+        "body": "Unawain nang eksakto kung paano ginagamit ang AI sa loob ng Theralink, kung saan may pangangasiwa ng tao at kung ano ang hindi kailanman ginagawa ng AI.",
+        "cta": "Matuto pa"
+      },
+      "compliance": {
+        "title": "Privacy at Pagsunod",
+        "body": "Kung paano namin pinangangasiwaan ang privacy at proteksyon ng data, na may detalye ayon sa rehiyon kung saan naaangkop.",
+        "cta": "Tingnan ang pagsunod"
+      }
+    },
+    "moreDocs": "Higit pang dokumentasyon",
+    "links": {
+      "officialTheralink": "Opisyal na Theralink",
+      "securityFaq": "FAQ sa Seguridad",
+      "privacyPolicy": "Patakaran sa Privacy",
+      "dpa": "Kasunduan sa Pagproseso ng Data",
+      "incidentResponse": "Pagtugon sa Insidente",
+      "safeguarding": "Patakaran sa Safeguarding",
+      "terms": "Mga Tuntunin ng Paggamit"
+    },
+    "questionsPrefix": "May mga tanong tungkol sa privacy o seguridad? Mag-email sa",
+    "disclaimer": "Pinapanatili ng Theralink team ang pahinang ito para sagutin ang mga karaniwang tanong tungkol sa seguridad at privacy ng platform. Inilalarawan nito ang sarili naming mga gawi at hindi ito independiyenteng sertipikasyon o audit."
+  },
+  "organisationsPage": {
+    "metaTitle": "Theralink para sa mga organisasyon",
+    "metaDescription": "Pribado at organisadong suporta sa mental na kagalingan para sa mga unibersidad at lugar ng trabaho, konektado sa propesyonal na pangangalaga.",
+    "navForIndividuals": "Para sa mga indibidwal at therapist",
+    "navGetStarted": "Magsimula",
+    "eyebrow": "Para sa mga organisasyon",
+    "heading": "Organisadong suporta sa kagalingan para sa iyong buong komunidad.",
+    "subheading": "Organisado at abot-kayang suporta sa mental na kagalingan para sa mga komunidad ng estudyante at manggagawa, na may malinaw na daan patungo sa propesyonal na pangangalaga.",
+    "ctaPrimary": "I-set up ang iyong organisasyon",
+    "ctaSecondary": "Makipag-usap sa amin",
+    "audiences": {
+      "universities": {
+        "title": "Mga Unibersidad",
+        "body": "Bigyan ang mga estudyante ng pribado at praktikal na suporta na nariyan sa pagitan ng mga appointment at sa labas ng oras ng opisina."
+      },
+      "workplaces": {
+        "title": "Mga Lugar ng Trabaho",
+        "body": "Mag-alok sa mga team ng mga therapeutic na tool, guided na programa at malinaw na daan patungo sa propesyonal na pangangalaga."
+      },
+      "private": {
+        "title": "Pribado ayon sa disenyo",
+        "body": "Anonymised at pinagsama-samang trend ng kagalingan lamang ang nakikita ng mga lider. Hindi kailanman ang mga indibidwal na entry."
+      }
+    },
+    "featuresHeading": "Lahat ng kailangan ng iyong mga tao, sa iisang pribadong lugar",
+    "features": {
+      "trends": {
+        "title": "Pinagsama-samang trend ng kagalingan",
+        "body": "Tingnan kung kumusta ang iyong komunidad sa kabuuan, habang nakatago ang maliliit na grupo para protektahan ang pagkakakilanlan."
+      },
+      "care": {
+        "title": "Konektado sa tunay na pangangalaga",
+        "body": "Maaaring lumipat ang mga miyembro mula sa mga tool para sa pagtulong sa sarili patungo sa isang lisensiyadong therapist kapag kailangan nila ng higit pa."
+      },
+      "seats": {
+        "title": "Simpleng pamamahala ng seat",
+        "body": "Imbitahan ang mga miyembro gamit ang code, ayusin ang mga departamento at subaybayan ang mga seat sa iisang lugar."
+      },
+      "tools": {
+        "title": "Mga tool para sa araw-araw",
+        "body": "Mga guided na ehersisyo sa Right Now, check-in, programa at pribadong journal."
+      }
+    },
+    "howItWorksHeading": "Paano ito gumagana",
+    "steps": {
+      "step1": {
+        "title": "I-set up ang iyong organisasyon",
+        "body": "Gumawa ng iyong workspace at piliin kung ilang seat ang kailangan mo."
+      },
+      "step2": {
+        "title": "Imbitahan ang iyong mga tao",
+        "body": "Magbahagi ng invite code. Pribadong sumasali ang mga miyembro gamit ang sarili nilang account."
+      },
+      "step3": {
+        "title": "Suporta, nang may privacy",
+        "body": "Malayang ginagamit ng mga miyembro ang Theralink. Anonymised at pinagsama-samang trend lamang ang nakikita mo."
+      }
+    },
+    "finalHeading": "Dalhin ang Theralink sa iyong organisasyon",
+    "finalBody": "Hindi serbisyong pang-emergency ang Theralink. Laging ipinapakita sa mga miyembro ang mga lokal na daan para sa agarang tulong."
+  },
+  "photoShowcase": {
+    "client": {
+      "eyebrow": "Suporta para sa hinaharap mo",
+      "title": "Magsimula sa kung ano ang mahalaga sa iyo ngayong araw"
+    },
+    "therapist": {
+      "eyebrow": "Binuo sa paligid ng iyong practice",
+      "title": "Mas kaunting admin. Mas maraming oras sa gawaing pinag-aralan mo."
+    },
+    "tiles": {
+      "anxiety": {
+        "title": "Pagkabalisa at panic",
+        "body": "Mga guided na hakbang para pabagalin ang iyong paghinga at katawan."
+      },
+      "sleep": {
+        "title": "Tulog",
+        "body": "Magpahinga kapag hindi tumitigil ang iyong isip."
+      },
+      "lowMood": {
+        "title": "Malungkot na mood",
+        "body": "Maliliit at praktikal na aksyon para sa mabibigat na araw."
+      },
+      "burnout": {
+        "title": "Stress at burnout",
+        "body": "Mga programang tumutulong sa iyong mabawi ang iyong enerhiya."
+      },
+      "between": {
+        "title": "Suporta sa pagitan ng mga session",
+        "body": "Magbigay ng homework at tingnan kung ano ang natatapos ng mga client."
+      },
+      "prep": {
+        "title": "Pumasok nang may alam",
+        "body": "Mga check-in at tala, ibinuod bago ang bawat session."
+      },
+      "discover": {
+        "title": "Matuklasan",
+        "body": "Isang pampublikong profile para mahanap ka ng mga bagong client."
+      }
+    }
+  }
+}

@@ -243,7 +243,7 @@ export function SessionRequestsCard() {
         displayName: r.clientName,
         meta: acceptedTime
           ? new Date(acceptedTime).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-          : t('sessionRequestsCard.timesProposed', { count: slotCount, plural: slotCount === 1 ? '' : 's' }),
+          : t('sessionRequestsCard.timesProposed', { count: slotCount }),
         note: r.message,
         createdAt: r.created_at,
         raw: r,

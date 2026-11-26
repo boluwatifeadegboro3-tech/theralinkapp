@@ -1,0 +1,318 @@
+{
+  "title": "Mga Klinikal na Pagtatasa",
+  "subtitle": "Mga screening sa mental health na batay sa ebidensya",
+  "backToDashboard": "Dashboard",
+  "types": {
+    "phq9": "PHQ-9 Depresyon",
+    "gad7": "GAD-7 Pagkabalisa",
+    "burnout": "Pagtatasa sa Burnout"
+  },
+  "start": "Simulan ang Pagtatasa",
+  "continue": "Ituloy ang Pagtatasa",
+  "retake": "Ulitin ang Pagtatasa",
+  "lastTaken": "Huling sinagutan {{date}}",
+  "questions": {
+    "instructions": "Sa nakalipas na 2 linggo, gaano kadalas kang nabagabag ng mga sumusunod?",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "submit": "Isumite",
+    "questionOf": "Tanong {{current}} sa {{total}}"
+  },
+  "options": {
+    "notAtAll": "Hindi kailanman",
+    "severalDays": "Ilang araw",
+    "moreThanHalf": "Higit sa kalahati ng mga araw",
+    "nearlyEveryDay": "Halos araw-araw"
+  },
+  "results": {
+    "title": "Ang Iyong mga Resulta",
+    "score": "Iskor",
+    "severity": "Antas ng Kalubhaan",
+    "minimal": "Minimal",
+    "mild": "Banayad",
+    "moderate": "Katamtaman",
+    "moderatelySevere": "Katamtamang Malubha",
+    "severe": "Malubha",
+    "recommendations": "Mga Rekomendasyon",
+    "history": "Kasaysayan ng Pagtatasa",
+    "trends": "Takbo sa Paglipas ng Panahon",
+    "improvement": "Pagbuti",
+    "decline": "Pagbaba",
+    "noChange": "Walang Pagbabago",
+    "yourScore": "Ang Iyong Iskor",
+    "zoneHealthy": "Malusog",
+    "trendImproving": "Bumubuti",
+    "trendNeedsAttention": "Nangangailangan ng pansin",
+    "trendStable": "Matatag",
+    "subscaleScores": "Mga Iskor sa Subscale",
+    "dass21Norm": "Dinodoble ang mga iskor para tumugma sa DASS-42 norm (inilapat ang ×2 multiplier)",
+    "subscaleDepression": "Depresyon",
+    "subscaleAnxiety": "Pagkabalisa",
+    "subscaleStress": "Stress",
+    "yourResponses": "Ang Iyong mga Sagot",
+    "notAvailable": "N/A",
+    "disclaimerLabel": "Paalala:",
+    "disclaimerText": "Ang screening tool na ito ay hindi instrumento para sa diagnosis. Dapat talakayin ang mga resulta sa isang kwalipikadong healthcare provider para sa wastong pagsusuri at mga rekomendasyon sa paggamot."
+  },
+  "reminder": {
+    "title": "Paalala sa Pagtatasa",
+    "message": "{{days}} araw na mula noong huli mong pagtatasa",
+    "takeNow": "Sagutan Ngayon",
+    "later": "Paalalahanan Ako Mamaya",
+    "disable": "I-disable ang mga Paalala"
+  },
+  "disclaimer": {
+    "title": "Mahalagang Abiso",
+    "text": "Ang mga pagtatasang ito ay para lamang sa screening at hindi bumubuo ng medikal na diagnosis. Pakikonsulta sa isang healthcare professional para sa wastong pagsusuri."
+  },
+  "history": {
+    "cardTitle": "Kasaysayan ng Pagtatasa",
+    "countLabel": "{{count}} na pagtatasa ng {{name}}",
+    "noneYet": "Wala pang pagtatasa ng {{name}}",
+    "takeFirst": "Sagutan ang Iyong Unang Pagtatasa",
+    "scoreLabel": "Iskor: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Sa nakalipas na 2 linggo, gaano katagal...",
+    "introDass21": "Sa nakalipas na linggo, pakimarkahan kung gaano naaangkop sa iyo ang bawat pahayag:",
+    "introCore10": "Sa nakalipas na linggo, gaano katotoo para sa iyo ang mga sumusunod?",
+    "introDefault": "Sa nakalipas na 2 linggo, gaano kadalas kang nabagabag ng:",
+    "importantQuestion": "Mahalagang Tanong",
+    "selfHarmNotice": "Kung may naiisip kang saktan ang iyong sarili, pakiusap na humingi ng suporta ngayon din. Pindutin sa ibaba para makahanap ng mga resource para sa krisis sa iyong bansa, o makipag-ugnayan sa iyong lokal na serbisyong pang-emergency.",
+    "point_one": "{{count}} puntos",
+    "point_other": "{{count}} puntos",
+    "submitting": "Isinusumite...",
+    "completeAssessment": "Kumpletuhin ang Pagtatasa",
+    "saveErrorTitle": "Hindi ma-save ang iyong mga sagot",
+    "saveErrorDescription": "May nangyaring mali sa pag-save ng pagtatasang ito. Pakisubukang muli.",
+    "cancelConfirmTitle": "Ihinto ang pagtatasang ito?",
+    "cancelConfirmDescription": "Hindi mase-save ang iyong mga sagot sa ngayon.",
+    "cancelConfirmKeepGoing": "Ituloy",
+    "cancelConfirmDiscard": "Ihinto at itapon",
+    "eyebrow": "Check-up"
+  },
+  "trend": {
+    "trendTitle": "Takbo ng {{name}}",
+    "needMoreData": "Kumpletuhin ang hindi bababa sa 2 pagtatasa para makita ang iyong takbo",
+    "notEnoughData": "Hindi sapat ang data para ipakita ang takbo",
+    "scoresOverTime": "Ang iyong mga iskor sa {{name}} sa paglipas ng panahon",
+    "pointsChange": "{{arrow}} {{amount}} puntos",
+    "scoreTooltip": "Iskor: {{score}} / {{max}}",
+    "zoneMinimal": "Minimal",
+    "zoneMild": "Banayad",
+    "zoneModerate": "Katamtaman",
+    "zoneModSevere": "Katamt. Malubha",
+    "zoneSevere": "Malubha",
+    "zoneLow": "Mababa",
+    "zoneGood": "Mabuti"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Kasaysayan ng Pagtatasa",
+    "assessmentMetaTitle": "Pagtatasa ng {{name}}",
+    "metaDescription": "Subaybayan ang iyong mental health gamit ang mga validated na klinikal na screening tool",
+    "intro": "Mga screening tool na batay sa ebidensya. Pribado ang mga resulta at ibinabahagi lamang sa iyong nakakonektang therapist.",
+    "lastScore": "Huling iskor:",
+    "viewAllHistory": "Tingnan ang buong kasaysayan",
+    "viewAllHistoryDesc": "Suriin ang mga nakaraang pagtatasa at subaybayan ang iyong progreso sa paglipas ng panahon",
+    "viewHistory": "Tingnan ang Kasaysayan",
+    "takesAbout": "Aabutin ng mga {{minutes}} minuto ang pagtatasang ito.",
+    "questionsCount": "{{count}} tanong",
+    "scoredRange": "bawat isa ay may iskor na 0–{{max}}, pinakamataas na {{maxScore}}.",
+    "higherScoresBetter": "Ang mas mataas na iskor ay nagpapahiwatig ng mas mabuting kagalingan.",
+    "threeSubscales": "Tatlong subscale: Depresyon, Pagkabalisa, at Stress.",
+    "core10Range": "Ang mean score na ≤1.0 ay nasa malusog na saklaw.",
+    "privacyNote": "Pribado ang iyong mga sagot at makikita lamang mo at ng sinumang therapist na nakakonekta sa iyo.",
+    "previousResult": "Nakaraang resulta",
+    "cancel": "Kanselahin",
+    "badges": {
+      "depression": "Depresyon",
+      "anxiety": "Pagkabalisa",
+      "wellbeing": "Kagalingan",
+      "dass21": "Depresyon · Pagkabalisa · Stress",
+      "core10": "Sikolohikal na pagkabagabag",
+      "ors": "Kinalabasan ng session",
+      "srs": "Therapeutic alliance"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Gold-standard na screening para sa depresyon",
+      "gad7": "Generalized Anxiety Disorder-7. Validated na sukatan ng kalubhaan ng pagkabalisa",
+      "who5": "WHO Wellbeing Index. Positibong sikolohikal na kagalingan",
+      "dass21": "DASS-21. Tatlong validated na subscale sa iisang komprehensibong pagtatasa",
+      "core10": "CORE-10. Sukatan ng pagkabagabag na nakaayon sa BACP at malawakang ginagamit sa therapy sa UK",
+      "ors": "ORS. Mabilis na 4-item na sukatan ng kinalabasan para sa simula ng bawat session",
+      "srs": "SRS. Mabilis na 4-item na sukatan ng alliance para sa pagtatapos ng bawat session"
+    }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Patient Health Questionnaire-9",
+      "description": "Isang validated na screening tool para sa kalubhaan ng depresyon"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Generalized Anxiety Disorder-7",
+      "description": "Isang validated na screening tool para sa kalubhaan ng pagkabalisa"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO Wellbeing Index",
+      "description": "Isang validated na sukatan ng positibong sikolohikal na kagalingan"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depression Anxiety Stress Scales (21-item)",
+      "description": "Sinusukat ang depresyon, pagkabalisa, at stress sa tatlong validated na subscale"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Clinical Outcomes in Routine Evaluation (10-item)",
+      "description": "Isang sukatan ng pangkalahatang sikolohikal na pagkabagabag na nakaayon sa BACP, malawakang ginagamit sa therapy sa UK"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Outcome Rating Scale",
+      "description": "Isang maikling 4-item na visual analog na sukatan ng paggana ng client. Dinisenyo para sa simula ng bawat session"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Session Rating Scale",
+      "description": "Isang maikling 4-item na visual analog na sukatan ng therapeutic alliance. Dinisenyo para sa pagtatapos ng bawat session"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Kaunting interes o kasiyahan sa paggawa ng mga bagay",
+      "2": "Pakiramdam na malungkot, depressed, o walang pag-asa",
+      "3": "Hirap makatulog o manatiling tulog, o labis na pagtulog",
+      "4": "Pakiramdam na pagod o kaunti ang enerhiya",
+      "5": "Mahinang gana sa pagkain o labis na pagkain",
+      "6": "Masamang pakiramdam tungkol sa iyong sarili. O na ikaw ay bigo o nabigo mo ang iyong sarili o ang iyong pamilya",
+      "7": "Hirap mag-concentrate sa mga bagay, gaya ng pagbabasa ng diyaryo o panonood ng telebisyon",
+      "8": "Pagkilos o pagsasalita nang napakabagal na maaaring napansin ng ibang tao? O ang kabaligtaran. Pagiging sobrang hindi mapakali o balisa na mas madalas kang gumagalaw kaysa karaniwan",
+      "9": "Mga pag-iisip na mas mabuti pang mamatay ka o saktan ang iyong sarili sa anumang paraan"
+    },
+    "gad7": {
+      "1": "Pakiramdam na kinakabahan, balisa, o tensiyonado",
+      "2": "Hindi mapigilan o makontrol ang pag-aalala",
+      "3": "Labis na pag-aalala tungkol sa iba't ibang bagay",
+      "4": "Hirap mag-relax",
+      "5": "Sobrang hindi mapakali na mahirap umupo nang tahimik",
+      "6": "Madaling mainis o maging iritable",
+      "7": "Pakiramdam na natatakot na parang may masamang mangyayari"
+    },
+    "who5": {
+      "1": "Naging masaya ako at nasa mabuting kalooban",
+      "2": "Naging kalmado at relaxed ako",
+      "3": "Naging aktibo at masigla ako",
+      "4": "Nagising akong presko at nakapagpahinga",
+      "5": "Puno ng mga bagay na interesado ako ang aking pang-araw-araw na buhay"
+    },
+    "dass21": {
+      "1": "Nahirapan akong magpahinga ng isip at katawan",
+      "2": "Napansin kong tuyo ang aking bibig",
+      "3": "Parang hindi ako makaramdam ng anumang positibong damdamin",
+      "4": "Nakaranas ako ng hirap sa paghinga (hal., labis na mabilis na paghinga, kakapusan ng hininga kahit walang pisikal na pagod)",
+      "5": "Nahirapan akong magkaroon ng inisyatiba para gawin ang mga bagay",
+      "6": "Madalas akong mag-over-react sa mga sitwasyon",
+      "7": "Nakaranas ako ng panginginig (hal., sa mga kamay)",
+      "8": "Pakiramdam ko ay gumagamit ako ng maraming nerbiyosong enerhiya",
+      "9": "Nag-alala ako tungkol sa mga sitwasyon kung saan maaari akong mag-panic at mapahiya",
+      "10": "Pakiramdam ko ay wala akong maaasahan sa hinaharap",
+      "11": "Napansin kong nagiging aburido ako",
+      "12": "Nahirapan akong mag-relax",
+      "13": "Nakaramdam ako ng panghihina ng loob at kalungkutan",
+      "14": "Hindi ako makapagtiis sa anumang humahadlang sa pagpapatuloy ng ginagawa ko",
+      "15": "Pakiramdam ko ay malapit na akong mag-panic",
+      "16": "Hindi ako magkaroon ng sigla para sa anumang bagay",
+      "17": "Pakiramdam ko ay hindi ako gaanong mahalaga bilang tao",
+      "18": "Pakiramdam ko ay medyo maramdamin ako",
+      "19": "Napansin ko ang pagtibok ng aking puso kahit walang pisikal na pagod (hal., pakiramdam na bumibilis ang tibok ng puso, o lumalaktaw ang tibok)",
+      "20": "Natakot ako nang walang magandang dahilan",
+      "21": "Pakiramdam ko ay walang kahulugan ang buhay"
+    },
+    "core10": {
+      "1": "Naging okay ang pakiramdam ko tungkol sa aking sarili",
+      "2": "Pakiramdam ko ay hindi ko mapigilan ang malungkot na damdamin",
+      "3": "Nabagabag ako ng mga pisikal na kirot at sakit",
+      "4": "Nakaramdam ako ng takot o pangamba",
+      "5": "Pakiramdam ko ay kaya kong harapin kapag may nagkakamali",
+      "6": "Nabagabag ako ng mga hindi kanais-nais na pag-iisip, damdamin o alaala",
+      "7": "Pakiramdam ko ay walang may gusto sa akin",
+      "8": "Nagkaroon ako ng mga pag-iisip na saktan ang aking sarili",
+      "9": "Gusto kong sumigaw o umiyak",
+      "10": "Pakiramdam ko ay wala nang pag-asa ang mga bagay"
+    },
+    "ors": {
+      "1": "Sa sarili. Personal na kagalingan",
+      "2": "Sa pakikipag-ugnayan. Gaano kaayos ang mga bagay sa malalapit na relasyon",
+      "3": "Sa lipunan. Kasiyahan sa trabaho, paaralan, pagkakaibigan",
+      "4": "Sa kabuuan. Pangkalahatang pakiramdam ng kagalingan"
+    },
+    "srs": {
+      "1": "Relasyon. Naramdaman kong pinakinggan, naunawaan, at iginalang ako",
+      "2": "Mga Layunin at Paksa. Pinagtrabahuhan at pinag-usapan namin ang gusto ko",
+      "3": "Paraan o Pamamaraan. Angkop sa akin ang paraan ng therapist",
+      "4": "Sa kabuuan. Sa kabuuan, tama para sa akin ang session ngayong araw"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Hindi kailanman",
+      "someOfTime": "Paminsan-minsan",
+      "lessThanHalf": "Mas mababa sa kalahati ng oras",
+      "moreThanHalf": "Higit sa kalahati ng oras",
+      "mostOfTime": "Kadalasan",
+      "allOfTime": "Sa lahat ng oras"
+    },
+    "dass21": {
+      "didNotApply": "Hindi talaga naaangkop sa akin",
+      "someDegree": "Naaangkop sa akin sa ilang antas, o paminsan-minsan",
+      "considerableDegree": "Naaangkop sa akin sa malaking antas, o sa malaking bahagi ng oras",
+      "veryMuch": "Lubos na naaangkop sa akin, o kadalasan"
+    },
+    "core10": {
+      "notAtAll": "Hindi kailanman",
+      "onlyOccasionally": "Paminsan-minsan lamang",
+      "sometimes": "Kung minsan",
+      "often": "Madalas",
+      "mostOrAll": "Kadalasan o sa lahat ng oras"
+    },
+    "vasMin": "Hindi talaga",
+    "vasMax": "Lubos"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Mabuti",
+      "mild": "Katamtaman",
+      "moderate": "Mababa",
+      "moderately_severe": "Mababa",
+      "severe": "Napakababa"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Nakumpleto ang pagtatasa",
+    "assessmentCompletedDescription": "Ang iyong iskor sa {{name}} ay {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Mabuti ang iyong kagalingan! Ipagpatuloy ang iyong mga positibong gawi at pangangalaga sa sarili.",
+    "who5ModerateA": "Isaalang-alang ang pagdaragdag ng mga gawaing nagbibigay sa iyo ng saya at kasiyahan.",
+    "who5ModerateB": "Tumutok sa kalidad ng tulog at pagpapanatili ng mga ugnayang panlipunan.",
+    "who5LowA": "Natukoy ang mababang kagalingan. Isaalang-alang ang pagsagot sa PHQ-9 na screening para sa depresyon.",
+    "who5LowB": "Maaaring makabubuti ang pakikipag-usap sa isang propesyonal sa mental health.",
+    "dass21DepressionElevated": "Ang subscale ng depresyon ay {{severity}}. Isaalang-alang na talakayin ito sa iyong therapist o sa isang propesyonal.",
+    "dass21AnxietyElevated": "Ang subscale ng pagkabalisa ay {{severity}}. Maaaring makatulong ang mga tool sa paghinga at grounding sa pagharap sa mga sintomas.",
+    "dass21StressElevated": "Ang subscale ng stress ay {{severity}}. Subukan ang mga tool na energy audit at boundary builder.",
+    "dass21AllNormal": "Nasa normal na saklaw ang lahat ng tatlong subscale. Patuloy na subaybayan sa paglipas ng panahon.",
+    "core10Healthy": "Nasa malusog na saklaw ang iyong pagkabagabag. Ipagpatuloy ang pangangalaga sa sarili at ang iyong kasalukuyang suporta.",
+    "core10Moderate": "Natukoy ang katamtamang pagkabagabag. Makatutulong ang mga therapeutic na tool at regular na check-in.",
+    "core10SevereA": "Nagpapahiwatig ang iyong iskor ng malaking pagkabagabag. Mariin naming inirerekomenda ang pakikipag-usap sa isang therapist.",
+    "crisisLineNotice": "Kung may naiisip kang saktan ang iyong sarili, pakiusap na makipag-ugnayan kaagad sa isang crisis line.",
+    "phqGadMinimal": "Minimal ang iyong mga sintomas. Ipagpatuloy ang iyong kasalukuyang pangangalaga sa sarili.",
+    "phqGadMildA": "Isaalang-alang ang araw-araw na pagsasanay ng mindfulness o mga technique sa pagre-relax.",
+    "phqGadMildB": "Makatutulong ang regular na ehersisyo at maayos na gawi sa pagtulog sa pagharap sa mga sintomas.",
+    "phqGadModerateA": "Isaalang-alang ang pakikipag-usap sa isang propesyonal sa mental health.",
+    "phqGadModerateB": "Ipagpatuloy ang mga therapeutic na track at peer support circle.",
+    "phqGadSevereA": "Mariin naming inirerekomenda ang pagkonsulta sa isang propesyonal sa mental health."
+  }
+}

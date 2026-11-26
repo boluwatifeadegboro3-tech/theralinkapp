@@ -1,0 +1,1117 @@
+{
+  "privacyPolicy": {
+    "pageTitle": "Dasar Privasi",
+    "pageDescription": "Ketahui cara Theralink mengumpul, menggunakan dan melindungi data peribadi anda selaras dengan UK GDPR dan Akta Perlindungan Data 2018.",
+    "backToHome": "Kembali ke Laman Utama",
+    "title": "Dasar Privasi",
+    "effectiveDate": "Tarikh Berkuat Kuasa: {{date}}",
+    "lastUpdated": "Kali Terakhir Dikemas Kini: {{date}}",
+    "introWelcome": "Selamat datang ke Theralink (\"kami\", \"kita\", \"pihak kami\").",
+    "introNotMedical": "Theralink ialah platform pengawalan kendiri dan sokongan emosi. <1>Ia bukan perkhidmatan perubatan atau terapeutik.</1>",
+    "introExplains": "Dasar Privasi ini menerangkan cara kami mengumpul, menggunakan, menyimpan dan melindungi data peribadi anda selaras dengan <1>UK GDPR</1> dan <3>Akta Perlindungan Data 2018</3>.",
+    "section1Title": "1. Siapa Kami",
+    "section1Intro": "Theralink dikendalikan oleh:",
+    "section1Email": "E-mel: <1>info@theralinkapp.me</1>",
+    "section1Location": "Lokasi: United Kingdom",
+    "section1Controller": "Kami ialah <1>pengawal data</1> bagi data peribadi anda.",
+    "section2Title": "2. Data yang Kami Kumpul",
+    "section2Intro": "Kami mungkin mengumpul dan memproses data berikut:",
+    "section2AccountTitle": "A. Maklumat Akaun",
+    "section2AccountName": "Nama (jika diberikan)",
+    "section2AccountEmail": "Alamat e-mel",
+    "section2AccountPassword": "Kata laluan (disulitkan)",
+    "section2ContentTitle": "B. Kandungan Dijana Pengguna",
+    "section2ContentReflections": "Renungan",
+    "section2ContentRatings": "Penilaian emosi",
+    "section2ContentJournals": "Jurnal",
+    "section2ContentCheckIns": "Jawapan semakan",
+    "section2UsageTitle": "C. Data Penggunaan",
+    "section2UsageTimestamps": "Cap masa sesi",
+    "section2UsageFeature": "Penggunaan ciri",
+    "section2UsageDevice": "Jenis peranti/pelayar",
+    "section2UsageIp": "Alamat IP (untuk keselamatan)",
+    "section2CommunicationTitle": "D. Data Komunikasi",
+    "section2CommunicationSupport": "Mesej yang dihantar kepada sokongan",
+    "section3Title": "3. Cara Kami Menggunakan Data Anda",
+    "section3Intro": "Kami menggunakan data anda untuk:",
+    "section3Provide": "Menyediakan dan menyelenggara platform Theralink",
+    "section3Enable": "Mendayakan alat pengawalan emosi",
+    "section3Improve": "Menambah baik pengalaman pengguna",
+    "section3Monitor": "Memantau prestasi dan keselamatan",
+    "section3Respond": "Membalas permintaan sokongan",
+    "section3Prevent": "Mencegah salah guna atau penyalahgunaan platform",
+    "section3NoSell": "Kami tidak menjual data anda.",
+    "section4Title": "4. Asas Undang-undang untuk Pemprosesan (UK GDPR)",
+    "section4Intro": "Kami memproses data anda di bawah:",
+    "section4Consent": "<1>Persetujuan</1> , Apabila anda mencipta akaun dan menggunakan platform",
+    "section4LegitimateInterest": "<1>Kepentingan Sah</1> , Untuk menambah baik kefungsian dan memastikan keselamatan",
+    "section4LegalObligation": "<1>Obligasi Undang-undang</1> , Apabila dikehendaki oleh undang-undang",
+    "section4Withdraw": "Anda boleh menarik balik persetujuan pada bila-bila masa dengan memadam akaun anda.",
+    "section5Title": "5. Penyimpanan & Keselamatan Data",
+    "section5Intro": "Kami mengambil langkah teknikal dan organisasi yang munasabah untuk melindungi data anda.",
+    "section5Encrypted": "Semua data dihantar menggunakan sambungan yang disulitkan (HTTPS).",
+    "section5Stored": "Data disimpan dalam persekitaran infrastruktur terurus yang selamat.",
+    "section5Restricted": "Akses kepada sistem pentadbiran adalah terhad.",
+    "section5Safeguards": "Kami melaksanakan perlindungan terhadap akses tanpa kebenaran.",
+    "section5NoSystem": "Walaupun kami melaksanakan langkah keselamatan yang kukuh, tiada sistem yang 100% selamat.",
+    "section6Title": "6. Penyimpanan Data",
+    "section6Intro": "Kami menyimpan data anda:",
+    "section6Active": "Selagi akaun anda kekal aktif",
+    "section6Deletion": "Sehingga anda meminta pemadaman",
+    "section6Legal": "Atau seperti yang dikehendaki oleh obligasi undang-undang",
+    "section6Inactive": "Akaun yang tidak aktif mungkin dipadam selepas suatu tempoh tidak aktif.",
+    "section7Title": "7. Hak Anda (UK GDPR)",
+    "section7Intro": "Anda berhak untuk:",
+    "section7Access": "Mengakses data peribadi anda",
+    "section7Correct": "Membetulkan data yang tidak tepat",
+    "section7Deletion": "Meminta pemadaman (Hak untuk Dipadamkan)",
+    "section7Restrict": "Menyekat pemprosesan",
+    "section7Portability": "Meminta kebolehpindahan data",
+    "section7Object": "Membantah pemprosesan",
+    "section7ExerciseContact": "Untuk melaksanakan hak anda, hubungi:",
+    "section7RespondWithin": "Kami akan membalas dalam tempoh satu bulan.",
+    "section8Title": "8. Perkongsian Data",
+    "section8NoSellRent": "Kami tidak menjual atau menyewakan data anda.",
+    "section8Intro": "Kami mungkin berkongsi data hanya dengan:",
+    "section8Hosting": "Penyedia pengehosan infrastruktur",
+    "section8Analytics": "Penyedia analitik (jika berkenaan)",
+    "section8Ai": "Penyedia pemprosesan AI (kini Lovable AI Gateway), digunakan untuk menjana soalan semakan, renungan dan balasan sembang Thera - kandungan semakan dan sembang anda dihantar kepada penyedia ini untuk menghasilkan respons tersebut, di bawah perjanjian pemprosesan data, dan tidak digunakan untuk melatih model mereka",
+    "section8Legal": "Pihak berkuasa undang-undang jika dikehendaki oleh undang-undang",
+    "section8ThirdParties": "Semua pihak ketiga dikehendaki mengekalkan piawaian keselamatan data.",
+    "section9Title": "9. Pemindahan Antarabangsa",
+    "section9Body": "Jika data disimpan di luar UK, kami memastikan perlindungan yang sewajarnya disediakan, seperti Klausa Kontrak Standard.",
+    "section10Title": "10. Privasi Kanak-kanak",
+    "section10Body": "Theralink tidak ditujukan untuk pengguna di bawah umur 18 tahun. Kami tidak dengan sengaja mengumpul data daripada kanak-kanak bawah umur.",
+    "section11Title": "11. Penafian Perubatan",
+    "section11NotMedical": "Theralink <1>bukan perkhidmatan perubatan</1> dan tidak menyediakan terapi, diagnosis atau rawatan.",
+    "section11Crisis": "Jika anda mengalami krisis kesihatan mental, hubungi perkhidmatan kecemasan atau profesional berlesen.",
+    "section12Title": "12. Perubahan kepada Dasar Ini",
+    "section12Body": "Kami mungkin mengemas kini Dasar Privasi ini dari semasa ke semasa. Perubahan akan disiarkan di halaman ini dengan tarikh berkuat kuasa yang dikemas kini.",
+    "section13Title": "13. Hubungi",
+    "section13Intro": "Jika anda mempunyai soalan tentang dasar ini atau data anda:",
+    "section13Email": "E-mel: <1>info@theralinkapp.me</1>",
+    "section13Location": "Lokasi: United Kingdom"
+  },
+  "terms": {
+    "brandName": "Theralink",
+    "navCrumb": "Terma Perkhidmatan",
+    "pageTitle": "Terma Perkhidmatan",
+    "effectiveBadge": "Berkuat kuasa serta-merta",
+    "lastUpdatedLine": "Kali terakhir dikemas kini: <1>26 Mac 2026</1> · Terma ini mengawal penggunaan anda terhadap Theralink yang dikendalikan oleh Theralink Ltd.",
+    "disclaimerBanner": "Theralink ialah alat sokongan, <1>BUKAN</1> perkhidmatan krisis atau rawatan klinikal. Jika anda dalam bahaya segera, hubungi perkhidmatan kecemasan sekarang.",
+    "contentsLabel": "Kandungan",
+    "introParagraph": "Terma Perkhidmatan ini (\"Terma\") mengawal penggunaan anda terhadap platform Theralink. Dengan mencipta akaun atau menggunakan perkhidmatan kami, anda bersetuju untuk terikat dengan Terma ini. Sila bacanya dengan teliti.",
+    "contactHeading": "Ada soalan tentang Terma ini?",
+    "contactSubheading": "Pasukan perundangan dan privasi kami sedia membantu.",
+    "contactLegalLabel": "Pertanyaan perundangan:",
+    "contactDataLabel": "Permintaan data:",
+    "contactGeneralLabel": "Umum:",
+    "footerPrivacyPolicy": "Dasar Privasi",
+    "footerCrisisResources": "Sumber Krisis",
+    "footerBackToApp": "Kembali ke Aplikasi",
+    "section1": {
+      "title": "1. Skop Platform",
+      "intro": "Theralink ialah alat sokongan kesejahteraan digital yang direka untuk membantu individu dengan pengawalan emosi, renungan dan latihan bantu diri berpandu antara sesi terapi. Theralink BUKAN perkhidmatan terapi, rawatan klinikal, perkhidmatan perubatan atau platform intervensi krisis.",
+      "para1": "Dengan menggunakan Theralink, anda mengakui bahawa:",
+      "bullet1": "Platform ini melengkapi tetapi tidak menggantikan terapi profesional, kaunseling atau penjagaan psikiatri.",
+      "bullet2": "Theralink ditujukan untuk individu yang mengalami kesukaran emosi atau psikologi yang ringan hingga sederhana.",
+      "bullet3": "Jika anda mengalami masalah kesihatan mental yang teruk atau kompleks, anda hendaklah mendapatkan sokongan profesional yang bertauliah."
+    },
+    "section2": {
+      "title": "2. Tanggungjawab Klinikal & Penafian Krisis",
+      "intro": "Theralink tidak memikul tanggungjawab klinikal ke atas mana-mana pengguna. Platform ini tidak menyediakan diagnosis, preskripsi atau penilaian klinikal.",
+      "sub1Heading": "Dalam kecemasan kesihatan mental atau situasi krisis:",
+      "sub1Bullet1": "Hubungi perkhidmatan kecemasan (cth., 999 di UK, 911 di AS).",
+      "sub1Bullet2": "Hubungi talian krisis seperti Samaritans (116 123 , UK) atau talian setara tempatan.",
+      "sub1Bullet3": "Pergi ke jabatan A&E / kecemasan yang terdekat.",
+      "sub2Heading": "Had penting:",
+      "sub2Bullet1": "Jika anda mendedahkan fikiran untuk membunuh diri, mencederakan diri, atau risiko segera kepada diri sendiri atau orang lain, Theralink akan mengarahkan anda kepada sumber krisis. Ini ialah ciri keselamatan, bukan intervensi klinikal.",
+      "sub2Bullet2": "Theralink tidak dapat menghubungi perkhidmatan kecemasan bagi pihak anda.",
+      "sub2Bullet3": "Ahli terapi di platform ini ialah profesional bebas. Theralink tidak menggaji ahli terapi dan tidak menerima sebarang liabiliti bagi nasihat, kelakuan atau keputusan profesional mana-mana ahli terapi yang menggunakan platform ini."
+    },
+    "section3": {
+      "title": "3. Perlindungan Data & Kerahsiaan",
+      "intro": "Privasi dan kerahsiaan anda diambil serius. Data kesihatan mental diklasifikasikan sebagai data Kategori Khas di bawah UK GDPR.",
+      "sub1Heading": "Cara kami melindungi data anda:",
+      "sub1Bullet1": "Semua data disulitkan semasa disimpan (AES-256) dan semasa transit (TLS 1.3).",
+      "sub1Bullet2": "Keselamatan Peringkat Baris (RLS) yang ketat memastikan hanya anda dan ahli terapi yang berhubung dengan anda boleh mengakses data anda.",
+      "sub1Bullet3": "Kami tidak menjual, menyewakan atau berkongsi data peribadi anda dengan pihak ketiga untuk tujuan pemasaran.",
+      "sub1Bullet4": "Log audit merekodkan semua akses kepada data sensitif bagi tujuan akauntabiliti.",
+      "sub2Heading": "Penyimpanan data:",
+      "sub2Bullet1": "Anda boleh meminta pemadaman akaun dan data anda pada bila-bila masa melalui Tetapan Profil.",
+      "sub2Bullet2": "Data analitik tertentu yang tanpa nama mungkin disimpan untuk penambahbaikan platform.",
+      "sub2Bullet3": "Untuk butiran penuh, lihat Dasar Privasi kami di theralinkapp.me/privacy-policy."
+    },
+    "section4": {
+      "title": "4. Tanggungjawab Pengguna",
+      "intro": "Dengan menggunakan Theralink, anda bersetuju untuk:",
+      "bullet1": "Menggunakan platform hanya untuk sokongan kesihatan mental peribadi dan bukan untuk sebarang tujuan yang menyalahi undang-undang.",
+      "bullet2": "Memberikan maklumat yang tepat semasa orientasi dan persediaan akaun.",
+      "bullet3": "Tidak berkongsi butiran log masuk anda dengan orang lain.",
+      "bullet4": "Tidak cuba mengakses data pengguna lain.",
+      "bullet5": "Mendapatkan sokongan profesional kecemasan jika keselamatan anda berisiko.",
+      "bullet6": "Melayan ahli komuniti lain dengan hormat dalam Bulatan Rakan Sebaya.",
+      "bullet7": "Tidak menggunakan platform untuk mengganggu, mengugut atau mencederakan orang lain.",
+      "para1": "Pelanggaran terma ini boleh mengakibatkan penggantungan atau penamatan akaun."
+    },
+    "section5": {
+      "title": "5. Sensitiviti Data Kesihatan Mental",
+      "intro": "Anda memahami dan bersetuju bahawa:",
+      "bullet1": "Maklumat yang anda kongsi di Theralink (semakan, catatan jurnal, perbualan sembang, penilaian) ialah data kesihatan mental yang sensitif.",
+      "bullet2": "Data ini diproses untuk menyediakan ciri sokongan yang diperibadikan.",
+      "bullet3": "Ahli terapi yang berhubung dengan anda (jika ada) boleh mengakses data yang anda kongsi dengan mereka sebagai sebahagian daripada hubungan terapeutik anda.",
+      "bullet4": "Cerapan yang dijana AI bukan penilaian klinikal dan tidak boleh dijadikan sandaran sedemikian.",
+      "bullet5": "Theralink menggunakan model AI yang memelihara privasi. Perbualan anda dengan Thera (teman AI) digunakan untuk memberikan respons dalam sesi sahaja."
+    },
+    "section6": {
+      "title": "6. Had Liabiliti",
+      "intro": "Setakat yang maksimum dibenarkan oleh undang-undang:",
+      "bullet1": "Theralink menyediakan platform \"sebagaimana adanya\" tanpa sebarang jenis waranti.",
+      "bullet2": "Theralink tidak bertanggungjawab ke atas sebarang tekanan emosi, kemudaratan atau hasil buruk yang timbul daripada penggunaan platform.",
+      "bullet3": "Theralink tidak bertanggungjawab ke atas kelakuan atau nasihat ahli terapi bebas di platform.",
+      "bullet4": "Jumlah liabiliti Theralink kepada anda bagi sebarang tuntutan tidak akan melebihi jumlah yang anda bayar untuk perkhidmatan dalam tempoh 12 bulan sebelumnya.",
+      "para1": "Had ini tidak terpakai di mana ia dilarang oleh undang-undang yang berkenaan (cth., dalam kes kecuaian besar atau penipuan)."
+    },
+    "section7": {
+      "title": "7. Undang-undang yang Mentadbir",
+      "intro": "Terma ini ditadbir oleh undang-undang England dan Wales. Sebarang pertikaian yang timbul daripada atau berkaitan dengan Terma ini tertakluk kepada bidang kuasa eksklusif mahkamah England dan Wales.",
+      "bullet1": "Jika mana-mana peruntukan Terma ini didapati tidak boleh dikuatkuasakan, peruntukan selebihnya akan terus berkuat kuasa sepenuhnya.",
+      "bullet2": "Kegagalan kami untuk menguatkuasakan sebarang hak atau peruntukan Terma ini tidak akan dianggap sebagai pengetepian hak tersebut.",
+      "bullet3": "Terma ini merupakan keseluruhan perjanjian antara anda dan Theralink berkenaan dengan penggunaan platform oleh anda."
+    }
+  },
+  "dpia": {
+    "pageTitle": "Penilaian Impak Perlindungan Data",
+    "pageDescription": "DPIA Theralink. Inventori data, asas sah, risiko dan mitigasi bagi pemprosesan data sokongan kesihatan mental di bawah UK GDPR.",
+    "backToTrust": "Kembali ke Kepercayaan & Keselamatan",
+    "title": "Penilaian Impak Perlindungan Data",
+    "lastReviewed": "Kali terakhir disemak: {{date}}",
+    "intro": "Oleh kerana Theralink memproses maklumat yang berkaitan dengan sokongan kesihatan mental, kami mengekalkan Penilaian Impak Perlindungan Data selaras dengan panduan Artikel 35 UK GDPR daripada ICO. Halaman ini ialah ringkasan untuk umum; dokumen dalaman penuh disemak sekurang-kurangnya setiap tahun.",
+    "section1": {
+      "title": "1. Skop pemprosesan",
+      "body": "Theralink ialah platform pengawalan kendiri berstruktur dan sokongan antara sesi yang digunakan oleh klien bersama, dan dengan persetujuan, ahli terapi mereka. Ia bukan perkhidmatan perubatan. Tanggungjawab klinikal kekal pada ahli terapi berlesen."
+    },
+    "section2": {
+      "title": "2. Inventori data",
+      "headerCategory": "Kategori data",
+      "headerPurpose": "Tujuan",
+      "headerRetention": "Penyimpanan",
+      "row1Category": "Akaun (e-mel, nama panggilan)",
+      "row1Purpose": "Pengesahan",
+      "row1Retention": "Sehingga akaun dipadam",
+      "row2Category": "Semakan mood / tekanan",
+      "row2Purpose": "Penjejakan pengawalan kendiri",
+      "row2Retention": "Sehingga akaun dipadam",
+      "row3Category": "Renungan, jurnal",
+      "row3Purpose": "Kandungan milik pengguna",
+      "row3Retention": "Sehingga akaun dipadam",
+      "row4Category": "Mesej ahli terapi, klien",
+      "row4Purpose": "Komunikasi antara sesi",
+      "row4Retention": "Sehingga mana-mana pihak memadamnya",
+      "row5Category": "Penilaian klinikal (PHQ-9, GAD-7, WHO-5)",
+      "row5Purpose": "Penjejakan hasil dengan persetujuan",
+      "row5Retention": "Sehingga akaun dipadam",
+      "row6Category": "Log audit akses ahli terapi",
+      "row6Purpose": "Akauntabiliti",
+      "row6Retention": "24 bulan",
+      "row7Category": "Pengebilan (ahli terapi sahaja)",
+      "row7Purpose": "Pengurusan langganan",
+      "row7Retention": "Seperti yang dikehendaki oleh undang-undang cukai"
+    },
+    "section3": {
+      "title": "3. Asas sah",
+      "bullet1": "<1>Persetujuan (Art. 6(1)(a) dan Art. 9(2)(a)):</1> Untuk penciptaan akaun, kandungan berkaitan kesihatan mental, dan perkongsian data dengan ahli terapi.",
+      "bullet2": "<1>Kontrak (Art. 6(1)(b)):</1> Untuk menyediakan perkhidmatan yang didaftarkan oleh pengguna.",
+      "bullet3": "<1>Kepentingan sah (Art. 6(1)(f)):</1> Keselamatan platform, pencegahan penyalahgunaan dan pengelogan audit.",
+      "bullet4": "<1>Obligasi undang-undang (Art. 6(1)(c)):</1> Membalas permintaan yang sah dan pemberitahuan pelanggaran."
+    },
+    "section4": {
+      "title": "4. Daftar risiko & mitigasi",
+      "likelihoodImpactLine": "Kebarangkalian: {{likelihood}} · Impak: {{impact}}",
+      "risk1": {
+        "risk": "Akses tanpa kebenaran kepada akaun atau kandungan klien",
+        "likelihood": "Rendah",
+        "impact": "Tinggi",
+        "mitigation1": "Keselamatan Peringkat Baris pada setiap jadual data pengguna",
+        "mitigation2": "Perlindungan kata laluan yang bocor (HIBP) dikuatkuasakan",
+        "mitigation3": "Pengesahan dua langkah tersedia untuk akaun ahli terapi",
+        "mitigation4": "Tiada pendaftaran tanpa nama; pengesahan token sesi yang eksplisit"
+      },
+      "risk2": {
+        "risk": "Ahli terapi melihat data klien yang salah",
+        "likelihood": "Sangat rendah",
+        "impact": "Tinggi",
+        "mitigation1": "Akses ahli terapi diantara melalui jadual hubungan `therapist_clients`",
+        "mitigation2": "Fungsi `SECURITY DEFINER` di sisi pelayan menguatkuasakan semakan akses",
+        "mitigation3": "Setiap bacaan sensitif ditulis ke log audit yang tidak boleh diubah"
+      },
+      "risk3": {
+        "risk": "Pelanggaran data penyedia",
+        "likelihood": "Rendah",
+        "impact": "Tinggi",
+        "mitigation1": "Senarai sub-pemproses yang terhad dan ditapis dengan SCC jika berkenaan",
+        "mitigation2": "AES-256 semasa disimpan, TLS 1.3 semasa transit",
+        "mitigation3": "Tindak balas insiden yang didokumenkan dengan pemberitahuan ICO dalam 72 jam"
+      },
+      "risk4": {
+        "risk": "Pemprosesan AI terhadap kandungan sensitif",
+        "likelihood": "Sederhana",
+        "impact": "Sederhana",
+        "mitigation1": "Tiada latihan menggunakan data pengguna",
+        "mitigation2": "Permintaan dihalakan melalui Lovable AI Gateway di bawah SCC",
+        "mitigation3": "Ciri AI adalah secara pilihan masuk dan diterangkan dalam bahasa mudah"
+      },
+      "risk5": {
+        "risk": "Salah guna platform untuk sokongan krisis",
+        "likelihood": "Sederhana",
+        "impact": "Tinggi",
+        "mitigation1": "Penafian berterusan bahawa Theralink bukan perkhidmatan krisis",
+        "mitigation2": "Pengesanan kata kunci menghalakan pengguna ke sumber kecemasan tempatan di /get-help",
+        "mitigation3": "Pintu persetujuan keselamatan wajib semasa orientasi"
+      }
+    },
+    "section5": {
+      "title": "5. Risiko sisa",
+      "body": "Selepas mitigasi di atas, risiko sisa dinilai sebagai <1>rendah</1>. Jurang terbesar yang masih ada ialah ketiadaan laporan ujian penembusan bebas; menangani perkara ini ada dalam pelan hala tuju keselamatan kami."
+    },
+    "section6": {
+      "title": "6. Semakan",
+      "body": "DPIA ini disemak sekurang-kurangnya setiap tahun, dan setiap kali perubahan material dibuat kepada pemprosesan (cth. sub-pemproses baharu, kategori data baharu, ciri baharu yang mengubah asas sah)."
+    },
+    "section7": {
+      "title": "7. Hubungi",
+      "contactLabel": "Kenalan Perlindungan Data:"
+    }
+  },
+  "incidentResponse": {
+    "pageTitle": "Dasar Tindak Balas Insiden",
+    "pageDescription": "Cara Theralink mengesan, bertindak balas dan memaklumkan pengguna tentang insiden keselamatan atau data, selaras dengan kewajipan pemberitahuan 72 jam UK GDPR.",
+    "backToTrust": "Kembali ke Kepercayaan & Keselamatan",
+    "title": "Dasar Tindak Balas Insiden",
+    "lastReviewed": "Kali terakhir disemak: {{date}}",
+    "section1": {
+      "title": "1. Tujuan",
+      "body": "Dasar ini menerangkan cara Theralink mengesan, membendung, menyiasat dan memaklumkan pihak berkepentingan tentang insiden keselamatan atau data peribadi. Ia wujud supaya ahli terapi dan klien tahu dengan tepat apa yang boleh dijangka jika berlaku masalah."
+    },
+    "section2": {
+      "title": "2. Apa yang dikira sebagai insiden",
+      "bullet1": "Akses, pendedahan, pengubahan atau kehilangan data peribadi tanpa kebenaran.",
+      "bullet2": "Kompromi sistem pengesahan atau akaun ahli terapi.",
+      "bullet3": "Gangguan perkhidmatan yang berlangsung lebih daripada 30 minit.",
+      "bullet4": "Penemuan kelemahan perisian yang boleh membawa kepada mana-mana perkara di atas."
+    },
+    "section3": {
+      "title": "3. Pengesanan",
+      "intro": "Insiden dikesan melalui:",
+      "bullet1": "Pemantauan platform automatik dan penjejakan ralat.",
+      "bullet2": "Imbasan keselamatan berkala dan pemeriksaan pangkalan data.",
+      "bullet3": "Semakan log audit bagi operasi sensitif (akses data ahli terapi, pemadaman akaun, perubahan peranan).",
+      "bullet4": "Laporan daripada pengguna atau penyelidik luar melalui <1>info@theralinkapp.me</1> atau <2>halaman pendedahan bertanggungjawab kami</2>."
+    },
+    "section4": {
+      "title": "4. Garis masa tindak balas",
+      "bullet1": "<1>Dalam masa 1 jam selepas pengesanan:</1> Saring laporan, klasifikasikan tahap keterukan, dan mula membendung.",
+      "bullet2": "<1>Dalam masa 24 jam:</1> Kenal pasti skop, pengguna yang terjejas dan punca utama.",
+      "bullet3": "<1>Dalam masa 72 jam selepas menyedari pelanggaran data peribadi yang layak:</1> Maklumkan Pejabat Pesuruhjaya Maklumat UK (ICO) jika dikehendaki di bawah Artikel 33 UK GDPR.",
+      "bullet4": "<1>Tanpa kelewatan yang tidak wajar:</1> Maklumkan pengguna yang terjejas secara terus (e-mel dan dalam aplikasi) jika insiden itu berkemungkinan mengakibatkan risiko tinggi kepada hak dan kebebasan mereka (Artikel 34)."
+    },
+    "section5": {
+      "title": "5. Pembendungan & pemulihan",
+      "bullet1": "Batalkan kelayakan yang terkompromi dan tukar sebarang kunci atau token yang terjejas.",
+      "bullet2": "Tampal kelemahan asas dan sahkan dengan ujian semula.",
+      "bullet3": "Pulihkan perkhidmatan daripada sandaran yang bersih jika integriti data dipersoalkan. Sandaran harian disimpan dengan pemulihan titik masa pada infrastruktur terurus.",
+      "bullet4": "Pelihara bukti untuk semakan selepas insiden."
+    },
+    "section6": {
+      "title": "6. Komunikasi",
+      "body": "Komunikasi kepada pengguna akan menyatakan, dalam bahasa mudah: apa yang berlaku, data apa yang terlibat, apa yang telah kami lakukan, apa yang kami minta pengguna lakukan, dan cara menghubungi kami dengan soalan. Kami tidak akan memperkecilkannya. Kami tidak akan melewatkan pendedahan untuk menjaga reputasi."
+    },
+    "section7": {
+      "title": "7. Semakan selepas insiden",
+      "body": "Dalam masa 14 hari selepas penyelesaian, kami menjalankan semakan tanpa menyalahkan dan mengemas kini kawalan, kod, pemantauan atau dasar ini untuk mencegah berulangnya insiden. Ringkasan yang telah disunting ditambah ke daftar insiden dalaman kami."
+    },
+    "section8": {
+      "title": "8. Hubungi",
+      "body": "Kebimbangan keselamatan atau privasi: <1>info@theralinkapp.me</1>. Butiran pendedahan bertanggungjawab di <2>halaman pendedahan bertanggungjawab kami</2>."
+    }
+  },
+  "safeguardingPolicy": {
+    "downloadPdf": "Muat Turun PDF",
+    "title": "Dasar Perlindungan",
+    "effectiveDate": "Tarikh Berkuat Kuasa: {{date}}",
+    "section1": {
+      "title": "1. Tujuan",
+      "body": "Dasar ini menetapkan pendekatan Theralink dalam melindungi pengguna yang mungkin berisiko dicederakan. Theralink ialah alat sokongan berstruktur, <1>bukan perkhidmatan krisis</1>, tetapi kami mengambil serius tanggungjawab penjagaan kami."
+    },
+    "crisisResources": {
+      "title": "Sumber krisis untuk negara anda",
+      "body": "Pilih negara anda untuk melihat talian krisis yang terpakai untuk anda. Theralink tidak sekali-kali mengumpul lokasi tepat anda; pilihan dibuat secara manual dan anda boleh mengubahnya pada bila-bila masa."
+    },
+    "section2": {
+      "title": "2. Skop",
+      "body": "Dasar ini terpakai kepada semua pengguna, ahli terapi, moderator dan kakitangan yang berinteraksi dengan platform Theralink."
+    },
+    "section3": {
+      "title": "3. Pengesanan Krisis Automatik",
+      "intro": "Theralink melaksanakan pemantauan automatik untuk mengesan petunjuk krisis:",
+      "bullet1": "Kata kunci dan frasa yang dikaitkan dengan mencederakan diri atau idea untuk membunuh diri dalam semakan dan catatan jurnal",
+      "bullet2": "Skor mood rendah yang berterusan (mood ≤ 2 selama 3+ hari berturut-turut)",
+      "bullet3": "Tag perasaan berkaitan krisis yang dipilih secara eksplisit semasa semakan",
+      "whenDetected": "Apabila dikesan, platform dengan serta-merta:",
+      "detectedBullet1": "Memaparkan sumber krisis untuk negara yang dipilih oleh pengguna (Theralink tidak sekali-kali mengumpul lokasi tepat). Talian kebangsaan yang disahkan ditunjukkan jika kami memilikinya, dan pautan ke direktori talian bantuan antarabangsa di tempat lain",
+      "detectedBullet2": "Membangkitkan bendera risiko yang boleh dilihat oleh ahli terapi yang berhubung dengan pengguna, jika ada. Ini ialah gesaan usaha terbaik untuk disemak oleh ahli terapi, bukan pemantauan masa nyata, dan mungkin dilihat beberapa jam atau hari kemudian",
+      "detectedBullet3": "Menawarkan akses kepada alat membumikan diri Tenang Kecemasan"
+    },
+    "section4": {
+      "title": "4. Tanggungjawab Ahli Terapi",
+      "intro": "Ahli terapi yang menggunakan Theralink mengekalkan <1>tanggungjawab klinikal sepenuhnya</1> ke atas klien mereka:",
+      "bullet1": "Menyemak bendera risiko dengan segera apabila dimaklumkan",
+      "bullet2": "Mengekalkan prosedur perlindungan mereka sendiri selaras dengan badan profesional dan pengawal selia yang terpakai di tempat mereka beramal",
+      "bullet3": "Meningkatkan kebimbangan melalui rangka kerja tadbir urus klinikal mereka sendiri",
+      "bullet4": "Mendokumenkan tindakan perlindungan dalam rekod profesional mereka sendiri"
+    },
+    "section5": {
+      "title": "5. Tanggungjawab Moderator",
+      "intro": "Moderator Bulatan Rakan Sebaya mesti:",
+      "bullet1": "Melengkapkan latihan kesedaran perlindungan sebelum memoderasi",
+      "bullet2": "Campur tangan jika peserta mendedahkan risiko kemudaratan semasa sesi",
+      "bullet3": "Mengarahkan peserta kepada sumber krisis dan melaporkan insiden melalui log moderasi",
+      "bullet4": "Tidak sekali-kali cuba memberikan terapi atau nasihat klinikal dalam bulatan"
+    },
+    "section6": {
+      "title": "6. Had Platform",
+      "intro": "Theralink <1>bukan perkhidmatan krisis</1>. Platform ini:",
+      "bullet1": "Tidak memantau kandungan pengguna secara masa nyata. Bendera risiko disemak oleh ahli terapi apabila mereka bekerja seterusnya, bukan dengan serta-merta",
+      "bullet2": "Tidak menggantikan pertimbangan klinikal profesional",
+      "bullet3": "Tidak dapat membuat rujukan perkhidmatan kecemasan bagi pihak pengguna",
+      "bullet4": "Bergantung pada pengesanan automatik yang mungkin tidak menangkap semua situasi"
+    },
+    "section7": {
+      "title": "7. Data dan Kerahsiaan",
+      "intro": "Kebimbangan perlindungan dikendalikan dengan kerahsiaan yang ketat. Maklumat dikongsi hanya:",
+      "bullet1": "Dengan ahli terapi yang berhubung dengan pengguna",
+      "bullet2": "Dengan perkhidmatan kecemasan jika terdapat ancaman segera terhadap nyawa (seperti yang dikehendaki oleh undang-undang)",
+      "bullet3": "Seperti yang dikehendaki oleh obligasi undang-undang atau kawal selia"
+    },
+    "section8": {
+      "title": "8. Kanak-kanak dan Golongan Muda",
+      "body": "Theralink tidak ditujukan untuk pengguna di bawah umur 18 tahun. Jika kami mendapati seseorang pengguna berumur di bawah 18 tahun, akaun mereka akan digantung dan langkah sewajarnya akan diambil selaras dengan perundangan perlindungan yang terpakai di negara pengguna."
+    },
+    "section9": {
+      "title": "9. United Kingdom",
+      "body": "Bahagian ini terpakai kepada pengguna dan ahli terapi di United Kingdom. Di tempat lain, bahagian umum di atas terpakai dan perkhidmatan, pengawal selia dan perundangan kebangsaan anda sendiri mengambil tempatnya.",
+      "bullet1": "Perkhidmatan kecemasan: 999. Bantuan perubatan bukan kecemasan NHS: 111.",
+      "bullet2": "Samaritans: hubungi 116 123, percuma, 24 jam sehari, setiap hari.",
+      "bullet3": "Shout: hantar teks SHOUT ke 85258 untuk sokongan teks percuma 24 jam.",
+      "bullet4": "Ahli terapi di UK dijangka mematuhi keperluan perlindungan badan profesional mereka, seperti BACP, UKCP atau BPS.",
+      "bullet5": "Perundangan perlindungan UK, termasuk Children Act 1989 dan 2004 serta Care Act 2014, terpakai kepada kebimbangan yang dibangkitkan tentang pengguna di UK.",
+      "bullet6": "Kebimbangan perlindungan data di UK boleh dibangkitkan kepada Pejabat Pesuruhjaya Maklumat (ICO).",
+      "outsideUk": "Jika anda berada di luar UK, gunakan pemilih negara di atas untuk melihat talian krisis yang terpakai di tempat anda."
+    },
+    "section10": {
+      "title": "10. Semakan",
+      "body": "Dasar ini disemak setiap tahun dan dikemas kini mengikut keperluan untuk mencerminkan perubahan dalam perundangan, keupayaan platform, atau panduan amalan terbaik daripada pengawal selia dan badan profesional yang berkaitan."
+    },
+    "section11": {
+      "title": "11. Hubungi",
+      "email": "E-mel: <1>info@theralinkapp.me</1>",
+      "location": "Lokasi: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Dasar Perlindungan",
+      "effectiveDateLine": "Tarikh Berkuat Kuasa: {{date}}",
+      "section1Title": "1. Tujuan",
+      "section1Body": "Dasar ini menetapkan pendekatan Theralink dalam melindungi pengguna yang mungkin berisiko dicederakan. Theralink ialah alat sokongan berstruktur, bukan perkhidmatan krisis, tetapi kami mengambil serius tanggungjawab penjagaan kami.",
+      "section2Title": "2. Skop",
+      "section2Body": "Dasar ini terpakai kepada semua pengguna, ahli terapi, moderator dan kakitangan yang berinteraksi dengan platform Theralink.",
+      "section3Title": "3. Pengesanan Krisis Automatik",
+      "section3Intro": "Theralink melaksanakan pemantauan automatik untuk mengesan petunjuk krisis:",
+      "section3Bullet1": "• Kata kunci dan frasa yang dikaitkan dengan mencederakan diri atau idea untuk membunuh diri dalam semakan dan catatan jurnal",
+      "section3Bullet2": "• Skor mood rendah yang berterusan (mood ≤ 2 selama 3+ hari berturut-turut)",
+      "section3Bullet3": "• Tag perasaan berkaitan krisis yang dipilih secara eksplisit semasa semakan",
+      "section3WhenDetected": "Apabila dikesan, platform dengan serta-merta:",
+      "section3DetectedBullet1": "• Memaparkan sumber krisis untuk negara yang dipilih oleh pengguna, atau direktori talian bantuan antarabangsa",
+      "section3DetectedBullet2": "• Membangkitkan bendera risiko yang boleh dilihat oleh ahli terapi yang berhubung (usaha terbaik, bukan pemantauan masa nyata)",
+      "section3DetectedBullet3": "• Menawarkan akses kepada alat membumikan diri Tenang Kecemasan",
+      "section4Title": "4. Tanggungjawab Ahli Terapi",
+      "section4Intro": "Ahli terapi yang menggunakan Theralink mengekalkan tanggungjawab klinikal sepenuhnya ke atas klien mereka. Secara khusus:",
+      "section4Bullet1": "• Menyemak bendera risiko dengan segera apabila dimaklumkan",
+      "section4Bullet2": "• Mengekalkan prosedur perlindungan mereka sendiri selaras dengan badan profesional dan pengawal selia yang terpakai di tempat mereka beramal",
+      "section4Bullet3": "• Meningkatkan kebimbangan melalui rangka kerja tadbir urus klinikal mereka sendiri",
+      "section4Bullet4": "• Mendokumenkan tindakan perlindungan dalam rekod profesional mereka sendiri",
+      "section5Title": "5. Tanggungjawab Moderator",
+      "section5Intro": "Moderator Bulatan Rakan Sebaya mesti:",
+      "section5Bullet1": "• Melengkapkan latihan kesedaran perlindungan sebelum memoderasi",
+      "section5Bullet2": "• Campur tangan jika peserta mendedahkan risiko kemudaratan semasa sesi",
+      "section5Bullet3": "• Mengarahkan peserta kepada sumber krisis dan melaporkan insiden melalui log moderasi",
+      "section5Bullet4": "• Tidak sekali-kali cuba memberikan terapi atau nasihat klinikal dalam bulatan",
+      "section6Title": "6. Had Platform",
+      "section6Intro": "Theralink bukan perkhidmatan krisis. Platform ini:",
+      "section6Bullet1": "• Tidak dapat menjamin pemantauan masa nyata terhadap semua kandungan pengguna",
+      "section6Bullet2": "• Tidak menggantikan pertimbangan klinikal profesional",
+      "section6Bullet3": "• Tidak dapat membuat rujukan perkhidmatan kecemasan bagi pihak pengguna",
+      "section6Bullet4": "• Bergantung pada pengesanan automatik yang mungkin tidak menangkap semua situasi",
+      "section7Title": "7. Data dan Kerahsiaan",
+      "section7Intro": "Kebimbangan perlindungan dikendalikan dengan kerahsiaan yang ketat. Maklumat dikongsi hanya:",
+      "section7Bullet1": "• Dengan ahli terapi yang berhubung dengan pengguna",
+      "section7Bullet2": "• Dengan perkhidmatan kecemasan jika terdapat ancaman segera terhadap nyawa (seperti yang dikehendaki oleh undang-undang)",
+      "section7Bullet3": "• Seperti yang dikehendaki oleh obligasi undang-undang atau kawal selia",
+      "section8Title": "8. Kanak-kanak dan Golongan Muda",
+      "section8Body": "Theralink tidak ditujukan untuk pengguna di bawah umur 18 tahun. Jika kami mendapati seseorang pengguna berumur di bawah 18 tahun, akaun mereka akan digantung dan langkah sewajarnya akan diambil selaras dengan perundangan perlindungan yang terpakai di negara pengguna.",
+      "section9Title": "9. United Kingdom",
+      "section9Intro": "Bahagian ini terpakai kepada pengguna dan ahli terapi di United Kingdom. Di tempat lain, bahagian umum di atas terpakai dan perkhidmatan, pengawal selia dan perundangan kebangsaan anda sendiri mengambil tempatnya.",
+      "section9Bullet1": "• Perkhidmatan kecemasan: 999. Bantuan perubatan bukan kecemasan NHS: 111.",
+      "section9Bullet2": "• Samaritans: hubungi 116 123, percuma, 24 jam sehari, setiap hari.",
+      "section9Bullet3": "• Shout: hantar teks SHOUT ke 85258 untuk sokongan teks percuma 24 jam.",
+      "section9Bullet4": "• Ahli terapi di UK dijangka mematuhi keperluan perlindungan badan profesional mereka, seperti BACP, UKCP atau BPS.",
+      "section9Bullet5": "• Perundangan perlindungan UK, termasuk Children Act 1989 dan 2004 serta Care Act 2014, terpakai kepada kebimbangan yang dibangkitkan tentang pengguna di UK.",
+      "section9Bullet6": "• Kebimbangan perlindungan data di UK boleh dibangkitkan kepada Pejabat Pesuruhjaya Maklumat (ICO).",
+      "section10Title": "10. Semakan",
+      "section10Body": "Dasar ini disemak setiap tahun dan dikemas kini mengikut keperluan untuk mencerminkan perubahan dalam perundangan, keupayaan platform, atau panduan amalan terbaik daripada pengawal selia dan badan profesional yang berkaitan.",
+      "section11Title": "11. Hubungi",
+      "section11Line1": "Kebimbangan perlindungan: info@theralinkapp.me",
+      "section11Line2": "Lokasi: United Kingdom",
+      "footerLine": "Theralink. Dasar Perlindungan. Halaman {{page}} daripada {{total}}"
+    }
+  },
+  "responsibleDisclosure": {
+    "pageTitle": "Pendedahan Bertanggungjawab",
+    "pageDescription": "Cara melaporkan kelemahan keselamatan dalam Theralink, apa yang boleh dijangka, dan peraturan ujian perlindungan selamat kami.",
+    "backToTrust": "Kembali ke Kepercayaan & Keselamatan",
+    "title": "Pendedahan Bertanggungjawab",
+    "lastReviewed": "Kali terakhir disemak: {{date}}",
+    "section1": {
+      "title": "Cara melaporkan",
+      "body": "E-mel <1>info@theralinkapp.me</1> dengan butiran sebarang kelemahan keselamatan yang anda temui. Sertakan URL atau titik akhir yang terjejas, langkah untuk menghasilkan semula, dan impak yang anda percaya ia ada. Tangkapan skrin atau rakaman ringkas membantu."
+    },
+    "section2": {
+      "title": "Apa yang boleh dijangka",
+      "bullet1": "Kami mengakui setiap laporan dalam masa 72 jam.",
+      "bullet2": "Kami menyiasat dengan niat baik dan memastikan anda dikemas kini sementara kami mengusahakan pembaikan.",
+      "bullet3": "Kami akan memberikan penghargaan kepada anda secara terbuka jika anda mahu, sebaik sahaja isu itu diselesaikan."
+    },
+    "section3": {
+      "title": "Peraturan ujian",
+      "body": "Theralink menyimpan data kesihatan mental yang sensitif, jadi sila jangan jalankan ujian yang boleh merosotkan perkhidmatan untuk pengguna sebenar. Ini bermakna tiada imbasan automatik terhadap titik akhir yang disahkan, tiada ujian penafian perkhidmatan, tiada kejuruteraan sosial terhadap kakitangan atau ahli terapi, dan tiada akses kepada, pengubahsuaian atau penyimpanan data orang lain. Gunakan akaun ujian anda sendiri jika boleh."
+    },
+    "section4": {
+      "title": "Dasar boleh dibaca mesin",
+      "body": "Butiran hubungan yang sama diterbitkan dalam fail keselamatan boleh dibaca mesin kami di <1>/.well-known/security.txt</1>. Proses pengendalian insiden penuh kami terdapat dalam <2>Dasar Tindak Balas Insiden</2>."
+    }
+  },
+  "acceptableUsePolicy": {
+    "downloadPdf": "Muat Turun PDF",
+    "title": "Dasar Penggunaan Boleh Terima",
+    "effectiveDate": "Tarikh Berkuat Kuasa: {{date}}",
+    "section1": {
+      "title": "1. Tujuan",
+      "body": "Dasar Penggunaan Boleh Terima (\"AUP\") ini mentakrifkan peraturan dan jangkaan untuk semua pengguna platform Theralink. Ia wujud untuk mengekalkan persekitaran yang selamat, menyokong dan profesional untuk semua orang."
+    },
+    "section2": {
+      "title": "2. Skop",
+      "body": "Dasar ini terpakai kepada semua pengguna termasuk individu, ahli terapi, moderator dan pentadbir organisasi."
+    },
+    "section3": {
+      "title": "3. Penggunaan Boleh Terima",
+      "intro": "Anda boleh menggunakan Theralink untuk:",
+      "bullet1": "Melengkapkan semakan, renungan dan catatan jurnal untuk pengawalan emosi peribadi",
+      "bullet2": "Mengambil bahagian dalam Bulatan Sokongan Rakan Sebaya dengan cara yang hormat",
+      "bullet3": "Menggunakan laluan berpandu dan sumber perpustakaan kemahiran untuk pembangunan diri",
+      "bullet4": "Berkomunikasi dengan ahli terapi anda melalui platform",
+      "bullet5": "Mengurus amalan terapi anda (ahli terapi)"
+    },
+    "section4": {
+      "title": "4. Kelakuan yang Dilarang",
+      "intro": "Anda tidak boleh:",
+      "bullet1": "Menggunakan platform untuk mengganggu, membuli, mengugut atau menakut-nakutkan pengguna lain",
+      "bullet2": "Berkongsi maklumat peribadi pengguna lain tanpa persetujuan",
+      "bullet3": "Menyiarkan kandungan yang menggalakkan mencederakan diri, keganasan atau aktiviti haram",
+      "bullet4": "Memberikan gambaran palsu tentang identiti atau kelayakan profesional anda",
+      "bullet5": "Menggunakan platform untuk permintaan komersial yang tidak berkaitan dengan perkhidmatan terapeutik",
+      "bullet6": "Cuba mengakses data pengguna lain atau memintas langkah keselamatan",
+      "bullet7": "Menggunakan skrip automatik, bot atau pengikis pada platform",
+      "bullet8": "Memuat naik fail atau kod berniat jahat",
+      "bullet9": "Menggunakan ciri AI untuk menjana kandungan yang memudaratkan, mengelirukan atau berbahaya dari segi klinikal"
+    },
+    "section5": {
+      "title": "5. Kelakuan dalam Bulatan Rakan Sebaya",
+      "intro": "Dalam Bulatan Sokongan Rakan Sebaya, peraturan tambahan terpakai:",
+      "bullet1": "Hormati kerahsiaan. Jangan kongsi apa yang didedahkan oleh orang lain di luar bulatan",
+      "bullet2": "Jangan menawarkan nasihat klinikal jika anda bukan profesional yang bertauliah",
+      "bullet3": "Patuhi arahan moderator",
+      "bullet4": "Gunakan pernyataan \"Saya\" dan elakkan bahasa yang konfrontasi"
+    },
+    "section6": {
+      "title": "6. Piawaian Kandungan",
+      "intro": "Semua kandungan yang anda cipta tidak boleh mengandungi:",
+      "bullet1": "Ucapan kebencian atau kandungan diskriminasi",
+      "bullet2": "Kandungan seksual yang eksplisit",
+      "bullet3": "Kandungan yang melanggar hak harta intelek",
+      "bullet4": "Spam atau kandungan berulang yang mengganggu"
+    },
+    "section7": {
+      "title": "7. Penguatkuasaan",
+      "intro": "Pelanggaran dasar ini boleh mengakibatkan:",
+      "bullet1": "Amaran rasmi",
+      "bullet2": "Penggantungan sementara ciri akaun",
+      "bullet3": "Penyingkiran daripada Bulatan Sokongan Rakan Sebaya",
+      "bullet4": "Penamatan akaun secara kekal",
+      "bullet5": "Laporan kepada pihak berkuasa yang berkaitan jika dikehendaki oleh undang-undang",
+      "closing": "Theralink mengendalikan <1>sistem tiga amaran</1> untuk pelanggaran yang tidak kritikal. Pelanggaran serius (cth. ugutan keganasan, penipuan kelayakan) boleh mengakibatkan penamatan serta-merta."
+    },
+    "section8": {
+      "title": "8. Melaporkan Pelanggaran",
+      "body": "Jika anda menyaksikan pelanggaran, laporkannya kepada <1>info@theralinkapp.me</1> atau melalui sistem laporan moderasi dalam aplikasi. Semua laporan disemak secara sulit."
+    },
+    "section9": {
+      "title": "9. Perubahan kepada Dasar Ini",
+      "body": "Kami mungkin mengemas kini AUP ini dari semasa ke semasa. Perubahan material akan dimaklumkan melalui platform. Penggunaan berterusan merupakan penerimaan dasar yang dikemas kini."
+    },
+    "section10": {
+      "title": "10. Hubungi",
+      "email": "E-mel: <1>info@theralinkapp.me</1>",
+      "location": "Lokasi: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Dasar Penggunaan Boleh Terima",
+      "effectiveDateLine": "Tarikh Berkuat Kuasa: {{date}}",
+      "section1Title": "1. Tujuan",
+      "section1Body": "Dasar Penggunaan Boleh Terima (\"AUP\") ini mentakrifkan peraturan dan jangkaan untuk semua pengguna platform Theralink. Ia wujud untuk mengekalkan persekitaran yang selamat, menyokong dan profesional untuk semua orang.",
+      "section2Title": "2. Skop",
+      "section2Body": "Dasar ini terpakai kepada semua pengguna termasuk individu, ahli terapi, moderator dan pentadbir organisasi.",
+      "section3Title": "3. Penggunaan Boleh Terima",
+      "section3Intro": "Anda boleh menggunakan Theralink untuk:",
+      "section3Bullet1": "• Melengkapkan semakan, renungan dan catatan jurnal untuk pengawalan emosi peribadi",
+      "section3Bullet2": "• Mengambil bahagian dalam Bulatan Sokongan Rakan Sebaya dengan cara yang hormat",
+      "section3Bullet3": "• Menggunakan laluan berpandu dan sumber perpustakaan kemahiran untuk pembangunan diri",
+      "section3Bullet4": "• Berkomunikasi dengan ahli terapi anda melalui platform",
+      "section3Bullet5": "• Mengurus amalan terapi anda (ahli terapi)",
+      "section4Title": "4. Kelakuan yang Dilarang",
+      "section4Intro": "Anda tidak boleh:",
+      "section4Bullet1": "• Menggunakan platform untuk mengganggu, membuli, mengugut atau menakut-nakutkan pengguna lain",
+      "section4Bullet2": "• Berkongsi maklumat peribadi pengguna lain tanpa persetujuan",
+      "section4Bullet3": "• Menyiarkan kandungan yang menggalakkan mencederakan diri, keganasan atau aktiviti haram",
+      "section4Bullet4": "• Memberikan gambaran palsu tentang identiti atau kelayakan profesional anda",
+      "section4Bullet5": "• Menggunakan platform untuk permintaan komersial yang tidak berkaitan dengan perkhidmatan terapeutik",
+      "section4Bullet6": "• Cuba mengakses data pengguna lain atau memintas langkah keselamatan",
+      "section4Bullet7": "• Menggunakan skrip automatik, bot atau pengikis pada platform",
+      "section4Bullet8": "• Memuat naik fail atau kod berniat jahat",
+      "section4Bullet9": "• Menggunakan ciri AI untuk menjana kandungan yang memudaratkan, mengelirukan atau berbahaya dari segi klinikal",
+      "section5Title": "5. Kelakuan dalam Bulatan Rakan Sebaya",
+      "section5Intro": "Dalam Bulatan Sokongan Rakan Sebaya, peraturan tambahan terpakai:",
+      "section5Bullet1": "• Hormati kerahsiaan. Jangan kongsi apa yang didedahkan oleh orang lain di luar bulatan",
+      "section5Bullet2": "• Jangan menawarkan nasihat klinikal jika anda bukan profesional yang bertauliah",
+      "section5Bullet3": "• Patuhi arahan moderator",
+      "section5Bullet4": "• Gunakan pernyataan \"Saya\" dan elakkan bahasa yang konfrontasi",
+      "section6Title": "6. Piawaian Kandungan",
+      "section6Intro": "Semua kandungan yang anda cipta (catatan jurnal, renungan, mesej bulatan) tidak boleh mengandungi:",
+      "section6Bullet1": "• Ucapan kebencian atau kandungan diskriminasi",
+      "section6Bullet2": "• Kandungan seksual yang eksplisit",
+      "section6Bullet3": "• Kandungan yang melanggar hak harta intelek",
+      "section6Bullet4": "• Spam atau kandungan berulang yang mengganggu",
+      "section7Title": "7. Penguatkuasaan",
+      "section7Intro": "Pelanggaran dasar ini boleh mengakibatkan:",
+      "section7Bullet1": "• Amaran rasmi",
+      "section7Bullet2": "• Penggantungan sementara ciri akaun",
+      "section7Bullet3": "• Penyingkiran daripada Bulatan Sokongan Rakan Sebaya",
+      "section7Bullet4": "• Penamatan akaun secara kekal",
+      "section7Bullet5": "• Laporan kepada pihak berkuasa yang berkaitan jika dikehendaki oleh undang-undang",
+      "section7Closing": "Theralink mengendalikan sistem tiga amaran untuk pelanggaran yang tidak kritikal. Pelanggaran serius (cth. ugutan keganasan, penipuan kelayakan) boleh mengakibatkan penamatan serta-merta.",
+      "section8Title": "8. Melaporkan Pelanggaran",
+      "section8Body": "Jika anda menyaksikan pelanggaran dasar ini, laporkannya kepada info@theralinkapp.me atau melalui sistem laporan moderasi dalam aplikasi. Semua laporan disemak secara sulit.",
+      "section9Title": "9. Perubahan kepada Dasar Ini",
+      "section9Body": "Kami mungkin mengemas kini AUP ini dari semasa ke semasa. Perubahan material akan dimaklumkan melalui platform. Penggunaan berterusan merupakan penerimaan dasar yang dikemas kini.",
+      "section10Title": "10. Hubungi",
+      "section10Line1": "E-mel: info@theralinkapp.me",
+      "section10Line2": "Lokasi: United Kingdom",
+      "footerLine": "Theralink. Dasar Penggunaan Boleh Terima. Halaman {{page}} daripada {{total}}"
+    }
+  },
+  "dataProcessingAgreement": {
+    "downloadPdf": "Muat Turun PDF",
+    "title": "Perjanjian Pemprosesan Data",
+    "effectiveDate": "Tarikh Berkuat Kuasa: {{date}}",
+    "section1": {
+      "title": "1. Pihak-pihak",
+      "intro": "Perjanjian Pemprosesan Data (\"DPA\") ini dimeterai antara:",
+      "bullet1": "<1>Ahli Terapi</1> (\"Pengawal Data\"), iaitu profesional berdaftar yang menggunakan Theralink untuk mengurus hubungan dengan klien.",
+      "bullet2": "<1>Theralink</1> (\"Pemproses Data\"), iaitu platform yang dikendalikan dari United Kingdom yang memproses data peribadi bagi pihak Pengawal."
+    },
+    "section2": {
+      "title": "2. Takrifan",
+      "body": "\"Data Peribadi\", \"Pemprosesan\", \"Subjek Data\", \"Sub-pemproses\" dan \"Pihak Berkuasa Penyeliaan\" mempunyai makna yang diberikan dalam <1>UK GDPR</1> dan <3>Akta Perlindungan Data 2018</3>."
+    },
+    "section3": {
+      "title": "3. Skop dan Tujuan",
+      "body1": "Theralink memproses data peribadi semata-mata bagi tujuan menyediakan portal ahli terapi, termasuk: pengurusan hubungan klien, nota sesi, penjadualan, penjejakan hasil, dan persediaan sesi berbantukan AI.",
+      "body2": "<1>Subjek data:</1> Klien ahli terapi yang berdaftar di platform Theralink.",
+      "body3": "<1>Kategori data:</1> Nama, e-mel, data semakan mood, catatan jurnal, nota sesi, skor penilaian, dan komunikasi antara ahli terapi dan klien."
+    },
+    "section4": {
+      "title": "4. Obligasi Pemproses",
+      "intro": "Theralink hendaklah:",
+      "bullet1": "Memproses data peribadi hanya atas arahan yang didokumenkan daripada Pengawal.",
+      "bullet2": "Memastikan orang yang diberi kuasa untuk memproses data peribadi terikat dengan obligasi kerahsiaan.",
+      "bullet3Intro": "Melaksanakan langkah teknikal dan organisasi yang sewajarnya menurut Artikel 32 UK GDPR:",
+      "bullet3Sub1": "Penyulitan AES-256 semasa disimpan dan TLS 1.3 semasa transit",
+      "bullet3Sub2": "Keselamatan Peringkat Baris yang memastikan pengasingan data antara ahli terapi dan klien",
+      "bullet3Sub3": "Penilaian keselamatan dan pengauditan akses yang berkala",
+      "bullet4": "Tidak melantik pemproses lain tanpa kebenaran bertulis terlebih dahulu.",
+      "bullet5": "Membantu Pengawal dalam membalas permintaan subjek data (akses, pembetulan, pemadaman, kebolehpindahan).",
+      "bullet6": "Memadam atau memulangkan semua data peribadi apabila perjanjian ditamatkan, melainkan penyimpanan dikehendaki oleh undang-undang.",
+      "bullet7": "Menyediakan semua maklumat yang perlu untuk menunjukkan pematuhan dan membenarkan audit."
+    },
+    "section5": {
+      "title": "5. Sub-pemproses",
+      "intro": "Theralink menggunakan kategori sub-pemproses berikut:",
+      "bullet1": "Infrastruktur pengehosan awan (penyimpanan data dan pengkomputeran)",
+      "bullet2": "Perkhidmatan pengesahan (pengesahan identiti)",
+      "bullet3": "Penyedia model AI (persediaan sesi; tiada data disimpan oleh penyedia)",
+      "notice": "Pengawal akan dimaklumkan tentang sebarang perubahan kepada sub-pemproses dengan <1>notis 30 hari</1>."
+    },
+    "section6": {
+      "title": "6. Pemberitahuan Pelanggaran Data",
+      "intro": "Theralink hendaklah memaklumkan Pengawal <1>tanpa kelewatan yang tidak wajar</1> (dan dalam masa 72 jam) selepas menyedari pelanggaran data peribadi, dengan memberikan:",
+      "bullet1": "Sifat pelanggaran termasuk kategori dan anggaran bilangan subjek data yang terjejas",
+      "bullet2": "Butiran hubungan pegawai perlindungan data",
+      "bullet3": "Kemungkinan akibat pelanggaran",
+      "bullet4": "Langkah yang diambil atau dicadangkan untuk menangani pelanggaran"
+    },
+    "section7": {
+      "title": "7. Pemindahan Antarabangsa",
+      "body": "Apabila data peribadi dipindahkan ke luar UK, Theralink memastikan perlindungan yang mencukupi disediakan, termasuk Perjanjian Pemindahan Data Antarabangsa UK atau Klausa Kontrak Standard mengikut kesesuaian."
+    },
+    "section8": {
+      "title": "8. Penyimpanan Data",
+      "body": "Data peribadi disimpan sepanjang tempoh akaun aktif ahli terapi. Apabila akaun ditutup atau klien diputuskan sambungan, data dipadam dalam masa <1>90 hari</1> melainkan obligasi penyimpanan undang-undang terpakai."
+    },
+    "section9": {
+      "title": "9. Undang-undang yang Mentadbir",
+      "body": "DPA ini ditadbir oleh undang-undang England dan Wales. Sebarang pertikaian tertakluk kepada bidang kuasa eksklusif mahkamah England dan Wales."
+    },
+    "section10": {
+      "title": "10. Hubungi",
+      "email": "E-mel: <1>info@theralinkapp.me</1>",
+      "location": "Lokasi: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Perjanjian Pemprosesan Data. SULIT",
+      "effectiveDateLine": "Tarikh Berkuat Kuasa: {{date}}",
+      "section1Title": "1. Pihak-pihak",
+      "section1Intro": "Perjanjian Pemprosesan Data (\"DPA\") ini dimeterai antara:",
+      "section1Bullet1": "• Ahli Terapi (\"Pengawal Data\"), iaitu profesional berdaftar yang menggunakan Theralink untuk mengurus hubungan dengan klien.",
+      "section1Bullet2": "• Theralink (\"Pemproses Data\"), iaitu platform yang dikendalikan dari United Kingdom yang memproses data peribadi bagi pihak Pengawal.",
+      "section2Title": "2. Takrifan",
+      "section2Body": "\"Data Peribadi\", \"Pemprosesan\", \"Subjek Data\", \"Sub-pemproses\" dan \"Pihak Berkuasa Penyeliaan\" mempunyai makna yang diberikan dalam UK GDPR dan Akta Perlindungan Data 2018.",
+      "section3Title": "3. Skop dan Tujuan",
+      "section3Body1": "Theralink memproses data peribadi semata-mata bagi tujuan menyediakan portal ahli terapi, termasuk: pengurusan hubungan klien, nota sesi, penjadualan, penjejakan hasil, dan persediaan sesi berbantukan AI.",
+      "section3Body2": "Subjek data termasuk: klien ahli terapi yang berdaftar di platform Theralink.",
+      "section3Body3": "Kategori data yang diproses: nama, e-mel, data semakan mood, catatan jurnal, nota sesi, skor penilaian, dan komunikasi antara ahli terapi dan klien.",
+      "section4Title": "4. Obligasi Pemproses",
+      "section4Intro": "Theralink hendaklah:",
+      "section4A": "a) Memproses data peribadi hanya atas arahan yang didokumenkan daripada Pengawal, termasuk pemindahan ke negara ketiga.",
+      "section4B": "b) Memastikan orang yang diberi kuasa untuk memproses data peribadi terikat dengan obligasi kerahsiaan.",
+      "section4C": "c) Melaksanakan langkah teknikal dan organisasi yang sewajarnya menurut Artikel 32 UK GDPR, termasuk:",
+      "section4CBullet1": "   • Penyulitan AES-256 semasa disimpan dan TLS 1.3 semasa transit",
+      "section4CBullet2": "   • Keselamatan Peringkat Baris yang memastikan pengasingan data antara ahli terapi dan klien",
+      "section4CBullet3": "   • Penilaian keselamatan dan pengauditan akses yang berkala",
+      "section4D": "d) Tidak melantik pemproses lain tanpa kebenaran bertulis terlebih dahulu daripada Pengawal.",
+      "section4E": "e) Membantu Pengawal dalam membalas permintaan subjek data (akses, pembetulan, pemadaman, kebolehpindahan).",
+      "section4F": "f) Memadam atau memulangkan semua data peribadi apabila perjanjian ditamatkan, melainkan penyimpanan dikehendaki oleh undang-undang.",
+      "section4G": "g) Menyediakan semua maklumat yang perlu untuk menunjukkan pematuhan dan membenarkan audit.",
+      "section5Title": "5. Sub-pemproses",
+      "section5Intro": "Theralink menggunakan kategori sub-pemproses berikut:",
+      "section5Bullet1": "• Infrastruktur pengehosan awan (penyimpanan data dan pengkomputeran)",
+      "section5Bullet2": "• Perkhidmatan pengesahan (pengesahan identiti)",
+      "section5Bullet3": "• Penyedia model AI (persediaan sesi; tiada data disimpan oleh penyedia)",
+      "section5Notice": "Pengawal akan dimaklumkan tentang sebarang perubahan kepada sub-pemproses dengan notis 30 hari.",
+      "section6Title": "6. Pemberitahuan Pelanggaran Data",
+      "section6Intro": "Theralink hendaklah memaklumkan Pengawal tanpa kelewatan yang tidak wajar (dan dalam apa jua keadaan dalam masa 72 jam) selepas menyedari pelanggaran data peribadi, dengan memberikan:",
+      "section6Bullet1": "• Sifat pelanggaran termasuk kategori dan anggaran bilangan subjek data yang terjejas",
+      "section6Bullet2": "• Nama dan butiran hubungan pegawai perlindungan data",
+      "section6Bullet3": "• Kemungkinan akibat pelanggaran",
+      "section6Bullet4": "• Langkah yang diambil atau dicadangkan untuk menangani pelanggaran",
+      "section7Title": "7. Pemindahan Antarabangsa",
+      "section7Body": "Apabila data peribadi dipindahkan ke luar UK, Theralink memastikan perlindungan yang mencukupi disediakan, termasuk Perjanjian Pemindahan Data Antarabangsa UK atau Klausa Kontrak Standard mengikut kesesuaian.",
+      "section8Title": "8. Penyimpanan Data",
+      "section8Body": "Data peribadi disimpan sepanjang tempoh akaun aktif ahli terapi. Apabila akaun ditutup atau klien diputuskan sambungan, data dipadam dalam masa 90 hari melainkan obligasi penyimpanan undang-undang terpakai.",
+      "section9Title": "9. Undang-undang yang Mentadbir",
+      "section9Body": "DPA ini ditadbir oleh undang-undang England dan Wales. Sebarang pertikaian tertakluk kepada bidang kuasa eksklusif mahkamah England dan Wales.",
+      "section10Title": "10. Hubungi",
+      "section10Line1": "Pertanyaan Perlindungan Data: info@theralinkapp.me",
+      "section10Line2": "Lokasi: United Kingdom",
+      "footerLine": "Theralink. Perjanjian Pemprosesan Data. Halaman {{page}} daripada {{total}}"
+    }
+  },
+  "therapistAgreement": {
+    "downloadPdf": "Muat Turun PDF",
+    "title": "Perjanjian Ahli Terapi",
+    "effectiveDate": "Tarikh Berkuat Kuasa: {{date}}",
+    "section1": {
+      "title": "1. Pengenalan",
+      "body": "Perjanjian Ahli Terapi ini (\"Perjanjian\") mengawal hubungan antara Theralink dan ahli terapi (\"anda\", \"Ahli Terapi\") yang menggunakan platform untuk mengurus hubungan dengan klien dan memberikan sokongan terapeutik."
+    },
+    "section2": {
+      "title": "2. Kelayakan dan Bukti Kelayakan",
+      "intro": "Dengan mendaftar sebagai Ahli Terapi di Theralink, anda mengesahkan bahawa:",
+      "bullet1": "Anda memegang kelayakan yang diiktiraf dalam kaunseling, psikoterapi atau psikologi klinikal",
+      "bullet2": "Anda ialah ahli badan profesional yang berkaitan (cth. BACP, UKCP, BPS, HCPC)",
+      "bullet3": "Anda mengekalkan insurans indemniti profesional",
+      "bullet4": "Anda mematuhi rangka kerja etika badan profesional anda",
+      "bullet5": "Anda dibenarkan dari segi undang-undang untuk beramal dalam bidang kuasa anda",
+      "closing": "Theralink berhak untuk meminta bukti kelayakan dan menggantung akaun sementara menunggu pengesahan."
+    },
+    "section3": {
+      "title": "3. Kelakuan Profesional",
+      "intro": "Anda bersetuju untuk:",
+      "bullet1": "Mengekalkan batasan profesional yang sewajarnya dengan klien pada setiap masa",
+      "bullet2": "Menyediakan perkhidmatan dalam skop kecekapan anda",
+      "bullet3": "Bertindak balas terhadap bendera risiko dan kebimbangan perlindungan dengan segera",
+      "bullet4": "Mengekalkan kerahsiaan selaras dengan kod profesional anda dan UK GDPR",
+      "bullet5": "Tidak menggunakan Theralink untuk mendapatkan klien bagi perkhidmatan di luar platform yang melanggar terma ini",
+      "bullet6": "Mematuhi Dasar Perlindungan dan Dasar Penggunaan Boleh Terima Theralink"
+    },
+    "section4": {
+      "title": "4. Tanggungjawab Data",
+      "intro": "Sebagai Pengawal Data bagi data klien anda (menurut <1>Perjanjian Pemprosesan Data</1>):",
+      "bullet1": "Anda bertanggungjawab untuk mendapatkan persetujuan yang sewajarnya daripada klien",
+      "bullet2": "Anda mesti mengekalkan rekod anda sendiri seperti yang dikehendaki oleh badan profesional anda",
+      "bullet3": "Anda tidak boleh mengeksport atau menyimpan data klien di lokasi yang tidak selamat",
+      "bullet4": "Anda mesti memaklumkan Theralink jika anda menyedari pelanggaran data yang menjejaskan klien anda"
+    },
+    "section5": {
+      "title": "5. Tanggungjawab Klinikal",
+      "intro": "Theralink ialah alat pengurusan amalan dan sokongan klien. <1>Tanggungjawab klinikal bagi penjagaan klien terletak sepenuhnya pada anda.</1> Theralink tidak:",
+      "bullet1": "Menyediakan penyeliaan klinikal",
+      "bullet2": "Membuat keputusan klinikal bagi pihak anda",
+      "bullet3": "Menjamin ketepatan kandungan persediaan sesi yang dijana AI",
+      "bullet4": "Menerima liabiliti bagi hasil klinikal"
+    },
+    "section6": {
+      "title": "6. Ciri Berbantukan AI",
+      "intro": "Theralink menawarkan persediaan sesi dan cerapan berbantukan AI. Anda mengakui bahawa:",
+      "bullet1": "Output AI hanyalah cadangan dan mesti disemak dengan pertimbangan profesional",
+      "bullet2": "Kandungan yang dijana AI bukan merupakan nasihat klinikal",
+      "bullet3": "Anda bertanggungjawab ke atas sebarang keputusan klinikal yang dibuat menggunakan maklumat berbantukan AI"
+    },
+    "section7": {
+      "title": "7. Moderasi Bulatan Rakan Sebaya",
+      "intro": "Jika anda memoderasi Bulatan Sokongan Rakan Sebaya, anda bersetuju untuk:",
+      "bullet1": "Melengkapkan latihan perlindungan yang diperlukan",
+      "bullet2": "Mematuhi garis panduan moderasi Bulatan",
+      "bullet3": "Melaporkan insiden perlindungan melalui log moderasi",
+      "bullet4": "Mengekalkan batasan profesional dalam tetapan berkumpulan"
+    },
+    "section8": {
+      "title": "8. Yuran dan Pembayaran",
+      "body": "Ciri ahli terapi di Theralink mungkin tertakluk kepada yuran langganan atau caj bagi setiap klien seperti yang digariskan dalam jadual harga semasa. Theralink berhak untuk mengubah harga dengan notis 30 hari."
+    },
+    "section9": {
+      "title": "9. Penamatan",
+      "intro": "Mana-mana pihak boleh menamatkan Perjanjian ini dengan notis bertulis 30 hari. Apabila ditamatkan:",
+      "bullet1": "Hubungan dengan klien akan ditamatkan secara teratur",
+      "bullet2": "Data klien akan disimpan selama 90 hari kemudian dipadam (melainkan obligasi undang-undang menghendaki sebaliknya)",
+      "bullet3": "Anda mesti memaklumkan klien anda tentang peralihan tersebut"
+    },
+    "section10": {
+      "title": "10. Had Liabiliti",
+      "intro": "Theralink menyediakan platform \"sebagaimana adanya\" dan setakat yang maksimum dibenarkan oleh undang-undang, mengecualikan liabiliti bagi:",
+      "bullet1": "Hasil klinikal akibat penggunaan platform oleh anda",
+      "bullet2": "Kehilangan data di luar perlindungan teknikal yang munasabah",
+      "bullet3": "Tindakan atau ketinggalan klien",
+      "bullet4": "Gangguan perkhidmatan pihak ketiga"
+    },
+    "section11": {
+      "title": "11. Undang-undang yang Mentadbir",
+      "body": "Perjanjian ini ditadbir oleh undang-undang England dan Wales."
+    },
+    "section12": {
+      "title": "12. Hubungi",
+      "email": "E-mel: <1>info@theralinkapp.me</1>",
+      "location": "Lokasi: United Kingdom"
+    },
+    "pdf": {
+      "brandName": "Theralink",
+      "docSubtitle": "Perjanjian Ahli Terapi",
+      "effectiveDateLine": "Tarikh Berkuat Kuasa: {{date}}",
+      "section1Title": "1. Pengenalan",
+      "section1Body": "Perjanjian Ahli Terapi ini (\"Perjanjian\") mengawal hubungan antara Theralink dan ahli terapi (\"anda\", \"Ahli Terapi\") yang menggunakan platform untuk mengurus hubungan dengan klien dan memberikan sokongan terapeutik.",
+      "section2Title": "2. Kelayakan dan Bukti Kelayakan",
+      "section2Intro": "Dengan mendaftar sebagai Ahli Terapi di Theralink, anda mengesahkan bahawa:",
+      "section2Bullet1": "• Anda memegang kelayakan yang diiktiraf dalam kaunseling, psikoterapi atau psikologi klinikal",
+      "section2Bullet2": "• Anda ialah ahli badan profesional yang berkaitan (cth. BACP, UKCP, BPS, HCPC)",
+      "section2Bullet3": "• Anda mengekalkan insurans indemniti profesional",
+      "section2Bullet4": "• Anda mematuhi rangka kerja etika badan profesional anda",
+      "section2Bullet5": "• Anda dibenarkan dari segi undang-undang untuk beramal dalam bidang kuasa anda",
+      "section2Closing": "Theralink berhak untuk meminta bukti kelayakan dan menggantung akaun sementara menunggu pengesahan.",
+      "section3Title": "3. Kelakuan Profesional",
+      "section3Intro": "Anda bersetuju untuk:",
+      "section3Bullet1": "• Mengekalkan batasan profesional yang sewajarnya dengan klien pada setiap masa",
+      "section3Bullet2": "• Menyediakan perkhidmatan dalam skop kecekapan anda",
+      "section3Bullet3": "• Bertindak balas terhadap bendera risiko dan kebimbangan perlindungan dengan segera",
+      "section3Bullet4": "• Mengekalkan kerahsiaan selaras dengan kod profesional anda dan UK GDPR",
+      "section3Bullet5": "• Tidak menggunakan Theralink untuk mendapatkan klien bagi perkhidmatan di luar platform yang melanggar terma ini",
+      "section3Bullet6": "• Mematuhi Dasar Perlindungan dan Dasar Penggunaan Boleh Terima Theralink",
+      "section4Title": "4. Tanggungjawab Data",
+      "section4Intro": "Sebagai Pengawal Data bagi data klien anda (menurut Perjanjian Pemprosesan Data):",
+      "section4Bullet1": "• Anda bertanggungjawab untuk mendapatkan persetujuan yang sewajarnya daripada klien",
+      "section4Bullet2": "• Anda mesti mengekalkan rekod anda sendiri seperti yang dikehendaki oleh badan profesional anda",
+      "section4Bullet3": "• Anda tidak boleh mengeksport atau menyimpan data klien di lokasi yang tidak selamat",
+      "section4Bullet4": "• Anda mesti memaklumkan Theralink jika anda menyedari pelanggaran data yang menjejaskan klien anda",
+      "section5Title": "5. Tanggungjawab Klinikal",
+      "section5Intro": "Theralink ialah alat pengurusan amalan dan sokongan klien. Tanggungjawab klinikal bagi penjagaan klien terletak sepenuhnya pada anda. Theralink tidak:",
+      "section5Bullet1": "• Menyediakan penyeliaan klinikal",
+      "section5Bullet2": "• Membuat keputusan klinikal bagi pihak anda",
+      "section5Bullet3": "• Menjamin ketepatan kandungan persediaan sesi yang dijana AI",
+      "section5Bullet4": "• Menerima liabiliti bagi hasil klinikal",
+      "section6Title": "6. Ciri Berbantukan AI",
+      "section6Intro": "Theralink menawarkan persediaan sesi dan cerapan berbantukan AI. Anda mengakui bahawa:",
+      "section6Bullet1": "• Output AI hanyalah cadangan dan mesti disemak dengan pertimbangan profesional",
+      "section6Bullet2": "• Kandungan yang dijana AI bukan merupakan nasihat klinikal",
+      "section6Bullet3": "• Anda bertanggungjawab ke atas sebarang keputusan klinikal yang dibuat menggunakan maklumat berbantukan AI",
+      "section7Title": "7. Moderasi Bulatan Rakan Sebaya",
+      "section7Intro": "Jika anda memoderasi Bulatan Sokongan Rakan Sebaya, anda bersetuju untuk:",
+      "section7Bullet1": "• Melengkapkan latihan perlindungan yang diperlukan",
+      "section7Bullet2": "• Mematuhi garis panduan moderasi Bulatan",
+      "section7Bullet3": "• Melaporkan insiden perlindungan melalui log moderasi",
+      "section7Bullet4": "• Mengekalkan batasan profesional dalam tetapan berkumpulan",
+      "section8Title": "8. Yuran dan Pembayaran",
+      "section8Body": "Ciri ahli terapi di Theralink mungkin tertakluk kepada yuran langganan atau caj bagi setiap klien seperti yang digariskan dalam jadual harga semasa. Theralink berhak untuk mengubah harga dengan notis 30 hari.",
+      "section9Title": "9. Penamatan",
+      "section9Intro": "Mana-mana pihak boleh menamatkan Perjanjian ini dengan notis bertulis 30 hari. Apabila ditamatkan:",
+      "section9Bullet1": "• Hubungan dengan klien akan ditamatkan secara teratur",
+      "section9Bullet2": "• Data klien akan disimpan selama 90 hari kemudian dipadam (melainkan obligasi undang-undang menghendaki sebaliknya)",
+      "section9Bullet3": "• Anda mesti memaklumkan klien anda tentang peralihan tersebut",
+      "section10Title": "10. Had Liabiliti",
+      "section10Intro": "Theralink menyediakan platform \"sebagaimana adanya\" dan setakat yang maksimum dibenarkan oleh undang-undang, mengecualikan liabiliti bagi:",
+      "section10Bullet1": "• Hasil klinikal akibat penggunaan platform oleh anda",
+      "section10Bullet2": "• Kehilangan data di luar perlindungan teknikal yang munasabah",
+      "section10Bullet3": "• Tindakan atau ketinggalan klien",
+      "section10Bullet4": "• Gangguan perkhidmatan pihak ketiga",
+      "section11Title": "11. Undang-undang yang Mentadbir",
+      "section11Body": "Perjanjian ini ditadbir oleh undang-undang England dan Wales.",
+      "section12Title": "12. Hubungi",
+      "section12Body": "Sokongan ahli terapi: info@theralinkapp.me",
+      "footerLine": "Theralink. Perjanjian Ahli Terapi. Halaman {{page}} daripada {{total}}"
+    }
+  },
+  "securityFAQ": {
+    "pageTitle": "Soalan Lazim Keselamatan",
+    "pageDescription": "Jawapan kepada soalan lazim tentang cara Theralink menyimpan, menyulitkan dan melindungi maklumat anda.",
+    "backToTrust": "Kembali ke Pusat Kepercayaan",
+    "title": "Soalan Lazim Keselamatan",
+    "subtitle": "Jawapan terus kepada soalan yang paling kerap ditanya oleh klien, ahli terapi dan organisasi.",
+    "faq1": {
+      "q": "Di manakah data saya disimpan?",
+      "a": "Maklumat anda disimpan pada infrastruktur awan terurus (Supabase, disediakan melalui Lovable Cloud), dengan data utama disimpan di UK dan EU. Jika sub-pemproses beroperasi di luar UK, kami bergantung pada Klausa Kontrak Standard."
+    },
+    "faq2": {
+      "q": "Adakah maklumat saya disulitkan?",
+      "a": "Ya. Semua trafik disulitkan semasa transit menggunakan TLS, dan data disulitkan semasa disimpan pada infrastruktur terurus. Sandaran mewarisi penyulitan yang sama. Kami tidak menggunakan penyulitan hujung ke hujung, kerana itu akan menghalang ciri perkongsian dan sokongan yang anda pilih untuk digunakan."
+    },
+    "faq3": {
+      "q": "Siapa yang boleh mengakses maklumat saya?",
+      "a": "Hanya anda, dan mana-mana ahli terapi yang anda pilih secara eksplisit untuk berkongsi. Peraturan akses dikuatkuasakan pada peringkat pangkalan data, jadi seorang ahli terapi tidak dapat melihat klien ahli terapi lain. Tindakan sensitif ahli terapi ditulis ke log audit."
+    },
+    "faq4": {
+      "q": "Adakah Theralink menjual data pengguna?",
+      "a": "Tidak. Kami tidak sekali-kali menjual atau menyewakan maklumat peribadi, dan kami tidak berkongsi data dengan pengiklan atau vendor pemprofilan."
+    },
+    "faq5": {
+      "q": "Bolehkah AI membaca maklumat saya?",
+      "a": "Ciri AI hanya memproses kandungan yang diperlukan untuk menjana apa yang anda minta, seperti renungan atau ringkasan. Kandungan kesihatan mental anda tidak sekali-kali digunakan untuk melatih model AI, dan penyedia model tidak menyimpannya untuk latihan."
+    },
+    "faq6": {
+      "q": "Bagaimanakah akaun saya dilindungi?",
+      "a": "Akaun menggunakan pengesahan selamat dengan semakan kata laluan yang bocor, pengesahan dua langkah secara pilihan, dan keupayaan untuk log keluar daripada peranti lain pada bila-bila masa."
+    },
+    "faq7": {
+      "q": "Bolehkah ahli terapi mengeksport data mereka?",
+      "a": "Ya. Ahli terapi boleh mengeksport laporan kemajuan klien dan dokumentasi sesi sebagai PDF, dan boleh meminta eksport penuh data akaun mereka dengan menghantar e-mel kepada kami."
+    },
+    "faq8": {
+      "q": "Apakah yang berlaku jika terdapat insiden keselamatan?",
+      "a": "Kami mengikuti proses tindak balas insiden yang didokumenkan. Jika pelanggaran data peribadi menjejaskan pengguna, kami memaklumkan ICO UK dalam masa 72 jam jika dikehendaki dan memaklumkan pengguna yang terjejas secara terus."
+    },
+    "faq9": {
+      "q": "Bagaimanakah saya boleh menghubungi pasukan berkenaan privasi?",
+      "a": "E-mel info@theralinkapp.me. Kami membalas permintaan perlindungan data dalam tempoh satu bulan."
+    },
+    "footerLine": "Masih ada soalan? E-mel <1>info@theralinkapp.me</1> atau baca halaman <2>Keselamatan & Privasi</2>."
+  },
+  "aiTransparency": {
+    "backAriaLabel": "Kembali",
+    "headerTitle": "Cara Theralink menggunakan AI",
+    "introBanner": "Ringkasan dalam bahasa mudah tentang di mana AI berada dalam Theralink, apa yang dilakukannya, apa yang tidak dilakukannya, dan ke mana teks klien sebenarnya pergi.",
+    "section1": {
+      "title": "Apa yang dilakukan oleh AI",
+      "item1": "<1>Intisari sebelum sesi untuk ahli terapi.</1> Hanya jika anda membiarkan ringkasan AI ahli terapi dihidupkan dalam Tetapan. Kira-kira 24 jam sebelum setiap sesi yang dijadualkan, tugas automatik mensintesis semakan klien selama 14 hari yang lalu (mood, tekanan, tidur, tenaga, tag perasaan, renungan teks bebas), tema berulang, tag pengalaman hidup dan sebarang bendera perlindungan kepada naratif 4–7 ayat untuk ahli terapi.",
+      "item2": "<1>Pembantu dalam aplikasi secara pilihan.</1> Renungan selepas semakan, cadangan pengawalan, cerapan fokus, sembang teman \"Thera\", dan pembantu draf nota sesi untuk ahli terapi. Setiap satu hanya berjalan apabila pengguna mencetuskannya secara eksplisit."
+    },
+    "section2": {
+      "title": "Saringan risiko tidak dilakukan oleh AI",
+      "para1": "Pengesanan bahasa krisis ialah imbasan kata kunci deterministik yang berjalan secara setempat dalam pelayar (cth. \"mahu mati\", \"bunuh diri saya\", \"cederakan diri saya\"). Ia tidak sekali-kali menghantar kandungan kepada model AI untuk membuat pertimbangan itu. Apabila ia sepadan, Theralink menunjukkan kepada klien sumber krisis untuk negara mereka. Jika klien mempunyai ahli terapi yang berhubung, padanan itu juga mencipta bendera risiko yang ditunjukkan kepada ahli terapi tersebut di dalam konsol mereka.",
+      "para2": "<1>Apa itu bendera risiko dan apa yang bukan.</1> Bendera dibangkitkan apabila imbasan kata kunci sepadan, apabila semakan merekodkan mood yang sangat rendah selama beberapa hari berturut-turut, atau apabila klien memilih tag perasaan krisis yang eksplisit. Bendera muncul dalam konsol ahli terapi dan, jika ahli terapi menghidupkan amaran e-mel, dalam e-mel pemberitahuan. Ia ialah gesaan usaha terbaik untuk menyemak, bukan pemantauan masa nyata: tiada sesiapa yang memerhati entri anda semasa anda menulisnya, bendera mungkin dilihat beberapa jam atau hari kemudian bergantung pada bila ahli terapi bekerja seterusnya, dan Theralink tidak sekali-kali menghubungi perkhidmatan kecemasan untuk anda.",
+      "para3": "Tanggungjawab klinikal bagi risiko sentiasa kekal pada ahli terapi. Theralink bukan perkhidmatan kecemasan atau krisis. Jika anda mungkin dalam bahaya segera, gunakan nombor kecemasan tempatan anda atau talian krisis untuk negara anda."
+    },
+    "section3": {
+      "title": "Ke mana teks klien pergi",
+      "item1": "Permintaan AI dihalakan melalui <1>Lovable AI Gateway</1>, proksi di sisi pelayan. Dari situ, permintaan dihantar ke <3>Google Gemini</3> (model Gemini). Kandungan tidak dihantar kepada mana-mana penyedia AI lain.",
+      "item2": "Kami tidak menggunakan kandungan anda untuk melatih mana-mana model, dan kami tidak membenarkan penyedia AI kami berbuat demikian di bawah terma API perusahaan yang kami gunakan. Kami menerbitkan terma penyedia semasa atas permintaan.",
+      "item3": "Kandungan asal semakan, jurnal dan renungan disimpan dalam pangkalan data Theralink, disulitkan semasa disimpan, dengan keselamatan peringkat baris supaya hanya pengguna (dan ahli terapi mereka jika dihubungkan secara eksplisit) boleh membacanya.",
+      "item4": "<1>Mesej terus</1> antara klien dan ahli terapi <3>tidak dihantar kepada AI</3>. Ia disimpan, diimbas secara setempat untuk kata kunci krisis, dan ditunjukkan kepada ahli terapi.",
+      "item5": "<1>Catatan jurnal dan renungan peribadi</1> hanya dihantar kepada AI apabila pengguna secara aktif mencetuskan ciri AI padanya. Ia tidak sekali-kali dihantar secara senyap untuk dianalisis."
+    },
+    "section4": {
+      "title": "Apa yang tidak dilakukan oleh AI"
+    },
+    "doesNotDo": {
+      "item1": "Mendiagnosis penyakit mental",
+      "item2": "Menggantikan ahli terapi",
+      "item3": "Membuat keputusan klinikal",
+      "item4": "Menetapkan rawatan",
+      "item5": "Menggantikan perkhidmatan kecemasan",
+      "item6": "Berkongsi maklumat peribadi dengan pengguna lain",
+      "item7": "Menilai atau mengukur risiko membunuh diri atau mencederakan diri",
+      "item8": "Menghantar mesej kepada klien bagi pihak ahli terapi",
+      "item9": "Belajar daripada data anda dari semasa ke semasa. Setiap permintaan adalah tanpa keadaan"
+    },
+    "section5": {
+      "title": "Pengawasan manusia",
+      "body": "Ahli terapi kekal bertanggungjawab ke atas setiap keputusan klinikal. AI menggubal draf, meringkaskan dan mencadangkan; manusia menyemak, menyunting dan memutuskan. Tiada apa-apa yang dijana oleh AI dihantar kepada klien atau ditambah ke rekod klinikal tanpa ahli terapi memilih untuk berbuat demikian. AI ialah pembantu, bukan klinisian."
+    },
+    "section6": {
+      "title": "Prinsip AI yang bertanggungjawab"
+    },
+    "principles": {
+      "transparencyTitle": "Ketelusan",
+      "transparencyBody": "Kami menyatakan dengan jelas di mana AI digunakan dan apa yang dilihatnya.",
+      "privacyTitle": "Privasi",
+      "privacyBody": "Kami tidak menggunakan kandungan kesihatan mental untuk melatih model, dan anda boleh mematikan ciri AI sepenuhnya dalam Tetapan.",
+      "oversightTitle": "Pengawasan manusia",
+      "oversightBody": "Pertimbangan klinikal sentiasa kekal pada ahli terapi.",
+      "fairnessTitle": "Keadilan",
+      "fairnessBody": "Bahasa dan cadangan disemak untuk mengelakkan stereotaip atau peminggiran.",
+      "improvementTitle": "Penambahbaikan berterusan",
+      "improvementBody": "Output disemak dan gesaan diperhalusi seiring dengan pembelajaran kami.",
+      "safetyTitle": "Keselamatan",
+      "safetyBody": "Pengesanan risiko adalah deterministik, dan sumber krisis sentiasa berada satu ketikan sahaja."
+    },
+    "footerLine": "Ada soalan tentang ini? E-mel info@theralinkapp.me. Terma data penuh terdapat dalam Dasar Privasi dan DPA kami. Lihat juga <1>Pusat Kepercayaan</1>."
+  },
+  "securityPrivacy": {
+    "backToTrust": "Kembali ke Pusat Kepercayaan",
+    "pageTitle": "Keselamatan & Privasi",
+    "pageDescription": "Cara Theralink menyimpan, menyulitkan dan melindungi maklumat kesihatan mental, siapa yang boleh mengaksesnya, dan cara AI digunakan secara bertanggungjawab.",
+    "title": "Keselamatan & Privasi",
+    "lastReviewed": "Kali terakhir disemak: {{date}}",
+    "intro": "Maklumat kesihatan mental layak mendapat perlindungan tahap tertinggi. Theralink direka dengan keselamatan dan privasi sebagai terasnya, supaya maklumat yang dipercayakan kepada kami kekal peribadi, terkawal dan selamat. Halaman ini diselenggara oleh pasukan Theralink dan menerangkan kawalan yang kami laksanakan hari ini.",
+    "section1": {
+      "title": "Cara data anda disimpan",
+      "body": "Maklumat klien disimpan pada infrastruktur awan terurus (Supabase, melalui Lovable Cloud), dilindungi oleh penyulitan semasa transit, penyulitan semasa disimpan, pengesahan selamat, peraturan akses peringkat pangkalan data dan amalan operasi standard industri."
+    },
+    "section2": {
+      "title": "Maklumat anda",
+      "bullet1": "Kami tidak sekali-kali menjual maklumat peribadi.",
+      "bullet2": "Maklumat anda digunakan hanya untuk menyediakan perkhidmatan Theralink.",
+      "bullet3": "Hanya pengguna yang diberi kuasa boleh mengakses maklumat mereka sendiri.",
+      "bullet4": "Anda kekal mengawal data peribadi anda, termasuk pemadaman."
+    },
+    "section3": {
+      "title": "AI dan data anda",
+      "body": "AI membantu dengan renungan yang diperibadikan, latihan kesejahteraan, bantuan pentadbiran dan produktiviti ahli terapi. AI tidak sekali-kali mendiagnosis penyakit mental, menggantikan ahli terapi, membuat keputusan klinikal, menetapkan rawatan atau beroperasi tanpa pengawasan manusia. Pertimbangan klinikal sentiasa kekal pada ahli terapi.",
+      "readMore": "Baca halaman <1>Ketelusan AI</1> penuh."
+    },
+    "section4": {
+      "title": "Penyulitan",
+      "transit": "<1>Semasa transit:</1> Semua trafik disampaikan melalui HTTPS dengan HSTS didayakan. Tiada titik akhir teks biasa.",
+      "atRest": "<1>Semasa disimpan:</1> Data disulitkan dengan AES-256 pada infrastruktur terurus. Sandaran mewarisi penyulitan yang sama.",
+      "e2eeNote": "<1>Nota tentang penyulitan hujung ke hujung:</1> Kami tidak menggunakan penyulitan hujung ke hujung sebenar, kerana berbuat demikian akan menghalang ahli terapi anda daripada membaca apa yang anda pilih untuk dikongsi dengan mereka, dan akan merosakkan ciri AI yang membantu anda mengawal diri antara sesi. Sebaliknya, kami menyimpan data yang boleh dibaca oleh platform di bawah kawalan akses yang ketat (lihat di bawah)."
+    },
+    "section5": {
+      "title": "Kawalan akses",
+      "bullet1": "Keselamatan Peringkat Baris dikuatkuasakan pada setiap jadual yang menyimpan data pengguna, pada peringkat pangkalan data. Seorang ahli terapi langsung tidak dapat membuat pertanyaan terhadap klien ahli terapi lain, walaupun terdapat pepijat dalam kod aplikasi kami.",
+      "bullet2": "Peranan disimpan dalam jadual yang berasingan daripada profil pengguna untuk mencegah corak peningkatan keistimewaan yang paling biasa.",
+      "bullet3": "Tindakan sensitif ahli terapi (melihat semakan klien, membuka intisari sebelum sesi) menulis entri ke log audit.",
+      "bullet4": "Fungsi tepi mengesahkan token sesi secara eksplisit. Tiada kepercayaan tersirat terhadap sebarang pengecam yang dibekalkan pengguna.",
+      "bullet5": "Kelayakan ahli terapi dan dokumen yang dimuat naik disimpan dalam baldi storan peribadi dengan dasar muat naik eksplisit yang terikat kepada rantaian pengesahan."
+    },
+    "section6": {
+      "title": "Keselamatan akaun",
+      "bullet1": "<1>Perlindungan kata laluan yang bocor:</1> Kata laluan baharu disemak dengan pangkalan data Have I Been Pwned. Kata laluan yang digunakan semula atau telah bocor ditolak semasa pendaftaran dan penukaran kata laluan.",
+      "bullet2": "<1>Pengesahan dua langkah (TOTP):</1> Tersedia untuk setiap akaun daripada bahagian keselamatan halaman Profil. Amat disyorkan untuk mana-mana akaun yang menyimpan data klien.",
+      "bullet3": "<1>Tiada pendaftaran tanpa nama.</1> E-mel dan kata laluan, atau log masuk Google.",
+      "bullet4": "<1>Kawalan sesi:</1> Anda boleh log keluar daripada semua peranti lain pada bila-bila masa daripada bahagian keselamatan halaman Profil anda.",
+      "bullet5": "<1>Berkongsi dengan ahli terapi:</1> Semua yang anda tulis adalah peribadi untuk anda sehingga anda menghubungkan ahli terapi. Apabila anda menerima ahli terapi, semakan anda akan dapat dilihat oleh ahli terapi itu supaya mereka mempunyai konteks dari awal. Catatan jurnal dan renungan kekal peribadi melainkan anda berkongsinya satu demi satu, dan menamatkan sambungan akan menghentikan perkongsian.",
+      "bullet6": "<1>Penyimpanan akaun tidak aktif:</1> Akaun yang tidak aktif selama 24 bulan dipadam secara lembut, dengan tempoh tangguh 30 hari sebelum penyingkiran kekal. Klien dihantar e-mel sebelum setiap langkah."
+    },
+    "section7": {
+      "title": "Kediaman data",
+      "body": "Theralink tersedia di peringkat antarabangsa. Penyedia infrastruktur kami mengehoskan pangkalan data utama dan storan fail di Kesatuan Eropah / United Kingdom, dan sokongan mungkin disediakan dari lokasi lain. Jika sub-pemproses memproses data di luar rantau itu, kami bergantung pada Klausa Kontrak Standard. Jika anda memerlukan pengesahan bertulis tentang rantau pengehosan semasa bagi sesuatu penggunaan tertentu, hubungi kami dan kami akan memberikannya."
+    },
+    "section8": {
+      "title": "Apa yang kami tidak sekali-kali lakukan",
+      "bullet1": "Kami tidak menjual atau menyewakan sebarang data peribadi.",
+      "bullet2": "Kami tidak menggunakan kandungan kesihatan mental (renungan, jurnal, sembang) untuk melatih model AI. Perbualan yang dihantar kepada teman AI tidak disimpan oleh penyedia model untuk latihan.",
+      "bullet3": "Kami tidak berkongsi data dengan pengiklan atau vendor analitik yang membina profil pengguna."
+    },
+    "section9": {
+      "title": "Hak anda",
+      "intro": "Di mana sahaja anda tinggal, anda boleh meminta kami untuk (hak ini dijamin di bawah UK/EU GDPR dan kami menggunakannya untuk semua pengguna):",
+      "bullet1": "Mengakses salinan data anda.",
+      "bullet2": "Membetulkan apa-apa yang salah.",
+      "bullet3": "Memadam akaun anda. Ini akan turut mengalih keluar semakan, renungan, mesej, tugasan dan sejarah audit anda di seluruh platform.",
+      "bullet4": "Menyekat atau membantah pemprosesan.",
+      "bullet5": "Memindahkan data anda ke perkhidmatan lain.",
+      "contactLine": "Hubungi <1>info@theralinkapp.me</1>. Kami membalas dalam tempoh satu bulan."
+    },
+    "section10": {
+      "title": "Sub-pemproses",
+      "intro": "Ini ialah satu-satunya pihak ketiga yang pernah menyentuh data pengguna, dan hanya untuk tujuan terhad yang disenaraikan di bawah."
+    },
+    "subprocessors": {
+      "headerProvider": "Penyedia",
+      "headerPurpose": "Tujuan",
+      "headerRegion": "Rantau",
+      "row1Name": "Lovable Cloud (Supabase)",
+      "row1Purpose": "Pangkalan data, pengesahan, storan fail, fungsi tepi",
+      "row1Region": "EU / UK",
+      "row2Name": "Resend",
+      "row2Purpose": "Penghantaran e-mel transaksi dan pengesahan",
+      "row2Region": "EU / AS (SCC disediakan)",
+      "row3Name": "Stripe",
+      "row3Purpose": "Pengebilan langganan ahli terapi (tiada data klien)",
+      "row3Region": "EU / AS (SCC disediakan)",
+      "row4Name": "Lovable AI Gateway (Google Gemini)",
+      "row4Purpose": "Respons teman AI. Tiada latihan menggunakan data pengguna.",
+      "row4Region": "EU / AS (SCC disediakan)"
+    },
+    "section11": {
+      "title": "Jika berlaku masalah",
+      "body": "Kami mengikuti proses tindak balas insiden yang didokumenkan. Sekiranya berlaku pelanggaran data peribadi yang menjejaskan pengguna, kami akan memaklumkan pihak berkuasa penyeliaan yang berkaitan (ICO UK bagi pendaftaran UK kami, dan mana-mana pengawal selia lain yang berkenaan) dalam masa 72 jam jika dikehendaki dan memaklumkan pengguna yang terjejas secara terus.",
+      "linksLine": "Baca <1>dasar tindak balas insiden</1> penuh. Untuk melaporkan kelemahan, lihat <2>halaman pendedahan bertanggungjawab kami</2>."
+    },
+    "section12": {
+      "title": "Pematuhan & dokumentasi",
+      "linkPrivacyPolicy": "Dasar Privasi",
+      "linkDpa": "Perjanjian Pemprosesan Data",
+      "linkDpia": "Penilaian Impak Perlindungan Data (DPIA)",
+      "linkSafeguarding": "Dasar Perlindungan",
+      "linkAcceptableUse": "Dasar Penggunaan Boleh Terima",
+      "linkTerms": "Terma Penggunaan",
+      "icoLine": "Pendaftaran pengawal data ICO UK: <1>{{number}}</1>",
+      "contactLabel": "Kenalan Perlindungan Data:"
+    },
+    "section13": {
+      "title": "Had yang jujur",
+      "body": "Kami belum memegang pensijilan SOC 2 atau ISO 27001, dan kami belum menugaskan ujian penembusan bebas. Kami bergantung pada postur pematuhan penyedia infrastruktur terurus kami dan kawalan keselamatan yang diterangkan di halaman ini. Seiring dengan pertumbuhan kami, kami akan menambah pengesahan luaran tersebut dan menerbitkannya di sini."
+    },
+    "section14": {
+      "title": "Perlukan bantuan?",
+      "body": "Ada soalan tentang privasi atau keselamatan? Hubungi kami di <1>info@theralinkapp.me</1>. Anda juga boleh membaca <2>Soalan Lazim Keselamatan</2>."
+    }
+  }
+}

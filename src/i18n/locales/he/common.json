@@ -1,0 +1,846 @@
+{
+  "nav": {
+    "home": "בית",
+    "dashboard": "לוח הבקרה",
+    "tracks": "מסלולים",
+    "circles": "מעגלים",
+    "skills": "מיומנויות",
+    "getHelp": "קבלת עזרה",
+    "thera": "Thera AI",
+    "profile": "פרופיל",
+    "logout": "התנתקות",
+    "login": "התחברות",
+    "signup": "הרשמה",
+    "findTherapist": "מציאת מטפל/ת",
+    "therapistPortal": "פורטל מטפלים",
+    "moderation": "מודרציה",
+    "admin": "ניהול",
+    "enterprise": "ארגונים",
+    "checkIn": "צ'ק-אין",
+    "clients": "לקוחות",
+    "org": "ארגון",
+    "moderate": "מודרציה",
+    "back": "חזרה",
+    "crisis": "משבר",
+    "resources": "משאבים",
+    "console": "מסוף",
+    "applyTherapist": "הגשת בקשה להצטרף כמטפל/ת",
+    "growth": "ההתקדמות שלי",
+    "reflections": "התבוננויות",
+    "progress": "התקדמות",
+    "history": "היסטוריה",
+    "getHelpNow": "קבלו עזרה עכשיו"
+  },
+  "myTherapist": {
+    "toggleDetailsAriaLabel": "הצגה/הסתרה של פרטי המטפל/ת",
+    "title": "המטפל/ת שלי",
+    "connected": "מחוברים",
+    "invitePending": "הזמנה ממתינה",
+    "connectionRequest": "בקשת חיבור ממטפל/ת",
+    "wantsToConnect": "{{name}} רוצה להתחבר אליכם",
+    "aTherapist": "מטפל/ת",
+    "accept": "אישור",
+    "decline": "דחייה",
+    "acceptInvite": "אישור ההזמנה",
+    "connectionAccepted": "החיבור למטפל/ת אושר!",
+    "inviteDeclined": "ההזמנה נדחתה",
+    "acceptFailedDescription": "אישור ההזמנה נכשל.",
+    "declineFailedDescription": "דחיית ההזמנה נכשלה.",
+    "inviteReceived": "התקבלה הזמנה ממטפל/ת",
+    "inviteDesc": "{{name}} הזמינו אתכם להתחבר. אשרו כדי להתחיל את המסע הטיפולי שלכם.",
+    "viewDashboard": "צפייה בלוח הבקרה של המטפל/ת",
+    "messageBtn": "שליחת הודעה למטפל/ת",
+    "exercises": "התרגילים שלי",
+    "sessions": "פגישות",
+    "noExercises": "עדיין לא הוקצו תרגילים",
+    "noSessions": "לא נקבעו פגישות וידאו",
+    "backToDashboard": "חזרה ללוח הבקרה",
+    "noConnection": "אין מטפל/ת מחוברים",
+    "noConnectionDesc": "אין לכם חיבור פעיל למטפל/ת. אשרו הזמנה מלוח הבקרה שלכם.",
+    "defaultName": "המטפל/ת שלכם",
+    "connectedSince": "מחוברים מאז {{date}}",
+    "dueDate": "להגשה עד {{date}}",
+    "statusCompleted": "הושלם",
+    "statusInProgress": "בתהליך",
+    "statusPending": "ממתין",
+    "invitationPending": "ההזמנה ממתינה",
+    "invitationPendingDesc": "הבקשה שלכם להתחבר אל {{name}} ממתינה לאישורם. ברגע שיאשרו, תוכלו לשלוח הודעות ולקבוע פגישות כאן.",
+    "myTherapists": "המטפלים שלי",
+    "disconnect": "ניתוק",
+    "disconnecting": "מנתק…",
+    "disconnectConfirmTitle": "להתנתק מ{{name}}?",
+    "disconnectConfirmDesc": "לא תשתפו עוד צ'ק-אינים, משימות או הודעות עם המטפל/ת הזה. תוכלו להתחבר מחדש מאוחר יותר בהזמנה. פעולה זו אינה מוחקת את החשבון או את המידע שלכם.",
+    "keepConnection": "שמירה על החיבור",
+    "couldNotDisconnect": "לא ניתן היה להתנתק",
+    "disconnected": "נותק",
+    "disconnectedDesc": "אתם כבר לא מחוברים למטפל/ת הזה.",
+    "yourPendingRequests": "הבקשות הממתינות שלכם",
+    "awaitingTherapist": "ממתין למטפל/ת",
+    "cancelling": "מבטל…",
+    "requestCancelled": "הבקשה בוטלה",
+    "couldNotCancelRequest": "לא ניתן היה לבטל את הבקשה.",
+    "availability": "זמינות",
+    "start": "התחלה",
+    "markComplete": "סימון כהושלם",
+    "useAvailabilityTab": "השתמשו בלשונית הזמינות כדי לבקש פגישה.",
+    "selectSlotDesc": "בחרו משבצת פנויה למטה כדי לבקש פגישה עם {{name}}.",
+    "noAvailability": "עדיין לא הוגדרה זמינות. בקשו מהמטפל/ת שלכם לעדכן את לוח הזמנים.",
+    "request": "בקשה",
+    "requestSession": "בקשת פגישה",
+    "proposedTime": "מועד מוצע:",
+    "addNotePlaceholder": "הוסיפו הערה למטפל/ת שלכם (אופציונלי)…",
+    "sendRequest": "שליחת הבקשה",
+    "completeAssignment": "השלמת המשימה",
+    "completionNotePlaceholder": "שתפו התבוננויות או הערות (אופציונלי)…",
+    "requestConfirmSoon": "המטפל/ת שלכם יאשרו בקרוב.",
+    "assignmentCompleted": "המשימה הושלמה!",
+    "couldNotCompleteAssignment": "לא ניתן היה להשלים את המשימה.",
+    "couldNotSubmitRequest": "לא ניתן היה לשלוח את הבקשה.",
+    "genericError": "שגיאה",
+    "messageTherapist": "שליחת הודעה למטפל/ת שלכם",
+    "requestReschedule": "בקשה לשינוי מועד",
+    "reschedulingSession": "שינוי מועד הפגישה שלכם בתאריך {{date}}. בחרו מועד חדש למטה.",
+    "cancelReschedule": "ביטול",
+    "loadErrorDescription": "משהו השתבש בטעינת החיבור למטפל/ת שלכם. נסו שוב."
+  },
+  "actions": {
+    "save": "שמירה",
+    "cancel": "ביטול",
+    "continue": "המשך",
+    "back": "חזרה",
+    "next": "הבא",
+    "submit": "שליחה",
+    "close": "סגירה",
+    "edit": "עריכה",
+    "delete": "מחיקה",
+    "loading": "טוען...",
+    "tryAgain": "נסו שוב"
+  },
+  "errors": {
+    "generic": "משהו השתבש",
+    "networkError": "שגיאת רשת. אנא בדקו את החיבור שלכם.",
+    "unauthorized": "אין לכם הרשאה לבצע פעולה זו.",
+    "completionNotSaved": "זה לא נשמר בהיסטוריית הרווחה שלכם. ההתקדמות שלכם בפעולה זו עדיין נשמרה.",
+    "feedbackNotSaved": "המשוב לא נשמר. נסו שוב."
+  },
+  "time": {
+    "today": "היום",
+    "yesterday": "אתמול",
+    "daysAgo": "לפני {{count}} ימים",
+    "weeksAgo": "לפני {{count}} שבועות",
+    "monthsAgo": "לפני {{count}} חודשים"
+  },
+  "disclaimer": {
+    "title": "הודעה חשובה",
+    "text": "Theralink אינה תחליף לטיפול מקצועי בבריאות הנפש. אם אתם במשבר, אנא פנו לעזרה מיידית."
+  },
+  "footer": {
+    "brandTagline": "תמיכה בין הפגישות",
+    "colClients": "ללקוחות",
+    "colTherapists": "למטפלים",
+    "colLegal": "משפטי",
+    "linkHowItWorks": "איך זה עובד",
+    "linkFaq": "שאלות נפוצות",
+    "linkGetStarted": "התחילו",
+    "linkTherapistPage": "הצטרפו כמטפלים",
+    "linkTherapistHowItWorks": "איך זה עובד",
+    "linkTherapistPricing": "תמחור",
+    "linkEarlyAccess": "גישה מוקדמת",
+    "linkTrustCentre": "מרכז האמון",
+    "linkOfficialTheralink": "Theralink הרשמי",
+    "linkSecurityPrivacy": "אבטחה ופרטיות",
+    "linkClinicalEvidence": "ראיות קליניות",
+    "linkAiTransparency": "שקיפות AI",
+    "linkPrivacyPolicy": "מדיניות פרטיות",
+    "linkTerms": "תנאי שימוש",
+    "linkGdpr": "הצהרת GDPR",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "תגובה לאירועים",
+    "builtFor": "נבנה עבור מטפלים והלקוחות שלהם · הממלכה המאוחדת",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "בריטניה",
+    "linkMentalHealthApp": "אודות האפליקציה"
+  },
+  "questionnaire": {
+    "somethingElse": "משהו אחר...",
+    "tellUsMore": "ספרו לנו עוד...",
+    "selectAllThatApply": "בחרו את כל מה שמתאים",
+    "continueToSignUp": "המשך להרשמה",
+    "applyAsTherapist": "הגשת בקשה כמטפל/ת",
+    "continue": "המשך",
+    "skip": "דילוג",
+    "stepOf": "{{current}} מתוך {{total}}",
+    "professionalPath": "🌿 אתם במסלול המקצועי. נגדיר אתכם כמטפלים",
+    "alreadyHaveAccount": "כבר יש לכם חשבון? התחברו",
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "השלב הקודם"
+  },
+  "aria": {
+    "sendFeedback": "שליחת משוב",
+    "dismissInstallPrompt": "סגירת הצעת ההתקנה",
+    "mainNavigation": "ניווט ראשי",
+    "circleActions": "פעולות מעגל",
+    "reportCircle": "דיווח על בעיה במעגל הזה",
+    "theralinkHome": "דף הבית של Theralink",
+    "userActions": "פעולות משתמש",
+    "settings": "הגדרות",
+    "dashboardInsights": "תובנות לוח הבקרה",
+    "dismiss": "סגירה",
+    "dismissBanner": "סגירת הבאנר",
+    "notificationList": "רשימת התראות",
+    "toggleMenu": "פתיחה/סגירה של התפריט",
+    "featureInfo": "מידע על התכונה",
+    "toggleSidebar": "פתיחה/סגירה של סרגל הצד",
+    "pagination": "עימוד",
+    "previousPage": "מעבר לדף הקודם",
+    "nextPage": "מעבר לדף הבא",
+    "breadcrumb": "פירורי לחם",
+    "closeNotification": "סגירת ההתראה"
+  },
+  "pagination": {
+    "previous": "הקודם",
+    "next": "הבא",
+    "morePages": "דפים נוספים"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "לא בסדר עכשיו?",
+    "therapistConsoleAriaLabel": "מסוף מטפלים",
+    "adminConsoleAriaLabel": "מסוף ניהול",
+    "openMenuAriaLabel": "פתיחת התפריט",
+    "settings": "הגדרות",
+    "signOut": "התנתקות"
+  },
+  "installPrompt": {
+    "inlineTitle": "התקינו את האפליקציה בטלפון",
+    "iosInstructions": "הקישו על <1>שיתוף</1> ואז על <2>\"הוספה למסך הבית\"</2> לגישה מהירה, גם במצב לא מקוון.",
+    "androidInstruction": "התקינו את האפליקציה במכשיר שלכם לגישה מהירה. עובדת גם במצב לא מקוון.",
+    "floatingTitle": "הוסיפו את Theralink לטלפון שלכם",
+    "floatingDescription": "התקינו את האפליקציה במסך הבית לגישה מהירה. עובדת גם במצב לא מקוון.",
+    "install": "התקנה",
+    "notNow": "לא עכשיו"
+  },
+  "seo": {
+    "landing": {
+      "title": "מערכת ההפעלה לבריאות הנפש המודרנית",
+      "description": "תמיכה ברווחה נפשית לכולם. כלי הרגעה ותוכניות מודרכות בחינם לאנשים פרטיים, טיפול בין הפגישות למטפלים ותמיכה מובנית לארגונים."
+    },
+    "auth": {
+      "title": "התחברות או יצירת חשבון",
+      "description": "התחברו לחשבון Theralink שלכם או צרו חשבון חדש כדי להתחיל את המסע שלכם לוויסות רגשי ולבהירות מחשבתית."
+    },
+    "dashboard": {
+      "title": "לוח הבקרה שלכם",
+      "description": "הבית שלכם לכלים טיפוליים, תוכניות מודרכות, תמיכה מקצועית וצעדים הבאים מותאמים אישית."
+    },
+    "checkIn": {
+      "title": "צ'ק-אין יומי",
+      "description": "עצירה קצרה כדי לשים לב מה שלומכם, כך ש-Theralink תוכל להציע את הכלי, התוכנית או התמיכה המתאימים לכם."
+    },
+    "tracks": {
+      "title": "מסלולים מודרכים",
+      "description": "גלו 12 מסלולי עזרה עצמית מובנים בנושאי חרדה, דיכאון, שחיקה, מערכות יחסים וויסות רגשי."
+    },
+    "circles": {
+      "title": "מעגלי תמיכת עמיתים",
+      "description": "הצטרפו לקבוצות תמיכת עמיתים מונחות כדי להתחבר לאחרים במסעות דומים. בטוח, מובנה ותומך."
+    },
+    "skillLibrary": {
+      "title": "ספריית המיומנויות",
+      "description": "עיינו ותרגלו מיומנויות התמודדות לנשימה, קרקוע, ויסות רגשי ומסגור קוגניטיבי מחדש."
+    },
+    "getHelp": {
+      "title": "קבלו עזרה עכשיו",
+      "description": "גישה למשאבי משבר, אנשי קשר לחירום וטכניקות קרקוע מיידיות כשאתם צריכים תמיכה מיד."
+    },
+    "emergencyCalm": {
+      "title": "הרגעה בחירום",
+      "description": "תרגילי נשימה מודרכת, קרקוע וסריקת גוף שיעזרו לכם להתווסת ברגעי מצוקה."
+    },
+    "supportChat": {
+      "title": "צ'אט תמיכה AI",
+      "description": "דברו על מה שעובר עליכם עם בן הלוויה התומך מבוסס ה-AI שלנו. קבלו הכוונה ואסטרטגיות התמודדות מותאמות אישית."
+    },
+    "profile": {
+      "title": "הפרופיל וההגדרות שלכם",
+      "description": "נהלו את הגדרות החשבון, ההעדפות, המטרות ואפשרויות הפרטיות שלכם."
+    },
+    "questionnaire": {
+      "title": "מכירים אתכם",
+      "description": "ענו על כמה שאלות כדי לעזור לנו להתאים אישית את חוויית ה-Theralink שלכם."
+    },
+    "onboarding": {
+      "title": "ברוכים הבאים ל-Theralink",
+      "description": "השלימו את ההגדרה כדי להתחיל את מסע הרווחה הרגשית המותאם אישית שלכם."
+    },
+    "journal": {
+      "title": "היומן שלכם",
+      "description": "מרחב פרטי להערות אישיות ולהתבוננויות שתומכות בעבודת הרווחה הרחבה שלכם."
+    },
+    "reflections": {
+      "title": "ההתבוננויות שלי",
+      "description": "צפו בהתבוננויות אישיות מהצ'ק-אינים היומיים שלכם וכתבו חדשות. מרחב למודעות עצמית ולצמיחה."
+    },
+    "activity": {
+      "title": "פעילות ורצף",
+      "description": "צפו בהיסטוריית הפעילות המלאה שלכם ועקבו אחר הרצף היומי בצ'ק-אינים, מיומנויות, התבוננויות ועוד."
+    },
+    "notFound": {
+      "title": "הדף לא נמצא",
+      "description": "הדף שחיפשתם אינו קיים. חזרו לדף הבית כדי להמשיך."
+    },
+    "dpa": {
+      "title": "הסכם עיבוד נתונים",
+      "description": "איך Theralink מעבדת מידע אישי מטעם מטפלים, בהתאם ל-UK GDPR ולחוק הגנת המידע 2018."
+    },
+    "safeguarding": {
+      "title": "מדיניות הגנה ובטיחות",
+      "description": "הגישה של Theralink להגנה על משתמשים בסיכון לפגיעה, כולל זיהוי משברים, נהלי הסלמה וחובת זהירות."
+    },
+    "therapistAgreement": {
+      "title": "הסכם מטפלים",
+      "description": "התנאים המסדירים את הקשר המקצועי בין מטפלים לבין פלטפורמת Theralink."
+    },
+    "acceptableUse": {
+      "title": "מדיניות שימוש מקובל",
+      "description": "כללי הפלטפורמה והציפיות מכל משתמשי Theralink, כולל התנהגות אסורה ואכיפה."
+    },
+    "progress": {
+      "title": "התקדמות ותובנות",
+      "description": "צפו במגמות מצב רוח, בעקביות הצ'ק-אינים ובתובנות מותאמות אישית מההתבוננויות היומיות שלכם. ההתקדמות הפרטית שלכם ברווחה לאורך זמן."
+    }
+  },
+  "contactPage": {
+    "title": "צרו קשר",
+    "subtitle": "יש לכם שאלה או שאתם רוצים לדעת עוד? פנו לצוות שלנו.",
+    "sendEmail": "שלחו לנו דוא\"ל",
+    "backToHome": "חזרה לדף הבית",
+    "meta": {
+      "title": "צרו קשר",
+      "description": "יש לכם שאלה על Theralink? צרו קשר עם הצוות שלנו. בדרך כלל אנו משיבים תוך יום עסקים אחד."
+    },
+    "openTicket": "פתיחת קריאת תמיכה"
+  },
+  "unsubscribePage": {
+    "title": "ביטול הרשמה להודעות דוא\"ל מ-Theralink",
+    "subtitle": "ניהול העדפות הדוא\"ל שלכם",
+    "noToken": "לא סופק אסימון לביטול הרשמה.",
+    "invalidToken": "אסימון לא תקין.",
+    "invalidOrExpired": "הקישור אינו תקין או שפג תוקפו.",
+    "couldNotValidate": "לא ניתן היה לאמת את הקישור.",
+    "somethingWentWrong": "משהו השתבש.",
+    "validatingLink": "מאמת את הקישור…",
+    "confirmPrompt": "לחצו למטה כדי לאשר שאינכם רוצים לקבל עוד את ההודעות האלה.",
+    "confirmButton": "אישור ביטול ההרשמה",
+    "processing": "מעבד…",
+    "successMessage": "ההרשמה שלכם בוטלה. לא נשלח לכם עוד דוא\"ל.",
+    "alreadyMessage": "ההרשמה שלכם כבר בוטלה."
+  },
+  "appGuidePage": {
+    "title": "מדריך המשתמש של Theralink",
+    "subtitle": "איך Theralink עובדת ומאיפה להתחיל",
+    "everythingAvailable": "כל מה שזמין לכם",
+    "notSureWhereToStart": "לא בטוחים מאיפה להתחיל?",
+    "goByHowYouFeel": "לכו לפי מה שאתם מרגישים עכשיו.",
+    "tailoredForGoals": "מותאם למטרות שלכם",
+    "tipsTitle": "טיפים למסע שלכם",
+    "tips": {
+      "consistency": "<strong>עקביות על פני עוצמה</strong>. צ'ק-אין יומי של 2 דקות שווה יותר משעה פעם בחודש.",
+      "startSmall": "<strong>התחילו בקטן</strong>. בחרו מסלול אחד או מיומנות אחת ותנו להם ניסיון אמיתי לפני שאתם בודקים אחרים.",
+      "beHonest": "<strong>היו כנים</strong>. הצ'ק-אינים שלכם פרטיים. ככל שהנתונים שלכם אותנטיים יותר, כך התובנות שתקבלו יהיו טובות יותר.",
+      "askForHelp": "<strong>בקשו עזרה</strong>. השתמשו בכלי ההרגעה לחירום בכל פעם שאתם צריכים. אין סף של \"גרוע מספיק\"."
+    },
+    "tags": {
+      "core": "בסיס",
+      "ai": "AI",
+      "tools": "כלים",
+      "community": "קהילה",
+      "crisis": "משבר",
+      "reflect": "התבוננות",
+      "insights": "תובנות",
+      "professional": "מקצועי",
+      "programme": "תוכנית"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "צ'ק-אין יומי",
+        "description": "תעדו את מצב הרוח והלחץ שלכם בפחות מדקה. עקבו אחר הדפוסים הרגשיים שלכם לאורך זמן."
+      },
+      "talkToThera": {
+        "title": "דברו עם Thera",
+        "description": "בן הלוויה מבוסס ה-AI שלכם, זמין 24/7 לתמיכה רגשית, להתבוננות ולהכוונה."
+      },
+      "skillLibrary": {
+        "title": "ספריית המיומנויות",
+        "description": "תרגילי קרקוע, נשימה ומסגור קוגניטיבי מחדש מבוססי ראיות. בכל עת."
+      },
+      "guidedTracks": {
+        "title": "מסלולים מודרכים",
+        "description": "יחידות טיפוליות שלב אחר שלב בנושאי חרדה, שחיקה, חוסן ועוד."
+      },
+      "peerCircles": {
+        "title": "מעגלי עמיתים",
+        "description": "הצטרפו לקבוצות תמיכה קטנות ומונחות עם אחרים במסע דומה."
+      },
+      "emergencyCalm": {
+        "title": "הרגעה בחירום",
+        "description": "כלי קרקוע מיידיים ומשאבי משבר לרגעים מציפים."
+      },
+      "journal": {
+        "title": "יומן",
+        "description": "כתבו בחופשיות ובפרטיות. הנחיות מודרכות שיעזרו לכם לעבד ולהתבונן."
+      },
+      "myProgress": {
+        "title": "ההתקדמות שלי",
+        "description": "הציגו חזותית את המסע הרגשי שלכם. רצפים, מגמות מצב רוח ואבני דרך."
+      },
+      "reflections": {
+        "title": "התבוננויות",
+        "description": "עיינו בהתבוננויות הקודמות שלכם וזהו נושאים חוזרים בחשיבה שלכם."
+      },
+      "findTherapist": {
+        "title": "מציאת מטפל/ת",
+        "description": "התחברו למטפל/ת מאומתים לתמיכה מקצועית מתמשכת."
+      },
+      "stabilitySprint": {
+        "title": "ספרינט יציבות",
+        "description": "תוכנית ממוקדת בת 7 ימים לבניית יציבות והרגלים יומיים בריאים מחדש."
+      },
+      "getHelp": {
+        "title": "קבלת עזרה",
+        "description": "משאבי משבר, קווי תמיכה ואנשי קשר לחירום הזמינים ברחבי העולם."
+      },
+      "breathingExercises": {
+        "title": "תרגילי נשימה",
+        "description": "דפוסי נשימה מודרכים להפחתת חרדה ולוויסות מערכת העצבים."
+      },
+      "moodInsights": {
+        "title": "תובנות מצב רוח",
+        "description": "תובנות מבוססות AI על סמך דפוסי הצ'ק-אין והנתונים הרגשיים שלכם."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "עבדו על טריגרים לחרדה, בנו מיומנויות קרקוע והרחיבו בהדרגה את אזור הנוחות שלכם.",
+      "reduceStress": "למדו לזהות סימני לחץ מוקדם ולפתח שגרות התאוששות בנות-קיימא.",
+      "improveMood": "עקבו אחר דפוסים רגשיים, בנו הרגלים חיוביים וטפחו רגעי רווחה יומיומיים.",
+      "buildResilience": "חזקו את היכולת שלכם להתאושש ממכשולים בעזרת טכניקות מבוססות ראיות.",
+      "betterSleep": "פתחו שגרות מרגיעות והתמודדו עם המחשבות שמשאירות אתכם ערים בלילה.",
+      "handleBurnout": "זהו דפוסי שחיקה, הגנו על האנרגיה שלכם ובנו מחדש מעורבות משמעותית.",
+      "processEmotions": "למדו לשבת עם רגשות קשים, לתת להם שם ולעבור דרכם בקלות רבה יותר.",
+      "connectWithOthers": "מצאו שייכות בקהילה בטוחה שבה פגיעות היא כוח."
+    },
+    "meta": {
+      "title": "מדריך משתמש",
+      "description": "סקירה מלאה של כל מה ש-Theralink מציעה. כלים טיפוליים, תוכניות מודרכות, Thera AI, תמיכה מקצועית, התקדמות ועוד."
+    },
+    "intro": {
+      "heading": "בשביל מה Theralink",
+      "body": "Theralink היא מרחב פרטי לרווחה הנפשית שלכם, והיא חינמית ללקוחות. אפשר להשתמש בה לבד או לצד טיפול. המדריך הזה מסביר מה עושה כל חלק באפליקציה, כדי שתוכלו לבחור את מה שמתאים להרגשה שלכם היום.",
+      "point1Title": "שימו לב מה שלומכם",
+      "point1Body": "צ'ק-אין יומי לוקח בערך דקה. עם הזמן, מסך ההתקדמות מראה את מה שתיעדתם כדי שתוכלו לזהות מה עוזר.",
+      "point2Title": "לעבור רגעים קשים",
+      "point2Body": "Moments מודרכים קצרים, תרגילי נשימה וכלי קרקוע לוקחים כמה דקות ועובדים בכל מקום.",
+      "point3Title": "להמשיך בין הפגישות",
+      "point3Body": "תוכניות מודרכות, כתיבת יומן והתבוננויות עוזרות לכם לבנות מיומנויות. אם תבחרו, תוכלו להתחבר למטפל/ת ולשתף את מה שתרצו שיראו.",
+      "safety": "Theralink אינה שירות חירום. אם אתם בסכנה או חושבים על פגיעה בעצמכם, פתחו את 'קבלו עזרה עכשיו'.",
+      "safetyLink": "פתיחת 'קבלת עזרה'"
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "התחברות",
+    "dashboard": "לוח הבקרה",
+    "heroBadge": "הצטרפו לרשת המטפלים המאומתים שלנו",
+    "heroTitle": "עזרו לאנשים להחלים. בתנאים שלכם.",
+    "heroSubtitle": "הצטרפו לרשת המקצועית של Theralink ותמכו בלקוחות בין הפגישות עם כלים מבוססי ראיות, הכנה לפגישות בעזרת AI ותובנות רגשיות בזמן אמת.",
+    "joinedByTherapists": "מטפלים מיותר מ-30 מדינות כבר הצטרפו",
+    "applicationUnderReview": "הבקשה בבדיקה",
+    "reviewingCredentials": "אנחנו בודקים את ההסמכות שלכם. תשמעו מאיתנו בדרך כלל תוך דקות, ועד 24 שעות, בדוא\"ל.",
+    "keepEyeOnInbox": "עקבו אחר תיבת הדואר שלכם. נודיע לכם ברגע שתתקבל החלטה.",
+    "continueAsUser": "המשיכו להשתמש ב-Theralink כמשתמשים",
+    "applicationApproved": "הבקשה אושרה",
+    "welcomeToNetwork": "ברוכים הבאים לרשת! 🎉",
+    "consoleReady": "מסוף המטפלים שלכם מוכן. התחילו להזמין לקוחות, להתכונן לפגישות ולעקוב אחר ההתקדמות.",
+    "openConsole": "פתיחת מסוף המטפלים",
+    "applicationNotApproved": "הבקשה לא אושרה",
+    "thankYouForApplying": "תודה שהגשתם בקשה ל-Theralink.",
+    "notApprovedExplanation": "לאחר בדיקת הבקשה שלכם, איננו יכולים לאשר אותה כרגע. ייתכן שהסיבה היא מידע חסר, דרישות אימות או קריטריוני הזכאות הנוכחיים שלנו.",
+    "feedback": "משוב",
+    "updateAndReapply": "עדכון הבקשה והגשה מחדש",
+    "believeErrorContact": "אם אתם סבורים שההחלטה התקבלה בטעות, <link>פנו לצוות Theralink</link>.",
+    "contactTheralinkTeam": "פנו לצוות Theralink",
+    "applicationRevoked": "גישת המטפל/ת הוסרה",
+    "accessRemovedTitle": "גישת המטפל/ת שלכם הוסרה",
+    "accessRemovedExplanation": "הגישה שלכם למסוף המטפלים הוסרה. עדיין תוכלו להשתמש ב-Theralink כלקוחות, או ליצור קשר אם יש לכם שאלות.",
+    "statusCheckFailed": "משהו השתבש בבדיקת הבקשה שלכם. ייתכן שהייתה תקלה בחיבור שלכם או אצלנו.",
+    "tryAgain": "נסו שוב",
+    "startApplication": "התחילו את הבקשה שלכם",
+    "freeToApply": "ההגשה חינמית · ללא התחייבות",
+    "whyJoinTitle": "למה להצטרף ל-Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "הגיעו ליותר לקוחות",
+        "description": "התחברו לאנשים שמחפשים באופן פעיל תמיכה בבריאות הנפש."
+      },
+      "flexiblePractice": {
+        "title": "פרקטיקה גמישה",
+        "description": "עבדו לפי לוח הזמנים שלכם עם אפשרויות לפגישות מרחוק."
+      },
+      "competitiveRates": {
+        "title": "תעריפים תחרותיים",
+        "description": "קבעו את התעריפים שלכם ושמרו את כל ההכנסות."
+      },
+      "verifiedPlatform": {
+        "title": "פלטפורמה מאומתת",
+        "description": "הצטרפו לקהילה אמינה עם אימות הסמכות מלא."
+      }
+    },
+    "howItWorksTitle": "איך זה עובד",
+    "howItWorksSubtitle": "ארבעה צעדים מהבקשה ועד הלקוח הראשון.",
+    "steps": {
+      "apply": {
+        "title": "הגשה",
+        "description": "שלחו את ההסמכות והרקע המקצועי שלכם"
+      },
+      "review": {
+        "title": "בדיקה",
+        "description": "הצוות שלנו בודק את הבקשה (בדרך כלל תוך דקות, ועד 24 שעות)"
+      },
+      "verify": {
+        "title": "אימות",
+        "description": "השלימו שיחה קצרה לאימות ההסמכות"
+      },
+      "start": {
+        "title": "התחלה",
+        "description": "היכנסו למסוף והתחילו להתחבר ללקוחות"
+      }
+    },
+    "requirementsTitle": "דרישות",
+    "requirements": [
+      "איש/אשת מקצוע מורשים בתחום בריאות הנפש (מטפל/ת, יועץ/ת, פסיכולוג/ית)",
+      "הסמכות בתוקף ממוסד מוכר",
+      "לפחות שנתיים של ניסיון קליני",
+      "מחויבות לפרקטיקה אתית ולבטיחות הלקוחות",
+      "יכולת לקיים פגישות מרחוק"
+    ],
+    "readyToMakeDifference": "מוכנים לעשות שינוי?",
+    "joinNetworkDesc": "הצטרפו לרשת המטפלים המאומתים שלנו ועזרו לאנשים במסע שלהם לרווחה רגשית.",
+    "applyNow": "הגישו בקשה עכשיו",
+    "pricingTitle": "תמחור פשוט ושקוף",
+    "pricingSubtitle": "התחילו בחינם. שדרגו רק כשתעברו את מגבלת הלקוחות.",
+    "billedAnnually": "בחיוב שנתי",
+    "pricingFootnote": "המחירים בליש\"ט (GBP). לקוחות תמיד משתמשים ב-Theralink בחינם. לעולם לא תחויבו בשמם. ניתן לבטל בכל עת.",
+    "meta": {
+      "title": "למטפלים",
+      "description": "הצטרפו לרשת המטפלים של Theralink. תמכו בלקוחות בין הפגישות עם הכנה לפגישות בעזרת AI, כלים להקצאה ותובנות בזמן אמת. ההגשה חינמית."
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "מה הכי מתאר אתכם?",
+      "therapist": "אני מטפל/ת או קלינאי/ת",
+      "counsellor": "אני יועץ/ת או פסיכולוג/ית",
+      "coach": "אני מאמן/ת או איש/אשת מקצוע בתחום הרווחה",
+      "client": "אני לקוח/ה שמחפש/ת תמיכה",
+      "organisation": "אני מייצג/ת מרפאה או ארגון",
+      "exploring": "רק מסתכל/ת על Theralink"
+    },
+    "clientGoals": {
+      "question": "מה מביא אתכם ל-Theralink?",
+      "anxiety": "חרדה ודאגה",
+      "stress": "לחץ ושחיקה",
+      "depression": "מצב רוח ירוד או דיכאון",
+      "relationships": "אתגרים במערכות יחסים",
+      "self_worth": "ערך עצמי וביטחון",
+      "trauma": "טראומה ואירועי עבר",
+      "life_change": "מעברים ושינויים בחיים",
+      "general": "רווחה נפשית כללית"
+    },
+    "clientPreference": {
+      "question": "איזה סוג תמיכה אתם מחפשים?",
+      "therapist": "עבודה עם מטפל/ת או יועץ/ת",
+      "self_guided": "כלים ותרגילים בהנחיה עצמית",
+      "peer_support": "תמיכת עמיתים ומעגלים קבוצתיים",
+      "ai_companion": "צ'ק-אינים ותמיכה בצ'אט מבוססי AI",
+      "not_sure": "עדיין לא בטוח/ה. אני בודק/ת"
+    },
+    "therapistGoals": {
+      "question": "במה אתם מקווים ש-Theralink תעזור?",
+      "client_engagement": "שיפור מעורבות הלקוחות והתוצאות",
+      "session_prep": "הכנה מהירה יותר לפגישות ולהערות",
+      "emotional_support": "מתן כלי ויסות רגשי ללקוחות",
+      "between_sessions": "תמיכה בלקוחות בין הפגישות",
+      "group_work": "הנחיית טיפול קבוצתי או מעגלים",
+      "marketplace": "הגעה ללקוחות חדשים דרך המרקטפלייס"
+    },
+    "therapistPreference": {
+      "question": "איך אתם עובדים בעיקר?",
+      "solo": "קליניקה פרטית עצמאית",
+      "clinic": "מרפאה או פרקטיקה קבוצתית",
+      "organisation": "ארגון או רווחת עובדים",
+      "remote": "מרחוק לחלוטין / טלה-בריאות"
+    },
+    "context": {
+      "question": "יש משהו שתרצו שנדע לפני שמתחילים?",
+      "placeholder": "אופציונלי. שתפו כל דבר שיעזור לנו להתאים אישית את החוויה שלכם.",
+      "therapistPlaceholder": "אופציונלי. ספרו לנו על הפרקטיקה שלכם, על הלקוחות או על המטרות."
+    }
+  },
+  "lensToggle": {
+    "ariaLabel": "סינון לפי מה שאתם מתמקדים בו",
+    "focused": "ממוקד",
+    "all": "הכול"
+  },
+  "privacyNote": {
+    "short": "פרטי לכם.",
+    "full": "Theralink פרטית לכם."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "מה מעסיק",
+      "headingEmphasis": "אתכם?",
+      "subtitle": "בחרו לפחות דבר אחד שמרגיש נכון עכשיו. זה מעצב את המיקוד היומי שלכם, ותוכלו לשנות זאת בכל עת.",
+      "customPlaceholder": "הוסיפו משלכם…",
+      "addButton": "הוספה"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "אופס! הדף לא נמצא",
+    "returnHome": "חזרה לדף הבית"
+  },
+  "notificationsPage": {
+    "pageTitle": "התראות · Theralink",
+    "pageDescription": "כל מה שדורש את תשומת לבכם, במקום אחד.",
+    "back": "חזרה",
+    "markAllRead": "סימון הכול כנקרא",
+    "heading": "התראות",
+    "subheading": "רק אירועים אמיתיים. לעולם לא נשלח לכם הודעה על היעדרות.",
+    "catchingUp": "מעדכנים אתכם…",
+    "allCaughtUp": "אתם מעודכנים לגמרי.",
+    "willLetYouKnow": "נודיע לכם ברגע שמשהו יזדקק לכם.",
+    "today": "היום",
+    "thisWeek": "השבוע",
+    "earlier": "מוקדם יותר",
+    "dismiss": "סגירה",
+    "notificationSettings": "הגדרות התראות"
+  },
+  "oauthCallback": {
+    "completing": "משלימים את החיבור…",
+    "unknownProvider": "ספק שילוב לא ידוע.",
+    "providerError": "שגיאת ספק: {{error}}",
+    "missingCode": "קוד ההרשאה או המצב חסרים. נסו שוב.",
+    "connectFailed": "לא ניתן היה לחבר את השילוב. נסו שוב או כתבו אל info@theralinkapp.me.",
+    "connected": "מחובר",
+    "connectedDescription": "החיבור הצליח.",
+    "connecting": "מתחבר…",
+    "connectionFailed": "החיבור נכשל"
+  },
+  "unsubscribe": {
+    "processingTitle": "מעבד...",
+    "processingBody": "רק רגע.",
+    "successTitle": "ההרשמה שלכם בוטלה",
+    "successBody": "לא תקבלו עוד הודעות תזכורת בדוא\"ל מ-Theralink. תמיד תוכלו לחזור כשתהיו מוכנים.",
+    "goToTheralink": "מעבר ל-Theralink",
+    "errorTitle": "קישור לא תקין",
+    "errorBody": "קישור ביטול ההרשמה הזה אינו תקין או שפג תוקפו. אנא פנו אלינו בכתובת info@theralinkapp.me אם אתם צריכים עזרה."
+  },
+  "feelingPathways": {
+    "heading": "אני מרגיש/ה...",
+    "subheading": "לא בטוחים מאיפה להתחיל? בחרו את מה שמתאים להרגשה שלכם עכשיו.",
+    "thenExplore": "אחר כך גלו: {{action}}",
+    "anxious": {
+      "feeling": "חרדה או דאגה",
+      "primaryAction": "קרקוע 5-4-3-2-1",
+      "secondaryAction": "מסלול איפוס חרדה"
+    },
+    "overwhelmed": {
+      "feeling": "הצפה או לחץ",
+      "primaryAction": "תרגיל נשימה",
+      "secondaryAction": "מסלול התאוששות משחיקה"
+    },
+    "sad": {
+      "feeling": "עצב או מצב רוח ירוד",
+      "primaryAction": "צ'אט עם Thera",
+      "secondaryAction": "מסלול מצב רוח ודיכאון"
+    },
+    "lonely": {
+      "feeling": "בדידות או ניתוק",
+      "primaryAction": "הצטרפו למעגל עמיתים",
+      "secondaryAction": "מסלול חיבור"
+    },
+    "stuck": {
+      "feeling": "תקיעות או חשיבת יתר",
+      "primaryAction": "איפוס מחשבות",
+      "secondaryAction": "מיומנויות קוגניטיביות"
+    },
+    "crisis": {
+      "feeling": "במשבר",
+      "primaryAction": "כלי הרגעה לחירום",
+      "secondaryAction": "משאבי קבלת עזרה"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "קישור או קוד הזמנה",
+    "helper": "המטפל/ת שלכם יכולים לשתף קישור הזמנה או קוד קצר מתוך חשבון ה-Theralink שלהם.",
+    "skipForNow": "דילוג בינתיים",
+    "placeholder": "הדביקו את הקישור או את הקוד בן 8 התווים",
+    "connect": "התחברות",
+    "connected": "מחוברים",
+    "connectedTo": "כעת אתם מחוברים אל {{name}}.",
+    "defaultTherapistName": "המטפל/ת שלכם",
+    "tryAgain": "נסו שוב",
+    "reasons": {
+      "expired": "תוקף ההזמנה הזו פג. בקשו מהמטפל/ת שלכם לשלוח הזמנה חדשה.",
+      "email_mismatch": "ההזמנה הזו נשלחה לכתובת דוא\"ל אחרת. בקשו מהמטפל/ת שלכם לשלוח אותה שוב לכתובת הזו.",
+      "accepted": "ההזמנה הזו כבר נוצלה. אם אתם עדיין לא מחוברים, בקשו הזמנה חדשה.",
+      "declined": "ההזמנה הזו נדחתה. בקשו מהמטפל/ת שלכם לשלוח הזמנה חדשה.",
+      "cancelled": "ההזמנה הזו בוטלה. בקשו מהמטפל/ת שלכם לשלוח הזמנה חדשה.",
+      "revoked": "ההזמנה הזו בוטלה. בקשו מהמטפל/ת שלכם לשלוח הזמנה חדשה.",
+      "inviter_not_verified_therapist": "המטפל/ת הזה עדיין בבדיקה. תוכלו להתחבר ברגע שהחשבון שלהם יאושר.",
+      "unauthenticated": "אנא התחברו שוב, ואז הוסיפו את הקוד.",
+      "empty": "הוסיפו קודם את הקוד או הקישור.",
+      "already_used": "הקוד הזה כבר נוצל על ידי מישהו אחר. בקשו מהמטפל/ת שלכם לשתף קוד חדש."
+    },
+    "fallbackError": "הקוד לא תאם. בדקו אותו, או בקשו מהמטפל/ת שלכם לשלוח אותו שוב. תוכלו גם להוסיף אותו מאוחר יותר בהגדרות."
+  },
+  "lifeExperiencesSheet": {
+    "title": "מה שאתם נושאים",
+    "pickAnything": "בחרו כל דבר שמרגיש נכון. תוכלו לשנות זאת בכל עת.",
+    "selectedCount": "נבחרו {{count}}",
+    "clearAll": "ניקוי הכול",
+    "cancel": "ביטול",
+    "saving": "שומר…",
+    "save": "שמירה",
+    "saveErrorTitle": "לא ניתן היה לשמור",
+    "savedTitle": "נשמר",
+    "savedDescription": "מרעננים את המיקוד של היום כך שיתאים למה שאתם נושאים."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "הוסיפו את Theralink למסך הבית",
+    "title": "הוסיפו את Theralink למסך הבית",
+    "iosHintBefore": "הקישו על",
+    "iosHintAfter": "ואז על \"הוספה למסך הבית\" לחוויה המלאה.",
+    "tagline": "גישה מהירה יותר. מרגיש כמו אפליקציה אמיתית.",
+    "addToHomeScreen": "הוספה למסך הבית",
+    "dismiss": "סגירה",
+    "tapToAdd": "הקישו כאן כדי להוסיף את Theralink למסך הבית לחוויה הטובה ביותר.",
+    "iosSteps": "הקישו על שיתוף, ואז על הוספה למסך הבית."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "מעבר ללוח הבקרה",
+      "goToHome": "מעבר לדף הבית",
+      "title": "משהו השתבש",
+      "body": "אנו מצטערים, אבל קרה משהו לא צפוי. נסו את הדף שוב או חזרו לדף הבית.",
+      "tryAgain": "נסו שוב"
+    },
+    "pageBoundary": {
+      "body": "לא ניתן היה לטעון את החלק הזה.",
+      "retry": "ניסיון חוזר"
+    },
+    "offlineIndicator": {
+      "offline": "אתם במצב לא מקוון. ייתכן שחלק מהתכונות יהיו מוגבלות.",
+      "pendingSync_one": "{{count}} צ'ק-אין ממתין לסנכרון",
+      "pendingSync_other": "{{count}} צ'ק-אינים ממתינים לסנכרון",
+      "syncNow": "סנכרון עכשיו"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "הפחתת תסמינים גופניים של לחץ",
+      "calm_body": "הרגעת הגוף",
+      "make_sense": "הבנת המחשבות שלי",
+      "be_heard": "רצון שיקשיבו לי",
+      "overwhelmed": "תחושת הצפה",
+      "relationships": "לחץ במערכות יחסים",
+      "self_worth": "ערך עצמי",
+      "work": "לחץ בעבודה",
+      "sleep": "קשיי שינה",
+      "anxious": "חרדה",
+      "anger": "כעס",
+      "grief": "אבל ואובדן",
+      "hopeful": "תקווה",
+      "grateful": "הכרת תודה",
+      "lonely": "בדידות",
+      "numb": "קהות / ניתוק",
+      "evening_ritual": "טקס ערב",
+      "head": "ראש",
+      "throat_chest": "גרון / חזה",
+      "stomach": "בטן",
+      "shoulders": "כתפיים / גב עליון",
+      "hands": "ידיים",
+      "legs": "רגליים / כפות רגליים"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "גרסה חדשה של Theralink מוכנה.",
+    "refresh": "רענון",
+    "offlineReady": "Theralink מוכנה לעבוד במצב לא מקוון."
+  },
+  "idleLogout": {
+    "warningTitle": "עדיין כאן?",
+    "warningBody": "לא הייתם פעילים זמן מה. לשמירה על פרטיותכם, ננתק אתכם בעוד {{count}} שניות.",
+    "stayButton": "להישאר מחוברים",
+    "signOutButton": "התנתקות עכשיו",
+    "signedOutToast": "נותקתם לאחר פרק זמן של חוסר פעילות."
+  },
+  "supportTickets": {
+    "title": "קריאות תמיכה",
+    "description": "פתחו קריאה בנושא באג, חיוב או חשבון ועקבו כאן אחר התשובות.",
+    "newTicket": "קריאה חדשה",
+    "subjectLabel": "נושא",
+    "categoryLabel": "קטגוריה",
+    "messageLabel": "תארו את הבעיה",
+    "creating": "יוצר…",
+    "create": "יצירת קריאה",
+    "createdTitle": "הקריאה נוצרה",
+    "createError": "לא ניתן היה ליצור את הקריאה. נסו שוב.",
+    "empty": "עדיין לא פתחתם קריאות תמיכה.",
+    "backToList": "חזרה לקריאות",
+    "supportTeam": "תמיכה",
+    "you": "אתם",
+    "replyPlaceholder": "כתבו תשובה…",
+    "send": "שליחה",
+    "sending": "שולח…",
+    "sendError": "לא ניתן היה לשלוח את התשובה שלכם. נסו שוב.",
+    "category": {
+      "bug": "דיווח על באג",
+      "billing": "חיוב",
+      "account": "חשבון",
+      "therapist": "חיבור למטפל/ת",
+      "other": "אחר"
+    },
+    "status": {
+      "open": "פתוחה",
+      "in_progress": "בטיפול",
+      "resolved": "טופלה"
+    }
+  },
+  "reset": {
+    "urgentHelp": "בסכנה? קבלו עזרה דחופה",
+    "introTitle": "בואו נאט את הדברים",
+    "introBody": "דקה אחת. שלוש נשימות איטיות להרגעת הגוף, ואז שלב קרקוע קצר. בחינם, ללא הרשמה.",
+    "start": "התחלת האיפוס",
+    "breathCount": "נשימה {{current}} מתוך {{total}}",
+    "breatheIn": "שאפו דרך האף",
+    "secondSip": "לגימת אוויר שנייה, קצרה יותר",
+    "breatheOut": "נשיפה ארוכה ואיטית דרך הפה",
+    "skip": "דילוג לקרקוע",
+    "stepCount": "שלב {{current}} מתוך {{total}}",
+    "groundSteps": [
+      "שיימו 5 דברים שאתם יכולים לראות",
+      "שימו לב ל-4 דברים שאתם יכולים להרגיש, כמו כפות הרגליים על הרצפה",
+      "הקשיבו ל-3 דברים שאתם יכולים לשמוע",
+      "מצאו 2 דברים שאתם יכולים להריח",
+      "שימו לב לדבר 1 שאתם יכולים לטעום"
+    ],
+    "takeTime": "קחו את הזמן. הקישו כשתהיו מוכנים.",
+    "next": "הבא",
+    "done": "סיום",
+    "afterTitle": "כל הכבוד שעצרתם",
+    "afterBody": "Theralink חינמית לאנשים פרטיים. שמרו איך הרגשתם, החזיקו כלים כמו זה קרוב, וראו מה עוזר לכם לאורך זמן.",
+    "createAccount": "צרו חשבון חינם",
+    "again": "לעשות שוב",
+    "disclaimer": "Theralink אינה שירות חירום. אם אתם עלולים לפגוע בעצמכם או במישהו אחר,",
+    "disclaimerLink": "מצאו עזרה דחופה עכשיו"
+  }
+}

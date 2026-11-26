@@ -968,7 +968,9 @@
     "riskSignals": "Risikosignaler",
     "mentions": "{{count}} omtaler",
     "protectiveFactors": "Beskyttende faktorer",
-    "basedOn": "Basert på {{count}} delte innsjekking{{plural}} de siste {{range}} dagene."
+    "basedOn": "Basert på {{count}} delte innsjekkinger de siste {{range}} dagene.",
+    "basedOn_one": "Basert på {{count}} delt innsjekking de siste {{range}} dagene.",
+    "basedOn_other": "Basert på {{count}} delte innsjekkinger de siste {{range}} dagene."
   },
   "clientPatternDetection": {
     "title": "Oppdagede mønstre",
@@ -1182,7 +1184,9 @@
     "connectionLabel": "Tilkobling",
     "sessionLabel": "Samtale",
     "requestSuffix": "forespørsel",
-    "timesProposed": "{{count}} tidspunkt{{plural}} foreslått",
+    "timesProposed": "{{count}} tidspunkt foreslått",
+    "timesProposed_one": "{{count}} tidspunkt foreslått",
+    "timesProposed_other": "{{count}} tidspunkt foreslått",
     "viewRequest": "Se forespørsel",
     "accept": "Godta",
     "decline": "Avslå",

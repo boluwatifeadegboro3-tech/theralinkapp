@@ -1,0 +1,846 @@
+{
+  "nav": {
+    "home": "Laman Utama",
+    "dashboard": "Papan Pemuka",
+    "tracks": "Laluan",
+    "circles": "Bulatan",
+    "skills": "Kemahiran",
+    "getHelp": "Dapatkan Bantuan",
+    "thera": "Thera AI",
+    "profile": "Profil",
+    "logout": "Log Keluar",
+    "login": "Log Masuk",
+    "signup": "Daftar",
+    "findTherapist": "Cari Ahli Terapi",
+    "therapistPortal": "Portal Ahli Terapi",
+    "moderation": "Moderasi",
+    "admin": "Pentadbir",
+    "enterprise": "Perusahaan",
+    "checkIn": "Semakan",
+    "clients": "Klien",
+    "org": "Org",
+    "moderate": "Moderasi",
+    "back": "Kembali",
+    "crisis": "Krisis",
+    "resources": "Sumber",
+    "console": "Konsol",
+    "applyTherapist": "Mohon menjadi Ahli Terapi",
+    "growth": "Kemajuan Saya",
+    "reflections": "Renungan",
+    "progress": "Kemajuan",
+    "history": "Sejarah",
+    "getHelpNow": "Dapatkan bantuan sekarang"
+  },
+  "myTherapist": {
+    "toggleDetailsAriaLabel": "Togol butiran ahli terapi",
+    "title": "Ahli Terapi Saya",
+    "connected": "Berhubung",
+    "invitePending": "Jemputan Belum Selesai",
+    "connectionRequest": "Permintaan Sambungan Ahli Terapi",
+    "wantsToConnect": "{{name}} mahu berhubung dengan anda",
+    "aTherapist": "Seorang ahli terapi",
+    "accept": "Terima",
+    "decline": "Tolak",
+    "acceptInvite": "Terima Jemputan",
+    "connectionAccepted": "Sambungan ahli terapi diterima!",
+    "inviteDeclined": "Jemputan ditolak",
+    "acceptFailedDescription": "Gagal menerima jemputan.",
+    "declineFailedDescription": "Gagal menolak jemputan.",
+    "inviteReceived": "Jemputan ahli terapi diterima",
+    "inviteDesc": "{{name}} telah menjemput anda untuk berhubung. Terima untuk memulakan perjalanan terapi anda.",
+    "viewDashboard": "Lihat Papan Pemuka Ahli Terapi",
+    "messageBtn": "Hantar Mesej kepada Ahli Terapi",
+    "exercises": "Latihan Saya",
+    "sessions": "Sesi",
+    "noExercises": "Belum ada latihan ditugaskan",
+    "noSessions": "Tiada sesi video dijadualkan",
+    "backToDashboard": "Kembali ke Papan Pemuka",
+    "noConnection": "Tiada Ahli Terapi Berhubung",
+    "noConnectionDesc": "Anda tidak mempunyai sambungan ahli terapi yang aktif. Terima jemputan dari papan pemuka anda.",
+    "defaultName": "Ahli Terapi Anda",
+    "connectedSince": "Berhubung sejak {{date}}",
+    "dueDate": "Tarikh akhir {{date}}",
+    "statusCompleted": "Selesai",
+    "statusInProgress": "Sedang Berjalan",
+    "statusPending": "Belum Selesai",
+    "invitationPending": "Jemputan belum selesai",
+    "invitationPendingDesc": "Permintaan anda untuk berhubung dengan {{name}} sedang menunggu penerimaan mereka. Anda akan dapat menghantar mesej dan menempah sesi di sini sebaik sahaja mereka menerimanya.",
+    "myTherapists": "Ahli terapi saya",
+    "disconnect": "Putuskan sambungan",
+    "disconnecting": "Sedang memutuskan sambungan…",
+    "disconnectConfirmTitle": "Putuskan sambungan dengan {{name}}?",
+    "disconnectConfirmDesc": "Anda tidak lagi akan berkongsi semakan, tugasan atau mesej dengan ahli terapi ini. Anda boleh berhubung semula kemudian melalui jemputan. Ini tidak memadam akaun atau data anda.",
+    "keepConnection": "Kekalkan sambungan",
+    "couldNotDisconnect": "Tidak dapat memutuskan sambungan",
+    "disconnected": "Sambungan diputuskan",
+    "disconnectedDesc": "Anda tidak lagi berhubung dengan ahli terapi ini.",
+    "yourPendingRequests": "Permintaan anda yang belum selesai",
+    "awaitingTherapist": "Menunggu ahli terapi",
+    "cancelling": "Sedang membatalkan…",
+    "requestCancelled": "Permintaan dibatalkan",
+    "couldNotCancelRequest": "Tidak dapat membatalkan permintaan.",
+    "availability": "Ketersediaan",
+    "start": "Mula",
+    "markComplete": "Tandakan Selesai",
+    "useAvailabilityTab": "Gunakan tab Ketersediaan untuk meminta sesi.",
+    "selectSlotDesc": "Pilih slot yang tersedia di bawah untuk meminta sesi dengan {{name}}.",
+    "noAvailability": "Belum ada ketersediaan ditetapkan. Minta ahli terapi anda mengemas kini jadual mereka.",
+    "request": "Minta",
+    "requestSession": "Minta Sesi",
+    "proposedTime": "Masa dicadangkan:",
+    "addNotePlaceholder": "Tambah nota untuk ahli terapi anda (pilihan)…",
+    "sendRequest": "Hantar Permintaan",
+    "completeAssignment": "Lengkapkan Tugasan",
+    "completionNotePlaceholder": "Kongsi sebarang renungan atau nota (pilihan)…",
+    "requestConfirmSoon": "Ahli terapi anda akan mengesahkan tidak lama lagi.",
+    "assignmentCompleted": "Tugasan selesai!",
+    "couldNotCompleteAssignment": "Tidak dapat melengkapkan tugasan.",
+    "couldNotSubmitRequest": "Tidak dapat menghantar permintaan.",
+    "genericError": "Ralat",
+    "messageTherapist": "Hantar mesej kepada ahli terapi anda",
+    "requestReschedule": "Minta penjadualan semula",
+    "reschedulingSession": "Menjadualkan semula sesi anda pada {{date}}. Pilih masa baharu di bawah.",
+    "cancelReschedule": "Batal",
+    "loadErrorDescription": "Sesuatu telah berlaku semasa memuatkan sambungan ahli terapi anda. Sila cuba lagi."
+  },
+  "actions": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "continue": "Teruskan",
+    "back": "Kembali",
+    "next": "Seterusnya",
+    "submit": "Hantar",
+    "close": "Tutup",
+    "edit": "Edit",
+    "delete": "Padam",
+    "loading": "Memuatkan...",
+    "tryAgain": "Cuba Lagi"
+  },
+  "errors": {
+    "generic": "Sesuatu telah berlaku",
+    "networkError": "Ralat rangkaian. Sila semak sambungan anda.",
+    "unauthorized": "Anda tidak dibenarkan melakukan tindakan ini.",
+    "completionNotSaved": "Itu tidak disimpan ke sejarah kesejahteraan anda. Kemajuan anda bagi tindakan ini masih direkodkan.",
+    "feedbackNotSaved": "Maklum balas itu tidak disimpan. Sila cuba lagi."
+  },
+  "time": {
+    "today": "Hari ini",
+    "yesterday": "Semalam",
+    "daysAgo": "{{count}} hari yang lalu",
+    "weeksAgo": "{{count}} minggu yang lalu",
+    "monthsAgo": "{{count}} bulan yang lalu"
+  },
+  "disclaimer": {
+    "title": "Notis Penting",
+    "text": "Theralink bukan pengganti rawatan kesihatan mental profesional. Jika anda dalam krisis, sila dapatkan bantuan segera."
+  },
+  "footer": {
+    "brandTagline": "Sokongan antara sesi",
+    "colClients": "Untuk Klien",
+    "colTherapists": "Untuk Ahli Terapi",
+    "colLegal": "Perundangan",
+    "linkHowItWorks": "Cara ia berfungsi",
+    "linkFaq": "Soalan Lazim",
+    "linkGetStarted": "Mulakan",
+    "linkTherapistPage": "Jadi ahli terapi",
+    "linkTherapistHowItWorks": "Cara ia berfungsi",
+    "linkTherapistPricing": "Harga",
+    "linkEarlyAccess": "Akses awal",
+    "linkTrustCentre": "Pusat Kepercayaan",
+    "linkOfficialTheralink": "Theralink Rasmi",
+    "linkSecurityPrivacy": "Keselamatan & Privasi",
+    "linkClinicalEvidence": "Bukti Klinikal",
+    "linkAiTransparency": "Ketelusan AI",
+    "linkPrivacyPolicy": "Dasar Privasi",
+    "linkTerms": "Terma Penggunaan",
+    "linkGdpr": "Kenyataan GDPR",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "Tindak Balas Insiden",
+    "builtFor": "Dibina untuk ahli terapi dan klien mereka · United Kingdom",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK",
+    "linkMentalHealthApp": "Tentang aplikasi"
+  },
+  "questionnaire": {
+    "somethingElse": "Perkara lain...",
+    "tellUsMore": "Ceritakan lebih lanjut...",
+    "selectAllThatApply": "Pilih semua yang berkenaan",
+    "continueToSignUp": "Teruskan untuk Mendaftar",
+    "applyAsTherapist": "Mohon sebagai Ahli Terapi",
+    "continue": "Teruskan",
+    "skip": "Langkau",
+    "stepOf": "{{current}} daripada {{total}}",
+    "professionalPath": "🌿 Anda berada di laluan profesional. Kami akan menyediakan anda sebagai ahli terapi",
+    "alreadyHaveAccount": "Sudah mempunyai akaun? Log masuk",
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "Langkah sebelumnya"
+  },
+  "aria": {
+    "sendFeedback": "Hantar maklum balas",
+    "dismissInstallPrompt": "Tolak gesaan pemasangan",
+    "mainNavigation": "Navigasi utama",
+    "circleActions": "Tindakan bulatan",
+    "reportCircle": "Laporkan isu dengan bulatan ini",
+    "theralinkHome": "Laman utama Theralink",
+    "userActions": "Tindakan pengguna",
+    "settings": "Tetapan",
+    "dashboardInsights": "Cerapan papan pemuka",
+    "dismiss": "Tolak",
+    "dismissBanner": "Tolak sepanduk",
+    "notificationList": "Senarai pemberitahuan",
+    "toggleMenu": "Togol menu",
+    "featureInfo": "Maklumat ciri",
+    "toggleSidebar": "Togol Bar Sisi",
+    "pagination": "penomboran halaman",
+    "previousPage": "Pergi ke halaman sebelumnya",
+    "nextPage": "Pergi ke halaman seterusnya",
+    "breadcrumb": "serbuk roti",
+    "closeNotification": "Tutup pemberitahuan"
+  },
+  "pagination": {
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "morePages": "Lebih banyak halaman"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "Tidak okey sekarang?",
+    "therapistConsoleAriaLabel": "Konsol ahli terapi",
+    "adminConsoleAriaLabel": "Konsol pentadbir",
+    "openMenuAriaLabel": "Buka menu",
+    "settings": "Tetapan",
+    "signOut": "Log keluar"
+  },
+  "installPrompt": {
+    "inlineTitle": "Pasang aplikasi pada telefon anda",
+    "iosInstructions": "Ketik <1>Kongsi</1> kemudian <2>\"Tambah ke Skrin Utama\"</2> untuk akses pantas, walaupun di luar talian.",
+    "androidInstruction": "Pasang aplikasi pada peranti anda untuk akses pantas. Berfungsi di luar talian juga.",
+    "floatingTitle": "Tambah Theralink ke telefon anda",
+    "floatingDescription": "Pasang aplikasi pada skrin utama anda untuk akses pantas. Berfungsi di luar talian juga.",
+    "install": "Pasang",
+    "notNow": "Bukan sekarang"
+  },
+  "seo": {
+    "landing": {
+      "title": "Sistem pengendalian untuk penjagaan kesihatan mental moden",
+      "description": "Sokongan kesejahteraan mental untuk semua. Alat menenangkan diri dan program berpandu percuma untuk individu, penjagaan antara sesi untuk ahli terapi, dan sokongan berstruktur untuk organisasi."
+    },
+    "auth": {
+      "title": "Log Masuk atau Cipta Akaun",
+      "description": "Log masuk ke akaun Theralink anda atau cipta akaun baharu untuk memulakan perjalanan anda ke arah pengawalan emosi dan kejelasan minda."
+    },
+    "dashboard": {
+      "title": "Papan Pemuka Anda",
+      "description": "Rumah anda untuk alat terapeutik, program berpandu, sokongan profesional dan langkah seterusnya yang diperibadikan."
+    },
+    "checkIn": {
+      "title": "Semakan Harian",
+      "description": "Jeda ringkas untuk menyedari keadaan anda, supaya Theralink dapat mencadangkan alat, program atau sokongan yang sesuai untuk anda."
+    },
+    "tracks": {
+      "title": "Laluan Berpandu",
+      "description": "Terokai 12 laluan bantu diri berstruktur yang merangkumi kebimbangan, kemurungan, keletihan melampau, hubungan dan pengawalan emosi."
+    },
+    "circles": {
+      "title": "Bulatan Sokongan Rakan Sebaya",
+      "description": "Sertai kumpulan sokongan rakan sebaya yang dimoderasi untuk berhubung dengan orang lain yang melalui perjalanan serupa. Selamat, berstruktur dan menyokong."
+    },
+    "skillLibrary": {
+      "title": "Perpustakaan Kemahiran",
+      "description": "Semak imbas dan amalkan kemahiran mengatasi untuk pernafasan, membumikan diri, pengawalan emosi dan pembingkaian semula kognitif."
+    },
+    "getHelp": {
+      "title": "Dapatkan Bantuan Sekarang",
+      "description": "Akses sumber krisis, kenalan kecemasan dan teknik membumikan diri segera apabila anda memerlukan sokongan dengan serta-merta."
+    },
+    "emergencyCalm": {
+      "title": "Tenang Kecemasan",
+      "description": "Latihan pernafasan, membumikan diri dan imbasan badan berpandu untuk membantu anda mengawal diri semasa detik-detik tertekan."
+    },
+    "supportChat": {
+      "title": "Sembang Sokongan AI",
+      "description": "Bincangkan apa yang ada dalam fikiran anda dengan teman AI kami yang menyokong. Dapatkan panduan dan strategi mengatasi yang diperibadikan."
+    },
+    "profile": {
+      "title": "Profil & Tetapan Anda",
+      "description": "Urus tetapan akaun, keutamaan, matlamat dan pilihan privasi anda."
+    },
+    "questionnaire": {
+      "title": "Mengenali Anda",
+      "description": "Jawab beberapa soalan untuk membantu kami memperibadikan pengalaman Theralink anda."
+    },
+    "onboarding": {
+      "title": "Selamat Datang ke Theralink",
+      "description": "Lengkapkan persediaan anda untuk memulakan perjalanan kesejahteraan emosi yang diperibadikan."
+    },
+    "journal": {
+      "title": "Jurnal Anda",
+      "description": "Ruang peribadi untuk nota dan renungan peribadi yang menyokong usaha kesejahteraan anda secara lebih luas."
+    },
+    "reflections": {
+      "title": "Renungan Saya",
+      "description": "Lihat dan tulis renungan peribadi daripada semakan harian anda. Ruang untuk kesedaran diri dan pertumbuhan."
+    },
+    "activity": {
+      "title": "Aktiviti & Rentetan",
+      "description": "Lihat sejarah aktiviti lengkap anda dan jejaki rentetan harian anda merentasi semakan, kemahiran, renungan dan banyak lagi."
+    },
+    "notFound": {
+      "title": "Halaman Tidak Ditemui",
+      "description": "Halaman yang anda cari tidak wujud. Kembali ke laman utama untuk meneruskan."
+    },
+    "dpa": {
+      "title": "Perjanjian Pemprosesan Data",
+      "description": "Cara Theralink memproses data peribadi bagi pihak ahli terapi, selaras dengan UK GDPR dan Akta Perlindungan Data 2018."
+    },
+    "safeguarding": {
+      "title": "Dasar Perlindungan",
+      "description": "Pendekatan Theralink dalam melindungi pengguna yang berisiko dicederakan, termasuk pengesanan krisis, prosedur peningkatan dan tanggungjawab penjagaan."
+    },
+    "therapistAgreement": {
+      "title": "Perjanjian Ahli Terapi",
+      "description": "Terma yang mengawal hubungan profesional antara ahli terapi dan platform Theralink."
+    },
+    "acceptableUse": {
+      "title": "Dasar Penggunaan Boleh Terima",
+      "description": "Peraturan dan jangkaan platform untuk semua pengguna Theralink, termasuk kelakuan yang dilarang dan penguatkuasaan."
+    },
+    "progress": {
+      "title": "Kemajuan & Cerapan",
+      "description": "Lihat trend mood, konsistensi semakan dan cerapan yang diperibadikan daripada renungan harian anda. Kemajuan kesejahteraan peribadi anda dari semasa ke semasa."
+    }
+  },
+  "contactPage": {
+    "title": "Hubungi kami",
+    "subtitle": "Ada soalan atau ingin mengetahui lebih lanjut? Hubungi pasukan kami.",
+    "sendEmail": "Hantar e-mel kepada kami",
+    "backToHome": "Kembali ke laman utama",
+    "meta": {
+      "title": "Hubungi Kami",
+      "description": "Ada soalan tentang Theralink? Hubungi pasukan kami. Kami biasanya membalas dalam satu hari bekerja."
+    },
+    "openTicket": "Buka tiket sokongan"
+  },
+  "unsubscribePage": {
+    "title": "Berhenti melanggan e-mel Theralink",
+    "subtitle": "Urus keutamaan e-mel anda",
+    "noToken": "Tiada token berhenti melanggan diberikan.",
+    "invalidToken": "Token tidak sah.",
+    "invalidOrExpired": "Pautan tidak sah atau telah tamat tempoh.",
+    "couldNotValidate": "Tidak dapat mengesahkan pautan.",
+    "somethingWentWrong": "Sesuatu telah berlaku.",
+    "validatingLink": "Sedang mengesahkan pautan…",
+    "confirmPrompt": "Klik di bawah untuk mengesahkan bahawa anda tidak lagi mahu menerima e-mel ini.",
+    "confirmButton": "Sahkan berhenti melanggan",
+    "processing": "Sedang memproses…",
+    "successMessage": "Anda telah berhenti melanggan. Kami tidak akan menghantar e-mel kepada anda lagi.",
+    "alreadyMessage": "Anda sudah berhenti melanggan."
+  },
+  "appGuidePage": {
+    "title": "Panduan pengguna Theralink",
+    "subtitle": "Cara Theralink berfungsi dan di mana untuk bermula",
+    "everythingAvailable": "Semua yang Tersedia untuk Anda",
+    "notSureWhereToStart": "Tidak pasti di mana untuk bermula?",
+    "goByHowYouFeel": "Ikut perasaan anda sekarang.",
+    "tailoredForGoals": "Disesuaikan untuk Matlamat Anda",
+    "tipsTitle": "Petua untuk Perjalanan Anda",
+    "tips": {
+      "consistency": "<strong>Konsisten lebih penting daripada intensiti</strong>. Semakan harian selama 2 minit lebih bernilai daripada sejam sebulan sekali.",
+      "startSmall": "<strong>Mulakan secara kecil</strong>. Pilih satu laluan atau satu kemahiran dan cubalah dengan bersungguh-sungguh sebelum meneroka yang lain.",
+      "beHonest": "<strong>Bersikap jujur</strong>. Semakan anda adalah peribadi. Semakin tulen data anda, semakin baik cerapan yang akan anda terima.",
+      "askForHelp": "<strong>Minta bantuan</strong>. Gunakan alat tenang kecemasan bila-bila masa anda memerlukannya. Tiada had untuk \"cukup teruk.\""
+    },
+    "tags": {
+      "core": "Teras",
+      "ai": "AI",
+      "tools": "Alat",
+      "community": "Komuniti",
+      "crisis": "Krisis",
+      "reflect": "Renung",
+      "insights": "Cerapan",
+      "professional": "Profesional",
+      "programme": "Program"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Semakan Harian",
+        "description": "Rekod mood dan tekanan anda dalam masa kurang daripada seminit. Jejaki corak emosi anda dari semasa ke semasa."
+      },
+      "talkToThera": {
+        "title": "Bercakap dengan Thera",
+        "description": "Teman AI anda yang tersedia 24/7 untuk sokongan emosi, renungan dan panduan."
+      },
+      "skillLibrary": {
+        "title": "Perpustakaan Kemahiran",
+        "description": "Latihan membumikan diri, pernafasan dan pembingkaian semula kognitif berasaskan bukti. Bila-bila masa."
+      },
+      "guidedTracks": {
+        "title": "Laluan Berpandu",
+        "description": "Modul terapeutik langkah demi langkah tentang kebimbangan, keletihan melampau, daya tahan dan banyak lagi."
+      },
+      "peerCircles": {
+        "title": "Bulatan Rakan Sebaya",
+        "description": "Sertai kumpulan sokongan kecil yang dimoderasi bersama orang lain yang melalui perjalanan serupa."
+      },
+      "emergencyCalm": {
+        "title": "Tenang Kecemasan",
+        "description": "Alat membumikan diri segera dan sumber krisis untuk detik-detik yang membebankan."
+      },
+      "journal": {
+        "title": "Jurnal",
+        "description": "Tulis dengan bebas dan secara peribadi. Gesaan berpandu untuk membantu anda memproses dan merenung."
+      },
+      "myProgress": {
+        "title": "Kemajuan Saya",
+        "description": "Visualkan perjalanan emosi anda. Rentetan, trend mood dan pencapaian penting."
+      },
+      "reflections": {
+        "title": "Renungan",
+        "description": "Semak renungan lalu anda dan kenal pasti tema berulang dalam pemikiran anda."
+      },
+      "findTherapist": {
+        "title": "Cari Ahli Terapi",
+        "description": "Berhubung dengan ahli terapi yang disahkan untuk sokongan profesional yang berterusan."
+      },
+      "stabilitySprint": {
+        "title": "Pecutan Kestabilan",
+        "description": "Program 7 hari yang berfokus untuk membina semula kestabilan dan tabiat sihat harian."
+      },
+      "getHelp": {
+        "title": "Dapatkan Bantuan",
+        "description": "Sumber krisis, talian bantuan dan kenalan kecemasan yang tersedia di seluruh dunia."
+      },
+      "breathingExercises": {
+        "title": "Latihan Pernafasan",
+        "description": "Corak pernafasan berpandu untuk mengurangkan kebimbangan dan mengawal sistem saraf anda."
+      },
+      "moodInsights": {
+        "title": "Cerapan Mood",
+        "description": "Cerapan dikuasakan AI berdasarkan corak semakan dan data emosi anda."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Hadapi pencetus kebimbangan, bina kemahiran membumikan diri, dan luaskan zon selesa anda secara beransur-ansur.",
+      "reduceStress": "Belajar mengenal pasti tanda tekanan lebih awal dan bangunkan amalan pemulihan yang mampan.",
+      "improveMood": "Jejaki corak emosi, bina tabiat positif, dan pupuk detik-detik kesejahteraan setiap hari.",
+      "buildResilience": "Kukuhkan keupayaan anda untuk bangkit semula daripada kemunduran dengan teknik berasaskan bukti.",
+      "betterSleep": "Bangunkan rutin yang menenangkan dan tangani fikiran yang membuatkan anda berjaga pada waktu malam.",
+      "handleBurnout": "Kenali corak keletihan melampau, lindungi tenaga anda, dan bina semula penglibatan yang bermakna.",
+      "processEmotions": "Belajar untuk menerima perasaan sukar, menamakannya, dan melaluinya dengan lebih mudah.",
+      "connectWithOthers": "Temui rasa kekitaan dalam komuniti selamat di mana keterbukaan ialah kekuatan."
+    },
+    "meta": {
+      "title": "Panduan pengguna",
+      "description": "Panduan lengkap tentang semua yang ditawarkan oleh Theralink. Alat terapeutik, program berpandu, Thera AI, sokongan profesional, kemajuan dan banyak lagi."
+    },
+    "intro": {
+      "heading": "Kegunaan Theralink",
+      "body": "Theralink ialah ruang peribadi untuk kesejahteraan mental anda, dan ia percuma untuk klien. Anda boleh menggunakannya secara bersendirian atau bersama terapi. Panduan ini menerangkan fungsi setiap bahagian aplikasi, supaya anda boleh memilih apa yang sesuai dengan perasaan anda hari ini.",
+      "point1Title": "Sedari keadaan anda",
+      "point1Body": "Semakan harian mengambil masa kira-kira seminit. Dari semasa ke semasa, Kemajuan menunjukkan apa yang telah anda rekodkan supaya anda dapat mengenal pasti apa yang membantu.",
+      "point2Title": "Harungi detik-detik sukar",
+      "point2Body": "Moments berpandu yang ringkas, latihan pernafasan dan alat membumikan diri mengambil masa beberapa minit dan berfungsi di mana sahaja anda berada.",
+      "point3Title": "Teruskan usaha antara sesi",
+      "point3Body": "Program berpandu, penulisan jurnal dan renungan membantu anda membina kemahiran. Jika anda memilih, anda boleh berhubung dengan ahli terapi dan berkongsi apa yang anda mahu mereka lihat.",
+      "safety": "Theralink bukan perkhidmatan kecemasan. Jika anda dalam bahaya atau berfikir untuk mencederakan diri, buka Dapatkan bantuan sekarang.",
+      "safetyLink": "Buka Dapatkan bantuan"
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Log Masuk",
+    "dashboard": "Papan Pemuka",
+    "heroBadge": "Sertai Rangkaian Ahli Terapi Kami yang Disahkan",
+    "heroTitle": "Bantu orang pulih. Mengikut syarat anda.",
+    "heroSubtitle": "Sertai rangkaian profesional Theralink dan sokong klien antara sesi dengan alat berasaskan bukti, persediaan sesi dikuasakan AI, dan cerapan emosi secara masa nyata.",
+    "joinedByTherapists": "Disertai oleh ahli terapi di lebih 30 negara",
+    "applicationUnderReview": "Permohonan Sedang Disemak",
+    "reviewingCredentials": "Kami sedang menyemak kelayakan anda. Anda akan menerima maklum balas daripada kami biasanya dalam beberapa minit, sehingga 24 jam melalui e-mel.",
+    "keepEyeOnInbox": "Sentiasa semak peti masuk anda. Kami akan memaklumkan anda sebaik sahaja keputusan dibuat.",
+    "continueAsUser": "Teruskan menggunakan Theralink sebagai pengguna",
+    "applicationApproved": "Permohonan Diluluskan",
+    "welcomeToNetwork": "Selamat datang ke rangkaian! 🎉",
+    "consoleReady": "Konsol ahli terapi anda sudah sedia. Mula menjemput klien, menyediakan sesi dan menjejaki kemajuan.",
+    "openConsole": "Buka Konsol Ahli Terapi",
+    "applicationNotApproved": "Permohonan tidak diluluskan",
+    "thankYouForApplying": "Terima kasih kerana memohon ke Theralink.",
+    "notApprovedExplanation": "Selepas menyemak permohonan anda, kami tidak dapat meluluskannya pada masa ini. Ini mungkin disebabkan oleh maklumat yang tidak lengkap, keperluan pengesahan, atau kriteria kelayakan semasa kami.",
+    "feedback": "Maklum balas",
+    "updateAndReapply": "Kemas kini permohonan & mohon semula",
+    "believeErrorContact": "Jika anda percaya keputusan ini dibuat secara tersilap, <link>hubungi pasukan Theralink</link>.",
+    "contactTheralinkTeam": "hubungi pasukan Theralink",
+    "applicationRevoked": "Akses ahli terapi dialih keluar",
+    "accessRemovedTitle": "Akses ahli terapi anda telah dialih keluar",
+    "accessRemovedExplanation": "Akses konsol ahli terapi anda telah dialih keluar. Anda masih boleh menggunakan Theralink sebagai klien, atau hubungi kami jika anda mempunyai soalan.",
+    "statusCheckFailed": "Sesuatu telah berlaku semasa menyemak permohonan anda. Mungkin ada gangguan pada sambungan anda atau di pihak kami.",
+    "tryAgain": "Cuba lagi",
+    "startApplication": "Mulakan Permohonan Anda",
+    "freeToApply": "Percuma untuk memohon · Tiada komitmen",
+    "whyJoinTitle": "Mengapa menyertai Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "Capai Lebih Ramai Klien",
+        "description": "Berhubung dengan orang yang sedang aktif mencari sokongan kesihatan mental."
+      },
+      "flexiblePractice": {
+        "title": "Amalan Fleksibel",
+        "description": "Bekerja mengikut jadual anda sendiri dengan pilihan sesi jarak jauh."
+      },
+      "competitiveRates": {
+        "title": "Kadar Kompetitif",
+        "description": "Tetapkan kadar anda sendiri dan simpan semua pendapatan anda."
+      },
+      "verifiedPlatform": {
+        "title": "Platform yang Disahkan",
+        "description": "Sertai komuniti yang dipercayai dengan pengesahan kelayakan sepenuhnya."
+      }
+    },
+    "howItWorksTitle": "Cara ia berfungsi",
+    "howItWorksSubtitle": "Empat langkah daripada permohonan kepada klien pertama anda.",
+    "steps": {
+      "apply": {
+        "title": "Mohon",
+        "description": "Hantar kelayakan dan latar belakang profesional anda"
+      },
+      "review": {
+        "title": "Semakan",
+        "description": "Pasukan kami menyemak permohonan anda (biasanya dalam beberapa minit, sehingga 24 jam)"
+      },
+      "verify": {
+        "title": "Pengesahan",
+        "description": "Lengkapkan panggilan pengesahan kelayakan yang ringkas"
+      },
+      "start": {
+        "title": "Mula",
+        "description": "Akses konsol anda dan mula berhubung dengan klien"
+      }
+    },
+    "requirementsTitle": "Keperluan",
+    "requirements": [
+      "Profesional kesihatan mental berlesen (Ahli Terapi, Kaunselor, Ahli Psikologi)",
+      "Kelayakan yang sah daripada institusi yang diiktiraf",
+      "Sekurang-kurangnya 2 tahun pengalaman klinikal",
+      "Komitmen terhadap amalan beretika dan keselamatan klien",
+      "Keupayaan untuk menyediakan sesi jarak jauh"
+    ],
+    "readyToMakeDifference": "Bersedia untuk membuat perubahan?",
+    "joinNetworkDesc": "Sertai rangkaian ahli terapi kami yang disahkan dan bantu orang ramai dalam perjalanan mereka ke arah kesejahteraan emosi.",
+    "applyNow": "Mohon Sekarang",
+    "pricingTitle": "Harga yang mudah dan telus",
+    "pricingSubtitle": "Mula secara percuma. Naik taraf hanya apabila anda melebihi had klien anda.",
+    "billedAnnually": "dibilkan setiap tahun",
+    "pricingFootnote": "Harga dalam GBP. Klien sentiasa menggunakan Theralink secara percuma. Anda tidak sekali-kali dicaj bagi pihak mereka. Batalkan bila-bila masa.",
+    "meta": {
+      "title": "Untuk Ahli Terapi",
+      "description": "Sertai rangkaian ahli terapi Theralink. Sokong klien antara sesi dengan persediaan sesi dikuasakan AI, alat yang boleh ditugaskan dan cerapan masa nyata. Percuma untuk memohon."
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "Apakah yang paling menggambarkan anda?",
+      "therapist": "Saya seorang ahli terapi atau klinisian",
+      "counsellor": "Saya seorang kaunselor atau ahli psikologi",
+      "coach": "Saya seorang jurulatih atau profesional kesejahteraan",
+      "client": "Saya seorang klien yang mencari sokongan",
+      "organisation": "Saya mewakili klinik atau organisasi",
+      "exploring": "Sekadar meneroka Theralink"
+    },
+    "clientGoals": {
+      "question": "Apakah yang membawa anda ke Theralink?",
+      "anxiety": "Kebimbangan & rasa risau",
+      "stress": "Tekanan & keletihan melampau",
+      "depression": "Mood rendah atau kemurungan",
+      "relationships": "Cabaran dalam hubungan",
+      "self_worth": "Harga diri & keyakinan",
+      "trauma": "Trauma & peristiwa lalu",
+      "life_change": "Peralihan & perubahan hidup",
+      "general": "Kesejahteraan mental secara umum"
+    },
+    "clientPreference": {
+      "question": "Apakah jenis sokongan yang anda cari?",
+      "therapist": "Bekerjasama dengan ahli terapi atau kaunselor",
+      "self_guided": "Alat & latihan panduan kendiri",
+      "peer_support": "Sokongan rakan sebaya & bulatan kumpulan",
+      "ai_companion": "Semakan dan sokongan sembang dikuasakan AI",
+      "not_sure": "Belum pasti lagi. Saya sedang meneroka"
+    },
+    "therapistGoals": {
+      "question": "Apakah yang anda harapkan Theralink dapat bantu?",
+      "client_engagement": "Meningkatkan penglibatan & hasil klien",
+      "session_prep": "Persediaan sesi & nota yang lebih pantas",
+      "emotional_support": "Menyediakan alat pengawalan emosi untuk klien",
+      "between_sessions": "Menyokong klien antara sesi",
+      "group_work": "Menjalankan terapi kumpulan atau bulatan",
+      "marketplace": "Mencapai klien baharu melalui pasaran"
+    },
+    "therapistPreference": {
+      "question": "Bagaimanakah cara utama anda bekerja?",
+      "solo": "Amalan persendirian secara solo",
+      "clinic": "Klinik atau amalan berkumpulan",
+      "organisation": "Organisasi atau kesejahteraan pekerja",
+      "remote": "Sepenuhnya jarak jauh / telekesihatan"
+    },
+    "context": {
+      "question": "Ada apa-apa yang anda ingin kami ketahui sebelum anda bermula?",
+      "placeholder": "Pilihan. Kongsi apa-apa yang dapat membantu kami memperibadikan pengalaman anda.",
+      "therapistPlaceholder": "Pilihan. Ceritakan kepada kami tentang amalan, pangkalan klien atau matlamat anda."
+    }
+  },
+  "lensToggle": {
+    "ariaLabel": "Tapis mengikut perkara yang menjadi fokus anda",
+    "focused": "Berfokus",
+    "all": "Semua"
+  },
+  "privacyNote": {
+    "short": "Peribadi untuk anda.",
+    "full": "Theralink adalah peribadi untuk anda."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Apakah yang",
+      "headingEmphasis": "bermain di fikiran anda?",
+      "subtitle": "Pilih sekurang-kurangnya satu perkara yang terasa benar sekarang. Ini membentuk fokus harian anda, dan anda boleh mengubahnya bila-bila masa.",
+      "customPlaceholder": "Tambah sendiri…",
+      "addButton": "Tambah"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Alamak! Halaman tidak ditemui",
+    "returnHome": "Kembali ke Laman Utama"
+  },
+  "notificationsPage": {
+    "pageTitle": "Pemberitahuan · Theralink",
+    "pageDescription": "Semua yang memerlukan perhatian anda, di satu tempat.",
+    "back": "Kembali",
+    "markAllRead": "Tandakan semua sebagai dibaca",
+    "heading": "Pemberitahuan",
+    "subheading": "Hanya peristiwa sebenar. Kami tidak sekali-kali menghantar mesej kepada anda tentang ketidakhadiran.",
+    "catchingUp": "Mengemas kini anda…",
+    "allCaughtUp": "Anda sudah dikemas kini sepenuhnya.",
+    "willLetYouKnow": "Kami akan memaklumkan anda sebaik sahaja ada sesuatu yang memerlukan anda.",
+    "today": "Hari ini",
+    "thisWeek": "Minggu ini",
+    "earlier": "Lebih awal",
+    "dismiss": "Tolak",
+    "notificationSettings": "Tetapan pemberitahuan"
+  },
+  "oauthCallback": {
+    "completing": "Sedang melengkapkan sambungan…",
+    "unknownProvider": "Penyedia integrasi tidak diketahui.",
+    "providerError": "Ralat penyedia: {{error}}",
+    "missingCode": "Kod kebenaran atau keadaan tiada. Sila cuba lagi.",
+    "connectFailed": "Tidak dapat menyambungkan integrasi. Sila cuba lagi atau e-mel info@theralinkapp.me.",
+    "connected": "Disambungkan",
+    "connectedDescription": "Berjaya disambungkan.",
+    "connecting": "Sedang menyambung…",
+    "connectionFailed": "Sambungan gagal"
+  },
+  "unsubscribe": {
+    "processingTitle": "Sedang memproses...",
+    "processingBody": "Sebentar.",
+    "successTitle": "Anda telah berhenti melanggan",
+    "successBody": "Anda tidak lagi akan menerima e-mel peringatan daripada Theralink. Anda sentiasa boleh kembali bila-bila masa anda bersedia.",
+    "goToTheralink": "Pergi ke Theralink",
+    "errorTitle": "Pautan tidak sah",
+    "errorBody": "Pautan berhenti melanggan ini tidak sah atau telah tamat tempoh. Sila hubungi kami di info@theralinkapp.me jika anda memerlukan bantuan."
+  },
+  "feelingPathways": {
+    "heading": "Saya Berasa...",
+    "subheading": "Tidak pasti di mana untuk bermula? Pilih yang sepadan dengan perasaan anda sekarang.",
+    "thenExplore": "Kemudian terokai: {{action}}",
+    "anxious": {
+      "feeling": "Cemas atau risau",
+      "primaryAction": "Membumikan Diri 5-4-3-2-1",
+      "secondaryAction": "Laluan Set Semula Kebimbangan"
+    },
+    "overwhelmed": {
+      "feeling": "Terbeban atau tertekan",
+      "primaryAction": "Latihan pernafasan",
+      "secondaryAction": "Laluan Pemulihan Keletihan Melampau"
+    },
+    "sad": {
+      "feeling": "Sedih atau murung",
+      "primaryAction": "Bersembang dengan Thera",
+      "secondaryAction": "Laluan Mood & Kemurungan"
+    },
+    "lonely": {
+      "feeling": "Sunyi atau terputus hubungan",
+      "primaryAction": "Sertai Bulatan Rakan Sebaya",
+      "secondaryAction": "Laluan Hubungan"
+    },
+    "stuck": {
+      "feeling": "Tersekat atau terlalu berfikir",
+      "primaryAction": "Set Semula Fikiran",
+      "secondaryAction": "Kemahiran kognitif"
+    },
+    "crisis": {
+      "feeling": "Dalam krisis",
+      "primaryAction": "Alat Tenang Kecemasan",
+      "secondaryAction": "Sumber Dapatkan Bantuan"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Pautan atau kod jemputan",
+    "helper": "Ahli terapi anda boleh berkongsi pautan jemputan atau kod pendek dari dalam akaun Theralink mereka.",
+    "skipForNow": "Langkau buat masa ini",
+    "placeholder": "Tampal pautan atau kod 8 aksara",
+    "connect": "Sambung",
+    "connected": "Disambungkan",
+    "connectedTo": "Anda kini berhubung dengan {{name}}.",
+    "defaultTherapistName": "ahli terapi anda",
+    "tryAgain": "Cuba lagi",
+    "reasons": {
+      "expired": "Jemputan itu telah tamat tempoh. Minta ahli terapi anda menghantar yang baharu.",
+      "email_mismatch": "Jemputan itu dihantar ke alamat e-mel lain. Minta ahli terapi anda menghantarnya semula ke alamat ini.",
+      "accepted": "Jemputan itu telah digunakan. Jika anda belum berhubung, minta jemputan baharu.",
+      "declined": "Jemputan itu telah ditolak. Minta ahli terapi anda menghantar yang baharu.",
+      "cancelled": "Jemputan itu telah ditarik balik. Minta ahli terapi anda menghantar yang baharu.",
+      "revoked": "Jemputan itu telah ditarik balik. Minta ahli terapi anda menghantar yang baharu.",
+      "inviter_not_verified_therapist": "Ahli terapi itu masih sedang disemak. Anda boleh berhubung sebaik sahaja akaun mereka diluluskan.",
+      "unauthenticated": "Sila log masuk semula, kemudian tambah kod.",
+      "empty": "Tambah kod atau pautan terlebih dahulu.",
+      "already_used": "Kod itu telah digunakan oleh orang lain. Minta ahli terapi anda berkongsi yang baharu."
+    },
+    "fallbackError": "Kod itu tidak sepadan. Semaknya, atau minta ahli terapi anda menghantarnya semula. Anda juga boleh menambahnya kemudian dalam Tetapan."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Apa yang anda pikul",
+    "pickAnything": "Pilih apa sahaja yang terasa benar. Anda boleh mengubahnya bila-bila masa.",
+    "selectedCount": "{{count}} dipilih",
+    "clearAll": "Kosongkan semua",
+    "cancel": "Batal",
+    "saving": "Menyimpan…",
+    "save": "Simpan",
+    "saveErrorTitle": "Tidak dapat menyimpan",
+    "savedTitle": "Disimpan",
+    "savedDescription": "Menyegarkan fokus hari ini supaya sepadan dengan apa yang anda pikul."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Tambah Theralink ke skrin utama anda",
+    "title": "Tambah Theralink ke skrin utama anda",
+    "iosHintBefore": "Ketik",
+    "iosHintAfter": "kemudian “Tambah ke Skrin Utama” untuk pengalaman penuh.",
+    "tagline": "Akses lebih pantas. Terasa seperti aplikasi sebenar.",
+    "addToHomeScreen": "Tambah ke Skrin Utama",
+    "dismiss": "Tolak",
+    "tapToAdd": "Ketik di sini untuk menambah Theralink ke Skrin Utama anda untuk pengalaman terbaik.",
+    "iosSteps": "Ketik Kongsi, kemudian Tambah ke Skrin Utama."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Pergi ke Papan Pemuka",
+      "goToHome": "Pergi ke Laman Utama",
+      "title": "Sesuatu telah berlaku",
+      "body": "Kami memohon maaf, tetapi sesuatu yang tidak dijangka telah berlaku. Cuba halaman ini sekali lagi atau kembali ke laman utama.",
+      "tryAgain": "Cuba Lagi"
+    },
+    "pageBoundary": {
+      "body": "Bahagian ini tidak dapat dimuatkan.",
+      "retry": "Cuba semula"
+    },
+    "offlineIndicator": {
+      "offline": "Anda di luar talian. Sesetengah ciri mungkin terhad.",
+      "pendingSync_one": "{{count}} semakan menunggu untuk disegerakkan",
+      "pendingSync_other": "{{count}} semakan menunggu untuk disegerakkan",
+      "syncNow": "Segerakkan sekarang"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Mengurangkan gejala fizikal tekanan",
+      "calm_body": "Menenangkan badan saya",
+      "make_sense": "Memahami fikiran saya",
+      "be_heard": "Mahu didengari",
+      "overwhelmed": "Berasa terbeban",
+      "relationships": "Tekanan dalam hubungan",
+      "self_worth": "Harga diri",
+      "work": "Tekanan kerja",
+      "sleep": "Masalah tidur",
+      "anxious": "Kebimbangan",
+      "anger": "Kemarahan",
+      "grief": "Kedukaan & kehilangan",
+      "hopeful": "Penuh harapan",
+      "grateful": "Bersyukur",
+      "lonely": "Sunyi",
+      "numb": "Kebas / terputus hubungan",
+      "evening_ritual": "Rutin waktu petang",
+      "head": "Kepala",
+      "throat_chest": "Tekak / dada",
+      "stomach": "Perut",
+      "shoulders": "Bahu / belakang atas",
+      "hands": "Tangan",
+      "legs": "Kaki / tapak kaki"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "Versi baharu Theralink sudah sedia.",
+    "refresh": "Muat semula",
+    "offlineReady": "Theralink sedia untuk berfungsi di luar talian."
+  },
+  "idleLogout": {
+    "warningTitle": "Masih di sana?",
+    "warningBody": "Anda tidak aktif untuk seketika. Demi privasi anda, kami akan log keluar anda dalam {{count}} saat.",
+    "stayButton": "Kekal log masuk",
+    "signOutButton": "Log keluar sekarang",
+    "signedOutToast": "Anda telah dilog keluar selepas tempoh tidak aktif."
+  },
+  "supportTickets": {
+    "title": "Tiket sokongan",
+    "description": "Buka tiket tentang pepijat, pengebilan atau isu akaun dan jejaki balasan di sini.",
+    "newTicket": "Tiket baharu",
+    "subjectLabel": "Subjek",
+    "categoryLabel": "Kategori",
+    "messageLabel": "Terangkan isu tersebut",
+    "creating": "Sedang mencipta…",
+    "create": "Cipta tiket",
+    "createdTitle": "Tiket dicipta",
+    "createError": "Tidak dapat mencipta tiket. Sila cuba lagi.",
+    "empty": "Anda belum membuka sebarang tiket sokongan.",
+    "backToList": "Kembali ke tiket",
+    "supportTeam": "Sokongan",
+    "you": "Anda",
+    "replyPlaceholder": "Tulis balasan…",
+    "send": "Hantar",
+    "sending": "Menghantar…",
+    "sendError": "Tidak dapat menghantar balasan anda. Sila cuba lagi.",
+    "category": {
+      "bug": "Laporan pepijat",
+      "billing": "Pengebilan",
+      "account": "Akaun",
+      "therapist": "Sambungan ahli terapi",
+      "other": "Lain-lain"
+    },
+    "status": {
+      "open": "Terbuka",
+      "in_progress": "Sedang diproses",
+      "resolved": "Diselesaikan"
+    }
+  },
+  "reset": {
+    "urgentHelp": "Dalam bahaya? Dapatkan bantuan segera",
+    "introTitle": "Mari kita perlahankan rentak",
+    "introBody": "Satu minit. Tiga nafas perlahan untuk menenangkan badan anda, kemudian satu langkah ringkas membumikan diri. Percuma, tiada pendaftaran.",
+    "start": "Mulakan set semula",
+    "breathCount": "Nafas {{current}} daripada {{total}}",
+    "breatheIn": "Tarik nafas melalui hidung anda",
+    "secondSip": "Tarikan nafas kedua yang lebih pendek",
+    "breatheOut": "Hembus nafas panjang dan perlahan melalui mulut anda",
+    "skip": "Langkau ke membumikan diri",
+    "stepCount": "Langkah {{current}} daripada {{total}}",
+    "groundSteps": [
+      "Namakan 5 perkara yang boleh anda lihat",
+      "Perhatikan 4 perkara yang boleh anda rasa, seperti kaki anda di atas lantai",
+      "Dengar 3 perkara yang boleh anda dengar",
+      "Cari 2 perkara yang boleh anda hidu",
+      "Perhatikan 1 perkara yang boleh anda kecap"
+    ],
+    "takeTime": "Ambil masa anda. Ketik apabila anda sudah bersedia.",
+    "next": "Seterusnya",
+    "done": "Selesai",
+    "afterTitle": "Syabas kerana berhenti seketika",
+    "afterBody": "Theralink percuma untuk individu. Simpan perasaan anda, simpan alat seperti ini berdekatan, dan lihat apa yang membantu anda dari semasa ke semasa.",
+    "createAccount": "Cipta akaun percuma anda",
+    "again": "Lakukan sekali lagi",
+    "disclaimer": "Theralink bukan perkhidmatan kecemasan. Jika anda mungkin mencederakan diri sendiri atau orang lain,",
+    "disclaimerLink": "dapatkan bantuan segera sekarang"
+  }
+}

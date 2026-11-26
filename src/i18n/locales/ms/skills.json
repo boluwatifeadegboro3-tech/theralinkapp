@@ -1,0 +1,120 @@
+{
+  "description": "Kit alat peribadi anda yang mengandungi {{count}} kemahiran terapeutik. Setiap kemahiran ialah latihan praktikal yang boleh anda gunakan bila-bila masa untuk mengurus tekanan, mengawal emosi dan membina daya tahan. Ketik mana-mana kemahiran untuk mengetahui lebih lanjut dan mula berlatih.",
+  "header": {
+    "title": "Perpustakaan Kemahiran Anda",
+    "backToDashboard": "Papan Pemuka"
+  },
+  "search": {
+    "placeholder": "Cari mengikut nama kemahiran, kategori atau perkara yang anda perlukan bantuan...",
+    "noResults": "Kami tidak menemui sebarang kemahiran yang sepadan dengan carian anda. Cuba kata kunci lain atau semak imbas mengikut kategori di atas.",
+    "clearSearch": "Kosongkan carian"
+  },
+  "list": {
+    "allSkills": "Semua Kemahiran",
+    "favorites": "Kegemaran",
+    "practiced": "Baru Diamalkan",
+    "recommended": "Disyorkan"
+  },
+  "card": {
+    "practice": "Mula Berlatih",
+    "duration": "{{minutes}} min",
+    "practiced": "Anda telah mengamalkan ini sebanyak {{count}} kali",
+    "lastPracticed": "Kali terakhir diamalkan {{date}}",
+    "confidence": "Keyakinan: {{level}}/5"
+  },
+  "practice": {
+    "start": "Mulakan Latihan",
+    "pause": "Jeda",
+    "resume": "Sambung",
+    "complete": "Selesai",
+    "skip": "Langkau",
+    "instructions": "Arahan Langkah demi Langkah",
+    "listenAloud": "Dengar dengan Kuat",
+    "stopAudio": "Hentikan Audio",
+    "beginPractice": "Saya Sudah Bersedia. Mulakan Latihan",
+    "quickReference": "Panduan Langkah demi Langkah (ikuti bersama)",
+    "donePracticing": "Saya Sudah Selesai. Tamatkan Latihan",
+    "niceWork": "Syabas kerana melengkapkan latihan anda!",
+    "practicedFor": "Anda meluangkan {{time}} untuk kemahiran ini. Setiap detik membantu membina daya tahan.",
+    "confidenceQuestion": "Pada skala 1 hingga 5, sejauh manakah anda yakin untuk menggunakan kemahiran ini sendiri pada masa akan datang?",
+    "reflectionsQuestion": "Luangkan sedikit masa untuk merenung. Apakah yang anda perasan semasa latihan ini?",
+    "reflectionsPlaceholder": "Contohnya: Bagaimana rasa badan anda? Adakah apa-apa fikiran timbul? Adakah apa-apa yang mengejutkan atau mencabar?",
+    "logPractice": "Simpan dan Rekod Latihan Ini",
+    "introHint": "Baca arahan di bawah, kemudian ketik mula apabila anda sudah bersedia. Tidak perlu tergesa-gesa. Ikut rentak anda sendiri.",
+    "timerHint": "Pemasa hanya untuk penjejakan. Ambil seberapa lama yang anda perlukan. Jeda bila-bila masa.",
+    "hearAgain": "Dengar arahan sekali lagi",
+    "doItAgain": "Lakukan sekali lagi"
+  },
+  "confidence": {
+    "title": "Sejauh manakah anda berasa yakin?",
+    "notConfident": "Tidak yakin",
+    "somewhat": "Agak yakin",
+    "confident": "Yakin",
+    "veryConfident": "Sangat yakin"
+  },
+  "streak": {
+    "title": "Rentetan Latihan",
+    "days": "{{count}} hari",
+    "day": "hari berturut-turut",
+    "keepGoing": "Anda sedang bersemangat. Teruskan rentetan anda!",
+    "startStreak": "Amalkan satu kemahiran hari ini untuk memulakan rentetan anda!"
+  },
+  "categories": {
+    "breathing": "Pernafasan",
+    "grounding": "Membumikan Diri",
+    "mindfulness": "Kesedaran Penuh",
+    "relaxation": "Relaksasi",
+    "cognitive": "Kognitif",
+    "emotional": "Pengawalan Emosi",
+    "behavioral": "Tingkah Laku",
+    "social": "Sosial",
+    "all": "Semua Kategori",
+    "description": "Tapis kemahiran mengikut kategori untuk mencari yang paling sesuai dengan keperluan semasa anda"
+  },
+  "difficulty": {
+    "beginner": "Permulaan",
+    "intermediate": "Pertengahan",
+    "advanced": "Lanjutan"
+  },
+  "daily": {
+    "title": "Kemahiran Dicadangkan Hari Ini",
+    "basedOn": "Berdasarkan semakan terkini anda",
+    "tryThis": "Cuba Ini"
+  },
+  "skillsPanel": {
+    "description": "Kemahiran yang anda amalkan lebih daripada sekali. Setiap satu menjadi lebih mudah semakin kerap anda kembali kepadanya, dan latihan anda disimpan dalam sejarah anda.",
+    "searchPlaceholder": "Cari kemahiran",
+    "searchAriaLabel": "Cari kemahiran",
+    "categories": {
+      "all": "Semua",
+      "breathing": "Pernafasan",
+      "grounding": "Membumikan diri",
+      "cognitive": "Pemikiran",
+      "behavioral": "Tindakan",
+      "emotional": "Emosi",
+      "social": "Orang lain"
+    },
+    "noMatch": "Belum ada kemahiran yang sepadan.",
+    "clearSearch": "Kosongkan carian"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Latihan direkodkan!",
+    "practiceLoggedDescription": "Teruskan usaha yang hebat.",
+    "logErrorTitle": "Ralat",
+    "logErrorDescription": "Gagal merekodkan latihan. Sila cuba lagi."
+  },
+  "guidedSteps": {
+    "stepOf": "Langkah {{current}} daripada {{total}}",
+    "paceLabel": "Rentak",
+    "paceSlow": "Perlahan",
+    "paceGentle": "Lembut",
+    "paceSteady": "Stabil",
+    "previousStep": "Langkah sebelumnya",
+    "pauseGuide": "Jeda panduan",
+    "resumeGuide": "Sambung panduan",
+    "replayStep": "Main semula langkah ini",
+    "turnVoiceOff": "Matikan suara",
+    "turnVoiceOn": "Hidupkan suara",
+    "nextStep": "Langkah seterusnya"
+  }
+}

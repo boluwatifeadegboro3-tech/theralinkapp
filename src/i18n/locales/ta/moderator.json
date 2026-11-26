@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "நெறிப்படுத்தல் டாஷ்போர்டு",
+    "backToDashboard": "டாஷ்போர்டு"
+  },
+  "moderatorPage": {
+    "heading": "நெறியாளர் கன்சோல்",
+    "description": "வட்டங்களை நிர்வகியுங்கள், கொடியிடல்களை மதிப்பாய்வு செய்யுங்கள், சமூகத்தைப் பாதுகாப்பாக வைத்திருங்கள்.",
+    "flagsFull": "அபாயக் கொடிகள்",
+    "flagsShort": "கொடிகள்",
+    "circles": "வட்டங்கள்",
+    "strikes": "எச்சரிக்கைப் புள்ளிகள்",
+    "logs": "பதிவுகள்",
+    "couldNotLoad": "{{what}} ஏற்ற முடியவில்லை",
+    "tryAgain": "மீண்டும் முயற்சிக்கவும்.",
+    "flagResolved": "கொடி தீர்க்கப்பட்டது",
+    "flagResolvedDescription": "அபாயக் கொடி தீர்க்கப்பட்டதாகக் குறிக்கப்பட்டது.",
+    "genericError": "பிழை",
+    "failedToResolveFlag": "கொடியைத் தீர்க்க முடியவில்லை.",
+    "strikeAdded": "எச்சரிக்கைப் புள்ளி சேர்க்கப்பட்டது",
+    "strikeCount": "பயனருக்கு இப்போது {{count}} எச்சரிக்கைப் புள்ளி(கள்) உள்ளன.",
+    "failedToAddStrike": "எச்சரிக்கைப் புள்ளியைச் சேர்க்க முடியவில்லை.",
+    "alreadyObserving": "ஏற்கனவே கவனித்து வருகிறீர்கள்",
+    "alreadyObservingDescription": "நீங்கள் ஏற்கனவே இந்த வட்டத்தில் பார்வையாளராக உள்ளீர்கள்.",
+    "joinedAsObserver": "பார்வையாளராக இணைந்தீர்கள்",
+    "joinedAsObserverDescription": "இப்போது இந்த வட்டத்தின் சந்திப்பு இணைப்பை அணுகலாம்.",
+    "failedToJoinObserver": "பார்வையாளராக இணைய முடியவில்லை.",
+    "leftCircle": "வட்டத்திலிருந்து வெளியேறினீர்கள்",
+    "leftCircleDescription": "நீங்கள் இனி இந்த வட்டத்தைக் கவனிக்கவில்லை.",
+    "failedToLeaveCircle": "வட்டத்திலிருந்து வெளியேற முடியவில்லை.",
+    "noMeetingLink": "சந்திப்பு இணைப்பு இல்லை",
+    "noMeetingLinkDescription": "இந்த வட்டத்திற்குச் சந்திப்பு இணைப்பு கிடைக்கவில்லை.",
+    "riskFlagsLoadLabel": "அபாயக் கொடிகள்",
+    "moderationLogsLoadLabel": "நெறிப்படுத்தல் பதிவுகள்",
+    "circlesLoadLabel": "வட்டங்கள்"
+  },
+  "tabs": {
+    "flags": "அபாயக் கொடிகள்",
+    "circles": "எனது வட்டங்கள்",
+    "strikes": "எச்சரிக்கைப் புள்ளிகள்",
+    "logs": "பதிவுகள்"
+  },
+  "stats": {
+    "openFlags": "திறந்த கொடிகள்",
+    "assignedCircles": "ஒதுக்கப்பட்ட வட்டங்கள்",
+    "totalStrikes": "மொத்த எச்சரிக்கைப் புள்ளிகள்",
+    "resolvedToday": "இன்று தீர்க்கப்பட்டவை"
+  },
+  "flags": {
+    "title": "அபாயக் கொடி வரிசை",
+    "noFlags": "திறந்த கொடிகள் இல்லை",
+    "priority": "முன்னுரிமை",
+    "high": "உயர்",
+    "medium": "நடுத்தர",
+    "low": "குறைவு",
+    "review": "மதிப்பாய்வு",
+    "resolve": "தீர்",
+    "escalate": "நிர்வாகிக்கு அனுப்பு",
+    "user": "பயனர்",
+    "reason": "காரணம்",
+    "createdAt": "கொடியிடப்பட்ட நேரம்",
+    "cardLabel": "அபாயக் கொடி",
+    "active": "செயலில்",
+    "userMeta": "பயனர்: {{id}}... • {{date}}",
+    "resolveDialogTitle": "அபாயக் கொடியைத் தீர்",
+    "resolveDialogDescription": "இந்தக் கொடி எவ்வாறு தீர்க்கப்பட்டது என்பது பற்றிய குறிப்புகளைச் சேர்க்கவும்.",
+    "notesPlaceholder": "தீர்வுக் குறிப்புகள் (விருப்பத்தேர்வு)...",
+    "cancel": "ரத்து செய்",
+    "resolving": "தீர்க்கப்படுகிறது...",
+    "markResolved": "தீர்க்கப்பட்டதாகக் குறி"
+  },
+  "circles": {
+    "title": "ஒதுக்கப்பட்ட வட்டங்கள்",
+    "noCircles": "ஒதுக்கப்பட்ட வட்டங்கள் இல்லை",
+    "nextSession": "அடுத்த அமர்வு",
+    "members": "உறுப்பினர்கள்",
+    "observe": "கவனி",
+    "notes": "அமர்வுக் குறிப்புகள்"
+  },
+  "strikes": {
+    "title": "பயனர் எச்சரிக்கைப் புள்ளிகள்",
+    "issueStrike": "எச்சரிக்கைப் புள்ளி வழங்கு",
+    "reason": "காரணம்",
+    "violationType": "மீறல் வகை",
+    "user": "பயனர்",
+    "issuedBy": "வழங்கியவர்",
+    "issuedAt": "வழங்கப்பட்ட நேரம்",
+    "noStrikes": "எச்சரிக்கைப் புள்ளிகள் எதுவும் வழங்கப்படவில்லை"
+  },
+  "logs": {
+    "title": "நெறிப்படுத்தல் பதிவுகள்",
+    "noLogs": "பதிவுகள் இல்லை",
+    "action": "செயல்",
+    "moderator": "நெறியாளர்",
+    "timestamp": "நேர முத்திரை",
+    "details": "விவரங்கள்"
+  },
+  "violations": {
+    "harassment": "துன்புறுத்தல்",
+    "spam": "ஸ்பேம்",
+    "inappropriateContent": "பொருத்தமற்ற உள்ளடக்கம்",
+    "privacyViolation": "தனியுரிமை மீறல்",
+    "other": "மற்றவை"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "நெறியாளர்",
+    "roleShort": "நெறி.",
+    "dashboard": "டாஷ்போர்டு"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "செயலில் உள்ள அபாயக் கொடிகள்",
+    "activeCircles": "செயலில் உள்ள வட்டங்கள்",
+    "recentLogs": "சமீபத்திய பதிவுகள்",
+    "usersWithStrikes": "எச்சரிக்கைப் புள்ளிகள் உள்ள பயனர்கள்"
+  },
+  "moderationLogsTab": {
+    "noLogs": "இன்னும் நெறிப்படுத்தல் பதிவுகள் இல்லை."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "வட்டங்கள் எதுவும் இல்லை."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "செயலில் உள்ள அபாயக் கொடிகள் இல்லை. அருமையான வேலை!"
+  },
+  "observableCircleCard": {
+    "observing": "கவனிக்கப்படுகிறது",
+    "members": "{{count}}/10",
+    "joinMeeting": "சந்திப்பில் இணை",
+    "leaving": "வெளியேறுகிறது...",
+    "leave": "வெளியேறு",
+    "joining": "இணைகிறது...",
+    "observe": "கவனி"
+  },
+  "strikeUserCard": {
+    "defaultUser": "பயனர்",
+    "strikeCount_one": "{{count}} எச்சரிக்கைப் புள்ளி",
+    "strikeCount_other": "{{count}} எச்சரிக்கைப் புள்ளிகள்",
+    "addStrike": "எச்சரிக்கைப் புள்ளி சேர்",
+    "confirmTitle": "எச்சரிக்கைப் புள்ளி சேர்",
+    "confirmDescription": "{{name}}-க்கு ஒரு எச்சரிக்கைப் புள்ளியைச் சேர்க்க விரும்புகிறீர்களா? அவர்களிடம் தற்போது {{count}} எச்சரிக்கைப் புள்ளி(கள்) உள்ளன.",
+    "defaultUserLower": "இந்தப் பயனர்",
+    "cancel": "ரத்து செய்",
+    "adding": "சேர்க்கப்படுகிறது..."
+  },
+  "strikesTab": {
+    "noStrikes": "எச்சரிக்கைப் புள்ளிகள் உள்ள பயனர்கள் இல்லை."
+  }
+}

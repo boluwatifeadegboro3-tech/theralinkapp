@@ -82,6 +82,7 @@ export default function SupportChat() {
 
       {/* Main chat area - fills remaining height */}
       <main className="flex-1 min-h-0 overflow-hidden">
+        <h1 className="sr-only">{t('support:chatContainer.pageTitle', 'Talk with Thera')}</h1>
         <SupportChatContainer ref={chatRef} historyOpen={historyOpen} onHistoryOpenChange={setHistoryOpen} />
       </main>
       <p className="shrink-0 px-4 pb-2 pt-1 text-center text-[11px] text-muted-foreground safe-pb">

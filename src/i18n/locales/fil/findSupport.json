@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Mga direktoryo ng therapist sa buong mundo",
+    "subtitle": "Mga pinagkakatiwalaang pampublikong rehistro at direktoryo, ayon sa rehiyon.",
+    "footer": "Kung makakita ka ng therapist sa isa sa mga direktoryong ito, maaari mo silang imbitahan sa Theralink para masuportahan ka rin nila rito sa pagitan ng mga session.",
+    "regions": {
+      "uk": {
+        "label": "United Kingdom",
+        "bacp": "Ang pinakamalaking propesyonal na samahan sa UK para sa mga counsellor at psychotherapist.",
+        "ukcp": "Maghanap ng rehistradong psychotherapist o psychotherapeutic counsellor.",
+        "babcp": "Ang propesyonal na samahan para sa mga CBT therapist sa UK.",
+        "hcpc": "Statutory na tagapag-regulate para sa mga clinical at counselling psychologist."
+      },
+      "us": {
+        "label": "Estados Unidos",
+        "psychologyToday": "Ang pinakaginagamit na direktoryo sa US. Mag-filter ayon sa insurance, espesyalidad, at pagkakakilanlan.",
+        "apaLocator": "Maghanap ng lisensiyadong psychologist na malapit sa iyo sa US.",
+        "goodTherapy": "Mga sinuring therapist sa US na nakatuon sa etikal at magkatuwang na pangangalaga.",
+        "inclusiveTherapists": "Pangangalagang tumutugon sa kultura at nakatuon sa katarungang panlipunan."
+      },
+      "ca": {
+        "label": "Canada",
+        "ccpa": "Maghanap ng Canadian Certified Counsellor (CCC) na malapit sa iyo.",
+        "crpo": "Pampublikong rehistro ng mga regulated na psychotherapist sa Ontario."
+      },
+      "au": {
+        "label": "Australia at New Zealand",
+        "aps": "Maghanap ng rehistradong psychologist saanman sa Australia.",
+        "pacfa": "Mga rehistradong counsellor at psychotherapist sa Australia.",
+        "nzac": "Maghanap ng rehistradong counsellor sa Aotearoa New Zealand."
+      },
+      "ie": {
+        "label": "Ireland",
+        "iacp": "Ang pinakamalaking propesyonal na samahan sa Ireland para sa mga counsellor at psychotherapist.",
+        "psi": "Maghanap ng chartered psychologist na rehistrado sa PSI."
+      },
+      "eu": {
+        "label": "Europa",
+        "efpa": "Mga pambansang samahan ng psychology sa buong Europa.",
+        "bptk": "Pederal na kamara ng mga psychotherapist sa Germany. Mga rehistradong practitioner.",
+        "ffpp": "Direktoryo ng pederasyon sa France ng mga rehistradong psychologist.",
+        "itsComplicated": "Mga sinuring therapist sa Europa na nag-aalok ng online na session sa maraming wika."
+      },
+      "global": {
+        "label": "Sa buong mundo at online",
+        "therapyRoute": "Maghanap ng mga therapist sa mahigit 150 bansa. Harapan at online.",
+        "inclusiveTherapistsGlobal": "Pangangalagang tumutugon sa kultura na available sa maraming rehiyon.",
+        "psychologyTodayWorldwide": "Mga pagpipilian ng rehiyon para sa UK, US, Canada, Australia, Ireland, at iba pa.",
+        "findAHelpline": "Libre at kumpidensyal na mga hotline ng suporta sa 130+ na bansa."
+      }
+    }
+  }
+}

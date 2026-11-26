@@ -1,0 +1,444 @@
+{
+  "header": {
+    "title": "Laluan Berpandu",
+    "backToDashboard": "Papan Pemuka"
+  },
+  "libraryPage": {
+    "pageTitle": "Perpustakaan · Theralink",
+    "pageDescription": "Bacaan atas permintaan dan program yang lebih panjang. Tiada tekanan kursus. Ketik apa yang membantu sekarang.",
+    "heading": "Perpustakaan",
+    "backAriaLabel": "Kembali",
+    "description": "Tempat untuk kembali, bukan sukatan pelajaran. Tiada apa-apa di sini yang perlu dihabiskan. Ketik apa yang membantu sekarang.",
+    "programsTitle": "Program",
+    "programsDescription": "Perjalanan yang lebih panjang melalui kebimbangan, mood rendah, pengawalan emosi dan banyak lagi. Baca dalam apa jua urutan. Tiada rentetan yang boleh terputus.",
+    "footer": "Anda dibenarkan untuk melangkau hari ini.",
+    "recentlyViewed": "Baru dilihat",
+    "allCategories": "Semua",
+    "bookmarkAdd": "Simpan",
+    "bookmarkRemove": "Disimpan",
+    "categories": {
+      "anxiety": "Kebimbangan",
+      "thinking": "Pemikiran",
+      "acceptance": "Penerimaan",
+      "emotions": "Emosi",
+      "mood": "Mood",
+      "burnout": "Keletihan melampau",
+      "sleep": "Tidur",
+      "self-compassion": "Belas kasihan diri",
+      "relationships": "Hubungan",
+      "self-esteem": "Harga diri",
+      "boundaries": "Batasan",
+      "grief": "Kedukaan",
+      "healthy-habits": "Tabiat sihat",
+      "trauma-informed": "Sokongan bermaklumat trauma",
+      "loneliness": "Kesunyian",
+      "life-transitions": "Peralihan hidup",
+      "work-and-money": "Kerja dan wang",
+      "identity-and-meaning": "Identiti dan makna",
+      "parenting": "Keibubapaan"
+    }
+  },
+  "list": {
+    "recommended": "Disyorkan untuk anda",
+    "allTracks": "Semua Laluan",
+    "progress": "{{percent}}% selesai",
+    "modules": "{{count}} modul",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Lengkapkan Modul",
+    "markComplete": "Tandakan sebagai Selesai",
+    "next": "Modul Seterusnya",
+    "previous": "Sebelumnya",
+    "practice": "Berlatih Sekarang",
+    "exercise": "Latihan",
+    "content": "Kandungan",
+    "bookmark": "Penanda Buku",
+    "bookmarked": "Ditanda",
+    "silentMode": "Mod Senyap",
+    "lowEnergy": "Pilihan Tenaga Rendah",
+    "minimumAction": "Tindakan Minimum yang Berdaya Maju"
+  },
+  "premium": {
+    "locked": "Kandungan Premium",
+    "upgrade": "Naik Taraf untuk Mengakses",
+    "unlockAll": "Buka Semua Laluan"
+  },
+  "completion": {
+    "congratulations": "Tahniah!",
+    "trackComplete": "Anda telah melengkapkan laluan ini",
+    "nextSteps": "Apa Seterusnya?",
+    "exploreMore": "Terokai Lebih Banyak Laluan",
+    "returnToDashboard": "Kembali ke Papan Pemuka"
+  },
+  "intro": {
+    "startTrack": "Mulakan Laluan",
+    "continueTrack": "Teruskan Laluan",
+    "about": "Tentang Laluan Ini",
+    "whatYouWillLearn": "Apa yang Akan Anda Pelajari",
+    "duration": "Tempoh",
+    "difficulty": "Tahap Kesukaran"
+  },
+  "feedback": {
+    "howWasIt": "Bagaimanakah modul ini?",
+    "helpful": "Membantu",
+    "notHelpful": "Tidak Membantu",
+    "neutral": "Neutral",
+    "thankYou": "Terima kasih atas maklum balas anda!"
+  },
+  "pacing": {
+    "adaptive": "Rentak Adaptif",
+    "adjustedForYou": "Dilaraskan berdasarkan tahap tenaga anda",
+    "capacity": "Kapasiti Semasa"
+  },
+  "adaptivePacingBanner": {
+    "stabilizeMessage": "Mari kita stabilkan diri dahulu sebelum bergerak ke hadapan.",
+    "slowMessage": "Kita ambil rentak yang lebih perlahan. Itu tidak mengapa.",
+    "lowDaysCount": "Hari-hari yang lemah juga dikira. Ini sudah memadai untuk hari ini."
+  },
+  "trackDetailView": {
+    "backToTracks": "Kembali ke Laluan",
+    "importantSafetyNoteTitle": "Nota Keselamatan Penting",
+    "crisisNoteBody": "Jika anda dalam krisis atau berfikir untuk mencederakan diri, sila gunakan halaman <1>Dapatkan Bantuan Sekarang</1> untuk sokongan segera.",
+    "importantNoteTitle": "Nota Penting",
+    "addictionNoteBody": "Laluan ini menyokong bantu diri seiring dengan pemulihan, bukan sebagai pengganti rawatan profesional. Sesetengah ketagihan memerlukan pengawasan perubatan untuk penarikan diri yang selamat. Jika anda memerlukan sokongan khusus, sila dapatkan bantuan daripada penyedia yang bertauliah atau lawati halaman <1>Dapatkan Bantuan</1>.",
+    "timeAnchorSuffix": "Sauh {{anchor}}"
+  },
+  "names": {
+    "managing-anxiety": "Mengurus Kebimbangan",
+    "overcoming-depression": "Mengatasi Kemurungan",
+    "building-self-worth": "Membina Harga Diri",
+    "healing-relationships": "Memulihkan Hubungan",
+    "beating-burnout": "Menewaskan Keletihan Melampau",
+    "stopping-overthinking": "Menghentikan Terlalu Berfikir"
+  },
+  "bookmarkButton": {
+    "removedToast": "Dialih keluar daripada kegemaran",
+    "addedToast": "Ditambah ke kegemaran",
+    "errorTitle": "Ralat",
+    "errorDescription": "Sesuatu telah berlaku. Sila cuba lagi.",
+    "saved": "Disimpan",
+    "ariaRemove": "Alih keluar daripada kegemaran",
+    "ariaAdd": "Tambah ke kegemaran"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Cari posisi yang selesa. Biarkan bahu anda turun.",
+      "t15": "Mula perhatikan pernafasan anda. Tidak perlu mengubahnya.",
+      "t30": "Dengan setiap hembusan nafas, lepaskan sedikit lagi.",
+      "t45": "Anda melakukannya dengan baik. Hanya berada di sini.",
+      "t60": "Sudah separuh jalan. Perhatikan bagaimana rasa badan anda sekarang.",
+      "t75": "Biarkan apa-apa fikiran berlalu seperti awan.",
+      "t90": "Kembalikan perhatian anda kepada saat ini.",
+      "t105": "Hampir selesai. Anda kekal bersamanya."
+    },
+    "practiceComplete": "Latihan Selesai",
+    "stayedPresent": "Anda kekal hadir selama {{minutes}} minit. Itu memerlukan kekuatan.",
+    "breatheIn": "Tarik nafas...",
+    "hold": "Tahan...",
+    "breatheOut": "Hembus nafas...",
+    "noPressure": "Tiada tekanan. Tutup bila-bila masa."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Masalah main balik audio",
+    "srLessonNumber": "Pelajaran {{number}}: ",
+    "ttsLessonIntro": "Pelajaran {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Latihan: {{name}}. ",
+    "ttsPurposePrefix": "Tujuan: {{purpose}}. ",
+    "ariaLoadingAudio": "Memuatkan audio",
+    "ariaPauseAudio": "Jeda audio",
+    "ariaPlayAudio": "Mainkan audio untuk pelajaran ini",
+    "exerciseLabel": "Latihan",
+    "purposeLabel": "Tujuan: {{purpose}}",
+    "instructionsLabel": "Arahan"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Pagi",
+      "midday": "Tengah hari",
+      "evening": "Petang",
+      "anytime": "Bila-bila masa"
+    },
+    "audioIssueTitle": "Masalah main balik audio",
+    "lessonFallbackTitle": "Pelajaran {{number}}",
+    "lessonProgress": "Pelajaran {{current}} daripada {{total}}",
+    "goToLesson": "Pergi ke pelajaran {{number}}",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "takeYourTime": "Ambil masa anda untuk setiap pelajaran.",
+    "whyThisHappens": "Mengapa ini berlaku",
+    "whatToDo": "Apa yang perlu dilakukan",
+    "suggestedTime": "Masa dicadangkan: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "Tindakan hari ini",
+    "lowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dikira:",
+    "buildingPattern": "Setiap kali anda mengamalkan ini, anda sedang membina corak yang boleh diharapkan oleh minda anda.",
+    "enoughForNow": "Ini sudah memadai buat masa ini.",
+    "pause": "Jeda",
+    "listen": "Dengar",
+    "ttsWhyThisHappens": "Mengapa ini berlaku.",
+    "ttsWhatToDo": "Apa yang perlu dilakukan.",
+    "ttsLowEnergyPrefix": "Jika hari ini terasa berat, ini tetap dikira: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Adakah ini membantu hari ini?",
+    "subtitle": "Jawapan jujur anda membantu kami menyokong anda dengan lebih baik.",
+    "yes": "Ya",
+    "somewhat": "Agak membantu",
+    "no": "Tidak",
+    "skip": "Langkau buat masa ini"
+  },
+  "moduleView": {
+    "backToTrack": "Kembali ke {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Pelajaran {{current}} daripada {{total}}",
+    "practiceWithGuidance": "Berlatih dengan Panduan (2 min)",
+    "completed": "Selesai",
+    "markAsComplete": "Tandakan sebagai Selesai"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Perkara yang dibantu oleh laluan ini",
+      "midpoint": "Sudah separuh jalan. Ingat mengapa anda bermula",
+      "completion": "Anda berjaya. Inilah yang anda usahakan"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Apabila keadaan sukar sebelum ini, ini membantu"
+  },
+  "timeAnchorBadge": {
+    "morning": "Sauh pagi",
+    "midday": "Set semula tengah hari",
+    "evening": "Bertenang waktu petang",
+    "anytime": "Bila-bila masa"
+  },
+  "trackCompletionScreen": {
+    "title": "Anda telah melengkapkan laluan ini",
+    "showingUpCounts": "Kehadiran anda bermakna. Anda telah berusaha.",
+    "whatNext": "Apa seterusnya?",
+    "repeatLater": "Ulang laluan ini kemudian",
+    "repeatLaterDesc": "Kembali apabila anda memerlukannya",
+    "startNext": "Mula: {{trackName}}",
+    "recommendedNextStep": "Langkah seterusnya yang disyorkan",
+    "joinCircle": "Sertai {{circleName}}",
+    "circleLabel": "Bulatan {{label}}",
+    "circleTime": "Setiap {{day}} pada {{time}}",
+    "spotsAvailable_one": "{{count}} tempat tersedia",
+    "spotsAvailable_other": "{{count}} tempat tersedia",
+    "joinWaitlist": "Sertai senarai menunggu",
+    "joinRelatedCircle": "Sertai bulatan rakan sebaya yang berkaitan",
+    "connectWithOthers": "Berhubung dengan orang lain (pilihan)",
+    "returnToDashboard": "Kembali ke papan pemuka",
+    "days": {
+      "sunday": "Ahad",
+      "monday": "Isnin",
+      "tuesday": "Selasa",
+      "wednesday": "Rabu",
+      "thursday": "Khamis",
+      "friday": "Jumaat",
+      "saturday": "Sabtu"
+    }
+  },
+  "trackFinder": {
+    "heading": "Beritahu kami apa yang anda sedang lalui sekarang",
+    "placeholder": "Contohnya: Saya selalu bangun dengan rasa gerun untuk pergi kerja",
+    "emptyText": "Belum ada yang sepadan dengan perkataan tersebut. Cuba namakan perasaan itu, seperti cemas, berduka atau keletihan melampau.",
+    "openLabel": "Buka laluan ini"
+  },
+  "trackIntro": {
+    "helpsWith": "Perkara yang dibantu oleh laluan ini",
+    "forLabel": "Untuk:",
+    "disclaimer": "Ini ialah kandungan bantu diri, bukan terapi atau penjagaan perubatan. Ia tidak mendiagnosis atau merawat sebarang keadaan. Jika anda memerlukan sokongan profesional, sila dapatkan bantuan daripada penyedia yang bertauliah.",
+    "defaultOutcome": "Laluan ini membantu anda memahami apa yang sedang berlaku dan mengambil langkah kecil untuk menghadapinya dengan lebih baik dalam kehidupan harian.",
+    "whoItsFor": {
+      "anxiety": "Sesiapa yang kerap mengalami rasa bimbang atau fikiran cemas",
+      "depression": "Sesiapa yang sedang melalui mood rendah atau berasa terputus hubungan",
+      "stress": "Sesiapa yang berasa terbeban atau terlalu tertekan",
+      "transition": "Sesiapa yang sedang menempuh perubahan besar dalam hidup atau ketidakpastian",
+      "relationships": "Sesiapa yang sedang berusaha membina hubungan yang lebih sihat dengan orang lain",
+      "grief": "Sesiapa yang sedang memproses kehilangan atau pengakhiran yang besar",
+      "selfWorth": "Sesiapa yang sedang memperbaiki hubungan dengan diri sendiri",
+      "sleep": "Sesiapa yang bergelut dengan rehat atau corak tidur",
+      "addiction": "Sesiapa yang sedang berusaha mendapatkan semula kawalan ke atas corak ketagihan atau kompulsif",
+      "default": "Sesiapa yang mencari sokongan yang lembut dan praktikal"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} daripada {{total}} modul"
+  },
+  "trackToolsSection": {
+    "title": "Alat Laluan",
+    "availableCount": "({{count}} tersedia)",
+    "backToTools": "← Kembali ke alat",
+    "intro": "Alat khusus untuk menyokong perjalanan anda melalui laluan ini.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Tangga Pendedahan",
+          "description": "Hadapi ketakutan secara beransur-ansur, langkah demi langkah, dengan kemajuan yang dijejaki"
+        },
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Teliti dan bingkai semula fikiran cemas menggunakan CBT"
+        },
+        "worryTime": {
+          "name": "Penjadual Masa Bimbang",
+          "description": "Hadkan rasa bimbang kepada tempoh yang ditetapkan supaya ia tidak menguasai hari anda"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Diagnostik Keletihan Melampau",
+          "description": "Ukur keletihan melampau anda merentasi 3 dimensi klinikal"
+        },
+        "energyAudit": {
+          "name": "Audit Tenaga",
+          "description": "Petakan apa yang menguras dan memulihkan tenaga anda setiap hari"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Log Pengaktifan Tingkah Laku",
+          "description": "Jadualkan aktiviti yang membawa keseronokan dan rasa pencapaian"
+        },
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Cabar fikiran automatik negatif dengan bukti"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Pokok Kebimbangan",
+          "description": "Tentukan sama ada sesuatu kebimbangan boleh ditindak atau perlu dilepaskan"
+        },
+        "ruminationTimer": {
+          "name": "Pemasa Ruminasi",
+          "description": "Hadkan ruminasi kepada tempoh 10 minit, kemudian alihkan perhatian"
+        },
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Putuskan kitaran dengan meneliti bukti bagi fikiran anda"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Bingkai semula fikiran katastrofik atau tidak membantu yang didorong oleh tekanan"
+        },
+        "worryTime": {
+          "name": "Penjadual Masa Bimbang",
+          "description": "Hadkan fikiran tertekan kepada tempoh yang ditetapkan"
+        },
+        "energyAudit": {
+          "name": "Audit Tenaga",
+          "description": "Kenal pasti apa yang menguras tenaga anda dan pulihkan keseimbangan"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Templat Komunikasi",
+          "description": "Skrip sedia ada untuk perbualan yang sukar"
+        },
+        "boundaryBuilder": {
+          "name": "Pembina Batasan",
+          "description": "Tentukan, amalkan dan jejaki batasan peribadi anda"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Penterjemah Pengkritik Dalaman",
+          "description": "Terjemahkan kritikan diri yang keras kepada bahasa yang penuh belas kasihan terhadap diri"
+        },
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Cabar kepercayaan yang digunakan oleh pengkritik dalaman anda terhadap anda"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "Kemahiran TIPP",
+          "description": "Teknik fisiologi DBT. Kurangkan emosi yang melampau dengan cepat"
+        },
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Teliti fikiran yang mendorong ketidakstabilan emosi"
+        },
+        "ruminationTimer": {
+          "name": "Pemasa Ruminasi",
+          "description": "Hadkan fikiran emosi yang berulang kepada tempoh masa yang terhad"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Penjejak Keyakinan Sosial",
+          "description": "Tetapkan dan jejaki cabaran pendedahan sosial kecil untuk membina keyakinan"
+        },
+        "innerCriticTranslator": {
+          "name": "Penterjemah Pengkritik Dalaman",
+          "description": "Tangani suara kritikan diri yang menyukarkan situasi sosial"
+        },
+        "communicationTemplates": {
+          "name": "Templat Komunikasi",
+          "description": "Skrip untuk memulakan dan mengekalkan perbualan"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Penjadual Blok Fokus",
+          "description": "Blok gaya Pomodoro dengan log gangguan untuk melindungi kerja mendalam"
+        },
+        "ruminationTimer": {
+          "name": "Pemasa Ruminasi",
+          "description": "Halang kitaran fikiran daripada mengganggu tumpuan anda"
+        },
+        "worryTime": {
+          "name": "Penjadual Masa Bimbang",
+          "description": "Ketepikan kebimbangan yang mengganggu supaya ia tidak mengganggu fokus"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Lembaran Kerja Kesediaan Berubah",
+          "description": "Kenal pasti peringkat perubahan anda dan apa yang anda perlukan untuk bergerak ke hadapan"
+        },
+        "worryTree": {
+          "name": "Pokok Kebimbangan",
+          "description": "Asingkan ketidakpastian yang boleh ditindak daripada perkara di luar kawalan anda"
+        },
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Cabar pemikiran katastrofik tentang makna perubahan itu"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Pemasa Melayari Desakan",
+          "description": "Teknik berpandu 15 minit untuk mengharungi keinginan tanpa bertindak mengikutnya"
+        },
+        "behavioralActivation": {
+          "name": "Log Pengaktifan Tingkah Laku",
+          "description": "Gantikan tingkah laku yang didorong desakan dengan aktiviti positif"
+        },
+        "thoughtChallenger": {
+          "name": "Pencabar Fikiran",
+          "description": "Cabar fikiran merasionalkan yang mendahului sesuatu kelalaian"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Program bantu diri berstruktur dengan modul yang direka oleh pakar.",
+    "riskFlagNotice": "Akses kepada laluan dihadkan buat sementara waktu. Sila lawati halaman Dapatkan Bantuan.",
+    "saveProgressError": "Tidak dapat menyimpan kemajuan anda. Sila cuba lagi.",
+    "saveFeedbackError": "Tidak dapat menyimpan maklum balas anda, tetapi kemajuan anda masih direkodkan.",
+    "premiumGate": {
+      "title": "Laluan Berpandu ialah Ciri Premium",
+      "description": "Buka semua laluan bantu diri berpandu dengan modul berstruktur untuk membantu anda membina kemahiran yang berkekalan.",
+      "features": [
+        "6+ laluan pembelajaran berstruktur",
+        "Modul yang direka oleh pakar",
+        "Penjejakan kemajuan & pencapaian penting",
+        "Rentak yang diperibadikan"
+      ]
+    }
+  }
+}

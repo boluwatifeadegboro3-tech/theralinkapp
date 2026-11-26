@@ -5,9 +5,13 @@ import type { NextStep, NextStepsPlan } from '@/lib/checkin/nextSteps';
 import { whenLabel } from '@/lib/checkin/nextSteps';
 import { CARD_BORDER, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, WHITE } from '../constants';
 import { optionLabel } from '../logic';
+import { AddPlanToFocus } from '@/components/checkin/AddPlanToFocus';
 
 // --- Step 5 --------------------------------------------------------------
-export function Step5({ reflection, loading, plan, personalizing, completedStepIds, showFeedback, feedback, onFeedback, onPickStep, onTalkToThera, onTalkToTherapist, onDone, loadingAlternatives, showCrisis, onGetHelp, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
+export function Step5({ reflection, loading, plan, personalizing, completedStepIds, showFeedback, feedback, onFeedback, onPickStep, onTalkToThera, onTalkToTherapist, onDone, loadingAlternatives, showCrisis, onGetHelp, onContinueWithFocus, onGetOtherRecommendation, sameWorse, addingToFocus, addedToFocus, onAddToFocus }: {
+  addingToFocus?: boolean;
+  addedToFocus?: boolean;
+  onAddToFocus?: () => void;
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -157,9 +161,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
             </button>
             );
           })}
-          <p className="pt-1 text-center text-[12px] text-muted-foreground">
-            {t('checkInFlow.result.savedForLater', "Not now? These steps are saved on your home screen for the next 48 hours.")}
-          </p>
+          {!personalizing && !loadingAlternatives && onAddToFocus && <AddPlanToFocus busy={Boolean(addingToFocus)} added={Boolean(addedToFocus)} onAdd={onAddToFocus} onSkip={onDone} />}
         </motion.div>
       )}
 

@@ -1567,7 +1567,9 @@
     "connectionLabel": "Verbinding",
     "sessionLabel": "Sessie",
     "requestSuffix": "verzoek",
-    "timesProposed": "{{count}} keer{{plural}} voorgesteld",
+    "timesProposed": "{{count}} tijdstippen voorgesteld",
+    "timesProposed_one": "{{count}} tijdstip voorgesteld",
+    "timesProposed_other": "{{count}} tijdstippen voorgesteld",
     "viewRequest": "Verzoek bekijken",
     "accept": "Accepteren",
     "decline": "Afwijzen",
@@ -2619,7 +2621,9 @@
     "riskSignals": "Risicosignalen",
     "mentions": "{{count}} keer genoemd",
     "protectiveFactors": "Beschermende factoren",
-    "basedOn": "Gebaseerd op {{count}} gedeelde check-in{{plural}} in de laatste {{range}} dagen."
+    "basedOn": "Gebaseerd op {{count}} gedeelde check-ins in de laatste {{range}} dagen.",
+    "basedOn_one": "Gebaseerd op {{count}} gedeelde check-in in de laatste {{range}} dagen.",
+    "basedOn_other": "Gebaseerd op {{count}} gedeelde check-ins in de laatste {{range}} dagen."
   },
   "clientPatternDetection": {
     "title": "Gedetecteerde patronen",
