@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "ਪਰਦੇਦਾਰੀ",
+    "terms": "ਸ਼ਰਤਾਂ",
+    "contact": "ਸੰਪਰਕ",
+    "getHelp": "ਮਦਦ ਲਓ"
+  },
+  "backToHome": "ਹੋਮ 'ਤੇ ਵਾਪਸ ਜਾਓ",
+  "secondaryContent": "ਸਹਾਇਕ ਸਮੱਗਰੀ",
+  "featureExplainer": {
+    "whatIsX": "{{title}} ਕੀ ਹੈ?",
+    "whatItIs": "ਇਹ ਕੀ ਹੈ",
+    "whatItDoes": "ਇਹ ਕੀ ਕਰਦਾ ਹੈ",
+    "whenToUseIt": "ਇਸਨੂੰ ਕਦੋਂ ਵਰਤਣਾ ਹੈ"
+  },
+  "nextStep": {
+    "eyebrow": "ਅਗਲਾ ਕਦਮ",
+    "defaultPrompt": "ਤੁਸੀਂ ਅੱਗੇ ਕੀ ਕਰਨਾ ਚਾਹੋਗੇ?",
+    "checkIn": "ਚੈੱਕ-ਇਨ ਕਰੋ",
+    "journal": "ਇਸ ਬਾਰੇ ਜਰਨਲ ਲਿਖੋ",
+    "skill": "ਕੋਈ ਹੁਨਰ ਅਜ਼ਮਾਓ",
+    "circle": "ਕੋਈ ਸਰਕਲ ਦੇਖੋ",
+    "dashboard": "ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਵਾਪਸ ਜਾਓ"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "ਇਹ ਕਿਸ ਲਈ ਹੈ"
+  }
+}
