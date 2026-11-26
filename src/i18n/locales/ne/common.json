@@ -29,7 +29,12 @@
     "reflections": "चिन्तनहरू",
     "progress": "प्रगति",
     "history": "इतिहास",
-    "getHelpNow": "अहिले नै सहायता लिनुहोस्"
+    "getHelpNow": "अहिले नै सहायता लिनुहोस्",
+    "menu": "मेनु",
+    "getSupportNow": "अहिले नै सहायता लिनुहोस्",
+    "getSupportHint": "हेल्पलाइन र शान्त पार्ने उपकरणहरू",
+    "support": "सहायता",
+    "more": "थप"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "थेरापिस्टको विवरण देखाउनुहोस्/लुकाउनुहोस्",
