@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { PUBLIC_SHARE_META, renderRouteHtml } from '../shareMeta';
+import { PUBLIC_SHARE_META, SITEMAP_ROUTES, canonicalPath, canonicalUrl, renderRouteHtml, renderSitemap } from '../shareMeta';
 
 const indexHtml = fs.readFileSync(path.resolve(__dirname, '../../../index.html'), 'utf8');
 
@@ -30,5 +30,44 @@ describe('public page link previews', () => {
 
   it('keeps the homepage share URL pointing at the homepage', () => {
     expect(indexHtml).toContain('<meta property="og:url" content="https://theralinkapp.me/" />');
+  });
+});
+
+describe('search indexing', () => {
+  it('points /x/, /x.html and /x/index.html back to /x', () => {
+    expect(canonicalPath('/terms')).toBe('/terms');
+    expect(canonicalPath('/terms/')).toBe('/terms');
+    expect(canonicalPath('/terms.html')).toBe('/terms');
+    expect(canonicalPath('/terms/index.html')).toBe('/terms');
+    expect(canonicalPath('/')).toBe('/');
+    expect(canonicalPath('/index.html')).toBe('/');
+    expect(canonicalUrl('/security/incident-response/')).toBe('https://theralinkapp.me/security/incident-response');
+  });
+
+  it('lists the homepage and every public page in the sitemap exactly once', () => {
+    const xml = renderSitemap();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(locs).toEqual(SITEMAP_ROUTES.map((r) => `https://theralinkapp.me${r}`));
+    expect(new Set(locs).size).toBe(locs.length);
+    expect(locs).toContain('https://theralinkapp.me/');
+  });
+
+  // Robots rules are plain prefix matches (a trailing `$` anchors the end), so
+  // `Disallow: /thera` would also block `/therapists`.
+  it('never lists a page that robots.txt blocks', () => {
+    const robots = fs.readFileSync(path.resolve(__dirname, '../../../public/robots.txt'), 'utf8');
+    const blocked = [...robots.matchAll(/^Disallow:\s*(\S+)/gm)].map((m) => m[1]);
+    const blocks = (rule: string, route: string) =>
+      rule.endsWith('$') ? route === rule.slice(0, -1) : route.startsWith(rule);
+    for (const route of SITEMAP_ROUTES) {
+      expect(blocked.filter((rule) => blocks(rule, route)), route).toEqual([]);
+    }
+  });
+
+  it('only lists routes the app actually serves', () => {
+    const app = fs.readFileSync(path.resolve(__dirname, '../../App.tsx'), 'utf8');
+    for (const route of Object.keys(PUBLIC_SHARE_META)) {
+      expect(app, route).toMatch(new RegExp(`path: ["']${route.replace(/[/-]/g, '\\$&')}["'], element: <(?!Navigate)`));
+    }
   });
 });

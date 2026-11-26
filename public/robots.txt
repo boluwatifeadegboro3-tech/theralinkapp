@@ -21,7 +21,11 @@ Disallow: /journal
 Disallow: /focus/
 Disallow: /moments/
 Disallow: /support-chat
-Disallow: /thera
+# `$` anchors the rule: a bare /thera would also block /therapists and /therapist-agreement.
+Disallow: /thera$
+Disallow: /therapist-signup
+Disallow: /therapist-pending
+Disallow: /therapist-intake
 Disallow: /chat
 Disallow: /emergency-calm
 Disallow: /assessment

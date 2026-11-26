@@ -6,7 +6,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 import fs from "fs";
 import type { Plugin } from "vite";
-import { PUBLIC_SHARE_META, renderRouteHtml } from "./src/lib/shareMeta";
+import { PUBLIC_SHARE_META, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
 
 // Link-preview crawlers never run JavaScript, so give every public page its
 // own HTML copy with that page's title, description and URL already in it.
@@ -27,6 +27,7 @@ function publicPageSharePreviews(): Plugin {
         fs.writeFileSync(path.join(outDir, slug, "index.html"), page);
         fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
       }
+      fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap());
     },
   };
 }

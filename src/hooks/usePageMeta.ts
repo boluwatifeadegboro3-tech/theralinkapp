@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { canonicalUrl } from '@/lib/shareMeta';
 
 interface PageMeta {
   title: string;
@@ -51,7 +52,7 @@ export function usePageMeta({ title, description, noIndex }: PageMeta) {
     // Per-route self-referencing canonical
     const canonical = ensureLink('canonical');
     const prevCanonical = canonical.getAttribute('href');
-    const url = `https://theralinkapp.me${window.location.pathname}`;
+    const url = canonicalUrl(window.location.pathname);
     canonical.setAttribute('href', url);
     const prevOgUrl = setMeta('meta[property="og:url"]', 'content', url);
 
