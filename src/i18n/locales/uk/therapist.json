@@ -931,7 +931,9 @@
     "riskSignals": "Сигнали ризику",
     "mentions": "{{count}} згадок",
     "protectiveFactors": "Захисні фактори",
-    "basedOn": "На основі {{count}} поширеного чек-іну{{plural}} за останні {{range}} днів."
+    "basedOn": "На основі {{count}} поширених чек-інів за останні {{range}} днів.",
+    "basedOn_one": "На основі {{count}} поширеного чек-іну за останні {{range}} днів.",
+    "basedOn_other": "На основі {{count}} поширених чек-інів за останні {{range}} днів."
   },
   "clientPatternDetection": {
     "title": "Виявлені патерни",
@@ -1303,7 +1305,9 @@
     "connectionLabel": "Зв'язок",
     "sessionLabel": "Сесія",
     "requestSuffix": "запит",
-    "timesProposed": "Запропоновано {{count}} раз{{plural}}",
+    "timesProposed": "Запропоновані часи: {{count}}",
+    "timesProposed_one": "Запропоновані часи: {{count}}",
+    "timesProposed_other": "Запропоновані часи: {{count}}",
     "viewRequest": "Переглянути запит",
     "accept": "Прийняти",
     "decline": "Відхилити",

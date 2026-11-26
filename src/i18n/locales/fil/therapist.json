@@ -978,7 +978,9 @@
     "riskSignals": "Mga senyales ng panganib",
     "mentions": "{{count}} pagbanggit",
     "protectiveFactors": "Mga protective factor",
-    "basedOn": "Batay sa {{count}} ibinahaging check-in sa nakalipas na {{range}} araw."
+    "basedOn": "Batay sa {{count}} ibinahaging check-in sa nakalipas na {{range}} araw.",
+    "basedOn_one": "Batay sa {{count}} ibinahaging check-in sa nakalipas na {{range}} araw.",
+    "basedOn_other": "Batay sa {{count}} ibinahaging check-in sa nakalipas na {{range}} araw."
   },
   "clientPatternDetection": {
     "title": "Mga Natukoy na Pattern",
@@ -1207,6 +1209,8 @@
     "sessionLabel": "Session",
     "requestSuffix": "kahilingan",
     "timesProposed": "{{count}} oras ang iminungkahi",
+    "timesProposed_one": "{{count}} oras ang iminungkahi",
+    "timesProposed_other": "{{count}} oras ang iminungkahi",
     "viewRequest": "Tingnan ang kahilingan",
     "accept": "Tanggapin",
     "decline": "Tanggihan",

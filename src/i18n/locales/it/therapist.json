@@ -950,7 +950,9 @@
     "riskSignals": "Segnali di rischio",
     "mentions": "{{count}} menzioni",
     "protectiveFactors": "Fattori protettivi",
-    "basedOn": "Basato su {{count}} check-in condivisi negli ultimi {{range}} giorni."
+    "basedOn": "Basato su {{count}} check-in condivisi negli ultimi {{range}} giorni.",
+    "basedOn_one": "Basato su {{count}} check-in condiviso negli ultimi {{range}} giorni.",
+    "basedOn_other": "Basato su {{count}} check-in condivisi negli ultimi {{range}} giorni."
   },
   "clientPatternDetection": {
     "title": "Schemi Rilevati",
@@ -1174,7 +1176,9 @@
     "connectionLabel": "Connessione",
     "sessionLabel": "Sessione",
     "requestSuffix": "richiesta",
-    "timesProposed": "{{count}} orario/i proposto/i",
+    "timesProposed": "{{count}} orari proposti",
+    "timesProposed_one": "{{count}} orario proposto",
+    "timesProposed_other": "{{count}} orari proposti",
     "viewRequest": "Vedi richiesta",
     "accept": "Accetta",
     "decline": "Rifiuta",

@@ -968,7 +968,9 @@
     "riskSignals": "Σήματα κινδύνου",
     "mentions": "{{count}} αναφορές",
     "protectiveFactors": "Προστατευτικοί παράγοντες",
-    "basedOn": "Με βάση {{count}} κοινοποιημένα check-in{{plural}} τις τελευταίες {{range}} ημέρες."
+    "basedOn": "Με βάση {{count}} κοινοποιημένα check-in τις τελευταίες {{range}} ημέρες.",
+    "basedOn_one": "Με βάση {{count}} κοινοποιημένο check-in τις τελευταίες {{range}} ημέρες.",
+    "basedOn_other": "Με βάση {{count}} κοινοποιημένα check-in τις τελευταίες {{range}} ημέρες."
   },
   "clientPatternDetection": {
     "title": "Εντοπισμένα Μοτίβα",
@@ -1183,6 +1185,8 @@
     "sessionLabel": "Συνεδρία",
     "requestSuffix": "αίτημα",
     "timesProposed": "Προτεινόμενες ώρες: {{count}}",
+    "timesProposed_one": "Προτεινόμενες ώρες: {{count}}",
+    "timesProposed_other": "Προτεινόμενες ώρες: {{count}}",
     "viewRequest": "Προβολή αιτήματος",
     "accept": "Αποδοχή",
     "decline": "Απόρριψη",

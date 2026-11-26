@@ -6,6 +6,7 @@ import { markToolWorkSaved } from '@/lib/toolWorkSaved';
 let api: ReturnType<typeof useTypedWorkTracker>;
 
 function Harness({ showField = true }: { showField?: boolean }) {
+  // eslint-disable-next-line react-hooks/globals -- test harness exposes the hook's API to assertions outside the component
   api = useTypedWorkTracker();
   return (
     <div onInputCapture={api.onInputCapture}>

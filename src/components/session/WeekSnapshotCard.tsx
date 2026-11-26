@@ -26,6 +26,7 @@ export function WeekSnapshotCard() {
     queryKey: key,
     enabled: !!user && hasTherapist,
     queryFn: async () => {
+      // eslint-disable-next-line react-hooks/purity -- runs inside the query fetch, not during render; the 7-day window should follow the wall clock
       const since = new Date(Date.now() - 7 * 864e5).toISOString();
       const [c, t] = await Promise.all([
         supabase.from('check_ins').select('created_at, mood_int, mood_words').eq('user_id', user!.id).gte('created_at', since).order('created_at'),

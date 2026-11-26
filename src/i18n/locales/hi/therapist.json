@@ -726,7 +726,9 @@
     "triggerSuggested": "सुझाया गया क्योंकि उनके आखिरी चेक-इन में {{trigger}} दिखा। जब तक आप भेजें न दबाएं, कुछ नहीं भेजा जाता।"
   },
   "clientOverviewInsights": {
-    "basedOn": "पिछले {{range}} दिनों में {{count}} साझा चेक-इन{{plural}} के आधार पर।",
+    "basedOn": "पिछले {{range}} दिनों में {{count}} साझा चेक-इन के आधार पर।",
+    "basedOn_one": "पिछले {{range}} दिनों में {{count}} साझा चेक-इन के आधार पर।",
+    "basedOn_other": "पिछले {{range}} दिनों में {{count}} साझा चेक-इन के आधार पर।",
     "mentions": "{{count}} उल्लेख",
     "moodAvg": "औसत मूड",
     "noData": "पिछले {{range}} दिनों में कोई चेक-इन डेटा नहीं।",
@@ -1756,7 +1758,9 @@
     "sessionLabel": "सत्र",
     "sessionRequestsDesc": "क्लाइंट ने जो समय मांगे हैं, और आपके द्वारा पुष्टि किए गए सत्र।",
     "sessionRequestsTitle": "सत्र अनुरोध",
-    "timesProposed": "{{count}} समय{{plural}} प्रस्तावित",
+    "timesProposed": "{{count}} समय प्रस्तावित",
+    "timesProposed_one": "{{count}} समय प्रस्तावित",
+    "timesProposed_other": "{{count}} समय प्रस्तावित",
     "viewRequest": "अनुरोध देखें",
     "waiting": "{{count}} प्रतीक्षा में",
     "requestTypeAriaLabel": "अनुरोध प्रकार",

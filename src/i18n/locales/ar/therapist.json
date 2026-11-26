@@ -950,7 +950,12 @@
     "riskSignals": "إشارات الخطر",
     "mentions": "{{count}} إشارات",
     "protectiveFactors": "عوامل الحماية",
-    "basedOn": "بناءً على {{count}} تسجيل{{plural}} مشترَك في آخر {{range}} يوماً."
+    "basedOn": "بناءً على {{count}} تسجيل مشترَك في آخر {{range}} يوماً.",
+    "basedOn_one": "بناءً على تسجيل مشترَك واحد في آخر {{range}} يوماً.",
+    "basedOn_two": "بناءً على تسجيلين مشترَكين في آخر {{range}} يوماً.",
+    "basedOn_few": "بناءً على {{count}} تسجيلات مشترَكة في آخر {{range}} يوماً.",
+    "basedOn_many": "بناءً على {{count}} تسجيلاً مشترَكاً في آخر {{range}} يوماً.",
+    "basedOn_other": "بناءً على {{count}} تسجيل مشترَك في آخر {{range}} يوماً."
   },
   "clientPatternDetection": {
     "title": "الأنماط المكتشَفة",
@@ -1174,7 +1179,9 @@
     "connectionLabel": "الاتصال",
     "sessionLabel": "الجلسة",
     "requestSuffix": "طلب",
-    "timesProposed": "{{count}} وقت{{plural}} مقترح",
+    "timesProposed": "الأوقات المقترحة: {{count}}",
+    "timesProposed_one": "الأوقات المقترحة: {{count}}",
+    "timesProposed_other": "الأوقات المقترحة: {{count}}",
     "viewRequest": "عرض الطلب",
     "accept": "قبول",
     "decline": "رفض",

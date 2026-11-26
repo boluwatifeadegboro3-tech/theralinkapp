@@ -950,7 +950,9 @@
     "riskSignals": "위험 신호",
     "mentions": "{{count}}회 언급",
     "protectiveFactors": "보호 요인",
-    "basedOn": "지난 {{range}}일 동안 공유된 체크인 {{count}}건{{plural}}을 기반으로 합니다."
+    "basedOn": "지난 {{range}}일 동안 공유된 체크인 {{count}}건을 기반으로 합니다.",
+    "basedOn_one": "지난 {{range}}일 동안 공유된 체크인 {{count}}건을 기반으로 합니다.",
+    "basedOn_other": "지난 {{range}}일 동안 공유된 체크인 {{count}}건을 기반으로 합니다."
   },
   "clientPatternDetection": {
     "title": "감지된 패턴",
@@ -1175,6 +1177,8 @@
     "sessionLabel": "세션",
     "requestSuffix": "요청",
     "timesProposed": "{{count}}회 제안됨",
+    "timesProposed_one": "{{count}}회 제안됨",
+    "timesProposed_other": "{{count}}회 제안됨",
     "viewRequest": "요청 보기",
     "accept": "수락",
     "decline": "거절",

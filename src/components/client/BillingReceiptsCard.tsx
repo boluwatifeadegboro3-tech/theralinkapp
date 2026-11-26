@@ -82,7 +82,7 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
       toast({ title: "Couldn't start the payment", description: message, variant: 'destructive' });
       return;
     }
-    window.location.href = data.url as string;
+    window.location.assign(data.url as string);
   };
 
   useEffect(() => {

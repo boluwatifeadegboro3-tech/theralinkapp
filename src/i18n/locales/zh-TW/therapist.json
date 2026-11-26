@@ -968,7 +968,9 @@
     "riskSignals": "風險訊號",
     "mentions": "提及 {{count}} 次",
     "protectiveFactors": "保護性因素",
-    "basedOn": "基於過去 {{range}} 天內共享的 {{count}} 次簽到{{plural}}。"
+    "basedOn": "基於過去 {{range}} 天內共享的 {{count}} 次簽到。",
+    "basedOn_one": "基於過去 {{range}} 天內共享的 {{count}} 次簽到。",
+    "basedOn_other": "基於過去 {{range}} 天內共享的 {{count}} 次簽到。"
   },
   "clientPatternDetection": {
     "title": "已發現的模式",
@@ -1182,7 +1184,9 @@
     "connectionLabel": "連線",
     "sessionLabel": "療程",
     "requestSuffix": "請求",
-    "timesProposed": "提議了 {{count}} 個時間{{plural}}",
+    "timesProposed": "提議了 {{count}} 個時間",
+    "timesProposed_one": "提議了 {{count}} 個時間",
+    "timesProposed_other": "提議了 {{count}} 個時間",
     "viewRequest": "檢視請求",
     "accept": "接受",
     "decline": "拒絕",
