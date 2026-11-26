@@ -29,7 +29,12 @@
     "reflections": "ఆలోచనలు",
     "progress": "పురోగతి",
     "history": "చరిత్ర",
-    "getHelpNow": "ఇప్పుడే సహాయం పొందండి"
+    "getHelpNow": "ఇప్పుడే సహాయం పొందండి",
+    "menu": "ఇప్పుడే మద్దతు పొందండి",
+    "getSupportNow": "హెల్ప్‌లైన్‌లు మరియు ప్రశాంతపరిచే సాధనాలు",
+    "getSupportHint": "మెనూ",
+    "support": "మద్దతు",
+    "more": "మరిన్ని"
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "థెరపిస్ట్ వివరాలను టోగుల్ చేయండి",
