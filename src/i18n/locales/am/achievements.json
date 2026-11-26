@@ -1,0 +1,56 @@
+{
+  "title": "ስኬቶች",
+  "subtitle": "እድገትዎን ይከታተሉ እና ባጆችን ያግኙ",
+  "unlocked": "ተከፍቷል!",
+  "locked": "ተቆልፏል",
+  "unlockedAt": "በ{{date}} ተከፍቷል",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "ስኬት ተከፍቷል!",
+    "congratulations": "እንኳን ደስ አለዎት!",
+    "youEarned": "ያገኙት ይህን ነው፦",
+    "badge": "ባጅ",
+    "continue": "ቀጥል",
+    "awesome": "በጣም ጥሩ!"
+  },
+  "categories": {
+    "checkins": "ዕለታዊ ምልከታዎች",
+    "tracks": "ትራኮች",
+    "circles": "ክበቦች",
+    "skills": "ክህሎቶች",
+    "streaks": "ተከታታይ ቀናት",
+    "special": "ልዩ"
+  },
+  "badges": {
+    "first_checkin": "የመጀመሪያ ምልከታ",
+    "checkin_streak_7": "የሳምንቱ ጀግና",
+    "checkin_streak_30": "የወሩ ባለሙያ",
+    "morning_checkin": "ቀድሞ ተነሺ",
+    "evening_checkin": "የሌሊት ጉጉት",
+    "first_track": "ትራክ ጀማሪ",
+    "track_complete": "ትራክ ጨራሽ",
+    "all_tracks": "የትራኮች ሻምፒዮን",
+    "first_circle": "ክበብ ተቀላቃይ",
+    "skill_master": "የክህሎት ባለሙያ",
+    "first_skill": "የመጀመሪያ ልምምድ"
+  },
+  "descriptions": {
+    "first_checkin": "የመጀመሪያ ዕለታዊ ምልከታዎን ያጠናቅቁ",
+    "checkin_streak_7": "ለ7 ተከታታይ ቀናት ምልከታ ያድርጉ",
+    "checkin_streak_30": "ለ30 ተከታታይ ቀናት ምልከታ ያድርጉ",
+    "morning_checkin": "ከጠዋቱ 3 ሰዓት (9 AM) በፊት ምልከታ ያድርጉ",
+    "evening_checkin": "ከምሽቱ 2 ሰዓት (8 PM) በኋላ ምልከታ ያድርጉ",
+    "first_track": "የመጀመሪያ የተመራ ትራክዎን ይጀምሩ",
+    "track_complete": "አንድ የተመራ ትራክ ያጠናቅቁ",
+    "all_tracks": "ሁሉንም የተመሩ ትራኮች ያጠናቅቁ",
+    "first_circle": "የመጀመሪያ የአቻ ክበብዎን ይቀላቀሉ",
+    "skill_master": "10 የተለያዩ ክህሎቶችን ይለማመዱ",
+    "first_skill": "የመጀመሪያ ክህሎትዎን ይለማመዱ"
+  },
+  "list": {
+    "loading": "ስኬቶች በመጫን ላይ...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "እስካሁን የተከፈተ ስኬት የለም።",
+    "keepGoing": "የመጀመሪያ ባጅዎን ለማግኘት ይቀጥሉ!"
+  }
+}
