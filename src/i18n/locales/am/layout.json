@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "ግላዊነት",
+    "terms": "ውሎች",
+    "contact": "ያግኙን",
+    "getHelp": "እርዳታ ያግኙ"
+  },
+  "backToHome": "ወደ መነሻ ገጽ ተመለስ",
+  "secondaryContent": "ተጨማሪ ይዘት",
+  "featureExplainer": {
+    "whatIsX": "{{title}} ምንድን ነው?",
+    "whatItIs": "ምንድን ነው",
+    "whatItDoes": "ምን ይሠራል",
+    "whenToUseIt": "መቼ መጠቀም እንዳለብዎት"
+  },
+  "nextStep": {
+    "eyebrow": "ቀጣይ እርምጃ",
+    "defaultPrompt": "ቀጥሎ ምን ማድረግ ይፈልጋሉ?",
+    "checkIn": "ምልከታ ያድርጉ",
+    "journal": "ስለዚህ ማስታወሻ ይጻፉ",
+    "skill": "አንድ ክህሎት ይሞክሩ",
+    "circle": "ክበብ ያስሱ",
+    "dashboard": "ወደ ዳሽቦርድ ተመለስ"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "ይህ ለምንድን ነው"
+  }
+}
