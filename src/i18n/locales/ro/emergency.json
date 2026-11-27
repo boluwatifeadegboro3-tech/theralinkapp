@@ -1,0 +1,618 @@
+{
+  "containment": {
+    "messages": [
+      "Sunt aici cu tine.",
+      "Hai să încetinim împreună.",
+      "Ești în siguranță aici."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Gândurile mele nu se opresc",
+    "emotionally-overwhelmed": "Mă simt copleșit emoțional",
+    "panicky-body": "Simt panică în corp",
+    "numb-detached": "Mă simt amorțit sau detașat",
+    "everything-wrong": "Nu sunt sigur – totul pare în neregulă"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Hai să îți încetinim gândurile.",
+      "regulation": "Chiar acum, doar observă unde ești. Simte-ți mâinile. Aerul din jurul tău. Gândurile tale se mișcă repede, dar nu trebuie să le urmezi."
+    },
+    "emotionally-overwhelmed": {
+      "title": "E în regulă să simți atât de mult.",
+      "regulation": "Nu trebuie să înțelegi totul chiar acum. Trebuie doar să lași sentimentul să fie aici. Respiră. Acest val va atinge punctul maxim și va trece."
+    },
+    "panicky-body": {
+      "title": "Corpul tău vorbește tare.",
+      "regulation": "Apasă-ți tălpile în pământ. Împinge în jos. Simte presiunea. Acum, o expirație lungă. Lasă-ți corpul să știe că ești în siguranță.",
+      "cue": "Expiră încet acum..."
+    },
+    "numb-detached": {
+      "title": "Ești încă aici.",
+      "regulation": "Atinge ceva de lângă tine. Observă textura. Temperatura. Te întorci. Încet. Nu te grăbi."
+    },
+    "everything-wrong": {
+      "title": "E în regulă.",
+      "regulation": "Când totul pare în neregulă, începe de aici: o inspirație, o expirație. Pentru acest moment, este suficient.",
+      "cue": "Respiră cu mine..."
+    }
+  },
+  "orientation": {
+    "title": "Ce se întâmplă chiar acum?",
+    "subtitle": "Nu trebuie să explici totul. Alege doar ce se potrivește cel mai bine."
+  },
+  "deceleration": {
+    "breatheIn": "Inspiră...",
+    "holdBreath": "Ține...",
+    "breatheOut": "Las-o să plece...",
+    "instruction": "Urmează respirația. Nimic altceva nu contează chiar acum."
+  },
+  "stabilization": {
+    "title": "Ai trecut prin asta.",
+    "message": "A fost nevoie de curaj. Orice ai simțit a fost real și ai rămas cu acel sentiment.",
+    "talkToThera": "Vorbește cu Thera",
+    "returnToDashboard": "Înapoi la panou",
+    "practiceSkill": "Exersează o abilitate"
+  },
+  "calmNow.title": "Cum te simți?",
+  "calmNow.personalizedGuide": "Ghidul tău personalizat",
+  "calmNow.dailyLimit": "Limita zilnică a fost atinsă",
+  "calmNow.remainingUses": "{{count}} utilizare(i) rămasă(e) azi",
+  "calmNow.tapFeeling": "Atinge cum te simți sau descrie mai jos:",
+  "calmNow.orDescribe": "sau descrie",
+  "calmNow.placeholder": "ex. nu mă pot opri din a mă îngrijora pentru mâine...",
+  "calmNow.getHelp": "Obține ajutor personalizat",
+  "calmNow.findingTechnique": "Căutăm tehnica potrivită pentru tine...",
+  "calmNow.tryDifferent": "Încearcă altceva",
+  "calmNow.startExercise": "Începe exercițiul ghidat",
+  "calmNow.unableToProcess": "Solicitarea ta nu a putut fi procesată. Te rugăm să încerci din nou.",
+  "calmNow.panicking": "Panică",
+  "calmNow.overwhelmed": "Copleșit",
+  "calmNow.anxious": "Anxios",
+  "calmNow.sad": "Trist",
+  "calmNow.angry": "Furios",
+  "calmNow.cantFocus": "Nu mă pot concentra",
+  "cognitive.stuckOn": "De ce se agață mintea ta?",
+  "cognitive.oneSentence": "O singură propoziție. Asta ajută la eliberare.",
+  "cognitive.placeholder": "Stresul de la muncă, o conversație, nesiguranța legată de...",
+  "cognitive.charsLeft": "{{count}} caractere rămase",
+  "cognitive.shareWithAI": "Partajează cu AI",
+  "cognitive.skipStep": "Sari peste acest pas",
+  "cognitive.justForYou": "Este doar pentru tine. Îți ajută creierul să lase lucrurile să plece.",
+  "spiraling.button": "Sunt într-o spirală",
+  "dump.writeDown": "Scrie ce s-a întâmplat.",
+  "dump.getItOut": "Scoate-l din minte. Păstrează-l privat sau partajează-l cu Thera ca să vorbiți despre asta.",
+  "dump.contained": "Pus deoparte",
+  "dump.justStartTyping": "Începe doar să scrii...",
+  "dump.lockAway": "Încuie-l",
+  "dump.shareWithThera": "Partajează cu Thera",
+  "dump.nothingToSay": "Nimic de spus",
+  "analysis.talkWithThera": "Vorbește cu Thera",
+  "analysis.connectionIssues": "Probleme de conexiune – răspunsurile pot fi limitate",
+  "analysis.feelingBetter": "Mă simt mai bine acum",
+  "analysis.typePlaceholder": "Scrie un mesaj...",
+  "situational.whatsHappening": "Ce se întâmplă chiar acum?",
+  "situational.helpsGuide": "Asta ne ajută să te ghidăm prin pașii potriviți.",
+  "situational.describePlaceholder": "Descrie ce se întâmplă...",
+  "situational.back": "Înapoi",
+  "situational.continue": "Continuă",
+  "situational.describeOwn": "Descrie situația cu propriile cuvinte",
+  "tagExit.whatTriggered": "Ce a declanșat asta?",
+  "tagExit.selectAny": "Selectează tot ce se aplică sau descrie cu propriile cuvinte.",
+  "tagExit.describeTrigger": "Sau descrie ce a declanșat asta...",
+  "tagExit.continue": "Continuă",
+  "spiralChat.okayForNow": "Sunt bine deocamdată",
+  "spiralChat.shareMind": "Spune ce ai pe suflet...",
+  "crisisEscalation": {
+    "notAlone": "Nu ești singur",
+    "message": "Ce simți contează. Te rugăm să vorbești cu cineva care te poate ajuta – chiar acum.",
+    "viewAllResources": "Vezi toate resursele pentru criză",
+    "continueWithTools": "Continuă cu instrumentele de sprijin",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Gratuit, 24/7, confidențial",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Sprijin prin SMS, 24/7",
+        "display": "Trimite SHOUT la 85258"
+      },
+      "emergencyServices": {
+        "name": "Servicii de urgență",
+        "description": "Pericol imediat",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Îți analizăm situația...",
+    "hereIsWhatISee": "Iată ce văd",
+    "talkToThera": "Hai să vorbim despre asta acum",
+    "continue": "Continuă",
+    "fallbackAnalysis": "Văd că treci prin ceva dificil. Iată ce te-ar putea ajuta chiar acum:\n\n1. **Ancorează-te**. Pune ambele tălpi pe podea și respiră încet de trei ori\n2. **Numește ce simți**. Spune cu voce tare: „Mă simt...”\n3. **O acțiune mică**. Bea apă, ieși afară sau trimite un mesaj cuiva în care ai încredere\n\nNu trebuie să rezolvi totul chiar acum."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Facem check-in mai târziu?",
+    "description": "Îți putem trimite un memento blând peste 2 ore, ca să vedem cum te simți.",
+    "yesRemindMe": "Da, amintește-mi",
+    "scheduling": "Se programează...",
+    "skip": "Sari peste",
+    "confirmed": "Revenim la tine peste 2 ore"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Aceasta este o spirală.",
+    "youAreHere": "Ești aici."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Reflecție rapidă",
+    "whatDidYouLearn": "Ce ai învățat?",
+    "almostDone": "Aproape gata",
+    "whatHelpedMost": "Ce te-a ajutat cel mai mult?",
+    "learningOptions": {
+      "handle": "Pot face față",
+      "support": "Am nevoie de sprijin",
+      "rest": "Am nevoie de odihnă",
+      "pass": "O să treacă"
+    },
+    "helpfulOptions": {
+      "breathing": "Respirația",
+      "naming": "Numirea sentimentului",
+      "reframing": "Reformularea",
+      "action": "Pasul de acțiune",
+      "thera": "Discuția cu Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Inspiră",
+    "hold": "Ține",
+    "breatheOut": "Expiră"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Etapa {{current}}/{{total}}",
+    "ready": "Gata",
+    "next": "Următorul →",
+    "continue": "Continuă"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Întreruperea spiralei"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Inspiră încet...",
+      "hold": "Ține...",
+      "breatheOut": "Expiră încet...",
+      "safeHere": "Ești în siguranță. Ești aici."
+    },
+    "grounding": {
+      "see": "Privește în jur. Numește 5 lucruri pe care le poți vedea.",
+      "touch": "Atinge ceva de lângă tine. Observă 4 texturi.",
+      "listen": "Ascultă. Observă 3 sunete din jurul tău.",
+      "smell": "Observă 2 lucruri pe care le poți mirosi.",
+      "taste": "Observă 1 lucru pe care îl poți gusta.",
+      "groundedPresent": "Ești ancorat. Ești prezent."
+    },
+    "bodyScan": {
+      "feet": "Simte-ți tălpile pe pământ.",
+      "legs": "Relaxează-ți picioarele. Lasă-le să fie grele.",
+      "belly": "Înmoaie-ți abdomenul. Eliberează tensiunea.",
+      "shoulders": "Lasă-ți umerii în jos.",
+      "jaw": "Descleștează-ți maxilarul.",
+      "forehead": "Relaxează-ți fruntea.",
+      "settling": "Corpul tău se liniștește."
+    },
+    "exitCalmingExercise": "Ieși din exercițiul de calmare",
+    "safeHereTitle": "Ești în siguranță aici",
+    "chooseWhatFeelsRight": "Alege ce simți că ți se potrivește acum.",
+    "startBreathingAria": "Începe Resetarea prin respirație: 60 de secunde de respirație ritmată",
+    "breathingResetTitle": "Resetare prin respirație",
+    "breathingResetDesc": "60 de secunde de respirație ritmată",
+    "startGroundingAria": "Începe Ancorarea 5-4-3-2-1: exercițiu de conștientizare senzorială",
+    "groundingTitle": "Ancorarea 5-4-3-2-1",
+    "groundingDesc": "Exercițiu de conștientizare senzorială",
+    "startBodyScanAria": "Începe Scanarea corporală rapidă: eliberează tensiunea în 45 de secunde",
+    "bodyScanTitle": "Scanare corporală rapidă",
+    "bodyScanDesc": "Eliberează tensiunea în 45 de secunde",
+    "breathingHowToSummary": "Un tipar de respirație ritmată care îți încetinește ritmul cardiac: inspiri, ții, expiri, repetat timp de trei runde.",
+    "breathingHowToSteps": [
+      "Urmează cercul și instrucțiunea de pe ecran: inspiră, ține, apoi expiră.",
+      "Repetă timp de trei runde. Continuă de la sine, nu trebuie să atingi nimic.",
+      "Exercițiul se încheie singur după ultima rundă."
+    ],
+    "groundingHowToSummary": "Tehnica 5-4-3-2-1: observă pe rând ceva prin fiecare dintre simțurile tale, ca să îți readuci atenția în încăpere.",
+    "groundingHowToSteps": [
+      "Urmează fiecare indicație pe măsură ce apare. Vezi, atinge, ascultă, miroase, apoi gustă.",
+      "Doar observă ce este de fapt acolo; nu trebuie să scrii sau să atingi nimic.",
+      "Trece singur la următorul simț după scurtul cronometru al fiecărei indicații."
+    ],
+    "bodyScanHowToSummary": "O scanare corporală rapidă: îți muți atenția pe rând prin fiecare parte a corpului, eliberând tensiunea pe măsură ce înaintezi.",
+    "bodyScanHowToSteps": [
+      "Urmează fiecare indicație pe măsură ce apare, de la tălpi până la frunte.",
+      "Doar observă și eliberează tensiunea acolo unde ți se spune. Nu trebuie să scrii sau să atingi nimic.",
+      "Trece singur mai departe după fiecare cronometru scurt."
+    ],
+    "wantToTalkInstead": "Vrei mai degrabă să vorbești despre asta?",
+    "youDidIt": "Ai reușit",
+    "takeAMoment": "Ia-ți un moment. Ești aici. Ești bine.",
+    "tryAnotherExercise": "Încearcă alt exercițiu",
+    "feelingBetter": "Mă simt mai bine",
+    "stillStrugglingTalk": "Încă îți e greu? Hai să vorbim despre asta"
+  },
+  "analysis.fallbackOpening": "Te aud. E nevoie de curaj ca să împărtășești ce se întâmplă în interiorul tău. Hai să trecem prin asta împreună – ce pare cel mai copleșitor chiar acum?",
+  "analysis.fallbackReply1": "Sună foarte apăsător. Când ești pregătit, mi-ar plăcea să aflu mai multe despre asta.",
+  "analysis.fallbackReply2": "Te aud. Ce parte din asta pare cea mai grea chiar acum?",
+  "analysis.fallbackReply3": "Îți mulțumesc că ai împărtășit asta. Ce te-ar ajuta mai mult – doar să fii ascultat sau câteva idei?",
+  "analysis.fallbackReply4": "E nevoie de curaj ca să spui asta cu voce tare. Ce te apasă cel mai mult chiar acum?",
+  "situations": {
+    "panic": {
+      "label": "Atac de panică"
+    },
+    "relationship": {
+      "label": "Anxietate în relație"
+    },
+    "work": {
+      "label": "Stres la muncă"
+    },
+    "overthinking": {
+      "label": "Gânduri excesive"
+    },
+    "shame": {
+      "label": "Rușine"
+    },
+    "anger": {
+      "label": "Furie"
+    },
+    "loneliness": {
+      "label": "Singurătate / Izolare"
+    },
+    "grief": {
+      "label": "Doliu / Pierdere"
+    },
+    "health": {
+      "label": "Anxietate legată de sănătate"
+    },
+    "financial": {
+      "label": "Stres financiar"
+    },
+    "suicidal": {
+      "label": "Gânduri suicidare"
+    },
+    "custom": {
+      "label": "Altceva..."
+    }
+  },
+  "triggerTags": {
+    "failure": "Eșec",
+    "rejection": "Respingere",
+    "control": "Control",
+    "uncertainty": "Incertitudine",
+    "shame": "Rușine",
+    "other": "Altele"
+  },
+  "nextActions": {
+    "walk": {
+      "label": "Plimbare",
+      "affirmation": "Aerul curat este o resetare excelentă. Chiar și 2 minute îți pot schimba perspectiva."
+    },
+    "water": {
+      "label": "Apă",
+      "affirmation": "Să te hidratezi este un mic gest de grijă față de tine. Meriți asta."
+    },
+    "pause": {
+      "label": "Pauză",
+      "affirmation": "Să îți dai voie să faci o pauză cere o putere reală."
+    },
+    "message": {
+      "label": "Scrie-i cuiva",
+      "affirmation": "Să iei legătura cu cineva este unul dintre cele mai curajoase lucruri pe care le poți face."
+    }
+  },
+  "timeHorizonPhase": {
+    "next10Minutes": "Următoarele 10 minute.",
+    "whatCanYouDo": "Care este un lucru pe care îl poți face chiar acum?",
+    "defaultAffirmation": "Este o alegere foarte bună. Poți face asta."
+  },
+  "situationProtocols": {
+    "panic": {
+      "name": "Protocol de ancorare",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Pune ambele mâini sub apă rece sau ține în mână ceva rece. Concentrează-te pe temperatura de pe piele."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Spune-ți: „Am un atac de panică. Va trece. Corpul meu este în siguranță.”"
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "5-4-3-2-1: Numește 5 lucruri pe care le vezi, 4 pe care le auzi, 3 pe care le poți atinge, 2 pe care le miroși, 1 pe care îl guști."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Bea încet un pahar cu apă rece. Simte fiecare înghițitură."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Ai trecut prin asta. Corpul tău se calmează. Programează un check-in pentru mai târziu."
+        }
+      ]
+    },
+    "relationship": {
+      "name": "Verificarea poveștii",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Pune o mână pe piept. Respiră încet. Simte cum bătăile inimii se liniștesc."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Ce poveste îți spune mintea? Numește-o: „Povestea pe care mi-o spun este...”"
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Ce ar spune un prieten despre această situație? Există un alt mod de a interpreta ce s-a întâmplat?"
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Scrie o propoziție despre ce știi cu adevărat vs. ce presupui."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Ai separat faptele de frică. E nevoie de curaj pentru asta. Fă un check-in cu tine mai târziu."
+        }
+      ]
+    },
+    "work": {
+      "name": "Resetarea limitelor",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Coboară-ți umerii departe de urechi. Descleștează-ți maxilarul. Relaxează-ți mâinile."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Ce anume te copleșește? Numește un singur lucru – nu totul."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Ce este sub controlul tău chiar acum? Ce nu este? Lasă să plece ce nu este."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Alege cel mai mic pas următor posibil. Doar unul. Scrie-l sau spune-l cu voce tare."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Nu trebuie să rezolvi totul. Un pas este suficient. Fă un check-in mai târziu."
+        }
+      ]
+    },
+    "suicidal": {
+      "name": "Sprijin în criză",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Ești aici. Respiri. Pune ambele tălpi pe podea și simte pământul."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Ce simți este real și contează. Nu trebuie să treci singur prin asta."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Acest moment de durere nu este permanent. Ai mai supraviețuit momentelor grele."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Te rugăm să ceri ajutor acum – sună la Samaritans (116 123), trimite SHOUT la 85258 sau sună la 999."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Contezi. Să ceri ajutor este putere, nu slăbiciune."
+        }
+      ]
+    },
+    "overthinking": {
+      "name": "Defuziunea gândurilor",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Închide ochii. Respiră încet de trei ori. Simte greutatea corpului tău pe scaun."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Observă bucla de gânduri. Etichetează-o: „Am gândul că...” Nu te lupta cu ea."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Imaginează-ți că pui fiecare gând pe o frunză care plutește pe un pârâu. Privește cum se îndepărtează."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Setează un cronometru de 10 minute. Dă-ți voie să te gândești la asta mai târziu – nu acum."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Ai rupt bucla. Asta e puternic. Fă un check-in cu tine peste câteva ore."
+        }
+      ]
+    },
+    "shame": {
+      "name": "Compasiune față de sine",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Cuprinde-te ușor cu brațele. Asta se numește „îmbrățișare de sine”. Respiră."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "A cui voce te face să te simți rușinat? Este a ta sau a altcuiva? Numește-o."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "I-ai spune asta cuiva pe care îl iubești? Vorbește-ți așa cum i-ai vorbi acelei persoane."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Scrie un lucru pe care l-ai făcut bine azi – oricât de mic. Asumă-ți-l."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Rușinea își pierde puterea atunci când o numești. Tocmai ai făcut ceva curajos."
+        }
+      ]
+    },
+    "anger": {
+      "name": "Eliberare somatică",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Încordează fiecare mușchi din corp timp de 5 secunde. Apoi relaxează-te complet. Repetă de două ori."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Ce se află sub furie? Durere? Frică? Frustrare? Numește ce este de fapt acolo."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Numără înapoi de la 10. Cu fiecare număr, imaginează-ți că intensitatea scade cu 10%."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Mișcă-ți corpul – mergi, întinde-te sau scutură-ți mâinile. Eliberează energia fizic."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Ai ales să faci o pauză în loc să reacționezi. Asta e putere adevărată. Fă un check-in mai târziu."
+        }
+      ]
+    },
+    "loneliness": {
+      "name": "Protocol de conectare",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Pune o mână pe inimă. Simte-i căldura. Ești aici și contezi."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Spune: „Mă simt singur acum.” Numirea sentimentului îi ia din putere."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Singurătatea este un sentiment, nu un fapt. Gândește-te la o persoană care s-ar bucura să afle vești de la tine."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Trimite un mesaj simplu cuiva – chiar și doar „Bună, mă gândeam la tine.” Conexiunea începe cu lucruri mici."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Ai căutat sprijin. E nevoie de curaj pentru asta. Fă un check-in cu tine mai târziu."
+        }
+      ]
+    },
+    "grief": {
+      "name": "Cuprinderea doliului",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Lasă-ți corpul să stea nemișcat. Pune ambele mâini în poală. Nu te grăbește nimic aici."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Ce jelești chiar acum? Numește cu blândețe – o persoană, o perioadă, o versiune a ta."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Doliul este iubire care nu mai are unde să meargă. Înseamnă că ceva a contat profund pentru tine."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Fă chiar acum un lucru blând pentru tine – o băutură caldă, o pătură, un moment de liniște."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Ai onorat ce simți. Pentru acum este suficient. Fii blând cu tine azi."
+        }
+      ]
+    },
+    "health": {
+      "name": "Încrederea în corp",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Pune-ți tălpile pe pământ. Simte soliditatea de sub tine. Corpul tău este aici, chiar acum."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Pe ce simptom sau frică se fixează mintea ta? Numește îngrijorarea, nu diagnosticul."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Anxietatea amplifică senzațiile. Întreabă-te: „Ce știu cu adevărat chiar acum vs. ce îmi imaginez?”"
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Scrie un fapt despre sănătatea ta care este adevărat chiar acum. Ancorează-te în ce este real."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Ai separat frica de fapte. Această claritate este puternică. Fă un check-in mai târziu."
+        }
+      ]
+    },
+    "financial": {
+      "name": "Auditul controlului",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Desfă-ți pumnii. Coboară-ți umerii. Respiră încet de trei ori. Stresul financiar trăiește și în corp."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Care este exact frica? Numește îngrijorarea specifică – nu „totul”, ci un singur lucru."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Ce este sub controlul tău azi? Ce nu este? Concentrează-te doar pe ce poți influența chiar acum."
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Identifică cel mai mic pas următor – verifică un sold, dă un telefon, notează o cifră."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "L-ai înfruntat în loc să îl eviți. Acesta este un progres real. Pas cu pas."
+        }
+      ]
+    },
+    "custom": {
+      "name": "Sprijin general",
+      "stages": [
+        {
+          "title": "Încetinește corpul",
+          "instruction": "Oprește-te. Pune ambele tălpi pe podea. Respiră adânc de trei ori – inspiră pe nas, expiră pe gură."
+        },
+        {
+          "title": "Numește emoția",
+          "instruction": "Ce simți chiar acum? Încearcă să numești sentimentul într-un singur cuvânt. Nu există răspuns greșit."
+        },
+        {
+          "title": "Reformulare cognitivă",
+          "instruction": "Acest sentiment este temporar. Ce i-ai spune unui prieten apropiat care trece prin același lucru?"
+        },
+        {
+          "title": "Acțiune imediată",
+          "instruction": "Alege un lucru mic pe care îl poți face chiar acum ca să ai grijă de tine – mișcă-te, bea apă, ieși afară."
+        },
+        {
+          "title": "Continuare",
+          "instruction": "Te-ai oprit și te-ai ales pe tine. Asta contează. Fă un check-in cu tine peste câteva ore."
+        }
+      ]
+    }
+  }
+}
