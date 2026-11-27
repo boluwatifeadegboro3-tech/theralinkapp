@@ -1,0 +1,583 @@
+{
+  "title": "Setări",
+  "save": "Salvează modificările",
+  "saving": "Se salvează...",
+  "saved": "Modificările au fost salvate cu succes",
+  "securitySettings": {
+    "title": "Securitate",
+    "description": "Gestionează setările de securitate ale contului.",
+    "otherDevices": "Alte dispozitive",
+    "otherDevicesDescription": "Deconectează toate sesiunile, cu excepția acesteia",
+    "signingOut": "Se deconectează…",
+    "signOutOthers": "Deconectează celelalte",
+    "password": "Parolă",
+    "passwordDescription": "Schimbă parola contului",
+    "change": "Schimbă",
+    "changePasswordTitle": "Schimbă parola",
+    "changePasswordDescription": "Introdu o parolă nouă pentru contul tău.",
+    "newPassword": "Parolă nouă",
+    "newPasswordPlaceholder": "Introdu parola nouă",
+    "showPasswordAria": "Arată parola",
+    "hidePasswordAria": "Ascunde parola",
+    "confirmPassword": "Confirmă parola",
+    "confirmPasswordPlaceholder": "Confirmă parola nouă",
+    "cancel": "Anulează",
+    "updating": "Se actualizează...",
+    "updatePassword": "Actualizează parola",
+    "error": "Eroare",
+    "toastSignedOutOthersTitle": "Celelalte dispozitive au fost deconectate",
+    "toastSignedOutOthersDescription": "Toate celelalte sesiuni au fost încheiate. Acest dispozitiv rămâne conectat.",
+    "toastSignOutFailedDescription": "Celelalte dispozitive nu au putut fi deconectate. Te rugăm să încerci din nou.",
+    "toastPasswordTooShortTitle": "Parola este prea scurtă",
+    "toastPasswordTooShortDescription": "Parola trebuie să aibă cel puțin 6 caractere.",
+    "toastPasswordsDontMatchTitle": "Parolele nu se potrivesc",
+    "toastPasswordsDontMatchDescription": "Te rugăm să te asiguri că ambele parole se potrivesc.",
+    "toastPasswordUpdatedTitle": "Parolă actualizată",
+    "toastPasswordUpdatedDescription": "Parola ta a fost schimbată cu succes.",
+    "toastUpdateFailedDescription": "Parola nu a putut fi actualizată. Te rugăm să încerci din nou."
+  },
+  "profile": {
+    "title": "Profilul tău",
+    "description": "Gestionează-ți contul și preferințele.",
+    "email": "E-mail",
+    "nickname": "Pseudonim",
+    "nicknameLabel": "Pseudonim (opțional)",
+    "nicknamePlaceholder": "Cum ar trebui să te salutăm?",
+    "memberSince": "Membru din {{date}}",
+    "unknownDate": "Necunoscut",
+    "stats": {
+      "checkIns": "Check-in-uri",
+      "modules": "Module",
+      "circles": "Cercuri"
+    }
+  },
+  "profilePage": {
+    "title": "Profil",
+    "description": "Identitatea și progresul tău în Theralink.",
+    "focusAreas": "Zone de focus",
+    "focusAreasSelected": "{{count}} selectate. Atinge pentru a actualiza.",
+    "focusAreasEmpty": "Spune-i lui Theralink ce porți cu tine acum.",
+    "settingsLinkTitle": "Setări",
+    "settingsLinkDescription": "Preferințe, notificări, confidențialitate, securitate și multe altele.",
+    "connectTherapist": "Conectează-te cu un terapeut",
+    "theraTone": "Cum îți vorbește Thera",
+    "founderView": "Vizualizare fondator →",
+    "couldNotSaveNickname": "Pseudonimul nu a putut fi salvat",
+    "couldNotSaveLocation": "Locația nu a putut fi salvată",
+    "couldNotSave": "Nu s-a putut salva",
+    "invalidNickname": "Pseudonim nevalid",
+    "invalidNicknameDescription": "Pseudonimul poate conține doar litere, cifre, spații, cratime și caractere de subliniere.",
+    "settingsSaved": "Setări salvate",
+    "settingsSavedDescription": "Modificările tale au fost salvate.",
+    "genericError": "Eroare",
+    "genericErrorDescription": "Ceva nu a funcționat."
+  },
+  "subscription": {
+    "title": "Abonament",
+    "description": "Gestionează-ți abonamentul Theralink"
+  },
+  "goals": {
+    "title": "Setări pentru obiective",
+    "description": "Actualizează-ți zonele de focus și obiectivele"
+  },
+  "location": {
+    "title": "Locație și fus orar",
+    "country": "Țară",
+    "timezone": "Fus orar",
+    "cardTitle": "Locație",
+    "cardDescription": "Folosită pentru a afișa resurse relevante pentru criză și orele ședințelor.",
+    "countryPlaceholder": "Selectează țara",
+    "timezonePlaceholder": "Selectează fusul orar",
+    "timezoneHint": "Orele sesiunilor cercurilor de egali vor fi afișate în fusul tău orar."
+  },
+  "notifications": {
+    "title": "Notificări",
+    "description": "Gestionează cum și când primești notificări",
+    "checkInReminder": "Memento zilnic pentru check-in",
+    "checkInTime": "Ora mementoului",
+    "circleReminders": "Mementouri pentru sesiunile cercurilor",
+    "weeklySummary": "Rezumat săptămânal al progresului",
+    "milestones": "Notificări pentru realizări"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Setări pentru notificări · Theralink",
+    "pageDescription": "Gestionează-ți preferințele pentru notificări.",
+    "heading": "Setări pentru notificări",
+    "subheading": "Controlează mementourile, îndemnurile și e-mailurile pe care ți le trimite Theralink.",
+    "couldNotSave": "Nu s-a putut salva"
+  },
+  "appearance": {
+    "title": "Aspect",
+    "description": "Personalizează cum arată Theralink",
+    "theme": "Temă",
+    "themeLight": "Luminoasă",
+    "themeDark": "Întunecată",
+    "themeSystem": "Sistem",
+    "voice": "Voce",
+    "voiceDescription": "Alege o voce pentru conținutul citit cu voce tare"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Temă",
+    "themeCardDescription": "Luminoasă, întunecată sau conform setării dispozitivului.",
+    "themeLight": "Luminoasă",
+    "themeDark": "Întunecată",
+    "themeSystem": "Sistem",
+    "voiceCardTitle": "Voce",
+    "voiceCardDescription": "Alege o voce pentru conținutul citit cu voce tare.",
+    "voiceSamplePhrase": "Acesta este un exemplu despre cum sun. Sunt aici să te ghidez pe parcursul tău spre starea de bine.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Voce feminină caldă și calmă",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Voce masculină blândă",
+    "loading": "Se încarcă...",
+    "stop": "Oprește",
+    "preview": "Previzualizare",
+    "voiceDisclaimer": "Voci AI furnizate de ElevenLabs. Dacă nu sunt disponibile, se folosește vocea browserului.",
+    "textSizeCardTitle": "Mărimea textului",
+    "textSizeCardDescription": "Fă textul din întreaga aplicație mai mic sau mai mare, independent de zoomul browserului.",
+    "textSizeSmall": "Mic",
+    "textSizeMedium": "Mediu",
+    "textSizeLarge": "Mare",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Limbă",
+    "description": "Alege limba preferată",
+    "current": "Limba actuală",
+    "select": "Selectează limba"
+  },
+  "tone": {
+    "title": "Cum îți vorbește Thera",
+    "description": "Thera și planurile tale zilnice respectă aceste setări. Le poți schimba oricând.",
+    "saving": "Se salvează",
+    "saved": "Salvat",
+    "nameLabel": "Cum să îți spunem?",
+    "namePlaceholder": "Numele tău, un pseudonim, orice",
+    "pronounsLabel": "Pronumele tale",
+    "pronounsCustomPlaceholder": "Sau scrie-le pe ale tale",
+    "preferNotToSay": "Prefer să nu spun",
+    "languagePrefsLabel": "Preferințe de limbaj",
+    "languagePrefsHint": "Alege până la 2. Thera le va respecta mereu. Lasă necompletat dacă nu ai nicio preferință.",
+    "options": {
+      "plain_language": {
+        "label": "Limbaj simplu",
+        "hint": "Fără jargon clinic sau terapeutic."
+      },
+      "gender_neutral": {
+        "label": "Formulare neutră din punctul de vedere al genului",
+        "hint": "Evită complet cuvintele marcate de gen."
+      },
+      "no_toxic_positivity": {
+        "label": "Fără încurajări forțate",
+        "hint": "Fără „poți s-o faci” sau optimism forțat."
+      },
+      "direct": {
+        "label": "Fii direct cu mine",
+        "hint": "Spune lucrurilor pe nume. Mai puține introduceri blânde."
+      },
+      "no_diagnosis_language": {
+        "label": "Evită termenii de diagnostic",
+        "hint": "Descrie experiențe, nu etichete."
+      },
+      "shorter_replies": {
+        "label": "Răspunsuri scurte",
+        "hint": "Câteva propoziții, nu paragrafe."
+      },
+      "tough_love": {
+        "label": "Accept și o abordare mai dură",
+        "hint": "Thera poate fi direct atunci când numirea unui tipar ajută mai mult decât consolarea. Niciodată în timpul unei conversații despre siguranță."
+      }
+    },
+    "saveFailedTitle": "Salvarea a eșuat"
+  },
+  "circles": {
+    "title": "Cercurile mele",
+    "description": "Gestionează-ți calitatea de membru în cercuri"
+  },
+  "privacy": {
+    "title": "Confidențialitate și date",
+    "description": "Controlează-ți datele și setările de confidențialitate"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Descarcă datele mele",
+    "description": "Obține o copie a tot ce ai salvat în Theralink – check-in-uri, evaluări, istoricul Focusului de azi, acțiuni finalizate și înregistrări din instrumente – în format PDF.",
+    "downloadPdf": "Descarcă în format PDF",
+    "preparing": "Se pregătește...",
+    "exportReadyTitle": "Datele tale sunt gata",
+    "exportReadyDesc": "Descărcarea ar trebui să înceapă automat.",
+    "exportFailedTitle": "Datele tale nu au putut fi pregătite",
+    "exportFailedDesc": "Ceva nu a funcționat. Te rugăm să încerci din nou.",
+    "pdf": {
+      "title": "Datele tale Theralink",
+      "exported": "Exportat: {{date}}",
+      "account": "Cont: {{account}}",
+      "noRecords": "Nicio înregistrare.",
+      "sections": {
+        "profile": "Profil",
+        "checkIns": "Check-in-uri",
+        "assessments": "Evaluări clinice",
+        "focusRecommendations": "Istoricul Focusului de azi",
+        "actionCompletions": "Acțiuni finalizate",
+        "toolEntries": "Înregistrări din instrumente"
+      }
+    }
+  },
+  "security": {
+    "title": "Securitate",
+    "description": "Parola și securitatea contului",
+    "changePassword": "Schimbă parola"
+  },
+  "moreFeatures": {
+    "title": "Mai multe funcții",
+    "description": "Explorează opțiuni suplimentare de sprijin",
+    "findTherapist": "Găsește un terapeut",
+    "enterprisePortal": "Portal pentru organizații"
+  },
+  "consoleAccess": {
+    "title": "Acces la console",
+    "description": "Ai acces profesional pe această platformă.",
+    "therapistPortal": "Portalul terapeutului",
+    "moderatorConsole": "Consola moderatorului",
+    "adminConsole": "Consola administratorului"
+  },
+  "dangerZone": {
+    "title": "Zonă periculoasă",
+    "description": "Acțiuni ireversibile asupra contului",
+    "deleteAccount": "Șterge contul",
+    "deleteWarning": "Această acțiune nu poate fi anulată. Toate datele tale vor fi șterse definitiv."
+  },
+  "aiConsentSettings": {
+    "intro": "Tu alegi ce poate face inteligența artificială din Theralink. Aceste setări sunt aplicate pe serverele noastre, nu doar în aplicație. Conținutul tău nu este folosit niciodată pentru antrenarea modelelor AI.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Sprijin AI (Thera)",
+        "description": "Dezactivează pentru a opri toate funcțiile AI. Cât timp este dezactivat, nimic din ce scrii nu este trimis unui model AI."
+      },
+      "personalization": {
+        "title": "Sugestii personalizate",
+        "description": "Îi permite lui Thera să folosească check-in-urile și reflecțiile tale pentru a modela Focusul de azi și observațiile."
+      },
+      "memory": {
+        "title": "Amintește lucruri între sesiuni",
+        "description": "Salvează note scurte despre ce contează pentru tine, ca să nu fie nevoie să te repeți."
+      },
+      "therapistSharing": {
+        "title": "Partajează rezumate cu terapeutul meu",
+        "description": "Se aplică doar dacă ești conectat cu un terapeut. Controlează rezumatele și sintezele automate ale ședințelor."
+      },
+      "toolkitSharing": {
+        "title": "Partajează cu terapeutul meu activitatea din Trusa de instrumente și din Moments",
+        "description": "Se aplică doar dacă ești conectat cu un terapeut și ai activat partajarea mai sus. Dezactivat în mod implicit. Exercițiile noi din Trusa de instrumente și Moments nu vor fi incluse în pregătirea ședințelor până nu activezi această opțiune."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Raportează o eroare",
+    "description": "Spune-ne ce nu a funcționat. Raportul tău ajunge direct la echipa Theralink.",
+    "placeholder": "Ce s-a întâmplat? Pe ce ecran? Ce te așteptai să se întâmple?",
+    "emailLink": "Sau trimite-ne un e-mail cu un atașament",
+    "sending": "Se trimite…",
+    "submit": "Trimite raportul",
+    "errors": {
+      "tooShort": "Te rugăm să descrii problema puțin mai detaliat.",
+      "notSignedIn": "Trebuie să fii conectat ca să raportezi o eroare."
+    },
+    "toasts": {
+      "sendFailed": "Raportul nu a putut fi trimis. Te rugăm să ne scrii în schimb la info@theralinkapp.me.",
+      "sent": "Mulțumim. Raportul tău a fost trimis echipei."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Ajutor și asistență",
+    "emailSupport": "Asistență prin e-mail",
+    "emailSupportDesc": "info@theralinkapp.me – răspundem în cel mult o zi lucrătoare",
+    "contactForm": "Formular de contact",
+    "contactFormDesc": "Trimite-ne un mesaj cu atașamente."
+  },
+  "circleMemberships": {
+    "title": "Cercurile mele",
+    "description": "Cercurile de sprijin între egali la care te-ai alăturat.",
+    "loading": "Se încarcă...",
+    "emptyState": "Nu te-ai alăturat încă niciunui cerc de egali.",
+    "browseCircles": "Răsfoiește cercurile",
+    "browseMoreCircles": "Răsfoiește mai multe cercuri",
+    "waitlistBadge": "Listă de așteptare",
+    "leaveCircleAria": "Părăsește {{title}}",
+    "leaveDialog": {
+      "title": "Părăsești cercul?",
+      "description": "Sigur vrei să părăsești „{{title}}”? Te poți realătura oricând mai târziu, dar s-ar putea să fii pus pe lista de așteptare.",
+      "leaving": "Se iese...",
+      "confirm": "Părăsește cercul"
+    },
+    "toasts": {
+      "errorTitle": "Eroare",
+      "leaveFailed": "Nu ai putut părăsi cercul. Te rugăm să încerci din nou.",
+      "leftTitle": "Ai părăsit cercul",
+      "leftDescription": "Ai părăsit „{{title}}”"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Conectează-te cu un terapeut",
+    "descriptionConnected": "Ești conectat. Tot ce alegi să partajezi ajunge la terapeutul tău.",
+    "descriptionNotConnected": "Ai o invitație de la terapeutul tău? Adaugă aici linkul sau codul.",
+    "connectedWithPrefix": "Conectat cu",
+    "defaultTherapistName": "terapeutul tău",
+    "view": "Vezi",
+    "findTherapist": "Sau găsește un terapeut"
+  },
+  "dangerZoneCard": {
+    "title": "Zonă periculoasă",
+    "description": "Ștergerea contului îți va anonimiza datele. Jurnalele legate de siguranță pot fi păstrate.",
+    "deleteAccount": "Șterge contul",
+    "notAuthenticatedError": "Neautentificat",
+    "genericError": "Ceva nu a funcționat.",
+    "dialog": {
+      "title": "Ștergi contul?",
+      "description": "Această acțiune nu poate fi anulată. Datele profilului tău vor fi anonimizate, dar jurnalele legate de siguranță pot fi păstrate din motive de conformitate.",
+      "deleting": "Se șterge...",
+      "confirm": "Da, șterge-mi contul"
+    },
+    "toasts": {
+      "deletedTitle": "Cont șters",
+      "deletedDescription": "Contul tău a fost șters definitiv.",
+      "errorTitle": "Eroare"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Vizibilitate",
+    "sectionHeading": "Fii vizibil pentru clienți noi",
+    "sectionDescription": "Theralink te poate lista pe pagina noastră publică „Găsește un terapeut”. Tu controlezi dacă apari în listă. Modificările se aplică imediat.",
+    "listMeLabel": "Listează-mă pe pagina „Găsește un terapeut” din Theralink",
+    "liveBadge": "Public",
+    "allFieldsRequired": "Toate câmpurile sunt obligatorii pentru publicare. Modificările se salvează și se republică imediat.",
+    "displayNameLabel": "Nume public afișat",
+    "photoLabel": "Fotografie",
+    "modalityLabel": "Abordare terapeutică",
+    "modalityPlaceholder": "ex. Integrativă",
+    "regionLabel": "Regiune sau oraș (Regatul Unit)",
+    "regionPlaceholder": "ex. Londra, Manchester",
+    "bioLabel": "Biografie publică (2 propoziții, maximum 280 de caractere)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Limbi vorbite",
+    "accreditationBodyLabel": "Organism de acreditare",
+    "accreditationBodyPlaceholder": "ex. BACP",
+    "accreditationNumberLabel": "Număr de înregistrare",
+    "showAccreditationLabel": "Afișează public acreditarea mea",
+    "focusAreasLabel": "Cu ce ajut",
+    "focusAreasPlaceholder": "Adaugă-le pe ale tale (ex. anxietate postnatală). Apasă Enter",
+    "sessionFormatLabel": "Formatul ședințelor",
+    "acceptingClientsLabel": "Accept în prezent clienți noi",
+    "saving": "Se salvează…",
+    "saveChanges": "Salvează modificările",
+    "saveAndGoLive": "Salvează și publică",
+    "deleteProfileButton": "Șterge profilul meu public",
+    "deleteProfileHint": "Te elimină din „Găsește un terapeut” și șterge detaliile listării tale publice. Contul tău rămâne intact.",
+    "confirmDeleteProfile": "Ștergi profilul public?\n\nAceasta te elimină din „Găsește un terapeut” și șterge detaliile listării tale publice (fotografie, biografie, zone de focus etc.). Contul și datele tale private nu sunt afectate. Îți poți recrea listarea oricând.",
+    "modalitySuggestions": [
+      "Integrativă",
+      "CBT",
+      "Psihodinamică",
+      "Centrată pe persoană",
+      "Umanistă",
+      "EMDR",
+      "Terapia schemelor"
+    ],
+    "languageOptions": [
+      "Engleză",
+      "Spaniolă",
+      "Franceză",
+      "Germană",
+      "Italiană",
+      "Portugheză",
+      "Poloneză",
+      "Arabă",
+      "Urdu",
+      "Hindi",
+      "Mandarină",
+      "Cantoneză"
+    ],
+    "sessionFormats": {
+      "in_person": "Față în față",
+      "online": "Online",
+      "both": "Ambele"
+    },
+    "toasts": {
+      "updateFailedTitle": "Listarea nu a putut fi actualizată",
+      "notChangedTitle": "Listarea ta nu s-a schimbat",
+      "notChangedDescription": "Te rugăm să încerci din nou sau să contactezi asistența la info@theralinkapp.me dacă problema persistă.",
+      "liveTitle": "Ești public pe „Găsește un terapeut”",
+      "liveAddDetails": "Adaugă-ți detaliile mai jos, ca să vadă clienții un profil complet.",
+      "removedTitle": "Eliminat de pe pagina publică",
+      "removedDescription": "Nu vei apărea pe „Găsește un terapeut”.",
+      "uploadFailedTitle": "Încărcarea a eșuat",
+      "allFieldsRequiredTitle": "Toate câmpurile sunt obligatorii",
+      "allFieldsRequiredDescription": "Te rugăm să completezi toate câmpurile înainte de publicare.",
+      "bioTooLongTitle": "Biografia este prea lungă",
+      "bioTooLongDescription": "Te rugăm să păstrezi biografia sub 280 de caractere.",
+      "errorTitle": "Eroare",
+      "savedNotListedTitle": "Salvat, dar nelistat",
+      "liveClientsDescription": "Clienții te pot găsi acum și îți pot trimite mesaje.",
+      "profileDeletedTitle": "Profil public șters",
+      "profileDeletedDescription": "Nu mai ești listat pe „Găsește un terapeut”.",
+      "savedTitle": "Modificări salvate",
+      "savedDescription": "Profilul tău public a fost actualizat."
+    },
+    "saved": "Salvat"
+  },
+  "notificationSettingsCard": {
+    "title": "Notificări",
+    "description": "Alege ce actualizări vrei să primești.",
+    "dailyQuote": {
+      "label": "Un moment pentru azi",
+      "description": "O scurtă reflecție și o invitație blândă la check-in, la ora pe care o alegi mai jos"
+    },
+    "circleReminders": {
+      "label": "Mementouri pentru sesiunile cercurilor",
+      "description": "Primește o notificare înainte de sesiunile cercului tău de egali"
+    },
+    "weeklySummary": {
+      "label": "Rezumat săptămânal al progresului",
+      "description": "Un rezumat săptămânal al parcursului tău spre starea de bine, duminica, la ora pe care o alegi mai jos"
+    },
+    "milestones": {
+      "label": "Etape atinse",
+      "description": "Sărbătorește când atingi etape noi"
+    },
+    "checkinReminder": {
+      "label": "Memento zilnic pentru check-in",
+      "description": "Un îndemn blând să îți faci check-in-ul zilnic, la ora pe care o alegi mai jos"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Când să te contactăm?",
+    "description": "Alege ora exactă pentru mementoul zilnic de check-in, momentul zilnic și rezumatul săptămânal al progresului. Un îndemn blând, după programul tău, nu al nostru.",
+    "sendLabel": "Trimite-mi mementourile la",
+    "helperText": "În ora ta locală ({{timezone}}). Activează sau dezactivează mai sus fiecare memento.",
+    "toasts": {
+      "saveFailedTitle": "Nu s-a putut salva",
+      "saved": "Salvat"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Șterge istoricul check-in-urilor",
+    "clearHistoryDescription": "Șterge definitiv toate check-in-urile tale despre dispoziție",
+    "clearButton": "Șterge",
+    "retentionNotice": "Unele date legate de siguranță pot fi păstrate în conformitate cu politicile platformei.",
+    "dialog": {
+      "title": "Ștergi istoricul check-in-urilor?",
+      "description": "Aceasta va șterge definitiv toate check-in-urile tale despre dispoziție. Această acțiune nu poate fi anulată. Datele despre evoluție și observațiile vor fi resetate.",
+      "clearing": "Se șterge...",
+      "confirm": "Da, șterge istoricul"
+    },
+    "toasts": {
+      "clearedTitle": "Check-in-uri șterse",
+      "clearedDescription": "Istoricul check-in-urilor tale a fost șters.",
+      "errorTitle": "Eroare",
+      "errorDescription": "Check-in-urile nu au putut fi șterse. Te rugăm să încerci din nou."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Mementouri",
+    "unsupportedDescription": "Acest dispozitiv sau browser nu acceptă notificări. Poți folosi în continuare Theralink în mod normal. Nimic nu depinde de mementouri.",
+    "supportedDescription": "Îndemnuri blânde pe acest dispozitiv. Tu alegi ora și poți dezactiva totul dintr-un singur comutator.",
+    "master": {
+      "label": "Notificări",
+      "blockedDescription": "Blocate de browser. Permite notificările pentru Theralink din setările browserului ca să le activezi.",
+      "enabledDescription": "Activează mementourile pe acest dispozitiv."
+    },
+    "dailyReminder": {
+      "label": "Memento zilnic pentru check-in",
+      "description": "Trimis doar dacă nu ai făcut deja check-in."
+    },
+    "reminderTime": {
+      "label": "Ora mementoului",
+      "description": "Trimis în ora ta locală."
+    },
+    "weeklyProgress": {
+      "label": "Progresul săptămânal",
+      "description": "O privire duminică dimineața asupra felului în care ți-a mers săptămâna."
+    },
+    "focusReminders": {
+      "label": "Mementouri pentru focus",
+      "description": "Când focusul ales ajunge la finalul intervalului său de timp."
+    },
+    "toasts": {
+      "notEnabledTitle": "Notificările nu sunt activate",
+      "blockedDescription": "Browserul tău blochează notificările pentru Theralink. Le poți permite din setările browserului.",
+      "genericFailDescription": "Nu am putut activa notificările acum.",
+      "onTitle": "Notificări activate",
+      "onDescription": "Vom trimite doar ce alegi mai jos.",
+      "offTitle": "Notificări dezactivate"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Starea securității",
+    "descriptionAllClear": "Totul arată bine. Te vom anunța dacă ceva necesită atenție.",
+    "descriptionIssues": "Câteva lucruri pe care le poți rezolva dintr-o atingere ca să îți păstrezi contul în siguranță.",
+    "checking": "Se verifică contul…",
+    "allClear": "Totul e în regulă",
+    "checks": {
+      "emailNotVerified": {
+        "title": "E-mail neverificat",
+        "detail": "Verifică-ți e-mailul ca să îți poți recupera contul dacă pierzi vreodată accesul."
+      },
+      "resendLink": "Retrimite linkul",
+      "sending": "Se trimite…",
+      "twoStepOff": {
+        "title": "Verificarea în doi pași este dezactivată",
+        "detail": "Adaugă un cod dintr-o aplicație de autentificare la fiecare conectare."
+      },
+      "turnOn": "Activează",
+      "staleSignIn": {
+        "title": "A trecut mult timp de la ultima conectare",
+        "detail": "Au trecut peste 30 de zile. Conectează-te din nou ca să îți reîmprospătezi sesiunea."
+      },
+      "reauthenticate": "Reautentifică-te",
+      "changePassword": {
+        "title": "Actualizează-ți parola",
+        "detail": "Un obicei bun la câteva luni. Alege ceva lung și unic."
+      },
+      "change": "Schimbă"
+    },
+    "toasts": {
+      "verificationSentTitle": "Verificare trimisă",
+      "verificationSentDescription": "Caută linkul în {{email}}.",
+      "resendFailedTitle": "Nu s-a putut retrimite"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Turul produsului",
+    "therapistDescription": "O prezentare a consolei tale: clienți, solicitări, ședințe, notițe, sarcini și cum să fii descoperit.",
+    "clientDescription": "O prezentare a Theralink: check-in-uri, Thera, instrumentele tale, parcursurile ghidate și progresul.",
+    "cta": "Fă din nou turul"
+  },
+  "twoStepVerificationCard": {
+    "title": "Verificare în doi pași",
+    "description": "Adaugă un cod suplimentar dintr-o aplicație de autentificare la fiecare conectare. Recomandat insistent pentru conturile de terapeut.",
+    "checking": "Se verifică…",
+    "enabledLabel": "Activată",
+    "turnOff": "Dezactivează",
+    "notEnabledLabel": "Neactivată",
+    "setUp": "Configurează",
+    "confirmDisable": "Dezactivezi verificarea în doi pași? Asta reduce securitatea contului tău.",
+    "qrAlt": "Cod QR pentru verificarea în doi pași",
+    "manualCodeLabel": "Sau introdu manual acest cod:",
+    "codeLabel": "Cod de 6 cifre",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Verifică și activează",
+    "dialog": {
+      "title": "Configurează verificarea în doi pași",
+      "description": "Scanează codul QR cu o aplicație de autentificare (1Password, Authy, Google Authenticator), apoi introdu codul de 6 cifre afișat."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Deja activată",
+      "alreadyEnabledDescription": "Verificarea în doi pași este deja activată pentru acest cont.",
+      "enrollFailedTitle": "Înrolarea nu a putut fi pornită",
+      "enabledTitle": "Verificarea în doi pași a fost activată",
+      "enabledDescription": "Ți se va cere un cod la următoarea conectare.",
+      "verificationFailedTitle": "Verificarea a eșuat",
+      "disableFailedTitle": "Nu s-a putut dezactiva",
+      "disabledTitle": "Verificarea în doi pași a fost dezactivată"
+    }
+  }
+}
