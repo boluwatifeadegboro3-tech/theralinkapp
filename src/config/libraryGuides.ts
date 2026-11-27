@@ -1,3 +1,4 @@
+import { DEEP_GUIDES } from './libraryGuidesDeep';
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -1124,6 +1125,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Schuch, F. B. et al. (2016). Exercise as a treatment for depression: a meta-analysis adjusting for publication bias. Journal of Psychiatric Research, 77, 42 to 51.',
     ],
   },
+  ...DEEP_GUIDES,
 ];
 
 /**
@@ -1176,7 +1178,7 @@ for (const guide of LIBRARY_GUIDES) {
 const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
 for (const guide of LIBRARY_GUIDES) {
   const match = guide.tryIt?.to.match(/[?&]tool=([a-z-]+)/);
-  if (match) TOOL_ID_TO_GUIDE.set(match[1], guide);
+  if (match && (!DEEP_GUIDES.includes(guide) || !TOOL_ID_TO_GUIDE.has(match[1]))) TOOL_ID_TO_GUIDE.set(match[1], guide);
 }
 // TIPP's guide links to the standalone /tools/tipp route rather than
 // AllToolsHub's ?tool= query form, so it doesn't match the pattern above.

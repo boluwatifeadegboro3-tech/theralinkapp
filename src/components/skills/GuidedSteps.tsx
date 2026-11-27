@@ -1,3 +1,4 @@
+import { supabase } from '@/integrations/supabase/client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -7,6 +8,17 @@ import { cn } from '@/lib/utils';
 import { StepVisual } from './StepVisual';
 
 type Pace = 'slow' | 'gentle' | 'steady';
+const narrationCache = new Map<string, Promise<string | null>>();
+function narrationUrl(text: string): Promise<string | null> {
+  if (!narrationCache.has(text)) {
+    narrationCache.set(text, supabase.functions
+      .invoke('guide-narration', { body: { guideId: 'daily-practice', text } })
+      .then(({ data, error }) => (error || !data?.url ? null : (data.url as string)))
+      .catch(() => null));
+  }
+  return narrationCache.get(text)!;
+}
+
 const PACES: Record<Pace, { rate: number; pauseMs: number }> = {
   slow: { rate: 0.72, pauseMs: 9000 },
   gentle: { rate: 0.82, pauseMs: 6500 },
@@ -93,7 +105,40 @@ export function GuidedSteps({
     const advance = () => {
       if (!last) timer.current = window.setTimeout(() => setIndex((i) => i + 1), cfg.pauseMs);
     };
-    if (voiceOn && supported) {
+    let cancelled = false;
+    let narrator: HTMLAudioElement | null = null;
+    const deviceVoice = () => {
+      if (!supported) { timer.current = window.setTimeout(() => { if (!last) setIndex((i) => i + 1); }, cfg.pauseMs + steps[index].length * 45); return; }
+      const chunks = sentenceChunks(steps[index]);
+      const voice = pickSoftVoice();
+      const speakChunk = (chunkIndex: number) => {
+        if (cancelled) return;
+        if (chunkIndex >= chunks.length) { advance(); return; }
+        const u = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+        u.rate = jitter(cfg.rate, 0.03);
+        u.pitch = jitter(0.97, 0.04);
+        u.volume = 0.9;
+        if (voice) u.voice = voice;
+        u.onend = () => { timer.current = window.setTimeout(() => speakChunk(chunkIndex + 1), 220); };
+        window.speechSynthesis.speak(u);
+      };
+      speakChunk(0);
+    };
+    if (voiceOn) {
+      // Warm narrator voice (same as Library guides), cached per step text;
+      // the device voice is only a backup.
+      const text = steps[index];
+      void narrationUrl(text).then((url) => {
+        if (cancelled) return;
+        if (!url) { deviceVoice(); return; }
+        narrator = new Audio(url);
+        narrator.playbackRate = pace === 'gentle' ? 0.95 : 1;
+        narrator.onended = () => { if (!cancelled) advance(); };
+        narrator.play().catch(() => { if (!cancelled) deviceVoice(); });
+      });
+      return () => { cancelled = true; narrator?.pause(); clear(); };
+    }
+    if (false) {
       // Spoken as a sequence of short, separately-paced sentences (with a
       // brief pause between each) rather than one long utterance — that's
       // what keeps even a multi-sentence step from sounding like a flat,
