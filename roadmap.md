@@ -200,3 +200,9 @@
 - [x] Review all opening screens: 17 Moments, 62 Toolkit destinations, 43 practices and 32 Library guides at 390px and 1280px; fix off-screen dialog entrance, crowded practice title/close, accessible reflection controls and Library Back label; 308 checks pass
 - [ ] Complete every later exercise/guide/practice stage and save/read-back (blocked: full flow verification remains beyond the opening-screen audit; AI-backed flows currently blocked by workspace AI usage cap)
 - [ ] Electronic insurance claims (on hold by your choice; superbills stay)
+
+## Recommended next focus areas
+- [x] Library: Read / Listen / Do / Talk entry strip; every guide can be read aloud on-device
+- [ ] Learning centre: more categories and audio content (needs your choice of topics/voice)
+- [ ] Therapist suite deepening (pre-session briefs, intake templates, timelines)
+- [ ] Client journey/retention polish

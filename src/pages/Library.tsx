@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { GuideReflection } from '@/components/library/GuideReflection';
+import { ListenToGuide } from '@/components/library/ListenToGuide';
+import { WaysToUse } from '@/components/library/WaysToUse';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -245,6 +247,7 @@ export default function Library() {
         )}
         <h2 className="font-display text-[40px] md:text-[48px] text-foreground mt-3 leading-[1.05] tracking-tight">{guide.title}</h2>
         <p className="text-base text-muted-foreground mt-3 leading-relaxed">{guide.summary}</p>
+        <ListenToGuide text={[guide.title, guide.summary, ...guide.sections.flatMap((s) => [s.heading, s.body])].join('. ')} />
         <div className="mt-8 space-y-7">
           {guide.sections.map((sec) => (
             <section key={sec.heading}>
@@ -281,6 +284,7 @@ export default function Library() {
             {t('libraryPage.description')}
           </p>
         </div>
+        <WaysToUse />
         <NeedFinder
           heading="Tell us what you're going through"
           placeholder="For example: I can't sleep, or I feel on edge around people"
@@ -350,7 +354,7 @@ export default function Library() {
         </button>
         </>)}
 
-        {section === 'reads' && (<>
+        {section === 'reads' && (<div id="library-reads" className="space-y-7 scroll-mt-20">
         {recentlyViewed.length > 0 && (
           <section>
             <div className="flex items-center gap-2 mb-3">
@@ -431,7 +435,7 @@ export default function Library() {
             })}
           </div>
         </section>
-        </>)}
+        </div>)}
 
         <p className="text-xs text-muted-foreground text-center pt-2">
           {t('libraryPage.footer')}
