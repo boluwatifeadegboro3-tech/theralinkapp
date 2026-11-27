@@ -10,10 +10,11 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem, type PatternItem, type HelpItem, type CarryingTrendItem, type HabitImpactItem } from '@/hooks/useProgressStory';
+import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
+import { summaryReady, lifeReady, fromOwnWords } from '@/lib/lifeEvidence';
 import { InsightTabs } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { AssessmentProgressCard, HowYouCopeCard, PrintSummaryButton } from '@/components/growth/ProgressExtras';
@@ -344,6 +345,16 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
   );
 }
 
+function NotEnoughYet({ text }: { text: string }) {
+  return (
+    <div className="rounded-2xl border border-border/70 bg-card p-6 text-center">
+      <Leaf className="mx-auto h-6 w-6 text-forest" aria-hidden="true" />
+      <p className="mt-3 font-display text-lg text-foreground">Keep checking in</p>
+      <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">{text}</p>
+    </div>
+  );
+}
+
 function SectionLabel({ title, hint }: { title: string; hint: string }) {
   return (
     <div className="pb-1">
@@ -413,8 +424,10 @@ export default function Growth() {
         <ProgressTabs value={tab} onValueChange={selectTab}>
 
         <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
+          {!summaryReady(data.daily) ? <NotEnoughYet text="Your summary appears once you've checked in on at least five different days, so it reflects real patterns rather than a guess." /> : <>
           <WellbeingStory data={data} />
           <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
+          </>}
         </TabsContent>
 
         <TabsContent value="life" forceMount hidden={tab !== 'life'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
@@ -457,7 +470,7 @@ export default function Growth() {
   </div>;
 }
 
-function ProgressInsights({ data }: { data: { patterns: PatternItem[]; goingWell: PatternItem[]; changes: ChangeItem[]; carryingTrends: CarryingTrendItem[]; habitImpacts: HabitImpactItem[]; helps: HelpItem[] } }) {
+function ProgressInsights(_props: { data: unknown }) {
   const real = useRealLifeInsights();
   const paused = real.error instanceof Error && real.error.message === 'insights_paused';
   return (<>
@@ -466,15 +479,19 @@ function ProgressInsights({ data }: { data: { patterns: PatternItem[]; goingWell
         Written insights are taking a short pause and will come back on their own. Everything you have logged is safe and still shown below.
       </p>
     )}
-    <InsightTabs
-      real={real.data}
-      patterns={data.patterns}
-      goingWell={data.goingWell}
-      changes={data.changes}
-      carrying={data.carryingTrends}
-      habitImpacts={data.habitImpacts}
-      helps={data.helps}
-      realHelps={real.data?.helps}
-    />
+    {real.isLoading ? <BrandLoader /> : !lifeReady([real.data?.patterns, real.data?.goingWell, real.data?.changing, real.data?.helps]) ? (
+      <NotEnoughYet text="This fills in once you've written about your life on a few different days, in check-ins, Moments or your journal. It only shows things you've actually mentioned more than once." />
+    ) : (
+      <InsightTabs
+        real={{ patterns: fromOwnWords(real.data?.patterns), goingWell: fromOwnWords(real.data?.goingWell), changing: fromOwnWords(real.data?.changing) }}
+        patterns={[]}
+        goingWell={[]}
+        changes={[]}
+        carrying={[]}
+        habitImpacts={[]}
+        helps={[]}
+        realHelps={fromOwnWords(real.data?.helps)}
+      />
+    )}
   </>);
 }

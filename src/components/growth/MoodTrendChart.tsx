@@ -23,7 +23,7 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
   const { t } = useTranslation('dashboard');
 
   const points = useMemo(
-    () => daily.map((d) => ({ date: d.date, label: format(new Date(`${d.date}T00:00:00`), 'MMM d'), mood: d.value })),
+    () => daily.map((d) => ({ date: d.date, label: format(new Date(`${d.date}T00:00:00`), 'MMM d'), mood: d.value == null ? null : Math.round(d.value * 10) / 10 })),
     [daily],
   );
   const sessionDateSet = useMemo(() => new Set(sessionDates), [sessionDates]);
@@ -98,7 +98,7 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 3" />
-            <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={tickInterval} minTickGap={24} />
+            <XAxis dataKey="date" tickFormatter={(d: string) => format(new Date(`${d}T00:00:00`), 'MMM d')} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} interval={tickInterval} minTickGap={24} />
             <YAxis domain={[1, 10]} ticks={[1, 5, 10]} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} tickLine={false} axisLine={false} width={24} />
             <Tooltip
               cursor={{ stroke: 'hsl(var(--border))' }}
@@ -135,7 +135,7 @@ export function MoodTrendChart({ daily, sessionDates = [] }: { daily: DayPoint[]
             {sessionMarkers.map((marker) => (
               <ReferenceDot
                 key={marker.date}
-                x={marker.label}
+                x={marker.date}
                 y={marker.mood as number}
                 r={5}
                 fill="none"

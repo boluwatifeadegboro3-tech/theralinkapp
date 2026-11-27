@@ -134,15 +134,14 @@ export default function Library() {
       .select('id, name, description')
       .order('name')
       .then(({ data }) => setTracks(data ?? []));
-    supabase
-      .from('modules')
-      .select('track_id')
-      .eq('status', 'published')
-      .then(({ data }) => {
+    void Promise.resolve(supabase.from('modules').select('track_id, status'))
+      .then((res) => {
+        const rows = ((res as { data?: { track_id: string; status: string }[] } | undefined)?.data) ?? [];
         const counts: Record<string, number> = {};
-        for (const m of data ?? []) counts[m.track_id] = (counts[m.track_id] ?? 0) + 1;
+        for (const m of rows) if (m.status === 'published') counts[m.track_id] = (counts[m.track_id] ?? 0) + 1;
         setLessonCounts(counts);
-      });
+      })
+      .catch(() => { /* counts are optional */ });
   }, []);
 
   useEffect(() => {

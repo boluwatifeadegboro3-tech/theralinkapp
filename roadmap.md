@@ -250,8 +250,8 @@
 
 ## Nov 27 plan (deeper Library, 4-week course)
 - [x] History/Toolkit tabs tidy, landing choices obvious, seamless sounds, fireplace fixed, Personalised suggestions setting
-- [ ] Daily practice uses the Library narrator voice
-- [ ] New themed collections (self-worth, trauma, grief, relationships, pressure list) with long reads; library-style Programmes shelf
-- [ ] 4-week "Easing pressure and overwhelm" course with daily homework + certificate, walked end to end
-- [ ] New Moments + Quick relief for the pressure list, help-first layout
-- [ ] Progress summary/Your life gated on real user-written evidence; chart fix
+- [x] Daily practice uses the Library narrator voice
+- [x] 32 detailed reads (pressure, self-worth, trauma, grief, relationships); library-style Programmes shelf
+- [x] 4-week course with daily homework + certificate, walked end to end
+- [x] Six pressure Moments + Quick relief entries
+- [x] Progress summary/Your life gated on own-words evidence; chart fix
