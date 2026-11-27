@@ -1,0 +1,179 @@
+{
+  "header": {
+    "title": "Cercuri de sprijin între egali",
+    "backToDashboard": "Panou"
+  },
+  "list": {
+    "myCircles": "Cercurile mele",
+    "availableCircles": "Cercuri disponibile",
+    "noCircles": "Niciun cerc disponibil",
+    "joinWaitlist": "Înscrie-te pe lista de așteptare"
+  },
+  "card": {
+    "members": "{{count}} membri",
+    "maxSize": "Maximum {{count}}",
+    "spotsLeft": "{{count}} locuri rămase",
+    "full": "Complet",
+    "join": "Alătură-te cercului",
+    "leave": "Părăsește cercul",
+    "joined": "Te-ai alăturat",
+    "waitlisted": "Pe lista de așteptare",
+    "nextSession": "Următoarea sesiune",
+    "schedule": "Program"
+  },
+  "session": {
+    "notes": "Notițe de sesiune",
+    "keyTakeaways": "Idei principale",
+    "actionItems": "Pași de acțiune",
+    "saveNotes": "Salvează notițele",
+    "noNotes": "Nicio notiță încă"
+  },
+  "agenda": {
+    "title": "Agenda sesiunii",
+    "objective": "Obiectiv",
+    "steps": "Pașii discuției",
+    "exercise": "Exercițiu ghidat"
+  },
+  "rules": {
+    "title": "Reguli ale comunității",
+    "respectful": "Fii respectuos și oferă sprijin",
+    "confidential": "Păstrează discuțiile confidențiale",
+    "noAdvice": "Împărtășește experiențe, nu sfaturi",
+    "safeSpace": "Acesta este un spațiu sigur"
+  },
+  "waitlist": {
+    "invited": "Ești invitat!",
+    "spotAvailable": "Un loc este disponibil",
+    "acceptInvite": "Acceptă invitația",
+    "declineInvite": "Refuză",
+    "expiresIn": "Expiră în {{hours}} ore"
+  },
+  "topics": {
+    "anxiety": "Anxietate",
+    "depression": "Depresie",
+    "burnout": "Burnout",
+    "relationships": "Relații",
+    "self-worth": "Valoare de sine",
+    "overthinking": "Gânduri excesive",
+    "general": "Sprijin general"
+  },
+  "circlesPage": {
+    "title": "Cercuri între egali",
+    "subtitle": "Sesiuni de sprijin în grup, moderate. Fără mesaje private. Limite sigure.",
+    "pagePurpose": "Explorează experiențe asemănătoare cu ale tale în grupuri mici, moderate, de egali.",
+    "explainer": "Cercurile sunt sesiuni de grup live, conduse de un moderator. Un moderator instruit începe și ghidează fiecare întâlnire. Vei vedea linkul de participare după ce devii membru.",
+    "riskFlagNotice": "Accesul la cercuri este limitat temporar. Te rugăm să vizitezi <link>pagina Obține ajutor</link>.",
+    "couldNotLoadCircles": "Nu am putut încărca cercurile acum. Este posibil să fi apărut o problemă cu conexiunea ta sau la noi.",
+    "noCirclesAvailable": "Momentan nu există cercuri deschise pentru înscriere. Revino în curând.",
+    "tryAgain": "Încearcă din nou",
+    "allSessionsFull": "Toate sesiunile sunt complete",
+    "allCirclesFullNotice": "Toate cercurile pentru această temă sunt complete momentan. Înscrie-te pe lista de așteptare ca să fii anunțat când se eliberează un loc sau când se creează un cerc nou.",
+    "anotherCircle": "alt cerc",
+    "premiumGate": {
+      "title": "Cercurile între egali sunt o funcție Premium",
+      "description": "Conectează-te cu alții care trec prin experiențe similare, în sesiuni de grup sigure și moderate.",
+      "features": [
+        "11 grupuri de sprijin pe teme",
+        "Sesiuni live săptămânale",
+        "Moderare profesionistă",
+        "Agende structurate"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Cercurile nu au putut fi încărcate",
+      "couldNotLoadDesc": "Trage în jos pentru reîmprospătare sau încearcă din nou mai târziu.",
+      "errorTitle": "Eroare",
+      "somethingWentWrong": "Ceva nu a funcționat.",
+      "onWaitlistTitle": "Ești pe lista de așteptare",
+      "onWaitlistDesc": "Te vom anunța când se eliberează un loc sau când este programată o altă sesiune.",
+      "alreadyInCircleTitle": "Ești deja într-un cerc",
+      "alreadyInCircleDesc": "Ești membru al cercului {{circle}}. Părăsește-l mai întâi ca să te alături altuia.",
+      "oneCircleAtATime": "Poți fi activ într-un singur cerc odată. Părăsește mai întâi cercul actual.",
+      "alreadyMemberTitle": "Ești deja membru",
+      "alreadyMemberDesc": "Ești deja membru activ al acestui cerc.",
+      "joinedCircleTitle": "Te-ai alăturat cercului",
+      "joinedCircleDesc": "Bun venit în cerc! Verifică programul pentru sesiunile următoare.",
+      "leftCircleTitle": "Ai părăsit cercul",
+      "leftCircleDesc": "Ai părăsit cercul.",
+      "welcomeToCircleTitle": "Bun venit în cerc!",
+      "welcomeToCircleDesc": "Acum ești membru activ. Verifică programul pentru sesiunile următoare.",
+      "inviteDeclinedTitle": "Invitație refuzată",
+      "inviteDeclinedDesc": "Ai fost eliminat de pe lista de așteptare.",
+      "reportSubmittedTitle": "Raport trimis",
+      "reportSubmittedDesc": "Îți mulțumim că ne ajuți să păstrăm comunitatea în siguranță."
+    }
+  },
+  "days": {
+    "sunday": "Duminică",
+    "monday": "Luni",
+    "tuesday": "Marți",
+    "wednesday": "Miercuri",
+    "thursday": "Joi",
+    "friday": "Vineri",
+    "saturday": "Sâmbătă"
+  },
+  "communityRulesCard": {
+    "title": "Regulile comunității",
+    "rules": [
+      "Fără instrucțiuni de autovătămare sau descrieri explicite.",
+      "Fără diagnostice sau sfaturi medicale.",
+      "Fii respectuos: fără hărțuire, amenințări, ură sau constrângere.",
+      "Fără solicitări, spam sau recrutare în afara platformei.",
+      "Respectă agenda sesiunilor și limitele de timp.",
+      "Respectă confidențialitatea – nu împărtăși detalii personale."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Agenda sesiunii: {{title}}",
+    "objective": "Obiectiv",
+    "sessionSteps": "Pașii sesiunii",
+    "guidedExercise": "Exercițiu ghidat"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "S-a eliberat un loc!",
+    "spotAvailableFor": "{{circleTitle}} are un loc disponibil pentru tine.",
+    "defaultCircleName": "Un cerc",
+    "acceptJoin": "Acceptă și alătură-te",
+    "decline": "Refuză",
+    "expired": "Expirat",
+    "remainingHoursMinutes": "{{hours}} h {{minutes}} min rămase",
+    "remainingMinutes": "{{minutes}} min rămase"
+  },
+  "circleCard": {
+    "full": "Complet",
+    "spotsLeft_one": "{{count}} loc rămas",
+    "spotsLeft_other": "{{count}} de locuri rămase",
+    "spotsLeft_few": "{{count}} locuri rămase",
+    "moderatorLed": "Condus de moderator",
+    "member": "Membru",
+    "joinMeeting": "Intră în întâlnire",
+    "leave": "Ieși",
+    "reportDialogTitle": "Raportează o problemă",
+    "reportDialogDescription": "Ajută-ne să păstrăm comunitatea în siguranță raportând orice îngrijorare.",
+    "issueTypeLabel": "Tipul problemei",
+    "selectIssueTypePlaceholder": "Selectează tipul problemei",
+    "issueHarassment": "Hărțuire",
+    "issueInappropriateContent": "Conținut nepotrivit",
+    "issueCrisisBehavior": "Comportament de criză / limbaj legat de autovătămare",
+    "issueMedicalAdvice": "Sfaturi medicale nesigure sau necalificate",
+    "issueRuleViolation": "Încălcarea regulilor sau a limitelor",
+    "issueSpam": "Spam",
+    "issueOther": "Altele",
+    "additionalNotesLabel": "Note suplimentare (opțional)",
+    "additionalNotesPlaceholder": "Oferă orice context suplimentar...",
+    "submitReport": "Trimite raportul",
+    "onWaitlist": "Pe lista de așteptare",
+    "fullTryAnother": "Complet – încearcă altă sesiune",
+    "joinWaitlist": "Înscrie-te pe lista de așteptare",
+    "join": "Alătură-te"
+  },
+  "myCirclesSection": {
+    "heading": "Cercul meu",
+    "activeMember": "Membru activ",
+    "scheduleTBC": "Program de stabilit",
+    "dayPlural": "În fiecare {{day}}",
+    "joinSession": "Intră în sesiune",
+    "noLinkYet": "Niciun link încă",
+    "leave": "Ieși"
+  }
+}

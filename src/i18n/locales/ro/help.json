@@ -1,0 +1,82 @@
+{
+  "header": {
+    "title": "Obține ajutor acum",
+    "backToDashboard": "Panou"
+  },
+  "emergency": {
+    "title": "Servicii de urgență",
+    "description": "Sună la numărul local de urgență pentru ajutor imediat în situații care îți pun viața în pericol.",
+    "call": "Sună",
+    "police": "Poliție",
+    "ambulance": "Ambulanță",
+    "fire": "Pompieri",
+    "crisis": "Linie de criză",
+    "international": "Internațional",
+    "usCanada": "Statele Unite și Canada",
+    "uk": "Regatul Unit",
+    "australia": "Australia",
+    "worksInEU": "Funcționează în UE și în multe alte țări",
+    "policeFireMedical": "Poliție, pompieri, ambulanță",
+    "emergencyServices": "Servicii de urgență",
+    "tapToCall": "Atinge un număr pentru a suna. Dacă nu ești sigur ce număr să folosești, încearcă 112 (funcționează în multe țări)."
+  },
+  "crisis": {
+    "title": "Sprijin în criză",
+    "subtitle": "Dacă ești în pericol imediat, sună la serviciile de urgență",
+    "hotlines": "Linii telefonice de criză",
+    "text": "Sprijin prin mesaje text",
+    "chat": "Chat online",
+    "emergencyNotice": "Dacă nu te simți în siguranță, te gândești să îți faci rău sau ai putea răni pe altcineva, contactează imediat numărul local de urgență. Theralink nu poate oferi servicii de urgență."
+  },
+  "grounding": {
+    "title": "Tehnici de ancorare",
+    "subtitle": "Încearcă aceste tehnici simple ca să îți calmezi sistemul nervos chiar acum.",
+    "tip1": "Respiră încet: inspiră 4 secunde, expiră 6 secunde (repetă de 5 ori).",
+    "tip2": "Numește 5 lucruri pe care le vezi, 4 pe care le simți, 3 pe care le auzi.",
+    "tip3": "Mută-te, dacă poți, într-un loc mai sigur și mai luminos.",
+    "breathing": "Respirația în pătrat",
+    "breathingDesc": "Inspiră 4 s, ține 4 s, expiră 4 s, ține 4 s",
+    "fiveSenses": "Tehnica 5-4-3-2-1",
+    "fiveSensesDesc": "Observă 5 lucruri pe care le vezi, 4 pe care le auzi, 3 pe care le simți, 2 pe care le miroși, 1 pe care îl guști",
+    "coldWater": "Apă rece",
+    "coldWaterDesc": "Dă-ți cu apă rece pe față sau ține în mână un cub de gheață",
+    "resetCta": "Încearcă o resetare de 60 de secunde"
+  },
+  "resources": {
+    "title": "Resurse utile",
+    "articles": "Articole",
+    "videos": "Videoclipuri",
+    "apps": "Aplicații recomandate",
+    "findSupportHeading": "Găsește sprijin acolo unde ești",
+    "inCountry": "Resurse în {{country}}",
+    "globalResources": "Resurse globale",
+    "byCountry": "Resurse pe țări",
+    "visitWebsite": "Vizitează site-ul",
+    "varyByCountry": "Serviciile de urgență diferă de la o țară la alta.",
+    "noResourcesNotice": "Dacă ești în pericol imediat, contactează numărul local de urgență. Nu avem încă resurse specifice de criză pentru {{country}}.",
+    "howToFind": "Cum găsești ajutor local:",
+    "searchTip": "Caută „linie de criză [țara ta]” sau „linie de sprijin pentru sănătate mintală”",
+    "hospitalTip": "Contactează spitalele sau serviciile de sănătate locale pentru sprijin de urgență în sănătatea mintală",
+    "generalEmergencyTip": "În multe țări, serviciile generale de urgență (precum 911, 999 sau 112) te pot ajuta",
+    "findHelpline": "Găsește o linie de sprijin (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Calmează-te acum",
+    "subtitle": "Instrumente de reglare pentru urgențe",
+    "startExercise": "Începe exercițiul",
+    "breathe": "Respiră cu mine",
+    "youAreSafe": "Ești în siguranță"
+  },
+  "professional": {
+    "title": "Ajutor de specialitate",
+    "findTherapist": "Găsește un terapeut",
+    "talkToSomeone": "Vorbește cu cineva",
+    "scheduleSession": "Programează o ședință"
+  },
+  "safety": {
+    "title": "Planificarea siguranței",
+    "warningSigns": "Semne de avertizare",
+    "copingStrategies": "Strategii de adaptare",
+    "supportContacts": "Contacte de sprijin"
+  }
+}
