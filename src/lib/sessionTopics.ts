@@ -27,12 +27,10 @@ export function isLowMoodForTopic(mood: number | null | undefined): boolean {
 export async function addSessionTopic(userId: string, text: string, source: SessionTopicSource): Promise<boolean> {
   const clean = buildSessionTopicText(text);
   if (!userId || !clean) return false;
-  const { error } = await supabase.from('user_tool_entries').insert({
-    user_id: userId,
-    tool_type: 'session_topic',
-    entry_data: { text: clean, source },
-    completed_at: new Date().toISOString(),
-    is_shared_with_therapist: true,
+  const { data: connection, error: connectionError } = await supabase.from('therapist_clients').select('id').eq('client_user_id', userId).eq('status', 'active').order('connected_at', { ascending: true }).limit(1).maybeSingle();
+  if (connectionError || !connection) return false;
+  const { error } = await supabase.from('session_agenda_items').insert({
+    therapist_client_id: connection.id, author_user_id: userId, text: clean, source,
   });
   if (error) return false;
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(SESSION_TOPICS_CHANGED));

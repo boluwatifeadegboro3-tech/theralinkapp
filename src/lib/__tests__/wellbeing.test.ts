@@ -1,0 +1,23 @@
+import { describe, it, expect } from 'vitest';
+import { calculateWellbeing, dimensionScore, wellbeingScoreFor, dailyWellbeing, average, wellbeingObservations, wellbeingAssociations, WELLBEING_SUPPORT } from '../wellbeing';
+import { isValidAppRoute } from '../appRoutes';
+const low = { emotional: 0, stress: 10, sleep: 0, functioning: 0, coping: 0 };
+const high = { emotional: 10, stress: 0, sleep: 10, functioning: 10, coping: 10 };
+describe('self-reported wellbeing rules', () => {
+ it('weights emotional wellbeing at 30%', () => expect(calculateWellbeing({ ...low, emotional: 10 })).toBe(30));
+ it('weights inverted stress at 25%', () => expect(calculateWellbeing({ ...low, stress: 0 })).toBe(25));
+ it('weights sleep at 20%', () => expect(calculateWellbeing({ ...low, sleep: 10 })).toBe(20));
+ it('weights functioning at 15%', () => expect(calculateWellbeing({ ...low, functioning: 10 })).toBe(15));
+ it('weights coping at 10%', () => expect(calculateWellbeing({ ...low, coping: 10 })).toBe(10));
+ it('keeps a genuine zero rather than treating it as missing', () => expect(calculateWellbeing(low)).toBe(0));
+ it('maps all best ratings to 100', () => expect(calculateWellbeing(high)).toBe(100));
+ it('rounds to nearest whole number', () => expect(calculateWellbeing({ emotional: 6.65, stress: 3.35, sleep: 6.65, functioning: 6.65, coping: 6.65 })).toBe(67));
+ it.each(['emotional', 'stress', 'sleep', 'functioning', 'coping'])('requires the %s answer', key => { const ratings: Record<string, number> = { ...high }; delete ratings[key]; expect(calculateWellbeing(ratings)).toBeNull(); });
+ it.each([null, '7', NaN, Infinity, -1, 11])('rejects invalid or missing values %s', value => expect(calculateWellbeing({ ...high, emotional: value })).toBeNull());
+ it('inverts stress but not sleep', () => { expect(dimensionScore({ stress: 8 }, 'stress')).toBe(20); expect(dimensionScore({ sleep: 8 }, 'sleep')).toBe(80); });
+ it('weights days equally rather than high-frequency check-ins', () => { expect(wellbeingScoreFor([{ created_at: '2026-11-26', wellbeing_inputs: high }, { created_at: '2026-11-26', wellbeing_inputs: high }, { created_at: '2026-11-27', wellbeing_inputs: low }])).toBe(50); });
+ it('leaves gaps blank and excludes them from rolling averages', () => { const days = dailyWellbeing([{ created_at: '2026-11-27', wellbeing_inputs: high }], '2026-11-27', 7); expect(days[0].score).toBeNull(); expect(average(days.map(d => d.score))).toBe(100); });
+ it('requires three dates on each side for observations', () => { const days = dailyWellbeing([{ created_at: '2026-11-27', wellbeing_inputs: high }], '2026-11-27', 7); expect(wellbeingObservations(days, days)).toEqual([]); });
+ it('requires seven paired dates before possible associations', () => { const rows = Array.from({length: 6}, (_,i) => ({ created_at: `2026-11-${20+i}`, wellbeing_inputs: { ...high, sleep: i, emotional: i } })); expect(wellbeingAssociations(dailyWellbeing(rows, '2026-11-27', 7))).toEqual([]); });
+ it('support links all open registered destinations', () => { for(const support of Object.values(WELLBEING_SUPPORT)) expect(isValidAppRoute(support.href)).toBe(true); });
+});

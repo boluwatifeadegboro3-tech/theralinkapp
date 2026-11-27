@@ -7,32 +7,24 @@ import { supabase } from '@/integrations/supabase/client';
 import { invokeFn } from '@/lib/invokeFn';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { Link, useNavigate } from 'react-router-dom';
+import { SHARING_INCLUDED } from '@/lib/sharingAgreement';
 
 /** What a therapist the client invites will be able to see once connected. */
-export const SHARED_WITH_INVITED_THERAPIST = [
-  'Your profile and age',
-  'Your intake answers',
-  'Your check-ins and mood history',
-  'Your Moments',
-  'Reflections and journal entries you have chosen to share',
-  'What you use in the Toolkit and Programmes',
-  'Your coping plans',
-  'Your assessments',
-  'Safety flags',
-];
+export const SHARED_WITH_INVITED_THERAPIST = SHARING_INCLUDED;
 
-type Invite = { id: string; therapist_name: string | null; therapist_email: string; status: string; created_at: string };
+type Invite = { id: string; therapist_name: string | null; therapist_email: string; status: string; created_at: string; sharing_agreement_id?: string | null };
 
 const STATUS_LABEL: Record<string, string> = { sent: 'Sent', awaiting_approval: 'Waiting for their approval', accepted: 'Accepted' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }) {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
-  const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [invites, setInvites] = useState<Invite[]>([]);
 
@@ -40,7 +32,7 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
     if (!user) return;
     const { data } = await supabase
       .from('client_therapist_invites')
-      .select('id, therapist_name, therapist_email, status, created_at')
+      .select('id, therapist_name, therapist_email, status, created_at, sharing_agreement_id')
       .eq('client_user_id', user.id)
       .in('status', ['sent', 'awaiting_approval', 'accepted'])
       .order('created_at', { ascending: false })
@@ -53,6 +45,7 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
     code === 'already_invited' ? 'You have already invited this therapist. You can send it again below.'
     : code === 'daily_invite_limit_reached' ? 'You can invite up to three therapists a day. Please try again tomorrow.'
     : code === 'email_not_confirmed' ? 'Please confirm your own email address first, then try again.'
+    : code === 'agreement_required' ? 'Cancel this invitation and sign a sharing agreement before sending a new one.'
     : 'The invitation could not be sent. Please try again.';
 
   const send = async (resendInviteId?: string) => {
@@ -69,13 +62,13 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
       title: resendInviteId ? 'Invitation sent again' : 'Invitation sent',
       description: data?.emailSent === false ? `We saved it, but the email didn't go. You can share this link with them: ${data?.joinUrl ?? ''}` : "We'll let you know when they join.",
     });
-    if (!resendInviteId) { setName(''); setEmail(''); setNote(''); setAgreed(false); }
     void load();
   };
 
   const cancel = async (id: string) => {
     setBusy(id);
-    await supabase.from('client_therapist_invites').update({ status: 'cancelled' }).eq('id', id);
+    const { error } = await supabase.from('client_therapist_invites').update({ status: 'cancelled' }).eq('id', id);
+    if (error) toast({ title: "Couldn't cancel the invitation", description: 'Please try again.', variant: 'destructive' });
     setBusy(null);
     void load();
   };
@@ -99,7 +92,7 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
               </div>
               {inv.status === 'sent' && (
                 <>
-                  <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => send(inv.id)}><RotateCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />Send again</Button>
+                  {inv.sharing_agreement_id && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => send(inv.id)}><RotateCw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />Send again</Button>}
                   <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => cancel(inv.id)} aria-label={`Cancel invitation to ${inv.therapist_name || inv.therapist_email}`}><X className="h-3.5 w-3.5" aria-hidden="true" /></Button>
                 </>
               )}
@@ -125,21 +118,19 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
 
       <div className="rounded-xl bg-muted/50 p-4">
         <p className="text-sm font-medium text-foreground">Once they connect, they can see:</p>
-        <ul className="mt-2 grid gap-1 text-sm text-muted-foreground sm:grid-cols-2">
+        <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
           {SHARED_WITH_INVITED_THERAPIST.map((s) => (
             <li key={s} className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />{s}</li>
           ))}
         </ul>
         <p className="mt-2 text-xs text-muted-foreground">You can disconnect at any time, and they will stop seeing your history.</p>
-        <label className="mt-3 flex items-start gap-2 text-sm text-foreground">
-          <input type="checkbox" className="mt-1 h-4 w-4 accent-[hsl(var(--primary))]" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-          I agree to share this with my therapist when they connect.
-        </label>
+        <p className="mt-3 text-sm text-foreground">Review and sign the full agreement before any invitation is sent.</p>
       </div>
 
-      <Button className="w-full" disabled={busy !== null || !agreed || !EMAIL_RE.test(email.trim())} onClick={() => send()}>
-        <Send className="mr-2 h-4 w-4" aria-hidden="true" />{busy === 'new' ? 'Sending…' : 'Send invitation'}
+      <Button className="w-full" disabled={busy !== null || !EMAIL_RE.test(email.trim())} onClick={() => navigate('/client-sharing-agreement', { state: { therapistName: name.trim(), therapistEmail: email.trim(), note: note.trim() } })}>
+        <Send className="mr-2 h-4 w-4" aria-hidden="true" />Review sharing agreement
       </Button>
+      <Button variant="ghost" asChild><Link to="/client-sharing-agreement">Your signed agreements</Link></Button>
     </div>
   );
 }

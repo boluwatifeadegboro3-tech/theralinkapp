@@ -17,6 +17,8 @@ import { ClientOverviewInsights } from './ClientOverviewInsights';
 import { ClientNudgeCard } from './ClientNudgeCard';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { TheralinkMark } from '@/components/TheralinkMark';
+import { SessionAgenda } from '@/components/session/SessionAgenda';
+import { WellbeingPanel } from '@/components/wellbeing/WellbeingPanel';
 
 
 interface CheckIn {
@@ -278,6 +280,8 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
       )}
 
       <ClientNudgeCard client={client} checkIns={checkIns} />
+      {!isExternal && client.therapistClientId && <SessionAgenda key={client.therapistClientId} connectionId={client.therapistClientId} />}
+      {!isExternal && <WellbeingPanel clientId={effectiveClientId} />}
 
       {/* Exercise sharing must be reachable for every connected client, not
           only the ones that surface on the console home. */}

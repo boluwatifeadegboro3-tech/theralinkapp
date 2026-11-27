@@ -1,0 +1,65 @@
+import { calculateWellbeing, dimensionScore, WELLBEING_DIMENSIONS, utcDay, wellbeingScoreFor, type WellbeingRow, type WellbeingKey } from '../../supabase/functions/_shared/wellbeing-score';
+export { calculateWellbeing, dimensionScore, WELLBEING_DIMENSIONS, wellbeingScoreFor };
+export type { WellbeingInputs, WellbeingKey } from '../../supabase/functions/_shared/wellbeing-score';
+export const dayOffset = (day: string, offset: number) => new Date(Date.parse(`${day}T00:00:00Z`) + offset * 86400000).toISOString().slice(0, 10);
+export function dailyWellbeing(rows: WellbeingRow[], end: string, days: number) {
+  const grouped = new Map<string, WellbeingRow[]>();
+  for (const row of rows) {
+    const day = row.created_at && utcDay(row.created_at);
+    if (day) grouped.set(day, [...(grouped.get(day) ?? []), row]);
+  }
+  return Array.from({ length: days }, (_, i) => {
+    const date = dayOffset(end, i - days + 1);
+    const entries = grouped.get(date) ?? [];
+    const complete = entries.filter(r => calculateWellbeing(r.wellbeing_inputs) !== null);
+    const dimensions = Object.fromEntries(WELLBEING_DIMENSIONS.map(({ key }) => {
+      const values = entries.map(r => dimensionScore(r.wellbeing_inputs, key)).filter((v): v is number => v !== null);
+      return [key, values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : null];
+    })) as Record<WellbeingKey, number | null>;
+    return { date, score: wellbeingScoreFor(entries), entries: complete.length, dimensions };
+  });
+}
+export type WellbeingDay = ReturnType<typeof dailyWellbeing>[number];
+export const average = (values: (number | null)[]) => {
+  const real = values.filter((v): v is number => v !== null);
+  return real.length ? Math.round(real.reduce((a, b) => a + b, 0) / real.length) : null;
+};
+export function wellbeingObservations(current: WellbeingDay[], previous: WellbeingDay[]) {
+  const messages: string[] = [];
+  for (const { key, label } of WELLBEING_DIMENSIONS) {
+    const now = current.map(d => d.dimensions[key]).filter((v): v is number => v !== null);
+    const before = previous.map(d => d.dimensions[key]).filter((v): v is number => v !== null);
+    if (now.length < 3 || before.length < 3) continue;
+    const a = average(now); const b = average(before);
+    if (a === null || b === null) continue;
+    const difference = a - b;
+    messages.push(Math.abs(difference) >= 5
+      ? `Your recent check-ins suggest ${label.toLowerCase()} has been ${difference > 0 ? 'a little easier' : 'more difficult'} than the previous period (${now.length} recorded days compared with ${before.length}).`
+      : `Your ${label.toLowerCase()} ratings appear fairly similar to the previous period (${now.length} recorded days compared with ${before.length}).`);
+  }
+  return messages;
+}
+/** Associations require paired ratings on seven dates; never describe causes. */
+export function wellbeingAssociations(days: WellbeingDay[]) {
+  const results: string[] = [];
+  for (const [a, b] of [['sleep', 'emotional'], ['stress', 'functioning']] as const) {
+    const pairs = days.filter(d => d.dimensions[a] !== null && d.dimensions[b] !== null);
+    if (pairs.length < 7) continue;
+    const xs = pairs.map(d => d.dimensions[a] ?? 0); const ys = pairs.map(d => d.dimensions[b] ?? 0);
+    const mx = xs.reduce((x,y) => x+y,0) / xs.length; const my = ys.reduce((x,y) => x+y,0) / ys.length;
+    const covariance = xs.reduce((sum,x,i) => sum + (x-mx) * ((ys[i] ?? 0)-my),0);
+    const denominator = Math.sqrt(xs.reduce((s,x) => s+(x-mx)**2,0) * ys.reduce((s,y) => s+(y-my)**2,0));
+    if (!denominator || covariance / denominator < 0.6) continue;
+    results.push(a === 'sleep'
+      ? `Across ${pairs.length} recorded days, better sleep ratings tended to appear alongside better emotional wellbeing. This does not establish a cause.`
+      : `Across ${pairs.length} recorded days, lower stress ratings tended to appear alongside more manageable daily life. This does not establish a cause.`);
+  }
+  return results;
+}
+export const WELLBEING_SUPPORT: Record<WellbeingKey, { title: string; href: string; reason: string }> = {
+  emotional: { title: 'Talk with Thera', href: '/thera', reason: 'Some space for what you are feeling.' },
+  stress: { title: 'A grounding pause', href: '/moments/ground', reason: 'Settle your body before deciding what comes next.' },
+  sleep: { title: 'Sleep sounds', href: '/tools?view=sounds', reason: 'Gentle support for rest, without chasing a score.' },
+  functioning: { title: 'Find one starting point', href: '/moments/feeling-stuck', reason: 'Choose a manageable step rather than a long list.' },
+  coping: { title: 'Daily practice', href: '/tools?view=skills', reason: 'Explore a coping skill at your own pace.' },
+};

@@ -8,7 +8,7 @@ import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { applyActivityAndContentSignal, wellbeingScoreFor } from '@/hooks/useProgressStory';
+import { wellbeingScoreFor } from '@/lib/wellbeing';
 import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
 import { useRealLifeInsights, type RealLifeMonth } from '@/hooks/useRealLifeInsights';
 
@@ -34,7 +34,7 @@ interface MonthStats {
   daysInMonth: number;
 }
 
-const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at';
+const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at, wellbeing_inputs';
 
 /**
  * "Your month in review" — a shareable graphic summarising the last full
@@ -170,14 +170,8 @@ export function MonthInReview() {
         daysInMonth: endOfMonth(lastMonth).getDate(),
         label: format(lastMonth, 'MMMM yyyy'),
         checkIns: data.length,
-        wellbeingScore: applyActivityAndContentSignal(wellbeingScoreFor(data), {
-          foundHelpful: actions.map((a) => a.found_helpful ?? null),
-          memoryFactKinds: memoryFacts.map((f) => String(f.kind ?? '')),
-        }),
-        previousWellbeingScore: prevData ? applyActivityAndContentSignal(wellbeingScoreFor(prevData), {
-          foundHelpful: prevActions.map((a) => a.found_helpful ?? null),
-          memoryFactKinds: prevMemoryFacts.map((f) => String(f.kind ?? '')),
-        }) : null,
+        wellbeingScore: wellbeingScoreFor(data),
+        previousWellbeingScore: wellbeingScoreFor(prevData ?? []),
         bestStreak,
         topTags,
         steadierDays: moods.filter((m) => m >= 7).length,

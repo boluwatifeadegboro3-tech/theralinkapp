@@ -1,0 +1,1 @@
+DO $$ DECLARE d text; BEGIN d:=pg_get_functiondef('public._connect_client_invite(uuid,uuid)'::regprocedure); d:=replace(d,'''client_invitation_accepted''','''accepted'''); EXECUTE d; END $$;

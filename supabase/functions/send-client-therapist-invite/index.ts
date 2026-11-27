@@ -1,4 +1,5 @@
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
+import { z } from 'npm:zod@3.23.8'
 
 // Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -18,6 +19,9 @@ interface Payload {
   note?: string
   clientName?: string
   resendInviteId?: string
+  signedName?: string
+  agreementVersion?: string
+  consentFullHistory?: boolean
 }
 
 Deno.serve(async (req) => {
@@ -72,7 +76,10 @@ Deno.serve(async (req) => {
       })
     }
 
-    const body = (await req.json()) as Payload
+    const parsed = z.object({ therapistName: z.string().max(80).optional(), therapistEmail: z.string().email().max(200).optional(), note: z.string().max(300).optional(), resendInviteId: z.string().uuid().optional(), signedName: z.string().trim().min(2).max(100).optional(), agreementVersion: z.literal('2026-11-27.v1').optional(), consentFullHistory: z.boolean().optional() }).safeParse(await req.json())
+    if (!parsed.success) return new Response(JSON.stringify({ error: 'invalid_input' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    const body: Payload = parsed.data
+    if (!body.resendInviteId && (!body.signedName || !body.agreementVersion || body.consentFullHistory !== true)) return new Response(JSON.stringify({ error: 'agreement_required' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
     let resendInvite: { id: string; token: string; therapist_email: string; therapist_name: string | null } | null = null
     if (body.resendInviteId) {
       if (!/^[0-9a-f-]{36}$/i.test(body.resendInviteId)) {
@@ -80,11 +87,13 @@ Deno.serve(async (req) => {
       }
       const { data } = await createClient(url, serviceKey)
         .from('client_therapist_invites')
-        .select('id, token, therapist_email, therapist_name, status')
+        .select('id, token, therapist_email, therapist_name, status, sharing_agreement_id')
         .eq('id', body.resendInviteId).eq('client_user_id', user.id).maybeSingle()
       if (!data || data.status !== 'sent') {
         return new Response(JSON.stringify({ error: 'not_resendable' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
       }
+      const { data: agreement } = await createClient(url, serviceKey).from('client_sharing_agreements').select('id').eq('id', data.sharing_agreement_id).eq('client_user_id', user.id).is('revoked_at', null).maybeSingle()
+      if (!agreement) return new Response(JSON.stringify({ error: 'agreement_required' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
       resendInvite = data
       body.therapistEmail = data.therapist_email
       body.therapistName = data.therapist_name ?? ''
@@ -172,17 +181,10 @@ Deno.serve(async (req) => {
 
     const { data: invite, error: insertErr } = resendInvite
       ? { data: { id: resendInvite.id, token: resendInvite.token }, error: null }
-      : await admin
-      .from('client_therapist_invites')
-      .insert({
-        client_user_id: user.id,
-        therapist_email: therapistEmail,
-        therapist_name: therapistName || null,
-        note: safeNote || null,
-        status: 'sent',
+      : await createClient(url, anonKey, { global: { headers: { Authorization: `Bearer ${jwt}` } } }).rpc('create_signed_therapist_invite', {
+        p_email: therapistEmail, p_name: therapistName, p_note: safeNote,
+        p_signature: body.signedName, p_version: body.agreementVersion,
       })
-      .select('id, token')
-      .single()
 
     if (insertErr || !invite) {
       return new Response(JSON.stringify({ error: insertErr?.message || 'Failed to create invite' }), {
@@ -210,17 +212,17 @@ Deno.serve(async (req) => {
       },
     })
 
-    if (sendErr) {
+    if (sendErr || sendData?.success !== true) {
       // The invite record exists and the therapist can still be connected via
       // the join link, so a failed email is a partial success, not a failure.
-      console.error('send-transactional-email error', {
+      console.error('invite email not sent', {
         message: (sendErr as any)?.message,
-        context: (sendErr as any)?.context,
+        reason: sendData?.reason,
       })
       return new Response(JSON.stringify({
         success: true,
         emailSent: false,
-        code: 'email_send_failed',
+        code: sendErr ? 'email_send_failed' : 'email_suppressed',
         inviteId: invite.id,
         joinUrl,
       }), {

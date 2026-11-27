@@ -27,6 +27,7 @@ import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 import { CopingPlanCard } from '@/components/coping/CopingPlanCard';
+import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
@@ -654,6 +655,8 @@ export default function MyTherapist() {
         </Card>
 
         <CopingPlanCard therapistUserId={connection.therapistUserId} />
+        <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />
+        <Button variant="ghost" onClick={() => navigate('/client-sharing-agreement')}>Review sharing agreements</Button>
 
         {/* Structured intake form — once per connection */}
         <IntakeFormCard

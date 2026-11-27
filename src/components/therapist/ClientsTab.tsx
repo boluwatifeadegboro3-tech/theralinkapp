@@ -41,6 +41,8 @@ interface ClientsTabProps {
   // mirrors the workspaceInitialTab/onInitialTabConsumed pattern used for
   // Workspace deep-links elsewhere in the console.
   initialMoodFilter?: MoodFilter | null;
+  initialClientId?: string | null;
+  onInitialClientConsumed?: () => void;
   onInitialMoodFilterConsumed?: () => void;
 }
 
@@ -59,6 +61,8 @@ export function ClientsTab({
 
   onOpenPrepInWorkspace,
   initialMoodFilter,
+  initialClientId,
+  onInitialClientConsumed,
   onInitialMoodFilterConsumed,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
@@ -69,6 +73,14 @@ export function ClientsTab({
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+
+  useEffect(() => {
+    if (!initialClientId) return;
+    const selected = activeClients.find(client => client.client_user_id === initialClientId || client.id === initialClientId);
+    if (!selected) return;
+    setDetailClient(selected);
+    onInitialClientConsumed?.();
+  }, [initialClientId, activeClients, onInitialClientConsumed]);
 
   useEffect(() => {
     if (initialMoodFilter) {

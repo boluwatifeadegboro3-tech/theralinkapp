@@ -129,7 +129,7 @@ Deno.serve(async (req) => {
       const [ciRes, prevCiRes, toolRes, profRes] = await Promise.all([
         sb
           .from('check_ins')
-          .select('user_id,mood,reflection,created_at,mood_int,stress_int,sleep_quality_int,energy_level_int')
+          .select('user_id,mood,reflection,created_at,mood_int,stress_int,sleep_quality_int,energy_level_int,wellbeing_inputs')
           .eq('user_id', userId)
           .eq('is_shared_with_therapist', true)
           .gte('created_at', sevenDaysAgo),
@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
         // working" instead of requiring a visit to notice it.
         sb
           .from('check_ins')
-          .select('mood_int,stress_int,sleep_quality_int,energy_level_int')
+          .select('created_at,mood_int,stress_int,sleep_quality_int,energy_level_int,wellbeing_inputs')
           .eq('user_id', userId)
           .eq('is_shared_with_therapist', true)
           .gte('created_at', fourteenDaysAgo)

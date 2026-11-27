@@ -12,15 +12,13 @@ vi.mock('@/integrations/supabase/client', () => {
 import { InviteMyTherapistCard, SHARED_WITH_INVITED_THERAPIST } from '../InviteMyTherapistCard';
 
 describe('InviteMyTherapistCard', () => {
-  it('lists what will be shared, needs agreement before sending, and has no axe violations', async () => {
+  it('lists sharing scope and opens agreement review rather than sending immediately', async () => {
     const { container } = render(<InviteMyTherapistCard />);
     await screen.findByText('Dr Lee');
     for (const item of SHARED_WITH_INVITED_THERAPIST) expect(screen.getByText(item)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Their email'), { target: { value: 'a@b.com' } });
-    const send = screen.getByRole('button', { name: /send invitation/i });
-    expect(send).toBeDisabled();
-    fireEvent.click(screen.getByLabelText(/I agree to share/));
-    expect(send).toBeEnabled();
+    const review = screen.getByRole('button', { name: /review sharing agreement/i });
+    expect(review).toBeEnabled();
     expect(await axe(container)).toHaveNoViolations();
   });
 });

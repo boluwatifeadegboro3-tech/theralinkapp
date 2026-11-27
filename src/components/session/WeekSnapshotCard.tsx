@@ -9,13 +9,14 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { addSessionTopic, SESSION_TOPICS_CHANGED, SESSION_TOPIC_MAX } from '@/lib/sessionTopics';
+import { SessionAgenda } from '@/components/session/SessionAgenda';
 
 const dayName = (iso: string) => new Date(iso).toLocaleDateString(undefined, { weekday: 'long' });
 
 /** "Before your next session": the client's own week, built only from what they logged. */
 export function WeekSnapshotCard() {
   const { user } = useAuth();
-  const { hasTherapist } = useLinkedTherapist();
+  const { hasTherapist, therapistClientId } = useLinkedTherapist();
   const qc = useQueryClient();
   const { toast } = useToast();
   const [topic, setTopic] = useState('');
@@ -106,13 +107,9 @@ export function WeekSnapshotCard() {
         ) : (
           <p className="mt-1 text-sm text-muted-foreground">Nothing saved yet.</p>
         )}
-        <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); add(); }}>
-          <label htmlFor="session-topic" className="sr-only">Something to bring to your next session</label>
-          <Input id="session-topic" enterKeyHint="done" value={topic} maxLength={SESSION_TOPIC_MAX} onChange={(e) => setTopic(e.target.value)} placeholder="Something you don't want to forget" />
-          <Button type="submit" disabled={saving || !topic.trim()}>{saving ? 'Adding…' : 'Add'}</Button>
-        </form>
         <p className="mt-1.5 text-xs text-muted-foreground">Your therapist can see these.</p>
       </div>
+      {therapistClientId && <SessionAgenda key={therapistClientId} connectionId={therapistClientId} />}
     </section>
   );
 }

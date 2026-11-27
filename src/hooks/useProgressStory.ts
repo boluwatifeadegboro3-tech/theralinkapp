@@ -40,99 +40,8 @@ export interface ProgressStory {
   sessionDates: string[];
 }
 
-/**
- * A single 0-100 read of mood, stress (inverted), sleep and energy, each
- * normalized onto the same 1-10 scale and averaged with equal weight over
- * whichever of the four a check-in actually captured — a mood-only entry
- * still counts, it just doesn't drag sleep/energy into the average. Needs
- * at least 3 check-ins with a mood rating to avoid a score built on noise.
- *
- * mood_int/stress_int are saved already doubled onto ~2-10 (the manual
- * check-in flow picks 1-5 then ×2; converse-checkin's AI writes 1-10
- * directly). sleep_quality_int/energy_level_int are saved as the raw 1-5
- * pick with no doubling — ×2 here to match, mirroring the same correction
- * useWellbeingAreas.ts's valueFor() already applies per-area. Without it
- * this score silently understated by ~20 points on any check-in that
- * answered sleep/energy.
- */
-interface WellbeingRow {
-  mood_int?: number | null;
-  stress_int?: number | null;
-  sleep_quality_int?: number | null;
-  energy_level_int?: number | null;
-}
-
-// The core per-entry averaging formula here (mood/inverted-stress/sleep×2/
-// energy×2, 1-10 -> 0-100 scaling) is deliberately duplicated in
-// supabase/functions/generate-weekly-recap/wellbeingScore.ts — edge
-// functions can't import this client hook, so that copy is kept
-// formula-identical by hand rather than factored into a shared module
-// across the client/Deno boundary. src/hooks/__tests__/
-// wellbeingScoreContract.test.ts asserts the two stay numerically
-// identical on that shared core; it's also where the two copies'
-// intentional differences (this function's relaxed 1-check-in floor vs.
-// the server's 3+, and the activity/content nudge applied only here via
-// applyActivityAndContentSignal()) are pinned.
-export function wellbeingScoreFor(rows: WellbeingRow[]): number | null {
-  const perEntry: number[] = [];
-  for (const row of rows) {
-    const parts: number[] = [];
-    if (typeof row.mood_int === 'number') parts.push(row.mood_int);
-    if (typeof row.stress_int === 'number') parts.push(11 - row.stress_int);
-    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int * 2);
-    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int * 2);
-    if (parts.length) perEntry.push(parts.reduce((sum, value) => sum + value, 0) / parts.length);
-  }
-  // Was gated at 3+ check-ins when this was the only signal feeding the
-  // score; now that applyActivityAndContentSignal() adds two independent
-  // data sources on top, a single check-in is enough to show a number.
-  if (perEntry.length < 1) return null;
-  const avg = perEntry.reduce((sum, value) => sum + value, 0) / perEntry.length;
-  return Math.round(((avg - 1) / 9) * 100);
-}
-
-export interface ActivitySignalInput {
-  foundHelpful: (boolean | null)[];
-  memoryFactKinds: string[];
-}
-
-const SIGNAL_MEMORY_POSITIVE_KINDS = new Set(['win', 'coping']);
-const SIGNAL_MEMORY_NEGATIVE_KINDS = new Set(['worry', 'trigger']);
-const SIGNAL_MIN_SAMPLES = 2;
-const SIGNAL_MAX_NUDGE = 8;
-
-/**
- * Nudges the check-in-only baseline by up to ±8 points each from two signals
- * already fetched elsewhere in this hook for Patterns/"What helps": whether
- * completed activities were self-reported as helpful (not raw completion
- * volume — a client in crisis may use grounding tools heavily, which isn't
- * itself a positive sign), and the win/coping vs. worry/trigger mix of
- * recent AI-extracted memory facts (same kind classification the
- * Patterns/Going-well section below applies). Both need at least 2 samples
- * before contributing, so a quiet period isn't swung by one data point.
- */
-export function applyActivityAndContentSignal(baseScore: number | null, signal: ActivitySignalInput): number | null {
-  if (baseScore === null) return null;
-  let nudge = 0;
-
-  const helpful = signal.foundHelpful.filter((v) => v === true).length;
-  const notHelpful = signal.foundHelpful.filter((v) => v === false).length;
-  if (helpful + notHelpful >= SIGNAL_MIN_SAMPLES) {
-    nudge += (helpful / (helpful + notHelpful) - 0.5) * SIGNAL_MAX_NUDGE * 2;
-  }
-
-  let positive = 0;
-  let negative = 0;
-  for (const kind of signal.memoryFactKinds) {
-    if (SIGNAL_MEMORY_POSITIVE_KINDS.has(kind)) positive++;
-    else if (SIGNAL_MEMORY_NEGATIVE_KINDS.has(kind)) negative++;
-  }
-  if (positive + negative >= SIGNAL_MIN_SAMPLES) {
-    nudge += (positive / (positive + negative) - 0.5) * SIGNAL_MAX_NUDGE * 2;
-  }
-
-  return Math.max(0, Math.min(100, Math.round(baseScore + nudge)));
-}
+export { wellbeingScoreFor } from '@/lib/wellbeing';
+import { wellbeingScoreFor } from '@/lib/wellbeing';
 
 const MEASURES = [
   { key: 'mood', column: 'mood_int', upIsGood: true },
@@ -179,7 +88,7 @@ export function useProgressStory(range: StoryRange) {
       const HABIT_LOOKBACK_DAYS = 120;
       const habitLookbackStart = new Date(now); habitLookbackStart.setDate(habitLookbackStart.getDate() - HABIT_LOOKBACK_DAYS);
       const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes, habitEntriesRes, habitMoodRes, memoryFactsRes, previousActionsRes, previousMemoryFactsRes, patternMemoryFactsRes, therapistClientsRes] = await Promise.all([
-        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
+        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, wellbeing_inputs, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes, carrying_tag').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, action_source, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
@@ -831,16 +740,8 @@ export function useProgressStory(range: StoryRange) {
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
-      const previousActions = (previousActionsRes.data?? []) as unknown as { found_helpful: boolean | null }[];
-      const previousMemoryFacts = (previousMemoryFactsRes.data?? []) as unknown as { kind: string }[];
-      const wellbeingScore = applyActivityAndContentSignal(wellbeingScoreFor(current), {
-        foundHelpful: actions.map((a) => a.found_helpful ?? null),
-        memoryFactKinds: memoryFacts.map((f) => String(f.kind ?? '')),
-      });
-      const previousWellbeingScore = applyActivityAndContentSignal(wellbeingScoreFor(previous), {
-        foundHelpful: previousActions.map((a) => a.found_helpful ?? null),
-        memoryFactKinds: previousMemoryFacts.map((f) => String(f.kind ?? '')),
-      });
+      const wellbeingScore = wellbeingScoreFor(current);
+      const previousWellbeingScore = wellbeingScoreFor(previous);
 
       return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, habitImpacts: habitImpacts.slice(0, 2), wellbeingScore, previousWellbeingScore, sessionDates };
     },

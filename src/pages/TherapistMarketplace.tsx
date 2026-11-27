@@ -19,6 +19,7 @@ import {
 } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
 import { TherapistCardShell } from '@/components/findSupport/TherapistCard';
+import { TherapistMatching } from '@/components/findSupport/TherapistMatching';
 
 // Match Find Support palette so both surfaces feel like one product.
 const FOREST = 'hsl(var(--forest-soft))';
@@ -215,6 +216,7 @@ export default function TherapistMarketplace() {
         </div>
 
         <h2 className="sr-only">{t('marketplace.therapistsHeading')}</h2>
+        {!loading && <TherapistMatching therapists={therapists} onOpen={id => navigate(`/therapists/${id}`)} />}
         <TherapistDiscoveryPanel
           therapists={therapists}
           loading={loading}

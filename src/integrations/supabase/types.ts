@@ -688,6 +688,8 @@ export type Database = {
           trigger_text: string | null
           user_id: string
           voice_used: boolean | null
+          wellbeing_inputs: Json | null
+          wellbeing_score: number | null
         }
         Insert: {
           additional_notes?: Json | null
@@ -732,6 +734,8 @@ export type Database = {
           trigger_text?: string | null
           user_id: string
           voice_used?: boolean | null
+          wellbeing_inputs?: Json | null
+          wellbeing_score?: number | null
         }
         Update: {
           additional_notes?: Json | null
@@ -776,6 +780,8 @@ export type Database = {
           trigger_text?: string | null
           user_id?: string
           voice_used?: boolean | null
+          wellbeing_inputs?: Json | null
+          wellbeing_score?: number | null
         }
         Relationships: []
       }
@@ -1234,6 +1240,61 @@ export type Database = {
         }
         Relationships: []
       }
+      client_sharing_agreements: {
+        Row: {
+          agreement_version: string
+          client_user_id: string
+          id: string
+          revoked_at: string | null
+          scope: Json
+          signed_at: string
+          signed_name: string
+          therapist_email: string
+        }
+        Insert: {
+          agreement_version: string
+          client_user_id: string
+          id?: string
+          revoked_at?: string | null
+          scope?: Json
+          signed_at?: string
+          signed_name: string
+          therapist_email: string
+        }
+        Update: {
+          agreement_version?: string
+          client_user_id?: string
+          id?: string
+          revoked_at?: string | null
+          scope?: Json
+          signed_at?: string
+          signed_name?: string
+          therapist_email?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_sharing_agreements_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_sharing_agreements_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_sharing_agreements_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       client_therapist_invites: {
         Row: {
           accepted_at: string | null
@@ -1242,6 +1303,7 @@ export type Database = {
           created_at: string
           id: string
           note: string | null
+          sharing_agreement_id: string | null
           status: string
           therapist_email: string
           therapist_name: string | null
@@ -1254,6 +1316,7 @@ export type Database = {
           created_at?: string
           id?: string
           note?: string | null
+          sharing_agreement_id?: string | null
           status?: string
           therapist_email: string
           therapist_name?: string | null
@@ -1266,12 +1329,21 @@ export type Database = {
           created_at?: string
           id?: string
           note?: string | null
+          sharing_agreement_id?: string | null
           status?: string
           therapist_email?: string
           therapist_name?: string | null
           token?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "client_therapist_invites_sharing_agreement_id_fkey"
+            columns: ["sharing_agreement_id"]
+            isOneToOne: false
+            referencedRelation: "client_sharing_agreements"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       clinical_assessments: {
         Row: {
@@ -4241,6 +4313,65 @@ export type Database = {
           therapist_user_id?: string
         }
         Relationships: []
+      }
+      session_agenda_items: {
+        Row: {
+          author_user_id: string
+          created_at: string
+          discussed: boolean
+          id: string
+          source: string
+          text: string
+          therapist_client_id: string
+        }
+        Insert: {
+          author_user_id: string
+          created_at?: string
+          discussed?: boolean
+          id?: string
+          source?: string
+          text: string
+          therapist_client_id: string
+        }
+        Update: {
+          author_user_id?: string
+          created_at?: string
+          discussed?: boolean
+          id?: string
+          source?: string
+          text?: string
+          therapist_client_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "session_agenda_items_author_user_id_fkey"
+            columns: ["author_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_agenda_items_author_user_id_fkey"
+            columns: ["author_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_agenda_items_author_user_id_fkey"
+            columns: ["author_user_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_agenda_items_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       session_charges: {
         Row: {
@@ -7668,6 +7799,8 @@ export type Database = {
           trigger_text: string | null
           user_id: string
           voice_used: boolean | null
+          wellbeing_inputs: Json | null
+          wellbeing_score: number | null
         }[]
         SetofOptions: {
           from: "*"
@@ -7692,6 +7825,7 @@ export type Database = {
         Args: { _token: string }
         Returns: Json
       }
+      calculate_self_reported_wellbeing: { Args: { p: Json }; Returns: number }
       can_view_profile_email: {
         Args: { _profile_id: string; _viewer_id: string }
         Returns: boolean
@@ -7720,6 +7854,16 @@ export type Database = {
       convert_external_to_internal: {
         Args: { p_external_client_id: string; p_user_id: string }
         Returns: undefined
+      }
+      create_signed_therapist_invite: {
+        Args: {
+          p_email: string
+          p_name: string
+          p_note: string
+          p_signature: string
+          p_version: string
+        }
+        Returns: Json
       }
       current_user_moderation_state: {
         Args: never
@@ -8120,6 +8264,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      has_signed_client_history_consent: {
+        Args: { p_client: string; p_therapist: string }
+        Returns: boolean
+      }
       import_external_clients: { Args: { _rows: Json }; Returns: Json }
       increment_ai_chat_usage: { Args: never; Returns: number }
       increment_rate_limit: {
@@ -8238,6 +8386,10 @@ export type Database = {
       resolve_invite_short_code: { Args: { p_code: string }; Returns: string }
       respond_to_therapist_invite: {
         Args: { _accept: boolean; _connection_id: string }
+        Returns: undefined
+      }
+      revoke_client_sharing_agreement: {
+        Args: { p_id: string }
         Returns: undefined
       }
       rotate_invite_token: { Args: never; Returns: string }

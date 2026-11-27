@@ -130,6 +130,7 @@ export default function Therapist() {
   // One-shot filter to land Clients on (e.g. CaseloadHealth's disengaged
   // bucket on Insights), consumed by ClientsTab the same way workspaceInitialTab is.
   const [clientsInitialMoodFilter, setClientsInitialMoodFilter] = useState<MoodFilter | null>(null);
+  const [clientsInitialClientId, setClientsInitialClientId] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
@@ -185,6 +186,7 @@ export default function Therapist() {
     } else if (tabParam && CONSOLE_VIEWS.includes(tabParam as TherapistView)) {
       setActiveView(tabParam as TherapistView);
       if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
+      if (tabParam === 'clients' && clientParam) setClientsInitialClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
       newParams.delete('client');
@@ -962,6 +964,8 @@ export default function Therapist() {
                 goToView('workspace');
               }}
               initialMoodFilter={clientsInitialMoodFilter}
+              initialClientId={clientsInitialClientId}
+              onInitialClientConsumed={() => setClientsInitialClientId(null)}
               onInitialMoodFilterConsumed={() => setClientsInitialMoodFilter(null)}
             />
           </div>

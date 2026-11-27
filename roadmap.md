@@ -1,5 +1,15 @@
 # Roadmap
 
+## Combined care and wellbeing request
+- [ ] Add a daily path without removing Today's Focus
+- [ ] Add transparent therapist matching preferences
+- [ ] Add a shared client–therapist session agenda
+- [ ] Require a signed, versioned sharing agreement before inviting and connecting
+- [ ] Verify automatic invitation email sending and truthful delivery status
+- [ ] Replace the wellbeing calculation with five self-reported weighted dimensions
+- [ ] Add daily, weekly and monthly history, evidence-based observations and optional support
+- [ ] Test calculations, consent/access rules and signed-in end-to-end flows
+
 - [x] Keep sign-in loading continuously branded without blank frames or repeated entrance animations
 - [x] Preserve email destinations through sign-in, including query parameters and anchors
 - [x] Verify email sign-in return: signed-out link goes to sign-in with destination kept; signed-in lands on exact page, tab and anchor

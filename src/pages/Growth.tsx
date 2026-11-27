@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
 import { WellbeingStory } from '@/components/growth/WellbeingStory';
+import { WellbeingPanel } from '@/components/wellbeing/WellbeingPanel';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -387,6 +388,7 @@ export default function Growth() {
       </header>
       <div className="grid w-full max-w-md shrink-0 grid-cols-4 gap-1 rounded-full border border-border/70 bg-card p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`min-h-10 rounded-full px-2 py-1.5 text-xs font-medium ${range === item.value ? 'bg-forest text-forest-foreground shadow-sm hover:bg-forest hover:text-forest-foreground' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
       </div>
+      <WellbeingPanel />
       {isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
         <div className="grid gap-5">
           <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="steadiness-heading">
@@ -426,7 +428,7 @@ export default function Growth() {
         <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           {!summaryReady(data.daily) ? <NotEnoughYet text="Your summary appears once you've checked in on at least five different days, so it reflects real patterns rather than a guess." /> : <>
           <WellbeingStory data={data} />
-          <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
+          <p className="text-sm leading-6 text-muted-foreground">{data.summary}</p>
           </>}
         </TabsContent>
 

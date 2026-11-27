@@ -48,15 +48,15 @@ const Email = ({
           {note && (<Text style={quote}>"{note}"</Text>)}
 
           <Text style={text}>
-            Theralink handles bookings, notes, and client management end to end, and gives clients gentle tools for the days between sessions.
+            Your client has signed a sharing agreement. No health information is included in this email.
           </Text>
 
           <Text style={text}>
-            <Link href={joinUrl} style={link}>Create your therapist account</Link>
+            <Link href={joinUrl} style={link}>Review your client's invitation</Link>
           </Text>
 
           <Text style={text}>
-            Once you're in, {clientName.split(' ')[0]} will appear as a pending connection so you can accept and continue your work together.
+            Sign in or create a therapist account using the email address this invitation was sent to. After you accept and your therapist account is approved, your client's agreed history will be available immediately.
           </Text>
 
           <Text style={text}>The Theralink Team</Text>

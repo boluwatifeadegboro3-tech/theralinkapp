@@ -2,9 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FOREST, FOREST_DEEP, INK_SOFT } from '../constants';
 import { ContinueButton, PickRow } from './shared';
+import { RatingPicker } from '@/components/wellbeing/WellbeingRatings';
 
 // --- Step: vitals (wellbeing, energy, sleep, stress) ---------------------
-export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, askSleep, onContinue, saving }: {
+export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, functioning, setFunctioning, coping, setCoping, askSleep, onContinue, saving }: {
   wellbeing: number | null;
   setWellbeing: (v: number) => void;
   energy: number | null;
@@ -13,6 +14,10 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
   setSleep: (v: number) => void;
   stress: number | null;
   setStress: (v: number) => void;
+  functioning: number | null;
+  setFunctioning: (v: number) => void;
+  coping: number | null;
+  setCoping: (v: number) => void;
   askSleep: boolean;
   onContinue: () => void;
   saving?: boolean;
@@ -32,26 +37,16 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
         </p>
       </div>
       <div className="mt-8 space-y-7">
-        <ScaleTrack
-          label={t('checkInFlow.vitals.overallLabel')}
-          options={t('checkInFlow.vitals.overallOptions', { returnObjects: true }) as string[]}
-          value={wellbeing}
-          onChange={setWellbeing}
-        />
+        <RatingPicker label="How are you feeling emotionally?" value={wellbeing} onChange={setWellbeing} low="Very difficult" high="Very well" />
         <PickRow
           label={t('checkInFlow.vitals.energyLabel')}
           options={t('checkInFlow.vitals.energyOptions', { returnObjects: true }) as string[]}
           value={energy}
           onChange={setEnergy}
         />
-        <PickRow
-          label={t('checkInFlow.vitals.stressLabel')}
-          options={t('checkInFlow.vitals.stressOptions', { returnObjects: true }) as string[]}
-          value={stress}
-          onChange={setStress}
-        />
+        <RatingPicker label="How stressed or overwhelmed do you feel?" value={stress} onChange={setStress} low="Not at all" high="Extremely" />
         <AnimatePresence initial={false}>
-          {askSleep && (
+          {(askSleep || sleep === null) && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
@@ -59,15 +54,13 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
               transition={{ duration: 0.2, ease: 'easeOut' }}
               style={{ overflow: 'hidden' }}
             >
-              <PickRow
-                label={t('checkInFlow.vitals.sleepLabel')}
-                options={t('checkInFlow.vitals.sleepOptions', { returnObjects: true }) as string[]}
-                value={sleep}
-                onChange={setSleep}
-              />
+              <RatingPicker label="How was your sleep and rest?" value={sleep} onChange={setSleep} low="Very poor" high="Very restorative" />
             </motion.div>
           )}
         </AnimatePresence>
+        <RatingPicker label="How manageable does everyday life feel?" value={functioning} onChange={setFunctioning} low="Not manageable" high="Very manageable" />
+        <RatingPicker label="How well do you feel you have coped?" value={coping} onChange={setCoping} low="Very difficult" high="Very well" />
+        <p className="text-sm leading-6 text-muted-foreground">All five ratings are needed for a Wellbeing Score. You can still save without answering everything; missing answers are never scored as zero.</p>
       </div>
       {wellbeing === null && (
         <p className="mt-6 text-center text-[12.5px]" style={{ color: INK_SOFT }}>

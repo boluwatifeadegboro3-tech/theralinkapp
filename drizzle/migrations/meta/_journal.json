@@ -379,6 +379,41 @@
       "when": 1795811342670,
       "tag": "0053_client_invite_share_everything",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1795813180076,
+      "tag": "0054_signed_sharing_agreements_and_wellbeing",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1795813231452,
+      "tag": "0055_wellbeing_inputs_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1795813522805,
+      "tag": "0056_scope_signed_history_to_invited_therapist",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1795813643976,
+      "tag": "0057_accept_signed_invites_and_zero_ratings",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1795813980980,
+      "tag": "0058_record_supported_invite_acceptance_event",
+      "breakpoints": true
     }
   ]
 }

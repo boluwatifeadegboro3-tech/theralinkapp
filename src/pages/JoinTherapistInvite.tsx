@@ -65,6 +65,10 @@ export default function JoinTherapistInvite() {
         setError(t('joinTherapistInvitePage.errorNotVerifiedTherapist'));
       } else if (res.error === 'not_found') {
         setError(t('joinTherapistInvitePage.errorNotFound'));
+      } else if (res.error === 'invited_email_required') {
+        setError('Sign in with the confirmed email address this invitation was sent to.');
+      } else if (res.error === 'agreement_required') {
+        setError('Your client needs to sign a sharing agreement and send a new invitation before you can connect.');
       } else {
         setError(t('joinTherapistInvitePage.errorGeneric'));
       }
@@ -79,7 +83,7 @@ export default function JoinTherapistInvite() {
   if (loading || authLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <BrandLoader className="h-5 w-5 animate-spin text-muted-foreground" />
+        <BrandLoader />
       </div>
     );
   }
@@ -141,7 +145,7 @@ export default function JoinTherapistInvite() {
               <div className="space-y-2">
                 {error && <p className="text-xs text-muted-foreground">{error}</p>}
                 <Button className="w-full" onClick={accept} disabled={accepting}>
-                  {accepting ? <BrandLoader className="h-4 w-4 animate-spin" /> : t('joinTherapistInvitePage.acceptAndConnect')}
+                  {accepting ? <BrandLoader /> : t('joinTherapistInvitePage.acceptAndConnect')}
                 </Button>
                 {error === t('joinTherapistInvitePage.errorNotVerifiedTherapist') && (
                   <Button variant="outline" className="w-full" onClick={() => navigate('/therapist/onboarding')}>

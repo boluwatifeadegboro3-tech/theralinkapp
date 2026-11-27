@@ -62,7 +62,7 @@ export default function CheckInFlow() {
   const prefillEnergy = Number(searchParams.get('e'));
   const prefillTags = (searchParams.get('tags') || '').split(',').map((x) => x.trim()).filter(Boolean);
 
-  const [phase, setPhase] = useState<Phase>(resumeId ? 'result' : 'chat');
+  const [phase, setPhase] = useState<Phase>(resumeId ? 'result' : searchParams.get('wellbeing') === '1' ? 'scale' : 'chat');
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(
     resumeId ? getCompletedCheckInSteps(resumeId) : [],
   );
@@ -110,15 +110,17 @@ export default function CheckInFlow() {
 
   // --- The one tap-only moment -------------------------------------------
   const [wellbeing, setWellbeing] = useState<number | null>(
-    Number.isFinite(prefillMood) && prefillMood > 0 ? Math.max(1, Math.min(5, Math.round(prefillMood / 2))) : null,
+    Number.isFinite(prefillMood) && prefillMood > 0 ? Math.max(0, Math.min(10, prefillMood)) : null,
   );
   const [sleep, setSleep] = useState<number | null>(
-    Number.isFinite(prefillSleep) && prefillSleep > 0 ? prefillSleep : null,
+    Number.isFinite(prefillSleep) && prefillSleep > 0 ? Math.min(10, prefillSleep * 2) : null,
   );
   const [energy, setEnergy] = useState<number | null>(
     Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
   );
   const [stress, setStress] = useState<number | null>(null);
+  const [functioning, setFunctioning] = useState<number | null>(null);
+  const [coping, setCoping] = useState<number | null>(null);
   const [wouldHelpAnswers] = useState<string[]>([]);
 
   const [sameWorseCount, setSameWorseCount] = useState(0);
@@ -141,7 +143,7 @@ export default function CheckInFlow() {
       start.setHours(0, 0, 0, 0);
       const { data } = await supabase
         .from('check_ins')
-        .select('id, sleep_quality_int')
+        .select('id, sleep_quality_int, wellbeing_inputs')
         .eq('user_id', user.id)
         .eq('entry_type', 'check_in')
         .gte('created_at', start.toISOString())
@@ -150,7 +152,12 @@ export default function CheckInFlow() {
         .maybeSingle();
       if (cancelled || !data?.id) return;
       setExistingRowId(data.id);
-      if (data.sleep_quality_int != null) setSleepLoggedToday(true);
+      const ratings = data.wellbeing_inputs as { sleep?: number; emotional?: number; stress?: number; functioning?: number; coping?: number } | null;
+      if (typeof ratings?.sleep === 'number') { setSleep(ratings.sleep); setSleepLoggedToday(true); }
+      if (typeof ratings?.emotional === 'number') setWellbeing(ratings.emotional);
+      if (typeof ratings?.stress === 'number') setStress(ratings.stress);
+      if (typeof ratings?.functioning === 'number') setFunctioning(ratings.functioning);
+      if (typeof ratings?.coping === 'number') setCoping(ratings.coping);
     })();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -444,9 +451,10 @@ export default function CheckInFlow() {
       user_id: user.id,
       mode: 'flow_v1',
       entry_type: 'check_in',
-      mood_int: wellbeing !== null ? wellbeing * 2 : (currentAnalysis.moodInt ?? 5),
-      stress_int: stress !== null ? stress * 2 : (currentAnalysis.stressInt ?? 5),
-      sleep_quality_int: sleep,
+      mood_int: wellbeing,
+      stress_int: stress,
+      sleep_quality_int: sleep === null ? null : Math.round(sleep / 2),
+      wellbeing_inputs: { emotional: wellbeing, stress, sleep, functioning, coping },
       energy_level_int: energy,
       time_band: band,
       opening_question: turns[0]?.question ?? null,
@@ -899,7 +907,11 @@ export default function CheckInFlow() {
                   setSleep={setSleep}
                   stress={stress}
                   setStress={setStress}
-                  askSleep={askSleep}
+                  functioning={functioning}
+                  setFunctioning={setFunctioning}
+                  coping={coping}
+                  setCoping={setCoping}
+                  askSleep={true}
                   onContinue={() => void finishAndSave()}
                   saving={saving}
                 />
