@@ -199,4 +199,4 @@
 - [x] Verify import validation, accessibility, live function availability and signed-in import/read-back (temporary row removed; duplicate reimport skipped; no emails sent)
 - [x] Review all opening screens: 17 Moments, 62 Toolkit destinations, 43 practices and 32 Library guides at 390px and 1280px; fix off-screen dialog entrance, crowded practice title/close, accessible reflection controls and Library Back label; 308 checks pass
 - [ ] Complete every later exercise/guide/practice stage and save/read-back (blocked: full flow verification remains beyond the opening-screen audit; AI-backed flows currently blocked by workspace AI usage cap)
-- [ ] Electronic insurance claims (blocked: clearinghouse provider and credentials not selected)
+- [ ] Electronic insurance claims (on hold by your choice; superbills stay)
