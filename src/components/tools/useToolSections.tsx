@@ -159,6 +159,13 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'tearful-settle', component: null, externalPath: '/moments/tearful' },
       { id: 'dread-step', component: null, externalPath: '/moments/dreading' },
       { id: 'guilt-check', component: null, externalPath: '/moments/guilty' },
+      { id: 'pressure-fear-of-failure', component: null, externalPath: '/moments/fear-of-failure' },
+      { id: 'pressure-saying-no', component: null, externalPath: '/moments/saying-no' },
+      { id: 'pressure-rest-guilt', component: null, externalPath: '/moments/rest-guilt' },
+      { id: 'pressure-feeling-stuck', component: null, externalPath: '/moments/feeling-stuck' },
+      { id: 'pressure-starting-again', component: null, externalPath: '/moments/starting-again' },
+      { id: 'pressure-not-enough', component: null, externalPath: '/moments/not-enough' },
+
 
       { id: 'focus-block', component: <FocusBlockScheduler /> },
       { id: 'burnout-check', component: <BurnoutDiagnostic /> },
@@ -227,6 +234,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
       'thought-challenge', 'belief-examination', 'worry-tree',
       'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
+      'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
     ],
   },
   {

@@ -19,6 +19,13 @@ import ashamed from '@/assets/moments/ashamed.webp';
 import tearful from '@/assets/moments/tearful.webp';
 import dreading from '@/assets/moments/dreading.webp';
 import guilty from '@/assets/moments/guilty.webp';
+import fearOfFailureImg from '@/assets/moments/fear-of-failure.webp';
+import sayingNoImg from '@/assets/moments/saying-no.webp';
+import restGuiltImg from '@/assets/moments/rest-guilt.webp';
+import feelingStuckImg from '@/assets/moments/feeling-stuck.webp';
+import startingAgainImg from '@/assets/moments/starting-again.webp';
+import notEnoughImg from '@/assets/moments/not-enough.webp';
+
 
 /** One calm photo per Right Now moment, keyed by its /moments/<slug> path. */
 export const MOMENT_IMAGES: Record<string, string> = {
@@ -43,6 +50,12 @@ export const MOMENT_IMAGES: Record<string, string> = {
   tearful,
   dreading,
   guilty,
+  'fear-of-failure': fearOfFailureImg,
+  'saying-no': sayingNoImg,
+  'rest-guilt': restGuiltImg,
+  'feeling-stuck': feelingStuckImg,
+  'starting-again': startingAgainImg,
+  'not-enough': notEnoughImg,
 };
 
 /** Photo for a moment path such as "/moments/anger" (or undefined). */

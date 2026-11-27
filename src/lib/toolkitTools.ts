@@ -41,6 +41,7 @@ export const TOOLKIT_TOOL_IDS = [
   'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
   'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'thought-loop-break', 'self-doubt-steady', 'low-mood-lift', 'lonely-ease',
   'shame-ease', 'tearful-settle', 'dread-step', 'guilt-check',
+  'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
   // assessments
   'phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history',
 ] as const;
@@ -74,6 +75,12 @@ const TOOLKIT_TOOL_EXTERNAL_PATHS: Partial<Record<ToolkitToolId, string>> = {
   'tearful-settle': '/moments/tearful',
   'dread-step': '/moments/dreading',
   'guilt-check': '/moments/guilty',
+  'pressure-fear-of-failure': '/moments/fear-of-failure',
+  'pressure-saying-no': '/moments/saying-no',
+  'pressure-rest-guilt': '/moments/rest-guilt',
+  'pressure-feeling-stuck': '/moments/feeling-stuck',
+  'pressure-starting-again': '/moments/starting-again',
+  'pressure-not-enough': '/moments/not-enough',
   phq9: '/assessment/phq9',
   gad7: '/assessment/gad7',
   who5: '/assessment/who5',

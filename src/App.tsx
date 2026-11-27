@@ -65,6 +65,7 @@ const MomentRestless = lazyWithRetry(() => import("./pages/moments/Restless"));
 const MomentAshamed = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.AshamedMoment })));
 const MomentTearful = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.TearfulMoment })));
 const MomentDreading = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.DreadingMoment })));
+const MomentPressure = lazyWithRetry(() => import("./pages/moments/pressureMoments").then((m) => ({ default: m.PressureMoment })));
 const MomentGuilty = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.GuiltyMoment })));
 const MomentSelfDoubt = lazyWithRetry(() => import("./pages/moments/SelfDoubt"));
 const MomentSensoryOverload = lazyWithRetry(() => import("./pages/moments/SensoryOverload"));
@@ -349,6 +350,13 @@ const router = createBrowserRouter(
         { path: "/moments/restless", element: <MomentRestless /> },
         { path: "/moments/ashamed", element: <MomentAshamed /> },
         { path: "/moments/tearful", element: <MomentTearful /> },
+        { path: "/moments/fear-of-failure", element: <MomentPressure id="fear-of-failure" /> },
+        { path: "/moments/saying-no", element: <MomentPressure id="saying-no" /> },
+        { path: "/moments/rest-guilt", element: <MomentPressure id="rest-guilt" /> },
+        { path: "/moments/feeling-stuck", element: <MomentPressure id="feeling-stuck" /> },
+        { path: "/moments/starting-again", element: <MomentPressure id="starting-again" /> },
+        { path: "/moments/not-enough", element: <MomentPressure id="not-enough" /> },
+
         { path: "/moments/dreading", element: <MomentDreading /> },
         { path: "/moments/guilty", element: <MomentGuilty /> },
         { path: "/moments/self-doubt", element: <MomentSelfDoubt /> },

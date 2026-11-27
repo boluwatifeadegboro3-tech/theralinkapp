@@ -34,6 +34,7 @@ const TOOLKIT_TOOL_IDS = [
   "reset", "focus-block", "burnout-check",
   "panic-reset", "racing-heart-reset", "sensory-reset", "anger-cool-down", "restless-release", "cant-sleep-settle",
   "overwhelm-reset", "come-back-to-now", "numb-reconnect", "thought-loop-break", "self-doubt-steady", "low-mood-lift", "lonely-ease", "shame-ease", "tearful-settle", "dread-step", "guilt-check",
+  "pressure-fear-of-failure", "pressure-saying-no", "pressure-rest-guilt", "pressure-feeling-stuck", "pressure-starting-again", "pressure-not-enough",
   "phq9", "gad7", "who5", "dass21", "core10", "ors", "srs", "assessment-history",
 ];
 

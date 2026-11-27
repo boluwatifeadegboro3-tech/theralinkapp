@@ -51,12 +51,24 @@
       "racing-heart": "Slow your heart down with long, easy breaths out",
       "restless": "Let the restless energy out, then pick one next step",
       "self-doubt": "Write the doubt down, then look at it more kindly",
-      "sensory-overload": "Turn things down and give your senses a rest"
+      "sensory-overload": "Turn things down and give your senses a rest",
+      "fear-of-failure": "Calm the fear and take one tiny brave step",
+      "saying-no": "Find kind words to protect your time",
+      "rest-guilt": "Give yourself permission to rest properly",
+      "feeling-stuck": "Move a little and find one next step",
+      "starting-again": "Get back up after a setback, kindly",
+      "not-enough": "Count what you did and set today's enough"
     },
     "tileRacingHeart": "My heart is racing",
     "tileRestless": "I can't sit still",
     "tileSelfDoubt": "I'm doubting myself",
-    "tileSensoryOverload": "Too much noise or light"
+    "tileSensoryOverload": "Too much noise or light",
+    "tileFearOfFailure": "I'm scared of failing",
+    "tileSayingNo": "I need to say no",
+    "tileRestGuilt": "I feel guilty resting",
+    "tileFeelingStuck": "I feel stuck",
+    "tileStartingAgain": "I need to start again",
+    "tileNotEnough": "I'm not doing enough"
   },
   "chrome": {
     "label": "Right now",

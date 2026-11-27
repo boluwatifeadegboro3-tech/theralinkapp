@@ -76,6 +76,12 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'tearful-settle': 'You feel like crying or tears keep coming.',
   'dread-step': 'Something is coming up and you keep dreading it.',
   'guilt-check': 'Guilt will not settle, even if you are not sure you did anything wrong.',
+  'pressure-fear-of-failure': "Fear of failing is stopping you from starting or trying.",
+  'pressure-saying-no': "You want to say no but feel you have to say yes.",
+  'pressure-rest-guilt': "You feel guilty for resting, sleeping or taking a break.",
+  'pressure-feeling-stuck': "You feel stuck in a task or in life and do not know what next.",
+  'pressure-starting-again': "You had a setback and want to begin again.",
+  'pressure-not-enough': "However much you do, it never feels like enough.",
 };
 
 export const SKILL_WHEN_TO_USE: Record<string, string> = {

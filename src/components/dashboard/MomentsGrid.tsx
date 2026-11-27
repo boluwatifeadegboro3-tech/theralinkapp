@@ -52,6 +52,12 @@ const MOMENTS: Moment[] = [
   { id: 'racing-heart', icon: Activity, labelKey: 'tileRacingHeart', to: '/moments/racing-heart', focusAffinity: ['struggling_to_cope'] },
   { id: 'restless', icon: Footprints, labelKey: 'tileRestless', to: '/moments/restless', focusAffinity: ['feel_stuck', 'burnt_out'] },
   { id: 'self-doubt', icon: Sprout, labelKey: 'tileSelfDoubt', to: '/moments/self-doubt', focusAffinity: ['imposter_syndrome', 'not_good_enough', 'low_confidence', 'comparing_myself', 'too_hard_on_myself'] },
+  { id: 'fear-of-failure', icon: Sprout, labelKey: 'tileFearOfFailure', to: '/moments/fear-of-failure', focusAffinity: ['not_good_enough','low_confidence','imposter_syndrome'] },
+  { id: 'saying-no', icon: Anchor, labelKey: 'tileSayingNo', to: '/moments/saying-no', focusAffinity: ['people_pleasing','conflict_with_family'] },
+  { id: 'rest-guilt', icon: MoonStar, labelKey: 'tileRestGuilt', to: '/moments/rest-guilt', focusAffinity: ['burnt_out'] },
+  { id: 'feeling-stuck', icon: Footprints, labelKey: 'tileFeelingStuck', to: '/moments/feeling-stuck', focusAffinity: ['feel_stuck','lost_about_direction'] },
+  { id: 'starting-again', icon: Sprout, labelKey: 'tileStartingAgain', to: '/moments/starting-again', focusAffinity: ['feel_stuck'] },
+  { id: 'not-enough', icon: Cloud, labelKey: 'tileNotEnough', to: '/moments/not-enough', focusAffinity: ['too_hard_on_myself','burnt_out'] },
   { id: 'sensory-overload', icon: VolumeX, labelKey: 'tileSensoryOverload', to: '/moments/sensory-overload', focusAffinity: ['everything_too_much', 'feel_overwhelmed'] },
 ];
 

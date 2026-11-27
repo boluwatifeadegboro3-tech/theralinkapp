@@ -346,6 +346,36 @@
             "title": "Work through guilt",
             "description": "Check if guilt fits, then repair or let it go",
             "time": "4 min"
+          },
+          "pressure-fear-of-failure": {
+            "title": "Scared of failing",
+            "description": "Calm the fear and take one tiny brave step",
+            "time": "3 min"
+          },
+          "pressure-saying-no": {
+            "title": "Saying no kindly",
+            "description": "Find the words to protect your time",
+            "time": "3 min"
+          },
+          "pressure-rest-guilt": {
+            "title": "Rest without guilt",
+            "description": "Give yourself permission to rest properly",
+            "time": "3 min"
+          },
+          "pressure-feeling-stuck": {
+            "title": "Feeling stuck",
+            "description": "Move a little and find one next step",
+            "time": "3 min"
+          },
+          "pressure-starting-again": {
+            "title": "Starting again",
+            "description": "Get back up after a setback, kindly",
+            "time": "3 min"
+          },
+          "pressure-not-enough": {
+            "title": "Not doing enough",
+            "description": "Count what you did and set today's enough",
+            "time": "3 min"
           }
         }
       },
