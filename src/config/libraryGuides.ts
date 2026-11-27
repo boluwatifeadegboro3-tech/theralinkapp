@@ -199,6 +199,40 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   {
+    id: 'racing-mind-at-night',
+    category: 'sleep',
+    title: 'When your mind races at night',
+    summary: 'Why thoughts get louder in the dark, and simple ways to quiet them.',
+    minutes: 4,
+    sections: [
+      { heading: 'Why night feels louder', body: 'With fewer distractions and a tired brain, worries feel bigger and harder to put down. That does not mean they are more true.' },
+      { heading: 'Park it earlier', body: 'Ten minutes in the early evening writing what is on your mind, and one next step for each, gives the brain less to rehearse at bedtime.' },
+      { heading: 'Make the mind boring', body: 'Picturing calm, neutral scenes or slowly naming objects in a category can replace worry with something the mind finds easy to let go of.' },
+      { heading: 'Breathe longer out', body: 'A longer out-breath than in-breath helps the body settle. Try in for four, out for six, for a few minutes.' },
+    ],
+    tryIt: { label: 'Open worry time', to: '/tools?tool=worry-time' },
+    references: [
+      'Harvey, A. G. & Payne, S. (2002). The management of unwanted pre-sleep thoughts in insomnia. Behaviour Research and Therapy, 40(3), 267 to 277.',
+      'Digdon, N. & Koble, A. (2011). Effects of constructive worry, imagery distraction, and gratitude interventions on sleep quality. Applied Psychology: Health and Well-Being, 3(2), 193 to 206.',
+    ],
+  },
+  {
+    id: 'after-a-bad-night',
+    category: 'sleep',
+    title: 'Getting through the day after a bad night',
+    summary: 'How to look after yourself without making the next night harder.',
+    minutes: 3,
+    sections: [
+      { heading: 'Keep your wake time', body: 'Getting up at your usual time protects tonight\'s sleep, even though a lie-in feels tempting.' },
+      { heading: 'Get daylight early', body: 'Time outside in the morning helps reset your body clock and lifts alertness.' },
+      { heading: 'Nap with care', body: 'If you need a nap, keep it under twenty minutes and before mid-afternoon.' },
+      { heading: 'Go easy on yourself', body: 'Tired days feel harder emotionally. Lower the bar for what counts as enough today.' },
+    ],
+    references: [
+      'Morin, C. M. et al. (2006). Psychological and behavioral treatment of insomnia: update of the recent evidence. Sleep, 29(11), 1398 to 1414.',
+    ],
+  },
+  {
     id: 'self-compassion',
     category: 'self-compassion',
     title: 'Self-compassion, not self-criticism',

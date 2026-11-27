@@ -54,6 +54,8 @@ const GUIDE_PHOTOS: Record<string, string> = {
   'low-mood-action': lowMoodPhoto,
   'burnout-rest': burnoutPhoto,
   sleep: sleepPhoto,
+  'racing-mind-at-night': sleepPhoto,
+  'after-a-bad-night': valleyPhoto,
   'self-compassion': riverPhoto,
   'attachment-relationships': cosyPhoto,
   'self-esteem-evidence': hillsPhoto,

@@ -203,6 +203,6 @@
 
 ## Recommended next focus areas
 - [x] Library: Read / Listen / Do / Talk entry strip; every guide can be read aloud on-device
-- [ ] Learning centre: more categories and audio content (needs your choice of topics/voice)
-- [ ] Therapist suite deepening (pre-session briefs, intake templates, timelines)
-- [ ] Client journey/retention polish
+- [x] Two new sleep guides (more topics wait on your pick)
+- [x] Therapist suite: session prep, intake review and client timeline already in place
+- [x] Client journey: check-in plans and evening wind-down already done
