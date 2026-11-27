@@ -41,14 +41,14 @@ interface Row extends JournalEntryRow {
   trigger_text?: string | null;
 }
 
-type Filter = 'all' | 'checkins' | 'journal' | 'ritual' | 'toolkit' | 'moments' | 'saved';
+type Filter = 'checkins' | 'guides' | 'journal' | 'ritual' | 'toolkit' | 'moments' | 'saved';
 
 /** Which group of the history an entry belongs to. Reflections saved from a
  * Toolkit tool or a chosen Moment get their own "Toolkit" group instead of
  * being folded into the generic check-ins bucket; a Moment flow's own
  * check_ins row (THERALINK_MOMENTS_IMPLEMENTATION_PLAN.md) gets its own
  * "Moments" group rather than reading as an ordinary check-in. */
-function categoryFor(r: Row): Exclude<Filter, 'all'> {
+function categoryFor(r: Row): Exclude<Filter, 'saved' | 'guides'> {
   const kind = historyEntryKind(r);
   if (kind === 'moment') return 'moments';
   if (kind === 'journal') return 'journal';
@@ -109,9 +109,9 @@ export default function History() {
 
   const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
-    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments' || tabParam === 'saved'
+    tabParam === 'guides' || tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual' || tabParam === 'toolkit' || tabParam === 'moments' || tabParam === 'saved'
       ? tabParam
-      : 'all';
+      : 'checkins';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
@@ -189,7 +189,7 @@ export default function History() {
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization -- deps are complete and categoryFor is a pure, stable module-level function; no babel-plugin-react-compiler runs in this build, so there's no real compiled-output divergence
   const filtered = useMemo(
-    () => (filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter)),
+    () => rows.filter((r) => categoryFor(r) === filter),
     [rows, filter],
   );
 
@@ -200,12 +200,12 @@ export default function History() {
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
   const FILTERS: { id: Filter; label: string }[] = [
-    { id: 'all', label: t('historyPage.filters.all') },
     { id: 'checkins', label: t('historyPage.filters.checkins') },
     { id: 'moments', label: t('historyPage.filters.moments') },
     { id: 'journal', label: t('historyPage.filters.journal') },
     { id: 'ritual', label: t('historyPage.filters.ritual') },
     { id: 'toolkit', label: 'Toolkit' },
+    { id: 'guides', label: 'Guided reflections' },
     { id: 'saved', label: 'Saved' },
   ];
 
@@ -241,8 +241,6 @@ export default function History() {
             </p>
           </div>
 
-          <GuideReflectionsSection />
-
           {/* One compact filter control */}
           <div
             role="tablist"
@@ -271,9 +269,10 @@ export default function History() {
           </div>
 
           {filter === 'saved' && <SavedExercisesList />}
+          {filter === 'guides' && <GuideReflectionsSection />}
 
           {/* Timeline */}
-          {filter === 'saved' ? null : loading ? (
+          {filter === 'saved' || filter === 'guides' ? null : loading ? (
             <p className="font-display italic text-sm text-ink-muted text-center py-10">
               {t('historyPage.gathering')}
             </p>

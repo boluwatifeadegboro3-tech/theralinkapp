@@ -23,10 +23,16 @@ export function GuideReflectionsSection() {
       return data ?? [];
     },
   });
-  if (!data.length) return null;
+  if (!data.length) {
+    return (
+      <p className="font-display italic text-lg text-muted-foreground text-center py-12 px-4 leading-relaxed">
+        Reflections you write while reading a Library guide will appear here.
+      </p>
+    );
+  }
   return (
     <section aria-labelledby="guide-reflections-heading" className="mb-8">
-      <h2 id="guide-reflections-heading" className="font-display text-[22px] text-foreground mb-3">Guide reflections</h2>
+      <h2 id="guide-reflections-heading" className="sr-only">Guided reflections</h2>
       <ul className="space-y-3">
         {data.map((row) => {
           const e = (row.entry_data ?? {}) as Entry;

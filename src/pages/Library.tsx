@@ -5,7 +5,6 @@ import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageC
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { WaysToUse } from '@/components/library/WaysToUse';
-import { SleepSounds } from '@/components/library/SleepSounds';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -386,7 +385,6 @@ export default function Library() {
 
         {section === 'reads' && (<div id="library-reads" className="space-y-7 scroll-mt-20">
         <WaysToUse />
-        <SleepSounds />
         {recentlyViewed.length > 0 && (
           <section>
             <div className="flex items-center gap-2 mb-3">

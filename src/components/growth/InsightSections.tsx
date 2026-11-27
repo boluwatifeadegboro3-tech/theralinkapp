@@ -258,46 +258,50 @@ export function InsightTabs({
     ['helps', t('growthPage.tabs.helps')],
   ];
 
+  // Every area is its own clearly headed card, stacked row by row, so
+  // nothing hides behind a second set of tabs.
+  const cards: Array<{ key: Tab; title: string }> = [
+    { key: 'patterns', title: 'What seems to affect how you feel' },
+    { key: 'helps', title: 'What helps you recover' },
+    { key: 'changing', title: 'How things are changing' },
+    { key: 'goingWell', title: "What's going well and what you've got through" },
+  ];
+  void tabs; void tab; void setTab;
+
   return (
-    <section>
-      <div className="flex gap-5 overflow-x-auto border-b border-border/60" role="tablist" aria-label={t('growthPage.sections.combinedPatternsTitle', { defaultValue: 'Insight category' })}>
-        {tabs.map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={`-mb-px shrink-0 border-b-2 pb-2 pt-1 text-sm transition-colors ${tab === key ? 'border-primary font-medium text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <p className="sr-only">{subtitleByTab[tab]}</p>
-      <div className="mt-1">
-        <RowList key={tab} rows={rowsByTab[tab]} empty={emptyByTab[tab]} onDismiss={setDismissTarget} />
-        {tab === 'helps' && exploring.length > 0 && (
-          <div className="mt-3 border-t border-border pt-3">
-            <button type="button" onClick={() => setShowExploring((v) => !v)} className="text-xs font-medium text-muted-foreground hover:text-foreground">
-              {t('growthPage.helpsGroups.exploring')} ({exploring.length})
-            </button>
-            {showExploring && (
-              <ul className="mt-2 divide-y divide-border">
-                {exploring.map((h) => (
-                  <li key={h.label} className="flex items-center gap-3 py-3">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm text-foreground">{h.label}</p>
-                      <p className="text-xs text-muted-foreground">{h.sentence}</p>
-                    </div>
-                    {h.href && <Link to={h.href} className="shrink-0 text-xs font-semibold text-primary">{t('growthPage.tryIt')}</Link>}
-                  </li>
-                ))}
-              </ul>
+    <section className="space-y-4">
+      <p className="rounded-xl border-l-2 border-primary/50 bg-primary/[0.04] px-4 py-3 text-sm leading-6 text-muted-foreground">
+        These are possible patterns from what you've logged, not conclusions. You know your life best, so remove anything that doesn't fit.
+      </p>
+      {cards.map((card) => (
+        <div key={card.key} className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby={`life-${card.key}`}>
+          <h3 id={`life-${card.key}`} className="font-display text-xl text-foreground">{card.title}</h3>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitleByTab[card.key]}</p>
+          <div className="mt-3">
+            <RowList rows={rowsByTab[card.key]} empty={emptyByTab[card.key]} onDismiss={setDismissTarget} />
+            {card.key === 'helps' && exploring.length > 0 && (
+              <div className="mt-3 border-t border-border pt-3">
+                <button type="button" onClick={() => setShowExploring((v) => !v)} aria-expanded={showExploring} className="text-xs font-medium text-muted-foreground hover:text-foreground">
+                  {t('growthPage.helpsGroups.exploring')} ({exploring.length})
+                </button>
+                {showExploring && (
+                  <ul className="mt-2 divide-y divide-border">
+                    {exploring.map((h) => (
+                      <li key={h.label} className="flex items-center gap-3 py-3">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm text-foreground">{h.label}</p>
+                          <p className="text-xs text-muted-foreground">{h.sentence}</p>
+                        </div>
+                        {h.href && <Link to={h.href} className="shrink-0 text-xs font-semibold text-primary">{t('growthPage.tryIt')}</Link>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             )}
           </div>
-        )}
-      </div>
+        </div>
+      ))}
 
       <AlertDialog open={!!dismissTarget} onOpenChange={(open) => !open && setDismissTarget(null)}>
         <AlertDialogContent>

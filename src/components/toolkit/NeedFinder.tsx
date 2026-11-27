@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Search } from 'lucide-react';
+import { Check, Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
@@ -79,13 +79,17 @@ function tokens(text: string): string[] {
   return Array.from(new Set(expanded));
 }
 
-export function matchItems<T extends FinderItem>(items: T[], need: string, limit = 5): T[] {
+export function matchItems<T extends FinderItem>(items: T[], need: string, limit = 8): T[] {
   const words = tokens(need);
   if (!words.length) return [];
   return items
     .map((item) => {
-      const haystack = item.text.toLowerCase();
-      const score = words.reduce((total, word) => (haystack.includes(word) ? total + 1 : total), 0);
+      const haystack = `${item.title} ${item.detail} ${item.text}`.toLowerCase();
+      const title = item.title.toLowerCase();
+      const score = words.reduce((total, word) => {
+        if (title.includes(word)) return total + 3;
+        return haystack.includes(word) ? total + 1 : total;
+      }, 0);
       return { item, score };
     })
     .filter((entry) => entry.score > 0)
@@ -138,7 +142,11 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
   const [need, setNeed] = useState(initial.need);
   const [submitted, setSubmitted] = useState(initial.submitted);
   const [opened, setOpened] = useState<string[]>(initial.opened);
-  const results = useMemo(() => matchItems(items, submitted), [items, submitted]);
+  // Results follow what is typed, so nobody has to guess the right button.
+  const query = need.trim() ? need : submitted;
+  const results = useMemo(() => matchItems(items, query), [items, query]);
+  const showResults = query.trim().length > 2;
+  const clear = () => { setNeed(''); setSubmitted(''); setOpened([]); };
 
   useEffect(() => {
     if (!storageKey) return;
@@ -165,16 +173,41 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
           <Input
             value={need}
             onChange={(event) => setNeed(event.target.value)}
+            onKeyDown={(event) => { if (event.key === 'Escape') clear(); }}
             placeholder={placeholder}
-            className="pl-9"
+            className="pl-9 pr-9"
             maxLength={300}
             aria-label={heading}
           />
+          {need && (
+            <button type="button" onClick={clear} aria-label="Clear search" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-foreground">
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
-        <Button type="submit" disabled={!need.trim()}>{t('needFinder.showMe')}</Button>
+        <div className="flex gap-2">
+          <Button
+            type="submit"
+            disabled={!need.trim()}
+            className="flex-1 sm:flex-none"
+            onClick={(event) => {
+              // Done opens the best match straight away.
+              if (results[0] && need.trim()) {
+                event.preventDefault();
+                setSubmitted(need.trim().slice(0, 300));
+                onOpen(results[0]);
+              }
+            }}
+          >
+            Done
+          </Button>
+          {(need || submitted) && (
+            <Button type="button" variant="outline" onClick={clear} className="flex-1 sm:flex-none">Cancel</Button>
+          )}
+        </div>
       </form>
 
-      {submitted && (
+      {showResults && (
         <div className="mt-4 space-y-2">
           {results.length === 0 ? (
             <p className="text-sm text-muted-foreground">{emptyText}</p>

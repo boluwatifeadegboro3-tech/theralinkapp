@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Repeat, Zap } from 'lucide-react';
+import { ArrowLeft, Moon, Repeat, Zap } from 'lucide-react';
+import { SleepSounds } from '@/components/library/SleepSounds';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -16,7 +17,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { cn } from '@/lib/utils';
 
-type View = 'exercises' | 'skills';
+type View = 'exercises' | 'skills' | 'sounds';
 
 /**
  * One Toolkit. Exercises you open in a difficult moment and Skills you
@@ -38,14 +39,14 @@ export default function Toolkit() {
   const [hubNav, setHubNav] = useState<HubNav | null>(null);
 
   const rawView = params.get('view');
-  const view: View = rawView === 'skills' || rawView === 'practise' ? 'skills' : 'exercises';
+  const view: View = rawView === 'sounds' ? 'sounds' : rawView === 'skills' || rawView === 'practise' ? 'skills' : 'exercises';
   const skillSearch = params.get('skill') ?? '';
   const openSkillId = params.get('openSkill');
 
   const setView = (next: View) => {
     const updated = new URLSearchParams(params);
     if (next === 'exercises') updated.delete('view');
-    else updated.set('view', 'skills');
+    else updated.set('view', next);
     updated.delete('skill');
     updated.delete('openSkill');
     setParams(updated, { replace: true });
@@ -116,13 +117,14 @@ export default function Toolkit() {
             </div>
 
             <div
-              className="grid grid-cols-2 gap-1 rounded-3xl border border-border/60 bg-muted/50 p-1"
+              className="grid grid-cols-3 gap-1 rounded-3xl border border-border/60 bg-muted/50 p-1"
               role="tablist"
               aria-label={t('toolkitPage.sectionsAriaLabel')}
             >
               {([
                 { id: 'exercises' as View, icon: Zap, label: 'Quick relief', hint: 'When you need help now' },
                 { id: 'skills' as View, icon: Repeat, label: 'Daily practice', hint: 'Build calm over time' },
+                { id: 'sounds' as View, icon: Moon, label: 'Sounds', hint: 'Rain, sea and wind-downs' },
               ]).map((tab) => {
                 const Icon = tab.icon;
                 const active = view === tab.id;
@@ -182,6 +184,11 @@ export default function Toolkit() {
               </p>
             )}
             <AllToolsHub onActiveChange={setToolOpen} onNavChange={setHubNav} />
+          </section>
+        ) : view === 'sounds' ? (
+          <section className="mt-5" aria-labelledby="toolkit-sounds">
+            <h2 id="toolkit-sounds" className="sr-only">Sounds</h2>
+            <SleepSounds />
           </section>
         ) : (
           <section className="mt-5" aria-labelledby="toolkit-skills">

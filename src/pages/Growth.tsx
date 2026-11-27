@@ -367,7 +367,7 @@ export default function Growth() {
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
     <DesktopShell><main className="w-full px-4 py-8 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-5">
       <header>
         <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('growthPage.redesign.eyebrow', 'YOUR JOURNEY')}</p>
         <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">{t('growthPage.redesign.title', 'Progress')}</h1>
@@ -376,7 +376,7 @@ export default function Growth() {
       <div className="grid w-full max-w-md shrink-0 grid-cols-4 gap-1 rounded-full border border-border/70 bg-card p-1" role="group" aria-label={t('growthPage.timeRangeAriaLabel')}>{ranges.map((item) => <Button key={item.value} type="button" variant="ghost" aria-pressed={range === item.value} onClick={() => setRange(item.value)} className={`min-h-10 rounded-full px-2 py-1.5 text-xs font-medium ${range === item.value ? 'bg-forest text-forest-foreground shadow-sm hover:bg-forest hover:text-forest-foreground' : 'text-muted-foreground'}`}>{item.label}</Button>)}</div>
       </div>
       {isLoading || !data ? <BrandLoader /> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
-        <div className="grid gap-5 lg:grid-cols-[1.7fr_1fr]">
+        <div className="grid gap-5">
           <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="steadiness-heading">
             <h2 id="steadiness-heading" className="font-display text-xl">{t('growthPage.redesign.steadiness', 'Overall steadiness')}</h2>
             <p className="mb-6 mt-1 text-sm text-muted-foreground">{t('growthPage.redesign.chartSubtitle', 'Your recorded mood over time.')}</p>

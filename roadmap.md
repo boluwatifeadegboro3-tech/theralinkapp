@@ -233,3 +233,17 @@
 - [x] Emails when session/connection requests are approved or declined
 - [x] Assign tab: review Theralink items before/after assigning
 - [x] Today's steps follow "tell us a little more" text
+
+## Retention & cleanup sweep (2026-11-27)
+- [x] History: Guided reflections section, "All" removed
+- [x] Sounds moved into Toolkit; Toolkit search live with Done/Clear/Cancel
+- [x] My programme lists every started programme and resumes on the exact page
+- [x] Programme lessons: tick-off steps + practice timer (milestones already shown)
+- [x] New programmes: 7 Days to Calm an Overthinking Mind, Becoming More Comfortable With Yourself, Managing Stress Without Shutting Down
+- [x] Every Moment shown open on the dashboard in an even grid
+- [x] Circles: every topic has at least two groups
+- [x] Progress stacked; "Your life" as four headed sections with tentative wording
+- [x] Today's Focus steps matched to feelings (overwhelmed/anxious/sleep/unmotivated)
+- [ ] Smoother screen changes on phones/tablets (needs measurement)
+- [ ] Library short reads merged into themed collections; Toolkit cards made uniform
+- [ ] Personal wellbeing story, consent-based recommendations, quick Moment capture types

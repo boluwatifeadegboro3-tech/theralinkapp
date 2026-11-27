@@ -1240,6 +1240,7 @@ Reply with ONLY JSON:
 {"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string,"reason":string,"duration_min":number}]}
 
 Rules:
+- Match each step to how they feel and what they're dealing with, so it is genuinely useful today rather than a generic task: if they are overwhelmed, help them simplify the day (choose one thing, drop or postpone the rest); if anxious, give a calming exercise for the body; if sleep is a struggle, offer something concrete for tonight; if unmotivated or low on energy, give one small, manageable starting point (two minutes or less to begin). Never shame, never push productivity.
 - Cover EVERYTHING the person wrote. Every distinct concern needs AT LEAST TWO distinct actions (e.g. one for now, one for later today or tonight), more when it helps. Never drop a concern because the list is getting long.
 - Give each concern as many actions as YOU judge will genuinely help — there is no fixed number. A light concern may need one step; a heavy, situational or context-rich one may need several (e.g. an immediate calming step, then a practical step for the situation, then something for tonight). Decide per concern from what they wrote, its context and today's signals. Never pad with steps that don't help, and never let one concern's steps crowd out another concern having at least one of its own.
 - duration_min: a realistic whole number of minutes the step takes (1-15). Keep steps short and time-conscious, matched to how they feel and the time of day.

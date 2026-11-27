@@ -7,6 +7,7 @@ import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { toLessonBlocks } from '@/lib/lessonText';
+import { PracticeSteps } from './PracticeSteps';
 
 interface Exercise {
   name: string;
@@ -140,18 +141,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
             )}
 
             {normalizedInstructions.length > 0 && (
-              <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  {t('lessonCard.instructionsLabel')}
-                </p>
-                <ol className="list-decimal pl-5 space-y-2">
-                  {normalizedInstructions.map((instruction, idx) => (
-                    <li key={idx} className="text-sm text-foreground leading-relaxed">
-                      {instruction}
-                    </li>
-                  ))}
-                </ol>
-              </div>
+              <PracticeSteps steps={normalizedInstructions} storageKey={`theralink:lesson-steps:${title}:${exercise.name}`} />
             )}
           </CardContent>
         </Card>

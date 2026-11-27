@@ -61,7 +61,10 @@ export default function Tracks() {
   // My programme = the one course the person is actively taking.
   // undefined = still loading, null = none started yet.
   const [activeTrackId, setActiveTrackId] = useState<string | null | undefined>(undefined);
-  const autoOpenedRef = useRef(false);
+  const autoOpenedRef = useRef(true); // My programme now lists every started course
+  type Started = { track_id: string; last_module_id: string | null; last_lesson_index: number; last_active_at: string | null };
+  const [started, setStarted] = useState<Started[]>([]);
+  const [resumeLessonIndex, setResumeLessonIndex] = useState(0);
 
   const { user, loading: authLoading } = useAuth();
   const { isPremium, loading: subscriptionLoading } = useSubscription();
@@ -92,15 +95,16 @@ export default function Tracks() {
       supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
       supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id).not('module_id', 'is', null),
     ]);
-    const { data: activeRow } = await supabase
+    const { data: startedRows } = await supabase
       .from('user_track_progress')
-      .select('track_id')
+      .select('track_id, is_active, last_module_id, last_lesson_index, last_active_at')
       .eq('user_id', user!.id)
-      .eq('is_active', true)
-      .order('last_active_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    setActiveTrackId(activeRow?.track_id ?? null);
+      .order('last_active_at', { ascending: false, nullsFirst: false });
+    const rows = (startedRows ?? []) as (Started & { is_active: boolean })[];
+    // Only courses the person actually opened a page of.
+    const opened = rows.filter((r) => r.last_module_id || (completionData ?? []).some((c) => (moduleData ?? []).some((m) => m.id === c.module_id && m.track_id === r.track_id)));
+    setStarted(opened);
+    setActiveTrackId(rows.find((r) => r.is_active)?.track_id ?? null);
 
     if (trackData) setTracks(trackData);
     if (moduleData) setModules(moduleData);
@@ -258,18 +262,47 @@ export default function Tracks() {
     setViewState('track-detail');
   };
 
-  const handleStartModule = async (module: Module) => {
+  const handleStartModule = async (module: Module, lessonIndex = 0) => {
     deepLinkedModuleRef.current = false;
+    setResumeLessonIndex(lessonIndex);
     setSelectedModule(module);
-    
-    if (user && selectedTrack && trackProgress) {
+    setViewState('module-view');
+    if (user) {
       await supabase
         .from('user_track_progress')
-        .update({ last_active_at: new Date().toISOString() })
-        .eq('id', trackProgress.id);
+        .update({ last_active_at: new Date().toISOString(), last_module_id: module.id, last_lesson_index: lessonIndex })
+        .eq('user_id', user.id)
+        .eq('track_id', module.track_id);
     }
-    
-    setViewState('module-view');
+  };
+
+  const saveLessonIndex = useCallback((index: number) => {
+    if (!user || !selectedModule) return;
+    void supabase
+      .from('user_track_progress')
+      .update({ last_module_id: selectedModule.id, last_lesson_index: index, last_active_at: new Date().toISOString() })
+      .eq('user_id', user.id)
+      .eq('track_id', selectedModule.track_id);
+    setStarted((prev) => prev.map((r) => r.track_id === selectedModule.track_id ? { ...r, last_module_id: selectedModule.id, last_lesson_index: index } : r));
+  }, [user, selectedModule]);
+
+  /** Continue a course exactly where it was left. */
+  const resumeTrack = async (row: Started) => {
+    const track = tracks.find((t) => t.id === row.track_id);
+    if (!track) return;
+    deepLinkedRef.current = false;
+    setSelectedTrack(track);
+    await fetchTrackProgress(track.id);
+    void fetchHelpfulActions(track.id);
+    const trackModules = getTrackModules(track.id);
+    const module = trackModules.find((m) => m.id === row.last_module_id)
+      ?? trackModules.find((m) => !completions.some((c) => c.module_id === m.id));
+    if (module) {
+      const index = module.id === row.last_module_id ? row.last_lesson_index : 0;
+      await handleStartModule(module, index);
+    } else {
+      setViewState('track-detail');
+    }
   };
 
   const handleCompleteModule = async (moduleId: string) => {
@@ -564,6 +597,8 @@ export default function Tracks() {
           bookmarkedModules={bookmarkedModules}
           hasRiskFlag={hasRiskFlag}
           isCompleted={isModuleCompleted(selectedModule.id)}
+          initialLessonIndex={resumeLessonIndex}
+          onLessonIndexChange={saveLessonIndex}
           onBack={() => {
             if (deepLinkedModuleRef.current) {
               deepLinkedModuleRef.current = false;
@@ -654,6 +689,42 @@ export default function Tracks() {
             </div>
           )}
 
+          {started.length > 0 ? (
+            <section aria-labelledby="my-programmes-heading">
+              <h2 id="my-programmes-heading" className="sr-only">Programmes you've started</h2>
+              <ul className="space-y-3">
+                {started.map((row) => {
+                  const track = tracks.find((t) => t.id === row.track_id);
+                  if (!track) return null;
+                  const pct = getTrackProgress(track.id);
+                  const lastModule = modules.find((m) => m.id === row.last_module_id);
+                  return (
+                    <li key={row.track_id}>
+                      <button
+                        type="button"
+                        onClick={() => resumeTrack(row)}
+                        className="w-full rounded-2xl border border-card-border/70 bg-card p-5 text-left transition-colors hover:border-primary/40"
+                      >
+                        <div className="flex items-baseline justify-between gap-3">
+                          <p className="font-display text-xl text-foreground">{track.name}</p>
+                          <span className="shrink-0 text-sm text-muted-foreground">{pct === 100 ? 'Finished' : `${pct}%`}</span>
+                        </div>
+                        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
+                          <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+                        </div>
+                        <p className="mt-3 text-sm text-muted-foreground">
+                          {lastModule ? `Continue: ${lastModule.title}, page ${row.last_lesson_index + 1}` : 'Continue where you left off'}
+                        </p>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Button variant="outline" className="mt-6" onClick={() => navigate('/library?section=programmes')}>
+                Browse more programmes
+              </Button>
+            </section>
+          ) : (
           <section className="rounded-3xl border border-card-border/70 bg-card p-6 sm:p-8">
             <h2 className="font-display text-2xl text-foreground">You haven't started a programme yet</h2>
             <p className="mt-2 text-muted-foreground leading-relaxed">
@@ -663,6 +734,7 @@ export default function Tracks() {
               Browse programmes
             </Button>
           </section>
+          )}
         </div>
       </main>
       </DesktopShell>

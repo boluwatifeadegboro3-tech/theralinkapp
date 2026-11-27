@@ -75,9 +75,11 @@ interface MomentsGridProps {
    * it in here means there's one "what's going on right now" picker instead
    * of two competing entry points for the same kind of moment. */
   showCrisisTile?: boolean;
+  /** Even, compact tiles (photo + name) so every Moment fits open on the dashboard. */
+  compact?: boolean;
 }
 
-export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile = false }: MomentsGridProps = {}) {
+export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile = false, compact = false }: MomentsGridProps = {}) {
   const { t } = useTranslation('moments');
   const { t: tDashboard } = useTranslation('dashboard');
   const { t: tEmergency } = useTranslation('emergency');
@@ -114,7 +116,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
           <p className="text-xs text-muted-foreground">{t('grid.subtitle')}</p>
         </div>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-stretch">
+      <div className={compact ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 items-stretch' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-stretch'}>
         {showCrisisTile && (
           <button
             type="button"
@@ -134,7 +136,26 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
         {loading && Array.from({ length: limit ?? 6 }).map((_, index) => (
           <Skeleton key={`moment-loading-${index}`} className="min-h-[116px] rounded-[18px] bg-muted/40" />
         ))}
-        {!loading && visible.map((m) => {
+        {!loading && compact && visible.map((m) => {
+          const Icon = m.icon;
+          const img = momentImageForPath(m.to);
+          return (
+            <Link
+              key={m.id}
+              to={`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`}
+              onClick={() => { recordUse(m.id); void fireMilestone('first_moment'); }}
+              className="tap group flex min-h-[64px] min-w-0 items-center gap-2.5 overflow-hidden rounded-lg border border-card-border bg-card p-2 text-left transition-colors hover:border-primary/30 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {img ? (
+                <img src={img} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-md object-cover" />
+              ) : (
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-5 w-5" /></span>
+              )}
+              <span className="min-w-0 flex-1 break-words text-sm font-medium leading-snug text-foreground">{t(`grid.${m.labelKey}`)}</span>
+            </Link>
+          );
+        })}
+        {!loading && !compact && visible.map((m) => {
           const Icon = m.icon;
           return (
             <Link

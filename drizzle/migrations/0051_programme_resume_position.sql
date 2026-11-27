@@ -1,0 +1,1 @@
+ALTER TABLE public.user_track_progress ADD COLUMN IF NOT EXISTS last_module_id uuid NULL, ADD COLUMN IF NOT EXISTS last_lesson_index integer NOT NULL DEFAULT 0 CHECK (last_lesson_index >= 0 AND last_lesson_index < 1000);

@@ -23,6 +23,8 @@ interface ModuleViewProps {
   onComplete: () => void;
   onSilentTimer: (exercise?: LessonExercise) => void;
   onBookmarkToggle: (isBookmarked: boolean) => void;
+  initialLessonIndex?: number;
+  onLessonIndexChange?: (index: number) => void;
 }
 
 export function ModuleView({
@@ -38,6 +40,8 @@ export function ModuleView({
   onComplete,
   onSilentTimer,
   onBookmarkToggle,
+  initialLessonIndex,
+  onLessonIndexChange,
 }: ModuleViewProps) {
   const { t } = useTranslation('tracks');
   const currentIndex = trackModules.findIndex((m) => m.id === module.id);
@@ -96,6 +100,8 @@ export function ModuleView({
               lowEnergyOption={lowEnergyOption}
               timeAnchor={module.time_anchor}
               onLessonState={setLessonState}
+              initialLessonIndex={initialLessonIndex}
+              onLessonIndexChange={onLessonIndexChange}
             />
 
 

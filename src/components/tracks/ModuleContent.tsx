@@ -47,6 +47,10 @@ interface ModuleContentProps {
   timeAnchor?: string;
   /** Reports whether the reader is on the last lesson, and that lesson's exercise. */
   onLessonState?: (state: { isLast: boolean; exercise: Exercise | null; fallbackText: string }) => void;
+  /** Page to open on, so a programme continues where the person stopped. */
+  initialLessonIndex?: number;
+  /** Reports each page change so the position can be saved. */
+  onLessonIndexChange?: (index: number) => void;
 }
 
 export type { Exercise as LessonExercise };
@@ -124,11 +128,19 @@ export function ModuleContent({
   lowEnergyOption,
   timeAnchor = 'anytime',
   onLessonState,
+  initialLessonIndex = 0,
+  onLessonIndexChange,
 }: ModuleContentProps) {
   const { t } = useTranslation(['tracks', 'common']);
-  const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
   const parsedForState = whyThisHappens ? isLessonsContent(whyThisHappens, t) : null;
   const lessonCount = parsedForState?.lessons.length ?? 0;
+  const [currentLessonIndex, setCurrentLessonIndex] = useState(() =>
+    Math.max(0, Math.min(initialLessonIndex, Math.max(0, lessonCount - 1))),
+  );
+  useEffect(() => {
+    onLessonIndexChange?.(currentLessonIndex);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentLessonIndex]);
   const stateExercise = parsedForState?.lessons[currentLessonIndex]?.exercise ?? null;
   const stateKey = `${lessonCount}:${currentLessonIndex}:${stateExercise?.name ?? ''}`;
   useEffect(() => {

@@ -6939,6 +6939,8 @@ export type Database = {
           id: string
           is_active: boolean | null
           last_active_at: string | null
+          last_lesson_index: number
+          last_module_id: string | null
           low_capacity_count: number | null
           negative_feedback_count: number | null
           pacing_mode: string | null
@@ -6951,6 +6953,8 @@ export type Database = {
           id?: string
           is_active?: boolean | null
           last_active_at?: string | null
+          last_lesson_index?: number
+          last_module_id?: string | null
           low_capacity_count?: number | null
           negative_feedback_count?: number | null
           pacing_mode?: string | null
@@ -6963,6 +6967,8 @@ export type Database = {
           id?: string
           is_active?: boolean | null
           last_active_at?: string | null
+          last_lesson_index?: number
+          last_module_id?: string | null
           low_capacity_count?: number | null
           negative_feedback_count?: number | null
           pacing_mode?: string | null
