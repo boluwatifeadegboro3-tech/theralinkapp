@@ -1,0 +1,918 @@
+{
+  "labels": {
+    "spiralling": "În spirală",
+    "overwhelmed": "Copleșit",
+    "ground": "Ancorare",
+    "faraway": "Departe",
+    "anger": "Furie",
+    "grief": "Doliu",
+    "cant_sleep": "Nu pot dormi",
+    "numb": "Amorțit",
+    "anxious": "Anxios",
+    "overthinking": "Gânduri excesive",
+    "low": "Abătut",
+    "lonely": "Singur",
+    "panicky": "Panică",
+    "racing_heart": "Inimă care bate repede",
+    "restless": "Neliniștit",
+    "self_doubt": "Îndoială de sine",
+    "sensory_overload": "Suprasolicitare senzorială"
+  },
+  "grid": {
+    "eyebrow": "Chiar acum",
+    "subtitle": "E în regulă doar să atingi.",
+    "tileSpiralling": "Sunt într-o spirală",
+    "tileOverwhelmed": "Sunt copleșit",
+    "tileGround": "Am nevoie să mă ancorez",
+    "tileFaraway": "Mă simt departe",
+    "tileAngry": "Sunt furios",
+    "tileGrieving": "Sunt în doliu",
+    "tileAnxious": "Mă simt anxios",
+    "tileOverthinking": "Mă gândesc prea mult",
+    "tileCantSleep": "Nu pot dormi",
+    "tileLow": "Mă simt abătut",
+    "tileNumb": "Mă simt amorțit",
+    "tileLonely": "Mă simt singur",
+    "tilePanicky": "Corpul meu e în panică",
+    "desc": {
+      "spiralling": "O resetare ghidată scurtă ca să încetinești gândurile care aleargă",
+      "overwhelmed": "Împarte ce se adună într-un singur pas mic",
+      "ground": "Un exercițiu senzorial rapid care te readuce în prezent",
+      "far-away": "Îndemnuri blânde ca să te reconectezi cu locul în care ești",
+      "angry": "Un mod sigur de a da drumul furiei înainte să dea pe dinafară",
+      "grieving": "Spațiu în care să stai cu pierderea, în ritmul tău",
+      "anxious": "Respirație și ancorare ca să îți calmezi corpul",
+      "overthinking": "Scrie, apoi rupe bucla",
+      "cant-sleep": "Liniștește-ți mintea în loc să stai întins cu ea",
+      "low": "Un check-in blând și un lucru mic care te-ar putea ajuta",
+      "numb": "Moduri simple de a simți din nou ceva, încet",
+      "lonely": "Ceva de făcut cu acest sentiment, chiar acolo unde ești",
+      "panicky": "Moduri rapide de a-ți calma sistemul nervos",
+      "racing-heart": "Încetinește-ți inima cu expirații lungi și ușoare",
+      "restless": "Eliberează energia neliniștită, apoi alege un singur pas următor",
+      "self-doubt": "Scrie îndoiala, apoi privește-o cu mai multă blândețe",
+      "sensory-overload": "Redu stimulii și oferă-le simțurilor o pauză"
+    },
+    "tileRacingHeart": "Inima îmi bate repede",
+    "tileRestless": "Nu pot sta locului",
+    "tileSelfDoubt": "Mă îndoiesc de mine",
+    "tileSensoryOverload": "Prea mult zgomot sau prea multă lumină"
+  },
+  "chrome": {
+    "label": "Chiar acum",
+    "closeAria": "Închide",
+    "crisisLink": "În criză? Obține ajutor acum",
+    "stepOf": "Pasul {{n}} din {{total}}",
+    "quoteLine1": "O minte mai calmă",
+    "quoteLine2": "construiește un mâine mai luminos.",
+    "backAria": "Înapoi"
+  },
+  "reflection": {
+    "howAreYouNow": "Cum te simți acum?",
+    "triggerLabel": "Ce ar fi putut declanșa asta? (opțional)",
+    "triggerPlaceholder": "Fără presiune. Sari peste dacă preferi să nu spui",
+    "better": "mai bine",
+    "same": "la fel",
+    "worse": "mai rău",
+    "skip": "sari peste",
+    "justClose": "doar închide",
+    "tryAgainPrompt": "Am încercat. Cum mă simt acum?",
+    "notSomethingToClick": "ceva de făcut, nu un loc pe care să dai clic",
+    "toolkitRecommendationBody": "Un instrument potrivit cu ce ai scris.",
+    "libraryGuideBody": "O lectură scurtă potrivită cu ce ai scris.",
+    "betterTitle": "Bine. Merită să observi această schimbare.",
+    "betterBody": "Corpul tău s-a liniștit puțin. Poartă asta cu tine în restul zilei și revino oricând ai nevoie.",
+    "saveAsReflection": "Salvează ca reflecție",
+    "saving": "Se salvează…",
+    "backToDashboard": "Înapoi la panou",
+    "worseTitle": "Îți mulțumim că ai spus adevărul.",
+    "sameTitle": "Bine. Uneori e nevoie de mai multe încercări.",
+    "reflectionSaved": "Salvat în istoricul tău",
+    "view": "Vezi",
+    "reflectionSaveFailed": "Reflecția nu a putut fi salvată",
+    "reflectionBody": "Asta m-a ajutat {{phrase}}. M-am simțit mai bine după aceea.",
+    "phrases": {
+      "spiralling": "când eram într-o spirală",
+      "overwhelmed": "când mă simțeam copleșit",
+      "ground": "să mă ancorez",
+      "faraway": "când mă simțeam departe",
+      "anger": "când mă simțeam furios",
+      "grief": "să stau cu durerea pierderii",
+      "cant_sleep": "când nu puteam dormi",
+      "numb": "când mă simțeam amorțit",
+      "anxious": "când mă simțeam anxios",
+      "overthinking": "când mă gândeam prea mult",
+      "low": "când mă simțeam abătut",
+      "lonely": "când mă simțeam singur",
+      "panicky": "când simțeam panică"
+    }
+  },
+  "actions": {
+    "spiralling": {
+      "coldWater": {
+        "label": "Dă-ți cu apă rece pe față",
+        "body": "Scoate sistemul nervos din buclă printr-un șoc. 10 secunde sunt suficiente."
+      },
+      "stepOutside": {
+        "label": "Ieși afară pentru un minut",
+        "body": "Alt aer, altă lumină. Chiar și un prag de ușă contează."
+      },
+      "coldReset": {
+        "label": "Încearcă o resetare cu frig de 30 de secunde",
+        "body": "O resetare ghidată pentru când respirația singură nu ajunge."
+      },
+      "callSomeone": {
+        "label": "Sună sau scrie-i cuiva",
+        "body": "Nu trebuie să fie despre asta. Doar să auzi o voce te poate ancora."
+      },
+      "tryGrounding": {
+        "label": "Încearcă mai bine ancorarea",
+        "body": "5-4-3-2-1 prin simțuri, pe rând."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Spune ce se repetă în buclă, cu voce tare sau în scris. Numirea îl încetinește."
+      }
+    },
+    "overwhelmed": {
+      "stepOutside": {
+        "label": "Ieși afară pentru un minut",
+        "body": "Ieși din camera în care se află lista, chiar și pentru scurt timp."
+      },
+      "drinkWater": {
+        "label": "Bea un pahar plin cu apă",
+        "body": "Mic, realizabil, gata. Chiar acum asta contează ca o victorie."
+      },
+      "stretch": {
+        "label": "Întinde-ți brațele deasupra capului",
+        "body": "20 de secunde. Umerii jos, expiră când cobori brațele."
+      },
+      "tryGrounding": {
+        "label": "Încearcă mai bine ancorarea",
+        "body": "Revino în corp înainte să revii la listă."
+      },
+      "writeLine": {
+        "label": "Scrie un singur rând",
+        "body": "Nu planul. Doar ce e cel mai apăsător chiar acum."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Lasă pe altcineva să te ajute să sortezi grămada."
+      }
+    },
+    "ground": {
+      "holdCold": {
+        "label": "Ține ceva rece în mână",
+        "body": "Gheață, o băutură rece, apă rece pe încheieturi."
+      },
+      "pressFeet": {
+        "label": "Apasă-ți tălpile în podea",
+        "body": "Observă contactul real. Împinge în jos câteva secunde."
+      },
+      "nameSounds": {
+        "label": "Numește trei sunete pe care le auzi",
+        "body": "Aproape, departe, din nou aproape. Nu trebuie să le identifici."
+      },
+      "coldWaterTool": {
+        "label": "Apă rece",
+        "body": "Un strop pe față resetează mai repede decât majoritatea instrumentelor."
+      },
+      "slowerBreathing": {
+        "label": "Încearcă un tipar de respirație mai lent",
+        "body": "Expirație mai lungă decât inspirația, câteva runde."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Spune cu voce tare unde ești și ce e în jurul tău."
+      }
+    },
+    "faraway": {
+      "holdTexture": {
+        "label": "Ține în mână ceva cu textură",
+        "body": "O țesătură, un perete, propriile mâini. Observă detaliile."
+      },
+      "sayNameDate": {
+        "label": "Spune-ți cu voce tare numele și data de azi",
+        "body": "Faptele mici te readuc în încăpere."
+      },
+      "splashWater": {
+        "label": "Dă-ți cu apă rece pe față",
+        "body": "O ancoră fizică puternică, înapoi în corpul tău."
+      },
+      "slowBodyScan": {
+        "label": "Scanare corporală lentă",
+        "body": "Mută-ți atenția prin corp, bucată cu bucată."
+      },
+      "stepOutside": {
+        "label": "Ieși afară pentru un minut",
+        "body": "Aerul curat și o schimbare de peisaj te pot readuce aici."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Descrie cum simți acum senzația de a fi departe."
+      }
+    },
+    "anger": {
+      "shakeHands": {
+        "label": "Scutură-ți puternic mâinile",
+        "body": "15 secunde. Lasă tensiunea să iasă prin mâini."
+      },
+      "stepOutside": {
+        "label": "Ieși afară sau într-o altă cameră",
+        "body": "Distanța față de declanșator, chiar și pentru un minut, ajută."
+      },
+      "moveBody": {
+        "label": "Las-o să treacă prin corp",
+        "body": "90 de secunde de pumni strânși, respirație, mișcare."
+      },
+      "drinkWater": {
+        "label": "Bea puțină apă rece",
+        "body": "O mică resetare fizică în timp ce furia se domolește."
+      },
+      "writeCantSay": {
+        "label": "Scrie ce nu poți spune",
+        "body": "Privat. Nu îl vede nimeni. Las-o să iasă pe hârtie."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Spune ce a trecut limita, fără public."
+      }
+    },
+    "grief": {
+      "sitWithPhoto": {
+        "label": "Stai cu o fotografie sau un obiect al persoanei",
+        "body": "Fără nicio sarcină. Doar fii cu el un minut."
+      },
+      "stepOutside": {
+        "label": "Ieși afară pentru un minut",
+        "body": "Aer pe față cât timp trece valul."
+      },
+      "breatheWave": {
+        "label": "Respiră prin acest val",
+        "body": "90 de secunde de respirație lentă, conștientă."
+      },
+      "writeToThem": {
+        "label": "Scrie-i ceva",
+        "body": "O scrisoare netrimisă. Rămâne privată, doar pentru tine."
+      },
+      "callSomeone": {
+        "label": "Sună pe cineva care a cunoscut-o",
+        "body": "Nu trebuie să explici valul. Poate îl simte și acea persoană."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Lasă pe cineva să țină acest val împreună cu tine."
+      }
+    },
+    "cant_sleep": {
+      "letThoughtsOut": {
+        "label": "Pune gândurile pe hârtie",
+        "body": "Orice e încă treaz în mintea ta. Poate aștepta până dimineață."
+      },
+      "scanBody": {
+        "label": "Stai nemișcat și scanează-ți corpul",
+        "body": "Din cap până în picioare, încet. Niciun scop în afară de a observa."
+      },
+      "getUp": {
+        "label": "Ridică-te din pat pentru cinci minute",
+        "body": "Lumină slabă, fără ecran. Apoi întoarce-te în pat."
+      },
+      "breathe478": {
+        "label": "Respiră 4-7-8 timp de șase runde",
+        "body": "Ritmul care semnalează odihna."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Spune ce te ține treaz. Nu mai e nimeni treaz să audă."
+      }
+    },
+    "numb": {
+      "holdColdTextured": {
+        "label": "Ține în mână ceva rece sau cu textură",
+        "body": "Întâi senzația, apoi sentimentul. Fără presiunea de a simți mai mult."
+      },
+      "nameSound": {
+        "label": "Numește un lucru pe care îl poți auzi",
+        "body": "Lasă să fie suficient."
+      },
+      "moveSlowly": {
+        "label": "Mișcă-ți corpul încet timp de un minut",
+        "body": "Întinde-te, plimbă-te prin cameră. Blând, nu energizant."
+      },
+      "writeLine": {
+        "label": "Scrie un rând despre amorțeală",
+        "body": "Chiar și „Nu simt nimic” contează."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Descrie platitudinea fără să fie nevoie să o repari."
+      }
+    },
+    "anxious": {
+      "askNowOrLater": {
+        "label": "Întreabă-te: se întâmplă acum sau s-ar putea întâmpla?",
+        "body": "Întrebarea care întrerupe bucla."
+      },
+      "fourBreaths": {
+        "label": "Patru respirații lente, cu expirația mai lungă decât inspirația",
+        "body": "Îi semnalează corpului siguranța."
+      },
+      "writeWorry": {
+        "label": "Scrie îngrijorarea într-o singură propoziție",
+        "body": "Pe hârtie, încetează să crească."
+      },
+      "stepOutside": {
+        "label": "Ieși afară sau deschide o fereastră",
+        "body": "Aerul mai rece schimbă starea mai repede decât gândirea."
+      },
+      "tryGrounding": {
+        "label": "Încearcă mai bine ancorarea",
+        "body": "Intră în simțuri înaintea gândurilor."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Numește cu voce tare ce o alimentează."
+      }
+    },
+    "overthinking": {
+      "circuitBreak": {
+        "label": "Întrerupe circuitul – 60 de secunde",
+        "body": "Ridică-te, scutură-te, privește în partea cealaltă a camerei."
+      },
+      "writeLoop": {
+        "label": "Scrie gândul care se repetă",
+        "body": "Exteriorizează-l înainte să încerci să îl întrerupi."
+      },
+      "setTimeSlot": {
+        "label": "Stabilește-i gândului un interval orar",
+        "body": "„Mă voi gândi la asta la ora 18:00.” Apoi lasă-l acolo."
+      },
+      "doTask": {
+        "label": "Fă o sarcină mică, fizică",
+        "body": "Vase, ordine, o plimbare scurtă. Corpul rupe bucla."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Vezi ce se află sub buclă."
+      }
+    },
+    "low": {
+      "oneActOfCare": {
+        "label": "Un mic gest de grijă",
+        "body": "Apă, căldură, o plimbare scurtă. Doar unul."
+      },
+      "nameWeight": {
+        "label": "Numește greutatea de azi într-un singur cuvânt",
+        "body": "Nu trebuie să o explici."
+      },
+      "messagePerson": {
+        "label": "Scrie-i unei persoane, două rânduri",
+        "body": "Nu e nevoie să spui că ești abătut. Contactul contează."
+      },
+      "writeWhatHelps": {
+        "label": "Scrie ce te-ar ajuta chiar acum",
+        "body": "Chiar dacă e „Nu știu.”"
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Un loc unde să pui greutatea."
+      }
+    },
+    "lonely": {
+      "writeLetter": {
+        "label": "Scrie scrisoarea netrimisă",
+        "body": "Celui care îți lipsește cu adevărat."
+      },
+      "sendMessage": {
+        "label": "Trimite un mesaj, fără un scop anume",
+        "body": "Cuiva cu care nu ai mai vorbit de ceva vreme."
+      },
+      "beAroundPeople": {
+        "label": "Stai printre oameni fără să vorbești",
+        "body": "O cafenea, o bancă în parc, un magazin. Apropierea contează."
+      },
+      "sitInCircle": {
+        "label": "Participă la un Cerc",
+        "body": "Alți oameni, același fel de săptămână."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Nu înlocuiește o conexiune reală. Doar o prezență chiar acum."
+      }
+    },
+    "panicky": {
+      "coldWater": {
+        "label": "Apă rece pe față sau pe încheieturi",
+        "body": "Activează reflexul de scufundare. Cea mai rapidă resetare a corpului."
+      },
+      "pressFeet": {
+        "label": "Apasă-ți puternic tălpile în podea",
+        "body": "Simte pământul. Ești în siguranță fizic chiar acum."
+      },
+      "breatheOut": {
+        "label": "Expiră mai mult decât inspiri",
+        "body": "Inspiră 4. Expiră 8. Până trece valul."
+      },
+      "tryGrounding": {
+        "label": "Încearcă mai bine ancorarea",
+        "body": "Simțurile, pe rând."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Rămâi cu cineva cât timp trece."
+      }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Expiră mai lung",
+        "body": "Inspiră 4, expiră 6. Încă câteva runde."
+      },
+      "coldWater": {
+        "label": "Apă rece pe față sau pe încheieturi",
+        "body": "Răcorirea ajută la încetinirea inimii."
+      },
+      "sitDown": {
+        "label": "Așază-te și lasă-te pe spate",
+        "body": "Lasă scaunul să îți susțină greutatea."
+      },
+      "tryGrounding": {
+        "label": "Încearcă ancorarea",
+        "body": "Simțurile, pe rând."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Rămâi cu cineva cât timp se liniștește."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Fă o plimbare alertă de cinci minute",
+        "body": "Chiar și urcatul și coborâtul scărilor contează."
+      },
+      "wallPush": {
+        "label": "Împinge din nou în perete",
+        "body": "Zece secunde, de trei ori."
+      },
+      "doNextStep": {
+        "label": "Începe lucrul mic pe care l-ai ales",
+        "body": "Doar primul minut din el."
+      },
+      "tryGrounding": {
+        "label": "Încearcă ancorarea",
+        "body": "Simțurile, pe rând."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Vorbește despre ce te face neliniștit."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Provoacă gândul cum trebuie",
+        "body": "O verificare a gândului, pas cu pas."
+      },
+      "askSomeone": {
+        "label": "Întreabă pe cineva în care ai încredere",
+        "body": "„La ce crezi că mă pricep?”"
+      },
+      "writeWins": {
+        "label": "Notează trei lucruri pe care le-ai făcut",
+        "body": "De orice dimensiune. Păstrează lista."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Vorbește cu cineva despre îndoială."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Mai stai puțin într-un loc liniștit",
+        "body": "Nu te grăbește nimic să te întorci."
+      },
+      "headphones": {
+        "label": "Căști sau dopuri de urechi",
+        "body": "Liniște sau un singur sunet calm, repetat."
+      },
+      "dimLights": {
+        "label": "Redu luminile sau luminozitatea ecranului",
+        "body": "Dă luminozitatea la minimum."
+      },
+      "tryGrounding": {
+        "label": "Încearcă ancorarea",
+        "body": "Simțurile, pe rând."
+      },
+      "talkToThera": {
+        "label": "Vorbește cu Thera",
+        "body": "Un loc calm în care să vorbești despre asta."
+      }
+    }
+  },
+  "anxious": {
+    "headingPlain": "Anxietatea încearcă să te protejeze.",
+    "headingEmphasis": "Hai să o încetinim.",
+    "subtitle": "Câte un pas pe rând. Nu trebuie să o calmezi pe toată deodată.",
+    "quote": "Sentimentul este real. Ce îl alimentează ar putea fi mai mic decât pare chiar acum.",
+    "stepLabel": "pasul {{step}} din 3",
+    "step0Prompt": "Numește ce te face anxios. O propoziție. Doar lucrul respectiv.",
+    "step0Placeholder": "Sunt anxios din cauza…",
+    "next": "Următorul",
+    "step1Prompt": "Se întâmplă chiar acum sau este o îngrijorare legată de ce s-ar putea întâmpla?",
+    "optionNow": "Se întâmplă chiar acum",
+    "optionLater": "Este o îngrijorare legată de ce s-ar putea întâmpla",
+    "step2PromptLater": "Atunci încă nu e aici. Respiră încet de patru ori, apoi revino la asta.",
+    "step2PromptNow": "Atunci hai să îl întâmpinăm cu un corp mai calm. Patru respirații lente.",
+    "breatheIn": "inspiră",
+    "breatheOut": "expiră",
+    "breathCount": "respirația {{current}} din {{total}}",
+    "thatsEnough": "e suficient",
+    "tryGrounding": "Încearcă ancorarea",
+    "talkToThera": "Vorbește cu Thera",
+    "done": "Ai încetinit-o puțin.",
+    "howItWorks": "Numește ce se tot învârte, decide dacă are nevoie de tine chiar acum sau poate aștepta, apoi încetinește-ți respirația câteva runde. Anxietatea scade adesea odată ce gândul are unde să meargă."
+  },
+  "numb": {
+    "headingPlain": "Amorțeala este o protecție.",
+    "headingEmphasis": "Hai să rămânem cu ea, cu blândețe.",
+    "subtitle": "Nu trebuie să simți mai mult. Doar observă ce este aici.",
+    "quote": "Amorțeala nu înseamnă nimic. Este mintea care cere o pauză. Și asta e permis.",
+    "promptSee": "Observă un lucru pe care îl poți vedea",
+    "promptSeeBody": "Doar numește-l cu voce tare. Orice.",
+    "promptTouch": "Simte ceva cu mâinile",
+    "promptTouchBody": "Textură, temperatură, greutate.",
+    "promptHear": "Un sunet pe care îl poți auzi chiar acum",
+    "promptHearBody": "Lasă să fie suficient.",
+    "skippable": "Poți sări peste oricare dintre ele.",
+    "noteLabel": "Cum se simte amorțeala în corpul tău azi?",
+    "notePlaceholder": "Fără presiune. Un cuvânt e suficient.",
+    "talkToThera": "Vorbește cu Thera",
+    "thatsEnough": "E suficient",
+    "done": "Ai rămas cu ea. Asta contează.",
+    "howItWorks": "Amorțeala este protectoare, nu o problemă de rezolvat repede. Acestea sunt mici îndemnuri, fără presiune, spre a simți din nou ceva. Observă un lucru, nu forța nimic."
+  },
+  "low": {
+    "headingPlain": "E în regulă să fii abătut.",
+    "headingEmphasis": "Hai doar să fim aici pentru un moment.",
+    "subtitle": "Nu trebuie să te simți mai bine chiar acum. Doar puțin mai puțin singur.",
+    "quote": "Faptul că ești abătut nu înseamnă că e ceva greșit. Înseamnă că ceva a fost greu, iar corpul tău știe asta.",
+    "weightLabel": "Numește greutatea de azi",
+    "weightHint": "Un cuvânt. Nu trebuie să explici.",
+    "weightPlaceholder": "un cuvânt",
+    "careLabel": "Un mic gest de grijă",
+    "careHint": "Apă, căldură, o plimbare scurtă. Doar unul.",
+    "careWater": "Un pahar cu apă",
+    "careWarm": "Ceva cald",
+    "careWalk": "O plimbare scurtă",
+    "careLieDown": "Stai întins zece minute",
+    "helpsLabel": "Scrie ce te-ar ajuta chiar acum",
+    "helpsHint": "Chiar dacă e doar „Nu știu.”",
+    "closingQuote": "Zilele grele trec. Nu trebuie să le grăbești.",
+    "talkToThera": "Vorbește cu Thera",
+    "saveAndSit": "Salvează și rămâi aici",
+    "saving": "Se salvează…",
+    "whatYouSaid": "Ce ai spus",
+    "todayFelt": "Ziua de azi a părut {{weight}}. Ai dus-o, iar acum e scrisă.",
+    "careSaid": "Gestul tău de grijă: {{care}}. Azi, lucrurile mici contează.",
+    "savedNote": "Salvat în jurnalul tău, ca această zi să facă parte din ce urmărește Theralink pentru tine.",
+    "twoMinuteReset": "O resetare de două minute",
+    "seeJournal": "Vezi jurnalul",
+    "howItWorks": "Numești greutatea, alegi un mic gest de grijă și notezi ce te-a ajutat înainte. Nu ca să îți îmbunătățești imediat dispoziția, ci ca să fii azi martorul propriei stări."
+  },
+  "overthinking": {
+    "headingPlain": "Creierul tău se învârte în buclă.",
+    "headingEmphasis": "Hai să întrerupem ciclul.",
+    "subtitle": "Scoate gândurile afară. Apoi rupem bucla.",
+    "quote": "Care este gândul care tot revine? Scrie-l aici. Scoate-l din minte și pune-l pe hârtie.",
+    "placeholder": "Mă tot gândesc la…",
+    "circuitBreak": "Întrerupe circuitul – 60 de secunde",
+    "circuitBreakBody": "Întrerupere fizică a tiparului. Ridică-te, scutură-te.",
+    "talkToThera": "Vorbește cu Thera",
+    "whatsUnderneath": "Ce e dedesubt?",
+    "breakStep1": "Ridică-te.",
+    "breakStep2": "Scutură-ți puternic mâinile.",
+    "breakStep3": "Rotește-ți umerii spre spate, de două ori.",
+    "breakStep4": "Privește ceva din partea cealaltă a camerei.",
+    "breakStep5": "O expirație lungă. Așază-te la loc.",
+    "circuitBreakLabel": "întreruperea circuitului",
+    "thatsEnough": "e suficient",
+    "done": "Bucla este ruptă deocamdată.",
+    "doneBody": "Dacă reîncepe, e normal. Știi cum să o întrerupi.",
+    "writtenLabel": "Ce ai scris",
+    "saveForLater": "Doar salvează asta",
+    "savedToast": "Salvat. Îl găsești în Munca salvată.",
+    "tryExerciseNow": "Încearcă exercițiul de calmare",
+    "savedHeading": "E scris.",
+    "savedBody": "Nu trebuie să rămână în mintea ta chiar acum. Revino la el oricând ești pregătit.",
+    "underneathHeading": "Îți mulțumim că ai mers mai în profunzime.",
+    "underneathBody": "Orice ai găsit, este salvat. Poți relua asta oricând.",
+    "howItWorks": "Scrie-l ca să îl scoți din minte. Apoi, dacă vrei, întreruperea circuitului de 60 de secunde îi dă corpului ceva fizic de făcut în loc să se învârtă în buclă. Scrisul și exercițiul rămân amândouă disponibile; unul nu îl exclude pe celălalt."
+  },
+  "overwhelmed": {
+    "settleHeading": "Hai mai întâi să încetinim respirația.",
+    "offloadHeadingPlain": "Lasă câteva",
+    "offloadHeadingEmphasis": "lucruri",
+    "offloadHeadingTail": "aici jos",
+    "planHeading": "Începe de aici.",
+    "parkedHeading": "E lăsat jos.",
+    "settleSubtitle": "Nimic de decis. Doar urmează cercul.",
+    "offloadSubtitle": "Scrie ce te apasă. Theralink va alege cu ce să începi.",
+    "breatheInLabel": "Inspiră…",
+    "hold": "Ține",
+    "breatheOutLabel": "Expiră…",
+    "skipAhead": "Sari înainte",
+    "placeholder": "câte un lucru pe fiecare rând…",
+    "addAnother": "Adaugă altul…",
+    "tellMeWhereToStart": "Spune-mi de unde să încep",
+    "orLeaveItDone": "Sau doar lasă-l aici și gata",
+    "thinkingLabel": "Găsim singurul lucru care contează cel mai mult…",
+    "theOneToHold": "Lucrul de ținut azi",
+    "yourNextStep": "Următorul tău pas",
+    "okayStartThere": "Bine, încep de acolo",
+    "somethingElseWrite": "Altceva în schimb – scrie despre asta",
+    "backToList": "Înapoi la listă",
+    "parkedBody": "Nu trebuie să mai ridici nimic din toate astea în seara asta.",
+    "pageMeta": {
+      "title": "Lasă câteva lucruri jos. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Acordă cinci minute primei părți mici din „{{pick}}”. Nimic altceva azi.",
+      "stepDefault": "Bea un pahar cu apă, apoi fă singurul lucru care este deja în fața ta.",
+      "why": "Puțin este suficient chiar acum."
+    },
+    "howItWorks": "Mai întâi o respirație lentă, ritmată, în timp ce cercul crește și se micșorează. Nu trebuie să te gândești la nimic. Apoi vei descărca ce te apasă, iar noi te vom ajuta să alegi un singur lucru cu care să începi."
+  },
+  "spiralling": {
+    "heading": "Hai să încetinim asta împreună",
+    "breatheIn": "inspiră",
+    "hold": "ține",
+    "breatheOut": "expiră",
+    "extendAria": "Prelungește cu patru runde",
+    "roundLabel": "runda {{round}} din {{target}} – atinge cercul pentru mai multe",
+    "tryGrounding": "Încearcă mai bine ancorarea",
+    "talkToThera": "Vorbește cu Thera",
+    "done": "Au fost {{target}} runde.",
+    "doneBody": "Observă-ți umerii. Observă-ți maxilarul.",
+    "howItWorks": "Aceasta este respirația 4-7-8. Inspiră timp de 4, ține timp de 7, expiră timp de 8. Expirația lungă îți încetinește ritmul cardiac și îi spune corpului că e în siguranță să iasă din spirală."
+  },
+  "grief": {
+    "heading": "Doliul vine în valuri, nu în etape",
+    "subtitle": "azi ar putea fi mai greu, mai ușor sau ciudat. toate sunt permise.",
+    "quote": "Nu trebuie să faci nimic aici. Dar, dacă vrei, te așteaptă trei lucruri mici.",
+    "memoryTitle": "Stai cu o amintire",
+    "memoryBody": "O fotografie, un miros, un moment la care ar fi râs.",
+    "letterTitle": "Scrie-i ceva",
+    "letterBody": "O scrisoare netrimisă. Rămâne privată, doar pentru tine.",
+    "breatheTitle": "Respiră prin acest val",
+    "breatheBody": "90 de secunde de respirație lentă, conștientă.",
+    "talkToThera": "Vorbește cu Thera",
+    "footer": "sau stai aici. lumânarea este suficientă.",
+    "howItWorks": "Doliul nu se repară, doar se traversează. Alege ce pare posibil chiar acum. Să stai cu o amintire, să scrii ce nu ai apucat să spui sau doar să respiri un minut.",
+    "checkInCta": "Cum mă simt acum?"
+  },
+  "cant_sleep": {
+    "headingPlain": "Noaptea e lungă.",
+    "headingEmphasis": "Hai să o facem mai blândă.",
+    "subtitle": "Nu trebuie să forțezi somnul. Hai să ne apropiem încet de el.",
+    "quote": "Lasă gândurile aici. Noaptea nu are nevoie să rezolvi nimic.",
+    "progressNote": "Ai făcut {{count}} din {{total}}. Urmează: {{next}}.",
+    "toolBreathLabel": "Respirația 4-7-8 pentru somn",
+    "toolBreathBody": "Ritmul care semnalează odihna",
+    "toolDumpLabel": "Golește-ți mintea înainte de culcare",
+    "toolDumpBody": "Golește-ți mintea pe hârtie",
+    "toolScanLabel": "Scanare corporală, încet",
+    "toolScanBody": "Din cap până în picioare. Lasă fiecare parte să se odihnească.",
+    "doneSuffix": " · gata",
+    "talkToThera": "Vorbește cu Thera",
+    "justBreathe": "Doar respiră",
+    "breatheIn": "inspiră",
+    "hold": "ține",
+    "breatheOut": "expiră",
+    "roundOf6": "runda {{round}} din 6",
+    "thatsEnough": "e suficient",
+    "brainDumpHeading": "Lasă gândurile aici.",
+    "brainDumpBody": "Noaptea nu are nevoie să rezolvi nimic. Totul rămâne pe acest ecran.",
+    "brainDumpPlaceholder": "Orice e încă treaz în mintea ta…",
+    "leaveItHere": "Lasă-l aici pentru noaptea asta",
+    "bodyScanLabel": "scanare corporală",
+    "letPartRest": "Lasă {{part}} să se odihnească.",
+    "scanProgress": "{{current}} din {{total}} · nimic de făcut decât să observi",
+    "scanPart1": "fruntea",
+    "scanPart2": "maxilarul",
+    "scanPart3": "umerii",
+    "scanPart4": "brațele și mâinile",
+    "scanPart5": "pieptul",
+    "scanPart6": "stomacul",
+    "scanPart7": "șoldurile",
+    "scanPart8": "picioarele",
+    "scanPart9": "tălpile",
+    "done": "E suficient pentru noaptea asta.",
+    "doneBody": "Lasă-ți ochii să se închidă când vor ei.",
+    "howItWorks": "Trei instrumente lente pentru o minte care nu se oprește: respirația ritmată, notarea a ceea ce se repetă în buclă sau o scanare corporală care îți plimbă atenția prin fiecare parte a corpului până devine destul de grea ca să se odihnească."
+  },
+  "ground": {
+    "sense5Name": "lucruri pe care le poți vedea",
+    "sense5Hint": "numește-le cu voce tare, dacă poți",
+    "sense4Name": "lucruri pe care le poți atinge",
+    "sense4Hint": "simte-le încet, pe fiecare",
+    "sense3Name": "lucruri pe care le poți auzi",
+    "sense3Hint": "sunete apropiate, sunete îndepărtate",
+    "sense2Name": "lucruri pe care le poți mirosi",
+    "sense2Hint": "sau amintește-ți un miros",
+    "sense1Name": "lucru pe care îl poți gusta",
+    "sense1Hint": "o respirație, un gust",
+    "headingPlain": "Revino în",
+    "headingEmphasis": "corpul tău",
+    "countdown": "5. 4. 3. 2. 1. cât de încet ai nevoie.",
+    "tapWhenReady": "Atinge când ești pregătit ›",
+    "tapToContinue": "atinge cardul evidențiat ca să continui",
+    "done": "Ești aici.",
+    "coldWater": "Apă rece",
+    "talkToThera": "Vorbește cu Thera",
+    "howItWorks": "Tehnica 5-4-3-2-1: numește 5 lucruri pe care le poți vedea, 4 pe care le poți atinge, 3 pe care le poți auzi, 2 pe care le poți mirosi, 1 pe care îl poți gusta. În această ordine. Trecerea prin simțuri îți scoate atenția din minte și o readuce în încăpere."
+  },
+  "faraway": {
+    "heading": "Hai să găsim drumul înapoi, încet",
+    "subtitle": "nu te grăbi. ești aici. câte o ancoră pe rând.",
+    "anchor01Label": "Ancora 01",
+    "anchor01Prompt": "Numește unde ești.",
+    "anchor01Placeholder": "Sunt în…",
+    "anchor02Label": "Ancora 02",
+    "anchor02Prompt": "Găsește o senzație puternică.",
+    "anchor02Body": "Apă rece. Un gust puternic. Apasă-ți tălpile în podea.",
+    "anchor02Placeholder": "Ce ai observat?",
+    "anchor03Label": "Ancora 03",
+    "anchor03Prompt": "O propoziție care e adevărată chiar acum.",
+    "anchor03Placeholder": "Sunt aici. Acum este acum.",
+    "slowBodyScan": "Scanare corporală lentă",
+    "talkToThera": "Vorbește cu Thera",
+    "stepProgress": "Pasul {{current}} din {{total}}",
+    "skipStep": "Sari peste acest pas",
+    "continueStep": "Continuă",
+    "howItWorks": "Trei ancore mici înapoi în încăpere: numește unde ești, observă un lucru care este încă adevărat și scrie-l. Disocierea scade atunci când simțurile au ceva real de care să se țină."
+  },
+  "anger": {
+    "menuHeadingPlain": "Furia este",
+    "menuHeadingStrong": "informație",
+    "menuHeadingTail": ". Hai să o punem în mișcare.",
+    "menuSubtitle": "nu trebuie să fii calm. trebuie să fii în siguranță.",
+    "menuQuote": "Ceva a trecut o limită. Corpul tău îți spune că a contat.",
+    "moveTitle": "Las-o să treacă prin corp",
+    "moveBody": "90 de secunde. pumni, respirație, mișcare.",
+    "writeTitle": "Scrie ce nu poți spune",
+    "writeBody": "privat. nu vede nimeni asta.",
+    "underneathTitle": "Ce e dedesubt?",
+    "underneathBody": "după ce trece căldura. durere, frică, neputință.",
+    "talkToThera": "Vorbește cu Thera",
+    "needSpace": "Am nevoie doar de spațiu",
+    "movePrompt1": "strânge pumnii. strânge",
+    "movePrompt2": "eliberează. expiră puternic",
+    "movePrompt3": "scutură-ți mâinile",
+    "movePrompt4": "apasă-ți tălpile în podea",
+    "movePrompt5": "o respirație mare",
+    "restBreathe": "odihnește-te. respiră.",
+    "stop": "Oprește",
+    "writeDisclaimer": "asta nu părăsește niciodată dispozitivul tău. nu se salvează nimic.",
+    "writePlaceholder": "spune tot. nu e nimeni aici.",
+    "clearAndClose": "șterge și închide",
+    "whatsUnderneathArrow": "ce e dedesubt? →",
+    "stepProgress": "Pasul {{current}} din {{total}}",
+    "skipStep": "Sari peste acest pas",
+    "underneathHeading": "Sub căldură – ce mai e acolo?",
+    "underneathWord1": "durere",
+    "underneathWord2": "frică",
+    "underneathWord3": "neputință",
+    "underneathWord4": "doliu",
+    "underneathWord5": "rușine",
+    "underneathWord6": "nevoie neîmplinită",
+    "namingEnough": "e suficient să numești. nu e nevoie de niciun răspuns.",
+    "howItWorks": "Furia are nevoie de un loc unde să meargă înainte să poată vorbi. Mișcă-ți corpul timp de 90 de secunde, scrie fără să filtrezi sau numește ce se află dedesubt. Oricare pare cel mai adevărat chiar acum.",
+    "imDone": "Am terminat"
+  },
+  "lonely": {
+    "headingPlain": "Singurătatea este o durere reală.",
+    "headingEmphasis": "Hai să nu ne prefacem că nu există.",
+    "subtitle": "Dacă îți lipsește cineva, înseamnă că legătura a contat.",
+    "quote": "Nu ai nevoie de o cameră plină de oameni. Doar de un lucru sincer, spus cu voce tare.",
+    "writeLetterTitle": "Scrie scrisoarea netrimisă",
+    "writeLetterBody": "Celui care îți lipsește cu adevărat. Nu trebuie trimisă niciodată.",
+    "dearPrefix": "Dragă…",
+    "letterPlaceholder": "Ce ai spune dacă nu ar exista consecințe.",
+    "keepItUnsent": "Păstreaz-o aici, netrimisă",
+    "connectionTitle": "O mică conexiune, în viața reală",
+    "connectionBody": "Trimite un mesaj cuiva cu care nu ai mai vorbit de ceva vreme. Fără un scop anume. Două rânduri sunt de ajuns.",
+    "sitInCircle": "Sau stai alături de alți oameni într-un Cerc",
+    "talkToThera": "Vorbește cu Thera",
+    "talkToTheraBody": "Nu înlocuiește o conexiune reală. Doar o prezență chiar acum.",
+    "enoughForNow": "e suficient pentru acum",
+    "done": "Ai spus-o undeva. Nu e puțin lucru.",
+    "howItWorks": "Trei pași, făcuți pe rând: scrie ce i-ai spune cuiva, chiar dacă nu trimiți niciodată; apoi caută o mică conexiune în viața reală; apoi vorbește despre asta cu Thera, mereu aici după aceea. Sari înainte oricând ai nevoie.",
+    "stepProgress": "Pasul {{current}} din {{total}}",
+    "skipStep": "Sari peste acest pas"
+  },
+  "panicky": {
+    "headingPlain": "Corpul tău a tras alarma.",
+    "headingEmphasis": "Hai să îl aducem înapoi.",
+    "subtitle": "Este ceva fizic. Îl tratăm mai întâi fizic.",
+    "quote": "Panica este o alarmă falsă. Dar corpul nu știe asta încă. Ajută-l să se simtă în siguranță.",
+    "anchor1Label": "Apă rece pe față sau pe încheieturi",
+    "anchor1Body": "Activează reflexul de scufundare. Încetinește ritmul cardiac. Fă asta mai întâi.",
+    "anchor2Label": "Apasă-ți puternic tălpile în podea",
+    "anchor2Body": "Simte pământul. Ești în siguranță fizic chiar acum.",
+    "anchor3Label": "Expiră mai mult decât inspiri",
+    "anchor3Body": "Inspiră 4. Expiră 8. Repetă până trece valul.",
+    "breathInCount": "inspiră… 4",
+    "breathOutCount": "expiră… 8",
+    "doneNext": "Gata, următorul",
+    "waveIsPassing": "Valul trece",
+    "closingQuote": "Valul va trece. Întotdeauna trece.",
+    "talkToThera": "Vorbește cu Thera",
+    "needGrounding": "Am nevoie de ancorare",
+    "done": "Valul va trece. Întotdeauna trece.",
+    "howItWorks": "Panica este o stare a corpului, nu o problemă de gândire. Aceste trei lucruri acționează direct asupra corpului: răcorește-te, simte-ți tălpile pe pământ, apoi încetinește-ți respirația, în această ordine."
+  },
+  "newMoments": {
+    "doneNext": "Gata, următorul",
+    "skipStep": "Sari peste acest pas",
+    "breatheIn": "Inspiră",
+    "breatheOut": "Expiră",
+    "privateNote": "Doar tu poți vedea asta, dacă nu alegi să o partajezi."
+  },
+  "racing_heart": {
+    "headingPlain": "Inima îți bate repede.",
+    "headingEmphasis": "Hai să o încetinim împreună.",
+    "subtitle": "Patru pași scurți. Aproximativ două minute.",
+    "safety": "Dacă ai durere sau presiune în piept, nu îți poți trage răsuflarea sau simți că leșini, sună acum la serviciile de urgență.",
+    "safetyLink": "Obține ajutor urgent",
+    "howItWorks": "Bătăile rapide ale inimii sunt o reacție frecventă la stres. Când expiri mai mult decât inspiri, îi spui corpului că este în siguranță, iar inima se încetinește de obicei în câteva minute.",
+    "step1Label": "Pune o mână pe piept",
+    "step1Body": "Simte-o cum bate. Nu trebuie să schimbi nimic încă, doar observ-o.",
+    "step2Label": "Expiră încet, ca printr-un pai",
+    "step2Body": "Inspiră pe nas timp de 4. Expiră prin buze timp de 6. Urmează cercul câteva runde.",
+    "step3Label": "Coboară-ți umerii și relaxează-ți maxilarul",
+    "step3Body": "Lasă umerii să cadă. Descleștează dinții. Deschide palmele.",
+    "step4Label": "Observă cum se liniștește",
+    "step4Body": "Inima ta nu trebuie să fie calmă, doar puțin mai lentă. Continuă să expiri lung cât timp ai nevoie.",
+    "finish": "Se încetinește",
+    "done": "Corpul tău se liniștește. Bravo că ai rămas cu asta."
+  },
+  "restless": {
+    "headingPlain": "Nu poți sta locului.",
+    "headingEmphasis": "Hai să îi dăm acelei energii un loc unde să meargă.",
+    "subtitle": "Mai întâi mișcă-te, apoi alege un lucru mic de făcut.",
+    "howItWorks": "Neliniștea este energie care nu are unde să meargă. Puțină mișcare intenționată consumă o parte din ea, iar numirea unui pas următor îi dă restului o direcție.",
+    "step1Label": "Scutură-ți mâinile și brațele",
+    "step1Body": "Scutură-le relaxat timp de aproximativ 20 de secunde. E normal să te simți puțin caraghios.",
+    "step2Label": "Împinge într-un perete",
+    "step2Body": "Apasă ambele palme în perete cât de tare poți timp de 10 secunde, apoi relaxează-te. Fă asta de trei ori.",
+    "step3Label": "Fă zece pași lenți",
+    "step3Body": "Mergi încet, intenționat. Simte-ți călcâiul, apoi degetele, la fiecare pas.",
+    "step4Label": "Alege un lucru mic de făcut în continuare",
+    "step4Body": "Ceva ce poți începe în următoarele cinci minute. Păstrează-l mic.",
+    "step4Placeholder": "În continuare, voi…",
+    "finish": "Sunt pregătit",
+    "done": "O parte din acea energie are acum unde să meargă."
+  },
+  "self_doubt": {
+    "headingPlain": "Te îndoiești de tine.",
+    "headingEmphasis": "Hai să privim gândul mai de aproape.",
+    "subtitle": "Scrie-l, verifică-l, apoi răspunde-i cu blândețe.",
+    "howItWorks": "Îndoiala de sine sună sigur, dar este un gând, nu un fapt. Când îl scrii, pui puțină distanță între tine și el, ca să îl poți verifica așa cum ai face-o pentru cineva la care ții.",
+    "step1Label": "Ce spune îndoiala?",
+    "step1Body": "Scrie-o exact cum sună în mintea ta.",
+    "step1Placeholder": "Nu sunt suficient de bun ca să…",
+    "step2Label": "Este un fapt sau un sentiment?",
+    "step2Body": "Sentimentul că nu ești suficient de bun este real și doare. Nu este o dovadă că nu ești. Citește-ți din nou cuvintele ca pe un sentiment.",
+    "step3Label": "Ce i-ai spune unui prieten?",
+    "step3Body": "Dacă un prieten ți-ar spune asta despre el, ce i-ai răspunde?",
+    "step3Placeholder": "I-aș spune…",
+    "step4Label": "Un lucru pe care l-ai făcut și care contează",
+    "step4Body": "Ceva ce ai reușit, ai învățat sau ai depășit, oricât de mic.",
+    "step4Placeholder": "Am…",
+    "finish": "E suficient pentru acum",
+    "done": "Îndoiala este tot un gând. I-ai răspuns."
+  },
+  "sensory_overload": {
+    "headingPlain": "Totul e prea zgomotos și prea luminos.",
+    "headingEmphasis": "Hai să reducem stimulii.",
+    "subtitle": "Redu ce intră, apoi lasă-ți corpul să se liniștească.",
+    "howItWorks": "Când există mai mult sunet, lumină sau mișcare decât poate procesa creierul tău, acesta le tratează ca pe o amenințare. Reducerea stimulilor, urmată de o respirație lentă, îi permite sistemului nervos să se calmeze.",
+    "step1Label": "Redu stimulii",
+    "step1Body": "Dă sunetul mai încet, redu luminozitatea ecranului sau a luminilor ori pune-ți căștile, dacă ai.",
+    "step2Label": "Găsește un loc mai liniștit",
+    "step2Body": "O altă cameră, o baie sau afară. Dacă nu te poți mișca, întoarce-te spre un perete sau spre o suprafață simplă.",
+    "step3Label": "Odihnește-ți ochii",
+    "step3Body": "Închide-i sau privește un singur lucru nemișcat. Lasă tot restul să devină neclar.",
+    "step4Label": "Respirații lente și liniștite",
+    "step4Body": "Inspiră 4, expiră 6. Urmează cercul până când lucrurile par puțin mai puțin intense.",
+    "finish": "Pare mai liniștit",
+    "done": "Intră mai puțin. Puțin mai mult loc de respirat."
+  },
+  "settle": {
+    "after": "Observă asta. Corpul tău este acum puțin mai lent.",
+    "intro": "Înainte să pleci, trei respirații lente cu cercul.",
+    "in": "Inspiră…",
+    "out": "și expiră încet",
+    "count": "Respirația {{n}} din {{total}}",
+    "continue": "Continuă",
+    "skip": "Sari peste respirație"
+  }
+}
