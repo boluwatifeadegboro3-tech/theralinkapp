@@ -1,0 +1,851 @@
+{
+  "nav": {
+    "home": "መነሻ",
+    "dashboard": "ዳሽቦርድ",
+    "tracks": "ትራኮች",
+    "circles": "ክበቦች",
+    "skills": "ክህሎቶች",
+    "getHelp": "እርዳታ ያግኙ",
+    "thera": "Thera AI",
+    "profile": "መገለጫ",
+    "logout": "ውጣ",
+    "login": "ግባ",
+    "signup": "ይመዝገቡ",
+    "findTherapist": "ቴራፒስት ያግኙ",
+    "therapistPortal": "የቴራፒስት መግቢያ",
+    "moderation": "ቁጥጥር",
+    "admin": "አስተዳዳሪ",
+    "enterprise": "ድርጅት",
+    "checkIn": "ምልከታ",
+    "clients": "ደንበኞች",
+    "org": "ድርጅት",
+    "moderate": "ተቆጣጠር",
+    "back": "ተመለስ",
+    "crisis": "ቀውስ",
+    "resources": "መረጃዎች",
+    "console": "መቆጣጠሪያ",
+    "applyTherapist": "ቴራፒስት ለመሆን ያመልክቱ",
+    "growth": "የእኔ እድገት",
+    "reflections": "ማሰላሰሎች",
+    "progress": "እድገት",
+    "history": "ታሪክ",
+    "getHelpNow": "አሁኑኑ እርዳታ ያግኙ",
+    "menu": "ምናሌ",
+    "getSupportNow": "አሁኑኑ ድጋፍ ያግኙ",
+    "getSupportHint": "የእርዳታ መስመሮች እና የማረጋጊያ መሣሪያዎች",
+    "support": "ድጋፍ",
+    "more": "ተጨማሪ"
+  },
+  "myTherapist": {
+    "toggleDetailsAriaLabel": "የቴራፒስት ዝርዝሮችን አሳይ/ደብቅ",
+    "title": "የእኔ ቴራፒስት",
+    "connected": "ተገናኝቷል",
+    "invitePending": "ግብዣው በመጠባበቅ ላይ",
+    "connectionRequest": "የቴራፒስት ግንኙነት ጥያቄ",
+    "wantsToConnect": "{{name}} ከእርስዎ ጋር መገናኘት ይፈልጋሉ",
+    "aTherapist": "አንድ ቴራፒስት",
+    "accept": "ተቀበል",
+    "decline": "አትቀበል",
+    "acceptInvite": "ግብዣውን ተቀበል",
+    "connectionAccepted": "የቴራፒስት ግንኙነቱ ተቀባይነት አግኝቷል!",
+    "inviteDeclined": "ግብዣው ውድቅ ተደርጓል",
+    "acceptFailedDescription": "ግብዣውን መቀበል አልተቻለም።",
+    "declineFailedDescription": "ግብዣውን ውድቅ ማድረግ አልተቻለም።",
+    "inviteReceived": "የቴራፒስት ግብዣ ደርሷል",
+    "inviteDesc": "{{name}} እንዲገናኙ ጋብዘዎታል። የቴራፒ ጉዞዎን ለመጀመር ይቀበሉ።",
+    "viewDashboard": "የቴራፒስት ዳሽቦርድን ይመልከቱ",
+    "messageBtn": "ለቴራፒስቱ መልእክት ይላኩ",
+    "exercises": "የእኔ ልምምዶች",
+    "sessions": "ክፍለ-ጊዜዎች",
+    "noExercises": "እስካሁን የተመደቡ ልምምዶች የሉም",
+    "noSessions": "የታቀዱ የቪዲዮ ክፍለ-ጊዜዎች የሉም",
+    "backToDashboard": "ወደ ዳሽቦርድ ተመለስ",
+    "noConnection": "ምንም ቴራፒስት አልተገናኘም",
+    "noConnectionDesc": "ንቁ የቴራፒስት ግንኙነት የለዎትም። ከዳሽቦርድዎ ግብዣ ይቀበሉ።",
+    "defaultName": "የእርስዎ ቴራፒስት",
+    "connectedSince": "ከ{{date}} ጀምሮ ተገናኝቷል",
+    "dueDate": "የማብቂያ ቀን {{date}}",
+    "statusCompleted": "ተጠናቋል",
+    "statusInProgress": "በሂደት ላይ",
+    "statusPending": "በመጠባበቅ ላይ",
+    "invitationPending": "ግብዣው በመጠባበቅ ላይ ነው",
+    "invitationPendingDesc": "ከ{{name}} ጋር ለመገናኘት ያቀረቡት ጥያቄ እንዲቀበሉት እየጠበቀ ነው። ሲቀበሉ እዚህ መልእክት መላክ እና ክፍለ-ጊዜዎችን ማስያዝ ይችላሉ።",
+    "myTherapists": "የእኔ ቴራፒስቶች",
+    "disconnect": "ግንኙነቱን አቋርጥ",
+    "disconnecting": "ግንኙነቱን በማቋረጥ ላይ…",
+    "disconnectConfirmTitle": "ከ{{name}} ጋር ያለውን ግንኙነት ያቋርጡ?",
+    "disconnectConfirmDesc": "ከእንግዲህ ምልከታዎችን፣ የቤት ሥራዎችን ወይም መልእክቶችን ከዚህ ቴራፒስት ጋር አያጋሩም። በኋላ በግብዣ እንደገና መገናኘት ይችላሉ። ይህ መለያዎን ወይም ውሂብዎን አይሰርዝም።",
+    "keepConnection": "ግንኙነቱን አቆይ",
+    "couldNotDisconnect": "ግንኙነቱን ማቋረጥ አልተቻለም",
+    "disconnected": "ግንኙነቱ ተቋርጧል",
+    "disconnectedDesc": "ከእንግዲህ ከዚህ ቴራፒስት ጋር አልተገናኙም።",
+    "yourPendingRequests": "በመጠባበቅ ላይ ያሉ ጥያቄዎችዎ",
+    "awaitingTherapist": "ቴራፒስቱን በመጠበቅ ላይ",
+    "cancelling": "በመሰረዝ ላይ…",
+    "requestCancelled": "ጥያቄው ተሰርዟል",
+    "couldNotCancelRequest": "ጥያቄውን መሰረዝ አልተቻለም።",
+    "availability": "የሚገኙበት ጊዜ",
+    "start": "ጀምር",
+    "markComplete": "እንደተጠናቀቀ ምልክት አድርግ",
+    "useAvailabilityTab": "ክፍለ-ጊዜ ለመጠየቅ «የሚገኙበት ጊዜ» የሚለውን ትር ይጠቀሙ።",
+    "selectSlotDesc": "ከ{{name}} ጋር ክፍለ-ጊዜ ለመጠየቅ ከታች የሚገኝ ጊዜ ይምረጡ።",
+    "noAvailability": "እስካሁን የሚገኙበት ጊዜ አልተዘጋጀም። ቴራፒስትዎ መርሐ-ግብራቸውን እንዲያዘምኑ ይጠይቁ።",
+    "request": "ጠይቅ",
+    "requestSession": "ክፍለ-ጊዜ ይጠይቁ",
+    "proposedTime": "የታቀደ ጊዜ፦",
+    "addNotePlaceholder": "ለቴራፒስትዎ ማስታወሻ ያክሉ (አማራጭ)…",
+    "sendRequest": "ጥያቄውን ላክ",
+    "completeAssignment": "የቤት ሥራውን አጠናቅቅ",
+    "completionNotePlaceholder": "ማንኛውንም ማሰላሰል ወይም ማስታወሻ ያጋሩ (አማራጭ)…",
+    "requestConfirmSoon": "ቴራፒስትዎ በቅርቡ ያረጋግጣሉ።",
+    "assignmentCompleted": "የቤት ሥራው ተጠናቋል!",
+    "couldNotCompleteAssignment": "የቤት ሥራውን ማጠናቀቅ አልተቻለም።",
+    "couldNotSubmitRequest": "ጥያቄውን ማስገባት አልተቻለም።",
+    "genericError": "ስህተት",
+    "messageTherapist": "ለቴራፒስትዎ መልእክት ይላኩ",
+    "requestReschedule": "የቀጠሮ ለውጥ ይጠይቁ",
+    "reschedulingSession": "በ{{date}} ያለውን ክፍለ-ጊዜዎን እንደገና በማቀድ ላይ። ከታች አዲስ ጊዜ ይምረጡ።",
+    "cancelReschedule": "ሰርዝ",
+    "loadErrorDescription": "የቴራፒስት ግንኙነትዎን በመጫን ላይ የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "actions": {
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "continue": "ቀጥል",
+    "back": "ተመለስ",
+    "next": "ቀጣይ",
+    "submit": "አስገባ",
+    "close": "ዝጋ",
+    "edit": "አርትዕ",
+    "delete": "ሰርዝ",
+    "loading": "በመጫን ላይ...",
+    "tryAgain": "እንደገና ይሞክሩ"
+  },
+  "errors": {
+    "generic": "የሆነ ችግር ተፈጥሯል",
+    "networkError": "የአውታረ መረብ ስህተት። እባክዎ ግንኙነትዎን ያረጋግጡ።",
+    "unauthorized": "ይህን እርምጃ ለመውሰድ ፈቃድ የለዎትም።",
+    "completionNotSaved": "ያ በደህንነት ታሪክዎ ውስጥ አልተቀመጠም። በዚህ እርምጃ ላይ ያለዎት እድገት አሁንም ተመዝግቧል።",
+    "feedbackNotSaved": "ያ አስተያየት አልተቀመጠም። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "time": {
+    "today": "ዛሬ",
+    "yesterday": "ትናንት",
+    "daysAgo": "ከ{{count}} ቀናት በፊት",
+    "weeksAgo": "ከ{{count}} ሳምንታት በፊት",
+    "monthsAgo": "ከ{{count}} ወራት በፊት"
+  },
+  "disclaimer": {
+    "title": "አስፈላጊ ማሳሰቢያ",
+    "text": "Theralink የባለሙያ የአእምሮ ጤና ሕክምና ምትክ አይደለም። ቀውስ ውስጥ ከሆኑ፣ እባክዎ አፋጣኝ እርዳታ ይጠይቁ።"
+  },
+  "footer": {
+    "brandTagline": "በክፍለ-ጊዜዎች መካከል ድጋፍ",
+    "colClients": "ለደንበኞች",
+    "colTherapists": "ለቴራፒስቶች",
+    "colLegal": "ሕጋዊ",
+    "linkHowItWorks": "እንዴት እንደሚሠራ",
+    "linkFaq": "ተደጋግመው የሚጠየቁ ጥያቄዎች",
+    "linkGetStarted": "ይጀምሩ",
+    "linkTherapistPage": "ቴራፒስት ይሁኑ",
+    "linkTherapistHowItWorks": "እንዴት እንደሚሠራ",
+    "linkTherapistPricing": "ዋጋ",
+    "linkEarlyAccess": "ቀደምት መዳረሻ",
+    "linkTrustCentre": "የእምነት ማዕከል",
+    "linkOfficialTheralink": "ይፋዊ Theralink",
+    "linkSecurityPrivacy": "ደህንነት እና ግላዊነት",
+    "linkClinicalEvidence": "ክሊኒካዊ ማስረጃ",
+    "linkAiTransparency": "የAI ግልጽነት",
+    "linkPrivacyPolicy": "የግላዊነት ፖሊሲ",
+    "linkTerms": "የአጠቃቀም ውሎች",
+    "linkGdpr": "የGDPR መግለጫ",
+    "linkDpia": "DPIA",
+    "linkIncidentResponse": "የአደጋ ምላሽ",
+    "builtFor": "ለቴራፒስቶች እና ለደንበኞቻቸው የተገነባ · ዩናይትድ ኪንግደም",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "ዩኬ",
+    "linkMentalHealthApp": "ስለ መተግበሪያው"
+  },
+  "questionnaire": {
+    "somethingElse": "ሌላ ነገር...",
+    "tellUsMore": "የበለጠ ይንገሩን...",
+    "selectAllThatApply": "የሚመለከቱትን ሁሉ ይምረጡ",
+    "continueToSignUp": "ወደ ምዝገባ ይቀጥሉ",
+    "applyAsTherapist": "እንደ ቴራፒስት ያመልክቱ",
+    "continue": "ቀጥል",
+    "skip": "ዝለል",
+    "stepOf": "{{current}} ከ{{total}}",
+    "professionalPath": "🌿 በባለሙያ መንገድ ላይ ነዎት። እንደ ቴራፒስት እናዘጋጅዎታለን",
+    "alreadyHaveAccount": "አስቀድመው መለያ አለዎት? ይግቡ",
+    "charCount": "{{current}}/{{max}}",
+    "previousStep": "ያለፈው ደረጃ"
+  },
+  "aria": {
+    "sendFeedback": "አስተያየት ላክ",
+    "dismissInstallPrompt": "የመጫኛ ጥያቄውን አሰናብት",
+    "mainNavigation": "ዋና አሰሳ",
+    "circleActions": "የክበብ እርምጃዎች",
+    "reportCircle": "በዚህ ክበብ ላይ ችግርን ሪፖርት ያድርጉ",
+    "theralinkHome": "የTheralink መነሻ",
+    "userActions": "የተጠቃሚ እርምጃዎች",
+    "settings": "ቅንብሮች",
+    "dashboardInsights": "የዳሽቦርድ ግንዛቤዎች",
+    "dismiss": "አሰናብት",
+    "dismissBanner": "ሰንደቁን አሰናብት",
+    "notificationList": "የማሳወቂያዎች ዝርዝር",
+    "toggleMenu": "ምናሌውን ክፈት/ዝጋ",
+    "featureInfo": "የባህሪ መረጃ",
+    "toggleSidebar": "የጎን አሞሌውን ክፈት/ዝጋ",
+    "pagination": "ገጽ መቀየሪያ",
+    "previousPage": "ወደ ቀዳሚው ገጽ ሂድ",
+    "nextPage": "ወደ ቀጣዩ ገጽ ሂድ",
+    "breadcrumb": "የአሰሳ ዱካ",
+    "closeNotification": "ማሳወቂያውን ዝጋ"
+  },
+  "pagination": {
+    "previous": "ያለፈው",
+    "next": "ቀጣይ",
+    "morePages": "ተጨማሪ ገጾች"
+  },
+  "dashboardHeader": {
+    "notOkayRightNow": "አሁን ደህና አይደሉም?",
+    "therapistConsoleAriaLabel": "የቴራፒስት መቆጣጠሪያ",
+    "adminConsoleAriaLabel": "የአስተዳዳሪ መቆጣጠሪያ",
+    "openMenuAriaLabel": "ምናሌውን ክፈት",
+    "settings": "ቅንብሮች",
+    "signOut": "ውጣ"
+  },
+  "installPrompt": {
+    "inlineTitle": "መተግበሪያውን በስልክዎ ላይ ይጫኑ",
+    "iosInstructions": "ለፈጣን መዳረሻ፣ ከመስመር ውጭም ቢሆን፣ <1>አጋራ</1>ን ይንኩ ከዚያም <2>«ወደ መነሻ ማያ ገጽ አክል»</2>ን ይንኩ።",
+    "androidInstruction": "ለፈጣን መዳረሻ መተግበሪያውን በመሣሪያዎ ላይ ይጫኑ። ከመስመር ውጭም ይሠራል።",
+    "floatingTitle": "Theralinkን ወደ ስልክዎ ያክሉ",
+    "floatingDescription": "ለፈጣን መዳረሻ መተግበሪያውን በመነሻ ማያ ገጽዎ ላይ ይጫኑ። ከመስመር ውጭም ይሠራል።",
+    "install": "ጫን",
+    "notNow": "አሁን አይደለም"
+  },
+  "seo": {
+    "landing": {
+      "title": "ለዘመናዊ የአእምሮ ጤና እንክብካቤ የሚሆን የአሠራር ሥርዓት",
+      "description": "ለሁሉም ሰው የአእምሮ ደህንነት ድጋፍ። ለግለሰቦች ነፃ የማረጋጊያ መሣሪያዎች እና የተመሩ ፕሮግራሞች፣ ለቴራፒስቶች በክፍለ-ጊዜዎች መካከል እንክብካቤ፣ እና ለድርጅቶች የተዋቀረ ድጋፍ።"
+    },
+    "auth": {
+      "title": "ይግቡ ወይም መለያ ይፍጠሩ",
+      "description": "ስሜትን ወደ ማረጋጋት እና የአእምሮ ግልጽነት የሚያደርሰውን ጉዞዎን ለመጀመር ወደ Theralink መለያዎ ይግቡ ወይም አዲስ ይፍጠሩ።"
+    },
+    "dashboard": {
+      "title": "የእርስዎ ዳሽቦርድ",
+      "description": "የቴራፒ መሣሪያዎች፣ የተመሩ ፕሮግራሞች፣ የባለሙያ ድጋፍ እና ግላዊ ቀጣይ እርምጃዎች መኖሪያዎ።"
+    },
+    "checkIn": {
+      "title": "ዕለታዊ ምልከታ",
+      "description": "Theralink ለእርስዎ ትክክለኛውን መሣሪያ፣ ፕሮግራም ወይም ድጋፍ እንዲጠቁም እንዴት እንዳሉ ለማስተዋል አጭር ቆም ማለት።"
+    },
+    "tracks": {
+      "title": "የተመሩ ትራኮች",
+      "description": "ጭንቀትን፣ ድብርትን፣ መቃጠልን፣ ግንኙነቶችን እና የስሜት ቁጥጥርን የሚሸፍኑ 12 የተዋቀሩ ራስን የመርዳት ትራኮችን ያስሱ።"
+    },
+    "circles": {
+      "title": "የአቻ ድጋፍ ክበቦች",
+      "description": "ተመሳሳይ ጉዞ ላይ ካሉ ሌሎች ጋር ለመገናኘት በአወያይ የሚመሩ የአቻ ድጋፍ ቡድኖችን ይቀላቀሉ። ደህንነቱ የተጠበቀ፣ የተዋቀረ እና ደጋፊ።"
+    },
+    "skillLibrary": {
+      "title": "የክህሎት ቤተ-መጽሐፍት",
+      "description": "ለአተነፋፈስ፣ ራስን ለማረጋጋት፣ ለስሜት ቁጥጥር እና በሌላ መንገድ ለማሰብ የመቋቋሚያ ክህሎቶችን ያስሱ እና ይለማመዱ።"
+    },
+    "getHelp": {
+      "title": "አሁኑኑ እርዳታ ያግኙ",
+      "description": "ወዲያውኑ ድጋፍ ሲያስፈልግዎ የቀውስ ጊዜ መረጃዎችን፣ የአደጋ ጊዜ አድራሻዎችን እና አፋጣኝ የማረጋጊያ ዘዴዎችን ያግኙ።"
+    },
+    "emergencyCalm": {
+      "title": "የአደጋ ጊዜ ማረጋጊያ",
+      "description": "በጭንቀት ጊዜያት ስሜትዎን ለማረጋጋት የሚረዱ የተመሩ የአተነፋፈስ፣ የማረጋጊያ እና የሰውነት ቅኝት ልምምዶች።"
+    },
+    "supportChat": {
+      "title": "የAI ድጋፍ ውይይት",
+      "description": "በአእምሮዎ ያለውን ከደጋፊው የAI ጓደኛችን ጋር ይነጋገሩ። ግላዊ መመሪያ እና የመቋቋሚያ ስልቶችን ያግኙ።"
+    },
+    "profile": {
+      "title": "የእርስዎ መገለጫ እና ቅንብሮች",
+      "description": "የመለያ ቅንብሮችዎን፣ ምርጫዎችዎን፣ ግቦችዎን እና የግላዊነት አማራጮችዎን ያስተዳድሩ።"
+    },
+    "questionnaire": {
+      "title": "እርስዎን ማወቅ",
+      "description": "የTheralink ተሞክሮዎን ግላዊ እንድናደርግ ለመርዳት ጥቂት ጥያቄዎችን ይመልሱ።"
+    },
+    "onboarding": {
+      "title": "እንኳን ወደ Theralink በደህና መጡ",
+      "description": "ግላዊ የስሜት ደህንነት ጉዞዎን ለመጀመር ማዋቀሩን ያጠናቅቁ።"
+    },
+    "journal": {
+      "title": "የእርስዎ የማስታወሻ ደብተር",
+      "description": "ሰፊውን የደህንነት ሥራዎን ለሚደግፉ የግል ማስታወሻዎች እና ማሰላሰሎች የግል ቦታ።"
+    },
+    "reflections": {
+      "title": "የእኔ ማሰላሰሎች",
+      "description": "ከዕለታዊ ምልከታዎችዎ የግል ማሰላሰሎችን ይመልከቱ እና ይጻፉ። ራስን የማወቅ እና የማደግ ቦታ።"
+    },
+    "activity": {
+      "title": "እንቅስቃሴ እና ተከታታይነት",
+      "description": "ሙሉ የእንቅስቃሴ ታሪክዎን ይመልከቱ እና በምልከታዎች፣ በክህሎቶች፣ በማሰላሰሎች እና በሌሎችም ላይ ዕለታዊ ተከታታይነትዎን ይከታተሉ።"
+    },
+    "notFound": {
+      "title": "ገጹ አልተገኘም",
+      "description": "የሚፈልጉት ገጽ የለም። ለመቀጠል ወደ መነሻ ገጹ ይመለሱ።"
+    },
+    "dpa": {
+      "title": "የውሂብ ማስኬጃ ስምምነት",
+      "description": "የዩኬ GDPRን እና የ2018 የውሂብ ጥበቃ ሕግን በማክበር Theralink በቴራፒስቶች ስም የግል ውሂብን እንዴት እንደሚያስኬድ።"
+    },
+    "safeguarding": {
+      "title": "የጥበቃ ፖሊሲ",
+      "description": "የቀውስ መለየትን፣ የማስተላለፊያ ሂደቶችን እና የእንክብካቤ ግዴታን ጨምሮ፣ ለጉዳት የተጋለጡ ተጠቃሚዎችን ለመጠበቅ የTheralink አቀራረብ።"
+    },
+    "therapistAgreement": {
+      "title": "የቴራፒስት ስምምነት",
+      "description": "በቴራፒስቶች እና በTheralink መድረክ መካከል ያለውን የሙያ ግንኙነት የሚመሩ ውሎች።"
+    },
+    "acceptableUse": {
+      "title": "ተቀባይነት ያለው የአጠቃቀም ፖሊሲ",
+      "description": "የተከለከሉ ድርጊቶችን እና ማስፈጸሚያን ጨምሮ ለሁሉም የTheralink ተጠቃሚዎች የመድረክ ደንቦች እና የሚጠበቁ ነገሮች።"
+    },
+    "progress": {
+      "title": "እድገት እና ግንዛቤዎች",
+      "description": "የስሜት አዝማሚያዎችን፣ የምልከታ ወጥነትን እና ከዕለታዊ ማሰላሰሎችዎ የመጡ ግላዊ ግንዛቤዎችን ይመልከቱ። በጊዜ ሂደት ያለ የግል የደህንነት እድገትዎ።"
+    }
+  },
+  "contactPage": {
+    "title": "ያግኙን",
+    "subtitle": "ጥያቄ አለዎት ወይም የበለጠ ማወቅ ይፈልጋሉ? ቡድናችንን ያግኙ።",
+    "sendEmail": "ኢሜል ይላኩልን",
+    "backToHome": "ወደ መነሻ ገጽ ተመለስ",
+    "meta": {
+      "title": "ያግኙን",
+      "description": "ስለ Theralink ጥያቄ አለዎት? ቡድናችንን ያግኙ። ብዙውን ጊዜ በአንድ የሥራ ቀን ውስጥ እንመልሳለን።"
+    },
+    "openTicket": "የድጋፍ ጥያቄ ይክፈቱ"
+  },
+  "unsubscribePage": {
+    "title": "ከTheralink ኢሜሎች ምዝገባዎን ይሰርዙ",
+    "subtitle": "የኢሜል ምርጫዎችዎን ያስተዳድሩ",
+    "noToken": "የምዝገባ መሰረዣ ማስመሰያ አልተሰጠም።",
+    "invalidToken": "ልክ ያልሆነ ማስመሰያ።",
+    "invalidOrExpired": "ልክ ያልሆነ ወይም ጊዜው ያለፈበት ማገናኛ።",
+    "couldNotValidate": "ማገናኛውን ማረጋገጥ አልተቻለም።",
+    "somethingWentWrong": "የሆነ ችግር ተፈጥሯል።",
+    "validatingLink": "ማገናኛውን በማረጋገጥ ላይ…",
+    "confirmPrompt": "እነዚህን ኢሜሎች ከእንግዲህ መቀበል እንደማይፈልጉ ለማረጋገጥ ከታች ይጫኑ።",
+    "confirmButton": "ምዝገባ መሰረዙን አረጋግጥ",
+    "processing": "በማስኬድ ላይ…",
+    "successMessage": "ምዝገባዎ ተሰርዟል። ከእንግዲህ ኢሜል አንልክልዎትም።",
+    "alreadyMessage": "ምዝገባዎ አስቀድሞ ተሰርዟል።"
+  },
+  "appGuidePage": {
+    "title": "የTheralink የተጠቃሚ መመሪያ",
+    "subtitle": "Theralink እንዴት እንደሚሠራ እና ከየት እንደሚጀመር",
+    "everythingAvailable": "ለእርስዎ የሚገኘው ሁሉ",
+    "notSureWhereToStart": "ከየት እንደሚጀምሩ እርግጠኛ አይደሉም?",
+    "goByHowYouFeel": "አሁን በሚሰማዎት መሠረት ይሂዱ።",
+    "tailoredForGoals": "ለግቦችዎ የተዘጋጀ",
+    "tipsTitle": "ለጉዞዎ የሚሆኑ ጠቃሚ ምክሮች",
+    "tips": {
+      "consistency": "<strong>ከጥንካሬ ይልቅ ወጥነት</strong>። የ2 ደቂቃ ዕለታዊ ምልከታ በወር አንድ ጊዜ ከሚደረግ የአንድ ሰዓት ምልከታ የበለጠ ዋጋ አለው።",
+      "startSmall": "<strong>በትንሹ ይጀምሩ</strong>። ሌሎችን ከማሰስዎ በፊት አንድ ትራክ ወይም አንድ ክህሎት ይምረጡ እና በትክክል ይሞክሩት።",
+      "beHonest": "<strong>ቅን ይሁኑ</strong>። ምልከታዎችዎ የግል ናቸው። ውሂብዎ ይበልጥ እውነተኛ በሆነ ቁጥር፣ የሚያገኟቸው ግንዛቤዎች የተሻሉ ይሆናሉ።",
+      "askForHelp": "<strong>እርዳታ ይጠይቁ</strong>። በሚያስፈልግዎ ጊዜ ሁሉ የአደጋ ጊዜ ማረጋጊያ መሣሪያዎችን ይጠቀሙ። «በቂ መጥፎ» የሚባል ወሰን የለም።"
+    },
+    "tags": {
+      "core": "ዋና",
+      "ai": "AI",
+      "tools": "መሣሪያዎች",
+      "community": "ማኅበረሰብ",
+      "crisis": "ቀውስ",
+      "reflect": "ማሰላሰል",
+      "insights": "ግንዛቤዎች",
+      "professional": "ባለሙያ",
+      "programme": "ፕሮግራም"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "ዕለታዊ ምልከታ",
+        "description": "ስሜትዎን እና ጭንቀትዎን ከአንድ ደቂቃ ባነሰ ጊዜ ይመዝግቡ። በጊዜ ሂደት የስሜት ልማዶችዎን ይከታተሉ።"
+      },
+      "talkToThera": {
+        "title": "ከThera ጋር ይነጋገሩ",
+        "description": "ለስሜት ድጋፍ፣ ለማሰላሰል እና ለመመሪያ 24/7 የሚገኝ የAI ጓደኛዎ።"
+      },
+      "skillLibrary": {
+        "title": "የክህሎት ቤተ-መጽሐፍት",
+        "description": "በማስረጃ ላይ የተመሠረቱ የማረጋጊያ፣ የአተነፋፈስ እና በሌላ መንገድ የማሰብ ልምምዶች። በማንኛውም ጊዜ።"
+      },
+      "guidedTracks": {
+        "title": "የተመሩ ትራኮች",
+        "description": "ስለ ጭንቀት፣ መቃጠል፣ ጽናት እና ሌሎችም ደረጃ በደረጃ የሚሰጡ የቴራፒ ሞጁሎች።"
+      },
+      "peerCircles": {
+        "title": "የአቻ ክበቦች",
+        "description": "ተመሳሳይ ጉዞ ላይ ካሉ ሌሎች ጋር ትንንሽ፣ በአወያይ የሚመሩ የድጋፍ ቡድኖችን ይቀላቀሉ።"
+      },
+      "emergencyCalm": {
+        "title": "የአደጋ ጊዜ ማረጋጊያ",
+        "description": "ከአቅም በላይ ለሆኑ ጊዜያት ፈጣን የማረጋጊያ መሣሪያዎች እና የቀውስ ጊዜ መረጃዎች።"
+      },
+      "journal": {
+        "title": "የማስታወሻ ደብተር",
+        "description": "በነፃነት እና በግል ይጻፉ። እንዲያስተናግዱ እና እንዲያሰላስሉ የሚያግዙ የተመሩ ጥያቄዎች።"
+      },
+      "myProgress": {
+        "title": "የእኔ እድገት",
+        "description": "የስሜት ጉዞዎን በምስል ይመልከቱ። ተከታታይነቶች፣ የስሜት አዝማሚያዎች እና ምዕራፎች።"
+      },
+      "reflections": {
+        "title": "ማሰላሰሎች",
+        "description": "ያለፉ ማሰላሰሎችዎን ይገምግሙ እና በአስተሳሰብዎ ውስጥ ተደጋጋሚ ጭብጦችን ይለዩ።"
+      },
+      "findTherapist": {
+        "title": "ቴራፒስት ያግኙ",
+        "description": "ለባለሙያ እና ቀጣይነት ያለው ድጋፍ ከተረጋገጠ ቴራፒስት ጋር ይገናኙ።"
+      },
+      "stabilitySprint": {
+        "title": "የመረጋጋት ሩጫ",
+        "description": "መረጋጋትን እና ዕለታዊ ጤናማ ልማዶችን መልሶ ለመገንባት ያተኮረ የ7 ቀን ፕሮግራም።"
+      },
+      "getHelp": {
+        "title": "እርዳታ ያግኙ",
+        "description": "በዓለም ዙሪያ የሚገኙ የቀውስ ጊዜ መረጃዎች፣ የእርዳታ መስመሮች እና የአደጋ ጊዜ አድራሻዎች።"
+      },
+      "breathingExercises": {
+        "title": "የአተነፋፈስ ልምምዶች",
+        "description": "ጭንቀትን ለመቀነስ እና የነርቭ ሥርዓትዎን ለማረጋጋት የተመሩ የአተነፋፈስ ዘዴዎች።"
+      },
+      "moodInsights": {
+        "title": "የስሜት ግንዛቤዎች",
+        "description": "በምልከታ ልማዶችዎ እና በስሜት ውሂብዎ ላይ የተመሠረቱ በAI የሚሠሩ ግንዛቤዎች።"
+      }
+    },
+    "goals": {
+      "manageAnxiety": "የጭንቀት ቀስቃሾችን ይሥሩባቸው፣ የማረጋጊያ ክህሎቶችን ይገንቡ፣ እና ምቾት የሚሰማዎትን ክልል ቀስ በቀስ ያስፉ።",
+      "reduceStress": "የጭንቀት ምልክቶችን ቀድመው መለየት ይማሩ እና ዘላቂ የማገገሚያ ልምዶችን ያዳብሩ።",
+      "improveMood": "የስሜት ልማዶችን ይከታተሉ፣ አዎንታዊ ልማዶችን ይገንቡ፣ እና የዕለት ተዕለት የደህንነት ቅጽበቶችን ያሳድጉ።",
+      "buildResilience": "በማስረጃ ላይ በተመሠረቱ ዘዴዎች ከእንቅፋቶች የማገገም ችሎታዎን ያጠናክሩ።",
+      "betterSleep": "የሚያረጋጉ ልማዶችን ያዳብሩ እና ሌሊት እንቅልፍ የሚነሷቸውን ሐሳቦች ይፍቱ።",
+      "handleBurnout": "የመቃጠል ምልክቶችን ይለዩ፣ ጉልበትዎን ይጠብቁ፣ እና ትርጉም ያለው ተሳትፎን መልሰው ይገንቡ።",
+      "processEmotions": "ከአስቸጋሪ ስሜቶች ጋር መቆየትን፣ ስም መስጠትን እና በበለጠ ቀላልነት ማለፍን ይማሩ።",
+      "connectWithOthers": "ተጋላጭነት ጥንካሬ በሆነበት ደህንነቱ የተጠበቀ ማኅበረሰብ ውስጥ የባለቤትነት ስሜት ያግኙ።"
+    },
+    "meta": {
+      "title": "የተጠቃሚ መመሪያ",
+      "description": "Theralink የሚያቀርበውን ሁሉ የሚያሳይ ሙሉ ጉብኝት። የቴራፒ መሣሪያዎች፣ የተመሩ ፕሮግራሞች፣ Thera AI፣ የባለሙያ ድጋፍ፣ እድገት እና ሌሎችም።"
+    },
+    "intro": {
+      "heading": "Theralink ለምንድን ነው",
+      "body": "Theralink ለአእምሮ ደህንነትዎ የግል ቦታ ነው፣ ለደንበኞችም ነፃ ነው። ለብቻው ወይም ከቴራፒ ጋር አብሮ ሊጠቀሙበት ይችላሉ። ይህ መመሪያ ዛሬ ከሚሰማዎት ጋር የሚስማማውን እንዲመርጡ እያንዳንዱ የመተግበሪያው ክፍል ምን እንደሚሠራ ያብራራል።",
+      "point1Title": "እንዴት እንዳሉ ያስተውሉ",
+      "point1Body": "ዕለታዊ ምልከታ አንድ ደቂቃ ያህል ይወስዳል። በጊዜ ሂደት፣ የሚረዳዎትን እንዲለዩ «እድገት» የመዘገቡትን ያሳያል።",
+      "point2Title": "አስቸጋሪ ጊዜያትን ይለፉ",
+      "point2Body": "አጫጭር የተመሩ Moments፣ የአተነፋፈስ ልምምዶች እና የማረጋጊያ መሣሪያዎች ጥቂት ደቂቃዎችን ይወስዳሉ፣ በየትኛውም ቦታ ቢሆኑ ይሠራሉ።",
+      "point3Title": "በክፍለ-ጊዜዎች መካከል ይቀጥሉ",
+      "point3Body": "የተመሩ ፕሮግራሞች፣ ማስታወሻ መጻፍ እና ማሰላሰሎች ክህሎቶችን እንዲገነቡ ይረዳሉ። ከመረጡ፣ ከቴራፒስት ጋር መገናኘት እና እንዲያዩ የሚፈልጉትን ማጋራት ይችላሉ።",
+      "safety": "Theralink የአደጋ ጊዜ አገልግሎት አይደለም። አደጋ ላይ ከሆኑ ወይም ራስዎን ስለመጉዳት እያሰቡ ከሆነ፣ «አሁኑኑ እርዳታ ያግኙ»ን ይክፈቱ።",
+      "safetyLink": "እርዳታ ያግኙን ይክፈቱ"
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "ግባ",
+    "dashboard": "ዳሽቦርድ",
+    "heroBadge": "የተረጋገጡ ቴራፒስቶች አውታረ መረባችንን ይቀላቀሉ",
+    "heroTitle": "ሰዎች እንዲፈወሱ ይርዱ። በእርስዎ ውሎች።",
+    "heroSubtitle": "የTheralink የባለሙያዎች አውታረ መረብን ይቀላቀሉ እና በማስረጃ ላይ በተመሠረቱ መሣሪያዎች፣ በAI በሚታገዝ የክፍለ-ጊዜ ዝግጅት እና በቅጽበታዊ የስሜት ግንዛቤዎች በክፍለ-ጊዜዎች መካከል ደንበኞችን ይደግፉ።",
+    "joinedByTherapists": "ከ30+ በላይ አገሮች ባሉ ቴራፒስቶች የተቀላቀለ",
+    "applicationUnderReview": "ማመልከቻው በግምገማ ላይ ነው",
+    "reviewingCredentials": "ማስረጃዎችዎን እየገመገምን ነው። ብዙውን ጊዜ በደቂቃዎች ውስጥ፣ እስከ 24 ሰዓታት ድረስ በኢሜል ከእኛ ይሰማሉ።",
+    "keepEyeOnInbox": "የገቢ መልእክት ሳጥንዎን ይከታተሉ። ውሳኔ እንደተሰጠ እናሳውቅዎታለን።",
+    "continueAsUser": "Theralinkን እንደ ተጠቃሚ መጠቀምዎን ይቀጥሉ",
+    "applicationApproved": "ማመልከቻው ጸድቋል",
+    "welcomeToNetwork": "እንኳን ወደ አውታረ መረቡ በደህና መጡ! 🎉",
+    "consoleReady": "የቴራፒስት መቆጣጠሪያዎ ዝግጁ ነው። ደንበኞችን መጋበዝ፣ ክፍለ-ጊዜዎችን ማዘጋጀት እና እድገትን መከታተል ይጀምሩ።",
+    "openConsole": "የቴራፒስት መቆጣጠሪያን ክፈት",
+    "applicationNotApproved": "ማመልከቻው አልጸደቀም",
+    "thankYouForApplying": "ለTheralink ስላመለከቱ እናመሰግናለን።",
+    "notApprovedExplanation": "ማመልከቻዎን ከገመገምን በኋላ፣ በዚህ ጊዜ ልናጸድቀው አልቻልንም። ይህ በጎደለ መረጃ፣ በማረጋገጫ መስፈርቶች ወይም አሁን ባለን የብቁነት መስፈርቶች ምክንያት ሊሆን ይችላል።",
+    "feedback": "አስተያየት",
+    "updateAndReapply": "ማመልከቻውን አዘምን እና እንደገና አመልክት",
+    "believeErrorContact": "ይህ ውሳኔ በስህተት እንደተሰጠ ካመኑ፣ <link>የTheralink ቡድንን ያግኙ</link>።",
+    "contactTheralinkTeam": "የTheralink ቡድንን ያግኙ",
+    "applicationRevoked": "የቴራፒስት መዳረሻ ተወግዷል",
+    "accessRemovedTitle": "የቴራፒስት መዳረሻዎ ተወግዷል",
+    "accessRemovedExplanation": "የቴራፒስት መቆጣጠሪያ መዳረሻዎ ተወግዷል። አሁንም Theralinkን እንደ ደንበኛ መጠቀም ይችላሉ፣ ወይም ጥያቄዎች ካሉዎት ያግኙን።",
+    "statusCheckFailed": "ማመልከቻዎን በመፈተሽ ላይ የሆነ ችግር ተፈጥሯል። ግንኙነትዎ ወይም የእኛ ወገን ጊዜያዊ ችግር ገጥሞት ሊሆን ይችላል።",
+    "tryAgain": "እንደገና ይሞክሩ",
+    "startApplication": "ማመልከቻዎን ይጀምሩ",
+    "freeToApply": "ለማመልከት ነፃ · ምንም ግዴታ የለም",
+    "whyJoinTitle": "Theralinkን ለምን ይቀላቀላሉ?",
+    "benefits": {
+      "reachClients": {
+        "title": "ብዙ ደንበኞችን ይድረሱ",
+        "description": "የአእምሮ ጤና ድጋፍ በንቃት ከሚፈልጉ ሰዎች ጋር ይገናኙ።"
+      },
+      "flexiblePractice": {
+        "title": "ተለዋዋጭ አሠራር",
+        "description": "በርቀት የክፍለ-ጊዜ አማራጮች በራስዎ መርሐ-ግብር ይሥሩ።"
+      },
+      "competitiveRates": {
+        "title": "ተወዳዳሪ ዋጋዎች",
+        "description": "የራስዎን ዋጋ ያስቀምጡ እና ሁሉንም ገቢዎን ይያዙ።"
+      },
+      "verifiedPlatform": {
+        "title": "የተረጋገጠ መድረክ",
+        "description": "ሙሉ የማስረጃ ማረጋገጫ ያለው የታመነ ማኅበረሰብ ይቀላቀሉ።"
+      }
+    },
+    "howItWorksTitle": "እንዴት እንደሚሠራ",
+    "howItWorksSubtitle": "ከማመልከቻ እስከ የመጀመሪያ ደንበኛዎ አራት እርምጃዎች።",
+    "steps": {
+      "apply": {
+        "title": "ያመልክቱ",
+        "description": "ማስረጃዎችዎን እና የሙያ ዳራዎን ያስገቡ"
+      },
+      "review": {
+        "title": "ግምገማ",
+        "description": "ቡድናችን ማመልከቻዎን ይገመግማል (ብዙውን ጊዜ በደቂቃዎች ውስጥ፣ እስከ 24 ሰዓታት)"
+      },
+      "verify": {
+        "title": "ማረጋገጫ",
+        "description": "አጭር የማስረጃ ማረጋገጫ ጥሪ ያጠናቅቁ"
+      },
+      "start": {
+        "title": "ይጀምሩ",
+        "description": "መቆጣጠሪያዎን ያግኙ እና ከደንበኞች ጋር መገናኘት ይጀምሩ"
+      }
+    },
+    "requirementsTitle": "መስፈርቶች",
+    "requirements": [
+      "ፈቃድ ያለው የአእምሮ ጤና ባለሙያ (ቴራፒስት፣ አማካሪ፣ ሳይኮሎጂስት)",
+      "እውቅና ካለው ተቋም የተገኘ ትክክለኛ ማስረጃ",
+      "ቢያንስ 2 ዓመት የክሊኒካዊ ልምድ",
+      "ለሥነ-ምግባራዊ አሠራር እና ለደንበኛ ደህንነት ቁርጠኝነት",
+      "በርቀት ክፍለ-ጊዜዎችን የመስጠት ችሎታ"
+    ],
+    "readyToMakeDifference": "ለውጥ ለማምጣት ዝግጁ ነዎት?",
+    "joinNetworkDesc": "የተረጋገጡ ቴራፒስቶች አውታረ መረባችንን ይቀላቀሉ እና ሰዎችን ወደ ስሜት ደህንነት በሚያደርጉት ጉዞ ይርዱ።",
+    "applyNow": "አሁን ያመልክቱ",
+    "pricingTitle": "ቀላል እና ግልጽ ዋጋ",
+    "pricingSubtitle": "በነፃ ይጀምሩ። የደንበኛ ገደብዎን ሲያልፉ ብቻ ያሻሽሉ።",
+    "billedAnnually": "በዓመት የሚከፈል",
+    "pricingFootnote": "ዋጋዎች በGBP ናቸው። ደንበኞች ሁልጊዜ Theralinkን በነፃ ይጠቀማሉ። በእነሱ ስም በፍጹም ክፍያ አይጠየቁም። በማንኛውም ጊዜ ይሰርዙ።",
+    "meta": {
+      "title": "ለቴራፒስቶች",
+      "description": "የTheralink ቴራፒስቶች አውታረ መረብን ይቀላቀሉ። በAI በሚታገዝ የክፍለ-ጊዜ ዝግጅት፣ ሊመደቡ በሚችሉ መሣሪያዎች እና በቅጽበታዊ ግንዛቤዎች በክፍለ-ጊዜዎች መካከል ደንበኞችን ይደግፉ። ለማመልከት ነፃ።"
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "እርስዎን በተሻለ የሚገልጸው የትኛው ነው?",
+      "therapist": "ቴራፒስት ወይም ክሊኒሻን ነኝ",
+      "counsellor": "አማካሪ ወይም ሳይኮሎጂስት ነኝ",
+      "coach": "አሠልጣኝ ወይም የደህንነት ባለሙያ ነኝ",
+      "client": "ድጋፍ የምፈልግ ደንበኛ ነኝ",
+      "organisation": "ክሊኒክን ወይም ድርጅትን እወክላለሁ",
+      "exploring": "Theralinkን ዝም ብዬ እያሰስኩ ነው"
+    },
+    "clientGoals": {
+      "question": "ወደ Theralink ያመጣዎት ምንድን ነው?",
+      "anxiety": "ጭንቀት እና ስጋት",
+      "stress": "ውጥረት እና መቃጠል",
+      "depression": "ዝቅተኛ ስሜት ወይም ድብርት",
+      "relationships": "የግንኙነት ፈተናዎች",
+      "self_worth": "ለራስ ያለ ዋጋ እና በራስ መተማመን",
+      "trauma": "የስሜት ቁስለት እና ያለፉ ክስተቶች",
+      "life_change": "የሕይወት ሽግግሮች እና ለውጥ",
+      "general": "አጠቃላይ የአእምሮ ደህንነት"
+    },
+    "clientPreference": {
+      "question": "ምን ዓይነት ድጋፍ ይፈልጋሉ?",
+      "therapist": "ከቴራፒስት ወይም ከአማካሪ ጋር መሥራት",
+      "self_guided": "በራስ የሚመሩ መሣሪያዎች እና ልምምዶች",
+      "peer_support": "የአቻ ድጋፍ እና የቡድን ክበቦች",
+      "ai_companion": "በAI የሚሠሩ ምልከታዎች እና የውይይት ድጋፍ",
+      "not_sure": "ገና እርግጠኛ አይደለሁም። እያሰስኩ ነው"
+    },
+    "therapistGoals": {
+      "question": "Theralink በምን እንዲረዳዎት ተስፋ ያደርጋሉ?",
+      "client_engagement": "የደንበኛ ተሳትፎን እና ውጤቶችን ማሻሻል",
+      "session_prep": "ፈጣን የክፍለ-ጊዜ ዝግጅት እና ማስታወሻዎች",
+      "emotional_support": "ለደንበኞች የስሜት ቁጥጥር መሣሪያዎችን መስጠት",
+      "between_sessions": "በክፍለ-ጊዜዎች መካከል ደንበኞችን መደገፍ",
+      "group_work": "የቡድን ቴራፒ ወይም ክበቦችን ማካሄድ",
+      "marketplace": "በገበያ ቦታው በኩል አዳዲስ ደንበኞችን መድረስ"
+    },
+    "therapistPreference": {
+      "question": "በዋናነት እንዴት ይሠራሉ?",
+      "solo": "የግል ብቸኛ ሥራ",
+      "clinic": "ክሊኒክ ወይም የቡድን ሥራ",
+      "organisation": "ድርጅት ወይም የሠራተኞች ደህንነት",
+      "remote": "ሙሉ በሙሉ በርቀት / ቴሌሄልዝ"
+    },
+    "context": {
+      "question": "ከመጀመርዎ በፊት እንድናውቀው የሚፈልጉት ነገር አለ?",
+      "placeholder": "አማራጭ። ተሞክሮዎን ግላዊ እንድናደርግ የሚረዳንን ማንኛውንም ነገር ያጋሩ።",
+      "therapistPlaceholder": "አማራጭ። ስለ ሥራዎ፣ ስለ ደንበኞችዎ ወይም ስለ ግቦችዎ ይንገሩን።"
+    }
+  },
+  "lensToggle": {
+    "ariaLabel": "በሚያተኩሩበት ነገር ያጣሩ",
+    "focused": "ያተኮሩ",
+    "all": "ሁሉም"
+  },
+  "privacyNote": {
+    "short": "ለእርስዎ ብቻ የግል።",
+    "full": "Theralink ለእርስዎ ብቻ የግል ነው።"
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "በአእምሮዎ ውስጥ",
+      "headingEmphasis": "ምን ነበር?",
+      "subtitle": "አሁን እውነት የሚመስልዎትን ቢያንስ አንድ ነገር ይምረጡ። ይህ የዕለት ትኩረትዎን ይቀርጻል፣ በማንኛውም ጊዜም ሊቀይሩት ይችላሉ።",
+      "customPlaceholder": "የራስዎን ያክሉ…",
+      "addButton": "አክል"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "ውይ! ገጹ አልተገኘም",
+    "returnHome": "ወደ መነሻ ገጽ ተመለስ"
+  },
+  "notificationsPage": {
+    "pageTitle": "ማሳወቂያዎች · Theralink",
+    "pageDescription": "ትኩረትዎን የሚፈልገው ሁሉ፣ በአንድ ቦታ።",
+    "back": "ተመለስ",
+    "markAllRead": "ሁሉንም እንደተነበቡ ምልክት አድርግ",
+    "heading": "ማሳወቂያዎች",
+    "subheading": "እውነተኛ ክስተቶች ብቻ። ስላልተገኙ በፍጹም መልእክት አንልክልዎትም።",
+    "catchingUp": "ያመለጠዎትን በማሳየት ላይ…",
+    "allCaughtUp": "ሁሉንም አይተዋል።",
+    "willLetYouKnow": "የሆነ ነገር እርስዎን ሲፈልግ ወዲያውኑ እናሳውቅዎታለን።",
+    "today": "ዛሬ",
+    "thisWeek": "በዚህ ሳምንት",
+    "earlier": "ቀደም ብሎ",
+    "dismiss": "አሰናብት",
+    "notificationSettings": "የማሳወቂያ ቅንብሮች"
+  },
+  "oauthCallback": {
+    "completing": "ግንኙነቱን በማጠናቀቅ ላይ…",
+    "unknownProvider": "ያልታወቀ የውህደት አቅራቢ።",
+    "providerError": "የአቅራቢ ስህተት፦ {{error}}",
+    "missingCode": "የፈቃድ ኮዱ ወይም ሁኔታው ጠፍቷል። እባክዎ እንደገና ይሞክሩ።",
+    "connectFailed": "ውህደቱን ማገናኘት አልተቻለም። እባክዎ እንደገና ይሞክሩ ወይም ወደ info@theralinkapp.me ኢሜል ይላኩ።",
+    "connected": "ተገናኝቷል",
+    "connectedDescription": "በተሳካ ሁኔታ ተገናኝቷል።",
+    "connecting": "በማገናኘት ላይ…",
+    "connectionFailed": "ግንኙነቱ አልተሳካም"
+  },
+  "unsubscribe": {
+    "processingTitle": "በማስኬድ ላይ...",
+    "processingBody": "ትንሽ ይጠብቁ።",
+    "successTitle": "ምዝገባዎ ተሰርዟል",
+    "successBody": "ከእንግዲህ ከTheralink የማስታወሻ ኢሜሎች አይደርሱዎትም። ዝግጁ ሲሆኑ ሁልጊዜ መመለስ ይችላሉ።",
+    "goToTheralink": "ወደ Theralink ሂድ",
+    "errorTitle": "ልክ ያልሆነ ማገናኛ",
+    "errorBody": "ይህ የምዝገባ መሰረዣ ማገናኛ ልክ ያልሆነ ወይም ጊዜው ያለፈበት ነው። እርዳታ ከፈለጉ እባክዎ በinfo@theralinkapp.me ያግኙን።"
+  },
+  "feelingPathways": {
+    "heading": "የሚሰማኝ...",
+    "subheading": "ከየት እንደሚጀምሩ እርግጠኛ አይደሉም? አሁን ከሚሰማዎት ጋር የሚዛመደውን ይምረጡ።",
+    "thenExplore": "ከዚያም ያስሱ፦ {{action}}",
+    "anxious": {
+      "feeling": "ጭንቀት ወይም ስጋት",
+      "primaryAction": "የ5-4-3-2-1 ማረጋጊያ",
+      "secondaryAction": "የጭንቀት ማረጋጊያ ትራክ"
+    },
+    "overwhelmed": {
+      "feeling": "ከአቅም በላይ መሆን ወይም ውጥረት",
+      "primaryAction": "የአተነፋፈስ ልምምድ",
+      "secondaryAction": "ከመቃጠል የማገገሚያ ትራክ"
+    },
+    "sad": {
+      "feeling": "ሐዘን ወይም ዝቅተኛ ስሜት",
+      "primaryAction": "ከThera ጋር ይወያዩ",
+      "secondaryAction": "የስሜት እና የድብርት ትራክ"
+    },
+    "lonely": {
+      "feeling": "ብቸኝነት ወይም መለያየት",
+      "primaryAction": "የአቻ ክበብ ይቀላቀሉ",
+      "secondaryAction": "የግንኙነት ትራክ"
+    },
+    "stuck": {
+      "feeling": "መጣበቅ ወይም ከልክ በላይ ማሰብ",
+      "primaryAction": "የሐሳብ ማደሻ",
+      "secondaryAction": "የአስተሳሰብ ክህሎቶች"
+    },
+    "crisis": {
+      "feeling": "ቀውስ ውስጥ",
+      "primaryAction": "የአደጋ ጊዜ ማረጋጊያ መሣሪያዎች",
+      "secondaryAction": "የእርዳታ ማግኛ መረጃዎች"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "የግብዣ ማገናኛ ወይም ኮድ",
+    "helper": "ቴራፒስትዎ ከTheralink መለያቸው ውስጥ የግብዣ ማገናኛ ወይም አጭር ኮድ ሊያጋሩ ይችላሉ።",
+    "skipForNow": "ለአሁን ዝለል",
+    "placeholder": "ማገናኛውን ወይም ባለ 8 ቁምፊ ኮዱን ይለጥፉ",
+    "connect": "አገናኝ",
+    "connected": "ተገናኝቷል",
+    "connectedTo": "አሁን ከ{{name}} ጋር ተገናኝተዋል።",
+    "defaultTherapistName": "ቴራፒስትዎ",
+    "tryAgain": "እንደገና ይሞክሩ",
+    "reasons": {
+      "expired": "ያ ግብዣ ጊዜው አልፏል። ቴራፒስትዎ አዲስ እንዲልኩ ይጠይቁ።",
+      "email_mismatch": "ያ ግብዣ ወደ ሌላ የኢሜል አድራሻ ተልኳል። ቴራፒስትዎ ወደዚህኛው እንደገና እንዲልኩት ይጠይቁ።",
+      "accepted": "ያ ግብዣ አስቀድሞ ጥቅም ላይ ውሏል። እስካሁን ካልተገናኙ፣ አዲስ ይጠይቁ።",
+      "declined": "ያ ግብዣ ውድቅ ተደርጓል። ቴራፒስትዎ አዲስ እንዲልኩ ይጠይቁ።",
+      "cancelled": "ያ ግብዣ ተሰርዟል። ቴራፒስትዎ አዲስ እንዲልኩ ይጠይቁ።",
+      "revoked": "ያ ግብዣ ተሰርዟል። ቴራፒስትዎ አዲስ እንዲልኩ ይጠይቁ።",
+      "inviter_not_verified_therapist": "ያ ቴራፒስት አሁንም በግምገማ ላይ ናቸው። መለያቸው ሲጸድቅ መገናኘት ይችላሉ።",
+      "unauthenticated": "እባክዎ እንደገና ይግቡ፣ ከዚያም ኮዱን ያክሉ።",
+      "empty": "መጀመሪያ ኮዱን ወይም ማገናኛውን ያክሉ።",
+      "already_used": "ያ ኮድ አስቀድሞ በሌላ ሰው ጥቅም ላይ ውሏል። ቴራፒስትዎ አዲስ እንዲያጋሩ ይጠይቁ።"
+    },
+    "fallbackError": "ያ ኮድ አልተዛመደም። ያረጋግጡት፣ ወይም ቴራፒስትዎ እንደገና እንዲልኩት ይጠይቁ። በኋላም በቅንብሮች ውስጥ ሊያክሉት ይችላሉ።"
+  },
+  "lifeExperiencesSheet": {
+    "title": "የተሸከሙት ነገር",
+    "pickAnything": "እውነት የሚመስልዎትን ማንኛውንም ይምረጡ። ይህን በማንኛውም ጊዜ መቀየር ይችላሉ።",
+    "selectedCount": "{{count}} ተመርጠዋል",
+    "clearAll": "ሁሉንም አጽዳ",
+    "cancel": "ሰርዝ",
+    "saving": "በማስቀመጥ ላይ…",
+    "save": "አስቀምጥ",
+    "saveErrorTitle": "ማስቀመጥ አልተቻለም",
+    "savedTitle": "ተቀምጧል",
+    "savedDescription": "የዛሬውን ትኩረት ከተሸከሙት ጋር እንዲዛመድ በማደስ ላይ።"
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Theralinkን ወደ መነሻ ማያ ገጽዎ ያክሉ",
+    "title": "Theralinkን ወደ መነሻ ማያ ገጽዎ ያክሉ",
+    "iosHintBefore": "ይንኩ",
+    "iosHintAfter": "ከዚያም ለሙሉ ተሞክሮ «ወደ መነሻ ማያ ገጽ አክል»ን ይንኩ።",
+    "tagline": "ፈጣን መዳረሻ። እንደ እውነተኛ መተግበሪያ ይሰማል።",
+    "addToHomeScreen": "ወደ መነሻ ማያ ገጽ አክል",
+    "dismiss": "አሰናብት",
+    "tapToAdd": "ለተሻለ ተሞክሮ Theralinkን ወደ መነሻ ማያ ገጽዎ ለማከል እዚህ ይንኩ።",
+    "iosSteps": "አጋራን ይንኩ፣ ከዚያም ወደ መነሻ ማያ ገጽ አክልን ይንኩ።"
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "ወደ ዳሽቦርድ ሂድ",
+      "goToHome": "ወደ መነሻ ገጽ ሂድ",
+      "title": "የሆነ ችግር ተፈጥሯል",
+      "body": "ይቅርታ፣ ያልተጠበቀ ነገር ተከስቷል። ይህን ገጽ እንደገና ይሞክሩ ወይም ወደ መነሻ ገጽ ይመለሱ።",
+      "tryAgain": "እንደገና ይሞክሩ"
+    },
+    "pageBoundary": {
+      "body": "ይህ ክፍል መጫን አልቻለም።",
+      "retry": "እንደገና ሞክር"
+    },
+    "offlineIndicator": {
+      "offline": "ከመስመር ውጭ ነዎት። አንዳንድ ባህሪያት ውስን ሊሆኑ ይችላሉ።",
+      "pendingSync_one": "{{count}} ምልከታ ለማመሳሰል እየጠበቀ ነው",
+      "pendingSync_other": "{{count}} ምልከታዎች ለማመሳሰል እየጠበቁ ናቸው",
+      "syncNow": "አሁን አመሳስል"
+    }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "የአካላዊ የጭንቀት ምልክቶችን መቀነስ",
+      "calm_body": "ሰውነቴን ማረጋጋት",
+      "make_sense": "ሐሳቦቼን መረዳት",
+      "be_heard": "መደመጥ መፈለግ",
+      "overwhelmed": "ከአቅም በላይ የመሆን ስሜት",
+      "relationships": "የግንኙነት ጭንቀት",
+      "self_worth": "ለራስ ያለ ዋጋ",
+      "work": "የሥራ ጭንቀት",
+      "sleep": "የእንቅልፍ ችግሮች",
+      "anxious": "ጭንቀት",
+      "anger": "ቁጣ",
+      "grief": "ሐዘን እና ማጣት",
+      "hopeful": "ተስፋ ያለው",
+      "grateful": "አመስጋኝ",
+      "lonely": "ብቸኛ",
+      "numb": "ስሜት አልባ / የተለየ",
+      "evening_ritual": "የምሽት ልማድ",
+      "head": "ራስ",
+      "throat_chest": "ጉሮሮ / ደረት",
+      "stomach": "ሆድ",
+      "shoulders": "ትከሻዎች / የላይኛው ጀርባ",
+      "hands": "እጆች",
+      "legs": "እግሮች / ኮቴዎች"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "አዲስ የTheralink ስሪት ዝግጁ ነው።",
+    "refresh": "አድስ",
+    "offlineReady": "Theralink ከመስመር ውጭ ለመሥራት ዝግጁ ነው።"
+  },
+  "idleLogout": {
+    "warningTitle": "አሁንም አሉ?",
+    "warningBody": "ለተወሰነ ጊዜ እንቅስቃሴ አላደረጉም። ለግላዊነትዎ ሲባል፣ በ{{count}} ሰከንዶች ውስጥ እናስወጣዎታለን።",
+    "stayButton": "እንደገባሁ አቆየኝ",
+    "signOutButton": "አሁን ውጣ",
+    "signedOutToast": "ለተወሰነ ጊዜ እንቅስቃሴ ባለማድረግዎ ወጥተዋል።"
+  },
+  "supportTickets": {
+    "title": "የድጋፍ ጥያቄዎች",
+    "description": "ስለ ስህተት፣ ስለ ክፍያ ወይም ስለ መለያ ችግር ጥያቄ ይክፈቱ እና ምላሾችን እዚህ ይከታተሉ።",
+    "newTicket": "አዲስ ጥያቄ",
+    "subjectLabel": "ርዕሰ ጉዳይ",
+    "categoryLabel": "ምድብ",
+    "messageLabel": "ችግሩን ይግለጹ",
+    "creating": "በመፍጠር ላይ…",
+    "create": "ጥያቄ ፍጠር",
+    "createdTitle": "ጥያቄው ተፈጥሯል",
+    "createError": "ጥያቄውን መፍጠር አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "empty": "እስካሁን ምንም የድጋፍ ጥያቄ አልከፈቱም።",
+    "backToList": "ወደ ጥያቄዎች ተመለስ",
+    "supportTeam": "ድጋፍ",
+    "you": "እርስዎ",
+    "replyPlaceholder": "ምላሽ ይጻፉ…",
+    "send": "ላክ",
+    "sending": "በመላክ ላይ…",
+    "sendError": "ምላሽዎን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "category": {
+      "bug": "የስህተት ሪፖርት",
+      "billing": "ክፍያ",
+      "account": "መለያ",
+      "therapist": "የቴራፒስት ግንኙነት",
+      "other": "ሌላ"
+    },
+    "status": {
+      "open": "ክፍት",
+      "in_progress": "በሂደት ላይ",
+      "resolved": "ተፈትቷል"
+    }
+  },
+  "reset": {
+    "urgentHelp": "አደጋ ላይ ነዎት? አስቸኳይ እርዳታ ያግኙ",
+    "introTitle": "ነገሮችን እናዝግም",
+    "introBody": "አንድ ደቂቃ። ሰውነትዎን ለማረጋጋት ሦስት ቀርፋፋ ትንፋሾች፣ ከዚያም አጭር የማረጋጊያ እርምጃ። ነፃ፣ ምዝገባ አያስፈልግም።",
+    "start": "ማረጋጊያውን ይጀምሩ",
+    "breathCount": "ትንፋሽ {{current}} ከ{{total}}",
+    "breatheIn": "በአፍንጫዎ ወደ ውስጥ ይተንፍሱ",
+    "secondSip": "ሁለተኛ፣ አጭር የአየር ትንፋሽ",
+    "breatheOut": "በአፍዎ ረጅም እና ቀርፋፋ ትንፋሽ ወደ ውጭ ያውጡ",
+    "skip": "ወደ ማረጋጊያው ዝለል",
+    "stepCount": "ደረጃ {{current}} ከ{{total}}",
+    "groundSteps": [
+      "ሊያዩዋቸው የሚችሏቸውን 5 ነገሮች ይጥቀሱ",
+      "ሊሰማዎት የሚችሉ 4 ነገሮችን ያስተውሉ፣ ለምሳሌ ወለሉ ላይ ያሉ እግሮችዎን",
+      "ሊሰሟቸው የሚችሏቸውን 3 ነገሮች ያዳምጡ",
+      "ሊያሸትዎት የሚችሉ 2 ነገሮችን ያግኙ",
+      "ሊቀምሱት የሚችሉትን 1 ነገር ያስተውሉ"
+    ],
+    "takeTime": "ጊዜዎን ይውሰዱ። ዝግጁ ሲሆኑ ይንኩ።",
+    "next": "ቀጣይ",
+    "done": "ተጠናቋል",
+    "afterTitle": "ለአፍታ በማቆምዎ ጥሩ አድርገዋል",
+    "afterBody": "Theralink ለግለሰቦች ነፃ ነው። የተሰማዎትን ያስቀምጡ፣ እንደዚህ ያሉ መሣሪያዎችን በቅርብ ያቆዩ፣ እና በጊዜ ሂደት የሚረዳዎትን ይመልከቱ።",
+    "createAccount": "ነፃ መለያዎን ይፍጠሩ",
+    "again": "እንደገና ያድርጉት",
+    "disclaimer": "Theralink የአደጋ ጊዜ አገልግሎት አይደለም። ራስዎን ወይም ሌላ ሰውን ሊጎዱ የሚችሉ ከሆነ፣",
+    "disclaimerLink": "አሁኑኑ አስቸኳይ እርዳታ ያግኙ"
+  }
+}
