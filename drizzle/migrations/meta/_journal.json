@@ -351,6 +351,13 @@
       "when": 1795797778872,
       "tag": "0049_intake_client_age",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1795798200917,
+      "tag": "0050_therapist_coping_plans",
+      "breakpoints": true
     }
   ]
 }

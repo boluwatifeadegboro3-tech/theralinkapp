@@ -24,6 +24,14 @@ export const trackToCircleMapping: Record<string, string[]> = {
   'relationship': ['relationships'],
   'addiction': ['addiction'],
   'compulsive': ['addiction'],
+  'grief': ['grief'],
+  'loss': ['grief'],
+  'sleep': ['sleep'],
+  'parent': ['carers'],
+  'holding it all together': ['carers'],
+  'money': ['work_pressure'],
+  'good enough': ['work_pressure'],
+  'burnt out': ['work_pressure', 'burnout'],
 };
 
 /**

@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { toLessonBlocks } from '@/lib/lessonText';
 
 interface Exercise {
   name: string;
@@ -66,10 +67,10 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
 
   // Split content into paragraphs - handle non-string content
   const contentStr = typeof content === 'string' ? content : String(content || '');
-  const paragraphs = contentStr.split('\n\n').filter(p => p.trim());
+  const blocks = toLessonBlocks(contentStr);
 
   return (
-    <article className="space-y-4" aria-labelledby={`lesson-${number}-title`}>
+    <article className="space-y-6" aria-labelledby={`lesson-${number}-title`}>
       {/* Lesson Header */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-3">
@@ -103,17 +104,25 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
       </div>
 
       {/* Lesson Content */}
-      <div className="prose prose-sm max-w-none pl-11">
-        {paragraphs.map((paragraph, idx) => (
-          <p key={idx} className="text-foreground leading-relaxed mb-3 last:mb-0">
-            {paragraph}
-          </p>
-        ))}
+      <div className="max-w-prose space-y-4 sm:pl-11">
+        {blocks.map((block, idx) =>
+          block.kind === 'paragraph' ? (
+            <p key={idx} className="text-[15px] text-foreground leading-7">{block.text}</p>
+          ) : block.ordered ? (
+            <ol key={idx} className="list-decimal pl-5 space-y-2 text-[15px] leading-7 text-foreground">
+              {block.items.map((it, i) => <li key={i}>{it}</li>)}
+            </ol>
+          ) : (
+            <ul key={idx} className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-foreground">
+              {block.items.map((it, i) => <li key={i}>{it}</li>)}
+            </ul>
+          ),
+        )}
       </div>
 
       {/* Exercise Box */}
       {exercise && (
-        <Card className="ml-11 bg-primary/5 border-primary/20">
+        <Card className="sm:ml-11 bg-primary/5 border-primary/20">
           <CardContent className="py-4 space-y-3">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -135,7 +144,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {t('lessonCard.instructionsLabel')}
                 </p>
-                <ol className="list-decimal list-inside space-y-1.5">
+                <ol className="list-decimal pl-5 space-y-2">
                   {normalizedInstructions.map((instruction, idx) => (
                     <li key={idx} className="text-sm text-foreground leading-relaxed">
                       {instruction}

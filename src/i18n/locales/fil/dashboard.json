@@ -2980,7 +2980,11 @@
       "momentNumbWrite": "Manhid: naisulat",
       "momentRestlessWrite": "Hindi mapakali: susunod na hakbang",
       "momentSelfDoubtWrite": "Pagdududa sa sarili: naisulat",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Medyo gumaan ang pakiramdam pagkatapos",

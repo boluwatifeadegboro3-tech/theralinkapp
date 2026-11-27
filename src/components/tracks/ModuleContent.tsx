@@ -9,6 +9,7 @@ import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { toLessonBlocks } from '@/lib/lessonText';
 
 interface Exercise {
   name: string;
@@ -325,17 +326,25 @@ export function ModuleContent({
       </div>
 
       {/* Section 1: Why this happens (Education) */}
-      <section className="space-y-2">
+      <section className="space-y-3">
         <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
           {t('moduleContent.whyThisHappens')}
         </h3>
-        <div className="prose prose-sm max-w-none">
-          <p className="text-foreground leading-relaxed whitespace-pre-line">{readableWhy}</p>
+        <div className="max-w-prose space-y-4">
+          {toLessonBlocks(readableWhy).map((block, idx) =>
+            block.kind === 'paragraph' ? (
+              <p key={idx} className="text-[15px] text-foreground leading-7">{block.text}</p>
+            ) : (
+              <ul key={idx} className={`${block.ordered ? 'list-decimal' : 'list-disc'} pl-5 space-y-2 text-[15px] leading-7 text-foreground`}>
+                {block.items.map((it, i) => <li key={i}>{it}</li>)}
+              </ul>
+            ),
+          )}
         </div>
       </section>
 
       {/* Section 2: What to do (Solution) */}
-      <section className="space-y-2">
+      <section className="space-y-3">
         <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
           {t('moduleContent.whatToDo')}
         </h3>

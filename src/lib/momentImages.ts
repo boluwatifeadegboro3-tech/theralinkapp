@@ -35,6 +35,10 @@ export const MOMENT_IMAGES: Record<string, string> = {
   restless,
   'self-doubt': selfDoubt,
   'sensory-overload': sensory,
+  ashamed: stones,
+  tearful: grief,
+  dreading: mistyRiver,
+  guilty: grounding,
 };
 
 /** Photo for a moment path such as "/moments/anger" (or undefined). */

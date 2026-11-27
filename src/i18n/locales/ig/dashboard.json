@@ -2931,7 +2931,11 @@
       "momentAngerVent": "Iwe: edere ya",
       "momentAnxiousWrite": "Nchegbu: edere ya",
       "momentCantSleepWrite": "Enweghị ike ịhi ụra: edere ya",
-      "momentNumbWrite": "Amaghị ihe ọ bụla: edere ya"
+      "momentNumbWrite": "Amaghị ihe ọ bụla: edere ya",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Enwere mmetụta ka mma mgbe emesịrị",

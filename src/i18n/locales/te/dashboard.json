@@ -2980,7 +2980,11 @@
       "momentNumbWrite": "మొద్దుబారడం: రాయబడింది",
       "momentRestlessWrite": "అశాంతి: తదుపరి అడుగు",
       "momentSelfDoubtWrite": "స్వీయ-సందేహం: రాయబడింది",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "తర్వాత కొంచెం మెరుగ్గా అనిపించింది",

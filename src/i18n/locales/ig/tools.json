@@ -271,6 +271,26 @@
             "title": "Nyocha ike ọgwụgwụ",
             "description": "Tụọ ike ọgwụgwụ gafere akụkụ dọkịta atọ",
             "time": "nkeji 5"
+          },
+          "shame-ease": {
+            "title": "Ease shame",
+            "description": "Soften the hot rush of shame or embarrassment",
+            "time": "3 min"
+          },
+          "tearful-settle": {
+            "title": "When tears are close",
+            "description": "Let a wave of tears move through safely",
+            "time": "3 min"
+          },
+          "dread-step": {
+            "title": "Dreading what is ahead",
+            "description": "Turn dread about something coming up into one small step",
+            "time": "4 min"
+          },
+          "guilt-check": {
+            "title": "Work through guilt",
+            "description": "Check if guilt fits, then repair or let it go",
+            "time": "4 min"
           }
         }
       },
@@ -1919,15 +1939,29 @@
       "fields": {
         "before": {
           "label": "Olee ka ahụ́ gị siri sie ike tupu mbụ?",
-          "options": ["Siri ike nke ukwuu", "Siri ike ntakịrị", "Siri ike obere"]
+          "options": [
+            "Siri ike nke ukwuu",
+            "Siri ike ntakịrị",
+            "Siri ike obere"
+          ]
         },
         "helped": {
           "label": "Akụkụ ole nyeere aka karịa?",
-          "options": ["Iku ume nwayọọ na-apụ", "Ịgụ egwu", "Ileba anya gburugburu", "Nsetịpụ olu", "Amabeghị"]
+          "options": [
+            "Iku ume nwayọọ na-apụ",
+            "Ịgụ egwu",
+            "Ileba anya gburugburu",
+            "Nsetịpụ olu",
+            "Amabeghị"
+          ]
         },
         "after": {
           "label": "Olee ka ahụ́ gị dị ugbu a?",
-          "options": ["Dị jụụ karịa", "Ihe dị ka otu", "Siri ike karịa"]
+          "options": [
+            "Dị jụụ karịa",
+            "Ihe dị ka otu",
+            "Siri ike karịa"
+          ]
         },
         "note": {
           "label": "O nwere ihe ị chọpụtara?",
@@ -1949,7 +1983,13 @@
         },
         "blocker": {
           "label": "Gịnị na-eme ka ọ sie ike ịmalite?",
-          "options": ["Buru ibu nke ukwuu", "Adịghị atọ ụtọ", "Amaghị ebe m ga-amalite", "Na-echegbu na ọ ga-aga ezighị ezi", "Ike dị ala"]
+          "options": [
+            "Buru ibu nke ukwuu",
+            "Adịghị atọ ụtọ",
+            "Amaghị ebe m ga-amalite",
+            "Na-echegbu na ọ ga-aga ezighị ezi",
+            "Ike dị ala"
+          ]
         },
         "step": {
           "label": "Kedu nzọụkwụ mbụ nke na-ewe nkeji abụọ ma ọ bụ erubeghị ya?",
@@ -1957,7 +1997,13 @@
         },
         "support": {
           "label": "Gịnị ga-eme ka ịmalite dị mfe karịa?",
-          "options": ["Ihe ndekọ oge", "Egwu", "Onye nọ nso", "Ihe nrite mgbe emechaa", "Ọ dịghị ihe ọzọ"]
+          "options": [
+            "Ihe ndekọ oge",
+            "Egwu",
+            "Onye nọ nso",
+            "Ihe nrite mgbe emechaa",
+            "Ọ dịghị ihe ọzọ"
+          ]
         }
       }
     }

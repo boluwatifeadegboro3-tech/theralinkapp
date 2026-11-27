@@ -2880,7 +2880,11 @@
       "valuesCompass": "เข็มทิศคุณค่า",
       "momentRestlessWrite": "กระสับกระส่าย: ก้าวถัดไป",
       "momentSelfDoubtWrite": "สงสัยในตัวเอง: บันทึกไว้แล้ว",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "รู้สึกดีขึ้นเล็กน้อยหลังจากนั้น",

@@ -2882,7 +2882,11 @@
       "valuesCompass": "Boussole des valeurs",
       "momentRestlessWrite": "Agitation : prochaine étape",
       "momentSelfDoubtWrite": "Doutes : posés par écrit",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Vous vous êtes senti(e) un peu mieux après",

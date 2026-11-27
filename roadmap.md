@@ -221,15 +221,15 @@
 - [x] Dashboard search: Done, Clear and Cancel
 - [x] One header on computer/tablet with Back (and Log out on Settings/Profile)
 - [x] Dark theme no longer flips back to light
-- [ ] Therapist-built personal coping plan for clients
-- [ ] Guided track modules: clearer, spaced-out content
-- [ ] More Quick Relief tools; more Peer Circles
-- [ ] Tidy top of Library and Toolkit; make "Guided tracks" vs programmes distinct
+- [x] Therapist-built personal coping plan for clients
+- [x] Guided track modules: clearer, spaced-out content
+- [x] More Quick Relief tools; more Peer Circles
+- [x] Tidy top of Library and Toolkit; make "Guided tracks" vs programmes distinct
 - [x] Faster sign-out after admin deletes an account
 - [ ] Smoother loading (no flashes)
 - [x] Email sign-in button not working (investigate)
 - [x] Tour only once per role
 - [x] Intake: age field; therapist sees every intake answer
 - [x] Emails when session/connection requests are approved or declined
-- [ ] Assign tab: review Theralink items before/after assigning
-- [ ] Today's steps follow "tell us a little more" text
+- [x] Assign tab: review Theralink items before/after assigning
+- [x] Today's steps follow "tell us a little more" text

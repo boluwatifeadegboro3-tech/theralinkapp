@@ -336,6 +336,26 @@
             "title": "ఒంటరితనాన్ని తగ్గించండి",
             "description": "మళ్ళీ అనుసంధానమైనట్లు అనిపించడానికి ఒక సున్నితమైన మార్గం",
             "time": "3 నిమి."
+          },
+          "shame-ease": {
+            "title": "Ease shame",
+            "description": "Soften the hot rush of shame or embarrassment",
+            "time": "3 min"
+          },
+          "tearful-settle": {
+            "title": "When tears are close",
+            "description": "Let a wave of tears move through safely",
+            "time": "3 min"
+          },
+          "dread-step": {
+            "title": "Dreading what is ahead",
+            "description": "Turn dread about something coming up into one small step",
+            "time": "4 min"
+          },
+          "guilt-check": {
+            "title": "Work through guilt",
+            "description": "Check if guilt fits, then repair or let it go",
+            "time": "4 min"
           }
         }
       },

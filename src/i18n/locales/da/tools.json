@@ -271,6 +271,26 @@
             "title": "Udbrændthedsdiagnostik",
             "description": "Mål udbrændthed på tværs af 3 kliniske dimensioner",
             "time": "5 min"
+          },
+          "shame-ease": {
+            "title": "Ease shame",
+            "description": "Soften the hot rush of shame or embarrassment",
+            "time": "3 min"
+          },
+          "tearful-settle": {
+            "title": "When tears are close",
+            "description": "Let a wave of tears move through safely",
+            "time": "3 min"
+          },
+          "dread-step": {
+            "title": "Dreading what is ahead",
+            "description": "Turn dread about something coming up into one small step",
+            "time": "4 min"
+          },
+          "guilt-check": {
+            "title": "Work through guilt",
+            "description": "Check if guilt fits, then repair or let it go",
+            "time": "4 min"
           }
         }
       },
@@ -1919,15 +1939,29 @@
       "fields": {
         "before": {
           "label": "Hvor spændt følte din krop sig før?",
-          "options": ["Meget spændt", "Lidt spændt", "Let spændt"]
+          "options": [
+            "Meget spændt",
+            "Lidt spændt",
+            "Let spændt"
+          ]
         },
         "helped": {
           "label": "Hvilken del hjalp mest?",
-          "options": ["Langsomme udåndinger", "Summen", "At kigge rundt", "Halsstrækning", "Ikke sikker endnu"]
+          "options": [
+            "Langsomme udåndinger",
+            "Summen",
+            "At kigge rundt",
+            "Halsstrækning",
+            "Ikke sikker endnu"
+          ]
         },
         "after": {
           "label": "Hvordan har din krop det nu?",
-          "options": ["Mere rolig", "Nogenlunde det samme", "Mere spændt"]
+          "options": [
+            "Mere rolig",
+            "Nogenlunde det samme",
+            "Mere spændt"
+          ]
         },
         "note": {
           "label": "Lagde du mærke til noget?",
@@ -1949,7 +1983,13 @@
         },
         "blocker": {
           "label": "Hvad gør det svært at starte?",
-          "options": ["For stor", "Kedelig", "Ikke sikker på, hvor jeg skal begynde", "Bekymret for, at det går dårligt", "Lav energi"]
+          "options": [
+            "For stor",
+            "Kedelig",
+            "Ikke sikker på, hvor jeg skal begynde",
+            "Bekymret for, at det går dårligt",
+            "Lav energi"
+          ]
         },
         "step": {
           "label": "Hvad er et første skridt, der tager to minutter eller mindre?",
@@ -1957,7 +1997,13 @@
         },
         "support": {
           "label": "Hvad ville gøre det lettere at starte?",
-          "options": ["En timer", "Musik", "Nogen i nærheden", "En belønning efter", "Intet ekstra"]
+          "options": [
+            "En timer",
+            "Musik",
+            "Nogen i nærheden",
+            "En belønning efter",
+            "Intet ekstra"
+          ]
         }
       }
     }

@@ -2980,7 +2980,11 @@
       "momentNumbWrite": "உணர்வின்மை: எழுதப்பட்டது",
       "momentRestlessWrite": "அமைதியின்மை: அடுத்த படி",
       "momentSelfDoubtWrite": "சுயசந்தேகம்: எழுதப்பட்டது",
-      "libraryGuideReflection": "நூலகச் சிந்தனைக் குறிப்பு"
+      "libraryGuideReflection": "நூலகச் சிந்தனைக் குறிப்பு",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "பின்னர் சற்று நன்றாக உணர்ந்தேன்",

@@ -1,3 +1,4 @@
+import { CopingPlanEditor } from '@/components/coping/CopingPlanEditor';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format, formatDistanceToNow } from '@/lib/dateFormat';
@@ -435,6 +436,8 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                   </CardContent>
                 </Card>
               )}
+
+              <CopingPlanEditor clientUserId={client.client_user_id} />
 
               {/* Intake Form */}
               <Card>

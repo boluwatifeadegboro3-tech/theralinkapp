@@ -2260,6 +2260,37 @@ Deno.serve(async (req) => {
       }
     }
 
+    // "Tell us a little more" guarantee: when someone wrote details for an
+    // area, at least one of that area's steps must visibly use their words.
+    // If none does, the person's own context drives one extra step.
+    {
+      const STOP = new Set(["the","and","that","with","this","have","just","about","when","what","from","they","them","been","feel","really","into","there","their","because","would","could","some","more","very","like","dont","cant","im","its"]);
+      const words = (t: string) => t.toLowerCase().replace(/[^a-z0-9\s']/g, " ").split(/\s+/).map((w) => w.replace(/'/g, "")).filter((w) => w.length > 3 && !STOP.has(w));
+      const usedSlots = new Set(rows.map((r) => r.slot));
+      const usedTitles = new Set(rows.map((r) => String(r.title).toLowerCase()));
+      let extra = 1;
+      const nextSlot = () => { while (usedSlots.has(`extra_${extra}`)) extra++; const s = `extra_${extra}`; usedSlots.add(s); return s; };
+      for (const c of concerns) {
+        const ctx = (c.context ?? "").trim();
+        if (!ctx) continue;
+        const ctxWords = new Set(words(ctx));
+        if (ctxWords.size === 0) continue;
+        const own = rows.filter((r) => r.concern === c.label);
+        const uses = own.some((r) => words(`${r.title} ${r.body} ${r.reason ?? ""}`).some((w) => ctxWords.has(w)));
+        if (uses) continue;
+        const s = contextualSteps(c, signals.hour).find((x) => !usedTitles.has(x.title.toLowerCase()) && !isPastItsTime(`${x.title} ${x.body}`, signals.hour));
+        if (!s) continue;
+        usedTitles.add(s.title.toLowerCase());
+        rows.push({
+          user_id: user.id, focus_date: today, language: requestedLanguage, slot: nextSlot(),
+          action_id: null, title: s.title, body: s.body, category: s.category, reason: s.reason,
+          route: s.route && isKnownRoute(s.route) ? s.route : null, status: "pending", severity: cls.severity, plan_title: cls.title,
+          plan_summary: acknowledgement, concern: c.label,
+          is_goal: !!goalConcern && c.label === goalConcern.label, duration_min: s.duration,
+        });
+      }
+    }
+
     // See NO_AI_CONCERN_IDS above: this carrying tag never reached `concerns`,
     // so none of the AI/rule-based steps above could have written anything
     // for it. Give it its one fixed row now, in its own free slot.

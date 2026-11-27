@@ -110,10 +110,9 @@ export default function Toolkit() {
       <PageContainer as="main" id="main-content" size="wide" insetFromShell className="flex-1 py-6" role="main" aria-label={t('toolkitPage.mainAriaLabel')}>
         {!toolOpen && (
           <>
-            <div className="mb-7">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('toolkitPage.redesign.eyebrow', 'TOOLS FOR A KINDER YOU')}</p>
-              <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">{t('toolkitPage.redesign.title', 'Your mental health toolkit')}</h1>
-              <p className="mt-3 text-base leading-7 text-muted-foreground">{t('toolkitPage.redesign.subtitle', "Evidence-based tools and guided resources for life's ups and downs.")}</p>
+            <div className="mb-5">
+              <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">{t('toolkitPage.redesign.title', 'Your mental health toolkit')}</h1>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{t('toolkitPage.redesign.subtitle', "Evidence-based tools and guided resources for life's ups and downs.")}</p>
             </div>
 
             <div
@@ -190,14 +189,14 @@ export default function Toolkit() {
             <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
               {t('toolkitPage.skillsIntro')}
             </p>
-            <div className="mb-5 max-w-xl rounded-xl border-l-2 border-primary/60 bg-primary/[0.03] p-4 text-sm leading-6">
-              <p className="font-medium text-foreground">{t('toolkitPage.skillsGuideTitle', { defaultValue: 'How skills work' })}</p>
-              <ol className="list-decimal pl-5 text-muted-foreground">
+            <details className="mb-5 max-w-xl rounded-xl border border-border/60 bg-card p-4 text-sm leading-6">
+              <summary className="cursor-pointer font-medium text-foreground">{t('toolkitPage.skillsGuideTitle', { defaultValue: 'How skills work' })}</summary>
+              <ol className="mt-2 list-decimal pl-5 text-muted-foreground">
                 <li>{t('toolkitPage.skillsGuide1', { defaultValue: 'Skills are techniques you practise on calm days so they work when things get hard.' })}</li>
                 <li>{t('toolkitPage.skillsGuide2', { defaultValue: 'Open one, read what it is for, then follow the guided steps and timer.' })}</li>
                 <li>{t('toolkitPage.skillsGuide3', { defaultValue: 'Afterwards rate how confident you felt. Practising a few times a week builds the habit.' })}</li>
               </ol>
-            </div>
+            </details>
             <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} />
           </section>
         )}

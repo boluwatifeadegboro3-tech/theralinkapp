@@ -2931,7 +2931,11 @@
       "momentAngerVent": "Fushi: An Rubuta",
       "momentAnxiousWrite": "Damuwa: An Rubuta",
       "momentCantSleepWrite": "Ba Zan Iya Barci: An Rubuta",
-      "momentNumbWrite": "Sanyaye: An Rubuta"
+      "momentNumbWrite": "Sanyaye: An Rubuta",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "An ji ƴan kyau fiye bayan haka",
@@ -3541,5 +3545,3 @@
     "resumeBtn": "Ci Gaba"
   }
 }
-
-

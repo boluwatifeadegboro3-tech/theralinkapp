@@ -2931,7 +2931,11 @@
       "momentAngerVent": "Θυμός: γραμμένος",
       "momentAnxiousWrite": "Άγχος: γραμμένο",
       "momentCantSleepWrite": "Αϋπνία: γραμμένη",
-      "momentNumbWrite": "Μούδιασμα: γραμμένο"
+      "momentNumbWrite": "Μούδιασμα: γραμμένο",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Ένιωσα λίγο καλύτερα μετά",

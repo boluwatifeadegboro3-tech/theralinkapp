@@ -271,6 +271,26 @@
             "title": "倦怠自評",
             "description": "從3個臨床維度衡量職業倦怠程度",
             "time": "5分鐘"
+          },
+          "shame-ease": {
+            "title": "Ease shame",
+            "description": "Soften the hot rush of shame or embarrassment",
+            "time": "3 min"
+          },
+          "tearful-settle": {
+            "title": "When tears are close",
+            "description": "Let a wave of tears move through safely",
+            "time": "3 min"
+          },
+          "dread-step": {
+            "title": "Dreading what is ahead",
+            "description": "Turn dread about something coming up into one small step",
+            "time": "4 min"
+          },
+          "guilt-check": {
+            "title": "Work through guilt",
+            "description": "Check if guilt fits, then repair or let it go",
+            "time": "4 min"
           }
         }
       },

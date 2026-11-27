@@ -271,6 +271,26 @@
             "title": "Utbrenthetsdiagnose",
             "description": "Mål utbrenthet på tvers av 3 kliniske dimensjoner",
             "time": "5 min"
+          },
+          "shame-ease": {
+            "title": "Ease shame",
+            "description": "Soften the hot rush of shame or embarrassment",
+            "time": "3 min"
+          },
+          "tearful-settle": {
+            "title": "When tears are close",
+            "description": "Let a wave of tears move through safely",
+            "time": "3 min"
+          },
+          "dread-step": {
+            "title": "Dreading what is ahead",
+            "description": "Turn dread about something coming up into one small step",
+            "time": "4 min"
+          },
+          "guilt-check": {
+            "title": "Work through guilt",
+            "description": "Check if guilt fits, then repair or let it go",
+            "time": "4 min"
           }
         }
       },
@@ -1919,15 +1939,29 @@
       "fields": {
         "before": {
           "label": "Hvor spent følte kroppen din seg før?",
-          "options": ["Veldig spent", "Noe spent", "Litt spent"]
+          "options": [
+            "Veldig spent",
+            "Noe spent",
+            "Litt spent"
+          ]
         },
         "helped": {
           "label": "Hvilken del hjalp mest?",
-          "options": ["Sakte utpust", "Humming", "Å se rundt", "Nakkestrekk", "Ikke sikker ennå"]
+          "options": [
+            "Sakte utpust",
+            "Humming",
+            "Å se rundt",
+            "Nakkestrekk",
+            "Ikke sikker ennå"
+          ]
         },
         "after": {
           "label": "Hvordan har kroppen din det nå?",
-          "options": ["Roligere", "Omtrent det samme", "Mer spent"]
+          "options": [
+            "Roligere",
+            "Omtrent det samme",
+            "Mer spent"
+          ]
         },
         "note": {
           "label": "Noe du la merke til?",
@@ -1949,7 +1983,13 @@
         },
         "blocker": {
           "label": "Hva gjør det vanskelig å starte?",
-          "options": ["For stor", "Kjedelig", "Ikke sikker på hvor å begynne", "Bekymret for at det vil gå dårlig", "Lite energi"]
+          "options": [
+            "For stor",
+            "Kjedelig",
+            "Ikke sikker på hvor å begynne",
+            "Bekymret for at det vil gå dårlig",
+            "Lite energi"
+          ]
         },
         "step": {
           "label": "Hva er et første steg som tar to minutter eller mindre?",
@@ -1957,7 +1997,13 @@
         },
         "support": {
           "label": "Hva ville gjort det lettere å starte?",
-          "options": ["En tidtaker", "Musikk", "Noen i nærheten", "En belønning etterpå", "Ingenting ekstra"]
+          "options": [
+            "En tidtaker",
+            "Musikk",
+            "Noen i nærheten",
+            "En belønning etterpå",
+            "Ingenting ekstra"
+          ]
         }
       }
     }

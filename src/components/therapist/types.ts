@@ -51,6 +51,9 @@ export interface Assignment {
   client_notes?: string | null;
   completed_at?: string | null;
   suggestion_target?: string | null;
+  suggestion_type?: string | null;
+  assignment_id?: string | null;
+  resource_url?: string | null;
   client?: {
     nickname: string | null;
   };

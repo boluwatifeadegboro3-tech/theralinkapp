@@ -2931,7 +2931,11 @@
       "momentAngerVent": "Ilska: skrivet ner",
       "momentAnxiousWrite": "Ängslig: skrivet ner",
       "momentCantSleepWrite": "Kan inte sova: skrivet ner",
-      "momentNumbWrite": "Avstängd: skrivet ner"
+      "momentNumbWrite": "Avstängd: skrivet ner",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Kände sig lite bättre efteråt",

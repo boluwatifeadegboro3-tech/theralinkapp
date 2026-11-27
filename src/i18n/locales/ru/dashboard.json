@@ -2882,7 +2882,11 @@
       "valuesCompass": "Компас ценностей",
       "momentRestlessWrite": "Беспокойство: следующий шаг",
       "momentSelfDoubtWrite": "Сомнения: записано",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "После этого стало немного лучше",

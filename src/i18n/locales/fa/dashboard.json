@@ -2979,7 +2979,11 @@
       "momentNumbWrite": "بی‌حسی: نوشته شد",
       "momentRestlessWrite": "بی‌قراری: گام بعدی",
       "momentSelfDoubtWrite": "تردید به خود: نوشته شد",
-      "libraryGuideReflection": "تأمل کتابخانه"
+      "libraryGuideReflection": "تأمل کتابخانه",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "پس از آن کمی حال بهتری داشت",

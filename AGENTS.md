@@ -35,3 +35,5 @@
 - Client CSV imports open from ClientsTab and persist only through import_external_clients; server-side ownership and deduplication keep roster migration private and idempotent.
 - Dialog entrance/exit animations change opacity only; centring stays in translate utilities to avoid off-screen motion from compounded transforms.
 - Library guide narration comes only from the guide-narration function, cached per exact text in the private guide-audio bucket, so each guide is voiced once and reused.
+- Therapist coping plans live in `therapist_coping_plans` (one per therapist–client pair; writes need an active connection, clients read-only) so plans stay owned by the clinician and private to the pair.
+- Lesson and module text renders through `toLessonBlocks` (`src/lib/lessonText.ts`) so stored prose is always broken into short paragraphs and lists, whatever shape it was authored in.

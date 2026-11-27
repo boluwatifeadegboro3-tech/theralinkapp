@@ -2979,7 +2979,11 @@
       "momentNumbWrite": "Kebas: ditulis",
       "momentRestlessWrite": "Gelisah: langkah seterusnya",
       "momentSelfDoubtWrite": "Ragu-ragu diri: ditulis",
-      "libraryGuideReflection": "Renungan perpustakaan"
+      "libraryGuideReflection": "Renungan perpustakaan",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Berasa sedikit lebih baik selepas itu",

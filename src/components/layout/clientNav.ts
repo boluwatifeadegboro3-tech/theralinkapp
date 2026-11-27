@@ -28,7 +28,7 @@ export const MENU_GROUPS: ClientNavGroup[] = [
     { to: '/journal/new', icon: NotebookPen, labelKey: 'nav.journal', fallback: 'Journal', tourId: 'nav-journal' },
   ] },
   { id: 'learn', labelKey: 'nav.group.learn', fallback: 'Programmes & learning', items: [
-    { to: '/tracks', icon: Route, labelKey: 'nav.guidedTracks', fallback: 'Guided tracks' },
+    { to: '/tracks', icon: Route, labelKey: 'nav.myProgramme', fallback: 'My programme' },
     { to: '/library', icon: Library, labelKey: 'nav.library', fallback: 'Library' },
   ] },
   { id: 'community', labelKey: 'nav.group.community', fallback: 'Community & support', items: [

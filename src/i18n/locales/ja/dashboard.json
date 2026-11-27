@@ -2883,7 +2883,11 @@
       "valuesCompass": "価値観コンパス",
       "momentRestlessWrite": "そわそわ：次の一歩",
       "momentSelfDoubtWrite": "自信のなさ：書き出したこと",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "その後少し良く感じた",

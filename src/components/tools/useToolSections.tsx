@@ -150,6 +150,10 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'self-doubt-steady', component: null, externalPath: '/moments/self-doubt' },
       { id: 'low-mood-lift', component: null, externalPath: '/moments/low' },
       { id: 'lonely-ease', component: null, externalPath: '/moments/lonely' },
+      { id: 'shame-ease', component: null, externalPath: '/moments/ashamed' },
+      { id: 'tearful-settle', component: null, externalPath: '/moments/tearful' },
+      { id: 'dread-step', component: null, externalPath: '/moments/dreading' },
+      { id: 'guilt-check', component: null, externalPath: '/moments/guilty' },
 
       { id: 'focus-block', component: <FocusBlockScheduler /> },
       { id: 'burnout-check', component: <BurnoutDiagnostic /> },
@@ -208,7 +212,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
       'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
-      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect',
+      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step',
     ],
   },
   {
@@ -217,7 +221,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     toolIds: [
       'thought-challenge', 'belief-examination', 'worry-tree',
       'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
-      'thought-loop-break', 'self-doubt-steady',
+      'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check',
     ],
   },
   {

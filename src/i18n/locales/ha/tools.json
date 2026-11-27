@@ -271,6 +271,26 @@
             "title": "Gwajin gajiyar kai",
             "description": "Auna gajiyar kai a cikin girman asibiti 3",
             "time": "minti 5"
+          },
+          "shame-ease": {
+            "title": "Ease shame",
+            "description": "Soften the hot rush of shame or embarrassment",
+            "time": "3 min"
+          },
+          "tearful-settle": {
+            "title": "When tears are close",
+            "description": "Let a wave of tears move through safely",
+            "time": "3 min"
+          },
+          "dread-step": {
+            "title": "Dreading what is ahead",
+            "description": "Turn dread about something coming up into one small step",
+            "time": "4 min"
+          },
+          "guilt-check": {
+            "title": "Work through guilt",
+            "description": "Check if guilt fits, then repair or let it go",
+            "time": "4 min"
           }
         }
       },
@@ -957,8 +977,7 @@
         "id": "boundary",
         "category": "boundaries",
         "title": "Saita Iyaka",
-        "script": "Ina kula da alaƴarmu, kuma ina buƴatar in kasance mai gaskiya dakai. Lokacin [yanayin], ina jin [motsin rai]. Daga yanzu, ina buƴatar [iyaka na musamman]. Ina fatan za ka fahimci wannan game da kula da kaina ne, ba ƴinka ba."
-        ,
+        "script": "Ina kula da alaƴarmu, kuma ina buƴatar in kasance mai gaskiya dakai. Lokacin [yanayin], ina jin [motsin rai]. Daga yanzu, ina buƴatar [iyaka na musamman]. Ina fatan za ka fahimci wannan game da kula da kaina ne, ba ƴinka ba.",
         "placeholders": [
           "yanayin",
           "motsin rai",
@@ -1920,15 +1939,29 @@
       "fields": {
         "before": {
           "label": "Yaya jikinka ya ji tsanani kafin?",
-          "options": ["Mai tsanani sosai", "Ƴan tsanani", "Ƴan ƴasan tsanani"]
+          "options": [
+            "Mai tsanani sosai",
+            "Ƴan tsanani",
+            "Ƴan ƴasan tsanani"
+          ]
         },
         "helped": {
           "label": "Wane sashe ya taimaka fiye?",
-          "options": ["Fitar numfashi a hankali", "Hummuwa", "Duba kewaye", "Miƴa wuya", "Ban tabbata tukuna ba"]
+          "options": [
+            "Fitar numfashi a hankali",
+            "Hummuwa",
+            "Duba kewaye",
+            "Miƴa wuya",
+            "Ban tabbata tukuna ba"
+          ]
         },
         "after": {
           "label": "Yaya jikinka yake ji yanzu?",
-          "options": ["Mai natsuwa fiye", "Kusan daidai", "Mai tsanani fiye"]
+          "options": [
+            "Mai natsuwa fiye",
+            "Kusan daidai",
+            "Mai tsanani fiye"
+          ]
         },
         "note": {
           "label": "Akwai wani abu da ka lura dashi?",
@@ -1950,7 +1983,13 @@
         },
         "blocker": {
           "label": "Me yake sanya wahalar fara?",
-          "options": ["Babba ƴwarai", "Mai gajiyarwa", "Ban tabbata ina zan fara ba", "Ina damuwa zai lalace", "Ƴarfi ƴasa"]
+          "options": [
+            "Babba ƴwarai",
+            "Mai gajiyarwa",
+            "Ban tabbata ina zan fara ba",
+            "Ina damuwa zai lalace",
+            "Ƴarfi ƴasa"
+          ]
         },
         "step": {
           "label": "Mene ne mataki na farko wanda yake ɗaukar minti biyu ko ƴasa?",
@@ -1958,7 +1997,13 @@
         },
         "support": {
           "label": "Me zai mayar da farawa sauƴi?",
-          "options": ["Agogo", "Kiɗa", "Wani kusa", "Lada bayan haka", "Babu ƴari"]
+          "options": [
+            "Agogo",
+            "Kiɗa",
+            "Wani kusa",
+            "Lada bayan haka",
+            "Babu ƴari"
+          ]
         }
       }
     }

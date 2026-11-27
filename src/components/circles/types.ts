@@ -60,7 +60,12 @@ export const TOPIC_LABELS: Record<string, string> = {
   overthinking: 'Overthinking & Rumination',
   self_worth: 'Self-Worth & Confidence',
   loneliness: 'Loneliness & Connection',
-  relationships: 'Relationship Support'
+  relationships: 'Relationship Support',
+  grief: 'Grief & Loss',
+  sleep: 'Sleep & Rest',
+  carers: 'Parents & Carers',
+  work_pressure: 'Work & Study Pressure',
+  body_image: 'Body Image & Eating',
 };
 
 export const COMMUNITY_RULES = [

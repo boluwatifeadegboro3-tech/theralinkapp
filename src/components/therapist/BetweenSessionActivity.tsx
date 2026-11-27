@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { ClipboardList, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { ClipboardList, CheckCircle2, Clock, AlertCircle, Eye } from 'lucide-react';
+import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 import { EmptyState } from '@/components/common/EmptyState';
 import type { Assignment } from './types';
 import { AssignmentOutcome } from './AssignmentOutcome';
@@ -67,6 +68,15 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
                     </p>
                     {a.instructions && <p className="text-xs text-foreground/70 mt-1 line-clamp-3">{a.instructions}</p>}
                   </div>
+                  <a
+                    href={opensExternally(a) ? externalAssignmentUrl(a)! : `${assignmentRoute(a)}${assignmentRoute(a).includes('?') ? '&' : '?'}preview=therapist`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-foreground hover:border-primary/40"
+                    aria-label={t('betweenSessionActivity.reviewAria', 'Review what you sent: {{title}}', { title: a.title })}
+                  >
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" /> {t('betweenSessionActivity.review', 'Review')}
+                  </a>
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${statusColor}`}>
                     {a.status}
                   </span>

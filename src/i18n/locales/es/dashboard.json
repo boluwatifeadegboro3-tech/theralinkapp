@@ -2882,7 +2882,11 @@
       "valuesCompass": "Brújula de valores",
       "momentRestlessWrite": "Inquietud: siguiente paso",
       "momentSelfDoubtWrite": "Inseguridad: puesta por escrito",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Se sintió un poco mejor después",

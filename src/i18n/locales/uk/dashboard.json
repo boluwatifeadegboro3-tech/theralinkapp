@@ -2894,7 +2894,11 @@
       "valuesCompass": "Компас цінностей",
       "momentRestlessWrite": "Неспокій: наступний крок",
       "momentSelfDoubtWrite": "Сумніви: записано",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Після цього стало трохи краще",

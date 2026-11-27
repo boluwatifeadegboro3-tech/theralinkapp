@@ -2931,7 +2931,11 @@
       "momentAngerVent": "Ìbínú: Ti Kọ Sílẹ̀",
       "momentAnxiousWrite": "Másùnmáwo Ọkàn: Ti Kọ Sílẹ̀",
       "momentCantSleepWrite": "Kò Lè Sùn: Ti Kọ Sílẹ̀",
-      "momentNumbWrite": "Kò Lè Nímọ̀lára: Ti Kọ Sílẹ̀"
+      "momentNumbWrite": "Kò Lè Nímọ̀lára: Ti Kọ Sílẹ̀",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Nímọ̀lára Dára Díẹ̀ Síi Lẹ́yìn",

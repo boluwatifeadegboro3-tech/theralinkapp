@@ -2931,7 +2931,11 @@
       "momentAngerVent": "غصہ: لکھ دیا گیا",
       "momentAnxiousWrite": "بے چینی: لکھ دی گئی",
       "momentCantSleepWrite": "نیند نہیں آ رہی: لکھ دیا گیا",
-      "momentNumbWrite": "سنسان پن: لکھ دیا گیا"
+      "momentNumbWrite": "سنسان پن: لکھ دیا گیا",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "بعد میں کچھ بہتر محسوس ہوا",

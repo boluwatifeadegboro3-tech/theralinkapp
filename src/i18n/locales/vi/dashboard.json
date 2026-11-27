@@ -2880,7 +2880,11 @@
       "valuesCompass": "La bàn giá trị",
       "momentRestlessWrite": "Bồn chồn: bước tiếp theo",
       "momentSelfDoubtWrite": "Tự nghi ngờ: đã viết ra",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Cảm thấy khá hơn một chút sau đó",

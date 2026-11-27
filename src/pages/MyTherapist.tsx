@@ -25,6 +25,7 @@ import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
+import { CopingPlanCard } from '@/components/coping/CopingPlanCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
@@ -649,6 +650,8 @@ export default function MyTherapist() {
             </div>
           </CardContent>
         </Card>
+
+        <CopingPlanCard therapistUserId={connection.therapistUserId} />
 
         {/* Structured intake form — once per connection */}
         <IntakeFormCard

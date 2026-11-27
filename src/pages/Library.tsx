@@ -310,14 +310,11 @@ export default function Library() {
       ) : (
       <PageContainer as="main" size="narrow" insetFromShell className="flex-1 pt-2 pb-8 space-y-7">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">{t('libraryPage.heading')}</p>
-          <h1 className="mt-2 font-display text-[44px] leading-none tracking-tight text-foreground md:text-[56px]">{t('libraryPage.heading')}</h1>
-          <p className="mt-4 text-[17px] text-muted-foreground leading-relaxed">
+          <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground md:text-4xl">{t('libraryPage.heading')}</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {t('libraryPage.description')}
           </p>
         </div>
-        <WaysToUse />
-        <SleepSounds />
         <NeedFinder
           heading="Tell us what you're going through"
           placeholder="For example: I can't sleep, or I feel on edge around people"
@@ -331,7 +328,7 @@ export default function Library() {
           }}
         />
         <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
-          {([['reads','Short reads','5 minutes, one idea'],['programmes','Programmes','Step by step, over weeks']] as const).map(([id,label,hint]) => (
+          {([['reads','Short reads','5 minutes, one idea'],['programmes','Programmes','Browse and choose one']] as const).map(([id,label,hint]) => (
             <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
               className={cn('rounded-full px-3 py-2 text-sm font-medium transition-all duration-200', section===id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
               {label}<span className="block text-[11px] font-normal text-muted-foreground">{hint}</span>
@@ -339,7 +336,7 @@ export default function Library() {
           ))}
         </div>
         {section === 'programmes' && (<>
-        <p className="text-sm text-muted-foreground">Programmes are guided courses you follow lesson by lesson over a few weeks. You can have one running at a time.</p>
+        <p className="text-sm text-muted-foreground">Browse every programme here. The one you start becomes My programme in the menu, where you follow it lesson by lesson.</p>
         {allProgrammes.length > 0 && (
           <ul className="grid gap-4 sm:grid-cols-2" aria-label={t('libraryPage.programsTitle')}>
             {allProgrammes.map((tr) => (
@@ -388,6 +385,8 @@ export default function Library() {
         </>)}
 
         {section === 'reads' && (<div id="library-reads" className="space-y-7 scroll-mt-20">
+        <WaysToUse />
+        <SleepSounds />
         {recentlyViewed.length > 0 && (
           <section>
             <div className="flex items-center gap-2 mb-3">

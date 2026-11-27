@@ -2931,7 +2931,11 @@
       "momentAngerVent": "Viha: kirjoitettu ylös",
       "momentAnxiousWrite": "Ahdistus: kirjoitettu ylös",
       "momentCantSleepWrite": "Uneton: kirjoitettu ylös",
-      "momentNumbWrite": "Turtunut: kirjoitettu ylös"
+      "momentNumbWrite": "Turtunut: kirjoitettu ylös",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Olo parani vähän jälkeenpäin",

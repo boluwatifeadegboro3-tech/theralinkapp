@@ -2931,7 +2931,11 @@
       "momentAngerVent": "憤怒 — 已寫下",
       "momentAnxiousWrite": "焦慮 — 已寫下",
       "momentCantSleepWrite": "失眠 — 已寫下",
-      "momentNumbWrite": "麻木 — 已寫下"
+      "momentNumbWrite": "麻木 — 已寫下",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "之後感覺好了一些",

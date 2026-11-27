@@ -2980,7 +2980,11 @@
       "momentNumbWrite": "Numb: written down",
       "momentRestlessWrite": "Restless: next step",
       "momentSelfDoubtWrite": "Self-doubt: written down",
-      "libraryGuideReflection": "Library reflection"
+      "libraryGuideReflection": "Library reflection",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Felt a bit better afterwards",

@@ -5630,6 +5630,48 @@ export type Database = {
           },
         ]
       }
+      therapist_coping_plans: {
+        Row: {
+          calming_places: string | null
+          client_user_id: string
+          coping_steps: string | null
+          created_at: string
+          id: string
+          people_to_contact: string | null
+          professional_contacts: string | null
+          reasons_to_keep_going: string | null
+          therapist_user_id: string
+          updated_at: string
+          warning_signs: string | null
+        }
+        Insert: {
+          calming_places?: string | null
+          client_user_id: string
+          coping_steps?: string | null
+          created_at?: string
+          id?: string
+          people_to_contact?: string | null
+          professional_contacts?: string | null
+          reasons_to_keep_going?: string | null
+          therapist_user_id: string
+          updated_at?: string
+          warning_signs?: string | null
+        }
+        Update: {
+          calming_places?: string | null
+          client_user_id?: string
+          coping_steps?: string | null
+          created_at?: string
+          id?: string
+          people_to_contact?: string | null
+          professional_contacts?: string | null
+          reasons_to_keep_going?: string | null
+          therapist_user_id?: string
+          updated_at?: string
+          warning_signs?: string | null
+        }
+        Relationships: []
+      }
       therapist_credentials: {
         Row: {
           additional_certifications: string[] | null

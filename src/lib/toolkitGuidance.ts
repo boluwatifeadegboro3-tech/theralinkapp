@@ -68,6 +68,10 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'self-doubt-steady': 'You are doubting yourself and the inner voice is being harsh.',
   'low-mood-lift': 'Everything feels heavy and even small things seem hard.',
   'lonely-ease': 'You feel alone or cut off from people.',
+  'shame-ease': 'You feel ashamed or embarrassed and want to hide.',
+  'tearful-settle': 'You feel like crying or tears keep coming.',
+  'dread-step': 'Something is coming up and you keep dreading it.',
+  'guilt-check': 'Guilt will not settle, even if you are not sure you did anything wrong.',
 };
 
 export const SKILL_WHEN_TO_USE: Record<string, string> = {

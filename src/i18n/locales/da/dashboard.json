@@ -2931,7 +2931,11 @@
       "momentAngerVent": "Vrede: skrevet ned",
       "momentAnxiousWrite": "Anspændt: skrevet ned",
       "momentCantSleepWrite": "Kan ikke sove: skrevet ned",
-      "momentNumbWrite": "Følelsesløs: skrevet ned"
+      "momentNumbWrite": "Følelsesløs: skrevet ned",
+      "momentAshamedWrite": "Ashamed: kind words",
+      "momentTearfulWrite": "Tearful: what it is about",
+      "momentDreadingWrite": "Dreading: one small step",
+      "momentGuiltyWrite": "Guilt: repair or release"
     },
     "preview": {
       "moodBetter": "Havde det lidt bedre bagefter",
