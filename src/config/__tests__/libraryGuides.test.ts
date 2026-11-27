@@ -15,7 +15,8 @@ describe("findGuideForTool", () => {
       if (!guide.tryIt) continue;
       const match = guide.tryIt.to.match(/[?&]tool=([a-z-]+)/) ?? (guide.id === "big-emotions" ? ["", "tipp"] : null);
       if (!match) continue;
-      expect(findGuideForTool(match[1])?.id).toBe(guide.id);
+      // Several guides may share one exercise; the found guide must link to it.
+      expect(findGuideForTool(match[1])?.tryIt?.to).toContain(match[1] === "tipp" ? "tipp" : `tool=${match[1]}`);
     }
   });
 
@@ -24,7 +25,7 @@ describe("findGuideForTool", () => {
   });
 
   it("returns undefined for a tool id with no matching guide", () => {
-    expect(findGuideForTool("focus-block")).toBeUndefined();
+    expect(findGuideForTool("no-such-tool")).toBeUndefined();
   });
 });
 

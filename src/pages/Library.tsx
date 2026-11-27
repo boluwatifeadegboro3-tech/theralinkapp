@@ -3,7 +3,6 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
-import { GuideReflection } from '@/components/library/GuideReflection';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { WaysToUse } from '@/components/library/WaysToUse';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -55,6 +54,15 @@ const GUIDE_PHOTOS: Record<string, string> = {
   'burnout-rest': burnoutPhoto,
   sleep: sleepPhoto,
   'too-much-to-do': stonesPhoto,
+  'conflict-without-damage': cosyPhoto,
+  'feeling-disconnected': mistyForestPhoto,
+  'family-tension': groundingPhoto,
+  'work-stress': burnoutPhoto,
+  'exam-and-deadline-anxiety': overthinkingPhoto,
+  'switching-off-after-work': lakePhoto,
+  'body-image': sunlitForestPhoto,
+  'comparing-bodies': riverPhoto,
+  'eating-and-emotions': hillsPhoto,
   'what-is-urgent': valleyPhoto,
   'decision-fatigue': overthinkingPhoto,
   'unrealistic-expectations': hillsPhoto,
@@ -274,7 +282,6 @@ export default function Library() {
             </section>
           ))}
         </div>
-        <GuideReflection guideId={guide.id} guideTitle={guide.title} />
         {guide.tryIt && (
           <Link to={guide.tryIt.to} className="mt-8 flex items-center justify-between rounded-full bg-forest px-6 py-4 text-forest-foreground font-medium transition-colors hover:bg-forest/90">
             {guide.tryIt.label} <ArrowRight className="h-4 w-4" />

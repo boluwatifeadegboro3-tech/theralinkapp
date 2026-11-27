@@ -47,7 +47,8 @@ export type LibraryGuideCategory =
   | 'work-and-money'
   | 'identity-and-meaning'
   | 'parenting'
-  | 'pressure-and-overload';
+  | 'pressure-and-overload'
+  | 'body-image-and-eating';
 
 export interface LibraryGuide {
   id: string;
@@ -68,6 +69,9 @@ export interface LibraryGuide {
 
 /** Ordered subtopics for categories that group their guides. */
 export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
+  relationships: ['Conflict and communication', 'Closeness and distance', 'Family'],
+  'work-and-money': ['Work and study stress'],
+  'body-image-and-eating': ['Body image', 'Food and feelings'],
   'pressure-and-overload': [
     'Overwhelm and too much to do',
     'Expectations and perfectionism',
@@ -95,9 +99,157 @@ export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
   'relationships', 'self-esteem', 'boundaries', 'grief', 'healthy-habits',
   'trauma-informed', 'loneliness', 'life-transitions',
   'work-and-money', 'identity-and-meaning', 'parenting', 'pressure-and-overload',
+  'body-image-and-eating',
 ];
 
 export const LIBRARY_GUIDES: LibraryGuide[] = [
+  {
+    id: 'conflict-without-damage',
+    category: 'relationships',
+    subtopic: "Conflict and communication",
+    title: "Arguing without damaging the relationship",
+    summary: "Disagreement is normal. What matters is how you come back to each other afterwards.",
+    minutes: 4,
+    sections: [
+      { heading: "Pause when flooded", body: "When your heart is racing, it is hard to listen. Taking a twenty minute break and coming back is a skill, not avoidance." },
+      { heading: "Start softly", body: "Begin with how you feel and what you need, rather than what the other person always does." },
+      { heading: "Repair attempts", body: "A small joke, a touch or saying I am sorry, that came out wrong can turn a conversation around." },
+      { heading: "Aim to understand first", body: "You do not have to agree to say I can see why that hurt you." },
+    ],
+    tryIt: { label: "Open Communication scripts", to: '/tools?tool=communication-templates' },
+    talkPrompt: "I keep having the same argument with someone close to me. Can you help me think it through?",
+    references: ["Gottman, J. M. & Silver, N. (2015). The Seven Principles for Making Marriage Work. Harmony."],
+  },
+  {
+    id: 'feeling-disconnected',
+    category: 'relationships',
+    subtopic: "Closeness and distance",
+    title: "When you feel distant from someone you love",
+    summary: "Drifting apart often happens slowly, through busy weeks rather than one big event.",
+    minutes: 4,
+    sections: [
+      { heading: "Notice bids", body: "People reach out in small ways, a comment or a look. Turning towards these moments builds closeness." },
+      { heading: "Name it gently", body: "Saying I miss us lately opens a door without blame." },
+      { heading: "Small rituals", body: "A regular walk, meal or ten minutes of real talk can matter more than grand gestures." },
+    ],
+    tryIt: { label: "Explore your attachment style", to: '/tools?tool=attachment-styles' },
+    talkPrompt: "I feel disconnected from someone I care about. Can we talk about it?",
+    references: ["Gottman, J. M. & DeClaire, J. (2001). The Relationship Cure. Crown."],
+  },
+  {
+    id: 'family-tension',
+    category: 'relationships',
+    subtopic: "Family",
+    title: "Handling family tension",
+    summary: "Family can bring out old roles and reactions faster than anyone else.",
+    minutes: 4,
+    sections: [
+      { heading: "Old patterns return", body: "It is common to feel younger or smaller around family. Noticing this gives you a little more choice." },
+      { heading: "Decide your limits beforehand", body: "Before a visit, choose what you will talk about, how long you will stay and how you will leave." },
+      { heading: "You can love and step back", body: "Caring about family and protecting your wellbeing can both be true." },
+    ],
+    tryIt: { label: "Build a boundary", to: '/tools?tool=boundary-builder' },
+    talkPrompt: "Things are tense with my family. Can you help me work out what to do?",
+    references: ["Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press."],
+  },
+  {
+    id: 'work-stress',
+    category: 'work-and-money',
+    subtopic: "Work and study stress",
+    title: "When work or study feels like too much",
+    summary: "Stress at work or study is a signal about demands and resources, not a sign that you are failing.",
+    minutes: 4,
+    sections: [
+      { heading: "Demands and control", body: "Stress rises when demands are high and you have little say. Look for one small area you can influence." },
+      { heading: "Recover between efforts", body: "Short breaks and clear finishing times help more than pushing through for hours." },
+      { heading: "Talk to someone", body: "A manager, tutor or colleague may not know how stretched you are until you tell them." },
+    ],
+    tryIt: { label: "Try Getting unstuck", to: '/tools?tool=task-deescalator' },
+    talkPrompt: "Work or study is really stressing me out. Can you help me sort through it?",
+    references: ["Karasek, R. (1979). Job demands, job decision latitude, and mental strain. Administrative Science Quarterly, 24(2), 285 to 308."],
+  },
+  {
+    id: 'exam-and-deadline-anxiety',
+    category: 'work-and-money',
+    subtopic: "Work and study stress",
+    title: "Exams, deadlines and performance anxiety",
+    summary: "Some nerves help you focus. Too much makes it hard to think. There are ways to bring it down.",
+    minutes: 4,
+    sections: [
+      { heading: "Your body is getting ready", body: "A racing heart before an exam is your body preparing. Slow breathing out tells it you are safe enough." },
+      { heading: "Plan in small pieces", body: "Break revision or a project into short blocks with clear endings." },
+      { heading: "One result is not your worth", body: "A grade or review is information about one moment, not a verdict on you." },
+    ],
+    tryIt: { label: "Open worry time", to: '/tools?tool=worry-time' },
+    talkPrompt: "I am anxious about an exam or a deadline. Can we talk it through?",
+    references: ["Putwain, D. W. (2008). Deconstructing test anxiety. Emotional and Behavioural Difficulties, 13(2), 141 to 155."],
+  },
+  {
+    id: 'switching-off-after-work',
+    category: 'work-and-money',
+    subtopic: "Work and study stress",
+    title: "Switching off after work or study",
+    summary: "When your mind keeps working after you stop, rest never quite arrives.",
+    minutes: 4,
+    sections: [
+      { heading: "Close the day", body: "Write down what is unfinished and the first step for tomorrow. Your mind can let go once it is on paper." },
+      { heading: "A clear ending", body: "Change clothes, take a short walk or tidy your space to mark the end of the day." },
+      { heading: "Protect some hours", body: "Choose times when messages wait. Most things can." },
+    ],
+    tryIt: { label: "Check your energy", to: '/tools?tool=energy-audit' },
+    talkPrompt: "I cannot switch off from work or study. Can you help?",
+    references: ["Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221."],
+  },
+  {
+    id: 'body-image',
+    category: 'body-image-and-eating',
+    subtopic: "Body image",
+    title: "Living more peacefully with your body",
+    summary: "How you feel about your body can change from day to day. You do not have to love it to treat it kindly.",
+    minutes: 4,
+    sections: [
+      { heading: "Thoughts are not facts", body: "I look awful is a thought, often louder on hard days. You can notice it without arguing or obeying." },
+      { heading: "What your body does", body: "Try noticing what your body lets you do, such as walk, hug or taste, not only how it looks." },
+      { heading: "Curate what you see", body: "Unfollow accounts that leave you feeling worse. Comparison is built into many feeds." },
+      { heading: "Body neutrality", body: "Aiming for neutral, rather than loving every part, is a valid and gentler goal." },
+    ],
+    tryIt: { label: "Try the inner critic exercise", to: '/tools?tool=belief-examination' },
+    talkPrompt: "I have been struggling with how I feel about my body. Can we talk?",
+    references: ["Tylka, T. L. & Wood-Barcalow, N. L. (2015). What is and what is not positive body image? Body Image, 14, 118 to 129."],
+  },
+  {
+    id: 'comparing-bodies',
+    category: 'body-image-and-eating',
+    subtopic: "Body image",
+    title: "When you compare your body to others",
+    summary: "Comparing is automatic, but it rarely tells you anything true or useful.",
+    minutes: 4,
+    sections: [
+      { heading: "Edited images", body: "Many pictures are posed, filtered or edited. You are comparing yourself to something that is not real." },
+      { heading: "Notice the moment", body: "When you catch yourself comparing, name it: I am comparing again. Then bring attention back to what you were doing." },
+      { heading: "Kinder words", body: "Ask what you would say to a friend who said this about themselves." },
+    ],
+    tryIt: { label: "Learn the thinking traps", to: '/tools?tool=cognitive-distortions' },
+    talkPrompt: "I keep comparing my body to other people. Can you help?",
+    references: ["Fardouly, J. & Vartanian, L. R. (2016). Social media and body image concerns. Current Opinion in Psychology, 9, 1 to 5."],
+  },
+  {
+    id: 'eating-and-emotions',
+    category: 'body-image-and-eating',
+    subtopic: "Food and feelings",
+    title: "Food, feelings and being kind to yourself",
+    summary: "Eating for comfort is human. Guilt afterwards often hurts more than the food.",
+    minutes: 4,
+    sections: [
+      { heading: "Food is not a moral choice", body: "There are no good or bad people based on what they ate today." },
+      { heading: "Pause and ask", body: "Before eating, you might ask what you need right now. Sometimes it is food, sometimes rest or company." },
+      { heading: "Regular meals help", body: "Long gaps without food can make strong urges more likely later on." },
+      { heading: "When to get help", body: "If eating, restricting or making up for food is taking over your life, speak to a GP or an eating disorder service. Support helps." },
+    ],
+    tryIt: { label: "Try the Self-soothing kit", to: '/tools?tool=self-soothing' },
+    talkPrompt: "I have been having a hard time around food and my feelings. Can we talk gently about it?",
+    references: ["Tylka, T. L. (2006). Development and psychometric evaluation of a measure of intuitive eating. Journal of Counseling Psychology, 53(2), 226 to 240."],
+  },
   {
     id: 'too-much-to-do',
     category: 'pressure-and-overload',
