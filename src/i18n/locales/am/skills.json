@@ -1,0 +1,120 @@
+{
+  "description": "የእርስዎ {{count}} የቴራፒ ክህሎቶች የግል መሣሪያ ስብስብ። እያንዳንዱ ክህሎት ጭንቀትን ለመቆጣጠር፣ ስሜቶችን ለማረጋጋት እና ጽናትን ለመገንባት በማንኛውም ጊዜ ሊጠቀሙበት የሚችሉት ተግባራዊ ልምምድ ነው። የበለጠ ለማወቅ እና መለማመድ ለመጀመር ማንኛውንም ክህሎት ይንኩ።",
+  "header": {
+    "title": "የእርስዎ የክህሎት ቤተ-መጽሐፍት",
+    "backToDashboard": "ዳሽቦርድ"
+  },
+  "search": {
+    "placeholder": "በክህሎት ስም፣ በምድብ ወይም እርዳታ በሚፈልጉበት ነገር ይፈልጉ...",
+    "noResults": "ከፍለጋዎ ጋር የሚዛመድ ክህሎት ማግኘት አልቻልንም። የተለየ ቁልፍ ቃል ይሞክሩ ወይም ከላይ በምድብ ያስሱ።",
+    "clearSearch": "ፍለጋን አጽዳ"
+  },
+  "list": {
+    "allSkills": "ሁሉም ክህሎቶች",
+    "favorites": "ተወዳጆች",
+    "practiced": "በቅርቡ የተለማመዷቸው",
+    "recommended": "የሚመከሩ"
+  },
+  "card": {
+    "practice": "መለማመድ ይጀምሩ",
+    "duration": "{{minutes}} ደቂቃ",
+    "practiced": "ይህን {{count}} ጊዜ ተለማምደውታል",
+    "lastPracticed": "ለመጨረሻ ጊዜ የተለማመዱት {{date}}",
+    "confidence": "በራስ መተማመን፦ {{level}}/5"
+  },
+  "practice": {
+    "start": "ልምምድ ይጀምሩ",
+    "pause": "ለአፍታ አቁም",
+    "resume": "ቀጥል",
+    "complete": "ጨርስ",
+    "skip": "ዝለል",
+    "instructions": "ደረጃ በደረጃ መመሪያዎች",
+    "listenAloud": "ጮክ ብሎ ያዳምጡ",
+    "stopAudio": "ድምፁን አቁም",
+    "beginPractice": "ዝግጁ ነኝ። ልምምዱን ጀምር",
+    "quickReference": "ደረጃ በደረጃ መመሪያ (አብረው ይከተሉ)",
+    "donePracticing": "ጨርሻለሁ። ልምምዱን አጠናቅቅ",
+    "niceWork": "ልምምድዎን በማጠናቀቅዎ በጣም ጥሩ ሥራ ሠርተዋል!",
+    "practicedFor": "በዚህ ክህሎት ላይ {{time}} አሳልፈዋል። እያንዳንዱ ቅጽበት ጽናትን ለመገንባት ይቆጠራል።",
+    "confidenceQuestion": "ከ1 እስከ 5 ባለው ሚዛን፣ በሚቀጥለው ጊዜ ይህን ክህሎት በራስዎ ለመጠቀም ምን ያህል በራስ መተማመን ይሰማዎታል?",
+    "reflectionsQuestion": "ለማሰላሰል ትንሽ ጊዜ ይውሰዱ። በዚህ ልምምድ ወቅት ምን አስተዋሉ?",
+    "reflectionsPlaceholder": "ለምሳሌ፦ ሰውነትዎ ምን ተሰማው? ምንም ሐሳቦች መጥተው ነበር? የሚያስገርም ወይም ፈታኝ የሆነ ነገር ነበር?",
+    "logPractice": "ይህን ልምምድ አስቀምጥ እና መዝግብ",
+    "introHint": "ከታች ያሉትን መመሪያዎች ያንብቡ፣ ከዚያም ዝግጁ ሲሆኑ ጀምርን ይንኩ። መቸኮል አያስፈልግም። በራስዎ ፍጥነት ይሂዱ።",
+    "timerHint": "ሰዓት ቆጣሪው ለመከታተል ብቻ ነው። የሚያስፈልግዎትን ያህል ጊዜ ይውሰዱ። በማንኛውም ጊዜ ለአፍታ ማቆም ይችላሉ።",
+    "hearAgain": "መመሪያዎቹን እንደገና ያዳምጡ",
+    "doItAgain": "እንደገና ያድርጉት"
+  },
+  "confidence": {
+    "title": "ምን ያህል በራስ መተማመን ይሰማዎታል?",
+    "notConfident": "በራስ መተማመን የለኝም",
+    "somewhat": "በመጠኑ",
+    "confident": "በራስ መተማመን አለኝ",
+    "veryConfident": "በጣም በራስ መተማመን አለኝ"
+  },
+  "streak": {
+    "title": "የልምምድ ተከታታይነት",
+    "days": "{{count}} ቀናት",
+    "day": "ተከታታይ ቀናት",
+    "keepGoing": "በጥሩ ሁኔታ ላይ ነዎት። ተከታታይነትዎን ይቀጥሉ!",
+    "startStreak": "ተከታታይነትዎን ለመጀመር ዛሬ አንድ ክህሎት ይለማመዱ!"
+  },
+  "categories": {
+    "breathing": "አተነፋፈስ",
+    "grounding": "ራስን ማረጋጋት",
+    "mindfulness": "ንቃተ-ህሊና",
+    "relaxation": "መዝናናት",
+    "cognitive": "የአስተሳሰብ",
+    "emotional": "ስሜትን መቆጣጠር",
+    "behavioral": "የባህሪ",
+    "social": "ማኅበራዊ",
+    "all": "ሁሉም ምድቦች",
+    "description": "ለአሁኑ ፍላጎትዎ የተሻለ የሚሠራውን ለማግኘት ክህሎቶችን በምድብ ያጣሩ"
+  },
+  "difficulty": {
+    "beginner": "ጀማሪ",
+    "intermediate": "መካከለኛ",
+    "advanced": "የላቀ"
+  },
+  "daily": {
+    "title": "የዛሬው የሚመከር ክህሎት",
+    "basedOn": "በቅርብ ጊዜ ዕለታዊ ምልከታዎችዎ ላይ የተመሠረተ",
+    "tryThis": "ይህን ይሞክሩ"
+  },
+  "skillsPanel": {
+    "description": "ከአንድ ጊዜ በላይ የሚለማመዷቸው ክህሎቶች። እያንዳንዱ ወደ እሱ በተመለሱ ቁጥር ይበልጥ ቀላል ይሆናል፣ ልምምድዎም በታሪክዎ ውስጥ ይቀመጣል።",
+    "searchPlaceholder": "ክህሎቶችን ይፈልጉ",
+    "searchAriaLabel": "ክህሎቶችን ይፈልጉ",
+    "categories": {
+      "all": "ሁሉም",
+      "breathing": "አተነፋፈስ",
+      "grounding": "ራስን ማረጋጋት",
+      "cognitive": "አስተሳሰብ",
+      "behavioral": "ተግባር",
+      "emotional": "ስሜቶች",
+      "social": "ሰዎች"
+    },
+    "noMatch": "እስካሁን ከዚያ ጋር የሚዛመድ ክህሎት የለም።",
+    "clearSearch": "ፍለጋን አጽዳ"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "ልምምዱ ተመዝግቧል!",
+    "practiceLoggedDescription": "ጥሩ ሥራዎን ይቀጥሉ።",
+    "logErrorTitle": "ስህተት",
+    "logErrorDescription": "ልምምዱን መመዝገብ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "guidedSteps": {
+    "stepOf": "ደረጃ {{current}} ከ{{total}}",
+    "paceLabel": "ፍጥነት",
+    "paceSlow": "ቀርፋፋ",
+    "paceGentle": "ለስላሳ",
+    "paceSteady": "የተረጋጋ",
+    "previousStep": "ያለፈው ደረጃ",
+    "pauseGuide": "መመሪያውን ለአፍታ አቁም",
+    "resumeGuide": "መመሪያውን ቀጥል",
+    "replayStep": "ይህን ደረጃ እንደገና አጫውት",
+    "turnVoiceOff": "ድምፁን አጥፋ",
+    "turnVoiceOn": "ድምፁን አብራ",
+    "nextStep": "ቀጣይ ደረጃ"
+  }
+}

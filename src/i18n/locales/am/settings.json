@@ -1,0 +1,583 @@
+{
+  "title": "ቅንብሮች",
+  "save": "ለውጦችን አስቀምጥ",
+  "saving": "በማስቀመጥ ላይ...",
+  "saved": "ለውጦቹ በተሳካ ሁኔታ ተቀምጠዋል",
+  "securitySettings": {
+    "title": "ደህንነት",
+    "description": "የመለያዎን የደህንነት ቅንብሮች ያስተዳድሩ።",
+    "otherDevices": "ሌሎች መሣሪያዎች",
+    "otherDevicesDescription": "ከዚህኛው በስተቀር ከሁሉም ክፍለ-ጊዜዎች ይውጡ",
+    "signingOut": "በመውጣት ላይ…",
+    "signOutOthers": "ሌሎችን አስወጣ",
+    "password": "የይለፍ ቃል",
+    "passwordDescription": "የመለያዎን የይለፍ ቃል ይቀይሩ",
+    "change": "ቀይር",
+    "changePasswordTitle": "የይለፍ ቃል ቀይር",
+    "changePasswordDescription": "ለመለያዎ አዲስ የይለፍ ቃል ያስገቡ።",
+    "newPassword": "አዲስ የይለፍ ቃል",
+    "newPasswordPlaceholder": "አዲስ የይለፍ ቃል ያስገቡ",
+    "showPasswordAria": "የይለፍ ቃሉን አሳይ",
+    "hidePasswordAria": "የይለፍ ቃሉን ደብቅ",
+    "confirmPassword": "የይለፍ ቃሉን ያረጋግጡ",
+    "confirmPasswordPlaceholder": "አዲሱን የይለፍ ቃል ያረጋግጡ",
+    "cancel": "ሰርዝ",
+    "updating": "በማዘመን ላይ...",
+    "updatePassword": "የይለፍ ቃል አዘምን",
+    "error": "ስህተት",
+    "toastSignedOutOthersTitle": "ሌሎች መሣሪያዎች ወጥተዋል",
+    "toastSignedOutOthersDescription": "ሌሎች ክፍለ-ጊዜዎች በሙሉ ተቋርጠዋል። ይህ መሣሪያ እንደገባ ይቆያል።",
+    "toastSignOutFailedDescription": "ሌሎች መሣሪያዎችን ማስወጣት አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "toastPasswordTooShortTitle": "የይለፍ ቃሉ በጣም አጭር ነው",
+    "toastPasswordTooShortDescription": "የይለፍ ቃሉ ቢያንስ 6 ቁምፊዎች መሆን አለበት።",
+    "toastPasswordsDontMatchTitle": "የይለፍ ቃሎቹ አይዛመዱም",
+    "toastPasswordsDontMatchDescription": "እባክዎ ሁለቱም የይለፍ ቃሎች መዛመዳቸውን ያረጋግጡ።",
+    "toastPasswordUpdatedTitle": "የይለፍ ቃሉ ተዘምኗል",
+    "toastPasswordUpdatedDescription": "የይለፍ ቃልዎ በተሳካ ሁኔታ ተቀይሯል።",
+    "toastUpdateFailedDescription": "የይለፍ ቃሉን ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "profile": {
+    "title": "የእርስዎ መገለጫ",
+    "description": "መለያዎን እና ምርጫዎችዎን ያስተዳድሩ።",
+    "email": "ኢሜል",
+    "nickname": "ቅጽል ስም",
+    "nicknameLabel": "ቅጽል ስም (አማራጭ)",
+    "nicknamePlaceholder": "እንዴት እንጥራዎት?",
+    "memberSince": "አባል የሆኑበት ጊዜ {{date}}",
+    "unknownDate": "ያልታወቀ",
+    "stats": {
+      "checkIns": "ምልከታዎች",
+      "modules": "ሞጁሎች",
+      "circles": "ክበቦች"
+    }
+  },
+  "profilePage": {
+    "title": "መገለጫ",
+    "description": "የእርስዎ የTheralink ማንነት እና እድገት።",
+    "focusAreas": "የትኩረት አቅጣጫዎች",
+    "focusAreasSelected": "{{count}} ተመርጠዋል። ለማዘመን ይንኩ።",
+    "focusAreasEmpty": "አሁን የተሸከሙትን ለTheralink ይንገሩ።",
+    "settingsLinkTitle": "ቅንብሮች",
+    "settingsLinkDescription": "ምርጫዎች፣ ማሳወቂያዎች፣ ግላዊነት፣ ደህንነት እና ሌሎችም።",
+    "connectTherapist": "ከቴራፒስት ጋር ይገናኙ",
+    "theraTone": "Thera እርስዎን እንዴት እንደሚያናግርዎት",
+    "founderView": "የመሥራች እይታ →",
+    "couldNotSaveNickname": "ቅጽል ስሙን ማስቀመጥ አልተቻለም",
+    "couldNotSaveLocation": "አካባቢውን ማስቀመጥ አልተቻለም",
+    "couldNotSave": "ማስቀመጥ አልተቻለም",
+    "invalidNickname": "ልክ ያልሆነ ቅጽል ስም",
+    "invalidNicknameDescription": "ቅጽል ስም ፊደላትን፣ ቁጥሮችን፣ ክፍተቶችን፣ ሰረዞችን እና የታች ሰረዞችን ብቻ ሊይዝ ይችላል።",
+    "settingsSaved": "ቅንብሮቹ ተቀምጠዋል",
+    "settingsSavedDescription": "ለውጦችዎ ተቀምጠዋል።",
+    "genericError": "ስህተት",
+    "genericErrorDescription": "የሆነ ችግር ተፈጥሯል።"
+  },
+  "subscription": {
+    "title": "ምዝገባ",
+    "description": "የTheralink ምዝገባዎን ያስተዳድሩ"
+  },
+  "goals": {
+    "title": "የግብ ቅንብሮች",
+    "description": "የትኩረት አቅጣጫዎችዎን እና ግቦችዎን ያዘምኑ"
+  },
+  "location": {
+    "title": "አካባቢ እና የሰዓት ሰቅ",
+    "country": "አገር",
+    "timezone": "የሰዓት ሰቅ",
+    "cardTitle": "አካባቢ",
+    "cardDescription": "ተገቢ የቀውስ ጊዜ መረጃዎችን እና የክፍለ-ጊዜ ሰዓቶችን ለማሳየት ጥቅም ላይ ይውላል።",
+    "countryPlaceholder": "አገርዎን ይምረጡ",
+    "timezonePlaceholder": "የሰዓት ሰቅዎን ይምረጡ",
+    "timezoneHint": "የአቻ ክበብ ክፍለ-ጊዜ ሰዓቶች በእርስዎ የሰዓት ሰቅ ይታያሉ።"
+  },
+  "notifications": {
+    "title": "ማሳወቂያዎች",
+    "description": "ማሳወቂያዎችን እንዴት እና መቼ እንደሚቀበሉ ያስተዳድሩ",
+    "checkInReminder": "የዕለታዊ ምልከታ ማስታወሻ",
+    "checkInTime": "የማስታወሻ ሰዓት",
+    "circleReminders": "የክበብ ክፍለ-ጊዜ ማስታወሻዎች",
+    "weeklySummary": "ሳምንታዊ የእድገት ማጠቃለያ",
+    "milestones": "የስኬት ማሳወቂያዎች"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "የማሳወቂያ ቅንብሮች · Theralink",
+    "pageDescription": "የማሳወቂያ ምርጫዎችዎን ያስተዳድሩ።",
+    "heading": "የማሳወቂያ ቅንብሮች",
+    "subheading": "Theralink የሚልክልዎትን ማስታወሻዎች፣ ማሳሰቢያዎች እና ኢሜሎች ይቆጣጠሩ።",
+    "couldNotSave": "ማስቀመጥ አልተቻለም"
+  },
+  "appearance": {
+    "title": "ገጽታ",
+    "description": "Theralink እንዴት እንደሚታይ ያብጁ",
+    "theme": "ገጽታ",
+    "themeLight": "ብሩህ",
+    "themeDark": "ጨለማ",
+    "themeSystem": "የሥርዓት",
+    "voice": "ድምፅ",
+    "voiceDescription": "ጮክ ብሎ ለሚነበብ ይዘት ድምፅ ይምረጡ"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "ገጽታ",
+    "themeCardDescription": "ብሩህ፣ ጨለማ ወይም የመሣሪያዎን ቅንብር ይከተሉ።",
+    "themeLight": "ብሩህ",
+    "themeDark": "ጨለማ",
+    "themeSystem": "የሥርዓት",
+    "voiceCardTitle": "ድምፅ",
+    "voiceCardDescription": "ጮክ ብሎ ለሚነበብ ይዘት ድምፅ ይምረጡ።",
+    "voiceSamplePhrase": "ድምፄ እንዴት እንደሚሰማ የሚያሳይ ናሙና ይህ ነው። በደህንነት ጉዞዎ ልመራዎት እዚህ ነኝ።",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "ሞቅ ያለ እና የተረጋጋ የሴት ድምፅ",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "ለስላሳ የወንድ ድምፅ",
+    "loading": "በመጫን ላይ...",
+    "stop": "አቁም",
+    "preview": "ቅድመ-እይታ",
+    "voiceDisclaimer": "የAI ድምፆች በElevenLabs የሚሠሩ ናቸው። ካልተገኘ ወደ አሳሽ ድምፅ ይመለሳል።",
+    "textSizeCardTitle": "የጽሑፍ መጠን",
+    "textSizeCardDescription": "ከአሳሽዎ ማጉያ ነፃ በሆነ መልኩ በመተግበሪያው ውስጥ ያለውን ጽሑፍ ያሳንሱ ወይም ያስፉ።",
+    "textSizeSmall": "ትንሽ",
+    "textSizeMedium": "መካከለኛ",
+    "textSizeLarge": "ትልቅ",
+    "textSizeSample": "አአ"
+  },
+  "language": {
+    "title": "ቋንቋ",
+    "description": "የሚመርጡትን ቋንቋ ይምረጡ",
+    "current": "የአሁኑ ቋንቋ",
+    "select": "ቋንቋ ይምረጡ"
+  },
+  "tone": {
+    "title": "Thera እርስዎን እንዴት እንደሚያናግርዎት",
+    "description": "Thera እና ዕለታዊ ዕቅዶችዎ እነዚህን ይከተላሉ። በማንኛውም ጊዜ ይቀይሯቸው።",
+    "saving": "በማስቀመጥ ላይ",
+    "saved": "ተቀምጧል",
+    "nameLabel": "ምን ብለን እንጥራዎት?",
+    "namePlaceholder": "ስምዎ፣ ቅጽል ስም፣ ማንኛውም",
+    "pronounsLabel": "ተውላጠ ስሞችዎ",
+    "pronounsCustomPlaceholder": "ወይም የራስዎን ይጻፉ",
+    "preferNotToSay": "መናገር አልፈልግም",
+    "languagePrefsLabel": "የቋንቋ ምርጫዎች",
+    "languagePrefsHint": "እስከ 2 ይምረጡ። Thera ሁልጊዜ ይከተላቸዋል። ምርጫ ከሌለዎት ባዶ ይተዉት።",
+    "options": {
+      "plain_language": {
+        "label": "ቀላል ቋንቋ",
+        "hint": "ምንም ክሊኒካዊ ወይም የቴራፒ ቃላት የሉም።"
+      },
+      "gender_neutral": {
+        "label": "ጾታን የማይለይ አገላለጽ",
+        "hint": "ጾታን የሚለዩ ቃላትን ሙሉ በሙሉ ያስወግዱ።"
+      },
+      "no_toxic_positivity": {
+        "label": "ማበረታቻውን ይተዉት",
+        "hint": "«ትችላለህ» ወይም የግድ ብሩህ ተስፋ ማሳየት የለም።"
+      },
+      "direct": {
+        "label": "በቀጥታ ይንገሩኝ",
+        "hint": "ነገሩን ይናገሩ። ያነሱ ለስላሳ መግቢያዎች።"
+      },
+      "no_diagnosis_language": {
+        "label": "የምርመራ ቃላትን ያስወግዱ",
+        "hint": "መለያዎችን ሳይሆን ልምዶችን ይግለጹ።"
+      },
+      "shorter_replies": {
+        "label": "ምላሾችን አጭር ያድርጉ",
+        "hint": "ጥቂት ዓረፍተ ነገሮች፣ አንቀጾች አይደሉም።"
+      },
+      "tough_love": {
+        "label": "ጠንከር ያለ ፍቅር ችግር የለብኝም",
+        "hint": "አንድን ልማድ መጠቆም ከማጽናናት የበለጠ በሚረዳበት ጊዜ Thera ቀጥተኛ ሊሆን ይችላል። በደህንነት ውይይት ወቅት በፍጹም አይደለም።"
+      }
+    },
+    "saveFailedTitle": "ማስቀመጥ አልተሳካም"
+  },
+  "circles": {
+    "title": "የእኔ ክበቦች",
+    "description": "የክበብ አባልነቶችዎን ያስተዳድሩ"
+  },
+  "privacy": {
+    "title": "ግላዊነት እና ውሂብ",
+    "description": "ውሂብዎን እና የግላዊነት ቅንብሮችዎን ይቆጣጠሩ"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "ውሂቤን አውርድ",
+    "description": "በTheralink ውስጥ ያስቀመጡትን ሁሉ - ምልከታዎች፣ ግምገማዎች፣ የዛሬ ትኩረት ታሪክ፣ የተጠናቀቁ እርምጃዎች እና የመሣሪያ ግቤቶች - በPDF ቅጂ ያግኙ።",
+    "downloadPdf": "እንደ PDF አውርድ",
+    "preparing": "በማዘጋጀት ላይ...",
+    "exportReadyTitle": "ውሂብዎ ዝግጁ ነው",
+    "exportReadyDesc": "ማውረዱ በራስ-ሰር መጀመር አለበት።",
+    "exportFailedTitle": "ውሂብዎን ማዘጋጀት አልተቻለም",
+    "exportFailedDesc": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "pdf": {
+      "title": "የእርስዎ የTheralink ውሂብ",
+      "exported": "ወደ ውጭ የተላከበት፦ {{date}}",
+      "account": "መለያ፦ {{account}}",
+      "noRecords": "ምንም መዝገቦች የሉም።",
+      "sections": {
+        "profile": "መገለጫ",
+        "checkIns": "ምልከታዎች",
+        "assessments": "ክሊኒካዊ ግምገማዎች",
+        "focusRecommendations": "የዛሬ ትኩረት ታሪክ",
+        "actionCompletions": "የተጠናቀቁ እርምጃዎች",
+        "toolEntries": "የመሣሪያ ግቤቶች"
+      }
+    }
+  },
+  "security": {
+    "title": "ደህንነት",
+    "description": "የይለፍ ቃል እና የመለያ ደህንነት",
+    "changePassword": "የይለፍ ቃል ቀይር"
+  },
+  "moreFeatures": {
+    "title": "ተጨማሪ ባህሪያት",
+    "description": "ተጨማሪ የድጋፍ አማራጮችን ያስሱ",
+    "findTherapist": "ቴራፒስት ያግኙ",
+    "enterprisePortal": "የድርጅት መግቢያ"
+  },
+  "consoleAccess": {
+    "title": "የመቆጣጠሪያ መዳረሻ",
+    "description": "በዚህ መድረክ ላይ የባለሙያ መዳረሻ አለዎት።",
+    "therapistPortal": "የቴራፒስት መግቢያ",
+    "moderatorConsole": "የአወያይ መቆጣጠሪያ",
+    "adminConsole": "የአስተዳዳሪ መቆጣጠሪያ"
+  },
+  "dangerZone": {
+    "title": "አደገኛ ቀጠና",
+    "description": "የማይቀለበሱ የመለያ እርምጃዎች",
+    "deleteAccount": "መለያውን ሰርዝ",
+    "deleteWarning": "ይህ እርምጃ ሊቀለበስ አይችልም። ሁሉም ውሂብዎ እስከመጨረሻው ይሰረዛል።"
+  },
+  "aiConsentSettings": {
+    "intro": "የTheralink AI ምን ማድረግ እንደሚችል እርስዎ ይመርጣሉ። እነዚህ ቅንብሮች በመተግበሪያው ውስጥ ብቻ ሳይሆን በአገልጋዮቻችን ላይ ተግባራዊ ይደረጋሉ። ይዘትዎ የAI ሞዴሎችን ለማሰልጠን በፍጹም ጥቅም ላይ አይውልም።",
+    "rows": {
+      "aiFeatures": {
+        "title": "የAI ድጋፍ (Thera)",
+        "description": "ሁሉንም የAI ባህሪያት ለማቆም ያጥፉት። ይህ ጠፍቶ እያለ የሚጽፉት ምንም ነገር ወደ AI ሞዴል አይላክም።"
+      },
+      "personalization": {
+        "title": "ግላዊ አስተያየቶች",
+        "description": "Thera የዛሬ ትኩረትን እና ግንዛቤዎችን ለመቅረጽ ምልከታዎችዎን እና ማሰላሰሎችዎን እንዲጠቀም ያስችላል።"
+      },
+      "memory": {
+        "title": "በክፍለ-ጊዜዎች መካከል ነገሮችን ማስታወስ",
+        "description": "ራስዎን መድገም እንዳይኖርብዎት ለእርስዎ አስፈላጊ ስለሆኑ ነገሮች አጫጭር ማስታወሻዎችን ያስቀምጣል።"
+      },
+      "therapistSharing": {
+        "title": "ማጠቃለያዎችን ከቴራፒስቴ ጋር አጋራ",
+        "description": "ከቴራፒስት ጋር ከተገናኙ ብቻ ተግባራዊ ይሆናል። ራስ-ሰር የክፍለ-ጊዜ ማጠቃለያዎችን እና ዳሰሳዎችን ይቆጣጠራል።"
+      },
+      "toolkitSharing": {
+        "title": "የመሣሪያ ስብስብ እና የMoments እንቅስቃሴዬን ከቴራፒስቴ ጋር አጋራ",
+        "description": "ከቴራፒስት ጋር ከተገናኙ እና ከላይ ማጋራትን ካበሩ ብቻ ተግባራዊ ይሆናል። በነባሪነት ጠፍቷል። ይህን እስኪያበሩ ድረስ አዳዲስ የመሣሪያ ስብስብ ልምምዶች እና Moments በክፍለ-ጊዜ ዝግጅት ውስጥ አይካተቱም።"
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "ስህተትን ሪፖርት ያድርጉ",
+    "description": "ምን እንደተበላሸ ይንገሩን። ሪፖርትዎ በቀጥታ ወደ Theralink ቡድን ይሄዳል።",
+    "placeholder": "ምን ሆነ? የትኛው ማያ ገጽ? ምን ጠብቀው ነበር?",
+    "emailLink": "ወይም ከአባሪ ጋር ኢሜል ይላኩልን",
+    "sending": "በመላክ ላይ…",
+    "submit": "ሪፖርቱን ላክ",
+    "errors": {
+      "tooShort": "እባክዎ ችግሩን በትንሽ ተጨማሪ ዝርዝር ይግለጹ።",
+      "notSignedIn": "ስህተትን ሪፖርት ለማድረግ መግባት አለብዎት።"
+    },
+    "toasts": {
+      "sendFailed": "ሪፖርቱን መላክ አልተቻለም። እባክዎ በምትኩ ወደ info@theralinkapp.me ኢሜል ይላኩ።",
+      "sent": "እናመሰግናለን። ሪፖርትዎ ለቡድኑ ተልኳል።"
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "እርዳታ እና ድጋፍ",
+    "emailSupport": "የኢሜል ድጋፍ",
+    "emailSupportDesc": "info@theralinkapp.me። በአንድ የሥራ ቀን ውስጥ እንመልሳለን",
+    "contactForm": "የመገናኛ ቅጽ",
+    "contactFormDesc": "ከአባሪዎች ጋር መልእክት ይላኩልን።"
+  },
+  "circleMemberships": {
+    "title": "የእኔ ክበቦች",
+    "description": "የተቀላቀሏቸው የአቻ ድጋፍ ክበቦች።",
+    "loading": "በመጫን ላይ...",
+    "emptyState": "እስካሁን ምንም የአቻ ክበብ አልተቀላቀሉም።",
+    "browseCircles": "ክበቦችን ያስሱ",
+    "browseMoreCircles": "ተጨማሪ ክበቦችን ያስሱ",
+    "waitlistBadge": "ተጠባባቂ",
+    "leaveCircleAria": "{{title}}ን ልቀቅ",
+    "leaveDialog": {
+      "title": "ክበቡን ይልቀቁ?",
+      "description": "«{{title}}»ን መልቀቅ እንደሚፈልጉ እርግጠኛ ነዎት? በኋላ ሁልጊዜ እንደገና መቀላቀል ይችላሉ፣ ነገር ግን በተጠባባቂ ዝርዝር ላይ ሊቀመጡ ይችላሉ።",
+      "leaving": "በመልቀቅ ላይ...",
+      "confirm": "ክበቡን ልቀቅ"
+    },
+    "toasts": {
+      "errorTitle": "ስህተት",
+      "leaveFailed": "ክበቡን መልቀቅ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "leftTitle": "ክበቡን ለቀዋል",
+      "leftDescription": "«{{title}}»ን ለቀዋል"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "ከቴራፒስት ጋር ይገናኙ",
+    "descriptionConnected": "ተገናኝተዋል። ለማጋራት የሚመርጡት ሁሉ ወደ እነሱ ይሄዳል።",
+    "descriptionNotConnected": "ከቴራፒስትዎ ግብዣ አለዎት? ማገናኛውን ወይም ኮዱን እዚህ ያክሉ።",
+    "connectedWithPrefix": "የተገናኙት ከ",
+    "defaultTherapistName": "ቴራፒስትዎ",
+    "view": "ይመልከቱ",
+    "findTherapist": "ወይም ቴራፒስት ያግኙ"
+  },
+  "dangerZoneCard": {
+    "title": "አደገኛ ቀጠና",
+    "description": "መለያዎን መሰረዝ ውሂብዎን ማንነት የማይገልጽ ያደርገዋል። ከደህንነት ጋር የተያያዙ መዝገቦች ሊቆዩ ይችላሉ።",
+    "deleteAccount": "መለያውን ሰርዝ",
+    "notAuthenticatedError": "አልተረጋገጠም",
+    "genericError": "የሆነ ችግር ተፈጥሯል።",
+    "dialog": {
+      "title": "መለያውን ይሰርዙ?",
+      "description": "ይህ እርምጃ ሊቀለበስ አይችልም። የመገለጫ ውሂብዎ ማንነት የማይገልጽ ይደረጋል፣ ነገር ግን ከደህንነት ጋር የተያያዙ መዝገቦች ለሕግ ተገዢነት ሊቆዩ ይችላሉ።",
+      "deleting": "በመሰረዝ ላይ...",
+      "confirm": "አዎ፣ መለያዬን ሰርዝ"
+    },
+    "toasts": {
+      "deletedTitle": "መለያው ተሰርዟል",
+      "deletedDescription": "መለያዎ እስከመጨረሻው ተሰርዟል።",
+      "errorTitle": "ስህተት"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "ተገኝነት",
+    "sectionHeading": "በአዳዲስ ደንበኞች የሚገኙ ይሁኑ",
+    "sectionDescription": "Theralink በይፋዊው «ቴራፒስት ያግኙ» ገጻችን ላይ ሊዘረዝርዎት ይችላል። መዘርዘር አለመዘርዘርዎን እርስዎ ይቆጣጠራሉ። ለውጦች ወዲያውኑ ይታያሉ።",
+    "listMeLabel": "በTheralink «ቴራፒስት ያግኙ» ገጽ ላይ ዘርዝረኝ",
+    "liveBadge": "በቀጥታ",
+    "allFieldsRequired": "በቀጥታ ለመታየት ሁሉም መስኮች ያስፈልጋሉ። ማስተካከያዎች ወዲያውኑ ይቀመጣሉ እና እንደገና ይታተማሉ።",
+    "displayNameLabel": "ይፋዊ የማሳያ ስም",
+    "photoLabel": "ፎቶ",
+    "modalityLabel": "የቴራፒ ዘዴ",
+    "modalityPlaceholder": "ለምሳሌ፦ የተቀናጀ",
+    "regionLabel": "ክልል ወይም ከተማ (ዩኬ)",
+    "regionPlaceholder": "ለምሳሌ፦ London፣ Manchester",
+    "bioLabel": "ይፋዊ የሕይወት ታሪክ (2 ዓረፍተ ነገሮች፣ ቢበዛ 280 ቁምፊዎች)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "የሚናገሯቸው ቋንቋዎች",
+    "accreditationBodyLabel": "የእውቅና ሰጪ አካል",
+    "accreditationBodyPlaceholder": "ለምሳሌ፦ BACP",
+    "accreditationNumberLabel": "የምዝገባ ቁጥር",
+    "showAccreditationLabel": "እውቅናዬን በይፋ አሳይ",
+    "focusAreasLabel": "የምረዳባቸው ጉዳዮች",
+    "focusAreasPlaceholder": "የራስዎን ያክሉ (ለምሳሌ፦ ከወሊድ በኋላ ጭንቀት)። Enterን ይጫኑ",
+    "sessionFormatLabel": "የክፍለ-ጊዜ ቅርጸት",
+    "acceptingClientsLabel": "በአሁኑ ጊዜ አዳዲስ ደንበኞችን እየተቀበልኩ ነው",
+    "saving": "በማስቀመጥ ላይ…",
+    "saveChanges": "ለውጦችን አስቀምጥ",
+    "saveAndGoLive": "አስቀምጥ እና በቀጥታ አሳይ",
+    "deleteProfileButton": "ይፋዊ መገለጫዬን ሰርዝ",
+    "deleteProfileHint": "ከ«ቴራፒስት ያግኙ» ያስወግድዎታል እና የይፋዊ ዝርዝር መረጃዎን ያጸዳል። መለያዎ እንዳለ ይቆያል።",
+    "confirmDeleteProfile": "ይፋዊ መገለጫዎን ይሰርዙ?\n\nይህ ከ«ቴራፒስት ያግኙ» ያስወግድዎታል እና የይፋዊ ዝርዝር መረጃዎን (ፎቶ፣ የሕይወት ታሪክ፣ የትኩረት አቅጣጫዎች፣ ወዘተ) ያጸዳል። መለያዎ እና የግል ውሂብዎ አይነኩም። በማንኛውም ጊዜ ዝርዝርዎን እንደገና መፍጠር ይችላሉ።",
+    "modalitySuggestions": [
+      "የተቀናጀ",
+      "CBT",
+      "ሳይኮዳይናሚክ",
+      "ሰውን ማዕከል ያደረገ",
+      "ሰብአዊ",
+      "EMDR",
+      "ስኪማ"
+    ],
+    "languageOptions": [
+      "እንግሊዝኛ",
+      "ስፓኒሽ",
+      "ፈረንሳይኛ",
+      "ጀርመንኛ",
+      "ጣሊያንኛ",
+      "ፖርቱጋልኛ",
+      "ፖላንድኛ",
+      "ዓረብኛ",
+      "ኡርዱ",
+      "ሂንዲ",
+      "ማንዳሪን",
+      "ካንቶኒዝ"
+    ],
+    "sessionFormats": {
+      "in_person": "በአካል",
+      "online": "በመስመር ላይ",
+      "both": "ሁለቱም"
+    },
+    "toasts": {
+      "updateFailedTitle": "ዝርዝርዎን ማዘመን አልተቻለም",
+      "notChangedTitle": "ዝርዝርዎ አልተቀየረም",
+      "notChangedDescription": "እባክዎ እንደገና ይሞክሩ፣ ወይም ችግሩ ከቀጠለ በinfo@theralinkapp.me ድጋፍን ያግኙ።",
+      "liveTitle": "በ«ቴራፒስት ያግኙ» ላይ በቀጥታ ይታያሉ",
+      "liveAddDetails": "ደንበኞች ሙሉ መገለጫ እንዲያዩ ዝርዝሮችዎን ከታች ያክሉ።",
+      "removedTitle": "ከይፋዊው ገጽ ተወግደዋል",
+      "removedDescription": "በ«ቴራፒስት ያግኙ» ላይ አይታዩም።",
+      "uploadFailedTitle": "መስቀል አልተሳካም",
+      "allFieldsRequiredTitle": "ሁሉም መስኮች ያስፈልጋሉ",
+      "allFieldsRequiredDescription": "በቀጥታ ከመታየትዎ በፊት እባክዎ ሁሉንም መስኮች ያጠናቅቁ።",
+      "bioTooLongTitle": "የሕይወት ታሪኩ በጣም ረጅም ነው",
+      "bioTooLongDescription": "እባክዎ የሕይወት ታሪክዎን ከ280 ቁምፊዎች በታች ያድርጉ።",
+      "errorTitle": "ስህተት",
+      "savedNotListedTitle": "ተቀምጧል፣ ግን አልተዘረዘረም",
+      "liveClientsDescription": "ደንበኞች አሁን እርስዎን ማግኘት እና መልእክት መላክ ይችላሉ።",
+      "profileDeletedTitle": "ይፋዊ መገለጫው ተሰርዟል",
+      "profileDeletedDescription": "ከእንግዲህ በ«ቴራፒስት ያግኙ» ላይ አልተዘረዘሩም።",
+      "savedTitle": "ለውጦቹ ተቀምጠዋል",
+      "savedDescription": "ይፋዊ መገለጫዎ ተዘምኗል።"
+    },
+    "saved": "ተቀምጧል"
+  },
+  "notificationSettingsCard": {
+    "title": "ማሳወቂያዎች",
+    "description": "የትኞቹን ዝመናዎች መቀበል እንደሚፈልጉ ይምረጡ።",
+    "dailyQuote": {
+      "label": "ለዛሬ የሚሆን ቅጽበት",
+      "description": "ከታች በሚመርጡት ሰዓት፣ አጭር ማሰላሰል እና ምልከታ ለማድረግ ለስላሳ ግብዣ"
+    },
+    "circleReminders": {
+      "label": "የክበብ ክፍለ-ጊዜ ማስታወሻዎች",
+      "description": "ከአቻ ክበብ ክፍለ-ጊዜዎችዎ በፊት ማሳወቂያ ያግኙ"
+    },
+    "weeklySummary": {
+      "label": "ሳምንታዊ የእድገት ማጠቃለያ",
+      "description": "ከታች በሚመርጡት ሰዓት በየእሑዱ የደህንነት ጉዞዎ ሳምንታዊ ማጠቃለያ"
+    },
+    "milestones": {
+      "label": "የምዕራፍ ስኬቶች",
+      "description": "አዳዲስ ምዕራፎች ላይ ሲደርሱ ያክብሩ"
+    },
+    "checkinReminder": {
+      "label": "የዕለታዊ ምልከታ ማስታወሻ",
+      "description": "ከታች በሚመርጡት ሰዓት፣ ዕለታዊ ምልከታዎን እንዲያጠናቅቁ ለስላሳ ማሳሰቢያ"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "መቼ እናግኝዎት?",
+    "description": "ለዕለታዊ ምልከታ ማስታወሻዎ፣ ለዕለታዊ ቅጽበትዎ እና ለሳምንታዊ የእድገት ማጠቃለያዎ ትክክለኛውን ሰዓት ይምረጡ። ለስላሳ ማሳሰቢያ፣ በእርስዎ መርሐ-ግብር እንጂ በእኛ አይደለም።",
+    "sendLabel": "ማስታወሻዎቼን የሚልኩበት ሰዓት",
+    "helperText": "በአካባቢዎ ሰዓት ({{timezone}})። የግል ማስታወሻዎችን ከላይ ያብሩ ወይም ያጥፉ።",
+    "toasts": {
+      "saveFailedTitle": "ማስቀመጥ አልተቻለም",
+      "saved": "ተቀምጧል"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "የምልከታ ታሪክን አጽዳ",
+    "clearHistoryDescription": "ሁሉንም የስሜት ምልከታዎችዎን እስከመጨረሻው ይሰርዙ",
+    "clearButton": "አጽዳ",
+    "retentionNotice": "አንዳንድ ከደህንነት ጋር የተያያዙ ውሂቦች በመድረኩ ፖሊሲዎች መሠረት ሊቆዩ ይችላሉ።",
+    "dialog": {
+      "title": "የምልከታ ታሪክን ያጽዱ?",
+      "description": "ይህ ሁሉንም የስሜት ምልከታዎችዎን እስከመጨረሻው ይሰርዛል። ይህ እርምጃ ሊቀለበስ አይችልም። የአዝማሚያ ውሂብዎ እና ግንዛቤዎችዎ እንደገና ይጀመራሉ።",
+      "clearing": "በማጽዳት ላይ...",
+      "confirm": "አዎ፣ ታሪኩን አጽዳ"
+    },
+    "toasts": {
+      "clearedTitle": "ምልከታዎቹ ጸድተዋል",
+      "clearedDescription": "የምልከታ ታሪክዎ ተሰርዟል።",
+      "errorTitle": "ስህተት",
+      "errorDescription": "ምልከታዎችን ማጽዳት አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    }
+  },
+  "pushNotificationCard": {
+    "title": "ማስታወሻዎች",
+    "unsupportedDescription": "ይህ መሣሪያ ወይም አሳሽ ማሳወቂያዎችን አይደግፍም። አሁንም Theralinkን በመደበኛነት መጠቀም ይችላሉ። ምንም ነገር በማስታወሻዎች ላይ የተመሠረተ አይደለም።",
+    "supportedDescription": "በዚህ መሣሪያ ላይ ለስላሳ ማሳሰቢያዎች። ሰዓቱን እርስዎ ይመርጣሉ፣ እና ሁሉንም በአንድ ማብሪያ ማጥፊያ ማጥፋት ይችላሉ።",
+    "master": {
+      "label": "ማሳወቂያዎች",
+      "blockedDescription": "በአሳሽዎ ታግዷል። እነዚህን ለማብራት በአሳሽዎ ቅንብሮች ውስጥ ለTheralink ማሳወቂያዎችን ይፍቀዱ።",
+      "enabledDescription": "ለዚህ መሣሪያ ማስታወሻዎችን ያብሩ።"
+    },
+    "dailyReminder": {
+      "label": "የዕለታዊ ምልከታ ማስታወሻ",
+      "description": "የሚላከው አስቀድመው ምልከታ ካላደረጉ ብቻ ነው።"
+    },
+    "reminderTime": {
+      "label": "የማስታወሻ ሰዓት",
+      "description": "በአካባቢዎ ሰዓት ይላካል።"
+    },
+    "weeklyProgress": {
+      "label": "ሳምንታዊ እድገት",
+      "description": "ሳምንትዎ እንዴት እንደሄደ የሚያሳይ የእሑድ ጠዋት ቅኝት።"
+    },
+    "focusReminders": {
+      "label": "የትኩረት ማስታወሻዎች",
+      "description": "የመረጡት ትኩረት የጊዜ ገደቡ መጨረሻ ላይ ሲደርስ።"
+    },
+    "toasts": {
+      "notEnabledTitle": "ማሳወቂያዎች አልበሩም",
+      "blockedDescription": "አሳሽዎ ለTheralink ማሳወቂያዎችን እያገደ ነው። በአሳሽዎ ቅንብሮች ውስጥ ሊፈቅዷቸው ይችላሉ።",
+      "genericFailDescription": "አሁን ማሳወቂያዎችን ማብራት አልቻልንም።",
+      "onTitle": "ማሳወቂያዎች በርተዋል",
+      "onDescription": "የምንልከው ከታች የመረጡትን ብቻ ነው።",
+      "offTitle": "ማሳወቂያዎች ጠፍተዋል"
+    }
+  },
+  "securityHealthCard": {
+    "title": "የደህንነት ጤንነት",
+    "descriptionAllClear": "ሁሉም ነገር ጥሩ ይመስላል። ትኩረት የሚያስፈልገው ነገር ካለ እናሳውቅዎታለን።",
+    "descriptionIssues": "መለያዎን ደህንነቱ የተጠበቀ ለማድረግ በአንድ ንክኪ ሊያስተካክሏቸው የሚችሏቸው ጥቂት ነገሮች።",
+    "checking": "መለያዎን በመፈተሽ ላይ…",
+    "allClear": "ሁሉም ደህና ነው",
+    "checks": {
+      "emailNotVerified": {
+        "title": "ኢሜሉ አልተረጋገጠም",
+        "detail": "መቼም መዳረሻ ቢያጡ መለያዎን መልሰው ለማግኘት ኢሜልዎን ያረጋግጡ።"
+      },
+      "resendLink": "ማገናኛውን እንደገና ላክ",
+      "sending": "በመላክ ላይ…",
+      "twoStepOff": {
+        "title": "የሁለት ደረጃ ማረጋገጫ ጠፍቷል",
+        "detail": "በእያንዳንዱ መግቢያ ላይ ከማረጋገጫ መተግበሪያ ኮድ ያክሉ።"
+      },
+      "turnOn": "አብራ",
+      "staleSignIn": {
+        "title": "ከገቡ ብዙ ጊዜ ሆኗል",
+        "detail": "ከ30 ቀናት በላይ ሆኗል። ክፍለ-ጊዜዎን ለማደስ እንደገና ይግቡ።"
+      },
+      "reauthenticate": "እንደገና ያረጋግጡ",
+      "changePassword": {
+        "title": "የይለፍ ቃልዎን ያዘምኑ",
+        "detail": "በየጥቂት ወራት ጥሩ ልማድ ነው። ረጅም እና ልዩ የሆነ ነገር ይምረጡ።"
+      },
+      "change": "ቀይር"
+    },
+    "toasts": {
+      "verificationSentTitle": "ማረጋገጫ ተልኳል",
+      "verificationSentDescription": "ለማገናኛው {{email}}ን ይመልከቱ።",
+      "resendFailedTitle": "እንደገና መላክ አልተቻለም"
+    }
+  },
+  "tourReplayCard": {
+    "title": "የምርት ጉብኝት",
+    "therapistDescription": "የመቆጣጠሪያዎ ጉብኝት፦ ደንበኞች፣ ጥያቄዎች፣ ክፍለ-ጊዜዎች፣ ማስታወሻዎች፣ የቤት ሥራዎች እና መገኘት።",
+    "clientDescription": "የTheralink ጉብኝት፦ ምልከታዎች፣ Thera፣ መሣሪያዎችዎ፣ የተመሩ ትራኮች እና እድገት።",
+    "cta": "ጉብኝቱን እንደገና ያድርጉ"
+  },
+  "twoStepVerificationCard": {
+    "title": "የሁለት ደረጃ ማረጋገጫ",
+    "description": "በእያንዳንዱ መግቢያ ላይ ከማረጋገጫ መተግበሪያ ተጨማሪ ኮድ ያክሉ። ለቴራፒስት መለያዎች በጥብቅ ይመከራል።",
+    "checking": "በመፈተሽ ላይ…",
+    "enabledLabel": "በርቷል",
+    "turnOff": "አጥፋ",
+    "notEnabledLabel": "አልበራም",
+    "setUp": "አዋቅር",
+    "confirmDisable": "የሁለት ደረጃ ማረጋገጫን ያጥፉ? ይህ የመለያዎን ደህንነት ይቀንሳል።",
+    "qrAlt": "የሁለት ደረጃ ማረጋገጫ QR ኮድ",
+    "manualCodeLabel": "ወይም ይህን ኮድ በእጅ ያስገቡ፦",
+    "codeLabel": "ባለ 6 አሃዝ ኮድ",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "አረጋግጥ እና አብራ",
+    "dialog": {
+      "title": "የሁለት ደረጃ ማረጋገጫን ያዋቅሩ",
+      "description": "የQR ኮዱን በማረጋገጫ መተግበሪያ (1Password፣ Authy፣ Google Authenticator) ይቃኙ፣ ከዚያም የሚያሳየውን ባለ 6 አሃዝ ኮድ ያስገቡ።"
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "አስቀድሞ በርቷል",
+      "alreadyEnabledDescription": "የሁለት ደረጃ ማረጋገጫ ለዚህ መለያ አስቀድሞ በርቷል።",
+      "enrollFailedTitle": "ምዝገባውን መጀመር አልተቻለም",
+      "enabledTitle": "የሁለት ደረጃ ማረጋገጫ በርቷል",
+      "enabledDescription": "በሚቀጥለው መግቢያ ላይ ኮድ ይጠየቃሉ።",
+      "verificationFailedTitle": "ማረጋገጫው አልተሳካም",
+      "disableFailedTitle": "ማጥፋት አልተቻለም",
+      "disabledTitle": "የሁለት ደረጃ ማረጋገጫ ጠፍቷል"
+    }
+  }
+}
