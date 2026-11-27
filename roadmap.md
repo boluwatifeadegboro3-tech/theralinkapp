@@ -187,12 +187,12 @@
 - [x] Guide the user through turning on Stripe Connect (waits on the user completing it in Stripe)
 
 ## Resumed foundation work
-- [ ] Feeling-first check-in: explicit add-to-focus or skip, without replacing today's existing steps
+- [x] Feeling-first check-in: explicit add-to-focus or skip, without replacing today's existing steps
 - [ ] Verify focus recommendations retain the person's actual context
-- [ ] Tidy dashboard greeting and Moment tiles
-- [ ] Existing-account organisation joining from Settings
-- [ ] Saved exercises as a distinct History section
-- [ ] Run Moment, Toolkit, practice and Library checks and fix verified issues
+- [x] Tidy dashboard greeting and Moment tiles
+- [x] Existing-account organisation joining from Settings
+- [x] Saved exercises as a distinct History section
+- [x] Run Moment, Toolkit, practice and Library checks and fix verified issues
 
 ## Client import and screen review continuation
 - [x] Connect spreadsheet import to the therapist client list, including the empty list
