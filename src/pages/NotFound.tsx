@@ -5,7 +5,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
 const NotFound = () => {
-  usePageMeta(PAGE_META.notFound);
+  // The host answers unknown URLs with 200, so this tag is what keeps them out of search.
+  usePageMeta({ title: PAGE_META.notFound.title, description: PAGE_META.notFound.description, noIndex: true });
   const { t } = useTranslation('common');
   const location = useLocation();
 

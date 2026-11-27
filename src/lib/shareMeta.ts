@@ -77,7 +77,55 @@ export const PUBLIC_SHARE_META: Record<string, ShareMeta> = {
     title: 'Acceptable Use Policy',
     description: 'Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement.',
   },
+  '/trust': {
+    title: 'Trust Centre',
+    description: 'Theralink Trust Centre: security, privacy, clinical evidence, AI transparency and GDPR compliance in one place.',
+  },
+  '/security-privacy': {
+    title: 'Security & Privacy',
+    description: 'How Theralink stores, encrypts and protects mental health information, who can access it, and how AI is used responsibly.',
+  },
+  '/security-faq': {
+    title: 'Security FAQ',
+    description: 'Answers to common questions about how Theralink stores, encrypts and protects your information.',
+  },
+  '/dpia': {
+    title: 'Data Protection Impact Assessment',
+    description: 'Theralink DPIA: data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
+  },
+  '/official-theralink': {
+    title: 'Official Theralink',
+    description: 'How to confirm you are using the official Theralink website and contacting a real Theralink address.',
+  },
+  '/therapists': {
+    title: 'Find a therapist',
+    description: 'Browse vetted therapists on Theralink and request a session.',
+  },
 };
+
+/** Pages listed in sitemap.xml: the homepage plus every public page above. */
+export const SITEMAP_ROUTES: string[] = ['/', ...Object.keys(PUBLIC_SHARE_META)];
+
+/**
+ * The one URL a page should be indexed under. The host also serves a page at
+ * `/x/` and `/x.html` (the build writes both copies), so those variants must
+ * point back to `/x` rather than each claiming to be the original.
+ */
+export function canonicalPath(pathname: string): string {
+  let p = pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  if (p.length > 1) p = p.replace(/\/+$/, '');
+  return p || '/';
+}
+
+export function canonicalUrl(pathname: string): string {
+  return `${SITE_ORIGIN}${canonicalPath(pathname)}`;
+}
+
+/** sitemap.xml for the public pages, written at build time. */
+export function renderSitemap(routes: string[] = SITEMAP_ROUTES): string {
+  const urls = routes.map((r) => `  <url>\n    <loc>${SITE_ORIGIN}${r === '/' ? '/' : r}</loc>\n  </url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

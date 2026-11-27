@@ -1,2 +1,5 @@
 /.well-known/*  /.well-known/:splat  200
+# Duplicate URLs for the same page: send crawlers to the one real address.
+/privacy  /privacy-policy  301
+/incident-response  /security/incident-response  301
 /* /index.html 200

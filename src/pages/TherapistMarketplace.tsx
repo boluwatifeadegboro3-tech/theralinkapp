@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PUBLIC_SHARE_META } from '@/lib/shareMeta';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
@@ -87,6 +89,7 @@ function Card({
 
 
 export default function TherapistMarketplace() {
+  usePageMeta(PUBLIC_SHARE_META['/therapists']);
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const { user, loading: authLoading } = useAuth();

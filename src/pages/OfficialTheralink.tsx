@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { useTranslation, Trans } from 'react-i18next';
 import { ShieldCheck, Globe, Mail, AlertTriangle } from 'lucide-react';
 
@@ -8,16 +8,7 @@ const OFFICIAL_EMAILS = ['info@theralinkapp.me'];
 
 export default function OfficialTheralink() {
   const { t } = useTranslation('support');
-  useEffect(() => {
-    document.title = t('officialPage.pageTitle');
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        t('officialPage.pageDescription'),
-      );
-    }
-  }, [t]);
+  usePageMeta({ title: t('officialPage.heading'), description: t('officialPage.pageDescription') });
 
   return (
     <div className="min-h-screen bg-background">

@@ -420,7 +420,7 @@ const router = createBrowserRouter(
         { path: "/mental-health-app", element: <MentalHealthApp /> },
         { path: "/security-faq", element: <SecurityFAQ /> },
         { path: "/security/incident-response", element: <IncidentResponse /> },
-        { path: "/incident-response", element: <IncidentResponse /> },
+        { path: "/incident-response", element: <Navigate to="/security/incident-response" replace /> },
         { path: "/security/responsible-disclosure", element: <ResponsibleDisclosure /> },
         { path: "/dpia", element: <DPIA /> },
         { path: "/gdpr", element: <DPIA /> },
