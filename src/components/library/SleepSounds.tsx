@@ -17,44 +17,52 @@ export const SLEEP_TRACKS: Track[] = [
 
 const TIMERS = [0, 15, 30, 60] as const;
 
-/** Sleep sounds and spoken wind-downs. Sounds loop until stopped or the timer ends, then fade out. */
-export function SleepSounds() {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const timerRef = useRef<number | null>(null);
-  const [active, setActive] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [volume, setVolume] = useState(0.7);
-  const [minutes, setMinutes] = useState<number>(30);
+// One player for the whole app: leaving the Library keeps the sound going
+// until the person presses it again to stop.
+const shared: { audio: HTMLAudioElement | null; id: string | null; timer: number | null } = { audio: null, id: null, timer: null };
 
-  const clearTimer = () => { if (timerRef.current) window.clearTimeout(timerRef.current); timerRef.current = null; };
+/** Sleep sounds and spoken wind-downs. Sounds keep playing in the background until stopped (or an optional timer ends). */
+export function SleepSounds() {
+  const audioRef = useRef<HTMLAudioElement | null>(shared.audio);
+  const [active, setActive] = useState<string | null>(shared.id);
+  const [playing, setPlaying] = useState(!!shared.audio && !shared.audio.paused);
+  const [volume, setVolume] = useState(shared.audio?.volume ?? 0.7);
+  const [minutes, setMinutes] = useState<number>(0);
+
+  const clearTimer = () => { if (shared.timer) window.clearTimeout(shared.timer); shared.timer = null; };
   const fadeOut = () => {
-    const a = audioRef.current; if (!a) return;
+    const a = shared.audio; if (!a) return;
+    const v = a.volume;
     const step = () => {
       if (a.volume > 0.05) { a.volume = Math.max(0, a.volume - 0.05); window.setTimeout(step, 200); }
-      else { a.pause(); a.volume = volume; setPlaying(false); }
+      else { a.pause(); a.volume = v; }
     };
     step();
   };
-  const armTimer = (m: number) => { clearTimer(); if (m > 0) timerRef.current = window.setTimeout(fadeOut, m * 60_000); };
+  const armTimer = (m: number) => { clearTimer(); if (m > 0) shared.timer = window.setTimeout(fadeOut, m * 60_000); };
 
-  useEffect(() => () => { clearTimer(); audioRef.current?.pause(); }, []);
-  useEffect(() => { if (audioRef.current) audioRef.current.volume = volume; }, [volume]);
+  useEffect(() => {
+    const a = shared.audio; if (!a) return;
+    const on = () => setPlaying(true); const off = () => setPlaying(false);
+    a.addEventListener('play', on); a.addEventListener('pause', off); a.addEventListener('ended', off);
+    return () => { a.removeEventListener('play', on); a.removeEventListener('pause', off); a.removeEventListener('ended', off); };
+  }, [active]);
+  useEffect(() => { if (shared.audio) shared.audio.volume = volume; }, [volume]);
 
   const choose = (t: Track) => {
-    if (active === t.id && audioRef.current) {
-      if (playing) { audioRef.current.pause(); clearTimer(); } else { void audioRef.current.play(); armTimer(minutes); }
+    if (active === t.id && shared.audio) {
+      if (!shared.audio.paused) { shared.audio.pause(); clearTimer(); } else { void shared.audio.play(); armTimer(minutes); }
       return;
     }
-    audioRef.current?.pause();
+    shared.audio?.pause();
     const a = new Audio(`/audio/sleep/${t.id}.mp3`);
     a.loop = t.loop;
     a.volume = volume;
-    a.onplay = () => setPlaying(true);
-    a.onpause = () => setPlaying(false);
-    a.onended = () => setPlaying(false);
+    shared.audio = a; shared.id = t.id;
     audioRef.current = a;
     setActive(t.id);
-    void a.play();
+    setPlaying(true);
+    void a.play().catch(() => setPlaying(false));
     armTimer(minutes);
   };
 

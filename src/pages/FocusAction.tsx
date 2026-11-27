@@ -33,8 +33,8 @@ export default function FocusAction() {
               disabled={action.status === 'completed'}
               onClick={() => {
                 complete(action.id);
-                const next = advanceRightNowSequence(action.id);
-                navigate(next ?? '/focus/steps');
+                advanceRightNowSequence(action.id);
+                navigate('/focus/steps');
               }}
             >
               <Check /> {t(action.status === 'completed' ? 'focusStepsPage.completed' : 'focusStepsPage.done')}

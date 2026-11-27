@@ -212,3 +212,24 @@
 - [x] Pressure and overload collection: 12 new guides in 8 subtopics plus 3 reused, each with Read, Listen, Do and Talk
 - [x] Relationships, work/study stress and body image/eating guides (9 new); "Make it yours" removed from guides
 - [x] Natural narrator voice for every guide (made once, reused; speed, 15s back, progress bar; device voice as backup)
+
+## Request 27 Nov (batch)
+- [x] Sleep sounds keep playing in the background until stopped (timer optional, off by default)
+- [x] Finishing a step's tool returns to the full Today's steps list
+- [x] Therapist application: "Registration number" wording
+- [x] Dashboard on computer/tablet: every card on its own full-width row
+- [x] Dashboard search: Done, Clear and Cancel
+- [x] One header on computer/tablet with Back (and Log out on Settings/Profile)
+- [x] Dark theme no longer flips back to light
+- [ ] Therapist-built personal coping plan for clients
+- [ ] Guided track modules: clearer, spaced-out content
+- [ ] More Quick Relief tools; more Peer Circles
+- [ ] Tidy top of Library and Toolkit; make "Guided tracks" vs programmes distinct
+- [ ] Faster sign-out after admin deletes an account
+- [ ] Smoother loading (no flashes)
+- [ ] Email sign-in button not working (investigate)
+- [ ] Tour only once per role
+- [ ] Intake: age field; therapist sees every intake answer
+- [ ] Emails when session/connection requests are approved or declined
+- [ ] Assign tab: review Theralink items before/after assigning
+- [ ] Today's steps follow "tell us a little more" text

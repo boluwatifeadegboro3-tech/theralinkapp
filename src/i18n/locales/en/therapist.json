@@ -2575,7 +2575,7 @@
       "professionalTitleRequired": "Professional title is required",
       "invalidUrl": "Enter a valid URL",
       "licenseTypeRequired": "License type is required",
-      "licenseNumberRequired": "License number is required",
+      "licenseNumberRequired": "Registration number is required",
       "licensingBodyRequired": "Licensing body is required",
       "licenseStateRequired": "State/Region is required",
       "degreeRequired": "Highest qualification is required",

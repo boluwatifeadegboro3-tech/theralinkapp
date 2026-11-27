@@ -40,6 +40,6 @@ export async function completeFocusRecommendation(id: string, userId?: string | 
 export async function finishFocusStep(stepId: string | null, userId?: string | null): Promise<string | null> {
   if (!stepId) return null;
   await completeFocusRecommendation(stepId, userId);
-  const { advanceRightNowSequence } = await import('@/lib/rightNowSequence');
-  return advanceRightNowSequence(stepId) ?? '/dashboard';
+  // Back to the full list of today's steps, so the person sees what is left.
+  return '/focus/steps';
 }

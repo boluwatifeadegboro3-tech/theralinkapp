@@ -272,7 +272,11 @@ export default function Profile() {
         // dark; 'system' or unset must never follow the device into dark mode.
         if (!themeSyncedFromServerThisSession) {
           themeSyncedFromServerThisSession = true;
-          if (nextTheme !== theme) setTheme(nextTheme);
+          let hasLocal = false;
+          try { hasLocal = !!localStorage.getItem('theme'); } catch { /* ignore */ }
+          // A choice already made on this device wins; the saved value only
+          // fills in a brand-new device, so the theme never flips back by itself.
+          if (!hasLocal && nextTheme !== theme) setTheme(nextTheme);
         }
         // Same idea for text size: sync the server-stored value into the
         // localStorage-backed hook so it persists across devices, without
@@ -370,7 +374,7 @@ export default function Profile() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <DesktopShell className="flex flex-col flex-1">
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40 md:hidden">
         <div className="w-full max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 py-3 flex items-center justify-between gap-2">
           <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
             <TheralinkLogo size="lg" />

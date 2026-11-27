@@ -320,7 +320,7 @@ export default function Dashboard() {
               {/* Two plain columns that simply stack on phones, so cards can never overlap. */}
               <div className="mt-6 space-y-6 xl:space-y-8">
                 {/* YOUR DAY */}
-                <div className="min-w-0 grid gap-5 lg:grid-cols-2 lg:items-start">
+                <div className="min-w-0 grid gap-5">
                   <FadeInSection index={1}>
                     <div id="quick-check-in" data-tour="checkin-quick" className="scroll-mt-24">
                       <PageErrorBoundary>
@@ -338,7 +338,7 @@ export default function Dashboard() {
                   </PageErrorBoundary>
 
                   <FadeInSection index={2}>
-                    <div id="todays-steps" className="scroll-mt-24 lg:col-span-2">
+                    <div id="todays-steps" className="scroll-mt-24">
                       <PageErrorBoundary>
                         <YourPathTodayCard />
                       </PageErrorBoundary>
@@ -347,7 +347,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* YOUR CARE + continue, below the day on every screen */}
-                <div className="min-w-0 grid gap-4 md:grid-cols-2 md:items-start">
+                <div className="min-w-0 grid gap-4">
                   {hasTherapist ? (
                     <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
                       <NextVideoCallCard />
