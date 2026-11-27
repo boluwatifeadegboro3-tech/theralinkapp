@@ -405,7 +405,7 @@
     "notNow": "Not now",
     "connectedToastTitle": "Connected",
     "connectedToastDescription": "They now appear in your client list.",
-    "errorNotVerifiedTherapist": "Your account is not an approved therapist account yet. Once your application is approved you can accept this invitation.",
+    "errorNotVerifiedTherapist": "We've saved this invitation for you. Once your therapist application is approved, you'll be connected to this client automatically.",
     "errorNotFound": "We could not find that invitation. Ask your client to send a new one.",
     "errorGeneric": "That invitation is no longer active. Ask your client to send a new one."
   },

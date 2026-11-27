@@ -25,6 +25,13 @@ import restGuiltImg from '@/assets/moments/rest-guilt.webp';
 import feelingStuckImg from '@/assets/moments/feeling-stuck.webp';
 import startingAgainImg from '@/assets/moments/starting-again.webp';
 import notEnoughImg from '@/assets/moments/not-enough.webp';
+import DisappointingPeopleImg from '@/assets/moments/disappointing-people.webp';
+import AllOrNothingImg from '@/assets/moments/all-or-nothing.webp';
+import TooHardOnYourselfImg from '@/assets/moments/too-hard-on-yourself.webp';
+import OverthinkingExhaustionImg from '@/assets/moments/overthinking-exhaustion.webp';
+import ControlEverythingImg from '@/assets/moments/control-everything.webp';
+import AskingForHelpImg from '@/assets/moments/asking-for-help.webp';
+import LifeFiguredOutImg from '@/assets/moments/life-figured-out.webp';
 
 
 /** One calm photo per Right Now moment, keyed by its /moments/<slug> path. */
@@ -56,6 +63,13 @@ export const MOMENT_IMAGES: Record<string, string> = {
   'feeling-stuck': feelingStuckImg,
   'starting-again': startingAgainImg,
   'not-enough': notEnoughImg,
+  'disappointing-people': DisappointingPeopleImg,
+  'all-or-nothing': AllOrNothingImg,
+  'too-hard-on-yourself': TooHardOnYourselfImg,
+  'overthinking-exhaustion': OverthinkingExhaustionImg,
+  'control-everything': ControlEverythingImg,
+  'asking-for-help': AskingForHelpImg,
+  'life-figured-out': LifeFiguredOutImg,
 };
 
 /** Photo for a moment path such as "/moments/anger" (or undefined). */

@@ -376,6 +376,41 @@
             "title": "Not doing enough",
             "description": "Count what you did and set today's enough",
             "time": "3 min"
+          },
+          "pressure-disappointing-people": {
+            "title": "Scared of disappointing people",
+            "description": "Settle the worry and choose what is yours to carry",
+            "time": "3 min"
+          },
+          "pressure-all-or-nothing": {
+            "title": "All-or-nothing thinking",
+            "description": "Find the middle ground between perfect and pointless",
+            "time": "3 min"
+          },
+          "pressure-too-hard-on-yourself": {
+            "title": "Being too hard on yourself",
+            "description": "Answer your inner critic the way you would a friend",
+            "time": "3 min"
+          },
+          "pressure-overthinking-exhaustion": {
+            "title": "Worn out from overthinking",
+            "description": "Give your busy mind somewhere to put things down",
+            "time": "3 min"
+          },
+          "pressure-control-everything": {
+            "title": "Trying to control everything",
+            "description": "Sort what you can control from what you can let be",
+            "time": "3 min"
+          },
+          "pressure-asking-for-help": {
+            "title": "Struggling to ask for help",
+            "description": "Choose who to ask and the words to use",
+            "time": "3 min"
+          },
+          "pressure-life-figured-out": {
+            "title": "Pressure to have life figured out",
+            "description": "Ease the timeline pressure and find your next step",
+            "time": "3 min"
           }
         }
       },

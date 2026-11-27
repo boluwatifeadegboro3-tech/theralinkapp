@@ -1,3 +1,4 @@
+import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
 import { channelId } from '@/lib/realtime';
@@ -511,6 +512,7 @@ export default function MyTherapist() {
         <UserCheck className="h-12 w-12 text-muted-foreground" />
         <h1 className="text-xl font-semibold">{t('myTherapist.noConnection')}</h1>
         <p className="text-muted-foreground max-w-sm">{t('myTherapist.noConnectionDesc')}</p>
+        <div className="w-full max-w-lg text-left"><InviteMyTherapistCard /></div>
         <Button onClick={() => goBack()} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />
           {t('actions.back')}

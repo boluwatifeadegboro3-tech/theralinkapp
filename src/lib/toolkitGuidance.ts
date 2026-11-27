@@ -82,6 +82,13 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'pressure-feeling-stuck': "You feel stuck in a task or in life and do not know what next.",
   'pressure-starting-again': "You had a setback and want to begin again.",
   'pressure-not-enough': "However much you do, it never feels like enough.",
+  'pressure-disappointing-people': "You are worried about letting someone down or what they will think.",
+  'pressure-all-or-nothing': "You think that if you can't do it perfectly, there is no point doing it at all.",
+  'pressure-too-hard-on-yourself': "Your inner voice is harsh, critical or unforgiving.",
+  'pressure-overthinking-exhaustion': "Your mind won't stop going over things and you feel drained.",
+  'pressure-control-everything': "You feel you must control everything, or things will go wrong.",
+  'pressure-asking-for-help': "You need help but feel you should manage on your own.",
+  'pressure-life-figured-out': "You feel behind and like you should have your life sorted by now.",
 };
 
 export const SKILL_WHEN_TO_USE: Record<string, string> = {

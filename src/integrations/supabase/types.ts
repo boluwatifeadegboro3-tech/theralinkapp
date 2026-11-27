@@ -6792,6 +6792,7 @@ export type Database = {
           push_prompt_dismissed_at: string | null
           push_reminder_hour: number
           push_weekly_progress: boolean
+          share_everything_with_therapist: boolean
           text_size: string
           theme: string | null
           updated_at: string | null
@@ -6823,6 +6824,7 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          share_everything_with_therapist?: boolean
           text_size?: string
           theme?: string | null
           updated_at?: string | null
@@ -6854,6 +6856,7 @@ export type Database = {
           push_prompt_dismissed_at?: string | null
           push_reminder_hour?: number
           push_weekly_progress?: boolean
+          share_everything_with_therapist?: boolean
           text_size?: string
           theme?: string | null
           updated_at?: string | null
@@ -7566,6 +7569,10 @@ export type Database = {
       }
     }
     Functions: {
+      _connect_client_invite: {
+        Args: { _inv_id: string; _uid: string }
+        Returns: string
+      }
       _create_notification: {
         Args: {
           _body: string

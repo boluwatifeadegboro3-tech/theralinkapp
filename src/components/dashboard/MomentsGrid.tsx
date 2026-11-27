@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy, Activity, Footprints, Sprout, VolumeX } from 'lucide-react';
+import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy, Activity, Footprints, Sprout, VolumeX, Heart, Scale, Compass, MessageSquare } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
@@ -58,6 +58,13 @@ const MOMENTS: Moment[] = [
   { id: 'feeling-stuck', icon: Footprints, labelKey: 'tileFeelingStuck', to: '/moments/feeling-stuck', focusAffinity: ['feel_stuck','lost_about_direction'] },
   { id: 'starting-again', icon: Sprout, labelKey: 'tileStartingAgain', to: '/moments/starting-again', focusAffinity: ['feel_stuck'] },
   { id: 'not-enough', icon: Cloud, labelKey: 'tileNotEnough', to: '/moments/not-enough', focusAffinity: ['too_hard_on_myself','burnt_out'] },
+  { id: 'disappointing-people', icon: Heart, labelKey: 'tileDisappointingPeople', to: '/moments/disappointing-people', focusAffinity: ['people_pleasing','conflict_with_family'] },
+  { id: 'all-or-nothing', icon: Scale, labelKey: 'tileAllOrNothing', to: '/moments/all-or-nothing', focusAffinity: ['too_hard_on_myself','perfectionism'] },
+  { id: 'too-hard-on-yourself', icon: Heart, labelKey: 'tileTooHardOnYourself', to: '/moments/too-hard-on-yourself', focusAffinity: ['too_hard_on_myself','not_good_enough'] },
+  { id: 'overthinking-exhaustion', icon: Cloud, labelKey: 'tileOverthinkingExhaustion', to: '/moments/overthinking-exhaustion', focusAffinity: ['mind_wont_switch_off','overthinking'] },
+  { id: 'control-everything', icon: Compass, labelKey: 'tileControlEverything', to: '/moments/control-everything', focusAffinity: ['feel_overwhelmed','everything_too_much'] },
+  { id: 'asking-for-help', icon: MessageSquare, labelKey: 'tileAskingForHelp', to: '/moments/asking-for-help', focusAffinity: ['struggling_to_cope','lonely'] },
+  { id: 'life-figured-out', icon: Sprout, labelKey: 'tileLifeFiguredOut', to: '/moments/life-figured-out', focusAffinity: ['lost_about_direction','comparing_myself'] },
   { id: 'sensory-overload', icon: VolumeX, labelKey: 'tileSensoryOverload', to: '/moments/sensory-overload', focusAffinity: ['everything_too_much', 'feel_overwhelmed'] },
 ];
 

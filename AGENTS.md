@@ -37,3 +37,4 @@
 - Library guide narration comes only from the guide-narration function, cached per exact text in the private guide-audio bucket, so each guide is voiced once and reused.
 - Therapist coping plans live in `therapist_coping_plans` (one per therapist–client pair; writes need an active connection, clients read-only) so plans stay owned by the clinician and private to the pair.
 - Lesson and module text renders through `toLessonBlocks` (`src/lib/lessonText.ts`) so stored prose is always broken into short paragraphs and lists, whatever shape it was authored in.
+- Client-initiated therapist invites connect only through `_connect_client_invite` (called on acceptance, or by a `user_roles` trigger once a held invite's therapist is approved); it records the client's share-everything consent and backfills sharing flags, so invited therapists see full history immediately while access still ends on disconnect.

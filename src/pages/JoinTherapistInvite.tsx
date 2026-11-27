@@ -61,7 +61,7 @@ export default function JoinTherapistInvite() {
     setAccepting(false);
 
     if (rpcError || !res.ok) {
-      if (res.error === 'not_a_verified_therapist') {
+      if (res.error === 'awaiting_approval' || res.error === 'not_a_verified_therapist') {
         setError(t('joinTherapistInvitePage.errorNotVerifiedTherapist'));
       } else if (res.error === 'not_found') {
         setError(t('joinTherapistInvitePage.errorNotFound'));
@@ -72,7 +72,8 @@ export default function JoinTherapistInvite() {
     }
     setDone(true);
     toast({ title: t('joinTherapistInvitePage.connectedToastTitle'), description: t('joinTherapistInvitePage.connectedToastDescription') });
-    setTimeout(() => navigate('/therapist?tab=clients'), 1200);
+    const clientId = (res as { client_user_id?: string }).client_user_id;
+    setTimeout(() => navigate(clientId ? `/therapist?tab=clients&client=${clientId}` : '/therapist?tab=clients'), 1200);
   };
 
   if (loading || authLoading) {

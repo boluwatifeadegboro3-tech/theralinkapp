@@ -172,6 +172,13 @@ export const ClientCard = memo(function ClientCard({
                   ) : (
                     <>
                       <p className="font-medium truncate">{clientName}</p>
+                      {(() => {
+                        const c = client as unknown as { settings?: { invited_by_client?: boolean }; connected_at?: string | null };
+                        const recent = c.connected_at && Date.now() - new Date(c.connected_at).getTime() < 14 * 864e5;
+                        return c.settings?.invited_by_client && recent ? (
+                          <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">New: invited you</span>
+                        ) : null;
+                      })()}
                       <Button
                         variant="ghost"
                         size="icon"

@@ -1,3 +1,4 @@
+import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
 import { PersonalisedSuggestionsSetting } from '@/components/settings/PersonalisedSuggestionsSetting';
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
@@ -502,6 +503,13 @@ export default function Profile() {
                   icon={<Users className="h-5 w-5 text-primary" strokeWidth={1.6} />}
                 >
                   <ConnectTherapistCard />
+                </CollapsibleSection>
+
+                <CollapsibleSection
+                  title="Invite your own therapist"
+                  icon={<Users className="h-5 w-5 text-primary" strokeWidth={1.6} />}
+                >
+                  <InviteMyTherapistCard compact />
                 </CollapsibleSection>
 
                 {/* How Thera speaks to you. collapsible */}

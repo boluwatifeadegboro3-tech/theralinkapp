@@ -365,6 +365,20 @@
       "when": 1795802405435,
       "tag": "0051_programme_resume_position",
       "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1795810912537,
+      "tag": "0052_client_invites_therapist_full_connect",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1795811342670,
+      "tag": "0053_client_invite_share_everything",
+      "breakpoints": true
     }
   ]
 }

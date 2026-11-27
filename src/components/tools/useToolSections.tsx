@@ -165,6 +165,13 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'pressure-feeling-stuck', component: null, externalPath: '/moments/feeling-stuck' },
       { id: 'pressure-starting-again', component: null, externalPath: '/moments/starting-again' },
       { id: 'pressure-not-enough', component: null, externalPath: '/moments/not-enough' },
+      { id: 'pressure-disappointing-people', component: null, externalPath: '/moments/disappointing-people' },
+      { id: 'pressure-all-or-nothing', component: null, externalPath: '/moments/all-or-nothing' },
+      { id: 'pressure-too-hard-on-yourself', component: null, externalPath: '/moments/too-hard-on-yourself' },
+      { id: 'pressure-overthinking-exhaustion', component: null, externalPath: '/moments/overthinking-exhaustion' },
+      { id: 'pressure-control-everything', component: null, externalPath: '/moments/control-everything' },
+      { id: 'pressure-asking-for-help', component: null, externalPath: '/moments/asking-for-help' },
+      { id: 'pressure-life-figured-out', component: null, externalPath: '/moments/life-figured-out' },
 
 
       { id: 'focus-block', component: <FocusBlockScheduler /> },
@@ -235,6 +242,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
       'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
       'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
       'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
+      'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
     ],
   },
   {

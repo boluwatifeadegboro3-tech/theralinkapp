@@ -356,6 +356,13 @@ const router = createBrowserRouter(
         { path: "/moments/feeling-stuck", element: <MomentPressure id="feeling-stuck" /> },
         { path: "/moments/starting-again", element: <MomentPressure id="starting-again" /> },
         { path: "/moments/not-enough", element: <MomentPressure id="not-enough" /> },
+        { path: "/moments/disappointing-people", element: <MomentPressure id="disappointing-people" /> },
+        { path: "/moments/all-or-nothing", element: <MomentPressure id="all-or-nothing" /> },
+        { path: "/moments/too-hard-on-yourself", element: <MomentPressure id="too-hard-on-yourself" /> },
+        { path: "/moments/overthinking-exhaustion", element: <MomentPressure id="overthinking-exhaustion" /> },
+        { path: "/moments/control-everything", element: <MomentPressure id="control-everything" /> },
+        { path: "/moments/asking-for-help", element: <MomentPressure id="asking-for-help" /> },
+        { path: "/moments/life-figured-out", element: <MomentPressure id="life-figured-out" /> },
 
         { path: "/moments/dreading", element: <MomentDreading /> },
         { path: "/moments/guilty", element: <MomentGuilty /> },

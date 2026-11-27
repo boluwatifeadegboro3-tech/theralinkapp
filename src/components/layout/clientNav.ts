@@ -1,4 +1,4 @@
-import { Home, BarChart2, Library, History, MessageCircle, Heart, NotebookPen, Compass, Settings, Users, CheckCircle2, User, Route, Wrench } from 'lucide-react';
+import { Home, BarChart2, Library, History, MessageCircle, Heart, NotebookPen, Compass, Settings, Users, CheckCircle2, User, Route, Wrench, UserPlus } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type ClientNavItem = {
@@ -34,6 +34,7 @@ export const MENU_GROUPS: ClientNavGroup[] = [
   { id: 'community', labelKey: 'nav.group.community', fallback: 'Community & support', items: [
     { to: '/circles', icon: Users, labelKey: 'nav.circles', fallback: 'Circles' },
     { to: '/thera', icon: MessageCircle, labelKey: 'nav.thera', fallback: 'Thera', tourId: 'nav-thera' },
+    { to: '/my-therapist', icon: UserPlus, labelKey: 'nav.myTherapist', fallback: 'My therapist' },
     { to: '/find-support', icon: Heart, labelKey: 'nav.findTherapist', fallback: 'Find a therapist', tourId: 'nav-find-support' },
   ] },
   { id: 'activity', labelKey: 'nav.group.activity', fallback: 'My activity', items: [

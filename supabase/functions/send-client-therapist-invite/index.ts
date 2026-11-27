@@ -17,6 +17,7 @@ interface Payload {
   therapistEmail?: string
   note?: string
   clientName?: string
+  resendInviteId?: string
 }
 
 Deno.serve(async (req) => {
@@ -72,6 +73,22 @@ Deno.serve(async (req) => {
     }
 
     const body = (await req.json()) as Payload
+    let resendInvite: { id: string; token: string; therapist_email: string; therapist_name: string | null } | null = null
+    if (body.resendInviteId) {
+      if (!/^[0-9a-f-]{36}$/i.test(body.resendInviteId)) {
+        return new Response(JSON.stringify({ error: 'Invalid invite' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+      }
+      const { data } = await createClient(url, serviceKey)
+        .from('client_therapist_invites')
+        .select('id, token, therapist_email, therapist_name, status')
+        .eq('id', body.resendInviteId).eq('client_user_id', user.id).maybeSingle()
+      if (!data || data.status !== 'sent') {
+        return new Response(JSON.stringify({ error: 'not_resendable' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+      }
+      resendInvite = data
+      body.therapistEmail = data.therapist_email
+      body.therapistName = data.therapist_name ?? ''
+    }
     const therapistEmail = String(body.therapistEmail || '').trim().toLowerCase()
     const stripLinks = (v: string) => v.replace(/<[^>]*>/g, ' ').replace(/https?:\/\/\S+/gi, '').replace(/\bwww\.\S+/gi, '').replace(/\S+\.(com|net|org|io|co|me|xyz|ru|info|link|app)\b\S*/gi, '').replace(/\s+/g, ' ').trim()
     const therapistName = stripLinks(String(body.therapistName || '')).slice(0, 80)
@@ -104,7 +121,7 @@ Deno.serve(async (req) => {
       .eq('therapist_email', therapistEmail)
       .eq('status', 'sent')
       .maybeSingle()
-    if (existingInvite) {
+    if (existingInvite && !resendInvite) {
       return new Response(JSON.stringify({ error: 'already_invited', inviteId: existingInvite.id }), {
         status: 409,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -153,7 +170,9 @@ Deno.serve(async (req) => {
       .trim()
       .slice(0, 300)
 
-    const { data: invite, error: insertErr } = await admin
+    const { data: invite, error: insertErr } = resendInvite
+      ? { data: { id: resendInvite.id, token: resendInvite.token }, error: null }
+      : await admin
       .from('client_therapist_invites')
       .insert({
         client_user_id: user.id,
@@ -179,7 +198,7 @@ Deno.serve(async (req) => {
         body: {
         templateName: 'client-invites-therapist',
         recipientEmail: therapistEmail,
-        idempotencyKey: `client-invites-therapist-${invite.id}`,
+        idempotencyKey: `client-invites-therapist-${invite.id}${resendInvite ? `-r${Date.now()}` : ''}`,
         templateData: {
           therapistName: therapistName || 'there',
           clientName,

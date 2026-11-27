@@ -57,7 +57,14 @@
       "rest-guilt": "Give yourself permission to rest properly",
       "feeling-stuck": "Move a little and find one next step",
       "starting-again": "Get back up after a setback, kindly",
-      "not-enough": "Count what you did and set today's enough"
+      "not-enough": "Count what you did and set today's enough",
+      "disappointing-people": "Settle the worry and choose what is yours to carry",
+      "all-or-nothing": "Find the middle ground between perfect and pointless",
+      "too-hard-on-yourself": "Answer your inner critic the way you would a friend",
+      "overthinking-exhaustion": "Give your busy mind somewhere to put things down",
+      "control-everything": "Sort what you can control from what you can let be",
+      "asking-for-help": "Choose who to ask and the words to use",
+      "life-figured-out": "Ease the timeline pressure and find your next step"
     },
     "tileRacingHeart": "My heart is racing",
     "tileRestless": "I can't sit still",
@@ -68,7 +75,14 @@
     "tileRestGuilt": "I feel guilty resting",
     "tileFeelingStuck": "I feel stuck",
     "tileStartingAgain": "I need to start again",
-    "tileNotEnough": "I'm not doing enough"
+    "tileNotEnough": "I'm not doing enough",
+    "tileDisappointingPeople": "I'm scared of letting people down",
+    "tileAllOrNothing": "It's all or nothing",
+    "tileTooHardOnYourself": "I'm being hard on myself",
+    "tileOverthinkingExhaustion": "I'm worn out from overthinking",
+    "tileControlEverything": "I need to control everything",
+    "tileAskingForHelp": "I find it hard to ask for help",
+    "tileLifeFiguredOut": "I should have life figured out"
   },
   "chrome": {
     "label": "Right now",

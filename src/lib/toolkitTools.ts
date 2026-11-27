@@ -42,6 +42,7 @@ export const TOOLKIT_TOOL_IDS = [
   'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'thought-loop-break', 'self-doubt-steady', 'low-mood-lift', 'lonely-ease',
   'shame-ease', 'tearful-settle', 'dread-step', 'guilt-check',
   'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
+  'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
   // assessments
   'phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs', 'assessment-history',
 ] as const;
@@ -81,6 +82,13 @@ const TOOLKIT_TOOL_EXTERNAL_PATHS: Partial<Record<ToolkitToolId, string>> = {
   'pressure-feeling-stuck': '/moments/feeling-stuck',
   'pressure-starting-again': '/moments/starting-again',
   'pressure-not-enough': '/moments/not-enough',
+  'pressure-disappointing-people': '/moments/disappointing-people',
+  'pressure-all-or-nothing': '/moments/all-or-nothing',
+  'pressure-too-hard-on-yourself': '/moments/too-hard-on-yourself',
+  'pressure-overthinking-exhaustion': '/moments/overthinking-exhaustion',
+  'pressure-control-everything': '/moments/control-everything',
+  'pressure-asking-for-help': '/moments/asking-for-help',
+  'pressure-life-figured-out': '/moments/life-figured-out',
   phq9: '/assessment/phq9',
   gad7: '/assessment/gad7',
   who5: '/assessment/who5',
