@@ -118,6 +118,7 @@ export function GuidedStepsMoment({
     setDone(true);
   };
 
+  const [listening, setListening] = useState(false);
   const advance = (fromStage: number, engaged: boolean) => {
     if (fromStage !== stageRef.current || done) return;
     const nextEngaged = engaged && !engagedSteps.includes(stage) ? [...engagedSteps, stage] : engagedSteps;
@@ -170,7 +171,7 @@ export function GuidedStepsMoment({
                     <div className="min-w-0 flex-1">
                       <h2 className="font-display text-[19px] leading-snug text-foreground">{current.label}</h2>
                       <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{current.body}</p>
-                      <ListenToGuide compact key={`listen-${stage}`} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
+                      <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening} onStart={() => setListening(true)} onEnded={() => { if (current.kind !== 'write') advance(stage, true); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
                     </div>
                   </div>
 

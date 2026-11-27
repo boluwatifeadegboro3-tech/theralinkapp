@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
-import { WaysToUse } from '@/components/library/WaysToUse';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -321,18 +320,6 @@ export default function Library() {
             {t('libraryPage.description')}
           </p>
         </div>
-        <NeedFinder
-          heading="Tell us what you're going through"
-          placeholder="For example: I can't sleep, or I feel on edge around people"
-          items={finderItems}
-          storageKey="theralink:library-finder"
-          emptyText="Nothing matched yet. Try different words, or browse below."
-          openLabel="Open"
-          onOpen={(item) => {
-            if (item.id.startsWith('track:')) navigate(`/tracks?trackId=${item.id.slice(6)}`);
-            else setParams({ guide: item.id.slice(6) });
-          }}
-        />
         <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
           {([['reads','Short reads','5 minutes, one idea'],['programmes','Programmes','Browse and choose one']] as const).map(([id,label,hint]) => (
             <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
@@ -391,7 +378,6 @@ export default function Library() {
         </>)}
 
         {section === 'reads' && (<div id="library-reads" className="space-y-7 scroll-mt-20">
-        <WaysToUse />
         {recentlyViewed.length > 0 && (
           <section>
             <div className="flex items-center gap-2 mb-3">

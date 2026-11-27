@@ -51,24 +51,24 @@ export default function SupportChat() {
             </Button>
           ) : <SmartBackButton label={t('nav.back')} className="h-8" />}
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => chatRef.current?.newChat()}
-              className="h-8 px-2.5 gap-1.5 text-muted-foreground"
+              className="h-10 w-10 sm:w-auto px-0 sm:px-3 gap-1.5 rounded-full text-muted-foreground"
             >
               <PenSquare className="w-4 h-4" />
-              <span className="text-xs font-medium">{t('support:chatContainer.newChatLabel', 'New chat')}</span>
+              <span className="sr-only sm:not-sr-only text-xs font-medium">{t('support:chatContainer.newChatLabel', 'New chat')}</span>
             </Button>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setHistoryOpen(true)}
-              className="h-8 px-2.5 gap-1.5 text-muted-foreground"
+              className="h-10 w-10 sm:w-auto px-0 sm:px-3 gap-1.5 rounded-full text-muted-foreground"
             >
               <History className="w-4 h-4" />
-              <span className="text-xs font-medium">{t('support:chatContainer.historyLabel', 'History')}</span>
+              <span className="sr-only sm:not-sr-only text-xs font-medium">{t('support:chatContainer.historyLabel', 'History')}</span>
             </Button>
             <Button variant="ghost" size="sm" asChild className="h-8 text-muted-foreground">
               <Link to="/get-help">

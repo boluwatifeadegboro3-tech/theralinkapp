@@ -116,7 +116,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
           <p className="text-xs text-muted-foreground">{t('grid.subtitle')}</p>
         </div>
       )}
-      <div className={compact ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 items-stretch' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-stretch'}>
+      <div className={compact ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 items-stretch' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-stretch'}>
         {showCrisisTile && (
           <button
             type="button"
@@ -144,14 +144,18 @@ export function MomentsGrid({ limit, hideHeader = false, exclude, showCrisisTile
               key={m.id}
               to={`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`}
               onClick={() => { recordUse(m.id); void fireMilestone('first_moment'); }}
-              className="tap group flex min-h-[64px] min-w-0 items-center gap-2.5 overflow-hidden rounded-lg border border-card-border bg-card p-2 text-left transition-colors hover:border-primary/30 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="tap group relative flex aspect-[4/5] min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-card-border bg-card text-left shadow-soft transition-shadow hover:shadow-lift touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {img ? (
-                <img src={img} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-md object-cover" />
+                <img src={img} alt="" width={400} height={500} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
               ) : (
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-5 w-5" /></span>
+                <span className="absolute inset-0 flex items-center justify-center bg-primary/10 text-primary" aria-hidden="true"><Icon className="h-6 w-6" /></span>
               )}
-              <span className="min-w-0 flex-1 break-words text-sm font-medium leading-snug text-foreground">{t(`grid.${m.labelKey}`)}</span>
+              <span className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-transparent" aria-hidden="true" />
+              <span className="relative p-3">
+                <span className="block break-words font-display text-[17px] leading-tight text-background">{t(`grid.${m.labelKey}`)}</span>
+                <span className="mt-1 line-clamp-2 block text-[11.5px] leading-snug text-background/85">{t(`grid.desc.${m.id}`, { defaultValue: '' })}</span>
+              </span>
             </Link>
           );
         })}

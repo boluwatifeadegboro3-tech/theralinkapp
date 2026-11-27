@@ -15,6 +15,10 @@ import racingHeart from '@/assets/moments/racing-heart.webp';
 import restless from '@/assets/moments/restless.webp';
 import selfDoubt from '@/assets/moments/self-doubt.webp';
 import sensory from '@/assets/moments/sensory-overload.webp';
+import ashamed from '@/assets/moments/ashamed.webp';
+import tearful from '@/assets/moments/tearful.webp';
+import dreading from '@/assets/moments/dreading.webp';
+import guilty from '@/assets/moments/guilty.webp';
 
 /** One calm photo per Right Now moment, keyed by its /moments/<slug> path. */
 export const MOMENT_IMAGES: Record<string, string> = {
@@ -35,10 +39,10 @@ export const MOMENT_IMAGES: Record<string, string> = {
   restless,
   'self-doubt': selfDoubt,
   'sensory-overload': sensory,
-  ashamed: stones,
-  tearful: grief,
-  dreading: mistyRiver,
-  guilty: grounding,
+  ashamed,
+  tearful,
+  dreading,
+  guilty,
 };
 
 /** Photo for a moment path such as "/moments/anger" (or undefined). */

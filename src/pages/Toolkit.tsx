@@ -147,28 +147,6 @@ export default function Toolkit() {
               })}
             </div>
             <div className="mt-5">
-              <NeedFinder
-                heading={t('toolkitPage.finder.heading')}
-                placeholder={t('toolkitPage.finder.placeholder')}
-                items={finderItems}
-                storageKey="theralink:toolkit-finder"
-                emptyText={t('toolkitPage.finder.emptyText')}
-                openLabel={t('toolkitPage.finder.openLabel')}
-                onOpen={(item) => {
-                  if (item.id.startsWith('skill:')) {
-                    const next = new URLSearchParams(params);
-                    next.set('view', 'skills');
-                    next.set('openSkill', item.id.slice('skill:'.length));
-                    next.delete('skill');
-                    setParams(next, { replace: true });
-                    return;
-                  }
-                  const next = new URLSearchParams(params);
-                  next.delete('view');
-                  next.set('tool', item.id);
-                  setParams(next, { replace: true });
-                }}
-              />
 
             </div>
 

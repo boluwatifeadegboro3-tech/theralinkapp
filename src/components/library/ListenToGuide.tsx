@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
-import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 
 const SPEEDS = [0.8, 1, 1.2] as const;
@@ -17,7 +16,9 @@ const fmt = (s: number) => {
  * server and reused. If the narrator is unavailable, falls back to the
  * device's own read-aloud voice.
  */
-export function ListenToGuide({ guideId, text, compact = false }: { guideId: string; text: string; compact?: boolean }) {
+export function ListenToGuide({ guideId, text, compact = false, autoPlay = false, onStart, onEnded }: { guideId: string; text: string; compact?: boolean; autoPlay?: boolean; onStart?: () => void; onEnded?: () => void }) {
+  const endedRef = useRef(onEnded);
+  endedRef.current = onEnded;
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'device'>('idle');
   const [playing, setPlaying] = useState(false);
@@ -36,7 +37,7 @@ export function ListenToGuide({ guideId, text, compact = false }: { guideId: str
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.92;
-    u.onend = () => setPlaying(false);
+    u.onend = () => { setPlaying(false); endedRef.current?.(); };
     window.speechSynthesis.speak(u);
     setStatus('device');
     setPlaying(true);
@@ -44,6 +45,7 @@ export function ListenToGuide({ guideId, text, compact = false }: { guideId: str
   };
 
   const start = async () => {
+    onStart?.();
     setNote(null);
     setStatus('loading');
     try {
@@ -55,7 +57,7 @@ export function ListenToGuide({ guideId, text, compact = false }: { guideId: str
       a.ontimeupdate = () => setTime(a.currentTime);
       a.onplay = () => setPlaying(true);
       a.onpause = () => setPlaying(false);
-      a.onended = () => { setPlaying(false); setTime(0); };
+      a.onended = () => { setPlaying(false); setTime(0); endedRef.current?.(); };
       audioRef.current = a;
       setStatus('ready');
       await a.play();
@@ -63,6 +65,11 @@ export function ListenToGuide({ guideId, text, compact = false }: { guideId: str
       deviceSpeak();
     }
   };
+
+  useEffect(() => {
+    if (autoPlay && status === 'idle') void start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay, guideId]);
 
   const toggle = () => {
     if (status === 'device') {
@@ -85,9 +92,9 @@ export function ListenToGuide({ guideId, text, compact = false }: { guideId: str
     <div className={compact ? 'mt-3' : 'mt-5 rounded-2xl border border-card-border bg-card p-3'} role="group" aria-label="Listen to this guide">
       <div className="flex items-center gap-2">
         {status === 'loading' ? (
-          <div className="flex h-9 items-center gap-2 px-2 text-sm text-muted-foreground">
-            <BrandLoader size="sm" /> Preparing the narrator…
-          </div>
+          <Button variant="outline" size="sm" className="rounded-full gap-1.5" aria-label="Pause" onClick={() => undefined}>
+            <Pause className="h-4 w-4" aria-hidden="true" /> Pause
+          </Button>
         ) : (
           <Button variant="outline" size="sm" className="rounded-full gap-1.5" onClick={toggle} aria-label={playing ? 'Pause' : status === 'idle' ? 'Listen' : 'Play'}>
             {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}

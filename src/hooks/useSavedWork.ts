@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
+import { toolEntryPreview, toolEntryRoute, toolRouteInfo } from '@/lib/toolRoutes';
 import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
@@ -165,9 +165,7 @@ export function useSavedWork(limit = 50) {
         // Deep link straight back to this entry, not just the tool.
         route: row.tool_type === 'saved_recommendation' && typeof row.entry_data?.route === 'string'
           ? resolveSuggestionRoute(row.entry_data.route) ?? `/journal/new?title=${encodeURIComponent(row.entry_data?.title ?? info.label)}&prompt=${encodeURIComponent(row.entry_data?.purpose ?? preview)}`
-          : info.route.includes('?')
-          ? `${info.route}&entryId=${row.id}`
-          : `${info.route}?entryId=${row.id}`,
+          : toolEntryRoute(info.route, row.tool_type, row.entry_data, row.id),
       });
     }
 

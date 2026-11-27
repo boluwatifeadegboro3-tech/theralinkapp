@@ -116,7 +116,7 @@ export function toolRouteInfo(t: TFunction, toolType: string | null | undefined)
   if (!entry) {
     return {
       label: key ? titleise(key) : t('dashboard:savedWork.items.exercise'),
-      route: '/tools',
+      route: key ? `/tools?tool=${key.replace(/_/g, '-')}` : '/tools',
       section: sectionLabel(t, 'patterns'),
       isTool: true,
     };
@@ -166,4 +166,14 @@ export function toolEntryPreview(t: TFunction, toolType: string | null | undefin
   if (text) return String(text).trim();
 
   return t('dashboard:savedWork.preview.savedEntry');
+}
+
+/** The exact screen a saved entry reopens: specific guide/tool plus the entry itself. */
+export function toolEntryRoute(baseRoute: string, toolType: string | null | undefined, data: any, entryId: string): string {
+  const d = (data ?? {}) as Record<string, any>;
+  let route = baseRoute;
+  if ((toolType || '').toLowerCase() === 'library_guide_reflection' && typeof d.guide_id === 'string' && /^[a-z0-9-]+$/i.test(d.guide_id)) {
+    route = `/library?guide=${encodeURIComponent(d.guide_id)}`;
+  }
+  return `${route}${route.includes('?') ? '&' : '?'}entryId=${encodeURIComponent(entryId)}`;
 }

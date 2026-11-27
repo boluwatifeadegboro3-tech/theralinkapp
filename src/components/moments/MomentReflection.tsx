@@ -265,6 +265,8 @@ export function MomentReflection({
   }, [sequenceStepId, user?.id, navigate, engaged]);
 
   const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
+  // Moments without their own pool borrow the default one, so translate with the pool's id.
+  const actionsId = ACTION_POOLS[momentId] ? momentId : 'spiralling';
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
   // What goes to "To bring up": their own words when they wrote any,
   // otherwise just which moment it was and how it left them.
@@ -435,12 +437,12 @@ export function MomentReflection({
 
   if ((answered === 'same' || answered === 'worse') && currentAction) {
     const title = answered === 'worse' ? t('reflection.worseTitle') : t('reflection.sameTitle');
-    const actionLabel = currentAction.rawLabel ?? t(`actions.${momentId}.${currentAction.key}.label`);
+    const actionLabel = currentAction.rawLabel ?? t(`actions.${actionsId}.${currentAction.key}.label`);
     const actionBody = currentAction.isLibraryGuide
       ? t('reflection.libraryGuideBody')
       : currentAction.rawLabel
         ? t('reflection.toolkitRecommendationBody')
-        : t(`actions.${momentId}.${currentAction.key}.body`);
+        : t(`actions.${actionsId}.${currentAction.key}.body`);
     return (
       <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
         <div

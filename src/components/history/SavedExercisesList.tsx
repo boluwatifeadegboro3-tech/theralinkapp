@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { toolRouteInfo, toolEntryPreview } from '@/lib/toolRoutes';
+import { toolRouteInfo, toolEntryPreview, toolEntryRoute } from '@/lib/toolRoutes';
 import { BrandLoader } from '@/components/BrandLoader';
 import { Button } from '@/components/ui/button';
 
@@ -45,7 +45,7 @@ export function SavedExercisesList() {
           const when = r.updated_at || r.created_at;
           return (
             <li key={r.id}>
-              <Link to={`${info.route}${info.route.includes('?') ? '&' : '?'}entryId=${encodeURIComponent(r.id)}`} className="flex items-center gap-3 rounded-lg border border-card-border bg-card px-4 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link to={toolEntryRoute(info.route, r.tool_type, (r as any).entry_data, r.id)} className="flex items-center gap-3 rounded-lg border border-card-border bg-card px-4 py-3 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium text-foreground">{info.label}</span>
                   {preview && <span className="mt-0.5 block truncate text-sm text-muted-foreground">{preview}</span>}
