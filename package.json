@@ -93,7 +93,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
-    "@tailwindcss/postcss": "^4.3.4",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/jest-axe": "^3.5.9",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
