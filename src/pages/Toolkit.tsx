@@ -136,12 +136,13 @@ export default function Toolkit() {
                     aria-selected={active}
                     onClick={() => setView(tab.id)}
                     className={cn(
-                      'flex flex-col items-center justify-center rounded-2xl px-3 py-2 text-sm font-medium transition-all duration-200',
+                      'flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center text-[13px] font-medium leading-tight sm:text-sm transition-all duration-200',
                       active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
-                    <span className="flex items-center gap-1.5"><Icon className="h-4 w-4" />{tab.label}</span>
-                    <span className="text-[11px] font-normal text-muted-foreground">{tab.hint}</span>
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <span className="whitespace-nowrap">{tab.label}</span>
+                    <span className="sr-only">{tab.hint}</span>
                   </button>
                 );
               })}

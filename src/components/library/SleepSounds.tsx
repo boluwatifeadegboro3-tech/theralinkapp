@@ -1,3 +1,4 @@
+import { SeamlessLoop } from '@/lib/seamlessLoop';
 import { useEffect, useRef, useState } from 'react';
 import { CloudRain, Moon, Pause, Play, Trees, Waves, Wind, Feather, Music, Flame, Sparkles } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
@@ -22,11 +23,12 @@ const TIMERS = [0, 15, 30, 60] as const;
 
 // One player for the whole app: leaving the Library keeps the sound going
 // until the person presses it again to stop.
-const shared: { audio: HTMLAudioElement | null; id: string | null; timer: number | null } = { audio: null, id: null, timer: null };
+type Player = HTMLAudioElement | SeamlessLoop;
+const shared: { audio: Player | null; id: string | null; timer: number | null } = { audio: null, id: null, timer: null };
 
 /** Sleep sounds and spoken wind-downs. Sounds keep playing in the background until stopped (or an optional timer ends). */
 export function SleepSounds() {
-  const audioRef = useRef<HTMLAudioElement | null>(shared.audio);
+  const audioRef = useRef<Player | null>(shared.audio);
   const [active, setActive] = useState<string | null>(shared.id);
   const [playing, setPlaying] = useState(!!shared.audio && !shared.audio.paused);
   const [volume, setVolume] = useState(shared.audio?.volume ?? 0.7);
@@ -38,7 +40,7 @@ export function SleepSounds() {
     const v = a.volume;
     const step = () => {
       if (a.volume > 0.05) { a.volume = Math.max(0, a.volume - 0.05); window.setTimeout(step, 200); }
-      else { a.pause(); a.volume = v; }
+      else { a.pause(); a.volume = v; setPlaying(false); }
     };
     step();
   };
@@ -46,6 +48,7 @@ export function SleepSounds() {
 
   useEffect(() => {
     const a = shared.audio; if (!a) return;
+    if (a instanceof SeamlessLoop) { a.onChange = () => setPlaying(!a.paused); return () => { a.onChange = null; }; }
     const on = () => setPlaying(true); const off = () => setPlaying(false);
     a.addEventListener('play', on); a.addEventListener('pause', off); a.addEventListener('ended', off);
     return () => { a.removeEventListener('play', on); a.removeEventListener('pause', off); a.removeEventListener('ended', off); };
@@ -54,12 +57,12 @@ export function SleepSounds() {
 
   const choose = (t: Track) => {
     if (active === t.id && shared.audio) {
-      if (!shared.audio.paused) { shared.audio.pause(); clearTimer(); } else { void shared.audio.play(); armTimer(minutes); }
+      if (!shared.audio.paused) { shared.audio.pause(); clearTimer(); setPlaying(false); } else { void shared.audio.play(); setPlaying(true); armTimer(minutes); }
       return;
     }
     shared.audio?.pause();
-    const a = new Audio(`/audio/sleep/${t.id}.mp3`);
-    a.loop = t.loop;
+    const url = `/audio/sleep/${t.id}.mp3`;
+    const a: Player = t.loop && typeof window.AudioContext !== 'undefined' ? new SeamlessLoop(url) : new Audio(url);
     a.volume = volume;
     shared.audio = a; shared.id = t.id;
     audioRef.current = a;

@@ -64,12 +64,13 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-forest motion-safe:animate-pulse" />
             {t('editorialHero.sectionHeading')}
           </motion.p>
-          {/* Audience selector — minimalist underline tabs */}
+          {/* Audience selector — clear selectable cards */}
+          <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('editorialHero.chooseOne', 'Choose one to start')}</p>
           <motion.div
             {...rise(0)}
             ref={tabsRef}
             onKeyDown={onTabListKeyDown}
-            className="mb-9 grid w-full max-w-[620px] grid-cols-3 items-end border-b border-border/70 sm:flex sm:gap-x-6"
+            className="mb-9 grid w-full max-w-[620px] grid-cols-3 gap-2"
             role="tablist"
             aria-orientation="horizontal"
             aria-label={t('editorialHero.audienceAriaLabel')}
@@ -81,7 +82,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
                 role="tab"
                 aria-selected={audience === a}
                 onClick={() => onAudienceChange(a)}
-                className={`-mb-px rounded-sm border-b-2 px-1 pb-2.5 text-center text-[13px] leading-snug sm:text-left sm:text-[14.5px] font-medium tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[15px] ${audience === a ? 'border-forest text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
+                className={`flex min-h-[56px] items-center justify-center rounded-xl border-2 px-2 py-2 text-center text-[13px] font-medium leading-snug tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[14.5px] ${audience === a ? 'border-forest bg-forest text-forest-foreground shadow-sm' : 'border-border bg-card text-foreground hover:border-forest/50'}`}
               >
                 {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
               </button>
@@ -90,7 +91,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
               to="/organisations"
               role="tab"
               aria-selected={false}
-              className="-mb-px rounded-sm border-b-2 border-transparent px-1 pb-2.5 text-center text-[13px] leading-snug sm:text-left sm:text-[14.5px] font-medium tracking-tight text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[15px]"
+              className="flex min-h-[56px] items-center justify-center rounded-xl border-2 border-border bg-card px-2 py-2 text-center text-[13px] font-medium leading-snug tracking-tight text-foreground transition-colors duration-200 hover:border-forest/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[14.5px]"
             >
               {t('editorialHero.audienceOrganisation', 'For organisations')}
             </Link>

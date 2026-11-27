@@ -245,7 +245,7 @@ export default function History() {
           <div
             role="tablist"
             aria-label={t('historyPage.filterAria')}
-            className="mb-6 inline-flex max-w-full flex-wrap gap-2"
+            className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
@@ -256,7 +256,7 @@ export default function History() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(f.id)}
-                  className={`rounded-full border px-4 py-2 text-[14px] transition-all duration-200 ${
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[14px] transition-all duration-200 ${
                     active
                       ? 'border-forest bg-forest text-forest-foreground'
                       : 'border-border bg-card text-foreground/80 hover:border-forest/40 hover:text-foreground'

@@ -1,3 +1,4 @@
+import { PersonalisedSuggestionsSetting } from '@/components/settings/PersonalisedSuggestionsSetting';
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -529,6 +530,13 @@ export default function Profile() {
                       handlePreferenceChange('text_size', value);
                     }}
                   />
+                </CollapsibleSection>
+
+                <CollapsibleSection
+                  title="Personalised suggestions"
+                  icon={<Compass className="h-5 w-5 text-primary" strokeWidth={1.6} />}
+                >
+                  <PersonalisedSuggestionsSetting />
                 </CollapsibleSection>
 
                 {/* Language. collapsible */}
