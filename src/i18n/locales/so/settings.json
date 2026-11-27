@@ -1,0 +1,583 @@
+{
+  "title": "Dejinta",
+  "save": "Kaydi Isbeddellada",
+  "saving": "Waa la kaydinayaa...",
+  "saved": "Isbeddellada si guul leh ayaa loo kaydiyay",
+  "securitySettings": {
+    "title": "Ammaanka",
+    "description": "Maamul dejinta ammaanka akoonkaaga.",
+    "otherDevices": "Qalabyada kale",
+    "otherDevicesDescription": "Ka bax fadhi kasta marka laga reebo kan",
+    "signingOut": "Waa laga baxayaa…",
+    "signOutOthers": "Ka saar kuwa kale",
+    "password": "Furaha sirta ah",
+    "passwordDescription": "Beddel furaha sirta ah ee akoonkaaga",
+    "change": "Beddel",
+    "changePasswordTitle": "Beddel Furaha Sirta ah",
+    "changePasswordDescription": "Geli furaha sirta ah ee cusub ee akoonkaaga.",
+    "newPassword": "Furaha Sirta ah ee Cusub",
+    "newPasswordPlaceholder": "Geli furaha sirta ah ee cusub",
+    "showPasswordAria": "Muuji furaha sirta ah",
+    "hidePasswordAria": "Qari furaha sirta ah",
+    "confirmPassword": "Xaqiiji Furaha Sirta ah",
+    "confirmPasswordPlaceholder": "Xaqiiji furaha sirta ah ee cusub",
+    "cancel": "Jooji",
+    "updating": "Waa la cusboonaysiinayaa...",
+    "updatePassword": "Cusboonaysii Furaha Sirta ah",
+    "error": "Khalad",
+    "toastSignedOutOthersTitle": "Qalabyada kale waa laga saaray",
+    "toastSignedOutOthersDescription": "Fadhi kasta oo kale waa la soo afjaray. Qalabkani wuu sii galan yahay.",
+    "toastSignOutFailedDescription": "Qalabyada kale lagama saari karin. Fadlan isku day mar kale.",
+    "toastPasswordTooShortTitle": "Furaha sirta ahi aad buu u gaaban yahay",
+    "toastPasswordTooShortDescription": "Furaha sirta ahi waa inuu ahaadaa ugu yaraan 6 xaraf.",
+    "toastPasswordsDontMatchTitle": "Furayaasha sirta ahi isma laha",
+    "toastPasswordsDontMatchDescription": "Fadlan hubi in labada furayaasha sirta ahi isku mid yihiin.",
+    "toastPasswordUpdatedTitle": "Furaha sirta ah waa la cusboonaysiiyay",
+    "toastPasswordUpdatedDescription": "Furahaaga sirta ah si guul leh ayaa loo beddelay.",
+    "toastUpdateFailedDescription": "Furaha sirta ah lama cusboonaysiin karin. Fadlan isku day mar kale."
+  },
+  "profile": {
+    "title": "Muuqaalkaaga",
+    "description": "Maamul akoonkaaga iyo doorbidyadaada.",
+    "email": "Iimayl",
+    "nickname": "Naanays",
+    "nicknameLabel": "Naanays (ikhtiyaari)",
+    "nicknamePlaceholder": "Sideen kuu salaamnaa?",
+    "memberSince": "Xubin tan iyo {{date}}",
+    "unknownDate": "Lama yaqaan",
+    "stats": {
+      "checkIns": "Is-hubinno",
+      "modules": "Cutubyada",
+      "circles": "Wareegyo"
+    }
+  },
+  "profilePage": {
+    "title": "Muuqaal",
+    "description": "Aqoonsigaaga Theralink iyo horumarkaaga.",
+    "focusAreas": "Meelaha Diiradda",
+    "focusAreasSelected": "{{count}} ayaa la doortay. Taabo si aad u cusboonaysiiso.",
+    "focusAreasEmpty": "U sheeg Theralink waxa aad hadda sido.",
+    "settingsLinkTitle": "Dejinta",
+    "settingsLinkDescription": "Doorbidyada, ogeysiisyada, asturnaanta, ammaanka iyo wax kale.",
+    "connectTherapist": "La xiriir daaweeye",
+    "theraTone": "Sida Thera kuula hadlo",
+    "founderView": "Muuqaalka aasaasaha →",
+    "couldNotSaveNickname": "Naanaysta lama kaydin karin",
+    "couldNotSaveLocation": "Goobta lama kaydin karin",
+    "couldNotSave": "Lama kaydin karin",
+    "invalidNickname": "Naanays khaldan",
+    "invalidNicknameDescription": "Naanaystu waxay ka koobnaan kartaa oo keliya xarfo, lambarro, meelo bannaan, xariiqyo, iyo xariiqyo hoose.",
+    "settingsSaved": "Dejinta waa la kaydiyay",
+    "settingsSavedDescription": "Isbeddelladaada waa la kaydiyay.",
+    "genericError": "Khalad",
+    "genericErrorDescription": "Wax baa khaldamay."
+  },
+  "subscription": {
+    "title": "Rukummo",
+    "description": "Maamul rukummadaada Theralink"
+  },
+  "goals": {
+    "title": "Dejinta Yoolalka",
+    "description": "Cusboonaysii meelaha diiraddaada iyo yoolalkaaga"
+  },
+  "location": {
+    "title": "Goobta & Waqtiga Aagga",
+    "country": "Waddanka",
+    "timezone": "Waqtiga aagga",
+    "cardTitle": "Goobta",
+    "cardDescription": "Waxaa loo isticmaalaa in lagu muujiyo ilaha xaaladaha qalalaasaha ee khuseeya iyo waqtiyada fadhiyada.",
+    "countryPlaceholder": "Dooro waddankaaga",
+    "timezonePlaceholder": "Dooro waqtiga aaggaaga",
+    "timezoneHint": "Waqtiyada fadhiyada wareegga asaagga waxaa lagu muujin doonaa waqtiga aaggaaga."
+  },
+  "notifications": {
+    "title": "Ogeysiisyada",
+    "description": "Maamul sida iyo goorta aad hesho ogeysiisyada",
+    "checkInReminder": "Xusuusinta is-hubinta maalinlaha ah",
+    "checkInTime": "Waqtiga xusuusinta",
+    "circleReminders": "Xusuusinta fadhiyada wareegga",
+    "weeklySummary": "Soo koobidda horumarka toddobaadlaha",
+    "milestones": "Ogeysiisyada guulaha"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Dejinta ogeysiisyada · Theralink",
+    "pageDescription": "Maamul doorbidyadaada ogeysiisyada.",
+    "heading": "Dejinta ogeysiisyada",
+    "subheading": "Xakame xusuusinta, dhiirrigelinta, iyo iimaylada Theralink kuu soo dirto.",
+    "couldNotSave": "Lama kaydin karin"
+  },
+  "appearance": {
+    "title": "Muuqaalka",
+    "description": "Habee sida Theralink u muuqato",
+    "theme": "Midabka",
+    "themeLight": "Iftiin",
+    "themeDark": "Mugdi",
+    "themeSystem": "Nidaamka",
+    "voice": "Codka",
+    "voiceDescription": "Dooro cod loogu talagalay nuxurka kor loo akhriyo"
+  },
+  "appearanceSettings": {
+    "themeCardTitle": "Midabka",
+    "themeCardDescription": "Iftiin, mugdi, ama raac dejinta qalabkaaga.",
+    "themeLight": "Iftiin",
+    "themeDark": "Mugdi",
+    "themeSystem": "Nidaamka",
+    "voiceCardTitle": "Codka",
+    "voiceCardDescription": "Dooro cod loogu talagalay nuxurka kor loo akhriyo.",
+    "voiceSamplePhrase": "Tani waa tusaale sida aan u dhawaaqo. Halkan ayaan u joogaa inaan kugu hago socdaalkaaga fayoobaanta.",
+    "voiceLaura": "Laura",
+    "voiceLauraDescription": "Cod dumar oo diirran oo deggan",
+    "voiceBrian": "Brian",
+    "voiceBrianDescription": "Cod rag oo dabacsan",
+    "loading": "Waa la soo rarayaa...",
+    "stop": "Jooji",
+    "preview": "Horudhac",
+    "voiceDisclaimer": "Codadka AI waxaa bixiya ElevenLabs. Haddii aan la heli karin, wuxuu u laabtaa codka biraawsarka.",
+    "textSizeCardTitle": "Cabbirka qoraalka",
+    "textSizeCardDescription": "Qoraalka app-ka oo dhan ka dhig mid yar ama weyn, iyadoo aan ku xirnayn weyneynta biraawsarkaaga.",
+    "textSizeSmall": "Yar",
+    "textSizeMedium": "Dhexe",
+    "textSizeLarge": "Weyn",
+    "textSizeSample": "Aa"
+  },
+  "language": {
+    "title": "Luqadda",
+    "description": "Dooro luqadda aad doorbidayso",
+    "current": "Luqadda hadda",
+    "select": "Dooro luqadda"
+  },
+  "tone": {
+    "title": "Sida Thera kuula hadlo",
+    "description": "Thera iyo qorshayaashaada maalinlaha ahi waxay raacaan kuwan. Beddel mar kasta.",
+    "saving": "Waa la kaydinayaa",
+    "saved": "La kaydiyay",
+    "nameLabel": "Maxaan kugu magacaabnaa?",
+    "namePlaceholder": "Magacaaga, naanays, wax kasta",
+    "pronounsLabel": "Magac-u-yaalladaada",
+    "pronounsCustomPlaceholder": "Ama qor kaaga",
+    "preferNotToSay": "Doorbidi maayo inaan sheego",
+    "languagePrefsLabel": "Doorbidyada luqadda",
+    "languagePrefsHint": "Dooro ilaa 2. Thera had iyo jeer wuu raaci doonaa. Banaan u daa haddii aadan doorbid lahayn.",
+    "options": {
+      "plain_language": {
+        "label": "Luqad fudud",
+        "hint": "Ereyo caafimaad ama daaweyn oo adag ma jiraan."
+      },
+      "gender_neutral": {
+        "label": "Ereyo aan jinsi lahayn",
+        "hint": "Gebi ahaanba ka fogow ereyada jinsiga leh."
+      },
+      "no_toxic_positivity": {
+        "label": "Ka bood dhiirrigelinta xad-dhaafka ah",
+        "hint": "Ma jiro \"waad awoodaa\" ama farxad la isku qasbay."
+      },
+      "direct": {
+        "label": "Si toos ah iila hadal",
+        "hint": "Dheh waxa jira. Bilow jilicsan oo ka yar."
+      },
+      "no_diagnosis_language": {
+        "label": "Ka fogow ereyada ogaanshaha cudurka",
+        "hint": "Sharrax khibradaha, ma aha calaamado."
+      },
+      "shorter_replies": {
+        "label": "Jawaabaha ka dhig kuwo gaaban",
+        "hint": "Dhowr weedhood, ma aha baaragaraafyo."
+      },
+      "tough_love": {
+        "label": "Waan aqbali karaa jacayl adag",
+        "hint": "Thera wuu ku toosnaan karaa marka tilmaamidda qaab ay caawimaad badan ka keeni lahayd raaxaynta. Waligiis inta lagu jiro wada-hadal badbaado."
+      }
+    },
+    "saveFailedTitle": "Kaydintu way guuldarraysatay"
+  },
+  "circles": {
+    "title": "Wareegyadayda",
+    "description": "Maamul xubinnimadaada wareegyada"
+  },
+  "privacy": {
+    "title": "Asturnaanta & Xogta",
+    "description": "Xakame xogtaada iyo dejinta asturnaanta"
+  },
+  "clientDataExportCard": {
+    "downloadMyData": "Soo dejiso xogtayda",
+    "description": "Hel nuqul ka mid ah wax kasta oo aad ku kaydisay Theralink - is-hubinnada, qiimaynaha, taariikhda Diiradda Maanta, ficillada la dhammeeyay iyo qoraallada qalabka - PDF ahaan.",
+    "downloadPdf": "Soo dejiso PDF ahaan",
+    "preparing": "Waa la diyaarinayaa...",
+    "exportReadyTitle": "Xogtaadu waa diyaar",
+    "exportReadyDesc": "Soo dejintu waa inay si toos ah u bilaabato.",
+    "exportFailedTitle": "Xogtaada lama diyaarin karin",
+    "exportFailedDesc": "Wax baa khaldamay. Fadlan isku day mar kale.",
+    "pdf": {
+      "title": "Xogtaada Theralink",
+      "exported": "La dhoofiyay: {{date}}",
+      "account": "Akoon: {{account}}",
+      "noRecords": "Diiwaanno ma jiraan.",
+      "sections": {
+        "profile": "Muuqaal",
+        "checkIns": "Is-hubinno",
+        "assessments": "Qiimaynta Caafimaadka",
+        "focusRecommendations": "Taariikhda Diiradda Maanta",
+        "actionCompletions": "Ficillada la Dhammeeyay",
+        "toolEntries": "Qoraallada Qalabka"
+      }
+    }
+  },
+  "security": {
+    "title": "Ammaanka",
+    "description": "Furaha sirta ah iyo ammaanka akoonka",
+    "changePassword": "Beddel Furaha Sirta ah"
+  },
+  "moreFeatures": {
+    "title": "Astaamo Dheeraad ah",
+    "description": "Sahmi doorashooyin taageero oo dheeraad ah",
+    "findTherapist": "Hel Daaweeye",
+    "enterprisePortal": "Albaabka Shirkadaha"
+  },
+  "consoleAccess": {
+    "title": "Helitaanka Kontoroolka",
+    "description": "Waxaad helitaan xirfadeed ku leedahay madashan.",
+    "therapistPortal": "Albaabka Daaweeyaha",
+    "moderatorConsole": "Kontoroolka Dhexdhexaadiyaha",
+    "adminConsole": "Kontoroolka Maamulaha"
+  },
+  "dangerZone": {
+    "title": "Aagga Khatarta",
+    "description": "Ficillada akoonka ee aan la celin karin",
+    "deleteAccount": "Tirtir Akoonka",
+    "deleteWarning": "Ficilkan lama celin karo. Dhammaan xogtaada si joogto ah ayaa loo tirtiri doonaa."
+  },
+  "aiConsentSettings": {
+    "intro": "Adiga ayaa dooranaya waxa AI-da Theralink samayn karto. Dejintan waxaa lagu dhaqan geliyaa server-adayada, ma aha app-ka oo keliya. Nuxurkaaga waligiis looma isticmaalo tababarka moodellada AI.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Taageerada AI (Thera)",
+        "description": "Dami si aad u joojiso dhammaan astaamaha AI. Waxba oo aad qorto looma diro moodel AI inta tani dansan tahay."
+      },
+      "personalization": {
+        "title": "Soo jeedin shakhsiyeed",
+        "description": "U oggolaanaysa Thera inuu isticmaalo is-hubinnadaada iyo fikradahaaga si uu u qaabeeyo Diiradda Maanta iyo aragtiyaha."
+      },
+      "memory": {
+        "title": "Xasuuso waxyaabaha inta u dhexeysa fadhiyada",
+        "description": "Wuxuu kaydiyaa qoraallo gaaban oo ku saabsan waxa kuu muhiimka ah si aadan ugu baahan inaad ku celiso."
+      },
+      "therapistSharing": {
+        "title": "La wadaag soo koobidda daaweeyahayga",
+        "description": "Wuxuu khuseeyaa oo keliya haddii aad ku xiran tahay daaweeye. Wuxuu xakameeyaa soo koobidda fadhiyada iyo warbixinnada tooska ah."
+      },
+      "toolkitSharing": {
+        "title": "La wadaag hawlahayga Qalabka & Moments daaweeyahayga",
+        "description": "Wuxuu khuseeyaa oo keliya haddii aad ku xiran tahay daaweeye oo aad shiday wadaagista kor ku xusan. Si caadi ah waa dansan yahay. Laylisyada Qalabka cusub iyo Moments laguma dari doono diyaarinta fadhiga ilaa aad shiddo tan."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Soo sheeg cillad",
+    "description": "Noo sheeg waxa khaldamay. Warbixintaadu si toos ah ayay u gaartaa kooxda Theralink.",
+    "placeholder": "Maxaa dhacay? Shaashaddee? Maxaad filaysay?",
+    "emailLink": "Ama noogu soo dir iimayl leh lifaaq",
+    "sending": "Waa la dirayaa…",
+    "submit": "Dir warbixinta",
+    "errors": {
+      "tooShort": "Fadlan arrinta si faahfaahsan oo yar u sharrax.",
+      "notSignedIn": "Waa inaad gashaa si aad u soo sheegto cillad."
+    },
+    "toasts": {
+      "sendFailed": "Warbixinta lama diri karin. Fadlan taa beddelkeeda iimayl u dir info@theralinkapp.me.",
+      "sent": "Mahadsanid. Warbixintaada waxaa loo diray kooxda."
+    }
+  },
+  "clientHelpSupportCard": {
+    "title": "Caawimaad & taageero",
+    "emailSupport": "Taageerada iimaylka",
+    "emailSupportDesc": "info@theralinkapp.me. waxaan ka jawaabnaa hal maalin shaqo gudaheed",
+    "contactForm": "Foomka la xiriirka",
+    "contactFormDesc": "Noo soo dir fariin leh lifaaqyo."
+  },
+  "circleMemberships": {
+    "title": "Wareegyadayda",
+    "description": "Wareegyada taageerada asaagga ee aad ku biirtay.",
+    "loading": "Waa la soo rarayaa...",
+    "emptyState": "Weli kuma aadan biirin wareeg asaag ah.",
+    "browseCircles": "Baadh Wareegyada",
+    "browseMoreCircles": "Baadh Wareegyo Kale",
+    "waitlistBadge": "Liiska sugitaanka",
+    "leaveCircleAria": "Ka bax {{title}}",
+    "leaveDialog": {
+      "title": "Ma ka baxaysaa Wareegga?",
+      "description": "Ma hubtaa inaad rabto inaad ka baxdo \"{{title}}\"? Mar kasta dib ayaad ugu biiri kartaa, laakiin waxaa laga yaabaa in lagu daro liiska sugitaanka.",
+      "leaving": "Waa laga baxayaa...",
+      "confirm": "Ka bax Wareegga"
+    },
+    "toasts": {
+      "errorTitle": "Khalad",
+      "leaveFailed": "Wareegga lagama bixi karin. Fadlan isku day mar kale.",
+      "leftTitle": "Waxaad ka baxday wareegga",
+      "leftDescription": "Waad ka baxday \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "La xiriir daaweeye",
+    "descriptionConnected": "Waad ku xiran tahay. Wax kasta oo aad dooratid inaad wadaagto iyaga ayay u tagaan.",
+    "descriptionNotConnected": "Ma haysataa casuumad daaweeyahaaga ka timid? Halkan ku dar xiriirka ama koodhka.",
+    "connectedWithPrefix": "Waxaa lagu xiray",
+    "defaultTherapistName": "daaweeyahaaga",
+    "view": "Arag",
+    "findTherapist": "Ama hel daaweeye"
+  },
+  "dangerZoneCard": {
+    "title": "Aagga Khatarta",
+    "description": "Tirtiridda akoonkaaga waxay xogtaada ka dhigi doontaa mid aan magac lahayn. Diiwaannada la xiriira badbaadada waa la hayn karaa.",
+    "deleteAccount": "Tirtir Akoonka",
+    "notAuthenticatedError": "Lama xaqiijin",
+    "genericError": "Wax baa khaldamay.",
+    "dialog": {
+      "title": "Ma tirtiraysaa Akoonka?",
+      "description": "Ficilkan lama celin karo. Xogta muuqaalkaaga waxaa laga dhigi doonaa mid aan magac lahayn, laakiin diiwaannada la xiriira badbaadada waa la hayn karaa si loogu hoggaansamo sharciga.",
+      "deleting": "Waa la tirtirayaa...",
+      "confirm": "Haa, Tirtir Akoonkayga"
+    },
+    "toasts": {
+      "deletedTitle": "Akoonka waa la tirtiray",
+      "deletedDescription": "Akoonkaaga si joogto ah ayaa loo tirtiray.",
+      "errorTitle": "Khalad"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "La-helitaanka",
+    "sectionHeading": "Noqo mid ay macaamiil cusub heli karaan",
+    "sectionDescription": "Theralink waxay kugu dari kartaa bogga dadweynaha ee 'Hel daaweeye'. Adiga ayaa xakameeya inaad ku jirto liiska. Isbeddelladu isla markiiba way dhaqan galaan.",
+    "listMeLabel": "Igu dar bogga Hel daaweeye ee Theralink",
+    "liveBadge": "Toos",
+    "allFieldsRequired": "Dhammaan meelaha waa loo baahan yahay si aad toos u noqoto. Wax-ka-beddelku isla markiiba wuu kaydsamaa oo dib ayaa loo daabacaa.",
+    "displayNameLabel": "Magaca dadweynaha lagu muujiyo",
+    "photoLabel": "Sawir",
+    "modalityLabel": "Habka daaweynta",
+    "modalityPlaceholder": "tusaale Isku-dhafan",
+    "regionLabel": "Gobolka ama magaalada (UK)",
+    "regionPlaceholder": "tusaale London, Manchester",
+    "bioLabel": "Taariikh nololeed dadweyne (2 weedhood, ugu badnaan 280 xaraf)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Luqadaha lagu hadlo",
+    "accreditationBodyLabel": "Hay'adda aqoonsiga",
+    "accreditationBodyPlaceholder": "tusaale BACP",
+    "accreditationNumberLabel": "Lambarka diiwaangelinta",
+    "showAccreditationLabel": "Si dadweyne u muuji aqoonsigayga",
+    "focusAreasLabel": "Waxa aan ka caawiyo",
+    "focusAreasPlaceholder": "Ku dar kaaga (tusaale Walwalka dhalmada kadib). Riix Enter",
+    "sessionFormatLabel": "Qaabka fadhiga",
+    "acceptingClientsLabel": "Hadda waxaan aqbalayaa macaamiil cusub",
+    "saving": "Waa la kaydinayaa…",
+    "saveChanges": "Kaydi isbeddellada",
+    "saveAndGoLive": "Kaydi oo toos u noqo",
+    "deleteProfileButton": "Tirtir muuqaalkayga dadweynaha",
+    "deleteProfileHint": "Waxay kaa saaraysaa Hel Daaweeye waxayna tirtiraysaa faahfaahinta liiskaaga dadweynaha. Akoonkaagu sidiisa ayuu ahaanayaa.",
+    "confirmDeleteProfile": "Ma tirtiraysaa muuqaalkaaga dadweynaha?\n\nTani waxay kaa saaraysaa Hel Daaweeye waxayna tirtiraysaa faahfaahinta liiskaaga dadweynaha (sawirka, taariikh nololeedka, meelaha diiradda, iwm.). Akoonkaaga iyo xogtaada gaarka ahi ma saamaysmayaan. Mar kasta dib ayaad u samayn kartaa liiskaaga.",
+    "modalitySuggestions": [
+      "Isku-dhafan",
+      "CBT",
+      "Nafsi-firfircoon (Psychodynamic)",
+      "Qofka-udub-dhexaad",
+      "Bini'aadminimo (Humanistic)",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "Ingiriisi",
+      "Isbaanish",
+      "Faransiis",
+      "Jarmal",
+      "Talyaani",
+      "Bortuqiis",
+      "Boolish",
+      "Carabi",
+      "Urdu",
+      "Hindi",
+      "Shiinees Mandarin",
+      "Shiinees Cantonese"
+    ],
+    "sessionFormats": {
+      "in_person": "Fool-ka-fool",
+      "online": "Online",
+      "both": "Labadaba"
+    },
+    "toasts": {
+      "updateFailedTitle": "Liiskaaga lama cusboonaysiin karin",
+      "notChangedTitle": "Liiskaagu ma isbeddelin",
+      "notChangedDescription": "Fadlan isku day mar kale, ama la xiriir taageerada info@theralinkapp.me haddii ay sii dhacdo.",
+      "liveTitle": "Waxaad toos uga muuqataa Hel daaweeye",
+      "liveAddDetails": "Hoos ku dar faahfaahintaada si macaamiishu u arkaan muuqaal buuxa.",
+      "removedTitle": "Waa laga saaray bogga dadweynaha",
+      "removedDescription": "Kama muuqan doontid Hel daaweeye.",
+      "uploadFailedTitle": "Soo gelintu way guuldarraysatay",
+      "allFieldsRequiredTitle": "Dhammaan meelaha waa loo baahan yahay",
+      "allFieldsRequiredDescription": "Fadlan buuxi meel kasta ka hor intaadan toos u noqon.",
+      "bioTooLongTitle": "Taariikh nololeedku aad buu u dheer yahay",
+      "bioTooLongDescription": "Fadlan taariikh nololeedkaaga ka dhig wax ka yar 280 xaraf.",
+      "errorTitle": "Khalad",
+      "savedNotListedTitle": "Waa la kaydiyay, laakiin liiska laguma darin",
+      "liveClientsDescription": "Macaamiishu hadda way ku heli karaan oo fariin kuu soo diri karaan.",
+      "profileDeletedTitle": "Muuqaalka dadweynaha waa la tirtiray",
+      "profileDeletedDescription": "Mar dambe kuma jirtid liiska Hel Daaweeye.",
+      "savedTitle": "Isbeddellada waa la kaydiyay",
+      "savedDescription": "Muuqaalkaaga dadweynaha waa la cusboonaysiiyay."
+    },
+    "saved": "La kaydiyay"
+  },
+  "notificationSettingsCard": {
+    "title": "Ogeysiisyada",
+    "description": "Dooro cusboonaysiinta aad jeclaan lahayd inaad hesho.",
+    "dailyQuote": {
+      "label": "Daqiiqad maanta loogu talagalay",
+      "description": "Milicsi gaaban iyo casuumad dabacsan oo aad isku hubiso, waqtiga aad hoos ka doorato"
+    },
+    "circleReminders": {
+      "label": "Xusuusinta Fadhiyada Wareegga",
+      "description": "Hel ogeysiis ka hor fadhiyada wareeggaaga asaagga"
+    },
+    "weeklySummary": {
+      "label": "Soo Koobidda Horumarka Toddobaadlaha",
+      "description": "Soo koobid toddobaadle ah oo socdaalkaaga fayoobaanta, Axadaha waqtiga aad hoos ka doorato"
+    },
+    "milestones": {
+      "label": "Guulaha Heerarka",
+      "description": "U dabaaldeg marka aad gaarto heerar cusub"
+    },
+    "checkinReminder": {
+      "label": "Xusuusinta Is-hubinta Maalinlaha ah",
+      "description": "Dhiirrigelin dabacsan oo aad ku dhammaystirto is-hubintaada maalinlaha ah, waqtiga aad hoos ka doorato"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Goorma ayaan kula soo xiriirnaa?",
+    "description": "Dooro waqtiga saxda ah ee xusuusinta is-hubintaada maalinlaha ah, daqiiqadda maalinlaha ah, iyo soo koobidda horumarka toddobaadlaha. Dhiirrigelin dabacsan, jadwalkaaga, ma aha kayaga.",
+    "sendLabel": "Xusuusinahayga u dir",
+    "helperText": "Waqtigaaga deegaanka ({{timezone}}). Kor ka shid ama ka dami xusuusin kasta.",
+    "toasts": {
+      "saveFailedTitle": "Lama kaydin karin",
+      "saved": "La kaydiyay"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Nadiifi Taariikhda Is-hubinta",
+    "clearHistoryDescription": "Si joogto ah u tirtir dhammaan is-hubinnadaada niyadda",
+    "clearButton": "Nadiifi",
+    "retentionNotice": "Xogta qaar ee la xiriirta badbaadada waa la hayn karaa iyadoo loo hoggaansamayo siyaasadaha madasha.",
+    "dialog": {
+      "title": "Ma nadiifinaysaa Taariikhda Is-hubinta?",
+      "description": "Tani si joogto ah ayay u tirtiri doontaa dhammaan is-hubinnadaada niyadda. Ficilkan lama celin karo. Xogtaada isbeddellada iyo aragtiyaha dib ayaa loo dejin doonaa.",
+      "clearing": "Waa la nadiifinayaa...",
+      "confirm": "Haa, Nadiifi Taariikhda"
+    },
+    "toasts": {
+      "clearedTitle": "Is-hubinnada waa la nadiifiyay",
+      "clearedDescription": "Taariikhda is-hubintaada waa la tirtiray.",
+      "errorTitle": "Khalad",
+      "errorDescription": "Is-hubinnada lama nadiifin karin. Fadlan isku day mar kale."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Xusuusin",
+    "unsupportedDescription": "Qalabkan ama biraawsarkan ma taageero ogeysiisyada. Weli si caadi ah ayaad u isticmaali kartaa Theralink. Waxba kuma xirna xusuusinta.",
+    "supportedDescription": "Dhiirrigelin dabacsan oo qalabkan ah. Adiga ayaa dooranaya waqtiga, waxaadna hal furre ku dami kartaa wax walba.",
+    "master": {
+      "label": "Ogeysiisyada",
+      "blockedDescription": "Biraawsarkaaga ayaa xannibay. U oggolow ogeysiisyada Theralink dejinta biraawsarkaaga si aad kuwan u shiddo.",
+      "enabledDescription": "Ka shid xusuusinta qalabkan."
+    },
+    "dailyReminder": {
+      "label": "Xusuusinta is-hubinta maalinlaha ah",
+      "description": "Waxaa la diraa oo keliya haddii aadan horeba is-hubin."
+    },
+    "reminderTime": {
+      "label": "Waqtiga xusuusinta",
+      "description": "Waxaa lagu diraa waqtigaaga deegaanka."
+    },
+    "weeklyProgress": {
+      "label": "Horumarka toddobaadlaha",
+      "description": "Eegid subaxa Axadda ah oo ku saabsan sida toddobaadkaagu u socday."
+    },
+    "focusReminders": {
+      "label": "Xusuusinta diiradda",
+      "description": "Marka diiradda aad dooratay ay gaarto dhammaadka muddadeeda."
+    },
+    "toasts": {
+      "notEnabledTitle": "Ogeysiisyada lama shidin",
+      "blockedDescription": "Biraawsarkaagu wuxuu xannibayaa ogeysiisyada Theralink. Waad u oggolaan kartaa dejinta biraawsarkaaga.",
+      "genericFailDescription": "Hadda ma shidi karin ogeysiisyada.",
+      "onTitle": "Ogeysiisyada waa shidan yihiin",
+      "onDescription": "Waxaan diri doonnaa oo keliya waxa aad hoos ka doorato.",
+      "offTitle": "Ogeysiisyada waa dansan yihiin"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Caafimaadka ammaanka",
+    "descriptionAllClear": "Wax walba way fiican yihiin. Waan ku ogeysiin doonnaa haddii wax u baahdaan dareen.",
+    "descriptionIssues": "Dhowr shay oo aad hal taabasho ku hagaajin karto si aad akoonkaaga u ilaaliso.",
+    "checking": "Waa la hubinayaa akoonkaaga…",
+    "allClear": "Wax walba way nadiif yihiin",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Iimaylka lama xaqiijin",
+        "detail": "Xaqiiji iimaylkaaga si aad u soo celiso akoonkaaga haddii aad waligaa lumiso helitaanka."
+      },
+      "resendLink": "Dib u dir xiriirka",
+      "sending": "Waa la dirayaa…",
+      "twoStepOff": {
+        "title": "Xaqiijinta laba-tallaabo waa dansan tahay",
+        "detail": "Ku dar koodh ka yimid app xaqiijin galitaan kasta."
+      },
+      "turnOn": "Shid",
+      "staleSignIn": {
+        "title": "Waqti dheer ayaa ka soo wareegay markaad gashay",
+        "detail": "Waxaa ka badan 30 maalmood. Mar kale gal si aad u cusboonaysiiso fadhigaaga."
+      },
+      "reauthenticate": "Dib u xaqiiji",
+      "changePassword": {
+        "title": "Cusboonaysii furahaaga sirta ah",
+        "detail": "Caado wanaagsan dhowrkii biloodba mar. Dooro wax dheer oo gaar ah."
+      },
+      "change": "Beddel"
+    },
+    "toasts": {
+      "verificationSentTitle": "Xaqiijinta waa la diray",
+      "verificationSentDescription": "Ka eeg {{email}} xiriirka.",
+      "resendFailedTitle": "Dib looma diri karin"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Socdaalka badeecadda",
+    "therapistDescription": "Sharraxaad socod ah oo kontoroolkaaga: macaamiisha, codsiyada, fadhiyada, qoraallada, hawlaha la xilsaaray iyo la-helitaanka.",
+    "clientDescription": "Sharraxaad socod ah oo Theralink: is-hubinnada, Thera, qalabkaaga, waddooyinka la hagayo iyo horumarka.",
+    "cta": "Mar kale samee socdaalka"
+  },
+  "twoStepVerificationCard": {
+    "title": "Xaqiijinta laba-tallaabo",
+    "description": "Ku dar koodh dheeraad ah oo ka yimid app xaqiijin galitaan kasta. Aad baa loogu talinayaa akoonnada daaweeyayaasha.",
+    "checking": "Waa la hubinayaa…",
+    "enabledLabel": "Waa shidan yahay",
+    "turnOff": "Dami",
+    "notEnabledLabel": "Lama shidin",
+    "setUp": "Diyaari",
+    "confirmDisable": "Ma damisaa xaqiijinta laba-tallaabo? Tani waxay yaraynaysaa ammaanka akoonkaaga.",
+    "qrAlt": "Koodhka QR ee xaqiijinta laba-tallaabo",
+    "manualCodeLabel": "Ama gacanta ku geli koodhkan:",
+    "codeLabel": "Koodh 6-god ah",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Xaqiiji & shid",
+    "dialog": {
+      "title": "Diyaari xaqiijinta laba-tallaabo",
+      "description": "Ku sawir koodhka QR app xaqiijin (1Password, Authy, Google Authenticator), kadibna geli koodhka 6-godka ah ee uu muujiyo."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Horeba waa shidan yahay",
+      "alreadyEnabledDescription": "Xaqiijinta laba-tallaabo horeba way u shidan tahay akoonkan.",
+      "enrollFailedTitle": "Diiwaangelinta lama bilaabi karin",
+      "enabledTitle": "Xaqiijinta laba-tallaabo waa la shiday",
+      "enabledDescription": "Koodh ayaa lagu weydiin doonaa galitaanka xiga.",
+      "verificationFailedTitle": "Xaqiijintu way guuldarraysatay",
+      "disableFailedTitle": "Lama dami karin",
+      "disabledTitle": "Xaqiijinta laba-tallaabo waa la demiyay"
+    }
+  }
+}
