@@ -206,3 +206,6 @@
 - [x] Two new sleep guides (more topics wait on your pick)
 - [x] Therapist suite: session prep, intake review and client timeline already in place
 - [x] Client journey: check-in plans and evening wind-down already done
+- [x] Pressure and overload collection: 12 new guides in 8 subtopics plus 3 reused, each with Read, Listen, Do and Talk
+- [ ] Relationships, work/study stress and body image/eating collections (next, same pattern)
+- [ ] Recorded audio (device read-aloud in place; studio voice needs your choice)

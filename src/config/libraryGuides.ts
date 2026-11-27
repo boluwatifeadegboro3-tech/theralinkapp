@@ -46,7 +46,8 @@ export type LibraryGuideCategory =
   | 'life-transitions'
   | 'work-and-money'
   | 'identity-and-meaning'
-  | 'parenting';
+  | 'parenting'
+  | 'pressure-and-overload';
 
 export interface LibraryGuide {
   id: string;
@@ -57,16 +58,279 @@ export interface LibraryGuide {
   sections: { heading: string; body: string }[];
   tryIt?: { label: string; to: string };
   references: string[];
+  /** Subtopic heading inside a category, so people can find what they are experiencing. */
+  subtopic?: string;
+  /** Other categories this guide also appears under (no duplicate content). */
+  alsoIn?: { category: LibraryGuideCategory; subtopic: string }[];
+  /** Opening for "Talk it through with Thera" from this guide. */
+  talkPrompt?: string;
+}
+
+/** Ordered subtopics for categories that group their guides. */
+export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
+  'pressure-and-overload': [
+    'Overwhelm and too much to do',
+    'Expectations and perfectionism',
+    'Fear of failure and the future',
+    'Comparison and feeling behind',
+    'Rest, guilt and burnout',
+    'Responsibility and people pleasing',
+    'Motivation and feeling stuck',
+    'The inner critic',
+  ],
+};
+
+/** Guides shown under a category, including ones that also live there. */
+export function guidesInCategory(category: LibraryGuideCategory): LibraryGuide[] {
+  return LIBRARY_GUIDES.filter((g) => g.category === category || g.alsoIn?.some((a) => a.category === category));
+}
+
+export function subtopicFor(g: LibraryGuide, category: LibraryGuideCategory): string | undefined {
+  if (g.category === category) return g.subtopic;
+  return g.alsoIn?.find((a) => a.category === category)?.subtopic;
 }
 
 export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
   'anxiety', 'thinking', 'acceptance', 'emotions', 'mood', 'burnout', 'sleep', 'self-compassion',
   'relationships', 'self-esteem', 'boundaries', 'grief', 'healthy-habits',
   'trauma-informed', 'loneliness', 'life-transitions',
-  'work-and-money', 'identity-and-meaning', 'parenting',
+  'work-and-money', 'identity-and-meaning', 'parenting', 'pressure-and-overload',
 ];
 
 export const LIBRARY_GUIDES: LibraryGuide[] = [
+  {
+    id: 'too-much-to-do',
+    category: 'pressure-and-overload',
+    subtopic: 'Overwhelm and too much to do',
+    title: 'When everything feels like too much',
+    summary: 'Overwhelm is a signal that your load is bigger than your capacity right now, not proof you are failing.',
+    minutes: 4,
+    sections: [
+      { heading: 'What overwhelm does', body: 'When too many demands pile up, the brain struggles to hold them all at once. Thinking narrows, everything feels equally urgent, and starting anything becomes hard.' },
+      { heading: 'Get it out of your head', body: 'Write every task down in one place. A list you can see takes less effort to carry than one you keep rehearsing.' },
+      { heading: 'Make it smaller', body: 'Break one task into steps so small they feel almost too easy. The first step only needs to be possible, not impressive.' },
+      { heading: 'One thing, then pause', body: 'Choose a single step, do it, and stop to notice that it is done before picking the next.' },
+    ],
+    tryIt: { label: 'Break a task into small steps', to: '/tools?tool=task-deescalator' },
+    talkPrompt: 'I feel overwhelmed by everything I have to do. Can you help me make it feel more manageable?',
+    references: [
+      'Allen, D. (2001). Getting Things Done. Viking.',
+      'Masicampo, E. J. & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667 to 683.',
+    ],
+  },
+  {
+    id: 'what-is-urgent',
+    category: 'pressure-and-overload',
+    subtopic: 'Overwhelm and too much to do',
+    title: 'Working out what is genuinely urgent',
+    summary: 'Under pressure everything feels urgent. A few honest questions can show what truly needs you today.',
+    minutes: 4,
+    sections: [
+      { heading: 'Urgent is not the same as important', body: 'Urgent means it has a real deadline soon. Important means it matters to you or someone you care about. Many things feel urgent only because they are loud.' },
+      { heading: 'Ask three questions', body: 'What happens if this waits until tomorrow? Who is actually affected? Is the deadline real, or one I set for myself?' },
+      { heading: 'Sort, do not judge', body: 'Put each task in one of four groups: do today, schedule, ask someone else, or let go. Letting go is a valid choice.' },
+      { heading: 'Protect one block', body: 'Give the truly urgent task one protected block of time, then let yourself stop.' },
+    ],
+    tryIt: { label: 'Plan a focus block', to: '/tools?tool=focus-block' },
+    talkPrompt: 'Everything feels urgent and I can\'t tell what to do first. Can you help me sort it?',
+    references: [
+      'Covey, S. R. (1989). The 7 Habits of Highly Effective People. Free Press.',
+      'Zhu, M., Yang, Y. & Hsee, C. K. (2018). The mere urgency effect. Journal of Consumer Research, 45(3), 673 to 690.',
+    ],
+  },
+  {
+    id: 'decision-fatigue',
+    category: 'pressure-and-overload',
+    subtopic: 'Overwhelm and too much to do',
+    title: 'When every decision feels heavy',
+    summary: 'Making many choices in a day wears down your ability to make the next one. That is tiredness, not weakness.',
+    minutes: 4,
+    sections: [
+      { heading: 'Why choices tire you', body: 'Each decision uses attention. After many, even small choices like what to eat can feel impossible.' },
+      { heading: 'Decide once', body: 'Set simple defaults for repeated choices, such as a usual breakfast or a fixed time for emails, so you are not deciding them again each day.' },
+      { heading: 'Good enough is allowed', body: 'For most choices, picking an option that meets your needs is enough. Searching for the perfect one costs more than it gives.' },
+      { heading: 'Choose when you are fresher', body: 'Leave bigger decisions for a time when you are rested, if you can.' },
+    ],
+    tryIt: { label: 'Set a few small goals', to: '/tools?tool=micro-goals' },
+    talkPrompt: 'I\'m struggling to make decisions and feel worn out by it. Can we talk it through?',
+    references: [
+      'Schwartz, B. et al. (2002). Maximizing versus satisficing. Journal of Personality and Social Psychology, 83(5), 1178 to 1197.',
+    ],
+  },
+  {
+    id: 'unrealistic-expectations',
+    category: 'pressure-and-overload',
+    subtopic: 'Expectations and perfectionism',
+    title: 'Expecting less of yourself, kindly',
+    summary: 'High standards can help, but standards no one could meet only leave you feeling behind.',
+    minutes: 4,
+    sections: [
+      { heading: 'Notice the rule', body: 'Many of us carry silent rules like I must never let anyone down, or I should be able to do it all. Name the rule you are holding yourself to.' },
+      { heading: 'Would you ask this of a friend?', body: 'If a friend had your load, what would you think is reasonable for them? Use that as a starting point for yourself.' },
+      { heading: 'Rewrite it gently', body: 'Turn the rule into a preference: I would like to do this well, and it is okay if it is not perfect.' },
+      { heading: 'All or nothing thinking', body: 'If you cannot do it all, doing some still counts. Ten minutes is not zero.' },
+    ],
+    tryIt: { label: 'Challenge a thought', to: '/tools?tool=thought-challenge' },
+    talkPrompt: 'I think I\'m expecting too much of myself. Can you help me look at it more kindly?',
+    references: [
+      'Shafran, R., Cooper, Z. & Fairburn, C. G. (2002). Clinical perfectionism: a cognitive behavioural analysis. Behaviour Research and Therapy, 40(7), 773 to 791.',
+      'Beck, J. S. (2011). Cognitive Behavior Therapy: Basics and Beyond (2nd ed.). Guilford Press.',
+    ],
+  },
+  {
+    id: 'fear-of-failure',
+    category: 'pressure-and-overload',
+    subtopic: 'Fear of failure and the future',
+    title: 'Living with the fear of failing',
+    summary: 'Fear of failure often protects something you care about. It can also keep you from trying at all.',
+    minutes: 4,
+    sections: [
+      { heading: 'What the fear is guarding', body: 'Often it is not the task we fear but what failing would mean: being judged, letting people down, or proving a harsh belief about ourselves.' },
+      { heading: 'Separate the outcome from you', body: 'Not getting something right is an event. It is not a verdict on who you are.' },
+      { heading: 'Plan for the worst, honestly', body: 'Ask what you would actually do if it went wrong. Most people find they could cope more than the fear suggests.' },
+      { heading: 'Try something small', body: 'Practise taking small, low-stakes risks so your mind learns that mistakes are survivable.' },
+    ],
+    tryIt: { label: 'Use the worry tree', to: '/tools?tool=worry-tree' },
+    talkPrompt: 'I\'m scared of failing and it\'s holding me back. Can we talk about it?',
+    references: [
+      'Conroy, D. E. (2001). Progress in the development of a multidimensional measure of fear of failure. Anxiety, Stress and Coping, 14(4), 431 to 452.',
+    ],
+  },
+  {
+    id: 'future-anxiety',
+    category: 'pressure-and-overload',
+    subtopic: 'Fear of failure and the future',
+    title: 'Worrying about the future',
+    summary: 'Thinking ahead can help. Endless what ifs about a future you cannot control mostly wear you out.',
+    minutes: 4,
+    sections: [
+      { heading: 'Problem or worry?', body: 'Ask whether there is something you can do about this now. If there is, plan one step. If not, it is a worry to set down for now.' },
+      { heading: 'Give worry a time', body: 'Set aside fifteen minutes a day for worries. When one appears at other times, note it and save it for then.' },
+      { heading: 'Come back to today', body: 'The future is built from ordinary days. Ask what would make today a little steadier.' },
+      { heading: 'Wasting your potential', body: 'Fear of wasting potential treats life like a test. Potential is not used up by resting or taking a slower path.' },
+    ],
+    tryIt: { label: 'Set up worry time', to: '/tools?tool=worry-time' },
+    talkPrompt: 'I keep worrying about my future. Can you help me feel steadier about it?',
+    references: [
+      'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
+    ],
+  },
+  {
+    id: 'feeling-behind',
+    category: 'pressure-and-overload',
+    subtopic: 'Comparison and feeling behind',
+    title: 'Feeling behind in life',
+    summary: 'Feeling behind usually means comparing your life to a timeline that was never really yours.',
+    minutes: 4,
+    sections: [
+      { heading: 'Where the timeline comes from', body: 'Ideas about where you should be by now come from family, culture and other people\'s highlights. They are not rules.' },
+      { heading: 'Comparison sees only the outside', body: 'You compare your whole inner life with the parts other people choose to show. That is never a fair match.' },
+      { heading: 'Your own direction', body: 'Instead of asking whether you are ahead, ask what matters to you and whether today moved you a little towards it.' },
+      { heading: 'Notice how far you have come', body: 'Look back a year or two. What have you learned, survived or changed?' },
+    ],
+    tryIt: { label: 'Find your values', to: '/tools?tool=values-compass' },
+    talkPrompt: 'I feel like I\'m behind everyone else in life. Can we talk about it?',
+    references: [
+      'Festinger, L. (1954). A theory of social comparison processes. Human Relations, 7(2), 117 to 140.',
+      'Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.',
+    ],
+  },
+  {
+    id: 'rest-without-guilt',
+    category: 'pressure-and-overload',
+    subtopic: 'Rest, guilt and burnout',
+    title: 'Resting without guilt',
+    summary: 'Rest is not a reward you have to earn. It is part of what makes everything else possible.',
+    minutes: 4,
+    sections: [
+      { heading: 'Productivity guilt', body: 'If you feel guilty when you stop, you may have learned that your worth depends on what you get done. That belief is common and it can be unlearned.' },
+      { heading: 'Rest is maintenance', body: 'Bodies and minds need recovery to function. Rest prevents burnout rather than causing you to fall behind.' },
+      { heading: 'Notice the guilt, rest anyway', body: 'You do not have to wait for the guilt to go before you rest. Let it be there and rest anyway.' },
+      { heading: 'Different kinds of rest', body: 'Sleep is one kind. Others include quiet, time outside, fun, connection, and a break from screens.' },
+    ],
+    tryIt: { label: 'Check your energy', to: '/tools?tool=energy-audit' },
+    talkPrompt: 'I feel guilty whenever I try to rest. Can you help me with that?',
+    references: [
+      'Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221.',
+    ],
+  },
+  {
+    id: 'people-pleasing',
+    category: 'pressure-and-overload',
+    subtopic: 'Responsibility and people pleasing',
+    title: 'People pleasing and saying no',
+    summary: 'Wanting others to be happy is kind. Doing it at your own expense, every time, wears you down.',
+    minutes: 4,
+    sections: [
+      { heading: 'Why we people please', body: 'Often it began as a way to stay safe or loved. It made sense then, even if it costs you now.' },
+      { heading: 'Small noes', body: 'Start with a low-stakes no or a not right now. Notice that the relationship usually survives.' },
+      { heading: 'Pause before yes', body: 'Try saying let me check and get back to you. A short pause gives you room to choose.' },
+      { heading: 'Other people\'s feelings', body: 'You can care about how someone feels without being responsible for fixing it.' },
+    ],
+    tryIt: { label: 'Build a boundary', to: '/tools?tool=boundary-builder' },
+    talkPrompt: 'I find it really hard to say no to people. Can we talk about it?',
+    references: [
+      'Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.',
+    ],
+  },
+  {
+    id: 'not-your-responsibility',
+    category: 'pressure-and-overload',
+    subtopic: 'Responsibility and people pleasing',
+    title: 'Putting down what is not yours to carry',
+    summary: 'Some of what weighs on you may belong to someone else. Naming it can lighten the load.',
+    minutes: 4,
+    sections: [
+      { heading: 'Too much responsibility', body: 'Some people feel responsible for everyone\'s mood, every outcome, every problem. It is exhausting, and it is not fair to you.' },
+      { heading: 'Sort what is yours', body: 'List what you are carrying. For each item ask: is this mine to fix, mine to support, or not mine at all?' },
+      { heading: 'Support without rescuing', body: 'You can be there for someone without taking over their problem.' },
+      { heading: 'Let one thing go', body: 'Choose one thing that is not yours and practise putting it down, even if it feels uncomfortable at first.' },
+    ],
+    tryIt: { label: 'Write a boundary', to: '/tools?tool=boundary-builder' },
+    talkPrompt: 'I feel responsible for too many things and people. Can you help me sort out what\'s mine?',
+    references: [
+      'Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.',
+    ],
+  },
+  {
+    id: 'feeling-stuck',
+    category: 'pressure-and-overload',
+    subtopic: 'Motivation and feeling stuck',
+    title: 'When you feel stuck and unmotivated',
+    summary: 'Waiting to feel motivated often means waiting a long time. Small actions tend to bring motivation, not the other way round.',
+    minutes: 4,
+    sections: [
+      { heading: 'Motivation follows action', body: 'Low motivation is common when you are tired, low or overwhelmed. Doing something small often comes first, and the feeling follows.' },
+      { heading: 'Shrink the start', body: 'Pick a step that takes two minutes. Open the document. Put on your shoes.' },
+      { heading: 'Track what helps', body: 'Notice which small activities lift your mood or energy, even slightly, and do more of those.' },
+      { heading: 'Stuck is not forever', body: 'Feeling stuck describes a moment, not your whole life.' },
+    ],
+    tryIt: { label: 'Log what you do and how it feels', to: '/tools?tool=behaviour-log' },
+    talkPrompt: 'I feel stuck and can\'t get myself going. Can we talk about it?',
+    references: [
+      'Martell, C. R., Dimidjian, S. & Herman-Dunn, R. (2010). Behavioral Activation for Depression. Guilford Press.',
+    ],
+  },
+  {
+    id: 'pressure-to-succeed',
+    category: 'pressure-and-overload',
+    subtopic: 'The inner critic',
+    title: 'Pressure to succeed and the inner critic',
+    summary: 'A harsh inner voice can feel like what keeps you going. More often it makes things heavier.',
+    minutes: 4,
+    sections: [
+      { heading: 'Where the pressure comes from', body: 'Pressure to succeed can come from family, school, work, money or your own hopes. Name where yours comes from.' },
+      { heading: 'Hear the critic', body: 'Notice the words your inner critic uses. Would you speak to someone you love like that?' },
+      { heading: 'A kinder coach', body: 'Try answering with the voice of a fair coach: what went well, what to try next, and that you are doing your best.' },
+      { heading: 'Success, your way', body: 'Ask what success would mean if no one else were watching.' },
+    ],
+    tryIt: { label: 'Talk back to the inner critic', to: '/tools?tool=belief-examination' },
+    talkPrompt: 'I feel a lot of pressure to succeed and I\'m really hard on myself. Can we talk?',
+    references: [
+      'Gilbert, P. (2009). The Compassionate Mind. Constable.',
+      'Neff, K. D. (2003). Self-compassion. Self and Identity, 2(2), 85 to 101.',
+    ],
+  },
   {
     id: 'anxiety-body',
     category: 'anxiety',
@@ -163,6 +427,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'burnout-rest',
+    alsoIn: [{ category: 'pressure-and-overload', subtopic: 'Rest, guilt and burnout' }],
     category: 'burnout',
     title: 'Burnout and real rest',
     summary: 'What burnout is, and the different kinds of rest that refill you.',
@@ -593,6 +858,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'perfectionism',
+    alsoIn: [{ category: 'pressure-and-overload', subtopic: 'Expectations and perfectionism' }],
     category: 'self-esteem',
     title: 'When good enough never feels good enough',
     summary: 'The difference between high standards and perfectionism, and how to loosen its grip.',
@@ -612,6 +878,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   },
   {
     id: 'procrastination',
+    alsoIn: [{ category: 'pressure-and-overload', subtopic: 'Motivation and feeling stuck' }],
     category: 'healthy-habits',
     title: 'Procrastination is about feelings, not laziness',
     summary: 'Why we put things off, and small ways to get started when a task feels heavy.',

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, Zap } from 'lucide-react';
-import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, type LibraryGuideCategory } from '@/config/libraryGuides';
+import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
+import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { GuideReflection } from '@/components/library/GuideReflection';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { WaysToUse } from '@/components/library/WaysToUse';
@@ -54,6 +54,18 @@ const GUIDE_PHOTOS: Record<string, string> = {
   'low-mood-action': lowMoodPhoto,
   'burnout-rest': burnoutPhoto,
   sleep: sleepPhoto,
+  'too-much-to-do': stonesPhoto,
+  'what-is-urgent': valleyPhoto,
+  'decision-fatigue': overthinkingPhoto,
+  'unrealistic-expectations': hillsPhoto,
+  'fear-of-failure': mistyForestPhoto,
+  'future-anxiety': riverPhoto,
+  'feeling-behind': sunlitForestPhoto,
+  'rest-without-guilt': lakePhoto,
+  'people-pleasing': cosyPhoto,
+  'not-your-responsibility': groundingPhoto,
+  'feeling-stuck': burnoutPhoto,
+  'pressure-to-succeed': MOMENT_IMAGES['self-doubt'],
   'racing-mind-at-night': sleepPhoto,
   'after-a-bad-night': valleyPhoto,
   'self-compassion': riverPhoto,
@@ -190,7 +202,7 @@ export default function Library() {
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization -- reviewed: deps array already captures every component-scope value this closure uses (tracks); LIBRARY_GUIDES is a module-level constant
   const finderItems = useMemo<FinderItem[]>(() => [
-    ...LIBRARY_GUIDES.map((g) => ({ id: `guide:${g.id}`, title: g.title, detail: g.summary, kind: 'Short read', meta: `${g.minutes} min`, text: `${g.title} ${g.summary} ${g.category}` })),
+    ...LIBRARY_GUIDES.map((g) => ({ id: `guide:${g.id}`, title: g.title, detail: g.summary, kind: 'Short read', meta: `${g.minutes} min`, text: `${g.title} ${g.summary} ${g.category} ${g.subtopic ?? ''} ${g.sections.map((x) => x.heading).join(' ')}` })),
     ...tracks.map((tr) => ({ id: `track:${tr.id}`, title: tr.name, detail: tr.description ?? '', kind: 'Programme', text: `${tr.name} ${tr.description ?? ''}` })),
   ], [tracks]);
   const featuredIds = new Set(featured.map((f) => f.id));
@@ -200,7 +212,11 @@ export default function Library() {
     ...tracks.filter((tr) => !featuredIds.has(tr.id)).map((tr, i) => ({ ...tr, photo: EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] })),
   ];
 
-  const visibleGuides = activeCategory ? LIBRARY_GUIDES.filter((g) => g.category === activeCategory) : LIBRARY_GUIDES;
+  const visibleGuides = activeCategory ? guidesInCategory(activeCategory) : LIBRARY_GUIDES;
+  const subtopics = activeCategory ? LIBRARY_SUBTOPICS[activeCategory] : undefined;
+  const guideGroups: { heading?: string; guides: LibraryGuide[] }[] = subtopics && activeCategory
+    ? subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, activeCategory) === h) })).filter((grp) => grp.guides.length > 0)
+    : [{ guides: visibleGuides }];
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -264,6 +280,12 @@ export default function Library() {
             {guide.tryIt.label} <ArrowRight className="h-4 w-4" />
           </Link>
         )}
+        <Link
+          to={`/thera?from=focus_step&ref=${encodeURIComponent(guide.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
+          className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
+        >
+          Talk it through with Thera <MessageCircle className="h-4 w-4" aria-hidden="true" />
+        </Link>
         <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => setParams({}, { replace: false })}>
           Go back
         </Button>
@@ -407,8 +429,11 @@ export default function Library() {
             ))}
           </div>
 
+          {guideGroups.map((grp) => (
+          <div key={grp.heading ?? 'all'} className="mb-6 last:mb-0">
+          {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
           <div className="grid gap-3 sm:grid-cols-2">
-            {visibleGuides.map((g) => {
+            {grp.guides.map((g) => {
               const photo = GUIDE_PHOTOS[g.id];
               return (
                 <button
@@ -436,6 +461,8 @@ export default function Library() {
               );
             })}
           </div>
+          </div>
+          ))}
         </section>
         </div>)}
 
