@@ -1,0 +1,144 @@
+{
+  "plans": {
+    "free": "Gratuit",
+    "premium": "Premium",
+    "premiumAnnual": "Premium anual"
+  },
+  "features": {
+    "basicCheckins": "3 check-in-uri cu Thera pe zi",
+    "basicGrounding": "Instrumente de bază pentru ancorare și respirație",
+    "breathPacing": "Exerciții de ritmare a respirației",
+    "readOnlyContent": "Bibliotecă de resurse pentru sănătatea mintală",
+    "limitedSpiral": "1 Întrerupere a spiralei pe zi",
+    "limitedCalmNow": "2 sesiuni Calm acum pe zi",
+    "unlimitedAI": "Thera nelimitat – însoțitorul tău AI își amintește de tine",
+    "fullSpiral": "Întreruperea instantanee a spiralei – oricând, nelimitat",
+    "unlimitedCalmNow": "Calm acum la cerere – fără limite zilnice",
+    "personalizedRegulation": "Reglare personalizată – adaptată la ce funcționează pentru tine",
+    "contextAware": "Răspunsuri adaptate contextului, care învață de la tine",
+    "nightMode": "Sprijin pe timp de noapte – mereu acolo când e cel mai greu",
+    "humanCoaching": "Acces la coaching individual cu o persoană reală",
+    "prioritySupport": "Asistență prioritară și acces timpuriu la funcții noi",
+    "fourMonthsFree": "4 luni gratuite – cel mai bun raport calitate-preț"
+  },
+  "upgrade": {
+    "title": "Treci la Premium",
+    "subtitle": "Deblochează trusa completă pentru starea ta de bine mintală",
+    "monthly": "Lunar",
+    "yearly": "Anual",
+    "save": "Economisești {{percent}}%",
+    "perMonth": "/lună",
+    "perYear": "/an",
+    "subscribe": "Abonează-te",
+    "currentPlan": "Planul actual",
+    "earlyBird": "Preț pentru primii înscriși"
+  },
+  "gate": {
+    "title": "Funcție Premium",
+    "description": "Această funcție necesită un abonament Premium",
+    "unlock": "Deblochează cu Premium",
+    "learnMore": "Află mai multe"
+  },
+  "limit": {
+    "title": "Limita de utilizare a fost atinsă",
+    "aiMessages": "Ai folosit check-in-urile cu Thera pentru azi",
+    "spiral": "Ai atins limita zilnică pentru Întreruperea spiralei",
+    "calmNow": "Ai atins limita zilnică pentru Calm acum",
+    "upgradePrompt": "Treci la Premium pentru acces nelimitat"
+  },
+  "manage": {
+    "title": "Gestionează abonamentul",
+    "currentPlan": "Planul actual",
+    "nextBilling": "Următoarea dată de facturare",
+    "cancel": "Anulează abonamentul",
+    "resume": "Reia abonamentul",
+    "updatePayment": "Actualizează metoda de plată"
+  },
+  "referral": {
+    "title": "Recomandă unui prieten",
+    "description": "Primești {{days}} zile gratuite pentru fiecare prieten care se înscrie",
+    "yourCode": "Codul tău de recomandare",
+    "copy": "Copiază codul",
+    "copied": "Copiat!",
+    "share": "Distribuie",
+    "referrals": "Recomandările tale",
+    "pending": "În așteptare",
+    "converted": "Convertite"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Întreruperea spiralei",
+        "benefit": "Sprijin nelimitat în criză atunci când ai cea mai mare nevoie"
+      },
+      "calmNow": {
+        "title": "Calm acum",
+        "benefit": "Tehnici de calmare personalizate, nelimitate"
+      },
+      "aiChat": {
+        "title": "Check-in-uri AI",
+        "benefit": "Conversații nelimitate cu însoțitorul tău AI"
+      }
+    },
+    "dailyLimitReached": "Limita zilnică a fost atinsă",
+    "usedAllowance": "Ai folosit alocarea zilnică pentru {{feature}}.",
+    "resetsIn_one": "Se resetează în {{count}} oră",
+    "resetsIn_other": "Se resetează în {{count}} de ore",
+    "resetsIn_few": "Se resetează în {{count}} ore",
+    "upgradeToPremium": "Treci la Premium",
+    "monthly": "Lunar",
+    "annual": "Anual",
+    "perYear": "/an",
+    "maybeLater": "Poate mai târziu"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Eroare",
+    "checkoutErrorDesc": "Plata nu a putut fi inițiată. Te rugăm să încerci din nou.",
+    "manageErrorDesc": "Gestionarea abonamentului nu a putut fi deschisă.",
+    "premiumActive": "Premium activ",
+    "renewsOn": "Se reînnoiește pe {{date}}",
+    "manageSubscription": "Gestionează abonamentul",
+    "upgradeToPremium": "Treci la Premium",
+    "unlimitedAiChat": "Chat AI nelimitat și multe altele",
+    "upgrade": "Fă upgrade",
+    "premium": "Premium",
+    "monthly": "Lunar",
+    "annual": "Anual",
+    "perMonth": "/lună",
+    "perYear": "/an",
+    "subscribeMonthly": "Abonament lunar",
+    "subscribeAnnually": "Abonament anual"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Coaching AI nelimitat, cu memorie",
+      "unlimitedSpiralCalmNow": "Întreruperea spiralei și Calm acum nelimitate",
+      "contextAware": "Răspunsuri personalizate, adaptate contextului",
+      "nightMode": "Modul de noapte",
+      "priorityAccess": "Acces prioritar la funcții noi"
+    },
+    "welcomeTitle": "Bun venit la Premium! 🎉",
+    "thankYou": "Îți mulțumim pentru abonare! Acum ai acces la toate funcțiile premium.",
+    "unlockedFeatures": "Funcțiile tale deblocate:",
+    "receiptNotice": "Stripe ți-a trimis o chitanță pe e-mail.",
+    "tryAiCoaching": "Încearcă acum coachingul AI",
+    "continueToDashboard": "Continuă spre panou"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Limita zilnică a fost atinsă",
+    "usedAllMessages": "Ai folosit toate cele {{limit}} mesaje AI gratuite pentru azi. Treci la Premium pentru conversații nelimitate.",
+    "upgradeToPremium": "Treci la Premium",
+    "messagesLeft_one": "{{count}} mesaj rămas azi",
+    "messagesLeft_other": "{{count}} de mesaje rămase azi",
+    "messagesLeft_few": "{{count}} mesaje rămase azi",
+    "upgrade": "Fă upgrade"
+  },
+  "page": {
+    "meta": {
+      "title": "Abonament | Theralink",
+      "description": "Gestionează-ți abonamentul Theralink."
+    },
+    "backToDashboard": "Înapoi la panou",
+    "heading": "Abonament"
+  }
+}
