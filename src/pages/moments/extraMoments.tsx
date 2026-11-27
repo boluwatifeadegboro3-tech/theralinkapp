@@ -14,15 +14,15 @@ export function AshamedMoment() {
       headingPlain="When shame"
       headingEmphasis="feels hot"
       subtitle="Shame makes you want to hide. These steps help the rush pass so you can see the moment more fairly."
-      howItWorks="Shame is a body alarm as much as a thought. Slowing your breath and loosening your posture tells your nervous system you are safe, which makes room for kinder words."
+      howItWorks="Shame is a body alarm as much as a thought. Gentle breathing or noticing the room may help make space for a fairer view. You do not have to force touch, posture, or kindness."
       steps={[
-        { icon: Wind, label: 'Slow the rush', body: 'Breathe in for four, out for six. Let your shoulders drop on every out-breath. Do this five times.' },
-        { icon: Hand, label: 'Lift your head', body: 'Shame pulls the head down and the chest in. Gently lift your chin, open your chest and place a hand on your heart.' },
+        { icon: Wind, label: 'Slow the rush', body: 'Breathe in for four, out for six. Let your shoulders drop on every out-breath. Do this five times if comfortable; return to natural breathing if you feel dizzy.', kind: 'breath', durationSeconds: 50 },
+        { icon: Hand, label: 'Lift your head', body: 'If comfortable, gently lift your gaze and soften your shoulders. You can hold a familiar object instead of touching your body.' },
         { icon: Scale, label: 'Separate act from self', body: 'Say quietly: "I did something I feel bad about. That does not make me a bad person." Mistakes are things you do, not who you are.' },
         { icon: PenLine, label: 'Kind words', body: 'What would you say to a good friend who felt this way about the same thing?', kind: 'write', field: 'kind_words', placeholder: 'I would tell them…' },
       ]}
       finishLabel="I feel a little softer"
-      doneText="Shame passes faster when it is met with kindness. You did that just now."
+      doneText="You do not need to decide what this moment says about you. A fair response can start small."
     />
   );
 }
@@ -38,8 +38,8 @@ export function TearfulMoment() {
       toolType="tearful_name_it"
       headingPlain="When tears"
       headingEmphasis="are close"
-      subtitle="Crying is your body releasing pressure. You do not have to stop it, only help it move through."
-      howItWorks="Tears often come in waves of a few minutes. Allowing them, rather than fighting, usually lets the wave peak and settle sooner."
+      subtitle="You do not have to stop the tears or make them happen. Choose what feels comfortable and safe right now."
+      howItWorks="Comfort, space and natural breathing can support you while you feel upset. There is no deadline for the feeling to ease."
       steps={[
         { icon: Heart, label: 'Give permission', body: 'If you are somewhere you can, let the tears come. Say to yourself: "It makes sense that I feel this."' },
         { icon: Wind, label: 'Breathe with the wave', body: 'Let your breath be uneven if it needs to be. When you can, make each out-breath a little longer than the in-breath.' },
@@ -47,7 +47,7 @@ export function TearfulMoment() {
         { icon: PenLine, label: 'Name it', body: 'In a few words, what are the tears about?', kind: 'write', field: 'about', placeholder: 'I think I am crying because…' },
       ]}
       finishLabel="The wave has eased"
-      doneText="You let yourself feel it instead of pushing it away. That takes courage."
+      doneText="You can choose comfort without needing an explanation for the tears."
     />
   );
 }
@@ -91,13 +91,13 @@ export function GuiltyMoment() {
       subtitle="Guilt can be a useful signal or an old habit. These steps help you tell which, and what to do next."
       howItWorks="Guilt that fits the facts points to a repair. Guilt that does not fit, such as guilt for resting or saying no, eases when you name it and act against it gently."
       steps={[
-        { icon: Wind, label: 'Steady first', body: 'Take three slow breaths with longer out-breaths before you think it through.' },
+        { icon: Wind, label: 'Steady first', body: 'Take three comfortable breaths before you think it through. Follow the circle only if it feels helpful.', kind: 'breath', durationSeconds: 30 },
         { icon: Scale, label: 'Does it fit?', body: 'Did you actually go against your values or hurt someone? Or are you feeling guilty for meeting your own needs?' },
         { icon: Sprout, label: 'Repair or release', body: 'If it fits, think of one way to make amends. If it does not, remind yourself: "I am allowed to have needs."' },
         { icon: PenLine, label: 'Your choice', body: 'Write down the repair you will make, or the permission you are giving yourself.', kind: 'write', field: 'choice', placeholder: 'I will… / I am allowed to…' },
       ]}
       finishLabel="I know what to do with it"
-      doneText="You listened to the guilt instead of being ruled by it."
+      doneText="Guilt does not have to decide for you. Consider what, if anything, needs repair."
     />
   );
 }

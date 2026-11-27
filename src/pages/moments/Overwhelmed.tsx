@@ -14,6 +14,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BreathingVisual } from '@/components/BreathingVisual';
+import { toast } from '@/hooks/use-toast';
 
 type Step = 'settle' | 'offload' | 'thinking' | 'plan' | 'parked';
 
@@ -40,6 +41,7 @@ export default function Overwhelmed() {
   // Real value is always set by the effect below before it's read; this
   // placeholder only satisfies the ref's type.
   const startedAt = useRef<number>(0);
+  const savingRef = useRef(false);
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setStep('parked');
@@ -54,7 +56,7 @@ export default function Overwhelmed() {
       const remaining = Math.max(0, BREATH_SECONDS - elapsed);
       setSecondsLeft(remaining);
       const inCycle = elapsed % 10;
-      setPhase(inCycle < 4 ? 'in' : inCycle < 6 ? 'hold' : 'out');
+      setPhase(inCycle < 4 ? 'in' : 'out');
       if (remaining === 0) setStep('offload');
     }, 250);
     return () => window.clearInterval(tick);
@@ -68,24 +70,34 @@ export default function Overwhelmed() {
   const add = () => setItems([...items, '']);
 
   const persist = async (kind: string, text: string) => {
-    if (!text.trim() || !user?.id) return;
+    if (!text.trim()) return true;
+    if (!user?.id) { toast({ title: t('newMoments.signInToSave') }); return false; }
     try {
-      await supabase.from('captured_moments').insert({
+      const result = await supabase.from('captured_moments').insert({
         user_id: user.id,
         kind,
         text: text.trim(),
         source: 'moment_overwhelmed',
       });
+      if (result.error) throw result.error;
     } catch {
-      // soft fail. setting it down is the medicine
+      toast({ title: t('newMoments.saveFailed'), variant: 'destructive' });
+      return false;
     }
-    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: text.trim(), source_type: 'tool_entry' }));
+    if (kind === 'overwhelm_list') void import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: text.trim(), source_type: 'tool_entry' })).catch(() => {});
+    return true;
   };
 
   const decideForMe = async () => {
+    if (savingRef.current) return;
+    savingRef.current = true;
     const filtered = items.map((s) => s.trim()).filter(Boolean);
     setStep('thinking');
-    if (filtered.length) await persist('overwhelm_list', filtered.join('\n. '));
+    if (filtered.length && !(await persist('overwhelm_list', filtered.join('\n')))) {
+      savingRef.current = false;
+      setStep('offload');
+      return;
+    }
 
     let result = {
       pick: filtered[0] ?? '',
@@ -117,6 +129,7 @@ export default function Overwhelmed() {
     setPlan(result);
     void persist('overwhelm_next_step', result.step);
     setStep('plan');
+    savingRef.current = false;
   };
 
   // A reload/revisit while a request was stuck in flight would otherwise
@@ -185,9 +198,8 @@ export default function Overwhelmed() {
         <SoftTransition key="settle" intent="crisis" className="flex-1 flex flex-col items-center justify-center">
           <BreathingVisual
             phase={phase === 'in' ? 'inhale' : phase === 'hold' ? 'hold' : 'exhale'}
-            inhaleSeconds={3.8}
-            holdSeconds={0.4}
-            exhaleSeconds={3.8}
+            inhaleSeconds={4}
+            exhaleSeconds={6}
             restSize={120}
             activeSize={200}
           />
@@ -255,7 +267,7 @@ export default function Overwhelmed() {
               type="button"
               onClick={async () => {
                 const filtered = items.map((s) => s.trim()).filter(Boolean);
-                if (filtered.length) await persist('overwhelm_list', filtered.join('\n. '));
+                if (filtered.length && !(await persist('overwhelm_list', filtered.join('\n')))) return;
                 setStep('parked');
               }}
               className="text-[13px] underline-offset-4 hover:underline"
@@ -333,7 +345,7 @@ export default function Overwhelmed() {
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.parkedBody')}
           </p>
-          <MomentReflection momentId="overwhelmed" />
+          <MomentReflection momentId="overwhelmed" engaged={secondsLeft < BREATH_SECONDS || items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
         </SoftTransition>
       )}
       </AnimatePresence>

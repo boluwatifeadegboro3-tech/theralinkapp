@@ -8,11 +8,11 @@ import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { Button } from '@/components/ui/button';
 
 const PHASES = [
   { name: 'breathe in', secs: 4, scale: 1.15 },
-  { name: 'hold', secs: 7, scale: 1.15 },
-  { name: 'breathe out', secs: 8, scale: 0.7 },
+  { name: 'breathe out', secs: 6, scale: 0.7 },
 ] as const;
 
 const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
@@ -21,7 +21,7 @@ export default function Spiralling() {
   usePageMeta({
     title: 'A moment to slow down',
     description:
-      'A guided 4-7-8 breathing reset to slow racing thoughts, followed by quick next steps such as cold water or grounding.',
+      'Gentle paced breathing without holding, with grounding and support options if breathing does not help.',
   });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
@@ -103,7 +103,7 @@ export default function Spiralling() {
   }, []);
 
   const phase = PHASES[phaseIdx];
-  const phaseLabel = phaseIdx === 0 ? t('spiralling.breatheIn') : phaseIdx === 1 ? t('spiralling.hold') : t('spiralling.breatheOut');
+  const phaseLabel = phaseIdx === 0 ? t('spiralling.breatheIn') : t('spiralling.breatheOut');
   const transitionDur = `${phase.secs}s`;
   const liveScale = animateIn ? phase.scale : 1;
 
@@ -178,6 +178,10 @@ export default function Spiralling() {
           >
             {t('spiralling.roundLabel', { round, target })}
           </p>
+          <div className="flex flex-col items-center gap-2 pb-6">
+            <Button variant="outline" onClick={() => setDone(true)}>{t('cant_sleep.thatsEnough')}</Button>
+            <Button variant="ghost" onClick={() => navigate('/moments/ground')}>{t('spiralling.tryGrounding')}</Button>
+          </div>
 
         </SoftTransition>
       ) : (
@@ -193,6 +197,7 @@ export default function Spiralling() {
           </p>
           <MomentReflection
             momentId="spiralling"
+            engaged={round > 1}
             textColor="hsl(var(--forest) / 0.75)"
             pillBg="hsl(var(--forest) / 0.08)"
             pillBorder="hsl(var(--forest) / 0.3)"

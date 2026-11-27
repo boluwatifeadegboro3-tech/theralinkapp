@@ -11,6 +11,7 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Progress } from '@/components/ui/progress';
+import { toast } from '@/hooks/use-toast';
 
 const INK = '#3a2c1d';
 const SOFT = 'rgba(58,44,29,0.62)';
@@ -33,6 +34,8 @@ export default function Lonely() {
   const [completed, setCompleted] = useMomentState<string[]>('completed', []);
   const [askSave, setAskSave] = useMomentState('askSave', false);
   const [savingLetter, setSavingLetter] = useState(false);
+  const [letterContext, setLetterContext] = useMomentState('letterContext', '');
+  const [engaged, setEngaged] = useMomentState('engaged', false);
   const STEPS = ['letter', 'connection', 'thera'];
   const markDone = (id: string) => setCompleted((prev) => (prev.includes(id) ? prev : [...prev, id]));
   // Moves past a step without requiring it be done — resets any
@@ -53,7 +56,8 @@ export default function Lonely() {
   const finishLetter = async (save: boolean) => {
     if (save && user && letter.trim()) {
       setSavingLetter(true);
-      await supabase.from('check_ins').insert({
+      try {
+      const result = await supabase.from('check_ins').insert({
         user_id: user.id,
         entry_type: 'journal',
         mode: 'reflection',
@@ -61,11 +65,19 @@ export default function Lonely() {
         reflection_text: letter.trim().slice(0, 5000),
         feeling_tags: ['unsent_letter'],
       } as any);
+      if (result.error) throw result.error;
+      } catch {
+        setSavingLetter(false);
+        toast({ title: t('newMoments.saveFailed'), variant: 'destructive' });
+        return;
+      }
       import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: letter.trim(), source_type: 'journal' }));
       setSavingLetter(false);
     }
     setAskSave(false);
     setWriting(false);
+    setLetterContext(letter.trim());
+    if (letter.trim()) setEngaged(true);
     setLetter('');
     markDone('letter');
   };
@@ -198,7 +210,7 @@ export default function Lonely() {
                   >
                     {t('lonely.sitInCircle')}
                   </button>
-                  <button type="button" onClick={() => markDone('connection')} className="mt-2 ml-4 text-[12.5px] underline" style={{ color: INK }}>
+                  <button type="button" onClick={() => { setEngaged(true); markDone('connection'); }} className="mt-2 ml-4 text-[12.5px] underline" style={{ color: INK }}>
                     {t('lonely.didThis', 'I did this')}
                   </button>
                 </div>
@@ -213,7 +225,7 @@ export default function Lonely() {
             <SoftTransition key="thera" intent="crisis">
               <button
                 type="button"
-                onClick={() => { markDone('thera'); navigate(letter.trim() ? `/thera?from=moment_lonely&ref=${encodeURIComponent(letter.trim())}` : '/thera?from=moment_lonely'); }}
+                onClick={() => { markDone('thera'); navigate(letterContext ? `/thera?from=moment_lonely&ref=${encodeURIComponent(letterContext)}` : '/thera?from=moment_lonely'); }}
                 className="w-full rounded-2xl px-4 py-4 text-left flex items-start gap-3"
                 style={card}
               >
@@ -244,6 +256,8 @@ export default function Lonely() {
           <MomentReflection
             settleFirst
             momentId="lonely"
+            engaged={engaged}
+            theraRef={letterContext}
             pillBg="rgba(255,255,255,0.55)"
             pillBorder="rgba(58,44,29,0.14)"
             pillText={INK}

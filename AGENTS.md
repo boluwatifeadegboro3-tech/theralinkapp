@@ -22,6 +22,8 @@
 - One active guided track per person is enforced in the database (a trigger pauses the previous track, plus a partial unique index), so every screen that starts or resumes a track gets the rule without its own check.
 - New client visitors answer onboarding before an account exists; answers live only in an expiring on-device draft (`src/lib/guestOnboarding.ts`) that signed-in onboarding adopts once and then deletes, so nothing personal reaches the server before sign-up and terms.
 - New Right Now Moments are built on `GuidedStepsMoment` (one step card at a time, skip allowed, shared reflection), so every newer Moment behaves and saves identically.
+- Guided Moment narration never completes timed practice or input steps; choices carry explicit answer snapshots, and failed writing saves stay on-screen for retry so listening and skipped steps cannot invent progress.
+- Moment History must fetch `free_text` and render the dedicated Moment reader; saved writing types resolve through the Moment destination registry so recorded words remain visible and never open invented Toolkit tools.
 - App emails and Web Push go to everyone; every sending function imports `_shared/admin-only-delivery.ts`, a testing switch (ADMIN_ONLY_DELIVERY=on) that limits delivery to admins. Auth emails are unaffected.
 - Therapist homework/suggestions may carry an outside `resource_url` (http/https only, DB-checked); `external_link` items open that link in a new tab via `opensExternally`, never a Theralink route.
 - Today's Focus steps for a day stay fixed once generated; only a focus-area change (force=true) regenerates them, so steps never shift by themselves.

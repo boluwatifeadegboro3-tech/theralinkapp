@@ -7,6 +7,7 @@ import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 import { Progress } from '@/components/ui/progress';
 
 const STEPS = ['anchor0', 'anchor1', 'anchor2'];
@@ -19,6 +20,8 @@ export default function FarAway() {
   });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
+  const { save, saving } = useMomentWritingSave('faraway_anchors');
+  const finishAnchors = async () => { if (await save({ where, sensation: sound, truth })) markDone('anchor2'); };
   const [where, setWhere] = useMomentState('where', '');
   const [sound, setSound] = useMomentState('sound', '');
   const [truth, setTruth] = useMomentState('truth', '');
@@ -207,8 +210,8 @@ export default function FarAway() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => markDone('anchor2')}
-                  disabled={!truth.trim()}
+                  onClick={finishAnchors}
+                  disabled={saving || !truth.trim()}
                   className="w-full py-2.5 rounded-full text-[13px] font-medium disabled:opacity-40"
                   style={{ background: 'hsl(var(--forest) / 0.22)', color: 'hsl(var(--forest))' }}
                 >
@@ -216,7 +219,7 @@ export default function FarAway() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => skipStep('anchor2')}
+                  disabled={saving} onClick={finishAnchors}
                   className="w-full text-[12.5px] underline-offset-4 hover:underline"
                   style={{ color: 'hsl(var(--forest) / 0.65)' }}
                 >
@@ -236,6 +239,7 @@ export default function FarAway() {
         </p>
         <MomentReflection
           momentId="faraway"
+          engaged={!!where.trim() || !!sound.trim() || !!truth.trim()}
           theraRef={[where, sound, truth].map((s) => s.trim()).filter(Boolean).join(' · ')}
           textColor="hsl(var(--forest) / 0.85)"
           pillBg="hsl(var(--forest) / 0.15)"

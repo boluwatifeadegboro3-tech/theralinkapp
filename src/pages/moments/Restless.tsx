@@ -22,9 +22,9 @@ export default function Restless() {
       subtitle={t('restless.subtitle')}
       howItWorks={t('restless.howItWorks')}
       steps={[
-        { icon: Hand, label: t('restless.step1Label'), body: t('restless.step1Body') },
-        { icon: BrickWall, label: t('restless.step2Label'), body: t('restless.step2Body') },
-        { icon: Footprints, label: t('restless.step3Label'), body: t('restless.step3Body') },
+        { icon: Hand, label: t('restless.step1Label'), body: t('restless.step1Body'), durationSeconds: 20 },
+        { icon: BrickWall, label: t('restless.step2Label'), body: t('restless.step2Body'), durationSeconds: 40 },
+        { icon: Footprints, label: t('restless.step3Label'), body: t('restless.step3Body'), durationSeconds: 30 },
         { icon: ListChecks, label: t('restless.step4Label'), body: t('restless.step4Body'), kind: 'write', field: 'next_step', placeholder: t('restless.step4Placeholder') },
       ]}
       finishLabel={t('restless.finish')}

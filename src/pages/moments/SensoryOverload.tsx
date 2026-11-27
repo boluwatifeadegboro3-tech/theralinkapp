@@ -21,9 +21,9 @@ export default function SensoryOverload() {
       subtitle={t('sensory_overload.subtitle')}
       howItWorks={t('sensory_overload.howItWorks')}
       steps={[
-        { icon: VolumeX, label: t('sensory_overload.step1Label'), body: t('sensory_overload.step1Body') },
-        { icon: DoorOpen, label: t('sensory_overload.step2Label'), body: t('sensory_overload.step2Body') },
-        { icon: EyeOff, label: t('sensory_overload.step3Label'), body: t('sensory_overload.step3Body') },
+        { icon: VolumeX, label: t('sensory_overload.step1Label'), body: t('sensory_overload.step1Body'), durationSeconds: 30 },
+        { icon: DoorOpen, label: t('sensory_overload.step2Label'), body: t('sensory_overload.step2Body'), durationSeconds: 30 },
+        { icon: EyeOff, label: t('sensory_overload.step3Label'), body: t('sensory_overload.step3Body'), durationSeconds: 20 },
         { icon: Wind, label: t('sensory_overload.step4Label'), body: t('sensory_overload.step4Body'), kind: 'breath' },
       ]}
       finishLabel={t('sensory_overload.finish')}

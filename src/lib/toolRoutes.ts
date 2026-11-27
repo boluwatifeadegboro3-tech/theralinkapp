@@ -9,6 +9,7 @@
  */
 
 import type { TFunction } from 'i18next';
+import { getSavedMomentDestination } from '@/lib/momentPractice';
 
 export type ToolCategory =
   | 'moments' | 'home' | 'toolkit'
@@ -118,6 +119,8 @@ export function toolRouteInfo(t: TFunction, toolType: string | null | undefined)
   const key = (toolType || '').toLowerCase();
   const entry = MAP[key];
   if (!entry) {
+    const moment = getSavedMomentDestination(key);
+    if (moment) return { label: t(`moments:labels.${moment.id}`, { defaultValue: titleise(moment.id) }), route: moment.route, section: sectionLabel(t, 'moments'), isTool: true };
     return {
       label: key ? titleise(key) : t('dashboard:savedWork.items.exercise'),
       route: key ? `/tools?tool=${key.replace(/_/g, '-')}` : '/tools',
@@ -165,7 +168,7 @@ export function toolEntryPreview(t: TFunction, toolType: string | null | undefin
       break;
   }
 
-  const text = [d.thought, d.situation, d.fear_description, d.automatic_thought, d.title, d.note, d.notes, d.reflection, d.answer]
+  const text = [d.thought, d.situation, d.fear_description, d.automatic_thought, d.title, d.note, d.notes, d.reflection, d.answer, d.reply, d.step, d.permission, d.learned, d.done, d.decision, d.middle, d.kindness, d.parked, d.control, d.ask, d.where, d.sensation, d.truth, d.feeling, d.doubt, d.kinder_view, d.next_step, d.kind_words, d.about, d.one_step, d.choice]
     .find((v) => typeof v === 'string' && v.trim());
   if (text) return String(text).trim();
 

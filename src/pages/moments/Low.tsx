@@ -1,6 +1,6 @@
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Flame, Sprout, Pencil } from 'lucide-react';
@@ -34,6 +34,8 @@ export default function Low() {
   const [helps, setHelps] = useMomentState('helps', '');
   const [done, setDone] = useMomentState('done', false);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const savedParts = useRef({ tool: false, checkin: false });
   const [lowStep, setLowStep] = useMomentState('lowStep', 0);
 
   useEffect(() => {
@@ -45,6 +47,7 @@ export default function Low() {
   const finish = async () => {
     if (saving) return;
     setSaving(true);
+    setSaveError(false);
     const w = weight.trim();
     const h = helps.trim();
     if (user?.id && (w || h || care)) {
@@ -54,24 +57,34 @@ export default function Low() {
         h ? `What would help: ${h}` : null,
       ].filter(Boolean).join('\n');
       try {
-        await Promise.all([
-          saveToolEntry({
+        if (!savedParts.current.tool) {
+          const result = await saveToolEntry({
             userId: user.id,
             toolType: 'moment_low',
             entryData: { weight: w || null, care, helps: h || null, source: 'moment_low' },
-          }),
-          (supabase.from('check_ins') as any).insert({
+          });
+          if (result.error) throw result.error;
+          savedParts.current.tool = true;
+        }
+        if (!savedParts.current.checkin) {
+          const result = await supabase.from('check_ins').insert({
             user_id: user.id,
             mode: 'moment',
             title: 'A low moment',
             reflection_text: composed,
             free_text: composed,
             feeling_tags: ['moment_low', 'low'],
-          }),
-        ]);
+          });
+          if (result.error) throw result.error;
+          savedParts.current.checkin = true;
+        }
         triggerIntelligenceUpdate();
         import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: composed, source_type: 'check_in' }));
-      } catch {/* silent — the moment still completes */}
+      } catch {
+        setSaveError(true);
+        setSaving(false);
+        return;
+      }
     }
     setSaving(false);
     setDone(true);
@@ -198,6 +211,7 @@ export default function Low() {
           </p>
 
           <div className="flex flex-col items-center gap-3 mt-5">
+            {saveError && <p role="alert" className="text-sm text-destructive">{t('newMoments.saveFailed')}</p>}
             <button
               type="button"
               onClick={finish}
@@ -242,6 +256,7 @@ export default function Low() {
           <MomentReflection
             settleFirst
             momentId="low"
+            engaged={!!weight.trim() || !!helps.trim()}
             theraRef={[weight, helps].map((s) => s.trim()).filter(Boolean).join(' · ')}
             pillBg="hsl(var(--forest) / 0.08)"
             pillBorder="hsl(var(--forest) / 0.22)"

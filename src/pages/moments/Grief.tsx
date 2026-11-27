@@ -31,17 +31,18 @@ export default function Grief() {
   const [searchParams] = useSearchParams();
   // Coming back from the journal this moment opened goes straight to "how are you now".
   const [checkingIn, setCheckingIn] = useMomentState('checkingIn', () => searchParams.get('reflect') === '1');
+  const [engaged, setEngaged] = useMomentState('engaged', () => searchParams.get('reflect') === '1');
   const returnParams = new URLSearchParams(searchParams);
   returnParams.set('reflect', '1');
   const back = `&returnTo=${encodeURIComponent(`/moments/grief?${returnParams}`)}`;
   useEffect(() => {
-    if (searchParams.get('reflect') === '1') setCheckingIn(true);
+    if (searchParams.get('reflect') === '1') { setCheckingIn(true); setEngaged(true); }
   }, [searchParams, setCheckingIn]);
   const [griefStep, setGriefStep] = useMomentState('griefStep', 0);
   const griefSteps = [
     { title: t('grief.breatheTitle'), body: t('grief.breatheBody'), to: `/moments/spiralling?${back.slice(1)}` },
-    { title: t('grief.memoryTitle'), body: '', to: `/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with${back}` },
-    { title: t('grief.letterTitle'), body: '', to: `/journal/new?prompt=Unsent%20letter${back}` },
+    { title: t('grief.memoryTitle'), body: t('grief.memoryBody'), to: `/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with${back}` },
+    { title: t('grief.letterTitle'), body: t('grief.letterBody'), to: `/journal/new?prompt=Unsent%20letter${back}` },
   ];
 
   return (
@@ -130,7 +131,7 @@ export default function Grief() {
       {/* One step at a time: breathe → memory → letter. Opening a step
           advances the marker first, so coming back lands on the next one. */}
       <AnimatePresence mode="wait">
-      {griefStep < griefSteps.length && (
+      {!checkingIn && griefStep < griefSteps.length && (
         <SoftTransition key={griefStep} intent="crisis" className="mt-4">
           <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: 'hsl(var(--sage))' }}>
             {t('grief.stepOf', { n: griefStep + 1, total: griefSteps.length, defaultValue: 'Step {{n}} of {{total}}' })}
@@ -201,6 +202,7 @@ export default function Grief() {
           <MomentReflection
             settleFirst
             momentId="grief"
+            engaged={engaged}
             textColor="hsl(var(--ink-soft))"
             pillBg="hsl(var(--sage) / 0.08)"
             pillBorder="hsl(var(--sage) / 0.22)"

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current request: help-first Moments
+- [x] Make guided steps actionable, with paced practice and relevant choices rather than rushed narration
+- [x] Ensure saving failures preserve writing; skipped activities never invent completion or improvement
+- [x] Give every Moment relevant follow-up support and audit older flows for misleading or unsafe instructions (English variants updated)
+- [x] Run 57 Moment regressions; signed-in writing saved and read back in History, and all three panic practices auto-advanced at tablet size only when their instructions were visible
+
 ## Current request: reported dashboard and home-page errors
 - [x] Verify the existing Heart imports, open the affected Moment while signed in and add all-icons runtime regression coverage
 - [x] Add guarded recovery for SyntaxError rejections while loading page files; ordinary render errors no longer force navigation

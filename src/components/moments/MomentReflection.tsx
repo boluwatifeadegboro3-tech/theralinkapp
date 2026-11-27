@@ -19,6 +19,7 @@ import { advanceRightNowSequence } from '@/lib/rightNowSequence';
 import { clearMomentState, withMomentReturn } from '@/lib/momentContinuity';
 import { SettleBreath } from './SettleBreath';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
+import { getMomentFollowUps } from '@/lib/momentPractice';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -56,6 +57,7 @@ interface NextAction {
    * directly instead of the per-moment i18n lookup every static pool entry
    * uses. */
   rawLabel?: string;
+  rawBody?: string;
   isLibraryGuide?: boolean;
 }
 
@@ -227,6 +229,8 @@ export function MomentReflection({
   const { logCompletion, logOutcome } = useActionCompletion();
   const [answered, setAnswered] = useState<Answer | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
+  const [reflectionError, setReflectionError] = useState(false);
   const [offeredKeys, setOfferedKeys] = useState<string[]>([]);
   const [currentAction, setCurrentAction] = useState<NextAction | null>(null);
   const [rounds, setRounds] = useState(0);
@@ -264,7 +268,7 @@ export function MomentReflection({
     })();
   }, [sequenceStepId, user?.id, navigate, engaged]);
 
-  const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
+  const pool = useMemo(() => getMomentFollowUps(momentId) ?? ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
   // Moments without their own pool borrow the default one, so translate with the pool's id.
   const actionsId = ACTION_POOLS[momentId] ? momentId : 'spiralling';
   const momentLabel = t(`labels.${momentId}`, { defaultValue: momentId });
@@ -280,19 +284,29 @@ export function MomentReflection({
     // the random static pool (Phase 3, Priority 4) -- deterministic, not
     // randomised away, since it was matched for a reason. Falls through to
     // the pool untouched when nothing matched or no trigger was given.
-    const recommended = getRecommendedActions(triggerText).filter((a) => !exclude.includes(a.key));
+    const recommended = getRecommendedActions(theraRef ?? triggerText).filter((a) => !exclude.includes(a.key));
     if (recommended.length) return recommended[0];
     const remaining = pool.filter((a) => !exclude.includes(a.key));
     const candidates = remaining.length ? remaining : pool; // pool exhausted — start a fresh lap
-    // eslint-disable-next-line react-hooks/purity -- only invoked from an event handler (picking the next action on user interaction), never during render itself
-    return candidates[Math.floor(Math.random() * candidates.length)];
+    return candidates[0];
   };
 
   const log = async (answer: Answer) => {
-    if (submitting) return;
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setSubmitting(true);
-    setAnswered(answer);
+    setReflectionError(false);
     if (user?.id) {
+      // The unified History entry is the primary record. A failed write stays retryable.
+      try {
+        const result = await saveMomentCheckIn({ userId: user.id, momentType: momentId, freeText: theraRef, triggerText, helpedResponse: answer });
+        if (result.error) throw result.error;
+      } catch {
+        setReflectionError(true);
+        setSubmitting(false);
+        submittingRef.current = false;
+        return;
+      }
       try {
         await saveToolEntry({
           userId: user.id,
@@ -300,24 +314,11 @@ export function MomentReflection({
           entryData: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 },
           // This moment has been worked through and rated, so it is finished —
           // it must not reappear under "Your saved work".
-          completedAt: new Date().toISOString(),
+          ...(engaged ? { completedAt: new Date().toISOString() } : {}),
         });
         triggerIntelligenceUpdate();
       } catch {/* silent */}
-      try {
-        // Dual-write onto the unified Moments table alongside whatever this
-        // flow's own screen already writes (plan Section 4, step 7) -- this
-        // never replaces the existing write, and failing here must not
-        // block the reflection flow the person is actually in.
-        await saveMomentCheckIn({
-          userId: user.id,
-          momentType: momentId,
-          freeText: theraRef,
-          triggerText,
-          helpedResponse: answer,
-        });
-      } catch {/* silent */}
-      try {
+      if (engaged) try {
         // momentId is an internal id (underscore-separated, matching this
         // file's ACTION_POOLS keys and the moments:* translation keys) —
         // it isn't always the URL slug. "cant_sleep" is the one case where
@@ -340,6 +341,7 @@ export function MomentReflection({
         }
       } catch {/* silent */}
     }
+    setAnswered(answer);
     if (answer !== 'better') {
       const next = pickNextAction(offeredKeys);
       setOfferedKeys((prev) => [...prev, next.key]);
@@ -347,6 +349,7 @@ export function MomentReflection({
       setRounds((r) => r + 1);
     }
     setSubmitting(false);
+    submittingRef.current = false;
   };
 
   const tryAgain = () => {
@@ -438,11 +441,11 @@ export function MomentReflection({
   if ((answered === 'same' || answered === 'worse') && currentAction) {
     const title = answered === 'worse' ? t('reflection.worseTitle') : t('reflection.sameTitle');
     const actionLabel = currentAction.rawLabel ?? t(`actions.${actionsId}.${currentAction.key}.label`);
-    const actionBody = currentAction.isLibraryGuide
+    const actionBody = currentAction.rawBody ?? (currentAction.isLibraryGuide
       ? t('reflection.libraryGuideBody')
       : currentAction.rawLabel
         ? t('reflection.toolkitRecommendationBody')
-        : t(`actions.${actionsId}.${currentAction.key}.body`);
+        : t(`actions.${actionsId}.${currentAction.key}.body`));
     return (
       <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
         <div
@@ -561,6 +564,7 @@ export function MomentReflection({
           </button>
         ))}
       </div>
+      {reflectionError && <p role="alert" className="mb-3 text-sm text-destructive">{t('newMoments.saveFailed')}</p>}
       <button
         type="button"
         onClick={() => close()}

@@ -7,8 +7,8 @@ import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useAuth } from '@/lib/auth';
-import { saveToolEntry } from '@/lib/toolEntry';
+import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
+import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 
 const STEPS = ['move', 'write', 'underneath'];
@@ -17,14 +17,15 @@ export default function Anger() {
   usePageMeta({
     title: 'Anger is information',
     description:
-      'A safe outlet for anger: 90 seconds of movement and breath, private writing that never leaves your device, and a look at what sits underneath.',
+      'A safe outlet for anger: 90 seconds of movement and breath, writing saved only when you choose to continue, and a look at what sits underneath.',
   });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
-  const { user } = useAuth();
+  const { save, saving } = useMomentWritingSave('anger_vent');
   const [completed, setCompleted] = useMomentState<string[]>('completed', []);
   const [done, setDone] = useMomentState('done', false);
   const [seconds, setSeconds] = useState(90);
+  const [underneath, setUnderneath] = useMomentState('underneath', '');
   const [vent, setVent] = useMomentState('vent', '');
   const tickRef = useRef<number | null>(null);
   const [moveDone, setMoveDone] = useState(false);
@@ -44,18 +45,7 @@ export default function Anger() {
   // instant the person left this screen — never saved, never visible again,
   // same gap already fixed for the Overthinking moment's own "write it
   // down" step.
-  const persistVent = async (text: string) => {
-    const trimmed = text.trim();
-    if (!user?.id || !trimmed) return;
-    try {
-      await saveToolEntry({
-        userId: user.id,
-        toolType: 'anger_vent',
-        entryData: { thought: trimmed },
-      });
-    } catch { /* best-effort — never block the exercise on this */ }
-    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
-  };
+  const persistVent = (text: string) => save({ thought: text });
 
   const MOVE_PROMPTS = [
     t('anger.movePrompt1'), t('anger.movePrompt2'), t('anger.movePrompt3'),
@@ -187,7 +177,7 @@ export default function Anger() {
           <textarea
             autoFocus
             value={vent}
-            onChange={(e) => setVent(e.target.value)}
+            maxLength={5000} onChange={(e) => setVent(e.target.value)}
             placeholder={t('anger.writePlaceholder')}
             rows={10}
             className="w-full rounded-2xl p-4 outline-none resize-none"
@@ -199,7 +189,7 @@ export default function Anger() {
           />
           <button
             type="button"
-            onClick={() => { void persistVent(vent); markDone('write'); }}
+            disabled={saving} onClick={async () => { if (await persistVent(vent)) markDone('write'); }}
             className="w-full mt-3 py-3 rounded-full text-[13px] font-medium"
             style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--cream))' }}
           >
@@ -228,9 +218,12 @@ export default function Anger() {
           </p>
           <div className="space-y-2">
             {UNDERNEATH_WORDS.map((w) => (
-              <div
+              <Button
                 key={w}
-                className="px-4 py-3 rounded-2xl"
+                variant={underneath === w ? 'default' : 'outline'}
+                aria-pressed={underneath === w}
+                onClick={() => setUnderneath(underneath === w ? '' : w)}
+                className="h-auto w-full justify-start px-4 py-3 text-left"
                 style={{
                   background: 'hsl(var(--forest) / 0.12)',
                   border: '1px solid hsl(var(--forest) / 0.2)',
@@ -240,7 +233,7 @@ export default function Anger() {
                 }}
               >
                 {w}
-              </div>
+              </Button>
             ))}
           </div>
           <p
@@ -251,7 +244,7 @@ export default function Anger() {
           </p>
           <button
             type="button"
-            onClick={() => markDone('underneath')}
+            disabled={saving} onClick={async () => { if (await save({ feeling: underneath })) markDone('underneath'); }}
             className="w-full mt-4 py-3 rounded-full text-[13px] font-medium"
             style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--cream))' }}
           >
@@ -264,7 +257,8 @@ export default function Anger() {
         <SoftTransition key="done" intent="crisis" className="relative z-10 flex-1 flex flex-col items-center justify-center pt-4">
           <MomentReflection
             momentId="anger"
-            engaged={seconds < 90 || !!vent.trim()}
+            engaged={seconds < 90 || !!vent.trim() || !!underneath}
+            theraRef={[vent, underneath].filter(Boolean).join(' · ')}
             textColor="hsl(var(--forest) / 0.9)"
             pillBg="hsl(var(--forest) / 0.15)"
             pillBorder="hsl(var(--forest) / 0.35)"

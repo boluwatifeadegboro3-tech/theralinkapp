@@ -39,6 +39,7 @@ interface Row extends JournalEntryRow {
   helped_response?: string | null;
   moment_type?: string | null;
   trigger_text?: string | null;
+  free_text?: string | null;
 }
 
 type Filter = 'checkins' | 'guides' | 'journal' | 'ritual' | 'toolkit' | 'moments' | 'saved';
@@ -62,7 +63,7 @@ const PAGE_SIZE = 20;
 const DB_FETCH_BATCH = 500;
 
 const HISTORY_COLUMNS =
-  'id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, next_steps, helped_response, created_at, mode, moment_type, trigger_text';
+  'id, entry_type, title, mood_int, stress_int, reflection_text, free_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, next_steps, helped_response, created_at, mode, moment_type, trigger_text';
 
 function dayKey(d: Date): string {
   return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;

@@ -8,8 +8,8 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useAuth } from '@/lib/auth';
-import { saveToolEntry } from '@/lib/toolEntry';
+import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
+import { Button } from '@/components/ui/button';
 
 const CREAM = 'hsl(var(--forest))';
 const SOFT = 'hsl(var(--forest) / 0.62)';
@@ -18,8 +18,7 @@ type ToolId = 'breath' | 'dump' | 'scan';
 
 const BREATH_PHASES = [
   { name: 'breathe in', secs: 4 },
-  { name: 'hold', secs: 7 },
-  { name: 'breathe out', secs: 8 },
+  { name: 'breathe out', secs: 6 },
 ];
 
 /** 01 · I can't sleep — midnight navy, faint stars, slow tools only. */
@@ -31,7 +30,7 @@ export default function CantSleep() {
   });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
-  const { user } = useAuth();
+  const { save, saving } = useMomentWritingSave('cant_sleep_write');
   // Breath needs nothing typed and nothing decided, so it's the default
   // starting tool — not an equal third of a menu the person has to choose
   // between before anything helps. Brain dump and body scan stay one tap
@@ -43,22 +42,13 @@ export default function CantSleep() {
   // Finishing one moves straight into the next one — no detour back to the
   // list in between.
   const [completed, setCompleted] = useMomentState<ToolId[]>('completed', []);
+  const [engagedTools, setEngagedTools] = useMomentState<ToolId[]>('engagedTools', []);
+  const [dumpText, setDumpText] = useMomentState('dumpText', '');
 
   // The Brain Dump step's writing was previously pure local state inside
   // BrainDump, discarded the instant it unmounted — same gap already fixed
   // for Overthinking's "write it down" step.
-  const persistDump = async (text: string) => {
-    const trimmed = text.trim();
-    if (!user?.id || !trimmed) return;
-    try {
-      await saveToolEntry({
-        userId: user.id,
-        toolType: 'cant_sleep_write',
-        entryData: { thought: trimmed },
-      });
-    } catch { /* best-effort */ }
-    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
-  };
+  const persistDump = (text: string) => save({ thought: text });
 
   const TOOLS: { id: ToolId; label: string }[] = [
     { id: 'breath', label: t('cant_sleep.toolBreathLabel') },
@@ -66,8 +56,12 @@ export default function CantSleep() {
     { id: 'scan', label: t('cant_sleep.toolScanLabel') },
   ];
 
-  const finishTool = (id: ToolId, text?: string) => {
-    if (id === 'dump' && text) void persistDump(text);
+  const finishTool = async (id: ToolId, text?: string, engaged = true) => {
+    if (saving) return;
+    if (id === 'dump' && text && !(await persistDump(text))) return;
+    if (id === 'dump') setDumpText(text?.trim() ?? '');
+    const didPractice = id === 'dump' ? !!text?.trim() : engaged;
+    if (didPractice) setEngagedTools((previous) => previous.includes(id) ? previous : [...previous, id]);
     const next = completed.includes(id) ? completed : [...completed, id];
     setCompleted(next);
     if (next.length >= TOOLS.length) {
@@ -155,17 +149,17 @@ export default function CantSleep() {
               <MomentHowTo>{t('cant_sleep.howItWorks')}</MomentHowTo>
             </div>
           )}
-          <SleepBreath onDone={() => finishTool('breath')} />
+          <SleepBreath onDone={(engaged) => finishTool('breath', undefined, engaged)} />
         </SoftTransition>
       )}
       {tool === 'dump' && !done && (
         <SoftTransition key="dump" intent="crisis">
-          <BrainDump onDone={(text) => finishTool('dump', text)} />
+          <BrainDump saving={saving} onDone={(text) => finishTool('dump', text)} />
         </SoftTransition>
       )}
       {tool === 'scan' && !done && (
         <SoftTransition key="scan" intent="crisis">
-          <BodyScan onDone={() => finishTool('scan')} />
+          <BodyScan onDone={(engaged) => finishTool('scan', undefined, engaged)} />
         </SoftTransition>
       )}
 
@@ -195,6 +189,7 @@ export default function CantSleep() {
           })}
         </div>
       )}
+      {!done && <div className="mt-4 text-center"><Button variant="ghost" disabled={saving} onClick={() => setDone(true)}>{t('cant_sleep.done')}</Button></div>}
 
 
       {done && (
@@ -210,6 +205,8 @@ export default function CantSleep() {
           </p>
           <MomentReflection
             momentId="cant_sleep"
+            engaged={engagedTools.length > 0}
+            theraRef={dumpText}
             textColor={SOFT}
             pillBg="hsl(var(--forest) / 0.08)"
             pillBorder="hsl(var(--forest) / 0.22)"
@@ -223,7 +220,7 @@ export default function CantSleep() {
   );
 }
 
-function SleepBreath({ onDone }: { onDone: () => void }) {
+function SleepBreath({ onDone }: { onDone: (engaged: boolean) => void }) {
   const { t } = useTranslation('moments');
   const [idx, setIdx] = useState(0);
   const [count, setCount] = useState(BREATH_PHASES[0].secs);
@@ -253,7 +250,7 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
     const tick = () => {
       const elapsed = (performance.now() - startRef.current) / 1000;
       const cycles = Math.floor(elapsed / total);
-      if (cycles >= 6) { onDone(); return; }
+      if (cycles >= 6) { onDone(true); return; }
       const inCycle = elapsed - cycles * total;
       let acc = 0; let p = 0;
       for (let i = 0; i < BREATH_PHASES.length; i++) {
@@ -269,8 +266,8 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
     return () => cancelAnimationFrame(raf);
   }, [onDone, total]);
 
-  const phaseLabel = idx === 0 ? t('cant_sleep.breatheIn') : idx === 1 ? t('cant_sleep.hold') : t('cant_sleep.breatheOut');
-  const targetScale = idx === 2 ? 0.72 : 1.16;
+  const phaseLabel = idx === 0 ? t('cant_sleep.breatheIn') : t('cant_sleep.breatheOut');
+  const targetScale = idx === 1 ? 0.72 : 1.16;
   const scale = animateIn ? targetScale : 1;
 
   return (
@@ -295,14 +292,14 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
       <p className="text-[12px] mt-8" style={{ color: SOFT, letterSpacing: '1px' }}>
         {t('cant_sleep.roundOf6', { round })}
       </p>
-      <button type="button" onClick={onDone} className="mt-4 text-[12.5px] underline" style={{ color: SOFT }}>
-        {t('cant_sleep.thatsEnough')}
+      <button type="button" onClick={() => onDone(round > 1)} className="mt-4 text-[12.5px] underline" style={{ color: SOFT }}>
+        {t('newMoments.skipStep')}
       </button>
     </div>
   );
 }
 
-function BrainDump({ onDone }: { onDone: (text: string) => void }) {
+function BrainDump({ onDone, saving }: { onDone: (text: string) => void; saving: boolean }) {
   const { t } = useTranslation('moments');
   const [text, setText] = useMomentState('text', '');
   return (
@@ -316,7 +313,7 @@ function BrainDump({ onDone }: { onDone: (text: string) => void }) {
       <textarea
         autoFocus
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        maxLength={5000} onChange={(e) => setText(e.target.value)}
         rows={9}
         placeholder={t('cant_sleep.brainDumpPlaceholder')}
         className="mt-5 w-full rounded-2xl p-4 text-[14px] bg-transparent outline-none resize-none"
@@ -324,7 +321,7 @@ function BrainDump({ onDone }: { onDone: (text: string) => void }) {
       />
       <button
         type="button"
-        onClick={() => onDone(text)}
+        disabled={saving} onClick={() => onDone(text)}
         className="mt-4 w-full rounded-full py-3 text-[13.5px]"
         style={{ background: 'hsl(var(--forest) / 0.12)', border: '1px solid hsl(var(--forest) / 0.22)', color: CREAM }}
       >
@@ -334,7 +331,7 @@ function BrainDump({ onDone }: { onDone: (text: string) => void }) {
   );
 }
 
-function BodyScan({ onDone }: { onDone: () => void }) {
+function BodyScan({ onDone }: { onDone: (engaged: boolean) => void }) {
   const { t } = useTranslation('moments');
   const SCAN_PARTS = [
     t('cant_sleep.scanPart1'), t('cant_sleep.scanPart2'), t('cant_sleep.scanPart3'),
@@ -345,7 +342,7 @@ function BodyScan({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     const id = setInterval(() => {
       setI((prev) => {
-        if (prev >= SCAN_PARTS.length - 1) { clearInterval(id); onDone(); return prev; }
+        if (prev >= SCAN_PARTS.length - 1) { clearInterval(id); onDone(true); return prev; }
         return prev + 1;
       });
     }, 9000);
@@ -364,8 +361,8 @@ function BodyScan({ onDone }: { onDone: () => void }) {
       <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>
         {t('cant_sleep.scanProgress', { current: i + 1, total: SCAN_PARTS.length })}
       </p>
-      <button type="button" onClick={onDone} className="mt-8 text-[12.5px] underline" style={{ color: SOFT }}>
-        {t('cant_sleep.thatsEnough')}
+      <button type="button" onClick={() => onDone(i > 0)} className="mt-8 text-[12.5px] underline" style={{ color: SOFT }}>
+        {t('newMoments.skipStep')}
       </button>
     </div>
   );

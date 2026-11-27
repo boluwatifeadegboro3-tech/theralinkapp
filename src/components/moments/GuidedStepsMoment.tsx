@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence } from 'framer-motion';
@@ -16,16 +16,19 @@ import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 import { AlertTriangle } from 'lucide-react';
+import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
 
 export interface GuidedStep {
   icon: ElementType;
   label: string;
   body: string;
   /** 'breath' shows a paced in/out guide; 'write' shows a text box. */
-  kind?: 'breath' | 'write';
+  kind?: 'breath' | 'write' | 'choice';
   /** Answer key saved with the person's writing (write steps only). */
   field?: string;
   placeholder?: string;
+  options?: string[];
+  durationSeconds?: number;
 }
 
 export interface GuidedStepsMomentProps {
@@ -66,7 +69,6 @@ export function GuidedStepsMoment({
   howItWorks,
   safetyNote,
   steps,
-  finishLabel,
   doneText,
 }: GuidedStepsMomentProps) {
   const { t } = useTranslation('moments');
@@ -77,11 +79,17 @@ export function GuidedStepsMoment({
   const [engagedSteps, setEngagedSteps] = useMomentState<number[]>('engaged', []);
   const [done, setDone] = useMomentState('done', false);
   const [breathIn, setBreathIn] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [remaining, setRemaining] = useState(0);
+  const advancingRef = useRef(false);
+  const practiceObserverRef = useRef<IntersectionObserver | null>(null);
+  const practiceVisibleRef = useRef(false);
 
   // Live stage, so a tap on a step card that is still fading out can never
   // advance (or finish) a second time.
   const stageRef = useRef(stage);
-  useLayoutEffect(() => { stageRef.current = stage; }, [stage]);
+  useLayoutEffect(() => { stageRef.current = stage; advancingRef.current = false; }, [stage]);
 
   const current = steps[Math.min(stage, steps.length - 1)];
   const isLast = stage >= steps.length - 1;
@@ -103,12 +111,23 @@ export function GuidedStepsMoment({
     return () => clearTimeout(timer);
   }, [current?.kind, done, stage]);
 
-  const finish = (nextEngaged: number[]) => {
+  const finish = async (nextEngaged: number[], answerSnapshot = answers) => {
     const written = Object.fromEntries(
-      Object.entries(answers).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v),
+      Object.entries(answerSnapshot).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v),
     );
     if (user?.id && toolType && Object.keys(written).length > 0) {
-      void saveToolEntry({ userId: user.id, toolType, entryData: written }).catch(() => { /* best-effort */ });
+      setSaving(true);
+      setSaveError(false);
+      try {
+        const result = await saveToolEntry({ userId: user.id, toolType, entryData: written });
+        if (result.error) throw result.error;
+      } catch {
+        setSaveError(true);
+        setSaving(false);
+        advancingRef.current = false;
+        return;
+      }
+      setSaving(false);
       const text = Object.values(written).join('\n');
       void import('@/lib/memory')
         .then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }))
@@ -119,15 +138,46 @@ export function GuidedStepsMoment({
   };
 
   const [listening, setListening] = useState(false);
-  const advance = (fromStage: number, engaged: boolean) => {
-    if (fromStage !== stageRef.current || done) return;
+  const advance = (fromStage: number, engaged: boolean, answerSnapshot = answers) => {
+    if (fromStage !== stageRef.current || done || advancingRef.current) return;
+    advancingRef.current = true;
     const nextEngaged = engaged && !engagedSteps.includes(stage) ? [...engagedSteps, stage] : engagedSteps;
-    if (isLast) finish(nextEngaged);
+    if (isLast) void finish(nextEngaged, answerSnapshot);
     else {
       setEngagedSteps(nextEngaged);
       setStage(stage + 1);
     }
   };
+
+  const advanceRef = useRef(advance);
+  useLayoutEffect(() => { advanceRef.current = advance; });
+  const duration = momentPracticeDuration(current?.kind, current?.durationSeconds);
+  // Attach when the incoming card actually mounts, not while the old card fades out.
+  const practiceRef = useCallback((element: HTMLDivElement | null) => {
+    practiceObserverRef.current?.disconnect();
+    practiceVisibleRef.current = false;
+    if (!element) return;
+    if (typeof IntersectionObserver === 'undefined') { practiceVisibleRef.current = true; return; }
+    const observer = new IntersectionObserver(([entry]) => { practiceVisibleRef.current = entry?.isIntersecting === true; }, { threshold: 0.25 });
+    practiceObserverRef.current = observer;
+    observer.observe(element);
+  }, []);
+  useEffect(() => {
+    if (done || !duration) return;
+    // Count only time spent on the visible exercise; backgrounding cannot finish it.
+    let elapsed = 0;
+    setRemaining(duration);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'hidden' || !practiceVisibleRef.current) return;
+      elapsed += 1;
+      setRemaining(Math.max(0, duration - elapsed));
+      if (elapsed >= duration) {
+        window.clearInterval(timer);
+        advanceRef.current(stage, true);
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [stage, done, duration]);
 
   const fieldValue = current?.field ? answers[current.field] ?? '' : '';
   const theraRef = Object.values(answers).map((v) => v.trim()).filter(Boolean).join(' · ');
@@ -164,14 +214,14 @@ export function GuidedStepsMoment({
             <AnimatePresence mode="wait">
               <SoftTransition key={`step-${stage}`} intent="crisis">
                 <div className="rounded-3xl border border-card-border bg-card px-5 py-6 text-left shadow-soft">
-                  <div className="flex items-start gap-3">
+                  <div ref={practiceRef} className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                       <current.icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <h2 className="font-display text-[19px] leading-snug text-foreground">{current.label}</h2>
                       <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{current.body}</p>
-                      <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening} onStart={() => setListening(true)} onEnded={() => { if (current.kind !== 'write') advance(stage, true); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
+                      <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening} onStart={() => setListening(true)} onEnded={() => { if (canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, true); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
                     </div>
                   </div>
 
@@ -200,27 +250,46 @@ export function GuidedStepsMoment({
                         maxLength={MAX_WRITE}
                         rows={3}
                         placeholder={current.placeholder}
-                        onChange={(e) => setAnswers({ ...answers, [current.field!]: e.target.value.slice(0, MAX_WRITE) })}
+                        onChange={(e) => { const field = current.field; if (field) setAnswers({ ...answers, [field]: e.target.value.slice(0, MAX_WRITE) }); }}
                         className="min-h-[96px] resize-none rounded-2xl text-[15px]"
                       />
                       <p className="mt-1.5 text-[12px] text-muted-foreground">{t('newMoments.privateNote')}</p>
                     </div>
                   )}
+                  {current.kind === 'choice' && current.field && (
+                    <div className="mt-5 grid gap-2" role="group" aria-label={current.label}>
+                      {current.options?.map((option) => (
+                        <Button key={option} variant="outline" className="h-auto min-h-12 justify-start whitespace-normal py-3 text-left" disabled={saving} onClick={() => {
+                          const field = current.field;
+                          if (!field || advancingRef.current) return;
+                          const nextAnswers = { ...answers, [field]: option };
+                          setAnswers(nextAnswers);
+                          advance(stage, true, nextAnswers);
+                        }}>{option}</Button>
+                      ))}
+                    </div>
+                  )}
+                  {duration > 0 && <p role="timer" className="mt-5 text-center text-sm tabular-nums text-muted-foreground">{t('newMoments.secondsRemaining', { count: remaining, defaultValue: '{{count}} seconds' })}</p>}
                 </div>
 
                 <div className="mt-6 flex flex-col items-center gap-2">
+                  {saveError && <p role="alert" className="text-sm text-destructive">{t('newMoments.saveFailed', 'Your words are still here. Saving failed; please try again.')}</p>}
+                  {current.kind !== 'choice' && (
                   <Button
                     type="button"
                     size="lg"
                     className="w-full max-w-xs rounded-full"
+                    disabled={saving}
                     onClick={() => advance(stage, current.kind === 'write' ? fieldValue.trim().length > 0 : true)}
                   >
-                    {isLast ? finishLabel : t('newMoments.doneNext')}
+                    {saving ? t('reflection.saving') : isLast ? t('newMoments.finish', 'Finish this Moment') : t('newMoments.doneNext')}
                   </Button>
+                  )}
                   <Button
                     type="button"
                     variant="ghost"
                     className="rounded-full text-muted-foreground"
+                    disabled={saving}
                     onClick={() => advance(stage, false)}
                   >
                     {t('newMoments.skipStep')}
@@ -231,7 +300,7 @@ export function GuidedStepsMoment({
           </SoftTransition>
         ) : (
           <SoftTransition key="done" intent="crisis" className="flex flex-1 flex-col items-center justify-center pt-8 text-center">
-            <p className="font-display text-[22px] italic text-forest">{doneText}</p>
+            <p className="font-display text-[22px] italic text-forest">{engagedSteps.length ? doneText : t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>
             <MomentReflection
               momentId={momentId}
               theraRef={theraRef || undefined}

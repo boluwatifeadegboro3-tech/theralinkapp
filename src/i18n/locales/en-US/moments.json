@@ -16,7 +16,24 @@
     "racing_heart": "Heart racing",
     "restless": "Restless",
     "self_doubt": "Self-doubt",
-    "sensory_overload": "Sensory overload"
+    "sensory_overload": "Sensory overload",
+    "fear-of-failure": "Fear of failure",
+    "saying-no": "Saying no",
+    "rest-guilt": "Rest guilt",
+    "feeling-stuck": "Feeling stuck",
+    "starting-again": "Starting again",
+    "not-enough": "Not doing enough",
+    "disappointing-people": "Fear of disappointing people",
+    "all-or-nothing": "All-or-nothing thinking",
+    "too-hard-on-yourself": "Being hard on yourself",
+    "overthinking-exhaustion": "Overthinking exhaustion",
+    "control-everything": "Trying to control everything",
+    "asking-for-help": "Asking for help",
+    "life-figured-out": "Life timeline pressure",
+    "ashamed": "Feeling ashamed",
+    "tearful": "Feeling tearful",
+    "dreading": "Dreading something",
+    "guilty": "Feeling guilty"
   },
   "grid": {
     "eyebrow": "Right now",
@@ -107,12 +124,12 @@
     "toolkitRecommendationBody": "A tool that matches what you wrote.",
     "libraryGuideBody": "A short read that matches what you wrote.",
     "betterTitle": "Good. That shift is worth noticing.",
-    "betterBody": "Your body settled a little. Carry that into the rest of your day, and come back any time you need it.",
+    "betterBody": "Notice what feels different for you. You can leave it here or return whenever support would help.",
     "saveAsReflection": "Save as a reflection",
     "saving": "Saving…",
     "backToDashboard": "Back to dashboard",
-    "worseTitle": "Thanks for telling the truth.",
-    "sameTitle": "Okay. Sometimes it takes more than one pass.",
+    "worseTitle": "You do not need to push through this.",
+    "sameTitle": "No change is a valid answer.",
     "reflectionSaved": "Saved to your history",
     "view": "View",
     "reflectionSaveFailed": "Could not save that reflection",
@@ -136,8 +153,8 @@
   "actions": {
     "spiralling": {
       "coldWater": {
-        "label": "Splash cold water on your face",
-        "body": "Shocks the nervous system out of the loop. 10 seconds is enough."
+        "label": "Try comfortable cool water",
+        "body": "If it suits you, rinse your hands with cool water. Skip cold if uncomfortable or medically unsuitable."
       },
       "stepOutside": {
         "label": "Step outside for a minute",
@@ -189,7 +206,7 @@
     "ground": {
       "holdCold": {
         "label": "Hold something cold",
-        "body": "Ice, a cold drink, cold water on your wrists."
+        "body": "Try a cool drink or familiar textured object, without painful or extreme cold."
       },
       "pressFeet": {
         "label": "Press your feet into the floor",
@@ -201,7 +218,7 @@
       },
       "coldWaterTool": {
         "label": "Cold water",
-        "body": "A splash on the face resets faster than most tools."
+        "body": "An optional comfortable sensory reset. It does not have to change how you feel."
       },
       "slowerBreathing": {
         "label": "Try a slower breathing pattern",
@@ -240,7 +257,7 @@
     },
     "anger": {
       "shakeHands": {
-        "label": "Shake your hands out hard",
+        "label": "Loosen your hands gently",
         "body": "15 seconds. Let the tension leave through your hands."
       },
       "stepOutside": {
@@ -249,7 +266,7 @@
       },
       "moveBody": {
         "label": "Move it through your body",
-        "body": "90 seconds of fists, breath, motion."
+        "body": "Gentle movement and comfortable breathing, without strain or aggression."
       },
       "drinkWater": {
         "label": "Drink some cold water",
@@ -257,7 +274,7 @@
       },
       "writeCantSay": {
         "label": "Write what you can't say",
-        "body": "Private. Nobody sees it. Let it out on the page."
+        "body": "Write what happened and what you needed. Saving and sharing remain under your control."
       },
       "talkToThera": {
         "label": "Talk to Thera",
@@ -279,7 +296,7 @@
       },
       "writeToThem": {
         "label": "Write something to them",
-        "body": "An unsent letter. Stays private to you."
+        "body": "An optional unsent letter. Choose whether to save and share."
       },
       "callSomeone": {
         "label": "Call someone who knew them",
@@ -304,8 +321,8 @@
         "body": "Dim light, no screen. Then come back to bed."
       },
       "breathe478": {
-        "label": "Breathe 4-7-8 for six rounds",
-        "body": "The rhythm that signals rest."
+        "label": "Try gentle breathing again",
+        "body": "An easy in-breath and slightly longer out-breath, without holding or forcing."
       },
       "talkToThera": {
         "label": "Talk to Thera",
@@ -341,15 +358,15 @@
       },
       "fourBreaths": {
         "label": "Four slow breaths, longer out than in",
-        "body": "Signals safety to the body."
+        "body": "Try a comfortable rhythm, without forcing depth or holding your breath."
       },
       "writeWorry": {
         "label": "Write the worry down in one sentence",
-        "body": "On the page it stops growing."
+        "body": "A sentence may make the worry easier to consider; it does not need an immediate solution."
       },
       "stepOutside": {
         "label": "Step outside or open a window",
-        "body": "Cooler air changes the state faster than thinking does."
+        "body": "If safe and comfortable, change your surroundings for a moment."
       },
       "tryGrounding": {
         "label": "Try grounding instead",
@@ -375,7 +392,7 @@
       },
       "doTask": {
         "label": "Do one physical, small task",
-        "body": "Dishes, tidying, a short walk. The body breaks the loop."
+        "body": "Choose a manageable movement or everyday task, if useful. Rest is also an option."
       },
       "talkToThera": {
         "label": "Talk to Thera",
@@ -429,15 +446,15 @@
     "panicky": {
       "coldWater": {
         "label": "Cold water on your face or wrists",
-        "body": "Activates the dive reflex. Fastest body reset there is."
+        "body": "A comfortable cool cloth may help redirect attention. Avoid extreme cold and skip if unsuitable."
       },
       "pressFeet": {
         "label": "Press your feet hard into the floor",
-        "body": "Feel the ground. You are physically safe right now."
+        "body": "Notice the ground and check your surroundings. If you are in danger, prioritise getting help."
       },
       "breatheOut": {
         "label": "Breathe out longer than you breathe in",
-        "body": "In for 4. Out for 8. Until the wave passes."
+        "body": "Try in for four, out for six if comfortable. Stop the pace if dizzy or more distressed."
       },
       "tryGrounding": {
         "label": "Try grounding instead",
@@ -455,7 +472,7 @@
       },
       "coldWater": {
         "label": "Cold water on your face or wrists",
-        "body": "Cooling down helps slow the heart."
+        "body": "A comfortable cool cloth can redirect attention. It is not treatment for a heart symptom."
       },
       "sitDown": {
         "label": "Sit down and lean back",
@@ -534,10 +551,10 @@
     }
   },
   "anxious": {
-    "headingPlain": "Anxiety is trying to protect you.",
+    "headingPlain": "You are feeling anxious.",
     "headingEmphasis": "Let's slow it down.",
     "subtitle": "One step at a time. You don't have to calm it all at once.",
-    "quote": "The feeling is real. What's driving it might be smaller than it seems right now.",
+    "quote": "Your feeling matters. You do not need to solve every possibility right now.",
     "stepLabel": "step {{step}} of 3",
     "step0Prompt": "Name what you're anxious about. One sentence. Just the thing.",
     "step0Placeholder": "I'm anxious about…",
@@ -545,22 +562,22 @@
     "step1Prompt": "Is it happening right now, or is it a worry about what might happen?",
     "optionNow": "It's happening right now",
     "optionLater": "It's a worry about what might happen",
-    "step2PromptLater": "Then it isn't here yet. Take four slow breaths, then come back to it.",
-    "step2PromptNow": "Then let's meet it with a slower body. Four slow breaths.",
+    "step2PromptLater": "If it can safely wait, put the worry aside for now. Try four comfortable breaths, in for four and out for six. Return to natural breathing if dizzy.",
+    "step2PromptNow": "If you are in immediate danger, get to safety and seek urgent help. Otherwise try four comfortable breaths before choosing one useful action.",
     "breatheIn": "breathe in",
     "breatheOut": "breathe out",
     "breathCount": "breath {{current}} of {{total}}",
     "thatsEnough": "that's enough",
     "tryGrounding": "Try grounding",
     "talkToThera": "Talk to Thera",
-    "done": "You slowed it down a notch.",
+    "done": "Take a moment to notice how you feel now.",
     "howItWorks": "Name what's circling, decide if it needs you right now or can wait, then slow your breathing for a few rounds. Anxiety often eases once the thought has somewhere to go."
   },
   "numb": {
-    "headingPlain": "Numbness is protection.",
+    "headingPlain": "You are feeling numb.",
     "headingEmphasis": "Let's stay with it gently.",
     "subtitle": "You don't have to feel more. Just notice what's here.",
-    "quote": "Numb isn't nothing. It's the mind asking for a pause. That's allowed.",
+    "quote": "You do not need to force an emotion or explain the numbness.",
     "promptSee": "Notice one thing you can see",
     "promptSeeBody": "Just name it out loud. Anything.",
     "promptTouch": "Feel something with your hands",
@@ -572,33 +589,33 @@
     "notePlaceholder": "No pressure. A word is fine.",
     "talkToThera": "Talk to Thera",
     "thatsEnough": "That's enough",
-    "done": "You stayed with it. That counts.",
-    "howItWorks": "Numbness is protective, not a problem to fix quickly. These are small, no-pressure nudges toward feeling something again. Notice one thing, don't force anything."
+    "done": "There is no need to force a feeling.",
+    "howItWorks": "Numbness can have different causes. Gentle contact with familiar sights, sounds and textures may help you reconnect. Skip anything uncomfortable, and seek professional support if numbness persists or concerns you."
   },
   "low": {
     "headingPlain": "Low is allowed.",
     "headingEmphasis": "Let's just be here for a moment.",
     "subtitle": "You don't have to feel better right now. Just a little less alone.",
-    "quote": "Low doesn't mean wrong. It means something has been heavy and your body knows it.",
+    "quote": "A low day does not need a perfect explanation. Your needs still matter.",
     "weightLabel": "Name today's weight",
     "weightHint": "One word. You don't have to explain.",
     "weightPlaceholder": "one word",
     "careLabel": "One small act of care",
-    "careHint": "Water, warmth, a short walk. Just one.",
+    "careHint": "Choose something manageable. You can try it when ready; choosing is not the same as doing it.",
     "careWater": "A glass of water",
     "careWarm": "Something warm",
     "careWalk": "A short walk",
     "careLieDown": "Lie down for ten",
     "helpsLabel": "Write what would help right now",
     "helpsHint": "Even if it's just \"I don't know.\"",
-    "closingQuote": "Low days pass. You don't have to hurry them.",
+    "closingQuote": "You do not have to force a change in your mood. Support is still available.",
     "talkToThera": "Talk to Thera",
     "saveAndSit": "Save and sit here",
     "saving": "Saving…",
     "whatYouSaid": "What you said",
     "todayFelt": "Today felt {{weight}}. That's been carried, and it's now written down.",
-    "careSaid": "Your one act of care: {{care}}. Small counts today.",
-    "savedNote": "Saved to your journal, so this day is part of what Theralink tracks for you.",
+    "careSaid": "The act of care you chose: {{care}}.",
+    "savedNote": "Saved to your history. Your words remain available to revisit.",
     "twoMinuteReset": "A two minute reset",
     "seeJournal": "See your journal",
     "howItWorks": "Naming the weight, choosing one small act of care, and noting what's helped before. Not to lift your mood right away, just to be witnessed by yourself today."
@@ -606,22 +623,22 @@
   "overthinking": {
     "headingPlain": "Your brain is looping.",
     "headingEmphasis": "Let's interrupt the cycle.",
-    "subtitle": "Get the thoughts out. Then we break the loop.",
+    "subtitle": "Put the thought into words, then try a gentle change of attention.",
     "quote": "What's the thought that keeps coming back? Write it here. Get it out of your head and onto the page.",
     "placeholder": "I keep thinking about…",
     "circuitBreak": "Circuit break. 60 seconds",
     "circuitBreakBody": "Physical pattern interrupt. Stand up, shake it out.",
     "talkToThera": "Talk to Thera",
     "whatsUnderneath": "What's underneath?",
-    "breakStep1": "Stand up.",
-    "breakStep2": "Shake your hands out, hard.",
+    "breakStep1": "If comfortable, stand or gently stretch in your seat.",
+    "breakStep2": "Loosen your hands gently. No force needed.",
     "breakStep3": "Roll your shoulders back, twice.",
     "breakStep4": "Look at something across the room.",
-    "breakStep5": "One long exhale. Sit back down.",
+    "breakStep5": "Let one breath out comfortably. Rest in a supported position.",
     "circuitBreakLabel": "circuit break",
     "thatsEnough": "that's enough",
-    "done": "The loop is broken for now.",
-    "doneBody": "If it starts again, that's normal. You know how to interrupt it.",
+    "done": "Notice whether the thought feels any different.",
+    "doneBody": "It is okay if the loop is still there. You can pause, ask for support, or try a different approach.",
     "writtenLabel": "What you wrote",
     "saveForLater": "Just save this",
     "savedToast": "Saved. You can find it in your Saved Work.",
@@ -629,7 +646,7 @@
     "savedHeading": "That's written down.",
     "savedBody": "It doesn't have to stay in your head right now. Come back to it whenever you're ready.",
     "underneathHeading": "Thank you for going deeper.",
-    "underneathBody": "Whatever you found, it's saved. You can pick this back up anytime.",
+    "underneathBody": "Notice what you want to keep from this reflection. You do not need to reach a conclusion.",
     "howItWorks": "Write it down to get it out of your head. Then, if you want, the 60-second circuit break gives your body something physical to do instead of looping. Writing and the exercise both stay available; neither rules out the other."
   },
   "overwhelmed": {
@@ -640,7 +657,7 @@
     "planHeading": "Start here.",
     "parkedHeading": "It's set down.",
     "settleSubtitle": "Nothing to decide. Just follow the circle.",
-    "offloadSubtitle": "Type what's on you. Theralink will choose what to start with.",
+    "offloadSubtitle": "Write what is piling up. You can ask for a suggestion, change it, or leave the list here.",
     "breatheInLabel": "Breathe in…",
     "hold": "Hold",
     "breatheOutLabel": "Breathe out…",
@@ -655,12 +672,12 @@
     "okayStartThere": "Okay, I'll start there",
     "somethingElseWrite": "Something else instead. write about it",
     "backToList": "Back to the list",
-    "parkedBody": "You don't have to pick any of it back up tonight.",
+    "parkedBody": "You can leave the non-urgent things here for now. Choose what is manageable, including rest or support.",
     "pageMeta": {
       "title": "Put some things down. Theralink"
     },
     "fallback": {
-      "stepWithPick": "Give five minutes to the first small part of \"{{pick}}\". Nothing else today.",
+      "stepWithPick": "If it feels useful, try the smallest part of “{{pick}}” for two minutes. You can stop or ask for help.",
       "stepDefault": "Drink a glass of water, then do the one thing already in front of you.",
       "why": "Small is enough right now."
     },
@@ -675,9 +692,9 @@
     "roundLabel": "round {{round}} of {{target}}. tap circle for more",
     "tryGrounding": "Try grounding instead",
     "talkToThera": "Talk to Thera",
-    "done": "That's {{target}} rounds.",
+    "done": "Pause and notice how you feel.",
     "doneBody": "Notice your shoulders. Notice your jaw.",
-    "howItWorks": "This is 4-7-8 breathing. Breathe in for 4, hold for 7, breathe out for 8. The long exhale slows your heart rate and tells your body it's safe to stop spiraling."
+    "howItWorks": "Try a comfortable rhythm: breathe in for four and out for six, without holding. Do not force a deep breath. Return to natural breathing if dizzy or uncomfortable; grounding is another option."
   },
   "grief": {
     "heading": "Grief comes in waves, not stages",
@@ -686,9 +703,9 @@
     "memoryTitle": "Be with a memory",
     "memoryBody": "A photo, a smell, a moment they'd have laughed at.",
     "letterTitle": "Write something to them",
-    "letterBody": "An unsent letter. Stays private to you.",
+    "letterBody": "An unsent letter, with saving and sharing under your control.",
     "breatheTitle": "Breathe through this wave",
-    "breatheBody": "90 seconds of slow, witnessed breath.",
+    "breatheBody": "A short comfortable breathing practice. You can stop whenever you need.",
     "talkToThera": "Talk to Thera",
     "footer": "or sit here. the candle is enough.",
     "howItWorks": "There's no fixing grief, only moving through it. Pick whichever feels possible right now. Sitting with a memory, writing what you didn't get to say, or just breathing for a minute.",
@@ -700,8 +717,8 @@
     "subtitle": "You don't have to force sleep. Let's ease toward it.",
     "quote": "Put the thoughts down here. The night doesn't need you to solve anything.",
     "progressNote": "That's {{count}} of {{total}}. Next: {{next}}.",
-    "toolBreathLabel": "4-7-8 sleep breath",
-    "toolBreathBody": "The rhythm that signals rest",
+    "toolBreathLabel": "Gentle sleep breathing",
+    "toolBreathBody": "An easy rhythm without holding your breath",
     "toolDumpLabel": "Brain dump before bed",
     "toolDumpBody": "Empty the mind onto the page",
     "toolScanLabel": "Body scan, slowly",
@@ -715,7 +732,7 @@
     "roundOf6": "round {{round}} of 6",
     "thatsEnough": "that's enough",
     "brainDumpHeading": "Put the thoughts down here.",
-    "brainDumpBody": "The night doesn't need you to solve anything. This stays on this screen.",
+    "brainDumpBody": "Put the thoughts into words without needing to solve them tonight. Continuing saves your writing to your history.",
     "brainDumpPlaceholder": "Whatever is still awake in your head…",
     "leaveItHere": "Leave it here for the night",
     "bodyScanLabel": "body scan",
@@ -732,7 +749,7 @@
     "scanPart9": "your feet",
     "done": "That's enough for tonight.",
     "doneBody": "Let your eyes close whenever they want to.",
-    "howItWorks": "Three slow tools for a mind that won't switch off: paced breathing, writing down what's looping, or a body scan that walks your attention through each part of you until it's heavy enough to rest."
+    "howItWorks": "Try gentle breathing, optional writing, then a slow body scan. None of these has to make you sleep. Stop or skip anything uncomfortable."
   },
   "ground": {
     "sense5Name": "things you can see",
@@ -744,7 +761,7 @@
     "sense2Name": "things you can smell",
     "sense2Hint": "or remember a smell",
     "sense1Name": "thing you can taste",
-    "sense1Hint": "one breath, one taste",
+    "sense1Hint": "notice a taste, take a sip of water, or skip this sense",
     "headingPlain": "Come back to your",
     "headingEmphasis": "body",
     "countdown": "5. 4. 3. 2. 1. slow as you need.",
@@ -762,8 +779,8 @@
     "anchor01Prompt": "Name where you are.",
     "anchor01Placeholder": "I am in…",
     "anchor02Label": "Anchor 02",
-    "anchor02Prompt": "Find a strong sensation.",
-    "anchor02Body": "Cold water. Strong taste. Press your feet into the floor.",
+    "anchor02Prompt": "Find a comfortable sensation.",
+    "anchor02Body": "Feel a familiar fabric, the chair supporting you, or your feet on the floor. Avoid painful or startling sensations.",
     "anchor02Placeholder": "What did you notice?",
     "anchor03Label": "Anchor 03",
     "anchor03Prompt": "One sentence that's true right now.",
@@ -773,7 +790,7 @@
     "stepProgress": "Step {{current}} of {{total}}",
     "skipStep": "Skip this step",
     "continueStep": "Continue",
-    "howItWorks": "Three small anchors back into the room: name where you are, notice one thing that's still true, and write it down. Dissociation eases when your senses have something real to hold."
+    "howItWorks": "Orient to your surroundings with familiar facts and comfortable sensations. You do not need to describe a difficult memory. Seek professional support if feeling disconnected persists or worries you."
   },
   "anger": {
     "menuHeadingPlain": "Anger is",
@@ -782,22 +799,22 @@
     "menuSubtitle": "you don't have to be calm. you have to be safe.",
     "menuQuote": "Something crossed a line. Your body is telling you it mattered.",
     "moveTitle": "Move it through your body",
-    "moveBody": "90 seconds. fists, breath, motion.",
+    "moveBody": "90 seconds of gentle movement, easy breathing and space.",
     "writeTitle": "Write what you can't say",
-    "writeBody": "private. nobody sees this.",
+    "writeBody": "Optional writing, saved only when you choose to continue.",
     "underneathTitle": "What's underneath?",
     "underneathBody": "after the heat. hurt, fear, helplessness.",
     "talkToThera": "Talk to Thera",
     "needSpace": "I just need space",
-    "movePrompt1": "fists tight. squeeze",
-    "movePrompt2": "release. exhale hard",
+    "movePrompt1": "soften your hands and let your shoulders drop",
+    "movePrompt2": "breathe out gently, without forcing",
     "movePrompt3": "shake your hands out",
     "movePrompt4": "press feet into the floor",
-    "movePrompt5": "one big breath",
+    "movePrompt5": "one comfortable breath",
     "restBreathe": "rest. breathe.",
     "stop": "Stop",
-    "writeDisclaimer": "this never leaves your device. nothing is saved.",
-    "writePlaceholder": "say it all. nobody is here.",
+    "writeDisclaimer": "Continuing saves your writing to your history. Sharing follows your preferences and any signed agreement.",
+    "writePlaceholder": "What happened, and what did you need?",
     "clearAndClose": "clear and close",
     "whatsUnderneathArrow": "what's underneath? →",
     "stepProgress": "Step {{current}} of {{total}}",
@@ -809,14 +826,14 @@
     "underneathWord4": "grief",
     "underneathWord5": "shame",
     "underneathWord6": "unmet need",
-    "namingEnough": "naming is enough. no answer required.",
-    "howItWorks": "Anger needs somewhere to go before it can talk. Move your body for 90 seconds, write without filtering, or name what's underneath it. Whichever feels most true right now.",
+    "namingEnough": "Select a feeling if one fits. You do not need to explain it.",
+    "howItWorks": "Create space before responding: gentle movement, optional writing, then name what may be underneath. Avoid forceful movement or confrontation. If someone could be harmed, step away and seek immediate support.",
     "imDone": "I'm done"
   },
   "lonely": {
     "headingPlain": "Lonely is a real ache.",
     "headingEmphasis": "Let's not pretend it away.",
-    "subtitle": "Missing someone means the connection mattered.",
+    "subtitle": "Loneliness can happen even around other people. You can choose a manageable kind of connection.",
     "quote": "You don't need a room full of people. Just one honest thing said out loud.",
     "writeLetterTitle": "Write the unsent letter",
     "writeLetterBody": "To whoever you're actually missing. It never has to be sent.",
@@ -829,38 +846,44 @@
     "talkToThera": "Talk to Thera",
     "talkToTheraBody": "Not a replacement for real connection. Just a presence right now.",
     "enoughForNow": "that's enough for now",
-    "done": "You said it somewhere. That's not nothing.",
+    "done": "Connection can begin with one small, safe step.",
     "howItWorks": "Three steps, taken one at a time: write what you'd say to someone, even if you never send it; then reach for one small connection in real life; then talk it through with Thera, always here after. Skip ahead whenever you need to.",
     "stepProgress": "Step {{current}} of {{total}}",
-    "skipStep": "Skip this step"
+    "skipStep": "Skip this step",
+    "saveHint": "It stays unsent. Visibility follows your sharing choices and any signed agreement."
   },
   "panicky": {
     "headingPlain": "Your body is alarming.",
     "headingEmphasis": "Let's bring it back down.",
     "subtitle": "This is physical. We treat it physically first.",
-    "quote": "Panic is a false alarm. But the body doesn't know that yet. Help it feel safe.",
-    "anchor1Label": "Cold water on your face or wrists",
-    "anchor1Body": "Activates the dive reflex. Slows the heart rate. Do this first.",
-    "anchor2Label": "Press your feet hard into the floor",
-    "anchor2Body": "Feel the ground. You are physically safe right now.",
+    "quote": "Panic can feel frightening. New, severe or unusual symptoms should not be assumed to be anxiety.",
+    "anchor1Label": "Try comfortable cool water, if helpful",
+    "anchor1Body": "If comfortable, rinse your hands with cool water or hold a cool cloth. Avoid ice, extreme cold, or breath holding. Skip this if it does not suit you.",
+    "anchor2Label": "Notice your feet and the chair",
+    "anchor2Body": "Feel the support beneath you. Look around and name where you are. If you are not safe, move to safety or seek help.",
     "anchor3Label": "Breathe out longer than you breathe in",
-    "anchor3Body": "In for 4. Out for 8. Repeat until the wave passes.",
+    "anchor3Body": "Breathe gently in for four and out for six, without holding. Return to natural breathing if you feel dizzy or more distressed.",
     "breathInCount": "in… 4",
     "breathOutCount": "out… 8",
     "doneNext": "Done, next",
     "waveIsPassing": "The wave is passing",
-    "closingQuote": "The wave will pass. It always does.",
+    "closingQuote": "You can stop, change approach, or ask someone safe to stay with you.",
     "talkToThera": "Talk to Thera",
     "needGrounding": "I need grounding",
-    "done": "The wave will pass. It always does.",
-    "howItWorks": "Panic is a body state, not a thinking problem. These three work on the body directly: cool down, feel your feet on the ground, then slow your breath, in that order."
+    "done": "Notice what you need now. There is no need to force calm.",
+    "howItWorks": "Comfortable sensations and gentle breathing may help during panic. They are optional, not a test. Seek urgent medical help for new, severe or unusual symptoms."
   },
   "newMoments": {
     "doneNext": "Done, next",
     "skipStep": "Skip this step",
     "breatheIn": "Breathe in",
     "breatheOut": "Breathe out",
-    "privateNote": "Only you can see this unless you choose to share it."
+    "privateNote": "Only you can see this unless you choose to share it.",
+    "finish": "Finish this Moment",
+    "paused": "You can stop here. No need to force an exercise.",
+    "secondsRemaining": "{{count}} seconds",
+    "saveFailed": "Your words are still here. Saving failed; please try again.",
+    "signInToSave": "Sign in to save your writing. Your words are still here."
   },
   "racing_heart": {
     "headingPlain": "Your heart is racing.",
@@ -868,17 +891,17 @@
     "subtitle": "Four short steps. About two minutes.",
     "safety": "If you have chest pain or pressure, can't catch your breath, or feel faint, call emergency services now.",
     "safetyLink": "Get urgent help",
-    "howItWorks": "A racing heart is a common stress response. Breathing out for longer than you breathe in tells your body it is safe, and the heart usually slows within a few minutes.",
+    "howItWorks": "A racing heart can have several causes, including stress. Gentle breathing may help you feel steadier, but it is not a diagnosis or a substitute for medical care.",
     "step1Label": "Put a hand on your chest",
-    "step1Body": "Feel it beating. You don't need to change it yet, just notice it.",
+    "step1Body": "Sit supported and notice the chair or your feet. Only notice your heartbeat if that feels comfortable; checking it can sometimes increase worry.",
     "step2Label": "Breathe out slowly, as if through a straw",
-    "step2Body": "In through your nose for 4. Out through your lips for 6. Follow the circle for a few rounds.",
+    "step2Body": "Breathe gently in for four and out for six, without holding. Natural breathing is okay; stop the pace if you feel dizzy or uncomfortable.",
     "step3Label": "Drop your shoulders and soften your jaw",
     "step3Body": "Let your shoulders fall. Unclench your teeth. Open your hands.",
-    "step4Label": "Notice it settling",
-    "step4Body": "Your heart doesn't need to be calm, only a little slower. Keep breathing out long for as long as you need.",
+    "step4Label": "Check what you need now",
+    "step4Body": "Notice whether you feel steadier, the same, or worse. If the racing is new, persistent or concerning, seek medical advice. Use urgent help for chest pain, breathlessness or faintness.",
     "finish": "It's slowing down",
-    "done": "Your body is settling. Well done for staying with it."
+    "done": "Pause and notice how you are feeling, without needing your heart to be slower."
   },
   "restless": {
     "headingPlain": "You can't sit still.",
@@ -886,16 +909,16 @@
     "subtitle": "Move first, then choose one small thing to do.",
     "howItWorks": "Restlessness is energy with nowhere to go. A little deliberate movement uses some of it up, and naming one next step gives the rest a direction.",
     "step1Label": "Shake out your hands and arms",
-    "step1Body": "Shake them loosely for about 20 seconds. It's meant to feel a bit silly.",
+    "step1Body": "Move your hands or arms gently for about twenty seconds, if comfortable. Smaller seated movements are also fine.",
     "step2Label": "Push against a wall",
-    "step2Body": "Press both palms into a wall as hard as you can for 10 seconds, then let go. Do it three times.",
+    "step2Body": "If comfortable, press your palms gently into a wall for ten seconds, then release. Repeat up to three times. Avoid strain or pain; a gentle seated stretch is another option.",
     "step3Label": "Take ten slow steps",
-    "step3Body": "Walk slowly, on purpose. Feel your heel, then your toes, on every step.",
+    "step3Body": "If walking suits you, take ten slow steps and notice the contact with the floor. Otherwise notice your feet or gently move your toes.",
     "step4Label": "Pick one small thing to do next",
     "step4Body": "Something you can start in the next five minutes. Keep it small.",
     "step4Placeholder": "Next, I'll…",
     "finish": "I'm ready",
-    "done": "Some of that energy has somewhere to go now."
+    "done": "Notice whether movement helped, or whether rest or support would suit you better."
   },
   "self_doubt": {
     "headingPlain": "You're doubting yourself.",
@@ -914,7 +937,7 @@
     "step4Body": "Something you've managed, learned or got through, however small.",
     "step4Placeholder": "I have…",
     "finish": "That's enough for now",
-    "done": "The doubt is still a thought. You've answered it."
+    "done": "You do not have to agree with the doubt or force a positive answer."
   },
   "sensory_overload": {
     "headingPlain": "Everything is too loud and too bright.",
@@ -928,12 +951,12 @@
     "step3Label": "Rest your eyes",
     "step3Body": "Close them, or look at one still thing. Let everything else blur.",
     "step4Label": "Slow, quiet breaths",
-    "step4Body": "In for 4, out for 6. Follow the circle until things feel a little less sharp.",
+    "step4Body": "Try gentle breaths, in for four and out for six if comfortable. Natural breathing is fine. Keep sound and light at a level that suits you.",
     "finish": "It feels quieter",
-    "done": "Less coming in. A little more room to breathe."
+    "done": "You can keep the environment quieter for as long as you need."
   },
   "settle": {
-    "after": "Notice that. Your body is a little slower now.",
+    "after": "Notice how you feel now. No particular change is required.",
     "intro": "Before you go, three slow breaths with the circle.",
     "in": "Breathe in…",
     "out": "and slowly out",

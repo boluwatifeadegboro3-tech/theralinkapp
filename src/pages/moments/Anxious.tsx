@@ -8,10 +8,10 @@ import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useAuth } from '@/lib/auth';
-import { saveToolEntry } from '@/lib/toolEntry';
+import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 import { BreathingVisual } from '@/components/BreathingVisual';
+import { Button } from '@/components/ui/button';
 
 const CREAM = 'hsl(var(--forest))';
 const SOFT = 'hsl(var(--forest) / 0.62)';
@@ -25,7 +25,7 @@ export default function Anxious() {
   });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
-  const { user } = useAuth();
+  const { save, saving } = useMomentWritingSave('anxious_write');
   const [searchParams] = useSearchParams();
   const [step, setStep] = useMomentState('step', () => resumeStepFor('anxious'));
   const [what, setWhat] = useMomentState('what', '');
@@ -33,18 +33,7 @@ export default function Anxious() {
   // Previously discarded the instant the person left this screen — never
   // saved, never visible again, same gap already fixed for Overthinking's
   // own "write it down" step.
-  const persistWhat = async (text: string) => {
-    const trimmed = text.trim();
-    if (!user?.id || !trimmed) return;
-    try {
-      await saveToolEntry({
-        userId: user.id,
-        toolType: 'anxious_write',
-        entryData: { thought: trimmed },
-      });
-    } catch { /* best-effort */ }
-    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
-  };
+  const persistWhat = (text: string) => save({ thought: text });
   const [timing, setTiming] = useMomentState<'now' | 'later' | null>('timing', null);
   const [breathPhase, setBreathPhase] = useMomentState<'inhale' | 'exhale'>('breathPhase', 'inhale');
   const [completedBreaths, setCompletedBreaths] = useMomentState('completedBreaths', 0);
@@ -79,7 +68,7 @@ export default function Anxious() {
       }
       setCompletedBreaths(nextCompleted);
       setBreathPhase('inhale');
-    }, 4000);
+    }, breathPhase === 'inhale' ? 4000 : 6000);
     return () => window.clearTimeout(id);
   }, [step, done, breathPhase, completedBreaths]);
 
@@ -131,13 +120,14 @@ export default function Anxious() {
               />
               <button
                 type="button"
-                onClick={() => { void persistWhat(what); setStep(1); }}
-                disabled={!what.trim()}
+                onClick={async () => { if (await persistWhat(what)) setStep(1); }}
+                disabled={saving || !what.trim()}
                 className="mt-4 w-full rounded-full py-3 text-[13.5px] disabled:opacity-40"
                 style={pill}
               >
                 {t('anxious.next')}
               </button>
+              <Button type="button" variant="ghost" disabled={saving} onClick={() => setStep(1)} className="mt-2">{t('newMoments.skipStep')}</Button>
             </SoftTransition>
           )}
           </AnimatePresence>
@@ -186,7 +176,7 @@ export default function Anxious() {
                 className="mx-auto"
                 phase={breathPhase === 'inhale' ? 'inhale' : 'exhale'}
                 inhaleSeconds={4}
-                exhaleSeconds={4}
+                exhaleSeconds={6}
                 restSize={123}
                 activeSize={168}
                 fill="radial-gradient(circle, hsl(var(--forest) / 0.24) 0%, hsl(var(--forest) / 0) 70%)"
@@ -216,7 +206,7 @@ export default function Anxious() {
           <MomentReflection
             settleFirst
             momentId="anxious"
-            engaged={completedBreaths > 0}
+            engaged={completedBreaths > 0 || !!what.trim()}
             theraRef={what}
             pillBg="hsl(var(--forest) / 0.08)"
             pillBorder="hsl(var(--forest) / 0.22)"

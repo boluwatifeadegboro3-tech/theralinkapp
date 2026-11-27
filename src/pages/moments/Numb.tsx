@@ -10,8 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useAuth } from '@/lib/auth';
-import { saveToolEntry } from '@/lib/toolEntry';
+import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 
 const INK = '#2f2b26';
 const SOFT = 'rgba(47,43,38,0.6)';
@@ -25,27 +24,17 @@ export default function Numb() {
   });
   const { t } = useTranslation('moments');
   useMomentNavigate();
-  const { user } = useAuth();
+  const { save, saving } = useMomentWritingSave('numb_write');
   const [searchParams] = useSearchParams();
   const [seen, setSeen] = useMomentState<number[]>('seen', []);
   const [note, setNote] = useMomentState('note', '');
+  const [engaged, setEngaged] = useMomentState('engaged', false);
   const [done, setDone] = useMomentState('done', false);
 
   // Previously discarded the instant the person left this screen — never
   // saved, never visible again, same gap already fixed for Overthinking's
   // own "write it down" step.
-  const persistNote = async (text: string) => {
-    const trimmed = text.trim();
-    if (!user?.id || !trimmed) return;
-    try {
-      await saveToolEntry({
-        userId: user.id,
-        toolType: 'numb_write',
-        entryData: { thought: trimmed },
-      });
-    } catch { /* best-effort */ }
-    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text: trimmed, source_type: 'tool_entry' }));
-  };
+  const persistNote = (text: string) => save({ thought: text });
 
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setDone(true);
@@ -108,7 +97,7 @@ export default function Numb() {
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-3 mt-5">
-                  <button type="button" onClick={() => toggle(seen.length)} className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]" style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}>
+                  <button type="button" onClick={() => { setEngaged(true); toggle(seen.length); }} className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]" style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}>
                     {t('numb.doneNext', 'Done, next')}
                   </button>
                   <button type="button" onClick={() => toggle(seen.length)} className="text-[12.5px] underline-offset-4 hover:underline" style={{ color: SOFT }}>
@@ -138,7 +127,7 @@ export default function Numb() {
           <div className="flex flex-col items-center gap-3 mt-6">
             <button
               type="button"
-              onClick={() => { void persistNote(note); setDone(true); }}
+              disabled={saving} onClick={async () => { if (await persistNote(note)) setDone(true); }}
               className="w-full max-w-xs px-5 py-3 rounded-full text-[13.5px]"
               style={{ background: 'rgba(47,43,38,0.08)', border: '1px solid rgba(47,43,38,0.18)', color: INK }}
             >
@@ -157,6 +146,7 @@ export default function Numb() {
           <MomentReflection
             settleFirst
             momentId="numb"
+            engaged={engaged || !!note.trim()}
             theraRef={note}
             pillBg="rgba(255,255,255,0.5)"
             pillBorder="rgba(47,43,38,0.14)"

@@ -9,8 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useAuth } from '@/lib/auth';
-import { saveToolEntry } from '@/lib/toolEntry';
+import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 
 const CREAM = 'hsl(var(--forest))';
 const SOFT = 'hsl(var(--forest) / 0.62)';
@@ -24,7 +23,7 @@ export default function Overthinking() {
   });
   const { t } = useTranslation('moments');
   const navigate = useMomentNavigate();
-  const { user } = useAuth();
+  const { save, saving } = useMomentWritingSave('overthinking_reset');
   const [searchParams] = useSearchParams();
   const [thought, setThought] = useMomentState('thought', '');
   const [phase, setPhase] = useMomentState<'capture' | 'break' | 'underneath' | 'done'>('phase', 'capture');
@@ -53,17 +52,9 @@ export default function Overthinking() {
   // actually work for this moment, same as it already does for check-ins.
   const persistThought = async () => {
     const text = thought.trim();
-    if (!text) return;
+    if (!(await save({ thought: text }))) return false;
     setWritten(text);
-    if (!user?.id) return;
-    try {
-      await saveToolEntry({
-        userId: user.id,
-        toolType: 'overthinking_reset',
-        entryData: { thought: text },
-      });
-    } catch { /* best-effort — never block the exercise on this */ }
-    import('@/lib/memory').then(({ rememberFromText }) => rememberFromText({ text, source_type: 'tool_entry' }));
+    return true;
   };
 
   useEffect(() => {
@@ -127,8 +118,8 @@ export default function Overthinking() {
           />
           <button
             type="button"
-            disabled={!thought.trim()}
-            onClick={async () => { await persistThought(); setSecs(60); setDoneReason('break'); setPhase('break'); }}
+            disabled={saving || !thought.trim()}
+            onClick={async () => { if (!(await persistThought())) return; setSecs(60); setDoneReason('break'); setPhase('break'); }}
             className="relative z-10 mt-4 w-full rounded-full py-3 text-[13.5px] disabled:opacity-40"
             style={pill}
           >
@@ -229,6 +220,7 @@ export default function Overthinking() {
           <MomentReflection
             settleFirst
             momentId="overthinking"
+            engaged={!!written || secs < 60}
             theraRef={written}
             pillBg="hsl(var(--forest) / 0.08)"
             pillBorder="hsl(var(--forest) / 0.22)"

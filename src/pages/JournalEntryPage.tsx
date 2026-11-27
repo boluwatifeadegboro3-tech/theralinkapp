@@ -46,6 +46,8 @@ interface Entry {
   opening_answer?: string | null;
   one_sentence?: string | null;
   helped_response?: string | null;
+  moment_type?: string | null;
+  trigger_text?: string | null;
   additional_notes?: { turns?: Turn[]; prompts?: PromptAnswer[]; concerns?: Concern[]; source?: string } | null;
   next_steps?: NextStepsPlan | null;
 }
@@ -136,6 +138,7 @@ export default function JournalEntryPage() {
             {kind === 'check_in' && <CheckInReader entry={entry} turns={turns} feelings={tagGroups.feelings} bodyZones={tagGroups.bodyZones} t={t} />}
             {kind === 'evening_ritual' && <RitualReader entry={entry} t={t} />}
             {kind === 'reflection' && <ReflectionReader entry={entry} body={body} t={t} />}
+            {kind === 'moment' && <MomentReader entry={entry} />}
           </>
         )}
       </main>
@@ -143,6 +146,19 @@ export default function JournalEntryPage() {
       <MobileBottomNav />
     </div>
   );
+}
+
+/** A saved Moment shows the person's actual words and outcome, never an inferred improvement. */
+export function MomentReader({ entry }: { entry: Entry }) {
+  const { t } = useTranslation('moments');
+  const label = entry.moment_type ? t(`labels.${entry.moment_type}`, { defaultValue: entry.moment_type.replace(/[_-]/g, ' ') }) : t('chrome.label');
+  const words = entry.free_text?.trim() || entry.reflection_text?.trim();
+  return <article className="mt-4 space-y-6">
+    <h1 className="font-display text-3xl text-foreground">{label}</h1>
+    {entry.trigger_text?.trim() && <section className="border-b border-border pb-5"><h2 className="text-sm font-medium text-muted-foreground">{t('reflection.triggerLabel')}</h2><p className="mt-2 whitespace-pre-wrap text-base leading-7">{entry.trigger_text.trim()}</p></section>}
+    {words && <p className="whitespace-pre-wrap text-base leading-7 text-foreground">{words}</p>}
+    {entry.helped_response && <section className="border-t border-border pt-5"><h2 className="text-sm font-medium text-muted-foreground">{t('reflection.howAreYouNow')}</h2><p className="mt-2 text-base text-foreground">{t(`reflection.${entry.helped_response}`, { defaultValue: entry.helped_response })}</p></section>}
+  </article>;
 }
 
 function JournalReader({ entry, body, tags, t }: { entry: Entry; body: string; tags: string[]; t: TFunction }) {

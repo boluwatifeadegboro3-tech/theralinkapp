@@ -85,8 +85,11 @@ describe("Moments flows smoke test (mocked backend)", () => {
     render(<Panicky />, { initialEntries: ["/moments/panicky"] });
 
     fireEvent.click(await screen.findByRole("button", { name: "Done, next" }));
+    await screen.findByRole('heading', { name: 'Notice your feet and the chair' });
+    await waitFor(() => expect(screen.getAllByRole('button', { name: 'Done, next' })).toHaveLength(1));
     fireEvent.click(await screen.findByRole("button", { name: "Done, next" }));
-    fireEvent.click(await screen.findByRole("button", { name: "The wave is passing" }));
+    await screen.findByRole('heading', { name: 'Breathe out longer than you breathe in' });
+    fireEvent.click(await screen.findByRole("button", { name: "Finish this Moment" }));
 
     fireEvent.click(await screen.findByRole("button", { name: "better" }));
 

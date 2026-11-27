@@ -22,9 +22,9 @@ export default function RacingHeart() {
       howItWorks={t('racing_heart.howItWorks')}
       safetyNote={<UrgentHelpLine text={t('racing_heart.safety')} linkLabel={t('racing_heart.safetyLink')} />}
       steps={[
-        { icon: Hand, label: t('racing_heart.step1Label'), body: t('racing_heart.step1Body') },
+        { icon: Hand, label: t('racing_heart.step1Label'), body: t('racing_heart.step1Body'), durationSeconds: 15 },
         { icon: Wind, label: t('racing_heart.step2Label'), body: t('racing_heart.step2Body'), kind: 'breath' },
-        { icon: Feather, label: t('racing_heart.step3Label'), body: t('racing_heart.step3Body') },
+        { icon: Feather, label: t('racing_heart.step3Label'), body: t('racing_heart.step3Body'), durationSeconds: 20 },
         { icon: Activity, label: t('racing_heart.step4Label'), body: t('racing_heart.step4Body') },
       ]}
       finishLabel={t('racing_heart.finish')}
