@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current request: reported dashboard and home-page errors
+- [x] Verify the existing Heart imports, open the affected Moment while signed in and add all-icons runtime regression coverage
+- [x] Add guarded recovery for SyntaxError rejections while loading page files; ordinary render errors no longer force navigation
+- [x] Verify desktop dashboard and current/published phone home page without runtime errors; 11 focused regression tests passed
+- [ ] Identify the original November 14 home-page syntax failure (blocked: report stores no stack or failed script URL; current pages do not reproduce it). Historical reports remain untouched.
+
 ## Current request: restore screens and automatic therapist invitations
 - [x] Remove the latest daily path, wellbeing panels and dashboard agenda additions; restore the previous Progress summary
 - [x] Confirm automatic sending after signed consent and provide truthful delivery status and resend

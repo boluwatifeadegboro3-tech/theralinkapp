@@ -56,7 +56,11 @@ export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
       }
     }
     const message = lastError instanceof Error ? lastError.message : String(lastError);
-    const isPageFetchFailure = /dynamically imported module|loading chunk|chunk load timed out|module script|importing a module script/i.test(message);
+    // A parser rejection from the importer is a failed page-file load, not
+    // an arbitrary render error. Stale/malformed cached scripts may surface
+    // as the reported "Unexpected token '{'" instead of a fetch failure.
+    const isPageParseFailure = lastError instanceof SyntaxError && /unexpected token|unexpected end of (?:input|script)/i.test(message);
+    const isPageFetchFailure = isPageParseFailure || /dynamically imported module|loading chunk|chunk load timed out|module script|importing a module script/i.test(message);
     if (isPageFetchFailure && recoverStalePage(message)) {
       // Keep the loading UI during navigation instead of flashing a crash.
       return new Promise<{ default: T }>(() => {});
