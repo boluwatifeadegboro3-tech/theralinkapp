@@ -155,7 +155,7 @@ Deno.serve(async (req) => {
       .select('id', { count: 'exact', head: true })
       .eq('client_user_id', user.id)
       .gte('created_at', since)
-    if ((sentToday ?? 0) >= DAILY_INVITE_CAP) {
+    if (!resendInvite && (sentToday ?? 0) >= DAILY_INVITE_CAP) {
       return new Response(
         JSON.stringify({ error: 'daily_invite_limit_reached', limit: DAILY_INVITE_CAP }),
         { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },

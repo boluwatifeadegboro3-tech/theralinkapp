@@ -9,7 +9,6 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { addSessionTopic, SESSION_TOPICS_CHANGED, SESSION_TOPIC_MAX } from '@/lib/sessionTopics';
-import { SessionAgenda } from '@/components/session/SessionAgenda';
 
 const dayName = (iso: string) => new Date(iso).toLocaleDateString(undefined, { weekday: 'long' });
 
@@ -21,19 +20,21 @@ export function WeekSnapshotCard() {
   const { toast } = useToast();
   const [topic, setTopic] = useState('');
   const [saving, setSaving] = useState(false);
-  const key = ['week-snapshot', user?.id];
+  const key = ['week-snapshot', user?.id, therapistClientId];
 
   const { data } = useQuery({
     queryKey: key,
     enabled: !!user && hasTherapist,
     queryFn: async () => {
+      if (!user) return { checkIns: [], tools: [], agenda: [] };
       // eslint-disable-next-line react-hooks/purity -- runs inside the query fetch, not during render; the 7-day window should follow the wall clock
       const since = new Date(Date.now() - 7 * 864e5).toISOString();
-      const [c, t] = await Promise.all([
-        supabase.from('check_ins').select('created_at, mood_int, mood_words').eq('user_id', user!.id).gte('created_at', since).order('created_at'),
-        supabase.from('user_tool_entries').select('id, tool_type, completed_at, created_at, entry_data').eq('user_id', user!.id).gte('created_at', since).is('dismissed_at', null).order('created_at', { ascending: false }),
+      const [c, t, a] = await Promise.all([
+        supabase.from('check_ins').select('created_at, mood_int, mood_words').eq('user_id', user.id).gte('created_at', since).order('created_at'),
+        supabase.from('user_tool_entries').select('id, tool_type, completed_at, created_at, entry_data').eq('user_id', user.id).gte('created_at', since).is('dismissed_at', null).order('created_at', { ascending: false }),
+        therapistClientId ? supabase.from('session_agenda_items').select('id,text,created_at,author_user_id').eq('therapist_client_id', therapistClientId).eq('discussed', false).order('created_at') : Promise.resolve({ data: [] }),
       ]);
-      return { checkIns: c.data ?? [], tools: t.data ?? [] };
+      return { checkIns: c.data ?? [], tools: t.data ?? [], agenda: a.data ?? [] };
     },
   });
   useEffect(() => {
@@ -43,7 +44,10 @@ export function WeekSnapshotCard() {
   }, [qc, user?.id]);
   if (!user || !hasTherapist) return null;
   const snap = buildWeekSnapshot(data?.checkIns ?? [], data?.tools ?? []);
-  const topics = (data?.tools ?? []).filter((t) => t.tool_type === 'session_topic');
+  const topics = [
+    ...(data?.tools ?? []).filter(t => t.tool_type === 'session_topic').map(t => ({ id: t.id, text: String((t.entry_data as { text?: string })?.text ?? ''), legacy: true, own: true })),
+    ...(data?.agenda ?? []).map(t => ({ id: t.id, text: t.text, legacy: false, own: t.author_user_id === user.id })),
+  ];
 
   const add = async () => {
     if (!topic.trim()) return;
@@ -54,8 +58,11 @@ export function WeekSnapshotCard() {
     setTopic('');
     qc.invalidateQueries({ queryKey: key });
   };
-  const remove = async (id: string) => {
-    await supabase.from('user_tool_entries').update({ dismissed_at: new Date().toISOString() }).eq('id', id).eq('user_id', user.id);
+  const remove = async (id: string, legacy: boolean) => {
+    const { error } = legacy
+      ? await supabase.from('user_tool_entries').update({ dismissed_at: new Date().toISOString() }).eq('id', id).eq('user_id', user.id)
+      : await supabase.from('session_agenda_items').delete().eq('id', id).eq('author_user_id', user.id);
+    if (error) { toast({ title: "Couldn't remove that", description: 'Please try again.', variant: 'destructive' }); return; }
     qc.invalidateQueries({ queryKey: key });
   };
 
@@ -99,17 +106,21 @@ export function WeekSnapshotCard() {
           <ul className="mt-2 space-y-1.5">
             {topics.map((t) => (
               <li key={t.id} className="flex items-start justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-sm">
-                <span className="min-w-0 break-words">{String((t.entry_data as { text?: string })?.text ?? '')}</span>
-                <button type="button" onClick={() => remove(t.id)} aria-label="Remove this topic" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><X className="h-4 w-4" /></button>
+                <span className="min-w-0 break-words">{t.text}</span>
+                {t.own && <Button type="button" variant="ghost" size="icon" onClick={() => remove(t.id, t.legacy)} aria-label="Remove this topic" className="h-8 w-8 shrink-0"><X className="h-4 w-4" /></Button>}
               </li>
             ))}
           </ul>
         ) : (
           <p className="mt-1 text-sm text-muted-foreground">Nothing saved yet.</p>
         )}
+        <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); void add(); }}>
+          <label htmlFor="session-topic" className="sr-only">Something to bring to your next session</label>
+          <Input id="session-topic" enterKeyHint="done" value={topic} maxLength={SESSION_TOPIC_MAX} onChange={(e) => setTopic(e.target.value)} placeholder="Something you don't want to forget" />
+          <Button type="submit" disabled={saving || !topic.trim()}>{saving ? 'Adding…' : 'Add'}</Button>
+        </form>
         <p className="mt-1.5 text-xs text-muted-foreground">Your therapist can see these.</p>
       </div>
-      {therapistClientId && <SessionAgenda key={therapistClientId} connectionId={therapistClientId} />}
     </section>
   );
 }

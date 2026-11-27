@@ -1,14 +1,20 @@
 # Roadmap
 
+## Current request: restore screens and automatic therapist invitations
+- [x] Remove the latest daily path, wellbeing panels and dashboard agenda additions; restore the previous Progress summary
+- [x] Confirm automatic sending after signed consent and provide truthful delivery status and resend
+- [x] Verify restored screens and signed-in invitation form at the user's preview size
+- [x] Sent one authorised test invitation through the signed-in form; managed email log confirms sent (recipient inbox receipt is not observable)
+
 ## Combined care and wellbeing request
-- [ ] Add a daily path without removing Today's Focus
-- [ ] Add transparent therapist matching preferences
-- [ ] Add a shared client–therapist session agenda
-- [ ] Require a signed, versioned sharing agreement before inviting and connecting
-- [ ] Verify automatic invitation email sending and truthful delivery status
-- [ ] Replace the wellbeing calculation with five self-reported weighted dimensions
-- [ ] Add daily, weekly and monthly history, evidence-based observations and optional support
-- [ ] Test calculations, consent/access rules and signed-in end-to-end flows
+- Dashboard and Progress additions withdrawn by the current request; do not add them back as unfinished work.
+- [x] Add transparent therapist matching preferences
+- [x] Add a shared client–therapist session agenda outside the dashboard
+- [x] Require a signed, versioned sharing agreement before inviting and connecting
+- [x] Automatic invitation email sending and truthful delivery status implemented; test send confirmed above
+- [x] Replace the wellbeing calculation with five self-reported weighted dimensions
+- [x] Daily, weekly and monthly history remains available outside the restored dashboard/Progress pages
+- [x] Calculation/access regression tests and signed-in score, consent and agenda checks run during implementation
 
 - [x] Keep sign-in loading continuously branded without blank frames or repeated entrance animations
 - [x] Preserve email destinations through sign-in, including query parameters and anchors

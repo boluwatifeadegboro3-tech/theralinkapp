@@ -48,10 +48,10 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
     : code === 'agreement_required' ? 'Cancel this invitation and sign a sharing agreement before sending a new one.'
     : 'The invitation could not be sent. Please try again.';
 
-  const send = async (resendInviteId?: string) => {
-    setBusy(resendInviteId ?? 'new');
+  const send = async (resendInviteId: string) => {
+    setBusy(resendInviteId);
     const { data, error } = await invokeFn<{ emailSent?: boolean; joinUrl?: string; error?: string }>('send-client-therapist-invite',
-      resendInviteId ? { resendInviteId } : { therapistName: name.trim(), therapistEmail: email.trim(), note: note.trim() });
+      { resendInviteId });
     setBusy(null);
     if (error || data?.error) {
       const code = data?.error ?? ((error as { context?: { error?: string } } | null)?.context?.error);
@@ -59,8 +59,9 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
       return;
     }
     toast({
-      title: resendInviteId ? 'Invitation sent again' : 'Invitation sent',
-      description: data?.emailSent === false ? `We saved it, but the email didn't go. You can share this link with them: ${data?.joinUrl ?? ''}` : "We'll let you know when they join.",
+      title: data?.emailSent === true ? 'Invitation emailed again' : 'Invitation saved, email not sent',
+      description: data?.emailSent === true ? "We'll let you know when they join." : 'The email could not be sent. Your invitation is saved; review your signed agreement for the joining link.',
+      variant: data?.emailSent === true ? 'default' : 'destructive',
     });
     void load();
   };

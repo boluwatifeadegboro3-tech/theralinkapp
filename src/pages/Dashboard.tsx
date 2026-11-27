@@ -46,8 +46,6 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { PersonalizedRecommendationsCard } from '@/components/dashboard/PersonalizedRecommendationsCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
-import { DailyFlow } from '@/components/dashboard/DailyFlow';
-import { WellbeingPanel } from '@/components/wellbeing/WellbeingPanel';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
@@ -322,7 +320,6 @@ export default function Dashboard() {
 
               {/* Two plain columns that simply stack on phones, so cards can never overlap. */}
               <div className="mt-6 space-y-6 xl:space-y-8">
-                <DailyFlow checkedIn={todayCheckedIn} />
                 {/* YOUR DAY */}
                 <div className="min-w-0 grid gap-5">
                   <FadeInSection index={1}>
@@ -378,7 +375,6 @@ export default function Dashboard() {
                     </Link>
                   ) : null}
                   <YourSupportSection user={user} />
-                  <PageErrorBoundary><WellbeingPanel compact /></PageErrorBoundary>
                   <PageErrorBoundary>
                     <PersonalizedRecommendationsCard />
                   </PageErrorBoundary>

@@ -1,10 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
 import { axe } from 'jest-axe';
-import { render, screen, fireEvent } from '@/test/test-utils';
+import { render, screen, fireEvent, waitFor } from '@/test/test-utils';
+
+const { invoke } = vi.hoisted(() => ({ invoke: vi.fn().mockResolvedValue({ data: { emailSent: true }, error: null }) }));
+vi.mock('@/lib/invokeFn', () => ({ invokeFn: invoke }));
 
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 vi.mock('@/integrations/supabase/client', () => {
-  const rows = [{ id: 'i1', therapist_name: 'Dr Lee', therapist_email: 'lee@x.com', status: 'sent', created_at: '2026-11-27' }];
+  const rows = [{ id: 'i1', therapist_name: 'Dr Lee', therapist_email: 'lee@x.com', status: 'sent', created_at: '2026-11-27', sharing_agreement_id: 'agreement-1' }];
   const q: any = { select: () => q, eq: () => q, in: () => q, order: () => q, limit: () => Promise.resolve({ data: rows }) };
   return { supabase: { from: () => q } };
 });
@@ -20,5 +23,11 @@ describe('InviteMyTherapistCard', () => {
     const review = screen.getByRole('button', { name: /review sharing agreement/i });
     expect(review).toBeEnabled();
     expect(await axe(container)).toHaveNoViolations();
+  });
+  it('resends the stored signed invitation rather than accepting a replacement recipient', async () => {
+    render(<InviteMyTherapistCard />);
+    fireEvent.change(screen.getByLabelText('Their email'), { target: { value: 'another@practice.com' } });
+    fireEvent.click(await screen.findByRole('button', { name: /send again/i }));
+    await waitFor(() => expect(invoke).toHaveBeenCalledWith('send-client-therapist-invite', { resendInviteId: 'i1' }));
   });
 });
