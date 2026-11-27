@@ -84,7 +84,7 @@ serve(async (req) => {
         continue;
       }
 
-      if (await isEmailSuppressed(supabase, row.email)) {
+      if (await isEmailSuppressed(supabase as any, row.email)) {
         // Mark as handled so it's never re-checked, without sending anything.
         await supabase.from("pending_signups").update({ reminder_sent_at: new Date().toISOString() }).eq("id", row.id);
         console.log(`Skipping signup reminder to ${row.id}: recipient is suppressed`);

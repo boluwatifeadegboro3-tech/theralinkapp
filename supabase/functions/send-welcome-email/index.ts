@@ -66,7 +66,7 @@ serve(async (req) => {
     }
     const email = authUser.user.email;
 
-    if (await isEmailSuppressed(adminClient, email)) {
+    if (await isEmailSuppressed(adminClient as any, email)) {
       return new Response(JSON.stringify({ success: true, skipped: 'suppressed' }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
