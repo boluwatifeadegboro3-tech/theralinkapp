@@ -17,7 +17,7 @@ const fmt = (s: number) => {
  * server and reused. If the narrator is unavailable, falls back to the
  * device's own read-aloud voice.
  */
-export function ListenToGuide({ guideId, text }: { guideId: string; text: string }) {
+export function ListenToGuide({ guideId, text, compact = false }: { guideId: string; text: string; compact?: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'device'>('idle');
   const [playing, setPlaying] = useState(false);
@@ -82,7 +82,7 @@ export function ListenToGuide({ guideId, text }: { guideId: string; text: string
   };
 
   return (
-    <div className="mt-5 rounded-2xl border border-card-border bg-card p-3" role="group" aria-label="Listen to this guide">
+    <div className={compact ? 'mt-3' : 'mt-5 rounded-2xl border border-card-border bg-card p-3'} role="group" aria-label="Listen to this guide">
       <div className="flex items-center gap-2">
         {status === 'loading' ? (
           <div className="flex h-9 items-center gap-2 px-2 text-sm text-muted-foreground">
@@ -105,7 +105,7 @@ export function ListenToGuide({ guideId, text }: { guideId: string; text: string
             </Button>
           </>
         )}
-        {status === 'idle' && <span className="text-xs text-muted-foreground">Narrated in a calm voice</span>}
+        {status === 'idle' && !compact && <span className="text-xs text-muted-foreground">Narrated in a calm voice</span>}
       </div>
       {status === 'ready' && (
         <div className="mt-3 flex items-center gap-3 px-1">

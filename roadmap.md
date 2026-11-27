@@ -200,6 +200,9 @@
 - [x] Review all opening screens: 17 Moments, 62 Toolkit destinations, 43 practices and 32 Library guides at 390px and 1280px; fix off-screen dialog entrance, crowded practice title/close, accessible reflection controls and Library Back label; 308 checks pass
 - [ ] Complete every later exercise/guide/practice stage and save/read-back (blocked: full flow verification remains beyond the opening-screen audit; AI-backed flows currently blocked by workspace AI usage cap)
 - [ ] Electronic insurance claims (on hold by your choice; superbills stay)
+- [x] Sleep sounds (rain, ocean, forest, deep hum) and two spoken wind-downs in the Library, with volume and stop timer
+- [x] Narrator Listen button on every step of the newer Moments
+- [ ] Stripe card payments (paused until you say "stripe")
 
 ## Recommended next focus areas
 - [x] Library: Read / Listen / Do / Talk entry strip; every guide can be read aloud on-device

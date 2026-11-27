@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentHowTo } from '@/components/moments/MomentHowTo';
+import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { BreathingVisual } from '@/components/BreathingVisual';
@@ -169,6 +170,7 @@ export function GuidedStepsMoment({
                     <div className="min-w-0 flex-1">
                       <h2 className="font-display text-[19px] leading-snug text-foreground">{current.label}</h2>
                       <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{current.body}</p>
+                      <ListenToGuide compact key={`listen-${stage}`} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
                     </div>
                   </div>
 

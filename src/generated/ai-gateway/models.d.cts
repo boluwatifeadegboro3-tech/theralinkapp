@@ -90,6 +90,115 @@ export type $defs = Record<string, never>;
 export type operations = Record<string, never>;
 
 }
+/* MIT License
+
+Copyright (c) 2026 Elevenlabs.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */
+declare namespace ModelContract_f7b23527b809f441 {
+export type paths = Record<string, never>;
+export type webhooks = Record<string, never>;
+export interface components {
+    schemas: {
+        
+        AudioResponse: Blob;
+        MusicRequest: ({
+            composition_plan?: components["schemas"]["Request_MusicPrompt"] | components["schemas"]["Request_CompositionPlan"] | null;
+            finetune_id?: string | null;
+            force_instrumental?: boolean;
+            
+            model: "elevenlabs/music_v2";
+            music_length_ms?: number | null;
+            output_format?: ("auto" | "mp3_48000_128" | "mp3_48000_192" | "mp3_48000_240" | "mp3_48000_320" | "mp3_22050_32" | "mp3_24000_48" | "mp3_44100_32" | "mp3_44100_64" | "mp3_44100_96" | "mp3_44100_128" | "mp3_44100_192") | null;
+            prompt?: string | null;
+            seed?: number | null;
+            stream_format?: "audio" | null;
+        } & {
+            [key: string]: unknown;
+        }) & ({
+            prompt: string;
+        } | {
+            composition_plan: unknown;
+        });
+        Request_AudioRefChunk: {
+            range: components["schemas"]["Request_TimeRange"];
+            song_id: string;
+        } & {
+            [key: string]: unknown;
+        };
+        Request_CompositionPlan: {
+            chunks: (components["schemas"]["Request_GenerationChunkInput"] | components["schemas"]["Request_AudioRefChunk"])[];
+        } & {
+            [key: string]: unknown;
+        };
+        Request_GenerationChunkInput: {
+            condition_strength?: ("low" | "medium" | "high" | "xhigh") | unknown | null;
+            conditioning_ref?: components["schemas"]["Request_AudioRefChunk"] | null;
+            context_adherence?: ("low" | "medium" | "high") | unknown | null;
+            duration_ms: number;
+            negative_styles?: string[] | null;
+            positive_styles: string[];
+            text: string;
+        } & {
+            [key: string]: unknown;
+        };
+        Request_MusicPrompt: {
+            negative_global_styles: string[];
+            positive_global_styles: string[];
+            sections: components["schemas"]["Request_SongSection"][];
+        } & {
+            [key: string]: unknown;
+        };
+        Request_SectionSource: {
+            negative_ranges?: components["schemas"]["Request_TimeRange"][] | null;
+            range: components["schemas"]["Request_TimeRange"];
+            song_id: string;
+        } & {
+            [key: string]: unknown;
+        };
+        Request_SongSection: {
+            duration_ms: number;
+            lines: string[];
+            negative_local_styles: string[];
+            positive_local_styles: string[];
+            section_name: string;
+            source_from?: components["schemas"]["Request_SectionSource"] | null;
+        } & {
+            [key: string]: unknown;
+        };
+        Request_TimeRange: {
+            end_ms: number;
+            start_ms: number;
+        } & {
+            [key: string]: unknown;
+        };
+    };
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
+}
+export type $defs = Record<string, never>;
+export type operations = Record<string, never>;
+
+}
 declare module "@lovable.dev/ai-gateway" {
   interface GeneratedModelsBySurface {
     "chat-completions": "google/gemini-2.5-flash" | "google/gemini-2.5-flash-image" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3-pro-image" | "google/gemini-3.1-flash-image" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "openai/chat-latest" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.2" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra";
@@ -101,7 +210,7 @@ declare module "@lovable.dev/ai-gateway" {
     "embeddings": "google/gemini-embedding-001" | "google/gemini-embedding-2" | "openai/text-embedding-3-large" | "openai/text-embedding-3-small";
     "speech": "elevenlabs/eleven_multilingual_v2" | "google/gemini-2.5-flash-lite-preview-tts" | "google/gemini-2.5-flash-tts" | "google/gemini-2.5-pro-tts" | "google/gemini-3.1-flash-tts-preview" | "openai/gpt-4o-mini-tts";
     "transcription": "google/gemini-3.5-transcribe" | "openai/gpt-4o-mini-transcribe" | "openai/gpt-4o-transcribe";
-    "music": never;
+    "music": "elevenlabs/music_v2";
     "videos": "google/gemini-omni-1.1-flash" | "google/veo-3.1" | "google/veo-3.1-fast" | "google/veo-3.1-lite";
     "systemone": never;
     "live": never;
@@ -111,5 +220,11 @@ declare module "@lovable.dev/ai-gateway" {
   }
   interface SpeechResponseByModel {
     "elevenlabs/eleven_multilingual_v2": ModelContract_de9e2e869f087c3f.components["schemas"]["AudioResponse"];
+  }
+  interface MusicFieldsByModel {
+    "elevenlabs/music_v2": ModelContract_f7b23527b809f441.components["schemas"]["MusicRequest"];
+  }
+  interface MusicResponseByModel {
+    "elevenlabs/music_v2": ModelContract_f7b23527b809f441.components["schemas"]["AudioResponse"];
   }
 }

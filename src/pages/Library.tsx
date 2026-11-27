@@ -5,6 +5,7 @@ import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageC
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
 import { WaysToUse } from '@/components/library/WaysToUse';
+import { SleepSounds } from '@/components/library/SleepSounds';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -316,6 +317,7 @@ export default function Library() {
           </p>
         </div>
         <WaysToUse />
+        <SleepSounds />
         <NeedFinder
           heading="Tell us what you're going through"
           placeholder="For example: I can't sleep, or I feel on edge around people"
