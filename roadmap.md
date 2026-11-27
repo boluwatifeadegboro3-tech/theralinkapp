@@ -247,3 +247,11 @@
 - [x] Smoother screen changes on phones/tablets: removed the route-wide blank fade; phone/tablet flows checked without page errors
 - [x] Library short reads merged into one themed collection each; Toolkit cards made uniform
 - [x] Personal wellbeing story, consent-based recommendations, five quick Moment capture types saved and read back in History
+
+## Nov 27 plan (deeper Library, 4-week course)
+- [x] History/Toolkit tabs tidy, landing choices obvious, seamless sounds, fireplace fixed, Personalised suggestions setting
+- [ ] Daily practice uses the Library narrator voice
+- [ ] New themed collections (self-worth, trauma, grief, relationships, pressure list) with long reads; library-style Programmes shelf
+- [ ] 4-week "Easing pressure and overwhelm" course with daily homework + certificate, walked end to end
+- [ ] New Moments + Quick relief for the pressure list, help-first layout
+- [ ] Progress summary/Your life gated on real user-written evidence; chart fix
