@@ -20,6 +20,7 @@ import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { OppositeActionPlanner, LeavesOnAStream, ValuesCompass, JoyMenu, VagusNerveReset, TaskDeescalator } from './new-exercises';
 import { SleepWindDown } from './sleep';
 import { RejectionReframe } from './rejection';
+import { ButterflyTap, ParkTheWorry, OneSmallWin, ReachOutDraft } from './new-exercises/quickReliefExtra';
 
 export interface ToolDef {
   id: string;
@@ -62,6 +63,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'exposure-ladder', component: <ExposureLadder /> },
       { id: 'leaves-stream', component: <LeavesOnAStream /> },
       { id: 'rejection-reframe', component: <RejectionReframe /> },
+      { id: 'park-the-worry', component: <ParkTheWorry /> },
     ],
   },
   {
@@ -76,6 +78,7 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'self-soothing', component: <SelfSoothingKit /> },
       { id: 'opposite-action', component: <OppositeActionPlanner /> },
       { id: 'vagus-reset', component: <VagusNerveReset /> },
+      { id: 'butterfly-tap', component: <ButterflyTap /> },
     ],
   },
   {
@@ -89,6 +92,8 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'boundary-builder', component: <BoundaryBuilder /> },
       { id: 'joy-menu', component: <JoyMenu /> },
       { id: 'sleep-wind-down', component: <SleepWindDown /> },
+      { id: 'one-small-win', component: <OneSmallWin /> },
+      { id: 'reach-out', component: <ReachOutDraft /> },
     ],
   },
   {
@@ -212,7 +217,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
       'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
-      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step',
+      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step', 'butterfly-tap',
     ],
   },
   {
@@ -221,13 +226,13 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
     toolIds: [
       'thought-challenge', 'belief-examination', 'worry-tree',
       'exposure-ladder', 'rumination-timer', 'cognitive-distortions', 'leaves-stream',
-      'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check',
+      'thought-loop-break', 'self-doubt-steady', 'shame-ease', 'guilt-check', 'park-the-worry',
     ],
   },
   {
     id: 'running-empty',
     emoji: '🔋',
-    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift'],
+    toolIds: ['energy-audit', 'burnout-check', 'stress-response', 'behaviour-log', 'focus-block', 'joy-menu', 'task-deescalator', 'low-mood-lift', 'one-small-win'],
   },
   {
     id: 'new-habit',
@@ -237,7 +242,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
   {
     id: 'relationships',
     emoji: '🤝',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out'],
   },
   {
     id: 'therapy-prep',

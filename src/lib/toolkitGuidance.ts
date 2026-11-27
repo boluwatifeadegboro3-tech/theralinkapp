@@ -21,6 +21,10 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'safe-place': 'You feel overwhelmed and want a calm place in your mind to go to.',
   'self-soothing': 'You are upset and want a ready list of small comforts that work for you.',
   'opposite-action': 'A feeling is pushing you to do something unhelpful, like hiding away or snapping.',
+  'butterfly-tap': 'Your body feels anxious or jittery and you want something simple to do with your hands.',
+  'park-the-worry': 'A worry keeps interrupting you and you cannot sort it out right now.',
+  'one-small-win': 'You feel stuck or flat and everything on your list feels too big.',
+  'reach-out': 'You feel lonely or out of touch and want an easy way to reconnect.',
   'vagus-reset': 'Your body feels wired or on edge and you want to settle it without much thinking.',
   // Patterns
   'behaviour-log': 'Your mood is low and you have stopped doing things. Plan small activities that help.',
@@ -124,6 +128,12 @@ export const SKILL_WHEN_TO_USE: Record<string, string> = {
   'GIVE Skills': 'You want to keep a relationship strong during a tricky conversation.',
   'Reaching Out Message': 'You feel disconnected and want to get back in touch with someone.',
   'Validation Practice': 'Someone close to you is upset and you want to show you understand.',
+  'Coherent Breathing': 'You want a calm, steady rhythm, for example before bed or a hard conversation.',
+  'Feet on the Floor': 'You feel spaced out, panicky or far away and need something quick.',
+  'Name the Thinking Trap': 'A thought keeps upsetting you and you want to see it more fairly.',
+  'Pleasant Activity Plan': 'Your mood is low and you have stopped doing things you used to enjoy.',
+  'Hand on Heart': 'You are being hard on yourself or a feeling is heavy.',
+  'Small Thank You': 'You feel disconnected and want an easy way to reach out.',
 };
 
 /** Short plain-English line for each Daily practice category chip. */

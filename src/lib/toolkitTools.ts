@@ -25,7 +25,7 @@ export const TOOLKIT_TOOL_IDS = [
   // thinking
   'thought-challenge', 'belief-examination', 'worry-tree', 'exposure-ladder', 'leaves-stream', 'rejection-reframe',
   // emotions
-  'breathing', 'grounding', 'tipp', 'urge-surfing', 'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset',
+  'breathing', 'grounding', 'tipp', 'urge-surfing', 'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'butterfly-tap', 'park-the-worry', 'one-small-win', 'reach-out',
   // patterns
   'behaviour-log', 'rumination-timer', 'trigger-tracker', 'energy-audit', 'boundary-builder', 'joy-menu', 'sleep-wind-down',
   // psychoeducation

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CloudRain, Moon, Pause, Play, Trees, Waves, Wind, Feather } from 'lucide-react';
+import { CloudRain, Moon, Pause, Play, Trees, Waves, Wind, Feather, Music, Flame, Sparkles } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -11,6 +11,9 @@ export const SLEEP_TRACKS: Track[] = [
   { id: 'ocean', label: 'Night ocean', hint: 'Slow waves on the shore', icon: Waves, loop: true },
   { id: 'forest', label: 'Quiet forest', hint: 'Breeze and distant crickets', icon: Trees, loop: true },
   { id: 'brown', label: 'Deep hum', hint: 'Low, even sound to block noise', icon: Wind, loop: true },
+  { id: 'soft-piano', label: 'Soft piano', hint: 'Slow, sparse notes for winding down', icon: Music, loop: true },
+  { id: 'fireplace', label: 'Fireplace', hint: 'Crackling fire, wind outside', icon: Flame, loop: true },
+  { id: 'calm-focus', label: 'Calm focus', hint: 'Warm, steady tones for working or studying', icon: Sparkles, loop: true },
   { id: 'let-the-day-go', label: 'Let the day go', hint: 'Spoken wind-down, about 2 minutes', icon: Moon, loop: false },
   { id: 'body-scan-for-sleep', label: 'Body scan for sleep', hint: 'Spoken, head to toe, about 2 minutes', icon: Feather, loop: false },
 ];

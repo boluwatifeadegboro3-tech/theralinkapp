@@ -113,9 +113,6 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           </Button>
         ))}
       </div>
-      {category !== 'all' && (i18n.language ?? 'en').startsWith('en') && SKILL_CATEGORY_HINT[category] && (
-        <p className="-mt-2 mb-5 text-sm text-muted-foreground">{SKILL_CATEGORY_HINT[category]}.</p>
-      )}
 
       {isLoading ? (
         <div className="grid gap-4 md:grid-cols-2">
@@ -133,19 +130,33 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           )}
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2">
-          {filtered.map((skill) => (
-            <SkillCard
-              key={skill.id}
-              skill={skill}
-              practiceCount={getSkillPracticeCount(skill.id)}
-              confidence={getSkillConfidence(skill.id)}
-              onPractice={(item) => {
-                setSelectedSkill(item);
-                setIsModalOpen(true);
-              }}
-            />
-          ))}
+        <div className="space-y-8">
+          {CATEGORIES.filter((c) => c !== 'all').map((cat) => {
+            const group = filtered.filter((skill) => skill.category === cat);
+            if (group.length === 0) return null;
+            return (
+              <section key={cat} aria-labelledby={`skills-${cat}`}>
+                <div className="mb-3 border-b border-border/60 pb-2">
+                  <h3 id={`skills-${cat}`} className="text-base font-semibold text-foreground">{categoryLabel(t)[cat]} <span className="ml-1 text-xs font-normal tabular-nums text-muted-foreground">{group.length}</span></h3>
+                  {(i18n.language ?? 'en').startsWith('en') && SKILL_CATEGORY_HINT[cat] && <p className="mt-0.5 text-sm text-muted-foreground">{SKILL_CATEGORY_HINT[cat]}.</p>}
+                </div>
+                <div className="grid gap-4">
+                  {group.map((skill) => (
+                  <SkillCard
+                    key={skill.id}
+                    skill={skill}
+                    practiceCount={getSkillPracticeCount(skill.id)}
+                    confidence={getSkillConfidence(skill.id)}
+                    onPractice={(item) => {
+                      setSelectedSkill(item);
+                      setIsModalOpen(true);
+                    }}
+                  />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
 

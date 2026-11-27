@@ -47,6 +47,11 @@
             "title": "Rejection reframe",
             "description": "Separate what happened from the story you're telling yourself",
             "time": "5 min"
+          },
+          "park-the-worry": {
+            "title": "Park the worry",
+            "description": "Write it down and choose a time to come back to it",
+            "time": "3 min"
           }
         }
       },
@@ -94,6 +99,11 @@
             "title": "Body reset",
             "description": "Slow out-breaths, humming and orienting to calm your nervous system",
             "time": "3 min"
+          },
+          "butterfly-tap": {
+            "title": "Butterfly tap",
+            "description": "Slow alternating taps to settle an anxious body",
+            "time": "2 min"
           }
         }
       },
@@ -136,6 +146,16 @@
             "title": "Sleep wind-down",
             "description": "A short evening checklist to help your body settle for sleep",
             "time": "3 min"
+          },
+          "one-small-win": {
+            "title": "One small win",
+            "description": "Shrink a stuck day to one five-minute task",
+            "time": "5 min"
+          },
+          "reach-out": {
+            "title": "Reach out",
+            "description": "Draft a short, low-pressure message to someone",
+            "time": "4 min"
           }
         }
       },

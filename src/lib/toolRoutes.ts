@@ -95,6 +95,10 @@ const MAP: Record<string, ToolRouteEntry> = {
   values_compass: { itemKey: 'valuesCompass', route: '/tools?tool=values-compass', category: 'behaviourChange', isTool: true },
   joy_menu: { itemKey: 'joyMenu', route: '/tools?tool=joy-menu', category: 'burnout', isTool: true },
   leaves_on_stream: { itemKey: 'leavesOnStream', route: '/tools?tool=leaves-stream', category: 'thinking', isTool: true },
+  butterfly_tap: { itemKey: 'exercise', route: '/tools?tool=butterfly-tap', category: 'emotions', isTool: true },
+  park_the_worry: { itemKey: 'exercise', route: '/tools?tool=park-the-worry', category: 'thinking', isTool: true },
+  one_small_win: { itemKey: 'exercise', route: '/tools?tool=one-small-win', category: 'behaviourChange', isTool: true },
+  reach_out_draft: { itemKey: 'exercise', route: '/tools?tool=reach-out', category: 'relationships', isTool: true },
   // Not therapeutic tool work.
   focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };
