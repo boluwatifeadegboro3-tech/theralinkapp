@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle2, RotateCcw, ArrowRight, Users, Calendar, Clock } from 'lucide-react';
+import { CheckCircle2, RotateCcw, ArrowRight, Users, Calendar, Clock, Award } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { getRelatedCircleTopics, getCircleTopicLabel } from '@/lib/trackCircleMapping';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +30,8 @@ interface TrackCompletionScreenProps {
   onStartNext: (trackId: string) => void;
   onJoinCircle: () => void;
   onClose: () => void;
+  /** True only when every lesson of the programme is genuinely complete. */
+  allComplete?: boolean;
 }
 
 export function TrackCompletionScreen({
@@ -39,6 +41,7 @@ export function TrackCompletionScreen({
   onStartNext,
   onJoinCircle,
   onClose,
+  allComplete = false,
 }: TrackCompletionScreenProps) {
   const { t } = useTranslation('tracks');
   const [relatedCircle, setRelatedCircle] = useState<Circle | null>(null);
@@ -118,6 +121,20 @@ export function TrackCompletionScreen({
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
+          {allComplete && (
+            <Button className="w-full gap-2" onClick={async () => {
+              const { data: { user } } = await supabase.auth.getUser();
+              let name = '';
+              if (user) {
+                const { data } = await supabase.from('profiles').select('nickname').eq('id', user.id).maybeSingle();
+                name = (data as { nickname?: string } | null)?.nickname ?? '';
+              }
+              const { downloadCourseCertificate } = await import('@/lib/courseCertificate');
+              downloadCourseCertificate({ name, course: completedTrack.name, completedOn: new Date() });
+            }}>
+              <Award className="h-4 w-4" aria-hidden="true" /> Download your certificate
+            </Button>
+          )}
           <div className="p-4 bg-accent/30 rounded-lg text-center">
             <p className="text-sm text-foreground">
               {t('trackCompletionScreen.showingUpCounts')}

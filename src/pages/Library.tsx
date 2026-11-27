@@ -125,6 +125,7 @@ export default function Library() {
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
   const [section, setSection] = useState<'reads' | 'programmes'>(() => (new URLSearchParams(window.location.search).get('section') === 'programmes' ? 'programmes' : 'reads'));
   const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
+  const [lessonCounts, setLessonCounts] = useState<Record<string, number>>({});
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
   useEffect(() => {
@@ -133,6 +134,15 @@ export default function Library() {
       .select('id, name, description')
       .order('name')
       .then(({ data }) => setTracks(data ?? []));
+    supabase
+      .from('modules')
+      .select('track_id')
+      .eq('status', 'published')
+      .then(({ data }) => {
+        const counts: Record<string, number> = {};
+        for (const m of data ?? []) counts[m.track_id] = (counts[m.track_id] ?? 0) + 1;
+        setLessonCounts(counts);
+      });
   }, []);
 
   useEffect(() => {
@@ -217,7 +227,7 @@ export default function Library() {
   const allProgrammes = [
     ...featured,
     ...tracks.filter((tr) => !featuredIds.has(tr.id)).map((tr, i) => ({ ...tr, photo: EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] })),
-  ];
+  ].sort((a, b) => Number(/4-week/i.test(b.name)) - Number(/4-week/i.test(a.name)));
 
   const visibleGuides = activeCategory ? guidesInCategory(activeCategory) : [];
   const subtopics = activeCategory ? LIBRARY_SUBTOPICS[activeCategory] : undefined;
@@ -331,7 +341,7 @@ export default function Library() {
         {section === 'programmes' && (<>
         <p className="text-sm text-muted-foreground">Browse every programme here. The one you start becomes My programme in the menu, where you follow it lesson by lesson.</p>
         {allProgrammes.length > 0 && (
-          <ul className="grid gap-4 sm:grid-cols-2" aria-label={t('libraryPage.programsTitle')}>
+          <ul className="grid gap-5" aria-label={t('libraryPage.programsTitle')}>
             {allProgrammes.map((tr) => (
               <li key={tr.id}>
                 <Link
@@ -343,8 +353,14 @@ export default function Library() {
                   </div>
                   <div className="flex items-end justify-between gap-3 p-5">
                     <div className="min-w-0">
+                      {lessonCounts[tr.id] ? (
+                        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                          {/4-week/i.test(tr.name) ? '4 weeks · ' : ''}{lessonCounts[tr.id]} days · Course
+                        </p>
+                      ) : null}
                       <p className="font-display text-[22px] leading-tight text-foreground">{tr.name}</p>
-                      {tr.description && <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{tr.description}</p>}
+                      {tr.description && <p className="mt-2 text-sm leading-6 text-muted-foreground">{tr.description}</p>}
+                      <p className="mt-3 text-sm font-medium text-primary">See the course</p>
                     </div>
                     <ArrowRight className="h-5 w-5 shrink-0 text-foreground/70 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </div>

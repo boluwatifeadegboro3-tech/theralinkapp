@@ -549,6 +549,7 @@ export default function Tracks() {
         }}
         onJoinCircle={() => handleTrackCompletionAction('circle')}
         onClose={() => navigate('/dashboard')}
+        allComplete={getTrackModules(selectedTrack.id).length > 0 && getTrackModules(selectedTrack.id).every((m) => isModuleCompleted(m.id))}
       />
     );
   }
