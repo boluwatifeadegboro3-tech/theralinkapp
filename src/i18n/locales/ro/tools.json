@@ -1,0 +1,2071 @@
+{
+  "allToolsHub": {
+    "back": "Înapoi",
+    "allExercises": "Toate exercițiile",
+    "fromYourTherapist": "De la terapeutul tău",
+    "savedExercises": "Exerciții salvate",
+    "evidenceBasedSubtitle": "Exerciții bazate pe dovezi, folosite între ședințe",
+    "feedback": {
+      "question": "Ți-a fost de ajutor?",
+      "yes": "Da",
+      "somewhat": "Oarecum",
+      "no": "Nu",
+      "thanks": "Mulțumim că ne-ai spus."
+    },
+    "sections": {
+      "thinking": {
+        "label": "Gânduri",
+        "subtitle": "Lucrul cu gândurile, bazat pe CBT",
+        "info": "Instrumente bazate pe CBT pentru a identifica și reformula gândurile nefolositoare, convingerile de bază și tiparele de îngrijorare.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Provocarea gândurilor",
+            "description": "Identifică și reformulează tiparele de gândire negative",
+            "time": "3–5 min"
+          },
+          "belief-examination": {
+            "title": "Examinarea convingerilor",
+            "description": "Provoacă critica interioară dură și convingerile de bază",
+            "time": "5 min"
+          },
+          "worry-tree": {
+            "title": "Arborele îngrijorărilor",
+            "description": "Decide dacă o îngrijorare cere acțiune sau trebuie lăsată să plece",
+            "time": "3 min"
+          },
+          "exposure-ladder": {
+            "title": "Scara expunerii",
+            "description": "Înfruntă-ți treptat temerile, pas cu pas, urmărindu-ți progresul",
+            "time": "10 min"
+          },
+          "leaves-stream": {
+            "title": "Frunze pe un pârâu",
+            "description": "Privește gândurile cum trec, în loc să te cerți cu ele",
+            "time": "3 min"
+          },
+          "rejection-reframe": {
+            "title": "Reformularea respingerii",
+            "description": "Separă ce s-a întâmplat de povestea pe care ți-o spui",
+            "time": "5 min"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Emoții",
+        "subtitle": "Reglare și stabilizare",
+        "info": "Instrumente DBT și somatice pentru a regla emoțiile intense, a reduce suferința și a calma sistemul nervos.",
+        "tools": {
+          "breathing": {
+            "title": "Reglarea respirației",
+            "description": "Respirație ghidată pentru calmarea sistemului nervos",
+            "time": "2–5 min"
+          },
+          "grounding": {
+            "title": "Exercițiu de ancorare",
+            "description": "Metoda de ancorare senzorială 5-4-3-2-1",
+            "time": "3 min"
+          },
+          "tipp": {
+            "title": "Abilitatea TIPP",
+            "description": "Tehnică fiziologică DBT – reduce rapid emoțiile intense",
+            "time": "5 min"
+          },
+          "urge-surfing": {
+            "title": "Surfing pe impuls",
+            "description": "Treci de pofte fără să acționezi conform lor",
+            "time": "15 min"
+          },
+          "safe-place": {
+            "title": "Vizualizarea locului sigur",
+            "description": "Construiește un loc sigur în minte pentru momentele de copleșire",
+            "time": "5 min"
+          },
+          "self-soothing": {
+            "title": "Trusa de autoliniștire",
+            "description": "Meniu personalizat de adaptare, pe cele 5 simțuri, pentru momentele de suferință",
+            "time": "5 min"
+          },
+          "opposite-action": {
+            "title": "Acțiunea opusă",
+            "description": "Plănuiește un pas mic împotriva unui impuls nefolositor",
+            "time": "4 min"
+          },
+          "vagus-reset": {
+            "title": "Resetarea corpului",
+            "description": "Expirații lente, fredonat și orientare pentru a-ți calma sistemul nervos",
+            "time": "3 min"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Tipare",
+        "subtitle": "Conștientizare comportamentală",
+        "info": "Urmărește declanșatorii, comportamentele și tiparele zilnice ca să înțelegi ce îți determină reacțiile emoționale.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Jurnal de comportament",
+            "description": "Programează activități care aduc plăcere și sentimentul de stăpânire",
+            "time": "5 min"
+          },
+          "rumination-timer": {
+            "title": "Cronometrul ruminației",
+            "description": "Limitează gândurile excesive la un interval anume, apoi redirecționează-ți atenția",
+            "time": "10 min"
+          },
+          "trigger-tracker": {
+            "title": "Monitorul declanșatorilor",
+            "description": "Notează declanșatorii, emoțiile și reacțiile – observă tiparele în timp",
+            "time": "3 min"
+          },
+          "energy-audit": {
+            "title": "Auditul energiei",
+            "description": "Notează ce îți consumă și ce îți reface energia în fiecare zi",
+            "time": "5 min"
+          },
+          "boundary-builder": {
+            "title": "Constructorul de limite",
+            "description": "Definește, exersează și urmărește-ți limitele personale",
+            "time": "8 min"
+          },
+          "joy-menu": {
+            "title": "Meniul bucuriei",
+            "description": "O listă scurtă de lucruri care te înviorează, pregătită pentru zilele grele",
+            "time": "6 min"
+          },
+          "sleep-wind-down": {
+            "title": "Pregătirea pentru somn",
+            "description": "O scurtă listă de verificare pentru seară, care îți ajută corpul să se liniștească pentru somn",
+            "time": "3 min"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Psihoeducație",
+        "subtitle": "Să îți înțelegi mintea și corpul",
+        "info": "Explicații vizuale care te ajută să înțelegi ciclurile anxietății, distorsiunile cognitive, reacțiile la stres, stilurile de atașament și fereastra de toleranță.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Ciclul anxietății",
+            "description": "Înțelege bucla declanșator → evitare → întărire",
+            "time": "3 min"
+          },
+          "cognitive-distortions": {
+            "title": "Distorsiuni cognitive",
+            "description": "10 capcane frecvente ale gândirii, cu exemple și soluții",
+            "time": "5 min"
+          },
+          "stress-response": {
+            "title": "Reacția la stres",
+            "description": "Luptă, fugă, îngheț și conformare (fawn), explicate",
+            "time": "3 min"
+          },
+          "attachment-styles": {
+            "title": "Stiluri de atașament",
+            "description": "Tipare securizante, anxioase, evitante și dezorganizate",
+            "time": "4 min"
+          },
+          "window-of-tolerance": {
+            "title": "Fereastra de toleranță",
+            "description": "Zonele de hiper-/hipoactivare și cum să rămâi reglat",
+            "time": "3 min"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Schimbarea comportamentului",
+        "subtitle": "Construiește obiceiuri și urmărește obiective",
+        "info": "Instrumente pentru a construi obiceiuri zilnice, a stabili micro-obiective și a-ți urmări progresul spre o schimbare de comportament cu sens.",
+        "tools": {
+          "habit-tracker": {
+            "title": "Monitorul obiceiurilor",
+            "description": "Urmărește obiceiurile zilnice cu o grilă săptămânală de finalizare",
+            "time": "2 min"
+          },
+          "micro-goals": {
+            "title": "Micro-obiective",
+            "description": "Împarte obiectivele în pași mici – urmărește-ți progresul",
+            "time": "5 min"
+          },
+          "values-compass": {
+            "title": "Busola valorilor",
+            "description": "Compară ziua de azi cu ce contează pentru tine și alege un pas",
+            "time": "5 min"
+          },
+          "task-deescalator": {
+            "title": "Deblocarea",
+            "description": "Micșorează o sarcină pe care o tot amâni într-un prim pas de două minute",
+            "time": "3 min"
+          }
+        }
+      },
+      "safety": {
+        "label": "Planificarea siguranței",
+        "subtitle": "Sprijin și prevenție în situații de criză",
+        "info": "Planuri de siguranță structurate pentru momentele de criză și prevenirea recăderilor – ideal completate împreună cu terapeutul tău.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Plan de gestionare a crizei",
+            "description": "Plan de siguranță Stanley-Brown – sprijin structurat în criză",
+            "time": "15 min"
+          },
+          "relapse-prevention": {
+            "title": "Plan de prevenire a recăderii",
+            "description": "Identifică declanșatorii, semnele de avertizare și strategiile de adaptare",
+            "time": "10 min"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Pregătire",
+        "subtitle": "Conștientizare între ședințe",
+        "info": "Pregătește-te pentru ședințele de terapie și reflectează asupra săptămânii – terapeutul tău poate vedea notițele de pregătire.",
+        "tools": {
+          "session-prep": {
+            "title": "Pregătirea ședinței",
+            "description": "Pregătește notițe pentru următoarea ședință de terapie – terapeutul le poate vedea",
+            "time": "5 min"
+          },
+          "weekly-reflection": {
+            "title": "Reflecția săptămânală",
+            "description": "Trei întrebări pentru a încheia săptămâna cu intenție",
+            "time": "5 min"
+          },
+          "worry-time": {
+            "title": "Planificatorul timpului pentru îngrijorări",
+            "description": "Limitează îngrijorarea la un interval stabilit, ca să nu preia controlul",
+            "time": "5 min"
+          },
+          "change-readiness": {
+            "title": "Pregătirea pentru schimbare",
+            "description": "Identifică etapa schimbării în care te afli și ce te ajută să mergi înainte",
+            "time": "10 min"
+          },
+          "communication-templates": {
+            "title": "Replici pentru comunicare",
+            "description": "Replici gata pregătite pentru conversații dificile",
+            "time": "5 min"
+          },
+          "social-confidence": {
+            "title": "Monitorul încrederii sociale",
+            "description": "Stabilește și urmărește mici provocări de expunere socială",
+            "time": "5 min"
+          }
+        }
+      },
+      "quick": {
+        "label": "Sprijin rapid",
+        "subtitle": "Sub 5 minute",
+        "info": "Instrumente cu acces rapid pentru momentele în care ai nevoie de sprijin imediat – resetări prin respirație, cronometre de concentrare și verificări ale burnoutului.",
+        "tools": {
+          "reset": {
+            "title": "Resetare de 2 minute",
+            "description": "Calm rapid – respirație și ancorare combinate",
+            "time": "2 min"
+          },
+          "focus-block": {
+            "title": "Bloc de concentrare",
+            "description": "Muncă profundă în stil Pomodoro, cu un jurnal al distragerilor",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Diagnosticul burnoutului",
+            "description": "Măsoară burnoutul pe 3 dimensiuni clinice",
+            "time": "5 min"
+          },
+          "panic-reset": {
+            "title": "Resetarea panicii",
+            "description": "Încetinește un val de panică prin respirație ritmată și cuvinte liniștitoare",
+            "time": "3 min"
+          },
+          "racing-heart-reset": {
+            "title": "Resetare pentru inima care bate repede",
+            "description": "Readu pas cu pas o inimă care bate puternic la un ritm liniștit",
+            "time": "3 min"
+          },
+          "sensory-reset": {
+            "title": "Prea mult zgomot sau prea multă lumină",
+            "description": "Redu stimulii și liniștește-te când totul pare prea zgomotos",
+            "time": "3 min"
+          },
+          "anger-cool-down": {
+            "title": "Domolește furia",
+            "description": "Lasă un val de furie să treacă înainte să acționezi",
+            "time": "90 s"
+          },
+          "restless-release": {
+            "title": "Eliberarea neliniștii din corp",
+            "description": "Scoate în siguranță energia neliniștită din corp",
+            "time": "3 min"
+          },
+          "cant-sleep-settle": {
+            "title": "Liniștire pentru somn",
+            "description": "Liniștește o minte agitată când nu poți adormi",
+            "time": "5 min"
+          },
+          "overwhelm-reset": {
+            "title": "Prea mult deodată",
+            "description": "Redu o grămadă de presiuni la un singur pas următor",
+            "time": "3 min"
+          },
+          "come-back-to-now": {
+            "title": "Revino în încăpere",
+            "description": "Simte-te din nou prezent când totul pare departe",
+            "time": "3 min"
+          },
+          "numb-reconnect": {
+            "title": "Când nu simți nimic",
+            "description": "Trezește-ți cu blândețe simțurile când te simți plat sau amorțit",
+            "time": "3 min"
+          },
+          "thought-loop-break": {
+            "title": "Rupe o buclă de gânduri",
+            "description": "Ieși din gândurile excesive și revino în ziua ta",
+            "time": "3 min"
+          },
+          "self-doubt-steady": {
+            "title": "Liniștește îndoiala de sine",
+            "description": "Răspunde vocii interioare dure cu ceva mai corect",
+            "time": "3 min"
+          },
+          "low-mood-lift": {
+            "title": "Ridică o dispoziție apăsătoare",
+            "description": "Un pas mic și blând când totul pare greu",
+            "time": "3 min"
+          },
+          "lonely-ease": {
+            "title": "Alină singurătatea",
+            "description": "Un mod blând de a te simți din nou conectat",
+            "time": "3 min"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Evaluări clinice",
+        "subtitle": "Screeninguri validate de sănătate mintală",
+        "info": "Evaluări standardizate și validate clinic (PHQ-9, GAD-7, CORE-10 și altele) pentru a-ți măsura sănătatea mintală în timp.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9 – Depresie",
+            "description": "Verifică dispoziția scăzută, oboseala și pierderea interesului din ultimele două săptămâni. Folosește-l ca să vezi dacă perioadele grele se ameliorează.",
+            "time": "2–3 min"
+          },
+          "gad7": {
+            "title": "GAD-7 – Anxietate",
+            "description": "Verifică îngrijorarea, tensiunea și senzația de neliniște din ultimele două săptămâni. Folosește-l ca să urmărești anxietatea în timp.",
+            "time": "2 min"
+          },
+          "who5": {
+            "title": "WHO-5 – Stare de bine",
+            "description": "Cinci întrebări rapide despre calm, energie și interesul pentru viața de zi cu zi. O verificare regulată bună. Un scor mai mare este mai bun.",
+            "time": "2 min"
+          },
+          "dass21": {
+            "title": "DASS-21 – Depresie, anxietate și stres",
+            "description": "O privire mai detaliată atunci când stresul, dispoziția scăzută și tensiunea se amestecă. Oferă un rezultat separat pentru fiecare.",
+            "time": "5 min"
+          },
+          "core10": {
+            "title": "CORE-10 – Distres psihologic",
+            "description": "Verifică distresul general și cum faci față de la o zi la alta. Utilizat pe scară largă în terapia din Regatul Unit.",
+            "time": "3 min"
+          },
+          "ors": {
+            "title": "ORS – Scala de evaluare a rezultatelor",
+            "description": "Cum îți merg viața personală, relațiile și rutina. Cel mai bine se completează înainte de o ședință de terapie.",
+            "time": "1 min"
+          },
+          "srs": {
+            "title": "SRS – Scala de evaluare a ședinței",
+            "description": "Cum ai simțit ultima ședință de terapie: dacă ai fost ascultat, obiectivele și abordarea. Cel mai bine se completează imediat după o ședință.",
+            "time": "1 min"
+          },
+          "assessment-history": {
+            "title": "Vezi istoricul evaluărilor",
+            "description": "Vezi rezultatele anterioare alăturate, ca să observi cum s-au schimbat lucrurile.",
+            "time": ""
+          }
+        }
+      }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Anxios chiar acum",
+        "subtitle": "Calmează-ți corpul și mintea",
+        "info": "Instrumente de respirație, ancorare și reglare pentru momentele în care te lovește anxietatea sau panica."
+      },
+      "thought-loop": {
+        "label": "Blocat într-un gând",
+        "subtitle": "Examinează-l și reformulează-l",
+        "info": "Instrumente bazate pe CBT pentru a surprinde, a provoca și a lucra cu gândurile nefolositoare sau repetitive."
+      },
+      "running-empty": {
+        "label": "Fără energie",
+        "subtitle": "Observă-ți și reconstruiește-ți energia",
+        "info": "Instrumente pentru a recunoaște burnoutul, a urmări ce te consumă și ce te reface și a-ți proteja timpul de concentrare."
+      },
+      "new-habit": {
+        "label": "Construiesc un obicei nou",
+        "subtitle": "Schimbări mici și constante",
+        "info": "Urmărește obiceiurile și obiectivele și verifică cât de pregătit te simți pentru o schimbare la care lucrezi."
+      },
+      "relationships": {
+        "label": "Relații și exprimarea de sine",
+        "subtitle": "Limite și comunicare",
+        "info": "Instrumente pentru a stabili limite, a te pregăti pentru conversații dificile și a-ți construi încrederea socială."
+      },
+      "therapy-prep": {
+        "label": "Pregătirea pentru terapie",
+        "subtitle": "Conștientizare între ședințe",
+        "info": "Pregătește-te pentru ședințe, reflectează asupra săptămânii și urmărește declanșatorii și îngrijorările între întâlniri."
+      },
+      "safety-planning": {
+        "label": "Planificarea siguranței",
+        "subtitle": "Pentru momentele mai grele",
+        "info": "Un plan de gestionare și un plan de prevenire a recăderii, pregătite înainte ca lucrurile să devină grele."
+      },
+      "check-in-self": {
+        "label": "Check-in cu tine",
+        "subtitle": "Seturi scurte de întrebări folosite în îngrijirea sănătății mintale. Fiecare dă un număr unei părți din felul în care îți merge, ca să poți compara în timp. Rezultatele rămân private, doar pentru tine și pentru terapeutul tău, dacă ești conectat.",
+        "info": "Acestea sunt chestionare standard, nu un diagnostic. Alege-l pe cel care se potrivește cu ce vrei să urmărești și repetă-l la câteva săptămâni ca să vezi schimbarea."
+      },
+      "sleep-difficulties": {
+        "label": "Probleme cu somnul",
+        "subtitle": "Liniștește-ți corpul și mintea pentru noapte",
+        "info": "O scurtă listă de verificare pentru seară, bazată pe obiceiurile din spatele celei mai eficiente abordări nemedicamentoase a somnului slab."
+      },
+      "rejection": {
+        "label": "Gestionarea respingerii",
+        "subtitle": "Durerea este reală, dar povestea nu este întotdeauna adevărată",
+        "info": "Separă ce s-a întâmplat de fapt de povestea pe care ți-o spune mintea despre ce înseamnă."
+      }
+    }
+  },
+  "habitTracker": {
+    "title": "Monitorul obiceiurilor",
+    "description": "Construiește obiceiuri zilnice constante. Bifează fiecare zi ca să îți vezi progresul săptămânal.",
+    "addPlaceholder": "ex. iau medicamentele, merg pe jos 15 min...",
+    "emptyState": "Adaugă primul obicei mai sus ca să începi urmărirea",
+    "habitColumn": "Obicei",
+    "habitAdded": "Obicei adăugat",
+    "habitRemoved": "Obicei eliminat",
+    "toastSaveFailedTitle": "Modificarea nu a putut fi salvată",
+    "howToSummary": "Urmărește obiceiuri zilnice mici și vezi cum îți crește consecvența pe parcursul săptămânii. Grila îți face seria vizibilă, ca să îți fie mai ușor să continui.",
+    "howToSteps": [
+      "Adaugă un obicei pe care vrei să îl construiești. Păstrează-l mic și specific.",
+      "Atinge căsuța pentru ziua de azi de fiecare dată când îl faci.",
+      "Privește înapoi la întreaga săptămână ca să îți vezi tiparul, nu doar ziua de azi.",
+      "Elimină un obicei oricând nu mai corespunde nevoilor tale."
+    ]
+  },
+  "microTaskGoals": {
+    "title": "Micro-obiective",
+    "description": "Stabilește un obiectiv și împarte-l în pași mici. Victoriile mici creează avânt.",
+    "goalPlaceholder": "ex. îmbunătățesc rutina de somn",
+    "taskPlaceholder": "Adaugă o micro-sarcină...",
+    "emptyState": "Creează primul tău obiectiv ca să începi",
+    "goalCompleted": "🎉 Obiectiv atins!",
+    "howToSummary": "Împarte un obiectiv mai mare în sarcini mici pe care le poți bifa cu adevărat. Avântul vine din finalizarea lucrurilor mici, nu din mărimea obiectivului.",
+    "howToSteps": [
+      "Numește un obiectiv spre care lucrezi.",
+      "Împarte-l în câteva sarcini mici și concrete. Suficient de mici încât să le termini dintr-o singură încercare.",
+      "Bifează sarcinile pe măsură ce le finalizezi și urmărește cum se umple bara de progres.",
+      "Adaugă mai multe sarcini pe măsură ce obiectivul evoluează; e în regulă să ajustezi pe parcurs."
+    ]
+  },
+  "exposureLadder": {
+    "title": "Scara expunerii",
+    "description": "Înfruntă treptat situațiile de care te temi, începând cu cele care provoacă cea mai mică anxietate și ajungând la cele care provoacă cea mai mare.",
+    "addStep": "Adaugă un pas",
+    "placeholder": "Descrie situația de care te temi...",
+    "intensityLabel": "Intensitate",
+    "markSuccess": "Marchează ca încercare reușită",
+    "recordAttempt": "Înregistrează încercarea",
+    "emptyState": "Niciun element încă. Adaugă prima ta teamă ca să începi.",
+    "overallProgress": "Progres general",
+    "leastScary": "Cel mai puțin înfricoșător",
+    "mostScary": "Cel mai înfricoșător",
+    "howToUse": "Cum se folosește:",
+    "howToSummary": "Construiește-ți ierarhia temerilor de la cea mai ușoară la cea mai grea, apoi exersează urcând pe ea.",
+    "howToSteps": [
+      "Adaugă situațiile care declanșează anxietate, evaluate de la 1 la 10.",
+      "Începe să exersezi cu elementele de cea mai mică intensitate.",
+      "Înregistrează fiecare încercare, fie că a reușit sau nu.",
+      "Urcă pe scară pe măsură ce îți construiești încrederea."
+    ],
+    "added": "Adăugat pe scara ta",
+    "greatProgress": "Progres excelent! 🎉",
+    "everyAttempt": "Fiecare încercare construiește putere",
+    "cancel": "Anulează",
+    "toastAddFailedTitle": "Elementul nu a putut fi adăugat",
+    "toastRecordFailedTitle": "Încercarea nu a putut fi înregistrată",
+    "toastDeleteFailedTitle": "Ștergerea a eșuat"
+  },
+  "thoughtChallenger": {
+    "title": "Provocarea gândurilor",
+    "description": "Provoacă tiparele de gândire nefolositoare cu ajutorul tehnicilor CBT.",
+    "toastSaveFailedTitle": "Salvarea a eșuat",
+    "emotionPlaceholder": "Sau scrie propria emoție...",
+    "evidenceForPlaceholder": "Ce fapte sau experiențe susțin acest gând? Fii sincer...",
+    "evidenceAgainstPlaceholder": "Ce dovezi contrazic acest gând? Gândește-te la...",
+    "balancedPlaceholder": "Scrie o versiune mai echilibrată și mai realistă a gândului...",
+    "prev": "Anterior",
+    "next": "Următorul",
+    "back": "Înapoi",
+    "cancel": "Anulează",
+    "cancelConfirmTitle": "Renunți la această provocare a gândului?",
+    "cancelConfirmDescription": "Ce ai scris până acum (situația, gândul, eventualele dovezi) se va pierde. Acțiunea nu poate fi anulată.",
+    "cancelConfirmKeepGoing": "Continuă",
+    "cancelConfirmDiscard": "Renunță",
+    "history": "Provocări anterioare",
+    "guidingQuestions": "Întrebări de ghidare",
+    "saved": "Provocarea gândului a fost salvată!",
+    "newChallenge": "Provocare nouă",
+    "saveComplete": "Salvează și finalizează",
+    "howItWorks": "Cum funcționează",
+    "howToSummary": "Când un gând anxios pare copleșitor, acest instrument te ghidează să îl examinezi obiectiv (găsind dovezi pentru și împotriva lui), ca să ajungi la o perspectivă mai echilibrată.",
+    "howToSteps": [
+      "Notează situația și gândul automat exact așa cum ți-a venit.",
+      "Numește emoția și cât de intensă a fost.",
+      "Enumeră dovezile care susțin gândul, apoi pe cele care îl contrazic.",
+      "Scrie o versiune mai echilibrată și mai realistă a gândului.",
+      "Evaluează cât de intens este sentimentul acum, după ce l-ai provocat."
+    ],
+    "intensityLabel": "Intensitate",
+    "guidingQuestionsList": [
+      "Ce i-aș spune unui prieten aflat în această situație?",
+      "Am mai gestionat situații asemănătoare înainte?",
+      "Gândesc în termeni de „totul sau nimic”?",
+      "Care este, în mod realist, cel mai rău lucru care s-ar putea întâmpla?"
+    ],
+    "feelNowLabel": "Cum te simți acum?",
+    "reducedIntensity": "Ți-ai redus intensitatea emoțională cu {{points}} puncte!",
+    "thoughtLabel": "Gând:",
+    "balancedLabel": "Echilibrat:",
+    "steps": [
+      {
+        "title": "Situația",
+        "prompt": "Ce s-a întâmplat? Descrie pe scurt situația."
+      },
+      {
+        "title": "Gândul automat",
+        "prompt": "Ce gând ți-a venit în minte?"
+      },
+      {
+        "title": "Emoția",
+        "prompt": "Ce emoție ai simțit? Cât de intensă a fost?"
+      },
+      {
+        "title": "Dovezi pentru",
+        "prompt": "Ce dovezi susțin acest gând?"
+      },
+      {
+        "title": "Dovezi împotrivă",
+        "prompt": "Ce dovezi contrazic acest gând?"
+      },
+      {
+        "title": "Gândul echilibrat",
+        "prompt": "Care este un mod mai echilibrat de a vedea asta?"
+      }
+    ],
+    "commonEmotions": [
+      "Anxios",
+      "Trist",
+      "Furios",
+      "Frustrat",
+      "Copleșit",
+      "Fără speranță",
+      "Vinovat",
+      "Rușinat",
+      "Singur",
+      "Speriat"
+    ]
+  },
+  "worryTimeScheduler": {
+    "title": "Planificatorul timpului pentru îngrijorări",
+    "description": "Lasă-ți îngrijorările aici și procesează-le în timpul programat pentru îngrijorări.",
+    "worryPlaceholder": "Ce te îngrijorează?",
+    "processPlaceholder": "Poți acționa în privința acestei îngrijorări? Ce poți face?",
+    "worryParked": "Îngrijorare pusă deoparte!",
+    "worryParkedDesc": "O poți procesa în timpul programat pentru îngrijorări.",
+    "worryProcessed": "Îngrijorare procesată!",
+    "worryProcessedDesc": "Bravo că ai lucrat cu ea.",
+    "parkedWorries": "Îngrijorări puse deoparte",
+    "scheduleTime": "Programează timpul pentru îngrijorări",
+    "process": "Procesează",
+    "park": "Pune deoparte această îngrijorare",
+    "addWorry": "Adaugă o îngrijorare de procesat mai târziu",
+    "processTitle": "Procesează această îngrijorare",
+    "whatDecided": "Ce ai decis/ce ți-ai dat seama?",
+    "markProcessed": "Marchează ca procesată",
+    "cancel": "Anulează",
+    "parkWorryBtn": "Pune deoparte îngrijorarea",
+    "pendingCount": "În așteptare ({{count}})",
+    "addedOn": "Adăugată pe {{date}}",
+    "processedCount": "Procesate ({{count}})",
+    "revisitLabel": "Când vrei să revii la ea?",
+    "revisitOption": {
+      "in1Hour": "Peste 1 oră",
+      "in2Hours": "Peste 2 ore",
+      "thisEvening": "Diseară",
+      "tomorrowMorning": "Mâine dimineață"
+    },
+    "revisitAt": "Revino pe {{date}}",
+    "notUntil": "Nu înainte de {{date}}. O poți procesa totuși mai devreme, dacă ai nevoie.",
+    "toastSaveFailedTitle": "Nu s-a putut salva",
+    "howToSummary": "În loc să alungi o îngrijorare sau să rămâi blocat în ea, pune-o deoparte pentru un moment anume. Asta îi dă minții permisiunea să se oprească acum, știind că vei reveni la ea.",
+    "howToSteps": [
+      "Notează îngrijorarea și alege când vei reveni la ea.",
+      "Las-o deoparte până vine momentul respectiv. Ai programat-o deja.",
+      "Când vine momentul, deschide-o și decide ce să faci, dacă e cazul.",
+      "Marchează-o ca procesată după ce te-ai gândit la ea."
+    ]
+  },
+  "energyAudit": {
+    "title": "Auditul energiei",
+    "description": "Urmărește ce îți consumă și ce îți reface energia de-a lungul zilei.",
+    "drains": "Consumatori de energie",
+    "gains": "Surse de energie",
+    "customDrainPlaceholder": "Alt consumator...",
+    "customGainPlaceholder": "Altă sursă...",
+    "saved": "Auditul energiei a fost salvat!",
+    "savedDesc": "Verifică-ți tiparele în timp.",
+    "cognitiveLoad": "Încărcare cognitivă",
+    "decisions": "Decizii luate",
+    "toastSaveFailedTitle": "Auditul nu a putut fi salvat",
+    "howToSummary": "Un mod rapid de a vedea ce îți consumă energia azi și ce ți-o redă.",
+    "howToSteps": [
+      "Enumeră ce îți consumă energia chiar acum, lucruri mari sau mici.",
+      "Enumeră ce îți reface energia sau ți-o dă.",
+      "Salvează auditul de azi ca să îți vezi echilibrul energetic.",
+      "Revino zilnic ca să observi tiparele legate de ce te consumă sau te ajută."
+    ],
+    "energyBalance": "Echilibrul energetic"
+  },
+  "behavioralActivation": {
+    "title": "Jurnal de activare comportamentală",
+    "description": "Programează și urmărește activități care îți îmbunătățesc dispoziția, ca să combați depresia.",
+    "activityPlaceholder": "Sau adaugă una proprie...",
+    "activityAdded": "Activitate adăugată!",
+    "activityAddedDesc": "Finalizeaz-o și evaluează cum te-ai simțit.",
+    "niceWork": "Foarte bine!",
+    "activityLogged": "Activitate înregistrată.",
+    "pleasureRating": "Plăcere",
+    "masteryRating": "Stăpânire",
+    "suggested": "Activități sugerate",
+    "cardTitle": "Activare comportamentală",
+    "cardDescription": "Programează activități cu sens și urmărește cum îți influențează dispoziția.",
+    "suggestedActivitiesList": [
+      "Fă o plimbare scurtă",
+      "Sună un prieten",
+      "Gătește o masă",
+      "Citește 10 minute",
+      "Ascultă muzică",
+      "Întinderi/yoga",
+      "Fă ordine într-un loc",
+      "Fă un duș",
+      "Stai afară",
+      "Scrie în jurnal"
+    ],
+    "quickPicksLabel": "Alegeri rapide:",
+    "addBtn": "Adaugă",
+    "planActivityBtn": "Plănuiește o activitate",
+    "plannedActivitiesHeading": "Activități planificate",
+    "addedOn": "Adăugată pe {{date}}",
+    "doneBtn": "Gata",
+    "completedCount": "Finalizate ({{count}})",
+    "pleasureScore": "Plăcere: {{score}}/10",
+    "masteryScore": "Stăpânire: {{score}}/10",
+    "rateActivityHeading": "Evaluează: {{activity}}",
+    "howDidItGo": "Cum a mers?",
+    "pleasureHint": "Cât de plăcut a fost?",
+    "masteryHint": "Cât de împlinit te simți?",
+    "toastSaveFailedTitle": "Nu s-a putut salva",
+    "howToSummary": "Activarea comportamentală combate dispoziția scăzută prin programarea unor activități care aduc plăcere sau un sentiment de realizare. Chiar înainte să te simți motivat să le faci.",
+    "howToSteps": [
+      "Alege o activitate din alegerile rapide sau adaugă una proprie. Și ceva mic contează.",
+      "Fă activitatea chiar și fără motivație. De obicei, acțiunea vine înaintea motivației, nu după ea.",
+      "După aceea, evaluează câtă plăcere și stăpânire ți-a adus. Așa construiești dovezi reale despre ce te ajută.",
+      "Verifică lista de activități finalizate când nu ai idei despre ce să încerci în continuare."
+    ]
+  },
+  "focusBlock": {
+    "title": "Planificatorul blocurilor de concentrare",
+    "description": "Structurează sesiunile de concentrare cu pauze incluse, ca să îți gestionezi atenția.",
+    "completedPlaceholder": "Descrie ce ai finalizat…",
+    "distractionPlaceholder": "Ce îți distrage atenția?",
+    "start": "Începe concentrarea",
+    "pause": "Pauză",
+    "resume": "Reia",
+    "reset": "Resetează",
+    "focusTime": "Timp de concentrare",
+    "breakTime": "Timp de pauză",
+    "distractions": "Distrageri",
+    "toastSavedTitle": "Blocul de concentrare a fost salvat",
+    "toastSaveFailedTitle": "Nu s-a putut salva",
+    "howToSummary": "Alege o singură sarcină și un interval de timp, apoi protejează-l. Distragerile sunt notate în loc să le dai curs, ca să nu te scoată din starea de flux.",
+    "howToSteps": [
+      "Numește singura sarcină pe care te vei concentra și alege o durată.",
+      "Pornește blocul și lucrează doar la acea sarcină.",
+      "Când ceva îți distrage atenția, notează-l în lista de distrageri în loc să te oprești să te ocupi de el.",
+      "La final, evaluează-ți concentrarea și notează ce ai realizat."
+    ],
+    "durationLabel": "Durată"
+  },
+  "ruminationTimer": {
+    "title": "Cronometrul ruminației",
+    "description": "Stabilește o limită de timp pentru îngrijorare, apoi exersează să lași gândurile să plece.",
+    "timesUp": "Timpul a expirat!",
+    "timesUpDesc": "Timpul dedicat îngrijorării s-a încheiat.",
+    "addTopic": "Adaugă un subiect",
+    "addTopicDesc": "La ce vrei să te gândești în acest timp?",
+    "sessionSaved": "Sesiune salvată!",
+    "sessionSavedDesc": "Îți construiești tipare de gândire mai sănătoase.",
+    "insightPlaceholder": "Ai ajuns la vreo concluzie? Poți acționa în privința acestei îngrijorări?",
+    "thoughtPlaceholder": "Notează ce ai în minte...",
+    "howToSummary": "Dă-ți voie să te gândești la o îngrijorare. Dar doar pentru un timp stabilit. Așa ruminația rămâne limitată, în loc să îți acapareze întreaga zi.",
+    "howToSteps": [
+      "Numește gândul sau îngrijorarea concretă asupra căreia vrei să te concentrezi.",
+      "Pornește cronometrul și lasă-te să te gândești complet la ea. Fără să judeci, fără să rezolvi, doar gândindu-te.",
+      "Când timpul expiră, oprește-te și notează orice concluzie înainte să mergi mai departe.",
+      "Dacă îngrijorarea revine mai târziu, amintește-ți că i-ai acordat deja timpul ei."
+    ],
+    "youThoughtAbout": "Te-ai gândit la:",
+    "focusingOn": "Te concentrezi pe:"
+  },
+  "worryTree": {
+    "title": "Arborele îngrijorărilor",
+    "description": "Un arbore de decizie care te ajută să procesezi eficient îngrijorările.",
+    "worryPlaceholder": "Mă îngrijorează...",
+    "actionableMessage": "Ai făcut un plan. Acum fă primul pas mic.",
+    "releaseMessage": "Ai ales să lași să plece ce nu poți controla. Asta cere putere.",
+    "isActionable": "Poți acționa în privința ei?",
+    "yes": "Da",
+    "no": "Nu",
+    "whatCanYouDo": "Ce poți face în privința ei?",
+    "startOver": "Ia-o de la capăt",
+    "identifyHeading": "Ce ai în minte?",
+    "identifySubheading": "Notează îngrijorarea care îți ocupă spațiul mental",
+    "continueBtn": "Continuă",
+    "actionableHeading": "Poți face ceva în privința ei?",
+    "actionableSubheading": "Există vreo acțiune aflată sub controlul tău?",
+    "yesICanAct": "Da, pot acționa",
+    "planConcreteSteps": "Plănuiește pași concreți",
+    "noICant": "Nu, nu pot",
+    "practiceLettingGo": "Exersează lăsarea să plece",
+    "back": "Înapoi",
+    "actionPlanHeading": "Ce poți face?",
+    "actionPlanSubheading": "Notează acțiuni specifice pe care le poți face și când",
+    "actionPlanPlaceholder": "1. Voi...\n2. Până când:\n3. Primul pas mic:",
+    "complete": "Finalizează",
+    "letGoHeading": "Alege o strategie de lăsare să plece",
+    "letGoSubheading": "Pentru că nu poți controla asta, cum o vei lăsa să plece?",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Acceptă incertitudinea",
+        "description": "Recunoaște că unele lucruri sunt în afara controlului tău"
+      },
+      "distract": {
+        "label": "Distragere sănătoasă",
+        "description": "Redirecționează-ți atenția către ceva captivant"
+      },
+      "ground": {
+        "label": "Revino în prezent",
+        "description": "Folosește ancorarea ca să revii în acum"
+      },
+      "schedule": {
+        "label": "Programează timpul pentru îngrijorări",
+        "description": "Stabilește un moment anume în care să revii la această îngrijorare"
+      }
+    },
+    "wellDone": "Foarte bine!",
+    "workThroughAnother": "Lucrează cu o altă îngrijorare",
+    "toastSavedTitle": "Sesiune salvată",
+    "toastSavedDescription": "Reflecția ta din arborele îngrijorărilor a fost salvată.",
+    "howToSummary": "Sortează o îngrijorare în ceva asupra căruia poți acționa sau ceva ce trebuie să lași să plece, folosind metoda clasică a arborelui îngrijorărilor.",
+    "howToSteps": [
+      "Numește îngrijorarea în care te-ai blocat.",
+      "Întreabă-te: pot face de fapt ceva în privința asta?",
+      "Dacă da, fă un mic plan de acțiune. Dacă nu, exersează să o lași să plece.",
+      "Observă cum te simți după ce ai sortat-o, în oricare dintre variante."
+    ],
+    "scheduleThisWorry": "Programează această îngrijorare"
+  },
+  "rejectionReframe": {
+    "title": "Reformularea respingerii",
+    "description": "Separă ce s-a întâmplat de povestea pe care ți-o spui, apoi testează acea poveste.",
+    "whatHappenedHeading": "Ce s-a întâmplat?",
+    "whatHappenedSubheading": "Doar faptele, fără sensul pe care încă nu i l-ai dat.",
+    "whatHappenedPlaceholder": "ex. Nu mi-a răspuns la mesaj / Nu am primit jobul / Mi-a spus nu când am întrebat",
+    "howToSummary": "Respingerea vine adesea cu o poveste care merge mai departe decât faptele – „nimeni nu mă vrea”, „voi fi mereu singur”. Acest instrument separă ce s-a întâmplat de acea poveste, apoi o testează.",
+    "howToSteps": [
+      "Descrie ce s-a întâmplat de fapt, fără să interpretezi încă.",
+      "Observă povestea pe care ți-o spune mintea despre ce înseamnă asta.",
+      "Testează povestea: ce i-ai spune unui prieten aflat în această situație? A existat un moment în care nu s-a dovedit adevărată?"
+    ],
+    "continueBtn": "Continuă",
+    "back": "Înapoi",
+    "theStoryHeading": "Ce poveste îți spui?",
+    "theStorySubheading": "Ce înseamnă asta, în mintea ta, despre tine sau despre viitorul tău?",
+    "theStoryPlaceholder": "ex. Înseamnă că nu sunt suficient de bun / Nimeni nu mă va vrea vreodată / Mereu greșesc asta",
+    "whatsTrueHeading": "Ce este de fapt adevărat?",
+    "whatsTrueSubheading": "Ce i-ai spune unui prieten aflat exact în această situație? A existat un moment în care această poveste nu s-a confirmat?",
+    "whatsTruePlaceholder": "ex. O respingere nu prezice toate respingerile viitoare. Doare, dar asta nu face povestea adevărată.",
+    "complete": "Gata",
+    "wellDone": "A fost nevoie de curaj.",
+    "completeMessage": "Respingerea doare pentru că îți pasă, nu pentru că povestea este adevărată. Fii acum la fel de blând cu tine cum ai fi cu cineva drag.",
+    "workThroughAnother": "Lucrează cu încă una",
+    "toastSavedTitle": "Reformulare salvată"
+  },
+  "sleepWindDown": {
+    "title": "Pregătirea pentru somn",
+    "description": "O scurtă listă de verificare pentru seară, bazată pe obiceiurile din spatele celei mai eficiente abordări nemedicamentoase a somnului slab.",
+    "howToSummary": "Acești pași nu vor repara singuri o noapte proastă, dar dacă îi faci constant, în majoritatea nopților, îți ajută corpul să învețe când să se liniștească.",
+    "howToSteps": [
+      "Parcurge lista de verificare din seara asta înainte să încerci să dormi.",
+      "Bifează tot ce ai reușit de fapt. Și parțial contează.",
+      "Salvează și revino mâine seară. Consecvența contează mai mult decât orice noapte în parte."
+    ],
+    "lastNightLabel": "Noaptea trecută",
+    "stepsFollowed": "pași urmați",
+    "stillAwakeTip": "Încă treaz după ce par a fi 20 de minute? Ridică-te, fă ceva liniștitor într-o lumină slabă și întoarce-te când îți vine somn. Să stai întins forțând somnul tinde să aibă efectul opus.",
+    "doneRatio": "{{done}}/{{total}} în seara asta",
+    "saveBtn": "Salvează seara asta",
+    "toastSavedTitle": "Salvat",
+    "items": {
+      "wakeTime": {
+        "label": "Aceeași oră de trezire mâine",
+        "detail": "Chiar și după o noapte grea. Acesta este unul dintre cele mai puternice mecanisme asupra ceasului tău biologic."
+      },
+      "screensAway": {
+        "label": "Fără ecrane în ultimele 30 de minute",
+        "detail": "Lumina mai slabă și mai puține ecrane îți ajută corpul să treacă spre somn."
+      },
+      "dimLights": {
+        "label": "Lumini reduse în ultima oră",
+        "detail": "Lumina puternică seara îți împinge ceasul biologic mai târziu."
+      },
+      "worriesWritten": {
+        "label": "Îngrijorările de mâine notate",
+        "detail": "Dacă le scoți din minte mai devreme seara, mintea se liniștește noaptea."
+      },
+      "onlyWhenSleepy": {
+        "label": "Mă bag în pat doar când mi-e somn",
+        "detail": "Nu doar când sunt obosit. Așa patul rămâne asociat cu somnul, nu cu frustrarea."
+      }
+    }
+  },
+  "anxietyCycle": {
+    "title": "Ciclul anxietății",
+    "description": "Anxietatea se autoalimentează printr-o buclă. Înțelegerea acestui ciclu este primul pas pentru a-l rupe.",
+    "steps": {
+      "trigger": {
+        "label": "Declanșator",
+        "description": "Se întâmplă ceva – un eveniment, un gând sau o amintire"
+      },
+      "anxiousThought": {
+        "label": "Gând anxios",
+        "description": "„Și dacă se întâmplă ceva rău?” – interpretare catastrofică"
+      },
+      "physicalResponse": {
+        "label": "Reacție fizică",
+        "description": "Inimă care bate repede, transpirație, piept strâns, respirație superficială"
+      },
+      "avoidance": {
+        "label": "Evitare",
+        "description": "Ieși din situație ca să simți o ușurare temporară"
+      },
+      "reinforcement": {
+        "label": "Întărire",
+        "description": "Creierul învață: „Evitare = siguranță” – anxietatea devine mai puternică"
+      }
+    },
+    "breakCycle": "Rupe ciclul",
+    "tryTool": "Încearcă un instrument",
+    "cycleRepeatsNote": "↻ Ciclul se repetă și se intensifică în timp",
+    "keyTakeawayLabel": "Ideea principală",
+    "keyTakeawayText": "Evitarea aduce ușurare pe termen scurt, dar face rău pe termen lung. Ruperea ciclului înseamnă să îți înfrunți treptat temerile în loc să le eviți – aceasta este baza terapiei prin expunere.",
+    "tryThoughtChallengerBtn": "Încearcă Provocarea gândurilor →",
+    "howToSummary": "Anxietatea se autoalimentează printr-o buclă. Atinge fiecare etapă ca să vezi ce se întâmplă și de ce continuă.",
+    "howToSteps": [
+      "Atinge fiecare etapă a ciclului ca să citești ce se întâmplă în acel punct.",
+      "Observă în ce punct al buclei te prinzi de obicei.",
+      "Folosește instrumentul asociat de mai jos ca să exersezi întreruperea ciclului."
+    ]
+  },
+  "cognitiveDistortions": {
+    "title": "Ghidul distorsiunilor cognitive",
+    "description": "Învață să recunoști capcanele frecvente ale gândirii.",
+    "distortions": [
+      {
+        "name": "Gândirea „totul sau nimic”",
+        "example": "„Dacă nu sunt perfect, sunt un eșec total.”",
+        "fix": "Caută calea de mijloc – cele mai multe lucruri există pe un spectru."
+      },
+      {
+        "name": "Catastrofizarea",
+        "example": "„Am greșit la muncă. Sigur o să fiu concediat.”",
+        "fix": "Întreabă-te: „Care este cel mai probabil rezultat?”, nu cel mai rău."
+      },
+      {
+        "name": "Ghicirea gândurilor",
+        "example": "„Cred că sunt plictisitor și ciudat.”",
+        "fix": "Nu poți citi gândurile altora. Verifică dovezile."
+      },
+      {
+        "name": "Prezicerea viitorului",
+        "example": "„Sigur o să iasă prost.”",
+        "fix": "Predicțiile nu sunt fapte. Ce s-a întâmplat în situații asemănătoare înainte?"
+      },
+      {
+        "name": "Raționamentul emoțional",
+        "example": "„Mă simt anxios, deci ceva trebuie să fie periculos.”",
+        "fix": "Sentimentele nu sunt fapte. Anxietatea se poate declanșa fără un pericol real."
+      },
+      {
+        "name": "Afirmațiile cu „ar trebui”",
+        "example": "„Ar trebui să fi trecut deja peste asta.”",
+        "fix": "Înlocuiește „ar trebui” cu „mi-ar plăcea” – este mai blând și mai realist."
+      },
+      {
+        "name": "Etichetarea",
+        "example": "„Sunt un idiot.”",
+        "fix": "Descrie comportamentul, nu persoana: „Am făcut o greșeală.”"
+      },
+      {
+        "name": "Minimalizarea pozitivului",
+        "example": "„Complimentul acela nu contează – doar a vrut să fie drăguț.”",
+        "fix": "Ai respinge la fel realizarea unui prieten?"
+      },
+      {
+        "name": "Personalizarea",
+        "example": "„Prietenul meu a anulat – sigur e din cauza mea.”",
+        "fix": "Ia în considerare toate explicațiile posibile, nu doar autoînvinovățirea."
+      }
+    ],
+    "howToSummary": "Capcanele gândirii fac ca situațiile să pară mai grave decât sunt cu adevărat. Atinge fiecare capcană ca să vezi un exemplu și un mod de a o contracara.",
+    "howToSteps": [
+      "Atinge o distorsiune ca să vezi un exemplu real despre cum sună în mintea ta.",
+      "Citește reformularea sugerată de lângă ea.",
+      "Observă care apar cel mai des la tine. Acolo merită să te concentrezi mai întâi."
+    ],
+    "keyTakeaway": "Ideea principală"
+  },
+  "boundaryBuilder": {
+    "title": "Constructorul de limite",
+    "description": "Definește și exersează limite sănătoase în relații.",
+    "examples": [
+      {
+        "area": "Muncă",
+        "boundary": "Fără e-mailuri de serviciu după ora 19:00",
+        "response": "Îți voi răspunde mâine, la prima oră."
+      },
+      {
+        "area": "Familie",
+        "boundary": "Am nevoie de anunț prealabil pentru vizite",
+        "response": "Mi-ar plăcea să ne vedem! Putem stabili pentru săptămâna viitoare?"
+      },
+      {
+        "area": "Grija de sine",
+        "boundary": "Rutină de dimineață protejată",
+        "response": "Am un angajament până la ora 9:00. Ne putem vedea după?"
+      }
+    ],
+    "boundaryPlaceholder": "Ce limită stabilești?",
+    "responsePlaceholder": "Ce vei spune când această limită este pusă la încercare?",
+    "boundaryAdded": "Limită adăugată!",
+    "boundaryAddedDesc": "Îți construiești limite mai sănătoase.",
+    "enforced": "Foarte bine!",
+    "enforcedDesc": "Limita a fost respectată.",
+    "area": "Domeniu",
+    "addBoundary": "Adaugă o limită",
+    "subtitle": "Definește-ți limitele și pregătește replici pentru a le comunica.",
+    "myBoundaryLabel": "Limita mea",
+    "responseScriptLabel": "Replica de răspuns",
+    "saveBoundaryBtn": "Salvează limita",
+    "examplesLabel": "Exemple:",
+    "defineNewBoundaryBtn": "Definește o limită nouă",
+    "yourBoundariesHeading": "Limitele tale",
+    "usedCount": "Folosită de {{count}} ori",
+    "usedBtn": "Folosită",
+    "emptyTitle": "Nicio limită definită încă.",
+    "emptySubtitle": "Începe prin a identifica o limită pe care vrei să o stabilești.",
+    "areas": {
+      "work": "Muncă",
+      "family": "Familie",
+      "friends": "Prieteni",
+      "partner": "Partener",
+      "selfCare": "Grija de sine",
+      "time": "Timp",
+      "money": "Bani",
+      "emotional": "Emoțional",
+      "physical": "Fizic",
+      "digital": "Digital"
+    },
+    "howToSummary": "O limită funcționează doar dacă ai cuvintele pregătite înainte să ai nevoie de ele. Scrie acum limita și o replică de răspuns, cât ești calm.",
+    "howToSteps": [
+      "Alege domeniul vieții în care ai nevoie de o limită.",
+      "Scrie limita în termeni simpli și clari.",
+      "Schițează o replică scurtă pe care o poți spune cu voce tare la momentul potrivit.",
+      "Marcheaz-o ca „folosită” de fiecare dată când o spui. Așa îți construiești încrederea că devine mai ușor."
+    ]
+  },
+  "communicationTemplates": {
+    "title": "Șabloane de comunicare",
+    "description": "Replici gata de folosit pentru conversații dificile.",
+    "customizePlaceholder": "Personalizează-ți replica...",
+    "copied": "Copiat în clipboard!",
+    "customize": "Personalizează",
+    "toastCopiedTitle": "Copiat!",
+    "toastCopiedDescription": "Replica a fost copiată în clipboard.",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Stabilirea unei limite",
+        "script": "Țin la relația noastră și trebuie să fiu sincer cu tine. Când [situație], mă simt [emoție]. De acum înainte, am nevoie de [limită specifică]. Sper să înțelegi că e vorba despre grija față de mine, nu despre a te respinge.",
+        "placeholders": [
+          "situație",
+          "emoție",
+          "limită specifică"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Cum să spui nu cu tact",
+        "script": "Îți mulțumesc că te-ai gândit la mine. Nu pot [cererea] acum. Apreciez înțelegerea ta.",
+        "placeholders": [
+          "cererea"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Cererea de ajutor",
+        "script": "Îmi este greu cu [situație] și chiar aș avea nevoie de puțin sprijin. M-ai putea ajuta cu [cerere specifică]? Ar însemna mult pentru mine.",
+        "placeholders": [
+          "situație",
+          "cerere specifică"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Exprimarea dezamăgirii",
+        "script": "Vreau să îți spun ceva la care m-am tot gândit. Când [s-a întâmplat evenimentul], m-am simțit dezamăgit pentru că speram la [așteptare]. Nu te învinovățesc. Am vrut doar să știi cum m-a afectat.",
+        "placeholders": [
+          "s-a întâmplat evenimentul",
+          "așteptare"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Oferirea unui feedback constructiv",
+        "script": "Am observat [comportament specific] și am vrut să îți spun perspectiva mea. Cred că [observație/impact]. Tu ce părere ai? Sunt deschis să aud și varianta ta.",
+        "placeholders": [
+          "comportament specific",
+          "observație/impact"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "O scuză sinceră",
+        "script": "Vreau să îmi cer scuze pentru [acțiune specifică]. Văd cum te-a afectat și îmi asum partea mea de responsabilitate. Mă angajez să [schimbare specifică]. Putem vorbi despre cum mergem mai departe?",
+        "placeholders": [
+          "acțiune specifică",
+          "schimbare specifică"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Începerea unei conversații dificile",
+        "script": "Este ceva ce voiam de mult să aduc în discuție. M-am simțit [emoție] pentru că am nevoie de mai mult/multă [nevoie]. Ai fi deschis la [cerere specifică]?",
+        "placeholders": [
+          "emoție",
+          "nevoie",
+          "cerere specifică"
+        ]
+      }
+    ],
+    "howToSummary": "Replici pregătite pentru conversații dificile. Alege una, completează spațiile libere pentru situația ta și folosește-o ca atare sau ca punct de plecare.",
+    "howToSteps": [
+      "Răsfoiește după categorie sau caută printre toate șabloanele conversația de care ai nevoie.",
+      "Atinge un șablon ca să îl deschizi și completează părțile dintre paranteze cu propriile detalii.",
+      "Modifică liber formularea până sună ca ceva ce ai spune cu adevărat.",
+      "Copiaz-o ca să o folosești imediat sau salveaz-o la favorite pentru data viitoare."
+    ],
+    "fillInParts": "Completează aceste părți:",
+    "categories": {
+      "boundaries": "Limite",
+      "help": "Cererea de ajutor",
+      "feelings": "Exprimarea sentimentelor",
+      "feedback": "Oferirea de feedback",
+      "repair": "Reparare și scuze",
+      "needs": "Exprimarea nevoilor"
+    },
+    "allCategoriesFilter": "Toate",
+    "yourFavorites": "Favoritele tale ({{count}})",
+    "saveButtonLabel": "Salvează",
+    "savedButtonLabel": "Salvat",
+    "copiedButtonLabel": "Copiat!",
+    "copyToClipboardButtonLabel": "Copiază în clipboard"
+  },
+  "crisisCopingPlan": {
+    "title": "Plan de gestionare a crizei",
+    "description": "Creează un plan de siguranță personalizat pentru momentele dificile.",
+    "introText": "Un plan de siguranță structurat, bazat pe modelul Stanley-Brown. Completează-l împreună cu terapeutul tău sau singur.",
+    "warningSigns": "Semne de avertizare",
+    "copingStrategies": "Strategii de adaptare",
+    "trustedContacts": "Contacte de încredere",
+    "professionals": "Profesioniști",
+    "safeEnvironment": "Mediu sigur",
+    "reasonsToLive": "Motive pentru a trăi",
+    "namePlaceholder": "Nume",
+    "phonePlaceholder": "Telefon",
+    "serviceNamePlaceholder": "Nume / Serviciu",
+    "safeEnvironmentPlaceholder": "Pași pe care îi poți face ca să îți faci mediul mai sigur...",
+    "reasonsPlaceholder": "Ce contează cel mai mult pentru tine – oameni, obiective, valori...",
+    "saved": "Plan salvat!",
+    "savedDesc": "Planul tău de gestionare a crizei a fost actualizat.",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Semne de avertizare",
+        "subtitle": "Ce gânduri, sentimente sau situații îți spun că s-ar putea declanșa o criză?",
+        "placeholder": "ex. dificultăți de somn, retragere de lângă prieteni..."
+      },
+      "internalCoping": {
+        "title": "2. Strategii interne de adaptare",
+        "subtitle": "Lucruri pe care le poți face singur ca să îți distragi atenția de la probleme",
+        "placeholder": "ex. o plimbare, muzică, un duș..."
+      },
+      "distractionPeople": {
+        "title": "3. Oameni care îmi pot distrage atenția",
+        "subtitle": "Oameni și contexte sociale care oferă distragere",
+        "placeholder": "ex. o sun pe sora mea, merg la o cafenea..."
+      },
+      "distractionPlaces": {
+        "title": "4. Locuri sigure",
+        "subtitle": "Locuri unde poți merge ca să te simți mai în siguranță",
+        "placeholder": "ex. biblioteca, casa unui prieten..."
+      }
+    },
+    "supportContactsTitle": "5. Oameni pe care îi pot contacta pentru ajutor",
+    "supportContactsSubtitle": "Oameni pe care îi poți contacta când ai nevoie de sprijin",
+    "professionalsTitle": "6. Profesioniști și linii de criză",
+    "professionalsSubtitle": "Terapeuți, medici de familie, linii de criză (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Asigurarea unui mediu sigur",
+    "reasonsForLivingTitle": "8. Motivele mele pentru a trăi",
+    "saveSafetyPlanBtn": "Salvează planul de siguranță",
+    "toastSavedTitle": "Plan de siguranță salvat",
+    "howToSummary": "Construiește-ți acum planul de siguranță, cât ești calm, ca să fie pregătit exact atunci când ai cea mai mare nevoie de el.",
+    "howToSteps": [
+      "Completează sincer semnele de avertizare și strategiile de adaptare. Acest plan este doar pentru tine.",
+      "Adaugă oameni și locuri care te ajută să îți distragi atenția sau să te ancorezi.",
+      "Enumeră contactele de sprijin și profesioniștii, ca numerele să fie deja într-un singur loc.",
+      "Salvează-l și revino să îl actualizezi oricând se schimbă situația ta."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "Traducătorul criticului interior",
+    "description": "Transformă dialogul interior dur într-un limbaj plin de compasiune.",
+    "criticPlaceholder": "Scrie lucrul dur pe care ți-l spui...",
+    "compassionatePlaceholder": "Rescrie cu blândețe și înțelegere...",
+    "guidingPrompts": [
+      "Ce i-ai spune unui prieten aflat în această situație?",
+      "Ce teamă sau nevoie se află în spatele acestei critici?",
+      "Poți adăuga context sau recunoaște dificultatea?"
+    ],
+    "examples": [
+      {
+        "critic": "Ești atât de leneș.",
+        "compassionate": "Te simți obosit și îți lipsește motivația. E în regulă – toată lumea are zile cu energie scăzută."
+      },
+      {
+        "critic": "Ești un eșec.",
+        "compassionate": "Treci prin provocări acum. Dificultățile nu îți definesc valoarea."
+      },
+      {
+        "critic": "Nimeni nu te place.",
+        "compassionate": "Te simți singur și deconectat. E nevoie de curaj ca să cauți sprijin."
+      }
+    ],
+    "saved": "Traducere salvată!",
+    "journal": "Jurnal",
+    "innerCriticSays": "Criticul interior spune:",
+    "compassionateTranslationLabel": "Traducere plină de compasiune:",
+    "tryThis": "Încearcă asta:",
+    "nextTip": "Următorul sfat",
+    "saveToLibrary": "Salvează traducerea",
+    "needInspiration": "Ai nevoie de inspirație? Încearcă un exemplu:",
+    "yourKinderVocabulary": "Vocabularul tău mai blând",
+    "backToTranslator": "Înapoi la traducător",
+    "noTranslationsSaved": "Nicio traducere salvată încă",
+    "startTranslating": "Începe să traduci",
+    "toastSavedTitle": "Traducere salvată",
+    "toastSavedDescription": "Adăugată în biblioteca vocabularului tău mai blând.",
+    "toastDeletedTitle": "Ștearsă",
+    "toastDeletedDescription": "Traducerea a fost eliminată.",
+    "howToSummary": "Când criticul tău interior devine zgomotos, acest instrument te ajută să surprinzi gândul dur și să îl rescrii cu o voce mai blândă și mai sinceră.",
+    "howToSteps": [
+      "Notează exact ce spune criticul tău interior.",
+      "Folosește o întrebare de ghidare dacă nu știi cum să răspunzi.",
+      "Scrie o traducere plină de compasiune, mai echilibrată, a acelui gând.",
+      "Salveaz-o în bibliotecă ca să poți reveni la ea mai târziu."
+    ]
+  },
+  "sessionPrep": {
+    "title": "Pregătirea ședinței",
+    "description": "Pregătește-te pentru ședința de terapie cu ajutorul unor întrebări ghidate.",
+    "weekHighlights": "Momentele importante ale săptămânii",
+    "weekHighlightsPlaceholder": "Evenimente, situații sau momente importante care s-au remarcat…",
+    "emotionalTone": "Tonul emoțional",
+    "emotionalTonePlaceholder": "Tonul emoțional al săptămânii, de ex. anxios, mai plin de speranță, epuizat…",
+    "topicToExplore": "Subiect de explorat",
+    "topicToExplorePlaceholder": "Subiectul, tema sau sentimentul pe care vrei cel mai mult să îl explorezi…",
+    "questionsForTherapist": "Întrebări pentru terapeut",
+    "questionsPlaceholder": "Orice te-ai tot întrebat sau vrei să întrebi…",
+    "save": "Salvează",
+    "saved": "Pregătirea ședinței a fost salvată!",
+    "digestHeading": "Sinteza dinaintea ședinței",
+    "digestSubheading": "Pregătește-te pentru ședința de terapie – terapeutul tău poate vedea aceste notițe",
+    "lastSaved": "Salvat ultima dată {{time}}",
+    "weekEventsLabel": "Ce s-a întâmplat săptămâna aceasta?",
+    "howFeltLabel": "Cum te-ai simțit în general?",
+    "bringToSessionLabel": "Ce vrei să aduci în discuție la ședință?",
+    "questionsForTherapistLabel": "Întrebări pentru terapeutul tău",
+    "savingBtn": "Se salvează…",
+    "saveNotesBtn": "Salvează notițele de pregătire",
+    "hidePreviousNotes": "Ascunde notițele anterioare ({{count}} salvate)",
+    "showPreviousNotes": "Arată notițele anterioare ({{count}} salvate)",
+    "nothingSavedYet": "Nimic salvat încă.",
+    "fillInPrompt": "Completează ce ai în minte înainte de următoarea ședință.",
+    "toastSavedTitle": "Pregătirea ședinței a fost salvată",
+    "toastSavedDescription": "Notițele tale sunt pregătite pentru următoarea ședință.",
+    "toastSaveFailedTitle": "Notițele nu au putut fi salvate",
+    "howToSummary": "Notează ce s-a întâmplat săptămâna aceasta și ce vrei să aduci în discuție, ca să intri pregătit la următoarea ședință, în loc să încerci să îți amintești totul pe loc.",
+    "howToSteps": [
+      "Notează evenimentele săptămânii și cum le-ai simțit, cât sunt încă proaspete.",
+      "Scrie singurul lucru pe care vrei cel mai mult să îl aduci în discuție.",
+      "Adaugă orice întrebări vrei să îi pui terapeutului tău.",
+      "Salvează și deschide-le chiar înainte să înceapă ședința."
+    ]
+  },
+  "triggerTracker": {
+    "title": "Monitorul declanșatorilor",
+    "description": "Identifică tiparele a ceea ce declanșează emoții puternice.",
+    "emotionPlaceholder": "Sau scrie propria emoție...",
+    "addTrigger": "Adaugă declanșator",
+    "situation": "Situație",
+    "emotion": "Emoție",
+    "intensity": "Intensitate",
+    "copingUsed": "Strategie folosită",
+    "emptyState": "Niciun declanșator urmărit încă",
+    "subtitle": "Notează situațiile care declanșează emoții dificile – te ajută să identifici tipare în timp",
+    "logTriggerBtn": "Notează un declanșator",
+    "situationLabel": "Ce s-a întâmplat? (situația)",
+    "situationPlaceholder": "ex. Managerul meu mi-a dat un feedback critic în fața echipei",
+    "feelingLabel": "Cum te-ai simțit?",
+    "emotionOptions": [
+      "Anxios",
+      "Furios",
+      "Trist",
+      "Copleșit",
+      "Frustrat",
+      "Speriat",
+      "Singur",
+      "Rușinat",
+      "Iritabil",
+      "Amorțit"
+    ],
+    "intensityLow": "Scăzută",
+    "intensityModerate": "Moderată",
+    "intensityVeryHigh": "Foarte ridicată",
+    "responseLabel": "Cum ai reacționat? (opțional)",
+    "responsePlaceholder": "ex. Am tăcut și am evitat contactul vizual, apoi m-am îngrijorat toată seara",
+    "savingBtn": "Se salvează…",
+    "saveEntryBtn": "Salvează înregistrarea",
+    "recentTriggersHeading": "Declanșatori recenți",
+    "entryIntensity": "{{emotion}} · Intensitate {{intensity}}/10",
+    "emptyTitle": "Niciun declanșator notat încă.",
+    "emptySubtitle": "Urmărirea tiparelor te ajută pe tine și pe terapeutul tău.",
+    "howToSummary": "Urmărește ce declanșează emoțiile puternice, cât de intense au fost și cum ai reacționat. Tiparele devin vizibile după ce compari câteva înregistrări.",
+    "howToSteps": [
+      "Notează situația cât mai curând după aceea, cât detaliile sunt proaspete.",
+      "Alege sentimentul pe care l-a provocat și evaluează cât de intens a fost.",
+      "Notează cum ai reacționat de fapt. Nu cum ți-ar fi plăcut să reacționezi.",
+      "Revezi din când în când înregistrările anterioare ca să observi declanșatorii recurenți sau reacțiile utile."
+    ]
+  },
+  "weeklyReflection": {
+    "title": "Reflecția săptămânală",
+    "description": "Reflectează asupra săptămânii ca să îți construiești conștientizarea de sine.",
+    "winsLabel": "Reușite și progres",
+    "winsPlaceholder": "Și reușitele mici contează – o conversație bună, menținerea unui obicei, un moment de mândrie…",
+    "challengesLabel": "Provocări",
+    "challengesPlaceholder": "Situații, emoții sau tipare care au fost dificile…",
+    "learningLabel": "Lecția principală",
+    "learningPlaceholder": "Nu autocritică – doar o lecție sinceră…",
+    "save": "Salvează",
+    "saved": "Reflecție salvată!",
+    "subheading": "Trei întrebări pentru a încheia săptămâna cu intenție",
+    "lastReflection": "Ultima reflecție {{time}}",
+    "wentWellLabel": "✅ Ce a mers bine săptămâna aceasta?",
+    "challengedLabel": "🌊 Ce te-a pus la încercare?",
+    "doOverLabel": "🔄 Un lucru pe care l-ai face altfel",
+    "savingBtn": "Se salvează…",
+    "saveReflectionBtn": "Salvează reflecția",
+    "noReflectionsYet": "Nicio reflecție încă.",
+    "habitHint": "Un obicei săptămânal de 5 minute care dă rezultate rapid.",
+    "toastSavedTitle": "Reflecție salvată",
+    "toastSavedDescription": "Foarte bine că ai reflectat asupra săptămânii.",
+    "howToSummary": "Un scurt check-in săptămânal cu tine (ce a mers bine, ce a fost greu și ce ai face altfel) îți construiește în timp conștientizarea de sine.",
+    "howToSteps": [
+      "Scrie unul sau două lucruri care au mers bine săptămâna aceasta.",
+      "Notează ce ți s-a părut provocator sau dificil.",
+      "Gândește-te la un lucru pe care l-ai face altfel data viitoare.",
+      "Salvează și revino săptămâna viitoare ca să îți construiești obiceiul."
+    ]
+  },
+  "socialConfidence": {
+    "title": "Monitorul încrederii sociale",
+    "description": "Urmărește-ți și construiește-ți încrederea în situațiile sociale.",
+    "challengePlaceholder": "Descrie provocarea socială…",
+    "reflectionPlaceholder": "Ce s-a întâmplat? Ce ai observat?",
+    "addChallenge": "Adaugă o provocare",
+    "completed": "Finalizată",
+    "skipped": "Sărită",
+    "pending": "În așteptare",
+    "emptyState": "Nicio provocare urmărită încă",
+    "toastAddedTitle": "Provocare adăugată",
+    "toastAddFailedTitle": "Provocarea nu a putut fi salvată",
+    "toastRemovedTitle": "Provocare eliminată",
+    "howToSummary": "Stabilește mici provocări sociale, urmărește-ți încercările și construiește-ți încrederea pas cu pas. Scopul este exercițiul, nu perfecțiunea.",
+    "howToSteps": [
+      "Adaugă o mică provocare socială. Alege un exemplu sau scrie una proprie.",
+      "Evaluează cât de dificilă ți se pare înainte să o încerci.",
+      "După ce încerci, notează dacă ai făcut-o, ai făcut-o parțial sau ai evitat-o și de ce.",
+      "Începe cu provocări mai ușoare și treci la cele mai grele pe măsură ce îți crește încrederea."
+    ],
+    "exampleChallenges": [
+      "Privește un străin în ochi și zâmbește-i",
+      "Pune o întrebare într-un grup",
+      "Începe o conversație cu un coleg cu care vorbesc rar",
+      "Acceptă o invitație în loc să o refuzi",
+      "Spune-ți părerea într-o discuție"
+    ],
+    "difficultyLabel": "Dificultate: {{value}}/10",
+    "difficultyLow": "😌 Scăzută",
+    "difficultyMedium": "😐 Medie",
+    "difficultyHigh": "😰 Ridicată",
+    "saving": "Se salvează…",
+    "cancel": "Anulează",
+    "orPickExample": "Sau alege un exemplu:",
+    "loadingChallenges": "Se încarcă provocările tale…",
+    "difficultyShort": "Dificultate {{value}}/10",
+    "howDidItGo": "Cum a mers?",
+    "reflectionLabel": "Reflecție (opțional)",
+    "removeChallenge": "Elimină provocarea",
+    "outcomeDone": "Am făcut-o",
+    "outcomePartial": "Parțial",
+    "outcomeAvoided": "Am evitat-o",
+    "doneRatio": "{{done}}/{{total}} realizate"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "Înregistrat",
+    "toastLogFailedTitle": "Nu s-a putut înregistra. Resetarea ta contează în continuare, dar nu am putut-o salva",
+    "howToSummary": "Frigul îți încetinește ritmul cardiac în câteva secunde, declanșând reflexul de scufundare al corpului. Parcurge toți cei trei pași în ordine sau treci mai departe cu „Pasul următor” când ești pregătit.",
+    "howToSteps": [
+      "Dă-ți cu apă rece sau ține ceva rece pe față ori pe încheietură pe toată durata pasului.",
+      "Folosește „Pasul următor” ca să treci mai devreme mai departe sau lasă cronometrul să expire. În ambele cazuri avansezi.",
+      "După ultimul pas, observă-ți respirația înainte să atingi „Am terminat”."
+    ]
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Nu s-a putut salva. Contează în continuare, dar nu am putut înregistra",
+    "oneWordPlaceholder": "Un cuvânt",
+    "howToSummary": "Când pui un singur cuvânt unui sentiment, se liniștește partea creierului care îl alimentează. Alege un cuvânt, rămâi cu el o scurtă pauză, apoi spune cum se simte.",
+    "howToSteps": [
+      "Atinge unul dintre cuvintele sugerate sau scrie-l pe al tău.",
+      "Spune-ți propoziția și lasă cuvântul să fie acolo, fără să încerci să repari ceva.",
+      "Așteaptă să treacă scurta pauză sau atinge „Sari peste pauză” dacă ești pregătit mai devreme.",
+      "Atinge „Am terminat” ca să închei sau „Numește altceva” ca să încerci alt cuvânt."
+    ]
+  },
+  "changeReadiness": {
+    "title": "Fișa de pregătire pentru schimbare",
+    "description": "Evaluează în ce punct al procesului de schimbare te afli.",
+    "toastSavedTitle": "Fișă salvată",
+    "toastSaveFailedTitle": "Nu s-a putut salva",
+    "stages": {
+      "precontemplation": {
+        "name": "Precontemplare",
+        "description": "Încă nu te gândești la schimbare – sau simți că schimbarea nu este posibilă."
+      },
+      "contemplation": {
+        "name": "Contemplare",
+        "description": "Ești conștient că ar putea fi nevoie de schimbare – dar ești ambivalent sau încă nu te-ai angajat."
+      },
+      "preparation": {
+        "name": "Pregătire",
+        "description": "Te pregătești – îți construiești motivația și îți plănuiești primii pași."
+      },
+      "action": {
+        "name": "Acțiune",
+        "description": "Faci activ schimbări – efortul este mare, iar sprijinul este esențial."
+      },
+      "maintenance": {
+        "name": "Menținere",
+        "description": "Îți menții progresul – gestionezi recăderile și consolidezi tiparele noi."
+      }
+    },
+    "save": "Salvează",
+    "saved": "Fișă salvată!",
+    "history": "Istoric",
+    "howToSummary": "Pe baza modelului etapelor schimbării, această fișă te ajută să îți dai seama exact unde te afli într-o tranziție, ca să poți face următorul pas realist, în loc să împingi spre unul prea îndepărtat.",
+    "howToSteps": [
+      "Descrie schimbarea sau tranziția specifică prin care treci.",
+      "Alege etapa care corespunde sincer locului în care te afli acum. Nu celui în care ți-ai dori să fii.",
+      "Răspunde la întrebările de reflecție pentru acea etapă.",
+      "Salveaz-o și revino mai târziu ca să vezi cum s-a schimbat etapa în timp."
+    ]
+  },
+  "common": {
+    "cancel": "Anulează",
+    "save": "Salvează",
+    "back": "Înapoi",
+    "next": "Următorul",
+    "delete": "Șterge",
+    "howItWorks": "Cum funcționează"
+  },
+  "burnoutDiagnostic": {
+    "title": "Diagnosticul burnoutului",
+    "description": "O evaluare de 2-3 minute pentru a-ți înțelege riscul actual de burnout.",
+    "introListLabel": "Această evaluare analizează trei dimensiuni ale burnoutului:",
+    "dimensions": {
+      "overload": {
+        "label": "Suprasolicitare",
+        "desc": "Prea multe cerințe, prea puțină capacitate"
+      },
+      "underRecovery": {
+        "label": "Recuperare insuficientă",
+        "desc": "Odihnă și refacere insuficiente"
+      },
+      "meaningErosion": {
+        "label": "Erodarea sensului",
+        "desc": "Deconectarea de scop"
+      }
+    },
+    "historyMeaningShort": "Sens",
+    "startAssessment": "Începe evaluarea",
+    "historyTitle": "Istoricul evaluărilor",
+    "noPreviousAssessments": "Nicio evaluare anterioară.",
+    "resultsTitle": "Rezultatele tale",
+    "overallRisk": "Riscul general de burnout",
+    "recommendedNextSteps": "Pașii următori recomandați",
+    "takeAgain": "Refă evaluarea",
+    "questionProgress": "Întrebarea {{current}} din {{total}}",
+    "saving": "Se salvează...",
+    "seeResults": "Vezi rezultatele",
+    "saveFailed": "Evaluarea nu a putut fi salvată",
+    "questions": {
+      "q1": {
+        "text": "Simt că am prea multe responsabilități în acest moment."
+      },
+      "q2": {
+        "text": "Îmi vine greu să termin sarcini care înainte păreau gestionabile."
+      },
+      "q3": {
+        "text": "Mă simt copleșit de lista mea de sarcini."
+      },
+      "q4": {
+        "text": "Nu am suficient timp pentru odihnă sau hobby-uri."
+      },
+      "q5": {
+        "text": "Chiar și după ce dorm, tot mă simt obosit."
+      },
+      "q6": {
+        "text": "Nu îmi amintesc când m-am simțit ultima dată cu adevărat relaxat."
+      },
+      "q7": {
+        "text": "Munca mea pare lipsită de sens sau de rost."
+      },
+      "q8": {
+        "text": "Mă simt deconectat de motivul pentru care am început să fac ce fac."
+      },
+      "q9": {
+        "text": "Fac lucrurile din inerție, fără să mă simt implicat."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Deloc",
+      "rarely": "Rareori",
+      "sometimes": "Uneori",
+      "often": "Des",
+      "always": "Întotdeauna"
+    },
+    "riskLevels": {
+      "low": "Risc scăzut",
+      "moderate": "Risc moderat",
+      "high": "Risc ridicat",
+      "critical": "Critic",
+      "lowDesc": "Răspunsurile tale sugerează că, în mare, lucrurile sunt gestionabile în acest moment.",
+      "moderateDesc": "Se vede o tensiune reală. Merită câteva schimbări mici înainte să crească.",
+      "highDesc": "Ai foarte multe de dus. Merită să pui în practică pașii de mai jos, nu doar să îi citești.",
+      "criticalDesc": "Răspunsurile tale descriu un nivel de tensiune greu de susținut. Te rugăm să iei în considerare și să discuți despre asta cu terapeutul tău sau cu un alt specialist."
+    },
+    "recommendations": {
+      "overload": [
+        "Analizează-ți angajamentele și identifică 1-2 lucruri pe care să le delegi sau la care să renunți",
+        "Stabilește limite ferme pentru programul de lucru săptămâna aceasta",
+        "Exersează să spui „nu acum” la cererile noi"
+      ],
+      "underRecovery": [
+        "Programează săptămâna aceasta 2 „blocuri de recuperare” de cel puțin 30 de minute",
+        "Îmbunătățește-ți igiena somnului: aceeași oră de culcare, fără ecrane cu o oră înainte",
+        "Adaugă o activitate plăcută care nu este productivă"
+      ],
+      "meaningErosion": [
+        "Reconectează-te cu motivația inițială – scrie în jurnal despre motivul pentru care ai început",
+        "Găsește un mic mod de a adăuga creativitate sau autonomie în rutina ta",
+        "Programează timp cu oameni care îți dau energie"
+      ],
+      "highScore": [
+        "Ia în considerare să vorbești cu un specialist în sănătate mintală",
+        "Acesta este un semnal pentru schimbări importante – nu încerca să treci singur prin asta"
+      ]
+    },
+    "howToSummary": "Această evaluare măsoară burnoutul pe trei dimensiuni, ca să poți vedea ce îl alimentează de fapt, nu doar că te simți epuizat.",
+    "howToSteps": [
+      "Răspunde sincer, pe baza felului în care te-ai simțit recent, nu a felului în care crezi că ar trebui să te simți.",
+      "Parcurge toate cele nouă întrebări. Fiecare contribuie la una dintre cele trei dimensiuni de mai jos.",
+      "Analizează-ți rezultatele și pașii următori recomandați pentru dimensiunea ta principală.",
+      "Refă evaluarea periodic și verifică-ți istoricul ca să vezi dacă lucrurile se îmbunătățesc."
+    ],
+    "recommendationsBasedOn": "Bazate în principal pe scorul tău pentru {{dimension}}. Acolo te vor ajuta cel mai mult.",
+    "recommendationsBalanced": "Cele trei domenii ale tale sunt destul de echilibrate, așa că acestea acoperă câte puțin din toate."
+  },
+  "tippSkillTool": {
+    "title": "Abilitatea TIPP – reglare DBT",
+    "description": "TIPP acționează asupra fiziologiei corpului pentru a reduce rapid emoțiile copleșitoare. Alege o tehnică.",
+    "techniques": {
+      "temperature": {
+        "label": "Temperatură",
+        "tagline": "Răcorește-ți rapid sistemul nervos",
+        "steps": [
+          "Umple un bol cu apă rece sau ține o pungă cu gheață.",
+          "Inspiră adânc și ține-ți respirația (dacă e confortabil).",
+          "Scufundă-ți fața în apă rece timp de 30 de secunde SAU ține punga cu gheață pe față/încheieturi.",
+          "Concentrează-te pe senzația fizică – frigul depășește intensitatea emoțională.",
+          "Repetă de 2–3 ori, după nevoie."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Exercițiu intens",
+        "tagline": "Consumă energia emoțională",
+        "steps": [
+          "Alege o mișcare intensă: jumping jacks, alergare pe loc, flotări sau urcat rapid pe scări.",
+          "Mișcă-te cât de intens poți timp de 20 de minute – sau cel puțin 5 minute, dacă 20 nu este posibil.",
+          "Concentrează-te pe respirație și pe corp, nu pe emoție.",
+          "După aceea: încetinește treptat, întinde-te, bea apă.",
+          "Observă cum s-a schimbat intensitatea emoțională."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Respirație ritmată",
+        "tagline": "Activează-ți sistemul de calmare",
+        "steps": [
+          "Stai jos sau întins într-o poziție confortabilă.",
+          "Inspiră încet pe nas numărând până la 4.",
+          "Ține numărând până la 1.",
+          "Expiră încet pe gură numărând până la 6.",
+          "Expirația trebuie să fie mai lungă decât inspirația – aceasta îți activează sistemul parasimpatic.",
+          "Repetă timp de cel puțin 2 minute."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Relaxare musculară progresivă",
+        "tagline": "Eliberează tensiunea acumulată, grupă cu grupă",
+        "steps": [
+          "Începe cu tălpile – încordează-le cât de tare poți timp de 10 secunde.",
+          "Relaxează-le brusc și observă relaxarea. Respiră.",
+          "Treci la gambe, apoi la coapse, apoi la abdomen.",
+          "Continuă: mâini → antebrațe → umeri → față.",
+          "Încheie încordând tot corpul deodată, apoi relaxează-l complet.",
+          "Odihnește-te în relaxare timp de 1–2 minute."
+        ]
+      }
+    },
+    "preRateTitle": "Înainte să începi: evaluează-ți suferința",
+    "helpsMeasure": "Asta te ajută să măsori dacă tehnica {{label}} a funcționat pentru tine.",
+    "scaleNone": "0 – Deloc",
+    "scaleUnbearable": "10 – Insuportabil",
+    "begin": "Începe {{label}}",
+    "pause": "Pauză",
+    "start": "Începe",
+    "nextStep": "Pasul următor",
+    "doneRate": "Gata – evaluează cum te simți",
+    "postRateTitle": "După: cât de intensă este suferința acum?",
+    "saveFinish": "Salvează și încheie",
+    "saving": "Se salvează…",
+    "sessionRecorded": "Sesiune înregistrată",
+    "distressDropped": "Suferința ta a scăzut cu {{points}} puncte – aceasta este o reglare reală.",
+    "savedGeneric": "Salvat. Practica constantă îți construiește în timp capacitatea de reglare.",
+    "useAnotherTechnique": "Folosește altă tehnică",
+    "toastSaved": "Sesiunea TIPP a fost salvată",
+    "toastSaveFailed": "Nu s-a putut salva – încearcă din nou",
+    "howToSummary": "TIPP folosește fiziologia corpului pentru a reduce rapid emoțiile copleșitoare. Alege o tehnică și urmeaz-o până la capăt.",
+    "howToSteps": [
+      "Alege tehnica potrivită cu ce ai la dispoziție chiar acum.",
+      "Evaluează cât de intens este sentimentul înainte să începi.",
+      "Urmează pașii pentru acea tehnică.",
+      "Evaluează din nou intensitatea după aceea ca să vezi ce s-a schimbat."
+    ]
+  },
+  "attachmentStylesGuide": {
+    "title": "Stiluri de atașament",
+    "description": "Felul în care ai învățat să te conectezi în primii ani de viață îți modelează tiparele relaționale de azi. Conștientizarea este primul pas spre schimbare.",
+    "keyTakeawayLabel": "Ideea principală",
+    "keyTakeaway": "Stilurile de atașament nu sunt fixe. Prin conștientizare și exercițiu – adesea în terapie – poți dezvolta în timp un atașament „securizant dobândit”. Cei mai mulți oameni prezintă un amestec de stiluri, în funcție de context.",
+    "styles": {
+      "secure": {
+        "name": "Securizant",
+        "core": "Confortabil cu apropierea și cu independența",
+        "traits": [
+          "Are încredere în ceilalți și în sine",
+          "Își comunică deschis nevoile",
+          "Gestionează conflictele în mod constructiv",
+          "Poate fi singur fără anxietate"
+        ]
+      },
+      "anxious": {
+        "name": "Anxios",
+        "core": "Își dorește apropierea, dar se teme de respingere",
+        "traits": [
+          "Are nevoie frecventă de reasigurare",
+          "Extrem de atent la starea partenerului",
+          "Teamă de abandon",
+          "Poate deveni dependent sub stres"
+        ]
+      },
+      "avoidant": {
+        "name": "Evitant",
+        "core": "Pune preț pe independență, inconfortabil cu vulnerabilitatea",
+        "traits": [
+          "Se retrage când lucrurile devin apropiate",
+          "Dificultăți în exprimarea emoțiilor",
+          "Pune mare preț pe autonomie",
+          "Poate părea distant sau indiferent"
+        ]
+      },
+      "disorganised": {
+        "name": "Dezorganizat",
+        "core": "Își dorește apropierea, dar se teme de ea – o dinamică de tip apropiere-respingere",
+        "traits": [
+          "Imprevizibil în relații",
+          "Dificultăți în a avea încredere în ceilalți",
+          "Poate oscila între anxios și evitant",
+          "Adesea legat de traume timpurii"
+        ]
+      }
+    },
+    "howToSummary": "Felul în care ai învățat să te conectezi devreme în viață îți modelează acum tiparele relaționale. Atinge fiecare stil ca să îi vezi trăsăturile.",
+    "howToSteps": [
+      "Atinge fiecare stil de atașament ca să citești tiparul de bază și trăsăturile.",
+      "Observă ce stil (sau stiluri) seamănă cel mai mult cu tine. Cei mai mulți oameni sunt un amestec, în funcție de relație.",
+      "Folosește asta ca punct de plecare pentru înțelegerea de sine, nu ca pe o etichetă fixă."
+    ]
+  },
+  "stressResponseExplainer": {
+    "title": "Reacția la stres",
+    "description": "Sistemul tău nervos are patru reacții automate la o amenințare percepută. Niciuna nu este „greșită” – sunt strategii de supraviețuire.",
+    "signsOf": "Semne ale reacției de {{name}}:",
+    "keyTakeawayLabel": "Ideea principală",
+    "keyTakeaway": "Aceste reacții sunt automate – corpul tău încearcă să te protejeze. Când înveți să recunoști reacția ta implicită, poți alege o reacție mai intenționată.",
+    "tryTipp": "Încearcă abilitatea TIPP pentru reglare →",
+    "responses": {
+      "fight": {
+        "name": "Luptă",
+        "description": "Confruntare, furie, agresivitate, nevoia de a controla",
+        "signs": [
+          "Maxilar sau pumni încleștați",
+          "Voce ridicată",
+          "Impulsul de a te certa",
+          "Senzația de a fi „aprins”"
+        ]
+      },
+      "flight": {
+        "name": "Fugă",
+        "description": "Evadare, evitare, neliniște, impulsul de a pleca",
+        "signs": [
+          "Picioare neliniștite",
+          "Dificultăți în a sta locului",
+          "Impulsul de a fugi",
+          "Evitarea situațiilor"
+        ]
+      },
+      "freeze": {
+        "name": "Îngheț",
+        "description": "Blocare, amorțeală, disociere, senzația de a fi blocat",
+        "signs": [
+          "Senzația de „gol”",
+          "Incapacitatea de a te mișca sau de a vorbi",
+          "Absență mentală",
+          "Senzația de detașare"
+        ]
+      },
+      "fawn": {
+        "name": "Conformare",
+        "description": "Dorința de a mulțumi pe toată lumea, acomodare excesivă, suprimarea propriilor nevoi",
+        "signs": [
+          "Ești de acord ca să eviți conflictul",
+          "Dificultăți în a spune nu",
+          "Pui pe primul loc sentimentele celorlalți",
+          "Pierderea sentimentului de sine"
+        ]
+      }
+    },
+    "howToSummary": "Sistemul tău nervos are patru reacții automate la o amenințare percepută. Atinge fiecare ca să îi vezi semnele și să afli care este reacția ta implicită.",
+    "howToSteps": [
+      "Atinge fiecare reacție ca să îi vezi semnele.",
+      "Observă care îți pare cea mai familiară în situații de stres.",
+      "Încearcă tehnica de reglare sugerată când observi că apare acea reacție."
+    ]
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Fereastra de toleranță",
+    "description": "Sistemul tău nervos are o „fereastră” în care poți face față stresului. În afara acestei ferestre, devii dereglat.",
+    "keyTakeawayLabel": "Ideea principală",
+    "keyTakeaway": "Trauma, stresul și lipsa somnului îți îngustează fereastra. Terapia, abilitățile de reglare și grija de sine o lărgesc. Scopul nu este să nu ieși niciodată din fereastră, ci să revii mai repede.",
+    "tryBreathing": "Încearcă exerciții de respirație și ancorare →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hiperactivare",
+        "position": "Deasupra ferestrei",
+        "description": "Prea activat – modul luptă/fugă",
+        "signs": [
+          "Anxietate, panică, furie",
+          "Gânduri care aleargă",
+          "Hipervigilență",
+          "Dificultăți de somn"
+        ],
+        "regulation": "Ancorare, respirație lentă, apă rece (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Fereastra de toleranță",
+        "position": "Zona optimă",
+        "description": "Reglat – capabil să gândești, să simți și să funcționezi",
+        "signs": [
+          "Poți procesa emoțiile",
+          "Gândești limpede",
+          "Ești conectat cu corpul",
+          "Ești prezent în moment"
+        ],
+        "regulation": "Aici vrei să fii – scopul abilităților de reglare"
+      },
+      "hypoarousal": {
+        "name": "Hipoactivare",
+        "position": "Sub fereastră",
+        "description": "Blocare – modul îngheț/colaps",
+        "signs": [
+          "Amorțeală, platitudine",
+          "Deconectare, disociere",
+          "Senzația de „ceață”",
+          "Lipsă de energie sau de motivație"
+        ],
+        "regulation": "Mișcare, stimulare senzorială, schimbare de temperatură"
+      }
+    },
+    "howToSummary": "Sistemul tău nervos are o zonă în care poți face bine față stresului. Citește fiecare zonă ca să recunoști când ai ieșit din ea și ce te ajută să revii.",
+    "howToSteps": [
+      "Citește toate cele trei zone ca să înțelegi întreaga gamă.",
+      "Observă în ce zonă te afli chiar acum.",
+      "Încearcă tehnica de reglare sugerată pentru acea zonă ca să revii în fereastra ta."
+    ]
+  },
+  "urgeSurfingTimer": {
+    "title": "Cronometrul „surfing pe impuls”",
+    "activeTitle": "Surfing pe impuls",
+    "description": "Impulsurile ating apogeul și trec în 15–20 de minute. Acest instrument te ghidează să „surfezi” pe val în loc să acționezi conform lui.",
+    "whatUrge": "Ce impuls simți?",
+    "urgePlaceholder": "ex. impulsul de a bea, de a derula pe telefon, de a mă izola…",
+    "howIntenseNow": "Cât de intens este chiar acum? ({{intensity}}/10)",
+    "barelyNoticeable": "0 – Abia perceptibil",
+    "overwhelming": "10 – Copleșitor",
+    "howItWorksLabel": "Cum funcționează surfingul pe impuls:",
+    "howItWorksDesc": "Observi impulsul ca pe un val – fără să lupți cu el și fără să cedezi. La fiecare 3 minute apar îndemnuri ghidate care te ajută să rămâi prezent. Cele mai multe impulsuri își pierd intensitatea maximă în 15 minute.",
+    "startSurf": "Începe surfingul pe impuls de 15 minute",
+    "pause": "Pauză",
+    "resume": "Reia",
+    "endEarly": "Încheie mai devreme",
+    "postRateTitle": "După val – cât de intens este impulsul acum?",
+    "surfedFor": "Ai „surfat” timp de {{time}}. Evaluează acum intensitatea impulsului.",
+    "gone": "0 – A dispărut",
+    "moveSlider": "Mută cursorul ca să evaluezi cum se simte acum.",
+    "saveFinish": "Salvează și încheie",
+    "saving": "Se salvează…",
+    "surfedTheWave": "Ai trecut de val.",
+    "intensityDropped": "Intensitatea impulsului a scăzut cu {{points}} puncte. Acesta este sistemul tău nervos care dovedește că poate trece peste.",
+    "stayedWithDiscomfort": "Ai rămas cu disconfortul fără să acționezi. Asta este practica.",
+    "startNewSession": "Începe o sesiune nouă",
+    "toastSaved": "Sesiune salvată – foarte bine",
+    "toastSaveFailed": "Nu s-a putut salva",
+    "prompts": {
+      "p0": "Impulsul a început. Respiră încet. Nu trebuie să acționezi conform lui.",
+      "p1": "Observă unde simți asta în corp. Este tensiune? Căldură? Neliniște? Doar observă.",
+      "p2": "Impulsurile sunt ca valurile – cresc, ating apogeul și trec. Tu ești țărmul, nu valul.",
+      "p3": "Observă impulsul fără să îl judeci. Este informație, nu o comandă.",
+      "p4": "Ai trecut de jumătate. Multe impulsuri ating apogeul între 5 și 10 minute. Observă dacă se schimbă.",
+      "p5": "Tu nu ești impulsul tău. Există un spațiu între sentiment și acțiune. Tu ești în acel spațiu."
+    },
+    "howToSteps": [
+      "Observă impulsul fără să acționezi conform lui.",
+      "Privește-l cum crește, atinge apogeul și trece, ca un val.",
+      "Rămâi prezent. Cele mai multe impulsuri își pierd intensitatea maximă în aproximativ 15 minute."
+    ]
+  },
+  "relapsePreventionPlan": {
+    "title": "Plan de prevenire a recăderii",
+    "description": "Identifică-ți riscurile și construiește un plan ca să rămâi pe drumul cel bun. Revizuiește-l regulat împreună cu terapeutul tău.",
+    "commitmentsLabel": "Angajamentele mele",
+    "commitmentsSubtitle": "La ce te angajezi? Scrie cu propriile cuvinte.",
+    "commitmentsPlaceholder": "ex. Mă angajez să cer ajutor înainte ca lucrurile să se agraveze...",
+    "saveButton": "Salvează planul de prevenire",
+    "toastSavedTitle": "Plan salvat",
+    "toastSavedDesc": "Planul tău de prevenire a recăderii a fost actualizat.",
+    "sections": {
+      "triggers": {
+        "title": "Declanșatorii mei",
+        "subtitle": "Situații, oameni sau sentimente care ar putea duce la un regres",
+        "placeholder": "ex. stresul de la muncă, singurătatea în weekenduri..."
+      },
+      "earlyWarningSignals": {
+        "title": "Semne de avertizare timpurie",
+        "subtitle": "De unde ai ști că începi să aluneci?",
+        "placeholder": "ex. sar peste mese, mă izolez de prieteni..."
+      },
+      "copingStrategies": {
+        "title": "Strategiile mele de adaptare",
+        "subtitle": "Ce te-a ajutat înainte? Ce vei face în schimb?",
+        "placeholder": "ex. sun un prieten, ies la plimbare, fac exerciții de respirație..."
+      },
+      "supportContacts": {
+        "title": "Rețeaua mea de sprijin",
+        "subtitle": "Oameni care te pot ajuta când lucrurile devin grele",
+        "placeholder": "ex. terapeutul meu, cea mai bună prietenă a mea, Sarah..."
+      }
+    },
+    "howToSummary": "Identifică-ți riscurile înainte să se transforme într-un regres și ai un plan pregătit pentru momentul în care ai nevoie de el.",
+    "howToSteps": [
+      "Enumeră sincer declanșatorii și semnele de avertizare timpurie, chiar și pe cele mici.",
+      "Scrie strategii de adaptare pe care le poți folosi cu adevărat pe moment, nu doar în teorie.",
+      "Adaugă oameni pe care îi poți contacta și angajează-te să o faci înainte ca lucrurile să se agraveze.",
+      "Revizuiește regulat acest plan împreună cu terapeutul tău și actualizează-l pe măsură ce afli mai multe despre tine."
+    ]
+  },
+  "needFinder": {
+    "showMe": "Arată-mi",
+    "basedOnWhatYouWrote": "Pe baza a ceea ce ai scris. Rămân aici cât timp lucrezi cu ele.",
+    "openAgain": "Deschis, ia-o de la capăt",
+    "open": "Deschide"
+  },
+  "sit": {
+    "meta": {
+      "title": "Stai cu asta · Theralink",
+      "description": "Un spațiu de sprijin pentru momentele care încă nu au cuvinte."
+    },
+    "back": "Înapoi",
+    "mainLine1": "Nu trebuie să faci nimic.",
+    "mainLine2": "Sunt doar aici.",
+    "subtitle": "Rămâi cât timp ai nevoie. Nu există cronometru.",
+    "returnToDashboard": "Când ești pregătit, întoarce-te la panou."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "Sprintul stabilității de 7 zile",
+      "description": "Construiește-ți fundația sănătății mintale în 7 zile"
+    },
+    "dashboard": "Panou",
+    "back": "Înapoi",
+    "complete": {
+      "title": "Sprint finalizat!",
+      "body": "Ai finalizat Sprintul stabilității de 7 zile. Aceste abilități fac acum parte din trusa ta de instrumente.",
+      "viewGrowth": "Vezi-ți evoluția"
+    },
+    "intro": {
+      "title": "Sprintul stabilității de 7 zile",
+      "body": "Construiește-ți fundația sănătății mintale în 7 zile. Fiecare zi durează 3–5 minute.",
+      "begin": "Începe ziua 1"
+    },
+    "dayOf": "Ziua {{day}} din {{total}}",
+    "cooldown": {
+      "dayComplete": "Ziua {{day}} finalizată ✓",
+      "comeBackTomorrow": "Revino mâine pentru ziua {{day}}. Fiecare zi se deblochează la 24 de ore după finalizarea celei anterioare.",
+      "backToDashboard": "Înapoi la panou"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint finalizat!",
+      "sprintCompleteDesc": "Ai reușit! Verifică pagina Evoluție ca să îți vezi progresul.",
+      "dayCompleteTitle": "Ziua {{day}} finalizată!",
+      "dayCompleteDesc": "Revino mâine pentru ziua {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Ce te stresează de fapt?",
+        "subtitle": "Enumeră primii 3 factori de stres și marchează-le intensitatea"
+      },
+      "2": {
+        "title": "Controlul respirației sub presiune",
+        "subtitle": "Respirație 4-7-8 ghidată, cu cronometru"
+      },
+      "3": {
+        "title": "Surprinde gândul",
+        "subtitle": "Identifică gândurile negative automate"
+      },
+      "4": {
+        "title": "Reformulează-l",
+        "subtitle": "Construiește un gând alternativ echilibrat"
+      },
+      "5": {
+        "title": "Conștientizarea declanșatorilor",
+        "subtitle": "Asociază declanșatorii cu senzațiile corporale"
+      },
+      "6": {
+        "title": "Rescrierea dialogului interior",
+        "subtitle": "Înlocuiește criticul interior cu compasiunea"
+      },
+      "7": {
+        "title": "Reflecție asupra progresului",
+        "subtitle": "Revezi-ți săptămâna și sărbătorește"
+      }
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Trusa ta de instrumente | Theralink",
+      "description": "Exerciții bazate pe dovezi pentru momentele dificile și abilități pe care le poți exersa din nou."
+    },
+    "backAriaLabel": "Înapoi",
+    "heading": "Trusa de instrumente",
+    "intro": "Tot ce este practic, într-un singur loc. Descrie prin ce treci și îți deschidem instrumentul potrivit.",
+    "finder": {
+      "heading": "Spune-ne pe scurt prin ce treci",
+      "placeholder": "Una sau două propoziții sunt suficiente, de ex. gânduri care aleargă înainte de somn sau teamă de munca de mâine",
+      "emptyText": "Nimic nu se potrivește încă acestor cuvinte. Încearcă să descrii sentimentul în sine, de exemplu copleșit, furios sau nu pot dormi.",
+      "openLabel": "Începe"
+    },
+    "sectionsAriaLabel": "Secțiunile trusei de instrumente",
+    "tabs": {
+      "exercises": "Exerciții",
+      "skills": "Abilități"
+    },
+    "exercisesHeading": "Exerciții",
+    "exercisesIntro": "Exerciții punctuale pentru un moment greu chiar acum. Deschizi unul, îl faci și simți diferența în câteva minute.",
+    "skillsHeading": "Abilități",
+    "skillsIntro": "Lucruri pe care le exersezi de mai multe ori. Au nevoie de repetiție, nu de o singură încercare, și devin mai ușoare de fiecare dată când revii la ele.",
+    "mainAriaLabel": "Trusa de instrumente",
+    "skillMeta": "{{duration}} min · exersează din nou"
+  },
+  "saveAsMoment": {
+    "button": "Transformă într-o reflecție Moment",
+    "saved": "Salvat ca Moment"
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "O scurtă secvență bazată pe corp care îi semnalează sistemului nervos siguranța: expirații lente, fredonat, privit în jurul încăperii și o întindere blândă a gâtului.",
+      "howTo": [
+        "Inspiră pe nas, apoi mai trage o mică gură de aer, apoi expiră încet pe gură. Repetă de trei ori.",
+        "Fredonează o notă joasă și constantă pe durata unei expirații lungi. Simte vibrația în piept și în gât.",
+        "Întoarce-ți încet capul și lasă-ți privirea să se oprească pe cinci lucruri din jur. Observă că ești aici, acum.",
+        "Împreunează-ți degetele la ceafă și privește doar cu ochii într-o parte timp de 30 de secunde, apoi în cealaltă parte."
+      ],
+      "fields": {
+        "before": {
+          "label": "Cât de încordat ți s-a simțit corpul înainte?",
+          "options": [
+            "Foarte încordat",
+            "Oarecum încordat",
+            "Puțin încordat"
+          ]
+        },
+        "helped": {
+          "label": "Ce parte te-a ajutat cel mai mult?",
+          "options": [
+            "Expirațiile lente",
+            "Fredonatul",
+            "Privitul în jur",
+            "Întinderea gâtului",
+            "Nu sunt sigur încă"
+          ]
+        },
+        "after": {
+          "label": "Cum se simte corpul tău acum?",
+          "options": [
+            "Mai calm",
+            "Cam la fel",
+            "Mai încordat"
+          ]
+        },
+        "note": {
+          "label": "Ai observat ceva?",
+          "hint": "De exemplu: mi-au coborât umerii, mi s-a relaxat maxilarul."
+        }
+      }
+    },
+    "taskDeescalator": {
+      "summary": "Când o sarcină pare prea mare ca să o începi, micșoreaz-o până când primul pas durează cel mult două minute. Util pentru ADHD, dispoziție scăzută și copleșire.",
+      "howTo": [
+        "Numește sarcina pe care o tot amâni.",
+        "Observă ce o face să pară greu de început.",
+        "Micșoreaz-o până la un prim pas care durează cel mult două minute.",
+        "Fă doar acel pas. Dacă te oprești după el, tot contează."
+      ],
+      "fields": {
+        "task": {
+          "label": "La ce sarcină te-ai blocat?"
+        },
+        "blocker": {
+          "label": "Ce o face greu de început?",
+          "options": [
+            "E prea mare",
+            "E plictisitoare",
+            "Nu știu de unde să încep",
+            "Mă tem că va ieși prost",
+            "Energie scăzută"
+          ]
+        },
+        "step": {
+          "label": "Care este un prim pas care durează cel mult două minute?",
+          "hint": "De exemplu: deschid documentul, pun prima farfurie în chiuvetă, scriu o propoziție."
+        },
+        "support": {
+          "label": "Ce ți-ar face începutul mai ușor?",
+          "options": [
+            "Un cronometru",
+            "Muzică",
+            "Cineva în apropiere",
+            "O recompensă după",
+            "Nimic în plus"
+          ]
+        }
+      }
+    }
+  },
+  "toolkitTopics": {
+    "heading": "Răsfoiește după prin ce treci",
+    "intro": "Alege un subiect ca să vezi de unde să începi și ce exerciții se potrivesc.",
+    "startNow": "Începe cu momentul ghidat",
+    "alsoHelps": "Exerciții potrivite",
+    "topics": {
+      "anxiety": "Anxietate și stres",
+      "low": "Dispoziție scăzută",
+      "overthinking": "Gânduri excesive",
+      "grounding": "Ancorare după traumă",
+      "grief": "Doliu și pierdere",
+      "sleep": "Somn",
+      "burnout": "Burnout la muncă"
+    }
+  }
+}
