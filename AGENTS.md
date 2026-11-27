@@ -34,3 +34,4 @@
 - On-screen keyboard handling is global (`installKeyboardAwareness` in AppShell): touch text focus hides the phone bottom bar and scrolls the field into view, so individual forms need no keyboard code.
 - Client CSV imports open from ClientsTab and persist only through import_external_clients; server-side ownership and deduplication keep roster migration private and idempotent.
 - Dialog entrance/exit animations change opacity only; centring stays in translate utilities to avoid off-screen motion from compounded transforms.
+- Library guide narration comes only from the guide-narration function, cached per exact text in the private guide-audio bucket, so each guide is voiced once and reused.

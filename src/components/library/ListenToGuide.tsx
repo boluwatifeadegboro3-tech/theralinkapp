@@ -1,52 +1,121 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play, Square } from 'lucide-react';
+import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Slider } from '@/components/ui/slider';
+import { BrandLoader } from '@/components/BrandLoader';
+import { supabase } from '@/integrations/supabase/client';
+
+const SPEEDS = [0.8, 1, 1.2] as const;
+const fmt = (s: number) => {
+  if (!Number.isFinite(s)) return '0:00';
+  const m = Math.floor(s / 60);
+  return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+};
 
 /**
- * Reads a guide aloud with the device's own voice (no audio is sent anywhere).
- * Hidden when the browser has no speech support.
+ * Plays a guide in a calm, natural narrator voice. Audio is made once on the
+ * server and reused. If the narrator is unavailable, falls back to the
+ * device's own read-aloud voice.
  */
-export function ListenToGuide({ text, lang }: { text: string; lang?: string }) {
-  const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
-  const [state, setState] = useState<'idle' | 'playing' | 'paused'>('idle');
-  const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
+export function ListenToGuide({ guideId, text }: { guideId: string; text: string }) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'device'>('idle');
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [speed, setSpeed] = useState<number>(1);
+  const [note, setNote] = useState<string | null>(null);
 
-  useEffect(() => () => { if (supported) window.speechSynthesis.cancel(); }, [supported, text]);
-  if (!supported) return null;
+  useEffect(() => () => {
+    audioRef.current?.pause();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  }, [guideId]);
 
-  const start = () => {
-    const synth = window.speechSynthesis;
-    if (state === 'paused') { synth.resume(); setState('playing'); return; }
-    synth.cancel();
+  const deviceSpeak = () => {
+    if (!('speechSynthesis' in window)) { setNote("Listening isn't available on this device."); setStatus('idle'); return; }
+    window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.92;
-    if (lang) u.lang = lang;
-    u.onend = () => setState('idle');
-    u.onerror = () => setState('idle');
-    utterRef.current = u;
-    synth.speak(u);
-    setState('playing');
+    u.onend = () => setPlaying(false);
+    window.speechSynthesis.speak(u);
+    setStatus('device');
+    setPlaying(true);
+    setNote('The narrator is resting, so your device is reading this instead.');
   };
-  const pause = () => { window.speechSynthesis.pause(); setState('paused'); };
-  const stop = () => { window.speechSynthesis.cancel(); setState('idle'); };
+
+  const start = async () => {
+    setNote(null);
+    setStatus('loading');
+    try {
+      const { data, error } = await supabase.functions.invoke('guide-narration', { body: { guideId, text } });
+      if (error || !data?.url) throw error ?? new Error('no audio');
+      const a = new Audio(data.url);
+      a.playbackRate = speed;
+      a.onloadedmetadata = () => setDuration(a.duration);
+      a.ontimeupdate = () => setTime(a.currentTime);
+      a.onplay = () => setPlaying(true);
+      a.onpause = () => setPlaying(false);
+      a.onended = () => { setPlaying(false); setTime(0); };
+      audioRef.current = a;
+      setStatus('ready');
+      await a.play();
+    } catch {
+      deviceSpeak();
+    }
+  };
+
+  const toggle = () => {
+    if (status === 'device') {
+      const s = window.speechSynthesis;
+      if (playing) { s.pause(); setPlaying(false); } else { s.resume(); setPlaying(true); }
+      return;
+    }
+    const a = audioRef.current;
+    if (!a) { void start(); return; }
+    if (a.paused) void a.play(); else a.pause();
+  };
+
+  const changeSpeed = () => {
+    const next = SPEEDS[(SPEEDS.indexOf(speed as typeof SPEEDS[number]) + 1) % SPEEDS.length];
+    setSpeed(next);
+    if (audioRef.current) audioRef.current.playbackRate = next;
+  };
 
   return (
-    <div className="mt-5 flex items-center gap-2" role="group" aria-label="Listen to this guide">
-      {state === 'playing' ? (
-        <Button variant="outline" size="sm" className="rounded-full gap-1.5" onClick={pause}>
-          <Pause className="h-4 w-4" aria-hidden="true" /> Pause
-        </Button>
-      ) : (
-        <Button variant="outline" size="sm" className="rounded-full gap-1.5" onClick={start}>
-          <Play className="h-4 w-4" aria-hidden="true" /> {state === 'paused' ? 'Resume' : 'Listen'}
-        </Button>
+    <div className="mt-5 rounded-2xl border border-card-border bg-card p-3" role="group" aria-label="Listen to this guide">
+      <div className="flex items-center gap-2">
+        {status === 'loading' ? (
+          <div className="flex h-9 items-center gap-2 px-2 text-sm text-muted-foreground">
+            <BrandLoader size="sm" /> Preparing the narrator…
+          </div>
+        ) : (
+          <Button variant="outline" size="sm" className="rounded-full gap-1.5" onClick={toggle} aria-label={playing ? 'Pause' : status === 'idle' ? 'Listen' : 'Play'}>
+            {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+            {playing ? 'Pause' : status === 'idle' ? 'Listen' : 'Play'}
+          </Button>
+        )}
+        {status === 'ready' && (
+          <>
+            <Button variant="ghost" size="sm" className="rounded-full" aria-label="Back 15 seconds"
+              onClick={() => { const a = audioRef.current; if (a) a.currentTime = Math.max(0, a.currentTime - 15); }}>
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </Button>
+            <Button variant="ghost" size="sm" className="rounded-full tabular-nums" onClick={changeSpeed} aria-label={`Speed ${speed}x`}>
+              {speed}x
+            </Button>
+          </>
+        )}
+        {status === 'idle' && <span className="text-xs text-muted-foreground">Narrated in a calm voice</span>}
+      </div>
+      {status === 'ready' && (
+        <div className="mt-3 flex items-center gap-3 px-1">
+          <span className="text-xs tabular-nums text-muted-foreground">{fmt(time)}</span>
+          <Slider aria-label="Position" value={[time]} max={duration || 1} step={1} className="flex-1"
+            onValueChange={([v]) => { if (audioRef.current) audioRef.current.currentTime = v; setTime(v); }} />
+          <span className="text-xs tabular-nums text-muted-foreground">{fmt(duration)}</span>
+        </div>
       )}
-      {state !== 'idle' && (
-        <Button variant="ghost" size="sm" className="rounded-full gap-1.5" onClick={stop}>
-          <Square className="h-3.5 w-3.5" aria-hidden="true" /> Stop
-        </Button>
-      )}
-      <span className="text-xs text-muted-foreground">Read aloud by your device</span>
+      {note && <p className="mt-2 px-1 text-xs text-muted-foreground" role="status">{note}</p>}
     </div>
   );
 }

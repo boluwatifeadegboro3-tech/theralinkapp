@@ -208,4 +208,4 @@
 - [x] Client journey: check-in plans and evening wind-down already done
 - [x] Pressure and overload collection: 12 new guides in 8 subtopics plus 3 reused, each with Read, Listen, Do and Talk
 - [x] Relationships, work/study stress and body image/eating guides (9 new); "Make it yours" removed from guides
-- [ ] Recorded audio (device read-aloud in place; studio voice needs your choice)
+- [x] Natural narrator voice for every guide (made once, reused; speed, 15s back, progress bar; device voice as backup)

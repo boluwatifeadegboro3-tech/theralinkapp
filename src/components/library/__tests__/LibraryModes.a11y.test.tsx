@@ -19,7 +19,7 @@ describe('Library modes', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
   it('offers a Listen control with no violations', async () => {
-    const { container } = render(<ListenToGuide text="Hello" />);
+    const { container } = render(<ListenToGuide guideId="test" text="Hello" />);
     expect(screen.getByRole('button', { name: /listen/i })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });

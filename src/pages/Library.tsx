@@ -273,7 +273,7 @@ export default function Library() {
         )}
         <h2 className="font-display text-[40px] md:text-[48px] text-foreground mt-3 leading-[1.05] tracking-tight">{guide.title}</h2>
         <p className="text-base text-muted-foreground mt-3 leading-relaxed">{guide.summary}</p>
-        <ListenToGuide text={[guide.title, guide.summary, ...guide.sections.flatMap((s) => [s.heading, s.body])].join('. ')} />
+        <ListenToGuide guideId={guide.id} text={[guide.title, guide.summary, ...guide.sections.flatMap((s) => [s.heading, s.body])].join('. ')} />
         <div className="mt-8 space-y-7">
           {guide.sections.map((sec) => (
             <section key={sec.heading}>
