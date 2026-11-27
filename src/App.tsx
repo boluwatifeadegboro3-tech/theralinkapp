@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { SAVED_NAV_EVENT } from "@/lib/notifySaved";
 import { ThemeProvider } from "next-themes";
-import { motion, useReducedMotion } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
@@ -69,6 +68,7 @@ const MomentDreading = lazyWithRetry(() => import("./pages/moments/extraMoments"
 const MomentGuilty = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.GuiltyMoment })));
 const MomentSelfDoubt = lazyWithRetry(() => import("./pages/moments/SelfDoubt"));
 const MomentSensoryOverload = lazyWithRetry(() => import("./pages/moments/SensoryOverload"));
+const QuickMomentCapture = lazyWithRetry(() => import("./pages/QuickMomentCapture"));
 const Tracks = lazyWithRetry(() => import("./pages/Tracks"));
 
 // Lazy load infrequently visited pages
@@ -200,6 +200,7 @@ const useIdlePrefetch = () => {
           () => import("./pages/Toolkit"),
           () => import("./pages/Progress"),
           () => import("./pages/History"),
+          () => import("./pages/QuickMomentCapture"),
           () => import("./pages/moments/Spiralling"),
           () => import("./pages/moments/Anxious"),
           () => import("./pages/moments/Low"),
@@ -230,7 +231,6 @@ const useIdlePrefetch = () => {
 
 const RouteTransition = () => {
   const location = useLocation();
-  const reduceMotion = useReducedMotion();
   // Once the person moves past the first screen, waits between screens are a
   // plain fade instead of the Theralink loading mark.
   const [firstPath] = useState(location.pathname);
@@ -248,23 +248,13 @@ const RouteTransition = () => {
         {/* The waiting state lives inside the animated frame, so arriving on a
             screen is one continuous fade rather than a loader replacing the
             whole page and the page then popping in. */}
-        {/* Enter-only fade. An exit animation around <Outlet /> made the NEW
-            page flash inside the old page's fading frame before fading in
-            again, which read as a jump. */}
-        {/* Suspense sits outside the animated frame so the branded loader
-            shows instantly; only the arriving screen itself fades in. */}
+        {/* No route-wide opacity animation: starting a loaded page at zero
+            opacity created a blank frame on every navigation. Individual
+            screens own their reduced-motion-aware entrances instead. */}
         <Suspense fallback={<PageLoader />}>
-          <motion.div
-            key={location.pathname}
-            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.28,
-              ease: [0.22, 0.61, 0.36, 1],
-            }}
-          >
+          <div key={location.pathname}>
             <Outlet />
-          </motion.div>
+          </div>
         </Suspense>
       </ErrorBoundary>
     </div>
@@ -363,6 +353,7 @@ const router = createBrowserRouter(
         { path: "/moments/guilty", element: <MomentGuilty /> },
         { path: "/moments/self-doubt", element: <MomentSelfDoubt /> },
         { path: "/moments/sensory-overload", element: <MomentSensoryOverload /> },
+        { path: "/moments/capture", element: <RequireAuth><QuickMomentCapture /></RequireAuth> },
         { path: "/support-chat", element: <SupportChat /> },
         { path: "/thera", element: <SupportChat /> },
         { path: "/chat", element: <SupportChat /> },

@@ -24,6 +24,7 @@ import { bandFor100, bandLabel, bandLegend100, bandStyle, type WellbeingBand } f
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
+import { WellbeingStory } from '@/components/growth/WellbeingStory';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -411,7 +412,8 @@ export default function Growth() {
         <NextSessionPill className="w-full" />
         <ProgressTabs value={tab} onValueChange={selectTab}>
 
-        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 motion-reduce:animate-none">
+        <TabsContent value="summary" forceMount hidden={tab !== 'summary'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
+          <WellbeingStory data={data} />
           <WellbeingHeroCard score={data.wellbeingScore} previousScore={data.previousWellbeingScore} rangeLabel={rangeLabel} daily={data.daily} sessionDates={data.sessionDates} summary={data.summary} checkInCount={data.checkInCount} previousCheckInCount={data.previousCheckInCount} measures={data.changes.filter((c) => !c.specific)} />
         </TabsContent>
 

@@ -44,6 +44,7 @@ import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
+import { PersonalizedRecommendationsCard } from '@/components/dashboard/PersonalizedRecommendationsCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
@@ -374,6 +375,9 @@ export default function Dashboard() {
                     </Link>
                   ) : null}
                   <YourSupportSection user={user} />
+                  <PageErrorBoundary>
+                    <PersonalizedRecommendationsCard />
+                  </PageErrorBoundary>
                   <PageErrorBoundary>
                     <div data-tour="saved-work" className="empty:hidden">
                       <SavedWorkCard />

@@ -244,6 +244,6 @@
 - [x] Circles: every topic has at least two groups
 - [x] Progress stacked; "Your life" as four headed sections with tentative wording
 - [x] Today's Focus steps matched to feelings (overwhelmed/anxious/sleep/unmotivated)
-- [ ] Smoother screen changes on phones/tablets (needs measurement)
-- [ ] Library short reads merged into themed collections; Toolkit cards made uniform
-- [ ] Personal wellbeing story, consent-based recommendations, quick Moment capture types
+- [x] Smoother screen changes on phones/tablets: removed the route-wide blank fade; phone/tablet flows checked without page errors
+- [x] Library short reads merged into one themed collection each; Toolkit cards made uniform
+- [x] Personal wellbeing story, consent-based recommendations, five quick Moment capture types saved and read back in History

@@ -6,6 +6,7 @@ interface Entry {
   moment_type?: string | null;
   trigger_text?: string | null;
   free_text?: string | null;
+  reflection_text?: string | null;
   helped_response?: string | null;
   created_at: string;
 }
@@ -52,8 +53,8 @@ export function MomentCard({ entry, onOpen }: { entry: Entry; onOpen: () => void
         </div>
       )}
 
-      {entry.free_text?.trim() ? (
-        <p style={{ ...answerStyle, marginTop: entry.trigger_text?.trim() ? 12 : 4 }}>{entry.free_text.trim()}</p>
+      {(entry.free_text?.trim() || entry.reflection_text?.trim()) ? (
+        <p style={{ ...answerStyle, marginTop: entry.trigger_text?.trim() ? 12 : 4 }}>{(entry.free_text?.trim() || entry.reflection_text?.trim())}</p>
       ) : !entry.trigger_text?.trim() ? (
         <p style={answerStyle}>{t('dashboard:checkinCard.nothingWrittenDown')}</p>
       ) : null}

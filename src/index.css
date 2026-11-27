@@ -749,10 +749,8 @@ html[data-public-landing='true'] {
 @keyframes toolkit-breathe { 0%,100% { transform: scale(0.8); opacity: .5 } 50% { transform: scale(1.15); opacity: 1 } }
 @keyframes toolkit-pulse { 0%,100% { transform: scale(0.85) } 50% { transform: scale(1.12) } }
 
-/* Smooth, quiet page entry: every screen eases in instead of snapping. */
-@keyframes tl-page-in { from { opacity: 0; } to { opacity: 1; } }
-#root > * { animation: tl-page-in 320ms ease-out both; }
-@media (prefers-reduced-motion: reduce) { #root > * { animation: none; } }
+/* Screens own their entrances. A global opacity animation here restarted
+   the whole app on navigation and produced a blank frame on phones. */
 
 /* Smooth entry into a Today's Focus step: short rise + fade, no flash. */
 @keyframes tl-step-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

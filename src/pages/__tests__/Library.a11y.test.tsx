@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
 import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
 
-// Library: category pills, per-guide bookmarking, and a recently-viewed
+// Library: themed collections, per-guide bookmarking, and a recently-viewed
 // strip, all backed by user_library_guide_state (guide content itself
 // stays in the static LIBRARY_GUIDES config -- see that table's migration
 // comment for why). Covers both the catalog view and the guide detail
@@ -52,18 +52,18 @@ describe("Library accessibility", () => {
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
-  it("shows the bookmarked guide's indicator and lets category pills narrow the list", async () => {
+  it("shows bookmarked guides and opens only their themed collection", async () => {
     render(<Library />);
     await screen.findByText(/recently viewed/i);
     // The sleep guide was seeded as bookmarked; it appears once in
     // Recently Viewed and once in the full catalog grid.
     expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
-    expect(screen.getByText("Self-compassion, not self-criticism")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Sleep" }));
+    expect(screen.getByText(/Self-compassion, not self-criticism/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Sleep .*reads/i }));
     expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
     // Not in the sleep category and not seeded as recently-viewed, so it
     // should disappear from the (now filtered) catalog grid entirely.
-    expect(screen.queryByText("Self-compassion, not self-criticism")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Self-compassion, not self-criticism/)).not.toBeInTheDocument();
   });
 
   it("has no axe violations on a guide's detail view, bookmarked and not", async () => {

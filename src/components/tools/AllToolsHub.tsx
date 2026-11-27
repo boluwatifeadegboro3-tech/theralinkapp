@@ -137,20 +137,20 @@ function ToolCard({ tool, onClick, photo }: { tool: ToolDef; onClick: () => void
   return (
     <button
       onClick={onClick}
-      className="group w-full overflow-hidden rounded-2xl border border-border/50 bg-card text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group flex min-h-[220px] w-full overflow-hidden rounded-2xl border border-border/50 bg-card text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="flex items-stretch">
         <div className="relative w-24 shrink-0 overflow-hidden sm:w-28" aria-hidden>
           <img src={photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
         </div>
-        <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-4">
+        <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-4 sm:px-5">
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
               {tool.title}
             </p>
-            <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted-foreground">{tool.description}</p>
+              <p className="mt-1 line-clamp-2 min-h-8 text-xs leading-snug text-muted-foreground">{tool.description}</p>
             {whenToUse && (
-              <p className="mt-1.5 text-xs leading-snug text-foreground">
+              <p className="mt-1.5 line-clamp-2 min-h-8 text-xs leading-snug text-foreground">
                 <span className="font-semibold">Use it when: </span>{whenToUse}
               </p>
             )}

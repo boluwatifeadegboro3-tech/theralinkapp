@@ -220,11 +220,18 @@ export default function Library() {
     ...tracks.filter((tr) => !featuredIds.has(tr.id)).map((tr, i) => ({ ...tr, photo: EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] })),
   ];
 
-  const visibleGuides = activeCategory ? guidesInCategory(activeCategory) : LIBRARY_GUIDES;
+  const visibleGuides = activeCategory ? guidesInCategory(activeCategory) : [];
   const subtopics = activeCategory ? LIBRARY_SUBTOPICS[activeCategory] : undefined;
-  const guideGroups: { heading?: string; guides: LibraryGuide[] }[] = subtopics && activeCategory
-    ? subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, activeCategory) === h) })).filter((grp) => grp.guides.length > 0)
-    : [{ guides: visibleGuides }];
+  const guideGroups: { heading?: string; guides: LibraryGuide[] }[] = activeCategory
+    ? subtopics
+      ? subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, activeCategory) === h) })).filter((grp) => grp.guides.length > 0)
+      : [{ guides: visibleGuides }]
+    : [];
+  const themedCollections = LIBRARY_GUIDE_CATEGORIES.map((category) => {
+    // One primary home per guide on the overview: no repeated cards or topics.
+    const guides = LIBRARY_GUIDES.filter((item) => item.category === category);
+    return { category, guides, photo: guides.map((item) => GUIDE_PHOTOS[item.id]).find(Boolean) };
+  }).filter((collection) => collection.guides.length > 0);
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -407,68 +414,59 @@ export default function Library() {
         )}
 
         <section>
-          <p className="text-sm text-muted-foreground mb-4">5-minute reads you can open any time. Each explains one idea and ends with a question you can answer and save.</p>
+          <p className="mb-4 text-sm leading-6 text-muted-foreground">Short reads now live in one clear theme each. Open a theme to browse its guides without seeing the same topic repeated elsewhere.</p>
 
-          <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 mb-4">
-            <button
-              type="button"
-              onClick={() => setActiveCategory(null)}
-              className={cn(
-                'shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors',
-                activeCategory === null ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-muted-foreground hover:border-primary/40',
-              )}
-            >
-              {t('libraryPage.allCategories')}
-            </button>
-            {LIBRARY_GUIDE_CATEGORIES.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={cn(
-                  'shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors',
-                  activeCategory === category ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-muted-foreground hover:border-primary/40',
-                )}
-              >
-                {t(`libraryPage.categories.${category}`)}
-              </button>
-            ))}
-          </div>
-
-          {guideGroups.map((grp) => (
-          <div key={grp.heading ?? 'all'} className="mb-6 last:mb-0">
-          {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
-          <div className="grid gap-3 sm:grid-cols-2">
-            {grp.guides.map((g) => {
-              const photo = GUIDE_PHOTOS[g.id];
-              return (
+          {!activeCategory ? (
+            <div className="grid gap-4 sm:grid-cols-2" aria-label="Short read themes">
+              {themedCollections.map(({ category, guides, photo }) => (
                 <button
-                  key={g.id}
+                  key={category}
                   type="button"
-                  onClick={() => setParams({ guide: g.id })}
-                  className="group text-left rounded-2xl bg-card border border-card-border overflow-hidden transition-all hover:border-primary/40 hover:shadow-sm relative"
+                  onClick={() => setActiveCategory(category)}
+                  className="group overflow-hidden rounded-2xl border border-card-border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  {guideState.get(g.id)?.bookmarked && (
-                    <BookmarkCheck className="absolute top-3 right-3 h-4 w-4 text-primary z-10" aria-hidden />
-                  )}
-                  {photo && (
-                    <div className="aspect-[16/7] overflow-hidden">
-                      <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none" />
-                    </div>
-                  )}
+                  {photo && <div className="aspect-[16/6] overflow-hidden"><img src={photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>}
                   <div className="p-4">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                      <BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="font-display text-xl text-foreground">{t(`libraryPage.categories.${category}`)}</h2>
+                      <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">{guides.length} {guides.length === 1 ? 'read' : 'reads'}</span>
                     </div>
-                    <p className="font-medium text-foreground leading-snug pr-5">{g.title}</p>
-                    <p className="text-sm text-muted-foreground mt-1 leading-snug">{g.summary}</p>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{guides.slice(0, 2).map((item) => item.title).join(' · ')}</p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary">Open collection <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
                   </div>
                 </button>
-              );
-            })}
-          </div>
-          </div>
-          ))}
+              ))}
+            </div>
+          ) : (
+            <div>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setActiveCategory(null)} className="-ml-2 mb-3">← All themes</Button>
+              <div className="mb-5">
+                <h2 className="font-display text-2xl text-foreground">{t(`libraryPage.categories.${activeCategory}`)}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">{visibleGuides.length} {visibleGuides.length === 1 ? 'short read' : 'short reads'} in this collection</p>
+              </div>
+              {guideGroups.map((grp) => (
+                <div key={grp.heading ?? activeCategory} className="mb-7 last:mb-0">
+                  {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {grp.guides.map((g) => {
+                      const photo = GUIDE_PHOTOS[g.id];
+                      return (
+                        <button key={g.id} type="button" onClick={() => setParams({ guide: g.id })} className="group relative overflow-hidden rounded-2xl border border-card-border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                          {guideState.get(g.id)?.bookmarked && <BookmarkCheck className="absolute right-3 top-3 z-10 h-4 w-4 text-primary" aria-hidden />}
+                          {photo && <div className="aspect-[16/7] overflow-hidden"><img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>}
+                          <div className="p-4">
+                            <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><BookOpen className="h-3.5 w-3.5 text-primary" /> {g.minutes} min · {g.references.length} sources</div>
+                            <p className="pr-5 font-medium leading-snug text-foreground">{g.title}</p>
+                            <p className="mt-1 text-sm leading-snug text-muted-foreground">{g.summary}</p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
         </div>)}
 
