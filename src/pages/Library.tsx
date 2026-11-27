@@ -125,7 +125,7 @@ export default function Library() {
   const guide = LIBRARY_GUIDES.find((g) => g.id === params.get('guide')) ?? null;
   useEffect(() => { window.scrollTo({ top: 0 }); }, [guide?.id]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
-  const [section, setSection] = useState<'reads' | 'programmes'>('reads');
+  const [section, setSection] = useState<'reads' | 'programmes'>(() => (new URLSearchParams(window.location.search).get('section') === 'programmes' ? 'programmes' : 'reads'));
   const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 

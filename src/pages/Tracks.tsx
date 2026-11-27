@@ -2,7 +2,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { TrackFinder } from '@/components/tracks/TrackFinder';
+import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
@@ -17,7 +17,6 @@ import {
   
   MilestoneModal,
   TracksHeader,
-  TrackListView,
   TrackDetailView,
   ModuleView,
   PremiumGateView,
@@ -59,6 +58,10 @@ export default function Tracks() {
   // View state
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
   const [recommendedTrack, setRecommendedTrack] = useState<Track | null>(null);
+  // My programme = the one course the person is actively taking.
+  // undefined = still loading, null = none started yet.
+  const [activeTrackId, setActiveTrackId] = useState<string | null | undefined>(undefined);
+  const autoOpenedRef = useRef(false);
 
   const { user, loading: authLoading } = useAuth();
   const { isPremium, loading: subscriptionLoading } = useSubscription();
@@ -89,6 +92,15 @@ export default function Tracks() {
       supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
       supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id).not('module_id', 'is', null),
     ]);
+    const { data: activeRow } = await supabase
+      .from('user_track_progress')
+      .select('track_id')
+      .eq('user_id', user!.id)
+      .eq('is_active', true)
+      .order('last_active_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    setActiveTrackId(activeRow?.track_id ?? null);
 
     if (trackData) setTracks(trackData);
     if (moduleData) setModules(moduleData);
@@ -202,6 +214,22 @@ export default function Tracks() {
     fetchHelpfulActions(track.id);
     setViewState('track-detail');
   }, [tracks, modules, searchParams]);
+
+  // Without a deep link, open the active course straight away.
+  useEffect(() => {
+    if (autoOpenedRef.current || activeTrackId === undefined || tracks.length === 0) return;
+    if (searchParams.get('trackId') || searchParams.get('moduleId')) return;
+    autoOpenedRef.current = true;
+    const track = activeTrackId ? tracks.find((t) => t.id === activeTrackId) : undefined;
+    if (!track) return;
+    deepLinkedRef.current = true; // Back leaves My programme rather than showing a list
+    deepLinkedModuleRef.current = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time open of the loaded active course
+    setSelectedTrack(track);
+    fetchTrackProgress(track.id);
+    fetchHelpfulActions(track.id);
+    setViewState('track-detail');
+  }, [activeTrackId, tracks, searchParams]);
 
   const getTrackModules = useCallback((trackId: string) => {
     return modules.filter((m) => m.track_id === trackId);
@@ -472,7 +500,7 @@ export default function Tracks() {
   // Track Completion Screen
   // A ?trackId= / ?moduleId= deep link is still resolving: show a quiet
   // cream frame rather than flashing the full list of guided tracks first.
-  if (viewState === 'tracks-list' && (searchParams.get('trackId') || searchParams.get('moduleId'))) {
+  if (viewState === 'tracks-list' && (activeTrackId === undefined || (activeTrackId && !autoOpenedRef.current) || searchParams.get('trackId') || searchParams.get('moduleId'))) {
     return <div className="min-h-screen bg-background" aria-busy="true" />;
   }
 
@@ -615,20 +643,8 @@ export default function Tracks() {
       <main className="flex-1 container mx-auto px-4 py-8 pb-36 md:pb-8">
         <div className="max-w-3xl mx-auto">
           <div className="mb-8">
-            <h1 className="font-display text-3xl font-light tracking-tight text-foreground mb-2">{t('header.title')}</h1>
-            <p className="text-muted-foreground">
-              {t('page.subtitle')}
-            </p>
+            <h1 className="font-display text-3xl font-light tracking-tight text-foreground">My programme</h1>
           </div>
-
-          <TrackFinder
-            tracks={tracks}
-            onSelect={(trackId) => {
-              const track = tracks.find((item) => item.id === trackId);
-              if (track) handleSelectTrack(track);
-            }}
-          />
-
 
           {hasRiskFlag && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
@@ -638,13 +654,15 @@ export default function Tracks() {
             </div>
           )}
 
-          <TrackListView
-            tracks={tracks}
-            getTrackProgress={getTrackProgress}
-            getTrackModulesCount={(trackId) => getTrackModules(trackId).length}
-            hasRiskFlag={hasRiskFlag}
-            onSelectTrack={handleSelectTrack}
-          />
+          <section className="rounded-3xl border border-card-border/70 bg-card p-6 sm:p-8">
+            <h2 className="font-display text-2xl text-foreground">You haven't started a programme yet</h2>
+            <p className="mt-2 text-muted-foreground leading-relaxed">
+              A programme is a short course you follow lesson by lesson. Choose one in the Library and it will appear here, so you can pick up where you left off.
+            </p>
+            <Button className="mt-6" onClick={() => navigate('/library?section=programmes')}>
+              Browse programmes
+            </Button>
+          </section>
         </div>
       </main>
       </DesktopShell>
