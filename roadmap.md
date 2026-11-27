@@ -225,11 +225,11 @@
 - [ ] Guided track modules: clearer, spaced-out content
 - [ ] More Quick Relief tools; more Peer Circles
 - [ ] Tidy top of Library and Toolkit; make "Guided tracks" vs programmes distinct
-- [ ] Faster sign-out after admin deletes an account
+- [x] Faster sign-out after admin deletes an account
 - [ ] Smoother loading (no flashes)
-- [ ] Email sign-in button not working (investigate)
-- [ ] Tour only once per role
-- [ ] Intake: age field; therapist sees every intake answer
-- [ ] Emails when session/connection requests are approved or declined
+- [x] Email sign-in button not working (investigate)
+- [x] Tour only once per role
+- [x] Intake: age field; therapist sees every intake answer
+- [x] Emails when session/connection requests are approved or declined
 - [ ] Assign tab: review Theralink items before/after assigning
 - [ ] Today's steps follow "tell us a little more" text

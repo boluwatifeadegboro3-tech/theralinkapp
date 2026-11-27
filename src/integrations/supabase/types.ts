@@ -1068,6 +1068,7 @@ export type Database = {
       }
       client_intake_forms: {
         Row: {
+          client_age: number | null
           client_request_id: string | null
           client_user_id: string
           consent_to_treat: boolean
@@ -1083,6 +1084,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          client_age?: number | null
           client_request_id?: string | null
           client_user_id: string
           consent_to_treat?: boolean
@@ -1098,6 +1100,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          client_age?: number | null
           client_request_id?: string | null
           client_user_id?: string
           consent_to_treat?: boolean
@@ -7823,6 +7826,7 @@ export type Database = {
           custom_goals: string[]
           display_name: string
           expires_at: string
+          intake_client_age: number
           intake_current_medications: string
           intake_goals_for_therapy: string
           intake_presenting_concerns: string
@@ -8196,6 +8200,7 @@ export type Database = {
       }
       submit_client_request_with_intake: {
         Args: {
+          _client_age?: number
           _consent_to_treat: boolean
           _current_medications: string
           _goals_for_therapy: string

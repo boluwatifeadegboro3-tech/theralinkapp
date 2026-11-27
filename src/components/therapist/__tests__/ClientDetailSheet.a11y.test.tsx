@@ -31,7 +31,7 @@ vi.mock("@/integrations/supabase/client", () => ({
         neq: () => chain,
         gte: () => chain,
         order: () => chain,
-        limit: () => Promise.resolve({ data: [], error: null }),
+        limit: () => Object.assign(Promise.resolve({ data: [], error: null }), { maybeSingle: () => Promise.resolve({ data: null, error: null }) }),
         maybeSingle: () => Promise.resolve({ data: null, error: null }),
       };
       return chain;

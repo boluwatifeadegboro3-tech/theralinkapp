@@ -298,8 +298,10 @@ export default function Auth() {
     }
   };
 
+  const [formError, setFormError] = useState<string | null>(null);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     if (mfaFactorId) {
       if (!/^\d{6}$/.test(mfaCode)) {
         toast({ title: t('authPage.mfa.enterSixDigitCode'), variant: 'destructive' });
@@ -381,6 +383,9 @@ export default function Auth() {
             const { data: exists } = await supabase.rpc('account_exists_for_email' as never, { _email: email.trim() } as never);
             if (exists === false) hasAccount = false;
           } catch { /* fall back to the generic message */ }
+          setFormError(hasAccount
+            ? t('errors.invalidCredentials')
+            : t('authPage.noAccountFoundDesc', { email: email.trim() }));
           if (!hasAccount) {
             toast({
               title: t('authPage.noAccountFoundTitle'),
@@ -399,6 +404,9 @@ export default function Auth() {
         }
         setCheckingMfa(false);
       }
+    } catch {
+      setCheckingMfa(false);
+      setFormError(t('errors.generic'));
     } finally {
       setLoading(false);
     }
@@ -934,6 +942,9 @@ export default function Auth() {
               </div>
             )}
 
+            {formError && (
+              <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{formError}</p>
+            )}
             <Button type="submit" className="w-full h-12 rounded-full bg-forest text-forest-foreground hover:bg-forest/90" disabled={loading}>
               {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })

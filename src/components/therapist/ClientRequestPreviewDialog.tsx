@@ -24,6 +24,7 @@ interface Preview {
   age_range?: string | null;
   country?: string | null;
   intake_presenting_concerns?: string | null;
+  intake_client_age?: number | null;
   intake_relevant_history?: string | null;
   intake_current_medications?: string | null;
   intake_safety_considerations?: string | null;
@@ -138,18 +139,18 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
                     {t('clientDetail.intakeForm.submittedOn', { date: format(new Date(data.intake_submitted_at), 'MMM d, yyyy') })}
                   </p>
                   {([
+                    ['age', data.intake_client_age != null ? String(data.intake_client_age) : null],
                     ['presentingConcerns', data.intake_presenting_concerns],
                     ['relevantHistory', data.intake_relevant_history],
                     ['medications', data.intake_current_medications],
                     ['safety', data.intake_safety_considerations],
                     ['goals', data.intake_goals_for_therapy],
                   ] as const).map(([key, value]) =>
-                    value ? (
                       <div key={key}>
-                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t(`clientDetail.intakeForm.fields.${key}`)}</p>
-                        <p className="text-sm text-foreground whitespace-pre-wrap">{value}</p>
+                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t(`clientDetail.intakeForm.fields.${key}`, key === 'age' ? 'Age' : undefined)}</p>
+                        {value ? <p className="text-sm text-foreground whitespace-pre-wrap">{value}</p>
+                          : <p className="text-sm italic text-muted-foreground">{t('clientDetail.intakeForm.notAnswered', 'Not answered')}</p>}
                       </div>
-                    ) : null,
                   )}
                 </>
               )}

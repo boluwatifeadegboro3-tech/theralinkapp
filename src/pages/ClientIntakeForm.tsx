@@ -16,6 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
 import { useAuth } from '@/lib/auth';
+import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
 
 interface IntakeFormRow {
@@ -25,6 +26,7 @@ interface IntakeFormRow {
   safety_considerations: string | null;
   goals_for_therapy: string | null;
   consent_to_treat: boolean;
+  client_age?: number | null;
 }
 
 const BLANK: IntakeFormRow = {
@@ -84,7 +86,7 @@ export default function ClientIntakeForm() {
 
       const { data: existing } = await (supabase as any)
         .from('client_intake_forms')
-        .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, consent_to_treat')
+        .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, consent_to_treat, client_age')
         .eq('therapist_client_id', connectionId)
         .eq('client_user_id', user.id)
         .maybeSingle();
@@ -96,7 +98,7 @@ export default function ClientIntakeForm() {
     })();
   }, [user, connectionId, t]);
 
-  const update = (field: keyof IntakeFormRow, value: string | boolean) =>
+  const update = (field: keyof IntakeFormRow, value: string | boolean | number | null) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
   const handleSubmit = async () => {
@@ -122,6 +124,7 @@ export default function ClientIntakeForm() {
         safety_considerations: form.safety_considerations,
         goals_for_therapy: form.goals_for_therapy,
         consent_to_treat: form.consent_to_treat,
+        client_age: form.client_age ?? null,
         updated_at: new Date().toISOString(),
       };
       // The unique index on therapist_client_id is partial, so PostgREST's
@@ -182,6 +185,28 @@ export default function ClientIntakeForm() {
               {t('intakeForm.intro', { name: therapistName })}
             </p>
           </div>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm"><label htmlFor="intake-age-edit">{t('intakeForm.age.label', 'Your age')}</label></CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Input
+                id="intake-age-edit"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={120}
+                className="w-28"
+                value={form.client_age ?? ''}
+                onChange={(e) => {
+                  const v = e.target.value.replace(/[^0-9]/g, '').slice(0, 3);
+                  const n = v ? Math.min(120, Number(v)) : null;
+                  update('client_age', n);
+                }}
+              />
+            </CardContent>
+          </Card>
 
           <Card>
             <CardHeader className="pb-2">

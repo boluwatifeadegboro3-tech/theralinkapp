@@ -77,6 +77,7 @@ interface RiskFlag {
 
 interface IntakeForm {
   presenting_concerns: string | null;
+  client_age?: number | null;
   relevant_history: string | null;
   current_medications: string | null;
   safety_considerations: string | null;
@@ -165,8 +166,10 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
           .limit(20),
         (supabase as any)
           .from('client_intake_forms')
-          .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, submitted_at')
-          .eq('therapist_client_id', client.therapistClientId)
+          .select('presenting_concerns, relevant_history, current_medications, safety_considerations, goals_for_therapy, submitted_at, client_age')
+          .eq('client_user_id', client.client_user_id)
+          .order('submitted_at', { ascending: false })
+          .limit(1)
           .maybeSingle(),
       ]);
 
@@ -452,20 +455,20 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                         {t('clientDetail.intakeForm.submittedOn', { date: format(new Date(intakeForm.submitted_at), 'MMM d, yyyy') })}
                       </p>
                       {([
+                        ['age', intakeForm.client_age != null ? String(intakeForm.client_age) : null],
                         ['presentingConcerns', intakeForm.presenting_concerns],
                         ['relevantHistory', intakeForm.relevant_history],
                         ['medications', intakeForm.current_medications],
                         ['safety', intakeForm.safety_considerations],
                         ['goals', intakeForm.goals_for_therapy],
                       ] as const).map(([key, value]) =>
-                        value ? (
                           <div key={key}>
                             <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                              {t(`clientDetail.intakeForm.fields.${key}`)}
+                              {t(`clientDetail.intakeForm.fields.${key}`, key === 'age' ? 'Age' : undefined)}
                             </p>
-                            <p className="text-sm text-foreground whitespace-pre-wrap">{value}</p>
+                            {value ? <p className="text-sm text-foreground whitespace-pre-wrap">{value}</p>
+                              : <p className="text-sm italic text-muted-foreground">{t('clientDetail.intakeForm.notAnswered', 'Not answered')}</p>}
                           </div>
-                        ) : null,
                       )}
                     </div>
                   )}

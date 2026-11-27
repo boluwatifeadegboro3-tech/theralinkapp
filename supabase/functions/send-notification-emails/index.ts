@@ -8,8 +8,6 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 const DEDICATED = new Set([
   'client_connection_request',
   'session_request',
-  'connection_accepted',
-  'connection_declined',
   'client_message',
   'therapist_message',
   'therapist_invitation',
@@ -22,7 +20,14 @@ const DEDICATED = new Set([
 
 // Safety-critical kinds that must still email even when the recipient has
 // turned off the generic "email me about everything" preference.
-const ALWAYS_EMAIL = new Set(['risk_flag'])
+// Request outcomes are expected answers, so they always reach the person too.
+const ALWAYS_EMAIL = new Set([
+  'risk_flag',
+  'connection_accepted',
+  'connection_declined',
+  'session_request_accepted',
+  'session_request_declined',
+])
 
 const SITE = 'https://theralinkapp.me'
 

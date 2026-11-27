@@ -295,10 +295,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch { /* offline — try again later */ }
     };
     void check();
-    const interval = setInterval(check, 60000);
+    // Checked every 15 seconds and whenever the tab comes back into view, so a
+    // removed account is signed out within moments rather than minutes.
+    const interval = setInterval(() => { if (document.visibilityState === 'visible') void check(); }, 15000);
     const onFocus = () => { void check(); };
+    const onVisible = () => { if (document.visibilityState === 'visible') void check(); };
     window.addEventListener('focus', onFocus);
-    return () => { cancelled = true; clearInterval(interval); window.removeEventListener('focus', onFocus); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [user?.id]);
 
   // Realtime role refresh: an admin approving a pending therapist application

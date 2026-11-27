@@ -6,12 +6,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
 
 interface IntakeFormState {
+  age: string;
   presenting_concerns: string;
   relevant_history: string;
   current_medications: string;
@@ -21,6 +23,7 @@ interface IntakeFormState {
 }
 
 const BLANK: IntakeFormState = {
+  age: '',
   presenting_concerns: '',
   relevant_history: '',
   current_medications: '',
@@ -65,6 +68,11 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
       toast({ title: t('dashboard:intakeForm.consentRequired'), variant: 'destructive' });
       return;
     }
+    const ageNum = form.age.trim() ? Number(form.age) : null;
+    if (ageNum !== null && (!Number.isInteger(ageNum) || ageNum < 0 || ageNum > 120)) {
+      toast({ title: t('dashboard:intakeForm.ageInvalid', 'Please enter your age as a number.'), variant: 'destructive' });
+      return;
+    }
     setSubmitting(true);
     try {
       const { data, error } = await supabase.rpc('submit_client_request_with_intake' as never, {
@@ -76,6 +84,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
         _safety_considerations: form.safety_considerations.trim() || null,
         _goals_for_therapy: form.goals_for_therapy.trim() || null,
         _consent_to_treat: true,
+        _client_age: ageNum,
       } as never);
       if (error) throw error;
       const requestId = data as unknown as string;
@@ -111,6 +120,20 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
           <p className="text-xs text-muted-foreground bg-muted/50 rounded-lg p-3">
             {t('profilePage.request.gateNotice', { name: therapistName })}
           </p>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="intake-age" className="text-sm font-medium">{t('dashboard:intakeForm.age.label', 'Your age')}</Label>
+            <Input
+              id="intake-age"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={120}
+              className="w-28"
+              value={form.age}
+              onChange={(e) => update('age', e.target.value.replace(/[^0-9]/g, '').slice(0, 3))}
+            />
+          </div>
 
           <div className="space-y-1.5">
             <Label className="text-sm font-medium">{t('dashboard:intakeForm.presentingConcerns.label')}</Label>
