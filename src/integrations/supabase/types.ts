@@ -8061,6 +8061,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      import_external_clients: { Args: { _rows: Json }; Returns: Json }
       increment_ai_chat_usage: { Args: never; Returns: number }
       increment_rate_limit: {
         Args: { p_key: string; p_window_start: string }

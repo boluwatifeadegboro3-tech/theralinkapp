@@ -41,3 +41,4 @@ export { ClientDetailOverview } from './ClientDetailOverview';
 
 // Types
 export type { Client, Assignment, Track, Module, Skill } from './types';
+export { ImportClientsDialog } from './ImportClientsDialog';
