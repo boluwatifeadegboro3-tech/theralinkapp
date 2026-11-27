@@ -1,0 +1,319 @@
+{
+  "title": "Evaluări clinice",
+  "subtitle": "Screeninguri de sănătate mintală bazate pe dovezi",
+  "backToDashboard": "Panou",
+  "types": {
+    "phq9": "PHQ-9 Depresie",
+    "gad7": "GAD-7 Anxietate",
+    "burnout": "Evaluarea burnoutului"
+  },
+  "start": "Începe evaluarea",
+  "continue": "Continuă evaluarea",
+  "retake": "Refă evaluarea",
+  "lastTaken": "Completată ultima dată {{date}}",
+  "questions": {
+    "instructions": "În ultimele 2 săptămâni, cât de des te-au deranjat următoarele probleme?",
+    "previous": "Anterioara",
+    "next": "Următoarea",
+    "submit": "Trimite",
+    "questionOf": "Întrebarea {{current}} din {{total}}"
+  },
+  "options": {
+    "notAtAll": "Deloc",
+    "severalDays": "Câteva zile",
+    "moreThanHalf": "Mai mult de jumătate din zile",
+    "nearlyEveryDay": "Aproape în fiecare zi"
+  },
+  "results": {
+    "title": "Rezultatele tale",
+    "score": "Scor",
+    "severity": "Nivel de severitate",
+    "minimal": "Minim",
+    "mild": "Ușor",
+    "moderate": "Moderat",
+    "moderatelySevere": "Moderat sever",
+    "severe": "Sever",
+    "recommendations": "Recomandări",
+    "history": "Istoricul evaluărilor",
+    "trends": "Evoluție în timp",
+    "improvement": "Ameliorare",
+    "decline": "Înrăutățire",
+    "noChange": "Nicio schimbare",
+    "yourScore": "Scorul tău",
+    "zoneHealthy": "Sănătos",
+    "trendImproving": "În ameliorare",
+    "trendNeedsAttention": "Necesită atenție",
+    "trendStable": "Stabil",
+    "subscaleScores": "Scoruri pe subscale",
+    "dass21Norm": "Scorurile sunt dublate pentru a corespunde normei DASS-42 (s-a aplicat multiplicatorul ×2)",
+    "subscaleDepression": "Depresie",
+    "subscaleAnxiety": "Anxietate",
+    "subscaleStress": "Stres",
+    "yourResponses": "Răspunsurile tale",
+    "notAvailable": "N/A",
+    "disclaimerLabel": "Avertisment:",
+    "disclaimerText": "Acest instrument de screening nu este un instrument de diagnostic. Rezultatele ar trebui discutate cu un furnizor calificat de servicii medicale pentru o evaluare adecvată și recomandări de tratament."
+  },
+  "reminder": {
+    "title": "Memento pentru evaluare",
+    "message": "Au trecut {{days}} zile de la ultima ta evaluare",
+    "takeNow": "Completează acum",
+    "later": "Amintește-mi mai târziu",
+    "disable": "Dezactivează mementourile"
+  },
+  "disclaimer": {
+    "title": "Notificare importantă",
+    "text": "Aceste evaluări au doar scop de screening și nu constituie un diagnostic medical. Te rugăm să consulți un profesionist din domeniul sănătății pentru o evaluare adecvată."
+  },
+  "history": {
+    "cardTitle": "Istoricul evaluărilor",
+    "countLabel": "{{count}} evaluări {{name}}",
+    "noneYet": "Nicio evaluare {{name}} încă",
+    "takeFirst": "Completează prima ta evaluare",
+    "scoreLabel": "Scor: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "În ultimele 2 săptămâni, cât de mult din timp...",
+    "introDass21": "În ultima săptămână, te rugăm să evaluezi cât de mult s-a aplicat fiecare afirmație în cazul tău:",
+    "introCore10": "În ultima săptămână, cât de adevărate au fost următoarele pentru tine?",
+    "introDefault": "În ultimele 2 săptămâni, cât de des te-au deranjat următoarele probleme:",
+    "importantQuestion": "Întrebare importantă",
+    "selfHarmNotice": "Dacă ai gânduri de autovătămare, te rugăm să ceri sprijin chiar acum. Atinge mai jos ca să găsești resurse pentru criză în țara ta sau contactează serviciile locale de urgență.",
+    "point_one": "{{count}} punct",
+    "point_other": "{{count}} de puncte",
+    "point_few": "{{count}} puncte",
+    "submitting": "Se trimite...",
+    "completeAssessment": "Finalizează evaluarea",
+    "saveErrorTitle": "Răspunsurile nu au putut fi salvate",
+    "saveErrorDescription": "Ceva nu a funcționat la salvarea acestei evaluări. Te rugăm să încerci din nou.",
+    "cancelConfirmTitle": "Oprești această evaluare?",
+    "cancelConfirmDescription": "Răspunsurile de până acum nu vor fi salvate.",
+    "cancelConfirmKeepGoing": "Continuă",
+    "cancelConfirmDiscard": "Oprește și renunță",
+    "eyebrow": "Control periodic"
+  },
+  "trend": {
+    "trendTitle": "Evoluția {{name}}",
+    "needMoreData": "Completează cel puțin 2 evaluări ca să îți vezi evoluția",
+    "notEnoughData": "Nu există suficiente date pentru a afișa evoluția",
+    "scoresOverTime": "Scorurile tale {{name}} în timp",
+    "pointsChange": "{{arrow}} {{amount}} puncte",
+    "scoreTooltip": "Scor: {{score}} / {{max}}",
+    "zoneMinimal": "Minim",
+    "zoneMild": "Ușor",
+    "zoneModerate": "Moderat",
+    "zoneModSevere": "Mod. sever",
+    "zoneSevere": "Sever",
+    "zoneLow": "Scăzut",
+    "zoneGood": "Bun"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Istoricul evaluărilor",
+    "assessmentMetaTitle": "Evaluarea {{name}}",
+    "metaDescription": "Urmărește-ți sănătatea mintală cu instrumente clinice de screening validate",
+    "intro": "Instrumente de screening bazate pe dovezi. Rezultatele sunt private și sunt partajate doar cu terapeutul cu care ești conectat.",
+    "lastScore": "Ultimul scor:",
+    "viewAllHistory": "Vezi tot istoricul",
+    "viewAllHistoryDesc": "Revezi evaluările anterioare și urmărește-ți progresul în timp",
+    "viewHistory": "Vezi istoricul",
+    "takesAbout": "Această evaluare durează aproximativ {{minutes}} minute.",
+    "questionsCount": "{{count}} întrebări",
+    "scoredRange": "fiecare punctată 0–{{max}}, maximum {{maxScore}}.",
+    "higherScoresBetter": "Scorurile mai mari indică o stare de bine mai bună.",
+    "threeSubscales": "Trei subscale: Depresie, Anxietate și Stres.",
+    "core10Range": "Un scor mediu ≤1,0 se încadrează în intervalul sănătos.",
+    "privacyNote": "Răspunsurile tale sunt private și sunt vizibile doar pentru tine și pentru orice terapeut cu care ești conectat.",
+    "previousResult": "Rezultatul anterior",
+    "cancel": "Anulează",
+    "badges": {
+      "depression": "Depresie",
+      "anxiety": "Anxietate",
+      "wellbeing": "Stare de bine",
+      "dass21": "Depresie · Anxietate · Stres",
+      "core10": "Distres psihologic",
+      "ors": "Rezultatul ședinței",
+      "srs": "Alianța terapeutică"
+    },
+    "descriptions": {
+      "phq9": "Chestionarul privind sănătatea pacientului-9 (PHQ-9). Standardul de referință pentru screeningul depresiei",
+      "gad7": "Tulburarea de anxietate generalizată-7 (GAD-7). Măsură validată a severității anxietății",
+      "who5": "Indicele OMS al stării de bine (WHO-5). Starea de bine psihologică pozitivă",
+      "dass21": "DASS-21. Trei subscale validate într-o singură evaluare cuprinzătoare",
+      "core10": "CORE-10. Măsură a distresului aliniată cu BACP, utilizată pe scară largă în terapia din Regatul Unit",
+      "ors": "ORS. Măsură rapidă a rezultatelor, cu 4 itemi, pentru începutul fiecărei ședințe",
+      "srs": "SRS. Măsură rapidă a alianței, cu 4 itemi, pentru finalul fiecărei ședințe"
+    }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Chestionarul privind sănătatea pacientului-9",
+      "description": "Un instrument de screening validat pentru severitatea depresiei"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Tulburarea de anxietate generalizată-7",
+      "description": "Un instrument de screening validat pentru severitatea anxietății"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "Indicele OMS al stării de bine",
+      "description": "O măsură validată a stării de bine psihologice pozitive"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Scalele de depresie, anxietate și stres (21 de itemi)",
+      "description": "Măsoară depresia, anxietatea și stresul pe trei subscale validate"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Rezultate clinice în evaluarea de rutină (10 itemi)",
+      "description": "O măsură a distresului psihologic general aliniată cu BACP, utilizată pe scară largă în terapia din Regatul Unit"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Scala de evaluare a rezultatelor",
+      "description": "O măsură vizual-analogă scurtă, cu 4 itemi, a funcționării clientului – concepută pentru începutul fiecărei ședințe"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Scala de evaluare a ședinței",
+      "description": "O măsură vizual-analogă scurtă, cu 4 itemi, a alianței terapeutice – concepută pentru finalul fiecărei ședințe"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Interes scăzut sau lipsa plăcerii de a face lucruri",
+      "2": "Te-ai simțit abătut, deprimat sau fără speranță",
+      "3": "Dificultăți în a adormi sau în a dormi neîntrerupt, ori ai dormit prea mult",
+      "4": "Te-ai simțit obosit sau ai avut puțină energie",
+      "5": "Poftă de mâncare scăzută sau ai mâncat în exces",
+      "6": "Te-ai simțit rău în legătură cu tine – sau că ești un eșec ori că te-ai dezamăgit pe tine sau familia ta",
+      "7": "Dificultăți de concentrare asupra lucrurilor, cum ar fi cititul ziarului sau privitul la televizor",
+      "8": "Te-ai mișcat sau ai vorbit atât de încet încât alți oameni ar fi putut observa? Sau dimpotrivă – ai fost atât de agitat sau neliniștit încât te-ai mișcat mult mai mult decât de obicei",
+      "9": "Gânduri că ar fi mai bine să fii mort sau că ți-ai face rău într-un fel"
+    },
+    "gad7": {
+      "1": "Te-ai simțit nervos, anxios sau tensionat",
+      "2": "Nu ai putut să oprești sau să controlezi îngrijorarea",
+      "3": "Te-ai îngrijorat prea mult în legătură cu diferite lucruri",
+      "4": "Dificultăți în a te relaxa",
+      "5": "Ai fost atât de neliniștit încât ți-a fost greu să stai locului",
+      "6": "Te-ai enervat ușor sau ai fost iritabil",
+      "7": "Ți-a fost frică, de parcă s-ar putea întâmpla ceva îngrozitor"
+    },
+    "who5": {
+      "1": "M-am simțit vesel și bine dispus",
+      "2": "M-am simțit calm și relaxat",
+      "3": "M-am simțit activ și plin de vigoare",
+      "4": "M-am trezit simțindu-mă proaspăt și odihnit",
+      "5": "Viața mea de zi cu zi a fost plină de lucruri care mă interesează"
+    },
+    "dass21": {
+      "1": "Mi-a fost greu să mă liniștesc",
+      "2": "Am fost conștient de uscăciunea gurii",
+      "3": "Nu păream să pot trăi deloc vreun sentiment pozitiv",
+      "4": "Am avut dificultăți de respirație (de ex., respirație excesiv de rapidă, lipsă de aer în absența efortului fizic)",
+      "5": "Mi-a fost greu să găsesc inițiativa de a face lucruri",
+      "6": "Am avut tendința să reacționez exagerat în diverse situații",
+      "7": "Am avut tremurături (de ex., ale mâinilor)",
+      "8": "Am simțit că consum multă energie nervoasă",
+      "9": "Am fost îngrijorat de situații în care aș putea intra în panică și să mă fac de râs",
+      "10": "Am simțit că nu am nimic la care să aștept cu nerăbdare",
+      "11": "M-am surprins devenind agitat",
+      "12": "Mi-a fost greu să mă relaxez",
+      "13": "M-am simțit descurajat și trist",
+      "14": "Nu am tolerat nimic din ce mă împiedica să continui ce făceam",
+      "15": "Am simțit că sunt aproape de panică",
+      "16": "Nu am reușit să mă entuziasmez de nimic",
+      "17": "Am simțit că nu valorez mare lucru ca persoană",
+      "18": "Am simțit că sunt destul de susceptibil",
+      "19": "Am fost conștient de activitatea inimii mele în absența efortului fizic (de ex., senzația de accelerare a ritmului cardiac, de bătăi sărite)",
+      "20": "Mi-a fost frică fără vreun motiv întemeiat",
+      "21": "Am simțit că viața nu are sens"
+    },
+    "core10": {
+      "1": "M-am simțit bine cu mine însumi",
+      "2": "M-am simțit incapabil să opresc sentimentele de tristețe",
+      "3": "Am fost deranjat de dureri și suferințe fizice",
+      "4": "M-am simțit speriat sau cuprins de groază",
+      "5": "M-am simțit capabil să fac față când lucrurile merg prost",
+      "6": "Am fost deranjat de gânduri, sentimente sau amintiri nedorite",
+      "7": "M-am simțit nedorit de nimeni",
+      "8": "Am avut gânduri de a-mi face rău",
+      "9": "Mi-a venit să țip sau să plâng",
+      "10": "Am simțit că lucrurile sunt fără speranță"
+    },
+    "ors": {
+      "1": "Individual. Starea de bine personală",
+      "2": "Interpersonal. Cât de bine merg lucrurile în relațiile apropiate",
+      "3": "Social. Satisfacția legată de muncă, școală, prietenii",
+      "4": "În general. Sentimentul general de bine"
+    },
+    "srs": {
+      "1": "Relația. M-am simțit ascultat, înțeles și respectat",
+      "2": "Obiective și subiecte. Am lucrat la ce am vrut și am vorbit despre ce am vrut",
+      "3": "Abordare sau metodă. Abordarea terapeutului mi se potrivește",
+      "4": "În general. Per ansamblu, ședința de azi a fost potrivită pentru mine"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Niciodată",
+      "someOfTime": "O parte din timp",
+      "lessThanHalf": "Mai puțin de jumătate din timp",
+      "moreThanHalf": "Mai mult de jumătate din timp",
+      "mostOfTime": "Cea mai mare parte a timpului",
+      "allOfTime": "Tot timpul"
+    },
+    "dass21": {
+      "didNotApply": "Nu s-a aplicat deloc în cazul meu",
+      "someDegree": "S-a aplicat în cazul meu într-o oarecare măsură sau o parte din timp",
+      "considerableDegree": "S-a aplicat în cazul meu într-o măsură considerabilă sau o bună parte din timp",
+      "veryMuch": "S-a aplicat în cazul meu foarte mult sau cea mai mare parte a timpului"
+    },
+    "core10": {
+      "notAtAll": "Deloc",
+      "onlyOccasionally": "Doar ocazional",
+      "sometimes": "Uneori",
+      "often": "Des",
+      "mostOrAll": "Cea mai mare parte sau tot timpul"
+    },
+    "vasMin": "Deloc",
+    "vasMax": "Foarte mult"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Bună",
+      "mild": "Moderată",
+      "moderate": "Scăzută",
+      "moderately_severe": "Scăzută",
+      "severe": "Foarte scăzută"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Evaluare finalizată",
+    "assessmentCompletedDescription": "Scorul tău {{name}} este {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Starea ta de bine este bună! Continuă cu obiceiurile pozitive și practicile de grijă față de tine.",
+    "who5ModerateA": "Ia în considerare să adaugi mai multe activități care îți aduc bucurie și împlinire.",
+    "who5ModerateB": "Concentrează-te pe calitatea somnului și pe menținerea legăturilor sociale.",
+    "who5LowA": "A fost detectată o stare de bine scăzută. Ia în considerare să completezi screeningul pentru depresie PHQ-9.",
+    "who5LowB": "Ar putea fi benefic să vorbești cu un specialist în sănătate mintală.",
+    "dass21DepressionElevated": "Subscala de depresie este {{severity}}. Ia în considerare să discuți despre asta cu terapeutul tău sau cu un specialist.",
+    "dass21AnxietyElevated": "Subscala de anxietate este {{severity}}. Instrumentele de respirație și ancorare te pot ajuta să gestionezi simptomele.",
+    "dass21StressElevated": "Subscala de stres este {{severity}}. Încearcă instrumentele Auditul energiei și Constructorul de limite.",
+    "dass21AllNormal": "Toate cele trei subscale sunt în intervalul normal. Continuă monitorizarea în timp.",
+    "core10Healthy": "Distresul tău se încadrează în intervalul sănătos. Continuă cu grija față de tine și cu sprijinul actual.",
+    "core10Moderate": "A fost detectat un distres moderat. Instrumentele terapeutice și check-in-urile regulate pot ajuta.",
+    "core10SevereA": "Scorul tău sugerează un distres semnificativ. Îți recomandăm insistent să vorbești cu un terapeut.",
+    "crisisLineNotice": "Dacă ai gânduri de autovătămare, te rugăm să contactezi imediat o linie de criză.",
+    "phqGadMinimal": "Simptomele tale sunt minime. Continuă practicile actuale de grijă față de tine.",
+    "phqGadMildA": "Ia în considerare practicarea zilnică a mindfulness-ului sau a tehnicilor de relaxare.",
+    "phqGadMildB": "Exercițiile fizice regulate și igiena somnului te pot ajuta să gestionezi simptomele.",
+    "phqGadModerateA": "Ia în considerare să vorbești cu un specialist în sănătate mintală.",
+    "phqGadModerateB": "Continuă cu parcursurile terapeutice și cercurile de sprijin între egali.",
+    "phqGadSevereA": "Îți recomandăm insistent să consulți un specialist în sănătate mintală."
+  }
+}
