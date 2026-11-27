@@ -23,7 +23,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const reset = () => { setGrid(null); setError(null); };
+  const reset = () => { setGrid(null); setError(null); setMap({ name: -1, email: -1, phone: -1, notes: -1 }); };
   const rows = useMemo(() => (grid ? buildPreview(grid, map) : []), [grid, map]);
   const valid = rows.filter((r) => !r.error);
   const invalid = rows.length - valid.length;
@@ -31,6 +31,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported }: Props) {
   const onFile = async (file?: File) => {
     setError(null);
     if (!file) return;
+    setGrid(null);
     if (file.size > 2_000_000) return setError('That file is too large. Please keep it under 2 MB.');
     try {
       const g = parseCsv(await file.text());
@@ -41,20 +42,29 @@ export function ImportClientsDialog({ open, onOpenChange, onImported }: Props) {
   };
 
   const submit = async () => {
+    if (saving || !grid || map.name < 0 || !valid.length || error) return;
     setSaving(true);
-    const { data, error: err } = await supabase.rpc('import_external_clients', {
-      _rows: valid.map(({ name, email, phone, notes }) => ({ name, email, phone, notes })),
-    });
-    setSaving(false);
-    if (err) return toast({ title: 'Import failed', description: 'Nothing was saved. Please try again.', variant: 'destructive' });
-    const res = data as { created: number; skipped: number };
-    toast({ title: `${res.created} client${res.created === 1 ? '' : 's'} imported`, description: res.skipped ? `${res.skipped} skipped (already on your list).` : 'No emails were sent.' });
-    onImported(); reset(); onOpenChange(false);
+    try {
+      const { data, error: err } = await supabase.rpc('import_external_clients', {
+        _rows: valid.map(({ name, email, phone, notes }) => ({ name, email, phone, notes })),
+      });
+      if (err) throw err;
+      if (!data || typeof data !== 'object' || Array.isArray(data)
+        || typeof data.created !== 'number' || typeof data.skipped !== 'number') {
+        throw new Error('Unexpected import result');
+      }
+      toast({ title: `${data.created} client${data.created === 1 ? '' : 's'} imported`, description: data.skipped ? `${data.skipped} skipped (already on your list). No emails were sent.` : 'No emails were sent.' });
+      onImported(); reset(); onOpenChange(false);
+    } catch {
+      toast({ title: 'Import could not be confirmed', description: 'Please retry with the same file. Clients already imported will be skipped.', variant: 'destructive' });
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
-    <Dialog open={open} onOpenChange={(o) => { if (!o) reset(); onOpenChange(o); }}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+    <Dialog open={open} onOpenChange={(o) => { if (saving) return; if (!o) reset(); onOpenChange(o); }}>
+      <DialogContent className="max-w-2xl max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Import clients from a spreadsheet</DialogTitle>
           <DialogDescription>Upload a CSV file exported from your current system. Clients are added privately to your list. No one is emailed.</DialogDescription>
@@ -73,7 +83,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported }: Props) {
               {FIELDS.map((f) => (
                 <div key={f.key} className="space-y-1">
                   <Label htmlFor={`map-${f.key}`}>{f.label}{f.required ? ' *' : ''}</Label>
-                  <select id={`map-${f.key}`} value={map[f.key]} onChange={(e) => setMap({ ...map, [f.key]: Number(e.target.value) })}
+                  <select id={`map-${f.key}`} value={map[f.key]} disabled={saving} onChange={(e) => setMap({ ...map, [f.key]: Number(e.target.value) })}
                     className="w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm">
                     <option value={-1}>Not used</option>
                     {grid[0].map((h, i) => <option key={i} value={i}>{h || `Column ${i + 1}`}</option>)}
@@ -82,6 +92,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported }: Props) {
               ))}
             </div>
             <p className="text-sm text-muted-foreground">{rows.length} rows found · {valid.length} ready · {invalid} need fixing</p>
+            {invalid > 0 && <p className="text-sm text-muted-foreground">Only ready rows will be imported. Correct the other rows in your spreadsheet and upload them again.</p>}
             <div className="rounded-lg border border-border overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-muted/50 text-left"><tr><th className="p-2">Row</th><th className="p-2">Name</th><th className="p-2">Email</th><th className="p-2">Status</th></tr></thead>
@@ -89,7 +100,7 @@ export function ImportClientsDialog({ open, onOpenChange, onImported }: Props) {
                   {rows.slice(0, 20).map((r) => (
                     <tr key={r.line} className="border-t border-border">
                       <td className="p-2 text-muted-foreground">{r.line}</td>
-                      <td className="p-2">{r.name || '—'}</td>
+                      <td className="p-2 break-words max-w-48">{r.name || '—'}</td>
                       <td className="p-2 break-all">{r.email || '—'}</td>
                       <td className={`p-2 ${r.error ? 'text-destructive' : 'text-primary'}`}>{r.error ?? 'Ready'}</td>
                     </tr>
@@ -103,8 +114,8 @@ export function ImportClientsDialog({ open, onOpenChange, onImported }: Props) {
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
         <DialogFooter className="gap-2">
-          {grid && <Button variant="outline" onClick={reset}>Choose another file</Button>}
-          <Button onClick={submit} disabled={!grid || map.name < 0 || valid.length === 0 || saving}>
+          {grid && <Button variant="outline" disabled={saving} onClick={reset}>Choose another file</Button>}
+          <Button onClick={submit} disabled={!grid || map.name < 0 || valid.length === 0 || saving || !!error}>
             {saving ? 'Importing…' : `Import ${valid.length} client${valid.length === 1 ? '' : 's'}`}
           </Button>
         </DialogFooter>

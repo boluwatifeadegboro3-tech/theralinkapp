@@ -204,7 +204,7 @@ export default function Library() {
       <header className="bg-background">
         <PageContainer as="div" size={guide ? 'article' : 'narrow'} insetFromShell className="h-14 flex items-center gap-3">
           {guide ? (
-            <SmartBackButton label="Cancel" ariaLabel="Cancel" iconClassName="hidden" className="h-9 px-2 text-muted-foreground" />
+            <SmartBackButton label="Back" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 px-2 text-muted-foreground" />
           ) : (
             <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
           )}

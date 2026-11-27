@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, UserX, ChevronDown } from 'lucide-react';
+import { Users, UserPlus, Upload, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, UserX, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,6 +14,7 @@ import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientDetailPanel } from './ClientDetailPanel';
 import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
+import { ImportClientsDialog } from './ImportClientsDialog';
 import { riseIn } from '@/lib/motion';
 import type { Client } from './types';
 
@@ -67,6 +68,7 @@ export function ClientsTab({
   const [sortBy, setSortBy] = useState<ClientSortOption>('last-active');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [invitesOpen, setInvitesOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
 
   useEffect(() => {
     if (initialMoodFilter) {
@@ -200,10 +202,16 @@ export function ClientsTab({
             <p className="text-muted-foreground mb-4">
               {t('clientsTab.emptyBody')}
             </p>
+            <div className="flex flex-wrap justify-center gap-2">
+            <Button variant="outline" onClick={() => setImportOpen(true)}>
+              <Upload className="h-4 w-4 mr-2" aria-hidden="true" />
+              Import clients
+            </Button>
             <Button onClick={onInviteClick}>
               <UserPlus className="h-4 w-4 mr-2" />
               {t('clients.inviteClient')}
             </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -211,12 +219,18 @@ export function ClientsTab({
   } else {
     content = (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-foreground">{t('clientsTab.headerTitle')}</h2>
+        <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="outline" onClick={() => setImportOpen(true)}>
+          <Upload className="h-4 w-4 mr-2" aria-hidden="true" />
+          Import clients
+        </Button>
         <Button size="sm" onClick={onInviteClick}>
           <UserPlus className="h-4 w-4 mr-2" />
           {t('clientsTab.inviteButton')}
         </Button>
+        </div>
       </div>
       <TherapistInviteLinkCard />
       {pendingStrip}
@@ -356,6 +370,8 @@ export function ClientsTab({
   }
 
   return (
+    <>
+    <ImportClientsDialog open={importOpen} onOpenChange={setImportOpen} onImported={() => onRefresh?.()} />
     <AnimatePresence mode="wait">
       <motion.div
         key={detailClient ? 'detail' : 'list'}
@@ -367,5 +383,6 @@ export function ClientsTab({
         {content}
       </motion.div>
     </AnimatePresence>
+    </>
   );
 }

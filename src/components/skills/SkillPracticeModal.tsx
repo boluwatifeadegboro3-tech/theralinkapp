@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Play, Pause, RotateCcw, CheckCircle, Star, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import type { Skill } from '@/hooks/useSkillPractice';
 import { GuidedSteps } from './GuidedSteps';
@@ -116,14 +116,13 @@ export function SkillPracticeModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+      <DialogContent className="max-w-md max-h-[90dvh] overflow-y-auto">
+        <DialogHeader className="pr-8 text-left">
+          <DialogTitle className="break-words">
             {skill.name}
-            <span className="text-xs text-muted-foreground font-normal">
-              ~{skill.duration_minutes} min
-            </span>
           </DialogTitle>
+          <p className="text-xs text-muted-foreground">~{skill.duration_minutes} min</p>
+          <DialogDescription className="sr-only">{skill.description}</DialogDescription>
         </DialogHeader>
 
         <AnimatePresence mode="wait">
@@ -162,6 +161,7 @@ export function SkillPracticeModal({
                   <Button
                     variant="outline"
                     size="icon"
+                    aria-label={isTimerRunning ? t('guidedSteps.pauseGuide') : t('guidedSteps.resumeGuide')}
                     onClick={handlePausePractice}
                   >
                     {isTimerRunning ? (
@@ -173,6 +173,7 @@ export function SkillPracticeModal({
                   <Button
                     variant="outline"
                     size="icon"
+                    aria-label={t('guidedSteps.replayStep')}
                     onClick={() => setElapsedSeconds(0)}
                   >
                     <RotateCcw className="w-4 h-4" />
@@ -184,8 +185,8 @@ export function SkillPracticeModal({
               </div>
 
               {/* Instructions reference */}
-              <div className="bg-muted/50 rounded-lg p-4 max-h-40 overflow-y-auto">
-                <h4 className="text-xs font-medium mb-2 text-muted-foreground">{t('practice.quickReference')}</h4>
+              <div className="bg-muted/50 rounded-lg p-4 max-h-40 overflow-y-auto space-y-2">
+                <h3 className="text-xs font-medium mb-2 text-muted-foreground">{t('practice.quickReference')}</h3>
                 {instructionSteps.map((instruction, index) => (
                   <p key={index} className="text-xs text-muted-foreground">
                     {instruction}
@@ -223,7 +224,7 @@ export function SkillPracticeModal({
               className="space-y-4"
             >
               <div className="text-center py-4">
-                <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-2" />
+                <CheckCircle className="w-12 h-12 text-primary mx-auto mb-2" />
                 <h3 className="font-medium">{t('practice.niceWork')}</h3>
                 <p className="text-sm text-muted-foreground">
                   {t('practice.practicedFor', { time: formatTime(elapsedSeconds) })}
@@ -232,18 +233,21 @@ export function SkillPracticeModal({
 
               {/* Confidence rating */}
               <div>
-                <label className="text-sm font-medium mb-2 block">
+                <p id="practice-confidence" className="text-sm font-medium mb-2 block">
                   {t('practice.confidenceQuestion')}
-                </label>
-                <div className="flex gap-1">
+                </p>
+                <div className="flex gap-1" role="group" aria-labelledby="practice-confidence">
                   {[1, 2, 3, 4, 5].map((rating) => (
-                    <button
+                    <Button
                       key={rating}
+                      variant="outline"
+                      aria-label={`${rating} / 5`}
+                      aria-pressed={confidence === rating}
                       onClick={() => setConfidence(rating)}
                       className={cn(
                         "flex-1 p-2 rounded-lg border transition-colors",
                         confidence >= rating
-                          ? "bg-yellow-500/20 border-yellow-500 text-yellow-600"
+                          ? "bg-primary/10 border-primary text-primary"
                           : "border-border hover:bg-muted/50"
                       )}
                     >
@@ -251,17 +255,18 @@ export function SkillPracticeModal({
                         "w-5 h-5 mx-auto",
                         confidence >= rating && "fill-current"
                       )} />
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
 
               {/* Notes */}
               <div>
-                <label className="text-sm font-medium mb-2 block">
+                <label htmlFor="practice-notes" className="text-sm font-medium mb-2 block">
                   {t('practice.reflectionsQuestion')}
                 </label>
                 <Textarea
+                  id="practice-notes"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t('practice.reflectionsPlaceholder')}
