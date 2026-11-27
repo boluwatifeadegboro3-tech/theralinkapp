@@ -1,0 +1,150 @@
+{
+  "header": {
+    "title": "Panou de moderare",
+    "backToDashboard": "Panou"
+  },
+  "moderatorPage": {
+    "heading": "Consola moderatorului",
+    "description": "Gestionează cercurile, analizează semnalările și păstrează comunitatea în siguranță.",
+    "flagsFull": "Semnalări de risc",
+    "flagsShort": "Semnalări",
+    "circles": "Cercuri",
+    "strikes": "Avertismente",
+    "logs": "Jurnale",
+    "couldNotLoad": "Nu s-au putut încărca {{what}}",
+    "tryAgain": "Te rugăm să încerci din nou.",
+    "flagResolved": "Semnalare rezolvată",
+    "flagResolvedDescription": "Semnalarea de risc a fost marcată ca rezolvată.",
+    "genericError": "Eroare",
+    "failedToResolveFlag": "Semnalarea nu a putut fi rezolvată.",
+    "strikeAdded": "Avertisment adăugat",
+    "strikeCount": "Utilizatorul are acum {{count}} avertisment(e).",
+    "failedToAddStrike": "Avertismentul nu a putut fi adăugat.",
+    "alreadyObserving": "Observi deja",
+    "alreadyObservingDescription": "Ești deja observator în acest cerc.",
+    "joinedAsObserver": "Te-ai alăturat ca observator",
+    "joinedAsObserverDescription": "Acum poți accesa linkul întâlnirii acestui cerc.",
+    "failedToJoinObserver": "Nu te-ai putut alătura ca observator.",
+    "leftCircle": "Ai părăsit cercul",
+    "leftCircleDescription": "Nu mai observi acest cerc.",
+    "failedToLeaveCircle": "Nu ai putut părăsi cercul.",
+    "noMeetingLink": "Niciun link de întâlnire",
+    "noMeetingLinkDescription": "Linkul întâlnirii nu este disponibil pentru acest cerc.",
+    "riskFlagsLoadLabel": "semnalările de risc",
+    "moderationLogsLoadLabel": "jurnalele de moderare",
+    "circlesLoadLabel": "cercurile"
+  },
+  "tabs": {
+    "flags": "Semnalări de risc",
+    "circles": "Cercurile mele",
+    "strikes": "Avertismente",
+    "logs": "Jurnale"
+  },
+  "stats": {
+    "openFlags": "Semnalări deschise",
+    "assignedCircles": "Cercuri atribuite",
+    "totalStrikes": "Total avertismente",
+    "resolvedToday": "Rezolvate azi"
+  },
+  "flags": {
+    "title": "Coada semnalărilor de risc",
+    "noFlags": "Nicio semnalare deschisă",
+    "priority": "Prioritate",
+    "high": "Ridicată",
+    "medium": "Medie",
+    "low": "Scăzută",
+    "review": "Analizează",
+    "resolve": "Rezolvă",
+    "escalate": "Escaladează către administrator",
+    "user": "Utilizator",
+    "reason": "Motiv",
+    "createdAt": "Semnalat la",
+    "cardLabel": "Semnalare de risc",
+    "active": "Activă",
+    "userMeta": "Utilizator: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Rezolvă semnalarea de risc",
+    "resolveDialogDescription": "Adaugă note despre cum a fost rezolvată această semnalare.",
+    "notesPlaceholder": "Note de rezolvare (opțional)...",
+    "cancel": "Anulează",
+    "resolving": "Se rezolvă...",
+    "markResolved": "Marchează ca rezolvată"
+  },
+  "circles": {
+    "title": "Cercuri atribuite",
+    "noCircles": "Niciun cerc atribuit",
+    "nextSession": "Următoarea sesiune",
+    "members": "Membri",
+    "observe": "Observă",
+    "notes": "Notițe de sesiune"
+  },
+  "strikes": {
+    "title": "Avertismentele utilizatorilor",
+    "issueStrike": "Emite un avertisment",
+    "reason": "Motiv",
+    "violationType": "Tipul încălcării",
+    "user": "Utilizator",
+    "issuedBy": "Emis de",
+    "issuedAt": "Emis la",
+    "noStrikes": "Niciun avertisment emis"
+  },
+  "logs": {
+    "title": "Jurnale de moderare",
+    "noLogs": "Niciun jurnal",
+    "action": "Acțiune",
+    "moderator": "Moderator",
+    "timestamp": "Marcaj temporal",
+    "details": "Detalii"
+  },
+  "violations": {
+    "harassment": "Hărțuire",
+    "spam": "Spam",
+    "inappropriateContent": "Conținut nepotrivit",
+    "privacyViolation": "Încălcarea confidențialității",
+    "other": "Altele"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Panou"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Semnalări de risc active",
+    "activeCircles": "Cercuri active",
+    "recentLogs": "Jurnale recente",
+    "usersWithStrikes": "Utilizatori cu avertismente"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Niciun jurnal de moderare încă."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Niciun cerc disponibil."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Nicio semnalare de risc activă. Foarte bine!"
+  },
+  "observableCircleCard": {
+    "observing": "Observi",
+    "members": "{{count}}/10",
+    "joinMeeting": "Intră în întâlnire",
+    "leaving": "Se iese...",
+    "leave": "Ieși",
+    "joining": "Se alătură...",
+    "observe": "Observă"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Utilizator",
+    "strikeCount_one": "{{count}} avertisment",
+    "strikeCount_other": "{{count}} de avertismente",
+    "strikeCount_few": "{{count}} avertismente",
+    "addStrike": "Adaugă avertisment",
+    "confirmTitle": "Adaugă avertisment",
+    "confirmDescription": "Sigur vrei să adaugi un avertisment pentru {{name}}? În prezent are {{count}} avertisment(e).",
+    "defaultUserLower": "acest utilizator",
+    "cancel": "Anulează",
+    "adding": "Se adaugă..."
+  },
+  "strikesTab": {
+    "noStrikes": "Niciun utilizator cu avertismente."
+  }
+}
