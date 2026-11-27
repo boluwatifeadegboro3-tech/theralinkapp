@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Asturnaanta",
+    "terms": "Shuruudaha",
+    "contact": "La xiriir",
+    "getHelp": "Hel caawimaad"
+  },
+  "backToHome": "Ku noqo Bogga Hore",
+  "secondaryContent": "Nuxur dheeraad ah",
+  "featureExplainer": {
+    "whatIsX": "Waa maxay {{title}}?",
+    "whatItIs": "Waxa uu yahay",
+    "whatItDoes": "Waxa uu qabto",
+    "whenToUseIt": "Goorta la isticmaalo"
+  },
+  "nextStep": {
+    "eyebrow": "Tallaabada xigta",
+    "defaultPrompt": "Maxaad jeclaan lahayd inaad samayso marka xigta?",
+    "checkIn": "Is-hubi",
+    "journal": "Wax ka qor tan",
+    "skill": "Isku day xirfad",
+    "circle": "Sahmi Wareeg",
+    "dashboard": "Ku noqo dashboard-ka"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Waxa tani loogu talagalay"
+  }
+}

@@ -1,0 +1,2071 @@
+{
+  "allToolsHub": {
+    "back": "Dib u noqo",
+    "allExercises": "Dhammaan laylisyada",
+    "fromYourTherapist": "Ka yimid daaweeyahaaga",
+    "savedExercises": "Laylisyada la kaydiyay",
+    "evidenceBasedSubtitle": "Laylisyo caddayn ku salaysan oo la isticmaalo inta u dhexeysa fadhiyada",
+    "feedback": {
+      "question": "Tani ma waxtar lahayd?",
+      "yes": "Haa",
+      "somewhat": "Xoogaa",
+      "no": "Maya",
+      "thanks": "Waad ku mahadsan tahay inaad noo sheegtay."
+    },
+    "sections": {
+      "thinking": {
+        "label": "Fikirka",
+        "subtitle": "Shaqo fikireed oo CBT ku salaysan",
+        "info": "Qalab CBT ku salaysan oo lagu garto laguna dib u qaabeeyo fikradaha aan waxtarka lahayn, aaminaadaha asaasiga ah, iyo qaababka walwalka.",
+        "tools": {
+          "thought-challenge": {
+            "title": "Ka-hortagga fikradda",
+            "description": "Garo oo dib u qaabee qaababka fikirka tabanka ah",
+            "time": "3–5 daqiiqo"
+          },
+          "belief-examination": {
+            "title": "Baaritaanka aaminaadda",
+            "description": "Ka hortag dhaleeceynta adag ee gudaha iyo aaminaadaha asaasiga ah",
+            "time": "5 daqiiqo"
+          },
+          "worry-tree": {
+            "title": "Geedka walwalka",
+            "description": "Go'aami haddii walwal wax laga qaban karo ama loo baahan yahay in la sii daayo",
+            "time": "3 daqiiqo"
+          },
+          "exposure-ladder": {
+            "title": "Jaranjarada wajahaadda",
+            "description": "Si tartiib ah tallaabo tallaabo u wajah cabsiyada adigoo la socda",
+            "time": "10 daqiiqo"
+          },
+          "leaves-stream": {
+            "title": "Caleemo durdur ku sabbaynaya",
+            "description": "Daawo fikradaha oo dhaafaya halkii aad la doodi lahayd",
+            "time": "3 daqiiqo"
+          },
+          "rejection-reframe": {
+            "title": "Dib-u-qaabeynta diidmada",
+            "description": "Kala saar waxa dhacay iyo sheekada aad naftaada u sheegayso",
+            "time": "5 daqiiqo"
+          }
+        }
+      },
+      "emotions": {
+        "label": "Dareenka",
+        "subtitle": "Is-xakamaynta iyo xasilinta",
+        "info": "Qalab DBT iyo jidh ku salaysan oo lagu xakameeyo dareennada xoogga leh, lagu yareeyo dhibaatada, laguna dejiyo habdhiska dareemayaasha.",
+        "tools": {
+          "breathing": {
+            "title": "Xakamaynta neefsashada",
+            "description": "Neefsasho la hagayo si loo dejiyo habdhiska dareemayaasha",
+            "time": "2–5 daqiiqo"
+          },
+          "grounding": {
+            "title": "Layliga dejinta",
+            "description": "Habka dejinta dareemayaasha 5-4-3-2-1",
+            "time": "3 daqiiqo"
+          },
+          "tipp": {
+            "title": "Xirfadda TIPP",
+            "description": "Farsamada jidhka ee DBT. si degdeg ah u yaree dareennada xoogga leh",
+            "time": "5 daqiiqo"
+          },
+          "urge-surfing": {
+            "title": "Ku-dulsabbaynta rabitaanka",
+            "description": "Ka gudub rabitaanka adigoon ku dhaqmin",
+            "time": "15 daqiiqo"
+          },
+          "safe-place": {
+            "title": "Muuqaal-sawirka meel badbaado leh",
+            "description": "Dhis meel badbaado maskaxeed oo loogu talagalay xilliyada culaabaynta",
+            "time": "5 daqiiqo"
+          },
+          "self-soothing": {
+            "title": "Qalabka is-dejinta",
+            "description": "Liis la-qabsi shakhsiyeed oo 5-ta dareemayaal ah oo loogu talagalay dhibaatada",
+            "time": "5 daqiiqo"
+          },
+          "opposite-action": {
+            "title": "Ficil lid ah",
+            "description": "Qorshee hal tallaabo oo yar oo ka dhan ah rabitaan aan waxtar lahayn",
+            "time": "4 daqiiqo"
+          },
+          "vagus-reset": {
+            "title": "Dib-u-dejinta jidhka",
+            "description": "Neef-sii-dayn tartiib ah, guux iyo is-jihayn si loo dejiyo habdhiska dareemayaashaada",
+            "time": "3 daqiiqo"
+          }
+        }
+      },
+      "patterns": {
+        "label": "Qaababka",
+        "subtitle": "Wacyiga dabeecadda",
+        "info": "La soco waxyaabaha kiciya, dabeecadaha, iyo qaababka maalinlaha ah si aad u fahanto waxa wada jawaabahaaga dareenka.",
+        "tools": {
+          "behaviour-log": {
+            "title": "Diiwaanka dabeecadda",
+            "description": "Ballami hawlo kuu keena raaxo iyo xirfad",
+            "time": "5 daqiiqo"
+          },
+          "rumination-timer": {
+            "title": "Saacadda ku-celcelinta fikirka",
+            "description": "Xad-dhaafka fikirka ku xaddid waqti diirad leh, kadibna jiho kale u wareeji",
+            "time": "10 daqiiqo"
+          },
+          "trigger-tracker": {
+            "title": "La-socodka waxyaabaha kiciya",
+            "description": "Diiwaangeli waxyaabaha kiciya, dareennada iyo jawaabaha. arag qaababka waqti ka dib",
+            "time": "3 daqiiqo"
+          },
+          "energy-audit": {
+            "title": "Hubinta tamarta",
+            "description": "Khariidee waxa tamartaada dhuuqa iyo waxa soo celiya maalin kasta",
+            "time": "5 daqiiqo"
+          },
+          "boundary-builder": {
+            "title": "Dhisaha xuduudaha",
+            "description": "Qeex, ku tababaro, oo la soco xuduudahaaga shakhsiyeed",
+            "time": "8 daqiiqo"
+          },
+          "joy-menu": {
+            "title": "Liiska farxadda",
+            "description": "Liis gaaban oo waxyaabaha kor kuu qaada, diyaar u ah maalmaha hooseeya",
+            "time": "6 daqiiqo"
+          },
+          "sleep-wind-down": {
+            "title": "Is-dejinta hurdada",
+            "description": "Liis hubin fiid oo gaaban oo jidhkaaga ka caawiya inuu u dego hurdada",
+            "time": "3 daqiiqo"
+          }
+        }
+      },
+      "psychoeducation": {
+        "label": "Waxbarashada nafsiga",
+        "subtitle": "Fahamka maskaxdaada iyo jidhkaaga",
+        "info": "Sharraxaado muuqaal ah oo kaa caawiya inaad fahanto wareegyada walwalka, khaladaadka fikirka, jawaabaha cadaadiska, qaababka xiriirka, iyo daaqadda dulqaadka.",
+        "tools": {
+          "anxiety-cycle": {
+            "title": "Wareegga walwalka",
+            "description": "Fahan wareegga kicinta → ka-fogaanshaha → xoojinta",
+            "time": "3 daqiiqo"
+          },
+          "cognitive-distortions": {
+            "title": "Khaladaadka fikirka",
+            "description": "10 dabin fikir oo caadi ah oo leh tusaalooyin iyo xalal",
+            "time": "5 daqiiqo"
+          },
+          "stress-response": {
+            "title": "Jawaabta cadaadiska",
+            "description": "Dagaal, carar, qallal, iyo raalli-gelin oo la sharraxay",
+            "time": "3 daqiiqo"
+          },
+          "attachment-styles": {
+            "title": "Qaababka xiriirka",
+            "description": "Qaababka ammaan ah, walwalsan, ka-fogaanaya, iyo aan habaysnayn",
+            "time": "4 daqiiqo"
+          },
+          "window-of-tolerance": {
+            "title": "Daaqadda dulqaadka",
+            "description": "Aagagga kacsanaanta xad-dhaafka ah/hooseysa iyo sida loo ahaado mid is-xakameeya",
+            "time": "3 daqiiqo"
+          }
+        }
+      },
+      "behaviour-change": {
+        "label": "Beddelidda dabeecadda",
+        "subtitle": "Dhis caadooyin oo la soco yoolal",
+        "info": "Qalab lagu dhiso caadooyin maalinle ah, lagu dejiyo yoolal yaryar, laguna la socdo horumarkaaga ee ku wajahan isbeddel dabeecadeed oo macno leh.",
+        "tools": {
+          "habit-tracker": {
+            "title": "La-socodka caadooyinka",
+            "description": "La soco caadooyinka maalinlaha ah adigoo isticmaalaya shabakad dhammaystir toddobaadle ah",
+            "time": "2 daqiiqo"
+          },
+          "micro-goals": {
+            "title": "Yoolal hawl-yar",
+            "description": "Yoolalka u kala jab tallaabooyin yaryar. la soco horumarkaaga",
+            "time": "5 daqiiqo"
+          },
+          "values-compass": {
+            "title": "Jiheeyaha qiyamka",
+            "description": "Maanta la barbardhig waxa muhiimka ah oo dooro hal tallaabo",
+            "time": "5 daqiiqo"
+          },
+          "task-deescalator": {
+            "title": "Ka-bixidda xayirnaanta",
+            "description": "Hawl aad iska ilaalinayso u yaree tallaabo koowaad oo laba daqiiqo ah",
+            "time": "3 daqiiqo"
+          }
+        }
+      },
+      "safety": {
+        "label": "Qorshaynta badbaadada",
+        "subtitle": "Taageerada iyo ka-hortagga xaaladaha qalalaasaha",
+        "info": "Qorshayaal badbaado oo habaysan oo loogu talagalay xilliyada qalalaasaha iyo ka-hortagga dib-u-dhaca. sida ugu fiican waxaa lala dhammaystiraa daaweeyahaaga.",
+        "tools": {
+          "crisis-plan": {
+            "title": "Qorshaha la-qabsiga xaaladaha qalalaasaha",
+            "description": "Qorshaha badbaadada Stanley-Brown. taageero habaysan oo xaaladaha qalalaasaha",
+            "time": "15 daqiiqo"
+          },
+          "relapse-prevention": {
+            "title": "Qorshaha ka-hortagga dib-u-dhaca",
+            "description": "Garo waxyaabaha kiciya, calaamadaha digniinta, iyo xeeladaha la-qabsiga",
+            "time": "10 daqiiqo"
+          }
+        }
+      },
+      "session-prep": {
+        "label": "Diyaargarow",
+        "subtitle": "Wacyiga inta u dhexeysa fadhiyada",
+        "info": "U diyaargarow fadhiyadaada daaweynta oo ka fikir toddobaadkaaga. daaweeyahaagu wuu arki karaa qoraalladaada diyaarinta fadhiga.",
+        "tools": {
+          "session-prep": {
+            "title": "Diyaarinta fadhiga",
+            "description": "U diyaari qoraallo fadhigaaga daaweynta ee xiga. daaweeyuhu wuu arki karaa kuwan",
+            "time": "5 daqiiqo"
+          },
+          "weekly-reflection": {
+            "title": "Milicsiga toddobaadlaha",
+            "description": "Saddex soo jeedin oo toddobaadka lagu xiro ujeeddo",
+            "time": "5 daqiiqo"
+          },
+          "worry-time": {
+            "title": "Jadwalaha waqtiga walwalka",
+            "description": "Walwalka ku xaddid waqti go'an si uusan u qabsan",
+            "time": "5 daqiiqo"
+          },
+          "change-readiness": {
+            "title": "Diyaargarowga isbeddelka",
+            "description": "Garo heerka isbeddelkaaga iyo waxa hore kuu socodsiiya",
+            "time": "10 daqiiqo"
+          },
+          "communication-templates": {
+            "title": "Qoraallada isgaarsiinta",
+            "description": "Qoraallo diyaarsan oo loogu talagalay wada-hadallada adag",
+            "time": "5 daqiiqo"
+          },
+          "social-confidence": {
+            "title": "La-socodka kalsoonida bulshada",
+            "description": "Deji oo la soco caqabado yaryar oo bulsho",
+            "time": "5 daqiiqo"
+          }
+        }
+      },
+      "quick": {
+        "label": "Taageero degdeg ah",
+        "subtitle": "Ka yar 5 daqiiqo",
+        "info": "Qalab si degdeg ah loo helo oo loogu talagalay xilliyada aad u baahan tahay taageero degdeg ah. dib-u-dejinta neefsashada, saacadaha diiradda, iyo hubinta daalka xad-dhaafka ah.",
+        "tools": {
+          "reset": {
+            "title": "Dib-u-dejin 2 daqiiqo ah",
+            "description": "Dejin degdeg ah. neefsasho iyo dejin la isku daray",
+            "time": "2 daqiiqo"
+          },
+          "focus-block": {
+            "title": "Qaybta diiradda",
+            "description": "Shaqo qoto dheer oo nooca Pomodoro ah oo leh diiwaanka mashquulinta",
+            "time": "Pomodoro"
+          },
+          "burnout-check": {
+            "title": "Baaritaanka daalka xad-dhaafka ah",
+            "description": "Cabbir daalka xad-dhaafka ah 3 cabbir oo caafimaad",
+            "time": "5 daqiiqo"
+          },
+          "panic-reset": {
+            "title": "Dib-u-dejinta argagaxa",
+            "description": "Tartiibi mowjad argagax adigoo adeegsanaya neefsasho habaysan iyo erayo deggan",
+            "time": "3 daqiiqo"
+          },
+          "racing-heart-reset": {
+            "title": "Dib-u-dejinta wadnaha orodaya",
+            "description": "Wadne garaacaya tallaabo tallaabo hoos ugu soo celi",
+            "time": "3 daqiiqo"
+          },
+          "sensory-reset": {
+            "title": "Buuq ama iftiin aad u badan",
+            "description": "Hoos u dhig waxa soo galaya oo deg marka wax walba ay dareemayaan cod dheer",
+            "time": "3 daqiiqo"
+          },
+          "anger-cool-down": {
+            "title": "Qabooji cadhada",
+            "description": "U daa kor u kaca cadhadu inuu dhaafo ka hor intaadan ku dhaqmin",
+            "time": "90 ilbiriqsi"
+          },
+          "restless-release": {
+            "title": "Sii-deynta jidhka aan deggenayn",
+            "description": "Si badbaado leh uga saar tamarta degganaan la'aanta jidhkaaga",
+            "time": "3 daqiiqo"
+          },
+          "cant-sleep-settle": {
+            "title": "U deg hurdada",
+            "description": "Aamusii maskax mashquulsan marka aadan seexan karin",
+            "time": "5 daqiiqo"
+          },
+          "overwhelm-reset": {
+            "title": "Wax badan hal mar",
+            "description": "Tuulmada cadaadiska u yaree hal tallaabo oo xigta",
+            "time": "3 daqiiqo"
+          },
+          "come-back-to-now": {
+            "title": "Ku soo noqo qolka",
+            "description": "Mar kale dareen joogitaan marka wax walba ay u muuqdaan kuwo fog",
+            "time": "3 daqiiqo"
+          },
+          "numb-reconnect": {
+            "title": "Dareen la'aan",
+            "description": "Si tartiib ah u toosi dareemayaashaada marka aad dareento fidsanaan ama kabuubyo",
+            "time": "3 daqiiqo"
+          },
+          "thought-loop-break": {
+            "title": "Jabi wareeg fikradeed",
+            "description": "Ka bax xad-dhaafka fikirka oo ku soo noqo maalintaada",
+            "time": "3 daqiiqo"
+          },
+          "self-doubt-steady": {
+            "title": "Deji is-shakiyidda",
+            "description": "Codka gudaha ee adag kaga jawaab wax ka caddaalad badan",
+            "time": "3 daqiiqo"
+          },
+          "low-mood-lift": {
+            "title": "Kor u qaad niyad culus",
+            "description": "Hal tallaabo oo yar oo naxariis leh marka wax walba culus yihiin",
+            "time": "3 daqiiqo"
+          },
+          "lonely-ease": {
+            "title": "Yaree kalinimada",
+            "description": "Hab dabacsan oo aad mar kale ku dareento xiriir",
+            "time": "3 daqiiqo"
+          }
+        }
+      },
+      "assessments": {
+        "label": "Qiimaynta caafimaad",
+        "subtitle": "Baaritaanno caafimaadka maskaxda oo la ansixiyay",
+        "info": "Qiimayn heer caadi ah oo caafimaad ahaan la ansixiyay (PHQ-9, GAD-7, CORE-10 iyo kuwo kale) si aad u cabbirto caafimaadkaaga maskaxda waqti ka dib.",
+        "tools": {
+          "phq9": {
+            "title": "PHQ-9. Niyad-jabka",
+            "description": "Wuxuu hubiyaa niyad hooseysa, daal iyo xiiso lumis labadii toddobaad ee la soo dhaafay. U isticmaal inaad aragto haddii xilliyada culusi kor u kacayaan.",
+            "time": "2–3 daqiiqo"
+          },
+          "gad7": {
+            "title": "GAD-7. Walwalka",
+            "description": "Wuxuu hubiyaa walwal, cidhiidhi iyo dareen kacsanaan labadii toddobaad ee la soo dhaafay. U isticmaal inaad la socoto walwalka waqti ka dib.",
+            "time": "2 daqiiqo"
+          },
+          "who5": {
+            "title": "WHO-5. Fayoobaanta",
+            "description": "Shan su'aalood oo degdeg ah oo ku saabsan degganaanta, tamarta iyo xiisaha nolol maalmeedka. Hubin joogto ah oo wanaagsan. Kan sare ayaa wanaagsan.",
+            "time": "2 daqiiqo"
+          },
+          "dass21": {
+            "title": "DASS-21. Niyad-jab, Walwal & Cadaadis",
+            "description": "Eegid qoto dheer marka cadaadis, niyad hooseysa iyo cidhiidhi dhammaan isku qasan yihiin. Wuxuu siiyaa natiijo gaar ah mid kasta.",
+            "time": "5 daqiiqo"
+          },
+          "core10": {
+            "title": "CORE-10. Dhibaatada nafsiyeed",
+            "description": "Wuxuu hubiyaa dhibaatada guud iyo sida aad maalin walba ula qabsanayso. Si ballaaran loogu isticmaalo daaweynta UK.",
+            "time": "3 daqiiqo"
+          },
+          "ors": {
+            "title": "ORS. Miisaanka Qiimaynta Natiijada",
+            "description": "Sida noloshaada shakhsiga ah, xiriiradaada iyo hab-maalmeedkaagu u socdaan. Sida ugu fiican waxaa la sameeyaa ka hor fadhi daaweyn.",
+            "time": "1 daqiiqo"
+          },
+          "srs": {
+            "title": "SRS. Miisaanka Qiimaynta Fadhiga",
+            "description": "Sida uu u dareemay fadhigaagii daaweynta ee u dambeeyay: in lagu maqlo, yoolalka iyo habka. Sida ugu fiican waxaa la sameeyaa isla markiiba fadhiga kadib.",
+            "time": "1 daqiiqo"
+          },
+          "assessment-history": {
+            "title": "Arag taariikhda qiimaynta",
+            "description": "Arag natiijooyinkaagii hore dhinac dhinac si aad u dareento sida wax isu beddeleen.",
+            "time": ""
+          }
+        }
+      }
+    },
+    "needGroups": {
+      "anxious-now": {
+        "label": "Hadda waan walwalsanahay",
+        "subtitle": "Deji jidhkaaga iyo maskaxdaada",
+        "info": "Qalab neefsasho, dejin, iyo is-xakamayn oo loogu talagalay marka walwal ama argagax ku dhaco xilligaas."
+      },
+      "thought-loop": {
+        "label": "Fikrad ku xayiran",
+        "subtitle": "Baadh oo dib u qaabee",
+        "info": "Qalab CBT ku salaysan oo lagu qabto, lagaga hortago, laguna dhex maro fikradaha aan waxtarka lahayn ama soo noqnoqda."
+      },
+      "running-empty": {
+        "label": "Tamar la'aan ku socda",
+        "subtitle": "Dareen oo dib u dhis tamartaada",
+        "info": "Qalab lagu garto daalka xad-dhaafka ah, lagula socdo waxa ku dhuuqa iyo waxa ku soo celiya, laguna ilaaliyo waqtiga diiradda."
+      },
+      "new-habit": {
+        "label": "Dhisidda caado cusub",
+        "subtitle": "Isbeddello yaryar oo joogto ah",
+        "info": "La soco caadooyinka iyo yoolalka, oo hubi sida aad diyaar ugu dareemayso isbeddel aad ka shaqaynayso."
+      },
+      "relationships": {
+        "label": "Xiriirada & ka hadlidda",
+        "subtitle": "Xuduudaha iyo isgaarsiinta",
+        "info": "Qalab lagu dejiyo xuduudaha, loogu diyaargaroobo wada-hadallada adag, laguna dhiso kalsoonida bulshada."
+      },
+      "therapy-prep": {
+        "label": "U diyaargarowga daaweynta",
+        "subtitle": "Wacyiga inta u dhexeysa fadhiyada",
+        "info": "U diyaargarow fadhiyada, ka fikir toddobaadkaaga, oo la soco waxyaabaha kiciya iyo walwalka inta u dhexeysa booqashooyinka."
+      },
+      "safety-planning": {
+        "label": "Qorshaynta badbaadada",
+        "subtitle": "Xilliyada ka adag",
+        "info": "Qorshe la-qabsi iyo qorshe ka-hortag dib-u-dhac oo diyaar ah ka hor intaysan wax adkaan."
+      },
+      "check-in-self": {
+        "label": "Is-hubinta naftaada",
+        "subtitle": "Su'aalo gaagaaban oo laga isticmaalo daryeelka caafimaadka maskaxda. Mid kastaa wuxuu tiro u yeelaa hal qayb oo ka mid ah sida aad u socoto, si aad waqti ka dib u barbardhigto. Natiijooyinku waxay gaar u ahaanayaan adiga, iyo daaweeyahaaga haddii aad ku xiran tahay.",
+        "info": "Kuwani waa su'aalo-weydiinno caadi ah, ma aha ogaansho cudur. Dooro kan la jaanqaadaya waxa aad rabto inaad la socoto, oo ku celi labadii toddobaadba mar si aad u aragto isbeddel."
+      },
+      "sleep-difficulties": {
+        "label": "Dhibaato hurdo",
+        "subtitle": "U deji jidhkaaga iyo maskaxdaada habeenka",
+        "info": "Liis hubin is-dejin oo gaaban oo ku salaysan caadooyinka ka dambeeya habka aan daawada ahayn ee ugu waxtarka badan ee hurdada liidata."
+      },
+      "rejection": {
+        "label": "La tacaalidda diidmada",
+        "subtitle": "Xanuunku waa run, sheekaduse had iyo jeer run ma aha",
+        "info": "Kala saar waxa dhab ahaan dhacay iyo sheekada maskaxdaadu kuu sheegayso ee ku saabsan waxa ay ka dhigan tahay."
+      }
+    }
+  },
+  "habitTracker": {
+    "title": "La-socodka Caadooyinka",
+    "description": "Dhis caadooyin maalinle ah oo joogto ah. Calaamadee maalin kasta si aad u aragto horumarkaaga toddobaadlaha ah.",
+    "addPlaceholder": "tusaale, Qaado daawada, Soco 15 daqiiqo...",
+    "emptyState": "Kor ku dar caadadaada ugu horreysa si aad u bilowdo la-socodka",
+    "habitColumn": "Caado",
+    "habitAdded": "Caado ayaa lagu daray",
+    "habitRemoved": "Caadada waa la saaray",
+    "toastSaveFailedTitle": "Isbeddelkaas lama kaydin karin",
+    "howToSummary": "La soco caadooyin maalinle ah oo yaryar oo daawo joogtaynta oo kordheysa toddobaadka. Shabakaddu waxay muujisaa taxanahaaga si ay u fududaato in la sii wado.",
+    "howToSteps": [
+      "Ku dar caado aad rabto inaad dhisto. Ka dhig mid yar oo gaar ah.",
+      "Taabo sanduuqa maanta mar kasta oo aad samayso.",
+      "Dib u eeg toddobaadka si aad u aragto qaabkaaga, ma aha maanta oo keliya.",
+      "Ka saar caado mar kasta oo aysan ku habboonayn waxa aad u baahan tahay."
+    ]
+  },
+  "microTaskGoals": {
+    "title": "Yoolal Hawl-yar",
+    "description": "Deji yool, u kala jab tallaabooyin yaryar. Guulaha yaryar waxay dhisaan dardar.",
+    "goalPlaceholder": "tusaale, Hagaaji hab-maalmeedka hurdada",
+    "taskPlaceholder": "Ku dar hawl yar...",
+    "emptyState": "Samee yoolkaaga ugu horreeya si aad u bilowdo",
+    "goalCompleted": "🎉 Yoolka waa la dhammeeyay!",
+    "howToSummary": "U kala jab yool weyn hawlo yaryar oo aad dhab ahaan calaamadeyn karto. Dardartu waxay ka timaaddaa dhammaystirka waxyaabo yaryar, ma aha baaxadda yoolka.",
+    "howToSteps": [
+      "Magacaw yool aad u shaqaynayso.",
+      "U kala jab dhowr hawlood oo yaryar oo la taaban karo. Kuwo ku filan yar oo hal fadhi lagu dhammeeyo.",
+      "Calaamadee hawlaha marka aad dhammayso oo daawo xariijinta horumarka oo buuxsamaysa.",
+      "Ku dar hawlo kale marka yoolku horumaro; waa caadi inaad wax hagaajiso inta aad socoto."
+    ]
+  },
+  "exposureLadder": {
+    "title": "Jaranjarada Wajahaadda",
+    "description": "Si tartiib ah u wajah xaaladaha aad ka baqdo, adigoo ka bilaabaya kuwa ugu yar ee walwal keena ilaa kuwa ugu badan.",
+    "addStep": "Ku dar Tallaabo",
+    "placeholder": "Sharrax xaaladda aad ka baqdo...",
+    "intensityLabel": "Xoogga",
+    "markSuccess": "U calaamadee isku day guulaystay",
+    "recordAttempt": "Diiwaangeli isku dayga",
+    "emptyState": "Weli waxba ma jiraan. Ku dar cabsidaada ugu horreysa si aad u bilowdo.",
+    "overallProgress": "Horumarka Guud",
+    "leastScary": "Ugu cabsi yar",
+    "mostScary": "Ugu cabsi badan",
+    "howToUse": "Sida loo isticmaalo:",
+    "howToSummary": "Dhis jaranjarada cabsidaada laga bilaabo kan ugu fudud ilaa kan ugu adag, kadibna ku tababaro inaad kor ugu socoto.",
+    "howToSteps": [
+      "Ku dar xaalado kiciya walwal, oo lagu qiimeeyay 1-10.",
+      "Ku bilow tababarka waxyaabaha ugu xoogga yar.",
+      "Diiwaangeli isku day kasta, ha guulaysto ama yuusan guulaysan.",
+      "Jaranjarada kor u fuul marka aad dhisto kalsooni."
+    ],
+    "added": "Waxaa lagu daray jaranjaradaada",
+    "greatProgress": "Horumar wanaagsan! 🎉",
+    "everyAttempt": "Isku day kastaa wuxuu dhisaa xoog",
+    "cancel": "Jooji",
+    "toastAddFailedTitle": "Ku darista shayga way guuldarraysatay",
+    "toastRecordFailedTitle": "Diiwaangelinta isku dayga way guuldarraysatay",
+    "toastDeleteFailedTitle": "Tirtiriddu way guuldarraysatay"
+  },
+  "thoughtChallenger": {
+    "title": "Ka-hortagaha Fikirka",
+    "description": "Ka hortag qaababka fikirka aan waxtarka lahayn adigoo adeegsanaya farsamooyinka CBT.",
+    "toastSaveFailedTitle": "Kaydintu way guuldarraysatay",
+    "emotionPlaceholder": "Ama qor dareenkaaga...",
+    "evidenceForPlaceholder": "Xaqiiqooyin ama khibrado noocee ah ayaa taageera fikraddan? Daacad ahaw...",
+    "evidenceAgainstPlaceholder": "Caddayn noocee ah ayaa ka horimaanaysa fikraddan? Tixgeli...",
+    "balancedPlaceholder": "Qor nooc ka dheelitiran oo ka xaqiiqo badan oo fikradda ah...",
+    "prev": "Hore",
+    "next": "Xiga",
+    "back": "Dib u noqo",
+    "cancel": "Jooji",
+    "cancelConfirmTitle": "Ma tuuraysaa ka-hortagga fikraddan?",
+    "cancelConfirmDescription": "Waxa aad ilaa hadda qortay (xaaladda, fikradda, caddayn kasta) way lumi doonaan. Tan lama celin karo.",
+    "cancelConfirmKeepGoing": "Sii wad",
+    "cancelConfirmDiscard": "Tuur",
+    "history": "Ka-hortaggii Hore",
+    "guidingQuestions": "Su'aalaha Hagaya",
+    "saved": "Ka-hortagga fikradda waa la kaydiyay!",
+    "newChallenge": "Ka-hortag Cusub",
+    "saveComplete": "Kaydi & Dhammee",
+    "howItWorks": "Sida uu u shaqeeyo",
+    "howToSummary": "Marka fikrad walwal leh ay kugu culaabayso, qalabkani wuxuu kugu hagayaa inaad si dhexdhexaad ah u baadho (adigoo raadinaya caddaynta taageerta iyo tan ka soo horjeedda) si aad u yeelato aragti ka dheelitiran.",
+    "howToSteps": [
+      "Qor xaaladda iyo fikradda iskeed u timid sida saxda ah ee ay kuugu timid.",
+      "Magacaw dareenka iyo inta uu xoog le'ekaa.",
+      "Qor caddaynta taageerta fikradda, kadibna caddaynta ka soo horjeedda.",
+      "Qor nooc ka dheelitiran oo ka xaqiiqo badan oo fikradda ah.",
+      "Qiimee inta xoog ee dareenku hadda leeyahay, ka dib markaad ka hortagtay."
+    ],
+    "intensityLabel": "Xoogga",
+    "guidingQuestionsList": [
+      "Maxaan saaxiib ugu sheegi lahaa xaaladdan?",
+      "Ma horey u maareeyay xaalado la mid ah?",
+      "Ma waxaan ku fikirayaa dhammaan-ama-waxba?",
+      "Waa maxay waxa ugu xun ee si xaqiiqo ah dhici kara?"
+    ],
+    "feelNowLabel": "Sidee dareemaysaa hadda?",
+    "reducedIntensity": "Waxaad hoos u dhigtay xoogga dareenkaaga {{points}} dhibcood!",
+    "thoughtLabel": "Fikradda:",
+    "balancedLabel": "Dheelitiran:",
+    "steps": [
+      {
+        "title": "Xaaladda",
+        "prompt": "Maxaa dhacay? Si kooban u sharrax xaaladda."
+      },
+      {
+        "title": "Fikradda Iskeed u Timid",
+        "prompt": "Fikradee ayaa madaxaaga ku soo dhacday?"
+      },
+      {
+        "title": "Dareenka",
+        "prompt": "Dareenkee ayaad dareentay? Intee xoog le'ekaa?"
+      },
+      {
+        "title": "Caddaynta Taageerta",
+        "prompt": "Caddayn noocee ah ayaa taageerta fikraddan?"
+      },
+      {
+        "title": "Caddaynta Ka Soo Horjeedda",
+        "prompt": "Caddayn noocee ah ayaa ka horimaanaysa fikraddan?"
+      },
+      {
+        "title": "Fikradda Dheelitiran",
+        "prompt": "Waa maxay hab ka dheelitiran oo tan loo arko?"
+      }
+    ],
+    "commonEmotions": [
+      "Walwalsan",
+      "Murugaysan",
+      "Cadhaysan",
+      "Niyad-jabsan",
+      "Culaabaysan",
+      "Rajo-beelay",
+      "Dambi dareemaya",
+      "Ceeboobay",
+      "Kalinimo",
+      "Baqay"
+    ]
+  },
+  "worryTimeScheduler": {
+    "title": "Jadwalaha Waqtiga Walwalka",
+    "description": "Halkan dhig walwalkaaga oo ka shaqee waqtiga walwalka ee aad ballamisay.",
+    "worryPlaceholder": "Maxaa ku walwalinaya?",
+    "processPlaceholder": "Walwalkan wax ma laga qaban karaa? Maxaad ka samayn kartaa?",
+    "worryParked": "Walwalka waa la dhigay!",
+    "worryParkedDesc": "Waxaad ka shaqayn kartaa waqtiga walwalka ee aad ballamisay.",
+    "worryProcessed": "Walwalka waa laga shaqeeyay!",
+    "worryProcessedDesc": "Shaqo wanaagsan oo aad dhex martay.",
+    "parkedWorries": "Walwalka la Dhigay",
+    "scheduleTime": "Ballami Waqtiga Walwalka",
+    "process": "Ka shaqee",
+    "park": "Dhig walwalkan",
+    "addWorry": "Ku dar Walwal aad Goor Dambe ka Shaqayso",
+    "processTitle": "Ka shaqee Walwalkan",
+    "whatDecided": "Maxaad go'aansatay/ogaatay?",
+    "markProcessed": "U calaamadee in laga Shaqeeyay",
+    "cancel": "Jooji",
+    "parkWorryBtn": "Dhig Walwalka",
+    "pendingCount": "Sugaya ({{count}})",
+    "addedOn": "La daray {{date}}",
+    "processedCount": "Laga shaqeeyay ({{count}})",
+    "revisitLabel": "Goorma ayaad rabtaa inaad ku soo noqoto tan?",
+    "revisitOption": {
+      "in1Hour": "1 saacad kadib",
+      "in2Hours": "2 saacadood kadib",
+      "thisEvening": "Fiidkan",
+      "tomorrowMorning": "Berri subax"
+    },
+    "revisitAt": "Dib u eeg {{date}}",
+    "notUntil": "Ma aha ilaa {{date}}. Weli goor hore ayaad ka shaqayn kartaa haddii aad u baahato.",
+    "toastSaveFailedTitle": "Taas lama kaydin karin",
+    "howToSummary": "Halkii aad walwal iska riixi lahayd ama aad ku xayiri lahayd, u dhig waqti gaar ah. Tani waxay maskaxdaada u oggolaanaysaa inay hadda joojiso, iyadoo og inaad ku soo noqon doonto.",
+    "howToSteps": [
+      "Qor walwalka oo dooro goorta aad dib ugu eegi doonto.",
+      "Iska sii daa ilaa waqtigaas yimaado. Horeba waad ballamisay.",
+      "Marka waqtigu yimaado, fur oo go'aami waxa la sameeyo, haddii ay jiraan.",
+      "U calaamadee in laga shaqeeyay marka aad ka fikirto."
+    ]
+  },
+  "energyAudit": {
+    "title": "Hubinta Tamarta",
+    "description": "La soco waxa dhuuqa iyo waxa buuxiya tamartaada maalinta oo dhan.",
+    "drains": "Dhuuqayaasha Tamarta",
+    "gains": "Kordhiyayaasha Tamarta",
+    "customDrainPlaceholder": "Dhuuqe gaar ah...",
+    "customGainPlaceholder": "Kordhiye gaar ah...",
+    "saved": "Hubinta tamarta waa la kaydiyay!",
+    "savedDesc": "Hubi qaababkaaga waqti ka dib.",
+    "cognitiveLoad": "Culayska Fikirka",
+    "decisions": "Go'aannada la Gaaray",
+    "toastSaveFailedTitle": "Hubintaada lama kaydin karin",
+    "howToSummary": "Hab degdeg ah oo aad ku aragto waxa maanta tamartaada dhuuqaya iyo waxa dib u siinaya.",
+    "howToSteps": [
+      "Qor waxa hadda tamartaada dhuuqaya, weyn ama yar.",
+      "Qor waxa soo celinaya ama ku siinaya tamar.",
+      "Kaydi hubinta maanta si aad u aragto dheelitirka tamartaada.",
+      "Soo noqo maalin kasta si aad u dareento qaababka waxa ku dhuuqa ama ku caawiya."
+    ],
+    "energyBalance": "Dheelitirka Tamarta"
+  },
+  "behavioralActivation": {
+    "title": "Diiwaanka Firfircoonaynta Dabeecadda",
+    "description": "Ballami oo la soco hawlaha kor u qaada niyadda si aad ula dagaallanto niyad-jabka.",
+    "activityPlaceholder": "Ama ku dar kaaga...",
+    "activityAdded": "Hawl ayaa lagu daray!",
+    "activityAddedDesc": "Dhammee oo qiimee sida ay u dareentay.",
+    "niceWork": "Shaqo wanaagsan!",
+    "activityLogged": "Hawsha waa la diiwaangeliyay.",
+    "pleasureRating": "Raaxo",
+    "masteryRating": "Xirfad",
+    "suggested": "Hawlaha la Soo Jeediyay",
+    "cardTitle": "Firfircoonaynta Dabeecadda",
+    "cardDescription": "Ballami hawlo macno leh oo la soco sida ay u saameeyaan niyaddaada.",
+    "suggestedActivitiesList": [
+      "Socod gaaban samee",
+      "Wac saaxiib",
+      "Cunto karis",
+      "Akhri 10 daqiiqo",
+      "Dhegeyso muusig",
+      "Kala bixin/yoga",
+      "Nadiifi hal meel",
+      "Qubeyso",
+      "Dibadda fadhiiso",
+      "Ku qor xusuus-qorka"
+    ],
+    "quickPicksLabel": "Doorasho degdeg ah:",
+    "addBtn": "Ku dar",
+    "planActivityBtn": "Qorshee Hawl",
+    "plannedActivitiesHeading": "Hawlaha la Qorsheeyay",
+    "addedOn": "La daray {{date}}",
+    "doneBtn": "La dhammeeyay",
+    "completedCount": "La dhammeeyay ({{count}})",
+    "pleasureScore": "Raaxo: {{score}}/10",
+    "masteryScore": "Xirfad: {{score}}/10",
+    "rateActivityHeading": "Qiimee: {{activity}}",
+    "howDidItGo": "Sidee ayay u dhacday?",
+    "pleasureHint": "Intee ayay ku raaxaysay?",
+    "masteryHint": "Intee ayaad dareemaysaa guul?",
+    "toastSaveFailedTitle": "Taas lama kaydin karin",
+    "howToSummary": "Firfircoonaynta dabeecaddu waxay la dagaallantaa niyad hooseysa iyadoo la ballaminayo hawlo keena raaxo ama dareen guul. Xataa ka hor intaadan dareemin dhiirrigelin aad ku samayso.",
+    "howToSteps": [
+      "Ka dooro hawl doorashada degdegga ah, ama ku dar kaaga. Wax yar weli way tirsan yihiin.",
+      "Samee hawsha xataa dhiirrigelin la'aan. Ficilku badanaa wuxuu ka horreeyaa dhiirrigelinta, ma aha kadib.",
+      "Kadib, qiimee inta raaxo iyo xirfad ay ku siisay. Tani waxay dhistaa caddayn dhab ah oo ku saabsan waxa caawiya.",
+      "Hubi liiskaaga la dhammeeyay marka aad u baahato fikrado ku saabsan waxa xiga ee aad isku dayi karto."
+    ]
+  },
+  "focusBlock": {
+    "title": "Jadwalaha Qaybaha Diiradda",
+    "description": "Habee fadhiyada diiradda oo leh nasashooyin ku jira si aad u maareyso dareenka.",
+    "completedPlaceholder": "Sharrax waxa aad dhammaysay…",
+    "distractionPlaceholder": "Maxaa ku mashquulinaya?",
+    "start": "Bilow Diiradda",
+    "pause": "Hakad",
+    "resume": "Sii wad",
+    "reset": "Dib u deji",
+    "focusTime": "Waqtiga Diiradda",
+    "breakTime": "Waqtiga Nasashada",
+    "distractions": "Mashquulinta",
+    "toastSavedTitle": "Qaybta diiradda waa la kaydiyay",
+    "toastSaveFailedTitle": "Lama kaydin karin",
+    "howToSummary": "Dooro hal hawl iyo qayb waqti ah, kadibna ilaali waqtigaas. Mashquulinta waa la diiwaangeliyaa halkii lagu dhaqmi lahaa, si aysan kaaga saarin socodka.",
+    "howToSteps": [
+      "Magacaw hal hawsha aad diiradda saari doonto oo dooro muddo.",
+      "Bilow qaybta oo ka shaqee oo keliya hawshaas.",
+      "Marka wax ku mashquuliyaan, ku diiwaangeli qabtaha halkii aad u joojin lahayd inaad wax ka qabato.",
+      "Dhammaadka, qiimee diiraddaada oo qor waxa aad qabatay."
+    ],
+    "durationLabel": "Muddada"
+  },
+  "ruminationTimer": {
+    "title": "Saacadda Ku-celcelinta Fikirka",
+    "description": "U deji xad waqti walwalka, kadibna ku tababaro inaad iska sii daayo.",
+    "timesUp": "Waqtigii waa dhammaaday!",
+    "timesUpDesc": "Waqtigaaga walwalka ee gaarka ah wuu dhammaaday.",
+    "addTopic": "Ku dar mawduuc",
+    "addTopicDesc": "Maxaad rabtaa inaad ka fikirto waqtigan?",
+    "sessionSaved": "Fadhiga waa la kaydiyay!",
+    "sessionSavedDesc": "Waxaad dhisaysaa qaabab fikir oo caafimaad badan.",
+    "insightPlaceholder": "Ma heshay wax aragti ah? Walwalkan wax ma laga qaban karaa?",
+    "thoughtPlaceholder": "Qor waxa maskaxdaada ku jira...",
+    "howToSummary": "Naftaada u oggolow inaad ka fikirto walwal. Laakiin oo keliya waqti go'an. Tani waxay xakamaysaa ku-celcelinta fikirka halkii aad u oggolaan lahayd inay qabsato maalintaada oo dhan.",
+    "howToSteps": [
+      "Magacaw fikradda ama walwalka gaarka ah ee aad rabto inaad diiradda saarto.",
+      "Bilow saacadda oo naftaada u oggolow inaad si buuxda uga fikirto. Xukun la'aan, xal la'aan, fikir uun.",
+      "Marka waqtigu dhammaado, jooji oo qor aragti kasta ka hor intaadan sii socon.",
+      "Haddii walwalku goor dambe soo noqdo, naftaada xasuusi inaad horeba siisay waqtigiisa."
+    ],
+    "youThoughtAbout": "Waxaad ka fikirtay:",
+    "focusingOn": "Diiradda saaraya:"
+  },
+  "worryTree": {
+    "title": "Geedka Walwalka",
+    "description": "Geed go'aan oo kaa caawiya inaad si wax ku ool ah uga shaqayso walwalka.",
+    "worryPlaceholder": "Waxaan ka walwalsanahay...",
+    "actionableMessage": "Qorshe ayaad samaysay. Hadda qaad tallaabadaas koowaad ee yar.",
+    "releaseMessage": "Waxaad dooratay inaad sii daayso waxa aadan xakamayn karin. Taasi xoog bay u baahan tahay.",
+    "isActionable": "Tani wax ma laga qaban karaa?",
+    "yes": "Haa",
+    "no": "Maya",
+    "whatCanYouDo": "Maxaad ka samayn kartaa?",
+    "startOver": "Dib u Bilow",
+    "identifyHeading": "Maxaa maskaxdaada ku jira?",
+    "identifySubheading": "Qor walwalka meesha maskaxdaada ka qaadanaya",
+    "continueBtn": "Sii wad",
+    "actionableHeading": "Wax ma ka qaban kartaa?",
+    "actionableSubheading": "Ma jiraa ficil gacantaada ku jira?",
+    "yesICanAct": "Haa, wax baan qaban karaa",
+    "planConcreteSteps": "Qorshee tallaabooyin la taaban karo",
+    "noICant": "Maya, ma awoodo",
+    "practiceLettingGo": "Ku tababaro iska-sii-deynta",
+    "back": "Dib u noqo",
+    "actionPlanHeading": "Maxaad samayn kartaa?",
+    "actionPlanSubheading": "Qor ficillo gaar ah oo aad qaadi karto, iyo goorta",
+    "actionPlanPlaceholder": "1. Waxaan…\n2. Goorta:\n3. Tallaabada koowaad ee yar:",
+    "complete": "Dhammee",
+    "letGoHeading": "Dooro xeelad iska-sii-deyn",
+    "letGoSubheading": "Maadaama aadan xakamayn karin tan, sidee u sii deyn doontaa?",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Aqbal hubaal la'aanta",
+        "description": "Qir in waxyaabaha qaar ay ka baxsan yihiin awooddaada"
+      },
+      "distract": {
+        "label": "Mashquulin caafimaad leh",
+        "description": "Dareenka u wareeji wax xiiso leh"
+      },
+      "ground": {
+        "label": "Ku noqo xilligan",
+        "description": "Isticmaal dejin si aad ugu soo noqoto hadda"
+      },
+      "schedule": {
+        "label": "Ballami waqtiga walwalka",
+        "description": "Deji waqti gaar ah oo aad dib ugu eegto walwalkan"
+      }
+    },
+    "wellDone": "Shaqo wanaagsan!",
+    "workThroughAnother": "Ka shaqee walwal kale",
+    "toastSavedTitle": "Fadhiga waa la kaydiyay",
+    "toastSavedDescription": "Milicsigaaga geedka walwalka waa la kaydiyay.",
+    "howToSummary": "U kala sooc walwal wax aad ka qaban karto ama wax aad u baahan tahay inaad iska sii daayo, adigoo adeegsanaya habka caadiga ah ee geedka walwalka.",
+    "howToSteps": [
+      "Magacaw walwalka aad ku xayiran tahay.",
+      "Is weydii: ma jiraa wax aan dhab ahaan ka qaban karo tan?",
+      "Haddii haa, samee qorshe ficil oo yar. Haddii maya, ku tababaro iska-sii-deynteeda.",
+      "U fiirso sida ay u dareemayso inaad kala soocday si kastaba."
+    ],
+    "scheduleThisWorry": "Ballami walwalkan"
+  },
+  "rejectionReframe": {
+    "title": "Dib-u-qaabeynta Diidmada",
+    "description": "Kala saar waxa dhacay iyo sheekada aad naftaada u sheegayso, kadibna tijaabi sheekadaas.",
+    "whatHappenedHeading": "Maxaa dhacay?",
+    "whatHappenedSubheading": "Xaqiiqooyinka uun, iyadoo aan weli la siinin macnaha aad u yeelayso.",
+    "whatHappenedPlaceholder": "tusaale Kama jawaabin fariintayda / Shaqada ma helin / Waxay yidhaahdeen maya markii aan weydiiyay",
+    "howToSummary": "Diidmadu inta badan waxay la timaaddaa sheeko ka sii fog xaqiiqooyinka. \"qofna ima doonayo,\" \"had iyo jeer keligay ayaan ahaan doonaa.\" Tani waxay kala saartaa waxa dhacay iyo sheekadaas, kadibna way tijaabisaa.",
+    "howToSteps": [
+      "Sharrax waxa dhab ahaan dhacay, adigoon weli fasirin.",
+      "U fiirso sheekada maskaxdaadu kuu sheegayso ee ku saabsan waxa tani ka dhigan tahay.",
+      "Tijaabi sheekadaas: maxaad u sheegi lahayd saaxiib xaaladdan ku jira? Ma jirtay mar aysan run noqon?"
+    ],
+    "continueBtn": "Sii wad",
+    "back": "Dib u noqo",
+    "theStoryHeading": "Sheekee ayaad naftaada u sheegaysaa?",
+    "theStorySubheading": "Maxay tani maskaxdaada ku ka dhigan tahay, adiga ama mustaqbalkaaga?",
+    "theStoryPlaceholder": "tusaale Tani waxay ka dhigan tahay inaanan ku filnayn / Qofna waligiis ima doonayo / Had iyo jeer tan si khalad ah ayaan u sameeyaa",
+    "whatsTrueHeading": "Maxaa dhab ahaan run ah?",
+    "whatsTrueSubheading": "Maxaad u sheegi lahayd saaxiib isla xaaladdan ku jira? Ma jirtay mar sheekadani aysan istaagin?",
+    "whatsTruePlaceholder": "tusaale Hal diidmo ma saadaaliso kuwa mustaqbalka oo dhan. Tani way xanuunaysaa, taasina sheekada run kama dhigto.",
+    "complete": "La dhammeeyay",
+    "wellDone": "Taasi geesinimo bay u baahnayd.",
+    "completeMessage": "Diidmadu way xanuuntaa sababtoo ah way kuu muhiim tahay, ma aha sababtoo ah sheekadu run tahay. Hadda naftaada ugu naxariiso sida aad ugu naxariisan lahayd qof aad jeceshahay.",
+    "workThroughAnother": "Ka shaqee mid kale",
+    "toastSavedTitle": "Dib-u-qaabeynta waa la kaydiyay"
+  },
+  "sleepWindDown": {
+    "title": "Is-dejinta Hurdada",
+    "description": "Liis hubin fiid oo gaaban oo ku salaysan caadooyinka ka dambeeya habka aan daawada ahayn ee ugu waxtarka badan ee hurdada liidata.",
+    "howToSummary": "Tallaabooyinkani keligood ma hagaajinayaan habeen xun, laakiin samayntooda si joogto ah, habeennada badankood, ayaa dhab ahaan ka caawisa jidhkaaga inuu barto goorta uu dego.",
+    "howToSteps": [
+      "Dhex mar liiska hubinta caawa ka hor intaadan isku dayin inaad seexato.",
+      "Calaamadee wax kasta oo aad dhab ahaan samaysay. Qayb ahaan way tirsan tahay.",
+      "Kaydi, oo soo noqo berri habeen. Joogtayntu way ka muhiimsan tahay habeen kasta oo keli ah."
+    ],
+    "lastNightLabel": "Xalay",
+    "stepsFollowed": "tallaabooyin la raacay",
+    "stillAwakeTip": "Weli soo jeed ka dib waxa u eg 20 daqiiqo? Kac, samee wax deggan iftiin yar, oo soo noqo markaad hurdo dareento. Jiifsashada adigoo hurdada ku qasbaya inta badan way dib u dhacdaa.",
+    "doneRatio": "{{done}}/{{total}} caawa",
+    "saveBtn": "Kaydi caawa",
+    "toastSavedTitle": "La kaydiyay",
+    "items": {
+      "wakeTime": {
+        "label": "Isla waqtiga toositaanka berri",
+        "detail": "Xataa habeen adag kadib. Tani waa mid ka mid ah kuwa ugu xoogga badan ee saacadda jidhkaaga."
+      },
+      "screensAway": {
+        "label": "Shaashadaha la fogeeyay 30-ka daqiiqo ee u dambeeya",
+        "detail": "Iftiin yar iyo shaashado yar waxay ka caawiyaan jidhkaaga inuu u wareego hurdada."
+      },
+      "dimLights": {
+        "label": "Nalalka la dhimay saacadda u dambeysa",
+        "detail": "Iftiin xoog leh fiidkii wuxuu dib u riixaa saacadda jidhkaaga."
+      },
+      "worriesWritten": {
+        "label": "Walwalka berri waa la qoray",
+        "detail": "Ka saaridda madaxaaga goor hore fiidkii waxay aamusisaa maskaxda habeenkii."
+      },
+      "onlyWhenSleepy": {
+        "label": "Sariirta la galo oo keliya marka hurdo la dareemo",
+        "detail": "Ma aha daal oo keliya. Tani waxay sariirta ku xirtaa hurdada, ma aha niyad-jab."
+      }
+    }
+  },
+  "anxietyCycle": {
+    "title": "Wareegga Walwalka",
+    "description": "Walwalku wuxuu isku quudiyaa wareeg. Fahamka wareeggan waa tallaabada koowaad ee jabintiisa.",
+    "steps": {
+      "trigger": {
+        "label": "Kicinta",
+        "description": "Wax baa dhaca. dhacdo, fikrad, ama xusuus"
+      },
+      "anxiousThought": {
+        "label": "Fikrad walwal leh",
+        "description": "\"Ka warran haddii wax xun dhacaan?\". fasiraad masiibo"
+      },
+      "physicalResponse": {
+        "label": "Jawaab jireed",
+        "description": "Wadne orodaya, dhidid, laab ciriiri, neefsasho gaaban"
+      },
+      "avoidance": {
+        "label": "Ka-fogaansho",
+        "description": "Ka carar xaaladda si aad u dareento nasasho ku meel gaar ah"
+      },
+      "reinforcement": {
+        "label": "Xoojin",
+        "description": "Maskaxdu waxay bartaa: \"Ka-fogaansho = badbaado\". walwalku wuu sii xoogaystaa"
+      }
+    },
+    "breakCycle": "Jabi wareegga",
+    "tryTool": "Isku day qalab",
+    "cycleRepeatsNote": "↻ Wareeggu wuu soo noqnoqdaa oo wuu sii xoogaystaa waqti ka dib",
+    "keyTakeawayLabel": "Qodobka muhiimka ah",
+    "keyTakeawayText": "Ka-fogaanshuhu wuxuu bixiyaa nasasho muddo gaaban laakiin waxyeello muddo dheer. Jabinta wareegga macnaheedu waa in si tartiib ah loo wajaho cabsiyada halkii laga fogaan lahaa. tani waa saldhigga daaweynta wajahaadda.",
+    "tryThoughtChallengerBtn": "Isku day Ka-Hortagaha Fikirka →",
+    "howToSummary": "Walwalku wuxuu isku quudiyaa wareeg. Taabo heer kasta si aad u aragto waxa dhacaya iyo sababta uu u sii socdo.",
+    "howToSteps": [
+      "Taabo heer kasta oo wareegga ah si aad u akhrido waxa ka dhaca barta.",
+      "U fiirso meesha wareegga ah ee aad badanaa ku qabsato.",
+      "Isticmaal qalabka la xiriira ee hoose si aad ugu tababarto jabinta wareegga."
+    ]
+  },
+  "cognitiveDistortions": {
+    "title": "Hagaha Khaladaadka Fikirka",
+    "description": "Baro inaad garato dabinnada fikirka ee caadiga ah.",
+    "distortions": [
+      {
+        "name": "Fikirka dhammaan-ama-waxba",
+        "example": "\"Haddii aanan kaamil ahayn, gebi ahaanba waan fashilmay.\"",
+        "fix": "Raadi dhexda. waxyaabaha badankoodu waxay ku jiraan miisaan."
+      },
+      {
+        "name": "Masiibo-u-arag",
+        "example": "\"Khalad ayaan ka galay shaqada. Hubaal waa la i eryi doonaa.\"",
+        "fix": "Weydii: \"Waa maxay natiijada ugu macquulsan?\" ma aha tan ugu xun."
+      },
+      {
+        "name": "Maskax-akhris",
+        "example": "\"Waxay u malaynayaan inaan ahay qof caajis ah oo la yaab leh.\"",
+        "fix": "Ma akhrin kartid maskaxda. Hubi caddaynta."
+      },
+      {
+        "name": "Saadaalin",
+        "example": "\"Tani hubaal way khaldami doontaa.\"",
+        "fix": "Saadaasha ma aha xaqiiqooyin. Maxaa ka dhacay xaalado la mid ah hore?"
+      },
+      {
+        "name": "Sababayn dareen",
+        "example": "\"Waan walwalsanahay, markaa waa inay wax khatar ahi jiraan.\"",
+        "fix": "Dareennadu ma aha xaqiiqooyin. Walwalku wuu kici karaa khatar dhab ah la'aanteed."
+      },
+      {
+        "name": "Weedhaha \"waa inay\"",
+        "example": "\"Waa inaan horeba tan ka gudbay.\"",
+        "fix": "Ku beddel \"waa inaan\" \"waxaan jeclaan lahaa\". way ka jilicsan tahay oo ka xaqiiqo badan."
+      },
+      {
+        "name": "Calaamadayn",
+        "example": "\"Waxaan ahay doqon weyn.\"",
+        "fix": "Sharrax dabeecadda, ma aha qofka: \"Khalad ayaan galay.\""
+      },
+      {
+        "name": "Dhimista waxa togan",
+        "example": "\"Ammaantaasi ma tirsana. waxay ahaayeen kuwo naxariis uun.\"",
+        "fix": "Ma sidaas oo kale ayaad u dhimi lahayd guusha saaxiib?"
+      },
+      {
+        "name": "Shakhsiyeyn",
+        "example": "\"Saaxiibkay wuu joojiyay. waa inay aniga darteed tahay.\"",
+        "fix": "Tixgeli dhammaan sharraxaadaha suurtagalka ah, ma aha is-eedayn oo keliya."
+      }
+    ],
+    "howToSummary": "Dabinnada fikirku waxay xaaladaha ka dhigaan kuwo u muuqda ka xun sida ay dhab ahaan yihiin. Taabo mid kasta si aad u aragto tusaale iyo hab looga hortago.",
+    "howToSteps": [
+      "Taabo khalad fikireed si aad u aragto tusaale dhab ah oo ah sida uu madaxaaga ugu dhawaaqo.",
+      "Akhri dib-u-qaabeynta la soo jeediyay ee agtiisa.",
+      "U fiirso kuwa adiga kuugu badan. Halkaas ayaa marka hore diiradda la saaraa."
+    ],
+    "keyTakeaway": "Qodobka muhiimka ah"
+  },
+  "boundaryBuilder": {
+    "title": "Dhisaha Xuduudaha",
+    "description": "Qeex oo ku tababaro xuduudo caafimaad leh xiriirada.",
+    "examples": [
+      {
+        "area": "Shaqo",
+        "boundary": "Iimayl shaqo ma jiro 7-da fiidnimo kadib",
+        "response": "Berri subax hore ayaan kuu soo jawaabi doonaa."
+      },
+      {
+        "area": "Qoys",
+        "boundary": "U baahan ogeysiis booqashooyinka",
+        "response": "Waan jeclaan lahaa inaan ku arko! Ma ballamin karnaa toddobaadka soo socda?"
+      },
+      {
+        "area": "Is-daryeel",
+        "boundary": "Hab-maalmeed subax oo la ilaaliyo",
+        "response": "Waxaan leeyahay ballan ilaa 9-ka subaxnimo. Ma kulmi karnaa kadib?"
+      }
+    ],
+    "boundaryPlaceholder": "Xadkee ayaad dejinaysaa?",
+    "responsePlaceholder": "Maxaad odhan doontaa marka xuduuddan la tijaabiyo?",
+    "boundaryAdded": "Xuduud ayaa lagu daray!",
+    "boundaryAddedDesc": "Waxaad dhisaysaa xadad caafimaad badan.",
+    "enforced": "Shaqo wanaagsan!",
+    "enforcedDesc": "Xuduudda waa la dhaqan geliyay.",
+    "area": "Qaybta",
+    "addBoundary": "Ku dar Xuduud",
+    "subtitle": "Qeex xadadkaaga oo diyaari qoraallo aad ku gudbiso.",
+    "myBoundaryLabel": "Xuduuddayda",
+    "responseScriptLabel": "Qoraalka Jawaabta",
+    "saveBoundaryBtn": "Kaydi Xuduudda",
+    "examplesLabel": "Tusaalooyin:",
+    "defineNewBoundaryBtn": "Qeex Xuduud Cusub",
+    "yourBoundariesHeading": "Xuduudahaaga",
+    "usedCount": "La isticmaalay {{count}}x",
+    "usedBtn": "La isticmaalay",
+    "emptyTitle": "Weli xuduudo lama qeexin.",
+    "emptySubtitle": "Ku bilow inaad garato hal xad oo aad rabto inaad dejiso.",
+    "areas": {
+      "work": "Shaqo",
+      "family": "Qoys",
+      "friends": "Saaxiibbo",
+      "partner": "La-hawlgale",
+      "selfCare": "Is-daryeel",
+      "time": "Waqti",
+      "money": "Lacag",
+      "emotional": "Dareen",
+      "physical": "Jidh",
+      "digital": "Dijitaal"
+    },
+    "howToSummary": "Xuduuddu waxay shaqaysaa oo keliya haddii aad erayada diyaar u haysato ka hor intaadan u baahan. Hadda qor xuduudda iyo qoraal jawaab, inta aad deggan tahay.",
+    "howToSteps": [
+      "Dooro qaybta nolosha ee aad xuduud ugu baahan tahay.",
+      "Ku qor xuduudda erayo fudud oo cad.",
+      "Diyaari qoraal jawaab gaaban oo aad xilligaas cod dheer ku odhan karto.",
+      "U calaamadee \"la isticmaalay\" mar kasta oo aad tidhaahdo. Tani waxay dhistaa kalsooni inay fududaanayso."
+    ]
+  },
+  "communicationTemplates": {
+    "title": "Qaababka Isgaarsiinta",
+    "description": "Qoraallo diyaar u ah isticmaalka oo loogu talagalay wada-hadallada adag.",
+    "customizePlaceholder": "Habee qoraalkaaga...",
+    "copied": "Waa la koobiyeeyay!",
+    "customize": "Habee",
+    "toastCopiedTitle": "Waa la koobiyeeyay!",
+    "toastCopiedDescription": "Qoraalka waa la koobiyeeyay.",
+    "templates": [
+      {
+        "id": "boundary",
+        "category": "boundaries",
+        "title": "Dejinta Xuduud",
+        "script": "Waan daryeelaa xiriirkeenna, waxaanan u baahanahay inaan kuu daacad noqdo. Marka [xaaladda], waxaan dareemaa [dareenka]. Hadda kadib, waxaan u baahanahay [xuduud gaar ah]. Waxaan rajeynayaa inaad fahmi karto in tani ku saabsan tahay daryeelka naftayda, ma aha diidmadaada.",
+        "placeholders": [
+          "xaaladda",
+          "dareenka",
+          "xuduud gaar ah"
+        ]
+      },
+      {
+        "id": "sayingNo",
+        "category": "boundaries",
+        "title": "Maya Ku Dheh Si Edeb Leh",
+        "script": "Waad ku mahadsan tahay inaad i xasuusatay. Hadda ma awoodo inaan [codsiga]. Waan ku qiimeeyaa fahamkaaga.",
+        "placeholders": [
+          "codsiga"
+        ]
+      },
+      {
+        "id": "askingForHelp",
+        "category": "help",
+        "title": "Caawimaad Weydiisasho",
+        "script": "Waxaan la halgamayaa [xaaladda] waxaanan dhab ahaan u baahanahay xoogaa taageero ah. Ma i caawin kartaa [codsi gaar ah]? Aad bay iigu macno weyn tahay.",
+        "placeholders": [
+          "xaaladda",
+          "codsi gaar ah"
+        ]
+      },
+      {
+        "id": "disappointment",
+        "category": "feelings",
+        "title": "Muujinta Niyad-jabka",
+        "script": "Waxaan rabaa inaan wadaago wax maskaxdayda ku jiray. Markii [dhacdadu dhacday], waxaan dareemay niyad-jab sababtoo ah waxaan rajeynayay [filashada]. Kuma eedaynayo. Kaliya waxaan rabay inaad ogaato sida ay ii saamaysay.",
+        "placeholders": [
+          "dhacdadu dhacday",
+          "filashada"
+        ]
+      },
+      {
+        "id": "feedback",
+        "category": "feedback",
+        "title": "Bixinta Jawaab-celin Wax-dhisan",
+        "script": "Waxaan dareemay [dabeecad gaar ah] waxaanan rabay inaan wadaago aragtidayda. Waxaan u maleynayaa [fiirinta/saamaynta]. Maxaad ka qabtaa tan? Waan u furanahay inaan maqlo dhinacaaga.",
+        "placeholders": [
+          "dabeecad gaar ah",
+          "fiirinta/saamaynta"
+        ]
+      },
+      {
+        "id": "apology",
+        "category": "repair",
+        "title": "Raalli-gelin Daacad ah",
+        "script": "Waxaan rabaa inaan raalli-gelin ka bixiyo [ficil gaar ah]. Waan arki karaa sida ay kuu saamaysay, waxaanan qaadanayaa mas'uuliyadda qaybtayda. Waxaan u heellanahay [isbeddel gaar ah]. Ma ka wada hadli karnaa sida aan hore ugu socon lahayn?",
+        "placeholders": [
+          "ficil gaar ah",
+          "isbeddel gaar ah"
+        ]
+      },
+      {
+        "id": "need",
+        "category": "needs",
+        "title": "Bilaabidda Wada-hadal Adag",
+        "script": "Waxaa jira wax aan doonayay inaan soo qaado. Waxaan dareemayay [dareenka] sababtoo ah waxaan u baahanahay [baahida] badan. Ma u furan tahay [dalab gaar ah]?",
+        "placeholders": [
+          "dareenka",
+          "baahida",
+          "dalab gaar ah"
+        ]
+      }
+    ],
+    "howToSummary": "Qoraallo hore loo qoray oo loogu talagalay wada-hadallada adag. Dooro mid, buuxi meelaha bannaan ee xaaladdaada, oo u isticmaal sida uu yahay ama bar bilow ahaan.",
+    "howToSteps": [
+      "Ku baadh qayb ahaan ama dhex eeg dhammaan qaababka si aad u hesho wada-hadalka aad u baahan tahay.",
+      "Taabo qaab si aad u furto oo buuxi qaybaha qawlaysan faahfaahintaada.",
+      "Si xor ah wax uga beddel erayada ilaa ay u ekaadaan wax aad dhab ahaan odhan lahayd.",
+      "Koobiyee si aad isla markiiba u isticmaasho, ama u kaydi mid la jecel yahay marka xigta."
+    ],
+    "fillInParts": "Buuxi qaybahan:",
+    "categories": {
+      "boundaries": "Xuduudaha",
+      "help": "Caawimaad Weydiisasho",
+      "feelings": "Muujinta Dareennada",
+      "feedback": "Bixinta Jawaab-celin",
+      "repair": "Hagaajin & Raalli-gelin",
+      "needs": "Muujinta Baahiyaha"
+    },
+    "allCategoriesFilter": "Dhammaan",
+    "yourFavorites": "Kuwaaga la Jecel yahay ({{count}})",
+    "saveButtonLabel": "Kaydi",
+    "savedButtonLabel": "La kaydiyay",
+    "copiedButtonLabel": "Waa la koobiyeeyay!",
+    "copyToClipboardButtonLabel": "Koobiyee"
+  },
+  "crisisCopingPlan": {
+    "title": "Qorshaha La-qabsiga Xaaladaha Qalalaasaha",
+    "description": "Samee qorshe badbaado shakhsiyeed oo loogu talagalay xilliyada adag.",
+    "introText": "Qorshe badbaado oo habaysan oo ku salaysan moodelka Stanley-Brown. Ku dhammaystir daaweeyahaaga ama keligaa.",
+    "warningSigns": "Calaamadaha Digniinta",
+    "copingStrategies": "Xeeladaha La-qabsiga",
+    "trustedContacts": "Xiriirada la Aamini Karo",
+    "professionals": "Xirfadlayaasha",
+    "safeEnvironment": "Deegaan Badbaado leh",
+    "reasonsToLive": "Sababaha Lagu Noolaado",
+    "namePlaceholder": "Magaca",
+    "phonePlaceholder": "Telefoon",
+    "serviceNamePlaceholder": "Magaca / Adeegga",
+    "safeEnvironmentPlaceholder": "Tallaabooyinka aad qaadi karto si aad deegaankaaga uga dhigto mid ka badbaado badan...",
+    "reasonsPlaceholder": "Waxa adiga kuugu muhiimsan. dadka, yoolalka, qiyamka...",
+    "saved": "Qorshaha waa la kaydiyay!",
+    "savedDesc": "Qorshahaaga la-qabsiga xaaladaha qalalaasaha waa la cusboonaysiiyay.",
+    "sections": {
+      "warningSignals": {
+        "title": "1. Calaamadaha digniinta",
+        "subtitle": "Fikrado, dareenno, ama xaalado noocee ah ayaa kuu sheega in xaalad qalalaase ay soo koraysaa?",
+        "placeholder": "tusaale, Dhibaato hurdo, ka fogaanshaha saaxiibbada..."
+      },
+      "internalCoping": {
+        "title": "2. Xeeladaha la-qabsiga gudaha",
+        "subtitle": "Waxyaabo aad keligaa samayn karto si aad maskaxdaada uga leexiso dhibaatooyinka",
+        "placeholder": "tusaale, Soco, dhegeyso muusig, qubeyso..."
+      },
+      "distractionPeople": {
+        "title": "3. Dadka ku mashquulin kara",
+        "subtitle": "Dad iyo goobo bulsho oo bixiya mashquulin",
+        "placeholder": "tusaale, Wac walaashay, booqo maqaaxi..."
+      },
+      "distractionPlaces": {
+        "title": "4. Meelaha badbaadada leh",
+        "subtitle": "Meelo aad u tagi karto si aad u dareento badbaado badan",
+        "placeholder": "tusaale, Maktabadda, guriga saaxiib..."
+      }
+    },
+    "supportContactsTitle": "5. Dadka aan caawimaad ka codsan karo",
+    "supportContactsSubtitle": "Dad aad la xiriiri karto marka aad u baahan tahay taageero",
+    "professionalsTitle": "6. Xirfadlayaasha & khadadka xaaladaha qalalaasaha",
+    "professionalsSubtitle": "Daaweeyayaasha, dhakhaatiirta guud, khadadka xaaladaha qalalaasaha (Samaritans: 116 123)",
+    "environmentSafetyTitle": "7. Ka dhigidda deegaanka mid badbaado leh",
+    "reasonsForLivingTitle": "8. Sababahayga aan ugu noolahay",
+    "saveSafetyPlanBtn": "Kaydi qorshaha badbaadada",
+    "toastSavedTitle": "Qorshaha badbaadada waa la kaydiyay",
+    "howToSummary": "Dhis qorshahaaga badbaadada hadda, inta aad deggan tahay, si uu diyaar ugu ahaado marka aad sida ugu badan ugu baahato.",
+    "howToSteps": [
+      "Si daacad ah u buuxi calaamadahaaga digniinta iyo xeeladahaaga la-qabsiga. Qorshahani adiga uun buu kuu yahay.",
+      "Ku dar dad iyo meelo kaa caawiya inaad dareento mashquulin ama degganaan.",
+      "Qor xiriirada taageerada iyo xirfadlayaasha si lambarradu horeba hal meel ugu jiraan.",
+      "Kaydi, oo ku soo noqo si aad u cusboonaysiiso mar kasta oo xaaladdaadu isbeddesho."
+    ]
+  },
+  "innerCriticTranslator": {
+    "title": "Turjumaha Dhaleeceeyaha Gudaha",
+    "description": "U beddel is-hadalka adag luqad naxariis leh.",
+    "criticPlaceholder": "Qor waxa adag ee aad naftaada u sheegayso...",
+    "compassionatePlaceholder": "Dib ugu qor naxariis iyo faham...",
+    "guidingPrompts": [
+      "Maxaad u sheegi lahayd saaxiib xaaladdan ku jira?",
+      "Waa maxay cabsida ama baahida ka dambeysa dhaleeceyntan?",
+      "Ma ku dari kartaa macluumaad ama ma qiran kartaa adkaanta?"
+    ],
+    "examples": [
+      {
+        "critic": "Waxaad tahay qof caajis ah.",
+        "compassionate": "Waad daallan tahay oo waxaad la halgamaysaa dhiirrigelinta. Taasi waa caadi. qof kastaa wuxuu leeyahay maalmo tamar yar."
+      },
+      {
+        "critic": "Waxaad tahay qof fashilmay.",
+        "compassionate": "Hadda waxaad wajahaysaa caqabado. Halgamiddu ma qeexayso qiimahaaga."
+      },
+      {
+        "critic": "Qofna kuma jecla.",
+        "compassionate": "Waxaad dareemaysaa kalinimo iyo go'doomin. La xiriiriddu waxay u baahan tahay geesinimo."
+      }
+    ],
+    "saved": "Turjumaadda waa la kaydiyay!",
+    "journal": "Xusuus-qor",
+    "innerCriticSays": "Dhaleeceeyaha Gudaha wuxuu leeyahay:",
+    "compassionateTranslationLabel": "Turjumaad naxariis leh:",
+    "tryThis": "Isku day tan:",
+    "nextTip": "Talada xigta",
+    "saveToLibrary": "Kaydi turjumaadda",
+    "needInspiration": "Ma u baahan tahay dhiirrigelin? Isku day tusaale:",
+    "yourKinderVocabulary": "Ereybixintaada Naxariista Badan",
+    "backToTranslator": "Ku noqo turjumaha",
+    "noTranslationsSaved": "Weli turjumaad lama kaydin",
+    "startTranslating": "Bilow turjumidda",
+    "toastSavedTitle": "Turjumaadda waa la kaydiyay",
+    "toastSavedDescription": "Waxaa lagu daray maktabaddaada ereybixinta naxariista badan.",
+    "toastDeletedTitle": "La tirtiray",
+    "toastDeletedDescription": "Turjumaadda waa la saaray.",
+    "howToSummary": "Marka dhaleeceeyahaaga gudaha uu cod dheeraado, qalabkani wuxuu kaa caawinayaa inaad qabato fikradda adag oo aad dib ugu qorto cod ka naxariis badan oo ka daacadsan.",
+    "howToSteps": [
+      "Qor sida saxda ah ee uu dhaleeceeyahaaga gudaha leeyahay.",
+      "Isticmaal soo jeedin hagaysa haddii aad ku xayiran tahay sida loo jawaabo.",
+      "Qor turjumaad naxariis leh oo ka dheelitiran oo fikraddaas ah.",
+      "U kaydi maktabaddaada si aad goor dambe ugu soo noqoto."
+    ]
+  },
+  "sessionPrep": {
+    "title": "Diyaarinta Fadhiga",
+    "description": "U diyaargarow fadhigaaga daaweynta adigoo adeegsanaya soo jeedinno la hagayo.",
+    "weekHighlights": "Waxyaabaha Muhiimka ah ee Toddobaadka",
+    "weekHighlightsPlaceholder": "Dhacdooyin muhiim ah, xaalado, ama daqiiqado soo baxay…",
+    "emotionalTone": "Qaabka Dareenka",
+    "emotionalTonePlaceholder": "Qaabka dareenka toddobaadka. tusaale walwalsan, rajo badan, daallan…",
+    "topicToExplore": "Mawduuc la Sahmiyo",
+    "topicToExplorePlaceholder": "Mawduuca, mowduuca guud, ama dareenka aad ugu badan rabto inaad sahmiso…",
+    "questionsForTherapist": "Su'aalaha Daaweeyaha",
+    "questionsPlaceholder": "Wax kasta oo aad is weydiinaysay ama aad rabto inaad weydiiso…",
+    "save": "Kaydi",
+    "saved": "Diyaarinta fadhiga waa la kaydiyay!",
+    "digestHeading": "Soo Koobidda Fadhiga Ka Hor",
+    "digestSubheading": "U diyaargarow fadhigaaga daaweynta. daaweeyahaagu wuu arki karaa qoraalladan",
+    "lastSaved": "La kaydiyay markii u dambeysay {{time}}",
+    "weekEventsLabel": "Maxaa dhacay toddobaadkan?",
+    "howFeltLabel": "Guud ahaan sidee dareentay?",
+    "bringToSessionLabel": "Maxaad rabtaa inaad fadhigaaga u keento?",
+    "questionsForTherapistLabel": "Su'aalaha daaweeyahaaga",
+    "savingBtn": "Waa la kaydinayaa…",
+    "saveNotesBtn": "Kaydi qoraallada diyaarinta",
+    "hidePreviousNotes": "Qari qoraalladii hore ({{count}} la kaydiyay)",
+    "showPreviousNotes": "Muuji qoraalladii hore ({{count}} la kaydiyay)",
+    "nothingSavedYet": "Weli waxba lama kaydin.",
+    "fillInPrompt": "Buuxi waxa maskaxdaada ku jira ka hor fadhigaaga xiga.",
+    "toastSavedTitle": "Diyaarinta fadhiga waa la kaydiyay",
+    "toastSavedDescription": "Qoraalladaadu diyaar bay u yihiin fadhigaaga xiga.",
+    "toastSaveFailedTitle": "Qoraalladaada lama kaydin karin",
+    "howToSummary": "Qor waxa dhacay toddobaadkan iyo waxa aad rabto inaad soo qaaddo, si aad u gasho fadhigaaga xiga adigoo diyaar ah halkii aad isku dayi lahayd inaad wax walba isla markaas xasuusato.",
+    "howToSteps": [
+      "Qor dhacdooyinka toddobaadka iyo sida ay u dareemeen inta ay weli cusub yihiin.",
+      "Qor hal shayga aad ugu badan rabto inaad soo qaaddo.",
+      "Ku dar su'aal kasta oo aad rabto inaad weydiiso daaweeyahaaga.",
+      "Kaydi, oo soo qaad isla markiiba ka hor intaanu fadhigaagu bilaaban."
+    ]
+  },
+  "triggerTracker": {
+    "title": "La-socodka Waxyaabaha Kiciya",
+    "description": "Garo qaababka waxyaabaha kiciya dareennada xoogga leh.",
+    "emotionPlaceholder": "Ama qor dareenkaaga...",
+    "addTrigger": "Ku dar Kicin",
+    "situation": "Xaaladda",
+    "emotion": "Dareenka",
+    "intensity": "Xoogga",
+    "copingUsed": "La-qabsiga la Isticmaalay",
+    "emptyState": "Weli waxyaabo kiciya lalama socon",
+    "subtitle": "Diiwaangeli xaaladaha kiciya dareenno adag. waxay ka caawisaa garashada qaababka waqti ka dib",
+    "logTriggerBtn": "Diiwaangeli kicin",
+    "situationLabel": "Maxaa dhacay? (xaaladda)",
+    "situationPlaceholder": "tusaale Maamulahaygu wuxuu bixiyay jawaab-celin dhaleeceyn ah kooxda hortooda",
+    "feelingLabel": "Sidee dareentay?",
+    "emotionOptions": [
+      "Walwalsan",
+      "Cadhaysan",
+      "Murugaysan",
+      "Culaabaysan",
+      "Niyad-jabsan",
+      "Cabsi",
+      "Kalinimo",
+      "Ceeboobay",
+      "Xanaaq",
+      "Kabuubyo"
+    ],
+    "intensityLow": "Hoose",
+    "intensityModerate": "Dhexdhexaad",
+    "intensityVeryHigh": "Aad u sarreeya",
+    "responseLabel": "Sidee u jawaabtay? (ikhtiyaari)",
+    "responsePlaceholder": "tusaale Waan aamusay oo ka fogaaday isha, kadibna fiidkii oo dhan ayaan ka walwalay",
+    "savingBtn": "Waa la kaydinayaa…",
+    "saveEntryBtn": "Kaydi qoraalka",
+    "recentTriggersHeading": "Waxyaabaha kiciya ee dhowaa",
+    "entryIntensity": "{{emotion}} · Xoogga {{intensity}}/10",
+    "emptyTitle": "Weli waxyaabo kiciya lama diiwaangelin.",
+    "emptySubtitle": "La-socodka qaababku wuxuu caawiyaa adiga iyo daaweeyahaaga.",
+    "howToSummary": "La soco waxa kiciya dareennada xoogga leh, inta ay xoog le'ekaayeen, iyo sida aad uga jawaabtay. Qaababku way muuqdaan marka aad barbardhigto dhowr qoraal.",
+    "howToSteps": [
+      "Diiwaangeli xaaladda sida ugu dhakhsaha badan kadib, inta faahfaahintu cusub tahay.",
+      "Dooro dareenka ay keentay oo qiimee inta uu xoog le'ekaa.",
+      "Qor sida aad dhab ahaan uga jawaabtay. Ma aha sidii aad jeclaan lahayd.",
+      "Dib u eeg qoraalladii hore mar mar si aad u garato waxyaabo kiciya oo soo noqnoqda ama jawaabo waxtar leh."
+    ]
+  },
+  "weeklyReflection": {
+    "title": "Milicsiga Toddobaadlaha",
+    "description": "Ka fikir toddobaadkaaga si aad u dhisto is-wacyigelin.",
+    "winsLabel": "Guulaha & Horumarka",
+    "winsPlaceholder": "Xataa guulaha yaryar way tirsan yihiin. wada-hadal wanaagsan, ilaalinta caado, dareen faan…",
+    "challengesLabel": "Caqabadaha",
+    "challengesPlaceholder": "Xaalado, dareenno, ama qaabab adkaa…",
+    "learningLabel": "Casharka Muhiimka ah",
+    "learningPlaceholder": "Ma aha is-dhaleeceyn. kaliya hal cashar oo daacad ah…",
+    "save": "Kaydi",
+    "saved": "Milicsiga waa la kaydiyay!",
+    "subheading": "Saddex soo jeedin oo toddobaadka lagu xiro ujeeddo",
+    "lastReflection": "Milicsigii u dambeeyay {{time}}",
+    "wentWellLabel": "✅ Maxaa si fiican u socday toddobaadkan?",
+    "challengedLabel": "🌊 Maxaa kugu adkaa?",
+    "doOverLabel": "🔄 Hal shay oo aad si kale u samayn lahayd",
+    "savingBtn": "Waa la kaydinayaa…",
+    "saveReflectionBtn": "Kaydi milicsiga",
+    "noReflectionsYet": "Weli milicsiyo ma jiraan.",
+    "habitHint": "Caado toddobaadle ah oo 5 daqiiqo ah oo si degdeg ah u kordha.",
+    "toastSavedTitle": "Milicsiga waa la kaydiyay",
+    "toastSavedDescription": "Shaqo wanaagsan oo aad ka fikirtay toddobaadkaaga.",
+    "howToSummary": "Is-hubin toddobaadle ah oo gaaban oo naftaada ah (waxa si fiican u socday, waxa adkaa, iyo waxa aad si kale u samayn lahayd) waxay dhistaa is-wacyigelin waqti ka dib.",
+    "howToSteps": [
+      "Qor hal ama laba shay oo si fiican u socday toddobaadkan.",
+      "Qor waxa dareemay caqabad ama adkaa.",
+      "Ka fikir hal shay oo aad si kale u samayn lahayd marka xigta.",
+      "Kaydi oo soo noqo toddobaadka soo socda si aad u dhisto caadada."
+    ]
+  },
+  "socialConfidence": {
+    "title": "La-socodka Kalsoonida Bulshada",
+    "description": "La soco oo dhis kalsoonida xaaladaha bulshada.",
+    "challengePlaceholder": "Sharrax caqabaddaada bulsheed…",
+    "reflectionPlaceholder": "Maxaa dhacay? Maxaad dareentay?",
+    "addChallenge": "Ku dar Caqabad",
+    "completed": "La dhammeeyay",
+    "skipped": "Laga booday",
+    "pending": "Sugaya",
+    "emptyState": "Weli caqabado lalama socon",
+    "toastAddedTitle": "Caqabad ayaa lagu daray",
+    "toastAddFailedTitle": "Caqabadda lama kaydin karin",
+    "toastRemovedTitle": "Caqabadda waa la saaray",
+    "howToSummary": "Deji caqabado bulsheed oo yaryar, la soco isku daygaaga, oo tallaabo tallaabo u dhis kalsooni. Yoolku waa tababar, ma aha kaamilnimo.",
+    "howToSteps": [
+      "Ku dar caqabad bulsheed oo yar. Dooro tusaale ama qor kaaga.",
+      "Qiimee inta ay adag tahay ka hor intaadan isku dayin.",
+      "Isku dayga kadib, diiwaangeli inaad samaysay, qayb ahaan samaysay, ama ka fogaatay, iyo sababta.",
+      "Ku bilow caqabadaha ka fudud oo u gudub kuwa ka adag marka kalsoonidaadu korto."
+    ],
+    "exampleChallenges": [
+      "Isha la eeg oo u dhoolla cadee qof aadan aqoon",
+      "Su'aal ku weydii koox dhexdeed",
+      "Wada-hadal la bilow saaxiib shaqo oo aan dhif la hadlo",
+      "Aqbal casuumad halkii aan diidi lahaa",
+      "Ku wadaag fikraddayda dood"
+    ],
+    "difficultyLabel": "Adkaanta: {{value}}/10",
+    "difficultyLow": "😌 Hoose",
+    "difficultyMedium": "😐 Dhexe",
+    "difficultyHigh": "😰 Sare",
+    "saving": "Waa la kaydinayaa…",
+    "cancel": "Jooji",
+    "orPickExample": "Ama dooro tusaale:",
+    "loadingChallenges": "Waa la soo rarayaa caqabadahaaga…",
+    "difficultyShort": "Adkaanta {{value}}/10",
+    "howDidItGo": "Sidee ayay u dhacday?",
+    "reflectionLabel": "Milicsi (ikhtiyaari)",
+    "removeChallenge": "Ka saar caqabadda",
+    "outcomeDone": "Waan sameeyay",
+    "outcomePartial": "Qayb ahaan",
+    "outcomeAvoided": "Waan ka fogaaday",
+    "doneRatio": "{{done}}/{{total}} la dhammeeyay"
+  },
+  "coldReset": {
+    "toastLoggedTitle": "La diiwaangeliyay",
+    "toastLogFailedTitle": "Tan lama diiwaangelin karin. Dib-u-dejintaadu weli way tirsan tahay, laakiin lama kaydin karin",
+    "howToSummary": "Qabowgu wuxuu hoos u dhigaa garaaca wadnahaaga ilbiriqsiyo gudahood isagoo kiciya falcelinta quusitaanka jidhkaaga. Dhex mar dhammaan saddexda tallaabo sida ay u kala horreeyaan, ama hore ugu bood \"Tallaabada xigta\" markaad diyaar u tahay inaad sii socoto.",
+    "howToSteps": [
+      "Saydh ama ku qabo wax qabow wejigaaga ama curcurkaaga waqtiga buuxa ee tallaabada.",
+      "Isticmaal \"Tallaabada xigta\" si aad goor hore u gudubto, ama u daa saacadda inay dhammaato. Si kastaba wuu ku horumarinayaa.",
+      "Tallaabada ugu dambeysa kadib, u fiirso neeftaada ka hor intaadan taabin \"Waan dhammeeyay\"."
+    ]
+  },
+  "nameIt": {
+    "toastSaveFailedTitle": "Tan lama kaydin karin. Weli way tirsan tahay, laakiin lama diiwaangelin karin",
+    "oneWordPlaceholder": "Hal eray",
+    "howToSummary": "Dareen hal eray u yeelidda waxay dejisaa qaybta maskaxda ee wadda. Dooro eray, la fadhiiso hakad gaaban, kadibna sheeg sida uu u dareemayo.",
+    "howToSteps": [
+      "Taabo mid ka mid ah erayada la soo jeediyay, ama qor kaaga.",
+      "Weedha naftaada u dheh oo erayga u daa inuu joogo adigoon isku dayin inaad hagaajiso.",
+      "Sug hakadka gaaban, ama taabo \"Ka bood hakadka\" haddii aad goor hore diyaar tahay.",
+      "Taabo \"Waan dhammeeyay\" si aad u dhammayso, ama \"Magacaw wax kale\" si aad u isku daydo eray kale."
+    ]
+  },
+  "changeReadiness": {
+    "title": "Xaashida Diyaargarowga Isbeddelka",
+    "description": "Qiimee meesha aad ku jirto habka isbeddelka.",
+    "toastSavedTitle": "Xaashida waa la kaydiyay",
+    "toastSaveFailedTitle": "Lama kaydin karin",
+    "stages": {
+      "precontemplation": {
+        "name": "Ka-hor-fiirsiga",
+        "description": "Weli kama fikirayo isbeddel. ama dareemaya in isbeddel aanu suurtagal ahayn."
+      },
+      "contemplation": {
+        "name": "Fiirsiga",
+        "description": "Ka war qaba in isbeddel loo baahan karo. laakiin labo-labaynaya ama aan weli u heellanayn."
+      },
+      "preparation": {
+        "name": "Diyaargarow",
+        "description": "Diyaargarow. dhisidda dhiirrigelinta iyo qorshaynta tallaabooyinka koowaad."
+      },
+      "action": {
+        "name": "Ficil",
+        "description": "Si firfircoon isbeddello u samaynaya. dadaalku waa sarreeyaa, taageeraduna waa muhiim."
+      },
+      "maintenance": {
+        "name": "Joogtaynta",
+        "description": "Sii ilaalinta horumarka. maareynta dib-u-dhacyada iyo xoojinta qaababka cusub."
+      }
+    },
+    "save": "Kaydi",
+    "saved": "Xaashida waa la kaydiyay!",
+    "history": "Taariikhda",
+    "howToSummary": "Iyadoo ku salaysan moodelka Heerarka Isbeddelka, xaashidani waxay kaa caawinaysaa inaad si sax ah u ogaato meesha aad ka joogto isbeddel, si aad u qaaddo tallaabada xigta ee macquulka ah halkii aad u riixi lahayd mid aad uga fog.",
+    "howToSteps": [
+      "Sharrax isbeddelka ama u-gudubka gaarka ah ee aad marayso.",
+      "Dooro heerka si daacad ah ula mid ah meesha aad hadda joogto. Ma aha meesha aad jeclaan lahayd inaad joogto.",
+      "Ka jawaab soo jeedinnada milicsiga ee heerkaas.",
+      "Kaydi oo goor dambe dib u eeg si aad u aragto sida heerkaagu isu beddelay waqti ka dib."
+    ]
+  },
+  "common": {
+    "cancel": "Jooji",
+    "save": "Kaydi",
+    "back": "Dib u noqo",
+    "next": "Xiga",
+    "delete": "Tirtir",
+    "howItWorks": "Sida uu u shaqeeyo"
+  },
+  "burnoutDiagnostic": {
+    "title": "Baaritaanka Daalka Xad-dhaafka ah",
+    "description": "Qiimayn 2-3 daqiiqo ah si aad u fahanto khatarta daalkaaga xad-dhaafka ah ee hadda.",
+    "introListLabel": "Qiimayntani waxay qiimeysaa saddex cabbir oo daalka xad-dhaafka ah:",
+    "dimensions": {
+      "overload": {
+        "label": "Culaab xad-dhaaf ah",
+        "desc": "Baahi aad u badan, awood aad u yar"
+      },
+      "underRecovery": {
+        "label": "Soo-kabasho yar",
+        "desc": "Nasasho iyo soo celin aan ku filnayn"
+      },
+      "meaningErosion": {
+        "label": "Lumista macnaha",
+        "desc": "Ka go'idda ujeeddada"
+      }
+    },
+    "historyMeaningShort": "Macnaha",
+    "startAssessment": "Bilow Qiimaynta",
+    "historyTitle": "Taariikhda Qiimaynta",
+    "noPreviousAssessments": "Qiimayn hore ma jirto.",
+    "resultsTitle": "Natiijooyinkaaga",
+    "overallRisk": "Khatarta guud ee daalka xad-dhaafka ah",
+    "recommendedNextSteps": "Tallaabooyinka Xiga ee La Talinayo",
+    "takeAgain": "Mar kale Samee",
+    "questionProgress": "Su'aasha {{current}} ee {{total}}",
+    "saving": "Waa la kaydinayaa...",
+    "seeResults": "Arag Natiijooyinka",
+    "saveFailed": "Kaydinta qiimaynta way guuldarraysatay",
+    "questions": {
+      "q1": {
+        "text": "Waxaan dareemayaa inaan hadda leeyahay mas'uuliyado aad u badan."
+      },
+      "q2": {
+        "text": "Waxaa igu adag dhammaystirka hawlo hore u ahaa kuwo la maareyn karo."
+      },
+      "q3": {
+        "text": "Liiska hawlahaygu wuu i culaabeeyaa."
+      },
+      "q4": {
+        "text": "Waqti igu filan uma hayo nasasho ama hiwaayado."
+      },
+      "q5": {
+        "text": "Xataa hurdada kadib, weli waan daallanahay."
+      },
+      "q6": {
+        "text": "Ma xasuusan karo markii u dambeysay ee aan dareemay nasasho dhab ah."
+      },
+      "q7": {
+        "text": "Shaqadaydu waxay dareemaysaa mid aan macno lahayn ama aan ujeeddo lahayn."
+      },
+      "q8": {
+        "text": "Waxaan dareemayaa inaan ka go'ay sababta aan u bilaabay waxa aan qabto."
+      },
+      "q9": {
+        "text": "Waxaan sameeyaa waxyaabaha anigoon dareemin ka-qaybgal."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Gabi ahaanba maya",
+      "rarely": "Dhif",
+      "sometimes": "Mararka qaar",
+      "often": "Inta badan",
+      "always": "Had iyo jeer"
+    },
+    "riskLevels": {
+      "low": "Khatar Hooseysa",
+      "moderate": "Khatar Dhexdhexaad ah",
+      "high": "Khatar Sare",
+      "critical": "Halis",
+      "lowDesc": "Jawaabahaagu waxay muujinayaan in waxyaabuhu hadda inta badan la maareyn karo.",
+      "moderateDesc": "Xoogaa cadaadis dhab ah ayaa muuqda. Waxay mudan tahay dhowr isbeddel oo yaryar ka hor intaanu sii korin.",
+      "highDesc": "Tani waa wax badan oo la sido. Tallaabooyinka hoose waxay mudan yihiin in lagu dhaqmo, ma aha in la akhriyo oo keliya.",
+      "criticalDesc": "Jawaabahaagu waxay sharraxayaan heer cadaadis oo ay adag tahay in la sii wado. Fadlan sidoo kale tixgeli inaad tan kala hadasho daaweeyahaaga ama xirfadle kale."
+    },
+    "recommendations": {
+      "overload": [
+        "Hubi ballamahaaga oo garo 1-2 shay oo aad u wareejiso ama ka tagto",
+        "Toddobaadkan dhig xuduudo adag saacadaha shaqada",
+        "Ku tababaro inaad codsiyada cusub ku tidhaahdo \"hadda maya\""
+      ],
+      "underRecovery": [
+        "Toddobaadkan ballami 2 \"qaybood oo soo-kabasho\" ah oo ugu yaraan 30 daqiiqo ah",
+        "Hagaaji nadaafadda hurdada: isla waqtiga hurdada, shaashad la'aan 1 saacad ka hor",
+        "Ku dar hal hawl oo raaxo leh oo aan wax-soo-saar ahayn"
+      ],
+      "meaningErosion": [
+        "Dib ula xiriir dhiirrigelintaadii asalka ahayd. ku qor xusuus-qorka sababta aad u bilowday",
+        "Hel hal hab oo yar oo aad hab-maalmeedkaaga ugu darto hal-abuur ama madax-bannaani",
+        "Waqti u ballami dadka ku siiya tamar"
+      ],
+      "highScore": [
+        "Tixgeli inaad la hadasho xirfadle caafimaadka maskaxda",
+        "Tani waa calaamad aad ku samayso isbeddello waaweyn. keligaa ha ku sii riixin"
+      ]
+    },
+    "howToSummary": "Qiimayntani waxay cabbirtaa daalka xad-dhaafka ah saddex cabbir si aad u aragto waxa dhab ahaan wada, ma aha oo keliya inaad dareemayso daal xad-dhaaf ah.",
+    "howToSteps": [
+      "Si daacad ah uga jawaab adigoo ku salaynaya sida aad dhowaan dareemaysay, ma aha sida aad u malaynayso inay ahayd inaad dareento.",
+      "Dhex mar dhammaan sagaalka su'aalood. Mid kastaa wuxuu ku daraa mid ka mid ah saddexda cabbir ee hoose.",
+      "Dib u eeg natiijooyinkaaga iyo tallaabooyinka xiga ee lagu taliyay ee cabbirkaaga ugu muhiimsan.",
+      "Mar mar ku celi oo hubi taariikhdaada si aad u aragto in waxyaabuhu soo fiicnaanayaan."
+    ],
+    "recommendationsBasedOn": "Inta badan waxay ku salaysan tahay dhibcahaaga {{dimension}}. Halkaas ayay kuwani ugu caawin badan yihiin.",
+    "recommendationsBalanced": "Saddexdaada qaybood si caddaalad ah ayay u dheelitiran yihiin, sidaas darteed kuwani waxay daboolayaan xoogaa wax walba ah."
+  },
+  "tippSkillTool": {
+    "title": "Xirfadda TIPP. Is-xakamaynta DBT",
+    "description": "TIPP waxay bartilmaameedsataa habka jidhkaaga si ay si degdeg ah u yarayso dareennada culus. Dooro farsamo.",
+    "techniques": {
+      "temperature": {
+        "label": "Heerkulka",
+        "tagline": "Si degdeg ah u qabooji habdhiska dareemayaashaada",
+        "steps": [
+          "Buuxi weel biyo qabow ah ama qabo xirmo baraf ah.",
+          "Neef qoto dheer qaado oo hay (haddii ay kuu raaxo tahay).",
+          "Wejigaaga ku quusi biyo qabow 30 ilbiriqsi, AMA xirmada barafka ku qabo wejigaaga/curcurkaaga.",
+          "Diiradda saar dareenka jireed. qabowgu wuxuu ka adkaadaa xoogga dareenka.",
+          "Ku celi 2–3 jeer sida loo baahdo."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Jimicsi Xoog leh",
+        "tagline": "Gub tamarta dareenka",
+        "steps": [
+          "Dooro dhaqdhaqaaq xoog leh: boodbood gacmo-kala-bixin ah, meel ku ordid, riixid-dhulka, ama jaranjaro si degdeg ah u fuulid.",
+          "Inta xoog ee aad awoodo u samee 20 daqiiqo. ama ugu yaraan 5 daqiiqo haddii 20 aysan suurtagal ahayn.",
+          "Diiradda saar neeftaada iyo jidhkaaga, ma aha dareenka.",
+          "Kadib: si tartiib ah u yaree, kala bixi, biyo cab.",
+          "U fiirso sida xoogga dareenkaagu isu beddelay."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Neefsasho Habaysan",
+        "tagline": "Kici nidaamkaaga dejinta",
+        "steps": [
+          "Fadhiiso ama jiifso meel kugu raaxo leh.",
+          "Si tartiib ah sanka ka neef qaado 4 tirin.",
+          "Hay 1 tirin.",
+          "Si tartiib ah afka ka neef sii daa 6 tirin.",
+          "Neef-sii-dayntu waa inay ka dheeraataa neef-qaadashada. tani waxay kicisaa habdhiskaaga parasympathetic.",
+          "Ku celi ugu yaraan 2 daqiiqo."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Nasashada Muruqyada ee Tallaabo-tallaabada ah",
+        "tagline": "Sii daa cidhiidhiga kaydsan koox koox",
+        "steps": [
+          "Ka bilow cagahaaga. sida ugu adag u adkee 10 ilbiriqsi.",
+          "Si lama filaan ah u sii daa oo u fiirso nasashada. Neefso.",
+          "U gudub kubka lugahaaga, kadibna bowdyaha, kadibna calooshaada.",
+          "Sii wad: gacmaha → gacan-hoosaadka → garbaha → wejiga.",
+          "Ku dhammee adigoo jidhkaaga oo dhan hal mar adkeeya, kadibna gebi ahaanba sii daa.",
+          "Ku naso nasashada 1–2 daqiiqo."
+        ]
+      }
+    },
+    "preRateTitle": "Ka hor intaadan bilaabin: Qiimee dhibaatadaada",
+    "helpsMeasure": "Tani waxay kaa caawinaysaa inaad cabbirto haddii farsamada {{label}} kuu shaqaysay.",
+    "scaleNone": "0. Waxba",
+    "scaleUnbearable": "10. Aan la dulqaadan karin",
+    "begin": "Bilow {{label}}",
+    "pause": "Hakad",
+    "start": "Bilow",
+    "nextStep": "Tallaabada xigta",
+    "doneRate": "Waa la dhammeeyay. qiimee sida aad dareemayso",
+    "postRateTitle": "Kadib: Intee xoog le'eg yahay dhibaatadaadu hadda?",
+    "saveFinish": "Kaydi & dhammee",
+    "saving": "Waa la kaydinayaa…",
+    "sessionRecorded": "Fadhiga waa la diiwaangeliyay",
+    "distressDropped": "Dhibaatadaadu waxay hoos u dhacday {{points}} dhibcood. taasi waa is-xakamayn dhab ah.",
+    "savedGeneric": "Waa la kaydiyay. Tababarka joogtada ahi wuxuu dhisaa awoodda is-xakamaynta waqti ka dib.",
+    "useAnotherTechnique": "Isticmaal farsamo kale",
+    "toastSaved": "Fadhiga TIPP waa la kaydiyay",
+    "toastSaveFailed": "Lama kaydin karin. isku day mar kale",
+    "howToSummary": "TIPP waxay isticmaashaa habka jidhkaaga si ay si degdeg ah hoos ugu dhigto dareenka culus. Dooro hal farsamo oo raac ilaa dhammaadka.",
+    "howToSteps": [
+      "Dooro farsamada ku habboon waxa aad hadda haysato.",
+      "Qiimee inta xoog ee dareenku leeyahay ka hor intaadan bilaabin.",
+      "Raac tallaabooyinka farsamadaas.",
+      "Mar kale qiimee xoogga kadib si aad u aragto waxa isbeddelay."
+    ]
+  },
+  "attachmentStylesGuide": {
+    "title": "Qaababka Xiriirka",
+    "description": "Sida aad u baratay inaad xiriirto nolosha hore waxay qaabeysaa qaababka xiriirkaaga maanta. Wacyigu waa tallaabada koowaad ee isbeddelka.",
+    "keyTakeawayLabel": "Qodobka muhiimka ah",
+    "keyTakeaway": "Qaababka xiriirku ma aha kuwo go'an. Wacyi iyo tababar. inta badan daaweyn. waxaad horumarin kartaa xiriir \"ammaan oo la kasbaday\" waqti ka dib. Dadka badankoodu waxay muujiyaan isku-dhafka qaababka iyadoo ku xiran xaaladda.",
+    "styles": {
+      "secure": {
+        "name": "Ammaan",
+        "core": "Ku raaxaysan dhowaanshaha iyo madax-bannaanida",
+        "traits": [
+          "Wuu aaminaa dadka kale iyo naftiisa",
+          "Si furan u sheega baahiyaha",
+          "Si wax-dhisan ula tacaala khilaafka",
+          "Keligiis joogi kara walwal la'aan"
+        ]
+      },
+      "anxious": {
+        "name": "Walwalsan",
+        "core": "Wuxuu jecel yahay dhowaansho laakiin wuxuu ka baqaa diidmo",
+        "traits": [
+          "U baahan xaqiijin joogto ah",
+          "Aad uga war qaba niyadda lammaanaha",
+          "Cabsida ka-tagidda",
+          "Wuxuu noqon karaa mid ku dhegdhega marka cadaadis jiro"
+        ]
+      },
+      "avoidant": {
+        "name": "Ka-fogaanaya",
+        "core": "Wuxuu qiimeeyaa madax-bannaanida, kuma raaxaysto nuglaanshaha",
+        "traits": [
+          "Wuu ka baxaa marka waxyaabuhu dhowaadaan",
+          "Dhibaato xagga muujinta dareennada",
+          "Aad u qiimeeya isku-filnaanta",
+          "Wuxuu u muuqan karaa mid fog ama aan dan ka lahayn"
+        ]
+      },
+      "disorganised": {
+        "name": "Aan Habaysnayn",
+        "core": "Wuxuu rabaa dhowaansho laakiin wuu ka baqaa. riix-jiid",
+        "traits": [
+          "Aan la saadaalin karin xiriirada",
+          "Dhibaato xagga aaminidda dadka kale",
+          "Wuxuu u lalin karaa walwalsan iyo ka-fogaanaya",
+          "Inta badan waxay la xiriirtaa dhaawac nafsi oo hore"
+        ]
+      }
+    },
+    "howToSummary": "Sida aad u baratay inaad xiriirto nolosha hore waxay qaabeysaa qaababka xiriirkaaga hadda. Taabo qaab kasta si aad u aragto astaamihiisa.",
+    "howToSteps": [
+      "Taabo qaab xiriir kasta si aad u akhrido qaabkiisa asaasiga ah iyo astaamihiisa.",
+      "U fiirso qaabka(yada) kuugu eg. Dadka badankoodu waa isku-dhaf iyadoo ku xiran xiriirka.",
+      "U isticmaal tan bar bilow is-fahan, ma aha calaamad go'an."
+    ]
+  },
+  "stressResponseExplainer": {
+    "title": "Jawaabta Cadaadiska",
+    "description": "Habdhiska dareemayaashaadu wuxuu leeyahay afar jawaabood oo toos ah oo ku aaddan khatar la dareemay. Midna \"khalad\" ma aha. waa xeelado badbaado.",
+    "signsOf": "Calaamadaha jawaabta {{name}}:",
+    "keyTakeawayLabel": "Qodobka muhiimka ah",
+    "keyTakeaway": "Jawaabahani waa kuwo toos ah. jidhkaagu wuxuu isku dayayaa inuu ku ilaaliyo. Barashada garashada jawaabta aad caadi ahaan u dhacdo waxay kaa caawinaysaa inaad doorato falcelin ka ula kac badan.",
+    "tryTipp": "Isku day Xirfadda TIPP si aad isu xakamayso →",
+    "responses": {
+      "fight": {
+        "name": "Dagaal",
+        "description": "Iska horimaad, cadho, gardarro, dareen baahi in wax la xakameeyo",
+        "signs": [
+          "Daan ama feer la isku adkeeyay",
+          "Cod kor u kacay",
+          "Rabitaan in la muransado",
+          "Dareen \"kacsan\""
+        ]
+      },
+      "flight": {
+        "name": "Carar",
+        "description": "Baxsasho, ka-fogaansho, degganaan la'aan, rabitaan in la baxo",
+        "signs": [
+          "Lugo aan deggenayn",
+          "Dhibaato xagga meel fadhiisashada",
+          "Rabitaan in la cararo",
+          "Ka fogaanshaha xaaladaha"
+        ]
+      },
+      "freeze": {
+        "name": "Qallal",
+        "description": "Xirmid, kabuubyo, go'doomin dareen, dareen xayirnaan",
+        "signs": [
+          "Dareen \"maran\"",
+          "Awood la'aan dhaqaaq ama hadal",
+          "Maskax ka maqnaansho",
+          "Dareen go'doomin"
+        ]
+      },
+      "fawn": {
+        "name": "Raalli-gelin",
+        "description": "Dadka raalli-gelin, xad-dhaaf u-dabcin, xakamaynta baahiyaha naftaada",
+        "signs": [
+          "Oggolaansho si looga fogaado khilaaf",
+          "Dhibaato xagga maya-odhashada",
+          "Mudnaan siinta dareennada dadka kale",
+          "Lumista dareenka naftaada"
+        ]
+      }
+    },
+    "howToSummary": "Habdhiska dareemayaashaadu wuxuu leeyahay afar jawaabood oo toos ah oo ku aaddan khatar la dareemay. Taabo mid kasta si aad u aragto calaamadihiisa oo aad u barato midka aad caadi ahaan u dhacdo.",
+    "howToSteps": [
+      "Taabo jawaab kasta si aad u aragto calaamadaheeda.",
+      "U fiirso midka kuugu yaqaanka badan marka cadaadis jiro.",
+      "Isku day farsamada is-xakamaynta ee la soo jeediyay marka aad dareento jawaabtaas oo dhacaysa."
+    ]
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Daaqadda Dulqaadka",
+    "description": "Habdhiska dareemayaashaadu wuxuu leeyahay \"daaqad\" aad kula qabsan karto cadaadiska. Daaqaddan dibaddeeda, waxaad noqotaa mid aan is-xakameyn.",
+    "keyTakeawayLabel": "Qodobka muhiimka ah",
+    "keyTakeaway": "Dhaawaca nafsiga, cadaadiska, iyo hurdo la'aantu dhammaan waxay cidhiidhiyaan daaqaddaada. Daaweynta, xirfadaha is-xakamaynta, iyo is-daryeelku way ballaariyaan. Yoolku ma aha inaadan waligaa ka bixin daaqaddaada. waa inaad si degdeg ah ugu soo noqoto.",
+    "tryBreathing": "Isku day laylisyada neefsashada & dejinta →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Kacsanaan xad-dhaaf ah",
+        "position": "Daaqadda ka sarreeya",
+        "description": "Aad u kacsan. habka dagaal/carar",
+        "signs": [
+          "Walwal, argagax, cadho xoog leh",
+          "Fikrado orodaya",
+          "Feejignaan xad-dhaaf ah",
+          "Dhibaato hurdo"
+        ],
+        "regulation": "Dejin, neefsasho tartiib ah, biyo qabow (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Daaqadda Dulqaadka",
+        "position": "Aagga ugu habboon",
+        "description": "Is-xakameeya. awood u leh inuu fikiro, dareemo, oo shaqeeyo",
+        "signs": [
+          "Wuu ka shaqayn karaa dareennada",
+          "Si cad u fikiraya",
+          "Ku xiran jidhka",
+          "Jooga xilligan"
+        ],
+        "regulation": "Halkan ayaad rabtaa inaad joogto. yoolka xirfadaha is-xakamaynta"
+      },
+      "hypoarousal": {
+        "name": "Kacsanaan hooseysa",
+        "position": "Daaqadda ka hooseeya",
+        "description": "Xirmid. habka qallal/burbur",
+        "signs": [
+          "Kabuubyo, fidsanaan",
+          "Go'doomin, go'doomin dareen",
+          "Dareen \"ceeryaamo\"",
+          "Tamar ama dhiirrigelin la'aan"
+        ],
+        "regulation": "Dhaqdhaqaaq, kicinta dareemayaasha, beddelidda heerkulka"
+      }
+    },
+    "howToSummary": "Habdhiska dareemayaashaadu wuxuu leeyahay aag aad si fiican ula qabsan karto cadaadiska. Akhri aag kasta si aad u garato marka aad ka baxday iyo waxa kaa caawiya inaad ku soo noqoto.",
+    "howToSteps": [
+      "Akhri dhammaan saddexda aag si aad u fahanto baaxadda buuxda.",
+      "U fiirso aagga aad hadda ku jirto.",
+      "Isku day farsamada is-xakamaynta ee la soo jeediyay ee aaggaas si ay kaaga caawiso inaad daaqaddaada ku soo noqoto."
+    ]
+  },
+  "urgeSurfingTimer": {
+    "title": "Saacadda Ku-Dulsabbaynta Rabitaanka",
+    "activeTitle": "Ku-dulsabbaynta Rabitaanka",
+    "description": "Rabitaannadu way gaaraan heerkooda sare oo way dhaafaan 15–20 daqiiqo gudahood. Qalabkani wuxuu kugu hagayaa inaad mowjadda dul sabbayso halkii aad ku dhaqmi lahayd.",
+    "whatUrge": "Rabitaankee ayaad la kulmaysaa?",
+    "urgePlaceholder": "tusaale Rabitaan cabbid, rabitaan shaashad-ruxid, rabitaan go'doomin…",
+    "howIntenseNow": "Intee xoog le'eg yahay hadda? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Dhib la dareemo",
+    "overwhelming": "10. Culaabaynaya",
+    "howItWorksLabel": "Sida ku-dulsabbaynta rabitaanku u shaqeyso:",
+    "howItWorksDesc": "Rabitaanka waxaad u fiirisaa sida mowjad. adigoon la dagaallamin ama u hoggaansamin. Soo jeedinno la hagayo ayaa soo baxa 3-dii daqiiqoba mar si ay kaaga caawiyaan inaad xilligan joogto. Rabitaannada badankoodu waxay lumiyaan xooggooda ugu sarreeya 15 daqiiqo gudahood.",
+    "startSurf": "Bilow ku-dulsabbaynta 15-daqiiqo",
+    "pause": "Hakad",
+    "resume": "Sii wad",
+    "endEarly": "Goor hore dhammee",
+    "postRateTitle": "Mowjadda kadib. intee xoog le'eg yahay rabitaanku hadda?",
+    "surfedFor": "Waxaad dul sabbaysay {{time}}. Qiimee xoogga rabitaankaaga hadda.",
+    "gone": "0. Wuu tagay",
+    "moveSlider": "Dhaqaaji slider-ka si aad u qiimeyso sida uu hadda u dareemayo.",
+    "saveFinish": "Kaydi & dhammee",
+    "saving": "Waa la kaydinayaa…",
+    "surfedTheWave": "Mowjadda ayaad dul sabbaysay.",
+    "intensityDropped": "Xoogga rabitaanka wuxuu hoos u dhacay {{points}} dhibcood. Taasi waa habdhiska dareemayaashaada oo caddaynaya inuu ka gudbi karo.",
+    "stayedWithDiscomfort": "Waxaad la joogtay raaxo-darrada adigoon ku dhaqmin. Taasi waa tababarka.",
+    "startNewSession": "Bilow fadhi cusub",
+    "toastSaved": "Fadhiga waa la kaydiyay. shaqo wanaagsan",
+    "toastSaveFailed": "Lama kaydin karin",
+    "prompts": {
+      "p0": "Rabitaanku wuu bilaabmay. Neef tartiib ah qaado. Looma baahna inaad ku dhaqanto.",
+      "p1": "U fiirso meesha aad tan ka dareemayso jidhkaaga. Ma cidhiidhi baa? Kulayl? Degganaan la'aan? Kaliya u fiirso.",
+      "p2": "Rabitaannadu waa sida mowjado. way koraan, heer sare gaaraan, oo way dhaafaan. Adigu waxaad tahay xeebta, ma aha mowjadda.",
+      "p3": "U fiirso rabitaanka adigoon xukumin. Waa macluumaad, ma aha amar.",
+      "p4": "Waxaad dhaaftay kala badhka. Rabitaanno badan waxay heerkooda sare gaaraan 5–10 daqiiqo. U fiirso haddii uu isbeddelayo.",
+      "p5": "Adigu ma tihid rabitaankaaga. Waxaa jira meel u dhexeysa dareenka iyo ficilka. Adigu meeshaas ayaad joogtaa."
+    },
+    "howToSteps": [
+      "U fiirso rabitaanka adigoon ku dhaqmin.",
+      "Daawo isagoo kor u kacaya, heer sare gaaraya, oo dhaafaya sida mowjad.",
+      "Xilligan joog. Rabitaannada badankoodu waxay lumiyaan xooggooda ugu sarreeya qiyaastii 15 daqiiqo gudahood."
+    ]
+  },
+  "relapsePreventionPlan": {
+    "title": "Qorshaha Ka-hortagga Dib-u-dhaca",
+    "description": "Garo khatarahaaga oo dhis qorshe aad ku sii socoto. Si joogto ah ula dib u eeg daaweeyahaaga.",
+    "commitmentsLabel": "Ballanqaadyadayda",
+    "commitmentsSubtitle": "Maxaad u ballanqaadaysaa? Ku qor erayadaada.",
+    "commitmentsPlaceholder": "tusaale, Waxaan ballanqaadayaa inaan la xiriiro ka hor intaanay wax ka sii darin...",
+    "saveButton": "Kaydi qorshaha ka-hortagga",
+    "toastSavedTitle": "Qorshaha waa la kaydiyay",
+    "toastSavedDesc": "Qorshahaaga ka-hortagga dib-u-dhaca waa la cusboonaysiiyay.",
+    "sections": {
+      "triggers": {
+        "title": "Waxyaabaha i kiciya",
+        "subtitle": "Xaalado, dad, ama dareenno keeni kara dib-u-dhac",
+        "placeholder": "tusaale, Cadaadiska shaqada, keli ahaanshaha dhammaadka toddobaadka..."
+      },
+      "earlyWarningSignals": {
+        "title": "Calaamadaha digniinta hore",
+        "subtitle": "Sideed ku ogaan lahayd inaad bilaabaysid inaad siibato?",
+        "placeholder": "tusaale, Ka boodidda cuntada, ka go'doomidda saaxiibbada..."
+      },
+      "copingStrategies": {
+        "title": "Xeeladahayga la-qabsiga",
+        "subtitle": "Maxaa hore kuu caawiyay? Maxaad samayn doontaa taa beddelkeeda?",
+        "placeholder": "tusaale, Wac saaxiib, soco, isticmaal laylisyada neefsashada..."
+      },
+      "supportContacts": {
+        "title": "Shabakaddayda taageerada",
+        "subtitle": "Dad caawin kara marka waxyaabuhu adkaadaan",
+        "placeholder": "tusaale, Daaweeyahayga, saaxiibkayga ugu fiican Sarah..."
+      }
+    },
+    "howToSummary": "Garo khatarahaaga ka hor intaanay isu beddelin dib-u-dhac, oo yeelo qorshe diyaar u ah xilliga aad u baahato.",
+    "howToSteps": [
+      "Si daacad ah u qor waxyaabaha ku kiciya iyo calaamadaha digniinta hore, xataa kuwa yaryar.",
+      "Qor xeelado la-qabsi oo aad dhab ahaan xilligaas isticmaali karto, ma aha aragti oo keliya.",
+      "Ku dar dad aad la xiriiri karto, oo u ballanqaad inaad samayso ka hor intaanay wax ka sii darin.",
+      "Si joogto ah qorshahan ula dib u eeg daaweeyahaaga oo cusboonaysii marka aad naftaada wax badan ka barato."
+    ]
+  },
+  "needFinder": {
+    "showMe": "I tus",
+    "basedOnWhatYouWrote": "Iyadoo ku salaysan waxa aad qortay. Kuwani halkan ayay joogayaan inta aad ka shaqaynayso.",
+    "openAgain": "La furay, mar kale bilow",
+    "open": "Furan"
+  },
+  "sit": {
+    "meta": {
+      "title": "La fadhiiso tan · Theralink",
+      "description": "Meel la hayo oo loogu talagalay daqiiqadaha aan weli erayo lahayn."
+    },
+    "back": "Dib u noqo",
+    "mainLine1": "Looma baahna inaad wax samayso.",
+    "mainLine2": "Halkan uun baan joogaa.",
+    "subtitle": "Joog inta aad u baahan tahay. Saacad ma jirto.",
+    "returnToDashboard": "Markaad diyaar tahay, ku noqo dashboard-ka."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "Orodka Xasilloonida 7-Maalmood",
+      "description": "Dhis aasaaska caafimaadkaaga maskaxda 7 maalmood gudahood"
+    },
+    "dashboard": "Dashboard",
+    "back": "Dib u noqo",
+    "complete": {
+      "title": "Orodka waa la Dhammeeyay!",
+      "body": "Waxaad dhammaysay Orodkaaga Xasilloonida 7-Maalmood. Xirfadahani hadda waa qayb ka mid ah qalabkaaga.",
+      "viewGrowth": "Arag Koritaankaaga"
+    },
+    "intro": {
+      "title": "Orodka Xasilloonida 7-Maalmood",
+      "body": "Dhis aasaaska caafimaadkaaga maskaxda 7 maalmood gudahood. Maalin kastaa waxay qaadataa 3–5 daqiiqo.",
+      "begin": "Bilow Maalinta 1"
+    },
+    "dayOf": "Maalinta {{day}} ee {{total}}",
+    "cooldown": {
+      "dayComplete": "Maalinta {{day}} waa la dhammeeyay ✓",
+      "comeBackTomorrow": "Soo noqo berri Maalinta {{day}}. Maalin kastaa waxay furmaysaa 24 saacadood ka dib dhammaystirka tii ka horreysay.",
+      "backToDashboard": "Ku noqo Dashboard-ka"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Orodka waa la Dhammeeyay!",
+      "sprintCompleteDesc": "Waad samaysay! Eeg boggaaga Koritaanka si aad u aragto horumarkaaga.",
+      "dayCompleteTitle": "Maalinta {{day}} waa la dhammeeyay!",
+      "dayCompleteDesc": "Soo noqo berri Maalinta {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Maxaa dhab ahaan ku cadaadinaya?",
+        "subtitle": "Qor 3-da waxyaabood ee kuugu cadaadiska badan oo calaamadee xooggooda"
+      },
+      "2": {
+        "title": "Xakamaynta neefsashada marka cadaadis jiro",
+        "subtitle": "Neefsasho 4-7-8 oo la hagayo oo leh saacad"
+      },
+      "3": {
+        "title": "Qabo fikradda",
+        "subtitle": "Garo fikradaha tabanka ah ee iskood u yimaada"
+      },
+      "4": {
+        "title": "Dib u qaabee",
+        "subtitle": "Dhis fikrad beddel ah oo dheelitiran"
+      },
+      "5": {
+        "title": "Wacyiga waxyaabaha kiciya",
+        "subtitle": "Waxyaabaha kiciya ku xir dareemayaasha jidhka"
+      },
+      "6": {
+        "title": "Dib-u-qorista is-hadalka",
+        "subtitle": "Dhaleeceeyaha gudaha ku beddel naxariis"
+      },
+      "7": {
+        "title": "Milicsiga horumarka",
+        "subtitle": "Dib u eeg toddobaadkaaga oo u dabaaldeg"
+      }
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Qalabkaaga | Theralink",
+      "description": "Laylisyo caddayn ku salaysan oo loogu talagalay daqiiqadaha adag iyo xirfado aad mar kale ku tababaran karto."
+    },
+    "backAriaLabel": "Dib u noqo",
+    "heading": "Qalabka",
+    "intro": "Wax kasta oo wax-ku-ool ah hal meel. Sharrax waxa aad marayso waxaanan furi doonnaa kan saxda ah.",
+    "finder": {
+      "heading": "Si kooban noogu sheeg waxa aad marayso",
+      "placeholder": "Hal ama laba weedhood waa ku filan, tusaale fikrado orodaya ka hor hurdada, ama ka baqdinta shaqada berri",
+      "emptyText": "Weli waxba lama helin erayadaas. Isku day inaad sharraxdo dareenka laftiisa, sida culaabaysan, cadhaysan ama ma seexan karo.",
+      "openLabel": "Bilow"
+    },
+    "sectionsAriaLabel": "Qaybaha qalabka",
+    "tabs": {
+      "exercises": "Laylisyo",
+      "skills": "Xirfado"
+    },
+    "exercisesHeading": "Laylisyo",
+    "exercisesIntro": "Laylisyo hal mar ah oo loogu talagalay daqiiqad hadda adag. Mid ayaad furtaa, samaysaa, oo dareentaa farqiga dhowr daqiiqo gudahood.",
+    "skillsHeading": "Xirfado",
+    "skillsIntro": "Waxyaabo aad ku tababarto in ka badan hal mar. Waxay u baahan yihiin ku-celcelin halkii hal mar, mar kasta oo aad ku soo noqotana way fududaadaan.",
+    "mainAriaLabel": "Qalabka",
+    "skillMeta": "{{duration}} daqiiqo · mar kale ku tababaro"
+  },
+  "saveAsMoment": {
+    "button": "U beddel milicsi Moment ah",
+    "saved": "Waxaa loo kaydiyay Moment ahaan"
+  },
+  "newExercises": {
+    "vagusReset": {
+      "summary": "Taxane gaaban oo jidh ku salaysan oo habdhiska dareemayaashaada u sheega badbaado: neef-sii-dayn tartiib ah, guux, qolka hareerihiisa oo la eego iyo kala bixin qoorta oo dabacsan.",
+      "howTo": [
+        "Sanka ka neef qaado, kadibna qaado kabasho hawo ah oo labaad oo yar, kadibna si tartiib ah afka uga sii daa. Saddex jeer ku celi.",
+        "Ku guux cod hoose oo joogto ah hal neef-sii-dayn oo dheer. Dareen gariirka laabtaada iyo cunahaaga.",
+        "Si tartiib ah madaxaaga u wareeji oo indhahaaga u daa inay ku nastaan shan shay oo kugu wareegsan. U fiirso inaad halkan joogto, hadda.",
+        "Farahaaga madaxaaga gadaashiisa isku dhex geli oo indhahaaga oo keliya ku eeg hal dhinac 30 ilbiriqsi, kadibna dhinaca kale."
+      ],
+      "fields": {
+        "before": {
+          "label": "Intee ayuu jidhkaagu cidhiidhi u dareemay hore?",
+          "options": [
+            "Aad u cidhiidhi",
+            "Xoogaa cidhiidhi",
+            "Wax yar cidhiidhi"
+          ]
+        },
+        "helped": {
+          "label": "Qaybtee ayaa ugu badan caawisay?",
+          "options": [
+            "Neef-sii-dayn tartiib ah",
+            "Guux",
+            "Hareeraha eegid",
+            "Kala bixinta qoorta",
+            "Weli ma hubo"
+          ]
+        },
+        "after": {
+          "label": "Sidee buu jidhkaagu u dareemayaa hadda?",
+          "options": [
+            "Ka deggan",
+            "Qiyaastii isku mid",
+            "Ka cidhiidhi badan"
+          ]
+        },
+        "note": {
+          "label": "Wax aad dareentay?",
+          "hint": "Tusaale: garbahaygu way dhaceen, daankaygu wuu furfurmay."
+        }
+      }
+    },
+    "taskDeescalator": {
+      "summary": "Marka hawl ay u egtahay mid aad u weyn oo la bilaabo, yaree ilaa tallaabada koowaad ay qaadanayso laba daqiiqo ama ka yar. Waxtar u leh ADHD, niyad hooseysa iyo culaabayn.",
+      "howTo": [
+        "Magacaw hawsha aad iska ilaalinayso.",
+        "U fiirso waxa ka dhigaya mid adag in la bilaabo.",
+        "U yaree tallaabo koowaad oo qaadanaysa laba daqiiqo ama ka yar.",
+        "Samee tallaabadaas oo keliya. Joojinta kadib weli way tirsan tahay."
+      ],
+      "fields": {
+        "task": {
+          "label": "Hawshee ayaad ku xayiran tahay?"
+        },
+        "blocker": {
+          "label": "Maxaa ka dhigaya mid adag in la bilaabo?",
+          "options": [
+            "Aad u weyn",
+            "Caajis",
+            "Ma hubo meesha laga bilaabo",
+            "Waxaan ka walwalsanahay inay si xun u dhacdo",
+            "Tamar yar"
+          ]
+        },
+        "step": {
+          "label": "Waa maxay tallaabo koowaad oo qaadanaysa laba daqiiqo ama ka yar?",
+          "hint": "Tusaale: fur dukumentiga, saxanka koowaad dhig weelka dhaqidda, qor hal weedh."
+        },
+        "support": {
+          "label": "Maxaa bilowga ka dhigi lahaa mid fudud?",
+          "options": [
+            "Saacad",
+            "Muusig",
+            "Qof agtayda jooga",
+            "Abaalmarin kadib",
+            "Wax dheeraad ah ma jiro"
+          ]
+        }
+      }
+    }
+  },
+  "toolkitTopics": {
+    "heading": "Ku baadh waxa aad marayso",
+    "intro": "Dooro mawduuc si aad u aragto meesha laga bilaabo iyo laylisyada ku habboon.",
+    "startNow": "Ku bilow daqiiqadda la hagayo",
+    "alsoHelps": "Laylisyada ku habboon",
+    "topics": {
+      "anxiety": "Walwal iyo cadaadis",
+      "low": "Niyad hooseysa",
+      "overthinking": "Xad-dhaaf u fikirid",
+      "grounding": "Dejinta ka dib dhaawac nafsi",
+      "grief": "Murugo iyo lumis",
+      "sleep": "Hurdada",
+      "burnout": "Daal xad-dhaaf ah oo shaqo"
+    }
+  }
+}

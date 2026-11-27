@@ -1,0 +1,149 @@
+{
+  "header": {
+    "title": "Dashboard-ka Dhexdhexaadinta",
+    "backToDashboard": "Dashboard"
+  },
+  "moderatorPage": {
+    "heading": "Kontoroolka Dhexdhexaadiyaha",
+    "description": "Maamul wareegyada, dib u eeg calaamadaha, oo bulshada ka dhig mid badbaado leh.",
+    "flagsFull": "Calaamadaha Khatarta",
+    "flagsShort": "Calaamado",
+    "circles": "Wareegyo",
+    "strikes": "Digniino",
+    "logs": "Diiwaanno",
+    "couldNotLoad": "Lama soo rarin karin {{what}}",
+    "tryAgain": "Fadlan isku day mar kale.",
+    "flagResolved": "Calaamadda waa la xalliyay",
+    "flagResolvedDescription": "Calaamadda khatarta waxaa lagu calaamadeeyay in la xalliyay.",
+    "genericError": "Khalad",
+    "failedToResolveFlag": "Xallinta calaamadda way guuldarraysatay.",
+    "strikeAdded": "Digniin ayaa lagu daray",
+    "strikeCount": "Isticmaaluhu hadda wuxuu leeyahay {{count}} digniin.",
+    "failedToAddStrike": "Ku darista digniinta way guuldarraysatay.",
+    "alreadyObserving": "Horeba waad la socotaa",
+    "alreadyObservingDescription": "Horeba waxaad tahay goob-joog wareeggan.",
+    "joinedAsObserver": "Waxaad ku biirtay goob-joog ahaan",
+    "joinedAsObserverDescription": "Hadda waxaad heli kartaa xiriirka kulanka wareeggan.",
+    "failedToJoinObserver": "Ku biirista goob-joog ahaan way guuldarraysatay.",
+    "leftCircle": "Waxaad ka baxday wareegga",
+    "leftCircleDescription": "Hadda ma la socotid wareeggan.",
+    "failedToLeaveCircle": "Ka bixidda wareegga way guuldarraysatay.",
+    "noMeetingLink": "Xiriir kulan ma jiro",
+    "noMeetingLinkDescription": "Xiriirka kulanka lagama heli karo wareeggan.",
+    "riskFlagsLoadLabel": "calaamadaha khatarta",
+    "moderationLogsLoadLabel": "diiwaannada dhexdhexaadinta",
+    "circlesLoadLabel": "wareegyada"
+  },
+  "tabs": {
+    "flags": "Calaamadaha Khatarta",
+    "circles": "Wareegyadayda",
+    "strikes": "Digniino",
+    "logs": "Diiwaanno"
+  },
+  "stats": {
+    "openFlags": "Calaamadaha Furan",
+    "assignedCircles": "Wareegyada Laguu Xilsaaray",
+    "totalStrikes": "Wadarta Digniinaha",
+    "resolvedToday": "Maanta la Xalliyay"
+  },
+  "flags": {
+    "title": "Safka Calaamadaha Khatarta",
+    "noFlags": "Calaamado furan ma jiraan",
+    "priority": "Mudnaanta",
+    "high": "Sare",
+    "medium": "Dhexe",
+    "low": "Hoose",
+    "review": "Dib u eeg",
+    "resolve": "Xalli",
+    "escalate": "U gudbi Maamulaha",
+    "user": "Isticmaale",
+    "reason": "Sababta",
+    "createdAt": "La Calaamadeeyay",
+    "cardLabel": "Calaamadda Khatarta",
+    "active": "Firfircoon",
+    "userMeta": "Isticmaale: {{id}}... • {{date}}",
+    "resolveDialogTitle": "Xalli Calaamadda Khatarta",
+    "resolveDialogDescription": "Ku dar qoraallo ku saabsan sida calaamaddan loo xalliyay.",
+    "notesPlaceholder": "Qoraallada xallinta (ikhtiyaari)...",
+    "cancel": "Jooji",
+    "resolving": "Waa la xallinayaa...",
+    "markResolved": "U calaamadee in la Xalliyay"
+  },
+  "circles": {
+    "title": "Wareegyada Laguu Xilsaaray",
+    "noCircles": "Wareegyo laguu xilsaaray ma jiraan",
+    "nextSession": "Fadhiga Xiga",
+    "members": "Xubnaha",
+    "observe": "La soco",
+    "notes": "Qoraallada Fadhiga"
+  },
+  "strikes": {
+    "title": "Digniinaha Isticmaalaha",
+    "issueStrike": "Bixi Digniin",
+    "reason": "Sababta",
+    "violationType": "Nooca Xadgudubka",
+    "user": "Isticmaale",
+    "issuedBy": "Waxaa Bixiyay",
+    "issuedAt": "Waqtiga la Bixiyay",
+    "noStrikes": "Digniino lama bixin"
+  },
+  "logs": {
+    "title": "Diiwaannada Dhexdhexaadinta",
+    "noLogs": "Diiwaanno ma jiraan",
+    "action": "Ficil",
+    "moderator": "Dhexdhexaadiye",
+    "timestamp": "Waqtiga",
+    "details": "Faahfaahin"
+  },
+  "violations": {
+    "harassment": "Dhibaateyn",
+    "spam": "Spam",
+    "inappropriateContent": "Nuxur aan Habboonayn",
+    "privacyViolation": "Ku Xadgudubka Asturnaanta",
+    "other": "Kale"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Dhexdhexaadiye",
+    "roleShort": "Mod",
+    "dashboard": "Dashboard"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Calaamadaha Khatarta ee Firfircoon",
+    "activeCircles": "Wareegyada Firfircoon",
+    "recentLogs": "Diiwaannadii Dhowaa",
+    "usersWithStrikes": "Isticmaalayaasha Digniinaha Leh"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Weli diiwaanno dhexdhexaadin ah ma jiraan."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Wareegyo la heli karo ma jiraan."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Calaamado khatar oo firfircoon ma jiraan. Shaqo wanaagsan!"
+  },
+  "observableCircleCard": {
+    "observing": "La socda",
+    "members": "{{count}}/10",
+    "joinMeeting": "Ku biir Kulanka",
+    "leaving": "Waa laga baxayaa...",
+    "leave": "Ka bax",
+    "joining": "Waa lagu biirayaa...",
+    "observe": "La soco"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Isticmaale",
+    "strikeCount_one": "{{count}} digniin",
+    "strikeCount_other": "{{count}} digniinood",
+    "addStrike": "Ku dar Digniin",
+    "confirmTitle": "Ku dar Digniin",
+    "confirmDescription": "Ma hubtaa inaad rabto inaad digniin ku darto {{name}}? Hadda waxay leeyihiin {{count}} digniin.",
+    "defaultUserLower": "isticmaalahan",
+    "cancel": "Jooji",
+    "adding": "Waa lagu darayaa..."
+  },
+  "strikesTab": {
+    "noStrikes": "Isticmaalayaal digniino leh ma jiraan."
+  }
+}
