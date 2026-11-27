@@ -1,0 +1,120 @@
+{
+  "description": "Trusa ta personală cu {{count}} abilități terapeutice. Fiecare abilitate este un exercițiu practic pe care îl poți folosi oricând pentru a gestiona stresul, a-ți regla emoțiile și a-ți construi reziliența. Atinge orice abilitate ca să afli mai multe și să începi să exersezi.",
+  "header": {
+    "title": "Biblioteca ta de abilități",
+    "backToDashboard": "Panou"
+  },
+  "search": {
+    "placeholder": "Caută după numele abilității, categorie sau lucrul la care ai nevoie de ajutor...",
+    "noResults": "Nu am găsit nicio abilitate care să corespundă căutării tale. Încearcă alt cuvânt-cheie sau răsfoiește categoriile de mai sus.",
+    "clearSearch": "Șterge căutarea"
+  },
+  "list": {
+    "allSkills": "Toate abilitățile",
+    "favorites": "Favorite",
+    "practiced": "Exersate recent",
+    "recommended": "Recomandate"
+  },
+  "card": {
+    "practice": "Începe să exersezi",
+    "duration": "{{minutes}} min",
+    "practiced": "Ai exersat asta de {{count}} ori",
+    "lastPracticed": "Exersat ultima dată {{date}}",
+    "confidence": "Încredere: {{level}}/5"
+  },
+  "practice": {
+    "start": "Începe practica",
+    "pause": "Pauză",
+    "resume": "Reia",
+    "complete": "Finalizează",
+    "skip": "Sari peste",
+    "instructions": "Instrucțiuni pas cu pas",
+    "listenAloud": "Ascultă cu voce tare",
+    "stopAudio": "Oprește sunetul",
+    "beginPractice": "Sunt pregătit. Începe practica",
+    "quickReference": "Ghid pas cu pas (urmărește pe parcurs)",
+    "donePracticing": "Am terminat. Încheie practica",
+    "niceWork": "Bravo că ți-ai încheiat practica!",
+    "practicedFor": "Ai petrecut {{time}} cu această abilitate – fiecare moment contează în construirea rezilienței.",
+    "confidenceQuestion": "Pe o scară de la 1 la 5, cât de încrezător te simți să folosești singur această abilitate data viitoare?",
+    "reflectionsQuestion": "Ia-ți un moment pentru reflecție: ce ai observat în timpul acestei practici?",
+    "reflectionsPlaceholder": "De exemplu: Cum s-a simțit corpul tău? Ți-au trecut prin minte anumite gânduri? A fost ceva surprinzător sau dificil?",
+    "logPractice": "Salvează și înregistrează această practică",
+    "introHint": "Citește instrucțiunile de mai jos, apoi atinge „începe” când ești pregătit. Nu te grăbi – mergi în ritmul tău.",
+    "timerHint": "Cronometrul este doar pentru evidență – ia-ți cât timp ai nevoie. Poți face pauză oricând.",
+    "hearAgain": "Ascultă din nou instrucțiunile",
+    "doItAgain": "Fă-o din nou"
+  },
+  "confidence": {
+    "title": "Cât de încrezător te simți?",
+    "notConfident": "Deloc încrezător",
+    "somewhat": "Oarecum",
+    "confident": "Încrezător",
+    "veryConfident": "Foarte încrezător"
+  },
+  "streak": {
+    "title": "Serie de practică",
+    "days": "{{count}} zile",
+    "day": "zile la rând",
+    "keepGoing": "Ești într-o serie bună – continu-o!",
+    "startStreak": "Exersează o abilitate azi ca să îți începi seria!"
+  },
+  "categories": {
+    "breathing": "Respirație",
+    "grounding": "Ancorare",
+    "mindfulness": "Mindfulness",
+    "relaxation": "Relaxare",
+    "cognitive": "Cognitive",
+    "emotional": "Reglare emoțională",
+    "behavioral": "Comportamentale",
+    "social": "Sociale",
+    "all": "Toate categoriile",
+    "description": "Filtrează abilitățile după categorie ca să găsești ce ți se potrivește cel mai bine acum"
+  },
+  "difficulty": {
+    "beginner": "Începător",
+    "intermediate": "Intermediar",
+    "advanced": "Avansat"
+  },
+  "daily": {
+    "title": "Abilitatea sugerată pentru azi",
+    "basedOn": "Pe baza check-in-urilor tale recente",
+    "tryThis": "Încearcă asta"
+  },
+  "skillsPanel": {
+    "description": "Abilități pe care le exersezi de mai multe ori. Fiecare devine mai ușoară cu cât revii mai des la ea, iar practica ta este salvată în istoric.",
+    "searchPlaceholder": "Caută abilități",
+    "searchAriaLabel": "Caută abilități",
+    "categories": {
+      "all": "Toate",
+      "breathing": "Respirație",
+      "grounding": "Ancorare",
+      "cognitive": "Gândire",
+      "behavioral": "Acțiune",
+      "emotional": "Emoții",
+      "social": "Oameni"
+    },
+    "noMatch": "Nicio abilitate nu se potrivește încă.",
+    "clearSearch": "Șterge căutarea"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Practică înregistrată!",
+    "practiceLoggedDescription": "Continuă tot așa.",
+    "logErrorTitle": "Eroare",
+    "logErrorDescription": "Practica nu a putut fi înregistrată. Te rugăm să încerci din nou."
+  },
+  "guidedSteps": {
+    "stepOf": "Pasul {{current}} din {{total}}",
+    "paceLabel": "Ritm",
+    "paceSlow": "Lent",
+    "paceGentle": "Blând",
+    "paceSteady": "Constant",
+    "previousStep": "Pasul anterior",
+    "pauseGuide": "Pune ghidul pe pauză",
+    "resumeGuide": "Reia ghidul",
+    "replayStep": "Redă din nou acest pas",
+    "turnVoiceOff": "Oprește vocea",
+    "turnVoiceOn": "Pornește vocea",
+    "nextStep": "Pasul următor"
+  }
+}
