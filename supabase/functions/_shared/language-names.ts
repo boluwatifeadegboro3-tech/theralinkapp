@@ -41,7 +41,9 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   fa: "Persian",
   ms: "Malay",
   fil: "Filipino",
+  te: "Telugu",
   ne: "Nepali",
+  ta: "Tamil",
 };
 
 /**

@@ -32,6 +32,7 @@ const LANGUAGE_COUNTRIES: Record<string, string[]> = {
   uk: ['Ukraine'],
   bn: ['Bangladesh', 'India'],
   fa: ['Iran', 'Afghanistan', 'Tajikistan'],
+  te: ['India'],
 };
 
 export function LanguageSettings() {
