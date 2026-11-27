@@ -1,0 +1,918 @@
+{
+  "labels": {
+    "spiralling": "Wareeg fikradeed",
+    "overwhelmed": "Culaabaysan",
+    "ground": "Dejinta",
+    "faraway": "Meel fog",
+    "anger": "Cadho",
+    "grief": "Murugada geerida",
+    "cant_sleep": "Ma seexan karo",
+    "numb": "Kabuubyo",
+    "anxious": "Walwalsan",
+    "overthinking": "Xad-dhaaf u fikirid",
+    "low": "Hoose",
+    "lonely": "Kalinimo",
+    "panicky": "Argagax",
+    "racing_heart": "Wadne garaacaya",
+    "restless": "Degganaan la'aan",
+    "self_doubt": "Is-shakiyid",
+    "sensory_overload": "Dareemayaal xad-dhaaf ah"
+  },
+  "grid": {
+    "eyebrow": "Hadda",
+    "subtitle": "Waa caadi inaad taabato uun.",
+    "tileSpiralling": "Fikradahaygu way wareegayaan",
+    "tileOverwhelmed": "Wax walba way i culaabeeyeen",
+    "tileGround": "Waxaan u baahanahay inaan is dejiyo",
+    "tileFaraway": "Waxaan dareemayaa inaan meel fog joogo",
+    "tileAngry": "Waan cadhaysanahay",
+    "tileGrieving": "Waan murugaysanahay (geeri/lumis)",
+    "tileAnxious": "Waan walwalsanahay",
+    "tileOverthinking": "Xad-dhaaf ayaan u fikirayaa",
+    "tileCantSleep": "Ma seexan karo",
+    "tileLow": "Niyaddaydu way hooseysaa",
+    "tileNumb": "Waxaan dareemayaa kabuubyo",
+    "tileLonely": "Waan kalinimoonayaa",
+    "tilePanicky": "Jidhkaygu wuxuu dareemayaa argagax",
+    "desc": {
+      "spiralling": "Dib-u-dejin gaaban oo la hagayo si loo tartiibiyo fikradaha orodka",
+      "overwhelmed": "U kala jab waxa isku urursanaya hal tallaabo oo yar",
+      "ground": "Layli dareemayaal degdeg ah oo kugu soo celiya hadda",
+      "far-away": "Soo jeedinno dabacsan oo kugu xiriiriya meesha aad joogto",
+      "angry": "Hab badbaado leh oo aad ku soo saarto ka hor inta uusan buuxsamin",
+      "grieving": "Meel aad la fadhiisato lumista, xawaarahaaga",
+      "anxious": "Neefsasho iyo dejin si jidhkaaga loo dejiyo",
+      "overthinking": "Qor, kadibna jabi wareegga",
+      "cant-sleep": "Maskaxdaada deji halkii aad la jiifsan lahayd",
+      "low": "Is-hubin dabacsan iyo hal shay oo yar oo caawin kara",
+      "numb": "Habab fudud oo aad mar kale wax ku dareento, si tartiib ah",
+      "lonely": "Wax aad dareenka ku samayso, meesha aad joogto",
+      "panicky": "Habab degdeg ah oo lagu dejiyo habdhiska dareemayaashaada",
+      "racing-heart": "Wadnahaaga ku tartiibi neefo dheer oo fudud oo la sii daayo",
+      "restless": "Sii daa tamarta degganaan la'aanta, kadibna dooro hal tallaabo oo xigta",
+      "self-doubt": "Qor shakiga, kadibna si naxariis leh u eeg",
+      "sensory-overload": "Hoos u dhig waxyaabaha oo dareemayaashaada sii nasasho"
+    },
+    "tileRacingHeart": "Wadnahaygu wuu orodayaa",
+    "tileRestless": "Ma fadhiisan karo",
+    "tileSelfDoubt": "Naftayda ayaan shakisanahay",
+    "tileSensoryOverload": "Buuq ama iftiin aad u badan"
+  },
+  "chrome": {
+    "label": "Hadda",
+    "closeAria": "Xir",
+    "crisisLink": "Xaalad qalalaase. hadda hel caawimaad",
+    "stepOf": "Tallaabada {{n}} ee {{total}}",
+    "quoteLine1": "Maskax ka deggan",
+    "quoteLine2": "waxay dhistaa berri ka iftiin badan.",
+    "backAria": "Dib u noqo"
+  },
+  "reflection": {
+    "howAreYouNow": "Sidee tahay hadda?",
+    "triggerLabel": "Maxaa laga yaabaa inuu kiciyay tan? (ikhtiyaari)",
+    "triggerPlaceholder": "Cadaadis ma jiro. Ka bood haddii aadan rabin inaad sheegto",
+    "better": "ka fiican",
+    "same": "isku mid",
+    "worse": "ka xun",
+    "skip": "ka bood",
+    "justClose": "kaliya xir tan",
+    "tryAgainPrompt": "Waan isku dayay. sidee dareemayaa hadda?",
+    "notSomethingToClick": "wax la sameeyo, ma aha meel la gujiyo",
+    "toolkitRecommendationBody": "Qalab la mid ah waxa aad qortay.",
+    "libraryGuideBody": "Akhris gaaban oo la mid ah waxa aad qortay.",
+    "betterTitle": "Wanaagsan. Isbeddelkaas waa mid mudan in la dareemo.",
+    "betterBody": "Jidhkaagu xoogaa wuu degay. Taas u qaado inta ka hadhay maalintaada, oo soo noqo mar kasta oo aad u baahato.",
+    "saveAsReflection": "U kaydi milicsi ahaan",
+    "saving": "Waa la kaydinayaa…",
+    "backToDashboard": "Ku noqo dashboard-ka",
+    "worseTitle": "Waad ku mahadsan tahay inaad run sheegtay.",
+    "sameTitle": "Hagaag. Mararka qaarkood waxay u baahan tahay in ka badan hal mar.",
+    "reflectionSaved": "Waxaa lagu kaydiyay taariikhdaada",
+    "view": "Arag",
+    "reflectionSaveFailed": "Milicsigaas lama kaydin karin",
+    "reflectionBody": "Tani waxay caawisay {{phrase}}. Waan ka fiicnaaday kadib.",
+    "phrases": {
+      "spiralling": "markii fikradahaygu wareegayeen",
+      "overwhelmed": "markii wax walba i culaabeeyeen",
+      "ground": "inaan is dejiyo",
+      "faraway": "markii aan dareemayay inaan meel fog joogo",
+      "anger": "markii aan cadhaysnaa",
+      "grief": "la fadhiisashada murugada",
+      "cant_sleep": "markii aanan seexan karin",
+      "numb": "markii aan kabuubyoonayay",
+      "anxious": "markii aan walwalsanaa",
+      "overthinking": "markii aan xad-dhaaf u fikirayay",
+      "low": "markii niyaddaydu hooseysay",
+      "lonely": "markii aan kalinimoonayay",
+      "panicky": "markii aan argagaxsanaa"
+    }
+  },
+  "actions": {
+    "spiralling": {
+      "coldWater": {
+        "label": "Wejigaaga ku saydh biyo qabow",
+        "body": "Waxay habdhiska dareemayaasha ka naxisaa wareegga. 10 ilbiriqsi waa ku filan."
+      },
+      "stepOutside": {
+        "label": "Dibadda u bax daqiiqad",
+        "body": "Hawo kale, iftiin kale. Xataa albaab ayaa tirsan."
+      },
+      "coldReset": {
+        "label": "Isku day dib-u-dejin qabow oo 30 ilbiriqsi ah",
+        "body": "Dib-u-dejin la hagayo marka neefsashada oo keliya aysan shaqaynayn."
+      },
+      "callSomeone": {
+        "label": "Wac ama qoraal u dir qof",
+        "body": "Looma baahna inay tan ku saabsan tahay. Maqlidda cod uun ayaa ku dejin karta."
+      },
+      "tryGrounding": {
+        "label": "Taa beddelkeeda isku day dejin",
+        "body": "5-4-3-2-1 adigoo isticmaalaya dareemayaashaada, mid mid."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Dheh waxa wareegaya, cod dheer ama qoraal. Magacaabiddiisu way tartiibisaa."
+      }
+    },
+    "overwhelmed": {
+      "stepOutside": {
+        "label": "Dibadda u bax daqiiqad",
+        "body": "Ka bax qolka uu liisku ku jiro, xataa in yar."
+      },
+      "drinkWater": {
+        "label": "Cab koob biyo ah oo buuxa",
+        "body": "Yar, la samayn karo, la sameeyay. Taasi hadda waxay u tirsan tahay guul."
+      },
+      "stretch": {
+        "label": "Gacmahaaga kor u kala bixi",
+        "body": "20 ilbiriqsi. Garbaha hoos, neef sii daa marka aad hoos u dhigayso."
+      },
+      "tryGrounding": {
+        "label": "Taa beddelkeeda isku day dejin",
+        "body": "Ku soo noqo jidhkaaga ka hor intaadan ku soo noqon liiska."
+      },
+      "writeLine": {
+        "label": "Qor hal sadar oo keliya",
+        "body": "Ma aha qorshaha. Kaliya waxa hadda ugu cod dheer."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "U oggolow qof kale inuu kaa caawiyo kala soocidda tuulmada."
+      }
+    },
+    "ground": {
+      "holdCold": {
+        "label": "Qabo wax qabow",
+        "body": "Baraf, cabbitaan qabow, biyo qabow oo curcurkaaga lagu shubo."
+      },
+      "pressFeet": {
+        "label": "Cagahaaga dhulka ku cadaadi",
+        "body": "U fiirso taabashada dhabta ah. Dhowr ilbiriqsi hoos u riix."
+      },
+      "nameSounds": {
+        "label": "Magacaw saddex cod oo aad maqli karto",
+        "body": "Dhow, fog, mar kale dhow. Looma baahna inaad garato waxay yihiin."
+      },
+      "coldWaterTool": {
+        "label": "Biyo qabow",
+        "body": "Saydh wejiga ah ayaa ka dhakhso badan inta badan qalabka kale."
+      },
+      "slowerBreathing": {
+        "label": "Isku day qaab neefsasho oo ka tartiib badan",
+        "body": "Neef sii-dayn ka dheer neef-qaadashada, dhowr wareeg."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Cod dheer ku dheh meesha aad joogto iyo waxa kugu hareeraysan."
+      }
+    },
+    "faraway": {
+      "holdTexture": {
+        "label": "Qabo wax leh taabasho",
+        "body": "Maro, darbi, gacmahaaga. U fiirso faahfaahinta."
+      },
+      "sayNameDate": {
+        "label": "Cod dheer ku dheh magacaaga iyo taariikhda maanta",
+        "body": "Xaqiiqooyin yaryar ayaa kugu soo celiya qolka."
+      },
+      "splashWater": {
+        "label": "Wejigaaga ku saydh biyo qabow",
+        "body": "Barroosin jireed oo xoog leh oo kugu soo celiya jidhkaaga."
+      },
+      "slowBodyScan": {
+        "label": "Baaritaanka jidhka ee tartiibka ah",
+        "body": "Dareenkaaga u gudbi jidhkaaga, qayb qayb."
+      },
+      "stepOutside": {
+        "label": "Dibadda u bax daqiiqad",
+        "body": "Hawo nadiif ah iyo meel kale ayaa ku soo celin kara."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Sharrax sida ay hadda u dareemayso inaad meel fog joogto."
+      }
+    },
+    "anger": {
+      "shakeHands": {
+        "label": "Gacmahaaga si xoog leh u ruxruxo",
+        "body": "15 ilbiriqsi. U daa cidhiidhigu inuu gacmahaaga ka baxo."
+      },
+      "stepOutside": {
+        "label": "Dibadda u bax ama qol kale gal",
+        "body": "Ka fogaanshaha waxa kiciyay, xataa daqiiqad, wuu caawiyaa."
+      },
+      "moveBody": {
+        "label": "Jidhkaaga ku dhex mari",
+        "body": "90 ilbiriqsi oo feeraha, neefta, iyo dhaqdhaqaaqa ah."
+      },
+      "drinkWater": {
+        "label": "Cab biyo qabow",
+        "body": "Dib-u-dejin jireed oo yar inta kulaylku degayo."
+      },
+      "writeCantSay": {
+        "label": "Qor waxa aadan odhan karin",
+        "body": "Gaar ah. Qofna ma arko. Ku soo saar bogga."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Dheh waxa xadka dhaafay, dhegeystayaal la'aan."
+      }
+    },
+    "grief": {
+      "sitWithPhoto": {
+        "label": "La fadhiiso sawir ama shay iyaga ka mid ah",
+        "body": "Hawl kuma xirna. Kaliya la joog daqiiqad."
+      },
+      "stepOutside": {
+        "label": "Dibadda u bax daqiiqad",
+        "body": "Hawo wejigaaga ah inta mowjaddu dhaafayso."
+      },
+      "breatheWave": {
+        "label": "Ku neefso mowjaddan",
+        "body": "90 ilbiriqsi oo neef tartiib ah oo la goob-joogay."
+      },
+      "writeToThem": {
+        "label": "Wax u qor iyaga",
+        "body": "Warqad aan la dirin. Adiga gaar kuu ah."
+      },
+      "callSomeone": {
+        "label": "Wac qof iyaga yaqaannay",
+        "body": "Looma baahna inaad sharraxdo mowjadda. Iyaguna waxaa laga yaabaa inay dareemaan."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "U oggolow qof inuu mowjaddan kula qaado."
+      }
+    },
+    "cant_sleep": {
+      "letThoughtsOut": {
+        "label": "Fikradaha warqad ku soo saar",
+        "body": "Wax kasta oo weli madaxaaga ku soo jeeda. Way sugi kartaa ilaa subaxa."
+      },
+      "scanBody": {
+        "label": "Si deggan u jiifso oo jidhkaaga baadh",
+        "body": "Madaxa ilaa cagaha, si tartiib ah. Yool ma jiro marka laga reebo u fiirsashada."
+      },
+      "getUp": {
+        "label": "Kac shan daqiiqo",
+        "body": "Iftiin yar, shaashad la'aan. Kadibna sariirta ku noqo."
+      },
+      "breathe478": {
+        "label": "Ku neefso 4-7-8 lix wareeg",
+        "body": "Laxanka muujiya nasashada."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Dheh waxa ku soo jeedinaya. Qof kale ma soo jeedo oo maqla."
+      }
+    },
+    "numb": {
+      "holdColdTextured": {
+        "label": "Qabo wax qabow ama taabasho leh",
+        "body": "Dareen jireed ka hor dareen niyadeed. Cadaadis ma jiro inaad wax badan dareento."
+      },
+      "nameSound": {
+        "label": "Magacaw hal shay oo aad maqli karto",
+        "body": "U daa inay ku filnaato."
+      },
+      "moveSlowly": {
+        "label": "Jidhkaaga si tartiib ah u dhaqaaji daqiiqad",
+        "body": "Kala bixi, qolka ku soco. Dabacsan, ma aha mid tamar kiciya."
+      },
+      "writeLine": {
+        "label": "Qor hal sadar oo ku saabsan kabuubyada",
+        "body": "Xataa \"Waxba ma dareemayo\" way tirsan tahay."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Sharrax fidsanaanta adigoon u baahnayn inaad hagaajiso."
+      }
+    },
+    "anxious": {
+      "askNowOrLater": {
+        "label": "Is weydii: hadda, mise waxaa dhici kara?",
+        "body": "Su'aasha jabisa wareegga."
+      },
+      "fourBreaths": {
+        "label": "Afar neef oo tartiib ah, sii-daynta oo ka dheer qaadashada",
+        "body": "Waxay jidhka u sheegtaa badbaado."
+      },
+      "writeWorry": {
+        "label": "Walwalka ku qor hal weedh",
+        "body": "Bogga dushiisa wuu joogsadaa koritaanka."
+      },
+      "stepOutside": {
+        "label": "Dibadda u bax ama daaqad fur",
+        "body": "Hawo qabow ayaa xaaladda ka dhakhso badan beddesha fikirka."
+      },
+      "tryGrounding": {
+        "label": "Taa beddelkeeda isku day dejin",
+        "body": "Gal dareemayaashaada ka hor fikradaha."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Cod dheer ku magacaw waxa wada."
+      }
+    },
+    "overthinking": {
+      "circuitBreak": {
+        "label": "Jabi wareegga. 60 ilbiriqsi",
+        "body": "Istaag, ruxruxo, qolka dhinaciisa kale eeg."
+      },
+      "writeLoop": {
+        "label": "Qor fikradda wareegaysa",
+        "body": "Dibadda u soo saar ka hor intaadan isku dayin inaad joojiso."
+      },
+      "setTimeSlot": {
+        "label": "Fikradda u qoondee waqti",
+        "body": "\"Tan waxaan ka fikiri doonaa 6-da fiidnimo.\" Kadibna halkaas uga tag."
+      },
+      "doTask": {
+        "label": "Samee hal hawl jireed oo yar",
+        "body": "Weelasha, nadiifinta, socod gaaban. Jidhku wuu jabiyaa wareegga."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Arag waxa ka hooseeya wareegga."
+      }
+    },
+    "low": {
+      "oneActOfCare": {
+        "label": "Hal fal oo yar oo daryeel ah",
+        "body": "Biyo, diirimaad, socod gaaban. Mid keliya."
+      },
+      "nameWeight": {
+        "label": "Ku magacaw culayska maanta hal eray",
+        "body": "Looma baahna inaad sharraxdo."
+      },
+      "messagePerson": {
+        "label": "Fariin u dir hal qof, laba sadar",
+        "body": "Looma baahna inaad sheegto inaad niyad hooseyso. Xiriirku waa ujeeddada."
+      },
+      "writeWhatHelps": {
+        "label": "Qor waxa hadda caawin lahaa",
+        "body": "Xataa haddii ay tahay \"Ma garanayo.\""
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Meel aad culayska dhigto."
+      }
+    },
+    "lonely": {
+      "writeLetter": {
+        "label": "Qor warqadda aan la dirin",
+        "body": "Qofka aad dhab ahaan u xiisaysay."
+      },
+      "sendMessage": {
+        "label": "Dir hal fariin, ujeeddo la'aan",
+        "body": "Qof aadan muddo la hadlin."
+      },
+      "beAroundPeople": {
+        "label": "Ku dhex jir dadka adigoon hadlin",
+        "body": "Maqaaxi, kursi beerta ku yaal, dukaan. U dhowaanshuhu wuu tirsan yahay."
+      },
+      "sitInCircle": {
+        "label": "Ku fadhiiso Wareeg",
+        "body": "Dad kale, toddobaad la mid ah."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Ma aha beddelka xiriir dhab ah. Kaliya joogitaan hadda ah."
+      }
+    },
+    "panicky": {
+      "coldWater": {
+        "label": "Biyo qabow wejigaaga ama curcurkaaga",
+        "body": "Wuxuu kiciyaa falcelinta quusitaanka. Dib-u-dejinta jidhka ee ugu dhakhsaha badan."
+      },
+      "pressFeet": {
+        "label": "Cagahaaga si xoog leh dhulka ugu cadaadi",
+        "body": "Dareen dhulka. Jidh ahaan hadda waad badbaadsan tahay."
+      },
+      "breatheOut": {
+        "label": "Neefta ka sii dheer sii daa intaad qaadato",
+        "body": "Qaado 4. Sii daa 8. Ilaa mowjaddu dhaafto."
+      },
+      "tryGrounding": {
+        "label": "Taa beddelkeeda isku day dejin",
+        "body": "Dareemayaasha, mid mid."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "La joog qof inta ay dhaafayso."
+      }
+    },
+    "racing_heart": {
+      "longExhale": {
+        "label": "Neefta sii daa muddo dheer",
+        "body": "Qaado 4, sii daa 6. Dhowr wareeg oo kale."
+      },
+      "coldWater": {
+        "label": "Biyo qabow wejigaaga ama curcurkaaga",
+        "body": "Qaboojintu waxay caawisaa tartiibinta wadnaha."
+      },
+      "sitDown": {
+        "label": "Fadhiiso oo dib u jiifso",
+        "body": "U daa kursigu inuu culayskaaga qaado."
+      },
+      "tryGrounding": {
+        "label": "Isku day dejin",
+        "body": "Dareemayaasha, mid mid."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "La joog qof inta ay degayso."
+      }
+    },
+    "restless": {
+      "briskWalk": {
+        "label": "Samee socod degdeg ah oo shan daqiiqo ah",
+        "body": "Xataa jaranjarada kor iyo hoos u socodkeedu way tirsan yihiin."
+      },
+      "wallPush": {
+        "label": "Mar kale darbiga riix",
+        "body": "Toban ilbiriqsi, saddex jeer."
+      },
+      "doNextStep": {
+        "label": "Bilow shayga yar ee aad dooratay",
+        "body": "Kaliya daqiiqadiisa ugu horreysa."
+      },
+      "tryGrounding": {
+        "label": "Isku day dejin",
+        "body": "Dareemayaasha, mid mid."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Ka hadal waxa kaa dhigaya mid aan deggenayn."
+      }
+    },
+    "self_doubt": {
+      "thoughtChallenge": {
+        "label": "Si sax ah uga hortag fikradda",
+        "body": "Hubin fikireed oo tallaabo tallaabo ah."
+      },
+      "askSomeone": {
+        "label": "Weydii qof aad aaminsan tahay",
+        "body": "\"Maxaad u malaynaysaa inaan ku fiicnahay?\""
+      },
+      "writeWins": {
+        "label": "Qor saddex shay oo aad samaysay",
+        "body": "Cabbir kasta. Hay liiska."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Shakiga kala hadal qof."
+      }
+    },
+    "sensory_overload": {
+      "stayQuiet": {
+        "label": "Meel xasilloon wax yar oo dheeraad ah joog",
+        "body": "Ma jirto degdeg inaad dib u gasho."
+      },
+      "headphones": {
+        "label": "Sameecado ama dhego-xireyaal",
+        "body": "Aamusnaan, ama hal cod deggan oo soo noqnoqda."
+      },
+      "dimLights": {
+        "label": "Hoos u dhig nalalka ama shaashadda",
+        "body": "Iftiinka gebi ahaanba hoos u dhig."
+      },
+      "tryGrounding": {
+        "label": "Isku day dejin",
+        "body": "Dareemayaasha, mid mid."
+      },
+      "talkToThera": {
+        "label": "La hadal Thera",
+        "body": "Meel deggan oo aad uga hadasho."
+      }
+    }
+  },
+  "anxious": {
+    "headingPlain": "Walwalku wuxuu isku dayayaa inuu ku ilaaliyo.",
+    "headingEmphasis": "Aynu tartiibino.",
+    "subtitle": "Hal tallaabo markiiba. Looma baahna inaad hal mar wada dejiso.",
+    "quote": "Dareenku waa run. Waxa wada waxaa laga yaabaa inuu ka yar yahay sida uu hadda u muuqdo.",
+    "stepLabel": "tallaabada {{step}} ee 3",
+    "step0Prompt": "Magacaw waxa aad ka walwalsan tahay. Hal weedh. Kaliya shayga.",
+    "step0Placeholder": "Waxaan ka walwalsanahay…",
+    "next": "Xiga",
+    "step1Prompt": "Ma hadda ayay dhacaysaa, mise waa walwal ku saabsan waxa dhici kara?",
+    "optionNow": "Hadda ayay dhacaysaa",
+    "optionLater": "Waa walwal ku saabsan waxa dhici kara",
+    "step2PromptLater": "Markaa weli ma iman. Qaado afar neef oo tartiib ah, kadibna ku soo noqo.",
+    "step2PromptNow": "Markaa aynu ku wajahno jidh ka tartiib badan. Afar neef oo tartiib ah.",
+    "breatheIn": "neef qaado",
+    "breatheOut": "neef sii daa",
+    "breathCount": "neefta {{current}} ee {{total}}",
+    "thatsEnough": "taasi waa ku filan",
+    "tryGrounding": "Isku day dejin",
+    "talkToThera": "La hadal Thera",
+    "done": "Heer ayaad hoos u dhigtay.",
+    "howItWorks": "Magacaw waxa wareegaya, go'aami haddii ay hadda kuu baahan tahay ama sugi karto, kadibna dhowr wareeg tartiibi neefsashadaada. Walwalku inta badan wuu yaraadaa marka fikraddu hesho meel ay aaddo."
+  },
+  "numb": {
+    "headingPlain": "Kabuubyadu waa ilaalin.",
+    "headingEmphasis": "Aynu si tartiib ah ula joogno.",
+    "subtitle": "Looma baahna inaad wax badan dareento. Kaliya u fiirso waxa halkan jira.",
+    "quote": "Kabuubyadu ma aha waxba la'aan. Waa maskaxda oo weydiisanaysa hakad. Taasi waa la oggol yahay.",
+    "promptSee": "U fiirso hal shay oo aad arki karto",
+    "promptSeeBody": "Cod dheer ku magacaw uun. Wax kasta.",
+    "promptTouch": "Wax ku dareen gacmahaaga",
+    "promptTouchBody": "Taabasho, heerkul, culays.",
+    "promptHear": "Hal cod oo aad hadda maqli karto",
+    "promptHearBody": "U daa inay ku filnaato.",
+    "skippable": "Mid kastaa waa laga boodi karaa.",
+    "noteLabel": "Sidee kabuubyadu maanta jidhkaaga ugu dareemayaan?",
+    "notePlaceholder": "Cadaadis ma jiro. Hal eray waa ku filan.",
+    "talkToThera": "La hadal Thera",
+    "thatsEnough": "Taasi waa ku filan",
+    "done": "Waad la joogtay. Taasi way tirsan tahay.",
+    "howItWorks": "Kabuubyadu waa ilaalin, ma aha dhibaato si degdeg ah loo xalliyo. Kuwani waa dhiirrigelin yaryar oo aan cadaadis lahayn oo ku wajahan inaad mar kale wax dareento. U fiirso hal shay, waxba ha ku qasbin."
+  },
+  "low": {
+    "headingPlain": "Niyad hooseysa waa la oggol yahay.",
+    "headingEmphasis": "Aynu halkan joogno daqiiqad.",
+    "subtitle": "Looma baahna inaad hadda ka fiicnaato. Kaliya xoogaa ka yar kalinimo.",
+    "quote": "Niyad hooseysa macnaheedu ma aha khalad. Waxay ka dhigan tahay in wax culus ahaayeen jidhkaaguna og yahay.",
+    "weightLabel": "Magacaw culayska maanta",
+    "weightHint": "Hal eray. Looma baahna inaad sharraxdo.",
+    "weightPlaceholder": "hal eray",
+    "careLabel": "Hal fal oo yar oo daryeel ah",
+    "careHint": "Biyo, diirimaad, socod gaaban. Mid keliya.",
+    "careWater": "Koob biyo ah",
+    "careWarm": "Wax diirran",
+    "careWalk": "Socod gaaban",
+    "careLieDown": "Jiifso toban daqiiqo",
+    "helpsLabel": "Qor waxa hadda caawin lahaa",
+    "helpsHint": "Xataa haddii ay tahay uun \"Ma garanayo.\"",
+    "closingQuote": "Maalmaha hooseeya way dhaafaan. Looma baahna inaad degdegiso.",
+    "talkToThera": "La hadal Thera",
+    "saveAndSit": "Kaydi oo halkan fadhiiso",
+    "saving": "Waa la kaydinayaa…",
+    "whatYouSaid": "Waxa aad tidhi",
+    "todayFelt": "Maantu waxay dareentay {{weight}}. Taas waa la qaaday, hadda waana la qoray.",
+    "careSaid": "Falkaaga hal daryeel ah: {{care}}. Wax yar ayaa maanta tirsan.",
+    "savedNote": "Waxaa lagu kaydiyay xusuus-qorkaaga, si maalintani u noqoto qayb ka mid ah waxa Theralink kula socoto.",
+    "twoMinuteReset": "Dib-u-dejin laba daqiiqo ah",
+    "seeJournal": "Arag xusuus-qorkaaga",
+    "howItWorks": "Magacaabidda culayska, doorashada hal fal oo yar oo daryeel ah, iyo qoridda waxa hore u caawiyay. Ma aha in niyaddaada isla markiiba kor loo qaado, kaliya inaad maanta naftaada u goob-joogto."
+  },
+  "overthinking": {
+    "headingPlain": "Maskaxdaadu way wareegaysaa.",
+    "headingEmphasis": "Aynu jabinno wareegga.",
+    "subtitle": "Fikradaha soo saar. Kadibna wareegga ayaan jabinnaa.",
+    "quote": "Waa maxay fikradda soo noqnoqota? Halkan ku qor. Madaxaaga ka saar oo bogga dul dhig.",
+    "placeholder": "Had iyo jeer waxaan ka fikiraa…",
+    "circuitBreak": "Jabi wareegga. 60 ilbiriqsi",
+    "circuitBreakBody": "Joojinta qaabka jireed. Istaag, ruxruxo.",
+    "talkToThera": "La hadal Thera",
+    "whatsUnderneath": "Maxaa ka hooseeya?",
+    "breakStep1": "Istaag.",
+    "breakStep2": "Gacmahaaga si xoog leh u ruxruxo.",
+    "breakStep3": "Garbahaaga gadaal u wareeji, laba jeer.",
+    "breakStep4": "Eeg wax qolka dhinaciisa kale yaal.",
+    "breakStep5": "Hal neef dheer sii daa. Dib u fadhiiso.",
+    "circuitBreakLabel": "jabinta wareegga",
+    "thatsEnough": "taasi waa ku filan",
+    "done": "Wareeggu hadda wuu jabay.",
+    "doneBody": "Haddii uu mar kale bilaabmo, taasi waa caadi. Waad taqaan sida loo jabiyo.",
+    "writtenLabel": "Waxa aad qortay",
+    "saveForLater": "Kaliya kaydi tan",
+    "savedToast": "Waa la kaydiyay. Waxaad ka heli kartaa Shaqadaada la Kaydiyay.",
+    "tryExerciseNow": "Isku day layliga dejinta",
+    "savedHeading": "Taas waa la qoray.",
+    "savedBody": "Looma baahna inay hadda madaxaaga ku sii jirto. Ku soo noqo mar kasta oo aad diyaar tahay.",
+    "underneathHeading": "Waad ku mahadsan tahay inaad qoto dheer u gashay.",
+    "underneathBody": "Wax kasta oo aad heshay, waa la kaydiyay. Mar kasta waad sii wadan kartaa.",
+    "howItWorks": "Qor si aad madaxaaga uga saarto. Kadibna, haddii aad rabto, jabinta wareegga ee 60-ka ilbiriqsi ah waxay jidhkaaga siinaysaa wax jireed oo uu sameeyo halkii uu wareegi lahaa. Qorista iyo layligu labaduba way diyaar yihiin; midna ma diido kan kale."
+  },
+  "overwhelmed": {
+    "settleHeading": "Aynu marka hore tartiibino neefta.",
+    "offloadHeadingPlain": "Dhig",
+    "offloadHeadingEmphasis": "waxyaabo",
+    "offloadHeadingTail": "halkan",
+    "planHeading": "Halkan ka bilow.",
+    "parkedHeading": "Waa la dhigay.",
+    "settleSubtitle": "Wax la go'aamiyo ma jiro. Kaliya raac goobaabinta.",
+    "offloadSubtitle": "Qor waxa ku saaran. Theralink ayaa dooran doonta waxa laga bilaabo.",
+    "breatheInLabel": "Neef qaado…",
+    "hold": "Hay",
+    "breatheOutLabel": "Neef sii daa…",
+    "skipAhead": "Hore u bood",
+    "placeholder": "hal shay sadar u gaar ah…",
+    "addAnother": "Ku dar mid kale…",
+    "tellMeWhereToStart": "Ii sheeg meesha aan ka bilaabo",
+    "orLeaveItDone": "Ama halkan uun uga tag oo dhammee",
+    "thinkingLabel": "Waa la ogaanayaa hal shayga ugu muhiimsan…",
+    "theOneToHold": "Kan maanta la qabto",
+    "yourNextStep": "Tallaabadaada xigta",
+    "okayStartThere": "Hagaag, halkaas ayaan ka bilaabayaa",
+    "somethingElseWrite": "Wax kale taa beddelkeeda. wax ka qor",
+    "backToList": "Ku noqo liiska",
+    "parkedBody": "Looma baahna inaad caawa wax ka mid ah dib u qaadato.",
+    "pageMeta": {
+      "title": "Dhig waxyaabo. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Shan daqiiqo sii qaybta ugu horreysa ee yar ee \"{{pick}}\". Wax kale maanta ma jiraan.",
+      "stepDefault": "Cab koob biyo ah, kadibna samee hal shayga horeba hortaada yaal.",
+      "why": "Wax yar hadda waa ku filan."
+    },
+    "howItWorks": "Marka hore neef tartiib ah oo habaysan, oo la socota goobaabinta weynaanaysa iyo yaraanaysa. Fikir looma baahna. Kadibna waxaad soo dejin doontaa waxa ku culaabaynaya waxaanan kaa caawin doonnaa inaad doorato hal shay oo keliya oo aad ka bilowdo."
+  },
+  "spiralling": {
+    "heading": "Aynu wada tartiibino tan",
+    "breatheIn": "neef qaado",
+    "hold": "hay",
+    "breatheOut": "neef sii daa",
+    "extendAria": "Ku dheeree afar wareeg",
+    "roundLabel": "wareegga {{round}} ee {{target}}. taabo goobaabinta si aad u hesho wax dheeraad ah",
+    "tryGrounding": "Taa beddelkeeda isku day dejin",
+    "talkToThera": "La hadal Thera",
+    "done": "Taasi waa {{target}} wareeg.",
+    "doneBody": "U fiirso garbahaaga. U fiirso daankaaga.",
+    "howItWorks": "Tani waa neefsashada 4-7-8. Neef qaado 4, hay 7, neef sii daa 8. Neef-sii-daynta dheer waxay tartiibisaa garaaca wadnahaaga waxayna jidhkaaga u sheegtaa inay badbaado tahay in la joojiyo wareegga."
+  },
+  "grief": {
+    "heading": "Murugadu waxay timaadaa mowjado, ma aha heerar",
+    "subtitle": "maantu waxay noqon kartaa mid ka culus, ama ka fudud, ama la yaab leh. dhammaan waa la oggol yahay.",
+    "quote": "Looma baahna inaad halkan wax samayso. Laakiin haddii aad rabto, saddex shay oo yaryar ayaa ku sugaya.",
+    "memoryTitle": "La joog xusuus",
+    "memoryBody": "Sawir, ur, daqiiqad ay ku qosli lahaayeen.",
+    "letterTitle": "Wax u qor iyaga",
+    "letterBody": "Warqad aan la dirin. Adiga gaar kuu ah.",
+    "breatheTitle": "Ku neefso mowjaddan",
+    "breatheBody": "90 ilbiriqsi oo neef tartiib ah oo la goob-joogay.",
+    "talkToThera": "La hadal Thera",
+    "footer": "ama halkan fadhiiso. shumacu waa ku filan yahay.",
+    "howItWorks": "Murugada lama hagaajiyo, waa la dhex maraa oo keliya. Dooro midkii hadda suurtagal kula ah. La fadhiisashada xusuus, qorista waxa aadan helin fursad aad ku tidhaahdo, ama kaliya neefsasho daqiiqad ah.",
+    "checkInCta": "Sidee dareemayaa hadda?"
+  },
+  "cant_sleep": {
+    "headingPlain": "Habeenku wuu dheeraanayaa.",
+    "headingEmphasis": "Aynu ka dhigno mid ka jilicsan.",
+    "subtitle": "Looma baahna inaad hurdada ku qasabto. Aynu si tartiib ah ugu dhowaanno.",
+    "quote": "Fikradaha halkan dhig. Habeenku kaama baahna inaad wax xalliso.",
+    "progressNote": "Taasi waa {{count}} ee {{total}}. Xiga: {{next}}.",
+    "toolBreathLabel": "Neefta hurdada 4-7-8",
+    "toolBreathBody": "Laxanka muujiya nasashada",
+    "toolDumpLabel": "Madax-faaruqin ka hor hurdada",
+    "toolDumpBody": "Maskaxda bogga ku faaruqi",
+    "toolScanLabel": "Baaritaanka jidhka, si tartiib ah",
+    "toolScanBody": "Madaxa ilaa cagaha. U daa qayb kasta inay nasato.",
+    "doneSuffix": " · waa la dhammeeyay",
+    "talkToThera": "La hadal Thera",
+    "justBreathe": "Kaliya neefso",
+    "breatheIn": "neef qaado",
+    "hold": "hay",
+    "breatheOut": "neef sii daa",
+    "roundOf6": "wareegga {{round}} ee 6",
+    "thatsEnough": "taasi waa ku filan",
+    "brainDumpHeading": "Fikradaha halkan dhig.",
+    "brainDumpBody": "Habeenku kaama baahna inaad wax xalliso. Tani waxay ku jirtaa shaashaddan oo keliya.",
+    "brainDumpPlaceholder": "Wax kasta oo weli madaxaaga ku soo jeeda…",
+    "leaveItHere": "Halkan uga tag habeenka",
+    "bodyScanLabel": "baaritaanka jidhka",
+    "letPartRest": "U daa {{part}} inay nasato.",
+    "scanProgress": "{{current}} ee {{total}} · waxba lama samaynayo marka laga reebo u fiirsashada",
+    "scanPart1": "wejigaaga sare",
+    "scanPart2": "daankaaga",
+    "scanPart3": "garbahaaga",
+    "scanPart4": "gacmahaaga iyo calaacalahaaga",
+    "scanPart5": "laabtaada",
+    "scanPart6": "calooshaada",
+    "scanPart7": "misigtaada",
+    "scanPart8": "lugahaaga",
+    "scanPart9": "cagahaaga",
+    "done": "Taasi caawa waa ku filan tahay.",
+    "doneBody": "Indhahaaga u daa inay isku qabtaan marka ay doonaan.",
+    "howItWorks": "Saddex qalab oo tartiib ah oo loogu talagalay maskax aan damin: neefsasho habaysan, qorista waxa wareegaya, ama baaritaan jidh oo dareenkaaga u gudbiya qayb kasta oo kaa mid ah ilaa ay ku filan culaysato si ay u nasato."
+  },
+  "ground": {
+    "sense5Name": "waxyaabo aad arki karto",
+    "sense5Hint": "cod dheer ku magacaw haddii aad awoodo",
+    "sense4Name": "waxyaabo aad taaban karto",
+    "sense4Hint": "mid kasta si tartiib ah u dareen",
+    "sense3Name": "waxyaabo aad maqli karto",
+    "sense3Hint": "codad dhow, codad fog",
+    "sense2Name": "waxyaabo aad urin karto",
+    "sense2Hint": "ama xasuuso ur",
+    "sense1Name": "shay aad dhadhamin karto",
+    "sense1Hint": "hal neef, hal dhadhan",
+    "headingPlain": "Ku soo noqo",
+    "headingEmphasis": "jidhkaaga",
+    "countdown": "5. 4. 3. 2. 1. inta tartiib ah ee aad u baahan tahay.",
+    "tapWhenReady": "Taabo markaad diyaar tahay ›",
+    "tapToContinue": "taabo kaarka la iftiimiyay si aad u sii wadato",
+    "done": "Halkan ayaad joogtaa.",
+    "coldWater": "Biyo qabow",
+    "talkToThera": "La hadal Thera",
+    "howItWorks": "Farsamada 5-4-3-2-1: magacaw 5 shay oo aad arki karto, 4 aad taaban karto, 3 aad maqli karto, 2 aad urin karto, 1 aad dhadhamin karto. Sidaas oo kale. Dhex marista dareemayaasha waxay dareenkaaga ka soo saartaa madaxaaga oo ku soo celisaa qolka."
+  },
+  "faraway": {
+    "heading": "Aynu helno waddadaada dib u soo noqoshada, si tartiib ah",
+    "subtitle": "degdeg ma jiro. halkan ayaad joogtaa. hal barroosin markiiba.",
+    "anchor01Label": "Barroosinka 01",
+    "anchor01Prompt": "Magacaw meesha aad joogto.",
+    "anchor01Placeholder": "Waxaan joogaa…",
+    "anchor02Label": "Barroosinka 02",
+    "anchor02Prompt": "Hel dareen xoog leh.",
+    "anchor02Body": "Biyo qabow. Dhadhan xoog leh. Cagahaaga dhulka ku cadaadi.",
+    "anchor02Placeholder": "Maxaad dareentay?",
+    "anchor03Label": "Barroosinka 03",
+    "anchor03Prompt": "Hal weedh oo hadda run ah.",
+    "anchor03Placeholder": "Halkan ayaan joogaa. Tani waa hadda.",
+    "slowBodyScan": "Baaritaanka jidhka ee tartiibka ah",
+    "talkToThera": "La hadal Thera",
+    "stepProgress": "Tallaabada {{current}} ee {{total}}",
+    "skipStep": "Ka bood tallaabadan",
+    "continueStep": "Sii wad",
+    "howItWorks": "Saddex barroosin oo yaryar oo qolka kugu soo celiya: magacaw meesha aad joogto, u fiirso hal shay oo weli run ah, oo qor. Go'doominta dareenku way yaraataa marka dareemayaashaadu helaan wax dhab ah oo ay qabtaan."
+  },
+  "anger": {
+    "menuHeadingPlain": "Cadhadu waa",
+    "menuHeadingStrong": "macluumaad",
+    "menuHeadingTail": ". Aynu dhaqaajinno.",
+    "menuSubtitle": "looma baahna inaad deggan tahay. waa inaad badbaadsan tahay.",
+    "menuQuote": "Wax baa xadka dhaafay. Jidhkaagu wuxuu kuu sheegayaa inay muhiim ahayd.",
+    "moveTitle": "Jidhkaaga ku dhex mari",
+    "moveBody": "90 ilbiriqsi. feeraha, neefta, dhaqdhaqaaqa.",
+    "writeTitle": "Qor waxa aadan odhan karin",
+    "writeBody": "gaar ah. qofna ma arko tan.",
+    "underneathTitle": "Maxaa ka hooseeya?",
+    "underneathBody": "kulaylka kadib. dhaawac, cabsi, awood-darro.",
+    "talkToThera": "La hadal Thera",
+    "needSpace": "Waxaan u baahanahay meel bannaan oo keliya",
+    "movePrompt1": "feeraha adkee. tuuji",
+    "movePrompt2": "sii daa. si xoog leh neefta u sii daa",
+    "movePrompt3": "gacmahaaga ruxruxo",
+    "movePrompt4": "cagaha dhulka ku cadaadi",
+    "movePrompt5": "hal neef oo weyn",
+    "restBreathe": "naso. neefso.",
+    "stop": "Jooji",
+    "writeDisclaimer": "tani waligeed kama baxdo qalabkaaga. waxba lama kaydiyo.",
+    "writePlaceholder": "dhammaan dheh. qofna halkan ma joogo.",
+    "clearAndClose": "nadiifi oo xir",
+    "whatsUnderneathArrow": "maxaa ka hooseeya? →",
+    "stepProgress": "Tallaabada {{current}} ee {{total}}",
+    "skipStep": "Ka bood tallaabadan",
+    "underneathHeading": "Kulaylka hoostiisa. maxaa kale oo jira?",
+    "underneathWord1": "dhaawac",
+    "underneathWord2": "cabsi",
+    "underneathWord3": "awood-darro",
+    "underneathWord4": "murugo",
+    "underneathWord5": "ceeb",
+    "underneathWord6": "baahi aan la buuxin",
+    "namingEnough": "magacaabiddu waa ku filan. jawaab looma baahna.",
+    "howItWorks": "Cadhadu waxay u baahan tahay meel ay aaddo ka hor intaysan hadli karin. Jidhkaaga dhaqaaji 90 ilbiriqsi, qor adigoon shaandheyn, ama magacaw waxa ka hooseeya. Midkii hadda kuugu run badan.",
+    "imDone": "Waan dhammeeyay"
+  },
+  "lonely": {
+    "headingPlain": "Kalinimadu waa xanuun dhab ah.",
+    "headingEmphasis": "Aynu iska dhigin inay maqan tahay.",
+    "subtitle": "U xiisashada qof waxay ka dhigan tahay in xiriirku muhiim ahaa.",
+    "quote": "Uma baahnid qol dad ka buuxo. Kaliya hal shay oo daacad ah oo cod dheer lagu yidhi.",
+    "writeLetterTitle": "Qor warqadda aan la dirin",
+    "writeLetterBody": "Qofka aad dhab ahaan u xiisaysay. Waligeed looma baahna in la diro.",
+    "dearPrefix": "Gacaliye…",
+    "letterPlaceholder": "Waxa aad odhan lahayd haddii aysan cawaaqib jirin.",
+    "keepItUnsent": "Halkan ku hay, aan la dirin",
+    "connectionTitle": "Hal xiriir oo yar, nolosha dhabta ah",
+    "connectionBody": "U dir hal fariin qof aadan muddo la hadlin. Ujeeddo la'aan. Laba sadar way ku filan yihiin.",
+    "sitInCircle": "Ama la fadhiiso dad kale Wareeg dhexdiisa",
+    "talkToThera": "La hadal Thera",
+    "talkToTheraBody": "Ma aha beddelka xiriir dhab ah. Kaliya joogitaan hadda ah.",
+    "enoughForNow": "taasi hadda waa ku filan",
+    "done": "Meel ayaad ku tidhi. Taasi ma aha waxba la'aan.",
+    "howItWorks": "Saddex tallaabo, mid mid loo qaado: qor waxa aad qof u odhan lahayd, xataa haddii aadan waligaa dirin; kadibna u dhaqaaq hal xiriir oo yar oo nolosha dhabta ah; kadibna kala hadal Thera, oo had iyo jeer halkan jooga kadib. Hore u bood mar kasta oo aad u baahato.",
+    "stepProgress": "Tallaabada {{current}} ee {{total}}",
+    "skipStep": "Ka bood tallaabadan"
+  },
+  "panicky": {
+    "headingPlain": "Jidhkaagu wuu digayaa.",
+    "headingEmphasis": "Aynu hoos u soo celinno.",
+    "subtitle": "Tani waa jireed. Marka hore si jireed ayaan ula tacaalnaa.",
+    "quote": "Argagaxu waa digniin been ah. Laakiin jidhku weli ma oga taas. Ka caawi inuu dareemo badbaado.",
+    "anchor1Label": "Biyo qabow wejigaaga ama curcurkaaga",
+    "anchor1Body": "Wuxuu kiciyaa falcelinta quusitaanka. Wuxuu tartiibiyaa garaaca wadnaha. Tan marka hore samee.",
+    "anchor2Label": "Cagahaaga si xoog leh dhulka ugu cadaadi",
+    "anchor2Body": "Dareen dhulka. Jidh ahaan hadda waad badbaadsan tahay.",
+    "anchor3Label": "Neefta ka sii dheer sii daa intaad qaadato",
+    "anchor3Body": "Qaado 4. Sii daa 8. Ku celi ilaa mowjaddu dhaafto.",
+    "breathInCount": "qaado… 4",
+    "breathOutCount": "sii daa… 8",
+    "doneNext": "Waa la dhammeeyay, xiga",
+    "waveIsPassing": "Mowjaddu way dhaafaysaa",
+    "closingQuote": "Mowjaddu way dhaafi doontaa. Had iyo jeer way dhaafto.",
+    "talkToThera": "La hadal Thera",
+    "needGrounding": "Waxaan u baahanahay dejin",
+    "done": "Mowjaddu way dhaafi doontaa. Had iyo jeer way dhaafto.",
+    "howItWorks": "Argagaxu waa xaalad jidh, ma aha dhibaato fikir. Saddexdan waxay si toos ah ugu shaqeeyaan jidhka: qabooji, dareen cagahaaga oo dhulka saaran, kadibna tartiibi neeftaada, sidaas oo kale."
+  },
+  "newMoments": {
+    "doneNext": "Waa la dhammeeyay, xiga",
+    "skipStep": "Ka bood tallaabadan",
+    "breatheIn": "Neef qaado",
+    "breatheOut": "Neef sii daa",
+    "privateNote": "Adiga oo keliya ayaa arki kara tan ilaa aad dooratid inaad wadaagto."
+  },
+  "racing_heart": {
+    "headingPlain": "Wadnahaagu wuu orodayaa.",
+    "headingEmphasis": "Aynu wada tartiibino.",
+    "subtitle": "Afar tallaabo oo gaagaaban. Qiyaastii laba daqiiqo.",
+    "safety": "Haddii aad qabto xanuun laab ama cadaadis, aadan neefsan karin, ama aad dareento suuxdin, hadda wac adeegyada degdegga.",
+    "safetyLink": "Hel caawimaad degdeg ah",
+    "howItWorks": "Wadne orodaya waa falcelin cadaadis oo caadi ah. Neef sii-daynta oo ka dheer neef-qaadashada waxay jidhkaaga u sheegtaa inuu badbaadsan yahay, wadnahana badanaa wuu tartiibaa dhowr daqiiqo gudahood.",
+    "step1Label": "Gacan laabtaada saar",
+    "step1Body": "Dareen garaaciisa. Weli looma baahna inaad beddesho, kaliya u fiirso.",
+    "step2Label": "Si tartiib ah neefta u sii daa, sida adigoo tuubo ka sii daaya",
+    "step2Body": "Sanka ka qaado 4. Bushimaha ka sii daa 6. Raac goobaabinta dhowr wareeg.",
+    "step3Label": "Garbahaaga hoos u dhig oo daankaaga jilci",
+    "step3Body": "Garbahaaga u daa inay dhacaan. Ilkahaaga kala qaad. Gacmahaaga fur.",
+    "step4Label": "U fiirso isagoo degaya",
+    "step4Body": "Wadnahaagu uma baahna inuu deggan yahay, kaliya xoogaa ka tartiib badan. Sii wad neef-sii-dayn dheer inta aad u baahan tahay.",
+    "finish": "Wuu tartiibayaa",
+    "done": "Jidhkaagu wuu degayaa. Hambalyo inaad la sii joogtay."
+  },
+  "restless": {
+    "headingPlain": "Ma fadhiisan kartid.",
+    "headingEmphasis": "Aynu tamartaas siinno meel ay aaddo.",
+    "subtitle": "Marka hore dhaqaaq, kadibna dooro hal shay oo yar oo aad samayso.",
+    "howItWorks": "Degganaan la'aantu waa tamar aan meel ay aaddo lahayn. Dhaqdhaqaaq yar oo ula kac ah ayaa qayb ka mid ah isticmaala, magacaabidda hal tallaabo oo xigtana waxay inta kale siisaa jiho.",
+    "step1Label": "Gacmahaaga iyo cududdaada ruxruxo",
+    "step1Body": "Si dabacsan u ruxruxo qiyaastii 20 ilbiriqsi. Waxaa loogu talagalay inay xoogaa qosol leedahay.",
+    "step2Label": "Darbi riix",
+    "step2Body": "Labada calaacal darbi ku cadaadi inta xoog ah ee aad awooddo 10 ilbiriqsi, kadibna sii daa. Saddex jeer samee.",
+    "step3Label": "Qaad toban tallaabo oo tartiib ah",
+    "step3Body": "Si tartiib ah u soco, ula kac. Dareen cidhibtaada, kadibna faraha cagtaada, tallaabo kasta.",
+    "step4Label": "Dooro hal shay oo yar oo aad xigto samayso",
+    "step4Body": "Wax aad bilaabi karto shanta daqiiqo ee soo socda gudahood. Ka dhig mid yar.",
+    "step4Placeholder": "Marka xigta, waxaan…",
+    "finish": "Diyaar baan ahay",
+    "done": "Qayb ka mid ah tamartaas hadda waxay leedahay meel ay aaddo."
+  },
+  "self_doubt": {
+    "headingPlain": "Naftaada ayaad shakisan tahay.",
+    "headingEmphasis": "Aynu fikradda si dhow u eegno.",
+    "subtitle": "Qor, hubi, kadibna si naxariis leh uga jawaab.",
+    "howItWorks": "Is-shakiyiddu waxay u egtahay mid hubaal ah, laakiin waa fikrad, ma aha xaqiiqo. Qoriddeedu waxay dhex dhigtaa fogaansho yar adiga iyo iyada, si aad u hubiso sida aad ugu samayn lahayd qof aad daryeesho.",
+    "step1Label": "Shakigu muxuu leeyahay?",
+    "step1Body": "Ku qor sida saxda ah ee ay madaxaaga ugu dhawaaqdo.",
+    "step1Placeholder": "Kuma filni inaan…",
+    "step2Label": "Tani ma xaqiiqo baa mise dareen?",
+    "step2Body": "Dareenka ah inaadan ku filnayn waa run wuuna xanuunaa. Ma aha caddayn inaadan ku filnayn. Erayadaada dib ugu akhri sidii dareen.",
+    "step3Label": "Maxaad saaxiib u odhan lahayd?",
+    "step3Body": "Haddii saaxiib kuu sheego tan naftiisa ku saabsan, sidee uga jawaabi lahayd?",
+    "step3Placeholder": "Waxaan u sheegi lahaa…",
+    "step4Label": "Hal shay oo aad samaysay oo tirsan",
+    "step4Body": "Wax aad maareysay, baratay ama ka gudubtay, si kastaba ha u yaraadee.",
+    "step4Placeholder": "Waxaan…",
+    "finish": "Taasi hadda waa ku filan",
+    "done": "Shakigu weli waa fikrad. Waad ka jawaabtay."
+  },
+  "sensory_overload": {
+    "headingPlain": "Wax walba aad bay u cod dheer yihiin oo aad bay u iftiin badan yihiin.",
+    "headingEmphasis": "Aynu hoos u dhigno waxyaabaha.",
+    "subtitle": "Hoos u dhig waxa soo galaya, kadibna jidhkaaga u daa inuu dego.",
+    "howItWorks": "Marka cod, iftiin ama dhaqdhaqaaq ka badan inta maskaxdaadu kala soocdo jiraan, waxay u aragtaa khatar. Yaraynta waxa soo gala, kadibna si tartiib ah u neefsashadu waxay u oggolaataa habdhiska dareemayaashaada inuu dego.",
+    "step1Label": "Hoos u dhig waxyaabaha",
+    "step1Body": "Hoos u dhig codka, hoos u dhig iftiinka shaashadda ama nalalka, ama xiro sameecado haddii aad haysato.",
+    "step2Label": "Hel meel ka xasilloon",
+    "step2Body": "Qol kale, musqul ama dibadda. Haddii aadan dhaqaaqi karin, u jeeso darbi ama meel siman.",
+    "step3Label": "Indhahaaga nasii",
+    "step3Body": "Isku qabo, ama eeg hal shay oo aan dhaqaaqayn. U daa wax kasta oo kale inay dhaadhacaan.",
+    "step4Label": "Neefo tartiib ah oo aamusan",
+    "step4Body": "Qaado 4, sii daa 6. Raac goobaabinta ilaa waxyaabuhu xoogaa ka fiiqnaan yaraadaan.",
+    "finish": "Way ka xasilloon tahay",
+    "done": "Wax ka yar ayaa soo galaya. Meel xoogaa ka badan oo aad ku neefsato."
+  },
+  "settle": {
+    "after": "U fiirso taas. Jidhkaagu hadda xoogaa wuu tartiibay.",
+    "intro": "Ka hor intaadan bixin, saddex neef oo tartiib ah oo goobaabinta la socda.",
+    "in": "Neef qaado…",
+    "out": "oo si tartiib ah sii daa",
+    "count": "Neefta {{n}} ee {{total}}",
+    "continue": "Sii wad",
+    "skip": "Ka bood neefsashada"
+  }
+}
