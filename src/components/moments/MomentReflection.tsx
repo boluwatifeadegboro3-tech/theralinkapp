@@ -343,7 +343,7 @@ export function MomentReflection({
     }
     setAnswered(answer);
     if (answer !== 'better') {
-      const next = pickNextAction(offeredKeys);
+      const next = answer === 'worse' ? getMomentFollowUps(momentId, 'worse')?.[0] ?? pickNextAction(offeredKeys) : pickNextAction(offeredKeys);
       setOfferedKeys((prev) => [...prev, next.key]);
       setCurrentAction(next);
       setRounds((r) => r + 1);

@@ -367,5 +367,16 @@ export function buildNextStepsPlan(signals: CheckInSignals, t: TFunction): NextS
   };
   ordered.sort((a, b) => score(a) - score(b));
 
+  // Preserve what was actually said on every destination, including fallback plans.
+  const ownContext = [openingText.trim(), oneSentence.trim()].filter(Boolean).join('\n');
+  for (const step of ordered) {
+    if (!ownContext) continue;
+    const url = new URL(step.route, 'https://theralinkapp.me');
+    if (step.tool === 'journal') url.searchParams.set('prompt', `What would help with this today? ${ownContext.slice(0, 1000)}`);
+    if (step.tool === 'thera') url.searchParams.set('ref', ownContext.slice(0, 2000));
+    if (step.id === 'capture_win') url.searchParams.set('prompt', `What felt good or steady, and what would you like to remember? ${ownContext.slice(0, 1000)}`);
+    step.route = `${url.pathname}${url.search}`;
+  }
+
   return { theme: t(`dashboard:checkInFlow.nextSteps.themes.${themeKey}`), steps: ordered.slice(0, 3) };
 }

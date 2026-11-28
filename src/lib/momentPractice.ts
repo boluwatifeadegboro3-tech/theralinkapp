@@ -35,7 +35,8 @@ const FOLLOW_UPS: Record<string, MomentFollowUp> = {
   guilty: { key: 'checkResponsibility', rawLabel: 'Check what is actually yours to repair', rawBody: 'If you caused harm, choose a proportionate repair. If the guilt is about a reasonable boundary or unmet expectations, you can keep the boundary without punishing yourself.' },
 };
 
-export function getMomentFollowUps(momentId: string): MomentFollowUp[] | undefined {
+export function getMomentFollowUps(momentId: string, outcome?: 'better' | 'same' | 'worse'): MomentFollowUp[] | undefined {
+  if (outcome === 'worse') return [{ key: 'stopAndSupport', rawLabel: 'Stop this exercise and choose support', rawBody: 'You do not need to keep trying this exercise. Return to a comfortable position or environment if possible. Ask someone you trust or your therapist for support; if you feel unsafe or have concerning physical symptoms, seek urgent human or medical help.', to: '/get-help' }];
   const specific = FOLLOW_UPS[momentId];
   if (!specific) return undefined;
   return [specific, {

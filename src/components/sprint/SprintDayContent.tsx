@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -7,6 +7,7 @@ import { Check, Wind, Brain, RefreshCw, Zap, Heart, Trophy } from 'lucide-react'
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import { BreathingVisual } from '@/components/BreathingVisual';
 
 interface SprintDayContentProps {
   dayNumber: number;
@@ -28,17 +29,32 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
   const [newStressor, setNewStressor] = useState('');
   const [breathingActive, setBreathingActive] = useState(false);
   const [breathCount, setBreathCount] = useState(0);
+  const [breathElapsed, setBreathElapsed] = useState(0);
   const [thoughts, setThoughts] = useState({ automatic: '', balanced: '' });
   const [triggers, setTriggers] = useState<string[]>([]);
   const [newTrigger, setNewTrigger] = useState('');
   const [selfTalk, setSelfTalk] = useState({ critic: '', compassion: '' });
 
   const Icon = dayIcons[dayNumber - 1] || Zap;
+  useEffect(() => {
+    if (!breathingActive) return;
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      setBreathElapsed(previous => {
+        const next = previous + 1;
+        setBreathCount(Math.floor(next / 10));
+        if (next >= 40) setBreathingActive(false);
+        return next;
+      });
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [breathingActive]);
 
   const handleComplete = () => {
     let reflectionText = reflection;
-    if (dayNumber === 1 && stressors.length > 0) {
-      reflectionText = stressors.map(s => `${s.text} (${intensityLabels[s.intensity]})`).join('; ') + (reflection ? ` | ${reflection}` : '');
+    const allStressors = [...stressors, ...(newStressor.trim() ? [{ text: newStressor.trim(), intensity: 1 }] : [])];
+    if (dayNumber === 1 && allStressors.length > 0) {
+      reflectionText = allStressors.map(s => `${s.text} (${intensityLabels[s.intensity]})`).join('; ') + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 3 && thoughts.automatic) {
       reflectionText = t('sprintDayContent.thoughtPrefix', { thought: thoughts.automatic }) + (reflection ? ` | ${reflection}` : '');
@@ -46,8 +62,9 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
     if (dayNumber === 4) {
       reflectionText = t('sprintDayContent.reframedPrefix', { original: thoughts.automatic, reframed: thoughts.balanced }) + (reflection ? ` | ${reflection}` : '');
     }
-    if (dayNumber === 5 && triggers.length > 0) {
-      reflectionText = t('sprintDayContent.triggersPrefix', { triggers: triggers.join(', ') }) + (reflection ? ` | ${reflection}` : '');
+    const allTriggers = [...triggers, ...(newTrigger.trim() ? [newTrigger.trim()] : [])];
+    if (dayNumber === 5 && allTriggers.length > 0) {
+      reflectionText = t('sprintDayContent.triggersPrefix', { triggers: allTriggers.join(', ') }) + (reflection ? ` | ${reflection}` : '');
     }
     if (dayNumber === 6) {
       reflectionText = t('sprintDayContent.criticCompassionPrefix', { critic: selfTalk.critic, compassion: selfTalk.compassion }) + (reflection ? ` | ${reflection}` : '');
@@ -57,15 +74,6 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
 
   const startBreathing = () => {
     setBreathingActive(true);
-    let count = 0;
-    const interval = setInterval(() => {
-      count++;
-      setBreathCount(count);
-      if (count >= 4) {
-        clearInterval(interval);
-        setBreathingActive(false);
-      }
-    }, 19000); // ~19s per cycle (4+7+8)
   };
 
   return (
@@ -90,6 +98,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                 <input
                   className="flex-1 px-3 py-2 rounded-md border border-input bg-background text-sm"
                   placeholder={t('sprintDayContent.day1.placeholder')}
+                  aria-label={t('sprintDayContent.day1.placeholder')}
                   value={newStressor}
                   onChange={e => setNewStressor(e.target.value)}
                   onKeyDown={e => {
@@ -114,14 +123,16 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                 </Button>
               </div>
               {stressors.map((s, i) => (
-                <div key={i} className="flex items-center gap-2 p-3 rounded-lg bg-muted/50">
+                <div key={i} className="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/50">
                   <span className="flex-1 text-sm">{s.text}</span>
                   <div className="flex gap-1">
                     {intensityLabels.map((label, idx) => (
-                      <Badge
+                      <Button
                         key={label}
-                        variant={s.intensity === idx ? 'default' : 'outline'}
-                        className={cn('cursor-pointer text-xs', s.intensity === idx && 'bg-primary')}
+                        variant={s.intensity === idx ? 'default' : 'outline'} size="sm"
+                        aria-pressed={s.intensity === idx}
+                        aria-label={`${s.text}: ${label}`}
+                        className="text-xs"
                         onClick={() => {
                           const updated = [...stressors];
                           updated[i].intensity = idx;
@@ -129,7 +140,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                         }}
                       >
                         {label}
-                      </Badge>
+                      </Button>
                     ))}
                   </div>
                 </div>
@@ -141,15 +152,11 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
           {dayNumber === 2 && (
             <div className="space-y-4 text-center">
               <p className="text-sm text-muted-foreground">
-                {t('sprintDayContent.day2.instructions')}
+                Breathe in gently for four seconds, then out for six, without holding your breath. Follow four cycles if comfortable; stop if you feel dizzy or strained.
               </p>
               <div className="py-8">
-                <div className={cn(
-                  'w-24 h-24 mx-auto rounded-full flex items-center justify-center text-2xl font-bold transition-all duration-1000',
-                  breathingActive ? 'bg-primary/20 text-primary scale-110' : 'bg-muted text-muted-foreground'
-                )}>
-                  {breathCount}/4
-                </div>
+                <BreathingVisual phase={breathingActive && breathElapsed % 10 < 4 ? 'inhale' : 'exhale'} inhaleSeconds={4} exhaleSeconds={6}><span>{breathCount}/4</span></BreathingVisual>
+                {breathingActive && <p role="timer" className="mt-3 text-sm text-muted-foreground">{breathElapsed % 10 < 4 ? 'Breathe in' : 'Breathe out'} · {40 - breathElapsed} seconds</p>}
               </div>
               {!breathingActive && breathCount < 4 && (
                 <Button onClick={startBreathing} variant="outline">
@@ -159,6 +166,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
               {breathCount >= 4 && (
                 <p className="text-sm text-success font-medium">{t('sprintDayContent.day2.completedCycles')}</p>
               )}
+              {breathingActive && <Button variant="ghost" onClick={() => setBreathingActive(false)}>Pause</Button>}
             </div>
           )}
 
@@ -217,6 +225,7 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
                 <input
                   className="flex-1 px-3 py-2 rounded-md border border-input bg-background text-sm"
                   placeholder={t('sprintDayContent.day5.placeholder')}
+                  aria-label={t('sprintDayContent.day5.placeholder')}
                   value={newTrigger}
                   onChange={e => setNewTrigger(e.target.value)}
                   onKeyDown={e => {

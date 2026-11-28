@@ -22,7 +22,7 @@
 - One active guided track per person is enforced in the database (a trigger pauses the previous track, plus a partial unique index), so every screen that starts or resumes a track gets the rule without its own check.
 - New client visitors answer onboarding before an account exists; answers live only in an expiring on-device draft (`src/lib/guestOnboarding.ts`) that signed-in onboarding adopts once and then deletes, so nothing personal reaches the server before sign-up and terms.
 - New Right Now Moments are built on `GuidedStepsMoment` (one step card at a time, skip allowed, shared reflection), so every newer Moment behaves and saves identically.
-- Guided Moment narration never completes timed practice or input steps; choices carry explicit answer snapshots, and failed writing saves stay on-screen for retry so listening and skipped steps cannot invent progress.
+- Guided Moment instructions auto-advance on visible reading time or narration, without marking practice complete; timed practice and inputs remain separate, choices carry answer snapshots, and failed writing saves stay on-screen for retry.
 - Moment History must fetch `free_text` and render the dedicated Moment reader; saved writing types resolve through the Moment destination registry so recorded words remain visible and never open invented Toolkit tools.
 - App emails and Web Push go to everyone; every sending function imports `_shared/admin-only-delivery.ts`, a testing switch (ADMIN_ONLY_DELIVERY=on) that limits delivery to admins. Auth emails are unaffected.
 - Therapist homework/suggestions may carry an outside `resource_url` (http/https only, DB-checked); `external_link` items open that link in a new tab via `opensExternally`, never a Theralink route.
@@ -43,3 +43,7 @@
 - Wellbeing inputs are canonical self-reported ratings on each check-in, with a database-generated score and one shared browser/email calculation; incomplete entries cannot acquire a score from legacy or AI-derived fields.
 - Session topics use `session_agenda_items` owned by an active therapist–client connection; both participants can mark discussion status while identity is immutable and only authors can delete, preserving continuity without sharing across clinicians.
 - Therapist client deep links hold their selected client until the roster arrives and consume it once, so invite acceptance opens the exact client without restoring removed query parameters.
+- The Human Wellbeing Map supplies authored area readers and URL-backed topic selection; serious-support readers link to human help, avoiding AI-only crisis handling.
+- Programme education uses explicit module-to-reading editorial matches, retaining lesson positions and source references; unmatched modules are not silently padded with generic prose.
+- Stability Sprint mutations refresh the auth-owned profile directly, and progress resumes the first unfinished day, preventing a successful start from appearing unchanged.
+- Daily moment email variants use the notification date so daily invitations differ while retries stay consistent.

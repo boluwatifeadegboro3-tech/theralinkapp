@@ -28,15 +28,15 @@ const STEPS: Record<NextStepId, NextStep> = {
 export function nextStepsAfterCheckIn(mood: number, topics: string[]): NextStep[] {
   const t = new Set(topics.map((x) => x.toLowerCase().replace(/_/g, ' ')));
   const picks: NextStepId[] = [];
-  // A calming breath always comes first: it is the quickest way to settle.
-  picks.push('breathe');
+  // A good or calm day is not a problem to fix. Topics alone do not prove distress.
+  if (mood >= 7) return [STEPS.savour];
   if (mood <= 4) picks.push('low');
   if (t.has('sleep')) picks.push('sleep');
   if (t.has('work') || t.has('money')) picks.push('overwhelmed');
   if (t.has('people')) picks.push('lonely');
   if (t.has('health')) picks.push('body');
-  if (mood >= 8) picks.push('savour');
-  picks.push('ground');
+  if (picks.length === 0 && mood <= 4) picks.push('ground');
+  if (picks.length === 0) picks.push('savour');
   return Array.from(new Set(picks)).slice(0, 3).map((id) => STEPS[id]);
 }
 

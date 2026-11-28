@@ -43,7 +43,11 @@ import Library from "../Library";
 // pre-existing landmark-uniqueness violation in the shared shell. Scoping
 // to the <main> this page itself renders keeps the check on Library's own
 // markup instead of that shell issue.
-const mainOf = (container: HTMLElement) => container.querySelector("main")!;
+const mainOf = (container: HTMLElement) => {
+  const main = container.querySelector('main');
+  if (!main) throw new Error('Library main content missing');
+  return main;
+};
 
 describe("Library accessibility", () => {
   it("has no axe violations on the catalog view with recently-viewed and a bookmark already set", async () => {
@@ -58,12 +62,17 @@ describe("Library accessibility", () => {
     // The sleep guide was seeded as bookmarked; it appears once in
     // Recently Viewed and once in the full catalog grid.
     expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
-    expect(screen.getByText(/Self-compassion, not self-criticism/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Sleep .*reads/i }));
+    fireEvent.click(screen.getByRole("button", { name: /13\s*Sleep and rest/i }));
     expect(screen.getAllByText("Sleep that comes more easily").length).toBeGreaterThan(0);
     // Not in the sleep category and not seeded as recently-viewed, so it
     // should disappear from the (now filtered) catalog grid entirely.
     expect(screen.queryByText(/Self-compassion, not self-criticism/)).not.toBeInTheDocument();
+  });
+
+  it('has no accessibility violations with the four actual topic controls showing', async () => {
+    const { container } = render(<Library />, { initialEntries: ['/library?area=attention-neurodivergence'] });
+    await screen.findByRole('button', { name: /Executive dysfunction and task paralysis/i });
+    expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 
   it("has no axe violations on a guide's detail view, bookmarked and not", async () => {

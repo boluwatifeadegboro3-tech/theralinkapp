@@ -20,4 +20,7 @@ describe('Moment practice rules', () => {
     expect(getMomentFollowUps('guilty')?.[0].key).toBe('checkResponsibility');
     expect(getMomentFollowUps('saying-no')?.[1].to).toBe('/thera?from=moment_saying-no');
   });
+  it('feeling worse stops the exercise and offers human support', () => {
+    expect(getMomentFollowUps('saying-no', 'worse')?.[0].to).toBe('/get-help');
+  });
 });

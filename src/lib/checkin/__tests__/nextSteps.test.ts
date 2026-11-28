@@ -62,6 +62,14 @@ const scenarios: { name: string; signals: CheckInSignals }[] = [
 ];
 
 describe('buildNextStepsPlan routes', () => {
+  it('a calm check-in has no generic distress plan', () => {
+    expect(buildNextStepsPlan({ ...base, distressed: false }, t).steps).toEqual([]);
+  });
+  it('a good check-in gets a positive reflection rather than emergency calming', () => {
+    const steps = buildNextStepsPlan({ ...base, moodInt: 8, stressInt: 2, tone: 'positive', openingText: 'I enjoyed time with my friend', distressed: false }, t).steps;
+    expect(steps.map(step => step.id)).toEqual(['capture_win']);
+    expect(new URL(steps[0].route, 'https://theralinkapp.me').searchParams.get('prompt')).toContain('I enjoyed time with my friend');
+  });
   for (const { name, signals } of scenarios) {
     it(`${name}: every step route resolves to a real app route`, () => {
       const plan = buildNextStepsPlan(signals, t);

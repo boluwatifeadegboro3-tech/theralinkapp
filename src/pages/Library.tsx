@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
+import { HUMAN_WELLBEING_MAP } from '@/config/humanWellbeingMap';
+import { Input } from '@/components/ui/input';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -121,10 +123,17 @@ export default function Library() {
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const guide = LIBRARY_GUIDES.find((g) => g.id === params.get('guide')) ?? null;
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [guide?.id]);
+  useEffect(() => {
+    const topic = params.get('topic');
+    if (guide && topic && /^\d+$/.test(topic)) {
+      document.getElementById(`topic-${topic}`)?.scrollIntoView({ block: 'start' });
+    } else window.scrollTo({ top: 0 });
+  }, [guide?.id, params]);
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
   const [section, setSection] = useState<'reads' | 'programmes'>(() => (new URLSearchParams(window.location.search).get('section') === 'programmes' ? 'programmes' : 'reads'));
   const [activeCategory, setActiveCategory] = useState<LibraryGuideCategory | null>(null);
+  const activeArea = HUMAN_WELLBEING_MAP.find(area => area.id === params.get('area'));
+  const [readSearch, setReadSearch] = useState('');
   const [lessonCounts, setLessonCounts] = useState<Record<string, number>>({});
   const [guideState, setGuideState] = useState<Map<string, { bookmarked: boolean; last_viewed_at: string | null }>>(new Map());
 
@@ -228,18 +237,15 @@ export default function Library() {
     ...tracks.filter((tr) => !featuredIds.has(tr.id)).map((tr, i) => ({ ...tr, photo: EXTRA_PHOTOS[i % EXTRA_PHOTOS.length] })),
   ].sort((a, b) => Number(/4-week/i.test(b.name)) - Number(/4-week/i.test(a.name)));
 
-  const visibleGuides = activeCategory ? guidesInCategory(activeCategory) : [];
-  const subtopics = activeCategory ? LIBRARY_SUBTOPICS[activeCategory] : undefined;
-  const guideGroups: { heading?: string; guides: LibraryGuide[] }[] = activeCategory
+  const selectedCategory = activeArea?.category ?? activeCategory;
+  const visibleGuides = selectedCategory ? guidesInCategory(selectedCategory).filter(item => !item.id.startsWith('wellbeing-')) : [];
+  const subtopics = selectedCategory ? LIBRARY_SUBTOPICS[selectedCategory] : undefined;
+  const guideGroups: { heading?: string; guides: LibraryGuide[] }[] = selectedCategory
     ? subtopics
-      ? subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, activeCategory) === h) })).filter((grp) => grp.guides.length > 0)
+      ? [...subtopics.map((h) => ({ heading: h, guides: visibleGuides.filter((g) => subtopicFor(g, selectedCategory) === h) })), { heading: 'More in this area', guides: visibleGuides.filter(g => !subtopics.includes(subtopicFor(g, selectedCategory) ?? '')) }].filter((grp) => grp.guides.length > 0)
       : [{ guides: visibleGuides }]
     : [];
-  const themedCollections = LIBRARY_GUIDE_CATEGORIES.map((category) => {
-    // One primary home per guide on the overview: no repeated cards or topics.
-    const guides = LIBRARY_GUIDES.filter((item) => item.category === category);
-    return { category, guides, photo: guides.map((item) => GUIDE_PHOTOS[item.id]).find(Boolean) };
-  }).filter((collection) => collection.guides.length > 0);
+  const searchResults = readSearch.trim() ? LIBRARY_GUIDES.filter(item => `${item.title} ${item.summary} ${item.sections.map(section => section.body).join(' ')}`.toLowerCase().includes(readSearch.trim().toLowerCase())) : [];
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -291,7 +297,7 @@ export default function Library() {
         <ListenToGuide guideId={guide.id} text={[guide.title, guide.summary, ...guide.sections.flatMap((s) => [s.heading, s.body])].join('. ')} />
         <div className="mt-8 space-y-7">
           {guide.sections.map((sec) => (
-            <section key={sec.heading}>
+            <section key={sec.heading} id={`topic-${guide.sections.indexOf(sec)}`}>
               <h3 className="font-display text-[22px] text-foreground mb-2">{sec.heading}</h3>
               <p className="font-display text-[18px] leading-8 text-foreground/85">{sec.body}</p>
             </section>
@@ -303,10 +309,10 @@ export default function Library() {
           </Link>
         )}
         <Link
-          to={`/thera?from=focus_step&ref=${encodeURIComponent(guide.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
+          to={guide.id === 'wellbeing-professional-help' ? '/therapists' : `/thera?from=focus_step&ref=${encodeURIComponent(guide.talkPrompt ?? `I just read "${guide.title}". Can we talk about it?`)}`}
           className="mt-4 flex items-center justify-between rounded-full border border-border px-6 py-4 text-foreground font-medium transition-colors hover:border-primary/40"
         >
-          Talk it through with Thera <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          {guide.id === 'wellbeing-professional-help' ? 'Find a therapist' : 'Talk it through with Thera'} <MessageCircle className="h-4 w-4" aria-hidden="true" />
         </Link>
         <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => setParams({}, { replace: false })}>
           Go back
@@ -330,7 +336,7 @@ export default function Library() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-1 rounded-full border border-border/60 bg-muted/50 p-1" role="tablist" aria-label="Library sections">
-          {([['reads','Short reads','5 minutes, one idea'],['programmes','Programmes','Browse and choose one']] as const).map(([id,label,hint]) => (
+          {([['reads','Short reads','Explore life and feelings'],['programmes','Programmes','Courses and learning']] as const).map(([id,label,hint]) => (
             <button key={id} type="button" role="tab" aria-selected={section===id} onClick={() => setSection(id)}
               className={cn('rounded-full px-3 py-2 text-sm font-medium transition-all duration-200', section===id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
               {label}<span className="block text-[11px] font-normal text-muted-foreground">{hint}</span>
@@ -338,7 +344,6 @@ export default function Library() {
           ))}
         </div>
         {section === 'programmes' && (<>
-        <p className="text-sm text-muted-foreground">Browse every programme here. The one you start becomes My programme in the menu, where you follow it lesson by lesson.</p>
         {allProgrammes.length > 0 && (
           <ul className="grid gap-5" aria-label={t('libraryPage.programsTitle')}>
             {allProgrammes.map((tr) => (
@@ -415,38 +420,28 @@ export default function Library() {
         )}
 
         <section>
-          <p className="mb-4 text-sm leading-6 text-muted-foreground">Short reads now live in one clear theme each. Open a theme to browse its guides without seeing the same topic repeated elsewhere.</p>
+          <Input type="search" aria-label="Search Library reads" placeholder="Search topics and reads" value={readSearch} onChange={event => setReadSearch(event.target.value)} className="mb-5" />
+          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl">{searchResults.length} matching reads</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => setParams({ guide: item.id })}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
 
-          {!activeCategory ? (
-            <div className="grid gap-4 sm:grid-cols-2" aria-label="Short read themes">
-              {themedCollections.map(({ category, guides, photo }) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className="group overflow-hidden rounded-2xl border border-card-border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {photo && <div className="aspect-[16/6] overflow-hidden"><img src={photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>}
-                  <div className="p-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <h2 className="font-display text-xl text-foreground">{t(`libraryPage.categories.${category}`)}</h2>
-                      <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">{guides.length} {guides.length === 1 ? 'read' : 'reads'}</span>
-                    </div>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{guides.slice(0, 2).map((item) => item.title).join(' · ')}</p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary">Open collection <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-                  </div>
-                </button>
+          {!selectedCategory ? (
+            <div className="divide-y divide-border" aria-label="Human wellbeing areas">
+              {HUMAN_WELLBEING_MAP.map((area, index) => (
+                <Button key={area.id} variant="ghost" onClick={() => setParams({ area: area.id })} className="h-auto w-full justify-start gap-4 whitespace-normal rounded-none px-1 py-5 text-left">
+                  <span className="w-7 shrink-0 text-xs tabular-nums text-muted-foreground">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="min-w-0 flex-1"><span className="block font-display text-xl">{area.title}</span><span className="mt-2 block text-sm font-normal leading-6 text-muted-foreground">{area.topics.map(topic => topic.title).join(' · ')}</span></span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
+                </Button>
               ))}
             </div>
           ) : (
             <div>
-              <Button type="button" variant="ghost" size="sm" onClick={() => setActiveCategory(null)} className="-ml-2 mb-3">← All themes</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => { setActiveCategory(null); setParams({}); }} className="-ml-2 mb-3">← All areas</Button>
               <div className="mb-5">
-                <h2 className="font-display text-2xl text-foreground">{t(`libraryPage.categories.${activeCategory}`)}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">{visibleGuides.length} {visibleGuides.length === 1 ? 'short read' : 'short reads'} in this collection</p>
+                <h2 className="font-display text-2xl text-foreground">{activeArea?.title ?? t(`libraryPage.categories.${selectedCategory}`)}</h2>
               </div>
+              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topic, index) => <Button key={topic.title} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => setParams({ guide: `wellbeing-${activeArea.id}`, topic: String(index) })}><span>{topic.title}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
               {guideGroups.map((grp) => (
-                <div key={grp.heading ?? activeCategory} className="mb-7 last:mb-0">
+                <div key={grp.heading ?? selectedCategory} className="mb-7 last:mb-0">
                   {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
                   <div className="grid gap-3 sm:grid-cols-2">
                     {grp.guides.map((g) => {
@@ -468,6 +463,7 @@ export default function Library() {
               ))}
             </div>
           )}
+          </>}
         </section>
         </div>)}
 

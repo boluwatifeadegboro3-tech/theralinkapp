@@ -1,4 +1,5 @@
 import { DEEP_GUIDES } from './libraryGuidesDeep';
+import { WELLBEING_MAP_GUIDES } from './humanWellbeingMap';
 /**
  * Library reading guides. Plain-English summaries of well-established
  * psychological ideas, each with the published sources they draw on and a
@@ -1126,6 +1127,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   ...DEEP_GUIDES,
+  ...WELLBEING_MAP_GUIDES,
 ];
 
 /**
@@ -1158,6 +1160,7 @@ const THEME_DEPTH: Record<LibraryGuideCategory, { everyday: string; support: str
 };
 
 for (const guide of LIBRARY_GUIDES) {
+  if (guide.id.startsWith('wellbeing-')) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(

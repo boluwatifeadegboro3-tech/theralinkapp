@@ -25,7 +25,7 @@ export function sprintDays(t: TFunction): { day: number; title: string; subtitle
 const COOLDOWN_HOURS = 24;
 
 export function useStabilitySprint() {
-  const { user, profile } = useAuth();
+  const { user, profile, refreshProfile } = useAuth();
   const queryClient = useQueryClient();
 
   const { data: completedDays = [], isLoading } = useQuery({
@@ -45,15 +45,12 @@ export function useStabilitySprint() {
   });
 
   const sprintStarted = !!(profile as any)?.stability_sprint_started_at;
-  const sprintCompleted = !!(profile as any)?.stability_sprint_completed;
   const completedDayNumbers = new Set(completedDays.map(d => d.day_number));
+  const sprintCompleted = SPRINT_DAY_NUMBERS.every(day => completedDayNumbers.has(day));
 
   // Current day is the next uncompleted day (sequential)
   const currentDay = sprintStarted
-    ? Math.min(
-        SPRINT_DAY_NUMBERS.length,
-        Math.max(1, ...Array.from(completedDayNumbers)) + (completedDayNumbers.size > 0 ? 1 : 0)
-      )
+    ? SPRINT_DAY_NUMBERS.find(day => !completedDayNumbers.has(day)) ?? 7
     : 1;
 
   // Check if 24 hours have passed since the last completed day
@@ -82,8 +79,8 @@ export function useStabilitySprint() {
         .eq('id', user.id);
       if (error) throw error;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['auth-profile'] });
+    onSuccess: async () => {
+      await refreshProfile();
     },
   });
 
@@ -101,15 +98,18 @@ export function useStabilitySprint() {
 
       // If this is day 7, mark sprint as completed
       if (dayNumber === 7) {
-        await supabase
+        const { error: profileError } = await supabase
           .from('profiles')
           .update({ stability_sprint_completed: true })
           .eq('id', user.id);
+        if (profileError) throw profileError;
       }
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['stability-sprint'] });
-      queryClient.invalidateQueries({ queryKey: ['auth-profile'] });
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['stability-sprint', user?.id] }),
+        refreshProfile(),
+      ]);
     },
   });
 

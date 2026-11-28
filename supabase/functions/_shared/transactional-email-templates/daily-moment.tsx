@@ -1,23 +1,25 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Hr, Html, Link, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
+import { dailyInvitation } from '../daily-invitation.ts'
 
 interface Props {
   quote?: string
   author?: string
   url?: string
   settingsUrl?: string
+  date?: string
 }
 
-const DailyMomentEmail = ({ quote, author, url = 'https://theralinkapp.me/dashboard', settingsUrl = 'https://theralinkapp.me/settings' }: Props) => (
+const DailyMomentEmail = ({ quote, author, date = '2026-01-01', url = 'https://theralinkapp.me/check-in', settingsUrl = 'https://theralinkapp.me/settings' }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Two minutes for yourself today. How are you arriving?</Preview>
+    <Preview>{dailyInvitation(date).body}</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>Theralink</Text>
         <Text style={eyebrow}>A moment for today</Text>
-        <Text style={heading}>How are you arriving today?</Text>
+        <Text style={heading}>{dailyInvitation(date).heading}</Text>
         {quote ? (
           <Section style={card}>
             <Text style={quoteText}>{quote}</Text>
@@ -25,7 +27,7 @@ const DailyMomentEmail = ({ quote, author, url = 'https://theralinkapp.me/dashbo
           </Section>
         ) : null}
         <Text style={text}>
-          Take two minutes to check in. Your steps for today are ready and fit around your day.
+          {dailyInvitation(date).body}
         </Text>
         <Section style={{ margin: '28px 0 8px' }}>
           <Button href={url} style={button}>Check in now</Button>
@@ -41,7 +43,7 @@ const DailyMomentEmail = ({ quote, author, url = 'https://theralinkapp.me/dashbo
 
 export const template = {
   component: DailyMomentEmail,
-  subject: 'A moment for today',
+  subject: (data: Record<string, unknown>) => dailyInvitation(typeof data.date === 'string' ? data.date : '2026-01-01').subject,
   displayName: 'Daily moment',
   previewData: { quote: 'Progress, not perfection.', author: '' },
 } satisfies TemplateEntry

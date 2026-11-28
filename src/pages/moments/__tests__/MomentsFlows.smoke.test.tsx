@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
+import { render, screen, fireEvent, waitFor, act } from "@/test/test-utils";
 import "@/i18n"; // real i18next init so t() resolves real copy, not raw keys
 
 // Phase 7 (THERALINK_MASTER_ROADMAP.md): "a Vitest suite per Moments flow
@@ -65,6 +65,11 @@ vi.mock("@/lib/auth", () => ({ useAuth: () => mockUseAuth() }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("@/lib/memory", () => ({ rememberFromText: vi.fn() }));
 vi.mock("@/lib/intelligence", () => ({ triggerIntelligenceUpdate: vi.fn() }));
+vi.mock('@/components/transitions/SoftTransition', () => ({ SoftTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
+vi.mock('framer-motion', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('framer-motion')>();
+  return { ...actual, AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</> };
+});
 
 import Panicky from "@/pages/moments/Panicky";
 import Anxious from "@/pages/moments/Anxious";
@@ -82,14 +87,16 @@ describe("Moments flows smoke test (mocked backend)", () => {
   });
 
   it("Panicky (previously saved nothing at all) now writes a check_ins Moment row", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('IntersectionObserver', undefined);
     render(<Panicky />, { initialEntries: ["/moments/panicky"] });
-
-    fireEvent.click(await screen.findByRole("button", { name: "Done, next" }));
-    await screen.findByRole('heading', { name: 'Notice your feet and the chair' });
-    await waitFor(() => expect(screen.getAllByRole('button', { name: 'Done, next' })).toHaveLength(1));
-    fireEvent.click(await screen.findByRole("button", { name: "Done, next" }));
-    await screen.findByRole('heading', { name: 'Breathe out longer than you breathe in' });
-    fireEvent.click(await screen.findByRole("button", { name: "Finish this Moment" }));
+    await act(async () => { vi.advanceTimersByTime(20000); });
+    expect(screen.getByRole('heading', { name: 'Notice your feet and the chair' })).toBeInTheDocument();
+    await act(async () => { vi.advanceTimersByTime(20000); });
+    expect(screen.getByRole('heading', { name: 'Breathe out longer than you breathe in' })).toBeInTheDocument();
+    await act(async () => { vi.advanceTimersByTime(40000); });
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
 
     fireEvent.click(await screen.findByRole("button", { name: "better" }));
 
@@ -150,8 +157,7 @@ describe("Moments flows smoke test (mocked backend)", () => {
     fireEvent.change(await screen.findByPlaceholderText("I'm not good enough to…"), { target: { value: "I'll fail the interview" } });
     fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
     await screen.findByRole("heading", { name: "Is this a fact or a feeling?" });
-    await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
-    fireEvent.click(screen.getByRole("button", { name: "Done, next" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
     fireEvent.change(await screen.findByPlaceholderText("I'd tell them…"), { target: { value: "You prepared well" } });
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Done, next" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Done, next" }));

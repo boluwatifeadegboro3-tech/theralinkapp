@@ -40,7 +40,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
 
   // Normalize instructions to array
   const normalizedInstructions = Array.isArray(exercise?.instructions)
-    ? exercise!.instructions as string[]
+    ? exercise?.instructions as string[]
     : typeof exercise?.instructions === 'string'
       ? exercise.instructions.split(/\\n|\n/).filter(line => line.trim())
       : [];
@@ -139,6 +139,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
                 {t('lessonCard.purposeLabel', { purpose: exercise.purpose })}
               </p>
             )}
+            <p className="text-xs text-muted-foreground">{t('lessonCard.optionalPractice', { defaultValue: 'Optional practice' })}</p>
 
             {normalizedInstructions.length > 0 && (
               <PracticeSteps steps={normalizedInstructions} storageKey={`theralink:lesson-steps:${title}:${exercise.name}`} />

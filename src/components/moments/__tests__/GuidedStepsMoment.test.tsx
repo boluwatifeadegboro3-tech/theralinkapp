@@ -25,6 +25,14 @@ import { PRESSURE_MOMENTS } from '@/pages/moments/pressureMoments';
 const show = (steps: GuidedStep[]) => render(<GuidedStepsMoment momentId="test" route="/moments/test" resumeTitle="Test" toolType="test_words" headingPlain="Test" headingEmphasis="Moment" subtitle="" howItWorks="" steps={steps} finishLabel="Finish" doneText="Pause here" />);
 
 describe('Moment practice and saving', () => {
+  it('an instruction advances without a Done/next tap and never invents completed practice', async () => {
+    vi.useFakeTimers();
+    show([{ icon: Wind, label: 'Notice the room', body: 'Look around at your pace.' }, { icon: PenLine, label: 'Write', body: '', kind: 'write', field: 'thought' }]);
+    await act(async () => { vi.advanceTimersByTime(12000); });
+    expect(screen.getByRole('textbox')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Skip this step' }));
+    expect(screen.getByTestId('engaged')).toHaveTextContent('false');
+  });
   beforeEach(() => { vi.clearAllMocks(); vi.stubGlobal('IntersectionObserver', undefined); save.mockResolvedValue({ error: null }); });
   afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 

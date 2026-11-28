@@ -15,7 +15,7 @@ import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Pause, Play, ArrowRight } from 'lucide-react';
 import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
 
 export interface GuidedStep {
@@ -82,6 +82,7 @@ export function GuidedStepsMoment({
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [remaining, setRemaining] = useState(0);
+  const [paused, setPaused] = useState(false);
   const advancingRef = useRef(false);
   const practiceObserverRef = useRef<IntersectionObserver | null>(null);
   const practiceVisibleRef = useRef(false);
@@ -151,7 +152,12 @@ export function GuidedStepsMoment({
 
   const advanceRef = useRef(advance);
   useLayoutEffect(() => { advanceRef.current = advance; });
-  const duration = momentPracticeDuration(current?.kind, current?.durationSeconds);
+  const practiceDuration = momentPracticeDuration(current?.kind, current?.durationSeconds);
+  const duration = practiceDuration || (!current?.kind ? Math.max(12, Math.ceil((current?.body.split(/\s+/).length ?? 0) / 2.5)) : 0);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+  const listeningRef = useRef(listening);
+  listeningRef.current = listening;
   // Attach when the incoming card actually mounts, not while the old card fades out.
   const practiceRef = useCallback((element: HTMLDivElement | null) => {
     practiceObserverRef.current?.disconnect();
@@ -166,18 +172,19 @@ export function GuidedStepsMoment({
     if (done || !duration) return;
     // Count only time spent on the visible exercise; backgrounding cannot finish it.
     let elapsed = 0;
+    setPaused(false);
     setRemaining(duration);
     const timer = window.setInterval(() => {
-      if (document.visibilityState === 'hidden' || !practiceVisibleRef.current) return;
+      if (document.visibilityState === 'hidden' || !practiceVisibleRef.current || pausedRef.current || (!practiceDuration && listeningRef.current)) return;
       elapsed += 1;
       setRemaining(Math.max(0, duration - elapsed));
       if (elapsed >= duration) {
         window.clearInterval(timer);
-        advanceRef.current(stage, true);
+        advanceRef.current(stage, practiceDuration > 0);
       }
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [stage, done, duration]);
+  }, [stage, done, duration, practiceDuration]);
 
   const fieldValue = current?.field ? answers[current.field] ?? '' : '';
   const theraRef = Object.values(answers).map((v) => v.trim()).filter(Boolean).join(' · ');
@@ -221,7 +228,7 @@ export function GuidedStepsMoment({
                     <div className="min-w-0 flex-1">
                       <h2 className="font-display text-[19px] leading-snug text-foreground">{current.label}</h2>
                       <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{current.body}</p>
-                      <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening} onStart={() => setListening(true)} onEnded={() => { if (canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, true); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
+                      <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening && !paused} onStart={() => setListening(true)} onEnded={() => { if (!pausedRef.current && canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, false); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
                     </div>
                   </div>
 
@@ -269,12 +276,15 @@ export function GuidedStepsMoment({
                       ))}
                     </div>
                   )}
-                  {duration > 0 && <p role="timer" className="mt-5 text-center text-sm tabular-nums text-muted-foreground">{t('newMoments.secondsRemaining', { count: remaining, defaultValue: '{{count}} seconds' })}</p>}
+                  {duration > 0 && <div className="mt-5 flex items-center justify-center gap-3">
+                    <p role="timer" className="text-sm tabular-nums text-muted-foreground">{t('newMoments.secondsRemaining', { count: remaining, defaultValue: '{{count}} seconds' })}</p>
+                    <Button variant="ghost" size="icon" aria-label={paused ? 'Resume step' : 'Pause step'} title={paused ? 'Resume step' : 'Pause step'} onClick={() => setPaused(value => !value)}>{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</Button>
+                  </div>}
                 </div>
 
                 <div className="mt-6 flex flex-col items-center gap-2">
                   {saveError && <p role="alert" className="text-sm text-destructive">{t('newMoments.saveFailed', 'Your words are still here. Saving failed; please try again.')}</p>}
-                  {current.kind !== 'choice' && (
+                  {current.kind === 'write' && (
                   <Button
                     type="button"
                     size="lg"
@@ -285,6 +295,7 @@ export function GuidedStepsMoment({
                     {saving ? t('reflection.saving') : isLast ? t('newMoments.finish', 'Finish this Moment') : t('newMoments.doneNext')}
                   </Button>
                   )}
+                  {!current.kind && <Button variant="ghost" size="icon" aria-label="Next step" title="Next step" onClick={() => advance(stage, false)}><ArrowRight className="h-5 w-5" /></Button>}
                   <Button
                     type="button"
                     variant="ghost"

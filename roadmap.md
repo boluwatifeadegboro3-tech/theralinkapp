@@ -1,5 +1,15 @@
 # Roadmap
 
+## Current request: comprehensive wellbeing learning and smoother support
+- [x] Shared guided Moments: visible instruction time/narration advances automatically; timed practice, writing and choices remain distinct; feeling worse offers stopping and human support
+- [x] Quick check-in no longer prescribes breathing for good/calm days; full check-in journal/AI destinations retain actual words
+- [x] 36-area Library map with four authored themes per area, 36 new readers, searchable content and exact topic links
+- [x] Expand the opening educational page of 49 explicitly matched module topics using referenced readings, without moving saved lesson positions; educational pages have no manufactured exercise
+- [ ] Rewrite every remaining programme lesson individually and complete specialist clinical review (not completed in this batch; 333 published modules were found, and a safe complete editorial review cannot be inferred from shared readings)
+- [x] Repair Stability Sprint auth refresh and first-unfinished-day resume; signed-in start/save/reload and exact writing read-back verified
+- [x] Fourteen rotating daily-moment email subjects/headings; sender deployed, no real-user test emails sent
+- [x] 65 focused regressions passed; phone Moment, reader and Sprint flow verified, tablet Library checked, no runtime errors
+
 ## Current request: help-first Moments
 - [x] Make guided steps actionable, with paced practice and relevant choices rather than rushed narration
 - [x] Ensure saving failures preserve writing; skipped activities never invent completion or improvement

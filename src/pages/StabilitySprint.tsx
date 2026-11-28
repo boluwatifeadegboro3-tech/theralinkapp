@@ -54,7 +54,7 @@ export default function StabilitySprint() {
                 <p className="text-muted-foreground">
                   {t('stabilitySprint.complete.body')}
                 </p>
-                <Button onClick={() => navigate('/growth')} className="w-full mt-4">
+                <Button onClick={() => navigate('/progress')} className="w-full mt-4">
                   {t('stabilitySprint.complete.viewGrowth')}
                 </Button>
               </CardContent>
@@ -66,6 +66,7 @@ export default function StabilitySprint() {
   }
 
   const handleComplete = async (reflectionNotes?: string) => {
+    try {
     await completeDay.mutateAsync({ dayNumber: currentDay, reflectionNotes });
     if (currentDay === 7) {
       confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
@@ -76,11 +77,15 @@ export default function StabilitySprint() {
         description: t('stabilitySprint.toasts.dayCompleteDesc', { day: currentDay + 1 }),
       });
     }
+    } catch {
+      toast({ title: 'Your work has not been saved', description: 'Your answers are still here. Please try again.', variant: 'destructive' });
+    }
   };
 
   const handleStart = async () => {
     if (!sprintStarted) {
-      await startSprint.mutateAsync();
+      try { await startSprint.mutateAsync(); }
+      catch { toast({ title: 'Could not start your programme', description: 'Please try again.', variant: 'destructive' }); }
     }
   };
 
@@ -112,7 +117,7 @@ export default function StabilitySprint() {
                 </Card>
               ))}
             </div>
-            <Button onClick={handleStart} size="lg" className="w-full">
+            <Button onClick={handleStart} disabled={startSprint.isPending} size="lg" className="w-full">
               {t('stabilitySprint.intro.begin')}
             </Button>
           </motion.div>
@@ -148,6 +153,7 @@ export default function StabilitySprint() {
           </Card>
         ) : (
           <SprintDayContent
+            key={currentDay}
             dayNumber={currentDay}
             onComplete={handleComplete}
             isCompleting={completeDay.isPending}

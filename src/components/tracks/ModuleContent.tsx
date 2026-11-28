@@ -356,6 +356,7 @@ export function ModuleContent({
       </section>
 
       {/* Section 2: What to do (Solution) */}
+      {todaysAction?.trim() && (
       <section className="space-y-3">
         <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
           {t('moduleContent.whatToDo')}
@@ -397,6 +398,7 @@ export function ModuleContent({
           </CardContent>
         </Card>
       </section>
+      )}
 
       {/* Supportive closing */}
       <p className="text-center text-sm text-muted-foreground pt-2">

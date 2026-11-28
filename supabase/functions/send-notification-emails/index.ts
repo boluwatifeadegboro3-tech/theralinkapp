@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
               templateName: 'daily-moment',
               recipientEmail: prof.email,
               idempotencyKey: `daily-moment-${n.id}`,
-              templateData: { quote: (m ? m[1] : String(n.body ?? '')).slice(0, 300), author: (m ? m[2] : '').slice(0, 80), url: `${SITE}/check-in`, settingsUrl: `${SITE}/settings` },
+              templateData: { date: n.created_at, quote: (m ? m[1] : String(n.body ?? '')).slice(0, 300), author: (m ? m[2] : '').slice(0, 80), url: `${SITE}/check-in`, settingsUrl: `${SITE}/settings` },
             }
           })()
         : {

@@ -9,6 +9,7 @@ import { TimeAnchorBadge } from './TimeAnchorBadge';
 import { BookmarkButton } from './BookmarkButton';
 import type { Track, Module, TrackProgress } from './types';
 import { useTranslation } from 'react-i18next';
+import { expandProgrammeEducation } from '@/lib/programmeEducation';
 
 interface ModuleViewProps {
   track: Track;
@@ -48,7 +49,7 @@ export function ModuleView({
   const [lessonState, setLessonState] = useState<{ isLast: boolean; exercise: LessonExercise | null; fallbackText: string }>({ isLast: false, exercise: null, fallbackText: '' });
 
   // Education + Solution structure
-  const whyThisHappens = module.content_text || '';
+  const whyThisHappens = expandProgrammeEducation(module.title, module.content_text || '');
   const todaysAction = module.minimum_viable_action || '';
   const lowEnergyOption = module.low_energy_option;
 
