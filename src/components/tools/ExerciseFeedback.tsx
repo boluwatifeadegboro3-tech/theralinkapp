@@ -7,9 +7,9 @@ import { useTranslation } from 'react-i18next';
 export type FeedbackResponse = 'yes' | 'somewhat' | 'no';
 
 interface ExerciseFeedbackProps {
-  onSubmit: (response: FeedbackResponse) => void;
+  onSubmit: (response: FeedbackResponse) => void | Promise<void>;
   /** Optional follow-up note, sent separately after the vote. */
-  onComment?: (response: FeedbackResponse, comment: string) => void;
+  onComment?: (response: FeedbackResponse, comment: string) => void | Promise<void>;
 }
 
 /**
@@ -21,6 +21,17 @@ export function ExerciseFeedback({ onSubmit, onComment }: ExerciseFeedbackProps)
   const [submitted, setSubmitted] = useState<FeedbackResponse | null>(null);
   const [comment, setComment] = useState('');
   const [commentSent, setCommentSent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const sendComment = async () => {
+    if (!submitted || !onComment || saving) return;
+    setSaving(true);
+    setError(null);
+    try { await onComment(submitted, comment.trim()); setCommentSent(true); }
+    catch { setError('Your note could not be saved. Please try again.'); }
+    finally { setSaving(false); }
+  };
 
   if (submitted) {
     const askMore = onComment && submitted !== 'yes' && !commentSent;
@@ -36,38 +47,44 @@ export function ExerciseFeedback({ onSubmit, onComment }: ExerciseFeedbackProps)
             <label htmlFor="exercise-feedback-note" className="text-sm text-foreground">{label}</label>
             <Textarea id="exercise-feedback-note" value={comment} maxLength={1000}
               onChange={(e) => setComment(e.target.value)} className="min-h-[80px]" />
-            <Button size="sm" disabled={!comment.trim()}
-              onClick={() => { onComment!(submitted, comment.trim()); setCommentSent(true); }}>
+            <Button size="sm" disabled={saving || !comment.trim()}
+              onClick={() => void sendComment()}>
               Send note
             </Button>
           </div>
         )}
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       </div>
     );
   }
 
-  const submit = (response: FeedbackResponse) => {
-    setSubmitted(response);
-    onSubmit(response);
+  const submit = async (response: FeedbackResponse) => {
+    if (saving) return;
+    setSaving(true);
+    setError(null);
+    try { await onSubmit(response); setSubmitted(response); }
+    catch { setError('Your answer could not be saved. Please try again.'); }
+    finally { setSaving(false); }
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 flex-wrap">
+    <div className="flex items-center justify-between gap-3 flex-wrap" aria-busy={saving}>
       <span className="text-sm text-muted-foreground">{t('allToolsHub.feedback.question')}</span>
       <div className="flex gap-1.5">
-        <Button variant="outline" size="sm" className="gap-1.5" onClick={() => submit('yes')}>
+        <Button disabled={saving} variant="outline" size="sm" className="gap-1.5" onClick={() => void submit('yes')}>
           <ThumbsUp className="h-3.5 w-3.5 text-success" />
           {t('allToolsHub.feedback.yes')}
         </Button>
-        <Button variant="outline" size="sm" className="gap-1.5" onClick={() => submit('somewhat')}>
+        <Button disabled={saving} variant="outline" size="sm" className="gap-1.5" onClick={() => void submit('somewhat')}>
           <Minus className="h-3.5 w-3.5 text-muted-foreground" />
           {t('allToolsHub.feedback.somewhat')}
         </Button>
-        <Button variant="outline" size="sm" className="gap-1.5" onClick={() => submit('no')}>
+        <Button disabled={saving} variant="outline" size="sm" className="gap-1.5" onClick={() => void submit('no')}>
           <ThumbsDown className="h-3.5 w-3.5 text-muted-foreground" />
           {t('allToolsHub.feedback.no')}
         </Button>
       </div>
+      {error && <p role="alert" className="w-full text-sm text-destructive">{error}</p>}
     </div>
   );
 }

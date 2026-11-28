@@ -29,4 +29,32 @@ describe("ExerciseFeedback accessibility", () => {
     expect(onSubmit).toHaveBeenCalledWith("somewhat");
     await waitFor(() => expect(screen.queryByRole("button", { name: /^yes$/i })).not.toBeInTheDocument());
   });
+
+  it("keeps a failed answer available for retry", async () => {
+    const onSubmit = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
+    render(<ExerciseFeedback onSubmit={onSubmit} />);
+    fireEvent.click(screen.getByRole('button', { name: /^yes$/i }));
+    await screen.findByRole('alert');
+    expect(screen.getByRole('button', { name: /^yes$/i })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: /^yes$/i }));
+    await screen.findByText(/thanks for letting us know/i);
+    expect(onSubmit.mock.calls).toEqual([['yes'], ['yes']]);
+  });
+
+  it("saves the original answer before accepting a separate improvement note", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    const onComment = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
+    const { container } = render(<ExerciseFeedback onSubmit={onSubmit} onComment={onComment} />);
+    fireEvent.click(screen.getByRole('button', { name: /somewhat/i }));
+    const note = await screen.findByRole('textbox');
+    fireEvent.change(note, { target: { value: 'A slower pace' } });
+    fireEvent.click(screen.getByRole('button', { name: /send note/i }));
+    await screen.findByRole('alert');
+    expect(note).toHaveValue('A slower pace');
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: /send note/i }));
+    await waitFor(() => expect(screen.queryByRole('textbox')).not.toBeInTheDocument());
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith('somewhat');
+    expect(onComment.mock.calls).toEqual([['somewhat', 'A slower pace'], ['somewhat', 'A slower pace']]);
+  });
 });

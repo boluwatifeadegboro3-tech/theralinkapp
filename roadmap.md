@@ -1,5 +1,10 @@
 # Roadmap
 
+## Current request: all app helpfulness feedback reaches admins
+- [x] Route explicit helpfulness answers from programmes, Toolkit, Moments, check-in follow-ups, Today's Focus and weekly reviews to Admin Feedback with feature identity; keep private journal and therapy text excluded
+- [x] Keep all product feedback in the Admin Console only, without email alerts; verify signed-in course/Toolkit submissions and admin search/read-back, including optional notes; remove test access and entries afterwards
+- [x] Pass 24 focused feedback/accessibility/course tests and 11 database privacy/answer regressions; verify a Focus answer update keeps one item, duplicate-tap protection, no admin notification fan-out and healthy page output
+
 ## Current request: finish remaining lessons and continuation
 - [x] Expand the remaining 292 modules across 38 programmes with fixed lesson-specific reading assignments and 38 substantive course introductions; all 333 published modules now have expanded education, with original lesson positions and genuine practices retained
 - [x] Correct categorical legacy anxiety claims that could encourage ignoring real danger

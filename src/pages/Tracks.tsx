@@ -396,6 +396,7 @@ export default function Tracks() {
       });
     if (feedbackError) {
       toast({ title: t('page.saveFeedbackError'), variant: 'destructive' });
+      return;
     }
 
     try {

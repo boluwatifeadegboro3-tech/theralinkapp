@@ -223,25 +223,21 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     });
   };
 
-  const submitToolFeedback = (toolId: string, response: FeedbackResponse) => {
+  const submitToolFeedback = async (toolId: string, response: FeedbackResponse) => {
     if (!user) return;
-    supabase.from('module_feedback').insert({ user_id: user.id, tool_type: toolId, response });
-    const name = SECTIONS.flatMap((s) => s.tools).find((tl) => tl.id === toolId)?.title ?? toolId;
-    void supabase.from('user_feedback').insert({
-      user_id: user.id, feedback_type: 'tool_helpful',
-      message: `Was this helpful? — ${name} (${toolId}): ${response}`,
-      page_url: window.location.href,
-    });
+    const { error } = await supabase.from('module_feedback').insert({ user_id: user.id, tool_type: toolId, response });
+    if (error) throw error;
   };
 
-  const submitToolComment = (toolId: string, response: FeedbackResponse, comment: string) => {
+  const submitToolComment = async (toolId: string, response: FeedbackResponse, comment: string) => {
     if (!user) return;
     const name = SECTIONS.flatMap((s) => s.tools).find((tl) => tl.id === toolId)?.title ?? toolId;
-    void supabase.from('user_feedback').insert({
+    const { error } = await supabase.from('user_feedback').insert({
       user_id: user.id, feedback_type: 'tool_helpful_note',
       message: `Follow-up on ${name} (${toolId}), answered "${response}": ${comment.slice(0, 1000)}`,
       page_url: window.location.href,
     });
+    if (error) throw error;
   };
 
   // Deep link straight into a tool: /tools?tool=behaviour-log

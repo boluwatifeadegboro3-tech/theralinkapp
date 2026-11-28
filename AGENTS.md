@@ -51,3 +51,4 @@
 - TherapistBillingHub previews owned session charges and explicitly marked samples; samples never invent diagnoses or payments, and saved practitioner credentials refresh the preview.
 - Stripe session onboarding requests card and transfer capabilities together and shares HTTPS-only return-origin validation with session Checkout; Stripe requires both capabilities and secure live return URLs.
 - Programme positions use awaited, serial snapshot writes after an owned progress row exists; module readers remount by module ID and resolve saved indices only for that module, preventing lazy-request omissions, racing overwrites and carry-over pages.
+- Saved explicit helpfulness answers are mirrored by database triggers into user_feedback with unique source references; copy only feature identity and the answer, never clinical writing or inferred skill outcomes, so admin feedback is complete without duplicate client submissions.

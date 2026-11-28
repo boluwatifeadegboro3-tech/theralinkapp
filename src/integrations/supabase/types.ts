@@ -6487,6 +6487,8 @@ export type Database = {
           id: string
           message: string
           page_url: string | null
+          source_id: string | null
+          source_table: string | null
           user_id: string
         }
         Insert: {
@@ -6495,6 +6497,8 @@ export type Database = {
           id?: string
           message: string
           page_url?: string | null
+          source_id?: string | null
+          source_table?: string | null
           user_id: string
         }
         Update: {
@@ -6503,6 +6507,8 @@ export type Database = {
           id?: string
           message?: string
           page_url?: string | null
+          source_id?: string | null
+          source_table?: string | null
           user_id?: string
         }
         Relationships: []
@@ -7812,6 +7818,10 @@ export type Database = {
       advance_circle_waitlist: {
         Args: { p_circle_id: string }
         Returns: undefined
+      }
+      app_helpfulness_payload: {
+        Args: { item: Json; source_name: string }
+        Returns: Json
       }
       apply_profile_changes: {
         Args: {

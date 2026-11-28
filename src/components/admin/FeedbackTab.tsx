@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { MessageSquare, Bug, Lightbulb, HelpCircle } from 'lucide-react';
+import { MessageSquare, Bug, Lightbulb, HelpCircle, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/common/EmptyState';
 import { useTranslation } from 'react-i18next';
+import { Input } from '@/components/ui/input';
+import { BrandLoader } from '@/components/BrandLoader';
 
 interface FeedbackItem {
   id: string;
@@ -16,7 +18,13 @@ interface FeedbackItem {
   created_at: string;
 }
 
-type FilterType = 'all' | 'bug' | 'feature' | 'other';
+type FilterType = 'all' | 'helpfulness' | 'bug' | 'feature' | 'other';
+
+export function matchesFeedbackFilter(item: FeedbackItem, filter: FilterType, search: string, identity: string) {
+  const helpfulness = item.feedback_type.endsWith('_helpful') || item.feedback_type.endsWith('_helpful_note');
+  const matchesType = filter === 'all' || (filter === 'helpfulness' ? helpfulness : filter === 'other' ? !helpfulness && !['bug', 'feature'].includes(item.feedback_type) : item.feedback_type === filter);
+  return matchesType && `${item.message} ${item.feedback_type} ${item.page_url ?? ''} ${identity}`.toLowerCase().includes(search.trim().toLowerCase());
+}
 
 interface FeedbackTabProps {
   profiles: { id: string; email: string; nickname?: string | null }[];
@@ -27,14 +35,18 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterType>('all');
+  const [search, setSearch] = useState('');
+  const [error, setError] = useState(false);
 
   const fetchFeedback = async () => {
     setLoading(true);
-    const { data } = await supabase
+    setError(false);
+    const { data, error: fetchError } = await supabase
       .from('user_feedback')
       .select('*')
       .order('created_at', { ascending: false });
     if (data) setFeedback(data);
+    if (fetchError) setError(true);
     setLoading(false);
   };
 
@@ -60,6 +72,14 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
     switch (type) {
       case 'bug': return t('feedbackTab.typeBug');
       case 'feature': return t('feedbackTab.typeFeature');
+      case 'helpfulness': return t('feedbackTab.typeHelpfulness', 'Helpfulness');
+      case 'programme_helpful': return t('feedbackTab.typeProgramme', 'Programme feedback');
+      case 'tool_helpful': return t('feedbackTab.typeTool', 'Tool feedback');
+      case 'tool_helpful_note': return t('feedbackTab.typeNote', 'Improvement note');
+      case 'moment_helpful': return t('feedbackTab.typeMoment', 'Moment feedback');
+      case 'checkin_helpful': return t('feedbackTab.typeCheckin', 'Check-in feedback');
+      case 'action_helpful': return t('feedbackTab.typeFocus', 'Action feedback');
+      case 'weekly_helpful': return t('feedbackTab.typeWeekly', 'Weekly feedback');
       default: return t('feedbackTab.typeOther');
     }
   };
@@ -72,10 +92,10 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
     }
   };
 
-  const filtered = filter === 'all' ? feedback : feedback.filter(f => f.feedback_type === filter);
+  const filtered = feedback.filter(item => matchesFeedbackFilter(item, filter, search, getUserEmail(item.user_id)));
 
   if (loading) {
-    return <div className="text-center py-8 text-muted-foreground">{t('feedbackTab.loading')}</div>;
+    return <div className="flex justify-center py-8"><BrandLoader size="sm" /></div>;
   }
 
   return (
@@ -85,10 +105,14 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
           <MessageSquare className="h-5 w-5" />
           {t('feedbackTab.heading', { count: filtered.length })}
         </h2>
+        <Button variant="ghost" size="icon" aria-label="Refresh feedback" title="Refresh feedback" onClick={() => void fetchFeedback()}><RefreshCw className="h-4 w-4" /></Button>
       </div>
 
+      <Input type="search" aria-label="Search feedback" placeholder="Search feedback, feature or user" value={search} onChange={event => setSearch(event.target.value)} />
+      {error && <p role="alert" className="text-sm text-destructive">Feedback could not be loaded. Please refresh to try again.</p>}
+
       <div className="flex gap-2 flex-wrap">
-        {(['all', 'bug', 'feature', 'other'] as FilterType[]).map(type => (
+        {(['all', 'helpfulness', 'bug', 'feature', 'other'] as FilterType[]).map(type => (
           <Button
             key={type}
             size="sm"
@@ -117,7 +141,7 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
                     {new Date(item.created_at).toLocaleDateString()} {new Date(item.created_at).toLocaleTimeString()}
                   </span>
                 </div>
-                <p className="text-sm">{item.message}</p>
+                <p className="text-sm break-words">{item.message}</p>
                 <div className="flex items-center justify-between text-xs text-muted-foreground flex-wrap gap-1">
                   <span>{t('feedbackTab.from', { email: getUserEmail(item.user_id) })}</span>
                   {item.page_url && <span className="truncate max-w-[250px]">{t('feedbackTab.page', { url: item.page_url })}</span>}

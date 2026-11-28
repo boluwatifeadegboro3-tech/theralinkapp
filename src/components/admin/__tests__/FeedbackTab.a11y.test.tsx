@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "jest-axe";
-import { render, screen, waitFor } from "@/test/test-utils";
+import { render, screen, waitFor, fireEvent } from "@/test/test-utils";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -11,6 +11,7 @@ vi.mock("@/integrations/supabase/client", () => ({
             data: [
               { id: "f1", user_id: "u1", feedback_type: "bug", message: "The button does nothing", page_url: "/dashboard", created_at: new Date().toISOString() },
               { id: "f2", user_id: "u2", feedback_type: "feature", message: "Add dark mode", page_url: null, created_at: new Date().toISOString() },
+              { id: "f3", user_id: "u1", feedback_type: "programme_helpful", message: "Programme: Grounding / Day 1 — Did this help? somewhat", page_url: '/tracks', created_at: new Date().toISOString() },
             ],
             error: null,
           }),
@@ -19,7 +20,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
-import { FeedbackTab } from "../FeedbackTab";
+import { FeedbackTab, matchesFeedbackFilter } from "../FeedbackTab";
 
 describe("FeedbackTab accessibility", () => {
   it("has no axe violations once real feedback items have loaded", async () => {
@@ -31,5 +32,23 @@ describe("FeedbackTab accessibility", () => {
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it('shows course helpfulness answers in their own searchable group', async () => {
+    const { container } = render(<FeedbackTab profiles={[{ id: 'u1', email: 'client@example.com' }]} />);
+    await screen.findByText(/Programme: Grounding/);
+    fireEvent.click(screen.getByRole('button', { name: 'Helpfulness' }));
+    expect(screen.queryByText('The button does nothing')).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Grounding' } });
+    expect(screen.getByText(/Did this help\? somewhat/)).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('keeps improvement notes in helpfulness and other feedback in Other', () => {
+    const item = { id: '1', user_id: 'u1', feedback_type: 'tool_helpful_note', message: 'Slower pace', page_url: '/tools', created_at: '' };
+    expect(matchesFeedbackFilter(item, 'helpfulness', 'pace', '')).toBe(true);
+    expect(matchesFeedbackFilter(item, 'other', '', '')).toBe(false);
+    expect(matchesFeedbackFilter({ ...item, feedback_type: 'other' }, 'other', '', '')).toBe(true);
+    expect(matchesFeedbackFilter(item, 'helpfulness', 'unrelated', '')).toBe(false);
   });
 });
