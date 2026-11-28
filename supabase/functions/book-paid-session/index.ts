@@ -10,7 +10,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { refundSessionCharge } from '../_shared/refund-session-charge.ts';
 import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
-import { toMinorUnits, checkoutMatchesCharge, verifiedCardPayment } from '../_shared/session-payment.ts';
+import { toMinorUnits, checkoutMatchesCharge } from '../_shared/session-payment.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -50,28 +50,10 @@ Deno.serve(async (req) => {
         .select("id, therapist_id, client_id, amount, currency, paid_status, stripe_checkout_session_id, slot_proposal_id, video_session_id")
         .eq("id", input.charge_id).maybeSingle();
       if (!charge || (charge.client_id !== user.id && charge.therapist_id !== user.id) || !charge.slot_proposal_id) return json({ error: "Booking not found." }, 404);
+      // Read-only status: booking is confirmed only by the signed Stripe webhook.
       if (charge.video_session_id) return json({ booked: true, video_session_id: charge.video_session_id });
-      const { data: acct } = await admin.from("therapist_payment_accounts").select("stripe_account_id").eq("therapist_id", charge.therapist_id).maybeSingle();
-      if (!charge.stripe_checkout_session_id || !acct?.stripe_account_id) return json({ booked: false });
-      const session = await stripe.checkout.sessions.retrieve(charge.stripe_checkout_session_id, {}, { stripeAccount: acct.stripe_account_id });
-      if (!verifiedCardPayment(session, charge)) return json({ booked: false });
-      const { data: videoId, error } = await admin.rpc("confirm_paid_session_booking", { p_charge_id: charge.id });
-      if (error) throw new Error("Could not confirm booking");
-      if (!videoId) {
-        // Time no longer available (therapist cancelled or it was taken): refund in full.
-        if (session.payment_intent) {
-          await stripe.refunds.create({ payment_intent: String(session.payment_intent) }, { stripeAccount: acct.stripe_account_id, idempotencyKey: `refund-${charge.id}` });
-          await admin.from("session_charges").update({ paid_status: "waived", notes: "Refunded: time no longer available" }).eq("id", charge.id);
-        }
-        return json({ booked: false, refunded: true });
-      }
-      try {
-        await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/sync-video-session-integrations`, {
-          method: "POST", headers: { "Content-Type": "application/json", Authorization: req.headers.get("Authorization") ?? '' },
-          body: JSON.stringify({ video_session_id: videoId, action: "create" }),
-        });
-      } catch (_) { /* calendar sync is best-effort */ }
-      return json({ booked: true, video_session_id: videoId });
+      if (charge.paid_status === "waived") return json({ booked: false, refunded: true });
+      return json({ booked: false, pending: !!charge.stripe_checkout_session_id });
     }
 
     // checkout

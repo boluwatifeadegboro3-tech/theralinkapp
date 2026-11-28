@@ -129,9 +129,12 @@ export default function EnterpriseSetup() {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('Not authenticated');
 
-      const { data, error } = await supabase.functions.invoke('verify-enterprise-payment', {
-        body: { sessionId },
-      });
+      let data: any = null; let error: any = null;
+      for (let i = 0; i < 10; i++) {
+        ({ data, error } = await supabase.functions.invoke('verify-enterprise-payment', { body: { sessionId } }));
+        if (error || data?.success || !data?.pending) break;
+        await new Promise((r) => setTimeout(r, 2000));
+      }
 
       if (error) throw error;
 

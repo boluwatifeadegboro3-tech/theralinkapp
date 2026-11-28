@@ -54,7 +54,13 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
   useEffect(() => {
     if (!user || !bookedParam) return;
     (async () => {
-      const { data, error } = await supabase.functions.invoke('book-paid-session', { body: { action: 'verify', charge_id: bookedParam } });
+      // Stripe confirms the booking server-side; check its status a few times.
+      let data: any = null; let error: any = null;
+      for (let i = 0; i < 8; i++) {
+        ({ data, error } = await supabase.functions.invoke('book-paid-session', { body: { action: 'verify', charge_id: bookedParam } }));
+        if (error || data?.booked || data?.refunded || !data?.pending) break;
+        await new Promise((r) => setTimeout(r, 2000));
+      }
       if (error) toast({ title: "Couldn't confirm your booking yet", description: 'You have not been charged twice. Reload this page to check again.', variant: 'destructive' });
       else if (data?.booked) toast({ title: 'Session booked', description: 'Payment received and your session is confirmed.' });
       else if (data?.refunded) toast({ title: 'That time is no longer available', description: 'Your payment has been refunded in full.', variant: 'destructive' });

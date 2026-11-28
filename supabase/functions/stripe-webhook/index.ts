@@ -20,6 +20,8 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { fulfillEnterpriseCheckout } from "../_shared/enterprise-fulfillment.ts";
+import { fulfillPaidBooking } from "../_shared/paid-booking.ts";
 
 const logStep = (step: string, details?: Record<string, unknown>) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
@@ -85,6 +87,13 @@ serve(async (req) => {
 
   try {
     switch (event.type) {
+      case "checkout.session.completed":
+      case "checkout.session.async_payment_succeeded": {
+        const session = event.data.object as Stripe.Checkout.Session;
+        if (event.account) await fulfillPaidBooking(supabaseAdmin, stripe, session, event.account);
+        else if (session.mode === "subscription" && session.metadata?.org_name) await fulfillEnterpriseCheckout(supabaseAdmin, stripe, session.id);
+        break;
+      }
       case "customer.subscription.updated":
       case "customer.subscription.deleted": {
         const subscription = event.data.object as Stripe.Subscription;
