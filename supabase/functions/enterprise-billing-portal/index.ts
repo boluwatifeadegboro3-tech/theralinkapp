@@ -121,7 +121,7 @@ serve(async (req) => {
       return_url: returnUrl,
     });
 
-    logStep("Billing portal session created", { url: session.url });
+    logStep("Billing portal session created");
 
     return new Response(JSON.stringify({ url: session.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

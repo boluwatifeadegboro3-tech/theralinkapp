@@ -88,7 +88,7 @@ Deno.serve(async (req) => {
           templateName: 'client-existing-session-request-declined',
           recipientEmail: client.email,
           idempotencyKey: `sr-decline-${reqRow.id}`,
-          templateData: { clientName, therapistName, note: parsed.data.note || '', openUrl: 'https://theralinkapp.me/my-therapist' },
+          templateData: { clientName, therapistName, note: '', openUrl: 'https://theralinkapp.me/my-therapist' },
         },
       })
     }

@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
             clientName: client.nickname || '',
             therapistName,
             title: row.title || 'New assignment',
-            instructions: row.instructions || '',
+            instructions: '', // shown inside Theralink only, never emailed
             dueDate: row.due_date || '',
             openUrl: 'https://theralinkapp.me/dashboard',
           },

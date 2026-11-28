@@ -45,7 +45,7 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
   }, [toast, t]);
 
   const link = token ? `${INVITE_BASE}/${token}` : '';
-  const shortCode = token ? token.slice(-8).toUpperCase() : '';
+  const shortCode = token ? token.slice(-12).toUpperCase() : '';
 
   const copy = async (value: string, kind: 'link' | 'code') => {
     try {

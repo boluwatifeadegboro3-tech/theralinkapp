@@ -630,7 +630,8 @@ serve(async (req) => {
     const patterns = analyzePatterns(checkIns || [], fallbackText.dayNames);
     
     // Fetch cohort data for "users like you" insights
-    const cohortData = await fetchCohortData(supabaseAdmin, profile?.onboarding_goals || [], userId);
+    // Privacy: never read other people's check-ins to build someone's insights.
+    const cohortData = null;
 
     // Build AI prompt
     const userDataSummary = buildUserDataSummary(

@@ -1,6 +1,6 @@
 DO $$
 DECLARE
-  v_service_key text := 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndraGR0YXhoYnNmdXd2eW9mZXN6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2Njc4MDcyMywiZXhwIjoyMDgyMzU2NzIzfQ.1dMcQrW8ns-MzHceJJKoJngxg2XJvEawucA29GuuXZE';
+  v_service_key text := (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'email_queue_service_role_key' LIMIT 1); -- literal key removed; read from Vault
   v_base text := 'https://wkhdtaxhbsfuwvyofesz.supabase.co/functions/v1/';
   v_headers text;
 BEGIN
