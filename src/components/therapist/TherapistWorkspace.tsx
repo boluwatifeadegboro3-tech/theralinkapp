@@ -15,6 +15,7 @@ import { SessionNotesHistory } from './SessionNotesHistory';
 import { SessionPrepTab } from './SessionPrepTab';
 import { BetweenSessionActivity } from './BetweenSessionActivity';
 import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
+import { WorkspaceSamplePreview } from './WorkspaceSamplePreview';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { ScheduleVideoModal, ChatWindow } from '@/components/communication';
@@ -299,15 +300,7 @@ export function TherapistWorkspace({
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
 
   if (activeClients.length === 0) {
-    return (
-      <Card>
-        <CardContent className="p-12 text-center">
-          <ClipboardList className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">{t('workspace.noActiveClients')}</h3>
-          <p className="text-muted-foreground">{t('workspace.noActiveClientsDesc')}</p>
-        </CardContent>
-      </Card>
-    );
+    return <WorkspaceSamplePreview onNavigate={onNavigate} />;
   }
 
   // Join link opens 10 minutes before the start and stays open for 2 hours.
