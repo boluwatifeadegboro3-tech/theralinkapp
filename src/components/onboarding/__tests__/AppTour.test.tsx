@@ -40,7 +40,7 @@ const { mockSupabase, mockUseAuth } = vi.hoisted(() => {
     builder.maybeSingle = vi.fn(() =>
       // Neither tour flag is set — the tour is due, same as a real
       // profile that has never seen it.
-      Promise.resolve({ data: { therapist_tour_completed: false, client_tour_completed: false }, error: null }),
+      Promise.resolve({ data: { id: "user-1", therapist_tour_completed: false, client_tour_completed: false }, error: null }),
     );
     return builder;
   }
@@ -57,7 +57,7 @@ import { announceTherapistSetupSaved, markDashboardPainted, __resetDashboardPain
 
 function authAs(role: "client" | "therapist", id = "user-1") {
   mockUseAuth.mockReturnValue({
-    profile: { id, onboarding_completed: true },
+    profile: { id, onboarding_completed: true, created_at: new Date().toISOString() },
     userRole: role === "therapist" ? "therapist" : "client",
   });
 }
@@ -86,6 +86,39 @@ describe("AppTour", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
     await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
+  });
+
+  it('does not offer an updated tour to an existing account with unset flags', async () => {
+    mockUseAuth.mockReturnValue({ profile: { id: 'existing-user', onboarding_completed: true, created_at: '2026-11-27T12:00:00Z' }, userRole: 'user' });
+    render(<AppTour />, { initialEntries: ['/dashboard'] });
+    markDashboardPainted('/dashboard');
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    expect(screen.queryByText('Welcome to Theralink')).not.toBeInTheDocument();
+    expect(mockSupabase.from).not.toHaveBeenCalled();
+  });
+
+  it('does not show a second welcome when a new account changes role or device', async () => {
+    authAs('therapist');
+    mockSupabase.from.mockImplementationOnce(() => {
+      const builder = { select: () => builder, eq: () => builder, maybeSingle: async () => ({ data: { client_tour_completed: true, therapist_tour_completed: false }, error: null }) };
+      return builder;
+    });
+    render(<AppTour />, { initialEntries: ['/therapist'] });
+    markDashboardPainted('/therapist');
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    expect(screen.queryByText('Welcome to Theralink')).not.toBeInTheDocument();
+  });
+
+  it('never opens the tour when the persistent flag read fails', async () => {
+    authAs('client');
+    mockSupabase.from.mockImplementationOnce(() => {
+      const builder = { select: () => builder, eq: () => builder, maybeSingle: async () => ({ data: null, error: { message: 'Offline' } }) };
+      return builder;
+    });
+    render(<AppTour />, { initialEntries: ['/dashboard'] });
+    markDashboardPainted('/dashboard');
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    expect(screen.queryByText('Welcome to Theralink')).not.toBeInTheDocument();
   });
 
   it("waits for Dashboard's real paint signal before showing, even once the settle delay has passed", async () => {
@@ -118,7 +151,7 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByText("Your dashboard")).toBeInTheDocument());
   });
 
-  it("re-shows on a 'Retake tour' navigation under an already-mounted instance, not just on first mount", async () => {
+  it("does not replay an existing user tour through an old retake link", async () => {
     authAs("client");
     // Already seen — the only way `visible` can become true in this test is
     // the ?tour=1 URL-flag effect, not the auto-show-on-first-login path.
@@ -156,7 +189,8 @@ describe("AppTour", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Retake tour" }));
-    await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    expect(screen.queryByText("Welcome to Theralink")).not.toBeInTheDocument();
   });
 
   it("highlights the real element when one exists, and falls back to a centered card when it doesn't", async () => {
@@ -192,7 +226,7 @@ describe("AppTour", () => {
     // tour changed the URL itself rather than just advancing `step`.
     function TabPanels() {
       const [params] = useSearchParams();
-      const tab = params.get("tab");
+      const tab = params.get("view");
       return (
         <>
           {tab === "dashboard" && <div data-tour="therapist-dashboard">Dashboard panel</div>}
@@ -243,8 +277,7 @@ describe("AppTour", () => {
     // next to each step's own action) to reach the profile/availability
     // setup step without navigating anywhere.
     const stepsBeforeProfile = [
-      "Your dashboard", "Clients", "Requests", "Tasks", "Messages", "Sessions",
-      "Workspace", "Insights", "Notifications", "Analytics",
+      "Your dashboard", "Clients", "Requests", "Sessions", "Workspace",
     ];
     for (const title of stepsBeforeProfile) {
       await waitFor(() => expect(screen.getByText(title)).toBeInTheDocument());
@@ -261,7 +294,7 @@ describe("AppTour", () => {
     // Only once the profile/availability screen reports an actual save does
     // the tour resume, landing on the next step.
     announceTherapistSetupSaved();
-    await waitFor(() => expect(screen.getByText("Billing")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Billing & superbills")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await waitFor(() => expect(screen.getByText("Settings")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Next" }));

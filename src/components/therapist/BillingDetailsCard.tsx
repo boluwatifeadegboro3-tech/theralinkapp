@@ -11,15 +11,15 @@ import { BillingProfile, EMPTY_BILLING_PROFILE, isValidNpi } from '@/lib/billing
 const FIELDS: Array<{ key: keyof BillingProfile; label: string; hint?: string }> = [
   { key: 'practice_name', label: 'Practice or legal name' },
   { key: 'npi', label: 'NPI (US only)', hint: '10 digits' },
-  { key: 'license_number', label: 'Licence number' },
-  { key: 'license_state', label: 'Licence state or region' },
+  { key: 'license_number', label: 'Registration number' },
+  { key: 'license_state', label: 'Registration region' },
   { key: 'taxonomy_code', label: 'Taxonomy code (US only)' },
   { key: 'practice_address', label: 'Practice address' },
   { key: 'practice_phone', label: 'Practice phone' },
 ];
 
 /** Therapist's own details printed on every client insurance receipt. */
-export function BillingDetailsCard({ therapistId }: { therapistId: string }) {
+export function BillingDetailsCard({ therapistId, onSaved }: { therapistId: string; onSaved?: () => void }) {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<BillingProfile>(EMPTY_BILLING_PROFILE);
@@ -51,20 +51,20 @@ export function BillingDetailsCard({ therapistId }: { therapistId: string }) {
     toast(error
       ? { title: "Couldn't save", description: 'Please try again.', variant: 'destructive' }
       : { title: 'Receipt details saved', description: 'They now appear on every receipt your clients download.' });
-    if (!error) setOpen(false);
+    if (!error) { setOpen(false); onSaved?.(); }
   };
 
   return (
-    <Card>
-      <CardHeader className="pb-2 pt-4 px-4 flex-row items-center justify-between gap-2">
-        <CardTitle className="text-sm flex items-center gap-2">
+    <section aria-labelledby="billing-details-title" className="space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <h3 id="billing-details-title" className="text-sm font-semibold flex items-center gap-2">
           <Building2 className="h-4 w-4 text-primary" aria-hidden="true" /> Your receipt details
-        </CardTitle>
+        </h3>
         <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
           {open ? 'Close' : 'Edit'}
         </Button>
-      </CardHeader>
-      <CardContent className="px-4 pb-4">
+      </div>
+      <div>
         <p className="text-xs text-muted-foreground">
           Insurers usually need these on a receipt before they repay your client. Shared only with clients you have logged a charge for.
         </p>
@@ -90,7 +90,7 @@ export function BillingDetailsCard({ therapistId }: { therapistId: string }) {
             <Button size="sm" onClick={save} disabled={saving || !npiOk}>{saving ? 'Saving…' : 'Save details'}</Button>
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }

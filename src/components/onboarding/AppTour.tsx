@@ -14,6 +14,7 @@ import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 import { useSpotlightTarget, type SpotlightRect } from './TourSpotlight';
 import { THERAPIST_SETUP_SAVED_EVENT, DASHBOARD_PAINTED_EVENT, isDashboardPainted } from '@/lib/tourEvents';
 import { useTourStepNavigation } from '@/hooks/useTourStepNavigation';
+import { eligibleForSignupTour } from '@/lib/signupTour';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
@@ -119,111 +120,16 @@ export function AppTour() {
     const tt = (key: string) => t(`appTour.therapist.${key}`);
     if (isTherapist) {
       return [
-        {
-          showLogo: true,
-          title: tt('welcome.title'),
-          body: tt('welcome.body'),
-          cta: tt('welcome.cta'),
-        },
-        {
-          title: tt('dashboard.title'),
-          body: tt('dashboard.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-dashboard',
-          route: '/therapist?tab=dashboard',
-        },
-        {
-          title: tt('clients.title'),
-          body: tt('clients.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-clients',
-          route: '/therapist?tab=clients',
-        },
-        {
-          title: tt('requests.title'),
-          body: tt('requests.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-requests',
-          route: '/therapist?tab=requests',
-        },
-        {
-          title: tt('tasks.title'),
-          body: tt('tasks.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-tasks',
-          route: '/therapist?tab=tasks',
-        },
-        {
-          title: tt('messages.title'),
-          body: tt('messages.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-messages',
-          route: '/therapist?tab=messages',
-        },
-        {
-          title: tt('sessions.title'),
-          body: tt('sessions.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-sessions',
-          route: '/therapist?tab=sessions',
-        },
-        {
-          title: tt('workspace.title'),
-          body: tt('workspace.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-workspace',
-          route: '/therapist?tab=workspace',
-        },
-        {
-          title: tt('insights.title'),
-          body: tt('insights.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-insights',
-          route: '/therapist?tab=insights',
-        },
-        {
-          title: tt('notifications.title'),
-          body: tt('notifications.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-notifications',
-          route: '/therapist?tab=notifications',
-        },
-        {
-          title: tt('analytics.title'),
-          body: tt('analytics.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-analytics',
-          route: '/therapist?tab=analytics',
-        },
-        {
-          title: tt('publicProfile.title'),
-          body: tt('publicProfile.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-profile',
-          route: '/therapist?tab=profile',
-          action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?tab=profile') },
-          pausesTourFor: THERAPIST_SETUP_SAVED_EVENT,
-        },
-        {
-          title: tt('billing.title'),
-          body: tt('billing.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-billing',
-          route: '/therapist?tab=admin',
-        },
-        {
-          title: tt('settings.title'),
-          body: tt('settings.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-settings',
-          route: '/therapist?tab=settings',
-        },
-        {
-          title: tt('youreSetUp.title'),
-          body: tt('youreSetUp.body'),
-          cta: tt('youreSetUp.cta'),
-          onCta: () => navigate('/therapist?tab=profile'),
-        },
+        { showLogo: true, title: tt('welcome.title'), body: tt('welcome.body'), cta: tt('welcome.cta') },
+        { title: tt('dashboard.title'), body: tt('dashboard.body'), cta: tt('next'), spotlight: 'therapist-dashboard', route: '/therapist?view=dashboard' },
+        { title: tt('clients.title'), body: t('appTour.therapist.clientContinuity', { defaultValue: 'Open a client to review their shared intake, check-ins and writing. Prepare for sessions, keep private notes and send relevant homework from their workspace. Only consented information is available.' }), cta: tt('next'), spotlight: 'therapist-clients', route: '/therapist?view=clients' },
+        { title: tt('requests.title'), body: tt('requests.body'), cta: tt('next'), spotlight: 'therapist-requests', route: '/therapist?view=requests' },
+        { title: tt('sessions.title'), body: tt('sessions.body'), cta: tt('next'), spotlight: 'therapist-sessions', route: '/therapist?view=sessions' },
+        { title: tt('workspace.title'), body: tt('workspace.body'), cta: tt('next'), spotlight: 'therapist-workspace', route: '/therapist?view=workspace' },
+        { title: tt('publicProfile.title'), body: tt('publicProfile.body'), cta: tt('next'), spotlight: 'therapist-profile', route: '/therapist?view=profile', action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?view=profile') }, pausesTourFor: THERAPIST_SETUP_SAVED_EVENT },
+        { title: t('appTour.therapist.billingHubTitle', { defaultValue: 'Billing & superbills' }), body: t('appTour.therapist.billingHubBody', { defaultValue: 'Link Stripe to receive session card payments, add your receipt credentials and preview or download superbills. Clients find their own session receipts in My therapist. A superbill is not an insurance claim or a promise of reimbursement.' }), cta: tt('next'), spotlight: 'therapist-billing-hub', route: '/therapist?view=admin' },
+        { title: tt('settings.title'), body: tt('settings.body'), cta: tt('next'), spotlight: 'therapist-settings', route: '/therapist?view=settings' },
+        { title: tt('youreSetUp.title'), body: tt('youreSetUp.body'), cta: tt('youreSetUp.cta'), onCta: () => navigate('/therapist?view=dashboard') },
       ];
     }
 
@@ -325,7 +231,7 @@ export function AppTour() {
       },
       {
         title: ct('myTherapist.title'),
-        body: ct('myTherapist.body'),
+        body: t('appTour.client.connectedSupport', { defaultValue: 'Invite your own therapist or find support. Before sharing, review and sign the agreement. My therapist holds messages, shared session topics, homework and your session receipts.' }),
         cta: ct('next'),
         spotlight: 'my-therapist',
         route: '/dashboard',
@@ -365,7 +271,7 @@ export function AppTour() {
   }, [isTherapist, navigate, t]);
 
   useEffect(() => {
-    if (!profile?.id) return;
+    if (!profile?.id || !eligibleForSignupTour(profile.created_at)) return;
     try {
       const raw = sessionStorage.getItem(TOUR_RESUME_KEY);
       if (!raw) return;
@@ -399,19 +305,12 @@ export function AppTour() {
     if (!home.includes(location.pathname)) return;
     const key = `${storageKey}:${profile.id}`;
     // Fast local guard so the tour never flashes for someone who has seen it.
-    if (localStorage.getItem(key) === '1' || localStorage.getItem(storageKey) === '1') return;
-    // Only for new accounts: someone who joined more than 30 days ago never
-    // gets the first-run walkthrough automatically (they can still replay it).
-    const createdAt = (profile as any).created_at ? Date.parse((profile as any).created_at) : NaN;
-    if (Number.isFinite(createdAt) && Date.now() - createdAt > 30 * 24 * 60 * 60 * 1000) {
-      localStorage.setItem(key, '1');
-      return;
-    }
+    if (localStorage.getItem(key) === '1') return;
+    if (!eligibleForSignupTour(profile.created_at)) return;
 
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let stopPaintWait: (() => void) | undefined;
-    const column = isTherapist ? 'therapist_tour_completed' : 'client_tour_completed';
     // Bounds how long the tour waits for the home screen's real paint signal
     // once its settle delay has passed, in case that screen never fires it
     // (an unexpected code path) — never hang the first-run tour forever.
@@ -419,13 +318,13 @@ export function AppTour() {
 
     (async () => {
       // Server-side flag: shown once per person, on any device.
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('profiles')
-        .select(column)
+        .select('client_tour_completed, therapist_tour_completed')
         .eq('id', profile.id)
         .maybeSingle();
-      if (cancelled) return;
-      if ((data as any)?.[column]) {
+      if (cancelled || error || !data) return;
+      if (data.client_tour_completed || data.therapist_tour_completed) {
         localStorage.setItem(key, '1');
         return;
       }
@@ -464,15 +363,19 @@ export function AppTour() {
         // for its real paint signal too, so the tour never shows itself over
         // a still-loading screen.
         const path = pathRef.current;
-        stopPaintWait = waitForDashboardPaint(path, PAINT_FALLBACK_MS, () => {
+        stopPaintWait = waitForDashboardPaint(path, PAINT_FALLBACK_MS, async () => {
           if (cancelled) return;
           if (!home.includes(pathRef.current)) return;
-          setVisible(true);
+          // Atomically claim the one welcome across devices and roles before showing it.
+          const { data: claimed, error: claimError } = await supabase.from('profiles')
+            .update({ client_tour_completed: true, therapist_tour_completed: true })
+            .eq('id', profile.id)
+            .eq('client_tour_completed', false)
+            .eq('therapist_tour_completed', false)
+            .select('id').maybeSingle();
+          if (claimError || !claimed) return;
           localStorage.setItem(key, '1');
-          void supabase
-            .from('profiles')
-            .update({ [column]: true } as any)
-            .eq('id', profile.id);
+          if (!cancelled && home.includes(pathRef.current)) setVisible(true);
         });
       }, delay);
     })();
@@ -482,14 +385,7 @@ export function AppTour() {
       if (timer) clearTimeout(timer);
       if (stopPaintWait) stopPaintWait();
     };
-  }, [profile?.id, profile?.onboarding_completed, location.pathname, storageKey, isTherapist, userRole]);
-
-  // Replay on demand from anywhere in the app.
-  useEffect(() => {
-    const onStart = () => { setStep(0); setVisible(true); };
-    window.addEventListener(TOUR_EVENT, onStart);
-    return () => window.removeEventListener(TOUR_EVENT, onStart);
-  }, []);
+  }, [profile?.id, profile?.created_at, profile?.onboarding_completed, location.pathname, storageKey, isTherapist, userRole]);
 
   // Resume a paused necessary-setup step once its screen reports a save.
   // The save events this listens for (e.g. THERAPIST_SETUP_SAVED_EVENT) are
@@ -527,8 +423,6 @@ export function AppTour() {
     const params = new URLSearchParams(location.search);
     if (params.get('tour') !== '1') return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- responds to a `?tour=1` URL param (an external signal, not a prop) and also strips it from the URL via navigate() below; can't be computed during render
-    setStep(0);
-    setVisible(true);
     params.delete('tour');
     const query = params.toString();
     navigate(location.pathname + (query ? `?${query}` : '') + location.hash, { replace: true });
@@ -537,6 +431,8 @@ export function AppTour() {
 
   const dismiss = () => {
     setVisible(false);
+    setAwaitingResume(null);
+    awaitingResumeAtRef.current = null;
     try { sessionStorage.removeItem(TOUR_RESUME_KEY); } catch { /* storage unavailable */ }
   };
   const current = steps[step];

@@ -35,7 +35,7 @@ const { mockSupabase, mockUseAuth } = vi.hoisted(() => {
     builder.update = () => builder;
     builder.eq = () => builder;
     builder.maybeSingle = vi.fn(() =>
-      Promise.resolve({ data: { therapist_tour_completed: false, client_tour_completed: false }, error: null }),
+      Promise.resolve({ data: { id: "user-1", therapist_tour_completed: false, client_tour_completed: false }, error: null }),
     );
     return builder;
   }
@@ -52,7 +52,7 @@ import { markDashboardPainted, __resetDashboardPaintedForTests } from "@/lib/tou
 
 function authAs(role: "client" | "therapist", id = "user-1") {
   mockUseAuth.mockReturnValue({
-    profile: { id, onboarding_completed: true },
+    profile: { id, onboarding_completed: true, created_at: new Date().toISOString() },
     userRole: role === "therapist" ? "therapist" : "client",
   });
 }

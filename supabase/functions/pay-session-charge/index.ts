@@ -9,6 +9,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.23.8";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
+import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
 
 // Theralink's share of each card payment, in percent. 0 = therapist keeps it all.
 const PLATFORM_FEE_PERCENT = 0;
@@ -25,7 +26,6 @@ const Body = z.object({
   charge_id: z.string().uuid(),
   origin: z.string().url().optional(),
 });
-const ALLOWED_ORIGIN = /^https:\/\/(([a-z0-9-]+\.)*theralinkapp\.me|[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)$|^http:\/\/localhost:\d+$/;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -40,9 +40,7 @@ Deno.serve(async (req) => {
     const parsed = Body.safeParse(await req.json().catch(() => ({})));
     if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
     const { action, charge_id } = parsed.data;
-    const origin = parsed.data.origin && ALLOWED_ORIGIN.test(new URL(parsed.data.origin).origin)
-      ? new URL(parsed.data.origin).origin
-      : "https://theralinkapp.me";
+    const origin = paymentReturnOrigin(parsed.data.origin);
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
     const { data: charge } = await admin

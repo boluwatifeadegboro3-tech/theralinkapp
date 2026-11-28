@@ -44,6 +44,9 @@
 - Session topics use `session_agenda_items` owned by an active therapist–client connection; both participants can mark discussion status while identity is immutable and only authors can delete, preserving continuity without sharing across clinicians.
 - Therapist client deep links hold their selected client until the roster arrives and consume it once, so invite acceptance opens the exact client without restoring removed query parameters.
 - The Human Wellbeing Map supplies authored area readers and URL-backed topic selection; serious-support readers link to human help, avoiding AI-only crisis handling.
-- Programme education uses explicit module-to-reading editorial matches, retaining lesson positions and source references; unmatched modules are not silently padded with generic prose.
+- Programme education uses explicit editorial reading matches and authored daily teaching, retaining lesson positions, real homework and source references; unmatched modules are not silently padded with generic prose.
 - Stability Sprint mutations refresh the auth-owned profile directly, and progress resumes the first unfinished day, preventing a successful start from appearing unchanged.
 - Daily moment email variants use the notification date so daily invitations differ while retries stay consistent.
+- Welcome tours atomically claim both profile tour flags before display and exclude pre-release accounts; this prevents repeated welcomes across roles or devices and fails closed on read/write errors.
+- TherapistBillingHub previews owned session charges and explicitly marked samples; samples never invent diagnoses or payments, and saved practitioner credentials refresh the preview.
+- Stripe session onboarding requests card and transfer capabilities together and shares HTTPS-only return-origin validation with session Checkout; Stripe requires both capabilities and secure live return URLs.

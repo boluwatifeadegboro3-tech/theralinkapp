@@ -12,6 +12,8 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.23.8";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
+import { SESSION_PAYMENT_CAPABILITIES } from './capabilities.ts';
+import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -20,8 +22,6 @@ const Body = z.object({
   action: z.enum(["onboard", "status", "dashboard"]),
   origin: z.string().url().optional(),
 });
-
-const ALLOWED_ORIGIN = /^https:\/\/(([a-z0-9-]+\.)*theralinkapp\.me|[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)$|^http:\/\/localhost:\d+$/;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -36,9 +36,7 @@ Deno.serve(async (req) => {
     const parsed = Body.safeParse(await req.json().catch(() => ({})));
     if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
     const { action } = parsed.data;
-    const origin = parsed.data.origin && ALLOWED_ORIGIN.test(new URL(parsed.data.origin).origin)
-      ? new URL(parsed.data.origin).origin
-      : "https://theralinkapp.me";
+    const origin = paymentReturnOrigin(parsed.data.origin);
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
@@ -63,14 +61,25 @@ Deno.serve(async (req) => {
         details_submitted: !!acct.details_submitted,
         updated_at: new Date().toISOString(),
       };
-      await admin.from("therapist_payment_accounts").upsert(row, { onConflict: "therapist_id" });
-      return row;
+      const { error: syncError } = await admin.from("therapist_payment_accounts").upsert(row, { onConflict: "therapist_id" });
+      if (syncError) throw new Error('Could not save payment account status');
+      const due = acct.requirements?.currently_due ?? [];
+      const labels = new Set<string>();
+      for (const field of due) {
+        if (field.startsWith('external_account')) labels.add('Bank account for payouts');
+        else if (field.startsWith('tos_acceptance')) labels.add('Accept Stripe’s terms');
+        else if (field.includes('support_phone')) labels.add('Practice contact phone');
+        else if (field.includes('business_profile.url')) labels.add('Practice website or profile');
+        else if (field.startsWith('individual') || field.startsWith('company') || field.startsWith('representative')) labels.add('Business and identity information');
+        else labels.add('Additional information requested by Stripe');
+      }
+      return { ...row, payouts_enabled: !!acct.payouts_enabled, requirements: [...labels], pending_verification: (acct.requirements?.pending_verification?.length ?? 0) > 0 };
     };
 
     if (action === "status") {
       if (!existing) return json({ eligible: true, connected: false, charges_enabled: false, details_submitted: false });
       const row = await sync(existing.stripe_account_id);
-      return json({ eligible: true, connected: true, charges_enabled: row.charges_enabled, details_submitted: row.details_submitted });
+      return json({ eligible: true, connected: true, charges_enabled: row.charges_enabled, details_submitted: row.details_submitted, payouts_enabled: row.payouts_enabled, requirements: row.requirements, pending_verification: row.pending_verification });
     }
 
     if (action === "dashboard") {
@@ -96,17 +105,24 @@ Deno.serve(async (req) => {
           stripe_dashboard: { type: "full" },
         },
         email: user.email ?? undefined,
+        capabilities: SESSION_PAYMENT_CAPABILITIES,
         business_profile: { mcc: "8099", product_description: "Therapy sessions" },
         metadata: { theralink_user_id: user.id },
       });
       accountId = acct.id;
-      await admin.from("therapist_payment_accounts").insert({ therapist_id: user.id, stripe_account_id: accountId });
+      const { error: insertError } = await admin.from("therapist_payment_accounts").insert({ therapist_id: user.id, stripe_account_id: accountId });
+      if (insertError) throw new Error('Could not save payment account');
+    }
+    // Existing unfinished accounts may have been created without requesting cards.
+    const account = await stripe.accounts.retrieve(accountId);
+    if (!account.capabilities?.card_payments || !account.capabilities?.transfers) {
+      await stripe.accounts.update(accountId, { capabilities: SESSION_PAYMENT_CAPABILITIES });
     }
     const link = await stripe.accountLinks.create({
       account: accountId,
       type: "account_onboarding",
-      refresh_url: `${origin}/therapist?tab=settings&payments=refresh`,
-      return_url: `${origin}/therapist?tab=settings&payments=return`,
+      refresh_url: `${origin}/therapist?view=admin&payments=refresh`,
+      return_url: `${origin}/therapist?view=admin&payments=return`,
     });
     return json({ url: link.url });
   } catch (e) {

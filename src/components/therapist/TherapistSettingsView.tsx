@@ -158,13 +158,6 @@ export function TherapistSettingsView({
           <TherapistDataExportCard />
         </SettingsSection>
 
-        <SettingsSection value="tour" icon={Compass} title={t('therapistSettingsView.sections.tour')}>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <p className="text-sm text-muted-foreground flex-1">{t('therapistSettingsView.tourDesc')}</p>
-            <Button variant="outline" onClick={() => navigate('/therapist?tour=1')}>{t('therapistSettingsView.takeTourAgain')}</Button>
-          </div>
-        </SettingsSection>
-
         <SettingsSection value="support" icon={HelpCircle} title={t('therapistSettingsView.sections.support')}>
           <TherapistHelpSupportCard />
         </SettingsSection>

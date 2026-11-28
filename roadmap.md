@@ -1,5 +1,14 @@
 # Roadmap
 
+## Current request: lessons, new-signup tours and visible billing
+- [x] Expand teaching, practice explanations and homework across all 41 days of the four daily courses; preserve lesson positions and real practices (remaining 333-module editorial scope is tracked below)
+- [x] Update welcome tours and limit them to new post-release signups once only; signed-in temporary client saw welcome, skipped it and reload confirmed both persistent flags
+- [x] Put superbill previews, downloads and receipt credentials in visible therapist billing; sample PDF downloaded and verified, owned-session selection and credential save regressions passed
+- [x] Resume Stripe setup; request required card/transfer capabilities together, use HTTPS returns, verify real onboarding opens at connect.stripe.com and app return checks status
+- [x] 88 focused regressions passed; latest build OK; signed-in billing checked at phone/tablet/computer sizes
+- [ ] Complete the therapist's Stripe identity, practice and bank details (requires the account holder; onboarding opens, no real payment made)
+- [ ] Confirm course continuation after browser reload end to end (deeper first/practice pages opened; reload returned to the course overview rather than the same practice page, so exact automatic resumption is not verified)
+
 ## Current request: comprehensive wellbeing learning and smoother support
 - [x] Shared guided Moments: visible instruction time/narration advances automatically; timed practice, writing and choices remain distinct; feeling worse offers stopping and human support
 - [x] Quick check-in no longer prescribes breathing for good/calm days; full check-in journal/AI destinations retain actual words

@@ -1,13 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
-import { CreditCard } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { CreditCard, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { readFunctionError } from '@/lib/functionError';
+import { useSearchParams } from 'react-router-dom';
+import { connectState, type StripeConnectStatus } from '@/lib/stripeConnectStatus';
 
-type Status = { eligible?: boolean; connected: boolean; charges_enabled: boolean; details_submitted: boolean };
+type Status = StripeConnectStatus;
 
 /**
  * Therapist links their own Stripe account once; clients' card payments for
@@ -18,25 +20,54 @@ export function CardPaymentsCard() {
   const [status, setStatus] = useState<Status | null>(null);
   const [busy, setBusy] = useState(false);
   const [notEnabled, setNotEnabled] = useState(false);
+  const [fetchFailed, setFetchFailed] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const refreshing = useRef(false);
+  const lastCheck = useRef(0);
+  const paymentReturn = searchParams.get('payments');
 
   const refresh = useCallback(async () => {
-    const { data, error } = await supabase.functions.invoke('stripe-connect-account', { body: { action: 'status' } });
-    if (!error && data) setStatus(data as Status);
-    else setStatus({ connected: false, charges_enabled: false, details_submitted: false });
+    if (refreshing.current) return;
+    refreshing.current = true;
+    lastCheck.current = Date.now();
+    setChecking(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('stripe-connect-account', { body: { action: 'status' } });
+      setFetchFailed(Boolean(error || !data));
+      if (!error && data) { setStatus(data as Status); setNotEnabled(false); }
+    } catch { setFetchFailed(true); }
+    finally { refreshing.current = false; setChecking(false); }
   }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call
-    refresh();
-  }, [refresh]);
+    void refresh();
+    const onFocus = () => { if (Date.now() - lastCheck.current >= 15000) void refresh(); };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [refresh, paymentReturn]);
+
+  useEffect(() => {
+    if (!paymentReturn || checking || !status || fetchFailed) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete('payments');
+    setSearchParams(next, { replace: true });
+  }, [paymentReturn, checking, status, fetchFailed, searchParams, setSearchParams]);
 
   const open = async (action: 'onboard' | 'dashboard') => {
     setBusy(true);
     // Open the tab during the click so popup blockers allow it; Stripe can't load inside frames.
     const tab = window.open('', '_blank');
-    const { data, error } = await supabase.functions.invoke('stripe-connect-account', {
+    let result;
+    try { result = await supabase.functions.invoke('stripe-connect-account', {
       body: { action, origin: window.location.origin },
-    });
+    }); } catch {
+      tab?.close(); setBusy(false);
+      toast({ title: "Couldn't open Stripe", description: 'Please check your connection and try again.', variant: 'destructive' });
+      return;
+    }
+    const { data, error } = result;
     setBusy(false);
     if (error || !data?.url) {
       tab?.close();
@@ -61,12 +92,13 @@ export function CardPaymentsCard() {
     }
   };
 
-  const ineligible = status?.eligible === false;
-  const ready = status?.charges_enabled;
-  const started = status?.connected && !ready;
+  const state = status ? connectState(status) : null;
+  const ineligible = state === 'ineligible';
+  const ready = state === 'ready';
+  const started = state === 'action-needed' || state === 'reviewing';
 
   return (
-    <div className="flex items-center justify-between gap-4 p-3 rounded-lg bg-muted/30">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg bg-muted/30">
       <div className="flex items-start gap-3 min-w-0">
         <CreditCard className="h-4 w-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
         <div className="min-w-0">
@@ -75,27 +107,35 @@ export function CardPaymentsCard() {
             {ready && <Badge variant="secondary" className="text-[10px]">Ready</Badge>}
           </p>
           <p className="text-xs text-muted-foreground">
-            {notEnabled
+            {fetchFailed ? "We couldn't check Stripe. Your previous setup hasn't been changed."
+              : notEnabled
               ? "Card payments aren't switched on for Theralink yet. Stripe Connect needs to be turned on in the Theralink Stripe account first."
               : ineligible
               ? 'Only approved therapist accounts can link Stripe. Sign in with your therapist account to set this up.'
               : ready
               ? 'Clients can pay the sessions you log by card. Money goes straight to your Stripe account.'
+              : state === 'reviewing'
+                ? 'Stripe is reviewing your information. Card payments are not ready yet.'
               : started
                 ? 'Finish your Stripe setup so clients can pay you by card.'
                 : 'Link your Stripe account so clients can pay the sessions you log by card, straight to you.'}
           </p>
+          {status?.requirements && status.requirements.length > 0 && <ul className="mt-2 text-xs text-muted-foreground list-disc pl-4 space-y-1">{status.requirements.map(item => <li key={item}>{item}</li>)}</ul>}
+          {ready && status?.payouts_enabled === false && <p className="mt-2 text-xs text-muted-foreground">Card payments are enabled, but Stripe still needs information before paying out to your bank.</p>}
         </div>
       </div>
-      {status === null ? (
+      <div className="flex items-center gap-2 shrink-0">
+      <Button variant="ghost" size="icon" onClick={() => { void refresh(); }} disabled={checking} aria-label="Refresh payment status" title="Refresh payment status"><RefreshCw className="h-4 w-4" /></Button>
+      {status === null && !fetchFailed ? (
         <BrandLoader className="h-4 w-4" />
-      ) : ineligible ? null : ready ? (
+      ) : fetchFailed && status === null ? <Button variant="outline" onClick={() => { void refresh(); }}>Retry</Button> : ineligible ? null : ready ? (
         <Button variant="outline" size="sm" onClick={() => open('dashboard')} disabled={busy}>Open Stripe</Button>
       ) : (
         <Button size="sm" onClick={() => open('onboard')} disabled={busy}>
           {busy ? <BrandLoader className="h-3.5 w-3.5" /> : started ? 'Finish setup' : 'Set up'}
         </Button>
       )}
+      </div>
     </div>
   );
 }

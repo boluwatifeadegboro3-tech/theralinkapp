@@ -55,7 +55,7 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
               <h1 className="font-display text-[30px] leading-tight tracking-tight text-foreground sm:text-[38px]">
                 {activeView === 'dashboard'
                   ? (fullName ? `${greeting}, ${fullName}` : greeting)
-                  : t(`therapistSidebar.items.${activeView}`)}
+                  : activeView === 'admin' ? 'Billing & superbills' : t(`therapistSidebar.items.${activeView}`)}
               </h1>
             </div>
             <Link

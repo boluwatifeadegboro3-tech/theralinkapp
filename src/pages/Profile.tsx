@@ -42,7 +42,6 @@ import { FOUNDER_EMAIL } from '@/config/founder';
 import { FeedbackCard } from '@/components/FeedbackButton';
 import { BugReportCard } from '@/components/settings/BugReportCard';
 import { ClientHelpSupportCard } from '@/components/settings/ClientHelpSupportCard';
-import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { cn } from '@/lib/utils';
 import { useTextSize, type TextSize } from '@/hooks/useTextSize';
 
@@ -677,13 +676,6 @@ export default function Profile() {
                 </CollapsibleContent>
               </Card>
             </Collapsible>
-          )}
-
-          {/* Replay the guided walkthrough. folded like the rest */}
-          {isSettingsPage && (
-            <CollapsibleSection title={t('tourReplayCard.title')} icon={<Compass className="h-5 w-5 text-primary" />}>
-              <TourReplayCard audience={userRole === 'therapist' || userRole === 'admin' ? 'therapist' : 'client'} />
-            </CollapsibleSection>
           )}
 
           {/* Help & Support Section. folded like the rest */}
