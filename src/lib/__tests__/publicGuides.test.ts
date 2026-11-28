@@ -56,7 +56,7 @@ describe('search-phrase reads and landing pages', () => {
   it('gives each search-phrase read a public address', () => {
     expect(PUBLIC_GUIDE_ROUTES).toContain('/library/how-to-stop-overthinking');
     expect(PUBLIC_GUIDE_ROUTES).toContain('/library/what-to-do-during-sensory-overload');
-    for (const g of SEARCH_PHRASE_GUIDES) expect(g.sections.at(-1)?.body).toContain('Get help now');
+    for (const g of SEARCH_PHRASE_GUIDES) expect(g.sections[g.sections.length - 1]?.body).toContain('Get help now');
   });
   it('lists /mental-health and /get-help in the sitemap with structured data', () => {
     for (const r of LANDING_ROUTES) {
