@@ -55,6 +55,5 @@
 - Library reads are public at /library/<id> (including one page per Wellbeing Map topic from WELLBEING_TOPIC_GUIDES); the build bakes each read's text, metadata and Article schema into its own HTML via src/lib/publicGuides.ts and lists it in the sitemap, so search engines can read them without signing in. Personal tools and records stay behind sign-in.
 - Search-phrase reads live in src/config/searchPhraseGuides.ts and /mental-health + /get-help bake readable HTML and JSON-LD via src/lib/publicLandings.ts, because crawlers don't run JavaScript.
 - Session payment verification is shared in `_shared/session-payment.ts`: either charge participant may verify, only the client pays, and Stripe amount/currency/charge identity must match before recording card payment; Billing lists owned charges separately from receipt previews.
-- Proposed session times with a fee are booked only by `book-paid-session`: the video session is created by the service-only `confirm_paid_session_booking` after Stripe verification (refund if the time is gone); the accept RPC rejects fee proposals and clients may only decline proposals, so no one can book a paid time unpaid.
-- Personal treatment plans live in `therapist_treatment_plans` (one per therapist–client pair, therapist-written, client-readable only when shared), separate from private workspace goals.
-- Therapists with no clients see an empty-state Workspace overview, never sample client data.
+- Fee-carrying session proposals book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification, so paid times can't be booked unpaid.
+- `therapist_treatment_plans` is therapist-written, client-readable only when shared; no-client Workspace shows an empty state, never sample data.
