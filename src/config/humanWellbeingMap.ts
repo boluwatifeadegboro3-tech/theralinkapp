@@ -1,4 +1,8 @@
 import type { LibraryGuide, LibraryGuideCategory } from './libraryGuides';
+import TOPIC_DETAILS from './wellbeingTopicDetails.json';
+
+type TopicDetail = { summary: string; sections: { heading: string; body: string }[] };
+const DETAILS = TOPIC_DETAILS as Record<string, TopicDetail>;
 
 export interface WellbeingArea {
  id: string; title: string; category: LibraryGuideCategory; topics: { title: string; body: string }[]; support: string; references: string[];
@@ -1043,18 +1047,24 @@ function snippet(body: string, max = 158): string {
  * by search on its own. Not listed in Library browsing; area reads remain the hub.
  */
 export const WELLBEING_TOPIC_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.flatMap(area =>
-  area.topics.map(topic => ({
-    id: `wellbeing-${area.id}-${slug(topic.title)}`,
-    category: area.category,
-    title: topic.title,
-    summary: snippet(topic.body),
-    minutes: Math.max(1, Math.ceil((topic.body.split(/\s+/).length + area.support.split(/\s+/).length) / 180)),
-    sections: [
+  area.topics.map(topic => {
+    const id = `wellbeing-${area.id}-${slug(topic.title)}`;
+    const detail = DETAILS[id];
+    const sections = [
       { heading: topic.title, body: topic.body },
+      ...(detail?.sections ?? []),
       { heading: `Part of: ${area.title}`, body: `This read belongs to the ${area.title.toLowerCase()} area of the Theralink Human Wellbeing Map. Related experiences in this area: ${area.topics.filter(t => t !== topic).map(t => t.title.toLowerCase()).join('; ')}.` },
       { heading: 'Choosing the right support', body: area.support },
-    ],
-    references: area.references,
-    ...(area.id === 'professional-help' ? { tryIt: { label: 'Get human support', to: '/get-help' } } : {}),
-  })),
+    ];
+    return {
+      id,
+      category: area.category,
+      title: topic.title,
+      summary: detail?.summary ?? snippet(topic.body),
+      minutes: Math.max(1, Math.ceil(sections.reduce((n, sec) => n + sec.body.split(/\s+/).length, 0) / 200)),
+      sections,
+      references: area.references,
+      ...(area.id === 'professional-help' ? { tryIt: { label: 'Get human support', to: '/get-help' } } : {}),
+    };
+  }),
 );

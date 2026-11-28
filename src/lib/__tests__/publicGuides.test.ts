@@ -37,3 +37,13 @@ describe('public Library reads', () => {
     expect(robots).not.toMatch(/Disallow: \/library/);
   });
 });
+
+import { WELLBEING_TOPIC_GUIDES as TOPIC_PAGES } from '@/config/humanWellbeingMap';
+describe('detailed topic pages', () => {
+  it('every topic page carries at least 700 words of reading', () => {
+    for (const g of TOPIC_PAGES) {
+      const words = g.sections.reduce((n, s) => n + s.body.split(/\s+/).length, 0);
+      expect(words, g.id).toBeGreaterThanOrEqual(700);
+    }
+  });
+});
