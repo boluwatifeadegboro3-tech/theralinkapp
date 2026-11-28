@@ -10,7 +10,7 @@ const robots = fs.readFileSync(path.resolve(__dirname, '../../../public/robots.t
 
 describe('public Library reads', () => {
   it('gives every Library read its own public address', () => {
-    expect(PUBLIC_GUIDES.length).toBe(LIBRARY_GUIDES.length + WELLBEING_TOPIC_GUIDES.length);
+    expect(PUBLIC_GUIDES.length).toBe(LIBRARY_GUIDES.length + SEARCH_PHRASE_GUIDES.length + WELLBEING_TOPIC_GUIDES.length);
     expect(new Set(PUBLIC_GUIDE_ROUTES).size).toBe(PUBLIC_GUIDE_ROUTES.length);
   });
 
@@ -44,6 +44,26 @@ describe('detailed topic pages', () => {
     for (const g of TOPIC_PAGES) {
       const words = g.sections.reduce((n, s) => n + s.body.split(/\s+/).length, 0);
       expect(words, g.id).toBeGreaterThanOrEqual(700);
+    }
+  });
+});
+
+import { SEARCH_PHRASE_GUIDES } from '@/config/searchPhraseGuides';
+import { LANDING_ROUTES, renderLandingHtml } from '@/lib/publicLandings';
+import { SITEMAP_ROUTES } from '@/lib/shareMeta';
+
+describe('search-phrase reads and landing pages', () => {
+  it('gives each search-phrase read a public address', () => {
+    expect(PUBLIC_GUIDE_ROUTES).toContain('/library/how-to-stop-overthinking');
+    expect(PUBLIC_GUIDE_ROUTES).toContain('/library/what-to-do-during-sensory-overload');
+    for (const g of SEARCH_PHRASE_GUIDES) expect(g.sections.at(-1)?.body).toContain('Get help now');
+  });
+  it('lists /mental-health and /get-help in the sitemap with structured data', () => {
+    for (const r of LANDING_ROUTES) {
+      expect(SITEMAP_ROUTES).toContain(r);
+      const html = renderLandingHtml(indexHtml, r);
+      expect(html).toContain('application/ld+json');
+      expect(html).toContain(`https://theralinkapp.me${r}"`);
     }
   });
 });

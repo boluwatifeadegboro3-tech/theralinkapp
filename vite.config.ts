@@ -8,6 +8,7 @@ import fs from "fs";
 import type { Plugin } from "vite";
 import { PUBLIC_SHARE_META, SITEMAP_ROUTES, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
 import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, renderGuideHtml } from "./src/lib/publicGuides";
+import { renderLandingHtml, LANDING_ROUTES } from "./src/lib/publicLandings";
 
 // Link-preview crawlers never run JavaScript, so give every public page its
 // own HTML copy with that page's title, description and URL already in it.
@@ -25,6 +26,13 @@ function publicPageSharePreviews(): Plugin {
         const page = renderRouteHtml(html, route, meta);
         const slug = route.replace(/^\//, "");
         fs.mkdirSync(path.join(outDir, slug), { recursive: true });
+        fs.writeFileSync(path.join(outDir, slug, "index.html"), page);
+        fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
+      }
+      // Landing pages with readable content and structured data.
+      for (const route of LANDING_ROUTES) {
+        const page = renderLandingHtml(html, route);
+        const slug = route.replace(/^\//, "");
         fs.writeFileSync(path.join(outDir, slug, "index.html"), page);
         fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
       }

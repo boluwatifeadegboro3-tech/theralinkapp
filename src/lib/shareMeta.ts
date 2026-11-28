@@ -23,11 +23,15 @@ export const PUBLIC_SHARE_META: Record<string, ShareMeta> = {
   },
   '/get-help': {
     title: 'Get Help Now',
-    description: 'Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away.',
+    description: 'Need help now? Find emergency and crisis contacts for your country, steps to stay safe in the next few minutes, and grounding techniques for right now.',
   },
   '/become-therapist': {
     title: 'For Therapists',
     description: "Join Theralink's therapist network. Support clients between sessions with AI-powered session prep, assignable tools, and real-time insights. Free to apply.",
+  },
+  '/mental-health': {
+    title: 'Mental health support: find what you are going through',
+    description: 'Free, plain-English guides for overthinking, panic, overwhelm, sleep, loneliness, grief, burnout and many more life experiences, with routes to urgent human help.',
   },
   '/mental-health-app': {
     title: 'Mental health app for clients and therapists',

@@ -34,6 +34,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/mental-health" className={linkClass}>
+                  {t('footer.linkMentalHealthGuides', 'Mental health guides')}
+                </Link>
+              </li>
+              <li>
                 <a href="#how-it-works" className={linkClass}>
                   {t('footer.linkHowItWorks', 'How it works')}
                 </a>

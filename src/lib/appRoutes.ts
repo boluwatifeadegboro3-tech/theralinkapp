@@ -38,7 +38,7 @@ const ROUTE_PATTERNS: string[] = [
   '/moments/racing-heart', '/moments/restless', '/moments/ashamed', '/moments/tearful', '/moments/dreading', '/moments/guilty', '/moments/self-doubt', '/moments/sensory-overload', '/moments/capture', '/moments/fear-of-failure', '/moments/saying-no', '/moments/rest-guilt', '/moments/feeling-stuck', '/moments/starting-again', '/moments/not-enough', '/moments/disappointing-people', '/moments/all-or-nothing', '/moments/too-hard-on-yourself', '/moments/overthinking-exhaustion', '/moments/control-everything', '/moments/asking-for-help', '/moments/life-figured-out',
   '/toolkit', '/progress/area/:key', '/focus/goal', '/focus/new', '/focus/steps', '/focus/action/:id',
   '/support', '/journal/entry/:id', '/tools/name-it', '/subscription',
-  '/official-theralink', '/security/responsible-disclosure', '/mental-health-app',
+  '/official-theralink', '/security/responsible-disclosure', '/mental-health-app', '/mental-health',
   '/.lovable/oauth/consent',
 ];
 
