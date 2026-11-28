@@ -7,12 +7,13 @@
  * Node-safe: imported by vite.config.ts, so only plain config imports here.
  */
 import { LIBRARY_GUIDES, type LibraryGuide } from '../config/libraryGuides';
+import { WELLBEING_TOPIC_GUIDES } from '../config/humanWellbeingMap';
 import { SITE_ORIGIN, renderRouteHtml } from './shareMeta';
 
 export const guidePath = (id: string) => `/library/${id}`;
 
 /** Only ids that are safe URL slugs become public pages. */
-export const PUBLIC_GUIDES: LibraryGuide[] = LIBRARY_GUIDES.filter((g) => /^[a-z0-9-]+$/.test(g.id));
+export const PUBLIC_GUIDES: LibraryGuide[] = [...LIBRARY_GUIDES, ...WELLBEING_TOPIC_GUIDES].filter((g) => /^[a-z0-9-]+$/.test(g.id));
 
 export const PUBLIC_GUIDE_ROUTES: string[] = PUBLIC_GUIDES.map((g) => guidePath(g.id));
 

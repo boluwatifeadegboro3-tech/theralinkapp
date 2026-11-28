@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
 import { ListenToGuide } from '@/components/library/ListenToGuide';
-import { HUMAN_WELLBEING_MAP } from '@/config/humanWellbeingMap';
+import { HUMAN_WELLBEING_MAP, WELLBEING_TOPIC_GUIDES } from '@/config/humanWellbeingMap';
 import { Input } from '@/components/ui/input';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
@@ -120,7 +120,8 @@ export default function Library() {
   const [params, setParams] = useSearchParams();
   const { guideId } = useParams();
   // A read opens from its own public address (/library/<id>) or the older ?guide= link.
-  const guide = LIBRARY_GUIDES.find((g) => g.id === (guideId ?? params.get('guide'))) ?? null;
+  const wantedGuide = guideId ?? params.get('guide');
+  const guide = LIBRARY_GUIDES.find((g) => g.id === wantedGuide) ?? WELLBEING_TOPIC_GUIDES.find((g) => g.id === wantedGuide) ?? null;
   usePageMeta({
     title: guide ? guide.title : t('libraryPage.pageTitle'),
     description: guide ? guide.summary : t('libraryPage.pageDescription'),
@@ -441,7 +442,7 @@ export default function Library() {
               <div className="mb-5">
                 <h2 className="font-display text-2xl text-foreground">{activeArea?.title ?? t(`libraryPage.categories.${selectedCategory}`)}</h2>
               </div>
-              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topic, index) => <Button key={topic.title} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/wellbeing-${activeArea.id}?topic=${index}`)}><span>{topic.title}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
+              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topic, index) => <Button key={topic.title} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${WELLBEING_TOPIC_GUIDES.find(g => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topic.title)?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}`)}><span>{topic.title}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
               {guideGroups.map((grp) => (
                 <div key={grp.heading ?? selectedCategory} className="mb-7 last:mb-0">
                   {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}

@@ -1014,3 +1014,39 @@ export const WELLBEING_MAP_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.map(area
  sections: [...area.topics.map(topic => ({ heading: topic.title, body: topic.body })), { heading: 'Choosing the right support', body: area.support }],
  references: area.references, ...(area.id === 'professional-help' ? { tryIt: { label: 'Get human support', to: '/get-help' } } : {}),
 }));
+
+const slug = (v: string) => v.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** First sentences of a body, kept under search-snippet length. */
+function snippet(body: string, max = 158): string {
+  const sentences = body.match(/[^.!?]+[.!?]+/g) ?? [body];
+  let out = '';
+  for (const s of sentences) {
+    if ((out + s).trim().length > max) break;
+    out += s;
+  }
+  out = out.trim() || body.slice(0, max - 1).trim() + '…';
+  return out;
+}
+
+/**
+ * Phase 2 public reads: one focused page per Wellbeing Map topic
+ * (/library/wellbeing-<area>-<topic>), so each specific experience can be found
+ * by search on its own. Not listed in Library browsing; area reads remain the hub.
+ */
+export const WELLBEING_TOPIC_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.flatMap(area =>
+  area.topics.map(topic => ({
+    id: `wellbeing-${area.id}-${slug(topic.title)}`,
+    category: area.category,
+    title: topic.title,
+    summary: snippet(topic.body),
+    minutes: Math.max(1, Math.ceil((topic.body.split(/\s+/).length + area.support.split(/\s+/).length) / 180)),
+    sections: [
+      { heading: topic.title, body: topic.body },
+      { heading: `Part of: ${area.title}`, body: `This read belongs to the ${area.title.toLowerCase()} area of the Theralink Human Wellbeing Map. Related experiences in this area: ${area.topics.filter(t => t !== topic).map(t => t.title.toLowerCase()).join('; ')}.` },
+      { heading: 'Choosing the right support', body: area.support },
+    ],
+    references: area.references,
+    ...(area.id === 'professional-help' ? { tryIt: { label: 'Get human support', to: '/get-help' } } : {}),
+  })),
+);
