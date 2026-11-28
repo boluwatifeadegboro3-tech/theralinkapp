@@ -400,7 +400,7 @@ export function TherapistWorkspace({
               type="button"
               variant="ghost"
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`h-12 min-w-[100px] rounded-none border-b-2 flex items-center gap-1.5 px-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`h-12 min-w-[100px] rounded-none border-b-2 flex items-center gap-1.5 px-2 text-sm font-medium tactile whitespace-nowrap shrink-0 ${
                 activeTab === tab.id
                   ? 'border-primary text-primary bg-transparent'
                   : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -516,7 +516,7 @@ export function TherapistWorkspace({
               ) : (
                 <div className="space-y-2">
                   {workspace.goals.map((goal) => (
-                    <div key={goal.id} className="flex items-center gap-2 group p-2 rounded-lg hover:bg-muted/50 transition-colors">
+                    <div key={goal.id} className="flex items-center gap-2 group p-2 rounded-lg hover:bg-muted/50 tactile">
                       <Button variant="ghost" size="icon" aria-label={goal.text} aria-pressed={goal.done} onClick={() => toggleGoal(goal.id)} className="h-9 w-9 shrink-0 text-muted-foreground hover:text-primary transition-colors">
                         {goal.done
                           ? <CheckCircle2 className="h-4 w-4 text-primary" />
@@ -567,7 +567,7 @@ export function TherapistWorkspace({
               ) : (
                 <div className="space-y-1.5">
                   {workspace.milestones.map((m, i) => (
-                    <div key={i} className="group flex items-start gap-2 text-sm text-foreground p-2 rounded-lg hover:bg-muted/50 transition-colors">
+                    <div key={i} className="group flex items-start gap-2 text-sm text-foreground p-2 rounded-lg hover:bg-muted/50 tactile">
                       <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                       <span className="flex-1">{m}</span>
                       <Button variant="ghost" size="icon"

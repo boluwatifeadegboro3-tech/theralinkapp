@@ -72,7 +72,7 @@ function ScaleRow({
               type="button"
               onClick={() => onChange(v)}
               aria-pressed={active}
-              className="rounded-xl px-1 py-2.5 text-caption transition-colors"
+              className="rounded-xl px-1 py-2.5 text-caption tactile"
               style={{
                 background: active ? FOREST : 'transparent',
                 color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
@@ -372,7 +372,7 @@ export function QuickCheckInCard() {
               type="button"
               onClick={() => setNextSteps(null)}
               aria-label={t('quickCheckInCard.nextDismiss', 'Not now')}
-              className="shrink-0 -mt-1 -mr-1 p-1.5 rounded-full hover:bg-muted transition-colors"
+              className="shrink-0 -mt-1 -mr-1 p-1.5 rounded-full hover:bg-muted tactile"
               style={{ color: INK_SOFT }}
             >
               <X className="h-4 w-4" />
@@ -389,7 +389,7 @@ export function QuickCheckInCard() {
                 <button
                   type="button"
                   onClick={() => { if (user) markNextStepStarted(user.id, step.id); navigate(step.route); }}
-                  className="group w-full flex items-center gap-3 rounded-2xl border border-card-border/70 px-4 py-3 text-left transition-colors hover:bg-muted/60"
+                  className="group w-full flex items-center gap-3 rounded-2xl border border-card-border/70 px-4 py-3 text-left tactile hover:bg-muted/60"
                 >
                   <span
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
@@ -446,7 +446,7 @@ export function QuickCheckInCard() {
               onClick={() => { if (active && expanded) { setExpanded(false); } else { setMood(f.mood); setExpanded(true); } }}
               aria-label={t(`quickCheckInCard.faces.${f.key}`)}
               aria-pressed={active}
-              className="group flex flex-col items-center gap-2 rounded-2xl py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex flex-col items-center gap-2 rounded-2xl py-2 tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span
                 className={`block h-12 w-12 rounded-full transition-transform duration-200 group-hover:scale-105 ${active ? 'ring-2 ring-forest ring-offset-2 ring-offset-card scale-105' : ''}`}
@@ -484,7 +484,7 @@ export function QuickCheckInCard() {
             type="button"
             onClick={() => setExpanded(false)}
             aria-label={t('quickCheckInCard.collapse')}
-            className="shrink-0 -mt-1 -mr-1 p-1.5 rounded-full hover:bg-muted transition-colors"
+            className="shrink-0 -mt-1 -mr-1 p-1.5 rounded-full hover:bg-muted tactile"
             style={{ color: INK_SOFT }}
           >
             <ChevronUp className="h-4 w-4" />
@@ -501,7 +501,7 @@ export function QuickCheckInCard() {
                   type="button"
                   onClick={() => toggleTag(tag)}
                   aria-pressed={active}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs transition-colors truncate"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs tactile truncate"
                   style={{
                     background: active ? FOREST : 'transparent',
                     color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
@@ -535,7 +535,7 @@ export function QuickCheckInCard() {
                 type="button"
                 onClick={() => toggleTag('Nothing specific')}
                 aria-pressed={active}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs transition-colors"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs tactile"
                 style={{
                   background: active ? FOREST : 'transparent',
                   color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
@@ -571,7 +571,7 @@ export function QuickCheckInCard() {
             <button
               type="button"
               onClick={() => setAdding(true)}
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-body-xs tactile"
               style={{ color: FOREST, border: '1px dashed hsl(var(--sage) / 0.45)' }}
             >
               <Plus className="h-3.5 w-3.5" />

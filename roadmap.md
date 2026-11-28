@@ -335,6 +335,6 @@
 - [x] Progress summary/Your life gated on own-words evidence; chart fix
 
 - [x] Design rollout Phase 1: client home polish
-- [ ] Design rollout Phase 2: therapist Workspace
-- [ ] Design rollout Phase 3: Moments & Toolkit
-- [ ] Design rollout Phase 4: navigation & pop-ups
+- [x] Design rollout Phase 2: therapist Workspace
+- [x] Design rollout Phase 3: Moments & Toolkit
+- [x] Design rollout Phase 4: navigation & pop-ups

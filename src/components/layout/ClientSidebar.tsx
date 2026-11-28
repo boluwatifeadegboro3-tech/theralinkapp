@@ -30,7 +30,7 @@ export function ClientSidebar() {
         type="button"
         onClick={() => setMenuOpen(true)}
         data-tour="nav-menu"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-card-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-card-border bg-card px-4 text-sm font-medium text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Menu className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
         {t('nav.menu', 'Menu')}
@@ -41,18 +41,18 @@ export function ClientSidebar() {
       </NavLink>
       <div className="ml-auto flex items-center gap-1">
       {showBack && (
-        <button type="button" onClick={() => goBack()} className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <button type="button" onClick={() => goBack()} className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.6} aria-hidden="true" />
           {t('nav.back', 'Back')}
         </button>
       )}
       {showLogout && (
-        <button type="button" onClick={async () => { await signOut(); window.location.assign('/auth'); }} className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <button type="button" onClick={async () => { await signOut(); window.location.assign('/auth'); }} className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-destructive tactile hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <LogOut className="h-[18px] w-[18px]" strokeWidth={1.6} aria-hidden="true" />
           {t('nav.logout', 'Log out')}
         </button>
       )}
-      <NavLink to="/get-help" data-tour="nav-get-help" className=" inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-primary transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <NavLink to="/get-help" data-tour="nav-get-help" className=" inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-primary tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <LifeBuoy className="h-[18px] w-[18px]" strokeWidth={1.6} aria-hidden="true" />
         {t('nav.getSupportNow', 'Get support now')}
       </NavLink>
