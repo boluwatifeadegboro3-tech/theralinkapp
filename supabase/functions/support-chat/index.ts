@@ -23,6 +23,7 @@ import { LANGUAGE_NAMES } from "../_shared/language-names.ts";
 // AI-suggested destination, so a drifted or otherwise-wrong id here still
 // can't produce a dead link — it only stops being an option Thera is told
 // about.
+const DAILY_AI_REPLY_ALLOWANCE = 100;
 const TOOLKIT_TOOL_IDS = [
   "thought-challenge", "belief-examination", "worry-tree", "exposure-ladder", "leaves-stream", "rejection-reframe",
   "breathing", "grounding", "tipp", "urge-surfing", "safe-place", "self-soothing", "opposite-action", "vagus-reset", "butterfly-tap", "park-the-worry", "one-small-win", "reach-out",
@@ -208,6 +209,16 @@ serve(async (req) => {
     const scIp = ipPrefixFromRequest(req);
     const scRlUser = await checkRateLimit(`support-chat:user:${authenticatedUserId}`, 30, 60);
     const scRlIp = await checkRateLimit(`support-chat:ip:${scIp}`, 100, 60);
+    // Server-enforced daily allowance: Thera is free for clients, but each
+    // account gets a fixed fair-use number of replies per day so the AI
+    // service can't be drained by a single caller.
+    const scRlDay = await checkRateLimit(`support-chat:day:${authenticatedUserId}`, DAILY_AI_REPLY_ALLOWANCE, 86400);
+    if (!scRlDay.allowed) {
+      return new Response(JSON.stringify({ error: "You've reached today's limit for Thera replies. Please try again tomorrow." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(scRlDay.retryAfter) },
+      });
+    }
     if (!scRlUser.allowed || !scRlIp.allowed) {
       return new Response(JSON.stringify({ error: "Too many requests." }), {
         status: 429,

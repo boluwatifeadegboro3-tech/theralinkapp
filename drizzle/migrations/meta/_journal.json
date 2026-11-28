@@ -484,6 +484,13 @@
       "when": 1795896538014,
       "tag": "0068_invitation_signup_requires_explicit_acceptance",
       "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1795898006134,
+      "tag": "0069_harden_alerts_partnerships_listings",
+      "breakpoints": true
     }
   ]
 }

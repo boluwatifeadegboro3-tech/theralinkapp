@@ -115,8 +115,14 @@ export function DiscoverabilitySection() {
       });
       return;
     }
+    const approved = (saved as any)?.discoverable_status === 'approved';
     toast(
-      next
+      next && !approved
+        ? {
+            title: t('discoverabilitySection.toasts.pendingTitle', { defaultValue: 'Sent for review' }),
+            description: t('discoverabilitySection.toasts.pendingDescription', { defaultValue: 'Our team reviews new listings before they appear in the directory.' }),
+          }
+        : next
         ? { title: t('discoverabilitySection.toasts.liveTitle'), description: t('discoverabilitySection.toasts.liveAddDetails') }
         : { title: t('discoverabilitySection.toasts.removedTitle'), description: t('discoverabilitySection.toasts.removedDescription') },
     );
