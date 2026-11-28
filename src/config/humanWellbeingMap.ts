@@ -1008,11 +1008,19 @@ export const HUMAN_WELLBEING_MAP: WellbeingArea[] = [
   }
 ];
 
+/** Places pressure-category area reads under a Library pressure group. */
+const AREA_SUBTOPIC: Record<string, string> = {
+  'stress-overwhelm': 'Overwhelm and too much to do',
+  perfectionism: 'Expectations and perfectionism',
+  'digital-life': 'Comparison and feeling behind',
+};
+
 export const WELLBEING_MAP_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.map(area => ({
  id: `wellbeing-${area.id}`, category: area.category, title: area.title, summary: area.topics.map(topic => topic.title).join(' · '),
  minutes: Math.ceil((area.topics.reduce((count, topic) => count + topic.body.split(/\s+/).length, 0) + area.support.split(/\s+/).length) / 180),
  sections: [...area.topics.map(topic => ({ heading: topic.title, body: topic.body })), { heading: 'Choosing the right support', body: area.support }],
  references: area.references, ...(area.id === 'professional-help' ? { tryIt: { label: 'Get human support', to: '/get-help' } } : {}),
+ ...(AREA_SUBTOPIC[area.id] ? { subtopic: AREA_SUBTOPIC[area.id] } : {}),
 }));
 
 const slug = (v: string) => v.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
