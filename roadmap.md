@@ -1,5 +1,13 @@
 # Roadmap
 
+## Selected security fixes (Nov 28, 19:41)
+- [x] Keep courses free; remove the obsolete subscription gate
+- [x] Validate check-in exclusion identifiers and keep them out of instructions
+- [x] Enforce valid waitlist offers and capacity
+- [x] Require public session requests to start unreviewed
+- [x] Enforce existing therapist client limits when accepting invitations; excess waiting invitations do not block therapist approval
+- [x] Verify 18 input/course tests, database rule regressions, signed-in free course reads and live rejection of malicious identifiers; update only the five selected findings
+
 ## Current request: upfront booking, real workspace, treatment plans, folded dashboard
 - [x] Remove the sample workspace; show an empty-state overview with Invite your first client
 - [x] Session fee on proposed times; clients Pay & book, session confirmed only after verified payment, full refund if the time is gone

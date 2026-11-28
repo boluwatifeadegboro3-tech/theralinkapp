@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { toast } from '@/hooks/use-toast';
@@ -19,7 +18,6 @@ import {
   TracksHeader,
   TrackDetailView,
   ModuleView,
-  PremiumGateView,
 } from '@/components/tracks';
 import type { Track, Module, Completion, TrackProgress, ViewState } from '@/components/tracks';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -74,7 +72,6 @@ export default function Tracks() {
   }));
 
   const { user, loading: authLoading } = useAuth();
-  const { isPremium, loading: subscriptionLoading } = useSubscription();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
@@ -508,22 +505,11 @@ export default function Tracks() {
     }
   };
 
-  if (authLoading || subscriptionLoading) {
+  if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <SplashScreen />
       </div>
-    );
-  }
-
-  // Premium gate
-  if (!isPremium) {
-    return (
-      <PremiumGateView
-        title={t('page.premiumGate.title')}
-        description={t('page.premiumGate.description')}
-        features={t('page.premiumGate.features', { returnObjects: true }) as string[]}
-      />
     );
   }
 

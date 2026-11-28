@@ -463,6 +463,20 @@
       "when": 1795885312322,
       "tag": "0065_tighten_waitlist_risk_flags_and_plan_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1795894998419,
+      "tag": "0066_enforce_selected_invitation_and_request_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1795895063412,
+      "tag": "0067_preserve_therapist_approval_when_client_limit_reached",
+      "breakpoints": true
     }
   ]
 }
