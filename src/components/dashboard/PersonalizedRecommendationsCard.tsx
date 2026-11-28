@@ -35,12 +35,12 @@ export function PersonalizedRecommendationsCard() {
           <Settings2 className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
-      {open && <ul id="picked-for-you-list" className="mt-4 divide-y divide-border">
+      {open && <ul id="picked-for-you-list" className="unfold mt-4 divide-y divide-border">
         {recommendations.map((recommendation) => {
           const Icon = ICONS[recommendation.kind];
           return (
             <li key={recommendation.id}>
-              <Link to={recommendation.to} className="group flex items-center gap-3 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link to={recommendation.to} className="group tactile flex items-center gap-3 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium text-foreground">{recommendation.title}</span>

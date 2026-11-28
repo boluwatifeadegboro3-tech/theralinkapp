@@ -35,7 +35,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground shadow-sm tactile hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Wind className="h-4 w-4" aria-hidden="true" />
           Calm now
@@ -44,7 +44,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex w-full items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-left tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Wind className="h-4 w-4" aria-hidden="true" /></span>
         <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">Calm now</span><span className="block text-xs text-muted-foreground">Two-minute body reset or untangle your thoughts</span></span>
@@ -62,7 +62,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
                 key={to}
                 type="button"
                 onClick={() => { setOpen(false); navigate(`${to}?returnTo=${back}`); }}
-                className="flex min-h-[72px] items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-h-[72px] items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left tactile hover:border-primary/30 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                 <span><span className="block text-lg font-semibold text-foreground">{label}</span><span className="block text-sm text-muted-foreground">{hint}</span></span>
@@ -74,7 +74,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
             <button
               type="button"
               onClick={() => { setOpen(false); setSpiralOpen(true); }}
-              className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left tactile hover:border-primary/30 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Waves className="h-6 w-6" aria-hidden="true" /></span>
               <span><span className="block text-lg font-semibold text-foreground">Untangle my thoughts</span><span className="block text-sm text-muted-foreground">Guided help when you're spiralling. A few minutes.</span></span>

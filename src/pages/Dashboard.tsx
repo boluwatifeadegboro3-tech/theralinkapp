@@ -302,9 +302,11 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-3 px-1" />
               </PageErrorBoundary>
               {/* One calm, thumb-sized action; check-in lives in the card below and the navigation. */}
-              <div className="mt-5 sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
-                <CalmNowButton variant="pill" />
-              </div>
+              <FadeInSection index={0}>
+                <div className="mt-5 sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
+                  <CalmNowButton variant="pill" />
+                </div>
+              </FadeInSection>
 
               <div className="mt-4 space-y-3 empty:hidden">
                 {!isTherapistRole && (
@@ -330,6 +332,7 @@ export default function Dashboard() {
                     </div>
                   </FadeInSection>
 
+                  <FadeInSection index={2}>
                   <PageErrorBoundary>
                     {isEveningHour(new Date().getHours()) ? (
                       <EveningWindDownCard userId={user?.id} nickname={profile?.nickname} todayCheckIn={getTodayCheckIn(checkIns)} />
@@ -337,8 +340,9 @@ export default function Dashboard() {
                       <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
                     )}
                   </PageErrorBoundary>
+                  </FadeInSection>
 
-                  <FadeInSection index={2}>
+                  <FadeInSection index={3}>
                     <div id="todays-steps" className="scroll-mt-24">
                       <PageErrorBoundary>
                         <YourPathTodayCard />
@@ -348,6 +352,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* YOUR CARE + continue, below the day on every screen */}
+                <FadeInSection index={4}>
                 <div className="min-w-0 grid gap-4">
                   {hasTherapist ? (
                     <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
@@ -365,7 +370,7 @@ export default function Dashboard() {
                   ) : !therapistLinkLoading ? (
                     <Link
                       to="/find-support"
-                      className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-[14px] text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-[14px] text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Heart className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
@@ -384,13 +389,12 @@ export default function Dashboard() {
                     </div>
                   </PageErrorBoundary>
                   <div className="md:col-span-2">
-                  <FadeInSection index={3}>
                     <PageErrorBoundary>
                       <RightNowDeck />
                     </PageErrorBoundary>
-                  </FadeInSection>
                   </div>
                 </div>
+                </FadeInSection>
               </div>
             </div>
           </PageContainer>

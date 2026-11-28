@@ -459,6 +459,22 @@
 }
 
 @layer utilities {
+  /* Tactile press: a brief, gentle settle under the finger. No motion when reduced motion is requested. */
+  .tactile {
+    transition-property: transform, background-color, border-color, box-shadow, color;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .tactile:active { transform: scale(0.98); }
+  @media (prefers-reduced-motion: reduce) {
+    .tactile { transition-duration: 0ms; }
+    .tactile:active { transform: none; }
+  }
+  /* Folded sections open with a soft fade rather than snapping in. */
+  .unfold { animation: unfold-in 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  @keyframes unfold-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .unfold { animation: none; } }
+
   /* Typography conventions */
   .h-italic-gold {
     font-family: var(--font-display);

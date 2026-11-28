@@ -50,7 +50,7 @@ export function SavedWorkCard() {
       </div>
 
       {!open ? null : !lead ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-border bg-muted/30 p-5">
+        <div className="unfold mt-4 rounded-2xl border border-dashed border-border bg-muted/30 p-5">
           <p className="text-[14px] leading-6 text-muted-foreground">
             {t('savedWorkCard.empty', { defaultValue: 'Anything you start and pause will be kept here, so you can pick it up later.' })}
           </p>
@@ -59,12 +59,12 @@ export function SavedWorkCard() {
           </Link>
         </div>
       ) : (
-        <div id="saved-work-list">
+        <div id="saved-work-list" className="unfold">
           {(() => {
             const Icon = KIND_ICON(lead.kind);
             return (
               <button type="button" onClick={() => navigate(lead.route)}
-                className="group mt-4 flex w-full flex-col gap-3 rounded-2xl bg-forest/[0.06] p-4 text-left transition-colors hover:bg-forest/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
+                className="group mt-4 flex w-full flex-col gap-3 rounded-2xl bg-forest/[0.06] p-4 text-left tactile hover:bg-forest/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
                 <span className="flex items-center gap-2 text-[12px] font-medium text-forest">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   {t(`savedWorkPage.groups.${KIND_KEY(lead.kind)}`)}
