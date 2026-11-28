@@ -227,6 +227,11 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
                   );
                 })}
               </div>
+              {proposal.session_fee ? (
+                <p className="text-xs text-muted-foreground">
+                  {t('scheduling.cancellationPolicy', { defaultValue: 'Free cancellation up to 24 hours before. Later cancellations or missed sessions are not refunded. If your therapist cancels, you get a full refund.' })}
+                </p>
+              ) : null}
               <Button
                 size="sm"
                 variant="ghost"

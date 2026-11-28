@@ -21,6 +21,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 import { verifyJwt } from '../_shared/auth.ts'
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts'
+import { shouldAutoRefund } from '../_shared/cancellation-policy.ts'
+import { refundSessionCharge } from '../_shared/refund-session-charge.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -130,6 +132,24 @@ Deno.serve(async (req) => {
         .eq('status', 'scheduled')
     }
 
+    // Paid booking refund policy: therapist cancels -> full refund; client cancels
+    // 24h+ ahead -> full refund; later -> fee kept (therapist may refund manually).
+    let refunded = false
+    let feeKept = false
+    if (vsRow) {
+      const { data: paid } = await admin.from('session_charges')
+        .select('id').eq('video_session_id', vsRow.id).eq('paid_status', 'paid').eq('paid_via', 'card').is('refunded_at', null)
+      for (const c of paid ?? []) {
+        if (shouldAutoRefund(isTherapist ? 'therapist' : 'client', new Date(vsRow.scheduled_for))) {
+          try { refunded = (await refundSessionCharge(admin, c.id, isTherapist ? 'Therapist cancelled' : 'Cancelled 24+ hours ahead')) || refunded }
+          catch (e) { console.error('refund failed', e instanceof Error ? e.message : e) }
+        } else {
+          feeKept = true
+          await admin.from('session_charges').update({ notes: 'Late cancellation: fee kept' }).eq('id', c.id)
+        }
+      }
+    }
+
     // Notify whichever party did not initiate the change.
     const [{ data: client }, { data: therapist }] = await Promise.all([
       admin.from('profiles').select('email, nickname').eq('id', tc.client_user_id).single(),
@@ -188,7 +208,7 @@ Deno.serve(async (req) => {
       })
     }
 
-    return json({ ok: true })
+    return json({ ok: true, refunded, fee_kept: feeKept })
   } catch (e) {
     console.error('cancel-session error', e)
     return json({ error: 'internal_error' }, 500)

@@ -4386,6 +4386,8 @@ export type Database = {
           paid_at: string | null
           paid_status: string
           paid_via: string | null
+          refund_reason: string | null
+          refunded_at: string | null
           session_date: string
           session_request_id: string | null
           slot_index: number | null
@@ -4407,6 +4409,8 @@ export type Database = {
           paid_at?: string | null
           paid_status?: string
           paid_via?: string | null
+          refund_reason?: string | null
+          refunded_at?: string | null
           session_date: string
           session_request_id?: string | null
           slot_index?: number | null
@@ -4428,6 +4432,8 @@ export type Database = {
           paid_at?: string | null
           paid_status?: string
           paid_via?: string | null
+          refund_reason?: string | null
+          refunded_at?: string | null
           session_date?: string
           session_request_id?: string | null
           slot_index?: number | null

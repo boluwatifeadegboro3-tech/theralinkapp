@@ -37,6 +37,8 @@ interface SessionCharge {
   diagnosis_code: string | null;
   paid_status: PaidStatus;
   paid_via?: 'card' | 'manual' | null;
+  refunded_at?: string | null;
+  notes?: string | null;
 }
 
 interface SessionChargesCardProps {
@@ -66,7 +68,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
     setLoading(true);
     const { data, error } = await supabase
       .from('session_charges')
-      .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status, paid_via')
+      .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status, paid_via, refunded_at, notes')
       .eq('therapist_id', therapistId)
       .eq('client_id', clientId)
       .order('session_date', { ascending: false })
@@ -141,6 +143,20 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
     }
   };
 
+  const [refundingId, setRefundingId] = useState<string | null>(null);
+  const issueRefund = async (charge: SessionCharge) => {
+    if (!window.confirm(t('sessionCharges.refundConfirm', { defaultValue: 'Refund this payment in full to your client? This cannot be undone.' }))) return;
+    setRefundingId(charge.id);
+    const { data, error } = await supabase.functions.invoke('book-paid-session', { body: { action: 'refund', charge_id: charge.id } });
+    setRefundingId(null);
+    if (error || !data?.refunded) {
+      toast({ title: t('sessionCharges.refundError', { defaultValue: "This payment couldn't be refunded." }), variant: 'destructive' });
+      return;
+    }
+    setCharges((prev) => prev.map((c) => (c.id === charge.id ? { ...c, paid_status: 'waived', refunded_at: new Date().toISOString() } : c)));
+    toast({ title: t('sessionCharges.refunded', { defaultValue: 'Refunded in full' }) });
+  };
+
   return (
     <>
       <Card>
@@ -172,7 +188,18 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
                     {charge.cpt_code && (
                       <p className="text-xs text-muted-foreground">{charge.cpt_code}</p>
                     )}
+                    {charge.refunded_at ? (
+                      <p className="text-xs text-muted-foreground">{t('sessionCharges.refunded', { defaultValue: 'Refunded in full' })}</p>
+                    ) : charge.notes === 'Late cancellation: fee kept' ? (
+                      <p className="text-xs text-muted-foreground">{t('sessionCharges.lateCancel', { defaultValue: 'Late cancellation: fee kept' })}</p>
+                    ) : null}
                   </div>
+                  {charge.paid_via === 'card' && charge.paid_status === 'paid' && !charge.refunded_at && (
+                    <Button type="button" variant="ghost" size="sm" className="text-xs shrink-0 text-muted-foreground"
+                      disabled={refundingId === charge.id} onClick={() => issueRefund(charge)}>
+                      {t('sessionCharges.issueRefund', { defaultValue: 'Issue full refund' })}
+                    </Button>
+                  )}
                   <Button
                     type="button" variant="ghost" size="sm"
                     disabled={charge.paid_via === 'card'}

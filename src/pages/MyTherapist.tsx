@@ -322,11 +322,18 @@ export default function MyTherapist() {
 
   const cancelConfirmedSession = async (sessionId: string) => {
     try {
-      const { error } = await supabase.functions.invoke('cancel-session', {
+      const { data, error } = await supabase.functions.invoke('cancel-session', {
         body: { video_session_id: sessionId, reason: 'cancel' },
       });
       if (error) throw error;
-      toast({ title: t('myTherapist.requestCancelled') });
+      toast({
+        title: t('myTherapist.requestCancelled'),
+        description: data?.refunded
+          ? t('myTherapist.cancelRefunded', { defaultValue: 'Your payment will be refunded in full.' })
+          : data?.fee_kept
+            ? t('myTherapist.cancelFeeKept', { defaultValue: 'This was under 24 hours before the session, so the fee is not refunded. You can message your therapist.' })
+            : undefined,
+      });
       refetchSessions();
     } catch {
       toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotCancelRequest'), variant: 'destructive' });

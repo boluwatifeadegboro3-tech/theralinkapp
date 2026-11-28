@@ -8,6 +8,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.23.8";
 import { verifyJwt } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
+import { refundSessionCharge } from '../_shared/refund-session-charge.ts';
 import { paymentReturnOrigin } from '../_shared/payment-return-origin.ts';
 import { toMinorUnits, checkoutMatchesCharge, verifiedCardPayment } from '../_shared/session-payment.ts';
 
@@ -17,6 +18,7 @@ const json = (body: unknown, status = 200) =>
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("checkout"), proposal_id: z.string().uuid(), slot_index: z.number().int().min(1).max(3), origin: z.string().url().optional() }),
   z.object({ action: z.literal("verify"), charge_id: z.string().uuid() }),
+  z.object({ action: z.literal("refund"), charge_id: z.string().uuid() }),
 ]);
 
 Deno.serve(async (req) => {
@@ -34,6 +36,14 @@ Deno.serve(async (req) => {
 
     const admin = createClient(Deno.env.get("SUPABASE_URL") ?? '', Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? '', { auth: { persistSession: false } });
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? '', { apiVersion: "2025-08-27.basil" });
+
+    if (input.action === "refund") {
+      // Therapist discretion: only the charge's therapist can issue a full refund.
+      const { data: c } = await admin.from("session_charges").select("therapist_id").eq("id", input.charge_id).maybeSingle();
+      if (!c || c.therapist_id !== user.id) return json({ error: "Payment not found." }, 404);
+      const ok = await refundSessionCharge(admin, input.charge_id, "Refunded by therapist");
+      return ok ? json({ refunded: true }) : json({ error: "This payment can't be refunded." }, 409);
+    }
 
     if (input.action === "verify") {
       const { data: charge } = await admin.from("session_charges")
