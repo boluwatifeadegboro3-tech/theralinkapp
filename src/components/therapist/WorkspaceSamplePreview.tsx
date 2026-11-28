@@ -4,13 +4,18 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Brain, Notebook, ClipboardList, Target, MessageCircle, Plus, CheckCircle2, Circle, Trash2, UserPlus, Eye } from 'lucide-react';
+import { Label } from '@/components/ui/label';
+import {
+  Brain, Notebook, ClipboardList, Target, MessageCircle, Plus, CheckCircle2, Circle, Trash2, UserPlus, Eye,
+  ClipboardPlus, Lightbulb, CalendarPlus, Video, ChevronDown, User,
+} from 'lucide-react';
 import type { TherapistView } from './TherapistSidebar';
 
 /**
  * Explorable, local-only sample of the client workspace for therapists with no
- * connected clients yet. Nothing here is saved or sent; every value is clearly
- * labelled as an example so no clinical record is ever invented.
+ * connected clients yet. It is folded behind "View sample workspace" and is only
+ * rendered while the therapist has no active clients. Nothing here is saved or
+ * sent; every value is labelled as an example so no clinical record is invented.
  */
 type Tab = 'prep' | 'clinical' | 'activity' | 'plan' | 'messages';
 
@@ -22,37 +27,51 @@ const TABS: { id: Tab; label: string; icon: typeof Brain }[] = [
   { id: 'messages', label: 'Messages', icon: MessageCircle },
 ];
 
-export function WorkspaceSamplePreview({ onNavigate }: { onNavigate?: (view: TherapistView) => void }) {
+const SOAP = [
+  { key: 's', label: 'Subjective', initial: 'Reports a stressful week at work; sleep harder on Sunday.' },
+  { key: 'o', label: 'Objective', initial: 'Engaged, settled by the end of the session.' },
+  { key: 'a', label: 'Assessment', initial: 'Grounding appears helpful on busier days.' },
+  { key: 'p', label: 'Plan', initial: 'Continue daily check-ins; review sleep next session.' },
+] as const;
+
+function SampleWorkspace({ onNavigate }: { onNavigate?: (view: TherapistView) => void }) {
   const [tab, setTab] = useState<Tab>('prep');
+  const [notice, setNotice] = useState('');
   const [goals, setGoals] = useState([
     { id: 1, text: 'Notice early signs of overwhelm', done: true },
     { id: 2, text: 'Practise one grounding skill on busy days', done: false },
   ]);
   const [newGoal, setNewGoal] = useState('');
-  const [note, setNote] = useState('S: Reports a stressful week at work.\nO: Engaged, calmer by end of session.\nA: Responding well to grounding.\nP: Continue daily check-ins; review sleep next time.');
+  const [privateNote, setPrivateNote] = useState('Ask about the new manager next time.');
+  const [soap, setSoap] = useState<Record<string, string>>(Object.fromEntries(SOAP.map((s) => [s.key, s.initial])));
+  const [savedNotes, setSavedNotes] = useState<string[]>(['Last week — introduced 5-4-3-2-1 grounding.']);
   const [messages, setMessages] = useState([{ from: 'client', text: 'I tried the breathing exercise before my meeting.' }]);
   const [draft, setDraft] = useState('');
+  const [prepReady, setPrepReady] = useState(true);
+
+  const sample = (what: string) => setNotice(`${what} works the same way for a real client. In the sample nothing is sent or saved.`);
+  const addGoal = () => { if (newGoal.trim()) { setGoals([...goals, { id: Date.now(), text: newGoal.trim(), done: false }]); setNewGoal(''); } };
 
   return (
     <div className="space-y-5 min-w-0">
-      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:p-5">
-        <div className="flex items-start gap-3">
-          <Eye className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="space-y-2">
-            <p className="font-semibold text-foreground">Sample workspace — explore freely</p>
-            <p className="text-sm text-muted-foreground">
-              This is an example client so you can see how the workspace works. Nothing here is real or saved. When a client connects, their own details appear here.
-            </p>
-            <Button size="sm" className="gap-1.5" onClick={() => onNavigate?.('clients')}>
-              <UserPlus className="h-3.5 w-3.5" /> Invite your first client
-            </Button>
+      <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <ClipboardList className="h-5 w-5 text-primary" aria-hidden="true" />
+            <h3 className="text-lg font-semibold text-foreground">Client workspace</h3>
+            <Badge variant="secondary">Sample</Badge>
+          </div>
+          <div className="flex h-10 w-full items-center gap-2 rounded-md border border-input bg-background px-3 text-sm sm:w-60">
+            <User className="h-4 w-4 text-muted-foreground" aria-hidden="true" /> Alex (example client)
           </div>
         </div>
-      </div>
-
-      <div className="flex items-center gap-2">
-        <h3 className="text-lg font-semibold text-foreground">Alex (example client)</h3>
-        <Badge variant="secondary">Sample</Badge>
+        <div className="mt-4 border-t border-border/70 pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <Button size="sm" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => sample('Assigning homework')}><ClipboardPlus className="h-3.5 w-3.5" /> Assign</Button>
+          <Button size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => sample('Suggesting a resource')}><Lightbulb className="h-3.5 w-3.5" /> Suggest</Button>
+          <Button size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => sample('Scheduling a session')}><CalendarPlus className="h-3.5 w-3.5" /> Schedule</Button>
+          <Button size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => sample('The video room')}><Video className="h-3.5 w-3.5" /> Video call</Button>
+        </div>
+        {notice && <p role="status" className="mt-3 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">{notice}</p>}
       </div>
 
       <div className="flex gap-1 bg-muted/60 border border-border rounded-xl p-1 overflow-x-auto scrollbar-hide" role="tablist" aria-label="Workspace sections">
@@ -65,54 +84,82 @@ export function WorkspaceSamplePreview({ onNavigate }: { onNavigate?: (view: The
       </div>
 
       {tab === 'prep' && (
-        <Card><CardHeader><CardTitle className="text-sm">Session prep (example)</CardTitle>
+        <Card><CardHeader><CardTitle className="text-sm">Session prep</CardTitle>
           <CardDescription>Before each session, Theralink summarises only what the client chose to share since you last met.</CardDescription></CardHeader>
-          <CardContent className="space-y-2 text-sm text-foreground">
-            <p>• 4 check-ins this week; stress mentioned around work deadlines.</p>
-            <p>• Completed the assigned grounding exercise twice and said it "somewhat" helped.</p>
-            <p>• Wrote that sleep was harder on Sunday night.</p>
-            <p className="text-muted-foreground">Possible starting point: what made the grounding exercise easier to use on some days?</p>
+          <CardContent className="space-y-3 text-sm text-foreground">
+            {prepReady ? (<>
+              <p>• 4 check-ins this week; stress mentioned around work deadlines.</p>
+              <p>• Completed the assigned grounding exercise twice and said it "somewhat" helped.</p>
+              <p>• Wrote that sleep was harder on Sunday night.</p>
+              <p className="text-muted-foreground">Possible starting point: what made the grounding exercise easier to use on some days?</p>
+            </>) : <p className="text-muted-foreground">No summary yet.</p>}
+            <Button size="sm" variant="outline" onClick={() => setPrepReady(true)}>{prepReady ? 'Refresh summary' : 'Prepare summary'}</Button>
           </CardContent></Card>
       )}
 
       {tab === 'clinical' && (
-        <Card><CardHeader><CardTitle className="text-sm">Session notes (example)</CardTitle>
-          <CardDescription>Write SOAP or free notes. In the sample, edits stay on this screen only.</CardDescription></CardHeader>
-          <CardContent><Textarea aria-label="Sample session note" value={note} onChange={(e) => setNote(e.target.value)} className="min-h-[160px]" /></CardContent></Card>
+        <div className="space-y-4">
+          <Card><CardHeader><CardTitle className="text-sm">Client context</CardTitle></CardHeader>
+            <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
+              <p><span className="text-muted-foreground">Age:</span> 29</p>
+              <p><span className="text-muted-foreground">Focus areas:</span> Work stress, sleep</p>
+              <p className="sm:col-span-2"><span className="text-muted-foreground">Intake:</span> "I want to stop feeling on edge before work."</p>
+            </CardContent></Card>
+          <Card><CardHeader><CardTitle className="text-sm">Session note (SOAP)</CardTitle>
+            <CardDescription>Fill in any field and save — in the sample, notes stay on this screen only.</CardDescription></CardHeader>
+            <CardContent className="space-y-3">
+              {SOAP.map((s) => (
+                <div key={s.key} className="space-y-1">
+                  <Label htmlFor={`sample-soap-${s.key}`}>{s.label}</Label>
+                  <Textarea id={`sample-soap-${s.key}`} value={soap[s.key]} onChange={(e) => setSoap({ ...soap, [s.key]: e.target.value })} className="min-h-[70px]" />
+                </div>
+              ))}
+              <Button size="sm" onClick={() => { setSavedNotes([`Today — ${soap.s || 'Note'}`, ...savedNotes]); setNotice('Note added to the history below (sample only).'); }}>Save note</Button>
+            </CardContent></Card>
+          <Card><CardHeader><CardTitle className="text-sm">Note history</CardTitle></CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              {savedNotes.map((n, i) => <p key={i} className="rounded-lg border border-border p-2">{n}</p>)}
+            </CardContent></Card>
+        </div>
       )}
 
       {tab === 'activity' && (
-        <Card><CardHeader><CardTitle className="text-sm">Between-session activity (example)</CardTitle>
+        <Card><CardHeader><CardTitle className="text-sm">Between-session activity</CardTitle>
           <CardDescription>Homework, check-ins and tools the client completed and shared with you.</CardDescription></CardHeader>
           <CardContent className="space-y-2 text-sm">
-            {[['Mon', 'Check-in: mood 6/10'], ['Tue', 'Homework done: 5-4-3-2-1 grounding'], ['Thu', 'Check-in: mood 5/10, note about work'], ['Sat', 'Read: How to stop overthinking']].map(([d, x]) => (
+            {[['Mon', 'Check-in: mood 6/10'], ['Tue', 'Homework done: 5-4-3-2-1 grounding — "somewhat helped"'], ['Thu', 'Check-in: mood 5/10, note about work'], ['Sat', 'Read: How to stop overthinking']].map(([d, x]) => (
               <div key={d} className="flex gap-3 rounded-lg border border-border p-2"><span className="w-10 text-muted-foreground">{d}</span><span className="text-foreground">{x}</span></div>
             ))}
           </CardContent></Card>
       )}
 
       {tab === 'plan' && (
-        <Card><CardHeader><CardTitle className="text-sm">Treatment goals (example)</CardTitle>
-          <CardDescription>Add, tick off and remove goals — try it.</CardDescription></CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex gap-2">
-              <Input aria-label="New sample goal" placeholder="Add a goal" value={newGoal} onChange={(e) => setNewGoal(e.target.value)} />
-              <Button size="sm" aria-label="Add sample goal" onClick={() => { if (newGoal.trim()) { setGoals([...goals, { id: Date.now(), text: newGoal.trim(), done: false }]); setNewGoal(''); } }}><Plus className="h-4 w-4" /></Button>
-            </div>
-            {goals.map((g) => (
-              <div key={g.id} className="flex items-center gap-2 rounded-lg border border-border p-2">
-                <button type="button" aria-label={g.done ? 'Mark not done' : 'Mark done'} onClick={() => setGoals(goals.map((x) => x.id === g.id ? { ...x, done: !x.done } : x))}>
-                  {g.done ? <CheckCircle2 className="h-4 w-4 text-primary" /> : <Circle className="h-4 w-4 text-muted-foreground" />}
-                </button>
-                <span className={`flex-1 text-sm ${g.done ? 'line-through text-muted-foreground' : 'text-foreground'}`}>{g.text}</span>
-                <button type="button" aria-label="Remove goal" onClick={() => setGoals(goals.filter((x) => x.id !== g.id))}><Trash2 className="h-4 w-4 text-muted-foreground" /></button>
+        <div className="grid gap-5 xl:grid-cols-2">
+          <Card><CardHeader><CardTitle className="text-sm">Treatment goals</CardTitle>
+            <CardDescription>Add, tick off and remove goals — try it.</CardDescription></CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex gap-2">
+                <Input aria-label="New sample goal" placeholder="Add a goal" value={newGoal} onChange={(e) => setNewGoal(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addGoal()} />
+                <Button size="sm" aria-label="Add sample goal" onClick={addGoal}><Plus className="h-4 w-4" /></Button>
               </div>
-            ))}
-          </CardContent></Card>
+              {goals.map((g) => (
+                <div key={g.id} className="flex items-center gap-2 rounded-lg border border-border p-2">
+                  <button type="button" aria-label={g.done ? `Mark "${g.text}" not done` : `Mark "${g.text}" done`} onClick={() => setGoals(goals.map((x) => x.id === g.id ? { ...x, done: !x.done } : x))}>
+                    {g.done ? <CheckCircle2 className="h-4 w-4 text-primary" /> : <Circle className="h-4 w-4 text-muted-foreground" />}
+                  </button>
+                  <span className={`flex-1 text-sm ${g.done ? 'line-through text-muted-foreground' : 'text-foreground'}`}>{g.text}</span>
+                  <button type="button" aria-label={`Remove "${g.text}"`} onClick={() => setGoals(goals.filter((x) => x.id !== g.id))}><Trash2 className="h-4 w-4 text-muted-foreground" /></button>
+                </div>
+              ))}
+            </CardContent></Card>
+          <Card><CardHeader><CardTitle className="text-sm">Private notes</CardTitle>
+            <CardDescription>Only you see these.</CardDescription></CardHeader>
+            <CardContent><Textarea aria-label="Sample private notes" value={privateNote} onChange={(e) => setPrivateNote(e.target.value)} className="min-h-[120px]" /></CardContent></Card>
+        </div>
       )}
 
       {tab === 'messages' && (
-        <Card><CardHeader><CardTitle className="text-sm">Messages (example)</CardTitle>
+        <Card><CardHeader><CardTitle className="text-sm">Messages</CardTitle>
           <CardDescription>Secure messaging with your client. Sample messages are not sent.</CardDescription></CardHeader>
           <CardContent className="space-y-3">
             {messages.map((m, i) => (
@@ -124,6 +171,31 @@ export function WorkspaceSamplePreview({ onNavigate }: { onNavigate?: (view: The
             </div>
           </CardContent></Card>
       )}
+
+      <Button variant="outline" className="gap-1.5" onClick={() => onNavigate?.('clients')}><UserPlus className="h-4 w-4" /> Invite your first client</Button>
+    </div>
+  );
+}
+
+export function WorkspaceSamplePreview({ onNavigate, defaultOpen = false }: { onNavigate?: (view: TherapistView) => void; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="space-y-5 min-w-0">
+      <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
+        <div className="flex items-center gap-2">
+          <ClipboardList className="h-5 w-5 text-primary" aria-hidden="true" />
+          <h3 className="text-lg font-semibold text-foreground">Client workspace</h3>
+        </div>
+        <p className="text-sm text-muted-foreground">When a client connects, their session prep, notes, activity, goals and messages appear here.</p>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" className="gap-1.5" onClick={() => onNavigate?.('clients')}><UserPlus className="h-3.5 w-3.5" /> Invite your first client</Button>
+          <Button size="sm" variant="outline" className="gap-1.5" aria-expanded={open} aria-controls="sample-workspace" onClick={() => setOpen(!open)}>
+            <Eye className="h-3.5 w-3.5" /> {open ? 'Hide sample workspace' : 'View sample workspace'}
+            <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+          </Button>
+        </div>
+      </div>
+      {open && <div id="sample-workspace"><SampleWorkspace onNavigate={onNavigate} /></div>}
     </div>
   );
 }
