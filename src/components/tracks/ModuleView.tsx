@@ -49,7 +49,7 @@ export function ModuleView({
   const [lessonState, setLessonState] = useState<{ isLast: boolean; exercise: LessonExercise | null; fallbackText: string }>({ isLast: false, exercise: null, fallbackText: '' });
 
   // Education + Solution structure
-  const whyThisHappens = expandProgrammeEducation(module.title, module.content_text || '');
+  const whyThisHappens = expandProgrammeEducation(module.title, module.content_text || '', module.id);
   const todaysAction = module.minimum_viable_action || '';
   const lowEnergyOption = module.low_energy_option;
 

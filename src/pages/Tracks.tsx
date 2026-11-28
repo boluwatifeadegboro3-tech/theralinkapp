@@ -29,6 +29,7 @@ import { AchievementUnlockModal } from '@/components/achievements';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
+import { createProgrammePositionSaver, programmeLessonIndex } from '@/lib/programmePosition';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -65,6 +66,12 @@ export default function Tracks() {
   type Started = { track_id: string; last_module_id: string | null; last_lesson_index: number; last_active_at: string | null };
   const [started, setStarted] = useState<Started[]>([]);
   const [resumeLessonIndex, setResumeLessonIndex] = useState(0);
+  const positionSaver = useRef(createProgrammePositionSaver(async (position) => {
+    const { error } = await supabase.from('user_track_progress')
+      .update({ last_module_id: position.moduleId, last_lesson_index: position.lessonIndex, last_active_at: new Date().toISOString() })
+      .eq('user_id', position.userId).eq('track_id', position.trackId);
+    if (error) throw error;
+  }));
 
   const { user, loading: authLoading } = useAuth();
   const { isPremium, loading: subscriptionLoading } = useSubscription();
@@ -203,10 +210,14 @@ export default function Tracks() {
       deepLinkedModuleRef.current = true;
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing selection + clearing the deep-link URL param together; a genuine external-sync effect, not state derivable during render
       setSelectedTrack(track);
-      fetchTrackProgress(track.id);
       fetchHelpfulActions(track.id);
-      setSelectedModule(module);
-      setViewState('module-view');
+      // Create/resume the owned progress row before the reader can save a page.
+      void fetchTrackProgress(track.id).then(() => {
+        const saved = started.find(row => row.track_id === track.id && row.last_module_id === module.id);
+        setResumeLessonIndex(saved?.last_lesson_index ?? 0);
+        setSelectedModule(module);
+        setViewState('module-view');
+      });
       return;
     }
 
@@ -262,27 +273,22 @@ export default function Tracks() {
     setViewState('track-detail');
   };
 
-  const handleStartModule = async (module: Module, lessonIndex = 0) => {
+  const handleStartModule = async (module: Module, explicitIndex?: number) => {
+    const lessonIndex = programmeLessonIndex(module.id, started.find(row => row.track_id === module.track_id), explicitIndex);
     deepLinkedModuleRef.current = false;
     setResumeLessonIndex(lessonIndex);
     setSelectedModule(module);
     setViewState('module-view');
     if (user) {
-      await supabase
-        .from('user_track_progress')
-        .update({ last_active_at: new Date().toISOString(), last_module_id: module.id, last_lesson_index: lessonIndex })
-        .eq('user_id', user.id)
-        .eq('track_id', module.track_id);
+      await positionSaver.current({ userId: user.id, trackId: module.track_id, moduleId: module.id, lessonIndex })
+        .catch(() => toast({ title: 'Your place could not be saved', description: 'Check your connection before leaving this lesson.', variant: 'destructive' }));
     }
   };
 
   const saveLessonIndex = useCallback((index: number) => {
     if (!user || !selectedModule) return;
-    void supabase
-      .from('user_track_progress')
-      .update({ last_module_id: selectedModule.id, last_lesson_index: index, last_active_at: new Date().toISOString() })
-      .eq('user_id', user.id)
-      .eq('track_id', selectedModule.track_id);
+    void positionSaver.current({ userId: user.id, trackId: selectedModule.track_id, moduleId: selectedModule.id, lessonIndex: index })
+      .catch(() => toast({ title: 'Your place could not be saved', description: 'Check your connection before leaving this lesson.', variant: 'destructive' }));
     setStarted((prev) => prev.map((r) => r.track_id === selectedModule.track_id ? { ...r, last_module_id: selectedModule.id, last_lesson_index: index } : r));
   }, [user, selectedModule]);
 
@@ -456,14 +462,12 @@ export default function Tracks() {
         if (Math.random() < 0.5) {
           // eslint-disable-next-line react-hooks/purity -- only ever invoked from event handlers (handleModuleFeedback, handleSkipFeedback), never during render
           const earlierIndex = Math.floor(Math.random() * currentIndex);
-          setSelectedModule(trackModules[earlierIndex]);
-          setViewState('module-view');
+          void handleStartModule(trackModules[earlierIndex], 0);
           return;
         }
       }
       
-      setSelectedModule(trackModules[currentIndex + 1]);
-      setViewState('module-view');
+      void handleStartModule(trackModules[currentIndex + 1], 0);
     } else {
       findRecommendedTrack();
       setViewState('track-completion');
@@ -590,6 +594,7 @@ export default function Tracks() {
     return (
       <>
         <ModuleView
+          key={selectedModule.id}
           track={selectedTrack}
           module={selectedModule}
           trackModules={getTrackModules(selectedTrack.id)}

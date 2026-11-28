@@ -1,5 +1,6 @@
 import { LIBRARY_GUIDES } from '@/config/libraryGuides';
 import { dailyLearningFor } from '@/config/programmeDailyLearning';
+import { expandMatchedCurriculum } from '@/lib/programmeCurriculum';
 
 /** Explicit editorial matches only: never attach a guessed topic to a lesson. */
 const MODULE_READINGS: Record<string, string> = {
@@ -56,7 +57,11 @@ const MODULE_READINGS: Record<string, string> = {
 };
 
 /** Reuses referenced educational prose, visibly attributed, without changing resume positions. */
-export function expandProgrammeEducation(moduleTitle: string, content: string): string {
+export function expandProgrammeEducation(moduleTitle: string, content: string, moduleId?: string): string {
+  if (moduleId) {
+    const matched = expandMatchedCurriculum(moduleId, moduleTitle, content);
+    if (matched !== undefined) return matched;
+  }
   const title = moduleTitle.replace(/^(?:Week \d+, )?Day \d+:\s*/i, '');
   const guide = LIBRARY_GUIDES.find(item => item.id === MODULE_READINGS[title]);
   const daily = dailyLearningFor(moduleTitle);

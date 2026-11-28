@@ -1,5 +1,14 @@
 # Roadmap
 
+## Current request: finish remaining lessons and continuation
+- [x] Expand the remaining 292 modules across 38 programmes with fixed lesson-specific reading assignments and 38 substantive course introductions; all 333 published modules now have expanded education, with original lesson positions and genuine practices retained
+- [x] Correct categorical legacy anxiety claims that could encourage ignoring real danger
+- [x] Fix lazy page-save requests and serialise writes; signed-in course saved page index 1, reloaded and resumed that exact practice page through My programme
+- [x] Keep module selection on its own saved page and reset newly advanced modules to the first page
+- [x] 370 curriculum/continuation regressions passed; expanded anxiety, trauma and burnout lessons opened and advanced on tablet, phone checked without horizontal overflow or runtime errors; build OK
+- [ ] Stripe account-holder practice/identity and bank details (must be entered by the account holder in Finish setup)
+- [ ] Specialist individual editorial/clinical review (requires a qualified reviewer; expanded readings and study notes are educational material, not claimed clinician-reviewed treatment)
+
 ## Current request: lessons, new-signup tours and visible billing
 - [x] Expand teaching, practice explanations and homework across all 41 days of the four daily courses; preserve lesson positions and real practices (remaining 333-module editorial scope is tracked below)
 - [x] Update welcome tours and limit them to new post-release signups once only; signed-in temporary client saw welcome, skipped it and reload confirmed both persistent flags
@@ -7,14 +16,15 @@
 - [x] Resume Stripe setup; request required card/transfer capabilities together, use HTTPS returns, verify real onboarding opens at connect.stripe.com and app return checks status
 - [x] 88 focused regressions passed; latest build OK; signed-in billing checked at phone/tablet/computer sizes
 - [ ] Complete the therapist's Stripe identity, practice and bank details (requires the account holder; onboarding opens, no real payment made)
-- [ ] Confirm course continuation after browser reload end to end (deeper first/practice pages opened; reload returned to the course overview rather than the same practice page, so exact automatic resumption is not verified)
+- [x] Confirm course continuation after browser reload end to end: My programme lists the started course; choosing it resumes the exact saved lesson page, verified through the UI and owned progress record
 
 ## Current request: comprehensive wellbeing learning and smoother support
 - [x] Shared guided Moments: visible instruction time/narration advances automatically; timed practice, writing and choices remain distinct; feeling worse offers stopping and human support
 - [x] Quick check-in no longer prescribes breathing for good/calm days; full check-in journal/AI destinations retain actual words
 - [x] 36-area Library map with four authored themes per area, 36 new readers, searchable content and exact topic links
 - [x] Expand the opening educational page of 49 explicitly matched module topics using referenced readings, without moving saved lesson positions; educational pages have no manufactured exercise
-- [ ] Rewrite every remaining programme lesson individually and complete specialist clinical review (not completed in this batch; 333 published modules were found, and a safe complete editorial review cannot be inferred from shared readings)
+- [x] Expand education across all 333 published modules using authored daily teaching, fixed lesson-level readings and course-specific introductions; preserve the real practices and reference citations
+- [ ] Complete individual specialist editorial/clinical review of the programme material (qualified reviewer required; expanded educational readings do not constitute clinical sign-off)
 - [x] Repair Stability Sprint auth refresh and first-unfinished-day resume; signed-in start/save/reload and exact writing read-back verified
 - [x] Fourteen rotating daily-moment email subjects/headings; sender deployed, no real-user test emails sent
 - [x] 65 focused regressions passed; phone Moment, reader and Sprint flow verified, tablet Library checked, no runtime errors
