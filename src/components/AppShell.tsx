@@ -48,7 +48,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <SubscriptionProvider>
         <TooltipProvider>
           <LanguageSync />
-          {children}
+          <div className="app-page-surfaces contents">{children}</div>
           <Suspense fallback={null}>
             <AppShellAdornments />
           </Suspense>

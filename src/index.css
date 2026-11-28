@@ -475,6 +475,25 @@
   @keyframes unfold-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .unfold { animation: none; } }
 
+  /* Page-level frames fill the available tablet and desktop width. Inner
+     reading passages, individual controls and portalled dialogs stay bounded. */
+  @media (min-width: 768px) {
+    .app-page-surfaces main,
+    .app-page-surfaces main > div[class*="max-w-"],
+    .app-page-surfaces main > section[class*="max-w-"],
+    .app-page-surfaces .min-h-screen > div[class*="max-w-"]:not([role="dialog"]),
+    .moment-content > div[class*="max-w-"] {
+      max-width: none;
+      width: 100%;
+    }
+  }
+  .moment-content h1 { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+  .moment-content textarea, .moment-content input { min-width: 0; }
+  .moment-content [aria-label="Steps"] { flex-wrap: wrap; row-gap: 0.5rem; }
+  @media (max-height: 740px) {
+    .moment-content .min-h-\[420px\], .moment-content .min-h-\[340px\] { min-height: 260px; }
+  }
+
   /* Typography conventions */
   .h-italic-gold {
     font-family: var(--font-display);

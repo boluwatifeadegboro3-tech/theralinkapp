@@ -477,6 +477,13 @@
       "when": 1795895063412,
       "tag": "0067_preserve_therapist_approval_when_client_limit_reached",
       "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1795896538014,
+      "tag": "0068_invitation_signup_requires_explicit_acceptance",
+      "breakpoints": true
     }
   ]
 }

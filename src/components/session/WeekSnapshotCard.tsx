@@ -13,9 +13,11 @@ import { addSessionTopic, SESSION_TOPICS_CHANGED, SESSION_TOPIC_MAX } from '@/li
 const dayName = (iso: string) => new Date(iso).toLocaleDateString(undefined, { weekday: 'long' });
 
 /** "Before your next session": the client's own week, built only from what they logged. */
-export function WeekSnapshotCard() {
+export function WeekSnapshotCard({ connectionId }: { connectionId?: string } = {}) {
   const { user } = useAuth();
-  const { hasTherapist, therapistClientId } = useLinkedTherapist();
+  const linked = useLinkedTherapist();
+  const therapistClientId = connectionId ?? linked.therapistClientId;
+  const hasTherapist = Boolean(connectionId) || linked.hasTherapist;
   const qc = useQueryClient();
   const { toast } = useToast();
   const [topic, setTopic] = useState('');

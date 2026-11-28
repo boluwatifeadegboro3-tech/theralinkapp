@@ -15,7 +15,6 @@ import { FocusHeroCard } from '@/components/dashboard/premium/FocusHeroCard';
 import { isEveningHour } from '@/lib/checkInNextSteps';
 import { EveningWindDownCard } from '@/components/dashboard/premium/EveningWindDownCard';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
-import { FromTherapistCard } from '@/components/dashboard/premium/FromTherapistCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
@@ -40,7 +39,6 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
-import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
@@ -357,15 +355,11 @@ export default function Dashboard() {
                   {hasTherapist ? (
                     <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
                       <NextVideoCallCard />
-                      <PageErrorBoundary>
-                        <FromTherapistCard />
-                      </PageErrorBoundary>
                       {hasSuggestionRail && (
                         <PageErrorBoundary>
                           <TherapistSuggestionCard />
                         </PageErrorBoundary>
                       )}
-                      <PageErrorBoundary><WeekSnapshotCard /></PageErrorBoundary>
                     </section>
                   ) : !therapistLinkLoading ? (
                     <Link

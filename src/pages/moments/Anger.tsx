@@ -103,7 +103,7 @@ export default function Anger() {
       />
 
       {!done && nextStep && (
-        <div className="relative z-10 pt-4 px-6">
+        <div className="relative z-10 pt-4">
           <p className="text-[12.5px] text-center mb-1.5" style={{ color: 'hsl(var(--forest) / 0.65)' }}>
             {t('anger.stepProgress', 'Step {{current}} of {{total}}', {
               current: STEPS.indexOf(nextStep) + 1,
@@ -124,10 +124,10 @@ export default function Anger() {
       <AnimatePresence mode="wait">
       {nextStep === 'move' && (
         <SoftTransition key="move" intent="crisis" className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-2">
-          <h1 className="text-[26px] leading-tight font-light mb-2 px-6" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}>
+          <h1 className="leading-tight font-light mb-2" style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}>
             {t('anger.moveHeading', 'Let the anger move through your body')}
           </h1>
-          <p className="text-[14px] mb-6 px-8 max-w-sm" style={{ color: 'hsl(var(--forest) / 0.8)' }}>
+          <p className="text-[14px] mb-6" style={{ color: 'hsl(var(--forest) / 0.8)' }}>
             {t('anger.moveIntro', 'For 90 seconds, follow each prompt below. The anger has somewhere to go, so it does not have to come out at anyone.')}
           </p>
           {!moveDone && !moveStopped && (
@@ -171,9 +171,7 @@ export default function Anger() {
 
       {nextStep === 'write' && (
         <SoftTransition key="write" intent="crisis" className="relative z-10 mt-3">
-          <p className="text-[12px] mb-3" style={{ color: 'hsl(var(--forest) / 0.75)' }}>
-            {t('anger.writeDisclaimer')}
-          </p>
+          <h1 className="font-display mb-4 text-forest">{t('anger.writeDisclaimer')}</h1>
           <textarea
             autoFocus
             value={vent}
@@ -182,7 +180,7 @@ export default function Anger() {
             rows={10}
             className="w-full rounded-2xl p-4 outline-none resize-none"
             style={{
-              background: 'hsl(var(--forest) / 0.95)',
+              background: 'hsl(var(--card))',
               color: 'hsl(var(--ink))',
               fontFamily: "var(--font-sans)",
             }}
@@ -210,12 +208,12 @@ export default function Anger() {
 
       {nextStep === 'underneath' && (
         <SoftTransition key="underneath" intent="crisis" className="relative z-10 mt-3">
-          <p
+          <h1
             className="text-[20px] italic mb-3"
             style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}
           >
             {t('anger.underneathHeading')}
-          </p>
+          </h1>
           <div className="space-y-2">
             {UNDERNEATH_WORDS.map((w) => (
               <Button

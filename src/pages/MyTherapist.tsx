@@ -29,6 +29,8 @@ import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 import { CopingPlanCard } from '@/components/coping/CopingPlanCard';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
+import { FromTherapistCard } from '@/components/dashboard/premium/FromTherapistCard';
+import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
 
@@ -552,7 +554,7 @@ export default function MyTherapist() {
       </header>
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
-        <div className="max-w-4xl mx-auto lg:mx-0 space-y-6">
+        <div className="w-full space-y-6">
         {/* My therapists — only when there is more than one active connection */}
         {connections.length > 1 && (
           <div>
@@ -662,6 +664,10 @@ export default function MyTherapist() {
           </CardContent>
         </Card>
 
+        <div className="grid min-w-0 gap-6 lg:grid-cols-2">
+          <FromTherapistCard therapistUserId={connection.therapistUserId} />
+          <WeekSnapshotCard connectionId={connection.connectionId} />
+        </div>
         {user && <SharedTreatmentPlanCard therapistUserId={connection.therapistUserId} clientUserId={user.id} />}
         <CopingPlanCard therapistUserId={connection.therapistUserId} />
         <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />

@@ -7,6 +7,7 @@ import { BookmarkCheck, PenLine, Dumbbell, Route, ArrowRight, ChevronDown } from
 import { useSavedWork, type SavedWorkItem } from '@/hooks/useSavedWork';
 import { DashboardCardSkeleton } from './DashboardCardSkeleton';
 import { riseIn } from '@/lib/motion';
+import { Button } from '@/components/ui/button';
 
 const KIND_ICON = (kind: SavedWorkItem['kind']) =>
   kind === 'track' ? Route : kind === 'journal' || kind === 'thought_challenge' ? PenLine : Dumbbell;
@@ -35,12 +36,12 @@ export function SavedWorkCard() {
     >
       <div className="flex items-center justify-between gap-2">
         <h2 id="saved-work-heading" className="text-[17px] font-semibold text-foreground">
-          <button type="button" aria-expanded={open} aria-controls="saved-work-list" onClick={() => setOpen(!open)}
-            className="flex items-center gap-2 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">
+          <Button variant="ghost" type="button" aria-expanded={open} aria-controls="saved-work-list" onClick={(event) => { event.stopPropagation(); setOpen(value => !value); }}
+            className="flex h-auto min-w-0 flex-wrap items-center justify-start gap-2 px-0 py-1 text-left text-[17px] font-semibold hover:bg-transparent">
             <BookmarkCheck className="h-5 w-5 text-forest" aria-hidden="true" /> {t('savedWorkCard.title')}
             {items.length > 0 && <span className="rounded-full bg-forest/10 px-2 py-0.5 text-[12px] font-medium tabular-nums text-forest">{items.length}</span>}
             <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-          </button>
+          </Button>
         </h2>
         {items.length > 0 && (
           <Link to="/saved" className="text-[13px] font-medium text-forest underline-offset-4 hover:underline">

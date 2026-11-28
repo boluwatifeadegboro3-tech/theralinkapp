@@ -40,7 +40,6 @@ type UI =
   | { kind: 'accepted'; invite: VerifyRow }
   | { kind: 'declined'; invite: VerifyRow };
 
-const PENDING_KEY = 'theralink_pending_invite_token';
 
 function firstRow<T>(value: T | T[] | null | undefined): T | null {
   if (!value) return null;
@@ -94,8 +93,7 @@ export default function Invitation() {
       if (error || !data || (Array.isArray(data) && data.length === 0)) {
         // Fall back to the legacy therapist_invite_tokens flow (used by
         // send-external-client-invite / invite-or-attach-client / respond-
-        // session-request). If the token exists there, auto-accept for the
-        // signed-in user and route into the connection.
+        // session-request). Legacy links also require explicit acceptance.
         const { data: legacy } = await supabase.rpc('lookup_invite_token', { p_token: token });
         const legacyRow = Array.isArray(legacy) && legacy.length > 0 ? legacy[0] : null;
         if (!legacyRow) { setUi({ kind: 'not-found' }); return; }
@@ -111,19 +109,13 @@ export default function Invitation() {
           return;
         }
         if (!user) { setUi({ kind: 'login-required', invite: buildLegacyInvite(legacyRow) as VerifyRow }); return; }
-        // Auto-accept for the signed-in user (legacy tokens are not email-scoped).
-        const { error: acceptErr } = await supabase.rpc('accept_invite_token', { p_token: token });
-        if (acceptErr) {
-          if ((acceptErr as any).code === '23505' || acceptErr.message?.includes('already')) {
-            navigate('/my-therapist', { replace: true });
-            return;
-          }
-          setUi({ kind: 'not-found' });
+        const invite = buildLegacyInvite(legacyRow) as VerifyRow;
+        if (legacyRow.therapist_user_id === user.id) {
+          clearPendingInvite();
+          setUi({ kind: 'sender-view', invite });
           return;
         }
-        clearPendingInvite();
-        toast({ title: t('invitationPage.connectedToastTitle'), description: t('invitationPage.connectedToastDescription') });
-        navigate('/my-therapist', { replace: true });
+        setUi({ kind: 'ready', invite });
         return;
       }
       const invite = firstRow(data) as VerifyRow;
@@ -153,26 +145,6 @@ export default function Invitation() {
       if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
         setUi({ kind: 'email-mismatch', invite }); return;
       }
-      const pendingToken = sessionStorage.getItem(PENDING_KEY) || localStorage.getItem(PENDING_KEY);
-      // Auto-accept if we returned here via ?auto=1 after signup/signin, OR if
-      // the user is already signed in with the matching email (no manual click
-      // needed for the invitation flow to complete).
-      const shouldAutoAccept = (pendingToken === token && new URLSearchParams(window.location.search).get('auto') === '1') || pendingToken === token;
-      if (shouldAutoAccept) {
-
-        setUi({ kind: 'busy', invite });
-        const { data: acceptData, error: acceptErr } = await supabase.rpc('accept_client_invitation', { _token: token });
-        const result = (acceptData ?? {}) as { ok?: boolean; error?: string };
-        if (!acceptErr && result.ok) {
-          clearPendingInvite();
-          void import('@/lib/activationAnalytics')
-            .then(({ fireActivation }) => fireActivation('therapist_invite_accepted', user?.id, { auto: true }))
-            .catch(() => {/* non-critical: never surfaces to the person accepting */});
-          toast({ title: t('invitationPage.connectedToastTitle'), description: t('invitationPage.connectedToastDescription') });
-          navigate('/my-therapist', { replace: true });
-          return;
-        }
-      }
       setUi({ kind: 'ready', invite });
     })();
   }, [token, user, authLoading, navigate, toast]);
@@ -181,8 +153,11 @@ export default function Invitation() {
     if (ui.kind !== 'ready') return;
     const invite = ui.invite;
     setUi({ kind: 'busy', invite });
-    const { data, error } = await supabase.rpc('accept_client_invitation', { _token: token });
-    const result = (data ?? {}) as { ok?: boolean; error?: string };
+    const legacy = invite.invitation_id === 'legacy';
+    const { data, error } = legacy
+      ? await supabase.rpc('accept_invite_token', { p_token: token })
+      : await supabase.rpc('accept_client_invitation', { _token: token });
+    const result: { ok?: boolean; error?: string } = legacy ? { ok: !error } : (data ?? {}) as { ok?: boolean; error?: string };
     if (error || !result.ok) {
       const descByCode: Record<string, string> = {
         expired: t('invitationPage.errorExpired'),
@@ -213,6 +188,11 @@ export default function Invitation() {
   const handleDecline = async () => {
     if (ui.kind !== 'ready') return;
     const invite = ui.invite;
+    if (invite.invitation_id === 'legacy') {
+      clearPendingInvite();
+      setUi({ kind: 'declined', invite });
+      return;
+    }
     setUi({ kind: 'busy', invite });
     const { data, error } = await supabase.rpc('decline_client_invitation', { _token: token });
     const result = (data ?? {}) as { ok?: boolean; error?: string };
@@ -318,7 +298,7 @@ export default function Invitation() {
                   <>{t('invitationPage.signInPromptNoEmail')}</>
                 )}
               </p>
-                <Button className="w-full" onClick={() => navigate(`/auth?mode=signup&redirect=/invite/${token}?auto=1`)}>
+                <Button className="w-full" onClick={() => navigate(`/auth?mode=signup&redirect=${encodeURIComponent(`/invite/${token}`)}`)}>
                   {t('invitationPage.createAccountOrSignIn')}
               </Button>
             </InviteHeader>

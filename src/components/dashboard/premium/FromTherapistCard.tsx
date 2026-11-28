@@ -12,7 +12,7 @@ type Homework = AssignmentDestination & { id: string; status: string; due_date: 
 
 /** Between-sessions card: real open homework from the person's therapist and
  * their next session. With nothing assigned it says so plainly. */
-export function FromTherapistCard() {
+export function FromTherapistCard({ therapistUserId }: { therapistUserId?: string } = {}) {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [items, setItems] = useState<Homework[] | null>(null);
@@ -20,16 +20,17 @@ export function FromTherapistCard() {
   useEffect(() => {
     if (!user) return;
     let alive = true;
-    supabase
+    let query = supabase
       .from('therapist_assignments')
       .select('id, title, instructions, assignment_type, assignment_id, suggestion_type, suggestion_target, resource_url, status, due_date')
       .eq('client_id', user.id)
       .neq('status', 'completed')
       .order('created_at', { ascending: false })
-      .limit(2)
-      .then(({ data }) => { if (alive) setItems((data as Homework[]) ?? []); });
+      .limit(2);
+    if (therapistUserId) query = query.eq('therapist_id', therapistUserId);
+    query.then(({ data }) => { if (alive) setItems((data as Homework[]) ?? []); });
     return () => { alive = false; };
-  }, [user]);
+  }, [user, therapistUserId]);
 
   return (
     <section data-tour="between-sessions" className="h-full rounded-3xl border border-border/70 bg-card p-5 md:p-6">

@@ -169,7 +169,7 @@ export default function CantSleep() {
           before anything's started, so changing your mind mid-way (e.g.
           breath isn't working tonight) doesn't mean finishing it first. */}
       {!done && tool && (
-        <div className="flex items-center justify-center gap-2 mt-3" aria-label="Steps">
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-3" aria-label="Steps">
           {TOOLS.map((tl, i) => {
             const isNow = tl.id === tool;
             const isDone = completed.includes(tl.id);

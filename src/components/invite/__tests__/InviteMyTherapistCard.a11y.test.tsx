@@ -20,7 +20,8 @@ describe('InviteMyTherapistCard', () => {
     await screen.findByText('Dr Lee');
     for (const item of SHARED_WITH_INVITED_THERAPIST) expect(screen.getByText(item)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Their email'), { target: { value: 'a@b.com' } });
-    const review = screen.getByRole('button', { name: /review sharing agreement/i });
+    const review = screen.getByRole('button', { name: /review sharing choice/i });
+    fireEvent.click(screen.getByText('What full-history access includes'));
     expect(review).toBeEnabled();
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -156,15 +156,6 @@ export default function Overwhelmed() {
             {t('overwhelmed.backToList')}
           </button>
         )}
-        {step !== 'parked' && (
-          <MomentStepCounter
-            step={step === 'settle' ? 1 : step === 'plan' ? 3 : 2}
-            total={3}
-            color="hsl(var(--ink-soft))"
-            trackColor="hsl(var(--sage) / 0.15)"
-            fillColor="hsl(var(--sage))"
-          />
-        )}
         <h1
           className="text-[30px] font-medium leading-[1.1] tracking-tight"
           style={{ fontFamily: "var(--font-display)", color: INK }}
@@ -190,6 +181,15 @@ export default function Overwhelmed() {
           <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
             {t('overwhelmed.offloadSubtitle')}
           </p>
+        )}
+        {step !== 'parked' && (
+          <MomentStepCounter
+            step={step === 'settle' ? 1 : step === 'plan' ? 3 : 2}
+            total={3}
+            color="hsl(var(--ink-soft))"
+            trackColor="hsl(var(--sage) / 0.15)"
+            fillColor="hsl(var(--sage))"
+          />
         )}
       </div>
 
@@ -234,7 +234,7 @@ export default function Overwhelmed() {
                   value={v}
                   onChange={(e) => update(i, e.target.value)}
                   placeholder={t('overwhelmed.placeholder')}
-                  className="flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-40"
+                  className="min-w-0 flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-40"
                   style={{ color: 'hsl(var(--ink))' }}
                 />
               </div>

@@ -55,10 +55,10 @@ export function MomentChrome({ children }: MomentChromeProps) {
         initial={reduce ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col px-6 pb-6 text-center [&_h1]:text-[32px] [&_h1]:leading-[1.15] [&_h1]:text-forest"
+        className="moment-content relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col px-6 pb-6 md:max-w-none md:px-10 lg:px-12 text-center [&_h1]:text-[32px] [&_h1]:leading-[1.15] [&_h1]:text-forest"
       >
         {photo && (
-          <div className="relative mb-5 h-24 w-full shrink-0 overflow-hidden rounded-2xl sm:h-28" aria-hidden="true">
+          <div className="relative mb-5 h-24 w-full shrink-0 overflow-hidden rounded-2xl sm:h-28 md:h-36" aria-hidden="true">
             <motion.img
               src={photo}
               alt=""
@@ -77,7 +77,7 @@ export function MomentChrome({ children }: MomentChromeProps) {
         {children}
       </motion.main>
 
-      <div className="relative z-10 mx-auto w-full max-w-md shrink-0 px-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="relative z-10 mx-auto w-full max-w-md md:max-w-none shrink-0 px-6 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="pt-2 text-center">
           <Link
             to="/get-help"

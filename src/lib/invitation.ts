@@ -9,9 +9,8 @@
 //   - refreshes and switching auth methods mid-flow
 //
 // After the user signs in, the auth listener calls consumePendingInvite() once
-// which invokes attach_pending_invite_after_signup() server-side. That RPC is
-// idempotent and handles both the new client_invitations table and the legacy
-// therapist_invite_tokens table.
+// which validates the pending invitation server-side without accepting it.
+// Stored links provide navigation continuity only; consent is an explicit click.
 
 import { supabase } from '@/integrations/supabase/client';
 
@@ -40,7 +39,7 @@ export function clearPendingInvite() {
 }
 
 export type AttachResult =
-  | { status: 'accepted' | 'already'; therapist_user_id?: string }
+  | { status: 'pending' | 'accepted' | 'already'; therapist_user_id?: string }
   | { status: 'invalid' | 'expired' | 'email_mismatch' | 'unauthenticated' | 'error' };
 
 /**
@@ -62,7 +61,7 @@ export async function consumePendingInvite(): Promise<AttachResult | null> {
     }
     const result = (data ?? {}) as AttachResult;
     // Clear on any terminal outcome (accepted, already, invalid, expired, mismatch)
-    if (result.status && result.status !== 'unauthenticated' && result.status !== 'error') {
+    if (result.status && result.status !== 'pending' && result.status !== 'unauthenticated' && result.status !== 'error') {
       clearPendingInvite();
     }
     return result;

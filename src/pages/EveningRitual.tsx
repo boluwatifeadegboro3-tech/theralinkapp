@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -11,39 +10,29 @@ import { toast } from '@/hooks/use-toast';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { UnsavedChangesDialog } from '@/components/common/UnsavedChangesDialog';
-
-const getSteps = (t: TFunction) => [
-  {
-    id: 'arrived',
-    eyebrow: t('eveningRitualPage.steps.arrived.eyebrow'),
-    title: t('eveningRitualPage.steps.arrived.title'),
-    helper: t('eveningRitualPage.steps.arrived.helper'),
-    placeholder: t('eveningRitualPage.steps.arrived.placeholder'),
-  },
-  {
-    id: 'soft',
-    eyebrow: t('eveningRitualPage.steps.soft.eyebrow'),
-    title: t('eveningRitualPage.steps.soft.title'),
-    helper: t('eveningRitualPage.steps.soft.helper'),
-    placeholder: t('eveningRitualPage.steps.soft.placeholder'),
-  },
-  {
-    id: 'tomorrow',
-    eyebrow: t('eveningRitualPage.steps.tomorrow.eyebrow'),
-    title: t('eveningRitualPage.steps.tomorrow.title'),
-    helper: t('eveningRitualPage.steps.tomorrow.helper'),
-    placeholder: t('eveningRitualPage.steps.tomorrow.placeholder'),
-  },
-];
+import { useSearchParams } from 'react-router-dom';
+import { eveningClosureSteps } from '@/lib/eveningClosure';
+import { markEveningDone } from '@/lib/eveningWindDown';
+import { useEveningFocusAreas } from '@/hooks/useEveningFocusAreas';
+import { BrandLoader } from '@/components/BrandLoader';
 
 export default function EveningRitual() {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
-  const STEPS = getSteps(t);
+  const focuses = useEveningFocusAreas();
+  const [params] = useSearchParams();
+  const STEPS = eveningClosureSteps(focuses.data?.life_experiences, focuses.data?.custom_focus_areas, params.get('pause')).map(item => ({
+    ...item,
+    eyebrow: t(`eveningClosure.${item.id}.eyebrow`, item.eyebrow),
+    title: t(`eveningClosure.${item.id}.title`, item.title),
+    helper: t(`eveningClosure.${item.id}.helper`, item.helper),
+    placeholder: t(`eveningClosure.${item.id}.placeholder`, item.placeholder),
+    label: t(`eveningClosure.${item.id}.label`, item.label),
+  }));
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<string[]>(['', '', '']);
+  const [answers, setAnswers] = useState<string[]>(() => STEPS.map(() => ''));
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
   const [savedToHistory, setSavedToHistory] = useState(false);
@@ -65,17 +54,14 @@ export default function EveningRitual() {
     if (!user) return;
     // Store the person's own words, not the questions. Short labels keep the
     // entry readable in history without turning it into a transcript.
-    const LABELS = [
-      t('eveningRitualPage.labels.arrived'),
-      t('eveningRitualPage.labels.soft'),
-      t('eveningRitualPage.labels.tomorrow'),
-    ];
-    const composed = STEPS.map((_, i) => (answers[i]?.trim() ? `${LABELS[i]}: ${answers[i].trim()}` : null))
+    const composed = STEPS.map((item, i) => (answers[i]?.trim() ? `${item.label}: ${answers[i].trim()}` : null))
       .filter(Boolean)
       .join('\n\n');
     if (!composed) {
       // Nothing written across all three steps — there's nothing to save.
       setDone(true);
+      guard.allowNavigation();
+      markEveningDone(user.id);
       redirectTimerRef.current = setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
       return;
     }
@@ -87,7 +73,7 @@ export default function EveningRitual() {
       reflection_text: composed,
       free_text: composed,
       opening_answer: answers[0]?.trim() || null,
-      one_sentence: answers[2]?.trim() || null,
+      one_sentence: answers[STEPS.length - 1]?.trim() || null,
       feeling_tags: ['evening_ritual'],
       mood_int: null,
       stress_int: null,
@@ -108,6 +94,8 @@ export default function EveningRitual() {
     }
     toast({ title: t('eveningRitualPage.saved') });
     setDone(true);
+    guard.allowNavigation();
+    markEveningDone(user.id);
     setSavedToHistory(true);
     redirectTimerRef.current = setTimeout(() => navigate('/dashboard', { replace: true }), 2200);
   };
@@ -155,6 +143,7 @@ export default function EveningRitual() {
     );
   }
 
+  if (focuses.isLoading) return <div className="flex min-h-screen items-center justify-center"><BrandLoader /></div>;
   const s = STEPS[step];
 
   return (
@@ -166,8 +155,9 @@ export default function EveningRitual() {
           {t('eveningRitualPage.back')}
         </Button>
       </header>
-      <main className="flex-1 flex items-center justify-center px-5">
-        <div className="w-full max-w-md space-y-6">
+      <main className="flex-1 flex items-center justify-center px-5 py-8 md:px-10">
+        <div className="w-full max-w-md md:max-w-none space-y-6">
+          <p className="text-sm text-muted-foreground">{t('eveningRitualPage.stepProgress', { current: step + 1, total: STEPS.length, defaultValue: 'Step {{current}} of {{total}}' })}</p>
           <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{s.eyebrow}</p>
           <h1 className="font-display font-light text-2xl md:text-3xl text-foreground leading-tight tracking-tight">
             {s.title}
@@ -190,14 +180,14 @@ export default function EveningRitual() {
           />
 
           <div className="flex items-center justify-between pt-2">
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={next}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               disabled={saving}
             >
               {t('eveningRitualPage.skip')}
-            </button>
+            </Button>
             <Button onClick={next} disabled={saving} className="rounded-full px-6">
               {step === STEPS.length - 1 ? (saving ? t('eveningRitualPage.closing') : t('eveningRitualPage.closeTheDay')) : t('eveningRitualPage.next')}
               {step < STEPS.length - 1 && <ArrowRight className="h-4 w-4 ml-1.5" />}

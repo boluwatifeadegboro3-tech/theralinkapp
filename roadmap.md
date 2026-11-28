@@ -1,5 +1,15 @@
 # Roadmap
 
+## Current request: organise Moments and full-width care screens
+- [x] Organise all Moment step layouts and preserve practice/saving behaviour
+- [x] Keep therapist invitations pending until the recipient explicitly accepts
+- [x] Remove the three wellbeing sections from therapist client overview only
+- [x] Keep dashboard folded cards independent; move therapist work and session preparation to My Therapist
+- [x] Explain optional full-history sharing clearly without removing informed consent
+- [x] Use the available tablet/computer width across screens
+- [x] Tailor evening closure to chosen focus areas without turning it into problem-solving
+- [x] 56 focused regressions passed; signed-in invitation stayed pending until Accept, therapist sections moved, focus-aware evening writing saved/read back; all 34 Moments opened, phone/tablet controls fit, eight main pages used full available width; build OK
+
 ## Selected security fixes (Nov 28, 19:41)
 - [x] Keep courses free; remove the obsolete subscription gate
 - [x] Validate check-in exclusion identifiers and keep them out of instructions

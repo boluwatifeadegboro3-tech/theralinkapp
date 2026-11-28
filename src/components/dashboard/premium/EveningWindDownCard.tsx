@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Moon, ArrowRight } from 'lucide-react';
 import { isEveningHour } from '@/lib/checkInNextSteps';
-import { eveningOptions, isEveningDone, markEveningDone, type TodayCheckInSignal } from '@/lib/eveningWindDown';
+import { eveningOptions, isEveningDone, type TodayCheckInSignal } from '@/lib/eveningWindDown';
+import { useEveningFocusAreas } from '@/hooks/useEveningFocusAreas';
+import { normaliseLifeExperiences } from '@/lib/lifeExperiences';
+import { Button } from '@/components/ui/button';
 
 interface Props {
   now?: Date;
@@ -16,6 +19,8 @@ interface Props {
 export function EveningWindDownCard({ now = new Date(), userId, nickname, todayCheckIn }: Props) {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
+  const { data: focuses } = useEveningFocusAreas();
+  const focusGroups = normaliseLifeExperiences(focuses?.life_experiences);
   const [done] = useState(() => (userId ? isEveningDone(userId, now) : false));
   if (!isEveningHour(now.getHours())) return null;
 
@@ -49,13 +54,13 @@ export function EveningWindDownCard({ now = new Date(), userId, nickname, todayC
         {t('evening.title', 'Close the day gently')}
       </h2>
       <p className="mt-1 text-caption text-muted-foreground">
-        {t('evening.oneIsEnough', 'Pick just one. That is enough for tonight.')}
+        {focusGroups.length ? t('evening.focusClosure', 'A quiet ending around the areas you chose, without more work on them tonight.') : t('evening.oneIsEnough', 'Pick just one. That is enough for tonight.')}
       </p>
       <ul className="mt-4 space-y-2">
         {options.map((o) => (
           <li key={o.id}>
-            <button type="button" onClick={() => { if (userId) markEveningDone(userId, now); navigate(o.route); }}
-              className="group flex w-full items-center gap-3 rounded-2xl border border-card-border/70 px-4 py-3 text-left transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Button variant="outline" type="button" onClick={() => navigate(o.route)}
+              className="group flex h-auto w-full items-center gap-3 whitespace-normal rounded-2xl border-card-border/70 px-4 py-3 text-left hover:bg-muted/60">
               <span className="min-w-0 flex-1">
                 <span className="block text-label font-medium text-foreground">{t(`evening.${o.id}.title`, o.title)}</span>
                 <span className="block text-caption text-muted-foreground">
@@ -63,7 +68,7 @@ export function EveningWindDownCard({ now = new Date(), userId, nickname, todayC
                 </span>
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-forest transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

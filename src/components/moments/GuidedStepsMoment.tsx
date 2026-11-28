@@ -227,10 +227,10 @@ export function GuidedStepsMoment({
                     </span>
                     <div className="min-w-0 flex-1">
                       <h2 className="font-display text-[19px] leading-snug text-foreground">{current.label}</h2>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{current.body}</p>
-                      <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening && !paused} onStart={() => setListening(true)} onEnded={() => { if (!pausedRef.current && canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, false); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
                     </div>
                   </div>
+                  <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{current.body}</p>
+                  <ListenToGuide compact key={`listen-${stage}`} autoPlay={listening && !paused} onStart={() => setListening(true)} onEnded={() => { if (!pausedRef.current && canAdvanceAfterNarration(current.kind, current.durationSeconds)) advance(stage, false); }} guideId={`moment-${momentId}-${stage}`.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80)} text={`${current.label}. ${current.body}`} />
 
                   {current.kind === 'breath' && (
                     <div className="mt-6 flex flex-col items-center">

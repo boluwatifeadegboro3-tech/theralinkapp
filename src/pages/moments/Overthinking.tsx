@@ -87,6 +87,11 @@ export default function Overthinking() {
     <MomentChrome
       background="linear-gradient(180deg, #3a2413 0%, #4d3118 55%, #35210f 100%)"
     >
+      {phase !== 'done' && <header className="pt-4 pb-2">
+          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
+            {t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em>
+          </h1>
+      </header>}
       <AnimatePresence mode="wait">
       {phase === 'capture' && (
         <SoftTransition key="capture" intent="crisis" className="pt-4 pb-10">
@@ -94,9 +99,6 @@ export default function Overthinking() {
             {t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })}
           </p>
           <Progress value={(1 / 3) * 100} className="h-1 mb-3 bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 1, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
-          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
-            {t('overthinking.headingPlain')} <em>{t('overthinking.headingEmphasis')}</em>
-          </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
             {t('overthinking.subtitle')}
           </p>
@@ -186,7 +188,7 @@ export default function Overthinking() {
             </div>
           )}
           <p className="text-[11px] uppercase mb-1.5" style={{ color: SOFT, letterSpacing: '2px' }}>{t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} · {t('overthinking.circuitBreakLabel')}</p>
-          <Progress value={(2 / 3) * 100} className="h-1 mb-4 w-full max-w-[200px] bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
+          <Progress value={(2 / 3) * 100} className="h-1 mb-4 w-full bg-[hsl(var(--forest) / 0.12)]" aria-label={t('overthinking.stepOf', { n: 2, total: 3, defaultValue: 'Step {{n}} of {{total}}' })} />
           <p className="text-[26px] italic" style={{ fontFamily: "var(--font-display)", color: CREAM }}>
             {BREAK_STEPS[stepIdx]}
           </p>

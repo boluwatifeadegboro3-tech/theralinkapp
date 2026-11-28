@@ -101,7 +101,7 @@ export default function Grief() {
         </div>
       </div>
 
-      <div className="pt-4 pb-3 relative z-10 pr-16">
+      <div className="pt-4 pb-3 relative z-10">
         <h1
           className="text-[28px] italic font-medium leading-tight"
           style={{ fontFamily: "var(--font-display)", color: 'hsl(var(--forest))' }}

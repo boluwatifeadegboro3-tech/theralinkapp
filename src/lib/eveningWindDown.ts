@@ -46,7 +46,7 @@ const ORDER: Record<EveningLead, EveningOptionId[]> = {
 };
 
 export function eveningOptions(checkIn: TodayCheckInSignal | null | undefined): EveningOption[] {
-  return ORDER[eveningLead(checkIn)].map((id) => EVENING_OPTIONS[id]);
+  return ORDER[eveningLead(checkIn)].map((id) => ({ ...EVENING_OPTIONS[id], route: `/ritual/evening?pause=${id}` }));
 }
 
 /* One finished option is enough for tonight; remembered per person per evening. */
