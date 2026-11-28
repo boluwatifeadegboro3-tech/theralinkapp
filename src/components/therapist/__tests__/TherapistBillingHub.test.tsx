@@ -2,14 +2,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'jest-axe';
 import { fireEvent, render, screen, waitFor } from '@/test/test-utils';
 
-const { download, upsert } = vi.hoisted(() => ({ download: vi.fn(async (_input: unknown) => undefined), upsert: vi.fn(async () => ({ error: null })) }));
+const { download, upsert, invoke, payment } = vi.hoisted(() => ({ download: vi.fn(async (_input: unknown) => undefined), upsert: vi.fn(async () => ({ error: null })), invoke: vi.fn(async () => ({ data: { paid: true }, error: null })), payment: { unpaid: false } }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'therapist-1' }, profile: { nickname: 'Therapist' } }) }));
 vi.mock('@/lib/generateSuperbillPdf', () => ({ generateSuperbillPdf: download }));
 vi.mock('../settings/CardPaymentsCard', () => ({ CardPaymentsCard: () => <div>Card payments</div> }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {
+  functions: { invoke },
   from: (table: string) => {
     const billing = { practice_name: 'Example Practice', npi: null, license_number: 'REG-100', license_state: 'UK', taxonomy_code: null, practice_address: 'Practice address', practice_phone: null };
-    const data = table === 'session_charges' ? [{ id: 'charge-1', client_id: 'client-1', session_date: '2026-11-27', amount: 60, currency: 'gbp', paid_status: 'paid', cpt_code: null, diagnosis_code: null }] : table === 'profiles' ? { nickname: 'Client display name' } : billing;
+    const data = table === 'session_charges' ? [{ id: 'charge-1', client_id: 'client-1', session_date: '2026-11-27', amount: 60, currency: 'gbp', paid_status: payment.unpaid ? 'unpaid' : 'paid', cpt_code: null, diagnosis_code: null, stripe_checkout_session_id: 'cs_test' }] : table === 'profiles' ? { nickname: 'Client display name' } : billing;
     const builder = { select: () => builder, eq: () => builder, order: () => builder, limit: async () => ({ data, error: null }), maybeSingle: async () => ({ data, error: null }), upsert };
     return builder;
   },
@@ -18,6 +19,16 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: {
 import { TherapistBillingHub } from '../TherapistBillingHub';
 
 describe('visible superbills', () => {
+  it('checks an owned pending charge through server verification instead of self-marking it paid', async () => {
+    payment.unpaid = true;
+    try {
+      const { container } = render(<TherapistBillingHub />);
+      fireEvent.click(await screen.findByRole('button', { name: 'Check card payment' }));
+      await waitFor(() => expect(invoke).toHaveBeenCalledWith('pay-session-charge', { body: { action: 'verify', charge_id: 'charge-1' } }));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Check card payment' })).not.toBeDisabled());
+      expect(await axe(container)).toHaveNoViolations();
+    } finally { payment.unpaid = false; }
+  });
   it('shows an accessible sample and credential form without inventing a payment or diagnosis', async () => {
     const { container } = render(<TherapistBillingHub />);
     await screen.findByRole('button', { name: 'Download sample PDF' });

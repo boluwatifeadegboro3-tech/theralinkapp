@@ -1,5 +1,13 @@
 # Roadmap
 
+## Current request: workspace design preview and session payments
+- [x] Create a cleaner workspace image for approval; hold appearance changes until the user approves
+- [x] Apply the approved clean, stacked layout to real and sample workspaces; change arrangement only, not feature behaviour
+- [x] Expose client session charges in Workspace and payment records in Billing; preserve Stripe Connect direct charges
+- [x] Add therapist-owned payment verification, safe Checkout reuse, currency selection and failure recovery
+- [x] Run 20 payment/accessibility regressions; signed-in sample note edit/read-back, Billing Ready status, tablet overflow and live unowned-charge 404 verified
+- [ ] Complete a real client Checkout and read payment back in both consoles (no connected client/session charge in the available account; no real-money charge initiated)
+
 ## Current request: all app helpfulness feedback reaches admins
 - [x] Route explicit helpfulness answers from programmes, Toolkit, Moments, check-in follow-ups, Today's Focus and weekly reviews to Admin Feedback with feature identity; keep private journal and therapy text excluded
 - [x] Keep all product feedback in the Admin Console only, without email alerts; verify signed-in course/Toolkit submissions and admin search/read-back, including optional notes; remove test access and entries afterwards

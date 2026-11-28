@@ -16,6 +16,7 @@ import { SessionPrepTab } from './SessionPrepTab';
 import { BetweenSessionActivity } from './BetweenSessionActivity';
 import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
 import { WorkspaceSamplePreview } from './WorkspaceSamplePreview';
+import { SessionChargesCard } from './SessionChargesCard';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { ScheduleVideoModal, ChatWindow } from '@/components/communication';
@@ -26,7 +27,7 @@ import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, CalendarPlus,
-   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb
+   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Receipt
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
@@ -93,7 +94,7 @@ export function TherapistWorkspace({
   const [newGoal, setNewGoal] = useState('');
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
-  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity'>(initialTab || 'clinical');
+  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | 'payments'>(initialTab || 'clinical');
   useEffect(() => {
     if (initialTab) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- activeTab is independently settable by the tab UI, so this is a real state-correction sync (apply a caller-requested initial tab once), not derivable purely from props during render
@@ -313,17 +314,18 @@ export function TherapistWorkspace({
     { id: 'activity', label: t('workspace.tabs.activity'), icon: ClipboardList },
     { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
     { id: 'messages', label: 'Messages', icon: MessageCircle },
+    { id: 'payments', label: 'Session payments', icon: Receipt },
   ];
 
 
   return (
-    <div className="space-y-5 min-w-0">
+    <div className="space-y-6 min-w-0">
       {/* Header card: who you're working with, then every action for them in one tidy row */}
-      <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+      <div className="border-b border-border pb-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <ClipboardList className="h-5 w-5 text-primary" />
-            <h3 className="text-lg font-semibold text-foreground">{t('workspace.title')}</h3>
+            <h3 className="text-2xl font-semibold text-foreground">{t('workspace.title')}</h3>
             {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
           </div>
           <Select value={selectedClientId} onValueChange={handleClientChange}>
@@ -339,17 +341,21 @@ export function TherapistWorkspace({
             </SelectContent>
           </Select>
         </div>
-        <div className="mt-4 border-t border-border/70 pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-          <Button type="button" size="sm" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign}>
+        <div className="mt-4 flex items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold" aria-hidden="true">{(selectedClient?.profile.nickname || 'Client').slice(0, 2).toUpperCase()}</span>
+          <div><p className="text-lg font-semibold">{selectedClient?.profile.nickname || 'Client'}</p><p className="text-xs text-muted-foreground">Connected client</p></div>
+        </div>
+        <div className="mt-5 border-t border-border pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <Button type="button" size="sm" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign}>
             <ClipboardPlus className="h-3.5 w-3.5" /> {t('workspace.assign', 'Assign')}
           </Button>
-          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => setSuggestOpen(true)} disabled={!selectedClientId}>
+          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => setSuggestOpen(true)} disabled={!selectedClientId}>
             <Lightbulb className="h-3.5 w-3.5" /> {t('workspace.suggest', 'Suggest')}
           </Button>
-          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
+          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
             <CalendarPlus className="h-3.5 w-3.5" /> {t('workspace.schedule', 'Schedule')}
           </Button>
-          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs" onClick={() => {
+          <Button type="button" size="sm" variant="outline" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => {
             if (!joinableSession) return;
             navigate(`/session/${joinableSession.id}`);
           }} disabled={!joinableSession} title={joinableSession ? t('workspace.joinVideoRoom') : t('workspace.availableTenMinBefore')}>
@@ -357,7 +363,7 @@ export function TherapistWorkspace({
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" size="sm" variant="ghost" className="col-span-2 h-9 gap-1.5 rounded-full px-3 text-xs text-muted-foreground sm:col-span-1 sm:ml-auto" aria-label={t('workspace.showMoreOptionsAriaLabel')}>
+              <Button type="button" size="sm" variant="ghost" className="col-span-2 h-9 gap-1.5 rounded-md px-3 text-sm text-muted-foreground sm:col-span-1 sm:ml-auto" aria-label={t('workspace.showMoreOptionsAriaLabel')}>
                 <MoreHorizontal className="h-4 w-4" /> <span className="sm:hidden">{t('workspace.more', 'More')}</span>
               </Button>
             </DropdownMenuTrigger>
@@ -385,18 +391,18 @@ export function TherapistWorkspace({
         />
       )}
 
-      <div className="relative -mx-1">
-        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 bg-muted/60 border border-border rounded-xl p-1 overflow-x-auto scrollbar-hide pr-9 scroll-smooth">
+      <div className="relative">
+        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-3 border-b border-border overflow-x-auto scrollbar-hide pr-9 scroll-smooth">
           {tabs.map((tab) => (
             <Button
               key={tab.id}
               type="button"
               variant="ghost"
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`h-9 min-w-[100px] rounded-lg flex items-center gap-1.5 px-3 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`h-12 min-w-[100px] rounded-none border-b-2 flex items-center gap-1.5 px-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === tab.id
-                  ? 'bg-card text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'border-primary text-primary bg-transparent'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               <tab.icon className="h-3.5 w-3.5 shrink-0" />
@@ -423,9 +429,12 @@ export function TherapistWorkspace({
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className="space-y-6"
+          className="space-y-6 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0"
         >
       {/* Session Prep */}
+      {activeTab === 'payments' && user && selectedClientId && (
+        <SessionChargesCard key={selectedClientId} therapistId={user.id} clientId={selectedClientId} />
+      )}
       {activeTab === 'prep' && selectedClientId && (
         <SessionPrepTab
           activeClients={selectedClient ? [selectedClient] : []}
@@ -472,8 +481,8 @@ export function TherapistWorkspace({
 
       {/* Treatment Goals */}
       {activeTab === 'plan' && (
-        <div className="grid gap-5 xl:grid-cols-2">
-          <section className="min-w-0 rounded-2xl border border-border bg-card p-5">
+        <div className="flex flex-col gap-6">
+          <section className="min-w-0 border-b border-border pb-6">
             <div className="mb-4 flex items-start gap-3">
               <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                 <Target className="h-4 w-4 text-primary" strokeWidth={1.6} />
@@ -527,7 +536,7 @@ export function TherapistWorkspace({
             </div>
           </section>
 
-          <section className="min-w-0 rounded-2xl border border-border bg-card p-5">
+          <section className="min-w-0 border-b border-border pb-6">
             <div className="mb-4 flex items-start gap-3">
               <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="h-4 w-4 text-primary" strokeWidth={1.6} />
@@ -575,7 +584,7 @@ export function TherapistWorkspace({
 
       {/* Observations */}
       {activeTab === 'plan' && (
-        <section className="min-w-0 rounded-2xl border border-border bg-card p-5">
+        <section className="min-w-0 border-b border-border pb-6">
           <div className="mb-4 flex items-start gap-3">
             <span className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
               <BookOpen className="h-4 w-4 text-primary" strokeWidth={1.6} />

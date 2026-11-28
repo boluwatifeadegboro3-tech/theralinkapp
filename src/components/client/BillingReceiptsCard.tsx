@@ -60,7 +60,11 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
   useEffect(() => {
     if (!user || !paidParam) return;
     (async () => {
-      const { data } = await supabase.functions.invoke('pay-session-charge', { body: { action: 'verify', charge_id: paidParam } });
+      const { data, error } = await supabase.functions.invoke('pay-session-charge', { body: { action: 'verify', charge_id: paidParam } });
+      if (error) {
+        toast({ title: "Couldn't confirm payment yet", description: 'Your payment has not been repeated. Reload this page to try checking again.', variant: 'destructive' });
+        return;
+      }
       if (data?.paid) toast({ title: 'Payment received', description: 'Thank you. Your receipt now shows it as paid.' });
       const next = new URLSearchParams(searchParams);
       next.delete('paid');
@@ -71,18 +75,23 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
   }, [user, paidParam]);
 
   const payByCard = async (charge: SessionCharge) => {
+    const tab = window.open('', '_blank');
     setPaying(charge.id);
     const { data, error } = await supabase.functions.invoke('pay-session-charge', {
       body: { action: 'checkout', charge_id: charge.id, origin: window.location.origin },
     });
     setPaying(null);
     if (error || !data?.url) {
+      tab?.close();
       const body = await readFunctionError(error, data);
       const message = typeof body?.error === 'string' ? body.error : 'Please try again.';
       toast({ title: "Couldn't start the payment", description: message, variant: 'destructive' });
       return;
     }
-    window.location.assign(data.url as string);
+    if (tab && !tab.closed) {
+      tab.opener = null;
+      tab.location.href = data.url as string;
+    } else window.location.assign(data.url as string);
   };
 
   useEffect(() => {

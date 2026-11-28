@@ -133,7 +133,7 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
                 {[1, 2, 3].map((i) => <Skeleton key={i} className="h-10 w-full" />)}
               </div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="flex flex-col gap-5 divide-y divide-border [&>div]:pt-4 [&>div:first-child]:pt-0">
                 {/* Recent check-ins */}
                 <div className="space-y-2 min-w-0">
                   <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">

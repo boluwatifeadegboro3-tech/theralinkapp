@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import type { Database } from '@/integrations/supabase/types';
 
 type PaidStatus = 'unpaid' | 'paid' | 'waived';
 
@@ -55,6 +56,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
   const [saving, setSaving] = useState(false);
 
   const [amount, setAmount] = useState('');
+  const [currency, setCurrency] = useState('gbp');
   const [sessionDate, setSessionDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [cptCode, setCptCode] = useState<string>('none');
   const [diagnosisCode, setDiagnosisCode] = useState('');
@@ -63,7 +65,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
   const fetchCharges = async () => {
     setLoading(true);
     const { data, error } = await supabase
-      .from('session_charges' as any)
+      .from('session_charges')
       .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status, paid_via')
       .eq('therapist_id', therapistId)
       .eq('client_id', clientId)
@@ -99,15 +101,18 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
     if (!amount || Number.isNaN(parsedAmount) || parsedAmount < 0) return;
     setSaving(true);
     try {
-      const { error } = await supabase.from('session_charges' as any).insert({
+      const payload: Database['public']['Tables']['session_charges']['Insert'] = {
         therapist_id: therapistId,
         client_id: clientId,
         session_date: sessionDate,
         amount: parsedAmount,
+        currency,
         cpt_code: cptCode === 'none' ? null : cptCode,
         diagnosis_code: diagnosisCode.trim() || null,
         paid_status: paidStatus,
-      });
+        paid_via: paidStatus === 'paid' ? 'manual' : null,
+      };
+      const { error } = await supabase.from('session_charges').insert(payload);
       if (error) throw error;
       toast({ title: t('sessionCharges.saved') });
       setDialogOpen(false);
@@ -125,7 +130,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
     if (charge.paid_via === 'card') return;
     const next: PaidStatus = charge.paid_status === 'paid' ? 'unpaid' : 'paid';
     const { error } = await supabase
-      .from('session_charges' as any)
+      .from('session_charges')
       .update({ paid_status: next, paid_via: next === 'paid' ? 'manual' : null })
       .eq('id', charge.id);
     if (!error) {
@@ -168,9 +173,10 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
                       <p className="text-xs text-muted-foreground">{charge.cpt_code}</p>
                     )}
                   </div>
-                  <Badge
-                    variant={charge.paid_status === 'paid' ? 'secondary' : 'outline'}
-                    className="text-[10px] shrink-0 cursor-pointer gap-1"
+                  <Button
+                    type="button" variant="ghost" size="sm"
+                    disabled={charge.paid_via === 'card'}
+                    className="text-xs shrink-0 gap-1"
                     onClick={() => togglePaid(charge)}
                   >
                     {charge.paid_status === 'paid' && <Check className="h-3 w-3" />}
@@ -180,7 +186,7 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
                         ? t('sessionCharges.statusWaived')
                         : t('sessionCharges.statusUnpaid')}
                     {charge.paid_via === 'card' && ' · card'}
-                  </Badge>
+                  </Button>
                 </div>
               ))}
             </div>
@@ -195,17 +201,24 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label>{t('sessionCharges.amountLabel')}</Label>
-              <Input type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <Label htmlFor="charge-amount">{t('sessionCharges.amountLabel')}</Label>
+              <Input id="charge-amount" type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label>{t('sessionCharges.dateLabel')}</Label>
-              <Input type="date" value={sessionDate} onChange={(e) => setSessionDate(e.target.value)} />
+              <Label htmlFor="charge-currency">Currency</Label>
+              <Select value={currency} onValueChange={setCurrency}>
+                <SelectTrigger id="charge-currency"><SelectValue /></SelectTrigger>
+                <SelectContent>{['gbp', 'usd', 'eur', 'cad', 'aud'].map(value => <SelectItem key={value} value={value}>{value.toUpperCase()}</SelectItem>)}</SelectContent>
+              </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>{t('sessionCharges.cptLabel')}</Label>
+              <Label htmlFor="charge-date">{t('sessionCharges.dateLabel')}</Label>
+              <Input id="charge-date" type="date" value={sessionDate} onChange={(e) => setSessionDate(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="charge-cpt">{t('sessionCharges.cptLabel')}</Label>
               <Select value={cptCode} onValueChange={setCptCode}>
-                <SelectTrigger>
+                <SelectTrigger id="charge-cpt">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -217,13 +230,13 @@ export function SessionChargesCard({ therapistId, clientId }: SessionChargesCard
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>{t('sessionCharges.diagnosisLabel')}</Label>
-              <Input value={diagnosisCode} onChange={(e) => setDiagnosisCode(e.target.value)} />
+              <Label htmlFor="charge-diagnosis">{t('sessionCharges.diagnosisLabel')}</Label>
+              <Input id="charge-diagnosis" value={diagnosisCode} onChange={(e) => setDiagnosisCode(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label>{t('sessionCharges.paidStatusLabel')}</Label>
+              <Label htmlFor="charge-status">{t('sessionCharges.paidStatusLabel')}</Label>
               <Select value={paidStatus} onValueChange={(v) => setPaidStatus(v as PaidStatus)}>
-                <SelectTrigger>
+                <SelectTrigger id="charge-status">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Receipt } from 'lucide-react';
+import { Download, Receipt, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -11,8 +11,9 @@ import { billingProfileRows, type BillingProfile } from '@/lib/billingProfile';
 import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
 import { useToast } from '@/hooks/use-toast';
 import type { Database } from '@/integrations/supabase/types';
+import { readFunctionError } from '@/lib/functionError';
 
-type Charge = Pick<Database['public']['Tables']['session_charges']['Row'], 'id' | 'client_id' | 'session_date' | 'amount' | 'currency' | 'paid_status' | 'cpt_code' | 'diagnosis_code'>;
+type Charge = Pick<Database['public']['Tables']['session_charges']['Row'], 'id' | 'client_id' | 'session_date' | 'amount' | 'currency' | 'paid_status' | 'cpt_code' | 'diagnosis_code' | 'paid_via' | 'paid_at' | 'stripe_checkout_session_id'>;
 
 export function TherapistBillingHub() {
   const { user, profile } = useAuth();
@@ -25,6 +26,7 @@ export function TherapistBillingHub() {
   const [failed, setFailed] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [revision, setRevision] = useState(0);
+  const [checkingCharge, setCheckingCharge] = useState<string | null>(null);
   const charge = charges.find(item => item.id === selected);
   const rows = billingProfileRows(billing);
 
@@ -32,7 +34,7 @@ export function TherapistBillingHub() {
     if (!user) return;
     let active = true;
     Promise.all([
-      supabase.from('session_charges').select('id, client_id, session_date, amount, currency, paid_status, cpt_code, diagnosis_code').eq('therapist_id', user.id).order('session_date', { ascending: false }).limit(50),
+      supabase.from('session_charges').select('id, client_id, session_date, amount, currency, paid_status, cpt_code, diagnosis_code, paid_via, paid_at, stripe_checkout_session_id').eq('therapist_id', user.id).order('session_date', { ascending: false }).limit(50),
       supabase.from('therapist_billing_profiles').select('practice_name, npi, license_number, license_state, taxonomy_code, practice_address, practice_phone').eq('therapist_id', user.id).maybeSingle(),
     ]).then(([sessions, details]) => {
       if (!active) return;
@@ -43,6 +45,27 @@ export function TherapistBillingHub() {
     }).catch(() => { if (active) { setFailed(true); setLoading(false); } });
     return () => { active = false; };
   }, [user, revision]);
+
+  useEffect(() => {
+    const refresh = () => setRevision(value => value + 1);
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
+  }, []);
+
+  const verifyCharge = async (id: string) => {
+    setCheckingCharge(id);
+    try {
+      const { data, error } = await supabase.functions.invoke('pay-session-charge', { body: { action: 'verify', charge_id: id } });
+      if (error) {
+        const details = await readFunctionError(error, data);
+        throw new Error(typeof details?.error === 'string' ? details.error : 'Please try again.');
+      }
+      toast({ title: data?.paid ? 'Payment confirmed' : 'Payment not received yet' });
+      setRevision(value => value + 1);
+    } catch (error) {
+      toast({ title: "Couldn't check payment", description: error instanceof Error ? error.message : 'Please try again.', variant: 'destructive' });
+    } finally { setCheckingCharge(null); }
+  };
 
   useEffect(() => {
     setClientName('');
@@ -87,6 +110,23 @@ export function TherapistBillingHub() {
       <section aria-labelledby="card-payments-title" className="space-y-3 border-b border-border pb-6">
         <h3 id="card-payments-title" className="text-base font-semibold">Session card payments</h3>
         <CardPaymentsCard />
+      </section>
+      <section aria-labelledby="session-payments-title" className="space-y-4 border-b border-border pb-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 id="session-payments-title" className="text-base font-semibold">Session payments</h3>
+          <Button variant="outline" size="sm" className="gap-2" onClick={() => setRevision(value => value + 1)} disabled={loading}><RefreshCw className="h-4 w-4" aria-hidden="true" />Refresh payments</Button>
+        </div>
+        {loading ? <BrandLoader /> : failed ? <p role="alert">We couldn't load your session payments. Please refresh.</p> : charges.length === 0 ? <p className="text-sm text-muted-foreground">No charges yet. Open a client's Workspace → Session payments to log a session fee. Clients pay under My therapist → Session receipts.</p> : (
+          <ul className="divide-y divide-border" aria-label="Session payment records">
+            {charges.map(item => <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
+              <div className="space-y-1"><p className="text-sm font-medium">{item.session_date} · {item.amount.toFixed(2)} {item.currency.toUpperCase()}</p><p className="text-xs text-muted-foreground capitalize">{item.paid_status}{item.paid_via ? ` · ${item.paid_via === 'card' ? 'Stripe card' : 'Recorded manually'}` : ''}{item.paid_at ? ` · ${new Date(item.paid_at).toLocaleDateString()}` : ''}</p></div>
+              <div className="flex flex-wrap gap-2">
+                {item.paid_status === 'unpaid' && item.stripe_checkout_session_id && <Button variant="outline" size="sm" disabled={checkingCharge !== null} onClick={() => verifyCharge(item.id)}>{checkingCharge === item.id ? 'Checking…' : 'Check card payment'}</Button>}
+                <Button variant="ghost" size="sm" onClick={() => setSelected(item.id)}>View receipt</Button>
+              </div>
+            </li>)}
+          </ul>
+        )}
       </section>
       <section aria-labelledby="superbill-title" className="space-y-5 border-b border-border pb-6">
         <div>
