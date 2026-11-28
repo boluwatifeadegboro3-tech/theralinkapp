@@ -94,7 +94,7 @@ function CollapsibleSection({
     <Collapsible open={open} onOpenChange={setOpen}>
       <Card>
         <CollapsibleTrigger asChild>
-          <button className="w-full text-left">
+          <Button variant="ghost" className="h-auto w-full block whitespace-normal p-0 text-left">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <h2 className="font-display font-light leading-tight tracking-tight text-foreground text-lg flex items-center gap-2">
@@ -109,7 +109,7 @@ function CollapsibleSection({
                 />
               </div>
             </CardHeader>
-          </button>
+          </Button>
         </CollapsibleTrigger>
         <CollapsibleContent>
           <CardContent className="pt-0 pb-4">

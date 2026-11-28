@@ -69,13 +69,13 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
         <CardContent>
           <div className="grid grid-cols-2 gap-3">
             {themes.map(({ value, label, icon: Icon }) => (
-              <button
+              <Button variant="ghost"
                 key={value}
                 type="button"
                 onClick={() => handleThemeChange(value)}
                 aria-pressed={theme === value}
                 className={cn(
-                  'flex flex-col items-center gap-2 px-1 py-4 rounded-lg min-w-0 border-2 transition-all',
+                  'h-auto whitespace-normal flex flex-col items-center gap-2 px-1 py-4 rounded-lg min-w-0 border-2 transition-all',
                   theme === value
                     ? 'border-primary bg-primary/5 text-primary'
                     : 'border-border text-muted-foreground hover:text-foreground',
@@ -83,7 +83,7 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
               >
                 <Icon className="h-5 w-5" />
                 <span className="text-[13px] font-medium whitespace-nowrap break-keep">{label}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </CardContent>
@@ -103,13 +103,13 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
         <CardContent>
           <div className="grid grid-cols-3 gap-3">
             {textSizes.map(({ value, label }) => (
-              <button
+              <Button variant="ghost"
                 key={value}
                 type="button"
                 onClick={() => onTextSizeChange(value)}
                 aria-pressed={textSize === value}
                 className={cn(
-                  'flex flex-col items-center gap-2 px-1 py-4 rounded-lg min-w-0 border-2 transition-all',
+                  'h-auto whitespace-normal flex flex-col items-center gap-2 px-1 py-4 rounded-lg min-w-0 border-2 transition-all',
                   textSize === value
                     ? 'border-primary bg-primary/5 text-primary'
                     : 'border-border text-muted-foreground hover:text-foreground',
@@ -119,7 +119,7 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
                   {t('appearanceSettings.textSizeSample')}
                 </span>
                 <span className="text-[13px] font-medium whitespace-nowrap break-keep">{label}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </CardContent>
@@ -151,9 +151,10 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
                       : "border-border"
                   )}
                 >
-                  <button
+                  <Button variant="ghost"
                     onClick={() => setSelectedVoice(value)}
-                    className="flex flex-col items-start text-left mb-3"
+                    aria-pressed={selectedVoice === value}
+                    className="h-auto whitespace-normal p-0 flex flex-col items-start text-left mb-3"
                   >
                     <span className={cn(
                       "text-sm font-medium",
@@ -164,7 +165,7 @@ export function AppearanceSettings({ theme, onThemeChange, textSize, onTextSizeC
                     <span className="text-xs text-muted-foreground">
                       {description}
                     </span>
-                  </button>
+                  </Button>
                   <Button
                     variant="outline"
                     size="sm"

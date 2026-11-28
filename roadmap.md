@@ -338,3 +338,11 @@
 - [x] Design rollout Phase 2: therapist Workspace
 - [x] Design rollout Phase 3: Moments & Toolkit
 - [x] Design rollout Phase 4: navigation & pop-ups
+
+## Remaining audit polish and reported issues (Nov 28)
+- [x] Add swipe cues to the existing Recently Viewed horizontal shelf; preserve grids
+- [x] Shared popovers/dropdowns: 250ms opening, shorter closing, reduced motion
+- [x] Review and polish Circles, organisation dashboard, and settings interactions
+- [x] Diagnose email sign-in and verify recovery without weakening authentication
+- [x] Keep sent invitations out of the sender's incoming invitation card
+- [ ] Confirm the account's email/password sign-in after password recovery (requires the account holder to reset and try their password; no credentials changed)

@@ -9,6 +9,7 @@ import { SEARCH_PHRASE_GUIDES } from '@/config/searchPhraseGuides';
 import { Input } from '@/components/ui/input';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
+import { HorizontalScroll } from '@/components/ui/horizontal-scroll';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -408,18 +409,19 @@ export default function Library() {
               <History className="h-4 w-4 text-primary" />
               <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{t('libraryPage.recentlyViewed')}</h2>
             </div>
-            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+            <HorizontalScroll label={t('libraryPage.recentlyViewed')}>
               {recentlyViewed.map((g) => (
-                <button
+                <Button
                   key={g.id}
+                  variant="outline"
                   type="button"
                   onClick={() => navigate(`/library/${g.id}`)}
-                  className="shrink-0 text-left rounded-xl bg-card border border-card-border px-3.5 py-2.5 max-w-[220px] hover:border-primary/40"
+                  className="h-auto w-[220px] max-w-[calc(100%-2.75rem)] shrink-0 justify-start whitespace-normal text-left rounded-xl bg-card px-3.5 py-2.5"
                 >
                   <p className="text-sm font-medium text-foreground leading-snug line-clamp-2">{g.title}</p>
-                </button>
+                </Button>
               ))}
-            </div>
+            </HorizontalScroll>
           </section>
         )}
 

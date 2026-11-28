@@ -129,6 +129,16 @@ describe("Auth Page", () => {
     expect(signIn).not.toHaveBeenCalled();
   });
 
+  it("trims only the email and preserves the exact password", async () => {
+    const signIn = vi.fn().mockResolvedValue({ error: null });
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, signIn, signUp: vi.fn() });
+    renderAuth({ initialEntries: ["/auth"] });
+    fireEvent.change(screen.getByPlaceholderText("Enter your email"), { target: { value: " test@example.com " } });
+    fireEvent.change(screen.getByLabelText("Password"), { target: { value: " secret " } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    await waitFor(() => expect(signIn).toHaveBeenCalledWith("test@example.com", " secret "));
+  });
+
   it("shows remember me checkbox", () => {
     renderAuth({ initialEntries: ["/auth"] });
     expect(screen.getByText("Remember me")).toBeInTheDocument();

@@ -97,14 +97,14 @@ describe("Auth Integration Tests", () => {
       expect(mockSignIn).not.toHaveBeenCalled();
     });
 
-    it("validates password length before submission", async () => {
+    it("rejects an empty password before submission", async () => {
       renderAuth();
       
       const emailInput = screen.getByLabelText(/email/i);
       const passwordInput = screen.getByLabelText(/password/i, { selector: "input" });
       
       fireEvent.change(emailInput, { target: { value: "test@example.com" } });
-      fireEvent.change(passwordInput, { target: { value: "123" } });
+      fireEvent.change(passwordInput, { target: { value: "" } });
       
       const submitButton = screen.getByRole("button", { name: /sign in/i });
       fireEvent.submit(submitButton.closest("form")!);

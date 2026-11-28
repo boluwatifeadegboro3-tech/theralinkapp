@@ -42,7 +42,7 @@ describe("CircleCard accessibility", () => {
     );
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
 
-    const results = await axe(container);
+    const results = await axe(document.body);
     expect(results).toHaveNoViolations();
   });
 });

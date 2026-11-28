@@ -6,7 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from 'react-i18next';
 import {
-  ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
+  ResponsiveContainer, XAxis, YAxis,
   Tooltip, BarChart, Bar, Cell
 } from 'recharts';
 
@@ -28,21 +28,19 @@ interface OrgWellnessDashboardProps {
   organizationName: string;
 }
 
-const MOOD_COLORS = ['#ef4444', '#f97316', '#eab308', '#84cc16', '#22c55e'];
-
 function getMoodColor(score: number) {
-  if (score >= 8) return 'text-green-500';
-  if (score >= 6) return 'text-lime-500';
-  if (score >= 4) return 'text-yellow-500';
-  if (score >= 2) return 'text-orange-500';
-  return 'text-red-500';
+  if (score >= 8) return 'text-success';
+  if (score >= 6) return 'text-success';
+  if (score >= 4) return 'text-warning';
+  if (score >= 2) return 'text-destructive';
+  return 'text-destructive';
 }
 
 function getEngagementLevel(rate: number, t: (key: string) => string): { label: string; color: string; bg: string } {
-  if (rate >= 70) return { label: t('wellnessDashboard.engagementLevels.excellent'), color: 'text-green-600', bg: 'bg-green-500/10' };
-  if (rate >= 50) return { label: t('wellnessDashboard.engagementLevels.good'), color: 'text-lime-600', bg: 'bg-lime-500/10' };
-  if (rate >= 30) return { label: t('wellnessDashboard.engagementLevels.moderate'), color: 'text-yellow-600', bg: 'bg-yellow-500/10' };
-  return { label: t('wellnessDashboard.engagementLevels.needsAttention'), color: 'text-red-600', bg: 'bg-red-500/10' };
+  if (rate >= 70) return { label: t('wellnessDashboard.engagementLevels.excellent'), color: 'text-success', bg: 'bg-success/10' };
+  if (rate >= 50) return { label: t('wellnessDashboard.engagementLevels.good'), color: 'text-success', bg: 'bg-success/10' };
+  if (rate >= 30) return { label: t('wellnessDashboard.engagementLevels.moderate'), color: 'text-warning', bg: 'bg-warning/10' };
+  return { label: t('wellnessDashboard.engagementLevels.needsAttention'), color: 'text-destructive', bg: 'bg-destructive/10' };
 }
 
 function MetricCard({
@@ -63,19 +61,19 @@ function MetricCard({
   bg?: string;
 }) {
   return (
-    <Card>
+    <Card className="h-full min-w-0">
       <CardContent className="p-5">
         <div className="flex items-start justify-between mb-3">
           <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center`}>
             <Icon className={`w-5 h-5 ${color}`} />
           </div>
           {trend && (
-            <span className={trend === 'up' ? 'text-green-500' : trend === 'down' ? 'text-red-400' : 'text-muted-foreground'}>
+            <span className={trend === 'up' ? 'text-success' : trend === 'down' ? 'text-destructive' : 'text-muted-foreground'}>
               {trend === 'up' ? <TrendingUp className="w-4 h-4" /> : trend === 'down' ? <TrendingDown className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
             </span>
           )}
         </div>
-        <p className={`text-2xl font-bold ${color}`}>{value}</p>
+        <p className={`text-2xl font-bold tabular-nums ${color}`}>{value}</p>
         <p className="text-sm font-medium text-foreground mt-0.5">{label}</p>
         {sub && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}
       </CardContent>
@@ -85,26 +83,12 @@ function MetricCard({
 
 export function OrgWellnessDashboard({ analytics, memberCount, organizationName }: OrgWellnessDashboardProps) {
   const { t } = useTranslation('enterprise');
-  // Simulated 4-week mood trend for sparkline
-  const moodTrendData = useMemo(() => {
-    if (!analytics) return [];
-    const base = analytics.averageMoodScore;
-    /* eslint-disable react-hooks/purity -- intentionally fresh jitter per analytics change for a decorative "simulated" sparkline, not real user data; a deterministic seed would change the visible trend shape from what's shipped today */
-    return [
-      { week: 'W-3', mood: Math.max(1, base - 0.8 + Math.random() * 0.4) },
-      { week: 'W-2', mood: Math.max(1, base - 0.4 + Math.random() * 0.4) },
-      { week: 'W-1', mood: Math.max(1, base - 0.2 + Math.random() * 0.3) },
-      { week: 'Now', mood: base },
-    ];
-    /* eslint-enable react-hooks/purity */
-  }, [analytics]);
-
   const wellbeingBarData = useMemo(() => {
     if (!analytics) return [];
     return [
-      { name: t('wellnessDashboard.wellbeingDistribution.thriving'), value: analytics.wellBeingDistribution.good, fill: '#22c55e' },
-      { name: t('wellnessDashboard.wellbeingDistribution.moderate'), value: analytics.wellBeingDistribution.moderate, fill: '#eab308' },
-      { name: t('wellnessDashboard.wellbeingDistribution.atRisk'), value: analytics.wellBeingDistribution.low, fill: '#ef4444' },
+      { name: t('wellnessDashboard.wellbeingDistribution.thriving'), value: analytics.wellBeingDistribution.good, fill: 'hsl(var(--success))' },
+      { name: t('wellnessDashboard.wellbeingDistribution.moderate'), value: analytics.wellBeingDistribution.moderate, fill: 'hsl(var(--warning))' },
+      { name: t('wellnessDashboard.wellbeingDistribution.atRisk'), value: analytics.wellBeingDistribution.low, fill: 'hsl(var(--destructive))' },
     ];
   }, [analytics, t]);
 
@@ -135,8 +119,8 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
   return (
     <div className="space-y-6">
       {/* Header banner */}
-      <Card className="bg-gradient-to-br from-primary/10 via-primary/5 to-background border-primary/20">
-        <CardContent className="p-5">
+      <section className="border-b border-border pb-5">
+        <div>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-1">
@@ -153,8 +137,8 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
               <span className={`text-sm font-semibold ${engLevel.color}`}>{t('wellnessDashboard.engagementBadge', { label: engLevel.label })}</span>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       {/* Key metrics grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -165,15 +149,15 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           sub={t('wellnessDashboard.metrics.avgMoodSub')}
           trend={analytics.moodTrend}
           color={getMoodColor(analytics.averageMoodScore)}
-          bg="bg-rose-500/10"
+          bg="bg-primary/10"
         />
         <MetricCard
           icon={Brain}
           label={t('wellnessDashboard.metrics.avgStressLabel')}
           value={`${analytics.averageStressScore.toFixed(1)}/10`}
           sub={t('wellnessDashboard.metrics.avgStressSub')}
-          color="text-blue-500"
-          bg="bg-blue-500/10"
+          color="text-secondary"
+          bg="bg-secondary/10"
         />
         <MetricCard
           icon={Target}
@@ -188,8 +172,8 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           label={t('wellnessDashboard.metrics.modulesDoneLabel')}
           value={analytics.modulesCompletedThisWeek}
           sub={t('wellnessDashboard.metrics.modulesDoneSub')}
-          color="text-purple-500"
-          bg="bg-purple-500/10"
+          color="text-primary"
+          bg="bg-primary/10"
         />
       </div>
 
@@ -205,24 +189,8 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
             <CardDescription>{t('wellnessDashboard.moodTrend.description')}</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="h-36">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={moodTrendData} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="moodGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <XAxis dataKey="week" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis domain={[0, 10]} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip
-                    contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px', fontSize: 12 }}
-                    formatter={(v: number) => [v.toFixed(1), t('wellnessDashboard.moodTrend.tooltipLabel')]}
-                  />
-                  <Area type="monotone" dataKey="mood" stroke="hsl(var(--primary))" fill="url(#moodGrad)" strokeWidth={2} dot={{ fill: 'hsl(var(--primary))', strokeWidth: 0, r: 3 }} />
-                </AreaChart>
-              </ResponsiveContainer>
+            <div className="min-h-36 flex items-center border-t border-border py-5">
+              <p className="text-sm leading-6 text-muted-foreground">No dated mood history is available in this report. View Progress for recorded weekly totals.</p>
             </div>
           </CardContent>
         </Card>

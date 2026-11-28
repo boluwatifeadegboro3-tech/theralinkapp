@@ -1,14 +1,12 @@
-import { BrandLoader } from '@/components/BrandLoader';
 import { useEffect, useState, useCallback } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { UserPlus, Clock, Inbox } from 'lucide-react';
+import { UserPlus, Clock } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 interface InvitationRow {
   id: string;
@@ -57,10 +55,13 @@ export function PendingInvitationsCard({
     // withhold this card's visibility report to the "Your support" section,
     // leaving its header stuck showing with nothing underneath.
     try {
-      // Rely on RLS — the "invited users can view" policy already scopes.
+      // RLS also permits therapists to read invitations they SENT. This
+      // incoming card must explicitly select the current recipient only.
       const { data: invites } = await supabase
         .from('client_invitations')
         .select('id, token, therapist_user_id, message, status, expires_at, created_at')
+        .eq('invited_user_id', user.id)
+        .neq('therapist_user_id', user.id)
         .eq('status', 'pending')
         .gt('expires_at', new Date().toISOString())
         .order('created_at', { ascending: false });
@@ -122,10 +123,11 @@ export function PendingInvitationsCard({
         {rows.map((r) => {
           const name = r.therapist?.public_display_name || r.therapist?.nickname || t('pendingInvitationsCard.defaultTherapistName');
           return (
-            <button
+            <Button
               key={r.id}
+              variant="outline"
               onClick={() => navigate(`/invite/${r.token}`)}
-              className="w-full flex items-center gap-3 p-3 rounded-lg bg-card border border-border hover:border-primary/40 transition-colors text-left"
+              className="h-auto w-full justify-start gap-3 whitespace-normal p-3 rounded-lg bg-card text-left"
             >
               {r.therapist?.public_photo_url
                 ? <img src={r.therapist.public_photo_url} alt="" className="w-10 h-10 rounded-full object-cover shrink-0" />
@@ -142,8 +144,8 @@ export function PendingInvitationsCard({
                   {t('pendingInvitationsCard.expires', { time: formatDistanceToNow(new Date(r.expires_at), { addSuffix: true }) })}
                 </p>
               </div>
-              <Button size="sm" variant="ghost" className="shrink-0">{t('pendingInvitationsCard.review')}</Button>
-            </button>
+              <span className="shrink-0 text-sm">{t('pendingInvitationsCard.review')}</span>
+            </Button>
           );
         })}
       </CardContent>

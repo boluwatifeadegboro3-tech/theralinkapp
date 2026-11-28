@@ -181,9 +181,9 @@ export const CircleCard = memo(function CircleCard({
                     </DialogHeader>
                     <div className="space-y-4">
                       <div className="space-y-2">
-                        <Label>{t('circleCard.issueTypeLabel')}</Label>
+                    <Label htmlFor={`circle-issue-${circle.id}`}>{t('circleCard.issueTypeLabel')}</Label>
                         <Select value={reportType} onValueChange={onReportTypeChange}>
-                          <SelectTrigger>
+                          <SelectTrigger id={`circle-issue-${circle.id}`}>
                             <SelectValue placeholder={t('circleCard.selectIssueTypePlaceholder')} />
                           </SelectTrigger>
                           <SelectContent>
@@ -197,8 +197,9 @@ export const CircleCard = memo(function CircleCard({
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>{t('circleCard.additionalNotesLabel')}</Label>
+                        <Label htmlFor={`circle-notes-${circle.id}`}>{t('circleCard.additionalNotesLabel')}</Label>
                         <Textarea
+                          id={`circle-notes-${circle.id}`}
                           value={reportNotes}
                           onChange={(e) => onReportNotesChange(e.target.value)}
                           placeholder={t('circleCard.additionalNotesPlaceholder')}

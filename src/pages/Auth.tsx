@@ -28,6 +28,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signupAttribution';
 import { CLIENT_TERMS_VERSION } from '@/lib/legalVersion';
 import { safeAuthDestination } from '@/lib/authDestination';
+import { classifySignInFailure } from '@/lib/signInFailure';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -40,12 +41,12 @@ interface QuestionnaireResponses {
 }
 
 const authSchema = z.object({
-  email: z.string().email('Please enter a valid email address'),
+  email: z.string().trim().email('Please enter a valid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
 const emailSchema = z.object({
-  email: z.string().email('Please enter a valid email address'),
+  email: z.string().trim().email('Please enter a valid email address'),
 });
 
 const passwordSchema = z.object({
@@ -242,6 +243,7 @@ export default function Auth() {
     try {
       if (mode === 'reset') emailSchema.parse({ email });
       else if (mode === 'update-password') passwordSchema.parse({ password, confirmPassword });
+      else if (mode === 'login') z.object({ email: emailSchema.shape.email, password: z.string().min(1) }).parse({ email, password });
       else authSchema.parse({ email, password });
       if (mode === 'signup' && !agreedToTerms) {
         // Every other submission failure in this form (invalid MFA code, a
@@ -329,7 +331,7 @@ export default function Auth() {
           toast({ title: t('updatePassword.success.title'), description: t('updatePassword.success.message') });
         }
       } else if (mode === 'reset') {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) {
@@ -340,7 +342,7 @@ export default function Auth() {
         }
       } else if (mode === 'signup') {
         track({ eventName: 'signup_started' });
-        const { error, data } = await signUp(email, password);
+        const { error, data } = await signUp(email.trim(), password);
         if (error) {
           toast({
             title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
@@ -375,26 +377,20 @@ export default function Auth() {
         }
       } else {
         setCheckingMfa(true);
-        const { error, mfaRequired, factorId } = await signIn(email, password);
+        const { error, mfaRequired, factorId } = await signIn(email.trim(), password);
         if (error) {
-          // Distinguish "you have no account yet" from a genuinely wrong password.
-          let hasAccount = true;
-          try {
-            const { data: exists } = await supabase.rpc('account_exists_for_email' as never, { _email: email.trim() } as never);
-            if (exists === false) hasAccount = false;
-          } catch { /* fall back to the generic message */ }
-          setFormError(hasAccount
-            ? t('errors.invalidCredentials')
-            : t('authPage.noAccountFoundDesc', { email: email.trim() }));
-          if (!hasAccount) {
-            toast({
-              title: t('authPage.noAccountFoundTitle'),
-              description: t('authPage.noAccountFoundDesc', { email: email.trim() }),
-              variant: 'destructive',
-            });
-          } else {
-            toast({ title: t('errors.invalidCredentials'), description: t('errors.invalidCredentials'), variant: 'destructive' });
-          }
+          const failure = classifySignInFailure(error);
+          const message = failure === 'credentials'
+            ? t('errors.passwordRecoveryHint', { defaultValue: 'Email or password not recognised. Try the Google or Apple option you used to join, or choose Forgot password to set a new password.' })
+            : failure === 'confirmation'
+              ? t('errors.confirmEmailFirst', { defaultValue: 'Please confirm your email using the link sent when you signed up, then try again.' })
+              : failure === 'rate-limit'
+                ? t('errors.signInRateLimit', { defaultValue: 'Too many sign-in attempts. Please wait a few minutes before trying again.' })
+                : failure === 'network'
+                  ? t('errors.signInConnection', { defaultValue: 'Sign-in could not connect. Check your connection and try again shortly.' })
+                  : t('errors.generic');
+          setFormError(message);
+          toast({ title: t('login.title'), description: message, variant: 'destructive' });
         } else if (mfaRequired && factorId) {
           setMfaFactorId(factorId);
           setMfaCode('');
