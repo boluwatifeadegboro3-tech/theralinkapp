@@ -456,6 +456,13 @@
       "when": 1795880400249,
       "tag": "0064_session_charge_refunds",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1795885312322,
+      "tag": "0065_tighten_waitlist_risk_flags_and_plan_reads",
+      "breakpoints": true
     }
   ]
 }
