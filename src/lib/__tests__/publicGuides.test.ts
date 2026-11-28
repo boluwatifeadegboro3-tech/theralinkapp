@@ -1,0 +1,28 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'fs';
+import path from 'path';
+import { LIBRARY_GUIDES } from '@/config/libraryGuides';
+import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, renderGuideHtml } from '../publicGuides';
+
+const indexHtml = fs.readFileSync(path.resolve(__dirname, '../../../index.html'), 'utf8');
+const robots = fs.readFileSync(path.resolve(__dirname, '../../../public/robots.txt'), 'utf8');
+
+describe('public Library reads', () => {
+  it('gives every Library read its own public address', () => {
+    expect(PUBLIC_GUIDES.length).toBe(LIBRARY_GUIDES.length);
+    expect(new Set(PUBLIC_GUIDE_ROUTES).size).toBe(PUBLIC_GUIDE_ROUTES.length);
+  });
+
+  it('bakes the read text, its own address and a safety link into the page', () => {
+    const g = PUBLIC_GUIDES[0];
+    const html = renderGuideHtml(indexHtml, g);
+    expect(html).toContain(`<link rel="canonical" href="https://theralinkapp.me/library/${g.id}" />`);
+    expect(html).toContain(g.sections[0].heading.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
+    expect(html).toContain('href="/get-help"');
+    expect(html).toContain('"@type":"Article"');
+  });
+
+  it('does not block the Library from search engines', () => {
+    expect(robots).not.toMatch(/Disallow: \/library/);
+  });
+});

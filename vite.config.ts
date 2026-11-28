@@ -6,7 +6,8 @@ import { VitePWA } from "vite-plugin-pwa";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 import fs from "fs";
 import type { Plugin } from "vite";
-import { PUBLIC_SHARE_META, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
+import { PUBLIC_SHARE_META, SITEMAP_ROUTES, renderRouteHtml, renderSitemap } from "./src/lib/shareMeta";
+import { PUBLIC_GUIDES, PUBLIC_GUIDE_ROUTES, renderGuideHtml } from "./src/lib/publicGuides";
 
 // Link-preview crawlers never run JavaScript, so give every public page its
 // own HTML copy with that page's title, description and URL already in it.
@@ -27,7 +28,15 @@ function publicPageSharePreviews(): Plugin {
         fs.writeFileSync(path.join(outDir, slug, "index.html"), page);
         fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
       }
-      fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap());
+      // Public Library reads: full text baked in so search engines can read them.
+      for (const guide of PUBLIC_GUIDES) {
+        const dir = path.join(outDir, "library", guide.id);
+        const page = renderGuideHtml(html, guide);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), page);
+        fs.writeFileSync(path.join(outDir, "library", `${guide.id}.html`), page);
+      }
+      fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap([...SITEMAP_ROUTES, ...PUBLIC_GUIDE_ROUTES]));
     },
   };
 }

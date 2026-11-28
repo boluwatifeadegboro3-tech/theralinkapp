@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock, History, MessageCircle, Zap } from 'lucide-react';
 import { LIBRARY_GUIDE_CATEGORIES, LIBRARY_GUIDES, LIBRARY_SUBTOPICS, guidesInCategory, subtopicFor, type LibraryGuide, type LibraryGuideCategory } from '@/config/libraryGuides';
@@ -115,14 +115,16 @@ const GUIDE_PHOTOS: Record<string, string> = {
  */
 export default function Library() {
   const { t } = useTranslation('tracks');
-  usePageMeta({
-    title: t('libraryPage.pageTitle'),
-    description: t('libraryPage.pageDescription'),
-  });
   const navigate = useNavigate();
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
-  const guide = LIBRARY_GUIDES.find((g) => g.id === params.get('guide')) ?? null;
+  const { guideId } = useParams();
+  // A read opens from its own public address (/library/<id>) or the older ?guide= link.
+  const guide = LIBRARY_GUIDES.find((g) => g.id === (guideId ?? params.get('guide'))) ?? null;
+  usePageMeta({
+    title: guide ? guide.title : t('libraryPage.pageTitle'),
+    description: guide ? guide.summary : t('libraryPage.pageDescription'),
+  });
   useEffect(() => {
     const topic = params.get('topic');
     if (guide && topic && /^\d+$/.test(topic)) {
@@ -314,7 +316,7 @@ export default function Library() {
         >
           {guide.id === 'wellbeing-professional-help' ? 'Find a therapist' : 'Talk it through with Thera'} <MessageCircle className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => setParams({}, { replace: false })}>
+        <Button variant="outline" className="mt-4 w-full rounded-full h-12" onClick={() => (guideId ? navigate('/library') : setParams({}, { replace: false }))}>
           Go back
         </Button>
         <section className="mt-10 pt-6 border-t border-border">
@@ -409,7 +411,7 @@ export default function Library() {
                 <button
                   key={g.id}
                   type="button"
-                  onClick={() => setParams({ guide: g.id })}
+                  onClick={() => navigate(`/library/${g.id}`)}
                   className="shrink-0 text-left rounded-xl bg-card border border-card-border px-3.5 py-2.5 max-w-[220px] hover:border-primary/40"
                 >
                   <p className="text-sm font-medium text-foreground leading-snug line-clamp-2">{g.title}</p>
@@ -421,7 +423,7 @@ export default function Library() {
 
         <section>
           <Input type="search" aria-label="Search Library reads" placeholder="Search topics and reads" value={readSearch} onChange={event => setReadSearch(event.target.value)} className="mb-5" />
-          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl">{searchResults.length} matching reads</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => setParams({ guide: item.id })}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
+          {readSearch.trim() ? <div className="space-y-3"><h2 className="font-display text-xl">{searchResults.length} matching reads</h2>{searchResults.map(item => <Button key={item.id} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/${item.id}`)}><span>{item.title}<span className="mt-1 block text-xs text-muted-foreground">{item.minutes} min</span></span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}</div> : <>
 
           {!selectedCategory ? (
             <div className="divide-y divide-border" aria-label="Human wellbeing areas">
@@ -439,7 +441,7 @@ export default function Library() {
               <div className="mb-5">
                 <h2 className="font-display text-2xl text-foreground">{activeArea?.title ?? t(`libraryPage.categories.${selectedCategory}`)}</h2>
               </div>
-              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topic, index) => <Button key={topic.title} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => setParams({ guide: `wellbeing-${activeArea.id}`, topic: String(index) })}><span>{topic.title}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
+              {activeArea && <div className="mb-8 space-y-3">{activeArea.topics.map((topic, index) => <Button key={topic.title} variant="outline" className="h-auto w-full justify-between whitespace-normal py-4 text-left" onClick={() => navigate(`/library/wellbeing-${activeArea.id}?topic=${index}`)}><span>{topic.title}</span><ArrowRight className="ml-3 h-4 w-4 shrink-0" /></Button>)}{activeArea.id === 'professional-help' && <Link to="/get-help" className="block font-medium text-destructive underline">Get urgent human support</Link>}</div>}
               {guideGroups.map((grp) => (
                 <div key={grp.heading ?? selectedCategory} className="mb-7 last:mb-0">
                   {grp.heading && <h3 className="mb-3 font-display text-lg text-foreground">{grp.heading}</h3>}
@@ -447,7 +449,7 @@ export default function Library() {
                     {grp.guides.map((g) => {
                       const photo = GUIDE_PHOTOS[g.id];
                       return (
-                        <button key={g.id} type="button" onClick={() => setParams({ guide: g.id })} className="group relative overflow-hidden rounded-2xl border border-card-border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                        <button key={g.id} type="button" onClick={() => navigate(`/library/${g.id}`)} className="group relative overflow-hidden rounded-2xl border border-card-border bg-card text-left transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                           {guideState.get(g.id)?.bookmarked && <BookmarkCheck className="absolute right-3 top-3 z-10 h-4 w-4 text-primary" aria-hidden />}
                           {photo && <div className="aspect-[16/7] overflow-hidden"><img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>}
                           <div className="p-4">

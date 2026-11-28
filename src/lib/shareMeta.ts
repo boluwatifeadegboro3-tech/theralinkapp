@@ -97,6 +97,10 @@ export const PUBLIC_SHARE_META: Record<string, ShareMeta> = {
     title: 'Official Theralink',
     description: 'How to confirm you are using the official Theralink website and contacting a real Theralink address.',
   },
+  '/library': {
+    title: 'Library: short reads on everyday mental wellbeing',
+    description: 'Free, plain-English reads on anxiety, overthinking, pressure, sleep, grief, relationships, self-worth and more, with the published sources behind them.',
+  },
   '/therapists': {
     title: 'Find a therapist',
     description: 'Browse vetted therapists on Theralink and request a session.',

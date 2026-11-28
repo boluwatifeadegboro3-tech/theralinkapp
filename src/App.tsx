@@ -449,6 +449,7 @@ const router = createBrowserRouter(
         { path: "/memory", element: <RequireAuth><Memory /></RequireAuth> },
         { path: "/ritual/evening", element: <RequireAuth><EveningRitual /></RequireAuth> },
         { path: "/library", element: <Library /> },
+        { path: "/library/:guideId", element: <Library /> },
         { path: "/saved", element: <RequireAuth><Saved /></RequireAuth> },
         { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Sit /> },
