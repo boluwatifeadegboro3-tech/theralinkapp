@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from '@/lib/dateFormat';
-import { CalendarCheck, CalendarX, Clock } from 'lucide-react';
+import { CalendarCheck, CalendarX, Clock, CreditCard } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -18,6 +19,8 @@ interface SlotProposal {
   status: string;
   created_at: string;
   therapist_client_id: string;
+  session_fee?: number | null;
+  fee_currency?: string | null;
 }
 
 interface SessionSlotPickerProps {
@@ -45,12 +48,48 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
     setLoading(false);
   };
 
+  // Back from Stripe: the server confirms the payment, then books the time.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const bookedParam = searchParams.get('booked');
+  useEffect(() => {
+    if (!user || !bookedParam) return;
+    (async () => {
+      const { data, error } = await supabase.functions.invoke('book-paid-session', { body: { action: 'verify', charge_id: bookedParam } });
+      if (error) toast({ title: "Couldn't confirm your booking yet", description: 'You have not been charged twice. Reload this page to check again.', variant: 'destructive' });
+      else if (data?.booked) toast({ title: 'Session booked', description: 'Payment received and your session is confirmed.' });
+      else if (data?.refunded) toast({ title: 'That time is no longer available', description: 'Your payment has been refunded in full.', variant: 'destructive' });
+      else toast({ title: 'Payment not completed', description: 'Your session is not booked yet.' });
+      const next = new URLSearchParams(searchParams);
+      next.delete('booked');
+      setSearchParams(next, { replace: true });
+      fetchProposals();
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, bookedParam]);
+
+  const payToBook = async (proposal: SlotProposal, slotIndex: 1 | 2 | 3) => {
+    setActioning(proposal.id);
+    const { data, error } = await supabase.functions.invoke('book-paid-session', {
+      body: { action: 'checkout', proposal_id: proposal.id, slot_index: slotIndex, origin: window.location.origin },
+    });
+    setActioning(null);
+    if (error || !data?.url) {
+      let message = 'Please try again.';
+      try { const body = await (error as any)?.context?.json?.(); if (typeof body?.error === 'string') message = body.error; } catch { /* keep default */ }
+      toast({ title: "Couldn't start the payment", description: message, variant: 'destructive' });
+      await fetchProposals();
+      return;
+    }
+    window.location.assign(data.url as string);
+  };
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
     fetchProposals();
   }, [therapistClientId, user]);
 
   const handleAccept = async (proposal: SlotProposal, slotIndex: 1 | 2 | 3) => {
+    if (proposal.session_fee) return payToBook(proposal, slotIndex);
     setActioning(proposal.id);
     try {
       const { data: sessionId, error } = await supabase.rpc('accept_session_slot_proposal', {
@@ -136,6 +175,9 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         </p>
       </CardHeader>
       <CardContent className="px-4 pb-4 space-y-4">
+        {proposals.some((p) => p.session_fee) && (
+          <p className="text-xs text-muted-foreground">Your session is confirmed once payment goes through. If the time stops being available, you're refunded in full.</p>
+        )}
         {proposals.map(proposal => {
           const slots: { index: 1 | 2 | 3; time: string }[] = [];
           if (proposal.slot_1) slots.push({ index: 1, time: proposal.slot_1 });
@@ -152,6 +194,12 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
                 <Clock className="h-3 w-3" />
                 {proposal.duration_minutes} min
+                {proposal.session_fee ? (
+                  <span className="ml-2 inline-flex items-center gap-1 font-medium text-foreground">
+                    <CreditCard className="h-3 w-3" aria-hidden="true" />
+                    {new Intl.NumberFormat(undefined, { style: 'currency', currency: (proposal.fee_currency || 'gbp').toUpperCase() }).format(Number(proposal.session_fee))} · pay to confirm
+                  </span>
+                ) : null}
               </div>
               <div className="grid gap-2">
                 {slots.map(({ index, time }) => {
@@ -172,8 +220,8 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
                         disabled={actioning === proposal.id}
                         onClick={() => handleAccept(proposal, index)}
                       >
-                        <CalendarCheck className="h-3 w-3" />
-                        {t('scheduling.acceptSlot')}
+                        {proposal.session_fee ? <CreditCard className="h-3 w-3" /> : <CalendarCheck className="h-3 w-3" />}
+                        {proposal.session_fee ? 'Pay & book' : t('scheduling.acceptSlot')}
                       </Button>
                     </div>
                   );

@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
     const admin = createClient(Deno.env.get("SUPABASE_URL") ?? '', Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? '', { auth: { persistSession: false } });
     const { data: charge } = await admin
       .from("session_charges")
-      .select("id, therapist_id, client_id, amount, currency, session_date, paid_status, stripe_checkout_session_id")
+      .select("id, therapist_id, client_id, amount, currency, session_date, paid_status, stripe_checkout_session_id, slot_proposal_id")
       .eq("id", charge_id)
       .maybeSingle();
     // Only the client can pay; either participant can check their own charge.
@@ -73,6 +73,8 @@ Deno.serve(async (req) => {
     }
 
     if (charge.paid_status !== "unpaid") return json({ error: "This session is already settled." }, 409);
+    // Booking payments must go through book-paid-session so payment confirms the time.
+    if (charge.slot_proposal_id) return json({ error: "Pay for this session from the suggested times." }, 409);
     const amountMinor = toMinorUnits(Number(charge.amount), charge.currency);
     if (amountMinor < 50) return json({ error: "This amount is too small to pay by card." }, 400);
 

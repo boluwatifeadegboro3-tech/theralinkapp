@@ -1,4 +1,5 @@
-import { ArrowRight, BookOpen, Moon, RotateCcw, Settings2, Sprout } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ChevronDown, BookOpen, Moon, RotateCcw, Settings2, Sprout } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePersonalRecommendations } from '@/hooks/usePersonalRecommendations';
 import type { PersonalRecommendation } from '@/lib/personalRecommendations';
@@ -13,20 +14,28 @@ const ICONS: Record<PersonalRecommendation['kind'], typeof RotateCcw> = {
 /** Private, deterministic suggestions. Every card shows its real evidence. */
 export function PersonalizedRecommendationsCard() {
   const { data: recommendations, isLoading } = usePersonalRecommendations();
+  const [open, setOpen] = useState(false);
   if (isLoading || !recommendations?.length) return null;
 
   return (
     <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6" aria-labelledby="picked-for-you-heading">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 id="picked-for-you-heading" className="font-display text-xl text-foreground">Picked for you</h2>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">Suggestions from your chosen focuses and saved activity, with the reason shown.</p>
+          <h2 id="picked-for-you-heading" className="font-display text-xl text-foreground">
+            <button type="button" aria-expanded={open} aria-controls="picked-for-you-list" onClick={() => setOpen(!open)}
+              className="flex items-center gap-2 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              Picked for you
+              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium tabular-nums text-primary">{recommendations.length}</span>
+              <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+          </h2>
+          {open && <p className="mt-1 text-sm leading-6 text-muted-foreground">Suggestions from your chosen focuses and saved activity, with the reason shown.</p>}
         </div>
         <Link to="/settings" aria-label="Open personalisation privacy controls" className="rounded-md p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <Settings2 className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
-      <ul className="mt-4 divide-y divide-border">
+      {open && <ul id="picked-for-you-list" className="mt-4 divide-y divide-border">
         {recommendations.map((recommendation) => {
           const Icon = ICONS[recommendation.kind];
           return (
@@ -42,8 +51,8 @@ export function PersonalizedRecommendationsCard() {
             </li>
           );
         })}
-      </ul>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">These stay private to you. Turn off Personalised suggestions in Settings whenever you like.</p>
+      </ul>}
+      {open && <p className="mt-2 text-xs leading-5 text-muted-foreground">These stay private to you. Turn off Personalised suggestions in Settings whenever you like.</p>}
     </section>
   );
 }

@@ -4388,9 +4388,12 @@ export type Database = {
           paid_via: string | null
           session_date: string
           session_request_id: string | null
+          slot_index: number | null
+          slot_proposal_id: string | null
           stripe_checkout_session_id: string | null
           therapist_id: string
           updated_at: string
+          video_session_id: string | null
         }
         Insert: {
           amount: number
@@ -4406,9 +4409,12 @@ export type Database = {
           paid_via?: string | null
           session_date: string
           session_request_id?: string | null
+          slot_index?: number | null
+          slot_proposal_id?: string | null
           stripe_checkout_session_id?: string | null
           therapist_id: string
           updated_at?: string
+          video_session_id?: string | null
         }
         Update: {
           amount?: number
@@ -4424,9 +4430,12 @@ export type Database = {
           paid_via?: string | null
           session_date?: string
           session_request_id?: string | null
+          slot_index?: number | null
+          slot_proposal_id?: string | null
           stripe_checkout_session_id?: string | null
           therapist_id?: string
           updated_at?: string
+          video_session_id?: string | null
         }
         Relationships: [
           {
@@ -4434,6 +4443,20 @@ export type Database = {
             columns: ["session_request_id"]
             isOneToOne: false
             referencedRelation: "session_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_charges_slot_proposal_id_fkey"
+            columns: ["slot_proposal_id"]
+            isOneToOne: false
+            referencedRelation: "session_slot_proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "session_charges_video_session_id_fkey"
+            columns: ["video_session_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_client_video_sessions"
             referencedColumns: ["id"]
           },
         ]
@@ -4498,9 +4521,11 @@ export type Database = {
           created_at: string | null
           duration_minutes: number
           expires_at: string | null
+          fee_currency: string
           id: string
           message: string | null
           proposed_by: string
+          session_fee: number | null
           slot_1: string
           slot_2: string | null
           slot_3: string | null
@@ -4512,9 +4537,11 @@ export type Database = {
           created_at?: string | null
           duration_minutes?: number
           expires_at?: string | null
+          fee_currency?: string
           id?: string
           message?: string | null
           proposed_by: string
+          session_fee?: number | null
           slot_1: string
           slot_2?: string | null
           slot_3?: string | null
@@ -4526,9 +4553,11 @@ export type Database = {
           created_at?: string | null
           duration_minutes?: number
           expires_at?: string | null
+          fee_currency?: string
           id?: string
           message?: string | null
           proposed_by?: string
+          session_fee?: number | null
           slot_1?: string
           slot_2?: string | null
           slot_3?: string | null
@@ -6213,6 +6242,48 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_treatment_plans: {
+        Row: {
+          approach: string
+          between_sessions: string
+          client_user_id: string
+          created_at: string
+          goals: string
+          id: string
+          presenting_concerns: string
+          review_date: string | null
+          shared_with_client: boolean
+          therapist_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          approach?: string
+          between_sessions?: string
+          client_user_id: string
+          created_at?: string
+          goals?: string
+          id?: string
+          presenting_concerns?: string
+          review_date?: string | null
+          shared_with_client?: boolean
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          approach?: string
+          between_sessions?: string
+          client_user_id?: string
+          created_at?: string
+          goals?: string
+          id?: string
+          presenting_concerns?: string
+          review_date?: string | null
+          shared_with_client?: boolean
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       therapist_waitlist: {
         Row: {
           client_user_id: string
@@ -7860,6 +7931,10 @@ export type Database = {
       compute_therapist_profile_completeness: {
         Args: { p_profile: Database["public"]["Tables"]["profiles"]["Row"] }
         Returns: number
+      }
+      confirm_paid_session_booking: {
+        Args: { p_charge_id: string }
+        Returns: string
       }
       convert_external_to_internal: {
         Args: { p_external_client_id: string; p_user_id: string }

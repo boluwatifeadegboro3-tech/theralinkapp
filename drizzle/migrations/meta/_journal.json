@@ -442,6 +442,13 @@
       "when": 1795866770310,
       "tag": "0062_harden_client_linking_and_partnerships",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1795879711017,
+      "tag": "0063_paid_bookings_and_treatment_plans",
+      "breakpoints": true
     }
   ]
 }

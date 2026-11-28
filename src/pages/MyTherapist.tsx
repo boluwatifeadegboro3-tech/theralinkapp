@@ -23,6 +23,7 @@ import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useClientUnreadMessageCount } from '@/hooks/useClientUnreadMessageCount';
 import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
+import { SharedTreatmentPlanCard } from '@/components/client/SharedTreatmentPlanCard';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
@@ -654,6 +655,7 @@ export default function MyTherapist() {
           </CardContent>
         </Card>
 
+        {user && <SharedTreatmentPlanCard therapistUserId={connection.therapistUserId} clientUserId={user.id} />}
         <CopingPlanCard therapistUserId={connection.therapistUserId} />
         <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />
         <Button variant="ghost" onClick={() => navigate('/client-sharing-agreement')}>Review sharing agreements</Button>

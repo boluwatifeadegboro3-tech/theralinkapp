@@ -1,5 +1,13 @@
 # Roadmap
 
+## Current request: upfront booking, real workspace, treatment plans, folded dashboard
+- [x] Remove the sample workspace; show an empty-state overview with Invite your first client
+- [x] Session fee on proposed times; clients Pay & book, session confirmed only after verified payment, full refund if the time is gone
+- [x] Personal treatment plan in Workspace Plan tab, shared to the client's My therapist page when switched on
+- [x] Fold Picked for you and Your saved work on the dashboard by default
+- [ ] Real card booking end to end (needs a therapist with Stripe set up and a connected client; no real charge made)
+- [ ] Late-cancellation/no-show refund policy (needs the user's rules)
+
 ## Current request: workspace design preview and session payments
 - [x] Create a cleaner workspace image for approval; hold appearance changes until the user approves
 - [x] Apply the approved clean, stacked layout to real and sample workspaces; change arrangement only, not feature behaviour

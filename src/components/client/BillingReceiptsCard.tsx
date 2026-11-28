@@ -104,6 +104,8 @@ export function BillingReceiptsCard({ therapistUserId, therapistName }: BillingR
           .select('id, session_date, amount, currency, cpt_code, diagnosis_code, paid_status')
           .eq('client_id', user.id)
           .eq('therapist_id', therapistUserId)
+          // Unpaid booking holds are paid from the session time picker, not here.
+          .or('slot_proposal_id.is.null,paid_status.neq.unpaid')
           .order('session_date', { ascending: false })
           .limit(20);
         if (error) {

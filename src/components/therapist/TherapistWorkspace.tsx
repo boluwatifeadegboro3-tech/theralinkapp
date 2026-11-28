@@ -15,7 +15,8 @@ import { SessionNotesHistory } from './SessionNotesHistory';
 import { SessionPrepTab } from './SessionPrepTab';
 import { BetweenSessionActivity } from './BetweenSessionActivity';
 import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
-import { WorkspaceSamplePreview } from './WorkspaceSamplePreview';
+import { WorkspaceEmptyState } from './WorkspaceEmptyState';
+import { TreatmentPlanEditor } from './TreatmentPlanEditor';
 import { SessionChargesCard } from './SessionChargesCard';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { SuggestResourceDialog } from './SuggestResourceDialog';
@@ -301,7 +302,7 @@ export function TherapistWorkspace({
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
 
   if (activeClients.length === 0) {
-    return <WorkspaceSamplePreview onNavigate={onNavigate} />;
+    return <WorkspaceEmptyState onNavigate={onNavigate} />;
   }
 
   // Join link opens 10 minutes before the start and stays open for 2 hours.
@@ -480,6 +481,9 @@ export function TherapistWorkspace({
       )}
 
       {/* Treatment Goals */}
+      {activeTab === 'plan' && user && selectedClientId && (
+        <TreatmentPlanEditor key={selectedClientId} therapistId={user.id} clientId={selectedClientId} clientName={selectedClient?.profile.nickname || 'your client'} />
+      )}
       {activeTab === 'plan' && (
         <div className="flex flex-col gap-6">
           <section className="min-w-0 border-b border-border pb-6">
