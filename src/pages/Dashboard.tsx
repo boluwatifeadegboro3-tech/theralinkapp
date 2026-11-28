@@ -320,7 +320,7 @@ export default function Dashboard() {
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
               </div>
 
-              {/* Two plain columns that simply stack on phones, so cards can never overlap. */}
+              {/* Full-width sections stack in normal flow on every screen. */}
               <div className="mt-6 space-y-6 xl:space-y-8">
                 {/* YOUR DAY */}
                 <div className="min-w-0 grid gap-5">
@@ -353,7 +353,7 @@ export default function Dashboard() {
 
                 {/* YOUR CARE + continue, below the day on every screen */}
                 <FadeInSection index={4}>
-                <div className="min-w-0 grid gap-4">
+                <div className="min-w-0 flex flex-col gap-4">
                   {hasTherapist ? (
                     <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
                       <NextVideoCallCard />
@@ -388,7 +388,7 @@ export default function Dashboard() {
                       <SavedWorkCard />
                     </div>
                   </PageErrorBoundary>
-                  <div className="md:col-span-2">
+                  <div className="min-w-0 w-full">
                     <PageErrorBoundary>
                       <RightNowDeck />
                     </PageErrorBoundary>
