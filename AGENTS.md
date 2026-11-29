@@ -52,13 +52,12 @@
 - Stripe session onboarding requests card and transfer capabilities together and shares HTTPS-only return-origin validation with session Checkout; Stripe requires both capabilities and secure live return URLs.
 - Programme positions use awaited, serial snapshot writes after an owned progress row exists; module readers remount by module ID and resolve saved indices only for that module, preventing lazy-request omissions, racing overwrites and carry-over pages.
 - Saved explicit helpfulness answers are mirrored by database triggers into user_feedback with unique source references; copy only feature identity and the answer, never clinical writing or inferred skill outcomes, so admin feedback is complete without duplicate client submissions.
-- Library reads are public at /library/<id> (including one page per Wellbeing Map topic from WELLBEING_TOPIC_GUIDES); the build bakes each read's text, metadata and Article schema into its own HTML via src/lib/publicGuides.ts and lists it in the sitemap, so search engines can read them without signing in. Personal tools and records stay behind sign-in.
+- Library reads (incl. Wellbeing Map topics) are public at /library/<id>; the build bakes their HTML/schema via src/lib/publicGuides.ts and the sitemap, since crawlers skip JS. Personal tools stay signed-in.
 - Search-phrase reads live in src/config/searchPhraseGuides.ts and /mental-health + /get-help bake readable HTML and JSON-LD via src/lib/publicLandings.ts, because crawlers don't run JavaScript.
-- Session payment verification is shared in `_shared/session-payment.ts`: either charge participant may verify, only the client pays, and Stripe amount/currency/charge identity must match before recording card payment; Billing lists owned charges separately from receipt previews.
+- Session payment verification lives in `_shared/session-payment.ts`: only the client pays and Stripe amount/currency/charge must match before recording payment.
 - Fee-carrying session proposals book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification, so paid times can't be booked unpaid.
 - `therapist_treatment_plans` is therapist-written, client-readable only when shared; no-client Workspace shows an empty state, never sample data.
 - Paid-session refunds use `_shared/cancellation-policy.ts` (mirrored in src/lib); only the charge's therapist may refund manually.
-
 - Pickers open practices with a validated `returnTo` (src/lib/returnRoute.ts) so back returns to the picker.
 - `saveToolEntry` saves are finished unless `inProgress: true`, so Saved Work lists only stopped practices.
 - Thera Plus is granted only by Stripe-signed webhooks; support-chat reads it server-side.
