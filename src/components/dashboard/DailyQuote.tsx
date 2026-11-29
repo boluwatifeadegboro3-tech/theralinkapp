@@ -24,7 +24,7 @@ const CATEGORY_ICONS: Record<QuoteCategory, string> = {
   low_mood: '☀️',
   burnout: '🌿',
   relationships: '💝',
-  self_worth: '✨',
+  self_worth: '🌱',
   clarity: '💡',
   general: '🌟',
 };

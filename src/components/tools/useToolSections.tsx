@@ -157,6 +157,12 @@ const SECTION_STRUCT: SectionStructDef[] = [
       { id: 'lonely-ease', component: null, externalPath: '/moments/lonely' },
       { id: 'shame-ease', component: null, externalPath: '/moments/ashamed' },
       { id: 'tearful-settle', component: null, externalPath: '/moments/tearful' },
+      { id: 'heartbreak-ease', component: null, externalPath: '/moments/heartbreak' },
+      { id: 'jealousy-settle', component: null, externalPath: '/moments/jealous' },
+      { id: 'homesick-comfort', component: null, externalPath: '/moments/homesick' },
+      { id: 'exam-nerves-steady', component: null, externalPath: '/moments/exam-nerves' },
+      { id: 'after-argument-cool', component: null, externalPath: '/moments/after-argument' },
+
       { id: 'dread-step', component: null, externalPath: '/moments/dreading' },
       { id: 'guilt-check', component: null, externalPath: '/moments/guilty' },
       { id: 'pressure-fear-of-failure', component: null, externalPath: '/moments/fear-of-failure' },
@@ -231,7 +237,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
       'breathing', 'grounding', 'reset', 'tipp', 'urge-surfing',
       'safe-place', 'self-soothing', 'opposite-action', 'vagus-reset', 'anxiety-cycle', 'window-of-tolerance',
       'panic-reset', 'racing-heart-reset', 'sensory-reset', 'anger-cool-down', 'restless-release', 'cant-sleep-settle',
-      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step', 'butterfly-tap',
+      'overwhelm-reset', 'come-back-to-now', 'numb-reconnect', 'tearful-settle', 'dread-step', 'butterfly-tap', 'exam-nerves-steady',
     ],
   },
   {
@@ -258,7 +264,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
   {
     id: 'relationships',
     emoji: '🤝',
-    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out'],
+    toolIds: ['boundary-builder', 'communication-templates', 'social-confidence', 'attachment-styles', 'lonely-ease', 'reach-out', 'jealousy-settle', 'after-argument-cool', 'homesick-comfort'],
   },
   {
     id: 'therapy-prep',
@@ -283,7 +289,7 @@ const NEED_GROUPS: { id: string; emoji: string; toolIds: string[] }[] = [
   {
     id: 'rejection',
     emoji: '💔',
-    toolIds: ['rejection-reframe'],
+    toolIds: ['rejection-reframe', 'heartbreak-ease'],
   },
 ];
 

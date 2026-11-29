@@ -478,10 +478,10 @@
   /* Page-level frames fill the available tablet and desktop width. Inner
      reading passages, individual controls and portalled dialogs stay bounded. */
   @media (min-width: 768px) {
-    .app-page-surfaces main,
-    .app-page-surfaces main > div[class*="max-w-"],
-    .app-page-surfaces main > section[class*="max-w-"],
-    .app-page-surfaces .min-h-screen > div[class*="max-w-"]:not([role="dialog"]),
+    .app-page-surfaces:not(:has(.auth-page)) main,
+    .app-page-surfaces:not(:has(.auth-page)) main > div[class*="max-w-"],
+    .app-page-surfaces:not(:has(.auth-page)) main > section[class*="max-w-"],
+    .app-page-surfaces:not(:has(.auth-page)) .min-h-screen > div[class*="max-w-"]:not([role="dialog"]),
     .moment-content > div[class*="max-w-"] {
       max-width: none;
       width: 100%;

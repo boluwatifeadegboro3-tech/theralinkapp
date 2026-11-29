@@ -63,6 +63,11 @@ const MomentPanicky = lazyWithRetry(() => import("./pages/moments/Panicky"));
 const MomentRacingHeart = lazyWithRetry(() => import("./pages/moments/RacingHeart"));
 const MomentRestless = lazyWithRetry(() => import("./pages/moments/Restless"));
 const MomentAshamed = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.AshamedMoment })));
+const MomentHeartbreak = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.HeartbreakMoment })));
+const MomentJealous = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.JealousMoment })));
+const MomentHomesick = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.HomesickMoment })));
+const MomentExamNerves = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.ExamNervesMoment })));
+const MomentAfterArgument = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.AfterArgumentMoment })));
 const MomentTearful = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.TearfulMoment })));
 const MomentDreading = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.DreadingMoment })));
 const MomentPressure = lazyWithRetry(() => import("./pages/moments/pressureMoments").then((m) => ({ default: m.PressureMoment })));
@@ -352,6 +357,11 @@ const router = createBrowserRouter(
         { path: "/moments/restless", element: <MomentRestless /> },
         { path: "/moments/ashamed", element: <MomentAshamed /> },
         { path: "/moments/tearful", element: <MomentTearful /> },
+        { path: "/moments/heartbreak", element: <MomentHeartbreak /> },
+        { path: "/moments/jealous", element: <MomentJealous /> },
+        { path: "/moments/homesick", element: <MomentHomesick /> },
+        { path: "/moments/exam-nerves", element: <MomentExamNerves /> },
+        { path: "/moments/after-argument", element: <MomentAfterArgument /> },
         { path: "/moments/fear-of-failure", element: <MomentPressure id="fear-of-failure" /> },
         { path: "/moments/saying-no", element: <MomentPressure id="saying-no" /> },
         { path: "/moments/rest-guilt", element: <MomentPressure id="rest-guilt" /> },

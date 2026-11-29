@@ -58,3 +58,7 @@
 - Fee-carrying session proposals book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification, so paid times can't be booked unpaid.
 - `therapist_treatment_plans` is therapist-written, client-readable only when shared; no-client Workspace shows an empty state, never sample data.
 - Paid-session refunds use `_shared/cancellation-policy.ts` (mirrored in src/lib); only the charge's therapist may refund manually.
+
+- Pickers (Calm now, Toolkit groups) open practices with a validated `returnTo` (`src/lib/returnRoute.ts`) honoured by useSmartBack and Moment close, so going back lands on the picker instead of the dashboard.
+- Toolkit saves count as finished unless `saveToolEntry` gets `inProgress: true`, so Saved Work only lists practices stopped early.
+- Thera Plus (higher daily Thera allowance) is granted only from Stripe-signed webhook events into `thera_plus_subscriptions`; support-chat reads it server-side, never from the browser.

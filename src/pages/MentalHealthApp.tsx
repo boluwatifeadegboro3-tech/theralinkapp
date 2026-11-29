@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
-import {
-  Activity, BookOpen, Building2, CalendarCheck, ClipboardList, Compass, HeartHandshake,
-  Lock, MessageCircle, NotebookPen, Search, ShieldAlert, Sparkles, Stethoscope, UserPlus, Wind,
-} from 'lucide-react';
+import { Activity, BookOpen, Building2, CalendarCheck, ClipboardList, Compass, HeartHandshake, Lock, MessageCircle, NotebookPen, Search, ShieldAlert, Stethoscope, UserPlus, Wind } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -77,7 +74,7 @@ const THERAPIST_ITEMS: Item[] = [
     body: 'Session notes, validated assessments such as PHQ-9, GAD-7 and WHO-5, and video sessions.',
   },
   {
-    icon: Sparkles,
+    icon: Search,
     title: 'Be found by new clients',
     body: 'A public profile in the Theralink directory. You choose the countries you accept clients from, online or in-person work, and whether you offer a sliding scale.',
   },

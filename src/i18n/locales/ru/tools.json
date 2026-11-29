@@ -326,6 +326,31 @@
             "title": "Work through guilt",
             "description": "Check if guilt fits, then repair or let it go",
             "time": "4 min"
+          },
+          "heartbreak-ease": {
+            "title": "When your heart is hurting",
+            "description": "Steady the ache after a break-up or loss of a relationship",
+            "time": "3 min"
+          },
+          "jealousy-settle": {
+            "title": "When jealousy shows up",
+            "description": "Notice jealousy or envy without acting on it",
+            "time": "3 min"
+          },
+          "homesick-comfort": {
+            "title": "Missing home",
+            "description": "Comfort for homesickness or missing someone far away",
+            "time": "3 min"
+          },
+          "exam-nerves-steady": {
+            "title": "Exam or interview nerves",
+            "description": "Calm nerves before an exam, test or interview",
+            "time": "3 min"
+          },
+          "after-argument-cool": {
+            "title": "After an argument",
+            "description": "Cool down and choose a calm next step after conflict",
+            "time": "3 min"
           }
         }
       },

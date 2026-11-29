@@ -2,7 +2,7 @@ import { useRef, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, PenLine, Timer, AudioLines, Lock, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, PenLine, Timer, AudioLines, Lock, ShieldCheck, Globe } from 'lucide-react';
 import heroForest from '@/assets/landing-hero-forest.webp';
 
 type Audience = 'therapist' | 'client';
@@ -136,7 +136,7 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
           <motion.ul {...rise(0.32)} className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[13.5px]" style={{ color: 'var(--ll-ink-light)' }}>
             <li className="flex items-center gap-2"><Lock className="h-4 w-4 text-forest" aria-hidden="true" />{t('editorialHero.trustPrivate')}</li>
             <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-forest" aria-hidden="true" />{t('editorialHero.trustFree')}</li>
-            <li className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-forest" aria-hidden="true" />{t('editorialHero.trustAvailable')}</li>
+            <li className="flex items-center gap-2"><Globe className="h-4 w-4 text-forest" aria-hidden="true" />{t('editorialHero.trustAvailable')}</li>
           </motion.ul>
         </div>
 

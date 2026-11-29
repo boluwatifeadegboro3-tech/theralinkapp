@@ -671,7 +671,6 @@ export default function MyTherapist() {
         {user && <SharedTreatmentPlanCard therapistUserId={connection.therapistUserId} clientUserId={user.id} />}
         <CopingPlanCard therapistUserId={connection.therapistUserId} />
         <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />
-        <Button variant="ghost" onClick={() => navigate('/client-sharing-agreement')}>Review sharing agreements</Button>
 
         {/* Structured intake form — once per connection */}
         <IntakeFormCard

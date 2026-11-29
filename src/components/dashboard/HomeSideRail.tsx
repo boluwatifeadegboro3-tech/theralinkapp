@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, LifeBuoy, Sparkles } from 'lucide-react';
+import { ArrowRight, LifeBuoy, MessageCircleHeart } from 'lucide-react';
 
 /** Right-hand column on wide screens: quick way into Thera plus crisis help. */
 export function HomeSideRail({ nickname }: { nickname?: string | null }) {
@@ -14,7 +14,7 @@ export function HomeSideRail({ nickname }: { nickname?: string | null }) {
     <div className="space-y-4">
       <section className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-forest" aria-hidden="true" />
+          <MessageCircleHeart className="h-5 w-5 text-forest" aria-hidden="true" />
           <h2 className="font-display text-lg text-foreground">Thera</h2>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">

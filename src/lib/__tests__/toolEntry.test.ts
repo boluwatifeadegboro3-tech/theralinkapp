@@ -5,7 +5,8 @@ const { maybeSingle, selectEqChain, select, insert, from } = vi.hoisted(() => {
   const selectEqChain = { eq: vi.fn(), maybeSingle };
   selectEqChain.eq.mockReturnValue(selectEqChain);
   const select = vi.fn().mockReturnValue(selectEqChain);
-  const insert = vi.fn().mockResolvedValue({ data: null, error: null });
+  const insertSelect = vi.fn().mockResolvedValue({ data: [{ id: "e1" }], error: null });
+  const insert = vi.fn().mockReturnValue({ select: insertSelect });
   const from = vi.fn().mockImplementation((table: string) => {
     if (table === "user_preferences") return { select };
     if (table === "user_tool_entries") return { insert };
@@ -30,7 +31,7 @@ describe("saveToolEntry", () => {
       if (table === "user_tool_entries") return { insert };
       throw new Error(`unexpected table in test: ${table}`);
     });
-    insert.mockResolvedValue({ data: null, error: null });
+    insert.mockReturnValue({ select: vi.fn().mockResolvedValue({ data: [{ id: "e1" }], error: null }) });
     maybeSingle.mockResolvedValue({ data: null, error: null });
   });
 
@@ -62,8 +63,12 @@ describe("saveToolEntry", () => {
     );
   });
 
-  it("only sets completed_at when explicitly passed", async () => {
+  it("marks a save finished unless the practice was stopped early", async () => {
     await saveToolEntry({ userId: "user-4", toolType: "focus_block", entryData: {} });
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ completed_at: expect.any(String) }));
+
+    insert.mockClear();
+    await saveToolEntry({ userId: "user-4", toolType: "focus_block", entryData: {}, inProgress: true });
     expect(insert).toHaveBeenCalledWith(expect.not.objectContaining({ completed_at: expect.anything() }));
 
     insert.mockClear();

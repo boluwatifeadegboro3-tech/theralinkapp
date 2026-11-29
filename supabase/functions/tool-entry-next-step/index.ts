@@ -46,7 +46,7 @@ function flatten(entry: unknown, depth = 0): string {
 }
 
 const ROUTES = [
-  "/journal", "/tools", "/check-in", "/chat", "/progress", "/get-help",
+  "/journal/new", "/tools", "/check-in", "/thera", "/progress", "/get-help",
   "/moments/ground", "/tools/cold-reset",
 ];
 
@@ -111,7 +111,7 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("LOVABLE_API_KEY");
     const fallback = {
       reflection: "Saved. Noticing this clearly is real work, even when it feels small.",
-      next_step: { label: "Write a little more in your journal", route: "/journal" },
+      next_step: { label: "Write a little more in your journal", route: "/journal/new" },
       severity: 1,
     };
     if (!key || !text.trim()) {
@@ -143,7 +143,7 @@ Deno.serve(async (req) => {
 The user just saved an entry in the "${entry.tool_type}" exercise. Respond with ONLY JSON:
 {"reflection": string, "next_step": {"label": string, "route": string}}
 Rules:
-- reflection: 1-2 short sentences reflecting back what they wrote. Warm, specific, no jargon, no praise inflation, never diagnose.
+- reflection: 1-2 short sentences responding to the specific words they wrote (for a Moment, acknowledge what they named and offer one gentle, relevant thought). Warm, specific, no jargon, no praise inflation, never diagnose.
 - next_step: one concrete thing to do next, tied to what they wrote. label is under 60 characters and starts with a verb.
 - route MUST be one of: ${ROUTES.join(", ")}.
 - Simple English. No emojis.${tonePrompt}`;
@@ -172,7 +172,7 @@ Rules:
         const data = await res.json();
         const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
         const label = String(parsed?.next_step?.label ?? "").slice(0, 80);
-        const route = ROUTES.includes(parsed?.next_step?.route) ? parsed.next_step.route : "/journal";
+        const route = ROUTES.includes(parsed?.next_step?.route) ? parsed.next_step.route : "/journal/new";
         if (typeof parsed?.reflection === "string" && label) {
           result = {
             reflection: parsed.reflection.slice(0, 400),

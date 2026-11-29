@@ -91,6 +91,9 @@ serve(async (req) => {
       case "checkout.session.async_payment_succeeded": {
         const session = event.data.object as Stripe.Checkout.Session;
         if (event.account) await fulfillPaidBooking(supabaseAdmin, stripe, session, event.account);
+        else if (session.mode === "subscription" && session.metadata?.purpose === "thera_plus" && typeof session.subscription === "string") {
+          await syncTheraPlus(supabaseAdmin, await stripe.subscriptions.retrieve(session.subscription));
+        }
         else if (session.mode === "subscription" && session.metadata?.org_name) await fulfillEnterpriseCheckout(supabaseAdmin, stripe, session.id);
         break;
       }
@@ -99,6 +102,7 @@ serve(async (req) => {
         const subscription = event.data.object as Stripe.Subscription;
         await syncTherapistSubscription(supabaseAdmin, stripe, subscription);
         await syncEnterpriseLicense(supabaseAdmin, subscription);
+        await syncTheraPlus(supabaseAdmin, subscription);
         break;
       }
       case "invoice.payment_failed": {
@@ -108,6 +112,7 @@ serve(async (req) => {
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
           await syncTherapistSubscription(supabaseAdmin, stripe, subscription);
           await syncEnterpriseLicense(supabaseAdmin, subscription);
+          await syncTheraPlus(supabaseAdmin, subscription);
         }
         break;
       }
@@ -206,4 +211,26 @@ async function syncEnterpriseLicense(
     .eq("id", license.id);
 
   logStep("Enterprise license synced", { licenseId: license.id, isActive, expiresAt });
+}
+
+/** Thera Plus (1,000 replies a day): recorded only from Stripe-signed events. */
+async function syncTheraPlus(
+  supabaseAdmin: ReturnType<typeof createClient>,
+  subscription: Stripe.Subscription
+) {
+  if (subscription.metadata?.purpose !== "thera_plus") return;
+  const userId = subscription.metadata?.user_id;
+  if (!userId) return;
+  const customerId = typeof subscription.customer === "string" ? subscription.customer : subscription.customer.id;
+  const periodEnd = subscriptionPeriodEnd(subscription);
+  const active = subscription.status === "active" || subscription.status === "trialing";
+  await supabaseAdmin.from("thera_plus_subscriptions").upsert({
+    user_id: userId,
+    stripe_customer_id: customerId,
+    stripe_subscription_id: subscription.id,
+    status: active ? "active" : subscription.status,
+    current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "user_id" });
+  logStep("Thera Plus synced", { userId, active });
 }

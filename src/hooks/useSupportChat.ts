@@ -90,6 +90,7 @@ export function useSupportChat() {
   const primeRef = useRef<((...args: any[]) => Promise<unknown>) | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [dailyLimitReached, setDailyLimitReached] = useState(false);
   // Separate from isLoading: true only while a moment/check-in-originated
   // AI greeting is still streaming in. isLoading stays reserved for "a
   // user-sent message is in flight" so the input never has to wait on a
@@ -448,6 +449,8 @@ export function useSupportChat() {
 
     // Handle rate limiting with retry
     if (resp.status === 429 && retryCount < MAX_RETRIES) {
+      const limit = await resp.clone().json().catch(() => ({}));
+      if (limit?.code === 'daily_limit') return resp;
       await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * (retryCount + 1)));
       return streamChatWithRetry(chatMessages, convId, checkInContextId, retryCount + 1, controllerRef);
     }
@@ -655,6 +658,10 @@ export function useSupportChat() {
         const errorData = await resp.json().catch(() => ({}));
 
         // Handle specific error codes
+        if (resp.status === 429 && errorData?.code === 'daily_limit') {
+          if (errorData.can_upgrade) setDailyLimitReached(true);
+          throw new Error(errorData.error || 'You have reached today\'s Thera replies.');
+        }
         if (resp.status === 429) {
           throw new Error(t('messages.rateLimited', 'Too many requests. Please wait a moment and try again.'));
         }
@@ -886,6 +893,7 @@ export function useSupportChat() {
   }, [cancelStream]);
 
   return {
+    dailyLimitReached,
     messages,
     isLoading,
     isPriming,

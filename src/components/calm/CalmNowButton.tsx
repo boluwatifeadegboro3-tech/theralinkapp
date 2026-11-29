@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Wind, Droplets, Hand, LifeBuoy, Waves } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
@@ -15,7 +15,7 @@ const SHOW_ON = [/^\/dashboard/, /^\/library/, /^\/toolkit/, /^\/tools$/, /^\/pr
 const SpiralSessionModal = lazy(() => import('@/components/emergency/spiral-v2/SpiralSessionModal').then((m) => ({ default: m.SpiralSessionModal })));
 
 const RESETS = [
-  { to: '/sit', label: 'Breathe with me', hint: 'Follow the circle', Icon: Wind },
+  { to: '/emergency-calm?start=breathing', label: 'Breathe with me', hint: 'Follow the circle', Icon: Wind },
   { to: '/tools/cold-reset', label: 'Cold water reset', hint: 'Calm your body fast', Icon: Droplets },
   { to: '/moments/ground', label: '5-4-3-2-1 grounding', hint: 'Come back to the room', Icon: Hand },
 ];
@@ -26,8 +26,21 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [spiralOpen, setSpiralOpen] = useState(false);
+  // Returning from a Calm now option lands back on the picker until it is closed.
+  const params = new URLSearchParams(location.search);
+  const reopen = params.get('calm') === '1';
+  useEffect(() => {
+    if (!reopen) return;
+    setOpen(true);
+    params.delete('calm');
+    const q = params.toString();
+    navigate(`${location.pathname}${q ? `?${q}` : ''}`, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reopen]);
   if (!user || !SHOW_ON.some((re) => re.test(location.pathname))) return null;
-  const back = encodeURIComponent(location.pathname + location.search);
+  const backParams = new URLSearchParams(location.search);
+  backParams.set('calm', '1');
+  const back = encodeURIComponent(`${location.pathname}?${backParams.toString()}`);
 
   return (
     <>
@@ -47,7 +60,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
         className="flex w-full items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-left tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Wind className="h-4 w-4" aria-hidden="true" /></span>
-        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">Calm now</span><span className="block text-xs text-muted-foreground">Two-minute body reset or untangle your thoughts</span></span>
+        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">Calm now</span><span className="block text-xs text-muted-foreground">Two-minute body reset, or help when you're spiraling</span></span>
       </button>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
@@ -61,7 +74,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
               <button
                 key={to}
                 type="button"
-                onClick={() => { setOpen(false); navigate(`${to}?returnTo=${back}`); }}
+                onClick={() => { setOpen(false); navigate(`${to}${to.includes('?') ? '&' : '?'}returnTo=${back}`); }}
                 className="flex min-h-[72px] items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left tactile hover:border-primary/30 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Icon className="h-6 w-6" aria-hidden="true" /></span>
@@ -70,14 +83,13 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
             ))}
           </div>
           <div className="mt-1 border-t border-border pt-3">
-            <p className="mb-2 text-sm text-muted-foreground">Thoughts going round and round?</p>
-            <button
+                        <button
               type="button"
               onClick={() => { setOpen(false); setSpiralOpen(true); }}
-              className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left tactile hover:border-primary/30 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-destructive/35 bg-destructive/5 p-4 text-left tactile hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Waves className="h-6 w-6" aria-hidden="true" /></span>
-              <span><span className="block text-lg font-semibold text-foreground">Untangle my thoughts</span><span className="block text-sm text-muted-foreground">Guided help when you're spiralling. A few minutes.</span></span>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-destructive/15 text-destructive"><Waves className="h-6 w-6" aria-hidden="true" /></span>
+              <span><span className="block text-lg font-semibold text-destructive">I'm spiraling</span><span className="block text-sm text-muted-foreground">Guided help when you're spiralling. A few minutes.</span></span>
             </button>
           </div>
           <Link to="/get-help" onClick={() => setOpen(false)} className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-destructive/40 p-3 text-sm font-semibold text-destructive">
@@ -87,7 +99,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
       </Dialog>
       {spiralOpen && (
         <Suspense fallback={null}>
-          <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
+          <SpiralSessionModal open={spiralOpen} onOpenChange={(next) => { setSpiralOpen(next); if (!next) setOpen(true); }} />
         </Suspense>
       )}
     </>

@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
+import { TheraPlusUpgradeCard } from './TheraPlusUpgradeCard';
 import { ConversationList } from './ConversationList';
 import { TypingIndicator } from './TypingIndicator';
 import { useSupportChat } from '@/hooks/useSupportChat';
@@ -52,6 +53,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
   const [searchParams, setSearchParams] = useSearchParams();
 
   const {
+    dailyLimitReached,
     messages,
     isLoading,
     isPriming,
@@ -387,6 +389,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
           </div>
 
           <div className="shrink-0 w-full border-t border-border/60 bg-background">
+            {dailyLimitReached && <div className="px-4 pt-3"><TheraPlusUpgradeCard /></div>}
             <ChatInput
               onSend={handleSendMessage}
               isLoading={isLoading}

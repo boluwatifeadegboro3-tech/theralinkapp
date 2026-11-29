@@ -314,7 +314,7 @@ export function MomentReflection({
           entryData: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 },
           // This moment has been worked through and rated, so it is finished —
           // it must not reappear under "Your saved work".
-          ...(engaged ? { completedAt: new Date().toISOString() } : {}),
+          ...(engaged ? { completedAt: new Date().toISOString() } : { inProgress: true }),
         });
         triggerIntelligenceUpdate();
       } catch {/* silent */}

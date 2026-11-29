@@ -51,19 +51,21 @@ export interface SaveToolEntryParams {
   /** Pass to mark the entry done at save time (see Toolkit completion
    * tracking). Omit for an in-progress / partial save. */
   completedAt?: string;
+  /** True only for a practice stopped before the end; it then stays in Saved Work. */
+  inProgress?: boolean;
 }
 
 /** Returns the same shape a direct `.from('user_tool_entries').insert()`
  * call did, so call sites can migrate with a minimal diff. */
-export async function saveToolEntry({ userId, toolType, entryData, completedAt }: SaveToolEntryParams) {
+export async function saveToolEntry({ userId, toolType, entryData, completedAt, inProgress }: SaveToolEntryParams) {
   const isSharedWithTherapist = await getToolkitSharingPref(userId);
   const result = await supabase.from("user_tool_entries").insert({
     user_id: userId,
     tool_type: toolType,
     entry_data: entryData as Json,
     is_shared_with_therapist: isSharedWithTherapist,
-    ...(completedAt ? { completed_at: completedAt } : {}),
-  });
+    ...(inProgress ? {} : { completed_at: completedAt ?? new Date().toISOString() }),
+  }).select("id");
   if (!result.error && typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(TOOL_ENTRY_SAVED, { detail: { toolType } }));
     markToolWorkSaved();

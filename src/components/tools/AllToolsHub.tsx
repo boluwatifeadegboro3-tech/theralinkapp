@@ -240,6 +240,19 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     if (error) throw error;
   };
 
+  // Returning from a practice opened from a group: /toolkit?section=anxious-now
+  const requestedSection = searchParams.get('section');
+  useEffect(() => {
+    if (!requestedSection) return;
+    if (SECTIONS.some((s) => s.id === requestedSection)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- URL-driven
+      setActiveSectionId(requestedSection);
+    }
+    const next = new URLSearchParams(searchParams);
+    next.delete('section');
+    setSearchParams(next, { replace: true });
+  }, [requestedSection]);
+
   // Deep link straight into a tool: /tools?tool=behaviour-log
   const requestedTool = searchParams.get('tool');
   useEffect(() => {
@@ -311,7 +324,10 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   // Tool view
   if (activeTool && activeSection) {
     if (activeTool.externalPath) {
-      navigate(activeTool.externalPath);
+      // Back or cancel inside the opened practice returns to this group's options.
+      const back = `/toolkit?section=${encodeURIComponent(activeSection.id)}`;
+      const sep = activeTool.externalPath.includes('?') ? '&' : '?';
+      navigate(`${activeTool.externalPath}${sep}returnTo=${encodeURIComponent(back)}`);
       return null;
     }
     const libraryGuide = findGuideForTool(activeTool.id);
@@ -403,7 +419,12 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
               key={tool.id}
               tool={tool}
               photo={sectionPhoto(activeSection.id)}
-              onClick={() => setActiveToolId(tool.id)}
+              onClick={() => {
+                if (tool.externalPath) {
+                  const back = `/toolkit?section=${encodeURIComponent(activeSection.id)}`;
+                  navigate(`${tool.externalPath}${tool.externalPath.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(back)}`);
+                } else setActiveToolId(tool.id);
+              }}
             />
           ))}
         </div>

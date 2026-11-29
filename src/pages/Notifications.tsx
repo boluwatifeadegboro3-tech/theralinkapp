@@ -3,10 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from '@/lib/dateFormat';
-import {
-  ArrowLeft, X, Bell, Calendar, MessageCircle, UserPlus,
-  CheckCircle2, Share2, Megaphone, AlarmClock, Settings, Sparkles, Video,
-} from 'lucide-react';
+import { ArrowLeft, X, Bell, Calendar, MessageCircle, UserPlus, CheckCircle2, Share2, Megaphone, AlarmClock, Settings, Video } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -24,7 +21,7 @@ const KIND_ICONS: Record<string, React.ElementType> = {
   discoverability_decision: CheckCircle2,
   self_reminder: AlarmClock,
   system_update: Megaphone,
-  therapist_shared: Sparkles,
+  therapist_shared: Share2,
   video_session_booked: Video,
 };
 

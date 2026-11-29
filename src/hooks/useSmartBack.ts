@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { canGoBackInApp, isRouteGone } from '@/lib/navStack';
 import { consumeCheckInReturn } from '@/lib/checkin/planReturn';
+import { currentReturnRoute } from '@/lib/returnRoute';
 
 /**
  * History-aware back navigation. If the user reached the current screen
@@ -18,6 +19,12 @@ export function useSmartBack(defaultFallback: string = '/dashboard') {
     const checkInRoute = consumeCheckInReturn(window.location.pathname);
     if (checkInRoute) {
       navigate(checkInRoute, { replace: true });
+      return;
+    }
+    // Opened from a picker (Calm now, a Toolkit group): back returns to that picker.
+    const returnRoute = currentReturnRoute();
+    if (returnRoute) {
+      navigate(returnRoute, { replace: true });
       return;
     }
     if (canGoBackInApp()) {

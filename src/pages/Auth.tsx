@@ -495,7 +495,7 @@ export default function Auth() {
 
   if (passwordUpdated) {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
+      <div className="auth-page min-h-screen flex flex-col bg-background">
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
@@ -525,7 +525,7 @@ export default function Auth() {
 
   if (resetSent) {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
+      <div className="auth-page min-h-screen flex flex-col bg-background">
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
@@ -557,7 +557,7 @@ export default function Auth() {
   // ── First screen: full photo with Google, Apple or email ──
   if ((mode === 'login' || mode === 'signup') && !mfaFactorId && !showEmail) {
     return (
-      <div className="relative min-h-[100dvh] w-full overflow-hidden bg-background">
+      <div className="auth-page relative min-h-[100dvh] w-full overflow-hidden bg-background">
         <img
           src={authMistyRiver}
           alt=""
@@ -703,7 +703,7 @@ export default function Auth() {
 
   if (confirmEmailSentTo) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-6">
+      <div className="auth-page min-h-screen flex items-center justify-center bg-background px-6">
         <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-sm space-y-4">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
             <Mail className="h-6 w-6 text-primary" aria-hidden="true" />
@@ -723,7 +723,7 @@ export default function Auth() {
 
   // ── Email form: split layout on desktop, stacked on mobile ──
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-background">
+    <div className="auth-page min-h-screen flex flex-col lg:flex-row bg-background">
       {/* Always a way back to the landing page, even when this screen was
           opened in a fresh tab and the browser has no history to go back to. */}
       <div className="absolute top-4 left-4 z-50">

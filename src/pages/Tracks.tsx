@@ -94,7 +94,8 @@ export default function Tracks() {
       { data: bookmarkData },
     ] = await Promise.all([
       supabase.from('tracks').select('*').order('name'),
-      supabase.from('modules').select('*').eq('status', 'published').order('order_index'),
+      // Lesson text is fetched only when a lesson opens, so the programme list opens quickly.
+      supabase.from('modules').select('id, track_id, title, order_index, status, created_at, time_anchor, supports_silent_mode').eq('status', 'published').order('order_index'),
       supabase.from('module_completions').select('module_id').eq('user_id', user!.id),
       supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
       supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id).not('module_id', 'is', null),
@@ -111,7 +112,7 @@ export default function Tracks() {
     setActiveTrackId(rows.find((r) => r.is_active)?.track_id ?? null);
 
     if (trackData) setTracks(trackData);
-    if (moduleData) setModules(moduleData);
+    if (moduleData) setModules(moduleData as unknown as Module[]);
     if (completionData) setCompletions(completionData);
     setHasRiskFlag(flagData && flagData.length > 0);
     if (bookmarkData) {
@@ -209,10 +210,10 @@ export default function Tracks() {
       setSelectedTrack(track);
       fetchHelpfulActions(track.id);
       // Create/resume the owned progress row before the reader can save a page.
-      void fetchTrackProgress(track.id).then(() => {
+      void Promise.all([fetchTrackProgress(track.id), loadFullModule(module)]).then(([, fullModule]) => {
         const saved = started.find(row => row.track_id === track.id && row.last_module_id === module.id);
         setResumeLessonIndex(saved?.last_lesson_index ?? 0);
-        setSelectedModule(module);
+        setSelectedModule(fullModule);
         setViewState('module-view');
       });
       return;
@@ -270,7 +271,18 @@ export default function Tracks() {
     setViewState('track-detail');
   };
 
-  const handleStartModule = async (module: Module, explicitIndex?: number) => {
+  const fullModules = useRef(new Map<string, Module>());
+  const loadFullModule = async (module: Module): Promise<Module> => {
+    const cached = fullModules.current.get(module.id);
+    if (cached) return cached;
+    const { data } = await supabase.from('modules').select('*').eq('id', module.id).maybeSingle();
+    const full = (data as Module | null) ?? module;
+    fullModules.current.set(module.id, full);
+    return full;
+  };
+
+  const handleStartModule = async (lightModule: Module, explicitIndex?: number) => {
+    const module = await loadFullModule(lightModule);
     const lessonIndex = programmeLessonIndex(module.id, started.find(row => row.track_id === module.track_id), explicitIndex);
     deepLinkedModuleRef.current = false;
     setResumeLessonIndex(lessonIndex);

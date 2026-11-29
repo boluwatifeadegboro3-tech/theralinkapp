@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { consumeCheckInReturn } from '@/lib/checkin/planReturn';
 import { useAuth } from '@/lib/auth';
 import { clearMomentState, momentReturnRoute } from '@/lib/momentContinuity';
+import { safeReturnRoute } from '@/lib/returnRoute';
 import { lastNonMomentRoute } from '@/lib/lastNonMomentRoute';
 import { markScrollRestoreFor } from '@/hooks/useScrollRestoration';
 
@@ -23,7 +24,8 @@ export function useMomentClose() {
 
   const close = useCallback(() => {
     clearMomentState(user?.id, window.location.pathname);
-    const returnTo = momentReturnRoute(new URLSearchParams(window.location.search).get('returnTo'));
+    const rawReturn = new URLSearchParams(window.location.search).get('returnTo');
+    const returnTo = momentReturnRoute(rawReturn) ?? safeReturnRoute(rawReturn);
     const checkInRoute = consumeCheckInReturn(window.location.pathname);
     const destination = returnTo ?? checkInRoute ?? lastNonMomentRoute() ?? '/dashboard';
     // A replace navigation reads as a "fresh visit" to useScrollRestoration

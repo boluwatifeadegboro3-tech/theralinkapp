@@ -15,14 +15,13 @@ vi.mock('@/integrations/supabase/client', () => {
 import { InviteMyTherapistCard, SHARED_WITH_INVITED_THERAPIST } from '../InviteMyTherapistCard';
 
 describe('InviteMyTherapistCard', () => {
-  it('lists sharing scope and opens agreement review rather than sending immediately', async () => {
+  it('keeps the sharing agreement off the card until the person invites their therapist', async () => {
     const { container } = render(<InviteMyTherapistCard />);
     await screen.findByText('Dr Lee');
-    for (const item of SHARED_WITH_INVITED_THERAPIST) expect(screen.getByText(item)).toBeInTheDocument();
+    for (const item of SHARED_WITH_INVITED_THERAPIST) expect(screen.queryByText(item)).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Their email'), { target: { value: 'a@b.com' } });
-    const review = screen.getByRole('button', { name: /review sharing choice/i });
-    fireEvent.click(screen.getByText('What full-history access includes'));
-    expect(review).toBeEnabled();
+    const invite = screen.getByRole('button', { name: /invite my therapist/i });
+    expect(invite).toBeEnabled();
     expect(await axe(container)).toHaveNoViolations();
   });
   it('resends the stored signed invitation rather than accepting a replacement recipient', async () => {

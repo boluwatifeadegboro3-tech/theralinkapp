@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Send, Check, RotateCw, X } from 'lucide-react';
+import { Send, RotateCw, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -7,7 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { invokeFn } from '@/lib/invokeFn';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { SHARING_INCLUDED } from '@/lib/sharingAgreement';
 
 /** What a therapist the client invites will be able to see once connected. */
@@ -117,21 +117,9 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
         </div>
       </div>
 
-      <div className="rounded-xl bg-muted/50 p-4">
-        <p className="text-sm font-medium text-foreground">This optional invitation gives your therapist full-history access.</p>
-        <details className="mt-3"><summary className="cursor-pointer text-sm font-medium">What full-history access includes</summary><ul className="mt-2 space-y-2 text-sm text-muted-foreground">
-          {SHARED_WITH_INVITED_THERAPIST.map((s) => (
-            <li key={s} className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />{s}</li>
-          ))}
-        </ul></details>
-        <p className="mt-2 text-xs text-muted-foreground">You can disconnect at any time, and they will stop seeing your history.</p>
-        <p className="mt-3 text-sm text-foreground">You can use Theralink without this. Review the information you would share before sending.</p>
-      </div>
-
       <Button className="w-full" disabled={busy !== null || !EMAIL_RE.test(email.trim())} onClick={() => navigate('/client-sharing-agreement', { state: { therapistName: name.trim(), therapistEmail: email.trim(), note: note.trim() } })}>
-        <Send className="mr-2 h-4 w-4" aria-hidden="true" />Review sharing choice
+        <Send className="mr-2 h-4 w-4" aria-hidden="true" />Invite my therapist
       </Button>
-      <Button variant="ghost" asChild><Link to="/client-sharing-agreement">Your signed agreements</Link></Button>
     </div>
   );
 }

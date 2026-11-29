@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, ClipboardList, FileText, HeartPulse, ListChecks, NotebookPen, Sparkles, Wrench } from 'lucide-react';
+import { AlertTriangle, ClipboardList, FileText, HeartPulse, ListChecks, NotebookPen, Wrench } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { format, formatDistanceToNow } from '@/lib/dateFormat';
@@ -171,7 +171,7 @@ export function SessionClientBrief({ clientUserId, clientName }: Props) {
         ) : empty(t('sessionRoom.noIntake', 'No intake form yet.'))}
       </Section>
 
-      <Section icon={Sparkles} title={t('sessionRoom.onboarding', 'Onboarding answers')}>
+      <Section icon={ClipboardList} title={t('sessionRoom.onboarding', 'Onboarding answers')}>
         {onboarding.goals.length + onboarding.coping.length + onboarding.experiences.length === 0 ? empty(t('sessionRoom.noOnboarding', 'Nothing shared from onboarding.')) : (
           <div className="space-y-2.5">
             {onboarding.experiences.length > 0 && <div><p className="mb-1 text-xs font-medium text-muted-foreground">{t('sessionRoom.experiences', 'Going through')}</p><Chips items={onboarding.experiences} /></div>}

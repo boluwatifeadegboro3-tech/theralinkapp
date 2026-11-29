@@ -24,6 +24,8 @@ import { LANGUAGE_NAMES } from "../_shared/language-names.ts";
 // can't produce a dead link — it only stops being an option Thera is told
 // about.
 const DAILY_AI_REPLY_ALLOWANCE = 100;
+/** Thera Plus (£4.99/month) raises the daily allowance. */
+const THERA_PLUS_DAILY_ALLOWANCE = 1000;
 const TOOLKIT_TOOL_IDS = [
   "thought-challenge", "belief-examination", "worry-tree", "exposure-ladder", "leaves-stream", "rejection-reframe",
   "breathing", "grounding", "tipp", "urge-surfing", "safe-place", "self-soothing", "opposite-action", "vagus-reset", "butterfly-tap", "park-the-worry", "one-small-win", "reach-out",
@@ -35,6 +37,7 @@ const TOOLKIT_TOOL_IDS = [
   "reset", "focus-block", "burnout-check",
   "panic-reset", "racing-heart-reset", "sensory-reset", "anger-cool-down", "restless-release", "cant-sleep-settle",
   "overwhelm-reset", "come-back-to-now", "numb-reconnect", "thought-loop-break", "self-doubt-steady", "low-mood-lift", "lonely-ease", "shame-ease", "tearful-settle", "dread-step", "guilt-check",
+  "heartbreak-ease", "jealousy-settle", "homesick-comfort", "exam-nerves-steady", "after-argument-cool",
   "pressure-fear-of-failure", "pressure-saying-no", "pressure-rest-guilt", "pressure-feeling-stuck", "pressure-starting-again", "pressure-not-enough", "pressure-disappointing-people", "pressure-all-or-nothing", "pressure-too-hard-on-yourself", "pressure-overthinking-exhaustion", "pressure-control-everything", "pressure-asking-for-help", "pressure-life-figured-out",
   "phq9", "gad7", "who5", "dass21", "core10", "ors", "srs", "assessment-history",
 ];
@@ -212,9 +215,16 @@ serve(async (req) => {
     // Server-enforced daily allowance: Thera is free for clients, but each
     // account gets a fixed fair-use number of replies per day so the AI
     // service can't be drained by a single caller.
-    const scRlDay = await checkRateLimit(`support-chat:day:${authenticatedUserId}`, DAILY_AI_REPLY_ALLOWANCE, 86400);
+    const { data: plusPlan } = await createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
+      .from("thera_plus_subscriptions").select("status, current_period_end").eq("user_id", authenticatedUserId).maybeSingle();
+    const hasPlus = plusPlan?.status === "active" && !!plusPlan.current_period_end && new Date(plusPlan.current_period_end) > new Date();
+    const scRlDay = await checkRateLimit(`support-chat:day:${authenticatedUserId}`, hasPlus ? THERA_PLUS_DAILY_ALLOWANCE : DAILY_AI_REPLY_ALLOWANCE, 86400);
     if (!scRlDay.allowed) {
-      return new Response(JSON.stringify({ error: "You've reached today's limit for Thera replies. Please try again tomorrow." }), {
+      return new Response(JSON.stringify({
+        error: hasPlus ? "You've reached today's 1,000 Thera replies. Please try again tomorrow." : "You've reached today's 100 Thera replies.",
+        code: "daily_limit",
+        can_upgrade: !hasPlus,
+      }), {
         status: 429,
         headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(scRlDay.retryAfter) },
       });

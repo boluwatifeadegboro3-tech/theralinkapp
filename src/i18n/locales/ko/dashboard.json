@@ -1660,8 +1660,8 @@
     "nothingToSave": "저장할 내용이 없습니다",
     "writeSomethingFirst": "먼저 무언가를 적어주세요.",
     "untitledEntry": "제목 없는 항목",
-    "putDownWellDone": "✨ 내려놓으셨어요. 잘하셨어요.",
-    "niceStart": "✨ 좋은 시작이에요.",
+    "putDownWellDone": "내려놓으셨어요. 잘하셨어요.",
+    "niceStart": "좋은 시작이에요.",
     "couldNotSave": "저장하지 못했습니다",
     "preferGuidedReflection": "대신 안내된 질문 두 개는 어떠세요?"
   },

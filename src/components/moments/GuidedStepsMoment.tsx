@@ -14,6 +14,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
+import { supabase } from '@/integrations/supabase/client';
+import { isValidAppRoute } from '@/lib/appRoutes';
 import { resumeStepFor, saveActiveActivity, clearActiveActivity } from '@/lib/activeActivity';
 import { AlertTriangle, Pause, Play, ArrowRight } from 'lucide-react';
 import { canAdvanceAfterNarration, momentPracticeDuration } from '@/lib/momentPractice';
@@ -78,6 +80,7 @@ export function GuidedStepsMoment({
   const [answers, setAnswers] = useMomentState<Record<string, string>>('answers', {});
   const [engagedSteps, setEngagedSteps] = useMomentState<number[]>('engaged', []);
   const [done, setDone] = useMomentState('done', false);
+  const [writingResponse, setWritingResponse] = useState<{ reflection: string; next_step?: { label: string; route: string }; severity?: number } | null>(null);
   const [breathIn, setBreathIn] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -122,6 +125,13 @@ export function GuidedStepsMoment({
       try {
         const result = await saveToolEntry({ userId: user.id, toolType, entryData: written });
         if (result.error) throw result.error;
+        const entryId = result.data?.[0]?.id;
+        // Respond to what they actually wrote; safety wording is decided on the server.
+        if (entryId) {
+          void supabase.functions.invoke('tool-entry-next-step', { body: { entry_id: entryId } })
+            .then(({ data }) => { if (data && typeof data.reflection === 'string') setWritingResponse(data); })
+            .catch(() => { /* the Moment still finishes without a reply */ });
+        }
       } catch {
         setSaveError(true);
         setSaving(false);
@@ -312,6 +322,16 @@ export function GuidedStepsMoment({
         ) : (
           <SoftTransition key="done" intent="crisis" className="flex flex-1 flex-col items-center justify-center pt-8 text-center">
             <p className="font-display text-[22px] italic text-forest">{engagedSteps.length ? doneText : t('newMoments.paused', 'You can stop here. No need to force an exercise.')}</p>
+            {writingResponse && (
+              <div role="status" className={`mt-5 w-full max-w-md rounded-2xl border p-4 text-left ${writingResponse.severity && writingResponse.severity >= 4 ? 'border-destructive/40 bg-destructive/5' : 'border-card-border bg-card'}`}>
+                <p className="text-[15px] leading-6 text-foreground">{writingResponse.reflection}</p>
+                {writingResponse.next_step && isValidAppRoute(writingResponse.next_step.route) && (
+                  <Link to={writingResponse.next_step.route} className={`mt-2 inline-block text-sm font-medium underline underline-offset-2 ${writingResponse.severity && writingResponse.severity >= 4 ? 'text-destructive' : 'text-forest'}`}>
+                    {writingResponse.next_step.label}
+                  </Link>
+                )}
+              </div>
+            )}
             <MomentReflection
               momentId={momentId}
               theraRef={theraRef || undefined}

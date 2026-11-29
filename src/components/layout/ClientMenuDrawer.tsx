@@ -1,4 +1,5 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NavLink, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Shield, Stethoscope, Building2, UserPlus, LogOut, ChevronRight } from 'lucide-react';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -15,12 +16,34 @@ interface Props {
   hidePrimary?: string[];
 }
 
+const MENU_RETURN_KEY = 'theralink:menu_return';
+
 /** One menu for everything that isn't on the phone bar or tablet rail. */
 export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrimary = [] }: Props) {
   const { t } = useTranslation('common');
   const { userRole, profile, signOut } = useAuth();
   const navigate = useNavigate();
   const close = () => onOpenChange(false);
+  const location = useLocation();
+  const navType = useNavigationType();
+  // Opening a page from the menu, then going back, reopens the menu.
+  const openFromMenu = () => {
+    try { sessionStorage.setItem(MENU_RETURN_KEY, JSON.stringify({ origin: location.pathname, side, visited: false, at: Date.now() })); } catch { /* storage unavailable */ }
+    close();
+  };
+  useEffect(() => {
+    let state: { origin: string; side: string; visited: boolean; at: number } | null = null;
+    try { state = JSON.parse(sessionStorage.getItem(MENU_RETURN_KEY) || 'null'); } catch { state = null; }
+    if (!state || state.side !== side) return;
+    if (Date.now() - state.at > 30 * 60 * 1000) { sessionStorage.removeItem(MENU_RETURN_KEY); return; }
+    if (location.pathname !== state.origin) {
+      if (!state.visited) sessionStorage.setItem(MENU_RETURN_KEY, JSON.stringify({ ...state, visited: true }));
+      return;
+    }
+    if (!state.visited) return;
+    sessionStorage.removeItem(MENU_RETURN_KEY);
+    if (navType !== 'PUSH') onOpenChange(true);
+  }, [location.pathname, navType, side, onOpenChange]);
 
   const portals: { to: string; label: string; Icon: typeof Shield }[] = [];
   if (userRole === 'therapist' || userRole === 'admin') portals.push({ to: '/therapist', label: t('nav.therapistConsole', 'Therapist console'), Icon: Stethoscope });
@@ -56,7 +79,7 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
                     key={to}
                     to={to}
                     end={to === '/profile'}
-                    onClick={close}
+                    onClick={openFromMenu}
                     className={({ isActive }) => cn(row, isActive ? 'bg-primary/5 font-medium text-primary' : 'text-foreground hover:bg-muted/60')}
                   >
                     <span className={chip}><Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" /></span>
@@ -72,7 +95,7 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
             <h3 className="px-1 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('nav.group.account', 'Account')}</h3>
             <div className="overflow-hidden rounded-2xl border border-card-border bg-card divide-y divide-card-border">
               {portals.map(({ to, label, Icon }) => (
-                <NavLink key={to} to={to} onClick={close} className={cn(row, 'text-foreground hover:bg-muted/60')}>
+                <NavLink key={to} to={to} onClick={openFromMenu} className={cn(row, 'text-foreground hover:bg-muted/60')}>
                   <span className={chip}><Icon className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" /></span>
                   <span className="min-w-0 flex-1 truncate">{label}</span>
                   <ChevronRight className="h-4 w-4 text-muted-foreground/60" aria-hidden="true" />

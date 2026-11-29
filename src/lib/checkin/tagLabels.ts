@@ -18,7 +18,7 @@ const KNOWN: Record<string, { emoji?: string }> = {
   anxious: { emoji: '🌀' },
   anger: { emoji: '🔥' },
   grief: { emoji: '🕊️' },
-  hopeful: { emoji: '✨' },
+  hopeful: { emoji: '🌅' },
   grateful: { emoji: '🙏' },
   lonely: { emoji: '🌙' },
   numb: { emoji: '🌫️' },

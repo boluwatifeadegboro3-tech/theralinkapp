@@ -1,5 +1,23 @@
 # Roadmap
 
+## Current request (Nov 29): Calm Now, Toolkit, Thera upgrade and polish
+- [x] Sharing agreement only when inviting own therapist
+- [x] Breathe with me opens the breathing circle (browser-verified)
+- [x] Untangle my thoughts -> red "I'm spiraling"
+- [x] Back from Calm Now items returns to the Calm Now picker (browser-verified)
+- [x] £4.99/month Thera Plus: 1000 replies/day after the 100 cap, granted only by Stripe-confirmed events
+- [ ] Real Thera Plus card payment end to end (no real charge made)
+- [x] Faster My Programme opening (lesson text loads on open)
+- [x] Replace every sparkle icon with meaningful icons
+- [x] Daily practice listed in History under Toolkit
+- [x] Quick relief items return to their group on cancel/back (browser-verified)
+- [x] "Go back" instead of "Cancel" in Toolkit options
+- [x] Saved Work shows only unfinished practices (new saves)
+- [x] Moments respond to what users write (safety wording server-side)
+- [x] Sign-in page back to its narrow layout
+- [x] Back from a menu item reopens the menu
+- [x] More Quick relief topics: heartbreak, jealousy, missing home, exam nerves, after an argument
+
 ## Current request: organise Moments and full-width care screens
 - [x] Organise all Moment step layouts and preserve practice/saving behaviour
 - [x] Keep therapist invitations pending until the recipient explicitly accepts

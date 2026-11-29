@@ -1,6 +1,6 @@
 import { startTransition, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, CloudRain, Lightbulb, MessageSquareText, Sparkles, Trophy } from 'lucide-react';
+import { ArrowRight, Check, CloudRain, Lightbulb, MessageSquareText, Trophy, CloudLightning } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -21,7 +21,7 @@ import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 const CAPTURE_TYPES = [
   { id: 'feeling', title: "How I'm feeling", prompt: 'What is here for you right now?', icon: CloudRain },
   { id: 'happened', title: 'Something that happened', prompt: 'What happened, and what would you like to remember about it?', icon: MessageSquareText },
-  { id: 'difficult', title: 'A difficult moment', prompt: 'What felt difficult? You can write as much or as little as you need.', icon: Sparkles },
+  { id: 'difficult', title: 'A difficult moment', prompt: 'What felt difficult? You can write as much or as little as you need.', icon: CloudLightning },
   { id: 'thought', title: 'A thought to reflect on', prompt: 'What thought would you like to set down and look at?', icon: Lightbulb },
   { id: 'proud', title: "Something I'm proud of", prompt: 'What did you do, handle, notice or get through?', icon: Trophy },
 ] as const;
