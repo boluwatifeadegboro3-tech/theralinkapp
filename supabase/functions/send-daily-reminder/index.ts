@@ -203,7 +203,8 @@ function buildEmailHtml(opts: {
       ${lines}
     </table>
     <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding-bottom:24px;">
-      <a href="https://theralinkapp.lovable.app" style="display:inline-block;background-color:#7c5cbf;color:#ffffff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;">${variant.cta} →</a>
+      <p style="margin:0 0 16px;font-size:14px;color:#4a4a6a;">Your Today's Focus steps are ready. One small step is enough.</p>
+      <a href="https://theralinkapp.me/dashboard#todays-focus" style="display:inline-block;background-color:#7c5cbf;color:#ffffff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;">Open today's focus →</a>
     </td></tr></table>
     <p style="margin:0;font-size:14px;line-height:1.7;color:#888;text-align:center;">${variant.closing} 🌿</p>
   </td></tr>

@@ -10,6 +10,8 @@ import { useEffect, useState } from 'react';
 import { readNextSteps, markNextStepStarted, NEXT_STEPS_EVENT, type StoredNextSteps } from '@/lib/checkInNextSteps';
 import { startRightNowSequence, withRightNowMarker } from '@/lib/rightNowSequence';
 import { isRestingToday, FOCUS_REST_EVENT } from '@/lib/focusRest';
+import { useCompletionDates } from '@/hooks/useCompletionDates';
+import { activeDaysThisWeek, isReturningAfterGap } from '@/lib/dailyRhythm';
 import homeValley from '@/assets/home-valley.webp';
 
 /**
@@ -57,6 +59,9 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
   // Prefer a step that fits the current time; otherwise offer the next one still
   // waiting so finishing a step always leads to another until the day is done.
   const next = timely.find((r) => r.status === 'pending') ?? orderForNow(data, hour).find((r) => r.status === 'pending');
+  const { data: doneDates = [] } = useCompletionDates();
+  const weekDays = activeDaysThisWeek(doneDates);
+  const returning = isReturningAfterGap(doneDates);
   const doneCount = data.filter((r) => r.status === 'completed').length;
   // Every real step finished: a calm completion state instead of the empty prompt.
   const allDone = !reset && data.length > 0 && !data.some((r) => r.status === 'pending');
@@ -67,7 +72,9 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
   const body = allDone
     ? resting
       ? t('premiumHome.restingBody', { defaultValue: 'Resting is part of the work. Fresh steps will be ready for you tomorrow morning.' })
-      : t('premiumHome.allDoneBody', { defaultValue: 'You completed every step for today. Consistency matters more than doing more.' })
+      : t('premiumHome.comeBackTomorrow', { defaultValue: 'Today is complete. Come back tomorrow for your next steps.' })
+    : returning && !reset
+    ? t('premiumHome.welcomeBack', { defaultValue: 'Welcome back. No streak to protect here, just one small step when you are ready.' })
     : reset
     ? t('premiumHome.resetBody', { defaultValue: 'Based on your check-in. Take a minute or two for yourself right now.' })
     : next
@@ -98,6 +105,12 @@ export function FocusHeroCard({ onShowSteps }: { onShowSteps: () => void }) {
           <>
             <h2 className="max-w-xl font-display text-[28px] leading-tight md:text-[40px]">{title}</h2>
             <p className="max-w-md text-[15px] leading-relaxed opacity-90 line-clamp-2">{body}</p>
+            {weekDays > 0 && (
+              <p className="flex items-center gap-2 text-[13px] opacity-90" aria-label={`${weekDays} of the last 7 days with a step done`}>
+                <span className="flex gap-1" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i < weekDays ? 'bg-forest-foreground' : 'bg-forest-foreground/30'}`} />)}</span>
+                {weekDays} of the last 7 days
+              </p>
+            )}
           </>
         )}
         <div className="mt-2 flex flex-wrap items-center gap-3">

@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { ProgressTabs, PROGRESS_TABS, type ProgressTab } from '@/components/growth/ProgressTabs';
 import { WellbeingStory } from '@/components/growth/WellbeingStory';
+import { MirrorCard } from '@/components/growth/MirrorCard';
 
 const getRanges = (t: TFunction): { value: StoryRange; label: string }[] => [
   { value: '7d', label: t('growthPage.ranges.7d') }, { value: '30d', label: t('growthPage.ranges.30d') },
@@ -443,6 +444,7 @@ export default function Growth() {
 
         <TabsContent value="steady" forceMount hidden={tab !== 'steady'} className="scroll-mt-20 space-y-3 motion-reduce:animate-none">
           <SectionLabel title="Steadiness" hint="How sleep and hard days affect how you feel." />
+          <MirrorCard />
           <HowYouCopeCard daily={data.daily} />
         </TabsContent>
 

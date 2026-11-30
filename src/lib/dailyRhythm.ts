@@ -1,0 +1,78 @@
+/**
+ * Daily rhythm: how many of the last 7 days had a finished step, and whether
+ * someone is returning after a gap. Built only from real completion dates.
+ */
+export function dayKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function activeDaysThisWeek(dates: string[], now = new Date()): number {
+  const start = new Date(now); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - 6);
+  const days = new Set<string>();
+  for (const iso of dates) {
+    const d = new Date(iso);
+    if (d >= start && d <= now) days.add(dayKey(d));
+  }
+  return days.size;
+}
+
+/** Days since the most recent completion before today; null when there is no history. */
+export function daysAway(dates: string[], now = new Date()): number | null {
+  const today = new Date(now); today.setHours(0, 0, 0, 0);
+  let latest: Date | null = null;
+  for (const iso of dates) {
+    const d = new Date(iso); d.setHours(0, 0, 0, 0);
+    if (d < today && (!latest || d > latest)) latest = d;
+  }
+  if (!latest) return null;
+  return Math.round((today.getTime() - latest.getTime()) / 86_400_000);
+}
+
+/** Returning after 3+ quiet days, with nothing finished yet today. */
+export function isReturningAfterGap(dates: string[], now = new Date()): boolean {
+  const today = dayKey(now);
+  if (dates.some((iso) => dayKey(new Date(iso)) === today)) return false;
+  const away = daysAway(dates, now);
+  return away !== null && away >= 3;
+}
+
+export type MirrorInsight = { id: string; text: string; basis: string };
+
+type CheckIn = { created_at: string; stress_int?: number | null; mood_int?: number | null };
+type Completion = { action_title: string | null; found_helpful: boolean | null };
+
+const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+
+/**
+ * Personal patterns shown back to the person. Each needs repeated evidence:
+ * a weekday needs 3+ stress ratings and the whole set 8+; a practice needs
+ * 2+ "helped" answers. Below that, nothing is said.
+ */
+export function mirrorInsights(checkIns: CheckIn[], completions: Completion[]): MirrorInsight[] {
+  const out: MirrorInsight[] = [];
+  const rated = checkIns.filter((c) => typeof c.stress_int === 'number');
+  if (rated.length >= 8) {
+    const byDay = new Map<number, number[]>();
+    for (const c of rated) {
+      const wd = new Date(c.created_at).getDay();
+      byDay.set(wd, [...(byDay.get(wd) ?? []), c.stress_int as number]);
+    }
+    const overall = rated.reduce((s, c) => s + (c.stress_int as number), 0) / rated.length;
+    let best: { wd: number; avg: number; n: number } | null = null;
+    for (const [wd, vals] of byDay) {
+      if (vals.length < 3) continue;
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      if (!best || avg > best.avg) best = { wd, avg, n: vals.length };
+    }
+    if (best && best.avg - overall >= 1) {
+      out.push({ id: 'stress-day', text: `Your stress ratings tend to be higher on ${WEEKDAYS[best.wd]}.`, basis: `From ${best.n} check-ins on that day` });
+    }
+  }
+  const helped = new Map<string, number>();
+  for (const c of completions) {
+    if (c.found_helpful === true && c.action_title) helped.set(c.action_title, (helped.get(c.action_title) ?? 0) + 1);
+  }
+  const top = [...helped.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1])[0];
+  if (top) out.push({ id: 'helps', text: `"${top[0]}" is something you've said helped you.`, basis: `You said so ${top[1]} times` });
+  return out;
+}
