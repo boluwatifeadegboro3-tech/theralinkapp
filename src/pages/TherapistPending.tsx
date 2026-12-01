@@ -219,6 +219,9 @@ export default function TherapistPending() {
                   <Mail className="h-4 w-4 mr-2" /> {t('pending.contactSupport')}
                 </Button>
               </div>
+              <Button variant="outline" className="w-full" onClick={() => navigate('/dashboard')}>
+                Go to client dashboard
+              </Button>
               <p className="text-xs text-muted-foreground text-center">
                 {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Therapist%20access%20removed" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
               </p>

@@ -269,9 +269,10 @@ export default function FindSupport() {
 
   const { user } = useAuth();
   const { goBack } = useSmartBack('/');
+  const navigateTo = useNavigate();
+  // One request form everywhere: the therapist's profile request (with intake).
   const openRequest = (t: DiscoverableTherapist) => {
-    setActive(t);
-    setRequestOpen(true);
+    navigateTo(`/therapists/${t.id}?request=1`);
   };
 
   return (

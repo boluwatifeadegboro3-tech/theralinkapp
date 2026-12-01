@@ -96,6 +96,10 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
       setForm(BLANK);
     } catch (error: unknown) {
       const errMessage = error instanceof Error ? error.message : '';
+      if (errMessage.includes('therapist_not_available')) {
+        toast({ title: `${therapistName} isn't taking new requests right now`, description: 'Their directory listing is switched off. Try again later or choose another therapist.', variant: 'destructive' });
+        return;
+      }
       const knownError = errMessage.includes('already_connected') || errMessage.includes('already_pending') || errMessage.includes('consent_required');
       const title =
         errMessage.includes('already_connected') ? t('profilePage.toasts.alreadyConnected')
@@ -110,7 +114,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
 
   return (
     <Dialog open={open} onOpenChange={(next) => !submitting && onOpenChange(next)}>
-      <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+      <DialogContent className="max-w-lg max-h-[calc(100dvh-10rem)] overflow-y-auto pb-6">
         <DialogHeader>
           <DialogTitle>{t('profilePage.request.title')}</DialogTitle>
         </DialogHeader>

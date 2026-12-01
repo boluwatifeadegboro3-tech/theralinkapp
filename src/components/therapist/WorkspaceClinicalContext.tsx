@@ -24,6 +24,7 @@ interface CheckInRow {
   sleep_quality_int?: number | null;
   energy_level_int?: number | null;
   feeling_tags?: string[] | null;
+  reflection_text?: string | null;
   created_at: string;
 }
 
@@ -67,7 +68,7 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: clientUserId,
-          p_limit: 5,
+          p_limit: 10,
         }),
         supabase
           .from('clinical_assessments')
@@ -152,9 +153,7 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
                               <span className={`font-medium ${ci.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
                                 {t('insights.mood')} {ci.mood_int}/10
                               </span>
-                            ) : (
-                              <span className="text-muted-foreground">{t('workspace.clinicalContext.noteOnly', 'Written note')}</span>
-                            )}
+                            ) : null}
                           </div>
                           {(ci.stress_int != null || ci.sleep_quality_int != null || ci.energy_level_int != null) && (
                             <p className="text-[11px] text-muted-foreground">
@@ -166,7 +165,10 @@ export function WorkspaceClinicalContext({ clientUserId, clientName }: Workspace
                             </p>
                           )}
                           {(ci.feeling_tags?.length ?? 0) > 0 && (
-                            <p className="text-[11px] text-muted-foreground capitalize truncate">{ci.feeling_tags!.map((x) => x.replace(/[_-]+/g, ' ')).join(', ')}</p>
+                            <p className="text-[11px] text-muted-foreground capitalize">{ci.feeling_tags!.map((x) => x.replace(/[_-]+/g, ' ')).join(', ')}</p>
+                          )}
+                          {ci.reflection_text?.trim() && (
+                            <p className="mt-1 whitespace-pre-wrap rounded-md bg-muted/50 p-2 text-xs leading-relaxed text-foreground">{ci.reflection_text}</p>
                           )}
                         </div>
                       ))}

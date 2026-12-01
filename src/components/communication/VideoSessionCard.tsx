@@ -65,17 +65,17 @@ export function VideoSessionCard({
   return (
     <Card className={canJoin ? 'border-green-500/50 bg-green-500/5' : ''}>
       <CardContent className="p-4">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-1 basis-56 items-start gap-3">
             <div className="p-2 rounded-full bg-primary/10">
               <Video className="h-5 w-5 text-primary" />
             </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{t('videoSessionCard.videoSession')}</span>
                 {getStatusBadge()}
               </div>
-              <div className="flex items-center gap-4 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" />
                   {format(sessionDate, 'EEE, MMM d, yyyy')}

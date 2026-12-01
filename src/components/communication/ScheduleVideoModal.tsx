@@ -1,3 +1,4 @@
+import { Input } from '@/components/ui/input';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState } from 'react';
 import { format } from '@/lib/dateFormat';
@@ -88,7 +89,7 @@ export function ScheduleVideoModal({
       await createSession({
         therapistClientId,
         scheduledFor,
-        durationMinutes: parseInt(duration),
+        durationMinutes: Math.min(240, Math.max(5, parseInt(duration) || 60)),
         notes: notes || undefined,
       });
 
@@ -192,18 +193,8 @@ export function ScheduleVideoModal({
             </div>
 
             <div className="space-y-2">
-              <Label>{t('scheduleVideoModal.durationLabel')}</Label>
-              <Select value={duration} onValueChange={setDuration}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="30">{t('scheduleVideoModal.duration30')}</SelectItem>
-                  <SelectItem value="45">{t('scheduleVideoModal.duration45')}</SelectItem>
-                  <SelectItem value="60">{t('scheduleVideoModal.duration60')}</SelectItem>
-                  <SelectItem value="90">{t('scheduleVideoModal.duration90')}</SelectItem>
-                </SelectContent>
-              </Select>
+              <Label>{t('scheduleVideoModal.durationLabel')} (min)</Label>
+              <Input type="number" inputMode="numeric" min={5} max={240} value={duration} onChange={(e) => setDuration(e.target.value)} aria-label="Duration in minutes" placeholder="Minutes" />
             </div>
           </div>
 

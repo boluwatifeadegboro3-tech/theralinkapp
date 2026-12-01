@@ -531,7 +531,7 @@ export function SessionRequestsCard() {
             role="tab"
             aria-selected={requestTab === 'connection'}
             onClick={() => setRequestTab('connection')}
-            className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
+            className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition-colors ${
               requestTab === 'connection' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -544,7 +544,7 @@ export function SessionRequestsCard() {
             role="tab"
             aria-selected={requestTab === 'session'}
             onClick={() => setRequestTab('session')}
-            className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
+            className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition-colors ${
               requestTab === 'session' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
