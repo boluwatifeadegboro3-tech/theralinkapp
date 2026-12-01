@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Brain, Users, HeartHandshake, Heart, CheckCircle2, Lock, ChevronRight, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, BookOpen, Brain, Users, HeartHandshake, Heart, CheckCircle2, ChevronRight, AlertTriangle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { TrackProgressBar } from './TrackProgressBar';
 import { TrackIntro } from './TrackIntro';
@@ -22,7 +22,6 @@ interface TrackDetailViewProps {
   modules: Module[];
   trackProgress: TrackProgress | null;
   progress: number;
-  hasRiskFlag: boolean;
   isModuleCompleted: (moduleId: string) => boolean;
   onBack: () => void;
   onStartModule: (module: Module) => void;
@@ -45,7 +44,6 @@ export function TrackDetailView({
   modules,
   trackProgress,
   progress,
-  hasRiskFlag,
   isModuleCompleted,
   onBack,
   onStartModule,
@@ -163,24 +161,20 @@ export function TrackDetailView({
           <div className="space-y-3">
             {modules.map((module, index) => {
               const completed = isModuleCompleted(module.id);
-              const isLocked = hasRiskFlag;
-
               return (
                 <Card 
                   key={module.id}
                   className={`cursor-pointer transition-all hover:shadow-medium animate-slide-up ${
                     completed ? 'bg-success/5 border-success/30' : ''
-                  } ${isLocked ? 'opacity-50' : ''}`}
+                  }`}
                   style={{ animationDelay: `${index * 50}ms` }}
-                  onClick={() => !isLocked && onStartModule(module)}
+                  onClick={() => onStartModule(module)}
                 >
                   <CardContent className="p-4 flex items-center gap-4">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
                       completed ? 'bg-success text-success-foreground' : 'bg-muted text-muted-foreground'
                     }`}>
-                      {isLocked ? (
-                        <Lock className="h-4 w-4" />
-                      ) : completed ? (
+                      {completed ? (
                         <CheckCircle2 className="h-5 w-5" />
                       ) : (
                         <span className="font-semibold">{index + 1}</span>

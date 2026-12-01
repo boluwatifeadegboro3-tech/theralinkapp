@@ -2,16 +2,9 @@ import { useRef, useState, useLayoutEffect, useEffect, useCallback, forwardRef, 
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
-import { AlertTriangle, PhoneCall, ArrowRight } from 'lucide-react';
+import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
 import { TheraPlusUpgradeCard } from './TheraPlusUpgradeCard';
@@ -25,6 +18,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { momentReturnRoute, withMomentReturn } from '@/lib/momentContinuity';
 import { parseToolChip, resolveToolkitToolRoute } from '@/lib/toolkitTools';
+import { TheraCrisisDialog } from './TheraCrisisDialog';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 const CRISIS_KEYWORDS = [
   'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
@@ -74,6 +69,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
   const scrollRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
+  const { hasTherapist } = useLinkedTherapist();
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
 
   const scrollModeRef = useRef<'bottom' | 'top'>('bottom');
@@ -222,39 +218,13 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
 
   return (
     <>
-      {/* Crisis dialog */}
-      <Dialog open={crisisDialogOpen} onOpenChange={setCrisisDialogOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <div className="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-2">
-              <AlertTriangle className="h-6 w-6 text-destructive" />
-            </div>
-            <DialogTitle className="text-center">{t('support:chatContainer.crisisDialog.title', 'Your safety matters most')}</DialogTitle>
-            <DialogDescription className="text-center">
-              {t('support:chatContainer.crisisDialog.description', "It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.")}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-3 pt-2">
-            <div className="p-3 bg-muted rounded-lg text-sm text-muted-foreground space-y-1">
-              <p className="font-medium text-foreground">{t('support:chatContainer.crisisDialog.resourcesLabel', 'Crisis resources:')}</p>
-              <p>{t('support:chatContainer.crisisDialog.samaritans', '🇬🇧 Samaritans: 116 123 (free, 24/7)')}</p>
-              <p>{t('support:chatContainer.crisisDialog.shout', '📱 Shout: Text HELLO to 85258')}</p>
-              <p>{t('support:chatContainer.crisisDialog.international', '🌍 International: visit /get-help')}</p>
-            </div>
-            <Button variant="destructive" className="w-full gap-2" onClick={handleCrisisGetHelp}>
-              <PhoneCall className="h-4 w-4" />
-              {t('support:chatContainer.crisisDialog.viewAllResources', 'View All Crisis Resources')}
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full text-muted-foreground text-sm"
-              onClick={handleCrisisContinue}
-            >
-              {t('support:chatContainer.crisisDialog.continueAnyway', 'Continue chatting with Thera anyway')}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <TheraCrisisDialog
+        open={crisisDialogOpen}
+        onOpenChange={setCrisisDialogOpen}
+        hasTherapist={hasTherapist}
+        onGetHelp={handleCrisisGetHelp}
+        onContinue={handleCrisisContinue}
+      />
 
       {/* Conversation history overlay. full-screen on mobile, side sheet on desktop */}
       <Sheet open={historyOpen} onOpenChange={onHistoryOpenChange}>

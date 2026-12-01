@@ -62,7 +62,6 @@ describe("ModuleView", () => {
     trackProgress: null,
     helpfulActions: [],
     bookmarkedModules: new Set<string>(),
-    hasRiskFlag: false,
     isCompleted: false,
     onBack: vi.fn(),
     onComplete: vi.fn(),
@@ -117,13 +116,6 @@ describe("ModuleView", () => {
 
     expect(screen.getByText("Completed")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /complete module and continue/i })).not.toBeInTheDocument();
-  });
-
-  it("disables complete button when user has risk flag", () => {
-    render(<ModuleView {...defaultProps} hasRiskFlag={true} />);
-
-    const completeButton = screen.getByRole("button", { name: /complete module and continue/i });
-    expect(completeButton).toBeDisabled();
   });
 
   it("never shows a practice with guidance button", () => {
