@@ -165,9 +165,9 @@ export function GuidedStepsMoment({
   const practiceDuration = momentPracticeDuration(current?.kind, current?.durationSeconds);
   const duration = practiceDuration || (!current?.kind ? Math.max(12, Math.ceil((current?.body.split(/\s+/).length ?? 0) / 2.5)) : 0);
   const pausedRef = useRef(paused);
-  pausedRef.current = paused;
+  useLayoutEffect(() => { pausedRef.current = paused; }, [paused]);
   const listeningRef = useRef(listening);
-  listeningRef.current = listening;
+  useLayoutEffect(() => { listeningRef.current = listening; }, [listening]);
   // Attach when the incoming card actually mounts, not while the old card fades out.
   const practiceRef = useCallback((element: HTMLDivElement | null) => {
     practiceObserverRef.current?.disconnect();
@@ -182,6 +182,8 @@ export function GuidedStepsMoment({
     if (done || !duration) return;
     // Count only time spent on the visible exercise; backgrounding cannot finish it.
     let elapsed = 0;
+    // Each new step restarts its own countdown (the interval below is the external system).
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the timer state as the countdown starts
     setPaused(false);
     setRemaining(duration);
     const timer = window.setInterval(() => {

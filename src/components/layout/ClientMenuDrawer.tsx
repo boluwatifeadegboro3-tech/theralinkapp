@@ -32,7 +32,7 @@ export function ClientMenuDrawer({ open, onOpenChange, side = 'bottom', hidePrim
     close();
   };
   useEffect(() => {
-    let state: { origin: string; side: string; visited: boolean; at: number } | null = null;
+    let state: { origin: string; side: string; visited: boolean; at: number } | null;
     try { state = JSON.parse(sessionStorage.getItem(MENU_RETURN_KEY) || 'null'); } catch { state = null; }
     if (!state || state.side !== side) return;
     if (Date.now() - state.at > 30 * 60 * 1000) { sessionStorage.removeItem(MENU_RETURN_KEY); return; }

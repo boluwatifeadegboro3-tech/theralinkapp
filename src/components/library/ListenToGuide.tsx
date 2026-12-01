@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -18,7 +18,7 @@ const fmt = (s: number) => {
  */
 export function ListenToGuide({ guideId, text, compact = false, autoPlay = false, onStart, onEnded }: { guideId: string; text: string; compact?: boolean; autoPlay?: boolean; onStart?: () => void; onEnded?: () => void }) {
   const endedRef = useRef(onEnded);
-  endedRef.current = onEnded;
+  useLayoutEffect(() => { endedRef.current = onEnded; }, [onEnded]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'device'>('idle');
   const [playing, setPlaying] = useState(false);
@@ -67,6 +67,7 @@ export function ListenToGuide({ guideId, text, compact = false, autoPlay = false
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- autoplay starts fetching and playing narration (an external system); the status updates come from that
     if (autoPlay && status === 'idle') void start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlay, guideId]);

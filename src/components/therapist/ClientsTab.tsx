@@ -78,6 +78,7 @@ export function ClientsTab({
     if (!initialClientId) return;
     const selected = activeClients.find(client => client.client_user_id === initialClientId || client.id === initialClientId);
     if (!selected) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- opens a client once from a one-shot deep link, then tells the parent it was consumed
     setDetailClient(selected);
     onInitialClientConsumed?.();
   }, [initialClientId, activeClients, onInitialClientConsumed]);

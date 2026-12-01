@@ -28,6 +28,7 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName }: { the
 
   useEffect(() => {
     let alive = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- shows loading while this client's plan is fetched from the server
     setLoading(true);
     supabase.from('therapist_treatment_plans')
       .select('presenting_concerns, goals, approach, between_sessions, review_date, shared_with_client')
