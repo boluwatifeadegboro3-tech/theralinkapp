@@ -33,10 +33,10 @@ import {
   FeatureFlagsTab,
   SupportTicketsTab,
 } from '@/components/admin';
+import type { RiskFlagCountRow } from '@/components/admin/RiskFlagsTab';
 import type { 
   Profile, 
   UserRole, 
-  RiskFlag, 
   AgendaTemplate, 
   Circle, 
   Track, 
@@ -51,7 +51,7 @@ export default function Admin() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
   const [featureGrants, setFeatureGrants] = useState<{ user_id: string; expires_at: string | null }[]>([]);
-  const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
+  const [riskFlags, setRiskFlags] = useState<RiskFlagCountRow[]>([]);
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [circles, setCircles] = useState<Circle[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -113,7 +113,8 @@ export default function Admin() {
     ] = await Promise.all([
       supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(100),
       supabase.from('user_roles').select('*'),
-      supabase.from('risk_flags').select('*').order('created_at', { ascending: false }).limit(50),
+      // Counts only: no user ids, so admins never see who was flagged.
+      supabase.from('risk_flags').select('created_at, reason').gte('created_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()).limit(5000),
       supabase.from('agenda_templates').select('id, agenda_title, objective, phase, topic_category').order('phase', { ascending: true }),
       supabase.from('circles').select('id, title, topic, agenda_template_id, moderator_user_id').order('title'),
       supabase.from('tracks').select('id, name, description').order('name'),
@@ -239,16 +240,6 @@ export default function Admin() {
       if (error) throw error;
       await fetchData();
       toast({ title: t('adminPage.toasts.roleUpdatedTitle'), description: t('adminPage.toasts.roleUpdatedDesc', { role: newRole }) });
-    } catch (error: any) {
-      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
-    }
-  };
-
-  const handleResolveFlag = async (flagId: string) => {
-    try {
-      await supabase.from('risk_flags').update({ resolved: true }).eq('id', flagId);
-      await fetchData();
-      toast({ title: t('adminPage.toasts.flagResolvedTitle'), description: t('adminPage.toasts.flagResolvedDesc') });
     } catch (error: any) {
       toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
@@ -466,7 +457,7 @@ export default function Admin() {
               />
             </TabsContent>
             <TabsContent value="flags" className="space-y-4">
-              <RiskFlagsTab riskFlags={riskFlags} profiles={profiles} onResolveFlag={handleResolveFlag} />
+              <RiskFlagsTab riskFlags={riskFlags} />
             </TabsContent>
             <TabsContent value="moderators" className="space-y-4"><ModeratorAssignmentsTab /></TabsContent>
             <TabsContent value="agendas" className="space-y-4"><AgendasTab agendaTemplates={agendaTemplates} /></TabsContent>

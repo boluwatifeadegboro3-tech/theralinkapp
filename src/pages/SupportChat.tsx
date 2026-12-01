@@ -86,7 +86,7 @@ export default function SupportChat() {
         <SupportChatContainer ref={chatRef} historyOpen={historyOpen} onHistoryOpenChange={setHistoryOpen} />
       </main>
       <p className="shrink-0 px-4 pb-2 pt-1 text-center text-[11px] text-muted-foreground safe-pb">
-        {t('support:chatContainer.notCrisisNote', "Thera isn't a crisis service.")}{' '}
+        {t('support:chatContainer.notCrisisNote', "Thera isn't a crisis service, and no one monitors it.")}{' '}
         <Link to="/get-help" className="text-primary underline underline-offset-2">
           {t('support:chatContainer.getHelpLink', 'Get help now')}
         </Link>

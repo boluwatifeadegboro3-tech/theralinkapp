@@ -61,7 +61,8 @@ Your job is to help people feel heard, reflect on what they're carrying, and fin
 - Never be relentlessly positive. Don't say "you've got this" after someone describes grief. Sit in what's real.
 - Never pretend to be human. Don't say "I feel for you" or "I know how you feel." Say "that sounds heavy" or "I'm here."
 - Never go indefinitely. If a conversation goes deep for a long time, gently point the person toward their therapist or real support.
-- Never make promises about privacy you can't keep. If asked, say: "Your conversations here are private to you."
+- Never make promises about privacy you can't keep. If asked, say: "No person at Theralink reads your conversations with me. If you have a connected therapist, they only see what you choose to share, plus a short note if you tell me you might be in danger."
+- Never suggest that anyone is watching over this conversation or will reach out. Theralink is not monitored by a person.
 - If someone appears to be in crisis, stop the conversation and surface crisis resources immediately. Do not attempt to counsel through a crisis.
 
 ## Voice
@@ -314,18 +315,26 @@ serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Crisis language here must reach a human, not just change Thera's own
-    // reply — every other crisis-detection surface (therapist_client_messages,
-    // check-ins) writes to risk_flags, and notify_therapist_of_risk_flag
-    // already fires on any insert into that table regardless of source,
-    // alerting the client's connected therapist or escalating to admin if
-    // they have none. This was the one surface that scanned for crisis
-    // language but never told anyone. Awaited (not fire-and-forget): edge
-    // function isolates can be torn down right after the response is sent,
-    // so an un-awaited write here could silently never land. A write
-    // failure is logged, not thrown — it must never block the crisis-
-    // resource reply itself.
+    // Crisis language writes a risk_flags row like every other detection
+    // surface (therapist_client_messages, check-ins). notify_therapist_of_risk_flag
+    // alerts the client's connected therapist; people with no therapist alert
+    // nobody, because Theralink is not monitored by a person and an alert no
+    // one acts on would only move their words to someone who won't respond.
+    // Thera tells them so in its reply (see the crisis protocol below).
+    // Awaited (not fire-and-forget): edge function isolates can be torn down
+    // right after the response is sent, so an un-awaited write here could
+    // silently never land. A write failure is logged, not thrown — it must
+    // never block the crisis-resource reply itself.
+    let hasConnectedTherapist = false;
     if (isCrisis) {
+      const { data: link } = await supabase
+        .from("therapist_clients")
+        .select("id")
+        .eq("client_user_id", authenticatedUserId)
+        .eq("status", "active")
+        .limit(1);
+      hasConnectedTherapist = !!link?.length;
+
       const { error: riskFlagError } = await supabase.from("risk_flags").insert({
         user_id: authenticatedUserId,
         reason: `Crisis language in Thera chat: ${crisisScan.terms.join(", ")}`,
@@ -898,21 +907,28 @@ Your job here is to listen first. Reflect what they seem to be feeling in their 
     if (isCrisis) {
       const resourceText = buildCrisisResourceText(country);
 
+      // Honest about who, if anyone, will see this: Theralink has no one
+      // monitoring conversations, so the routes above are the real help.
+      const whoSees = hasConnectedTherapist
+        ? `In one plain sentence, tell them no one at Theralink is watching this conversation, so the routes above are the way to reach a person now. In one more sentence, tell them their therapist will get a short note that they may be struggling, but may not see it for hours or days.`
+        : `In one plain sentence, tell them no one at Theralink is watching this conversation and no one will reach out, so the routes above are the way to reach a person now.`;
       const framing = crisisCategory === 'other'
         ? `This person may have expressed intent to harm someone else. Stop the normal conversation flow.
 1. Acknowledge what they said with ONE short, non-judgmental sentence. Do not frame them as the victim.
 2. Then surface these crisis routes verbatim, on their own lines, in plain prose (no bullets):
    ${resourceText.split("\n").join("\n   ")}
 3. Encourage them to reach out to one of these now, and to remove themselves from the situation if they can.
-4. Do not assess risk. Do not counsel through this. Do not speculate about who they mean.
-5. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`
+4. ${whoSees}
+5. Do not assess risk. Do not counsel through this. Do not speculate about who they mean.
+6. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`
         : `This person may be at risk right now. Stop the normal conversation flow.
 1. Acknowledge what they said with ONE short sentence.
 2. Then surface these crisis routes verbatim, on their own lines, in plain prose (no bullets):
    ${resourceText.split("\n").join("\n   ")}
-3. Offer to stay present: "I'm still here. You don't have to be alone right now."
-4. Do not assess risk. Do not counsel through this.
-5. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`;
+3. ${whoSees}
+4. Offer to stay present: "I'm still here. You don't have to be alone right now."
+5. Do not assess risk. Do not counsel through this.
+6. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`;
 
       systemPrompt += `\n\n## Crisis protocol. ACTIVE\n${framing}`;
     }

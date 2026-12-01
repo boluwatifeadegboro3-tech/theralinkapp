@@ -18,7 +18,6 @@ interface ModuleViewProps {
   trackProgress: TrackProgress | null;
   helpfulActions: string[];
   bookmarkedModules: Set<string>;
-  hasRiskFlag: boolean;
   isCompleted: boolean;
   onBack: () => void;
   onComplete: () => void;
@@ -35,7 +34,6 @@ export function ModuleView({
   trackProgress,
   helpfulActions,
   bookmarkedModules,
-  hasRiskFlag,
   isCompleted,
   onBack,
   onComplete,
@@ -117,7 +115,6 @@ export function ModuleView({
                   variant="hero"
                   className="w-full"
                   onClick={onComplete}
-                  disabled={hasRiskFlag}
                 >
                   {t('moduleView.completeAndContinue', 'Complete module and continue')}
                   <CheckCircle2 className="h-4 w-4" />

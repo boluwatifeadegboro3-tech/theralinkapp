@@ -33,7 +33,6 @@ describe("TrackDetailView", () => {
     modules: mockModules,
     trackProgress: null,
     progress: 0,
-    hasRiskFlag: false,
     isModuleCompleted: vi.fn(() => false),
     onBack: vi.fn(),
     onStartModule: vi.fn(),
@@ -90,14 +89,6 @@ describe("TrackDetailView", () => {
     // First module should show completed state (has success background)
     const moduleCards = document.querySelectorAll('[class*="bg-success"]');
     expect(moduleCards.length).toBeGreaterThan(0);
-  });
-
-  it("disables modules when user has risk flag", () => {
-    render(<TrackDetailView {...defaultProps} hasRiskFlag={true} />);
-
-    // Modules should be disabled/locked
-    const lockedIcons = document.querySelectorAll('[class*="opacity-50"]');
-    expect(lockedIcons.length).toBeGreaterThan(0);
   });
 
   it("shows safety note for depression track", () => {

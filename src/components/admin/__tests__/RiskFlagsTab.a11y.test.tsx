@@ -1,26 +1,33 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { axe } from "jest-axe";
-import { render } from "@/test/test-utils";
+import { render, screen } from "@/test/test-utils";
 
-import { RiskFlagsTab } from "../RiskFlagsTab";
+import { RiskFlagsTab, riskFlagSource } from "../RiskFlagsTab";
 
-describe("RiskFlagsTab accessibility", () => {
-  it("has no axe violations with a mix of active and resolved flags", async () => {
-    const { container } = render(
-      <RiskFlagsTab
-        riskFlags={[
-          { id: "f1", user_id: "u1", reason: "Mentioned self-harm", resolved: false, created_at: new Date().toISOString() },
-          { id: "f2", user_id: "u2", reason: "Repeated crisis language", resolved: true, created_at: new Date().toISOString() },
-        ]}
-        profiles={[
-          { id: "u1", email: "u1@example.com", nickname: "User One", strikes_count: 0, created_at: new Date().toISOString() },
-          { id: "u2", email: "u2@example.com", nickname: "User Two", strikes_count: 0, created_at: new Date().toISOString() },
-        ]}
-        onResolveFlag={vi.fn()}
-      />
-    );
+const daysAgo = (n: number) => new Date(Date.now() - n * 24 * 60 * 60 * 1000).toISOString();
 
+describe("RiskFlagsTab", () => {
+  const flags = [
+    { reason: "Crisis language in Thera chat: hopeless", created_at: daysAgo(1) },
+    { reason: "Crisis language in Thera chat: end it", created_at: daysAgo(10) },
+    { reason: "Crisis language in client message: hurt myself", created_at: daysAgo(2) },
+  ];
+
+  it("has no axe violations with counts showing", async () => {
+    const { container } = render(<RiskFlagsTab riskFlags={flags} />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it("shows counts by source and never the matched words", () => {
+    render(<RiskFlagsTab riskFlags={flags} />);
+    expect(screen.getByText("Crisis language in Thera chat")).toBeInTheDocument();
+    expect(screen.getByText("Crisis language in client message")).toBeInTheDocument();
+    expect(screen.queryByText(/hopeless|end it|hurt myself/)).not.toBeInTheDocument();
+  });
+
+  it("reduces a reason to its source", () => {
+    expect(riskFlagSource("Crisis language in Thera chat: x, y")).toBe("Crisis language in Thera chat");
+    expect(riskFlagSource(null)).toBe("Other");
   });
 });
