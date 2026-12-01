@@ -47,7 +47,6 @@ export default function Tracks() {
   const [completions, setCompletions] = useState<Completion[]>([]);
   const [selectedTrack, setSelectedTrack] = useState<Track | null>(null);
   const [selectedModule, setSelectedModule] = useState<Module | null>(null);
-  const [hasRiskFlag, setHasRiskFlag] = useState(false);
   const [trackProgress, setTrackProgress] = useState<TrackProgress | null>(null);
   const [helpfulActions, setHelpfulActions] = useState<string[]>([]);
   
@@ -90,14 +89,12 @@ export default function Tracks() {
       { data: trackData },
       { data: moduleData },
       { data: completionData },
-      { data: flagData },
       { data: bookmarkData },
     ] = await Promise.all([
       supabase.from('tracks').select('*').order('name'),
       // Lesson text is fetched only when a lesson opens, so the programme list opens quickly.
       supabase.from('modules').select('id, track_id, title, order_index, status, created_at, time_anchor, supports_silent_mode').eq('status', 'published').order('order_index'),
       supabase.from('module_completions').select('module_id').eq('user_id', user!.id),
-      supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
       supabase.from('user_module_bookmarks').select('module_id').eq('user_id', user!.id).not('module_id', 'is', null),
     ]);
     const { data: startedRows } = await supabase
@@ -114,7 +111,6 @@ export default function Tracks() {
     if (trackData) setTracks(trackData);
     if (moduleData) setModules(moduleData as unknown as Module[]);
     if (completionData) setCompletions(completionData);
-    setHasRiskFlag(flagData && flagData.length > 0);
     if (bookmarkData) {
       setBookmarkedModules(new Set(bookmarkData.map(b => b.module_id).filter((id): id is string => id !== null)));
     }
@@ -600,7 +596,6 @@ export default function Tracks() {
           trackProgress={trackProgress}
           helpfulActions={helpfulActions}
           bookmarkedModules={bookmarkedModules}
-          hasRiskFlag={hasRiskFlag}
           isCompleted={isModuleCompleted(selectedModule.id)}
           initialLessonIndex={resumeLessonIndex}
           onLessonIndexChange={saveLessonIndex}
@@ -649,7 +644,6 @@ export default function Tracks() {
           modules={getTrackModules(selectedTrack.id)}
           trackProgress={trackProgress}
           progress={getTrackProgress(selectedTrack.id)}
-          hasRiskFlag={hasRiskFlag}
           isModuleCompleted={isModuleCompleted}
           onBack={() => {
             if (deepLinkedRef.current) {
@@ -685,14 +679,6 @@ export default function Tracks() {
           <div className="mb-8">
             <h1 className="font-display text-3xl font-light tracking-tight text-foreground">My programme</h1>
           </div>
-
-          {hasRiskFlag && (
-            <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
-              <p className="text-sm text-destructive">
-                {t('page.riskFlagNotice')}
-              </p>
-            </div>
-          )}
 
           {started.length > 0 ? (
             <section aria-labelledby="my-programmes-heading">

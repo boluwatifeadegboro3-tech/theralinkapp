@@ -357,6 +357,12 @@
   "riskFlagsTab": {
     "title": "Risk Flags",
     "description": "Review and resolve risk flags to restore user access.",
+    "countsOnlyDescription": "Counts only. Theralink isn't monitored by a person, so individual flags aren't listed here. A connected therapist sees their own client's flags.",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "bySourceCaption": "Flags in the last 30 days by where they came from",
+    "source": "Source",
+    "count": "Count",
     "resolved": "Resolved",
     "activeFlag": "Active Flag",
     "user": "User",

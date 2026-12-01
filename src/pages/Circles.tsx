@@ -32,6 +32,9 @@ import type { AgendaTemplate, Circle, CircleMember, WaitlistInvite, GroupedCircl
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 
+/** How long a crisis flag pauses joining live Circles. */
+const CIRCLE_RISK_HOLD_DAYS = 7;
+
 export default function Circles() {
   const { t } = useTranslation('circles');
   usePageMeta(PAGE_META.circles);
@@ -101,7 +104,11 @@ export default function Circles() {
           .eq('status', 'pending')
           .gt('expires_at', new Date().toISOString())
           .limit(1),
-        supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false).limit(1),
+        // A recent flag pauses joining live group sessions for a week. It
+        // lifts on its own: nobody monitors flags, so it must never depend
+        // on someone resolving it.
+        supabase.from('risk_flags').select('id').eq('user_id', user!.id).eq('resolved', false)
+          .gte('created_at', new Date(Date.now() - CIRCLE_RISK_HOLD_DAYS * 24 * 60 * 60 * 1000).toISOString()).limit(1),
       ]);
 
       if (circleData) {

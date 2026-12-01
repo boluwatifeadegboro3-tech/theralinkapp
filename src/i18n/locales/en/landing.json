@@ -171,7 +171,7 @@
     },
     "q6": {
       "question": "Is Theralink a crisis service?",
-      "answer": "No. Theralink supports clients between sessions but is not a replacement for therapy or emergency care. If you or a client is in crisis, please use <help>local emergency resources</help>."
+      "answer": "No. Theralink supports clients between sessions but is not a replacement for therapy or emergency care, and no one monitors what clients write. If a connected client uses crisis language you get a note, but it is not a real-time alert. If you or a client is in crisis, please use <help>local emergency resources</help>."
     },
     "client": {
       "subheading": "Everything you might be wondering before you start.",
@@ -193,7 +193,7 @@
       },
       "q5": {
         "question": "What if I need to talk to someone right now?",
-        "answer": "Theralink isn't a crisis service. If you or someone else is in immediate danger, please use <help>local emergency resources</help>. Theralink can help you find them for your country."
+        "answer": "Theralink isn't a crisis service, and no one monitors it. If you or someone else is in immediate danger, please use <help>local emergency resources</help>. Theralink can help you find them for your country."
       },
       "q6": {
         "question": "Can I delete my data?",

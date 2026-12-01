@@ -260,15 +260,13 @@
     },
     "crisisDialog": {
       "title": "Your safety matters most",
-      "description": "It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.",
-      "resourcesLabel": "Crisis resources:",
-      "samaritans": "🇬🇧 Samaritans: 116 123 (free, 24/7)",
-      "shout": "📱 Shout: Text HELLO to 85258",
-      "international": "🌍 International: visit /get-help",
+      "description": "It sounds like you may be going through something serious. Thera can't help in a crisis.",
+      "notMonitored": "No one at Theralink is watching this conversation, and no one will reach out. Please contact one of these now. They're people who can help.",
+      "therapistNote": "If you carry on, your therapist will get a short note that you may be struggling. They may not see it for hours or days.",
       "viewAllResources": "View All Crisis Resources",
       "continueAnyway": "Continue chatting with Thera anyway"
     },
-    "notCrisisNote": "Thera isn't a crisis service.",
+    "notCrisisNote": "Thera isn't a crisis service, and no one monitors it.",
     "getHelpLink": "Get help now"
   },
   "checkInPrime": {
