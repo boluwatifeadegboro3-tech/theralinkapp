@@ -39,6 +39,7 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
       .limit(5);
     setInvites((data as Invite[]) ?? []);
   }, [user]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- loads invites from the server on mount; state is set when the request resolves
   useEffect(() => { void load(); }, [load]);
 
   const errorText = (code?: string) =>

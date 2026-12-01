@@ -120,14 +120,13 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
 
     // --- The one tap-only moment ---
     await screen.findByText("How are you feeling today?");
-    const overallRow = screen.getByText("Overall, how are you doing today?").closest("div")!;
-    fireEvent.click(within(overallRow).getByRole("button", { name: "Pretty good" }));
+    fireEvent.click(screen.getByRole("button", { name: "How are you feeling emotionally?: 7 out of 10" }));
     const energyRow = screen.getByText("Energy right now").closest("div")!;
     fireEvent.click(within(energyRow).getByRole("button", { name: "High" }));
-    const stressRow = screen.getByText("How stressed do you feel?").closest("div")!;
-    fireEvent.click(within(stressRow).getByRole("button", { name: "Moderate" }));
-    const sleepRow = screen.getByText("How did you sleep?").closest("div")!;
-    fireEvent.click(within(sleepRow).getByRole("button", { name: "Well" }));
+    fireEvent.click(screen.getByRole("button", { name: "How stressed or overwhelmed do you feel?: 5 out of 10" }));
+    fireEvent.click(screen.getByRole("button", { name: "How was your sleep and rest?: 7 out of 10" }));
+    fireEvent.click(screen.getByRole("button", { name: "How manageable does everyday life feel?: 6 out of 10" }));
+    fireEvent.click(screen.getByRole("button", { name: "How well do you feel you have coped?: 6 out of 10" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     // --- Result screen ---

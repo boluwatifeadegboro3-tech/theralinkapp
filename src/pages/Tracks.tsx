@@ -189,6 +189,16 @@ export default function Tracks() {
     }
   }, [user]);
 
+  const fullModules = useRef(new Map<string, Module>());
+  const loadFullModule = async (module: Module): Promise<Module> => {
+    const cached = fullModules.current.get(module.id);
+    if (cached) return cached;
+    const { data } = await supabase.from('modules').select('*').eq('id', module.id).maybeSingle();
+    const full = (data as Module | null) ?? module;
+    fullModules.current.set(module.id, full);
+    return full;
+  };
+
   // Handle deep linking: ?trackId=... opens the track, +&moduleId=... opens a lesson.
   useEffect(() => {
     const moduleId = searchParams.get('moduleId');
@@ -269,16 +279,6 @@ export default function Tracks() {
     await fetchTrackProgress(track.id);
     await fetchHelpfulActions(track.id);
     setViewState('track-detail');
-  };
-
-  const fullModules = useRef(new Map<string, Module>());
-  const loadFullModule = async (module: Module): Promise<Module> => {
-    const cached = fullModules.current.get(module.id);
-    if (cached) return cached;
-    const { data } = await supabase.from('modules').select('*').eq('id', module.id).maybeSingle();
-    const full = (data as Module | null) ?? module;
-    fullModules.current.set(module.id, full);
-    return full;
   };
 
   const handleStartModule = async (lightModule: Module, explicitIndex?: number) => {
@@ -536,7 +536,7 @@ export default function Tracks() {
   // Track Completion Screen
   // A ?trackId= / ?moduleId= deep link is still resolving: show a quiet
   // cream frame rather than flashing the full list of guided tracks first.
-  if (viewState === 'tracks-list' && (activeTrackId === undefined || (activeTrackId && !autoOpenedRef.current) || searchParams.get('trackId') || searchParams.get('moduleId'))) {
+  if (viewState === 'tracks-list' && (activeTrackId === undefined || searchParams.get('trackId') || searchParams.get('moduleId'))) {
     return <div className="min-h-screen bg-background" aria-busy="true" />;
   }
 

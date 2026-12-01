@@ -25,6 +25,12 @@ const TIMERS = [0, 15, 30, 60] as const;
 // until the person presses it again to stop.
 type Player = HTMLAudioElement | SeamlessLoop;
 const shared: { audio: Player | null; id: string | null; timer: number | null } = { audio: null, id: null, timer: null };
+function clearSharedTimer() { if (shared.timer) window.clearTimeout(shared.timer); shared.timer = null; }
+function armSharedTimer(minutes: number, onEnd: () => void) {
+  clearSharedTimer();
+  if (minutes > 0) shared.timer = window.setTimeout(onEnd, minutes * 60_000);
+}
+function setSharedPlayer(audio: Player, id: string) { shared.audio = audio; shared.id = id; }
 
 /** Sleep sounds and spoken wind-downs. Sounds keep playing in the background until stopped (or an optional timer ends). */
 export function SleepSounds() {
@@ -34,7 +40,7 @@ export function SleepSounds() {
   const [volume, setVolume] = useState(shared.audio?.volume ?? 0.7);
   const [minutes, setMinutes] = useState<number>(0);
 
-  const clearTimer = () => { if (shared.timer) window.clearTimeout(shared.timer); shared.timer = null; };
+  const clearTimer = clearSharedTimer;
   const fadeOut = () => {
     const a = shared.audio; if (!a) return;
     const v = a.volume;
@@ -44,7 +50,7 @@ export function SleepSounds() {
     };
     step();
   };
-  const armTimer = (m: number) => { clearTimer(); if (m > 0) shared.timer = window.setTimeout(fadeOut, m * 60_000); };
+  const armTimer = (m: number) => armSharedTimer(m, fadeOut);
 
   useEffect(() => {
     const a = shared.audio; if (!a) return;
@@ -64,7 +70,7 @@ export function SleepSounds() {
     const url = `/audio/sleep/${t.id}.mp3`;
     const a: Player = t.loop && typeof window.AudioContext !== 'undefined' ? new SeamlessLoop(url) : new Audio(url);
     a.volume = volume;
-    shared.audio = a; shared.id = t.id;
+    setSharedPlayer(a, t.id);
     audioRef.current = a;
     setActive(t.id);
     setPlaying(true);

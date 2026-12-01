@@ -138,31 +138,10 @@ export function GuidedSteps({
       });
       return () => { cancelled = true; narrator?.pause(); clear(); };
     }
-    if (false) {
-      // Spoken as a sequence of short, separately-paced sentences (with a
-      // brief pause between each) rather than one long utterance — that's
-      // what keeps even a multi-sentence step from sounding like a flat,
-      // rushed monotone read-through.
-      const chunks = sentenceChunks(steps[index]);
-      const voice = pickSoftVoice();
-      const speakChunk = (chunkIndex: number) => {
-        if (chunkIndex >= chunks.length) { advance(); return; }
-        const u = new SpeechSynthesisUtterance(chunks[chunkIndex]);
-        u.rate = jitter(cfg.rate, 0.03);
-        u.pitch = jitter(0.97, 0.04);
-        u.volume = 0.9;
-        if (voice) u.voice = voice;
-        u.onend = () => { timer.current = window.setTimeout(() => speakChunk(chunkIndex + 1), 220); };
-        window.speechSynthesis.speak(u);
-      };
-      // A short breath before speaking so it never feels rushed.
-      timer.current = window.setTimeout(() => speakChunk(0), 700);
-    } else {
-      timer.current = window.setTimeout(
-        () => { if (!last) setIndex((i) => i + 1); },
-        cfg.pauseMs + steps[index].length * 45,
-      );
-    }
+    timer.current = window.setTimeout(
+      () => { if (!last) setIndex((i) => i + 1); },
+      cfg.pauseMs + steps[index].length * 45,
+    );
     return clear;
   }, [index, playing, voiceOn, pace, steps, last, supported, clear, replayTick]);
 

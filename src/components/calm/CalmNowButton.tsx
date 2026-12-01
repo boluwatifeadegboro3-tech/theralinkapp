@@ -31,6 +31,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
   const reopen = params.get('calm') === '1';
   useEffect(() => {
     if (!reopen) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- consumes a one-shot ?calm=1 marker from the URL (external), then removes it
     setOpen(true);
     params.delete('calm');
     const q = params.toString();

@@ -68,6 +68,7 @@ export function TherapistBillingHub() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the previous charge's name before fetching this one's from the server
     setClientName('');
     if (!charge?.client_id) return;
     let active = true;

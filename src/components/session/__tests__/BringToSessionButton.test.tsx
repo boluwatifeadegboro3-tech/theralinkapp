@@ -11,8 +11,15 @@ vi.mock("@/hooks/useLinkedTherapist", () => ({
 }));
 
 const insert = vi.hoisted(() => vi.fn(async () => ({ error: null })));
+// addSessionTopic looks up the active connection, then saves an agenda item on it.
+const connectionQuery = vi.hoisted(() => {
+  const q: Record<string, unknown> = {};
+  for (const m of ["select", "eq", "order", "limit"]) q[m] = () => q;
+  q.maybeSingle = async () => ({ data: { id: "tc-1" }, error: null });
+  return q;
+});
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: () => ({ insert }) },
+  supabase: { from: (table: string) => (table === "therapist_clients" ? connectionQuery : { insert }) },
 }));
 
 import { BringToSessionButton } from "../BringToSessionButton";
@@ -32,11 +39,11 @@ describe("BringToSessionButton", () => {
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(button);
     await waitFor(() => expect(screen.getByRole("button", { name: "Added for your next session" })).toBeDisabled());
-    expect(insert).toHaveBeenCalledWith(expect.objectContaining({
-      user_id: "client-1",
-      tool_type: "session_topic",
-      entry_data: { text: "Exams next week", source: "worry_tree" },
-      is_shared_with_therapist: true,
-    }));
+    expect(insert).toHaveBeenCalledWith({
+      therapist_client_id: "tc-1",
+      author_user_id: "client-1",
+      text: "Exams next week",
+      source: "worry_tree",
+    });
   });
 });
