@@ -34,7 +34,23 @@
     "getSupportNow": "Get support now",
     "getSupportHint": "Helplines and calming tools",
     "support": "Support",
-    "more": "More"
+    "more": "More",
+    "talk": "Talk",
+    "talkToThera": "Talk it through",
+    "writeItOut": "Write it out",
+    "exercises": "Exercises",
+    "myTherapist": "My therapist",
+    "myProgramme": "My programme",
+    "library": "Library",
+    "focusAreas": "Focus areas",
+    "settings": "Settings",
+    "group": {
+      "rightNow": "For right now",
+      "progress": "Your progress",
+      "learnOnly": "Learn",
+      "support": "Professional support",
+      "personalise": "Personalise"
+    }
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Toggle therapist details",

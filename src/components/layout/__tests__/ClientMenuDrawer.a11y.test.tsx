@@ -19,6 +19,9 @@ describe('ClientMenuDrawer', () => {
     expect(screen.getByRole('link', { name: 'History' })).toHaveAttribute('href', '/history');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     expect(screen.queryByRole('link', { name: 'Home' })).toBeNull();
+    // Circles are hidden until there are live sessions to join.
+    expect(screen.queryByRole('link', { name: /Circles/ })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Write it out' })).toHaveAttribute('href', '/journal/new');
     expect(await axe(baseElement)).toHaveNoViolations();
   });
 });

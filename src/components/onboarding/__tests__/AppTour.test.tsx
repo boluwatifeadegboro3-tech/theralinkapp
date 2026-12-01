@@ -85,7 +85,7 @@ describe("AppTour", () => {
     expect(screen.queryByText(/quick tour around your console/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Carrying something?")).toBeInTheDocument());
   });
 
   it('does not offer an updated tour to an existing account with unset flags', async () => {
@@ -197,8 +197,8 @@ describe("AppTour", () => {
     authAs("client");
     render(
       <>
-        {/* Matches the client tour's second step (spotlight: 'checkin-quick'). */}
-        <div data-tour="checkin-quick">Home</div>
+        {/* Matches the client tour's second step (spotlight: 'let-it-out'). */}
+        <div data-tour="let-it-out">Home</div>
         <AppTour />
       </>,
       { initialEntries: ["/dashboard"] },
@@ -210,11 +210,11 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.queryByTestId("tour-spotlight-highlight")).not.toBeInTheDocument();
 
-    // Step 1 ("check-in") points at the real `checkin-quick` element rendered above,
+    // Step 1 ("let it out") points at the real `let-it-out` element rendered above,
     // which the jsdom geometry stub reports as on-screen — the spotlight
     // should now render instead of the centered card.
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Carrying something?")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
   });
 

@@ -10,11 +10,9 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 import { isPreviewingAsClient } from '@/lib/therapistPreview';
-import { useDashboardData, calculateTodayCheckedIn, getTodayCheckIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
-import { FocusHeroCard } from '@/components/dashboard/premium/FocusHeroCard';
-import { isEveningHour } from '@/lib/checkInNextSteps';
-import { EveningWindDownCard } from '@/components/dashboard/premium/EveningWindDownCard';
+import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
+import { LetItOutCard, CheckInPromptCard } from '@/components/dashboard/LetItOutCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
@@ -30,7 +28,6 @@ import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { CalmNowButton } from '@/components/calm/CalmNowButton';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
-import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
 import { ResumeActivityCard } from '@/components/dashboard/ResumeActivityCard';
 import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
 import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
@@ -39,10 +36,8 @@ import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
-import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
-import { PersonalizedRecommendationsCard } from '@/components/dashboard/PersonalizedRecommendationsCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
 
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
@@ -294,20 +289,25 @@ export default function Dashboard() {
             <div className="min-w-0">
               <DesktopTopBar nickname={profile?.nickname} userRole={userRole} />
 
-              {/* Greeting + the two one-tap actions, like an app home screen. */}
+              {/* Greeting, then the two things anyone carrying something can do right away. */}
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} loading={dashboardLoading} />
                 <PrivacyNote className="mt-3 px-1" />
               </PageErrorBoundary>
-              {/* One calm, thumb-sized action; check-in lives in the card below and the navigation. */}
               <FadeInSection index={0}>
-                <div className="mt-5 sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
-                  <CalmNowButton variant="pill" />
+                <div className="mt-5 grid gap-3">
+                  <PageErrorBoundary>
+                    <LetItOutCard />
+                  </PageErrorBoundary>
+                  <div data-tour="calm-now" className="sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
+                    <CalmNowButton variant="pill" />
+                  </div>
                 </div>
               </FadeInSection>
 
               <div className="mt-4 space-y-3 empty:hidden">
-                {!isTherapistRole && (
+                {/* Push matters for therapist messages and homework, so it's only asked for then. */}
+                {!isTherapistRole && hasTherapist && (
                   <PageErrorBoundary>
                     <PushPermissionPrompt />
                   </PageErrorBoundary>
@@ -318,30 +318,16 @@ export default function Dashboard() {
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
               </div>
 
-              {/* Full-width sections stack in normal flow on every screen. */}
               <div className="mt-6 space-y-6 xl:space-y-8">
-                {/* YOUR DAY */}
+                {/* YOUR DAY: one check-in prompt until it's done, then today's steps. */}
                 <div className="min-w-0 grid gap-5">
-                  <FadeInSection index={1}>
-                    <div id="quick-check-in" data-tour="checkin-quick" className="scroll-mt-24">
-                      <PageErrorBoundary>
-                        <QuickCheckInCard />
-                      </PageErrorBoundary>
-                    </div>
-                  </FadeInSection>
-
+                  {!dashboardLoading && !todayCheckedIn && (
+                    <FadeInSection index={1}>
+                      <CheckInPromptCard />
+                    </FadeInSection>
+                  )}
                   <FadeInSection index={2}>
-                  <PageErrorBoundary>
-                    {isEveningHour(new Date().getHours()) ? (
-                      <EveningWindDownCard userId={user?.id} nickname={profile?.nickname} todayCheckIn={getTodayCheckIn(checkIns)} />
-                    ) : (
-                      <FocusHeroCard onShowSteps={() => document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
-                    )}
-                  </PageErrorBoundary>
-                  </FadeInSection>
-
-                  <FadeInSection index={3}>
-                    <div id="todays-steps" className="scroll-mt-24">
+                    <div id="todays-steps" data-tour="focus-today" className="scroll-mt-24">
                       <PageErrorBoundary>
                         <YourPathTodayCard />
                       </PageErrorBoundary>
@@ -349,8 +335,8 @@ export default function Dashboard() {
                   </FadeInSection>
                 </div>
 
-                {/* YOUR CARE + continue, below the day on every screen */}
-                <FadeInSection index={4}>
+                {/* YOUR CARE, then the feelings grid for later moments. */}
+                <FadeInSection index={3}>
                 <div className="min-w-0 flex flex-col gap-4">
                   {hasTherapist ? (
                     <section className="space-y-4" aria-label={tCommon('dashboardPage.yourCare', { ns: 'dashboard', defaultValue: 'Your care' })}>
@@ -361,7 +347,14 @@ export default function Dashboard() {
                         </PageErrorBoundary>
                       )}
                     </section>
-                  ) : !therapistLinkLoading ? (
+                  ) : null}
+                  <YourSupportSection user={user} />
+                  <div className="min-w-0 w-full">
+                    <PageErrorBoundary>
+                      <RightNowDeck />
+                    </PageErrorBoundary>
+                  </div>
+                  {!hasTherapist && !therapistLinkLoading && (
                     <Link
                       to="/find-support"
                       className="flex items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-[14px] text-foreground tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -372,21 +365,7 @@ export default function Dashboard() {
                         <span className="block text-xs text-muted-foreground">{tCommon('dashboardPage.findTherapistHint', { ns: 'dashboard', defaultValue: 'Find a therapist, or connect with yours using their code.' })}</span>
                       </span>
                     </Link>
-                  ) : null}
-                  <YourSupportSection user={user} />
-                  <PageErrorBoundary>
-                    <PersonalizedRecommendationsCard />
-                  </PageErrorBoundary>
-                  <PageErrorBoundary>
-                    <div data-tour="saved-work" className="empty:hidden">
-                      <SavedWorkCard />
-                    </div>
-                  </PageErrorBoundary>
-                  <div className="min-w-0 w-full">
-                    <PageErrorBoundary>
-                      <RightNowDeck />
-                    </PageErrorBoundary>
-                  </div>
+                  )}
                 </div>
                 </FadeInSection>
               </div>

@@ -78,9 +78,9 @@ describe("AppTour accessibility", () => {
     authAs("client");
     const { container } = render(
       <>
-        {/* Matches the client tour's second step (spotlight: 'checkin-quick'),
+        {/* Matches the client tour's second step (spotlight: 'let-it-out'),
             which also carries a real `action` button. */}
-        <div data-tour="checkin-quick">Home</div>
+        <div data-tour="let-it-out">Home</div>
         <AppTour />
       </>,
       { initialEntries: ["/dashboard"] },
@@ -89,13 +89,13 @@ describe("AppTour accessibility", () => {
 
     await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Carrying something?")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
 
     // Advance once more so the Back button (icon-only) is also showing.
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Next" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    await waitFor(() => expect(screen.getByText("Today's focus")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("When it gets too much")).toBeInTheDocument());
     expect(screen.getByRole("button", { name: "Previous step" })).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();
