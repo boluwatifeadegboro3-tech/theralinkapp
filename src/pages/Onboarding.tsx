@@ -16,6 +16,7 @@ import { getPendingInvite } from '@/lib/invitation';
 import { invokeFn } from '@/lib/invokeFn';
 import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { CrisisSupport } from '@/components/shared/CrisisSupport';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import riverPhoto from '@/assets/auth-misty-river.webp';
@@ -306,7 +307,8 @@ export default function Onboarding() {
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
     (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
-    (step === 5 && !!demoAge && !!demoRegion) || // age range and region are required
+    // Age range and region are required; Theralink is for adults only (see Privacy Policy, Children's Privacy).
+    (step === 5 && !!demoAge && demoAge !== 'under_18' && !!demoRegion) ||
     (step === 6 && lifeExperiences.length > 0) || // what's on your mind is required
     (step === 7 && eligibility);
 
@@ -316,6 +318,8 @@ export default function Onboarding() {
   };
 
   const handleComplete = async () => {
+    // Never create or complete an account for someone who said they're under 18.
+    if (demoAge === 'under_18') { setAutoCompleting(false); setStep(5); return; }
     if (!user) {
       // Answers are kept on this device; the account is created next.
       const next = safeLocalPath(searchParams.get('next'));
@@ -845,6 +849,17 @@ export default function Onboarding() {
                     <option value="55_plus">{t('onboarding.step6.age55plus')}</option>
                   </select>
                 </div>
+                {demoAge === 'under_18' && (
+                  <div role="status" className="space-y-3 rounded-2xl border border-card-border bg-card p-4">
+                    <p className="text-sm font-medium text-foreground">
+                      {t('onboarding.step6.under18Title', 'Theralink is for people aged 18 and over')}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {t('onboarding.step6.under18Body', "We're sorry we can't make you an account. If something is weighing on you, please talk to an adult you trust, like a parent, teacher or school counsellor. If you need someone right now, these services can help.")}
+                    </p>
+                    <CrisisSupport compact />
+                  </div>
+                )}
                 <div className="space-y-2">
                   <Label>{t('onboarding.step6.therapyTypeLabel')}</Label>
                   <select

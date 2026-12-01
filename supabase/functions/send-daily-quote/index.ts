@@ -252,14 +252,15 @@ serve(async (req) => {
       .from('user_preferences')
       .select('user_id, daily_quote_enabled')
       .in('user_id', due.map((u) => u.id));
-    const disabled = new Set((prefRows || []).filter((p) => p.daily_quote_enabled === false).map((p) => p.user_id));
+    // Opt-in only: someone who never switched this on in Settings gets nothing.
+    const optedIn = new Set((prefRows || []).filter((p) => p.daily_quote_enabled === true).map((p) => p.user_id));
 
-    const users = due.filter((u) => !disabled.has(u.id));
-    console.log(`Found ${users.length} users due a quote this run (${due.length} in window, ${disabled.size} opted out)`);
+    const users = due.filter((u) => optedIn.has(u.id));
+    console.log(`Found ${users.length} users due a quote this run (${due.length} in window, ${due.length - users.length} not opted in)`);
 
     let sentCount = 0;
     let pushCount = 0;
-    const skippedCount = disabled.size;
+    const skippedCount = due.length - users.length;
 
     for (const user of users) {
       const quote = getQuoteForUser(user.onboarding_goals || []);

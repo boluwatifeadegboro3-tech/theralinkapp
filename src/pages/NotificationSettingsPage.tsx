@@ -28,10 +28,10 @@ const defaults: Preferences = {
   email_weekly_summary: true,
   email_progress_milestones: true,
   checkin_reminder_enabled: false,
-  daily_quote_enabled: true,
-  morning_stabilization_enabled: true,
+  daily_quote_enabled: false,
+  morning_stabilization_enabled: false,
   midday_reset_enabled: false,
-  night_intercept_enabled: true,
+  night_intercept_enabled: false,
 };
 
 export default function NotificationSettingsPage() {
@@ -58,10 +58,10 @@ export default function NotificationSettingsPage() {
           email_weekly_summary: data.email_weekly_summary ?? true,
           email_progress_milestones: data.email_progress_milestones ?? true,
           checkin_reminder_enabled: data.checkin_reminder_enabled ?? false,
-          daily_quote_enabled: data.daily_quote_enabled ?? true,
-          morning_stabilization_enabled: (data as any).morning_stabilization_enabled ?? true,
+          daily_quote_enabled: data.daily_quote_enabled ?? false,
+          morning_stabilization_enabled: (data as any).morning_stabilization_enabled ?? false,
           midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
-          night_intercept_enabled: (data as any).night_intercept_enabled ?? true,
+          night_intercept_enabled: (data as any).night_intercept_enabled ?? false,
         });
       }
       setLoading(false);
