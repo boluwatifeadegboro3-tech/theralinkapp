@@ -77,7 +77,7 @@ describe("Auth Page", () => {
     render(<Auth />, { initialEntries: ["/auth?mode=signup"] });
     fireEvent.click(screen.getByRole("button", { name: /sign up with email/i }));
     expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy-policy");
     fireEvent.click(document.getElementById("agree-to-terms-welcome")!);
     fireEvent.click(screen.getByRole("button", { name: /sign up with email/i }));

@@ -485,6 +485,25 @@ export default function Auth() {
 
   // Signed in and on the way to the right screen: show the calm branded
   // loader instead of the idle form, which made sign-in look frozen.
+  // One tidy line for clients; the Therapist Agreement is only shown to
+  // people signing up as a therapist.
+  const signingUpAsTherapist = searchParams.get('role') === 'therapist' || (() => {
+    try { return localStorage.getItem('theralink_role_intent') === 'therapist'; } catch { return false; }
+  })();
+  const termsLink = 'font-medium text-primary hover:underline underline-offset-2';
+  const termsLabel = (
+    <Trans
+      t={t}
+      i18nKey={signingUpAsTherapist ? 'authPage.termsAgreementTherapist' : 'authPage.termsAgreementClient'}
+      components={{
+        terms: <Link to="/terms" className={termsLink} />,
+        privacy: <Link to="/privacy-policy" className={termsLink} />,
+        aup: <Link to="/acceptable-use" className={termsLink} />,
+        therapistAgreement: <Link to="/therapist-agreement" className={termsLink} />,
+      }}
+    />
+  );
+
   if (user && !authLoading && !checkingMfa && !mfaFactorId && mode !== 'update-password' && mode !== 'reset') {
     return <SplashScreen branded />;
   }
@@ -600,8 +619,8 @@ export default function Auth() {
               ))}
             </div>
             {mode === 'signup' && (
-              <div className="rounded-2xl bg-card/90 p-3.5 text-left">
-                <div className="flex items-start gap-2.5">
+              <div className="rounded-2xl bg-card/90 px-4 py-3.5 text-left">
+                <div className="flex items-center gap-3">
                   <Checkbox
                     id="agree-to-terms-welcome"
                     checked={agreedToTerms}
@@ -611,19 +630,10 @@ export default function Auth() {
                     }}
                     aria-invalid={!!errors.terms}
                     aria-describedby={errors.terms ? 'agree-to-terms-welcome-error' : undefined}
-                    className={`mt-0.5 ${errors.terms ? 'border-destructive ring-2 ring-destructive/30' : ''}`}
+                    className={`h-5 w-5 shrink-0 border-2 border-forest/60 bg-background ${errors.terms ? 'border-destructive ring-2 ring-destructive/30' : ''}`}
                   />
-                  <Label htmlFor="agree-to-terms-welcome" className="cursor-pointer text-xs font-normal leading-5 text-foreground">
-                    <Trans
-                      t={t}
-                      i18nKey="authPage.termsAgreement"
-                      components={{
-                        terms: <Link to="/terms" className="font-medium text-primary underline underline-offset-2" />,
-                        privacy: <Link to="/privacy-policy" className="font-medium text-primary underline underline-offset-2" />,
-                        aup: <Link to="/acceptable-use" className="font-medium text-primary underline underline-offset-2" />,
-                        therapistAgreement: <Link to="/therapist-agreement" className="font-medium text-primary underline underline-offset-2" />,
-                      }}
-                    />
+                  <Label htmlFor="agree-to-terms-welcome" className="cursor-pointer text-[13px] font-normal leading-5 text-foreground">
+                    {termsLabel}
                   </Label>
                 </div>
                 {errors.terms && (
@@ -921,17 +931,8 @@ export default function Auth() {
                     aria-invalid={!!errors.terms}
                     className={`mt-0.5 ${errors.terms ? 'border-destructive ring-2 ring-destructive/30' : ''}`}
                   />
-                  <Label htmlFor="agree-to-terms" className="text-xs font-normal leading-5 cursor-pointer text-muted-foreground">
-                    <Trans
-                      t={t}
-                      i18nKey="authPage.termsAgreement"
-                      components={{
-                        terms: <Link to="/terms" className="text-primary hover:underline" />,
-                        privacy: <Link to="/privacy-policy" className="text-primary hover:underline" />,
-                        aup: <Link to="/acceptable-use" className="text-primary hover:underline" />,
-                        therapistAgreement: <Link to="/therapist-agreement" className="text-primary hover:underline" />,
-                      }}
-                    />
+                  <Label htmlFor="agree-to-terms" className="text-[13px] font-normal leading-5 cursor-pointer text-muted-foreground">
+                    {termsLabel}
                   </Label>
                 </div>
                 {errors.terms && <p className="text-sm text-destructive">{errors.terms}</p>}
