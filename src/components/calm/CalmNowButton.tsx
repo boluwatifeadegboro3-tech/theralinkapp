@@ -20,7 +20,7 @@ const RESETS = [
   { to: '/moments/ground', label: '5-4-3-2-1 grounding', hint: 'Come back to the room', Icon: Hand },
 ];
 
-export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' } = {}) {
+export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' | 'tile' } = {}) {
   const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -45,7 +45,16 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
 
   return (
     <>
-      {variant === 'pill' ? (
+      {variant === 'tile' ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex min-h-[84px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl bg-sage-pale px-2 text-center text-[13px] font-semibold text-forest tactile hover:bg-sage-pale/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <Wind className="h-5 w-5" aria-hidden="true" />
+          Calm now
+        </button>
+      ) : variant === 'pill' ? (
         <button
           type="button"
           onClick={() => setOpen(true)}

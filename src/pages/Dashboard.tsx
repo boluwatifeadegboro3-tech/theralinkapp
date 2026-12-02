@@ -26,7 +26,6 @@ import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
-import { CalmNowButton } from '@/components/calm/CalmNowButton';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { ResumeActivityCard } from '@/components/dashboard/ResumeActivityCard';
 import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
@@ -282,13 +281,10 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-3 px-1" />
               </PageErrorBoundary>
               <FadeInSection index={0}>
-                <div className="mt-5 grid gap-3">
+                <div className="mt-5">
                   <PageErrorBoundary>
                     <LetItOutCard />
                   </PageErrorBoundary>
-                  <div data-tour="calm-now" className="sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
-                    <CalmNowButton variant="pill" />
-                  </div>
                 </div>
               </FadeInSection>
 
