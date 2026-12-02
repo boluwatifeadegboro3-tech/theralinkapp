@@ -2862,7 +2862,8 @@
       "title": "Carrying something?",
       "body": "Get it out of your head. Talk it through, or write it down just for you.",
       "talk": "Talk it through",
-      "write": "Write it out"
+      "write": "Write it out",
+      "bodyShort": "Let it out, or settle your body first."
     },
     "checkInPrompt": {
       "title": "How are you today?",
@@ -3637,7 +3638,10 @@
     "viewAll": "View all",
     "noHomework": "No homework right now. When your therapist shares something, it will appear here.",
     "findTherapist": "Find a therapist",
-    "homework": "Homework"
+    "homework": "Homework",
+    "momentsTitle": "For moments like this",
+    "seeAllMoments": "See all",
+    "momentsSub": "Picked from what you told us is on your mind."
   },
   "stepCheck": {
     "question": "Did \"{{title}}\" help?",
@@ -3675,5 +3679,12 @@
     "cancel": "Keep them private",
     "confirm": "Share them",
     "error": "That didn't work. Nothing was shared. Please try again."
+  },
+  "momentsAll": {
+    "back": "Home",
+    "title": "Moments",
+    "subtitle": "Short guided help for common hard moments. You're not alone in any of them.",
+    "captureTitle": "Capture a moment",
+    "captureBody": "A feeling, something that happened, a thought, or something you're proud of."
   }
 }

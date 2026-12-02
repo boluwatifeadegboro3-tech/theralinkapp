@@ -26,7 +26,6 @@ import { DashboardHeader, DesktopTopBar } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
-import { CalmNowButton } from '@/components/calm/CalmNowButton';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { ResumeActivityCard } from '@/components/dashboard/ResumeActivityCard';
 import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
@@ -85,6 +84,9 @@ function FadeInSection({ index, children }: { index: number; children: React.Rea
   );
 }
 
+/** Set once the sign-up welcome has been picked up on this page load. */
+let welcomeSeenThisLoad = false;
+
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
   const { t: tCommon } = useTranslation('common');
@@ -142,6 +144,7 @@ export default function Dashboard() {
   // First arrival from sign-up: show what was made from their answers. Read
   // once, before the effect below clears the flag.
   const [justJoined, setJustJoined] = useState(() => {
+    if (welcomeSeenThisLoad) return true;
     try { return sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch { return false; }
   });
 
@@ -151,6 +154,10 @@ export default function Dashboard() {
     let pending = false;
     try { pending = sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch {}
     if (!pending) return;
+    // Home can mount more than once on arrival (account checks, lazy
+    // loading). Remember the welcome for this page load so a remount after
+    // the flag is cleared still shows it.
+    welcomeSeenThisLoad = true;
     try {
       sessionStorage.removeItem('theralink_welcome_confetti');
       // The tour waits for this moment's confetti to settle, including when
@@ -274,13 +281,10 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-3 px-1" />
               </PageErrorBoundary>
               <FadeInSection index={0}>
-                <div className="mt-5 grid gap-3">
+                <div className="mt-5">
                   <PageErrorBoundary>
                     <LetItOutCard />
                   </PageErrorBoundary>
-                  <div data-tour="calm-now" className="sm:max-w-xs [&>*]:w-full [&>*]:min-h-[52px] [&>*]:rounded-2xl">
-                    <CalmNowButton variant="pill" />
-                  </div>
                 </div>
               </FadeInSection>
 
@@ -303,8 +307,8 @@ export default function Dashboard() {
                   {justJoined && (
                     <WelcomeFirstStepCard
                       nickname={profile?.nickname}
-                      onShowSteps={() => { document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setJustJoined(false); }}
-                      onDismiss={() => setJustJoined(false)}
+                      onShowSteps={() => { document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); welcomeSeenThisLoad = false; setJustJoined(false); }}
+                      onDismiss={() => { welcomeSeenThisLoad = false; setJustJoined(false); }}
                     />
                   )}
                   <PageErrorBoundary>

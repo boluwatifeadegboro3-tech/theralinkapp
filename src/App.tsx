@@ -136,6 +136,7 @@ const ResponsibleDisclosure = lazyWithRetry(() => import("./pages/ResponsibleDis
 const DPIA = lazyWithRetry(() => import("./pages/DPIA"));
 const Library = lazyWithRetry(() => import("./pages/Library"));
 const Saved = lazyWithRetry(() => import("./pages/Saved"));
+const MomentsAll = lazyWithRetry(() => import("./pages/MomentsAll"));
 const Subscription = lazyWithRetry(() => import("./pages/Subscription"));
 const Sit = lazyWithRetry(() => import("./pages/Sit"));
 const FindSupport = lazyWithRetry(() => import("./pages/FindSupport"));
@@ -341,6 +342,7 @@ const router = createBrowserRouter(
         { path: "/moderator", element: <Moderator /> },
         { path: "/admin", element: <RequireAuth><Admin /></RequireAuth> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
+        { path: "/moments", element: <RequireAuth><MomentsAll /></RequireAuth> },
         { path: "/moments/spiralling", element: <MomentSpiralling /> },
         { path: "/moments/overwhelmed", element: <MomentOverwhelmed /> },
         { path: "/moments/ground", element: <MomentGround /> },
