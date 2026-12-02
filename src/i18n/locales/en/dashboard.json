@@ -1738,6 +1738,14 @@
         "title": "Between sessions",
         "body": "Homework your therapist shares and your next session show here, so nothing gets lost between appointments.",
         "actionLabel": "Open my therapist"
+      },
+      "letItOut": {
+        "title": "Carrying something?",
+        "body": "Talk it through with Thera, or write it down privately. Thera is also in the bar at the bottom, one tap away."
+      },
+      "calmNow": {
+        "title": "When it gets too much",
+        "body": "Calm now gives you a 60-second reset for your body or racing thoughts. For urgent help, Get help is always in the menu."
       }
     },
     "therapist": {
@@ -2840,7 +2848,18 @@
     "yourSupport": "Your support",
     "explore": "Explore",
     "crisisTileDesc": "Immediate support",
-    "notEmergency": "Theralink isn’t monitored and isn’t an emergency service. If you’re in danger, call your local emergency number."
+    "notEmergency": "Theralink isn’t monitored and isn’t an emergency service. If you’re in danger, call your local emergency number.",
+    "letItOut": {
+      "title": "Carrying something?",
+      "body": "Get it out of your head. Talk it through, or write it down just for you.",
+      "talk": "Talk it through",
+      "write": "Write it out"
+    },
+    "checkInPrompt": {
+      "title": "How are you today?",
+      "body": "A two-minute check-in. You get one small step that fits your day.",
+      "cta": "Check in"
+    }
   },
   "supportPage": {
     "meta": {

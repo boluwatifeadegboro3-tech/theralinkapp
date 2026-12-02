@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { HeartHandshake, Lock, LineChart, Users, Wind, ClipboardList, Stethoscope, Building2, ArrowRight } from 'lucide-react';
+import { HeartHandshake, Lock, MessageCircle, LineChart, Users, Wind, ClipboardList, Stethoscope, Building2, ArrowRight } from 'lucide-react';
 
 type Audience = 'therapist' | 'client';
 
@@ -15,10 +15,10 @@ export function ConceptFeatures({ audience }: { audience: Audience }) {
 
   const items = audience === 'client'
     ? [
-        { icon: Wind, title: t('concept.f.c1t', 'Support in the moment'), body: t('concept.f.c1b', 'Guided Right Now exercises for panic, overthinking, low mood and sleepless nights.') },
-        { icon: Lock, title: t('concept.f.c2t', 'Private and secure'), body: t('concept.f.c2b', 'Encrypted at rest and in transit. Your words are never used to train AI.') },
-        { icon: LineChart, title: t('concept.f.c3t', 'Progress in your own words'), body: t('concept.f.c3b', 'See what helps, drawn only from what you have actually written and recorded.') },
-        { icon: HeartHandshake, title: t('concept.f.c4t', 'Real people when you need them'), body: t('concept.f.c4b', 'Find a therapist, join a moderated peer circle, or share a summary with your GP.') },
+        { icon: Wind, title: t('concept.f2.c1t', 'Help in the hard moment'), body: t('concept.f2.c1b', "Short guided resets for panic, overthinking, low mood and nights you can't sleep. No account needed.") },
+        { icon: MessageCircle, title: t('concept.f2.c2t', 'Somewhere to let it out'), body: t('concept.f2.c2b', 'Talk it through with Thera, or write it down for yourself. No one at Theralink reads it.') },
+        { icon: LineChart, title: t('concept.f2.c3t', 'One small step a day'), body: t('concept.f2.c3b', 'A two-minute check-in turns how you feel into one step that fits the day you are actually having.') },
+        { icon: HeartHandshake, title: t('concept.f2.c4t', 'Your therapist, between sessions'), body: t('concept.f2.c4b', 'If you see a therapist, share only what you choose and bring it to your next session.') },
       ]
     : [
         { icon: ClipboardList, title: t('concept.f.t1t', 'Client management'), body: t('concept.f.t1b', 'A unified view of your clients, sessions, notes and between-session work.') },
@@ -31,13 +31,13 @@ export function ConceptFeatures({ audience }: { audience: Audience }) {
     <section className="px-6 py-20 md:px-12 md:py-28" style={{ background: 'var(--ll-cream)' }} aria-labelledby="concept-features">
       <div className="mx-auto max-w-[1200px] text-center">
         <p className="text-[12px] font-medium uppercase tracking-[0.2em]" style={{ color: 'var(--ll-ink-light)' }}>
-          {t('concept.featuresEyebrow', 'A more human way forward')}
+          {audience === 'client' ? t('concept.featuresEyebrowClient', 'What it does') : t('concept.featuresEyebrow', 'A more human way forward')}
         </p>
         <h2 id="concept-features" className="mt-4 font-display text-[32px] leading-tight tracking-tight md:text-[46px]" style={{ color: 'hsl(var(--forest))' }}>
-          {t('concept.featuresTitle', 'Everything you need for better mental healthcare')}
+          {audience === 'client' ? t('concept.featuresTitleClient', 'Small things that help, when you need them') : t('concept.featuresTitle', 'Everything you need for better mental healthcare')}
         </h2>
         <p className="mx-auto mt-4 max-w-[640px] text-[17px] leading-relaxed" style={{ color: 'var(--ll-ink-light)' }}>
-          {t('concept.featuresSub', 'Integrated tools. Meaningful insights. A more connected experience for everyone.')}
+          {audience === 'client' ? t('concept.featuresSubClient', 'For the moments between appointments, whether or not you have a therapist.') : t('concept.featuresSub', 'Integrated tools. Meaningful insights. A more connected experience for everyone.')}
         </p>
 
         <div className="mt-14 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-4">

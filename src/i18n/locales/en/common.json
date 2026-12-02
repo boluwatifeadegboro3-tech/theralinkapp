@@ -34,7 +34,23 @@
     "getSupportNow": "Get support now",
     "getSupportHint": "Helplines and calming tools",
     "support": "Support",
-    "more": "More"
+    "more": "More",
+    "talk": "Talk",
+    "talkToThera": "Talk it through",
+    "writeItOut": "Write it out",
+    "exercises": "Exercises",
+    "myTherapist": "My therapist",
+    "myProgramme": "My programme",
+    "library": "Library",
+    "focusAreas": "Focus areas",
+    "settings": "Settings",
+    "group": {
+      "rightNow": "For right now",
+      "progress": "Your progress",
+      "learnOnly": "Learn",
+      "support": "Professional support",
+      "personalise": "Personalise"
+    }
   },
   "myTherapist": {
     "toggleDetailsAriaLabel": "Toggle therapist details",
@@ -226,8 +242,8 @@
   },
   "seo": {
     "landing": {
-      "title": "The operating system for modern mental healthcare",
-      "description": "Mental wellbeing support for everyone. Free calming tools and guided programmes for individuals, between-session care for therapists, and structured support for organisations."
+      "title": "Help for hard moments, and care between sessions",
+      "description": "Get through the hard moment, let out what you're carrying, and take one small step a day. Free and private. If you see a therapist, bring them in so care carries on between sessions."
     },
     "auth": {
       "title": "Sign In or Create Account",

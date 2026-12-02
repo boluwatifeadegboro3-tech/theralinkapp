@@ -10,36 +10,42 @@ export type ClientNavItem = {
   end?: boolean;
 };
 
-/** Most-used areas: phone bottom bar shows the first three, tablet rail and computer sidebar show all. */
+/**
+ * Most-used areas. The phone bottom bar shows the first three (Home, Check in,
+ * Talk) plus Menu: the daily loop and somewhere to let it out, one tap away.
+ */
 export const PRIMARY_NAV: ClientNavItem[] = [
   { to: '/dashboard', icon: Home, labelKey: 'nav.home', fallback: 'Home', tourId: 'nav-home', end: true },
   { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn', fallback: 'Check-in' },
-  { to: '/toolkit', icon: Wrench, labelKey: 'nav.toolkit', fallback: 'Tools', tourId: 'toolkit' },
+  { to: '/thera', icon: MessageCircle, labelKey: 'nav.talk', fallback: 'Talk', tourId: 'nav-thera' },
   { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
   { to: '/library', icon: Library, labelKey: 'nav.library', fallback: 'Library' },
 ];
 
 export type ClientNavGroup = { id: string; labelKey: string; fallback: string; items: ClientNavItem[] };
 
-/** Everything that isn't on the home screen, grouped for the menu drawer and computer sidebar. */
+/**
+ * Everything that isn't on the home screen, grouped for the menu drawer and
+ * computer sidebar. Each place appears once. Peer Circles are left out until
+ * there are live sessions to join; the page still exists at /circles.
+ */
 export const MENU_GROUPS: ClientNavGroup[] = [
-  { id: 'tools', labelKey: 'nav.group.tools', fallback: 'Tools', items: [
-    { to: '/toolkit', icon: Wrench, labelKey: 'nav.toolkit', fallback: 'Toolkit' },
-    { to: '/journal/new', icon: NotebookPen, labelKey: 'nav.journal', fallback: 'Journal', tourId: 'nav-journal' },
+  { id: 'now', labelKey: 'nav.group.rightNow', fallback: 'For right now', items: [
+    { to: '/thera', icon: MessageCircle, labelKey: 'nav.talkToThera', fallback: 'Talk it through', tourId: 'nav-thera-menu' },
+    { to: '/journal/new', icon: NotebookPen, labelKey: 'nav.writeItOut', fallback: 'Write it out', tourId: 'nav-journal' },
+    { to: '/toolkit', icon: Wrench, labelKey: 'nav.exercises', fallback: 'Exercises', tourId: 'toolkit' },
   ] },
-  { id: 'learn', labelKey: 'nav.group.learn', fallback: 'Programmes & learning', items: [
+  { id: 'progress', labelKey: 'nav.group.progress', fallback: 'Your progress', items: [
+    { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
+    { to: '/history', icon: History, labelKey: 'nav.history', fallback: 'History', tourId: 'nav-history' },
     { to: '/tracks', icon: Route, labelKey: 'nav.myProgramme', fallback: 'My programme' },
+  ] },
+  { id: 'learn', labelKey: 'nav.group.learnOnly', fallback: 'Learn', items: [
     { to: '/library', icon: Library, labelKey: 'nav.library', fallback: 'Library' },
   ] },
-  { id: 'community', labelKey: 'nav.group.community', fallback: 'Community & support', items: [
-    { to: '/circles', icon: Users, labelKey: 'nav.circles', fallback: 'Circles' },
-    { to: '/thera', icon: MessageCircle, labelKey: 'nav.thera', fallback: 'Thera', tourId: 'nav-thera' },
-    { to: '/my-therapist', icon: UserPlus, labelKey: 'nav.myTherapist', fallback: 'My therapist' },
-    { to: '/find-support', icon: Heart, labelKey: 'nav.findTherapist', fallback: 'Find a therapist', tourId: 'nav-find-support' },
-  ] },
-  { id: 'activity', labelKey: 'nav.group.activity', fallback: 'My activity', items: [
-    { to: '/history', icon: History, labelKey: 'nav.history', fallback: 'History', tourId: 'nav-history' },
-    { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
+  { id: 'support', labelKey: 'nav.group.support', fallback: 'Professional support', items: [
+    { to: '/my-therapist', icon: Heart, labelKey: 'nav.myTherapist', fallback: 'My therapist' },
+    { to: '/find-support', icon: Users, labelKey: 'nav.findTherapist', fallback: 'Find a therapist', tourId: 'nav-find-support' },
   ] },
   { id: 'personalise', labelKey: 'nav.group.personalise', fallback: 'Personalise', items: [
     { to: '/profile/focus-areas', icon: Compass, labelKey: 'nav.focusAreas', fallback: 'Focus areas' },
@@ -50,7 +56,7 @@ export const MENU_GROUPS: ClientNavGroup[] = [
 
 /** Less-used areas for the computer sidebar's lower group (skips anything already in PRIMARY_NAV). */
 export const SECONDARY_NAV: ClientNavItem[] = MENU_GROUPS.flatMap((g) => g.items).filter(
-  (i) => !PRIMARY_NAV.some((p) => p.to === i.to) && i.to !== '/check-in' && i.to !== '/toolkit',
+  (i) => !PRIMARY_NAV.some((p) => p.to === i.to) && i.to !== '/check-in',
 );
 
 /** Whether a client rail/sidebar is on the page, so the phone bottom bar can step aside on tablets. */

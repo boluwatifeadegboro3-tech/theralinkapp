@@ -7,7 +7,8 @@ const EN_COMMON = path.join(ROOT, 'src/i18n/locales/en/common.json');
 const INDEX_HTML = path.join(ROOT, 'index.html');
 const LLMS_TXT = path.join(ROOT, 'public/llms.txt');
 
-const PHRASE = 'The operating system for modern mental healthcare';
+// Client-first positioning (Dec 2026): one promise, the same everywhere crawlers read it.
+const PHRASE = 'Help for hard moments, and care between sessions';
 
 function seoLandingTitle(): string {
   const common = JSON.parse(fs.readFileSync(EN_COMMON, 'utf-8'));
@@ -20,7 +21,7 @@ function staticTitle(): string {
 }
 
 describe('homepage positioning wording', () => {
-  it('uses the mental-healthcare wording in the search-result title', () => {
+  it('uses the positioning wording in the search-result title', () => {
     expect(seoLandingTitle()).toBe(PHRASE);
   });
 
