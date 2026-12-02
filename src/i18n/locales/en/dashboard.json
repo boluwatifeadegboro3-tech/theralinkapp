@@ -3644,5 +3644,12 @@
     "no": "Not really",
     "notNow": "Not now",
     "thanks": "Thanks. Tomorrow's steps will take that into account."
+  },
+  "welcomeFirstStep": {
+    "titleNamed": "Welcome, {{name}}. Here is where to start.",
+    "title": "Welcome. Here is where to start.",
+    "body": "We made today's steps from what you told us. The first one takes a few minutes. If something is weighing on you right now, Talk it through is always here.",
+    "cta": "Show my first step",
+    "dismiss": "Close"
   }
 }

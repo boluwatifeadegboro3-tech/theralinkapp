@@ -14,6 +14,7 @@ import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo 
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
 import { LetItOutCard, CheckInPromptCard } from '@/components/dashboard/LetItOutCard';
 import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
+import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
@@ -138,6 +139,12 @@ export default function Dashboard() {
     // dashboard right now, and must redirect every time.
     navigate(dest, { replace: true });
   }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
+
+  // First arrival from sign-up: show what was made from their answers. Read
+  // once, before the effect below clears the flag.
+  const [justJoined, setJustJoined] = useState(() => {
+    try { return sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch { return false; }
+  });
 
   // Arriving straight from sign-up: no confetti (many people sign up on a hard
   // day), but the flags still tell AppTour when home first appeared.
@@ -296,6 +303,13 @@ export default function Dashboard() {
               <div className="mt-6 space-y-6 xl:space-y-8">
                 {/* YOUR DAY: one check-in prompt until it's done, then today's steps. */}
                 <div className="min-w-0 grid gap-5">
+                  {justJoined && (
+                    <WelcomeFirstStepCard
+                      nickname={profile?.nickname}
+                      onShowSteps={() => { document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setJustJoined(false); }}
+                      onDismiss={() => setJustJoined(false)}
+                    />
+                  )}
                   <PageErrorBoundary>
                     <YesterdayStepCheck />
                   </PageErrorBoundary>
