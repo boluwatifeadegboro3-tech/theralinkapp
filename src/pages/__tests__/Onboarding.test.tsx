@@ -157,4 +157,27 @@ describe("Onboarding Page", () => {
     expect(sessionStorage.getItem("theralink_confetti_fired_at")).toBeNull();
     expect(confetti).not.toHaveBeenCalled();
   });
+
+  it("never completes an account for someone under 18, and shows them support instead", async () => {
+    const update = vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) });
+    mockSupabaseClient.from.mockImplementation(() => ({
+      update,
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+    }) as never);
+    localStorage.setItem(GUEST_DRAFT_KEY, JSON.stringify({
+      step: 7, firstName: "Ada", hasTherapist: "no", goals: ["track_feelings"], customGoals: [],
+      lifeExperiences: [{ group: "daily_life_and_self", items: ["feel_stuck"] }], focusDetails: {},
+      demoAge: "under_18", demoTherapyType: "", demoRegion: "United Kingdom", eligibility: true,
+      ready: true, savedAt: Date.now(),
+    }));
+    localStorage.setItem("theralink_role_intent", "client");
+
+    render(<Onboarding />, { initialEntries: ["/onboarding"] });
+
+    expect(await screen.findByText("Theralink is for people aged 18 and over")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
+    expect(update).not.toHaveBeenCalled();
+  });
 });

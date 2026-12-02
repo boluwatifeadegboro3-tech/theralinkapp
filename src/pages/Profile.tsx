@@ -70,11 +70,11 @@ const defaultPreferences: UserPreferences = {
   email_circle_reminders: true,
   email_weekly_summary: true,
   email_progress_milestones: true,
-  daily_quote_enabled: true,
+  daily_quote_enabled: false,
   default_capacity_level: 'moderate',
-  morning_stabilization_enabled: true,
+  morning_stabilization_enabled: false,
   midday_reset_enabled: false,
-  night_intercept_enabled: true,
+  night_intercept_enabled: false,
 };
 
 // Reusable collapsible section wrapper
@@ -254,11 +254,11 @@ export default function Profile() {
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
           email_progress_milestones: data.email_progress_milestones ?? true,
-          daily_quote_enabled: data.daily_quote_enabled ?? true,
+          daily_quote_enabled: data.daily_quote_enabled ?? false,
           default_capacity_level: data.default_capacity_level || 'moderate',
-          morning_stabilization_enabled: (data as any).morning_stabilization_enabled ?? true,
+          morning_stabilization_enabled: (data as any).morning_stabilization_enabled ?? false,
           midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
-          night_intercept_enabled: (data as any).night_intercept_enabled ?? true,
+          night_intercept_enabled: (data as any).night_intercept_enabled ?? false,
         });
         // Sync DB-stored theme into next-themes once per session (not on
         // every Profile visit — next-themes already persists the live theme
