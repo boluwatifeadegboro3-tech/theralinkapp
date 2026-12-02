@@ -20,14 +20,16 @@ export function BrandLoader({
   const cleaned = (className ?? '').replace(/\banimate-spin\b/g, '');
   const hasSize = /\b(h|w|size)-\S+/.test(cleaned);
   return (
-    <img
-      src={theralinkLogo}
-      alt=""
+    <span
       aria-hidden="true"
       role="presentation"
-      style={style}
       data-brand-loader="true"
-      className={cn('inline-block object-contain animate-pulse', !hasSize && !sizeClass && 'h-4 w-4', sizeClass, cleaned)}
+      style={{
+        WebkitMask: `url(${theralinkLogo}) center / contain no-repeat`,
+        mask: `url(${theralinkLogo}) center / contain no-repeat`,
+        ...style,
+      }}
+      className={cn('inline-block shrink-0 bg-current tl-heartbeat', !hasSize && !sizeClass && 'h-10 w-10', sizeClass, cleaned)}
     />
   );
 }
