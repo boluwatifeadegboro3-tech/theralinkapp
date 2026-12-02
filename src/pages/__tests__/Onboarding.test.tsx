@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@/test/test-utils";
+import { axe } from "jest-axe";
 import { mockSupabaseClient } from "@/test/mocks/supabase";
 
 // Mock supabase client
@@ -62,7 +63,7 @@ describe("Onboarding Page", () => {
   it("starts by asking for a first name, with a tappable crisis-help note", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
-    expect(screen.getByText("Step 1 of 7")).toBeInTheDocument();
+    expect(screen.getByText("Step 1 of 5")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("e.g. Alex")).toBeInTheDocument();
     expect(screen.getByText(/emotional support/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "112" })).toHaveAttribute("href", "tel:112");
@@ -83,7 +84,7 @@ describe("Onboarding Page", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
     await goPastName();
 
-    expect(screen.getByText("Step 2 of 7")).toBeInTheDocument();
+    expect(screen.getByText("Step 2 of 5")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     expect(screen.getByRole("button", { name: /continue/i })).not.toBeDisabled();
@@ -96,7 +97,7 @@ describe("Onboarding Page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
 
-    expect(await screen.findByText("Step 4 of 7")).toBeInTheDocument();
+    expect(await screen.findByText("Step 4 of 5")).toBeInTheDocument();
   });
 
   it("goes back to the therapist question from step 4 when there is no therapist", async () => {
@@ -104,10 +105,10 @@ describe("Onboarding Page", () => {
     await goPastName();
     fireEvent.click(screen.getByRole("button", { name: "Not yet" }));
     fireEvent.click(screen.getByRole("button", { name: /continue/i }));
-    await screen.findByText("Step 4 of 7");
+    await screen.findByText("Step 4 of 5");
 
     fireEvent.click(screen.getByRole("button", { name: /back/i }));
-    expect(await screen.findByText("Step 2 of 7")).toBeInTheDocument();
+    expect(await screen.findByText("Step 2 of 5")).toBeInTheDocument();
   });
 
   it("shows the Theralink loading screen while sign-in is resolving", () => {
@@ -126,10 +127,28 @@ describe("Onboarding Page", () => {
     mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
     render(<Onboarding />, { initialEntries: ["/onboarding?next=%2Ffind-support"] });
 
-    expect(screen.getByText("Step 1 of 7")).toBeInTheDocument();
+    expect(screen.getByText("Step 1 of 5")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /already have an account/i })).toHaveAttribute("href", "/auth");
     fireEvent.change(screen.getByPlaceholderText("e.g. Alex"), { target: { value: "Ada" } });
     await waitFor(() => expect(localStorage.getItem(GUEST_DRAFT_KEY)).toContain("Ada"));
+  });
+
+  it("asks for an 18-or-over confirmation on the last screen before the account can be made", async () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: false, refreshProfile: vi.fn() });
+    localStorage.setItem(GUEST_DRAFT_KEY, JSON.stringify({
+      step: 5, firstName: "Ada", hasTherapist: "no", goals: [], customGoals: [],
+      lifeExperiences: [{ group: "daily_life_and_self", items: ["feel_stuck"] }], focusDetails: {},
+      demoAge: "", demoTherapyType: "", demoRegion: "", eligibility: true, savedAt: Date.now(),
+    }));
+    const { container } = render(<Onboarding />, { initialEntries: ["/onboarding"] });
+
+    const finish = await screen.findByRole("button", { name: /create my account/i });
+    expect(finish).toBeDisabled();
+    // The restored step animates in after the first screen leaves.
+    fireEvent.click(await screen.findByRole("button", { name: "I'm 18 or over" }));
+    expect(screen.getByRole("button", { name: "I'm 18 or over" })).toHaveAttribute("aria-pressed", "true");
+    expect(finish).toBeEnabled();
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it("finishes setup from answers given before sign-up, holding the confetti until home", async () => {
@@ -177,7 +196,8 @@ describe("Onboarding Page", () => {
     render(<Onboarding />, { initialEntries: ["/onboarding"] });
 
     expect(await screen.findByText("Theralink is for people aged 18 and over")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
+    // The agreement screen's finish button stays disabled for under-18s.
+    expect(screen.getByRole("button", { name: /enter theralink|create my account/i })).toBeDisabled();
     expect(update).not.toHaveBeenCalled();
   });
 });

@@ -16,7 +16,6 @@ import { LetItOutCard, CheckInPromptCard } from '@/components/dashboard/LetItOut
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
-import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { markDashboardPainted } from '@/lib/tourEvents';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
@@ -90,7 +89,6 @@ export default function Dashboard() {
   const { t: tCommon } = useTranslation('common');
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
-  const { trigger: triggerThera } = useTheraMoment();
   const { status: therapistStatus, loading: therapistStatusLoading } = useTherapistApplicationStatus(user?.id);
 
   const { data: dashboardData, isLoading: dashboardLoading } = useDashboardData();
@@ -140,8 +138,8 @@ export default function Dashboard() {
     navigate(dest, { replace: true });
   }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
 
-  // Welcome celebration: confetti plays first when arriving straight from
-  // sign-up. The app tour waits for it to settle (see AppTour).
+  // Arriving straight from sign-up: no confetti (many people sign up on a hard
+  // day), but the flags still tell AppTour when home first appeared.
   useEffect(() => {
     let pending = false;
     try { pending = sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch {}
@@ -152,33 +150,9 @@ export default function Dashboard() {
       // someone reaches home later (e.g. after Find a therapist).
       sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now() + 250));
     } catch {}
-    const t = setTimeout(() => {
-      void import('canvas-confetti')
-        .then(({ default: confetti }) => {
-          const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
-          confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors });
-          setTimeout(() => confetti({ particleCount: 50, spread: 100, origin: { y: 0.3 }, colors }), 350);
-        })
-        .catch(() => {/* purely decorative: never surfaces to the person */});
-    }, 250);
-    return () => clearTimeout(t);
   }, []);
 
-  // Streak milestone fireworks (kept from previous implementation)
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
-  const firedStreakRef = useRef(0);
-  useEffect(() => {
-    if (currentStreak === 0) return;
-    const milestones = [3, 7, 14, 30] as const;
-    for (const m of [...milestones].reverse()) {
-      if (currentStreak >= m && firedStreakRef.current < m) {
-        firedStreakRef.current = m;
-        triggerThera(`streak_${m}` as `streak_${typeof m}`);
-        break;
-      }
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStreak]);
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 

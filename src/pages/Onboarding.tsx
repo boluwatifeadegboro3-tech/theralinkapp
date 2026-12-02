@@ -4,7 +4,7 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
 import confetti from 'canvas-confetti';
-import { ArrowRight, ArrowLeft, Lock, Check, Shield, Plus, X } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Lock, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -28,12 +28,12 @@ import jettyPhoto from '@/assets/topic-overthinking.webp';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
-import { countries } from '@/components/settings/LocationSection';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
 import { readGuestDraft, writeGuestDraft, clearGuestDraft, isGuestDraftComplete, safeLocalPath } from '@/lib/guestOnboarding';
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 7;
+// Name, therapist (+ their code), what's on your mind, then one agreement screen.
+const TOTAL = 5;
 /** One quiet photo per step (name, therapist, invite, goals, about you, on your mind, safety). */
 const STEP_PHOTOS = [riverPhoto, cosyPhoto, hillsPhoto, stonesPhoto, valleyPhoto, jettyPhoto, lakePhoto];
 
@@ -92,21 +92,6 @@ function clearOnboardingDraft(userId: string) {
   } catch { /* ignore */ }
 }
 
-const GOAL_OPTIONS = [
-  { id: 'support_between_sessions', labelKey: 'onboarding.goals.supportBetweenSessions' },
-  { id: 'track_feelings', labelKey: 'onboarding.goals.trackFeelings' },
-  { id: 'feel_less_alone', labelKey: 'onboarding.goals.feelLessAlone' },
-  { id: 'prepare_for_sessions', labelKey: 'onboarding.goals.prepareForSessions' },
-  { id: 'reflect_on_whats_happening', labelKey: 'onboarding.goals.reflectOnWhatsHappening' },
-  { id: 'learn_coping_skills', labelKey: 'onboarding.goals.learnCopingSkills' },
-  { id: 'calm_my_body', labelKey: 'onboarding.goals.calmMyBody' },
-  { id: 'make_sense_of_thoughts', labelKey: 'onboarding.goals.makeSenseOfThoughts' },
-  { id: 'steadier_routine', labelKey: 'onboarding.goals.steadierRoutine' },
-  { id: 'process_something_hard', labelKey: 'onboarding.goals.processSomethingHard' },
-  { id: 'find_a_therapist', labelKey: 'onboarding.goals.findATherapist' },
-  { id: 'just_exploring', labelKey: 'onboarding.goals.justExploring' },
-];
-
 export default function Onboarding() {
   usePageMeta(PAGE_META.onboarding);
   const { t, i18n } = useTranslation('auth');
@@ -129,7 +114,6 @@ export default function Onboarding() {
   const [invSent, setInvSent] = useState(false);
   const [goals, setGoals] = useState<string[]>([]);
   const [customGoals, setCustomGoals] = useState<string[]>([]);
-  const [customGoalDraft, setCustomGoalDraft] = useState('');
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
   const [focusDetails, setFocusDetails] = useState<Record<string, string>>({});
   const [eligibility, setEligibility] = useState(false);
@@ -198,7 +182,7 @@ export default function Onboarding() {
       }
     }
     if (!draft) return;
-    if (typeof draft.step === 'number' && draft.step >= 1 && draft.step <= TOTAL) setStep(draft.step);
+    if (typeof draft.step === 'number' && draft.step >= 1) setStep(Math.min(draft.step, TOTAL));
     if (typeof draft.firstName === 'string') setFirstName(draft.firstName);
     if (draft.hasTherapist === 'yes' || draft.hasTherapist === 'no') setHasTherapist(draft.hasTherapist);
     if (Array.isArray(draft.goals)) setGoals(draft.goals);
@@ -275,21 +259,6 @@ export default function Onboarding() {
     return () => { cancelled = true; };
   }, [user, t]);
 
-  const toggleGoal = (id: string) => {
-    setGoals((prev) => prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]);
-  };
-
-  const addCustomGoal = () => {
-    const v = customGoalDraft.trim().slice(0, 80);
-    if (!v) return;
-    if (customGoals.includes(v)) { setCustomGoalDraft(''); return; }
-    setCustomGoals((prev) => [...prev, v]);
-    setCustomGoalDraft('');
-  };
-  const removeCustomGoal = (v: string) => {
-    setCustomGoals((prev) => prev.filter((x) => x !== v));
-  };
-
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
   const goNext = () => {
     if (step === 1 && cameFromInvite) setStep(4);
@@ -302,15 +271,15 @@ export default function Onboarding() {
     else setStep(step - 1);
   };
 
+  // A legacy draft may hold an age range; anything but under_18 there is an adult.
+  const confirmedAdult = !!demoAge && demoAge !== 'under_18';
   const canNext =
     (step === 1 && firstName.trim().length > 0) ||
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
-    (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
-    // Age range and region are required; Theralink is for adults only (see Privacy Policy, Children's Privacy).
-    (step === 5 && !!demoAge && demoAge !== 'under_18' && !!demoRegion) ||
-    (step === 6 && lifeExperiences.length > 0) || // what's on your mind is required
-    (step === 7 && eligibility);
+    (step === 4 && lifeExperiences.length > 0) || // what's on your mind is required
+    // Theralink is for adults only (see Privacy Policy, Children's Privacy).
+    (step === 5 && eligibility && confirmedAdult);
 
   const fireConfetti = () => {
     const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
@@ -319,7 +288,7 @@ export default function Onboarding() {
 
   const handleComplete = async () => {
     // Never create or complete an account for someone who said they're under 18.
-    if (demoAge === 'under_18') { setAutoCompleting(false); setStep(5); return; }
+    if (demoAge === 'under_18' || !demoAge) { setAutoCompleting(false); setStep(TOTAL); return; }
     if (!user) {
       // Answers are kept on this device; the account is created next.
       const next = safeLocalPath(searchParams.get('next'));
@@ -355,7 +324,7 @@ export default function Onboarding() {
         .map((id) => id.replace(/^custom:/, '').trim().slice(0, 80))
         .filter(Boolean)));
       if (ownWords.length) profileUpdate.custom_focus_areas = ownWords;
-      if (demoAge) profileUpdate.age_range = demoAge;
+      if (demoAge && demoAge !== 'adult') profileUpdate.age_range = demoAge;
       if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
       if (demoRegion) profileUpdate.country = demoRegion;
 
@@ -756,146 +725,12 @@ export default function Onboarding() {
             )}
 
             {step === 4 && (
-              <motion.div key="s4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                  <Trans i18nKey="onboarding.step4.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
-                </h2>
-                <p className="text-xs text-muted-foreground">{t('onboarding.step4.helper')}</p>
-                <div className="grid grid-cols-1 gap-2">
-                  {GOAL_OPTIONS.map((g) => {
-                    const active = goals.includes(g.id);
-                    return (
-                      <button
-                        key={g.id}
-                        type="button"
-                        onClick={() => toggleGoal(g.id)}
-                        className={cn(
-                          'w-full flex items-center gap-2 text-left px-4 py-3 rounded-2xl border text-sm font-medium font-sans transition-colors',
-                          active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
-                        )}
-                      >
-                        {active && <Check className="h-3.5 w-3.5 shrink-0 text-primary" />}
-                        {t(g.labelKey)}
-                      </button>
-                    );
-                  })}
-                </div>
-                {customGoals.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {customGoals.map((v) => (
-                      <span
-                        key={v}
-                        className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
-                      >
-                        <Check className="h-3.5 w-3.5 text-primary" />
-                        {v}
-                        <button
-                          type="button"
-                          onClick={() => removeCustomGoal(v)}
-                          aria-label={t('onboarding.step4.removeAria', { value: v })}
-                          className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                )}
-                <div className="pt-2">
-                  <Label className="text-xs text-muted-foreground">{t('onboarding.step4.somethingElse')}</Label>
-                  <div className="flex gap-2 mt-1.5">
-                    <Input
-                      value={customGoalDraft}
-                      onChange={(e) => setCustomGoalDraft(e.target.value.slice(0, 80))}
-                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomGoal(); } }}
-                      placeholder={t('onboarding.step4.typeYourOwn')}
-                      maxLength={80}
-                      className="flex-1"
-                    />
-                    <Button type="button" variant="outline" onClick={addCustomGoal} disabled={!customGoalDraft.trim()}>
-                      <Plus className="h-4 w-4 mr-1" /> {t('onboarding.step4.add')}
-                    </Button>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {step === 5 && (
-              <motion.div key="s6demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Shield className="h-5 w-5 text-primary" />
-                  </div>
-                  <h2 className="font-display text-[34px] text-foreground leading-[1.1] tracking-tight">
-                    <Trans i18nKey="onboarding.step6.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
-                  </h2>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {t('onboarding.step6.helper')}
-                </p>
-                <div className="space-y-2">
-                  <Label>{t('onboarding.step6.ageRangeLabel')} <span className="text-primary">*</span></Label>
-                  <select
-                    value={demoAge}
-                    onChange={(e) => setDemoAge(e.target.value)}
-                    className="w-full h-11 rounded-2xl border border-card-border bg-card px-4 text-sm"
-                  >
-                    <option value="" disabled>{t('onboarding.step6.ageRangePlaceholder')}</option>
-                    <option value="under_18">{t('onboarding.step6.ageUnder18')}</option>
-                    <option value="18_24">{t('onboarding.step6.age18to24')}</option>
-                    <option value="25_34">{t('onboarding.step6.age25to34')}</option>
-                    <option value="35_44">{t('onboarding.step6.age35to44')}</option>
-                    <option value="45_54">{t('onboarding.step6.age45to54')}</option>
-                    <option value="55_plus">{t('onboarding.step6.age55plus')}</option>
-                  </select>
-                </div>
-                {demoAge === 'under_18' && (
-                  <div role="status" className="space-y-3 rounded-2xl border border-card-border bg-card p-4">
-                    <p className="text-sm font-medium text-foreground">
-                      {t('onboarding.step6.under18Title', 'Theralink is for people aged 18 and over')}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {t('onboarding.step6.under18Body', "We're sorry we can't make you an account. If something is weighing on you, please talk to an adult you trust, like a parent, teacher or school counsellor. If you need someone right now, these services can help.")}
-                    </p>
-                    <CrisisSupport compact />
-                  </div>
-                )}
-                <div className="space-y-2">
-                  <Label>{t('onboarding.step6.therapyTypeLabel')}</Label>
-                  <select
-                    value={demoTherapyType}
-                    onChange={(e) => setDemoTherapyType(e.target.value)}
-                    className="w-full h-11 rounded-2xl border border-card-border bg-card px-4 text-sm"
-                  >
-                    <option value="">{t('onboarding.step6.preferNotToSay')}</option>
-                    <option value="self_guided">{t('onboarding.step6.selfGuided')}</option>
-                    <option value="with_therapist">{t('onboarding.step6.workingWithTherapist')}</option>
-                    <option value="both">{t('onboarding.step6.both')}</option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <Label>{t('onboarding.step6.regionLabel')} <span className="text-primary">*</span></Label>
-                  <select
-                    value={demoRegion}
-                    onChange={(e) => setDemoRegion(e.target.value)}
-                    className="w-full h-11 rounded-2xl border border-card-border bg-card px-4 text-sm"
-                  >
-                    <option value="" disabled>{t('onboarding.step6.regionPlaceholder')}</option>
-                    {countries.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-              </motion.div>
-            )}
-
-            {step === 6 && (
               <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
                 <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} details={focusDetails} onDetailsChange={setFocusDetails} />
               </motion.div>
             )}
 
-            {step === 7 && (
+            {step === 5 && (
               <motion.div key="s8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div
                   className="rounded-2xl p-6 text-center"
@@ -911,6 +746,40 @@ export default function Onboarding() {
                     {t('onboarding.step7.body')}
                   </p>
                 </div>
+
+                <fieldset className="space-y-2">
+                  <legend className="mb-2 text-sm font-medium text-foreground">{t('onboarding.step7.ageQuestion', 'How old are you?')}</legend>
+                  <div className="grid grid-cols-2 gap-2">
+                    {([
+                      { id: 'adult', label: t('onboarding.step7.ageAdult', "I'm 18 or over") },
+                      { id: 'under_18', label: t('onboarding.step7.ageUnder18', "I'm under 18") },
+                    ] as const).map((opt) => {
+                      const selected = opt.id === 'adult' ? confirmedAdult : demoAge === 'under_18';
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => setDemoAge(opt.id)}
+                          className={`min-h-12 rounded-2xl border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selected ? 'border-forest bg-forest text-forest-foreground' : 'border-card-border bg-card text-foreground hover:border-forest/50'}`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+                {demoAge === 'under_18' && (
+                  <div role="status" className="space-y-3 rounded-2xl border border-card-border bg-card p-4">
+                    <p className="text-sm font-medium text-foreground">
+                      {t('onboarding.step6.under18Title', 'Theralink is for people aged 18 and over')}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {t('onboarding.step6.under18Body', "We're sorry we can't make you an account. If something is weighing on you, please talk to an adult you trust, like a parent, teacher or school counsellor. If you need someone right now, these services can help.")}
+                    </p>
+                    <CrisisSupport compact />
+                  </div>
+                )}
 
                 <div
                   className="flex items-start gap-3 p-4 rounded-2xl border border-card-border bg-card cursor-pointer"
