@@ -3664,5 +3664,16 @@
     "memoryHint": "See, change or delete it",
     "month": "Your month in review",
     "monthHint": "A calm look at the last month"
+  },
+  "shareEarlier": {
+    "title": "What {{name}} can see",
+    "body": "Check-ins, writing and practices from the day you connected. Anything from before stays private unless you share it. You can share single entries from History, or everything at once here.",
+    "done": "Done. {{name}} can now see your earlier entries too.",
+    "cta": "Share my earlier entries",
+    "confirmTitle": "Share everything from before?",
+    "confirmBody": "{{name}} will be able to see all your earlier check-ins, writing and practices. You can still make a single entry private again from History, and disconnecting stops all sharing.",
+    "cancel": "Keep them private",
+    "confirm": "Share them",
+    "error": "That didn't work. Nothing was shared. Please try again."
   }
 }
