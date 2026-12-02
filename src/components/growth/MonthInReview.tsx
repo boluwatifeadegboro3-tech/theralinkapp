@@ -334,7 +334,7 @@ function MonthCard({ stats, delta, t, showTags, showCta, rounded = 'all' }: Mont
 
       <div className="mt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
         <StatRow label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
-        <StatRow label={t('progress.monthInReview.longestStreak')} value={stats.bestStreak === 1 ? t('progress.monthInReview.day', { count: stats.bestStreak }) : t('progress.monthInReview.days', { count: stats.bestStreak })} />
+        <StatRow label={t('progress.monthInReview.daysWithEntry', 'Days you checked in')} value={t('progress.monthInReview.ofDays', '{{count}} of {{total}}', { count: stats.activeDays, total: stats.daysInMonth })} />
         <StatRow label={t('progress.monthInReview.steadierDays')} value={String(stats.steadierDays)} />
         <StatRow label={t('progress.monthInReview.harderDays')} value={String(stats.harderDays)} />
       </div>

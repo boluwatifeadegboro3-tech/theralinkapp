@@ -1,3 +1,5 @@
+import { SessionClientBrief } from '@/components/session/SessionClientBrief';
+import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
@@ -814,6 +816,7 @@ export default function TherapistClient() {
         <Tabs defaultValue={client.is_external ? 'notes' : 'overview'} className="space-y-6">
           <div className="overflow-x-auto pb-2"><TabsList className="w-max min-w-full justify-start">
             {!client.is_external && <TabsTrigger value="overview">{t('clientDetail.tabs.overview')}</TabsTrigger>}
+            {!client.is_external && <TabsTrigger value="before-session">{t('clientDetail.tabs.beforeSession', 'Before next session')}</TabsTrigger>}
             {!client.is_external && (
               <TabsTrigger value="assessments" className="flex items-center gap-1">
                 <Brain className="h-3.5 w-3.5" />
@@ -833,6 +836,16 @@ export default function TherapistClient() {
           </TabsList></div>
 
           {/* Overview Tab */}
+          {!client.is_external && (
+            // Everything to glance at before the session, in one place: safety
+            // flags, what they want to bring up, homework, recent check-ins and
+            // practice, intake, and a quick note for the record.
+            <TabsContent value="before-session" className="space-y-6">
+              {therapistClientId && <SessionAgenda key={therapistClientId} connectionId={therapistClientId} />}
+              <SessionClientBrief clientUserId={clientId!} clientName={client?.nickname || t('clientDetail.clientFallback')} />
+            </TabsContent>
+          )}
+
           <TabsContent value="overview" className="space-y-6">
             {/* Signals-first: clinical read + Thera noticed at the top */}
             {clientId && <ClientOverviewInsights clientId={clientId} />}

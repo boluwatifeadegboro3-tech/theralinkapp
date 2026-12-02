@@ -36,6 +36,7 @@ import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 import { TherapistNotificationsView } from '@/components/therapist/TherapistNotificationsView';
 import { TherapistAnalyticsView } from '@/components/therapist/TherapistAnalyticsView';
+import { TherapistInsightsHub } from '@/components/therapist/TherapistInsightsHub';
 import { TherapistInsightsView } from '@/components/therapist/TherapistInsightsView';
 
 import type { Client, Assignment, Track, Skill, MoodFilter } from '@/components/therapist';
@@ -1036,13 +1037,13 @@ export default function Therapist() {
         );
 
       case 'insights':
-        return <TherapistInsightsView activeClients={activeClients} />;
-
-      case 'notifications':
-        return <TherapistNotificationsView />;
-
       case 'analytics':
         return (
+          <TherapistInsightsHub
+            key={activeView}
+            initialTab={activeView === 'analytics' ? 'numbers' : 'patterns'}
+            patterns={<TherapistInsightsView activeClients={activeClients} />}
+            numbers={(
           <TherapistAnalyticsView
             activeClients={activeClients}
             assignments={assignments}
@@ -1053,7 +1054,13 @@ export default function Therapist() {
               goToView('clients');
             }}
           />
+            )}
+          />
         );
+
+      case 'notifications':
+        return <TherapistNotificationsView />;
+
 
       case 'admin':
         return <TherapistAdminView />;

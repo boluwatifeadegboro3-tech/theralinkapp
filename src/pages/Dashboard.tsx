@@ -13,9 +13,10 @@ import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
 import { LetItOutCard, CheckInPromptCard } from '@/components/dashboard/LetItOutCard';
+import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
+import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { calculateStreakWithShield } from '@/lib/streakShield';
 import { markDashboardPainted } from '@/lib/tourEvents';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
@@ -138,6 +139,12 @@ export default function Dashboard() {
     navigate(dest, { replace: true });
   }, [user, profile, userRole, authLoading, therapistStatus, therapistStatusLoading, navigate]);
 
+  // First arrival from sign-up: show what was made from their answers. Read
+  // once, before the effect below clears the flag.
+  const [justJoined, setJustJoined] = useState(() => {
+    try { return sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch { return false; }
+  });
+
   // Arriving straight from sign-up: no confetti (many people sign up on a hard
   // day), but the flags still tell AppTour when home first appeared.
   useEffect(() => {
@@ -152,7 +159,6 @@ export default function Dashboard() {
     } catch {}
   }, []);
 
-  const { streak: currentStreak } = calculateStreakWithShield(checkIns);
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 
@@ -161,13 +167,12 @@ export default function Dashboard() {
   // person, and the normal UI works unchanged without WebMCP support.
   useWebMCP({
     name: 'read_today_status',
-    description: 'Read the dashboard status for today: whether a check-in was done, the current streak, and days since the last check-in.',
+    description: 'Read the dashboard status for today: whether a check-in was done and days since the last check-in.',
     annotations: { readOnlyHint: true },
     execute: () => runWebMCPTool('read_today_status', () => {
       if (dashboardLoading) return 'Dashboard is still loading; try again in a moment.';
       const lines = [
         todayCheckedIn ? 'Checked in today: yes' : 'Checked in today: not yet',
-        `Current streak: ${currentStreak} day${currentStreak === 1 ? '' : 's'}`,
       ];
       if (!todayCheckedIn && lastCheckInDaysAgo !== null) {
         lines.push(`Days since last check-in: ${lastCheckInDaysAgo}`);
@@ -295,6 +300,16 @@ export default function Dashboard() {
               <div className="mt-6 space-y-6 xl:space-y-8">
                 {/* YOUR DAY: one check-in prompt until it's done, then today's steps. */}
                 <div className="min-w-0 grid gap-5">
+                  {justJoined && (
+                    <WelcomeFirstStepCard
+                      nickname={profile?.nickname}
+                      onShowSteps={() => { document.getElementById('todays-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setJustJoined(false); }}
+                      onDismiss={() => setJustJoined(false)}
+                    />
+                  )}
+                  <PageErrorBoundary>
+                    <YesterdayStepCheck />
+                  </PageErrorBoundary>
                   {!dashboardLoading && !todayCheckedIn && (
                     <FadeInSection index={1}>
                       <CheckInPromptCard />

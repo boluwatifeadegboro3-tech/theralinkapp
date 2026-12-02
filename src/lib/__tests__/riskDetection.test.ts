@@ -80,3 +80,33 @@ describe('scanForCrisisLanguage', () => {
     expect(scanForCrisisLanguage(undefined as unknown as string).flagged).toBe(false);
   });
 });
+
+describe('crisis keyword lists stay in sync', () => {
+  it('the browser list matches the server list exactly', async () => {
+    const { readFileSync } = await import('fs');
+    const { join } = await import('path');
+    const { CRISIS_KEYWORDS } = await import('@/lib/riskDetection');
+    const server = readFileSync(join(__dirname, '../../../supabase/functions/_shared/risk-keywords.ts'), 'utf-8');
+    const block = server.slice(server.indexOf('export const RISK_KEYWORDS'), server.indexOf('];', server.indexOf('export const RISK_KEYWORDS')));
+    const serverList = [...block.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    expect([...CRISIS_KEYWORDS].sort()).toEqual([...serverList].sort());
+  });
+});
+
+describe('scanLatestTurn', () => {
+  it('catches a phrase split across two messages', async () => {
+    const { scanLatestTurn } = await import('@/lib/riskDetection');
+    expect(scanLatestTurn("honestly i can't", 'go on like this').flagged).toBe(true);
+  });
+
+  it('does not re-flag every later message because of an earlier one', async () => {
+    const { scanLatestTurn } = await import('@/lib/riskDetection');
+    expect(scanLatestTurn('i want to die', 'thanks, i called the helpline').flagged).toBe(false);
+  });
+
+  it('catches indirect phrasing', async () => {
+    const { scanLatestTurn } = await import('@/lib/riskDetection');
+    expect(scanLatestTurn(null, "Everyone would be better off without me").flagged).toBe(true);
+    expect(scanLatestTurn(null, 'I just had a long day at work').flagged).toBe(false);
+  });
+});

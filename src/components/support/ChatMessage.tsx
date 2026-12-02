@@ -1,3 +1,4 @@
+import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
@@ -15,9 +16,11 @@ interface ChatMessageProps {
   message: Message;
   analysis?: ConversationAnalysis | null;
   onChipClick?: (chip: string) => void;
+  /** Offer "Bring to my next session" under this (user) message. */
+  offerSessionTopic?: boolean;
 }
 
-export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps) {
+export function ChatMessage({ message, analysis, onChipClick, offerSessionTopic }: ChatMessageProps) {
   const { t } = useTranslation('support');
   const isUser = message.role === 'user';
   const [copied, setCopied] = useState(false);
@@ -109,6 +112,13 @@ export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps
                 </Button>
               )}
             </div>
+
+            {/* Save what they said for their therapist (hidden without one). */}
+            {isUser && offerSessionTopic && (
+              <div className="mt-2 flex justify-end">
+                <BringToSessionButton text={`From Thera: ${message.content}`} source="thera" />
+              </div>
+            )}
 
             {/* Suggestion chips — grouped with the bubble they belong to. */}
             {!isUser && message.chips && message.chips.length > 0 && (

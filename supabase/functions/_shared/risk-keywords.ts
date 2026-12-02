@@ -31,6 +31,12 @@ export const RISK_KEYWORDS: string[] = [
   "he hits me", "she hits me", "beats me", "beating me",
   "not safe at home", "not safe right now", "i am in danger", "i'm in danger",
   "threatened to kill", "going to hurt me", "he is here", "she is here",
+  "don't want to live", "dont want to live", "harm myself", "cutting myself",
+  "ending my life", "killing myself",
+  // Indirect phrasing, common in real disclosures (added Dec 2026).
+  "don't want to be here anymore", "dont want to be here anymore", "don't want to wake up",
+  "wish i wasn't here", "wish i was dead", "better off without me", "no point in living",
+  "no point living", "take my own life", "ending it all",
 ];
 
 // A user expressing intent or a wish to harm ANOTHER person — not a
@@ -128,4 +134,18 @@ export function scanForCrisisLanguage(text: string | null | undefined): RiskScan
 /** Convenience boolean form, matching generate-focus-plan's existing call shape. */
 export function keywordRisk(text: string): boolean {
   return scanForCrisisLanguage(text).flagged;
+}
+
+/**
+ * Scans the newest message, and also the previous and newest user messages
+ * read together, so a phrase split across two messages ("I can't" / "go on")
+ * is caught. An earlier message that was already flagged on its own does not
+ * re-flag every later reply. Still deterministic keyword matching only.
+ */
+export function scanLatestTurn(previous: string | null | undefined, latest: string | null | undefined): RiskScanResult {
+  const own = scanForCrisisLanguage(latest);
+  if (own.flagged || !previous || !previous.trim()) return own;
+  if (scanForCrisisLanguage(previous).flagged) return own;
+  const joined = scanForCrisisLanguage(`${previous} ${latest ?? ""}`);
+  return joined.flagged ? joined : own;
 }

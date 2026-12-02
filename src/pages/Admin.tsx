@@ -34,6 +34,7 @@ import {
   SupportTicketsTab,
 } from '@/components/admin';
 import type { RiskFlagCountRow } from '@/components/admin/RiskFlagsTab';
+import { EngagementSummaryCard } from '@/components/admin/EngagementSummaryCard';
 import type { 
   Profile, 
   UserRole, 
@@ -345,6 +346,7 @@ export default function Admin() {
           </div>
 
           <AdminStatsGrid stats={stats} loading={loading && stats.totalUsers === 0} />
+          <div className="mt-6"><EngagementSummaryCard /></div>
           <IntakePipelineCard />
 
           <Tabs

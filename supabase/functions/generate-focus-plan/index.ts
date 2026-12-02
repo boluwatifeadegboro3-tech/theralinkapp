@@ -340,8 +340,17 @@ function pickSlotBands(slot: Slot): string[] {
   return [slot, "any"];
 }
 
-function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<string>, skipCountByCat: Map<string, number>): number {
+/** What the person told us about steps they did: titles, lower-cased. */
+interface StepFeedback { helped: Set<string>; notHelped: Set<string> }
+const NO_FEEDBACK: StepFeedback = { helped: new Set(), notHelped: new Set() };
+
+function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<string>, skipCountByCat: Map<string, number>, feedback: StepFeedback = NO_FEEDBACK): number {
   let score = a.weight;
+  // Closing the loop: a step they said didn't help shouldn't come back soon,
+  // and one that did help is worth offering again despite the novelty penalty.
+  const titleKey = a.title.trim().toLowerCase();
+  if (feedback.notHelped.has(titleKey)) score -= 8;
+  else if (feedback.helped.has(titleKey)) score += 4;
 
   const bands = pickSlotBands(slot);
   if (a.time_bands.some((b) => bands.includes(b))) score += 2;
@@ -1797,6 +1806,28 @@ Deno.serve(async (req) => {
 
     const signals: Signals = { triggers, boostedCategories, mood, stress, hour: clientHour ?? localHour() };
 
+    // "Did it help?" answers from the last 30 days shape today's choices.
+    const thirtyAgoIso = new Date(Date.now() - 30 * 86400000).toISOString();
+    const { data: answered } = await admin
+      .from("action_completions")
+      .select("action_title, found_helpful")
+      .eq("user_id", user.id)
+      .not("found_helpful", "is", null)
+      .gte("completed_at", thirtyAgoIso)
+      .limit(200);
+    const stepFeedback: StepFeedback = { helped: new Set(), notHelped: new Set() };
+    for (const row of (answered as { action_title: string | null; found_helpful: boolean | null }[] | null) ?? []) {
+      const key = (row.action_title ?? "").trim().toLowerCase();
+      if (!key) continue;
+      if (row.found_helpful === false) { stepFeedback.notHelped.add(key); stepFeedback.helped.delete(key); }
+      else if (row.found_helpful === true && !stepFeedback.notHelped.has(key)) stepFeedback.helped.add(key);
+    }
+    // The AI composer gets the ones that didn't help as part of its "don't repeat" list.
+    for (const row of (answered as { action_title: string | null; found_helpful: boolean | null }[] | null) ?? []) {
+      const title = (row.action_title ?? "").trim();
+      if (row.found_helpful === false && title && recentTitles.length < 35 && !recentTitles.includes(title)) recentTitles.push(title);
+    }
+
     // Extract every distinct concern, rank them, then blend the plan so each
     // concern is addressed at least once before any concern gets a second slot.
     // When the person has chosen focus areas, those ARE the concerns, word for
@@ -1902,7 +1933,7 @@ Deno.serve(async (req) => {
       const slotHour = slot === "tonight" ? 22 : signals.hour;
       const pool = filterForHour(basePool, slotHour);
       const scored = pool
-        .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
+        .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat, stepFeedback) }))
         .filter((x) => Number.isFinite(x.score))
         .sort((x, y) => y.score - x.score);
 
@@ -2099,7 +2130,7 @@ Deno.serve(async (req) => {
         const ctrig = concernObj?.triggers.length ? concernObj.triggers : triggers;
         const ranked = hourPool
           .filter((a) => !usedIds.has(a.id))
-          .map((a) => ({ a, s: scoreAction(a, { ...signals, triggers: [...ctrig, ...signals.triggers] }, "right_now", seenIds, skipCountByCat) }))
+          .map((a) => ({ a, s: scoreAction(a, { ...signals, triggers: [...ctrig, ...signals.triggers] }, "right_now", seenIds, skipCountByCat, stepFeedback) }))
           .sort((x, y) => y.s - x.s);
         const pick =
           ranked.find((x) => x.a.triggers.some((t) => ctrig.includes(t)))?.a ??

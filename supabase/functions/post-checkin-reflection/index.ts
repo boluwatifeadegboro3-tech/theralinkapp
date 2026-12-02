@@ -1,3 +1,4 @@
+import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { getAiConsent, consentAllows } from '../_shared/ai-consent.ts';
@@ -72,7 +73,9 @@ Deno.serve(async (req) => {
       .single();
     const tonePrompt = buildTonePrompt(toneProfile);
 
-    const systemPrompt = `You are Thera, a warm and grounded AI wellness companion.
+    const systemPrompt = `${THERA_CORE}
+
+Right now you are reflecting on a check-in they just completed.
 Write a single short paragraph (2-3 sentences max) of genuine, personalized reflection after a user completes their daily check-in.
 Be warm but not saccharine. Avoid generic phrases like "I'm here for you" or "That's great!".
 Reference their actual data naturally. Sound like a thoughtful friend, not a chatbot.

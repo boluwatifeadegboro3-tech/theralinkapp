@@ -3,6 +3,7 @@
 // one concrete next step. High-risk disclosures short-circuit the model and
 // return a fixed, trauma-informed safety response.
 
+import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
@@ -139,7 +140,9 @@ Deno.serve(async (req) => {
       .maybeSingle();
     const tonePrompt = buildTonePrompt(toneProfile);
 
-    const system = `You are Thera, a warm, plain-English mental health companion inside a therapy support app.
+    const system = `${THERA_CORE}
+
+Right now you are suggesting a next step after an exercise they just finished.
 The user just saved an entry in the "${entry.tool_type}" exercise. Respond with ONLY JSON:
 {"reflection": string, "next_step": {"label": string, "route": string}}
 Rules:

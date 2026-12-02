@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ChevronDown, Flame, Target, Leaf } from 'lucide-react';
+import { ChevronDown, Target, Leaf } from 'lucide-react';
 import { useRealLifeInsights } from '@/hooks/useRealLifeInsights';
 import { CardHeader } from '@/components/growth/CardHeader';
 import { BrandLoader } from '@/components/BrandLoader';
@@ -10,10 +10,11 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useProgressStory, useCheckInStreak, STREAK_MILESTONES, type StoryRange, type DayPoint, type ChangeItem } from '@/hooks/useProgressStory';
+import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
+import { LookBackLinks } from '@/components/growth/LookBackLinks';
 import { summaryReady, lifeReady, fromOwnWords } from '@/lib/lifeEvidence';
 import { InsightTabs } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
@@ -83,30 +84,6 @@ function ScoreRing({ score, band }: { score: number | null; band: WellbeingBand 
   );
 }
 
-function StreakChip() {
-  const { t } = useTranslation('dashboard');
-  const { data: streak } = useCheckInStreak();
-  if (!streak) return null;
-
-  if (streak.current === 0) {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-3 py-1.5 text-xs text-muted-foreground">
-        <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />{t('growthPage.streak.none')}
-      </span>
-    );
-  }
-
-  const isMilestone = STREAK_MILESTONES.includes(streak.current);
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${isMilestone ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-cream' : 'border border-border bg-background text-foreground'}`}
-      title={streak.nextMilestone != null ? t('growthPage.streak.nextMilestone', { count: streak.nextMilestone - streak.current, milestone: streak.nextMilestone }) : undefined}
-    >
-      <Flame className={`h-3.5 w-3.5 shrink-0 ${isMilestone ? 'fill-current' : 'text-orange-500'}`} aria-hidden="true" />
-      {t('growthPage.streak.days', { count: streak.current })}
-    </span>
-  );
-}
 
 function FocusChip() {
   const { t } = useTranslation('dashboard');
@@ -296,7 +273,6 @@ function WellbeingHeroCard({ score, previousScore, rangeLabel, daily, sessionDat
             </>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
-            <StreakChip />
             <FocusChip />
           </div>
         </div>
@@ -376,6 +352,12 @@ export default function Growth() {
   const rawTab = params.get('tab');
   const tab: ProgressTab = PROGRESS_TABS.some(([k]) => k === rawTab) ? (rawTab as ProgressTab) : 'summary';
   const selectTab = (key: ProgressTab) => { const next = new URLSearchParams(params); next.set('tab', key); setParams(next, { replace: true }); };
+  const [monthOpen, setMonthOpen] = useState(false);
+  const openMonthInReview = () => {
+    selectTab('more');
+    setMonthOpen(true);
+    requestAnimationFrame(() => document.getElementById('month-in-review')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
   const rangeLabel = ranges.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
@@ -450,7 +432,7 @@ export default function Growth() {
 
         <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
-          <details className="group rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
+          <details id="month-in-review" open={monthOpen} onToggle={(e) => setMonthOpen((e.currentTarget as HTMLDetailsElement).open)} className="group scroll-mt-20 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
               {t('progress.monthInReview.seeSection')}
               <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -468,6 +450,7 @@ export default function Growth() {
         </TabsContent>
         </ProgressTabs>
       </>}
+      {!isLoading && data && <LookBackLinks onMonthInReview={data.hasAnyCheckIn ? openMonthInReview : undefined} />}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
 }

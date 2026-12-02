@@ -1,3 +1,4 @@
+import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { buildTonePrompt } from "../_shared/tone.ts";
@@ -8,7 +9,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 // Deterministic crisis scan now lives in ../_shared/risk-keywords.ts — the
 // same historical-context-aware, self-harm + harm-to-others source of truth
 // used by generate-focus-plan and tool-entry-next-step.
-import { scanForCrisisLanguage } from "../_shared/risk-keywords.ts";
+import { scanLatestTurn } from "../_shared/risk-keywords.ts";
 import { buildCrisisResourceText } from "../_shared/crisis-resources.ts";
 import { LANGUAGE_NAMES } from "../_shared/language-names.ts";
 
@@ -48,7 +49,7 @@ const corsHeaders = {
 };
 
 // Thera voice. quiet, present companion that holds what people are carrying between sessions.
-const SYSTEM_PROMPT = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion. honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
+const SYSTEM_PROMPT = `${THERA_CORE}
 
 Your job is to help people feel heard, reflect on what they're carrying, and find small ways through the moments between sessions. You remember what the user has shared before and reference it naturally. not clinically, but the way a trusted friend would.
 
@@ -311,7 +312,10 @@ serve(async (req) => {
     // expressing intent to harm someone else, since they need different
     // downstream messaging.
     const latestMessage = messages[messages.length - 1]?.content || "";
-    const crisisScan = scanForCrisisLanguage(latestMessage);
+    // The previous user message is read together with the newest one, so a
+    // phrase split across two messages is still caught (keywords only).
+    const previousUserMessage = [...messages.slice(0, -1)].reverse().find((m: { role: string }) => m.role === "user")?.content ?? null;
+    const crisisScan = scanLatestTurn(previousUserMessage, latestMessage);
     const isCrisis = crisisScan.flagged;
     const crisisCategory = crisisScan.category;
 

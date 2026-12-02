@@ -2,6 +2,7 @@
 // Given the user's most recent pulse answer, returns either a follow-up
 // question (with dynamic controls) or a closing action CTA. Uses Lovable AI
 // Gateway with a deterministic fallback so the card is never a dead end.
+import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildLanguageInstruction } from '../_shared/language-names.ts';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
@@ -774,7 +775,9 @@ Deno.serve(async (req) => {
     const pnsConsentAllowed = consentAllows(pnsConsent, 'personalization');
 
     if (lovableKey && pnsConsentAllowed && step < 2) {
-      const system = `You are Thera Pulse, a warm micro check-in inside a mental health app. You just received one answer from the user; decide the next step in this short conversation (max 2 follow-ups total).
+      const system = `${THERA_CORE}
+
+Right now you are running Thera Pulse, a warm micro check-in. You just received one answer from the user; decide the next step in this short conversation (max 2 follow-ups total).
 
 Return STRICT JSON with this shape:
 {

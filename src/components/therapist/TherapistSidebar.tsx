@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, MessageCircle, LogOut, BookMarked } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, MessageCircle, LogOut, BookMarked } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { useAuth } from '@/lib/auth';
 
@@ -61,7 +61,6 @@ const mainGroups: { id: string; labelKey: string; label: string; items: SidebarI
   ] },
   { id: 'insights', labelKey: 'therapistSidebar.groups.insights', label: 'Insights', items: [
     { key: 'insights', labelKey: 'therapistSidebar.items.insights', icon: TheralinkMark, tourId: 'therapist-insights' },
-    { key: 'analytics', labelKey: 'therapistSidebar.items.analytics', icon: BarChart3, tourId: 'therapist-analytics' },
   ] },
 ];
 

@@ -1,3 +1,4 @@
+import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
@@ -72,7 +73,9 @@ function getCommonFeelings(checkIns: CheckIn[]): string[] {
     .map(([tag]) => tag);
 }
 
-const ANALYSIS_SYSTEM_PROMPT = `You are Thera, a warm and steady companion. The user just went through a spiral and chose to share their thoughts with you for guidance.
+const ANALYSIS_SYSTEM_PROMPT = `${THERA_CORE}
+
+The user just went through a spiral and chose to share their thoughts with you for guidance.
 
 ## Your Task
 Analyze what they shared and provide 2-3 concrete, immediate steps they can take RIGHT NOW to feel better. 
@@ -87,7 +90,9 @@ Analyze what they shared and provide 2-3 concrete, immediate steps they can take
 - Don't ask questions. just provide guidance
 - Be encouraging without being cheesy`;
 
-const CUSTOM_ANALYSIS_SYSTEM_PROMPT = `You are Thera, a deeply empathetic AI companion. The user is going through something and described their situation in their own words.
+const CUSTOM_ANALYSIS_SYSTEM_PROMPT = `${THERA_CORE}
+
+The user is going through something and described their situation in their own words.
 
 ## Your Task
 Analyze what they're experiencing and provide personalized, immediate guidance based on the program's methodology.
@@ -403,7 +408,7 @@ serve(async (req) => {
       // (src/hooks/useCrisisCountry.ts), the safe directory link for every
       // unverified country. Never a hardcoded assumption about who the user is.
       const crisisResourceText = buildCrisisResourceText(country);
-      systemPrompt = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion. honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
+      systemPrompt = `${THERA_CORE}
 
 ## About ${nickname || 'this person'}
 ${userContext || "You don't have much context yet. focus on what they're telling you right now."}

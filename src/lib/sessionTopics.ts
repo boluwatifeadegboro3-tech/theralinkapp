@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 export const SESSION_TOPIC_MAX = 200;
 
 /** Where a "To bring up" note came from, so the therapist sees its context. */
-export type SessionTopicSource = 'manual' | 'worry_tree' | 'check_in' | 'moment';
+export type SessionTopicSource = 'manual' | 'worry_tree' | 'check_in' | 'moment' | 'thera';
 
 /** Event fired after a note is added anywhere, so open cards refresh at once. */
 export const SESSION_TOPICS_CHANGED = 'theralink:session-topics-changed';

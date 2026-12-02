@@ -1174,7 +1174,13 @@
       "placeholder": "Say as much or as little as you like…",
       "finish": "That's everything for now"
     },
-    "bringToSession": "Want to remember this for your next session?"
+    "bringToSession": "Want to remember this for your next session?",
+    "shortOffer": {
+      "title": "This sounds like a lot right now.",
+      "body": "You don't have to answer more. You can stop here, and you'll get one small step for right now.",
+      "stop": "Stop here",
+      "keepGoing": "Keep talking"
+    }
   },
   "progress": {
     "header": "Your Wellbeing",
@@ -1280,7 +1286,9 @@
       "shareMonth": "Share this month",
       "downloadImage": "Download as image",
       "seeSection": "See your month in review",
-      "notEnoughData": "No check-ins logged this month or last yet. Your review fills in as soon as you check in."
+      "notEnoughData": "No check-ins logged this month or last yet. Your review fills in as soon as you check in.",
+      "daysWithEntry": "Days you checked in",
+      "ofDays": "{{count}} of {{total}}"
     },
     "weeklyFeedback": {
       "thanks": "Thank you. That helps us make Theralink better.",
@@ -3630,5 +3638,31 @@
     "noHomework": "No homework right now. When your therapist shares something, it will appear here.",
     "findTherapist": "Find a therapist",
     "homework": "Homework"
+  },
+  "stepCheck": {
+    "question": "Did \"{{title}}\" help?",
+    "why": "Your answer shapes the steps you get next.",
+    "yes": "Yes, it helped",
+    "no": "Not really",
+    "notNow": "Not now",
+    "thanks": "Thanks. Tomorrow's steps will take that into account."
+  },
+  "welcomeFirstStep": {
+    "titleNamed": "Welcome, {{name}}. Here is where to start.",
+    "title": "Welcome. Here is where to start.",
+    "body": "We made today's steps from what you told us. The first one takes a few minutes. If something is weighing on you right now, Talk it through is always here.",
+    "cta": "Show my first step",
+    "dismiss": "Close"
+  },
+  "lookBack": {
+    "title": "Look back",
+    "history": "Everything you wrote and did",
+    "historyHint": "Check-ins, writing, Moments and practices",
+    "saved": "Saved practices",
+    "savedHint": "Exercises you finished and kept",
+    "memory": "What Thera remembers",
+    "memoryHint": "See, change or delete it",
+    "month": "Your month in review",
+    "monthHint": "A calm look at the last month"
   }
 }

@@ -9,6 +9,7 @@
 // The caller always has a deterministic fallback, so a gateway failure never
 // stalls or loses a check-in.
 
+import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { recentMomentWriting, formatMomentWriting } from "../_shared/moment-writing.ts";
@@ -198,7 +199,9 @@ Deno.serve(async (req) => {
     }
     if (forceFinish) context.push("You have enough now. Finish this check-in.");
 
-    const system = `You are Thera, running a short daily mental-health check-in as a conversation.
+    const system = `${THERA_CORE}
+
+Right now you are running a short daily mental-health check-in as a conversation.
 
 Your job on each call: either ask ONE next question, or finish.
 

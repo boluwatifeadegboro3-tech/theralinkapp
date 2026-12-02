@@ -27,7 +27,6 @@ import {
   DAY_NAMES,
   TOPIC_LABELS,
 } from '@/components/circles';
-import { PremiumGateView } from '@/components/tracks';
 import type { AgendaTemplate, Circle, CircleMember, WaitlistInvite, GroupedCircles } from '@/components/circles';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
@@ -55,7 +54,7 @@ export default function Circles() {
   const [loadError, setLoadError] = useState(false);
 
   const { user, profile, userRole, loading: authLoading } = useAuth();
-  const { isPremium, loading: subscriptionLoading } = useSubscription();
+  const { loading: subscriptionLoading } = useSubscription();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
@@ -452,17 +451,6 @@ export default function Circles() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <SplashScreen />
       </div>
-    );
-  }
-
-  // Premium gate
-  if (!isPremium) {
-    return (
-      <PremiumGateView
-        title={t('circlesPage.premiumGate.title')}
-        description={t('circlesPage.premiumGate.description')}
-        features={t('circlesPage.premiumGate.features', { returnObjects: true }) as string[]}
-      />
     );
   }
 

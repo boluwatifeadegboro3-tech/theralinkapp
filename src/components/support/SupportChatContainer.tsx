@@ -21,17 +21,7 @@ import { parseToolChip, resolveToolkitToolRoute } from '@/lib/toolkitTools';
 import { TheraCrisisDialog } from './TheraCrisisDialog';
 import { TheraModePicker } from './TheraModePicker';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
-
-const CRISIS_KEYWORDS = [
-  'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
-  'hurt myself', 'cutting', 'overdose', 'not want to live', "don't want to live",
-  'want to die', 'harm myself', 'no reason to live', 'take my own life',
-];
-
-function containsCrisisKeyword(text: string): boolean {
-  const lower = text.toLowerCase();
-  return CRISIS_KEYWORDS.some((kw) => lower.includes(kw));
-}
+import { scanLatestTurn } from '@/lib/riskDetection';
 
 export interface SupportChatHandle {
   newChat: () => void;
@@ -140,7 +130,10 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
   };
 
   const handleSendMessage = async (message: string) => {
-    if (containsCrisisKeyword(message)) {
+    // Same shared keyword list as the server, and the previous message too, so
+    // a phrase split across two messages still brings up the crisis routes.
+    const previousUserMessage = [...messages].reverse().find((m) => m.role === 'user')?.content ?? null;
+    if (scanLatestTurn(previousUserMessage, message).flagged) {
       setPendingMessage(message);
       setCrisisDialogOpen(true);
       return;
@@ -218,6 +211,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
   useImperativeHandle(ref, () => ({ newChat: handleNewChat }), [handleNewChat]);
 
   const lastMessage = messages[messages.length - 1];
+  const lastUserIndex = messages.map((m) => m.role).lastIndexOf('user');
 
   return (
     <>
@@ -333,6 +327,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
                       message={message}
                       analysis={null}
                       onChipClick={index === messages.length - 1 ? handleChipClick : undefined}
+                      offerSessionTopic={!isLoading && message.role === 'user' && index === lastUserIndex}
                     />
                   ))}
                   {isLoading && lastMessage?.role === 'user' && <TypingIndicator />}
