@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { SkillCard, SkillPracticeModal, SkillStreakBadge } from '@/components/skills';
+import { SkillCard, SkillPracticeModal } from '@/components/skills';
 import { useSkillPractice, type Skill } from '@/hooks/useSkillPractice';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -35,7 +35,7 @@ function categoryLabel(t: TFunction): Record<string, string> {
 export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
   const { t, i18n } = useTranslation('skills');
   const { user } = useAuth();
-  const { skills, streak, isLoading, logPractice, getSkillPracticeCount, getSkillConfidence } = useSkillPractice();
+  const { skills, isLoading, logPractice, getSkillPracticeCount, getSkillConfidence } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
   const [search, setSearch] = useState(initialSearch);
   const navigate = useNavigate();
@@ -87,7 +87,6 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
   return (
     <div>
       <div className="mb-4 flex justify-end empty:hidden">
-        <SkillStreakBadge streak={streak} />
       </div>
 
       <div className="relative mb-3">

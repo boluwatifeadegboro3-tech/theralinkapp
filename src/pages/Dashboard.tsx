@@ -17,7 +17,6 @@ import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
 import { WelcomeFirstStepCard } from '@/components/dashboard/WelcomeFirstStepCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { calculateStreakWithShield } from '@/lib/streakShield';
 import { markDashboardPainted } from '@/lib/tourEvents';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
@@ -160,7 +159,6 @@ export default function Dashboard() {
     } catch {}
   }, []);
 
-  const { streak: currentStreak } = calculateStreakWithShield(checkIns);
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 
@@ -169,13 +167,12 @@ export default function Dashboard() {
   // person, and the normal UI works unchanged without WebMCP support.
   useWebMCP({
     name: 'read_today_status',
-    description: 'Read the dashboard status for today: whether a check-in was done, the current streak, and days since the last check-in.',
+    description: 'Read the dashboard status for today: whether a check-in was done and days since the last check-in.',
     annotations: { readOnlyHint: true },
     execute: () => runWebMCPTool('read_today_status', () => {
       if (dashboardLoading) return 'Dashboard is still loading; try again in a moment.';
       const lines = [
         todayCheckedIn ? 'Checked in today: yes' : 'Checked in today: not yet',
-        `Current streak: ${currentStreak} day${currentStreak === 1 ? '' : 's'}`,
       ];
       if (!todayCheckedIn && lastCheckInDaysAgo !== null) {
         lines.push(`Days since last check-in: ${lastCheckInDaysAgo}`);
