@@ -389,7 +389,7 @@ function localHour(): number {
 
 // Actions that only make sense in daylight or while the world is open.
 // At night we never suggest them, whatever slot they'd otherwise fill.
-const DAYTIME_ONLY = /\b(sunlight|daylight|sunshine|walk outside|go outside|outdoors|outdoor|fresh air walk|step outside|garden|park|shop|shops|errand|errands|café|cafe|library|gym|call (your |a )?(gp|doctor|clinic|pharmacy)|book an appointment|appointment|colleague|classmate|daylight walk|morning light|lunch break|during the day)\b/i;
+const DAYTIME_ONLY = /\b(sunlight|daylight|sunshine|walk outside|go outside|outdoors|outdoor|fresh air walk|step outside|minutes outside|walk without headphones|open your curtains|garden|park|shop|shops|errand|errands|café|cafe|library|gym|call (your |a )?(gp|doctor|clinic|pharmacy)|book an appointment|appointment|colleague|classmate|daylight walk|morning light|lunch break|during the day)\b/i;
 const LOUD_AT_NIGHT = /\b(run|jog|workout|exercise class|vacuum|loud music|dance)\b/i;
 
 const MORNING_ONLY = /\b(breakfast|this morning|morning coffee|when you wake|after (you )?wak(e|ing)|first thing|before work|before school|morning commute)\b/i;
