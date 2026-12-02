@@ -33,7 +33,7 @@ export const MENU_GROUPS: ClientNavGroup[] = [
   { id: 'now', labelKey: 'nav.group.rightNow', fallback: 'For right now', items: [
     { to: '/thera', icon: MessageCircle, labelKey: 'nav.talkToThera', fallback: 'Talk it through', tourId: 'nav-thera-menu' },
     { to: '/journal/new', icon: NotebookPen, labelKey: 'nav.writeItOut', fallback: 'Write it out', tourId: 'nav-journal' },
-    { to: '/toolkit', icon: Wrench, labelKey: 'nav.exercises', fallback: 'Exercises', tourId: 'toolkit' },
+    { to: '/toolkit', icon: Wrench, labelKey: 'nav.exercises', fallback: 'Toolkit', tourId: 'toolkit' },
   ] },
   { id: 'progress', labelKey: 'nav.group.progress', fallback: 'Your progress', items: [
     { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },

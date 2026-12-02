@@ -134,8 +134,8 @@ export function AppTour() {
     }
 
     const ct = (key: string) => t(`appTour.client.${key}`);
-    // Five stops: the two things to do when something's heavy, the daily
-    // step, and a first check-in. Everything else is found when it's needed.
+    // Six stops: what to do when something's heavy (talk, write, calm),
+    // Moments, today's steps, where the Toolkit lives, and a first check-in.
     return [
       {
         showLogo: true,
@@ -152,10 +152,10 @@ export function AppTour() {
         action: { label: ct('thera.actionLabel'), onClick: () => navigate('/thera') },
       },
       {
-        title: ct('calmNow.title'),
-        body: ct('calmNow.body'),
+        title: ct('moments.title'),
+        body: ct('moments.body'),
         cta: ct('next'),
-        spotlight: 'calm-now',
+        spotlight: 'right-now',
         route: '/dashboard',
       },
       {
@@ -163,6 +163,13 @@ export function AppTour() {
         body: ct('todaysFocus.body'),
         cta: ct('next'),
         spotlight: 'focus-today',
+        route: '/dashboard',
+      },
+      {
+        title: ct('menu.title'),
+        body: ct('menu.body'),
+        cta: ct('next'),
+        spotlight: 'nav-more',
         route: '/dashboard',
       },
       {

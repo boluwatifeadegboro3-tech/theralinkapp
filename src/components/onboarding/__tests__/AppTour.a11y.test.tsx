@@ -89,13 +89,13 @@ describe("AppTour accessibility", () => {
 
     await waitFor(() => expect(screen.getByText("Welcome to Theralink")).toBeInTheDocument(), { timeout: 2000 });
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("Carrying something?")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("When something's heavy")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
 
     // Advance once more so the Back button (icon-only) is also showing.
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Next" })).toHaveLength(1));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    await waitFor(() => expect(screen.getByText("When it gets too much")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("For moments like this")).toBeInTheDocument());
     expect(screen.getByRole("button", { name: "Previous step" })).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();

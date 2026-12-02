@@ -1,6 +1,7 @@
 import { SeamlessLoop } from '@/lib/seamlessLoop';
 import { useEffect, useRef, useState } from 'react';
-import { CloudRain, Moon, Pause, Play, Trees, Waves, Wind, Feather, Music, Flame, Headphones } from 'lucide-react';
+import { CloudRain, Moon, Pause, Play, Trees, Waves, Wind, Feather, Music, Flame, Headphones, Bell, Radio, HeartPulse, Orbit } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -15,6 +16,9 @@ export const SLEEP_TRACKS: Track[] = [
   { id: 'soft-piano', label: 'Soft piano', hint: 'Slow, sparse notes for winding down', icon: Music, loop: true },
   { id: 'fireplace', label: 'Fireplace', hint: 'Crackling fire, wind outside', icon: Flame, loop: true },
   { id: 'calm-focus', label: 'Calm focus', hint: 'Warm, steady tones for working or studying', icon: Headphones, loop: true },
+  { id: 'singing-bowls', label: 'Singing bowls', hint: 'Slow, ringing bowls that fade out', icon: Bell, loop: true },
+  { id: 'breathing-pace', label: 'Breathing pace', hint: 'Breathe in as it rises (4s), out as it falls (6s)', icon: HeartPulse, loop: true },
+  { id: 'pink-noise', label: 'Soft static', hint: 'Gentle, even hiss that masks noise', icon: Radio, loop: true },
   { id: 'let-the-day-go', label: 'Let the day go', hint: 'Spoken wind-down, about 2 minutes', icon: Moon, loop: false },
   { id: 'body-scan-for-sleep', label: 'Body scan for sleep', hint: 'Spoken, head to toe, about 2 minutes', icon: Feather, loop: false },
 ];
@@ -32,6 +36,9 @@ function armSharedTimer(minutes: number, onEnd: () => void) {
 }
 function setSharedPlayer(audio: Player, id: string) { shared.audio = audio; shared.id = id; }
 
+const SPATIAL_KEY = 'theralink:sounds-8d';
+function readSpatial() { try { return localStorage.getItem(SPATIAL_KEY) === '1'; } catch { return false; } }
+
 /** Sleep sounds and spoken wind-downs. Sounds keep playing in the background until stopped (or an optional timer ends). */
 export function SleepSounds() {
   const audioRef = useRef<Player | null>(shared.audio);
@@ -39,6 +46,12 @@ export function SleepSounds() {
   const [playing, setPlaying] = useState(!!shared.audio && !shared.audio.paused);
   const [volume, setVolume] = useState(shared.audio?.volume ?? 0.7);
   const [minutes, setMinutes] = useState<number>(0);
+  const [spatial, setSpatial] = useState(readSpatial);
+  const toggleSpatial = (on: boolean) => {
+    setSpatial(on);
+    try { localStorage.setItem(SPATIAL_KEY, on ? '1' : '0'); } catch { /* optional */ }
+    if (shared.audio instanceof SeamlessLoop) shared.audio.spatial = on;
+  };
 
   const clearTimer = clearSharedTimer;
   const fadeOut = () => {
@@ -70,6 +83,7 @@ export function SleepSounds() {
     const url = `/audio/sleep/${t.id}.mp3`;
     const a: Player = t.loop && typeof window.AudioContext !== 'undefined' ? new SeamlessLoop(url) : new Audio(url);
     a.volume = volume;
+    if (a instanceof SeamlessLoop) a.spatial = spatial;
     setSharedPlayer(a, t.id);
     audioRef.current = a;
     setActive(t.id);
@@ -80,8 +94,16 @@ export function SleepSounds() {
 
   return (
     <section aria-labelledby="sleep-sounds-heading" className="mt-8 rounded-3xl border border-card-border bg-card p-5">
-      <h2 id="sleep-sounds-heading" className="font-display text-[24px] text-foreground">Sleep sounds</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Calm sounds and spoken wind-downs for night time. Keep playing them while you read or rest.</p>
+      <h2 id="sleep-sounds-heading" className="font-display text-[24px] text-foreground">Calm sounds</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Sounds and spoken wind-downs to rest, focus or sleep. They keep playing while you read or rest.</p>
+      <div className="mt-4 flex items-center gap-3 rounded-2xl bg-muted/50 px-4 py-3">
+        <Orbit className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+        <span className="min-w-0 flex-1">
+          <label htmlFor="sounds-8d" className="block text-sm font-medium text-foreground">8D sound</label>
+          <span id="sounds-8d-hint" className="block text-xs text-muted-foreground">The sound slowly circles around your head. Use headphones. Turn it off if it makes you dizzy. Spoken wind-downs stay still.</span>
+        </span>
+        <Switch id="sounds-8d" checked={spatial} onCheckedChange={toggleSpatial} aria-describedby="sounds-8d-hint" />
+      </div>
       <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {SLEEP_TRACKS.map((t) => {
           const on = active === t.id && playing;

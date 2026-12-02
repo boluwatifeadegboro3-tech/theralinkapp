@@ -1675,8 +1675,8 @@
         "actionLabel": "Open the check-in"
       },
       "todaysFocus": {
-        "title": "Today's focus",
-        "body": "What you're carrying right now, and the steps for today. It updates as you check in.",
+        "title": "Your steps for today",
+        "body": "Small steps chosen from what you're carrying. They stay the same all day. Tick one off when it's done, and tomorrow we'll ask if it helped.",
         "actionLabel": "Show me my focus"
       },
       "toolkit": {
@@ -1691,7 +1691,7 @@
       },
       "youreReady": {
         "title": "That's it",
-        "body": "The more you check in, the better Theralink understands what helps you.",
+        "body": "A two-minute check-in each day is the best way to get steps that fit you.",
         "cta": "Do my first check-in"
       },
       "getHelp": {
@@ -1749,12 +1749,20 @@
         "actionLabel": "Open my therapist"
       },
       "letItOut": {
-        "title": "Carrying something?",
-        "body": "Talk it through with Thera, or write it down privately. Thera is also in the bar at the bottom, one tap away."
+        "title": "When something's heavy",
+        "body": "Talk it through with Thera, write it down privately, or tap Calm now for a two-minute reset. Thera is also in the bar at the bottom."
       },
       "calmNow": {
         "title": "When it gets too much",
         "body": "Calm now gives you a 60-second reset for your body or racing thoughts. For urgent help, Get help is always in the menu."
+      },
+      "moments": {
+        "title": "For moments like this",
+        "body": "Short guided help for common hard moments, picked from what you told us. See all shows the rest."
+      },
+      "menu": {
+        "title": "Toolkit and more",
+        "body": "Menu holds your Toolkit (exercises and calm sounds), Progress, your therapist and settings."
       }
     },
     "therapist": {
@@ -2141,7 +2149,7 @@
       "anger_dont_know": "However today lands, you don't have to push.",
       "mind_wont_switch_off": "We can let things slow down here.",
       "not_feeling_like_myself": "Whatever today is, you're allowed to be here.",
-      "sleep_stopped_working": "Go gently. rest counts too.",
+      "sleep_stopped_working": "Go gently. Rest counts too.",
       "caring_for_someone": "Even five quiet minutes today is enough.",
       "new_baby": "Even five quiet minutes today is enough.",
       "breakup_or_divorce": "Take this slowly today.",
@@ -2153,8 +2161,8 @@
     "fewDaysSince": "It's been a few days. No pressure. Just glad you're here.",
     "moodLow": "Today sounds heavy. Go gently with yourself.",
     "moodMidLow": "A wobblier day. We'll keep things small.",
-    "moodMid": "A steady kind of day.",
-    "moodHigh": "A lighter day. worth noticing.",
+    "moodMid": "A steady kind of day. Thanks for checking in.",
+    "moodHigh": "A lighter day. That's worth noticing.",
     "goodMorning": "Good morning",
     "goodAfternoon": "Good afternoon",
     "goodEvening": "Good evening",
@@ -2171,7 +2179,12 @@
       "F",
       "S",
       "S"
-    ]
+    ],
+    "afterHardDay": "Yesterday was a hard one. However today is, go gently.",
+    "lateNight": "Still up? Be gentle with yourself tonight.",
+    "morning": "Start wherever you are this morning.",
+    "afternoon": "A quiet minute here counts.",
+    "evening": "However today went, you can set it down here."
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Dismiss reminder prompt",

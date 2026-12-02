@@ -3,6 +3,8 @@
  * repeats, so ambient sounds never drop out and pick up again.
  */
 const OVERLAP = 4; // seconds of crossfade between repeats
+const ORBIT_SECONDS = 16; // one full circle around the head
+const ORBIT_RADIUS = 1.5;
 
 export class SeamlessLoop {
   private ctx: AudioContext | null = null;
@@ -11,6 +13,10 @@ export class SeamlessLoop {
   private timers: number[] = [];
   private sources: AudioBufferSourceNode[] = [];
   private _volume = 0.7;
+  private _spatial = false;
+  private panner: PannerNode | null = null;
+  private orbitTimer: number | null = null;
+  private orbitStart = 0;
   paused = true;
   onChange: (() => void) | null = null;
 
@@ -19,6 +25,43 @@ export class SeamlessLoop {
   set volume(v: number) { this._volume = v; if (this.master) this.master.gain.value = v; }
   get volume() { return this._volume; }
 
+  /**
+   * "8D" sound: the loop slowly circles around the listener's head (one turn
+   * about every 16 seconds) using the browser's head-related audio. Best
+   * with headphones; off by default because some people find it dizzying.
+   */
+  set spatial(on: boolean) { this._spatial = on; this.route(); }
+  get spatial() { return this._spatial; }
+
+  private route() {
+    if (!this.ctx || !this.master) return;
+    this.master.disconnect();
+    if (this.orbitTimer) { window.clearInterval(this.orbitTimer); this.orbitTimer = null; }
+    if (!this._spatial || this.paused) { this.master.connect(this.ctx.destination); return; }
+    if (!this.panner) {
+      this.panner = this.ctx.createPanner();
+      this.panner.panningModel = 'HRTF';
+      this.panner.distanceModel = 'inverse';
+      this.panner.refDistance = 1;
+      this.panner.connect(this.ctx.destination);
+      this.orbitStart = this.ctx.currentTime;
+    }
+    this.master.connect(this.panner);
+    const ctx = this.ctx, panner = this.panner;
+    const step = () => {
+      const angle = ((ctx.currentTime - this.orbitStart) / ORBIT_SECONDS) * 2 * Math.PI;
+      const x = Math.sin(angle) * ORBIT_RADIUS, z = -Math.cos(angle) * ORBIT_RADIUS;
+      if (panner.positionX) {
+        panner.positionX.setTargetAtTime(x, ctx.currentTime, 0.05);
+        panner.positionZ.setTargetAtTime(z, ctx.currentTime, 0.05);
+      } else {
+        panner.setPosition(x, 0, z);
+      }
+    };
+    step();
+    this.orbitTimer = window.setInterval(step, 50);
+  }
+
   async play() {
     this.paused = false; this.onChange?.();
     if (!this.ctx) {
@@ -26,8 +69,8 @@ export class SeamlessLoop {
       this.ctx = new Ctx();
       this.master = this.ctx.createGain();
       this.master.gain.value = this._volume;
-      this.master.connect(this.ctx.destination);
     }
+    this.route();
     await this.ctx.resume();
     if (!this.buffer) {
       const res = await fetch(this.url);
@@ -61,6 +104,7 @@ export class SeamlessLoop {
     this.paused = true;
     this.timers.forEach((t) => window.clearTimeout(t)); this.timers = [];
     this.sources.forEach((s) => { try { s.stop(); } catch { /* already stopped */ } }); this.sources = [];
+    if (this.orbitTimer) { window.clearInterval(this.orbitTimer); this.orbitTimer = null; }
     this.onChange?.();
   }
 }

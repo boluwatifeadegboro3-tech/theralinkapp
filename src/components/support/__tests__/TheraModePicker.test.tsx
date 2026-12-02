@@ -33,3 +33,14 @@ describe("TheraModePicker", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe('TheraModePicker explains itself', () => {
+  it('says how it works, then confirms the choice', async () => {
+    const { render, screen } = await import('@testing-library/react');
+    const { TheraModePicker } = await import('../TheraModePicker');
+    const { rerender } = render(<TheraModePicker value={null} onChange={() => {}} />);
+    expect(screen.getByText(/Pick one, then type below/)).toBeInTheDocument();
+    rerender(<TheraModePicker value="listen" onChange={() => {}} />);
+    expect(screen.getByText(/I'll just listen/)).toBeInTheDocument();
+  });
+});
