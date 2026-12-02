@@ -376,16 +376,11 @@ export default function TherapistOnboarding() {
     focusAreas.length > 0 &&
     availability.length > 0;
 
-  // Clients see "your therapist has not set how they use Theralink" until
-  // these are answered, and the welcome message / first-session / philosophy
-  // fields are what renders in the public profile's "Getting started" section,
-  // so the application cannot pass this step without all five.
-  const step7Valid =
-    !!betweenSessionModel &&
-    !!reviewCadence &&
-    welcomeMessage.trim().length > 0 &&
-    firstSessionExpectations.trim().length > 0 &&
-    treatmentPhilosophy.trim().length > 0;
+  // Only what approval needs (src/lib/applicationReview.ts): clients see
+  // "your therapist has not set how they use Theralink" until these two are
+  // answered. The welcome message, first-session and philosophy texts fill
+  // the public profile and can be written later, so they don't block sign-up.
+  const step7Valid = !!betweenSessionModel && !!reviewCadence;
 
   const canNext = useMemo(() => {
     if (step === 1) return step1Valid;
@@ -423,9 +418,6 @@ export default function TherapistOnboarding() {
       need(additionalCertifications.trim().length >= 3, 'Clinical training and certifications');
     } else if (step === 7) {
       need(!!betweenSessionModel, 'Between-session approach'); need(!!reviewCadence, 'Review cadence');
-      need(welcomeMessage.trim().length > 0, 'Welcome message');
-      need(firstSessionExpectations.trim().length > 0, 'First session expectations');
-      need(treatmentPhilosophy.trim().length > 0, 'Treatment philosophy');
     }
     return m;
   })();

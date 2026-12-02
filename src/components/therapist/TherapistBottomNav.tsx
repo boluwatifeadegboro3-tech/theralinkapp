@@ -22,21 +22,18 @@ interface NavItem {
 // Primary tabs kept visible in the bottom bar (must stay ≤ 5 including More).
 const PRIMARY_ITEMS: NavItem[] = [
   { key: 'dashboard', labelKey: 'therapistBottomNav.items.home', icon: Home },
-  { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
+  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
+  { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
   { key: 'requests', labelKey: 'therapistBottomNav.items.requests', icon: Inbox },
-  { key: 'notifications', labelKey: 'therapistBottomNav.items.alerts', icon: Bell },
 ];
 
-// Everything else the sidebar exposes on desktop — surfaced via a "More" sheet
-// so mobile / tablet users can still reach Insights, Notifications, Analytics
-// and workspace/settings/billing without opening the sidebar. Split into the
-// same Main/Manage groups the desktop sidebar already uses, instead of one
-// ungrouped grid of 9 destinations.
+// Everything else the sidebar exposes on desktop, in a "More" sheet grouped
+// the same way as the desktop sidebar.
 const MORE_MAIN_ITEMS: NavItem[] = [
-  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
-  { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
-  { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
   { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
+  { key: 'notifications', labelKey: 'therapistBottomNav.items.alerts', icon: Bell },
+  { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
+  { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
   { key: 'saved', labelKey: 'therapistBottomNav.items.saved', icon: BookMarked },
 ];
 
