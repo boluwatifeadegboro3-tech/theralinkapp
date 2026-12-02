@@ -19,6 +19,7 @@ import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { momentReturnRoute, withMomentReturn } from '@/lib/momentContinuity';
 import { parseToolChip, resolveToolkitToolRoute } from '@/lib/toolkitTools';
 import { TheraCrisisDialog } from './TheraCrisisDialog';
+import { TheraModePicker } from './TheraModePicker';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 const CRISIS_KEYWORDS = [
@@ -61,6 +62,8 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
     deleteConversation,
     primeFromCheckIn,
     primeFromContext,
+    mode,
+    setMode,
   } = useSupportChat();
 
   const { incrementUsage } = useAIChatUsage();
@@ -291,27 +294,8 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
                   </div>
                 ) : (
                   <>
-                    <h3 className="mt-8 mb-3 font-display text-lg text-foreground">
-                      {t('support:chatConcept.tryAsking', 'Try asking me about...')}
-                    </h3>
-                    <div className="flex flex-col items-start gap-2.5">
-                      {[
-                        t('support:chatConcept.promptAnxiety', "I'm feeling anxious lately"),
-                        t('support:chatConcept.promptKindness', 'How can I be kinder to myself?'),
-                        t('support:chatConcept.promptConversation', 'Help me process a difficult conversation'),
-                        t('support:chatConcept.promptGrounding', 'What are some grounding techniques?'),
-                      ].map((prompt) => (
-                        <button
-                          key={prompt}
-                          type="button"
-                          disabled={isLoading}
-                          onClick={() => void handleSendMessage(prompt)}
-                          className="group flex min-h-11 max-w-full items-center gap-4 rounded-full border border-border bg-card px-5 py-2.5 text-left text-sm text-foreground transition-[background-color,border-color,transform] duration-200 hover:border-forest/40 hover:bg-sage-pale active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
-                        >
-                          <span>{prompt}</span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-                        </button>
-                      ))}
+                    <div className="mt-8">
+                      <TheraModePicker value={mode} onChange={setMode} disabled={isLoading} />
                     </div>
                     <p className="mt-5 text-xs text-muted-foreground">
                       <Link to="/settings#tone" className="text-primary underline underline-offset-4">

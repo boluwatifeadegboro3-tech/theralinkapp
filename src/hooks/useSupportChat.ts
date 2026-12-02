@@ -76,6 +76,9 @@ type CheckInContext = {
   id: string;
 };
 
+/** How someone asked Thera to help: just listen, help sort it out, or calm down. */
+export type TheraMode = 'listen' | 'sort' | 'calm';
+
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat`;
 const MAX_RETRIES = 2;
 const RETRY_DELAY = 1000;
@@ -101,6 +104,11 @@ export function useSupportChat() {
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
   const [checkInContext, setCheckInContext] = useState<CheckInContext | null>(null);
+  // How the person asked Thera to help in this conversation. Kept in a ref as
+  // well, so a send started from an older render still carries the latest choice.
+  const [mode, setModeState] = useState<TheraMode | null>(null);
+  const modeRef = useRef<TheraMode | null>(null);
+  const setMode = useCallback((next: TheraMode | null) => { modeRef.current = next; setModeState(next); }, []);
   const abortControllerRef = useRef<AbortController | null>(null);
   // Kept separate from abortControllerRef (sendMessage's) so a priming
   // greeting's own watchdog can never abort a real, concurrently-sent
@@ -358,6 +366,8 @@ export function useSupportChat() {
 
       setMessages(loadedMessages);
       setCurrentConversationId(conversationId);
+      // An earlier conversation's chosen mode isn't stored; start it fresh.
+      setMode(null);
     } catch (error) {
       console.error('Error loading conversation:', error);
       toast({
@@ -368,7 +378,7 @@ export function useSupportChat() {
     } finally {
       setIsLoading(false);
     }
-  }, [user, t]);
+  }, [user, t, setMode]);
 
   // Create a new conversation
   const createConversation = useCallback(async (firstMessage: string): Promise<string | null> => {
@@ -442,7 +452,8 @@ export function useSupportChat() {
         conversationId: convId,
         checkInContextId,
         language: i18n.language,
-        country: crisisCountry
+        country: crisisCountry,
+        mode: modeRef.current,
       }),
       signal: controllerRef.current.signal,
     });
@@ -850,8 +861,9 @@ export function useSupportChat() {
     setCurrentConversationId(null);
     setLastAnalysis(null);
     setCheckInContext(null);
+    setMode(null);
     primedCheckInRef.current = null;
-  }, [cancelStream]);
+  }, [cancelStream, setMode]);
 
   const deleteConversation = useCallback(async (conversationId: string) => {
     try {
@@ -909,5 +921,7 @@ export function useSupportChat() {
     fetchConversations,
     primeFromCheckIn,
     primeFromContext,
+    mode,
+    setMode,
   };
 }
