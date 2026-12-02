@@ -32,6 +32,8 @@ import { Header } from './check-in-flow/components/shared';
 import { StepVitals } from './check-in-flow/components/Steps';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
 import { Step5 } from './check-in-flow/components/Step5';
+import { BringToSessionButton } from '@/components/session/BringToSessionButton';
+import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { checkInFocusRows } from '@/lib/checkin/addToFocus';
 
 type Phase = 'chat' | 'closing' | 'scale' | 'result';
@@ -1040,6 +1042,17 @@ export default function CheckInFlow() {
                     navigate('/dashboard', { replace: true });
                   }}
                 />
+              )}
+              {phase === 'result' && !resumeNotFound && isLowMoodForTopic(wellbeing) && (
+                // Moved here from the old Home quick check-in: a hard day is worth remembering for the next session.
+                <div className="mt-6 rounded-2xl border border-card-border/70 p-4">
+                  <p className="text-sm font-medium text-foreground">{t('checkInFlow.bringToSession', 'Want to remember this for your next session?')}</p>
+                  <BringToSessionButton
+                    className="mt-2"
+                    source="check_in"
+                    text={`Hard day on ${new Date().toLocaleDateString(undefined, { weekday: 'long' })}, feeling ${wellbeing}/10`}
+                  />
+                </div>
               )}
             </motion.div>
           </AnimatePresence>

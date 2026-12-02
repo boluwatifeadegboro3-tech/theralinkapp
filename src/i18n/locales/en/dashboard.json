@@ -1173,7 +1173,8 @@
       "thinking": "One moment…",
       "placeholder": "Say as much or as little as you like…",
       "finish": "That's everything for now"
-    }
+    },
+    "bringToSession": "Want to remember this for your next session?"
   },
   "progress": {
     "header": "Your Wellbeing",
