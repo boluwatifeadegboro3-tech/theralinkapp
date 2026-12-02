@@ -1,3 +1,4 @@
+import { useRef, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -20,6 +21,24 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
   const rise = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay, ease } };
 
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Arrow keys move between the audience tabs; Home/End jump to the ends.
+  const onTabListKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const tabs = Array.from(tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? []);
+    const current = tabs.indexOf(document.activeElement as HTMLElement);
+    if (current === -1) return;
+    const next =
+      event.key === 'ArrowRight' ? (current + 1) % tabs.length
+        : event.key === 'ArrowLeft' ? (current - 1 + tabs.length) % tabs.length
+          : event.key === 'Home' ? 0
+            : event.key === 'End' ? tabs.length - 1
+              : -1;
+    if (next === -1) return;
+    event.preventDefault();
+    tabs[next].focus();
+  };
+
   const isClient = audience === 'client';
 
   return (
@@ -41,12 +60,42 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
       <div className="relative mx-auto grid max-w-[1280px] gap-12 px-6 pb-16 pt-12 md:px-12 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-24">
         {/* Copy */}
         <div className="max-w-[620px]">
-          <motion.p {...rise(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-forest/20 bg-forest/10 px-4 py-1.5 text-[13px] font-semibold tracking-tight text-forest">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-forest" />
-            {isClient
-              ? t('editorialHero.eyebrowClient', 'Free and private. No account needed to start.')
-              : t('editorialHero.eyebrowTherapist', 'For therapists')}
+          <motion.p {...rise(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-forest/20 bg-forest/10 px-4 py-1.5 text-[13px] font-semibold tracking-tight text-forest shadow-[0_6px_18px_-12px_hsl(var(--forest)/0.6)]">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-forest motion-safe:animate-pulse" />
+            {t('editorialHero.sectionHeading')}
           </motion.p>
+          {/* Audience selector — clear selectable cards */}
+          <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('editorialHero.chooseOne', 'Choose one to start')}</p>
+          <motion.div
+            {...rise(0)}
+            ref={tabsRef}
+            onKeyDown={onTabListKeyDown}
+            className="mb-9 grid w-full max-w-[620px] grid-cols-3 gap-2"
+            role="tablist"
+            aria-orientation="horizontal"
+            aria-label={t('editorialHero.audienceAriaLabel')}
+          >
+            {(['therapist', 'client'] as const).map((a) => (
+              <button
+                key={a}
+                type="button"
+                role="tab"
+                aria-selected={audience === a}
+                onClick={() => onAudienceChange(a)}
+                className={`flex min-h-[56px] items-center justify-center rounded-xl border-2 px-2 py-2 text-center text-[13px] font-medium leading-snug tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[14.5px] ${audience === a ? 'border-forest bg-forest text-forest-foreground shadow-sm' : 'border-border bg-card text-foreground hover:border-forest/50'}`}
+              >
+                {a === 'client' ? t('editorialHero.audienceClient') : t('editorialHero.audienceTherapist')}
+              </button>
+            ))}
+            <Link
+              to="/organisations"
+              role="tab"
+              aria-selected={false}
+              className="flex min-h-[56px] items-center justify-center rounded-xl border-2 border-border bg-card px-2 py-2 text-center text-[13px] font-medium leading-snug tracking-tight text-foreground transition-colors duration-200 hover:border-forest/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[14.5px]"
+            >
+              {t('editorialHero.audienceOrganisation', 'For organisations')}
+            </Link>
+          </motion.div>
 
           <motion.div key={audience} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
             <h1
@@ -56,52 +105,32 @@ export function ConceptHero({ audience, onAudienceChange }: { audience: Audience
             >
               <Trans
                 t={t}
-                i18nKey={isClient ? 'editorialHero.headlineClientV2' : 'editorialHero.headlineTherapist'}
-                defaults={isClient ? 'When it all feels like too much, <1>start here.</1>' : undefined}
+                i18nKey={isClient ? 'editorialHero.headlineClient' : 'editorialHero.headlineTherapist'}
                 components={{ 1: <span className="text-sage" />, 2: <span className="text-sage" />, 3: <span className="text-sage" /> }}
               />
             </h1>
             <p className="mt-6 max-w-[540px] text-[18px] leading-[1.6] md:text-[19px]" style={{ color: 'var(--ll-ink-light)' }}>
-              {isClient
-                ? t('editorialHero.sublineClientV2', 'Get through the hard moment, let out what you are carrying, and take one small step that fits your day. If you see a therapist, bring them in so care carries on between sessions.')
-                : t('editorialHero.sublineTherapist')}
+              {isClient ? t('editorialHero.sublineClient') : t('editorialHero.sublineTherapist')}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
-                to={isClient ? '/moments/overwhelmed' : '/auth?mode=signup'}
-                onClick={() => { if (!isClient) { try { localStorage.setItem('theralink_role_intent', 'therapist'); } catch { /* optional */ } } }}
+                to={isClient ? '/onboarding' : '/auth?mode=signup'}
+                onClick={() => { try { localStorage.setItem('theralink_role_intent', audience); } catch { /* optional */ } }}
                 className="group inline-flex h-[52px] items-center gap-3 rounded-xl bg-forest px-6 text-[15px] font-medium text-forest-foreground shadow-[0_14px_30px_-14px_hsl(var(--forest)/0.6)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                {isClient ? t('editorialHero.ctaReset', 'Try a 60-second reset') : t('editorialHero.ctaTherapist').replace(/\s*→$/, '')}
+                {(isClient ? t('editorialHero.ctaClient') : t('editorialHero.ctaTherapist')).replace(/\s*→$/, '')}
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
               <Link
-                to={isClient ? '/onboarding' : '/auth?mode=signin'}
+                to={isClient ? '/onboarding?next=%2Ffind-support' : '/auth?mode=signin'}
                 onClick={() => { if (isClient) { try { localStorage.setItem('theralink_role_intent', 'client'); } catch { /* optional */ } } }}
                 className="inline-flex h-[52px] items-center rounded-xl border bg-card/70 px-6 text-[15px] font-medium backdrop-blur transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 style={{ borderColor: 'var(--ll-border)', color: 'var(--ll-ink)' }}
               >
-                {isClient ? t('editorialHero.ctaCreateSpace', 'Create my free space') : t('editorialHero.signInToAccount')}
+                {isClient ? t('editorialHero.findProfessionalSupport') : t('editorialHero.signInToAccount')}
               </Link>
             </div>
-            <p className="mt-5 text-[14px]" style={{ color: 'var(--ll-ink-light)' }}>
-              {isClient ? (
-                <>
-                  <button type="button" onClick={() => onAudienceChange('therapist')} className="font-medium text-forest underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    {t('editorialHero.switchToTherapist', "I'm a therapist")}
-                  </button>
-                  <span aria-hidden="true"> · </span>
-                  <Link to="/organisations" className="font-medium text-forest underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    {t('editorialHero.audienceOrganisation', 'For organisations')}
-                  </Link>
-                </>
-              ) : (
-                <button type="button" onClick={() => onAudienceChange('client')} className="font-medium text-forest underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  {t('editorialHero.switchToClient', 'Looking for support for yourself?')}
-                </button>
-              )}
-            </p>
           </motion.div>
 
           <motion.ul {...rise(0.32)} className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[13.5px]" style={{ color: 'var(--ll-ink-light)' }}>
