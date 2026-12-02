@@ -1709,7 +1709,11 @@
   "therapistSidebar": {
     "groups": {
       "main": "Main",
-      "manage": "Manage"
+      "manage": "Manage",
+      "today": "Today",
+      "clientWork": "Clients",
+      "insights": "Insights",
+      "yourPractice": "Your practice"
     },
     "items": {
       "dashboard": "Dashboard",
@@ -2417,12 +2421,12 @@
       "betweenSessionLabel": "How do you use Theralink between sessions? (required)",
       "betweenSessionHint": "Your clients see this on their dashboard, so they know what to expect.",
       "reviewCadenceLabel": "How often will you review what clients share? (required)",
-      "welcomeMessageLabel": "Welcome message (required)",
+      "welcomeMessageLabel": "Welcome message (optional, you can add this later)",
       "welcomeMessageHint": "The first thing prospective clients read on your profile.",
       "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy. I'm glad you're here.",
-      "firstSessionLabel": "What to expect in the first session (required)",
+      "firstSessionLabel": "What to expect in the first session (optional, you can add this later)",
       "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
-      "philosophyLabel": "Treatment philosophy (required)",
+      "philosophyLabel": "Treatment philosophy (optional, you can add this later)",
       "philosophyPlaceholder": "e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind."
     },
     "step8": {

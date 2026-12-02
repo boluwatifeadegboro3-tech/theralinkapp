@@ -41,21 +41,31 @@ interface TherapistSidebarProps {
   onViewChange: (view: TherapistView) => void;
 }
 
-const mainItems: { key: TherapistView; labelKey: string; icon: typeof LayoutDashboard; tourId?: string }[] = [
-  { key: 'dashboard', labelKey: 'therapistSidebar.items.dashboard', icon: LayoutDashboard, tourId: 'therapist-dashboard' },
-  { key: 'clients', labelKey: 'therapistSidebar.items.clients', icon: Users, tourId: 'therapist-clients' },
-  { key: 'tasks', labelKey: 'therapistSidebar.items.tasks', icon: CheckSquare, tourId: 'therapist-tasks' },
-  { key: 'requests', labelKey: 'therapistSidebar.items.requests', icon: Inbox, tourId: 'therapist-requests' },
-  { key: 'messages', labelKey: 'therapistSidebar.items.messages', icon: MessageCircle, tourId: 'therapist-messages' },
-  { key: 'sessions', labelKey: 'therapistSidebar.items.sessions', icon: CalendarDays, tourId: 'therapist-sessions' },
-  { key: 'workspace', labelKey: 'therapistSidebar.items.workspace', icon: ClipboardEdit, tourId: 'therapist-workspace' },
-  { key: 'saved', labelKey: 'therapistSidebar.items.saved', icon: BookMarked, tourId: 'therapist-saved' },
-  { key: 'insights', labelKey: 'therapistSidebar.items.insights', icon: TheralinkMark, tourId: 'therapist-insights' },
-  { key: 'notifications', labelKey: 'therapistSidebar.items.notifications', icon: Bell, tourId: 'therapist-notifications' },
-  { key: 'analytics', labelKey: 'therapistSidebar.items.analytics', icon: BarChart3, tourId: 'therapist-analytics' },
+type SidebarItem = { key: TherapistView; labelKey: string; icon: typeof LayoutDashboard; tourId?: string };
+
+// Grouped by the job a therapist is doing, with visible headings, instead of
+// one flat list of eleven destinations.
+const mainGroups: { id: string; labelKey: string; label: string; items: SidebarItem[] }[] = [
+  { id: 'today', labelKey: 'therapistSidebar.groups.today', label: 'Today', items: [
+    { key: 'dashboard', labelKey: 'therapistSidebar.items.dashboard', icon: LayoutDashboard, tourId: 'therapist-dashboard' },
+    { key: 'requests', labelKey: 'therapistSidebar.items.requests', icon: Inbox, tourId: 'therapist-requests' },
+    { key: 'messages', labelKey: 'therapistSidebar.items.messages', icon: MessageCircle, tourId: 'therapist-messages' },
+    { key: 'sessions', labelKey: 'therapistSidebar.items.sessions', icon: CalendarDays, tourId: 'therapist-sessions' },
+    { key: 'notifications', labelKey: 'therapistSidebar.items.notifications', icon: Bell, tourId: 'therapist-notifications' },
+  ] },
+  { id: 'clients', labelKey: 'therapistSidebar.groups.clientWork', label: 'Clients', items: [
+    { key: 'clients', labelKey: 'therapistSidebar.items.clients', icon: Users, tourId: 'therapist-clients' },
+    { key: 'workspace', labelKey: 'therapistSidebar.items.workspace', icon: ClipboardEdit, tourId: 'therapist-workspace' },
+    { key: 'tasks', labelKey: 'therapistSidebar.items.tasks', icon: CheckSquare, tourId: 'therapist-tasks' },
+    { key: 'saved', labelKey: 'therapistSidebar.items.saved', icon: BookMarked, tourId: 'therapist-saved' },
+  ] },
+  { id: 'insights', labelKey: 'therapistSidebar.groups.insights', label: 'Insights', items: [
+    { key: 'insights', labelKey: 'therapistSidebar.items.insights', icon: TheralinkMark, tourId: 'therapist-insights' },
+    { key: 'analytics', labelKey: 'therapistSidebar.items.analytics', icon: BarChart3, tourId: 'therapist-analytics' },
+  ] },
 ];
 
-const manageItems: { key: TherapistView; labelKey: string; icon: typeof LayoutDashboard; tourId?: string }[] = [
+const manageItems: SidebarItem[] = [
   { key: 'profile', labelKey: 'therapistSidebar.items.profile', icon: UserCircle, tourId: 'therapist-profile' },
   { key: 'admin', labelKey: 'therapistSidebar.items.admin', icon: CreditCard, tourId: 'therapist-billing' },
   { key: 'settings', labelKey: 'therapistSidebar.items.settings', icon: Settings, tourId: 'therapist-settings' },
@@ -123,19 +133,23 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
           <TheralinkMark className="h-7 w-7 text-forest" />
           {!collapsed && <span className="font-display text-[24px] leading-none tracking-tight text-forest">Theralink</span>}
         </div>
-        <SidebarGroup>
-          <SidebarGroupLabel className="sr-only">{t('therapistSidebar.groups.main')}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {mainItems.map(renderItem)}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {mainGroups.map((group) => (
+          <SidebarGroup key={group.id}>
+            <SidebarGroupLabel className={collapsed ? 'sr-only' : 'text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground'}>
+              {t(group.labelKey, group.label)}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map(renderItem)}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
 
         <div className="mt-auto">
           <SidebarSeparator />
           <SidebarGroup>
-            <SidebarGroupLabel className="sr-only">{t('therapistSidebar.groups.manage')}</SidebarGroupLabel>
+            <SidebarGroupLabel className={collapsed ? 'sr-only' : 'text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground'}>{t('therapistSidebar.groups.yourPractice', 'Your practice')}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {manageItems.map(renderItem)}
