@@ -1173,7 +1173,8 @@
       "thinking": "One moment…",
       "placeholder": "Say as much or as little as you like…",
       "finish": "That's everything for now"
-    }
+    },
+    "bringToSession": "Want to remember this for your next session?"
   },
   "progress": {
     "header": "Your Wellbeing",
@@ -2618,9 +2619,9 @@
     },
     "scoreCard": {
       "title": "Wellbeing score",
-      "notEnoughData": "Not enough check-ins in this range yet to show a score. It needs at least 3 with a mood, sleep, stress or energy rating.",
+      "notEnoughData": "Your score appears after 3 days with all five ratings. One hard day is not a trend.",
       "vsPrevious": "vs. the previous {{range}}",
-      "description": "A 0–100 read of mood, stress, sleep and energy, averaged over this range."
+      "description": "A 0–100 read of how you rated your feelings, stress, sleep, daily life and coping, averaged over this range."
     },
     "moodTrend": {
       "title": "Mood over time",

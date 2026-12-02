@@ -277,5 +277,15 @@
       "I just need to vent",
       "Sit with me for a bit"
     ]
+  },
+  "modes": {
+    "question": "How would you like me to help?",
+    "listen": "Just listen",
+    "listenHint": "I'll hear you out. No advice unless you ask.",
+    "sort": "Help me sort it out",
+    "sortHint": "We'll untangle it and find one next step.",
+    "calm": "Calm me down",
+    "calmHint": "I'll guide you through a short reset, step by step.",
+    "footnote": "Or just start typing, and I will follow your lead."
   }
 }

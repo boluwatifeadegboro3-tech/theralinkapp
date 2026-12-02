@@ -41,7 +41,7 @@ export interface ProgressStory {
 }
 
 export { wellbeingScoreFor } from '@/lib/wellbeing';
-import { wellbeingScoreFor } from '@/lib/wellbeing';
+import { shownWellbeingScore } from '@/lib/wellbeing';
 
 const MEASURES = [
   { key: 'mood', column: 'mood_int', upIsGood: true },
@@ -740,8 +740,8 @@ export function useProgressStory(range: StoryRange) {
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? t('progressStory.action.markedHelpful') : row.found_helpful === false ? t('progressStory.action.notDifferent') : t('progressStory.action.completed'), href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
-      const wellbeingScore = wellbeingScoreFor(current);
-      const previousWellbeingScore = wellbeingScoreFor(previous);
+      const wellbeingScore = shownWellbeingScore(current);
+      const previousWellbeingScore = shownWellbeingScore(previous);
 
       return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, goingWell, helps, focusAreas, journey, carryingTrends, habitImpacts: habitImpacts.slice(0, 2), wellbeingScore, previousWellbeingScore, sessionDates };
     },

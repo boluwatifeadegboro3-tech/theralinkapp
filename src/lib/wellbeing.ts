@@ -63,3 +63,18 @@ export const WELLBEING_SUPPORT: Record<WellbeingKey, { title: string; href: stri
   functioning: { title: 'Find one starting point', href: '/moments/feeling-stuck', reason: 'Choose a manageable step rather than a long list.' },
   coping: { title: 'Daily practice', href: '/tools?view=skills', reason: 'Explore a coping skill at your own pace.' },
 };
+/** Days with all five ratings needed before a score is shown; one hard day is not a trend. */
+export const MIN_SCORE_DAYS = 3;
+/**
+ * The Wellbeing score as shown to people: null until there are at least
+ * MIN_SCORE_DAYS separate days with a complete set of ratings.
+ */
+export function shownWellbeingScore(rows: WellbeingRow[]): number | null {
+  const days = new Set<string>();
+  for (const row of rows) {
+    if (calculateWellbeing(row.wellbeing_inputs) === null || !row.created_at) continue;
+    const day = utcDay(row.created_at);
+    if (day) days.add(day);
+  }
+  return days.size >= MIN_SCORE_DAYS ? wellbeingScoreFor(rows) : null;
+}

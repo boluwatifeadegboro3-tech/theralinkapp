@@ -8,7 +8,7 @@ import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { wellbeingScoreFor } from '@/lib/wellbeing';
+import { shownWellbeingScore } from '@/lib/wellbeing';
 import { bandFor100, bandLabel } from '@/lib/wellbeingBands';
 import { useRealLifeInsights, type RealLifeMonth } from '@/hooks/useRealLifeInsights';
 
@@ -170,8 +170,8 @@ export function MonthInReview() {
         daysInMonth: endOfMonth(lastMonth).getDate(),
         label: format(lastMonth, 'MMMM yyyy'),
         checkIns: data.length,
-        wellbeingScore: wellbeingScoreFor(data),
-        previousWellbeingScore: wellbeingScoreFor(prevData ?? []),
+        wellbeingScore: shownWellbeingScore(data),
+        previousWellbeingScore: shownWellbeingScore(prevData ?? []),
         bestStreak,
         topTags,
         steadierDays: moods.filter((m) => m >= 7).length,
