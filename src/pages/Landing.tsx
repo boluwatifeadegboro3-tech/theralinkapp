@@ -79,8 +79,7 @@ export default function Landing() {
   usePageMeta(PAGE_META.landing);
   const { t } = useTranslation('landing');
   const [searchParams] = useSearchParams();
-  // Client-first; therapist marketing can link straight to /?for=therapist.
-  const [audience, setAudience] = useState<Audience>(() => (searchParams.get('for') === 'therapist' ? 'therapist' : 'client'));
+  const [audience, setAudience] = useState<Audience>('client');
 
   useEffect(() => {
     document.documentElement.dataset.publicLanding = 'true';
@@ -211,6 +210,7 @@ export default function Landing() {
         ) : (
           <>
             <ClientView />
+            <GsapReveal staggerSelector=".grid > *"><OrganisationsBand /></GsapReveal>
           </>
         )}
       </main>

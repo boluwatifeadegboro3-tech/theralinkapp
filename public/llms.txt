@@ -1,6 +1,6 @@
 # Theralink
 
-> Theralink helps with hard moments and keeps care going between therapy sessions. Anyone can use it free to get through a difficult moment, let out what they are carrying, and take one small step a day. People in therapy can share what they choose with their therapist, who pays for the professional tools.
+> Theralink is the operating system for modern mental healthcare — a therapist-pays platform that gives clients a structured place to land between sessions with gentle check-ins, regulation tools, and reflection. Clients use it free.
 
 Theralink supports therapists with session insights, client engagement tools, and clinical workflows (SOAP notes, homework, assessments), while giving clients private, therapist-curated tools for emotional regulation, journaling, and peer support. Mental health data is strictly private, encrypted at rest (AES-256) and in transit (TLS 1.3), and never used for AI training. Theralink is not a crisis service — clinical responsibility stays with the therapist.
 

@@ -14,16 +14,7 @@
     "signInToAccount": "Sign in to your account",
     "trustPrivate": "Private and secure",
     "trustFree": "Free, no credit card",
-    "trustAvailable": "Available worldwide",
-    "eyebrowClient": "Free and private. No account needed to start.",
-    "eyebrowTherapist": "For therapists",
-    "headlineClientV2": "When it all feels like too much, <1>start here.</1>",
-    "sublineClientV2": "Get through the hard moment, let out what you are carrying, and take one small step that fits your day. If you see a therapist, bring them in so care carries on between sessions.",
-    "ctaReset": "Try a 60-second reset",
-    "ctaCreateSpace": "Create my free space",
-    "switchToTherapist": "I'm a therapist",
-    "switchToClient": "Looking for support for yourself?",
-    "audienceOrganisation": "For organisations"
+    "trustAvailable": "Available worldwide"
   },
   "nav": {
     "howItWorks": "How it works",
@@ -589,21 +580,6 @@
         "title": "Get discovered",
         "body": "A public profile so new clients can find you."
       }
-    }
-  },
-  "concept": {
-    "featuresEyebrowClient": "What it does",
-    "featuresTitleClient": "Small things that help, when you need them",
-    "featuresSubClient": "For the moments between appointments, whether or not you have a therapist.",
-    "f2": {
-      "c1t": "Help in the hard moment",
-      "c1b": "Short guided resets for panic, overthinking, low mood and nights you can't sleep. No account needed.",
-      "c2t": "Somewhere to let it out",
-      "c2b": "Talk it through with Thera, or write it down for yourself. No one at Theralink reads it.",
-      "c3t": "One small step a day",
-      "c3b": "A two-minute check-in turns how you feel into one step that fits the day you are actually having.",
-      "c4t": "Your therapist, between sessions",
-      "c4b": "If you see a therapist, share only what you choose and bring it to your next session."
     }
   }
 }
