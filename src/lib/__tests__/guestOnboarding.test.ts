@@ -29,8 +29,13 @@ describe('answers given before sign-up', () => {
     expect(isGuestDraftComplete(complete)).toBe(true);
     expect(isGuestDraftComplete({ ...complete, eligibility: false })).toBe(false);
     expect(isGuestDraftComplete({ ...complete, ready: false })).toBe(false);
-    expect(isGuestDraftComplete({ ...complete, demoRegion: '' })).toBe(false);
+    expect(isGuestDraftComplete({ ...complete, demoAge: 'under_18' })).toBe(false);
+    expect(isGuestDraftComplete({ ...complete, firstName: ' ' })).toBe(false);
     expect(isGuestDraftComplete({ ...complete, lifeExperiences: [] })).toBe(false);
+  });
+
+  it('finish setup with just what the 5-step onboarding asks (no goals or region)', () => {
+    expect(isGuestDraftComplete({ ...complete, goals: [], customGoals: [], demoRegion: '' })).toBe(true);
   });
 
   it('only return people to pages inside Theralink', () => {
