@@ -261,7 +261,8 @@
       "checkins": "Check-ins",
       "assignments": "Assignments",
       "notes": "Session Notes",
-      "progress": "Progress"
+      "progress": "Progress",
+      "beforeSession": "Before next session"
     },
     "theraNoticed": "Thera noticed",
     "theraNoticedDesc": "Recent patterns surfaced from this client's activity.",

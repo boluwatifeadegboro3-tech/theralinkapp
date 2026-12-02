@@ -10,7 +10,7 @@ vi.mock("@/hooks/useLinkedTherapist", () => ({
 
 import { ChatMessage } from "../ChatMessage";
 
-const message = { id: "m1", role: "user" as const, content: "Work has been crushing me all week" };
+const message = { id: "m1", role: "user" as const, content: "Work has been crushing me all week", timestamp: new Date() };
 
 describe("ChatMessage: bring to my next session", () => {
   it("offers it under the person's message when they have a therapist", async () => {
