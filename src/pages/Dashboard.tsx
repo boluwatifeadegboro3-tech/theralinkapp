@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Heart } from 'lucide-react';
+import { Heart, LifeBuoy, ChevronRight, UserRound } from 'lucide-react';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
@@ -462,7 +462,21 @@ function YourSupportSection({ user }: { user: { id: string } | null | undefined 
   return (
     <div>
       <SectionHeader label={tCommon('dashboardPage.yourSupport', { ns: 'dashboard' })} />
-      <div className="space-y-3">
+      {visible.therapist && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link to="/your-support" className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><LifeBuoy className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="flex-1"><span className="block text-sm font-semibold text-foreground">Your support</span><span className="block text-xs text-muted-foreground">Sessions, invitations and connections</span></span>
+            <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+          </Link>
+          <Link to="/my-therapist" className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><UserRound className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="flex-1"><span className="block text-sm font-semibold text-foreground">My therapist</span><span className="block text-xs text-muted-foreground">Messages, work from your therapist, session prep</span></span>
+            <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+          </Link>
+        </div>
+      )}
+      <div className={visible.therapist ? 'hidden' : 'space-y-3'}>
         <PageErrorBoundary>
           <NextSessionPill className="w-full" onVisibilityChange={sessionReporter} />
         </PageErrorBoundary>

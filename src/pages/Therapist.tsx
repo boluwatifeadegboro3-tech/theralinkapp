@@ -234,6 +234,23 @@ export default function Therapist() {
     navigate(`/therapist?view=profile&section=${section}`);
   }, [navigate]);
 
+  // Newly approved therapists set weekly availability first: on the first
+  // console visit with no availability saved, open that section once.
+  useEffect(() => {
+    if (!user?.id || searchParams.get('view') || searchParams.get('tab')) return;
+    const key = `tl-availability-prompted:${user.id}`;
+    if (localStorage.getItem(key)) return;
+    let cancelled = false;
+    supabase.from('therapist_availability_slots').select('id', { count: 'exact', head: true }).eq('therapist_id', user.id)
+      .then(({ count, error }) => {
+        if (cancelled || error) return;
+        localStorage.setItem(key, '1');
+        if ((count ?? 0) === 0) goToProfileSection('availability');
+      });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot on console entry
+  }, [user?.id]);
+
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
     setChatClient(info);
     setChatOpen(true);
