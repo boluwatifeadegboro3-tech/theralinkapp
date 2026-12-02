@@ -100,30 +100,31 @@
       }
       #theralink-loader.tl-loader--out { opacity: 0; pointer-events: none; }
 
+      /* Heartbeat: the two-hearts mark beats softly with a ripple while the
+         app loads. Same look as SplashScreen, so the hand-off is seamless. */
+      #theralink-loader .tl-beat-wrap {
+        position: relative; width: 128px; height: 128px; margin-bottom: 8px;
+      }
       #theralink-loader .tl-mark {
-        width: 44px; height: 44px; object-fit: contain;
-        margin-bottom: 16px;
-        opacity: 0; transform: scale(0.85) translateY(6px);
-        animation: tl-mark-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        width: 128px; height: 128px; display: block;
+        background-color: #1e3a2f;
+        -webkit-mask: url(/theralink-logo.webp) center / contain no-repeat;
+        mask: url(/theralink-logo.webp) center / contain no-repeat;
+        opacity: 0;
+        animation: tl-fade 450ms ease-out forwards, tl-beat 1.6s ease-in-out 450ms infinite;
+      }
+      #theralink-loader .tl-ring {
+        position: absolute; inset: 26px; border-radius: 50%;
+        border: 2px solid #1e3a2f; opacity: 0;
+        animation: tl-ring 1.6s ease-out 450ms infinite;
       }
       #theralink-loader .tl-wordmark {
         font-family: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
         font-size: 32px; font-weight: 400; color: #1e3a2f;
         letter-spacing: 1px; line-height: 1;
-        opacity: 0; transform: translateY(12px);
-        animation: tl-rise 800ms ease-out 150ms forwards;
+        opacity: 0; transform: translateY(8px);
+        animation: tl-rise 600ms ease-out 150ms forwards;
       }
-      #theralink-loader .tl-underline {
-        position: relative; overflow: hidden;
-        height: 1.5px; width: 100px; margin-top: 18px;
-        background-color: rgba(74, 124, 106, 0.22);
-      }
-      #theralink-loader .tl-underline::after {
-        content: ''; position: absolute; top: 0; bottom: 0; left: 0;
-        width: 45%; background-color: #4a7c6a;
-        animation: tl-sweep 1.4s linear infinite;
-      }
-
       /* Shown after a stretch of no progress, so a slow or failing load on a
          weak connection always leaves something on screen to read and tap —
          never just the sweep running forever with no way out, and never
@@ -151,11 +152,17 @@
         border-radius: 999px; padding: 8px 18px; cursor: pointer;
       }
 
-      @keyframes tl-mark-in { to { opacity: 1; transform: scale(1) translateY(0); } }
-      @keyframes tl-rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes tl-sweep {
-        0%   { transform: translateX(-100%); }
-        100% { transform: translateX(222%); }
+      @keyframes tl-fade { to { opacity: 1; } }
+      @keyframes tl-rise { to { opacity: 1; transform: translateY(0); } }
+      @keyframes tl-beat {
+        0%, 40%, 100% { transform: scale(1); }
+        12% { transform: scale(1.09); }
+        24% { transform: scale(1); }
+        32% { transform: scale(1.05); }
+      }
+      @keyframes tl-ring {
+        0% { transform: scale(0.6); opacity: 0.35; }
+        70%, 100% { transform: scale(1.35); opacity: 0; }
       }
 
 
@@ -172,11 +179,11 @@
         #theralink-loader .tl-mark {
           animation: none; opacity: 1; transform: none;
         }
+        #theralink-loader .tl-ring { display: none; }
         #theralink-loader .tl-wordmark {
           animation: tl-rise 200ms ease-out forwards;
           transform: none;
         }
-        #theralink-loader .tl-underline::after { animation: none; width: 100%; }
         #root.app-enter { animation: none; }
       }
 
@@ -185,9 +192,8 @@
 
   <body style="background-color:#f7f4ef">
     <div id="theralink-loader" aria-hidden="true">
-      <img class="tl-mark" src="/theralink-logo.webp" width="44" height="44" alt="" />
+      <div class="tl-beat-wrap"><span class="tl-ring"></span><span class="tl-mark"></span></div>
       <div class="tl-wordmark">Theralink</div>
-      <div class="tl-underline"></div>
     </div>
     <div id="tl-stuck-hint">
       <p>Taking longer than usual to load.</p>

@@ -805,3 +805,17 @@ html[data-public-landing='true'] {
 @media (prefers-reduced-motion: reduce) {
   .floating-menu { animation: none !important; }
 }
+
+/* Theralink heartbeat loader (SplashScreen, BrandLoader, index.html boot). */
+@keyframes tl-beat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.09); }
+  24% { transform: scale(1); }
+  32% { transform: scale(1.05); }
+}
+@keyframes tl-ring {
+  0% { transform: scale(0.6); opacity: 0.35; }
+  70%, 100% { transform: scale(1.35); opacity: 0; }
+}
+.tl-heartbeat { animation: tl-beat 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tl-heartbeat { animation: none; } }
