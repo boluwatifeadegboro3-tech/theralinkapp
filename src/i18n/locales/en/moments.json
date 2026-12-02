@@ -441,6 +441,10 @@
       "talkToThera": {
         "label": "Talk to Thera",
         "body": "Not a replacement for real connection. Just a presence right now."
+      },
+      "reachOutTool": {
+        "label": "Reach out to one person",
+        "body": "Pick someone and send a short message. The Reach out tool helps with the words."
       }
     },
     "panicky": {

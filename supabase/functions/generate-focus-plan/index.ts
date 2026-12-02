@@ -1467,19 +1467,19 @@ function contextualSteps(c: Concern, hour: number): ContextStep[] {
   const later = hour < 12 ? "this afternoon" : hour < 18 ? "this evening" : "before bed";
   const has = (re: RegExp) => re.test(text);
   const out: ContextStep[] = [];
-  if (has(/family|parent|mum|mom|dad|partner|relationship|friend|conflict|argu|boss|colleague/)) {
+  if (has(/\b(family|parents?|mum|mom|dad|partner|relationships?|friends?|friendships?|conflict|argu\w*|boss|colleagues?)\b/)) {
     out.push({ title: "Write one calm sentence to say", body: `Write the one thing you want them to understand about ${about}, in a single sentence starting with "I feel". Keep it on your phone for the next conversation.`, reason: `This gives you clear words ready for ${about}, so the next moment is less likely to escalate.`, duration: 5, route: null, category: "relationships" });
     out.push({ title: "Set one small boundary", body: `Pick one specific thing about ${about} you will step back from today, and decide exactly what you'll say if it comes up.`, reason: `This protects your energy around ${about} without needing a big confrontation.`, duration: 8, route: "/tools/boundary-builder", category: "relationships" });
   }
-  if (has(/too much|overwhelm|swamped|drowning/)) {
+  if (has(/\b(too much|overwhelm\w*|swamped|drowning)\b/)) {
     out.push({ title: "Empty your head onto paper", body: `Write down everything on your mind about ${about} for two minutes, then circle the one thing that matters most today.`, reason: `This makes ${about} smaller by getting it out of your head and onto one page.`, duration: 3, route: null, category: "practical" });
     out.push({ title: "Take a 3-minute overwhelm reset", body: `When ${about} starts to build, stop and follow the short overwhelm reset before you carry on.`, reason: `This lowers the pressure in your body before you decide what to do next.`, duration: 3, route: "/moments/overwhelmed", category: "body" });
   }
-  if (has(/stuck|motivat|procrastinat|can't start|cannot start|no energy to start/)) {
+  if (has(/\b(stuck|motivat\w*|procrastinat\w*|can't start|cannot start|no energy to start)\b/)) {
     out.push({ title: "Do just the first two minutes", body: `Pick one thing you've been putting off around ${about} and do only the first two minutes of it. Stopping after that is fine.`, reason: `Starting tiny gets you moving without needing motivation first.`, duration: 2, route: null, category: "practical" });
     out.push({ title: "Change where you are for 10 minutes", body: `Move to a different room, or step outside, for ten minutes. Notice whether ${about} feels any different there.`, reason: `A change of setting can loosen the feeling of being stuck.`, duration: 10, route: null, category: "body" });
   }
-  if (has(/numb|empty|flat|disconnect|nothing/)) {
+  if (has(/\b(numb|empty|flat|disconnect\w*|feel nothing|feeling nothing|nothing matters)\b/)) {
     out.push({ title: "Wake up one sense", body: `Hold something cold, taste something strong, or step outside and name three things you can hear. Notice even a small change in ${about}.`, reason: `Strong, simple sensations can gently reconnect you with your body when you feel numb.`, duration: 2, route: "/moments/ground", category: "body" });
     out.push({ title: "Do one small thing you used to like", body: `Choose one thing you used to enjoy (a song, a snack, a short walk) and do it for five minutes, even if you don't feel like it.`, reason: `Doing comes before feeling: small pleasant actions can slowly bring feeling back.`, duration: 5, route: null, category: "connection" });
   }
@@ -1487,16 +1487,16 @@ function contextualSteps(c: Concern, hour: number): ContextStep[] {
     out.push({ title: "Name the next 10-minute task", body: `Write down the single smallest next step for ${about}, set a 10-minute timer, and do only that.`, reason: `This turns ${about} into something small enough to start.`, duration: 10, route: null, category: "practical" });
     out.push({ title: `Plan a clear stop ${later}`, body: `Choose a time ${later} when you stop thinking about ${about}, and one thing you'll do instead.`, reason: `This gives ${about} an edge so it doesn't fill the whole day.`, duration: 3, route: null, category: "practical" });
   }
-  if (has(/anx|worry|panic|fear|nervous|overthink|ruminat/)) {
+  if (has(/\b(anx\w*|worr\w*|panic\w*|fears?|afraid|scared|nervous|overthink\w*|ruminat\w*)\b/)) {
     out.push({ title: "Write the worry, then one fact", body: `Write what you're worried will happen with ${about}, then one thing you know is true right now.`, reason: `This separates the fear about ${about} from what's actually in front of you.`, duration: 5, route: "/tools/worry-tree", category: "thoughts" });
   }
-  if (has(/sleep|tired|insomnia|energy|exhaust/)) {
-    out.push({ title: `Wind down 30 minutes earlier`, body: `Tonight, put your phone away 30 minutes before bed and dim the lights, keeping ${about} in mind as the reason.`, reason: `This gives your body a clearer signal to rest.`, duration: 5, route: null, category: "sleep" });
+  if (has(/\b(sleep\w*|tired|insomnia|energy|exhaust\w*)\b/)) {
+    out.push({ title: `Wind down 30 minutes earlier`, body: `Tonight, put your phone away 30 minutes before bed and dim the lights. If ${about} is on your mind, jot it down first so it can wait until morning.`, reason: `This gives your body a clearer signal to rest.`, duration: 5, route: null, category: "sleep" });
   }
-  if (has(/sad|low|lonely|grief|loss|depress|alone|dying|death/)) {
+  if (has(/\b(sad\w*|low|lonel\w*|grief|griev\w*|loss|lost someone|depress\w*|alone|dying|death|died)\b/)) {
     out.push({ title: "Message one person today", body: `Send a short message to someone you trust — it doesn't need to mention ${about}, just "thinking of you".`, reason: `This keeps you connected while you carry ${about}.`, duration: 3, route: null, category: "connection" });
   }
-  if (has(/self|confiden|critic|esteem|body|worth/)) {
+  if (has(/\b(self[- ]?(esteem|worth|critical|criticism|doubt|confidence)|confiden\w*|inner critic|critical of myself|esteem|body image|worthless|not good enough|hate myself)\b/)) {
     out.push({ title: "Answer the inner critic once", body: `Write the harshest thought you've had today about ${about}, then rewrite it the way you'd say it to a friend.`, reason: `This softens the voice that makes ${about} heavier.`, duration: 5, route: "/tools/inner-critic", category: "thoughts" });
   }
   out.push({ title: "Write what would make today 5% easier", body: `Write two lines: what ${about} feels like right now, and one thing that would make it 5% easier today. Then do that one thing.`, reason: `This uses your own words about ${about} to choose a step that actually fits.`, duration: 5, route: null, category: "reflection" });

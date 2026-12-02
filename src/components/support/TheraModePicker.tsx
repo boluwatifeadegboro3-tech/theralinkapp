@@ -8,6 +8,12 @@ const MODES: { id: TheraMode; icon: typeof Ear; labelKey: string; label: string;
   { id: 'calm', icon: Wind, labelKey: 'support:modes.calm', label: 'Calm me down', hintKey: 'support:modes.calmHint', hint: "I'll guide you through a short reset, step by step." },
 ];
 
+const CHOSEN: Record<TheraMode, string> = {
+  listen: "Got it. I'll just listen. Type whatever's on your mind below. Tap again to undo.",
+  sort: "Got it. We'll sort it out together. Tell me what's going on below. Tap again to undo.",
+  calm: "Got it. We'll calm things down first. Tell me how you're feeling below. Tap again to undo.",
+};
+
 /**
  * Lets the person say how they want Thera to help before they start, so a
  * vent isn't met with advice and a request for a plan isn't met with a mirror.
@@ -41,8 +47,10 @@ export function TheraModePicker({ value, onChange, disabled }: { value: TheraMod
           );
         })}
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">
-        {t('support:modes.footnote', 'Or just start typing, and I will follow your lead.')}
+      <p className="mt-3 text-[13px] text-muted-foreground" aria-live="polite">
+        {value
+          ? t(`support:modes.chosen.${value}`, CHOSEN[value])
+          : t('support:modes.howItWorks', 'Pick one, then type below. It changes how I reply. Or just start typing, and I will follow your lead.')}
       </p>
     </fieldset>
   );

@@ -85,7 +85,7 @@ describe("AppTour", () => {
     expect(screen.queryByText(/quick tour around your console/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("Carrying something?")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("When something's heavy")).toBeInTheDocument());
   });
 
   it('does not offer an updated tour to an existing account with unset flags', async () => {
@@ -214,7 +214,7 @@ describe("AppTour", () => {
     // which the jsdom geometry stub reports as on-screen — the spotlight
     // should now render instead of the centered card.
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
-    await waitFor(() => expect(screen.getByText("Carrying something?")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("When something's heavy")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
   });
 

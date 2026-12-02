@@ -36,26 +36,45 @@ const FOCUS_SUBLINE_IDS = [
   'specific_event_unhealed',
 ];
 
-function adaptiveSubline(checkIns: CheckInLite[], focusIds: string[], t: TFunction): string | null {
-  // Focus-area subline wins when present
+/**
+ * One warm line under the greeting that reflects the person's actual day,
+ * most specific first, and never guesses at feelings they haven't shared:
+ * 1. today's check-in mood;
+ * 2. a hard day yesterday;
+ * 3. a few days away;
+ * 4. what they told us they're carrying (focus area);
+ * 5. otherwise, the time of day.
+ */
+export function adaptiveSubline(checkIns: CheckInLite[], focusIds: string[], t: TFunction, now = new Date()): string | null {
+  const sorted = [...(checkIns ?? [])].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
+  const latest = sorted[0];
+  const dayKey = (d: Date) => d.toDateString();
+  const yesterday = new Date(now); yesterday.setDate(now.getDate() - 1);
+
+  const today = sorted.find((c) => dayKey(new Date(c.created_at)) === dayKey(now) && c.mood_int != null);
+  if (today) {
+    const m = today.mood_int as number;
+    if (m <= 3) return t('heroGreeting.moodLow', "Today sounds heavy. Go gently with yourself.");
+    if (m <= 5) return t('heroGreeting.moodMidLow', "A wobblier day. We'll keep things small.");
+    if (m <= 7) return t('heroGreeting.moodMid', "A steady kind of day. Thanks for checking in.");
+    return t('heroGreeting.moodHigh', "A lighter day. That's worth noticing.");
+  }
+  const yest = sorted.find((c) => dayKey(new Date(c.created_at)) === dayKey(yesterday) && c.mood_int != null);
+  if (yest && (yest.mood_int as number) <= 4) {
+    return t('heroGreeting.afterHardDay', "Yesterday was a hard one. However today is, go gently.");
+  }
+  if (latest && (+now - +new Date(latest.created_at)) / 3_600_000 > 36) {
+    return t('heroGreeting.fewDaysSince', "It's been a few days. No pressure. Just glad you're here.");
+  }
   for (const id of focusIds) {
     if (FOCUS_SUBLINE_IDS.includes(id)) return t(`heroGreeting.focusSublines.${id}`);
   }
-  if (!checkIns?.length) return t('heroGreeting.noCheckInsYet');
-  const sorted = [...checkIns].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
-  const latest = sorted[0];
-  const ageHrs = (Date.now() - +new Date(latest.created_at)) / 3_600_000;
-  if (ageHrs > 36) return t('heroGreeting.fewDaysSince');
-  // Only colour the greeting from TODAY's mood. Yesterday's number is not
-  // a signal about today.
-  const isToday = new Date(latest.created_at).toDateString() === new Date().toDateString();
-  if (!isToday) return null;
-  const m = latest.mood_int;
-  if (m == null) return null;
-  if (m <= 3) return t('heroGreeting.moodLow');
-  if (m <= 5) return t('heroGreeting.moodMidLow');
-  if (m <= 7) return t('heroGreeting.moodMid');
-  return t('heroGreeting.moodHigh');
+  if (!latest) return t('heroGreeting.noCheckInsYet', "We'll meet you wherever today is.");
+  const h = now.getHours();
+  if (h >= 22 || h < 5) return t('heroGreeting.lateNight', "Still up? Be gentle with yourself tonight.");
+  if (h < 12) return t('heroGreeting.morning', "Start wherever you are this morning.");
+  if (h < 17) return t('heroGreeting.afternoon', "A quiet minute here counts.");
+  return t('heroGreeting.evening', "However today went, you can set it down here.");
 }
 
 function greetingFor(t: TFunction): string {

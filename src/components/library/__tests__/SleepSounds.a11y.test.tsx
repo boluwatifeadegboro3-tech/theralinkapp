@@ -19,3 +19,23 @@ describe('Sleep sounds', () => {
     expect(SLEEP_TRACKS.filter((t) => !t.loop).map((t) => t.id)).toEqual(['let-the-day-go', 'body-scan-for-sleep']);
   });
 });
+
+describe('8D sound', () => {
+  it('is off by default, can be switched on and is remembered', async () => {
+    localStorage.clear();
+    const { container, unmount } = render(<SleepSounds />);
+    const toggle = screen.getByRole('switch', { name: '8D sound' });
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-checked', 'true');
+    expect(await axe(container)).toHaveNoViolations();
+    unmount();
+    render(<SleepSounds />);
+    expect(screen.getByRole('switch', { name: '8D sound' })).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('has a file for every sound', async () => {
+    const fs = await import('node:fs');
+    for (const t of SLEEP_TRACKS) expect(fs.existsSync(`public/audio/sleep/${t.id}.mp3`)).toBe(true);
+  });
+});

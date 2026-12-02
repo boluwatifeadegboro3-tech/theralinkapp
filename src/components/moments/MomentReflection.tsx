@@ -68,7 +68,7 @@ interface NextAction {
  * stays relevant to what they're actually experiencing. Label/body text
  * lives in the moments translation namespace, keyed by momentId + key.
  */
-const ACTION_POOLS: Record<string, NextAction[]> = {
+export const ACTION_POOLS: Record<string, NextAction[]> = {
   spiralling: [
     { key: 'coldWater' },
     { key: 'stepOutside' },
@@ -89,39 +89,39 @@ const ACTION_POOLS: Record<string, NextAction[]> = {
     { key: 'holdCold' },
     { key: 'pressFeet' },
     { key: 'nameSounds' },
-    { key: 'coldWaterTool', to: '/tools?focus=cold_water' },
-    { key: 'slowerBreathing', to: '/moments/spiralling' },
+    { key: 'coldWaterTool', to: '/tools/cold-reset' },
+    { key: 'slowerBreathing', to: '/emergency-calm?start=breathing' },
     { key: 'talkToThera', to: '/thera?from=moment_ground' },
   ],
   faraway: [
     { key: 'holdTexture' },
     { key: 'sayNameDate' },
     { key: 'splashWater' },
-    { key: 'slowBodyScan', to: '/tools?focus=body_scan' },
+    { key: 'slowBodyScan', to: '/emergency-calm?start=body-scan' },
     { key: 'stepOutside' },
     { key: 'talkToThera', to: '/thera?from=moment_faraway' },
   ],
   anger: [
     { key: 'shakeHands' },
     { key: 'stepOutside' },
-    { key: 'moveBody', to: '/moments/anger' },
+    { key: 'moveBody' },
     { key: 'drinkWater' },
-    { key: 'writeCantSay', to: '/moments/anger' },
+    { key: 'writeCantSay', to: '/journal/new?prompt=What%20I%20couldn%27t%20say' },
     { key: 'talkToThera', to: '/thera?from=moment_anger' },
   ],
   grief: [
     { key: 'sitWithPhoto' },
     { key: 'stepOutside' },
-    { key: 'breatheWave', to: '/moments/spiralling' },
+    { key: 'breatheWave', to: '/emergency-calm?start=breathing' },
     { key: 'writeToThem', to: '/journal/new?prompt=Unsent%20letter' },
     { key: 'callSomeone' },
     { key: 'talkToThera', to: '/thera?from=moment_grief' },
   ],
   cant_sleep: [
-    { key: 'letThoughtsOut', to: '/moments/cant-sleep' },
+    { key: 'letThoughtsOut', to: '/journal/new?prompt=What%20is%20still%20awake%20in%20my%20head' },
     { key: 'scanBody' },
     { key: 'getUp' },
-    { key: 'breathe478', to: '/moments/cant-sleep' },
+    { key: 'breathe478', to: '/emergency-calm?start=breathing' },
     { key: 'talkToThera', to: '/thera?from=moment_cant_sleep' },
   ],
   numb: [
@@ -132,7 +132,7 @@ const ACTION_POOLS: Record<string, NextAction[]> = {
     { key: 'talkToThera', to: '/thera?from=moment_numb' },
   ],
   anxious: [
-    { key: 'askNowOrLater', to: '/moments/anxious' },
+    { key: 'askNowOrLater', to: '/tools?tool=worry-tree' },
     { key: 'fourBreaths' },
     { key: 'writeWorry', to: '/journal/new' },
     { key: 'stepOutside' },
@@ -140,7 +140,7 @@ const ACTION_POOLS: Record<string, NextAction[]> = {
     { key: 'talkToThera', to: '/thera?from=moment_anxious' },
   ],
   overthinking: [
-    { key: 'circuitBreak', to: '/moments/overthinking' },
+    { key: 'circuitBreak' },
     { key: 'writeLoop', to: '/journal/new' },
     { key: 'setTimeSlot' },
     { key: 'doTask' },
@@ -148,27 +148,27 @@ const ACTION_POOLS: Record<string, NextAction[]> = {
   ],
   low: [
     { key: 'oneActOfCare' },
-    { key: 'nameWeight', to: '/moments/low' },
+    { key: 'nameWeight', to: '/journal/new?prompt=Today%27s%20weight%20in%20one%20word' },
     { key: 'messagePerson' },
     { key: 'writeWhatHelps', to: '/journal/new' },
     { key: 'talkToThera', to: '/thera?from=moment_low' },
   ],
   lonely: [
-    { key: 'writeLetter', to: '/moments/lonely' },
+    { key: 'writeLetter', to: '/journal/new?prompt=An%20unsent%20letter%20to%20someone%20I%20miss' },
     { key: 'sendMessage' },
     { key: 'beAroundPeople' },
-    { key: 'sitInCircle', to: '/circles' },
+    { key: 'reachOutTool', to: '/tools?tool=reach-out' },
     { key: 'talkToThera', to: '/thera?from=moment_lonely' },
   ],
   panicky: [
     { key: 'coldWater' },
     { key: 'pressFeet' },
-    { key: 'breatheOut', to: '/moments/panicky' },
+    { key: 'breatheOut', to: '/emergency-calm?start=breathing' },
     { key: 'tryGrounding', to: '/moments/ground' },
     { key: 'talkToThera', to: '/thera?from=moment_panicky' },
   ],
   racing_heart: [
-    { key: 'longExhale', to: '/moments/racing-heart' },
+    { key: 'longExhale', to: '/emergency-calm?start=breathing' },
     { key: 'coldWater' },
     { key: 'sitDown' },
     { key: 'tryGrounding', to: '/moments/ground' },
