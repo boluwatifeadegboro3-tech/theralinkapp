@@ -24,6 +24,9 @@ export const CRISIS_KEYWORDS: string[] = [
   'he hits me', 'she hits me', 'beats me', 'beating me',
   'not safe at home', 'not safe right now', 'i am in danger', "i'm in danger",
   'threatened to kill', 'going to hurt me', 'he is here', 'she is here',
+  "don't want to live", 'dont want to live', 'harm myself', 'cutting myself',
+  // Indirect phrasing, common in real disclosures (added Dec 2026).
+  "don't want to be here anymore", 'dont want to be here anymore', "don't want to wake up", "wish i wasn't here", 'wish i was dead', 'better off without me', 'no point in living', 'no point living', 'take my own life', 'ending it all',
 ];
 
 // A user expressing intent or a wish to harm ANOTHER person — not a
@@ -80,7 +83,7 @@ export interface RiskScanResult {
 // detection of an unrelated, present-tense danger phrase elsewhere in the
 // same message ("...he hits me and I'm scared") — matches
 // _shared/risk-keywords.ts's scanForCrisisLanguage.
-export function scanForCrisisLanguage(text: string): RiskScanResult {
+export function scanForCrisisLanguage(text: string | null | undefined): RiskScanResult {
   if (!text) return { flagged: false, terms: [], category: null };
   const lower = text.toLowerCase();
 
@@ -105,4 +108,18 @@ export function scanForCrisisLanguage(text: string): RiskScanResult {
   // (never framing the writer as the victim) must not be silently dropped.
   const category: RiskCategory = otherHits.size > 0 ? 'other' : selfHits.size > 0 ? 'self' : null;
   return { flagged: terms.length > 0, terms, category };
+}
+
+/**
+ * Scans the newest message, and also the previous and newest user messages
+ * read together, so a phrase split across two messages ("I can't" / "go on")
+ * is caught. An earlier message that was already flagged on its own does not
+ * re-flag every later reply. Still deterministic keyword matching only.
+ */
+export function scanLatestTurn(previous: string | null | undefined, latest: string | null | undefined): RiskScanResult {
+  const own = scanForCrisisLanguage(latest);
+  if (own.flagged || !previous || !previous.trim()) return own;
+  if (scanForCrisisLanguage(previous).flagged) return own;
+  const joined = scanForCrisisLanguage(`${previous} ${latest ?? ''}`);
+  return joined.flagged ? joined : own;
 }

@@ -8,6 +8,7 @@
 // - Mark certainty: observed | likely | hypothesis.
 // - Skip silently if there isn't enough signal (≥5 check-ins OR ≥3 facts in window).
 
+import { THERA_CORE } from "../_shared/thera-persona.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { buildLanguageInstruction } from "../_shared/language-names.ts";
@@ -137,7 +138,9 @@ serve(async (req) => {
       return json({ skipped: "ai_consent_disabled" });
     }
 
-    const system = `You are Thera, a gentle, observant mental-health companion.
+    const system = `${THERA_CORE}
+
+Right now you are noticing gentle patterns from their week.
 Write 1–3 short weekly "discoveries" about this user based ONLY on the data below.
 
 Rules:
