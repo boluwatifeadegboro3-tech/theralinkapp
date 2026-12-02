@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
-import confetti from 'canvas-confetti';
 import { ArrowRight, ArrowLeft, Lock, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -281,10 +280,6 @@ export default function Onboarding() {
     // Theralink is for adults only (see Privacy Policy, Children's Privacy).
     (step === 5 && eligibility && confirmedAdult);
 
-  const fireConfetti = () => {
-    const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
-    confetti({ particleCount: 80, spread: 70, origin: { y: 0.4 }, colors });
-  };
 
   const handleComplete = async () => {
     // Never create or complete an account for someone who said they're under 18.
@@ -364,9 +359,8 @@ export default function Onboarding() {
         if (goingHome) sessionStorage.setItem('theralink_confetti_fired_at', String(Date.now()));
         else sessionStorage.removeItem('theralink_confetti_fired_at');
       } catch { /* non-blocking */ }
-      if (goingHome) fireConfetti();
-      // Welcome first, connection confirmation after.
-      toast({ title: t('onboarding.welcomeToastTitle'), description: t('onboarding.welcomeToastDescription') });
+      // No confetti or "You're in" toast: many people sign up on a hard day,
+      // and Home's welcome card says what happens next.
 
       // The code is normally redeemed inline on the invite step. This is the
       // safety net for anyone who typed one and pressed straight through.

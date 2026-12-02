@@ -53,6 +53,22 @@ export function installKeyboardAwareness(): () => void {
   if (typeof window === 'undefined') return () => {};
   let blurTimer: number | undefined;
   let scrollTimer: number | undefined;
+  let watchTimer: number | undefined;
+
+  // A focused field removed from the page (a screen change straight after
+  // typing, such as signing up) never fires focusout, which used to leave
+  // the bottom bar hidden until a refresh. While marked open, keep checking
+  // that a text field still has focus.
+  const stillTyping = () => isTextEntry(document.activeElement) && document.activeElement?.isConnected;
+  const watch = () => {
+    window.clearInterval(watchTimer);
+    watchTimer = window.setInterval(() => {
+      if (!stillTyping()) {
+        window.clearInterval(watchTimer);
+        setOpen(false);
+      }
+    }, 400);
+  };
 
   const revealActive = () => {
     const el = document.activeElement;
@@ -68,6 +84,7 @@ export function installKeyboardAwareness(): () => void {
     if (!isTouchDevice() || !isTextEntry(e.target as Element)) return;
     window.clearTimeout(blurTimer);
     setOpen(true);
+    watch();
     revealActive();
   };
   const onFocusOut = () => {
@@ -83,7 +100,8 @@ export function installKeyboardAwareness(): () => void {
     if (!vv) return;
     const inset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
     document.documentElement.style.setProperty('--keyboard-inset', `${Math.round(inset)}px`);
-    if (keyboardOpen && inset > 80) revealActive();
+    if (keyboardOpen && !stillTyping()) setOpen(false);
+    else if (keyboardOpen && inset > 80) revealActive();
   };
 
   document.addEventListener('focusin', onFocusIn);
@@ -95,6 +113,7 @@ export function installKeyboardAwareness(): () => void {
     vv?.removeEventListener('resize', onViewport);
     window.clearTimeout(blurTimer);
     window.clearTimeout(scrollTimer);
+    window.clearInterval(watchTimer);
     setOpen(false);
   };
 }
