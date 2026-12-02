@@ -42,12 +42,17 @@ export function clearGuestDraft() {
   try { localStorage.removeItem(GUEST_DRAFT_KEY); } catch { /* ignore */ }
 }
 /** A guest draft can finish setup on its own only when every required answer is there. */
+/**
+ * Every question the 5-step onboarding asks was answered: name, what's on
+ * their mind, an adult age and the safety agreement. Goals and region are no
+ * longer asked, so they are not required (requiring them meant setup never
+ * finished by itself after sign-up and people landed back on the last step).
+ */
 export function isGuestDraftComplete(d: GuestOnboardingDraft | null): boolean {
   if (!d || !d.ready || d.eligibility !== true) return false;
   return (
     typeof d.firstName === 'string' && d.firstName.trim().length > 0 &&
-    ((Array.isArray(d.goals) && d.goals.length > 0) || (Array.isArray(d.customGoals) && d.customGoals.length > 0)) &&
-    !!d.demoAge && !!d.demoRegion &&
+    !!d.demoAge && d.demoAge !== 'under_18' &&
     Array.isArray(d.lifeExperiences) && d.lifeExperiences.length > 0
   );
 }
