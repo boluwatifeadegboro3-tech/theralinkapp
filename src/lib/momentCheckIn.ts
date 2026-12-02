@@ -40,6 +40,10 @@ export async function saveMomentCheckIn({
   triggerText,
   helpedResponse,
 }: SaveMomentCheckInParams) {
+  // Activation funnel: the first Moment someone saves (one-shot, no content).
+  void import("@/lib/activationAnalytics")
+    .then(({ fireActivation }) => fireActivation("first_moment_used", userId, { moment_type: momentType ?? null }))
+    .catch(() => { /* non-critical */ });
   return supabase.from("check_ins").insert({
     user_id: userId,
     entry_type: "moment",
