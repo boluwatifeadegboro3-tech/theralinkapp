@@ -211,6 +211,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
   useImperativeHandle(ref, () => ({ newChat: handleNewChat }), [handleNewChat]);
 
   const lastMessage = messages[messages.length - 1];
+  const lastUserIndex = messages.map((m) => m.role).lastIndexOf('user');
 
   return (
     <>
@@ -326,6 +327,7 @@ export const SupportChatContainer = forwardRef<SupportChatHandle, SupportChatCon
                       message={message}
                       analysis={null}
                       onChipClick={index === messages.length - 1 ? handleChipClick : undefined}
+                      offerSessionTopic={!isLoading && message.role === 'user' && index === lastUserIndex}
                     />
                   ))}
                   {isLoading && lastMessage?.role === 'user' && <TypingIndicator />}
