@@ -1174,7 +1174,13 @@
       "placeholder": "Say as much or as little as you like…",
       "finish": "That's everything for now"
     },
-    "bringToSession": "Want to remember this for your next session?"
+    "bringToSession": "Want to remember this for your next session?",
+    "shortOffer": {
+      "title": "This sounds like a lot right now.",
+      "body": "You don't have to answer more. You can stop here, and you'll get one small step for right now.",
+      "stop": "Stop here",
+      "keepGoing": "Keep talking"
+    }
   },
   "progress": {
     "header": "Your Wellbeing",

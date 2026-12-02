@@ -32,6 +32,7 @@ import { Header } from './check-in-flow/components/shared';
 import { StepVitals } from './check-in-flow/components/Steps';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
 import { Step5 } from './check-in-flow/components/Step5';
+import { ShortCheckInOffer } from './check-in-flow/components/ShortCheckInOffer';
 import { BringToSessionButton } from '@/components/session/BringToSessionButton';
 import { isLowMoodForTopic } from '@/lib/sessionTopics';
 import { checkInFocusRows } from '@/lib/checkin/addToFocus';
@@ -78,6 +79,7 @@ export default function CheckInFlow() {
 
   // --- Conversation state -------------------------------------------------
   const [turns, setTurns] = useState<Turn[]>([]);
+  const [shortOfferDismissed, setShortOfferDismissed] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [draft, setDraft] = useState('');
@@ -853,6 +855,13 @@ export default function CheckInFlow() {
                     <button type="button" onClick={() => setFocusGateDismissed(true)} className="w-full rounded-xl px-4 py-3 text-[14px]" style={{ border: `1px solid ${FOREST}`, color: FOREST }}>{t('checkInFlow.gate.writeWhatsOnMind')}</button>
                   </div>
                 </div>
+              )}
+
+              {phase === 'chat' && (lifeContext.length > 0 || focusGateDismissed) && distressed && turns.length >= 1 && !shortOfferDismissed && (
+                // When things sound heavy, more questions aren't kind: offer to
+                // stop here. What they've said is kept; next come the quick
+                // ratings and one small step.
+                <ShortCheckInOffer onStop={finishConversation} onKeepGoing={() => setShortOfferDismissed(true)} />
               )}
 
               {phase === 'chat' && (lifeContext.length > 0 || focusGateDismissed) && (
