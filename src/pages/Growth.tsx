@@ -14,6 +14,7 @@ import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem } fro
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MoodTrendChart } from '@/components/growth/MoodTrendChart';
 import { MonthInReview } from '@/components/growth/MonthInReview';
+import { LookBackLinks } from '@/components/growth/LookBackLinks';
 import { summaryReady, lifeReady, fromOwnWords } from '@/lib/lifeEvidence';
 import { InsightTabs } from '@/components/growth/InsightSections';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
@@ -351,6 +352,12 @@ export default function Growth() {
   const rawTab = params.get('tab');
   const tab: ProgressTab = PROGRESS_TABS.some(([k]) => k === rawTab) ? (rawTab as ProgressTab) : 'summary';
   const selectTab = (key: ProgressTab) => { const next = new URLSearchParams(params); next.set('tab', key); setParams(next, { replace: true }); };
+  const [monthOpen, setMonthOpen] = useState(false);
+  const openMonthInReview = () => {
+    selectTab('more');
+    setMonthOpen(true);
+    requestAnimationFrame(() => document.getElementById('month-in-review')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
   const rangeLabel = ranges.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
@@ -425,7 +432,7 @@ export default function Growth() {
 
         <TabsContent value="more" forceMount hidden={tab !== 'more'} className="scroll-mt-20 space-y-4 motion-reduce:animate-none">
           <SectionLabel title="Review & share" hint="Look back over your month, or pass a summary to someone who supports you." />
-          <details className="group rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
+          <details id="month-in-review" open={monthOpen} onToggle={(e) => setMonthOpen((e.currentTarget as HTMLDetailsElement).open)} className="group scroll-mt-20 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-lg text-foreground">
               {t('progress.monthInReview.seeSection')}
               <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -443,6 +450,7 @@ export default function Growth() {
         </TabsContent>
         </ProgressTabs>
       </>}
+      {!isLoading && data && <LookBackLinks onMonthInReview={data.hasAnyCheckIn ? openMonthInReview : undefined} />}
     </div></main></DesktopShell><MobileBottomNav />
   </div>;
 }

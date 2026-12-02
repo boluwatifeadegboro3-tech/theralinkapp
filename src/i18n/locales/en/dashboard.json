@@ -3653,5 +3653,16 @@
     "body": "We made today's steps from what you told us. The first one takes a few minutes. If something is weighing on you right now, Talk it through is always here.",
     "cta": "Show my first step",
     "dismiss": "Close"
+  },
+  "lookBack": {
+    "title": "Look back",
+    "history": "Everything you wrote and did",
+    "historyHint": "Check-ins, writing, Moments and practices",
+    "saved": "Saved practices",
+    "savedHint": "Exercises you finished and kept",
+    "memory": "What Thera remembers",
+    "memoryHint": "See, change or delete it",
+    "month": "Your month in review",
+    "monthHint": "A calm look at the last month"
   }
 }

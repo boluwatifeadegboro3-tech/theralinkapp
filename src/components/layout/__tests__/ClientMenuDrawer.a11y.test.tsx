@@ -16,7 +16,9 @@ describe('ClientMenuDrawer', () => {
       </MemoryRouter>,
     );
     expect(screen.queryByRole('link', { name: /Worry Tree/ })).toBeNull();
-    expect(screen.getByRole('link', { name: 'History' })).toHaveAttribute('href', '/history');
+    // History is reached from Progress ("Look back"), not listed separately.
+    expect(screen.getByRole('link', { name: 'Progress' })).toHaveAttribute('href', '/progress');
+    expect(screen.queryByRole('link', { name: 'History' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     expect(screen.queryByRole('link', { name: 'Home' })).toBeNull();
     // Circles are hidden until there are live sessions to join.

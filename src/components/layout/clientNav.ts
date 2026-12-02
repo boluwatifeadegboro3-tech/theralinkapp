@@ -1,4 +1,4 @@
-import { Home, BarChart2, Library, History, MessageCircle, Heart, NotebookPen, Compass, Settings, Users, CheckCircle2, User, Route, Wrench, UserPlus } from 'lucide-react';
+import { Home, BarChart2, Library, MessageCircle, Heart, NotebookPen, Compass, Settings, Users, CheckCircle2, User, Route, Wrench, UserPlus } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type ClientNavItem = {
@@ -37,7 +37,6 @@ export const MENU_GROUPS: ClientNavGroup[] = [
   ] },
   { id: 'progress', labelKey: 'nav.group.progress', fallback: 'Your progress', items: [
     { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
-    { to: '/history', icon: History, labelKey: 'nav.history', fallback: 'History', tourId: 'nav-history' },
     { to: '/tracks', icon: Route, labelKey: 'nav.myProgramme', fallback: 'My programme' },
   ] },
   { id: 'learn', labelKey: 'nav.group.learnOnly', fallback: 'Learn', items: [
