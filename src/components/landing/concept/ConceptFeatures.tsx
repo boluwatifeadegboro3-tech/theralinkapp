@@ -18,7 +18,7 @@ export function ConceptFeatures({ audience }: { audience: Audience }) {
         { icon: Wind, title: t('concept.f.c1t', 'Support in the moment'), body: t('concept.f.c1b', 'Guided Right Now exercises for panic, overthinking, low mood and sleepless nights.') },
         { icon: Lock, title: t('concept.f.c2t', 'Private and secure'), body: t('concept.f.c2b', 'Encrypted at rest and in transit. Your words are never used to train AI.') },
         { icon: LineChart, title: t('concept.f.c3t', 'Progress in your own words'), body: t('concept.f.c3b', 'See what helps, drawn only from what you have actually written and recorded.') },
-        { icon: HeartHandshake, title: t('concept.f.c4t', 'Real people when you need them'), body: t('concept.f.c4b', 'Find a therapist, join a moderated peer circle, or share a summary with your GP.') },
+        { icon: HeartHandshake, title: t('concept.f.c4t', 'Real people when you need them'), body: t('concept.f.c4bNoCircles', 'Find a therapist, connect the one you already see, or share a summary with your GP.') },
       ]
     : [
         { icon: ClipboardList, title: t('concept.f.t1t', 'Client management'), body: t('concept.f.t1b', 'A unified view of your clients, sessions, notes and between-session work.') },

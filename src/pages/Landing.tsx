@@ -51,12 +51,13 @@ function ClientView() {
       <GsapReveal staggerSelector=".grid > *"><HowItWorksClient /></GsapReveal>
       <GsapReveal staggerSelector=".grid > *"><PrivacySection /></GsapReveal>
       <GsapReveal>
+      {/* A statement of purpose, not a testimonial: there are no client
+          quotes to show yet, so this is attributed to Theralink itself. */}
       <QuoteBand
         text={t(
           'quoteBandClient.text',
-          '“Somewhere to put it down. even when no one’s there to listen yet.”',
+          '“Somewhere to put it down, even when no one’s there to listen yet.”',
         )}
-        attribution={t('quoteBandClient.attr', 'What clients tell us')}
       />
       </GsapReveal>
 
