@@ -32,6 +32,7 @@ export const RISK_KEYWORDS: string[] = [
   "not safe at home", "not safe right now", "i am in danger", "i'm in danger",
   "threatened to kill", "going to hurt me", "he is here", "she is here",
   "don't want to live", "dont want to live", "harm myself", "cutting myself",
+  "ending my life", "killing myself",
   // Indirect phrasing, common in real disclosures (added Dec 2026).
   "don't want to be here anymore", "dont want to be here anymore", "don't want to wake up",
   "wish i wasn't here", "wish i was dead", "better off without me", "no point in living",
