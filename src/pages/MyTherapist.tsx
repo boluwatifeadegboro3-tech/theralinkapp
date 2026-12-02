@@ -28,6 +28,7 @@ import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 import { BillingReceiptsCard } from '@/components/client/BillingReceiptsCard';
 import { IntakeFormCard } from '@/components/client/IntakeFormCard';
 import { CopingPlanCard } from '@/components/coping/CopingPlanCard';
+import { ShareEarlierEntriesCard } from '@/components/client/ShareEarlierEntriesCard';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
 import { FromTherapistCard } from '@/components/dashboard/premium/FromTherapistCard';
 import { WeekSnapshotCard } from '@/components/session/WeekSnapshotCard';
@@ -670,6 +671,7 @@ export default function MyTherapist() {
         </div>
         {user && <SharedTreatmentPlanCard therapistUserId={connection.therapistUserId} clientUserId={user.id} />}
         <CopingPlanCard therapistUserId={connection.therapistUserId} />
+        <ShareEarlierEntriesCard therapistName={connection.therapistName} />
         <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />
 
         {/* Structured intake form — once per connection */}
