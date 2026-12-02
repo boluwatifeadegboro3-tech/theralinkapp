@@ -13,6 +13,7 @@ import { isPreviewingAsClient } from '@/lib/therapistPreview';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { RightNowDeck } from '@/components/dashboard/premium/RightNowDeck';
 import { LetItOutCard, CheckInPromptCard } from '@/components/dashboard/LetItOutCard';
+import { YesterdayStepCheck } from '@/components/dashboard/YesterdayStepCheck';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
@@ -295,6 +296,9 @@ export default function Dashboard() {
               <div className="mt-6 space-y-6 xl:space-y-8">
                 {/* YOUR DAY: one check-in prompt until it's done, then today's steps. */}
                 <div className="min-w-0 grid gap-5">
+                  <PageErrorBoundary>
+                    <YesterdayStepCheck />
+                  </PageErrorBoundary>
                   {!dashboardLoading && !todayCheckedIn && (
                     <FadeInSection index={1}>
                       <CheckInPromptCard />

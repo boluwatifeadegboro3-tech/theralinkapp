@@ -3630,5 +3630,13 @@
     "noHomework": "No homework right now. When your therapist shares something, it will appear here.",
     "findTherapist": "Find a therapist",
     "homework": "Homework"
+  },
+  "stepCheck": {
+    "question": "Did \"{{title}}\" help?",
+    "why": "Your answer shapes the steps you get next.",
+    "yes": "Yes, it helped",
+    "no": "Not really",
+    "notNow": "Not now",
+    "thanks": "Thanks. Tomorrow's steps will take that into account."
   }
 }
