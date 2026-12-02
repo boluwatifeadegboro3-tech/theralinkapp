@@ -322,15 +322,15 @@ export function TherapistWorkspace({
   return (
     <div className="space-y-6 min-w-0">
       {/* Header card: who you're working with, then every action for them in one tidy row */}
-      <div className="border-b border-border pb-5">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-primary" />
-            <h3 className="text-2xl font-semibold text-foreground">{t('workspace.title')}</h3>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><ClipboardList className="h-5 w-5" aria-hidden="true" /></span>
+            <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t('workspace.title')}</h3>
             {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
           </div>
           <Select value={selectedClientId} onValueChange={handleClientChange}>
-            <SelectTrigger className="w-full sm:w-60" aria-label={t('clients.selectClient')}>
+            <SelectTrigger className="w-full sm:w-64 h-10 rounded-xl border-primary/25 bg-background font-medium shadow-sm" aria-label={t('clients.selectClient')}>
               <SelectValue placeholder={t('clients.selectClient')} />
             </SelectTrigger>
             <SelectContent>
@@ -343,10 +343,10 @@ export function TherapistWorkspace({
           </Select>
         </div>
         <div className="mt-4 flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold" aria-hidden="true">{(selectedClient?.profile.nickname || 'Client').slice(0, 2).toUpperCase()}</span>
-          <div><p className="text-lg font-semibold">{selectedClient?.profile.nickname || 'Client'}</p><p className="text-xs text-muted-foreground">Connected client</p></div>
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground text-lg font-bold shadow-sm" aria-hidden="true">{(selectedClient?.profile.nickname || 'Client').slice(0, 2).toUpperCase()}</span>
+          <div><p className="text-xl font-bold tracking-tight text-foreground">{selectedClient?.profile.nickname || 'Client'}</p><p className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />Connected client</p></div>
         </div>
-        <div className="mt-5 border-t border-border pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        <div className="mt-5 border-t border-primary/15 pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <Button type="button" size="sm" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign}>
             <ClipboardPlus className="h-3.5 w-3.5" /> {t('workspace.assign', 'Assign')}
           </Button>
@@ -393,17 +393,17 @@ export function TherapistWorkspace({
       )}
 
       <div className="relative">
-        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-3 border-b border-border overflow-x-auto scrollbar-hide pr-9 scroll-smooth">
+        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 rounded-2xl border border-border bg-muted/60 p-1 overflow-x-auto scrollbar-hide pr-10 scroll-smooth">
           {tabs.map((tab) => (
             <Button
               key={tab.id}
               type="button"
               variant="ghost"
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`h-12 min-w-[100px] rounded-none border-b-2 flex items-center gap-1.5 px-2 text-sm font-medium tactile whitespace-nowrap shrink-0 ${
+              className={`h-10 min-w-[100px] rounded-xl flex items-center gap-1.5 px-3 text-sm font-semibold tactile whitespace-nowrap shrink-0 ${
                 activeTab === tab.id
-                  ? 'border-primary text-primary bg-transparent'
-                  : 'border-transparent text-muted-foreground hover:text-foreground'
+                  ? 'bg-card text-primary shadow-sm hover:bg-card'
+                  : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
               }`}
             >
               <tab.icon className="h-3.5 w-3.5 shrink-0" />

@@ -30,7 +30,7 @@ export default function TherapistPending() {
   // guessing where to send someone whose real status we don't actually know.
   useEffect(() => {
     if (loading) return;
-    if (status === 'approved') navigate('/therapist');
+    if (status === 'approved') navigate('/therapist?view=profile&section=availability');
     if (status === 'none') navigate('/dashboard');
   }, [status, loading, navigate]);
 
@@ -46,7 +46,7 @@ export default function TherapistPending() {
         (payload: any) => {
           if (payload?.new?.status === 'approved') {
             refetch();
-            navigate('/therapist');
+            navigate('/therapist?view=profile&section=availability');
           }
         },
       )

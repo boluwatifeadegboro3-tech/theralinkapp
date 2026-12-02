@@ -103,6 +103,7 @@ Deno.serve(async (req) => {
       payment_intent_data: {
         ...(fee > 0 ? { application_fee_amount: fee } : {}),
         metadata: { charge_id: charge.id },
+        ...(user.email ? { receipt_email: user.email } : {}),
       },
       metadata: { charge_id: charge.id },
       success_url: `${origin}/my-therapist?paid=${charge.id}`,

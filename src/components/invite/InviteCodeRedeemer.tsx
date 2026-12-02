@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
+import { RequestConnectionDialog } from '@/components/client/RequestConnectionDialog';
 
 /**
  * One calm, inline way to redeem a therapist invite. Accepts a full invite
@@ -56,6 +57,8 @@ export function InviteCodeRedeemer({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [connectedTo, setConnectedTo] = useState<string | null>(null);
+  const [intakeFor, setIntakeFor] = useState<{ id: string; name: string } | null>(null);
+  const [requestSentTo, setRequestSentTo] = useState<string | null>(null);
 
   const reasonText = (key: string) =>
     (REASON_KEYS as readonly string[]).includes(key)
@@ -72,7 +75,11 @@ export function InviteCodeRedeemer({
     setError(null);
     try {
       const { data, error: rpcError } = await supabase.rpc('redeem_invite_code' as any, { _code: value });
-      const res = (data ?? {}) as { ok?: boolean; error?: string; therapist_name?: string | null };
+      const res = (data ?? {}) as { ok?: boolean; error?: string; therapist_user_id?: string; therapist_name?: string | null };
+      if (!rpcError && res.error === 'needs_intake' && res.therapist_user_id) {
+        setIntakeFor({ id: res.therapist_user_id, name: res.therapist_name || t('inviteCodeRedeemer.defaultTherapistName') });
+        return;
+      }
       if (rpcError || !res.ok) {
         setError(res.error ? reasonText(res.error) : t('inviteCodeRedeemer.fallbackError'));
         return;
@@ -91,6 +98,18 @@ export function InviteCodeRedeemer({
     onCodeChange?.('');
     inputRef.current?.focus();
   };
+
+  if (requestSentTo) {
+    return (
+      <div className={cn('flex items-start gap-2 rounded-2xl border border-primary/30 bg-primary/5 p-4', className)}>
+        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+        <div>
+          <p className="text-sm font-medium text-foreground">Request sent</p>
+          <p className="text-xs text-muted-foreground">{requestSentTo} will review your intake form and reply.</p>
+        </div>
+      </div>
+    );
+  }
 
   if (connectedTo) {
     return (
@@ -159,6 +178,15 @@ export function InviteCodeRedeemer({
         <p id="invite-code-helper" className="text-xs text-muted-foreground">
           {helper ?? t('inviteCodeRedeemer.helper')}
         </p>
+      )}
+      {intakeFor && (
+        <RequestConnectionDialog
+          open
+          onOpenChange={(o) => { if (!o) setIntakeFor(null); }}
+          therapistUserId={intakeFor.id}
+          therapistName={intakeFor.name}
+          onSubmitted={() => { setRequestSentTo(intakeFor.name); setIntakeFor(null); }}
+        />
       )}
     </div>
   );

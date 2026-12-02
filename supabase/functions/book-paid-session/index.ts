@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
       mode: "payment",
       customer_email: user.email ?? undefined,
       line_items: [{ quantity: 1, price_data: { currency, unit_amount: amountMinor, product_data: { name: `Therapy session, ${when}` } } }],
-      payment_intent_data: { metadata: { charge_id: charge.id } },
+      payment_intent_data: { metadata: { charge_id: charge.id }, ...(user.email ? { receipt_email: user.email } : {}) },
       metadata: { charge_id: charge.id },
       expires_at: Math.floor(Date.now() / 1000) + 30 * 60,
       success_url: `${origin}/my-therapist?booked=${charge.id}`,

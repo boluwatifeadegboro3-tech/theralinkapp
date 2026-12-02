@@ -107,6 +107,7 @@ const Unsubscribe = lazyWithRetry(() => import("./pages/Unsubscribe"));
 const EmailUnsubscribe = lazyWithRetry(() => import("./pages/EmailUnsubscribe"));
 const Terms = lazyWithRetry(() => import("./pages/Terms"));
 const MyTherapist = lazyWithRetry(() => import("./pages/MyTherapist"));
+const YourSupport = lazyWithRetry(() => import("./pages/YourSupport"));
 const ClientSharingAgreement = lazyWithRetry(() => import("./pages/ClientSharingAgreement"));
 const ClientIntakeForm = lazyWithRetry(() => import("./pages/ClientIntakeForm"));
 const JournalNewEntry = lazyWithRetry(() => import("./pages/JournalNewEntry"));
@@ -424,6 +425,7 @@ const router = createBrowserRouter(
         { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <RequireAuth><MyTherapist /></RequireAuth> },
+        { path: "/your-support", element: <RequireAuth><YourSupport /></RequireAuth> },
         { path: "/client-sharing-agreement", element: <RequireAuth><ClientSharingAgreement /></RequireAuth> },
         { path: "/intake/:connectionId", element: <RequireAuth><ClientIntakeForm /></RequireAuth> },
         { path: "/journal/new", element: <RequireAuth><JournalNewEntry /></RequireAuth> },
