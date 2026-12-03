@@ -1401,16 +1401,16 @@
     "upgradeBody": "You're on the <strong>{{current}}</strong> plan. Upgrade to <strong>{{target}}</strong> to unlock this feature."
   },
   "therapistInsightsView": {
-    "title": "Thera Insights",
+    "title": "Insights",
     "subtitle": "Signals Thera has noticed across your active caseload. File any as a private note in one tap.",
     "filters": {
       "all": "All",
-      "high": "High priority",
+      "high": "Needs attention",
       "unread": "Not acted on"
     },
     "loading": "Loading…",
-    "insightCount_one": "{{count}} insight",
-    "insightCount_other": "{{count}} insights",
+    "insightCount_one": "{{count}} signal",
+    "insightCount_other": "{{count}} signals",
     "loadingInsights": "Loading insights…",
     "empty": "No Thera insights right now. New signals appear here as clients check in and reflect.",
     "defaultClientName": "Client",
@@ -1424,8 +1424,15 @@
     "filedAsNote": "Filed as a private note",
     "dismissFailedTitle": "Could not dismiss",
     "filing": "Filing…",
-    "applyAsNote": "Apply as note",
-    "dismissAria": "Dismiss insight"
+    "applyAsNote": "Add to notes",
+    "dismissAria": "Dismiss insight",
+    "subtitleShared": "What's changing with your clients over the last two weeks, from what each of them has shared with you.",
+    "emptyShared": "Nothing stands out right now. Signals appear here as your clients check in and share with you.",
+    "saved": "Saved",
+    "openClient": "Open client",
+    "loadFailed": "Insights couldn't load. Please try again.",
+    "retry": "Try again",
+    "filterAria": "Show"
   },
   "therapistInviteLinkCard": {
     "loadFailedTitle": "Couldn't load your invite link",
