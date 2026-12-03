@@ -33,7 +33,7 @@ const STYLES = [
     key: 'disorganised',
     name: 'Disorganised',
     emoji: '🌀',
-    core: 'Wants closeness but fears it. push-pull dynamic',
+    core: 'Wants closeness but fears it. Push-pull dynamic',
     traits: ['Unpredictable in relationships', 'Difficulty trusting others', 'May swing between anxious and avoidant', 'Often linked to early trauma'],
     color: 'bg-purple-50 border-purple-200',
   },
@@ -90,7 +90,7 @@ export function AttachmentStylesGuide() {
               <div>
                 <p className="text-sm font-semibold text-foreground">{t('attachmentStylesGuide.keyTakeawayLabel', 'Key takeaway')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {t('attachmentStylesGuide.keyTakeaway', 'Attachment styles aren\'t fixed. With awareness and practice. often in therapy. you can develop "earned secure" attachment over time. Most people show a mix of styles depending on context.')}
+                  {t('attachmentStylesGuide.keyTakeaway', 'Attachment styles aren\'t fixed. With awareness and practice. Often in therapy. You can develop "earned secure" attachment over time. Most people show a mix of styles depending on context.')}
                 </p>
               </div>
             </div>

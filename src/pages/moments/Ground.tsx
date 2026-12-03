@@ -92,7 +92,6 @@ export default function Ground() {
             </div>
             <Button onClick={() => setActive(active + 1)} className="mt-6 w-full sm:w-auto">{t('ground.tapWhenReady')}</Button>
           </div>}
-          <p className="mt-4 text-center text-sm text-muted-foreground">{t('ground.tapToContinue')}</p>
         </SoftTransition>
       ) : (
         <SoftTransition key="done" intent="crisis" className="flex-1 flex flex-col items-center justify-center text-center">

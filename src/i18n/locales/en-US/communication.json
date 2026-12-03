@@ -47,7 +47,7 @@
     "durationMinutes": "({{count}} min)",
     "startsIn": "Starts {{time}}",
     "zoomReady": "Zoom meeting link is ready",
-    "jitsiNote": "Session takes place in your browser via Jitsi Meet. no app required",
+    "jitsiNote": "Session takes place in your browser via Jitsi Meet. No app required",
     "joinInBrowser": "Join in Browser",
     "cancelSessionTitle": "Cancel Session?",
     "cancelSessionDescription": "Are you sure you want to cancel this video session? This action cannot be undone.",

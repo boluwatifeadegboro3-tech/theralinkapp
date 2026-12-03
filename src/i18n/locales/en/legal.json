@@ -422,7 +422,7 @@
       "docSubtitle": "Safeguarding Policy",
       "effectiveDateLine": "Effective Date: {{date}}",
       "section1Title": "1. Purpose",
-      "section1Body": "This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. not a crisis service. but we take our duty of care seriously.",
+      "section1Body": "This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. Not a crisis service. But we take our duty of care seriously.",
       "section2Title": "2. Scope",
       "section2Body": "This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform.",
       "section3Title": "3. Automated Crisis Detection",
@@ -537,7 +537,7 @@
     "section5": {
       "title": "5. Peer Circle Conduct",
       "intro": "Within Peer Support Circles, additional rules apply:",
-      "bullet1": "Respect confidentiality. do not share what others disclose outside the circle",
+      "bullet1": "Respect confidentiality. Do not share what others disclose outside the circle",
       "bullet2": "Do not offer clinical advice if you are not a qualified professional",
       "bullet3": "Follow moderator instructions",
       "bullet4": "Use \"I\" statements and avoid confrontational language"
@@ -668,7 +668,7 @@
       "intro": "Theralink uses the following categories of sub-processors:",
       "bullet1": "Cloud hosting infrastructure (data storage and compute)",
       "bullet2": "Authentication services (identity verification)",
-      "bullet3": "AI model providers (session preparation. no data retained by provider)",
+      "bullet3": "AI model providers (session preparation. No data retained by provider)",
       "notice": "The Controller will be notified of any changes to sub-processors with <1>30 days' notice</1>."
     },
     "section6": {
@@ -1063,7 +1063,7 @@
       "intro": "Wherever you live, you can ask us to (these rights are guaranteed under UK/EU GDPR and we apply them to all users):",
       "bullet1": "Access a copy of your data.",
       "bullet2": "Correct anything that is wrong.",
-      "bullet3": "Delete your account. this cascades to remove your check ins, reflections, messages, assignments and audit history across the platform.",
+      "bullet3": "Delete your account. This cascades to remove your check ins, reflections, messages, assignments and audit history across the platform.",
       "bullet4": "Restrict or object to processing.",
       "bullet5": "Port your data to another service.",
       "contactLine": "Contact <1>info@theralinkapp.me</1>. We respond within one month."

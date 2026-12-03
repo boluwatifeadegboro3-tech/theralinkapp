@@ -8,11 +8,11 @@ const ITEMS = [
   },
   {
     key: '2',
-    fallback: 'You choose what. if anything. to share with a therapist.',
+    fallback: 'You choose what. If anything. To share with a therapist.',
   },
   {
     key: '3',
-    fallback: 'Delete anything, anytime. including your whole account.',
+    fallback: 'Delete anything, anytime. Including your whole account.',
   },
 ];
 

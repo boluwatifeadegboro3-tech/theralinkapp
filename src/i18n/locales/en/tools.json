@@ -72,7 +72,7 @@
           },
           "tipp": {
             "title": "TIPP skill",
-            "description": "DBT physiological technique. reduce intense emotions fast",
+            "description": "DBT physiological technique. Reduce intense emotions fast",
             "time": "5 min"
           },
           "urge-surfing": {
@@ -124,7 +124,7 @@
           },
           "trigger-tracker": {
             "title": "Trigger tracker",
-            "description": "Log triggers, emotions and responses. spot patterns over time",
+            "description": "Log triggers, emotions and responses. Spot patterns over time",
             "time": "3 min"
           },
           "energy-audit": {
@@ -203,7 +203,7 @@
           },
           "micro-goals": {
             "title": "Micro-task goals",
-            "description": "Break goals into small steps. track your progress",
+            "description": "Break goals into small steps. Track your progress",
             "time": "5 min"
           },
           "values-compass": {
@@ -221,11 +221,11 @@
       "safety": {
         "label": "Safety planning",
         "subtitle": "Crisis support and prevention",
-        "info": "Structured safety plans for crisis moments and relapse prevention. ideally completed with your therapist.",
+        "info": "Structured safety plans for crisis moments and relapse prevention. Ideally completed with your therapist.",
         "tools": {
           "crisis-plan": {
             "title": "Crisis coping plan",
-            "description": "Stanley-Brown safety plan. structured crisis support",
+            "description": "Stanley-Brown safety plan. Structured crisis support",
             "time": "15 min"
           },
           "relapse-prevention": {
@@ -238,11 +238,11 @@
       "session-prep": {
         "label": "Preparation",
         "subtitle": "Between-session awareness",
-        "info": "Prepare for your therapy sessions and reflect on your week. your therapist can see your session prep notes.",
+        "info": "Prepare for your therapy sessions and reflect on your week. Your therapist can see your session prep notes.",
         "tools": {
           "session-prep": {
             "title": "Session preparation",
-            "description": "Prepare notes for your next therapy session. therapist can see these",
+            "description": "Prepare notes for your next therapy session. Therapist can see these",
             "time": "5 min"
           },
           "weekly-reflection": {
@@ -275,11 +275,11 @@
       "quick": {
         "label": "Quick support",
         "subtitle": "Under 5 minutes",
-        "info": "Fast-access tools for moments when you need immediate support. breathing resets, focus timers, and burnout checks.",
+        "info": "Fast-access tools for moments when you need immediate support. Breathing resets, focus timers, and burnout checks.",
         "tools": {
           "reset": {
             "title": "2-minute reset",
-            "description": "Quick calm. breathing and grounding combined",
+            "description": "Quick calm. Breathing and grounding combined",
             "time": "2 min"
           },
           "focus-block": {
@@ -990,7 +990,7 @@
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "Something happens. an event, thought, or memory"
+        "description": "Something happens. An event, thought, or memory"
       },
       "anxiousThought": {
         "label": "Anxious thought",
@@ -1013,7 +1013,7 @@
     "tryTool": "Try a tool",
     "cycleRepeatsNote": "↻ The cycle repeats and intensifies over time",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeawayText": "Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. this is the basis of exposure therapy.",
+    "keyTakeawayText": "Avoidance provides short-term relief but long-term harm. Breaking the cycle means gradually facing fears instead of avoiding them. This is the basis of exposure therapy.",
     "tryThoughtChallengerBtn": "Try the Thought Challenger →",
     "howToSummary": "Anxiety feeds itself through a loop. Tap each stage to see what's happening and why it keeps going.",
     "howToSteps": [
@@ -1029,7 +1029,7 @@
       {
         "name": "All-or-nothing thinking",
         "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "fix": "Look for the middle ground. Most things exist on a spectrum."
       },
       {
         "name": "Catastrophising",
@@ -1257,7 +1257,7 @@
     "phonePlaceholder": "Phone",
     "serviceNamePlaceholder": "Name / Service",
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
+    "reasonsPlaceholder": "What matters most to you. People, goals, values...",
     "saved": "Plan saved!",
     "savedDesc": "Your crisis coping plan has been updated.",
     "sections": {
@@ -1352,7 +1352,7 @@
     "weekHighlights": "Week Highlights",
     "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
     "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
+    "emotionalTonePlaceholder": "Emotional tone of the week. E.g. anxious, more hopeful, exhausted…",
     "topicToExplore": "Topic to Explore",
     "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
     "questionsForTherapist": "Questions for Therapist",
@@ -1360,7 +1360,7 @@
     "save": "Save",
     "saved": "Session prep saved!",
     "digestHeading": "Pre-Session Digest",
-    "digestSubheading": "Prepare for your therapy session. your therapist can see these notes",
+    "digestSubheading": "Prepare for your therapy session. Your therapist can see these notes",
     "lastSaved": "Last saved {{time}}",
     "weekEventsLabel": "What happened this week?",
     "howFeltLabel": "How did you feel overall?",
@@ -1393,7 +1393,7 @@
     "intensity": "Intensity",
     "copingUsed": "Coping Used",
     "emptyState": "No triggers tracked yet",
-    "subtitle": "Log situations that trigger difficult emotions. helps identify patterns over time",
+    "subtitle": "Log situations that trigger difficult emotions. Helps identify patterns over time",
     "logTriggerBtn": "Log a trigger",
     "situationLabel": "What happened? (the situation)",
     "situationPlaceholder": "e.g. My manager gave critical feedback in front of the team",
@@ -1433,11 +1433,11 @@
     "title": "Weekly Reflection",
     "description": "Reflect on your week to build self-awareness.",
     "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
+    "winsPlaceholder": "Even small wins count. A good conversation, keeping a habit, feeling proud…",
     "challengesLabel": "Challenges",
     "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
     "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
+    "learningPlaceholder": "Not self-criticism. Just one honest learning…",
     "save": "Save",
     "saved": "Reflection saved!",
     "subheading": "Three prompts to close the week with intention",
@@ -1532,23 +1532,23 @@
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "description": "Not yet thinking about changing. Or feeling like change isn't possible."
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "description": "Aware change may be needed. But ambivalent or not yet committed."
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "description": "Getting ready. Building motivation and planning first steps."
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "description": "Actively making changes. Effort is high, support is critical."
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "description": "Sustaining progress. Managing setbacks and reinforcing new patterns."
       }
     },
     "save": "Save",
@@ -1736,16 +1736,16 @@
     "pause": "Pause",
     "start": "Start",
     "nextStep": "Next step",
-    "doneRate": "Done. rate how you feel",
+    "doneRate": "Done. Rate how you feel",
     "postRateTitle": "After: How intense is your distress now?",
     "saveFinish": "Save & finish",
     "saving": "Saving…",
     "sessionRecorded": "Session recorded",
-    "distressDropped": "Your distress dropped by {{points}} points. that's real regulation.",
+    "distressDropped": "Your distress dropped by {{points}} points. That's real regulation.",
     "savedGeneric": "Saved. Consistent practice builds regulation capacity over time.",
     "useAnotherTechnique": "Use another technique",
     "toastSaved": "TIPP session saved",
-    "toastSaveFailed": "Could not save. try again",
+    "toastSaveFailed": "Could not save. Try again",
     "howToSummary": "TIPP uses your body's physiology to bring down overwhelming emotion fast. Pick one technique and follow it through.",
     "howToSteps": [
       "Choose the technique that fits what you have available right now.",
@@ -1758,7 +1758,7 @@
     "title": "Attachment Styles",
     "description": "How you learned to connect in early life shapes your relationship patterns today. Awareness is the first step to change.",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeaway": "Attachment styles aren't fixed. With awareness and practice. often in therapy. you can develop \"earned secure\" attachment over time. Most people show a mix of styles depending on context.",
+    "keyTakeaway": "Attachment styles aren't fixed. With awareness and practice. Often in therapy. You can develop \"earned secure\" attachment over time. Most people show a mix of styles depending on context.",
     "styles": {
       "secure": {
         "name": "Secure",
@@ -1792,7 +1792,7 @@
       },
       "disorganised": {
         "name": "Disorganised",
-        "core": "Wants closeness but fears it. push-pull dynamic",
+        "core": "Wants closeness but fears it. Push-pull dynamic",
         "traits": [
           "Unpredictable in relationships",
           "Difficulty trusting others",
@@ -1813,7 +1813,7 @@
     "description": "Your nervous system has four automatic responses to perceived threat. None are \"wrong\". they're survival strategies.",
     "signsOf": "Signs of {{name}} response:",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeaway": "These responses are automatic. your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.",
+    "keyTakeaway": "These responses are automatic. Your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.",
     "tryTipp": "Try the TIPP Skill for regulation →",
     "responses": {
       "fight": {
@@ -1868,13 +1868,13 @@
     "title": "The Window of Tolerance",
     "description": "Your nervous system has a \"window\" where you can cope with stress. Outside this window, you become dysregulated.",
     "keyTakeawayLabel": "Key takeaway",
-    "keyTakeaway": "Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self care widen it. The goal isn't to never leave your window. it's to get back faster.",
+    "keyTakeaway": "Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self care widen it. The goal isn't to never leave your window. It's to get back faster.",
     "tryBreathing": "Try breathing & grounding exercises →",
     "zones": {
       "hyperarousal": {
         "name": "Hyperarousal",
         "position": "Above the window",
-        "description": "Too activated. fight/flight mode",
+        "description": "Too activated. Fight/flight mode",
         "signs": [
           "Anxiety, panic, rage",
           "Racing thoughts",
@@ -1886,19 +1886,19 @@
       "windowOfTolerance": {
         "name": "Window of Tolerance",
         "position": "Optimal zone",
-        "description": "Regulated. able to think, feel, and function",
+        "description": "Regulated. Able to think, feel, and function",
         "signs": [
           "Can process emotions",
           "Thinking clearly",
           "Connected to body",
           "Present in the moment"
         ],
-        "regulation": "This is where you want to be. the goal of regulation skills"
+        "regulation": "This is where you want to be. The goal of regulation skills"
       },
       "hypoarousal": {
         "name": "Hypoarousal",
         "position": "Below the window",
-        "description": "Shutdown. freeze/collapse mode",
+        "description": "Shutdown. Freeze/collapse mode",
         "signs": [
           "Numbness, flatness",
           "Disconnection, dissociation",
@@ -1925,12 +1925,12 @@
     "barelyNoticeable": "0. Barely noticeable",
     "overwhelming": "10. Overwhelming",
     "howItWorksLabel": "How urge surfing works:",
-    "howItWorksDesc": "You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.",
+    "howItWorksDesc": "You observe the urge like a wave. Without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.",
     "startSurf": "Start 15-min urge surf",
     "pause": "Pause",
     "resume": "Resume",
     "endEarly": "End early",
-    "postRateTitle": "After the wave. how intense is the urge now?",
+    "postRateTitle": "After the wave. How intense is the urge now?",
     "surfedFor": "You surfed for {{time}}. Rate your urge intensity now.",
     "gone": "0. Gone",
     "moveSlider": "Move the slider to rate how it feels now.",
@@ -1940,12 +1940,12 @@
     "intensityDropped": "Urge intensity dropped {{points}} points. That's your nervous system proving it can ride it out.",
     "stayedWithDiscomfort": "You stayed with the discomfort without acting on it. That is the practice.",
     "startNewSession": "Start a new session",
-    "toastSaved": "Session saved. well done",
+    "toastSaved": "Session saved. Well done",
     "toastSaveFailed": "Could not save",
     "prompts": {
       "p0": "The urge has started. Take a slow breath. You don't have to act on it.",
       "p1": "Notice where you feel this in your body. Is it tension? Heat? Restlessness? Just observe.",
-      "p2": "Urges are like waves. they build, peak, and pass. You are the shore, not the wave.",
+      "p2": "Urges are like waves. They build, peak, and pass. You are the shore, not the wave.",
       "p3": "Observe the urge without judging it. It is information, not a command.",
       "p4": "You're past the halfway point. Many urges peak between 5–10 minutes. Notice if it's shifting.",
       "p5": "You are not your urge. There is space between the feeling and the action. You are in that space."

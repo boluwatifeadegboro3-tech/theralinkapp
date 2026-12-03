@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ToolHowToCard } from '@/components/tools/ToolHowToCard';
 
 const DISTORTIONS = [
-  { name: 'All-or-nothing thinking', example: '"If I\'m not perfect, I\'m a total failure."', fix: 'Look for the middle ground. most things exist on a spectrum.' },
+  { name: 'All-or-nothing thinking', example: '"If I\'m not perfect, I\'m a total failure."', fix: 'Look for the middle ground. Most things exist on a spectrum.' },
   { name: 'Catastrophising', example: '"I made a mistake at work. I\'ll definitely get fired."', fix: 'Ask: "What\'s the most likely outcome?" not the worst.' },
   { name: 'Mind reading', example: '"They think I\'m boring and weird."', fix: 'You can\'t read minds. Check the evidence.' },
   { name: 'Fortune telling', example: '"This will definitely go wrong."', fix: 'Predictions aren\'t facts. What\'s happened in similar situations before?' },

@@ -49,7 +49,7 @@ const CONTEXT_QUESTION: Question = {
   id: 'context',
   question: 'Anything you\'d like us to know before you start?',
   isOpenText: true,
-  placeholder: 'Optional. share anything that would help us personalise your experience.',
+  placeholder: 'Optional. Share anything that would help us personalise your experience.',
 };
 
 // ─── THERAPIST QUESTION SET ───────────────────────────────────────────────────
@@ -62,8 +62,8 @@ export const THERAPIST_QUESTIONS: Question[] = [
     options: [
       { value: 'private_practice',  label: 'Independent / private practice' },
       { value: 'clinic_group',      label: 'Part of a clinic or group practice' },
-      { value: 'early_career',      label: 'Early career. building my caseload' },
-      { value: 'established',       label: 'Established. looking to grow or modernise' },
+      { value: 'early_career',      label: 'Early career. Building my caseload' },
+      { value: 'established',       label: 'Established. Looking to grow or modernise' },
       { value: 'group_programs',    label: 'Running group or workshop programs' },
       { value: 'exploring_tools',   label: 'Exploring tools for my clients' },
     ],
@@ -84,7 +84,7 @@ export const THERAPIST_QUESTIONS: Question[] = [
   {
     ...CONTEXT_QUESTION,
     question: 'Anything about your practice we should know?',
-    placeholder: "Optional. your modality, client focus, or what you're hoping to improve.",
+    placeholder: "Optional. Your modality, client focus, or what you're hoping to improve.",
   },
 ];
 

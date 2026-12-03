@@ -15,6 +15,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BreathingVisual } from '@/components/BreathingVisual';
 import { toast } from '@/hooks/use-toast';
+import { holdClockWhileHidden } from '@/lib/momentPractice';
 
 type Step = 'settle' | 'offload' | 'thinking' | 'plan' | 'parked';
 
@@ -59,7 +60,8 @@ export default function Overwhelmed() {
       setPhase(inCycle < 4 ? 'in' : 'out');
       if (remaining === 0) setStep('offload');
     }, 250);
-    return () => window.clearInterval(tick);
+    const release = holdClockWhileHidden(startedAt, () => Date.now());
+    return () => { window.clearInterval(tick); release(); };
   }, [step]);
 
   const update = (i: number, v: string) => {

@@ -146,8 +146,8 @@
     "clearSearch": "Clear search",
     "makePrivate": "Make private",
     "shareWithTherapist": "Share with therapist",
-    "sharedTapToMakePrivate": "Shared with therapist. tap to make private",
-    "privateTapToShare": "Private. tap to share with therapist",
+    "sharedTapToMakePrivate": "Shared with therapist. Tap to make private",
+    "privateTapToShare": "Private. Tap to share with therapist",
     "shared": "Shared",
     "private": "Private",
     "couldNotUpdateSharing": "Could not update sharing",
@@ -355,7 +355,7 @@
     "hello": "Hello"
   },
   "status": {
-    "checkedIn": "You can check in again any time today. moods change.",
+    "checkedIn": "You can check in again any time today. Moods change.",
     "notCheckedIn": "Start your day with a quick check in."
   },
   "riskWarning": {
@@ -562,9 +562,9 @@
     "titleShort": "Welcome back! 👋",
     "bodyShort": "We're glad you're here. Pick up right where you left off.",
     "titleMedium": "It's good to see you 💚",
-    "bodyMedium": "Life gets busy. no judgment. A small step today can make a difference.",
+    "bodyMedium": "Life gets busy. No judgment. A small step today can make a difference.",
     "titleLong": "We missed you 🌱",
-    "bodyLong": "Taking the first step back is the hardest part. and you just did it. Let's ease in gently.",
+    "bodyLong": "Taking the first step back is the hardest part. And you just did it. Let's ease in gently.",
     "daysSince": "It's been <1>{{days}} days</1> since your last check in. What feels right today?",
     "quickCheckIn": "Quick check in",
     "breathingExercise": "Breathing exercise",
@@ -576,11 +576,11 @@
     "welcomeBody": "Your personal mental wellness companion. Let's take a quick tour so you know your way around.",
     "letsGo": "Let's go",
     "dashboard": "Your Dashboard",
-    "dashboardBody": "Your home base. See your daily focus prompt, streak, and quick access to everything you need. all in one place.",
+    "dashboardBody": "Your home base. See your daily focus prompt, streak, and quick access to everything you need. All in one place.",
     "checkIn": "Daily Check-in",
     "checkInBody": "Rate your mood and stress each day. Just a few taps. Over time, this builds patterns your therapist can see too.",
     "support": "Between-session Support",
-    "supportBody": "Journal, chat with Thera, run clinical assessments, and use evidence-based therapeutic tools. all between your therapy sessions.",
+    "supportBody": "Journal, chat with Thera, run clinical assessments, and use evidence-based therapeutic tools. All between your therapy sessions.",
     "insights": "Progress Insights",
     "insightsBody": "See what's helping, what's changing and what keeps coming up in your life. A great thing to bring up in your next session.",
     "thera": "Chat with Thera",
@@ -604,9 +604,9 @@
     "welcomeBody": "Everything you need is organised in the sidebar. This quick tour shows you the key areas.",
     "letsGo": "Let's go",
     "dashboardTitle": "Your Dashboard at a Glance",
-    "dashboardBody": "See active clients, who needs attention, pending reflections, and upcoming sessions. all colour-coded for urgency.",
+    "dashboardBody": "See active clients, who needs attention, pending reflections, and upcoming sessions. All colour-coded for urgency.",
     "clientTitle": "Client Workspace",
-    "clientBody": "Select any client to see their overview, session prep, notes, and between sessions activity. all in one place.",
+    "clientBody": "Select any client to see their overview, session prep, notes, and between sessions activity. All in one place.",
     "activityTitle": "Between sessions Tracking",
     "activityBody": "Inside each client's workspace, the Activity tab shows check ins, reflections, and engagement metrics at a glance.",
     "prepTitle": "Session Prep & Notes",
@@ -686,11 +686,11 @@
     }
   },
   "moodGoal.hitTitle": "You hit your mood goal! 🎉",
-  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
+  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. That's at or above your target of {{goalTarget}}.",
   "moodGoal.keepGoal": "Keep my goal",
   "moodGoal.raiseGoal": "Raise it to {{value}}",
   "moodGoal.progressTitle": "Progress isn't always linear",
-  "moodGoal.progressSubtitle": "And that's okay. every week is different.",
+  "moodGoal.progressSubtitle": "And that's okay. Every week is different.",
   "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
   "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
   "moodGoal.checkInsThisWeek": "{{count}} check in(s) this week",
@@ -699,7 +699,7 @@
   "moodGoal.breathOf": "Breath {{current}} of {{total}}",
   "moodGoal.whatFeltHard": "What felt hard this week?",
   "moodGoal.optional": "(optional)",
-  "moodGoal.noJudgment": "No judgment. just notice...",
+  "moodGoal.noJudgment": "No judgment. Just notice...",
   "moodGoal.whatHelped": "What's one small thing that helped?",
   "moodGoal.smallestThing": "Even the smallest thing counts...",
   "moodGoal.keepTrying": "Keep trying. I've got this",
@@ -729,7 +729,7 @@
   "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
   "promo.shareLink": "Share Link",
   "therapistBanner.title": "Your Therapist Console is ready",
-  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
+  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. All in one place.",
   "therapistBanner.openConsole": "Open Therapist Console",
   "weekly.title": "This week at a glance",
   "weekly.checkIns": "{{count}} check in(s)",
@@ -1118,7 +1118,7 @@
         },
         "grief_moment": {
           "title": "A grief moment",
-          "detail": "A quiet ritual for what you are carrying. no fixing required.",
+          "detail": "A quiet ritual for what you are carrying. No fixing required.",
           "cta": "Open grief moment"
         },
         "far_away": {
@@ -2465,8 +2465,8 @@
     "delete": "Delete",
     "moodOutOf10": "{{value}}/10",
     "noWrittenReflection": "No written reflection on this entry.",
-    "sharedWithTherapist": "Shared with therapist. tap to make private",
-    "privateShareToggle": "Private. tap to share with therapist"
+    "sharedWithTherapist": "Shared with therapist. Tap to make private",
+    "privateShareToggle": "Private. Tap to share with therapist"
   },
   "memoryJournalPrompts": {
     "theraSuggests": "Thera suggests",
@@ -2766,7 +2766,7 @@
       "arrived": {
         "eyebrow": "Step 1 of 3 · about a minute",
         "title": "What landed today?",
-        "helper": "One thing. small or big. that you're carrying out of today.",
+        "helper": "One thing. Small or big. That you're carrying out of today.",
         "placeholder": "A meeting that drained me. A laugh I needed. Something a friend said…"
       },
       "soft": {
@@ -3102,7 +3102,7 @@
     "theraSuggests": "Thera suggests",
     "hide": "Hide",
     "dismissAria": "Dismiss suggestions",
-    "themePrompt": "You've been circling {{theme}} lately. what's underneath it?",
+    "themePrompt": "You've been circling {{theme}} lately. What's underneath it?",
     "factPrompt": "What's alive for you around {{subject}} today?"
   },
   "progressStory": {

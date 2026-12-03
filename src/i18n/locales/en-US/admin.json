@@ -487,7 +487,7 @@
     "noDataInRange": "No data in this range.",
     "suppressed": "<5 (hidden)",
     "countPct": "{{count}} · {{pct}}%",
-    "privacyTitle": "You're only seeing group totals. never individual people.",
+    "privacyTitle": "You're only seeing group totals. Never individual people.",
     "privacyDescription": "Any group with fewer than 5 people in it is hidden, so no one can be identified.",
     "intro": "A snapshot of who's using Theralink and how they're feeling, grouped by age, location, and what they're working on.",
     "checkInsInWindow": "{{count}} check ins in this window",
@@ -501,10 +501,10 @@
     "feelingHeading": "How people are feeling, by location",
     "feelingDescription": "Average mood score (1 = low, 10 = high) for each location with enough check ins to show.",
     "noData": "No data.",
-    "moodSuppressed": "Fewer than 5. hidden",
+    "moodSuppressed": "Fewer than 5. Hidden",
     "moodScore": "{{avg}} out of 10 ({{count}} people)",
     "signedUpHeading": "Who has signed up overall",
-    "signedUpDescription": "The makeup of every person who's joined Theralink since launch. useful for understanding who the product reaches."
+    "signedUpDescription": "The makeup of every person who's joined Theralink since launch. Useful for understanding who the product reaches."
   },
   "earlyAccessTab": {
     "title": "Early Access Waitlist",
@@ -545,7 +545,7 @@
     "conversionInsight_one": "{{completed}} of {{total}} person who started signing up actually finished. that's {{pct}} out of every 100.",
     "conversionInsight_other": "{{completed}} of {{total}} people who started signing up actually finished. that's {{pct}} out of every 100.",
     "stepInsight": "Most people drop off at \"{{step}}\". {{pct}} out of every 100 stop there. That's the step worth fixing first.",
-    "noDropOffs": "Every step is converting well. no major drop-offs to fix right now.",
+    "noDropOffs": "Every step is converting well. No major drop-offs to fix right now.",
     "heading": "Who signs up, who drops off",
     "range7": "Last 7 days",
     "range14": "Last 14 days",

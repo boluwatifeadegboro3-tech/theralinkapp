@@ -61,7 +61,7 @@ export function InviteMyTherapistCard({ compact = false }: { compact?: boolean }
     }
     toast({
       title: data?.emailSent === true ? 'Invitation emailed again' : 'Invitation saved, email not sent',
-      description: data?.emailSent === true ? "We'll let you know when they join." : 'The email could not be sent. Your invitation is saved; review your signed agreement for the joining link.',
+      description: data?.emailSent === true ? "We'll let you know when they join." : 'The email could not be sent. Your invitation is saved; please check their email address and try again.',
       variant: data?.emailSent === true ? 'default' : 'destructive',
     });
     void load();

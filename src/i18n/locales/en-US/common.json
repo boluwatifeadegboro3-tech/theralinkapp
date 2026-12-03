@@ -306,7 +306,7 @@
     },
     "progress": {
       "title": "Progress & Insights",
-      "description": "View mood trends, check in consistency, and personalized insights from your daily reflections. your private wellness progress over time."
+      "description": "View mood trends, check in consistency, and personalized insights from your daily reflections. Your private wellness progress over time."
     }
   },
   "contactPage": {
@@ -371,7 +371,7 @@
       },
       "skillLibrary": {
         "title": "Skill Library",
-        "description": "Evidence-based grounding, breathing, and cognitive reframing exercises. anytime."
+        "description": "Evidence-based grounding, breathing, and cognitive reframing exercises. Anytime."
       },
       "guidedTracks": {
         "title": "Guided Tracks",
@@ -391,7 +391,7 @@
       },
       "myProgress": {
         "title": "My Progress",
-        "description": "Visualise your emotional journey. streaks, mood trends, and milestones."
+        "description": "Visualise your emotional journey. Streaks, mood trends, and milestones."
       },
       "reflections": {
         "title": "Reflections",
@@ -449,12 +449,12 @@
     "signIn": "Sign In",
     "dashboard": "Dashboard",
     "heroBadge": "Join Our Verified Therapist Network",
-    "heroTitle": "Help people heal. on your terms.",
+    "heroTitle": "Help people heal. On your terms.",
     "heroSubtitle": "Join Theralink's professional network and support clients between sessions with evidence-based tools, AI-powered session prep, and in real time emotional insights.",
     "joinedByTherapists": "Joined by therapists across 30+ countries",
     "applicationUnderReview": "Application Under Review",
     "reviewingCredentials": "We're reviewing your credentials. You'll hear from us within usually within minutes, up to 24 hours via email.",
-    "keepEyeOnInbox": "Keep an eye on your inbox. we'll notify you as soon as a decision is made.",
+    "keepEyeOnInbox": "Keep an eye on your inbox. We'll notify you as soon as a decision is made.",
     "continueAsUser": "Continue using Theralink as a user",
     "applicationApproved": "Application Approved",
     "welcomeToNetwork": "Welcome to the network! 🎉",
@@ -580,8 +580,8 @@
     },
     "context": {
       "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalize your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "placeholder": "Optional. Share anything that would help us personalize your experience.",
+      "therapistPlaceholder": "Optional. Tell us about your practice, client base, or goals."
     }
   },
   "lensToggle": {
