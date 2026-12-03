@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { UserPlus, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SupportLink } from '@/components/shared/SupportLink';
+import { WhatYourTherapistSees } from '@/components/connection/WhatYourTherapistSees';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
 
@@ -372,9 +373,7 @@ export default function Invitation() {
                   <p className="text-sm text-foreground italic">"{ui.invite.message}"</p>
                 </div>
               )}
-              <p className="text-xs text-muted-foreground text-center">
-                {t('invitationPage.acceptDisclaimer')}
-              </p>
+              <WhatYourTherapistSees />
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">
                   {ui.kind === 'busy' ? <><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}

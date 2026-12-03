@@ -1,4 +1,5 @@
 import { BrandLoader } from '@/components/BrandLoader';
+import { WhatYourTherapistSees } from '@/components/connection/WhatYourTherapistSees';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Send } from 'lucide-react';
@@ -124,6 +125,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
           <p className="text-xs text-muted-foreground bg-muted/50 rounded-lg p-3">
             {t('profilePage.request.gateNotice', { name: therapistName })}
           </p>
+          <WhatYourTherapistSees compact />
 
           <div className="space-y-1.5">
             <Label htmlFor="intake-age" className="text-sm font-medium">{t('dashboard:intakeForm.age.label', 'Your age')}</Label>

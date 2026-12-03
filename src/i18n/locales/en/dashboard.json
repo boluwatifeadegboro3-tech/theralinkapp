@@ -3699,5 +3699,11 @@
     "subtitle": "Short guided help for common hard moments. You're not alone in any of them.",
     "captureTitle": "Capture a moment",
     "captureBody": "A feeling, something that happened, a thought, or something you're proud of."
+  },
+  "connectSharing": {
+    "title": "What your therapist will see",
+    "sees": "Your check-ins, writing and practices from today onwards. Anything you mark private stays private.",
+    "neverSees": "Nothing from before today unless you choose to share it, and never your conversations with Thera.",
+    "stop": "You can disconnect at any time, and sharing stops straight away."
   }
 }

@@ -146,7 +146,10 @@ Deno.serve(async (req) => {
       if (consentDenied) return consentDenied;
     }
 
-    const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+    // Never earlier than the connection: therapists see from that day onwards.
+    const ninetyDaysAgo = Date.now() - 90 * 24 * 60 * 60 * 1000;
+    const connectedAt = relationship?.connected_at ? Date.parse(relationship.connected_at) : NaN;
+    const since = new Date(Number.isFinite(connectedAt) ? Math.max(ninetyDaysAgo, connectedAt) : ninetyDaysAgo).toISOString();
 
     let profile: any = null;
     let checkIns: any[] = [];
