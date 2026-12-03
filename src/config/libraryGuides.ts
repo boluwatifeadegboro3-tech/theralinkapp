@@ -1167,7 +1167,13 @@ for (const guide of LIBRARY_GUIDES) {
     { heading: 'In everyday life', body: depth.everyday },
     { heading: 'When to look for more support', body: depth.support },
   );
-  guide.minutes = Math.max(guide.minutes, 5);
+}
+
+// Reading time comes from the words actually on the page (about 200 words a
+// minute), so a short read is never labelled as a long one.
+for (const guide of LIBRARY_GUIDES) {
+  const words = [guide.summary, ...guide.sections.flatMap((sec) => [sec.heading, sec.body])].join(' ').split(/\s+/).filter(Boolean).length;
+  guide.minutes = Math.max(1, Math.round(words / 200));
 }
 
 /**
