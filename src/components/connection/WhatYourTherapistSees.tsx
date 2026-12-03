@@ -1,12 +1,37 @@
 import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, Unplug } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { supabase } from '@/integrations/supabase/client';
+
+/**
+ * Saves the "also share what I've written before today" choice. The database
+ * applies it once, when the connection becomes active (which may be later,
+ * when the therapist accepts), then clears it.
+ */
+export async function saveShareHistoryChoice(userId: string, share: boolean): Promise<boolean> {
+  // Never blocks connecting: if saving fails, the default (not shared) stands
+  // and earlier entries can still be shared later from My therapist.
+  try {
+    const { error } = await supabase
+      .from('user_preferences')
+      .upsert({ user_id: userId, share_history_on_connect: share } as never, { onConflict: 'user_id' });
+    return !error;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Said the same way everywhere a client connects to a therapist (invite link,
  * code, onboarding, inviting their own therapist), so nobody connects without
  * knowing what is shared. Matches the sharing rule: from connection onwards.
  */
-export function WhatYourTherapistSees({ compact = false }: { compact?: boolean }) {
+export function WhatYourTherapistSees({ compact = false, shareHistory, onShareHistoryChange }: {
+  compact?: boolean;
+  /** When given, shows the optional "also share what I've written before today" choice (off by default). */
+  shareHistory?: boolean;
+  onShareHistoryChange?: (share: boolean) => void;
+}) {
   const { t } = useTranslation('dashboard');
   const rows = [
     { icon: Eye, text: t('connectSharing.sees', 'Your check-ins, writing and practices from today onwards. Anything you mark private stays private.') },
@@ -26,6 +51,22 @@ export function WhatYourTherapistSees({ compact = false }: { compact?: boolean }
           </li>
         ))}
       </ul>
+      {onShareHistoryChange && (
+        <div className="mt-3 flex items-start gap-2.5 border-t border-border pt-3">
+          <Checkbox
+            id="share-history-on-connect"
+            checked={!!shareHistory}
+            onCheckedChange={(v) => onShareHistoryChange(v === true)}
+            className="mt-0.5"
+          />
+          <label htmlFor="share-history-on-connect" className="cursor-pointer text-[13px] leading-5 text-foreground">
+            {t('connectSharing.alsoShareHistory', "Also share what I've written before today")}
+            <span className="block text-muted-foreground">
+              {t('connectSharing.alsoShareHistoryHint', 'Helps your therapist understand you faster. Private entries and Thera chats stay private. You can change this later from My therapist.')}
+            </span>
+          </label>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { BrandLoader } from '@/components/BrandLoader';
-import { WhatYourTherapistSees } from '@/components/connection/WhatYourTherapistSees';
+import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
+import { useAuth } from '@/lib/auth';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Send } from 'lucide-react';
@@ -56,6 +57,8 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
   const [message, setMessage] = useState('');
   const [form, setForm] = useState<IntakeFormState>(BLANK);
   const [submitting, setSubmitting] = useState(false);
+  const [shareHistory, setShareHistory] = useState(false);
+  const { user: me } = useAuth();
 
   const update = (field: keyof IntakeFormState, value: string | boolean) =>
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -76,6 +79,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
     }
     setSubmitting(true);
     try {
+      if (me) await saveShareHistoryChoice(me.id, shareHistory);
       const { data, error } = await supabase.rpc('submit_client_request_with_intake' as never, {
         _therapist_user_id: therapistUserId,
         _message: message.trim() || null,
@@ -125,7 +129,7 @@ export function RequestConnectionDialog({ open, onOpenChange, therapistUserId, t
           <p className="text-xs text-muted-foreground bg-muted/50 rounded-lg p-3">
             {t('profilePage.request.gateNotice', { name: therapistName })}
           </p>
-          <WhatYourTherapistSees compact />
+          <WhatYourTherapistSees compact shareHistory={shareHistory} onShareHistoryChange={setShareHistory} />
 
           <div className="space-y-1.5">
             <Label htmlFor="intake-age" className="text-sm font-medium">{t('dashboard:intakeForm.age.label', 'Your age')}</Label>
