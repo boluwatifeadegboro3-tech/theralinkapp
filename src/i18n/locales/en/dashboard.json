@@ -1813,8 +1813,8 @@
         "actionLabel": "Open tasks"
       },
       "workspace": {
-        "title": "Workspace",
-        "body": "Your control room for each client. Pick a client, then prep for sessions, write notes, set goals, and Assign or Suggest something. Before anything is sent you see exactly what they will get. The Activity tab is the history of everything you have sent and what they completed.",
+        "title": "Notes and plan",
+        "body": "Open any client, then Notes and plan: prep for sessions, write notes, set goals, and assign or suggest something. You see exactly what they will get before anything is sent.",
         "actionLabel": "Open workspace"
       },
       "insights": {
@@ -3699,5 +3699,11 @@
     "subtitle": "Short guided help for common hard moments. You're not alone in any of them.",
     "captureTitle": "Capture a moment",
     "captureBody": "A feeling, something that happened, a thought, or something you're proud of."
+  },
+  "connectSharing": {
+    "title": "What your therapist will see",
+    "sees": "Your check-ins, writing and practices from today onwards. Anything you mark private stays private.",
+    "neverSees": "Nothing from before today unless you choose to share it, and never your conversations with Thera.",
+    "stop": "You can disconnect at any time, and sharing stops straight away."
   }
 }

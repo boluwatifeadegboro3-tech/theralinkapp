@@ -315,7 +315,8 @@
         "safety": "Safety considerations",
         "goals": "Goals for therapy"
       }
-    }
+    },
+    "notesAndPlan": "Notes and plan"
   },
   "invitationsPage": {
     "pageTitle": "My invitations · Theralink",

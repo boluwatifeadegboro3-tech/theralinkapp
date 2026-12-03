@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, MessageCircle, LogOut, BookMarked } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, UserCircle, Inbox, Bell, MessageCircle, LogOut, BookMarked } from 'lucide-react';
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { useAuth } from '@/lib/auth';
 
@@ -55,7 +55,6 @@ const mainGroups: { id: string; labelKey: string; label: string; items: SidebarI
   ] },
   { id: 'clients', labelKey: 'therapistSidebar.groups.clientWork', label: 'Clients', items: [
     { key: 'clients', labelKey: 'therapistSidebar.items.clients', icon: Users, tourId: 'therapist-clients' },
-    { key: 'workspace', labelKey: 'therapistSidebar.items.workspace', icon: ClipboardEdit, tourId: 'therapist-workspace' },
     { key: 'tasks', labelKey: 'therapistSidebar.items.tasks', icon: CheckSquare, tourId: 'therapist-tasks' },
     { key: 'saved', labelKey: 'therapistSidebar.items.saved', icon: BookMarked, tourId: 'therapist-saved' },
   ] },
