@@ -4,6 +4,15 @@ import { useAuth } from '@/lib/auth';
 import { saveToolEntry } from '@/lib/toolEntry';
 import { toast } from '@/hooks/use-toast';
 
+let guestNoticeShown = false;
+
+/** Tell a signed-out visitor once per visit that writing isn't kept; never block them. */
+export function noteGuestWritingNotSaved(message: string) {
+  if (guestNoticeShown) return;
+  guestNoticeShown = true;
+  toast({ title: message });
+}
+
 /** Keep writing on screen when a save fails, and never announce an unsaved entry as saved. */
 export function useMomentWritingSave(toolType: string) {
   const { user } = useAuth();
@@ -14,9 +23,11 @@ export function useMomentWritingSave(toolType: string) {
     if (busy.current) return false;
     const written = Object.fromEntries(Object.entries(entryData).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v));
     if (!Object.keys(written).length) return true;
+    // Moments are open to everyone. Without an account the exercise still
+    // carries on; the words just are not kept anywhere.
     if (!user?.id) {
-      toast({ title: t('newMoments.signInToSave', 'Sign in to save your writing. Your words are still here.') });
-      return false;
+      noteGuestWritingNotSaved(t('newMoments.notSavedGuest', "Carry on. Your words aren't saved because you're not signed in."));
+      return true;
     }
     busy.current = true;
     setSaving(true);

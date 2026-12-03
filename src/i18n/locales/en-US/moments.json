@@ -884,7 +884,8 @@
     "secondsRemaining": "{{count}} seconds",
     "saveFailed": "Your words are still here. Saving failed; please try again.",
     "signInToSave": "Sign in to save your writing. Your words are still here.",
-    "next": "Next"
+    "next": "Next",
+    "notSavedGuest": "Carry on. Your words aren't saved because you're not signed in."
   },
   "racing_heart": {
     "headingPlain": "Your heart is racing.",
