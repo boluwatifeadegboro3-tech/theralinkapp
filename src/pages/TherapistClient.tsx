@@ -5,7 +5,7 @@ import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar, CheckCircle2, AlertTriangle, BookOpen, Target, Brain, FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart } from 'lucide-react';
+import { ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar, CheckCircle2, AlertTriangle, BookOpen, Target, Brain, FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart, ClipboardEdit } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -701,10 +701,18 @@ export default function TherapistClient() {
               )}
             </div>
           </div>
-          <Button onClick={handleGenerateSessionPrep} disabled={prepLoading}>
-            <Brain className="h-4 w-4 mr-2" />
-            {prepLoading ? t('clientDetail.generating') : t('clientDetail.sessionPrep')}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {/* Workspace (notes, plan, prep, what you've sent) lives here,
+                for this client, instead of as a separate menu item. */}
+            <Button variant="outline" onClick={() => navigate(`/therapist?tab=workspace&client=${encodeURIComponent(clientId ?? '')}`)}>
+              <ClipboardEdit className="h-4 w-4 mr-2" aria-hidden="true" />
+              {t('clientDetail.notesAndPlan', 'Notes and plan')}
+            </Button>
+            <Button onClick={handleGenerateSessionPrep} disabled={prepLoading}>
+              <Brain className="h-4 w-4 mr-2" />
+              {prepLoading ? t('clientDetail.generating') : t('clientDetail.sessionPrep')}
+            </Button>
+          </div>
         </div>
       </header>
 

@@ -1813,8 +1813,8 @@
         "actionLabel": "Open tasks"
       },
       "workspace": {
-        "title": "Workspace",
-        "body": "Your control room for each client. Pick a client, then prep for sessions, write notes, set goals, and Assign or Suggest something. Before anything is sent you see exactly what they will get. The Activity tab is the history of everything you have sent and what they completed.",
+        "title": "Notes and plan",
+        "body": "Open any client, then Notes and plan: prep for sessions, write notes, set goals, and assign or suggest something. You see exactly what they will get before anything is sent.",
         "actionLabel": "Open workspace"
       },
       "insights": {
