@@ -2511,7 +2511,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2527,7 +2527,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -2548,7 +2548,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2560,7 +2560,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2581,7 +2581,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2614,7 +2614,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2622,7 +2622,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2662,11 +2662,11 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2699,7 +2699,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2711,7 +2711,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2732,7 +2732,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2765,7 +2765,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2773,7 +2773,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2813,7 +2813,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2846,7 +2846,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2858,7 +2858,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2879,7 +2879,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2912,7 +2912,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2920,7 +2920,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2972,7 +2972,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "switching-off-after-work",
@@ -3046,7 +3046,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3058,7 +3058,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       }
@@ -3078,11 +3078,11 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3090,7 +3090,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3127,11 +3127,11 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3148,11 +3148,11 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3164,7 +3164,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3192,7 +3192,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3224,7 +3224,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -3249,7 +3249,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3257,7 +3257,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -3270,7 +3270,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3286,7 +3286,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 3
+            "sectionIndex": 0
           },
           {
             "guideId": "learning-to-slow-down",
@@ -5365,7 +5365,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -5378,7 +5378,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5407,7 +5407,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -5424,7 +5424,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -5487,7 +5487,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -5504,7 +5504,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -5525,7 +5525,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -5655,7 +5655,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5663,11 +5663,11 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5688,7 +5688,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -5701,7 +5701,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -5713,7 +5713,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -5791,16 +5791,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "anxiety-body",
-            "sectionIndex": 4
-          },
-          {
             "guideId": "avoidance-and-exposure",
             "sectionIndex": 4
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -5876,7 +5872,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5884,7 +5880,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -5897,7 +5893,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6013,7 +6009,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6021,7 +6017,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6038,7 +6034,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "anxiety-body",
@@ -6050,7 +6046,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -6159,7 +6155,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6180,7 +6176,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6221,7 +6217,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6233,7 +6229,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -6246,7 +6242,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -6258,7 +6254,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -6279,7 +6275,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -6300,7 +6296,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6397,7 +6393,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6543,7 +6539,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6614,7 +6610,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6859,7 +6855,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6884,7 +6880,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -6901,7 +6897,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6922,7 +6918,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6935,7 +6931,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6964,7 +6960,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
@@ -7006,7 +7002,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -7040,7 +7036,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -7077,7 +7073,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "panic-attacks",
@@ -7102,7 +7098,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "panic-attacks",
@@ -7123,7 +7119,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7131,7 +7127,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7176,7 +7172,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "anxiety-body",
@@ -7197,7 +7193,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
@@ -7218,7 +7214,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7226,7 +7222,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7271,7 +7267,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           }
         ]
       },
@@ -7280,7 +7276,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
@@ -7305,7 +7301,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7329,7 +7325,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7337,7 +7333,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7350,7 +7346,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7371,7 +7367,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
@@ -7392,7 +7388,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7400,7 +7396,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7437,7 +7433,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7458,7 +7454,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
@@ -7483,7 +7479,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7491,7 +7487,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7519,7 +7515,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7532,7 +7528,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7553,7 +7549,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
@@ -7574,7 +7570,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7582,7 +7578,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7610,7 +7606,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -7631,7 +7627,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -7644,7 +7640,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
@@ -7665,7 +7661,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7673,7 +7669,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -7718,7 +7714,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -7731,7 +7727,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
@@ -7752,7 +7748,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7760,7 +7756,7 @@
           },
           {
             "guideId": "panic-attacks",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -8333,7 +8329,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -8399,7 +8395,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -8428,7 +8424,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -8461,7 +8457,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -8494,7 +8490,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -8523,7 +8519,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -8589,7 +8585,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -8638,7 +8634,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -8708,7 +8704,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -8754,7 +8750,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -8841,7 +8837,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -8923,7 +8919,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -8960,7 +8956,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -8985,7 +8981,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9048,7 +9044,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
@@ -9064,11 +9060,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -9456,7 +9448,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -9489,7 +9481,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -9518,7 +9510,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -9555,7 +9547,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -9588,7 +9580,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -9621,7 +9613,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -9670,7 +9662,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -9699,7 +9691,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -9736,7 +9728,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
@@ -9769,7 +9761,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -9813,7 +9805,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -9872,7 +9864,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -9930,7 +9922,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -10078,7 +10070,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -10115,7 +10107,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -10157,7 +10149,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -10182,7 +10174,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -10257,7 +10249,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -10282,7 +10274,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -10363,7 +10355,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -10396,7 +10388,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -10421,7 +10413,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -10450,7 +10442,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -10463,7 +10455,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
@@ -10511,7 +10503,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -10536,7 +10528,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -10565,7 +10557,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
@@ -14484,7 +14476,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14508,7 +14500,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14529,7 +14521,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14550,7 +14542,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14575,11 +14567,11 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14607,7 +14599,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14624,7 +14616,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14632,7 +14624,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14653,11 +14645,11 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -14666,7 +14658,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14674,7 +14666,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14781,7 +14773,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14852,7 +14844,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -14864,7 +14856,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -21228,7 +21220,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21257,7 +21249,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21282,7 +21274,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21299,7 +21291,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21370,7 +21362,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21410,7 +21402,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -21435,7 +21427,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -21544,7 +21536,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21590,10 +21582,6 @@
           {
             "guideId": "low-mood-action",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 4
           }
         ]
       },
@@ -21635,7 +21623,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -21656,7 +21644,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -21665,7 +21653,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
@@ -21698,7 +21686,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21730,7 +21718,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21776,7 +21764,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -21793,7 +21781,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21814,7 +21802,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21926,7 +21914,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
@@ -21997,7 +21985,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22058,7 +22046,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -22096,7 +22084,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22121,7 +22109,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22200,7 +22188,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22225,7 +22213,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22275,7 +22263,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22284,10 +22272,6 @@
           {
             "guideId": "low-mood-action",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 2
           }
         ]
       },
@@ -22325,7 +22309,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22399,7 +22383,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
@@ -22445,7 +22429,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
@@ -22583,7 +22567,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22678,7 +22662,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22765,7 +22749,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22856,7 +22840,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22865,10 +22849,6 @@
           {
             "guideId": "movement-and-mood",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -22892,7 +22872,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -22947,7 +22927,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -23004,7 +22984,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -23029,7 +23009,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -23038,7 +23018,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -23129,7 +23109,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -23169,7 +23149,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -23220,7 +23200,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -25013,7 +24993,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25038,7 +25018,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25050,7 +25030,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25075,7 +25055,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25104,7 +25084,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25133,7 +25113,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25154,7 +25134,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25187,7 +25167,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25211,7 +25191,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25244,7 +25224,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25273,7 +25253,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25306,7 +25286,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25339,7 +25319,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25372,7 +25352,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25388,7 +25368,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25401,7 +25381,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25449,11 +25429,11 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25523,7 +25503,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           }
         ]
       },
@@ -25552,7 +25532,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -25577,7 +25557,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25610,7 +25590,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25640,10 +25620,6 @@
           {
             "guideId": "defusion-values",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
           }
         ]
       }
@@ -25659,7 +25635,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25692,7 +25668,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25725,7 +25701,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25742,10 +25718,6 @@
           {
             "guideId": "defusion-values",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
           }
         ]
       },
@@ -25754,7 +25726,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25787,7 +25759,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25820,7 +25792,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25853,7 +25825,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25905,7 +25877,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25930,7 +25902,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25955,7 +25927,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26037,7 +26009,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -26058,15 +26030,15 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
             "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "worry-vs-problem-solving",
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26091,7 +26063,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26131,7 +26103,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -26152,7 +26124,7 @@
         "readings": [
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26197,7 +26169,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26226,7 +26198,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26251,7 +26223,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26263,7 +26235,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -26288,7 +26260,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -26325,7 +26297,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           }
         ]
       }
@@ -26390,7 +26362,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26419,7 +26391,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26453,10 +26425,6 @@
           {
             "guideId": "overthinking-exhaustion",
             "sectionIndex": 4
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -26506,7 +26474,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -26583,7 +26551,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26612,7 +26580,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26649,7 +26617,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           }
         ]
       },
@@ -26739,7 +26707,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26772,7 +26740,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           }
         ]
       },
@@ -26797,7 +26765,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -26822,7 +26790,7 @@
           },
           {
             "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -31904,7 +31872,7 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31912,15 +31880,15 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -31929,7 +31897,7 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31941,11 +31909,11 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -31958,15 +31926,15 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -31990,11 +31958,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32031,15 +31999,15 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -32048,11 +32016,11 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32084,11 +32052,7 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "racing-mind-at-night",
@@ -32113,11 +32077,7 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "after-a-bad-night",
@@ -32125,15 +32085,11 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -32146,11 +32102,11 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32174,7 +32130,7 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -32182,15 +32138,15 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -32203,15 +32159,15 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32224,15 +32180,15 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32256,15 +32212,15 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32281,15 +32237,15 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32314,15 +32270,15 @@
         "readings": [
           {
             "guideId": "sleep",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "after-a-bad-night",
@@ -32396,7 +32352,7 @@
           },
           {
             "guideId": "sleep",
-            "sectionIndex": 4
+            "sectionIndex": 0
           },
           {
             "guideId": "racing-mind-at-night",
