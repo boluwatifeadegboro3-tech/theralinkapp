@@ -36,30 +36,30 @@ const TECHNIQUES: {
     letter: 'T',
     label: 'Temperature',
     icon: Thermometer,
-    tagline: 'Cool your nervous system fast',
+    tagline: 'Cool water to slow things down',
     color: 'text-blue-500',
     steps: [
-      'Fill a bowl with cold water or hold an ice pack.',
-      'Take a deep breath and hold it (if comfortable).',
-      'Submerge your face in cold water for 30 seconds, OR hold the ice pack to your face/wrists.',
-      'Focus on the physical sensation. Cold overrides emotional intensity.',
-      'Repeat 2–3 times as needed.',
+      "First, a check: skip this technique if you have a heart condition, low blood pressure, an eating disorder, or a condition affected by cold, unless your doctor has said it is safe.",
+      "Fill a bowl with cool water, or use a cool, damp cloth or a cold pack wrapped in a cloth.",
+      "Lean forward and hold the cool water or cloth to your face, around your eyes and cheeks, for 15 to 30 seconds. Keep breathing normally; there is no need to hold your breath.",
+      "Notice the cool sensation. For many people it slows the heart and takes the edge off strong emotion.",
+      "Rest, then repeat once or twice if it helps.",
     ],
     hasDuration: false,
   },
   {
     id: 'intense-exercise',
     letter: 'I',
-    label: 'Intense Exercise',
+    label: 'Intense exercise',
     icon: Zap,
     tagline: 'Burn off emotional energy',
     color: 'text-orange-500',
     steps: [
-      'Choose an intense movement: jumping jacks, running in place, push-ups, or climbing stairs fast.',
-      'Go as hard as you can for 20 minutes. Or at least 5 minutes if 20 is not possible.',
-      'Focus on your breath and body, not the emotion.',
-      'After: slow down gradually, stretch, drink water.',
-      'Notice how your emotional intensity has shifted.',
+      "Choose a movement that feels safe for your body: brisk walking, climbing stairs, dancing, or running on the spot.",
+      "Move briskly enough that your heart rate rises, for a few minutes or up to 20 if comfortable.",
+      "Focus on your breath and body, not the emotion.",
+      "Afterwards, slow down gradually, stretch and drink some water.",
+      "Stop straight away if you feel chest pain, faintness or unusual breathlessness, and seek medical help if it does not settle.",
     ],
     hasDuration: true,
     durationSeconds: 300,
@@ -345,7 +345,7 @@ export function TIPPSkillTool() {
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
                 <Wind className="h-5 w-5 text-primary" />
-                {t('tippSkillTool.title', 'TIPP Skill. DBT Regulation')}
+                {t('tippSkillTool.title', 'TIPP skill')}
               </CardTitle>
               <p className="text-sm text-muted-foreground mt-1">
                 {t('tippSkillTool.description', "TIPP targets your body's physiology to quickly reduce overwhelming emotions. Choose a technique.")}

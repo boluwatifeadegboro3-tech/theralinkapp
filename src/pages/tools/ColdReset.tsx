@@ -123,7 +123,10 @@ export default function ColdReset() {
           <div className="w-full space-y-3 text-center">
             <h1 className="font-display text-2xl text-foreground">Cold reset</h1>
             <p className="text-sm text-muted-foreground mb-4">
-              Cold slows your heart rate within seconds. Three short steps, about two minutes.
+              {t('coldReset.intro', 'Cool water can slow your heart rate and take the edge off. Three short steps, about two minutes.')}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {t('coldReset.caution', 'Skip the cold steps if you have a heart condition, low blood pressure, an eating disorder or a condition affected by cold, unless your doctor has said it is safe. Step 3 works for everyone.')}
             </p>
             <ToolHowToCard howTo={{
               summary: t('coldReset.howToSummary'),
