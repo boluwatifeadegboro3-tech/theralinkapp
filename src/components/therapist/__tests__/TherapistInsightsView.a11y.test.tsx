@@ -3,39 +3,29 @@ import { axe } from "jest-axe";
 import { render, screen, waitFor } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "therapist-1" }));
+const tables = vi.hoisted(() => ({ read: [] as string[] }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
+
+const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+const rows: Record<string, unknown[]> = {
+  check_ins: [
+    { user_id: "u1", created_at: day(1), mood_int: 2, stress_int: 8 },
+    { user_id: "u1", created_at: day(2), mood_int: 3, stress_int: 8 },
+    { user_id: "u1", created_at: day(9), mood_int: 6, stress_int: 4 },
+  ],
+  therapist_assignments: [],
+  risk_flags: [],
+};
+// A chainable query stub: every filter returns itself, awaiting resolves the table's rows.
+function query(table: string) {
+  const q: Record<string, unknown> = {};
+  for (const m of ["select", "in", "eq", "gte", "limit", "order"]) q[m] = () => q;
+  q.then = (resolve: (v: unknown) => void) => resolve({ data: rows[table] ?? [], error: null });
+  return q;
+}
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
-    from: () => ({
-      select: () => ({
-        in: () => ({
-          eq: () => ({
-            or: () => ({
-              order: () => ({
-                limit: () =>
-                  Promise.resolve({
-                    data: [
-                      {
-                        id: "ins1",
-                        user_id: "u1",
-                        insight_type: "pattern",
-                        insight_data: { title: "Mood dip on weekends", description: "Lower mood reported Saturdays.", priority: "high" },
-                        confidence: 0.8,
-                        acted_on: false,
-                        dismissed: false,
-                        created_at: new Date().toISOString(),
-                      },
-                    ],
-                    error: null,
-                  }),
-              }),
-            }),
-          }),
-        }),
-      }),
-      insert: () => Promise.resolve({ data: null, error: null }),
-    }),
-    rpc: () => Promise.resolve({ data: null, error: null }),
+    from: (table: string) => { tables.read.push(table); return { ...query(table), insert: () => Promise.resolve({ error: null }) }; },
   },
 }));
 
@@ -54,12 +44,13 @@ const clients: Client[] = [
   },
 ];
 
-describe("TherapistInsightsView accessibility", () => {
-  it("has no axe violations with a high-priority insight listed (apply/dismiss actions)", async () => {
+describe("TherapistInsightsView", () => {
+  it("shows what's changing from shared data only, with no axe violations", async () => {
     const { container } = render(<TherapistInsightsView activeClients={clients} />);
-    await waitFor(() => expect(screen.getByText("Mood dip on weekends")).toBeInTheDocument());
-
-    const results = await axe(container);
-    expect(results).toHaveNoViolations();
+    await waitFor(() => expect(screen.getByText("Mood lower this week")).toBeInTheDocument());
+    expect(screen.getByText("2 hard days this week")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Open client/ })).toHaveAttribute("href", "/therapist/client/u1");
+    expect(tables.read).not.toContain("ai_insights");
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

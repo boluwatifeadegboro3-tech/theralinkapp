@@ -3704,6 +3704,8 @@
     "title": "What your therapist will see",
     "sees": "Your check-ins, writing and practices from today onwards. Anything you mark private stays private.",
     "neverSees": "Nothing from before today unless you choose to share it, and never your conversations with Thera.",
-    "stop": "You can disconnect at any time, and sharing stops straight away."
+    "stop": "You can disconnect at any time, and sharing stops straight away.",
+    "alsoShareHistory": "Also share what I've written before today",
+    "alsoShareHistoryHint": "Helps your therapist understand you faster. Private entries and Thera chats stay private. You can change this later from My therapist."
   }
 }
