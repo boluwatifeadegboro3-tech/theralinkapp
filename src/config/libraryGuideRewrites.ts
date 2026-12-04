@@ -1446,4 +1446,673 @@ If you feel hopeless or unsafe, please use Get help now.`,
       },
     ],
   },
+
+  'understanding-trauma-responses': {
+    summary: 'Fight, flight, freeze and fawn are the body\'s automatic ways of surviving danger. After trauma they can keep firing, and understanding them can ease a lot of shame.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `When we face danger, the body reacts automatically, often before we have time to think. These survival responses are usually described as:
+- Fight: pushing back, feeling angry or defensive.
+- Flight: wanting to escape, feeling restless or panicky.
+- Freeze: going still, numb, blank or unable to move or speak.
+- Fawn: trying to please or calm the threat, going along with things to stay safe.
+
+None of these is a choice, and none is better or worse than another. They are the body doing its best to protect you in that moment.`,
+      },
+      {
+        heading: 'Why they keep firing',
+        body: `After a traumatic experience, the brain's alarm system can stay set to high alert. Reminders of the event, even small or unconscious ones, can trigger the same responses long after the danger is over.
+
+Many people feel guilty or ashamed about how they reacted at the time, for example freezing instead of fighting back. Knowing that these responses are automatic, and that freezing or fawning are common and often protective, can help to lift some of that self-blame.
+
+Afterwards, these responses can show up as irritability, jumpiness, avoiding situations, feeling shut down or cut off, or finding it very hard to say no.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Learn your own signs. Notice which response you tend to have, and what it feels like in your body: heat and tension, a racing heart, heaviness, blankness, or an urge to keep everyone happy.
+- When you notice a response starting, name it: "This is my freeze response. I'm safe right now."
+- Orient to the present: look around the room, name what you see, and notice today's date and where you are.
+- Use your body to settle: press your feet into the floor, breathe out slowly, or hold something with a strong texture.
+- For a freeze response, gentle movement can help, such as wiggling your fingers and toes or slowly turning your head.
+- For a fawn response, practise a pause before agreeing: "Let me think about it."`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `These responses are deeply wired, so they will not disappear with willpower. Over time, with practice and safe experiences, they usually become less frequent and less intense. Be patient with yourself, and stop any technique that makes you feel worse.
+
+It can help to share what you are learning with someone you trust, so they can support you when a response is triggered.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If trauma responses are affecting your daily life, sleep, work or relationships, or lasting longer than a month after an event, talk to your GP or a trauma-informed therapist. Trauma-focused CBT and EMDR are recommended treatments.
+
+If you are in danger now, or having thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'triggers-and-flashbacks': {
+    summary: 'A trigger can make the past feel like it is happening now. Grounding yourself in the present, and planning for known triggers, helps bring you back.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `A trigger is something that reminds your brain of a past threat and sets off a strong reaction. It might be a sound, smell, place, time of year, tone of voice, physical sensation or feeling. Sometimes you know what it is; sometimes it is not obvious.
+
+A flashback is when a memory comes back so vividly that it feels as if it is happening again. It might be images, sounds, body sensations or emotions, without a clear picture. Some people have emotional flashbacks, where they are suddenly flooded with old feelings, such as terror or shame, without a memory attached.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `During overwhelming events, the brain stores memories differently. They can be stored as fragments of sensation and emotion, without a clear sense of time and place. Later, when something similar is detected, the alarm system reacts as if the danger is present.
+
+This is not a sign that you are going mad or weak. It is a well-understood effect of trauma, and it can improve.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `During a flashback:
+- Remind yourself: "This is a memory. It is not happening now. I am safe."
+- Name the date, where you are, and what you can see around you.
+- Use your senses: hold something cold or textured, smell something strong and pleasant, or describe the room out loud.
+- Plant your feet, feel the chair under you, and breathe out slowly.
+- Keep your eyes open and move gently if that helps you stay present.
+
+Afterwards:
+- Rest, and do something comforting and ordinary.
+- Note what may have triggered it, if you can, without blaming yourself.
+
+Planning ahead:
+- Keep a small grounding kit with you, such as a smooth stone, a scent or a photo.
+- Plan for known triggers, like anniversaries, and who you could contact.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Flashbacks can be very frightening, and grounding may not stop them immediately. Even if it does not, it can shorten them or make them feel a little less intense. It often helps to practise grounding when you are calm, so it comes more naturally when you need it.
+
+Avoiding every trigger can shrink your life over time. A therapist can help you gradually reduce their power, at a pace that feels safe.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you have frequent flashbacks, nightmares or strong reactions to reminders, please talk to your GP or a trauma-informed therapist. These are common features of post-traumatic stress, which is very treatable.
+
+If a flashback leaves you feeling unsafe, or you have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'healing-after-trauma': {
+    summary: 'Healing from trauma is possible, and it does not mean forgetting. It usually happens in stages, starting with safety, at a pace that is right for you.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `After trauma, many people feel their world has changed. They may feel less safe, trust people less, see themselves differently, or feel that part of their life was taken from them. Recovery is not about going back to exactly how things were, but about finding a way to live well with what happened.
+
+Healing often happens in three broad stages, though not always in a straight line:
+1. Safety and stability: managing symptoms, feeling safer day to day.
+2. Processing: making sense of what happened, often with professional support.
+3. Reconnection: rebuilding relationships, meaning and a sense of who you are.`,
+      },
+      {
+        heading: 'Why it takes time',
+        body: `Trauma affects the body, the mind and relationships, so recovery involves all three. The nervous system needs repeated experiences of safety to calm down, and that cannot be rushed.
+
+Talking about what happened before you feel stable can sometimes make things feel worse. This is why good trauma support puts safety first and lets you control the pace.
+
+Many people also experience growth after trauma, such as a clearer sense of what matters, deeper relationships or greater compassion. This does not make what happened acceptable, and it is not something you have to find.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Build safety and routine: regular sleep, meals and daily structure help your body feel more settled.
+- Learn a few grounding skills and practise them when you are calm.
+- Identify people, places and activities that help you feel safe and calm, and include them in your week.
+- Notice small signs of progress, such as sleeping a little better or doing something you had been avoiding.
+- Choose carefully who you share your story with, and how much. You are in charge of that.
+- Be kind to your body: gentle movement, rest and things that feel soothing.
+- When you are ready, look for a trauma-informed therapist.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Healing is rarely steady. Stressful times, anniversaries or new events can bring symptoms back for a while, and that does not mean you have lost your progress. Each time you get through a difficult period, you are building evidence that you can cope.
+
+If self-help is not enough, that is not a failure. Trauma often needs specialist support.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP or a trauma-informed therapist if symptoms are affecting your life, or if you feel stuck. Trauma-focused CBT and EMDR have strong evidence, and many services offer support specifically for people who have experienced abuse, assault or violence.
+
+If you are in danger now, or having thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'window-of-tolerance': {
+    summary: 'Everyone has a zone where they can feel emotions and still think clearly. Knowing your zone, and how to get back to it, is a powerful everyday skill.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `The window of tolerance describes the zone in which you can experience stress and emotion while still thinking, connecting and functioning. Inside the window, you may feel upset or anxious, but you can cope.
+
+Outside the window, things change:
+- Above it (hyperarousal): feeling panicky, angry, overwhelmed, restless or on high alert. Thoughts race and it is hard to calm down.
+- Below it (hypoarousal): feeling numb, flat, shut down, disconnected or exhausted. It is hard to think or move.`,
+      },
+      {
+        heading: 'Why it changes',
+        body: `Your window can be wider or narrower depending on what is going on in your life. Stress, lack of sleep, illness, hunger and pain can narrow it. So can trauma, which can leave the nervous system more easily pushed out of the window.
+
+A narrow window is not a personal flaw. It means your body has learned to be on alert, and it can be widened gradually.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `First, notice where you are: in the window, above it, or below it.
+
+If you are above the window (too activated):
+- Breathe out slowly, longer than you breathe in.
+- Splash cool water on your face or hold something cool.
+- Press your feet into the floor and notice the contact.
+- Slow your movements and lower your voice.
+
+If you are below the window (shut down):
+- Move gently: stand up, stretch, walk.
+- Use stronger sensory input, such as a strong taste, a cold drink or music.
+- Name what you can see and hear, out loud.
+- Reach out to someone.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Coming back into the window can take time, and some days it will be harder than others. Over time, your window can widen through regular sleep, movement, supportive relationships, practising grounding skills, and therapy if needed.
+
+Try to notice early signs that you are moving towards the edge, so you can act before you are far outside it.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you are often outside your window, or it feels very narrow, a therapist can help, particularly one who uses trauma-informed or body-based approaches.
+
+If you feel unsafe or unable to cope, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Ogden, P., Minton, K. and Pain, C. (2006). Trauma and the Body: A Sensorimotor Approach to Psychotherapy. W. W. Norton.',
+    ],
+  },
+
+  'grief-has-no-timeline': {
+    summary: 'There is no deadline for grief. It often softens with time, but it can return in waves for years, and that is a normal part of loving someone.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people feel pressure, from others or from themselves, to be "over" a loss by a certain point. In reality, grief does not follow a schedule. The first year can be very hard, but some people find the second year harder, as the support around them fades and the reality sinks in.
+
+Grief often changes shape rather than ending. The pain may become less constant and sharp, but still come back strongly at times.`,
+      },
+      {
+        heading: 'Why it does not run to a schedule',
+        body: `Grief is shaped by the relationship you had, how the loss happened, what else is going on in your life, your culture and beliefs, and the support you have. A sudden or traumatic loss, or a complicated relationship, can make grief harder to process.
+
+Grief can show up as sadness, but also as tiredness, irritability, difficulty concentrating, physical aches, or feeling flat. Reminders, such as a song, a smell or a date, can bring it back unexpectedly.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Let go of the idea that you should be further on. Your timeline is yours.
+- Notice what your grief needs today. Some days it may need tears; others, distraction or company.
+- Keep a way of staying connected that feels right, such as talking about the person, looking at photos, or doing things they enjoyed.
+- Tell people what helps. Others may assume you are fine, or avoid mentioning the person for fear of upsetting you.
+- Look after your body: regular meals, some movement, and rest.
+- Plan for difficult dates, so they do not catch you completely off guard.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `It is common to feel you have taken a step back after a good period. This is part of how grief moves, not a sign that you are doing it wrong.
+
+Over the longer term, many people find their life grows around the grief, rather than the grief shrinking. The loss stays, but there is more room for other things too.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If, many months after a loss, grief is still so intense that you cannot function day to day, you feel life has lost all meaning, or you cannot accept the death at all, talk to your GP or a bereavement service. This can be a sign of prolonged grief, which responds well to specialist support.
+
+If you have thoughts of ending your life or of joining the person who died, please use Get help now.`,
+      },
+    ],
+  },
+
+  'grief-for-living-losses': {
+    summary: 'You can grieve things that are not deaths: a relationship, your health, a hoped-for future, a person who is still alive but changed. These losses are real, even when others do not see them.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Some losses do not involve a death but still bring grief. Examples include:
+- A relationship or friendship ending
+- A diagnosis or loss of health or ability
+- A loved one with dementia, addiction or mental illness who is still alive but changed
+- Infertility or pregnancy loss
+- Losing a job, home, country or community
+- Estrangement from family
+- A future you hoped for that will not happen
+
+These are sometimes called ambiguous or disenfranchised losses, because they are not always recognised or understood by others.`,
+      },
+      {
+        heading: 'Why it can feel so isolating',
+        body: `With these losses, there is often no funeral, no time off and no clear end. Other people may not realise you are grieving, or may expect you to move on quickly. When the person is still alive, you may feel guilty for grieving at all.
+
+This lack of recognition can make the grief harder to process. It can also come with mixed feelings, such as relief, anger and love at the same time.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Name the loss. Saying "I am grieving the life I thought I would have" can make the feeling clearer and more valid.
+- Allow mixed feelings. Grief and relief, love and anger can exist together.
+- Create your own way of marking the loss, such as writing a letter, keeping something meaningful, or a small ritual.
+- Find people who understand. Support groups for specific losses, such as carers' groups, can be especially helpful.
+- Tell a trusted person what you are going through, even if they did not realise.
+- Look after yourself as you would after any other loss.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Losses without a clear ending can bring waves of grief over a long time, especially if the situation keeps changing, such as with a progressive illness. Many people find it helps to hold two things at once: grieving what has been lost while valuing what remains.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If a loss like this is affecting your mood, sleep or ability to cope for weeks, talk to your GP or a therapist. Many charities offer support for carers and for people facing specific losses.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Boss, P. (1999). Ambiguous Loss: Learning to Live with Unresolved Grief. Harvard University Press.',
+      'Doka, K. J. (Ed.) (1989). Disenfranchised Grief: Recognizing Hidden Sorrow. Lexington Books.',
+    ],
+  },
+
+  'anniversaries-and-hard-days': {
+    summary: 'Anniversaries, birthdays and holidays can bring grief or painful memories back sharply. Planning ahead and giving yourself permission to feel it can make these days more bearable.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Certain days can be especially hard: the anniversary of a death or traumatic event, a birthday, a wedding anniversary, holidays, Mother's or Father's Day, or the first day of a season that brings back memories.
+
+Many people notice their mood dropping in the days or weeks before, sometimes without realising why. This is sometimes called an anniversary reaction.`,
+      },
+      {
+        heading: 'Why these days are harder',
+        body: `Dates, seasons and rituals are strongly linked to memories. Your body may remember the time of year, the weather or the light even before your mind makes the connection.
+
+Holidays and celebrations can also highlight who or what is missing, and bring pressure to feel happy or join in.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Mark the date in your calendar so it does not take you by surprise.
+- Decide in advance how you want to spend the day. You might want company, solitude, a ritual or something completely ordinary.
+- Plan something comforting for the day and for the days around it.
+- Let people know it is a hard day for you, and what would help.
+- Consider a small way of honouring the person or the experience, such as visiting a place, lighting a candle, cooking a favourite meal or writing a letter.
+- Give yourself permission to change plans on the day if you need to.
+- Have a plan for if it gets very hard: who you could call, and what helps you feel safer.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Even with planning, these days can be painful, and that is understandable. The anticipation is often harder than the day itself. Many people find that, over time, anniversaries become days of remembering rather than only of pain.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If difficult dates lead to long periods of low mood, flashbacks, or not coping, talk to your GP, a bereavement service or a therapist.
+
+If you have thoughts of harming yourself on or around a difficult date, please use Get help now.`,
+      },
+    ],
+  },
+
+  'carrying-something-unsaid': {
+    summary: 'Keeping something private can be wise and protective. But if a secret is weighing on you, there are ways to lighten it, and you decide if, when and who to tell.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people carry something they have not told anyone: an experience, a feeling, a mistake, part of their identity, something that happened to them, or a worry. Keeping things private is normal and often wise. You do not owe anyone your whole story.
+
+Sometimes, though, what you are carrying can feel heavy. You might notice it on your mind a lot, feel isolated, or worry about being found out.`,
+      },
+      {
+        heading: 'Why it can weigh on you',
+        body: `Research on secrets suggests that what wears people down is often not the act of hiding something, but how often their mind returns to it when they are alone. Repeatedly thinking about a secret is linked with lower wellbeing.
+
+Shame also tends to grow in isolation. When you have not told anyone, it is easy to believe you are the only person who has ever felt or done this, which is rarely true.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Write it down privately. Putting it into words, even just for yourself, can reduce how much it circles in your mind. You can destroy the page afterwards.
+- Notice what you believe about it, such as "if anyone knew, they would reject me". Ask whether that belief is fair.
+- Read about other people's experiences of something similar. Knowing you are not alone can loosen shame.
+- If you decide to tell someone, choose a person who has shown they can be trusted and kind. Pick a calm time and place.
+- You can start small: "There's something I've been finding hard. I'm not ready to share all of it."
+- Consider a professional, such as a therapist or helpline, who will listen confidentially and without judgement.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `You decide if, when and with whom to share. There is no right timeline, and choosing not to tell is valid. If sharing does not go as you hoped, that reflects the other person's limits, not your worth.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If what you are carrying is affecting your mood, sleep or relationships, or involves something that happened to you, a therapist can help in confidence. If you are being harmed by someone, or you are a child or young person and someone is hurting you, please contact a specialist service or Get help now.
+
+If carrying it has left you feeling hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Slepian, M. L., Chun, J. S. and Mason, M. F. (2017). The experience of secrecy. Journal of Personality and Social Psychology, 113(1), 1 to 33.',
+    ],
+  },
+
+  'fear-of-failure': {
+    summary: 'Fear of failing is your mind trying to protect you from pain or judgement. You can acknowledge it and still take small, reversible steps towards what matters.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Fear of failure can show up as putting things off, over-preparing, avoiding new challenges, setting low goals so you cannot fall short, or feeling sick with nerves before anything that will be judged.
+
+Underneath, the fear is usually not about the task itself but about what failing would mean: embarrassment, letting people down, being seen as not good enough, or confirming a painful belief about yourself.`,
+      },
+      {
+        heading: 'Why it grips so tightly',
+        body: `If you learned that mistakes led to criticism, punishment or loss of approval, your mind may treat failure as a serious threat. It then tries to protect you by avoiding risk.
+
+Avoidance brings short-term relief, but it also means you never get to find out that you could cope with a setback, so the fear stays strong. Linking your worth to outcomes makes every attempt feel high-stakes.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Ask what the fear is guarding. "If I fail, it will mean..." Finish the sentence honestly.
+- Separate the outcome from you. "This piece of work didn't go well" is different from "I am a failure."
+- Plan for the worst honestly. What is the realistic worst case? How likely is it? What would you do if it happened? Fear often shrinks when the worst case has a plan.
+- Make it a trial, not a test. Choose a small, reversible first step: a rough draft, a practice attempt, or asking one question.
+- Focus on what you will learn rather than how you will be judged.
+- Notice past times you failed and coped. You have more evidence of resilience than you think.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `The fear may not go away before you act, and that is normal. Courage usually means acting while still afraid. Each small step you take with fear present teaches your mind that you can handle uncertainty.
+
+If something does not go well, treat it as information, and be as kind to yourself as you would be to a friend.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If fear of failure stops you from doing things that matter to you, or is linked to strong anxiety, perfectionism or low mood, a therapist can help. CBT is often effective.
+
+If a setback has left you feeling hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'feeling-behind': {
+    summary: 'Feeling behind usually comes from comparing your life with a timeline that was never yours. Your own direction matters more than where you are on someone else\'s schedule.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people feel they should have reached certain milestones by now: a career, a relationship, a home, children, financial security, or simply having it all worked out. When life does not match, it can bring shame, panic or a sense of falling behind everyone else.
+
+This feeling is especially common in your twenties and thirties, after setbacks such as illness or job loss, and around birthdays and big life events.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `The timeline we measure ourselves against comes from family expectations, culture, friends and social media, not from any rule about how life should unfold. Social media in particular shows other people's highlights, not their doubts, debts or detours.
+
+Comparison only ever sees the outside of other people's lives. It also tends to pick the person who is ahead in whatever area you feel worst about.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Write down the timeline you feel you should be on. Where did each item come from? Is it actually yours?
+- Notice how far you have come. List things you have learned, survived or built in the last few years.
+- Ask what you would want your life to be about if nobody were watching. What values do you want to guide your choices?
+- Choose one small step that moves you in that direction this week.
+- Limit time on apps that leave you feeling worse, or unfollow accounts that trigger comparison.
+- Talk to people a little further along. Most will tell you their path was far less straight than it looks.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `The feeling of being behind can return often, especially at milestones. When it does, try returning to your values rather than other people's timelines. Many meaningful things happen later, or differently, than planned.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If feeling behind is linked to persistent low mood, anxiety or a sense that life has no point, talk to your GP or a therapist.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'pressure-to-succeed': {
+    summary: 'Pressure to succeed can come from family, culture or inside your own head. Learning to hear the inner critic, and swap it for a fairer coach, makes progress less exhausting.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people live with a strong sense that they must succeed: at school, at work, financially, or in the eyes of their family or community. A healthy amount of drive can be motivating. Too much pressure can lead to anxiety, exhaustion, fear of failure and difficulty enjoying anything you achieve.
+
+The pressure often comes with an inner critic, a voice that says things like "That's not good enough", "Everyone else is doing better" or "You'll let everyone down".`,
+      },
+      {
+        heading: 'Why the pressure builds',
+        body: `Pressure to succeed can come from family hopes and sacrifices, cultural expectations, school and work systems that reward constant achievement, money worries, or a belief that your worth depends on what you accomplish.
+
+The inner critic usually developed to keep you safe and motivated. But research suggests harsh self-criticism tends to increase anxiety and avoidance, while a kinder, more encouraging voice supports learning and persistence.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Hear the critic. When you notice a harsh thought, write it down word for word. Ask: whose voice does this sound like?
+- Ask what you would say to a friend in your position, and write that down instead.
+- Switch from critic to coach. A good coach is honest about what needs work but also encouraging: "That part needs more practice. You've improved a lot already."
+- Define success your own way. What would a good life look like to you, not only to others?
+- Notice achievements. At the end of each week, write down what went well, however small.
+- Protect rest. Rest is part of doing well, not the opposite of it.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `The critic will not disappear overnight, and a kinder voice may feel strange or unconvincing at first. Keep practising. Over time, you can still have high hopes for yourself without them crushing you.
+
+If expectations come from family or culture, it can also help to talk openly about the pressure, where that feels safe.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If pressure to succeed is causing anxiety, low mood, sleep problems or burnout, talk to your GP, a student support service, or a therapist.
+
+If the pressure has left you feeling hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'worth-is-not-performance': {
+    summary: 'When your worth depends on how well you do, every task becomes a test. Separating who you are from what you achieve makes life steadier and often helps you do better.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Some people feel worthwhile only when they are performing well: getting good results, being productive, being praised or being needed. When things go well, they feel okay. When things go badly, they feel worthless.
+
+This can show up as:
+- Working long hours and finding it hard to stop
+- Feeling anxious or low after mistakes or criticism
+- Finding it hard to rest without guilt
+- Struggling to enjoy achievements, because there is always the next one`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `This pattern often grows from childhood experiences where love, approval or attention seemed to depend on doing well. It can also be reinforced by schools, workplaces and cultures that reward constant achievement.
+
+Research on "contingent self-worth" suggests that basing your worth on performance makes self-esteem fragile and increases stress, because each result feels like a verdict on you as a person.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the link. When you feel good or bad about yourself, ask: is this about who I am, or about how I did?
+- Separate the two in your language. "That presentation didn't go well" rather than "I'm useless."
+- Spend time on things you do just for enjoyment, not to be good at them.
+- Notice the qualities you value in friends. Are they about achievement, or about kindness, humour and loyalty? Apply the same standard to yourself.
+- Practise resting without earning it: a short break with no productive purpose.
+- Try this short exercise: write down three things about yourself that you value which have nothing to do with performance.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `This is a deep pattern, and it often feels uncomfortable to loosen it, as if you might stop trying altogether. In practice, people who feel secure in their worth often perform better, because mistakes feel less threatening.
+
+Change usually comes through many small experiences of being okay without proving anything.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If your sense of worth swings sharply with results, or you are heading for burnout, a therapist can help you explore where this comes from and build a steadier base.
+
+If you feel worthless or unsafe, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Crocker, J. and Knight, K. M. (2005). Contingencies of self-worth. Current Directions in Psychological Science, 14(4), 200 to 203.',
+    ],
+  },
+
+  'where-self-worth-comes-from': {
+    summary: 'Self-worth is your basic sense that you matter. It is shaped by early experiences, but it can be strengthened by how you treat yourself now.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Self-worth is the underlying sense that you are valuable and deserve care and respect, simply because you are a person. It is different from confidence in specific skills.
+
+When self-worth is low, people often feel they have to earn their place, by being helpful, successful, attractive or easy to be around. They may find it hard to accept kindness, ask for what they need, or believe positive feedback.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Self-worth begins in early relationships. Children who are treated with warmth and consistency tend to learn "I matter". Children who experience criticism, neglect, bullying or conditional love may learn "I matter only if..." or "I don't matter".
+
+These beliefs can carry into adult life and filter how we see ourselves. Later experiences, such as rejection, failure or discrimination, can deepen them.
+
+The good news is that self-worth is not fixed. It can grow through new experiences and a different way of relating to yourself.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice your conditions. Finish the sentence "I'm only worth something if I..." What rules have you been living by?
+- Question them. Would you apply these rules to someone you love?
+- Treat yourself as someone who matters, even before you feel it: eat properly, rest, keep promises to yourself.
+- Spend more time with people who treat you well, and less with those who leave you feeling small.
+- Keep a record of moments when you were kind, brave or honest. Over time, this builds evidence.
+- When old beliefs show up, try labelling them: "That's the old story that I don't matter."`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Building self-worth is usually slow and uneven. On hard days the old beliefs may feel completely true again. That is normal. Over the longer term, consistent small acts of self-respect tend to shift how you feel about yourself.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If low self-worth is affecting your relationships, choices or mood, or is linked to past abuse or neglect, a therapist can help. Compassion-focused therapy, CBT and schema therapy all work with these beliefs.
+
+If you feel worthless to the point of thinking about harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'proving-yourself': {
+    summary: 'Feeling you must constantly prove yourself is exhausting. It often comes from old experiences of not being believed or valued, and it can ease.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Some people feel they always have to show they are good enough: at work, in their family, in relationships or in their community. They may over-prepare, overwork, find it hard to say no, or feel they cannot afford a single mistake.
+
+It can feel like being on trial all the time, with no point at which you are allowed to relax.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `This feeling often comes from experiences of being doubted, overlooked, compared or treated as less capable, whether in childhood, at school or work, or because of prejudice and discrimination. Being one of very few people like you in a setting can also bring extra pressure to represent others or overperform.
+
+Sometimes the pressure is real, from systems or people who do judge unfairly. Sometimes it has become an internal habit that runs even when no one is watching. Often it is both.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice who you are proving yourself to. Is it someone in front of you, someone from the past, or a voice in your own head?
+- Ask what "enough" would look like. If there is no answer, that is a sign the goalposts keep moving.
+- Collect evidence of what you have already done, and read it on hard days.
+- Choose one area where you can do a "good enough" job instead of an exceptional one, and see what happens.
+- Find people and spaces where you feel accepted without performing, and spend more time there.
+- If unfairness is real, seek allies, support networks or formal routes to challenge it, rather than carrying it alone.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Slowing down can feel risky if you have relied on effort to stay safe or respected. Try small experiments rather than big changes, and notice the results honestly.
+
+Over time, many people find they can keep their drive while letting go of the constant need for approval.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If proving yourself is leading to exhaustion, anxiety or burnout, a therapist can help. If you are facing discrimination at work or study, HR, unions or specialist advice services can help.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'wasting-your-potential': {
+    summary: 'The fear of wasting your potential can paralyse you. Focusing on values and next steps, rather than an imagined best possible life, makes it easier to move.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people carry a worry that they are not living up to their potential: that they should be doing more, achieving more, or using their talents better. This can bring guilt, restlessness, regret and comparison with others.
+
+Ironically, the fear can make it harder to act, because every choice feels like it has to be the right one.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `The idea of potential often comes from teachers, family or cultural messages that you were "gifted" or "destined" for something. It can also come from comparing yourself with peers.
+
+Potential is an imagined future, not a fixed thing you are wasting. Treating it as a debt you owe can turn life into a constant test, and make ordinary contentment feel like failure.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Ask whose idea of potential you are measuring yourself against.
+- Shift from potential to values. What matters to you? Creativity, connection, learning, helping others, adventure?
+- Choose one small step this week that fits those values. Action builds direction more than planning does.
+- Notice what you are already doing that is meaningful, even if it is not impressive.
+- Remember that most paths can change. Few decisions are permanent.
+- Limit comparison triggers, such as certain social media accounts.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `The worry may come back, especially at milestones. When it does, ask: "What would be a meaningful next step?" rather than "Am I living up to my potential?" The first question has an answer; the second rarely does.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If this worry is linked to persistent low mood, anxiety or feeling stuck, a therapist or career coach can help you explore what you want.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'comparison-keeping-up': {
+    summary: 'Comparing yourself with others is natural, but it rarely shows the full picture. Noticing it, and turning back to your own life, can ease the pressure to keep up.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Comparison is a normal human habit. We use it to understand where we stand. But when it becomes constant, especially online, it can lead to envy, shame, anxiety and a sense that your own life is never enough.
+
+It can show up as checking what others are doing, feeling worse after scrolling, spending money to keep up, or dismissing your own achievements because someone else has done more.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Research suggests people tend to compare themselves with those who seem slightly better off, especially in areas they care about. Social media makes this much easier, because it shows a constant stream of other people's best moments, edited and selected.
+
+We compare our insides, including doubts and difficulties, with other people's outsides. That comparison is never fair.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice when you are comparing, and name it: "I'm comparing again."
+- Ask what you are actually seeing: a full picture, or a highlight?
+- Notice what the comparison tells you about what you value. Envy can point to something you want; can you take one small step towards it in your own way?
+- Curate your feeds. Mute or unfollow accounts that consistently leave you feeling worse.
+- Set limits on scrolling, especially late at night or when you are already low.
+- Keep a note of what you are grateful for or proud of in your own life.
+- Spend more time with people face to face, where you see a fuller picture.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Comparison is a habit, so it will not disappear quickly. Each time you notice it and gently turn back to your own life, you weaken it a little.
+
+If keeping up is causing money worries, it can help to speak honestly with friends about what you can afford.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If comparison is linked to low mood, anxiety, disordered eating or debt, talk to your GP, a therapist or a free debt advice service.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
 };

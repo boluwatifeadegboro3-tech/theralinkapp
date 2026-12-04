@@ -1095,7 +1095,7 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1103,11 +1103,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-process",
@@ -1115,7 +1111,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
@@ -1136,18 +1132,10 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "grief-for-living-losses",
             "sectionIndex": 2
           },
           {
@@ -1161,7 +1149,7 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1177,19 +1165,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
           }
         ]
       },
@@ -1198,7 +1178,7 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
@@ -1210,7 +1190,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1218,7 +1198,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -1234,11 +1214,11 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-process",
@@ -1246,7 +1226,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1258,19 +1238,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-for-living-losses",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
           }
         ]
       },
@@ -1279,7 +1247,7 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "grief-process",
@@ -1287,11 +1255,11 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-process",
@@ -1299,7 +1267,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 2
+            "sectionIndex": 0
           }
         ]
       },
@@ -1316,7 +1284,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "grief-for-living-losses",
+            "sectionIndex": 0
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1324,23 +1296,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "grief-for-living-losses",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 0
           }
         ]
       },
@@ -1349,7 +1305,7 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
@@ -1361,15 +1317,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
           }
         ]
       }
@@ -1385,15 +1337,11 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "grief-for-living-losses",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
           },
           {
             "guideId": "grief-process",
@@ -1405,7 +1353,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1422,7 +1370,7 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "grief-process",
@@ -1434,19 +1382,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "grief-for-living-losses",
             "sectionIndex": 0
+          },
+          {
+            "guideId": "grief-has-no-timeline",
+            "sectionIndex": 2
           }
         ]
       },
@@ -1463,11 +1403,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1488,7 +1424,7 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
@@ -1500,7 +1436,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1508,7 +1444,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -1536,11 +1472,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
@@ -1560,20 +1492,16 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-process",
             "sectionIndex": 1
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -1598,7 +1526,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -1630,15 +1558,15 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "grief-for-living-losses",
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
           }
         ]
       },
@@ -1680,7 +1608,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1688,7 +1616,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -1716,7 +1644,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1724,7 +1652,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -1774,7 +1702,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -12567,7 +12495,7 @@
         "readings": [
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -12667,7 +12595,7 @@
         "readings": [
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -12696,7 +12624,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
@@ -12813,7 +12741,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
@@ -13167,7 +13095,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13448,7 +13376,7 @@
         "readings": [
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "big-emotions",
@@ -13600,10 +13528,6 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "window-of-tolerance",
             "sectionIndex": 2
           },
           {
@@ -13625,10 +13549,6 @@
           },
           {
             "guideId": "wellbeing-emotional-regulation",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "window-of-tolerance",
             "sectionIndex": 1
           },
           {
@@ -13774,7 +13694,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -13795,10 +13715,6 @@
           {
             "guideId": "big-emotions",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "window-of-tolerance",
-            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13824,10 +13740,6 @@
           {
             "guideId": "wellbeing-emotional-regulation",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "window-of-tolerance",
-            "sectionIndex": 4
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -13866,10 +13778,6 @@
           {
             "guideId": "big-emotions",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "window-of-tolerance",
-            "sectionIndex": 4
           },
           {
             "guideId": "big-emotions",
@@ -13968,7 +13876,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -14075,7 +13983,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
@@ -14100,7 +14008,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14150,7 +14058,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -14191,7 +14099,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14241,7 +14149,7 @@
           },
           {
             "guideId": "window-of-tolerance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -16686,11 +16594,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -16711,7 +16619,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-process",
@@ -16757,11 +16665,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
@@ -16818,7 +16726,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 2
+            "sectionIndex": 0
           }
         ]
       },
@@ -16840,10 +16748,6 @@
           {
             "guideId": "grief-process",
             "sectionIndex": 4
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 2
           }
         ]
       },
@@ -16864,11 +16768,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -16921,15 +16825,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "grief-has-no-timeline",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 4
           },
           {
             "guideId": "anniversaries-and-hard-days",
@@ -16953,16 +16853,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
-          },
-          {
             "guideId": "anniversaries-and-hard-days",
             "sectionIndex": 0
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-process",
@@ -16983,15 +16879,15 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-process",
@@ -17077,7 +16973,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -17105,7 +17001,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
@@ -17155,11 +17051,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -17187,7 +17083,7 @@
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17237,7 +17133,7 @@
           },
           {
             "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-process",
@@ -17261,11 +17157,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
@@ -17277,11 +17173,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -17298,11 +17194,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17323,11 +17219,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17344,11 +17240,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17376,11 +17272,11 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17405,7 +17301,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17413,15 +17309,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "grief-has-no-timeline",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 4
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17442,7 +17334,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17450,11 +17342,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -17467,7 +17355,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17475,7 +17363,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
@@ -17495,23 +17383,11 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17532,27 +17408,15 @@
         "readings": [
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "breakup-or-divorce",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17560,7 +17424,7 @@
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           }
         ]
       },
@@ -17569,27 +17433,15 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17598,10 +17450,6 @@
           {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 2
           },
           {
             "guideId": "breakup-or-divorce",
@@ -17614,39 +17462,27 @@
         "readings": [
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "breakup-or-divorce",
             "sectionIndex": 2
           },
           {
-            "guideId": "grief-for-living-losses",
-            "sectionIndex": 4
-          },
-          {
             "guideId": "grief-has-no-timeline",
             "sectionIndex": 3
           },
           {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
-          },
-          {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
           }
         ]
       }
@@ -17786,7 +17622,7 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -17814,11 +17650,11 @@
           },
           {
             "guideId": "grief-has-no-timeline",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "grief-for-living-losses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -28639,7 +28475,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28647,7 +28483,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -28672,7 +28508,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28680,7 +28516,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -28709,7 +28545,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28717,7 +28553,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -28738,7 +28574,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28746,7 +28582,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -28775,11 +28611,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "worth-is-not-performance",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -28787,7 +28619,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28812,7 +28644,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28820,7 +28652,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -28845,7 +28677,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -28857,7 +28689,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28881,7 +28713,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -28889,11 +28721,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28926,7 +28754,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "self-compassion",
@@ -28946,7 +28774,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -28967,7 +28795,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -28975,7 +28803,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -28983,7 +28811,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -28996,7 +28824,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "perfectionism",
@@ -29004,7 +28832,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29016,15 +28844,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 2
           }
         ]
       },
@@ -29041,7 +28861,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "quiet-confidence",
@@ -29062,10 +28882,6 @@
           {
             "guideId": "where-self-worth-comes-from",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 3
           }
         ]
       },
@@ -29078,11 +28894,11 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
@@ -29103,18 +28919,6 @@
           {
             "guideId": "where-self-worth-comes-from",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
           }
         ]
       },
@@ -29131,7 +28935,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29139,11 +28943,11 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -29179,7 +28983,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -29191,7 +28995,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -29228,7 +29032,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -29253,7 +29057,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29265,11 +29069,11 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -29278,11 +29082,11 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29291,10 +29095,6 @@
           {
             "guideId": "where-self-worth-comes-from",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -29314,11 +29114,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 2
           }
         ]
       },
@@ -29339,7 +29135,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29351,11 +29147,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -29376,7 +29168,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
@@ -29405,7 +29197,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29413,7 +29205,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29425,10 +29217,6 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
             "sectionIndex": 2
           },
           {
@@ -29461,7 +29249,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29473,7 +29261,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -29490,7 +29278,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29498,11 +29286,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29531,7 +29315,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29543,7 +29327,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29552,10 +29336,6 @@
           {
             "guideId": "worth-is-not-performance",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
           }
         ]
       },
@@ -29576,7 +29356,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29601,7 +29381,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29609,7 +29389,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -29642,7 +29422,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29658,7 +29438,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29671,7 +29451,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29679,7 +29459,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29715,7 +29495,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 8
+            "sectionIndex": 4
           },
           {
             "guideId": "quiet-confidence",
@@ -29723,7 +29503,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 8
+            "sectionIndex": 4
           },
           {
             "guideId": "perfectionism",
@@ -29735,7 +29515,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -29772,11 +29552,11 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29789,15 +29569,11 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 2
           },
           {
             "guideId": "quiet-confidence",
@@ -29809,7 +29585,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29851,18 +29627,6 @@
           {
             "guideId": "where-self-worth-comes-from",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
           }
         ]
       },
@@ -29895,7 +29659,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -29904,7 +29668,7 @@
         "readings": [
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -29925,10 +29689,6 @@
           {
             "guideId": "worth-is-not-performance",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "worth-is-not-performance",
-            "sectionIndex": 4
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29957,7 +29717,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29969,7 +29729,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -29989,7 +29749,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -29997,7 +29757,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30018,7 +29778,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30030,7 +29790,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30051,7 +29811,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30059,7 +29819,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30084,7 +29844,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30100,7 +29860,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30129,7 +29889,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30137,7 +29897,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30150,7 +29910,7 @@
         "readings": [
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30158,7 +29918,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30174,7 +29934,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -30195,7 +29955,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30211,7 +29971,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30243,7 +30003,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30255,7 +30015,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -30272,7 +30032,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30280,7 +30040,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -30301,7 +30061,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30309,7 +30069,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -30330,7 +30090,7 @@
         "readings": [
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "worth-is-not-performance",
@@ -30358,7 +30118,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -30375,11 +30135,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30387,7 +30143,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -30404,7 +30160,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30412,7 +30168,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30433,7 +30189,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30445,7 +30201,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -30477,7 +30233,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -30493,7 +30249,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -30514,7 +30270,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -30522,7 +30278,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30539,7 +30295,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30547,7 +30303,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30568,7 +30324,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -30588,7 +30344,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -30609,7 +30365,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -30625,7 +30381,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -30645,7 +30401,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
@@ -30654,10 +30410,6 @@
           {
             "guideId": "where-self-worth-comes-from",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30694,7 +30446,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
@@ -30702,7 +30454,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30719,7 +30471,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "quiet-confidence",
@@ -30743,11 +30495,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -30768,7 +30516,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30776,7 +30524,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -30809,7 +30557,7 @@
           },
           {
             "guideId": "where-self-worth-comes-from",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30817,7 +30565,7 @@
           },
           {
             "guideId": "worth-is-not-performance",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -31944,11 +31692,11 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -31982,15 +31730,15 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -32010,15 +31758,15 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -32031,15 +31779,15 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -32069,15 +31817,15 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -32101,11 +31849,11 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -32118,15 +31866,15 @@
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "trauma-informed-support",
@@ -32134,7 +31882,7 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
@@ -32176,7 +31924,7 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -32255,15 +32003,15 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -32291,7 +32039,7 @@
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -32346,7 +32094,7 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -32383,15 +32131,15 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "trauma-informed-support",
@@ -32429,15 +32177,15 @@
           },
           {
             "guideId": "understanding-trauma-responses",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -32595,7 +32343,7 @@
           },
           {
             "guideId": "healing-after-trauma",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "trauma-informed-support",
@@ -34236,7 +33984,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -34249,7 +33997,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "trauma-informed-support",
@@ -34291,7 +34039,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -34332,7 +34080,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "trauma-informed-support",
@@ -34374,7 +34122,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -34415,7 +34163,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "trauma-informed-support",
@@ -34457,7 +34205,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -34551,7 +34299,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -34609,10 +34357,6 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "triggers-and-flashbacks",
             "sectionIndex": 0
           },
           {
@@ -34642,7 +34386,7 @@
           },
           {
             "guideId": "triggers-and-flashbacks",
-            "sectionIndex": 2
+            "sectionIndex": 0
           }
         ]
       },
