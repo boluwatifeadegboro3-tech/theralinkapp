@@ -751,4 +751,357 @@ If the pressure of things you have put off has left you feeling hopeless or unsa
       },
     ],
   },
+
+  'healthy-boundaries': {
+    summary: 'A boundary is a clear statement of what you will and will not do. It protects your time, energy and wellbeing, and it can be kind as well as firm.',
+    sections: [
+      {
+        heading: 'What a boundary is',
+        body: `A boundary is a limit you set on what you will do, accept or take on. It is about your own actions, not about controlling someone else. "I can't take on extra shifts this month" is a boundary. "You need to stop asking me" is a demand.
+
+Boundaries show up everywhere: how much you work, how you are spoken to, how much you lend, how available you are by phone, and what you share about yourself.
+
+Signs your boundaries may need attention:
+- You often say yes and then feel resentful
+- You feel drained after time with certain people
+- You find it hard to rest without guilt
+- You regularly put others' needs before your basic needs`,
+      },
+      {
+        heading: 'Why it feels so uncomfortable',
+        body: `Setting a boundary can bring up fear of conflict, rejection or being seen as selfish, especially if you grew up in a setting where your needs came last or saying no was not safe. Guilt after setting a boundary is common, and it does not mean you did something wrong. Often it just means you are doing something unfamiliar.
+
+Other people may also be used to the old arrangement. Some pushback is normal when something changes, even when the change is fair.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `A simple structure, adapted from DBT's DEAR MAN skill:
+1. Describe the situation in plain facts. "I've been asked to cover three weekends in a row."
+2. Express how it affects you. "I'm finding it hard to rest."
+3. Ask clearly for what you need, or say clearly what you will do. "I can do one weekend this month, not three."
+4. Reinforce why it helps both of you. "That way I'll actually be useful when I'm here."
+
+Other tips:
+- Start with small, lower-stakes boundaries to build confidence.
+- Keep it short. Long explanations invite debate.
+- Buy time when you need it: "Let me check and get back to you."
+- Repeat calmly if someone pushes. You do not need a new reason each time.
+- Follow through. A boundary only works if your actions match your words.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Some people will respect your boundary straight away; others may test it, sulk or argue. Expect some pushback and stay calm and consistent. If someone repeatedly ignores your limits, that tells you something about the relationship, and you may need to decide how much time and energy to give it.
+
+Remember you can be warm and firm at the same time: "I care about you, and I'm not able to do this."`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you find boundaries almost impossible to set, or feel very anxious or guilty every time you try, a therapist can help you understand why and practise assertiveness safely.
+
+If setting a boundary with someone could put you at risk, for example in a controlling or abusive relationship, do not confront them alone. Speak to a domestic abuse service or use Get help now.`,
+      },
+    ],
+  },
+
+  'people-pleasing': {
+    summary: 'People-pleasing keeps others happy at your own expense. Learning to pause, say small noes and tolerate others\' feelings lets you be kind without disappearing.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `People-pleasing is a pattern of putting other people's wishes, comfort or approval ahead of your own needs, often automatically. It can look like agreeing to things you do not want to do, apologising a lot, avoiding disagreement, or feeling responsible for everyone's mood.
+
+People who do this are often caring, reliable and easy to get on with. The cost is that they can end up exhausted, resentful, and unsure what they actually want.`,
+      },
+      {
+        heading: 'Why we people please',
+        body: `People-pleasing usually starts as a way to stay safe or accepted. If disagreement once led to criticism, rejection or conflict, keeping others happy made sense. Over time, it becomes a habit that runs even when the original danger has gone.
+
+It is also reinforced in the moment: saying yes avoids the discomfort of someone's disappointment, so the relief makes the habit stronger.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Pause before saying yes. "Let me check and get back to you" gives you time to notice what you actually want.
+- Ask yourself: if there were no guilt involved, would I want to do this?
+- Practise small noes in low-stakes situations, such as declining a second coffee, picking the restaurant, or saying you prefer a different time.
+- Offer a smaller yes when that fits: "I can't do all of it, but I can do this part."
+- Notice when you are taking responsibility for someone else's feelings. Their disappointment is allowed, and it is theirs to manage.
+- Keep a short note of what you said no to and what happened. Most people find the feared consequences rarely arrive.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Saying no will probably feel uncomfortable for a while, and you may feel a strong urge to explain, apologise or change your mind. That discomfort fades with practice. Start with people who feel safest, and build from there.
+
+You do not have to stop being helpful or kind. The aim is for your kindness to be a choice, not something you feel unable to stop.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If people-pleasing is linked to anxiety, low self-esteem or relationships where you feel controlled or afraid, a therapist can help. If saying no to someone could put you in danger, do not do it alone. Seek support from a domestic abuse service, or use Get help now.`,
+      },
+    ],
+  },
+
+  'trauma-informed-support': {
+    summary: 'Trauma can leave the body and mind on high alert long after the danger has passed. Feeling safe in the present comes first; talking about what happened can come later, at your pace.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Trauma is the lasting effect of experiences that felt overwhelming or threatening, such as accidents, violence, abuse, sudden loss, medical emergencies, or long periods of fear or neglect. Not everyone who goes through these things is traumatised, and there is no single right reaction.
+
+Afterwards, people may notice:
+- Feeling on edge, jumpy or easily startled
+- Unwanted memories, nightmares or flashbacks
+- Avoiding reminders, places or conversations
+- Feeling numb, cut off or far away
+- Trouble sleeping or concentrating
+- Strong guilt, shame or anger
+
+These are understandable responses to something that overwhelmed your ability to cope at the time. They are not signs of weakness.`,
+      },
+      {
+        heading: 'Why the body keeps reacting',
+        body: `During threat, the brain's alarm system takes over and stores the experience in a way that is quick to trigger. Later, sounds, smells, places, dates or feelings can set the alarm off again, as if the danger were happening now. The body may react before you have any thought about it.
+
+This is why "just don't think about it" does not work, and why feeling safe in your body often needs to come before talking about what happened.
+
+Trauma-informed support means services and people that recognise this. It focuses on safety, choice, trust, collaboration and respect, and avoids pushing people to retell their story before they are ready.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `These are ways to steady yourself in the present. They do not involve going over what happened.
+- Ground through your senses: name five things you can see, four you can touch, three you can hear.
+- Press your feet into the floor and notice the contact. Remind yourself where you are and what today's date is.
+- Breathe out slowly, a little longer than you breathe in.
+- Hold something comforting or with a strong texture or smell.
+- Keep a list of people, places and activities that help you feel safer, and use them on hard days.
+- Build routines. Predictable days can help an alarmed nervous system settle.
+- Choose what you share and with whom. You do not owe anyone your story.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Grounding is a skill, and it may feel awkward or not help much at first. If a technique makes you feel worse, stop and try another. Some people find closing their eyes, focusing on breathing or lying still increases distress; keeping your eyes open and moving gently is often easier.
+
+Recovery is not about forgetting. It is about the memories having less power over your present life, and that usually happens gradually.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If symptoms like these last more than a month, or are affecting your daily life, sleep or relationships, talk to your GP or a therapist. Trauma-focused CBT and EMDR are recommended treatments for post-traumatic stress, and they are designed to be paced so you stay within what you can manage.
+
+If you are in danger now, or having thoughts of harming yourself, please use Get help now. If you are being harmed by someone, specialist services can help you plan for your safety.`,
+      },
+    ],
+    extraReferences: [
+      'National Institute for Health and Care Excellence (2018). Post-traumatic stress disorder (NG116).',
+    ],
+  },
+
+  'life-transitions': {
+    summary: 'Big changes unsettle us even when we chose them. Knowing that a transition has a messy middle, and anchoring what stays the same, makes it easier to get through.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Life transitions include moving home, starting or leaving a job or course, becoming a parent, a relationship starting or ending, retirement, illness, children leaving home, or moving country. Even welcome changes can bring stress, sadness, irritability and a sense of not quite knowing who you are any more.
+
+One way to understand this is that every change ends something before it begins something new. You may be losing routines, roles, people and familiar places, even as you gain others.`,
+      },
+      {
+        heading: 'Why it can feel so unsettling',
+        body: `Between the old way and the new one, there is often a "neutral zone": a period when the old routines have gone and the new ones have not formed yet. It can feel confusing, flat or anxious, and it is easy to assume that something has gone wrong.
+
+In reality, this in-between stage is a normal part of adjusting. It is also a time when people are often more open to rethinking what matters to them.
+
+How hard a transition feels depends partly on how much you chose it, how much support you have, how many other things are changing at the same time, and your own past experience of change.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Name what you are losing as well as what you are gaining. It is fine to grieve parts of the old life, even if you wanted the change.
+- Anchor what stays the same: a morning routine, a weekly call with a friend, a regular walk, a favourite meal.
+- Keep the next few weeks simple where you can. Avoid adding extra changes if they can wait.
+- Break the change into small, concrete steps, and focus only on the next one.
+- Find people who have been through something similar. They can tell you what helped and remind you it gets easier.
+- Be patient with yourself. Most people need months, not weeks, to feel settled after a big change.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Feeling unsettled for a while is normal, and it often comes in waves. You might feel fine for weeks, then suddenly miss the old life. That does not mean the change was wrong.
+
+If you are not ready for a change that is coming anyway, it can help to focus on what you can influence, such as how you prepare, who you ask for help and how you look after yourself, rather than the change itself.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If a transition has left you feeling low, anxious or stuck for more than a few weeks, or you are finding it hard to function, talk to your GP or a therapist. Changes such as becoming a parent, retirement or a serious diagnosis are recognised times of higher risk for low mood, and support is available.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'breakup-or-divorce': {
+    summary: 'The end of a relationship can mean many losses at once: a person, a routine, a future you imagined, and sometimes part of who you were. Grief, relief and anger can all be part of it.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `A breakup or divorce is rarely a single loss. You may be losing a partner, a shared home, daily routines, friends or family connected to them, financial security, and plans for the future. If you have children, you may also be adjusting to new arrangements and their reactions.
+
+It is common to feel sadness, anger, anxiety, loneliness, guilt, shame or relief, sometimes all in the same day. Sleep, appetite and concentration often suffer for a while.`,
+      },
+      {
+        heading: 'Why it hurts so much',
+        body: `Close relationships become part of how our brains manage stress and feel safe. When that bond is broken, the body can react much as it does to other kinds of grief: with longing, restlessness and preoccupation with the other person.
+
+Many people also find their sense of identity shaken. Research has found that people who felt their sense of self was closely tied to the relationship often feel more lost afterwards, and that rebuilding a clear sense of who they are helps recovery.
+
+Even when ending the relationship was the right decision, or brings relief, grief can still be part of it.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Let yourself grieve. Crying, feeling angry or missing the person are part of adjusting, not signs of weakness.
+- Limit checking their social media or messages for now. It tends to keep the wound open.
+- Look after the basics: regular meals, some movement, and as much sleep as you can.
+- Reconnect with people and activities that were yours before or outside the relationship.
+- Try one new small thing that is just for you, such as a class, a new route for a walk or a change to your space.
+- Write down what you have learned and what you want in the future, when you feel ready. There is no rush.
+- If you have children, keep their routines steady, reassure them it is not their fault, and avoid involving them in adult conflict.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Recovery after a breakup is not a straight line. Good days can be followed by hard ones, often set off by anniversaries, songs, places or news about the other person. Most people find the intensity eases gradually over months.
+
+If you keep going over what went wrong, try setting aside a limited time to think about it, and then turning your attention back to the present.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP, a counsellor or a relationship support service if low mood or anxiety lasts for weeks, if you are struggling to function, or if you are drinking more to cope. Legal and mediation services can help with practical arrangements, and many offer a free first conversation.
+
+If the relationship involved abuse or control, or you are afraid of your former partner, contact a domestic abuse service. If you feel unsafe or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'financial-stress': {
+    summary: 'Money worries can take up a huge amount of mental space. Looking at the facts in small, planned steps, and getting free advice early, usually makes them feel more manageable.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Financial stress is the worry and pressure that come from not having enough money, debt, unpredictable income or fear about the future. It is very common and it can affect sleep, concentration, relationships and physical health.
+
+It often shows up as avoiding opening letters or checking your bank account, lying awake doing sums, arguments at home, or a constant background sense of dread.`,
+      },
+      {
+        heading: 'Why it drains so much',
+        body: `Research suggests that money worries take up mental "bandwidth", leaving less attention for everything else. That is not a personal failing; it is what happens to anyone under that kind of pressure.
+
+Avoidance is a natural response, because looking at the problem brings anxiety. But unopened letters and unchecked balances tend to make the worry bigger and vaguer, and problems can grow while they are hidden. Many people also carry shame about money, which makes it harder to ask for help.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Set a short, specific time to look at your finances, such as 20 minutes on Saturday morning with a cup of tea. Stop when the time is up.
+- Write down the facts: what comes in, what goes out, and what you owe. Facts are usually less frightening than the vague version in your head.
+- Separate the facts from the catastrophe. "I owe £600 on my card" is a fact; "I'll lose everything" is a fear.
+- Prioritise essential bills, such as housing, energy and council tax, over other debts.
+- Contact a free, non-profit debt advice service early. In the UK, for example, Citizens Advice, StepChange and National Debtline offer free, confidential help. Avoid companies that charge for debt advice.
+- Check whether you are entitled to any benefits, grants or discounts you are not claiming.
+- Choose one small, concrete step for this week, such as opening one letter or making one phone call.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Sorting money problems often takes time, and some situations will not be fixed quickly. Advice services deal with these situations every day and can often negotiate with creditors on your behalf. Taking the first step usually brings some relief, even before the problem is solved.
+
+Look after your wellbeing alongside the practical steps. Sleep, connection and some time away from the worry help you think more clearly.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If money worries are affecting your mood, sleep or relationships, talk to your GP as well as a debt adviser. If you are being pressured by lenders or are worried about losing your home, get advice as soon as possible.
+
+If financial stress has left you feeling hopeless, or you are having thoughts of ending your life, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Richardson, T., Elliott, P. and Roberts, R. (2013). The relationship between personal unsecured debt and mental and physical health: a systematic review and meta-analysis. Clinical Psychology Review, 33(8), 1148 to 1162.',
+    ],
+  },
+
+  'habits-that-stick': {
+    summary: 'Habits form through repetition in a stable context, not through willpower. Attaching a small action to something you already do makes it far more likely to last.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `A habit is an action that happens almost automatically in response to a cue, such as brushing your teeth after breakfast. Once something is a habit, it takes much less effort and motivation to keep doing it.
+
+You may have heard that a habit takes 21 days to form. Research suggests it varies widely: in one well-known study, it took from about 18 to over 250 days, with an average of around two months. Simple actions become automatic faster than complex ones.`,
+      },
+      {
+        heading: 'Why habits are hard to start',
+        body: `New behaviours rely on motivation and memory at first, and both are unreliable, especially when you are tired, stressed or low. That is why plans like "I'll exercise more" often fade after a few days.
+
+What builds a habit is repeating the same action in the same situation until the situation itself starts to prompt it. Missing a day now and then does not undo this, but long gaps can.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Start small. Choose a version so easy you could do it on a bad day: one push-up, one line in a journal, one minute of breathing.
+- Attach it to something you already do every day. "After I put the kettle on, I will do two minutes of stretching."
+- Make an if-then plan for obstacles: "If it's raining, I'll walk around the house instead."
+- Keep the time and place consistent where you can.
+- Make it easy and visible. Put your trainers by the door or your journal on your pillow.
+- Track it simply, such as a tick on a calendar. Seeing a run of ticks is motivating.
+- Once it feels automatic, you can gradually make it bigger.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `New habits feel fragile at first, and missing a day can trigger an "I've failed" feeling. Missing once is not failure. Get back to it the next day, and avoid missing twice in a row if you can.
+
+If you keep missing, the habit is probably too big or the cue is not reliable. Make it smaller, or attach it to a different part of your day.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you find it very hard to start or keep any routine, it can be linked to low mood, anxiety, ADHD or exhaustion, and it is worth talking to your GP. If you are trying to stop a habit that is harmful, such as drinking or gambling, specialist services can help, and the guide on riding out urges may also be useful.
+
+If you are struggling to look after yourself or feel unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'urges-and-cravings': {
+    summary: 'Urges rise, peak and fall like waves. Learning to ride one out, rather than fighting it or giving in, weakens its pull over time.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `An urge or craving is a strong pull to do something, often something that brings quick relief, such as drinking, smoking, using drugs, gambling, bingeing, checking your phone, or self-harming. Urges can be triggered by feelings, places, people, times of day or physical sensations.
+
+Urges are temporary. Even strong ones usually peak and begin to ease within about 20 to 30 minutes if you do not act on them.`,
+      },
+      {
+        heading: 'Why urges feel so powerful',
+        body: `When an action has brought relief or pleasure in the past, the brain learns to expect it. Cues then trigger a strong sense of wanting, along with thoughts like "just this once" or "I can't cope without it".
+
+Each time you act on an urge, the link gets stronger. Each time you ride one out, the link weakens a little. Fighting an urge head-on can make it feel bigger, while noticing it with curiosity tends to help it pass.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `Urge surfing, a technique from mindfulness-based relapse prevention:
+1. Notice the urge and name it: "I'm having an urge to drink."
+2. Notice where you feel it in your body, such as tension, restlessness or a pull in your chest or stomach.
+3. Breathe slowly and imagine the urge as a wave. Watch it rise, peak and start to fall, without acting on it.
+4. Notice how it changes from moment to moment.
+
+Other ways to buy time:
+- Delay: tell yourself you will wait 15 minutes before deciding.
+- Change your surroundings: go for a walk, step outside, or move to another room.
+- Distract: call someone, do something with your hands, or play a game.
+- Remind yourself why you want to change, using a note on your phone.
+- Plan ahead for high-risk times and places.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Some urges will win, especially early on. A slip is not a failure or a reason to give up; it is information about what triggered it and what you might try differently. Be patient with yourself. Harsh self-criticism after a slip tends to make the next one more likely.
+
+Urges usually become less frequent and less intense the longer you go without acting on them.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If urges are hard to resist, or the behaviour is harming your health, relationships, money or work, talk to your GP or a specialist service for alcohol, drugs, gambling or eating difficulties. Stopping some substances suddenly, especially alcohol or certain medicines, can be dangerous, so get medical advice first.
+
+If the urge is to harm yourself, or you feel unable to keep yourself safe, please use Get help now.`,
+      },
+    ],
+  },
 };
