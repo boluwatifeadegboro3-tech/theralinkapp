@@ -1,4 +1,5 @@
 import { DEEP_GUIDES } from './libraryGuidesDeep';
+import { GUIDE_REWRITES } from './libraryGuideRewrites';
 import { WELLBEING_MAP_GUIDES } from './humanWellbeingMap';
 /**
  * Library reading guides. Plain-English summaries of well-established
@@ -1159,8 +1160,18 @@ const THEME_DEPTH: Record<LibraryGuideCategory, { everyday: string; support: str
   'body-image-and-eating': { everyday: "Body worries can show up in mirror checking, comparing yourself online, or skipping meals before events. Treating your body with ordinary care, regardless of how it looks today, helps loosen their hold.", support: "If eating feels out of control, you are restricting, bingeing or purging, or your weight is changing quickly, please speak to your GP or an eating disorder service early. Help works best sooner." },
 };
 
+// Full-length rewrites replace the short originals and already include
+// everyday examples and when to look for more support.
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-')) continue;
+  const rewrite = GUIDE_REWRITES[guide.id];
+  if (!rewrite) continue;
+  guide.summary = rewrite.summary;
+  guide.sections = rewrite.sections.map((sec) => ({ ...sec }));
+  for (const ref of rewrite.extraReferences ?? []) if (!guide.references.includes(ref)) guide.references.push(ref);
+}
+
+for (const guide of LIBRARY_GUIDES) {
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id]) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(

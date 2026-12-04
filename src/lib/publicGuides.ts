@@ -10,6 +10,7 @@ import { LIBRARY_GUIDES, type LibraryGuide } from '../config/libraryGuides';
 import { WELLBEING_TOPIC_GUIDES } from '../config/humanWellbeingMap';
 import { SEARCH_PHRASE_GUIDES } from '../config/searchPhraseGuides';
 import { SITE_ORIGIN, renderRouteHtml } from './shareMeta';
+import { toLessonBlocks } from './lessonText';
 
 export const guidePath = (id: string) => `/library/${id}`;
 
@@ -24,7 +25,9 @@ function esc(v: string): string {
 
 /** Readable article markup placed inside #root; React replaces it on load. */
 export function renderGuideArticle(g: LibraryGuide): string {
-  const sections = g.sections.map((s) => `<h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join('');
+  const sections = g.sections.map((s) => `<h2>${esc(s.heading)}</h2>${toLessonBlocks(s.body).map((b) => b.kind === 'paragraph'
+    ? `<p>${esc(b.text)}</p>`
+    : `<${b.ordered ? 'ol' : 'ul'}>${b.items.map((item) => `<li>${esc(item)}</li>`).join('')}</${b.ordered ? 'ol' : 'ul'}>`).join('')}`).join('');
   const refs = g.references.length ? `<h2>References</h2><ol>${g.references.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>` : '';
   return `<article><h1>${esc(g.title)}</h1><p>${esc(g.summary)}</p>${sections}${refs}<p>For learning only. It does not replace advice from your therapist or doctor. If you are in danger now, visit <a href="/get-help">Get help now</a>.</p><p><a href="/library">More reads in the Theralink Library</a></p></article>`;
 }

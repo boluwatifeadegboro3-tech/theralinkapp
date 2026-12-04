@@ -18,6 +18,7 @@ import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
+import { toLessonBlocks } from '@/lib/lessonText';
 import anxietyPhoto from '@/assets/topic-anxiety.webp';
 import lowMoodPhoto from '@/assets/topic-low-mood.webp';
 import burnoutPhoto from '@/assets/topic-burnout.webp';
@@ -304,7 +305,13 @@ export default function Library() {
           {guide.sections.map((sec) => (
             <section key={sec.heading} id={`topic-${guide.sections.indexOf(sec)}`}>
               <h3 className="font-display text-[22px] text-foreground mb-2">{sec.heading}</h3>
-              <p className="font-display text-[18px] leading-8 text-foreground/85">{sec.body}</p>
+              <div className="space-y-4">
+                {toLessonBlocks(sec.body).map((block, i) => block.kind === 'paragraph'
+                  ? <p key={i} className="font-display text-[18px] leading-8 text-foreground/85">{block.text}</p>
+                  : block.ordered
+                    ? <ol key={i} className="list-decimal space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ol>
+                    : <ul key={i} className="list-disc space-y-2 pl-6 font-display text-[18px] leading-8 text-foreground/85">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ul>)}
+              </div>
             </section>
           ))}
         </div>

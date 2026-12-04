@@ -1,0 +1,375 @@
+/**
+ * Full-length rewrites of core Library guides. Each replaces the guide's
+ * summary and sections (title, links and talk prompt stay as they are) and
+ * adds any extra sources. Bodies use blank lines for paragraphs and "- "
+ * lines for lists; the reader renders them through toLessonBlocks.
+ *
+ * Every rewrite follows the same shape so guides feel consistent:
+ * what is happening, why, things to try, if it does not help, and when to
+ * look for more support.
+ */
+export interface GuideRewrite {
+  summary: string;
+  sections: { heading: string; body: string }[];
+  extraReferences?: string[];
+}
+
+export const GUIDE_REWRITES: Record<string, GuideRewrite> = {
+  'anxiety-body': {
+    summary: 'Anxiety often arrives in the body before it arrives as a thought. Understanding the alarm system makes it less frightening, and gives you ways to switch it back down.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Anxiety is your body's threat system switching on. When your brain decides something might be dangerous, it releases adrenaline and cortisol within seconds. Your heart beats faster, your breathing quickens, your muscles tense and your digestion slows.
+
+This is the same system that would help you run from danger. The difficulty is that it also fires for things that are not physically dangerous: an email from your manager, a worry about money, a memory, or simply not knowing what will happen next.
+
+Common body signs include:
+- A racing or pounding heart
+- A tight chest or shallow breathing
+- A churning stomach, nausea or needing the toilet
+- Shaky hands, tense shoulders or a clenched jaw
+- Feeling hot, sweaty, dizzy or light-headed`,
+      },
+      {
+        heading: 'Why it feels so strong',
+        body: `The alarm is built to be fast rather than accurate. It is better, from your body's point of view, to react to ten false alarms than to miss one real danger. So the feelings can be intense even when the situation is manageable.
+
+Noticing the sensations can then make them grow. A fast heartbeat can lead to the thought "something is wrong with me", which sends another signal of threat, which makes the heart beat faster. Knowing that these feelings are the stress response, and that they pass, can interrupt that loop.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `You do not have to win an argument with anxious thoughts first. Settling the body often makes the thoughts easier to look at afterwards.
+
+- Breathe out for longer than you breathe in. Try in for four and out for six, for two or three minutes. Do not hold your breath, and return to normal breathing if you feel dizzy.
+- Drop your shoulders and unclench your jaw. Tension feeds back to the brain as a sign of danger.
+- Put your feet flat on the floor and notice the contact. Name five things you can see.
+- Rinse your hands or face with cool (not icy) water. This can slow the heart for some people.
+- Move. A brisk walk uses up some of the adrenaline your body has released.
+- Say to yourself, "This is my alarm system. It is uncomfortable, and it will pass."`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Anxiety usually rises, peaks and falls over several minutes, even if you do nothing. The aim of these techniques is to help you ride the wave, not to make it vanish instantly. If one approach does not help today, try another, or simply let the feelings be there while you do something ordinary.
+
+Over time, avoiding the things that make you anxious tends to keep the alarm sensitive. Gently and gradually facing them, with support if you need it, teaches the alarm that it can stand down.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP or a therapist if anxiety is stopping you from doing things you need or want to do, lasts most days for several weeks, or comes with panic attacks. Cognitive behavioural therapy (CBT) is well supported by research for anxiety, and many areas offer it free.
+
+Some physical symptoms need checking by a doctor, especially chest pain, fainting, or breathlessness that is new or severe. If you have chest pain or pressure, cannot catch your breath, or feel faint, call emergency services. If you feel unsafe, use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'National Institute for Health and Care Excellence (2011, updated 2020). Generalised anxiety disorder and panic disorder in adults: management (CG113).',
+    ],
+  },
+
+  'panic-attacks': {
+    summary: 'A panic attack feels like an emergency, but it is the body\'s alarm going off at full volume. Knowing how it works, and how it ends, takes away much of its power.',
+    sections: [
+      {
+        heading: 'What a panic attack is',
+        body: `A panic attack is a sudden rush of intense fear with strong physical feelings. It usually builds to a peak within about ten minutes and then eases, although you may feel shaken or tired for a while afterwards.
+
+During an attack people often notice:
+- A pounding or racing heart
+- Breathlessness or a feeling of choking
+- Chest tightness, dizziness or tingling in the hands and lips
+- Feeling detached or unreal
+- A strong sense that they are dying, losing control or going mad`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Panic is the body's fight or flight response firing when there is no physical danger to fight or run from. Breathing fast can lower carbon dioxide in the blood, which causes tingling and dizziness. Those sensations are then read as more danger, and the alarm turns up further.
+
+Attacks can come "out of the blue", often during a stressful period, after poor sleep, caffeine or alcohol, or in places where a previous attack happened. Fear of the next attack can become a problem in itself, leading people to avoid shops, transport or exercise.`,
+      },
+      {
+        heading: 'During an attack',
+        body: `- Remind yourself: "This is panic. It is frightening, but it is not dangerous, and it will pass."
+- Let your out-breath be slow and long. Do not try to take big deep breaths in, which can make dizziness worse.
+- Plant your feet, hold something solid, and name what you can see and hear.
+- If you can, stay where you are rather than escaping. Letting the wave peak and fall on its own teaches your body that you are safe.
+- Afterwards, be kind to yourself. Rest, drink some water and eat if you need to.`,
+      },
+      {
+        heading: 'Between attacks',
+        body: `What helps most in the longer term is reducing the fear of the sensations themselves. Gradually returning to places and activities you have avoided, one step at a time, shows your brain that they are safe. Some therapists also use gentle exercises that bring on mild versions of the sensations, such as spinning or running on the spot, so they become familiar rather than frightening.
+
+Cutting down on caffeine, keeping regular sleep and eating at regular times also lowers how easily the alarm fires.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If panic attacks keep happening, or you have started avoiding places because of them, speak to your GP or a therapist. CBT for panic disorder has strong evidence and often works within a few months.
+
+The first time you have symptoms like these, or if they ever feel different from your usual panic, get checked by a doctor to rule out a physical cause. If you have chest pain or pressure, cannot catch your breath, or feel faint, call emergency services now.`,
+      },
+    ],
+    extraReferences: [
+      'Clark, D. M. (1986). A cognitive approach to panic. Behaviour Research and Therapy, 24(4), 461 to 470.',
+    ],
+  },
+
+  sleep: {
+    summary: 'You cannot force sleep, but you can make it easier for sleep to arrive. These are the changes with the best evidence behind them.',
+    sections: [
+      {
+        heading: 'What is happening when sleep will not come',
+        body: `Sleep depends on two things working together. "Sleep pressure" builds the longer you are awake, and your body clock tells you when it is the right time. Stress, worry and irregular routines can pull these out of line, so you feel tired but wired.
+
+After a few bad nights, many people start to dread bedtime. Lying in bed trying hard to sleep then becomes linked with frustration, which keeps the brain alert. This is why sleep problems can continue long after the original stress has passed.`,
+      },
+      {
+        heading: 'Why trying harder backfires',
+        body: `Sleep is something that happens to you when you stop trying. Effort, clock-watching and calculating how many hours are left all signal to the brain that something important is at stake, which keeps you awake.
+
+The approach with the strongest evidence for long-term sleep problems, CBT for insomnia (CBT-I), works by rebuilding the link between bed and sleep, and by steadying your body clock.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Get up at the same time every day, including weekends. This is the single most useful anchor for your body clock.
+- Go to bed when you feel sleepy, not just tired or because it is a certain time.
+- If you have been awake for what feels like twenty minutes, get up. Do something calm in dim light, such as reading or listening to quiet audio, and go back when sleepy.
+- Keep the bed for sleep and sex. Scroll, work and worry somewhere else.
+- Get daylight in the morning, ideally outside, for at least ten minutes.
+- Stop caffeine after midday and avoid using alcohol to fall asleep. It breaks up sleep later in the night.
+- Turn the clock away from you so you cannot check it.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `These changes often make sleep feel a little worse for a week or two before it improves, because you are rebuilding a habit. Keep the wake-up time steady even after a poor night, and avoid long daytime naps; a short nap of twenty minutes before mid-afternoon is fine if you need it.
+
+One bad night does not undo your progress. Most people cope better on less sleep than they fear, and worrying about the effect of poor sleep is often more tiring than the lost sleep itself.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP if poor sleep lasts more than a month, affects your daytime life, or comes with loud snoring, gasping in your sleep, restless legs, or low mood. CBT-I is recommended as the first treatment for long-term insomnia, and is available in person, in groups and through approved digital programmes.
+
+If you are not sleeping because you feel unsafe, or your thoughts at night turn to harming yourself, use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Riemann, D. et al. (2017). European guideline for the diagnosis and treatment of insomnia. Journal of Sleep Research, 26(6), 675 to 700.',
+    ],
+  },
+
+  'racing-mind-at-night': {
+    summary: 'When the lights go off, your mind switches on. Here is why night-time thinking feels so loud, and how to give it somewhere else to go.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `During the day, your attention is taken up by tasks, people and noise. At night, with nothing else to do, unfinished business comes forward: conversations you replay, plans for tomorrow, worries about things you cannot fix right now.
+
+Tiredness also makes the brain worse at putting things in perspective. Problems that feel manageable at 2pm can feel overwhelming at 2am. That does not mean they have become bigger, only that your brain is less able to judge them.`,
+      },
+      {
+        heading: 'Why it keeps going',
+        body: `The more you try to stop a thought, the more it tends to return. Lying still and trying to switch off can make the mind work harder. Racing thoughts also keep your body slightly alert, and a slightly alert body makes thoughts race more.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `Earlier in the evening:
+- Set aside ten minutes, a few hours before bed, to write down what is on your mind. For each item, add one next step or "nothing to do tonight".
+- Write tomorrow's to-do list before you finish work, so your brain does not hold it for you.
+- Have a wind-down hour with lower lights and calmer activities.
+
+In bed:
+- Keep a notepad nearby. If a thought arrives, write one line and tell yourself you will look at it in the morning.
+- Breathe in for four and out for six, letting your body get heavier on each out-breath.
+- Give your mind something gentle and boring to do, such as picturing a familiar walk in detail or thinking of a fruit for each letter of the alphabet.
+- If you are still wide awake after what feels like twenty minutes, get up and do something calm in dim light until you feel sleepy.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Some nights will still be busy in your head, and that is normal. Instead of fighting the thoughts, try noticing them with a label such as "planning" or "worrying" and letting them pass like cars on a road. Rest with your eyes closed still helps your body recover, even if sleep takes a while.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If night-time thinking is affecting your sleep most nights for several weeks, or the thoughts are about the same worry over and over, talking to a GP or therapist can help. Worry and insomnia both respond well to CBT.
+
+If your thoughts at night turn to not wanting to be here or harming yourself, please do not wait until morning. Use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Harvey, A. G. (2002). A cognitive model of insomnia. Behaviour Research and Therapy, 40(8), 869 to 893.',
+    ],
+  },
+
+  'low-mood-action': {
+    summary: 'Low mood makes you do less, and doing less makes mood lower. Small, planned actions are one of the most reliable ways to break that loop.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `When mood drops, energy and motivation usually drop with it. It makes sense to rest, cancel plans and wait until you feel better before doing things. The trouble is that withdrawing tends to remove the very things that lift mood: connection, a sense of achievement, enjoyment, daylight and movement.
+
+Over time, life can shrink. Fewer good moments lead to lower mood, which leads to doing even less. This is sometimes called the low mood cycle.`,
+      },
+      {
+        heading: 'Why waiting to feel motivated does not work',
+        body: `With low mood, motivation tends to come after action, not before it. If you wait to feel like doing something, you may wait a long time. Behavioural activation, a well-researched approach for depression, works by planning small actions first and letting mood follow, slowly.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice what you are doing now. For a few days, jot down roughly what you did each hour and rate your mood from 0 to 10. Patterns often appear.
+- Choose a mix of activities: some that give pleasure (a favourite song, a warm drink outside), some that give a sense of achievement (washing up, replying to one email), and some that connect you to others.
+- Make each one smaller than you think you need to. "Walk to the end of the road" rather than "go for a run".
+- Put it in your day at a specific time, as you would an appointment.
+- Afterwards, notice how you feel, even if the change is tiny. A move from 3 to 4 counts.
+- Do it whether or not you feel like it, and be kind to yourself on days you cannot.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Mood often lags behind action by days or weeks. Early on, the main sign of progress is that you did the activity, not that you enjoyed it. If something feels too hard, make it smaller again, rather than giving up on the idea.
+
+It can also help to link activities to what matters to you, such as being a good friend, looking after your health or learning something. Actions with meaning tend to last longer than ones done just because you should.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP or a therapist if low mood lasts most days for more than two weeks, if you have lost interest in most things, or if it is affecting sleep, appetite, work or relationships. Depression is common and treatable, and help works better the earlier you reach for it.
+
+If you are having thoughts of ending your life, or feel you cannot keep yourself safe, please use Get help now, or contact emergency services.`,
+      },
+    ],
+    extraReferences: [
+      'Martell, C. R., Dimidjian, S. and Herman-Dunn, R. (2010). Behavioral Activation for Depression: A Clinician\'s Guide. Guilford Press.',
+    ],
+  },
+
+  'worry-vs-problem-solving': {
+    summary: 'Worry feels like thinking a problem through, but it rarely gets you anywhere. Learning to tell the difference lets you act on what you can and set down what you cannot.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Worry is a chain of "what if?" thoughts about things that might go wrong. It often feels useful, as if going over a problem will help you prepare. But worry tends to jump from one possibility to the next without landing on anything you can actually do.
+
+Problem-solving is different. It focuses on a real, current problem, looks at options, and ends with a decision about a next step.`,
+      },
+      {
+        heading: 'Why worry keeps going',
+        body: `Many people hold quiet beliefs that worry helps, such as "if I worry, I won't be caught out" or "worrying shows I care". When the feared thing does not happen, it can seem as though worrying worked, which strengthens the habit.
+
+Worry also lets the mind stay with the idea of a problem rather than the uncomfortable feelings underneath. That brings short-term relief, but keeps anxiety high over time.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `When you notice yourself worrying, ask: "Is this a problem I can do something about right now?"
+
+If yes, switch to problem-solving:
+1. Write the problem down in one sentence.
+2. List every possible option, even unlikely ones.
+3. Pick one that seems good enough, not perfect.
+4. Decide the first small step and when you will take it.
+5. Do it, then look at how it went.
+
+If no, because it is a "what if" or something outside your control:
+- Notice it and name it: "This is a hypothetical worry."
+- Set aside fifteen minutes later in the day as worry time, and postpone it until then.
+- Bring your attention back to what you are doing, using your senses.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Postponing worry feels strange at first, and the thoughts will keep returning. That is expected. Each time you gently move your attention back, you are practising a skill. Many people find that by the time worry time comes, the worry feels less urgent or has gone.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If worry takes up a lot of your day, is hard to control, and has lasted for six months or more, it may be generalised anxiety, which responds well to CBT. Your GP can tell you about free talking therapy in your area.
+
+If worrying has made you feel hopeless or unsafe, use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
+      'D\'Zurilla, T. J. and Nezu, A. M. (2010). Problem-solving therapy. In K. S. Dobson (Ed.), Handbook of Cognitive-Behavioral Therapies (3rd ed.). Guilford Press.',
+    ],
+  },
+
+  'burnout-rest': {
+    summary: 'Burnout is more than being tired. It comes from long-term stress without enough recovery, and getting better needs real rest, not just a weekend off.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Burnout usually builds slowly, after months of high demands with too little support, control or recovery. It is most often described in relation to work or caring, but it can come from any long-term pressure.
+
+Three things tend to show up together:
+- Exhaustion that sleep does not fix
+- Feeling detached, cynical or numb about things you used to care about
+- Feeling less effective, as if nothing you do is enough`,
+      },
+      {
+        heading: 'Why rest has stopped working',
+        body: `When stress is constant, the body can stay in a low-level state of alert even when you stop. Evenings and weekends become recovery time that never quite catches up, so you return each week a little more depleted.
+
+Many people also confuse switching off with resting. Scrolling or watching something while still thinking about work keeps the mind busy. Real recovery tends to involve detaching from the source of stress, relaxing, doing something absorbing, and having some control over your time.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice where your energy goes. For a week, note what drains you and what gives a little back.
+- Protect one small daily recovery habit, such as a walk without your phone, a meal away from your desk, or twenty minutes of something absorbing.
+- Create a clear end to your working day. Write tomorrow's list, close the laptop, and change something physical such as your clothes or your room.
+- Look at demands, not only at yourself. Which tasks could be dropped, shared, delayed or done less perfectly?
+- Talk to someone about the load: a manager, HR, a family member, or a carers' service.
+- Protect sleep, regular meals and movement, even in small amounts. They are the base everything else rests on.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Recovery from burnout often takes months rather than weeks, and progress is rarely a straight line. If small changes are not enough, it may be the situation itself that needs to change. That might mean reduced hours, a change of role, time off, or more help at home.
+
+Needing time to recover is not a personal failing. It is a sign that the demands have been more than one person can sustain.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP if exhaustion is affecting your health, if you feel low or anxious most days, or if you are struggling to function. Burnout can overlap with depression and anxiety, and both are treatable. Your GP can also discuss time off work.
+
+If you feel hopeless or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Maslach, C. and Leiter, M. P. (2016). Understanding the burnout experience: recent research and its implications for psychiatry. World Psychiatry, 15(2), 103 to 111.',
+      'Sonnentag, S. and Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221.',
+    ],
+  },
+
+  'work-stress': {
+    summary: 'Stress at work or study is a signal about demands and resources, not a sign that you are failing. Looking at both sides gives you more options than just trying harder.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Work and study stress builds when what is asked of you is more than the time, skills, support or control you have to meet it. It can show up as trouble switching off, irritability, poor sleep, headaches, putting things off, or dreading Sunday evenings.
+
+A little pressure can help you focus. Problems start when the pressure is high for a long time and there is little chance to recover.`,
+      },
+      {
+        heading: 'Why it builds up',
+        body: `Research on workplace stress consistently finds that it is not just the amount of work that matters. Stress is highest when demands are high and you have little say over how or when things are done, and lower when people have some control and good support from colleagues or managers.
+
+That is useful to know, because it means there are two sides to work on: reducing demands, and increasing control and support.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Write down everything you are carrying. Seeing it on paper often makes it feel more manageable, and shows where the real pressure is.
+- Sort it: what must be done this week, what can wait, what could someone else do, and what could be done to a lower standard?
+- Look for one area where you can take more control, such as the order you do tasks or when you check emails.
+- Break large tasks into short blocks with a clear end. Start with the first ten minutes.
+- Take short breaks between pieces of work. They protect focus better than pushing through for hours.
+- Tell someone how stretched you are. Managers, tutors and colleagues often do not know until you say so.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Sometimes the workload really is too much for any one person. If you have tried organising and prioritising and things are still unmanageable, that is information, not a failure. It may be time for a more formal conversation about workload, adjustments or deadlines.
+
+Many workplaces have employee assistance programmes, and colleges and universities have student support and wellbeing services. These are confidential and are there for exactly this.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `See your GP if stress is affecting your sleep, health or mood for more than a few weeks, or if you are using alcohol or other substances to cope. Your GP can also talk with you about time off if you need it.
+
+If you feel overwhelmed to the point of feeling unsafe, use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Health and Safety Executive. Management Standards for work-related stress. https://www.hse.gov.uk/stress/standards/',
+    ],
+  },
+};
