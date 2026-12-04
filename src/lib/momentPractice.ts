@@ -62,3 +62,20 @@ export function getSavedMomentDestination(toolType: string): { id: string; route
   const id = WRITING_IDS[toolType] ?? (genericId && MOMENT_IDS.includes(genericId) ? genericId : undefined);
   return id ? { id, route: `/moments/${id.replace(/_/g, '-')}` } : undefined;
 }
+/**
+ * Time away from the screen does not count as practice. While the page is
+ * hidden, shift the clock's start forward by the hidden duration so a timed
+ * exercise resumes where it was instead of finishing in the background.
+ */
+export function holdClockWhileHidden(start: { current: number | null }, now: () => number): () => void {
+  let hiddenAt: number | null = null;
+  const onVisibility = () => {
+    if (document.visibilityState === 'hidden') hiddenAt = now();
+    else if (hiddenAt !== null) {
+      if (start.current !== null) start.current += now() - hiddenAt;
+      hiddenAt = null;
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  return () => document.removeEventListener('visibilitychange', onVisibility);
+}

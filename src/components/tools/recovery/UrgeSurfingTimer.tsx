@@ -21,7 +21,7 @@ const TOTAL_SECONDS = 15 * 60;
 const PROMPTS: { atSecond: number; text: string }[] = [
   { atSecond: 0, text: 'The urge has started. Take a slow breath. You don\'t have to act on it.' },
   { atSecond: 180, text: 'Notice where you feel this in your body. Is it tension? Heat? Restlessness? Just observe.' },
-  { atSecond: 360, text: 'Urges are like waves. they build, peak, and pass. You are the shore, not the wave.' },
+  { atSecond: 360, text: 'Urges are like waves. They build, peak, and pass. You are the shore, not the wave.' },
   { atSecond: 540, text: 'Observe the urge without judging it. It is information, not a command.' },
   { atSecond: 720, text: 'You\'re past the halfway point. Many urges peak between 5–10 minutes. Notice if it\'s shifting.' },
   { atSecond: 900, text: 'You are not your urge. There is space between the feeling and the action. You are in that space.' },
@@ -137,7 +137,7 @@ export function UrgeSurfingTimer() {
       import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({ text: `Urge: ${urgeDescription.trim()} — intensity ${preIntensity}/10 before, ${postIntensity}/10 after surfing it`, source_type: 'tool_entry' })
       );
-      notifySaved(t('urgeSurfingTimer.toastSaved', 'Session saved. well done'));
+      notifySaved(t('urgeSurfingTimer.toastSaved', 'Session saved. Well done'));
       setPhase('saved');
     } catch {
       toast({ title: t('urgeSurfingTimer.toastSaveFailed', 'Could not save'), variant: 'destructive' });
@@ -190,7 +190,7 @@ export function UrgeSurfingTimer() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">{t('urgeSurfingTimer.postRateTitle', 'After the wave. how intense is the urge now?')}</CardTitle>
+          <CardTitle className="text-base">{t('urgeSurfingTimer.postRateTitle', 'After the wave. How intense is the urge now?')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <p className="text-sm text-muted-foreground">
@@ -207,7 +207,7 @@ export function UrgeSurfingTimer() {
               max={10}
               step={1}
               className="py-2"
-              aria-label={t('urgeSurfingTimer.postRateTitle', 'After the wave. how intense is the urge now?')}
+              aria-label={t('urgeSurfingTimer.postRateTitle', 'After the wave. How intense is the urge now?')}
             />
             <div className="text-center text-3xl font-bold text-foreground">{postIntensity}</div>
             {!postIntensityTouched && (
@@ -276,7 +276,7 @@ export function UrgeSurfingTimer() {
       </CardHeader>
       <CardContent className="space-y-5">
         <ToolHowToCard howTo={{
-          summary: t('urgeSurfingTimer.howItWorksDesc', 'You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.'),
+          summary: t('urgeSurfingTimer.howItWorksDesc', 'You observe the urge like a wave. Without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.'),
           steps: t('urgeSurfingTimer.howToSteps', { returnObjects: true }) as string[],
         }} />
 

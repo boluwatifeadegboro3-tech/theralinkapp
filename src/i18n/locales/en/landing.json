@@ -1,7 +1,7 @@
 {
   "editorialHero": {
     "sectionHeading": "The operating system for modern mental healthcare",
-    "audienceAriaLabel": "Choose audience. tap a tab to switch",
+    "audienceAriaLabel": "Choose audience. Tap a tab to switch",
     "audienceTherapist": "I'm a therapist",
     "audienceClient": "I want to improve my wellbeing",
     "headlineClient": "Mental wellbeing support, <1>always within reach</1>.",
@@ -29,7 +29,7 @@
     "toggleTherapist": "I'm a therapist",
     "toggleClient": "I'm a client",
     "headline": "The operating system for modern mental healthcare",
-    "subheadline": "Reduce admin, manage your caseload, support clients between sessions, and grow your practice. all in one platform.",
+    "subheadline": "Reduce admin, manage your caseload, support clients between sessions, and grow your practice. All in one platform.",
     "cta": "Start using Theralink",
     "loginCta": "Sign in",
     "trustLine": "Built with therapist feedback."
@@ -142,8 +142,8 @@
   "emailCapture": {
     "placeholder": "Your email address",
     "button": "Get early access",
-    "success": "You're on the list. we'll be in touch.",
-    "duplicate": "You're already on the list. thanks!",
+    "success": "You're on the list. We'll be in touch.",
+    "duplicate": "You're already on the list. Thanks!",
     "error": "Something went wrong. Please try again."
   },
   "faq": {
@@ -159,11 +159,11 @@
     },
     "q3": {
       "question": "How do I invite my clients?",
-      "answer": "From your therapist console you send a personal email invite. Your client signs up in under a minute and joins your caseload. completely free for them."
+      "answer": "From your therapist console you send a personal email invite. Your client signs up in under a minute and joins your caseload. Completely free for them."
     },
     "q4": {
       "question": "Is it really free for my clients?",
-      "answer": "Yes. Theralink uses a therapist-pays model. your clients never pay a penny. See <pricing>therapist pricing</pricing>."
+      "answer": "Yes. Theralink uses a therapist-pays model. Your clients never pay a penny. See <pricing>therapist pricing</pricing>."
     },
     "q5": {
       "question": "What happens to client data if I cancel?",
@@ -208,15 +208,15 @@
     "headlineA": "You don't have to",
     "headlineEm": "wait",
     "headlineB": "until next week",
-    "sub": "Theralink is a gentle space to check in, reflect and feel supported between sessions. whether or not you have a therapist right now.",
+    "sub": "Theralink is a gentle space to check in, reflect and feel supported between sessions. Whether or not you have a therapist right now.",
     "cta": "Get started →"
   },
   "whatItIs": {
     "eyebrow": "What Theralink is",
     "headline": "A quiet space between sessions.",
-    "body1": "Theralink is a small, calm space to check in with yourself. when something's heavy, when you've noticed a shift, or just when you need a moment to land.",
-    "body2": "It isn't a crisis service, and it isn't a replacement for therapy. It's the bit in between. the Thursday night, the long weekend, the gap before your next appointment.",
-    "body3": "It works whether or not you have a therapist on Theralink. If you do, what you write can give them gentle context. If you don't, it's simply yours. a private place to put things down."
+    "body1": "Theralink is a small, calm space to check in with yourself. When something's heavy, when you've noticed a shift, or just when you need a moment to land.",
+    "body2": "It isn't a crisis service, and it isn't a replacement for therapy. It's the bit in between. The Thursday night, the long weekend, the gap before your next appointment.",
+    "body3": "It works whether or not you have a therapist on Theralink. If you do, what you write can give them gentle context. If you don't, it's simply yours. A private place to put things down."
   },
   "howItWorksClient": {
     "eyebrow": "How it works",
@@ -257,7 +257,7 @@
   "finalCtaClient": {
     "headlineA": "You don't have to",
     "headlineB": "hold it all on your own.",
-    "sub": "Start your private space. it takes under two minutes.",
+    "sub": "Start your private space. It takes under two minutes.",
     "cta": "Get started →",
     "trustLine": "Free for clients · No credit card · UK-based"
   },
@@ -399,7 +399,7 @@
   "finalCtaClientCard": {
     "headingLead": "A quieter place for the days",
     "headingEmphasis": "between",
-    "sub": "Start your private space. it takes under two minutes.",
+    "sub": "Start your private space. It takes under two minutes.",
     "cta": "Start with Theralink →",
     "signInLink": "Already have an account? Sign in",
     "trustLine": "Free to start · No credit card required · Use independently or connect with a therapist where available"
@@ -408,7 +408,7 @@
     "eyebrow": "For me",
     "headingLead": "I need",
     "headingEmphasis": "support",
-    "subheading": "You don't have to be in therapy to use Theralink. You just have to be a person carrying something. and want somewhere quieter than your own head to put it down.",
+    "subheading": "You don't have to be in therapy to use Theralink. You just have to be a person carrying something. And want somewhere quieter than your own head to put it down.",
     "quote": "“If you have a therapist, you can connect them. If you don't, that's okay too.”",
     "bullets": {
       "daysStopBlurring": {

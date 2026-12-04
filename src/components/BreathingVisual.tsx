@@ -133,10 +133,15 @@ export function BreathingVisual({
   const phaseDuration =
     phase === 'inhale' ? inhaleSeconds : phase === 'hold' ? holdSeconds : exhaleSeconds;
 
+  // The outer box is always the largest size, so the circle grows and
+  // shrinks inside it without moving anything around it (buttons stay put).
   return (
-    <motion.div
+    <div
       aria-hidden={!children}
       className={className}
+      style={{ width: activeSize, height: activeSize, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+    >
+    <motion.div
       initial={{ width: restSize, height: restSize }}
       animate={{ width: target, height: target }}
       transition={{ duration: phaseDuration, ease: easeCalm }}
@@ -152,5 +157,6 @@ export function BreathingVisual({
     >
       {children}
     </motion.div>
+    </div>
   );
 }

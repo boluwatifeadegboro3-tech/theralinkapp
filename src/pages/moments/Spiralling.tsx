@@ -9,6 +9,7 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/button';
+import { holdClockWhileHidden } from '@/lib/momentPractice';
 
 const PHASES = [
   { name: 'breathe in', secs: 4, scale: 1.15 },
@@ -99,7 +100,8 @@ export default function Spiralling() {
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const release = holdClockWhileHidden(startRef, () => performance.now());
+    return () => { cancelAnimationFrame(raf); release(); };
   }, []);
 
   const phase = PHASES[phaseIdx];

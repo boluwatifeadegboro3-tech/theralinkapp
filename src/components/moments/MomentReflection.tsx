@@ -423,14 +423,6 @@ export function MomentReflection({
               <span>{t('reflection.backToDashboard')}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
-            <button
-              type="button"
-              onClick={() => close()}
-              className="text-[12px] mt-1 underline-offset-4 hover:underline opacity-60"
-              style={{ color: pillText }}
-            >
-              {t('reflection.justClose')}
-            </button>
           </div>
           <BringToSessionButton text={sessionTopic} source="moment" className="mt-4" />
         </div>

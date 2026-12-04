@@ -806,7 +806,7 @@ export function useSupportChat() {
           toast({
             variant: 'destructive',
             title: t('messages.timeoutTitle', 'Thera is taking a moment'),
-            description: t('messages.timeoutDesc', 'No response yet. please try again.'),
+            description: t('messages.timeoutDesc', 'No response yet. Please try again.'),
           });
         }
         return;

@@ -11,7 +11,7 @@
     "emotionally-overwhelmed": "I feel emotionally overwhelmed",
     "panicky-body": "I feel panicky in my body",
     "numb-detached": "I feel numb or detached",
-    "everything-wrong": "I'm not sure. everything feels wrong"
+    "everything-wrong": "I'm not sure. Everything feels wrong"
   },
   "matched": {
     "racing-thoughts": {
@@ -88,7 +88,7 @@
   "dump.shareWithThera": "Share with Thera",
   "dump.nothingToSay": "Nothing to say",
   "analysis.talkWithThera": "Talk with Thera",
-  "analysis.connectionIssues": "Connection issues. responses may be limited",
+  "analysis.connectionIssues": "Connection issues. Responses may be limited",
   "analysis.feelingBetter": "I'm feeling better now",
   "analysis.typePlaceholder": "Type a message...",
   "situational.whatsHappening": "What's happening right now?",
@@ -105,7 +105,7 @@
   "spiralChat.shareMind": "Share what's on your mind...",
   "crisisEscalation": {
     "notAlone": "You're not alone",
-    "message": "What you're feeling matters. Please talk to someone who can help. right now.",
+    "message": "What you're feeling matters. Please talk to someone who can help. Right now.",
     "viewAllResources": "View all crisis resources",
     "continueWithTools": "Continue with support tools",
     "resources": {
@@ -239,10 +239,10 @@
     "feelingBetter": "I'm Feeling Better",
     "stillStrugglingTalk": "Still struggling? Talk it through"
   },
-  "analysis.fallbackOpening": "I hear you. It takes courage to share what's going on inside. Let's work through this together. what feels most overwhelming right now?",
+  "analysis.fallbackOpening": "I hear you. It takes courage to share what's going on inside. Let's work through this together. What feels most overwhelming right now?",
   "analysis.fallbackReply1": "That sounds really heavy. When you're ready, I'd like to hear more about that.",
   "analysis.fallbackReply2": "I hear you. What part of that feels the hardest right now?",
-  "analysis.fallbackReply3": "Thank you for sharing that. What would feel most helpful. just being heard, or some ideas?",
+  "analysis.fallbackReply3": "Thank you for sharing that. What would feel most helpful. Just being heard, or some ideas?",
   "analysis.fallbackReply4": "That takes courage to say out loud. What's sitting with you the most right now?",
   "situations": {
     "panic": {
@@ -373,7 +373,7 @@
         },
         {
           "title": "Name Emotion",
-          "instruction": "What specifically is overwhelming you? Name just one thing. not everything."
+          "instruction": "What specifically is overwhelming you? Name just one thing. Not everything."
         },
         {
           "title": "Cognitive Reframe",
@@ -406,7 +406,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Please reach out now. call Samaritans (116 123), text SHOUT to 85258, or call 999."
+          "instruction": "Please reach out now. Call Samaritans (116 123), text SHOUT to 85258, or call 999."
         },
         {
           "title": "Follow-Up",
@@ -431,7 +431,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Set a 10-minute timer. Give yourself permission to think about it later. not now."
+          "instruction": "Set a 10-minute timer. Give yourself permission to think about it later. Not now."
         },
         {
           "title": "Follow-Up",
@@ -456,7 +456,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Write one thing you did well today. however small. Own it."
+          "instruction": "Write one thing you did well today. However small. Own it."
         },
         {
           "title": "Follow-Up",
@@ -481,7 +481,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Move your body. walk, stretch, or shake your hands out. Release the energy physically."
+          "instruction": "Move your body. Walk, stretch, or shake your hands out. Release the energy physically."
         },
         {
           "title": "Follow-Up",
@@ -506,7 +506,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Send a simple message to someone. even just \"Hey, thinking of you.\" Connection starts small."
+          "instruction": "Send a simple message to someone. Even just \"Hey, thinking of you.\" Connection starts small."
         },
         {
           "title": "Follow-Up",
@@ -523,7 +523,7 @@
         },
         {
           "title": "Name Emotion",
-          "instruction": "What are you grieving right now? Name it gently. a person, a time, a version of yourself."
+          "instruction": "What are you grieving right now? Name it gently. A person, a time, a version of yourself."
         },
         {
           "title": "Cognitive Reframe",
@@ -531,7 +531,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Do one gentle thing for yourself right now. a warm drink, a blanket, a moment of stillness."
+          "instruction": "Do one gentle thing for yourself right now. A warm drink, a blanket, a moment of stillness."
         },
         {
           "title": "Follow-Up",
@@ -573,7 +573,7 @@
         },
         {
           "title": "Name Emotion",
-          "instruction": "What exactly is the fear? Name the specific worry. not \"everything,\" just one thing."
+          "instruction": "What exactly is the fear? Name the specific worry. Not \"everything,\" just one thing."
         },
         {
           "title": "Cognitive Reframe",
@@ -581,7 +581,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Identify the smallest next step. check a balance, make one call, write one number down."
+          "instruction": "Identify the smallest next step. Check a balance, make one call, write one number down."
         },
         {
           "title": "Follow-Up",
@@ -594,7 +594,7 @@
       "stages": [
         {
           "title": "Slow Body",
-          "instruction": "Pause. Place both feet on the floor. Take three deep breaths. in through the nose, out through the mouth."
+          "instruction": "Pause. Place both feet on the floor. Take three deep breaths. In through the nose, out through the mouth."
         },
         {
           "title": "Name Emotion",
@@ -606,7 +606,7 @@
         },
         {
           "title": "Immediate Action",
-          "instruction": "Choose one small thing you can do right now to care for yourself. move, drink water, step outside."
+          "instruction": "Choose one small thing you can do right now to care for yourself. Move, drink water, step outside."
         },
         {
           "title": "Follow-Up",

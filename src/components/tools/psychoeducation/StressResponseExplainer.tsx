@@ -101,7 +101,7 @@ export function StressResponseExplainer() {
               <div>
                 <p className="text-sm font-semibold text-foreground">{t('stressResponseExplainer.keyTakeawayLabel', 'Key takeaway')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {t('stressResponseExplainer.keyTakeaway', 'These responses are automatic. your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.')}
+                  {t('stressResponseExplainer.keyTakeaway', 'These responses are automatic. Your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.')}
                 </p>
               </div>
             </div>

@@ -1,4 +1,5 @@
 import { DEEP_GUIDES } from './libraryGuidesDeep';
+import { GUIDE_REWRITES } from './libraryGuideRewrites';
 import { WELLBEING_MAP_GUIDES } from './humanWellbeingMap';
 /**
  * Library reading guides. Plain-English summaries of well-established
@@ -1159,15 +1160,31 @@ const THEME_DEPTH: Record<LibraryGuideCategory, { everyday: string; support: str
   'body-image-and-eating': { everyday: "Body worries can show up in mirror checking, comparing yourself online, or skipping meals before events. Treating your body with ordinary care, regardless of how it looks today, helps loosen their hold.", support: "If eating feels out of control, you are restricting, bingeing or purging, or your weight is changing quickly, please speak to your GP or an eating disorder service early. Help works best sooner." },
 };
 
+// Full-length rewrites replace the short originals and already include
+// everyday examples and when to look for more support.
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-')) continue;
+  const rewrite = GUIDE_REWRITES[guide.id];
+  if (!rewrite) continue;
+  guide.summary = rewrite.summary;
+  guide.sections = rewrite.sections.map((sec) => ({ ...sec }));
+  for (const ref of rewrite.extraReferences ?? []) if (!guide.references.includes(ref)) guide.references.push(ref);
+}
+
+for (const guide of LIBRARY_GUIDES) {
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id]) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(
     { heading: 'In everyday life', body: depth.everyday },
     { heading: 'When to look for more support', body: depth.support },
   );
-  guide.minutes = Math.max(guide.minutes, 5);
+}
+
+// Reading time comes from the words actually on the page (about 200 words a
+// minute), so a short read is never labelled as a long one.
+for (const guide of LIBRARY_GUIDES) {
+  const words = [guide.summary, ...guide.sections.flatMap((sec) => [sec.heading, sec.body])].join(' ').split(/\s+/).filter(Boolean).length;
+  guide.minutes = Math.max(1, Math.round(words / 200));
 }
 
 /**

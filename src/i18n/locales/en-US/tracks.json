@@ -200,8 +200,8 @@
   "outcomeStatement": {
     "position": {
       "start": "What this track helps with",
-      "midpoint": "Halfway there. remember why you started",
-      "completion": "You did it. here's what you worked toward"
+      "midpoint": "Halfway there. Remember why you started",
+      "completion": "You did it. Here's what you worked toward"
     }
   },
   "pastSuccessRecall": {
@@ -358,7 +358,7 @@
       "emotionalRegulation": {
         "tippSkill": {
           "name": "TIPP Skill",
-          "description": "DBT physiological technique. reduce overwhelming emotions fast"
+          "description": "DBT physiological technique. Reduce overwhelming emotions fast"
         },
         "thoughtChallenger": {
           "name": "Thought Challenger",

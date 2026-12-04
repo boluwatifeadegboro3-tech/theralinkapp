@@ -296,18 +296,26 @@ export function GuidedStepsMoment({
 
                 <div className="mt-6 flex flex-col items-center gap-2">
                   {saveError && <p role="alert" className="text-sm text-destructive">{t('newMoments.saveFailed', 'Your words are still here. Saving failed; please try again.')}</p>}
-                  {current.kind === 'write' && (
+                  {current.kind !== 'choice' && (
                   <Button
                     type="button"
                     size="lg"
                     className="w-full max-w-xs rounded-full"
                     disabled={saving}
-                    onClick={() => advance(stage, current.kind === 'write' ? fieldValue.trim().length > 0 : true)}
+                    // Writing counts once something is written; a timed or breathing
+                    // practice counts when the person says they did it; a reading
+                    // step only moves on.
+                    onClick={() => advance(stage, current.kind === 'write' ? fieldValue.trim().length > 0 : practiceDuration > 0)}
                   >
-                    {saving ? t('reflection.saving') : isLast ? t('newMoments.finish', 'Finish this Moment') : t('newMoments.doneNext')}
+                    {saving
+                      ? t('reflection.saving')
+                      : isLast
+                        ? t('newMoments.finish', 'Finish this Moment')
+                        : practiceDuration > 0 || current.kind === 'write'
+                          ? t('newMoments.doneNext')
+                          : <>{t('newMoments.next', 'Next')}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></>}
                   </Button>
                   )}
-                  {!current.kind && <Button variant="ghost" size="icon" aria-label="Next step" title="Next step" onClick={() => advance(stage, false)}><ArrowRight className="h-5 w-5" /></Button>}
                   <Button
                     type="button"
                     variant="ghost"

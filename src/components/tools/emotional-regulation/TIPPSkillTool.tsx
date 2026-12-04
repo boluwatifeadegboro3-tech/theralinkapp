@@ -42,7 +42,7 @@ const TECHNIQUES: {
       'Fill a bowl with cold water or hold an ice pack.',
       'Take a deep breath and hold it (if comfortable).',
       'Submerge your face in cold water for 30 seconds, OR hold the ice pack to your face/wrists.',
-      'Focus on the physical sensation. cold overrides emotional intensity.',
+      'Focus on the physical sensation. Cold overrides emotional intensity.',
       'Repeat 2–3 times as needed.',
     ],
     hasDuration: false,
@@ -56,7 +56,7 @@ const TECHNIQUES: {
     color: 'text-orange-500',
     steps: [
       'Choose an intense movement: jumping jacks, running in place, push-ups, or climbing stairs fast.',
-      'Go as hard as you can for 20 minutes. or at least 5 minutes if 20 is not possible.',
+      'Go as hard as you can for 20 minutes. Or at least 5 minutes if 20 is not possible.',
       'Focus on your breath and body, not the emotion.',
       'After: slow down gradually, stretch, drink water.',
       'Notice how your emotional intensity has shifted.',
@@ -76,7 +76,7 @@ const TECHNIQUES: {
       'Inhale slowly through your nose for 4 counts.',
       'Hold for 1 count.',
       'Exhale slowly through your mouth for 6 counts.',
-      'The exhale must be longer than the inhale. this activates your parasympathetic system.',
+      'The exhale must be longer than the inhale. This activates your parasympathetic system.',
       'Repeat for at least 2 minutes.',
     ],
     hasDuration: true,
@@ -90,7 +90,7 @@ const TECHNIQUES: {
     tagline: 'Release stored tension group by group',
     color: 'text-purple-500',
     steps: [
-      'Start at your feet. tense them as tight as possible for 10 seconds.',
+      'Start at your feet. Tense them as tight as possible for 10 seconds.',
       'Release suddenly and notice the relaxation. Breathe.',
       'Move to your calves, then thighs, then abdomen.',
       'Continue: hands → forearms → shoulders → face.',
@@ -176,7 +176,7 @@ export function TIPPSkillTool() {
       notifySaved(t('tippSkillTool.toastSaved', 'TIPP session saved'));
       setPhase('saved');
     } catch {
-      toast({ title: t('tippSkillTool.toastSaveFailed', 'Could not save. try again'), variant: 'destructive' });
+      toast({ title: t('tippSkillTool.toastSaveFailed', 'Could not save. Try again'), variant: 'destructive' });
     } finally {
       setSaving(false);
     }
@@ -209,7 +209,7 @@ export function TIPPSkillTool() {
                 <h3 className="text-lg font-semibold">{t('tippSkillTool.sessionRecorded', 'Session recorded')}</h3>
                 {reduction > 0 ? (
                   <p className="text-muted-foreground">
-                    {t('tippSkillTool.distressDropped', "Your distress dropped by {{points}} points. that's real regulation.", { points: reduction })}
+                    {t('tippSkillTool.distressDropped', "Your distress dropped by {{points}} points. That's real regulation.", { points: reduction })}
                   </p>
                 ) : (
                   <p className="text-muted-foreground">{t('tippSkillTool.savedGeneric', 'Saved. Consistent practice builds regulation capacity over time.')}</p>
@@ -309,7 +309,7 @@ export function TIPPSkillTool() {
                   </Button>
                 ) : (
                   <Button onClick={() => setPhase('post-rate')} className="flex-1">
-                    {t('tippSkillTool.doneRate', 'Done. rate how you feel')}
+                    {t('tippSkillTool.doneRate', 'Done. Rate how you feel')}
                   </Button>
                 )}
               </div>

@@ -15,6 +15,8 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BreathingVisual } from '@/components/BreathingVisual';
 import { toast } from '@/hooks/use-toast';
+import { holdClockWhileHidden } from '@/lib/momentPractice';
+import { noteGuestWritingNotSaved } from '@/hooks/useMomentWritingSave';
 
 type Step = 'settle' | 'offload' | 'thinking' | 'plan' | 'parked';
 
@@ -59,7 +61,8 @@ export default function Overwhelmed() {
       setPhase(inCycle < 4 ? 'in' : 'out');
       if (remaining === 0) setStep('offload');
     }, 250);
-    return () => window.clearInterval(tick);
+    const release = holdClockWhileHidden(startedAt, () => Date.now());
+    return () => { window.clearInterval(tick); release(); };
   }, [step]);
 
   const update = (i: number, v: string) => {
@@ -71,7 +74,7 @@ export default function Overwhelmed() {
 
   const persist = async (kind: string, text: string) => {
     if (!text.trim()) return true;
-    if (!user?.id) { toast({ title: t('newMoments.signInToSave') }); return false; }
+    if (!user?.id) { noteGuestWritingNotSaved(t('newMoments.notSavedGuest', "Carry on. Your words aren't saved because you're not signed in.")); return true; }
     try {
       const result = await supabase.from('captured_moments').insert({
         user_id: user.id,

@@ -10,6 +10,7 @@ import { MomentStepCounter } from '@/components/moments/MomentStepCounter';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
 import { Button } from '@/components/ui/button';
+import { holdClockWhileHidden } from '@/lib/momentPractice';
 
 const CREAM = 'hsl(var(--forest))';
 const SOFT = 'hsl(var(--forest) / 0.62)';
@@ -263,7 +264,8 @@ function SleepBreath({ onDone }: { onDone: (engaged: boolean) => void }) {
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const release = holdClockWhileHidden(startRef, () => performance.now());
+    return () => { cancelAnimationFrame(raf); release(); };
   }, [onDone, total]);
 
   const phaseLabel = idx === 0 ? t('cant_sleep.breatheIn') : t('cant_sleep.breatheOut');

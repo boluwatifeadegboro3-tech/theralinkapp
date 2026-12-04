@@ -74,5 +74,5 @@ export const COMMUNITY_RULES = [
   'Be respectful: no harassment, threats, hate, or coercion.',
   'No solicitation, spam, or off-platform recruiting.',
   'Follow session agendas and time limits.',
-  'Respect privacy. do not share personal details.'
+  'Respect privacy. Do not share personal details.'
 ];
