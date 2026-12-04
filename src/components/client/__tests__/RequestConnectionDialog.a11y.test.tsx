@@ -23,7 +23,7 @@ describe("RequestConnectionDialog accessibility", () => {
     fireEvent.change(screen.getByPlaceholderText(/anxiety that's been building/i), {
       target: { value: "Feeling anxious about work" },
     });
-    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getAllByRole("checkbox").find((c) => c.id !== "share-history-on-connect")!);
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

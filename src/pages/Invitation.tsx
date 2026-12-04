@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { UserPlus, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail } from 'lucide-react';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SupportLink } from '@/components/shared/SupportLink';
-import { WhatYourTherapistSees } from '@/components/connection/WhatYourTherapistSees';
+import { WhatYourTherapistSees, saveShareHistoryChoice } from '@/components/connection/WhatYourTherapistSees';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
 
@@ -63,6 +63,7 @@ export default function Invitation() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [ui, setUi] = useState<UI>({ kind: 'loading' });
+  const [shareHistory, setShareHistory] = useState(false);
   const didVerify = useRef(false);
 
   // Stash the token in BOTH local + session storage so it survives OAuth
@@ -154,6 +155,7 @@ export default function Invitation() {
     if (ui.kind !== 'ready') return;
     const invite = ui.invite;
     setUi({ kind: 'busy', invite });
+    if (user) await saveShareHistoryChoice(user.id, shareHistory);
     const legacy = invite.invitation_id === 'legacy';
     const { data, error } = legacy
       ? await supabase.rpc('accept_invite_token', { p_token: token })
@@ -373,7 +375,7 @@ export default function Invitation() {
                   <p className="text-sm text-foreground italic">"{ui.invite.message}"</p>
                 </div>
               )}
-              <WhatYourTherapistSees />
+              <WhatYourTherapistSees shareHistory={shareHistory} onShareHistoryChange={setShareHistory} />
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">
                   {ui.kind === 'busy' ? <><BrandLoader className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
