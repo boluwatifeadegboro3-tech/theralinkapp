@@ -25,7 +25,6 @@ import { useNavigate } from 'react-router-dom';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
-import { ConsolePageHeader } from './console/ConsoleKit';
 
 function SettingsSection({ value, icon: Icon, title, children }: { value: string; icon: any; title: string; children: React.ReactNode }) {
   return (
@@ -93,11 +92,15 @@ export function TherapistSettingsView({
 
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
-      <ConsolePageHeader
-        eyebrow={t('therapistSettingsView.eyebrow', 'Your practice')}
-        title={t('therapistSettingsView.title')}
-        description={t('therapistSettingsView.subtitle')}
-      />
+      <div className="flex items-center gap-3">
+        <span className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+          <Settings className="h-5 w-5 text-primary" strokeWidth={1.6} />
+        </span>
+        <div>
+          <h2 className="font-display font-light text-xl text-foreground">{t('therapistSettingsView.title')}</h2>
+          <p className="text-sm text-muted-foreground mt-0.5">{t('therapistSettingsView.subtitle')}</p>
+        </div>
+      </div>
 
       <Accordion type="multiple" defaultValue={['danger']} className="space-y-3">
 

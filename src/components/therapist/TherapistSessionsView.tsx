@@ -13,7 +13,6 @@ import { VideoSessionCard } from '@/components/communication';
 import type { VideoSession } from '@/hooks/useVideoSessions';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
-import { ConsolePageHeader, ConsoleSegmented } from './console/ConsoleKit';
 
 interface TherapistSessionsViewProps {
   activeClients: Client[];
@@ -174,12 +173,13 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
 
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full space-y-4">
-      <ConsolePageHeader
-        eyebrow={t('therapistSessionsView.eyebrow', 'Client work')}
-        title={t('therapistSessionsView.title')}
-        description={t('therapistSessionsView.subtitle')}
-        actions={onNavigate ? (
-          <>
+      <header>
+        <h2 className="sr-only">{t('therapistSessionsView.title')}</h2>
+        <p className="text-sm text-muted-foreground">
+          {t('therapistSessionsView.subtitle')}
+        </p>
+        {onNavigate && (
+          <div className="flex flex-wrap gap-2 mt-3">
             <button
               type="button"
               onClick={() => onNavigate('requests')}
@@ -194,20 +194,25 @@ export function TherapistSessionsView({ activeClients, onNavigate, onManageAvail
             >
               <Clock3 className="h-3.5 w-3.5" /> {t('therapistSessionsView.manageAvailability')}
             </button>
-          </>
-        ) : undefined}
-      />
+          </div>
+        )}
+      </header>
 
-      <ConsoleSegmented<Bucket>
-        ariaLabel={t('therapistSessionsView.title')}
-        options={TABS.map((tItem) => ({
-          value: tItem,
-          label: t(`therapistSessionsView.tabs.${tItem}`),
-          count: buckets[tItem].length,
-        }))}
-        value={tab}
-        onChange={setTab}
-      />
+      <div className="flex gap-1.5">
+        {TABS.map((tItem) => (
+          <button
+            key={tItem}
+            onClick={() => setTab(tItem)}
+            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+              tab === tItem
+                ? 'bg-primary text-primary-foreground border-primary'
+                : 'bg-background text-muted-foreground border-border hover:border-primary/40'
+            }`}
+          >
+            {t(`therapistSessionsView.tabs.${tItem}`)} ({buckets[tItem].length})
+          </button>
+        ))}
+      </div>
 
       {loading ? (
         <div className="space-y-2">

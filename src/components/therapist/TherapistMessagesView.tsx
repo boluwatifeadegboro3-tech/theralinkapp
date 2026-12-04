@@ -8,7 +8,6 @@ import { useAuth } from '@/lib/auth';
 import { ChatWindow } from '@/components/communication';
 import { EmptyState } from '@/components/common/EmptyState';
 import type { Client } from './types';
-import { ConsolePageHeader } from './console/ConsoleKit';
 
 interface TherapistMessagesViewProps {
   activeClients: Client[];
@@ -108,11 +107,10 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
 
   return (
     <div className="h-full flex flex-col p-4 sm:p-6 max-w-5xl mx-auto w-full">
-      <ConsolePageHeader
-        eyebrow={t('therapistMessagesView.eyebrow', 'Your caseload')}
-        title={t('therapistMessagesView.title')}
-        description={t('therapistMessagesView.subtitle')}
-      />
+      <header className="mb-4">
+        <h2 className="sr-only">{t('therapistMessagesView.title')}</h2>
+        <p className="text-sm text-muted-foreground">{t('therapistMessagesView.subtitle')}</p>
+      </header>
 
       <div className="flex-1 min-h-[420px] rounded-2xl border border-border bg-card overflow-hidden flex">
         {/* Conversation list — hidden on mobile once a conversation is open */}

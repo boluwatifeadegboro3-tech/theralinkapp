@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle, Check, ChevronsUpDown, CalendarDays, PenLine } from 'lucide-react';
+import { Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle, Check, ChevronsUpDown } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -19,7 +19,6 @@ import { Link } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NextVideoCallCard } from '@/components/communication/NextVideoCallCard';
-import { ConsoleSection } from '../console/ConsoleKit';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -421,13 +420,8 @@ export function HomeView({
       <NextVideoCallCard />
 
       {/* Today's sessions */}
-      <ConsoleSection
-        title={t('homeView.todaysSessions')}
-        icon={CalendarDays}
-        count={todaySessions.length}
-        flush
-        bodyClassName="p-4 sm:p-5"
-      >
+      <section>
+        <p className="eyebrow mb-3">{t('homeView.todaysSessions')}</p>
         {loadingSessions ? (
           <Skeleton className="rounded-[18px] h-20" />
         ) : todaySessions.length === 0 ? (
@@ -511,18 +505,15 @@ export function HomeView({
             })}
           </div>
         )}
-      </ConsoleSection>
+      </section>
 
       {/* Awaiting response — unread client messages */}
       {awaitingResponse.length > 0 && (
-        <ConsoleSection
-          title={t('homeView.awaitingResponse')}
-          icon={MessageCircle}
-          count={awaitingResponse.length}
-          countTone="alert"
-          flush
-          bodyClassName="p-4 sm:p-5"
-        >
+        <section>
+          <p className="eyebrow mb-3 inline-flex items-center gap-1.5">
+            <MessageCircle className="h-3.5 w-3.5" />
+            {t('homeView.awaitingResponse')}
+          </p>
           <div className="space-y-2.5">
             {awaitingResponse.slice(0, 5).map((c) => (
               <div
@@ -549,7 +540,7 @@ export function HomeView({
               </div>
             ))}
           </div>
-        </ConsoleSection>
+        </section>
       )}
 
       {/* Needs attention — clients gone quiet: risk flags, mood drop, no
@@ -565,12 +556,10 @@ export function HomeView({
       />
 
       {/* Quick note */}
-      <ConsoleSection
-        title={t('homeView.quickNote')}
-        icon={PenLine}
-        flush
-        bodyClassName="p-4 sm:p-5"
+      <section
+        className="rounded-[20px] border border-card-border bg-card p-5"
       >
+        <p className="eyebrow mb-3">{t('homeView.quickNote')}</p>
 
         {internalClients.length === 0 ? (
           <div className="text-sm text-muted-foreground py-2">
@@ -644,7 +633,7 @@ export function HomeView({
             </div>
           </div>
         )}
-      </ConsoleSection>
+      </section>
 
     </div>
   );

@@ -8,7 +8,6 @@ import {
   AlarmClock, Settings, X, ClipboardEdit, ClipboardCheck, ShieldAlert, BarChart3,
 } from 'lucide-react';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
-import { ConsolePageHeader } from './console/ConsoleKit';
 
 /**
  * Therapist Notifications view — deliberately the same layout as the client
@@ -94,34 +93,34 @@ export function TherapistNotificationsView() {
 
   return (
     <div className="w-full max-w-2xl mx-auto px-5 pt-6 pb-28">
-      <ConsolePageHeader
-        eyebrow={t('notificationsPage.eyebrow', 'Activity')}
-        title={t('notificationsPage.heading')}
-        description={unreadCount > 0
-          ? tt('therapistNotificationsView.subtitleUnread', { count: unreadCount })
-          : tt('therapistNotificationsView.subtitleCaughtUp')}
-        actions={
-          <div className="flex items-center gap-3.5 shrink-0">
-            {anyUnread && (
-              <button
-                type="button"
-                onClick={() => markAllRead()}
-                className="rounded-full border border-primary/30 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
-              >
-                {t('notificationsPage.markAllRead')}
-              </button>
-            )}
+      <div className="flex items-start justify-between gap-3 mb-6">
+        <div>
+          {/* The console header already shows the "Notifications" title. */}
+          <h2 className="sr-only">{t('notificationsPage.heading')}</h2>
+          <p className="text-sm text-muted-foreground pt-1.5">{unreadCount > 0
+              ? tt('therapistNotificationsView.subtitleUnread', { count: unreadCount })
+              : tt('therapistNotificationsView.subtitleCaughtUp')}</p>
+        </div>
+        <div className="flex items-center gap-3.5 pt-2 shrink-0">
+          {anyUnread && (
             <button
               type="button"
-              onClick={() => navigate('/therapist?tab=settings#notifications')}
-              aria-label={t('notificationsPage.notificationSettings')}
-              className="inline-flex p-0.5 text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => markAllRead()}
+              className="rounded-full border border-primary/30 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
             >
-              <Settings className="h-4 w-4" />
+              {t('notificationsPage.markAllRead')}
             </button>
-          </div>
-        }
-      />
+          )}
+          <button
+            type="button"
+            onClick={() => navigate('/therapist?tab=settings#notifications')}
+            aria-label={t('notificationsPage.notificationSettings')}
+            className="inline-flex p-0.5 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <Settings className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
 
       {isLoading && <p className="text-sm text-muted-foreground">{t('notificationsPage.catchingUp')}</p>}
 

@@ -6,45 +6,37 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFeatureUsage } from '@/hooks/useFeatureUsage';
+import { useSubscription } from '@/hooks/useSubscription';
+import { FeatureLimitOverlay } from '@/components/subscription/FeatureLimitOverlay';
 import { InterruptPhase } from './InterruptPhase';
 import { SituationalPhase } from './SituationalPhase';
 import { SituationProtocol } from './SituationProtocol';
 import { RegulatePhase } from './RegulatePhase';
 import { DumpPhase } from './DumpPhase';
+import { CustomSituationAI } from './CustomSituationAI';
+import { TimeHorizonPhase } from './TimeHorizonPhase';
+import { TagExitPhase } from './TagExitPhase';
 import { CrisisEscalation } from './CrisisEscalation';
+import { AIAnalysisPhase } from './AIAnalysisPhase';
+import { FollowUpScheduler } from './FollowUpScheduler';
+import { ReflectionCapture } from './ReflectionCapture';
 import { ExitScreen } from './ExitScreen';
 import type { SpiralV2Phase, SpiralSessionData, SituationType } from './types';
 
-/**
- * The "I'm spiraling" session.
- *
- * This is a safety pathway, so it follows the product's standing rules rather
- * than the subscription rules: it is always available to everyone, it never
- * puts a model between a person and grounding, and a crisis answer goes
- * straight to human help. The earlier version charged free accounts after the
- * first screen and routed custom situations through AI, which is exactly the
- * wrong thing to do at the worst moment of someone's day.
- *
- * The path is deliberately short — slow down, say what's happening, run the
- * grounding steps, breathe, then optionally write it down and finish. Each
- * step has one job and the person can leave at any point, including the very
- * first screen.
- */
+const REENTRY_SKIP_DUMP_MS = 30 * 60 * 1000;
 
 interface SpiralSessionModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-/** The steps a person actually walks through, used for the progress dots. */
-const CORE_PHASES: SpiralV2Phase[] = ['situational', 'protocol', 'regulate', 'dump'];
-
 export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalProps) {
   const { t } = useTranslation('emergency');
   const { user } = useAuth();
-  // Counted for analytics only. Reaching a limit never blocks this flow.
-  const { incrementUsage } = useFeatureUsage();
-  const [phase, setPhase] = useState<SpiralV2Phase>('interrupt');
+  const { isPremium } = useSubscription();
+  const { checkCanUse, incrementUsage } = useFeatureUsage();
+  const [phase, setPhase] = useState<SpiralV2Phase | 'limit' | 'followup'>('interrupt');
+  const [canClose, setCanClose] = useState(false);
   const sessionRef = useRef<SpiralSessionData>({
     startedAt: 0,
     situationType: null,
@@ -61,37 +53,56 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     reflectionMostHelpful: null,
   });
 
+  const lastSessionRef = useRef<number>(0);
+
   useEffect(() => {
-    if (!open) return;
-    sessionRef.current = {
-      startedAt: Date.now(),
-      situationType: null,
-      customSituation: null,
-      thoughtDump: null,
-      sharedWithThera: false,
-      selectedAction: null,
-      triggerTags: [],
-      customTrigger: null,
-      stateStabilised: null,
-      loopedBack: false,
-      durationSeconds: 0,
-      reflectionLearning: null,
-      reflectionMostHelpful: null,
-    };
-    setPhase('interrupt');
-    savedRef.current = false;
-    // Usage is recorded for analytics; the result is deliberately ignored
-    // because a failed or full counter must never stop someone using this.
-    void incrementUsage('spiral');
-  }, [open, incrementUsage]);
+    if (open) {
+      const canUse = checkCanUse('spiral');
+      if (!canUse) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- opening the modal also has to call incrementUsage, a one-time side effect; this can't be derived during render
+        setPhase('limit');
+        setCanClose(true);
+        return;
+      }
+      if (!isPremium) {
+        incrementUsage('spiral');
+      }
+      setPhase('interrupt');
+      setCanClose(false);
+      sessionRef.current = {
+        startedAt: Date.now(),
+        situationType: null,
+        customSituation: null,
+        thoughtDump: null,
+        sharedWithThera: false,
+        selectedAction: null,
+        triggerTags: [],
+        customTrigger: null,
+        stateStabilised: null,
+        loopedBack: false,
+        durationSeconds: 0,
+        reflectionLearning: null,
+        reflectionMostHelpful: null,
+      };
+    }
+  }, [open, checkCanUse, incrementUsage, isPremium]);
+
+  const handleInterruptComplete = useCallback(() => {
+    if (!isPremium) {
+      setPhase('limit');
+    } else {
+      setPhase('situational');
+    }
+    setCanClose(true);
+  }, [isPremium]);
 
   const handleSituationSelect = useCallback((situation: SituationType, customDescription?: string) => {
     sessionRef.current.situationType = situation;
     sessionRef.current.customSituation = customDescription || null;
-    // Deterministic: a self-harm answer always goes to human help first,
-    // with no model involved and no option to skip past it.
     if (situation === 'suicidal') {
       setPhase('crisis');
+    } else if (situation === 'custom' && customDescription?.trim()) {
+      setPhase('custom-ai');
     } else {
       setPhase('protocol');
     }
@@ -102,12 +113,13 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   }, []);
 
   const handleProtocolComplete = useCallback(() => {
-    setPhase('regulate');
-  }, []);
-
-  const handleRegulateComplete = useCallback(() => {
-    // Writing is optional from here; the person can finish without it.
-    setPhase('dump');
+    // After protocol, let user write down what happened
+    const timeSinceLast = Date.now() - lastSessionRef.current;
+    if (lastSessionRef.current > 0 && timeSinceLast < REENTRY_SKIP_DUMP_MS) {
+      setPhase('regulate');
+    } else {
+      setPhase('dump');
+    }
   }, []);
 
   const handleDumpComplete = useCallback((text: string | null, shareWithThera: boolean, hasCrisisContent?: boolean) => {
@@ -115,64 +127,97 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     sessionRef.current.sharedWithThera = shareWithThera;
     if (hasCrisisContent) {
       setPhase('crisis');
+    } else if (shareWithThera && text) {
+      setPhase('ai-analysis');
     } else {
-      setPhase('exit');
+      setPhase('regulate');
     }
   }, []);
 
-  const savedRef = useRef(false);
+  const handleRegulateComplete = useCallback(() => {
+    setPhase('tag-exit');
+  }, []);
 
-  /**
-   * Writes the session once. It runs as soon as the finish screen opens
-   * rather than only when someone presses Close, so the record survives
-   * whether they close it, leave it, or navigate away.
-   */
-  const persistSession = useCallback(async () => {
-    if (savedRef.current) return;
-    savedRef.current = true;
+  const handleTagExitComplete = useCallback((tags: string[], customTrigger: string | null) => {
+    sessionRef.current.triggerTags = tags;
+    sessionRef.current.customTrigger = customTrigger;
+    setPhase('time-horizon');
+  }, []);
 
+  const handleActionSelect = useCallback((action: string) => {
+    sessionRef.current.selectedAction = action;
+    setPhase('reflection');
+  }, []);
+
+  const handleReflectionComplete = useCallback((learning: string, mostHelpful: string) => {
+    sessionRef.current.reflectionLearning = learning;
+    sessionRef.current.reflectionMostHelpful = mostHelpful;
+    setPhase('followup');
+  }, []);
+
+  const handleLoopBack = useCallback(() => {
+    sessionRef.current.loopedBack = true;
+    setPhase('regulate');
+  }, []);
+
+  const handleAIAnalysisContinue = useCallback(() => {
+    setPhase('reflection');
+  }, []);
+
+  const handleCustomAIContinue = useCallback(() => {
+    setPhase('protocol');
+  }, []);
+
+  const handleCustomAITalkToThera = useCallback(() => {
+    setPhase('ai-analysis');
+  }, []);
+
+  const handleFollowUpDone = useCallback(() => {
+    setPhase('exit');
+  }, []);
+
+  const handleExitClose = useCallback(async () => {
     const session = sessionRef.current;
     session.stateStabilised = true;
     session.durationSeconds = Math.round((Date.now() - session.startedAt) / 1000);
+    lastSessionRef.current = Date.now();
 
-    if (!user) return;
-    try {
-      await supabase.from('spiral_sessions').insert({
-        user_id: user.id,
-        started_at: new Date(session.startedAt).toISOString(),
-        completed_at: new Date().toISOString(),
-        thought_dump: session.thoughtDump,
-        selected_action: session.selectedAction,
-        trigger_tags: session.triggerTags,
-        custom_trigger: session.customTrigger,
-        state_stabilised: session.stateStabilised,
-        looped_back: session.loopedBack,
-        duration_seconds: session.durationSeconds,
-        situation_type: session.situationType,
-        reflection_learning: session.reflectionLearning,
-        reflection_most_helpful: session.reflectionMostHelpful,
-      } as any);
-    } catch (err) {
-      console.error('Failed to save spiral session:', err);
+    if (user) {
+      try {
+        await supabase.from('spiral_sessions').insert({
+          user_id: user.id,
+          started_at: new Date(session.startedAt).toISOString(),
+          completed_at: new Date().toISOString(),
+          thought_dump: session.thoughtDump,
+          selected_action: session.selectedAction,
+          trigger_tags: session.triggerTags,
+          custom_trigger: session.customTrigger,
+          state_stabilised: session.stateStabilised,
+          looped_back: session.loopedBack,
+          duration_seconds: session.durationSeconds,
+          situation_type: session.situationType,
+          reflection_learning: session.reflectionLearning,
+          reflection_most_helpful: session.reflectionMostHelpful,
+        } as any);
+      } catch (err) {
+        console.error('Failed to save spiral session:', err);
+      }
     }
-  }, [user]);
-
-  // Persist as soon as the finish screen opens, so the record does not depend
-  // on someone pressing Close.
-  useEffect(() => {
-    if (phase === 'exit') void persistSession();
-  }, [phase, persistSession]);
-
-  const handleExitClose = useCallback(async () => {
-    await persistSession();
     onOpenChange(false);
-  }, [persistSession, onOpenChange]);
+  }, [user, onOpenChange]);
+
+  const handleClose = useCallback(() => {
+    if (canClose) onOpenChange(false);
+  }, [canClose, onOpenChange]);
+
+  const CORE_PHASES: SpiralV2Phase[] = ['situational', 'protocol', 'dump', 'regulate', 'tag-exit'];
 
   const renderPhase = () => {
     switch (phase) {
+      case 'limit':
+        return <FeatureLimitOverlay feature="spiral" onDismiss={() => onOpenChange(false)} />;
       case 'interrupt':
-        // The countdown is a gentle landing, not a trap: it can be skipped.
-        return <InterruptPhase onComplete={() => setPhase('situational')} />;
+        return <InterruptPhase onComplete={handleInterruptComplete} />;
       case 'situational':
         return <SituationalPhase onSelect={handleSituationSelect} />;
       case 'crisis':
@@ -186,56 +231,75 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
         );
       case 'regulate':
         return <RegulatePhase onComplete={handleRegulateComplete} />;
+      case 'tag-exit':
+        return <TagExitPhase onComplete={handleTagExitComplete} />;
       case 'dump':
         return <DumpPhase onComplete={handleDumpComplete} />;
+      case 'ai-analysis':
+        return (
+          <AIAnalysisPhase
+            thoughtDump={sessionRef.current.thoughtDump!}
+            triggerTags={sessionRef.current.triggerTags}
+            customTrigger={sessionRef.current.customTrigger}
+            onContinue={handleAIAnalysisContinue}
+          />
+        );
+      case 'time-horizon':
+        return <TimeHorizonPhase onSelect={handleActionSelect} />;
+      case 'custom-ai':
+        return (
+          <CustomSituationAI
+            customSituation={sessionRef.current.customSituation || ''}
+            onContinue={handleCustomAIContinue}
+            onTalkToThera={handleCustomAITalkToThera}
+          />
+        );
+      case 'reflection':
+        return <ReflectionCapture onComplete={handleReflectionComplete} />;
+      case 'followup':
+        return <FollowUpScheduler onDone={handleFollowUpDone} />;
       case 'exit':
-        return <ExitScreen onClose={handleExitClose} />;
-      default:
-        // Any phase we no longer run (the older AI, reflection and follow-up
-        // steps) finishes the session instead of stranding the person.
         return <ExitScreen onClose={handleExitClose} />;
     }
   };
 
-  const currentIndex = CORE_PHASES.indexOf(phase as SpiralV2Phase);
-
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={canClose ? onOpenChange : undefined}>
       <DialogContent
         className="max-w-md w-[calc(100%-2rem)] sm:w-full h-[85vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden flex flex-col"
       >
-        <DialogTitle className="sr-only">
-          {t('spiralSessionModal.dialogTitle', 'Spiral interruption')}
-        </DialogTitle>
+        <DialogTitle className="sr-only">{t('spiralSessionModal.dialogTitle', 'Spiral Interruption')}</DialogTitle>
         <div className="flex flex-col h-full relative">
-          {/* Leaving is always possible. A crisis tool that cannot be closed
-              is the one thing nobody should have to fight their way out of. */}
-          {phase !== 'exit' && (
+          {canClose && phase !== 'limit' && phase !== 'exit' && phase !== 'followup' && (
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => onOpenChange(false)}
+              onClick={handleClose}
               className="absolute top-3 right-3 z-10 h-8 w-8 text-muted-foreground hover:text-foreground"
-              aria-label={t('spiralSessionModal.close', 'Close')}
             >
               <X className="h-4 w-4" />
             </Button>
           )}
 
-          {currentIndex >= 0 && (
-            <div className="flex justify-center gap-2 py-4 px-6" aria-hidden="true">
-              {CORE_PHASES.map((p, stepIndex) => (
-                <div
-                  key={p}
-                  className={`w-2 h-2 rounded-full transition-colors ${
-                    stepIndex <= currentIndex ? 'bg-primary' : 'bg-muted'
-                  }`}
-                />
-              ))}
+          {canClose && phase !== 'limit' && phase !== 'exit' && phase !== 'followup' && phase !== 'crisis' && phase !== 'ai-analysis' && (
+            <div className="flex justify-center gap-2 py-4 px-6">
+              {CORE_PHASES.map((p) => {
+                const currentIndex = CORE_PHASES.indexOf(phase as SpiralV2Phase);
+                const stepIndex = CORE_PHASES.indexOf(p);
+                return (
+                  <div
+                    key={p}
+                    className={`w-2 h-2 rounded-full transition-colors ${
+                      stepIndex <= currentIndex ? 'bg-primary' : 'bg-muted'
+                    }`}
+                  />
+                );
+              })}
             </div>
           )}
 
-          <div className="flex-1 min-h-0 overflow-y-auto pb-8 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
+          <div className={`flex-1 min-h-0 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8 overscroll-contain'}`} style={phase !== 'ai-analysis' ? { WebkitOverflowScrolling: 'touch' } : undefined}>
+            {/* eslint-disable-next-line react-hooks/refs -- sessionRef is a deliberate non-reactive accumulator, written in handlers alongside setPhase (which is what triggers this render) and read here right after; never stale */}
             {renderPhase()}
           </div>
         </div>

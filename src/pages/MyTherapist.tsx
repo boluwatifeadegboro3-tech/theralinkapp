@@ -1,5 +1,3 @@
-import { Share2, ListChecks, ThumbsUp } from 'lucide-react';
-import { CareSection } from '@/components/client/CareSection';
 import { InviteMyTherapistCard } from '@/components/invite/InviteMyTherapistCard';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useState, useEffect } from 'react';
@@ -667,79 +665,32 @@ export default function MyTherapist() {
           </CardContent>
         </Card>
 
-        <CareSection
-          title={t('myTherapist.sections.betweenSessions', 'Between sessions')}
-          description={t('myTherapist.sections.betweenSessionsDesc', 'What your therapist has left for you, and how your week has gone.')}
-          icon={MessageCircle}
-        >
-          <div className="grid min-w-0 gap-4 lg:grid-cols-2">
-            <FromTherapistCard therapistUserId={connection.therapistUserId} />
-            <WeekSnapshotCard connectionId={connection.connectionId} />
-          </div>
-        </CareSection>
-
-        <CareSection
-          title={t('myTherapist.sections.yourPlan', 'Your plan')}
-          description={t('myTherapist.sections.yourPlanDesc', 'The goals you and your therapist are working on.')}
-          icon={Target}
-        >
-          <div className="space-y-4">
-            {user && <SharedTreatmentPlanCard therapistUserId={connection.therapistUserId} clientUserId={user.id} />}
-            <CopingPlanCard therapistUserId={connection.therapistUserId} />
-          </div>
-        </CareSection>
-
-        <CareSection
-          title={t('myTherapist.sections.sessionTopics', 'Session topics')}
-          description={t('myTherapist.sections.sessionTopicsDesc', 'Things you want to raise at your next session.')}
-          icon={ListChecks}
-        >
-          <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />
-        </CareSection>
-
-        <CareSection
-          title={t('myTherapist.sections.sharing', 'Sharing')}
-          description={t('myTherapist.sections.sharingDesc', 'You choose what your therapist can see. This can change at any time.')}
-          icon={Share2}
-        >
-          <ShareEarlierEntriesCard therapistName={connection.therapistName} />
-        </CareSection>
+        <div className="grid min-w-0 gap-6 lg:grid-cols-2">
+          <FromTherapistCard therapistUserId={connection.therapistUserId} />
+          <WeekSnapshotCard connectionId={connection.connectionId} />
+        </div>
+        {user && <SharedTreatmentPlanCard therapistUserId={connection.therapistUserId} clientUserId={user.id} />}
+        <CopingPlanCard therapistUserId={connection.therapistUserId} />
+        <ShareEarlierEntriesCard therapistName={connection.therapistName} />
+        <SessionAgenda key={connection.connectionId} connectionId={connection.connectionId} />
 
         {/* Structured intake form — once per connection */}
-        <CareSection
-          title={t('myTherapist.sections.gettingStarted', 'Getting started')}
-          description={t('myTherapist.sections.gettingStartedDesc', 'A short form your therapist asked for before your first session.')}
-          icon={ClipboardList}
-        >
-          <IntakeFormCard
-            connectionId={connection.connectionId}
-            therapistName={connection.therapistName}
-          />
-        </CareSection>
+        <IntakeFormCard
+          connectionId={connection.connectionId}
+          therapistName={connection.therapistName}
+        />
 
         {/* Pending session slot proposals from therapist */}
-        <CareSection
-          title={t('myTherapist.sections.sessions', 'Sessions')}
-          description={t('myTherapist.sections.sessionsDesc', 'Times your therapist has offered, and your own requests.')}
-          icon={Calendar}
-        >
-          <SessionSlotPicker
-            therapistClientId={connection.connectionId}
-            therapistName={connection.therapistName}
-          />
-        </CareSection>
+        <SessionSlotPicker
+          therapistClientId={connection.connectionId}
+          therapistName={connection.therapistName}
+        />
 
         {/* Rate your therapist — available any time while connected */}
-        <CareSection
-          title={t('myTherapist.sections.feedback', 'Feedback')}
-          description={t('myTherapist.sections.feedbackDesc', 'Your answer goes to your therapist, not to a public rating.')}
-          icon={ThumbsUp}
-        >
-          <RateTherapistCard
-            therapistUserId={connection.therapistUserId}
-            therapistName={connection.therapistName}
-          />
-        </CareSection>
+        <RateTherapistCard
+          therapistUserId={connection.therapistUserId}
+          therapistName={connection.therapistName}
+        />
 
 
         {/* Client's own pending session requests (can be cancelled) */}

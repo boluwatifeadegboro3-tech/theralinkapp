@@ -322,14 +322,11 @@ export function TherapistWorkspace({
   return (
     <div className="space-y-6 min-w-0">
       {/* Header card: who you're working with, then every action for them in one tidy row */}
-      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-soft sm:p-6">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/10 via-card to-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><ClipboardList className="h-5 w-5" aria-hidden="true" /></span>
-            <div>
-              <p className="eyebrow mb-0.5 text-sage">{t('workspace.eyebrow', 'Client workspace')}</p>
-              <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-foreground sm:text-3xl">{t('workspace.title')}</h3>
-            </div>
+            <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t('workspace.title')}</h3>
             {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
           </div>
           <Select value={selectedClientId} onValueChange={handleClientChange}>
@@ -345,9 +342,9 @@ export function TherapistWorkspace({
             </SelectContent>
           </Select>
         </div>
-        <div className="mt-4 flex items-center gap-3 rounded-xl border border-primary/15 bg-background/70 p-3">
+        <div className="mt-4 flex items-center gap-3">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground text-lg font-bold shadow-sm" aria-hidden="true">{(selectedClient?.profile.nickname || 'Client').slice(0, 2).toUpperCase()}</span>
-          <div className="min-w-0"><p className="font-display text-xl font-medium tracking-tight text-foreground truncate">{selectedClient?.profile.nickname || 'Client'}</p><p className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />Connected client</p></div>
+          <div><p className="text-xl font-bold tracking-tight text-foreground">{selectedClient?.profile.nickname || 'Client'}</p><p className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />Connected client</p></div>
         </div>
         <div className="mt-5 border-t border-primary/15 pt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <Button type="button" size="sm" className="h-9 gap-1.5 rounded-md px-4 text-sm" onClick={() => selectedClientId && onAssign?.(selectedClientId)} disabled={!selectedClientId || !onAssign}>
@@ -433,7 +430,7 @@ export function TherapistWorkspace({
           animate={riseIn.animate}
           exit={reduceMotion ? undefined : riseIn.exit}
           transition={reduceMotion ? { duration: 0 } : riseIn.transition}
-          className="space-y-5"
+          className="space-y-6 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0"
         >
       {/* Session Prep */}
       {activeTab === 'payments' && user && selectedClientId && (
