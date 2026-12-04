@@ -3080,4 +3080,279 @@ If you feel overwhelmed or unsafe, please use Get help now.`,
       },
     ],
   },
+
+  'carrying-expectations': {
+    summary: 'Expectations from family, culture or others can quietly shape your choices. Noticing which ones are yours, and which you carry for others, gives you more freedom.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people live with expectations from others about how they should live: what job to have, who to marry, where to live, how to behave, or what success looks like. These might come from parents, wider family, community, religion, culture, teachers or partners.
+
+Some expectations fit well. Others can feel heavy, especially when they clash with what you want. This can show up as guilt, pressure, feeling torn, or living a life that looks right from outside but does not feel right inside.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Expectations are often rooted in love, hope, sacrifice or tradition. People who care about you may want security, pride or belonging for you. You may also carry expectations you have absorbed over years without ever deciding they are yours.
+
+The pull between honouring others and following your own path can be especially strong for children of immigrants, first-generation students, eldest children and people from close-knit communities.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Write down the expectations you feel. Next to each, note where it comes from.
+- Ask which ones you genuinely share, which you are unsure about, and which you do not want.
+- Identify your own values. What matters most to you, whatever others think?
+- Look for overlap. Sometimes you can honour a family value, such as security or community, in a way that fits your own choices.
+- Talk about it where it feels safe, perhaps starting with someone who is likely to understand.
+- Allow mixed feelings. You can love your family and still disagree with them.
+- Short exercise: finish the sentence "If no one else's opinion mattered, I would..."`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Going against expectations can bring guilt, conflict or fear of losing belonging. These feelings are real, and decisions may take time. Small steps and honest conversations are often more sustainable than sudden big changes.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If expectations are causing significant distress, conflict or feelings of being trapped, a therapist, ideally one who understands your culture or background, can help you explore your options.
+
+If you are being forced into decisions, such as marriage, or are at risk of harm, please contact a specialist service or use Get help now.`,
+      },
+    ],
+  },
+
+  'guilt-unfinished-tasks': {
+    summary: 'Guilt about what you have not done can follow you everywhere. Deciding consciously what will wait turns vague guilt into a plan.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Unfinished tasks, emails, chores and promises can create a background hum of guilt. You might feel it when trying to relax, at night, or every time you see a reminder.
+
+This guilt rarely helps you get things done. More often, it drains energy and makes it harder to start.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Your brain tends to keep unfinished tasks active, which is why they keep popping into your mind. When there are many of them, it can feel as if you are always behind.
+
+Guilt also often comes from unrealistic expectations of how much one person can do, or from believing that resting before everything is done is wrong.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Write every unfinished task down, so your mind does not have to hold it.
+- For each one, decide: do it, schedule it, delegate it, or let it go. A conscious decision to postpone removes much of the guilt.
+- Choose one small task and finish it. Completing something brings relief.
+- Tell people about delays early, rather than avoiding them.
+- Accept that some things will never be finished, and that is normal.
+- Notice guilt that is about unrealistic standards, and question it.
+- Short exercise: pick one task to consciously "let go" this week, and notice what happens.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Guilt may still come up, especially at first. When it does, remind yourself: "I've decided when I'll deal with this." If the list is genuinely too long, it may be time to look at reducing commitments.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If guilt about unfinished tasks is linked to burnout, anxiety or low mood, talk to your GP or a therapist.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'trying-to-control-everything': {
+    summary: 'Trying to control every outcome is exhausting and often impossible. Separating what you can influence from what you cannot frees up energy for what matters.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Some people feel a strong need to control situations, plans, other people's actions or outcomes. They may over-plan, check things repeatedly, find it hard to delegate, or feel very anxious when things are uncertain.
+
+This often comes from a wish to keep yourself and others safe, but it can lead to exhaustion, tension in relationships and constant worry.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `The need for control often grows from experiences of chaos, unpredictability, loss or trauma, where being in control felt like the only way to stay safe. It is also linked to anxiety, which finds uncertainty very uncomfortable.
+
+The difficulty is that many things, such as other people's choices, health and the future, are outside our control. Trying to control them uses a lot of energy and rarely brings lasting peace.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Draw two circles: what you can influence (your actions, words, preparation, how you look after yourself) and what you cannot (others' choices, outcomes, the weather, the past).
+- Focus your energy on the first circle.
+- Choose one useful action, then pause the checking or planning.
+- Notice the urge to control, and name it: "I'm feeling uncertain and trying to make it safe."
+- Practise tolerating small uncertainties, such as letting someone else choose the restaurant or the route.
+- Remind yourself: "I can prepare for this. I can't guarantee how it turns out."
+- Short exercise: write down one thing you are trying to control. Ask what part of it is yours to influence, and what is not.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Letting go of control can raise anxiety at first. That is normal, and it usually settles as you see that things turn out okay, or that you can cope when they do not.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If the need for control is linked to strong anxiety, obsessive checking, or past trauma, a therapist can help. CBT is effective for anxiety and intolerance of uncertainty.
+
+If you feel overwhelmed or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'struggling-to-ask-for-help': {
+    summary: 'Many people find it very hard to ask for help, even when they need it. Asking for one specific thing, from someone safe, is a good place to start.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Struggling to ask for help can look like trying to manage everything alone, saying "I'm fine" when you are not, waiting until things are very bad before reaching out, or feeling ashamed or guilty about needing support.
+
+This is very common, especially for people who are used to being the strong one, the helper or the person others rely on.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `People may avoid asking for help because they fear being a burden, being judged, being rejected, or appearing weak. Some learned early that their needs were not welcome, or that relying on others was not safe. Cultural messages about independence and strength can add to this.
+
+Yet most people are glad to help when asked, and asking often strengthens relationships rather than straining them.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Ask for one specific kind of help. "Could you listen for ten minutes?" or "Could you help me decide the first step?" Specific requests are easier to say yes to.
+- Choose someone safe: a person who has been kind and reliable before.
+- Start small, with something low-stakes, to build confidence.
+- Remember that you would likely want to help a friend in your position.
+- If talking is hard, write a message instead.
+- Consider professional or anonymous support, such as helplines, a GP or a therapist, if it feels easier than asking people you know.
+- Short exercise: write down one thing you need help with and the name of one person you could ask.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `If someone cannot help, it is not a judgement on your needs. They may be busy or struggling themselves. Try someone else, or a professional service.
+
+Asking for help is a skill that gets easier with practice.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you are struggling and do not feel able to ask anyone, please talk to your GP or a helpline. If you are in crisis or have thoughts of harming yourself, please use Get help now. You do not have to be at breaking point to deserve support.`,
+      },
+    ],
+  },
+
+  'life-figured-out': {
+    summary: 'The pressure to have your life figured out can make every choice feel huge. Bringing the question back to this week, and to your values, makes it more manageable.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people feel they should know exactly what they want from life: the right career, relationship, home and direction. When they do not, it can bring anxiety, comparison, and a sense of being lost or behind.
+
+This pressure often peaks in early adulthood, after leaving education, during career changes, or after big life events.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Messages from family, school, culture and social media often suggest there is a clear path and a right time to reach each milestone. Seeing others' announcements online can make it seem as if everyone else knows what they are doing.
+
+In reality, most people's lives involve many changes of direction, and few people have it all worked out. Uncertainty is a normal part of life, not a sign of failure.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Bring the question back to this week. What would support your wellbeing this week? One conversation, some rest, or exploring one option is enough for now.
+- Focus on values rather than a fixed plan. What matters to you: creativity, helping others, security, adventure, connection?
+- Try small experiments: a short course, volunteering, talking to someone in a field you are curious about.
+- Notice that most decisions can be changed later.
+- Limit comparison with others' highlights online.
+- Short exercise: write down three things you enjoy or care about, and one small way to include one of them this week.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Not knowing can feel uncomfortable, but it also leaves room for discovery. Many people find their direction gradually, by trying things rather than by thinking it all through first.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If uncertainty about your life is linked to persistent low mood, anxiety or a sense that nothing matters, talk to your GP or a therapist. A careers adviser can also help with work or study decisions.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'starting-again-after-setbacks': {
+    summary: 'Setbacks are part of any change. Starting again without harshness, and making the next attempt a little easier, is what keeps progress going.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Whether you are building a new habit, recovering from illness, working towards a goal or managing your mental health, setbacks are normal. You might miss a week, slip back into old patterns, or face something that knocks you off course.
+
+After a setback, it is common to feel disappointed, ashamed or tempted to give up altogether.`,
+      },
+      {
+        heading: 'Why setbacks feel so big',
+        body: `All-or-nothing thinking can turn a setback into proof that "I've failed" or "there's no point". Harsh self-criticism then makes it harder to try again.
+
+Research on behaviour change shows that progress is rarely a straight line. Lapses are expected, and what matters most is how you respond to them.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Name it as a setback, not a failure: "I've had a setback. That's part of change."
+- Be kind to yourself. Ask what you would say to a friend in the same position.
+- Look at what made it hard: tiredness, stress, an unexpected event, a plan that was too ambitious?
+- Change one thing that made it hard: make the next attempt shorter, ask someone to join you, or remove one obstacle.
+- Restart with the smallest version of the habit or goal.
+- Notice what you have learned and what you did manage before the setback.
+- Short exercise: write one sentence about what got in the way, and one small change for next time.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Starting again can feel harder than starting the first time, because disappointment is in the mix. Be patient. Each restart adds to your experience of resilience.
+
+If setbacks keep happening in the same way, the goal or plan may need adjusting rather than more willpower.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If a setback has left you feeling very low or hopeless, or is linked to your mental health or substance use, please talk to your GP, therapist or a specialist service.
+
+If you feel unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'burnout-and-exhaustion': {
+    summary: 'Burnout is deep exhaustion from long-term stress without enough recovery. Recognising the signs early and reducing the load matters more than pushing through.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Burnout is a state of physical, emotional and mental exhaustion caused by long-term stress, often from work, caring or study. It is more than ordinary tiredness and does not go away with a weekend off.
+
+Common signs include:
+- Feeling drained most of the time
+- Feeling detached, cynical or numb about things you used to care about
+- Struggling to concentrate or get things done
+- Irritability, poor sleep and getting ill more often
+- Feeling that nothing you do makes a difference`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Burnout tends to develop when demands stay high for a long time and there is not enough support, control, reward or rest. It is not a personal weakness. It often affects conscientious, caring people who keep going long after their reserves are low.
+
+Without enough recovery, the body's stress response stays switched on, which affects energy, mood, sleep and health.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice where your energy goes. An energy audit, listing what drains you and what restores you, can show where to make changes.
+- Reduce demands where you can: drop, delegate, delay or lower standards on some tasks.
+- Protect recovery time each day, even short breaks without screens or work.
+- Set clearer boundaries around work hours or caring time.
+- Look after the basics: sleep, regular meals and gentle movement.
+- Reconnect with things that give you meaning or joy outside your main source of stress.
+- Talk to someone: a manager, HR, family member, carers' service or GP.
+- Short exercise: list three things that drained you this week and three that helped, and choose one change.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Recovery from burnout usually takes weeks to months, not days. Small changes may not be enough if the underlying demands do not change. You may need a bigger adjustment, such as time off, reduced hours, a change of role or more help at home.
+
+Needing that is not failure. It is a reasonable response to an unsustainable situation.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP if exhaustion is affecting your health, mood or ability to function. Burnout can overlap with depression and anxiety, which are treatable, and your GP can discuss time off if needed.
+
+If you feel hopeless or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
 };
