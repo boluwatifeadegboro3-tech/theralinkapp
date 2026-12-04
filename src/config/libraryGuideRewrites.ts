@@ -2762,4 +2762,322 @@ If you feel overwhelmed or unsafe, please use Get help now.`,
       },
     ],
   },
+
+  'fear-of-disappointing-people': {
+    summary: 'Worrying about letting people down can lead you to overcommit, overexplain and lose sight of your own needs. Other people\'s disappointment is survivable, for them and for you.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people feel a strong fear of disappointing others: family, friends, managers, teachers or partners. They may agree to things they do not want to do, work extra hard to meet every expectation, or feel sick with worry when they think they have let someone down.
+
+This can show up as:
+- Saying yes automatically
+- Over-apologising and over-explaining
+- Avoiding honest conversations
+- Feeling responsible for how others feel
+- Replaying conversations, worrying you upset someone`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `This fear often comes from experiences where disappointing someone led to criticism, anger, withdrawal of love or conflict. It can also come from cultural or family expectations, or from caring a great deal about others.
+
+The fear protects relationships in the short term, but over time it can lead to exhaustion, resentment and a sense of losing yourself.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the fear, and name it: "I'm worried they'll be disappointed."
+- Ask: what would actually happen if they were disappointed? Often, the honest answer is "they'd feel let down for a while, and then it would pass."
+- Name one honest limit, kindly: "I care about this, and this is what I can manage."
+- You can acknowledge their feelings without fixing them: "I know that's not what you hoped for."
+- Practise small honest conversations in lower-stakes situations first.
+- Notice that you are allowed to be disappointed in others sometimes, and still love them. The same is true in reverse.
+- Short exercise: think of someone you love who has disappointed you in a small way. Did it end the relationship? Usually, it did not.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Disappointing someone may still feel very uncomfortable at first. The feeling usually fades with practice, and you are likely to find that most relationships can handle honest limits. If a relationship cannot handle any disappointment at all, that is important information.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If fear of disappointing people is causing you significant anxiety, exhaustion or difficulties in relationships, a therapist can help. If someone's reaction to disappointment makes you feel afraid or unsafe, please contact a domestic abuse service or use Get help now.`,
+      },
+    ],
+  },
+
+  'not-doing-enough': {
+    summary: 'The feeling of never doing enough can follow you however much you do. Looking at what is genuinely essential, and counting what you already manage, can quieten it.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people go to bed thinking about everything they did not get done. However much they do, there is a constant sense that it should have been more: more productive, more helpful, more organised.
+
+This can lead to guilt, restlessness, difficulty resting and a sense of never being good enough.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `The feeling often comes from comparing yourself with an ideal version of yourself, or with other people who seem to do it all. It can also come from very long to-do lists, workplaces or families that expect constant availability, or a belief that your worth depends on being productive.
+
+When the standard keeps moving, "enough" is never reached, no matter how much you do.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- At the end of the day, write down what you did do, including small and invisible tasks such as caring for others, managing worries and getting through a hard day.
+- Ask what is genuinely essential today. Choose two or three priorities, and treat anything beyond them as a bonus.
+- Let one non-urgent task wait, on purpose, and notice what happens.
+- Count basic needs as achievements. Eating, resting and looking after yourself matter, even if the list is unfinished.
+- Question the standard. Who decided how much is enough? Would you expect this of someone you love?
+- Short exercise: finish the sentence "Today was enough because..." even on hard days.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `The habit of feeling behind can be strong, and it may keep coming back. Each time you notice it and choose to count what you did, you weaken it a little. If your load is genuinely too heavy, it may be time to drop, share or delay some of it.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If the feeling of never doing enough is linked to burnout, anxiety or low mood, talk to your GP or a therapist.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'all-or-nothing-thinking': {
+    summary: 'All-or-nothing thinking sees things as total success or total failure. Looking for the middle ground makes it easier to keep going when things are not perfect.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `All-or-nothing thinking, also called black-and-white thinking, means seeing things in extremes: perfect or useless, success or failure, always or never. There is little room for "partly", "somewhat" or "good enough".
+
+It can sound like:
+- "If I can't do it properly, there's no point."
+- "I ate one biscuit, so the whole day is ruined."
+- "I made a mistake, so I'm a failure."
+- "They didn't reply, so they must hate me."`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `This is one of the most common thinking traps. Under stress, the mind tends to simplify things into clear categories, because it feels quicker and more certain. It can also come from perfectionism or high expectations learned early in life.
+
+The problem is that very few things in life are truly all or nothing. Thinking this way can lead to giving up after small setbacks, harsh self-judgement, and missing the progress you are making.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the extreme words: always, never, totally, completely, ruined, perfect, useless.
+- Ask: is there a middle ground? Where on a scale from 0 to 100 would this really be?
+- Look for partial versions: write one rough line, do one part of the task, or take a pause without abandoning the plan.
+- Replace "I've blown it" with "That didn't go to plan. What's the next small step?"
+- Ask what would be useful rather than what would be perfect.
+- Short exercise: draw a line from 0 to 100. Mark where you put yourself today, then where a kind friend would put you. Notice the difference.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Black-and-white thinking can feel very convincing in the moment. It helps to practise spotting it when you are calmer, so it is easier to catch when stressed. Writing thoughts down often makes the extremes easier to see.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If all-or-nothing thinking is linked to perfectionism, low mood, anxiety or eating difficulties, a therapist can help. CBT is particularly effective for working with thinking patterns.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'too-hard-on-yourself': {
+    summary: 'Being hard on yourself can feel like it keeps you on track, but it usually wears you down. Fairer words, even if not yet kind ones, are a good place to start.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people speak to themselves far more harshly than they would ever speak to anyone else. After a mistake or a hard day, the inner voice may say "You're useless", "Why can't you just cope?" or "You always mess things up."
+
+Being too hard on yourself can show up as harsh self-talk, difficulty accepting compliments, dwelling on mistakes, and feeling you do not deserve rest or kindness.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Self-criticism often develops as a way of staying safe: avoiding criticism from others by getting there first, or pushing yourself to do better. Many people fear that if they are kinder to themselves, they will become lazy or careless.
+
+Research suggests the opposite: harsh self-criticism is linked to anxiety, low mood and avoiding challenges, while a kinder approach supports motivation and learning from mistakes.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the voice. Write down exactly what it says when you are struggling.
+- If kind words feel too hard, try fair ones: "This is difficult. I made a mistake or faced a limit. I can decide what to do next without insulting myself."
+- Ask what you would say to a friend who was in your situation.
+- Separate the behaviour from the person: "I missed that deadline" rather than "I'm hopeless."
+- Notice one thing you handled well today, however small.
+- Short exercise: put a hand on your chest, take a slow breath, and say "This is hard right now, and I'm doing what I can."`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Being gentler with yourself may feel unnatural or even uncomfortable at first, especially if you have been self-critical for a long time. That is normal. Keep practising with small steps. Over time, the harsh voice tends to get a little quieter.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If self-criticism is constant, or linked to shame, low mood or feelings of worthlessness, a therapist can help. Compassion-focused therapy is designed for this.
+
+If you have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'overthinking-exhaustion': {
+    summary: 'Overthinking can be as tiring as physical work. Giving your attention somewhere to rest, and setting limits on going over things, helps your mind recover.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Overthinking means going over the same thoughts again and again: replaying conversations, analysing decisions, imagining what might happen, or trying to work out why something went wrong. It can feel like trying to solve a problem, but it rarely leads anywhere.
+
+Over time, it can leave you mentally exhausted, irritable, unable to concentrate, and struggling to sleep.`,
+      },
+      {
+        heading: 'Why it is so tiring',
+        body: `Repetitive thinking, sometimes called rumination when it is about the past and worry when it is about the future, keeps your mind and body in a state of alert. It uses attention and energy without giving the satisfaction of a decision or a solution.
+
+Overthinking is linked to anxiety and low mood, and it tends to increase when you are tired, stressed or alone.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice when you are overthinking, and name it: "I'm going round in circles."
+- Ask: is this helping me solve something, or am I just going over it?
+- If there is a real problem, write down one next step and when you will do it.
+- If there is not, set aside a short "thinking time" later in the day, and postpone the thought until then.
+- Rest your attention on one ordinary thing: a familiar object, the view from a window, or a quiet sound.
+- Do something absorbing with your hands or body, such as cooking, gardening, a puzzle, or a walk.
+- Short exercise: for two minutes, describe what you can see around you in detail, out loud or in your head.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `The thoughts will probably keep coming back at first. That is expected. Each time you notice and gently redirect your attention, you are practising a skill. Over time, it becomes easier to step out of the loop sooner.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If overthinking takes up a lot of your day, affects your sleep or is linked to anxiety or low mood, talk to your GP or a therapist. CBT and approaches focused on rumination can help.
+
+If your thoughts turn to harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'saying-yes-meaning-no': {
+    summary: 'Saying yes when you mean no often avoids discomfort in the moment but leads to resentment and exhaustion. A kind no is still kind.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people automatically say yes to requests, even when they do not have the time, energy or wish to do them. They may agree to extra work, social plans, favours or responsibilities, and then feel stressed, overwhelmed or resentful.
+
+This can show up as:
+- Agreeing before you have thought about it
+- Feeling a sinking feeling after saying yes
+- Making excuses to cancel later
+- Feeling taken for granted`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Saying yes avoids the discomfort of disappointing someone or facing conflict. It can come from wanting to be liked, fear of rejection, feeling responsible for others, or habits learned in families or workplaces where saying no was not accepted.
+
+In the long run, though, saying yes when you mean no can damage your wellbeing and even your relationships, because resentment builds.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Buy time: "Let me check and get back to you." This gives you space to decide.
+- Ask yourself: if I didn't feel guilty, would I want to do this? Do I have the time and energy?
+- Try simple, kind words: "Thanks for asking, I can't this time."
+- Offer a smaller yes if that fits: "I can't do all of it, but I can do this part."
+- Keep it short. You do not need to give long explanations.
+- Practise in low-stakes situations first.
+- Short exercise: write down one request you said yes to recently but wished you had not. Write how you might have answered differently.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Saying no may feel awkward and bring guilt at first. That is normal, and it usually fades with practice. Most people respect a clear, kind no more than you might expect.
+
+If you are worried about the consequences at work, it can help to frame it around priorities: "If I take this on, what should I deprioritise?"`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you find it almost impossible to say no, or it is linked to anxiety, low self-worth or burnout, a therapist can help. If saying no to someone could put you at risk, please seek support rather than confronting them alone, and use Get help now if you feel unsafe.`,
+      },
+    ],
+  },
+
+  'losing-motivation': {
+    summary: 'Motivation often comes after action, not before it. Small wins, linked to what matters to you, can rebuild it gradually.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Losing motivation can feel like having no energy or interest in things you used to care about, or knowing what you need to do but being unable to start. It is common during stressful times, after setbacks, during low mood, or when goals feel too big or too far away.
+
+It can show up as procrastination, scrolling, feeling flat, or wondering what the point is.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Motivation depends on many things: energy, mood, interest, a sense that effort will pay off, and seeing progress. When any of these drop, motivation tends to drop too.
+
+Waiting to feel motivated before acting often means waiting a long time. For many people, especially when mood is low, motivation follows action rather than leading it.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Start with a tiny step: two minutes of the task, one email, one page.
+- Link tasks to what matters to you. Ask: why does this matter to me? Who or what does it serve?
+- Break big goals into small, visible steps, and tick them off.
+- Notice small wins and give yourself credit for them.
+- Change your environment: work somewhere different, or remove distractions.
+- Do something with someone else, or tell someone your plan.
+- Look after the basics: sleep, food, movement and daylight all affect energy.
+- Short exercise: write down one small win from today, however minor.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Motivation tends to return gradually, and some days will be harder than others. If you are consistently unmotivated about almost everything, and have lost interest in things you used to enjoy, it may be a sign of low mood or burnout rather than a motivation problem.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you have lost interest in most things for more than two weeks, feel low most days, or are struggling to look after yourself, talk to your GP. These can be signs of depression, which is treatable.
+
+If you feel hopeless or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'not-knowing-where-to-start': {
+    summary: 'When a task or problem feels too big, it is hard to know where to begin. Writing it down and finding the very first step can get you moving.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Sometimes a task, project or life problem feels so big or unclear that you freeze. You might know something needs to happen but have no idea where to begin. This can lead to avoidance, procrastination and feeling stuck.
+
+It is especially common with complex tasks, big life decisions, or when you are already tired or stressed.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `When a task is vague or large, your brain cannot easily see the path from here to done. This uncertainty feels uncomfortable, so the mind often avoids it.
+
+Stress also reduces your ability to plan and break things down, making everything seem more overwhelming than it is.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `1. Write it all down. Put everything about the task or problem on paper, without organising it.
+2. Ask: what would "done" look like? Even a rough picture helps.
+3. Find the very first physical step, something you could do in five minutes. "Open a new document", "find the phone number", "ask someone one question".
+4. Do just that step.
+5. Then ask: what is the next small step?
+
+Other tips:
+- Ask someone who has done something similar how they started.
+- Use a worry tree: is this something I can act on now? If yes, plan the first step. If not, set it aside for now.
+- Accept that the first step does not need to be the perfect one.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `If you still feel stuck, the first step may still be too big. Make it smaller. Sometimes the first step is simply asking for help or information.
+
+Starting often brings clarity that planning cannot. Once you begin, the next steps usually become easier to see.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you often feel stuck and unable to start things, it may be linked to low mood, anxiety, burnout or attention difficulties. Talk to your GP, who can explore what might help.
+
+If you feel overwhelmed or unsafe, please use Get help now.`,
+      },
+    ],
+  },
 };
