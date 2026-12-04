@@ -46,11 +46,11 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -75,7 +75,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "trying-to-control-everything",
@@ -87,7 +87,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -96,7 +96,7 @@
         "readings": [
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "trying-to-control-everything",
@@ -112,7 +112,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "trying-to-control-everything",
@@ -144,7 +144,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -173,11 +173,11 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -198,7 +198,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "trying-to-control-everything",
@@ -210,7 +210,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -219,7 +219,7 @@
         "readings": [
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "trying-to-control-everything",
@@ -235,7 +235,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -268,14 +268,6 @@
           {
             "guideId": "wellbeing-life-transitions",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "decision-fatigue",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "decision-fatigue",
-            "sectionIndex": 3
           }
         ]
       },
@@ -289,14 +281,6 @@
           {
             "guideId": "trying-to-control-everything",
             "sectionIndex": 5
-          },
-          {
-            "guideId": "decision-fatigue",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "decision-fatigue",
-            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -316,10 +300,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "decision-fatigue",
-            "sectionIndex": 1
-          },
-          {
             "guideId": "wellbeing-life-transitions",
             "sectionIndex": 3
           },
@@ -337,11 +317,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "decision-fatigue",
-            "sectionIndex": 3
+            "sectionIndex": 1
           }
         ]
       },
@@ -350,7 +326,7 @@
         "readings": [
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "trying-to-control-everything",
@@ -370,7 +346,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       }
@@ -394,7 +370,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -427,7 +403,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "decision-fatigue",
@@ -448,7 +424,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -456,7 +432,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       }
@@ -484,7 +460,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "trying-to-control-everything",
@@ -505,11 +481,11 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -534,7 +510,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -566,10 +542,6 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "decision-fatigue",
             "sectionIndex": 1
           },
           {
@@ -579,10 +551,6 @@
           {
             "guideId": "wellbeing-life-transitions",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "decision-fatigue",
-            "sectionIndex": 3
           }
         ]
       },
@@ -595,7 +563,7 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "trying-to-control-everything",
@@ -628,11 +596,11 @@
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "decision-fatigue",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-life-transitions",
@@ -2359,7 +2327,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2376,7 +2344,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2389,10 +2357,6 @@
           {
             "guideId": "work-stress",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 6
           },
           {
             "guideId": "switching-off-after-work",
@@ -2413,7 +2377,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2429,11 +2393,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2446,7 +2406,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2458,7 +2418,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
@@ -2467,14 +2427,6 @@
           {
             "guideId": "learning-to-slow-down",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 6
           }
         ]
       }
@@ -2514,11 +2466,11 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -2527,7 +2479,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2540,10 +2492,6 @@
           {
             "guideId": "work-stress",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 6
           },
           {
             "guideId": "switching-off-after-work",
@@ -2564,7 +2512,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2580,11 +2528,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2597,7 +2541,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2609,7 +2553,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
@@ -2618,14 +2562,6 @@
           {
             "guideId": "learning-to-slow-down",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 6
           }
         ]
       }
@@ -2661,11 +2597,11 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -2674,7 +2610,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2687,10 +2623,6 @@
           {
             "guideId": "work-stress",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 6
           },
           {
             "guideId": "switching-off-after-work",
@@ -2711,7 +2643,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2727,11 +2659,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2744,7 +2672,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2756,7 +2684,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
@@ -2765,14 +2693,6 @@
           {
             "guideId": "learning-to-slow-down",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 6
           }
         ]
       }
@@ -2796,7 +2716,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2804,11 +2724,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
@@ -2837,15 +2753,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2853,15 +2761,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2878,7 +2778,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -2934,11 +2834,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -2951,7 +2847,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2959,7 +2855,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2972,10 +2868,6 @@
           {
             "guideId": "work-stress",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
           }
         ]
       },
@@ -2996,7 +2888,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -3040,19 +2932,15 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -3073,11 +2961,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "switching-off-after-work",
@@ -3106,7 +2990,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "work-stress",
@@ -3131,10 +3015,6 @@
           {
             "guideId": "learning-to-slow-down",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
           }
         ]
       }
@@ -3727,7 +3607,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3752,7 +3632,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3773,7 +3653,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
@@ -3794,7 +3674,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3822,7 +3702,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3843,7 +3723,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3851,7 +3731,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3868,7 +3748,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3893,11 +3773,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3929,11 +3805,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3950,15 +3822,11 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3975,15 +3843,11 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -4004,7 +3868,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -4012,7 +3876,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -4053,7 +3917,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -4091,7 +3955,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -4136,7 +4000,7 @@
         "readings": [
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -4197,7 +4061,7 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -8162,7 +8026,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -8492,7 +8356,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -8525,7 +8389,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -8558,7 +8422,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -8567,7 +8431,7 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -8751,10 +8615,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
@@ -8764,7 +8624,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -8848,7 +8708,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -8881,7 +8741,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9042,7 +8902,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9104,7 +8964,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -9227,16 +9087,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-and-exhaustion",
             "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
@@ -9262,10 +9118,6 @@
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -9305,10 +9157,6 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "healthy-boundaries",
             "sectionIndex": 1
           }
@@ -9330,10 +9178,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-and-exhaustion",
             "sectionIndex": 7
           },
@@ -9343,7 +9187,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9367,10 +9211,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
@@ -9380,7 +9220,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9408,16 +9248,12 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-and-exhaustion",
             "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9445,10 +9281,6 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-and-exhaustion",
             "sectionIndex": 7
           },
@@ -9474,10 +9306,6 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-and-exhaustion",
             "sectionIndex": 7
           },
@@ -9487,7 +9315,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9512,10 +9340,6 @@
           },
           {
             "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "rest-without-guilt",
             "sectionIndex": 3
           },
           {
@@ -9544,10 +9368,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "burnout-and-exhaustion",
             "sectionIndex": 4
           },
@@ -9561,7 +9381,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -9668,7 +9488,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -9755,7 +9575,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -10074,7 +9894,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-and-exhaustion",
@@ -10353,7 +10173,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-burnout-recovery",
@@ -14932,7 +14752,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -14991,7 +14811,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-study-learning",
@@ -15385,10 +15205,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "wellbeing-study-learning",
             "sectionIndex": 0
           },
@@ -15412,10 +15228,6 @@
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15443,10 +15255,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "wellbeing-study-learning",
             "sectionIndex": 0
           },
@@ -15472,10 +15280,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
             "guideId": "wellbeing-digital-life",
             "sectionIndex": 3
           },
@@ -15499,10 +15303,6 @@
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15538,10 +15338,6 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 4
-          },
-          {
             "guideId": "wellbeing-study-learning",
             "sectionIndex": 0
           }
@@ -15557,10 +15353,6 @@
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15858,7 +15650,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -15892,7 +15684,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-study-learning",
@@ -35010,7 +34802,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -35035,7 +34827,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35064,7 +34856,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35072,11 +34864,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -35085,7 +34873,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -35117,7 +34905,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35126,10 +34914,6 @@
           {
             "guideId": "wellbeing-boundaries",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "not-your-responsibility",
-            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35142,7 +34926,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-boundaries",
@@ -35151,10 +34935,6 @@
           {
             "guideId": "wellbeing-parenting-caregiving",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "not-your-responsibility",
-            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35167,11 +34947,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "not-your-responsibility",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35192,7 +34968,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -35204,7 +34980,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35270,7 +35046,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -35291,7 +35067,7 @@
         "readings": [
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -35331,7 +35107,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -35451,7 +35227,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -35464,7 +35240,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -35634,7 +35410,7 @@
           },
           {
             "guideId": "not-your-responsibility",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",

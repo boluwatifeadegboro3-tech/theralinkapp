@@ -2115,4 +2115,321 @@ If you feel hopeless or unsafe, please use Get help now.`,
       },
     ],
   },
+
+  'too-much-to-do': {
+    summary: 'When everything feels like too much, your brain struggles to choose where to start. Getting it out of your head and making it smaller turns overwhelm back into a plan.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Overwhelm happens when the demands in front of you feel bigger than your capacity to deal with them. It can look like freezing, jumping between tasks without finishing any, forgetting things, snapping at people, or wanting to hide under the duvet.
+
+It is not a sign that you are bad at coping. It is a sign that your system is overloaded.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Your working memory can only hold a few things at once. When you are trying to keep many tasks, worries and deadlines in your head, there is little space left for planning or focusing. Stress also narrows attention, making everything seem equally urgent and making it harder to think flexibly.
+
+The result can be a loop: you feel overwhelmed, so you avoid starting, so the list grows, so you feel more overwhelmed.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `1. Get it out of your head. Write down everything you are carrying, big and small, in any order.
+2. Cross off or postpone anything that does not need to happen this week.
+3. Circle the few things that genuinely matter most, or that have real consequences if missed.
+4. Choose one, and break it into the smallest possible first step: "open the email", "find the form".
+5. Do that one step, then pause and breathe before choosing the next.
+
+Other tips:
+- Ask for help or delegate where you can.
+- Tell people about delays early, rather than hoping to catch up.
+- Look after the basics: eat, drink water, and take short breaks.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `If even the smallest step feels impossible, make it smaller still, or start by settling your body with a few slow breaths or a short walk. Overwhelm often eases once you have done one thing.
+
+If the list keeps growing faster than you can manage, that is a sign the demands themselves may need to change, through a conversation with a manager, tutor, family member or partner.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you feel overwhelmed most days for weeks, or it is affecting your sleep, health or relationships, talk to your GP. Long-term overwhelm can lead to burnout, anxiety and low mood, all of which are treatable.
+
+If you feel you cannot cope or are unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'what-is-urgent': {
+    summary: 'When everything shouts for attention, it is hard to tell what really matters. A few simple questions help separate what is urgent from what only feels it.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Under pressure, many tasks start to feel equally urgent: emails, messages, requests, chores and deadlines. You may spend the day reacting, feel busy all the time, and still not get to the things that matter most.
+
+Urgent and important are not the same. Urgent things demand attention now. Important things have real consequences for your goals, health or relationships, even if they are not shouting.`,
+      },
+      {
+        heading: 'Why everything feels urgent',
+        body: `Notifications, messages and other people's requests are designed to feel urgent. Stress also makes the brain favour quick, reactive tasks, which bring a sense of relief, over slower, more important ones.
+
+Without a way to sort tasks, it is easy to let whatever is loudest decide how you spend your time.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `For each task, ask three questions:
+1. What actually happens if this waits until tomorrow, or next week?
+2. Does it matter for my health, safety, money, or someone who depends on me?
+3. Is this mine to do, or could someone else do it?
+
+Then sort, without judging yourself:
+- Do now: urgent and important
+- Schedule: important but not urgent
+- Delegate or decline: urgent to someone else, but not important to you
+- Drop: neither
+
+Other tips:
+- Protect one focus block each day, even 30 minutes, for something important.
+- Turn off non-essential notifications during that time.
+- Check messages at set times rather than constantly.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Sorting takes practice, and you may find many things you thought were urgent can safely wait. If almost everything genuinely is urgent and important, that suggests your workload is too high, and it may be worth discussing with whoever sets it.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If constant pressure is affecting your sleep, mood or health, talk to your GP. If it is linked to work or study, employee assistance programmes or student support services can help.
+
+If you feel overwhelmed to the point of feeling unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'decision-fatigue': {
+    summary: 'Making lots of choices wears down your energy. Deciding some things once, accepting "good enough", and choosing at better times of day can lighten the load.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Decision fatigue is the feeling of being worn out by choices. After a long day of decisions, even simple ones, such as what to eat or what to reply, can feel heavy. People may put decisions off, make impulsive choices, or go with whatever is easiest.
+
+It is especially common for parents, carers, managers, people with chronic illness, and anyone juggling a lot.`,
+      },
+      {
+        heading: 'Why choices tire you',
+        body: `Each decision takes attention and effort: weighing options, predicting outcomes and dealing with uncertainty. Stress, tiredness and hunger make this harder.
+
+Researchers continue to debate exactly how decision fatigue works, but most people recognise the experience: choices feel easier when fresh and harder when depleted. Worrying about making the "right" choice adds even more weight.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Decide once. Create simple routines for repeated choices, such as a weekly meal plan, a set bedtime, or a regular day for chores.
+- Allow good enough. For most everyday decisions, a reasonable choice is better than a perfect one that takes ages.
+- Limit options. Choose between two or three, not ten.
+- Make important decisions when you are fresher, often earlier in the day, and after eating.
+- Set a time limit: "I'll decide by the end of this cup of tea."
+- Share decisions with others where you can, or ask someone to choose for you sometimes.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `If you still feel stuck, notice whether the difficulty is really about the decision, or about worry about getting it wrong. For big decisions, writing down the options and what matters most to you can help. For small ones, flipping a coin and noticing how you feel about the result can reveal what you actually prefer.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you find almost every decision exhausting or impossible, or feel unable to cope with daily life, it may be linked to low mood, anxiety or burnout. Talk to your GP.
+
+If you feel overwhelmed or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'unrealistic-expectations': {
+    summary: 'Many of us expect far more of ourselves than we would ever ask of a friend. Noticing those rules and rewriting them more fairly can ease a lot of pressure.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Unrealistic expectations are standards that are very hard, or impossible, to meet consistently. They often sound like rules: "I should always be productive", "I must never let anyone down", "I should be able to handle this on my own."
+
+When you cannot meet them, it can lead to guilt, frustration, exhaustion and feeling like a failure, even if you are doing a lot.`,
+      },
+      {
+        heading: 'Why we hold them',
+        body: `These rules usually come from somewhere: family, school, work culture, social media or past experiences. They may once have helped you stay safe or get approval. But they rarely make room for being human, with limited time, energy and capacity.
+
+They often involve all-or-nothing thinking: if something is not done perfectly, it does not count.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the rule. When you feel guilty or frustrated with yourself, ask: "What rule have I broken?" Write it down.
+- Ask: would I ask this of a friend in my situation?
+- Rewrite the rule more gently and realistically. "I should always be productive" might become "I'd like to get important things done, and I also need rest."
+- Watch for all-or-nothing words like always, never, must and should, and try replacing them with "sometimes", "where I can" or "I'd prefer".
+- Set realistic daily goals: two or three priorities, not ten.
+- Notice what you did manage, not only what you did not.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Old rules can feel very convincing, and lowering your standards may feel uncomfortable or even wrong at first. That does not mean the new rule is less valid. It takes repeated practice for kinder expectations to feel natural.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If unrealistic expectations are linked to burnout, anxiety, low mood or perfectionism, a therapist can help you explore where they come from and build more flexible ones.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'not-your-responsibility': {
+    summary: 'Carrying other people\'s problems as if they were yours is exhausting. Sorting what is genuinely yours from what is not lets you support others without sinking.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Some people feel responsible for everything and everyone: other people's moods, problems, choices and happiness. They may rush to fix things, feel guilty when others are upset, or find it hard to rest while someone else is struggling.
+
+This often comes from caring deeply. But over time, carrying too much can lead to exhaustion, resentment and burnout.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Many people learned early on to take responsibility for others, perhaps as a young carer, the eldest sibling, or in a family where keeping the peace was their role. Others feel it because of their job or personality.
+
+Feeling responsible can be a way of feeling in control, or of avoiding guilt. But other people's feelings and choices are, ultimately, theirs.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Sort it. Draw two columns: "Mine" and "Not mine". Your actions, words, choices and wellbeing go in the first. Other people's feelings, choices and reactions go in the second.
+- Support without rescuing. Ask "How can I help?" rather than jumping in to fix. Let people lead their own lives.
+- Notice the urge to step in, and pause before acting on it.
+- Let one thing go this week that is not yours to carry, and notice what happens.
+- Remind yourself: "I can care about them without being responsible for how they feel."
+- Look after your own needs as a priority, not a luxury.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Letting go of responsibility can bring guilt, worry and an urge to step back in. Those feelings usually ease as you see that others can cope, or find other support.
+
+If you are a carer, some responsibility is genuinely yours. In that case, getting practical support and respite for yourself is especially important.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you feel overwhelmed by responsibility, are caring for someone without enough help, or are heading towards burnout, talk to your GP, a carers' service, or a therapist.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'rest-without-guilt': {
+    summary: 'Rest is not a reward for working hard enough. It is maintenance that keeps your body and mind working, and guilt about it often fades with practice.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people find it hard to rest without feeling lazy, unproductive or guilty. They may fill every gap with tasks, rest only when exhausted, or spend downtime thinking about what they should be doing.
+
+Productivity guilt can make rest feel stressful rather than restorative.`,
+      },
+      {
+        heading: 'Why rest feels wrong',
+        body: `Messages from family, school, work and culture often link worth to busyness and achievement. Rest can then feel like something you have to earn.
+
+In reality, rest is a basic need, like food and sleep. Research on recovery suggests that regular breaks and time away from work improve wellbeing, mood and performance. Without enough rest, people become more irritable, less focused and more likely to burn out.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the guilt, and rest anyway. Say to yourself: "I'm feeling guilty, and I'm choosing to rest because it's good for me."
+- Schedule rest as you would a meeting, so it feels planned rather than stolen.
+- Try different kinds of rest: physical (sleep, gentle stretching, lying down), mental (a walk away from problem-solving), sensory (less noise, light and screen time), social (time alone or with easy company) and creative (music, art or nature).
+- Start small: ten minutes with no productive purpose.
+- Notice how you feel afterwards. Often you have more energy, not less.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Guilt about resting is a habit, and it tends to fade with repetition. At first, rest may feel restless or uncomfortable. That is common, especially if you are used to being busy. Keep going with small, regular breaks.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you cannot rest even when exhausted, or guilt about resting is linked to anxiety, low mood or burnout, talk to your GP or a therapist.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'resting-without-earning': {
+    summary: 'You do not have to finish everything, or prove you have worked hard enough, to deserve a break. Rest that is not earned is still rest.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Some people only allow themselves to rest once every task is done, or after a big effort. Because there is always more to do, rest rarely comes, or it comes with conditions: "I can sit down after I've cleaned the kitchen."
+
+This can show up as:
+- Feeling you have not "done enough" to stop
+- Resting only when ill or exhausted
+- Filling breaks with chores or emails
+- Feeling anxious or unsettled when you are not busy`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `This pattern often grows from beliefs like "rest is lazy" or "I'm only worthwhile when I'm useful". It can also come from experiences where rest was criticised, or where being busy kept you safe or valued.
+
+The difficulty is that rest is what makes effort sustainable. Waiting until you have earned it means waiting too long.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Try resting before the list is finished. Set aside a short break in the middle of the day, not just at the end.
+- Use a timer: ten minutes of doing nothing productive, then decide what to do next.
+- Notice the "I'll rest when..." thoughts, and gently question them.
+- Choose restful activities that genuinely help you recover, not just scrolling.
+- Treat rest as part of your plan, not a reward at the end of it.
+- Try this short exercise: sit somewhere comfortable for three minutes, let your shoulders drop, and notice your breathing, without trying to change anything.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Unearned rest may feel uncomfortable at first, and you may feel a strong pull to get up and do something. That pull is the old habit. Over time, regular small rests can make it easier to stop without guilt.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you find it almost impossible to rest, or you are heading towards burnout, talk to your GP or a therapist.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'learning-to-slow-down': {
+    summary: 'Always rushing keeps your body on alert. Slowing down, even in small moments, gives your nervous system a chance to settle.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people live in a constant hurry: rushing between tasks, eating on the go, checking phones and feeling restless when things are still. Slowing down can feel uncomfortable, even impossible.
+
+Signs you may need to slow down include feeling tense or wired most of the time, finding it hard to switch off, forgetting things, or feeling as if life is passing in a blur.`,
+      },
+      {
+        heading: 'Why it is hard',
+        body: `Being busy can feel productive, important or safe. For some people, slowing down brings difficult feelings or thoughts to the surface, so staying busy keeps them at bay.
+
+Constant rushing keeps the body's stress response switched on, which over time affects sleep, mood, digestion and concentration. Slowing down, even briefly, helps activate the body's calming system.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Choose one everyday activity to do slowly, such as drinking a cup of tea, brushing your teeth or walking to the shop. Notice the details.
+- Take three slow breaths before starting something new.
+- Leave a little extra time between appointments or tasks.
+- Put your phone in another room for part of the day.
+- Do one thing at a time, rather than several at once.
+- Spend a few minutes outside without a goal, noticing what you can see and hear.
+- Try the 5-4-3-2-1 grounding exercise when you notice yourself rushing.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Slowing down is a skill, and it may feel awkward or boring at first. If difficult feelings come up when you are still, that is understandable. Start with very short pauses, and be gentle with yourself.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you cannot slow down even when you want to, or stillness brings up overwhelming feelings or memories, a therapist can help. If constant restlessness is new or comes with other changes in mood or energy, talk to your GP.
+
+If you feel overwhelmed or unsafe, please use Get help now.`,
+      },
+    ],
+  },
 };
