@@ -1819,7 +1819,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -1836,7 +1836,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -1844,27 +1844,19 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "needs-in-relationships",
             "sectionIndex": 2
           },
           {
-            "guideId": "needs-in-relationships",
+            "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 0
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -1873,11 +1865,11 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-relationships-love",
@@ -1905,11 +1897,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-relationships-love",
@@ -1926,11 +1918,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-relationships-love",
@@ -1947,15 +1939,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -1963,7 +1955,7 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -1972,11 +1964,11 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-relationships-love",
@@ -2004,7 +1996,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-relationships-love",
@@ -2017,10 +2009,6 @@
           {
             "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
           }
         ]
       },
@@ -2041,7 +2029,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -2058,7 +2046,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -2066,27 +2054,19 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "needs-in-relationships",
             "sectionIndex": 2
           },
           {
-            "guideId": "needs-in-relationships",
+            "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 0
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -2095,11 +2075,11 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-relationships-love",
@@ -2141,10 +2121,6 @@
           {
             "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -2264,7 +2240,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -2373,15 +2349,11 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-relationships-love",
@@ -10968,7 +10940,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -10989,7 +10961,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11018,7 +10990,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11056,7 +11028,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11093,7 +11065,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -11113,7 +11085,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11138,7 +11110,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-boundaries",
@@ -11155,7 +11127,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11180,7 +11152,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-boundaries",
@@ -11197,7 +11169,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11218,7 +11190,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11239,7 +11211,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11292,7 +11264,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -11388,7 +11360,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11445,7 +11417,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11466,7 +11438,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11516,7 +11488,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11537,7 +11509,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11562,7 +11534,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11595,7 +11567,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
@@ -11615,15 +11587,11 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11640,14 +11608,10 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "conflict-without-damage",
             "sectionIndex": 1
           },
           {
@@ -11665,7 +11629,7 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11673,10 +11637,6 @@
           },
           {
             "guideId": "healthy-boundaries",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "conflict-without-damage",
             "sectionIndex": 1
           },
           {
@@ -11690,7 +11650,7 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11699,10 +11659,6 @@
           {
             "guideId": "wellbeing-anger-conflict",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11715,14 +11671,10 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "conflict-without-damage",
             "sectionIndex": 1
           },
           {
@@ -11740,7 +11692,7 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11755,10 +11707,6 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 1
-          },
-          {
             "guideId": "healthy-boundaries",
             "sectionIndex": 1
           }
@@ -11769,7 +11717,7 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11785,7 +11733,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -11817,7 +11765,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -11826,7 +11774,7 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11855,7 +11803,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -11876,7 +11824,7 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11905,7 +11853,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11955,7 +11903,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11979,7 +11927,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -12008,7 +11956,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -12025,7 +11973,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -12033,7 +11981,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 5
+            "sectionIndex": 4
           }
         ]
       },
@@ -12046,7 +11994,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
@@ -12079,7 +12027,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "big-emotions",
@@ -12104,7 +12052,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -12125,7 +12073,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -12161,7 +12109,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -12199,11 +12147,11 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -12228,11 +12176,11 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -12285,7 +12233,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-boundaries",
@@ -12335,7 +12283,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -19642,7 +19590,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
@@ -19671,7 +19619,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
@@ -19696,7 +19644,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
@@ -19734,7 +19682,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -19751,7 +19699,7 @@
         "readings": [
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -19784,7 +19732,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
@@ -19833,7 +19781,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -19862,7 +19810,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "loneliness-connection",
@@ -20166,7 +20114,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20229,7 +20177,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20312,7 +20260,7 @@
         "readings": [
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
@@ -20670,7 +20618,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20691,7 +20639,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -26527,15 +26475,15 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "attachment-relationships",
             "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-boundaries",
@@ -26547,11 +26495,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -26560,15 +26508,15 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "attachment-relationships",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -26580,11 +26528,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -26593,19 +26541,19 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-boundaries",
@@ -26617,11 +26565,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -26630,15 +26578,15 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "attachment-relationships",
             "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-boundaries",
@@ -26650,11 +26598,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -26667,11 +26615,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -26692,23 +26636,23 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "attachment-relationships",
             "sectionIndex": 3
           },
           {
-            "guideId": "conflict-without-damage",
+            "guideId": "attachment-relationships",
             "sectionIndex": 0
           },
           {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "conflict-without-damage",
+            "sectionIndex": 1
+          },
+          {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -26725,7 +26669,7 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
@@ -26733,19 +26677,19 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -26765,23 +26709,23 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 8
+            "sectionIndex": 4
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "needs-in-relationships",
@@ -26794,7 +26738,7 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-boundaries",
@@ -26802,15 +26746,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -26818,7 +26762,7 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -26827,13 +26771,13 @@
         "readings": [
           {
             "guideId": "needs-in-relationships",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "conflict-without-damage",
             "sectionIndex": 2
           },
           {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 1
-          },
-          {
             "guideId": "needs-in-relationships",
             "sectionIndex": 1
           },
@@ -26843,19 +26787,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -26864,7 +26804,7 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -26876,27 +26816,23 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 1
           },
           {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "needs-in-relationships",
             "sectionIndex": 1
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -26905,6 +26841,14 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "healthy-vs-unhealthy-relationships",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 3
           },
           {
@@ -26912,20 +26856,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
-          },
-          {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -26933,7 +26865,7 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -26942,10 +26874,6 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "conflict-without-damage",
             "sectionIndex": 2
           },
           {
@@ -26971,14 +26899,6 @@
           {
             "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 5
           }
         ]
       },
@@ -26995,15 +26915,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -27011,7 +26931,7 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -27035,7 +26955,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -27043,7 +26963,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -27051,19 +26971,15 @@
           },
           {
             "guideId": "needs-in-relationships",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "needs-in-relationships",
             "sectionIndex": 2
           },
           {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 6
-          },
-          {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -27084,11 +27000,11 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -27096,7 +27012,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -27121,7 +27037,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -27142,11 +27058,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -27154,11 +27070,11 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -27175,7 +27091,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -27187,15 +27103,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -27212,7 +27124,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-boundaries",
@@ -27233,11 +27145,11 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -27250,10 +27162,6 @@
           {
             "guideId": "attachment-relationships",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
           }
         ]
       }
@@ -27281,19 +27189,19 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -27310,11 +27218,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
@@ -27322,11 +27226,11 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -27347,15 +27251,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -27372,15 +27276,15 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -27405,7 +27309,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -27422,22 +27326,6 @@
           {
             "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
           }
         ]
       },
@@ -27446,11 +27334,11 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -27467,14 +27355,6 @@
           {
             "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
           }
         ]
       },
@@ -27487,11 +27367,11 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -27523,15 +27403,11 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -27539,15 +27415,7 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "needs-in-relationships",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 5
           },
           {
             "guideId": "attachment-relationships",
@@ -27572,15 +27440,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -27588,7 +27456,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -27601,15 +27469,15 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "attachment-relationships",
             "sectionIndex": 2
           },
           {
             "guideId": "attachment-relationships",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -27625,7 +27493,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -27638,7 +27506,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -27655,18 +27523,6 @@
           {
             "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 5
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
           }
         ]
       },
@@ -27675,23 +27531,23 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -27704,19 +27560,19 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -27724,7 +27580,7 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -27737,15 +27593,15 @@
         "readings": [
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -27781,19 +27637,19 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "conflict-without-damage",
@@ -27818,23 +27674,23 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -27843,7 +27699,7 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
@@ -27851,15 +27707,15 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-boundaries",
@@ -27867,7 +27723,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -27876,15 +27732,15 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
@@ -27892,11 +27748,11 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -27905,7 +27761,7 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
@@ -27913,19 +27769,19 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 0
           }
         ]
       },
@@ -27934,19 +27790,19 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "conflict-without-damage",
@@ -27958,7 +27814,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -27967,19 +27823,19 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "conflict-without-damage",
@@ -27988,10 +27844,6 @@
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 1
           }
         ]
       }
@@ -28007,11 +27859,11 @@
         "readings": [
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -28044,15 +27896,15 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "conflict-without-damage",
             "sectionIndex": 1
           },
           {
+            "guideId": "conflict-without-damage",
+            "sectionIndex": 2
+          },
+          {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -28064,11 +27916,11 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -28077,7 +27929,7 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -28085,11 +27937,11 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -28101,10 +27953,6 @@
           },
           {
             "guideId": "healthy-boundaries",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
             "sectionIndex": 2
           }
         ]
@@ -28118,23 +27966,23 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 8
+            "sectionIndex": 4
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 8
+            "sectionIndex": 4
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -28147,15 +27995,15 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "needs-in-relationships",
@@ -28163,11 +28011,11 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -28180,19 +28028,19 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -28204,7 +28052,7 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -28213,11 +28061,11 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -28229,11 +28077,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       }
@@ -28253,11 +28101,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -28265,15 +28113,15 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -28286,11 +28134,11 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -28298,19 +28146,15 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -28331,19 +28175,19 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -28360,15 +28204,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
@@ -28376,7 +28220,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -28393,23 +28237,23 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -28426,23 +28270,23 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },
@@ -28451,7 +28295,7 @@
         "readings": [
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
@@ -28459,27 +28303,19 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -28499,11 +28335,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -28511,7 +28343,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -28528,15 +28360,11 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -28552,12 +28380,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 1
-          },
-          {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 0
           },
           {
             "guideId": "needs-in-relationships",
@@ -28569,7 +28393,7 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -28582,19 +28406,15 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -28611,23 +28431,19 @@
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 1
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       }
@@ -28647,48 +28463,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "conflict-without-damage",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "needs-in-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "attachment-relationships",
             "sectionIndex": 3
           },
           {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 4
-          }
-        ]
-      },
-      {
-        "title": "Sources of Power Imbalance",
-        "readings": [
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
-          },
-          {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
-          },
-          {
-            "guideId": "attachment-relationships",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 0
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
@@ -28697,6 +28480,39 @@
           {
             "guideId": "attachment-relationships",
             "sectionIndex": 1
+          }
+        ]
+      },
+      {
+        "title": "Sources of Power Imbalance",
+        "readings": [
+          {
+            "guideId": "healthy-vs-unhealthy-relationships",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "conflict-without-damage",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "needs-in-relationships",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "healthy-vs-unhealthy-relationships",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "attachment-relationships",
+            "sectionIndex": 0
           }
         ]
       },
@@ -28713,15 +28529,15 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
@@ -28729,7 +28545,7 @@
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           }
         ]
       },
@@ -28738,19 +28554,19 @@
         "readings": [
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "needs-in-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-boundaries",
@@ -28758,11 +28574,11 @@
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -28771,11 +28587,11 @@
         "readings": [
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "attachment-relationships",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -28783,19 +28599,19 @@
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 6
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-vs-unhealthy-relationships",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -32841,7 +32657,7 @@
         "readings": [
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-friendships",
@@ -32866,7 +32682,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-friendships",
@@ -32899,7 +32715,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           }
         ]
       },
@@ -32908,7 +32724,7 @@
         "readings": [
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-friendships",
@@ -32999,7 +32815,7 @@
         "readings": [
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-friendships",
@@ -33039,7 +32855,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-friendships",
@@ -33098,7 +32914,7 @@
         "readings": [
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-friendships",
@@ -33138,7 +32954,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 7
+            "sectionIndex": 3
           },
           {
             "guideId": "friendship-drift",
@@ -33221,7 +33037,7 @@
         "readings": [
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 5
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-friendships",
@@ -33278,7 +33094,7 @@
           },
           {
             "guideId": "friendship-drift",
-            "sectionIndex": 6
+            "sectionIndex": 2
           }
         ]
       },

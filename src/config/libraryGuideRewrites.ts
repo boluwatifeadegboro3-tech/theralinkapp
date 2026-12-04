@@ -1104,4 +1104,346 @@ If the urge is to harm yourself, or you feel unable to keep yourself safe, pleas
       },
     ],
   },
+
+  'conflict-without-damage': {
+    summary: 'Disagreements are part of every close relationship. How you start, pause and repair matters more than whether you argue at all.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `All couples, families and friends disagree. Conflict in itself is not a sign that a relationship is failing. What tends to cause damage is the way arguments unfold: harsh openings, criticism of the person rather than the problem, contempt, defensiveness, and shutting down.
+
+Arguments often follow familiar loops. One person pushes for a conversation, the other withdraws, which makes the first push harder, and so on.`,
+      },
+      {
+        heading: 'Why arguments escalate',
+        body: `When an argument heats up, the body's stress response can take over. Heart rate rises, and it becomes much harder to listen, think flexibly or remember that you care about the other person. Relationship researchers call this "flooding".
+
+Underneath many arguments are softer feelings and needs, such as feeling unimportant, unappreciated, worried or alone. When those come out as blame, the other person tends to defend themselves rather than respond to the need.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Start softly. Describe the situation and how you feel, then what you need: "I felt left out when plans were made without me. Could we decide things together?"
+- Complain about the issue, not the person. "The dishes were left again" rather than "You're so lazy".
+- Notice when you are flooded, and take a break of at least 20 minutes. Say when you will come back to it, and do something calming in between rather than rehearsing your case.
+- Try to understand before trying to be understood. Summarise what you heard: "So you're saying you felt rushed?"
+- Make and accept repair attempts: a joke, a touch, "I'm sorry, that came out wrong", or "Can we start again?"
+- Look for something to agree on, even a small part.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Many arguments are about long-running differences that will never be fully solved, such as tidiness, money or how much time to spend with family. With these, the aim is to understand each other's position and find workable compromises, rather than to win.
+
+If the same argument keeps coming back, it can help to talk about it at a calm time, not in the middle of it.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Couples counselling or family therapy can help when arguments feel stuck, frequent or very painful. Many services offer sessions online.
+
+Conflict is different from abuse. If you feel afraid of the other person, are being threatened, controlled or hurt, or have to change your behaviour to avoid their anger, please contact a domestic abuse service or use Get help now.`,
+      },
+    ],
+  },
+
+  'feeling-disconnected': {
+    summary: 'Feeling distant from someone you love is common, especially during busy or stressful times. Small, everyday moments of turning towards each other often rebuild closeness.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Even in close relationships, people can drift into feeling like flatmates, colleagues or strangers. Conversations become about logistics, time together is spent on screens, and it gets harder to know what the other person is feeling.
+
+This often happens gradually, during demanding periods such as new jobs, young children, caring responsibilities, illness or stress. It does not necessarily mean the relationship is in trouble, but it is worth noticing.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Relationship research suggests that closeness is built in small moments, which researchers call bids for connection: a comment, a question, a look, a joke. When bids are noticed and responded to, connection grows. When they are often missed or brushed aside, people stop making them.
+
+Stress and tiredness make it easier to miss bids, and hurt or resentment can make it harder to respond warmly even when you notice them.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice bids. When the other person shares something, even small, try to turn towards it: look up, respond, ask a question.
+- Name it gently, without blame: "I've been missing you lately. I think we've both been so busy." This invites them in rather than putting them on the defensive.
+- Create small rituals: a cup of tea together after work, a walk at the weekend, ten minutes of phone-free conversation before bed.
+- Ask open questions about their inner world, such as "What's been on your mind this week?" or "What are you looking forward to?"
+- Share something of your own, too, such as a worry or a hope.
+- Show appreciation out loud for small things.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Connection can take time to come back, especially if there has been hurt or a long period of distance. One person reaching out may feel unbalanced at first. Keep it light and consistent rather than expecting a big conversation to fix everything.
+
+If the distance is linked to a specific hurt, it may need to be talked about directly, at a calm time.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you feel persistently disconnected, are having the same painful conversations repeatedly, or one of you is considering ending the relationship, couples counselling can help. If the distance comes with low mood or withdrawal from life more generally, it is worth talking to your GP.
+
+If you feel unsafe in your relationship, please contact a domestic abuse service or use Get help now.`,
+      },
+    ],
+  },
+
+  'family-tension': {
+    summary: 'Family can bring out old roles and old hurts in minutes. Deciding your limits ahead of time, and knowing you can love people and still step back, makes it more manageable.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Family relationships can be some of the most rewarding and the most difficult. Tension may come from long-standing disagreements, different values, old resentments, caring responsibilities, money, or simply spending a lot of time together, for example during holidays.
+
+Many people notice they feel younger, smaller or more reactive around family, slipping back into roles such as the peacemaker, the responsible one, or the one who gets criticised.`,
+      },
+      {
+        heading: 'Why old patterns return',
+        body: `Patterns in families are learned over many years and are reinforced by everyone involved. When you are back in the same setting, the same cues trigger the same reactions, often before you have time to think.
+
+It is also hard to change a pattern on your own, because other family members may push, often without meaning to, for things to stay as they were.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Decide your limits before you go. How long will you stay? Which topics will you not discuss? What will you do if a familiar argument starts?
+- Prepare a few calm phrases: "I'd rather not talk about that today" or "Let's agree to disagree."
+- Plan breaks: a walk, a trip to the shop, or time with a supportive person.
+- Notice when you are slipping into an old role, and choose one small thing to do differently.
+- Lower your expectations of others. It may help to accept that some people are unlikely to change, and focus on what you can control.
+- Have something to look forward to afterwards, and someone to debrief with.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `You can love your family and still step back from situations that harm you. That might mean shorter visits, meeting in neutral places, or less contact for a while. Choosing distance is not the same as not caring.
+
+If you are caring for a family member, it is also important to get support for yourself and to accept help where you can.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If family tension is affecting your mood, sleep or other relationships, talking to a therapist can help you understand the patterns and decide what you want. Family therapy can help when several people are willing to take part.
+
+If a family member is abusive, controlling or makes you feel unsafe, please contact a domestic abuse service or use Get help now. This applies whatever your age and whoever the person is.`,
+      },
+    ],
+  },
+
+  'attachment-relationships': {
+    summary: 'The way we learned to seek comfort as children often shapes how we act in close relationships now. Understanding your pattern can help you respond rather than react.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Attachment theory describes how, from early on, we learn what to expect from the people we depend on. If caregivers were mostly available and responsive, we tend to learn that others can be trusted and that our needs are acceptable. If care was unpredictable, distant or frightening, we may learn other ways of staying safe.
+
+These early lessons can show up in adult relationships, especially romantic ones. Researchers often describe broad patterns:
+- Secure: generally comfortable with closeness and with independence.
+- Anxious: wanting closeness but worrying about being let down or left, and needing a lot of reassurance.
+- Avoidant: valuing independence and feeling uneasy when others get too close or need a lot.
+- Disorganised (sometimes called fearful-avoidant): wanting closeness but also fearing it, often linked to frightening early experiences.`,
+      },
+      {
+        heading: 'Why patterns show up in adult life',
+        body: `Attachment patterns are strategies that once helped you cope. Anxiously attached people may have learned that staying alert to signs of rejection kept them close to others. Avoidantly attached people may have learned that relying on themselves was safer than asking for help.
+
+Under stress, these strategies switch on automatically. Two people with different patterns can easily set each other off: one seeks closeness, the other pulls back, which makes the first seek closeness more urgently.
+
+Most people do not fit neatly into one category, and patterns can differ between relationships.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice your pattern in real time. What happens in your body and mind when someone does not reply, needs space, or gets very close?
+- Pause before acting on the urge, whether it is to send another message or to withdraw.
+- Name the need underneath: "I'm feeling insecure and want reassurance" or "I'm feeling crowded and need a little space."
+- Ask for what you need clearly and kindly, rather than through hints or protest.
+- Notice the other person's pattern with curiosity, not blame. Their behaviour may come from their own history.
+- Spend time with people who are consistent and reliable. Steady relationships can help you learn new expectations.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Attachment patterns are not a life sentence. Research shows that people can move towards greater security over time, through supportive relationships, therapy and self-awareness. It is usually a gradual process, and old patterns may return under stress.
+
+Be careful not to use attachment labels to judge yourself or others. They are a way of understanding, not a diagnosis.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If relationship patterns are causing you a lot of distress, or you keep finding yourself in relationships that hurt you, a therapist can help. Approaches such as emotionally focused therapy, schema therapy and psychodynamic therapy often work with attachment directly.
+
+If a relationship makes you feel afraid, controlled or unsafe, please contact a domestic abuse service or use Get help now.`,
+      },
+    ],
+  },
+
+  'trust-after-being-let-down': {
+    summary: 'Being hurt by someone can make it hard to trust anyone. Trust can rebuild, slowly, by testing it in small steps and watching what actually happens.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Trust means being willing to rely on someone, accepting that they could let you down. After betrayal, broken promises, rejection or abuse, it is natural to protect yourself by trusting less. You might find yourself expecting the worst, checking, keeping people at a distance, or finding it hard to believe kind words.
+
+This can apply to the person who hurt you, but it often spreads to others too.`,
+      },
+      {
+        heading: 'Why distrust spreads',
+        body: `After being hurt, your mind tries to prevent it happening again. It may generalise from one person to many ("people can't be trusted") because, from a safety point of view, being too careful seems less risky than being hurt again.
+
+Over time, though, this can lead to loneliness and missed chances for supportive relationships, and it can make it hard to notice when people do behave in trustworthy ways.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Think of trust as something built in small steps, not an all-or-nothing feeling.
+- Start with low-risk tests: share something small, ask for a minor favour, or make a simple plan. Notice what the other person does.
+- Look at actions over time, not single moments or promises. Are they consistent? Do they follow through?
+- Notice when your mind jumps from one hurt to "everyone". Ask: what is the evidence about this particular person?
+- Talk openly with people you are building trust with about what helps you feel safe.
+- If you are rebuilding trust with the person who hurt you, it usually needs them to take responsibility, be transparent, and show change over time.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Trust rebuilds slowly, and it is normal to feel wary even when someone is doing everything right. Staying open does not mean ignoring evidence. If someone repeatedly lets you down, it is reasonable to trust them less.
+
+You can choose how much to trust different people, in different areas. Someone may be reliable for practical help but not for emotional support, for example.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If difficulty trusting others is affecting your relationships, work or wellbeing, or is linked to trauma or abuse, a therapist can help. Trauma-focused therapies and relationship therapy can both be useful.
+
+If someone in your life is currently harming or controlling you, please contact a domestic abuse service or use Get help now.`,
+      },
+    ],
+  },
+
+  'needs-in-relationships': {
+    summary: 'People cannot meet needs they do not know about. Saying clearly what you need, without blame, gives a relationship the best chance of meeting it.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Everyone has needs in close relationships, such as time together, affection, reassurance, help, space, respect or fun. Problems often arise not because needs are unreasonable, but because they are not said clearly. Instead, they come out as hints, sulking, criticism or hoping the other person will just know.
+
+This can show up as:
+- Feeling resentful when someone "should have known"
+- Complaining about what they do rather than asking for what you want
+- Saying "it's fine" when it is not
+- Feeling guilty or needy for wanting anything at all`,
+      },
+      {
+        heading: 'Why it is hard',
+        body: `Many people were taught, directly or indirectly, that their needs were too much, unimportant or a burden. Others fear that asking will lead to rejection, conflict or disappointment. Hinting feels safer, because if the other person does not respond, you have not been fully turned down.
+
+The difficulty is that hints are easy to miss, and complaints tend to make people defensive. Clear requests are more likely to be met.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `A simple structure, adapted from nonviolent communication:
+1. Observation: describe what happened without judging. "This week we've had dinner apart every night."
+2. Feeling: say how you feel. "I've been feeling a bit lonely."
+3. Need: name what matters to you. "I need some time to connect with you."
+4. Request: ask for something specific and doable. "Could we eat together on Thursday and Sunday?"
+
+Other tips:
+- Start with "I", not "you".
+- Ask for what you want, not what you do not want.
+- Make one request at a time.
+- Choose a calm moment, not the middle of an argument.
+- Be open to their response, and to a different solution that meets the same need.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Clear requests are not guarantees. The other person may have different needs or limits, and some negotiation is normal. If you ask clearly and repeatedly and your needs are consistently ignored or mocked, that is important information about the relationship.
+
+Over the longer term, it helps to know your own needs well. Try noticing, at the end of each day, when you felt most and least connected, and what made the difference.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you find it very hard to know or express your needs, or conversations about needs often turn into conflict, individual or couples therapy can help.
+
+If expressing a need leads to threats, punishment or fear, please contact a domestic abuse service or use Get help now.`,
+      },
+    ],
+  },
+
+  'healthy-vs-unhealthy-relationships': {
+    summary: 'All relationships have ups and downs. Some patterns, though, signal that a relationship is harming you. Knowing the difference can help you decide what to do.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `A healthy relationship, whether with a partner, friend or family member, usually involves respect, trust, honesty, support, and the freedom to be yourself. Both people can disagree safely, have time apart, and say no.
+
+Unhealthy patterns can creep in gradually and be hard to see from the inside. Warning signs include:
+- Feeling afraid of the other person's reactions
+- Being criticised, mocked or put down regularly
+- Being checked on, tracked or told who you can see
+- Having money, your phone or your time controlled
+- Being pressured into sexual activity
+- Being blamed for their behaviour, or told you are imagining things
+- Being threatened, pushed, hit or hurt in any way`,
+      },
+      {
+        heading: 'Why it can be hard to see',
+        body: `Unhealthy relationships rarely start that way. Early on, the other person may be very attentive and loving. Control often builds slowly and may be presented as care or jealousy ("I just worry about you").
+
+Over time, people may lose confidence, become isolated from friends and family, and start to doubt their own judgement. This pattern, sometimes called coercive control, can be just as harmful as physical violence. It is never the fault of the person being controlled.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice how you feel around the person. Do you feel relaxed and yourself, or on edge and careful?
+- Ask yourself whether you could say no, disagree, or spend time with others without fear of consequences.
+- Talk to someone you trust outside the relationship about what is happening. Others may see patterns you cannot.
+- Keep in touch with friends and family, even briefly, if you can do so safely.
+- If you are worried, contact a domestic abuse helpline for confidential advice. You do not need to be sure it is abuse to call, and you do not have to leave to get support.
+- If you are thinking of leaving, plan with a specialist service first. Leaving can be a time of increased risk, and they can help you do it safely.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Deciding what to do about a relationship that is harming you can take time, and it is common to have mixed feelings, especially if you love the person, share children, or depend on them financially. Specialist services understand this and will not pressure you.
+
+If the relationship is unhealthy but not abusive, such as one where you both fall into hurtful habits, couples counselling may help, as long as both people feel safe.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you feel afraid of someone you are close to, are being controlled, threatened or hurt, or are worried about a friend or family member, please contact a domestic abuse service. If you are in immediate danger, call emergency services. Use Get help now to find urgent support.
+
+Couples counselling is generally not recommended where there is abuse, because it can increase risk.`,
+      },
+    ],
+  },
+
+  'friendship-drift': {
+    summary: 'Friendships change as lives change. Some drift and can be revived; others end. Both can hurt, and both are a normal part of adult life.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Friendships often drift during big life changes, such as moving, starting a new job, having children, starting or ending a relationship, or illness. Messages become less frequent, plans fall through, and one day you realise you have not spoken for months.
+
+Sometimes friendships end more suddenly, through a falling out or one person pulling away. The loss of a friendship can be painful and confusing, and it is often less openly talked about than other losses.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Friendships rely on time, shared experiences and regular contact. Research suggests that building a close friendship takes many hours spent together, and when circumstances change, that time can be hard to find.
+
+People also change. Values, interests and priorities shift, and a friendship that fitted one stage of life may not fit another. Drift is usually nobody's fault, though it can feel personal.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `If you want to revive a friendship:
+- Send a short, low-pressure message: "I've been thinking about you. How are things?"
+- Suggest something specific and easy, such as a short call or a walk.
+- Accept that it might take a few attempts, and that the friendship may look different now.
+
+If a friendship has ended:
+- Let yourself feel the loss. It is valid to grieve a friend.
+- Write down what you valued about the friendship and what you learned.
+- Avoid blaming yourself entirely. Most endings involve both people and changing circumstances.
+
+For new connections:
+- Put yourself in places where you will see the same people regularly, such as a class, team, volunteering or community group.
+- Say yes to small invitations and follow up.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Not every friendship can or should be revived, and not every message will get a warm reply. That says more about the other person's circumstances than your worth.
+
+Over the longer term, it helps to have a few different sources of connection, so the loss of one does not leave you isolated.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If losing a friendship has left you feeling very low, lonely or anxious about reaching out to anyone, talking to a therapist or your GP can help. The guide on loneliness may also be useful.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
 };
