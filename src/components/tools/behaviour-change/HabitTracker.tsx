@@ -149,7 +149,7 @@ export function HabitTracker() {
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
-          <ToolHowToCard howTo={{
+          <ToolHowToCard foldSummary howTo={{
             summary: t('habitTracker.howToSummary'),
             steps: t('habitTracker.howToSteps', { returnObjects: true }) as string[],
           }} />

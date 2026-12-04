@@ -281,7 +281,7 @@ export function BurnoutDiagnostic() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <ToolHowToCard howTo={{
+          <ToolHowToCard foldSummary howTo={{
             summary: t('burnoutDiagnostic.howToSummary', 'This assessment measures burnout across three dimensions so you can see what is actually driving it, not just that you feel burnt out.'),
             steps: t('burnoutDiagnostic.howToSteps', { returnObjects: true, defaultValue: [
               'Answer honestly based on how you have felt recently, not how you think you should feel.',

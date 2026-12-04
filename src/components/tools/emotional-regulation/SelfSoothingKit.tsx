@@ -85,7 +85,7 @@ export function SelfSoothingKit() {
           <p className="text-sm text-muted-foreground">{t('tools.selfSoothing.description')}</p>
         </CardHeader>
         <CardContent className="space-y-5">
-          <ToolHowToCard howTo={{
+          <ToolHowToCard foldSummary howTo={{
             summary: t('tools.selfSoothing.description'),
             steps: t('tools.selfSoothing.howToSteps', { returnObjects: true }) as string[],
           }} />

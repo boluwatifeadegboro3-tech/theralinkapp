@@ -194,7 +194,7 @@ export function ChangeReadinessWorksheet() {
           )}
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          Based on the Stages of Change model. meet yourself exactly where you are.
+          Based on the Stages of Change model. Meet yourself exactly where you are.
         </p>
       </CardHeader>
       <CardContent className="space-y-5">

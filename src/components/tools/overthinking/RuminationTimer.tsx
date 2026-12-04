@@ -192,7 +192,7 @@ export function RuminationTimer() {
           >
             {formatTime(timeRemaining)}
           </motion.div>
-          <Progress value={progress} className="h-2" />
+          <Progress value={progress} className="h-2" aria-label="Time used" />
         </div>
 
         {/* Worry topic input */}

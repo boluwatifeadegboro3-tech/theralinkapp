@@ -97,7 +97,7 @@ export function WorryTree() {
               </p>
             </div>
 
-            <ToolHowToCard howTo={{
+            <ToolHowToCard foldSummary howTo={{
               summary: t('worryTree.howToSummary'),
               steps: t('worryTree.howToSteps', { returnObjects: true }) as string[],
             }} />

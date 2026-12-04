@@ -345,7 +345,7 @@ export function ThoughtChallenger() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <ToolHowToCard howTo={{
+          <ToolHowToCard foldSummary howTo={{
             summary: t('thoughtChallenger.howToSummary'),
             steps: t('thoughtChallenger.howToSteps', { returnObjects: true }) as string[],
           }} />

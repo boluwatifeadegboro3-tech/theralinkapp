@@ -1476,12 +1476,14 @@
   "coldReset": {
     "toastLoggedTitle": "Logged",
     "toastLogFailedTitle": "Could not log this. Your reset still counts, but we could not save it",
-    "howToSummary": "Cold slows your heart rate within seconds by triggering your body's dive reflex. Work through all three steps in order, or skip ahead with \"Next step\" when you're ready to move on.",
+    "howToSummary": "Cool water or something cold against your skin can slow your heart rate and take the edge off a strong feeling. Work through the three steps, or move on early with \"Next step\".",
     "howToSteps": [
       "Splash or hold something cold against your face or wrist for the step's full time.",
       "Use \"Next step\" to move on early, or let the timer run out. Either way advances you.",
       "After the last step, notice your breath before tapping \"I'm done\"."
-    ]
+    ],
+    "caution": "Skip the cold steps if you have a heart condition, low blood pressure, an eating disorder or a condition affected by cold, unless your doctor has said it is safe. Step 3 works for everyone.",
+    "intro": "Cool water can slow your heart rate and take the edge off. Three short steps, about two minutes."
   },
   "nameIt": {
     "toastSaveFailedTitle": "Could not save this. It still counts, but we could not record it",
@@ -1648,29 +1650,29 @@
     "recommendationsBalanced": "Your three areas are fairly balanced, so these cover a bit of everything."
   },
   "tippSkillTool": {
-    "title": "TIPP Skill. DBT Regulation",
+    "title": "TIPP skill",
     "description": "TIPP targets your body's physiology to quickly reduce overwhelming emotions. Choose a technique.",
     "techniques": {
       "temperature": {
         "label": "Temperature",
-        "tagline": "Cool your nervous system fast",
+        "tagline": "Cool water to slow things down",
         "steps": [
-          "Fill a bowl with cold water or hold an ice pack.",
-          "Take a deep breath and hold it (if comfortable).",
-          "Submerge your face in cold water for 30 seconds, OR hold the ice pack to your face/wrists.",
-          "Focus on the physical sensation. cold overrides emotional intensity.",
-          "Repeat 2–3 times as needed."
+          "First, a check: skip this technique if you have a heart condition, low blood pressure, an eating disorder, or a condition affected by cold, unless your doctor has said it is safe.",
+          "Fill a bowl with cool water, or use a cool, damp cloth or a cold pack wrapped in a cloth.",
+          "Lean forward and hold the cool water or cloth to your face, around your eyes and cheeks, for 15 to 30 seconds. Keep breathing normally; there is no need to hold your breath.",
+          "Notice the cool sensation. For many people it slows the heart and takes the edge off strong emotion.",
+          "Rest, then repeat once or twice if it helps."
         ]
       },
       "intense-exercise": {
-        "label": "Intense Exercise",
+        "label": "Intense exercise",
         "tagline": "Burn off emotional energy",
         "steps": [
-          "Choose an intense movement: jumping jacks, running in place, push-ups, or climbing stairs fast.",
-          "Go as hard as you can for 20 minutes. or at least 5 minutes if 20 is not possible.",
+          "Choose a movement that feels safe for your body: brisk walking, climbing stairs, dancing, or running on the spot.",
+          "Move briskly enough that your heart rate rises, for a few minutes or up to 20 if comfortable.",
           "Focus on your breath and body, not the emotion.",
-          "After: slow down gradually, stretch, drink water.",
-          "Notice how your emotional intensity has shifted."
+          "Afterwards, slow down gradually, stretch and drink some water.",
+          "Stop straight away if you feel chest pain, faintness or unusual breathlessness, and seek medical help if it does not settle."
         ]
       },
       "paced-breathing": {
@@ -2018,7 +2020,7 @@
       },
       "2": {
         "title": "Breathing control under pressure",
-        "subtitle": "Guided 4-7-8 breathing with timer"
+        "subtitle": "Slow breathing: in for four, out for six"
       },
       "3": {
         "title": "Catch the thought",

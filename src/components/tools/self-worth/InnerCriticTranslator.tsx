@@ -152,7 +152,7 @@ export function InnerCriticTranslator() {
       </CardHeader>
       <CardContent>
         <div className="mb-4">
-          <ToolHowToCard howTo={{
+          <ToolHowToCard foldSummary howTo={{
             summary: t('innerCriticTranslator.howToSummary'),
             steps: t('innerCriticTranslator.howToSteps', { returnObjects: true }) as string[],
           }} />

@@ -198,7 +198,7 @@ export function WorryTimeScheduler() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        <ToolHowToCard howTo={{
+        <ToolHowToCard foldSummary howTo={{
           summary: t('worryTimeScheduler.howToSummary'),
           steps: t('worryTimeScheduler.howToSteps', { returnObjects: true }) as string[],
         }} />
