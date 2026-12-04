@@ -5787,6 +5787,7 @@ export type Database = {
           is_demo: boolean
           join_url: string | null
           notes: string | null
+          reminder_sent_at: string | null
           room_name: string
           scheduled_for: string
           status: string | null
@@ -5802,6 +5803,7 @@ export type Database = {
           is_demo?: boolean
           join_url?: string | null
           notes?: string | null
+          reminder_sent_at?: string | null
           room_name: string
           scheduled_for: string
           status?: string | null
@@ -5816,6 +5818,7 @@ export type Database = {
           is_demo?: boolean
           join_url?: string | null
           notes?: string | null
+          reminder_sent_at?: string | null
           room_name?: string
           scheduled_for?: string
           status?: string | null
@@ -5846,6 +5849,7 @@ export type Database = {
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
           settings: Json | null
+          shares_history: boolean
           sharing_default_by_therapist: boolean
           status: string
           therapist_user_id: string
@@ -5865,6 +5869,7 @@ export type Database = {
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
           settings?: Json | null
+          shares_history?: boolean
           sharing_default_by_therapist?: boolean
           status?: string
           therapist_user_id: string
@@ -5883,6 +5888,7 @@ export type Database = {
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
           settings?: Json | null
+          shares_history?: boolean
           sharing_default_by_therapist?: boolean
           status?: string
           therapist_user_id?: string
@@ -7178,6 +7184,7 @@ export type Database = {
           push_reminder_hour: number
           push_weekly_progress: boolean
           share_everything_with_therapist: boolean
+          share_history_on_connect: boolean
           text_size: string
           theme: string | null
           updated_at: string | null
@@ -7211,6 +7218,7 @@ export type Database = {
           push_reminder_hour?: number
           push_weekly_progress?: boolean
           share_everything_with_therapist?: boolean
+          share_history_on_connect?: boolean
           text_size?: string
           theme?: string | null
           updated_at?: string | null
@@ -7243,6 +7251,7 @@ export type Database = {
           push_reminder_hour?: number
           push_weekly_progress?: boolean
           share_everything_with_therapist?: boolean
+          share_history_on_connect?: boolean
           text_size?: string
           theme?: string | null
           updated_at?: string | null
@@ -8010,6 +8019,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_engagement_summary: { Args: { p_days?: number }; Returns: Json }
       admin_intake_pipeline_stats: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -8641,6 +8651,7 @@ export type Database = {
         Args: { p_flag_id: string; p_notes?: string }
         Returns: undefined
       }
+      not_their_therapist: { Args: { p_owner: string }; Returns: boolean }
       notify_admins: {
         Args: {
           p_body: string
@@ -8649,6 +8660,10 @@ export type Database = {
           p_title: string
         }
         Returns: undefined
+      }
+      notify_sessions_tomorrow: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       org_department_wellbeing: {
         Args: { p_org_id: string }
@@ -8716,6 +8731,10 @@ export type Database = {
         Args: { _discoverable: boolean }
         Returns: boolean
       }
+      share_my_earlier_entries: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       submit_client_request_with_intake: {
         Args: {
           _client_age?: number
@@ -8744,6 +8763,10 @@ export type Database = {
       }
       therapist_has_client_capacity: {
         Args: { p_therapist_id: string }
+        Returns: boolean
+      }
+      therapist_may_see: {
+        Args: { p_at: string; p_owner: string }
         Returns: boolean
       }
       therapist_set_active_clients: {
