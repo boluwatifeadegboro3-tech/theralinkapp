@@ -6,7 +6,8 @@ describe('programme education', () => {
   it('expands the named lesson with referenced topic-specific learning without moving pages', () => {
     const expanded = JSON.parse(expandProgrammeEducation('Day 4: A worry window', original));
     expect(expanded.lessons.map((lesson: { number: number }) => lesson.number)).toEqual([1, 2]);
-    expect(expanded.lessons[0].content).toContain('Problem or worry?');
+    expect(expanded.lessons[0].content).toContain('Further understanding: Worrying about the future');
+    expect(expanded.lessons[0].content).toContain('Things to try');
     expect(expanded.references.length).toBeGreaterThan(0);
   });
   it('does not manufacture an exercise on an educational page', () => {
