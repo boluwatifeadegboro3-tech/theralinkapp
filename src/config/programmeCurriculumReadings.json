@@ -2307,11 +2307,7 @@
         "readings": [
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2327,10 +2323,6 @@
           },
           {
             "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "switching-off-after-work",
             "sectionIndex": 2
           },
           {
@@ -2348,7 +2340,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2357,10 +2349,6 @@
           {
             "guideId": "work-stress",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
           },
           {
             "guideId": "work-stress",
@@ -2397,7 +2385,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -2442,11 +2430,7 @@
         "readings": [
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2483,7 +2467,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2492,10 +2476,6 @@
           {
             "guideId": "work-stress",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
           },
           {
             "guideId": "work-stress",
@@ -2532,7 +2512,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -2577,11 +2557,7 @@
         "readings": [
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2614,7 +2590,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2623,10 +2599,6 @@
           {
             "guideId": "work-stress",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
           },
           {
             "guideId": "work-stress",
@@ -2663,7 +2635,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -2720,7 +2692,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2728,10 +2700,6 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "switching-off-after-work",
             "sectionIndex": 1
           },
           {
@@ -2757,15 +2725,11 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
           }
         ]
       },
@@ -2774,7 +2738,7 @@
         "readings": [
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "learning-to-slow-down",
@@ -2892,7 +2856,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
@@ -2920,7 +2884,7 @@
         "readings": [
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "work-stress",
@@ -2937,14 +2901,6 @@
           {
             "guideId": "learning-to-slow-down",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -2965,7 +2921,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -3002,7 +2958,7 @@
           },
           {
             "guideId": "switching-off-after-work",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "switching-off-after-work",
@@ -4185,7 +4141,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-health-illness",
@@ -4202,7 +4158,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -4210,7 +4166,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -4219,7 +4175,7 @@
         "readings": [
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
@@ -4244,11 +4200,11 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       }
@@ -4268,11 +4224,11 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -4285,7 +4241,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -4293,7 +4249,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -4302,7 +4258,7 @@
         "readings": [
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
@@ -4327,11 +4283,11 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       }
@@ -4397,7 +4353,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
@@ -4418,11 +4374,11 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       }
@@ -4459,7 +4415,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-health-illness",
@@ -4524,11 +4480,11 @@
         "readings": [
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-health-illness",
@@ -4549,7 +4505,7 @@
           },
           {
             "guideId": "coping-with-a-new-diagnosis",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -20528,7 +20484,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -20544,7 +20500,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -20557,7 +20513,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -20582,7 +20538,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -20599,7 +20555,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -20624,7 +20580,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -20670,7 +20626,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
@@ -20844,7 +20800,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -20915,7 +20871,7 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -20961,7 +20917,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -20994,7 +20950,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21026,7 +20982,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -21089,7 +21045,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -21110,7 +21066,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21176,7 +21132,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21201,7 +21157,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21222,7 +21178,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21264,7 +21220,7 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21293,11 +21249,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21310,7 +21266,7 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21367,7 +21323,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21392,7 +21348,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21417,7 +21373,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -21496,7 +21452,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -21521,7 +21477,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -21559,7 +21515,7 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
@@ -21571,7 +21527,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "low-mood-action",
@@ -21617,7 +21573,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21642,7 +21598,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -21674,7 +21630,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -21691,7 +21647,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21737,7 +21693,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21875,11 +21831,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21970,11 +21926,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
@@ -22057,11 +22013,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -22148,11 +22104,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -22180,7 +22136,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -22235,11 +22191,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -22292,7 +22248,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -22326,7 +22282,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -22334,7 +22290,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -22417,11 +22373,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -22457,7 +22413,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -22508,11 +22464,11 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-low-mood",
@@ -30881,7 +30837,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
@@ -30893,7 +30849,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -30914,7 +30870,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -30942,7 +30898,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -30950,7 +30906,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -30963,11 +30919,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "after-a-bad-night",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31000,7 +30952,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31057,7 +31009,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "sleep",
@@ -31086,7 +31038,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31147,7 +31099,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -31168,7 +31120,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31200,7 +31152,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31225,7 +31177,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "racing-mind-at-night",
@@ -31233,7 +31185,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-sleep-rest",
@@ -31258,7 +31210,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-sleep-rest",

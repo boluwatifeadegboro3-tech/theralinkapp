@@ -2432,4 +2432,334 @@ If you feel overwhelmed or unsafe, please use Get help now.`,
       },
     ],
   },
+
+  'body-image': {
+    summary: 'Body image is how you think and feel about your body. You do not have to love how you look to treat your body with care and spend less time worrying about it.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Body image includes the thoughts, feelings and beliefs you have about your body, and how you act because of them. Negative body image is very common. It can show up as frequent mirror-checking or avoiding mirrors, comparing yourself to others, hiding parts of your body, avoiding activities like swimming or photos, or a harsh inner voice about your appearance.
+
+It can affect anyone, of any size, age, gender or background.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Body image is shaped by many things: comments from family and peers, bullying, media and social media, cultural beauty standards, changes in your body through puberty, pregnancy, illness, ageing or disability, and your general mood. When you feel low or anxious, appearance worries often get louder.
+
+Thoughts about your body can feel like facts, but they are often influenced by these pressures rather than by how you actually look.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice body-critical thoughts and label them: "I'm having a critical thought about my body." This creates a little distance.
+- Shift focus to what your body does, not just how it looks: it carries you, lets you hug people, taste food and feel the sun.
+- Try body neutrality. You do not have to feel positive about your body; aiming for neutral or accepting can be more realistic.
+- Curate what you see. Unfollow accounts that leave you feeling worse, and follow people with a range of bodies.
+- Reduce checking behaviours gradually, such as weighing or mirror-checking.
+- Wear clothes that are comfortable and fit you now.
+- Notice what you would say to a friend who talked about their body the way you talk about yours.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Body image often improves slowly, and bad body image days will still happen. On those days, try to treat your body kindly anyway: eat regularly, move in ways that feel good, and rest.
+
+If appearance worries are linked to low mood or anxiety, addressing those can help body image too.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP if worries about your appearance take up a lot of time, affect your daily life, or lead to avoiding people or places. If you are restricting food, bingeing, making yourself sick, over-exercising or using laxatives to control weight, please seek help early from your GP or an eating disorder service. Help works best sooner.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'comparing-bodies': {
+    summary: 'Comparing your body to others usually leaves you feeling worse, especially online. Noticing the moment and changing what you do next can break the habit.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Body comparison is when you measure your appearance against other people's, whether in real life, in photos or on social media. It often happens automatically: you scroll, notice someone's body, and feel a drop in mood or a surge of criticism towards yourself.
+
+Over time, frequent comparison is linked to lower body satisfaction and lower mood.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Comparison is a natural human habit, but online images make it much harder. Many images are edited, filtered, posed, lit carefully or chosen from dozens of attempts. Even unedited photos show a single moment, not how someone looks all the time.
+
+When you compare, you tend to pick people who seem better off in the area you feel worst about, which makes the comparison unfair from the start.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the moment. When you feel a drop after looking at someone, name it: "I'm comparing again."
+- Remind yourself what you are seeing: a selected, possibly edited moment.
+- Ask what you need right now. Often comparison shows up when you are tired, lonely or low.
+- Use kinder words. Replace "I look terrible compared to her" with something neutral: "My body is different, and it is doing its job."
+- Change your feed. Mute or unfollow accounts that trigger comparison, and follow ones that show a range of real bodies.
+- Set time limits on apps that leave you feeling worse.
+- Spend time doing things where your body is useful, not looked at: walking, dancing, swimming, playing.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Comparison is a strong habit and will not stop overnight. Each time you notice it and turn your attention elsewhere, you weaken it a little. Some people find a short break from social media helps reset their baseline.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If comparison is leading to restricting food, bingeing, over-exercising or avoiding people, please talk to your GP or an eating disorder service early. If body worries take up a lot of your day, a therapist can help.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'eating-and-emotions': {
+    summary: 'Eating is tied up with feelings for almost everyone. Being curious rather than critical, and eating regularly, tends to help more than strict rules.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people eat for reasons other than hunger: for comfort, to cope with stress, boredom or loneliness, to celebrate, or out of habit. Others lose their appetite when upset. This is normal and very common.
+
+It can become a problem when eating feels out of control, leads to guilt and shame, or becomes the main way of coping with difficult feelings.`,
+      },
+      {
+        heading: 'Why food and feelings are linked',
+        body: `Food can genuinely soothe, at least for a short time, and many of us learned early to associate food with comfort or reward.
+
+Strict rules and dieting can make emotional eating worse. When food is heavily restricted, the body and mind become more focused on it, and a "slip" can lead to feeling you have blown it and eating much more. Guilt and shame then add to the difficult feelings that started the cycle.
+
+Food is not a moral choice. Eating a biscuit does not make you bad, and eating salad does not make you good.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Eat regularly. Three meals and a couple of snacks, at roughly regular times, help keep hunger and cravings steadier.
+- Pause and ask before eating outside of meals: "Am I physically hungry, or am I feeling something else?" There is no wrong answer; the aim is to notice.
+- If it is a feeling, name it, and consider whether something else might also help, such as a walk, a call, a bath, or a few slow breaths.
+- If you do decide to eat for comfort, try to sit down and enjoy it, without guilt.
+- Drop the labels of good and bad foods, and the idea of "starting again on Monday".
+- Be curious rather than critical about patterns. When do you tend to eat emotionally? What is going on?`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Changing how you relate to food takes time, and there will be days when old patterns return. Treat those days as information, not failures, and return to regular eating at the next meal rather than skipping to compensate.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Please talk to your GP or an eating disorder service early if you are restricting food, bingeing regularly, making yourself sick, using laxatives or exercise to compensate, or if thoughts about food, weight or shape take up much of your day. Eating disorders can affect anyone, and help works best when it starts early.
+
+If you feel unsafe, or are physically unwell, please use Get help now or seek medical help.`,
+      },
+    ],
+  },
+
+  'movement-and-mood': {
+    summary: 'Moving your body has a real effect on mood, stress and sleep. It does not need to be formal exercise, and starting very small counts.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Physical activity is one of the most reliable ways to support mental wellbeing. Research shows that regular movement can reduce symptoms of depression and anxiety, improve sleep, ease stress and boost energy.
+
+But when you feel low, tired or anxious, moving can feel like the last thing you want to do.`,
+      },
+      {
+        heading: 'Why it helps',
+        body: `Movement affects the body and brain in several ways. It uses up stress hormones, releases chemicals linked with mood and pain relief, helps regulate sleep, and can give a sense of achievement. Being outdoors, or moving with others, can add extra benefits.
+
+You do not need intense workouts. Walking, gardening, dancing in the kitchen, cleaning, stretching or playing with children all count.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Start smaller than you think: a five-minute walk, a few stretches, or one song to dance to.
+- Attach it to something you already do: a walk after lunch, stretching after brushing your teeth.
+- Choose something you enjoy, or at least do not hate. Enjoyment matters more than intensity.
+- Get outside when you can, especially in daylight.
+- Move with someone else, if that helps motivation.
+- Notice how you feel before and after, even briefly. A small lift counts.
+- Listen to your body. On low-energy days, gentle movement still helps.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `The mood benefits of movement often build over weeks rather than showing up after one session. Try to keep going with small, regular amounts. If you miss days, just start again; there is no need to make up for it.
+
+If a type of activity does not suit you, try another.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Check with your GP before starting new activity if you have a heart condition, chest pain, dizziness, a long-term illness, or if you are pregnant. If low mood or anxiety continues despite moving more, talk to your GP; some areas offer exercise referral schemes and talking therapies.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Singh, B. et al. (2023). Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews. British Journal of Sports Medicine, 57(18), 1203 to 1209.',
+    ],
+  },
+
+  'after-a-bad-night': {
+    summary: 'One bad night of sleep is unpleasant but manageable. How you handle the next day can make the following night easier.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `After a poor night's sleep, you may feel foggy, irritable, emotional or anxious. Things can feel harder than usual. It is easy to worry that the whole day, or even the week, will be ruined.
+
+In reality, most people cope better on less sleep than they fear. Your body is good at catching up, and the next night's sleep is often deeper.`,
+      },
+      {
+        heading: 'Why the next day matters',
+        body: `It is tempting to lie in, nap for a long time, or cancel everything. But these can throw your body clock out and make it harder to sleep the next night, leading to a cycle of poor sleep.
+
+Worrying about the effects of poor sleep can also make you more tired and more likely to sleep badly again.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Get up at your usual time, even if you slept badly. This protects your body clock.
+- Get daylight early, ideally outside, for at least ten minutes.
+- If you need a nap, keep it short (around 20 minutes) and before mid-afternoon.
+- Go easy on caffeine: a normal morning amount is fine, but avoid having more later to compensate.
+- Prioritise. Do the essential things, and postpone tasks that need sharp focus where you can.
+- Move a little: a walk can lift energy and mood.
+- Eat regular meals, and avoid relying on sugar to keep going.
+- Go to bed when you feel sleepy that evening, rather than very early.
+- Be kind to yourself. You may feel more emotional than usual, and that is understandable.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `You may still feel tired, and that is okay. Try not to judge the day by how you feel in the first hour. Many people find energy picks up later in the morning.
+
+If one bad night turns into several, the guide on sleep has more ideas.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you are sleeping badly most nights for more than a month, or your tiredness makes it unsafe to drive or operate machinery, talk to your GP.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'coping-with-a-new-diagnosis': {
+    summary: 'A new diagnosis can bring shock, fear, relief or grief, sometimes all at once. Letting the practical and emotional sides move at their own pace can help.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Being told you have a physical or mental health condition can bring many reactions. Some people feel shocked or numb, as if the news is not real. Others feel scared, angry, sad or overwhelmed. Some feel relief at finally having an explanation.
+
+You might also worry about the future, treatment, work, money, relationships or how other people will react.`,
+      },
+      {
+        heading: 'Why it can feel so big',
+        body: `A diagnosis can change how you see yourself and your future. It often comes with uncertainty, about how the condition will progress, how treatment will go, and what you can expect. Living with uncertainty is hard for most people.
+
+A diagnosis is information, not a verdict on your whole life. It does not define who you are, even if it changes some things.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Give yourself time. It is normal to need days or weeks to take it in.
+- Write down questions as they come up, and take them to appointments. It is fine to ask for things to be explained again.
+- Bring someone with you to appointments if you can, to help remember what is said.
+- Find reliable information from your healthcare team or recognised charities, and be cautious with online forums and searches.
+- Let the practical and emotional move at different speeds. You might handle appointments well and still feel upset at home.
+- Choose who to tell, and when. You do not have to tell everyone.
+- Look for support groups for people with the same condition.
+- Keep some normal routines and enjoyable activities going where you can.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Feelings about a diagnosis can come and go, and may come back at key moments, such as starting treatment or getting test results. That is normal.
+
+Learning to live with uncertainty is its own skill. It can help to focus on what you can influence today, such as rest, food, movement and connection, rather than trying to predict everything.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you are feeling very low, anxious or unable to cope for more than a couple of weeks, tell your GP or healthcare team. Many services have psychologists or counsellors who specialise in supporting people with health conditions.
+
+If you feel hopeless or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'exam-and-deadline-anxiety': {
+    summary: 'Some nerves help you focus. Too much makes it hard to think. Planning in small pieces and keeping one result in perspective can bring it down.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Exams, interviews, presentations and deadlines are common triggers for anxiety. You might notice trouble sleeping, a racing heart, stomach upset, going blank, procrastinating, or worrying constantly about failing.
+
+A moderate amount of nerves can actually help performance by sharpening focus. Problems start when anxiety becomes so strong that it gets in the way.`,
+      },
+      {
+        heading: 'Why it builds',
+        body: `Performance anxiety often grows when a lot seems to depend on one result, when you doubt your preparation, or when you link the outcome to your worth. Worrying can then make it harder to concentrate on revision or work, which adds to the worry.
+
+Your body's stress response is trying to get you ready. It is uncomfortable, but it is not dangerous.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `Before:
+- Plan in small pieces: short study or work blocks with clear end points, such as 25 to 45 minutes with a short break.
+- Mix revision methods, such as practice questions, explaining to someone, and summarising in your own words.
+- Protect sleep, meals and movement. They help memory and concentration more than late nights.
+- Set a worry time each day, and write down worries rather than going over them constantly.
+
+On the day:
+- Breathe out slowly: in for four, out for six, for a few minutes.
+- Remind yourself: "This is my body getting ready."
+- Read instructions carefully, and start with a question you feel more confident about.
+- If you go blank, pause, breathe, and move on to another question before coming back.
+
+Afterwards:
+- Avoid going over every answer. One result is information about one moment, not a verdict on you.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `If anxiety is still very high, talk to your tutor, teacher or manager. Many institutions offer extra time, a separate room or other adjustments for people with anxiety or other conditions.
+
+Remember that most outcomes can be improved or worked around later, through resits, extensions or other routes.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If exam or deadline anxiety is affecting your sleep, eating or wellbeing for weeks, or you are avoiding study or work altogether, talk to student support services, your GP or a therapist.
+
+If pressure has left you feeling hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'switching-off-after-work': {
+    summary: 'When your mind keeps working after you stop, rest never quite arrives. A clear ending to the day helps your brain let go.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people find it hard to stop thinking about work or study once the day is over. You might check emails in the evening, replay conversations, plan tomorrow in bed, or feel guilty when you are not being productive.
+
+Without real time off, your body and mind do not get the chance to recover, which can lead to tiredness, irritability and burnout over time.`,
+      },
+      {
+        heading: 'Why it is hard to switch off',
+        body: `Unfinished tasks tend to stay active in the mind, which is why they pop up when you are trying to relax. Working from home, phones and flexible hours have also blurred the line between work and rest.
+
+Research on recovery suggests that psychologically detaching from work, not just being physically away from it, is one of the most important parts of rest.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Close the day. Before you finish, write down what is unfinished and the first step for tomorrow. Your mind can let go once it is on paper.
+- Create a clear ending: shut the laptop, tidy your desk, change clothes, or go for a short walk to mark the transition.
+- If you work from home, keep work things out of sight in the evening if you can.
+- Turn off work notifications after hours, or set your status to show when you are offline.
+- Protect some hours each evening and at weekends for non-work activities.
+- Do something absorbing that uses your mind differently, such as cooking, sport, music or a hobby.
+- If work thoughts pop up later, jot them down and tell yourself you will deal with them tomorrow.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Switching off is a habit that takes time to build, especially if you have been always available for a long time. Start with one boundary, such as no emails after a certain time, and keep it consistently.
+
+If the workload means you genuinely cannot finish within working hours, that may need to be discussed with your manager or tutor.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you cannot switch off most evenings, are sleeping badly, or feel exhausted all the time, talk to your GP. Burnout is real and treatable. Employee assistance programmes can also offer confidential support.
+
+If you feel overwhelmed or unsafe, please use Get help now.`,
+      },
+    ],
+  },
 };
