@@ -711,7 +711,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-parenting-caregiving",
@@ -798,7 +798,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "parenting-when-stretched-thin",
@@ -881,7 +881,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "parenting-when-stretched-thin",
@@ -1063,15 +1063,11 @@
         "readings": [
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "self-compassion",
-            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -1115,7 +1111,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1132,7 +1128,7 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1157,10 +1153,6 @@
           {
             "guideId": "grief-process",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 1
           }
         ]
       },
@@ -1177,7 +1169,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1198,10 +1190,6 @@
           {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 4
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 1
           }
         ]
       },
@@ -1214,11 +1202,11 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1254,7 +1242,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1295,7 +1283,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1308,10 +1296,6 @@
           {
             "guideId": "grief-process",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 1
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1324,7 +1308,7 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1357,10 +1341,6 @@
           {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 1
           }
         ]
       },
@@ -1373,11 +1353,11 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1417,7 +1397,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1451,10 +1431,6 @@
           {
             "guideId": "grief-process",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1502,10 +1478,6 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-has-no-timeline",
             "sectionIndex": 1
           }
@@ -1520,11 +1492,11 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1573,10 +1545,6 @@
           {
             "guideId": "grief-process",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 2
           }
         ]
       },
@@ -1600,10 +1568,6 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-has-no-timeline",
             "sectionIndex": 3
           },
@@ -1618,18 +1582,14 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-for-living-losses",
             "sectionIndex": 1
           },
           {
             "guideId": "grief-process",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "grief-for-living-losses",
             "sectionIndex": 1
           },
           {
@@ -1658,7 +1618,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-process",
@@ -1666,7 +1626,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1691,15 +1651,11 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
             "sectionIndex": 0
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-for-living-losses",
@@ -1716,11 +1672,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1767,10 +1719,6 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 0
           },
@@ -1792,16 +1740,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-for-living-losses",
             "sectionIndex": 0
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -1822,11 +1766,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -5006,7 +4946,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -5019,7 +4959,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
@@ -5027,7 +4967,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -5101,7 +5041,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -5114,7 +5054,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
@@ -5122,7 +5062,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -10681,7 +10621,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -10701,11 +10641,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -10718,7 +10658,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -10735,7 +10675,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -10743,7 +10683,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -10809,7 +10749,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -10862,7 +10802,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -10879,7 +10819,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -10887,7 +10827,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -10903,7 +10843,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -10928,7 +10868,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -10940,7 +10880,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -10953,11 +10893,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -11006,7 +10946,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -11019,7 +10959,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -11031,7 +10971,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -11379,7 +11319,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11513,7 +11453,7 @@
         "readings": [
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anger-conflict",
@@ -11860,7 +11800,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "conflict-without-damage",
@@ -11996,7 +11936,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -12191,7 +12131,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -12551,7 +12491,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "window-of-tolerance",
@@ -12610,7 +12550,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -12672,7 +12612,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -12693,7 +12633,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -12752,11 +12692,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -12773,7 +12709,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -12843,7 +12779,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -12864,7 +12800,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -12943,7 +12879,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -12960,11 +12896,11 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -12981,7 +12917,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -12994,7 +12930,7 @@
         "readings": [
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13002,7 +12938,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "window-of-tolerance",
@@ -13010,7 +12946,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -13027,7 +12963,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13057,7 +12993,7 @@
         "readings": [
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13093,7 +13029,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13114,11 +13050,11 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13139,7 +13075,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13160,11 +13096,11 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -13210,7 +13146,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -13227,11 +13163,11 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13314,7 +13250,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       },
@@ -13448,7 +13384,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -13536,7 +13472,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13553,7 +13489,7 @@
         "readings": [
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "big-emotions",
@@ -13578,7 +13514,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13728,7 +13664,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -13736,7 +13672,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13839,7 +13775,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -13847,7 +13783,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -13930,11 +13866,11 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "window-of-tolerance",
@@ -14041,7 +13977,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -14120,7 +14056,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -14128,7 +14064,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "window-of-tolerance",
@@ -14219,7 +14155,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           }
         ]
       }
@@ -14243,7 +14179,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14302,7 +14238,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -14310,7 +14246,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "window-of-tolerance",
@@ -14393,7 +14329,7 @@
           },
           {
             "guideId": "big-emotions",
-            "sectionIndex": 4
+            "sectionIndex": 1
           },
           {
             "guideId": "anger-secondary-emotion",
@@ -14401,7 +14337,7 @@
           },
           {
             "guideId": "anger-secondary-emotion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "window-of-tolerance",
@@ -16230,7 +16166,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16259,7 +16195,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16288,11 +16224,11 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16328,7 +16264,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16357,7 +16293,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16394,11 +16330,11 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16442,7 +16378,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16475,11 +16411,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16504,11 +16440,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "too-hard-on-yourself",
@@ -16544,11 +16480,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
@@ -16556,7 +16492,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -16573,11 +16509,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16606,11 +16542,11 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16634,7 +16570,7 @@
         "readings": [
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -16642,7 +16578,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "perfectionism",
@@ -16667,11 +16603,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "too-hard-on-yourself",
@@ -16704,11 +16640,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -16748,7 +16684,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "too-hard-on-yourself",
@@ -16756,7 +16692,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -16777,11 +16713,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16806,11 +16742,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "all-or-nothing-thinking",
@@ -16842,7 +16778,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -16874,16 +16810,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-has-no-timeline",
             "sectionIndex": 3
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -16896,7 +16828,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "anniversaries-and-hard-days",
@@ -16908,11 +16840,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -16921,11 +16849,11 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -16937,7 +16865,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           }
         ]
       }
@@ -16961,15 +16889,11 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "grief-process",
             "sectionIndex": 4
+          },
+          {
+            "guideId": "grief-process",
+            "sectionIndex": 2
           }
         ]
       },
@@ -16986,11 +16910,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "anniversaries-and-hard-days",
@@ -17014,16 +16934,12 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-has-no-timeline",
             "sectionIndex": 0
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17036,7 +16952,7 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
@@ -17044,7 +16960,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17084,11 +17000,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -17106,10 +17018,6 @@
           {
             "guideId": "grief-process",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17138,31 +17046,27 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-has-no-timeline",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "anniversaries-and-hard-days",
-            "sectionIndex": 6
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-process",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "grief-has-no-timeline",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "grief-has-no-timeline",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "anniversaries-and-hard-days",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "anniversaries-and-hard-days",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "grief-process",
+            "sectionIndex": 0
           }
         ]
       },
@@ -17171,11 +17075,11 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17191,7 +17095,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           }
         ]
       }
@@ -17207,11 +17111,11 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17220,10 +17124,6 @@
           {
             "guideId": "grief-process",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 1
           },
           {
             "guideId": "anniversaries-and-hard-days",
@@ -17236,10 +17136,6 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
             "sectionIndex": 1
           },
           {
@@ -17252,7 +17148,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -17265,7 +17161,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
@@ -17277,7 +17173,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17297,10 +17193,6 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
             "sectionIndex": 1
           },
           {
@@ -17317,7 +17209,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "anniversaries-and-hard-days",
@@ -17333,10 +17225,6 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "grief-has-no-timeline",
             "sectionIndex": 1
           },
@@ -17350,7 +17238,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -17359,15 +17247,11 @@
         "readings": [
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
             "sectionIndex": 1
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "grief-has-no-timeline",
@@ -17399,11 +17283,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "anniversaries-and-hard-days",
@@ -17424,11 +17304,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
@@ -17453,11 +17329,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "grief-process",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "grief-process",
@@ -17469,7 +17341,7 @@
           },
           {
             "guideId": "grief-process",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -19744,15 +19616,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -19765,14 +19633,10 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "loneliness-connection",
             "sectionIndex": 0
           }
         ]
@@ -19790,11 +19654,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -19803,15 +19667,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -19824,15 +19684,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -19849,15 +19705,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -19874,11 +19726,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           }
         ]
       }
@@ -19894,7 +19742,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "friendship-drift",
@@ -19902,7 +19750,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -19910,7 +19758,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -19919,7 +19767,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -19931,11 +19779,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -19948,7 +19796,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "friendship-drift",
@@ -19956,7 +19804,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -19986,7 +19834,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "friendship-drift",
@@ -20015,11 +19863,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20036,7 +19884,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "friendship-drift",
@@ -20044,11 +19892,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -20064,11 +19912,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20085,7 +19933,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "friendship-drift",
@@ -20114,7 +19962,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "friendship-drift",
@@ -20122,11 +19970,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -20143,11 +19991,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           }
         ]
       },
@@ -20156,7 +20004,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20164,11 +20012,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -20185,7 +20033,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20230,11 +20078,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20247,7 +20091,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20289,7 +20133,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20314,11 +20158,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20331,11 +20175,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20356,7 +20200,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20409,7 +20253,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20455,7 +20299,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -20476,7 +20320,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -20497,7 +20341,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -20514,11 +20358,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       }
@@ -20534,19 +20378,15 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "loneliness-connection",
             "sectionIndex": 0
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -20563,7 +20403,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20580,11 +20420,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20597,11 +20437,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20618,7 +20458,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20626,7 +20466,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20660,7 +20500,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20688,7 +20528,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20696,7 +20536,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20713,7 +20553,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20721,7 +20561,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -20730,7 +20570,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20742,7 +20582,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -20751,11 +20591,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20772,7 +20612,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -20780,11 +20620,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -20797,7 +20637,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20822,11 +20662,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -20846,11 +20686,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "friendship-drift",
@@ -20875,7 +20715,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20896,7 +20736,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20913,15 +20753,15 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "loneliness-connection",
+            "sectionIndex": 0
           }
         ]
       },
@@ -20976,7 +20816,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -20984,7 +20824,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       }
@@ -21008,11 +20848,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -21021,15 +20861,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -21046,7 +20882,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -21054,7 +20890,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -21067,15 +20903,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "loneliness-connection",
             "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 0
           }
         ]
       },
@@ -21092,7 +20924,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -21116,7 +20948,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -21141,7 +20973,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-loneliness-connection",
@@ -21158,15 +20990,15 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "loneliness-connection",
+            "sectionIndex": 2
           },
           {
             "guideId": "loneliness-connection",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 4
           }
         ]
       },
@@ -21175,7 +21007,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-vulnerability-trust",
@@ -24996,10 +24828,6 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
-          },
-          {
             "guideId": "overthinking-exhaustion",
             "sectionIndex": 6
           },
@@ -25031,10 +24859,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
           }
         ]
       },
@@ -25056,10 +24880,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25085,10 +24905,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
           }
         ]
       },
@@ -25114,10 +24930,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
           }
         ]
       },
@@ -25135,10 +24947,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25168,10 +24976,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25372,7 +25176,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           }
         ]
       },
@@ -25437,7 +25241,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25524,7 +25328,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25553,7 +25357,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -25578,7 +25382,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25594,7 +25398,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -25603,7 +25407,7 @@
         "readings": [
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
@@ -25910,7 +25714,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25935,7 +25739,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25968,7 +25772,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -25993,7 +25797,7 @@
         "readings": [
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26051,7 +25855,7 @@
         "readings": [
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26067,7 +25871,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "worry-vs-problem-solving",
@@ -26111,7 +25915,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26128,7 +25932,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26173,7 +25977,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "defusion-values",
@@ -26202,11 +26006,11 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           }
         ]
       },
@@ -26224,10 +26028,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 4
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26268,7 +26068,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           }
         ]
       },
@@ -26334,10 +26134,6 @@
           {
             "guideId": "worry-vs-problem-solving",
             "sectionIndex": 3
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 1
           }
         ]
       },
@@ -26395,11 +26191,11 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -26445,11 +26241,11 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
+            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26478,7 +26274,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26535,15 +26331,11 @@
         "readings": [
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "thinking-traps",
-            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
@@ -26555,7 +26347,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -26572,7 +26364,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26584,7 +26376,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -26601,7 +26393,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26630,15 +26422,11 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "thinking-traps",
             "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26671,7 +26459,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -26711,7 +26499,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           }
         ]
       },
@@ -26769,7 +26557,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -26794,7 +26582,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -26823,7 +26611,7 @@
           },
           {
             "guideId": "thinking-traps",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
             "guideId": "overthinking-exhaustion",
@@ -29163,7 +28951,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -29262,7 +29050,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -29361,7 +29149,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "perfectionism",
@@ -29520,7 +29308,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29561,7 +29349,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29598,7 +29386,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29639,7 +29427,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
@@ -29660,14 +29448,6 @@
           {
             "guideId": "self-compassion",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "self-compassion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "self-compassion",
-            "sectionIndex": 3
           }
         ]
       }
@@ -29703,7 +29483,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "perfectionism",
@@ -29728,7 +29508,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "worth-is-not-performance",
@@ -29769,7 +29549,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29818,7 +29598,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "perfectionism",
@@ -29855,7 +29635,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29908,7 +29688,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "quiet-confidence",
@@ -29941,11 +29721,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -29997,7 +29777,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "worth-is-not-performance",
@@ -30026,11 +29806,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "worth-is-not-performance",
@@ -30055,7 +29835,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -30092,7 +29872,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -30133,7 +29913,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "worth-is-not-performance",
@@ -30145,7 +29925,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -30203,11 +29983,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "worth-is-not-performance",
@@ -30247,7 +30027,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 5
+            "sectionIndex": 4
           },
           {
             "guideId": "self-compassion",
@@ -30268,7 +30048,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "perfectionism",
@@ -30337,7 +30117,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -30403,7 +30183,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
@@ -30428,7 +30208,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "perfectionism",
@@ -30449,10 +30229,6 @@
           {
             "guideId": "worth-is-not-performance",
             "sectionIndex": 4
-          },
-          {
-            "guideId": "perfectionism",
-            "sectionIndex": 3
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -30525,7 +30301,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30558,7 +30334,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30587,7 +30363,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30599,7 +30375,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -30628,7 +30404,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30649,7 +30425,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -30665,7 +30441,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -30686,7 +30462,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "quiet-confidence",
@@ -30711,7 +30487,7 @@
         "readings": [
           {
             "guideId": "self-compassion",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "quiet-confidence",
@@ -30739,7 +30515,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       }
@@ -30812,7 +30588,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -30841,11 +30617,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -30862,11 +30638,11 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "self-compassion",
@@ -30915,7 +30691,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -30940,11 +30716,11 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       },
@@ -30977,7 +30753,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           }
         ]
       }
@@ -31009,10 +30785,6 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "self-compassion",
             "sectionIndex": 0
           },
           {
@@ -31035,10 +30807,6 @@
           {
             "guideId": "self-compassion",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "self-compassion",
-            "sectionIndex": 4
           },
           {
             "guideId": "self-compassion",
@@ -31067,7 +30835,7 @@
         "readings": [
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -31083,7 +30851,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "self-compassion",
@@ -31099,16 +30867,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "self-compassion",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "worth-is-not-performance",
             "sectionIndex": 5
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
@@ -31137,7 +30901,7 @@
           },
           {
             "guideId": "self-compassion",
-            "sectionIndex": 4
+            "sectionIndex": 2
           },
           {
             "guideId": "worth-is-not-performance",
@@ -31146,10 +30910,6 @@
           {
             "guideId": "worth-is-not-performance",
             "sectionIndex": 5
-          },
-          {
-            "guideId": "self-compassion",
-            "sectionIndex": 2
           },
           {
             "guideId": "where-self-worth-comes-from",
@@ -31213,7 +30973,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -31320,7 +31080,7 @@
           },
           {
             "guideId": "perfectionism",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -31427,7 +31187,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           }
         ]
       },
@@ -31444,7 +31204,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-identity-belonging",
@@ -31518,7 +31278,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "life-transitions",
@@ -31535,7 +31295,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-identity-belonging",
@@ -31547,7 +31307,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       }
@@ -31567,7 +31327,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "life-transitions",
@@ -31588,11 +31348,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "life-transitions",
@@ -31605,7 +31365,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "life-transitions",
@@ -31613,7 +31373,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "life-transitions",
@@ -31626,7 +31386,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "life-transitions",
@@ -31642,7 +31402,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           }
         ]
       }
@@ -31662,7 +31422,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "life-transitions",
@@ -31670,7 +31430,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           }
         ]
       },
@@ -31687,11 +31447,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           }
         ]
       },
@@ -31704,15 +31464,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 0
+            "sectionIndex": 3
           }
         ]
       }
@@ -31728,15 +31484,11 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           },
           {
             "guideId": "life-transitions",
@@ -31757,11 +31509,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "loneliness-connection",
-            "sectionIndex": 2
+            "sectionIndex": 1
           }
         ]
       },
@@ -31770,7 +31518,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "life-transitions",
@@ -31778,7 +31526,7 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-identity-belonging",
@@ -31798,7 +31546,7 @@
         "readings": [
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "life-transitions",
@@ -31827,11 +31575,11 @@
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
             "guideId": "loneliness-connection",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "life-transitions",

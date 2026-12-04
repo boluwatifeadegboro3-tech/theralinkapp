@@ -372,4 +372,383 @@ If you feel overwhelmed to the point of feeling unsafe, use Get help now.`,
       'Health and Safety Executive. Management Standards for work-related stress. https://www.hse.gov.uk/stress/standards/',
     ],
   },
+
+  'thinking-traps': {
+    summary: 'When you feel bad, your mind tends to fall into the same few patterns. Spotting them, and testing them gently, can take the sting out of a thought.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Thoughts arrive automatically and often feel like facts. When you are anxious, low or stressed, they tend to follow predictable patterns that make things look worse than they are. Psychologists call these thinking traps or cognitive distortions.
+
+Common ones include:
+- Catastrophising: jumping to the worst possible outcome. "If I mess this up, I'll lose my job."
+- Mind reading: assuming you know what others think. "They think I'm useless."
+- All-or-nothing thinking: seeing things as total success or total failure.
+- Overgeneralising: one bad event becomes "always" or "never".
+- Should statements: rigid rules about how you or others must behave.
+- Discounting the positive: "That went well, but it doesn't count."`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `These patterns are shortcuts. When your brain senses threat, it favours speed over accuracy and leans towards the negative, because missing a danger used to be more costly than worrying too much. Mood makes this stronger: when you feel low, memories and interpretations that match the low mood come to mind more easily.
+
+The traps are not a sign of weakness or of being irrational. Everyone falls into them. The difference is whether you notice and question them, or treat them as the truth.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `When you notice a strong feeling, try this:
+1. Write down the thought, exactly as it sounds in your head.
+2. Rate how much you believe it, from 0 to 100.
+3. Name the trap, if there is one. Just naming it creates some distance.
+4. Ask: what is the evidence for this thought, and what is the evidence against it?
+5. Ask: what would I say to a friend who had this thought?
+6. Write a more balanced version that takes all the evidence into account. It does not need to be positive, just fair.
+7. Rate your belief in the original thought again.
+
+Even a small drop, from 90 to 70, is meaningful. The aim is not to force yourself to feel good, but to see the situation more accurately.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Some thoughts feel true no matter how much evidence you gather, especially when they are about your worth. If arguing with a thought just makes you go round in circles, try stepping back from it instead: "I'm having the thought that I'm useless." This does not try to prove the thought wrong; it just reminds you that it is a thought, not a fact.
+
+Like any skill, this gets easier with practice. Writing it down works better than doing it in your head, particularly at first.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If negative thoughts are constant, hard to step back from, and affecting your mood or daily life for more than a couple of weeks, talk to your GP or a therapist. Cognitive behavioural therapy is built on these ideas and has strong evidence for anxiety and depression.
+
+If your thoughts are telling you that you would be better off not here, or you have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'big-emotions': {
+    summary: 'Sometimes feelings rise so fast that thinking clearly is not possible. These skills help your body come down first, so you can choose what to do next.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Everyone has a range in which they can feel strong emotions and still think, talk and make decisions. This is sometimes called the window of tolerance. When something pushes you above it, you may feel overwhelmed, panicky, furious or out of control. When something pushes you below it, you may feel numb, shut down or far away.
+
+Outside the window, the thinking parts of the brain have less influence. That is why advice like "just calm down" or "think it through" rarely helps in the moment.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Your window can be narrower when you are tired, hungry, ill, stressed for a long time, or when something reminds you of past hurt. Some people have a narrower window because of their history or temperament; this is not a flaw, it just means they need more support to come back into it.
+
+Strong emotions also build on themselves. A spike of anger or panic sends physical signals, which the brain reads as more danger, which raises the emotion further. Interrupting that loop through the body is often quicker than trying to reason with it.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `When the feeling is very high, start with the body. These skills come from dialectical behaviour therapy (DBT), where they are known as TIPP:
+- Temperature: splash cool water on your face or hold a cool pack to your cheeks for 20 to 30 seconds. Avoid extreme cold, and skip this if you have a heart condition.
+- Intense exercise: a short burst of brisk movement, such as fast walking or star jumps, uses up some of the stress energy.
+- Paced breathing: breathe out for longer than you breathe in, around in for four and out for six.
+- Paired muscle relaxation: tense a muscle group as you breathe in, then let it go as you breathe out.
+
+Once you have come down a little:
+- Name the feeling as precisely as you can: "frustrated", "humiliated", "scared". Putting feelings into words reduces their intensity.
+- Check whether the urge it brings (to shout, hide, quit) fits the facts and would help. If not, try opposite action: do the opposite of the urge, gently and on purpose.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Emotions come in waves, and even the strongest ones rise and fall if you do not act on them. If a skill does not help, try another, or focus simply on not making things worse: step away, stay safe, and wait for the wave to pass.
+
+Practising these skills when you are calm makes them much easier to use when you are not.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If intense emotions often lead to actions you regret, harm to yourself, or problems in relationships, a therapist can help. DBT is designed specifically for this and has good evidence.
+
+If you are at risk of harming yourself or someone else right now, use Get help now or contact emergency services.`,
+      },
+    ],
+  },
+
+  'self-compassion': {
+    summary: 'Being harsh with yourself can feel like it keeps you in line, but research suggests the opposite. Treating yourself as you would a friend tends to help you cope and improve.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Most people have an inner critic: a voice that points out mistakes, compares you to others and predicts failure. It often speaks far more harshly than you would ever speak to someone you care about. "You're so stupid." "Everyone else manages."
+
+Self-compassion means responding to your own difficulties with the same warmth and understanding you would offer a friend. It is not the same as letting yourself off the hook or pretending everything is fine.`,
+      },
+      {
+        heading: 'Why the critic is so loud',
+        body: `The inner critic usually developed to protect you, perhaps by trying to avoid criticism from others, or by pushing you to do well. Many people worry that without it they would become lazy or careless.
+
+Research suggests self-criticism tends to increase anxiety and low mood and make people more likely to avoid challenges. Self-compassion, by contrast, is linked with greater resilience, more willingness to learn from mistakes and better wellbeing. When you are not afraid of your own reaction, it is easier to look honestly at what went wrong.
+
+Self-compassion is usually described as having three parts:
+- Kindness: speaking to yourself warmly rather than harshly.
+- Common humanity: remembering that struggle and imperfection are part of being human, not proof that something is wrong with you.
+- Mindfulness: noticing painful feelings without ignoring them or getting swept away.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Notice the critic. When you catch a harsh thought, write it down word for word. Seeing it on paper often shows how unfair it is.
+- Ask what you would say to a friend in the same situation, and write that down too. Then try saying it to yourself.
+- Try a self-compassion break when something is hard. Say, silently or aloud: "This is a moment of difficulty. Difficulty is part of life. May I be kind to myself right now." Use words that feel natural to you.
+- Place a hand on your chest or another comforting spot. Gentle touch can help the body feel safer.
+- After a mistake, ask "What do I need right now?" and "What can I learn from this?" rather than "What is wrong with me?"`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `For many people, kindness towards themselves feels uncomfortable, fake or even upsetting at first. That is common, especially if you have been criticised a lot in the past. Start with something neutral if warmth is too hard: "This is difficult, and I am doing my best with it." Small, repeated practice matters more than getting it right.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If self-criticism is constant, linked to feelings of shame or worthlessness, or affecting your mood most days, a therapist can help. Compassion-focused therapy (CFT) was developed for people with high levels of shame and self-criticism.
+
+If your inner critic tells you that you do not deserve to live, or you have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'self-esteem-evidence': {
+    summary: 'Telling yourself you are great rarely sticks. Steadier self-esteem comes from small, real evidence and from treating your worth as something you do not have to earn every day.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Low self-esteem is a consistently negative view of yourself: feeling not good enough, less capable or less likeable than others. It often shows up as harsh self-talk, avoiding challenges, finding compliments hard to accept, or working very hard to keep others happy.
+
+Many people try to fix this with positive affirmations. Research suggests that for people with low self-esteem, statements like "I am lovable" can sometimes make them feel worse, because the mind immediately argues back.`,
+      },
+      {
+        heading: 'Why it is hard to shift',
+        body: `Low self-esteem usually has roots in earlier experiences, such as criticism, bullying, neglect or not fitting in. From these, people form core beliefs like "I'm not good enough" or "I'm unlikeable".
+
+Once a belief is in place, the mind tends to notice information that fits it and dismiss information that does not. A mistake becomes proof; a success becomes luck. Self-esteem that depends on constant achievement or approval is also fragile: it rises and falls with each result.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Keep a daily evidence log. Each evening, write down three things you did, however small, that show a quality you value: you were kind, you kept going, you were honest. Over weeks, this builds a record your mind cannot easily dismiss.
+- Write down your negative belief, then gather evidence that does not fit it. Ask: would I judge a friend this harshly on this evidence?
+- Notice when you discount positives ("anyone could do that") and try simply saying "thank you" to a compliment.
+- Act in line with your values, even in small ways. Doing things that matter to you builds respect for yourself more reliably than achievements.
+- Look after your basic needs. Rest, food and time with people who treat you well are not rewards for being good enough.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Beliefs built over years take time to shift, and progress is usually gradual. Some days the old belief will feel completely true again. That does not mean nothing has changed. Keep adding to your evidence log, especially on those days.
+
+Aim for self-acceptance rather than high self-esteem: a steady sense that you are a person of worth, with strengths and flaws, whose value does not depend on how today goes.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If low self-esteem is holding you back in relationships, work or study, or is linked to low mood, anxiety or eating difficulties, talk to your GP or a therapist. CBT for low self-esteem is well established.
+
+If you feel worthless to the point of thinking about harming yourself, please use Get help now.`,
+      },
+    ],
+    extraReferences: [
+      'Fennell, M. J. V. (1997). Low self-esteem: a cognitive perspective. Behavioural and Cognitive Psychotherapy, 25(1), 1 to 26.',
+    ],
+  },
+
+  'loneliness-connection': {
+    summary: 'Loneliness is a signal that you need more connection, not proof that something is wrong with you. Small, regular contact tends to help more than waiting for one big change.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Loneliness is the painful gap between the connection you have and the connection you need. It is different from being alone: some people are content with little company, while others feel lonely in a crowd, in a relationship or in a busy family.
+
+It is very common, especially during changes such as moving, starting university, becoming a parent, retiring, bereavement or illness. Feeling lonely does not mean you are unlikeable.`,
+      },
+      {
+        heading: 'Why it can keep going',
+        body: `Humans evolved in groups, so being cut off feels unsafe. Loneliness acts like hunger: an uncomfortable signal designed to push us back towards others.
+
+The difficulty is that loneliness also makes the brain more alert to social threat. Lonely people tend to notice rejection more, expect it more, and feel more cautious with others. That can lead to withdrawing, which makes loneliness worse. Breaking the cycle usually starts small.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Think "small and repeated" rather than "big and perfect". Regular low-pressure contact builds connection more reliably than one big social event.
+- Send one message today to someone you have not spoken to in a while. Two lines is plenty: "Saw this and thought of you. How are you doing?"
+- Say a little more than usual to people you see anyway, such as a neighbour, colleague or shop assistant.
+- Join something with a shared activity, such as a class, a volunteering role, a walking group or a faith or community group. Doing something side by side takes the pressure off conversation.
+- Notice the thoughts that hold you back ("they won't want to hear from me") and treat them as guesses to test, not facts.
+- Look after yourself in the meantime. Routine, daylight and movement help you feel more able to reach out.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Friendships usually take time and repeated contact to grow, so early efforts may feel awkward or unrewarded. That is normal, not a sign that connection is impossible for you. Try to keep going for a few weeks before judging how it is working.
+
+If reaching out feels too hard today, start with something lower-pressure, such as an online community about something you enjoy, or simply being around people in a library or café.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Long-term loneliness affects both mental and physical health, so it is worth taking seriously. If it is linked to low mood, social anxiety or a big life change, your GP or a therapist can help, and many areas have befriending services or social prescribing link workers who can connect you with local groups.
+
+If loneliness has left you feeling hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'grief-process': {
+    summary: 'Grief does not follow neat stages. It comes in waves, mixes with ordinary life, and changes shape over time. There is no right way to do it.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Grief is the natural response to losing someone or something important. It can include sadness, longing, anger, guilt, relief, numbness, and physical feelings such as tiredness, aches and changes in sleep and appetite. It can come after a death, but also after a relationship ends, a pregnancy loss, a diagnosis, or the loss of a home, job or way of life.
+
+You may have heard of the five stages of grief. They were never meant as a fixed path, and most people do not move through them in order. Grief is more often like waves: sometimes calm, sometimes sudden and overwhelming, often set off by small reminders.`,
+      },
+      {
+        heading: 'Why it moves back and forth',
+        body: `One well-supported way of understanding grief describes people moving between two kinds of coping. Sometimes they face the loss directly: remembering, crying, longing. Other times they turn towards rebuilding daily life: working, seeing friends, learning new roles, or simply taking a break from the pain.
+
+Moving back and forth between the two is healthy. Needing breaks from grief does not mean you did not care, and having painful days months later does not mean you are going backwards.
+
+Many people also find they do not "let go" so much as find a new way to stay connected: through memories, rituals, conversations, or carrying forward what the person valued.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Let the waves come when they come. If you can, give yourself a little time to feel them rather than pushing them away.
+- Take breaks too. Time with friends, a walk or a film is not a betrayal.
+- Look after the basics: regular meals, some movement, and as much rest as you can.
+- Find a way to stay connected that feels right, such as writing a letter, keeping a memory box, visiting a meaningful place, or marking anniversaries.
+- Tell people what helps. Many want to support you but do not know how. "Could you just come round and sit with me?" is a fine request.
+- Expect hard days around birthdays, anniversaries and holidays, and plan something gentle for them.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `There is no timetable for grief. For many people, the intensity eases slowly over months and years, and the loss becomes something they carry rather than something that fills everything. It can still return sharply at times, and that is normal.
+
+If you feel stuck, or guilt and "what ifs" keep you awake, talking it through with someone outside your situation can help.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Speak to your GP or a bereavement service if, after many months, grief is still so intense that you cannot function day to day, you feel life has no meaning, or you are using alcohol or drugs to cope. Specialist bereavement charities and counsellors can help, as can support groups for particular kinds of loss.
+
+If you are thinking about joining the person who died, or about ending your life, please use Get help now.`,
+      },
+    ],
+  },
+
+  'anger-secondary-emotion': {
+    summary: 'Anger is often a protector, standing in front of feelings that are harder to show. Understanding what is underneath gives you more choice about what to do with it.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Anger is a normal emotion that tells you something feels unfair, threatening or blocked. It brings a surge of energy: a hot face, a tight jaw, a pounding heart and an urge to act.
+
+Anger is often described as a secondary emotion. That means it frequently arrives on top of something more vulnerable, such as hurt, fear, embarrassment, shame, helplessness or grief. Anger feels stronger and safer than those feelings, so it steps in front of them.`,
+      },
+      {
+        heading: 'Why it takes over so quickly',
+        body: `The body reacts to a perceived threat before the thinking brain has caught up. By the time you notice you are angry, you may already be raising your voice or clenching your fists.
+
+Tiredness, hunger, pain, stress and alcohol all lower the threshold. So do thoughts such as "they did that on purpose" or "they never listen". Anger can also become a habit if it has worked in the past to get people to back off or take you seriously.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `In the moment:
+- Notice your early warning signs: heat in your face, tight shoulders, faster speech.
+- Pause before acting. Step away if you can, saying something like "I need ten minutes, I'll come back to this".
+- Breathe out slowly, loosen your hands and let your shoulders drop.
+- Move. A brisk walk can burn off some of the energy safely.
+
+Once things have settled:
+- Ask: what else was I feeling just before the anger? Hurt, scared, ignored, ashamed?
+- Ask: what did I need in that moment? Respect, rest, support, fairness?
+- Decide how to ask for that directly and calmly, using "I" statements. "I felt dismissed when that happened, and I need us to talk it through properly."`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Anger is still a real and sometimes important signal. It can point to a boundary being crossed or an injustice that needs action. The aim is not to stop feeling angry, but to choose what you do with it so it does not harm you or others.
+
+If you keep getting angry about the same situation, that is information. It may be a situation that needs to change, not just your reaction to it.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP or a therapist if anger is damaging your relationships, work or health, if you often regret what you say or do, or if you have been aggressive or violent. Anger management courses and CBT can help.
+
+If you are worried you might hurt someone, or someone else's anger makes you feel unsafe, please use Get help now or contact emergency services.`,
+      },
+    ],
+  },
+
+  perfectionism: {
+    summary: 'High standards can be helpful. Perfectionism is different: it ties your worth to never falling short, which tends to cause more stress and less progress.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Perfectionism is not simply having high standards. It is when your sense of worth depends on meeting very demanding standards, and you keep pursuing them even when it costs your wellbeing.
+
+It often shows up as:
+- Checking and redoing work many times
+- Finding it hard to start or finish things
+- Focusing on mistakes rather than what went well
+- Moving the goalposts as soon as you reach them
+- Feeling like a failure if things are less than excellent`,
+      },
+      {
+        heading: 'Why it backfires',
+        body: `Perfectionism seems to promise success and safety from criticism. In practice, it often leads to procrastination (because starting means risking imperfection), exhaustion (because nothing is ever finished) and low mood (because success never feels like enough).
+
+Rigid rules, such as "I must never make a mistake" or "If it's not perfect, it's worthless", keep the cycle going. Each time you meet a standard, it feels like a narrow escape rather than an achievement, and each time you miss one, it feels like proof that you need to try even harder.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Write down your rules. What do you believe you must or should do? Seeing them written out often shows how extreme they are.
+- Ask: what does this standard cost me? Time, sleep, relationships, enjoyment?
+- Run a "good enough" experiment. Choose a low-stakes task and deliberately do it to 80 percent: send the email after one check, leave a small imperfection in a tidy room. Notice what actually happens.
+- Set limits on time rather than quality: "I will work on this for 45 minutes and then stop."
+- When you finish something, name one thing that went well before looking for what could be better.
+- Practise talking to yourself as a supportive coach rather than a harsh judge.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Doing things to a "good enough" standard can feel very uncomfortable at first, and anxiety may rise before it falls. That discomfort is the old rule being challenged, not a sign that something bad will happen. Most people find that others notice far less than they expected.
+
+Change is often gradual. Each small experiment adds evidence that you are acceptable without being perfect.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If perfectionism is causing you significant stress, affecting your sleep or relationships, or linked to low mood, anxiety, obsessive checking or eating difficulties, talk to your GP or a therapist. CBT for perfectionism has good evidence.
+
+If falling short has left you feeling hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  procrastination: {
+    summary: 'Putting things off is rarely about laziness. It is usually a way of avoiding an uncomfortable feeling, which is why being kinder to yourself helps more than being harder.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Procrastination means delaying something you intended to do, even though you expect to be worse off for it. Most people do it sometimes, and for some it becomes a regular pattern that leads to stress, guilt and late nights.
+
+The tasks we put off are usually ones that bring up uncomfortable feelings: boredom, confusion, fear of failure, fear of judgement, or simply feeling overwhelmed by where to start.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `Research suggests procrastination is mainly about managing feelings, not time. Avoiding the task brings instant relief from the uncomfortable feeling, and that relief rewards the habit. The cost, more stress later, is paid by your future self.
+
+Being hard on yourself afterwards tends to make it worse, because it adds more bad feelings to the task. Studies have found that people who forgave themselves for procrastinating were less likely to do it again.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Name the feeling. Ask: what am I avoiding feeling right now? Bored, anxious, unsure? Naming it often takes away some of its power.
+- Make the first step tiny: "open the document", "write one sentence", "find the form". Aim to start, not to finish.
+- Use a short timer. Commit to ten minutes, then allow yourself to stop. Often you will want to carry on.
+- Plan when and where: "At 10am, at the kitchen table, I will write the opening paragraph." Specific plans make follow-through more likely.
+- Reduce distractions for that block, such as putting your phone in another room.
+- Forgive yourself for past delays. "I put it off. That's human. What's the next small step?"`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `If you still cannot start, the task may be too vague or too big. Break it down further until the first step feels almost too easy. It can also help to work alongside someone, even online, or tell someone what you are going to do and when.
+
+If you procrastinate on almost everything, it may be linked to low mood, anxiety, perfectionism or attention difficulties, and it is worth exploring those directly.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If procrastination is seriously affecting your work, study, finances or health, or you have long-standing difficulties with focus and organisation, talk to your GP. They can explore whether something like depression, anxiety or ADHD might be involved, and what support is available.
+
+If the pressure of things you have put off has left you feeling hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
 };
