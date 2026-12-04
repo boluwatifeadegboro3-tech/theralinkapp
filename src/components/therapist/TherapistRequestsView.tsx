@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { UserPlus } from 'lucide-react';
+import { UserPlus, Inbox } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SessionRequestsCard } from './SessionRequestsCard';
+import { ConsolePageHeader, ConsoleSection } from './console/ConsoleKit';
 
 /**
  * Dedicated Requests view for the therapist workspace.
@@ -12,23 +13,26 @@ export function TherapistRequestsView({ onAddClient }: { onAddClient?: () => voi
   const { t } = useTranslation('therapist');
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full">
-      <div className="mb-6 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-        <h2 className="text-xl font-semibold text-foreground">{t('therapistRequestsView.title')}</h2>
-        <p className="text-sm text-muted-foreground mt-1">
-          {t('therapistRequestsView.subtitle')}
-        </p>
-        </div>
-        {onAddClient && (
+      <ConsolePageHeader
+        eyebrow={t('therapistRequestsView.eyebrow', 'Waiting on you')}
+        title={t('therapistRequestsView.title')}
+        description={t('therapistRequestsView.subtitle')}
+        actions={onAddClient ? (
           <Button size="sm" variant="outline" className="shrink-0 rounded-full h-8 px-3 text-xs" onClick={onAddClient}>
             <UserPlus className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
             {t('therapistRequestsView.addClient', 'Add client')}
           </Button>
-        )}
-      </div>
-      <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+        ) : undefined}
+      />
+      <ConsoleSection
+        title={t('therapistRequestsView.inbox', 'Request inbox')}
+        description={t('therapistRequestsView.inboxDesc', 'Connection and session requests, newest first.')}
+        icon={Inbox}
+        flush
+        bodyClassName="p-4 sm:p-6"
+      >
         <SessionRequestsCard />
-      </div>
+      </ConsoleSection>
     </div>
   );
 }

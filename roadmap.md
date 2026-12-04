@@ -382,3 +382,20 @@
 - [x] Diagnose email sign-in and verify recovery without weakening authentication
 - [x] Keep sent invitations out of the sender's incoming invitation card
 - [ ] Confirm the account's email/password sign-in after password recovery (requires the account holder to reset and try their password; no credentials changed)
+
+## Current request: connection flow, console clarity, support sections (Nov 29)
+- [x] One request form: marketplace "Request a session" opens the profile intake form
+- [x] Intake form fits above phone navigation; clearer error when a listing is unavailable
+- [x] Relisting after turning discoverability back in needs no new review
+- [x] Therapist recent check-ins show the full reflection, not "Written note"
+- [x] Video session duration typed by the therapist (5-240 minutes), no preset options
+- [x] Request tabs and session cards wrap instead of breaking into single letters
+- [x] Access-removed page offers "Go to client dashboard"
+- [x] Code-entry connection requires the intake form before the invite is sent
+- [x] Approved therapists are directed to set weekly availability immediately
+- [x] Payment receipts handled automatically for paid sessions
+- [x] Dashboard "Your support" / "My therapist" open their own screen instead of everything inline
+- [ ] Therapist console visual redesign: bolder headers, real selectors, less plain-paper feel
+- [ ] My Therapist redesign: uncluttered, not overwhelming
+- [ ] "I'm spiraling" flow revision (user skipped the clarifying question; using best judgement)
+- [ ] End-to-end client <-> therapist connection-flow audit: what each side sees, where
