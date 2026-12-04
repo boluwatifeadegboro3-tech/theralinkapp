@@ -3355,4 +3355,283 @@ If you feel hopeless or have thoughts of harming yourself, please use Get help n
       },
     ],
   },
+
+  'quiet-confidence': {
+    summary: 'Confidence does not have to be loud. Quiet confidence comes from knowing your values, keeping small promises to yourself, and acting even when you feel unsure.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people think confidence means being outgoing, certain and never nervous. But real confidence is often quieter: a steady sense that you can handle things, that your voice matters, and that you are okay even when you make mistakes.
+
+People who struggle with confidence may avoid speaking up, doubt their decisions, seek reassurance often, or hold back from opportunities.`,
+      },
+      {
+        heading: 'Why it is built, not found',
+        body: `Confidence usually grows from experience, not before it. Each time you try something and cope, whatever the outcome, you build evidence that you can manage. Avoidance does the opposite: it protects you in the short term but keeps doubt alive.
+
+Past criticism, comparison and perfectionism can all knock confidence. But it can be rebuilt at any age.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Keep small promises to yourself, such as a short walk or going to bed on time. Following through builds self-trust.
+- Act before you feel ready. Confidence often follows action.
+- Prepare for situations that worry you, then let the preparation be enough.
+- Notice and write down times you coped, including small ones.
+- Speak up once in a situation where you would usually stay quiet.
+- Know your values. Acting in line with what matters to you feels steadier than trying to impress.
+- Short exercise: write down one thing you did this week that took a little courage.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Confidence builds slowly, and nerves may never disappear completely. That is normal; even confident people feel nervous. The goal is to act in line with what matters to you, with or without the nerves.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If low confidence is linked to social anxiety, low self-esteem or low mood, and is stopping you from living the life you want, a therapist can help.
+
+If you feel hopeless or unsafe, please use Get help now.`,
+      },
+    ],
+  },
+
+  'future-anxiety': {
+    summary: 'Worrying about the future can steal the present. Separating real problems from "what ifs", and giving worry a set time, helps you live more in today.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people worry a lot about the future: money, health, work, relationships, the world, or simply what might go wrong. Worry can feel like preparing, but it often leaves you tense and tired without changing anything.
+
+It can show up as "what if" thoughts, difficulty enjoying the present, trouble sleeping, or constantly planning for every possibility.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `The mind is designed to look ahead for danger. When life feels uncertain, it tends to work harder, imagining possible problems to feel prepared. Unfortunately, it often treats unlikely possibilities as if they were certain.
+
+Uncertainty is uncomfortable for most people, and worry can feel like a way of reducing it. But no amount of worrying can make the future certain.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Ask: is this a problem I can act on now, or a "what if"?
+- If it is a real problem, choose one small step and when you will take it.
+- If it is a "what if", notice it, name it, and postpone it to a set worry time later in the day.
+- During worry time, write worries down, then close the notebook when time is up.
+- Come back to today: notice what you can see, hear and feel, or focus on what you are doing now.
+- Limit news and social media if they feed your worries.
+- Remind yourself of times you coped with uncertainty before.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Worry is a strong habit, so it may keep coming back. Each time you notice and gently redirect your attention, you weaken it a little. If worry about the future is linked to a specific decision, talking it through with someone can help.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If worry takes up much of your day, is hard to control and has lasted for months, it may be generalised anxiety, which responds well to CBT. Talk to your GP.
+
+If you feel hopeless about the future or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'feeling-stuck': {
+    summary: 'Feeling stuck is often a sign of low energy or low mood, not laziness. Shrinking the start and tracking what helps can get things moving again.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Feeling stuck can mean knowing things need to change but being unable to move, or feeling flat and unmotivated about most things. You might spend a lot of time on your phone, put things off, or feel like you are waiting for something to shift.
+
+It is common during low mood, after setbacks, during long periods of stress, or when you are not sure what you want.`,
+      },
+      {
+        heading: 'Why it happens',
+        body: `When mood and energy are low, starting anything takes more effort. Avoiding tasks brings short-term relief but often deepens the stuck feeling. Waiting for motivation to arrive tends not to work, because motivation usually follows action.
+
+Being stuck is not forever. Small changes can start to shift things, even when they do not feel like much.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Shrink the start. Choose something that takes two minutes: open the curtains, wash one cup, step outside.
+- Choose between two small options: "Would it help more to rest or to ask for support?" Pick what is manageable now.
+- Track what you do and how it feels, roughly, for a few days. Notice which activities lift your mood even slightly.
+- Do more of what helps, in small amounts.
+- Link activities to what matters to you, such as connection, health or learning.
+- Get daylight and some movement if you can.
+- Talk to someone about how you are feeling.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Progress may be slow and uneven. Some days you will manage more than others. That is normal. Each small step counts, even if your mood does not change immediately.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If you have felt stuck, flat or unmotivated most days for more than two weeks, or have lost interest in most things, talk to your GP. These can be signs of depression, which is treatable.
+
+If you feel hopeless or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'defusion-values': {
+    summary: 'Fighting hard thoughts often makes them louder. Learning to step back from them, and letting your values guide what you do, can make life feel bigger than the struggle.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Everyone has difficult thoughts and feelings: self-doubt, worry, sadness, regret. A common response is to try to push them away, argue with them, or avoid situations that trigger them.
+
+Acceptance and commitment therapy (ACT) suggests that this struggle often makes things worse. The more we fight a thought, the more attention it gets, and the more our lives can shrink around avoiding it.`,
+      },
+      {
+        heading: 'Why struggling makes it louder',
+        body: `When you are "fused" with a thought, it feels like the truth and tells you what to do. "I'll embarrass myself" becomes a reason not to go. Defusion means stepping back so you can see the thought as a thought: words and images in your mind, not necessarily facts or instructions.
+
+Values are the things that matter most to you, such as kindness, learning, connection or courage. They can guide your actions even when difficult thoughts and feelings are present.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `Defusion:
+- Add "I'm having the thought that..." in front of a difficult thought. "I'm having the thought that I'm not good enough."
+- Imagine placing each thought on a leaf floating down a stream, and watching it drift away.
+- Say the thought slowly, or in a silly voice, to notice it is just words.
+- Thank your mind: "Thanks, mind, for trying to protect me."
+
+Values:
+- Ask: what do I want to stand for? How do I want to treat others and myself?
+- Choose one small action this week that fits a value, even if difficult thoughts come along.
+- Notice that you can feel anxious and still act on what matters.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Defusion is not about making thoughts go away, and it may feel odd at first. The aim is to give the thoughts less power over what you do. With practice, many people find they can carry hard thoughts more lightly.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If difficult thoughts and feelings are affecting your daily life, a therapist trained in ACT or CBT can help.
+
+If your thoughts are telling you to harm yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'parenting-when-stretched-thin': {
+    summary: 'Parenting while tired, stressed or short on support is hard. Feeling depleted is not the same as failing, and small changes can protect both you and your children.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many parents and carers feel stretched thin: juggling work, money, housework, children's needs and their own wellbeing, often with little time or support. You might feel irritable, guilty, exhausted, or that you are not the parent you want to be.
+
+This can be especially hard for single parents, parents of babies or children with additional needs, parents in conflict with a co-parent, and parents dealing with their own health difficulties.`,
+      },
+      {
+        heading: 'Why it feels like failing',
+        body: `Parenting comes with high expectations, from yourself, others and social media, that rarely match real life. When you are exhausted, it is harder to be patient, playful and calm, and that can feel like failing.
+
+Feeling depleted is a sign that you need more support and rest, not that you are a bad parent. Children benefit from parents who are good enough, not perfect, and who repair after difficult moments.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Lower the bar where you can: simple meals, fewer activities, less tidying.
+- Pause before reacting: one slow breath can make a difference.
+- Repair after hard moments: "I'm sorry I shouted. I was tired, and it wasn't your fault."
+- Protect a sliver of time for yourself each day, even ten minutes.
+- Ask for and accept help from family, friends, school or local services.
+- Share load with a partner or co-parent where possible, and try to keep conflict away from the children.
+- Connect with other parents. Knowing others struggle too can ease guilt.
+- Look after your basic needs: food, sleep where possible, and some movement.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Some seasons of parenting are simply hard, and no strategy will make them easy. On difficult days, focus on getting through, keeping everyone safe, and being kind to yourself.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `Talk to your GP, health visitor or a parenting support service if you feel unable to cope, persistently low or anxious, or after having a baby. Postnatal depression and anxiety are common and treatable, and can affect any parent.
+
+If you are worried about your safety or your child's safety, or you have thoughts of harming yourself or your child, please use Get help now or contact emergency services.`,
+      },
+    ],
+  },
+
+  'who-am-i-right-now': {
+    summary: 'Life changes can shake your sense of who you are. Exploring your values, rather than demanding a fixed answer, can help you feel more like yourself.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `Many people go through times when they are not sure who they are any more. This often happens during big changes, such as becoming a parent, ending a relationship, leaving a job, retiring, illness, moving country, or exploring identity, gender, sexuality or faith.
+
+It can feel unsettling, lonely or even frightening, as if the ground has shifted.`,
+      },
+      {
+        heading: 'Why it feels loudest during change',
+        body: `Identity is not one fixed thing. It is made up of roles, relationships, values, interests and beliefs. When a big role changes or ends, it can feel as if part of you has gone too.
+
+These times can be painful, but they can also be an opportunity to discover what really matters to you now.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `- Explore rather than demand an answer. It is okay not to know yet.
+- Notice what you value. Values, such as kindness, curiosity or loyalty, often travel better than roles.
+- Try new things, or return to old interests, and notice how they feel.
+- Write about who you were, who you are now, and who you might like to become.
+- Spend time with people who accept you as you are.
+- Look for communities of people going through similar changes.
+- Be patient. Identity often becomes clearer through living, not just thinking.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Feeling unsure of yourself can last for a while, and that is normal during big transitions. Many people find a new sense of self forms gradually.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If questions about identity are causing significant distress, isolation or low mood, a therapist can help. If you are exploring gender, sexuality or other parts of your identity, affirming services and communities can offer support.
+
+If you feel rejected, unsafe or have thoughts of harming yourself, please use Get help now.`,
+      },
+    ],
+  },
+
+  'avoidance-and-exposure': {
+    summary: 'Avoiding what scares you brings relief now but more fear later. Facing it gradually, one step at a time, teaches your brain that you can cope.',
+    sections: [
+      {
+        heading: 'What is happening',
+        body: `When something makes us anxious, avoiding it feels natural. You might avoid places, people, conversations, tasks or physical sensations. This brings quick relief.
+
+The problem is that avoidance tends to keep fear going, and often makes it grow. Over time, life can become smaller as more and more things are avoided.`,
+      },
+      {
+        heading: 'Why avoidance keeps fear alive',
+        body: `When you avoid something, your brain never gets the chance to learn that it is safer than you feared, or that you can cope with the discomfort. The relief from avoiding also reinforces the habit.
+
+Exposure, gradually and repeatedly facing feared situations, is one of the most effective ways to reduce anxiety. It works by giving your brain new learning: "I faced it, and I coped."
+
+Safety behaviours, such as always carrying medication, avoiding eye contact, or having an escape route, can also keep fear going, because you may believe they were the only reason you were okay.`,
+      },
+      {
+        heading: 'Things to try',
+        body: `Build an exposure ladder:
+1. Write down the situation you fear.
+2. List smaller steps towards it, from least to most scary.
+3. Rate each step from 0 to 100 for how anxious it would make you.
+4. Start with a step around 30 to 40.
+5. Stay in the situation until your anxiety starts to come down, or for long enough to notice what happens.
+6. Repeat each step several times before moving up.
+
+Other tips:
+- Try to gradually drop safety behaviours.
+- Expect anxiety to rise at first; that is part of the process.
+- Celebrate each step, however small.`,
+      },
+      {
+        heading: 'If it does not help straight away',
+        body: `Exposure can feel hard and uncomfortable, especially at first. If a step is too big, add smaller steps in between. Progress often comes in waves, and it is normal to have setbacks.
+
+It can help to work through an exposure ladder with a therapist, especially for strong fears or phobias.`,
+      },
+      {
+        heading: 'When to look for more support',
+        body: `If avoidance is limiting your life, or fears are linked to panic, phobias, social anxiety, obsessive-compulsive disorder or trauma, talk to your GP or a therapist. CBT with exposure is highly effective for these.
+
+Do not use exposure for situations that are genuinely dangerous. If you feel unsafe, please use Get help now.`,
+      },
+    ],
+  },
 };
