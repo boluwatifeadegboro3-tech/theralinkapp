@@ -70,7 +70,7 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
         className="flex w-full items-center gap-3 rounded-2xl border border-card-border bg-card px-4 py-3 text-left tactile hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Wind className="h-4 w-4" aria-hidden="true" /></span>
-        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">Calm now</span><span className="block text-xs text-muted-foreground">Two-minute body reset, or help when you're spiraling</span></span>
+        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-foreground">Calm now</span><span className="block text-xs text-muted-foreground">Two-minute body reset, or help when you're spiralling</span></span>
       </button>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
@@ -96,10 +96,10 @@ export function CalmNowButton({ variant = 'card' }: { variant?: 'card' | 'pill' 
                         <button
               type="button"
               onClick={() => { setOpen(false); setSpiralOpen(true); }}
-              className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-destructive/35 bg-destructive/5 p-4 text-left tactile hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left tactile hover:border-primary/30 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-destructive/15 text-destructive"><Waves className="h-6 w-6" aria-hidden="true" /></span>
-              <span><span className="block text-lg font-semibold text-destructive">I'm spiraling</span><span className="block text-sm text-muted-foreground">Guided help when you're spiralling. A few minutes.</span></span>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Waves className="h-6 w-6" aria-hidden="true" /></span>
+              <span><span className="block text-lg font-semibold text-foreground">I'm spiralling</span><span className="block text-sm text-muted-foreground">Guided help when you're spiralling. A few minutes.</span></span>
             </button>
           </div>
           <Link to="/get-help" onClick={() => setOpen(false)} className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-destructive/40 p-3 text-sm font-semibold text-destructive">

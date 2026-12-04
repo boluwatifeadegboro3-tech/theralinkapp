@@ -338,6 +338,7 @@ export default function Overwhelmed() {
               style={{ color: 'hsl(var(--ink-soft))' }}
             >
               {t('overwhelmed.somethingElseWrite')}
+              {!user && <span className="block text-[12px]">{t('newMoments.journalNeedsAccount', 'Your journal is kept in your account, so you will be asked to sign in first.')}</span>}
             </button>
           </div>
         </SoftTransition>

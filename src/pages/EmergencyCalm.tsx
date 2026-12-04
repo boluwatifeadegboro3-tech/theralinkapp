@@ -21,16 +21,14 @@ interface SequenceStep {
 }
 
 const getSequences = (t: TFunction): Record<SequenceType, SequenceStep[]> => ({
+  // In for four, out for six, with no breath-hold: holding the breath can
+  // make panic and dizziness worse, so every calm flow in the app paces the
+  // out-breath instead. Ten rounds is about the two minutes Calm now promises.
   'breathing': [
-    { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
-    { instruction: t('sequencePage.breathing.hold'), duration: 4, hold: true },
-    { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
-    { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
-    { instruction: t('sequencePage.breathing.hold'), duration: 4, hold: true },
-    { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
-    { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
-    { instruction: t('sequencePage.breathing.hold'), duration: 4, hold: true },
-    { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
+    ...Array.from({ length: 10 }, () => [
+      { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
+      { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
+    ]).flat(),
     { instruction: t('sequencePage.breathing.safeHere'), duration: 4 },
   ],
   'grounding': [
@@ -100,6 +98,8 @@ export default function EmergencyCalm() {
     setTimeRemaining(stepDuration);
     let remaining = stepDuration;
     const stepTimer = setInterval(() => {
+      // Time with the screen off or the app in the background does not count.
+      if (document.visibilityState === 'hidden') return;
       remaining -= 1;
       setTimeRemaining(Math.max(remaining, 0));
       if (remaining <= 0) {
@@ -297,21 +297,12 @@ export default function EmergencyCalm() {
 
       {/* Main content */}
       <div className="max-w-md w-full text-center space-y-8 z-10">
-        {/* Progress indicator */}
-        <div className="flex justify-center gap-1">
-          {sequence?.map((_, idx) => (
-            <div
-              key={idx}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                idx === currentStep
-                  ? 'bg-primary'
-                  : idx < currentStep
-                  ? 'bg-primary/50'
-                  : 'bg-muted-foreground/30'
-              }`}
-            />
-          ))}
-        </div>
+        {/* Progress: a simple count; one dot per step no longer fits a two-minute sequence. */}
+        <p className="text-sm text-muted-foreground" aria-live="off">
+          {selectedSequence === 'breathing'
+            ? t('sequencePage.roundOf', { current: Math.min(Math.floor(currentStep / 2) + 1, 10), total: 10, defaultValue: 'Round {{current}} of {{total}}' })
+            : t('sequencePage.stepOf', { current: Math.min(currentStep + 1, sequenceLength), total: sequenceLength, defaultValue: 'Step {{current}} of {{total}}' })}
+        </p>
 
         {/* Instruction */}
         <AnimatePresence mode="wait">

@@ -10,6 +10,7 @@ import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useMomentWritingSave } from '@/hooks/useMomentWritingSave';
+import { useAuth } from '@/lib/auth';
 
 const CREAM = 'hsl(var(--forest))';
 const SOFT = 'hsl(var(--forest) / 0.62)';
@@ -22,6 +23,7 @@ export default function Overthinking() {
       'Get looping thoughts out of your head and onto the page, then break the cycle with a quick physical pattern interrupt.',
   });
   const { t } = useTranslation('moments');
+  const { user } = useAuth();
   const navigate = useMomentNavigate();
   const { save, saving } = useMomentWritingSave('overthinking_reset');
   const [searchParams] = useSearchParams();
@@ -165,6 +167,11 @@ export default function Overthinking() {
             <span className="block text-[12.5px]" style={{ color: SOFT }}>
               {t('overthinking.underneathStepBody', 'Write a little about what this thought might be protecting you from. Opens a journal page with your thought already in it.')}
             </span>
+            {!user && (
+              <span className="mt-1 block text-[12px]" style={{ color: SOFT }}>
+                {t('newMoments.journalNeedsAccount', 'Your journal is kept in your account, so you will be asked to sign in first.')}
+              </span>
+            )}
           </button>
           <div className="flex justify-center mt-3">
             <button

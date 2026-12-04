@@ -8,10 +8,12 @@ interface RegulatePhaseProps {
 }
 
 const INHALE_DURATION = 4;
-const HOLD_DURATION = 4;
+// No breath-hold: holding can worsen panic and dizziness, so the out-breath
+// is paced instead (matches every other calm flow in the app).
+const HOLD_DURATION = 0;
 const EXHALE_DURATION = 6;
 const CYCLE_DURATION = INHALE_DURATION + HOLD_DURATION + EXHALE_DURATION;
-const TOTAL_CYCLES = 5;
+const TOTAL_CYCLES = 7;
 
 type BreathState = 'inhale' | 'hold' | 'exhale';
 
@@ -24,6 +26,8 @@ export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
 
   useEffect(() => {
     intervalRef.current = setInterval(() => {
+      // Time with the screen off or the app in the background does not count.
+      if (document.visibilityState === 'hidden') return;
       setElapsed(e => e + 1);
     }, 1000);
 

@@ -235,9 +235,11 @@
     "wantToTalkInstead": "Want to talk it through instead?",
     "youDidIt": "You did it",
     "takeAMoment": "Take a moment. You are here. You are okay.",
-    "tryAnotherExercise": "Try Another Exercise",
-    "feelingBetter": "I'm Feeling Better",
-    "stillStrugglingTalk": "Still struggling? Talk it through"
+    "tryAnotherExercise": "Try another exercise",
+    "feelingBetter": "I'm feeling better",
+    "stillStrugglingTalk": "Still struggling? Talk it through",
+    "roundOf": "Round {{current}} of {{total}}",
+    "stepOf": "Step {{current}} of {{total}}"
   },
   "analysis.fallbackOpening": "I hear you. It takes courage to share what's going on inside. Let's work through this together. What feels most overwhelming right now?",
   "analysis.fallbackReply1": "That sounds really heavy. When you're ready, I'd like to hear more about that.",
