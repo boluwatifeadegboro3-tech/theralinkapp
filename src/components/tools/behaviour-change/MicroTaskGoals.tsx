@@ -132,7 +132,7 @@ export function MicroTaskGoals() {
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
-          <ToolHowToCard howTo={{
+          <ToolHowToCard foldSummary howTo={{
             summary: t('microTaskGoals.howToSummary'),
             steps: t('microTaskGoals.howToSteps', { returnObjects: true }) as string[],
           }} />

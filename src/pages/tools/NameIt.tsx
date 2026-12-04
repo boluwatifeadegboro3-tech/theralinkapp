@@ -138,7 +138,7 @@ export default function NameIt() {
               Putting one word to a feeling settles the part of the brain that is driving it.
               What is actually here right now?
             </p>
-            <ToolHowToCard howTo={{
+            <ToolHowToCard foldSummary howTo={{
               summary: t('nameIt.howToSummary'),
               steps: t('nameIt.howToSteps', { returnObjects: true }) as string[],
             }} />

@@ -231,7 +231,7 @@ export function CommunicationTemplates() {
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-4 h-4" aria-hidden="true" />
                       {t('communicationTemplates.copyToClipboardButtonLabel')}
                     </>
                   )}
@@ -246,7 +246,7 @@ export function CommunicationTemplates() {
               exit={{ opacity: 0, y: -10 }}
               className="space-y-4"
             >
-              <ToolHowToCard howTo={{
+              <ToolHowToCard foldSummary howTo={{
                 summary: t('communicationTemplates.howToSummary', 'Pre-written scripts for difficult conversations — pick one, fill in the blanks for your situation, and use it as-is or as a starting point.'),
                 steps: t('communicationTemplates.howToSteps', { returnObjects: true, defaultValue: [
                   'Browse by category or look through all templates for the conversation you need.',
@@ -367,32 +367,34 @@ function TemplateCard({
             {template.script}
           </p>
         </div>
-        <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="flex gap-1">
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8"
+            className="h-9 w-9"
+            aria-label={copiedId === template.id ? `Copied: ${template.title}` : `Copy script: ${template.title}`}
             onClick={(e) => {
               e.stopPropagation();
               onCopy(template.script, template.id);
             }}
           >
             {copiedId === template.id ? (
-              <Check className="w-4 h-4 text-green-500" />
+              <Check className="w-4 h-4 text-green-600" aria-hidden="true" />
             ) : (
-              <Copy className="w-4 h-4" />
+              <Copy className="w-4 h-4" aria-hidden="true" />
             )}
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8"
+            className="h-9 w-9"
+            aria-label={`Edit script: ${template.title}`}
             onClick={(e) => {
               e.stopPropagation();
               onSelect(template);
             }}
           >
-            <Edit3 className="w-4 h-4" />
+            <Edit3 className="w-4 h-4" aria-hidden="true" />
           </Button>
         </div>
       </div>

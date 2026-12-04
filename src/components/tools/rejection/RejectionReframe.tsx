@@ -84,7 +84,7 @@ export function RejectionReframe() {
               <p className="text-sm text-muted-foreground">{t('rejectionReframe.whatHappenedSubheading')}</p>
             </div>
 
-            <ToolHowToCard howTo={{
+            <ToolHowToCard foldSummary howTo={{
               summary: t('rejectionReframe.howToSummary'),
               steps: t('rejectionReframe.howToSteps', { returnObjects: true }) as string[],
             }} />

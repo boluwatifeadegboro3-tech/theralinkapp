@@ -128,7 +128,7 @@ export default function ColdReset() {
             <p className="text-xs text-muted-foreground">
               {t('coldReset.caution', 'Skip the cold steps if you have a heart condition, low blood pressure, an eating disorder or a condition affected by cold, unless your doctor has said it is safe. Step 3 works for everyone.')}
             </p>
-            <ToolHowToCard howTo={{
+            <ToolHowToCard foldSummary howTo={{
               summary: t('coldReset.howToSummary'),
               steps: t('coldReset.howToSteps', { returnObjects: true }) as string[],
             }} />

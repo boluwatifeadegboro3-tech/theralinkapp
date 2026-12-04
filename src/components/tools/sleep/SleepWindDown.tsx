@@ -88,7 +88,7 @@ export function SleepWindDown() {
         <CardDescription>{t('sleepWindDown.description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <ToolHowToCard howTo={{
+        <ToolHowToCard foldSummary howTo={{
           summary: t('sleepWindDown.howToSummary'),
           steps: t('sleepWindDown.howToSteps', { returnObjects: true }) as string[],
         }} />

@@ -352,7 +352,7 @@ export function TIPPSkillTool() {
               </p>
             </CardHeader>
             <CardContent className="space-y-3">
-              <ToolHowToCard howTo={{
+              <ToolHowToCard foldSummary howTo={{
                 summary: t('tippSkillTool.howToSummary'),
                 steps: t('tippSkillTool.howToSteps', { returnObjects: true }) as string[],
               }} />

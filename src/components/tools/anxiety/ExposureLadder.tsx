@@ -162,7 +162,7 @@ export function ExposureLadder() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <ToolHowToCard howTo={{
+        <ToolHowToCard foldSummary howTo={{
           summary: t('exposureLadder.howToSummary'),
           steps: t('exposureLadder.howToSteps', { returnObjects: true }) as string[],
         }} />

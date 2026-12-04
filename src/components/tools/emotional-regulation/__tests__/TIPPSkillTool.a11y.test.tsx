@@ -16,7 +16,7 @@ describe("TIPPSkillTool accessibility", () => {
     fireEvent.click(await screen.findByRole("button", { name: /Temperature/i }));
     fireEvent.click(await screen.findByRole("button", { name: /Begin Temperature/i }));
 
-    await screen.findByText(/Fill a bowl with cold water/i);
+    await screen.findByText(/First, a check: skip this technique if you have a heart condition/i);
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();

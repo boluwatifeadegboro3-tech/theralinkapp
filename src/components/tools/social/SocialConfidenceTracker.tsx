@@ -165,7 +165,7 @@ export function SocialConfidenceTracker() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        <ToolHowToCard howTo={{
+        <ToolHowToCard foldSummary howTo={{
           summary: t('socialConfidence.howToSummary', 'Set small social challenges, track your attempts, and build confidence step by step — the goal is practice, not perfection.'),
           steps: t('socialConfidence.howToSteps', { returnObjects: true, defaultValue: [
             'Add a small social challenge — pick an example or write your own.',

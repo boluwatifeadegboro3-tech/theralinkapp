@@ -127,7 +127,7 @@ export function EnergyAudit() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        <ToolHowToCard howTo={{
+        <ToolHowToCard foldSummary howTo={{
           summary: t('energyAudit.howToSummary'),
           steps: t('energyAudit.howToSteps', { returnObjects: true }) as string[],
         }} />
