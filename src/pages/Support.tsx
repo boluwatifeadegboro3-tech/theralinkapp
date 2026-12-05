@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { withReturnRoute } from '@/lib/returnRoute';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import {
@@ -130,8 +131,10 @@ function Section({
 
 function RouteCard({ route }: { route: SelfRoute }) {
   const Icon = route.icon;
+  const location = useLocation();
+  const destination = withReturnRoute(route.to, `${location.pathname}${location.search}${location.hash}`);
   return (
-    <Link to={route.to} className="block rounded-2xl p-4" style={CARD}>
+    <Link to={destination} className="block rounded-2xl p-4" style={CARD}>
       <div className="flex items-start gap-3">
         <span
           className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center"

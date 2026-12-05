@@ -27,7 +27,7 @@ interface AddClientDialogProps {
    * Unified flow: therapist enters name + email + optional note.
    * The backend routes automatically — if the email already has a
    * Theralink account, a pending connection is created in-app; if
-   * not, an external client is created and an invite email is sent.
+   * not, an invitation is sent. Neither path connects before acceptance.
    */
   onAdd: (payload: AddClientPayload) => Promise<void>;
   isInviting: boolean;
@@ -110,8 +110,11 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
             />
           </div>
 
+          <p className="text-sm leading-6 text-muted-foreground">Your client gets a private invitation naming you. Connecting and using check-ins, practices and shared care are free; therapy sessions and the optional Thera Plus upgrade are separate. They only connect after accepting. Your note appears inside Theralink, not in the email.</p>
+
           <div className="pt-2 border-t">
             <p className="text-sm font-medium mb-3">{t('addClientDialog.shareLinkLabel')}</p>
+            <p className="mb-3 text-xs leading-5 text-muted-foreground">A shared code asks the client to complete intake, then waits for your review. For an existing client, send the email invitation above.</p>
             <TherapistInviteLinkCard variant="plain" />
           </div>
         </div>

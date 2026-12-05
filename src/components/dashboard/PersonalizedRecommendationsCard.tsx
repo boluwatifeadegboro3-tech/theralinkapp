@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronDown, BookOpen, Moon, RotateCcw, Settings2, Sprout } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { withReturnRoute } from '@/lib/returnRoute';
+import { Link, useLocation } from 'react-router-dom';
 import { usePersonalRecommendations } from '@/hooks/usePersonalRecommendations';
 import type { PersonalRecommendation } from '@/lib/personalRecommendations';
 
@@ -13,6 +14,7 @@ const ICONS: Record<PersonalRecommendation['kind'], typeof RotateCcw> = {
 
 /** Private, deterministic suggestions. Every card shows its real evidence. */
 export function PersonalizedRecommendationsCard() {
+  const location = useLocation();
   const { data: recommendations, isLoading } = usePersonalRecommendations();
   const [open, setOpen] = useState(false);
   if (isLoading || !recommendations?.length) return null;
@@ -40,7 +42,7 @@ export function PersonalizedRecommendationsCard() {
           const Icon = ICONS[recommendation.kind];
           return (
             <li key={recommendation.id}>
-              <Link to={recommendation.to} className="group tactile flex items-center gap-3 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link to={withReturnRoute(recommendation.to, `${location.pathname}${location.search}${location.hash}`)} className="group tactile flex items-center gap-3 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-4 w-4" aria-hidden="true" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium text-foreground">{recommendation.title}</span>

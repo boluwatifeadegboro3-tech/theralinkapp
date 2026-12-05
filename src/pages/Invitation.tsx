@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
@@ -29,6 +29,7 @@ type VerifyRow = {
 type UI =
   | { kind: 'loading' }
   | { kind: 'not-found' }
+  | { kind: 'verification-error' }
   | { kind: 'expired'; invite: VerifyRow }
   | { kind: 'already-accepted'; invite: VerifyRow }
   | { kind: 'already-declined'; invite: VerifyRow }
@@ -64,7 +65,7 @@ export default function Invitation() {
   const { toast } = useToast();
   const [ui, setUi] = useState<UI>({ kind: 'loading' });
   const [shareHistory, setShareHistory] = useState(false);
-  const didVerify = useRef(false);
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
 
   // Stash the token in BOTH local + session storage so it survives OAuth
   // redirects, PWA cold starts, and switching auth methods mid-flow.
@@ -88,68 +89,73 @@ export default function Invitation() {
   }
 
   useEffect(() => {
-    if (authLoading || !token || didVerify.current) return;
-    didVerify.current = true;
+    if (authLoading || !token) return;
+    let cancelled = false;
+    const show = (state: UI) => { if (!cancelled) setUi(state); };
+    show({ kind: 'loading' });
     (async () => {
       const { data, error } = await supabase.rpc('verify_client_invitation', { _token: token });
-      if (error || !data || (Array.isArray(data) && data.length === 0)) {
+      if (error) { show({ kind: 'verification-error' }); return; }
+      if (!data || (Array.isArray(data) && data.length === 0)) {
         // Fall back to the legacy therapist_invite_tokens flow (used by
         // send-external-client-invite / invite-or-attach-client / respond-
         // session-request). Legacy links also require explicit acceptance.
-        const { data: legacy } = await supabase.rpc('lookup_invite_token', { p_token: token });
+        const { data: legacy, error: legacyError } = await supabase.rpc('lookup_invite_token', { p_token: token });
+        if (legacyError) { show({ kind: 'verification-error' }); return; }
         const legacyRow = Array.isArray(legacy) && legacy.length > 0 ? legacy[0] : null;
-        if (!legacyRow) { setUi({ kind: 'not-found' }); return; }
+        if (!legacyRow) { show({ kind: 'not-found' }); return; }
 
         // Already used by the current user → straight into the relationship.
         if (legacyRow.used_by && user && legacyRow.used_by === user.id) {
-          navigate('/my-therapist', { replace: true });
+          if (!cancelled) navigate('/my-therapist', { replace: true });
           return;
         }
-        if (legacyRow.used_by) { setUi({ kind: 'not-found' }); return; }
+        if (legacyRow.used_by) { show({ kind: 'not-found' }); return; }
         if (new Date(legacyRow.expires_at) < new Date()) {
-          setUi({ kind: 'expired', invite: buildLegacyInvite(legacyRow) as VerifyRow });
+          show({ kind: 'expired', invite: buildLegacyInvite(legacyRow) as VerifyRow });
           return;
         }
-        if (!user) { setUi({ kind: 'login-required', invite: buildLegacyInvite(legacyRow) as VerifyRow }); return; }
+        if (!user) { show({ kind: 'login-required', invite: buildLegacyInvite(legacyRow) as VerifyRow }); return; }
         const invite = buildLegacyInvite(legacyRow) as VerifyRow;
         if (legacyRow.therapist_user_id === user.id) {
           clearPendingInvite();
-          setUi({ kind: 'sender-view', invite });
+          show({ kind: 'sender-view', invite });
           return;
         }
-        setUi({ kind: 'ready', invite });
+        show({ kind: 'ready', invite });
         return;
       }
       const invite = firstRow(data) as VerifyRow;
 
-      if (invite.status === 'accepted') { setUi({ kind: 'already-accepted', invite }); return; }
-      if (invite.status === 'declined') { setUi({ kind: 'already-declined', invite }); return; }
+      if (invite.status === 'accepted') { show({ kind: 'already-accepted', invite }); return; }
+      if (invite.status === 'declined') { show({ kind: 'already-declined', invite }); return; }
       if (invite.status === 'cancelled') {
         let hasAccount = !!user;
         if (!user && invite.invited_email) {
           const { data: exists } = await supabase.rpc('account_exists_for_email', { _email: invite.invited_email });
           hasAccount = exists === true;
         }
-        setUi({ kind: 'cancelled', invite, hasAccount });
+        show({ kind: 'cancelled', invite, hasAccount });
         return;
       }
-      if (invite.status === 'expired') { setUi({ kind: 'expired', invite }); return; }
+      if (invite.status === 'expired') { show({ kind: 'expired', invite }); return; }
 
-      if (!user) { setUi({ kind: 'login-required', invite }); return; }
+      if (!user) { show({ kind: 'login-required', invite }); return; }
 
       // The therapist who sent this invite opened their own link — show them
       // the invitation they sent, not a mismatch warning.
       if (user.id === invite.therapist_user_id) {
         clearPendingInvite();
-        setUi({ kind: 'sender-view', invite }); return;
+        show({ kind: 'sender-view', invite }); return;
       }
 
       if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
-        setUi({ kind: 'email-mismatch', invite }); return;
+        show({ kind: 'email-mismatch', invite }); return;
       }
-      setUi({ kind: 'ready', invite });
-    })();
-  }, [token, user, authLoading, navigate, toast]);
+      show({ kind: 'ready', invite });
+    })().catch(() => show({ kind: 'verification-error' }));
+    return () => { cancelled = true; };
+  }, [token, user?.id, user?.email, authLoading, navigate, t, verificationAttempt]);
 
   const handleAccept = async () => {
     if (ui.kind !== 'ready') return;
@@ -185,7 +191,7 @@ export default function Invitation() {
       .then(({ fireActivation }) => fireActivation('therapist_invite_accepted', user?.id, { manual: true }))
       .catch(() => {/* non-critical: never surfaces to the person accepting */});
     setUi({ kind: 'accepted', invite });
-    setTimeout(() => navigate('/my-therapist'), 1600);
+
   };
 
   const handleDecline = async () => {
@@ -215,7 +221,7 @@ export default function Invitation() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-8 pb-28 md:pb-8">
       <Card className="max-w-md w-full">
         <CardContent className="p-8 space-y-5">
           {ui.kind === 'loading' && (
@@ -225,6 +231,14 @@ export default function Invitation() {
             </div>
           )}
 
+          {ui.kind === 'verification-error' && (
+            <ErrorState
+              icon={<AlertTriangle className="h-10 w-10 text-destructive mx-auto" />}
+              title="We couldn't check this invitation"
+              body="Your invitation hasn't been changed. Check your connection and try again."
+              cta={<Button onClick={() => setVerificationAttempt(v => v + 1)} className="w-full">Try again</Button>}
+            />
+          )}
           {ui.kind === 'not-found' && (
             <ErrorState
               icon={<AlertTriangle className="h-10 w-10 text-destructive mx-auto" />}
@@ -301,8 +315,11 @@ export default function Invitation() {
                   <>{t('invitationPage.signInPromptNoEmail')}</>
                 )}
               </p>
-                <Button className="w-full" onClick={() => navigate(`/auth?mode=signup&redirect=${encodeURIComponent(`/invite/${token}`)}`)}>
-                  {t('invitationPage.createAccountOrSignIn')}
+              <Button className="w-full" onClick={() => navigate(`/auth?mode=signup&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`)}>
+                Create my free account
+              </Button>
+              <Button variant="outline" className="w-full" onClick={() => navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`)}>
+                I already have an account
               </Button>
             </InviteHeader>
           )}
@@ -356,13 +373,16 @@ export default function Invitation() {
                 onClick={async () => {
                   // Preserve the invite token and route back to it after auth.
                   storePendingInvite(token);
-                  await supabase.auth.signOut();
-                  navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}?auto=1`)}`, { replace: true });
+                  const { error } = await supabase.auth.signOut();
+                  if (error) { toast({ title: t('invitationPage.somethingWentWrong'), variant: 'destructive' }); return; }
+                  storePendingInvite(token);
+                  navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`, { replace: true });
                 }}
               >
                 {t('invitationPage.signOutAndContinueAs', { email: ui.invite.invited_email })}
               </Button>
-              <Button variant="ghost" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>
+              <p className="text-sm leading-6 text-muted-foreground">If you want to keep using your current account, ask your therapist to resend the invitation to that account's email. No connection is made until you accept.</p>
+              <Button variant="outline" onClick={() => navigate('/my-therapist')} className="w-full">Keep my current account</Button>
             </InviteHeader>
           )}
 
@@ -391,7 +411,9 @@ export default function Invitation() {
             <div className="text-center space-y-3">
               <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
               <h2 className="text-lg font-semibold">{t('invitationPage.connectedTitle')}</h2>
-              <p className="text-sm text-muted-foreground">{t('invitationPage.connectedBody')}</p>
+              <p className="text-sm text-muted-foreground">Your therapist can now see new entries you choose to share. You can start a check-in or review your connection.</p>
+              <Button className="w-full" onClick={() => navigate('/check-in')}>Do my first check-in</Button>
+              <Button variant="outline" className="w-full" onClick={() => navigate('/my-therapist')}>{t('invitationPage.openMyTherapist')}</Button>
             </div>
           )}
 
