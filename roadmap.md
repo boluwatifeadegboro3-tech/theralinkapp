@@ -388,3 +388,7 @@
 - [ ] Simplify invitation sign-up/sign-in, account mismatch recovery and therapist reassurance; retain verified recipient identity and explicit acceptance
 - [ ] Strengthen ear-to-ear sound separation, remove muddy echo and prevent overlapping playback
 - [ ] Run focused regressions and signed-in navigation/audio/invitation checks
+
+## Pilot readiness (Dec 7)
+- [x] Private one-way calendar link for therapists (no client names, replace/turn off)
+- [ ] Move video sessions to Whereby Embedded (owner chose it Dec 7): server-made rooms, host link for the therapist only; needs the owner's Whereby key and signed data agreement

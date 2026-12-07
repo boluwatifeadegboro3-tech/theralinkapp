@@ -5726,6 +5726,28 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_calendar_feeds: {
+        Row: {
+          created_at: string
+          rotated_at: string | null
+          therapist_user_id: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          rotated_at?: string | null
+          therapist_user_id: string
+          token?: string
+        }
+        Update: {
+          created_at?: string
+          rotated_at?: string | null
+          therapist_user_id?: string
+          token?: string
+        }
+        Relationships: []
+      }
       therapist_client_messages: {
         Row: {
           content: string
@@ -8235,6 +8257,10 @@ export type Database = {
           ai_therapist_sharing_enabled: boolean
         }[]
       }
+      get_calendar_feed_token: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
       get_circle_member_counts: {
         Args: Record<PropertyKey, never>
@@ -8617,6 +8643,10 @@ export type Database = {
       }
       is_verified_therapist: { Args: { _uid: string }; Returns: boolean }
       is_within_quiet_hours: { Args: { p_quiet_hours: Json }; Returns: boolean }
+      issue_calendar_feed_token: {
+        Args: { p_rotate?: boolean }
+        Returns: string
+      }
       join_circle: { Args: { p_circle_id: string }; Returns: string }
       join_organization_via_invite: { Args: { p_code: string }; Returns: Json }
       lookup_client_therapist_invite: {
@@ -8712,6 +8742,10 @@ export type Database = {
       resolve_invite_short_code: { Args: { p_code: string }; Returns: string }
       respond_to_therapist_invite: {
         Args: { _accept: boolean; _connection_id: string }
+        Returns: undefined
+      }
+      revoke_calendar_feed_token: {
+        Args: Record<PropertyKey, never>
         Returns: undefined
       }
       revoke_client_sharing_agreement: {
