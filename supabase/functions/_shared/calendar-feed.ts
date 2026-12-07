@@ -53,7 +53,7 @@ export function buildCalendarFeed(sessions: FeedSession[], appOrigin: string, no
     const start = new Date(s.scheduled_for);
     const minutes = s.duration_minutes && s.duration_minutes > 0 ? s.duration_minutes : FEED_DEFAULT_MINUTES;
     const end = new Date(start.getTime() + minutes * 60_000);
-    const url = `${origin}/session-room/${s.id}`;
+    const url = `${origin}/session/${s.id}`;
     lines.push(
       "BEGIN:VEVENT",
       `UID:${s.id}@theralinkapp.me`,

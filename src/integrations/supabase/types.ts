@@ -7410,6 +7410,45 @@ export type Database = {
           },
         ]
       }
+      video_session_rooms: {
+        Row: {
+          created_at: string
+          ends_at: string
+          host_room_url: string
+          meeting_id: string
+          provider: string
+          room_url: string
+          video_session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_at: string
+          host_room_url: string
+          meeting_id: string
+          provider: string
+          room_url: string
+          video_session_id: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          host_room_url?: string
+          meeting_id?: string
+          provider?: string
+          room_url?: string
+          video_session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_session_rooms_video_session_id_fkey"
+            columns: ["video_session_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_client_video_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       week4_reflections: {
         Row: {
           answer: string

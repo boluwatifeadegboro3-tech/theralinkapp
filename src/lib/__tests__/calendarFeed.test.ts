@@ -25,7 +25,7 @@ describe('therapist calendar link', () => {
 
   it('links each event back to its Theralink session and keeps lines within 75 characters', () => {
     const ics = buildCalendarFeed([booked], 'https://theralinkapp.me/', now);
-    expect(ics).toContain('URL:https://theralinkapp.me/session-room/a1');
+    expect(ics).toContain('URL:https://theralinkapp.me/session/a1');
     for (const line of ics.split('\r\n')) expect(line.length).toBeLessThanOrEqual(75);
   });
 

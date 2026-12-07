@@ -116,3 +116,6 @@ verify_jwt = false
 
   [functions.therapist-calendar-feed]
     verify_jwt = false
+
+  [functions.video-room]
+    verify_jwt = false

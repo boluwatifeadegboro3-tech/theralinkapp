@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SessionClientBrief } from '@/components/session/SessionClientBrief';
 import { videoJoinState } from '@/lib/videoJoinWindow';
+import { fetchCallLink, type CallLink } from '@/lib/videoRoom';
 
 interface SessionRow {
   id: string;
@@ -40,6 +41,8 @@ export default function SessionRoom() {
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(() => new Date());
   const [opened, setOpened] = useState(false);
+  const [callLink, setCallLink] = useState<CallLink | null>(null);
+  const [linkAttempt, setLinkAttempt] = useState(0);
 
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(id); }, []);
 
@@ -72,7 +75,18 @@ export default function SessionRoom() {
 
   const isTherapist = !!link && link.therapist === user?.id;
   const join = session ? videoJoinState(session.scheduled_for, session.duration_minutes, now, session.status) : null;
-  const url = session ? session.join_url || `https://meet.jit.si/${session.room_name}` : '';
+  const canJoin = !!join?.canJoin;
+  // A therapist's own Zoom link wins; otherwise the server hands out this
+  // person's link once the join window opens, ready before they press Join
+  // (browsers block a window opened after waiting on the network).
+  const needsRoom = !!session && !session.join_url && canJoin;
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- runs every render after the loading return above is removed from the hook order below
+  const linkReady = !needsRoom || (callLink !== null && callLink.kind !== 'error');
+  const url = !session ? ''
+    : session.join_url ? session.join_url
+    : callLink?.kind === 'provider' ? callLink.url
+    : callLink?.kind === 'legacy' ? `https://meet.jit.si/${session.room_name}`
+    : '';
 
   const openCall = () => {
     if (!url) return;
