@@ -382,3 +382,9 @@
 - [x] Diagnose email sign-in and verify recovery without weakening authentication
 - [x] Keep sent invitations out of the sender's incoming invitation card
 - [ ] Confirm the account's email/password sign-in after password recovery (requires the account holder to reset and try their password; no credentials changed)
+
+## Current request (Dec 5): escape, invitations and 8D sound
+- [ ] Ensure practice back controls return to the exact picker without losing unsaved writing
+- [ ] Simplify invitation sign-up/sign-in, account mismatch recovery and therapist reassurance; retain verified recipient identity and explicit acceptance
+- [ ] Strengthen ear-to-ear sound separation, remove muddy echo and prevent overlapping playback
+- [ ] Run focused regressions and signed-in navigation/audio/invitation checks

@@ -1,7 +1,9 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { X } from 'lucide-react';
+import { useTypedWorkTracker } from '@/hooks/useTypedWorkTracker';
+import { DiscardChangesDialog } from '@/components/common/UnsavedChangesDialog';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -37,6 +39,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   const { checkCanUse, incrementUsage } = useFeatureUsage();
   const [phase, setPhase] = useState<SpiralV2Phase | 'limit' | 'followup'>('interrupt');
   const [canClose, setCanClose] = useState(false);
+  const { onInputCapture, hasUnsavedWork, reset: resetTypedWork } = useTypedWorkTracker();
+  const [confirmClose, setConfirmClose] = useState(false);
   const sessionRef = useRef<SpiralSessionData>({
     startedAt: 0,
     situationType: null,
@@ -67,6 +71,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       if (!isPremium) {
         incrementUsage('spiral');
       }
+      resetTypedWork();
+      setConfirmClose(false);
       setPhase('interrupt');
       setCanClose(false);
       sessionRef.current = {
@@ -203,12 +209,14 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
         console.error('Failed to save spiral session:', err);
       }
     }
+    resetTypedWork();
     onOpenChange(false);
-  }, [user, onOpenChange]);
+  }, [user, onOpenChange, resetTypedWork]);
 
   const handleClose = useCallback(() => {
-    if (canClose) onOpenChange(false);
-  }, [canClose, onOpenChange]);
+    if (hasUnsavedWork()) { setConfirmClose(true); return; }
+    onOpenChange(false);
+  }, [hasUnsavedWork, onOpenChange]);
 
   const CORE_PHASES: SpiralV2Phase[] = ['situational', 'protocol', 'dump', 'regulate', 'tag-exit'];
 
@@ -238,7 +246,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       case 'ai-analysis':
         return (
           <AIAnalysisPhase
-            thoughtDump={sessionRef.current.thoughtDump!}
+            thoughtDump={sessionRef.current.thoughtDump ?? ''}
             triggerTags={sessionRef.current.triggerTags}
             customTrigger={sessionRef.current.customTrigger}
             onContinue={handleAIAnalysisContinue}
@@ -264,20 +272,22 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   };
 
   return (
-    <Dialog open={open} onOpenChange={canClose ? onOpenChange : undefined}>
+    <>
+    <Dialog open={open} onOpenChange={next => { if (!next) handleClose(); }}>
       <DialogContent
         className="max-w-md w-[calc(100%-2rem)] sm:w-full h-[85vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden flex flex-col"
       >
         <DialogTitle className="sr-only">{t('spiralSessionModal.dialogTitle', 'Spiral Interruption')}</DialogTitle>
         <div className="flex flex-col h-full relative">
-          {canClose && phase !== 'limit' && phase !== 'exit' && phase !== 'followup' && (
+          {(
             <Button
               variant="ghost"
-              size="icon"
+              size="sm"
+              aria-label="Go back"
               onClick={handleClose}
-              className="absolute top-3 right-3 z-10 h-8 w-8 text-muted-foreground hover:text-foreground"
+              className="absolute top-3 right-3 z-10 h-9 bg-background text-muted-foreground hover:text-foreground"
             >
-              <X className="h-4 w-4" />
+              <ArrowLeft className="mr-1 h-4 w-4" aria-hidden="true" /> Go back
             </Button>
           )}
 
@@ -298,12 +308,19 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
             </div>
           )}
 
-          <div className={`flex-1 min-h-0 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8 overscroll-contain'}`} style={phase !== 'ai-analysis' ? { WebkitOverflowScrolling: 'touch' } : undefined}>
+          <div onInputCapture={onInputCapture} className={`flex-1 min-h-0 pt-14 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8 overscroll-contain'}`} style={phase !== 'ai-analysis' ? { WebkitOverflowScrolling: 'touch' } : undefined}>
             {/* eslint-disable-next-line react-hooks/refs -- sessionRef is a deliberate non-reactive accumulator, written in handlers alongside setPhase (which is what triggers this render) and read here right after; never stale */}
             {renderPhase()}
           </div>
         </div>
       </DialogContent>
     </Dialog>
+    <DiscardChangesDialog
+      open={confirmClose}
+      whatIsLost="what you have written in this practice"
+      onKeepEditing={() => setConfirmClose(false)}
+      onDiscard={() => { resetTypedWork(); setConfirmClose(false); onOpenChange(false); }}
+    />
+    </>
   );
 }

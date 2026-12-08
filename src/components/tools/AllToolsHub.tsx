@@ -1,3 +1,4 @@
+import { safeReturnRoute, withReturnRoute } from '@/lib/returnRoute';
 import { sectionPhoto } from './sectionPhotos';
 import { useState, useEffect, useCallback } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -200,6 +201,20 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
     resetTypedWork();
     action?.();
   };
+  const returnTo = safeReturnRoute(searchParams.get('returnTo'));
+  const backFromTool = useCallback(() => leaveTool(() => {
+    if (openedDirectly) {
+      setOpenedDirectly(false);
+      if (returnTo) navigate(returnTo);
+      else goBack();
+    } else setActiveToolId(null);
+  }), [leaveTool, openedDirectly, returnTo, navigate, goBack]);
+  const sectionReturn = (sectionId: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.delete('tool');
+    params.set('section', sectionId);
+    return `/toolkit?${params.toString()}`;
+  };
   const [bookmarkedTools, setBookmarkedTools] = useState<Set<string>>(new Set());
 
   useEffect(() => {
@@ -287,11 +302,11 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   useEffect(() => {
     if (!onNavChange) return;
     if (therapistAssignment) onNavChange({ title: therapistAssignment.title, back: () => setTherapistAssignment(null) });
-    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: () => leaveTool(() => { if (openedDirectly) { setOpenedDirectly(false); goBack(); } else setActiveToolId(null); }) });
+    else if (activeTool && activeSection) onNavChange({ title: activeTool.title, back: backFromTool });
     else if (activeSection) onNavChange({ title: activeSection.label, back: () => setActiveSectionId(null) });
     else onNavChange(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeToolId, activeSectionId, therapistAssignment, activeTool?.title, activeSection?.label, onNavChange, openedDirectly]);
+  }, [activeToolId, activeSectionId, therapistAssignment, activeTool?.title, activeSection?.label, onNavChange, openedDirectly, backFromTool]);
 
   // Therapist assignment detail view
   if (therapistAssignment) {
@@ -325,7 +340,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
   if (activeTool && activeSection) {
     if (activeTool.externalPath) {
       // Back or cancel inside the opened practice returns to this group's options.
-      const back = `/toolkit?section=${encodeURIComponent(activeSection.id)}`;
+      const back = openedDirectly && returnTo ? returnTo : sectionReturn(activeSection.id);
       const sep = activeTool.externalPath.includes('?') ? '&' : '?';
       navigate(`${activeTool.externalPath}${sep}returnTo=${encodeURIComponent(back)}`);
       return null;
@@ -337,7 +352,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => leaveTool(() => setActiveToolId(null))}
+          onClick={backFromTool}
           className="text-muted-foreground -ml-1"
         >
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
@@ -371,7 +386,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
           </ol>
           {libraryGuide && (
             <Link
-              to={`/library?guide=${libraryGuide.id}`}
+              to={withReturnRoute(`/library?guide=${libraryGuide.id}`, `/toolkit?tool=${activeTool.id}`)}
               className="mt-3 flex items-center gap-1.5 text-primary font-medium hover:underline"
             >
               <BookOpen className="h-3.5 w-3.5" /> {t('guide.readMore', { defaultValue: 'Read the Library guide: {{title}}', title: libraryGuide.title })}
@@ -421,7 +436,7 @@ export function AllToolsHub({ onActiveChange, onNavChange }: { onActiveChange?: 
               photo={sectionPhoto(activeSection.id)}
               onClick={() => {
                 if (tool.externalPath) {
-                  const back = `/toolkit?section=${encodeURIComponent(activeSection.id)}`;
+                  const back = sectionReturn(activeSection.id);
                   navigate(`${tool.externalPath}${tool.externalPath.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(back)}`);
                 } else setActiveToolId(tool.id);
               }}

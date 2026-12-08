@@ -3,19 +3,37 @@ import { axe } from 'jest-axe';
 import { render, screen, fireEvent, waitFor } from '@/test/test-utils';
 import '@/i18n';
 
-const state = vi.hoisted(() => ({ legacy: false, rpc: vi.fn() }));
+const state = vi.hoisted(() => ({ legacy: false, rpc: vi.fn(), user: { id: 'client', email: 'client@example.com' } as { id: string; email: string } | null }));
 vi.mock('react-router-dom', async original => ({ ...await original<typeof import('react-router-dom')>(), useParams: () => ({ token: 'test-invite' }) }));
-vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'client', email: 'client@example.com' }, loading: false }) }));
+vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: state.user, loading: false }) }));
 vi.mock('@/hooks/usePageMeta', () => ({ usePageMeta: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: state.rpc } }));
 import Invitation from '../Invitation';
 
 beforeEach(() => {
-  vi.clearAllMocks(); localStorage.clear(); sessionStorage.clear(); state.legacy = false;
+  vi.clearAllMocks(); localStorage.clear(); sessionStorage.clear(); state.legacy = false; state.user = { id: 'client', email: 'client@example.com' };
   state.rpc.mockImplementation(async (name: string) => {
     if (name === 'verify_client_invitation') return { data: state.legacy ? [] : [{ invitation_id: 'email', therapist_user_id: 'therapist', therapist_display_name: 'Dr Reader', therapist_photo_url: null, therapist_modality: null, invited_email: 'client@example.com', message: null, status: 'pending', expires_at: '2030-01-01' }], error: null };
     if (name === 'lookup_invite_token') return { data: [{ therapist_user_id: 'therapist', used_by: null, expires_at: '2030-01-01' }], error: null };
     return { data: { ok: true }, error: null };
+  });
+  it('rechecks identity after sign-in without connecting automatically', async () => {
+    state.user = null;
+    const view = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
+    await screen.findByRole('button', { name: 'Create my free account' });
+    state.user = { id: 'client', email: 'client@example.com' };
+    view.rerender(<Invitation />);
+    await screen.findByRole('button', { name: /accept invitation/i });
+    expect(state.rpc.mock.calls.filter(call => call[0] === 'verify_client_invitation')).toHaveLength(2);
+    expect(state.rpc.mock.calls.some(call => call[0].startsWith('accept_'))).toBe(false);
+  });
+  it('does not offer acceptance to an account with a different email', async () => {
+    state.user = { id: 'other-client', email: 'other@example.com' };
+    const { container } = render(<Invitation />, { initialEntries: ['/invite/test-invite'] });
+    await screen.findByRole('button', { name: /sign out.*continue/i });
+    expect(screen.queryByRole('button', { name: /accept invitation/i })).not.toBeInTheDocument();
+    expect(state.rpc.mock.calls.some(call => call[0].startsWith('accept_'))).toBe(false);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 

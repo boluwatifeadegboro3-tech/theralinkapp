@@ -76,10 +76,11 @@ export function SleepSounds() {
 
   const choose = (t: Track) => {
     if (active === t.id && shared.audio) {
-      if (!shared.audio.paused) { shared.audio.pause(); clearTimer(); setPlaying(false); } else { void shared.audio.play(); setPlaying(true); armTimer(minutes); }
+      if (!shared.audio.paused) { shared.audio.pause(); clearTimer(); setPlaying(false); } else { void shared.audio.play().catch(() => setPlaying(false)); setPlaying(true); armTimer(minutes); }
       return;
     }
-    shared.audio?.pause();
+    if (shared.audio instanceof SeamlessLoop) shared.audio.dispose();
+    else shared.audio?.pause();
     const url = `/audio/sleep/${t.id}.mp3`;
     const a: Player = t.loop && typeof window.AudioContext !== 'undefined' ? new SeamlessLoop(url) : new Audio(url);
     a.volume = volume;
@@ -100,7 +101,7 @@ export function SleepSounds() {
         <Orbit className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <span className="min-w-0 flex-1">
           <label htmlFor="sounds-8d" className="block text-sm font-medium text-foreground">8D sound</label>
-          <span id="sounds-8d-hint" className="block text-xs text-muted-foreground">The sound slowly circles around your head. Use headphones. Turn it off if it makes you dizzy. Spoken wind-downs stay still.</span>
+          <span id="sounds-8d-hint" className="block text-xs text-muted-foreground">The sound sweeps clearly from one ear to the other. Use stereo headphones. Turn it off if it makes you dizzy. Spoken wind-downs stay still.</span>
         </span>
         <Switch id="sounds-8d" checked={spatial} onCheckedChange={toggleSpatial} aria-describedby="sounds-8d-hint" />
       </div>
