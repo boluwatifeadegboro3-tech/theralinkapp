@@ -15,7 +15,7 @@ describe("TherapistBottomNav accessibility", () => {
     window.innerWidth = 500;
 
     render(<TherapistBottomNav activeView="dashboard" onViewChange={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: /^more$/i }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /more/i }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
 
     // Rendered through a portal straight to document.body, outside the

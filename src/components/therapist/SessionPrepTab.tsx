@@ -227,8 +227,6 @@ export function SessionPrepTab({
             )}
 
             <div className="flex flex-col sm:flex-row gap-3">
-            {/* Inside one client's page there is nothing to choose. */}
-            {activeClients.length > 1 && (
             <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
               <SelectTrigger className="w-full sm:w-64" aria-label={t('sessionPrep.selectClient')}>
                 <SelectValue placeholder={t('sessionPrep.selectClient')} />
@@ -245,7 +243,6 @@ export function SessionPrepTab({
                 })}
               </SelectContent>
             </Select>
-            )}
             <Button
               onClick={onGenerate}
               disabled={!selectedClientId || isLoading}
@@ -356,7 +353,7 @@ export function SessionPrepTab({
           {!isLoading && !sessionPrep && selectedClientId && (
             <div className="p-6 text-center text-muted-foreground text-sm border border-dashed rounded-lg">
               <Brain className="h-8 w-8 mx-auto mb-2 opacity-40" />
-              {activeClients.length > 1 ? t('sessionPrep.noClientSelected') : t('sessionPrep.notGeneratedYet', 'Generate a short summary of their recent check-ins and practices before you meet.')}
+              {t('sessionPrep.noClientSelected')}
             </div>
           )}
 
