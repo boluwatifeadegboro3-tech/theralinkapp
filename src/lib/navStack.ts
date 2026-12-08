@@ -3,27 +3,25 @@
  * "user navigated here from within the app" and "user deep-linked / opened
  * a new tab".
  *
- * Persisted to sessionStorage so it survives a full page reload in the same
- * tab but never leaks across tabs/sessions.
+ * The position lives on the browser history entry itself, so it survives a
+ * reload in the same tab and never leaks across tabs.
  */
 
-const DEPTH_KEY = 'tl_nav_depth';
-
-function readDepth(): number {
+/**
+ * How far into this tab's in-app history the current screen sits. Read from
+ * the router's own position marker on the browser history entry, so it can
+ * never drift from the real history (a separately stored counter did: after
+ * a reopened tab or a redirect it said "there is a screen behind this one"
+ * when there was none, and Back did nothing).
+ */
+export function getDepth(): number {
+  if (typeof window === 'undefined') return 0;
   try {
-    const v = sessionStorage.getItem(DEPTH_KEY);
-    return v ? parseInt(v, 10) || 0 : 0;
+    const idx = (window.history.state as { idx?: unknown } | null)?.idx;
+    return typeof idx === 'number' && Number.isFinite(idx) && idx > 0 ? idx : 0;
   } catch { return 0; }
 }
-
-function writeDepth(n: number) {
-  try { sessionStorage.setItem(DEPTH_KEY, String(Math.max(0, n))); } catch {}
-}
-
-export function bumpDepth() { writeDepth(readDepth() + 1); }
-export function popDepth() { writeDepth(readDepth() - 1); }
-export function getDepth(): number { return readDepth(); }
-export function canGoBackInApp(): boolean { return readDepth() > 0; }
+export function canGoBackInApp(): boolean { return getDepth() > 0; }
 
 /* ------------------------------------------------------------------ *
  * Screens that no longer exist (deleted entry, removed focus area,
