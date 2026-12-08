@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -19,44 +20,43 @@ interface TherapistSubscriptionStatus {
 export function useTherapistSubscription() {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
-  const [status, setStatus] = useState<TherapistSubscriptionStatus | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
 
-  const checkSubscription = useCallback(async () => {
-    if (!user) {
-      setStatus(null);
-      setLoading(false);
-      return;
-    }
+  const freeStatus: TherapistSubscriptionStatus = {
+    subscribed: false,
+    tier: 'free',
+    clientLimit: 3,
+    effectiveClientLimit: 3,
+    lapsed: false,
+    stripeStatus: 'inactive',
+    currentClientCount: 0,
+    subscriptionEnd: null,
+  };
 
-    try {
-      setLoading(true);
-      setError(null);
-
-      // Get fresh session token (required for Lovable Cloud ES256 JWT validation)
+  // Every console screen reads the same query. React Query shares the cached
+  // result and deduplicates simultaneous requests instead of letting each card
+  // call Stripe independently and trip the function's 10-requests/minute limit.
+  const subscriptionQuery = useQuery({
+    queryKey: ['therapist-subscription', user?.id],
+    enabled: !!user,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    retry: false,
+    queryFn: async (): Promise<TherapistSubscriptionStatus> => {
+      // Get a fresh session token (required for Lovable Cloud ES256 JWT validation).
       const { data: sessionData } = await supabase.auth.getSession();
       const freshToken = sessionData?.session?.access_token;
-      if (!freshToken) {
-        setStatus({ subscribed: false, tier: 'free', clientLimit: 3, effectiveClientLimit: 3, lapsed: false, stripeStatus: 'inactive', currentClientCount: 0, subscriptionEnd: null });
-        setLoading(false);
-        return;
-      }
+      if (!freshToken) return freeStatus;
 
       const { data, error: fnError } = await supabase.functions.invoke('check-therapist-subscription', {
         headers: { Authorization: `Bearer ${freshToken}` },
       });
+      if (fnError) throw new Error(fnError.message);
+      if (data?.error) throw new Error(data.error);
 
-      if (fnError) {
-        throw new Error(fnError.message);
-      }
-
-      if (data.error) {
-        throw new Error(data.error);
-      }
-
-      setStatus({
+      return {
         subscribed: data.subscribed,
         tier: data.tier as TherapistTier,
         clientLimit: data.clientLimit,
@@ -65,28 +65,25 @@ export function useTherapistSubscription() {
         stripeStatus: data.stripeStatus ?? (data.subscribed ? 'active' : 'inactive'),
         currentClientCount: data.currentClientCount,
         subscriptionEnd: data.subscriptionEnd,
-      });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to check subscription';
-      setError(message);
-      console.error('Therapist subscription check error:', err);
-      
-      // Set default free tier on error
-      setStatus({
-        subscribed: false,
-        tier: 'free',
-        clientLimit: 3,
-        effectiveClientLimit: 3,
-        lapsed: false,
-        stripeStatus: 'inactive',
-        currentClientCount: 0,
-        subscriptionEnd: null,
-      });
+      };
+    },
+  });
 
-    } finally {
-      setLoading(false);
-    }
-  }, [user]);
+  const { refetch } = subscriptionQuery;
+  const checkSubscription = useCallback(async () => {
+    if (!user) return;
+    // refetch() also coalesces simultaneous explicit refreshes, such as a
+    // checkout return and a plan-limit update happening together.
+    await refetch({ cancelRefetch: false });
+  }, [user, refetch]);
+
+  const status = user ? (subscriptionQuery.data ?? (subscriptionQuery.error ? freeStatus : null)) : null;
+  const loading = !!user && subscriptionQuery.isPending;
+  const error = subscriptionQuery.error instanceof Error
+    ? subscriptionQuery.error.message
+    : subscriptionQuery.error
+      ? 'Failed to check subscription'
+      : null;
 
   const createCheckout = useCallback(async (
     tier: 'starter' | 'pro',
@@ -178,22 +175,6 @@ export function useTherapistSubscription() {
       console.error('Customer portal error:', err);
     }
   }, [user, t]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; setState runs after the awaited call resolves, not synchronously in the effect
-    checkSubscription();
-  }, [checkSubscription]);
-
-  // Auto-refresh subscription status periodically
-  useEffect(() => {
-    if (!user) return;
-
-    const interval = setInterval(() => {
-      checkSubscription();
-    }, 60000); // Every minute
-
-    return () => clearInterval(interval);
-  }, [user, checkSubscription]);
 
   const effectiveLimit = status ? status.effectiveClientLimit : 3;
   const canAddClient = status ? status.currentClientCount < effectiveLimit : false;
