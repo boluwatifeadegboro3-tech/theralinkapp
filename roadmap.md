@@ -397,4 +397,4 @@
 - [ ] My Therapist in three sections (Sessions, Between sessions, Care plan & records)
 - [ ] Workspace in fewer sections (Before the session, Notes, Plan & payments, Messages)
 - [ ] "Share my earlier entries" only when earlier unshared entries exist
-- [ ] One saved session fee per therapist charged upfront on every booking route (free only when no fee is saved; open question on that)
+- [ ] One saved session fee per therapist charged upfront on every booking route (user confirmed free sessions are allowed when no fee is saved)
