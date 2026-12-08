@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { addMinutes } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/lib/auth';
 import { videoJoinState } from '@/lib/videoJoinWindow';
 import { format } from '@/lib/dateFormat';
 import { Video } from 'lucide-react';
@@ -14,8 +13,7 @@ import { useVideoSessions } from '@/hooks/useVideoSessions';
  * Renders nothing when no call is booked.
  */
 export function NextVideoCallCard() {
-  const { sessions, getJoinUrl } = useVideoSessions();
-  const { userRole } = useAuth();
+  const { sessions } = useVideoSessions();
   const navigate = useNavigate();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(id); }, []);
@@ -28,10 +26,8 @@ export function NextVideoCallCard() {
 
   const start = new Date(next.scheduled_for);
   const { canJoin, opensInMinutes: opensIn } = videoJoinState(next.scheduled_for, next.duration_minutes, now, next.status);
-  // Therapists go through the session room so the client's details sit beside the call.
-  const onJoin = () => (userRole === 'therapist'
-    ? navigate(`/session/${next.id}`)
-    : window.open(getJoinUrl(next), '_blank', 'noopener'));
+  // Everyone joins through the session page, which hands out their own call link.
+  const onJoin = () => navigate(`/session/${next.id}`);
 
   return (
     <section aria-label="Next video call" className="flex flex-wrap items-center gap-4 rounded-2xl border border-primary/25 bg-primary/5 p-4 md:p-5">

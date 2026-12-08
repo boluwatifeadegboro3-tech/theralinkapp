@@ -114,6 +114,9 @@
       "started": "Đã bắt đầu",
       "completed": "Đã xong",
       "skipped": "Đã bỏ qua"
-    }
+    },
+    "preparing": "Getting your call ready…",
+    "linkError": "The call couldn’t be opened just now.",
+    "tryAgain": "Try again"
   }
 }

@@ -139,7 +139,7 @@ export default function MyTherapist() {
   };
 
 
-  const { sessions, loading: sessionsLoading, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
+  const { sessions, loading: sessionsLoading, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
 
@@ -851,7 +851,7 @@ export default function MyTherapist() {
                         <div key={session.id}>
                           <VideoSessionCard
                             session={session}
-                            onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
+                            onJoin={(session) => navigate(`/session/${session.id}`)}
                             onCancel={cancelConfirmedSession}
                             showCancelButton
                           />
@@ -878,7 +878,7 @@ export default function MyTherapist() {
                         <VideoSessionCard
                           key={session.id}
                           session={session}
-                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
+                          onJoin={(session) => navigate(`/session/${session.id}`)}
                           showCancelButton={false}
                         />
                       ))}

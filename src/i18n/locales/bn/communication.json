@@ -114,6 +114,9 @@
       "started": "শুরু হয়েছে",
       "completed": "সম্পন্ন",
       "skipped": "বাদ দেওয়া হয়েছে"
-    }
+    },
+    "preparing": "Getting your call ready…",
+    "linkError": "The call couldn’t be opened just now.",
+    "tryAgain": "Try again"
   }
 }

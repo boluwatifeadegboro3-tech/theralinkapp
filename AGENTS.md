@@ -61,3 +61,4 @@
 - Pickers open practices with a validated `returnTo` (src/lib/returnRoute.ts) so back returns to the picker.
 - `saveToolEntry` saves are finished unless `inProgress: true`, so Saved Work lists only stopped practices.
 - Thera Plus is granted only by Stripe-signed webhooks; support-chat reads it server-side.
+- Video call links come only from the `video-room` function (host link to the session therapist, guest link to the client; rooms in service-only `video_session_rooms`); every join button routes to `/session/:id`, so links never sit in client-readable tables.
