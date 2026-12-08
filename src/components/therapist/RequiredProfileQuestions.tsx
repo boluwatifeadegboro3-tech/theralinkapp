@@ -26,6 +26,7 @@ export function RequiredProfileQuestions({ userId }: { userId: string }) {
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- closes the prompt while the saved answers are re-read from the server (an external system)
     setOpen(false);
     (async () => {
       const { data } = await supabase

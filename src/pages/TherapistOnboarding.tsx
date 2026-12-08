@@ -227,6 +227,7 @@ export default function TherapistOnboarding() {
     draftOwner.current = owner;
     const draft = readGuestTherapistDraft(answers);
     if (draft) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- adopts the on-device draft (external storage) once per account owner
       if (draft.answers.title !== undefined) setTitle(draft.answers.title);
       if (draft.answers.name !== undefined) setName(draft.answers.name);
       if (draft.answers.modality !== undefined) setModality(draft.answers.modality);
@@ -560,6 +561,7 @@ export default function TherapistOnboarding() {
 
   useEffect(() => {
     if (!adopted || !user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot: consume the adopted-draft marker before saving it to the server
     setAdopted(false);
     void autosave(true);
     // Save every adopted stage, including answers beyond the missing uploads.
