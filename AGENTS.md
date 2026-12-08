@@ -59,4 +59,4 @@
 - Video call links come only from the `video-room` function (host link to the session therapist, guest link to the client; rooms in service-only `video_session_rooms`); every join button routes to `/session/:id`, so links never sit in client-readable tables.
 - Welcome message, due reminders, taken-time refusal and client capacity (incl. imported clients) are database triggers, so every invite, import and booking path gets them.
 - Therapist applicants answer the wizard signed out in an expiring on-device draft (`src/lib/guestTherapistOnboarding.ts`), adopted once after sign-up; uploads and agreement happen under the account.
-
+- When adding or upgrading a package, update package-lock.json as well as bun.lock (run npm install); CI installs from package-lock.json with npm ci, so a stale npm lock fails every check.
