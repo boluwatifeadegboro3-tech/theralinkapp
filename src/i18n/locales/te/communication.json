@@ -114,6 +114,9 @@
       "started": "ప్రారంభించారు",
       "completed": "పూర్తయింది",
       "skipped": "దాటవేశారు"
-    }
+    },
+    "preparing": "Getting your call ready…",
+    "linkError": "The call couldn’t be opened just now.",
+    "tryAgain": "Try again"
   }
 }

@@ -5726,6 +5726,28 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_calendar_feeds: {
+        Row: {
+          created_at: string
+          rotated_at: string | null
+          therapist_user_id: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          rotated_at?: string | null
+          therapist_user_id: string
+          token?: string
+        }
+        Update: {
+          created_at?: string
+          rotated_at?: string | null
+          therapist_user_id?: string
+          token?: string
+        }
+        Relationships: []
+      }
       therapist_client_messages: {
         Row: {
           content: string
@@ -6313,6 +6335,53 @@ export type Database = {
             foreignKeyName: "therapist_reviews_therapist_user_id_fkey"
             columns: ["therapist_user_id"]
             isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      therapist_session_fees: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          therapist_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          therapist_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          therapist_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_session_fees_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: true
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_session_fees_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_session_fees_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: true
             referencedRelation: "therapist_profiles_public"
             referencedColumns: ["id"]
           },
@@ -7388,6 +7457,45 @@ export type Database = {
           },
         ]
       }
+      video_session_rooms: {
+        Row: {
+          created_at: string
+          ends_at: string
+          host_room_url: string
+          meeting_id: string
+          provider: string
+          room_url: string
+          video_session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_at: string
+          host_room_url: string
+          meeting_id: string
+          provider: string
+          room_url: string
+          video_session_id: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          host_room_url?: string
+          meeting_id?: string
+          provider?: string
+          room_url?: string
+          video_session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_session_rooms_video_session_id_fkey"
+            columns: ["video_session_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_client_video_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       week4_reflections: {
         Row: {
           answer: string
@@ -8235,6 +8343,10 @@ export type Database = {
           ai_therapist_sharing_enabled: boolean
         }[]
       }
+      get_calendar_feed_token: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
       get_circle_member_counts: {
         Args: Record<PropertyKey, never>
@@ -8617,6 +8729,10 @@ export type Database = {
       }
       is_verified_therapist: { Args: { _uid: string }; Returns: boolean }
       is_within_quiet_hours: { Args: { p_quiet_hours: Json }; Returns: boolean }
+      issue_calendar_feed_token: {
+        Args: { p_rotate?: boolean }
+        Returns: string
+      }
       join_circle: { Args: { p_circle_id: string }; Returns: string }
       join_organization_via_invite: { Args: { p_code: string }; Returns: Json }
       lookup_client_therapist_invite: {
@@ -8712,6 +8828,10 @@ export type Database = {
       resolve_invite_short_code: { Args: { p_code: string }; Returns: string }
       respond_to_therapist_invite: {
         Args: { _accept: boolean; _connection_id: string }
+        Returns: undefined
+      }
+      revoke_calendar_feed_token: {
+        Args: Record<PropertyKey, never>
         Returns: undefined
       }
       revoke_client_sharing_agreement: {

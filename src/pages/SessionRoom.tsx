@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { BrandLoader } from '@/components/BrandLoader';
 import { SessionClientBrief } from '@/components/session/SessionClientBrief';
 import { videoJoinState } from '@/lib/videoJoinWindow';
+import { fetchCallLink, type CallLink } from '@/lib/videoRoom';
 
 interface SessionRow {
   id: string;
@@ -40,6 +41,8 @@ export default function SessionRoom() {
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(() => new Date());
   const [opened, setOpened] = useState(false);
+  const [callLink, setCallLink] = useState<CallLink | null>(null);
+  const [linkAttempt, setLinkAttempt] = useState(0);
 
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(id); }, []);
 
@@ -68,11 +71,30 @@ export default function SessionRoom() {
     return () => { cancelled = true; };
   }, [user, sessionId, t]);
 
+  // A therapist's own Zoom link wins; otherwise the server hands out this
+  // person's link once the join window opens, ready before they press Join
+  // (browsers block a window opened after waiting on the network).
+  const needsRoom = !!session && !session.join_url
+    && videoJoinState(session.scheduled_for, session.duration_minutes, now, session.status).canJoin;
+  useEffect(() => {
+    if (!needsRoom || !sessionId) return;
+    let cancelled = false;
+    setCallLink(null);
+    fetchCallLink(sessionId).then((found) => { if (!cancelled) setCallLink(found); });
+    return () => { cancelled = true; };
+  }, [needsRoom, sessionId, linkAttempt]);
+
   if (loading) return <div className="min-h-screen flex items-center justify-center"><BrandLoader /></div>;
 
   const isTherapist = !!link && link.therapist === user?.id;
   const join = session ? videoJoinState(session.scheduled_for, session.duration_minutes, now, session.status) : null;
-  const url = session ? session.join_url || `https://meet.jit.si/${session.room_name}` : '';
+  const canJoin = !!join?.canJoin;
+  const linkReady = !needsRoom || (callLink !== null && callLink.kind !== 'error');
+  const url = !session ? ''
+    : session.join_url ? session.join_url
+    : callLink?.kind === 'provider' ? callLink.url
+    : callLink?.kind === 'legacy' ? `https://meet.jit.si/${session.room_name}`
+    : '';
 
   const openCall = () => {
     if (!url) return;
@@ -120,7 +142,7 @@ export default function SessionRoom() {
                     : t('sessionRoom.opensIn', 'The call opens 10 minutes before the start (in {{count}} min).', { count: join?.opensInMinutes ?? 0 })}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Button size="lg" className="gap-2 rounded-full" onClick={openCall} disabled={!join?.canJoin}>
+                <Button size="lg" className="gap-2 rounded-full" onClick={openCall} disabled={!canJoin || !linkReady}>
                   <ExternalLink className="h-4 w-4" />
                   {opened ? t('sessionRoom.reopen', 'Reopen the call') : t('sessionRoom.join', 'Join video call')}
                 </Button>
@@ -131,6 +153,17 @@ export default function SessionRoom() {
                   </span>
                 )}
               </div>
+              {needsRoom && callLink === null && (
+                <p className="mt-3 text-xs text-muted-foreground" role="status">{t('sessionRoom.preparing', 'Getting your call ready…')}</p>
+              )}
+              {needsRoom && callLink?.kind === 'error' && (
+                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-destructive" role="alert">
+                  {t('sessionRoom.linkError', 'The call couldn’t be opened just now.')}
+                  <Button type="button" variant="outline" size="sm" onClick={() => setLinkAttempt((n) => n + 1)}>
+                    {t('sessionRoom.tryAgain', 'Try again')}
+                  </Button>
+                </p>
+              )}
             </section>
 
             {isTherapist && link?.client && (

@@ -1,3 +1,4 @@
+import { bookingNeedsPayment, fetchSavedSessionFee } from '@/lib/sessionFee';
 import { useEffect, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
@@ -371,6 +372,38 @@ export function SessionRequestsCard() {
 
     // Confirming a request books the actual video session so it shows up under
     // Sessions for both sides, with a join link.
+    // A saved fee means the client pays before the time is booked: accepting
+    // sends the time back for payment instead of booking it.
+    let needsPayment = false;
+    if (action === 'confirmed') {
+      try {
+        needsPayment = bookingNeedsPayment(await fetchSavedSessionFee(user.id));
+      } catch {
+        needsPayment = true; // fail closed: never book unpaid because the fee couldn't be read
+      }
+    }
+    if (action === 'confirmed' && needsPayment) {
+      const { error: proposalErr } = await supabase.from('session_slot_proposals').insert({
+        therapist_client_id: row.raw.therapist_client_id,
+        proposed_by: user.id,
+        slot_1: new Date(row.raw.proposed_time).toISOString(),
+        duration_minutes: 50,
+        message: 'The time you asked for. Pay to confirm it.',
+        status: 'pending',
+      });
+      if (proposalErr) {
+        await (supabase as any).from('session_requests').update({ status: 'pending' }).eq('id', row.raw.id);
+        setBusy(null);
+        toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' });
+        load();
+        return;
+      }
+      toast({ title: 'Accepted. Waiting for payment', description: 'Your client has been asked to pay your session fee. The session is booked once they pay.' });
+      setBusy(null);
+      load();
+      return;
+    }
+
     if (action === 'confirmed') {
       try {
         const roomName = `theralink-tc-${crypto.randomUUID().slice(0, 12)}`;

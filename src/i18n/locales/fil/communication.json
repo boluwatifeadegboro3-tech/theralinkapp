@@ -114,6 +114,9 @@
       "started": "Nasimulan na",
       "completed": "Tapos na",
       "skipped": "Nilaktawan"
-    }
+    },
+    "preparing": "Getting your call ready…",
+    "linkError": "The call couldn’t be opened just now.",
+    "tryAgain": "Try again"
   }
 }

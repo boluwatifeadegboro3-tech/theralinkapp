@@ -16,6 +16,7 @@ vi.mock("../SessionNotesEditor", () => ({ SessionNotesEditor: () => <div data-te
 vi.mock("../SessionNotesHistory", () => ({ SessionNotesHistory: () => <div data-testid="notes-history" /> }));
 vi.mock("../SessionPrepTab", () => ({ SessionPrepTab: () => <div data-testid="prep-tab" /> }));
 vi.mock("../BetweenSessionActivity", () => ({ BetweenSessionActivity: () => <div data-testid="between-session" /> }));
+vi.mock("../SessionChargesCard", () => ({ SessionChargesCard: () => <div data-testid="session-charges" /> }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: () => ({
