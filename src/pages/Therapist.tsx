@@ -205,8 +205,25 @@ export default function Therapist() {
   // whatever page preceded the console (almost always the client
   // dashboard), since no section switch ever actually navigated.
   const navigationType = useNavigationType();
+  // Entering the console always opens its dashboard. A fresh page load or
+  // app reopen that still carries a plain `view=` from the last visit is
+  // not a deep link, so it is dropped once; links that name a client,
+  // section, tab or chat keep their destination.
+  const dropEntryView = useRef(
+    navigationType === 'POP'
+    && !!searchParams.get('view')
+    && !['client', 'section', 'tab', 'chat', 'subscription'].some((k) => searchParams.has(k)),
+  );
+  useEffect(() => {
+    if (dropEntryView.current) navigate(`/therapist${window.location.hash}`, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot on console entry
+  }, []);
   useEffect(() => {
     const viewParam = searchParams.get('view');
+    if (dropEntryView.current) {
+      if (viewParam) return; // still the stale entry address; the dashboard stays
+      dropEntryView.current = false;
+    }
     if (viewParam && CONSOLE_VIEWS.includes(viewParam as TherapistView)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing active section from the URL's `view` param / browser navigation type, not computable during render
       setActiveView(viewParam as TherapistView);
@@ -235,23 +252,6 @@ export default function Therapist() {
     setActiveView('profile');
     navigate(`/therapist?view=profile&section=${section}`);
   }, [navigate]);
-
-  // Entering the console always opens its dashboard. A fresh page load or
-  // app reopen that still carries a plain `view=` from the last visit is
-  // not a deep link, so it is dropped once; links that name a client,
-  // section, tab or chat keep their destination.
-  const entryChecked = useRef(false);
-  useEffect(() => {
-    if (entryChecked.current) return;
-    entryChecked.current = true;
-    if (navigationType !== 'POP') return;
-    const keep = ['client', 'section', 'tab', 'chat', 'subscription'].some((k) => searchParams.has(k));
-    if (searchParams.get('view') && !keep) {
-      setActiveView('dashboard');
-      navigate(`/therapist${window.location.hash}`, { replace: true });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot on console entry
-  }, []);
 
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
     setChatClient(info);

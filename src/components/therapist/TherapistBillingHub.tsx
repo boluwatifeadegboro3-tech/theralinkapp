@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
@@ -19,7 +19,7 @@ import { readFunctionError } from '@/lib/functionError';
 
 type Charge = Pick<Database['public']['Tables']['session_charges']['Row'], 'id' | 'client_id' | 'session_date' | 'amount' | 'currency' | 'paid_status' | 'cpt_code' | 'diagnosis_code' | 'paid_via' | 'paid_at' | 'stripe_checkout_session_id'>;
 
-export function TherapistBillingHub() {
+export function TherapistBillingHub({ planExtras }: { planExtras?: ReactNode } = {}) {
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const billingTabs = ['getting-paid', 'payments', 'superbills', 'your-plan'];
@@ -207,6 +207,7 @@ export function TherapistBillingHub() {
       <TabsContent value="your-plan" forceMount hidden={tab !== 'your-plan'} className="space-y-6">
         <p className="text-sm text-muted-foreground">Review your Theralink subscription, client allowance and plan options.</p>
         <TherapistSubscriptionCard />
+        {planExtras}
       </TabsContent>
     </Tabs>
   );

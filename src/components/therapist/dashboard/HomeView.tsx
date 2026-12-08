@@ -100,8 +100,7 @@ export function HomeView({
           .select('id, scheduled_for, duration_minutes, therapist_client_id')
           .eq('status', 'scheduled')
           .gte('scheduled_for', dayStart.toISOString())
-          .order('scheduled_for')
-          .limit(40);
+          .order('scheduled_for');
         if (cancelled) return;
         const rows = ((data as SessionRow[]) || []);
         setTodaySessions(rows.filter((r) => new Date(r.scheduled_for) <= dayEnd));

@@ -34,7 +34,7 @@ type UI =
   | { kind: 'already-accepted'; invite: VerifyRow }
   | { kind: 'already-declined'; invite: VerifyRow }
   | { kind: 'cancelled'; invite: VerifyRow; hasAccount: boolean }
-  | { kind: 'login-required'; invite: VerifyRow }
+  | { kind: 'login-required'; invite: VerifyRow; hasAccount?: boolean }
   | { kind: 'email-mismatch'; invite: VerifyRow }
   | { kind: 'sender-view'; invite: VerifyRow }
   | { kind: 'ready'; invite: VerifyRow }
@@ -140,7 +140,17 @@ export default function Invitation() {
       }
       if (invite.status === 'expired') { show({ kind: 'expired', invite }); return; }
 
-      if (!user) { show({ kind: 'login-required', invite }); return; }
+      if (!user) {
+        // One clear next step for everyone: people who already have an
+        // account are asked to sign in, everyone else to create one.
+        let hasAccount: boolean | undefined;
+        if (invite.invited_email) {
+          const { data: exists, error: existsError } = await supabase.rpc('account_exists_for_email', { _email: invite.invited_email });
+          if (!existsError) hasAccount = exists === true;
+        }
+        show({ kind: 'login-required', invite, hasAccount });
+        return;
+      }
 
       // The therapist who sent this invite opened their own link — show them
       // the invitation they sent, not a mismatch warning.
@@ -315,12 +325,27 @@ export default function Invitation() {
                   <>{t('invitationPage.signInPromptNoEmail')}</>
                 )}
               </p>
-              <Button className="w-full" onClick={() => navigate(`/auth?mode=signup&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`)}>
-                Create my free account
-              </Button>
-              <Button variant="outline" className="w-full" onClick={() => navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`)}>
-                I already have an account
-              </Button>
+              {(() => {
+                const q = `email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}`)}`;
+                const signUp = () => navigate(`/auth?mode=signup&${q}`);
+                const signIn = () => navigate(`/auth?mode=signin&${q}`);
+                const existing = ui.hasAccount === true;
+                return (
+                  <>
+                    <ol className="space-y-1.5 rounded-xl bg-muted/50 p-3 text-sm text-muted-foreground">
+                      <li><span className="font-medium text-foreground">1.</span> {existing ? 'Sign in to your account' : 'Create your free account'}</li>
+                      <li><span className="font-medium text-foreground">2.</span> Accept the invitation</li>
+                      <li><span className="font-medium text-foreground">3.</span> Do a one-minute check-in</li>
+                    </ol>
+                    <Button className="w-full" onClick={existing ? signIn : signUp}>
+                      {existing ? 'Sign in to accept' : 'Create my free account'}
+                    </Button>
+                    <button type="button" className="w-full text-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" onClick={existing ? signUp : signIn}>
+                      {existing ? 'Use a different email' : 'I already have an account'}
+                    </button>
+                  </>
+                );
+              })()}
             </InviteHeader>
           )}
 

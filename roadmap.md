@@ -1,25 +1,28 @@
 # Roadmap
 
 ## Current request (Dec 8, 19:49): frictionless therapist–client connection
-- [ ] Check-in: person feels heard and sees it reaches their next session
-- [ ] Billing & superbills: simpler, fewer things on one screen
-- [ ] Therapist's personal plan per client with trackable goals
-- [ ] Smooth return after Google sign-in / sign-up (no glitch)
-- [ ] Therapist onboarding questions before create account
-- [ ] Image 1: one forward button on optional onboarding steps
-- [ ] Welcome message sent as a normal message when a client connects
-- [ ] Review & submit shows everything the therapist wrote, cleanly
-- [ ] Image 2: profile questions pop-up only when not already answered
-- [ ] Image 3: import accepts more than CSV; ask about emailing invitations; respects plan
-- [ ] Workspace in the footer in place of Clients; stands alone, not under Session Prep (image 5)
-- [ ] Email invite for people without an account: one simple path for everyone
-- [ ] Therapist console always opens on its dashboard
-- [ ] Assign exercise and personal suggestion become one; share anything
-- [ ] Clients notified of new exercises and reminded before the due date
-- [ ] Image 4: sign-in "not recognised" error
-- [ ] Image 6: intake review shows everything properly
-- [ ] No double booking: taken times show unavailable with "message therapist"
-- [ ] Image 7: upcoming video call listed under Today's sessions
+- [x] Check-in: grounded acknowledgement of what was logged, plus "your therapist can see this" when connected (rules tested; not viewed on screen)
+- [x] Billing & superbills split into Getting paid / Payments / Superbills / Your plan (viewed on screen)
+- [x] Therapist's personal plan per client with trackable goals; client sees them when the plan is shared (tested)
+- [x] Hold the loading screen while returning from Google/Apple so the sign-in form does not flash
+- [ ] Real Google sign-in round trip (cannot be driven from here)
+- [x] Therapist onboarding answers before create account (signed-out wizard opens; draft library tested)
+- [ ] Full guest → create account → submit walk-through with uploads (not run end to end)
+- [x] One forward button on optional onboarding steps
+- [x] Welcome message sent once as a normal message when a client connects (database dry run)
+- [x] Review & submit shows everything grouped with Edit links (not viewed on screen)
+- [x] Profile questions pop-up only when the answer is missing everywhere; the wizard now requires it
+- [x] Import accepts CSV, Excel (.xlsx), tab-separated and paste; asks about emailing invitations; counts toward plan limit (tested; no real file or email sent)
+- [x] Workspace in the footer in place of Clients; "Open workspace" stands alone in the client menu (viewed on screen)
+- [x] Invitation page shows one next step (create account or sign in) for everyone
+- [ ] Fold the three server-side invitation senders into one (larger change; all links already land on the same page)
+- [x] Therapist console always opens on its dashboard (viewed on screen)
+- [x] Assign exercise and personal suggestion are one form and one record; Toolkit, reads, links or own words (tested)
+- [x] Clients notified of new exercises (app + email) and reminded the day before the due date (database dry run)
+- [x] Sign-in "not recognised": offers Continue with Google and a set-password link (that account was created with Google and has no password)
+- [x] Intake review fits the screen, scrolls, readable labels, buttons always visible (tested; not viewed on a phone)
+- [x] Taken times show Unavailable with "Message therapist"; requests for a taken time are refused (database dry run)
+- [x] Upcoming video calls listed in the sessions section of the console home (tested)
 
 ## Current request (Nov 29): Calm Now, Toolkit, Thera upgrade and polish
 - [x] Sharing agreement only when inviting own therapist

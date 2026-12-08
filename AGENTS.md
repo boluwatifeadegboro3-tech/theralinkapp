@@ -34,7 +34,6 @@
 - Client navigation items live once in `src/components/layout/clientNav.ts` and feed the phone bottom bar, tablet rail, computer sidebar and `ClientMenuDrawer`, so every screen size shows the same areas; the phone bar steps aside on tablets only when a client rail is mounted.
 - Screens holding unsaved typed work use `useUnsavedChangesGuard` + `UnsavedChangesDialog` (router blocker + tab-close warning, same-path query changes never block); call `allowNavigation()` before navigating after a save so successful saves never prompt. Toolkit exercises are covered centrally by `useTypedWorkTracker` in AllToolsHub, cleared by `markToolWorkSaved()` (fired from saveToolEntry and notifySaved), so individual exercises need no guard code.
 - On-screen keyboard handling is global (`installKeyboardAwareness` in AppShell): touch text focus hides the phone bottom bar and scrolls the field into view, so individual forms need no keyboard code.
-- Client CSV imports open from ClientsTab and persist only through import_external_clients; server-side ownership and deduplication keep roster migration private and idempotent.
 - Dialog entrance/exit animations change opacity only; centring stays in translate utilities to avoid off-screen motion from compounded transforms.
 - Library guide narration comes only from the guide-narration function, cached per exact text in the private guide-audio bucket, so each guide is voiced once and reused.
 - Therapist coping plans live in `therapist_coping_plans` (one per therapist–client pair; writes need an active connection, clients read-only) so plans stay owned by the clinician and private to the pair.
@@ -42,23 +41,22 @@
 - Client-initiated therapist invites connect only through `_connect_client_invite` after a versioned signed agreement and confirmed recipient email. Therapists see entries from connection onwards only (new check-ins and practices are shared by an insert trigger while a connection is active); earlier entries are shared only by the client's own choice (per-entry toggle or `share_my_earlier_entries`), and `has_signed_client_history_consent` no longer opens past or private entries. Sharing ends on disconnect.
 - Wellbeing inputs are canonical self-reported ratings on each check-in, with a database-generated score and one shared browser/email calculation; incomplete entries cannot acquire a score from legacy or AI-derived fields.
 - Session topics use `session_agenda_items` owned by an active therapist–client connection; both participants can mark discussion status while identity is immutable and only authors can delete, preserving continuity without sharing across clinicians.
-- Therapist client deep links hold their selected client until the roster arrives and consume it once, so invite acceptance opens the exact client without restoring removed query parameters.
 - The Human Wellbeing Map supplies authored area readers and URL-backed topic selection; serious-support readers link to human help, avoiding AI-only crisis handling.
 - Programme education uses fixed module/lesson reading assignments and course-specific study notes alongside authored daily teaching, retaining lesson positions, genuine practices and citations; unknown or renamed lessons do not acquire guessed material.
 - Stability Sprint mutations refresh the auth-owned profile directly, and progress resumes the first unfinished day, preventing a successful start from appearing unchanged.
 - Daily moment email variants use the notification date so daily invitations differ while retries stay consistent.
 - Welcome tours atomically claim both profile tour flags before display and exclude pre-release accounts; this prevents repeated welcomes across roles or devices and fails closed on read/write errors.
-- TherapistBillingHub previews owned session charges and explicitly marked samples; samples never invent diagnoses or payments, and saved practitioner credentials refresh the preview.
-- Stripe session onboarding requests card and transfer capabilities together and shares HTTPS-only return-origin validation with session Checkout; Stripe requires both capabilities and secure live return URLs.
 - Programme positions use awaited, serial snapshot writes after an owned progress row exists; module readers remount by module ID and resolve saved indices only for that module, preventing lazy-request omissions, racing overwrites and carry-over pages.
 - Saved explicit helpfulness answers are mirrored by database triggers into user_feedback with unique source references; copy only feature identity and the answer, never clinical writing or inferred skill outcomes, so admin feedback is complete without duplicate client submissions.
 - Library reads (incl. Wellbeing Map topics) are public at /library/<id>; the build bakes their HTML/schema via src/lib/publicGuides.ts and the sitemap, since crawlers skip JS. Personal tools stay signed-in.
 - Search-phrase reads live in src/config/searchPhraseGuides.ts and /mental-health + /get-help bake readable HTML and JSON-LD via src/lib/publicLandings.ts, because crawlers don't run JavaScript.
 - Session payment verification lives in `_shared/session-payment.ts`: only the client pays and Stripe amount/currency/charge must match before recording payment.
 - One fee per therapist (`therapist_session_fees`); DB triggers stamp it on offered times and block app-made sessions while it exists, so paid times book only via `book-paid-session` + service-only `confirm_paid_session_booking` after Stripe verification.
-- `therapist_treatment_plans` is therapist-written, client-readable only when shared; no-client Workspace shows an empty state, never sample data.
 - Paid-session refunds use `_shared/cancellation-policy.ts` (mirrored in src/lib); only the charge's therapist may refund manually.
 - Pickers open practices with a validated `returnTo` (src/lib/returnRoute.ts) so back returns to the picker.
 - `saveToolEntry` saves are finished unless `inProgress: true`, so Saved Work lists only stopped practices.
 - Thera Plus is granted only by Stripe-signed webhooks; support-chat reads it server-side.
 - Video call links come only from the `video-room` function (host link to the session therapist, guest link to the client; rooms in service-only `video_session_rooms`); every join button routes to `/session/:id`, so links never sit in client-readable tables.
+- Welcome message, due reminders, taken-time refusal and client capacity (incl. imported clients) are database triggers, so every invite, import and booking path gets them.
+- Therapist applicants answer the wizard signed out in an expiring on-device draft (`src/lib/guestTherapistOnboarding.ts`), adopted once after sign-up; uploads and agreement happen under the account.
+
