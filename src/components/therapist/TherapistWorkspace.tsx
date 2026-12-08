@@ -28,7 +28,7 @@ import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, CalendarPlus,
-   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb, Receipt
+   MessageCircle, ChevronRight, Brain, Flag, Download, MoreHorizontal, ClipboardPlus, Lightbulb
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
@@ -95,11 +95,14 @@ export function TherapistWorkspace({
   const [newGoal, setNewGoal] = useState('');
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
-  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'messages' | 'prep' | 'activity' | 'payments'>(initialTab || 'clinical');
+  // Four sections. Older links that ask for "activity" land on Before the session.
+  type WorkspaceTab = 'prep' | 'clinical' | 'plan' | 'messages';
+  const toTab = (tab: NonNullable<TherapistWorkspaceProps['initialTab']>): WorkspaceTab => (tab === 'activity' ? 'prep' : tab);
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : 'prep');
   useEffect(() => {
     if (initialTab) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- activeTab is independently settable by the tab UI, so this is a real state-correction sync (apply a caller-requested initial tab once), not derivable purely from props during render
-      setActiveTab(initialTab);
+      setActiveTab(toTab(initialTab));
       onInitialTabConsumed?.();
     }
     // Only react to a new initialTab value; onInitialTabConsumed is expected
@@ -310,13 +313,12 @@ export function TherapistWorkspace({
 
 
   const tabs = [
-    { id: 'prep', label: t('workspace.tabs.prep'), icon: Brain },
-    { id: 'clinical', label: t('workspace.tabs.notes'), icon: Notebook },
-    { id: 'activity', label: t('workspace.tabs.activity'), icon: ClipboardList },
-    { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
-    { id: 'messages', label: 'Messages', icon: MessageCircle },
-    { id: 'payments', label: 'Session payments', icon: Receipt },
+    { id: 'prep', label: t('workspace.tabs.beforeSession', 'Before the session'), icon: Brain },
+    { id: 'clinical', label: t('workspace.tabs.notesShort', 'Notes'), icon: Notebook },
+    { id: 'plan', label: t('workspace.tabs.planPayments', 'Plan & payments'), icon: Target },
+    { id: 'messages', label: t('workspace.tabs.messages', 'Messages'), icon: MessageCircle },
   ];
+  const sectionHeading = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 
 
   return (
@@ -400,7 +402,7 @@ export function TherapistWorkspace({
               type="button"
               variant="ghost"
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`h-10 min-w-[100px] rounded-xl flex items-center gap-1.5 px-3 text-sm font-semibold tactile whitespace-nowrap shrink-0 ${
+              className={`h-10 min-w-[100px] flex-1 justify-center rounded-xl flex items-center gap-1.5 px-3 text-sm font-semibold tactile whitespace-nowrap shrink-0 ${
                 activeTab === tab.id
                   ? 'bg-card text-primary shadow-sm hover:bg-card'
                   : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
@@ -433,9 +435,6 @@ export function TherapistWorkspace({
           className="space-y-6 [&_.rounded-2xl]:rounded-none [&_.rounded-2xl]:border-x-0 [&_.rounded-2xl]:border-t-0 [&_.rounded-2xl]:bg-transparent [&_.rounded-2xl]:px-0"
         >
       {/* Session Prep */}
-      {activeTab === 'payments' && user && selectedClientId && (
-        <SessionChargesCard key={selectedClientId} therapistId={user.id} clientId={selectedClientId} />
-      )}
       {activeTab === 'prep' && selectedClientId && (
         <SessionPrepTab
           activeClients={selectedClient ? [selectedClient] : []}
@@ -475,9 +474,12 @@ export function TherapistWorkspace({
         </div>
       )}
 
-      {/* Between-Session Activity */}
-      {activeTab === 'activity' && (
-        <BetweenSessionActivity assignments={allAssignments.filter((a) => a.client_id === selectedClientId)} />
+      {/* Between-session activity sits with the brief: both are read before a session */}
+      {activeTab === 'prep' && selectedClientId && (
+        <section className="space-y-3">
+          <h4 className={sectionHeading}>{t('workspace.sections.sinceLastSession', 'Since the last session')}</h4>
+          <BetweenSessionActivity assignments={allAssignments.filter((a) => a.client_id === selectedClientId)} />
+        </section>
       )}
 
       {/* Treatment Goals */}
@@ -612,6 +614,14 @@ export function TherapistWorkspace({
               {saving ? t('workspace.saving') : t('workspace.observations.save')}
             </Button>
           </div>
+        </section>
+      )}
+
+      {/* Payments for this client */}
+      {activeTab === 'plan' && user && selectedClientId && (
+        <section className="space-y-3">
+          <h4 className={sectionHeading}>{t('workspace.sections.sessionPayments', 'Session payments')}</h4>
+          <SessionChargesCard key={selectedClientId} therapistId={user.id} clientId={selectedClientId} />
         </section>
       )}
 

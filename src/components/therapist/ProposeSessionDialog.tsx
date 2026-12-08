@@ -9,12 +9,13 @@ import { Calendar } from '@/components/ui/calendar';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
+import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
+import { formatSessionFee } from '@/lib/sessionFee';
 
 interface ProposeSessionDialogProps {
   open: boolean;
@@ -116,8 +117,7 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
   const [slot3, setSlot3] = useState<SlotState>(defaultSlot());
   const [duration, setDuration] = useState('50');
   const [message, setMessage] = useState('');
-  const [fee, setFee] = useState('');
-  const [feeCurrency, setFeeCurrency] = useState('gbp');
+  const { fee: savedFee, failed: feeFailed } = useSavedSessionFee(open ? user?.id : null);
   const [submitting, setSubmitting] = useState(false);
 
   const reset = () => {
@@ -126,7 +126,6 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
     setSlot3(defaultSlot());
     setDuration('50');
     setMessage('');
-    setFee('');
   };
 
   const handleClose = () => {
@@ -141,11 +140,6 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
     const ts2 = slot2.date ? buildTimestamp(slot2) : null;
     const ts3 = slot3.date ? buildTimestamp(slot3) : null;
 
-    const feeValue = fee.trim() ? Number(fee) : null;
-    if (feeValue !== null && (!Number.isFinite(feeValue) || feeValue <= 0 || feeValue > 10000)) {
-      toast({ title: 'Enter a session fee between 0.01 and 10,000, or leave it empty', variant: 'destructive' });
-      return;
-    }
     setSubmitting(true);
     try {
       const { error } = await (supabase as any)
@@ -158,8 +152,6 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
           slot_3: ts3?.toISOString() ?? null,
           duration_minutes: parseInt(duration),
           message: message.trim() || null,
-          session_fee: feeValue,
-          fee_currency: feeCurrency,
           status: 'pending',
         });
       if (error) throw error;
@@ -223,19 +215,13 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
             </Select>
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="propose-session-fee" className="text-sm font-medium">Session fee (optional)</Label>
-            <div className="flex gap-2">
-              <Input id="propose-session-fee" inputMode="decimal" type="number" min="0" step="0.01" value={fee} onChange={(e) => setFee(e.target.value)} placeholder="e.g. 60" className="h-9 w-32" />
-              <Select value={feeCurrency} onValueChange={setFeeCurrency}>
-                <SelectTrigger className="h-9 w-24" aria-label="Fee currency"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {['gbp', 'usd', 'eur', 'cad', 'aud'].map((c) => <SelectItem key={c} value={c}>{c.toUpperCase()}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </div>
-            <p className="text-xs text-muted-foreground">With a fee, the client pays when they pick a time, and the session is only booked once payment goes through. Card payments need Stripe set up in Billing.</p>
-          </div>
+          <p role="status" className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
+            {feeFailed
+              ? "We couldn't check your session fee. If you have one saved, the client will still be asked to pay it."
+              : savedFee
+                ? `${clientName} pays your saved fee of ${formatSessionFee(savedFee)} when they pick a time. The session is booked once the payment goes through. Change the fee in Billing.`
+                : 'You have no session fee saved, so this session is free to book. Add a fee in Billing to take payment before booking.'}
+          </p>
 
           <div className="space-y-1.5">
             <Label className="text-sm font-medium flex items-center gap-1.5">

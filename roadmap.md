@@ -388,3 +388,14 @@
 - [ ] Simplify invitation sign-up/sign-in, account mismatch recovery and therapist reassurance; retain verified recipient identity and explicit acceptance
 - [ ] Strengthen ear-to-ear sound separation, remove muddy echo and prevent overlapping playback
 - [ ] Run focused regressions and signed-in navigation/audio/invitation checks
+
+## Pilot readiness (Dec 7)
+- [x] Private one-way calendar link for therapists (no client names, replace/turn off)
+- [ ] Move video sessions to Whereby Embedded (owner chose it Dec 7): server-made rooms, host link for the therapist only; needs the owner's Whereby key and signed data agreement
+
+## Dec 8: tidy care screens and pay-before-booking
+- [x] My Therapist in three sections (Sessions, Between sessions, Care plan & records)
+- [x] Workspace in four sections (Before the session, Notes, Plan & payments, Messages)
+- [x] "Share my earlier entries" only when earlier unshared entries exist
+- [x] One saved session fee per therapist charged upfront on every booking route; free only when no fee is saved (rules dry-run on the database)
+- [ ] Real paid booking end to end with a therapist's live Stripe account (needs a therapist who has finished Stripe setup; no real charge made)

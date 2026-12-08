@@ -7,6 +7,7 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { BillingDetailsCard } from './BillingDetailsCard';
 import { CardPaymentsCard } from './settings/CardPaymentsCard';
+import { SessionFeeCard } from './SessionFeeCard';
 import { billingProfileRows, type BillingProfile } from '@/lib/billingProfile';
 import { generateSuperbillPdf } from '@/lib/generateSuperbillPdf';
 import { useToast } from '@/hooks/use-toast';
@@ -110,6 +111,7 @@ export function TherapistBillingHub() {
     <div className="space-y-8" data-tour="therapist-billing-hub">
       <section aria-labelledby="card-payments-title" className="space-y-3 border-b border-border pb-6">
         <h3 id="card-payments-title" className="text-base font-semibold">Session card payments</h3>
+        <SessionFeeCard />
         <CardPaymentsCard />
       </section>
       <section aria-labelledby="session-payments-title" className="space-y-4 border-b border-border pb-6">
@@ -117,7 +119,7 @@ export function TherapistBillingHub() {
           <h3 id="session-payments-title" className="text-base font-semibold">Session payments</h3>
           <Button variant="outline" size="sm" className="gap-2" onClick={() => setRevision(value => value + 1)} disabled={loading}><RefreshCw className="h-4 w-4" aria-hidden="true" />Refresh payments</Button>
         </div>
-        {loading ? <BrandLoader /> : failed ? <p role="alert">We couldn't load your session payments. Please refresh.</p> : charges.length === 0 ? <p className="text-sm text-muted-foreground">No charges yet. Open a client's Workspace → Session payments to log a session fee. Clients pay under My therapist → Session receipts.</p> : (
+        {loading ? <BrandLoader /> : failed ? <p role="alert">We couldn't load your session payments. Please refresh.</p> : charges.length === 0 ? <p className="text-sm text-muted-foreground">No charges yet. Open a client's Workspace → Plan & payments to log a session fee. Clients pay under My therapist → Session receipts.</p> : (
           <ul className="divide-y divide-border" aria-label="Session payment records">
             {charges.map(item => <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div className="space-y-1"><p className="text-sm font-medium">{item.session_date} · {item.amount.toFixed(2)} {item.currency.toUpperCase()}</p><p className="text-xs text-muted-foreground capitalize">{item.paid_status}{item.paid_via ? ` · ${item.paid_via === 'card' ? 'Stripe card' : 'Recorded manually'}` : ''}{item.paid_at ? ` · ${new Date(item.paid_at).toLocaleDateString()}` : ''}</p></div>

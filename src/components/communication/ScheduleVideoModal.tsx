@@ -30,6 +30,10 @@ import { cn } from '@/lib/utils';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
+import { bookingNeedsPayment, formatSessionFee } from '@/lib/sessionFee';
 
 interface ScheduleVideoModalProps {
   open: boolean;
@@ -47,6 +51,9 @@ export function ScheduleVideoModal({
   const { t } = useTranslation('therapist');
   const { createSession } = useVideoSessions();
   const { toast } = useToast();
+  const { user } = useAuth();
+  const { fee: savedFee } = useSavedSessionFee(open ? user?.id : null);
+  const payFirst = bookingNeedsPayment(savedFee);
   const [loading, setLoading] = useState(false);
   const [date, setDate] = useState<Date>();
   const [hour, setHour] = useState('10');
@@ -86,12 +93,31 @@ export function ScheduleVideoModal({
         return;
       }
 
-      await createSession({
-        therapistClientId,
-        scheduledFor,
-        durationMinutes: Math.min(240, Math.max(5, parseInt(duration) || 60)),
-        notes: notes || undefined,
-      });
+      const durationMinutes = Math.min(240, Math.max(5, parseInt(duration) || 60));
+      if (payFirst && user) {
+        // A saved fee means the client pays before the time is booked, so
+        // this sends the time for them to pay and confirm.
+        const { error } = await supabase.from('session_slot_proposals').insert({
+          therapist_client_id: therapistClientId,
+          proposed_by: user.id,
+          slot_1: scheduledFor.toISOString(),
+          duration_minutes: durationMinutes,
+          message: notes.trim() || null,
+          status: 'pending',
+        });
+        if (error) throw error;
+        toast({
+          title: 'Time sent to your client',
+          description: `It's booked once ${clientName} pays your ${savedFee ? formatSessionFee(savedFee) : ''} fee.`,
+        });
+      } else {
+        await createSession({
+          therapistClientId,
+          scheduledFor,
+          durationMinutes,
+          notes: notes || undefined,
+        });
+      }
 
       onOpenChange(false);
       setDate(undefined);
@@ -129,6 +155,11 @@ export function ScheduleVideoModal({
             <Video className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" />
             <span>{t('scheduleVideoModal.secureLinkNotice')}</span>
           </div>
+          {payFirst && savedFee && (
+            <p role="status" className="rounded-lg bg-primary/10 px-3 py-2 text-xs text-foreground">
+              {clientName} pays your saved fee of {formatSessionFee(savedFee)} to confirm this time. It appears in your sessions once the payment goes through.
+            </p>
+          )}
 
           <div className="space-y-2">
             <Label>{t('scheduleVideoModal.dateLabel')}</Label>
